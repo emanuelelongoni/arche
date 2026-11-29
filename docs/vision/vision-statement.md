@@ -1,0 +1,116 @@
+# Archē: vision statement
+
+Written on 29 November 2026 from two working conversations between the repo owner and Claude. Where it differs from Part 1 of [the 27 November record](2026-11-27-conversation.md), this file is the later one.
+
+**If you are an agent starting a new session:** do not pick up a job from `jobs/open/`. The specs, glossary, jobs, README and `CLAUDE.md` still describe an older model. The project is in a research phase (see "What happens next"). Work the research ticket you were given, or ask the owner what they want.
+
+## In one sentence
+
+Archē is a free place to study mathematics for a lifetime: an endless library, a desk to work at, and a truthful picture of what you understand.
+
+## Fixed
+
+Only these two things are fixed. Research may not overturn them.
+
+1. **The aim.** Archē exists to produce deep, lifelong understanding of an extensive part of mathematics. Everything is judged by the understanding itself, never by the feeling of it or by a score.
+2. **Who it is for.** People with an intrinsic interest in mathematics who give it hours a day for years, and who study to understand, not for output, standing or advancement.
+
+## Hypotheses
+
+Everything below is a hypothesis. The owner holds each one today, and the research is asked to confirm, sharpen or overturn it, and to say plainly where the evidence goes against it.
+
+### Understanding
+
+- **H1.** To understand a piece of mathematics is to be fluent in its language and concepts, to see what it uses and illuminates and what uses and illuminates it, and to know it apart from its near neighbours.
+- **H2.** Depth is breadth concentrated around a point. The ideal is that the mind dwells in the mathematics and the mathematics in the mind.
+- **H3.** A technique is understood in the same three ways as a theorem, and understanding techniques ranks just below understanding theorems. Every proof and exercise shows where else its techniques appear, so no learner has to think of asking.
+
+### The library
+
+- **H4.** The library is an ever-growing collection of small units in organic clusters. Its kinds are statements (definitions and theorems), proofs, techniques, and examples (including counterexamples).
+- **H5.** Each theorem has many proofs and each idea many explanations. Each has its own prerequisites, and a learner sees those within reach.
+- **H6.** A proof has an idea and a logical packaging (direct, contrapositive, contradiction). Variants are grouped under one idea.
+- **H7.** Ways of making definitions and conjectures are seen and practised, as proving techniques are.
+- **H8.** The library keeps finding new proofs and simplifying old ones, so the route from any learner to any theorem gets shorter. Who or what produced a proof does not matter. New results may be contributed to research where that is welcome.
+- **H9.** The library shows unity where mathematics is unified and invents none where it is not.
+- **H10.** Content lives in git, is validated, is checked against Lean where possible, and is reviewed. Only learner data lives natively in the database. Archē may use external formal libraries and contribute to them.
+- **H11.** There is no drafted canon. The source universe is the union of leading undergraduate and master's programmes, Mathlib, Tau Ceti, Groupprops, the Stacks project, Kerodon, open textbooks, the contents of textbooks in leading series, and the nLab. If the human material proves too messy, work starts from Mathlib, Tau Ceti and free books the owner selects. Everything is written in Archē's own words. Importance is derived from the network, relative to a learner's goals, and any canon is a computed view.
+- **H12.** Archē starts where proofs begin: after the computational courses of the first year or two at an American university.
+
+### Study
+
+- **H13.** There are no courses and nothing is ever completed. A subject is lived with for years.
+- **H14.** Any unit can be studied at any time: from the foundations up, from a target down, or mixed.
+- **H15.** A theorem unlocks when its statement is fully intelligible and at least one proof is within reach. Using a result on trust is a rare exception, mainly for computational, notation-heavy results, and is recorded as a debt.
+- **H16.** Curricula are recommendations computed for a chosen depth, breadth and time, such as the equivalent of an honours degree with extra sections per branch and extra branches. Paths are built with Math Academy's pedagogical principles and others.
+- **H17.** Progress is recorded on connections between units, not only on units. The system thickens understanding before it extends it, and the learner sets that balance within a recommended band.
+- **H18.** A learner may choose to find some theorems for themselves before being shown them. The system recommends which.
+- **H19.** The hours of study are spent in Archē itself. The interface stays out of the way, and the learner can always choose what to study.
+- **H20.** When a learner enters a proof, the system checks it, recognises its techniques and shows other approaches. Over time it notices what the learner leans on and widens their repertoire.
+- **H21.** A learner can upload papers, notes or a reading list, either as evidence of what they know or as a target to reach, optionally by a date.
+
+### The knowledge profile
+
+- **H22.** Archē keeps a faithful picture of each learner's actual, present knowledge, with stated confidence. It starts from what the learner reports and an entrance examination, and is redrawn from their work.
+- **H23.** One engine reads the profile against the library: first to prevent un-learning, then to deepen and further understanding, then perhaps to expand it.
+- **H24.** A learner may make their profile public, perhaps anonymously, so that others with a matching profile can find them and talk away from the platform. This is not a first-release feature.
+
+### Terms and scope
+
+- **H25.** Archē is free to use. AI features that cost money are charged at cost, and the rest runs on donations.
+- **H26.** New application work uses Next.js, Vercel and Neon.
+- **H27.** Mathematics comes first, at full depth. Sibling platforms for other fields may follow, perhaps on a shared architecture, and a standard for syncing a person's records across platforms is extracted from them later. A read-only view of "today across all platforms" is cheap; recommendations that trade off across fields are far harder.
+
+## Proposed by Claude, not yet ruled on
+
+These are hypotheses too, with less standing than those above. Older proposals are listed in the 27 November record.
+
+- There are no points, streaks, leagues or leaderboards, and nothing compares one learner with another.
+- After the entrance examination the profile is drawn only from the learner's ordinary work, and it shows where it does not know.
+- AI is spent when a unit is made, not each time a learner acts, so an ordinary sitting needs no live AI.
+- Content has three visible states: draft, machine-checked, and reviewed by a human.
+- A unit is one thing of exactly one kind. Explanations, worked examples and exercises are attached to units, and a lesson is computed for each learner from what is within their reach.
+- Every connection carries a specific reason that can be checked, and the library can say "no connection is known".
+- The estimated hours between a learner and a theorem are used to choose routes and to judge the library, and are kept out of the learner's daily view.
+- Alternative proofs that are formalised live in Archē's own Lean project, since the upstream libraries keep one proof per result.
+- Gaps on learners' routes to their targets set the order in which the library is built.
+
+## What happens next
+
+Research comes before building. The first deliverables are research reports for the people and agents who build Archē, not for learners.
+
+- **Destination.** One final report, "The fundamental approach", states each principle Archē will be built on, with its evidence and the confidence held in it, and lists what only a prototype can settle. Design of the product starts from that report.
+- **Inclusion test.** A report is in scope only if its answer could change the fundamental approach of the mathematics platform: what is taught, in what units, how it is practised, how understanding is measured, or how the library is made and trusted.
+- **Out of scope for now.** The application stack and sync, an MCP server, the cross-platform standard, sibling platforms, funding and governance, and law.
+- **Kinds of report.** A field survey, a teardown of one existing system, a design question, and a case study that designs the teaching of one topic from end to end.
+- **First case study.** "A finite product of compact spaces is compact", attempted with what is known today, to list every decision that could not be made.
+
+### Fields in scope (draft)
+
+A first scouting report amends this list.
+
+- **A.** The science of learning and memory.
+- **B.** Research on how proof-based mathematics is learned at university level.
+- **C.** Mathematicians' own accounts of understanding, and the teaching traditions that formed them.
+- **D.** Philosophy of mathematical practice: explanation, understanding, and when two proofs are the same.
+- **E.** Formal and structured mathematical knowledge: proof assistants and their libraries, databases of mathematics, and structures other than a graph.
+- **F.** Existing learning systems taken apart.
+- **G.** Measuring understanding: learner models, exercise design at every level, and judging written proofs.
+- **H.** AI in learning: what it helps and harms, and how reliable its explanations and grading are.
+- **I.** Motivation, habit and disciplined study without rewards.
+- **J.** Neighbouring crafts that train technique apart from repertoire, or train people beside stronger machines.
+- **K.** Engineering that constrains the approach: how a learner writes mathematics on a screen, pipelines for AI-written and machine-checked content at scale, and what AI costs at authoring and at use.
+- **L.** The owner's own experience of earlier projects and of Math Academy.
+- **M.** Turning formalised proofs back into explanations for people.
+- **N.** How artists, other creative workers and researchers in the humanities are best taught, and what of that applies to mathematics.
+
+### What every report must meet
+
+1. A summary of at most one page for the owner: the findings, what each means for Archē, the confidence held, what stays unknown, and ideas that had not been considered.
+2. Every claim tied to a source, with a note of what was read in full and what only as an abstract or summary.
+3. Evidence graded by kind (controlled study, observation, expert testimony, our own inference) and by who was studied (school pupils, undergraduates, mathematicians).
+4. A second agent has tried to show each finding wrong, overstated or unsupported, and the report answers its objections.
+
+## Vocabulary
+
+No term in this file is settled, and `GLOSSARY.md` still defines the older model. "Unit" is used here as a neutral word for one thing in the library.

@@ -1,5 +1,20 @@
 # Instructions for agents working in this repo
 
+## Research phase: read this first
+
+Since 29 November 2026 the project is in a research phase. Until this notice is removed, it overrides the rest of this file wherever the two disagree.
+
+- **Do not take a job.** All jobs are retired (`jobs/retired/`). Do not write or edit nodes, courses, viewpoints, the schema or the site.
+- **Read `docs/vision/vision-statement.md` before anything else.** It says what is fixed, what is a hypothesis, which fields are in scope, and how the research runs.
+- **Work only the research task named in your prompt or ticket.** If you were given none, ask the owner what they want.
+- **Research reports live in `docs/research/`.** Each must meet the four criteria under "What every report must meet" in the vision statement.
+- **Keep the owner's personal details out of everything public:** files, issues, pull request text and briefs to other agents.
+- Still run `python3 tools/validate.py` and `python3 -m pytest -q tests` before you commit, and leave both passing.
+
+The sections below describe the older model. They stay for reference.
+
+## The older model
+
 This repo holds the knowledge graph of Archē (arche.academy), an open-source learning platform for "monk-mathematicians". It is content as code: YAML files checked by validators and by Lean. You will usually be running unattended on a scheduled task. A human reviews your pull request later with a small daily budget, so make PRs small and easy to review.
 
 ## Before anything else

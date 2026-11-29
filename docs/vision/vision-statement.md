@@ -103,6 +103,18 @@ An orchestrating session drives the loop once the owner says go. It starts the r
 - **One page for the owner.** The pull request's description is rewritten after every round: the current synthesis summary and one line per report. No round waits on the owner. They merge once, at the end, and steer by commenting on the pull request.
 - **Added fields.** A field the scouting report adds gets a report in the first round if it passes the inclusion test. Additions are listed on the pull request for the owner's veto.
 
+### What the platform allows
+
+Checked on 29 November 2026 against tool descriptions and the Claude Code documentation. Items under "Pilot" are settled by the first two reports.
+
+- **Multi-agent mode in report sessions.** A session started by another session cannot be opted into the multi-agent workflow mode ("ultracode") by its prompt. The owner has agreed to commit the `ultracode` setting in `.claude/settings.json` on `research/wave-1` only, and to have it removed before that branch merges to `main`. If the setting does not take effect, each session does its verification, correction and follow-up with ordinary subagents.
+- **Starting sessions.** The orchestrating session names each report session's repository, starting revision, push branch and model. Each report session gets its own branch.
+- **Waiting.** Nothing wakes the orchestrating session when a report session finishes cleanly. It wakes itself on a timer and polls.
+- **Files survive only if pushed.** A session's machine pauses when idle and can be reclaimed.
+- **Pull requests.** A session can open one if its first prompt asks. An unattended agent may not merge one that no person has approved.
+- **Tickets.** Sub-issues can be created with the tools at hand. Labels cannot, so the owner creates them. "Blocked by" links are written as a line in each ticket.
+- **Pilot.** Whether the committed setting works, whether the orchestrating session may push to the research branch, whether a session's first workflow launch stalls for approval, and how many sessions can run at once.
+
 ### Fields in scope (draft)
 
 A first scouting report amends this list.

@@ -2,7 +2,7 @@
 
 Written on 29 November 2026 from two working conversations between the repo owner and Claude. Where it differs from Part 1 of [the 27 November record](2026-11-27-conversation.md), this file is the later one.
 
-**If you are an agent starting a new session:** do not pick up a job from `jobs/open/`. The specs, glossary, jobs, README and `CLAUDE.md` still describe an older model. The project is in a research phase (see "What happens next"). Work the research ticket you were given, or ask the owner what they want.
+**If you are an agent starting a new session:** do not take a job; all jobs are retired. The specs, glossary and README still describe an older model, and `CLAUDE.md` opens with a notice for the research phase. Work the research task you were given, or ask the owner what they want.
 
 ## In one sentence
 
@@ -85,6 +85,13 @@ Research comes before building. The first deliverables are research reports for 
 - **Kinds of report.** A field survey, a teardown of one existing system, a design question, and a case study that designs the teaching of one topic from end to end.
 - **First case study.** "A finite product of compact spaces is compact", attempted with what is known today, to list every decision that could not be made.
 
+### How the research runs
+
+1. **First, two reports.** A scouting report amends the list of fields below, and says what it added and what it considered and rejected. The first case study produces a list of questions. Both finish before anything else starts, and they show what a report costs.
+2. **Then one report per field,** all at once, together with two design questions the owner marked critical: how written proofs can be judged reliably, and how to make effective exercises at every level, starting with forms that need no judging. Each report is produced by an unattended cloud session that runs several agents and includes verification, correction and follow-up.
+3. **Then a loop.** Agents synthesise the findings and do follow-up research that probes one field more deeply with the results of the others. This repeats until the result is satisfactory. The test for "satisfactory" is not yet set.
+4. **The loop ends in a final synthesis.** Only then does a second wave begin: existing systems taken apart, further design questions, further case studies, and an assessment of structures other than a graph. The second wave is planned separately.
+
 ### Fields in scope (draft)
 
 A first scouting report amends this list.
@@ -103,6 +110,10 @@ A first scouting report amends this list.
 - **L.** The owner's own experience of earlier projects and of Math Academy.
 - **M.** Turning formalised proofs back into explanations for people.
 - **N.** How artists, other creative workers and researchers in the humanities are best taught, and what of that applies to mathematics.
+- **O.** Abstraction and concreteness: how steeply a learner should climb from examples to generalisations, whether understanding needs a base of examples, and whether abstraction in turn deepens understanding of the concrete.
+- **P.** Individual differences: whether a learner's cognitive or psychological profile should change what "optimal" means, so that different learners have different best paths through the same library.
+
+O and P pull against each other: if profiles matter, the steepness of the climb may have no single answer.
 
 ### What every report must meet
 

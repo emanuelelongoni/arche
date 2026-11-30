@@ -1,9 +1,9 @@
 <!-- STATE
 Milestone: plan (pushed 30 November 2026, about 22:30 UTC). Session started about 22:15 UTC.
 Done: brief, vision statement, index, case-study questions for J (Q18, Q19, Q22, Q23, Q29, Q67, Q68, Q88, Q161, Q162), scouting sections 1, R and Q read. Baseline validate and pytest pass. Search and PDF download smoke-tested (Linehan 2014 downloaded from the UCC repository and extracted).
-Next: sweep workflow (4 strands, below), then fold sweep notes into this file and push before the deep read.
-Workflow run ids: none yet.
-Ledger: agent runs 0; web searches 1 (main session); refusals 0.
+Sweep workflow launched about 22:35 UTC, run wf_78c91f82-742 (strands S1 chess and Go, S2 music sport martial arts, S3 professions beside machines, S4 puzzle design and problem sheets). Notes are written to the session scratchpad and will be lost if this machine is reclaimed; a fresh session should rerun the sweep.
+Next: fold sweep notes into this file and push before the deep read.
+Ledger: agent runs 4 (sweep, 4 at once); web searches 1 (main session); refusals 0.
 -->
 
 # Field J report

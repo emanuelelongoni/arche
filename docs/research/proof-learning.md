@@ -1,6 +1,7 @@
 <!-- STATE
-Milestone: first draft (30 Nov 2026, about 19:45 UTC). Session started 17:52 UTC.
+Milestone: first draft (30 Nov 2026, about 18:55 UTC). Session started 17:52 UTC.
 Done: plan; sweep workflow wf_bd7aadef-3bf (5 agents, complete; results in scratchpad sweep.json, source texts under scratchpad sources/C1..C5, not durable); first draft of every section except 8 (objections) and 9 (cost record).
+Attack workflow wf_a43f746f-309 launched 18:58 UTC (six attackers; resume with resumeFromRunId if it stalls).
 Next: attack workflow (separate agents try to break each finding, the summary, the question table and the source labels), then corrections, section 8, section 9, final commit "Field B report: complete".
 If resuming from a fresh session: the source texts are gone; attackers must re-download sources they check, by the URLs in section 7.
 -->

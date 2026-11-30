@@ -1,9 +1,8 @@
 <!-- STATE
-Milestone: first draft (30 November 2026). Session started about 19:25 UTC.
-Done: plan; sweep wf_9986de3f-843 (5 agents); critic of wf_990c3ba2-844 (its corrections are applied in this draft).
-Running: gap-fill agents G1 (difficulty, stuck, another route), G2 (peers at a distance and as judges), S6 (mathematicians and persistence over years) in wf_990c3ba2-844. Places marked [G1], [G2], [G-FINDINGS], [G-SOURCES], [COUNTS], [ATTACK], [COST] are to be filled.
-Next: fold gap-fill in; push; attack by fresh agents (numbers against raw texts; the opposite case; hypothesis mapping; case-study table); corrections; final.
-Agent runs so far: 6 done (5 sweep, 1 critic), 3 running.
+Milestone: draft with gap-fill folded in (30 November 2026, about 21:00 UTC). Session started about 19:25 UTC.
+Done: plan; sweep wf_9986de3f-843 (5 agents); critic and gap-fill wf_990c3ba2-844 (4 agents: critic, G1, G2, S6).
+Next: push; attack by fresh agents (numbers against raw texts; the opposite case; hypothesis mapping and decisions; case-study table and criteria); corrections; final. Places marked Section 10 lists 142 entries: 21 read in full, 76 read in part, 27 abstract only, 6 search snippet only, 9 known only through another source's account, 3 not read., [ATTACK], [COST] are to be filled.
+Agent runs so far: 9.
 Source texts live in the session scratchpad; if lost, the URLs are in section 10.
 -->
 
@@ -15,30 +14,27 @@ Ticket #33, design question R, first research wave. Written on 30 November 2026 
 
 ## 1. Summary for the owner
 
-**What was done.** Nine agents searched and read the evidence in five strands (tutoring, explaining, follow-up questioning, persistence, solitude) and three gaps (difficulty and being stuck, peers at a distance, mathematicians over years). [COUNTS] No source studied the fixed audience.
+**What was done.** Nine agents read the evidence on tutoring, explaining, follow-up questions, persistence, solitude, difficulty and being stuck, peers, and mathematicians. Section 10 lists 142 sources (21 read in full, 76 in part, the rest from abstracts or accounts). None studied the fixed audience. The list the ticket asks for is the table in section 3.
 
 **Findings, and what each means for Archē.**
 
-1. **Explaining to oneself is the best-supported stand-in, and it needs no one** (F2; H20, P3). A 15 to 20 minute training in explaining each line improved undergraduates' understanding of new proofs, and most of the gain remained after 20 days. *Means:* make prompted explanation of proofs one reads a core form of practice beside entering proofs; it needs no live AI. *Confidence:* medium, over days to weeks.
-2. **A listener who answers back has not been shown to add to it** (F3; H20, decision 1). Where a listener helped, a deep follow-up question did the work, and fixed questions did as well as live ones in the one small test. An AI "student" gave adults no gain over reading. *Means:* write deep follow-up questions for each unit when it is made; test a live listener later, against self-explanation. The evidence goes against making it core now. *Confidence:* low to medium.
-3. **Written and checked work can hide what a learner does not understand, and typical tutors miss it too** (F4 to F6; H22, P2, decision 2). Questions asked after the answer have exposed it, but no rate is known. Self-report is weak. *Means:* the profile should claim only what it has seen, and each unit can carry stock follow-up items chosen after the learner's work. The evidence goes against H22's "faithful picture" from written work alone, and against P2 if "ordinary work" excludes such items. *Confidence:* medium that it happens; the rate is unknown.
-4. **Where steps are known in advance, machines came close to human tutors; a checker is not such a tutor** (F1; H20). The human edge appeared on material above the learner's preparation. *Means:* hints written for each proof's expected steps are the measured stand-in; free choice of material too hard is where a person helped. *Confidence:* medium for problem solving, low for proof.
-5. **Company's advantage for an individual's learning is small and conditional** (F9; H24). Undesigned contact added little and offered partners were seldom met; designed tasks added more. *Means:* H24's matched profiles are the weakest form of company; a designed task for two is the supported one. *Confidence:* medium over a course.
-6. **Over a course, a light contact started by someone else keeps a few more learners; over years nothing is measured** (F7, F8; H24, decision 3). Self-directed adults are rarely alone: they use helpers to choose, judge their level and keep going. *Means:* no human role is shown to be needed from the start; a proactive message from the system is cheap and partly supported. *Confidence:* low.
+1. **Explaining to oneself is the best-supported stand-in, and needs no one** (F2; H20, P3). A 15 to 20 minute training in explaining each line improved undergraduates' understanding of new proofs, most of it still there after 20 days. *Means:* make prompted explanation of proofs one reads core practice beside entering proofs. *Confidence:* medium, over weeks.
+2. **A listener who answers back has not been shown to add to it** (F3; decision 1). Where a listener helped, a deep follow-up question did the work; an AI "student" gave adults no gain over reading. *Means:* write deep follow-up questions for each unit when it is made; test a live listener later. The evidence goes against making one core now. *Confidence:* low to medium.
+3. **Written and checked work can hide what a learner does not understand, and typical tutors miss it too** (F4 to F6, F12; decision 2). Questions asked after the answer have exposed it; no rate is known. Self-report is weak. *Means:* the profile should claim only what it has seen, using stock follow-up items chosen after the learner's work. The evidence goes against H22's "faithful picture" from written work alone, and against P2 if such items are not "ordinary work". *Confidence:* medium that it happens.
+4. **Where steps are known in advance, machines came close to human tutors; a checker is not such a tutor** (F1, F11; H20). Learners alone use help and free choice badly. *Means:* a hint ladder for each proof; recommendations the learner chooses among. *Confidence:* medium for problem solving, low for proof.
+5. **Company's advantage for an individual's learning is small and conditional** (F9, F12, F14; H24). Offered partners were seldom met; structured tasks with a facilitator worked better. *Means:* H24's matched profiles are the weakest form of company. *Confidence:* medium over a course.
+6. **Over a course, a light contact started by someone else keeps a few more learners; over years nothing is measured** (F7, F8, F14; decision 3). Self-directed adults use helpers to choose, judge their level and keep going; most mathematics doctoral students had company on offer, yet about four in ten had not finished after ten years. *Means:* no human role is shown to be needed from the start; a message the system starts is cheap and partly supported. *Confidence:* low.
 
-[G-FINDINGS]
-
-**What stays unknown.** Everything over years, including persistence; anything about adults who study mathematics for its own sake; whether a listener helps with proofs; how often written proofs hide misunderstanding; whether an engine can do what helpers did (choose, judge level, keep going).
+**What stays unknown.** Anything over years, including persistence; anything about adults who study mathematics for its own sake; whether a listener helps with proofs; how often written proofs hide misunderstanding; whether an engine can do what helpers did.
 
 **Ideas that had not been considered.**
 
-- Stock follow-up items, written with each unit and chosen after the learner's work: questioning that depends on the answer, with no live AI.
+- Stock follow-up items, written with each unit and chosen after the learner's work: questions that depend on the answer, with no live AI.
 - A short training in explaining proofs as the first thing a learner does.
-- Studying in the expectation of explaining: explaining afterwards helped mainly when it was expected.
-- Feedback on the learner's written explanation, short of a conversation.
-- An answer-dependent interview by a mathematician, on a sample of learners, as the outside check on the profile.
+- Studying in the expectation of explaining, which is when explaining afterwards helped.
+- An interview by a mathematician, on a sample of learners, as the outside check on the profile.
 - A message the system starts, as the cheap part of keeping a learner going.
-- Designed tasks for two learners in place of matched profiles.
+- Structured tasks for two learners in place of matched profiles.
 
 ## 2. Terms, labels and grades
 
@@ -71,15 +67,15 @@ The first column is a job a teacher or partner does. The second says whether Arc
 | Job a teacher or partner does | Do the library and checker already do it? (our inference) | Best-evidenced stand-in | Evidence: kind, who, strength | Longest horizon measured |
 |---|---|---|---|---|
 | **1. Catching an invalid step** | **Yes, for proofs entered formally**: the checker (H20). For proofs typed in prose, only with a judge (case study F7). | The checker itself. | C (reviews of tutoring systems); school pupils and undergraduates on problems with known steps. Step-level feedback near a human tutor (0.76 against 0.79). No study of a proof checker's own effect. **Medium for problems, none for proof** (F1). | A course |
-| **2. Giving the next hint when stuck** | **No.** H20 names no hints; the case study left help for a stuck learner open (Q118). | Hints written for each proof's expected steps when the unit is made. [G1] | C, T; school pupils and undergraduates. Hints are what the tutoring review credits; in a logic-proof tutor they made finishing three times likelier (known second-hand). **Medium for problems, low for proof** (F1, F11). | A course |
+| **2. Giving the next hint when stuck** | **No.** H20 names no hints; the case study left help for a stuck learner open (Q118). | Hints written for each proof's expected steps when the unit is made, ending in the step itself, offered so that they do not replace the learner's own explanation. | C, T; school pupils and undergraduates. Hints are what the tutoring review credits; in a logic-proof tutor they made finishing three times likelier (known second-hand). Many learners alone skip through hints or avoid them, and help on demand undermined self-explanation prompts. **Medium for problems, low for proof** (F1, F11). | A course |
 | **3. Making the learner say the argument in their own words** | **No.** H20 asks for proofs to be entered, not explained. | Prompted self-explanation, with a 15 to 20 minute training. | C; undergraduates reading proofs, and school pupils to undergraduates in a meta-analysis (g = 0.55; d = 0.35 for proofs at 20 days). **Medium** (F2). | Days to weeks |
 | **4. Asking the follow-up question** | **No.** | Deep follow-up questions written for each unit when it is made; a live listener that answers back is the untested alternative. | C, small; middle-school pupils (fixed questions beat none over three days); other: online adults (a language-model "student" no better than reading). **Low** (F3, F5). | Days |
 | **5. Noticing what written work hides** | **In part.** The checker removes invalid proofs (an answer key could be matched by pattern; a checker cannot). It does not catch a learner who passes every required item but fails a neighbouring question. | Stock follow-up items chosen after the learner's work; an answer-dependent interview, by a person at cost, on a sample. | O, T; cases (one pupil), practitioners (selected Moscow pupils), undergraduates' own reports. Typical tutors do this badly too. **No stand-in tested; no rate known** (F4, F5, F6). | A course (testimony) |
-| **6. Setting the difficulty and choosing what next** | **In part, on paper.** H16, H22 and H23 give it to an engine. | Adaptive choice of the next item from previous answers. [G1] | C, O; college and school students on procedural algebra (predicts a held-out item, r ≈ 0.67). The one human advantage over a machine tutor was on material above the learner's preparation. Self-directed adults got this from helpers. **Low to medium** (F1, F5, F8, F11). | One sitting to a course |
-| **7. Showing another route** | **Yes, as worded.** H5 gives many proofs; H20 shows other approaches. | The library itself. [G1] | [G1] (F11). Guidance a learner no longer needs can hurt (F10). | [G1] |
+| **6. Setting the difficulty and choosing what next** | **In part, on paper.** H16, H22 and H23 give it to an engine. | An engine that recommends, with the learner choosing among its recommendations. | C, O; college students and vocational students: free choice alone adds about nothing (g = 0.05) and drifts to the easy and massed; adaptive selection helped in one small study. Adaptive assessment predicts a held-out procedural item (r ≈ 0.67). The one human advantage over a machine tutor was on material above the learner's preparation. Self-directed adults got this from helpers. **Low to medium** (F1, F5, F8, F11). | One sitting to a course |
+| **7. Showing another route** | **Yes, as worded.** H5 gives many proofs; H20 shows other approaches. | The library itself, with a prompt to compare the learner's proof with another. | C; school pupils in grades 7 and 8: comparing methods raised flexibility, but always with a partner and a teacher; a year-long trial relying on teachers had no effect. Guidance a learner no longer needs can hurt (F10). **Low for a learner alone** (F11). | Weeks to a school year |
 | **8. Filling the gaps between problems** | **In part, untested.** H3's "where else" and P6's stated connections aim at it. | None tested. | T only: the Moscow teachers name it as a main aim of the oral defence. **No evidence for any stand-in.** | None |
 | **9. Keeping the learner going** | **No.** | A proactive message the system starts; hints (which raised finishing); a designed task for two. | C (one randomised trial, quasi-experiments); other: adult distance students and online-course learners. 2 to 5 more in 100 kept over one course. **Low; nothing over years** (F7, F8). | A year |
-| **10. Company: someone to talk mathematics with** | **No.** H24 defers it and leaves the talk off the platform. | Matched learners (H24); a designed task between two learners. [G2] | C; school pupils to undergraduates, online-course learners. Undesigned contact adds little and is seldom taken up; designed activity adds more (g ≈ 0.5). **Medium for a course; unknown for the audience** (F9, F12). | A course |
+| **10. Company: someone to talk mathematics with** | **No.** H24 defers it and leaves the talk off the platform. | A structured task for two or a small group, with a facilitator who does not give answers; not open matching (H24). | C; school pupils to undergraduates, online-course learners. Undesigned contact adds little and is seldom taken up (about 6 to 7% of offered pairs met); designed activity adds more (g ≈ 0.5). Among research mathematicians company is valued and has costs. **Medium for a course; unknown for the audience** (F9, F12, F14). | A course |
 
 **Reading the table.** Two jobs are done, or largely done, by the library and checker as worded: catching an invalid step (the checker) and showing another route (H5, H20). Two have a solitary stand-in with good short-term evidence: saying the argument in one's own words (prompted self-explanation) and, in part, setting the difficulty (an adaptive engine; see the row). Three have no stand-in with evidence: noticing what written work hides, filling the gaps between problems, and keeping the learner going over years. The follow-up question sits between: a fixed follow-up written when the unit is made has some support; one that adapts to the learner's own argument has none yet, and would need live AI.
 
@@ -203,19 +199,49 @@ Against solitude: social loafing (d = 0.44) vanishes for valued tasks (−0.10) 
 
 **Confidence.** Low for transfer to mathematics.
 
-### F11. [G1: difficulty, being stuck, another route]
+### F11. Setting the difficulty, being stuck and seeing another route: a machine can carry most of each, but learners alone use choice and help badly, and comparison was tested only with company
 
-[G1FINDING]
+**Setting the difficulty.** Learners who choose alone choose in predictable, partly harmful ways. College students allowed to drop flashcards they thought they knew recalled less (59% against 63%); 78% did better with spaced study but only 22% thought spacing had helped them (one laboratory programme, minutes per session). Giving learners control of what they study adds about nothing on average (g = 0.05, 18 studies, abstract only; a second meta-analysis of adult training says "no different", abstract only). Choosing tasks by an adaptive rule helped: vocational students whose tasks were fitted to their competence scored higher a week later (about d = 0.7 by the sweep agent's calculation), though they also trained about 40 minutes longer. Letting the learner choose among tasks the program had preselected raised involvement but not scores.
 
-### F12. [G2: peers at a distance and as judges]
+**Being stuck.** In tutoring systems for school geometry, many learners use help badly: 68% of intermediate hint levels were viewed for under a second, and after three errors on a step only 34% of next actions were hint requests. Teaching help-seeking changed behaviour over months but not learning, in two studies. Help on demand undermined self-explanation prompts when both were offered (known through a review). Being stuck is not only a cost: struggling on a problem before being taught gave g = 0.36 on conceptual knowledge and transfer (53 studies, hours to a few days, mostly school pupils; 0.28 for undergraduates), and none on procedures. Its effects were larger when instruction built on the learners' own attempts and with group work, both usually supplied by a teacher or peers; in short interventions, individual work did better. No source says how long to leave a learner stuck.
 
-[G2FINDING]
+**Another route.** Comparing two solution methods side by side raised pupils' flexibility, and their conceptual knowledge when they already knew one method (grades 7 and 8, two-week retention). Every positive study had pupils in pairs and an adult closing the lesson, so comparison by a learner alone is untested. In a year-long trial that relied on teachers to bring the materials in (76 teachers, 1,367 pupils), use was low and there was no overall effect.
+
+*[C (experiments and meta-analyses) and O; school pupils, other: college students in laboratory sessions, vocational students; minutes to one school year; H14, H16, H18, H19, H20, H23, P3; KornellBjork2007, Karich2014, Carolan2014, Corbalan2008, Aleven2016, RollHelpTutor2010, SinhaKapur2021, RJStar2009, RJStarDurkin2017]*
+
+**What it means for Archē.** Setting the difficulty needs no person: an engine that recommends, with the learner free to choose among its recommendations, is what the evidence supports (H16, H19, H23). Free choice alone is not. Help for a stuck learner should be a ladder written for each proof, with the last rung showing the step, and it should not sit beside the self-explanation prompts in a way that lets it replace them (P3). Showing another route (H5, H20) is the job the library does as worded, but the evidence that comparison helps comes from pupils with a partner and a teacher; a prompt to compare the learner's own proof with another is our proposal, untested alone.
+
+**Confidence.** Medium on learners' biased choices and help use, over sittings to months. Low on proof.
+
+### F12.Peers can judge written work roughly, but much of the signal is presentation; offers to meet are seldom taken up; what worked was structured and facilitated
+
+**Found.** First-year mathematics undergraduates comparing pairs of each other's written explanations of a calculus concept ranked them in fair agreement with experts (r = 0.77; 193 students, one week). But people who had never studied calculus reached r = 0.64, and script length alone correlated 0.45 with the experts' ranking. Expert rankings of 40-word summaries of a proof were reliable (median r = 0.73) but agreed only weakly with a proof-comprehension test (r = 0.28; 143 real-analysis students). In a computer-science course with proofs, peer graders often gave full marks to wrong solutions because "many reviewers miss the error". Peer assessment helps the assessor's own learning a little (g = 0.31), not detectably more than self-assessment (g = 0.23) (abstract only). In massive online courses peers graded close to staff on average (r = 0.73) but marked their own work 7% higher.
+
+Offers of company: about 7% of online learners invited to a one-to-one discussion held one, and the invitation had no measurable effect; randomised study trios in an online chemistry course raised belonging but not, on average, grades (296 undergraduates, 10 weeks). What worked was structured: the Emerging Scholars workshops (12 to 20 students on hard problems two or three times a week, with a facilitator who does not answer questions) are coded in a meta-analysis at large effects on achievement and about 0.4 on persistence, from self-selected, mostly quasi-experimental studies of undergraduates. Among research mathematicians, MathOverflow answered 90% of 100 sampled questions, but it assumes a shared research background; the Polymath participants describe learning from each other and also public mistakes, heavy time demands and intimidation of outsiders. No study of Mathematics Stack Exchange or similar sites as places of learning was found.
+
+*[C and O; undergraduates, mathematicians (MathOverflow, Polymath), other: online-course learners; one week to a term; H20, H22, H24, P1, P2; JonesAlcock2014, Davies2020, Sajjadi2016, Double2020, Kulkarni2013, Zhang2017, Zhou2023, HsuMurphyTreisman2008, Springer1999, MartinPease2013, PolymathRetro2014]*
+
+**What it means for Archē.** Peers are weaker than the checker at catching errors in proofs, and peers' judgements of written work partly reward presentation, which is further evidence against judging understanding from written work alone (decision 2). Peer comparison sits uneasily with P1. If company is offered, the supported form is a structured, facilitated task, not open matching (H24).
+
+**Confidence.** Medium for undergraduates over a week to a term. Unknown for the audience.
 
 ### F13. Nothing studied the fixed audience
 
 No source in this report studied adults who study proof-based mathematics for years for their own sake, alone or with others. Searches for adults learning mathematics on their own found none. The nearest populations are self-directed adults in other domains, distance and open-university students, online-course learners, adult chess players, and mathematics undergraduates reading short proofs. Every inference to the audience is ours.
 
 *[I, from failed searches; all strands]*
+
+### F14.Among mathematicians, company is on offer and valued, yet many leave; nothing links contact to persistence over years
+
+**Found.** In the Council of Graduate Schools baseline, 57% of doctoral entrants in mathematics and the physical sciences (combined; 3,043 entrants, 1992 to 1995) had completed within ten years; the rest includes some still enrolled. Doctoral programmes offer advisers, seminars and cohorts, so company on offer is not sufficient for persistence (our inference); against this, studies of mathematics doctoral students argue that many who leave never had that company in practice (abstracts only). In a survey of 1,117 science and engineering doctoral students, loneliness went with intent to quit (β = 0.45), but the 83 mathematics students reported the least loneliness on three of four scales; the outcome is intention, not leaving. Of 70 research mathematicians interviewed in 1997, only 4 worked only alone; they valued collaboration ("you feel much less isolated") and named its costs (aggressive seminars, competition, doubt that people with almost identical knowledge gain from each other). Mathematicians reading proofs alone test them against examples and break them into parts (9 and 10 mathematicians, one sitting each).
+
+The only controlled comparison of a year or more found was in another domain: older adults kept up exercise better at home, with remote contact by telephone, than in a scheduled group class, at one and two years (357 and 269 adults; abstracts only).
+
+*[O and T, plus one cross-domain controlled trial; mathematicians, other: mathematics and physical-science doctoral students, science and engineering doctoral students, older adults exercising; years; H20, H22, H24, P1; CGS2008, Stoa2022, Herzig2004, Golde2005, Burton1999, WeberMejia2011, WilkersonJerde2011, King1991, King1995]*
+
+**What it means for Archē.** For decision 3, the nearest long evidence points neither way: company on offer did not keep most doctoral students, and the one long trial favoured practice alone with light remote contact over a scheduled group. Matching learners with "almost identical knowledge" (H24's matching profiles) is the case the mathematicians doubted. Mathematicians' own solitary strategies (test against an example, break into parts) are prompts a library can give.
+
+**Confidence.** Low.
 
 ## 5. The three decisions
 
@@ -277,22 +303,22 @@ R is not in the case study's index by field (its section 5.14), so the questions
 |---|---|---|---|
 | Q29 | When to push against what a learner leans on | answers in part | Guidance a learner no longer needs hurts (F10); other routes on request or when new to the learner. |
 | Q51 | What to say when a learner chooses against the recommendation | answers in part | Adult self-directed learners value control and resent imposed sequences (F8); experts' tutors set the difficulty (F10). One line of reason, not insistence, fits both (our inference). |
-| Q73 | Telling a hard exercise from an impossible one | [G1] | |
+| Q73 | Telling a hard exercise from an impossible one | answers in part | Being stuck before instruction helped conceptual learning (F11), so a hard item is not only a cost; a machine-detectable signal of being stuck too long exists for step-based practice only. Nothing tells hard from impossible for a proof. |
 | Q80 | Does the profile ever say "understands"? | answers in part | Not from written work alone (5.2). |
 | Q81 | What a learner sees of the profile | answers in part | Practitioners give no marks to keep the talk from becoming an examination (F4); a rating "may demotivate the weaker half" (Kovaldji2015). Bears on P1. |
 | Q86 | Is practice the same stream as measurement? | answers in part | When the follow-up is an examination, learners prepare differently and some feel it unfair (F4). |
 | Q88 | Does a valid proof by another route say anything about a technique not chosen? | does not bear | |
 | Q90 | May a self-assessed item move an entry beyond "reported"? | answers | No: self-report is weak evidence (F6). |
-| Q91 | Are time and hints evidence? | answers in part | Hints raised persistence in a logic tutor (F1); [G1 on help-seeking]. |
+| Q91 | Are time and hints evidence? | answers in part | Hints raised persistence in a logic tutor (F1). Raw hint use goes with lower learning through who asks, so hints are evidence only through a model, not as a count (F11). |
 | Q109 | Enough learners for pooled estimates | does not bear directly | Uptake of offered company is low (F9), so anything that needs pairs of learners will need many learners. |
 | Q116 | Who sets the standard of rigour for a learner's proof | answers in part | In the Moscow sheets the teacher sends proofs back for rework and teaches the pupil "to speak and to write" (F4); a checker can hold a fixed standard, but no evidence says which standard helps learning. |
 | Q117 | Default work on a proof first met | answers in part | Prompted self-explanation, with a short training, has the best evidence for reading proofs (F2). |
-| Q118 | Help for a learner stuck alone without live AI | answers in part | Hints written for expected steps are the measured stand-in for a tutor (F1); [G1]. |
+| Q118 | Help for a learner stuck alone without live AI | answers in part | Hints written for expected steps are the measured stand-in for a tutor (F1); learners alone use help badly, a last hint that shows the step is needed to get unstuck, and help on demand can displace self-explanation (F11). |
 | Q119 | Recording a specific false belief | answers in part | Even tutors rarely diagnose specific misconceptions (F4); a wrong option designed to point to one belief is a stand-in that needs no person. |
 | Q126 | Recourse when a check rejects a correct answer | does not bear directly | |
 | Q130 | What to hide from a learner who means to find a result | answers in part | Discovery without guidance is worse for beginners, and a naive peer does not help (F2, F9); problems set after an explanation can help (Evans2022). Bears on H18. |
 | Q138 | Kinds of sitting | answers in part | A paid sitting with a listener or judge, beside ordinary sittings, is the form the evidence leaves open (5.1). |
-| Q147 | What the learner is shown after an answer | [G1] | |
+| Q147 | What the learner is shown after an answer | does not bear directly | The evidence here is on hints and on feedback on explanations (F3, F11), not on what to show after an answer. |
 | Q148 | Keeping a learner's own writing | answers in part | Feedback on the learner's written explanation helped in two studies (F3); that needs the writing kept. |
 | Q159 | Commentary written for a proof, or generic prompts | answers in part | Generic training to explain each line helped and lasted 20 days (F2); the case study's own reading found line-by-line commentary no better and retained worse. |
 
@@ -307,7 +333,7 @@ R is not in the case study's index by field (its section 5.14), so the questions
 
 ## 9. What was left out, and follow-ups
 
-**Not covered.** Books were not read. Non-English sources were limited to two Russian texts on the Moscow problem sheets. The literature on peer tutoring in schools, on mentoring, on communities of practice and on havruta paired study was not searched beyond the scouting report. The motivational work of expert tutors (Lepper) was not read. Mathematicians' own accounts of learning alone or with others are left to C.
+**Not covered.** Books were not read. Non-English sources were limited to two Russian texts on the Moscow problem sheets. The literature on peer tutoring in schools, on mentoring, on communities of practice and on havruta paired study was not searched beyond the scouting report. The motivational work of expert tutors (Lepper) was not read. Mathematicians' own accounts of learning alone or with others are left to C. Four strands the completeness critic named were not searched: how well learners notice their own gaps (the illusion of explanatory depth, calibration of judgements of understanding), which is the solitary stand-in for noticing; undergraduates' validation of proofs; feedback by language models on mathematical proofs; and price or other commitment devices (H25). Studies of Mathematics Stack Exchange and similar sites as places of learning were searched for and none was found.
 
 **Sources that matter and could not be read**, for the owner to fetch: Bernard2009 (the ticket's starting point; abstract only), VanLehn2011 (known through its author's slides), Alcock2020 (whether solitary or collaborative study predicts attainment in undergraduate mathematics; result unknown), Simpson2004 (the design of the phone-call trials), Iannone and Simpson 2012 (outcomes of oral assessment in mathematics), Nokes-Malach and others 2015 (when collaboration helps), Lepper and Woolverton 2002 (what expert tutors do for motivation), Mejía-Ramos and others 2012 (assessing proof comprehension).
 
@@ -446,7 +472,64 @@ Sources are grouped by strand. "Relied on; full text not read" flags a source th
 | Laursen2014 | Laursen, S. L., Hassi, M.-L., Kogan, M., & Weston, T. J. (2014). Benefits for women and men of inquiry-based learning in college mathematics. *JRME* 45(4). | abstract only | not relied on |
 | NokesMalach2015 | Nokes-Malach, T. J., Richey, J. E., & Gadgil, S. (2015). When is it better to learn together? *Educational Psychology Review* 27, 645–656. | not read | the main review of when collaboration helps; the owner may wish to fetch it |
 
-[G-SOURCES]
+### 10.6 Difficulty, being stuck and another route
+
+| Key | Source | How read | Flag |
+|---|---|---|---|
+| KornellBjork2007 | Kornell, N., & Bjork, R. A. (2007). The promise and perils of self-regulated study. *Psychonomic Bulletin & Review* 14(2), 219–224. | read in full | |
+| MetcalfeKornell2005 | Metcalfe, J., & Kornell, N. (2005). A region of proximal learning model of study time allocation. *Journal of Memory and Language* 52, 463–477. | read in part | not relied on |
+| BjorkDunloskyKornell2013 | Bjork, R. A., Dunlosky, J., & Kornell, N. (2013). Self-regulated learning: beliefs, techniques, and illusions. *Annual Review of Psychology* 64, 417–444. | read in part | |
+| Karich2014 | Karich, A. C., Burns, M. K., & Maki, K. E. (2014). Updated meta-analysis of learner control within educational technology. *Review of Educational Research* 84(3). | abstract only | relied on; full text not read |
+| Carolan2014 | Carolan, T. F., Hutchins, S. D., Wickens, C. D., & Cumming, J. M. (2014). Costs and benefits of more learner freedom. *Human Factors* 56(5). | abstract only | relied on; full text not read |
+| Corbalan2008 | Corbalan, G., Kester, L., & van Merriënboer, J. J. G. (2008). Selecting learning tasks: effects of adaptation and shared control on learning efficiency and task involvement. *Contemporary Educational Psychology* 33(4), 733–756. Author version. | read in part | |
+| Aleven2003 | Aleven, V., Stahl, E., Schworm, S., Fischer, F., & Wallace, R. (2003). Help seeking and help design in interactive learning environments. *Review of Educational Research* 73(3), 277–320. | search snippet only | not relied on |
+| Aleven2016 | Aleven, V., Roll, I., McLaren, B. M., & Koedinger, K. R. (2016). Help helps, but only so much. *International Journal of Artificial Intelligence in Education* 26, 205–223. Third-party copy of the published PDF. | read in full | |
+| RollHelpTutor2010 | Roll, I., Aleven, V., McLaren, B. M., & Koedinger, K. R. (2011). Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system. *Learning and Instruction* 21(2). Author manuscript. | read in part | |
+| Roll2014 | Roll, I., Baker, R. S., Aleven, V., & Koedinger, K. R. (2014). On the benefits of seeking (and avoiding) help in online problem-solving environments. *Journal of the Learning Sciences* 23(4), 537–560. | read in part | |
+| Baker2004 | Baker, R. S., Corbett, A. T., Koedinger, K. R., & Wagner, A. Z. (2004). Off-task behavior in the Cognitive Tutor classroom: when students "game the system". CHI 2004. | read in part | |
+| SchwormRenkl2006 | Schworm, S., & Renkl, A. (2006). Computer-supported example-based learning: when instructional explanations reduce self-explanations. *Computers & Education*. | known only from another source's account (Aleven2016) | relied on (one sentence) |
+| SinhaKapur2021 | Sinha, T., & Kapur, M. (2021). When problem solving followed by instruction works: evidence for productive failure. *Review of Educational Research* 91(5), 761–798. | read in part | |
+| Zhang2019 | Zhang, C., and others (2019). Early detection of wheel-spinning. ERIC ED594575. | read in part | not relied on beyond the definition |
+| RJStar2009 | Rittle-Johnson, B., & Star, J. R. (2009). Compared to what? *Journal of Educational Psychology* 101(3), 529–544. Author manuscript. | read in part | |
+| RJStarDurkin2017 | Rittle-Johnson, B., Star, J. R., & Durkin, K. (2017). The power of comparison in mathematics instruction: experimental evidence from classrooms. In *Mathematical Cognition and Learning* 3, 273–296. Author manuscript. | read in part | |
+| RJStarDurkin2020 | Rittle-Johnson, B., Star, J. R., & Durkin, K. (2020). How can cognitive science research help improve education? *Current Directions in Psychological Science*. Author manuscript. | read in part | |
+| Durkin2017 | Durkin, K., Star, J. R., & Rittle-Johnson, B. (2017). Using comparison of multiple strategies in the mathematics classroom. *ZDM* 49. | not read | not relied on |
+
+### 10.7 Peers at a distance and as judges
+
+| Key | Source | How read | Flag |
+|---|---|---|---|
+| JonesAlcock2014 | Jones, I., & Alcock, L. (2014). Peer assessment without assessment criteria. *Studies in Higher Education* 39(10), 1774–1787. Accepted manuscript. | read in full | |
+| Davies2020 | Davies, B., Alcock, L., & Jones, I. (2020). Comparative judgement, proof summaries and proof comprehension. *Educational Studies in Mathematics* 105, 181–197. | read in part | |
+| JonesSwanPollitt2015 | Jones, I., Swan, M., & Pollitt, A. (2015). Assessing mathematical problem solving using comparative judgement. *IJSME* 13. | known only from another source's account | not relied on |
+| Double2020 | Double, K. S., McGrane, J. A., & Hopfenbeck, T. N. (2020). The impact of peer assessment on academic performance: a meta-analysis of control group studies. *Educational Psychology Review* 32, 481–509. | abstract only | relied on; full text not read |
+| Li2020 | Li, H., Xiong, Y., Hunter, C. V., Guo, X., & Tywoniw, R. (2020). Does peer assessment promote student learning? A meta-analysis. *Assessment & Evaluation in Higher Education* 45(2). | abstract only | not relied on |
+| Kulkarni2013 | Kulkarni, C., and others (2013). Peer and self assessment in massive online classes. *ACM TOCHI* 20(6). | read in part | |
+| Piech2013 | Piech, C., and others (2013). Tuned models of peer assessment in MOOCs. EDM 2013; arXiv:1307.2579. | read in part | |
+| Sajjadi2016 | Sajjadi, M. S. M., Alamgir, M., & von Luxburg, U. (2016). Peer grading in a course on algorithms and data structures. Learning@Scale 2016; arXiv:1506.00852. | read in part | |
+| MartinPease2013 | Martin, U., & Pease, A. (2013). What does MathOverflow tell us about the production of mathematics? arXiv:1305.0904. | read in part | |
+| Tausczik2014 | Tausczik, Y. R., Kittur, A., & Kraut, R. E. (2014). Collaborative problem solving: a study of MathOverflow. CSCW 2014. | read in part | |
+| PolymathRetro2014 | Polymath, D. H. J. (2014). The "bounded gaps between primes" Polymath project: a retrospective. arXiv:1409.8361. | read in part (expert testimony) | |
+| Kloumann2016 | Kloumann, I., Tan, C., Kleinberg, J., & Lee, L. (2016). Internet collaboration on extremely difficult problems. WWW 2016. | abstract only | not relied on |
+| HsuMurphyTreisman2008 | Hsu, E., Murphy, T. J., & Treisman, U. (2008). Supporting high achievement in introductory mathematics courses: what we have learned from 30 years of the Emerging Scholars Program. In *Making the Connection*, MAA Notes 73. | read in part | |
+| FullilovTreisman1990 | Fullilove, R. E., & Treisman, P. U. (1990). Mathematics achievement among African American undergraduates at the University of California, Berkeley. *Journal of Negro Education* 59(3). | abstract only | not relied on |
+| Zhou2023 | Zhou, X., Li, Q., Xu, D., Holton, A., & Sato, B. K. (2023). The promise of using study-together groups to promote engagement and performance in online courses. *Internet and Higher Education* 59, 100922. | read in part | |
+
+### 10.8 Mathematicians and persistence over years
+
+| Key | Source | How read | Flag |
+|---|---|---|---|
+| CGS2008 | Sowell, R., Zhang, T., Bell, N., & Redd, K. (2008). *Ph.D. Completion and Attrition: Analysis of Baseline Demographic Data from the Ph.D. Completion Project.* Council of Graduate Schools. | read in part | |
+| Ma2018 | Ma, T., and others (2018). Admission predictors for success in a mathematics graduate program. arXiv:1803.00595. | read in part | not relied on (its mathematics-only figure is second-hand) |
+| Stoa2022 | Stoa, R. (2022). *Alone again, naturally? Loneliness and performance among STEM graduate students.* MS thesis, Colorado State University. | read in part | |
+| Herzig2002 | Herzig, A. H. (2002). Where have all the students gone? *Educational Studies in Mathematics* 50(2), 177–212. | search snippet only | not relied on; the owner may wish to fetch it |
+| Herzig2004 | Herzig, A. H. (2004). Becoming mathematicians: women and students of color choosing and leaving doctoral mathematics. *Review of Educational Research* 74(2), 171–214. | abstract only | relied on (one clause); full text not read |
+| Golde2005 | Golde, C. M. (2005). The role of the department and discipline in doctoral student attrition. *Journal of Higher Education* 76(6), 669–700. | abstract only | relied on (one clause); full text not read |
+| Burton1999 | Burton, L. Interviews with 70 research mathematicians, reported in *For the Learning of Mathematics* 19(2) (1999) and in an online paper in progress in the *Philosophy of Mathematics Education Journal* 12, which asks not to be quoted; it is paraphrased here. | read in full (the online paper); the journal paper known only from extracts | |
+| WeberMejia2011 | Weber, K., & Mejía-Ramos, J. P. (2011). Why and how mathematicians read proofs: an exploratory study. *Educational Studies in Mathematics* 76(3). Preprint. | read in part | |
+| WilkersonJerde2011 | Wilkerson-Jerde, M. H., & Wilensky, U. J. (2011). How do mathematicians learn math? *Educational Studies in Mathematics* 78(1), 21–43. | read in part | |
+| King1991 | King, A. C., Haskell, W. L., Taylor, C. B., Kraemer, H. C., & DeBusk, R. F. (1991). Group- vs home-based exercise training in healthy older men and women. *JAMA* 266(11). | abstract only | relied on as a cross-domain analogue; full text not read |
+| King1995 | King, A. C., and others (1995). Long-term effects of varying intensities and formats of physical activity on participation rates. *Circulation* 91(10). | abstract only | as above |
 
 ### 10.9 Other reports of this wave
 

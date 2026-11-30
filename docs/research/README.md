@@ -9,7 +9,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [Scouting report: fields missing from the list](scouting.md) | #10 | No wholly new field is needed; one design question is proposed for the owner's veto (R, what must stand in for a teacher and peers), the unit of study (Q) is not added, and 33 sentences amending the briefs of existing letters are offered for veto. |
 | [First case study: a finite product of compact spaces is compact](case-study-finite-products-compact.md) | #11 | A naive end-to-end design of the teaching of one theorem; it lists 165 decisions that could not be made (14 block the design), each a question routed to the fields that might answer it (index in its section 5.14). Only P5 ("one thing of exactly one kind") broke as written; most hypotheses need sharpening. Checked by the orchestrating session on 30 November 2026: meets #11's criteria with minor gaps, and no mathematical error was found. It was committed straight to this branch, not on a branch of its own, but it changed only its one file. |
 | [Field G: measuring understanding](measuring-understanding.md) | #20 | A profile claim is an argument with weak links, best held as dated records and ordered levels, not numbers; one or two items say little; self-judgement is weak and biased upward; no scalable check of a learner's connections exists; forms that need no judge measure narrower facets. Merged 30 November 2026 after a check against #20 (notes for follow-up on the ticket). |
-| [Field B](proof-learning.md) | #15 | No proof layout tested beat plain linear text; learners' sense of understanding tracks real understanding weakly; reading and writing proofs are closely related but distinct skills; mathematicians split on validity, so any judge needs a stated standard; no controlled study runs past about three weeks. Merged 30 November 2026 after a check against #15 (notes for follow-up on the ticket). |
+| [Field B: learning proof-based mathematics at university](proof-learning.md) | #15 | No proof layout tested beat plain linear text; learners' sense of understanding tracks real understanding weakly; reading and writing proofs are closely related but distinct skills; mathematicians split on validity, so any judge needs a stated standard; no controlled study runs past about three weeks. Merged 30 November 2026 after a check against #15 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -20,12 +20,12 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 | Judging written proofs (design question) | #12 | running |
 | Exercises at every level (design question) | #13 | running |
 | A. The science of learning and memory | #14 | running |
-| C. Mathematicians' accounts of understanding | #16 | waiting for a later batch |
+| C. Mathematicians' accounts of understanding | #16 | running |
 | D. Philosophy of mathematical practice | #17 | waiting for a later batch |
 | E. Formal and structured mathematical knowledge | #18 | running |
 | F. The landscape of existing learning systems | #19 | waiting for a later batch |
 | H. AI in learning | #21 | running |
-| I. Motivation, habit and study without rewards | #22 | waiting for a later batch |
+| I. Motivation, habit and study without rewards | #22 | running |
 | J. Neighbouring crafts | #23 | waiting for a later batch |
 | K. Engineering that constrains the approach | #24 | waiting for a later batch |
 | M. Turning formalised proofs back into explanations | #25 | waiting for a later batch |

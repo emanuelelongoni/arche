@@ -1,7 +1,7 @@
 <!-- STATE
-Milestone: first full draft (30 November 2026), written from the sweep and re-read workflow wf_f59def71-2f2 (10 agents, all finished; notes in the session scratchpad, not committed).
-Next: the attack (second agents who did not write the draft try to show each finding wrong), then answers and corrections in section 7, then a check that the corrections appear, then section 9's cost record and the final commit.
-Workflow run ids: sweep+reread wf_f59def71-2f2 (done).
+Milestone: first full draft pushed (30 November 2026); attack running.
+Next: answer every objection in section 7 and correct the body; check that corrections appear; trim the summary to one page; write section 9's cost record; final commit "Field K report: complete" with the state block removed.
+Workflow run ids: sweep+reread wf_f59def71-2f2 (done); attack wf_2127c351-d4e (four attackers; running).
 -->
 
 # Field K report

@@ -7,4 +7,30 @@ Only the orchestrating session edits this file. A report session writes its own 
 | Report | Ticket | Gist |
 |---|---|---|
 | [Scouting report: fields missing from the list](scouting.md) | #10 | No wholly new field is needed; one design question is proposed for the owner's veto (R, what must stand in for a teacher and peers), the unit of study (Q) is not added, and 33 sentences amending the briefs of existing letters are offered for veto. |
-| [First case study: a finite product of compact spaces is compact](case-study-finite-products-compact.md) | #11 | Added to this branch directly by another session. Not yet checked against its ticket by the orchestrating session. |
+| [First case study: a finite product of compact spaces is compact](case-study-finite-products-compact.md) | #11 | A naive end-to-end design of the teaching of one theorem; it lists 165 decisions that could not be made (14 block the design), each a question routed to the fields that might answer it (index in its section 5.14). Only P5 ("one thing of exactly one kind") broke as written; most hypotheses need sharpening. Checked by the orchestrating session on 30 November 2026: meets #11's criteria with minor gaps, and no mathematical error was found. It was committed straight to this branch, not on a branch of its own, but it changed only its one file. |
+
+## Round one
+
+Started on 30 November 2026. Each report is written by its own session on its own branch and is listed in the table above once it is merged. Reports not yet merged:
+
+| Report | Ticket | Status |
+|---|---|---|
+| Judging written proofs (design question) | #12 | running |
+| Exercises at every level (design question) | #13 | running |
+| A. The science of learning and memory | #14 | running |
+| B. Learning proof-based mathematics at university | #15 | running |
+| C. Mathematicians' accounts of understanding | #16 | waiting for a later batch |
+| D. Philosophy of mathematical practice | #17 | waiting for a later batch |
+| E. Formal and structured mathematical knowledge | #18 | waiting for a later batch |
+| F. The landscape of existing learning systems | #19 | waiting for a later batch |
+| G. Measuring understanding | #20 | running |
+| H. AI in learning | #21 | waiting for a later batch |
+| I. Motivation, habit and study without rewards | #22 | waiting for a later batch |
+| J. Neighbouring crafts | #23 | waiting for a later batch |
+| K. Engineering that constrains the approach | #24 | waiting for a later batch |
+| M. Turning formalised proofs back into explanations | #25 | waiting for a later batch |
+| N. The formation of artists and scholars | #26 | waiting for a later batch |
+| O. Abstraction and concreteness | #27 | running |
+| P. Individual differences | #28 | waiting for a later batch |
+| R. What must stand in for a teacher and peers (design question) | #33 | waiting for a later batch |
+| L. The owner's experience (interview) | #29 | waits for the owner; cannot run unattended |

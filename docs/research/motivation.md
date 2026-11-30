@@ -1,8 +1,8 @@
 <!-- STATE
-Milestone: after the attack (30 November 2026, about 23:30 UTC). Session: field I report session, research wave 1, ticket #22.
-Done: plan; sweep (wf_e41892cd-3bb, eight agents); gap-fill (wf_c6d82ca6-4b7, two agents); draft; attack (wf_6b494700-f59, five agents, 116 objections); body corrected.
-Next: section 8 (answers to every objection), section 9 regenerated, section 10; then one agent checks that each correction marked accepted appears in the body; then remove this block and commit "Field I report: complete".
-Scratch notes and downloads live outside the repository and do not survive the machine.
+Milestone: after the attack (30 November 2026, about 23:10 UTC). Session: field I report session, research wave 1, ticket #22.
+Done: plan; sweep (wf_e41892cd-3bb); gap-fill (wf_c6d82ca6-4b7); draft; attack (wf_6b494700-f59, 116 objections); body corrected; sections 8 to 10 written.
+Running: one agent checks that each accepted correction appears in the body.
+Next: fix what the check finds; record it in section 10; remove this block; commit "Field I report: complete" with the cost record.
 -->
 
 # Field I report

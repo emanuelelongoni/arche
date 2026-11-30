@@ -2,7 +2,7 @@
 Milestone: plan (pushed 30 Nov 2026, about 18:00 UTC). Session started 17:52 UTC.
 Done: brief, vision statement, index, case study (summary, 5.1, F1-F13, the 70 questions routed to B, 8.5), scouting (1, 2/Q, 3.1.6-3.1.9, 3.2.7, R) read. WebSearch tested and works. OpenAlex API reachable by curl.
 Next: sweep-and-read workflow over the five clusters below (two agents run at once; machine has 4 CPUs). Then fold notes into this file, push, draft, attack, correct, finish.
-Workflow run ids: none yet.
+Workflow run ids: sweep wf_bd7aadef-3bf (launched 18:05 UTC; five cluster agents, results to be folded in here; resume with resumeFromRunId if it stalls).
 Scratch (not durable): source texts and a manifest go in the session scratchpad under sources/.
 -->
 

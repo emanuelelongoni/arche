@@ -2,7 +2,7 @@
 
 ## Summary for the owner
 
-**What was done.** Agents designed the teaching of one theorem with what is known today, along one chain: one cut of the library and one learner, from the library's record to review. Fourteen parts of a whole design were not attempted (section 3). The attempt logged 165 decisions that could not be made; on 14 of them much else hangs, and the design passed each only by assuming an answer. No learner or mathematician took part; nothing was compiled.
+**What was done.** Agents designed the teaching of one theorem with what is known today, along one chain: one cut of the library and one learner, from record to review. Fourteen parts of a whole design were not attempted. The attempt logged 165 decisions that could not be made; on 14 of them much else hangs, and the design passed each only by assuming an answer. No learner or mathematician took part; nothing was compiled.
 
 **Findings, and what each means for Archē.**
 
@@ -11,16 +11,16 @@
 3. *"One thing of exactly one kind" did not survive one theorem* (F3; H4, P5). Formulations, false statements and logical principles had no settled place. The data model cannot be fixed from H4 and P5 as written.
 4. *Prerequisites belong to proofs* (F4; H5, H15). Under the run's reach rule, "a proof within reach" decided nothing. Unlocking needs a precise rule, and equivalences make cycles.
 5. *No argued rule says where techniques stop* (F5; H3). The technique has no standard name and is also a theorem. H3 needs three rulings.
-6. *Part of H1 could not be measured without a judge* (F6; H1, H22): what a result illuminates, and unprompted choices.
+6. *Part of H1 could not be measured without a judge* (F6; H1, H22): what a result illuminates, and unprompted choices. Unseen instances of a technique are a finite supply that teaching and measurement both spend.
 7. *A proof typed in free prose cannot be checked without a live judge* (F7; H20, P3). Whether judged sittings exist, and any judge is reliable, is open.
 8. *Hours, importance and build order rest on unsourced hours and unfixed units* (F8; P7, P9). Routes of statements and proofs never ask for techniques.
 9. *Outside libraries disagree; none read holds this technique as a unit* (F9; H11). H11's formal fallback is not neutral.
 10. *Six of thirteen neighbouring properties fail for two factors* (F10; H1, H4). The library needs false statements and their witnesses.
 11. *Every explanation of why the theorem holds was one proof's idea* (F11; H5, P5). Computed lessons need a shared vocabulary.
 12. *Agents erred checkably at every stage, not in the stored proofs* (F12; H8, P4). What human review covers must be chosen.
-13. *Most of the learning science leaned on was not about proofs* (F13). Seven of twenty-five claims rest on short-proof studies; none studied mature adults as learners.
+13. *Most of the learning science leaned on was not about proofs* (F13; H16, H22, H23). Seven of twenty-five claims rest on short-proof studies; none studied mature adults as learners. The reports on fields A and B start from that list.
 
-**Held up here:** H5 and P1. Only P5 broke as written; most hypotheses need sharpening (section 6).
+**Held up here:** H5 and P1. Only P5 broke as written; most need sharpening (section 6).
 
 **Confidence.** High on the standard mathematics and on what the pinned Mathlib holds, and that H4, P5 and H15 are under-specified on this theorem. Medium on the anchor counts, the wiki faults and single-agent proofs (8.7). Nothing about how people learn is established.
 
@@ -30,7 +30,6 @@
 - Equivalences make prerequisite cycles, so reach needs a per-learner rule of well-foundedness.
 - A "refuted claim" kind, and a status for statements independent of the usual axioms.
 - A technique stored as a theorem with a use pattern, as Mathlib holds this one.
-- Unseen instances of a technique as a finite resource that teaching and measurement both spend.
 - A database of proofs built from "standard moves", announced elsewhere in 2025, as a source of techniques.
 
 ## Contents
@@ -2372,7 +2371,7 @@ Seven second agents read the assembled report as first committed, each with one 
 - the list of decisions (section 5) (39 objections, ids QU-1 to QU-39);
 - the acceptance criteria, the summary and privacy (34 objections, ids CR-1 to CR-34).
 
-They raised 213 objections: 1 fatal to the claim, 67 needs correction, 52 needs qualification, 93 minor. Each was answered by the agent that revised that part of the report, or, for the summary and section 9, by the session; the session read every answer. 181 were accepted, 30 accepted in part and 2 rejected. Every accepted objection changed the text; the tables below give each objection in short, the response and what was done. A further agent then re-checked every passage of mathematics that the revision changed, and another checked the findings, verdicts and answers against one another (7.9).
+They raised 213 objections: 1 fatal to the claim, 67 needs correction, 52 needs qualification, 93 minor. Each was answered by the agent that revised that part of the report, or, for the summary and section 9, by the session; the session read every answer. 181 were accepted, 30 accepted in part and 2 rejected. Every accepted objection changed the text, in a few cases in a file held by another reviser or by the session; the tables below give each objection in short, the response and what was done. A further agent then re-checked every passage of mathematics that the revision changed, and another checked the findings, verdicts and answers against one another (7.9).
 
 The one objection graded fatal (FA-1) was right: the repository's second route is not the proof that is one idea with the first, under the meaning of "proper" its node names. Finding F2 was rewritten.
 
@@ -2593,7 +2592,7 @@ The one objection graded fatal (FA-1) was right: the repository's second route i
 | MD-20 | overstated, minor | 'The tube at 0 is what the compactness of X supplies' credits compactness with the wrong object: the tube comes from M; compactness makes finitely many tubes suffice. | accepted | Right. The sentence now reads 'Because 0 is a point of X, 𝒲 must cover the slice at 0, and here only M does; its tube absorbs every narrow tube near 0'. |
 | MD-21 | overstated, minor | For continuous f on compact K, uniform continuity passes to unions of subsets by Heine–Cantor itself; what fails is a direct proof of the union clause. | accepted | Right. Now: 'the union clause cannot be verified for uniform continuity on a set without the theorem itself'. |
 | MD-22 | unsupported, minor | Item 7's tolerance may accept (δ, 1/δ), which lies on the boundary /x/ = δ; the item does not say which condition carries the tolerance. | accepted | Right. The check now reads '/x/ < δ strictly and xy = 1 within a tolerance (Q76); the likeliest wrong answer, (δ, 1/δ), must fail'. |
-| SO-12 | inconsistent, minor | The regeneration claim in 3.8 is tagged [assumed, not read; field A], but section 8.5 has no row for it, breaking the legend's promise in 1.3. | accepted | Right. The tag in 3.8 is correct; what is missing is a row in 8.5, which lies outside this batch's files. The orchestrator is asked to add it. |
+| SO-12 | inconsistent, minor | The regeneration claim in 3.8 is tagged [assumed, not read; field A], but section 8.5 has no row for it, breaking the legend's promise in 1.3. | accepted | Right. The tag in 3.8 is correct; a row was missing from 8.5. It was added after the revision round, giving the claim with no source read, and F13's count now says two claims are listed with none read. |
 | SO-14 | unsupported, minor | 'A slogan most sources teach' is a count nobody made; section 8.6 ties the slogan to Tao, Escardó and, at second hand, Hewitt. | accepted | Right. The cell now reads 'a slogan stated by Tao and by Escardó, each in his own words, and at second hand by Hewitt'; 'own words' because the testimony check found Tao writes 'similar to finite sets'. |
 | QU-13 | missing, needs correction | No question asks whether techniques may require techniques and whether their order is editorial, computed or absent; Q111 covers statements only. | accepted | Right. Added Q161: may a technique's must-know list name techniques, and is their order drafted by an editor, computed from tagged proofs, or not kept. 3.7 cites it; citing it in F5 is outside this batch. |
 | QU-14 | wrong, minor | The imported holding of '[0, 1] is compact' cites Q41, on non-logical prerequisites, which does not ask it; Q153 and Q05 are nearer. | accepted in part | In part. Q41 was wrong; it now cites Q05 and Q153. Q05 asks how the layer without units is recorded; Q153's options decide whether a need with no unit can carry a holding. No new question: the two carry both halves. |
@@ -2666,7 +2665,7 @@ The one objection graded fatal (FA-1) was right: the repository's second route i
 | QU-34 | unsupported, minor | Q135's claim that one source changed a tag's wording while its dependants did not follow carries no name, date or evidence grade. | accepted | Right. The arose line now names it: the Stacks project reworded Definition 5.12.1 in 2021, from 'a finite refinement' to 'a finite subcover'; Lemma 5.12.15 and Theorem 5.14.4 kept the old words; the two are equivalent. Tagged [O], one agent's reading. |
 | QU-36 | inconsistent, minor | Q41 option (b) rests on an owner ruling that is not cited; if it stands, Q41 should be narrowed to advice versus profile. | accepted in part | Cited the 27 November record in option (b). Not narrowed: the record rejects only 'abstraction after several instances' as a gate. Whether a measure of proof experience may gate, the question's other example, is not ruled. |
 | QU-37 | missing, minor | 5.14 routes questions only by field, so the two design questions the owner marked critical are not told which questions are theirs. | accepted in part | Right that nothing routed them. 5.1 now names the two design questions and points to 5.11 and 5.9, with Q90, Q43, Q86 and Q87 from other themes. Rows in 5.14 need a change to the build script, left to the orchestrator. |
-| QU-38 | overstated, minor | The contents line says 5.14 indexes by how each question could be settled, but it lists only owner-only and prototype questions. | accepted | Right. 5.1 describes 5.14 exactly, but the contents line overstates. The fix is in the contents file, outside this batch: '5.14 indexes by field, and lists the questions needing only an owner ruling or a prototype'. |
+| QU-38 | overstated, minor | The contents line says 5.14 indexes by how each question could be settled, but it lists only owner-only and prototype questions. | accepted | Right. 5.1 describes 5.14 exactly, but the contents line overstated. The session changed the contents line to "5.14 indexes by field, and lists the questions needing only an owner ruling or a prototype". |
 
 ### 7.8 Objections to sources, conventions and method
 
@@ -2684,7 +2683,7 @@ The one objection graded fatal (FA-1) was right: the repository's second route i
 | SO-18 | overstated, minor | Gowers 2007's 'Used for' label, 'sameness of proofs has no test', overstates a post that calls the question hard and asks readers for examples. | accepted | Right; F2's 'no agreed test' is the defensible wording. The 8.6 label now reads 'sameness of proofs hard to define; no agreed test'; the status already says the comments were not read. |
 | CR-1 | criterion not met, needs correction | Section 7 is empty while the report says in seven places that the attack happened and is answered. | accepted | Right; the first commit preceded the attack by design. Section 7 now prints every objection with its answer, keyed by finding and target. |
 | CR-18 | criterion not met, needs qualification | 1.1 and the summary say section 5 lists every decision that could not be made, yet fourteen of seventeen parts of an end-to-end design were not attempted. | accepted | Right. 1.1 now says section 5 lists every decision met along one chain, for one cut and one learner, and that fourteen parts, listed in section 3's introduction, were not attempted. The summary is outside this batch and is flagged. |
-| CR-21 | inconsistent, minor | The contents list says 'Findings F1 to F12' and section 4 says 'All twelve', but there are thirteen findings. | accepted | Right, and already corrected after the attack: sec-toc.md now reads 'F1 to F13' and section 4's introduction 'All thirteen'. Neither line is in section 1, so nothing changed here. |
+| CR-21 | inconsistent, minor | The contents list says 'Findings F1 to F12' and section 4 says 'All twelve', but there are thirteen findings. | accepted | Right. The contents line now reads "F1 to F13" and section 4's introduction "All thirteen"; both were corrected by the session after the attack. |
 | CR-22 | criterion not met, needs qualification | Section 9.4's "therefore" reads as if the own-branch criterion were met. | accepted | Right. 9.4 now says plainly that the criterion is not met as worded, why, and that the own-name branch can be pushed on the owner's word. |
 | CR-26 | unsupported, needs correction | 8.5 shares one status per unstated source group and some rows have fewer statuses than groups; F2 uses 'read', not one of the five defined words. | accepted | Right. 8.5 now gives every source its own named status, and 8.1 states the convention. F2's '(2009 preprint, read)' should say 'read in full', as 8.3 does; that line is in section 4, so the orchestrator is asked. |
 | CR-29 | criterion not met, minor | The vision statement does not number its proposals, so P1–P9 is this report's own numbering, and a synthesis collecting by number may gather the wrong findings. | accepted in part | Right that the numbers are this report's own: 1.2 now says so, dates the list read, and asks readers to match a P by its text. Numbering the proposals in the vision statement or index belongs to the orchestrating session; flagged. |
@@ -2707,6 +2706,131 @@ Two further agents read the report after the revisers had finished.
 **Consistency.** The other agent checked the findings and verdicts against section 3 and against each other, sampled the revisers' claimed changes in the files, and listed stale cross-references. It found thirty-two problems. Twenty-one were applied by a further agent, one was declined with a reason (a citation of the question on study from a target down was judged still to fit), and the session applied the ten that concerned the summary, the contents, section 9 and the build. The largest was that the summary had not yet been revised at all, and contradicted F2, F3, F5, F6, F7, F9 and F10.
 
 Neither re-check was itself attacked.
+
+### 7.10 What the second agents tried and could not break
+
+Each skeptic also listed what it had tried hard to break and could not. The lists are printed as returned, lightly trimmed. They are the evidence that the mathematics of Appendix A and section 2 was re-derived by a second agent and held, except where an objection above says otherwise. The `[M-here]` results of section 2 and Appendix A not named here, and those first written during the revision, were re-checked once (7.9) but not attacked.
+
+**On the mathematics of section 2 and Appendix A (MP).**
+
+- A.1 (S6): checked n = 0 (Y empty, U = X), the subset form with L (step 6 becomes an inclusion), every step for a hidden choice (𝒱 is defined by a property, only n picks) and for use of contradiction or complements; holds and is constructive.
+- A.2 (proof A): checked that the picks in steps 2 and 6 are finite, that 𝒪 is defined by Separation with no function x ↦ U_x, the empty cases X = ∅ and Y = ∅, and the subset form with x over K and L for Y; holds.
+- A.3 (A′): checked that 𝒱ₓ covers Y via {W}, the intersection of partners, and FC1/FC2; holds (the leftover 'by steps 2 and 3' in step 4 is a trivial slip).
+- Proposition 2.3: re-derived both directions through F(S), checked Y = ∅ and discrete X, and the corollary with S6 and S9 as the outer arrows; holds for every pair (classically) and matches PlanetMath (MA14).
+- A.5 (B0 = S8): checked steps 1–6, that steps 2–5 are A.1 with N = complement of C, and Y = ∅; holds, no choice.
+- PL: checked that continuity is never used, the empty fibre (V = B ∖ f(E) is open because f(E) is closed), K = ∅, and the finite picks; holds. B1 (fibres compact via A.2 steps 1–2, PL with K = X, and K × Y for compact K): holds.
+- S9 test space: checked all topology axioms (∅, T via B = ∅, arbitrary unions, binary intersections via B₁ ∪ B₂), step 3 (Y ∖ B ≠ ∅), step 4 ({∞} open would force Y ∈ ℬ), step 5 (O₀ open via U₀ ∈ ℬ, (Cl)), empty 𝒰 with non-empty Y, and Y = ∅; holds with no choice.
+- B2: checked that α maps boxes onto boxes in both directions and is therefore open and, as a bijection, closed; that p and q are closed by A.5 with compact second factors; π_Z = q ∘ p ∘ α; and that S9 applies to X × Y; holds.
+- C1–C4 and proof C: checked filter/proper/ultra for C1, C2 (n = 0 only when X = ∅, where there is no ultrafilter), C3 (n = 0 gives X ∈ ℱ, properness, UL used once), and C4 (no continuity of the projections used); UL enters only through C3, once; the Zorn chain is confirmed by the session's notes ML8.
+- A.9 (S5): checked that the n-fold box definition is a topology, P(0) on {()}, n = 1 through the one-point X′, continuity of φ including G as an open box, the continuous image of a compact space, and induction over a formula quantifying over all spaces; holds.
+- 2.1 (c) and the circularity under (b): the non-Hausdorff compact space mapped to a point is proper in sense (a) and not in (c); the circularity under (b) is correct; Kuratowski/Mrówka attributions match MA8.
+- 2.2 choice paragraph and the claim that C spends a principle the theorem does not need: confirmed (A, A′, B1, B2 make only finite picks; Herrlich's Theorem 3.4 with C2 provable in ZF gives 'C3 for all spaces ⇔ UL').
+- 2.6 Mathlib table: every line number checked against the saved files and checkout at 6ebcce37 (294, 301, 387, 208, 188, 359, 51, 445, 137, Defs 293 and 357, 1073, 1098, 1163, 1174, 1177, 461, 417, 412, 402, 707, 748, 322, 332, 337, 162, 199, UniversallyClosed 70 and 98, Basic 77, 210, 225, 306, CompactlyGenerated 29, 77, 65, 57, 237); all correct, as are the proof methods ('nine source lines holding eight tactic calls'; `choose` in isCompact_of_finite_subcover and isCompact_pi_infinite; ultrafilters in prodMap, isCompact_preimage and isProperMap_iff_isClosedMap_ultrafilter; T2 + CompactlyCoherent for meaning (b)).
+- 2.6 'one theorem and one instance': grepped the pinned tree for `CompactSpace (.* × .*)` and `IsCompact (.*×ˢ` and found no other product-compactness theorem.
+- 2.6 induction_on 'equivalent to compactness [M-here]': the argument is written out in the session's notes 3.3 and is correct.
+- 2.7 factual claims about the retired nodes: confirmed in graph/nodes (two routes and the IsCompact.prod anchor; S6 anchored to generalized_tube_lemma; the lesson-note wording; Heine–Cantor 'by contradiction with subsequences'; the Lebesgue number lemma inside the converse from sequential compactness). Only the verdict on B2 is objected to.
+
+**On the mathematics inside the design (MD).**
+
+- Appendix B(a) unit-square worked example: every number recomputed in exact rationals (U_x endpoints for x = 7/50, 27/100, 1/2, 19/20; the four overlap inequalities; 19/15 > 1; nine members; (3/10, 9/10) in J_{27/100}; x = 1/20 gives (1/30, 1/15); room x/3; 'a finite part with least index c₀ misses every x ≤ c₀/2'). A 600 × 86 rational grid is fully covered by the nine sets.
+- Appendix B(c) worked counterexample on the hyperbola: r = 1/(|y|+1) gives |xy′| < 1; every V in the family is bounded; (δ/2, 2/δ) lies on H; the intersection of the (−r, r) is {0}. All hold, as does the 3.4 summary.
+- 3.2: all 30 'reasons that can be checked' re-derived against Appendix A (pf-tube's last line, slice pull-back, W_x, A′'s V-cover, the F(W) dictionary, the B2 bases, the C pushforwards, the bridge, the n = 2 case, the induction, the hyperbola's closed set and non-closed projection, the Sorgenfrey antidiagonal, the cube's fₙ, F × K as a finite union of slices). Only the Bolzano–Weierstrass clause objected to. 10 types, 6 marked, 30 rows and 46 units counted.
+- 3.3 lists for thm-product-2, pf-product-2-a, pf-product-2-a-inline (nothing), pf-product-2-c, thm-product-n, pf-product-n-induction, thm-tube, pf-tube, thm-converse-km and pf-converse-km all match A.1, A.2, A.3, A.7 (S9), A.8 and A.9. Nothing missing, nothing extra. The principle column also matches.
+- 3.4 truthfulness table: all eight counterexamples verified ((2,0), (0,1/2), (2,1/2); 1/x with f(0) = 0; z² on the circle; x/2 on [0,1]; hyperbola with id × (ℝ → {∗}), both closed; the cube; N = {−y < x < y} on ℝ × (0,1] forces U ⊆ {0}). The two-projections rectangles miss (1/10, 9/10).
+- 3.6 samples: γ's counterexample (𝒲 = {X × Y}, U_y = (x − 1/n, x + 1/n) ∩ X at y = 1/n) gives U_x = {x}, and every earlier sentence is true. α and β are classified correctly. The closed-graph item works with the point-form tube lemma or the closed projection, with no Hausdorff hypothesis.
+- 3.5 decoy 'assume C compact' is a valid repair with no separation axiom (cover the compact π_Y(C) by finitely many V_y). The critic is right.
+- Appendix C keys for items 1, 2, 3, 5, 6, 9, 10 and 11, and item 4 (i). Each was re-derived: item 3's tags against A.2's six steps; item 6's witnesses; item 11's two translations.
+- Appendix D technique unit: slots, outline, the four-row table, the 'met so far' fillings for pf-tube and pf-product-2-a, the four failures, and the checklist theorem together with its converse to compactness.
+- 3.7 regress count against D4's table: units rows 5, 6, 9; candidates 11–14 and 16; no home 18; packaging 22–28; uses 2, 4, 7, 8, 10, 15, 17, 20, 29–33; others 1, 3, 19, 21: 33 in all. The frequency rule gives 16, of which only the technique passes the five tests. Practice plan has 13 contexts (8 instances, 3 non-instances); 2 are in the cut and 4 need cover proofs. Mathlib claims checked at the pin: compact_open_separated_mul_right by induction_on; induction_on via comk/compl_mem_sets; uniformContinuousAt_of_continuousAt is one-sided with a halving.
+- 3.10 table, all 56 cells re-derived: countable diagonal with strictly increasing n_k; the cube; Novák's diagonal closed and discrete; the U_ℱ arguments for countable compactness and Lindelöf; Sorgenfrey line Lindelöf and paracompact; the Jones-type count of 2^𝔠 into 𝔠; ω₁ × (ω₁ + 1); pseudocompact g with {g < c} by the tube lemma; limit point compact × compact, both cases; ℝ^ℕ and ℕ^ℕ; ℚ ∪ {∞}; uncountable T₁ products not first countable; connectedness via cross sets; Hausdorff. Counts verified: 56 cells, 9 on Terasaka/Novák, 32 'no', 20 unpadded, 6 failing for two factors, 5 rescued. Every Mathlib and Counterexamples name cited in 3.10 and Appendix F exists at rev 6ebcce37.
+- Appendix F rows: cofinite product not cofinite and its dense diagonal; the ℝ × ℕ strip and {(1/n, n)}; box-topology diagonal not continuous; ℕ × indiscrete two-point space limit point compact and not countably compact; hyperbola uses (1)–(5), including the [1, ∞) instance once cut to ℝ × [0,1].
+- Appendix E recall keys: sup U ≤ inf V is necessary and sufficient for open intervals; n = 2, 5, 9 leave exactly (0, 1/9] uncovered.
+- 3.8 and 3.9 arithmetic: 4 and 10 levels of descent; nine units for pf-closed-box-product (via A′); 5 of 7 routes for thm-product-2; 8 of 46 units demanded; 10 and 91 sameness pairs; 24 anchor entries = 4 + 7 + 1 + 6 + 6; 'two and four' missing units for pf-product-2-c.
+
+**On findings F1 to F6 (FA).**
+
+- F1: Mathlib facts. Opened the pinned tree (6ebcce37, 22 Nov 2026). IsCompact.prod (Compact.lean 1073) is the ultrafilter proof; the instance CompactSpace (X × Y) is isCompact_univ.prod; isClosedMap_fst/snd_of_compactSpace (Proper/Basic.lean 332, 337) come from isProperMap_*_of_compactSpace by prodMap and const, not from tubes; generalized_tube_lemma is S7. All confirmed.
+- F1: 'The repository's anchor check confirms only that a name exists'. tools/gen_anchor_check.py writes one '#check @Name' per anchor, and its docstring says it 'only collects names'. Confirmed.
+- F1: '24 anchor entries' and the classes 4/7/1/6/6. Traced to the session's notes ML11 rows 1 to 24; spot-checked isCompact_Icc (a field of CompactIccSpace, exported, Order/Compact.lean 51-55) and instTopologicalSpaceProd (a definition). The classes are defensible, and 'Medium on the anchor counts' is the right confidence.
+- F1: 'the link between the learner's sentence and the formal statement is checked by nothing'. No retired node has status: reviewed (grep count 0), and the anchor check is name-only. Holds for the repository.
+- F2: Proposition 2.3 (Tube(X, Y) iff Proj(X, Y) for every pair, no compactness). Re-derived step by step; correct with classical complements.
+- F2: 'at least three inequivalent meanings of proper'. Checked that the identity from discrete X onto X topologised by 'misses p or co-countable' satisfies (b) (its compact sets are finite) and is not closed (X minus {p} is not closed in the target); (c) is strictly stronger via the closed diagonal. Correct.
+- F2: use of Gowers 2007. The testimony check quotes 'pretty hard to answer satisfactorily'; 'no agreed test' is a fair reading.
+- F2: 'the repository did not hold [the ultrafilter idea]'. Only a lesson note in ts.compact-def mentions ultrafilters; no node proves by them. Holds.
+- F4: 'No two designers computed within reach by the same rule'. Found three distinct rules: D1-09 (recursive, principles declared), D2 REACH (cited units at 'proved'), D6 R0 (must-know list at confidence theta). Holds.
+- F4: H5 held via the closed box's three proofs with different needs. Consistent with 3.1 and 3.3.
+- F4: 'which the retired validator (a cycle is an error) does not give'. tools/validate.py resolves choice groups per viewpoint and then demands a DAG, which indeed cannot accept cycles between alternative proofs. Holds; only the 'nobody stated the rule' and 'not considered before' framings are objected to.
+- F5: the Tricki has no article on the technique. Read the Tricki's article 'How to use compactness', saved by the source check: lists only subsequences, discretisation, and attaining bounds. Holds.
+- F5: 'It has no standard name'. Tao's 'boost the local control to global control' (testimony TE2) is a description of a family of uses, not a name. Defensible as scoped to the sources read.
+- F5: 'in the repository the technique lives in one corner of one course' and the two analysis contexts. Read ts.compact-metric-sequential and the a2 nodes; G3 counts four uses, all in section 3 of IB Topological Spaces. Holds.
+- F6: 'about twenty' unseen instances. Traced to D3 line 414 (fifteen in G3 and six in G4). The count is as stated.
+
+**On findings F7 to F13 and the verdicts (FB).**
+
+- F7, undergraduates' validity judgements: 'about half the time' matches Inglis–Alcock 2012 (18 first-years judged the three clearly flawed proofs valid 9+11+8 = 28 of 54 times; the session's notes). 'Mathematicians split' matches Inglis et al. 2013 (27% valid, 73% invalid). The sample sizes are small but the figures are right.
+- F7, AI-judge studies: the summary 'erring both ways, lenient in some and harsher than human graders in one undergraduate course' matches the session's notes (Petrov, Mahdavi lenient; Mahinpei 2026 harsher; Dekoninck near-human). I found no study of the feared pattern either.
+- F10, mathematics: I re-derived the five rescues by one compact factor with no separation axiom: countable compactness (increasing unions G_n and tubes F(G_n)), Lindelöf, pseudocompactness (g(x) = max over y of |f(x,y)| continuous by a tube argument), paracompactness (locally finite refinement of tube bases, cut by finitely many members), and limit point compactness (both the case where the projection is infinite and the case where a slice holds infinitely many points). All hold. Normality failing via ω₁ × (ω₁+1) is standard. The six properties failing for two factors are correct.
+- F10: 'Of thirty examples recorded, twelve serve three or more uses, and for ten of those what must be known depends on the use' matches 3.10 and Appendix F.
+- F9: 'a second agent re-opening the pages for three of the seven errors' matches Appendix G. π-Base can hold a particular product but cannot state that a property passes to products (3.9, 3.10). Morris is 'all rights reserved'. Statement and proof are kept apart only in ProofWiki, per 3.9's table.
+- F12: each slip listed (three wrong decoys, wrong must-know lists, the mis-described test space, the overstated claim on sequential compactness, two of three 'no connection is known' entries wrong) is in Appendix G or 3.2/3.5.
+- F11: 'four vocabularies' is sourced (the session's notes), though D6 is counted twice.
+- F8: 'sends the learner who wants Heine–Borel in ℝⁿ round the theorem' is mathematically right: pf-closed-box-subdivision does not use thm-product-2.
+- Section 6: every question id cited in the table (Q01–Q130 as listed) exists in section 5.
+- Section 6 P4: D5's count of 'eight different claims' for 'machine-checked' is in that designer's notes, in two places.
+- Section 6 rows H2, H6, H7, H9, H10, H12, H16, H17, H18, H21, H22, H23, H24, H25, H26, P1, P2 and P5: checked each against 3.1–3.10 and the findings and found no contradiction (apart from the scale objection that applies to the whole table).
+- Section 6 H20: the clause 'The standard a proof is checked against was never stated' is justified (Q116; R23 lets omissions pass 'on no stated norm'), so H20 does need sharpening even though 'broke' is not justified.
+
+**On sources, read-status and grades (SO).**
+
+- Invented citations: none found. All 38 DOIs in the report resolve on OpenAlex to the titles, authors and years cited, Doignon–Falmagne included. All 15 arXiv IDs exist with the stated titles and authors (arXiv API): Mahinpei 2026, Rodrigues 2026, Dekoninck, Mahdavi, Petrov, Zhao, Escardó, Thurston, Lipparini, Blass, Mynard, Noble, Piękosz–Wajch, Xu, Raman-Sundström. JSTOR 2309166 is Hewitt 1960, 'The Role of Compactness in Analysis', AMM (OpenAlex).
+- Escardó, 'Lemma 2.4' and '27 May 2009': opened arXiv:2001.06050v1. Lemma 2.4 is the per-pair equivalence (closed projection Z×X→Z iff {z | ∀x (z,x)∈W} open), dated '27th May 2009'.
+- Stacks numbers: fetched tags 005M–005R, 0CY0, 08ZU, 08ZP, 01W1. Theorem 5.17.5 (005R) gives universally closed ⇔ closed with quasi-compact fibres; Definition 5.17.2 (005O) gives Bourbaki-proper, and proper = separated + universally closed; Definition 5.4.1 is separated (diagonal closed); 01W1 adds finite type for schemes. All as cited.
+- PlanetMath 'equivalent formulation of the tube lemma': fetched. (TL) ⇔ (CP) for arbitrary X, Y, with no compactness, as the report says.
+- Herrlich 1997: opened the dml.cz PDF. Theorem 3.3 (Tychonoff for compact spaces ⇔ AC); Theorem 3.4 (Hausdorff case ⇔ every filter in an ultrafilter ⇔ BPI); BPI properly weaker than AC. Matches 8.3.
+- Terasaka 1952: opened the Osaka scan (7 pages). An ℵ0-compact R with R×R not ℵ0-compact; its points are ultrafilters; a transfinite sequence of length ω_f with f = 2^c; footnote on Novák 1950. Matches 3.10 and 8.3.
+- Attributions: opened Clementino–Tholen (introduction: Kuratowski, compact ⇒ proper; Mrówka, necessity), Noble (footnote 5: Kuratowski 1931, Bourbaki, Mrówka 1959), Xu (Lemma 4.10 'Wallace's Lemma'), Piękosz–Wajch (Remark 4.12) and Rodrigues (p. 1, Terasaka and Novák). Consistent with the S8/S9 attribution and with 8.3's read parts.
+- 'Lipparini 2022' against 'arXiv:1303.0815': arXiv metadata says sections 6–7 were published in Rend. Istit. Mat. Univ. Trieste 54 (2022), which matches '§6'. Blass math/9405202 §4 opens by saying the section-1 characteristics equal c under MA.
+- Pinned Mathlib (local clone): commit 6ebcce37 dated 22 Nov 2026, matching lean/lakefile.toml. Compact.lean has 1257 lines (range 985–1257 fits) and Zorn.lean 201 ('1–165 of 201'). IsCompact.prod (1073), generalized_tube_lemma (748), IsCompact.induction_on (77) and isCompact_pi_infinite (1163) all fall inside the stated read ranges. Counterexamples/Omega1Space holds not_normalSpace_Iio_prod_Iic_omega_one and SorgenfreyLine holds not_normalSpace_prod, outside Mathlib/ as stated.
+- Tau Ceti (local clone): commit e159acf dated 29 Nov 2026; README 356 lines; the file listing has 49,848 .lean files.
+- Thurston arXiv math/9404236: opened. Seven numbered conceptions, then '37.', and 'there is no reason for it ever to stop'.
+- Tao Companion draft: opened. 'exhibit properties similar to finite sets (and in particular, they enjoy local-to-global principles)'; 'boost the local control to global control'.
+- Gowers 2025: opened. Dated September 22, 2025, 'generated by standard moves'. Supports 'announced in 2025' and 'read only in its announcement'.
+- Tricki: fetched the home page, 'a static snapshot of the Tricki, as it appeared in Aug 2020', matching 8.4. Gowers 2010 post exists.
+- Clark (2026) and Morris (2024): opened. Clark's PDF is dated September 2026, with sections 3.11, 5.4.2 and 5.6 present. Morris reads 'Version of August 6, 2024' and 'No part of this book may be reproduced', matching 8.4's licence cell.
+- Hodds et al. 2014 row: opened the accepted manuscript. Mathematics undergraduates in three randomised experiments; short proofs; 'C | undergraduates; short proofs' holds.
+- Inglis–Alcock 2012 and Inglis et al. 2013, and F7's figures: opened both. Undergraduates judged the three flawed proofs valid 9, 11 and 8 of 18 times, so 'about half the time' holds. Mathematicians split 29/80 on one calculus proof, so 'split on one elementary proof' holds.
+- Cepeda 2006, 'supports spacing only': opened the eScholarship manuscript. 'insufficient data to say whether they help'; 85% young adults. The row and F13 hold.
+- Roy et al. 2017: opened. Same immediate score, poorer retention after two weeks (2.8 against 1.3 points). The row and F13's e-Proof half hold.
+- Renkl et al. 2000 report and F13's fading sentence: opened the psycharchives PDF. The control was example–problem pairs; near transfer F(1,32) = 4.44, p < .05; far transfer not significant. Ninth-grade Hauptschule pupils. Holds.
+- Skycak draft date: opened the PDF, 'updated 13 August 2026'. Holds; the scope is objected to separately.
+- Abstract-only rows checked against the abstracts (OpenAlex or ERIC, opened): Kerr–Booth (64 children aged 8 and 12, throwing), Kalyuga (a review, no population), Sweller–Cooper (Experiment 1 Y9, Y11 and university; Experiments 2–5 unstated), Große–Renkl (level not stated), Durkin–Rittle-Johnson (grades 4–5, decimals), Rozenblit–Keil ('People'), Mejía-Ramos 2017 (undergraduates, three proofs). The statuses and who-columns are honest.
+- Whether learning-science claims are presented as findings: the leanings in 3.4, 3.6, 3.8, F6 and F11 all carry `[assumed …]` tags with read-status and population, and F13 and the summary say nothing about learning is established. The exceptions are the untagged option costs objected to above (Q56, Q114, Q117, Q128, Q160).
+
+**On the list of decisions (QU).**
+
+- 5.14 by-field index: by script, every row's membership and count (A 46 ... P 9) equals the fields named in the 161 entries; no duplicates within a row; bold marks exactly the 14 entries weighted 'Blocks the design'.
+- 5.14 blocking list (14), owner-ruling-only list (15) and prototype list (95): each equals the weight or settle line of the entries, by script.
+- Phrasing basics: 161 entries, Q01-Q161 each exactly once; every question text ends in '?'; every entry names at least one field (all letters within A-P), a weight, existing hypothesis numbers and a way to settle.
+- 5.1's claim 'did not touch the questions': every primary question text equals its source record (its stored record). The only differences are layer-5 items folded into earlier ones (five entries of the writers).
+- 5.1 layer counts: 135 designer entries (19+22+30+20+23+21 in D1-D6), 107 merged, 23 critic, 19 fold, 12 layer 5 = 161.
+- Field tags in section 3 '[assumed; ...; fields X]' against the fields of the questions cited beside them: all agree (Q56, Q74, Q55, Q86, Q90, Q68, Q69, Q82-Q84, Q26) except Q78 (raised).
+- R1-R7, R9, R12-R20, R22, R23: the cited question does ask the decision assumed (checked one by one); mismatches found only at R21, the [0, 1] holding, D3's facets, the all-draft line and three 'guess' cells (raised).
+- Q41's 'the owner rejected this as a gate' is sourced in the 27 November record (line 58), so not raised as unsupported, only as uncited.
+- No personal detail of the owner appears in section 5 (searched for name and handle).
+
+**On the acceptance criteria, the summary and privacy (CR).**
+
+- Criterion 2, mechanics: I parsed section 5 with a script. There are 161 questions, Q01 to Q161, contiguous with no duplicates. Every one ends in '?', names at least one field, a way to settle it and only valid H/P numbers. The by-field index matches the entries, both in the count per field and in the members. The 14 blocking, 15 owner-only and 95 prototype questions match the 5.14 lists.
+- Criterion 7: F1 to F13 each have a 'Bears on' line whose H and P numbers all exist; every summary item carries its F number and its hypothesis numbers.
+- Criterion 9, privacy: I searched the whole file for the owner's name or login, e-mail addresses and '@', places, employers and institutions, quotations of the owner's words from the 27 November record, and model or vendor names. None found. The only AI term is the generic 'language model'. 'A small daily budget' is the repository's public CLAUDE.md wording. The 'oral-culture self-report' refers to a caveat about the assistant, not the owner. The only relayed instructions ('told to push only to research/wave-1'; 'told to read the vision statement and a sheet of corrections') are operational, not personal.
+- Criterion 8, partly: commit f74d5a5 adds exactly one file (the report) and the working tree is clean. The local own-name branch and research/wave-1 point to the same commit.
+- Criterion 3, structure: the summary has explicit 'Confidence', 'What stays unknown' and 'Ideas not considered before' paragraphs. Its body is 583 words, within the 500 to 600 words of a page if Contents is excluded.
+- Criterion 1, partly: section 3 does carry one cut and one learner from the library record through lesson, items, measurement, technique, routes, one sitting (also Appendix E) and making and review (3.9). Each assumption is marked with an open question number. I found no unnumbered 'assumed' in section 3.
+- Criterion 5, partly: section 8.5 grades each learning-science source by kind and by who was studied, and the '[assumed ...]' tags in sections 3 and 4 carry their population.
+- Summary numbers I checked against the body all hold: 161 and 14 match 5.1 and 5.14; 'thirteen findings' matches section 4; 83, 40, 38 and 40 match F3 and 3.1; 25 claims with 7 on proofs matches the 25 rows of 8.5; 'six properties fail for two factors, the tube lemma rescues five' matches the 3.10 table; 'Mathlib proves the theorem by ultrafilters' matches 2.6 (IsCompact.prod).
+- Summary items 7 (F8), 10 (F11) and 11 (F12) match their findings in substance; I found no overstatement beyond the omitted consequences.
+- Ideas bullets 2 to 7 each have support in the body: refuted claims and statuses (Q07, Q129, 3.10); technique as theorem or use pattern (Q19, 3.7); unseen instances spent (F6, Q68, Q69); a contract of vocabulary (F11, Q124); how an answer was judged (Q143); and a database of motivated proofs, whose post does say 'generated by standard moves' (F5; 8.6 Gowers 2025, read in part).
+- Summary item 1's facts (anchor check confirms only that a name exists; neither taught proof found upstream) match F1 and 3.9.
 
 ## 8. Sources and what was read
 
@@ -2852,7 +2976,7 @@ One cloud session wrote this report over 29 and 30 November 2026. The session or
 | 5. Attack | Seven second agents attacked the assembled report: two on the mathematics, two on the findings and verdicts, one on sources, one on the question list, one on the acceptance criteria and privacy. They raised 213 objections | 7 | 2.1 million | 64 minutes |
 | 6. Revise | Six agents answered the objections in their part of the report and made the changes; one re-checked every changed passage of mathematics; one checked findings, verdicts and answers for consistency; two more applied what those two found. The session answered the objections to the summary and to this section, and read every answer | 10 | 2.9 million | 87 minutes |
 
-Round 3 was cut in two by a usage limit. Nine of its agents stopped before they finished, and the round was resumed about five hours later. Two of the stopped agents had already written complete files, and those were kept. After the restart, the session and every agent it started ran on a different model from the one used before: rounds 1, 2 and the first half of round 3 on the first model, everything after on the second. So the findings were drafted on the first model and revised on the second, and the summary, section 5.1, section 7 and this section were written on the second.
+Round 3 was cut in two by a usage limit. Nine of its agents stopped before they finished, and the round was resumed about five hours later. Two of the stopped agents had already written complete files, and those were kept. After the restart, the session and every agent it started ran on a different model from the one used before: rounds 1, 2 and the first half of round 3 on the first model, everything after on the second. So findings F1 to F12 were drafted on the first model and F13 on the second, all thirteen were revised on the second, and the summary, section 5.1, section 7 and this section were written on the second.
 
 The report is assembled by a script from the section files and from structured records of the questions. The script also checks every question: it must end in a question mark, name at least one field A–P and at least one way to settle it, and cite only hypotheses that exist.
 
@@ -3336,7 +3460,7 @@ The agents who wrote the sections of this report also checked the material they 
 - The draft tagged Tychonoff's need for choice [M-unverified] (now Herrlich 1997) and the Counterexamples library as Mathlib (a separate library).
 - The draft's cells omitted that local and σ-compactness fail only for suitable factors (ℝ^ℕ, ℕ^ℕ), and metrisability only with uncountably many T₁ factors of two or more points.
 
-**sec8-sources.md**
+**Section 8 (sources)**
 
 - The drafts of sections 3.2 and 3.4 tagged compactness of {0, 1}^𝒫(ℕ) [M-unverified]; it is Tychonoff's theorem in the pinned Mathlib, and both now cite [M-formal: Function.compactSpace].
 - The drafts of sections 2.2 and 3.3 (the ultrafilter lemma needs choice) and 3.10 (so does Tychonoff's theorem) tagged [M-unverified]; both claims now cite [M-text: Herrlich 1997].

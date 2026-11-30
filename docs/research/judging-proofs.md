@@ -2,7 +2,7 @@
 Second session, started 2026-11-30 18:28 UTC on claude-opus-5-5 (the first, on claude-fable-5-2, ran about 35 minutes from about 17:50 UTC and was stopped at the owner's direction; its sweep, run wf_c6cfee81-427, was lost with its scratch folder and is not resumable).
 Done: brief, vision statement, index, case study (summary, 1.2-1.3, F6, F7, 5.1, 5.11, Q28, Q77, Q89, Q90, Q99, Q100, Q108, Q118, Q165, 5.14, 8.5-8.7) and scouting (1, 3.1.20, 3.1.22 with sources) read again. Plan kept, with S7 folded into S8 (the exercises report owns the Proof Blocks trials).
 Next: sweep and deep read in two batches (S1-S4, then S5, S6, S8), notes folded into this file after each batch; then draft, attack, corrections.
-Workflow run ids: none yet.
+Workflow run ids: wf_969edf16-f89 (batch 1, S1-S4, started 18:36 UTC; notes in scratch only, so if this session dies before the next push, rerun batch 1).
 -->
 
 # Judging written proofs report

@@ -1,7 +1,7 @@
 <!-- STATE
-Milestone: plan written (30 November 2026). Nothing researched yet.
-Next: run the sweep workflow (five streams below, at most three search-heavy agents at once), fold its notes into a first draft, push; then the attack; then answers and corrections; then the final commit.
-Workflow run ids: none yet.
+Milestone: plan written (30 November 2026); sweep and re-read workflow launched.
+Next: when the sweep returns, fold its notes into a first draft, push; then the attack; then answers and corrections; then the final commit.
+Workflow run ids: sweep+reread wf_f59def71-2f2 (script field-k-sweep; resume with resumeFromRunId in the same session only; a fresh session reruns it).
 -->
 
 # Field K report

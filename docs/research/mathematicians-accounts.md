@@ -2,7 +2,7 @@
 Milestone: revised after the attack (30 November 2026, about 23:10 UTC). Session started 20:28 UTC.
 Done: plan; sweep and deep read (wf_65bfe874-4fb); draft (commit 8d733d5); attack (wf_0bda8dd0-daf, 5 agents, 94 objections; the objections are saved verbatim in commit 5d30b1f); this revision, which answers every objection in section 8 and corrects the body.
 Next: one re-check agent confirms that each correction marked as made appears in the body; fix what it finds; remove this block; final commit "Field C report: complete" with the cost record.
-Workflow run ids: sweep wf_65bfe874-4fb; attack wf_0bda8dd0-daf; re-check not yet launched.
+Workflow run ids: sweep wf_65bfe874-4fb; attack wf_0bda8dd0-daf; re-check running as a single agent from 22:35 UTC (if this session stalls, rerun the re-check against the attack objections in commit 5d30b1f).
 -->
 
 # Field C report

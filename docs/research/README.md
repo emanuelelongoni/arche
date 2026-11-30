@@ -10,6 +10,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [First case study: a finite product of compact spaces is compact](case-study-finite-products-compact.md) | #11 | A naive end-to-end design of the teaching of one theorem; it lists 165 decisions that could not be made (14 block the design), each a question routed to the fields that might answer it (index in its section 5.14). Only P5 ("one thing of exactly one kind") broke as written; most hypotheses need sharpening. Checked by the orchestrating session on 30 November 2026: meets #11's criteria with minor gaps, and no mathematical error was found. It was committed straight to this branch, not on a branch of its own, but it changed only its one file. |
 | [Field G: measuring understanding](measuring-understanding.md) | #20 | A profile claim is an argument with weak links, best held as dated records and ordered levels, not numbers; one or two items say little; self-judgement is weak and biased upward; no scalable check of a learner's connections exists; forms that need no judge measure narrower facets. Merged 30 November 2026 after a check against #20 (notes for follow-up on the ticket). |
 | [Field B: learning proof-based mathematics at university](proof-learning.md) | #15 | No proof layout tested beat plain linear text; learners' sense of understanding tracks real understanding weakly; reading and writing proofs are closely related but distinct skills; mathematicians split on validity, so any judge needs a stated standard; no controlled study runs past about three weeks. Merged 30 November 2026 after a check against #15 (notes for follow-up on the ticket). |
+| [Field O: abstraction and concreteness](abstraction.md) | #27 | No general concrete-to-abstract order is supported; comparing two cases with a prompt beats meeting them apart; concept images can override stated definitions; help should follow present knowledge, and no study tests whether abstraction deepens understanding of the concrete. Merged 30 November 2026 after a check against #27 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -30,7 +31,6 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 | K. Engineering that constrains the approach | #24 | waiting for a later batch |
 | M. Turning formalised proofs back into explanations | #25 | waiting for a later batch |
 | N. The formation of artists and scholars | #26 | waiting for a later batch |
-| O. Abstraction and concreteness | #27 | running |
 | P. Individual differences | #28 | waiting for a later batch |
 | R. What must stand in for a teacher and peers (design question) | #33 | running |
 | L. The owner's experience (interview) | #29 | waits for the owner; cannot run unattended |

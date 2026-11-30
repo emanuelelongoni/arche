@@ -1,7 +1,7 @@
 <!-- STATE
 Second session, started 2026-11-30 18:28 UTC on claude-opus-5-5 (the first, on claude-fable-5-2, ran about 35 minutes from about 17:50 UTC and was stopped at the owner's direction; its sweep, run wf_c6cfee81-427, was lost and is not resumable).
 Done: sweep and deep read, batch 1 (S1-S4, run wf_969edf16-f89) and batch 2 (S5, S6, S8, run wf_c9607685-595); full draft below (summary, sections 1-8, 10 in part).
-Next: the attack (agents that did not write the draft try to show each finding wrong), then section 9 (objections and answers), corrections, section 10 cost record, final commit.
+Running: the attack, run wf_b7cd4a91-1b5 (5 agents, started about 20:37 UTC; objections saved in scratch only; if lost, rerun it on this draft). Next: answer it, then section 9 (objections and answers), corrections, section 10 cost record, final commit.
 -->
 
 # Judging written proofs report

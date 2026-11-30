@@ -16,24 +16,24 @@ Ticket #10, first research wave. Written on 29 and 30 November 2026 by an unatte
 4. **Three findings sharpen hypotheses.**
    - **H11** is under-specified. In the graph of what each Mathlib entry uses, as Lean records it, the most used entries are basic machinery such as equality (one unreviewed preprint), and no measure of importance has been checked against a human list. *Confidence:* low to medium.
    - **H15.** Readers rank their own understanding of texts just read poorly (a correlation of 0.18, where 1 is perfect and 0 none, pooled from 115 mostly laboratory studies, none on proofs), so a self-judged "fully intelligible" is weak evidence. *Confidence:* medium for the result, low for proofs.
-   - **H10 and H20.** In one test set all seven AI judges passed 38% to 75% of proofs that experts had failed. Editors say referees rarely check line by line. A "reviewed" state should say what was checked. *Confidence:* medium.
+   - **H10 and H20.** In one test set all seven AI judges passed 38% to 75% of proofs that experts had failed. Editors say referees of research papers rarely check line by line; carrying that over to textbook-level units is our inference. A "reviewed" state should say what was checked. *Confidence:* medium.
 
-**What stays unknown.** No study of the fixed audience was found: adults who study proof-based mathematics for years for its own sake. Almost nothing used proofs or lasted beyond weeks. Five sources were read in full. 22 minor candidates were judged from scouts' notes; books and non-English work were not read.
+**What stays unknown.** No study of the fixed audience was found: adults who study proof-based mathematics for years for its own sake. Almost nothing used proofs or lasted beyond weeks. Five sources were read in full, four of them carrying a finding. 22 minor candidates were judged from scouts' notes; books and non-English work were not read.
 
 **Ideas that had not been considered.**
 
 - A sampling rule for the profile: how many varied tasks, on how many occasions, before anything is claimed.
 - A prompt to compare two proofs (H5 and H20 show other proofs but ask for no comparison).
 - Sorting and matching trials as exercises that need no judging.
-- Defending a written solution to a questioner, which the Moscow problem-sheet teachers call the substance of their method.
+- Defending a written solution to a questioner, which the Moscow problem-sheet teachers call the core of their method.
 - "Self-directed adults" as a fourth population in every report's grading.
 - Stating the solitary-learner assumption as a hypothesis, so that reports test it.
 
 ## 2. Fields added
 
-**No field is added in the strict sense.** The ticket's test has two parts: a field must pass the inclusion test, and it must be missing from the list. We applied a third test of our own as well: whether there is enough for a report of its own. Every candidate with findings either sits in an existing letter's literature or is too thin for a report. Where a letter as worded would pass a topic over, we amend the letter (section 4); those amendments are changes to the list and are offered for veto in the same way.
+**One item is added: R, a design question (below). Q is considered and not added. No field is added in the strict sense.** If the owner says nothing, we suggest R runs in the first round, since nothing else would raise its question. The ticket's test has two parts: a field must pass the inclusion test, and it must be missing from the list. We applied a third test of our own as well: whether there is enough for a report of its own. Every candidate with findings either sits in an existing letter's literature or is too thin for a report. Where a letter as worded would pass a topic over, we amend the letter (section 4); those amendments are changes to the list and are offered for veto in the same way.
 
-**Which verdicts turn on our third test.** By the ticket's two-part test alone, six candidates would be added: 3.1.1, 3.1.2, 3.1.9, 3.1.11, 3.1.12 and 3.1.18. Each passes the inclusion test, and the letter as worded would probably pass it over. They are handled by amending letters only because none has enough for a report of its own. The owner may prefer to add any of them; 3.1.9 and 3.1.12 are the closest calls.
+**Which verdicts turn on our third test.** By the ticket's two-part test alone, six candidates would be added: 3.1.1, 3.1.2, 3.1.9, 3.1.11, 3.1.12 and 3.1.18. A seventh, 3.2.13 (moving between representations), would be too if its sentences for O, A and the design question on exercises are not carried. Each passes the inclusion test, and the letter as worded would probably pass it over. They are handled by amending letters only because none has enough for a report of its own. The owner may prefer to add any of them; 3.1.9 and 3.1.12 are the closest calls.
 
 **How effects are reported.** Effects are given as d or g: the difference between two groups in standard deviations of the test score. About 0.2 is small, 0.5 medium and 0.8 large.
 
@@ -74,7 +74,7 @@ Listed in section 5 but not used above: a meta-analysis of learning by teaching 
 - *The likeliest answer is modest, so why spend a report?* The draft said so; the refutation pass showed that the evidence for "modest" is short-term only. Confidence is now low.
 - *Timing: the vision statement runs only two design questions in round one.* Accepted as the owner's call. If the owner states the assumption as a hypothesis, R can run as the first follow-up of the first synthesis; if not, it should run in round one, because nothing else would raise it.
 
-**What the brief should say.** Re-read the sources above in full where they are open, and do not treat this section as a survey. Search distance and open education research, which studies the nearest population to the fixed audience, adults learning alone from written units: start from the meta-analysis of interaction in distance education (Bernard and others 2009, seen as a snippet: content, peer and tutor interaction each added to course achievement, by 0.46, 0.49 and 0.32) and from studies of drop-out at open universities. Deliver one list: the jobs a teacher or partner does; which of them the library and checker already do; for each of the rest, the stand-in and its evidence; and what only a prototype can settle. Revise it in later rounds from the reports on A, B, C, G, H, I and J.
+**What the brief should say.** Re-read the sources above in full where they are open, and do not treat this section as a survey. Search distance and open education research, which studies the nearest population to the fixed audience, adults learning alone from written units: start from the meta-analysis of interaction in distance education (Bernard2009, seen as a snippet: content, peer and tutor interaction each added to course achievement, by 0.46, 0.49 and 0.32) and from studies of drop-out at open universities. Deliver one list: the jobs a teacher or partner does; which of them the library and checker already do; for each of the rest, the stand-in and its evidence; and what only a prototype can settle. Revise it in later rounds from the reports on A, B, C, G, H, I and J.
 
 **Suggested hypothesis, for the owner.** "A learner can reach deep understanding with the library and the desk alone, without a teacher or partner."
 
@@ -551,7 +551,7 @@ These 22 candidates were not given a deep read or a challenge; one bundled entry
 
 **No letter is split or merged.** Two were considered.
 
-- **A** carries the question of the unit of study (Q in section 2) in one combined sentence, plus one sentence on retention over decades.
+- **A** carries the question of the unit of study (Q in section 2) in one combined sentence, plus one on retention over decades, one on multiple representations and R's fallback.
 - **G** receives five sentences: one from 3.1.11 on follow-up questions, and four (3.1.15 to 3.1.18) on what the profile may claim, which is G's core question, so it is not carved out as Q was. Read 3.1.16 first; it frames the other three. The sentences on exercise forms (3.1.19, 3.1.20, 3.2.13) go to the design question on exercises, with a copy to G, and the one on checker policy (3.1.20) to the design question on judging proofs. The vision statement does not say how G's field report and the two design questions divide the work. We suggest G takes learner models and measurement and cites the design questions for the rest; the owner should confirm.
 
 | Letter | From | Sentence to add to the brief |
@@ -609,7 +609,7 @@ Section 3.2 holds shorter, provisional notes for the briefs of A, B, D, E, G and
 
 In the ticket's terms, only "read in full" counts as read in full. Everything else is "abstract or summary only", except that "read in part" means the passage relied on was seen.
 
-**Counts.** Section 5 lists 159 sources (a source listed under two entries is counted twice): 5 read in full, 86 read in part, 3 summary only (fetch tool), 46 abstract only, 15 search snippet only, 4 recalled, not opened. 38 carry a finding although nobody read beyond an abstract, snippet or summary; they are flagged "relied on; full text not read", and the owner may wish to fetch them. Sources marked "not relied on" were found and listed by an agent but carry no finding in this report.
+**Counts.** Section 5 lists 160 sources (a source listed under two entries is counted twice): 5 read in full, 86 read in part, 3 summary only (fetch tool), 46 abstract only, 16 search snippet only, 4 recalled, not opened. 39 carry a finding although nobody read beyond an abstract, snippet or summary; they are flagged "relied on; full text not read", and the owner may wish to fetch them. Sources marked "not relied on" were found and listed by an agent but carry no finding in this report.
 
 ### Sources for R (section 2)
 
@@ -649,6 +649,7 @@ In the ticket's terms, only "read in full" counts as read in full. Everything el
 | Bastani2025 | Bastani and others (2025). Generative AI without guardrails can harm learning: evidence from high school mathematics. Proceedings of the National Academy of Sciences 122(26). <https://papers.ssrn.com/abstract=4895486> | search snippet only | not relied on |
 | KameiAshworth2021 | Kamei and Ashworth (2021). Peer learning in teams and work performance: evidence from a randomized field experiment. MPRA Paper 111157 (working paper). Read by an earlier scout; not reopened. <https://mpra.ub.uni-muenchen.de/111157/1/MPRA_paper_111157.pdf> | read in part | not relied on |
 | NokesMalach2019 | Nokes-Malach, Zepeda, Richey and Gadgil (2019). Collaborative learning: the benefits and costs. Chapter 20 in Dunlosky and Rawson (eds), The Cambridge Handbook of Cognition and Education, 500-527. Chapter summary and the book's contents list read; chapter 21 is 'Self-Explaining'. <https://doi.org/10.1017/9781108235631.021> | abstract only | not relied on |
+| Bernard2009 | Bernard, Abrami, Borokhovski, Wade, Tamim, Surkes and Bethel (2009). A meta-analysis of three types of interaction treatments in distance education. Review of Educational Research 79(3), 1243-1289. Found in the refutation pass. | search snippet only | relied on; full text not read |
 | Thurn2023 | Thurn, Edelsbrunner, Berkowitz, Deiglmayr and Schalk (2023). Questioning central assumptions of the ICAP framework. npj Science of Learning 8, 49. Read in the refutation pass. <https://www.nature.com/articles/s41539-023-00197-4> | read in part |  |
 
 ### Sources for Q and for 3.1.1 to 3.1.4 (section 2)
@@ -874,7 +875,7 @@ In the ticket's terms, only "read in full" counts as read in full. Everything el
 
 ### 6.1 The refutation pass on this report
 
-When the draft was done, nine fresh agents that had not written it were each given one part and told to show it wrong, overstated or unsupported, under the ticket's own test. They covered the summary, Q, R, the 22 entries in three groups, the provisional rejections, a source audit, and completeness against the acceptance criteria. They re-opened sources where they could. Their objections, and what the report did about each, are below. Most were accepted: the draft overstated Q, its verdict labels hid how much was missing from the letters as worded, and several figures were quoted one-sidedly. "Accepted; corrected as the reviewer suggested" means the reviewer's fix was applied as given.
+When the draft was done, nine fresh agents that had not written it were each given one part and told to show it wrong, overstated or unsupported, under the ticket's own test. They covered the summary, Q, R, the 22 entries in three groups, the provisional rejections, a source audit, and completeness against the acceptance criteria. They re-opened sources where they could. Their objections, and what the report did about each, are below. Most were accepted: the draft overstated Q, its verdict labels hid how much was missing from the letters as worded, and several figures were quoted one-sidedly. "Accepted; corrected as the reviewer suggested" means the fix was applied in substance, sometimes in different words. Where this section and section 6.2 differ, this section governs.
 
 **Tally.** 127 objections: 117 accepted and corrected, 10 partly accepted.
 
@@ -892,7 +893,7 @@ When the draft was done, nine fresh agents that had not written it were each giv
 | summary-10 | *moderate, overstated.* The paper says what the summary reports, but H11 does not say what the summary attacks. H11 reads "Importance is derived from the network, relative to a learner's goals". It names no graph and no measure, and it is relative to goals. | Heading is now 'sharpen'; H11 is called under-specified, with the paper's own qualifiers. | accepted and corrected |
 | summary-11 | *minor, overstated.* The figure and the reading are faithful, but the step to H10 is our own inference and the summary does not say so. The 95 interviews were 87 with journal editors, skewed to high-ranking journals: they are editors' accounts of refereeing, not observed refereeing. | The step to textbook-level units is marked as our inference. | accepted and corrected |
 | summary-12 | *moderate, internal inconsistency.* The count does not agree with the body. The source tables in section 5 hold four rows labelled "read in full": BoschWinslow2020, Glaubitz2011, Lamport2019 and Edelglass2005. | Counts are now computed by script from the final tables and stated at the head of section 5. | accepted and corrected |
-| summary-13 | *minor, missing from the report.* The summary is about 608 words, over the 550-word page. Finding 3 gives no confidence at all, though criterion 1 asks for the confidence held; its three items rest on one unreviewed preprint, one meta-analysis read in part and one interview study, and deserve different grades. | Summary shortened; a confidence given for each item of finding 4; unknowns extended; sections 6.1 and 7 completed. It is still a little over 550 words. | partly accepted |
+| summary-13 | *minor, missing from the report.* The summary is about 608 words, over the 550-word page. Finding 3 gives no confidence at all, though criterion 1 asks for the confidence held; its three items rest on one unreviewed preprint, one meta-analysis read in part and one interview study, and deserve different grades. | Summary shortened to about 540 words; a confidence given for each item of finding 4; unknowns extended; sections 6.1 and 7 completed. | partly accepted |
 | summary-14 | *minor, internal inconsistency.* The table in section 4 does hold 18 rows for those eight letters, so the count matches. But 3.1.11 says "Two pointers are enough: the sentence above for C, and a second one for G asking it to cover judging by follow-up questions that depend on the learner's last answer". | The G sentence from 3.1.11 and the H note from 3.1.22 are now in section 4, and the count is computed from the table. | accepted and corrected |
 | summary-15 | *minor, overstated.* Two of the six are less new than claimed. H5 already gives each theorem many proofs, H6 groups variants under one idea, and H20 has the system show "other approaches" after a learner's proof; the new element is only the explicit prompt to compare, and section 2 says "Nothing controlled was found on comparing proofs". | Both ideas reworded to name only the new part. | accepted and corrected |
 | Q-1 | *serious, other.* Verdict. (c) holds: seven of the eight findings bullets misstate or leave out something in their own sources (details in the objections below). | Q is not proposed for a first-round ticket. A's sentence carries its question, with sentences for B and J, and it is recorded for the first synthesis. | accepted and corrected |
@@ -1010,7 +1011,7 @@ When the draft was done, nine fresh agents that had not written it were each giv
 
 ### 6.2 Objections raised in stage 2 against each candidate
 
-Before the draft, a second agent tried to show each candidate wrong, overstated or already covered. The two most serious objections for each are given here, with the answers the entry writer gave. The entries in section 3.1 state the findings in the challenger's form.
+Before the draft, a second agent tried to show each candidate wrong, overstated or already covered. The two most serious objections for each are given here, with the answers the entry writer gave. The entries in section 3.1 state the findings in the challenger's form, as further corrected in the refutation pass; where an answer below describes earlier routing or wording, section 6.1 governs.
 
 **3.1.1 Learning from connected text versus small units read in a chosen order**
 

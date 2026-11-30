@@ -1,10 +1,3 @@
-<!-- STATE
-Milestone: after the attack (30 November 2026, about 21:55 UTC). Session started about 19:30 UTC.
-Done: sweep wf_9986de3f-843; critic and gap-fill wf_990c3ba2-844; attack wf_2848c395-724 (100 objections, all answered in section 11 and corrected in the body; corrections checked by script).
-Next: final read; final commit "Teacher and peers report: complete" with this block removed.
-Agent runs: 14.
--->
-
 # Teacher and peers report
 
 Ticket #33, design question R, first research wave. Written on 30 November 2026 by an unattended session. The report proposes; the owner decides.

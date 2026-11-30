@@ -2,9 +2,9 @@
 Report session for ticket #13 (exercises).
 History: a first session on Fable 5.2 started 30 November 2026, 17:51 UTC, wrote the plan below, launched a sweep (wf_eefaa8cf-950) and was stopped after about 35 minutes at the owner's direction that report sessions run on Opus 5.5. Its sweep notes were lost; that run id is dead.
 Second session (Opus 5.5) started about 18:25 UTC: re-read the brief, vision statement, case study and scouting sections; kept the plan; baseline checks pass (validate 0 errors, pytest 20 passed). WebSearch tested and works.
-Running: sweep relaunched as nine strands in batches of at most four at once (run id recorded below once launched).
+Running: sweep batch 1 (strands parsons, proofblocks, format, perceptual), workflow run wf_e70e1561-82a, launched 18:38 UTC. Batch 2 (machinemath, worked, formal, generation) follows with the same script. Agents write notes to the session scratchpad (lost if the machine is reclaimed); only what is folded into this file survives.
 Next: fold each batch's notes into this file and push; then draft, attack by separate agents, corrections, final.
-Workflow run ids: (pending)
+Workflow run ids: wf_e70e1561-82a (sweep batch 1).
 -->
 
 # Exercises report

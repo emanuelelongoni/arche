@@ -1,11 +1,10 @@
 <!-- STATE
-Report session for ticket #13 (exercises). Started 30 November 2026, 17:51 UTC.
-Done: brief, vision statement, index, case-study sections (summary, 5.1, 5.9, Q43, Q86, Q87, Q119, Q163, 3.5, Appendix C, 5.14) and scouting sections (1, 3.1.19, 3.1.20, 3.2) read. Plan written (below).
-Running: workflow 1, the source sweep and deep read (eleven strands, four agents at once), launched 18:05 UTC. Each strand writes notes to the session scratchpad (notes/<strand>.md) and downloads to sources/<strand>/.
-Next: the draft from the notes, then the attack by separate agents, then corrections.
-Workflow run ids: wf_eefaa8cf-950 (sweep).
-Notes and downloads live in the session scratchpad, not in the repository; a fresh session must redo any strand whose notes are not folded into this file.
-Refused or failed so far: the advisor tool was rate-limited at the planning stage (one call, refused).
+Report session for ticket #13 (exercises).
+History: a first session on Fable 5.2 started 30 November 2026, 17:51 UTC, wrote the plan below, launched a sweep (wf_eefaa8cf-950) and was stopped after about 35 minutes at the owner's direction that report sessions run on Opus 5.5. Its sweep notes were lost; that run id is dead.
+Second session (Opus 5.5) started about 18:25 UTC: re-read the brief, vision statement, case study and scouting sections; kept the plan; baseline checks pass (validate 0 errors, pytest 20 passed). WebSearch tested and works.
+Running: sweep relaunched as nine strands in batches of at most four at once (run id recorded below once launched).
+Next: fold each batch's notes into this file and push; then draft, attack by separate agents, corrections, final.
+Workflow run ids: (pending)
 -->
 
 # Exercises report

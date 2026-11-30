@@ -1,8 +1,8 @@
 <!-- STATE
 Milestone: plan (30 November 2026, 20:40 UTC). Session started 20:28 UTC.
 Done: brief, vision statement, index, case study (summary, 5.1, the 38 field C questions), scouting 3.1.7, 3.1.9-3.1.11 and section 2 (R) read. Validator and tests pass on the untouched branch. Russian sources (Davidovich 2008, Kovaldji and Kanel-Belov 2015, Neretin 2021) download and extract as legible Cyrillic. ams.org PDFs return 403 to curl; arXiv and author copies work.
-Next: one workflow, four streams (S1 accounts of understanding and learning; S2 techniques and definition-making; S3 genetic and original-source traditions; S4 problem sheets with defence, and the Moore method), each a sweep then a deep read; then the draft; then the attack (four or five agents); then corrections and a re-check.
-Workflow run ids: none yet.
+Running: one workflow, four streams (S1 accounts of understanding and learning; S2 techniques and definition-making; S3 genetic and original-source traditions; S4 problem sheets with defence, and the Moore method), each a sweep then a deep read; then the draft; then the attack (four or five agents); then corrections and a re-check.
+Workflow run ids: sweep and deep read wf_65bfe874-4fb (launched 20:45 UTC; script under the session's workflows/scripts; notes written to the session scratchpad notes/S1..S4-final.md, which do not survive the container).
 -->
 
 # Field C report

@@ -2,7 +2,7 @@
 Session started 2026-11-30 about 17:50 UTC on claude-fable-5-2. Workflow tool available.
 Done: brief, vision statement, index, case study (summary, F6, F7, 5.1, 5.11, Q28, Q77, Q89, Q90, Q108, Q118, Q165, 5.14, 8.5) and scouting (1, 3.1.20, 3.1.22 with sources) read. Plan written (below).
 Next: workflow 1 = eight sweep agents (strands S1 to S8 below, four at a time), each followed by its own deep-read agent that re-reads the sources carrying findings and checks every figure. Then the draft, the attack, corrections.
-Workflow run ids: none yet.
+Workflow run ids: wf_c6cfee81-427 (sweep and deep read, started 18:05 UTC; its notes are in the scratch folder only, so if this session died before the next push, rerun the sweep from the plan below).
 Scratch (not committed, lost if the machine is reclaimed): the session scratchpad, folder jp/.
 -->
 

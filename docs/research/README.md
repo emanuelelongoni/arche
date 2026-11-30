@@ -13,6 +13,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [Field O: abstraction and concreteness](abstraction.md) | #27 | No general concrete-to-abstract order is supported; comparing two cases with a prompt beats meeting them apart; concept images can override stated definitions; help should follow present knowledge, and no study tests whether abstraction deepens understanding of the concrete. Merged 30 November 2026 after a check against #27 (notes for follow-up on the ticket). |
 | [Design question: effective exercises at every level](exercises.md) | #13 | A ladder of exercise forms by how much judging each needs: machine-marked items are weaker evidence than producing; ordering proof lines is a cheap check; classification has no randomised support at proof level; self-explanation training helped proof reading; practice beat reading for online adults; defining and conjecturing have no measured learning. Merged 30 November 2026 after a check against #13 (notes for follow-up on the ticket). |
 | [Field A: the science of learning and memory](learning-and-memory.md) | #14 | Spacing helps mathematics procedures modestly; retrieval helps facts more than problem solving; a felt sense of understanding is barely above chance and cannot unlock a theorem; learner control adds nothing on average; help that aids newcomers can hinder experts; prompted comparison teaches structure; drilled parts often fail to transfer to the whole. Merged 30 November 2026 after a check against #14 (notes for follow-up on the ticket). |
+| [Design question R: what must stand in for a teacher and peers](teacher-and-peers.md) | #33 | Of ten jobs a teacher or partner does, the library and checker cover some as worded; step-level feedback and prompted self-explanation have short-term evidence; written work alone cannot carry claims of understanding; nothing measures persistence over years for a learner with no one opposite them. Merged 30 November 2026 after a check against #33 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -32,5 +33,4 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 | M. Turning formalised proofs back into explanations | #25 | starts after the usage allowance resets on 7 December |
 | N. The formation of artists and scholars | #26 | starts after the usage allowance resets on 7 December |
 | P. Individual differences | #28 | starts after the usage allowance resets on 7 December |
-| R. What must stand in for a teacher and peers (design question) | #33 | running |
 | L. The owner's experience (interview) | #29 | waits for the owner; cannot run unattended |

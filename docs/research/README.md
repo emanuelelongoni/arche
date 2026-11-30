@@ -8,6 +8,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 |---|---|---|
 | [Scouting report: fields missing from the list](scouting.md) | #10 | No wholly new field is needed; one design question is proposed for the owner's veto (R, what must stand in for a teacher and peers), the unit of study (Q) is not added, and 33 sentences amending the briefs of existing letters are offered for veto. |
 | [First case study: a finite product of compact spaces is compact](case-study-finite-products-compact.md) | #11 | A naive end-to-end design of the teaching of one theorem; it lists 165 decisions that could not be made (14 block the design), each a question routed to the fields that might answer it (index in its section 5.14). Only P5 ("one thing of exactly one kind") broke as written; most hypotheses need sharpening. Checked by the orchestrating session on 30 November 2026: meets #11's criteria with minor gaps, and no mathematical error was found. It was committed straight to this branch, not on a branch of its own, but it changed only its one file. |
+| [Field G: measuring understanding](measuring-understanding.md) | #20 | A profile claim is an argument with weak links, best held as dated records and ordered levels, not numbers; one or two items say little; self-judgement is weak and biased upward; no scalable check of a learner's connections exists; forms that need no judge measure narrower facets. Merged 30 November 2026 after a check against #20 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -23,7 +24,6 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 | D. Philosophy of mathematical practice | #17 | waiting for a later batch |
 | E. Formal and structured mathematical knowledge | #18 | waiting for a later batch |
 | F. The landscape of existing learning systems | #19 | waiting for a later batch |
-| G. Measuring understanding | #20 | running |
 | H. AI in learning | #21 | waiting for a later batch |
 | I. Motivation, habit and study without rewards | #22 | waiting for a later batch |
 | J. Neighbouring crafts | #23 | waiting for a later batch |

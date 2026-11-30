@@ -18,6 +18,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [Design question: judging written proofs reliably](judging-proofs.md) | #12 | No stand-alone judge of free-prose proofs has a measured false-pass rate on learners' work; model judges passed 6% to over 80% of flawed proofs; experts differ in standard; Lean-backed checking guards best against false passes but only of the formal statement; H20 is not supported as written. Merged 30 November 2026 after a check against #12 (notes for follow-up on the ticket). |
 | [Field K: engineering that constrains the approach](engineering.md) | #24 | A Lean check proves a formal statement, not that it says what the prose says; the upstream library moves monthly; AI judges pass many flawed university proofs; human review is one reader's plausibility check; P4's three states cannot stand as written; cost does not force P3, reliability does. Merged 30 November 2026 after a check against #24 (notes for follow-up on the ticket). |
 | [Field I: motivation, habit and disciplined study without rewards](motivation.md) | #22 | Showing progress cuts both ways and a streak makes the record a second goal; expected rewards undermine interest; task feedback beats person feedback; routine, more than willpower, keeps practice going; the long study traditions all have a person present and most set hours, but no stand-in has been tested beyond weeks. Merged 30 November 2026 after a check against #22 (notes for follow-up on the ticket). |
+| [Field E: formal and structured mathematical knowledge](formal-knowledge.md) | #18 | 'Checked against Lean' is several claims, none of them that the prose says what the formal statement says; Mathlib keeps one proof per result and renames monthly; a proof assistant's dependency graph is not a prerequisite map; network importance ranks syllabus definitions well (AUROC 0.86) but theorems weakly (0.65); ten non-graph structures are named for the second wave. Merged 30 November 2026 after a check against #18 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -27,7 +28,6 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 |---|---|---|
 | C. Mathematicians' accounts of understanding | #16 | running |
 | D. Philosophy of mathematical practice | #17 | running |
-| E. Formal and structured mathematical knowledge | #18 | running |
 | F. The landscape of existing learning systems | #19 | running |
 | J. Neighbouring crafts | #23 | running |
 | M. Turning formalised proofs back into explanations | #25 | starts after the usage allowance resets on 7 December |

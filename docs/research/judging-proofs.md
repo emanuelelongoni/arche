@@ -767,7 +767,7 @@ The objection column gives the opening of each objection as the agent wrote it.
 - **Draft**, written by the session from the checked notes and pushed.
 - **Attack** (run wf_b7cd4a91-1b5): five agents that had not written the draft, as described in section 9.1.
 - **Correction**: the session answered all 85 objections and rewrote the body. A final agent then checked, for each answer marked "accepted; corrected", that the correction appears in the body (section 10.2).
-- **Advice.** The session consulted an advisor tool twice, before the sweep and before finishing; `.claude/settings.json` names claude-fable-5-2 as the advisor model, so that model may have done work through it.
+- **Advice.** The session consulted an advisor tool once, before the sweep, and its advice shaped the batches, the return format of the sweep agents and the extra questions given to the strands; a second call before finishing was refused by a rate limit. `.claude/settings.json` names claude-fable-5-2 as the advisor model, so that model may have done work through it.
 
 ### 10.2 The check of corrections
 
@@ -778,14 +778,14 @@ After the body was rewritten, one further agent checked, for each of the 85 answ
 - **Web searches.** About 100 in all (sweeps about 15 each where counted; deep reads 1 to 6 each; attackers 6). None was refused.
 - **Refused by the session's permission checker:** one combined download (a slide deck, a journal paper and a workshop abstract) in S5's deep read, and one download with a browser user agent in S2's deep read; neither was retried that way. One of this session's own git commands (moving the local branch to the pushed plan) was refused once and then done another way.
 - **Failed downloads** (bot walls, TLS errors, paywalls), which left sources unread: Weber and Czocher 2019, Miller and colleagues 2018, Brown and Michel 2010, Selden and Selden 2003, Weber 2010, Ko and Knuth 2013, Zerr and Zerr 2011, Knobelsdorf and colleagues 2017, Iannone and Thoma 2023, Lawrence and colleagues 2023, Mitra 2023, Poulsen and colleagues 2024, the Verification Gap audit (OpenReview), and others listed with their labels in section 8.
-- **No agent failed;** none returned empty. No usage limit was hit, and no fallback model was used.
+- **No agent failed;** none returned empty. No usage limit stopped an agent, and no fallback model was used; only the advisor's second call was rate-limited.
 - **Stated from memory:** nothing is used as a finding. The deep reads listed a few memory items (venue attributions, that Lean automation closes many introductory goals, that Thoma and Iannone's setting is Imperial College); where they appear, they are marked.
 
 ### 10.4 Cost record
 
 - **Agent runs:** 20 in this session (8 in batch 1, 6 in batch 2, 5 attackers, 1 checker of corrections), all on claude-opus-5-5, plus the session itself. At most five ran at once (the attack); at most four searched at once.
 - **Subagent tokens:** about 2.25 million (batch 1), 1.65 million (batch 2), 1.22 million (attack) and 0.20 million (checker): about 5.3 million in all.
-- **Elapsed:** about 35 minutes for the first session; this session from 18:28 to about 21:35 UTC (about 3 hours 7 minutes), with no stalls beyond waiting for workflows (batch 1 about 73 minutes, batch 2 about 46, the attack about 32).
+- **Elapsed:** about 35 minutes for the first session; this session from 18:28 to about 21:25 UTC (about 3 hours), with no stalls beyond waiting for workflows (batch 1 about 73 minutes, batch 2 about 46, the attack about 32).
 - **The Workflow tool worked** in this session, and its first launch did not stall for approval.
 
 ### 10.5 Limits

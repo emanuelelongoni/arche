@@ -2,43 +2,44 @@
 
 ## Summary for the owner
 
-**What was done.** Agents tried to design the whole teaching of one theorem with what is known today, from units to measurement and to how the library is made. The attempt produced 161 questions that could not be answered (14 block any design) and thirteen findings. No learner or mathematician took part; nothing was compiled.
+**What was done.** Agents designed the teaching of one theorem with what is known today, along one chain: one cut of the library and one learner, from the library's record to review. Fourteen parts of a whole design were not attempted (section 3). The attempt logged 165 decisions that could not be made; on 14 of them much else hangs, and the design passed each only by assuming an answer. No learner or mathematician took part; nothing was compiled.
 
 **Findings, and what each means for Archē.**
 
-1. *The formal check does not check what is taught* (F1; H10, P4, P8). Mathlib proves the theorem by ultrafilters; neither taught proof was found there, and the anchor check confirms only that a name exists. "Machine-checked" must say what is checked; the taught proofs need Archē's own Lean.
-2. *The repository's two proofs are one idea* (F2; H6, H9). The tube lemma and the closed projection are one statement by complements. "Same idea" needs a stated test.
-3. *The unit model broke on one theorem* (F3, F4; H4, H5, H15, P5). Four cuts gave 83, 40, 38 and 40 units. Formulations, false statements, logical principles and techniques had no place. A stored proof needs nothing beyond the statement, so "a proof within reach" decided nothing.
-4. *Techniques have no stopping rule* (F5; H3). The technique can be a unit, but it is also a theorem, has no standard name, and "where else" depends on which proofs are held. Only decree stopped the regress.
-5. *Two of H1's senses could not be measured* (F6; H1, H22): "illuminates", and seeing a connection unprompted. Stated confidence has no reference.
-6. *No live AI (P3) and checking typed proofs (H20) cannot both hold* (F7).
-7. *Hours, importance and build order are unstable* (F8; P7, P9, H11): all are computed from units that are not fixed.
-8. *Outside libraries disagree, and none read holds this technique* (F9; H11). Seven errors were found in wiki pages on this one theorem.
-9. *The theorem's neighbours are false statements* (F10; H1, H4). Six properties fail for a product of two spaces; the tube lemma rescues five when one factor is compact.
-10. *Every explanation was a proof's idea; pieces written apart did not compose* (F11; H5, P5).
-11. *Agents erred checkably at every stage; review is the scarce resource* (F12; H8, P4).
-12. *The learning science leaned on was almost never about proofs* (F13; H16, H22, H23). Seven of twenty-five claims rest on studies of university proofs; none on mature adults.
+1. *The formal library does not check what is taught* (F1; H10, P4, P8). Mathlib proves the theorem by ultrafilters, and the anchor check confirms only that a name exists. "Machine-checked" must say what is checked; taught proofs need Archē's own Lean to be checked.
+2. *The tube lemma and the closed projection are one statement* (F2; H6, H9). Whether the repository's two proofs are one idea turns on how "proper" is defined: "same idea" needs a stated test.
+3. *"One thing of exactly one kind" did not survive one theorem* (F3; H4, P5). Formulations, false statements and logical principles had no settled place. The data model cannot be fixed from H4 and P5 as written.
+4. *Prerequisites belong to proofs* (F4; H5, H15). Under the run's reach rule, "a proof within reach" decided nothing. Unlocking needs a precise rule, and equivalences make cycles.
+5. *No argued rule says where techniques stop* (F5; H3). The technique has no standard name and is also a theorem. H3 needs three rulings.
+6. *Part of H1 could not be measured without a judge* (F6; H1, H22): what a result illuminates, and unprompted choices.
+7. *A proof typed in free prose cannot be checked without a live judge* (F7; H20, P3). Whether judged sittings exist, and any judge is reliable, is open.
+8. *Hours, importance and build order rest on unsourced hours and unfixed units* (F8; P7, P9). Routes of statements and proofs never ask for techniques.
+9. *Outside libraries disagree; none read holds this technique as a unit* (F9; H11). H11's formal fallback is not neutral.
+10. *Six of thirteen neighbouring properties fail for two factors* (F10; H1, H4). The library needs false statements and their witnesses.
+11. *Every explanation of why the theorem holds was one proof's idea* (F11; H5, P5). Computed lessons need a shared vocabulary.
+12. *Agents erred checkably at every stage, not in the stored proofs* (F12; H8, P4). What human review covers must be chosen.
+13. *Most of the learning science leaned on was not about proofs* (F13). Seven of twenty-five claims rest on short-proof studies; none studied mature adults as learners.
 
-**Confidence.** High on the mathematics and on what Mathlib and the libraries hold: sourced, re-derived, attacked. Medium on the structural findings: one theorem, agents only. Nothing about how people learn is established here.
+**Held up here:** H5 and P1. Only P5 broke as written; most hypotheses need sharpening (section 6).
 
-**What stays unknown.** Whether any of this generalises beyond one theorem. Everything about real learners. How reliably a written proof can be judged. Whether a unit model exists that survives F3 and F4.
+**Confidence.** High on the standard mathematics and on what the pinned Mathlib holds, and that H4, P5 and H15 are under-specified on this theorem. Medium on the anchor counts, the wiki faults and single-agent proofs (8.7). Nothing about how people learn is established.
+
+**What stays unknown.** Whether this generalises beyond one theorem; anything about real learners; how reliably a written proof can be judged.
 
 **Ideas not considered before.**
-- "And/or" prerequisites: they attach to proofs, equivalences make cycles, and reach needs a rule of well-foundedness.
+- Equivalences make prerequisite cycles, so reach needs a per-learner rule of well-foundedness.
 - A "refuted claim" kind, and a status for statements independent of the usual axioms.
 - A technique stored as a theorem with a use pattern, as Mathlib holds this one.
 - Unseen instances of a technique as a finite resource that teaching and measurement both spend.
-- A contract of vocabulary and notation, without which computed lessons do not read as one text.
-- How an answer was judged (rule, formal check, model, learner) recorded as evidence in its own right.
-- A database of proofs built from "standard moves", announced elsewhere in 2025: a possible source of techniques.
+- A database of proofs built from "standard moves", announced elsewhere in 2025, as a source of techniques.
 
-### Contents
+## Contents
 
 1. What this report is, and how to read it
 2. The mathematics the design rests on
 3. The attempted design, end to end (3.1 the cut; 3.2 connections; 3.3 what a learner must know, the learner and the assumptions of the run; 3.4 explanations and worked examples; 3.5 exercises; 3.6 measuring understanding; 3.7 the technique and the regress; 3.8 routes and one sitting; 3.9 making, checking and keeping the library; 3.10 examples and near neighbours)
-4. Findings F1 to F12
-5. The decisions that could not be made (5.2 to 5.13 by theme; 5.14 indexes by field and by how each could be settled)
+4. Findings F1 to F13
+5. The decisions that could not be made (5.2 to 5.13 by theme; 5.14 indexes by field, and lists the questions needing only an owner ruling or a prototype)
 6. What the attempt says about each hypothesis
 7. Objections of the second agents, and answers
 8. Sources and what was read
@@ -52,16 +53,16 @@ Appendices: A the proofs in full; B the worked example, the lesson rule and the 
 
 This is the first case study of the research wave. It is a naive attempt, with only what is known today, to design the complete teaching of one theorem in Archē: a finite product of compact spaces is compact. The attempt was made by agents. No learner took part, no mathematician read it, and no Lean was compiled.
 
-The point of the attempt is its failures. Its product is section 5: every decision that could not be made, written as a question, with the research fields that might answer it. Section 3 is the design that was attempted, carried from the library record to a lesson, to practice, to measurement and to review for one learner. Section 4 gives the findings. Section 6 gives a verdict on each hypothesis of the vision statement. Section 7 prints the objections of the second agents who attacked the report, with the answers.
+The point of the attempt is its failures. Its product is section 5: every decision met that could not be made, written as a question, with the research fields that might answer it. Section 3 is the design that was attempted, carried along one chain, for one cut of the library and one learner, from the library record to a lesson, to practice, to measurement and to review. Fourteen parts of a whole design were not attempted; section 3 lists them. The decisions they hide are in section 5 only where another part of the design met them, so section 5 is not every decision there is. Section 4 gives the findings. Section 6 gives a verdict on each hypothesis of the vision statement. Section 7 prints the objections of the second agents who attacked the report, with the answers.
 
 Nothing in section 3 is a recommendation. Where the design needed a choice that nobody could justify, the choice is marked "assumed" with the number of the question it leaves open.
 
 ### 1.2 Labels
 
 - **H1–H27** are the hypotheses of the vision statement (`docs/vision/vision-statement.md`), by its numbers.
-- **P1–P9** are the nine proposals that the vision statement lists as not yet ruled on, in its order: P1 no points, streaks or leaderboards; P2 the profile is drawn from ordinary work after the entrance examination; P3 AI is spent when a unit is made, not when a learner acts; P4 three visible content states; P5 a unit is one thing of exactly one kind, with explanations, worked examples and exercises attached and the lesson computed; P6 every connection carries a reason that can be checked, and the library can say "no connection is known"; P7 estimated hours choose routes and judge the library, and stay out of the daily view; P8 alternative formalised proofs live in Archē's own Lean project; P9 gaps on learners' routes set the build order.
+- **P1–P9** are the nine proposals that the vision statement lists as not yet ruled on, in its order: P1 no points, streaks or leaderboards; P2 the profile is drawn from ordinary work after the entrance examination; P3 AI is spent when a unit is made, not when a learner acts; P4 three visible content states; P5 a unit is one thing of exactly one kind, with explanations, worked examples and exercises attached and the lesson computed; P6 every connection carries a reason that can be checked, and the library can say "no connection is known"; P7 estimated hours choose routes and judge the library, and stay out of the daily view; P8 alternative formalised proofs live in Archē's own Lean project; P9 gaps on learners' routes set the build order. The vision statement does not number these proposals. The numbers are this report's own, in the order of its list as read on 29 November 2026, so match a P by the text given here, not by its number alone.
 - **A–P** are the research fields of the vision statement, by its letters.
-- **Q1, Q2, …** are the questions of section 5.
+- **Q01, Q02, …** are the questions of section 5.
 - **D1–D6** are the six designers of section 3, each an agent working blind to the others: D1 units, D2 routes, D3 measurement, D4 technique, D5 making, D6 explanations.
 
 ### 1.3 How evidence is graded
@@ -75,9 +76,12 @@ For mathematics:
 - `[M-here]`: proved in this session. Section 7 says which of these a second agent attacked.
 - `[M-unverified]`: carried at second hand.
 
+In the four kinds of evidence that the vision statement names, `[M-formal]` is an observation of a text: what the pinned library states, read at its commit; that the statement is proved rests on the library's own build, which this session did not repeat. `[M-text]` is expert testimony. `[M-here]` is this report's own inference. `[M-unverified]` is testimony at second hand. None of them studied people. Logic is classical throughout, as in Mathlib (assumed; Q151); section 2.1 states the convention, and the table in 2.2 notes where a proof uses excluded middle.
+
 For everything else, by kind of evidence:
 
 - `[C]` controlled study, `[O]` observation, `[T]` expert testimony, `[I]` this report's own inference or a design assumption. With `[C]` and `[O]` the tag says who was studied: school pupils, undergraduates or mathematicians.
+- `[O; documents read, no people studied]`: an observation of texts, such as libraries, catalogues, sources or this session's own error log. A bare `[O]` with no population means the same.
 - `[assumed, not read; field X]`: a claim about how people learn that the design leaned on from memory. None of these is a finding. Each is listed in section 8.5 for the report on field X to test.
 
 Almost everything in sections 3 to 6 is grade `[I]`: the inference of agents from one worked case. The mathematics of section 2 is the part that stands on firmer ground.
@@ -98,7 +102,7 @@ Every proof named here was written out in the session's notes by one agent and r
 
 ### 2.1 The statements
 
-Conventions. A space is a topological space; no separation axiom is assumed. Compact means that every open cover has a finite subcover; it does not include Hausdorff. The empty space is a space and is compact. A subset K ⊆ X is compact if every family of open subsets of X that covers K has a finite subfamily that covers K. A subset of X × Y is open if around each of its points it contains an open rectangle U × V. A closed map sends closed sets to closed sets and is not assumed continuous. Three of these are choices nobody could justify: compactness by covers (assumed; Q02), the product topology by rectangles (assumed; Q150), and the space form with two factors as the head statement (assumed; Q03).
+Conventions. A space is a topological space; no separation axiom is assumed. Compact means that every open cover has a finite subcover; it does not include Hausdorff. The empty space is a space and is compact. A subset K ⊆ X is compact if every family of open subsets of X that covers K has a finite subfamily that covers K. A subset of X × Y is open if around each of its points it contains an open rectangle U × V. A closed map sends closed sets to closed sets and is not assumed continuous. Three of these are choices nobody could justify: compactness by covers (assumed; Q02), the product topology by rectangles (assumed; Q150), and the space form with two factors as the head statement (assumed; Q03). Logic is classical, as in Mathlib (assumed; Q151). Excluded middle is not counted as a logical principle; the table in section 2.2 notes after a semicolon where a proof uses it, through complements or by contradiction.
 
 | Label | Name | Statement |
 |---|---|---|
@@ -112,12 +116,12 @@ Conventions. A space is a topological space; no separation axiom is assumed. Com
 | PL | preimage lemma | Let f : E → B be a closed map, not assumed continuous, whose fibres f⁻¹({b}) are all compact subsets of E. Then f⁻¹(K) is a compact subset of E for every compact subset K ⊆ B. |
 | S10 | proper map | f : X → Y is proper if it is continuous and f × id_Z : X × Z → Y × Z is a closed map for every space Z. |
 
-S4 (space form), S5, S6, S8, S9 and PL are proved in Appendix A `[M-here]`. S6 is the case A = {x₀}, B = Y of S7, which no proof below uses `[M-formal: generalized_tube_lemma]`. The two forms of S4 are equivalent given two standard facts not proved in this report: a subset is compact exactly when it is a compact space in the subspace topology, and the subspace topology on K × L is the product of the subspace topologies. S7 is sometimes called Wallace's theorem (Wikipedia; primary source not read; Mathlib does not use the name); S8 is credited to Kuratowski (1931) and S9 to Mrówka (1959) by papers that cite them, neither read.
+S4 (space form), S5, S6, S8, S9 and PL are proved in Appendix A `[M-here]`. S6 is the case A = {x₀}, B = Y of S7, which no proof below uses `[M-formal: generalized_tube_lemma]`. The two forms of S4 are equivalent given two standard facts not proved in this report: a subset is compact exactly when it is a compact space in the subspace topology, and the subspace topology on K × L is the product of the subspace topologies. Wikipedia calls the tube lemma itself "Wallace's theorem"; Xu (2022, read in part) calls S7 "Wallace's Lemma", citing Engelking, Theorem 3.2.10 (not read); Mathlib does not use the name. S8 is credited to Kuratowski (1931) and S9 to Mrówka (1959) by papers that cite them, neither read.
 
 "Proper map" has at least three inequivalent meanings in the sources read. S10 fixes the first (assumed; Q10).
 
 - (a) S10. For continuous f it is equivalent to "closed, with compact fibres" `[M-text: Stacks project, Theorem 5.17.5]` `[M-formal: isProperMap_iff_isClosedMap_and_compact_fibers]`. The Stacks project and Mathlib call it Bourbaki's definition; Bourbaki was not read.
-- (b) f is continuous and f⁻¹(K) is compact for every compact K. This is strictly weaker. Meaning (a) gives (b), by the equivalence just cited and PL. For an uncountable set X with a point p, the identity from discrete X to X with open sets "those that miss p or have countable complement" satisfies (b) and is not closed `[M-here; example from the nLab page "proper map"]`.
+- (b) f is continuous and f⁻¹(K) is compact for every compact K. This is strictly weaker. Meaning (a) gives (b), by the equivalence just cited and PL. For an uncountable well-ordered set X, say ω₁, with a point p, the identity from discrete X to X with open sets "those that miss p or have countable complement" satisfies (b) and is not closed `[M-here; example from the nLab page "proper map"]`. With X well-ordered, the proof that every compact subset for the second topology is finite needs no choice principle.
 - (c) Meaning (a) (for continuous f, "universally closed") and separated: the diagonal X → X ×_Y X is a closed map. This is the Stacks project's "proper" for topological spaces; for schemes "of finite type" is added `[M-text: Stacks project, Definitions 5.17.2 and 5.4.1]`. This is strictly stronger: a compact space that is not Hausdorff maps to a point properly in sense (a) and not in sense (c) `[M-here]`.
 
 Under (b), "π_X is proper" says that K × Y is compact for every compact K ⊆ X. That contains the theorem, so a proof of S4 "by proper maps" is circular under (b) `[M-here]`.
@@ -141,7 +145,7 @@ Throughout, X and Y are compact, 𝒲 is an open cover of X × Y, and a subset o
 
 - B0 is S8 proved directly. For C closed and x₀ ∉ π_X(C), the open V ⊆ Y such that some open U ∋ x₀ has U × V disjoint from C form a cover of Y. Finitely many suffice, and the intersection of their partners is an open set around x₀ that misses π_X(C).
 - B1 goes through PL: (1) π_X is closed, by B0; (2) each fibre {x} × Y is a compact subset; (3) by PL, π_X⁻¹(X) = X × Y is compact. In PL, the fibre over b ∈ K lies in the union W of finitely many members of a given cover; V = B ∖ f(E ∖ W) is open, contains b, and has f⁻¹(V) ⊆ W; finitely many such V cover K.
-- B2 goes through the converse: (1) for any space Z, the projection Z × (X × Y) → Z is a re-bracketing homeomorphism onto (Z × X) × Y followed by the projections to Z × X and to Z; (2) both projections are closed by B0, with fibres Y and X; (3) so Z × (X × Y) → Z is closed for every Z; (4) by S9, X × Y is compact. The proof of S9 turns a cover with no finite subcover into a test space T, the set Y with one point added, and a closed subset of T × Y whose projection is not closed.
+- B2 goes through the converse: (1) for any space Z, the projection Z × (X × Y) → Z is the re-bracketing bijection onto (Z × X) × Y, which carries closed sets onto closed sets (A.7 step 1; that it is a homeomorphism is not used), followed by the projections to Z × X and to Z; (2) both projections are closed by B0, with fibres Y and X; (3) so Z × (X × Y) → Z is closed for every Z; (4) by S9, X × Y is compact. The proof of S9 turns a cover with no finite subcover into a test space T, the set Y with one point added, and a closed subset of T × Y whose projection is not closed.
 
 **Proof C (ultrafilters).**
 
@@ -155,9 +159,9 @@ Throughout, X and Y are compact, 𝒲 is an open cover of X × Y, and a subset o
 |---|---|---|---|---|---|
 | A | fibre, then base: thicken each finitely covered slice to a tube; finitely many tubes cover | topology; continuous map; product topology by rectangles; compact space by covers | S6; continuity of the slice inclusion; rectangle identities; a finite union of finite sets is finite | none; direct | space form; the subset form by the same steps |
 | A′ | as A | as A, without continuous map | as A without S6 and the slice inclusion | none; direct | as A |
-| B1 | a closed map with compact fibres pulls compact sets back to compact sets | as A, and closed set, closed map, compact subset, image and preimage | S8 (B0), PL, compactness of slices | none; complements | space form; also K × Y for compact K ⊆ X |
-| B2 | compactness is closedness of all projections, and closed maps compose | as A (continuous map only for the re-bracketing homeomorphism), and closed set, closed map, closure, the axioms of a topology (for the test space), a product of three spaces | S8 for arbitrary base spaces, twice; S9; re-bracketing homeomorphism | none; S9 by contradiction | space form only |
-| C | every ultrafilter converges; convergence in a product is coordinatewise | filter, ultrafilter, image of a filter, convergence of a filter; product topology; compact space by covers | C1, C2, C3, C4 | ultrafilter lemma | space form; the subset form by the same steps `[M-formal: IsCompact.prod]` |
+| B1 | a closed map with compact fibres pulls compact sets back to compact sets | as A, and closed set, closed map, compact subset, image and preimage | S8 (B0), PL, compactness of slices | none; complements, in PL (A.6 step 2) | space form; also K × Y for compact K ⊆ X |
+| B2 | compactness is closedness of all projections, and closed maps compose | as A without continuous map, and closed set, closed map, closure, the axioms of a topology (for the test space), a product of three spaces | S8 for arbitrary base spaces, twice; S9; the re-bracketing bijection is a closed map (A.7 step 1) | none; S9 by contradiction | space form only |
+| C | every ultrafilter converges; convergence in a product is coordinatewise | filter, ultrafilter, image of a filter, convergence of a filter; product topology; compact space by covers | C1, C2, C3, C4 | ultrafilter lemma (in C3); C2 and C3 by contradiction | space form; the subset form by the same steps `[M-formal: IsCompact.prod]` |
 
 Choice. A, A′, B1 and B2 can be written with no arbitrary choice, and Appendix A writes them so `[M-here]`. The phrase "for each x choose a tube U_x" is avoided: no function x ↦ U_x is ever formed. The text defines 𝒪 as the set of *all* open sets with a property, proves that it covers X, lets compactness return finitely many members, and picks witnesses for those only. Finitely many picks need no choice principle.
 
@@ -183,9 +187,9 @@ No agreed test says when two proofs are the same. The session's notes used four 
 
 | Pair | Translation | Dependencies | Hypotheses | Reach | Verdict |
 |---|---|---|---|---|---|
-| A, B1 | holds | holds, by Proposition 2.3 | holds | nearly | one idea, two packagings |
+| A, B1 | holds | holds classically, by Proposition 2.3, which passes through complements; A takes none (Q151) | holds | nearly | one idea, two packagings |
 | A, B2 | fails: S9 has no counterpart in A | fails: S9, re-bracketing | fails: B0 is used twice, over arbitrary bases | fails: B2 composes | one key lemma, two architectures |
-| A, C | fails | fails: ultrafilter lemma | fails: C is symmetric in X and Y | fails: C needs no induction | different |
+| A, C | fails | fails: ultrafilter lemma | fails: C is symmetric in X and Y | fails: C needs no induction on the theorem | different |
 
 For A against B1, read PL with f = π_X and K = X. Covering the fibre by finitely many members with union W is steps 1 and 2 of A. The set V = X ∖ π_X((X × Y) ∖ W) is F(W) in the notation of section 2.3, the largest set U with U × Y ⊆ W. That it is open is B0, which is S6 by Proposition 2.3. So this is step 3 of A, with "the largest tube" for "some tube". The rest of PL is steps 4 to 6 of A `[M-here]`.
 
@@ -200,7 +204,7 @@ The n-fold product is the set of n-tuples; a subset is open if around each of it
 
 So the induction needs four things `[M-here]`: the n-fold product defined, including n = 0; the map φ, for which a continuous surjection is enough (φ is a homeomorphism, and that is not used); "a continuous image of a compact space is compact"; and S4 for arbitrary compact spaces, since X′ is not one of the given factors. The case n = 1 is the step from P(0), with S4 applied to a one-point space and X₁. If the finite product is defined instead as an iterated product of two, S5 needs no φ, and φ returns when ℝⁿ, a set of n-tuples, is to be a product (Q150).
 
-Proof C needs no induction: take the images of the ultrafilter under the n projections, take n limits, and use that a box is an intersection of n preimages `[M-here]`. A and B1 reach n factors only by repetition. B2 moves the induction into "a composite of n closed maps is closed", with re-bracketing maps still needed.
+Proof C needs no induction on the theorem: take the images of the ultrafilter under the n projections, take n limits, and use that a box is an intersection of n preimages `[M-here]`. The induction on n moves into two standard facts: picking the n limits, one in each factor, which ZF allows by induction on n with no choice principle; and the closure of a filter under intersections of n sets. A and B1 reach n factors only by repetition. B2 moves the induction into "a composite of n closed maps is closed", with re-bracketing maps still needed.
 
 ### 2.6 What the pinned Mathlib holds
 
@@ -211,14 +215,14 @@ Paths are under `Mathlib/Topology/`; numbers are lines at the pinned commit; aft
 | Compact, by open covers (definition) | `IsCompact`, `CompactSpace` (`Defs/Filter.lean` 294, 301) | different notion: every proper filter containing s has a cluster point in s; a property of a subset of an ambient space | it is a definition |
 | The same, as a theorem | `isCompact_iff_finite_subcover` (`Compactness/Compact.lean` 387) | same as the cover definition of a compact subset; the index type lies in the universe of X | ⇒ `IsCompact.elim_finite_subcover` (208), from `elim_directed_cover` (188), from `induction_on`; ⇐ `isCompact_of_finite_subcover` (359), by contraposition with `choose`. No ultrafilter is named |
 | Product topology, by open rectangles (definition) | `instTopologicalSpaceProd` (`Constructions/SumProd.lean` 51) | different notion: the infimum of the topologies induced by the two projections | it is a definition; the description by rectangles is the theorem `isOpen_prod_iff` (445) |
-| Compact ⇔ every ultrafilter converges (C2 with C3) | `isCompact_iff_ultrafilter_le_nhds` (137) | same, in subset form | by `Filter.forall_neBot_le_iff`, which rests on the ultrafilter lemma `Ultrafilter.exists_le`. Those two are in `Mathlib/Order/Filter/Ultrafilter/Defs.lean`, not among the saved files; read in the session's checkout of the same commit |
+| Compact ⇔ every ultrafilter converges (C2 with C3) | `isCompact_iff_ultrafilter_le_nhds` (137) | same, in subset form | by `Filter.forall_neBot_le_iff`, which rests on the ultrafilter lemma `Ultrafilter.exists_le`. Those two are in `Mathlib/Order/Filter/Ultrafilter/Defs.lean` (293, 357) |
 | S4, subset form | `IsCompact.prod` (1073) | same | proof C in nine source lines holding eight tactic calls: rewrite by `isCompact_iff_ultrafilter_le_nhds'`, map the ultrafilter along both projections, finish with `nhds_prod_eq` and `le_inf` |
 | S4, space form | unnamed instance `CompactSpace (X × Y)` (1098) | same | `isCompact_univ.prod isCompact_univ` |
 | S5 | no induction from two factors. `isCompact_pi_infinite` (1163), `isCompact_univ_pi` (1174), `Pi.compactSpace` (1177) | stronger: the product theorem for an arbitrary index type; the product is a space of functions, not of tuples | proof C with one image per coordinate and `choose` to pick the limits |
 | S6 | no declaration of this shape. Nearest: `IsCompact.eventually_forall_of_forall_eventually` (461) | different formulation ("for all x near x₀"), from which S6 follows | from `IsCompact.prod_nhdsSet_eq_biSup` (417), which rests on `induction_on` |
 | S7 | `generalized_tube_lemma` (748) | same as S7; stronger than S6 | `IsCompact.nhdsSet_prod_eq` (707), from `nhdsSet_prod_eq_biSup` (412), from `mem_nhdsSet_prod_of_forall` (402), from `induction_on`. No finite subcover appears and no ultrafilter is named |
-| S8 | `isClosedMap_fst_of_compactSpace` (`Maps/Proper/Basic.lean` 332), `isClosedMap_snd_of_compactSpace` (337) | same | a proper map is closed; `isProperMap_fst_of_compactSpace` (322) is a homeomorphism composed with `isProperMap_id.prodMap (isProperMap_const ())`; `IsProperMap.prodMap` (162) is proof C for maps. Not derived from the tube lemma. A relation form of S8, `IsClosed.relPreimage_of_isCompact` (`UniformSpace/Compact.lean` 199; not among the saved files, read in the checkout), is derived from the "near x₀" form of the tube lemma |
-| S9 | no single declaration. `isProperMap_iff_universally_closed` (`Maps/Proper/UniversallyClosed.lean` 98) with `isProperMap_const_iff` (`Basic.lean` 306) | different formulation: stated for maps, needs a bridge, and test spaces lie in the universe of X | one test space, the ultrafilters on X (`isProperMap_iff_isClosedMap_ultrafilter`, 70), and the closure of the set of pairs (x, principal ultrafilter at x) |
+| S8 | `isClosedMap_fst_of_compactSpace` (`Maps/Proper/Basic.lean` 332), `isClosedMap_snd_of_compactSpace` (337) | same | a proper map is closed; `isProperMap_fst_of_compactSpace` (322) is a homeomorphism composed with `isProperMap_id.prodMap (isProperMap_const ())`; `IsProperMap.prodMap` (162) is proof C for maps. Not derived from the tube lemma. A relation form of S8, `IsClosed.relPreimage_of_isCompact` (`UniformSpace/Compact.lean` 199), is derived from the "near x₀" form of the tube lemma |
+| S9 | no single declaration. `isProperMap_iff_universally_closed` (`Maps/Proper/UniversallyClosed.lean` 98) with `isProperMap_const_iff` (`Basic.lean` 306) | different formulation: stated for maps, needs a bridge, and test spaces lie in the universe of the space whose compactness is concluded (Y in S9) | one test space, the ultrafilters on that space (`isProperMap_iff_isClosedMap_ultrafilter`, 70), and the closure of the set of pairs (y, principal ultrafilter at y) |
 | PL | `IsProperMap.isCompact_preimage` (`Basic.lean` 210) | weaker: its hypothesis `IsProperMap` includes continuity | ultrafilters, through `isCompact_iff_ultrafilter_le_nhds` |
 | Proper map, meaning (a) | `IsProperMap` (`Basic.lean` 77); `isProperMap_iff_isClosedMap_and_compact_fibers` (225); `isProperMap_iff_universally_closed` | the definition is a fourth, equivalent formulation: continuous, and every cluster point of the image of a filter is the image of a cluster point. Meaning (b) is proved equivalent only for a Hausdorff, compactly coherent codomain: `isProperMap_iff_isCompact_preimage` (`Maps/Proper/CompactlyGenerated.lean` 29) | (225): ⇒ by `isCompact_preimage`; ⇐ by filters and closures, with no ultrafilter named |
 | The technique as a checklist: a property that holds of ∅, passes to subsets, survives the union of two sets and holds near each point of a compact set holds of the set | `IsCompact.induction_on` (`Compact.lean` 77) | no taught statement matches it; it is equivalent to compactness `[M-here]` | from the filter definition: `Filter.comk`, then `compl_mem_sets_of_nhdsWithin` (65) and `compl_mem_sets` (57) |
@@ -228,11 +232,11 @@ Three things follow. Mathlib's order is the reverse of a textbook's: the filter 
 
 ### 2.7 What the retired nodes claimed, set against this
 
-The retired node for the theorem offered two routes, the tube lemma and universal closedness, and one anchor, `IsCompact.prod`, which Mathlib proves by neither. The retired tube-lemma node stated S6 and was anchored to `generalized_tube_lemma`, which is S7: a stronger statement, proved with no finite subcover in sight. The lesson note of the third node said that proving the projection closed "is a tube-lemma argument in disguise". That is right for B0, by Proposition 2.3, and for B1; it is not right for B2, the route the node offered ("a composite of proper maps"), whose last step is S9, which the node asked the learner only to state. Last, the 27 November record called the Lebesgue number lemma and uniform continuity the second and third contexts of the technique in the tube lemma; the retired nodes prove uniform continuity "by contradiction with subsequences", and they meet the Lebesgue number lemma only inside a proof that starts from sequential compactness, where a finite subcover is the thing to be proved `[I]`.
+The retired node for the theorem offered two routes, the tube lemma and universal closedness, and one anchor, `IsCompact.prod`, which Mathlib proves by neither. The retired tube-lemma node stated S6 and was anchored to `generalized_tube_lemma`, which is S7: a stronger statement, proved with no finite subcover in sight. The lesson note of the third node said that proving the projection closed "is a tube-lemma argument in disguise", and that "what the nPOV buys is the packaging". The first claim is right for B0, by Proposition 2.3, and so for B1 and B2, which both prove their projections closed by B0. The second depends on which formulation of meaning (a) is the definition (Q10). With S10's formulation, universal closedness, the theorem node's second route ("a composite of proper maps") is B2 with the factors exchanged, whose last step is S9, which the third node asked the learner only to state. With "closed, with compact fibres", it is B1 with the factors exchanged, the composite step being PL. Last, the 27 November record called the Lebesgue number lemma and uniform continuity the second and third contexts of the technique in the tube lemma; the retired nodes prove uniform continuity "by contradiction with subsequences", and they meet the Lebesgue number lemma only inside a proof that starts from sequential compactness, where a finite subcover is the thing to be proved `[I]`.
 
 ## 3. The attempted design, end to end
 
-This section carries one cut of the library, and one learner, from the library's record to a lesson, to practice, to measurement and to review. It answers the ticket's list in this order:
+This section carries one cut of the library, and one learner, from the library's record to a lesson, to practice, to measurement and to review. It answers the list in the ticket for this report (issue 11 of the project's issue tracker, "First case study: a finite product of compact spaces is compact"), which asks for "the statements, proofs, techniques and examples involved; how they connect; what a learner must know to read each; the explanations, worked examples and exercise types; and how understanding of the theorem and of its techniques would be measured", and for the hard cases to be faced directly, "including how to teach related techniques in separate units without rabbit holes or infinite regress". The answers come in this order:
 
 - the statements, proofs, techniques and examples involved, in 3.1;
 - how they connect, in 3.2;
@@ -248,6 +252,23 @@ This section carries one cut of the library, and one learner, from the library's
 Six designers first worked blind to one another, one on each part. Their designs did not fit together: they cut the ground into different units, and assumed different answers to the same questions. For this report one cut and one learner were therefore fixed (3.1), together with 23 assumptions of the run (R1 to R23 at the end of 3.3). The other subsections redo the designers' work on that cut.
 
 Each assumption is marked with the number of the question in section 5 that it leaves open. None of them is a recommendation. Each subsection ends with "where it failed".
+
+**What the design does not cover.** "End to end" here means along one chain: one cut, one learner, one lesson, one sitting. A completeness critic listed seventeen parts of a whole design that no designer wrote. This report wrote naive versions of three: the lesson for the n-factor theorem (3.4), a descent from a target through the library (3.8), and the single chain itself. Fourteen remain unwritten, and the decisions they hide are not in section 5 unless some other part of the design met them:
+
+- a lesson for a definition, and for an example as a unit, beyond the sketches in 3.4;
+- explanations of how one would come to find the theorem, and of what it is for;
+- worked examples for the proofs by closed projections and by ultrafilters;
+- hints designed as objects;
+- feedback after an answer, and the order and selection of items;
+- the engine that turns a profile and the library into the next sitting;
+- the profile as its owner sees it, in full, and in public form;
+- the first weeks of a learner at the starting point H12 names;
+- an upload worked through, as evidence or as target;
+- a run of the authoring pipeline, with compiled Lean and a timed review;
+- the cost of one judged proof or one tagged submission;
+- the desk: what is kept of a learner's own writing;
+- what happens after a failure below an item's listed targets;
+- a second cluster meeting the first and reusing a shared unit.
 
 ### 3.1 One cut, carried from end to end
 
@@ -270,7 +291,7 @@ The proof labels A, A′, B1, B2 and C and the technique's name were invented in
 | thm-product-2 | theorem | If X and Y are compact spaces, then X × Y is compact. | def-compact, def-product-2 |
 | thm-product-n | theorem | For every n ≥ 0, a product of n compact spaces is compact. | def-compact, def-product-n |
 | thm-tube | theorem (point form) | Tube lemma: with Y compact, an open set containing a slice contains a tube. | def-compact, def-product-2 |
-| thm-closed-projection | theorem + proof | For compact Y, every projection X × Y → X is closed. | def-compact, def-product-2, def-closed-map. Folded proof cites thm-tube and thm-tube-iff-closed-projection |
+| thm-closed-projection | theorem + proof | For compact Y, every projection X × Y → X is closed. | def-compact, def-product-2, def-closed-map. Folded proof: thm-tube, then thm-tube-iff-closed-projection (A.1 with Proposition 2.3); not B0 of Appendix A (A.5), which cites no theorem |
 | thm-tube-iff-closed-projection | theorem + proof | Bridge: for any X and Y, tube property ⇔ π_X is a closed map. | def-product-2, def-closed-map. Folded proof: complements only, no compactness |
 | thm-preimage | theorem + proof | A closed map with compact fibres has compact preimages of compact subsets. | def-closed-map, def-compact |
 | thm-converse-km | theorem | Kuratowski–Mrówka converse: if every T × Y → T is closed, Y is compact. | def-compact, def-product-2, def-closed-map. The maps are the projections; T runs over all spaces |
@@ -293,7 +314,7 @@ The proof labels A, A′, B1, B2 and C and the technique's name were invented in
 | pf-product-n-induction | proof | Induction on n from the one-point space (n = 0), by thm-product-2 and re-bracketing. | cites def-product-n, def-compact (for n = 0), thm-product-2 (for arbitrary compact spaces), thm-rebracketing (only: adding a factor is continuous and onto), thm-continuous-image; background: induction. The case n = 1 comes from the step |
 | pf-closed-box-product | proof | Box as continuous image of a product of intervals; passes through thm-product-n. | cites thm-product-n, thm-continuous-image, def-product-n; outside the cut: the subspace topology, "[a, b] is compact", "the Euclidean topology of ℝⁿ is the product topology" |
 | pf-closed-box-subdivision | proof | Halve the box repeatedly, by contradiction; does not pass through the theorem. | cites def-compact; background: nested intervals, ℝⁿ as a metric space |
-| pf-closed-box-sequences | proof | Bolzano–Weierstrass, then the metric equivalence; does not pass through the theorem for compactness. Its background hides thm-seq-product-2: Bolzano–Weierstrass in ℝⁿ applies it n − 1 times, a subsequence taken once per coordinate. | cites def-sequentially-compact; background: the Bolzano–Weierstrass theorem in ℝⁿ; outside the cut: "in a metric space, compact and sequentially compact agree" |
+| pf-closed-box-sequences | proof | Bolzano–Weierstrass, then the metric equivalence; does not pass through the theorem for compactness. Its background may hide thm-seq-product-2: proved coordinate by coordinate, Bolzano–Weierstrass in ℝⁿ applies it n − 1 times; proved by bisection, it applies no product theorem. Background has no units, so which proof it has is not fixed (R4). | cites def-sequentially-compact; background: the Bolzano–Weierstrass theorem in ℝⁿ; outside the cut: "in a metric space, compact and sequentially compact agree" |
 | tq-local-to-uniform | technique | Local to uniform by a finite subcover: finitely many local witnesses, combined. | def-compact; background: the order of quantifiers |
 | tq-sequence-contradiction | technique | Suppose no uniform witness; extract a convergent subsequence of counterexamples; contradict at the limit. | def-sequentially-compact; background: sequences in metric spaces |
 | ex-unit-square | example | The square [0, 1] × [0, 1] in ℝ². | background: ℝ² (the object only; each use in 3.2 has its own needs) |
@@ -304,21 +325,21 @@ The proof labels A, A′, B1, B2 and C and the technique's name were invented in
 | claim-lindelof-product | refuted claim (assumed; Q07) | False: "the product of two Lindelöf spaces is Lindelöf". | def-product-2; outside the cut: the Lindelöf property |
 | claim-compact-sequentially-compact | refuted claim (assumed; Q07) | False: "every compact space is sequentially compact". | def-compact, def-sequentially-compact |
 
-The cut has 46 units. Their mathematics is from the gathering notes, each proof checked by its one author [M-here]; the completeness critic re-checked the bridge, the preimage lemma, the converse and the ultrafilter equivalence [M-here, second agent]. The lists of needs were rebuilt here from those proofs and checked by no second agent (Q125). The pinned Mathlib states the subset form and proves it as in proof C [M-formal: IsCompact.prod].
+The cut has 46 units. Their mathematics is from the gathering notes, each proof checked by its one author [M-here]; the completeness critic re-checked the bridge, the preimage lemma, the converse and the ultrafilter equivalence [M-here, second agent]. The lists of needs were rebuilt here from those proofs, for the three proofs of thm-closed-box from outlines, and checked by no second agent (Q125). The pinned Mathlib states the subset form and proves it as in proof C [M-formal: IsCompact.prod].
 
 **Background the cut does not hold.** Beneath the cut lies a layer with no units (assumed; Q05): logic; sets, functions and the identities for rectangles; finite sets and induction; the real numbers; real sequences; metric spaces, ℝⁿ among them; and, for this learner, sequential compactness of metric spaces and the Bolzano–Weierstrass theorem in ℝⁿ. Proofs cite it in words, so nothing in it can be checked, taught or recorded. Four of its notions are metric cases of units in the cut, and nothing says what the special case gives towards the general one (Q115). Eight further needs are units a library would hold and this cut does not (Q153).
 
 **Where the cut failed.**
 
-- *The rule and its breaches.* Designer D1 applied it and reached 83 units. This cut reaches 46 by folding, and a fold hides or invents a need: with def-compact one unit, the table cannot show that B1 alone needs compact subsets; with thm-rebracketing one unit, B2 seems to need def-product-n (Q04, Q06).
+- *The rule and its breaches.* Designer D1 applied it and reached 83 units. This cut reaches 46 by folding, and a fold hides or invents a need: with def-compact one unit, the table cannot show that B1 alone needs compact subsets; with thm-rebracketing one unit, B2 seems to need def-product-n; with the proof through thm-tube folded into thm-closed-projection, B1 and B2 seem to need thm-tube (Q04, Q06). B2 also inherits def-continuous-map, because the shift of brackets is stated as a homeomorphism, in thm-rebracketing and in def-closed-map's second consequence, where B2 uses only that it maps closed sets onto closed sets (Q152).
 - *Boundaries follow the proofs chosen.* thm-slice-continuous is a unit because proof A takes the slice by continuity; written through a homeomorphism of {x} × Y with Y, the unit would be another lemma (Q11).
 - *Four counts.* 83, 40, 38 and 40 differ because a lemma and its proof are two units for D1 and one for D2; because the floor of general topology is inside D2's cut, outside D5's and absent from D3's; and because proofs, neighbours and techniques (five, one, seven and three units) were admitted by eye (Q122, Q18).
 - *Boundary by eye (Q110).* The lower edge sits where this learner's holdings end; another learner would move it.
-- *Cycles (Q111).* The bridge gives thm-closed-projection from thm-tube and the reverse; thm-heine-borel rests on thm-closed-box, one of whose proofs passes through the theorem. Nothing says which derivations count.
+- *Cycles (Q111).* The bridge gives thm-closed-projection from thm-tube and the reverse; thm-closed-box is stored as a special case of thm-heine-borel, whose folded proof cites thm-closed-box. Nothing says which derivations count.
 - *Generality (Q115).* The learner holds open sets, continuity, products and sequential compactness for metric spaces; the cut holds each once, for all spaces.
-- *Kinds.* A false statement (Q07) and a logical principle (Q09) needed kinds H4 lacks; a theorem with one hypothesis dropped got no unit.
+- *Kinds.* A false statement (Q07) and a logical principle (Q09) fitted H4's kinds only through a choice H4 does not make (a negated theorem; a theorem whose dependence on choice is recorded), or needed a kind of their own; the run gave each a kind (R5, R7). A theorem with one hypothesis dropped got no unit.
 - *Examples (Q08).* ex-unit-square needs nothing as a set and "[0, 1] is compact" as an instance of thm-product-2; ex-cantor-cube cannot be read inside the cut.
-- *"Proper" (Q10).* No unit cites def-proper-map: B2 is stored without the word. With it, the argument is B2 under the ruling used, B1 under "closed with compact fibres", and circular under "preimages of compact sets are compact".
+- *"Proper" (Q10).* No unit cites def-proper-map: B2 is stored without the word. With it, the argument is B2 under the ruling used, B1 with the factors exchanged under "closed with compact fibres", and circular under "preimages of compact sets are compact".
 - *Formulation against statement (Q01, Q02, Q03).* thm-tube and thm-closed-projection are two units for one condition. Covers head compactness and rectangles the product topology; the pinned Mathlib defines both otherwise (source read, not compiled) and anchors the subset form.
 
 ### 3.2 How the units connect
@@ -335,7 +356,7 @@ Ten types are used. "Cites" and "tells apart" come from H1, "proves" from H5, "u
 | pf-product-2-b1 | cites | thm-preimage | Applied to f = π_X and K = X; each fibre {x} × Y is compact. |
 | pf-product-2-b2 | cites | thm-closed-projection | Twice: base Z × X with fibre Y, then base Z with fibre X. |
 | pf-product-2-b2 | cites | thm-converse-km | Last step: the projection Z × (X × Y) → Z is closed for every space Z. |
-| pf-product-2-b2 | tells apart | pf-product-2-a | One shared lemma, up to the bridge; B2 handles no cover of X × Y and needs the test space. |
+| pf-product-2-b2 | tells apart | pf-product-2-a | One shared lemma, up to the bridge; B2's own steps handle no cover of X × Y; the proof of thm-converse-km, which B2 cites, turns one into the test space. |
 | pf-product-2-c | cites | thm-compact-iff-ultrafilters | "Only if" for X and for Y; "if" for X × Y, the one use of prin-ultrafilter-lemma. |
 | pf-product-2-c | tells apart | pf-product-2-a | No step translates; C treats X and Y alike and assumes a principle the theorem does not need. |
 | thm-tube | same statement by a bridge (assumed; Q34) | thm-closed-projection | thm-tube-iff-closed-projection, applied to each X: complements only, no compactness. |
@@ -343,7 +364,7 @@ Ten types are used. "Cites" and "tells apart" come from H1, "proves" from H5, "u
 | pf-product-n-induction | cites | thm-product-2 | Applied to X₁ × ⋯ × Xₙ₋₁ and Xₙ, so it needs the theorem for arbitrary compact spaces. |
 | pf-product-n-induction | cites | thm-rebracketing | Uses only that the map adding a factor is continuous and onto. |
 | pf-closed-box-product | cites | thm-product-n | Second step: the product of the n subspaces [aᵢ, bᵢ] is compact. |
-| pf-closed-box-sequences | proves | thm-closed-box | Cites neither product theorem for compactness: the box is sequentially compact, hence compact as a metric space. Its background, Bolzano–Weierstrass in ℝⁿ, applies thm-seq-product-2 n − 1 times to closed intervals. |
+| pf-closed-box-sequences | proves | thm-closed-box | Cites neither product theorem for compactness: the box is sequentially compact, hence compact as a metric space. Its background, Bolzano–Weierstrass in ℝⁿ, applies thm-seq-product-2 n − 1 times to closed intervals if proved coordinate by coordinate, and no product theorem if proved by bisection; which proof it has is not fixed (R4). |
 | thm-closed-box | special case of (assumed; Q34) | thm-heine-borel | A closed box is closed and bounded. |
 | pf-tube | uses technique | tq-local-to-uniform | Property U × {y} ⊆ N at each y ∈ Y; witness an open U ∋ x₀; combine ∩; default X. |
 | pf-product-2-a | uses technique | tq-local-to-uniform | Last three steps, at each x ∈ X: witness a finite subset of 𝒲 covering a tube; combine ∪; default ∅. |
@@ -379,8 +400,8 @@ Lists are closed under what a cited unit itself needs.
 | thm-product-2 | def-topological-space, def-compact, def-product-2 | — | — |
 | pf-product-2-a | — | def-continuous-map, thm-slice-continuous, thm-tube (its proof pf-tube adds nothing) | none |
 | pf-product-2-a-inline | — | nothing | none |
-| pf-product-2-b1 | — | def-continuous-map, def-closed-map, thm-slice-continuous, thm-continuous-image, thm-preimage, thm-closed-projection and, through its folded proof, thm-tube and thm-tube-iff-closed-projection | none |
-| pf-product-2-b2 | — | def-continuous-map, def-closed-map, thm-closed-projection (with thm-tube and thm-tube-iff-closed-projection), thm-converse-km with pf-converse-km, thm-rebracketing and, only because that unit states two facts, def-product-n | none |
+| pf-product-2-b1 | — | def-continuous-map, def-closed-map, thm-slice-continuous, thm-continuous-image, thm-preimage, thm-closed-projection and, through its folded proof, thm-tube and thm-tube-iff-closed-projection | none; complements, through thm-preimage and the bridge |
+| pf-product-2-b2 | — | def-closed-map, thm-closed-projection (with thm-tube and thm-tube-iff-closed-projection), thm-converse-km (its proof pf-converse-km adds nothing), thm-rebracketing; def-product-n, only because that unit states two facts; def-continuous-map, only because the shift of brackets is stated as a homeomorphism (in thm-rebracketing and in def-closed-map's second consequence), where A.7 uses an open bijection | none; by contradiction, through thm-converse-km; complements, through the bridge |
 | pf-product-2-c | — | def-filter, def-ultrafilter, thm-ultrafilter-coordinates, thm-compact-iff-ultrafilters | prin-ultrafilter-lemma, only through the "if" half of thm-compact-iff-ultrafilters |
 | thm-product-n | def-topological-space, def-compact, def-product-n | — | — |
 | pf-product-n-induction | — | def-product-2, def-continuous-map, thm-product-2 with one of its proofs, thm-rebracketing, thm-continuous-image | none; induction on n is background |
@@ -392,9 +413,13 @@ Lists are closed under what a cited unit itself needs.
 | thm-closed-box | def-topological-space, def-compact; background: ℝⁿ as a metric space | — | — |
 | pf-closed-box-product | — | def-product-n, def-continuous-map, thm-continuous-image, thm-product-n with pf-product-n-induction and what that needs (def-product-2, thm-rebracketing, thm-product-2 with one of its proofs); outside the cut: the subspace topology, "[a, b] is compact", "the Euclidean topology of ℝⁿ is the product topology" | none in its own steps |
 | pf-closed-box-subdivision | — | nothing from the cut; background: nested intervals | not examined in the notes |
-| pf-closed-box-sequences | — | def-sequentially-compact; background: the Bolzano–Weierstrass theorem in ℝⁿ, which applies thm-seq-product-2 n − 1 times; outside the cut: "in a metric space, compact and sequentially compact agree" | not examined in the notes |
+| pf-closed-box-sequences | — | def-sequentially-compact; background: the Bolzano–Weierstrass theorem in ℝⁿ, which applies thm-seq-product-2 n − 1 times if proved coordinate by coordinate, none if proved by bisection; outside the cut: "in a metric space, compact and sequentially compact agree" | not examined in the notes |
 
-The table bears out H5 on this cut: the five proofs of thm-product-2 have five different lists, and the three proofs of thm-closed-box share no unit beyond its statement. It empties the second clause of H15: pf-product-2-a-inline needs nothing beyond the statement, and so does a proof by contradiction through a "bad point", reconstructed in the notes, found in no source read, and outside the cut. So the theorem unlocks the moment its statement can be read (Q44). "Must know" was taken as in R13: every definition listed is held and every theorem listed has a proof within reach; techniques and principles are not counted (assumed; Q37). The principle prin-ultrafilter-lemma cannot be proved in ZF and is strictly weaker than the axiom of choice [M-text: Herrlich 1997]; the consistency proofs were not read.
+Two folds set the lists of B1 and B2 (Q04, Q06). The cut stores thm-closed-projection with the proof through thm-tube and the bridge; Appendix A proves it directly (B0, A.5), and its B1 and B2 cite B0, so with B0 folded neither list holds thm-tube or the bridge. And thm-rebracketing brings def-product-n into B2's list; the shift of brackets, stated as a homeomorphism there and in def-closed-map's second consequence, brings def-continuous-map. Counting definitions and theorems, not the proofs of cited theorems: A needs 3 and C 4; B1 and B2 need 8 each as the cut folds them, and 6 each with B0; with B0, and the shift of brackets a unit of its own that states only that it carries closed sets onto closed sets (so that B2 cites def-closed-map only for composites), B2 needs 4: def-closed-map, thm-closed-projection, thm-converse-km and that unit. Which of B1 and B2 needs less turns on the folds.
+
+The rows for the three proofs of thm-closed-box, and the folded proof of thm-heine-borel, were rebuilt from outlines in the gathering notes: Appendix A prints none of them, and no second agent checked them. The descent of 3.8 and the routes, necessity and build order of 3.9 rest on these rows.
+
+The table bears out H5 on this cut: the five proofs of thm-product-2 have five different lists, and the three proofs of thm-closed-box share no unit beyond its statement, though all three rest on the completeness of ℝ, which has no unit in the cut (R4). It empties the second clause of H15: pf-product-2-a-inline needs nothing beyond the statement, and so does a proof by contradiction through a "bad point", reconstructed in the notes, found in no source read, and outside the cut. So the theorem unlocks the moment its statement can be read (Q44). "Must know" was taken as in R13: every definition listed is held and every theorem listed has a proof within reach; techniques and principles are not counted (assumed; Q37). The principle prin-ultrafilter-lemma cannot be proved in ZF and is strictly weaker than the axiom of choice [M-text: Herrlich 1997]; the consistency proofs were not read.
 
 ### The learner and the assumptions of the run
 
@@ -402,7 +427,7 @@ One learner is carried through the report: designer D2's learner (b), who has co
 
 - **At entry.** Taken as held, with no entries because background has no units: logic, sets, induction, the real numbers, real sequences, metric spaces (open sets, continuity by preimages, the product metric) and the Bolzano–Weierstrass theorem in ℝⁿ. Held in metric form only: def-sequentially-compact and the metric cases of def-topological-space, def-continuous-map and def-product-2 (Q115). No evidence on any other unit. thm-seq-product-2 is within reach for metric spaces and unproved.
 - **Missing between this learner and the theorem.** To read the statement: def-topological-space, def-product-2, def-compact. For the first proof (R17), by R13: also def-continuous-map; thm-slice-continuous and thm-tube need only a proof within reach. The run has thm-slice-continuous held beforehand, which is the snapshot's choice and not the rule's; thm-tube and pf-tube are met inside the lesson.
-- **On the day of the first lesson.** The four definitions and thm-slice-continuous have the status "held" (R19) for stating and using them, from work four to nine days old (designer D2's sitting starts so). One holding is imported from designer D6's nearby learner and absent from D2's record: "[0, 1] is compact", outside the cut, without which ex-unit-square is no instance of the theorem (assumed; Q41). No other unit has evidence; nothing is on trust.
+- **On the day of the first lesson.** The four definitions and thm-slice-continuous have the status "held" (R19) for stating and using them, from work four to nine days old (designer D2's sitting starts so). One holding is imported from designer D6's nearby learner and absent from D2's record: "[0, 1] is compact", outside the cut, without which ex-unit-square is no instance of the theorem (assumed; Q05, Q153). No other unit has evidence; nothing is on trust.
 
 **Assumptions of the run.**
 
@@ -426,7 +451,7 @@ One learner is carried through the report: designer D2's learner (b), who has co
 - R18. No live AI in an ordinary sitting: rule checks, prepared questions and self-comparison; a self-compared proof reaches "seen once" at most (assumed; Q93, Q90).
 - R19. A profile entry is one status word for a unit or connection in one facet; "held" means two successes on independent items, one uncued, no failure since (assumed; Q79).
 - R20. The learner sees status words with their basis: no numbers, totals or counts of empty cells (assumed; Q81).
-- R21. The technique goes by its working name, "local to uniform by a finite subcover", with the four slots of the table below (assumed; Q30, Q124).
+- R21. The technique goes by its working name, "local to uniform by a finite subcover", with the four slots of the table below (assumed; Q30, Q124, Q162).
 - R22. Proofs are written in the notation of the table below (assumed; Q124).
 - R23. Stored proofs write the empty cases and make no avoidable choices; a learner's proof is not failed for omitting either (assumed; Q116).
 
@@ -456,7 +481,7 @@ Designer D6 wrote the pieces; this section runs them on the cut of 3.1 for the r
 | Closed projections | Y is compact exactly when every projection Z × Y → Z is a closed map: forgetting a compact coordinate never damages a closed condition. Forget the coordinates of Z × X × Y one at a time. Closed maps compose. | pf-product-2-b2, entire | that proof unit |
 | Coordinate by coordinate | A space is compact exactly when every ultrafilter on it converges. An ultrafilter on X × Y converges to (x, y) once its two pushforwards converge to x and to y, because U × V = (U × Y) ∩ (X × V). | pf-product-2-c, entire | that proof unit |
 | The slice attempt (not obvious) | Each slice is finitely covered, but finitely many slices do not fill X × Y, so each slice must bring a tube. Must an open set that contains a slice contain a tube? In ℝ × ℝ the complement of the hyperbola xy = 1 contains {0} × ℝ and no tube. | a failed argument with its counterexample | thm-tube, which pf-product-2-a cites; ex-hyperbola in one use |
-| The two-projections attempt (not obvious) | Keep finitely many members of 𝒲 whose projections cover X, and likewise for Y. In the unit square, [0, 2/3) × [0, 2/3) and (1/3, 1] × (1/3, 1] pass and miss (1/10, 9/10). A check follows: an argument that still reads as correct with "countable" for "finite" is wrong, since claim-lindelof-product is false. | a failed argument and a check | thm-product-2 |
+| The two-projections attempt (not obvious) | Keep finitely many members of 𝒲 whose projections cover X, and likewise for Y. In the unit square, [0, 2/3) × [0, 2/3) and (1/3, 1] × (1/3, 1] pass and miss (1/10, 9/10). A check follows: an argument that remains valid with "countable" for "finite" would prove claim-lindelof-product, which is false; a proof has a line where finiteness is spent. | a failed argument and a check | thm-product-2 |
 
 Each explanation of why the theorem is true is the idea of one proof; none explains the theorem apart from a proof (Q58) `[I]`. Two tell one proof, and two are a proof's whole text. For P5 three things follow. "Attached to units" fails: the witness explanation belongs to a connection, and a worked example to a pair of a proof and an example (Q61). Each explanation needs at least what its proof needs, so choosing one is not apart from choosing a proof (Q59). Under R9 the picture is attached to pf-product-2-a-inline, so for pf-product-2-a, which this learner reads (R17), the explanation rule finds nothing; to serve both variants the picture would attach to the idea, which is not a unit (Q17, Q64).
 
@@ -466,11 +491,11 @@ Each explanation of why the theorem is true is the idea of one proof; none expla
 |---|---|---|---|
 | 1 | The statement of thm-product-2 | L1: the statement is readable and pf-product-2-a is within reach | rests on R13 (Q37) |
 | 2 | The slice attempt, set as a task: "find the gap". It ends on the question that thm-tube answers | L4: a piece linked to the chosen proof, here through thm-tube, goes before the explanation | guess: before the proof, and as a task (Q56) |
-| 3 | The picture, with its figure | L3 finds nothing linked to pf-product-2-a; the picture is taken across the "variant of" connection | guess (Q64, Q17); that it precedes the proof (Q117) |
-| 4 | thm-tube, then pf-tube | no rule; R17 | guess: inside this lesson, and before the proof that cites it (Q44, Q112) |
+| 3 | The picture, with its figure | L3 finds nothing linked to pf-product-2-a; the picture is taken across the "variant of" connection | guess (Q64, Q17); that it precedes the proof (Q140) |
+| 4 | thm-tube, then pf-tube | no rule; R17 | guess: inside this lesson, and before the proof that cites it (Q44, Q112, Q139, Q140) |
 | 5 | pf-product-2-a in full | R17, against L2 | guess (Q44) |
 | 6 | The worked example on ex-unit-square, then its faded stages | L5 | guess: a proof read minutes before counts as held (Q154); the order of fading (Q74). The last two stages are self-compared, so the profile ends at "seen once" for the proof (R18, R19) |
-| 7 | pf-tube run on ex-hyperbola | L6: one failure of something the proof uses | guess: one failure, and this one; how many examples serve one role, and which comes first, has no id among the questions cited here |
+| 7 | pf-tube run on ex-hyperbola | L6: one failure of something the proof uses | guess: one failure, and this one (Q134) |
 | 8 | ex-finite-times-compact, as K × F: the tube is an intersection over the points of F | L6: one instance in which the key step is visible | guess: this is the "illuminates" connection that 3.2 could not record (Q35) |
 | 9 | The technique named, with its four slots; the witness explanation, now in reach | R12, R21; L7 | guess: named after two contexts (Q26); reach recomputed inside the lesson (Q154) |
 | 10 | A closing list: the two-projections attempt; "subsequences do not prove this theorem: false, witness beyond reach"; the titles of the two other explanations, with what is missing | L7; R15, R16; the line on subsequences by no rule | guess: what is listed, and when neighbours are met (Q40, Q43, Q114) |
@@ -479,7 +504,7 @@ L2 alone chooses pf-product-2-a-inline, which adds nothing to the statement's ne
 
 **The worked example, its fading and the counterexample.** The worked example runs pf-product-2-a on an infinite cover 𝒲 of ex-unit-square: for each c with 0 < c ≤ 1, a lower and an upper rectangle with bases around c, G_c and J_c, and one strip M along the edge x = 0 (exact sets in the appendix material). The run produces a tube base U_x for each slice, four points whose tubes with M cover the square, so nine members of 𝒲. Without the point 0 and M no finite part covers: the compactness of X at work. The critic checked the designer's numbers, recomputed here in exact arithmetic `[M-here, second agent]`.
 
-The faded sequence has five stages. Three give less each time (the last two steps removed; three bands and no steps; discs for rectangles) and are checked by interval arithmetic. Two ask for the general proof and, under R18, can only be compared with the stored one (Q74).
+The faded sequence has five stages, as designer D6 wrote them; the first two use the strip [0, 1/20) × [0, 1] where this cover has M. They are not printed here and were not re-checked. Three give less each time (the last two steps removed; three bands and no steps; discs for rectangles) and, by the designer's account, can be checked by rule, the first by interval arithmetic. Two ask for the general proof and, under R18, can only be compared with the stored one (Q74).
 
 The counterexample runs pf-tube on ex-hyperbola, with Y = ℝ and N the complement of the hyperbola. Step 3 fails: the open sets V with U × V ⊆ N for some open U ∋ 0 cover ℝ, each is bounded, and no finitely many cover ℝ `[M-here, one agent; re-derived at reconciliation]`.
 
@@ -519,7 +544,7 @@ The rows were re-derived here by one agent and again at reconciliation `[M-here]
 - *Not a thing apart (Q58).* Each of the four explanations is one proof's idea, so H5's "each idea many explanations" became "each theorem many proofs, each with a telling".
 - *The rule could not be completed.* It needs four preferences nobody has (which proof, and how many, Q44; which explanation, Q59; the failed argument before or after, Q56; what a returner receives, Q54) and a meaning for reach inside a lesson (Q154).
 - *All relative to the chosen proof (Q56, Q61).* The worked example is pf-product-2-a performed on a cover. Before pf-product-2-c the slice attempt means nothing, and the designer's instructive failure is not the hyperbola.
-- *No worked example for B2 or C (Q61).* pf-product-2-b2 never handles a cover; pf-product-2-c ends by contradiction through prin-ultrafilter-lemma. Neither computes a finite subcover, and no substitute was written.
+- *No worked example for B2 or C (Q61).* pf-product-2-b2's own steps handle no cover (one is handled only inside pf-converse-km); pf-product-2-c ends by contradiction through prin-ultrafilter-lemma. Neither computes a finite subcover, and no substitute was written.
 - *Pieces do not compose (Q124).* The designer wrote "blobs", "choice", "merge" and "shadow" (in two senses) where the run has 𝒲, witness, combine step and pushforward, and two pieces follow the variant the lesson does not use. This section had to rename three sets.
 - *Concrete and abstract (Q55).* The designer assumed concrete first for a learner going up `[assumed; source located, abstract only to read in part; studied children on equivalence problems and undergraduates on a three-element group; fields O, A]`, where the studies read conflict; the rule gives that learner the general proof first, and a worked example cannot precede a proof it needs. Nor does the square need the idea: two proofs in the cut reach boxes without it.
 - *Unasked on the page (Q57).* H3 wants technique links shown unasked and H19 a quiet page; the design put links and limits behind closed lines, which may not count as shown.
@@ -527,7 +552,7 @@ The rows were re-derived here by one agent and again at reconciliation `[M-here]
 
 ### 3.5 Exercises and practice
 
-Designer D3 wrote thirty-eight items, then sorted them into twenty-five forms in four tiers, by what it takes to check an answer. Twelve are printed in the appendix of sample items, numbered 1 to 12 and re-cut to the units of 3.1, their keys re-derived here by one agent and again at reconciliation [M-here]. Five forms have no item.
+Designer D3 wrote thirty-eight items, then sorted them into twenty-five forms in four tiers, by what it takes to check an answer. Twelve are printed in the appendix of sample items (item 8 only as a description), numbered 1 to 12 and re-cut to the units of 3.1, their keys re-derived here by one agent and again at reconciliation [M-here]. Five forms have no item.
 
 | tier (items, of 38) | what the learner does | how it is checked with no live AI | what it can and cannot give evidence of |
 |---|---|---|---|
@@ -568,7 +593,7 @@ Practice collides with measurement. Selection shows only on an instance not met 
 
 ### 3.6 Measuring understanding
 
-**What is recorded.** For each attempt: item and variant; kind of sitting; cues (units named in the stem or opened earlier, hints taken); whether item, family and statement are met for the first time; the learner's prediction; the raw answer, kept so that entries can be recomputed when a unit is split; the method of check; a verdict for each option or criterion; the time taken, stored and unused (Q91). An entry belongs to a target (a unit or a connection) in one facet (R19). D3's facets (assumed; Q79):
+**What is recorded.** For each attempt: item and variant; kind of sitting; cues (units named in the stem or opened earlier, hints taken); whether item, family and statement are met for the first time; the learner's prediction; the raw answer, kept so that entries can be recomputed when a unit is split; the method of check; a verdict for each option or criterion; the time taken, stored and unused (Q91). An entry belongs to a target (a unit or a connection) in one facet (R19). D3's facets (assumed; Q142, and Q79 for the grain):
 
 | kind of target | facets |
 |---|---|
@@ -597,11 +622,11 @@ Nothing new is held: every success came inside the lesson that named its units, 
 
 **A month later.** Designer D2 has the proof recalled at widening gaps, each time in another form: an outline from a blank page; "where is the compactness of Y used?"; the argument by contradiction; a use in thm-product-n; "why does the sequence proof not suffice?" [assumed; source located, read in part and in full; studied mostly young adults and undergraduates on verbal material; field A]; the meta-analysis supports spacing, not widening gaps. Under R18 and R19 the first and third are typed text and stay "seen once"; the second is item 3 again; the fourth needs new units; the fifth is item 2, with its barred key. "Follow" and "adapt" reach "held" only if an item that displays or outlines the proof can count as uncued, which R19 does not say. "Produce" never reaches "held", and no rule says whether the first day's entries are now stale (Q84).
 
-**Evidence of connections.** Three levels were set: recognise, carry out when told, use unprompted. For the bridge between thm-tube and thm-closed-projection the first has matching items (one object refutes both statements once compactness is dropped) and the second has item 11. An item meant for the third (enter a closed set whose projection is not closed, beside an open set with no tube) proved to be cued. The best candidate left is judged: for Y compact and f : X → Y with closed graph, prove f continuous. Either statement gives a proof [M-here, critic-checked]; it shows the connection only if the learner writes in the language of the statement their profile lacks, which needs a judge who names the route and a learner caught holding one end. For pf-product-2-b1 as a variant of pf-product-2-a there is one matching item. Recognition and translation on request can be measured; seeing unprompted could not (Q32).
+**Evidence of connections.** Three levels were set (assumed; Q142, Q33): recognise, carry out when told, use unprompted. For the bridge between thm-tube and thm-closed-projection the first has matching items (one object refutes both statements once compactness is dropped) and the second has item 11. An item meant for the third (enter a closed set whose projection is not closed, beside an open set with no tube) proved to be cued. The best candidate left is judged: for Y compact and f : X → Y with closed graph, prove f continuous. Either statement gives a proof [M-here, critic-checked]; it shows the connection only if the learner writes in the language of the statement their profile lacks, which needs a judge who names the route and a learner caught holding one end. For pf-product-2-b1 as a variant of pf-product-2-a there is one matching item. Recognition and translation on request can be measured; seeing unprompted could not (Q32).
 
 **Stated confidence (H22).** D3 took confidence to be the estimated chance of success today on an item from a stated reference class (same target and facet, not met before, no cue), truthful if entries stated near a value succeed at about that rate (Q77). A statement completed exactly from menus earns near-certainty about choosing from menus; beside the unit's name it is untrue. For a proof passed by a judge the estimate turns on how often the judge passes a flawed proof, which no study found measures for learners' proofs (8.5), and on a prior nobody can defend. For unprompted selection the class is small and each member is spent once, so the estimate never sharpens. Calibration, moreover, tests the profile against Archē's own next item: nothing outside can show it false (Q108). And it needs data pooled over learners who are few for each entry, which may never exist (Q109). The run shows words (R20): honest, and uncheckable.
 
-**Review against un-learning.** For a proof meant to be rebuilt, not recited, D3's test is an outline with one step expanded, no time limit; D2 protects the ability to regenerate it within a set time, after one unaided reproduction (Q82, Q83). R18 can score neither. On supply, reviewing every target at widening gaps for a decade asked for roughly ten times as many events as D3 found distinct items for, on assumed figures. Review must then come from later work that uses the units; whether using a theorem keeps its proof is unknown (Q78); the design's source is Math Academy's account of implicit repetition [assumed; source located, read in part; studied no one: the maker's testimony on mostly procedural mathematics, with no evaluation; fields L, F].
+**Review against un-learning.** For a proof meant to be rebuilt, not recited, D3's test is an outline with one step expanded, no time limit; D2 protects the ability to regenerate it within a set time, after one unaided reproduction (Q82, Q83). R18 can score neither. On supply, reviewing every target at widening gaps for a decade asked for roughly ten times as many events as D3 found distinct items for, on assumed figures, if a review may not repeat an item, as D3 assumed (Q163). Review must then come from later work that uses the units; whether using a theorem keeps its proof is unknown (Q78); the design's source is Math Academy's account of implicit repetition [assumed; source located, read in part; studied no one: the maker's testimony on mostly procedural mathematics, with no evaluation; fields L, F].
 
 **Judging a typed proof.** Three samples answer item 9.
 
@@ -611,7 +636,7 @@ Nothing new is held: every success came inside the lesson that named its units, 
 | β: correct, proves less | Takes metrics on X and Y and the maximum metric on X × Y; extracts twice; returns to compactness. Every line is true for metric spaces | A rule on words ("metric", "subsequence") queues item 2. Entry from the text: none | The criteria describe proof A, so a valid proof in another form matches none (Q94). Nothing says what a proof of a narrower claim writes (Q89). Item 2 is unscored where it matters (R16) |
 | γ: one error | As α to the slice; open U_y × V_y ⊆ W_x around each (x, y); U_x = ⋂ U_y over all y ∈ Y; U_x × Y ⊆ W_x, which is true; "the U_x cover X and X is compact, so finitely many cover X" | The learner believes a tube was built and ticks as for α. If they tag their own steps truly, a rule sees the compactness of Y used for the slice only and queues item 4 | U_x need not be open: for X = Y = [0, 1] and 𝒲 = {X × Y}, taking U_y = (x − 1/n, x + 1/n) ∩ X when y = 1/n and U_y = X otherwise gives U_x = {x} [M-here; re-derived at reconciliation]. Every sentence before the last is true. The net rests on self-tagging [I] |
 
-Under R18 the verdict is always "unjudged". D3's design called a live judge: two passes that must agree with each other and with the criteria, otherwise "unjudged", with rule-checked follow-ups writing the entry. That breaks P3 (Q93), leaves a correct proof in an unforeseen form unrecognised (Q94) and gives the learner no recourse (Q126). No norm says which omissions are gaps (Q116). Recognising a technique fares no better: of designer D4's three typed proofs of the statement of item 10, the one that stops at "by the usual compactness argument" holds every cue phrase of the complete one (Q95, Q28). The one reliable judge today, a proof assistant, needs learners who write Lean (Q127).
+Under R18 the verdict is always "unjudged". D3's design called a live judge: two passes that must agree with each other and with the criteria, otherwise "unjudged", with rule-checked follow-ups writing the entry. That breaks P3 in an ordinary sitting (Q93), leaves a correct proof in an unforeseen form unrecognised (Q94) and gives the learner no recourse (Q126). No norm says which omissions are gaps (Q116). Recognising a technique fares no better: of designer D4's three typed proofs of the statement of item 10, the one that stops at "by the usual compactness argument" holds every cue phrase of the complete one (Q95, Q28). The one reliable judge today, a proof assistant, needs learners who write Lean (Q127).
 
 **The entrance examination and P2.** D3's script for this cluster (a self-report, four rule-checked items, one judged proof) reaches few entries, nearly all at the level of recognition; on assumed figures a whole library leaves far less time for a cluster, so most entries must be inferred along connections by rules nobody has measured (Q85). Under P2 an entry left open stays open until ordinary work touches it, which for a learner who knows the cluster may be never. A probe chosen to fill it is an examination by another name (Q78).
 
@@ -620,7 +645,7 @@ Under R18 the verdict is always "unjudged". D3's design called a live judge: two
 - *No judge, so no "held" (Q93).* Under R18 every typed proof is unjudged, and under R19 "produce" stays at "seen once" for ever: the facet that H1's first sense and H20 name is the one the run cannot fill.
 - *α and γ leave the same record;* β leaves none.
 - *The rule for "held" (Q79).* Nothing supports "two". "Independent" is undefined inside a family of variants. "Uncued" has no meaning for an item that displays the proof, and after a lesson that names its units no success is uncued (Q86).
-- *Words missing.* No status says "shown" (Q155) and none holds a false belief (Q119). Refuted claims, the principle and the ten folded units have no facet list; D3 and D4 list different facets for a technique.
+- *Words missing.* No status says "shown" (Q144) and none holds a false belief (Q119). Refuted claims, the principle and the ten folded units have no facet list (Q142 names four kinds only; Q07, Q09); D3 and D4 list different facets for a technique (Q142).
 - *Nothing outside.* The profile is tested only against Archē's own items (Q108), on pooled data that may never exist (Q109).
 - *Blame and fading.* A failed item with several targets has no rule for which entry falls (Q87); "stale" has no rate (Q84); "forgotten" has no test R18 can score (Q82).
 
@@ -632,13 +657,13 @@ This section runs designer D4's technique unit on the cut of 3.1.
 
 **Four formulations, and the technique as a theorem.** The gatherer proved three forms equivalent to one another and to compactness `[M-here, one agent]`: local to finite; with a combine step (the unit's body); a checklist (a property of subsets that holds of ∅, passes to subsets and to unions of two, and holds near each point, holds of the compact set). It also wrote out a translation to a fourth, filter form, a tube lemma whose second factor carries any filter, and asked for a second reader; none checked it. The first and third are declarations of the pinned Mathlib `[M-formal: IsCompact.elim_nhds_subcover; IsCompact.induction_on]`, and so is the filter form `[M-formal: IsCompact.mem_nhdsSet_prod_of_forall]`, a formulation of the technique only through that unchecked translation. Mathlib calls the checklist an induction principle, and picks among the three by no evident rule: it proves K·V ⊆ U in a topological group, an instance of the tube lemma, by the checklist `[M-formal: compact_open_separated_mul_right]`. That the tube lemma for filters is the technique's general form is one agent's inference, carried at second hand and unproved here `[M-unverified]`; designer D1 hung a typed connection on it.
 
-So the technique is also a statement, against H4's separate kinds and P5's one kind per unit (Q19). D4 counts citing `IsCompact.induction_on` as using it and citing the tube lemma as not; D5 names two other declarations as its formal counterparts. H5 gives a theorem many proofs but a technique no slot for formulations (Q20); the designer made them sections of one unit.
+So the technique is also a statement, against P5's one kind per unit (Q19). D4 counts citing `IsCompact.induction_on` as using it and citing the tube lemma as not; D5 names two other declarations as its formal counterparts. H5 gives a theorem many proofs but a technique no slot for formulations (Q20); the designer made them sections of one unit.
 
 **Introducing proofs, and "where else" (H3).** The designer's first meeting was "a locally bounded function on a compact space is bounded", the smallest full instance. The cut holds no unit for it; the run meets the technique in pf-tube and pf-product-2-a and names it at the end of that lesson (R11, R12, R17). Under H14 any proof may be a first meeting, so the designer stored every instance with its slots filled (Q26).
 
 The panel is a function of the proofs held, computed from their tags. Beside pf-product-2-a its contents on the cut are pf-tube and the proof's own last three steps, pf-product-2-a-inline (within reach for this learner) and the folded proof of thm-preimage (one definition away) `[I]`: nothing beyond this theorem and its lemmas. D4 shows such entries by title; the run shows unstudied ones as counts, after the attempt (assumed; Q69). The 27 November record named the Lebesgue number lemma and uniform continuity as further contexts. The retired nodes prove Heine–Cantor "by contradiction with subsequences", and meet the Lebesgue number lemma only inside a proof from sequential compactness, where a finite subcover is what is to be proved `[I]`. So the panel shows no context in analysis, or lists statements with no proof by the technique held (Q24), as D4 did given a reviewed outline and D2 without one. By the designer's tags proof C uses the technique only inside the "only if" half of thm-compact-iff-ultrafilters, and B2 only through thm-closed-projection; R11 tags neither (Q15).
 
-**The regress.** The designer listed the moves made in proofs A, B and C and found thirty-three (fifteen from the note on proofs, eight more from the note on the technique, ten its own; re-checked by the critic). A rule of five tests decides which move gets a unit.
+**The regress.** The designer listed the moves made in proofs A, B and C and found thirty-three (fifteen from the note on proofs, eight more from the note on the technique, ten its own; re-checked by the critic). Read so that every move is a technique, proof A alone carries about twenty tags (the designer's count). A rule of five tests decides which move gets a unit.
 
 | test | a move fails it when | example among the thirty-three | a move that fails it becomes |
 |---|---|---|---|
@@ -658,7 +683,7 @@ At the designer's assumed holdings (proofs of the theorem, seven other cover pro
 
 No rule stopped the regress. Downwards the five tests stop it by decree, at a price: a beginner's real gaps, such as combining finitely many witnesses or the empty case, get no page (Q05). The two-citation test is unstable: once `IsCompact.induction_on` is held, the technique itself is one citation. The two-homes test ties unit-hood to holdings and tagger, so learners' records must survive re-cuts (Q11, Q25). The library's floor, not the rule, ends the downward walk. Upwards nothing bounds it: the cue "one witness for all points" is shared with Baire and measure arguments, "reduce to finitely many" with the finite intersection property, "local to global" with partitions of unity; three parents make a lattice, not a tree (Q22). Sideways nothing bounds it: four formulations (Q20), and relatives with relatives of their own (Q31).
 
-The designer's chain rule: a technique's must-know list holds statements, definitions and techniques earlier in a fixed order without cycles; a relative is a card of at most four lines, never queued; opening it is the learner's act, logged and not followed up; a lesson holds at most one technique unit. Tried on two learners, it stopped the system pulling but not one learner, who went on from card to relative to its relatives; for the other, who lacked sequential compactness, the card was locked, leaving H1's third leg unmet. The order is, in the designer's words, an editorial act (Q111 asks the like for statements). The cap has no reason, and by the designer's tags pf-product-2-a uses two techniques (Q139).
+The designer's chain rule: a technique's must-know list holds statements, definitions and techniques earlier in a fixed order without cycles; a relative is a card of at most four lines, never queued; opening it is the learner's act, logged and not followed up; a lesson holds at most one technique unit. Tried on two learners, it stopped the system pulling but not one learner, who went on from card to relative to its relatives; for the other, who lacked sequential compactness, the card was locked, leaving H1's third leg unmet. The order is, in the designer's words, an editorial act; Q111 asks the like for statements, and Q161 for techniques. The cap has no reason, and by the designer's tags pf-product-2-a uses two techniques (Q139).
 
 **The second technique, and moves for definitions and conjectures.** tq-sequence-contradiction supposes no uniform witness, picks a counterexample for each n and contradicts at the limit of a subsequence. "No uniform witness, so a point near which none works" is the contrapositive of the combine-step form, and Mathlib proves the checklist form by it, with a filter for the sequence `[M-formal: IsCompact.induction_on]`. But the sequence technique needs sequential compactness, cannot prove the tube lemma in general spaces and builds no witness. H6 has no test for one technique or two (Q21), and no statement of the cut has a proof by each to show side by side.
 
@@ -669,7 +694,7 @@ For H7 the designer wrote a defining move (read off what the proof used, and nam
 | way to recognise | live AI at use | tells proof 2 from proof 1 |
 |---|---|---|
 | cue phrases matched to tagged library proofs | no | no: proof 2 has every cue of proof 1 |
-| a live model fills a fixed tag form | yes, against P3 and R18 | perhaps; no study of such a gap was found (8.5) |
+| a live model fills a fixed tag form | yes, against R18, and against P3 in an ordinary sitting | perhaps; no study of such a gap was found (8.5) |
 | the learner picks the technique and names the slots | no | only if the learner names the combine step, which is what proof 2 lacks |
 | formal entry, tags read from the lemmas cited | no | the gap fails to check, but the lemma cited does not fix the technique |
 
@@ -679,8 +704,8 @@ The designer let a model propose and the learner confirm; under R18 the model is
 
 - *The boundary.* "A continuous function on a compact space attains its supremum" is an instance for D3, which withdrew it as a decoy, and a problem for another method for D4, which lists attaining a minimum among the sequence technique's relatives. "Decreasing non-empty closed sets in a compact space have a common point" is the technique for D3 and the finite intersection property, a relative, for D4. No source read fixes the boundary (Q21, Q70).
 - *Where it is tagged, and when named.* D1 tags two places, D5 four proofs, D4 five places, the run four proofs (R11) (Q25). D4 names it at first meeting, D6 after one earlier proof, D2 and the run after two contexts (Q26).
-- *Choosing the property (Q23).* No formulation holds the step that takes thought. For Heine–Cantor, uniform continuity on a set fails the union test; a one-sided version passes at the price of a halving `[M-here, one agent]`, and Mathlib states that version, calling it stronger than uniform continuity on the set `[M-formal: IsCompact.uniformContinuousAt_of_continuousAt]`. The designer made it a facet of the technique, practised by withholding the property; nothing records whether the learner can do it.
-- *Units the cut lacks.* The unit's introducing proof, most of its failure examples, and all its relatives but one (Q156).
+- *Choosing the property (Q23).* No formulation holds the step that takes thought. For Heine–Cantor, uniform continuity on a set fails the union clause on a general space: x ↦ x² is uniformly continuous on {n : n ≥ 1} and on {n + 1/n : n ≥ 1}, n an integer, and not on their union `[M-here, second agent]`. On a compact space, for continuous f, the clause holds as a consequence of the theorem, so citing it to prove the theorem is circular. A one-sided version passes at the price of a halving `[M-here, one agent]`, and Mathlib states that version, calling it stronger than uniform continuity on the set `[M-formal: IsCompact.uniformContinuousAt_of_continuousAt]`. The designer made it a facet of the technique, practised by withholding the property; nothing records whether the learner can do it.
+- *Units the cut lacks.* The unit's introducing proof, most of its failure examples, and all its relatives but one (Q155).
 
 ### 3.8 Routes, unlocking and one sitting
 
@@ -712,7 +737,7 @@ The factoring of lemmas decides prerequisites. A and A′ are one idea in the ru
 
 *A novice.* The route to pf-product-2-a-inline needs the statement's three definitions; the route to pf-product-2-a adds def-continuous-map, thm-slice-continuous, thm-tube and pf-tube. On D2's seeds fewest hours ends in the bad-point proof, reviewed by nobody (Q42), and on the cut in A′: no continuous map, no example in ℝ, no lemma used again (Q41). D2 and D5 nevertheless taught A first, and D6 A′. The run used A (assumed; Q44), which fewest hours would not choose (Q45).
 
-*The learner who wants Heine–Borel.* Three statements share the name; the run pinned the cover form (R2; Q50). Designer D6's rule takes the proof on the route to the target: here one that never meets the theorem (Q44). pf-closed-box-subdivision needs def-compact and background; pf-closed-box-product needs nine units more, thm-product-2 and a proof of it among them, and three facts outside the cut. On those seeds the cheapest route passes round the theorem, which a planner minimising cost never teaches this learner (Q45, Q106). Nor can the run say whether a route meets the date: it shows no hours (R15), and a date is where P7 cannot hold (Q51, Q46).
+*The learner who wants Heine–Borel.* Three statements share the name; the run pinned the cover form (R2; Q50). Designer D6's rule takes the proof on the route to the target: here one that never meets the theorem (Q44). pf-closed-box-subdivision needs def-compact and background; pf-closed-box-product needs nine units more, thm-product-2 and a proof of it among them, and three facts outside the cut. On the cut, with the shortest lists as cost, the cheapest route passes round the theorem, which a planner minimising cost never teaches this learner (Q45, Q106). Nor can the run say whether a route meets the date: it shows no hours (R15), and a date is where P7 cannot hold (Q51, Q46).
 
 *Debts.* D2 recorded three. Under the run's rules the bridge for learner (c) is cited unread with nothing written, the Euclidean topology for (d) lies outside the cut (Q153), and Zorn's lemma is a principle with no debt (R7). H15 keeps trust for computational, notation-heavy results; the run's one candidate is not a unit (Q39).
 
@@ -724,12 +749,12 @@ The factoring of lemmas decides prerequisites. A and A′ are one idea in the ru
 |---|---|---|---|---|
 | 0–5 | Enters U ∋ 0, V ∋ 1 with U × V ⊆ {x < y}; names a point missed by three members of a cover | The plan: two recalls, the lesson on thm-product-2, items. No minutes | Interval rules | def-product-2, def-compact: held, as before |
 | 5 | **Override 1.** Chooses to prove thm-product-2 unaided | One line, once: "Recommended first: the lesson" (assumed; Q51) | none | override logged (assumed; Q51) |
-| 5–27 | Writes a sequence argument through metrics on X and Y; presses "done" | A blank page and no help (assumed; Q118). Then the connection "thm-product-2 tells apart thm-seq-product-2" with its reason, and "every compact space is sequentially compact: false; witness beyond reach" (R16; on error only, assumed; Q114) | Nothing judges the text (R18). A rule on the words "metric" and "subsequence" queues item 2 | text stored; no entry (Q89, Q93); nothing for what was shown (Q155) |
+| 5–27 | Writes a sequence argument through metrics on X and Y; presses "done" | A blank page and no help (assumed; Q118). Then the connection "thm-product-2 tells apart thm-seq-product-2" with its reason, and "every compact space is sequentially compact: false; witness beyond reach" (R16; on error only, assumed; Q114) | Nothing judges the text (R18). A rule on the words "metric" and "subsequence" queues item 2 | text stored; no entry (Q89, Q93); nothing for what was shown (Q144) |
 | 27–40 | Returns to the plan; finds the gap in the slice attempt; reads the picture | The slice attempt as a task; the picture | The line chosen, against the stored one | none: attached pieces have no entries (R19) |
 | 40–58 | Reads thm-tube, pf-tube and pf-product-2-a, then does items 3 and 5 (assumed; Q117) | The three units; two items | Equality with keys | pf-product-2-a: follow, adapt: seen once |
-| 58–75 | Works the cover of ex-unit-square and five faded stages | The worked example; the stages | Three stages by interval arithmetic, two self-compared (R18) | stored; pf-product-2-a stays "seen once" |
+| 58–75 | Works the cover of ex-unit-square and five faded stages | The worked example; the stages | Three stages by the designer's rules, not re-checked (3.4); two self-compared (R18) | stored; pf-product-2-a stays "seen once" |
 | 75–86 | Runs pf-tube on ex-hyperbola; does item 7; reads K × F | ex-hyperbola; ex-finite-times-compact | Item 7 by evaluation at sampled δ (Q76) | ex-hyperbola, non-instance of thm-tube: carry out when told: seen once |
-| 86–92 | Reads the technique's name and slots | tq-local-to-uniform, after two contexts (R12, R21); the witness explanation (3.4) | none | tq-local-to-uniform: none (Q155) |
+| 86–92 | Reads the technique's name and slots | tq-local-to-uniform, after two contexts (R12, R21); the witness explanation (3.4) | none | tq-local-to-uniform: none (Q144) |
 | 92–110 | Types a proof of thm-product-2 (item 9); writes thm-tube from memory (item 12) | Five criteria; then the stored statement | Self-comparison | pf-product-2-a: produce: seen once. thm-tube: state: reported |
 | 110–113 | Reads the closing list | The two-projections attempt; the line on subsequences; two titles out of reach with what is missing (R15); tomorrow: item 2 first | none | none |
 | 113–121 | **Override 2.** Opens pf-product-2-c, out of reach, and reads it | The text under "not within reach", with what is missing and the principle declared (R14, R7) | none | a log line, "read while out of reach"; no entry (R15) |
@@ -744,7 +769,7 @@ Nothing new is held (3.6): every success came inside the lesson that named its u
 
 **The long life of the theorem (H13, H23).** D2 planned recalls at widening gaps in changing forms (3.6) `[assumed; source located, read in part and in full; studied mostly young adults and undergraduates on verbal material; field A]`, though the meta-analysis supports spacing, not widening gaps; and later regeneration from the statement and the technique instead of recitation `[assumed, not read; field A]`. D2's protected set admits a proof after one unaided reproduction following a delay, and under R18 a typed proof never passes "seen once", so this proof never enters it and H23's first duty has no object here (Q82, Q83). As the profile grows, R13 brings B1 within reach with def-closed-map, B2 with def-product-n as well, and C with filters and ultrafilters, so the theorem gains proofs for years; nothing says when each is offered or whether reading it thickens (Q54, Q53).
 
-**What a lock does, as assumed.** A lock withholds recommendation and forbids nothing (R14). Units out of reach appear by title with what is missing, no hours; reading one is logged and moves no entry (R15). A refutation with its witness out of reach shows as "false; witness beyond reach" and enters no answer key (R16). Designers differed: counts first, or titles by default; "told, not shown" recorded, or nothing (Q38, Q40). Under R14, "unlocked" means only "may be recommended". The second override shows three gaps. "What is missing" has no set depth: two units directly and four in all for pf-product-2-c, four and seven for pf-product-2-b2; the run's screen showed all (Q40). A need outside the cut has only words (Q153). And the log records a proof read above four unread units, neither a status nor a debt (Q39, Q155).
+**What a lock does, as assumed.** A lock withholds recommendation and forbids nothing (R14). Units out of reach appear by title with what is missing, no hours; reading one is logged and moves no entry (R15). A refutation with its witness out of reach shows as "false; witness beyond reach" and enters no answer key (R16). Designers differed: counts first, or titles by default; "told, not shown" recorded, or nothing (Q38, Q40). Under R14, "unlocked" means only "may be recommended". The second override shows three gaps. "What is missing" has no set depth: two units directly and four in all for pf-product-2-c, four and seven for pf-product-2-b2 (five with B0 folded, 3.3), proofs of cited theorems not counted; the run's screen showed all (Q40). A need outside the cut has only words (Q153). And the log records a proof read above four unread units, neither a status nor a debt (Q39, Q144).
 
 **Where it failed.**
 
@@ -752,12 +777,12 @@ Nothing new is held (3.6): every success came inside the lesson that named its u
 - *Uncomputable rows.* Needs outside the cut leave the reach of thm-heine-borel, and learner (d)'s row, partial (Q153); with no rule for old evidence, learner (e)'s row cannot be computed (Q84).
 - *Orderings without hours (Q45, Q46, Q51).* No ordering of routes holds without a cost for each proof text. On seed guesses fewest hours gives the novice A′ or an unreviewed proof and sends the learner with a target round the theorem; a date cannot be served at all.
 - *From the target down (Q112).* The descent met three undecidable points.
-- *The sitting (Q93, Q155).* The only unaided work wrote nothing and nothing new was held. A stuck learner had no help (Q118); the plan was not recomputed after an override (Q138).
+- *The sitting (Q93, Q144).* The only unaided work wrote nothing and nothing new was held. A stuck learner had no help (Q118); the plan was not recomputed after an override (Q138).
 - *Spoilers, thickening, protection (Q130, Q53, Q82, Q83).* A titled statement cannot be found; under R19 nothing was there to thicken; the proof never entered the protected set.
 
 ### 3.9 Making, checking and keeping the library
 
-This runs designer D5's design on the cut of 3.1. Agents wrote every unit and nobody reviewed any: all 46 are draft (assumed; Q101).
+This runs designer D5's design on the cut of 3.1. Agents wrote every unit and nobody reviewed any: all 46 are draft (assumed; Q136, Q100, Q101).
 
 **What the pinned Mathlib holds, and what the anchors claimed.** Mathlib proves the theorem for subsets in nine source lines by ultrafilters, pushing an ultrafilter on X × Y forward along both projections and combining the limits `[M-formal: IsCompact.prod]`: that is pf-product-2-c. Searches by name and conclusion found no proof by A, A′, B1 or B2; one under another name would escape them. thm-closed-projection comes from proper maps by the same argument, thm-product-n from Tychonoff's theorem `[M-formal: isClosedMap_fst_of_compactSpace; Pi.compactSpace]`; a relation form of the closed projection is derived from the tube-lemma family `[M-formal: IsClosed.relPreimage_of_isCompact]`.
 
@@ -838,7 +863,7 @@ R7 declares the ultrafilter lemma on pf-product-2-c alone; that the other proofs
 
 The run takes imports for "assumes nothing" and direct citation for "cites" (assumed; Q15). By a parser's count, the files defining compactness and the product topology import no ultrafilters; Mathlib itself confirms the first. The axiom report cannot help: the ultrafilter lemma is a theorem there, and classical choice is expected throughout (not run), so nothing certifies "uses no choice".
 
-**Review by one person.** D5 assumed that agents write everything, from facts notes, and that one person reviews on "a small daily budget" (the repository's words). The reviewer sees statement matches, house rulings (R2, R3, R8), the form of thm-tube, sameness verdicts (R9) and technique units; never proof prose, reasons, example roles, explanations or exercises, which learners read most. Designers D3, D4 and D6 relied on a person outside that list, for item keys (Q71), step tags (Q25) and unsourced glosses (Q63). The run adds the reasons of 3.2 and the must-know lists of 3.3, which nothing checks for omissions (Q125). None was budgeted (Q100). Two choices were never made: that agents write everything (Q136), and that one reviewer can judge any unit at any level, though H11's sources reach the Stacks project and Kerodon (Q137). One person's time is bounded and H4's library is not, so the reviewed share falls as it grows `[I]`.
+**Review by one person.** D5 assumed that agents write everything, from facts notes, and that one person reviews on "a small daily budget" (the repository's words). The reviewer sees statement matches, house rulings (R2, R3, R8), the form of thm-tube, sameness verdicts (R9) and technique units; never proof prose, reasons, example roles, explanations or exercises, which learners read most. Designers D2, D3, D4 and D6 relied on a person outside that list: D2 never chooses an unreviewed proof first (Q42), and the others need item variants and their keys (Q71), step tags (Q25) and unsourced glosses (Q63) reviewed. D1 has one reviewer accept each translation between proofs (Q12), a sameness verdict inside the list. The run adds the reasons of 3.2 and the must-know lists of 3.3, which nothing checks for omissions (Q125). None was budgeted (Q100). Two choices were never made: that agents write everything (Q136), and that one reviewer can judge any unit at any level, though H11's sources reach the Stacks project and Kerodon (Q137). One person's time is bounded and H4's library is not, so the reviewed share falls as it grows `[I]`.
 
 **Simpler proofs (H8), importance (H11), unity (H9).** Target n factors; D5's six measures, then the cut's:
 
@@ -846,21 +871,21 @@ The run takes imports for "assumes nothing" and direct citation for "cites" (ass
 |---|---|
 | minutes from a start knowing no filters (seed guesses) | A; C with the ultrafilter lemma as a principle; B1; B2; C with the lemma proved |
 | minutes from a start knowing filters and the lemma (seed guesses) | C, A, B1, B2 |
-| steps of the main argument | C; A after one lemma; B1 after two |
+| steps of the main argument, recounted on Appendix A for two factors (D5 put C first, counting none of C's lemmas) | main argument alone: B1 (4), C (5), A (6). Lemmas cited: A two (the slice lemma, A.1); B1 two (A.5, PL) and two steps of A; C four (C1 to C4) and the ultrafilter lemma |
 | logical strength | A = B1 = B2, then C |
 | formal length | C (read), then A and B1 (guessed) |
 | reach beyond the theorem | C, B2, A |
-| must-know list of 3.3, for a learner who can read the statement | A′ (empty), A (3), C (4 and a principle), B1 (8), B2 (9) |
+| must-know list of 3.3, for a learner who can read the statement; proofs of cited theorems not counted | A′ (empty), A (3), C (4 and a principle), B1 and B2 (8 each). With B0 folded, B1 and B2 (6 each); with B0 and the shift of brackets as an open bijection, B2 (4) before B1 (6) |
 
-D5's six gave four orders, A first by two and C by four (Q47). The minutes are seeds, and D5's flip with the start rested on a direct ultrafilter proof for n factors, which the cut lacks (Q122). On the cut the order depends on holdings: A before C for a learner who can read the statement, a tie for learner (c) of 3.8 `[I]`. Nor is "shorter" automatic: A′ re-cuts its route's units.
+D5's six gave four orders, A first by two and C by four (Q47); recounted on Appendix A, steps put B1 or A first, not C. The minutes are seeds, and D5's flip with the start rested on a direct ultrafilter proof for n factors, which the cut lacks (Q122). On the cut the order depends on holdings: A before C for a learner who can read the statement, a tie for learner (c) of 3.8 `[I]`. Nor is "shorter" automatic: A′ re-cuts its route's units.
 
 For the goal thm-closed-box, D5's three formulas give, on the cut `[I, computed here, unchecked]`:
 
 | formula | thm-product-2 | thm-tube | tq-local-to-uniform |
 |---|---|---|---|
-| necessity: share of the seven routes that contain it | 5 of 7 | 3 of 7; 4 if A′'s inlined argument counts (Q16) | 0: routes hold statements and proofs only |
+| necessity: share of the seven routes that contain it | 5 of 7 | 3 of 7 as the cut folds thm-closed-projection, 1 of 7 with B0 folded (3.3); one more if A′'s inlined argument counts (Q16) | 0: routes hold statements and proofs only |
 | hours saved by its presence | no hours in the run (Q46); 0 on D5's seeds | the same | 0 |
-| used-by: proofs that cite it | 1 | 2 | 0 by citation; 4 if R11's tags count |
+| used-by: proofs that cite it | 1 | 2; 1 with B0 folded | 0 by citation; 4 if R11's tags count |
 
 On routes a technique scores zero (Q48). Drop the two proofs of thm-closed-box that bypass the theorem and its necessity is 5 of 5: a computed canon moves with every proof added.
 
@@ -871,7 +896,7 @@ D5 sorted fourteen links, most into other areas:
 | connection between statements | 7 | two (a spectrum's quasi-compactness; the compactness theorem of logic) connect at def-compact and have "no connection is known" at thm-product-2 (Q36) |
 | connection true of one proof and false of another | 3 (separating compact sets in a Hausdorff space; Lindelöf × compact; uniform continuity and the Lebesgue number) | a link that ends on a proof |
 | analogy with a dictionary | 2 (proper morphisms of schemes; a computational reading of compactness), both carried from memory `[M-unverified]` | entries that fail (one, for schemes), with nobody named to check them |
-| resemblance | 1 ("compact sets behave like finite sets") | a slogan most sources teach, which predicts falsely |
+| resemblance | 1 ("compact sets behave like finite sets") | a slogan stated by Tao and by Escardó, each in his own words, and at second hand by Hewitt; it predicts falsely |
 | none | 1 (Baire, partitions of unity, the finite intersection property) | contrast |
 
 Every link into another area ends outside the cut, so a one-theorem cut cannot hold H9's cross-area unity (Q34, Q110).
@@ -893,9 +918,9 @@ Every link into another area ends outside the cut, so a one-theorem cut cannot h
 | Clark | numbered item in notes | yes, as a corollary | no | order of the notes | none found |
 | Bradley–Bryson–Terilla | numbered item in a book | no: Tychonoff, proof deferred | no | order of the book | open access; licence not confirmed |
 
-They disagree on the "same" result at twelve places, among them the meanings of "compact" and "proper", space or subset, two factors or n, and four tube lemmas; R2, R3, R8 and the cut's point-form thm-tube take sides on six. One agent, redoing the mathematics and following links, found seven errors `[O]`, each check written out `[M-here, single agent]`; on 30 November a second agent found the ProofWiki statement and step and the nLab hypothesis still there `[O]`:
+They disagree on the "same" result at twelve places, among them the meanings of "compact" and "proper", space or subset, two factors or n, and four tube lemmas; R2, R3, R8 and the cut's point-form thm-tube take sides on six. One agent, redoing the mathematics and following links, found seven faults (four mathematical errors, two misleading passages, one stale pointer) `[O]`, each check written out `[M-here, single agent]`; on 30 November a second agent found the ProofWiki statement and step and the nLab hypothesis still there `[O]`:
 
-| source | error | refuted by, or how found | what would catch it |
+| source | fault | refuted by, or how found | what would catch it |
 |---|---|---|---|
 | ProofWiki | the theorem as "if and only if" without "non-empty" | ∅ × ℝ, by the site's own convention | a formal statement, if the text matches it (Q99) |
 | ProofWiki | a step misstates an inclusion | redoing the step | a step-aligned formal proof |
@@ -905,7 +930,7 @@ They disagree on the "same" result at twelve places, among them the meanings of 
 | nLab | a pointer to notes that now hold another proof | following the pointer | nothing; it does not arise in text written fresh |
 | Wikipedia | a sentence left from a withdrawn proof, deriving the theorem from a restatement of itself | reading the wikitext | the same |
 
-"In Archē's own words" (Q105) needs a ruling at each disagreement (Q10) and writers who see facts notes, not sources; short statements still overlap, and pf-converse-km keeps the structure of an nLab proof. Archē's licence, deciding what share-alike and GFDL text may be adapted, is undecided. The fallback (Q104) brings the filter definition, the subset form, proof C alone and no technique, reversing R2, R3, R10 and R17. H11's list omits ProofWiki and π-Base, the only sources read holding proofs or examples as units.
+"In Archē's own words" (Q105) needs a ruling at each disagreement (Q10) and writers who see facts notes, not sources; short statements still overlap, and pf-converse-km keeps the structure of an nLab proof. Archē's licence, deciding what share-alike and GFDL text may be adapted, is undecided. The formal half of the fallback (Mathlib, Tau Ceti) brings the filter definition, the subset form, proof C alone and no technique unit, reversing R2, R3, R10 and R17; the free books the owner selects may pull the other way, and which governs is a ruling (Q104). H11's list omits ProofWiki and π-Base, the only sources read holding proofs or examples as units.
 
 **Build order (P9).** Gaps on routes demand only units on a chosen route, and routes hold statements and proofs: no technique, example or refuted claim lies on one. With the shortest lists as cost, learner (b)'s route to thm-product-2 ends in pf-product-2-a-inline and learner (d)'s to thm-heine-borel in pf-closed-box-subdivision (3.8): 8 of 46 units demanded, never thm-tube, B1, B2, C or the converse `[I, computed here, unchecked]`. Counting a gap needs a stub for the missing unit (Q153) and hours for unwritten ones (Q46; Q106).
 
@@ -916,9 +941,9 @@ What must exist before a theorem is offered was set three ways (Q121). Under des
 **Where it failed.**
 
 - *"Verified" (Q99, Q102).* At best the statement is proved by a proof the learner never sees; nothing checks the taught proof against its text.
-- *Lean and review (Q103, Q100, Q136, Q137).* The plan is a sketch; four designs leaned on a reviewer whose time and competence nobody counted; who writes was never decided.
+- *Lean and review (Q103, Q100, Q136, Q137).* The plan is a sketch; every design leaned on a reviewer whose time and competence nobody counted; who writes was never decided.
 - *H8, H11, H9 (Q47, Q48, Q34, Q110).* "Simpler" depends on holdings; importance has three answers and gives the technique zero on routes; cross-area links leave a one-theorem cut.
-- *Sources (Q104, Q105).* Twelve disagreements need rulings; seven errors surfaced only by redoing the mathematics and following links.
+- *Sources (Q104, Q105).* Twelve disagreements need rulings; seven faults (four mathematical errors, two misleading passages, one stale pointer) surfaced by redoing the mathematics, following links and reading the wikitext.
 - *Offering (Q106, Q121).* Route gaps never ask for techniques, examples or second proofs; D2's standard withholds the theorem.
 - *Identity (Q11).* The folds are splits waiting; per-unit status cannot follow them.
 
@@ -932,7 +957,7 @@ The hubs (Appendix F): ex-hyperbola, against thm-tube, thm-closed-projection and
 
 | property | product of two | countable product | arbitrary product | one factor compact | witness or reason | status |
 |---|---|---|---|---|---|---|
-| Compactness | yes | yes | yes | yes | Two: thm-product-2. Countable and arbitrary: Tychonoff's theorem. One factor compact: thm-product-2 again. | two: [M-formal: IsCompact.prod]; countable, arbitrary: [M-formal: isCompact_pi_infinite]; over ZF the arbitrary case is equivalent to the axiom of choice: [M-text: Herrlich 1997] |
+| Compactness | yes | yes | yes | yes | Two: thm-product-2. Countable and arbitrary: Tychonoff's theorem. One factor compact: thm-product-2 again. | two: [M-formal: IsCompact.prod]; countable, arbitrary: [M-formal: isCompact_pi_infinite]; over ZF the arbitrary case is equivalent to the axiom of choice: [M-text: Herrlich 1997]; the countable case implies countable choice, by an argument after Kelley on countably many factors Aₙ ∪ {∞} with open sets ∅, {∞} and the whole [M-here, one agent]; that countable choice is not provable in ZF was not read |
 | Sequential compactness | yes | yes | no | no | Two: thm-seq-product-2; extract a subsequence on which the first coordinate converges, then a further one for the second. Countable: nested infinite sets N₁ ⊇ N₂ ⊇ ⋯ with the k-th coordinate convergent along N_k; the k-th element of N_k, for k = 1, 2, …, gives a subsequence along which every coordinate converges. Arbitrary: in ex-cantor-cube, {0, 1}^𝒫(ℕ), let fₙ(A) = 1 if n ∈ A, else 0; along any n₁ < n₂ < ⋯ the coordinate A = {n_k : k odd} alternates, so no subsequence converges. This uses continuum many factors; the least number of factors at which a product can fail is the distributivity number 𝔥 ≤ 𝔰, and 𝔰 for powers of {0, 1}. One factor compact: a one-point space times the cube, which is compact and so also refutes claim-compact-sequentially-compact. | two, countable, arbitrary: [M-here, re-checked]; the countable case uses dependent choice; 𝔥, 𝔰: [M-text: Lipparini 2022, read in part; primary sources not read]; the cube's compactness: [M-formal: Function.compactSpace] |
 | Countable compactness (each countable open cover has a finite subcover) | no | no (pad) | no (pad) | yes | Two: Terasaka's countably compact R ⊆ βℕ, with R × R not countably compact; or Novák's pair X, Y ⊆ βℕ, each countably compact, with X ∩ Y = ℕ, where {(n, n) : n ∈ ℕ} is infinite, closed and discrete in X × Y. One factor compact: for a countable cover 𝒲 of X × K and each finite ℱ ⊆ 𝒲, let U_ℱ be the union of the open U with U × K ⊆ ⋃ℱ; by thm-tube these countably many sets cover X, and finitely many suffice. | two, pad: [M-text: Terasaka 1952, read in full; Novák 1953 not read]; the argument given Novák's pair [M-here, re-checked], with facts on βℕ from memory; one compact: [M-here, re-checked; M-text: Mynard 2010] |
 | Lindelöf property | no | no (pad) | no (pad) | yes | Two: ex-sorgenfrey-line refutes claim-lindelof-product. The line is Lindelöf (the points not inside some Euclidean (x, b) with [x, b) in a member of the cover are countable, by an injection into ℚ; the rest is a union of such (x, b), countably many of which suffice because ℝ is second countable). In its square the antidiagonal {(x, −x)} is closed, discrete and of size 𝔠, and a closed subspace of a Lindelöf space is Lindelöf. One factor compact: as for countable compactness, taking countably many U_ℱ. | [M-here, re-checked] throughout; one compact also [M-text: Mynard 2010] |
@@ -959,11 +984,11 @@ Nine of the 56 cells rest on Terasaka's space or Novák's pair [M-text: Terasaka
 
 **No rule for the set (Q113).** The rows are one agent's list, each changing one word; the designers' sets had three, two, twelve and one members. Designer D6's check of explanations against it is no more complete than the list (Q62). When neighbours are met is also open (Q114).
 
-**What outside sources could not express.** π-Base (read in part by the gathering agent) holds spaces, properties, and theorems about one space. X × Y can be a space there, not the product of X and Y, so the torus's compactness is asserted by hand. Product behaviour is free text on 59 of 251 property pages (pattern search), and none of the six properties failing for two factors records the failure. Nine of the thirty examples are not spaces (subsets, maps, covers, functions). A pattern search of the pinned Mathlib found no product statement for the Lindelöf property or countable compactness, and no pseudocompactness or limit point compactness; its Counterexamples library's refutations are negated theorems, none on the Lindelöf property.
+**What outside sources could not express.** π-Base (read in part by the gathering agent) holds spaces, properties, and theorems about one space. X × Y can be a space there, not the product of X and Y, so the torus's compactness is asserted by hand. Product behaviour is free text on 59 of 251 property pages (pattern search), and none of the six properties failing for two factors records the failure. Nine of the thirty examples are not spaces (subsets, maps, covers, functions). A pattern search of the pinned Mathlib found no product statement for the Lindelöf property or countable compactness, and no definition of pseudocompactness or of limit point compactness; the limit-point property appears only as a consequence of compactness and of countable compactness, and in T₁ spaces as a characterisation of the latter [M-formal: Set.Infinite.exists_accPt_of_subset_isCompact; IsCountablyCompact.exists_accPt_of_infinite; isCountablyCompact_iff_infinite_subset_has_accPt]; its Counterexamples library's refutations are negated theorems, none on the Lindelöf property.
 
 **Where it failed.**
 
-- *One example (Q08).* A fact several uses share ("H is closed"; "the Sorgenfrey line is Lindelöf") has no home under R6 (Q158). The closed box is an example in the gathering and a theorem in the cut.
+- *One example (Q08).* A fact several uses share ("H is closed"; "the Sorgenfrey line is Lindelöf") has no home under R6 (Q157). The closed box is an example in the gathering and a theorem in the cut.
 - *False statements (Q07).* Up to thirty-two refuted claims for one theorem; for normality two witnesses, two checks, one inside a negation.
 - *Trust (Q43).* Nine cells rest on a witness this learner cannot check and the library has not verified.
 - *Definitions (Q10).* One cell flips with the definition of local compactness; a book with a separation axiom in "paracompact", "pseudocompact" or "normal" prints another table.
@@ -973,7 +998,7 @@ Nine of the 56 cells rest on Terasaka's space or Novák's pair [M-text: Terasaka
 
 Each finding says what was found, on what evidence and of what grade, which hypotheses it bears on, what it means for Archē, and how much confidence is held. The objections raised against each finding by the second agents, and the answers, are in section 7 under the same number.
 
-All twelve rest on one theorem. None is known to generalise.
+All thirteen rest on one theorem. None is known to generalise.
 
 ### F1. The formal library does not check what is taught
 
@@ -983,29 +1008,29 @@ All twelve rest on one theorem. None is known to generalise.
 
 **Bears on.** H10, P4, P8; also H5, H11.
 
-**Means for Archē.** "Checked against Lean" is not one claim. For a statement it can mean that a formal statement exists, that it matches the sentence shown to the learner, or that it is proved. For a proof it can mean that the statement is proved somehow, or that this proof is. Today only the weakest of these is checked, and the link between the learner's sentence and the formal statement is checked by nothing. If Archē teaches proofs that the upstream libraries do not hold, it needs its own formal proofs (P8) and probably its own cover-form definition with a bridge theorem.
+**Means for Archē.** "Checked against Lean" is not one claim. For a statement it can mean that a formal statement exists, that it matches the sentence shown to the learner, or that it is proved. For a proof it can mean that the statement is proved somehow, or that this proof is. Today only the weakest of these is checked, and the link between the learner's sentence and the formal statement is checked by nothing. If Archē teaches proofs that the upstream libraries do not hold, it needs its own formal proofs (P8). Whether these state theorems with Mathlib's definition and its existing bridge `isCompact_iff_finite_subcover`, or with a cover definition of Archē's own, is open (Q103).
 
 **Confidence.** High on what Mathlib holds. Medium on the anchor counts. The size of the work to formalise the taught proofs is unknown: nothing was compiled.
 
 **Leaves.** Q99, Q101, Q102, Q103, Q107.
 
-### F2. The repository's two proofs share one idea; the second idea lies elsewhere
+### F2. The tube lemma and the closed projection are one statement; whether the repository's two proofs are one idea turns on how "proper" is defined
 
-**Found.** For every pair of spaces X and Y, the tube lemma holds for the pair if and only if the projection X × Y → X is a closed map. The proof is two lines by complements and uses no compactness (section 2.3). So "by the tube lemma" and "by closed projections" start from the same fact in two vocabularies. One way of finishing the closed-projection proof (through the preimage lemma) is the tube-lemma proof step for step. The other way (through the converse, with a test space) does add an idea. A third idea, ultrafilters, is the one the formal library uses; the repository did not hold it. Which of these counts as "the proper-map proof" depends on which of at least three inequivalent meanings of "proper" is in force, and under one of them that proof is circular.
+**Found.** For every pair of spaces X and Y, the tube lemma holds for the pair if and only if the projection X × Y → X is a closed map. The proof is two lines by complements and uses no compactness (section 2.3). So "by the tube lemma" and "by closed projections" start from the same fact in two vocabularies. One way of finishing the closed-projection proof (B1, through the preimage lemma) translates into the tube-lemma proof step for step, if passing to complements counts as adding nothing (Q151); the translation is one author's, re-checked once (section 2.4). The other way (B2, through the converse, with a test space) shares that key lemma and adds an idea. The repository's second route, "a composite of proper maps", is B2 when "proper" is defined as universal closedness, as the run assumed; B1 with the factors exchanged under the equivalent definition "closed, with compact fibres"; and circular under the weaker meaning "compact preimages of compact sets" (sections 2.1, 2.7; Q10). A third idea, ultrafilters, is the one the formal library uses; the repository did not hold it.
 
-**Evidence.** The equivalence was proved in this session and checked by a second agent `[M-here]`; it is also stated and proved in exactly this form on PlanetMath ("equivalent formulation of the tube lemma", read in full) `[M-text]`. "Same idea" was judged by four tests made up in this session, applied by one agent, re-read once by one designer and re-derived for section 2 `[I]`. That no agreed test of sameness exists is also the view of a mathematician who asked the question in public (Gowers 2007, read in full) `[T]`; Escardó states the per-pair equivalence as a lemma (2009 preprint, read) `[M-text]`.
+**Evidence.** The equivalence was proved in this session and checked by a second agent `[M-here]`; it is also stated and proved in exactly this form on PlanetMath ("equivalent formulation of the tube lemma", read in full) `[M-text]`. "Same idea" was judged by four tests made up in this session, applied by one agent, re-read once by one designer and re-derived for section 2 `[I]`. That no agreed test of sameness exists is also the view of a mathematician who asked the question in public (Gowers 2007, read in full) `[T]`; Escardó states the per-pair equivalence as a lemma (2009 preprint, read in full) `[M-text]`.
 
 **Bears on.** H6, H9, H5; P5, P6.
 
-**Means for Archē.** Whether two proofs are one idea is not visible from their names or their lemmas. It needs a stated test, someone to apply it, and a record of the verdict. Unity (H9) did not come out as yes or no: the two statements are one fact, and were still cut into two units and a bridge, because sources, learners and proofs cite them separately.
+**Means for Archē.** Whether two proofs are one idea is not visible from their names or their lemmas. It needs a stated test, someone to apply it, and a record of the verdict. Unity (H9) was not settled: the two statements are one fact, and under the run's rule R1 (one unit per citable formulation; assumed; Q01) they became two units and a bridge; whether H9 wants one unit or two is open.
 
-**Confidence.** High on the mathematics. Medium on the sameness verdicts: the tests are this report's own.
+**Confidence.** High on the mathematics. Medium on the sameness verdicts, "step for step" included: the tests are this report's own.
 
-**Leaves.** Q01, Q10, Q12, Q14, Q17.
+**Leaves.** Q01, Q10, Q12, Q14, Q17, Q151.
 
-### F3. Four kinds of unit, each "one thing of one kind", did not survive one theorem
+### F3. "One thing of exactly one kind" (P5) did not survive one theorem, and H4's four kinds held the hard cases only through choices it does not make
 
-**Found.** Four designers cut the same ground into 83, 40, 38 and 40 units. The rule "a unit is one thing of exactly one kind" (P5) gave no answer in at least seven places: two formulations of one statement; one concept with several equivalent definitions; a technique whose exact form is a theorem; a tempting false statement; a logical principle such as the ultrafilter lemma; the "idea" above several proofs; and an example, whose prerequisites depend on what it is used for. Unit boundaries followed the proofs chosen: a two-line lemma is a unit only because one proof takes that route. Explanations, worked examples and exercises did not attach to single units: each explanation was the idea of one proof, a worked example belonged to a pair of a proof and an example, and an exercise gave evidence about several units at once.
+**Found.** Four designers reached 83, 40, 38 and 40 units. Only one of them was set to cut units; the other three cuts served routes, measurement and making (section 1.2). The cuts differ in scope (the floor of general topology is inside one, outside another and absent from a third) as well as in grain (a lemma and its proof as two units, or, against P5, as one), so the counts show only that neither H4 nor P5 fixes scope or grain (section 3.1). The rule "a unit is one thing of exactly one kind" (P5) gave no answer in at least seven places: two formulations of one statement; one concept with several equivalent definitions; a technique whose exact form is a theorem; a tempting false statement; a logical principle such as the ultrafilter lemma; the "idea" above several proofs; and an example, whose prerequisites depend on what it is used for. Unit boundaries followed the proofs chosen: a two-line lemma is a unit only because one proof takes that route. Explanations, worked examples and exercises did not attach cleanly to single units: three of the four explanations attached to one proof unit each, and the one told for A′ did not serve A, the proof the learner read; the fourth attached to a connection; a worked example belonged to a pair of a proof and an example; and an exercise gave evidence about several units at once.
 
 **Evidence.** Six design attempts made blind to one another, and a critic's comparison of them `[I]`.
 
@@ -1017,107 +1042,107 @@ All twelve rest on one theorem. None is known to generalise.
 
 **Leaves.** Q01–Q11, Q17, Q19, Q33, Q58, Q61, Q110, Q115, Q120.
 
-### F4. Prerequisites belong to proofs, and then "a proof within reach" decides nothing here
+### F4. Prerequisites belong to proofs, and under the run's reach rule "a proof within reach" decided nothing here
 
-**Found.** H5 held: the closed box in ℝⁿ has three proofs with three different lists of what must be known, and only one passes through the theorem. It went further: lists differ between variants of one proof and between formulations of one statement. But a stored proof of the two-factor theorem, and a reconstructed one outside the cut, need nothing beyond what the statement itself needs. So H15's second clause, "at least one proof is within reach", never decided anything: once the statement can be read, the theorem is unlocked. What a learner met first was then decided by how lemmas had been factored and by which proof was reviewed. No two designers computed "within reach" by the same rule. Because equivalences are proved in both directions, the prerequisite structure has cycles between alternative proofs, and nobody stated the rule that keeps a learner's record well founded.
+**Found.** H5 held: the closed box in ℝⁿ has three proofs with three different lists of what must be known, and only one passes through the theorem. It went further: lists differ between variants of one proof and between formulations of one statement. But a stored proof of the two-factor theorem (A′), and a reconstructed one outside the cut, need no definition or theorem beyond those the statement itself needs. Under the run's rule R13, which sets one bar for the definitions a statement names and those a proof cites and counts no technique (assumed; Q37), H15's second clause, "at least one proof is within reach", decided nothing: once the statement can be read, the theorem is unlocked. A rule that asks more of a proof's citations, as designer D2's does as written ("proved" against "can state"; D2 itself read it otherwise), or one that counts the technique A′ spends, would make the clause decide something. What a learner met first was then decided by how lemmas had been factored and by which proof was reviewed. No two designers computed "within reach" by the same rule. Because equivalences are proved in both directions, the prerequisite structure has cycles between alternative proofs, and no designer applied a rule that keeps a learner's record well founded. Candidate rules exist, such as reach as a least fixed point from what is held, or a record grounded in dated events (Q111); which to adopt is open.
 
-**Evidence.** The must-know lists of section 3.3, checked against the proofs of appendix A `[M-here]`; the designers' three rules for reach `[I]`.
+**Evidence.** The must-know lists of section 3.3, rebuilt by one agent from the proofs of appendix A and checked by no second agent (Q125); the critic found three of designer D2's lists wrong `[I]`. The designers' three rules for reach `[I]`.
 
-**Bears on.** H5, H15, H14; P6, P7.
+**Bears on.** H5, H15, H14; P6.
 
-**Means for Archē.** Unlocking needs a precise predicate before anything can be built on it: which form of each definition, whether cited lemmas need proofs in reach, whether a technique counts, at what strength of evidence. The library also needs a rule of well-foundedness for an and/or structure, which the retired validator (a cycle is an error) does not give.
+**Means for Archē.** Unlocking needs a precise predicate before anything can be built on it: which form of each definition, whether cited lemmas need proofs in reach, whether a technique counts, at what strength of evidence. The library also needs a rule of well-foundedness for an and/or structure, which the retired validator (a cycle is an error) does not give. Nor does anything check that a list of needs is complete (Q125): P6's checkable reasons cover the needs listed, not those missing.
 
-**Confidence.** High for this theorem. Whether proofs that add nothing to the statement's needs are common elsewhere is unknown.
+**Confidence.** High that A′ cites no definition or theorem beyond those its statement names: section 2.2's table, whose proofs a second agent re-derived. Medium on the rest: it holds under R13, and the lists are one agent's, unchecked. Whether proofs that add nothing to the statement's needs are common elsewhere is unknown.
 
 **Leaves.** Q13, Q37, Q38, Q39, Q44, Q111, Q121, Q125.
 
-### F5. The technique can be written as a unit, but nothing found says where techniques stop
+### F5. The technique can be written as a unit, but no argued rule says where techniques stop
 
-**Found.** The technique of the tube-lemma proof (turn a choice made at each point into finitely many choices that work everywhere) could be written as a unit with a cue, slots, an outline and a list of failures. Five things then went wrong. It has no standard name, and no catalogue or library read holds it as a unit; the one catalogue of techniques read, the Tricki (frozen since 2010, a snapshot online), has no article on it. A project announced in 2025 to build a database of proofs generated by "standard moves" was found late and read only in its announcement; whether it will hold such techniques is not known `[T]`. It has four equivalent formulations, and three of them have declarations in the formal library (one only by one agent's unchecked translation), so it is a technique and a statement at once. "Where else it appears" (H3) turned out to depend on which proofs the library holds: of the two results named as its other contexts, the retired nodes prove one by subsequences and meet the other only inside a proof from sequential compactness, so in the repository the technique lives in one corner of one course. The designers disagreed about its boundary: one result was an instance for one designer and a different method for another. And the regress did not stop. One designer listed the moves made in three proofs of the theorem and found thirty-three; a rule with five tests kept three of them as units, and a rule by frequency kept sixteen; neither stops the regress downwards except by decree, and says nothing about families above a technique or relatives beside it. The step that takes thought, choosing the property to which the technique is applied, is in none of the formulations.
+**Found.** The technique of the tube-lemma proof (turn a choice made at each point into finitely many choices that work everywhere) could be written as a unit with a cue, slots, an outline and a list of failures. Six things then went wrong. It has no standard name, and no catalogue or library read holds it as a unit; the one catalogue of techniques read, the Tricki (it stopped growing in 2010; read as its static snapshot of August 2020), has no article on it. A project announced in 2025 to build a database of proofs generated by "standard moves" was found late and read only in its announcement; whether it will hold such techniques is not known `[T]`. It has four formulations: three proved equivalent by one agent, and a fourth reached by a translation nobody checked. Three have declarations in the formal library (one only through that translation), so it is also a statement, and how a technique unit relates to a statement unit is open (Q19). "Where else it appears" (H3) turned out to depend on which proofs the library holds: of the two results named as its other contexts, the retired nodes prove one by subsequences and meet the other only inside a proof from sequential compactness, so in the repository the technique lives in one corner of one course. The designers disagreed about its boundary: that decreasing non-empty closed sets in a compact space have a common point was the technique for one designer and the finite intersection property, a relative, for another (Q21). A second result, that a continuous function on a compact space attains its supremum, was an instance for one and under the sequence technique for the other; whether that is a dispute about the boundary or two readings of different proofs, which H3's tying of techniques to proofs allows, was not settled `[I]`. And no argued rule stopped the regress. One designer listed the moves made in three proofs of the theorem and found thirty-three; a rule with five tests kept three of them as units, and a rule by frequency kept sixteen. The five tests stop the regress downwards, but nobody argued for them and nobody measured their cost (a beginner's real gaps get no page); the rule by frequency does not stop it; and nothing bounds it upwards, among families above a technique, or sideways, among relatives beside it. The step that takes thought, choosing the property to which the technique is applied, is in none of the formulations.
 
-**Evidence.** One designer's enumeration and rule, compared with four other cuts by a critic `[I]`; the reading of catalogues and libraries in section 8 `[O]`; the formal statements `[M-formal]`.
+**Evidence.** One designer's enumeration and rule, compared with four other cuts by a critic `[I]`; this session's search of catalogues and libraries, with read-status in section 8.4 `[I]`; the formal statements `[M-formal]`.
 
 **Bears on.** H3, H4, H1, H7; P5.
 
-**Means for Archē.** H3 cannot be built as written. Three things are missing: a test for when a move earns a unit, a test for when two techniques are one, and a decision whether the library may list a context for which it holds no proof by that technique. The ticket's hard case, teaching related techniques in separate units without rabbit holes, was met only by rules of thumb (at most one technique unit in a lesson; a fixed order among techniques), none of them argued.
+**Means for Archē.** H3 cannot be built without three rulings it does not make: a test for when a move earns a unit, a test for when two techniques are one, and a decision whether the library may list a context for which it holds no proof by that technique. The ticket's hard case, teaching related techniques in separate units without rabbit holes, was met only by rules of thumb (at most one technique unit in a lesson; a fixed order among techniques), none of them argued.
 
-**Confidence.** High on the name, the catalogues read, the formal statements and the retired nodes; "no catalogue" is dated to November 2026 and to the sources read. Medium on the regress: the enumeration is one agent's.
+**Confidence.** High on the name, the catalogues read, the formal statements and the retired nodes; "no catalogue" is dated to November 2026 and to the sources read. Medium on the regress and on the four formulations: each rests on one agent's work.
 
-**Leaves.** Q18–Q31, Q15, Q16, Q113.
+**Leaves.** Q18–Q31, Q15, Q16, Q113, Q161, Q162.
 
-### F6. Two of H1's three senses of understanding could not be measured
+### F6. "Illuminates" got no checked item beyond logical use, and with no live judge prose proofs and unprompted choices could not be scored
 
-**Found.** Items could be written for stating, using and proving the theorem, and for telling it from its neighbours. No item could be written for "what it illuminates", and none for seeing a connection unprompted: only for recognising it, or translating when handed the dictionary. Measuring whether a learner chooses a technique unprompted needs instances the learner has not seen named; about twenty were found, each can be used once, and H3 shows them in advance. Three decoys written by hand were wrong: two drafted as beyond the technique were instances on one designer's reading, and a repair drafted as wrong was valid. "Stated confidence" (H22) had no meaning without saying what is being predicted and how often the judge errs, and nothing outside Archē's own items could show a profile to be false. On the designer's assumed schedule, review asked for about ten times as many items as exist.
+**Found.** Rule-checked items could be written in each of H1's three senses: stating, using and following the theorem and its proofs, and telling it from its neighbours. Producing a proof (except in Lean), carrying out the technique, and choosing it or seeing a connection unprompted had judged items only, which with no live AI (R18) get no verdict and reach "seen once" at most (F7); the connection item also needs a learner who holds one end only (Q32). "Illuminates" is undefined in H1, and every item found for it tested logical use or asked the learner (Q35). Unseen instances of the technique number about twenty, each can be spent once, and H3's panel would name them unless it follows the attempt, as the run assumed (Q69). Three decoys written by hand were found wrong, two of them "does not apply" keys wrong only on one designer's reading of where the technique ends, so such a key needs a proof (Q70). Designer D3 defined "stated confidence" (H22) as the chance of success on an unseen, uncued item of a stated reference class (Q77); it turns on how often the judge errs and, for unprompted selection, on classes too small to sharpen it. No designer named a criterion outside Archē's own items that could show a profile false (Q108). On D3's assumed figures, review asked for about ten times as many events as there are distinct items: a shortage only if a review may not repeat an item, as D3 assumed (Q163).
 
 **Evidence.** One designer's thirty-eight items and measurement model, with keys re-checked by a critic `[I]`. The claims about memory and testing that the model leans on stay assumptions `[assumed; sources located, read in full, in part or as abstracts; studied mostly undergraduates and young adults on verbal recall, prose and algebra; fields A, G]`.
 
-**Bears on.** H1, H3, H17, H22, H23; P1, P2.
+**Bears on.** H1, H3, H17, H22, H23; P2, P3.
 
-**Means for Archē.** The aim says progress is judged by the understanding itself. On this theorem only part of H1 could be turned into anything observable, and the part that could not is the part that separates understanding from competence. Unseen instances of a technique are a scarce supply that teaching and measurement both spend.
+**Means for Archē.** The aim says progress is judged by the understanding itself. On this theorem only part of H1 could be turned into anything observable without a judge, and the part that could not is arguably the part closest to what separates understanding from competence `[I]`. Unseen instances of a technique are a scarce supply that teaching and measurement both spend.
 
 **Confidence.** Medium. The gaps are real for this design; a better designer might fill some of them.
 
-**Leaves.** Q32, Q35, Q68–Q71, Q77–Q92, Q108, Q109, Q119.
+**Leaves.** Q32, Q35, Q68–Q71, Q77–Q92, Q108, Q109, Q119, Q163.
 
-### F7. No live AI in a sitting (P3) and checking a typed proof (H20) cannot both hold today
+### F7. A proof typed in free prose cannot be checked without a live judge, which P3 keeps out of an ordinary sitting
 
-**Found.** Every design that asked the learner to write a proof either called a live judge or fell back on prepared questions and self-comparison, recorded as weak evidence. With no live AI the system could not tell a complete proof from one that says "by the usual compactness argument", nor a proof of the theorem from a valid proof of less. A formal check is the one judge that is reliable today, but it does not say which proof was used, a library lemma can close the goal, and it requires the learner to write Lean. Help for a learner stuck at a point nobody foresaw meets the same limit.
+**Found.** Every design that asked the learner to write a proof either called a live judge or fell back on prepared questions and self-comparison, recorded as weak evidence. With no live AI the system could not tell a complete prose proof from one that says "by the usual compactness argument", nor a proof of the theorem from a valid proof of less. A proof typed in Lean can be checked with no AI, and a formal check is the one judge that is reliable today. But it does not say which proof was used, a library lemma can close the goal, and it requires the learner to write Lean. The design narrows the first two limits by removing named lemmas (3.5) and by auditing the constants a proof cites (3.9); neither was compiled or tried, and the cost of writing Lean remains (Q127). A second agent pointed to checkers of proofs written in a controlled language close to prose (section 7); none was read for this report, so whether such entry could serve is open (Q127, Q96). Hints were not designed (Q118). Help for a learner stuck at a point nobody foresaw can only be written in advance or given live, so it meets the same limit `[I]`.
 
-**Evidence.** Four designs and three sample proofs `[I]`. How reliable an AI judge of written proofs is was not established here. A check of recent studies (section 8.5) found none that tests the case the designs feared, a proof whose every sentence is true but one inference invalid; the related studies, mostly of olympiad proofs written by models, found judges erring both ways, lenient in some and harsher than human graders in one undergraduate course `[O; mostly machine-written proofs; one study of undergraduates]`. Undergraduates themselves judged clearly flawed proofs valid about half the time, and mathematicians split on one elementary proof `[O; undergraduates, mathematicians]`.
+**Evidence.** Four designs and three sample proofs `[I]`. How reliable an AI judge of written proofs is was not established here. A check of recent studies (section 8.5) found none that tests the case the designs feared, a proof whose every sentence is true but one inference invalid. The related studies, mostly of competition proofs written by models, found judges erring both ways: lenient in some, and harsher than human graders in one undergraduate course. In the other study of undergraduates, on induction proofs, classifiers trained on model embeddings, not a model reading the proof, matched the researchers' labels slightly more often than experienced human graders did `[O; mostly machine-written proofs; undergraduates in two]`. Undergraduates themselves judged clearly flawed proofs valid about half the time, and mathematicians split on one elementary proof `[O; undergraduates, mathematicians]`.
 
 **Bears on.** H20, P3; also H18, H22, H25.
 
-**Means for Archē.** This is the sharpest conflict between two statements of the vision. The owner has already marked "how written proofs can be judged reliably" as a critical design question; this case gives it three concrete samples and the questions around it: the standard of rigour a proof is held to, what happens when the judge is unsure, and what recourse a learner has.
+**Means for Archē.** P3 is a proposal not yet ruled on, with less standing than H20, and it speaks of an ordinary sitting; H25 already charges at cost for AI that costs money. So the vision leaves room for a paid, judged sitting outside ordinary ones, and whether entering a proof belongs to an ordinary sitting is open (Q93). What binds is the judge: for free prose H20 needs one, and whether any judge is reliable enough is unknown (Q93, Q160). P3 adds a limit on where and when AI is spent. The owner has already marked "how written proofs can be judged reliably" as a critical design question; this case gives it three concrete samples and the questions around it: the standard of rigour a proof is held to, what happens when the judge is unsure, and what recourse a learner has.
 
-**Confidence.** High that the conflict is real. Nothing here says how to resolve it.
+**Confidence.** High that a proof in free prose cannot be checked here without a live judge or a person. Unknown whether any judge is reliable enough for this library's proofs. Nothing here says how to resolve the tension with P3.
 
-**Leaves.** Q93–Q98, Q28, Q116, Q118, Q126, Q127.
+**Leaves.** Q93–Q98, Q28, Q116, Q118, Q126, Q127, Q160, Q165.
 
-### F8. Hours, importance and build order are unstable because nothing fixes the units they count
+### F8. Hours, importance and build order rest on unsourced hours, unfixed units and routes that leave out techniques
 
-**Found.** No estimate of study time has a source. Two designers who read the same seed figures differ by about a factor of three, and one stretch of ground costs three times as much after being cut into smaller units. The order of the proofs by cost flips with the learner's starting point. Fewest hours sends a beginner through a proof by contradiction that was reconstructed in this session and reviewed by nobody, and sends the learner who wants Heine–Borel in ℝⁿ round the theorem altogether. Three formulas for "importance relative to a goal" (H11) gave three answers, and a technique scored zero under all of them when only citations count. A build order driven only by gaps on learners' routes (P9) never asks for a second proof, a technique or an example.
+**Found.** No estimate of study time was measured or calibrated: the retired minutes are an author's guesses, set in the older model only beside lecture counts. Two designers read the same seed figures as different things: one multiplied them by three, taking hours to run to a first unaided reproduction, and the other added them as they stood (Q46). For one stretch of ground, one designer's guesses for the parts, made by analogy, did not sum to the retired guess for the whole; whether a sum of hours moves with the cut or only with the guesser, nothing here separates. On one designer's seed guesses the order of the proofs by cost flipped with the starting point, through a direct ultrafilter proof for n factors that the cut lacks (Q122); on the cut, by must-know lists, A comes before C for a learner who can read the statement and ties with it for learner (c) of 3.8. On designer D2's seed guesses, fewest hours sends a beginner through a proof by contradiction that was reconstructed in this session, checked only by its author and found in no source read (Q42). On the cut, it sends the learner who wants Heine–Borel in ℝⁿ round the theorem, by subdivision, which may be the usual route to that goal (the textbooks were not read, 8.3), so whether this is a fault turns on what a route should value (Q45). Of three formulas for "importance relative to a goal" (H11), two ranked thm-product-2 and thm-tube in opposite orders as the cut folds thm-closed-projection (with B0 folded, one ties them), and the third had no data; a technique scored zero under each unless its tags count as uses. Under the run's routes, which hold statements and proofs only and count no technique (3.9; reach as in R13), a build order driven only by gaps on learners' routes (P9) never asked for a second proof, a technique or an example; what a route contains is open (Q37, Q106).
 
-**Evidence.** Two designers' route computations on invented seeds `[I]`. The findings are about orderings and structure, not the figures.
+**Evidence.** Two designers' route computations on invented seeds, and the must-know lists of 3.3 `[I]`. The findings are about orderings and structure, not the figures.
 
-**Bears on.** P7, P9, H8, H11, H16; also H15.
+**Bears on.** P7, P9, H8, H11, H16; also H2, H15, H17.
 
-**Means for Archē.** Anything computed from the network (routes, importance, what to build next, whether a new proof made a route shorter) inherits every open decision about what a unit is. Shortest is not best: the measure has to value what a route leaves behind. If the things H3 and H5 care about are to be built, something other than route gaps must ask for them.
+**Means for Archē.** Anything computed from the network (routes, importance, what to build next, whether a new proof made a route shorter) inherits the open decisions about what a unit is, what hours measure and what a route contains. If shortest is not to mean best, the measure has to value what a route leaves behind (Q45), as H17's thickening and H2's depth would ask. If the things H3 and H5 care about are to be built, something other than gaps on routes of statements and proofs must ask for them.
 
-**Confidence.** Medium. The instabilities are structural; their size is unknown.
+**Confidence.** Medium that orderings depend on holdings, on what hours are taken to measure and on what routes contain. The size of any instability is unknown: every figure is a seed guess.
 
-**Leaves.** Q45–Q51, Q106, Q109, Q122.
+**Leaves.** Q37, Q42, Q45–Q51, Q106, Q109, Q122.
 
-### F9. Outside libraries do not agree on the unit, and none holds what H3 and H5 need
+### F9. Outside libraries do not agree on the unit; none read holds this technique as a unit or states a reason for a prerequisite
 
-**Found.** The sources named in H11 each cut this theorem differently. The two-factor theorem is a thing of its own in only a few of them. No source read holds this technique as a unit, and only the Tricki holds any technique as one. Statement and proof are held apart in one source only, and only where it has several proofs. Prerequisites are recorded in four ways that do not match, and nowhere with reasons. On the "same" result the sources disagree in a dozen places (whether compact includes Hausdorff, which tube lemma, which "proper"). Redoing the mathematics and following links found seven errors or misleading passages in wiki pages on this one theorem. The properties database can hold a particular product as a space but cannot state that a property passes to products. Licences differ, and one book forbids reproduction.
+**Found.** The sources read cut this theorem differently. Of the twelve compared in 3.9, Mathlib, Tau Ceti, the Stacks project, Kerodon and the nLab are on H11's list; ProofWiki, Wikipedia, Topospaces and π-Base are not; three free books may or may not count as the open textbooks H11 names. Of the rest of H11's list, no programme syllabus and no Groupprops page was read, and textbooks in leading series were cited from memory (8.3). The two-factor theorem is a thing of its own in only a few of the sources. No source read holds this technique as a unit, and only the Tricki holds any technique as one. Statement and proof are held apart in one source only, and only where it has several proofs. Prerequisites are recorded in four ways that do not match, and none states a reason; a link placed at the step that uses a fact, as on ProofWiki, locates the use and comes closest. On the "same" result the sources disagree in a dozen places (whether compact includes Hausdorff, which tube lemma, which "proper"). Redoing the mathematics and following links found seven faults in wiki pages read around this theorem: four mathematical errors (two on ProofWiki, one on Topospaces, one on the nLab), two misleading passages (a ProofWiki link to a page lacking the fact; a Wikipedia sentence left from a withdrawn proof) and one stale pointer (on the nLab). Two of the seven are in a source H11 names. The properties database can hold a particular product as a space but cannot state that a property passes to products. Licences differ, and one book forbids reproduction.
 
-**Evidence.** Pages and files of about a dozen sources read by one agent, several only in part, with a second agent re-opening the pages for three of the seven errors, which were still there `[O]`; section 8.4 gives what was read.
+**Evidence.** Pages and files of about a dozen sources read by one agent, several only in part. A second agent re-opened the pages for three of the seven faults and found them still there; the other four rest on one agent `[O; documents read, no people studied]`. Section 8.4 gives what was read.
 
 **Bears on.** H11, H10, H3, H5, H9.
 
-**Means for Archē.** The human material is messy at exactly the points the vision cares about. But the fallback of H11 is not neutral either: starting from the formal libraries fixes the filter definition, the subset form of the theorem and the ultrafilter proof as defaults. "In Archē's own words" forces a house ruling at every disagreement, and each ruling meets the meanings a learner brings from elsewhere.
+**Means for Archē.** The human material read is messy at the points the vision cares about, and the two sources read that hold proofs or examples as units, ProofWiki and π-Base, are not on H11's list (3.9). The fallback of H11 is not neutral either. Its formal half, Mathlib and Tau Ceti, defaults to the filter definition, the subset form of the theorem and the ultrafilter proof, unless overridden, as the run's Lean plan does with a cover definition and a bridge (assumed; Q103). The free books the owner selects may pull the other way; which governs is a ruling (Q104). "In Archē's own words" forces a house ruling at every disagreement, and each ruling meets the meanings a learner brings from elsewhere.
 
-**Confidence.** Medium to high for the sources read; they are a sample.
+**Confidence.** Medium to high for the sources read; they are a sample, and H11's own list was read only in part.
 
 **Leaves.** Q10, Q104, Q105, Q123.
 
-### F10. The neighbours of the theorem are false statements, and the technique explains which survive
+### F10. Six of the thirteen neighbours tried fail for two factors, and the technique explains five rescues by a compact factor
 
-**Found.** Compactness is preserved by products. Six neighbouring properties are not preserved even by a product of two: countable compactness, the Lindelöf property, pseudocompactness, paracompactness, normality and limit point compactness. For five of the six the product is saved when one factor is compact, by the tube lemma or the pattern of its proof; normality is the exception. So the near neighbours that H1 asks a learner to tell apart are mostly false statements with a counterexample each, and the fact that organises them is the technique. A false statement has no kind in H4. Some counterexamples are far out of a learner's reach, and one status ("independent of the usual axioms") fits no field that anyone designed. Of thirty examples recorded, twelve serve three or more uses, and for ten of those what must be known depends on the use.
+**Found.** Compactness is preserved by products. Of thirteen properties put in its place, seven are preserved by a product of two (sequential compactness, two forms of local compactness, σ-compactness, metrisability, connectedness, the Hausdorff property) and six are not: countable compactness, the Lindelöf property, pseudocompactness, paracompactness, normality and limit point compactness. For five of the six the product is saved when one factor is compact, by the tube lemma or the pattern of its proof, so the technique organises those five rescues; it does not explain why the six fail, whose witnesses differ. Normality is the exception. So telling the theorem apart from its near neighbours (H1) needs true and false statements beside it, and a rule for which neighbours belong (Q113); the rows are one agent's list. H4 can hold a refutation as a theorem, its negation, proved by the counterexample, as the pinned Mathlib's Counterexamples library does; whether the false sentence a learner meets needs a kind of its own, as the run assumed (R5), is open (Q07). Some counterexamples are far out of a learner's reach. One status, "independent of the usual axioms", arose once, for a product of uncountably many factors far from this theorem, and rests on sources read only in part; it fits no field that anyone designed, and a pair of theorems under named extra axioms is one alternative (Q129). Of thirty examples recorded, twelve serve three or more uses, and for ten of those what must be known depends on the use.
 
 **Evidence.** The table of section 3.10, each cell proved here or tied to a source with its status `[M-here]`, `[M-text]`, `[M-unverified]` as marked there.
 
 **Bears on.** H1, H4, H5, H7; P4, P6.
 
-**Means for Archē.** The third leg of H1 needs false statements, their witnesses, and a rule for which neighbours belong. Examples behave like hubs with several faces, not like single units.
+**Means for Archē.** The third leg of H1 needs true and false neighbours, the witnesses of the false ones, and a rule for which neighbours belong. Examples behave like hubs with several faces, not like single units.
 
-**Confidence.** High on the standard facts. Lower on the cells marked unverified.
+**Confidence.** High on the standard facts. Lower on the cells marked unverified. The share of true and false neighbours is a property of one agent's list (Q113).
 
 **Leaves.** Q07, Q08, Q43, Q113, Q114, Q129.
 
-### F11. Every explanation was the idea of one proof, and pieces written apart did not make one lesson
+### F11. Every explanation of why the theorem is true was the idea of one proof, and pieces written apart did not make one lesson
 
-**Found.** Four explanations of why the theorem is true were written; each turned out to be the idea of one proof. A worked example could be written for the cover proof on an explicit cover of the unit square; the proofs by the converse and by ultrafilters compute nothing and have no such example. The naive argument that fails and the counterexample that teaches were also relative to the proof chosen. A rule for computing the lesson could be written and run by hand, but could not be completed: it needed a preference among explanations, a rule for which proof and how many, and something to give a learner who returns, and none exists. The six design files, written independently on one theorem, used four vocabularies for the technique and did not read as one text when put together. The slogan "compact sets behave like finite sets" predicts false statements about the theorem's neighbours.
+**Found.** Four explanations of why the theorem is true were written, all by one designer; each turned out to be the idea of one proof, and two are a proof's whole text, so the result is close to how they were written. Explanations of other kinds occurred: the two pieces on why the theorem is not obvious are failed arguments, and the slogan "compact sets behave like finite sets" is a resemblance, which predicts false statements about the theorem's neighbours. Explanations of how one would come to find the theorem, or of what it is for, were not written (section 3). A worked example could be written for the cover proof on an explicit cover of the unit square. The proofs by the converse and by ultrafilters compute no finite subcover, so no worked example of that kind fits them; one of another kind, such as projecting a concrete closed set in steps for B2, was not attempted (Q61). The naive argument that fails and the counterexample that teaches were also relative to the proof chosen. A rule for computing the lesson could be written and run by hand, but could not be completed: it needed a preference among explanations, a rule for which proof and how many, and something to give a learner who returns, and none exists. The six design files, written blind to one another with no shared sheet of notation, used four vocabularies for the technique and did not read as one text; that much was to be expected. But one designer's own pieces also clashed: "shadow" meant two things, and its lesson put a worked example that runs the tube lemma after a proof that never names it (3.4). Whether pieces written under one sheet would compose was not tested.
 
 **Evidence.** One designer's texts and lesson rule; the critic's reading of all six files `[I]`. The claims about worked examples, fading and failed attempts that the lesson leans on stay assumptions `[assumed; sources located, read in part or as abstracts; studied school pupils and undergraduates on short procedures and school concepts; fields A, B, O]`.
 
@@ -1125,27 +1150,27 @@ All twelve rest on one theorem. None is known to generalise.
 
 **Means for Archē.** "Each idea has many explanations" may reduce, for theorems, to "each theorem has many proofs, each with a telling". A lesson computed by selecting independent pieces needs a contract of vocabulary and notation, or it needs rewriting for each combination. An explanation's limits can be recorded as pairs of a false belief and a counterexample, and those can be checked; its gloss cannot.
 
-**Confidence.** Medium. One designer wrote the explanations; another might have found one that is not a proof's idea.
+**Confidence.** Medium that the four explanations of why the theorem is true were each one proof's idea: one designer wrote all four, and two are whole proofs. Low that explanations of theorems reduce to proofs in general: another designer, or another kind of explanation, might not. Low to medium that independent pieces do not compose: the files were blind by design, though one designer's own pieces clashed.
 
 **Leaves.** Q54–Q66, Q117, Q124.
 
-### F12. Agents made checkable errors at every stage, and review is the scarce resource
+### F12. Agents made checkable errors at every stage, none in the stored proofs, and human review is scarce
 
-**Found.** This session is itself a small sample of agent-written mathematics. The gather notes and designs contained slips that a second reading caught: three wrong decoys, wrong must-know lists, a refutation paired with the wrong witness, a mis-described test space, an overstated claim about sequential compactness, and two of three "no connection is known" entries that were wrong. Three proofs were reconstructed here and found in no source read; on seed guesses one of them is the cheapest way to unlock the theorem. Each design quietly relied on a person reviewing something (statement matches, item variants, step tags, glosses), and together they ask for far more review than one person with a small daily budget can give. "Agents write everything" was assumed by the designer of making and logged by nobody.
+**Found.** This session is itself a small sample of agent-written mathematics. The gather notes and designs contained slips that a second reading caught: three decoys found wrong, two of them on one designer's reading of where the technique ends, wrong must-know lists, a refutation paired with the wrong witness, a mis-described test space, an overstated claim about sequential compactness, and two of three "no connection is known" entries that were wrong. No step of the proofs in Appendix A failed on re-derivation: the errors lay in claims, keys, lists, labels and attributions around the proofs. No human baseline was taken; the faults F9 found in wikis lie on the same ground but are not a comparable count. Three proofs were reconstructed here and found in no source read; the standard textbooks were not read (8.3), so they may be standard. On seed guesses one of them is the cheapest way to unlock the theorem. Each design quietly relied on a person reviewing something (proofs, translations between them, statement matches, item variants, step tags, glosses), and none budgeted it (Q100). On the earlier model's premise of one reviewer with a small daily budget, which designer D5 took from the repository and the vision does not state, that is far more than one person can give; and any reviewer's time is bounded while H4's library is not `[I]`. The slips above were caught by second agents, not by a person; whether such readings can carry the review of some kinds of content is open (Q164). "Agents write everything" was assumed by the designer of making and logged by nobody.
 
-**Evidence.** This session's own error log (Appendix G and section 7) `[O]`, on agents, not learners; a small sample.
+**Evidence.** This session's own error log (Appendix G) and the objections accepted in section 7 `[O; agents' written work, no people studied]`; a small sample. The scarcity of human review is inference from bounded time and from the earlier model's premise `[I]`.
 
 **Bears on.** H8, H10; P3, P4.
 
-**Means for Archē.** "Who or what produced a proof does not matter" holds only if something checks it, and for most kinds of content (explanations, techniques, exercise keys, must-know lists) nothing mechanical does. What "reviewed by a human" covers has to be chosen, because it cannot cover everything.
+**Means for Archē.** "Who or what produced a proof does not matter" holds only if something checks it. Here the proofs held up under a second agent's re-derivation; for most other kinds of content (explanations, techniques, exercise keys, must-know lists) nothing mechanical checks them, and that is where the errors were. What "reviewed by a human" covers has to be chosen, because it cannot cover everything, and whether a second agent's reading may stand in for part of it is open.
 
-**Confidence.** Medium to high that the pattern is real; the rates are unknown.
+**Confidence.** Medium to high that the pattern is real; the rates are unknown, for agents and for people.
 
-**Leaves.** Q63, Q71, Q99, Q100, Q123, Q125.
+**Leaves.** Q63, Q71, Q99, Q100, Q123, Q125, Q136, Q137, Q164.
 
-### F13. The learning science the design leaned on was almost never about proofs
+### F13. Most of the learning science the design leaned on was not about proofs
 
-**Found.** The designers leaned on about twenty-five claims about how people learn, all written from memory. Two agents then located and read the sources (section 8.5). Of the twenty-five, seven rest on studies of proofs at university: undergraduates reading short proofs with or without self-explanation training or a structured format, validating proofs, writing them in a first course, reordering proof lines, answering comprehension tests on them, or having them judged by a model. The other eighteen rest on school pupils, undergraduates working on something other than proofs, or a single adult working on word lists, prose, facts, procedures, school concepts or a throwing task. No study read concerned mathematically mature adults, topology, or proofs longer than about a dozen lines. Several sources say less than the design took from them. The spacing meta-analysis supports spacing, not widening gaps. Fading was compared with example–problem pairs, not with unaided solving, and helped near transfer only. The varied-practice study was of children throwing. Knowledge tracing was built for rules of a programming language and assumes no forgetting. The one adaptive placement system read reports its accuracy on procedural items only. Where proofs were studied, two formats tested against plain text (structured proofs; proofs with line-by-line audio-visual commentary) did not beat it, and a short generic training in explaining each line to oneself did.
+**Found.** The designers leaned on claims about how people learn, all written from memory. Two agents then located and read sources for twenty-five of them (section 8.5); two more are listed there with none read. Of the twenty-five, seven rest on studies of proofs: undergraduates reading short proofs with or without self-explanation training or a structured format, validating proofs (beside mathematicians), writing them in a first course, reordering proof lines, answering comprehension tests on them, or having them judged by a model, where the proofs were mostly written by models for competition problems and were undergraduates' in two studies. The other eighteen rest on school pupils, undergraduates working on something other than proofs, or a single adult, working on word lists, prose, facts, procedures, school concepts or a throwing task, or on reviews and makers' accounts that name no population studied. No study read concerned mathematically mature adults as learners, topology, or proofs longer than about a dozen lines; the three that included mathematicians studied how they read and judge short proofs, or interviewed them to build a model of comprehension. Several sources say less than the design took from them. The spacing meta-analysis supports spacing, not widening gaps. Fading was compared with example–problem pairs, not with unaided solving, and helped near transfer only. The varied-practice study was of children throwing. Knowledge tracing was built for rules of a programming language and assumes no forgetting. The one adaptive placement system read reports its accuracy on procedural items only. Where proofs were studied, two formats tested against plain text did not beat it overall. Structured proofs helped readers recognise a summary (reliably for one of two proofs) and gave no reliable gain on justification, transfer or examples; proofs with line-by-line audio-visual commentary matched plain text at once and were retained worse after two weeks. A short generic training in explaining each line to oneself improved comprehension of the same plain-text proofs against a control group.
 
 **Evidence.** The two checks of section 8.5, each source graded there by kind and by who was studied; read-status ranges from read in full to abstract only `[O on the literature, sampled, not surveyed]`.
 
@@ -1155,7 +1180,7 @@ All twelve rest on one theorem. None is known to generalise.
 
 **Confidence.** High that the mismatch of population and material holds for the sources read. Low on whether the conclusions transfer: that is the open question.
 
-**Leaves.** Q41, Q55, Q67, Q78, Q82, Q84, Q159, Q160, Q161.
+**Leaves.** Q41, Q55, Q67, Q78, Q82, Q84, Q158, Q159, Q160.
 
 ## 5. The decisions that could not be made
 
@@ -1163,20 +1188,21 @@ All twelve rest on one theorem. None is known to generalise.
 
 This list is the product of the case study. The later reports of the wave carry it.
 
-It was built in five layers.
+It was built in six layers.
 
 1. The six designers each logged the decisions they could not make while designing (135 entries).
 2. One agent merged those into 107 questions, recording where designers had assumed different answers.
 3. A completeness critic read all six designs and wrote 23 questions that nobody had logged.
 4. A further agent went through four more sources: the 57 undecidable points listed at the end of the five fact-gathering notes, 24 choices the critic found a designer had made silently, 15 contradictions between designs, and the 17 parts of the design the critic found nobody had covered. It kept as new questions only those that no existing question would decide (19 more).
 5. The writers of this report added the decisions they met while carrying one learner through the design.
+6. After the second agents' attack (section 7), the writers added the decisions the objections showed missing, merged duplicates into the earlier entry, reworded the few questions whose wording asserted a seed figure or more than was found, and added "Designers differed" lines from the critic's list of contradictions where the fourth layer had marked a contradiction covered without carrying the split into the entry. Section 7 gives each change.
 
-Every question was then checked by a script: it must end in a question mark, name at least one research field and at least one way to settle it, and use only hypothesis numbers that exist. The script printed the list below from those records. Agents shortened the "arose" lines and the options, and did not touch the questions.
+Every question was then checked by a script: it must end in a question mark, name at least one research field and at least one way to settle it, and use only hypothesis numbers that exist. The script printed the list below from those records. Agents shortened the "arose" lines and the options; the questions were left as written except for the revisions of the sixth layer.
 
 Each entry gives:
 
 - the question;
-- its weight: *blocks the design* (no end-to-end design can be written until it is answered), *changes the design*, or *detail*;
+- its weight: *blocks the design* (much of the rest of the design depends on the answer, so that a design written without it is arbitrary at its base or cannot be evaluated; section 3 got past each such question only by assuming an answer or by leaving the part it governs empty: no confidence stated, no proof judged, no unit reviewed, among others), *changes the design*, or *detail*;
 - where it arose;
 - the options the designers saw, each with its main cost;
 - where designers had assumed different answers, how they differed;
@@ -1184,9 +1210,11 @@ Each entry gives:
 - the fields that might answer it;
 - how it could be settled: by research, by a prototype, by a ruling of the owner, or by a named sequence of these.
 
-The weights and the fields are the judgement of the agent that wrote each entry `[I]`. A question listed under a field is one that field's report might help to answer. Most questions need more than one field, and no field is expected to settle any question alone.
+The weights and the fields are the judgement of the agent that wrote each entry `[I]`. Apart from a few raised at revision, on an objection or by a merge, the weights were set when each entry was written and were not re-graded against the run: section 3 also assumed answers to many questions weighted lower (3.3), so a weight is an estimate of how much hangs on the answer, not a test the run applied. A question listed under a field is one that field's report might help to answer. Most questions name more than one field; where several are named, none is expected to settle the question alone.
 
-There are 161 questions; 14 of them block the design. Section 5.14 gives an index by field, then lists the questions that need only a ruling by the owner and those that need a prototype.
+The owner marked two design questions critical for the first round: how written proofs can be judged reliably, and how to make effective exercises at every level. They are not fields, so the index by field does not route questions to them. Their questions are in the main those of 5.11 (written proofs) and 5.9 (exercises and practice), with Q90 on self-comparison of a typed proof for the first, and Q43, Q86 and Q87 on what an item's key may rest on and what an item measures for the second `[I]`.
+
+There are 165 questions; 14 of them block the design. Section 5.14 gives an index by field, then lists the questions that need only a ruling by the owner and those that need a prototype.
 
 ### 5.2 Units: kinds, grain and identity
 
@@ -1292,7 +1320,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 **Q150.** Which construction of a product does the library fix as the subject of its statements: for two factors, the topology given by open rectangles or the coarsest topology making both projections continuous; for n factors, n-tuples, iterated products of two, or functions on a finite index set?
 
-- *Changes the design.* Arose: The induction from two factors to n needed different steps under each product model; Mathlib uses an infimum topology and function spaces; most designs used rectangles, unlogged.
+- *Changes the design.* Arose: The induction from two factors to n needed different steps under each product model; Mathlib uses an infimum topology and function spaces; most designs used rectangles, unlogged. Its two-factor half overlaps Q02 (which characterisation heads a concept), its n-factor half Q03 (which form heads a theorem).
 - Options: (a) Tuples and open rectangles: closest to learners' texts; every formal match needs a bridge theorem; (b) Mathlib's models, infimum topology and function spaces: anchors match; no taught proof is written for them; (c) Iterated products of two: the induction needs no re-bracketing map; corollaries about ℝⁿ need a bridge; (d) Any space with the universal property: one statement for every model; presupposes the universal property.
 - Bears on H4, H5, H10, H15, P8. Fields: B, E. Could be settled by: prototype, then owner ruling.
 
@@ -1308,7 +1336,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) A stub unit marked 'missing': reach and gaps computable; a fourth content state, individuated before written; (b) A name in words: cheap; reach not computable, lists unchecked, one gap under several names; (c) Publish a unit only once its needs exist: every list resolves; the library grows only upwards; (d) Pointer into an outside library or book: reach computable; that source's cut and wording become Archē's.
 - Bears on H4, H10, H11, H14, H15, P4, P6, P9. Fields: E, F, K. Could be settled by: prototype, then owner ruling.
 
-**Q158.** Where does a proved property of one example live when several uses cite it ('H is closed'; 'the Sorgenfrey line is Lindelöf'; 'ω₁ + 1 is compact'): inside the example unit, repeated in each use's check, as a theorem unit whose subject is the example, or as a property record from which checks and tables are computed?
+**Q157.** Where does a proved property of one example live when several uses cite it ('H is closed'; 'the Sorgenfrey line is Lindelöf'; 'ω₁ + 1 is compact'): inside the example unit, repeated in each use's check, as a theorem unit whose subject is the example, or as a property record from which checks and tables are computed?
 
 - *Changes the design.* Arose: That the hyperbola is closed is needed by five of its uses, that the Sorgenfrey line is Lindelöf by two; one check per use stores each proof repeatedly.
 - Options: (a) Inside the example unit: one copy; no proof can cite it and no record hold it; (b) In each use's check: P5 holds; text duplicated, and corrections made in several places; (c) A theorem unit about the example: citable, with proofs and reach; units multiply, straining P5; (d) A property record (object, property, truth, reason): tables computable; a data layer outside H4.
@@ -1380,6 +1408,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 - *Changes the design.* Arose: When the finite-subcover technique was written beside the tube lemma, a statement unit, and its checklist form turned out to be Mathlib's theorem IsCompact.induction_on.
 - Options: (a) Separate kinds, an authored technique unit linked to its theorem: two units for one fact; (b) A technique is a statement used as method: cue, failure modes and slot-filling have no home; (c) A 'use pattern' attached to a statement: some techniques have no single statement to attach to; (d) A view computed over tagged proof steps: no text of its own; tags are agent judgements.
+- Designers differed: The units designer linked the tube lemma and the technique by a connection; the technique designer counted citing IsCompact.induction_on as using the technique and citing the tube lemma as not; the making designer named two other declarations as its formal counterparts.
 - Bears on H3, H4, H10, P5, P8. Fields: C, D, E, J. Could be settled by: research, then prototype, then owner ruling.
 
 **Q20.** Is a technique with several equivalent formulations (local-to-finite with a combine step, a checklist, a filter form) one unit with sections, several units, or a unit with a 'formulations' slot parallel to 'proofs of a theorem'?
@@ -1390,8 +1419,9 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 **Q21.** By what test are two techniques one technique? Concretely: is the sequence-and-contradiction argument the cover technique in another packaging, or a different technique?
 
-- *Changes the design.* Arose: When a second technique unit, the sequence-and-contradiction argument, was written beside the cover technique, with a record linking them; the missing boundary also produced two wrong exercise decoys.
+- *Changes the design.* Arose: When a second technique unit, the sequence-and-contradiction argument, was written beside the cover technique, with a record linking them; the missing boundary also produced two exercise decoys that one designer withdrew as wrong.
 - Options: (a) Two units linked as relatives: if they are one idea the library invents a boundary; (b) One unit, two packagings: different prerequisites and reach; 'knows the technique' may mean half of it; (c) A family page above two units: a further level in the library (Q22).
+- Designers differed: Attaining a supremum is an instance of the cover technique for the measurement designer and a problem for another method for the technique designer; decreasing closed sets with a common point are the technique for the first and the finite intersection property, a relative, for the second.
 - Bears on H3, H6, H9. Fields: B, C, D. Could be settled by: research.
 
 **Q22.** Do the things above a technique (the cue that calls for it, such as 'one w for all x'; a family, such as 'local-to-global' or 'reduce to finitely many') exist in the library, and as what, given that choosing among sibling techniques is the skill of picking one unprompted?
@@ -1410,18 +1440,21 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 - *Changes the design.* Arose: When the technique's 'where else' panel wanted Heine–Cantor and the Lebesgue number lemma, which the library holds only with sequence proofs.
 - Options: (a) Contexts are tagged steps of held proofs only: 'where else' reflects authoring order; (b) Allow 'applies; no proof held': an unproved mathematical claim in the library, against P6; (c) Statements proved by a relative technique request a proof by this one: build order follows symmetry.
+- Designers differed: The technique designer allowed such a context only where a reviewed outline exists; the routes designer showed a learner four analysis contexts with no proof held.
 - Bears on H3, H5, H8, H18, P6, P9. Fields: E, K. Could be settled by: owner ruling.
 
 **Q25.** Who or what tags library proofs step by step with the moves they make, in what vocabulary, and how is agreement between taggers tested?
 
 - *Changes the design.* Arose: When the technique designer's step-by-step tags of the proofs differed from two earlier taggings of the same proofs, and the count of units changed with the tagger.
 - Options: (a) AI tags when the unit is made, a person reviews: no agreed vocabulary; disagreement rate unknown; (b) Tags from formal proofs: Mathlib's proof is rarely the one taught; (c) Tag units only, not steps: loses what record migration (Q11) and proof recognition (Q95) need.
+- Designers differed: The units designer tagged two places, not the preimage lemma; the making designer four proofs; the technique designer five places, the preimage lemma among them; the run four proofs (R11).
 - Bears on H3, H10, P3, P4, P6. Fields: E, H, K, M. Could be settled by: prototype.
 
 **Q26.** Must every proof that uses a technique be able to serve as a learner's first meeting with it, or does the system route through designated introductions?
 
 - *Changes the design.* Arose: When a learner with no record of the finite-subcover technique opened the proof that the projection X × Y → X is closed for compact Y.
 - Options: (a) Every proof stored expanded and slot-annotated, introductions only recommended: authoring cost on every proof; (b) Introductions are prerequisites of proofs using the technique: constrains H14; a technique routes like a statement; (c) Offer the technique unit after two meetings: an arbitrary threshold; the first meeting passes unnamed.
+- Designers differed: The technique designer named the technique at first meeting, beside the steps of whatever proof was opened; the explanations designer after it had been met in one earlier proof; the routes designer, and the run (R12), after two contexts.
 - Bears on H14, H15, H16, P5. Fields: A, B, F, O. Could be settled by: prototype.
 
 **Q27.** Are moves for making definitions and conjectures ('read off what the proof used, and name it'; 'change one word and ask what survives') units of the same kind as proving techniques, and how are they practised without judging free text?
@@ -1454,11 +1487,23 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) Four-line cards, never queued by the system: a locked card leaves H1's 'near neighbours' unmet; (b) List only relatives within reach: the gap is silent; (c) Queue relatives as next lessons: the chain has no end.
 - Bears on H1, H3, H14, H19, H22. Fields: B, F, I. Could be settled by: prototype.
 
-**Q156.** Are a technique's failure examples, relatives and introducing proofs units that its page links to, each with its own needs, reach and place in the learner's record, or text inside the technique unit?
+**Q155.** Are a technique's failure examples, relatives and introducing proofs units that its page links to, each with its own needs, reach and place in the learner's record, or text inside the technique unit?
 
 - *Changes the design.* Arose: One design linked its technique to an introducing proof, four failure examples and five relatives; the run held two as units and the rest as unidentified text.
 - Options: (a) Linked units with own needs: telling apart computable; seven or eight more units for one technique; (b) Text inside the technique unit: cheap; nothing records telling apart, and shared objects are rewritten everywhere; (c) Failure examples as example units, relatives as unrecorded cards: two regimes, only one reaching the profile.
 - Bears on H1, H3, H4, P5, P6. Fields: D, E, G. Could be settled by: prototype, then owner ruling.
+
+**Q161.** May a technique's must-know list name other techniques, and is the order among techniques drafted by an editor, computed from the proofs tagged with them, or not kept at all?
+
+- *Changes the design.* Arose: Designer D4's chain rule puts statements, definitions and earlier techniques before a technique, in a fixed order without cycles that the designer calls an editorial act; Q111 asks the like for statements only, and the run counts no technique in reach (R13).
+- Options: (a) No order among techniques; a technique lists statements and definitions only: no drafted canon; nothing places combining finitely many witnesses before a technique that rests on it, and reach ignores techniques; (b) Techniques may list techniques, in an order an editor drafts (the designer's rule): learners are routed through earlier techniques; a drafted order is a canon by another name, against H11; (c) An order computed from tagged proofs, one technique before another when proofs tagged with the second also use the first: no editor; it rests on tags that differ by tagger (Q25), and cycles need a rule (Q111); (d) Earlier techniques as advice on a route, never as gates: study in any order (H14) is kept; reach has nothing to compute.
+- Bears on H3, H11, H14, H15. Fields: B, C, D, E, J. Could be settled by: research, then owner ruling.
+
+**Q162.** What does a technique unit hold (a cue, named slots, an outline, failures, relatives), how many slots has it, and are the slots fixed for the technique or set at each use?
+
+- *Changes the design.* Arose: Designer D4 wrote six slots for the technique and the run kept four (R21); the record of 27 November proposed a cue, an outline of steps, relatives, where it fails and common pairings. Q30 and Q124 ask only the name and the words, Q19 whether the unit is authored or computed, and Q155 how failures and relatives are linked.
+- Options: (a) One schema for every technique, such as the run's four slots with cue, outline and failures: pages compare and tags share a vocabulary (Q25); the designer needed six slots here, and other techniques may need others; (b) A schema written with each technique: each fits; no two technique pages compare, and a learner's naming of the slots has no common test; (c) Slots read off a formal counterpart, as the four hypotheses of IsCompact.induction_on: checkable; only for techniques with a formal statement (Q19); (d) No fixed fields, prose only: cheap; nothing to tag proof steps against, and nothing to measure the naming of slots by.
+- Bears on H3, H4, P5. Fields: B, C, E, J. Could be settled by: prototype, then owner ruling.
 
 ### 5.5 Connections
 
@@ -1497,7 +1542,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 **Q113.** H1's third leg needs a relation 'is a near neighbour of' on statements, proofs, techniques and examples. By what test does a thing enter it (one word changed, one hypothesis dropped, confused by learners, contrasted in sources, an author's judgement), who generates the set, and when is it complete enough to say a learner knows the theorem apart from its neighbours?
 
 - *Changes the design.* Arose: When each design listed the theorem's near neighbours, such as the sequential and Lindelöf analogues, and the lists differed in every design.
-- Options: (a) Syntactic (drop one hypothesis or change one word): mechanical; an explosion, most members unconfusable; (b) Empirical (what learners in fact confuse): needs learner data that may never exist (Q109); (c) From sources (what textbooks set beside the theorem): the source survey found sources thin, sometimes wrong; (d) Author's or agent's judgement with an adversarial pass: what the designers did; five different sets; (e) A fixed quota (one neighbour per hypothesis and key word): complete by fiat.
+- Options: (a) Syntactic (drop one hypothesis or change one word): mechanical; an explosion, most members unconfusable; (b) Empirical (what learners in fact confuse): needs learner data that may never exist (Q109); (c) From sources (what textbooks set beside the theorem): the source survey found sources thin, sometimes wrong; (d) Author's or agent's judgement with an adversarial pass: what the designers did; four different sets for the theorem; (e) A fixed quota (one neighbour per hypothesis and key word): complete by fiat.
 - Designers differed: The units designer kept three neighbours of twelve, the routes designer two, the measurement designer a table of twelve, the making designer one; none logged the choice.
 - Bears on H1, H3, H7, H9, H22. Fields: A, B, C, D, G. Could be settled by: research, then owner ruling.
 
@@ -1533,7 +1578,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 **Q41.** Are there prerequisites that are not logical (a base of examples before an abstraction, some measure of proof experience), and if so are they gates, advice in the recommended route, or part of the profile?
 
 - *Changes the design.* Arose: When, by the units alone, a learner with no ε–δ fluency could go straight to abstract topology, and the cheapest route held no example in ℝ.
-- Options: (a) Logical prerequisites only: clean, and may send novices up a wall; (b) Soft prerequisites (examples first): the owner rejected this as a gate; as advice it needs evidence; (c) The profile carries a measure of proof experience: nobody knows how to state it.
+- Options: (a) Logical prerequisites only: clean, and may send novices up a wall; (b) Soft prerequisites (examples first): the owner rejected abstraction after several instances as a gate (27 November record); as advice it needs evidence; (c) The profile carries a measure of proof experience: nobody knows how to state it.
 - Bears on H12, H14, H16. Fields: B, O, P. Could be settled by: research.
 
 **Q42.** Does content state gate reach: may a proof that is still draft, or reconstructed and unreviewed, be the proof that unlocks a theorem, or the first proof a learner is given?
@@ -1544,7 +1589,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 **Q43.** What is done with a fact about a near neighbour (usually a refutation) whose only known witness is out of the learner's reach or unverified in the library: stated on trust, hidden, or shown in a third state? And may an exercise key rest on it?
 
-- *Detail.* Arose: When refutations of near neighbours (countably compact products; compact against sequentially compact) rested on witnesses only cited or beyond reach, yet exercise keys and lessons used them.
+- *Changes the design.* Arose: When refutations of near neighbours (countably compact products; compact against sequentially compact) rested on witnesses only cited or beyond reach, yet exercise keys and lessons used them.
 - Options: (a) State the refutation on trust: trust becomes common for near neighbours, against H15's 'rare exception'; (b) Hide the claim until the witness is in reach: the neighbour most easily confused is withheld; (c) A third display state ('false, witness beyond reach'): one more state for a statement; (d) Include only machine-checked refutations: two exist in Mathlib.
 - Designers differed: Four designers chose differently: a third state 'false, witness beyond reach' (units); 'told, not shown' (routes); kept out of scoring (measurement); stated on trust, nothing recorded (explanations).
 - Bears on H1, H5, H10, H15, P4. Fields: B, E, G. Could be settled by: owner ruling.
@@ -1575,7 +1620,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) Route back to the prerequisite at once: repairs the base; overrides the learner's choice, against H19; (b) Withdraw reach from dependants until repaired: consistent with H15; units once open close again; (c) Record the gap and go on: no interruption; later work rests on what is not held.
 - Bears on H14, H15, H19, H22, H23. Fields: A, F, G. Could be settled by: research, then prototype.
 
-**Q157.** What does a learner see of what is within their reach: every unit by title, units grouped under the statement they serve, the computed plan only with the rest on request, or a count?
+**Q156.** What does a learner see of what is within their reach: every unit by title, units grouped under the statement they serve, the computed plan only with the rest on request, or a count?
 
 - *Changes the design.* Arose: At the first lesson over a dozen units, four of them theorems whose titles state them, lay within the learner's reach; two designs showed counts.
 - Options: (a) Every unit by title: complete, as H5 reads; long, and theorem titles spoil discovery; (b) Grouped under the statement each serves: shorter, closer to H5; still states every theorem; (c) Computed plan only, the rest on request: quiet; H5's 'sees' becomes 'may ask to see'; (d) A count: honest about size only; a number about the learner, near the scores P1 excludes.
@@ -1600,6 +1645,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 - *Changes the design.* Arose: When every route total rested on authors' guesses of minutes per unit, and re-cutting the same ground tripled one guess while some entry units had no number.
 - Options: (a) Authors' guesses per unit: available now, unvalidated, and their sum changes with the cut; (b) Counts of steps or new symbols in the stored proof: mechanical, unvalidated; (c) No hours until a prototype has logs: honest, but P7 has nothing to choose routes with; (d) Hours per learner: needs a model nobody has.
+- Designers differed: The routes designer multiplied the retired minutes by three, taking hours to run to a first unaided reproduction; the making designer added the same seed figures as they stood.
 - Bears on H13, H16, P7. Fields: F, G, L, P. Could be settled by: prototype.
 
 **Q47.** For H8's claim that proofs get simpler and routes shorter, which measure counts (learner minutes from agreed reference starts, logical strength, formal length, or reach beyond the theorem), when six measures give four different orders and the minutes are unvalidated?
@@ -1638,9 +1684,9 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) A rule on prerequisites and 'one move': needs moves defined (Q18); (b) The learner chooses with no recommendation: gives up half of H18; (c) Recommend from other learners' records: needs learners.
 - Bears on H3, H7, H18. Fields: A, B, C, G. Could be settled by: research, then prototype.
 
-**Q53.** What separates thickening from extending when every use of a theorem needs new units, and is the 'recommended band' of H17 a share of time or a coverage rule?
+**Q53.** What separates thickening from extending when a use of a theorem needs new units, and is the 'recommended band' of H17 a share of time or a coverage rule?
 
-- *Changes the design.* Arose: When the day after a first proof was planned: every use of the theorem needed new units, and for one learner the extension (Tychonoff) was nearer than thickening.
+- *Changes the design.* Arose: When the day after a first proof was planned: on the cuts drawn, every use of the theorem needed new units, and for one learner the extension (Tychonoff) was nearer than thickening.
 - Options: (a) Split by whether the target statement is already held: simple, leaks; (b) Split by connections made against units added: every new unit adds both; (c) The band as a coverage rule over H1's facets: not a dial the learner can set.
 - Bears on H2, H17, H23. Fields: A, F, G. Could be settled by: research, then owner ruling.
 
@@ -1659,7 +1705,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 **Q56.** Is the failed naive argument shown before the proof (as a task) or after it, given that which naive argument is relevant depends on the proof chosen?
 
 - *Changes the design.* Arose: When the lesson rule had to place the failed naive arguments, and the one about slices and tubes meant nothing to a learner given the ultrafilter proof.
-- Options: (a) Before, as a task: time, and the wrong argument may be what is remembered; (b) After: the learner never feels the difficulty; (c) The learner's standing choice (H18): a choice made before knowing what it means.
+- Options: (a) Before, as a task: time, and the wrong argument may be what is remembered [assumed, no source located; fields A, B]; (b) After: the learner never feels the difficulty; (c) The learner's standing choice (H18): a choice made before knowing what it means.
 - Bears on H1, H18, P5. Fields: A, B, I. Could be settled by: prototype.
 
 **Q57.** What is on a theorem's page unasked: are technique links ('where else') and the limits of an explanation open by default, closed lines, or raised by the engine in a later sitting?
@@ -1677,14 +1723,14 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 **Q114.** Are a theorem's near neighbours and a technique's non-instances taught beside it at first meeting, for contrast, or held back until the theorem is firm, to avoid confusing the two?
 
 - *Changes the design.* Arose: When the sequential neighbour appeared in a first sitting only because the learner tried the sequence argument, while another design put limits on the theorem's own page.
-- Options: (a) Together at first meeting: sharpest contrast; the false statement may be what is remembered; (b) Apart, after the theorem is reproduced once: a false belief may stand unchallenged for weeks; (c) On error only: economical; a learner who never errs aloud never meets the contrast.
+- Options: (a) Together at first meeting: sharpest contrast; the false statement may be what is remembered [assumed, no source located; fields A, B]; (b) Apart, after the theorem is reproduced once: a false belief may stand unchallenged for weeks; (c) On error only: economical; a learner who never errs aloud never meets the contrast.
 - Designers differed: The routes designer showed a neighbour only after the learner's error; the explanations designer together, behind a closed line; the technique designer together for techniques. None logged it for statements.
 - Bears on H1, H16, H17, H23. Fields: A, B, F, L. Could be settled by: research, then prototype.
 
 **Q117.** What is the default work on a proof the first time it is met (read with prompts to explain each step; complete a faded version; rebuild from an outline; attempt before reading), in what order, and which of these must have happened before the profile moves from 'read' to 'produced'?
 
 - *Changes the design.* Arose: When three designs each assumed a different sequence of work on a first-met proof, and the hours, lesson rule and recall schedule each presupposed one.
-- Options: (a) Read, then reproduce after a delay: simple, close to private study; reading may be passive; (b) Read with self-explanation prompts at each step: one undergraduate study, recalled not read; unjudged answers; (c) Worked example with fading: the evidence the designers recalled concerns procedures, not proofs; (d) Attempt first, then read: time; the wrong argument may stick; (e) The learner's standing choice: no default to plan hours with.
+- Options: (a) Read, then reproduce after a delay: simple, close to private study; reading may be passive [assumed, not read; field A]; (b) Read with self-explanation prompts at each step: one paper of three experiments with undergraduates reading short number-theory proofs, read in part (8.5); unjudged answers; (c) Worked example with fading: the evidence the designers recalled concerns procedures, not proofs; (d) Attempt first, then read: time; the wrong argument may stick [assumed, no source located; fields A, B]; (e) The learner's standing choice: no default to plan hours with.
 - Designers differed: The routes designer assumed a reading then later recalls; the explanations designer a failed attempt, explanation, proof, worked example and fading; the technique designer writing in stages over thirteen contexts.
 - Bears on H13, H16, H18, H19, H22, P5. Fields: A, B, G. Could be settled by: research, then prototype.
 
@@ -1793,16 +1839,16 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) Four named roles: H1 and H7 are served; a template many units cannot fill honestly; (b) Roles as optional labels: flexible; 'how to find' and 'what for' stay empty, as here; (c) No roles, free text only: nothing to author against; a missing kind of explanation goes unseen.
 - Bears on H1, H5, H7, P5. Fields: B, C, D. Could be settled by: research, then owner ruling.
 
-**Q159.** By default, is a proof shown as linear text, as a level-by-level outline, or as both with one chosen first?
+**Q158.** By default, is a proof shown as linear text, as a level-by-level outline, or as both with one chosen first?
 
 - *Changes the design.* Arose: When the design proposed proofs laid out as outlines that open level by level, and the one controlled test of structured proofs found a gain only in recognising a summary.
 - Options: (a) Linear text only: the global structure stays implicit unless a summary is attached; (b) Linear text with a summary at the head: a summary to write and keep true to each variant; (c) An outline that opens level by level: untested in this form; readers reported jumping around; (d) Both, the learner choosing: two texts to keep consistent; the choice becomes a profile signal.
 - Bears on H6, H19, P5. Fields: B, K, M. Could be settled by: research, then prototype.
 
-**Q160.** Does a proof carry commentary written for it (line-by-line explanations, highlighted links), or does the learner get only generic prompts to explain each line to themselves, or both, and in what order?
+**Q159.** Does a proof carry commentary written for it (line-by-line explanations, highlighted links), or does the learner get only generic prompts to explain each line to themselves, or both, and in what order?
 
 - *Changes the design.* Arose: When the sources were read: generic self-explanation training helped undergraduates read proofs, while proof-specific audio-visual commentary gave the same comprehension and worse retention.
-- Options: (a) Generic prompts only: a weak reader may be left stuck with no help; (b) Commentary from the start: the retention loss observed once; authoring for every proof; (c) Commentary only after the learner's own attempt to explain: a gate to design and judge; (d) Both, the learner's choice: learners rate the comfortable option above its effect.
+- Options: (a) Generic prompts only: a weak reader may be left stuck with no help; (b) Commentary from the start: the retention loss observed once; authoring for every proof; (c) Commentary only after the learner's own attempt to explain: a gate to design and judge; (d) Both, the learner's choice: learners rate the comfortable option above its effect (Roy et al. 2017, Fuller et al. 2011; 8.5).
 - Bears on H20, P3, P5. Fields: A, B, G. Could be settled by: research, then prototype.
 
 ### 5.9 Exercises and practice
@@ -1828,14 +1874,15 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 **Q70.** Who certifies the key of an item that says 'this technique does not apply here', when the technique has no agreed boundary?
 
-- *Changes the design.* Arose: When two decoys written as cases where the technique does not apply (attaining the supremum; decreasing closed sets) turned out to be instances of it.
+- *Changes the design.* Arose: When two decoys written as cases where the technique does not apply (attaining the supremum; decreasing closed sets) turned out to be instances of it on the measurement designer's reading.
 - Options: (a) Decoys are false claims only, classed by the failing hypothesis: sibling techniques go untested; (b) Expert review of every decoy: no source read gives an agreed boundary; (c) Drop the applicability form: no cost recorded.
+- Designers differed: The measurement designer read both as instances of the technique; the technique designer filed attaining a supremum under another method and decreasing closed sets under the finite intersection property, a relative.
 - Bears on H3, H10, P4. Fields: C, D, G. Could be settled by: research, then owner ruling.
 
 **Q71.** Can generated or hand-made variants of an exercise item, and their keys, be trusted, and by what check?
 
 - *Changes the design.* Arose: When exercise items were multiplied by generators and by hand-made tables, and three of the designer's own decoys proved wrong.
-- Options: (a) Template families resting on one proved key lemma: small coverage; (b) AI-written variants checked in Lean: most keys here are not formal statements; (c) AI-written variants reviewed by a person: the source survey found seven errors in fifty human-written pages; (d) No variants: no cost recorded.
+- Options: (a) Template families resting on one proved key lemma: small coverage; (b) AI-written variants checked in Lean: most keys here are not formal statements; (c) AI-written variants reviewed by a person: reviewer minutes nobody budgeted (Q100), and a reviewer's command of the material nobody checked (Q137); (d) No variants: no cost recorded.
 - Bears on H8, H10, P3, P4. Fields: G, H, K. Could be settled by: research, then prototype.
 
 **Q72.** Can one piece of mathematics (the step from two factors to n) be held both as a proof unit and as an exercise, and if so which holds the text and which the record?
@@ -1852,7 +1899,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 **Q74.** In a faded worked example of a proof, what is removed and in what order, are support and generality faded together or apart, and are the faded stages exercises?
 
-- *Detail.* Arose: When the worked example of the tube proof on the unit square was faded in six stages, from reading it to proving the theorem with nothing given.
+- *Detail.* Arose: When the worked example of the tube proof on the unit square was faded in five stages after the full worked example, from reading it to proving the theorem with nothing given.
 - Options: (a) Remove the last steps first: unknown for proofs; the evidence the designer recalled concerns procedures; (b) Remove the first steps first: the learner starts without the set-up; equally unknown; (c) Fade support and generality together or apart: together confounds them, apart doubles the material; (d) Treat the faded stages as exercises: the sequence then needs the exercise model.
 - Bears on H16, P5. Fields: A, B, G. Could be settled by: prototype.
 
@@ -1866,7 +1913,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 - *Detail.* Arose: When items asked for a typed formula or set, such as a closed subset of the plane whose projection is not closed, to be checked by rule.
 - Options: (a) Numerical sampling: passes answers that are wrong off the sample; (b) Computer algebra: fails on unusual but correct forms; (c) Menus of templates: falls back to recognition.
-- Bears on H19. Fields: K. Could be settled by: prototype.
+- Bears on H19, H22, P3. Fields: G, K. Could be settled by: prototype.
 
 **Q118.** When a learner working alone is stuck on a proof or an item and live AI is excluded, what help exists (hints written when the unit was made, for which impasses and how many levels; the next step of the stored proof; a live tutor at cost; nothing), and what does taking help write to the profile?
 
@@ -1899,7 +1946,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 - *Blocks the design.* Arose: When review demand ran about tenfold over item supply on assumed figures, and a returning learner was set 'Lindelöf × compact is Lindelöf' as a diagnostic discovery.
 - Options: (a) Explicit review per target: demand is about ten times item supply, on assumed figures; (b) Implicit review through later work using the unit: unproven for proofs and for selecting a technique; (c) Mixed, probes only where nothing later touches the cell: 'ordinary work' must include system-proposed review; (d) A short examination on return: against P2; (e) Ordinary work chosen for what it reveals, credit inferred downwards: an examination in all but name.
-- Bears on H13, H17, H22, H23, P2. Fields: A, F, G. Could be settled by: research, then owner ruling, then prototype.
+- Bears on H13, H17, H22, H23, P2. Fields: A, F, G, L. Could be settled by: research, then owner ruling, then prototype.
 
 **Q79.** What is the grain of a profile entry (one mark per unit; one per pair of unit and facet; marks per form, proof and connection with source, date, confidence and debt), and what rule combines the marks into 'held'?
 
@@ -1939,7 +1986,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) One curve borrowed from memory research on facts, or a decay rule: unsupported for proofs; (b) A curve per kind fitted to learner data: none exists; (c) No curve, show the age of the evidence: no cost recorded; (d) Confidence 'unknown' until fresh evidence: honest, and the planner has nothing to plan with.
 - Bears on H16, H22, H23. Fields: A, B, G. Could be settled by: research, then prototype.
 
-**Q85.** How can an entrance examination with well under a minute per cluster fill a profile?
+**Q85.** How large is the entrance examination, and how is a profile filled for the clusters it cannot reach?
 
 - *Changes the design.* Arose: When a six-question entrance script for this one cluster was set against an examination that allows, on assumed figures, well under a minute per cluster.
 - Options: (a) Sample clusters and infer along connections: the inference rules are unmeasured; (b) An examination spread over weeks: delays study; (c) Trust self-report and verify a sample: the rest is marked 'reported' or 'inferred'.
@@ -1969,11 +2016,11 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) Success on the proof given and nothing else: no cost recorded; (b) Also a weak negative on telling the theorem from its neighbour: no cost recorded; (c) Depends on what the learner has studied: no cost recorded.
 - Bears on H1, H5, H20. Fields: B, G. Could be settled by: research.
 
-**Q90.** May a self-assessed item ever move a profile entry?
+**Q90.** May a self-assessed item move a profile entry beyond 'reported'?
 
-- *Detail.* Arose: When two self-checked items (write the tube lemma from memory and tick; say why the theorem holds in one sentence) and a prediction field were written.
+- *Changes the design.* Arose: When two self-checked items (write the tube lemma from memory and tick; say why the theorem holds in one sentence) and a prediction field were written. The run let the first write 'reported' and, under R18, a self-compared proof reach 'seen once' (assumed).
 - Options: (a) Never: then there is little reason to record it; (b) Only to measure how well the learner's judgement matches checked results: no cost recorded; (c) As weak evidence: rewards the feeling of understanding.
-- Designers differed: The measurement designer let self-assessment measure only the learner's calibration; the routes and explanations designers recorded self-comparison with a stored proof as low-confidence evidence (Q93).
+- Designers differed: The measurement designer let self-assessment write only 'reported', one of its words for not knowing, and otherwise measure only the learner's calibration; the routes and explanations designers recorded self-comparison with a stored proof as low-confidence evidence (Q93).
 - Bears on H1, H22, P1. Fields: A, G, I. Could be settled by: research.
 
 **Q91.** Are time taken and hints used evidence?
@@ -2010,7 +2057,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 **Q128.** Does the profile hold anything about a learner other than what they know (declared taste, observed preference, a cognitive profile), and may the rules that choose a proof, an explanation or an order use it?
 
 - *Changes the design.* Arose: When a rule chose between a picture, a pattern, maps and convergence by the learner's holdings alone, and every imagined learner differed only in prior knowledge.
-- Options: (a) Knowledge only (H22 as written): two learners with the same holdings always get the same lesson; (b) Declared preferences ('pictures first'): cheap, respects H19; people misjudge what helps them; (c) Observed preferences from free choices: few events; following a preference narrows where H20 wants to widen; (d) A measured cognitive profile: nothing known to the designers supports it, and it invites labelling.
+- Options: (a) Knowledge only (H22 as written): two learners with the same holdings always get the same lesson; (b) Declared preferences ('pictures first'): cheap, respects H19; people misjudge what helps them (8.5, 'Self-judgement poor'); (c) Observed preferences from free choices: few events; following a preference narrows where H20 wants to widen; (d) A measured cognitive profile: nothing known to the designers supports it, and it invites labelling.
 - Bears on H5, H16, H19, H20, H22. Fields: C, G, O, P. Could be settled by: research, then owner ruling.
 
 **Q142.** Which facets of knowing does the profile distinguish for each kind of unit (statement, proof, technique, example), and are they derived from H1's three senses or set kind by kind?
@@ -2025,11 +2072,11 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) A separate, named scale for how answers were judged: clear; one more vocabulary on the screen; (b) Reuse the content-state words: familiar; one phrase then means two different guarantees; (c) Record it but never show it: no clutter; the learner cannot weigh the profile's evidence.
 - Bears on H22, P4. Fields: G, K. Could be settled by: owner ruling.
 
-**Q144.** Is anything recorded when a learner reads an explanation or works a worked example, given that P5 keeps progress on units only and yet later choices depend on what has been shown?
+**Q144.** Is anything recorded when a learner reads an explanation, works a worked example, or is shown or told something (a technique named at the end of a lesson; a claim shown as 'false; witness beyond reach'; a list of where else a technique appears), given that P5 keeps progress on units only and later choices depend on what has been shown; and if so, as a status in the profile or as a log kept apart from it?
 
-- *Detail.* Arose: One design kept no progress on explanations, yet a learner's profile recorded one as read, and one explanation's prerequisites needed a record that a pattern had been met.
-- Options: (a) Nothing recorded on attachments: P5 as written; the same explanation may be offered twice; (b) An exposure log, not evidence of knowing: selection can use it; a second record to keep; (c) Reading counts as weak evidence: one record; reading is taken for knowing.
-- Bears on H5, H17, H22, P2, P5. Fields: G, K. Could be settled by: prototype.
+- *Changes the design.* Arose: One design kept no progress on explanations, yet a learner's profile recorded one as read, and one explanation's prerequisites needed a record that a pattern had been met. In the run (whose question on what a learner has been shown was merged here at revision), after the first lesson the technique had been met in two contexts and named, yet each facet read 'none', and whether later items are cued depends on such events.
+- Options: (a) Nothing recorded: P5 as written; cue levels cannot be computed, and the same explanation or claim may be shown twice; (b) An exposure log kept apart from the profile, not evidence of knowing: selection and cueing can use it; a second record to keep and explain; (c) A status word in the profile ('read', 'shown'): one record; having been shown stands beside knowing on one scale, and reading may be taken for knowing.
+- Bears on H3, H5, H17, H22, P2, P5. Fields: A, G, K. Could be settled by: prototype, then owner ruling.
 
 **Q145.** How does the profile represent what a learner has met outside Archē (books, courses, uploaded notes), and can any item be treated as unseen by a learner who has studied elsewhere?
 
@@ -2037,11 +2084,11 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) Treat every instance as possibly seen: honest; evidence of unprompted choice is never clean; (b) Ask the learner each time: cheap; self-report, and the asking is itself a cue; (c) Use only instances written for Archē: likely new; a supply to author and to trust; (d) Read uploads as a list of things met: some coverage; needs AI at upload.
 - Bears on H20, H21, H22, P2. Fields: G, H. Could be settled by: research, then prototype.
 
-**Q155.** Does the profile record that a learner has been shown or told something (a technique named at the end of a lesson; a claim shown as 'false; witness beyond reach'; a list of where else a technique appears), as a status of its own, as a log kept apart from the profile, or not at all?
+**Q163.** May a review of a unit repeat an item the learner has already answered, and how much does a repeated success count towards keeping the unit 'held'?
 
-- *Changes the design.* Arose: After the first lesson the technique had been met in two contexts and named, yet each facet read 'none'; whether later items are cued depends on such events.
-- Options: (a) No record: P5 as written; cue levels cannot be computed, and things may be shown twice; (b) A separate log of what was shown: usable by the engine; a second record to explain; (c) A status word 'shown': one record; having read stands beside knowing on one scale.
-- Bears on H3, H17, H22, P2, P5. Fields: A, G, K. Could be settled by: prototype, then owner ruling.
+- *Changes the design.* Arose: Designer D3 set review demand on an assumed schedule against the distinct items of the cluster and concluded that review cannot be supplied unit by unit; the count assumes that a review may not repeat an item, which neither Q78 nor Q68 asks. The retrieval study read in full (Roediger and Karpicke 2006) re-tested one passage three times.
+- Options: (a) Only items not met before: a success cannot be memory of the answer; on assumed figures review demand far exceeds the distinct items (Q78); (b) The same item again at widening gaps: supply is no limit; a success may show recall of the answer, not of the mathematics, and 'uncued' (R19) loses its meaning; (c) Variants from a template family with one proved key: more supply; a family has one idea, and hand-made variants here were wrong three times (Q71); (d) Review only through later work that uses the unit: no items spent; unproven for proofs and for choosing a technique (Q78).
+- Bears on H13, H22, H23, P2. Fields: A, G. Could be settled by: research, then prototype.
 
 ### 5.11 Written proofs: entry and judging
 
@@ -2108,7 +2155,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - Options: (a) Keep and re-show the learner's own proofs: review uses their argument; unjudged errors are shown again; (b) Keep the text but show only the library's proofs: one trusted text; the learner's work vanishes; (c) Keep nothing but the judgement: least data; records cannot be re-marked or migrated later; (d) A notebook the system never reads: a desk indeed; nothing in it reaches the profile.
 - Bears on H10, H19, H20, H22. Fields: C, F, K. Could be settled by: prototype, then owner ruling.
 
-**Q161.** Which way should a judge of typed proofs be tuned to err, and how is its error measured on this library's proofs, given that published judges have erred both ways?
+**Q160.** Which way should a judge of typed proofs be tuned to err, and how is its error measured on this library's proofs, given that published judges have erred both ways?
 
 - *Changes the design.* Arose: When recent studies of judging written proofs by models were read: lenient on flawed olympiad solutions, harsher than human graders in one undergraduate course, none on one invalid inference.
 - Options: (a) Reject when unsure: few false passes; correct unusual proofs go unjudged; (b) Tune to human graders of a course: inherits the graders' own misses; (c) Measure false acceptance on a seeded set of flawed proofs before any use: authoring and expert labels; (d) No machine verdicts on proofs: every judged item is lost.
@@ -2126,7 +2173,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 - *Blocks the design.* Arose: When the human minutes needed per theorem were set against one reviewer's daily budget and, on assumed figures, a large library took years to review.
 - Options: (a) Review everything: infeasible beyond a few clusters; (b) Review by exception and sample: the state becomes a claim about a batch, not a unit; (c) More reviewers: governance, which is out of scope; (d) Drop the state: P4 loses its third state.
-- Designers differed: The making designer's reviewer sees only statement matches, rulings, sameness judgements and technique units; three other designs rely on a person reviewing item variants, step tags and unsourced glosses.
+- Designers differed: The making designer's reviewer sees only statement matches, rulings, sameness judgements and technique units; four other designs rely on a person reviewing proofs, item variants, step tags or unsourced glosses.
 - Bears on H8, H10, P4. Fields: H, K, L. Could be settled by: owner ruling, then research.
 
 **Q101.** Is a visible content state (P4) a property of a unit or of each separate claim about it, and what can 'machine-checked' mean for kinds that are not formal statements: a technique, an explanation, an example in one use?
@@ -2138,7 +2185,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 **Q102.** What does 'machine-checked' mean for a proof unit when the formal library proves the statement by another idea? Can a formal proof be tied step by step to the text a learner reads, and for which proofs is that worth its cost?
 
-- *Changes the design.* Arose: When Mathlib was found to prove the theorem by ultrafilters only, while the library also holds the tube proof and the closed-map proof for learners to read.
+- *Changes the design.* Arose: When searches of the pinned Mathlib by name and conclusion found the theorem proved only by ultrafilters (a proof under another name would escape them), while the library also holds the tube proof and the closed-map proof for learners to read.
 - Options: (a) The state belongs to statements only: P4 says nothing about proofs; (b) Formalise each proof in Archē's Lean project, step-aligned: guessed cost; may fail where tactics blur steps; (c) Generate the text from the formal proof: its quality as explanation is unknown; (d) A human attests the match: reviewer minutes that do not exist at scale (Q100); (e) Mark such proofs 'human-reviewed only': the three-state scheme has an asymmetric gap.
 - Designers differed: The units designer left proofs by another idea unformalised, marked 'human-reviewed only'; the making designer would formalise two of them with step alignment and show the third as not formalised.
 - Bears on H5, H6, H10, P4, P8. Fields: E, K, M. Could be settled by: prototype, then owner ruling.
@@ -2157,11 +2204,11 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 **Q105.** What does 'in Archē's own words' require of the authoring pipeline, and what licence does Archē's content carry?
 
-- *Changes the design.* Arose: When drafted statements overlapped sources nearly word for word, one proof kept the structure of an nLab proof, and the sources' licences differed.
-- Options: (a) Clean room, writer sees only a facts note: another pass; a kept structure is still derived; (b) A share-alike licence for Archē: binds all later use, though wiki text may then be adapted; (c) Ideas only from reserved books: paraphrase checked by nobody.
+- *Changes the design.* Arose: When drafted statements overlapped sources nearly word for word, one proof kept the structure of an nLab proof, and the sources' licences differed. The licence half is law, which the vision statement puts out of scope for now; no field below can answer it, and it needs an owner ruling with legal advice.
+- Options: (a) Clean room, writer sees only a facts note: another pass; a kept structure is still derived; (b) A share-alike licence for Archē: binds all later use, though wiki text may then be adapted; a legal question, out of scope for now; (c) Ideas only from reserved books: paraphrase checked by nobody.
 - Bears on H11. Fields: K. Could be settled by: owner ruling.
 
-**Q106.** What sets the order in which the library is built, when gaps on learners' routes (P9) never demand second proofs, techniques or examples, and can bypass the theorem itself?
+**Q106.** What sets the order in which the library is built, when gaps on learners' routes (P9), if routes hold only statements and proofs, never demand second proofs, techniques or examples, and can bypass the theorem itself?
 
 - *Changes the design.* Arose: When four synthetic learner demands were run through the gap rule and 19 of 40 units, every technique and example among them, were never demanded.
 - Options: (a) P9 alone: starves three of the four kinds; (b) P9 plus quotas from thin-spot rules: the quotas are a drafted canon under another name; (c) A skeleton of stub statements with guessed minutes first, then P9: someone must draw the skeleton.
@@ -2187,7 +2234,7 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 **Q135.** When a unit's wording or meaning is changed, what happens to the content state of the units, connections and answer keys that depend on it, and how are they found?
 
-- *Detail.* Arose: One source keeps a permanent tag and history per result, yet the wording of one tag changed and the results depending on it did not follow.
+- *Detail.* Arose: One source keeps a permanent tag and a history per result, yet when the Stacks project reworded Definition 5.12.1 in 2021, after a reader's comment, from 'a finite refinement' to 'a finite subcover', Lemma 5.12.15 and Theorem 5.14.4, which use it, kept the old words; the two are equivalent, so nothing is wrong [O; one agent's reading of the site].
 - Options: (a) Dependants fall back to draft until re-checked: safe; one edit strips the state from many units; (b) Dependants keep their state with a 'changed upstream' mark: cheap; stale claims stay visible as checked; (c) A changed meaning always makes a new unit: nothing goes stale; units multiply and records split.
 - Bears on H8, H10, P4, P6. Fields: E, K. Could be settled by: prototype.
 
@@ -2202,6 +2249,18 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 - *Changes the design.* Arose: The design assumed one reviewer able to judge any unit at any level, while the source universe reaches research-level references.
 - Options: (a) Reviewed means read by whoever reviews: one meaning; the state is weakest where material is hardest; (b) Reviewed only within the reviewer's declared areas: honest; advanced units never leave 'machine-checked' or draft; (c) Outside specialists review by area: competent; recruiting them is governance, which is out of scope.
 - Bears on H10, H11, P4. Fields: H, K, L. Could be settled by: owner ruling.
+
+**Q164.** May a second agent's reading stand in for a person's review for some kinds of content, and if so, for which kinds, and what does the content state then claim?
+
+- *Changes the design.* Arose: Finding F12 and Appendix G: in this session second agents, not a person, caught the slips in the notes, designs and drafts, while every stored proof survived re-derivation. P4 and designer D5's review plan name only a person; Q100 and Q137 ask what human review covers, not whether an agent's reading may carry part of it. Section 9.3 warns that second agents share the writers' blind spots.
+- Options: (a) Human review only, as P4 words it: honest about who looked; the reviewed share falls as the library grows (3.9); (b) A second agent's reading as a state of its own, below human review: scales; shares the writer's blind spots, and P4 gains a fourth state; (c) Agent reading for the kinds a person rarely reads (reasons, must-know lists, item keys), human review for statements and proofs: matches where the errors here lay; needs catch rates measured by kind; (d) Agent reading only as a filter before human review: saves reviewer time; the state still claims a person looked, and what the filter passed unread is unrecorded.
+- Bears on H8, H10, P3, P4. Fields: E, H, K. Could be settled by: research, then prototype, then owner ruling.
+
+**Q165.** What may AI cost per unit authored and per learner act under H25 and P3, and how is that cost estimated before anyone uses the system?
+
+- *Changes the design.* Arose: The designers invented token costs to make their designs run (1.5). The making designer costed authoring only and fixed two explanations and five exercises per unit without logging the choice; nobody estimated the cost of one judged proof or one tagged submission, on which Q93 and Q95 turn. Q60 and Q120 ask how many explanations and exercises a unit needs, not what the library may spend.
+- Options: (a) No budget, make what each unit needs and count the cost afterwards: nothing to size the library or a learner's charge with before use; (b) A fixed allowance per unit authored, like the making designer's two explanations and five exercises: plannable; the number is nobody's argued choice; (c) Spending at use, charged at cost (H25): typed proofs can be judged (H20); an ordinary sitting is no longer free of live AI, against P3; (d) No spending at use (P3): every typed proof stays unjudged (F7).
+- Bears on H8, H20, H25, P3. Fields: H, K. Could be settled by: research, then prototype, then owner ruling.
 
 ### 5.13 Sources and formal anchors
 
@@ -2224,73 +2283,430 @@ There are 161 questions; 14 of them block the design. Section 5.14 gives an inde
 
 | Field | Questions |
 |---|---|
-| A (46) | Q04, Q07, Q26, Q28, **Q32**, **Q44**, Q45, Q52, Q53, Q54, Q55, Q56, Q59, Q61, Q66, Q67, Q68, Q69, Q74, **Q77**, **Q78**, Q79, Q82, Q83, Q84, Q86, Q90, Q91, Q92, **Q108**, Q112, Q113, Q114, Q117, Q118, Q119, Q134, Q138, Q139, Q140, Q146, Q147, Q149, Q154, Q155, Q160 |
-| B (68) | **Q01**, Q02, Q03, Q04, Q05, Q07, Q09, Q10, Q14, **Q18**, Q20, Q21, Q22, Q23, Q26, Q27, Q28, Q30, Q31, **Q32**, Q35, **Q37**, Q39, Q40, Q41, Q43, **Q44**, Q45, Q52, Q55, Q56, Q59, Q61, Q63, Q66, Q67, Q69, Q72, Q73, Q74, Q80, Q82, Q84, Q89, **Q108**, Q112, Q113, Q114, Q115, Q116, Q117, Q118, Q119, Q121, Q124, Q127, Q130, Q132, Q134, Q139, Q140, Q141, Q142, Q146, Q150, Q159, Q160, Q161 |
-| C (36) | **Q01**, Q02, Q03, Q10, Q12, **Q18**, Q19, Q21, Q22, Q23, Q27, Q29, Q30, Q34, Q35, Q39, Q48, Q49, Q52, Q58, Q59, Q60, Q63, Q70, Q80, Q82, **Q108**, Q113, Q116, Q122, Q123, Q128, Q132, Q141, Q148, Q152 |
-| D (41) | **Q01**, Q02, Q07, Q08, Q09, Q12, Q14, Q15, Q16, Q17, Q19, Q20, Q21, Q22, **Q32**, Q34, Q35, Q36, **Q44**, Q47, Q58, Q60, Q62, Q63, Q64, Q65, Q70, Q80, Q97, **Q108**, Q111, Q113, Q116, Q122, Q129, Q141, Q142, Q151, Q152, Q156, Q158 |
-| E (59) | **Q01**, Q02, Q03, Q04, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q15, Q16, Q17, Q19, Q20, Q24, Q25, Q30, Q33, Q34, Q36, Q43, Q47, Q48, Q49, Q50, Q58, Q62, Q64, Q75, Q98, **Q99**, Q101, Q102, Q103, Q104, Q107, Q110, Q111, Q115, Q120, Q122, Q123, Q124, Q125, Q127, Q129, Q131, Q132, Q133, Q135, Q150, Q151, Q152, Q153, Q156, Q158 |
-| F (38) | Q04, Q05, **Q18**, Q26, Q31, **Q37**, **Q38**, Q40, **Q44**, Q45, Q46, Q48, Q49, Q50, Q51, Q53, Q54, Q57, Q60, **Q78**, Q79, Q85, Q104, Q106, Q109, Q110, Q112, Q114, Q121, Q130, Q138, Q139, Q148, Q149, Q153, Q154, Q157, Q158 |
-| G (74) | Q05, Q07, Q08, Q11, **Q18**, Q23, Q27, Q28, Q29, **Q32**, Q33, Q34, Q35, **Q37**, Q39, Q40, Q43, **Q44**, Q46, Q47, Q52, Q53, Q61, Q68, Q69, Q70, Q71, Q72, Q73, Q74, Q75, **Q77**, **Q78**, Q79, Q80, Q81, Q82, Q83, Q84, Q85, Q86, Q87, Q88, Q89, Q90, Q91, Q92, **Q93**, **Q94**, **Q95**, Q98, **Q108**, Q109, Q111, Q113, Q115, Q116, Q117, Q119, Q120, Q125, Q126, Q128, Q142, Q143, Q144, Q145, Q147, Q149, Q154, Q155, Q156, Q160, Q161 |
-| H (24) | Q25, Q42, Q50, Q62, Q63, Q65, Q71, **Q93**, **Q94**, **Q95**, Q96, Q97, **Q99**, **Q100**, Q101, Q116, Q118, Q123, Q126, Q127, Q136, Q137, Q145, Q161 |
-| I (19) | Q29, Q31, **Q38**, Q40, Q51, Q54, Q56, Q57, Q80, Q81, Q90, Q91, Q92, Q112, Q118, Q126, Q130, Q138, Q157 |
-| J (8) | **Q18**, Q19, Q22, Q23, Q29, Q67, Q68, Q88 |
-| K (43) | Q06, Q11, Q13, Q24, Q25, Q42, Q66, Q71, Q76, **Q93**, **Q95**, Q96, Q98, **Q99**, **Q100**, Q101, Q102, Q103, Q104, Q105, Q106, Q107, Q110, Q118, Q120, Q121, Q122, Q123, Q124, Q125, Q126, Q127, Q131, Q133, Q135, Q136, Q137, Q143, Q144, Q148, Q153, Q155, Q159 |
-| L (8) | Q46, **Q100**, Q106, Q109, Q114, Q121, Q136, Q137 |
-| M (10) | Q13, Q25, Q62, Q63, **Q99**, Q101, Q102, Q124, Q125, Q159 |
+| A (47) | Q04, Q07, Q26, Q28, **Q32**, **Q44**, Q45, Q52, Q53, Q54, Q55, Q56, Q59, Q61, Q66, Q67, Q68, Q69, Q74, **Q77**, **Q78**, Q79, Q82, Q83, Q84, Q86, Q90, Q91, Q92, **Q108**, Q112, Q113, Q114, Q117, Q118, Q119, Q134, Q138, Q139, Q140, Q144, Q146, Q147, Q149, Q154, Q159, Q163 |
+| B (70) | **Q01**, Q02, Q03, Q04, Q05, Q07, Q09, Q10, Q14, **Q18**, Q20, Q21, Q22, Q23, Q26, Q27, Q28, Q30, Q31, **Q32**, Q35, **Q37**, Q39, Q40, Q41, Q43, **Q44**, Q45, Q52, Q55, Q56, Q59, Q61, Q63, Q66, Q67, Q69, Q72, Q73, Q74, Q80, Q82, Q84, Q89, **Q108**, Q112, Q113, Q114, Q115, Q116, Q117, Q118, Q119, Q121, Q124, Q127, Q130, Q132, Q134, Q139, Q140, Q141, Q142, Q146, Q150, Q158, Q159, Q160, Q161, Q162 |
+| C (38) | **Q01**, Q02, Q03, Q10, Q12, **Q18**, Q19, Q21, Q22, Q23, Q27, Q29, Q30, Q34, Q35, Q39, Q48, Q49, Q52, Q58, Q59, Q60, Q63, Q70, Q80, Q82, **Q108**, Q113, Q116, Q122, Q123, Q128, Q132, Q141, Q148, Q152, Q161, Q162 |
+| D (42) | **Q01**, Q02, Q07, Q08, Q09, Q12, Q14, Q15, Q16, Q17, Q19, Q20, Q21, Q22, **Q32**, Q34, Q35, Q36, **Q44**, Q47, Q58, Q60, Q62, Q63, Q64, Q65, Q70, Q80, Q97, **Q108**, Q111, Q113, Q116, Q122, Q129, Q141, Q142, Q151, Q152, Q155, Q157, Q161 |
+| E (62) | **Q01**, Q02, Q03, Q04, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q15, Q16, Q17, Q19, Q20, Q24, Q25, Q30, Q33, Q34, Q36, Q43, Q47, Q48, Q49, Q50, Q58, Q62, Q64, Q75, Q98, **Q99**, Q101, Q102, Q103, Q104, Q107, Q110, Q111, Q115, Q120, Q122, Q123, Q124, Q125, Q127, Q129, Q131, Q132, Q133, Q135, Q150, Q151, Q152, Q153, Q155, Q157, Q161, Q162, Q164 |
+| F (38) | Q04, Q05, **Q18**, Q26, Q31, **Q37**, **Q38**, Q40, **Q44**, Q45, Q46, Q48, Q49, Q50, Q51, Q53, Q54, Q57, Q60, **Q78**, Q79, Q85, Q104, Q106, Q109, Q110, Q112, Q114, Q121, Q130, Q138, Q139, Q148, Q149, Q153, Q154, Q156, Q157 |
+| G (75) | Q05, Q07, Q08, Q11, **Q18**, Q23, Q27, Q28, Q29, **Q32**, Q33, Q34, Q35, **Q37**, Q39, Q40, Q43, **Q44**, Q46, Q47, Q52, Q53, Q61, Q68, Q69, Q70, Q71, Q72, Q73, Q74, Q75, Q76, **Q77**, **Q78**, Q79, Q80, Q81, Q82, Q83, Q84, Q85, Q86, Q87, Q88, Q89, Q90, Q91, Q92, **Q93**, **Q94**, **Q95**, Q98, **Q108**, Q109, Q111, Q113, Q115, Q116, Q117, Q119, Q120, Q125, Q126, Q128, Q142, Q143, Q144, Q145, Q147, Q149, Q154, Q155, Q159, Q160, Q163 |
+| H (26) | Q25, Q42, Q50, Q62, Q63, Q65, Q71, **Q93**, **Q94**, **Q95**, Q96, Q97, **Q99**, **Q100**, Q101, Q116, Q118, Q123, Q126, Q127, Q136, Q137, Q145, Q160, Q164, Q165 |
+| I (19) | Q29, Q31, **Q38**, Q40, Q51, Q54, Q56, Q57, Q80, Q81, Q90, Q91, Q92, Q112, Q118, Q126, Q130, Q138, Q156 |
+| J (10) | **Q18**, Q19, Q22, Q23, Q29, Q67, Q68, Q88, Q161, Q162 |
+| K (44) | Q06, Q11, Q13, Q24, Q25, Q42, Q66, Q71, Q76, **Q93**, **Q95**, Q96, Q98, **Q99**, **Q100**, Q101, Q102, Q103, Q104, Q105, Q106, Q107, Q110, Q118, Q120, Q121, Q122, Q123, Q124, Q125, Q126, Q127, Q131, Q133, Q135, Q136, Q137, Q143, Q144, Q148, Q153, Q158, Q164, Q165 |
+| L (9) | Q46, **Q78**, **Q100**, Q106, Q109, Q114, Q121, Q136, Q137 |
+| M (10) | Q13, Q25, Q62, Q63, **Q99**, Q101, Q102, Q124, Q125, Q158 |
 | N (1) | Q27 |
 | O (11) | Q03, Q08, Q26, Q41, Q55, Q66, Q67, Q115, Q128, Q134, Q146 |
 | P (9) | Q29, Q41, Q46, Q55, Q59, Q67, Q109, Q128, Q140 |
 
 **Needing only a ruling by the owner (15):** Q09, Q10, Q24, Q30, Q36, Q38, Q39, Q42, Q43, Q50, Q64, Q105, Q129, Q137, Q143.
 
-**Needing a prototype, alone or with something else (95):** Q03, Q06, Q08, Q11, Q13, Q15, Q18, Q19, Q25, Q26, Q27, Q28, Q31, Q32, Q33, Q37, Q40, Q44, Q46, Q47, Q48, Q51, Q52, Q55, Q56, Q57, Q59, Q62, Q63, Q65, Q66, Q67, Q69, Q71, Q72, Q73, Q74, Q75, Q76, Q77, Q78, Q79, Q83, Q84, Q85, Q93, Q94, Q96, Q98, Q99, Q101, Q102, Q103, Q104, Q106, Q107, Q108, Q110, Q111, Q112, Q114, Q117, Q119, Q121, Q123, Q124, Q125, Q126, Q130, Q131, Q133, Q134, Q135, Q136, Q138, Q139, Q140, Q142, Q144, Q145, Q146, Q147, Q148, Q149, Q150, Q152, Q153, Q154, Q155, Q156, Q157, Q158, Q159, Q160, Q161.
+**Needing a prototype, alone or with something else (98):** Q03, Q06, Q08, Q11, Q13, Q15, Q18, Q19, Q25, Q26, Q27, Q28, Q31, Q32, Q33, Q37, Q40, Q44, Q46, Q47, Q48, Q51, Q52, Q55, Q56, Q57, Q59, Q62, Q63, Q65, Q66, Q67, Q69, Q71, Q72, Q73, Q74, Q75, Q76, Q77, Q78, Q79, Q83, Q84, Q85, Q93, Q94, Q96, Q98, Q99, Q101, Q102, Q103, Q104, Q106, Q107, Q108, Q110, Q111, Q112, Q114, Q117, Q119, Q121, Q123, Q124, Q125, Q126, Q130, Q131, Q133, Q134, Q135, Q136, Q138, Q139, Q140, Q142, Q144, Q145, Q146, Q147, Q148, Q149, Q150, Q152, Q153, Q154, Q155, Q156, Q157, Q158, Q159, Q160, Q162, Q163, Q164, Q165.
 
 ## 6. What the attempt says about each hypothesis
 
-The verdicts below say what happened when the hypothesis was applied, as written, to this one theorem by designers who could not ask anyone. They are not verdicts on whether a hypothesis is true. "Broke as written" means the sentence could not be applied without a choice it does not make; it does not mean the idea behind it is wrong. Every verdict is this report's own inference from one case [I]. The question numbers point into section 5.
+The verdicts below say what happened when the hypothesis was applied, as written, to this one theorem by designers who could not ask anyone. They are not verdicts on whether a hypothesis is true. Every verdict is this report's own inference from one case [I]. The question numbers point into section 5.
+
+Six verdicts are used, and no others.
+
+- *Held up*: applied as written; nothing in the case went against it.
+- *Needs sharpening*: a term or parameter it leaves undefined had to be chosen before it could be applied; the sentence can stand once that term is defined. The row names the term and, where the run chose it, the assumption of the run (R1–R23, section 3.3).
+- *Broke as written*: some words of the sentence would have to change, not only be defined, for it to fit this case. The row names the words. It does not mean the idea behind the sentence is wrong.
+- *In conflict with* another hypothesis or proposal: each can be applied alone, not both together, on the reading the row states.
+- *Touched only*: the case exercised it in passing or not at all; nothing follows.
+- *Out of scope*.
+
+A row may give one verdict for each clause, or add a conflict to another verdict.
 
 | | Verdict | What happened on this theorem | Questions |
 |---|---|---|---|
-| H1 | Needs sharpening | "Fluent" and "uses" could be given items. "Illuminates" could be given neither a checkable reason nor an item. "Near neighbours" needs false statements as things in the library, and no rule says which neighbours exist. | Q32, Q35, Q07, Q113 |
-| H2 | Not tested | Depth and breadth inside one cluster existed only by convention. No design showed breadth becoming depth, and nobody could say what the "point" is. | Q53, Q110 |
-| H3 | Broke as written | A technique unit could be written. "Every proof shows where else its techniques appear" could not be applied: one proof carries about twenty moves; what "appears elsewhere" depends on which proofs the library holds; showing the contexts in advance spends the instances that measurement needs. The ranking "just below theorems" was never put to a trade-off. | Q18, Q19, Q24, Q68, Q69 |
-| H4 | Broke at its boundaries | Four kinds were not enough for one theorem: a false statement, a logical principle, an idea, the use of an example, and a technique that is also a theorem had no kind. "Small" has no rule: four cuts of the same ground gave 83, 40, 38 and 40 units. "Organic clusters" was not tested. | Q01–Q11, Q110, Q120 |
-| H5 | Held up, and goes further | Prerequisites belong to proofs, not theorems: shown by the closed box, whose three proofs need different things. They also differ between variants of one proof, between formulations of one statement and between uses of one example. Nothing checks that a list is complete. | Q13, Q08, Q37, Q125, Q111 |
-| H6 | Needs sharpening | Idea and packaging do separate. But grouping needs a stated test of "same idea" and someone to apply it; packaging has more axes than three; one proof changes its idea with the definition of "proper"; one proof has two tellings that are not logical packagings. | Q12, Q14, Q17, Q58 |
-| H7 | Thinly tested | Two moves (a defining move and a conjecturing move) could be written as units. Their steps are vague, their practice needs false neighbours in the library, and judging a learner's own definition needs a judge. | Q27, Q52, Q129 |
-| H8 | Needs sharpening | Only the measuring half was tested. Six measures of "simpler" gave four orders; "shorter" needs hours that have no source; a new proof can re-cut units. Nothing tested the finding of a new proof, what admits one, or a contribution to research. | Q47, Q122, Q123 |
-| H9 | Needs sharpening | A true unity was found (the tube lemma and the closed projection are one statement) and was still cut into two units and a bridge. Unity came out as a bridge with a cost, not a yes or no. An unvetted unity claim arose beside it; only checking tells them apart. | Q01, Q12, Q34, Q63 |
-| H10 | Needs sharpening | "Checked against Lean" must say which claim is checked. For this theorem the upstream library proves the statement by a proof the repository did not teach, from a definition it did not teach, and the retired check confirms only that a name exists. Nothing was compiled in this attempt. | Q99, Q101, Q102, Q103 |
-| H11 | Needs sharpening | The fallback (Mathlib, Tau Ceti, free books) silently fixes the definition, the form and the proof. "Importance relative to a goal" had three formulas and three answers. Writing in Archē's own words forces a house ruling wherever sources disagree. No programme syllabus was read. | Q48, Q104, Q105, Q10 |
-| H12 | Touched only | The units beneath the cluster (logic, sets, induction, the real numbers) were left as an undefined background by every designer. Nobody designed the first weeks of a learner at the stated starting point. | Q05, Q41 |
-| H13 | Held up | Nothing in the cluster could be called complete in measurement terms. But estimated hours need an endpoint, and "the lesson on a theorem" is not one event for a learner who returns. | Q46, Q54, Q83 |
-| H14 | Needs sharpening | Arrival from three directions gave three lessons. "From a target down" was computed only as a bottom-up route; the mode itself was not designed. "Any unit at any time" collides with locking. | Q38, Q112, Q26 |
-| H15 | Broke as written | A stored proof, and a reconstructed one outside the cut, need nothing beyond the statement, so "at least one proof within reach" never decides anything here. "The statement" is a family of forms. No two designers computed reach with the same rule. The debts that made sense were a bridge theorem and a logical principle, not computational results. | Q37, Q44, Q39, Q09, Q121 |
-| H16 | Not tested | No curriculum was computed; the one rule tried ran on four sources as a stand-in. Math Academy's principles were not applied; their published account was read in part afterwards (section 8.5). | Q49, Q114 |
-| H17 | Needs sharpening | Progress on a connection could be recorded for recognising it and for using it when told, not for seeing it unprompted. To hold progress, connections had to carry text and prerequisites of their own. Thickening and extending are not disjoint. | Q32, Q33, Q53 |
-| H18 | Needs sharpening | Recommending what to find is possible; knowing what was found is not, without a judge. Titles, lists and panels announce the results a learner is meant to find. | Q52, Q130 |
-| H19 | Needs sharpening | Free choice by the learner worked in the sitting. It conflicts with showing technique links unasked, with hiding instances for measurement, and with every way tried of writing mathematics back. Whether the hours are spent inside Archē was not tested. | Q57, Q69, Q96 |
-| H20 | Broke as written, against P3 | With no live AI in a sitting, the system could not check the proof the learner typed, nor tell a complete proof from one that names "the usual argument". A formal check says the statement is proved, not by which proof. The standard a proof is checked against was never stated. | Q93, Q94, Q95, Q98, Q116 |
-| H21 | Touched only | One dated target was computed; the date forces hours into view. No upload was worked through. | Q50 |
-| H22 | Needs sharpening | A profile entry needed several facets and several marks. "Stated confidence" has no meaning without a reference class and a judge's error rate. Nothing outside Archē's own items could show a profile to be false. | Q77, Q79, Q80, Q108, Q119 |
-| H23 | Needs sharpening | Only the first duty was tried. "Forgotten" has no defined event for a proof meant to be rebuilt, not recited. On assumed figures, review asked for far more items than exist. The engine was never written as a rule. | Q78, Q82, Q83, Q84 |
+| H1 | Needs sharpening ("illuminates"; which neighbours) | The first sense had rule-checked items up to following and rebuilding a proof; producing one had judged items only, apart from a formal item that needs Lean; with no live AI judged items get no verdict and reach "seen once" at most (R18). In the second, logical use had items; "illuminates" had none, and seeing a connection unprompted none that was neither cued nor judged. A reason for "illuminates" can be checked in its mathematical half when the link is a reinterpretation proved by a bridge, the older schema's sense; what a learner comes to see by it cannot. The third sense needs refutations, as negated theorems or as a kind of their own, beside true neighbours: seven of the thirteen tried survive for two factors. No rule says which neighbours belong. | Q32, Q35, Q07, Q113 |
+| H2 | Touched only | Depth and breadth inside one cluster existed only by convention. No design showed breadth becoming depth, and nobody could say what the "point" is. | Q53, Q110 |
+| H3 | Needs sharpening ("technique"; "where else") | A technique unit could be written. "Every proof shows where else its techniques appear" could be applied only after choosing which moves are techniques (R10, R11); the panel beside proof A then held nothing beyond this theorem and its lemmas, since what "appears elsewhere" depends on which proofs the library holds. Read as every move, proof A alone carries about twenty tags (designer D4). Showing the contexts in advance spends the instances that measurement needs. The ranking "just below theorems" was never put to a trade-off. | Q18, Q19, Q24, Q68, Q69 |
+| H4 | Needs sharpening ("small"; where the hard cases go) | "Small" has no rule: four designers' cuts, differing in scope as well as grain, gave 83, 40, 38 and 40 units. The four kinds held the hard cases only by choices H4 does not make: a refutation as a negated theorem or a kind of its own (R5); the ultrafilter lemma as a theorem, as in the pinned Mathlib, with its dependence on choice recorded somewhere, or as a kind of its own (R7); the use of an example as a connection (R6), though connections carry text and needs and are no kind in H4; an idea as a grouping of proofs (R9). A technique that is also a theorem breaks P5's "exactly one kind", not H4. "Organic clusters" was not tested. | Q01–Q11, Q33, Q110, Q120 |
+| H5 | Held up, and goes further (many proofs, each with its prerequisites); needs sharpening ("explanation"; "within reach") | Prerequisites belong to proofs, not theorems: shown by the closed box, whose three proofs need different things. They also differ between variants of one proof, between formulations of one statement and between uses of one example. Nothing checks that a list is complete. "Each idea many explanations" was not shown: every explanation of why the theorem is true was one proof's idea (F11). "A learner sees those within reach" needs a rule for reach (the run's R13) and for what is shown. | Q13, Q08, Q37, Q58, Q125, Q111, Q156 |
+| H6 | Needs sharpening ("same idea") | Idea and packaging do separate. But grouping needs a stated test of "same idea" and someone to apply it (the run's R9); packaging differs in more than H6's three logical forms; one proof changes its idea with the definition of "proper"; one proof has two tellings that are not logical packagings. | Q12, Q14, Q17, Q58 |
+| H7 | Touched only | Two moves (a defining move and a conjecturing move) could be written as units. Their steps are vague, their practice needs false neighbours in the library, and judging a learner's own definition needs a judge. | Q27, Q52, Q129 |
+| H8 | Needs sharpening ("simpler", "shorter") | Mostly the measuring half was tested. Designer D5's six measures of "simpler" gave four orders; recounted on Appendix A, steps put B1 or A first, not C; "shorter" needs hours that have no source; a new proof can re-cut units. Agents reconstructed three proofs found in no source read (the standard textbooks were not read); on seed guesses one would be the cheapest unlock, none was reviewed, and nothing says what admits a new proof. Nothing tested a contribution to research. | Q47, Q42, Q122, Q123 |
+| H9 | Needs sharpening (what showing unity takes) | A true unity was found (the tube lemma and the closed projection are one statement) and was still cut into two units and a bridge, under the run's R1. Unity came out as a bridge with a cost, not a yes or no. An unvetted unity claim arose beside it; only checking tells them apart. | Q01, Q12, Q34, Q63 |
+| H10 | Needs sharpening ("checked against Lean") | "Checked against Lean" must say which claim is checked. For this theorem the upstream library proves the statement by a proof the repository did not teach, from a definition it did not teach, and the retired check confirms only that a name exists. Nothing was compiled in this attempt. | Q99, Q101, Q102, Q103 |
+| H11 | Needs sharpening (the fallback; "importance") | The formal half of the fallback (Mathlib, Tau Ceti) defaults to the filter definition, the subset form and the ultrafilter proof; the free books the owner selects may pull the other way, and which governs needs a ruling. Of three formulas for importance relative to a goal, two ranked the same units in opposite orders as the cut folds thm-closed-projection, and the third had no data. Writing in Archē's own words forces a house ruling wherever sources disagree. No programme syllabus or Groupprops page was read, and textbooks in leading series were cited from memory. | Q48, Q104, Q105, Q10 |
+| H12 | Touched only | The units beneath the cluster (logic, sets, induction, the real numbers) were left as an undefined background by every designer and by the run (R4). Nobody designed the first weeks of a learner at the stated starting point. | Q05, Q41 |
+| H13 | Touched only | No course structure was tried. Nothing in the cluster reached a state that could be called complete, but under R18 and R19 a typed proof never passes "seen once", so that shows nothing about H13. Hours need an endpoint (P7) and a dated target (H21) sets one; both sit uneasily with "nothing is ever completed". "The lesson on a theorem" is not one event for a learner who returns. | Q46, Q54, Q83 |
+| H14 | Needs sharpening ("from a target down"; what a lock does) | Arrival from three directions gave three lessons. No designer built study from a target down; a naive descent written for this report, not attacked separately, met three points it could not decide (which proof to descend through; whether a gap with no unit stops it; what is recorded for a proof read above unread lemmas) and left the profile unchanged (R15). "Any unit at any time" collides with locking unless a lock forbids nothing, as the run assumed (R14). | Q112, Q44, Q45, Q05, Q38, Q26 |
+| H15 | Needs sharpening ("fully intelligible"; "within reach") | Under the run's rule (R13), which counts no technique or background, a stored proof (A′) and a reconstructed one outside the cut need nothing beyond the statement, so "at least one proof within reach" decided nothing here; a rule that asks more of a proof's citations, or counts the technique A′ uses, would make it decide. "The statement" is a family of forms. No two designers computed reach with the same rule. The debts that made sense were a bridge theorem and a logical principle, not computational results. | Q37, Q44, Q39, Q09, Q121 |
+| H16 | Touched only | No curriculum was computed; designer D2's one rule used introductory sources as a stand-in for programme syllabuses, none of which was read. Math Academy's principles were not applied; their published account was read in part afterwards (section 8.5). | Q49, Q114 |
+| H17 | Needs sharpening ("progress on connections"; thickening) | Progress on a connection could be recorded for recognising it and for using it when told, not for seeing it unprompted. To hold progress, connections had to carry text and prerequisites of their own. Under R19 nothing was held after the first sitting, so all next-day work extended, and whatever thickens by a connection also extends: thickening and extending are not disjoint. The unprompted level stays empty under R18. | Q32, Q33, Q53 |
+| H18 | Needs sharpening ("found") | Recommending what to find is possible; knowing what was found is not, without a judge (R18). Titles, lists and panels announce the results a learner is meant to find. | Q52, Q130 |
+| H19 | Needs sharpening ("out of the way") | Free choice could be written into the described sitting (two overrides); no sitting was run. It sits uneasily with showing technique links unasked, with hiding instances for measurement, and with every way tried of writing mathematics back. Whether the hours are spent inside Archē was not tested. | Q57, Q69, Q96 |
+| H20 | In conflict with P3, for proofs in free prose, if entering one belongs to an ordinary sitting; needs sharpening (the standard of rigour) | With no live AI in a sitting (R18), the system could not check a proof typed in prose, nor tell a complete proof from one that names "the usual argument". P3 is unruled and speaks of an ordinary sitting, and H25 charges at cost for AI, so a paid, judged sitting is left open; with a live judge, reliability is unknown. A proof typed in Lean can be checked with no AI, but the check says the statement is proved, not by which proof, and needs a learner who writes Lean. The standard a proof is checked against was never stated. Recognising techniques failed without a model on three typed proofs; showing other approaches was not tried. | Q93, Q94, Q95, Q98, Q116, Q127 |
+| H21 | Touched only; in conflict with P7, for dated targets | One dated target was computed; the date forces hours into view, while the run shows none (R15), so it could not say whether a route meets the date. No upload was worked through. | Q50, Q51 |
+| H22 | Needs sharpening ("faithful"; "stated confidence") | A profile entry needed several facets and several marks. "Stated confidence" has no meaning without a reference class and a judge's error rate. Nothing outside Archē's own items could show a profile to be false. | Q77, Q79, Q80, Q108, Q119 |
+| H23 | Needs sharpening ("un-learning") | Only the first duty was tried, and under R18 and designer D2's rule for the protected set it had no object here: a typed proof never passes "seen once", so the proof never entered the protected set. "Forgotten" has no defined event for a proof meant to be rebuilt, not recited. On assumed figures, review asked for far more items than exist, if a review may not repeat an item. The engine was never written as a rule. | Q78, Q82, Q83, Q84, Q163 |
 | H24 | Touched only | A profile made of status words is not obviously something two learners can match on. | Q81 |
-| H25 | Touched only | If judging a proof costs money, the learner who does not pay has a thinner profile. No cost of one judged proof was estimated. | Q93 |
-| H26 | Cannot be tested by this theorem | Out of scope. | |
-| H27 | Cannot be tested by this theorem | Out of scope. | |
-| P1 | Held up as a constraint | No design needed points or comparison. But a truthful profile shown to its owner can act as a scoreboard, and estimating anything from other learners' data may be a comparison. | Q81, Q109 |
-| P2 | Needs sharpening | Material the learner already knows never shows up in ordinary work. Review probes chosen for what they reveal are an examination by another name. | Q78, Q85, Q86 |
-| P3 | Broke against H20 | Reading, rule-checked items and prepared questions need no live AI. Judging a typed proof, recognising its techniques, and helping a learner stuck at an unforeseen point do. | Q93, Q95, Q118 |
-| P4 | Broke as written | One state per unit cannot be honest: "machine-checked" was eight different claims by designer D5's count, never covers a technique or an explanation, and for a proof unit means nothing when the formal library proves the statement another way. "Reviewed" is out of reach for most content with one reviewer. | Q99, Q100, Q101, Q102 |
-| P5 | Broke as written | "One thing" is undefined for two formulations of one statement. "Exactly one kind" fails for a technique that is a theorem. Explanations attach to proofs or connections, worked examples to pairs, exercises to several units. A lesson could not be computed without preferences that do not exist, and pieces written apart did not read as one text. | Q01, Q19, Q58, Q61, Q120, Q124 |
-| P6 | Held up, with limits | Every connection could be given a reason. Some reasons are units, some inline checks; none was checked by machine. "No connection is known" needs a scope and a date: two of three candidate entries for it were wrong. | Q33, Q36, Q125 |
-| P7 | Broke for lack of hours | Hours with a source do not exist; their sum depends on where units are cut; a dated target forces them into the learner's view. | Q45, Q46, Q51 |
-| P8 | Held up | The two taught proofs and the cover definition were found in no upstream formal library searched, so they would have to live in Archē's own project. Nothing was compiled. | Q102, Q103, Q107 |
-| P9 | Broke as the only rule | Gaps on routes never ask for a second proof, a technique or an example, and can pass round the theorem itself. It does expose missing units. | Q106, Q121 |
+| H25 | Touched only | If judging a proof costs money, the learner who does not pay has a thinner profile. No cost of one judged proof was estimated. | Q93, Q165 |
+| H26 | Out of scope | | |
+| H27 | Touched only ("at full depth"); out of scope (sibling platforms, sync) | One theorem at full depth brought a folded cut of 46 units, the questions of section 5, a table of 56 cells on neighbours, choice principles and a question independent of the usual axioms. | |
+| P1 | Held up | No design needed points or comparison. But a truthful profile shown to its owner can act as a scoreboard, and estimating anything from other learners' data may be a comparison. | Q81, Q109 |
+| P2 | Needs sharpening ("ordinary work") | Material the learner already knows never shows up in ordinary work. Review probes chosen for what they reveal are an examination by another name. | Q78, Q85, Q86 |
+| P3 | In conflict with H20, for proofs in free prose, if entering one belongs to an ordinary sitting | Reading, rule-checked items and prepared questions need no live AI. Judging a proof typed in prose, and recognising its techniques, did; a formal check needs none but needs a learner who writes Lean. Help for a stuck learner was not designed. P3 speaks of an ordinary sitting and H25 charges at cost for AI, so whether a paid, judged sitting is an exception is open. | Q93, Q95, Q118, Q127 |
+| P4 | Needs sharpening (what a state is a state of) | As one state per unit it misleads: "machine-checked" was eight different claims by designer D5's count (3.9 carries seven of its kinds onto the cut), never covers a technique or an explanation as a whole, and for a proof unit means nothing when the formal library proves the statement another way. A state per claim would keep three states and change what they attach to. "Reviewed" is out of reach for most content with one reviewer, as the earlier model and designer D5 assumed; the vision fixes no number. | Q99, Q100, Q101, Q102 |
+| P5 | Broke as written ("exactly one kind"; "attached to units") | "One thing" is undefined for two formulations of one statement. "Exactly one kind" fails for a technique that is a theorem. Explanations attach to proofs or connections, worked examples to pairs, exercises to several units. A lesson could not be computed without preferences that do not exist, and pieces written apart, with no shared notation, did not read as one text. | Q01, Q19, Q58, Q61, Q120, Q124 |
+| P6 | Needs sharpening ("can be checked"; "no connection is known") | Every connection of the cut could be given a reason; none was checked by machine, and six of the ten types need their own form of reason. For "illuminates" only the mathematical half of a reason can be checked. "No connection is known" needs a scope and a date: two of three candidate entries for it were wrong. | Q33, Q34, Q35, Q36, Q125 |
+| P7 | Needs sharpening (what hours measure); in conflict with H21 for dated targets | Hours were estimated as seed guesses and used to choose routes; none has a measured source, and designers took them to measure different things, a first lesson or a first unaided reproduction. A dated target forces them into the learner's view. | Q45, Q46, Q51 |
+| P8 | Touched only | The two taught proofs and the cover definition were found in no upstream formal library searched: Mathlib by name and conclusion, Tau Ceti in 23 of its 49,848 Lean files. Mathlib holds the cover form as a theorem. Nothing was compiled, P8's reason (upstream libraries keep one proof per result) was not tested further, and contributing proofs upstream, which H10 allows, was not weighed. What was found points P8's way. | Q102, Q103, Q107 |
+| P9 | Needs sharpening (what a route contains) | Under the run's routes, which hold statements and proofs and count no technique (reach as in R13), gaps never asked for a second proof, a technique or an example, and could pass round the theorem itself. A reach rule that counted the techniques a proof uses would demand the technique; second proofs and examples would need another rule, such as H17's thickening. Gaps did expose missing units. | Q106, Q37, Q121 |
 
 ## 7. Objections of the second agents, and answers
 
-This section is written after the attack round. Until then it is empty.
+### 7.1 How the attack was run
+
+Seven second agents read the assembled report as first committed, each with one brief, and tried to show it wrong, overstated or unsupported. They could read every working file of the session, and several opened the sources themselves. Their briefs were:
+
+- mathematics of section 2 and Appendix A (11 objections, ids MP-1 to MP-11);
+- mathematics inside the design (sections 3.1 to 3.10, Appendices B to F) (22 objections, ids MD-1 to MD-22);
+- findings F1 to F6 (35 objections, ids FA-1 to FA-35);
+- findings F7 to F13 and the verdicts of section 6 (54 objections, ids FB-1 to FB-54);
+- sources, read-status and grades (18 objections, ids SO-1 to SO-18);
+- the list of decisions (section 5) (39 objections, ids QU-1 to QU-39);
+- the acceptance criteria, the summary and privacy (34 objections, ids CR-1 to CR-34).
+
+They raised 213 objections: 1 fatal to the claim, 67 needs correction, 52 needs qualification, 93 minor. Each was answered by the agent that revised that part of the report, or, for the summary and section 9, by the session; the session read every answer. 181 were accepted, 30 accepted in part and 2 rejected. Every accepted objection changed the text; the tables below give each objection in short, the response and what was done. A further agent then re-checked every passage of mathematics that the revision changed, and another checked the findings, verdicts and answers against one another (7.9).
+
+The one objection graded fatal (FA-1) was right: the repository's second route is not the proof that is one idea with the first, under the meaning of "proper" its node names. Finding F2 was rewritten.
+
+### 7.2 Objections to the findings
+
+**Section 4 as a whole.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FA-35 | inconsistent, minor | Section 4 says 'all twelve' and the contents 'F1 to F12', but there are thirteen findings. | accepted | Section 4's introduction now says 'All thirteen'. The contents file already reads 'Findings F1 to F13'. |
+| FB-34 | criterion not met, needs correction | The count is wrong, and no attack brief names F13, so the criterion that every finding was attacked is not met for F13. | accepted in part | Count fixed; the contents already say F1 to F13. F13 was attacked: the findingsB batch holds four objections on it (SO-1, SO-3, SO-15, CR-7). |
+
+**Finding F1.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FA-5 | unsupported, needs qualification | 'Probably its own cover-form definition' prejudges Q103; Mathlib already holds the bridge isCompact_iff_finite_subcover. | accepted | Replaced: whether Archē's formal proofs use Mathlib's definition with its bridge isCompact_iff_finite_subcover (section 2.6) or a cover definition of Archē's own is open (Q103). |
+
+**Finding F2.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FA-1 | wrong, fatal to the claim | The repository's second route is proof B2, which adds the converse S9, so F2's heading ('one idea; the second idea lies elsewhere') is false. | accepted in part | Right under universal closedness, the run's definition: the route is then B2, which adds an idea. Under 'closed, with compact fibres' it is B1, one idea with A (section 2.7). F2's title and Found now say which holds when. |
+| FA-3 | overstated, needs qualification | F2 states as fact that B1 is the tube-lemma proof step for step, though 2.4 rests this on one translation, loosely read tests and complements, an open question. | accepted | Found now says B1 translates step for step only if passing to complements adds nothing (Q151), on one author's translation re-checked once; Confidence puts 'step for step' under Medium. |
+| FA-4 | unsupported, needs qualification | The split of one fact into two units and a bridge follows from the assumed rule R1, not from the attempt; presenting it as a result is circular. | accepted | Means now says that under R1 (assumed; Q01) the one fact became two units and a bridge, and that whether H9 wants one unit or two is open. |
+| CR-3 | inconsistent, needs correction | F2's title contradicts its body and sections 2.4 and 2.7: the repository's second route is B2, which adds an idea; a shared lemma is not one idea. | accepted in part | Title and Found rewritten: B2 shares the key lemma and adds an idea; the route is B2 or B1 depending on how 'proper' is defined (2.7). Section 6's H6 and H9 rows are another file; flagged. |
+
+**Finding F3.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FA-6 | wrong, needs correction | The four unit counts do not cover the same ground: they differ in scope, three were by-products of other tasks, and one designer's fold breaks P5. | accepted | F3 now says only one designer was set to cut units (1.2) and that the cuts differ in scope and grain (3.1), so the counts show only that neither H4 nor P5 fixes either. No common-scope count exists without invention. |
+| FA-7 | overstated, needs correction | Explanations did attach to single proof units; what failed was serving a proof's variants, and one explanation attached to a connection. | accepted | Per 3.4, three of four explanations attach to one proof unit each; the picture, told for A′, did not serve A; the fourth attaches to a connection. F3 now says this. |
+| CR-11 | inconsistent, needs correction | The four counts are not of the same ground; 3.1 explains them partly by scope, so the spread overstates how much the unit rule varies. | accepted | F3 now says the cuts differ in task (1.2), scope and grain (3.1), so the counts show only that neither H4 nor P5 fixes scope or grain. No like-for-like count exists without invention. Summary and section 6 flagged. |
+
+**Finding F4.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FA-10 | overstated, needs qualification | 'The second clause decided nothing' follows from the assumed predicate R13, not from H15; D2's rule, or counting techniques, would make it decide something. | accepted in part | Tied to R13 (Q37) in title, Found and Confidence. D2's rule as written asks 'proved' of a proof's citations, though D2 itself concluded reach comes with the statement; the Found says both. Confidence: High on A′'s needs, Medium otherwise. |
+| FA-12 | wrong, needs correction | Grading the must-know lists [M-here] presents one agent's unchecked judgement as mathematics; the critic found other designers' lists wrong. | accepted | Evidence now says the lists were rebuilt by one agent and checked by no second (Q125), notes the critic found three of D2's lists wrong, and grades them [I]; High confidence now rests on section 2.2's re-derived proofs. |
+| FA-13 | overstated, needs qualification | A rule keeping records well founded is known (least fixed point; knowledge-state accessibility), so the gap is a design omission, not an unstated rule. | accepted in part | Now 'no designer applied' such a rule, and candidates are named from Q111's options; which to adopt stays open (Q111). That reading fields F or G would have avoided it is not shown; the knowledge-space source is not in section 8.5. |
+| FA-15 | unsupported, minor | F4 lists P6 and P7 under 'Bears on' but says nothing about either. | accepted | P7 dropped. P6 kept, with a sentence in Means: nothing checks that a list of needs is complete (Q125), and P6's reasons cover only the needs listed. Section 6's P7 row does not cite F4. |
+
+**Finding F5.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FA-16 | overstated, needs qualification | 'Four equivalent formulations' overstates one agent's proofs and an unchecked translation; a statement unit linked to a technique unit would satisfy P5. | accepted in part | First part accepted: three forms proved equivalent by one agent, a fourth by an unchecked translation. Second rejected: two units for one fact is Q19's option (a), with stated costs, and Q19 is open; F5 now cites it. |
+| FA-17 | overstated, needs qualification | The supremum case is about which proof each designer read, which H3 allows; only the finite-intersection case is a real dispute about the boundary. | accepted in part | F5 now rests the boundary dispute on the finite-intersection case (Q21) and says the supremum case may be two readings of different proofs, unsettled [I]. The objector's own proof by the technique was not added unchecked. |
+| FA-18 | overstated, needs qualification | 'Only decree stops the regress' is unfalsifiable; the five tests do stop it downwards at an unmeasured cost and are merely unargued. | accepted | F5 now says no argued rule stopped the regress: the five tests stop it downwards, unargued and at an unmeasured cost; the frequency rule does not (3.7); nothing bounds it upwards or sideways. Title changed to match. |
+| FA-20 | wrong, minor | 'Frozen since 2010' conflates two facts: the Tricki stopped growing around 2010 and survives as a static snapshot of August 2020. | accepted | Per the testimony check (TE4), now reads: 'it stopped growing in 2010; read as its static snapshot of August 2020'. |
+| FA-22 | wrong, minor | Tagging the reading of catalogues [O] lends it the grade of an observational study, though nobody was studied. | accepted | Retagged as this session's search of documents, with read-status in section 8.4, grade [I]. The same bare [O] in F9 is outside this batch's part of the file. |
+| FA-23 | overstated, needs qualification | 'H3 cannot be built as written' is stronger than the evidence, which shows H3 under-specified for want of rulings. | accepted | Means now reads: H3 cannot be built without three rulings it does not make, followed by the three. |
+
+**Finding F6.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FA-24 | wrong, needs correction | Both gaps named lie inside H1's second sense; the first and third senses got items, so 'two of three senses' is wrong. | accepted | Title and Found rewritten: rule-checked items exist in all three senses; 'illuminates' got no item beyond logical use; with no live judge, judged-only work (proofs, unprompted choices) cannot be scored. |
+| FA-26 | wrong, needs correction | Items for unprompted seeing exist (closed-graph item, item 10); they are judged, like producing a proof, so the gap is the judge (F7), not H1. | accepted in part | Found now applies R18 alike to producing, carrying out and unprompted choice: judged-only, unscored (F7). Not fully: the connection item also needs a learner holding one end only (3.6, Q32), a limit beyond the judge. |
+| FA-27 | overstated, needs qualification | An 'illuminates' item exists (self-report); H1 leaves 'illuminates' undefined, and readings such as special case or reinterpretation allow items. | accepted in part | Found now says 'illuminates' is undefined in H1 and every item found tested logical use or asked the learner (Q35). The proposed sorting item was never written, so 'easy to write' is not adopted. |
+| FA-28 | overstated, needs qualification | D3 did define stated confidence, and no outside criterion was tried, so 'nothing outside could show a profile false' is unsupported. | accepted | Found now gives D3's definition (Q77), says the estimate turns on judge error and small classes, and says that no designer named a criterion outside Archē's items (Q108). |
+| FA-30 | unsupported, needs correction | The tenfold ratio is arithmetic on invented figures and assumes each review needs a new item, though retrieval practice re-tests the same material. | accepted in part | Ratio kept, labelled 'on assumed figures' as the corrections sheet allows. Its premise is now stated: a shortage only if a review may not repeat an item, as D3 assumed. New open decision Q163 added. |
+| FA-31 | overstated, needs qualification | The run avoided the clash with H3 by showing contexts after the attempt (Q69); what remains is the ordinary exposure problem of any item bank. | accepted | Found now says each instance can be spent once and H3's panel would name them unless it follows the attempt, as the run assumed (Q69). |
+| FA-32 | unsupported, needs qualification | 'The part that separates understanding from competence' is an untagged philosophical claim with no source. | accepted | Softened to 'arguably the part closest to what separates understanding from competence' and tagged [I]; 'without a judge' added, so producing a proof falls in the same part. |
+| FA-33 | overstated, minor | The wrong decoys are designer errors that belong under F12, not evidence that a sense of understanding cannot be measured. | accepted in part | F6 now states only the consequence 3.5 draws: two of the three were 'does not apply' keys, so such a key needs a proof (Q70). They stay in F6 as evidence about keys; F12 is outside this batch. |
+| FA-34 | unsupported, minor | F6 lists P1 under 'Bears on' but nothing in it concerns points or leaderboards. | accepted | P1 dropped from F6's 'Bears on'. Section 6's P1 row does not cite F6. |
+| CR-5 | wrong, needs correction | F6's title contradicts its body, the grid in 3.5 and section 6: both gaps named lie in H1's second sense. | accepted | Title now: 'Illuminates' got no checked item beyond logical use, and with no live judge prose proofs and unprompted choices could not be scored. Found and Means agree with it. |
+
+**Finding F7.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FB-1 | overstated, needs qualification | F7's heading is false as worded: a proof typed in Lean can be checked with no AI, and controlled-language checkers exist; only free prose needs a live judge. | accepted | Heading and text now restrict the claim to free prose and say a Lean proof is checked with no AI. Controlled-language checkers are noted as raised in section 7 and not read here; their place is left to Q127 and Q96. |
+| FB-2 | inconsistent, needs correction | The design already mitigates two of the formal check's three limits (lemma removal in 3.5, citation audit in 3.9); only the cost of writing Lean remains. | accepted in part | F7 now says lemma removal and a citation audit narrow those two limits, and that the cost of Lean remains (Q127). Not accepted that only one limit remains: neither mitigation was compiled or tried. |
+| FB-3 | unsupported, needs qualification | 'Sharpest conflict' compares with nothing; P3 is unruled, with less standing, and P3's 'ordinary sitting' with H25 leaves room for a paid, judged sitting. | accepted | 'Sharpest' dropped. F7 now says P3 is unruled, with less standing, and speaks of an ordinary sitting, and that H25 leaves room for a paid, judged sitting; whether entering a proof is ordinary stays open under Q93, which already asks it. |
+| FB-4 | overstated, needs qualification | The binding constraint is a judge's reliability, not P3; high confidence should attach only to free-prose checking needing a judge of unknown reliability. | accepted | F7's Means and Confidence reframed: what binds is the judge (Q93, Q160); P3 adds where AI may be spent. Confidence is high that free prose needs a live judge or a person, and reliability is marked unknown. |
+| FB-5 | inconsistent, minor | F7 tags the model-judging studies 'one study of undergraduates'; section 8.5 and the source check say undergraduates in two. | accepted | Tag changed to 'undergraduates in two', and the second study (Zhao and others 2024) added, noting that its graders were classifiers trained on model embeddings, not a model reading the proof. |
+| FB-6 | unsupported, minor | The sentence on help for a stuck learner sounds like a result, but hints were never designed and the sentence is close to a tautology. | accepted | F7 now says hints were not designed (Q118) and marks the rest as inference [I]: help at a point nobody foresaw can only be written in advance or given live. |
+| SO-4 | inconsistent, needs qualification | F7 tags 'one study of undergraduates' and leaves out Zhao and others 2024, whose trained graders beat most human graders on induction proofs. | accepted | F7 now tags 'undergraduates in two' and reports Zhao and others 2024: classifiers on model embeddings, not a model reading the proof, matched the researchers' labels slightly more often than experienced human graders. Zhao stays in 8.5's row. |
+
+**Finding F8.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FB-8 | wrong, needs correction | The factor of three is D2's explicit ×3 rule on different endpoints, and 25 against 75 minutes is two hands' guesses; both are seed ratios printed as findings. | accepted | Both ratios removed. F8 now says the designers took hours to measure different things (one multiplied by three for a first unaided reproduction; Q46) and that guesses for parts and whole came from different hands, so cut and guesser are not separated. |
+| FB-9 | inconsistent, needs qualification | F8 prints sizes and then says their size is unknown; the structural claim about sums over units rests only on two hands' guesses. | accepted | The figures are gone (FB-8). Confidence now reads: medium that orderings depend on holdings, on what hours measure and on what routes contain; the size of any instability unknown, every figure being a seed guess. |
+| FB-10 | inconsistent, needs correction | On the run's cut there is no flip: 3.9 says A comes before C or ties, by holdings; the flip rests on a proof the cut lacks. | accepted | F8 now says the flip occurred on one designer's seed guesses, through a direct ultrafilter proof for n factors that the cut lacks (Q122), and that on the cut A comes before C or ties with it, by holdings. |
+| FB-11 | overstated, needs correction | The bad-point route holds only on D2's seeds; every unit is unreviewed; the Heine–Borel bypass is a standard route, so calling it an instability is a value judgement. | accepted | F8 now says 'on designer D2's seed guesses' and 'checked only by its author and found in no source read' (Q42), and treats the Heine–Borel bypass as possibly the usual route (textbooks unread), its fault depending on what a route should value (Q45). |
+| FB-12 | overstated, needs qualification | 'P9 never asks for a second proof, technique or example' follows from the run's routes of statements and proofs and from R13, not from P9. | accepted | F8 now says this held under the run's routes, which hold statements and proofs and count no technique (3.9; R13), and that what a route contains is open (Q37, Q106). The P9 row says the same. |
+| FB-13 | overstated, minor | Only two importance formulas discriminate, ordering units oppositely; the third had no data; the technique's zero follows from counting citations only. | accepted | F8 and the H11 row now say two formulas ranked thm-product-2 and thm-tube oppositely as the cut folds thm-closed-projection (F8 adds that with B0 folded one ties them), the third had no data, and a technique scores zero unless its tags count. |
+| FB-14 | overstated, minor | 'No estimate of study time has a source' is too strong: the earlier model held minute estimates and set them against lecture counts, a crude external reference. | accepted in part | F8 now says no estimate was measured or calibrated, and that the retired minutes are an author's guesses, set in the older model only beside lecture counts. A lecture count stays a check, not a source of the estimate. |
+| FB-15 | overstated, needs qualification | The summary gives one cause, unfixed units, for all of F8; the body shows others: unsourced hours, the learner's holdings, and routes that leave out techniques. | accepted | F8's heading and Means now name three causes: unsourced hours, units not fixed, and routes holding statements and proofs only. The summary line lies outside this batch's files and is passed to the orchestrator. |
+| FB-16 | missing, minor | F8's point that a route must value what it leaves behind is H17's thickening and H2's depth, yet F8 does not list them under 'Bears on'. | accepted | H2 and H17 added to F8's 'Bears on', and its Means now names H17's thickening and H2's depth. |
+
+**Finding F9.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FB-17 | wrong, needs correction | F9 says 'the sources named in H11', but several sources compared are outside H11 and several H11 sources (syllabi, Groupprops, textbooks in series) were not read. | accepted | F9 now says 'the sources read', names which of the twelve in 3.9 are on H11's list and which are not, and says no syllabus or Groupprops page was read and textbooks in leading series were cited from memory. |
+| FB-18 | overstated, needs correction | The summary drops 'misleading passages'; one of the seven is a stale link, one is not on this theorem's page, and most lie outside H11's sources. | accepted | F9 now splits the seven into four mathematical errors, two misleading passages and one stale pointer, says two are in a source H11 names, and says 'pages read around this theorem'. The summary line is passed to the orchestrator. |
+| FB-19 | overstated, needs qualification | H11's fallback includes free books; only its formal half brings filters, subsets and ultrafilters, and using Mathlib as a source does not fix what is taught. | accepted | F9 now says the formal half defaults to filters, subsets and ultrafilters unless overridden, as the run's Lean plan does (Q103); free books may pull the other way; which governs is a ruling (Q104). The 3.9 'no technique' claim is flagged. |
+| FB-20 | overstated, minor | ProofWiki's links at each step name the specific use of a fact, close to a reason and to per-proof prerequisites; 'nowhere with reasons' and 'none holds what H5 needs' overstate. | accepted in part | F9 now says no source states a reason, and that a link at the step using a fact, as on ProofWiki, locates the use and comes closest; the heading drops H5. A located link is still not a stated reason. |
+| CR-28 | criterion not met, minor | Bare [O] tags on readings of documents (F5, F9, 3.9) name no population, and the M-tags are not mapped to the four kinds of evidence the criterion names. | accepted | F9's tag now reads '[O; documents read, no people studied]', and F12's names agents' written work. F5, 3.9 and a mapping of M-tags in 1.3 lie outside this batch's files and are passed to the orchestrator. |
+
+**Finding F10.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FB-21 | wrong, needs correction | Section 3.10 contradicts 'mostly false': of thirteen two-factor neighbours seven are preserved and six fail, and the list is one agent's. | accepted | F10's heading and text now say six of thirteen fail for two factors and seven survive, that telling the theorem apart needs true and false neighbours and a rule for the list (Q113), and that the share belongs to one agent's list. |
+| FB-23 | overstated, needs qualification | The technique explains the five rescues by a compact factor, not why the failures fail, nor normality, nor the properties that survive. | accepted | Heading and text now say the technique organises the five rescues and does not explain why the six fail. The claim about survivors was not added: two of the seven cite the theorem, whose proof uses the technique. |
+| FB-24 | overstated, needs correction | 'A false statement has no kind in H4' is wrong: a refutation can be stored as a negated theorem proved by its counterexample, as Mathlib's Counterexamples library does. | accepted | F10 now says H4 can hold a refutation as a negated theorem, as the Counterexamples library does, and that whether the false sentence needs a kind of its own, as the run assumed (R5), is open (Q07). The H4 row agrees. |
+| FB-25 | overstated, minor | The independence status arose in one cell, on uncountably many factors, sourced at second hand, and could be stored as conditional theorems; F10 and the summary overplay it. | accepted | F10 now says the status arose once, for a product of uncountably many factors far from this theorem, on sources read only in part, and names a pair of theorems under named extra axioms as one alternative (Q129). |
+
+**Finding F11.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FB-26 | overstated, needs correction | 'Every explanation' is too wide: two were whole proofs, the not-obvious pieces and the finite-sets slogan are other kinds, and explanations of motive were never written. | accepted | F11's heading and text are now restricted to explanations of why the theorem is true, all by one designer, two of them whole proofs. The not-obvious pieces and the slogan are named as other kinds; explanations of finding or purpose were not written. |
+| FB-27 | inconsistent, needs correction | 'Have no such example' confuses unwritten with impossible: these worked examples are listed as unwritten, and one for B2 is easy to write. | accepted | F11 now says B2 and C compute no finite subcover, so no worked example of that kind fits them, and one of another kind (projecting a closed set in steps, for B2) was not attempted (Q61). The ultrafilter claim was not added: unchecked here. |
+| FB-28 | overstated, needs qualification | Blind design with no shared notation guaranteed non-composition; design files are not lesson pieces; 'four' counts one designer twice; the style guide and glossary are partial contracts. | accepted in part | F11 now calls the blind files' divergence expected and composition under one sheet untested. The count stands: four vocabularies, two of them one designer's, whose own pieces also clashed (3.4). The retired style guide fixes no notation; the summary line is flagged. |
+| FB-29 | overstated, minor | One designer, four texts, two of them whole proofs, and counter-instances in the report itself fit low confidence, not medium. | accepted | Confidence split: medium that the four were each one proof's idea; low that explanations of theorems reduce to proofs in general; low to medium that independent pieces do not compose. |
+
+**Finding F12.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FB-30 | missing, needs qualification | F12 omits that every proof in Appendix A survived re-derivation; the errors lay in artefacts and metadata, and no human baseline was taken. | accepted | F12 now says no step of the Appendix A proofs failed on re-derivation, that the errors lay in claims, keys, lists, labels and attributions, and that no human baseline was taken; the heading adds 'none in the stored proofs'. |
+| FB-31 | unsupported, needs correction | 'One person with a small daily budget' is the earlier model's premise, no review was budgeted, and second agents caught the errors; human and agent review must be separated. | accepted | F12 marks the one-reviewer scarcity as the earlier model's premise [I], keeps the bounded-time point, says second agents caught the slips, and logs a new question on whether agent readings may carry some review (Q164). |
+| FB-32 | unsupported, minor | F12 cites section 7 as evidence, but section 7 is still empty. | accepted in part | Evidence now cites Appendix G and 'the objections accepted in section 7', which says what part adds to the log. Section 7 is written in this revision round, so the citation resolves in the assembled report. |
+| FB-33 | overstated, minor | 'Found in no source read' carries little weight because the standard textbooks were not read; the reconstructed proofs may be standard. | accepted | F12 now adds that the standard textbooks were not read (8.3), so the three reconstructed proofs may be standard. The H8 row says the same. |
+
+**Finding F13.**
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| SO-1 | wrong, needs correction | F13's 'no study read concerned mathematically mature adults' contradicts 8.5: Inglis and others 2013, Inglis and Alcock 2012 and Mejía-Ramos 2012 studied mathematicians. | accepted | F13 now says no study concerned mathematically mature adults as learners, and that the three studies including mathematicians examined how they read and judge short proofs, or interviewed them to build a model of comprehension. |
+| SO-3 | overstated, needs correction | Structured proofs did beat plain text at recognising a summary (one of two proofs, significant), and Hodds and others compared training with a control activity, not plain text. | accepted | F13 now says structured proofs helped recognise a summary (reliably for one of two proofs) with no reliable gain elsewhere, e-Proofs matched plain text and were retained worse, and self-explanation training beat a control group on the same proofs. |
+| SO-15 | overstated, minor | F13's account of the eighteen ignores rows resting on reviews and testimony with no stated population, and the proof rows include model judging of mostly machine-written olympiad proofs. | accepted | F13 now adds 'or on reviews and makers' accounts that name no population studied', and says the model-judging row's proofs were mostly written by models for competition problems, and undergraduates' in two studies. |
+| CR-7 | wrong, needs correction | F13's 'no study read concerned mathematically mature adults' contradicts 8.5, which grades Inglis and others 2013 and Mejía-Ramos and others 2012 as studying mathematicians. | accepted | As for SO-1: F13 now says 'as learners' and names what the three studies that included mathematicians examined. |
+
+### 7.3 Objections to the summary
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FA-2 | wrong, needs correction | The summary says the repository's two proofs are one idea; the repository's second route is B2, which adds the converse. | accepted | Right. Item 2 now says the two lemmas are one statement and that whether the repository's two proofs are one idea turns on how "proper" is defined, as revised F2 says. |
+| FA-8 | wrong, needs correction | "Techniques had no place" is false: H4 lists techniques, and the cut holds two technique units. | accepted | Right. Item 3 now names formulations, false statements and logical principles only; the technique that is also a theorem is left to F3 and F5. |
+| FA-9 | inconsistent, needs correction | The summary's "medium on the structural findings" contradicts the findings that state high confidence. | accepted | Right. The summary now says high that H4, P5 and H15 are under-specified on this theorem, medium on counts and single-agent proofs, matching F3, F4 and F12. |
+| FA-11 | overstated, needs qualification | "A stored proof needs nothing beyond the statement" drops the run's reach rule R13, on which it depends. | accepted | Right. Item 4 now says "under the run's reach rule", as revised F4 does. |
+| FA-14 | wrong, needs correction | And/or prerequisites were already in the retired schema as choice groups; only the cycles are new. | accepted | Right. The idea now reads: equivalences make prerequisite cycles, so reach needs a per-learner rule of well-foundedness. |
+| FA-19 | inconsistent, needs correction | "Only decree stopped the regress" says it was stopped; section 3.7 says no rule stopped it upwards or sideways. | accepted | Right. Item 5 now takes F5's heading, "No argued rule says where techniques stop". |
+| FA-21 | inconsistent, needs correction | "None read holds this technique" contradicts the summary's own remark that Mathlib holds it as theorems. | accepted | Right. Item 9 now says "as a unit"; the ideas list keeps "as Mathlib holds this one" as a theorem. |
+| FA-25 | wrong, needs correction | "Two of H1's senses" is wrong: both gaps lie in H1's second sense. | accepted | Right. Item 6 now says "part of H1", naming what a result illuminates and unprompted choices, as revised F6 does. |
+| FA-29 | wrong, needs correction | "Stated confidence has no reference" is false: designer D3 defined a reference class. | accepted | Right. The sentence was dropped from the summary; F6 says what confidence rests on (an unmeasured judge error and small classes). |
+| FB-7 | criterion not met, needs correction | The summary drops F7's "today" and "free prose", and gives no consequence for several findings. | accepted | Right. Item 7 now takes F7's revised heading (free prose) and says what is open; every item now ends with a consequence. |
+| FB-22 | wrong, needs correction | "The theorem's neighbours are false statements" is false: seven of thirteen neighbours hold for two factors. | accepted | Right. Item 10 now says six of thirteen neighbouring properties fail for two factors. |
+| SO-2 | wrong, needs correction | "None on mature adults" is false: mathematicians were studied as judges; and seven of twenty-five is not "almost never". | accepted | Right. Item 13 says "most ... was not about proofs" and "none studied mature adults as learners"; F13's heading was changed to match. |
+| QU-2 | overstated, needs correction | "14 block any design" is too strong: the run wrote a design past all fourteen by assuming answers. | accepted | Right. The summary now says much else hangs on them and the design passed each only by assuming an answer; 5.1's definition was revised to match. |
+| QU-39 | inconsistent, minor | The contents line says F1 to F12, and section 4 says "all twelve"; there are thirteen findings. | accepted | Right. Both now say thirteen. |
+| CR-2 | wrong, needs correction | The summary's "two proofs are one idea" contradicts 2.4, 2.7 and the retired node. | accepted | Right; same as FA-2. Item 2 rewritten. |
+| CR-4 | wrong, needs correction | "Two of H1's senses" is wrong; both gaps are inside the second sense. | accepted | Right; same as FA-25. |
+| CR-6 | wrong, needs correction | "None on mature adults" contradicts 8.5, which grades two studies of mathematicians. | accepted | Right; same as SO-2. |
+| CR-8 | overstated, needs qualification | "High on the mathematics and the libraries ... attacked" overstates: library facts are medium, some proofs single-agent, section 7 was empty. | accepted | Right. Confidence now separates the standard mathematics and Mathlib (high) from anchor counts, wiki faults and single-agent proofs (medium); section 7 is now filled. |
+| CR-9 | criterion not met, needs correction | Most summary items state a finding without what it means for Archē. | accepted | Right. Every item now ends with one clause of consequence taken from the finding's "Means for Archē". |
+| CR-10 | wrong, needs correction | "Techniques had no place" is false; H4 names techniques. | accepted | Right; same as FA-8. |
+| CR-12 | overstated, needs correction | Seven of thirteen neighbours are true for two factors. | accepted | Right; same as FB-22. |
+| CR-13 | inconsistent, needs correction | "None read holds this technique" contradicts the ideas line on Mathlib. | accepted | Right; same as FA-21. |
+| CR-14 | overstated, needs qualification | "Seven errors in wiki pages on this theorem" overstates: some are misleading passages or a stale link, near the theorem, and only three were confirmed. | accepted in part | Right on the facts (F9 now counts seven faults, four of them errors, three confirmed by a second agent). To stay within a page the count was dropped from the summary rather than qualified there. |
+| CR-15 | inconsistent, needs correction | "Only decree stopped the regress" misstates 3.7, which says nothing bounds it upwards or sideways. | accepted | Right; same as FA-19. |
+| CR-16 | overstated, needs qualification | The summary drops "today" and reads P3 more strictly than its text, which concerns ordinary sittings. | accepted | Right. Item 7 now concerns free prose and leaves open whether judged sittings exist, as revised F7 does. |
+| CR-17 | overstated, needs qualification | "A stored proof needs nothing" reads as general; it holds here, under R13 and R9. | accepted | Right; same as FA-11. |
+| CR-19 | inconsistent, needs correction | "14 block any design" contradicts section 3, which designed past them by assumption. | accepted | Right; same as QU-2. |
+| CR-23 | missing, needs qualification | The summary names only breakages; H5, P1 and others held up, and H5 is listed under "broke". | accepted | Right. Item 4 no longer lists H5 under a breakage, and a line names what held up and points to section 6. |
+| CR-24 | inconsistent, minor | "Medium on the structural findings" contradicts findings held at high. | accepted | Right; same as FA-9. |
+| CR-25 | overstated, needs qualification | The and/or idea is not new; the 27 November record and the retired schema had it. | accepted | Right; same as FA-14. Only the cycles are listed as new. |
+| CR-30 | criterion not met, minor | The contents block sits inside the summary, making it longer than a page. | accepted | Right. The contents are now a section of their own; the summary body is about 600 words. |
+| CR-31 | overstated, minor | "The taught proofs need Archē's own Lean" is unconditional; F1 makes it conditional and the search was by name. | accepted | Accepted: the item now reads "taught proofs need Archē's own Lean to be checked"; F1 keeps the name-search caveat. |
+
+### 7.4 Objections to the mathematics
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| MP-1 | unsupported, minor | Wikipedia gives "Wallace's theorem" to the tube lemma itself, not to S7; the source naming the two-set form is Xu (2022), citing Engelking. Appendix G repeats the slip. | accepted | Right: the wikitext names the tube lemma; Xu's Lemma 4.10 calls the two-set form "Wallace's Lemma", citing Engelking 3.2.10. Section 2.1 now gives each name its own source; the Appendix G line is corrected. |
+| MP-2 | overstated, needs qualification | "Proof C needs no induction" overstates: for variable n, picking n limits and closing a filter under n-fold intersections are proved by induction on n. | accepted | Right; the source said "no induction on the theorem". Now worded so, adding that the induction on n moves into picking the n limits (ZF, no choice principle) and n-fold filter intersections. Changed in 2.5, the 2.4 reach cell and A.9. |
+| MP-3 | wrong, needs correction | The node's note concerns proving the projection closed, which B2 also does by B0; and whether the node's route is B2 or B1 depends on how "proper" is formulated. | accepted | Right on both. 2.7 now says the claim holds for B0, B1 and B2, and that the "packaging" claim depends on the formulation of meaning (a) (Q10): universal closedness (S10, the convention) gives B2, needing S9; closed with compact fibres gives B1. |
+| MP-4 | inconsistent, minor | The B2 row says B2 needs continuous maps for a re-bracketing homeomorphism, but A.7 uses only that the re-bracketing bijection maps closed sets onto closed sets. | accepted | Right: A.7 step 1 proves the map open and bijective, hence closed; continuity is unused. The row now reads "as A without continuous map" and cites the closed bijection. In 3.1, the cut's B2 is said to inherit def-continuous-map from thm-rebracketing's homeomorphism statement (Q152). |
+| MP-5 | wrong, needs qualification | "B2 never handles a cover of X × Y" is false: B2 applies S9 to X × Y, and S9's proof starts from an open cover of that space. | accepted | Right. A.7 now says B2's own steps never handle a cover of X × Y, and one is handled only inside S9. The 2.4 verdict rests on "S9 has no counterpart in A", not on this sentence, and stands. |
+| MP-6 | overstated, needs qualification | Test 2 counts principles; B1 and Proposition 2.3 use excluded middle through complements and A does not, so "holds" for A against B1 needs qualifying or a stated classical convention. | accepted | Accepted, keeping the classical convention. 2.1 now says logic is classical (assumed; Q151) and excluded middle is not counted, the 2.2 table noting complements or contradiction. The 2.4 cell now reads "holds classically", noting complements in Proposition 2.3 and none in A. |
+| MP-7 | wrong, minor | UniformSpace/Compact.lean is among the saved Mathlib files, identical to the checkout, so the S8 row's "not among the saved files" is false. | accepted | Right: cmp shows the saved copy identical. The clause is deleted; no read status is added, as the gatherer says full and the check lines 196-209. The same false clause on Ultrafilter/Defs.lean, saved later and identical, is deleted too. |
+| MP-8 | inconsistent, minor | The logic column records B2's proof by contradiction but omits that C2 and C3, used by proof C, are proved by contradiction. | accepted | Right. The C cell now reads "ultrafilter lemma (in C3); C2 and C3 by contradiction", matching A.8 and the convention now stated in 2.1. |
+| MP-9 | inconsistent, minor | In the S9 row, "the universe of X" uses Mathlib's name for the space whose compactness is concluded, which is Y in the report's S9. | accepted | Right. The cell now says "the universe of the space whose compactness is concluded (Y in S9)". The next cell's "ultrafilters on X" and pairs (x, ...) are renamed to match. |
+| MP-10 | missing, minor | The example's proof that compact subsets are finite needs a countably infinite subset of an infinite set, a choice principle; in ZF an amorphous X breaks it. | accepted | Right. Re-derived: in a well-ordered set the first ω elements of an infinite subset give a countably infinite subset with no choice. The example now takes X uncountable and well-ordered, say ω₁, and says why. |
+
+### 7.5 Objections to the design
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| MD-1 | inconsistent, needs correction | The 3.3 row gives B1 thm-tube and the bridge through an unprinted folded proof of thm-closed-projection; Appendix A and 2.2 have B1 cite the direct proof B0. | accepted | Right. 3.1 now names the cut's folded proof (A.1 with Proposition 2.3) and says it is not B0. A new 3.3 paragraph gives both counts, B1 8 as folded and 6 with B0, and says the order of B1 and B2 turns on the folds. |
+| MD-2 | inconsistent, needs correction | B2's list also takes thm-tube and the bridge from the fold, and def-continuous-map only because the shift is stated as a homeomorphism; A.7 needs about five units. | accepted | Right. The B2 row now marks def-product-n and def-continuous-map as artefacts of thm-rebracketing (A.7 uses an open bijection) and says pf-converse-km adds nothing. Counting no proofs of cited theorems: 8 as folded, 6 with B0, 4 with B0 and no artefacts. |
+| MD-3 | inconsistent, needs correction | 3.9's counts B1 (8) and B2 (9) inherit the fold artefacts and count pf-converse-km but not pf-tube; on Appendix A the order of B1 and B2 reverses. | accepted | Right. One rule now: proofs of cited theorems are not counted. The row reads A′ 0, A 3, C 4, B1 and B2 8 each; 6 each with B0; with B0 and the shift as an open bijection, B2 4 before B1 6. |
+| MD-4 | inconsistent, needs qualification | thm-tube's necessity (3 of 7), its used-by count (2) and 3.8's 'four and seven' for B2 depend on the unprinted fold; with A.5 they fall. | accepted | Right. 3.9 gives 3 of 7 as folded, 1 of 7 with B0, one more if A′ counts; used-by 2, or 1 with B0. 3.8 gives seven, or five with B0: proofs of cited theorems are not counted, so pf-converse-km is excluded, hence not six. |
+| MD-5 | overstated, needs qualification | 3.1 says Bolzano–Weierstrass in ℝⁿ applies thm-seq-product-2 n − 1 times; that is true only of the coordinatewise proof, since bisection uses no product theorem. | accepted | Right; the source check itself says the subdivision route uses neither product theorem. The 3.1 row now says the coordinatewise proof applies it n − 1 times, a bisection proof none, and that background has no units, so the proof is not fixed (R4). |
+| MD-6 | overstated, needs qualification | The 3.2 reason repeats the overstatement: it holds of one proof of the background theorem, so as a stored reason on the connection it cannot be checked. | accepted | Right. The reason now adds 'if proved coordinate by coordinate, and no product theorem if proved by bisection; which proof it has is not fixed (R4)'. |
+| MD-7 | overstated, needs qualification | The 3.3 must-know list repeats the Bolzano–Weierstrass overstatement, naming a need that depends on an unstated choice of proof for a background fact. | accepted | Right. The list now reads 'applies thm-seq-product-2 n − 1 times if proved coordinate by coordinate, none if proved by bisection'. The line in 3.1's Errors found, printed as Appendix G, is qualified the same way. |
+| MD-8 | overstated, minor | Appendix F says one closed-box proof goes through the product theorem for sequential compactness; that holds only for a coordinatewise proof of Bolzano–Weierstrass. | accepted | Right. The cell now reads 'one through Bolzano–Weierstrass, which its coordinatewise proof derives from the product theorem for sequential compactness'. Appendix G's stronger line is corrected in 3.1's Errors found. |
+| MD-9 | unsupported, needs qualification | Appendix A prints none of the closed-box proofs or the folded Heine–Borel proof, so their 3.3 rows cannot be checked, yet 3.8 and 3.9 compute from them. | accepted | Right. 3.3 now says these rows were rebuilt from outlines in the gathering notes, are not printed in Appendix A and were checked by no second agent, and that 3.8's descent and 3.9's routes, necessity and build order rest on them. 3.1 agrees. |
+| MD-10 | overstated, needs qualification | That the three closed-box proofs share no unit is an artefact of R4: they share the completeness of ℝ, which has no unit, so it is not evidence for H5. | accepted | Right. The sentence now adds 'though all three rest on the completeness of ℝ, which has no unit in the cut (R4)'. The five different lists of thm-product-2 still bear out H5. |
+| MD-11 | overstated, minor | The learner-facing line 'it needs products of infinitely many spaces' can be read of every witness; βℕ refutes the claim with no product. | accepted | Right; the stored witness needs infinite products, others need not. The screen text now reads '(the library's witness needs products of infinitely many spaces)'. |
+| MD-12 | inconsistent, needs qualification | Item 4 (ii) asks for a 'repair'; with Y compact line L3 still does not follow, so a learner answering 'none' would be marked wrong by rule. | accepted | Right. (ii) now asks 'Which added hypothesis makes the claim true'. The key 'Y compact' is then unique: the hyperbola refutes 'Y Hausdorff', and the hyperbola cut to [0, 1] × ℝ refutes 'X compact'. |
+| MD-13 | unsupported, minor | 3.9's 'steps of the main argument: C; A after one lemma; B1 after two' is D5's, on a five-step A; Appendix A gives B1 4, C 5, A 6. | accepted | Right. The row is recounted on Appendix A for two factors: main argument B1 (4), C (5), A (6); lemmas cited A two, B1 two and two steps of A, C four and the ultrafilter lemma. D5's error is logged in Errors found. |
+| MD-14 | overstated, minor | 'An argument that still reads as correct with countable for finite is wrong' is too broad: proof A breaks only at (F), which a learner may read past. | accepted | Right. Now: 'an argument that remains valid with "countable" for "finite" would prove claim-lindelof-product, which is false; a proof has a line where finiteness is spent'. |
+| MD-15 | missing, minor | The countable case of Tychonoff for arbitrary compact spaces is not a ZF theorem either: Kelley's argument on countably many factors yields countable choice. | accepted | Right; re-derived here. The status cell adds that the countable case implies countable choice, by an argument after Kelley on factors Aₙ ∪ {∞} [M-here, one agent], and that the unprovability of countable choice in ZF was not read. |
+| MD-16 | overstated, minor | Saying the search found no limit point compactness misleads: at the pin it appears through accumulation points, characterising countable compactness in T₁ spaces. | accepted | Right, and compact sets have such a lemma too. The sentence now says Mathlib has no definition of it, and that the property appears as a consequence of compactness and countable compactness, citing three declarations read at the pin. |
+| MD-17 | unsupported, minor | The five faded stages and their interval-arithmetic checks are not printed, so the claim that they can be rule-checked cannot be verified from the report. | accepted | Right. 3.4 now says the stages are designer D6's, the first two on a strip [0, 1/20) instead of M, not printed and not re-checked, and rule-checkable only on the designer's account. 3.8's sitting row now says the same. |
+| MD-18 | unsupported, minor | Item 8's Lean skeleton is not printed, has no key and was never compiled, yet it is counted among the twelve items and in the formal tier. | accepted in part | In part. The skeleton exists in designer D3's text, uncompiled, so the item is not empty. Item 8 now says it is D3's and not printed, and describes what it does; 3.5 says item 8 is printed only as a description. |
+| MD-19 | inconsistent, minor | The 'Cycles' sentence on Heine–Borel describes a chain, not a cycle; the cycle is thm-closed-box as a special case of thm-heine-borel, whose proof cites it. | accepted | Right. The sentence now reads 'thm-closed-box is stored as a special case of thm-heine-borel, whose folded proof cites thm-closed-box'. |
+| MD-20 | overstated, minor | 'The tube at 0 is what the compactness of X supplies' credits compactness with the wrong object: the tube comes from M; compactness makes finitely many tubes suffice. | accepted | Right. The sentence now reads 'Because 0 is a point of X, 𝒲 must cover the slice at 0, and here only M does; its tube absorbs every narrow tube near 0'. |
+| MD-21 | overstated, minor | For continuous f on compact K, uniform continuity passes to unions of subsets by Heine–Cantor itself; what fails is a direct proof of the union clause. | accepted | Right. Now: 'the union clause cannot be verified for uniform continuity on a set without the theorem itself'. |
+| MD-22 | unsupported, minor | Item 7's tolerance may accept (δ, 1/δ), which lies on the boundary /x/ = δ; the item does not say which condition carries the tolerance. | accepted | Right. The check now reads '/x/ < δ strictly and xy = 1 within a tolerance (Q76); the likeliest wrong answer, (δ, 1/δ), must fail'. |
+| SO-12 | inconsistent, minor | The regeneration claim in 3.8 is tagged [assumed, not read; field A], but section 8.5 has no row for it, breaking the legend's promise in 1.3. | accepted | Right. The tag in 3.8 is correct; what is missing is a row in 8.5, which lies outside this batch's files. The orchestrator is asked to add it. |
+| SO-14 | unsupported, minor | 'A slogan most sources teach' is a count nobody made; section 8.6 ties the slogan to Tao, Escardó and, at second hand, Hewitt. | accepted | Right. The cell now reads 'a slogan stated by Tao and by Escardó, each in his own words, and at second hand by Hewitt'; 'own words' because the testimony check found Tao writes 'similar to finite sets'. |
+| QU-13 | missing, needs correction | No question asks whether techniques may require techniques and whether their order is editorial, computed or absent; Q111 covers statements only. | accepted | Right. Added Q161: may a technique's must-know list name techniques, and is their order drafted by an editor, computed from tagged proofs, or not kept. 3.7 cites it; citing it in F5 is outside this batch. |
+| QU-14 | wrong, minor | The imported holding of '[0, 1] is compact' cites Q41, on non-logical prerequisites, which does not ask it; Q153 and Q05 are nearer. | accepted in part | In part. Q41 was wrong; it now cites Q05 and Q153. Q05 asks how the layer without units is recorded; Q153's options decide whether a need with no unit can carry a holding. No new question: the two carry both halves. |
+| QU-15 | wrong, minor | The guess that the picture precedes the proof cites Q117, on the default first work on a proof; Q140 is the question on where an explanation goes. | accepted | Right. Step 3 now cites Q140. |
+| QU-16 | inconsistent, minor | Step 7 says no cited question asks how many examples serve one role and which comes first; Q134 asks exactly that. | accepted | Right. Step 7 now reads 'guess: one failure, and this one (Q134)'. |
+| QU-17 | wrong, minor | Step 4's guess, the lemma inside the lesson and before the citing proof, cites Q44 and Q112, which do not ask it; Q139 and Q140 are nearer. | accepted in part | In part. Added Q139 (Q139) and Q140. Q44 (one proof or several in a lesson) and Q112 (a proof read above an unread lemma) each cover part, so they stay. Adding the lemma's order to Q140's options is outside this batch. |
+| QU-23 | missing, minor | 'Agents wrote every unit and nobody reviewed any' cites only Q101; the assumptions are also Q136 (who writes) and Q100 (review budget). | accepted | Right. Now '(assumed; Q136, Q100, Q101)', Q136 printing as Q136. |
+| QU-24 | wrong, minor | D3's facet table cites Q79, on the grain of an entry, but Q142 is the question on which facets each kind of unit has. | accepted | Right. Now '(assumed; Q142, and Q79 for the grain)'. |
+| QU-25 | missing, minor | No question covers facets for refuted claims, principles or connections, whose three levels 3.6 set; Q142 names four kinds only. | accepted in part | In part. Both sentences now cite Q142, with Q07 and Q09 for refuted claims and the principle, and Q33 for connections. Widening Q142's wording, in the fold list, is outside this batch; no near-duplicate question was added. |
+| QU-35 | missing, minor | R21 also fixes what a technique unit holds (slots, cue, outline, failures); Q30 and Q124 cover only its name and words, and no question asks the schema. | accepted | Right. Added Q162: what a technique unit holds, how many slots it has, and whether slots are fixed per technique or set at each use. R21 cites it. |
+| CR-27 | missing, minor | The report cites "the ticket" without identifying it or quoting its list. | accepted | Right. Section 3's introduction now names the ticket (issue 11 of the project's tracker) and quotes its list and its hard case. |
+| CR-32 | inconsistent, minor | 'Seven errors surfaced only by redoing the mathematics and following links' contradicts the table above, where one was found by reading the wikitext. | accepted | Right. Now 'seven errors surfaced by redoing the mathematics, following links and reading the wikitext'. |
+
+### 7.6 Objections to the verdicts
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| FB-35 | inconsistent, needs correction | Only 'broke as written' is defined, its definition also fits 'needs sharpening' rows, and nine other verdicts are undefined, so the vision's stopping test cannot be applied. | accepted | Section 6 now defines six verdicts and uses no others. 'Needs sharpening': the sentence stands once a named term is defined; 'broke as written': words must change. Every row was regraded and names its term or words and the run's assumptions. |
+| FB-36 | inconsistent, needs correction | The H1 row says only 'illuminates' failed; 3.5 and 3.6 say producing stops at following and rebuilding under R18; F6 said two senses failed: three accounts. | accepted | H1 row rewritten to match 3.5 and the revised F6: first sense up to following and rebuilding (producing judged only, R18); second, logical use yes, 'illuminates' and unprompted connection no; third yes. The summary's 'two of H1's senses' is flagged. |
+| FB-37 | overstated, needs qualification | 'Needs false statements as things' is not shown: seven of thirteen neighbours are true, refutations fit as negated theorems, and the earlier schema's 'illuminates' as reinterpretation gives checkable reasons. | accepted | H1 row now says the third sense needs refutations, as negated theorems or a kind of their own, beside true neighbours (seven of thirteen survive), and that only the mathematical half of a reinterpretation link can be checked (Q35). |
+| FB-38 | wrong, needs correction | H3's 'where else' clause was applied in 3.7 under R10 and R11; 'about twenty moves' assumes every move is a technique; that is needs sharpening, not broke. | accepted | H3 regraded 'Needs sharpening': the clause applied once moves were chosen as techniques (R10, R11), and the panel then held nothing beyond this theorem; 'about twenty tags' is attributed to designer D4's reading that every move is one. |
+| FB-39 | wrong, needs correction | H4's failures are misattributed: technique-as-theorem breaks P5; the ultrafilter lemma is a theorem; example uses are connections; ideas are H6's groupings; refutations are negated theorems. | accepted | H4 regraded 'Needs sharpening' ('small'; where hard cases go). The row says each hard case fit only by a choice H4 does not make (R5, R6, R7, R9) and that technique-as-theorem breaks P5. 3.1's 'kinds H4 lacks' is flagged. |
+| FB-40 | inconsistent, needs correction | The H5 row reports only the first clause; 'each idea many explanations' was not shown (F11) and 'within reach' is undefined (F4). | accepted | H5 now has a verdict per clause: held up and goes further for many proofs with their prerequisites; needs sharpening for 'explanation' (F11, Q58) and 'within reach' (R13, Q37, Q156). |
+| FB-41 | inconsistent, needs correction | The H8 row says nothing tested finding a new proof, yet the session reconstructed three proofs absent from the sources read, one cheapest on seeds. | accepted | H8 row now says agents reconstructed three proofs found in no source read (textbooks unread), one cheapest on seed guesses, none reviewed, and nothing says what admits a new proof (Q122, Q123, Q42). Only a contribution to research went untested. |
+| FB-42 | unsupported, needs correction | 'Held up' for H13 rests on nothing reaching 'held', an artefact of R18 and R19, and the row's own tensions call for sharpening. | accepted | H13 regraded 'Touched only': no course structure was tried, and the absence of completion follows from R18 and R19. The row names the tension with P7's hours and H21's dates. |
+| FB-43 | inconsistent, needs correction | The H14 row says target-down study was not designed, but 3.8 holds a descent written for this report that met three undecidable points. | accepted | H14 row now says no designer built it, and that a naive descent written for this report, not attacked separately, met three points it could not decide (Q44, Q45, Q05, Q112) and left the profile unchanged (R15). |
+| FB-44 | overstated, needs qualification | H15's empty clause comes from R13, which counts no technique or background; a rule counting techniques would not empty it, so 'broke as written' is unjustified. | accepted | H15 regraded 'Needs sharpening': the row says the clause decided nothing under R13, and that a rule asking more of a proof's citations or counting A′'s technique would make it decide (Q37), as the revised F4 says. |
+| FB-45 | overstated, minor | No sitting was run, so 'free choice worked in the sitting' claims an outcome for a description. | accepted | H19 row now says free choice could be written into the described sitting (two overrides) and that no sitting was run. |
+| FB-46 | overstated, needs correction | H20's failure depends on unruled P3; H25 allows a paid judge of unknown reliability; 'against P3' is a conflict; what remains is no standard of rigour. | accepted | H20 now reads: in conflict with P3 for proofs in free prose, if entering one belongs to an ordinary sitting (H25, Q93); needs sharpening for the standard of rigour. Technique recognition failed without a model; other approaches were untried. |
+| FB-47 | overstated, needs correction | Judging a typed proof needs live AI only for free prose; help was never designed; P3's 'ordinary sitting' and H25 allow an exception; 'broke against H20' is a conflict. | accepted | P3 regraded as a conflict with H20 for free prose, conditional on Q93. The row says a formal check needs no AI but needs Lean (Q127), help was not designed (Q118), and P3 with H25 leaves a paid sitting open. |
+| FB-48 | unsupported, needs qualification | 'One reviewer' is the earlier model's premise, not the vision's or a finding; P4's verdict should rest on 'machine-checked' covering eight different claims. | accepted | P4 row now says 'with one reviewer, as the earlier model and designer D5 assumed; the vision fixes no number'. Under the new scale P4 is 'needs sharpening' (what a state is a state of; Q101), resting on the eight claims. |
+| FB-49 | inconsistent, needs correction | 'Held up' for P6 contradicts the H1 row on 'illuminates' and is generous: no reason was machine-checked and 'no connection is known' erred two times in three. | accepted | P6 regraded 'Needs sharpening': reasons written for every connection, none machine-checked, six types needing their own form, only half of an 'illuminates' reason checkable, and two of three 'no connection' entries wrong. |
+| FB-50 | overstated, needs qualification | Estimates were made and used, so P7 still applies; cut-dependence rests on two hands' guesses; the date clash is with H21; 'broke for lack of hours' is undefined. | accepted | P7 regraded 'Needs sharpening (what hours measure); in conflict with H21 for dated targets'. The cut-dependence claim is gone; the row says seed estimates were used and designers took them to measure different things (Q46). |
+| FB-51 | overstated, needs qualification | 'Held up' for P8 rests on thin evidence: nothing compiled, 23 Tau Ceti files searched, the cover form is a Mathlib theorem, the rationale untested, upstream contribution ignored. | accepted | P8 regraded 'Touched only'. The row states the search scope (Mathlib by name and conclusion; 23 of 49,848 Tau Ceti files), that Mathlib holds the cover form as a theorem, nothing was compiled, and upstream contribution (H10) was not weighed. |
+| FB-52 | overstated, needs qualification | P9's 'never' follows from the run's routes of statements and proofs and from R13; the finding concerns one definition of a route, not P9. | accepted | P9 regraded 'Needs sharpening (what a route contains)': the row says the result held under routes of statements and proofs with reach as in R13, and that counting techniques, or thickening, would change it (Q37, Q106). |
+| FB-53 | overstated, needs qualification | The H11 row names free books in the fallback and then ignores them; only its formal half defaults to filters, subsets and ultrafilters. | accepted | H11 row now says the formal half (Mathlib, Tau Ceti) defaults to filters, subsets and ultrafilters, that the owner's free books may pull the other way, and that which governs needs a ruling (Q104). |
+| FB-54 | overstated, minor | H27's 'full depth' is in scope: the case shows what full depth costs for one theorem; only sibling platforms and sync are out of scope. | accepted | H27 split: 'touched only' for full depth, with what it brought here (a folded cut of 46 units, section 5's questions, 56 neighbour cells, choice principles, an independent question); out of scope for sibling platforms and sync. |
+| CR-20 | inconsistent, needs correction | The H14 verdict denies the target-down mode was designed, though 3.8 holds a descent written for this report; 9.3 also calls that descent a sitting. | accepted | H14 now reports the descent and its three undecided points (Q44, Q45, Q05, Q112). Section 9 is outside this batch: the assembled draft of 9.3 still says 'a sitting', so the fix is passed to the orchestrator. |
+
+### 7.7 Objections to the list of decisions
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| SO-5 | inconsistent, minor | Q117 option (b) calls the self-explanation evidence one undergraduate study, recalled not read, though 8.5 records Hodds et al. 2014 as read in part, all three experiments. | accepted | Right. The source check read all three experiments in the accepted manuscript. Option (b) now reads: one paper of three experiments with undergraduates reading short number-theory proofs, read in part (8.5). |
+| SO-13 | unsupported, minor | Option costs in section 5 make learning claims without tags or pointers: a wrong argument remembered (Q56, Q114), reading passive (Q117), misjudging what helps (Q128, Q159 (then numbered Q160)). | accepted | Right. Tagged Q56 (a), Q114 (a) and Q117 (d) [assumed, no source located; fields A, B]; Q117 (a) [assumed, not read; field A]. Pointed Q128 (b) to 8.5, and Q159 (d) to Roy et al. 2017 and Fuller et al. 2011. |
+| QU-1 | inconsistent, needs correction | The top weight is defined as no end-to-end design being writable until answered, yet section 3 wrote one, assuming six blocking answers and leaving eight open. | accepted in part | Right. 5.1 now defines it: much of the design depends on the answer, and section 3 passed each only by assuming one or leaving its part empty. Not re-graded, for want of a test; Q79, Q136 and Q153 keep their weights, and 5.1 says so. |
+| QU-3 | missing, needs correction | Q26 has no Designers differed line, though 3.7 and the critic record a three-way split on when the technique is named. | accepted | Right; the fourth layer marked the critic's contradiction covered without carrying it. Added: the technique designer names it at first meeting, the explanations designer after one earlier proof, the routes designer and the run (R12) after two contexts. |
+| QU-4 | missing, minor | Q25 has no Designers differed line, though 3.7 records how the taggings split: two places, four proofs, five places, the run's four proofs. | accepted | Right. Added the split from the critic's contradiction and 3.7: the units designer tagged two places, not the preimage lemma; the making designer four proofs; the technique designer five places, the preimage lemma among them; the run four proofs (R11). |
+| QU-5 | missing, minor | Q24 has no Designers differed line, though two designs took opposite sides on listing contexts with no proof held, and only the owner is to rule. | accepted | Right. Added: the technique designer allowed such a context only where a reviewed outline exists; the routes designer showed a learner four analysis contexts with no proof held. The owner now sees both positions. |
+| QU-6 | missing, minor | Q19 has no Designers differed line, though designers disagreed on which declarations count as the technique, which decides every uses-technique edge. | accepted | Right. Added the three positions: the units designer linked the tube lemma to the technique by a connection; the technique designer counted citing IsCompact.induction_on as use and citing the tube lemma as not; the making designer named two other declarations. |
+| QU-7 | missing, minor | Q21 has no Designers differed line, though the measurement and technique designers drew the technique's boundary differently on the same two statements. | accepted | Right. Added the split on attaining a supremum and on decreasing closed sets. The arose line no longer calls the two decoys wrong outright: it says one designer withdrew them as wrong. |
+| QU-8 | missing, minor | Q70 omits the observed split between two designers behind 'no agreed boundary', so it reads as a hypothetical worry. | accepted | Right. Added the split, as for Q21. The arose line now says the decoys were instances on the measurement designer's reading, a slip that 3.7's error list had already named. |
+| QU-9 | missing, minor | Q46 has no Designers differed line, though one designer multiplied the seed minutes by three and another added them as they stood. | accepted in part | Added: the routes designer multiplied the retired minutes by three, to a first unaided reproduction; the making designer added them as they stood. The split of one 25-minute figure is left out: it is seed arithmetic, which the report does not print. |
+| QU-10 | inconsistent, minor | the entry then printed as Q155 (what a learner was shown) duplicates Q144 (what is recorded on reading an explanation): same three options, different weights and routes. | accepted | Right. Merged into Q144, which now covers reading and being shown or told. It takes the later entry's weight (cueing depends on it), route (prototype, then owner ruling), H3 and field A. Printed numbers after Q154 fell by one; numbers quoted by the skeptics above Q154 refer to the old numbering. |
+| QU-11 | wrong, minor | Q76 should name fields G (exercise design) and E, and bear on P3, H22 and H20 rather than H19. | accepted in part | Added G, since checking typed answers is exercise design, and P3 and H22: no live judge, and what the check writes. Kept H19, since typed entry is interface. Not added: E, which does not cover computer algebra, and H20, which concerns entered proofs. |
+| QU-12 | inconsistent, needs correction | Q105 bundles the own-words pipeline with the content licence, a question of law that the vision statement puts out of scope and no field can answer. | accepted in part | Right that the licence is law. Restored the merged record's out-of-scope note, which shortening dropped: owner ruling with legal advice, no field can answer it. Not split, since a licence entry would need a field and the licence is one option for the pipeline. |
+| QU-18 | inconsistent, minor | Q78 omits field L, though 3.6 tags the implicit-repetition claim it cites 'fields L, F'. | accepted | Right. L added to Q78. The L row of 5.14 is computed from the entries and now lists it. |
+| QU-19 | missing, needs qualification | No question asks what AI spending per unit authored and per learner act is admissible under H25 and P3, though one design fixed part of it silently. | accepted | Right; no existing question asks it. Added Q165: what AI may cost per unit authored and per learner act under H25 and P3, and how that is estimated before use. Four options; fields H and K. No seed figure is printed. |
+| QU-20 | overstated, minor | Q85 states the seed figure 'well under a minute per cluster' as a premise of the question itself. | accepted | Right. The question now asks how large the entrance examination is, and how a profile is filled for the clusters it cannot reach. The seed figure stays in the arose line, marked as assumed. 5.1 says such rewordings were made. |
+| QU-21 | overstated, minor | Q102 says Mathlib proves the theorem 'by ultrafilters only'; 3.9 says only that searches by name and conclusion found no other proof. | accepted | Right. The arose line now reads: searches of the pinned Mathlib by name and conclusion found the theorem proved only by ultrafilters (a proof under another name would escape them), as 3.9 says. |
+| QU-22 | unsupported, minor | Q71 option (c) cites seven errors in fifty human-written pages: a figure given nowhere else, without its caveat, and bearing on authorship, not review. | accepted | Right. The count came from unsampled reading of about fifty pages and passages, and bears on authorship. The cost now reads: reviewer minutes nobody budgeted (Q100), and a reviewer's command of the material nobody checked (Q137). |
+| QU-26 | inconsistent, minor | Q150 overlaps Q02 (rectangles) and Q03 (the n-factor form) with no cross-reference, so rectangles may be ruled on twice. | accepted | Right that they overlap with no cross-reference. Q150's arose line now says its two-factor half overlaps Q02 and its n-factor half Q03. Not folded into Q02, which asks about the characterisations of a concept, not the construction of a product. |
+| QU-27 | overstated, minor | Q98 asks what a passing Lean item evidences, which 3.5 already answers; the open decision, how to constrain formal items, is left implicit. | rejected | 3.5 states what the check shows. The question asks what the profile may credit on a pass, which is undecided. Option (a) credits the statement only; (b) and (c) are the restricted environment and term audit proposed. The decision is explicit in the options. |
+| QU-28 | overstated, minor | Q53's 'every use of a theorem needs new units' generalises from the cut's single use of the theorem. | accepted | Right. The question now says 'when a use of a theorem needs new units', and the arose line says 'on the cuts drawn, every use of the theorem needed new units'. |
+| QU-29 | inconsistent, minor | Q90 is answered by the run, since item 12 writes 'reported'; its conflict line misstates one designer; the open part is moving beyond 'reported'; Detail understates it. | accepted in part | The run assumed an answer and did not settle it (R18 cites Q90). The rest accepted: the question asks about moving beyond 'reported'; that designer let self-assessment write only 'reported'; the weight is now changes the design, since R18's 'seen once' rests on it. |
+| QU-30 | overstated, minor | Q43 is weighted Detail though R16, item 2's key, nine cells of the neighbours table and finding F10 depend on it. | accepted | Right. R16 rests on it, and it decides whether exercise keys and lessons may use witnesses beyond reach. Weight raised to changes the design; 5.1 notes the weights raised at revision. |
+| QU-31 | inconsistent, minor | 5.1 says no field is expected to settle any question alone, yet Q76, Q87 and Q105 each name one field. | accepted in part | Right as worded. The sentence now reads: most questions name more than one field; where several are named, none is expected to settle the question alone. Q76 gains G (QU-11). No field was invented for Q87 or Q105. |
+| QU-32 | inconsistent, minor | Q113 option (d) says 'five different sets' while the entry's conflict line and 3.2 give four. | accepted | Right; nothing read identifies a fifth set. Option (d) now says 'four different sets for the theorem', matching the conflict line and 3.2. |
+| QU-33 | inconsistent, minor | Q74 says the worked example was faded in six stages; 3.4 and 3.8 say five. | accepted | Right. The designer's sequence runs F0 to F5, where F0 is the full example, read. The arose line now says 'faded in five stages after the full worked example'. |
+| QU-34 | unsupported, minor | Q135's claim that one source changed a tag's wording while its dependants did not follow carries no name, date or evidence grade. | accepted | Right. The arose line now names it: the Stacks project reworded Definition 5.12.1 in 2021, from 'a finite refinement' to 'a finite subcover'; Lemma 5.12.15 and Theorem 5.14.4 kept the old words; the two are equivalent. Tagged [O], one agent's reading. |
+| QU-36 | inconsistent, minor | Q41 option (b) rests on an owner ruling that is not cited; if it stands, Q41 should be narrowed to advice versus profile. | accepted in part | Cited the 27 November record in option (b). Not narrowed: the record rejects only 'abstraction after several instances' as a gate. Whether a measure of proof experience may gate, the question's other example, is not ruled. |
+| QU-37 | missing, minor | 5.14 routes questions only by field, so the two design questions the owner marked critical are not told which questions are theirs. | accepted in part | Right that nothing routed them. 5.1 now names the two design questions and points to 5.11 and 5.9, with Q90, Q43, Q86 and Q87 from other themes. Rows in 5.14 need a change to the build script, left to the orchestrator. |
+| QU-38 | overstated, minor | The contents line says 5.14 indexes by how each question could be settled, but it lists only owner-only and prototype questions. | accepted | Right. 5.1 describes 5.14 exactly, but the contents line overstates. The fix is in the contents file, outside this batch: '5.14 indexes by field, and lists the questions needing only an owner ruling or a prototype'. |
+
+### 7.8 Objections to sources, conventions and method
+
+| id | kind, weight | objection | response | answer |
+|---|---|---|---|---|
+| MP-11 | inconsistent, minor | Dan Ma's post is printed 'read in full', though the source check read it only in part because its formulas are images; the report hides the downgrade. | rejected | Rule 8.1 keeps the fuller reading when notes and check differ. The gathering note correctly quotes the post's counterexample, y < 1//x/, found only in the formulas' image alt text, so the formulas were legible to it. The status stands. |
+| SO-6 | inconsistent, minor | Mynard's read-status omits Lemma 25 and its remark, the passage behind the one-compact-factor cells of 3.10, and 'Used for' omits that use. | accepted | Right; the check read Lemma 25 and the remark after it. The 8.3 row now lists the abstract, the opening of Section 2, Corollaries 5–7, Lemma 25 and its remark, and adds the one-compact-factor use for Mynard. |
+| SO-7 | overstated, needs qualification | The Tall–Vinner row states 'typical pictures mislead' unqualified; the paper concerns concept images, and the link to typical examples is the authors' untested conjecture. | accepted | Right, as the learning-science check also says. The row now reads 'Typical examples mislead: conjectured, not tested (concept images, not pictures alone)', on limits and continuity, by questionnaire. |
+| SO-8 | unsupported, minor | Fyfe 2014's population comes from Fyfe–Nathan 2018, absent from section 8; the review is graded C while Kalyuga's review is T; Kaminski's population is second hand. | accepted | Right. Fyfe 2014 is now T, a review naming no population in its abstract. Fyfe–Nathan 2018 (read in part, postprint) is added as the source of the fading populations. Kaminski's population is marked second hand, also in 8.7. |
+| SO-9 | overstated, minor | The Skycak row's 'school to early-university procedures' hides its claimed graph to university and two proof-based courses; the status names whole chapters, not the pages read. | accepted | Right, per the check. The row now says: the maker's account of a graph from grade 4 to university, mostly procedural, claiming two proof-based courses that nothing read describes. The status lists the pages read. |
+| SO-10 | criterion not met, minor | Several 8.5 rows give fewer read-statuses than sources, so the status of each source cannot be read off. | accepted | Right. Every 8.5 row with several sources now names each source once against its own status, taken from the two learning-science checks; 8.1 states the convention. |
+| SO-11 | criterion not met, minor | Bare [O] tags in 3.9, F5 and F9 name no population, against 1.3's rule; they observe texts, not people. | accepted | Right. Section 1.3 now defines '[O: documents read; no people studied]' for observations of texts and of this session's error log, and says a bare [O] means the same. Relabelling the tags in sections 3.9 and 4 is left to those files. |
+| SO-16 | inconsistent, minor | 8.5 says none of its rows is a finding and all are design assumptions, yet F7 and F13 use these sources as graded evidence. | accepted | Right. The 8.5 lead now says none is a finding about how people learn, each row is a claim the design leaned on from memory, and F7 and F13 also use some of the sources as graded evidence. |
+| SO-17 | missing, minor | 8.5 links versions of record, but several were read as preprints, manuscripts or online-first versions, and 8.1 never says a status may refer to another copy. | accepted | Right. 8.1 now says a status refers to the copy read and names it. Marked: Hodds, Inglis–Alcock and Cepeda (manuscripts); Inglis 2013, Mejía-Ramos 2012 and Cosyn (preprints); Rohrer 2015 (online-first); Fyfe–Nathan (postprint). Renkl 2000 is labelled the report. |
+| SO-18 | overstated, minor | Gowers 2007's 'Used for' label, 'sameness of proofs has no test', overstates a post that calls the question hard and asks readers for examples. | accepted | Right; F2's 'no agreed test' is the defensible wording. The 8.6 label now reads 'sameness of proofs hard to define; no agreed test'; the status already says the comments were not read. |
+| CR-1 | criterion not met, needs correction | Section 7 is empty while the report says in seven places that the attack happened and is answered. | accepted | Right; the first commit preceded the attack by design. Section 7 now prints every objection with its answer, keyed by finding and target. |
+| CR-18 | criterion not met, needs qualification | 1.1 and the summary say section 5 lists every decision that could not be made, yet fourteen of seventeen parts of an end-to-end design were not attempted. | accepted | Right. 1.1 now says section 5 lists every decision met along one chain, for one cut and one learner, and that fourteen parts, listed in section 3's introduction, were not attempted. The summary is outside this batch and is flagged. |
+| CR-21 | inconsistent, minor | The contents list says 'Findings F1 to F12' and section 4 says 'All twelve', but there are thirteen findings. | accepted | Right, and already corrected after the attack: sec-toc.md now reads 'F1 to F13' and section 4's introduction 'All thirteen'. Neither line is in section 1, so nothing changed here. |
+| CR-22 | criterion not met, needs qualification | Section 9.4's "therefore" reads as if the own-branch criterion were met. | accepted | Right. 9.4 now says plainly that the criterion is not met as worded, why, and that the own-name branch can be pushed on the owner's word. |
+| CR-26 | unsupported, needs correction | 8.5 shares one status per unstated source group and some rows have fewer statuses than groups; F2 uses 'read', not one of the five defined words. | accepted | Right. 8.5 now gives every source its own named status, and 8.1 states the convention. F2's '(2009 preprint, read)' should say 'read in full', as 8.3 does; that line is in section 4, so the orchestrator is asked. |
+| CR-29 | criterion not met, minor | The vision statement does not number its proposals, so P1–P9 is this report's own numbering, and a synthesis collecting by number may gather the wrong findings. | accepted in part | Right that the numbers are this report's own: 1.2 now says so, dates the list read, and asks readers to match a P by its text. Numbering the proposals in the vision statement or index belongs to the orchestrating session; flagged. |
+| CR-33 | privacy, minor | Mentioning the usage limit and the exact start time touches the account; the owner may not want them public. | accepted | Accepted in substance: the exact start time is removed. The usage limit stays, without account details, because the vision statement asks the first reports to show what a report costs. |
+| CR-34 | missing, minor | 9.1 presents the run as uniform, but the orchestrating session changed model after the restart. | accepted | Right. 9.1 now says, without naming any model, that after the restart the session and every agent ran on a different model, and which sections were written on each. |
+
+### 7.9 Re-checks after the revision
+
+Two further agents read the report after the revisers had finished.
+
+**Mathematics.** One re-derived every passage of mathematics that the revision had changed, comparing each section file with its copy from before the attack. It found six problems; another agent re-derived and applied each.
+
+- The new example in 3.7 for "choosing the property" claimed that the union clause holds for uniform continuity on a set. It fails on a general space: x ↦ x² is uniformly continuous on {n : n ≥ 1} and on {n + 1/n : n ≥ 1} but not on their union. On a compact space it holds only as a consequence of the theorem being proved.
+- The new remark that the table of 2.2 records every use of excluded middle placed it wrongly for B1 and B2. It is now located in step 2 of the preimage lemma; the direct closed projection (B0) needs none.
+- 2.2 still called the re-bracketing map a homeomorphism after B2's needs were cut to "a bijection that carries closed sets onto closed sets". The text now says the homeomorphism is not used.
+- The reading of the retired node's second route was asymmetric: under either meaning of "proper" the node's route is B1 or B2 with the factors exchanged.
+- The count of B2's needs in 3.3 held only if the shift of brackets became a unit of its own; the condition is now stated.
+- A sample Lean item claimed to exercise the stored tube-lemma proof, which picks finitely many sets, while its skeleton picks a rectangle at every point. Its reach now says so.
+
+**Consistency.** The other agent checked the findings and verdicts against section 3 and against each other, sampled the revisers' claimed changes in the files, and listed stale cross-references. It found thirty-two problems. Twenty-one were applied by a further agent, one was declined with a reason (a citation of the question on study from a target down was judged still to fit), and the session applied the ten that concerned the summary, the contents, section 9 and the build. The largest was that the summary had not yet been revised at all, and contradicted F2, F3, F5, F6, F7, F9 and F10.
+
+Neither re-check was itself attacked.
 
 ## 8. Sources and what was read
 
@@ -2300,6 +2716,8 @@ This section is written after the attack round. Until then it is empty.
 - Kind: controlled study [C], observation [O], expert testimony [T], our own inference [I]. Texts that state mathematics studied nobody.
 - Who was studied: school pupils, undergraduates, mathematicians; anything else is named.
 - Gathering notes read on 29 November 2026, source checks on 30 November. † marks a status raised by a check that read more; where the notes read more, theirs stands.
+- In 8.5 each source has its own status. Where a row has more than one source, each status names its source.
+- Where the copy read was a preprint, an author manuscript, a postprint or an online-first version, the status refers to that copy and says so. Other copies were the published article, or their version was not recorded.
 - Nothing was compiled: Mathlib and Tau Ceti were read as source text at the commits named.
 
 ### 8.2 Formal libraries and the repository
@@ -2327,7 +2745,7 @@ M/ is https://github.com/leanprover-community/mathlib4/blob/6ebcce37335bcb6bca64
 | Escardó, preprint of 27 May 2009, https://arxiv.org/abs/2001.06050 | whole | read in full † | the same equivalence (Lemma 2.4); two-line product proof; his view [T] |
 | Escardó (2004), https://www.cs.bham.ac.uk/~mhe/papers/entcs87.pdf; Escardó–Heckmann (2001), https://ncatlab.org/nlab/files/EscardoHeckmann-TopologiesOnFunctionSpaces.pdf | §0.5, ch. 7, parts of 8–9; §4 to Lemma 4.4 | read in part | "routine unwinding"; the "generic argument" |
 | Lipparini arXiv:1303.0815; Blass arXiv:math/9405202; van Mill, https://staff.fnwi.uva.nl/j.vanmill/Collections/eric.pdf; Nyikos, https://people.math.sc.edu/nyikos/pon.pdf; Monk, https://euclid.colorado.edu/~monkd/cont_card.pdf | §6; §§1, 4; questions 14–17; pp. 1–2; p. 1 | read in part | 𝔰, 𝔥 and sequential compactness |
-| Clementino–Tholen, https://tholen.mathstats.yorku.ca/files/2021/01/Kuratowski_Mrowka.pdf; Mynard arXiv:1002.3122; Noble arXiv:2102.10444; Piękosz–Wajch arXiv:1402.1286; Xu arXiv:2211.15027; Rodrigues et al. arXiv:2608.08943; Gardner, https://faculty.etsu.edu/gardnerr/5357/notes/ (Munkres §§26–28, 32, 41) | introduction; Corollaries 5–7; §0; Remark 4.12; Lemma 4.10; pp. 1–2; statements | read in part | test space; attributions; Engelking's and Munkres's numbers |
+| Clementino–Tholen, https://tholen.mathstats.yorku.ca/files/2021/01/Kuratowski_Mrowka.pdf; Mynard arXiv:1002.3122; Noble arXiv:2102.10444; Piękosz–Wajch arXiv:1402.1286; Xu arXiv:2211.15027; Rodrigues et al. arXiv:2608.08943; Gardner, https://faculty.etsu.edu/gardnerr/5357/notes/ (Munkres §§26–28, 32, 41) | introduction; abstract, opening of Section 2, Corollaries 5–7, Lemma 25 and the remark after it; §0; Remark 4.12; Lemma 4.10; pp. 1–2; statements | read in part | test space; attributions; Engelking's and Munkres's numbers; one compact factor for countable compactness, Lindelöf and pseudocompactness (Mynard) |
 | Dan Ma, https://dantopology.wordpress.com/2011/05/01/the-tube-lemma/ | whole | read in full | one compact factor |
 | Raman-Sundström, arXiv:1006.4131 | main text | read in full | history of the definition |
 | Clementino–Tholen (1996); Chernoff; Kelley (Duke 1950); Nachbin; Bredon; Sutherland; Novák | none | secondary summary only (nLab, Wikipedia, Escardó, ProofWiki, π-Base) | other proofs; attributions |
@@ -2354,35 +2772,37 @@ Resting only on textbooks cited from memory: "Kelley, chapter 5, Theorem 12" for
 
 ### 8.5 Learning science
 
-None of these is a finding of this report. Each is an assumption of the design, listed so that the reports on the fields can test it.
+None of these is a finding of this report about how people learn. Each row is a claim the design leaned on from memory, listed so that the reports on the fields can test it. F7 and F13 also use some of the sources as graded evidence.
 
 | Claim | Source | Kind | Who, on what | Status | Field |
 |---|---|---|---|---|---|
-| Worked examples then fading | [Sweller–Cooper 1985](https://doi.org/10.1207/s1532690xci0201_3); [Renkl et al. 2000](https://www.psycharchives.org/handle/20.500.11780/196) | C | pupils, undergraduates; procedures | abstract only; read in part (Experiment 1, methods of 2) | A |
+| Worked examples then fading | [Sweller–Cooper 1985](https://doi.org/10.1207/s1532690xci0201_3); [Renkl et al. 2000](https://www.psycharchives.org/handle/20.500.11780/196) | C | pupils, undergraduates; procedures | Sweller–Cooper: abstract only; Renkl 2000 (report): read in part (Experiment 1, methods of 2) | A |
 | Backward fading first | [Renkl et al. 2002](https://doi.org/10.1080/00220970209599510) | C | probably undergraduates; procedures | abstract only | A |
 | Expertise reversal | [Kalyuga et al. 2003](https://doi.org/10.1207/S15326985EP3801_4) (review) | T | not stated | abstract only | A, P |
-| Productive failure | [Sinha–Kapur 2021](https://doi.org/10.3929/ethz-b-000490417); [Kapur 2008](https://doi.org/10.1080/07370000802212669), [2014](https://doi.org/10.1111/cogs.12107) | C | mostly pupils; school concepts | read in part (not the study list); abstract only | A |
-| Concrete first, or abstract better: unclear | [Fyfe et al. 2014](https://doi.org/10.1007/s10648-014-9249-3); [Kaminski et al. 2008](https://doi.org/10.1126/science.1154659); [Trninic et al. 2020](https://doi.org/10.1111/cogs.12851) | C | children (equivalence); undergraduates (a three-element group) | abstract only; secondary summary only (via Trninic); read in part (to discussion 6.1) | O, A |
-| Typical pictures mislead | [Tall–Vinner 1981](https://doi.org/10.1007/BF00305619) | O | undergraduates; limits | read in full | B, O |
-| Self-explanation aids proof reading | [Hodds et al. 2014](https://doi.org/10.5951/jresematheduc.45.1.0062) | C | undergraduates; short proofs | read in part (all three experiments) | B, A |
-| Direct easier than contradiction: unclear | [Rabin–Quarfoot 2021](https://doi.org/10.1007/s40753-021-00152-x); [Leron 1985](https://doi.org/10.1007/BF00776741); [Brown 2018](https://doi.org/10.1016/j.jmathb.2016.12.010) | O; T | undergraduates writing proofs | read in part (review, methods, discussion); secondary summary only (Rabin–Quarfoot) | B |
-| Wrong examples remembered (no source) or helpful | [Große–Renkl 2007](https://doi.org/10.1016/j.learninstruc.2007.09.008); [Durkin–Rittle-Johnson 2012](https://doi.org/10.1016/j.learninstruc.2011.11.001) | C | level not stated (probability); pupils (decimals) | abstract only | A, B |
-| Outline beats prose: unclear | [Fuller et al. 2011](http://sigmaa.maa.org/rume/RUME_XIV_Proceedings_Volume_1.pdf); [Roy et al. 2017](https://doi.org/10.1007/s10649-017-9754-7); [Leron 1983](https://doi.org/10.1080/00029890.1983.11971184) | C, O | undergraduates reading proofs | read in part (sections 1–5.2); read in full; abstract only | B, M |
-| Several proofs deepen | [Rittle-Johnson–Star 2007](https://doi.org/10.1037/0022-0663.99.3.561), [2009](https://doi.org/10.1037/a0014224); [Levav-Waynberg–Leikin 2012](https://doi.org/10.1016/j.jmathb.2011.11.001) | C | pupils comparing solution methods | abstract only; read in part (introduction); abstract only | B, D, A |
-| Widening gaps (supports spacing only) | [Cepeda et al. 2006](https://doi.org/10.1037/0033-2909.132.3.354) | C | mostly young adults; verbal recall | read in part (not tables or theory) | A |
+| Productive failure | [Sinha–Kapur 2021](https://doi.org/10.3929/ethz-b-000490417); [Kapur 2008](https://doi.org/10.1080/07370000802212669), [2014](https://doi.org/10.1111/cogs.12107) | C | mostly pupils; school concepts | Sinha–Kapur: read in part (not the study list); Kapur 2008, 2014: abstract only | A |
+| Concrete first, or abstract better: unclear | [Fyfe et al. 2014](https://doi.org/10.1007/s10648-014-9249-3) (review); [Fyfe–Nathan 2018](https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/2c814639-f4c7-4091-a6eb-5e6e834bc546/content); [Kaminski et al. 2008](https://doi.org/10.1126/science.1154659); [Trninic et al. 2020](https://doi.org/10.1111/cogs.12851) | T; T; C; C | Fyfe 2014: not stated in the abstract; Fyfe–Nathan: children (equivalence), college students (a science simulation), in the studies it cites; Kaminski: undergraduates (a three-element group), second hand; Trninic: undergraduates not in mathematics (the same task) | Fyfe 2014: abstract only; Fyfe–Nathan: read in part (introduction, definitions, Hypotheses 1–2; postprint); Kaminski: secondary summary only (via Trninic); Trninic: read in part (to discussion 6.1) | O, A |
+| Typical examples mislead: conjectured, not tested (concept images, not pictures alone) | [Tall–Vinner 1981](https://doi.org/10.1007/BF00305619) | O | undergraduates; limits and continuity, by questionnaire | read in full | B, O |
+| Self-explanation aids proof reading | [Hodds et al. 2014](https://doi.org/10.5951/jresematheduc.45.1.0062) | C | undergraduates; short proofs | read in part (all three experiments; accepted manuscript) | B, A |
+| Direct easier than contradiction: unclear | [Rabin–Quarfoot 2021](https://doi.org/10.1007/s40753-021-00152-x); [Leron 1985](https://doi.org/10.1007/BF00776741); [Brown 2018](https://doi.org/10.1016/j.jmathb.2016.12.010) | O; T; O | undergraduates writing proofs | Rabin–Quarfoot: read in part (review, methods, discussion); Leron 1985: secondary summary only (via Rabin–Quarfoot, Alcock–Wilkinson); Brown 2018: secondary summary only (via Rabin–Quarfoot, a search snippet) | B |
+| Wrong examples remembered (no source) or helpful | [Große–Renkl 2007](https://doi.org/10.1016/j.learninstruc.2007.09.008); [Durkin–Rittle-Johnson 2012](https://doi.org/10.1016/j.learninstruc.2011.11.001) | C | level not stated (probability); pupils (decimals) | Große–Renkl, Durkin–Rittle-Johnson: abstract only | A, B |
+| Outline beats prose: unclear | [Fuller et al. 2011](http://sigmaa.maa.org/rume/RUME_XIV_Proceedings_Volume_1.pdf); [Roy et al. 2017](https://doi.org/10.1007/s10649-017-9754-7); [Leron 1983](https://doi.org/10.1080/00029890.1983.11971184) | C, O | undergraduates reading proofs | Fuller: read in part (sections 1–5.2); Roy: read in full; Leron 1983: abstract only | B, M |
+| Several proofs deepen | [Rittle-Johnson–Star 2007](https://doi.org/10.1037/0022-0663.99.3.561), [2009](https://doi.org/10.1037/a0014224); [Levav-Waynberg–Leikin 2012](https://doi.org/10.1016/j.jmathb.2011.11.001) | C | pupils comparing solution methods | Rittle-Johnson–Star 2007: abstract only; Rittle-Johnson–Star 2009: read in part (abstract, introduction); Levav-Waynberg–Leikin: abstract only | B, D, A |
+| Widening gaps (supports spacing only) | [Cepeda et al. 2006](https://doi.org/10.1037/0033-2909.132.3.354) | C | mostly young adults; verbal recall | read in part (not tables or theory; author manuscript) | A |
 | Testing beats restudy | [Roediger–Karpicke 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x) | C | undergraduates; prose | read in full | A |
-| Interleaving aids choosing | [Rohrer–Taylor 2007](https://doi.org/10.1007/s11251-007-9015-8); [Rohrer et al. 2015](https://doi.org/10.1037/edu0000001) | C | undergraduates (volume formulas); pupils (slopes) | read in full | A, G |
+| Interleaving aids choosing | [Rohrer–Taylor 2007](https://doi.org/10.1007/s11251-007-9015-8); [Rohrer et al. 2015](https://doi.org/10.1037/edu0000001) | C | undergraduates (volume formulas); pupils (slopes) | Rohrer–Taylor: read in full; Rohrer et al.: read in full (online-first version) | A, G |
 | Varied practice transfers: not checked | [Kerr–Booth 1978](https://doi.org/10.1177/003151257804600201) | C | children; throwing | abstract only | A, J |
 | Knowledge tracing | [Corbett–Anderson 1995](https://doi.org/10.1007/BF01099821) | O | programming students (Lisp rules) | read in part (model; not results tables) | G |
-| Adaptive placement | [Doignon–Falmagne 1985](https://doi.org/10.1016/S0020-7373(85)80031-6); [Cosyn et al. 2021](https://www.mheducation.com/content/dam/mhe/research/prek-12/essa-tier-4/aleks-practical-perspective-knowledge-space-theory.pdf) | T; O (makers) | pupils, college students; procedures | not read; read in part (sections 1–2, discussion) | G, F |
-| Reordering measures construction: unclear | [Poulsen et al. 2021](https://doi.org/10.1145/3446871.3469741); [Denny et al. 2008](https://doi.org/10.1145/1404520.1404532) | O | undergraduates; proofs, programs | read in full; abstract only | G, B |
-| Multiple choice tests comprehension: not checked | [Mejía-Ramos et al. 2012](https://doi.org/10.1007/s10649-011-9349-7), [2017](https://doi.org/10.1080/14794802.2017.1325776) | T; O | mathematicians interviewed; undergraduates, three proofs | read in part (sections 1–3, 5); abstract only | G, B |
-| Validity judged poorly | [Inglis–Alcock 2012](https://doi.org/10.5951/jresematheduc.43.4.0358); [Inglis et al. 2013](https://doi.org/10.1111/tops.12019); [Selden–Selden 2003](https://doi.org/10.2307/30034698), [Weber 2010](https://doi.org/10.1080/10986065.2010.495468) | O | undergraduates, mathematicians; short proofs | read in part (not eye movements); read in full; abstract only | B, G |
-| Math Academy's method | [Skycak, draft of 13 August 2026](https://www.justinmath.com/files/the-math-academy-way.pdf) | T (maker) | none; school to early-university procedures | read in part (chapters 2, 4, 5, 13, 17, 18, 29–30) | L, F |
+| Adaptive placement | [Doignon–Falmagne 1985](https://doi.org/10.1016/S0020-7373(85)80031-6); [Cosyn et al. 2021](https://www.mheducation.com/content/dam/mhe/research/prek-12/essa-tier-4/aleks-practical-perspective-knowledge-space-theory.pdf) | T; O (makers) | pupils, college students; procedures | Doignon–Falmagne: not read; Cosyn: read in part (sections 1–2, discussion; preprint) | G, F |
+| Reordering measures construction: unclear | [Poulsen et al. 2021](https://doi.org/10.1145/3446871.3469741); [Denny et al. 2008](https://doi.org/10.1145/1404520.1404532) | O | undergraduates; proofs, programs | Poulsen: read in full; Denny: abstract only | G, B |
+| Multiple choice tests comprehension: not checked | [Mejía-Ramos et al. 2012](https://doi.org/10.1007/s10649-011-9349-7), [2017](https://doi.org/10.1080/14794802.2017.1325776) | T; O | mathematicians interviewed; undergraduates, three proofs | Mejía-Ramos 2012: read in part (sections 1–3, 5; author's preprint); Mejía-Ramos 2017: abstract only | G, B |
+| Validity judged poorly | [Inglis–Alcock 2012](https://doi.org/10.5951/jresematheduc.43.4.0358); [Inglis et al. 2013](https://doi.org/10.1111/tops.12019); [Selden–Selden 2003](https://doi.org/10.2307/30034698), [Weber 2010](https://doi.org/10.1080/10986065.2010.495468) | O | undergraduates, mathematicians; short proofs | Inglis–Alcock: read in part (not eye movements; author manuscript); Inglis 2013: read in full (preprint); Selden–Selden, Weber: abstract only | B, G |
+| Math Academy's method | [Skycak, draft of 13 August 2026](https://www.justinmath.com/files/the-math-academy-way.pdf) | T (maker) | none; the maker's account of a graph from grade 4 to university, mostly procedural; it says two of its courses are proof-based, and nothing read describes them | read in part (contents; pp. 49–50, 69–80, 94–95, 121–122, 207–215, 247–256, 363–373, 375–381, 392, 402–403, 453–455) | L, F |
 | Relearning savings | [Ebbinghaus 1885](https://psychclassics.yorku.ca/Ebbinghaus/index.htm) | C | one adult; syllables | read in part (chapters 1, 7) | A, G |
-| A model judges proofs: no study of the pattern | [Mahinpei et al. 2026](https://arxiv.org/abs/2602.23635); [Dekoninck et al. 2025](https://arxiv.org/abs/2506.21621); [Mahdavi](https://arxiv.org/abs/2504.01995), [Petrov](https://arxiv.org/abs/2503.21934), [Zhao](https://arxiv.org/abs/2406.10268) | O | mostly machine-written proofs; undergraduates in two | read in full; read in part (results sections) | H, G |
-| Self-judgement poor | [Roediger–Karpicke 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x); [Rozenblit–Keil 2002](https://doi.org/10.1207/s15516709cog2605_1) | C | undergraduates (prose recall); people explaining devices | read in full; abstract only | A, G |
+| A model judges proofs: no study of the pattern | [Mahinpei et al. 2026](https://arxiv.org/abs/2602.23635); [Dekoninck et al. 2025](https://arxiv.org/abs/2506.21621); [Mahdavi](https://arxiv.org/abs/2504.01995), [Petrov](https://arxiv.org/abs/2503.21934), [Zhao](https://arxiv.org/abs/2406.10268) | O | mostly machine-written proofs; undergraduates in two | Mahinpei: read in full; Dekoninck, Mahdavi, Petrov, Zhao: read in part (abstract, results sections) | H, G |
+| Self-judgement poor | [Roediger–Karpicke 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x); [Rozenblit–Keil 2002](https://doi.org/10.1207/s15516709cog2605_1) | C | undergraduates (prose recall); people explaining devices | Roediger–Karpicke: read in full; Rozenblit–Keil: abstract only | A, G |
 | Recognising overstates producing | [Sangwin–Jones 2017](https://doi.org/10.1007/s10649-016-9725-4) | C | foundation students; algebra | read in full | G, A |
+| A learner fluent in a technique regenerates a proof from its statement, not by recitation | none named; the designer recalled mathematicians' own accounts | — | — | not read | A |
+| Reading a proof may be passive | none named | — | — | not read | A |
 
 ### 8.6 Expert testimony
 
@@ -2392,7 +2812,7 @@ None of these is a finding of this report. Each is an assumption of the design, 
 | Tao, Companion draft, https://www.math.ucla.edu/~tao/preprints/compactness.pdf (page not verified) | read in full | "similar to finite sets"; "local-to-global" is not a name |
 | Tao, *Compactness and Contradiction* draft, https://terrytao.wordpress.com/wp-content/uploads/2011/06/blog-book.pdf | read in part (section 4.3 opening; searches) | his phrase is the sequential argument |
 | Gowers (2010), https://gowers.wordpress.com/2010/09/24/is-the-tricki-dead/ | read in part (post; some comments) | why the Tricki stalled |
-| Gowers (2007), https://gowers.wordpress.com/2007/10/04/when-are-two-proofs-essentially-the-same/ | read in full † (comments not read) | sameness of proofs has no test |
+| Gowers (2007), https://gowers.wordpress.com/2007/10/04/when-are-two-proofs-essentially-the-same/ | read in full † (comments not read) | sameness of proofs hard to define; no agreed test |
 | Gowers (2025), https://gowers.wordpress.com/2025/09/22/creating-a-database-of-motivated-proofs/ | read in part (post only) | a catalogue by moves under way |
 | Lakatos, *Proofs and Refutations*, https://assets.cambridge.org/97811071/13466/toc/9781107113466_toc.pdf | read in part † (contents, excerpt, preface, index); mechanism secondary summary only ([Currie 1979](https://people.math.harvard.edu/~knill/graphgeometry/lakatos/currie.pdf); Wikipedia) | defining move, triggered by a counterexample |
 | Pólya, *How to Solve It* | secondary summary only (https://en.wikipedia.org/wiki/How_to_Solve_It) | not at this grain |
@@ -2415,24 +2835,26 @@ The 27 November record's caveats: Kerr–Booth stays abstract only, its summary 
 - One-agent proofs nobody checked: the choice-free proof in ZF; countable sequential compactness and its failure for {0, 1}^𝒫(ℕ); the Sorgenfrey and ω₁ arguments; one compact factor, including limit point compact. A critic checked four others.
 - Mathlib and Tau Ceti facts: read, not compiled; import closures from one parser; all design Lean and line estimates.
 - No ProofWiki tube-lemma page; the Stacks and Bradley–Bryson–Terilla licences.
-- Learning science at second hand: Kerr–Booth's beanbags; Kaminski's results; Brown's and Kapur's populations; Leron 1985; two 2026 benchmarks.
+- Learning science at second hand: Kerr–Booth's beanbags; Kaminski's results and population; the populations of the fading studies (through Fyfe–Nathan); Brown's and Kapur's populations; Leron 1985; two 2026 benchmarks.
 
 ## 9. How this report was made, and its limits
 
 ### 9.1 The run
 
-One cloud session wrote this report. It started on 29 November 2026 at 21:45 UTC and finished on 30 November 2026. The session orchestrated agents in rounds, read each round's output before starting the next, and wrote the summary, sections 1 and 4 to 7 and section 9 itself. The agents wrote the other sections; the session edited them. Every agent was told to read the vision statement and a sheet of corrections, and to change nothing in the repository.
+One cloud session wrote this report over 29 and 30 November 2026. The session orchestrated agents in rounds, read each round's output before starting the next, and wrote the summary, sections 1, 4 (with the help of the revision round), 6, 7 and 9 itself. Agents wrote the other sections, and the session edited them. Every agent was told to read the vision statement and a sheet of corrections, and to change nothing in the repository.
 
-| Round | What it did | Agents | Tokens used by agents | Wall-clock |
+| Round | What it did | Agents | Tokens used by agents | Running time |
 |---|---|---|---|---|
 | 1. Gather | Mathlib at the pinned commit; the proofs; the technique; the examples; other libraries. Each note ends with the decisions it showed could not be made | 5 | 2.2 million | 100 minutes |
 | 2. Design | Six designers, blind to one another (units, routes, measurement, technique, making, explanations); one agent merged their decisions; a completeness critic read all six | 8 | 2.8 million | 144 minutes |
-| 3. Draft and check | One agent fixed one cut, one learner and the run's assumptions; seven drafted the sections; five checked the mathematics, the Mathlib declarations, the claims from learning science and the expert testimony against sources; one compiled the sources; three folded every remaining undecided point into the list and shortened its entries | 17, nine of them run twice | 6.8 million | about 130 minutes of running, in two halves five hours apart |
+| 3. Draft and check | One agent fixed one cut, one learner and the run's assumptions; seven drafted the sections; five checked the mathematics, the Mathlib declarations, the claims from learning science and the expert testimony against sources; one compiled the sources; three folded every remaining undecided point into the list and shortened its entries | 17, nine of them run twice | 6.8 million | about 130 minutes, in two halves five hours apart |
 | 4. Integrate | Three agents reconciled every section with the source checks and with one another; one turned the writers' new decisions into list entries | 4 | 1.4 million | 42 minutes |
-| 5. Attack | (pending) |  |  |  |
-| 6. Revise | The session answered every objection (section 7) and made the changes; (pending) |  |  |  |
+| 5. Attack | Seven second agents attacked the assembled report: two on the mathematics, two on the findings and verdicts, one on sources, one on the question list, one on the acceptance criteria and privacy. They raised 213 objections | 7 | 2.1 million | 64 minutes |
+| 6. Revise | Six agents answered the objections in their part of the report and made the changes; one re-checked every changed passage of mathematics; one checked findings, verdicts and answers for consistency; two more applied what those two found. The session answered the objections to the summary and to this section, and read every answer | 10 | 2.9 million | 87 minutes |
 
-Round 3 was cut in two by a usage limit. Nine of its agents stopped before they finished, and the round was resumed about five hours later. Two of the stopped agents had already written complete files, and those were kept.
+Round 3 was cut in two by a usage limit. Nine of its agents stopped before they finished, and the round was resumed about five hours later. Two of the stopped agents had already written complete files, and those were kept. After the restart, the session and every agent it started ran on a different model from the one used before: rounds 1, 2 and the first half of round 3 on the first model, everything after on the second. So the findings were drafted on the first model and revised on the second, and the summary, section 5.1, section 7 and this section were written on the second.
+
+The report is assembled by a script from the section files and from structured records of the questions. The script also checks every question: it must end in a question mark, name at least one field A–P and at least one way to settle it, and cite only hypotheses that exist.
 
 ### 9.2 What this run tells the pilot
 
@@ -2440,10 +2862,10 @@ The vision statement lists four pilot questions that the first two reports settl
 
 - **Does the committed multi-agent setting work?** Yes, in this session. The setting took effect, and every round ran as a multi-agent workflow.
 - **Does a session's first workflow launch stall for approval?** No. No launch in this session waited for approval.
-- **May the orchestrating session push to the research branch?** Not tested: this was a report session, not the orchestrating one. See 9.4.
+- **May the orchestrating session push to the research branch?** Not tested: this was a report session, not the orchestrating one. This session did push to the research branch (9.4), and the push was not refused.
 - **How many sessions can run at once?** Not tested: this was one session. Within it, two workflows ran side by side, with up to about fourteen agents at once.
 
-Two further facts bear on the cost of a report. Agents in this one used about (pending) tokens over about (pending) hours of wall-clock time. And a usage limit stopped the run once for about five hours. A wave of reports run at the same time would meet that limit sooner.
+Two further facts bear on the cost of a report. Agents in this one used about 18 million tokens over about nine and a half hours of running time. And a usage limit stopped the run once for about five hours; a wave of reports run at the same time would meet such a limit sooner.
 
 ### 9.3 Limits
 
@@ -2451,30 +2873,13 @@ Two further facts bear on the cost of a report. Agents in this one used about (p
 
 **One theorem.** Every finding rests on one theorem in general topology, at one level. It is a theorem with several short proofs, one named technique, a closed-projection twin, and well-known neighbours. A theorem with one long proof, or a computational result, might break the design in other places.
 
-**Agents judging agents.** The second agents who attacked this report are the same kind of agent as those who wrote it, with the same blind spots. Their objections are answered in section 7, but no person has checked the answers.
+**One chain.** The design is end to end along one chain only. Fourteen parts of a whole design were not attempted; section 3 lists them. The decisions they hide are not in section 5 unless another part of the design met them. So section 5 lists every decision met, not every decision there is.
 
-**Parts of the design that nobody covered.** The completeness critic listed seventeen parts of an end-to-end design that no designer wrote. This report wrote naive versions of three: the lesson for the n-factor theorem (3.4), a sitting that starts from a target and works down (3.8), and one cut carried from the library record to review for one learner (section 3 as a whole). The other fourteen remain unwritten:
-
-- a lesson for a definition and for an example as a unit, beyond the short sketches in 3.4;
-- explanations of how one would find the theorem, and of what it is for;
-- worked examples for the proofs by closed projections and by ultrafilters;
-- hints designed as objects;
-- feedback after an answer, and the order and selection of items;
-- the engine that turns a profile and the library into the next sitting;
-- the profile as its owner sees it, in full, and in public form;
-- the first weeks of a learner at the starting point H12 names;
-- an upload worked through, as evidence or as target;
-- a run of the authoring pipeline, with compiled Lean and a timed review;
-- the cost of one judged proof or one tagged submission;
-- the desk: what is kept of a learner's own writing;
-- what happens after a failure below an item's listed targets;
-- a second cluster meeting the first and reusing a shared unit.
-
-Each of these hides decisions; section 5 lists those that could be named.
+**Agents judging agents.** The second agents who attacked this report are the same kind of agent as those who wrote it, with the same blind spots, and the answers in section 7 were written by agents and by the session. No person has checked either. Two pieces were written for this report after the design round and were not attacked separately from the rest: the lesson for the n-factor theorem (3.4) and the descent from a target (3.8).
 
 ### 9.4 Branch
 
-The ticket asks for the report on its own branch, and the vision statement says only the orchestrating session merges into `research/wave-1`. This session was told to push only to `research/wave-1`. The report is therefore one new file on that branch, and nothing else in the repository changed. A copy of the same commit is kept on a local branch of its own, ready to be pushed under its own name if the owner prefers.
+The ticket asks for the report "on its own branch", and the vision statement gives each report session a branch of its own, with only the orchestrating session merging into `research/wave-1`. This session was instructed to push only to `research/wave-1`. The report was therefore pushed there, as commits that add and then revise this file and change nothing else, on top of the branch's earlier history. The criterion "on its own branch" is not met as worded. The same commits exist on a local branch of the report's own name, which can be pushed if the owner says so.
 
 ## Appendix A. The proofs in full
 
@@ -2554,7 +2959,7 @@ Let Y be a compact space, X a space and C ⊆ X × Y closed. Claim: π_X(C) is c
 
 Steps 2 to 5 are A.1 with N = (X × Y) ∖ C. By Proposition 2.3, B0 could instead be deduced from A.1. Empty case: if Y = ∅ then C = ∅, and the steps hold with n = 0 and U = X.
 
-Uses: the definitions of a closed set, a closed map, the product topology and a compact space; (R), (F), (O). No choice principle. Closed sets are handled through their complements.
+Uses: the definitions of a closed set, a closed map, the product topology and a compact space; (R), (F), (O). No choice principle. Closed sets are handled through their complements; no step needs excluded middle.
 
 ### A.6 The preimage lemma (PL) and proof B1
 
@@ -2583,7 +2988,7 @@ Empty cases. An empty fibre gives 𝒰_b = ∅, W = ∅ and V = B ∖ f(E), whic
 
 With a compact subset K ⊆ X in step 3, the same four steps show that K × Y is compact.
 
-Uses: the definitions of A.5, and of a compact subset, an image and a preimage; A.5; PL; steps 1 and 2 of A.2. No choice principle.
+Uses: the definitions of A.5, and of a compact subset, an image and a preimage; A.5; PL; steps 1 and 2 of A.2. No choice principle. Step 2 of PL uses excluded middle, through complements.
 
 ### A.7 The converse (S9) and proof B2
 
@@ -2610,7 +3015,7 @@ Notes. T is the set Y with one point added, not a one-point space; every subset 
 4. The projection π_Z : Z × (X × Y) → Z equals q ∘ p ∘ α. A composite of closed maps is closed, so π_Z is closed.
 5. Z was arbitrary. By S9, applied to the space X × Y, X × Y is compact. ∎
 
-B2 never handles a cover of X × Y. It uses A.5 twice, over base spaces that are arbitrary, where A.2 uses A.1 over the one base X.
+B2's own steps never handle a cover of X × Y; one is handled only inside S9, which turns a cover with no finite subcover into a test space. B2 uses A.5 twice, over base spaces that are arbitrary, where A.2 uses A.1 over the one base X.
 
 Uses: the definitions of A.5, the closure of a set, and the axioms of a topology (to check T); A.5; S9; step 1; (Cl). No choice principle. S9 is proved by contradiction.
 
@@ -2677,7 +3082,7 @@ Let P(n) be the statement: for all compact spaces X₁, …, Xₙ, the product X
 6. A continuous image of a compact space is compact. Let g : K → L be continuous and onto, K compact, and 𝒰 an open cover of L. The sets g⁻¹(U) with U ∈ 𝒰 form an open cover of K. Pick U₁, …, U_r ∈ 𝒰 with g⁻¹(U₁) ∪ ⋯ ∪ g⁻¹(U_r) = K. Then U₁ ∪ ⋯ ∪ U_r ⊇ g(K) = L.
 7. By steps 3 to 6 the n-fold product is compact. So P(n) holds, and by induction P(n) holds for every n ≥ 0. ∎
 
-Remarks. The case n = 1 is covered: step 3 then applies S4 to the one-point space of 0-tuples and X₁. The map φ is a homeomorphism, and the proof does not use that. Step 3 applies S4 to X′, which is not one of the given spaces, so S4 is needed for arbitrary compact spaces. Proof C reaches n factors with no induction: take the images of the ultrafilter under the n projections, take n limits, and note that a box U₁ × ⋯ × Uₙ is the intersection of the n sets πᵢ⁻¹(Uᵢ), each of which is in the ultrafilter.
+Remarks. The case n = 1 is covered: step 3 then applies S4 to the one-point space of 0-tuples and X₁. The map φ is a homeomorphism, and the proof does not use that. Step 3 applies S4 to X′, which is not one of the given spaces, so S4 is needed for arbitrary compact spaces. Proof C reaches n factors with no induction on the theorem: take the images of the ultrafilter under the n projections, take n limits, and note that a box U₁ × ⋯ × Uₙ is the intersection of the n sets πᵢ⁻¹(Uᵢ), each of which is in the ultrafilter. The induction on n moves into two standard facts: picking the n limits, which ZF allows by induction on n with no choice principle; and the closure of a filter under intersections of n sets.
 
 Uses: the definitions of the n-fold product and of a continuous map; S4; steps 5 and 6. Principle: induction on n, for a statement about all n-tuples of compact spaces at once.
 
@@ -2708,7 +3113,7 @@ Each begins before the one before it ends: 7/75 < 1/10, 9/50 < 14/75, 1/3 < 9/25
 
 *What to see.*
 
-1. The room on each side of the slice at x is x/3, with no positive lower bound on (0, 1]. Remove 0 from X and M from 𝒲: the G_c and J_c cover (0, 1] × [0, 1], and a finite part with least index c₀ misses every x ≤ c₀/2. The tube at 0 is what the compactness of X supplies.
+1. The room on each side of the slice at x is x/3, with no positive lower bound on (0, 1]. Remove 0 from X and M from 𝒲: the G_c and J_c cover (0, 1] × [0, 1], and a finite part with least index c₀ misses every x ≤ c₀/2. Because 0 is a point of X, 𝒲 must cover the slice at 0, and here only M does; its tube absorbs every narrow tube near 0.
 2. The width is not a property of x. At x = 1/20 these choices give U_x = (1/30, 1/15); the slice also lies in M, whose tube has base [0, 1/10). The stored proof takes every open U with U × Y finitely covered.
 
 *Check.* The comparisons above are the whole verification. The critic checked the designer's decimals `[M-here, second agent]`; the fractions and the remark at x = 1/20 are one agent's, re-derived at reconciliation.
@@ -2743,15 +3148,15 @@ Items 1 to 7 are rule-checked, by equality with the key where no check is stated
 
 **Item 3.** *Form:* tag each step. *Stem:* pf-product-2-a is shown in its six stored steps. Tag each "X compact", "Y compact" or "neither"; say how often, for one x, the compactness of Y is used. *Key:* neither, Y, Y, neither, X, neither; twice. *Checked:* equality; step 3 counts a use inside thm-tube, one reading of "uses" (Q15). *Reach:* pf-product-2-a. *Evidence:* pf-product-2-a followed.
 
-**Item 4.** *Form:* first line that does not follow. *Stem:* "Claim: π_X is closed for all X, Y. L1 Let C be closed, x₀ ∉ π_X(C). L2 Each y has open U_y ∋ x₀, V_y ∋ y with (U_y × V_y) ∩ C = ∅. L3 U = ⋂ U_y, over all y, is open and contains x₀. L4 U × Y misses C. L5 So U ∩ π_X(C) = ∅." (i) Which line? (ii) Repair by assuming [Y compact | X compact | Y Hausdorff]? *Key:* L3 (for C = ex-hyperbola and x₀ = 0, each U_y with y ≠ 0 omits 1/y, so U = {0}); the first. *Reach:* def-product-2, def-closed-map, ex-hyperbola. *Evidence:* thm-closed-projection, why each hypothesis; ex-hyperbola.
+**Item 4.** *Form:* first line that does not follow. *Stem:* "Claim: π_X is closed for all X, Y. L1 Let C be closed, x₀ ∉ π_X(C). L2 Each y has open U_y ∋ x₀, V_y ∋ y with (U_y × V_y) ∩ C = ∅. L3 U = ⋂ U_y, over all y, is open and contains x₀. L4 U × Y misses C. L5 So U ∩ π_X(C) = ∅." (i) Which line? (ii) Which added hypothesis makes the claim true: [Y compact | X compact | Y Hausdorff]? *Key:* L3 (for C = ex-hyperbola and x₀ = 0, each U_y with y ≠ 0 omits 1/y, so U = {0}); the first. *Reach:* def-product-2, def-closed-map, ex-hyperbola. *Evidence:* thm-closed-projection, why each hypothesis; ex-hyperbola.
 
 **Item 5.** *Form:* change one thing and predict. *Stem:* proof A, not shown, has four stages: (S) cover one slice by finitely many members of 𝒲; (T) widen their union to a tube; (F) take finitely many tubes whose bases cover X; (A) assemble. Which stage fails first (i) if only Y is compact, (ii) if only X is? *Key:* F; S. *Reach:* pf-product-2-a. *Evidence:* pf-product-2-a adapted.
 
 **Item 6.** *Form:* classification. *Stem:* each claim is made for every compact space K; answer "follows by tq-local-to-uniform" or "false". (a) f : K → ℝ bounded near each point ⇒ f bounded. (b) Every f : K → ℝ is bounded. (c) f : K → K continuous and injective near each point ⇒ f injective. *Key:* follows; false (1/x on (0, 1], 0 at 0); false (z ↦ z² on the circle). *Reach:* def-compact, tq-local-to-uniform. *Evidence:* tq-local-to-uniform, where it fails.
 
-**Item 7.** *Form:* enter a formula. *Stem:* N is the complement of H = {xy = 1} in ℝ × ℝ, an open set containing {0} × ℝ. For δ > 0 enter, as formulas in δ, a point of (−δ, δ) × ℝ outside N. *Key:* any (x, y) with |x| < δ and xy = 1, such as (δ/2, 2/δ). *Checked:* evaluation at sampled δ, within a tolerance (Q76). *Reach:* def-product-2, ex-hyperbola, thm-tube as a statement. *Evidence:* ex-hyperbola as a non-instance of thm-tube.
+**Item 7.** *Form:* enter a formula. *Stem:* N is the complement of H = {xy = 1} in ℝ × ℝ, an open set containing {0} × ℝ. For δ > 0 enter, as formulas in δ, a point of (−δ, δ) × ℝ outside N. *Key:* any (x, y) with |x| < δ and xy = 1, such as (δ/2, 2/δ). *Checked:* evaluation at sampled δ, |x| < δ strictly and xy = 1 within a tolerance (Q76); the likeliest wrong answer, (δ, 1/δ), must fail. *Reach:* def-product-2, ex-hyperbola, thm-tube as a statement. *Evidence:* ex-hyperbola as a non-instance of thm-tube.
 
-**Item 8.** *Form:* fill a hole in a formal skeleton. *Stem:* a Lean skeleton of pf-tube with steps 1 to 4 done; supply the three goals left. *Key:* none stored. *Checked:* the kernel, the library's own tube lemma removed; never compiled. *Reach:* pf-tube; outside the cut, Lean and Mathlib's set lemmas. *Evidence:* the formal goal was closed.
+**Item 8.** *Form:* fill a hole in a formal skeleton. *Stem:* designer D3's Lean skeleton for thm-tube, not printed here: it picks a rectangle at every y, takes a finite subcover and leaves three goals to supply. *Key:* none stored. *Checked:* the kernel, the library's own tube lemma removed; never compiled. *Reach:* thm-tube, by a variant of pf-tube that picks a rectangle at every y; the stored text picks finitely many sets only (R23). Outside the cut, Lean and Mathlib's set lemmas. *Evidence:* the formal goal was closed.
 
 **Item 9.** *Form:* prove a named statement. *Stem:* prove thm-product-2; thm-tube may be cited. *Key:* five criteria: each slice finitely covered, with a reason; thm-tube applied to W_x; the U_x cover X; finitely many suffice, X being compact; a finite union of finite families is finite. *Checked:* by the learner against the criteria (R18). *Reach:* def-compact, def-product-2, thm-tube. *Evidence:* pf-product-2-a produced.
 
@@ -2800,7 +3205,7 @@ The page as the run's learner meets it after the first lesson (R12, R21); mathem
     3. Items on what you have read
     Or choose: [within reach]  [your targets]  [the library]
 
-No minutes appear (R15). "Within reach" opens a list of titles (Q157).
+No minutes appear (R15). "Within reach" opens a list of titles (Q156).
 
 *Recalls.* (1) "W = {(x, y) ∈ ℝ × ℝ : x < y}. Give open intervals U ∋ 0 and V ∋ 1 with U × V ⊆ W." The learner enters U = (−1/2, 1/2) and V = (1/2, 3/2); the rule checks 0 ∈ U, 1 ∈ V and sup U ≤ inf V. (2) "From the cover {(1/n, 1) : n ≥ 2} of (0, 1) keep n = 2, 5, 9. Name a point left uncovered." The learner enters 1/10; the rule checks 0 < x ≤ 1/9. Both items are designer D2's; the keys were checked here and again at reconciliation `[M-here]`.
 
@@ -2810,7 +3215,7 @@ No minutes appear (R15). "Within reach" opens a list of titles (Q157).
     compact spaces is sequentially compact. Both are true. Extracting subsequences
     proves the second, and the first only where the two properties agree.
     "Every compact space is sequentially compact": false; witness beyond reach
-    (it needs products of infinitely many spaces).
+    (the library's witness needs products of infinitely many spaces).
     Queued for your next sitting: one item on this.
 
 *Override 2.* The closing list ends: "Tomorrow: the item queued this morning; then an outline of the proof from a blank page." The learner opens "Coordinate by coordinate", which is pf-product-2-c whole (3.4). One line stands above the text: "Not within reach. Missing: def-filter, def-ultrafilter, thm-ultrafilter-coordinates, thm-compact-iff-ultrafilters. This proof assumes the ultrafilter lemma; the theorem does not need it." No item follows.
@@ -2832,7 +3237,7 @@ Roles: the connection types of 3.2, plus mechanism (why a proof step works or fa
 
 | example | uses: what it serves, in which role | what must be known, by use | checked how |
 |---|---|---|---|
-| Closed box in ℝⁿ (thm-closed-box; ex-unit-square is n = 2) | (1) thm-product-2: instance. (2) thm-heine-borel: instance, as a lemma. (3) Extreme value theorem on a box: instance | (1) "[a, b] is compact"; Euclidean topology as product topology; subspaces. (2) Adds: closed subsets of compact spaces are compact. (3) Adds thm-continuous-image | Three proofs, one through thm-product-n, one through the product theorem for sequential compactness [M-here] |
+| Closed box in ℝⁿ (thm-closed-box; ex-unit-square is n = 2) | (1) thm-product-2: instance. (2) thm-heine-borel: instance, as a lemma. (3) Extreme value theorem on a box: instance | (1) "[a, b] is compact"; Euclidean topology as product topology; subspaces. (2) Adds: closed subsets of compact spaces are compact. (3) Adds thm-continuous-image | Three proofs, one through thm-product-n, one through Bolzano–Weierstrass, which its coordinatewise proof derives from the product theorem for sequential compactness [M-here] |
 | ex-finite-times-compact (a family) | (1) thm-product-2: instance, checked without it. (2) Finite unions of compact sets are compact: instance. (3) pf-tube on K × F: mechanism (a finite intersection) | (1) thm-slice-continuous, thm-continuous-image. (2) def-compact. (3) def-product-2 | [M-here] |
 | Cantor space {0, 1}^ℕ | (1) Tychonoff, countable case: instance, direct proof. (2) "Products of discrete spaces are discrete": refutes. (3) Bisection: mechanism | (1, 2) Infinite product topology. (3) Recursion on ℕ | [M-here], choice-free |
 | ex-cantor-cube, {0, 1}^𝒫(ℕ) | (1) claim-compact-sequentially-compact: refutes. (2) "Products of sequentially compact spaces are sequentially compact": refutes. (3) The same for metrisability: refutes | (1) Tychonoff, infinitely many factors. (2) Coordinatewise convergence only. (3) First countability | (2, 3) [M-here, re-checked]; compactness [M-formal: Function.compactSpace]; beyond reach (R16) |
@@ -2853,7 +3258,7 @@ The agents who wrote the sections of this report also checked the material they 
 - The digest of the gathering notes, and designer D5, describe the test space in the converse as "one-point". It is the set Y with one point added (already on the corrections sheet; stated correctly here).
 - The brief for this section described the verdict "B1 is A step for step" as checked by one critic. The critic's list of checked arguments names PL, the converse, the bridge of section 2.3 and the ultrafilter equivalence, and not the translation. Section 2.4 states the status found: one author, one designer's re-check, one re-derivation here.
 - The session's notes group A′ with A as one idea and also state the third sameness test as "each hypothesis is used the same number of times". The two do not agree: A′ uses the compactness of Y once for each point and A twice. Section 2.4 says so.
-- The draft called the attributions of S7 and S9 "from memory" (the checks found them at second hand, Wallace's name in Wikipedia), Proposition 2.3 the session's own (PlanetMath has it), and cited Definition 5.17.2 alone for meaning (c), whose "separated" is Definition 5.4.1 ("finite type" is for schemes only).
+- The draft called the attributions of S7 and S9 "from memory" (the checks found them at second hand, Wallace's name for S7 in a paper that cites Engelking), Proposition 2.3 the session's own (PlanetMath has it), and cited Definition 5.17.2 alone for meaning (c), whose "separated" is Definition 5.4.1 ("finite type" is for schemes only).
 - The draft carried the ultrafilter lemma's need for choice as `[M-unverified]` (now Herrlich 1997), gave `IsCompact.prod` nine tactic lines (eight calls on nine lines) and skipped two lemmas before `elim_nhds_subcover`.
 - The draft's outline of proof A had five steps and no slice lemma; it now follows Appendix A's six.
 - The retired node for the definition of compactness says that Mathlib defines compactness by "every ultrafilter converges". In the pinned source the definition is by cluster points of proper filters, and the ultrafilter form is a theorem (`isCompact_iff_ultrafilter_le_nhds`). The gathering notes had caught this; it is recorded here because section 2.6 depends on it.
@@ -2867,7 +3272,7 @@ The agents who wrote the sections of this report also checked the material they 
 - Designer D1 says its identifiers carry no kind, yet its proofs, techniques, examples and refuted claims carry a kind prefix; its definitions and theorems do not, so the critic's "every identifier" is too strong. Here every identifier carries a prefix (assumed; Q11).
 - Designer D6's Learner 1 holds "[0, 1] is compact"; designer D2's learner (b), the same kind of learner, has no record of it. The run imports the holding openly.
 - The draft of 3.2 put thm-tube at proof A's second step; Appendix A, the stored text, cites the slice lemma at step 1 and thm-tube at step 3. 3.2 now follows it.
-- The draft said pf-closed-box-sequences cites "neither product theorem". Its background, Bolzano–Weierstrass in ℝⁿ, is the product theorem for sequential compactness (source check); it avoids only the theorem for compactness.
+- The draft said pf-closed-box-sequences cites "neither product theorem". Its background, Bolzano–Weierstrass in ℝⁿ, proved coordinate by coordinate as in the source check, applies the product theorem for sequential compactness, and the proof then avoids only the theorem for compactness; proved by bisection, Bolzano–Weierstrass applies neither.
 - The draft carried "the ultrafilter lemma needs a choice principle" and the cube's compactness as [M-unverified]; the first is now sourced (Herrlich 1997), the second is stated in the pinned Mathlib.
 
 **Section 3.4 (explanations)**
@@ -2895,7 +3300,7 @@ The agents who wrote the sections of this report also checked the material they 
 **Section 3.7 (the technique)**
 
 - The draft of finding F5 (section 4) said two of the technique's four formulations are theorems of the formal library; F5 now says three. Three forms have declarations in the pinned Mathlib: local to finite (`IsCompact.elim_nhds_subcover`, which the draft's count left out), the checklist (`IsCompact.induction_on`) and the filter form (`IsCompact.mem_nhdsSet_prod_of_forall`), the last a formulation of the technique only by one agent's unchecked translation. Only the combine-step form has none.
-- Merged question Q70 says, where it arose, that two withdrawn decoys "turned out to be instances" of the technique. That is designer D3's reading; designer D4 files one under another method and one under a relative (3.7, the boundary).
+- Merged question Q70 said, where it arose, that two withdrawn decoys "turned out to be instances" of the technique. That is designer D3's reading; designer D4 files one under another method and one under a relative (3.7, the boundary). Q70 now says that this is designer D3's reading and records the split.
 - Designer D4 calls the ten rows it added to the enumeration "logical packaging". By its own classification five are packaging and five are uses of a definition or statement (unfold a definition, set algebra, check openness point by point, verify axioms, specialise a lemma). Its totals, seven packaging and thirteen uses, are right.
 - Designer D4's task for the defining move keys "closed map; compact fibres" as read off proof A and calls the key mechanically checked. Proof A never uses that π_X is closed; the key depends on the proof variant (also in the corrections sheet).
 - The draft said Mathlib "says why" it states the one-sided form of Heine–Cantor; its docstring says only that the form is stronger than uniform continuity on the set (source read at the pin).
@@ -2920,6 +3325,7 @@ The agents who wrote the sections of this report also checked the material they 
 - The draft said Tau Ceti does not hold the theorem; the session's check of the Mathlib sources established that only for the 23 of its 49,848 Lean files searched.
 - The draft gave the Stacks project's licence as "GFDL 1.2"; the site names no version, and only its COPYING file is version 1.2.
 - The draft said the seven errors surfaced only by redoing the mathematics; three of them were found by following a link or a pointer or by reading the wikitext.
+- Designer D5's measure "steps of the main argument" put proof C first by counting none of C's four lemmas, on the gathering notes' five-step A. Recounted on Appendix A, steps put B1 or A first.
 
 **Section 3.10 (examples)**
 
@@ -2932,9 +3338,9 @@ The agents who wrote the sections of this report also checked the material they 
 
 **sec8-sources.md**
 
-- Sections 3.2 and 3.4 tag compactness of {0, 1}^𝒫(ℕ) [M-unverified]; it follows from [M-formal: Pi.compactSpace].
-- Sections 2.2 and 3.3 (the ultrafilter lemma needs choice) and 3.10 (so does Tychonoff's theorem) tag [M-unverified]; both are [M-text: Herrlich 1997].
-- Section 3.10 tags "ω₁ is sequentially compact, not compact" [M-unverified]; Wikipedia's "First uncountable ordinal", read in full, states it.
+- The drafts of sections 3.2 and 3.4 tagged compactness of {0, 1}^𝒫(ℕ) [M-unverified]; it is Tychonoff's theorem in the pinned Mathlib, and both now cite [M-formal: Function.compactSpace].
+- The drafts of sections 2.2 and 3.3 (the ultrafilter lemma needs choice) and 3.10 (so does Tychonoff's theorem) tagged [M-unverified]; both claims now cite [M-text: Herrlich 1997].
+- The draft of section 3.10 tagged "ω₁ is sequentially compact, not compact" [M-unverified]; Wikipedia's "First uncountable ordinal", read in full, states it, and the row now carries [M-here, by the source check, re-derived; M-text: Wikipedia].
 - "The Novák–Terasaka pair" (section 3.10): Terasaka gives one space; Novák is unread.
 - The record dates the Tricki to 2009; Gowers says the end of 2008.
 - The draft of this section listed the nLab page "Tychonoff theorem" as read in full; the gathering note and both checks that opened it read it in part.

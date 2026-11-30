@@ -1,8 +1,8 @@
 <!-- STATE
-Milestone: plan (pushed). Started 23:29 UTC, 30 November 2026.
+Milestone: plan (pushed); sweep running. Started 23:29 UTC, 30 November 2026.
 Done: brief, vision statement, index, case study (summary, 5.1, 5.14, Q18, Q27, Q52, Q67, Q90, Q93, Q129, Q160), scouting summary, and the summaries of the reports on exercises, judging proofs, and teacher and peers read.
 Next: sweep (four search agents, one per stream below), then quote checks against extracted text, draft, attack (every finding assigned to an attacker), corrections, final.
-Workflow run ids: none yet.
+Workflow run ids: sweep and quote check wf_8af93c68-7a8 (launched 23:40 UTC; resume with its script and run id if it stalled).
 Scratch notes live outside the repository and are lost if this machine is reclaimed; a fresh session resumes from this plan.
 -->
 

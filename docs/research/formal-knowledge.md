@@ -1,7 +1,8 @@
 <!-- STATE
-Milestone: full draft, before the attack (30 November 2026, about 22:00 UTC). Session started 19:42 UTC.
-Done: plan; sweep in two batches of three (workflow runs wf_e6158021-681 and wf_3338b7d2-504); follow-ups (wf_4b27ff07-2ab: F1 computed check against the undergraduate list, F2 repository checks, C1 completeness critic, QM question mapping); one count of Metamath's library run inline; this draft.
-Next: attack by about five agents who did not write the draft; answer every objection in section 8 and correct the body; one agent checks that corrections marked as made appear; word-count the summary; final commit "Field E report: complete".
+Milestone: full draft pushed; attack running (30 November 2026, about 22:15 UTC). Session started 19:42 UTC.
+Done: plan; sweep (wf_e6158021-681, wf_3338b7d2-504); follow-ups (wf_4b27ff07-2ab); Metamath count; full draft.
+Running: attack, five agents (wf_08b119e5-7b0: A1 E1-E6, A2 E7-E10 and the computation, A3 E11-E17, A4 E18-E22 and the mathematics, A5 summary and tables).
+Next: answer every objection in section 8 and correct the body; one agent checks that corrections marked as made appear; fill the cost record; remove this block; final commit "Field E report: complete".
 Scratch notes and downloaded sources live outside the repository and do not survive the machine; only what is in this file does.
 -->
 

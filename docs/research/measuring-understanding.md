@@ -748,7 +748,7 @@ The sweep searched OpenAlex and arXiv, which index SIGCSE, ICER, ITiCSE and Koli
 
 ## 10. How this report was made
 
-**Run.** One session, on 30 November 2026, from about 17:50 to about 20:00 UTC, with no stalls. The plan was pushed first. Then came the following steps; the two workflows launched without a stall for approval:
+**Run.** One session, on 30 November 2026, from about 17:51 to about 19:30 UTC, with no stalls. The plan was pushed first. Then came the following steps; the two workflows launched without a stall for approval:
 
 1. **Sweep** (run wf_7e0511ef-fe0): four agents at once, one per cluster of section 1.1. Each searched, downloaded and read its sources, and checked every quoted number against the extracted text. About 1.37 million subagent tokens; about 40 minutes.
 2. **Draft.** The main session wrote the draft from their results, re-read the generalizability table and recomputed section 3.3's projections. The draft was pushed.

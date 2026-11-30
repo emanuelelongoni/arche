@@ -1,8 +1,8 @@
 <!-- STATE
 Milestone: plan written (30 November 2026). Nothing researched yet.
-Next: sweep (four search agents, one per cluster below, each also deep-reading the sources that carry findings), then draft, then the attack, then corrections.
-Workflow run ids: none yet.
-Resume: a fresh session reads this block and the plan below, and starts the sweep.
+Running: sweep workflow wf_7e0511ef-fe0 (four agents, one per cluster below, each also deep-reading the sources that carry findings). Its results live only in that session's journal; a fresh session cannot resume it and should rerun the sweep.
+Next: draft from the sweep, push, then the attack, then corrections.
+Resume: a fresh session reads this block and the plan below, and starts the sweep again.
 -->
 
 # Field G report

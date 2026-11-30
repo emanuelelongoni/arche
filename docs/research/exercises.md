@@ -719,10 +719,24 @@ The owner may wish to fetch these; each would sharpen a finding.
 
 ## 9. How the report was made
 
-(Draft; completed at the end.)
-
 - **Two sessions.** A first session on Fable 5.2 ran for about 35 minutes on 30 November 2026 (from 17:51 UTC). It read the brief and the source reports, wrote the plan this report keeps (the five rungs and the eleven strands, merged here into eight), and launched a source sweep. It was stopped at the owner's direction that all report sessions run on Opus 5.5; its sweep notes were lost. This session, on Opus 5.5, began at about 18:25 UTC, kept the plan and redid the sweep.
 - **Sweep.** Eight agents, one per strand, in two batches of four (Workflow runs wf_e70e1561-82a and wf_dd46fbf2-f49): scrambled-line program tasks; proof ordering, validation and comprehension items; choosing against producing; classification, representation conversion and response time; machine-marked university mathematics and example generation; worked, faded and erroneous examples, self-explanation, hints and feedback; proof assistants and structured checkers; problem generation, difficulty prediction, practice against measurement and self-assessment. Each searched, downloaded, extracted and read, and returned structured notes.
 - **Completeness check and follow-up.** A completeness critic (an ordinary subagent) read the notes against the ticket and the case study's questions and listed gaps and inconsistencies; those were corrected in the body. A follow-up reader tried seven blocked sources and read two in full and one through its author's dissertation. Two gap strands (Workflow run wf_be516b8e-a17; a first launch, wf_75864d57-27c, ran no agents because the strands had not yet been added to the script) covered doing against reading for adults online, true/false items, comparing methods, trying first, and the forms of H7, technique choice, converse items and connections.
 - **Draft.** Written by the main session from the notes.
 - **An incident.** One gap agent's shell mistake put five downloaded files into the repository's working tree; the agent moved them out within a minute, nothing was staged or committed, and the tree was checked clean before the next commit.
+- **Attack and re-check.** Four attacking agents (Workflow run wf_9aa713bb-e1b, at high effort) and one re-check agent, as section 7 describes. The main session made every correction.
+- **Phases and times (UTC, 30 November 2026).** First session 17:51 to about 18:26. This session: orientation and plan 18:25 to 18:38; sweep batch 1 18:38 to 19:13; batch 2 19:13 to 19:38; draft, critic, follow-up reader and gap strands 19:38 to 20:05; attack 20:05 to 20:31; corrections, answers and re-check from 20:31. The branch was pushed after each milestone with a state block at the top of the file.
+- **Models.** The main session ran on Opus 5.5 (claude-opus-5-5), confirmed by the session's record of the last served model. Every subagent and workflow agent was started without a model override and so ran on the session's model, Opus 5.5. No fallback was reported. The first session ran on Fable 5.2.
+- **Refused and failed.** No web search was refused in any strand. Many downloads were blocked: ACM Digital Library and Cloudflare challenge pages, reCAPTCHA on PubMed Central, publisher paywalls, and HTTP 403 or 429 from some repositories and APIs. The session's permission system refused two kinds of fetch, which were not retried: downloads with a browser user-agent (formal strand) and downloads from the Wayback Machine (follow-up reader and one gap strand). No agent failed. One workflow launch ran no agents (above). The advisor tool was rate-limited in the first session and consulted once, at planning, in this one.
+
+**Cost record.**
+
+| item | value |
+|---|---|
+| agent runs | 17 in this session: 8 sweep, 1 completeness critic, 1 follow-up reader, 2 gap strands, 4 attackers, 1 re-checker |
+| most at once | 4 |
+| subagent tokens | about 4.3 million (sweep 2.13M; critic 0.27M; follow-up reader 0.23M; gap strands 0.47M; attack 0.98M; re-check RECHECK_TOKENS) |
+| web searches | about 140 by agents (107 sweep, 31 gap strands, 9 follow-up reader), none refused; 1 by the main session to test the tool |
+| elapsed | about ELAPSED hours from the first session's start, including about 35 minutes on Fable 5.2 before it was stopped; no stalls |
+| models | Opus 5.5 for this session and all its agents; Fable 5.2 for the first session; no fallback |
+| Workflow tool | worked: five runs (two sweep batches, one empty launch, gap strands, attack); the critic, follow-up reader and re-checker ran as ordinary subagents |

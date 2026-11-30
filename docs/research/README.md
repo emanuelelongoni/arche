@@ -22,9 +22,9 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 | B. Learning proof-based mathematics at university | #15 | running |
 | C. Mathematicians' accounts of understanding | #16 | waiting for a later batch |
 | D. Philosophy of mathematical practice | #17 | waiting for a later batch |
-| E. Formal and structured mathematical knowledge | #18 | waiting for a later batch |
+| E. Formal and structured mathematical knowledge | #18 | running |
 | F. The landscape of existing learning systems | #19 | waiting for a later batch |
-| H. AI in learning | #21 | waiting for a later batch |
+| H. AI in learning | #21 | running |
 | I. Motivation, habit and study without rewards | #22 | waiting for a later batch |
 | J. Neighbouring crafts | #23 | waiting for a later batch |
 | K. Engineering that constrains the approach | #24 | waiting for a later batch |
@@ -32,5 +32,5 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 | N. The formation of artists and scholars | #26 | waiting for a later batch |
 | O. Abstraction and concreteness | #27 | running |
 | P. Individual differences | #28 | waiting for a later batch |
-| R. What must stand in for a teacher and peers (design question) | #33 | waiting for a later batch |
+| R. What must stand in for a teacher and peers (design question) | #33 | running |
 | L. The owner's experience (interview) | #29 | waits for the owner; cannot run unattended |

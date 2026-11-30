@@ -4,8 +4,8 @@ History: a first session on Fable 5.2 started 30 November 2026, 17:51 UTC, wrote
 Done: sweep batch 1 (wf_e70e1561-82a) and batch 2 (wf_dd46fbf2-f49), 8 agents, no failures; raw notes are in this file's history (commits "sweep batch 1 notes", "sweep batch 2 notes"). First draft written (this version).
 Done: completeness critic (ordinary subagent); its inconsistencies corrected in the body.
 Done: follow-up reader (ordinary subagent): Sangwin and Jones 2017 and the Kinnear preprint read in full, Ericson 2018 through the dissertation; folded in.
-Running: two gap strands (workflow wf_be516b8e-a17: adults online and doing against reading, true/false, comparing methods, trying before being taught; definitions, conjectures, problem posing, technique choice, converse and hypothesis items).
-Next: fold the reader's and critic's results; the attack by separate agents (section 7); corrections; check the summary fits one page; final commit.
+Done: two gap strands (workflow wf_be516b8e-a17), folded in as F15 to F17.
+Next: the attack by separate agents (section 7); corrections; rewrite the summary to fit one page with F15 to F17; final commit.
 -->
 
 # Exercises report
@@ -83,7 +83,10 @@ The rungs are ordered by how much judging they need. Rungs 0 to 2 need no human 
 
 | rung | form | how it is marked | what a right answer can be evidence of | what it cannot show | how well it teaches (best evidence) |
 |---|---|---|---|---|---|
-| 0 | Choose one; true/false; select all | stored key | Recognising a true statement among near neighbours, H1(iii), if the wrong options are plausible | Producing a statement or proof; the hard direction of a technique; a single learner's false belief (F1, F4) | For verbal facts, as good as short answers when the right answer is shown; plants errors when it is not (F3) [C; undergraduates; prose] |
+| 0 | Choose one; true/false; select all (multiple true-false) | stored key | Recognising a true statement among near neighbours, H1(iii), if the wrong options are plausible | Producing a statement or proof; the hard direction of a technique; a single learner's false belief (F1, F4) | For verbal facts, as good as short answers when the right answer is shown; wrong options and false statements are learned when it is not (F3) [C; undergraduates; prose] |
+| 0 | Does this proof prove this theorem (converse, contrapositive)? Which implications among these conditions hold? | stored key | Telling a theorem from its converse; which hypotheses are needed, H1(iii) | Why; producing the counterexample (F17) | No study as practice (F17) |
+| 0 | Compare two proofs or methods: which step uses which hypothesis, which is shorter | stored key on sub-questions | Seeing where two proofs differ, H1(iii), H3 | Carrying out either | School algebra: helps once one method is known, harms novices (F16) |
+| 0 | Which technique does this claim need? | stored key | Naming a technique for a stated claim, H3 | Choosing it unprompted, since the item names the choice (F17) | Naming techniques and prompting choice: one tiny controlled study (F17) |
 | 0 | Match, classify, sort into given categories | stored key | Telling structures apart; naming the technique a claim needs, H1(iii), H3 | Producing; individual expertise from free sorts (F5) | Modest in school pupils; alone, worse than ordinary problems in undergraduate chemistry (F5) |
 | 0 | Order scrambled lines of a program or proof (Parsons problems, Proof Blocks), with or without distractor lines | dependency graph (any valid order) | Recognising a valid structure for a given proof; a technique's skeleton | Choosing the method; finding the key step; writing (F1, F2) | Not detectably worse than writing for beginners, for less time; not shown to beat reading (F2) [C; undergraduates] |
 | 0 | Find the first wrong line; is this a proof of this statement? | stored key | Detecting gaps and wrong warrants, H1(iii) | Whether the reason is right; subtle cases, where experts split on the key (F1) | One non-randomised study (F10) |
@@ -93,8 +96,9 @@ The rungs are ordered by how much judging they need. Rungs 0 to 2 need no human 
 | 1 | Convert one representation to another (English to a formula of logic, set notation to a diagram) | computed check when the target is formal | Fluency in the language, H1(i) | A diagram or prose target without a judge (F5) | No learning study at proof level (F5) |
 | 1 | Faded or completion example; verify a proposed step; give the first step | stored key or computed check on the gap | The removed step; in school tasks, first-step tests track expertise (F10) | The proof as a whole, unless the gap is the load-bearing step (F10) | Fading helps beginners; gaps in proof examples hurt in one study (F10) |
 | 2 | Proof in a proof assistant (Lean, Rocq), in a controlled natural language (Waterproof, Diproche), by clicking (D∃∀duction, Edukera), or in a logic tutor | formal checker | That a stated goal was closed under given definitions and automation | By which idea; whether by guessing; whether the learner can write it on paper (F9) | No controlled study with paper proofs; transfer failed in course reports (F9) |
+| any | Attempt a problem or theorem before being taught | unmarked, or as its rung | Readiness, at best | Learning; most attempts fail by design (F16) | Small benefit if full instruction follows; reverses with more prior knowledge (F16) |
 | 3 | Recall then compare with a key; self-grade against criteria; self-explain while reading | the learner | The learner's own judgement; with training, better reading of proofs (F10, F12) | Anything about the mathematics on its own (F12) | Self-explanation training: controlled, proof comprehension (F10); self-grading: modest (F12) |
-| 4 | Write a proof; explain; free sort; define; conjecture; pose a problem | a judge | Production, adaptation, unprompted choice | (ticket #12) | (ticket #12) |
+| 4 | Write a proof; explain; free sort; draw a concept map; define; conjecture; pose a problem | a judge | Production, adaptation, unprompted choice | (ticket #12) | (ticket #12) |
 
 **H1 against the rungs.** For a statement or a proof, rungs 0 and 1 reach H1(i) at the level of recognising and following, and H1(iii) where the item offers the near neighbour. They reach H1(ii) only as "which hypothesis is used where" for a given proof. For a technique (H3), rung 0 reaches naming it in a shown proof and sorting claims into "follows by it" and "false"; carrying it out when named needs rung 1 or 2 where the target is formal, and rung 4 otherwise; choosing it unprompted is not reached by any machine-marked form found (Q32, Q69). "Illuminates", the second half of H1(ii), is reached by no form found at any rung.
 
@@ -148,9 +152,11 @@ A systematic review counts "only two randomized controlled studies" comparing Pa
 - A learner who chooses a wrong option tends to reproduce it: 65% of multiple-choice errors reappeared on an immediate recall test and 36% after a week. More options and weaker prior knowledge raised it. [C; undergraduates (72); Fazio2010] Showing the right answer, after each item or at the end of the test, brought intrusions back to baseline; restudying the text did not (22% against 8%). [C; undergraduates; ButlerRoediger2008, SmithKarpicke2014]
 - Testing transfers to new questions moderately against re-exposure (d = 0.40); initial format was not a significant moderator; transfer to problem solving from worked examples was about nil (d = 0.045), and after correction for publication bias transfer was near zero when no favourable moderator was present. [C, meta-analysis; mostly undergraduates; PanRickard2018]
 
-None of these used mathematics beyond facts. True/false and select-all formats were not covered by any source read.
+- Answering true/false about a false statement plants it at a small rate: without feedback, 13–19% of false-tested details intruded at final recall, against about 3% for untested ones; showing the true statement afterwards brought this to 2–4% (still above baseline when the test followed study). [C; undergraduates (408 over three experiments); read in part; JamesStorm2025] Checking truth before being told helped in one of three experiments and was the least efficient condition. [C; undergraduates; read in part; Arcos2023] True/false items are less reliable per item than multiple choice, though more fit in a minute [search snippet only; Frisbie1971]. Multiple true-false (several statements judged in one item) exposed mixed knowledge in 66% of answers that multiple choice hides, but it "may overestimate the frequency of particular conceptions" against free response. [C, measurement; undergraduates (405, biology); read in part; Hubbard2017]
 
-**What it means.** After every rung-0 item the platform should show the right answer, and, under P3, a reason written when the item was made. This is the strongest single finding for Q147. Whether a false mathematical statement offered as an option is learned as facts are has not been tested; the case study's practice of decoys built from false claims (3.5) carries that risk. [I, built on C; Q147, P3, H23]
+None of these used mathematics beyond facts and concepts.
+
+**What it means.** After every rung-0 item, true/false included, the platform should show the right answer (for a false statement, the true one), and, under P3, a reason written when the item was made. This is the strongest single finding for Q147. Whether a false mathematical statement offered as an option is learned as facts are has not been tested; the case study's practice of decoys built from false claims (3.5) carries that risk. [I, built on C; Q147, P3, H23]
 
 ### F4. One chosen wrong option is weak evidence of a specific false belief
 
@@ -267,6 +273,36 @@ This answers the ticket's provisional note from scouting 3.2.18 in part.
 
 **What it means for Q86, Q87, Q163.** One stream of practice can carry measurement only if each attempt records its cue level and whether the item, or a variant of it, was met before. A review that re-asks an item measures less than a new variant; variants need their own calibration (F13). An item meant to move one technique's entry should isolate that technique, or the content of the wrong answer must be read to assign blame. [I, built on C and O; Q86, Q87, Q163, H3, H22]
 
+### F15. For adults studying online, doing items goes with learning far more than reading or watching; the one randomised test found equal learning in half the time, and learners misjudged it
+
+This is the evidence nearest to Archē's audience, and it is observational.
+
+- In a psychology MOOC, one standard deviation more practice activity went with 0.44 SD higher quiz scores, about six times the association of watching or reading (about 0.065), in a causal-search model with pre-test as covariate; "Our data ... is correlational in character." Doing alone did not produce top final-exam scores (16%); doing with watching did better (31%); "the declarative content ... appears important, on top of lots of learning by doing." [O; other: adult MOOC learners (939 who took the final); read in full; Koedinger2015]
+- In a self-paced online-university economics course, within-unit doing predicted exam scores (0.11 SD per SD; t = 11.6) after controlling for doing elsewhere; reading did not. Two of the three authors work for the courseware's vendor. [O; other: adult online-university students (3,120); read in full; VanCampenhout2021] Out-of-school youth in Uganda showed the same pattern (0.37 SD). [O; other: out-of-school youth (234); read in part; Butler2025]
+- Randomised: with new test items, sixteen practice problems with feedback matched a 13.8-minute lecture video (d = .12, not significant) in 6.7 against 15.1 minutes; learners rated practice as worse, and practice "undermined interest for those who were less confident." [C; undergraduates (338, introductory statistics); read in full; Asher2024] A crowdworker study in the same paper found d = 1.03 against no instruction, but on the practised items themselves. [C; other: adult crowdworkers (132)]
+- Learners who did more different practice activities, rather than repeating one, did better. [O; other: online-course students; abstract only; CarvalhoVaried]
+
+**What it means.** The hours of H19 should be spent mostly on items, with exposition kept beside them, not replaced. Self-directed adults may undervalue the practice that helps them, which matters for H19's freedom to choose what to study. That ordinary practice data predicted exam results supports P2 in direction, for recognition-level courses. None of this is mathematics or proof. [I, built on O and C; H16, H19, P2, P5]
+
+### F16. Comparing two methods, and trying before being taught: both help under conditions, and both can harm a learner who knows too little or too much
+
+**Comparing.** In school algebra, comparing two solution methods side by side raised pupils' flexibility (and sometimes procedural knowledge) more than studying them one after another, held at a month in one study, harmed novices who knew neither method, and showed no effect in a year-long trial where teachers seldom used the materials. [C; school pupils; read in part, the authors' own account; RittleJohnsonStarDurkin2017] A meta-analysis of case comparisons gives d = .60, largest when the principle is stated after the comparison and testing is immediate; some controls had no study at all, which inflates it. [C, meta-analysis; mixed; read in part; Alfieri2011] At proof level only a design case was found: four mathematics majors judged two proofs that isomorphism preserves commutativity; most thought both valid until comparison exposed one's hidden use of surjectivity. [T; undergraduates (4); read in part; Melhuish]
+
+**Trying first.** The productive-failure group's meta-analysis reports g = 0.36 for problem solving followed by instruction over the reverse [C, meta-analysis; known only from its authors' later account; SinhaKapur2021]. In a randomised study with undergraduates, trying first helped students with less prior knowledge on near transfer and instruction first helped those with more (η²p = .019 and .033), with no far-transfer difference in either. [C; undergraduates (367 and 138, biology and biochemistry); read in part; He2025] Unassisted discovery loses to explicit teaching (d = −0.38 over 108 studies). [T, review relaying a meta-analysis; EvansDietrich2022] No study of attempting a theorem before its proof was found.
+
+**What it means.** A comparison item (two proofs, two methods; "which step uses which hypothesis, which is shorter") is cheap to key and fits H1(iii) and H3, but belongs after one method is known, with the principle stated after it (P3: written at authoring). For H18, an attempt at a theorem before its proof should be followed by the full proof; the benefit is likely small and may reverse for an experienced learner or for very complex material, which is an inference for proof-level mathematics. [I, built on C; H1, H3, H5, H6, H18]
+
+### F17. Definitions, conjectures, problem posing, choosing a technique, converses and connections: the forms are described, the learning is unmeasured, and the machine-markable versions measure something shallower
+
+- **Definitions.** "Many students do not use definitions the way mathematicians do, even when the students can correctly state and explain the definitions": stating a definition is not evidence of using it. The defining activities proposed were never tested. [O; undergraduates (group theory, 8 interviewed); read in full; EdwardsWard2004] The one possibly controlled study of writing one's own definition could not be opened. [search snippet only; AlcockSimpson2017]
+- **Conjectures and hypothesis items.** Asked to place implications among a list of conditions, prove the true ones and refute the false, 26 of 30 third-year students cited the lecture's results, but "only three students gave the counterexamples"; the rest ignored the converse directions. [O; undergraduates (third-year, 30); read in part; PawlaschykWegner2019] Pattern-based conjectures are often left unjustified. [O; undergraduates and school pupils; read in part; EllisLockwood2022]
+- **Problem posing.** The field's own reviewers say "there are relatively few empirical studies that systematically document this effect"; in the one comparison found, a solving group improved more at posing than a posing group (elementary school); and success "is much harder to determine," so posed problems are coded by people. [T, reviews; school pupils; read in part; Cai2022, CaiKoichu2022]
+- **Choosing a technique.** Four undergraduates taught five named heuristics, practised in blocks and prompted to consult the list, all outscored three who saw the same solved problems unlabelled (p = 1/35); the controls did not transfer induction at all; "they must be taught not only how to use the strategies, but when." Conditions are confounded. [C; undergraduates (7); read in part; Schoenfeld1979] In integration, choosing the method is the weakest part of first-year students' work. [O; undergraduates (35); read in part; DurajPepkolaj]
+- **Converse and contrapositive.** Eight of twelve students without a proof course first accepted a proof of the converse as proving a theorem; novices also reject proofs by contraposition. [O; undergraduates (12; 8 and 4); read in part; Tucci2023, Ruiz2023] A "does this proof prove this theorem?" item is key-markable and probes this directly, but no study used it as practice.
+- **Connections.** In school science, fill-in-the-map items reached near-ceiling scores and correlated only r = .46 with drawing a concept map freely, which "better reflected differences among students' knowledge." [C, measurement study; school pupils (152); read in part; RuizPrimo2000] No mathematics study was found.
+
+**What it means.** H7's forms and the "illuminates" half of H1(ii) have no measured learning behind them at university level, and their machine-markable versions (yes/no on definitions, fill-in maps, which-implication items) capture recognition, not the activity. The counterexample half of "prove or refute" items is machine-checkable (F7). Naming techniques and prompting the learner to choose is the one form with any controlled support for technique choice (H3), from seven students in 1979. [I, built on O and C; H1, H3, H7, H18, Q32, Q35]
+
 ## 4. What the evidence suggests for a design
 
 This section is this report's inference throughout [I]. It is offered for the synthesis, not as a finding.
@@ -281,6 +317,9 @@ This section is this report's inference throughout [I]. It is offered for the sy
 8. **If proof assistants are used, block automation that skips the step being taught, and ask for the step in words.** (F9)
 9. **Teach self-explaining once, early, and check reading with comprehension items.** (F10)
 10. **Generate variants only with a check; calibrate each variant; review re-asks variants, not items.** (F13, F14)
+11. **Spend most of a sitting on items, with exposition beside them, and vary the activities.** (F15)
+12. **Set comparison items after one method is known, and state the principle after.** (F16)
+13. **If a learner tries a theorem first, show the full proof after the attempt.** (F16, H18)
 
 ## 5. The case study's questions
 
@@ -288,9 +327,10 @@ This section is this report's inference throughout [I]. It is offered for the sy
 
 | Q | short form | verdict | evidence |
 |---|---|---|---|
-| **Q32** | evidence that a learner sees a connection unprompted | in part, negative | No machine-marked form found reaches unprompted seeing; sorting shows structure-seeing at group level only (F5); translating when told is measurable (case study item 11). Option (b) needs a judge. |
+| **Q32** | evidence that a learner sees a connection unprompted | in part, negative | No machine-marked form found reaches unprompted seeing; sorting shows structure-seeing at group level only (F5); fill-in connection maps hit a ceiling and correlate .46 with free maps (F17, school science); translating when told is measurable (case study item 11). Option (b) needs a judge. |
+| Q35 | is "illuminates" distinct, and what is evidence of it | no, in effect | No form or study found measures it (F17). |
 | Q43 | may a key rest on a witness out of reach | in part | Wrong options are learned unless the right answer is shown with its reason (F3); a key whose reason cannot be shown leaves the error standing. Keys on subtle validity divide experts (F1). Supports keeping such claims out of keys (the measurement designer's choice). |
-| Q67 | repeats, non-instances and spacing for a technique | in part | Interleaving trains method choice in school pupils, heterogeneous, null at a year (F5); nothing at proof level. Worked examples give way with experience (F10). |
+| Q67 | repeats, non-instances and spacing for a technique | in part | Interleaving trains method choice in school pupils, heterogeneous, null at a year (F5); comparison of methods helps once one is known (F16); varied practice beat repeating one activity (F15); nothing at proof level. Worked examples give way with experience (F10). |
 | Q68 | how to spend unseen instances | in part | A success on a re-asked item measures less (F14); variants need calibration (F13); generation by rule set exists for logic (F13). The allocation itself is not settled by research. |
 | Q69 | "where else" lists against unprompted measurement | no | No study found. |
 | Q70 | who certifies a "does not apply" key | in part | Experts split on validity of short arguments (F1); LLM distractors weakest (F4). Supports option (a), false claims only, or expert review. |
@@ -321,8 +361,7 @@ Questions in 5.11 on judging written proofs (Q89, Q94–Q97, Q116, Q126) belong 
 **Left out, by scope.** How written proofs and other open work are judged, including comparative judgement, peer assessment and rubrics for self-marking proofs (ticket #12). Learner models and what a profile may claim (field G). Spacing, cumulative review and whether using a unit keeps it, which Q67, Q78 and Q163 need (field A, #14). Motivation and the absence of rewards (field I).
 
 **Left out, for want of sources read.**
-- True/false and select-all formats: no source read.
-- Problem posing, conjecturing and making definitions as exercises (H7): not searched.
+- Problem posing, conjecturing and making definitions (H7): one gap strand found descriptions and no learning measures; the one possibly controlled study of defining (Alcock and Simpson 2017) could not be opened.
 - Automatic generation of proof exercises beyond propositional logic, and the HCI and games work on generated progressions (for example Andersen, Gulwani and Popović 2013): not searched.
 - Several sources that matter could not be opened and are flagged in section 8.4 for the owner to fetch.
 
@@ -487,9 +526,40 @@ Each source cited above is listed once, with how it was actually read by the age
 | Pelanek2016 | Pelánek. Applications of the Elo rating system in adaptive educational systems. Computers & Education 98 2016 | read in part | T (review and simulation) |
 | Tian2023 | Tian, Choi. Item model parameter variations in adaptive testing with automatically generated items. Applied Psych. Measurement 2023 | read in part | T (simulation) |
 
+**Gap strands: doing against reading, true/false, comparison, trying first, definitions and techniques (F3, F15, F16, F17)**
+
+| key | source | how read | kind; who |
+|---|---|---|---|
+| Koedinger2015 | Koedinger, Kim, Jia, McLaughlin, Bier. Learning is not a spectator sport: doing is better than watching for learning from a MOOC. L@S 2015 | read in full | O; other: adult MOOC learners |
+| VanCampenhout2021 | Van Campenhout, Johnson, Olsen. The doer effect: replicating findings that doing causes learning. eLmL 2021 | read in full | O; other: adult online-university students (3,120) |
+| Butler2025 | Butler, Borchers et al. Does the doer effect exist beyond WEIRD populations? LAK 2025; arXiv 2412.20923 | read in part | O; other: out-of-school youth, Uganda (234) |
+| Asher2024 | Asher, Sana, Koedinger, Carvalho. Students can learn more efficiently when lectures are replaced with practice opportunities and feedback (venue not checked) | read in full | C; undergraduates (338) and other: adult crowdworkers (132) |
+| CarvalhoVaried | Carvalho, McLaughlin, Koedinger. Varied practice testing is associated with better learning outcomes in self-regulated online learning (venue not checked) | abstract only | O; other: online-course students |
+| JamesStorm2025 | James, Storm. Sorry, am I intruding? Behavioral Sciences 15(8) 2025 | read in part | C; undergraduates |
+| Arcos2023 | Arcos, Hausman, Storm. Are you sure? Truth-checking as a learning activity. QJEP 2023 | read in part | C; undergraduates |
+| Hubbard2017 | Hubbard, Potts, Couch. How question types reveal student thinking. CBE-Life Sciences Education 16(2) 2017 | read in part | C (measurement); undergraduates (405) |
+| Frisbie1971 | Frisbie. Comparative reliabilities and validities of true-false and multiple-choice tests. Dissertation, Michigan State, 1971 (title approximate) | search snippet only | C (per snippet) |
+| RittleJohnsonStarDurkin2017 | Rittle-Johnson, Star, Durkin. The power of comparison in mathematics instruction. In Mathematical Cognition and Learning vol. 3, 2017 | read in part (the authors' account of their own studies) | C; school pupils |
+| Alfieri2011 | Alfieri, Nokes, Schunn. Aligning the structural components across learning tasks of case comparisons. SREE 2011 (ERIC ED528947); early version of the 2013 Educational Psychologist meta-analysis | read in part | C (meta-analysis); mixed |
+| Melhuish | Melhuish, Lew, Hicks. Comparing student proofs to explore a structural property in abstract algebra (c. 2020; venue not checked) | read in part | T (design case); undergraduates (4) |
+| SinhaKapur2021 | Sinha, Kapur. When problem solving followed by instruction works. Review of Educational Research 91(5) 2021 | known only from its authors' later account (Kapur et al. 2022) | C (meta-analysis) |
+| He2025 | He, Fiorella, Lemons. Does instruction-first or problem-solving-first depend on learners' prior knowledge? Ed. Psych. Review 37 2025 | read in part | C; undergraduates (505) |
+| EvansDietrich2022 | Evans, Dietrich. Inquiry-based mathematics education: a call for reform in tertiary education seems unjustified. arXiv 2206.12149 | read in part | T (critical review) |
+| EdwardsWard2004 | Edwards, Ward. Surprises from mathematics education research: student (mis)use of mathematical definitions. American Mathematical Monthly 111(5) 2004 | read in full | O; undergraduates |
+| AlcockSimpson2017 | Alcock, Simpson. Interactions between defining, explaining and classifying. ESM 2017 | search snippet only | possibly C; undergraduates |
+| PawlaschykWegner2019 | Pawlaschyk, Wegner. Engaging students in conjecturing through homework in real analysis and differential equations. arXiv 1707.09851 | read in part | O; undergraduates (30) |
+| EllisLockwood2022 | Ellis, Lockwood, Ozaltun-Celik. Empirical re-conceptualization. J. Math. Behavior 65 2022 | read in part | O; school pupils and undergraduates |
+| Cai2022 | Cai. What research says about teaching mathematics through problem posing. Éducation & didactique 16(3) 2022 | read in part | T (review) |
+| CaiKoichu2022 | Cai, Koichu, Rott, Zazkis, Jiang. Mathematical problem posing: task variables, processes, and products. PME 45 research forum 2022 | read in part | T |
+| Schoenfeld1979 | Schoenfeld. Explicit heuristic training as a variable in problem-solving performance. JRME 10(3) 1979 | read in part | C; undergraduates (7) |
+| DurajPepkolaj | Duraj, Pepkolaj. Diagnostic analysis of students' errors in integral calculus (conference paper) | read in part | O; undergraduates (35) |
+| Tucci2023 | Tucci, Dawkins, Roh, Eckman, Ruiz. Explanations and justifications regarding converse independence. RUME 25, 2023 | read in part | O; undergraduates (12) |
+| Ruiz2023 | Ruiz, Roh, Eckman, Dawkins, Tucci. Differences in students' beliefs and knowledge regarding mathematical proof. RUME 25, 2023 | read in part | O; undergraduates |
+| RuizPrimo2000 | Ruiz-Primo. On the use of concept maps as an assessment tool in science. REDIE 2(1) 2000 | read in part | C (measurement); school pupils |
+
 ### 8.3 Searches and reading, in numbers
 
-Eight sweep agents recorded 171 source records (some sources twice, by two strands) and used 107 web searches. By their own labels: 20 read in full, 102 read in part, 28 abstract only, 14 search snippet only, 7 known only from another source's account or from memory.
+Eight sweep agents recorded 171 source records (some sources twice, by two strands) and used 107 web searches. By their own labels: 20 read in full, 102 read in part, 28 abstract only, 14 search snippet only, 7 known only from another source's account or from memory. Two gap strands added 40 records and 31 searches; a follow-up reader used 9 searches and read two of seven blocked sources in full and one through its author's dissertation.
 
 ### 8.4 Sources that matter and could not be read
 
@@ -507,6 +577,10 @@ The owner may wish to fetch these; each would sharpen a finding.
 | Knobelsdorf et al. 2017, ICER; Stamper et al. 2011, AIED | Transfer from Coq to paper; the one hints-versus-none logic-tutor study (F9, F11) | closed; snippet only |
 | Sangwin, Köcher 2016, Computers & Education 94 | Share of exam tasks that can be marked automatically (F8) | challenge page |
 | Sinharay, Johnson 2008, International Journal of Testing 8(3) | Measured difficulty variation within item families (F13) | not opened |
+| Sinha, Kapur 2021, Review of Educational Research 91(5) | The meta-analysis behind trying first (F16); its bias-corrected g = 0.87 needs checking | not opened |
+| Alcock, Simpson 2017, ESM, doi 10.1007/s10649-016-9709-4 | The only possibly controlled study of writing one's own definition (F17, H7) | open copies behind challenge pages |
+| Selden, Selden 1995, ESM 29 | The 5% and 8.5% figures for unpacking statements into logic (F5) | challenge page |
+| Brabec, Pan, Bjork, Bjork 2021, Ed. Psych. Review 33 | The main review of true/false testing (F3) | 403 |
 
 ## 9. How the report was made
 
@@ -514,4 +588,6 @@ The owner may wish to fetch these; each would sharpen a finding.
 
 - **Two sessions.** A first session on Fable 5.2 ran for about 35 minutes on 30 November 2026 (from 17:51 UTC). It read the brief and the source reports, wrote the plan this report keeps (the five rungs and the eleven strands, merged here into eight), and launched a source sweep. It was stopped at the owner's direction that all report sessions run on Opus 5.5; its sweep notes were lost. This session, on Opus 5.5, began at about 18:25 UTC, kept the plan and redid the sweep.
 - **Sweep.** Eight agents, one per strand, in two batches of four (Workflow runs wf_e70e1561-82a and wf_dd46fbf2-f49): scrambled-line program tasks; proof ordering, validation and comprehension items; choosing against producing; classification, representation conversion and response time; machine-marked university mathematics and example generation; worked, faded and erroneous examples, self-explanation, hints and feedback; proof assistants and structured checkers; problem generation, difficulty prediction, practice against measurement and self-assessment. Each searched, downloaded, extracted and read, and returned structured notes.
+- **Completeness check and follow-up.** A completeness critic (an ordinary subagent) read the notes against the ticket and the case study's questions and listed gaps and inconsistencies; those were corrected in the body. A follow-up reader tried seven blocked sources and read two in full and one through its author's dissertation. Two gap strands (Workflow run wf_be516b8e-a17; a first launch, wf_75864d57-27c, ran no agents because the strands had not yet been added to the script) covered doing against reading for adults online, true/false items, comparing methods, trying first, and the forms of H7, technique choice, converse items and connections.
 - **Draft.** Written by the main session from the notes.
+- **An incident.** One gap agent's shell mistake put five downloaded files into the repository's working tree; the agent moved them out within a minute, nothing was staged or committed, and the tree was checked clean before the next commit.

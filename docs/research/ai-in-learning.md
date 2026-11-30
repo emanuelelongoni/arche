@@ -1,6 +1,6 @@
 <!-- STATE
 Milestone: full draft with gap pass folded in (30 November 2026, about 21:20 UTC). Sweep wf_65cb0a98-17a and gap pass wf_489b14f7-8b5 done.
-Next: attack (fresh agents), corrections, section 7, section 9, check, final commit.
+Next: attack running (wf_c9391f17-abf, six agents), then corrections, section 7, section 9, check, final commit.
 Scratch texts are in the session scratchpad and are lost if the session ends; a resuming session should re-download from the URLs in section 8.
 -->
 

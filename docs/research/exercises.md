@@ -14,30 +14,29 @@ Design question, ticket #13: how are effective exercises made at every level of 
 
 ## Summary for the owner
 
-**What was done.** Eight agents searched and read the research on exercise forms that a machine can mark, from multiple choice to proof assistants, and on forms the learner marks. About 120 sources were recorded; about 35 carry the findings, and of those about half were read in full or in the relevant part. Separate agents then attacked the draft (section 7). No study found was of adults who study mathematics for its own sake, and almost none went beyond a first course in proof.
+**What was done.** Eleven agents searched and read the research on exercise forms a machine can mark, from multiple choice to proof assistants, and on forms the learner marks; about 135 sources are cited: about 25 read in full, about 90 in the relevant part, and the rest only as abstracts, snippets or others' accounts. Separate agents attacked the draft (section 7). Almost no study was of adults studying for its own sake, and almost none went beyond a first proof course.
 
 **Findings, and what each means for Archē.**
 
-1. *Machine-marked items measure recognising and following, not producing* (F1; H1, H3, H20, H22, P2). Items that offer the pieces are easier than writing, and correlate only moderately with it (proof-ordering against written proofs, about 0.65). A profile entry from such an item must say "recognised" or "followed", never "can prove".
-2. *Ordering prewritten proof lines teaches beginners about as well as writing, for less time, but was never shown to add to reading* (F2; H12, H16, H20). Useful as a cheap check after reading; no evidence past a first course.
-3. *Wrong options teach wrong answers unless the right answer is shown* (F3, F4; H22, Q119, Q147). Show the correct answer after every choice item. One chosen wrong option is weak evidence of a false belief.
-4. *Classification and matching trials have no controlled support at proof level, and alone did worse than ordinary problems in one undergraduate trial* (F5; H1, H3, H16). They work, where they work, beside tasks that ask the learner to build and explain. Mixed practice trains choosing a method in school pupils; nothing tested it on proofs.
-5. *Nothing supports response time in a mastery rule for understanding* (F6; H22, Q91). Very fast answers flag guessing; that is all.
-6. *Generating examples did not help proving in the one randomised test* (F7; H7, H18). A machine-checked example shows only that one object was found.
-7. *A proof assistant certifies that a goal was closed, not how; no controlled study shows it improves paper proofs* (F9; H10, H20, Q98, Q127). Learners close goals by guessing; the one consistent gain observed is fluency in the language of proof.
-8. *Self-explanation training is the one learner-run form with controlled proof-level evidence* (F10; H1, H19, P3), for reading proofs, from one research group.
-9. *Hints, self-marks and repeated items are weak evidence about the learner* (F11, F12, F14; H22, H23, P1, Q86, Q87, Q90, Q118, Q163). Hint data calibrate items better than learners; self-marks inflate; a re-asked item partly measures memory of its answer.
-10. *Generated items are safe only with a computed or formal check of their keys* (F13; H8, P3, P4, Q71). Difficulty of a new item cannot be predicted well, and calibrating it from data needs about 100 learners per item.
+1. *Machine-marked items measure recognising and following, not producing* (F1; H1, H3, H20, H22). Offered pieces make items easier than writing; proof-ordering scores correlate about 0.65 with written proofs. A profile entry from such an item must say "recognised" or "followed", never "can prove".
+2. *Ordering prewritten proof lines teaches beginners about as well as writing, in a quarter of the time, but was not shown to add to reading* (F2; H12, H20). A cheap check after reading; nothing past a first course.
+3. *Wrong options and false statements are learned unless the right answer is shown* (F3, F4; Q119, Q147). Show it after every choice item; one wrong choice is weak evidence of a false belief.
+4. *Classification and matching have no controlled support at proof level, and alone did worse than ordinary problems in one undergraduate trial* (F5; H1, H3, H16). Pair them with building and explaining.
+5. *Nothing supports response time in a mastery rule* (F6; Q91). Very fast answers flag guessing; counting confusions with near neighbours is the better-supported rule.
+6. *Generating examples did not help proving in the one randomised test* (F7; H7, H18); a checked example shows one object found.
+7. *A proof assistant certifies a closed goal, not the idea; no controlled study shows better paper proofs* (F9; H10, H20, Q98, Q127).
+8. *Self-explanation training is the one learner-run form with controlled proof-level evidence*, for reading proofs, from one group (F10; H19, P3).
+9. *Hints, self-marks and re-asked items are weak evidence about the learner* (F11, F12, F14; H22, Q86, Q87, Q90, Q118, Q163).
+10. *Generated items are safe only with a computed or formal check of their keys*, and a new item's difficulty needs about 100 learners to calibrate (F13; P3, P4, Q71).
+11. *For adults online, doing items goes with learning far more than reading; one randomised test found equal learning in half the time, and learners judged it worse* (F15; H19, P2).
+12. *Comparing methods and trying before being taught help under conditions and harm too-novice or too-expert learners* (F16; H3, H18).
+13. *Defining, conjecturing, posing, choosing a technique, and "illuminates" have no measured learning at university level* (F17; H1, H3, H7).
 
-**Confidence.** Moderate on what machine-marked forms can and cannot measure, and on the patterns from studies of undergraduates. Low on every claim about how well a form teaches proof-level mathematics. None on self-directed adults.
+**Confidence.** Moderate on what each form can measure and on patterns in undergraduates. Low on how well any form teaches proof-level mathematics. None on self-directed adults beyond F15's observations.
 
-**What stays unknown.** Whether any machine-marked form teaches proving beyond a first course; whether any form tracks one adult's understanding at proof level against an outside criterion (Q108); how to measure unprompted choice of a technique (Q32, Q69).
+**What stays unknown.** Whether any machine-marked form teaches proving beyond a first course; whether any tracks one adult's understanding against an outside criterion (Q108); how to measure unprompted choice of a technique (Q32, Q69).
 
-**Ideas not considered before.**
-- Marking an ordering item against a dependency graph accepts every valid order (answers Q75).
-- Tables that ask for an example for every combination of a theorem's hypotheses, or a reason none exists, test what a theorem needs.
-- A mastery rule that counts confusions between near neighbours, not speed, saved practice without loss in one trial.
-- Proof problems can be generated with guaranteed solutions, indexed by the inference rules they need (a technique tag).
+**Ideas not considered before.** Ordering items marked against a dependency graph accept every valid order (Q75). Tables asking for an example for each combination of a theorem's hypotheses test what it needs. Proof problems can be generated with guaranteed solutions, tagged by the inference rules they need. Comparing two flawed-looking proofs exposes a hidden hypothesis.
 
 ## Contents
 

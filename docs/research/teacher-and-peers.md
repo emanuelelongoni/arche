@@ -1,9 +1,10 @@
 <!-- STATE
-Milestone: plan (30 November 2026, about 19:35 UTC). Session started about 19:25 UTC.
-Done: brief, vision statement, index, scouting report (sections 1, 2, 3.1.11, 3.1.21, 5) and case study (summary, F6, F7, F13, 5.1, 5.9 to 5.11, 5.14) read.
-Next: source sweep in two batches of at most four search-heavy agents (Workflow tool), then a completeness critic and gap-fill, then the draft, then the attack by fresh agents, then corrections.
-Workflow run ids: sweep wf_9986de3f-843 (five strand agents S1 to S5, notes in the session scratchpad, which is lost if the machine is reclaimed; rerun the sweep if so).
-Agent runs so far: 5 launched.
+Milestone: sweep done (30 November 2026, about 20:50 UTC). Session started about 19:25 UTC.
+Done: plan; sweep workflow wf_9986de3f-843 (5 agents S1 tutoring, S2 explaining, S3 persistence, S4 follow-up questioning, S5 solitude; about 1.58M subagent tokens, 49 minutes; no search refused). Notes live in the session scratchpad and are lost if the machine is reclaimed.
+Running: gap-fill workflow wf_990c3ba2-844 (completeness critic, then G1 difficulty/stuck/another route, G2 peers at a distance and as judges, and at most one gap the critic names).
+Next: draft (written by the main session), push; attack by fresh agents with distinct lenses; corrections; final.
+Agent runs so far: 5 done, up to 4 running.
+Key unread sources to retry if resuming: Bernard2009 (RER 79(3)), VanLehn2011 (Educ Psych 46(4)), Alcock2020 (JRME 51(1)).
 -->
 
 # Teacher and peers report

@@ -1,8 +1,8 @@
 <!-- STATE
-Milestone: plan (30 November 2026, about 23:35 UTC).
+Milestone: plan pushed; sweep running (30 November 2026, 23:40 UTC).
 Done: brief, vision statement, index, case-study questions routed to M (Q13, Q25, Q62, Q63, Q99 blocking, Q101, Q102, Q124, Q125, Q158), and what fields E, K, B and H already hold have been read.
 Next: sweep (four agents, one workflow), then deep-read (three or four agents), then draft, then attack (one agent per slice of findings, plus one on the summary and tables), then corrections and a check that each correction appears in the body.
-Workflow run ids: none yet.
+Workflow run ids: sweep wf_c0a72347-feb (running; resume with its script under the session workflows directory, or rerun the four strands S1 to S4 described in the plan).
 Scratch work lives in the session scratchpad and is not committed.
 -->
 

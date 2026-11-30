@@ -1,8 +1,8 @@
 <!-- STATE
-Milestone: draft (30 November 2026, about 22:30 UTC). Session started 20:28 UTC.
+Milestone: draft pushed (30 November 2026, 21:50 UTC). Session started 20:28 UTC.
 Done: plan; sweep and deep read (workflow wf_65bfe874-4fb, 8 agents, about 2.64 million subagent tokens, 64 minutes, no failures); this draft, written from the four deep readers' notes. The notes themselves were pushed verbatim in commit 02f7ef3 ("Field C report: sweep notes saved"); a fresh session can recover them from that commit.
-Next: the attack (four agents, each given this file and the sources, not the notes); then corrections, section 8 (objections and answers), a re-check that marked corrections appear in the body, and the final commit.
-Workflow run ids: sweep wf_65bfe874-4fb. Attack: not yet launched.
+Next: the attack (five agents, each given this file and the sources, not the notes); then corrections, section 8 (objections and answers), a re-check that marked corrections appear in the body, and the final commit.
+Workflow run ids: sweep wf_65bfe874-4fb. Attack wf_0bda8dd0-daf (five lenses A1-A5, launched 21:52 UTC; results only in the session journal, so if this session stalls, rerun the attack).
 -->
 
 # Field C report

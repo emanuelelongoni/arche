@@ -22,13 +22,13 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 |---|---|---|
 | Judging written proofs (design question) | #12 | running |
 | C. Mathematicians' accounts of understanding | #16 | running |
-| D. Philosophy of mathematical practice | #17 | waiting for a later batch |
+| D. Philosophy of mathematical practice | #17 | running |
 | E. Formal and structured mathematical knowledge | #18 | running |
 | F. The landscape of existing learning systems | #19 | waiting for a later batch |
 | H. AI in learning | #21 | running |
 | I. Motivation, habit and study without rewards | #22 | running |
 | J. Neighbouring crafts | #23 | waiting for a later batch |
-| K. Engineering that constrains the approach | #24 | waiting for a later batch |
+| K. Engineering that constrains the approach | #24 | running |
 | M. Turning formalised proofs back into explanations | #25 | waiting for a later batch |
 | N. The formation of artists and scholars | #26 | waiting for a later batch |
 | P. Individual differences | #28 | waiting for a later batch |

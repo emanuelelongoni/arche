@@ -24,13 +24,13 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 | C. Mathematicians' accounts of understanding | #16 | running |
 | D. Philosophy of mathematical practice | #17 | running |
 | E. Formal and structured mathematical knowledge | #18 | running |
-| F. The landscape of existing learning systems | #19 | waiting for a later batch |
+| F. The landscape of existing learning systems | #19 | running |
 | H. AI in learning | #21 | running |
 | I. Motivation, habit and study without rewards | #22 | running |
-| J. Neighbouring crafts | #23 | waiting for a later batch |
+| J. Neighbouring crafts | #23 | running |
 | K. Engineering that constrains the approach | #24 | running |
-| M. Turning formalised proofs back into explanations | #25 | waiting for a later batch |
-| N. The formation of artists and scholars | #26 | waiting for a later batch |
-| P. Individual differences | #28 | waiting for a later batch |
+| M. Turning formalised proofs back into explanations | #25 | starts after the usage allowance resets on 7 December |
+| N. The formation of artists and scholars | #26 | starts after the usage allowance resets on 7 December |
+| P. Individual differences | #28 | starts after the usage allowance resets on 7 December |
 | R. What must stand in for a teacher and peers (design question) | #33 | running |
 | L. The owner's experience (interview) | #29 | waits for the owner; cannot run unattended |

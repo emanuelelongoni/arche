@@ -15,6 +15,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [Field A: the science of learning and memory](learning-and-memory.md) | #14 | Spacing helps mathematics procedures modestly; retrieval helps facts more than problem solving; a felt sense of understanding is barely above chance and cannot unlock a theorem; learner control adds nothing on average; help that aids newcomers can hinder experts; prompted comparison teaches structure; drilled parts often fail to transfer to the whole. Merged 30 November 2026 after a check against #14 (notes for follow-up on the ticket). |
 | [Design question R: what must stand in for a teacher and peers](teacher-and-peers.md) | #33 | Of ten jobs a teacher or partner does, the library and checker cover some as worded; step-level feedback and prompted self-explanation have short-term evidence; written work alone cannot carry claims of understanding; nothing measures persistence over years for a learner with no one opposite them. Merged 30 November 2026 after a check against #33 (notes for follow-up on the ticket). |
 | [Field H: AI in learning](ai-in-learning.md) | #21 | AI that does the practised task can harm learning but harm is not the general result; assisted success overrates learning; help written in advance helps; no general AI judge of learners' proofs is validated (63 to 67% agreement against 87% between graders); 'machine-checked' and 'reviewed' claim less than they seem. Merged 30 November 2026 after a check against #21 (notes for follow-up on the ticket). |
+| [Design question: judging written proofs reliably](judging-proofs.md) | #12 | No stand-alone judge of free-prose proofs has a measured false-pass rate on learners' work; model judges passed 6% to over 80% of flawed proofs; experts differ in standard; Lean-backed checking guards best against false passes but only of the formal statement; H20 is not supported as written. Merged 30 November 2026 after a check against #12 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -22,7 +23,6 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 
 | Report | Ticket | Status |
 |---|---|---|
-| Judging written proofs (design question) | #12 | running |
 | C. Mathematicians' accounts of understanding | #16 | running |
 | D. Philosophy of mathematical practice | #17 | running |
 | E. Formal and structured mathematical knowledge | #18 | running |

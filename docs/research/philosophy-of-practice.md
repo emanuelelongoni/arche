@@ -1,7 +1,8 @@
 <!-- STATE
 Milestone: first draft, revised before the attack (30 November 2026, about 22:50 UTC).
 Done: plan; sweep in four clusters (Workflow run wf_53e2316c-d51, complete; per-cluster results in its journal.jsonl); first draft of findings D1 to D18, the question table, hypothesis table and sources.
-Next: attack by separate agents (Workflow), then corrections and answers in section 8, a check of corrections, and the final commit.
+Running: attack by six separate agents, Workflow run wf_e5781cdb-b58 (started about 22:55 UTC). To resume: Workflow with resumeFromRunId wf_e5781cdb-b58.
+Next: corrections and answers in section 8, a check of corrections, and the final commit.
 -->
 
 # Field D report

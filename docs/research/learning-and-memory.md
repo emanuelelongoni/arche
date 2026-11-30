@@ -1,8 +1,8 @@
 <!-- STATE
 Milestone: plan pushed (30 November 2026). Nothing below is a finding yet.
 Done: read the brief, the vision statement, the index, the case study (summary, F1-F13, 5.1, the 47 field-A questions of 5.14, 8.5) and the scouting report (1, 2, 3.1.1-3.1.5, 3.2.13/17/20, sources).
-Next: sweep and deep-read in nine strands (S1-S9 below), run as one Workflow in batches of at most four agents; fold notes into a first draft; push; attack; answer; final.
-Workflow run ids: none yet. Scratch notes live outside the repository and do not survive the container; a fresh session must redo the sweep from this plan.
+In progress: sweep. Next: sweep and deep-read in nine strands (S1-S9 below), run as one Workflow in batches of at most four agents; fold notes into a first draft; push; attack; answer; final.
+Workflow run ids: sweep wf_8b23522d-236 (started 30 November 2026; resumable only from this session). Scratch notes live outside the repository and do not survive the container; a fresh session must redo the sweep from this plan.
 -->
 
 # Field A report

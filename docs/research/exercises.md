@@ -5,7 +5,9 @@ Done: sweep batch 1 (wf_e70e1561-82a) and batch 2 (wf_dd46fbf2-f49), 8 agents, n
 Done: completeness critic (ordinary subagent); its inconsistencies corrected in the body.
 Done: follow-up reader (ordinary subagent): Sangwin and Jones 2017 and the Kinnear preprint read in full, Ericson 2018 through the dissertation; folded in.
 Done: two gap strands (workflow wf_be516b8e-a17), folded in as F15 to F17.
-Next: the attack by separate agents (section 7); corrections; rewrite the summary to fit one page with F15 to F17; final commit.
+Done: summary rewritten for F1 to F17 (554 words).
+Running: the attack, four separate agents (workflow wf_9aa713bb-e1b): findings F1-F6; findings F7-F17; summary, verdicts and criteria; source labels and mathematics.
+Next: answer every objection in section 7 and correct the body; one re-check agent; final commit.
 -->
 
 # Exercises report

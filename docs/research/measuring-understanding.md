@@ -1,7 +1,8 @@
 <!-- STATE
-Milestone: revised after the attack (30 November 2026). Section 8 answers every objection.
-Done: sweep workflow wf_7e0511ef-fe0 (four agents); attack workflow wf_0472b28b-9ab (five agents). Both finished; their results live only in this session's journal, and everything that matters is folded into this file.
-Next: one agent checks that every correction marked "accepted" in section 8 appears in the body; then the final commit.
+Milestone: revised after the attack and summary trimmed (30 November 2026). Section 8 answers every objection.
+Done: sweep workflow wf_7e0511ef-fe0 (four agents); attack workflow wf_0472b28b-9ab (five agents). Both finished.
+Running: one agent checks that each correction marked "accepted" in section 8 appears in the body.
+Next: fix what the check finds, remove this block, final commit "Field G report: complete".
 Resume: a fresh session reads section 8, checks each "accepted" answer against the body, fixes any gap, removes this block and makes the final commit.
 -->
 

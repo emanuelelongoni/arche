@@ -1,8 +1,9 @@
 <!-- STATE
 Report session for ticket #13 (exercises). Started 30 November 2026, 17:51 UTC.
 Done: brief, vision statement, index, case-study sections (summary, 5.1, 5.9, Q43, Q86, Q87, Q119, Q163, 3.5, Appendix C, 5.14) and scouting sections (1, 3.1.19, 3.1.20, 3.2) read. Plan written (below).
-Next: workflow 1, the source sweep and deep read (eleven strands, at most four agents at once). Then the draft, then the attack, then corrections.
-Workflow run ids: none yet.
+Running: workflow 1, the source sweep and deep read (eleven strands, four agents at once), launched 18:05 UTC. Each strand writes notes to the session scratchpad (notes/<strand>.md) and downloads to sources/<strand>/.
+Next: the draft from the notes, then the attack by separate agents, then corrections.
+Workflow run ids: wf_eefaa8cf-950 (sweep).
 Notes and downloads live in the session scratchpad, not in the repository; a fresh session must redo any strand whose notes are not folded into this file.
 Refused or failed so far: the advisor tool was rate-limited at the planning stage (one call, refused).
 -->

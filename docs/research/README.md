@@ -30,7 +30,7 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 |---|---|---|
 | F. The landscape of existing learning systems | #19 | running |
 | J. Neighbouring crafts | #23 | running |
-| M. Turning formalised proofs back into explanations | #25 | starts after the usage allowance resets on 7 December |
-| N. The formation of artists and scholars | #26 | starts after the usage allowance resets on 7 December |
-| P. Individual differences | #28 | starts after the usage allowance resets on 7 December |
+| M. Turning formalised proofs back into explanations | #25 | running |
+| N. The formation of artists and scholars | #26 | running |
+| P. Individual differences | #28 | running |
 | L. The owner's experience (interview) | #29 | waits for the owner; cannot run unattended |

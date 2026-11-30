@@ -1,8 +1,9 @@
 <!-- STATE
-Milestone: first draft written from the sweep (30 November 2026). Not yet attacked.
+Milestone: first draft pushed (30 November 2026). The attack is running.
 Done: sweep workflow wf_7e0511ef-fe0 (four agents, finished). Its notes and downloads live in this session's scratchpad only; everything that matters from them is folded into this file.
-Next: the attack (agents that did not write the draft try to refute each finding against the sources), then corrections and section 8.
-Resume: a fresh session reads this file, runs the attack on sections 2 and 3 and the summary, and writes section 8.
+Running: attack workflow wf_0472b28b-9ab (five agents, each attacking one group of findings against the sources). Its results live in this session's journal only.
+Next: correct the body for objections that hold, write section 8, trim the summary to one page, check the corrections, then the final commit.
+Resume: a fresh session reads this file, reruns the attack on sections 2 and 3, the summary and sections 5 and 6, and writes section 8.
 -->
 
 # Field G report

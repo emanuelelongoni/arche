@@ -20,6 +20,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [Field I: motivation, habit and disciplined study without rewards](motivation.md) | #22 | Showing progress cuts both ways and a streak makes the record a second goal; expected rewards undermine interest; task feedback beats person feedback; routine, more than willpower, keeps practice going; the long study traditions all have a person present and most set hours, but no stand-in has been tested beyond weeks. Merged 30 November 2026 after a check against #22 (notes for follow-up on the ticket). |
 | [Field E: formal and structured mathematical knowledge](formal-knowledge.md) | #18 | 'Checked against Lean' is several claims, none of them that the prose says what the formal statement says; Mathlib keeps one proof per result and renames monthly; a proof assistant's dependency graph is not a prerequisite map; network importance ranks syllabus definitions well (AUROC 0.86) but theorems weakly (0.65); ten non-graph structures are named for the second wave. Merged 30 November 2026 after a check against #18 (notes for follow-up on the ticket). |
 | [Field C: mathematicians' accounts of understanding and their teaching traditions](mathematicians-accounts.md) | #16 | Mathematicians describe understanding as many ways of thinking about one idea gathered over years; the questions they ask of a result generate its near neighbours; knowing a technique is not choosing it; guided finding works and unassisted discovery does not; the Moscow problem-sheet teachers place the substance in checking each written solution face to face. Merged 30 November 2026 after a check against #16 (notes for follow-up on the ticket). |
+| [Field D: philosophy of mathematical practice](philosophy-of-practice.md) | #17 | No agreed test says when two proofs are the same, so H6 is not operational as written; a concept is not one of its definitions; 'uses', 'simpler' and 'machine-checked' each need a stated sense; panels reliably rank explanations by paired comparison; no proof-level study shows explanatory proofs help learners; research refereeing is variable and selective. Merged 30 November 2026 after a check against #17 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -27,7 +28,6 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 
 | Report | Ticket | Status |
 |---|---|---|
-| D. Philosophy of mathematical practice | #17 | running |
 | F. The landscape of existing learning systems | #19 | running |
 | J. Neighbouring crafts | #23 | running |
 | M. Turning formalised proofs back into explanations | #25 | starts after the usage allowance resets on 7 December |

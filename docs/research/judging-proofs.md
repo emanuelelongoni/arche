@@ -1,9 +1,8 @@
 <!-- STATE
-Session started 2026-11-30 about 17:50 UTC on claude-fable-5-2. Workflow tool available.
-Done: brief, vision statement, index, case study (summary, F6, F7, 5.1, 5.11, Q28, Q77, Q89, Q90, Q108, Q118, Q165, 5.14, 8.5) and scouting (1, 3.1.20, 3.1.22 with sources) read. Plan written (below).
-Next: workflow 1 = eight sweep agents (strands S1 to S8 below, four at a time), each followed by its own deep-read agent that re-reads the sources carrying findings and checks every figure. Then the draft, the attack, corrections.
-Workflow run ids: wf_c6cfee81-427 (sweep and deep read, started 18:05 UTC; its notes are in the scratch folder only, so if this session died before the next push, rerun the sweep from the plan below).
-Scratch (not committed, lost if the machine is reclaimed): the session scratchpad, folder jp/.
+Second session, started 2026-11-30 18:28 UTC on claude-opus-5-5 (the first, on claude-fable-5-2, ran about 35 minutes from about 17:50 UTC and was stopped at the owner's direction; its sweep, run wf_c6cfee81-427, was lost with its scratch folder and is not resumable).
+Done: brief, vision statement, index, case study (summary, 1.2-1.3, F6, F7, 5.1, 5.11, Q28, Q77, Q89, Q90, Q99, Q100, Q108, Q118, Q165, 5.14, 8.5-8.7) and scouting (1, 3.1.20, 3.1.22 with sources) read again. Plan kept, with S7 folded into S8 (the exercises report owns the Proof Blocks trials).
+Next: sweep and deep read in two batches (S1-S4, then S5, S6, S8), notes folded into this file after each batch; then draft, attack, corrections.
+Workflow run ids: none yet.
 -->
 
 # Judging written proofs report
@@ -22,7 +21,6 @@ Strands swept, one agent each, then one deep-read agent each:
 - **S4. Language models as judges of real student proofs,** and what is known about the feedback they give and whether it helps learning.
 - **S5. Formal checking by the learner.** Proof assistants and controlled natural language in teaching: burden, what a pass shows, effect on learning.
 - **S6. Machine translation of a prose proof into a formal one, then a formal check.** How often the translation is faithful, and what that does to false passes.
-- **S7. Rule-checked proof tasks** that stand in for a judged proof (ordering lines, filling gaps, comprehension tests): what they show about writing proofs.
-- **S8. How learners use an automatic checker** when a check is free, rate-limited or penalised; whether learning was measured; whether a grade was at stake.
+- **S8. How learners use an automatic checker** when a check is free, rate-limited or penalised; whether learning was measured; whether a grade was at stake. Folded in (S7): what rule-checked stand-ins for a judged proof (ordering lines, filling gaps) show about writing proofs, kept thin because the report on exercises owns those trials.
 
 Then: draft; attack by agents that did not write it; corrections and answers; final.

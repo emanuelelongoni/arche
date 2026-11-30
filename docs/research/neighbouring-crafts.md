@@ -1,9 +1,10 @@
 <!-- STATE
 Milestone: draft with the deep read folded in (30 November 2026, about 23:55 UTC). Session started about 22:20 UTC.
 Done: plan; sweep workflow wf_78c91f82-742 (4 agents); deep-read workflow wf_9f11fd75-d35 (3 agents: D1 chess and Go, D2 machines and proof checkers, D3 labels, problem sheets, music). Main session read Linehan 2014 in full and spot-checked nine figures.
-Next: attack (4 fresh agents, given this file and the saved source texts); answer every objection in section 8 and correct the body; re-check that corrections appear; rewrite the summary; final commit.
+Running: attack workflow wf_e681a310-80e (4 fresh agents: A1 J1-J3, A2 J4-J6, A3 J7-J10 and J12, A4 cross-cutting), launched about 23:32 UTC.
+Next: answer every objection in section 8 and correct the body; re-check that corrections appear; rewrite the summary; final commit.
 Scratch notes and source texts live in the session scratchpad only. A fresh session cannot reuse them; it should take this file as the record and rerun only the attack.
-Ledger: agent runs 7 (4 sweep, 3 deep read; at most 4 at once); about 1.79M subagent tokens; web searches 1 main + about 50 sweep + about 25 deep read; no search refused; many fetches blocked (section 9.2).
+Ledger: agent runs 11 (4 sweep, 3 deep read, 4 attack; at most 4 at once); about 1.79M subagent tokens; web searches 1 main + about 50 sweep + about 25 deep read; no search refused; many fetches blocked (section 9.2).
 -->
 
 # Field J report

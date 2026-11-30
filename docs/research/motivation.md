@@ -256,3 +256,114 @@ In five online samples and one laboratory study (1,578 adults), rewarding measur
 **Confidence.** Low.
 
 `[observation; controlled study; expert testimony; other: self-directed adults (Tough); other: learners in open online courses; bears on H19, H24, H20, H22; sources Tough1971, Zhang2017, Loh2024, KizilcecSchneider2015, Simpson2013]`
+
+## 3. The study traditions, support by support
+
+The ticket asks what holds up the long-lived communities of daily text study, what is known about drop-out and about depth lost to pace, and for each support whether it works through obligation, standing or public completion (which the platform rules out) or through something the platform could offer. All of it is precedent, not evidence of effect. Codes: **O** obligation or sanction; **S** standing; **C** public completion; **P** something a platform could offer without these.
+
+| Tradition | Support | Works through | Source and how read |
+|---|---|---|---|
+| Benedictine reading (Rule, chapter 48) | Set hours for reading, changing with the season | P (the hours); O (they are commanded) | RuleBenedict, read in part |
+| | A whole library book given out each Lent, read through in order | P (a whole text); O (assigned) | RuleBenedict |
+| | Seniors go round during reading time; punishment "that others may fear" | O | RuleBenedict |
+| | Other work for a monk who "will not or cannot" read | P (an alternative activity) | RuleBenedict |
+| | A long, honest trial before entry, then a vow of stability | P (the trial); O and C (the vow) | RuleBenedict |
+| | The Rule framed as "written for a beginning" | P (nothing is complete) | RuleBenedict |
+| Geluk scholastic training (Tibetan monasteries) | Memorise the root text, then the teacher's oral commentary, then debate | P (an order of work, a debate partner); O (monastic discipline) | Edelglass2005, read in full; Dreyfus2003 known only through it |
+| | Debate for hours a day, "competitive" and play-like | P (a peer who answers back); comparison between peers, which P1 bars | Edelglass2005 |
+| | Mainly unsupervised disputation in large groups | P (a crowd of peers) | Samuels2020, read in part |
+| | Public examinations award titles needed for office | S, C | Samuels2020; Edelglass2005 |
+| | Dissent checked by ridicule, rebuke and sanction | O | Edelglass2005 |
+| | A curriculum of about 19 years | (a length, not a support) | Hobhouse2024b, read in part |
+| Daf Yomi (a page of Talmud a day) | The same page for everyone on the same day, on a fixed cycle of about seven and a half years | P (a shared calendar); C (the cycle ends in a completion) | SlifkinDafYomi, read in full (insider testimony) |
+| | A daily class with a teacher | P, if a teacher existed | SlifkinDafYomi |
+| | A mass public completion (Siyum HaShas) | C, S | SlifkinDafYomi; Ferziger2024, abstract only |
+| | Delivery by recording and online, credited with drawing in new participants | P | Ferziger2024, abstract only |
+| | A small group that writes up each page and meets weekly | P | BrownE2019, read in part (one learner) |
+| Havruta (paired study) | A partner who listens and articulates, supports and challenges | P, if a partner can be found | Kent2010, abstract only |
+| | A partner who knows more keeps one striving, with fear of looking ignorant | P, with a social cost | BrownE2019 |
+
+**Drop-out.** The Rule expects people to leave: it tests at entry, binds by vow and sends away those who go. In Geluk training most monks never entered scholastic study, dissenters "self-censor or leave", and recruitment to one monastery fell from about 250 to about 40 a cohort (Hobhouse2024b); no rate of leaving the course is given. Nothing on drop-out from Daf Yomi or havruta was found.
+
+**Depth lost to pace.** The only source is insider testimony: the page-a-day pace makes learning "often superficial and not committed to memory", while the yeshiva habit of weeks on three lines is criticised from the other side (SlifkinDafYomi). Nothing measures it.
+
+**What the table suggests (our own inference).** Every tradition combines a fixed time, a person or crowd who answers back, and a marked end of a cycle. The person is the part a platform cannot supply. A fixed time chosen by the learner, a shared calendar, and a whole text read through in order can be offered without obligation or standing. Whether a private completion of an optional cycle keeps its pull without the public is untested; I1 and I4 warn that marked totals can turn study toward the mark.
+
+## 4. The person opposite the learner (for ticket #33)
+
+The hypotheses assume a learner with no teacher or partner. In this field's material the person opposite the learner does five jobs:
+
+1. **Controls the contingencies.** In the reward and feedback experiments an experimenter or teacher gives the reward and words the feedback; how they word it decides the effect (I3, I5). *Stand-in:* the system's own wording. The checker can do this job, and computerised task feedback did at least as well as a person's (KlugerDeNisi1996).
+2. **Notices, and is noticed.** Monitoring helped more when progress was reported to someone (Harkin2016); the one planning prompt whose effect lasted asked learners to plan for others to check in (Kizilcec2020); a distance-education author calls proactive contact essential (Simpson2013, abstract). *Stand-in:* none tested over months. Accountability partners matched online raised check-ins and lowered real study time (ZhangX2025, abstract only, unless the gap-fill read it: see section 9).
+3. **Keeps company.** Adults learning on their own used about ten helpers each, chosen for comfort (Tough1971); studying with friends went with more engagement (KizilcecSchneider2015); after a broken running streak, family and the online group carried people back (Ingalls2026). *Stand-in:* matching strangers mostly failed at the meeting step (Zhang2017). H24's matching by profile is the nearest proposal; its cost is fear of judgement (BrownE2019; Loh2024).
+4. **Resolves confusion.** A teacher detects confusion and resolves it; a digital environment does not, and unresolved confusion turns to frustration and boredom (Lodge2018). *Stand-in:* prepared hints and explanations, for foreseen impasses only (Q118).
+5. **Answers back and challenges.** The Geluk debate opponent, the havruta partner and the teacher of the Moscow problem sheets (scouting report) question what the learner says. *Stand-in:* none tested.
+
+Tough's description of the good helper is a prescription, not a measurement: influence through trust and enthusiasm, never through control of rewards; "too little rather than too much" help; reasons given; decisions left with the learner (Tough1971AppC). A machine planner, he notes, never laughs and lets the learner quit freely, but gives no companionship.
+
+## 5. The case study's questions
+
+Nineteen of the case study's questions are routed to field I. One blocks the design (Q38). "Answers" means this field's evidence decides between the options; "in part" means it weighs on them; none is settled here, and most remain for a prototype or a ruling.
+
+### 5.1 The blocking question
+
+**Q38. If any unit can be studied at any time (H14), what does "locked" do?** *In part.* The motivation evidence leans against option (a), a lock that forbids: a visibly denied choice is the condition in which lack of choice seemed to cost motivation (Patall2008, the authors' interpretation), and an effortless way round it would make the denial pointless anyway (Inzlicht2018). It is neutral between (b), a lock that only withholds recommendation, and (c), proofs hidden but statements open, except that (c) is also a visible denial. Learner control brings no learning gain, and novices use it worse than experts (Karich2014, abstract; Corbalan2008), which argues for keeping the recommendation strong under (b), not for forbidding. On what is recorded when a learner works on a locked unit, the field says only that a record of behaviour shown back to the learner steers behaviour (Harkin2016), so whatever is recorded should not be shown as a count (I1). The ruling stays with the owner.
+
+### 5.2 The other questions
+
+| Q | Short form | Verdict | Evidence and what it suggests |
+|---|---|---|---|
+| Q29 | When to push against a learner's favourite technique | In part | Choice raises motivation; salient denial costs it (I6). Setting problems where the favourite is unavailable (option c) is a denial only if announced as one (our own inference). Rewarding effort, not success, raised later choice of hard tasks (Clay2022). |
+| Q31 | Showing a technique's relatives without an endless chain | Does not bear | Nothing in the field on browsing chains. |
+| Q40 | What a learner sees of units out of reach | In part | Large sets did not overload on average and expert choosers did better with more (Scheibehenne2010); overload arises when options are complex and preferences unsure (Chernev2015, abstract). Distances or counts against totals are thresholds in waiting (I4) and against P7. |
+| Q51 | What to say when a learner chooses against the recommendation | In part | Learners misread effort as poor learning and choose against what works (I7), which supports saying why once (option b). A cost in hours (c) is pressure of the kind self-determination theory reports as undermining (RyanDeci2000) and is against P7. No study tests the options. |
+| Q54 | Whether "the lesson on a theorem" is a thing | Does not bear | — |
+| Q56 | Failed naive argument before or after the proof | In part | Attempting before instruction helped learning (SinhaKapur2021, abstract); unassisted discovery with nothing after it helped least (Alfieri2011). Favours (a) with the proof and its discussion after. Nothing on whether the wrong argument is what is remembered. |
+| Q57 | What is on a theorem's page unasked | Does not bear | Nothing direct; I10 favours few decisions before work begins. |
+| Q80 | Whether the profile says a learner "knows" a theorem | In part | Graded marks short of a maximum were the most undermining reward pattern (Deci1999); outcomes shown steer outcomes (Harkin2016). Favours marks about the mathematics with their basis over a single score (option e only without totals). Field G holds the measurement side. |
+| Q81 | What a learner sees of their own profile | In part, most strongly | Against (a) everything and (c) counts against totals (I1, I4); against (d) as a protection, since people look (Etkin2016); against (e) nothing, for goal pursuit (Harkin2016). Leaves (b), status words and their basis without numbers or totals, as the option no source argues against. |
+| Q90 | May a self-assessed item move a profile entry | Does not bear directly | Field G covers it. This field adds only that confidence falls after effortful work (DavidBiwer2024, abstract), a further bias in self-report. |
+| Q91 | Are time taken and hints used evidence | In part | Using them rewards speed and hint-avoidance, the pattern that taught effort avoidance (Clay2022); counting lowered quality (Etkin2016). Favours storing, not using, as field G found. |
+| Q92 | What to say when studied material is corrected | Does not bear | — |
+| Q112 | Target-down study | Does not bear directly | Nothing on order; I9 says no difficulty target is supported. |
+| Q118 | Help when stuck alone, without live AI | In part | Unresolved confusion turns to frustration and boredom without someone to resolve it (Lodge2018); unassisted discovery taught least (Alfieri2011). Supports some prepared help (option a or b) over nothing (d). An answer one click away devalues the attempt (Inzlicht2018), an argument for a ladder over a reveal. |
+| Q126 | Recourse when a check rejects a correct answer | In part, weakly | Feedback that threatens self-esteem harmed (KlugerDeNisi1996); a wrong rejection with no recourse is that case (our own inference). |
+| Q130 | What to hide from a learner who means to find a theorem | Does not bear directly | Curiosity results are on trivia; whether a seen title spoils discovery is untested. |
+| Q138 | One kind of sitting or several, and its plan | In part | Opening on a ready default with few choice points helps habits (I10); sittings of one to two hours with breaks, two to four hours of the hardest work a day (I12); minutes per item shown are output counts (I1) and against P7. |
+| Q156 | What a learner sees of what is within reach | In part | As Q40; a count is a number about the learner, near P1. |
+
+## 6. What the evidence says about each hypothesis
+
+| Hypothesis | Verdict from this field | Findings |
+|---|---|---|
+| Fixed audience ("hours a day for years") | Sharpened, not overturned: the sustained core of the hardest work is about two to four hours a day, with rest days and holidays | I12 |
+| H13 nothing is ever completed | Partly against: every study tradition read uses a fixed cycle or a marked completion; completion bars over an open field would harm (I4). Untested either way for this audience | I4, I13 |
+| H14 any unit at any time | Supported for motivation, not for learning; a fresh choice at every sitting may stall habit | I6, I10 |
+| H16 computed curricula | Indirectly supported: guidance beside choice did better than choice alone | I6 |
+| H17 thicken before extending, learner sets the balance | No target difficulty is supported; learners drift to the familiar and the fluent | I7, I9 |
+| H18 finding theorems oneself | Against if unaided; supported if guided and followed by the proof | I8 |
+| H19 hours spent in Archē; interface out of the way; learner can always choose | Supported on quietness (reminders fade and habituate); qualified on choice (learners drift from what works); partly against "all hours in Archē" (thinking happens on walks) | I7, I10, I11, I12 |
+| H20 the system checks proofs and widens repertoire | Its feedback should be about the task and the solution, worded as information | I5 |
+| H21 a target, optionally by a date | Keep the date optional and private: no surviving evidence that deadlines help; deadlines were the commonest reason for leaving | I11 |
+| H22 a faithful picture of present knowledge | What it shows matters as much as what it holds: outcomes, not counts; weakness reported with a next step | I1, I4, I5 |
+| H23 one engine, un-learning first | Must survive long absences without punishing the return | I2, I12 |
+| H24 public profile to find others | The person opposite is what every tradition has; no stand-in tested; fear of judgement is a cost | I13, I14 |
+| P1 no points, streaks, leaderboards | Supported for streaks, tangible rewards, thresholds and totals; against a reading that removes all affirming information; short-run engagement is its cost | I2, I3, I4, I5 |
+| P7 hours out of the daily view | Supported: output counts harmed enjoyment, accumulated hours are a poor measure of skill | I1, I12 |
+
+## 7. What was left out, and follow-ups
+
+**Left out.**
+
+- Motivation to start: utility-value interventions, mindset interventions, interest triggering for the unmotivated. The audience is already motivated.
+- Achievement goals and competition beyond abstracts: Murayama and Elliot 2012, Senko 2011, Hanus and Fox 2015 were not read in full. Comparison between learners is barred by P1 and nothing here argues for it.
+- Emotions in mathematics (anxiety, the one mathematics-specific source on epistemic emotions, Di Leo 2019) and burnout beyond Ericsson's remarks.
+- Books that matter and could not be read: Heilman 1983 (lay study circles), Dreyfus 2003 (Geluk), Leclercq 1961 (monastic reading), Stebbins on serious leisure, Hidi and Renninger 2006 in full (unless gap-filled: section 9).
+
+**Follow-ups proposed.**
+
+1. **A prototype test of what the profile shows** (Q81): status words and their basis against counts, with the actual audience, over months, measuring persistence and later unaided work. Only this settles whether study on Archē is felt as done for its own sake (I1).
+2. **A second-wave case study of one long-lived study community**, with interviews: what keeps people going after the first year, and what makes them stop (I13).
+3. **A test of the return after absence**: how the first sitting back is composed, and whether review backlog is spread (I2, I12).
+4. **To field A:** what is known of spacing and retention over gaps of weeks, for designing review that survives holidays (I12, H23).
+5. **To ticket #33:** the five jobs of section 4, and that no stand-in for company or challenge has been tested.

@@ -1,16 +1,10 @@
-<!-- STATE
-Milestone: corrections checked (30 Nov 2026, 19:55 UTC). All sections written; final review pending.
-Next: final review, then remove this block and commit "Field B report: complete".
-Runs: sweep wf_bd7aadef-3bf; attack wf_a43f746f-309.
--->
-
 # Field B report
 
 Research on how proof-based mathematics is learned at university level, read for what it says to Archē.
 
 ## Summary for the owner
 
-**What was done.** Five agents swept the field and graded 158 sources, 68 read in full or in part from downloaded text. Six other agents attacked the draft; their 120 objections are answered in section 8. No learner was studied.
+**What was done.** Five agents swept the field and graded 158 sources, 67 read in full or in part from downloaded text. Six other agents attacked the draft; their 120 objections are answered in section 8. No learner was studied.
 
 **Findings, and what each means for Archē.**
 
@@ -96,7 +90,7 @@ Each finding gives what was found, the evidence and its grade, the hypotheses it
 
 **Found.** A training booklet of about 20 minutes (19.9 on average in the laboratory) taught students to explain each line of a proof in terms of earlier lines and prior knowledge (not to paraphrase), with one worked example and one practice proof. In the laboratory (76 students, years 1 to 3), trained readers understood a short number-theory proof better than a control group who read about history (d about 0.95, with study time as a covariate). Both groups were then taken through the proof one highlighted line at a time and asked to comment; only the trained group was told to use the training. Answers were written with the proof in view. In a lecture-theatre study, 107 first-year students (of 139 at the first session and 122 at the second), allocated by even or odd student number and seated on opposite sides, read a proof without any prompt; the training had a main effect over both times (F(1,105) = 6.02, p = .016), with descriptive effects of d about 0.41 immediately and 0.35 on a different proof about three weeks later. In an eye-movement study (28 analysed of 32), trained readers moved their eyes more between lines, the pattern reported for mathematicians in an eye-movement study known here only from accounts (InglisAlcock2012). Strong students have been observed using other strategies, such as trying to prove the theorem before reading the proof and splitting a proof into sub-proofs; teaching them is untested (Weber2015 `[O; undergraduates; abstract only]`). In other studies, phase prompts embedded in a video did not help (B1), and students prompted to explain a supplied outline often failed to write a near-identical proof three months later (B5).
 
-**Evidence.** HoddsThesis2014, read in part, which contains the three studies; Hodds2014, the JRME author copy, whose passages an attacking agent checked (section 8) `[C; undergraduates; 8-9 line elementary number-theory proofs; one sitting, up to three weeks]`; Alcock2015 `[T]`. No independent replication was read: the citation chase and two web searches found only same-group work, one unreviewed 2026 preprint with instruction bundled in (MohammedPhoshoko2026, set aside), and unread leads (Helsinki2016, Chapters2025, SamkoffWeber2015).
+**Evidence.** HoddsThesis2014, read in part, which contains the three studies; Hodds2014, the JRME author copy, searched for numbers by an attacking agent (section 8) `[C; undergraduates; 8-9 line elementary number-theory proofs; one sitting, up to three weeks]`; Alcock2015 `[T]`. No independent replication was read: the citation chase and two web searches found only same-group work, one unreviewed 2026 preprint with instruction bundled in (MohammedPhoshoko2026, set aside), and unread leads (Helsinki2016, Chapters2025, SamkoffWeber2015).
 
 **Bears on.** H19, H20, P3, P5, H22; R (#33); Q117, Q159.
 
@@ -252,7 +246,7 @@ Each finding gives what was found, the evidence and its grade, the hypotheses it
 
 **Evidence.** Schoenfeld1992 `[O and T; undergraduates and school pupils, and one mathematician; problems]`; CarlsonBloom2005 `[O; mathematicians, 12; abstract only]`; Schoenfeld1979 `[C; undergraduates, reportedly 7; abstract only]`.
 
-**Bears on.** H3, H17, H20, H22; Q18 (blocking), Q22.
+**Bears on.** H3, H20, H22; Q18 (blocking), Q22.
 
 **Against.** None.
 
@@ -507,7 +501,7 @@ The key is used in the findings. "Used in" lists the findings that cite the sour
 | Haverhals2011 | Haverhals (2011). Students' development in proof: a longitudinal study. Thesis (degree not seen), University of Montana, ScholarWorks etd 923 <https://scholarworks.umt.edu/etd/923> | abstract only | B17 |
 | Helsinki2016 | (2016). Effects of logical reasoning and self-explanation training on proof comprehension. University of Helsinki research portal record <https://researchportal.helsinki.fi/en/publications/effects-of-logical-reasoning-and-self-explanation-training-on-pro> | not read (title only) | B3 |
 | Herzig2002 | Herzig, A. H. (2002). Where have all the students gone? Educational Studies in Mathematics 50, 177-212. <https://doi.org/10.1023/a:1021126424414> | known only from another source's account (Selden2012ICMI 1.3.2; Biza2016 section 3) | — |
-| Hodds2014 | Hodds, Alcock & Inglis (2014). Self-explanation training improves proof comprehension. JRME 45(1):62-101 <https://dspace.lboro.ac.uk/2134/13603> | read in part: passages of the JRME author copy <https://mjinglis.github.io/files/JRME_SelfExpl_Paper.pdf>, checked for numbers by an attacking agent; the same three studies read in HoddsThesis2014 | B3 |
+| Hodds2014 | Hodds, Alcock & Inglis (2014). Self-explanation training improves proof comprehension. JRME 45(1):62-101 <https://dspace.lboro.ac.uk/2134/13603> | keyword search of downloaded text: the JRME author copy <https://mjinglis.github.io/files/JRME_SelfExpl_Paper.pdf>, searched for numbers by an attacking agent; the same three studies read in HoddsThesis2014 | B3 |
 | HoddsThesis2014 | Hodds (2014). Improving proof comprehension in undergraduate mathematics. PhD thesis, Loughborough <https://ndownloader.figshare.com/files/16986758> | read in part; ch.4 in full; ch.5 participants and results; ch.6 in full | B3 |
 | Iannone2011 | Iannone, Inglis, Mejia-Ramos, Simpson and Weber (2011). Does generating examples aid proof production? Educ. Stud. Math. 77:1-14 <https://ndownloader.figshare.com/files/16981508> | read in full; all, including Appendix A (author's submitted manuscript dated 22/12/2010, Loughborough repository) | B12 |
 | ICMI_ch11 | Jones, K. and Herbst, P. (2012). Proof, proving, and teacher-student interaction. ICMI Study 19, ch. 11. <https://link.springer.com/content/pdf/10.1007/978-94-007-2129-6_11.pdf> | keyword search of downloaded text, with the opening read | — |
@@ -617,7 +611,7 @@ The key is used in the findings. "Used in" lists the findings that cite the sour
 
 ### 7.2 Counts
 
-158 sources: read in full 19; read in part 49; keyword search of downloaded text 3; abstract only 38; search snippet only 6; known only from another source's account 28; named from memory, not read 2; not read or title only 13. Read in full or in part: 68.
+158 sources: read in full 19; read in part 48; keyword search of downloaded text 4; abstract only 38; search snippet only 6; known only from another source's account 28; named from memory, not read 2; not read or title only 13. Read in full or in part: 67.
 
 ### 7.3 Sources that matter and could not be read, flagged for the owner
 
@@ -645,7 +639,7 @@ In rough order of how much they would change this report.
 
 ### 8.1 How the attack was run
 
-After the first draft was pushed, six agents that had not written it were each given the report, the vision statement, the brief and the downloaded source texts, and asked to show findings wrong, overstated or unsupported, to check numbers against the texts, and to say what they tried and could not break. They were not given the authors' notes or reasoning. Their scopes: X1 B1 to B4 and summary items 1 to 3; X2 B5 to B9; X3 B10 to B12 and B14; X4 B13 and B15 to B17; X5 the summary and sections 3 to 6; X6 read-status labels and numbers across the report. Together they raised 120 objections, 27 of them major (a correction would change a finding's claim, confidence or meaning for Archē). They used 6 of their 24 permitted web searches; none was refused. One downloaded the open author copy of Hodds2014, one read the preprint of Inglis and Alcock's 2013 reply on skimming.
+After the first draft was pushed, six agents that had not written it were each given the report, the vision statement, the brief and the downloaded source texts, and asked to show findings wrong, overstated or unsupported, to check numbers against the texts, and to say what they tried and could not break. They were not given the authors' notes or reasoning. Their scopes: X1 B1 to B4 and summary items 1 to 3; X2 B5 to B9; X3 B10 to B12 and B14; X4 B13 and B15 to B17; X5 the summary and sections 3 to 6; X6 read-status labels and numbers across the report. Together they raised 120 objections, 27 of them major (a correction would change a finding's claim, confidence or meaning for Archē). They used 8 of their 24 permitted web searches; none was refused. One downloaded the open author copy of Hodds2014, one read the preprint of Inglis and Alcock's 2013 reply on skimming.
 
 Every objection was answered: 116 accepted and corrected, 4 partly accepted, none wholly rejected. Where an objection was accepted, the body was changed; a separate agent then checked that each correction marked as made appears in the body (section 9).
 
@@ -670,7 +664,7 @@ Several objections were raised by more than one attacker; the later one points t
 | X1-13 | minor | B2 Bears on; Summary item 2 hypothesis tags | H20 does not fit B2/B3; H22 missing from B2; H19 weak on B3. | **Partly accepted.** H20 dropped from B2 and summary item 2; H22 added to B2. H19 kept on B3: a stand-in that lets the hours be spent alone in Archē bears on H19's 'hours spent in Archē itself'. |
 | X1-14 | minor | B3 Found (cross-reference) | B6 says nothing about mathematicians' eye movements. | **Accepted and corrected.** Cross-reference now points to InglisAlcock2012, known only from accounts. |
 | X1-15 | minor | B3 Found and Confidence | Unreported weaknesses of the lecture study (attrition, seating, single main effect, open-text tests, eye-movement losses). | **Accepted and corrected.** Added to B3 Found and Confidence; confidence lowered to medium. |
-| X1-16 | minor | B3 Evidence; section 7 row Hodds2014 | An open JRME author copy of Hodds2014 exists. | **Accepted and corrected.** Hodds2014 relabelled read in part with that URL, noting the attacking agent read the passages; the 19.9-minute figure added. |
+| X1-16 | minor | B3 Evidence; section 7 row Hodds2014 | An open JRME author copy of Hodds2014 exists. | **Accepted and corrected.** Hodds2014 relabelled with that URL as a keyword search of downloaded text, since the attacking agent searched it for numbers; the 19.9-minute figure added. |
 | X1-17 | minor | B4 Confidence | B4 samples were not small; the real weaknesses are different. | **Accepted and corrected.** Confidence reason rewritten. |
 | X1-18 | minor | B4 Found (WeberMejia2014) | Majors' and mathematicians' time figures misdescribed; Ns; it is a belief survey, not miscalibration. | **Accepted and corrected.** Rewritten; graded T as a belief survey; moved to a separate point about differing standards. |
 | X1-19 | minor | B4 Evidence and headline | Scouting's 0.18 figure was misattributed there; texts show a weak positive relation; headline too strong. | **Accepted and corrected.** Figure restated as the scouting report records it after correction; headline softened to 'weakly at best'; Means grounded in the first fixed point. |
@@ -801,8 +795,8 @@ The attackers named some sources from memory, not read in this session: Vinner a
 
 **What was refused or failed.** No web search was refused in any phase. Many downloads failed: bot challenges at Springer, ScienceDirect, PhilArchive, HAL, Cloudflare-protected repositories and the Wiley and AMS sites; 403 responses from some author sites; empty files from the Loughborough repository; one TLS failure (D'Mello 2014 reprint), not worked around. One agent sent a browser User-Agent once by mistake (Hardy2009, flagged in 7.1); a second such attempt was refused by the permission system and none was used afterwards. One PDF (Shaw2020) was obtained through the fetch tool's saved file and extracted locally. No agent failed or returned empty.
 
-**Models.** Every agent and the main session ran on Opus 5.5 (claude-opus-5-5). No fallback occurred.
+**Models.** The session was configured for Opus 5.5 (claude-opus-5-5), and the session record shows the last served model as claude-opus-5-5; no fallback notice appeared. Subagents were left on the session's model and were not separately verified. The main session consulted a reviewer model (configured in `.claude/settings.json` as claude-fable-5-2) twice: before the sweep and before finishing.
 
 **Limits.** No learner or mathematician took part. Books, non-English work and most paywalled journals were not read. Every finding about how proofs are learned rests on undergraduates or mathematicians, mostly in single short studies; none on the fixed audience.
 
-**Cost record.** 12 agent runs: 5 in the sweep, 6 in the attack, 1 checking corrections; at most 2 ran at once (the machine has 4 CPUs). About 3.4 million subagent tokens (1.80 million sweep, 1.40 million attack, 0.20 million check). About 2.1 hours elapsed (17:52 to about 20:00 UTC on 30 November 2026), with no stalls. The Workflow tool worked for both multi-agent phases. Web searches: 31 by the sweep agents, 6 by the attackers and 1 by the main session, none refused.
+**Cost record.** 12 agent runs: 5 in the sweep, 6 in the attack, 1 checking corrections; at most 2 ran at once (the machine has 4 CPUs). About 3.4 million subagent tokens (1.80 million sweep, 1.40 million attack, 0.20 million check). About 2.1 hours elapsed (17:52 to about 20:00 UTC on 30 November 2026), with no stalls. The Workflow tool worked for both multi-agent phases. Web searches: 31 by the sweep agents, 8 by the attackers and 1 by the main session (40 in all), none refused.

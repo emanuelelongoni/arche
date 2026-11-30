@@ -1,7 +1,7 @@
 <!-- STATE
 Session: field O report (ticket #27), branch research/abstraction, cut from research/wave-1 at 215d17f.
 Done: orientation; sweep (workflow wf_7c3f7fe5-278, five agents); deep-read round (workflow wf_faecccbd-d7b, three agents); draft revised with both (this file).
-Next: attack by separate agents (workflow to be launched; its run id will be recorded here); answer every objection in section 7 and correct the body; final commit "Field O report: complete".
+Running: attack by six separate agents, workflow wf_759ee937-842 (resume with that run id if stalled). Next: answer every objection in section 7 and correct the body; final commit "Field O report: complete".
 Scratch notes (sweep and deep-read JSON, downloads) live in the session scratchpad only and are not committed.
 -->
 # Field O report: abstraction and concreteness

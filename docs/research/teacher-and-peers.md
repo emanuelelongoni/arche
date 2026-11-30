@@ -2,8 +2,8 @@
 Milestone: plan (30 November 2026, about 19:35 UTC). Session started about 19:25 UTC.
 Done: brief, vision statement, index, scouting report (sections 1, 2, 3.1.11, 3.1.21, 5) and case study (summary, F6, F7, F13, 5.1, 5.9 to 5.11, 5.14) read.
 Next: source sweep in two batches of at most four search-heavy agents (Workflow tool), then a completeness critic and gap-fill, then the draft, then the attack by fresh agents, then corrections.
-Workflow run ids: none yet.
-Agent runs so far: 0.
+Workflow run ids: sweep wf_9986de3f-843 (five strand agents S1 to S5, notes in the session scratchpad, which is lost if the machine is reclaimed; rerun the sweep if so).
+Agent runs so far: 5 launched.
 -->
 
 # Teacher and peers report

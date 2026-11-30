@@ -2,7 +2,7 @@
 Milestone: plan (started 30 November 2026, 23:26 UTC).
 Done: brief, vision statement, index, case study (summary, 5.1, the nine P questions), scouting summary, field O (summary, O6, section 3) and field A (A6, A7) read. Plan below.
 Next: sweep workflow (four strands), then deep read, then draft, attack, corrections, final.
-Workflow run ids: none yet.
+Workflow run ids: sweep wf_096bd1dd-14d (launched 23:35 UTC; notes in session scratchpad, not durable).
 -->
 
 # Field P report

@@ -11,6 +11,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [Field G: measuring understanding](measuring-understanding.md) | #20 | A profile claim is an argument with weak links, best held as dated records and ordered levels, not numbers; one or two items say little; self-judgement is weak and biased upward; no scalable check of a learner's connections exists; forms that need no judge measure narrower facets. Merged 30 November 2026 after a check against #20 (notes for follow-up on the ticket). |
 | [Field B: learning proof-based mathematics at university](proof-learning.md) | #15 | No proof layout tested beat plain linear text; learners' sense of understanding tracks real understanding weakly; reading and writing proofs are closely related but distinct skills; mathematicians split on validity, so any judge needs a stated standard; no controlled study runs past about three weeks. Merged 30 November 2026 after a check against #15 (notes for follow-up on the ticket). |
 | [Field O: abstraction and concreteness](abstraction.md) | #27 | No general concrete-to-abstract order is supported; comparing two cases with a prompt beats meeting them apart; concept images can override stated definitions; help should follow present knowledge, and no study tests whether abstraction deepens understanding of the concrete. Merged 30 November 2026 after a check against #27 (notes for follow-up on the ticket). |
+| [Design question: effective exercises at every level](exercises.md) | #13 | A ladder of exercise forms by how much judging each needs: machine-marked items are weaker evidence than producing; ordering proof lines is a cheap check; classification has no randomised support at proof level; self-explanation training helped proof reading; practice beat reading for online adults; defining and conjecturing have no measured learning. Merged 30 November 2026 after a check against #13 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -19,7 +20,6 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 | Report | Ticket | Status |
 |---|---|---|
 | Judging written proofs (design question) | #12 | running |
-| Exercises at every level (design question) | #13 | running |
 | A. The science of learning and memory | #14 | running |
 | C. Mathematicians' accounts of understanding | #16 | running |
 | D. Philosophy of mathematical practice | #17 | waiting for a later batch |

@@ -16,6 +16,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [Design question R: what must stand in for a teacher and peers](teacher-and-peers.md) | #33 | Of ten jobs a teacher or partner does, the library and checker cover some as worded; step-level feedback and prompted self-explanation have short-term evidence; written work alone cannot carry claims of understanding; nothing measures persistence over years for a learner with no one opposite them. Merged 30 November 2026 after a check against #33 (notes for follow-up on the ticket). |
 | [Field H: AI in learning](ai-in-learning.md) | #21 | AI that does the practised task can harm learning but harm is not the general result; assisted success overrates learning; help written in advance helps; no general AI judge of learners' proofs is validated (63 to 67% agreement against 87% between graders); 'machine-checked' and 'reviewed' claim less than they seem. Merged 30 November 2026 after a check against #21 (notes for follow-up on the ticket). |
 | [Design question: judging written proofs reliably](judging-proofs.md) | #12 | No stand-alone judge of free-prose proofs has a measured false-pass rate on learners' work; model judges passed 6% to over 80% of flawed proofs; experts differ in standard; Lean-backed checking guards best against false passes but only of the formal statement; H20 is not supported as written. Merged 30 November 2026 after a check against #12 (notes for follow-up on the ticket). |
+| [Field K: engineering that constrains the approach](engineering.md) | #24 | A Lean check proves a formal statement, not that it says what the prose says; the upstream library moves monthly; AI judges pass many flawed university proofs; human review is one reader's plausibility check; P4's three states cannot stand as written; cost does not force P3, reliability does. Merged 30 November 2026 after a check against #24 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -29,7 +30,6 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 | F. The landscape of existing learning systems | #19 | running |
 | I. Motivation, habit and study without rewards | #22 | running |
 | J. Neighbouring crafts | #23 | running |
-| K. Engineering that constrains the approach | #24 | running |
 | M. Turning formalised proofs back into explanations | #25 | starts after the usage allowance resets on 7 December |
 | N. The formation of artists and scholars | #26 | starts after the usage allowance resets on 7 December |
 | P. Individual differences | #28 | starts after the usage allowance resets on 7 December |

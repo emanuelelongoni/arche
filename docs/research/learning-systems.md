@@ -2,7 +2,7 @@
 Milestone: plan pushed (2026-11-30, about 22:35 UTC). Session started 22:23 UTC.
 Done: brief, vision statement, index, case study (summary, 5.1, 5.14 and the 38 field F questions), scouting summary read. validate.py and pytest pass on the untouched branch.
 Next: sweep in four strands (S1 adaptive and mastery systems; S2 proof and formal systems for learners; S3 knowledge-graph, explanation and technique projects, alive and dead; S4 spaced repetition, self-directed adults, open and distance study, problem-sequence programmes), at most four at once; then a completeness critic and follow-up readers; draft; attack by separate agents; corrections; re-check; final.
-Workflow run ids: none yet.
+Workflow run ids: sweep wf_25ea54d9-d5f (running; four strands S1-S4, notes in the session scratchpad).
 Scratch notes live outside the repository and are lost if this machine is reclaimed; a resuming session must redo the sweep for any strand whose results are not folded into this file.
 -->
 

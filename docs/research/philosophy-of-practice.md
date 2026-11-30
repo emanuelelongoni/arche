@@ -1,8 +1,8 @@
 <!-- STATE
 Milestone: plan (30 November 2026, about 21:30 UTC).
 Done: brief, vision statement, index, case study (summary, 2.3, 2.4, 5.1, F2, F11, F12, the 42 questions routed to D), scouting (1, 3.1.12, 3.2) read. Web search and OpenAlex tested and working.
-Next: sweep in four clusters (one Workflow run), then first draft, attack, corrections, final.
-Workflow run ids: none yet.
+Running: sweep in four clusters, Workflow run wf_53e2316c-d51 (started about 21:35 UTC). To resume: Workflow with resumeFromRunId wf_53e2316c-d51.
+Next: first draft, attack, corrections, final.
 -->
 
 # Field D report

@@ -1,8 +1,9 @@
 <!-- STATE
-Milestone: full draft with summary and source table (30 November 2026). The attack has not run yet; section 8 and parts of 10 are placeholders.
-Done: plan; sweep of nine strands S1-S9 (workflow run wf_8b23522d-236, 9 agents, all returned); draft of sections 1-7, 9 and 10.
-Next: attack by separate agents (findings in groups, the question table, the summary, source labels); answer every objection in section 8; correct the body; check corrections appear; trim the summary to one page; final commit "Field A report: complete".
-Scratch notes and downloads live outside the repository and do not survive the container. A fresh session resuming from here should run the attack on this draft, using the source labels in section 9 as given.
+Milestone: full draft with summary and source table pushed (30 November 2026); attack running.
+Done: plan; sweep (workflow wf_8b23522d-236, 9 agents, all returned); source table (1 agent); draft of sections 1-7, 9, part of 10.
+In progress: attack (workflow wf_cad7822d-112, 8 attackers X1-X8: findings in groups, summary and consistency, source labels).
+Next: answer every objection in section 8; correct the body; check corrections appear; final commit "Field A report: complete".
+Scratch notes, downloads and workflow run ids are local to this session. A fresh session resuming from here should rerun an attack on this draft.
 -->
 
 # Field A report

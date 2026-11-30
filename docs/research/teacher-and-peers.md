@@ -1,8 +1,8 @@
 <!-- STATE
 Milestone: draft with gap-fill folded in (30 November 2026, about 21:00 UTC). Session started about 19:25 UTC.
 Done: plan; sweep wf_9986de3f-843 (5 agents); critic and gap-fill wf_990c3ba2-844 (4 agents: critic, G1, G2, S6).
-Next: push; attack by fresh agents (numbers against raw texts; the opposite case; hypothesis mapping and decisions; case-study table and criteria); corrections; final. Places marked Section 10 lists 142 entries: 21 read in full, 76 read in part, 27 abstract only, 6 search snippet only, 9 known only through another source's account, 3 not read., [ATTACK], [COST] are to be filled.
-Agent runs so far: 9.
+Running: attack wf_2848c395-724 (5 fresh agents: A1 numbers F1-F7, A2 numbers F8-F14 and sections 5-7, A3 opposite case, A4 hypotheses and decisions, A5 criteria, labels and case study). Next: answer every objection in section 11, correct the body, verify corrections, final. Places marked [ATTACK], [COST] are to be filled.
+Agent runs so far: 9 done, 5 running.
 Source texts live in the session scratchpad; if lost, the URLs are in section 10.
 -->
 

@@ -1,7 +1,8 @@
 <!-- STATE
 Milestone: full draft (30 November 2026, about 22:30 UTC). Session: field I report session, research wave 1, ticket #22.
 Done: plan; sweep (wf_e41892cd-3bb, eight agents); gap-fill (wf_c6d82ca6-4b7, two agents); full draft of every section except 8 (objections).
-Next: the attack (separate agents, given the report and the local texts, try to show each finding wrong, overstated or unsupported); then corrections, section 8, section 10's attack lines, and a check that every correction appears in the body; then remove this block and commit "Field I report: complete" with the cost record.
+Running: the attack (workflow wf_6b494700-f59, five agents, launched about 22:35 UTC).
+Next: then corrections, section 8, section 10's attack lines, and a check that every correction appears in the body; then remove this block and commit "Field I report: complete" with the cost record.
 Scratch notes and downloads live outside the repository and do not survive the machine. A fresh session resumes from this file: run the attack against the sources named in section 9 (by their URLs), then finish.
 -->
 

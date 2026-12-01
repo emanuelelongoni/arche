@@ -628,4 +628,21 @@ Web searches: 18 in the sweep (4, 3, 7 and 4 by strand), 12 in the gap-fill (6 a
 
 ## 9. How this report was made
 
-*Draft; completed at the end.* One session ran a plan, a sweep workflow of four agents (wf_096bd1dd-14d: presentation and order; pace, schedule and estimates; habits of provers; non-cognitive traits and adults), and a gap-fill workflow of two reading agents (wf_3b6ef05d-73b). Each sweep agent was given the four-step test and the case-study questions of its strand, read field O's and field A's reports only to avoid repeating them, and wrote notes with verbatim quotes and an exact label for how each source was read.
+One unattended session wrote this report from 23:26 UTC on 30 November to about 01:30 UTC on 1 December 2026. It read the brief, the vision statement, the index, the case study (summary, section 5.1 and the nine questions routed to field P), the scouting summary, and the parts of the field O, A and I reports that touch this field, then ran four phases.
+
+1. **Sweep** (workflow wf_096bd1dd-14d): four agents at once, one per strand: presentation and order; pace, schedule and estimates; habits of provers and mathematicians; non-cognitive traits and adults. Each was given the four-step test of section 1.3 and the case-study questions of its strand, read field O's and field A's reports only to avoid repeating them, and wrote notes with verbatim quotes and an exact label for how each source was read.
+2. **Gap-fill** (workflow wf_3b6ef05d-73b): two reading agents tried to obtain the sources that carried findings but had been read only as abstracts. They obtained the conference version of Salden et al., the full Shareghi Najar et al. 2015, the full main text of Lindsey et al. 2014, a thesis chapter for Koć-Januchta et al. and the thesis behind Alcock and Simpson; they could not obtain Siler and Willows 2014, Orvis et al. 2011, Gully et al. 2002, Clark 1982 or the Lindsey supplement. Two results came out weaker in full text than in their abstracts (Salden; Kalyuga and Sweller), and the draft was corrected.
+3. **Attack** (workflow wf_34a54f82-b46): five agents at once, each assigned findings by number, with the downloaded texts. 70 objections, 21 major; all answered in section 7.
+4. **Check of corrections**: one agent compared section 7.2 with the body (section 7.3).
+
+The session wrote and revised the report itself between phases, and consulted an advisor tool (a separate reviewer model) before starting work and before finishing.
+
+**What was refused or failed.** No web search was refused. Many downloads were refused by publishers' bot checks (PMC article pages, Wiley, Springer, ScienceDirect, ACM, SAGE, the Durham repository); one check of an archived copy was refused by the session's permission rules and not repeated. No agent failed. Two attackers ran more search-interface queries than their cap (section 8.7).
+
+**Cost record.**
+- Agent runs: 12 (sweep 4, gap-fill 2, attack 5, check 1); at most five at once (the attack); at most four search-heavy agents at once (the sweep).
+- Subagent tokens: about COSTTOKENS (sweep 1.37 million, gap-fill 0.46 million, attack 1.08 million, check CHECKTOKENS).
+- Elapsed: about ELAPSED, with no stalls.
+- Models: the main session and every agent ran on the model the brief names, as configured for the session; the session record showed no fallback, and no workflow set a model override. The advisor tool is backed by a separate reviewer model, the one named in the branch's settings. This session's rules keep model identifiers out of repository files, so they are not printed here.
+- Workflow tool: worked for all three workflows, with no stall for approval; the check ran as an ordinary subagent.
+- `tools/validate.py` and `pytest` passed before every commit.

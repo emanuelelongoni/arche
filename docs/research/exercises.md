@@ -5,7 +5,8 @@ Plan (about 11 agent runs, at most 3 search-heavy at once):
  2. Search, batch 2 (3 agents): S1 rule-markable measures of strategy choice and flexibility, and technique choice in proofs; S2 proof-comprehension tests (Mejia-Ramos facets), items on the role of a lemma, explanatoriness judgements, connection items; H housekeeping (quotations, populations, Ericson 2018 label, case-study rows Q27, Q52, Q72, Q73, Q88, Q117, Q159).
  3. Draft (main session): new section "Follow-up (round two)" before section 7; body corrections marked "(revised in round two)"; summary; housekeeping; sources; section 9.
  4. Attack (3 agents): new section; body changes and summary; labels and housekeeping. Then 1 re-checker.
-Next: launch batch 1.
+Running: batch 1 readers, Workflow run wf_bed86a87-ae8 (started 08:52 UTC). Session started about 08:45 UTC, 1 December 2026.
+Next: batch 2 briefs written from batch 1's returns.
 -->
 # Exercises report
 

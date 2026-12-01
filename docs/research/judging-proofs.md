@@ -1,3 +1,12 @@
+<!-- STATE
+Round-two follow-up (ticket #12, synthesis rank 2), session on branch research/judging-proofs-r2.
+Done: brief, vision statement, report, synthesis rank 2 and ticket notes read; plan written (below).
+Plan: (1) one workflow of five agents: R1 reads the other fields' findings (G1-3, G12-13, A3, A5, EX F1/F11/F12, AI19-21, I5, R F4, B4-5, K5, K11) and their sources; R2 re-reads the route sources (QEDBench, OPC, Hard2Verify, Mahinpei, LeanSide, Diproche, Froese) and collects false-pass/false-fail figures by route with proof kind and population; R3 searches base rates of flawed proofs among undergraduates in proof courses; R4 searches measured agreement on strategy/technique codes (maths education coding schemes; contest-solution classifiers); R5 searches recourse for contested rejections (regrade requests, autograder disputes) and how unjudged/flagged states are shown. At most three search-heavy agents at once.
+(2) draft new section "Follow-up (round two)" before section 9; formula PPV/false-entry with worked cases; revise F9, F1, Route E, section 5, summary (trim); push.
+(3) attack workflow: three attackers on new section, body changes, summary/formula; then a checker of corrections; push.
+(4) final commit "Judging written proofs report: follow-up complete".
+Next: launch workflow 1.
+-->
 # Judging written proofs report
 
 Ticket #12, a design question of the first research wave.

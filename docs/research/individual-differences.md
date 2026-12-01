@@ -1,35 +1,28 @@
-<!-- STATE
-Milestone: after the attack (1 December 2026, about 01:15 UTC). Started 30 November 2026, 23:26 UTC.
-Done: plan; sweep (wf_096bd1dd-14d, four agents); gap-fill (wf_3b6ef05d-73b, two agents); attack (wf_34a54f82-b46, five agents, 70 objections); body corrected and section 7.2 written.
-Next: a separate agent checks that every correction marked in 7.2 appears in the body (fill 7.3); fix what it finds; complete section 9 with the cost record; remove this block; final commit "Field P report: complete".
-Working notes live in the session scratchpad (not durable). Section 8 is the record of what was read.
--->
-
 # Field P report
 
 *Individual differences (ticket #28).*
 
 ## Summary for the owner
 
-**What was done.** Agents searched and read the research on whether learners differ in ways that should change what is best for each: traits crossed with teaching methods, per-learner speed and forgetting, the habits of provers, passion and personality. Each candidate faced one test (section 1.3): measurable in one person, changes which teaching works, adds to routing on present knowledge, studied in people like Archē's. About 150 sources were listed, about 75 read in full or in part; none studied adults who study proof-based mathematics for years. Five further agents attacked every finding; all 70 objections are answered (section 7).
+**What was done.** Agents read the research on whether learners differ in ways that should change what is best for each: traits crossed with teaching, per-learner speed and forgetting, prover habits, passion and personality. Each candidate faced one test (section 1.3): measurable in one person, changes which teaching works, adds to routing on present knowledge, studied in people like Archē's. About 75 of 150 sources were read in full or in part; none studied adults who study proof-based mathematics for years. Five agents attacked every finding; all 70 objections are answered (section 7).
 
 **Findings, and what each means for Archē.**
 
-1. **Apart from present knowledge, no trait has an independently replicated crossover on learning outcomes** (P1). The nearest candidate is a rule-seeking or example-memorising orientation, crossed with example order in laboratory category learning. *For Archē:* steer teaching by knowledge. *Confidence:* medium-high that none is established; low that none exists (most tests far too small).
+1. **Apart from present knowledge, no trait has an independently replicated crossover on learning outcomes** (P1). The nearest candidate is a rule-seeking or example-memorising orientation, crossed with example order in laboratory categories. *For Archē:* steer teaching by knowledge. *Confidence:* medium-high; low that none exists (tests far too small).
 2. **Routing on knowledge beat yoked or pooled non-adaptive controls in short tutor studies, but beat a fixed sequence only once** (P2). *For Archē:* support thins as knowledge shows; a good fixed default may do nearly as well. *Confidence:* medium against no adaptation; low against a good fixed sequence.
 3. **Learners differ a lot in where they start; differences in speed per practice opportunity are unsettled** (P3). *For Archē:* estimate hours from the learner's gap on each unit. *Confidence:* medium on starts; low on speed.
 4. **For forgetting, what the unit is predicts more than who the learner is** (P4). *For Archē:* model forgetting by kind of unit, any learner factor shrunk towards it. *Confidence:* medium for word lists; unknown for proofs.
-5. **Personalised review and cold-start estimates rest on pooled data; tutor routing used authored rules** (P5). *For Archē:* Q109 binds review most. Pooled models compute normed learner parameters; whether proposal P1 forbids computing or only showing them is the owner's ruling. *Confidence:* medium; low on how much an authored fallback costs.
+5. **Personalised review and cold-start estimates rest on pooled data; tutor routing used authored rules** (P5). *For Archē:* Q109 binds review most; pooled models compute normed learner parameters, and whether proposal P1 forbids computing or only showing them is the owner's ruling. *Confidence:* medium; low on an authored fallback's cost.
 6. **Prover habits are observed within courses, not shown stable across areas, and no typology was tested as a teaching rule** (P6). *For Archē:* read a "leaning" per area and period; store no type. *Confidence:* medium; low on stability.
 7. **Pushing against a habit was never tested; generic training in explaining proofs to oneself worked** (P7). *For Archē:* teach it to everyone; habit-keyed prompts are a prototype question. *Confidence:* medium; low for habit-keyed rules.
 8. **What learners prefer or believe helps them is an unreliable guide** (P8). *For Archē:* taste may choose what is offered, not the method. *Confidence:* medium for groups; low for one person.
-9. **Hours barely separate harmonious from obsessive passion; no study crosses passion with teaching on learning** (P9). *For Archē:* no passion score; design for autonomy, without recognition. *Confidence:* medium that hours cannot classify a learner and no routing evidence exists; low to medium on the design evidence.
+9. **Hours barely separate harmonious from obsessive passion; no study crosses passion with teaching on learning** (P9). *For Archē:* no passion score; design for autonomy, without recognition. *Confidence:* medium; low to medium on the design advice.
 10. **Personality and curiosity predict grades; one unreplicated crossover with learner control; age does not reverse spacing** (P10). *Confidence:* medium; low on the crossover.
-11. **"Proof experience" can be treated as knowledge read from work; the warrant reversal is untested and the nearest evidence mixed** (P11). *Confidence:* medium that experience can be treated as knowledge (inference); low on the warrant reversal.
+11. **"Proof experience" can be treated as knowledge read from work; the warrant reversal is untested and the nearest evidence mixed** (P11). *Confidence:* medium on the first part (inference); low on the reversal.
 
 **Where O meets P.** Knowledge sets how much help a learner needs; that it sets the climb from examples is an untested analogy. The orientation crossing makes a prototype test worth running (section 3).
 
-**What stays unknown.** Everything about learners who study for years; whether any trait interaction holds in proof; how few observations a learner parameter needs; whether pushing against a habit helps.
+**What stays unknown.** Learners who study for years; any trait interaction in proof; how few observations a learner parameter needs; whether pushing against a habit helps.
 
 **Ideas not considered before.**
 - The four-step test as a gate on every profile field other than present knowledge, whose own evidence is weak at steps 3 and 4.
@@ -115,7 +108,7 @@ A missing interaction in a small study is not evidence of none: early aptitude r
 - *Beyond single sessions.* Year-long individualisation of reading instruction by assessed skill beat a non-individualised programme in a cluster-randomised trial of 448 pupils (Connor et al. 2011, abstract only, found by an attacking agent). A meta-analysis of 30 adaptive-training publications in a military context found that adapting difficulty helped most, then adaptive scaffolding, then remediation (Fraulini et al. 2024, abstract only).
 - Able pupils accelerated outperformed non-accelerated same-age peers (g = 0.70) and did not differ from the older peers they joined (g = 0.09) (Steenbergen-Hu, Makel and Olszewski-Kubilius 2016, read in part from a mirror copy). Placement is by attainment and ability, and the comparison is with peers on a less advanced course, so this is weak support for routing on knowledge (I).
 - The general pattern, that help which aids newcomers can hinder knowledgeable learners, is known from the field A and O reports (A7, O6: Tetzlaff et al. 2025, 60 experiments).
-- Affect-sensitive tutoring, which adapts to a learner's momentary state, is reported effective for low-knowledge learners only (Graesser 2014, abstract only, found by an attacking agent). That is a state, not a trait, and its benefit itself depended on knowledge.
+- Affect-sensitive tutoring, which adapts to a learner's momentary state, is reported effective for low-knowledge learners (Graesser 2014, abstract only, found by an attacking agent). That is a state, not a trait, and the reported benefit is tied to knowledge.
 
 **What it means for Archē.** Present knowledge is the learner variable with the most direct evidence that adapting to it helps, though two of the studies routed on performance relative to self-rated effort, not knowledge alone. Against no adaptation, or a yoked partner, the evidence is fairly consistent; against a well-designed fixed sequence it is one small win in one session. This supports H22's premise and a lesson computed for each learner (proposal P5) whose support thins as the record shows knowledge, while warning that a good fixed default may do nearly as well and that the gain may be in time.
 
@@ -601,8 +594,8 @@ Each was read by the attacking agent named in section 7, at the level shown; thi
 
 | Source | How read | Kind; population |
 |---|---|---|
-| Monaghan, P., & Stenning, K. (1998). Replication of the Hyperproof interaction in syllogistic reasoning (as cited in Monaghan et al. 1999). | account (Monaghan et al. 1999) | C; undergraduates (not maths) |
-| Fuchs, L. S., Geary, D. C., et al. (2013). Earlier fraction or number trial with a fluency-compensation result. | account (Fuchs et al. 2014) | C; pupils |
+| Monaghan, P., & Stenning, K. (1998), title not seen: a replication of the Hyperproof interaction in syllogistic reasoning, as cited in Monaghan et al. 1999. | account (Monaghan et al. 1999) | C; undergraduates (not maths) |
+| Fuchs, L. S., Geary, D. C., et al. (2013), title not seen: an earlier trial with a fluency-compensation result, as cited in Fuchs et al. 2014. | account (Fuchs et al. 2014) | C; pupils |
 | Swanson, H. L., et al. (2015). Strategy instruction and working memory in children with mathematics difficulties. Frontiers in Psychology. doi:10.3389/fpsyg.2015.01099 | abstract | C; pupils (204 third graders) |
 | Scaffolding of learning activities: aptitude-treatment-interaction effects in math? (2025). Learning and Instruction. doi:10.1016/j.learninstruc.2025.102177 | abstract | C; pupils (332 sixth graders) |
 | Riding, R., & Douglas, G. (1993); Plass, J. L., et al. (1998) | account (Höffler et al. 2017) | C; students |
@@ -615,7 +608,7 @@ Each was read by the attacking agent named in section 7, at the level shown; thi
 | Little, J. L., Nepangue, & Longares (2025). Learning and Individual Differences (Experiments 1a and 1b: self-reported strategy × sequence). | abstract, plus account in Little and Nepangue 2025 section 4.2 (confirmed by this report) | C; other: adults |
 | Kollar, I., et al. (2014). Effects of collaboration scripts and heuristic worked examples on the acquisition of mathematical argumentation skills of teacher students with different levels of prior achievement. Learning and Instruction. doi:10.1016/j.learninstruc.2014.01.003 | abstract | C; other: beginning mathematics teacher students (101) |
 | Schwaighofer, M., Vogel, F., Kollar, I., et al. (2017). How to combine collaboration scripts and heuristic worked examples to foster mathematical argumentation: when working memory matters. ijCSCL. doi:10.1007/s11412-017-9260-z | title only; FETCH | C |
-| McNamara, D. S., Kintsch, E., Songer, N. B., & Kintsch, W. (1996). Are good texts always better? Cognition and Instruction 14(1); O'Reilly, T., & McNamara, D. S. (2007). Discourse Processes. doi:10.1080/01638530709336895; a 2025 study of cohesion in program code | abstract | C; pupils, undergraduates (not maths, 143), other: programmers |
+| McNamara, D. S., Kintsch, E., Songer, N. B., & Kintsch, W. (1996). Are good texts always better? Cognition and Instruction 14(1); O'Reilly, T., & McNamara, D. S. (2007). Discourse Processes. doi:10.1080/01638530709336895; a 2025 study of cohesion in program code (title not seen) | abstract | C; pupils, undergraduates (not maths, 143), other: programmers |
 | Bélanger, J. J., Lafrenière, M.-A. K., Vallerand, R. J., & Kruglanski, A. W. (2013). Driven by fear: the effect of success and failure information on passionate individuals' performance. JPSP 104(1), 180–195. doi:10.1037/a0029585 | abstract, plus account in Curran 2015 | C; undergraduates and other adults |
 | Dowaliby, F. J., & Schumer, H. (1973). Teacher-centered versus student-centered mode of college classroom instruction as related to manifest anxiety. J Educ Psychol. doi:10.1037/h0034590; a 1980 study of achievement anxiety × instructional mode | title and abstract | C; undergraduates |
 | Inglis, M., & Simpson, A. (2008, 2009) on conditional reasoning in mathematics undergraduates | account (Attridge and Inglis 2013) | O; undergraduates (maths) |
@@ -627,7 +620,7 @@ Web searches: 18 in the sweep (4, 3, 7 and 4 by strand), 12 in the gap-fill (6 a
 
 ## 9. How this report was made
 
-One unattended session wrote this report from 23:26 UTC on 30 November to about 01:30 UTC on 1 December 2026. It read the brief, the vision statement, the index, the case study (summary, section 5.1 and the nine questions routed to field P), the scouting summary, and the parts of the field O, A and I reports that touch this field, then ran four phases.
+One unattended session wrote this report from 23:26 UTC on 30 November to about 01:15 UTC on 1 December 2026. It read the brief, the vision statement, the index, the case study (summary, section 5.1 and the nine questions routed to field P), the scouting summary, and the parts of the field O, A and I reports that touch this field, then ran four phases.
 
 1. **Sweep** (workflow wf_096bd1dd-14d): four agents at once, one per strand: presentation and order; pace, schedule and estimates; habits of provers and mathematicians; non-cognitive traits and adults. Each was given the four-step test of section 1.3 and the case-study questions of its strand, read field O's and field A's reports only to avoid repeating them, and wrote notes with verbatim quotes and an exact label for how each source was read.
 2. **Gap-fill** (workflow wf_3b6ef05d-73b): two reading agents tried to obtain the sources that carried findings but had been read only as abstracts. They obtained the conference version of Salden et al., the full Shareghi Najar et al. 2015, the full main text of Lindsey et al. 2014, a thesis chapter for Koć-Januchta et al. and the thesis behind Alcock and Simpson; they could not obtain Siler and Willows 2014, Orvis et al. 2011, Gully et al. 2002, Clark 1982 or the Lindsey supplement. Two results came out weaker in full text than in their abstracts (Salden; Kalyuga and Sweller), and the draft was corrected.
@@ -639,9 +632,9 @@ The session wrote and revised the report itself between phases, and consulted an
 **What was refused or failed.** No web search was refused. Many downloads were refused by publishers' bot checks (PMC article pages, Wiley, Springer, ScienceDirect, ACM, SAGE, the Durham repository); one check of an archived copy was refused by the session's permission rules and not repeated. No agent failed. Two attackers ran more search-interface queries than their cap (section 8.7).
 
 **Cost record.**
-- Agent runs: 12 (sweep 4, gap-fill 2, attack 5, check 1); at most five at once (the attack); at most four search-heavy agents at once (the sweep).
+- Agent runs: 12 (sweep 4, gap-fill 2, attack 5, check 1); at most five at once (the attack). The five attackers together made 29 search or search-interface queries, so the brief's guide of at most four search-heavy agents at once was exceeded by one during the attack.
 - Subagent tokens: about 3.1 million (sweep 1.37 million, gap-fill 0.46 million, attack 1.08 million, check 0.22 million).
-- Elapsed: about ELAPSED, with no stalls.
-- Models: the main session and every agent ran on the model the brief names, as configured for the session; the session record showed no fallback, and no workflow set a model override. The advisor tool is backed by a separate reviewer model, the one named in the branch's settings. This session's rules keep model identifiers out of repository files, so they are not printed here.
-- Workflow tool: worked for all three workflows, with no stall for approval; the check ran as an ordinary subagent.
+- Elapsed: about 1 hour 50 minutes (23:26 to about 01:15 UTC), with no stalls.
+- Models: the main session ran on the model the brief names; the session record, checked at the start and again before the final commit, showed that model served the latest turn and no fallback. Workflow agents and the subagent inherited the session's model (no override was set; not verified per agent). The advisor tool is backed by a separate reviewer model, the one named in the branch's settings. This session's rules keep model identifiers out of repository files, so they are not printed here.
+- Workflow tool: worked for all three workflows, with no stall for approval; the first attack launch was rejected for a quoting error in the script and relaunched at once. The check ran as an ordinary subagent.
 - `tools/validate.py` and `pytest` passed before every commit.

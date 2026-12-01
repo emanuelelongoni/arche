@@ -1,0 +1,962 @@
+{
+ "report": "/home/user/arche/docs/research/ai-in-learning.md",
+ "ticket": "#21 (H)",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "bearing": "sharpens",
+   "findings": [
+    "AI22"
+   ],
+   "note": "Section 5: sharpened. Whether an omitted step is a gap depends on what the writer may assume, so judging understanding from written proofs needs a stated norm. Experts disagreed (27% vs 73% on one proof). A single written general norm gave about 90% agreement.",
+   "sources": [
+    "Weber2008",
+    "Inglis2013",
+    "Dekoninck2025",
+    "Schmitt2026",
+    "Zhao2025"
+   ],
+   "evidence_kind": "expert testimony and observation",
+   "population": "mathematicians (incl. PhD students), teaching assistants",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H2",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H3",
+   "bearing": "sharpens",
+   "findings": [
+    "AI16"
+   ],
+   "note": "Section 5 says 'Not supported yet': no evidence that techniques in proofs can be tagged or recognised reliably. Model tags of course items matched humans on 35-56% and multiplied categories, and mathematicians agreed at kappa 0.52 on a related judgement. The report asks for a closed, versioned vocabulary with measured inter-tagger agreement. Evidence is mostly absence plus adjacent observation.",
+   "sources": [
+    "Moore2024",
+    "Wang2025kc",
+    "Frieder2023",
+    "Somani2026"
+   ],
+   "evidence_kind": "observation (non-proof course items; one single-author preprint) plus our own inference; mostly absence of evidence",
+   "population": "other: college chemistry and e-learning items; mathematicians (Somani)",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H4",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H5",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H6",
+   "bearing": "sharpens",
+   "findings": [
+    "AI13",
+    "AI22"
+   ],
+   "note": "Section 5: sharpened. A proof can be correct while the gloss of its idea is false (an AI strategy description 'at best misleading'), so a proof's idea needs its own check, separate from checking its correctness.",
+   "sources": [
+    "Abouzaid2026b",
+    "Tao2026",
+    "Weber2008"
+   ],
+   "evidence_kind": "expert testimony and observation",
+   "population": "research mathematicians reading model outputs",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H7",
+   "bearing": "sharpens",
+   "findings": [
+    "AI14"
+   ],
+   "note": "Section 5 (H7 with H9): sharpened. Models argue for claims put to them (sycophancy on false statements, 28.5-70.1%), so AI-proposed conjectures, definitions and claims need a neutral check. This is the report's own inference from benchmarks.",
+   "sources": [
+    "Petrov2025b",
+    "Li2025"
+   ],
+   "evidence_kind": "observation (benchmarks) plus our own inference",
+   "population": "other: model outputs on competition and textbook statements",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H8",
+   "bearing": "against_in_part",
+   "findings": [
+    "AI12",
+    "AI15",
+    "AI17",
+    "AI25",
+    "AI26",
+    "AI27"
+   ],
+   "note": "AI17 says 'in part against H8' and AI27 says 'narrows H8'. Experts dispute 'who produced a proof does not matter', both for what a proof explains and for how much checking a machine proof needs. Readers weigh human authors' standing, though machine-vs-human provenance effects are mixed and small. H8 can stand as library policy. Several provenance sources were read as abstract only.",
+   "sources": [
+    "Zulip2025",
+    "Inglis2009",
+    "Weber2008",
+    "MejiaRamos2014",
+    "Davies2021",
+    "Altay2024",
+    "Gallegos2026",
+    "FloresCruz2026",
+    "Petrov2025",
+    "Schmitt2026",
+    "Abouzaid2026b"
+   ],
+   "evidence_kind": "expert testimony, small controlled experiments, survey, benchmarks",
+   "population": "mathematicians, undergraduates, other: adults on online panels",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H9",
+   "bearing": "sharpens",
+   "findings": [
+    "AI14"
+   ],
+   "note": "Grouped with H7 in section 5. Models accept the framing they are given, so AI claims of unity or analogy need a neutral, separate check (our own inference).",
+   "sources": [
+    "Petrov2025b",
+    "Li2025"
+   ],
+   "evidence_kind": "observation (benchmarks) plus our own inference",
+   "population": "other: model outputs",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H10",
+   "bearing": "sharpens",
+   "findings": [
+    "AI12",
+    "AI13",
+    "AI15",
+    "AI23",
+    "AI24",
+    "AI25",
+    "AI26"
+   ],
+   "note": "Section 5: sharpened. Lean certifies the formal statement, not its match to the prose. About 40% of statements in one benchmark were wrong, and back-translation checks are unreliable. Review is partial and bound to an area, and self-correction fails. Confidence is split: high on the statement-to-prose gap, low to medium on what review catches in mathematics.",
+   "sources": [
+    "Ospanov2025",
+    "Ammanamanchi2026",
+    "Lu2024",
+    "Tao2026",
+    "Greiffenhagen2024",
+    "Schroter2008",
+    "Huang2024",
+    "Kim2025",
+    "McAleese2024",
+    "Scholze2021"
+   ],
+   "evidence_kind": "observation (corpus audits, method evaluations) and expert testimony",
+   "population": "other: Lean experts and formal benchmarks; mathematicians (refereeing testimony); medical reviewers; developers",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H11",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H12",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H13",
+   "bearing": "silent",
+   "findings": [
+    "AI9"
+   ],
+   "note": "AI9 bears on H13 'only through the absence of long studies'. Section 5: 'Untested', since no study of AI in learning lasted more than a semester. This is absence of evidence, not evidence either way.",
+   "sources": [],
+   "evidence_kind": "absence of evidence",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H14",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H15",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H16",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H17",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H18",
+   "bearing": "mixed",
+   "findings": [
+    "AI3",
+    "AI5",
+    "AI6",
+    "AI10"
+   ],
+   "note": "Section 5: 'Weak, mixed'. AI explanations helped most after an attempt, but also when shown first (Kumar, abstract only). Attempting first changed how AI was used, not whether its content was taken. Forced delay before access did worse in one study.",
+   "sources": [
+    "Kumar2025",
+    "Aleven2016",
+    "Yoon2026",
+    "Fischer2025"
+   ],
+   "evidence_kind": "controlled studies (one abstract only), small randomised crossover, expert review",
+   "population": "other: US adults online; other: mathematics-education undergraduates; other: university students (Berlin)",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H19",
+   "bearing": "mixed",
+   "findings": [
+    "AI2",
+    "AI8",
+    "AI11",
+    "AI23"
+   ],
+   "note": "Section 5: mixed. Offering live AI to voluntary adults online lowered exam participation by 4.3 points on average, but raised it by 14.8 points for low-HDI countries. Only 14.2% used the tool. No direct study of hours spent in one platform.",
+   "sources": [
+    "Nie2025",
+    "Chen2026"
+   ],
+   "evidence_kind": "controlled study (large field trial with complier estimates)",
+   "population": "other: self-selected adults in a free online coding course; undergraduates",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H20",
+   "bearing": "against_in_part",
+   "findings": [
+    "AI3",
+    "AI8",
+    "AI10",
+    "AI16",
+    "AI19",
+    "AI20",
+    "AI21",
+    "AI22",
+    "AI23",
+    "AI27"
+   ],
+   "note": "Labels say 'against H20 ... if the verdict is autonomous'. There is no validated general AI judge of learners' proofs: model-grader agreement was 63-67% against 87%, and biases moved with prompt and model. Techniques are not recognised, and prose fails to translate to Lean. Structured or formal entry is sound by design but narrow. Narrow per-item graders reached about 90%. H20 clashes with P3.",
+   "sources": [
+    "Mahinpei2026",
+    "Sapkota2026",
+    "Zhao2025",
+    "Gonzalez2026",
+    "Ma2025",
+    "Luong2025",
+    "Ospanov2026",
+    "Dekoninck2025",
+    "Pathak2026",
+    "Carl2022",
+    "Patel2025",
+    "Somani2026",
+    "Chen2026"
+   ],
+   "evidence_kind": "observation (benchmarks graded by experts, small course studies)",
+   "population": "undergraduates; other: model-written proofs graded by PhD-level and olympiad experts",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H21",
+   "bearing": "sharpens",
+   "findings": [
+    "AI11",
+    "AI16"
+   ],
+   "note": "Section 5: 'Sharpened, indirectly'. Model reading of course items is unreliable, and model summaries are said to miss hypotheses. A parsed list of uploads should be confirmed by the learner and held as weak evidence (our own inference).",
+   "sources": [
+    "Pixton2026",
+    "Moore2024",
+    "Wang2025kc"
+   ],
+   "evidence_kind": "expert testimony, observation on non-proof items, our own inference",
+   "population": "mathematicians (testimony); other: course items",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H22",
+   "bearing": "against_in_part",
+   "findings": [
+    "AI1",
+    "AI3",
+    "AI4",
+    "AI5",
+    "AI6",
+    "AI9",
+    "AI11",
+    "AI16",
+    "AI19",
+    "AI20",
+    "AI21",
+    "AI22",
+    "AI27"
+   ],
+   "note": "Finding labels AI19-AI21 say 'against H20 and H22 if the verdict is autonomous': an AI verdict on a typed proof should not write to the profile on its own. The section 5 row says only 'Sharpened' (AI3, AI4, AI9), so the two disagree. The rest sharpens H22: assisted success and self-report overrate learning, so help is recorded as assisted and understanding is credited only from later unaided work.",
+   "sources": [
+    "Bastani2025",
+    "Lehmann2025",
+    "Wu2026",
+    "Kontorovich2026",
+    "Yoon2026",
+    "Maier2026",
+    "Mahinpei2026",
+    "Sapkota2026",
+    "Ospanov2026",
+    "Gonzalez2026"
+   ],
+   "evidence_kind": "controlled studies and observation",
+   "population": "school pupils, undergraduates, other: adults on online panels, other: university students",
+   "confidence": "medium",
+   "report_table_disagrees": true
+  },
+  {
+   "id": "H23",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H24",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H25",
+   "bearing": "sharpens",
+   "findings": [
+    "AI2",
+    "AI5",
+    "AI7",
+    "AI18"
+   ],
+   "note": "Section 5: costs are dated and depend on the system. Judging a proof costs about 1-40 cents. Cost did not track quality ($117 vs $4,799 for equal passes), and reliability, not price, is the constraint (our own inference). Field K owns the figures.",
+   "sources": [
+    "Petrov2025",
+    "Abouzaid2026b",
+    "Pardos2024",
+    "Dekoninck2025"
+   ],
+   "evidence_kind": "observation (reported costs) plus our own inference",
+   "population": "other: model evaluations",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H26",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed (out of scope).",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H27",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P1",
+   "bearing": "supports",
+   "findings": [
+    "AI6"
+   ],
+   "note": "Section 5: 'Weak support'. A points penalty for help did not reduce handing over. Showing learners their own help use without scores reduced handing over a little (OR 0.47) and slightly raised unaided scores. Single-session and marginal.",
+   "sources": [
+    "Maier2026"
+   ],
+   "evidence_kind": "controlled study",
+   "population": "other: UK adults on an online panel",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P2",
+   "bearing": "sharpens",
+   "findings": [
+    "AI1",
+    "AI3",
+    "AI4",
+    "AI8",
+    "AI9",
+    "AI21"
+   ],
+   "note": "Section 5: sharpened. Ordinary work done with AI help is not evidence of unaided skill. In 90% of 59 LLM-required proof homework submissions, the AI output was reproduced or lightly edited. Assisted performance overrated later unaided performance. Record help as assisted and credit only later unaided work.",
+   "sources": [
+    "Kontorovich2026",
+    "Bastani2025",
+    "Lehmann2025",
+    "Wu2026",
+    "Chen2026"
+   ],
+   "evidence_kind": "controlled studies and observation",
+   "population": "school pupils, other: prospective mathematics teachers, other: university students, undergraduates",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P3",
+   "bearing": "mixed",
+   "findings": [
+    "AI1",
+    "AI2",
+    "AI3",
+    "AI4",
+    "AI5",
+    "AI6",
+    "AI7",
+    "AI8",
+    "AI9",
+    "AI10",
+    "AI11",
+    "AI12",
+    "AI15",
+    "AI18",
+    "AI19",
+    "AI20",
+    "AI23"
+   ],
+   "note": "Against in part as a learning rule (AI2, AI5): live tutoring backed by stored solutions or a person beat static help, class teaching or no AI short-term (LearnLM2026 known second-hand). For P3 on substitution, guard cost and leaks, and no unaided gain in the one proof course (AI1, AI3, AI7, AI8). Not supported as a rule about harm. Costs: help limited to what was pre-written, and no judge of typed proofs.",
+   "sources": [
+    "Kestin2025",
+    "Eedi2025",
+    "LearnLM2026",
+    "Contractor2026",
+    "Dang2026",
+    "Bastani2025",
+    "Lehmann2025",
+    "Shen2026",
+    "Kontorovich2026",
+    "ZhaoKnezevic2026",
+    "Maurya2025",
+    "Kapoor2026",
+    "Chen2026",
+    "Nie2025"
+   ],
+   "evidence_kind": "controlled studies (single sessions to eight weeks), meta-analytic pools, observation",
+   "population": "school pupils, undergraduates, other: adults online, other: professional developers",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P4",
+   "bearing": "sharpens",
+   "findings": [
+    "AI12",
+    "AI13",
+    "AI15",
+    "AI17",
+    "AI24",
+    "AI25",
+    "AI26",
+    "AI27"
+   ],
+   "note": "Section 5: sharpened. Each state needs a definition and a record of what was checked, by whom and against what. Every claim needs an explicit state, including 'not checked', so unlabelled items do not read as checked. 'Machine-checked' does not cover prose or glosses, and labels have not been shown to make readers check. Confidence is high on the formal gap and medium for belief. Pennycook2020 is abstract only.",
+   "sources": [
+    "Ospanov2025",
+    "Ammanamanchi2026",
+    "Lu2024",
+    "Wingen2022",
+    "Pennycook2020",
+    "Carreira2025",
+    "Altay2024",
+    "Scholze2021",
+    "Greiffenhagen2024",
+    "Collins2024"
+   ],
+   "evidence_kind": "observation, online controlled experiments (non-mathematics), expert testimony",
+   "population": "other: Lean experts; other: adults on online panels; mathematicians (testimony)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P5",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P6",
+   "bearing": "sharpens",
+   "findings": [
+    "AI13",
+    "AI14",
+    "AI16",
+    "AI27"
+   ],
+   "note": "Section 5: sharpened. A citation counts as a checkable reason only once the cited text has been fetched and checked, because models invent citations. Close reading should be driven by tasks such as 'say what this step uses' (our own inference).",
+   "sources": [
+    "Abouzaid2026b",
+    "Mahdavi2025",
+    "Petrov2025b"
+   ],
+   "evidence_kind": "observation (benchmarks) plus our own inference",
+   "population": "other: model outputs read by mathematicians",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P7",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P8",
+   "bearing": "sharpens",
+   "findings": [
+    "AI23",
+    "AI24",
+    "AI26"
+   ],
+   "note": "Section 5: sharpened. A formal statement's match to its prose needs a person, since automatic checks are unreliable and experts agree only moderately (kappa 0.49). Learners' Lean use is sound by design, but optional uptake faded.",
+   "sources": [
+    "Ospanov2025",
+    "Lu2024",
+    "Ammanamanchi2026",
+    "Otte2026",
+    "Thoma2022"
+   ],
+   "evidence_kind": "observation (audits) and small self-selected field studies",
+   "population": "other: Lean experts; undergraduates",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P9",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  }
+ ],
+ "key_findings": [
+  {
+   "id": "S1",
+   "claim": "AI that does the practised task can harm learning, but harm is not the general result. Unguarded answers cut later exam scores by 17% in one school trial, while across 14 trials the average was small and positive (0.19 SD). Guarded tutors gave mixed gains over no AI and split results against unguarded AI. Prompt guards leaked under pressure.",
+   "means": "Argue P3 on substitution and cost, not on harm. No live help may write proof text.",
+   "confidence": "medium for weeks; nothing longer",
+   "sources": [
+    "Bastani2025",
+    "Maier2026",
+    "Contractor2026",
+    "Bassner2026",
+    "Steindl2025",
+    "ZhaoKnezevic2026",
+    "Maurya2025",
+    "Kapoor2026"
+   ],
+   "evidence_kind": "controlled studies, pooled trials, benchmark observation",
+   "population": "school pupils, undergraduates, other: adults online"
+  },
+  {
+   "id": "S2",
+   "claim": "Assisted success and self-report overrate learning. Where AI use was built into proof homework, 90% of 59 submissions reproduced or lightly edited the AI's output.",
+   "means": "Record help as assisted. Credit understanding only from later unaided work (H22, P2).",
+   "confidence": "medium",
+   "sources": [
+    "Kontorovich2026",
+    "Bastani2025",
+    "Lehmann2025",
+    "Wu2026",
+    "Yoon2026"
+   ],
+   "evidence_kind": "controlled studies and observation",
+   "population": "school pupils; other: prospective mathematics teachers; other: university students; other: US adults"
+  },
+  {
+   "id": "S3",
+   "claim": "Help written in advance is the P3 route, and it helps, but live help did better in one trial. AI explanations after an attempt helped adults more than bare answers. AI-drafted hints needed a check (32% failed). Static hints were weaker than supervised live tutoring in one school trial.",
+   "means": "Use hint ladders that end in the next stored step plus a prompt to explain it. Show learners their help use, unpenalised. In part against P3 as a learning rule.",
+   "confidence": "medium for school-level material, low for proofs",
+   "sources": [
+    "Kumar2025",
+    "Eedi2025",
+    "Pardos2024",
+    "Aleven2016",
+    "Maier2026"
+   ],
+   "evidence_kind": "controlled studies (one abstract only), expert review",
+   "population": "other: US adults online; school pupils; other: crowd workers"
+  },
+  {
+   "id": "S4",
+   "claim": "The nearest-population evidence shows no significant unaided gain. In one proof course, AI raised homework scores but not unaided exams. Offering AI to voluntary adults online lowered exam participation.",
+   "means": "No support for relaxing P3. A prototype must track engagement.",
+   "confidence": "low to medium",
+   "sources": [
+    "Chen2026",
+    "Nie2025"
+   ],
+   "evidence_kind": "controlled studies (randomised staggered access; large field trial)",
+   "population": "undergraduates (discrete mathematics); other: self-selected adults in a free online coding course"
+  },
+  {
+   "id": "S5",
+   "claim": "AI-written mathematics carries no guarantee, and its errors hide from novices. Models argue for false statements put to them, invent citations, and call the hard step 'standard'.",
+   "means": "Use neutral authoring prompts, an independent check, per-claim states, and a seeded test set re-run for each model.",
+   "confidence": "high for the pattern, low for any rate",
+   "sources": [
+    "Petrov2025b",
+    "Collins2024",
+    "Abouzaid2026a",
+    "Abouzaid2026b",
+    "Mahdavi2025",
+    "Schmitt2026",
+    "Petrov2025"
+   ],
+   "evidence_kind": "observation (benchmarks graded by experts), expert testimony",
+   "population": "other: model outputs graded by mathematicians"
+  },
+  {
+   "id": "S6",
+   "claim": "No general AI judge of learners' proofs has been validated. In one course, model-grader agreement was 63-67% against 87% between graders. References help but leave bias, agreeing passes cannot be relied on uncalibrated, and a small model mostly failed to turn prose proofs into Lean. Narrow graders trained on labelled proofs reached about 90%.",
+   "means": "Against H20 as an autonomous verdict. Use AI to flag issues, not to write verdicts to the profile.",
+   "confidence": "medium",
+   "sources": [
+    "Mahinpei2026",
+    "Sapkota2026",
+    "Gonzalez2026",
+    "Ma2025",
+    "Ospanov2026",
+    "Patel2025",
+    "Zhao2025"
+   ],
+   "evidence_kind": "observation",
+   "population": "undergraduates; other: model-written proofs graded by experts"
+  },
+  {
+   "id": "S7",
+   "claim": "'Machine-checked' and 'reviewed' claim less than they seem. The match of a formal statement to its prose has no sufficient check, review is partial, and self-correction fails.",
+   "means": "Name the statement-to-prose gap on the unit. Record what review covered and by whom.",
+   "confidence": "high for the first; low to medium on what review catches in mathematics",
+   "sources": [
+    "Ospanov2025",
+    "Ammanamanchi2026",
+    "Lu2024",
+    "Greiffenhagen2024",
+    "Schroter2008",
+    "Huang2024",
+    "McAleese2024"
+   ],
+   "evidence_kind": "observation (audits), controlled comparisons, expert testimony",
+   "population": "other: Lean experts; mathematicians (testimony); other: medical reviewers, developers"
+  },
+  {
+   "id": "S8",
+   "claim": "Labels shape belief, but their effect on checking is unmeasured for state labels. Bare state words were not told apart, unlabelled items may read as checked, and mathematicians often trust published proofs unchecked.",
+   "means": "Use defined, per-claim states and close reading driven by tasks. H8 can stand as policy, though experts dispute it and readers weigh authors' standing.",
+   "confidence": "medium for belief",
+   "sources": [
+    "Wingen2022",
+    "Pennycook2020",
+    "Carreira2025",
+    "Altay2024",
+    "MejiaRamos2014",
+    "Inglis2009",
+    "Zulip2025"
+   ],
+   "evidence_kind": "online controlled experiments, survey, expert testimony",
+   "population": "other: adults on online panels; mathematicians"
+  }
+ ],
+ "followups_proposed": [
+  {
+   "target": "K",
+   "question": "Follow-up 1: build a seeded test set from Archē's own units. Plant flaws in proofs and glosses (a removed step, an inverted quantifier, a named but unexecuted argument, a false gloss beside a correct proof) and have two experts label them. Use it to measure each model as author, checker and judge before trusting it for a kind of unit.",
+   "why": "Rates in parts B and C are likely to go stale within months (AI12)."
+  },
+  {
+   "target": "#12",
+   "question": "Follow-up 1 (same item): use the seeded test set of planted-flaw proofs to calibrate any judge, measuring which way it errs and how much is left unjudged on Archē's own items.",
+   "why": "Error direction and trust thresholds cannot be borrowed from published results (AI20, AI21)."
+  },
+  {
+   "target": "I",
+   "question": "Follow-up 2: run a prototype trial with adults over months, comparing advance-written help against the same help plus live explanation of a named step. Outcomes: delayed unaided tests and engagement.",
+   "why": "No such trial exists, and AI8 found engagement effects among voluntary adults."
+  },
+  {
+   "target": "R",
+   "question": "Follow-up 2 (same item, for ticket #33): use the months-long adult trial to test whether live explanation can stand in for part of the person opposite the learner.",
+   "why": "Section 3: pacing, encouragement and a listener who asks back remain unshown for AI."
+  },
+  {
+   "target": "G",
+   "question": "Follow-up 3: run a label experiment on mathematics. Test whether 'machine-checked', 'reviewed' or 'draft', with and without a definition, changes how often learners find a planted error.",
+   "why": "No study measured how closely anyone checks content under a positive label (AI26)."
+  },
+  {
+   "target": "E",
+   "question": "Follow-up 4: test whether what a formal proof uses can tag the library's proofs with techniques, and what agreement two human taggers reach on a fixed vocabulary.",
+   "why": "No study recognises techniques in proofs (AI16, Q95)."
+  },
+  {
+   "target": "M",
+   "question": "Follow-up 4 (same item): test technique recognition from formal proofs' cited lemmas as a route to showing techniques in prose.",
+   "why": "The mechanical signal agreed with mathematicians on about 70% of pairs (Somani2026)."
+  },
+  {
+   "target": "K",
+   "question": "Follow-up 5: measure reviewer minutes per kind of unit, to find what one reviewer can cover, so that 'reviewed' can be defined as a claim about a unit or about a sampled batch.",
+   "why": "Q100 is unanswered on unit versus batch."
+  },
+  {
+   "target": "H",
+   "question": "Follow-up 6: read the flagged sources in full, Kumar2025 first.",
+   "why": "Effect sizes central to P3 and H18 were not seen."
+  }
+ ],
+ "questions_for_other_fields": [
+  "Field K: what does AI cost per learner act and per authored unit at current prices (Q165)? Field H found only dated per-proof costs and says K owns the figures.",
+  "Ticket #12: should the written norm for which omissions are gaps be one general norm (about 90% expert agreement in one benchmark), per item (Q116 c), or moving with the learner (Q116 d)?",
+  "Ticket #12 / #13: does self-comparison of an attempt with the stored proof under prepared criteria (Q93 option b), the P3-compatible analogue of live proof review, work? It is untested.",
+  "Ticket #33 (R): which parts of the person opposite the learner (pacing, encouragement, a listener who asks back, judging unforeseen work) can be prepared in advance? AI was shown to take over only the parts derivable from a stored solution.",
+  "Field G: does recording help as an assisted event, and crediting only later unaided work, fit the learner model? (Connects to G's own findings G12 and G13 on weak self-report.)",
+  "Owner ruling needed on Q42: does content state gate what is within a learner's reach?",
+  "Fields E/M: can the lemmas a formal proof cites serve as a technique signal, and what tagging vocabulary keeps the number of technique units stable (Q25)?",
+  "Field A: is an AI explanation more effective when given after an attempt than before? Kumar2025's two abstracts differ on this."
+ ],
+ "unread_critical_sources": [
+  {
+   "key": "Kumar2025",
+   "why": "Abstract only. No effect sizes for AI explanations, or for incorrect ones, were seen. Central to P3 and H18."
+  },
+  {
+   "key": "Kreijkes2026",
+   "why": "Known only from other accounts. One of the few delayed-retention results."
+  },
+  {
+   "key": "LearnLM2026",
+   "why": "Known only from Contractor2026's account. One of the few multi-week mathematics trials with an unaided outcome, and it carries part of the against-P3 bearing."
+  },
+  {
+   "key": "Pennycook2020",
+   "why": "Abstract only. The implied-truth effect behind the claim that unlabelled items read as checked."
+  },
+  {
+   "key": "Davies2021",
+   "why": "Abstract only. Authorship and proof evaluation, the closest analogue to a 'reviewed' label."
+  },
+  {
+   "key": "Gallegos2026",
+   "why": "Abstract only. The effect of machine provenance labels."
+  },
+  {
+   "key": "FloresCruz2026",
+   "why": "Abstract only. Machine provenance labels and error detection."
+  },
+  {
+   "key": "Schroter2008",
+   "why": "Abstract only. What reviewers catch (2.58 of 9 planted errors)."
+  },
+  {
+   "key": "Parasuraman2010",
+   "why": "Abstract only. Automation bias."
+  },
+  {
+   "key": "Kobayashi2019",
+   "why": "Abstract only. The learning-by-teaching meta-analysis."
+  }
+ ],
+ "blocking_questions": [
+  {
+   "q": "Q01",
+   "verdict": "not addressed",
+   "note": "Not routed to field H."
+  },
+  {
+   "q": "Q18",
+   "verdict": "not addressed",
+   "note": "Not routed to field H."
+  },
+  {
+   "q": "Q32",
+   "verdict": "not addressed",
+   "note": "Not routed to field H."
+  },
+  {
+   "q": "Q37",
+   "verdict": "not addressed",
+   "note": "Not routed to field H."
+  },
+  {
+   "q": "Q38",
+   "verdict": "not addressed",
+   "note": "Not routed to field H."
+  },
+  {
+   "q": "Q44",
+   "verdict": "not addressed",
+   "note": "Not routed to field H."
+  },
+  {
+   "q": "Q77",
+   "verdict": "not addressed",
+   "note": "Not routed to field H."
+  },
+  {
+   "q": "Q78",
+   "verdict": "not addressed",
+   "note": "Not routed to field H."
+  },
+  {
+   "q": "Q93",
+   "verdict": "in part",
+   "note": "(a) Live AI judging is not supported as a verdict that writes to the profile: 63-67% agreement against 87% between graders, and judges kept biases even with a scheme and reference. (b) Self-comparison with prepared criteria: untested, compatible with P3. (c) Structured or formal entry: sound but narrow, about 16% of attempts flagged that a human might accept, and prose-to-Lean mostly failed. (d) Batch judging: the same reliability gap; judging by peers was not studied. (e) Not touched. The H20/P3 clash stands. Price is not the constraint."
+  },
+  {
+   "q": "Q94",
+   "verdict": "in part",
+   "note": "Agreement between passes cannot be relied on without calibration: one model's 16 samples agreed while biased, and errors correlate across models. Stated confidence helps triage but lets large errors through. The only route found is calibration on expert-labelled, learner-like proofs for each family of items. A person in the loop does not scale."
+  },
+  {
+   "q": "Q95",
+   "verdict": "in part",
+   "note": "Indirect only: no study recognises techniques in learners' prose proofs. (a) A live model is excluded by P3; its weak signal is 78.9% on formal library proofs. (b) Learner tags: untested. (c) Cue phrases: untested and open to gap-blindness. (d) Cited lemmas: about 70% agreement on formal proofs."
+  },
+  {
+   "q": "Q99",
+   "verdict": "in part",
+   "note": "(a) A person reading every pair is not sufficient alone (experts 78-84% correct, kappa 0.49, about 2 min per pair). (b) Model back-translation is rejected as a gate. (c) Untested. (d) Naming the gap on the unit is supported. Recommends static checkers, model triage and a person together."
+  },
+  {
+   "q": "Q100",
+   "verdict": "in part",
+   "note": "Costs: about 2 minutes per statement pair and about 40 seconds per hint. Even full review is partial (2.58 of 9 planted errors found in medicine), so (a) is no guarantee. Referees check key places, which bears on sampling (b). Whether 'reviewed' is a claim about a unit or a batch is unanswered (follow-up 5)."
+  },
+  {
+   "q": "Q108",
+   "verdict": "not addressed",
+   "note": "Not routed to field H."
+  }
+ ],
+ "cross_field_tensions": [
+  "H20 vs P3 (internal to the vision, flagged by this report for ticket #12): checking a typed proof needs a live verdict, which P3 excludes. Prepared schemes and references help but are not sufficient.",
+  "Ticket #12 may conflict: this report finds no validated general AI judge and harsh-or-lenient bias that moves with prompt and model. Any judge design that relies on model agreement or verdicts written to the profile would conflict with AI19-AI21.",
+  "Ticket #33 (R) may conflict: section 3 finds that AI has been shown to take over only help preparable from stored solutions. Pacing, encouragement and a listener who asks back remain unshown.",
+  "Case study Q63 option (d), showing unchecked AI prose under an 'unreviewed' mark: the report argues against it for learners new to a topic.",
+  "The case study's F1 (formal statement vs prose gap): the report says it agrees.",
+  "Field G: the report cites G12 and G13 as finding self-report weak and adds that self-report after assisted study is weaker still. It is consistent, but may sharpen how G weights self-report.",
+  "Field A or I: the report finds forced delay or restricted access did worse in one study, and that explanations helped even when shown first (Kumar abstract). This may conflict with attempt-first or generation-first recommendations from other fields.",
+  "Field K: the report defers cost figures to K and states only its own inference that reliability, not price, binds for judging. A K finding that cost binds would conflict.",
+  "H8 as library policy vs expert testimony (Riehl, Tao) asking for a higher standard for machine proofs. Any field recommending equal treatment of machine proofs may conflict."
+ ],
+ "fixed_audience_evidence": "No source studied the fixed audience (adults who study proof-based mathematics for years for its own sake). Every finding reaches it only by the report's own inference, and almost every study of learners lasted one session to a few weeks. The nearest evidence:\n- One randomised proof course (Chen2026, undergraduates in discrete mathematics): live AI raised homework scores but not unaided exams, and heavier chatbot use went with lower next-exam scores (correlational).\n- Voluntary adults in a free online coding course (Nie2025): an offer of AI lowered exam participation by 4.3 points on average; only 14.2% adopted it, and the adopters' gain was not significant.\n- UK adults on an online panel practising fractions (Maier2026): answer-on-request AI did not significantly lower unaided scores, and showing learners their help use reduced handing over a little.\n- Testimony from early-career mathematicians (Brandenberger2026, an informal survey): they use AI for search, editing, checking and proving lemmas, rarely whole proofs. More report a negative than a positive effect on their growth (19% vs 13%), and one said it was \"making me stupider\".\n- Research mathematicians: Pixton calls LLMs \"poor explainers and good sanity checkers\"; Etingof advises asking AI to explain a stuck proof but not to solve exercises.\n- Mathematicians often trust published proofs without checking them (72% and 74%, MejiaRamos2014) and weigh authors' standing.\n\nNot found: any controlled study of graduate students or adult self-learners using AI to learn proofs, any delayed test beyond one week, or a first-person account of learning a field mainly with AI.",
+ "slug": "ai-in-learning"
+}

@@ -25,6 +25,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [Field P: individual differences](individual-differences.md) | #28 | Apart from present knowledge, no learner trait has an independently replicated crossover on learning outcomes; routing on knowledge beat pooled controls but a good fixed sequence only once; learners differ mainly in where they start; what learners prefer is an unreliable guide; store no prover type, read a leaning per area. Merged 30 November 2026 after a check against #28 (notes for follow-up on the ticket). |
 | [Field F: the landscape of existing learning systems](learning-systems.md) | #19 | Math Academy's principles cite no evidence on proofs or this audience and its mechanisms are unevaluated; protection of earlier units through later work is untested; mastery programmes raised own-test scores more than standardized ones; volunteer explanation and technique sites stopped for lack of writers; no system was independently evaluated beyond about two school years or on proofs; ten systems named for the second wave. Merged 30 November 2026 after a check against #19 (notes for follow-up on the ticket). |
 | [Field M report](formal-to-informal.md) | #25 | Turning formal proofs back into explanations for people. Machine-generated prose from formal proofs has been tried for decades and judged readable mainly by its makers. A formal library gives a learner statements, checks and some raw text, not explanations, so explanations stay a written layer whose fidelity has to be checked. Merged 30 November 2026 after a check against #25 (notes for follow-up on the ticket). |
+| [Field N report](artists-and-scholars.md) | #26 | How artists, other creative workers and humanities scholars are taught, and what transfers. Guided peer judging with rubrics can approach an instructor's, studio critique and copying are long-standing practices with little measured outcome, and formation everywhere takes years with a teacher or partner involved; nothing measured self-taught adults. Merged 30 November 2026 after a check against #26 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -32,5 +33,4 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 
 | Report | Ticket | Status |
 |---|---|---|
-| N. The formation of artists and scholars | #26 | running |
 | L. The owner's experience (interview) | #29 | waits for the owner; cannot run unattended |

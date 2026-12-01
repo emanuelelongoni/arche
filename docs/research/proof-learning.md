@@ -26,9 +26,9 @@ Research on how proof-based mathematics is learned at university level, read for
 
 **Against the hypotheses.** None is contradicted as written. Sharpened, among others: P2, H20, H10, P4, H3, H15, H12 and H23. Round two corrects the synthesis's source for A2's result (electrical circuits, not number theory) and field A's Q163 row (isomorphic tasks did better, possibly confounded), and qualifies C4's reading of Poincaré (B19).
 
-**What stays unknown.** Adults studying for years; how fast proof knowledge fades; which review protects it; long proofs; how long to leave a learner stuck.
+**What stays unknown.** Adults studying for years; how fast proof knowledge fades; which review protects it; long proofs; how long to leave a learner stuck; whether practising definition-making works.
 
-**Ideas not considered before.** A hint inserted into the learner's proof as a subgoal. Commentary merely on offer may weaken reading. "Forgotten" defined by a proof's idea, not its text. Every evaluation needs a delayed test of months: arms that tied at a course's end differed five months later (one non-randomised study).
+**Ideas not considered before.** A hint inserted into the learner's proof as a subgoal. Several judges' pairwise comparison to rank explanations (B16). Lew's four-pass test of whether a unit conveys its technique (B10). Commentary merely on offer may weaken reading. "Forgotten" defined by a proof's idea, not its text. Every evaluation needs a delayed test of months: arms that tied at a course's end differed five months later (one non-randomised study).
 
 ## Contents
 
@@ -862,7 +862,7 @@ Neither speaks to rebuilding as a scheduled form of review, and no study tests i
   - Matayoshi2018 `[O; other: ALEKS users; read in full, figures not seen]`;
   - Cosyn2021 `[O; other: ALEKS users; read in part here, in full by G]`.
 - *Testimony:* Poincare1908 `[T; mathematicians, 1]`; MO38639 `[T; mathematicians, 1]`; MathAcademyWay `[T; other: Math Academy users]`.
-- *Other fields:* A: A1, A: A2, G: G10, F: LS2, C: C4, #13: F14.
+- *Other fields:* A: A1, A: A2, G: G10, F: LS2, C: C4, #13: F14, I: I12.
 
 **Bears on.** H23, H17, H6, H22, P2; Q82, Q163.
 
@@ -882,6 +882,7 @@ Neither speaks to rebuilding as a scheduled form of review, and no study tests i
 - *Re-reading.* For worked examples, restudy tied testing at a week, or beat it in one study (vanGog2015; vanGogKester2012). For prose, retrieval beat restudy (A: A2). Nothing compares re-reading a proof with other forms, and no comparison of forms used review weeks after learning.
 - *Rebuilding.* Rebuilding from the idea is the form closest to what H6 and A17 say a proof is, and it is untested. It is the first candidate for a prototype test against a new instance and against re-reading, with a delayed test of months.
 - *What to record.* Record for each review its form, its cue level, and whether the item or a variant was met before (#13: F14), so that a prototype can compare forms.
+- *Return after absence.* Absences of weeks are normal for this audience (I: I12). How to review proofs on return, without a wall of overdue items, is untested; follow-up 11 includes it.
 
 **Confidence.**
 - *For proofs.* Medium that no comparison of forms exists in what was searched. Low on the effect of any form.
@@ -956,9 +957,10 @@ Each change is marked "(revised in round two)" where it stands.
   - B15: what the testimony says, and its source;
   - B16: the source of the Moore-method description;
   - B17: the longest delayed measures.
+- **Section 1 and Contents:** the labels for B18 to B20 and the round-two objection ids, and the widened definition of O.
 - **Section 3:** the impasse row's markers.
 - **Section 4:** the legend; the Q56, Q82, Q84, Q117 and Q127 rows; the totals.
-- **Section 5:** the H5, H13, H17 and H23, H19, H20, H22 and P3 rows.
+- **Section 5:** the H5, H6, H13, H17 and H23, H19, H20, H22, P2 and P3 rows.
 - **Section 6:** follow-ups 2, 9, 11 and 12.
 - **Section 7:** new and changed rows, the counts, and the flags.
 - **Sections 8 and 9:** the round-two objections and the round-two paragraph.
@@ -1117,7 +1119,7 @@ The attackers named some sources from memory, not read in this session: Vinner a
 **How the attack was run.** The draft of the round-two section and of every body change was pushed first. Three agents that had not written it were then each given the report, the vision statement, the other fields' reports, and the downloaded source texts with the search agents' manifests and logs. They were not given the author's notes or reasoning. Their task was to show each new or changed claim wrong, overstated, unsupported, mislabelled or inconsistent, and to check numbers and quotations against the texts.
 
 Each had a separate scope:
-- R2-X1: B18 and the changes on retention (B15, B17, Q82, Q84, the H13, H17/H23 and H22 rows, summary item 16, follow-ups 11 and 12, flags 18 and 19).
+- R2-X1: B18 and the changes on retention (B15, B17, Q82, Q84, the H13, H17/H23 and H22 rows, summary item 16 of the attacked draft (item 15 after the cut), follow-ups 11 and 12, flags 18 and 19).
 - R2-X2: B19, including the source of A2's result and the reading of Poincaré.
 - R2-X3: B20, the changes to B3, all the housekeeping, the source table and counts, and summary items 1 to 15.
 
@@ -1130,7 +1132,7 @@ All 40 were answered: 37 accepted and corrected, 3 partly accepted, none wholly 
 | R2-X1-1 | major | B18 heading and the five-month bullet; flag 19 | Muzsnay and Poulsen have immediate measures on the same items; they are unreported, not absent. The five-month bullet omits that the paper says three items in one place and four in another, that the proof item is a factorisation in the body and a proof only in the appendix, that all students took the next algebra course, and that attrition fell on the testing arm. | **Accepted and corrected.** Heading now "most do not report an immediate measure". The bullet now says the scores were used as a covariate but not printed, gives the item inconsistencies, says "one of them worded as a proof in the appendix", notes the next course and the attrition. Flag 19 asks the authors for the unprinted scores. |
 | R2-X1-2 | major | B18 Means; summary; H17/H23 row; Q82 row | The proposed definition of un-learning claims precedent that Muzsnay does not give. It mixes loss with never having transferred. It ignores A4's advice to store hints and time. It is unlabelled in the summary and section 5. | **Accepted and corrected.** "With some precedent" dropped. Memory (same statement) and transfer (unmet variant) are now checked separately. "Forgotten" counts only against an earlier success. Hints and time are stored (A: A4). The definition is marked our inference in the summary, the H17/H23 row and the Q82 row. |
 | R2-X1-3 | major | Q84 row; totals | The report has partial answers to Q84 (Roy's two-week loss, Muzsnay's five-month zero rate, a rule for old evidence), so "does not bear" breaks the legend. | **Accepted and corrected.** Q84 regraded "in part". Totals now 40 in part, 29 does not bear, 1 not searched. |
-| R2-X1-4 | major | Summary item 16; B17 heading; Muzsnay's grade | If Muzsnay is C, the claim that no controlled study runs past three weeks is false. If the groups were only "chosen", C is too generous. "No decay rate exists" overstates. | **Accepted and corrected.** MuzsnayEtAl2024ejpe regraded O (groups chosen, not stated random), as are Muzsnay2025 and, by the same rule, Mohammed2023. So B17's headline holds. B17 and the summary describe Muzsnay as a non-randomised comparison, and the summary now says "was found". |
+| R2-X1-4 | major | Summary item 16 (draft numbering; now 15); B17 heading; Muzsnay's grade | If Muzsnay is C, the claim that no controlled study runs past three weeks is false. If the groups were only "chosen", C is too generous. "No decay rate exists" overstates. | **Accepted and corrected.** MuzsnayEtAl2024ejpe regraded O (groups chosen, not stated random), as are Muzsnay2025 and, by the same rule, Mohammed2023. So B17's headline holds. B17 and the summary describe Muzsnay as a non-randomised comparison, and the summary now says "was found". |
 | R2-X1-5 | minor | B18 memory bullet; H17/H23 row | Field C's C4 has mathematicians' testimony on what they keep and lose; the report says only forum anecdotes were found. | **Accepted and corrected.** B18 cites C: C4 and says this round's searches found only anecdotes beyond it. The H17/H23 row names C4 beside BoschEtAl2019EDT. |
 | R2-X1-6 | minor | B18 Means | "Per kind of unit, not per learner" overstates P4. | **Accepted and corrected.** The default is now per kind of unit, adjusted by the learner's own history, with any learner-level rate shrunk to the kind's average (P: P4). |
 | R2-X1-7 | minor | B18; 7.1; 7.3 | Unread leads (Drexel, UBC, Montana) and two read sources (ChenEtAl2026, BereczkyEtAl2022) were dropped silently. | **Partly accepted.** The three leads were added to B18, 7.1 and the flags, and BereczkyEtAl2022 to B18 and 7.1. ChenEtAl2026 was not added: its measure is a later in-course exam after AI support, the interval is not stated, and it bears on transfer, not loss. |
@@ -1138,7 +1140,7 @@ All 40 were answered: 37 accepted and corrected, 3 partly accepted, none wholly 
 | R2-X1-9 | minor | Follow-up 12; flag 18 | Hirst1980 is called an experiment, though it was not read; MeierEtAl2023 is itself an experiment on recall. | **Accepted and corrected.** Both now say "the one paper found whose title is on memory for mathematical proofs (not read; design unknown)". |
 | R2-X1-10 | minor | B18 evidence against 7.1 | Labels and "used in" disagree: BoschEtAl2021EDT, GaoEvans2026, MuzsnayEtAl2024ami. | **Accepted and corrected.** Labels aligned: MuzsnayEtAl2024ami is read in full, and the BoschEtAl2021EDT passage is marked as found by keyword search. B18 was added to the two rows. |
 | R2-X1-11 | minor | B18, years of teaching | Two of the three panels have three points; the limit is teaching between them. | **Accepted and corrected.** |
-| R2-X1-12 | minor | Summary | The summary grew beyond a page, and its design rules are unlabelled and too strong ("never"). | **Partly accepted.** The summary was cut to about 680 words in 15 items: B10, B11 and B14 were merged, and the round-two answer was folded into item 15. It cannot return to round one's 544 words, since the follow-up required five more findings and the answer to be added. The rules are now marked as our inference, and "never" became "do not rely on later use alone". |
+| R2-X1-12 | minor | Summary | The summary grew beyond a page, and its design rules are unlabelled and too strong ("never"). | **Partly accepted.** The summary was cut to about 730 words in 15 items: B10, B11 and B14 were merged, and the round-two answer was folded into item 15. It cannot return to round one's 544 words, since the follow-up required five more findings and the answer to be added. The rules are now marked as our inference, and "never" became "do not rely on later use alone". Round-one details dropped for length still stand in the body: the hypothesis glosses in section 5, and the unknown on practising definition-making in B12. The two ideas cut at first (pairwise comparison by several judges; Lew's four-pass test) were restored in a few words. |
 | R2-X1-13 | minor | H13 row | B18 adds measured, if weak, material on loss after a course closes. | **Accepted and corrected.** The row adds the five-month result and the one-to-two-year decline in neighbouring mathematics, and now says "no evidence over years on proofs". |
 | R2-X2-1 | major | B19 heading; H17/H23 row; In short; Means; summary | One result is stated three ways ("matched", "at least as well", "did better"). The source shows a significant advantage, so "matched" repeats the error charged against field A. | **Accepted and corrected.** One wording everywhere: new instances did better than identical items (p = .038), possibly confounded. |
 | R2-X2-2 | major | B19 Means, re-reading | "Re-reading is the weakest form tested" contradicts the cited worked-example studies, where restudy tied testing or beat it. No form-against-form test used delayed review. | **Accepted and corrected.** The bullet now says restudy tied or beat testing for worked examples and lost to retrieval for prose. Nothing compares re-reading a proof with other forms, and no comparison used review weeks after learning. |
@@ -1229,7 +1231,7 @@ All 40 were answered: 37 accepted and corrected, 3 partly accepted, none wholly 
 
 No browser User-Agent was sent, and no bot challenge was bypassed. The harness refused to let the subagents write report files into the scratch directory, so they returned their reports as text. No agent failed or returned empty.
 
-**Models.** The main session and all subagents ran on the session's configured model, named in the round-one paragraph above. Subagents were left on that model; no fallback notice appeared. The main session consulted the configured reviewer model before launching the search and before finishing.
+**Models.** The main session ran on the session's configured model, named in the round-one paragraph above; the session record shows it as the last served model, with no fallback. Subagents were left on that model and were not separately verified. Model identifiers are not repeated in this paragraph or in the commit messages, by choice. The main session consulted the configured reviewer model before launching the search and before finishing.
 
 **Cost record.** 8 agent runs: 4 in the search phase, 3 in the attack, 1 checking corrections. At most 2 ran at once, the cap on this machine. About 2.2 million subagent tokens: 1.35 million in the search, 0.67 million in the attack, 0.21 million in the check. About 1.5 hours elapsed, from 05:36 to about 07:05 UTC on 1 December 2026, with no stalls. The session's own usage record showed about $82 at list price shortly before the end. Web searches: 21 by the search agents and 4 by the attackers (25 in all), none refused. No agent failed.
 

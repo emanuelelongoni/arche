@@ -1,3 +1,11 @@
+<!-- STATE
+Round-two follow-up (ticket #15, synthesis rank 5), branch research/proof-learning-r2.
+Started about 2026-12-01 (session start logged in scratch).
+Done: plan. Read brief, vision statement, this report, synthesis (summary, H5, H23, follow-up 5), ticket #15 closing comment, and the other fields' findings named in the follow-up (A1, A2, A4, A17, P4, P7, G8, G10, LS2, C4, EX F14, I12, R F2).
+Plan: (1) Workflow phase 1, four agents: S1 delayed post-tests and retention of proof knowledge (search); S2 form of review for proofs and nearest complex mathematics (search); S3 rider, replication of B3 (search + citation chase); R1 checks of other fields' sources and housekeeping (no search). (2) Draft new section "Follow-up (round two)" with findings B18 onward, body corrections marked "(revised in round two)", summary, sources, housekeeping. (3) Push draft. (4) Attack, 3-4 agents. (5) Answer objections, correction check, final.
+Next: launch phase 1 workflow.
+Workflow run ids: none yet.
+-->
 # Field B report
 
 Research on how proof-based mathematics is learned at university level, read for what it says to Archē.

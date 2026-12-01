@@ -713,3 +713,20 @@ No web search was refused. Fetches that failed: the ACM full text of Knobelsdorf
 - Failed agents: none. Workflow tool: worked for all three multi-agent phases (sweep wf_78c91f82-742, deep read wf_9f11fd75-d35, attack wf_e681a310-80e); none stalled for approval. The re-check ran as an ordinary subagent.
 
 **Limits.** Every source was found by agents with a capped search budget; a wider search would surely find more. The attack was run once; the re-check covered the corrections, not the whole report afresh.
+
+### Round two
+
+**Phases.** (1) The main session read the brief, the vision statement, this report, the first synthesis (its summary, H19, H20, P8 and follow-up 10), the findings JP: F10 and F12, EX: F9, K: K11 and B: B17 with the sources they cite, and the merge check's notes on ticket #23, and pushed a plan. (2) A search workflow ran three search agents at once (checker policies; neighbouring crafts where machine guidance is withdrawn; learners without grades), each followed by a verifier that re-read up to eight sources carrying its claims and corrected figures and labels. (3) The main session spot-checked the LogEx and Miwa figures against the saved texts, wrote the round-two section and the body changes, and pushed a draft. (4) An attack workflow ran three fresh agents (8.5). (5) The main session answered all 47 objections and corrected the body. (6) One more agent checked that every correction marked as made appears in the body; RECHECK_RESULT
+
+**Housekeeping.** The brief records none for J. The merge check's notes on ticket #23 were read; the one that falls in the revised text (a read label for summary item 12) was done. The others (meanings for summary items 5 and 7 to 11, H3 and the order answer, Q67 spacing and Q162 slots, the Chess.com review source row, the second-hand 1908 judo text, field A's reading of Abad Robles 2020, Pollock 2002 and Wickens 2013, the FAA wording, kind labels for Czyz and Landin in section 5, and marking the 92 objections as major or minor) were not bundled by the synthesis and are left for a later revision; this revision changed nothing outside the question's reach.
+
+**Cost record (round two).**
+
+- Agent runs: 10 (3 search, 3 verify, 3 attack, 1 re-check); at most 3 ran at once. One reviewer consultation was attempted from the main session and refused by a rate limit.
+- Subagent tokens: about 1.9 million (search and verify 1.15M, attack 0.66M, re-check RECHECK_TOKENS).
+- Elapsed: about ELAPSED, from about 08:46 UTC on 1 December 2026.
+- Models: the main session and every agent ran on the session's own model, the one the brief names; no agent's model was overridden. The session record shows the configured model and the last served model are the same, so no fallback occurred.
+- Web searches: 65 (53 by the search agents, 0 by the verifiers, 12 by the attackers); none refused. Fetch failures are listed in 9.4.
+- Failed agents: none. Workflow tool: worked for both multi-agent phases (search wf_14ee19f5-1bf, attack wf_38dd0e4c-9a2); neither stalled for approval. The re-check ran as an ordinary subagent.
+
+**Limits.** The searches were capped (about 18 to 19 per search agent), Knobelsdorf2017 remained unreadable, and several sources were read only in part or as abstracts. The attack was run once; the re-check covered the corrections, not the whole report afresh.

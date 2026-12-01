@@ -1,0 +1,357 @@
+{
+ "id": "H3",
+ "rows": [
+  {
+   "report": "abstraction",
+   "ticket": "#27 (O)",
+   "bearing": "supports",
+   "findings": [
+    "O2",
+    "O4",
+    "O7"
+   ],
+   "note": "Section 4 says 'Consistent with, by inference'. Learners link cases met apart far less often than when prompted (16-45% against 98%), which favours showing unasked where else a technique appears. The example moves mathematicians report (instantiate, try to break, check a step) are candidate techniques. There is no evidence on how many repeats a technique needs.",
+   "sources": [
+    "Gentner 2003",
+    "Alcock 2004",
+    "Rupnow–Fukawa-Connelly 2024"
+   ],
+   "evidence_kind": "own inference from a controlled study (non-maths) and mathematicians' testimony",
+   "population": "undergraduates (not maths); mathematicians",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "ai-in-learning",
+   "ticket": "#21 (H)",
+   "bearing": "sharpens",
+   "findings": [
+    "AI16"
+   ],
+   "note": "Section 5 says 'Not supported yet': no evidence that techniques in proofs can be tagged or recognised reliably. Model tags of course items matched humans on 35-56% and multiplied categories, and mathematicians agreed at kappa 0.52 on a related judgement. The report asks for a closed, versioned vocabulary with measured inter-tagger agreement. Evidence is mostly absence plus adjacent observation.",
+   "sources": [
+    "Moore2024",
+    "Wang2025kc",
+    "Frieder2023",
+    "Somani2026"
+   ],
+   "evidence_kind": "observation (non-proof course items; one single-author preprint) plus our own inference; mostly absence of evidence",
+   "population": "other: college chemistry and e-learning items; mathematicians (Somani)",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "case-study",
+   "ticket": "#11",
+   "bearing": "sharpens",
+   "findings": [
+    "F5",
+    "F6",
+    "F9"
+   ],
+   "note": "Section 6: Needs sharpening ('technique'; 'where else'). A technique unit could be written but has no standard name and is also a theorem; no argued rule says which moves earn units (33 moves; rules kept 3 or 16). 'Where else' depends on which proofs are held, and showing contexts in advance spends unseen instances measurement needs.",
+   "sources": [
+    "Tricki, August 2020 snapshot",
+    "Gowers (2025)",
+    "Gowers (2010)",
+    "M/Mathlib/Topology/Compactness/Compact.lean"
+   ],
+   "evidence_kind": "our own inference; observation of catalogues and libraries; formal statements",
+   "population": "no people studied (agents' designs on one theorem); documents read",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "engineering",
+   "ticket": "#24 (K)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named in any finding. Q24 and Q25 (technique tagging) are marked 'does not bear' or 'in part' without naming H3.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "exercises",
+   "ticket": "#13 (exercises)",
+   "bearing": "against_in_part",
+   "findings": [
+    "F1",
+    "F5",
+    "F14",
+    "F16",
+    "F17"
+   ],
+   "note": "F5 'Against': showing where else a technique appears before the attempt would remove the unprompted choice that mixed practice needs; evidence favours showing it after (Q69). Mixed practice helps later mixed solving (school, not separated from spacing); only controlled support for explicit technique choice is a 7-student 1979 study. Comparison items fit H3 after one method is known.",
+   "sources": [
+    "RDHC2020",
+    "BrunmairRichter2019",
+    "KGLH2023",
+    "Schoenfeld1979",
+    "RittleJohnsonStarDurkin2017",
+    "Alfieri2011",
+    "Shi2024"
+   ],
+   "evidence_kind": "controlled studies (school pupils, meta-analysis) plus one tiny undergraduate controlled study; our own inference",
+   "population": "school pupils mainly; undergraduates (7 in Schoenfeld1979)",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-knowledge",
+   "ticket": "#18 (E)",
+   "bearing": "sharpens",
+   "findings": [
+    "E6",
+    "E21"
+   ],
+   "note": "Sharpen. Techniques with an exact form are held as theorems with slots (IsCompact.induction_on), so their uses can be listed. Techniques without an exact form have no formal home. No agreement figure exists for tagging proof steps with techniques; labels of another kind reached kappa 0.24, so a vocabulary must be tested for agreement first.",
+   "sources": [
+    "MathlibCompact",
+    "MathlibPigeonhole",
+    "LeanCollectAxioms",
+    "MathlibExplode",
+    "NaturalProver2022",
+    "Dosen2003"
+   ],
+   "evidence_kind": "observation of a formal library's code (lexical counts); one annotation study; our own inference",
+   "population": "a formal library, no people studied; 15 mathematics students (undergraduate to doctoral, one US university) as labellers",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "judging-proofs",
+   "ticket": "#12 (judging proofs)",
+   "bearing": "silent",
+   "findings": [
+    "F9"
+   ],
+   "note": "F9 names H3 only where a learner's proof must be matched to library proofs (Q97), which has never been measured on proofs. Section 5: 'Not addressed as claims about the library.' The report makes no evidential claim about H3 itself.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-and-memory",
+   "ticket": "#14 (A)",
+   "bearing": "sharpens",
+   "findings": [
+    "A12",
+    "A13",
+    "A14",
+    "A16"
+   ],
+   "note": "Expert knowledge includes methods with conditions of use. A bare 'where else' list resembles the condition that transferred least; pair it with two cases and a prompt to compare. Any check of unprompted transfer must precede the pointer. Technique transfer between areas untested. Drill routine blocks beside whole proofs. Section 6 also cites A17.",
+   "sources": [
+    "Gentner2003",
+    "Gentner2009",
+    "AlfieriComparison2011",
+    "Gick1983",
+    "Schwartz2011",
+    "Wickens2013",
+    "Lim2009",
+    "Sommerhoff2021",
+    "Anderson1996",
+    "SalaGobet2017",
+    "Bassok1989",
+    "Perkins1992",
+    "Chi1981",
+    "MasonSingh2016"
+   ],
+   "evidence_kind": "controlled studies and meta-analyses, expert testimony, quasi-experiments; our inference to proofs",
+   "population": "undergraduates, school pupils, undergraduates in mathematics (one proof study); no proof-technique transfer studies",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "mathematicians-accounts",
+   "ticket": "#16 (C)",
+   "bearing": "against_in_part",
+   "findings": [
+    "C2",
+    "C9",
+    "C10",
+    "C11",
+    "C19"
+   ],
+   "note": "No precedent either way for 'every move' (C9, medium). C10 label: 'partly against' 'so that no learner has to think of asking' (low): knowing is not choosing; for Polya the asking is the practice; label techniques first, then mix. Technique library feasible but costly to sustain (C11, medium).",
+   "sources": [
+    "Schoenfeld1979",
+    "Schoenfeld1992",
+    "RohrerTaylor2007",
+    "Polya1945",
+    "TrickiWhat",
+    "TrickiNav",
+    "Tao2008",
+    "Gowers2010",
+    "Davidovich2008",
+    "GK2010"
+   ],
+   "evidence_kind": "two small controlled studies; observation (think-aloud protocols); expert testimony",
+   "population": "undergraduates; college and high-school students; mathematicians; blog commenters",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "measuring-understanding",
+   "ticket": "#20 (G)",
+   "bearing": "silent",
+   "findings": [
+    "G7"
+   ],
+   "note": "Named in G7's Bears-on line only; section 6: unchanged. Q18 (technique units) judged 'does not bear': G7 concerns which distinctions earn a measured component, and procedural steps, not proof techniques.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "motivation",
+   "ticket": "#22 (I)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "No finding bears on H3.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "neighbouring-crafts",
+   "ticket": "#23 (J)",
+   "bearing": "against_in_part",
+   "findings": [
+    "J1",
+    "J2",
+    "J4",
+    "J5",
+    "J6"
+   ],
+   "note": "Against as worded for exercises before the attempt: a technique's name on a problem gives the choice away. Labels in worked examples helped transfer in some designs. Techniques ranked below theorems fits problem sheets. No craft gives every move a unit. Possible missing facet: unprompted call-up (our inference, low).",
+   "sources": [
+    "ChessSteps",
+    "Lichess",
+    "Kovaldzhi2015",
+    "RohrerHartwig2023",
+    "GoWiki",
+    "Schoenfeld1979",
+    "Catrambone1998",
+    "Morrison2020",
+    "Margulieux2012",
+    "MCCME",
+    "Davidovich2008"
+   ],
+   "evidence_kind": "expert testimony; controlled studies (labels in worked examples; Schoenfeld n=7); our inference for proofs",
+   "population": "undergraduates; school pupils (review); children in chess classes (publisher's description); Lichess users; Go players; Russian circle pupils",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "philosophy-of-practice",
+   "ticket": "#17 (D)",
+   "bearing": "silent",
+   "findings": [
+    "D1",
+    "D2",
+    "D4",
+    "D7",
+    "D11"
+   ],
+   "note": "Not settled. Philosophy has no worked account of understanding techniques; Avigad offers only a programme. Covers against sequences shows two techniques can be one within a scope and two outside it. Reading a technique as a reused sub-plan is the report's own inference.",
+   "sources": [
+    "Avigad2026",
+    "Avigad2020",
+    "HamamiMorris2024",
+    "Gowers2007"
+   ],
+   "evidence_kind": "expert testimony plus our own inference",
+   "population": "none studied",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "proof-learning",
+   "ticket": "#15 (B)",
+   "bearing": "sharpens",
+   "findings": [
+    "B10",
+    "B11",
+    "B14",
+    "B9",
+    "B15",
+    "B1"
+   ],
+   "note": "Supports the priority on technique (testimony that methods are acquired across many proofs). Sharpens: a technique unit should hold cue, set-up and tools, written explicitly since a lecturer's method was said aloud, not written; show 'where else' after the attempt or selection cannot be measured (our inference). ATD suggests type of task and scope. Report says low to medium.",
+   "sources": [
+    "Lew2016",
+    "Weber2012",
+    "Alcock2010",
+    "Schoenfeld1992",
+    "Schoenfeld1979",
+    "Weber2001",
+    "Wirth2024",
+    "Weber2008",
+    "MejiaWeber2014",
+    "CarlsonBloom2005",
+    "Chevallard2019",
+    "BoschWinslow2020"
+   ],
+   "evidence_kind": "observation (one lecture case), expert testimony, our own inference on timing",
+   "population": "undergraduates (6 in one case); mathematicians; problems rather than proofs for Schoenfeld",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "scouting",
+   "ticket": "#10",
+   "bearing": "sharpens",
+   "findings": [
+    "Q/Part-task",
+    "Q/Whole-task",
+    "Q/Comparison",
+    "3.1.9 b1-b3",
+    "3.1.19 b1"
+   ],
+   "note": "Part-task practice transfers badly when parts run concurrently (proving being concurrent is our inference); comparing cases side by side helps transfer; experts omit decisions when describing methods, so written sources may not yield technique units. Report asks whether technique practice comes before, beside or after whole proofs. 3.2.20 flags transfer pessimism.",
+   "sources": [
+    "Wickens2013",
+    "Costa2022",
+    "Alfieri2011",
+    "Gentner2003",
+    "WWC2015",
+    "Durkin2017",
+    "Sullivan2014",
+    "TofelGrehl2013",
+    "Feldon2010bio",
+    "Edwards2021",
+    "Kellman2010"
+   ],
+   "evidence_kind": "controlled study (meta-analyses) and observation; our own inference for proofs",
+   "population": "adult trainees; undergraduates; school pupils; surgeons",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "teacher-and-peers",
+   "ticket": "#33 (R) teacher and peers",
+   "bearing": "against_in_part",
+   "findings": [
+    "F10"
+   ],
+   "note": "Expertise reversal: guidance a knowledgeable learner no longer needs adds nothing or can hurt, so a weak tension with 'so no learner has to think of asking'. Suggests offering 'where else' links without pushing once the profile shows the learner knows the material. Evidence is on worked examples and explanations, not links. Report: confidence in the tension is low.",
+   "sources": [
+    "Kalyuga2007"
+   ],
+   "evidence_kind": "controlled study (review) plus our own inference for transfer",
+   "population": "mixed populations in studies of instructional materials",
+   "confidence": "low",
+   "report_table_disagrees": false
+  }
+ ]
+}

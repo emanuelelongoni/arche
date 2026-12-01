@@ -2,6 +2,12 @@
 Round-two follow-up (ticket #18, rank 4 of the first synthesis). Session on branch research/formal-knowledge-r2.
 Done: brief, vision statement, report, synthesis (H10, H20, P4, P8, follow-up 4) and the ticket's merge-check notes read. Scratch Lean 4 project at the pinned Mathlib (6ebcce37) being set up outside the repo for the coverage sample.
 Plan: (1) research workflow: R1 other fields' findings (K1, K11, JP F10, F11, M2, M3, M10, AI23, AI24, EX F9, J12, LS6) and their sources; R2 Naproche/ForTheL and Lurch; R3 Verbose Lean, Diproche, Waterproof; R4 Mathlib coverage sample (topology, analysis, algebra; statements compiled at the pin); R5 housekeeping lookups. (2) Draft section "Follow-up (round two)", body corrections, summary, housekeeping; push. (3) Attack by agents that did not write it; answers in section 8; check of corrections; push. (4) Final commit "Field E report: follow-up complete".
+Sampling rule for the Mathlib coverage check, fixed before any exercise was looked up in Mathlib (1 Dec 2026, 04:15 UTC):
+- Topology: Morris, Topology Without Tears (PDF from topologywithouttears.net, fetched 1 Dec 2026), exercise sets 4.1, 5.1, 6.1, 7.2, 8.1.
+- Analysis: Lebl, Basic Analysis I (PDF from jirka.org/ra, fetched 1 Dec 2026), exercises of sections 2.5, 3.4, 4.2, 5.2, 6.2.
+- Algebra: Judson, Abstract Algebra: Theory and Applications (source XML, GitHub twjudson/aata master, fetched 1 Dec 2026), exercises of the chapters on cosets and Lagrange's theorem, homomorphisms, rings, polynomials, fields.
+- In each set, the items numbered 2 and 6 (the last item if fewer than 6), whole item with all parts; 30 items in all. Items that are not "prove that" (compute, give an example, is it true) are kept and recorded as such.
+- Outcomes: S1 stated as written; S2 stated only after restating in Mathlib's form (what changed recorded); S3 needs a definition Mathlib lacks; S4 not a "prove that" item (answer claim stated where possible); F cannot be stated faithfully (why). Side note, not a failure: goal closed by one library lemma or one tactic call.
 Next: launch the research workflow.
 Workflow run ids: none yet.
 -->

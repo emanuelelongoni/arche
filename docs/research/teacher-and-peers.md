@@ -4,7 +4,7 @@ Plan: (1) research workflow: three search agents (mathematicians' memoirs and ac
 Done also: housekeeping rewordings that need no source (years wording in F7, row 9, 5.3; decision numbers in F3, F7, F14; A3-13 paraphrase).
 Done also: research workflow (5 agents); draft of the new section, summary, body corrections and sources.
 Next: attack by separate agents, then answers and corrections, then final.
-Workflow run ids: wf_9baf8ceb-500 (research, complete).
+Workflow run ids: wf_9baf8ceb-500 (research, complete); wf_71ba9305-3c1 (attack, running).
 -->
 # Teacher and peers report
 

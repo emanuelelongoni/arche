@@ -1,0 +1,105 @@
+{
+ "ticket": "24",
+ "slug": "engineering",
+ "run": "wf_564b1bde-767",
+ "checks": [
+  {
+   "verdict": "merge with notes",
+   "items": [
+    {
+     "item": "Scope: the diff changes only docs/research/engineering.md",
+     "met": "yes",
+     "note": "`git diff --stat origin/research/wave-1...origin/research/engineering-r2` shows one file, docs/research/engineering.md (+541/-68). Both versions saved to /tmp/rev-engineering-evidence/before.md and /tmp/rev-engineering-evidence/after.md; diff in /tmp/rev-engineering-evidence/diff.txt."
+    },
+    {
+     "item": "(1) Each new claim has a source and a read label, and the source list agrees (sampled 30+ new or changed claims)",
+     "met": "yes",
+     "note": "I sampled K15 (Greiffenhagen 87 editors, Geist 6 vs 5 and 52.3%, MRW 35/52 and 93%/43%, Dreher-Heinze, Inglis 29/80 and 12 of 24 vs 13 of 77, Löwe 4.2, Schroter 2.58 of 9, Weber-Czocher), K16 (ReForm 77.2–85.8% and 11–25%, FormalMATH 27.9%, Poiroux BEqL/BEq+, BeyondComp 46/70 and kappa 0.12–0.27, FormalAlign 83.75/77.5/77.5, FormalConj 14 of 100, FormL4 0.575 and kappa 0.373, LeanSide), K17 (Wingen, Carreira, Pennycook, Altay, Gallegos, Ayers, Flores-Cruz), K18 (Tufano, Berzak, Dratsch, Parasuraman, Bucinca, Westbrook, Koyama, McAleese, OPC), K19 (Mathlib, pi-Base, Formal Conjectures, OEIS, Wikipedia, arXiv x2, LMS, Annals, Springer, Elsevier, Leiden, Zulip2025, Feng, Li), and the housekeeping (OpenAITokens/AnthropicRefTokenizer in 1.3, Erol2025 in K9 l.237, DownstreamREADME in K4 l.161, Q126 2.5–12.3%/3.4–16.1% l.383, Richardson l.249, Anthony2005 l.265). Every one has a key and an inline read label, and each key has a row in section 8 with the same label. Small gaps: (a) Tao2023PFR, Zhu2026, LeanBlueprint and plastexdepgraph are cited at l.515 ('known only from E's account') but have no row in section 8. (b) FormL4's label differs between the body (l.523, 'known only from M's account in M2') and the source table (l.1047, 'search snippet only (grep of a download)'). (c) DownstreamREADME (l.963) gives no URL. (d) MRW at l.485 gives 'some referees check line by line, but many do not' as the authors' reading. The words are Nathanson 2008's, which the authors say their data support (MRW manuscript). None of these blocks the merge."
+    },
+    {
+     "item": "(2) Evidence graded by kind and by population",
+     "met": "yes",
+     "note": "New findings carry [C/O/T/I; population; source] labels throughout, and K15 separates interview accounts [T] from referee reports [O]. R2.4 marks each clause [E] or [I], with May and Must tagged separately. R2.7 adds a grading note on why benchmarks are O rather than C. Nits: l.563 '[review; Parasuraman2010, abstract only]' uses a kind outside C/O/T/I and names no population. l.590 '[O; Li2026Style, abstract only]' names no population. l.622 (G4) tags an absence of evidence as [E]."
+    },
+    {
+     "item": "(3) Round-two attack recorded and every objection answered; 5 accepted corrections spot-checked",
+     "met": "yes",
+     "note": "Section 7.5 (l.832–894) has 55 rows: rev-01..17, mac-01..19, pro-1..19. That matches the stated 55, with 3 marked major (mac-01, pro-1, pro-3). The 23 moderate / 29 minor split is not shown per row. Every row has an answer: all accepted, pro-16 in part with reasons. Spot-checks, all found in the body: rev-01 at l.489 ('No measured error rate ... was found [I]', Löwe for the base rate only); rev-02 at l.485, l.200 and Q100 l.367 (conditional item, not significant, self-reports split); rev-08 in R2.5 l.681 (20–25 min labelled K's arithmetic, 8–10 h labelled an interviewees' estimate); mac-01 at l.542, G3 l.618 ('E, weak') and summary l.19; mac-07 at R2.4 l.648–649 and R2.5 l.677–678 (proved equivalent split from BEq-style); pro-3 at l.634 (a model reading never admits a unit, whoever wrote it); mac-16 at l.646 (comparator required; axiom listing only a quick check); pro-13 at l.587 (Chow before Riehl). A grep found no 'minority position' left (pro-1). Section 7.6 records a correction check and a few further fixes. Gap, not blocking: l.907 says the restored 'matches this sentence' row and G6's mixing of flagged with unflagged items 'came after the attack and the correction check, and were not attacked'. Both are marked [I] and disclosed. Also l.856 (mac-02's answer, 'tagging every item') is stale against the body at l.615; l.906 records that fix."
+    },
+    {
+     "item": "(4) Sources that matter and could not be read are flagged",
+     "met": "partly",
+     "note": "Flagged: Schroter2008 (l.1038), WeberCzocher2019 (l.1041), Pennycook2020 (l.1050), FloresCruz2026 (l.1054), AMSAI (l.1072), Richardson1968 (l.936). The downloads that were refused or failed are listed in section 9 (l.1119–1126). By the report's own rule at l.923 ('Flag marks a source that matters and was not read in full or in part'), these unread sources carry claims but no flag: LeanSide2026 and FormL4 (l.1046–1047, search snippet only; LeanSide underlies the green-mark point in R2.4 l.656 and K17), DreherHeinze2018 (l.1040, the counterweight in K15 and K6's Against), Gallegos2026 (l.1051), InglisAlcock2012 (l.1039), and the abstract-only Dratsch2023, Parasuraman2010, Westbrook2021 and Li2026Style (l.1057–1059, l.1077). Altay2024 (abstract only this session) carries clause P's 'beside the checks' rule but was read in part by H, so leaving it unflagged is defensible. This can be fixed later."
+    },
+    {
+     "item": "(5) Up to 4 open-web sources downloaded and checked",
+     "met": "yes",
+     "note": "Each was downloaded to /tmp/rev-engineering-evidence/dl/ and its text extracted with pdftotext, so I read it in part from the raw text. (i) Inglis2013 author manuscript: 109 participants (56 PhD students), 29 valid to 80 invalid, applied 12 of 24 against pure 13 of 77, p=.002 and p=.011 without doctoral students, the Gazette instruction, pilot of 111 with 77% invalid and p=.005, and footnote 4's caveat that participants may have wanted to confirm their earlier answer. All match K15 l.487 and K6 l.194. (ii) Mejía-Ramos and Weber 2014 manuscript: Table 3 (N=54) gives M5 35% agree / 52% disagree at p=.040 against a Bonferroni alpha of .005, M2 93% and E4 43%; 55 refereed, one skipped the section. Matches l.485. (iii) Wingen 2022 (madoc PDF): Table 3 gives d=0.18 (df 202), 0.14 [−0.04, 0.32] (df 464), study 4 d=0.70 (n=113), study 5 limited information d=0.21 at p=.044 ('Unexpectedly'), explanations d=0.25 and 0.33, and the three preprint arms all ds < .10 apart. Equivalence bounds were d<0.5 (study 1) and d=0.3 (study 2), and the explanations added effects on quality control and adherence. Matches K17 l.538–542; the synthesis's misattribution is correctly identified. (iv) Carreira 2025 arXiv v2: the icon sat on four features (vault, primary password box, generator, clipboard); 3 of 10 said the whole product was verified ('I saw the icon in several places'); 5 of 10 mentioned security concepts; the 76.5% certification by the 'Password Manager Security Group' 'did not represent an actual' body. Matches l.543. No claim failed."
+    },
+    {
+     "item": "Follow-up answered as asked (for context; not my main part)",
+     "met": "yes",
+     "note": "R2.4 gives, for each state, what it may claim, what it must say it did not check, and the evidence, with [E]/[I] marks. G6 answers the order question. Clause P comes back as K's inference needing the owner ruling (l.455, l.632), as the follow-up forecast, while correcting its premise. R2.5 lists the checks per state without estimating a budget (l.669). These are recorded where the evidence went against the working hypotheses (R2.7)."
+    }
+   ],
+   "blocking_gaps": [],
+   "notes_for_followup": [
+    "Two final changes were never attacked, as l.907 admits: the restored per-check 'Formal statement matches this sentence' row in R2.4 (l.647) and G6's rule that flagged items reach the person mixed with a random share of unflagged ones (l.628). Both are [I]; attack them in the next pass.",
+    "Flag the sources that matter but were not read, per the report's own rule at l.923: LeanSide2026 and FormL4 (l.1046–1047, search snippet only, though a download existed), DreherHeinze2018 (l.1040), Gallegos2026 (l.1051), InglisAlcock2012 (l.1039), and the abstract-only Dratsch2023, Westbrook2021, Parasuraman2010 and Li2026Style.",
+    "Add source rows for Tao2023PFR, Zhu2026, LeanBlueprint and plastexdepgraph (cited at l.515, known only from E's account). Make FormL4's label agree between l.523 and l.1047. Add a URL for DownstreamREADME (l.963).",
+    "Grade-label nits: at l.563 replace 'review' with one of C/O/T/I and add a population; add a population at l.590. At l.485, attribute 'some referees check line by line, but many do not' to Nathanson 2008 as quoted and endorsed by Mejía-Ramos and Weber.",
+    "Section 7.5 states 23 moderate and 29 minor objections but marks only the majors per row; a severity column would let the count be checked. Row mac-02 (l.856) still says 'tagging every item'; the body (l.615) and l.906 have the corrected form.",
+    "For the synthesis: K19 widens H8's basis from one policy (pi-Base) to six differentiating texts in three lineages, five one-standard texts and one rule for everyone. K17 corrects the Wingen 2022 figures in working hypothesis 3 (d = 0.14–0.18 was measured with no information; the one-sentence arm gave 0.21). K15 shows Inglis 2013 was read in full by #12 and K, and that three judgement-task studies exist. Update round-1.md's basis lines accordingly."
+   ],
+   "verdict_changes": [],
+   "gist": "The evidence side holds. 30+ sampled claims carry keys and read labels that match section 8. Four downloaded sources (Inglis 2013, Mejía-Ramos and Weber 2014, Wingen 2022, Carreira 2025) confirm the figures. All 55 objections are answered, and 8 spot-checked corrections appear in the body. Remaining gaps are minor: a few unread sources left unflagged, missing source rows, and two late clauses never attacked."
+  },
+  {
+   "verdict": "merge with notes",
+   "items": [
+    {
+     "item": "(1) Every part of the follow-up answered in the new 'Follow-up (round two)' section; other fields' findings used by id",
+     "met": "yes",
+     "note": "The question text in the brief matches round-1.md lines 967-971 and resolved.json final_followups[0]. Section at new lines 439-723, placed before the objections section (725). Reconcile with D, H, #12, E, M: R2.2 (463-475). For each state, what it may claim, what it must say it did not check, and the evidence: R2.4 table (641-654), with separate E/I tags for 'May' and 'Must'. Machine checks before human review: G6 (626-631), R2.1 item 4 (454), K18 (558-574). Provenance-dependent standard (H8): clause P (632-637) and K19. Each clause marked [E] or [I]: G1-G6 and P. The forecast is stated: 'As forecast, the clause comes back as K's own inference [I] and needs the owner ruling named in H8's settle_by' (455). Checks per state for Q100: R2.5 (667-685), 'No budget is estimated' (669). All 20 relied-on ids are used by id: D5, D16-D18, AI17, AI24-AI27, #12 F6/F10/F11, E4/E18/E19, M2/M3, LS8, J10, B8. LS8 appears in R2.2 only (473), which is enough. Small gaps, leave for later. (a) D16's 'an AI author has no track record' (D's own inference) is never addressed by name. Clause P cites D16 only as 'reputation used as a prior' (637). (b) R2.1 item 4 says hard certificates 'run before a person' (454), but G6 adds that 'the statement's fidelity review comes first and the proof's machine check after it' (627). The summary item 8 (20) has the same omission. The answer holds, but the exception should appear in both places."
+    },
+    {
+     "item": "(2) Body changes marked '(revised in round two)', consistent with the new section; nothing lost without reason",
+     "met": "partly",
+     "note": "Markers are present at 1.1, 1.2, 1.3, K1 (100, 102), K4 (161), K5 (169), K6 (188-202), K8 (218, 224, 226), K9 (234, 237), K10 (249), K11 (265), K12 Bears on (281), K14 (315), section 3 (328), the Q rows (358, 366-368, 383, 389-395), section 5 follow-ups 8-9, the section 6 rows H8/H10/H19/P4, 7.4, and the section 8 labels. R2.6 lists them. The marked changes are consistent with K15-K19 and R2.4. Gaps, none blocking: (a) The Q99 row (366) dropped round one's clause 'a third of a benchmark's statements built from human-written originals were wrong (authoring and porting errors not separated)' and its sentence on the layered screen. No reason is given, and 7.3 (816) still says 'K1's Against and the Q99 row lacked formal-7's hedge ... added', which is now false for Q99. (b) K6 Confidence (204) still reads 'Medium', but summary item 5 (17) and K15 (509) say 'High that review varies'. This is an unrevised confidence. (c) K5's Arithmetic (178) changed 'best-judge' to 'primary judge' without a marker (nit). (d) Five round-one 'Ideas not considered before' were cut to one (old line 29 against new line 42), with no note. The ideas survive in the body (K1 Means 112, K5 Means 184, K9 Means 243), so nothing is lost from the report. (e) The summary's 'What was done' (9) now describes round two only."
+    },
+    {
+     "item": "(3) Summary updated, at most about one page",
+     "met": "yes",
+     "note": "Marked '*Revised in round two.*' (7). It reflects the answer: item 7 on per-claim states, item 8 on order (K18), item 9 on provenance (K19), the H8 against-line (36), and 'For the owner to rule' (40). It is 664 words, down from the 699-word version that passed the round-one merge check, so about one page by the bar already applied (pro-16, 889). Nits, leave for later: item 8 (20) names no hypothesis (K18 bears on P4, H8, H10, H19, H20), and 'Ideas not considered before' (42) keeps only one idea."
+    },
+    {
+     "item": "(4) Bundled housekeeping done where it holds",
+     "met": "yes",
+     "note": "Means clauses: item 3 (15) 'Pointers into it need scheduled migration'; item 5 (17); item 6 (18) 'worked keys need a check of each step'; old item 12, now 14 (26) 'Archē's should be too'; old item 13, now 15 (27) 'Store only what cannot be derived'. H6 and H20 added to the against line (31); H19 added to old item 11, now 13 (25). Q148 and Q158 rows revisited (392, 394). Flags: Richardson flagged and relabelled from secondary accounts (249, 936); Berzak, Koyama and Erol now read in part (991, 992, 1008). Inglis 2013 goes beyond B's reading: read in full (194, 989). Q126 range sourced (383; K5 169). Token conversion sourced (80; OpenAITokens, AnthropicRefTokenizer). 'Pinning and bisecting is established practice' replaced by a sourced sentence (161). Anthony 2005's graduate students (265, 929). K2 drew no objection (830). Nit: section 5's 'Not covered or not read' list (400) still names Inglis 2013 'in full', with a parenthesis saying it was read in round two. Clearer to move it out of the list."
+    },
+    {
+     "item": "(5) Findings name hypotheses by number and say plainly where evidence goes against a hypothesis or another field",
+     "met": "yes",
+     "note": "K15-K19 each carry 'Bears on' with H and P numbers (492, 526, 552, 570, 593). The revision states plainly where evidence goes against: K15 Against, on the synthesis's 'one judgement-task study ... read in part only by B' (494-499). K16 Against, on 'they are preprints' and on round one's section 3 (528). K17, on the misattributed Wingen d = 0.14-0.18 and on 'none ... on mathematics learners' (542, 549). K19 Against, on the premise 'only one curated library's written policy' and on H8 in part (595-599). R2.2 corrects B8's 'changed verdict' (475), AI27's account of Flores-Cruz (469), E18's 'research statements' (522) and D5's reason as against its verdict (467). R2.7 sums up (713-719). K17 and K18 have no formal 'Against' line, but K17 states its contradictions in its text."
+    },
+    {
+     "item": "(6) No personal detail of the owner",
+     "met": "yes",
+     "note": "No name, handle or contact detail in the report; the owner appears by role only. Commit subjects and bodies in origin/research/wave-1..origin/research/engineering-r2 are clean too. The last subject is 'Field K report: follow-up complete', and no STATE block remains."
+    }
+   ],
+   "blocking_gaps": [],
+   "notes_for_followup": [
+    "The Q99 row (new line 366) lost round one's ProofNet sentence, 'authoring and porting errors not separated', and the layered-screen sentence, with no reason given. Section 7.3 (816) still records the hedge as 'added' to the Q99 row. Restore the hedge or correct 7.3.",
+    "K6's Confidence (204) says 'Medium', while summary item 5 (17) and K15 (509) say 'High that review varies'. Align them or mark K6's confidence as revised.",
+    "R2.1 item 4 (454) and summary item 8 (20) say hard certificates run before a person. G6 (627) adds that the statement's fidelity review precedes the comparator check. State that exception in R2.1 and in the summary.",
+    "D16's 'an AI author has no track record', which the question flags as D's own inference, is not discussed by name. Clause P cites D16 only for 'reputation used as a prior' (637).",
+    "The summary's 'Ideas not considered before' (42) shrank from five ideas to one, and 'What was done' (9) now covers round two only. Consider restoring one line on round one's method.",
+    "Section 7.6 (907) discloses that the final form of the 'matches this sentence' row and the mixing of flagged with unflagged items in G6 were not attacked. A later attack pass should cover them.",
+    "For the synthesis, the following sentences in round-1.md are contradicted but keep their verdict words. H10's statement (round-1.md line 319: 'Referees rarely read line by line') and P4's statement ('rarely a line-by-line check') are contradicted by K15 (new lines 483-486) and K6's Against line (200), where the self-reports are split and one survey highly endorses step-by-step checking. H8's conflicts line counts field J against the provenance clause, but R2.2 (474) says J10 does not bear on a stricter bar for machine-written units. H8's basis cites only pi-Base's written policy; K19 reads twelve policy texts (578-586), six of which treat machine-written work differently. P4's sharpened wording 'with what known error' should read 'or \"error unmeasured\"', with 'proved' split into local and over all ancestors, as R2.4 has it (644-647). Inglis 2013 was read in full by K as well as by #12."
+   ],
+   "verdict_changes": [],
+   "gist": "The revision answers every part of follow-up 1 (R2.4 states, G6 order, clause P provenance, R2.5 checks) and uses all 20 cited findings by id. The housekeeping is done. Gaps, none blocking: the Q99 row lost its ProofNet hedge, and K6's confidence is inconsistent. No verdict changes."
+  }
+ ]
+}

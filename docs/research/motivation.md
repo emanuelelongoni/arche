@@ -1,7 +1,7 @@
 <!-- STATE
 Round-two follow-up (rank 7, ticket #22), session started 2026-12-01 08:45 UTC.
 Done: W1 search and read (wf_7cd5d373-d06; 6 agents; 164 searches; 262 checked claims); draft of the section "Follow-up (round two)" (I15 to I20, R2.1 to R2.9), body changes marked "(revised in round two)", summary, section 9.1 sources, section 10 round-two paragraph (part).
-Next (W2 launched next): W2 attack (three or four fresh agents on the new section, the body changes, sources and labels, the search log and selection/platform split); answer objections in section 8.8; check corrections; final commit.
+Next: W2 attack running (wf_c2b6d434-ffe; resume with resumeFromRunId if stopped); then (three or four fresh agents on the new section, the body changes, sources and labels, the search log and selection/platform split); answer objections in section 8.8; check corrections; final commit.
 Scratch (not durable): session scratchpad r2/ (w1.json, S1..S3 texts).
 -->
 # Field I report

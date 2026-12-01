@@ -1,8 +1,7 @@
 <!-- STATE
 Round-two follow-up (ticket #24, synthesis rank 1) in progress on research/engineering-r2.
-Done: plan. Read brief, vision statement, this report, synthesis round 1 (H8, H10, P4, follow-up 1, owner rulings), ticket #24's merge-check notes, and findings D5, D16-D18, AI17, AI24-AI27, F6, F10, F11, E4, E18, E19, M2, M3, LS8, J10, B8.
-Plan: (1) workflow of five readers: human review (D, B8, F6), labels and ordering (H, J10, M3), fidelity and formal states (E, M, F10, F11, D5), provenance policies (search), housekeeping sources (Q126, tokens, bisecting, Anthony 2005, Q148/Q158); at most three may search. (2) Main session drafts section "Follow-up (round two)", body revisions, summary. (3) Three attackers, then a correction check.
-Next: launch the reader workflow.
+Done: plan; reader workflow wf_4e687c04-2b7 (five readers, all returned; notes kept outside the repo); draft of the section "Follow-up (round two)" (K15-K19, R2.4 ruling, R2.5 checks per state), summary, body revisions marked "(revised in round two)", round-two sources (8.6).
+Next: attack by three agents that did not write the draft; answer objections in 7.5; correction check; section 9 round-two paragraph; remove this block.
 -->
 # Field K report
 
@@ -10,29 +9,35 @@ Next: launch the reader workflow.
 
 ## Summary for the owner
 
-**What was done.** Five agents swept the field, each followed by a second agent who re-read the sources against every claim; four more attacked the draft (75 objections, none major; section 7). No learner took part and no Lean was compiled.
+*Revised in round two.*
+
+**What was done.** Round one: a sweep with re-reading and an attack (75 objections). Round two (synthesis follow-up 1): five agents re-read fields D, H, E, M and #12 and their sources, and searched libraries' AI policies; three attacked the revision. No learner took part and no Lean was compiled.
 
 **Findings, what each means, and confidence.**
 
-1. *A Lean check proves a formal statement, not that it says what the prose says* (K1, K2; H10, P4). Every measured check of that match errs, people included; "machine-checked" is near-certain only for "this formal statement is proved". *High.*
-2. *A check does not say which proof was given* (K3; H5, H6, H20, P8). Mathlib keeps one proof per result. The one step-aligned formalisation found is of Euclid. *High on the limit; low on the cost of closing it.*
-3. *The upstream library moves monthly* (K4; H10, H11). Hundreds to about 1,500 deprecations a month, removed nominally after six months, earlier with good reason. *Medium.*
-4. *AI judges pass many flawed proofs at university level* (K5; H8, H20, P3, P4). The best passed 34–38% of proofs experts failed; at competition level the best matched two experts' agreement. No check was found measured on mostly-correct material. *Medium; rates drift with models.*
-5. *Human review is one person's plausibility reading against an assumed background* (K6; H10, P4). Experts agree about 90% of the time; grading takes tens of minutes to hours per proof. *Medium.*
-6. *Machine-written keys fail at measurable rates; checking the final answer misses wrong steps* (K7; H8). *Medium.*
-7. *P4's three words cannot stand* (K8). Section 3 proposes that every state name its check and that check's measured error; "machine-checked" only for formal claims; "reviewed" as one named reader in a declared area. *Medium; provisional until D, H and #12 report.*
-8. *Cost does not force P3; reliability does, and latency rules out instant feedback* (K9; H25, P3). A judged proof costs from a fraction of a cent to about 20 cents on Claude 5.5 models; one expert grading about $13–$60. A judgement takes about 12 seconds to 6 minutes. *Medium; token counts borrowed.*
-9. *Typed formulas can be checked by rule, with documented blind spots* (K10; H22). Each item must state its sense of "equal". *High.*
-10. *Proofs in a controlled language can be checked by rule at the introduction-to-proof level, at a cost to the learner* (K11; H12, H19, H20). Nothing found beyond that level. *Medium there; low beyond.*
-11. *Accessibility constrains storage* (K12; H10, H20). Assistive tools read MathML-level structure; no study was found, in a thin search, of how a blind learner writes a proof. *Low.*
-12. *Stable identifiers are opaque and never reused; no library read records a split by machine* (K13; H10, P5, P6). *Medium to high.*
-13. *Existing libraries keep alternative proofs ungrouped, facts only about single objects, and ask for AI use to be disclosed* (K14; H5, H8, P5). *Medium.*
+1. *A Lean check proves a formal statement, not that it says what the prose says* (K1, K2; H10, P4). "Proved" and "matches this sentence" are separate claims; every check of the second errs, people included. *High.*
+2. *A check does not say which proof was given* (K3; H5, H6, H20, P8). A taught proof is checked only if Archē formalises that proof. *High on the limit; low on the cost.*
+3. *Mathlib moves monthly* (K4; H10, H11). Pointers into it need scheduled, mechanical migration, and a repaired formal statement loses its fidelity claim. *Medium.*
+4. *AI judges pass many flawed proofs at university level* (K5; H8, H20, P3, P4). The authors' primary judge passed 34–38% of proofs experts failed. An AI reading is a screen, not a certificate. *Medium; rates drift.*
+5. *Human review ranges from line-by-line reading to a plausibility check* (K6, K15; H10, P4). Experts split on contested proofs; no error rate for mathematical review exists. "Reviewed" must name the reader, area, written standard and coverage, and say its error is unmeasured. *Medium.*
+6. *Machine-written keys fail at measurable rates* (K7; H8). A majority vote checks the answer only, so worked keys need a check of each step. *Medium.*
+7. *What each state may claim, revised in round two* (K8, K15–K17; P4, H10). Each claim carries its own state: its check, its standard, its error or "unmeasured", and what it did not check. "Machine-checked" splits into proved locally, proved over all ancestors, matches this sentence, and formalised step by step. Readers took unmarked items as passed; saying what was not done did most of the work (lay adults). *Medium; no learner saw such a display.*
+8. *Order* (K18). Certificates and screens run before a person. The person records a verdict before seeing any machine verdict, (anchoring shown outside mathematics). *Low.*
+9. *Provenance* (K19; H8). Eleven written policies treat machine-written work differently, never more leniently; OEIS asks for formal verification of AI-assisted proofs. All testimony. K proposes one correctness standard, checked independently of the author, with provenance recorded. *Low; the owner rules.*
+10. *Cost does not force P3; reliability does, and latency rules out instant feedback* (K9; H25, P3). A judged proof costs under a cent to about 20 cents; an expert grading $13–$60. *Medium.*
+11. *Typed formulas can be checked by rule* (K10; H22). Each item must state its sense of "equal". *High.*
+12. *Rule-checked proof entry works at the introduction-to-proof level, at a cost to the learner* (K11; H12, H19, H20). *Medium there; low beyond.*
+13. *Accessibility constrains storage* (K12; H10, H19, H20). Formulas must be stored as structure that converts to MathML. *Low.*
+14. *Stable identifiers are opaque and never reused* (K13; H10, P5, P6). Archē's should be too, with typed retirements. *Medium to high.*
+15. *Libraries keep alternative proofs ungrouped and ask for AI use to be disclosed* (K14; H5, H8, P5). Store only what cannot be derived, and record provenance on every unit. *Medium.*
 
-**Against a hypothesis.** H10 read as a guarantee (K1); H19 for rule-checked proof entry (K11); H20 beyond introductory proofs (K5, K11); P4 as written (K8); P5 as a flat library (K13, K14). H8 is sharpened, not refuted: provenance helps a reviewer (K14).
+**Against a hypothesis.** H10 read as a guarantee (K1). H6 and H20 where they rest on a formal check (K3). H19 for rule-checked proof entry (K11). H20 beyond introductory proofs (K5, K11). P4 as written (K8). P5 as a flat library (K13, K14). H8 as a description of written practice (K19); it can stand as Archē's policy.
 
-**What stays unknown.** Any check's miss rate on mostly-correct material; any catch rate for explanations or prerequisite lists; how fluent adults enter proofs; how a blind learner writes one; Claude 5.5 models' accuracy and token use on undergraduate proofs.
+**What stays unknown.** The error of any check on Archē's own units, human review included. How learners read state marks. How fluent adults and blind learners enter proofs. Claude 5.5 models' accuracy on undergraduate proofs.
 
-**Ideas not considered before.** Check every proof, whoever wrote it, against one reviewed formal statement file. Formalise each statement twice and prove the two equivalent, reading a sample of agreeing pairs. Measure each check's miss rate on Archē's own units. Store reference proofs at authoring so a cheap model can judge at use. Log "noticed but passed" when a grader names a flaw yet passes the proof.
+**For the owner to rule.** The provenance clause. Whether an unchecked sentence-match may unlock a theorem (Q42). Whether states with unmeasured error are shown. The house standard of rigour. The review budget, against R2.5's list of checks per state (Q100).
+
+**Ideas not considered before.** Judge blind first, then see the machine's issues, logging how often it changes the verdict. Measure every check's accept-side error on Archē's own units. Store reference proofs so a cheap model can judge at use.
 
 ## Contents
 
@@ -42,6 +47,7 @@ Next: launch the reader workflow.
 4. The case study's questions
 5. What was left out, and follow-ups
 6. What the findings say about each hypothesis
+- Follow-up (round two): what each content state may claim (findings K15 to K19, the revised ruling, the checks each state requires)
 7. Objections of the second agents, and answers
 8. Sources and how they were read
 9. How this report was made
@@ -69,7 +75,7 @@ Each claim ends with a label in square brackets: kind of evidence, who was studi
 - Kind: `C` controlled study (a variable was manipulated); `O` observation; `T` expert testimony; `I` this report's own inference, including arithmetic on reported figures.
 - Who was studied: school pupils, undergraduates, mathematicians, or another population named exactly. Much of this field studies no people: it observes documents, software or models. Those labels read "no people studied" or name the system, for example "other: LLM judges on competition proofs". No source read studied the fixed audience, adults who study proof-based mathematics for years for its own sake.
 
-**Technical terms.** *Lean* is a proof assistant: a program that checks proofs written in its formal language. *Mathlib* is Lean's main library of formalised mathematics; the repository pins one version of it. The *kernel* is the small part of Lean that finally checks a proof. *Formalisation* (or *autoformalisation*, when a model does it) is writing a statement or proof in Lean; *informalisation* is the reverse. A *statement fidelity* check asks whether a formal statement says what the prose says. An *LLM judge* is a language model asked to grade a proof. *Leniency* is the share of proofs that experts failed and a judge passed; *harshness* the share experts passed and a judge failed. *Tokens* are the units in which models read and write text and are priced; a word is about 1.3 to 1.5 tokens.
+**Technical terms.** *Lean* is a proof assistant: a program that checks proofs written in its formal language. *Mathlib* is Lean's main library of formalised mathematics; the repository pins one version of it. The *kernel* is the small part of Lean that finally checks a proof. *Formalisation* (or *autoformalisation*, when a model does it) is writing a statement or proof in Lean; *informalisation* is the reverse. A *statement fidelity* check asks whether a formal statement says what the prose says. An *LLM judge* is a language model asked to grade a proof. *Leniency* is the share of proofs that experts failed and a judge passed; *harshness* the share experts passed and a judge failed. *Tokens* are the units in which models read and write text and are priced. For one provider's English encodings a word is about 1.33 tokens (OpenAITokens); no figure is published for Claude's tokenizers, so this report assumes 1.3 to 1.5 [I] (revised in round two).
 
 ### 1.4 How sources were read
 
@@ -150,7 +156,7 @@ The 2026 audit warns that benchmarks "can stop compiling within months, and quic
 
 **Bears on.** H10, H11, P8; Q11, Q104, Q107, Q131.
 
-**Means for Archē.** Pointers into Mathlib (anchors, learner targets, formal statements) will meet renames within months and can be migrated mechanically from the aliases; Mathlib checks its own outside lists this way on every build (K13). As a precaution, a formal statement repaired after an upgrade should lose its fidelity claim until re-checked [I; no instance of a repair changing meaning was found]. Pinning and upgrading on a schedule, bisecting to the first bad upstream commit, is established practice. No source measured the hours an upgrade costs.
+**Means for Archē.** Pointers into Mathlib (anchors, learner targets, formal statements) will meet renames within months and can be migrated mechanically from the aliases; Mathlib checks its own outside lists this way on every build (K13). As a precaution, a formal statement repaired after an upgrade should lose its fidelity claim until re-checked [I; no instance of a repair changing meaning was found]. Mathlib's downstream service builds its registered projects against the newest Mathlib twice a day, bisects a failure to the first bad commit with the hopscotch tool, and offers actions that move a project's pin on a schedule [O; no people studied; DownstreamDashboard, DownstreamREADME]; how widely projects outside it work this way was not measured (revised in round two). No source measured the hours an upgrade costs.
 
 **Confidence.** Medium. The deprecation counts are pattern counts on one commit; the dashboard is one day.
 
@@ -158,7 +164,7 @@ The 2026 audit warns that benchmarks "can stop compiling within months, and quic
 
 **Found.**
 
-- **University level.** QEDBench graded more than 1,300 machine-written proofs of 272 upper-undergraduate and early-graduate problems with PhD experts (two per problem where possible, a third to adjudicate). Experts passed 67.7%. On the expert rubric, the share of expert-failed proofs that a judge passed was 38.0% for the best judge (GPT-5.2 Pro), 39.6% for DeepSeek-V3 and 74.8% for Llama 4 Maverick; with a course-specific rubric the best judge's fell to 34.4%. The best judge failed 8.8% of expert-passed proofs (11.0% on the course rubric). Judges inflated scores in combinatorics (up to +0.36); in complex analysis two judges (DeepSeek-V3, Grok 4) were harsher than the experts (−0.14, −0.15; the range across judges was −0.15 to +0.03), which the authors attribute to penalising steps experts accept. The authors report that judges' written critiques "frequently identify substantial mathematical flaws while still assigning a passing or overly generous score" [O; other: LLM judges against PhD graders on LLM-written proofs; QEDBench2026].
+- **University level.** QEDBench graded more than 1,300 machine-written proofs of 272 upper-undergraduate and early-graduate problems with PhD experts (two per problem where possible, a third to adjudicate). Experts passed 67.7%. On the expert rubric, the share of expert-failed proofs that a judge passed was 38.0% for the authors' primary judge (GPT-5.2 Pro, the lowest of seven), 39.6% for DeepSeek-V3 and 74.8% for Llama 4 Maverick; with a course-specific rubric the primary judge's fell to 34.4%. It failed 8.8% of expert-passed proofs (11.0% on the course rubric); across the seven judges this harshness ran from 2.5% to 12.3% (3.4% to 16.1% on the course rubric). By overall agreement the most accurate judge was Gemini 3 Pro (82.7%; leniency 43.0%, harshness 5.2%) (revised in round two: round one called GPT-5.2 Pro the best judge). Judges inflated scores in combinatorics (up to +0.36); in complex analysis two judges (DeepSeek-V3, Grok 4) were harsher than the experts (−0.14, −0.15; the range across judges was −0.15 to +0.03), which the authors attribute to penalising steps experts accept. The authors report that judges' written critiques "frequently identify substantial mathematical flaws while still assigning a passing or overly generous score" [O; other: LLM judges against PhD graders on LLM-written proofs; QEDBench2026].
 - **Competition level.** In the Open Proof Corpus (competition proofs, 43% correct, graded pass or fail), the best judge (GPT-5) agreed with the expert label 89.3% of the time, close to the 90.4% agreement between two expert graders [O; other: LLM judges and former olympiad participants; OPC2026].
 - **Seeded errors.** The only seeded-error study found (abstract only): 24 single edits made by agents to 8 hand-picked olympiad proofs that model graders had accepted, none checked by an expert. Requiring two frontier graders both to pass at a mark of 5 of 7 accepted 13 of the 16 fatal or gap edits (8 of 11 on undisputed labels; the other labels unconfirmed), "though a grader quoted the edited passage in each". The rubric scores "a small error that is straightforwardly repairable" at 5–6 of 7, so passing at 5 after quoting a flaw is compatible with the rubric. At a mark of 7, read after the fact, every fatal edit was rejected, and most harmless ones too. No split between fatal and gap edits is given [O; other: two LLM graders on edited olympiad proofs; VerifGap2026].
 - **Finding and locating.** On 200 olympiad-level responses annotated step by step by PhD experts (more than 500 hours), the best verifier reached 89.7 balanced accuracy on whole responses but 70.6 at locating the first error; weaker verifiers call nearly every step correct [O; other: LLM verifiers; Hard2Verify2025]. On 83 research papers in ten sciences with 91 known errors, the best model in 2025 found 21.1% of them with 6.1% precision; on the 37 equation or proof errors its rate over four attempts was 62.6%, against 37.8% over all errors [O; other: LLMs on published papers; SPOT2025].
@@ -167,7 +173,7 @@ The 2026 audit warns that benchmarks "can stop compiling within months, and quic
 
 No study was found that measures any check's miss rate on material that is mostly correct, as a reviewed library would hope to be. QEDBench's material was two-thirds correct; the seeded-error study had 16 fatal or gap texts. The failure rates of model-written proofs in these benchmarks are set by the problems chosen: in QEDBench single generations by five 2025 models on curated hard problems failed 32% pooled (14% to 55% by model); the Open Proof Corpus chose competitions aiming at about 50% model accuracy [O; QEDBench2026, OPC2026].
 
-**Arithmetic** [I]. Suppose QEDBench's best-judge rates held and 5% of a library's proofs were flawed (an assumption, not a measurement): about 2% of the proofs the judge passed would still be flawed, and about 9% of valid proofs would be held back. At QEDBench's own base rate (a third flawed), about 1 in 6 passed proofs is flawed. The rates come from another level and other models, and QEDBench shows they differ by field.
+**Arithmetic** [I]. Suppose QEDBench's primary judge's rates held and 5% of a library's proofs were flawed (an assumption, not a measurement): about 2% of the proofs the judge passed would still be flawed, and about 9% of valid proofs would be held back. At QEDBench's own base rate (a third flawed), about 1 in 6 passed proofs is flawed. The rates come from another level and other models, and QEDBench shows they differ by field.
 
 **Bears on.** H8, H10, H20, H22, P3, P4; Q25, Q42, Q93, Q95, Q123, Q126, Q136, Q143, Q164.
 
@@ -177,19 +183,19 @@ No study was found that measures any check's miss rate on material that is mostl
 
 **Confidence.** Medium that AI judges are unreliable alone at upper-undergraduate level today. The rates are 2025–2026 model versions and will drift; the direction of error depends on field and rubric.
 
-### K6. Human review is a plausibility reading by one person against an assumed background
+### K6. Human review is one person's reading against an assumed background, from line by line to plausibility (revised in round two)
 
 **Found.**
 
 - **Agreement.** In the Open Proof Corpus (more than 5,000 machine-written competition proofs), about 10% were graded twice by former olympiad participants, who agreed on correctness 90.4% of the time. The authors' estimate of about 5% individual error assumes independent, symmetric errors and cannot see errors both missed. After several hundred proofs, graders also saw a model's summary of possible issues, with no verdict; they reported that it improved their efficiency and accuracy (time was not measured), and agreement between that model and the humans did not change significantly, a check that no bias was introduced [T and O; other: former olympiad participants grading LLM proofs; OPC2026]. On school and competition solutions, three PhD-level annotators agreed unanimously at the first round on where the first error lay for 47.8–66.7% of erroneous solutions, and about 30% of solutions were dropped for lack of consensus [O; other: PhD-level annotators; ProcessBench2024].
 - **What referees do.** In 95 interviews (87 with journal editors) and more than 100 referee reports, mathematicians said they do not read line by line; they look for the "turning points", skip what seems plausible, and place responsibility for correctness on the author ("I open to page 37, because I know that this is where the action has to be") [T; mathematicians; Greiffenhagen2024].
-- **Standards differ.** Eight mathematicians broadly agreed on most of eight number-theory arguments but split 2 valid, 5 invalid, 1 other on a five-line student proof that skipped a step, because they did not know what a transition-to-proof course lets students assume [O; mathematicians, n = 8, think-aloud; Weber2008]. A survey of 109 research mathematicians reported substantial disagreement on one calculus proof [O; mathematicians; Inglis2013: search snippet only in this session, read in part by the field B report].
+- **Standards differ.** Eight mathematicians broadly agreed on most of eight number-theory arguments but split 2 valid, 5 invalid, 1 other on a five-line student proof that skipped a step, because they did not know what a transition-to-proof course lets students assume [O; mathematicians, n = 8, think-aloud; Weber2008]. In a judgement task, 109 research-active mathematicians (56 of them doctoral students), told the proof was of a kind a recreational journal might publish, split 29 valid to 80 invalid on one contested calculus proof; applied mathematicians accepted it more often (p = .002) [O; mathematicians including doctoral students; Inglis2013, read in full in round two; see K15] (revised in round two: round one called it a survey and had read a snippet).
 - **Time.** QEDBench reports at least 1,000 hours of PhD grading for about 1,360 proofs, double-graded where possible: on the order of 45 minutes of expert time per proof, including written justifications and marked-up solutions, or roughly 20–25 minutes per grading act if every proof was graded twice [I, from O; QEDBench2026]. Hard2Verify's step-level annotation took more than 500 hours for 200 olympiad responses, about 2.5 hours each [O; Hard2Verify2025]. Checking one machine-written algebra hint took 37.6 seconds [O; Pardos2024].
-- **Solving first or verifying.** No study in mathematics was found that compares a reviewer who works the problem before seeing a draft with one who checks it. Outside mathematics the evidence is mixed: 2,784 online adults reviewing simulated AI pre-annotations caught 31% of errors that needed understanding of the rules against 82% of spelling errors, with no arm working from scratch [C; other: adult crowd workers; Beck2025]; editing a parser's output anchored annotators [O; other: linguistic annotators; Berzak2016, abstract only]; a review of hospital double-checking found insufficient evidence either way, and few studies separated independent from primed checks [O; other: systematic review of hospital medication studies; Koyama2020, abstract only].
+- **Solving first or verifying.** No study in mathematics was found that compares a reviewer who works the problem before seeing a draft with one who checks it. Outside mathematics the evidence is mixed: 2,784 online adults reviewing simulated AI pre-annotations caught 31% of errors that needed understanding of the rules against 82% of spelling errors, with no arm working from scratch [C; other: adult crowd workers; Beck2025]; reviewing a parser's output anchored annotators towards its errors, against reviewing a human's annotation [C; other: five trained student annotators; Berzak2016, read in part in round two]; a review of hospital double-checking found insufficient evidence either way, few studies separated independent from primed checks, and in one simulation independent checks found errors more often [O; other: systematic review of hospital medication studies; Koyama2020, read in part in round two] (revised in round two; K18 adds the controlled studies on what a reviewer sees first).
 
 **Bears on.** H8, H10, P4; Q25, Q100, Q137, Q164.
 
-**Against.** P4's "reviewed by a human" read as "checked line by line" or as one fixed standard.
+**Against.** P4's "reviewed by a human" read as "checked line by line" or as one fixed standard. Read as "never line by line" it overstates too: editors describe selective reading, but most referees in a self-report survey say they check every line (K15, revised in round two).
 
 **Means for Archē.** "Reviewed by a human" can honestly claim: one named reader, within their area, read it against a stated background and found no error. A unit must state what it assumes known, or two careful readers will disagree on whether a step is a gap [I]. With one reviewer and tens of minutes to hours per proof, reviewing every proof is not possible beyond a small library; a sampled review is a claim about a batch, and must say so (Q100). A model's issue summary given to the human reviewer, without a verdict, is a precedent graders found helpful; whether it saves time is unmeasured.
 
@@ -215,7 +221,7 @@ No study was found that measures any check's miss rate on material that is mostl
 
 **Means for Archē.** Section 3 proposes a ruling.
 
-**Confidence.** Medium. The ruling is provisional: the reports on D (how results are certified between people), H (what learners infer from labels) and the design question on judging proofs were not merged at revision 4195e3f.
+**Confidence.** Medium. The round-one ruling was provisional until D, H and #12 reported; round two reconciled it with them and with E and M, and the ruling now stands in the round-two section (R2.4), still untested with learners (revised in round two).
 
 ### K9. Cost does not force P3; reliability does, and latency rules out instant feedback
 
@@ -223,10 +229,10 @@ No study was found that measures any check's miss rate on material that is mostl
 
 - **Judging a proof.** On 200 olympiad proofs with a reference solution supplied, judging cost $0.16 per proof with Claude Opus 4.7, $0.035–$0.14 with Gemini 3.1 Pro and $0.0016 with an open model (GPT-OSS-120B); two cheap judges and a trio of three cheap models were statistically no worse than the frontier judges on agreement with expert pass or fail (0.855–0.875), though a fail-everything rule already scores 0.715 and frontier judges kept an edge on ranking. The author states no transfer to judging without a reference [O; other: LLM judges against expert grades on olympiad proofs; CostJudge2026]. Quadrupling one model's reasoning tokens (about 2,400 to 10,400 per judgement) quadrupled cost and left agreement unchanged; for another model, more effort helped [C; CostJudge2026]. In the Open Proof Corpus, judging 292 proofs cost $3.79 to $135.47 by model at 2025 prices, about $0.01 to $0.46 per proof (whether this covers one or five samples is not stated) [O; OPC2026].
 - **Today's prices.** Per million tokens, input and output: Claude Opus 5.5 $4 and $20; Sonnet 5.5 $2 and $10; Haiku 5.5 $0.10 and $0.50 (prompts up to 100,000 tokens); Fable 5.2 $8 and $40; cached input reads $0.20 (Opus) and $0.10 (Sonnet); batches at half price, without an answer within a sitting [O; provider's price table, copy of 3 November 2026; AnthropicPrices].
-- **Arithmetic for Archē** [I]. Assume a 300-word proof of about 450 tokens, a fixed prefix (instructions, rubric, statement, one or two reference proofs) of about 3,000 tokens, and 2,500–10,000 output tokens (borrowed from the olympiad judging above). One judged proof then costs about $0.06–$0.21 with Opus 5.5, $0.03–$0.11 with Sonnet 5.5, $0.002–$0.005 with Haiku 5.5, and $0.13–$0.43 with Fable 5.2. Most practice need not be a typed proof (K10 and the design question on exercises), so assume one to three judged proofs a day: a learner-year then costs about $23–$234 with Opus, $12–$117 with Sonnet, under $1 to $6 with Haiku, and $47–$470 with Fable; three judges for a consensus triple these (up to about $700 with Opus). A live hint turn (4,000–8,000 tokens in, 1,000–5,000 out) costs about $0.04–$0.13 with Opus, $0.02–$0.07 with Sonnet, $0.001–$0.003 with Haiku. Advertised rates for PhD-level proof review of $40–$140 an hour (search snippets only) and 20–25 minutes per grading act (K6) put one expert grading at about $13–$60; about $110 corresponds to double grading with adjudication.
+- **Arithmetic for Archē** [I]. Assume a 300-word proof of about 450 tokens (at an assumed 1.5 tokens a word; at 1.33 the cost moves by under a tenth of a cent; revised in round two), a fixed prefix (instructions, rubric, statement, one or two reference proofs) of about 3,000 tokens, and 2,500–10,000 output tokens (borrowed from the olympiad judging above). One judged proof then costs about $0.06–$0.21 with Opus 5.5, $0.03–$0.11 with Sonnet 5.5, $0.002–$0.005 with Haiku 5.5, and $0.13–$0.43 with Fable 5.2. Most practice need not be a typed proof (K10 and the design question on exercises), so assume one to three judged proofs a day: a learner-year then costs about $23–$234 with Opus, $12–$117 with Sonnet, under $1 to $6 with Haiku, and $47–$470 with Fable; three judges for a consensus triple these (up to about $700 with Opus). A live hint turn (4,000–8,000 tokens in, 1,000–5,000 out) costs about $0.04–$0.13 with Opus, $0.02–$0.07 with Sonnet, $0.001–$0.003 with Haiku. Advertised rates for PhD-level proof review of $40–$140 an hour (search snippets only) and 20–25 minutes per grading act (K6) put one expert grading at about $13–$60; about $110 corresponds to double grading with adjudication.
 - **Latency** [I]. At the speeds reported for current models (search snippets only, not re-read: about 30–244 tokens a second, 2–18 seconds to the first token), 2,500–10,000 output tokens take about 12 seconds to 6 minutes.
 - **Authoring.** Meta FAIR formalised a 500-page graduate textbook into Lean (340 target theorems and definitions, 5,900 declarations) in one week with about 30,000 agents: $430,000 of tokens without caching, an estimated $100,000 with caching, about $300 per target with caching. Agents resolving issues and refactoring during the build used 54% of input tokens, provers 30%, review agents 6%; about half of all input went to agents aborted after early orchestration failures [O; no people studied; TextbookFormal2026]. A research formalisation used about 30 billion tokens across its project workspace, preparatory work included, 90.7% of input served from cache; the proof itself took 63 days [O; MIPstarRE2026]. A cheap model with feedback from Lean proved 86.9% of a 244-theorem competition test set for $1.44 in total [O; other: Lean benchmark; Veritas2026]. No study measured the cost of writing an explanation or an exercise set.
-- **Trends.** The price of reaching a fixed benchmark score fell 9× to 900× a year by benchmark (Epoch AI, which excluded reasoning models from its per-token analysis) [O; EpochTrends2025]; a 2026 analysis finds about 5–10× a year for frontier models, while the price of running the frontier rises with model size and reasoning [O; PriceProgress2026]; on hard competition mathematics the cost of a correct answer fell about 3× a year [O; no people studied; Erol2025, known only from the 2026 paper's account].
+- **Trends.** The price of reaching a fixed benchmark score fell 9× to 900× a year by benchmark (Epoch AI, which excluded reasoning models from its per-token analysis) [O; EpochTrends2025]; a 2026 analysis finds about 5–10× a year for frontier models, while the price of running the frontier rises with model size and reasoning [O; PriceProgress2026]; on AIME 2024 problems the frontier cost of a correct answer halved about every 7.1 months between May 2024 and February 2025 (about 3.2× a year; every 2.6 months, about 24× a year, on MATH-500) [O; no people studied; Erol2025, read in part in round two; annualised by PriceProgress2026] (revised in round two).
 
 **Bears on.** H10, H20, H25, P3, P4, P8; Q93, Q95, Q118, Q136, Q165.
 
@@ -238,7 +244,7 @@ No study was found that measures any check's miss rate on material that is mostl
 
 ### K10. Typed formulas can be checked by rule, with known blind spots
 
-**Found.** STACK, a widely used assessment system, offers a ladder of equivalence tests from identical parse trees to algebraic equivalence (does `simplify(a − b) = 0`?) and equivalence under renaming of up to four variables. Its documentation lists failures: algebraic equivalence cannot establish Cardano's identity (∛(√108+10) − ∛(√108−10) = 2), can fail on floats, and can time out on large exponents; sets of equations are compared only structurally. Property checks are possible through algebraic predicates the author writes [O; no people studied; STACKdocs]. WeBWorK compares a typed formula with the key at five random points in [−2, 2] to a relative tolerance of 10⁻⁴, so an answer that agrees with the key on the sample passes [O; no people studied; WeBWorKsource]. Zero-equivalence is undecidable for expression classes containing exp, sin and absolute value (Richardson's theorem; stated from memory, source not read) [I; Richardson1968].
+**Found.** STACK, a widely used assessment system, offers a ladder of equivalence tests from identical parse trees to algebraic equivalence (does `simplify(a − b) = 0`?) and equivalence under renaming of up to four variables. Its documentation lists failures: algebraic equivalence cannot establish Cardano's identity (∛(√108+10) − ∛(√108−10) = 2), can fail on floats, and can time out on large exponents; sets of equations are compared only structurally. Property checks are possible through algebraic predicates the author writes [O; no people studied; STACKdocs]. WeBWorK compares a typed formula with the key at five random points in [−2, 2] to a relative tolerance of 10⁻⁴, so an answer that agrees with the key on the sample passes [O; no people studied; WeBWorKsource]. Zero-equivalence is undecidable for expression classes containing exp, sin and absolute value (Richardson's theorem, for classes that also contain the rationals, π and ln 2 and are closed under composition) [T, a proved result; Richardson1968, known only from secondary accounts; flagged] (revised in round two: round one stated it from memory).
 
 **Bears on.** H22, P3; Q76, Q143.
 
@@ -254,7 +260,7 @@ No study was found that measures any check's miss rate on material that is mostl
 - **Waterproof** (a controlled language over the Rocq prover) was optional in two groups of a first-year introductory proof course at Utrecht: of 34 consenting students, 16 did five exercises or more; use faded after week 3, and no exercises were offered in week 4. Its effect on the first quiz grade was positive but not significant (p = 0.10). Active users' paper proofs showed more explicit witnesses and announced cases, which the grading rubric did not register [O; undergraduates; Otte2026].
 - **Lean workshops.** At a research-intensive UK university, 18 students who regularly attended voluntary Lean workshops (7 of them interviewed) were compared with 139 who did not; the interviewed attenders wrote proofs with more precise language and more explicit breakdown into subgoals, and the attenders' exam scores were higher, which the authors attribute to extra voluntary mathematics time [O; undergraduates; ThomaIannone2022].
 - **Verbose Lean.** Its developer, writing from five years of developing and using the library in teaching, reports that standard Lean syntax "does take time, so this issue prevents using a proof assistant on the side of a regular course with no dedicated time", that the controlled language's design goal "is not to be easier to write, it is to be easier to transfer to paper", and that the main difficulties (formal mindset, finding things in the library, type-theoretic encodings) are not eased by it. A student's "0 < 1" is read in the natural numbers by default [T; other: teacher-developer; Massot2024].
-- **Handwriting and speech.** In 2005, 48 students entered short formulas more slowly and with more errors in a menu-based equation editor than by handwriting or speech, but no recogniser ran; school pupils typing linear text into a tutor took about twice as long as with a stylus and learned as much [C; undergraduates, school pupils; Anthony2005, Anthony2007]. On the CROHME 2023 benchmark of single handwritten expressions, the best listed system recognised 82.3% exactly (as reported by another paper) [O; other: benchmark; Seitz2025].
+- **Handwriting and speech.** In 2005, 48 students entered short formulas more slowly and with more errors in a menu-based equation editor than by handwriting or speech, but no recogniser ran; school pupils typing linear text into a tutor took about twice as long as with a stylus and learned as much [C; graduate and undergraduate students (split not given), school pupils; Anthony2005, Anthony2007] (revised in round two). On the CROHME 2023 benchmark of single handwritten expressions, the best listed system recognised 82.3% exactly (as reported by another paper) [O; other: benchmark; Seitz2025].
 
 No study compared typed linear notation by fluent adults with the alternatives, and no rule checker was found for proofs beyond the introduction-to-proof level (for example the tube lemma).
 
@@ -270,7 +276,7 @@ No study compared typed linear notation by fluent adults with the alternatives, 
 
 **Found.** MathCAT, a library used in assistive technology including NVDA (through an add-on) and JAWS, produces speech, braille (Nemeth, UEB and others) and navigation from MathML; its README describes no other input [O; no people studied; MathCAT]. A co-designed equation editor (one blind and one sighted researcher) reports that linear read-aloud forces the listener to hold terms in memory [T; other: two co-designers; GeSeo2024]; it also cites reports that JAWS, reading MathML, spoke √(3i) − 2i and √(3i − 2i) identically (known only from GeSeo2024's account). In 2023 one Lean developer called the accessibility of Lean's infoview panel "pretty tragic"; developers disagreed on whether the usual editor was a poor start for blind users, and one noted that Unicode in braille-display software needed checking [T; other: Lean developers; ZulipScreenReaders]. No study was found of how blind mathematicians write proofs, of the accessibility of mathematical diagrams, or of how faithfully LaTeX converts to MathML; the search for these was thin (part of one agent's budget of about 14 searches, three sources read on accessibility), so the absence is weak evidence.
 
-**Bears on.** H10, H19, H20; Q66, Q96, Q127.
+**Bears on.** H10, H19, H20; Q66, Q96, Q127, Q148, Q158 (the last two by inference, added in round two).
 
 **Means for Archē.** Formulas should be stored as structure-preserving source with a tested conversion to MathML; formulas stored only as images give assistive tools no structure, and alt text is a weaker substitute [I]. Structure is necessary but not sufficient: the reader software and its speech rules matter too. Content carried only by a figure is lost to a blind learner unless the text also carries it [I]. If formal Lean entry were ever the only reliable judged route, it could not be assumed usable without sight. The library's choice between ASCII commands and Unicode symbols matters for braille as well as for rendering [I].
 
@@ -304,7 +310,7 @@ No study compared typed linear notation by fluent adults with the alternatives, 
 - **Structured facts.** π-Base holds 227 spaces, 251 properties, 948 theorems of the form "conjunction of properties implies one property", and 2,146 asserted traits out of 56,977 space–property pairs. It "does not support meta-properties"; behaviour under products is prose on property pages, and a space is related to its factors only in prose [O; no people studied; PiBase].
 - **Entry gates.** π-Base accepts a new trait unless it is "already deduced by existing theorems", requires a new theorem not to be deducible, asks that a new property come with traits or theorems deciding it for several spaces (or plans to), and requires a new space to meet one of three tests: research interest, an example not yet represented, or a convenient characterisation of another space [O; PiBase].
 - **Notation.** π-Base's contribution guide fixes notation and naming conventions, checked by volunteer reviewers; Mathlib has a naming guide and code linters; blueprints share a macro file. No checker of notation in prose was found among the sources read [O; PiBase, MathlibNaming, LeanblueprintREADME].
-- **Provenance.** π-Base asks contributors to disclose AI tools used, closes "unedited output of an AI tool" without review, and gives the reason that "tools make different mistakes than humans, so knowing this makes it easier to spot common errors" [T; other: a curated library's written policy; PiBase].
+- **Provenance.** π-Base asks contributors to disclose AI tools used, closes "unedited output of an AI tool" without review, and gives the reason that "tools make different mistakes than humans, so knowing this makes it easier to spot common errors" [T; other: a curated library's written policy; PiBase]. Its policy is "adapted from mathlib's policy" and asks for "a human who understands and can vouch for their work"; K19 adds ten more written policies (revised in round two).
 - **Exercises as items.** Stacks gives exercises (386) and examples (449) the same permanent tags as lemmas [O; StacksTags].
 
 **Bears on.** H4, H5, H6, H8, P5, P8; Q13, Q120, Q121, Q122, Q124, Q133, Q136.
@@ -316,6 +322,8 @@ No study compared typed linear notation by fluent adults with the alternatives, 
 **Confidence.** Medium: one page or one example in several places; the π-Base counts are machine counts.
 
 ## 3. A proposed ruling on what each content state may claim
+
+*Superseded in round two by the revised ruling in R2.4 (revised in round two). The round-one text is kept below for the record.*
 
 The scouting report gave field K the ruling on what each content state may claim, taking findings from D, H and the design question on judging proofs. Those reports were not merged at revision 4195e3f, so this ruling is provisional. It rests on K1 to K8 and is this report's inference [I].
 
@@ -345,7 +353,7 @@ Forty-four of the case study's questions name field K. Blocking questions are in
 | Q13 proof variants | in part | Fixed texts numbered as subpages (ProofWiki) or separate declarations (Mathlib's Archive); none assembles step variants per reader. | K14 |
 | Q24 technique context with no proof held | does not bear | — | — |
 | Q25 tagging proof steps | in part | No study of agreement on technique tags. Nearest: three PhD annotators were unanimous on the first error in 48–67% of erroneous solutions; expect low agreement and measure it. | K5, K6 |
-| Q42 does state gate reach | in part | Sizes the risk only: single model generations on curated hard problems failed experts 32% pooled (14–55% by model); with an AI judge's pass on top, about 1 in 6 passed proofs would still be flawed at that base rate. The ruling is the owner's. | K5, K8, 3 |
+| Q42 does state gate reach | in part | Sizes the risk only: single model generations on curated hard problems failed experts 32% pooled (14–55% by model); with an AI judge's pass on top, about 1 in 6 passed proofs would still be flawed at that base rate. Round two: a claim whose sentence-match is unchecked says so in plain words, and readers take unmarked items as passed (lay adults); whether it may unlock stays the owner's (revised in round two). | K5, K8, K17, R2.4 |
 | Q66 figures and their non-visual form | in part | Formulas need MathML-level structure for assistive tools; nothing read on figures or interactive pieces. | K12 |
 | Q71 trusting generated items and keys | in part | Machine hints failed 25–47%; majority voting checks the answer only; single solutions with right answers had wrong steps in 3.5–51.8%. | K7 |
 | Q76 checking a typed formula | in part | CAS tests and sampling, each with documented blind spots; each item must state its sense of equality; property items may need restricted answer forms. | K10 |
@@ -353,9 +361,9 @@ Forty-four of the case study's questions name field K. Blocking questions are in
 | **Q95** recognising techniques in a typed proof | in part | No study measured technique recognition. Option (d) fails as stated: a formal check does not identify the technique or proof used. Option (a): AI verifiers locate errors far less well than they judge whole proofs (70.6 against 89.7 balanced accuracy), and graders at a lenient mark accepted 13 of 16 fatal-or-gap edits combined (abstract only; no split by type). A tagging call would cost cents. | K3, K5, K9 |
 | Q96 how a learner writes mathematics | in part | Handwriting beat a menu editor without recognition; recognition of single expressions about 82%; controlled-language entry is checkable but hard to write; nothing on fluent typed notation by adults. | K11, K12 |
 | Q98 what a passing Lean item shows | in part | Only that the statement is provable from what was available. Axioms can be restricted; named lemmas can be detected in the proof term (buildable, not built); the method cannot be certified, since lemmas can be re-proved inline (inference). | K2, K3 |
-| **Q99** sentence matches formal statement | in part | Every measured check errs: back-translation passed about a third unfaithful; a two-judge criterion agreed 91.5% with humans; machine equivalence against a human-verified reference 98% precise at about 48% recall; human readers agree 70–91%; a third of a benchmark's statements built from human-written originals were wrong (authoring and porting errors not separated). A layered screen with a person adjudicating is the combination the components suggest, untested as a whole. | K1 |
-| **Q100** what human review covers | in part | Tens of minutes to hours of expert time per proof; referees read for plausibility; a sampled review is a batch claim. Section 3 proposes the wording. | K6, K8, 3 |
-| Q101 state per unit or per claim | in part | Per claim: the checks are of different strength; no check covers explanations or techniques with a measured rate. | K1, K2, K8, 3 |
+| **Q99** sentence matches formal statement | in part | Every measured check errs: back-translation passed about a third unfaithful; a two-judge criterion agreed 91.5% with humans (about 4% of its acceptances unfaithful); machine equivalence against a human-verified reference 98–100% precise at 31–48% recall; single Lean experts right on about 80% of synthetic pairs (kappa 0.49); review by people, models and provers left at least 14 of 100 research statements unfaithful. The claim carries its check's accept-side error or "unmeasured" (revised in round two). | K1, K16, R2.4 |
+| **Q100** what human review covers | in part | Review varies from line by line to plausibility (editors and referees disagree on which is the norm); no error rate exists for mathematical review; a sampled review is a batch claim (inference; no evidence bears on it). R2.5 lists, per state, the mechanical, measured and human checks it requires, for the synthesis to set against the budget; no budget is estimated (revised in round two). | K6, K15, R2.4, R2.5 |
+| Q101 state per unit or per claim | in part | Per claim, now supported by D, E, H and M as well (D5, E4, AI24, AI26): each claim carries its check, standard, error and what it did not check; "proved" splits into locally and over all ancestors (revised in round two). | K1, K2, K8, K16, R2.4 |
 | Q102 machine-checked for a proof by another idea | in part | Mathlib keeps one proof by intent; step alignment found once, for Euclid, with a human oracle; fill stage about $16 per proof, full cost including the oracle unknown. | K3 |
 | Q103 Mathlib's definition or Archē's own | in part (inference) | A cover-only project needs import isolation or a proof-term audit; a bridge must be re-checked at each upgrade. | K3 |
 | Q104 the fallback of H11 | in part | Mathlib's cut differs from textbooks (one to many) and its names churn. | K4, K13 |
@@ -370,19 +378,19 @@ Forty-four of the case study's questions name field K. Blocking questions are in
 | Q123 unsourced statements and proofs | in part | Model-written proofs failed experts at rates set by the problems chosen (32% pooled on curated hard university problems); an AI second reading misses a large share; only a formal check or a person backs them. | K5 |
 | Q124 notation contract | in part | Written notation conventions exist (π-Base, Mathlib) with reviewers, code linters and shared macros; no checker of notation in prose was found among sources read. | K14 |
 | Q125 completeness of must-know lists | in part | For formal proofs, dependencies can be derived from constants used; hand-written lists are unchecked; a reference graph found 2 direct users of a definition used by 57 statements of one chapter. Nothing for prose. | K3, K13 |
-| Q126 recourse when a check rejects a correct answer | in part | AI judges failed 2.5–16% of expert-passed proofs (the most accurate 8.8–11%) and, in one course study, penalised unfamiliar approaches; a recourse path is needed; nothing on learners' flags. | K5 |
+| Q126 recourse when a check rejects a correct answer | in part | Seven AI judges failed 2.5–12.3% of expert-passed proofs on an expert rubric and 3.4–16.1% on a course-specific rubric (the authors' primary judge 8.8% and 11.0%; the judge with the highest agreement 5.2% and 7.7%) and, in one course study, penalised unfamiliar approaches; a recourse path is needed; nothing on learners' flags (revised in round two: the range is now sourced and "most accurate" corrected). | K5 |
 | Q127 does a learner write Lean | in part | Voluntary uptake low; full Lean needs dedicated hours by a teacher-developer's account; controlled language is designed to ease transfer to paper, and one self-selected study found more explicit proofs; Lean's editor panel was judged poorly accessible by one developer in 2023. | K11, K12 |
 | Q131 upstream more general than taught | in part | Mathlib prefers the general form; Archē's own restatement can be proved from upstream and checked for equivalence, then re-built at upgrades. | K1, K3, K4 |
 | Q133 structured facts | answers | The nearest database holds properties of single objects and implications between them; products only in prose. Option (c) exists and shows its limit. | K14 |
 | Q135 what goes stale after a change | in part | A permanent tag's definition was reworded once under three "changed the statement" events that the history does not separate; reference graphs miss implicit users. | K13 |
 | Q136 who writes the units | in part | Model-written proofs and keys fail at measured rates; in one agentic build, refactoring and repair agents used more tokens than provers; a curated library requires a human to vouch. | K5, K7, K9, K14 |
-| Q137 what "reviewed" claims about the reviewer | in part | Referees check where they know the difficulty lies; experts graded in their own areas; supports "reviewed only within declared areas". | K6 |
-| Q143 recording how an answer was judged | in part | Judges err in different directions by field and population; supports a separate recorded dimension (inference). | K5, K8, K10 |
+| Q137 what "reviewed" claims about the reviewer | in part | Referees check where they know the difficulty lies; experts graded in their own areas; research area predicted mathematicians' verdicts on one contested proof (applied against pure). Supports recording the reviewer's declared area and "reviewed only within declared areas" (revised in round two). | K6, K15 |
+| Q143 recording how an answer was judged | in part | Judges err in different directions by field and population; a green mark on a learner's own translated step masked misreadings, so the record shows what was proved (inference, revised in round two). | K5, K8, K10, K16 |
 | Q144 recording what was shown | does not bear | — | — |
-| Q148 keeping a learner's writing | does not bear | — | — |
+| Q148 keeping a learner's writing | in part (inference only) | Keeping the text lets it be re-judged as judges drift (K5) and re-shown accessibly if its formulas are stored as structure (K12); a photographed answer needs its transcription kept (K11). No K source studied the question (revised in round two). | K5, K11, K12 |
 | Q153 references to the unwritten | in part | Precedents for each option: π-Base forbids dangling references; Mathlib's lists hold empty entries checked once filled; blueprints mark "not ready". | K13 |
-| Q158 linear or outline display | does not bear | — | — |
-| Q164 second agent standing in for review | in part | Against an unmeasured stand-in: errors correlate across models, even across providers for strong models; a grader quoted a planted flaw and passed it (compatible with its rubric). A model's issue summary for a human reviewer was found helpful by graders (time not measured). | K5, K6, K8 |
+| Q158 linear or outline display | in part (inference only, accessibility) | Linear read-aloud of formulas burdens a blind listener's memory (two co-designers' testimony, formulas only); storing proofs with explicit structure keeps an outline view possible for screen-reader navigation. Nothing on which display helps learners (revised in round two). | K12 |
+| Q164 second agent standing in for review | in part | Against an unmeasured stand-in: errors correlate across models, even across providers for strong models; a grader quoted a planted flaw and passed it (compatible with its rubric). A model's issue list may come after the human's own verdict, which is kept: outside mathematics, a machine output shown first anchored reviewers (revised in round two). | K5, K6, K8, K18 |
 | Q165 what AI may cost | in part | Orders of magnitude per act and per unit, and a method to estimate them before use. | K9 |
 
 ## 5. What was left out, and follow-ups
@@ -398,6 +406,8 @@ Forty-four of the case study's questions name field K. Blocking questions are in
 5. *Accessibility check.* Convert a sample unit to MathML and test it with MathCAT and a screen reader; seek a blind mathematician's account of writing proofs (K12).
 6. *Upgrade cost.* Keep a small Archē Lean project on a moving Mathlib for three months and log hours (K4).
 7. *Own words.* Survey clean-room authoring and overlap detection for the pipeline half of Q105.
+8. *Blind-first review* (added in round two). On 30 units with planted errors, compare a reviewer who records a verdict before seeing a model's issue list with one who sees it first; log catches, time and how often the list changes the verdict (K18).
+9. *Fidelity standard* (added in round two). Write the house standard for "matches this sentence" (whether a true generalisation matches; which conditions a sentence must state) and measure two readers' agreement under it on 50 pairs (K16).
 
 ## 6. What the findings say about each hypothesis
 
@@ -408,21 +418,259 @@ Only hypotheses the findings bear on are listed.
 | H4 kinds of unit | Sharpened: libraries tag exercises and examples as items; formal units split one textbook statement into several (K13, K14). |
 | H5 many proofs | Possible, not practised: libraries keep alternatives as separate items, ungrouped (K14). |
 | H6 a proof's idea and packaging | No check identifies a proof's idea; libraries read never group proofs by idea (K3, K14). |
-| H8 who produced it does not matter | Sharpened, not refuted: a curated library records provenance because it helps reviewers (testimony); evidence on judges' weakness on their own work is mixed (K5, K14). |
-| H10 git, validated, checked against Lean, reviewed | Sharpened and partly against: "checked against Lean" certifies a formal statement, not the sentence (K1, K2); formulas should be stored as structure for accessibility (K12). |
+| H8 who produced it does not matter | Against in part as a description of written practice: eleven policies treat machine-written work differently, never more leniently, and one asks formal verification of machine-assisted proofs (testimony). It can stand as Archē's policy with provenance recorded; whether the admitting check depends on provenance is K's inference and the owner's ruling (K14, K19; revised in round two). |
+| H10 git, validated, checked against Lean, reviewed | Sharpened and partly against: "checked against Lean" certifies a formal statement, not the sentence (K1, K2, K16); "reviewed" must say who, in what area, against which standard and how far, with its error unmeasured (K15); formulas should be stored as structure for accessibility (K12) (revised in round two). |
 | H11 source universe and fallback | Sharpened: Mathlib's statements bring its cut, generality and churn (K4, K13). Its "no drafted canon" meets a precedent: the largest formal library steers part of its build by a to-do list drawn from a national syllabus (K13). |
 | H12 where Archē starts | Rule checkers of proofs work at this entry level (introduction to proof) and nowhere beyond it in what was read (K11). |
 | H17 progress on connections | How learner records follow a split unit is untested anywhere read (K13). |
-| H19 the interface stays out of the way | Against for rule-checked proof entry as studied, in one cohort of first-semester prospective school teachers and one optional first-year group (K11). |
+| H19 the interface stays out of the way | Against for rule-checked proof entry as studied, in one cohort of first-semester prospective school teachers and one optional first-year group (K11); Lean's editor panel was judged poorly accessible by one developer (K12; added in round two). |
 | H20 the system checks a typed proof | Not supported beyond introductory proofs: no reliable judge at upper-undergraduate level (K5, K11); a formal check does not recognise which technique or proof was used (K3); cost is not the obstacle (K9). |
 | H22 a faithful profile | Each way of judging carries its own bias, which the evidence record should name (K5, K10). |
 | H25 AI at cost | Sized, not settled: an at-cost charge for judged proofs would be under $1 to about $234 a learner-year on Claude 5.5 models (one to three a day), up to about $700 with three-judge consensus, plus hints (K9). |
 | P3 no live AI in an ordinary sitting | Cost does not require it; reliability is the real limit and latency rules out instant feedback; authoring-time references make cheap judging at use possible (K9). |
-| P4 three content states | Against as three words; a ruling per claim is proposed (K8, section 3). |
+| P4 three content states | Against as three words. Round two revises the ruling: a state per claim, each naming its check, standard, error or "unmeasured", and what it did not check (K8, K15–K18, R2.4; revised in round two). |
 | P5 one thing of one kind | Partly against a flat library: libraries give parts of units and exercises their own addresses (K13, K14). |
 | P6 checkable reasons | Hand-written dependency lists go unchecked; derived ones are formal dependencies, not taught prerequisites (K3, K13). |
 | P8 Archē's own Lean for alternative proofs | Supported in need (K3); its premise holds for the Mathlib library proper (K14). |
 | P9 gaps set the build order | Real libraries also build from drafted to-do lists (K13); nothing on which order works better. |
+
+## Follow-up (round two): what each content state may claim
+
+*Ticket #24, follow-up 1 of the first synthesis. Written on 1 December 2026. It replaces the provisional ruling of section 3.*
+
+### R2.1 The question, and the answer in brief
+
+The first synthesis asked field K to reconcile section 3's provisional ruling with the reports merged after K's base. These are D (philosophy of practice), H (AI in learning), the design question on judging proofs (#12), and E (formal knowledge) and M (formal to informal) where they bear on it. For each state, the follow-up asks what it may claim, what it must say it did not check, on what evidence, and which human or measured checks it requires. It also asks two further questions: do machine checks come before human review, and may the standard of the check that admits a proof depend on its recorded provenance (H8)?
+
+Five readers re-read the other fields' findings and, where they could download them, the sources behind those findings. Section R2.8 gives how each was read.
+
+**Answer in brief.**
+
+1. **No state is a badge on a unit.** Each claim a unit makes carries its own state (R2.3). Each state names its check, the standard the check used, that check's error on similar material or "error unmeasured", and what was not checked. This is the round-one ruling, and D, H, #12, E and M all point the same way: D5, AI24, AI26, F10, E4, E18, E19, M2, M3. Nothing read goes against it. *Medium; no study tested a state display with learners.*
+2. **The new state words.** "Machine-checked" splits further than round one had it: "proved locally" against "proved over all ancestors", the latter computed from the formal side (K16, from E4). "Formal statement matches this sentence" must carry the accept-side error of its check, and a person's reading is one such check, with its own measured error of about one in five on a synthetic test set (K16). "Reviewed by a human" must say who read it, in what area, against which written standard and background, how far, and that its error is unmeasured (K15).
+3. **Each state lists what it did not check, in plain words.** In the one large controlled test, telling lay readers what had *not* been done moved credibility as much as a longer explanation of the process (K17). Every claim also needs an explicit state, including "not checked", because readers took an unmarked item as passed (K17). *Low to medium; lay adults and credibility only.*
+4. **Order.** Mechanical certificates and screens run before a person, because a failed item then never costs reviewer time. This is K's inference from cost; no study compared orders. Separately, the person records a verdict before seeing any machine verdict or list of issues on that unit, and both verdicts are kept (K18). Controlled studies outside mathematics found that a machine output shown first narrowed what reviewers looked at and pulled their verdicts towards it. *Low; no study in mathematics.*
+5. **Provenance.** As forecast, the clause comes back as K's own inference [I] and needs the owner ruling named in H8's settle_by. The forecast's premise was wrong, though. Reading found eleven written policies of libraries, archives and publishers, in eight lineages, plus a community recommendation, not one. None gives machine-written work a lower standard. Several triage it or close unedited output without review, and one library (OEIS) asks for formal verification of machine-assisted proofs (K19). All of this is testimony: no study measured whether a provenance-dependent standard changes error rates. K proposes one correctness standard for every author, a check independent of the author's own failure modes, and provenance recorded and shown only beside the checks. *Low.*
+6. **For the review budget (Q100).** R2.5 lists, per state, the mechanical checks (no person), the measured checks (which give the state an error figure) and the human checks per unit. It estimates no budget.
+
+### R2.2 What the other fields' findings add
+
+Each line names the finding used and how the round-two readers stand on it.
+
+- **D: D5.** The kernel certifies a "thin" reading: some derivation of the formal statement exists. D5's audit case shows that fidelity review errs. A reader re-checked it this session against the audit's text (Ammanamanchi and others 2026, our Faults2026, a peer-reviewed ICML paper). D's check refutes the audit's *reason* ("finite-dimensionality ... is required for the theorem to hold"), not necessarily its *verdict*. The Lean statement still drops a hypothesis the sentence states, and under a strict standard a true generalisation counts as a mismatch. [I; one case; Faults2026 Figure 2 and appendix B.1.3, read in part] So the house standard must say whether a true generalisation "matches".
+- **D: D16, D17, D18.** Used for "reviewed by a human"; see K15. D16's three sources agree that refereeing varies, and pull apart on whether selective reading is the norm.
+- **H: AI17, AI24, AI25, AI26, AI27.** Used for labels (K17), ordering (K18) and provenance (K19). Two corrections. Wingen 2022's figures were misattributed in the synthesis's working hypothesis (K17). AI27's account of Flores-Cruz 2026 omits that slower reading raised hit rates through a more liberal bias, not better discrimination (abstract, read this session).
+- **#12: F6, F10, F11.** F6 shows that experts differ in standard on contested proofs, and that under written rules most remaining disagreements were missed errors. F10 shows that a formal pass guards against false passes for the formal statement only. F11 shows that translating a learner's prose into Lean passed no proof with a wrong step in one classroom trial, but rested on the translation, which errs. All three are used in K15, K16 and R2.3.
+- **E: E4, E18, E19.** E4 splits "checked against Lean" by statement and proof, local and over ancestors, and shows that hand-kept marks diverge from the formal side. E19's figures were checked against the primary texts this session: they hold, with corrections in K16.
+- **M: M2, M3.** A sentence generated from the formal statement moves the error rather than removing it (M2). Under a green mark on their own proof steps, mathematics undergraduates missed three unfaithful claims (M3). Both are used in K16 and K17.
+- **F: LS8.** Reference projects use more than three editorial states and publish incomplete units under visible labels (ProofWiki, Arbital, the Tricki). This is a precedent for many visible states, not evidence on how readers take them.
+- **J: J10.** Experts deferred to wrong machine advice. This bears on what a reviewer sees before judging (K18). It does not bear on whether a machine-*written* unit needs a stricter bar (K19).
+- **B: B8.** Mathematicians split on validity and on acceptable gaps, so "reviewed" must say against what (K15). One wording should be corrected: B8 says one of the 29 who accepted the proof "changed verdict" when shown the objection. Inglis and others asked whether the objection "on its own" made the proof invalid, and asked nobody to re-rate it (manuscript 4.2, 5.3, Table 2; read in full this session). #12 already made this correction (its A3-14).
+
+### R2.3 New findings K15 to K19
+
+#### K15. "Reviewed by a human" varies from line-by-line reading to a plausibility check; it can say who read what, against which standard and how far, and its error is unmeasured in mathematics
+
+**Found.**
+
+- **Variability, from three data sets.** Editors describe referees who check "key places" and do a "'plausibility check', 'with the hope to catch mistakes'". Reports range from "I can certify that, indeed, everything is correct" to "I did not check everything in detail" [O; mathematicians: 87 editors and 8 publishers' staff, about 100 referee reports; Greiffenhagen2024, read in part]. Of 11 editors who answered, 6 said a referee should check all proofs in detail and 5 said some. Editors estimated that 52.3% of referees check correctness well [T, editors' opinions and estimates; mathematicians, 13 of 27 editors asked; Geist2010, read in part]. In the refereeing section of a self-report survey (N = 54 of 118), 52% disagreed and 35% agreed that they sometimes do not check every line. 93% said they skim first, and 43% that examples give them enough confidence to assume a claim and read on [O, self-report; mathematicians including doctoral students; MejiaRamosWeber2014, read in full except references].
+- **The three sources agree that refereeing varies, and pull apart on selectivity.** Editors say line-by-line reading is rare. Most referees say they do it. One possible reconciliation is that editors hand technical checking to "younger people [who] tend to write much more thorough referee reports" (Greiffenhagen2024) [I]. The data sets are separate, but the authors overlap: Löwe wrote Geist2010 and Lowe2022, and Weber and Mejía-Ramos wrote both MejiaRamosWeber2014 and Inglis2013. Field D's D16 already says the sources "pull in different directions" on selectivity. K6's round-one headline rested on the editors' side only and is revised.
+- **A written standard needs content; the reviewer's area matters.** In Inglis and others 2013, 109 research-active mathematicians, 56 of them doctoral students, were told the proof was "of the type that might be submitted to a recreational mathematics journal such as The Mathematical Gazette". They still split 29 valid to 80 invalid. Applied mathematicians accepted it more often than pure ones (12 of 24 against 13 of 77; p = .002, and p = .011 with doctoral students removed). A pilot of 111 US mathematicians showed the same pattern (77% invalid; p = .005 for area). [O; mathematicians including doctoral students; judgement task on one contested proof; Inglis2013, read in full] The study had no key, so it gives no error rate. Its authors read the split as a difference of standard, not missed errors, while conceding that commitment to a first answer may explain part of it.
+- **Under written rules, most remaining disagreements were missed errors.** Thirteen expert judges agreed on 90.4% of double-graded machine-written competition proofs; the authors say most disagreements came from one judge overlooking an error. No study compared agreement with and without such rules [O; other: expert judges of competition proofs; #12: F6, from OPC2026, read in part by #12 and by K]. On typical textbook proofs mathematicians may agree far more: nearly 100 agreed above 98% on two textbook proofs and one argument from examples [O; mathematicians; WeberCzocher2019, known only from #12's account and a search snippet; flagged].
+- **Error of human review.** Löwe states that data on the actual error rates of mathematical peer review "does not exist" [T; Lowe2022, read in part, section 4.2]. The measured figures are agreement among experts, not accuracy (above), and one set of planted errors in *medical* papers, found on average 2.58 of 9 times (Schroter2008, abstract only; full text blocked twice). On fidelity, single Lean experts were right on 77.5–83.75% of 80 balanced synthetic items, with Fleiss' kappa 0.49 (K16).
+- **Typed omissions and public coverage.** These are proposals, not tested: authors mark each omitted step as trivial, done elsewhere, or done but left out; reviewers make public which steps they checked and which they could not, "for example due to his/her area of expertise" [T; FransKosolosky2014, read in part (section 4.1); D: D18].
+
+**Bears on.** P4, H8, H10, H20; Q63, Q100, Q116, Q137.
+
+**Against.** The working hypothesis that "on contested proofs there is one judgement-task study, Inglis 2013 ... read in part only by B". There are at least three such studies with mathematicians (Weber 2008, n = 8; Inglis and Alcock 2012, n = 12; Inglis 2013, n = 109) and the pilot of 111. #12 had read Inglis 2013 in full, and so has this session. H also cites it (its AI22). K6's round-one wording ("a survey of 109 research mathematicians") was wrong and is corrected.
+
+**Means for Archē.** "Reviewed by a human" may claim: a named reader, in a declared area, read the unit against a written, versioned house standard and the unit's declared background, read the parts and by the methods recorded (line by line; key places, named; examples; plausibility; skim for structure), and found no error. It must say what was not read, that omissions not typed by the writer were not checked, and "error of this review unmeasured" until Archē measures it on its own units [I, from O and T above]. Naming a level or a venue is not a standard (Inglis2013). A unit beyond any available reviewer's area stays below this state.
+
+**Confidence.** High that review varies and that its depth must be recorded (three data sets, all mathematicians). Medium that a written standard reduces disagreement (competition proofs only, no comparison). Unmeasured: the error of human review of expository units at Archē's level.
+
+#### K16. Every machine-checked claim has a different strength; what a fidelity claim must carry is the accept-side error of its check
+
+**Found.**
+
+- **"Proved" has two strengths.** Blueprints mark a proof "locally complete" while a lemma it rests on is not. Their "fully proved" mark is an AND over hand-set marks of the *declared* ancestors, and hand-kept marks diverged from the formal side in five regenerated projects [O and T; no people studied; E: E4, from LeanBlueprint, plastexdepgraph, Tao2023PFR and Zhu2026, known only from E's account]. Lean's axiom listing is computed from the formal side, and an incomplete proof anywhere below shows `sorryAx` (K2) [T; lean-validating].
+- **The figures of E19 hold, with corrections** [O; other: model judges, metrics and translators scored against expert labels; no learners; the readings are this session's]:
+  - *Single model judges* were 77.2–85.8% accurate on 859 competition and textbook-exercise items labelled by six senior doctoral candidates (two labels and an adjudicator). The paper (ReForm) is peer-reviewed at ICLR 2026, not a preprint. Neither the class balance nor annotator agreement was found in the parts read, and accuracy is not the share of accepted statements that are wrong [ReForm2025, read in part].
+  - *Medallist-level experts* rejected 27.9% of statements that every model judge had passed and a disproof filter had not refuted. The material ran from olympiad to undergraduate theorems, not competition statements only. The experts' verdicts were not themselves checked [FormalMATH2025, preprint, read in part].
+  - *Equivalence to a reference.* BEqL had precision 100% and recall 30.9%, and BEq+ 98.0% and 48.3%, on 3,752 pairs labelled by one annotator. Recall fell to 29.6% on long statements. The check certifies only "equivalent to reference R". The figure E19 gives as "67–73% on its authors' own sample" is the recall reported by BEq's original authors on 200 samples [Poiroux2025, EMNLP 2025, read in part].
+  - *Two model judges both scoring 9/10 or more* accepted 46 and 70 outputs in two audits. Graduate-trained reviewers found 2 and 3 of these unfaithful, about 4%. The reviewers themselves agreed at kappa 0.12–0.27 on hard cases, and their majority accepted at least three outputs Lean showed unfaithful [BeyondComp2026, preprint, read in part; university textbook statements in algebra, analysis and topology, the material nearest Archē's level].
+  - *Human experts* were right on 83.75%, 77.5% and 77.5% of 80 balanced items whose misalignments were made synthetically (Fleiss' kappa 0.49, about 2.25 minutes an item). The "aligned" items were original benchmark statements, which other audits find partly wrong, so some of the measured expert error may be error in the key [FormalAlign2024, preprint, read in part].
+  - *Review by people, models and provers together* still left at least 14 of 100 solved research statements unfaithful (7 minor shifts, 4 unprovable as stated, 3 weakened) [FormalConj2026, read in part; E: E18].
+- **Generated sentences and green marks.** On 40 filtered random Mathlib statements, raters called 0.575 of model renderings a success, with fair agreement (M: M2). Under a green mark on their own steps, students of an advanced undergraduate course missed three unfaithful claims [O; undergraduates; M: M3 and #12: F11, from LeanSide2026, known only from their accounts and from search hits in this session's download].
+- **A formal pass on a learner's work** guards against false passes for the formal statement only. It does not show the learner can write the proof on paper (#12: F10).
+
+**Bears on.** P4, H10, H20, H8; Q98, Q99, Q101, Q164.
+
+**Against.** The working hypothesis's "they are preprints": ReForm (ICLR 2026), Poiroux (EMNLP 2025) and the audit Faults2026 (ICML 2026) are peer-reviewed, though peer review does not validate their labels. Also against round one's section 3, which let a person's reading earn "matches this sentence" without an error figure: measured single-expert fidelity reading errs about one time in five on a synthetic test set.
+
+**Means for Archē.** See R2.3's table. The figure a fidelity claim carries is the share of *passed* statements that are unfaithful, measured on similar material against a stated reference, with that reference's own reliability. Benchmark accuracy is not that figure [I]. No figure exists for Archē's own case, writing a sentence for a learner against a formal statement that already exists (E: E18, M: M2). So the honest default is "error unmeasured", until Archē re-reads a sample of passed pairs.
+
+**Confidence.** High on what each check certifies (documentation and code). Medium on the error figures: competition and textbook statements, 2024–2026 models, labels by small expert groups.
+
+#### K17. Readers over-read state marks; saying what was not done carried the effect
+
+**Found.**
+
+- **Wingen 2022, settled from the paper** [C; other: lay adults: German students and social-media volunteers, US MTurk workers; Wingen2022, read in part (abstract, studies 1–5, general discussion)]. The outcome in every study was rated credibility of true findings, not checking or accuracy.
+  - With *no* information, the bare words "preprint" and "peer-reviewed journal article" made little difference: d = 0.18 (n = 204) and 0.14 (n = 466), both not significant, and equivalence tests showed the effects small.
+  - In the large US study (n = 727), one sentence saying that preprints are not peer reviewed gave d = 0.21. A full explanation of peer review gave d = 0.25 and 0.33, and the three arms did not differ on credibility (all d < .10 between them). The explanation added effects only on perceived quality control.
+  - The d = 0.70 comes from a separate German student study of 113.
+  - So the synthesis's working hypothesis, which put d = 0.14–0.18 under "minimal information", is wrong: those figures were with no information. The active ingredient was saying what had not been done.
+- **Scope of a mark** [O; other: password-manager users, 10 in the formative study; Carreira2025, read in part]. Of 10 users, 3 took a "formally verified" icon, placed on four features, to mean the whole product was verified ("I saw the icon in several places"). 5 of the 10 read it as a security claim. An explanation was available in the interface. In the same paper's survey, 76.5% of 200 agreed that a fictitious certification mattered.
+- **Unmarked items read as passed** [C; other: US online adults; Pennycook2020, abstract only; flagged]. "False headlines that fail to get tagged are considered validated". Tagging some true headlines as verified removed that effect.
+- **Provenance words** [C; other: US and UK online adults, N = 4,976; Altay2024, abstract only this session, read in part by H]. Readers believed headlines labelled AI-generated less, whether true or human-made, because they assumed "full AI automation" with "no human supervision"; "effective deployment of labels requires transparency regarding their meaning". So a bare provenance word was read as a claim about checking.
+- **Mathematics readers.** M3's students were undergraduates of an advanced linear-algebra course, and a green mark on their own steps masked misreadings. In Ayers 2021, 11 Cambridge mathematics students and post-docs, reminded that the Lean proof was kernel-checked, were not more confident in it, and three said Lean "might have bugs". Syntax and ceiling effects confound this [O; other: mathematics students and post-docs; Ayers2021, read in part (chapter 6)]. So the working hypothesis's "none of these sources is on mathematics learners" needs correcting. No study, however, used a library's state label, or the fixed audience.
+- **Checking under a label.** No study measured how closely anyone checks under a positive label (H: AI26). The one detection study found that a human, AI or no-author label did not change hit rates, sensitivity or bias on expository text [C; population not stated in the abstract; FloresCruz2026, abstract only].
+
+**Bears on.** P4, H8, H10, H22; Q42, Q101, Q143.
+
+**Means for Archē.** Each claim carries an explicit state, including "not checked", and its line says in plain words what was not checked. A mark sits on the claim it certifies and is never repeated across a unit as a badge. Provenance, if shown, sits beside the checks done [I, from C and O on lay adults and one group of mathematics undergraduates].
+
+**Confidence.** Medium that readers over-read marks and read absence as a pass (several controlled studies, lay adults). Low on transfer to mathematics learners and the fixed audience.
+
+#### K18. Machine checks before a person, but the person judges before seeing a machine verdict
+
+**Found.** No study compared the order of machine and human checks in mathematics. Outside it:
+
+- **Reviewing a machine draft anchors.** Professional developers given a model review that already covered 42% of injected issues found a median 50%, the same as when reviewing from scratch. They "tended to focus on the code locations already provided" and saved no time [C; other: 29 professional developers; Tufano2024, read in part this session]. Each parser scored better on the gold standard made by reviewing its own output. Blind judges preferred the human-based gold on 56.7–64.3% of disagreements and on 73.8–85.4% where parsers disagreed [C; other: five trained student annotators, syntactic annotation; Berzak2016, read in part this session; round one had it as an abstract only].
+- **Experts defer.** Radiologists of every experience level were correct on 79.7–82.3% of cases when a purported AI was right and on 19.8–45.5% when it was wrong [C; other: 27 radiologists; Dratsch2023, abstract only; J: J10]. Automation bias "cannot be prevented by training or instructions" [review; Parasuraman2010, abstract only].
+- **Deciding first** was one of three "cognitive forcing" designs that together reduced over-reliance without removing it. It was not isolated from the other two [C; other: 199 online adults (MTurk); Bucinca2021, read in part].
+- **Primed second checks.** In a hospital where double-checking was mandated, 92.5% of double checks were primed and 1.0% independent, and primed double-checking conferred no benefit over a single check [O; other: 298 nurses, 5,140 doses; Westbrook2021, abstract only]. A systematic review of 13 studies found "insufficient evidence" that double checking lowers error. Only three studies said how independent and primed checks were told apart, and in one simulation independent checks found errors more often [O; other: hospital medication studies; Koyama2020, read in part this session].
+- **A stronger machine critic adds catches.** Human-machine teams caught "similar numbers of bugs to LLM critics while hallucinating less" [C/O; other: paid contractors; McAleese2024, read in part].
+- **In mathematics,** Open Proof Corpus graders later saw a model's list of possible issues, with no verdict, and reported that it helped. The check that no bias was introduced was a before-and-after comparison, and the authors still left the summaries out of some experiments "to avoid any form of compounding bias" [T and O; other: former olympiad participants; OPC2026, read in part].
+- **Screens before a person** are the pipeline that formal-benchmark auditors recommend: static checkers and a high-recall model screen, with "human review ... the gold standard for final adjudication" [O and T; Faults2026; K1].
+
+**Bears on.** P4, H8, H10, H19, H20; Q100, Q164.
+
+**Means for Archē** [I]. Pipeline order: mechanical certificates (build, axiom audit, comparator, prover proof and disproof attempts, test lemmas) and screens run first. They remove items before any person spends time, and they show the person no verdict on the items that pass. What the reviewer sees is a separate matter: the person records a verdict on the unit before seeing any model verdict or list of issues, then sees it and may revise, and both are kept. This keeps one human reading independent, lets the machine add catches, and yields at no extra cost a measured rate at which the machine changed a human verdict. Flagging must be cheap, since a costlier "this is wrong" path brought more under-correction in one study [C; other: 2,784 US crowd workers; Beck2025, read in part in round one]. The time cost of judging blind first is unmeasured in mathematics; Tufano2024 found no time saved by reviewing machine-first.
+
+**Confidence.** Low for mathematics (no study). Medium that a machine output shown first anchors reviewers (several controlled studies, other populations).
+
+#### K19. Written policies treat machine-written contributions differently, never more leniently; none rests on a measurement
+
+**Found.**
+
+- **One policy lineage, not one library.** pi-Base's AI policy says it is "adapted from mathlib's policy", and Formal Conjectures says "Follow the same AI usage conventions as Mathlib" [T; other: curated libraries' written policies; PiBase, FormalConjContrib, read in part this session]. Mathlib's own text was read in full at its 19 August 2026 version [T; MathlibAIPolicy].
+  - It requires disclosure ("you must explain this in the PR description") and a label for substantial LLM-generated code.
+  - Its review team "will summarily close without comment any low quality PR produced using LLMs".
+  - Contributors must "understand all the content written by an AI".
+  - Its bar is stated as one for everyone ("generality, integration with the remaining library and maintainability"). The policy adds that code written by AI without a Lean expert's supervision "fails to meet that bar by a large margin".
+  - The kernel checks correctness for every author, so these rules concern quality and reviewer time. Its reasons include the sentence pi-Base copies: "tools make different mistakes than humans".
+  - The policy changed about ten times between January and May 2026.
+- **A higher correctness check, once.** OEIS requires every sequence to have a human author "responsible for the correctness of any content produced by a large language model". When an AI-assisted proof is added to an existing conjecture, "The proof itself should include a formal verification (i.e., with Lean or similar)". It also warns that "If any of your AI-assisted contributions are later found to be erroneous, then you risk having all your contributions reverted" [T; OEISAI, approved revision of 29 November 2026, read in full]. No such requirement for human proofs was found on two other OEIS pages read [I].
+- **Disclosure only, one standard.** arXiv: authors "take full responsibility for all its contents, irrespective of how the contents were generated" [T; arXivAI, read in part]. The London Mathematical Society requires an "AI Declaration" covering "constructing or verifying proofs" [T; LMSAI, read in full]. The Annals of Mathematics asks authors to locate any AI-contributed proof in the paper [T; AnnalsAI, read in part]. Springer Nature and Elsevier ask for disclosure [T; SpringerAI, ElsevierAI, read in part].
+- **Removal without review.** English Wikipedia prohibits LLM-generated article text. For editors with habitual AI use, edits "may be reverted without review", and keeping them requires someone to review closely and assume responsibility [T; WikipediaNEWLLM, WikipediaLLMPRV, read in full]. arXiv computer science now requires review articles and position papers to pass outside review first, citing the volume LLMs produce [T; arXivCSReview, read in part].
+- **A recommendation.** The Leiden Declaration asks organisations to hold "results obtained by automated techniques ... to standards that address the risks raised by those techniques", for example "insisting on formal verification when appropriate" [T; other: a 16-member working group; Leiden2026, read in full].
+- **Testimony in the thread H cites** [T; mathematicians; Zulip2025, read in full this session; H: AI17]. Riehl's "deliberately a higher standard" was formal verification of machine-generated text, a different kind of check rather than wider human review. Chow's later "maybe a double standard isn't such a bad thing after all" gave a strategic reason ("Maybe the loathing can be parlayed into support for ITPs"). He kept his objections: there is "not a clean separation" between human- and AI-generated proofs, and hard rules tied to disclosure invite misreporting.
+- **No measurement.** No policy cites a study. No study was found that varied machine against human authorship of a proof and measured how closely reviewers checked it or how many errors they caught. The one detection study varied an authorship label on expository text and found no effect (FloresCruz2026, K17). Model-written mathematics shows characteristic errors, but with no human baseline. Of 200 machine candidate solutions to open Erdős problems that mathematicians graded definitively, 137 were "fundamentally flawed", and 50 were "technically valid but mathematically vacuous" because they misread the intended problem [O; other: one model's outputs graded by mathematicians; Feng2026, read in part]. Model re-proofs of Euclid cited foundational elements about 40% of the time, against 13% in human proofs [O; Li2026Style, abstract only]. Model judges share blind spots with model authors (K5: Kim2025, OPC2026).
+
+**Bears on.** H8, P4, P3, H10; Q100, Q123, Q136, Q164.
+
+**Against.** The follow-up's premise that "reading yields only one curated library's written policy (pi-Base)": eleven policies were read, in eight lineages (Mathlib, pi-Base and Formal Conjectures are one). Also against H8's "who or what produced a proof does not matter", as a description of written practice [T]. It can still stand as Archē's policy, but among the policies read it is a minority position. The *conclusion* forecast by the synthesis holds: whether provenance should set the admission standard cannot be settled by reading, and the clause below is K's inference.
+
+**Means for Archē.** See R2.4, clause P.
+
+**Confidence.** Medium that written practice treats machine-written work differently (eleven policies in eight lineages, all one way). Nothing measured bears on whether it should.
+
+### R2.4 The ruling, revised
+
+Each clause is marked **[E]** where evidence carries it, with the findings named, or **[I]** where it is K's own inference. "Error" means the share of passed items that are wrong, measured on similar material against a stated reference, or "unmeasured".
+
+**General clauses.**
+
+- **G1. Per claim, never per unit.** A unit carries one entry per claim: the claim, the check, the standard, the check's error, the date, and what was not checked. What a learner sees is computed from these entries. [E: D5, E4, AI24, AI26, K8. The design is I.]
+- **G2. Every claim has an explicit state, "not checked" included.** [E, lay adults: Pennycook2020, AI26, K17.]
+- **G3. Each state's line says in plain words what was not checked.** [E, lay adults: Wingen2022, K17. The wording is I.]
+- **G4. One standard for checkers.** A person's reading is a check like any other: it carries its error, or "error unmeasured". [I; the human-error figures are E: K15, K16.]
+- **G5. Any change lapses a fidelity or review claim.** A change to the prose, the formal statement, a helper or the pinned upstream sets the claim back to "not checked since the change". [E for practice: D5's textbook project, K4. The rule is I.]
+- **G6. Order.** Mechanical certificates and screens run before a person [I, from cost; no study compares orders]. The person records a verdict before seeing a machine verdict on that unit, and both are kept [I, supported by C outside mathematics: K18].
+- **P. Provenance** [I; needs the owner ruling named in H8's settle_by].
+  - Provenance (which person, model or pipeline wrote the unit, and from which source) is recorded on every unit [E for practice: K14, K19, all policies read].
+  - The *correctness* check that admits a claim is the same whatever the author. It must, however, be independent of the author's own failure modes: a model's reading never admits a model-written unit (H: AI25; K5's correlated errors), and a writer's own reading never admits their own unit.
+  - Provenance may route reviewer attention, for example to misread intent in machine-written units (Feng2026), but it does not lower or raise the bar.
+  - Shown to learners, provenance sits beside the checks, never alone (Altay2024).
+  - The evidence on these points is testimony and a few C studies on other populations. Whether machine-written *prose* proofs need wider human review than human-written ones is the owner's ruling. Because Archē's units are machine-written by default (P3), a stricter bar for machine-written work would in effect apply to almost every unit. The live question is then whether human-sourced material (H11's textbooks) gets a lighter check, which is reputation used as a prior (D: D16).
+
+**Per claim.**
+
+| Claim (state) | May claim | Must say it did not check | Evidence |
+|---|---|---|---|
+| Not checked (draft) | Nothing. | "No check has been run on this claim." | [E: Pennycook2020 (lay adults); I] |
+| Formal statement stated | A Lean statement with this name type-checks at upstream commit C. | That it is provable; that it matches the sentence. | [E: E4, K2; I] |
+| Formal statement proved, locally | This declaration's own proof checks. | That every lemma below it is proved; the match to the sentence; which proof. | [E: K2 (lean-validating), E4] |
+| Formal statement proved, over all ancestors | No `sorry` and only allowed axioms anywhere below, computed from the formal side (axiom listing or comparator), never from hand-set marks. | The match to the sentence; which proof was given; that the taught proof is the one checked; that a learner could write it on paper. | [E: K2, E4, D5, K3, #12: F10] |
+| Formal statement matches this sentence | Check X (named) found no mismatch under house standard S on date D, with X's error. | Every check not run; "no person has confirmed the match" if none has; whether S counts a true generalisation as a match; that a statement repaired after an upgrade was re-checked. | [E: K1, K16, E18, E19, D5; I for the form] |
+| Equivalent to reference R | A machine proof that the formal statement is equivalent to R. | R's own match to the sentence, which is carried separately. When two machine formalisations agree, their shared-error rate is unmeasured. | [E: Poiroux2025 (98–100% precision, 31–48% recall); K1; I] |
+| Proof formalised step by step | Archē's Lean proof follows the taught proof under a reviewed map from steps to declarations. | Whether automation closed steps the taught proof spells out; whether a banned lemma was re-proved inline; the map, unless reviewed. | [E: K3, D5, #12: F10; I] |
+| Read by a model | Model family M read the unit under standard S and named no error. | "This is not a proof check"; its miss rate on Archē's units, or "unmeasured"; that a model reading admits no model-written unit. | [E: K5, AI25, K19; I] |
+| Reviewed by a human (unit) | Reader R, in area A, read the unit against standard S and background B, by the methods and over the parts recorded, and found no error. | The parts not read; omissions not typed by the writer; "error of this review unmeasured" until measured. | [E: K15, D16, D18, B8, #12: F6; I for the form] |
+| Reviewed by sample (batch) | A sample of n units of batch Z was reviewed as above, with the errors found. | "This unit was not itself read." | [I; no evidence bears on batch claims (H's Q100 row; K15)] |
+| Prose (explanations, techniques, prerequisite lists) | Only "not checked" or "reviewed by a human". | No check of any kind has a measured catch rate here. | [E: K8; H: AI25; I] |
+
+Two further records are kept apart from these states. How a learner's answer was judged (rule, formal check, model or person) is recorded with the evidence (Q143). For a learner's prose translated into Lean, a green mark certifies the machine's reading of the step and must show in words what was proved [E: M3, #12: F11].
+
+**What this leaves to the owner.**
+
+- The provenance clause (P).
+- Whether a claim whose match to the sentence is unchecked may unlock a theorem (Q42).
+- Whether a state whose error is unmeasured is shown at all.
+- The house standard S: what may be omitted, and whether a true generalisation matches.
+- The review budget (Q100).
+
+### R2.5 Checks each state requires, for setting against the review budget (Q100)
+
+No budget is estimated. Times are given only where a source measured them, as context.
+
+| Claim (state) | Mechanical checks, no person | Measured checks, which give the state an error figure | Human checks per unit |
+|---|---|---|---|
+| Not checked | none | none | none |
+| Formal statement stated | Build at the pin; re-run at each upgrade | none | none |
+| Proved, locally / over all ancestors | Build; axiom listing or comparator at each upgrade | none (no failure rate exists for the checks themselves, K2) | none |
+| Matches this sentence | Prover proof and disproof attempts; test lemmas for new definitions; a model screen tuned for recall | A person re-reads a random sample of passed pairs, and planted mismatches are counted, per area | A named reading of each pair the screen flags or leaves unresolved, unless the owner accepts a measured machine error. Single experts took about 2.25 minutes a synthetic pair (FormalAlign2024). |
+| Equivalent to reference R | Equivalence proof | The shared-error rate of agreeing pairs, from a sampled human reading | The reading of R, carried by R's own claim |
+| Proof formalised step by step | Build; audit of the constants in the proof term for banned lemmas; dependency closure and independence flag (D5) | none | Review of the step map |
+| Read by a model | The model run | Its miss rate on Archē's units, by expert re-grading of a sample or by planted errors, per area and kind | none |
+| Reviewed by a human (unit) | A mechanical check of empty and degenerate cases (D: D18) | Planted-error trials: how many planted errors reviewers find. Double reading of a sample with adjudication, which measures agreement, not shared misses. | One reading per unit by a named reviewer in their area, against the written standard, with a coverage record. If a model screen ran, the person records a verdict first. Context: about 45 minutes a university proof in QEDBench (K6); 8 to 10 hours a research paper (Greiffenhagen2024). |
+| Reviewed by sample (batch) | none | The batch's error estimate from the sample | The reading of the n sampled units, as above |
+| Prose | none | Planted-error trials, if a catch rate is wanted | One reading per unit, as for "reviewed by a human" |
+| All states | Re-check lapsed claims after any change (G5); log learners' "I think this step is wrong" reports and propagate flags along dependencies (D: D17; H: AI27) | Error rates found by review, split by provenance, so that clause P can be revisited | Triage of learners' reports |
+
+### R2.6 What changed in the body
+
+These places are marked "(revised in round two)":
+
+- the summary;
+- section 1.3 (tokens per word);
+- K4 (the upgrade practice, now sourced);
+- K5 ("best judge" corrected to the authors' primary judge);
+- K6 (title, Inglis 2013, Berzak 2016, Koyama 2020);
+- K8 (confidence);
+- K9 (tokens per word, Erol 2025);
+- K10 (Richardson 1968);
+- K11 (Anthony 2005's participants);
+- K14 (the provenance bullet);
+- section 3 (superseded);
+- section 4 rows Q42, Q99, Q100, Q101, Q126, Q137, Q143, Q148, Q158 and Q164;
+- section 5 (follow-ups);
+- section 6 rows H8, H10, H19 and P4;
+- section 8 (labels and new sources);
+- section 9.
+
+### R2.7 Where the evidence went against the working hypotheses
+
+- **Review (holds, with corrections).** Inglis 2013 was read in full by #12 and by this session, not in part only by B. There are three judgement-task studies on contested proofs, not one, plus a pilot. D16's three sources agree that refereeing varies, but not on selectivity, and their authors overlap.
+- **Provenance (holds, with corrections).** The clause is K's inference and needs the owner ruling. "The only support is D16 and pi-Base" is wrong: Mathlib (pi-Base's model), OEIS, Wikipedia, arXiv, the LMS, the Leiden Declaration and the Zulip testimony bear on it, all as testimony.
+- **Labels (holds, with corrections).** d = 0.14–0.18 was measured with *no* information; one sentence of minimal information gave 0.21, as much as a full explanation. Some sources are on mathematics students (M3; Ayers 2021), though none on library state labels.
+- **Fidelity (holds, with corrections).** Three of the sources are peer-reviewed, not preprints. FormalMATH spans olympiad to undergraduate. The figure to carry is the accept-side error, and human fidelity reading has a measured error too.
+- **A grading note for the synthesis.** #12 grades the fidelity benchmarks (ReForm, BeyondComp, Herald, FormalMATH, FormalAlign, Poiroux) as controlled studies; E and K grade them as observation. Nothing in them is randomised and no people are their subjects, so K keeps O.
+
+### R2.8 Sources read for this round
+
+Labels are this session's own readings. Section 8.6 lists the sources new to the report; labels upgraded for sources already listed are corrected in sections 8.1 to 8.5.
 
 ## 7. Objections of the second agents, and answers
 
@@ -529,7 +777,7 @@ The summary was then cut further on an adviser's review.
 
 ### 7.4 What the second agents tried and could not break
 
-They reproduced the Lean documentation quotes; ProofNet's 118 of 371, BEq+'s 98.0 and 48.3, Herald's 101 of 151 and Wu's 38 of 150; the audit's 10,318, 4,833 and 398; the deprecation counts within 5% by a different pattern; the pinned Mathlib file and its `assert_not_exists Ultrafilter`; QEDBench's leniency and harshness figures and the base-rate arithmetic (about 2% and 1 in 6); Weber's 2–5–1 split and Greiffenhagen's counts; ProcessBench's and Pardos's figures; every cost figure in K9 from the stated assumptions and prices, and the prices against the provider's table; CostJudge's figures; the STACK and WeBWorK mechanisms and the Cardano identity (with x the left-hand side, x³ + 6x − 20 = 0, whose only real root is 2); the Stacks, π-Base and Mathlib list counts; that all 44 field-K questions have a row; and that the report contains no personal detail of the owner.
+They reproduced the Lean documentation quotes; ProofNet's 118 of 371, BEq+'s 98.0 and 48.3, Herald's 101 of 151 and Wu's 38 of 150; the audit's 10,318, 4,833 and 398; the deprecation counts within 5% by a different pattern; the pinned Mathlib file and its `assert_not_exists Ultrafilter`; QEDBench's leniency and harshness figures and the base-rate arithmetic (about 2% and 1 in 6); Weber's 2–5–1 split and Greiffenhagen's counts; ProcessBench's and Pardos's figures; every cost figure in K9 from the stated assumptions and prices, and the prices against the provider's table; CostJudge's figures; the STACK and WeBWorK mechanisms and the Cardano identity (with x the left-hand side, x³ + 6x − 20 = 0, whose only real root is 2); the Stacks, π-Base and Mathlib list counts; that all 44 field-K questions have a row; and that the report contains no personal detail of the owner. K2 drew no objection (noted in round two).
 
 ## 8. Sources and how they were read
 
@@ -539,14 +787,14 @@ Each source is labelled by the best reading made in this session. "Flag" marks a
 
 | Key | Source | How read | Flag |
 |---|---|---|---|
-| Anthony2005 | Anthony, Yang, Koedinger (2005). Evaluation of multimodal input for entering mathematical equations on the computer. CHI 2005 Extended Abstracts. <https://www.cs.cmu.edu/~lanthony/papers/anthony-et-al-CHI2005.pdf> | read in full | |
+| Anthony2005 | Anthony, Yang, Koedinger (2005). Evaluation of multimodal input for entering mathematical equations on the computer. CHI 2005 Extended Abstracts. <https://www.cs.cmu.edu/~lanthony/papers/anthony-et-al-CHI2005.pdf> | read in full (round one); participants re-checked in round two: 48 "graduate or undergraduate students" | |
 | Anthony2007 | Anthony, Yang, Koedinger (2007). Benefits of handwritten input for students learning algebra equation solving. AIEd 2007. <https://www.cs.cmu.edu/~lanthony/papers/anthony-et-al-AIEd2007.pdf> | read in full (second reader) | |
 | AnthonyProject | Anthony. Multimodal algebra equation solving, project page, CMU. <https://www.cs.cmu.edu/~lanthony/research/multimodal/index.html> | read in full | |
 | Seitz2025 | Seitz, Lengfeld, Timofte (2025). The return of structural handwritten mathematical expression recognition. arXiv:2508.19773. | read in part (evaluation, Tables 1–2, limitations) | |
 | CROHME2023 | Xie et al. (2023). ICDAR 2023 CROHME competition report. | known only from Seitz2025's account | flag |
 | STACKdocs | STACK documentation, Answer tests: Equivalence. <https://docs.stack-assessment.org/en/Authoring/Answer_Tests/Equivalence/> | read in part (equivalence page) | |
 | WeBWorKsource | openwebwork/pg, lib/Value/Formula.pm and lib/Value.pm. <https://github.com/openwebwork/pg> | read in part (comparison, test points, default flags) | |
-| Richardson1968 | Richardson (1968). Some undecidable problems involving elementary functions of a real variable. Journal of Symbolic Logic 33(4). | not read; stated from memory | |
+| Richardson1968 | Richardson (1968). Some undecidable problems involving elementary functions of a real variable. Journal of Symbolic Logic 33(4), 514–520. | not read: the publisher's page gives only an extract; the theorem is known from secondary accounts (Wikipedia, read in full; the CRC Concise Encyclopedia of Mathematics, read in part), read in round two | flag |
 | Carl2022 | Carl, Lorenzen, Schmitz (2022). Natural language proof checking in introduction to proof classes: first experiences with Diproche. EPTCS 354. arXiv:2202.08131. | read in part (system, course, submissions, questionnaire, conclusion) | |
 | Otte2026 | Otte, Bos, Commelin, Portegies (2026). The educational proof assistant Waterproof in an introductory proof course. arXiv:2606.26809. | read in part (sections 2–5; appendices not read) | |
 | ThomaIannone2022 | Thoma, Iannone (2022). Learning about proof with the theorem prover Lean: the abundant numbers task. IJRUME 8(1). <https://ueaeprints.uea.ac.uk/id/eprint/81058/1/Published_Version.pdf> | read in part (methods, Table 3, limitations) | |
@@ -598,10 +846,10 @@ Each source is labelled by the best reading made in this session. "Flag" marks a
 | Pardos2024 | Pardos, Bhandari (2024). ChatGPT-generated help produces learning gains equivalent to human tutor-authored help. PLOS ONE 19(5). | read in part (methods, RQ1) | |
 | Greiffenhagen2024 | Greiffenhagen (2024). Checking correctness in mathematical peer review. Social Studies of Science 54(2). | read in part (introduction, methods counts, "Responsibility for correctness", "Checking correctness in practice", opening of "Mistakes and gaps") | |
 | Weber2008 | Weber (2008). How mathematicians determine if an argument is a valid proof. JRME 39(4). | read in part (author's manuscript: 4.1, 5.1, Table 1) | |
-| Inglis2013 | Inglis, Mejia-Ramos, Weber, Alcock (2013). On mathematicians' different standards when evaluating elementary proofs. Topics in Cognitive Science 5(2). | search snippet only in this session; read in part by the field B report (`proof-learning.md`, finding B8), which the owner can consult | |
+| Inglis2013 | Inglis, Mejia-Ramos, Weber, Alcock (2013). On mathematicians' different standards when evaluating elementary proofs. Topics in Cognitive Science 5(2). Author manuscript <https://sites.math.rutgers.edu/~jpmejia/files/Inglis%20Mejia%20Weber%20Alcock.pdf> | read in full in round two (author manuscript, sections 1–6, footnotes, Tables 1–2); round one had a search snippet only. Field #12 also read it in full, field B in part | |
 | Beck2025 | Beck, Eckman, Kern, Kreuter (2025). Bias in the loop: how humans evaluate AI-generated suggestions. arXiv:2509.08514. | read in part (abstract, section 4 design, 5.1 results, limitations) | |
-| Berzak2016 | Berzak et al. (2016). Anchoring and agreement in syntactic annotations. EMNLP 2016. | abstract only | |
-| Koyama2020 | Koyama et al. (2020). Effectiveness of double checking to reduce medication administration errors. BMJ Quality & Safety 29(7). | abstract only | |
+| Berzak2016 | Berzak et al. (2016). Anchoring and agreement in syntactic annotations. EMNLP 2016. <https://aclanthology.org/D16-1239.pdf> | read in part in round two (abstract, sections 1–4, discussion); abstract only in round one | flagged by the merge check; now read |
+| Koyama2020 | Koyama et al. (2020). Effectiveness of double checking to reduce medication administration errors. BMJ Quality & Safety 29(7). | read in part in round two (open-access text via Europe PMC); abstract only in round one | flagged by the merge check; now read |
 | Barkallah2026 | Barkallah, Bailey, Wen, Abouzaid, Ma (2026). Pseudo-formalization for automatic proof verification. arXiv:2605.20531. Described in a snippet as including a benchmark of arXiv proofs with author-corrected errors. | search snippet only; not used for any claim | flag |
 
 ### 8.4 Cost
@@ -617,8 +865,9 @@ Each source is labelled by the best reading made in this session. "Flag" marks a
 | StrongPNT | Math Inc. Strong PNT project page. <https://math-inc.github.io/strongpnt> | read in full; not used for a claim in the final text | |
 | EpochTrends2025 | Cottier et al. (2025). LLM inference prices have fallen rapidly but unequally across tasks. Epoch AI. | read in part | |
 | PriceProgress2026 | Gundlach, Lynch, Mertens, Thompson (2026). The price of progress. arXiv:2511.23455. | read in part (abstract, introduction) | |
-| Erol2025 | Erol et al. (2025), cost-of-pass figures. | known only from PriceProgress2026's account | |
+| Erol2025 | Erol et al. (2025). Cost-of-pass: an economic framework for evaluating language models. ICLR 2026, arXiv 2504.13359v2. | read in part in round two (abstract, 3.3); known only from PriceProgress2026's account in round one | flagged by the merge check; now read |
 | JobPostings | Advertised rates for mathematics experts reviewing AI proofs (several listings). | search snippet only | flag |
+| DownstreamREADME | Mathlib downstream reports, README of the service (twice-daily builds, bisection with hopscotch, scheduled pin bumps). | read in part (round two) | |
 | ArtificialAnalysis | Artificial Analysis model comparison pages (speed, time to first token). | search snippet only | flag |
 | ProofBench | Ma et al. Reliable fine-grained evaluation of natural language math proofs. arXiv:2510.13888. | known only from CostJudge2026's account | |
 
@@ -638,6 +887,56 @@ Each source is labelled by the best reading made in this session. "Flag" marks a
 | PiBase | pi-base/data repository (CONTRIBUTING.md, spaces, properties, theorems), commit 3e5220e. | read in part (contribution rules read; files machine-counted) | |
 | ProofWikiPythagoras | ProofWiki, Pythagoras's Theorem. | read in part | |
 | LMFDBLabels, DART, StacksStyle | LMFDB label pages; Database of Ring Theory; Stacks style guide. | search snippet only or not read | flag |
+
+### 8.6 Sources added in round two
+
+| Key | Source | How read | Flag |
+|---|---|---|---|
+| MejiaRamosWeber2014 | Mejía-Ramos, Weber (2014). Why and how mathematicians read proofs: further evidence from a survey study. Educational Studies in Mathematics 85(2). Author manuscript <http://www.math.rutgers.edu/~jpmejia/files/Mejia-Ramos%20&%20Weber%20(survey).pdf> | read in full (except references) | |
+| Geist2010 | Geist, Löwe, Van Kerkhove (2010). Peer review and knowledge by testimony in mathematics. In *PhiMSAMP*, College Publications. <http://www.lib.uni-bonn.de/PhiMSAMP/Data/Book/PhiMSAMP-bk_GeistLoeweVanKerkhove.pdf> | read in part (section 5, 6.3, opening of 7) | |
+| Lowe2022 | Löwe (2022). Measuring the agreement of mathematical peer reviewers. Axiomathes 32 (Suppl 3). <https://doi.org/10.1007/s10516-022-09647-x> | read in part (abstract, 1.1, 3, 4.1–4.2) | |
+| FransKosolosky2014 | Frans, Kosolosky (2014). Mathematical proofs in practice: revisiting the reliability of published mathematical proofs. Theoria 81. <https://ojs.ehu.eus/index.php/THEORIA/article/download/10758/11768> | read in part (4.1, 4.2, conclusion) | |
+| Schroter2008 | Schroter et al. (2008). What errors do peer reviewers detect, and does training improve their ability to detect them? J R Soc Med 101(10). | abstract only, via fields D and H (two downloads failed) | flag |
+| WeberCzocher2019 | Weber, Czocher (2019). On mathematicians' disagreements on what constitutes a proof. Research in Mathematics Education 21(3). | search snippet only; detail known only from #12's account | flag |
+| ReForm2025 | ReForm: reflective autoformalization. ICLR 2026. arXiv 2510.24592. | read in part (4.5, Table 3, appendix B) | |
+| FormalMATH2025 | Yu et al. (2025). FormalMATH: benchmarking formal mathematical reasoning of large language models. Preprint, arXiv 2505.02735. | read in part (pipeline, Table 2) | |
+| FormalAlign2024 | Lu et al. (2024). FormalAlign. Preprint, arXiv 2410.10135 (field H's Lu2024). | read in part (appendix G, Table 11) | |
+| FormalConj2026 | Firsching, Lezeau, Mercuri, Horváth et al. (2026). Formal Conjectures. arXiv 2605.13171v2 (NeurIPS 2026 Datasets and Benchmarks, per an author comment). | read in part (3.4, 4.2, Table 5) | |
+| LeanSide2026 | Guo et al. (2026). LeanSide: a formally verified co-reasoning system for natural-language proofs. arXiv 2610.00760. | search snippet only (grep of a download); detail known from #12's F11 and M's M3 | |
+| FormL4 | Lu et al. (2024). Process-driven autoformalization in Lean 4. arXiv 2406.01940. | search snippet only (grep of a download); detail known from M's M2 | |
+| Wingen2022 | Wingen, Berkessel, Dohle (2022). Caution, preprint! Brief explanations allow nonscientists to differentiate between preprints and peer-reviewed journal articles. Advances in Methods and Practices in Psychological Science 5(1). <https://madoc.bib.uni-mannheim.de/64907/> | read in part (abstract, studies 1–5, general discussion) | |
+| Carreira2025 | Carreira, Ferreira, Mendes, Christin (2025). Are users more willing to use formally verified password managers? Preprint, arXiv 2504.02124v2. | read in part (abstract, 4, 5.1, 6) | |
+| Pennycook2020 | Pennycook, Bear, Collins, Rand (2020). The implied truth effect. Management Science 66(11). | abstract only (full text refused three times) | flag |
+| Altay2024 | Altay, Gilardi (2024). People are skeptical of headlines labeled as AI-generated, even if true or human-made, because they assume full AI automation. PNAS Nexus 3(10). | abstract only this session (read in part by H) | |
+| Ayers2021 | Ayers (2021). A tool for producing verified, explainable proofs. PhD thesis, University of Cambridge. <https://www.edayers.com/ayers_thesis_final.pdf> | read in part (chapter 6) | |
+| FloresCruz2026 | Flores Cruz (2026). Detecting error in AI-generated text: the effects of authorship and word presentation speed. PhD dissertation, University of Central Florida. | abstract only | flag |
+| Tufano2024 | Tufano et al. (2024). Deep learning-based code reviews: a paradigm shift or a double-edged sword? Preprint, arXiv 2411.11401v3. | read in part (abstract, introduction, III.B, IV) | |
+| Bucinca2021 | Buçinca, Malaya, Gajos (2021). To trust or to think: cognitive forcing functions can reduce overreliance on AI. CSCW. arXiv 2102.09692. | read in part (abstract, 3.2, 4.1) | |
+| Dratsch2023 | Dratsch et al. (2023). Automation bias in mammography: the impact of artificial intelligence BI-RADS suggestions on reader performance. Radiology 307(4). | abstract only | |
+| Parasuraman2010 | Parasuraman, Manzey (2010). Complacency and bias in human use of automation. Human Factors 52(3). | abstract only | |
+| Westbrook2021 | Westbrook et al. (2021). Double-checking of medication administration in a paediatric hospital (PubMed 32769177). BMJ Quality & Safety 30(4). | abstract only | |
+| McAleese2024 | McAleese et al. (2024). LLM critics help catch LLM bugs. arXiv 2407.00215. | read in part (abstract, 1, team results) | |
+| MathlibAIPolicy | leanprover-community, "Contributing to mathlib", section "Use of AI" (source at commit dd3758e0, 19 August 2026), and its git history. | read in full (history read in part) | |
+| PiBase (AI policy) | pi-base/data, CONTRIBUTING.md, "AI Policy" (in the repository since 1 August 2026). | read in part (that section in full) | |
+| FormalConjContrib | google-deepmind/formal-conjectures, CONTRIBUTING.md. | read in part (AI passages) | |
+| OEISAI | OEIS wiki, "Use of AI for OEIS Submissions", approved revision of 29 November 2026. | read in full | |
+| arXivAI | arXiv moderation, "Policy for authors' use of generative AI language tools". | read in part (that section in full) | |
+| arXivCSReview | arXiv blog, 31 October 2025, review articles and position papers in computer science. | read in part | |
+| arXivOneStrike | arXiv's one-strike rule on hallucinated AI content (2026). | known only from a CERN Courier article (read in full) | |
+| WikipediaNEWLLM, WikipediaLLMPRV | English Wikipedia guideline on writing articles with LLMs; guideline on presumptive removal of AI-generated content. | read in full (raw wikitext) | |
+| LMSAI | London Mathematical Society, Ethical policy for journals, AI (October 2026). | read in full | |
+| AnnalsAI | Annals of Mathematics, submission guidelines, "AI & LLM Policy". | read in part (that section) | |
+| SpringerAI, ElsevierAI | Springer Nature editorial policy on AI; Elsevier generative AI policies for journals. | read in part | |
+| AMSAI | AMS, Use of Artificial Intelligence (journals policy). | search snippet only (page refused, HTTP 403) | |
+| Leiden2026 | Leiden Declaration on AI and Mathematics (2026). arXiv 2609.35334v2. | read in full | |
+| ZulipPNTDisclosure | Lean Zulip, PrimeNumberTheorem+ stream, "Disclosure of AI tools in PRs", January 2026. | read in full | |
+| Zulip2025 | Lean Zulip, "Discussion: AI-written mathematical proofs", November–December 2025. | read in full | |
+| Feng2026 | Feng, Trinh et al. (2026). Semi-autonomous mathematics discovery with Gemini: a case study on the Erdős problems. arXiv 2601.22401v3. | read in part (abstract, section 1) | |
+| Li2026Style | Li et al. (2026). AI has its own style in mathematical proving. arXiv 2611.16527v1. | abstract only | |
+| OpenAITokens | OpenAI Help Center, "Understanding and counting tokens". | read in full | |
+| AnthropicRefTokenizer | The provider's model reference bundled with this session's tools (cached 3 November 2026), tokenizer notes. | read in part | |
+| DownstreamREADME | Mathlib downstream reports, README of the service. | read in part | |
+| Erol2025 | Erol et al. (2025). Cost-of-pass: an economic framework for evaluating language models. ICLR 2026. arXiv 2504.13359v2. | read in part (abstract, 3.3) | |
 
 ## 9. How this report was made
 

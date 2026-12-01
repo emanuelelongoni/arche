@@ -1,39 +1,33 @@
-<!-- STATE
-Milestone: revised after the attack (1 December 2026). Sweep, deep read and attack done; section 7 answers all 121 objections.
-Next: the check V1 is running (wf_d88a8645-90b); then apply its findings, fill 8.4, remove this block and commit "Field M report: complete".
-Workflow run ids: sweep wf_c0a72347-feb; deep read wf_aac1b2ec-4ef; attack wf_2d687253-2b9 (all done; the container restarted during the attack's redundant re-run of section 3, which was not resumed). Agent notes are in the session scratchpad and are not committed.
--->
-
 # Field M report
 
 Turning formalised proofs back into explanations for people, and what formal libraries can and cannot give a learner.
 
 ## Summary for the owner
 
-**What was done.** Eight agents read about 70 sources, most in part from downloaded text, and counted comments and documentation in the pinned Mathlib. Seven other agents attacked every finding; section 7 answers their 121 objections, and most led to corrections. The evidence is texts and software, testimony, and short studies of students and crowd workers. Nothing studied the fixed audience.
+**What was done.** Eight agents read about 70 sources, most in part from downloaded text, and counted comments and documentation in the pinned Mathlib. Six other agents attacked every finding; section 7 answers their 121 objections, most by correcting the body, and a last agent checked the corrections. The evidence is texts, software, testimony and short studies of students and crowd workers; none concerns the fixed audience.
 
 **Findings, what each means, and confidence.**
 
-1. **Prose generated from a formal proof is new prose with its own errors** (M1; P4, Q102). No generator found was judged by anyone outside its makers' circle; reading published examples, we found errors the makers did not flag. *Means:* "machine-checked" never passes to generated text. *Confidence:* medium on direction, low on any rate.
-2. **Generating the sentence from the formal statement does not close the gap that blocks the design** (M2; Q99). Four Lean experts judged 0.575 of model renderings of a filtered random sample of Mathlib statements a "success", against 0.875 for Mathlib's basic ones, and agreed only fairly. *Means:* option (c) of Q99 still needs a separate check. *Confidence:* low to medium.
-3. **Under a green check, students missed some misreadings, even with the proved claim shown back** (M3; P4, H20). Confidence grew as they checked each rendered step, not from the green mark. *Means:* showing back what was proved is necessary, not sufficient; confirmation at every step is untested and may be tedious. *Confidence:* low; 23 students.
-4. **Mathlib rarely states a proof's idea** (M4; P5, H6, P3). Roughly 1–3% of its files do; long proofs often carry comments. Readers value the sketch and the hard step, which formal proofs omit, and cited reasons, which they supply. *Means:* proof ideas and motivation must be written; the library supplies statements, names, checks and some raw text. *Confidence:* high on the counts, medium on the rest.
-5. **Library proofs are shaped for a large reusable library** (M5; P8): short tactic proofs (two steps at the median), general lemmas, automation, sometimes another route than the taught one. *Means:* to teach and check a proof, Archē formalises that proof. *Confidence:* high on shape, medium on route.
-6. **No step size suits every reader** (M6; H22, Q13). Students' own steps were mostly one to three uses of a named definition or lemma; tutors disagreed even on single steps. *Means:* grain follows the profile; untested on readers. *Confidence:* medium on tutors, none on readers.
-7. **Displays built on a formal proof have one short positive test** (M7; H19, Q158): worked examples computed from a hidden Lean proof beat a written proof plus a chatbot, for 16 computer-science students, tested at once. *Means:* a candidate lesson aid, not a default; on-demand commentary once harmed retention (B2). *Confidence:* low.
+1. **Prose generated from a formal proof is new prose with its own errors** (M1; P4, Q102). No generator was judged independently on more than ten items; in published examples we found errors the makers did not flag. *Means:* "machine-checked" never passes to generated text. *Confidence:* medium on direction, low on any rate.
+2. **Generating the sentence from the formal statement does not close the gap that blocks the design** (M2; Q99). Four Lean experts called 0.575 of model renderings of a filtered random sample of Mathlib statements a "success" (probably optimistic), against 0.875 for basic ones, and agreed only fairly. *Means:* option (c) of Q99 still needs a separate check. *Confidence:* low to medium.
+3. **Under a green check, students missed some misreadings even with the proved claim shown back** (M3; P4, H20); confidence grew from checking each step, not from the mark. *Means:* showing back is necessary, not sufficient. *Confidence:* low; 23 students.
+4. **Mathlib rarely states a proof's idea** (M4; P5, H6): about 1–3% of files do, though over half of proofs of 40 lines or more carry a comment. Readers value the sketch and the hard step, which formal proofs omit, and cited reasons, which they supply. *Means:* ideas and motivation must be written; the library gives statements, checks and some raw text. *Confidence:* high on counts, medium otherwise.
+5. **Library proofs are shaped for a large reusable library** (M5; P8): tactic proofs of two steps at the median, general lemmas, automation, sometimes another route. *Means:* where the route differs from the taught proof, Archē formalises the taught one. *Confidence:* high on shape; medium on route and automation.
+6. **No step size suits every reader** (M6; H22, Q13). Students' own steps were mostly one to three uses of a named lemma; tutors disagreed even on single steps. *Means:* grain follows the profile. *Confidence:* medium on tutors, none on readers.
+7. **One short positive test of displays built on a formal proof** (M7; H19, Q158): computed worked examples beat a written proof plus a chatbot for 16 computer-science students, tested at once, but not on ordering the steps. *Means:* a candidate aid, not a default; on-demand commentary once harmed retention (B2). *Confidence:* low.
 8. **No technique label read off formal proofs has been validated** (M8; H3, H20, Q25). *Means:* techniques are tagged at authoring. *Confidence:* medium on the absence.
-9. **Raw machine-found proofs are hard to read, as library proofs often are** (M9; H8); readability work has been human and, increasingly, tool work, unrated by readers. *Confidence:* low to medium.
-10. **No study measured learning beyond an hour, or this audience** (M10). *Means:* prototypes with delayed tests decide. *Confidence:* medium.
+9. **Raw machine-found proofs are hard to read, as library proofs often are** (M9; H8); making them readable is human and tool work, unrated by readers. *Means:* raw output is rewritten and reviewed before learners see it. *Confidence:* low to medium.
+10. **No source read measured learning beyond an hour, or this audience** (M10). *Means:* prototypes with delayed tests decide. *Confidence:* medium.
 
-**On the hypotheses.** Nothing here refutes one as written. Sharpened: P4 ("machine-checked" belongs to the formal object only), H8 (provenance matters little; raw formal output is not teaching text), H20 (no support for recognising techniques from a formal check), H6 (formal proofs show the packaging, not the idea).
+**On the hypotheses.** None is refuted as written. Sharpened: P4 ("machine-checked" belongs to the formal object, at most to reviewed prose aligned step by step with it); H8 (raw formal output is not teaching text, whoever produced it; provenance matters little once rewritten and reviewed); H6 (formal proofs show the packaging, not the idea). H20's technique recognition gets no support from formal checking.
 
-**What stays unknown.** Learning from formal-derived explanations beyond an hour; what long-term adult learners take from them; an independent fidelity rate for 2025–2026 models on library statements and proofs.
+**What stays unknown.** Learning from formal-derived explanations beyond an hour; what long-term adult learners take from them; an independent fidelity rate for current models on library statements and proofs.
 
 **Ideas not considered before.**
-- Confirming the shown-back claim at each step, before any green mark (proposed and set aside as tedious by LeanSide's authors).
+- Confirming the shown-back claim at each step, before any green mark (considered and set aside as tedious by LeanSide's authors).
 - Worked examples and dependency links computed from a formal proof, as a lesson aid.
-- Counting a proof's grain as uses of named lemmas, on Archē's own step-aligned proofs.
-- Mathlib's long commented proofs and few proof-idea notes as raw text for authors.
+- Grain counted as uses of named lemmas, on Archē's own step-aligned proofs.
+- Mathlib's long commented proofs as raw text for authors.
 
 ## Contents
 
@@ -80,15 +74,15 @@ Every source marked "read in full" or "read in part" was downloaded and its text
 
 ### A. Making explanations from formal proofs and statements
 
-#### M1. Prose generated from a formal proof is new prose with its own errors; no generator found was judged by anyone outside its makers' circle, and close reading found errors
+#### M1. Prose generated from a formal proof is new prose with its own errors; no generator found was judged independently on more than ten items, and close reading found errors
 
-**Found.** Programs that write prose from formal or machine proofs go back to the 1990s (PROVERB and P.rex at Saarbrücken; Coscoy, Kahn and Théry for Coq; Holland-Minkley, Barzilay and Constable for Nuprl). Of those opened, three had their output judged for fidelity, all on small samples and by judges inside or close to the work:
+**Found.** Programs that write prose from formal or machine proofs go back to the 1990s (PROVERB and P.rex at Saarbrücken; Coscoy, Kahn and Théry for Coq; Holland-Minkley, Barzilay and Constable for Nuprl). Of those opened, three had their output judged for fidelity, all on small samples, by judges inside the work or recruited by the study that chose the model:
 
 - **Nuprl, 1999 and 2002.** The 1999 authors ran their generator on 37 proofs and "obtained an accurate and readable version of the proof in each case"; no method or outside judge is given. In 2002 one "Nuprl-familiar expert in formal logic" judged 20 held-out proofs, different from the 1999 ones, on whether texts "preserved the main ideas of the formal proofs without introducing ambiguities": 17 of 20 texts from the 1999 system passed, against 20 of 20 from a version with a learned word chooser. Blinding is not stated, the three failures are not described, and the first author of the 2002 paper co-wrote the 1999 system, so the judge is not shown to be independent `[our reading]`.
 - **Lean, 2025 (Hattori and others).** A pipeline turns each tactic step of a Lean proof into prose with hand-made templates per tactic and a library of lemma descriptions, then summarises recursively along the proof's structure. "The first authors, who holds a degree in applied mathematics" rated 1,242 steps from 38 formal proofs (17 textbook proofs written by hand "according to the structure of the original proofs", and 21 lemmas): with templates and the lemma library, 89.05% "Correct" and 5.15% "Misinformation"; with templates alone, 83.09% and 8.05%; without templates about 54% correct, the loss being incomplete or redundant text rather than more errors (Misinformation 2.5–3.5%). When all steps were summarised in one pass instead of recursively, "four [of 17] included reasoning not in the original proof and/or contained substantial logical inconsistencies"; the recursive summaries did not, which the authors put down to input size. Building a template "for every possible operation executable by a tactic" is "extremely time-consuming". For Mathlib and its Archive the paper gives four worked examples and no rate. Reading two of them, we found errors the authors do not flag: one states for "a metric space" a result whose proof needs a real (semi)normed space (false under the discrete metric), and drops the hypothesis r ≠ 0, which matters only in a trivial space; another names two of three triangle sides wrongly `[our own inference]`. Textbook-shaped formal proofs are the easy case for faithful rendering `[our own inference]`.
 - **FormL4, 2024.** In a model-selection check, four annotators judged on 10 Mathlib theorems whether each model's informalised statement and proof were "semantically equivalent" to the Lean ones: 70% to 80% by model, with the paper's two appendices giving different figures for the same check. The paper also says "it is usually infeasible to perfectly translate a set of formal proofs to a natural language ... formal proofs are often expressed in pre-defined lemmas or environments that are exclusively constructed in the Lean 4 language", and does not aim at "strict semantic alignment".
 
-Two large corpora pair Lean proofs with generated prose and carry no measured fidelity. Herald (2024–2025; 44,000 to 45,000 proof pairs, "one of the largest" by its own account) translates each tactic line and then summarises; its proof pairs were assessed only through four worked examples. Its authors write that "the level of detail in the translated proofs is closer to formal language rather than natural language", and that their rule against formal words in formulas "is often violated". In one example they praise, the summary calls a sufficient condition "equivalent"; the stepwise text had it right `[our own inference]`. TheoremLlama's corpus of about 107,000 Mathlib theorems with generated proofs is larger (abstract only).
+Two large corpora pair Lean proofs with generated prose and carry no measured fidelity. Herald (2024–2025; 44,000 to 45,000 proof pairs, "one of the largest" by its own account) translates each tactic line and then summarises; its proof pairs were assessed only through four worked examples. Its authors write that "the level of detail in the translated proofs is closer to formal language rather than natural language", and that their rule against formal words in formulas "is often violated". In one example they praise, the summary calls a sufficient condition "equivalent"; the stepwise text had it right `[our own inference]`. TheoremLlama's corpus of 106,852 Mathlib theorems with generated proofs is larger.
 
 Errors appeared at each stage we could see: the rendering of single steps (about 5% of steps), the rendering of the statement (the "metric space" slip), and summaries made in one pass `[our own inference, from few cases]`.
 
@@ -160,7 +154,7 @@ Other sources. The authors of a 2026 study of proofs backed by generated Lean wa
 
 **Means for Archē.** The formal library is a source of statements, names, dependencies and a check of proof, and, in its long commented proofs and few proof-idea notes, of raw text an author can rewrite. It is not a source of proof ideas, motivation or the "where else" of a technique; those must be written, by people or by AI at authoring time, and reviewed (P3, P5). H11's fallback "start from Mathlib" buys statements and checks, not teaching text `[our own inference]`.
 
-**Confidence.** High on the counts (lexical; the proof-idea figures are lower bounds, about 1–3%). Medium that formal proofs lack part of what readers need: testimony is mostly consistent, with dissent among contributors on whether proofs should be readable; the one rating study is small, self-rated and run by the system's author.
+**Confidence.** High on the counts. The proof-idea figures are lexical estimates that miss other wordings and include some false matches; they are likely undercounts, about 1–3% and most likely near 3%. Medium that formal proofs lack part of what readers need: testimony is mostly consistent, with dissent among contributors on whether proofs should be readable; the one rating study is small, self-rated and run by the system's author.
 
 `[observation (our count; a rating study); expert testimony; other: mathematics students and post-docs (11, Cambridge); other: Coq users (4 doctoral students, software verification); other: Mathlib, no people; bears on P5, H5, H6, H3, P3, H11, H10, H1; sources MathlibPinned, MathlibDoc, MathlibStyle, Buzzard2022, Kontorovich2025, ZulipPretty2022, Ayers2021, ShiPierceHead2023, KlowdenTao2026, Granville2023, DeDiosPont2026, Avigad2023, Massot2021, Aberdein2019]`
 
@@ -172,13 +166,13 @@ Other sources. The authors of a 2026 study of proofs backed by generated Lean wa
 - *Automation.* A contributor: "When I read simp only [foo, bar, baz], I have no idea what happened". The style guide does not ask for a final `simp` to be expanded into its full lemma list, so as not to "drown the useful information of what key lemmas were added ... in a sea of basic simp lemmas". Contributors disagreed whether explicit rewrites are more brittle than `simp`: one held they make proofs "longer and more brittle", another that "a big simp can be traumatic to fix". The authors of a focus-group study of KeY and Isabelle users, people writing proofs, concluded that "users may lose the comprehension of the proof by applying automatic strategies". In a four-person Coq pilot, three readers rewrote automated steps by hand to look for a planted bug; two found it, and the fastest (about three minutes) did not de-automate; the bug was in a definition. The authors: "the automation of the proof script often stood in the way".
 - *Length.* Formal text runs longer than informal text: compressed, 3.1 to 4.1 times in Wiedijk's three measurements; "3–6" in other reports with mixed units; about 20 times by line count when the source only sketches, which its authors put down partly to a concise source and partly to "our proof style is more prolix than is strictly necessary". One Lean measurement gave 5.12 with comments and 3.42 without.
 
-**Bears on.** P8, H10, H5; Q102, Q125.
+**Bears on.** P8, H10, H5, P6; Q102, Q125.
 
 **Means for Archē.** A step-by-step rendering of the library's proof would be long, would follow the library's route, and would skip what automation closed. Where the library uses another route than the taught proof, Archē must formalise the taught proof itself to check it, step-aligned and with automation limited (P8; field K's K3; case study F1). Mathlib's habit of small named lemmas may suit a grain counted in named lemmas (M6) `[our own inference]`. The compiler's dependencies of a proof can check a hand-written prerequisite list only for that formalised proof, and are mostly infrastructure `[our own inference]`.
 
 **Confidence.** High on shape (counts and primary texts). Medium on route (two cases) and on what automation does to readers (testimony and a four-person pilot).
 
-`[observation (library statistics; a four-person pilot; focus groups); expert testimony; other: Mathlib, no people; other: Coq users (4 doctoral students), KeY and Isabelle users (12, mostly master's and doctoral students); bears on P8, H10, H5; sources Li2026, MathlibPinned, Massot2021, ZulipPretty2022, MathlibStyle, Kontorovich2025, Beckert2014, ShiPierceHead2023, Wiedijk2000, Dzamonja2020, ZulipDeBruijn2020]`
+`[observation (library statistics; a four-person pilot; focus groups); expert testimony; other: Mathlib, no people; other: Coq users (4 doctoral students), KeY and Isabelle users (12, mostly master's and doctoral students); bears on P8, H10, H5, P6; sources Li2026, MathlibPinned, Massot2021, ZulipPretty2022, MathlibStyle, Kontorovich2025, Beckert2014, ShiPierceHead2023, Wiedijk2000, Dzamonja2020, ZulipDeBruijn2020]`
 
 ### C. Grain, displays and techniques
 
@@ -217,7 +211,7 @@ Readers of generated proofs disagreed too. Of the 11 Cambridge raters, by the th
 
 **Confidence.** Low: one controlled study of 16 students, one null study outside mathematics, and testimony largely from one proposer.
 
-`[controlled study (within-subject, immediate); controlled study (crowd workers); observation; expert testimony; undergraduates (16, computer science); other: crowd workers on Prolific (173, logic proofs); other: HOL users (7), proof-assistant users (30, mostly doctoral students); bears on H19, H14, H15, Q158; sources Explorable2026, Alrabbaa2021, Aitken1995, Shi2025QED, Massot2021, Buzzard2022, Tao2024MAP, Avigad2023, TranMinh2025; B1, B2]`
+`[controlled study (within-subject, immediate); controlled study (crowd workers); observation; expert testimony; undergraduates (16, computer science); other: crowd workers on Prolific (173, logic proofs); other: HOL users (7), proof-assistant users (30, mostly doctoral students); bears on H19, H14, H15, P5, Q158; sources Explorable2026, Alrabbaa2021, Aitken1995, Shi2025QED, Massot2021, Buzzard2022, Tao2024MAP, Avigad2023, TranMinh2025; B1, B2]`
 
 #### M8. No technique label read off formal proofs has been validated against human labels; the nearest measure is of route, not technique
 
@@ -234,7 +228,7 @@ Readers of generated proofs disagreed too. Of the 11 Cambridge raters, by the th
 
 **Confidence.** Medium on the absence; high on the frequency figures.
 
-`[observation (library statistics; a recommender's agreement with authors' choices); expert testimony (tool authors); other: Mathlib and Isabelle libraries, no people; mathematicians (3, via AI16); bears on H3, H20, P6, Q25; sources Li2026, NagashimaHe2018, HerasKomendantskaya2014; AI16]`
+`[observation (library statistics; a recommender's agreement with authors' choices); expert testimony (tool authors); other: Mathlib and Isabelle libraries, no people; mathematicians (3, via AI16); bears on H3, H20, P6, Q25, Q95; sources Li2026, NagashimaHe2018, HerasKomendantskaya2014; AI16]`
 
 ### D. Machine-found proofs, and the evidence base
 
@@ -273,7 +267,7 @@ Ten questions are routed to field M (case study 5.14); Q99 blocks the design.
 
 | Question | Verdict | Evidence | Leaning |
 |---|---|---|---|
-| **Q99 (blocking)**: what checks that the sentence a learner reads says what the formal statement says? | in part | Option (c): four experts rated 0.575 of model renderings of a filtered random sample of Mathlib statements a success (undefined in the check; elsewhere semantic equivalence), 0.875 of basic ones, kappa 0.37 (2024); renderings of elementary course statements were rarely at fault in one 2026 system; large generated corpora are unmeasured (M2). These are also the error rates of the back-translation step in option (b). Under a green check with the claim shown back, students missed some misreadings (M3). (c) as framed, generation from Archē's own readable formal statements, is untested. Field E holds (a), (b) and (d). | (c) only as a draft followed by a separate check; (d) stays the honest default until a check is in place |
+| **Q99 (blocking)**: what checks that the sentence a learner reads says what the formal statement says? | in part | Option (c): four experts rated 0.575 (probably optimistic) of model renderings of a filtered random sample of Mathlib statements a success (undefined in the check; elsewhere semantic equivalence), 0.875 of basic ones, kappa 0.37 (2024); renderings of elementary course statements were rarely at fault in one 2026 system; large generated corpora are unmeasured (M2). These are also the error rates of the back-translation step in option (b). Under a green check with the claim shown back, students missed some misreadings (M3). (c) as framed, generation from Archē's own readable formal statements, is untested. Field E holds (a), (b) and (d). | (c) only as a draft followed by a separate check; (d) stays the honest default until a check is in place |
 | Q102: what "machine-checked" means for a proof when the library proves the statement another way; tying a formal proof to the text step by step, and for which proofs it is worth the cost | in part | Generating text from a formal proof (option c) produced errors its makers did not report and reads "closer to formal language" (M1); step-by-step rendering needs a template per tactic, "extremely time-consuming"; the library's proof can take another route (M5); automation blurs steps (M5), as (b)'s stated risk says; the one step-aligned formalisation is in field K (K3). No cost figure for (b), and no answer to "for which proofs". | (b) Archē's own step-aligned formal proof, automation limited, with the prose written and reviewed |
 | Q101: is a content state per unit or per claim; what "machine-checked" can mean for kinds that are not formal statements | in part | Prose generated from a checked proof is not checked (M1). Option (d) mapped claim by claim, as LeanSide does, produced unfaithful mappings that students sometimes missed (M3). | (b) per claim; (d) only for proof prose written against Archē's own step-aligned formal proof and reviewed, never for generated prose; (e) for glosses and techniques |
 | Q13: is a proof one unit with variant steps, assembled per learner, or one unit per fixed text? | in part | Grain should follow the learner (M6), which favours (a); every assembled text needs checking (Q13's own cost; M1 only by analogy, since M1 concerns model-generated text). No reader study of either. | Undecided: (a) restricted to choosing among reviewed variants per step fits both; otherwise (b) as an interim |
@@ -296,7 +290,7 @@ Two questions not routed here are touched: Q95 (recognising techniques in a lear
 | H5 (many proofs and explanations) | Supported in need: the formal library gives one proof, sometimes by another route, and few explanations; Archē must supply both. | M4, M5 |
 | H6 (idea and packaging) | Sharpened: a formal proof makes the logical packaging explicit (contradiction and contraposition are tactics) but does not state the idea; the idea must be written. | M4 |
 | H8 (who produced a proof does not matter) | Sharpened: raw formal output, whoever produced it, is not teaching text; once rewritten and reviewed, provenance matters little; whether machine proofs need extra checking is disputed (AI17). Automatic shortening exists (step counts only). | M9 |
-| H10 (checked against Lean) | Sharpened: the check does not pass to generated or written prose; the learner's sentence needs its own check. | M1, M2, M3, M4, M5, M9 |
+| H10 (checked against Lean) | Sharpened: the check does not pass to generated prose, nor to written prose unless it is aligned step by step with Archē's own formal proof and reviewed; the learner's sentence needs its own check. | M1, M2, M3, M4, M5, M9 |
 | H11 (sources; formal fallback) | Sharpened: a formal source supplies statements, checks and some raw text, not teaching text. | M4 |
 | H14 (any order) | Untested here. | M7 |
 | H15 (unlocking) | Untested here; opening background in place (prerequisites shown on demand) is proposed by formalisers and not tested; step grain depends on what is known. | M6, M7 |
@@ -304,7 +298,7 @@ Two questions not routed here are touched: Q95 (recognising techniques in a lear
 | H20 (the system checks proofs and recognises techniques) | No support from formal checking for "recognises its techniques" (an absence, M8); where recognition would rest on a formal check, field K's K3 argues against it. Checking by formalisation needs the proved claim shown back, and even then misreadings slipped through. | M3, M8, M10 |
 | H22 (faithful profile) | Sharpened: a step's right size depends on the profile; a green formal check is not evidence that the learner meant what was proved. | M3, M6, M10 |
 | P3 (AI spent at authoring) | Consistent for generating and reviewing explanations at authoring; in tension with checking learners' proofs by formalisation, which needs a model at each step. | M1, M2, M3, M4, M9 |
-| P4 (three content states) | Sharpened: "machine-checked" belongs to the formal object only; generated or written prose needs its own state, per claim or none (Q101 b or e). | M1, M2, M3 |
+| P4 (three content states) | Sharpened: "machine-checked" belongs to the formal object; prose needs its own state, per claim or none (Q101 b or e). The one possible exception is proof prose written and reviewed against Archē's own step-aligned formal proof, whose claims map to checked steps (Q101 d); generated prose never qualifies. | M1, M2, M3 |
 | P5 (one thing of one kind; computed lessons) | Sharpened: explanations attached to units cannot come from the formal library; assembled lessons are new text; grain varies by learner. | M4, M6, M7 |
 | P6 (checkable reasons) | Sharpened: formal dependencies and tactics check cited lemmas, not reasons, and are mostly infrastructure. | M5, M8 |
 | P8 (alternative formal proofs in Archē's project) | Supported where the library's route differs from the taught one, as for the case study's theorem. | M5 |
@@ -315,7 +309,7 @@ No evidence here bears on H2, H7, H9, H12, H13, H16, H17, H18, H21, H23 to H27, 
 
 **Left out.**
 1. Systems in which the checked text is itself readable prose (Naproche, Lurch, controlled languages such as Verbose Lean, Diproche, Waterproof) as library formats. Field E listed this as its follow-up 5; this session read only what bears on M3 and M7.
-2. Automatic legibility of prover output beyond M9: Sledgehammer's Isar reconstruction (search snippet only), and Mathlib's `#explode` proof table (field E's E6).
+2. Automatic legibility of prover output: the full Sledgehammer paper (M9 uses a search snippet only), and Mathlib's `#explode` proof table (field E's E6).
 3. LeanAide (one query, nothing evaluated found) and displays with no reader evaluation (Paperproof, Alectryon, ProofWidgets).
 4. Tactic prediction as a field (TacticToe, Tactician, CoqGym) and proof planning (Bundy): recalled, not opened.
 5. Readable proofs in geometry beyond AlphaGeometry (the area method and its readability measures), and the 12-pupil geometry pilot's test materials.
@@ -335,6 +329,7 @@ No evidence here bears on H2, H7, H9, H12, H13, H16, H17, H18, H21, H23 to H27, 
 - Hentschel, Hähnle and Bubel (2016), an empirical evaluation of two user interfaces of a program verifier (ASE 2016): title only.
 - Iannone and Thoma (2023), students' perceptions of Lean: the download returned an error page.
 - An eye-tracking study of students reading formal proofs about algorithms (ICSE 2023): two downloads failed.
+- The Lurch classroom experiments (Carter and Monks; cited in TranMinh2025): two downloads returned HTML pages.
 - Zammit (1999), *On the readability of machine checkable formal proofs*, PhD thesis, Kent: known only as a citation.
 - The AlphaProof paper (Nature, 2025) and its supplementary material: recalled, not opened.
 - Rav (1999) and Azzouni (2004): known only through quotations.
@@ -390,7 +385,7 @@ No evidence here bears on H2, H7, H9, H12, H13, H16, H17, H18, H21, H23 to H27, 
 | Shi2025QED | Shi, Torczon, Goldstein, Pierce, Head, "QED in context", OOPSLA 2025 | read in part (abstract, §3.1, §6.2) | M7 |
 | ShiPierceHead2023 | Shi, Pierce, Head, "Towards a science of interactive proof reading", PLATEAU 2023 (CMU KiltHub) | read in full | M4, M5 |
 | Tao2024MAP | Tao, "Machine assisted proof", preprint, 8 June 2024 (NSF PAR) | read in part (introduction; "Proof assistants" section) | M7 |
-| TheoremLlama2024 | Wang and others, "TheoremLlama", arXiv:2407.03203 | abstract only (corpus size) | M1 |
+| TheoremLlama2024 | Wang and others, "TheoremLlama", arXiv:2407.03203 | read in part (§2.1, for the corpus size) | M1 |
 | TranMinh2025 | Tran Minh, Gonnord, Narboux, "Proof assistants for teaching: a survey", ThEdu'24, EPTCS 419; arXiv:2505.13472 | read in part (§§1–3, conclusion) | M7, M10 |
 | WangSu2015 | Wang and Su, "Automated geometry theorem proving for human-readable proofs", IJCAI 2015 | read in part (abstract, §1, §3.3) | M10 |
 | Wiedijk2000 | Wiedijk, "The de Bruijn factor", note, Nijmegen (undated) | read in full | M5 |
@@ -406,7 +401,7 @@ Also read, carrying no finding: Coqatoo (Bedford 2017, read in full: a proof of 
 
 ### 7.1 How the attack was run
 
-Five agents that had not written the draft each took a disjoint slice: A1 findings M1–M2; A2 M3, M7 and M10; A3 M4–M5 and the count's method; A4 M6, M8 and M9; A5 the summary and sections 3 to 8 against the brief. Each was given the report, the downloaded sources and the pinned Mathlib, not the writer's notes as conclusions, and had to raise an objection or record what it tried and could not break for every finding in its slice. A check in the workflow script then looked for slices whose labels were not covered; because A5 labelled its entries "S3 (case-study table)" rather than "S3", the check started two redundant re-runs (sections 3 and 5). The section-5 re-run completed (its entries, which it numbered A5-1 to A5-25, are called R5-1 to R5-25 here) and raised 25 further objections across the summary and sections 3 to 8; the section-3 re-run was lost when the container restarted and was not resumed, since sections 3 drew 16 objections from A5 and R5. In all 121 objections were raised: A1 17, A2 18, A3 15, A4 21, A5 25, R5 25. Every finding drew at least three. Duplicates between A5 and R5 are answered together.
+Five agents that had not written the draft each took a disjoint slice: A1 findings M1–M2; A2 M3, M7 and M10; A3 M4–M5 and the count's method; A4 M6, M8 and M9; A5 the summary and sections 3 to 8 against the brief. Each was given the report, the downloaded sources and the pinned Mathlib, not the writer's notes as conclusions, and had to raise an objection or record what it tried and could not break for every finding in its slice. A check in the workflow script then looked for slices whose labels were not covered; because A5 labelled its entries "S3 (case-study table)" rather than "S3", the check started two redundant re-runs (sections 3 and 5). The section-5 re-run completed (its entries, which it numbered A5-1 to A5-25, are called R5-1 to R5-25 here) and raised 25 further objections across the summary and sections 3 to 8; the section-3 re-run was lost when the container restarted and was not resumed, since section 3 drew 16 objections from A5 and R5. In all 121 objections were raised: A1 17, A2 18, A3 15, A4 21, A5 25, R5 25. Every finding drew at least three. Duplicates between A5 and R5 are answered together.
 
 Verdicts: **accepted** (the body was corrected as stated), **partly accepted**, or **rejected** (with the reason).
 
@@ -455,7 +450,7 @@ Verdicts: **accepted** (the body was corrected as stated), **partly accepted**, 
 | Objection | Raised | Answer |
 |---|---|---|
 | A3-1 | The 1.1% is set by one- and two-line proofs; 54.6% of proofs of 40+ lines carry a comment (re-run of our script). | Accepted: we repeated the run and got the same figures; M4's heading, body and summary now report rates by length and drop "almost no explanation". |
-| A3-2 | The proof-idea figures cover first module notes only and are lower bounds; all comments give 176 files, and a hand sample suggests about 3%. | Accepted: "roughly 1–3%"; the figures are called lower bounds. |
+| A3-2 | The proof-idea figures cover first module notes only and are lower bounds; all comments give 176 files, and a hand sample suggests about 3%. | Accepted: "about 1–3%, most likely near 3%"; after the check (7.17) the figures are called likely undercounts, not lower bounds, since a lexical count also has false matches. |
 | A3-3 | The rating table was quoted selectively; readers also value cited lemmas and hidden trivia, which formal proofs supply. | Accepted: the full table and the author's conclusion are given; the heading now says readers value both. |
 | A3-4 | Scholze did not formalise; Massot says formalisation's clarity can live in the finished library; the forum thread was a debate. | Accepted: all three corrected; confidence wording now "mostly consistent, with dissent". The narrow absence (no reader reports insight from a finished formal proof) held under the attacker's two searches. |
 | A3-10, R5-22 | The style guide asks module notes to mention "proof techniques" and encourages comments in proofs; "mathematical meaning" is for definitions. | Accepted: the rules are now stated as written. |
@@ -539,7 +534,7 @@ Verdicts: **accepted** (the body was corrected as stated), **partly accepted**, 
 
 | Objection | Raised | Answer |
 |---|---|---|
-| A5-3 | Items 5 to 9 had no "Means", and M10 had no item. | Accepted: all added; the summary is about 690 words, within the range of merged reports. |
+| A5-3 | Items 5 to 9 had no "Means", and M10 had no item. | Accepted: all added; the summary stays within one page. |
 | A5-10 | Idea 4 dropped its caveat and misread Hattori. | Accepted: idea removed (see A1-2). |
 | A5-11, R5-21 | "Under 1.3%" is not a bound. | Accepted: "roughly 1–3%". |
 | A5-12 | Item 5's single "high" hides medium on route and automation; the median is for tactic proofs. | Accepted. |
@@ -584,6 +579,10 @@ Verdicts: **accepted** (the body was corrected as stated), **partly accepted**, 
 
 Among the entries recorded as held: the option letters of all ten rows of section 3 against the case study; the summary's length against the merged reports; the figures 0.575, 0.875, kappa 0.373 and the case study's theorem against their sources; eight "read in full" labels against the extracted texts; the search counts in 8.2 against the agents' notes; the plain declaration counts on the pinned Mathlib (193,275 by grep); the narrow absence that no reader reports insight from a finished formal proof; and, with fresh searches, the absences of a human-rated informalisation figure for 2025–2026 models on library statements, of a validated technique label read off formal proofs, and of any evaluation of the Natural Number Game.
 
+### 7.17 The check of the corrections
+
+A further agent (V1) checked all 121 answers against the body. It found ten corrections not fully carried into the summary or tables (the M9 summary item lacked a Means; 8.4 was empty; the summary's grade and Means for M5, the ordering result for M7, the scope of M10, the bias of the 0.575 figure, the rates by length for M4, and the hypothesis line did not yet match their findings; the P6 row cited M5, whose bears-on line lacked P6) and ten new slips: Q101's leaning allowed option (d) while P4, H10 and M1 said "formal object only"; TheoremLlama's corpus size came from its §2.1, not the abstract (we then read §2.1); "sections 3" for "section 3"; seven attacking agents where six produced objections; the Lurch experiments missing from the could-not-be-read list; a left-out item contradicting M9; two labels missing P5 and Q95; proof-idea figures called lower bounds though a lexical count also has false matches; and M1's "outside its makers' circle", which the FormL4 check does not fit. All twenty were fixed as the agent proposed, except that P4 and H10 were qualified rather than dropping (d) from Q101, and M1 now says no generator was judged independently on more than ten items.
+
 ## 8. How the report was made
 
 ### 8.1 The run
@@ -595,7 +594,7 @@ The session started at 23:29 UTC on 30 November 2026 from `research/wave-1` and 
 | Sweep | S1 early proof-to-text systems, step size and the de Bruijn factor; S2 informalisation by language models and machine-found proofs; S3 people reading displays derived from formal systems; S4 testimony, Mathlib's own rules, techniques from formal proofs | wf_c0a72347-feb | Searched, downloaded and read sources; wrote notes with verbatim quotes, reading labels and grades |
 | Deep read | D1 the Cambridge rating study and early generators; D2 informalisation and Explorable Proofs; D3 LeanSide, display studies and step grain; D4 a count on the pinned Mathlib and the testimony | wf_aac1b2ec-4ef | Re-opened each source, checked every quote and figure against the text, and recorded corrections to the sweep notes |
 | Attack | A1 M1–M2; A2 M3, M7, M10; A3 M4–M5 and the count; A4 M6, M8, M9; A5 the summary and sections 3–8; R5 a redundant re-run on sections 3–8; a second re-run (section 3) lost to a container restart | wf_2d687253-2b9 | Re-opened the sources and the pinned Mathlib and tried to refute their slice (section 7) |
-| Check | V1: does each correction marked as made appear in the body? | see 8.4 | See 8.4 |
+| Check | V1: does each correction marked as made appear in the body? | wf_d88a8645-90b | Checked all 121 answers; found 10 not fully applied and 10 new slips, all then fixed (7.17) |
 
 The writer (the main session) folded the notes into findings, wrote every section, and answered the objections. Where the deep read corrected the sweep, the corrected figure is used.
 
@@ -611,8 +610,14 @@ Failed downloads: the eye-tracking study of formal proofs (connection reset twic
 
 ### 8.3 Our own counts
 
-On Mathlib at the pinned commit 6ebcce37 (22 November 2026), 8,730 files under `Mathlib/`: a comment lexer found `--` line comments, nested `/- -/` blocks, `/--` docstrings and `/-!` module notes, skipping strings. Declarations: column-0 `theorem` or `lemma`, with attributes and modifiers allowed (193,345; a plain grep gives 193,275; 56 indented ones are missed). A proof body runs from the first `:=` at bracket depth 0 (or a `|` or `where` line) to the first blank line or column-0 line; its length is the number of lines it spans. A proof "has a comment" if a `--` or non-doc `/-` comment starts inside it (2,198); a line-based cross-check gave 2,213 of 193,496. Rates by body length (1.7% at 6–9 lines up to 54.6% at 40 or more) come from an attacker's re-run of the same script with finer bins, which we repeated with the same result. Of the 1,979 commented proofs left after removing those whose comments are all administrative (porting notes, to-do notes, deprecations), 60 were hand-sorted: 42 explain a mathematical step or plan, 18 are about Lean. Docstrings: a `/--` comment immediately before the declaration, skipping attributes (29,579). Module notes: the first `/-!` block per file (8,588 files have one), matched against a narrow proof-idea pattern (`## (Main )?[Pp]roof|[Pp]roof (sketch|outline|strategy|idea)|[Ii]dea of (the )?proof`; 30 files, about 24 genuine on a hand check) and a broader phrase set (110 files, not hand-checked); over all comments the broad set matches 176 files, and the attacker's hand sample of 25 further files matched by looser phrases found 11 that state a proof's plan. All figures are lexical approximations, not Lean's parse; the proof-idea figures are lower bounds. The `Counterexamples` folder holds 31 files.
+On Mathlib at the pinned commit 6ebcce37 (22 November 2026), 8,730 files under `Mathlib/`: a comment lexer found `--` line comments, nested `/- -/` blocks, `/--` docstrings and `/-!` module notes, skipping strings. Declarations: column-0 `theorem` or `lemma`, with attributes and modifiers allowed (193,345; a plain grep gives 193,275; 56 indented ones are missed). A proof body runs from the first `:=` at bracket depth 0 (or a `|` or `where` line) to the first blank line or column-0 line; its length is the number of lines it spans. A proof "has a comment" if a `--` or non-doc `/-` comment starts inside it (2,198); a line-based cross-check gave 2,213 of 193,496. Rates by body length (1.7% at 6–9 lines up to 54.6% at 40 or more) come from an attacker's re-run of the same script with finer bins, which we repeated with the same result. Of the 1,979 commented proofs left after removing those whose comments are all administrative (porting notes, to-do notes, deprecations), 60 were hand-sorted: 42 explain a mathematical step or plan, 18 are about Lean. Docstrings: a `/--` comment immediately before the declaration, skipping attributes (29,579). Module notes: the first `/-!` block per file (8,588 files have one), matched against a narrow proof-idea pattern (`## (Main )?[Pp]roof|[Pp]roof (sketch|outline|strategy|idea)|[Ii]dea of (the )?proof`; 30 files, about 24 genuine on a hand check) and a broader phrase set (110 files, not hand-checked); over all comments the broad set matches 176 files, and the attacker's hand sample of 25 further files matched by looser phrases found 11 that state a proof's plan. All figures are lexical approximations, not Lean's parse; the proof-idea figures are likely undercounts, since the patterns miss other wordings, though the broad set was not checked for false matches. The `Counterexamples` folder holds 31 files.
 
 ### 8.4 Cost record
 
-To be completed at the end of the run.
+- **Agent runs:** 16 through the Workflow tool: 4 sweep, 4 deep read, 7 attack (5 planned, 2 redundant re-runs started by a labelling mismatch, one of them lost to a container restart), 1 check. At most 5 ran at once (the attack); search-heavy agents at most 4 at once (the sweep).
+- **Subagent tokens:** about 1.37 million output tokens counted from the transcripts (sweep 0.41 million, deep read 0.33 million, attack 0.55 million, check 0.08 million). The Workflow tool's own totals were 1.07 million for the sweep, 0.86 million for the deep read and 0.22 million for the check; its total for the attack was lost in the restart.
+- **Elapsed:** about 2 hours (23:29 UTC on 30 November to about 01:30 UTC on 1 December 2026), including one container restart during the attack; no completed work was lost.
+- **Models:** every agent and the main session ran on the model the brief names for all report sessions; every agent message in the four workflow transcripts was served by it; no fallback.
+- **Searches:** 74 web searches in standard mode, none refused or failed; the lost re-run's searches are unknown.
+- **Failed agents:** none failed on its own; one redundant re-run was lost to the restart and not resumed.
+- **Workflow tool:** worked; no launch stalled for approval. Runs: wf_c0a72347-feb (sweep), wf_aac1b2ec-4ef (deep read), wf_2d687253-2b9 (attack), wf_d88a8645-90b (check).

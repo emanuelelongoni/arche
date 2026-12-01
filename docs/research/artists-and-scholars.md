@@ -1,7 +1,7 @@
 <!-- STATE
 Milestone: corrected after the attack (pushed). Started 23:29 UTC, 30 November 2026.
 Done: plan; sweep and quote check (wf_8af93c68-7a8, 8 agents); gap-fill (1 agent); draft; attack (wf_14514106-a79, 5 agents, 91 objections, all answered in section 8); body corrected.
-Next: one agent checks that every correction marked in section 8 appears in the body; fix what it finds; final commit with the cost record.
+Next: one agent checks that every correction in section 8 appears in the body (first run lost to a container restart at about 01:05 UTC; rerun started 01:12 UTC); fix what it finds; final commit with the cost record.
 Scratch notes and downloaded texts live outside the repository and are lost if this machine is reclaimed.
 -->
 

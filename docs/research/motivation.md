@@ -1,7 +1,7 @@
 <!-- STATE
 Round-two follow-up (rank 7, ticket #22), session started 2026-12-01 08:45 UTC.
 Done: W1 search and read (wf_7cd5d373-d06; 6 agents; 164 searches; 262 checked claims); draft of the section "Follow-up (round two)" (I15 to I20, R2.1 to R2.9), body changes marked "(revised in round two)", summary, section 9.1 sources, section 10 round-two paragraph (part).
-Next: W2 attack (three or four fresh agents on the new section, the body changes, sources and labels, the search log and selection/platform split); answer objections in section 8.8; check corrections; final commit.
+Next (W2 launched next): W2 attack (three or four fresh agents on the new section, the body changes, sources and labels, the search log and selection/platform split); answer objections in section 8.8; check corrections; final commit.
 Scratch (not durable): session scratchpad r2/ (w1.json, S1..S3 texts).
 -->
 # Field I report
@@ -10,11 +10,11 @@ Motivation, habit and disciplined study without rewards.
 
 ## Summary for the owner
 
-**What was done.** In round one, ten agents read about 80 sources in full or in part and about 30 more as abstracts; five others attacked the draft (section 8 answers 116 objections). In round two, the first synthesis's follow-up 7 (what kept the adults who persisted) was answered with 164 new searches and 68 new sources, about 30 of them read in full or in part, and attacked again (section "Follow-up (round two)", I15 to I20) (revised in round two). No source studied the fixed audience, and the new searches found none either; the Open University's own records were blocked or internal, so the null is not exhaustive (I15). Most experiments lasted minutes to weeks; none measured understanding of proofs.
+**What was done.** Round one: ten agents read about 110 sources and five attacked the draft (section 8). Round two answered the first synthesis's follow-up 7 with 164 new searches, 68 new sources and a second attack (I15 to I20) (revised in round two). No source studied the fixed audience, and the new searches found none; the Open University's own records were blocked, so the null is not exhaustive (I15). Most experiments lasted minutes to weeks; none measured understanding of proofs.
 
 **Findings** (what each means; confidence).
 
-1. **Showing progress cuts both ways** (I1, I4; P1, P7, H22). A running count of one's own output lowered enjoyment and later persistence in short tasks, even when optional; monitoring progress toward a goal raised attainment, in health; public badge thresholds pulled effort to the counted action. *Means:* no running tallies, no completion bars; whether showing what is understood helps or harms needs a prototype. *Medium* for short tasks.
+1. **Showing progress cuts both ways** (I1, I4; P1, P7, H22). A running count of one's output lowered enjoyment and later persistence in short tasks, even when optional; monitoring progress toward a goal raised attainment, in health; badge thresholds pulled effort to the counted action. *Means:* no running tallies or completion bars; whether showing what is understood helps needs a prototype. *Medium* for short tasks.
 2. **A streak makes the record a second goal** (I2; P1). In the laboratory a broken streak lowered the next choice to continue; the one field trial, in children, found no harm from breaks and a gain in test scores, with low take-up and no significant difference between arms (revised in round two). *Means:* P1 is a bet; design the return after absence. *Medium* for minutes, *low* for years.
 3. **Expected tangible rewards undermine interest in interesting tasks; gamification raised students' cognitive outcomes even in rigorous studies** (I3; P1, partly against). *High* in the laboratory; *low* for points and this audience.
 4. **Feedback about the task beats feedback about the person; "as you should" harms; on the most complex tasks feedback did almost nothing** (I5; H20, H22). *Means:* word feedback as information tied to the task and the next step, never controlling or comparative. *Medium.*
@@ -24,12 +24,12 @@ Motivation, habit and disciplined study without rewards.
 8. **Nothing supports a target success rate for conceptual learning** (I9; H16). *Medium.*
 9. **Routine, more than willpower, keeps practice going; prompts and reminders moved little** (I10, I11; H19, H21). *Means:* make the sitting easy to start; test every motivational feature against its absence, since experts could not predict which work. *Low* for a study sitting.
 10. **The hardest work is sustained about two to four hours a day, with holidays of full rest** (I12; H23), on two mathematicians' research testimony and musicians' diaries. *Means:* absences are normal; review must survive them. *Low.*
-11. **The study traditions all have people and most set hours; about two thirds of their supports involve obligation or standing; a person is present in every tradition, and no stand-in for one has been tested beyond weeks** (I13, I14; H13, H24). By one teacher's account, people left a fixed cycle when they fell behind. *Means:* offer shared cycles with an easy way back. *Low;* precedent (revised in round two).
-12. **What kept the adults who persisted** (I15 to I20; H13, H19, H24; new in round two). Most who stopped never started or stopped early. Persisters brought intent, preparation and time, which is selection; interest alone was not shown to be enough. In graded courses an imposed pace kept more students, while schedules, reminders and tips did nothing. A person's light contact helped some over a course and did nothing in other tests; a fifth of Open University mathematics students want no community. Self-taught adults credit a fixed routine, a record of work and an independent check. *Means:* design the first sittings and the return after a lapse; offer pace and company as options, not requirements. *Low;* graded populations, credentials as outcomes.
+11. **The study traditions all have people and most set hours; no stand-in for the person has been tested beyond weeks** (I13, I14; H13, H24). By one teacher's account, people left a fixed cycle when they fell behind. *Means:* offer shared cycles with an easy way back. *Low;* precedent (revised in round two).
+12. **What kept the adults who persisted** (I15 to I20; H13, H19, H24; new in round two). Most who stopped never started or stopped early. Persisters brought intent and preparation (selection); lack of time was the commonest reason for stopping; interest alone was not shown to be enough. An imposed pace kept more students in graded courses; schedules, reminders and tips did nothing; a person's light contact helped in some tests; a fifth of Open University mathematics students want no community. *Means:* design the first sittings and the return; offer pace and company as options. *Low.*
 
 **What stays unknown.** Everything over years; anything about proofs; whether study on Archē feels done for its own sake (where counts harmed) or goal-directed (where monitoring helped); how much of the audience's persistence is given by who it is, which only a followed cohort can show (revised in round two).
 
-**Ideas not considered before.** Design the return after absence, not the unbroken run. Open each sitting on a ready default. Plan holidays; a fixed weekly day off is one mathematician's advice. Offer optional shared reading cycles with an easy way back in. Protecting hours does not protect a mode of study.
+**Ideas not considered before.** Design the return after absence, not the unbroken run. Open each sitting on a ready default. Plan holidays. Offer optional shared reading cycles with an easy way back in. Protecting hours does not protect a mode of study.
 
 ## Contents
 

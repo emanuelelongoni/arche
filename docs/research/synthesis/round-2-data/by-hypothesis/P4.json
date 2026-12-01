@@ -1,0 +1,401 @@
+{
+ "id": "P4",
+ "rows": [
+  {
+   "report": "abstraction",
+   "ticket": "#27 (O)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report does not bear on this.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "n/a",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "ai-in-learning",
+   "ticket": "#21 (H)",
+   "bearing": "sharpens",
+   "findings": [
+    "AI12",
+    "AI13",
+    "AI15",
+    "AI17",
+    "AI24",
+    "AI25",
+    "AI26",
+    "AI27"
+   ],
+   "note": "Section 5: sharpened. Each state needs a definition and a record of what was checked, by whom and against what. Every claim needs an explicit state, including 'not checked', so unlabelled items do not read as checked. 'Machine-checked' does not cover prose or glosses, and labels have not been shown to make readers check. Confidence is high on the formal gap and medium for belief. Pennycook2020 is abstract only.",
+   "sources": [
+    "Ospanov2025",
+    "Ammanamanchi2026",
+    "Lu2024",
+    "Wingen2022",
+    "Pennycook2020",
+    "Carreira2025",
+    "Altay2024",
+    "Scholze2021",
+    "Greiffenhagen2024",
+    "Collins2024"
+   ],
+   "evidence_kind": "observation, online controlled experiments (non-mathematics), expert testimony",
+   "population": "other: Lean experts; other: adults on online panels; mathematicians (testimony)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "artists-and-scholars",
+   "ticket": "#26 (N)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "case-study",
+   "ticket": "#11",
+   "bearing": "sharpens",
+   "findings": [
+    "F1",
+    "F10",
+    "F12"
+   ],
+   "note": "Section 6: Needs sharpening (what a state is a state of). 'Machine-checked' was eight different claims by designer D5's count, never covers a technique or explanation, and means nothing for a proof unit when Mathlib proves it otherwise. A state per claim keeps three states. 'Reviewed' out of reach with one reviewer (not a vision premise).",
+   "sources": [
+    "M/Mathlib/Topology/Compactness/Compact.lean",
+    "Repository: gen_anchor_check.py"
+   ],
+   "evidence_kind": "observation of formal library and repository; our own inference",
+   "population": "no people studied (agents' designs on one theorem); documents read",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "engineering",
+   "ticket": "#24 (K)",
+   "bearing": "against",
+   "findings": [
+    "K1",
+    "K2",
+    "K3",
+    "K5",
+    "K6",
+    "K7",
+    "K8",
+    "K9",
+    "K15",
+    "K16",
+    "K17",
+    "K18",
+    "K19"
+   ],
+   "note": "Against as written (K8). R2.4 replaces three words: a state per claim naming check, standard, accept-side error or 'unmeasured', what was not checked; explicit 'not checked'. Owner rules on admitting checks, unlock (Q42), house standard, budget. G6 mixing and the restored sentence-match row were not attacked. Medium; untested with learners.",
+   "sources": [
+    "lean-validating",
+    "Faults2026",
+    "BeyondComp2026",
+    "Poiroux2025",
+    "ReForm2025",
+    "FormalAlign2024",
+    "QEDBench2026",
+    "Greiffenhagen2024",
+    "MejiaRamosWeber2014",
+    "Inglis2013",
+    "Wingen2022",
+    "Pennycook2020",
+    "Carreira2025",
+    "Altay2024",
+    "Tufano2024",
+    "Berzak2016",
+    "Dratsch2023",
+    "Bucinca2021"
+   ],
+   "evidence_kind": "own inference (K8, R2.4) resting on observation, testimony and a few controlled studies on other populations",
+   "population": "no people studied (checks); mathematicians (review); lay adults, crowd workers, developers, radiologists (labels, order)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "exercises",
+   "ticket": "#13",
+   "bearing": "sharpens",
+   "findings": [
+    "F1",
+    "F7",
+    "F13",
+    "F4"
+   ],
+   "note": "Tag only. Keys of subtle 'is this a proof?' items need human review (experts split); hypothesis-combination tables and ordering dependency graphs need review as keys; distractors need a person; computed checks cover keys only.",
+   "sources": [
+    "InglisAlcock2012",
+    "BickertonSangwin2020",
+    "Lee2024",
+    "Tang2026",
+    "Sarsa2022"
+   ],
+   "evidence_kind": "observation; our own inference",
+   "population": "mathematicians (12), undergraduates; no learners",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-knowledge",
+   "ticket": "#18 (E)",
+   "bearing": "against",
+   "findings": [
+    "E3",
+    "E4",
+    "E5",
+    "E14",
+    "E16",
+    "E18",
+    "E19",
+    "E25",
+    "E26",
+    "E27"
+   ],
+   "note": "Against as three states: 'machine-checked' splits into stated vs proved, per statement and per proof, local vs over declared ancestors; fidelity is a separate state with its own check (audits: at least 14% to about 40% unfaithful); review stays a separate claim, keyable to a statement fingerprint. Round two: prose-checked unit still needs a fidelity state; postulates and automation qualify validity.",
+   "sources": [
+    "LeanBlueprint",
+    "plastexdepgraph",
+    "Tao2023PFR",
+    "Zhu2026",
+    "Ospanov2025",
+    "Poiroux2025",
+    "ReForm2025",
+    "FormalConj2026",
+    "ProofPatch2026",
+    "NaprocheRepo",
+    "Felix",
+    "VerboseLeanRepo",
+    "RocqWaterproofRepo",
+    "piBaseData"
+   ],
+   "evidence_kind": "observation (tool code; expert audits of benchmarks; systems' code); expert testimony; our own inference",
+   "population": "formalisation projects, benchmarks and libraries; no learners",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-to-informal",
+   "ticket": "#25 (M)",
+   "bearing": "sharpens",
+   "findings": [
+    "M1",
+    "M2",
+    "M3"
+   ],
+   "note": "'Machine-checked' belongs to the formal object. Prose needs its own state, per claim or none (Q101 b or e). The one possible exception is prose written and reviewed against Archē's own step-aligned formal proof (Q101 d). Generated prose never qualifies. The draft's 'Against as written' became 'Sharpened' (A5-5, R5-1).",
+   "sources": [
+    "HollandMinkley1999",
+    "BarzilayLee2002",
+    "Hattori2025",
+    "FormL4",
+    "Herald2025",
+    "LeanSide2026",
+    "Explorable2026",
+    "Ayers2021"
+   ],
+   "evidence_kind": "observation (ratings of program output; think-aloud study; our reading of published examples)",
+   "population": "program outputs (no learners); 4 Lean experts; 23 linear-algebra students",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "individual-differences",
+   "ticket": "#28 (P)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report does not bear on proposal P4 (three content states).",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "judging-proofs",
+   "ticket": "#12",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not tagged. The report discusses what 'machine-checked' and 'reviewed' certify under H10, not P4.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "n/a",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-and-memory",
+   "ticket": "#14 (A)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Does not bear.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-systems",
+   "ticket": "#19 (F)",
+   "bearing": "sharpens",
+   "findings": [
+    "LS8"
+   ],
+   "note": "ProofWiki and Arbital used more than three editorial states (stubs, 'Wanted Proofs', Stub-to-Featured grades), and the Tricki labelled stubs. Reference projects publish incomplete units under visible labels rather than gating them. No evidence on learners.",
+   "sources": [
+    "ProofWiki pages",
+    "ArbitalLens",
+    "TrickiPages"
+   ],
+   "evidence_kind": "observation (documents read, no people studied)",
+   "population": "no learners studied",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "mathematicians-accounts",
+   "ticket": "#16 (C)",
+   "bearing": "supports",
+   "findings": [
+    "C6"
+   ],
+   "note": "Thurston's 'published theorems that were generally known to be false' are a reason for visible content states and for saying what each state checks.",
+   "sources": [
+    "Thurston1994"
+   ],
+   "evidence_kind": "expert testimony",
+   "population": "mathematicians",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "measuring-understanding",
+   "ticket": "#20 (G)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "motivation",
+   "ticket": "#22 (I)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "neighbouring-crafts",
+   "ticket": "#23 (J)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "philosophy-of-practice",
+   "ticket": "#17 (D)",
+   "bearing": "against_in_part",
+   "findings": [
+    "D5",
+    "D16",
+    "D17",
+    "D18",
+    "D2",
+    "D8",
+    "D10",
+    "D13",
+    "D14"
+   ],
+   "note": "D5's Against line names the reading of 'machine-checked' as covering the prose or a particular proof. D16 says P4 is sharpened: 'reviewed by a human' is not one standard. Keep the states only if each points to a record: formal statement and fidelity review; review scope, method, norm and reviewer. The table row carries the same 'against reading'.",
+   "sources": [
+    "DeDeoDuede2026",
+    "Ammanamanchi2026",
+    "DengShum2026",
+    "Greiffenhagen2024",
+    "Geist2010",
+    "FransKosolosky2014",
+    "Lowe2022"
+   ],
+   "evidence_kind": "observation (audit, interviews, surveys) plus testimony",
+   "population": "mathematicians; other: Lean benchmarks",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "proof-learning",
+   "ticket": "#15 (B)",
+   "bearing": "sharpens",
+   "findings": [
+    "B8"
+   ],
+   "note": "'Reviewed by a human' must say by whom and against what written standard; raters need calibration for severity.",
+   "sources": [
+    "Inglis2013",
+    "LaiMejiaWeber2012",
+    "Moore2016",
+    "Lew2016diss"
+   ],
+   "evidence_kind": "observation (judgement tasks)",
+   "population": "mathematicians including doctoral students",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "scouting",
+   "ticket": "#10",
+   "bearing": "sharpens",
+   "findings": [
+    "Summary 4c",
+    "3.1.12 b1",
+    "3.1.22 b1-b3"
+   ],
+   "note": "3.1.22's decision is what the three states may claim and how each is earned; summary says a 'reviewed' state should say what was checked. Machine-checked certifies the formal statement only; review is rarely line by line; AI judges lean to false passes. K owns the ruling; H asked what learners infer from labels.",
+   "sources": [
+    "Greiffenhagen2024",
+    "Yang2024",
+    "LeanBenchAudit2026",
+    "Fonseca2017",
+    "QEDBench2026",
+    "OpenProofCorpus2025"
+   ],
+   "evidence_kind": "observation",
+   "population": "mathematicians (editors); AI judges; formal benchmarks",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "teacher-and-peers",
+   "ticket": "#33 (R) teacher and peers, revised in round two (1 December 2026)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named in any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  }
+ ]
+}

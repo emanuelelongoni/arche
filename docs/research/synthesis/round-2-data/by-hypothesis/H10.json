@@ -1,0 +1,424 @@
+{
+ "id": "H10",
+ "rows": [
+  {
+   "report": "abstraction",
+   "ticket": "#27 (O)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report does not bear on this.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "n/a",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "ai-in-learning",
+   "ticket": "#21 (H)",
+   "bearing": "sharpens",
+   "findings": [
+    "AI12",
+    "AI13",
+    "AI15",
+    "AI23",
+    "AI24",
+    "AI25",
+    "AI26"
+   ],
+   "note": "Section 5: sharpened. Lean certifies the formal statement, not its match to the prose. About 40% of statements in one benchmark were wrong, and back-translation checks are unreliable. Review is partial and bound to an area, and self-correction fails. Confidence is split: high on the statement-to-prose gap, low to medium on what review catches in mathematics.",
+   "sources": [
+    "Ospanov2025",
+    "Ammanamanchi2026",
+    "Lu2024",
+    "Tao2026",
+    "Greiffenhagen2024",
+    "Schroter2008",
+    "Huang2024",
+    "Kim2025",
+    "McAleese2024",
+    "Scholze2021"
+   ],
+   "evidence_kind": "observation (corpus audits, method evaluations) and expert testimony",
+   "population": "other: Lean experts and formal benchmarks; mathematicians (refereeing testimony); medical reviewers; developers",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "artists-and-scholars",
+   "ticket": "#26 (N)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "case-study",
+   "ticket": "#11",
+   "bearing": "sharpens",
+   "findings": [
+    "F1",
+    "F9",
+    "F12"
+   ],
+   "note": "Section 6: Needs sharpening ('checked against Lean'). Mathlib proves the theorem by ultrafilters from a filter definition; neither taught proof is there; the anchor check only confirms a name exists, and nothing checks the learner's sentence against the formal statement. Nothing compiled.",
+   "sources": [
+    "M/Mathlib/Topology/Compactness/Compact.lean",
+    "M/Mathlib/Topology/Maps/Proper/: Basic, UniversallyClosed, CompactlyGenerated",
+    "Repository: gen_anchor_check.py"
+   ],
+   "evidence_kind": "observation of formal library source (read, not compiled); our own inference",
+   "population": "no people studied (agents' designs on one theorem); documents read",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "engineering",
+   "ticket": "#24 (K)",
+   "bearing": "against_in_part",
+   "findings": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K8",
+    "K9",
+    "K12",
+    "K13",
+    "K15",
+    "K16",
+    "K17",
+    "K18",
+    "K19"
+   ],
+   "note": "Against H10 read as a guarantee: Lean certifies a formal statement, not its match to the prose (31.8% of ProofNet port entries wrong; every fidelity check errs). 'Reviewed' must name reader, area, standard, coverage and 'error unmeasured' (K15); Mathlib churn needs migration (K4); store formulas as structure (K12). High on the gap; medium on error rates.",
+   "sources": [
+    "lean-validating",
+    "Faults2026",
+    "Poiroux2025",
+    "BeyondComp2026",
+    "Herald2025",
+    "Wu2022",
+    "ReForm2025",
+    "FormalAlign2024",
+    "FormalMATH2025",
+    "GrowingMathlib2025",
+    "MathlibRepo",
+    "Greiffenhagen2024",
+    "MejiaRamosWeber2014",
+    "Geist2010",
+    "Inglis2013",
+    "MathCAT"
+   ],
+   "evidence_kind": "expert testimony (documentation) and observation of benchmarks; own inference for the remedy",
+   "population": "no people studied (systems, benchmarks); graduate-trained and Lean-expert reviewers; mathematicians (review studies)",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "exercises",
+   "ticket": "#13",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed; an H10 tag on F9 was removed after the round-one attack (H10 concerns content checked against Lean, not learner exercises) and replaced by P8.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-knowledge",
+   "ticket": "#18 (E)",
+   "bearing": "sharpens",
+   "findings": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E7",
+    "E14",
+    "E16",
+    "E18",
+    "E19",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27"
+   ],
+   "note": "A formal check certifies validity, not fidelity; Mathlib retires hundreds of names a month and may reuse one, so own identifiers plus meaning checks per update; upstream contribution only for expert-defended work. Round two: all 30 sampled first-course exercises statable (1 needing a local definition); the limit on stating is fidelity of restatements; proofs untested; prose-checked format narrows but does not close the gap (E25, E26).",
+   "sources": [
+    "MathlibPin",
+    "MathlibStyle",
+    "MathlibContribute",
+    "LeanBlueprint",
+    "Tao2023PFR",
+    "Zhu2026",
+    "Ospanov2025",
+    "Poiroux2025",
+    "ReForm2025",
+    "FormalConj2026",
+    "FormalMATH2025",
+    "ProofPatch2026",
+    "Luan2025",
+    "Li2026",
+    "NaprocheRepo",
+    "Felix",
+    "Massot2024",
+    "MorrisTWT",
+    "LeblBA",
+    "JudsonAATA"
+   ],
+   "evidence_kind": "observation (our counts; expert audits of benchmarks; our computation compiling 30 statements); expert testimony; our own inference",
+   "population": "formal libraries and benchmarks; textbooks; no learners",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-to-informal",
+   "ticket": "#25 (M)",
+   "bearing": "sharpens",
+   "findings": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M9"
+   ],
+   "note": "The Lean check does not pass to generated prose. Nor does it pass to written prose, unless that prose is aligned step by step with Archē's own formal proof and reviewed. The sentence a learner reads needs its own check: experts accepted 0.575 of renderings of library statements, and under a green check students missed misreadings.",
+   "sources": [
+    "HollandMinkley1999",
+    "BarzilayLee2002",
+    "Hattori2025",
+    "FormL4",
+    "Herald2025",
+    "TheoremLlama2024",
+    "LeanSide2026",
+    "MMA2023",
+    "LeanSearch2024",
+    "LeanFinder2026",
+    "MathlibPinned",
+    "Li2026",
+    "K1",
+    "E19"
+   ],
+   "evidence_kind": "observation (expert and author ratings of program output; think-aloud study; library counts); our own reading",
+   "population": "program outputs (no learners); Lean experts (4); 23 linear-algebra students",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "individual-differences",
+   "ticket": "#28 (P)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report does not bear on content in git, validation or Lean.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "judging-proofs",
+   "ticket": "#12",
+   "bearing": "sharpens",
+   "findings": [
+    "F4",
+    "F6",
+    "F10",
+    "F11"
+   ],
+   "note": "Sharpened. A Lean pass certifies only the formal statement, and only when placeholders and new axioms are barred. Human-written formal statements were wrong in about a third of one benchmark. Translation faithfulness is the weak point. A human 'reviewed' verdict holds under a stated standard: experts miss errors (about 5% per judge) and referees do not check every step.",
+   "sources": [
+    "Ammanamanchi2026",
+    "Guo2026LeanSide",
+    "Poiroux2025",
+    "Chen2026ReForm",
+    "Gao2025Herald",
+    "Yu2025FormalMATH",
+    "Lu2025FormalAlign",
+    "OPC2025",
+    "Moore2016",
+    "Greiffenhagen2024",
+    "Weber2008",
+    "Inglis2013"
+   ],
+   "evidence_kind": "observation, controlled study (benchmarks), expert testimony",
+   "population": "mathematicians; Lean experts; other: language models and translation pipelines; undergraduates (LeanSide)",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-and-memory",
+   "ticket": "#14 (A)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Does not bear.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-systems",
+   "ticket": "#19 (F)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "No finding bracket names H10. Section 6 itself says 'does not bear beyond one case': live proof tools keep exercises as source files, and a closed tool (Edukera) stopped for unknown reasons (LS6).",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "mathematicians-accounts",
+   "ticket": "#16 (C)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "measuring-understanding",
+   "ticket": "#20 (G)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "motivation",
+   "ticket": "#22 (I)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "neighbouring-crafts",
+   "ticket": "#23 (J)",
+   "bearing": "sharpens",
+   "findings": [
+    "J10"
+   ],
+   "note": "The report gives no direction word. Review shown a machine verdict is biased toward it (abstract only), so human review must guard against deference. J7 also notes that a formal check is a kernel check, not AI.",
+   "sources": [
+    "Dratsch2023"
+   ],
+   "evidence_kind": "one controlled study (abstract only); our own inference",
+   "population": "other: radiologists",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "philosophy-of-practice",
+   "ticket": "#17 (D)",
+   "bearing": "sharpens",
+   "findings": [
+    "D5",
+    "D16",
+    "D17",
+    "D18",
+    "D13"
+   ],
+   "note": "Sharpened. Lean checks a formal statement only. Fidelity to the prose and tracking of the steps are separate, fallible claims that go stale. 'Reviewed' must say by whom, how and against which norm. Refereeing is variable, and errors propagate.",
+   "sources": [
+    "DeDeoDuede2026",
+    "Ammanamanchi2026",
+    "DengShum2026",
+    "Greiffenhagen2024",
+    "Geist2010",
+    "MejiaRamosWeber2014",
+    "Lowe2022",
+    "FransKosolosky2014"
+   ],
+   "evidence_kind": "observation (corpus audit, interviews, surveys) plus testimony",
+   "population": "mathematicians (editors, referees); other: Lean benchmark datasets",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "proof-learning",
+   "ticket": "#15 (B)",
+   "bearing": "sharpens",
+   "findings": [
+    "B8"
+   ],
+   "note": "'Reviewed' is not one standard: mathematicians split on validity (29 vs 80) and on acceptable gaps; graders vary by severity. Review must say by whom and against what written house standard, with several calibrated raters. Proof assistants in teaching (relevant to H10) not searched.",
+   "sources": [
+    "Inglis2013",
+    "LaiMejiaWeber2012",
+    "Moore2016",
+    "Lew2016diss",
+    "MooreByrne2016"
+   ],
+   "evidence_kind": "observation (judgement tasks)",
+   "population": "mathematicians including many doctoral students",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "scouting",
+   "ticket": "#10",
+   "bearing": "sharpens",
+   "findings": [
+    "Summary 4c",
+    "3.1.12 b1-b3",
+    "3.1.13 b1-b2",
+    "3.1.22 b1-b3"
+   ],
+   "note": "Summary: 'A reviewed state should say what was checked.' Research refereeing is rarely line by line; mathematicians split on validity at the margin; seven AI judges false-passed 38-75% of expert-failed proofs; Lean certifies the formal statement only; 74.2% of Mathlib edges are elaborator-inserted. Carrying refereeing to textbook units is marked our inference.",
+   "sources": [
+    "Greiffenhagen2024",
+    "Inglis2013",
+    "Lamport2019",
+    "Li2026",
+    "Yang2024",
+    "LeanBenchAudit2026",
+    "Fonseca2017",
+    "QEDBench2026",
+    "OpenProofCorpus2025",
+    "Weber2008"
+   ],
+   "evidence_kind": "observation; our own inference for transfer",
+   "population": "mathematicians (editors); AI judges; formal libraries",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "teacher-and-peers",
+   "ticket": "#33 (R) teacher and peers, revised in round two (1 December 2026)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named in any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  }
+ ]
+}

@@ -1,0 +1,1032 @@
+{
+ "report": "/home/user/arche/docs/research/engineering.md (Field K: engineering that constrains the approach; revised in round two with follow-up 1 of the first synthesis, findings K15-K19, the revised ruling R2.4 that supersedes section 3, and R2.5's checks per state). Round-one findings K1-K14; round-two findings K15 (human review), K16 (strengths of machine-checked claims and accept-side error), K17 (how readers take marks), K18 (order: machine certificates first, human verdict before any machine verdict), K19 (written AI provenance policies). Note: R2.4 clause labels G1-G6 and P are not field-G findings or proposals.",
+ "ticket": "#24 (K)",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H2",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H3",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H4",
+   "bearing": "sharpens",
+   "findings": [
+    "K13",
+    "K14"
+   ],
+   "note": "Sharpened: Stacks gives exercises (386) and examples (449) the same permanent tags as lemmas, and formal libraries split one textbook statement into several declarations (18 of 78 formalised famous theorems in Mathlib). Bears on what counts as an addressable unit, not on the four kinds as such.",
+   "sources": [
+    "StacksTags",
+    "MathlibRepo"
+   ],
+   "evidence_kind": "observation (machine counts of library files)",
+   "population": "no people studied (libraries)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H5",
+   "bearing": "sharpens",
+   "findings": [
+    "K3",
+    "K14"
+   ],
+   "note": "Possible, not practised: ProofWiki numbers alternative proofs as subpages; Mathlib keeps one proof per theorem by intent, alternatives in its Archive; none groups by idea or assembles variants per reader. K3: a taught proof is checked only if Archē formalises that very proof. Medium (K14); high on the K3 limit.",
+   "sources": [
+    "ProofWikiPythagoras",
+    "MathlibRepo",
+    "ZulipDifferentProofs",
+    "Pistis2026"
+   ],
+   "evidence_kind": "observation and expert testimony",
+   "population": "no people studied; Mathlib contributors (forum)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H6",
+   "bearing": "against_in_part",
+   "findings": [
+    "K3",
+    "K14"
+   ],
+   "note": "K3's Against line: grouping proofs by idea cannot be checked by machine; the kernel accepts any well-typed term, so a check does not identify the idea used. No library read groups proofs by idea (K14). Step alignment found once (Pistis, Euclid, human oracle). High on the limit; low on step-alignment cost.",
+   "sources": [
+    "Pistis2026",
+    "ZulipDifferentProofs",
+    "ProofWikiPythagoras",
+    "LeanblueprintREADME"
+   ],
+   "evidence_kind": "expert testimony and observation; own inference",
+   "population": "no people studied; formal-methods researchers and students (Pistis preference study)",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H7",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H8",
+   "bearing": "against_in_part",
+   "findings": [
+    "K5",
+    "K6",
+    "K7",
+    "K8",
+    "K14",
+    "K15",
+    "K16",
+    "K17",
+    "K18",
+    "K19"
+   ],
+   "note": "Against in part as a description of practice: six policy texts (Mathlib's lineage, OEIS, Wikipedia) treat machine-written work differently, never more leniently; five (arXiv, four publishers) keep one standard with disclosure. Testimony only, no measurement. Can stand as Archē's policy; R2.4 clause P is K's inference for the owner. Medium on policies; low on clause.",
+   "sources": [
+    "MathlibAIPolicy",
+    "PiBase",
+    "FormalConjContrib",
+    "OEISAI",
+    "WikipediaNEWLLM",
+    "WikipediaLLMPRV",
+    "arXivAI",
+    "LMSAI",
+    "AnnalsAI",
+    "SpringerAI",
+    "ElsevierAI",
+    "arXivCSReview",
+    "Leiden2026",
+    "Zulip2025",
+    "Feng2026",
+    "QEDBench2026",
+    "ProcessBench2024",
+    "Pardos2024"
+   ],
+   "evidence_kind": "expert testimony (written policies, forum posts); observation for model-written failure rates; own inference for the clause",
+   "population": "no people studied (policies); mathematicians (forum testimony); LLM outputs graded by experts",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H9",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H10",
+   "bearing": "against_in_part",
+   "findings": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K8",
+    "K9",
+    "K12",
+    "K13",
+    "K15",
+    "K16",
+    "K17",
+    "K18",
+    "K19"
+   ],
+   "note": "Against H10 read as a guarantee: Lean certifies a formal statement, not its match to the prose (31.8% of ProofNet port entries wrong; every fidelity check errs). 'Reviewed' must name reader, area, standard, coverage and 'error unmeasured' (K15); Mathlib churn needs migration (K4); store formulas as structure (K12). High on the gap; medium on error rates.",
+   "sources": [
+    "lean-validating",
+    "Faults2026",
+    "Poiroux2025",
+    "BeyondComp2026",
+    "Herald2025",
+    "Wu2022",
+    "ReForm2025",
+    "FormalAlign2024",
+    "FormalMATH2025",
+    "GrowingMathlib2025",
+    "MathlibRepo",
+    "Greiffenhagen2024",
+    "MejiaRamosWeber2014",
+    "Geist2010",
+    "Inglis2013",
+    "MathCAT"
+   ],
+   "evidence_kind": "expert testimony (documentation) and observation of benchmarks; own inference for the remedy",
+   "population": "no people studied (systems, benchmarks); graduate-trained and Lean-expert reviewers; mathematicians (review studies)",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H11",
+   "bearing": "sharpens",
+   "findings": [
+    "K1",
+    "K4",
+    "K13"
+   ],
+   "note": "Sharpened: Mathlib brings its own cut (one textbook theorem to several declarations), preferred generality and monthly churn (455-1,476 deprecations a month). 'No drafted canon' meets a precedent: Mathlib steers part of its build by a to-do list from a French national syllabus. Human-written formal statements are not a safe default (K1).",
+   "sources": [
+    "GrowingMathlib2025",
+    "MathlibRepo",
+    "ZulipDeprecation",
+    "DownstreamDashboard",
+    "Poiroux2025"
+   ],
+   "evidence_kind": "observation and expert testimony",
+   "population": "no people studied; Mathlib contributors",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H12",
+   "bearing": "sharpens",
+   "findings": [
+    "K11"
+   ],
+   "note": "Narrows rather than supports: rule-checked controlled-language proof entry (Diproche, Waterproof) works at the introduction-to-proof level, Archē's entry level, and nowhere beyond in what was read. Round one wrongly placed that level below Archē's entry (corrected, entry-1).",
+   "sources": [
+    "Carl2022",
+    "Otte2026",
+    "ThomaIannone2022"
+   ],
+   "evidence_kind": "observation",
+   "population": "undergraduates (first-semester prospective school teachers; first-year proof course; UK workshop attenders)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H13",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H14",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H15",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named. Q42 (whether a claim with unchecked sentence-match may unlock a theorem) is adjacent but left to the owner.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H16",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H17",
+   "bearing": "sharpens",
+   "findings": [
+    "K13"
+   ],
+   "note": "A gap, not evidence: no library read records a split in machine-readable form and none holds learner records, so how progress recorded on units or connections follows a split unit is untested anywhere read. Do not count as support or opposition.",
+   "sources": [
+    "StacksTags",
+    "WikidataMerge",
+    "MathlibRepo"
+   ],
+   "evidence_kind": "observation (absence in libraries read); own inference",
+   "population": "no people studied",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H18",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H19",
+   "bearing": "against_in_part",
+   "findings": [
+    "K11",
+    "K12",
+    "K18"
+   ],
+   "note": "Against for rule-checked proof entry as studied: 63% of one cohort did not find Diproche entry easy, 73% spent more time; Waterproof use faded; full Lean needs dedicated hours (testimony); Lean's infoview judged poorly accessible by one developer. Authors call the obstacle surmountable. Medium at introductory level; low for this audience.",
+   "sources": [
+    "Carl2022",
+    "Otte2026",
+    "Massot2024",
+    "ZulipScreenReaders"
+   ],
+   "evidence_kind": "observation and expert testimony",
+   "population": "undergraduates (prospective school teachers; first-year group); teacher-developer; Lean developers",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H20",
+   "bearing": "against_in_part",
+   "findings": [
+    "K3",
+    "K5",
+    "K8",
+    "K9",
+    "K11",
+    "K12",
+    "K15",
+    "K16",
+    "K18"
+   ],
+   "note": "Not supported beyond introductory proofs: the authors' primary judge passed 34-38% of expert-failed university proofs; verifiers locate errors poorly; a formal check does not recognise technique or proof used (K3). At competition level best judges match expert agreement; cost is not the obstacle. Medium (rates drift); high on the K3 limit.",
+   "sources": [
+    "QEDBench2026",
+    "OPC2026",
+    "Hard2Verify2025",
+    "VerifGap2026",
+    "Mahinpei2026",
+    "Kim2025",
+    "Pistis2026",
+    "lean-validating",
+    "Carl2022"
+   ],
+   "evidence_kind": "observation (LLM judges against expert grades); expert testimony (documentation)",
+   "population": "other: LLM judges on LLM-written proofs graded by PhD experts; undergraduates' submissions (one course study)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H21",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H22",
+   "bearing": "sharpens",
+   "findings": [
+    "K5",
+    "K8",
+    "K10",
+    "K17"
+   ],
+   "note": "Sharpened: each way of judging carries its own bias, which the evidence record should name. Rule checks of typed formulas have documented blind spots (STACK, WeBWorK sampling, Richardson), so each item states its sense of 'equal'; AI judges are lenient on machine proofs, harsh in one course's student proofs. High on mechanisms; medium on judges.",
+   "sources": [
+    "STACKdocs",
+    "WeBWorKsource",
+    "QEDBench2026",
+    "Mahinpei2026"
+   ],
+   "evidence_kind": "observation (documentation, source code, judge benchmarks); own inference",
+   "population": "no people studied; LLM judges; undergraduates (one course)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H23",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H24",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H25",
+   "bearing": "sharpens",
+   "findings": [
+    "K9"
+   ],
+   "note": "Sized, not settled: judged proofs cost under $1 to about $234 a learner-year on Claude 5.5 models at one to three a day, up to about $700 with three-judge consensus; a hint turn $0.001-$0.13; one expert grading about $13-$60. Medium on orders of magnitude; token counts borrowed from olympiad judging.",
+   "sources": [
+    "AnthropicPrices",
+    "CostJudge2026",
+    "OPC2026",
+    "JobPostings",
+    "EpochTrends2025",
+    "PriceProgress2026"
+   ],
+   "evidence_kind": "observation (prices, costed studies) and own inference (arithmetic)",
+   "population": "no people studied",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H26",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named; the application stack is out of scope.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H27",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P1",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P2",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P3",
+   "bearing": "sharpens",
+   "findings": [
+    "K5",
+    "K7",
+    "K9",
+    "K10",
+    "K11",
+    "K19"
+   ],
+   "note": "K9: 'not against P3, but against cost as its reason'. Reliability binds (no judge reliable at upper-undergraduate level); latency (12 s to 6 min) rules out instant feedback, not AI within a sitting. Authoring-time references let cheap models judge at use; rule-checked formulas and controlled-language proofs need no live AI. Medium.",
+   "sources": [
+    "CostJudge2026",
+    "AnthropicPrices",
+    "QEDBench2026",
+    "STACKdocs",
+    "Carl2022",
+    "ArtificialAnalysis"
+   ],
+   "evidence_kind": "observation and own inference (arithmetic); latency from search snippets",
+   "population": "no people studied; LLM judges against expert grades",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P4",
+   "bearing": "against",
+   "findings": [
+    "K1",
+    "K2",
+    "K3",
+    "K5",
+    "K6",
+    "K7",
+    "K8",
+    "K9",
+    "K15",
+    "K16",
+    "K17",
+    "K18",
+    "K19"
+   ],
+   "note": "Against as written (K8). R2.4 replaces three words: a state per claim naming check, standard, accept-side error or 'unmeasured', what was not checked; explicit 'not checked'. Owner rules on admitting checks, unlock (Q42), house standard, budget. G6 mixing and the restored sentence-match row were not attacked. Medium; untested with learners.",
+   "sources": [
+    "lean-validating",
+    "Faults2026",
+    "BeyondComp2026",
+    "Poiroux2025",
+    "ReForm2025",
+    "FormalAlign2024",
+    "QEDBench2026",
+    "Greiffenhagen2024",
+    "MejiaRamosWeber2014",
+    "Inglis2013",
+    "Wingen2022",
+    "Pennycook2020",
+    "Carreira2025",
+    "Altay2024",
+    "Tufano2024",
+    "Berzak2016",
+    "Dratsch2023",
+    "Bucinca2021"
+   ],
+   "evidence_kind": "own inference (K8, R2.4) resting on observation, testimony and a few controlled studies on other populations",
+   "population": "no people studied (checks); mathematicians (review); lay adults, crowd workers, developers, radiologists (labels, order)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P5",
+   "bearing": "against_in_part",
+   "findings": [
+    "K13",
+    "K14"
+   ],
+   "note": "Partly against a flat library: Stacks gives list items, equations, exercises and examples their own permanent tags; Mathlib addresses parts in free text. 'Exercises attached to units' meets Stacks' treatment of exercises as items. K proposes opaque never-reused identifiers with typed retirements. Medium.",
+   "sources": [
+    "StacksTags",
+    "MathlibRepo"
+   ],
+   "evidence_kind": "observation (machine counts)",
+   "population": "no people studied",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P6",
+   "bearing": "sharpens",
+   "findings": [
+    "K3",
+    "K13"
+   ],
+   "note": "Sharpened: hand-written dependency lists (blueprint \\uses) go unchecked; derived ones are formal dependencies, not taught prerequisites; Stacks' reference graph lists 2 direct users of a definition whose term 57 of 196 topology statements use. No check has a measured catch rate for prerequisite lists (K8). Medium.",
+   "sources": [
+    "LeanblueprintREADME",
+    "StacksTag005A",
+    "StacksTopologySource"
+   ],
+   "evidence_kind": "observation; own inference",
+   "population": "no people studied",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P7",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P8",
+   "bearing": "supports",
+   "findings": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K9",
+    "K14"
+   ],
+   "note": "Supported in need: Mathlib keeps one proof per theorem by intent and a kernel check does not show which proof was given, so a taught proof is checked only if Archē formalises it. K14 qualifies the premise: alternatives sit in Mathlib's repository Archive, which could also take Archē's. High on the limit; low on step-alignment cost.",
+   "sources": [
+    "ZulipDifferentProofs",
+    "MathlibRepo",
+    "Pistis2026",
+    "lean-validating"
+   ],
+   "evidence_kind": "expert testimony and observation",
+   "population": "Mathlib contributors; no people studied",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P9",
+   "bearing": "sharpens",
+   "findings": [
+    "K13"
+   ],
+   "note": "A precedent, not evidence on order: real libraries build from drafted to-do lists (Mathlib's undergraduate list, 130 empty of 566; blueprints' 'not ready'; pi-Base's 'added before or alongside'). Nothing on which build order works better.",
+   "sources": [
+    "MathlibRepo",
+    "LeanblueprintREADME",
+    "PiBase"
+   ],
+   "evidence_kind": "observation",
+   "population": "no people studied",
+   "confidence": "low",
+   "report_table_disagrees": false
+  }
+ ],
+ "key_findings": [
+  {
+   "id": "K1, K2",
+   "claim": "Lean proves a formal statement, not that it says what the prose says. 'Proved' and 'matches this sentence' are separate claims, and every measured check of the second errs, people included. 'Machine-checked' has several strengths; a comparator pass against a reviewed statement file is the honest one, with residual risk at the edges.",
+   "means": "Each statement unit needs two separate claims; a layered fidelity screen (two formalisations proved equivalent, LLM screen, human reading of flagged and sampled pairs) is untested inference.",
+   "confidence": "High",
+   "sources": [
+    "lean-validating",
+    "Faults2026",
+    "Poiroux2025",
+    "BeyondComp2026",
+    "Herald2025",
+    "Wu2022",
+    "LeanRelease4321",
+    "MIPstarRE2026"
+   ],
+   "evidence_kind": "expert testimony (documentation) and observation of benchmarks",
+   "population": "no people studied; graduate-trained reviewers"
+  },
+  {
+   "id": "K3",
+   "claim": "A check does not say which proof was given; Mathlib keeps one proof per theorem by intent. Step-aligned formalisation found once (Pistis, Euclid; about $15.6 per proof for the fill stage alone).",
+   "means": "A taught proof is checked only if Archē formalises that proof (P8).",
+   "confidence": "High on the limit; low on the cost.",
+   "sources": [
+    "Pistis2026",
+    "ZulipDifferentProofs",
+    "LeanblueprintREADME",
+    "MathlibPinnedSource"
+   ],
+   "evidence_kind": "expert testimony and observation",
+   "population": "no people studied; formal-methods researchers and students"
+  },
+  {
+   "id": "K4",
+   "claim": "Mathlib moves monthly: 455-1,476 dated deprecations a month (June-November 2026); 7 of 33 downstream projects broken on one day, by automation changes rather than renames.",
+   "means": "Pointers into Mathlib need scheduled migration; a repaired formal statement loses its fidelity claim until re-checked.",
+   "confidence": "Medium",
+   "sources": [
+    "GrowingMathlib2025",
+    "MathlibRepo",
+    "DownstreamDashboard",
+    "DownstreamREADME",
+    "ZulipDeprecation"
+   ],
+   "evidence_kind": "observation and expert testimony",
+   "population": "no people studied"
+  },
+  {
+   "id": "K5",
+   "claim": "AI judges pass many flawed proofs at university level: QEDBench's primary judge passed 34-38% of expert-failed proofs; at competition level the best judge matched expert agreement; one course study found a model harsher than TAs on student proofs.",
+   "means": "An AI reading is a screen, not a certificate; calibrate per field and measure miss rate on Archē's own units.",
+   "confidence": "Medium; rates drift.",
+   "sources": [
+    "QEDBench2026",
+    "OPC2026",
+    "VerifGap2026",
+    "Hard2Verify2025",
+    "SPOT2025",
+    "Kim2025",
+    "Mahinpei2026"
+   ],
+   "evidence_kind": "observation",
+   "population": "other: LLM judges against PhD graders; undergraduates' submissions (one study)"
+  },
+  {
+   "id": "K6, K15",
+   "claim": "Human review ranges from line-by-line reading to a plausibility check (interviews describe selective reading; self-reports split); mathematicians split on contested proofs by area (Inglis2013, 29 valid to 80 invalid); no error rate for mathematical review was found.",
+   "means": "'Reviewed' names its reader, area, written versioned standard and coverage, and says its error is unmeasured.",
+   "confidence": "High that review varies; medium on the standard.",
+   "sources": [
+    "Greiffenhagen2024",
+    "MejiaRamosWeber2014",
+    "Geist2010",
+    "Inglis2013",
+    "Weber2008",
+    "OPC2026",
+    "Lowe2022",
+    "FransKosolosky2014"
+   ],
+   "evidence_kind": "expert testimony (interviews, self-report) and observation",
+   "population": "mathematicians including doctoral students; editors"
+  },
+  {
+   "id": "K7",
+   "claim": "Machine-written keys fail at measurable rates (hints failed about 32%); among single solutions with correct final answers, 3.5-51.8% had an erroneous step.",
+   "means": "Majority vote checks only the answer; worked keys need a check of each step.",
+   "confidence": "Medium",
+   "sources": [
+    "Pardos2024",
+    "ProcessBench2024"
+   ],
+   "evidence_kind": "observation",
+   "population": "other: model-written hints rated by undergraduates; PhD-level annotators on LLM solutions"
+  },
+  {
+   "id": "K8, K16, K17 (R2.4)",
+   "claim": "Each claim carries its own state, naming its check, standard, accept-side error (or 'unmeasured') and what it did not check; 'machine-checked' splits into stated, proved locally, proved over all ancestors; 'matches this sentence' is separate. In one study of lay adults a sentence on what was not done moved credibility as much as a full explanation; unmarked items read as validated when others carry warnings.",
+   "means": "P4's three bare words replaced by R2.4's per-claim ruling with explicit 'not checked'. The G6 mixing rule and restored sentence-match row came after the attack and were not attacked.",
+   "confidence": "Medium; untested with learners.",
+   "sources": [
+    "Wingen2022",
+    "Pennycook2020",
+    "Carreira2025",
+    "Altay2024",
+    "ReForm2025",
+    "FormalAlign2024",
+    "BeyondComp2026",
+    "Poiroux2025",
+    "FormalMATH2025"
+   ],
+   "evidence_kind": "own inference resting on observation and controlled studies of lay adults",
+   "population": "lay adults; password-manager users; Lean experts; students of one linear-algebra course (via M3)"
+  },
+  {
+   "id": "K18",
+   "claim": "Hard certificates run first; the person records a verdict before seeing any machine verdict, flag or issue list, since machine output shown first anchored reviewers elsewhere.",
+   "means": "Blind-first review yields at no extra cost a rate at which the machine changes a human verdict; no study isolates deciding first as the remedy.",
+   "confidence": "Low",
+   "sources": [
+    "Tufano2024",
+    "Berzak2016",
+    "Dratsch2023",
+    "Bucinca2021",
+    "Westbrook2021",
+    "Koyama2020",
+    "McAleese2024",
+    "OPC2026"
+   ],
+   "evidence_kind": "controlled studies outside mathematics; own inference",
+   "population": "other: professional developers, student annotators, radiologists, MTurk adults, nurses"
+  },
+  {
+   "id": "K19",
+   "claim": "Six of twelve written policies treat machine-written work differently, never more leniently; arXiv and four publishers keep one standard with disclosure; none rests on a measurement.",
+   "means": "K proposes one admitting check for every author (never a model reading alone), provenance recorded and shown beside checks (clause P), for the owner to rule.",
+   "confidence": "Medium on the policies; low on the clause.",
+   "sources": [
+    "MathlibAIPolicy",
+    "PiBase",
+    "OEISAI",
+    "WikipediaNEWLLM",
+    "WikipediaLLMPRV",
+    "arXivAI",
+    "LMSAI",
+    "AnnalsAI",
+    "SpringerAI",
+    "ElsevierAI",
+    "Leiden2026",
+    "Zulip2025"
+   ],
+   "evidence_kind": "expert testimony (written policies)",
+   "population": "no people studied; mathematicians (forum)"
+  },
+  {
+   "id": "K9",
+   "claim": "Cost does not force P3; reliability does. A judged proof costs from under a cent to about 20 cents (Claude 5.5 models), an expert's grading $13-$60; latency 12 s to 6 min rules out instant feedback.",
+   "means": "Authoring-time reference proofs and rubrics let cheap models judge at use; budget in capability tiers and tokens per act.",
+   "confidence": "Medium",
+   "sources": [
+    "CostJudge2026",
+    "AnthropicPrices",
+    "OPC2026",
+    "TextbookFormal2026",
+    "MIPstarRE2026",
+    "JobPostings",
+    "ArtificialAnalysis"
+   ],
+   "evidence_kind": "observation and own inference (arithmetic)",
+   "population": "no people studied"
+  },
+  {
+   "id": "K10, K11, K12",
+   "claim": "Typed formulas can be checked by rule with known blind spots; rule-checked controlled-language proof entry works for introductory proofs but is a second skill (63% did not find it easy); store formulas as structure convertible to MathML for accessibility; nothing found on blind learners writing proofs.",
+   "means": "Each item states its sense of 'equal'; rule-checked entry suits P3 at entry level; formula storage constrained by accessibility.",
+   "confidence": "K10 high; K11 medium there, low beyond; K12 low.",
+   "sources": [
+    "STACKdocs",
+    "WeBWorKsource",
+    "Carl2022",
+    "Otte2026",
+    "Massot2024",
+    "ThomaIannone2022",
+    "MathCAT",
+    "GeSeo2024",
+    "ZulipScreenReaders"
+   ],
+   "evidence_kind": "observation (documentation, source, course studies); expert testimony",
+   "population": "undergraduates (prospective teachers, first-year); no people studied"
+  },
+  {
+   "id": "K13, K14",
+   "claim": "Lasting identifiers are opaque and never reused (Stacks: 403 of 403 cited tags live; Mathlib names churn); libraries keep alternative proofs ungrouped, give exercises and examples their own tags, and ask for AI use to be disclosed.",
+   "means": "Opaque identifiers with typed retirements; store only what cannot be derived; record provenance.",
+   "confidence": "Medium to high (K13); medium (K14).",
+   "sources": [
+    "StacksTags",
+    "MathlibRepo",
+    "WikidataMerge",
+    "StacksTag005A",
+    "PiBase",
+    "ProofWikiPythagoras"
+   ],
+   "evidence_kind": "observation (machine counts)",
+   "population": "no people studied"
+  }
+ ],
+ "followups_proposed": [
+  {
+   "target": "K",
+   "question": "Miss-rate audit: on 50 finished units, measure each check's catch rate (AI judge by family, a second agent, a person) by expert re-grading of a random sample and by planted fatal, gap and harmless edits, per field and kind of content.",
+   "why": "No check's miss rate on mostly-correct material is measured (K5, K8). The report names no target; overlaps #12 on judging."
+  },
+  {
+   "target": "K",
+   "question": "Fidelity pilot: formalise 20 Archē statements twice independently, prove equivalence by machine, have a person read every unresolved pair and a sample of agreeing ones; record shared-error rate and human minutes.",
+   "why": "Shared-error rate of agreeing formalisations is unmeasured (K1). Report names no target."
+  },
+  {
+   "target": "K",
+   "question": "Judging pilot: run 50-200 undergraduate proofs through Haiku, Sonnet and Opus 5.5, with and without a reference proof, logging tokens, latency and agreement with two human graders.",
+   "why": "No Claude 5.5 model measured on undergraduate proofs; token counts borrowed (K5, K9). Report names no target; overlaps #12."
+  },
+  {
+   "target": "K",
+   "question": "Step-alignment pilot: formalise the case study's three proofs of the product theorem step-aligned in Mathlib topology; measure effort and fragility at one upgrade.",
+   "why": "Cost of step alignment outside geometry is untested (K3, K4)."
+  },
+  {
+   "target": "K",
+   "question": "Accessibility check: convert a sample unit to MathML and test it with MathCAT and a screen reader; seek a blind mathematician's account of writing proofs.",
+   "why": "K12's gaps are its main finding."
+  },
+  {
+   "target": "K",
+   "question": "Upgrade cost: keep a small Archē Lean project on a moving Mathlib for three months and log hours.",
+   "why": "No source measured the hours an upgrade costs (K4)."
+  },
+  {
+   "target": "K",
+   "question": "Own words: survey clean-room authoring and overlap detection for the pipeline half of Q105.",
+   "why": "No agent searched what 'in Archē's own words' requires of authoring."
+  },
+  {
+   "target": "K",
+   "question": "Blind-first review: on 30 units with planted errors, compare a reviewer who records a verdict before seeing a model's issue list with one who sees it first; log catches, time and how often the list changes the verdict.",
+   "why": "Added in round two; no study isolates deciding first, none in mathematics (K18)."
+  },
+  {
+   "target": "K",
+   "question": "Fidelity standard: write the house standard for 'matches this sentence' (whether a true generalisation matches; which conditions a sentence must state) and measure two readers' agreement under it on 50 pairs.",
+   "why": "Added in round two; D5's generalisation case and K16 show the standard is undefined. Report names no target; touches D."
+  }
+ ],
+ "questions_for_other_fields": [
+  "H (and F): how do learners, and the fixed audience in particular, read per-claim state marks? Every label study read is on lay adults, password-manager users or small student groups; none on a library's state display (K17).",
+  "#12: what blocks Q93 is judge reliability at upper-undergraduate level, which #12 owns; K supplies cost, latency and entry constraints only.",
+  "D (with #12): under the house standard, does a true generalisation of the sentence count as a 'match'? (D5's audit case; follow-up 9).",
+  "M: showing in words what was proved is K's remedy for the green-mark problem, but M3 found it not sufficient on its own; what else is needed?",
+  "Owner (not a field): which checks admit 'matches this sentence'; whether an unchecked match may unlock a theorem (Q42); whether unmeasured states are shown; clause P; review budget (Q100)."
+ ],
+ "unread_critical_sources": [
+  {
+   "key": "Pennycook2020",
+   "why": "Abstract only (full text refused three times), yet it alone carries R2.4 G2 (explicit state on every claim, 'not checked' included)."
+  },
+  {
+   "key": "VerifGap2026",
+   "why": "Abstract only; the only seeded-error study of LLM graders (13 of 16 fatal or gap edits passed), no split by type."
+  },
+  {
+   "key": "Schroter2008",
+   "why": "Known only from D's and H's accounts of the abstract; the only detection figure for human review (2.58 of 9 planted errors), from medicine."
+  },
+  {
+   "key": "WeberCzocher2019",
+   "why": "Snippet only; detail from #12's account; the claim that mathematicians agree above 98% on typical proofs rests on it."
+  },
+  {
+   "key": "Richardson1968",
+   "why": "Not read; undecidability of zero-equivalence (K10) known from secondary accounts only."
+  },
+  {
+   "key": "ArtificialAnalysis",
+   "why": "Search snippets only; the 12 s to 6 min latency figure that rules out instant feedback rests on it."
+  },
+  {
+   "key": "JobPostings",
+   "why": "Search snippets only; the $13-$60 per expert grading estimate rests on advertised rates."
+  },
+  {
+   "key": "Barkallah2026",
+   "why": "Snippet only; possibly the best next measurement of a check's miss rate on mostly-correct material (arXiv proofs with author-corrected errors)."
+  },
+  {
+   "key": "FloresCruz2026",
+   "why": "Abstract only; the one detection study varying an authorship label (no effect), used against provenance-dependent scrutiny."
+  },
+  {
+   "key": "CROHME2023",
+   "why": "Known only via Seitz2025; handwriting recognition accuracy (82.3%) is second-hand."
+  },
+  {
+   "key": "LeanSide2026",
+   "why": "Search snippet only; the M3 green-mark result used in K16, K17 and R2.4 is known from #12's and M's accounts."
+  }
+ ],
+ "blocking_questions": [
+  {
+   "q": "Q01",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  },
+  {
+   "q": "Q18",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  },
+  {
+   "q": "Q32",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  },
+  {
+   "q": "Q37",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  },
+  {
+   "q": "Q38",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  },
+  {
+   "q": "Q44",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  },
+  {
+   "q": "Q77",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  },
+  {
+   "q": "Q78",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  },
+  {
+   "q": "Q93",
+   "verdict": "in part",
+   "note": "Who judges a written answer: rule-checked controlled languages work for introductory proofs only; cost cents or less; AI judges lenient at upper-undergraduate level, near expert agreement at competition level, harsher than TAs in one small course study; latency 12 s to 6 min. Reliability (#12's) and the owner's P3 ruling block (K5, K9, K11)."
+  },
+  {
+   "q": "Q94",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  },
+  {
+   "q": "Q95",
+   "verdict": "in part",
+   "note": "No study measured technique recognition. Option (d) fails: a formal check does not identify the technique or proof used. Option (a): verifiers locate errors far worse than they judge whole proofs (70.6 vs 89.7); a tagging call costs cents (K3, K5, K9)."
+  },
+  {
+   "q": "Q99",
+   "verdict": "in part",
+   "note": "Every measured sentence-to-formal check errs (back-translation, two-judge criterion ~4% to 26-30% accept-side, BEq 98-100% precision at 31-48% recall, single Lean experts 78-84% accurate, combined review left at least 14 of 100 unfaithful). The claim carries its check's accept-side error or 'unmeasured' (K1, K16, R2.4)."
+  },
+  {
+   "q": "Q100",
+   "verdict": "in part",
+   "note": "Review varies from line-by-line to plausibility; no error rate for mathematical review found; sampled review is a batch claim (inference). R2.5 lists mechanical, measured and human checks per state; no budget estimated (K6, K15, R2.4, R2.5)."
+  },
+  {
+   "q": "Q108",
+   "verdict": "not addressed",
+   "note": "Not among the 44 questions naming field K."
+  }
+ ],
+ "cross_field_tensions": [
+  "Grading of evidence: #12 grades the fidelity benchmarks (ReForm, BeyondComp, Herald, FormalMATH, FormalAlign, Poiroux) as controlled studies; E and K grade them as observation, since nothing is randomised (R2.7). A synthesis counting 'controlled studies' will differ by report.",
+  "E19 corrected: ReForm (ICLR 2026) and Poiroux (EMNLP 2025) are peer-reviewed, not preprints; E19's '67-73% on its authors' own sample' is BEq's original authors' recall on 200 samples; E18 calls the Formal Conjectures set research statements, but the 100 sampled were mixed (50 research, 34 tests, 9 API lemmas, 7 textbook).",
+  "B8's wording that one of the 29 who accepted the proof 'changed verdict' is not what Inglis 2013 measured (nobody was asked to re-rate); #12 already made this correction (A3-14).",
+  "H's AI27 omits that in Flores-Cruz 2026 slower reading raised hit rates through a more liberal bias, not better discrimination.",
+  "The first synthesis's working hypotheses were wrong in places: Wingen 2022's d = 0.14-0.18 was measured with no information, not 'minimal information'; Inglis 2013 was read in full by #12 (not only in part by B) and there are three judgement-task studies, not one; written AI policies are twelve texts, not pi-Base alone; 'none of these sources is on mathematics learners' needs correcting (M3, Ayers2021).",
+  "D5: D's check refutes the audit's reason for a fidelity error but not necessarily its verdict, since under a strict standard a true generalisation is a mismatch.",
+  "Within K: R2.4 clause P requiring a person to admit 'matches this sentence' sits uneasily with G4, since no figure shows people beating the best screens (K16).",
+  "Within K: because Archē's units are machine-written by default (P3), any provenance-dependent check (OEIS, Leiden Declaration, Riehl favour stricter checks for machine work) becomes near a rule for the whole library.",
+  "H8 reading: as a description of practice it is against in part (K19), as Archē's policy it can stand; the round-one objection answers (7.2: checks-1, whole-7) still record 'sharpened, not refuted', now superseded by section 6 and K19.",
+  "K5 vs Mahinpei2026: AI judges are lenient on machine-written proofs but were harsher than TAs on one course's student proofs; direction of error depends on field, rubric and population.",
+  "H11's 'no drafted canon' meets Mathlib steering part of its build by a to-do list drawn from a national syllabus (K13).",
+  "P5's 'exercises attached to units' vs Stacks treating exercises and examples as items with permanent tags (K14).",
+  "J10 (experts defer to wrong machine advice) bears on what a reviewer sees first (K18), not on whether machine-written units need a stricter bar (K19).",
+  "Source alias for deduplication: FormalAlign2024 = field H's Lu2024. Keys known only through other fields' accounts (not independent readings): DreherHeinze2018, WeberCzocher2019, Schroter2008, LeanSide2026, FormL4, Gallegos2026, InglisAlcock2012."
+ ],
+ "fixed_audience_evidence": "None. Section 1.3: \"No source read studied the fixed audience, adults who study proof-based mathematics for years for its own sake.\" K17 and section 9's limits repeat that no source studied a library's state display or the fixed audience. Nearest populations: research mathematicians and doctoral students judging proofs (Inglis2013, Weber2008, MejiaRamosWeber2014) and journal editors and referees (Greiffenhagen2024, Geist2010); 11 Cambridge mathematics undergraduates and postgraduates (Ayers2021); students of an advanced undergraduate linear-algebra course, mostly computer-science majors (LeanSide via M3); first-semester prospective school teachers (Carl2022) and first-year proof-course students (Otte2026, ThomaIannone2022). No study compared typed linear notation by fluent adults with alternatives, and nothing was found on how blind mathematicians write proofs. K11's and K17's confidence for transfer to this audience is low.",
+ "slug": "engineering"
+}

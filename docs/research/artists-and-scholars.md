@@ -1,6 +1,7 @@
 <!-- STATE
 Milestone: draft with gap-fill (pushed); attack next. Started 23:29 UTC, 30 November 2026.
 Done: plan; sweep and quote check (workflow wf_8af93c68-7a8, 8 agents, all completed); draft of every section from the checked notes.
+Workflow run ids: sweep wf_8af93c68-7a8 (done); attack wf_14514106-a79 (running from about 01:20 UTC, 1 December; resume with its script and run id).
 Done also: gap-fill agent folded in. Next: the attack (every finding N1 to N9 assigned to an attacker), answers and corrections, a check that corrections appear in the body, final.
 Scratch notes and downloaded texts live outside the repository and are lost if this machine is reclaimed; a fresh session would need to re-download the sources listed in section 9 to attack this draft.
 -->

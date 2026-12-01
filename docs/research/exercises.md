@@ -8,7 +8,8 @@ Plan (about 11 agent runs, at most 3 search-heavy at once):
 Done: batch 1 readers (wf_bed86a87-ae8, 3 agents, about 0.76M tokens, 08:52-09:15 UTC, no failures); notes in the session scratchpad.
 Running: batch 2 (wf_3f5341a6-0c1, 3 agents: S1 illumination and connection search, S2 technique-choice search, H housekeeping), started about 09:17 UTC.
 Done: batch 2 (wf_3f5341a6-0c1, 3 agents, about 0.60M tokens, 09:17-09:37 UTC, no failures). Draft complete: round-two section F18-F21, body corrections, case-study rows, summary, housekeeping, sources, section 9 (part).
-Next: attack (3 agents), answer objections, re-check (1 agent), final.
+Running: attack, Workflow run wf_6ffaf222-c9a (3 agents), started about 09:52 UTC.
+Next: answer objections, re-check (1 agent), final.
 -->
 # Exercises report
 

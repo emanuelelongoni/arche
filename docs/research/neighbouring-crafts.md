@@ -1,3 +1,12 @@
+<!-- STATE
+Round-two follow-up (rank 10, ticket #23), branch research/neighbouring-crafts-r2, started 2026-12-01.
+Done: plan. Read brief, vision statement, this report, synthesis round 1 (H19, H20, P8, follow-up 10), JP F10 and F12, EX F9, K11, B17, ticket #23 merge-check notes.
+Plan: (1) search-and-read workflow, 3 search agents at once: S1 proof-checker policies (withdrawn goal display, check after a finished attempt, delayed unaided paper proofs); S2 neighbouring crafts with withdrawn concurrent guidance and delayed retention (motor learning, aviation, navigation, fading); S3 learners without grades using a free or rationed checker. Each followed by a verifier that re-reads the key sources. (2) Main session drafts "Follow-up (round two)" section, revises J12, summary, verdict rows, sources, section 10. (3) Attack workflow, 3 fresh agents. (4) Answer objections, one re-check agent. (5) Final commit "Field J report: follow-up complete".
+Housekeeping: brief records none for J; merge-check notes on ticket #23 exist; only those touching revised parts (summary item 12 read label) will be done; the rest listed as not bundled.
+Next: launch search workflow.
+Workflow run ids: none yet.
+-->
+
 # Field J report
 
 Neighbouring crafts that train technique apart from repertoire, or train people beside stronger machines, surveyed for Archē. Ticket #23, first research wave, round one. Written on 30 November and 1 December 2026 by an unattended session.

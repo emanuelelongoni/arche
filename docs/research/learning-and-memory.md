@@ -2,8 +2,8 @@
 Round-two follow-up (rank 6 of the first synthesis, ticket #14), session started 2026-12-01 05:42 UTC.
 Done: brief, vision statement, report, synthesis (H4, H5, H14, P5, follow-up 6), ticket #14 merge-check comment read. No owner-fetched files found in the repository on 1 December (the fetches were to precede this run); the answer will rest mostly on abstracts, flags kept.
 Plan: (1) one workflow of six agents: two readers of the other fields' findings (B1-B3, O1, O2, O7, C21, K13, case study F11; J1-J3, J5, M6, M7, LS4, LS9, I6, R F11), three searchers (learner-control meta-analyses; connecting-text studies; comparison timing for the Q44 rider), one housekeeping checker (Lyle 2022 for Beagley and Capaldi, Sala and Gobet 2017, Sinha and Kapur 2021 grades 2-5, Q108 second clause). (2) Draft the new section "Follow-up (round two)" before section 8, body revisions marked "(revised in round two)", summary, housekeeping. (3) Attack: three agents, then one correction check. (4) Final commit "Field A report: follow-up complete".
-Next: launch the reading and search workflow.
-Workflow run ids: none yet.
+Next: wait for the reading and search workflow, then draft.
+Workflow run ids: reading and search wf_06ced52b-f13 (launched 05:5x UTC).
 -->
 # Field A report
 

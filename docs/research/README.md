@@ -23,6 +23,7 @@ Only the orchestrating session edits this file. A report session writes its own 
 | [Field D: philosophy of mathematical practice](philosophy-of-practice.md) | #17 | No agreed test says when two proofs are the same, so H6 is not operational as written; a concept is not one of its definitions; 'uses', 'simpler' and 'machine-checked' each need a stated sense; panels reliably rank explanations by paired comparison; no proof-level study shows explanatory proofs help learners; research refereeing is variable and selective. Merged 30 November 2026 after a check against #17 (notes for follow-up on the ticket). |
 | [Field J: neighbouring crafts](neighbouring-crafts.md) | #23 | Chess, Go, judo and music practise technique beside whole performances and judge progress on whole work; problem sheets practise it inside whole proofs; crafts teach with a technique's name and test its choice without it, so H3's 'every exercise shows where else' goes against the evidence before an attempt; answer-giving assistants lowered unaided scores; in every taught craft a person judges readiness. Merged 30 November 2026 after a check against #23 (notes for follow-up on the ticket). |
 | [Field P: individual differences](individual-differences.md) | #28 | Apart from present knowledge, no learner trait has an independently replicated crossover on learning outcomes; routing on knowledge beat pooled controls but a good fixed sequence only once; learners differ mainly in where they start; what learners prefer is an unreliable guide; store no prover type, read a leaning per area. Merged 30 November 2026 after a check against #28 (notes for follow-up on the ticket). |
+| [Field F: the landscape of existing learning systems](learning-systems.md) | #19 | Math Academy's principles cite no evidence on proofs or this audience and its mechanisms are unevaluated; protection of earlier units through later work is untested; mastery programmes raised own-test scores more than standardized ones; volunteer explanation and technique sites stopped for lack of writers; no system was independently evaluated beyond about two school years or on proofs; ten systems named for the second wave. Merged 30 November 2026 after a check against #19 (notes for follow-up on the ticket). |
 
 ## Round one
 
@@ -30,7 +31,6 @@ Started on 30 November 2026. Each report is written by its own session on its ow
 
 | Report | Ticket | Status |
 |---|---|---|
-| F. The landscape of existing learning systems | #19 | running |
 | M. Turning formalised proofs back into explanations | #25 | running |
 | N. The formation of artists and scholars | #26 | running |
 | L. The owner's experience (interview) | #29 | waits for the owner; cannot run unattended |

@@ -2,7 +2,7 @@
 Round-two follow-up (ticket #15, synthesis rank 5), branch research/proof-learning-r2. Session started 05:36 UTC on 1 December 2026.
 Done: plan; phase 1 workflow wf_23500946-94c (S1 retention, S2 forms of review, S3 rider, R1 checks; 4 agents, about 1.35 M subagent tokens, about 41 minutes); draft written: new section B18 to B20, body corrections marked "(revised in round two)", summary, sources, housekeeping.
 Next: attack workflow (3 agents) on the new section and every body change; answer objections in section 8 round two; correction check; finish section 9 round-two paragraph; remove this block.
-Workflow run ids: wf_23500946-94c (phase 1).
+Workflow run ids: wf_23500946-94c (phase 1); wf_bab96f7c-19c (attack, running).
 -->
 # Field B report
 

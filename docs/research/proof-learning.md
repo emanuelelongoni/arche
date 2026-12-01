@@ -3,8 +3,8 @@ Round-two follow-up (ticket #15, synthesis rank 5), branch research/proof-learni
 Started about 2026-12-01 (session start logged in scratch).
 Done: plan. Read brief, vision statement, this report, synthesis (summary, H5, H23, follow-up 5), ticket #15 closing comment, and the other fields' findings named in the follow-up (A1, A2, A4, A17, P4, P7, G8, G10, LS2, C4, EX F14, I12, R F2).
 Plan: (1) Workflow phase 1, four agents: S1 delayed post-tests and retention of proof knowledge (search); S2 form of review for proofs and nearest complex mathematics (search); S3 rider, replication of B3 (search + citation chase); R1 checks of other fields' sources and housekeeping (no search). (2) Draft new section "Follow-up (round two)" with findings B18 onward, body corrections marked "(revised in round two)", summary, sources, housekeeping. (3) Push draft. (4) Attack, 3-4 agents. (5) Answer objections, correction check, final.
-Next: launch phase 1 workflow.
-Workflow run ids: none yet.
+Next: phase 1 running; then draft.
+Workflow run ids: wf_23500946-94c (phase 1: S1, S2, S3, R1).
 -->
 # Field B report
 
@@ -378,7 +378,7 @@ The case study routed 70 questions to field B, six of them blocking (marked ★)
 | Q119 | in part | Specific false beliefs coexist with correct recall and image-driven errors persist, which argues for recording them as entries. | B7 |
 | Q121 | does not bear | — | |
 | Q124 | does not bear | — | |
-| Q127 | does not bear | Not searched; proof assistants in undergraduate teaching are left out (section 6). | |
+| Q127 | not searched (revised in round two) | Proof assistants in undergraduate teaching were left out (section 6), so nothing here bears on it either way. | |
 | Q130 | does not bear | — | |
 | Q132 | in part | Sources are not independent of each other, so "the usual proof" may partly reflect shared descent (our inference from B15). | B15 |
 | Q134 | in part | Mathematicians choose boundary and increasing-generality examples; typical examples may narrow images (conjecture). Nothing on how many. | B12, B7 |

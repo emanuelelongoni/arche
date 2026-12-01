@@ -1,0 +1,143 @@
+{
+ "ticket": "18",
+ "slug": "formal-knowledge",
+ "run": "wf_46737eff-ba9",
+ "checks": [
+  {
+   "verdict": "merge with notes",
+   "items": [
+    {
+     "item": "Diff scope",
+     "met": "yes",
+     "note": "`git diff --stat origin/research/wave-1...origin/research/formal-knowledge-r2` shows one file changed: docs/research/formal-knowledge.md (341+, 64-). Both versions are saved in /tmp/rev-formal-knowledge-checker/ (old.md, new.md, diff.txt). The STATE block has been removed."
+    },
+    {
+     "item": "(1a) What has been formalised in each system beyond the introduction to proof",
+     "met": "yes",
+     "note": "Answered in E23 (new.md 511-523), with counts at named commits for Naproche, FLib, Felix, Lurch, Verbose Lean, Diproche and Waterproof. 'Means' at 519 tests the working hypothesis: 'demonstrations and authors' testimony ... holds'."
+    },
+    {
+     "item": "(1b) At what authoring cost",
+     "met": "yes",
+     "note": "Answered in E24 (525-535): 'No hours per page, theorem or exercise were found for any system'. It gives the proxies that are recorded (850 vs 500 lines, time-limit raises, Diproche's per-area rule counts, Waterproof's 'time-consuming process'). Line 531 tests the working hypothesis."
+    },
+    {
+     "item": "(1c) What a pass certifies about the prose a reader sees",
+     "met": "yes",
+     "note": "Answered in E25 (537-558), with a per-system table of what is checked and what is not certified (541-548). Line 554 says plainly that the working hypothesis holds only for Naproche/Felix and 'goes against the expectation in part' (display layers, postulated notions)."
+    },
+    {
+     "item": "(1d) Rider: sampling check of Mathlib coverage in topology, analysis and algebra at the pinned commit",
+     "met": "yes",
+     "note": "Answered in E26 (560-583): 30 items from Morris, Lebl and Judson, compiled at 6ebcce37 / v4.37.0-rc1, which matches lean/lakefile.toml and lean-toolchain. The S1/S2/S3/S4/F table at 564-569 adds up. Failures and restatements are recorded with reasons (571-573). Line 579 says plainly that the working hypothesis 'goes against the sample for stating'. One small gap: the section title (501) says 'at Archē's level', but the report never connects the 'first courses' sample to Archē's level. H12 ('starts where proofs begin', vision line 38) would make it Archē's entry level. Line 615 says only 'beyond the first courses ... remains open'. Non-blocking."
+    },
+    {
+     "item": "(1e) Learner entry kept out of scope",
+     "met": "yes",
+     "note": "R2.1 (505) leaves it to K11 and Route B. The learner evidence appears only as a re-check of other fields' figures (E27)."
+    },
+    {
+     "item": "(1f) Other fields' findings used by id",
+     "met": "partly",
+     "note": "K11, JP F10, M3, M10, AI23, EX F9 and J12 are used substantively in E25 (550) and E27 (589-595), with checks against primary sources. JP F11 is cited in E26's Bears on (577) and its label but not engaged. K1, AI24 and M2 appear only in the 'with' list at 552 ('with E18, E19, K1, AI24, M2, M3'). LS6 appears only in the reading list at 507. M2 bears on R2.3's Q99 point about option (c) (611) but is not named there. Non-blocking."
+    },
+    {
+     "item": "(2) Body changes marked '(revised in round two)' and consistent with the new section",
+     "met": "partly",
+     "note": "18 marks. The section 4 rows (Q24 397, Q98 412, Q102 414, Q127 426), the section 5 rows (H10 456, H20 464, P4 467, P8 471) and E19/E20 (299, 311-317) are marked and agree with R2.3 (607-611). Unmarked changes: 223 (E12, 'Peeters and others 2009, not read: known only from Brankovic and others' account'; housekeeping); 319 (E20's label figures changed to '18 against 139' and '5 against 52'); 366 (section 3, 'second-hand (rows 1 and 6) or about prediction, not learning (rows 1 and 4)'); 458 (H12 findings column gains E26); 466 (P3 column gains E24). All are trivial and non-blocking."
+    },
+    {
+     "item": "(2b) Nothing of round one lost without reason",
+     "met": "yes",
+     "note": "Mechanical checks: every source key in section 7 of old.md still has a row; E1-E22 headings are all present; section 4 keeps 61 Q table rows; the 8.2-8.6 objection tables keep their row counts (20/18/28/23/21). The 'over 2,600 pull requests' figure is dropped with a stated reason (E1). Section 6 follow-up 5 is kept and marked answered (490). The only unexplained losses are summary trims. Item 2 loses 'Metamath's library keeps a few hundred alternative proofs on purpose' (still in section 5's P8 row). Item 5 loses 'nothing comparable exists for proofs'. 'What stays unknown' drops 'whether learners gain from routes ordered by any network measure'. Non-blocking."
+    },
+    {
+     "item": "(3) Summary updated, at most about one page",
+     "met": "partly",
+     "note": "The summary is updated: line 5 adds round two, new items 10 and 11 (18-19) carry E23-E26 with Means and Confidence, and unknowns (21) and ideas (23) are revised. It is now about 745 words, against 602 before and 676 for the longest round-one summary on wave-1. Items 10 and 11 are long. This is at the edge of 'about one page'. Worth trimming; not blocking."
+    },
+    {
+     "item": "(4) Bundled housekeeping",
+     "met": "yes",
+     "note": "Section 5 findings columns: H10 (456; includes E2, E4, E7, E14, E16, E19), H11 (457; E7, E11, E12, E15, E17) and P9 (472; E8, E9) are done. Summary item 1 says 'against P4's three states' (9). Item 8 names H9, H10, H11, P4, P5 and P6 (16). Q24 is 'in part' (397). Hipster is named in E11. The malformed URLs are fixed: no '<https://none>', '—', 'Europe PMC' or ellipsis URLs remain. Used-in cells: every source key in the E23-E27 labels has a section 7 row whose used-in cell names the finding. QuaresmaGraziani (699) and Fuller2014 (777) rows are added. The PR figure is dropped. Peeters is labelled second-hand (223). The ALEKS figures are marked as taken from G (355). At 1121 the report states openly that two separate merge-check notes were not done."
+    },
+    {
+     "item": "(5) Hypotheses named by number; evidence against stated plainly",
+     "met": "yes",
+     "note": "Every E23-E27 finding has 'Bears on' lines and labels naming H10, H20, P4, P8, P3, H11 and H12. Line 579: 'goes against the sample for stating'. Line 554: 'That goes against the expectation in part'. Against other fields: E27 (589-595) on K11's 'its effect' and the synthesis's '34 consenting'; E20 (315) on JP F10 Route B, 'the two reports differ and Route B's sentence should be narrowed'."
+    },
+    {
+     "item": "(6) No personal detail of the owner",
+     "met": "yes",
+     "note": "A grep of the report and of all r2 commit messages for the owner's name and handle finds nothing. The owner is referred to only by role (e.g. 9.6 cost table, 'the one the owner chose')."
+    }
+   ],
+   "blocking_gaps": [],
+   "notes_for_followup": [
+    "Trim the summary (new.md 3-23, about 745 words) back toward the round-one length. Items 10 and 11 (18-19) carry detail that belongs in E23/E26. Consider restoring the dropped unknown 'whether learners gain from routes ordered by any network measure'.",
+    "State in E26 or R2.4 (579/615) that first courses in topology, analysis and algebra are Archē's entry level under H12 ('starts where proofs begin', vision statement line 38). Then the title's 'at Archē's level' (501) and line 615's 'beyond the first courses ... remains open' read consistently.",
+    "K1, AI24 and M2 (cited only at 552) and LS6 (only at 507) are named but not engaged. A later pass could say what each adds or that it adds nothing beyond E18/E19/M3.",
+    "Mark the remaining unmarked body changes with '(revised in round two)': 223 (Peeters), 319 (E20 label figures), 366 (section 3 'rows 1 and 6'), 458 (H12 column + E26), 466 (P3 column + E24).",
+    "For the next synthesis, no verdict word moves, but these statements need correcting. Synthesis H10 statement (round-1.md 319): 'of outputs passing back-translation, experts found a third flawed (Herald)'. E19 (new.md 299) now reads 62.7% against 97.5% on one split, possibly on different outputs. The working hypothesis 'Otte 2026 (Waterproof, 34 consenting)' (round-1.md 1041) should become 80 of 199 consenting (E27, 589). K11's 'its effect ... (p = 0.10)' is a dose-response coefficient, not a group effect (E27). JP F10 Route B's 'not yet built' is narrowed for Diproche (E20, 315).",
+    "Update P8's and H20's 'Added after the critic' level-dependence lines. At first-course level, stating prepared exercises was not blocked by coverage: 16 of 17 'prove that' items were stated with Mathlib notions, and 1 needed constructibility (E26). Proofs were not tested, and two would need theory Mathlib lacks. The learner tools reach first-year analysis, and only the Naproche family goes further (E23)."
+   ],
+   "verdict_changes": [],
+   "gist": "Merge with notes. Every part of rank-4 is answered in E23-E27, the housekeeping is done, nothing of round one was lost, and no personal detail appears. Gaps: the summary is about 745 words, K1/AI24/M2/LS6 are only listed, five small changes are unmarked, and the sample is not tied to Archē's level. No verdict changes."
+  },
+  {
+   "verdict": "merge with notes",
+   "items": [
+    {
+     "item": "Scope of the change (git diff --stat)",
+     "met": "yes",
+     "note": "`git diff --stat origin/research/wave-1...origin/research/formal-knowledge-r2` reports only docs/research/formal-knowledge.md (341 insertions, 64 deletions). Both versions are saved in /tmp/rev-formal-knowledge-evidence/ (old.md, new.md, diff.txt). Every deleted line is replaced by a revised line: corrected figures in E20 and E19, repaired URLs and Used-in cells, and rows in sections 4 and 5 that were extended. No objection, finding or source row was lost."
+    },
+    {
+     "item": "(1) Every new claim tied to a source with a read label; source list agrees (sample of 30 new or changed claims)",
+     "met": "yes",
+     "note": "I checked 30 claims. Each has a source key in its finding's label and a row in 7.7 or 7.1–7.6 with an honest read label. The 30: E23 Naproche README quote; perfectoid file 3,693 lines and its 'solely ... definition' quote (NaprocheRepo, perfectoid lines 1–160 and 3545–3624); FLib 42 files and 17,678 lines; the Rudin project's 7,407 / ~6,450 lines and 508 of 830 lines under [prove off] (NaprocheRudin); the maximum-modulus quote (file read in full); De Lon 2021 'undergraduate student projects'; De Lon 2024 'ad hoc axiomatic preliminaries'; Felix 558 files and 217,000 lines and 'currently verifies' (Felix row; status.md read by the attack); Carter and Monks 2013a 'introduction-to-proof courses' (read in full); Lurch 13 rule libraries (LurchMath299); Verbose Lean 12 sheets, 89 exercises and 17 axioms (ProofsWithLean); Waterproof 247 declarations and 13 sheets; 28 chapters in the notes (PortegiesNotes); Koepke 2020's 850/500 lines and 4 min/20 s; FLib 'about 4 hours'; Diproche's rule counts; 47 → 12 → 23 → 13 geometry items; 22 of 24 number-theory items; Wemmenhove 2024 'time-consuming'; van Tilburg's 'first two chapters'; Massot 2024 p. 27:17 quote (now read in full); Felix's 1,385 lexicon entries; Waterproof's 'no longer throw[s] an error' (CHANGES.md); LeanSide 'gray steps' (read in part); AI23's 29/184 and 14/86 (16% of each, consistent); Otte 2026's 80/199, the p = 0.101 coefficient and 46 controls; Böhne and Kreitz's 53/56% and 38→53%; E20 Thoma and Iannone F(1,154) = 9.60 with 18 against 139 (df consistent with ANCOVA, 157−3); Bottoni's 5 against 52 and 46 against 34.9; E19's revised 62.7% against 97.5%. A two-way script check of round-two labels against Used-in cells found two mismatches; neither blocks. (a) Line 806 (ProofsWithLean row) says 'E23, E24, E25', but only E23's label (line 23 of the section) lists ProofsWithLean. E25's Verbose Lean cell ('at the English course's Lean version the success message's test for `sorry` also misses') uses it without naming it in the label. (b) Line 821 (Wemmenhove2026) says 'E25 (flagged)', but E25's label omits it; it reaches E25 through OtteEditor2026, which is labelled correctly. Several quotes have no attribution in the sentence ('ten students formalized ...', 'a modest 4600 lines', 'X = 10, 20, or more seconds', 'everything else is ... commentary'); each is tied only through the finding's label. One further problem: the NaprocheRepo row (line 790) names math/TUTORIAL.ftl.tex among the files, but its 'Read in part' range does not say how much of the tutorial was read."
+    },
+    {
+     "item": "(2) Evidence graded by kind and population",
+     "met": "yes",
+     "note": "E23–E27 each end with a bracket label giving kind and population. E23 (section line 23): 'observation (our counts ...); expert testimony (developers' papers and READMEs); other: software and its libraries, no learners studied'. E24: developers' testimony and our counts, 'no learners studied'. E25: names the populations of borrowed evidence ('M3: 23 students of an advanced undergraduate course; AI23: 28 teams of first-semester prospective teachers'). E26: 'our computation ... no people studied'. E27 lists every population it touches. 'Means' lines are tagged `[our own inference]`. The E20 label was updated to the corrected populations (18 against 139; 5 against 52). Felix's verification is graded as the project's own statement, not observed (line 21: 'the newer verifies' per the project; nothing was run)."
+    },
+    {
+     "item": "(3) Round-two attack recorded and every objection answered; 5+ accepted corrections spot-checked",
+     "met": "yes",
+     "note": "Section 8.8 (lines 987–1054) records 62 objections: X1 16, X2 17, X3 10, X4 19, 10 of them major. 59 were accepted and 3 partly accepted (X1-14, X3-9, X4-10); none was rejected. The tallies match the stated figures. I checked nine accepted corrections in the body and all are present. X1-5: E24 now reads 'raises the time limit 29 times (each later reset to the default) and the memory limit once'. X1-6: E23 reads '28 chapters ... cover 8 of them'. X1-9: the 'a few hours' sentence is dropped, with a parenthesis giving the pandemic as the cause. X1-10: '13 parts went through after goal-checking was relaxed and assumptions added' plus '22 of 24'. X3-1: 2.5.6 is now S2 in the E26 table, and the summary says '8 as written'. X4-2: line 589 reads 'The 34 is right in context'. X2-1/X2-2: summary item 10 now says 'the others check symbolic or English-like statements beside unchecked prose, or (Diproche) a hidden goal'. X4-12: the Fuller2014 row (line 777) is used in 'section 6 (flagged)' with the journal URL. X2-10: the Verbose Lean cell carries the Exercise-lemmas and `sorry` points, labelled as from a replica. Section 8.9 (line 1058) records an independent check that found 8 answers with stale text left elsewhere. Those 8 were fixed afterwards by the writer and not re-checked independently. I spot-checked them: the Q99 paragraph, the Q98 row, the R2.3 Q98 sentence, the rings #6 attribution, and the Used-in cells for CarlDiss2022, NaprocheFormalizations and IntroProofSheets. All are fixed."
+    },
+    {
+     "item": "(4) Sources that matter and could not be read are flagged",
+     "met": "yes",
+     "note": "Section 6 (line ~497) adds three round-two flags for the owner: De Lon and others, 'Beautiful Formalizations' (closed access); Wemmenhove and others' comparative study (known only from Otte's account); and Carter and Monks, 'From Formal to Expository'. The 'Not obtained' sentence in 7.7 also lists Tran Minh (CICM 2025, metadata only) and Bradford 2009 (known only from field H). Quaresma and Graziani is flagged, but its row (line 699) calls it 'open access by its Crossref record' and still has it 'not read; flagged for the owner to fetch'. The session could have fetched it, and did not."
+    },
+    {
+     "item": "(5) Up to 4 new claims checked against open web sources (downloaded with curl, pdftotext, passages read = read in part)",
+     "met": "yes",
+     "note": "I downloaded and extracted all four; each was read in part. (a) Koepke and others 2020 (cicm-conference.org PDF), lines 656–665: 'about 500 lines ... 850 lines ... about 20 seconds ... about 4 minutes ... it takes some experience as well as trial and error'. E24 matches. (b) Carl 2020, arXiv:2006.01794, lines 735–780 and 827–885: 158/40/58/52 rules, 544 geometry rules, '22 out of 24', 47 → 12 → 23 → 13 sub-exercises after goal-checking was ignored and assumptions added, 'many of these were bugfixes', and 'not A or B' read as '(not A) or B'. E24 and E25's Diproche cell match. (c) Otte and others 2026, arXiv:2606.26809, lines 226–280: 80 of 199 consented; 34 in the Waterproof groups, 16 active and 18 inactive; 46 controls; Table 3 gives the linear-mixed-model coefficient for the number of Waterproof exercises with p = 0.101. A grep for other significance tests found no comparison of the groups against the controls. E27's correction to K11 holds. (d) Bottoni and others 2025, arXiv:2501.03352v3, Tables 6 and 14–21: Lean students 46 against 34.9 of 60 (n = 5 against 52), t-test p = 0.006, Mann–Whitney p = 0.04, interviews 5 against 4 (p = 0.49 and 0.54). The revised E20 matches. All four claims are accurate."
+    },
+    {
+     "item": "Follow-up question answered (systems beyond the introduction to proof, authoring cost, what a pass certifies, Mathlib sampling rider)",
+     "met": "yes",
+     "note": "E23 answers what was formalised beyond the introduction to proof, for all five systems. E24 answers authoring cost: none was measured, and it records the testimony that exists. E25 answers what a pass certifies, in a table for each system. E26 runs the rider: 30 items stated at the pinned Mathlib with failures and reasons, and 0 F. Learner entry is kept out of scope. R2.3 and R2.4 state the effect on H10, P4, H20 and P8 and what stays open. The rider's own caveat is recorded at line 115 of the section: 'What can be stated in Lean beyond the first courses ... remains open: the sample was at first-course level.'"
+    }
+   ],
+   "blocking_gaps": [],
+   "notes_for_followup": [
+    "Line 806 (ProofsWithLean row) gives Used-in 'E23, E24, E25', but only E23's label lists ProofsWithLean. E25 uses it for the `sorry` string mismatch 'at the English course's Lean version'. Either add ProofsWithLean to E25's label or trim the Used-in cell.",
+    "Line 821 (Wemmenhove2026) gives Used-in 'E25 (flagged)', but E25's label does not list it; the claim reaches E25 only through OtteEditor2026. Change the cell to 'flagged; via OtteEditor2026 in E25'.",
+    "Line 790 (NaprocheRepo row) names math/TUTORIAL.ftl.tex, but its 'Read in part' range does not say how much of the tutorial was read. E25's Naproche cell quotes 'everything else is ... commentary' with no file named. Add the tutorial range, or name the file the quote came from.",
+    "Line 699 (QuaresmaGraziani) is called open access yet is left 'not read; flagged for the owner to fetch'. A later session can fetch it directly instead of waiting for the owner.",
+    "Section 9.6 (line 1117) says the Lean statement files for E26 'lived in the scratch directory'. The 30 statements are not kept anywhere durable, so nobody can re-run or audit the sample from the repository. If a later rule allows, consider keeping them (for example in an appendix or a research-data file).",
+    "Section 8.9 (line 1058): the writer fixed the 8 stale-text items after the independent check, and nobody re-checked them. My spot-check found them fixed. This is noted for process, not as a defect.",
+    "For the synthesis, not this report: E26's sample goes against the working hypothesis that 'many exercises need definitions or lemmas that are missing', for stating at first-course level. The hypothesis that they are 'stated differently' holds: 9 of 17 'prove that' items were not stated as written. Proofs were not tested.",
+    "For the synthesis: E27 (line 589) corrects the synthesis's own reading of Otte 2026. '34 consenting' is not the study size (80 of 199 consented), and p = 0.101 is a dose-response coefficient, not a group effect. E27 also corrects the synthesis's reading of AI23, which shows strictness, not false passes. K11's 'its effect' wording should be tightened on the next pass over field K.",
+    "Cross-field disagreement to record: E20's 'Means' says the judging-proofs report's Route B sentence that per-item withholding 'is not yet built' should be narrowed, because Diproche enforces a rule list per exercise.",
+    "E26's heading speaks of '4 in ways that matter', but the body says one of the four (2.5.6) 'would fail loudly' and two (5.2.2, 5.2.6) are 'classically equivalent'. Only rings #2/#6 silently changes an answer. Summary item 11 gets this right; the heading could be made consistent with it."
+   ],
+   "verdict_changes": [],
+   "gist": "Revision meets all four criteria for its part. Thirty new claims checked are sourced and labelled, and four were confirmed against downloaded PDFs. All 62 attack objections are answered, and nine corrections were confirmed in the body. Only minor Used-in and read-range mismatches remain. Merge with notes."
+  }
+ ]
+}

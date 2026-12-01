@@ -1,7 +1,8 @@
 <!-- STATE
 Round-two follow-up (ticket #24, synthesis rank 1) in progress on research/engineering-r2.
-Done: plan; reader workflow wf_4e687c04-2b7 (five readers, all returned; notes kept outside the repo); draft of the section "Follow-up (round two)" (K15-K19, R2.4 ruling, R2.5 checks per state), summary, body revisions marked "(revised in round two)", round-two sources (8.6).
-Next: attack by three agents that did not write the draft; answer objections in 7.5; correction check; section 9 round-two paragraph; remove this block.
+Done: plan; reader workflow wf_4e687c04-2b7 (five readers); draft pushed (section "Follow-up (round two)", K15-K19, R2.4, R2.5, 8.6, body revisions).
+Running: attack workflow wf_ba4807a6-de8 (three attackers).
+Next: answer objections in 7.5; correction check; section 9 round-two paragraph; remove this block.
 -->
 # Field K report
 

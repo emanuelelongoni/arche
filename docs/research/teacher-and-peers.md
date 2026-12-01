@@ -1,3 +1,9 @@
+<!-- STATE (round two, follow-up rank 3, ticket #33; interim, removed in the final commit)
+Done: orientation (brief, vision, report, synthesis rank 3, ticket #33 closing note, the named findings of A, B, C, G, H, I, J, N).
+Plan: (1) research workflow: three search agents (mathematicians' memoirs and accounts of learning alone; tested social stand-ins, the split by motivation and the housekeeping sources; stand-ins for follow-up questioning, self-judgement and demonstration) and two readers (other fields' findings and their sources; R's own sources for housekeeping); (2) draft the new section "Follow-up (round two)", the revised list of jobs, body corrections, summary, housekeeping; (3) attack by separate agents; (4) answer and correct; (5) final.
+Next: launch the research workflow.
+Workflow run ids: none yet.
+-->
 # Teacher and peers report
 
 Ticket #33, design question R, first research wave. Written on 30 November 2026 by an unattended session. The report proposes; the owner decides.

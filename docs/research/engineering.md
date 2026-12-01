@@ -1,3 +1,9 @@
+<!-- STATE
+Round-two follow-up (ticket #24, synthesis rank 1) in progress on research/engineering-r2.
+Done: plan. Read brief, vision statement, this report, synthesis round 1 (H8, H10, P4, follow-up 1, owner rulings), ticket #24's merge-check notes, and findings D5, D16-D18, AI17, AI24-AI27, F6, F10, F11, E4, E18, E19, M2, M3, LS8, J10, B8.
+Plan: (1) workflow of five readers: human review (D, B8, F6), labels and ordering (H, J10, M3), fidelity and formal states (E, M, F10, F11, D5), provenance policies (search), housekeeping sources (Q126, tokens, bisecting, Anthony 2005, Q148/Q158); at most three may search. (2) Main session drafts section "Follow-up (round two)", body revisions, summary. (3) Three attackers, then a correction check.
+Next: launch the reader workflow.
+-->
 # Field K report
 
 *Engineering that constrains the approach: how a learner writes mathematics on a screen, pipelines for AI-written and machine-checked content at scale, and what AI costs at authoring and at use.*

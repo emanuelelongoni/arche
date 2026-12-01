@@ -1,3 +1,9 @@
+<!-- STATE
+Round-two follow-up (rank 8, ticket #28), session started 08:46 UTC 1 December 2026.
+Done: brief, vision statement, this report, synthesis (summary, H16, H18, H23, O x P, follow-up 8), ticket #28 merge notes, findings A7, A10, A 4.6, A20, A21, O6, #13 F16, R F10, F12, I8, B3 read.
+Plan: (1) reading workflow: Park-Lubinski-Benbow 2013 and aptitude spread; Sinha-Kapur 2021 and Alfieri 2011 moderators, He 2025, Tetzlaff 2025; proof-level attempt-first search; accounts of fading; aptitude x guidance sources already cited (Kowollik 2009 results, Schwaighofer 2016, Whitener 1989); housekeeping lookups. (2) draft the new section, body changes, summary, housekeeping. (3) attack by agents that did not write it. (4) answer objections, check corrections, finish.
+Next: launch the reading workflow.
+-->
 # Field P report
 
 *Individual differences (ticket #28).*

@@ -1,7 +1,8 @@
 <!-- STATE
 Round-two follow-up (rank 6 of the first synthesis, ticket #14), session started 2026-12-01 05:42 UTC.
 Done: plan; reading and search workflow wf_06ced52b-f13 (6 agents, notes in the session scratch space); draft of the round-two section (A19-A22, R2.1-R2.7), body revisions marked "(revised in round two)", summary, housekeeping, section 9 rows, section 10 round-two paragraph (partial).
-Next: attack (three agents) and correction check (one agent); then add objections under section 8 "Round two", finish section 10, remove this block, final commit "Field A report: follow-up complete".
+Attack running: workflow wf_a3e1f04d-0bb (X9-X11), launched 06:40 UTC.
+Next: answer objections, correction check (one agent); then add objections under section 8 "Round two", finish section 10, remove this block, final commit "Field A report: follow-up complete".
 --># Field A report
 
 The science of learning and memory, surveyed for Archē. Ticket #14, first research wave, round one. Written on 30 November 2026 by an unattended session; revised in round two on 1 December 2026.

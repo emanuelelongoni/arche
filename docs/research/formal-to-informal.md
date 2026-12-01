@@ -1,6 +1,6 @@
 <!-- STATE
 Milestone: revised after the attack (1 December 2026). Sweep, deep read and attack done; section 7 answers all 121 objections.
-Next: a check that every correction marked as made appears in the body, then the final commit "Field M report: complete".
+Next: the check V1 is running (wf_d88a8645-90b); then apply its findings, fill 8.4, remove this block and commit "Field M report: complete".
 Workflow run ids: sweep wf_c0a72347-feb; deep read wf_aac1b2ec-4ef; attack wf_2d687253-2b9 (all done; the container restarted during the attack's redundant re-run of section 3, which was not resumed). Agent notes are in the session scratchpad and are not committed.
 -->
 

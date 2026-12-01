@@ -1,26 +1,397 @@
 <!-- STATE
-Milestone: sweep done (four agents, notes in the session scratchpad); deep read running (1 December 2026, about 00:05 UTC).
-Done: brief, vision statement, index, case-study questions routed to M (Q13, Q25, Q62, Q63, Q99 blocking, Q101, Q102, Q124, Q125, Q158), and what fields E, K, B and H already hold have been read.
-Next: sweep (four agents, one workflow), then deep-read (three or four agents), then draft, then attack (one agent per slice of findings, plus one on the summary and tables), then corrections and a check that each correction appears in the body.
-Workflow run ids: sweep wf_c0a72347-feb (done); deep read wf_aac1b2ec-4ef (running: D1 HumanProof and early proof-to-text systems, D2 language-model informalisation and Explorable Proofs, D3 LeanSide, display studies and step grain, D4 a count on the pinned Mathlib and testimony). If this session stalls, a new session must redo the sweep from the plan below: the notes are not committed.
-Scratch work lives in the session scratchpad and is not committed.
+Milestone: first draft (1 December 2026, about 01:00 UTC). Sweep and deep read done; the attack has not run.
+Next: attack (separate agents, disjoint slices of findings M1 to M10, plus one on the summary, section 3 and section 4), then corrections, answers in section 7, a check that each correction appears in the body, and the final commit.
+Workflow run ids: sweep wf_c0a72347-feb (done); deep read wf_aac1b2ec-4ef (done). Agent notes are in the session scratchpad and are not committed; a new session would have to re-read the sources named in section 6.
 -->
 
 # Field M report
 
-Turning formalised proofs back into explanations for people. This file is a plan; the report replaces it.
+Turning formalised proofs back into explanations for people, and what formal libraries can and cannot give a learner.
 
-## Plan
+## Summary for the owner
 
-**Scope.** What is known about producing explanations a person can learn from out of formal proofs and formal libraries, and what formal libraries can and cannot give a learner. What fields E and K already hold is cited, not re-surveyed: the match between a sentence and a formal statement (E18, E19, K1), blueprints and step-aligned formalisation (E4, K3), one proof per result (E1), and the classroom comparisons with Lean (E20). Field B holds proof layout (B1), field H the reliability of AI explanations, field D explanatory proofs.
+**What was done.** Eight agents read about 70 sources, most in part from downloaded text, and counted comments and documentation in the pinned Mathlib. Separate agents then attacked every finding (section 7). Almost everything found is about texts and software, testimony, or short studies of students and crowd workers. Nothing studied the fixed audience.
 
-**Questions for the sweep.**
+**Findings, what each means, and confidence.**
 
-1. Prose generated from formal proofs, from the proof-presentation systems of the 1990s to language models: was any of it evaluated for fidelity or for what readers took from it, and by whom?
-2. Prose generated from an existing formal *statement* (option (c) of Q99, the blocking question): what error rates are measured?
-3. Studies in which named people read text or displays derived from formal proofs (structured proofs, goal-state views, interactive documents, controlled-language proofs) and something was measured.
-4. What a formal proof lacks as raw material for an explanation: grain, automation, motivation, length, and the taught proof not being in the library; the testimony of mathematicians and formalisers.
-5. Whether the moves of a proof (techniques) can be read off formal proofs (Q25 option (b); H3, H20).
-6. Systems in which the checked text is itself readable prose, only as far as they bear on Q99 and Q102.
+1. **Prose generated from a formal proof is new prose with its own errors** (M1; P4, Q102). Few such generators were checked by anyone but their makers; where someone looked closely, errors appeared, including in the newest worked examples. *Means:* "machine-checked" must never pass to text generated from a checked proof. *Confidence:* medium on direction, low on any rate.
+2. **Generating the sentence from the formal statement does not close the gap that blocks the design** (M2; Q99, P4). Experts judged 0.575 of model renderings of random Mathlib statements faithful, against 0.875 for basic ones, and agreed only fairly. *Means:* option (c) of Q99 still needs a separate check. *Confidence:* low to medium; one 2024 study of 60 statements.
+3. **Under a green check, readers can miss that the checked claim is not theirs** (M3; P4, H20). *Means:* a checker must show the learner what it actually proved, and ask them to compare. *Confidence:* low; one study of 23 students.
+4. **The formal library carries almost no explanation** (M4; P5, H5, H6, P3). About 1% of Mathlib's proofs contain any comment; under 1.3% of its files state a proof's idea; the case study's theorem has neither, and is proved by another route. Readers and mathematicians say what makes a proof understandable is the sketch, the hard step and the motivation. *Means:* explanations, ideas and motivation must be written; the formal library supplies statements, names and a check. *Confidence:* high on the counts, medium on the rest.
+5. **A library's formal proof is shaped for the machine** (M5; P8, H6, H10): two tactic steps at the median, routes chosen for the formal setting, steps hidden by automation. *Confidence:* high.
+6. **No step size suits every reader, and none was tested on readers** (M6; H15, H22, Q13). Tutors mostly accept one to three uses of a named definition or lemma per step and disagree at the edges. *Confidence:* medium.
+7. **Displays built on a formal proof have one short positive test** (M7; H19, Q158). Detail on demand helped 16 computer-science students answer questions immediately afterwards; tree against text made no difference elsewhere. *Confidence:* low.
+8. **Techniques cannot be read off formal proofs with any measured validity** (M8; H3, H20, Q25). *Confidence:* medium on the absence.
+9. **Machine-found formal proofs are poorer raw material**, and making them readable has been human work (M9; H8). *Confidence:* medium.
 
-**Phases.** Sweep, deep-read, draft, attack, corrections, check. About 16 agent runs.
+**Against the hypotheses.** H8's "who or what produced a proof does not matter" holds for correctness, not as a default for explanation. H20's "recognises its techniques" gets no support from formal checking. P4's "machine-checked" cannot cover generated prose.
+
+**What stays unknown.** Any effect, beyond an hour, of an explanation derived from a formal proof; what adults who study for years take from such displays; a human-rated fidelity rate for prose generated by 2025–2026 models.
+
+**Ideas not considered before.**
+- A checker that shows back, in words, the claim it actually proved, and asks "is this what you meant?" before it says "correct".
+- Explanation "on demand" over a formal proof, hidden by default, as a lesson form.
+- The step as one use of a named definition or lemma, as a unit of grain that can be counted on a formal proof.
+- Errors in generated proofs gather where text is compressed: a check should look first at summaries.
+
+## Contents
+
+1. What this report is, and how to read it
+2. Findings M1 to M10
+3. The case study's questions
+4. What the evidence says about each hypothesis
+5. What was left out, and follow-ups
+6. Sources and how each was read
+7. Objections and answers
+8. How the report was made
+
+## 1. What this report is, and how to read it
+
+### 1.1 Scope
+
+Field M asks what is known about turning formal proofs, and formal libraries generally, into explanations a person can learn from, and what formal libraries can and cannot give a learner. A *formal proof* is a proof written in the language of a proof assistant (such as Lean, Isabelle, Coq or Nuprl) and checked by it. *Informalisation* is the reverse of formalisation: producing ordinary mathematical prose from a formal statement or proof.
+
+Other reports of this wave already hold much that touches this field, and this report cites them rather than surveying again: the fidelity of formal statements and the checks of it (field E, E18 and E19; field K, K1), blueprints and the one step-aligned formalisation found (E4, K3), Mathlib keeping one proof per result (E1), the classroom comparisons with Lean (E20), proof layout (field B, B1), and the reliability of AI explanations and labels (field H, AI13 and AI26). The handover from field E named two things for this field: generated prose and step alignment. They are M1, M2 and section 3's Q102.
+
+A finding is kept only if it could change what is taught, in what units, how it is practised, how understanding is measured, or how the library is made and trusted. Systems with no evaluation are mentioned only where they show what has and has not been tried.
+
+### 1.2 Labels
+
+H1 to H27 are the hypotheses of the vision statement. P1 to P9 are its nine unruled proposals, numbered as in the first case study (its section 1.2): P1 no points or streaks; P2 the profile drawn from ordinary work; P3 AI spent when a unit is made; P4 three visible content states; P5 a unit is one thing of exactly one kind; P6 every connection carries a checkable reason; P7 estimated hours choose routes; P8 alternative formalised proofs live in Archē's own Lean project; P9 gaps on learners' routes set the build order. Q01 to Q165 are the case study's questions; ten are routed to field M. M1 to M10 are this report's findings. E, K, B, H and D numbers refer to the merged reports of those fields.
+
+### 1.3 How evidence is graded
+
+Each finding ends with a label in square brackets: the kind of evidence (controlled study, observation, expert testimony, our own inference), who was studied, the hypotheses, and the sources. Where no person was studied (a library, a program's output), the label says so. Populations are named exactly. No source studied the fixed audience: adults who study proof-based mathematics for years for its own sake. "Our own inference" marks what this report concludes and no source states. "Our count" marks figures this session computed from the pinned Mathlib (section 8.3).
+
+### 1.4 How sources were read
+
+Every source marked "read in full" or "read in part" was downloaded and its text extracted, then read by an agent of this session. Other labels: abstract only; search snippet only; known only from another source's account; recalled, not opened. No label was upgraded. One agent used a fetch tool that summarises pages, to locate quotes only; each quote used was then checked against the downloaded page.
+
+## 2. Findings
+
+### A. Making explanations from formal proofs and statements
+
+#### M1. Prose generated from a formal proof is new prose with its own errors; few generators were checked by anyone but their makers, and close reading found errors
+
+**Found.** Programs that write prose from formal or machine proofs go back to the 1990s (PROVERB and P.rex at Saarbrücken; Coscoy, Kahn and Théry for Coq; Holland-Minkley, Barzilay and Constable for Nuprl). Of those opened, only two had their output judged for fidelity, and both judges were close to the work:
+
+- **Nuprl, 1999 and 2002.** The 1999 authors ran their generator on 37 proofs and "obtained an accurate and readable version of the proof in each case"; no method or outside judge is given. In 2002 one "Nuprl-familiar expert in formal logic" was asked whether texts "preserved the main ideas of the formal proofs without introducing ambiguities": 17 of 20 texts from the 1999 system passed, against 20 of 20 from a version with a learned word chooser. Whether the expert knew which system wrote which text is not stated, the three failures are not described, and the first author of the 2002 paper co-wrote the 1999 system.
+- **Lean, 2025.** A pipeline that turns each tactic step of a Lean proof into prose with hand-made templates per tactic, then summarises along the proof's structure, was rated step by step by "the first authors, who holds a degree in applied mathematics": 89.05% of 1,242 steps "Correct" and 5.15% "Misinformation" with templates, and about 54% correct without them. The 17 formal proofs had been written by hand "according to the structure of the original proofs" of a calculus textbook, the easiest case for faithfulness. Without the summarising step, "four [of 17] included reasoning not in the original proof and/or contained substantial logical inconsistencies". The authors call building a template "for every possible operation executable by a tactic ... extremely time-consuming". For Mathlib proofs they give four worked examples and no rate. Reading two of them, we found errors the authors do not flag: one states for "a metric space" a result whose proof works only in a real normed vector space (false under the discrete metric) and drops the hypothesis r ≠ 0; another names two of three triangle sides wrongly `[our own inference]`.
+- **Herald, 2024–2025**, the largest corpus of Lean proofs with generated prose (about 45,000 proof pairs), translates each tactic line and then summarises. Its quality was assessed only through four worked proof examples. The authors write that "the level of detail in the translated proofs is closer to formal language rather than natural language", and that their rule against formal words in formulas "is often violated". In one example they praise, the summary calls a sufficient condition "equivalent"; the stepwise text had it right `[our own inference]`.
+- **FormL4, 2024**, which generated prose proofs for Mathlib theorems, says "it is usually infeasible to perfectly translate a set of formal proofs to a natural language ... formal proofs are often expressed in pre-defined lemmas or environments that are exclusively constructed in the Lean 4 language", and does not aim at "strict semantic alignment".
+
+In the two cases where we could see where an error entered (Herald's slip; the Lean pipeline's unsummarised outputs, which deviated, against summarised ones, which did not), it entered at a step that compresses or recombines text, not at the step-by-step rendering `[our own inference, from two cases]`.
+
+**Bears on.** P4, H10, P3, H8; Q102 option (c), Q101, Q99.
+
+**Means for Archē.** Text generated from a checked formal proof is not checked. "Machine-checked" applies to the formal object only; the generated text needs its own review, and the maker's own verdict ("accurate and readable") carries little weight against an outside reader's. Step-by-step rendering of tactics needs per-tactic templates and still reads like formal language; summaries read better but are where meaning shifts. Generating proof prose at authoring time (P3) is possible, at the cost of reviewing each text `[our own inference]`.
+
+**Confidence.** Medium that generated proof prose contains errors its makers miss (two outside or close checks, our own reading of four worked examples). Low on any rate: one rater, 38 hand-written formal proofs, one textbook.
+
+`[observation (outputs rated by their authors or by one expert; our own reading of published examples); other: program outputs, judged by one formal-logic expert (Nuprl) and one author with a degree in applied mathematics (Lean); no learners; bears on P4, H10, P3, H8; sources HollandMinkley1999, BarzilayLee2002, Hattori2025, Herald2025, FormL4]`
+
+#### M2. Generating the sentence from the formal statement does not close the gap that blocks the design: on real library statements it was right about half to nine-tenths of the time, and judges disagreed on what "right" means
+
+**Found.** Option (c) of the blocking question Q99 is to generate the sentence a learner reads from the formal statement. Field E holds the older figures (ProofNet's 62.3% of informalisations acceptable, with one grader; 29 of 38 Isabelle statements "more-or-less correct" in 2022). One further human-rated figure was found:
+
+- In FormL4 (2024; the model was Gemini-Pro-1.5), four "human experts in Lean 4" checked 60 model renderings of Mathlib statements. "The average success rate evaluated by human experts is 0.72", with "inter-rater Fleiss' Kappa ... 0.3730" (fair agreement). On 20 "basic" theorems the rate was 0.875; on 40 drawn at random from Mathlib it was 0.575 (p = 0.0099 by an unstated test). All four raters raised the same two problems: "incompatibility of certain theorem statements for informalization due to their topics or settings" and "individual subjectivity in determining the condition constraints that need to be specified in natural language". "Success" is not defined for this check; the paper's nearest definition is semantic equivalence. The overall 0.72 does not follow from 20 and 40 samples at 0.875 and 0.575 (that gives 0.675); it matches their unweighted mean `[our arithmetic]`.
+- The large informalised corpora built for search and training carry no measured fidelity: MMA (332,000 Isabelle and Lean statements; its authors call the renderings "noisy approximations"), Herald (580,000 statement pairs), and the corpora behind two Mathlib search engines (LeanSearch; Lean Finder, 244,521 statements). Lean Finder's own user study measured retrieval, not fidelity.
+- No human-rated fidelity figure for informalisation by 2025–2026 models was found, after searches by two agents (section 8.2).
+
+**Bears on.** Q99 (blocking), P4, H10, H11, P3.
+
+**Means for Archē.** Generating the sentence from the formal statement moves the error from the formal side to the sentence the learner reads; it does not remove it. Library statements are harder than textbook ones, and experts disagree about which conditions a sentence must state, so any check needs a written house standard of what a faithful sentence includes `[our own inference]`. Option (c) is useful as a draft that a separate check then judges, not as a check in itself. Field E's conclusion stands: state fidelity as its own claim and say which check stands behind it.
+
+**Confidence.** Low to medium: one 2024 study with 60 statements and a 2024 model; newer models may do better, and no study measures them.
+
+`[observation (expert ratings of model output); other: Lean experts, background not given (four raters, 60 statements); bears on Q99, P4, H10; sources FormL4, MMA2023, Herald2025, LeanSearch2024, LeanFinder2026; E19 for ProofNet and Wu2022]`
+
+#### M3. Under a green check, students sometimes missed that the claim the system proved was not the one they meant; knowing a formal check stood behind feedback raised trust, though few read the formal text
+
+**Found.** LeanSide (2026) checks students' prose proof steps by turning each into Lean, proving it, and showing a model-written rendering of the Lean claim back beside the student's step, marked green when proved. In 23 analysed think-aloud sessions with students of an advanced undergraduate linear algebra course, none able to write Lean:
+
+- An expert group judged "18/1038 (2%) of correct steps and 22/117 (18%) of incorrect steps are unfaithful": the Lean claim did not preserve what the student wrote. Most came from formalisation; in 12 cases the system had silently corrected a small error of the student's, such as a missing transpose.
+- "We observed three cases in which students did not notice that a claim was unfaithful, all of which led to unproductive iterations ... Students typically paid more attention to gray steps with error messages and revised those steps first, as a result, they sometimes missed the unfaithful claims", usually when the system "proved an unfaithful claim and marked the step as correct". Students matched the experts on 83% of unfaithful steps. In 11 iterations students found their own error by noticing that the rendered claim differed from their input.
+- "20 of 23 students said it was useful to know that code existed behind the feedback, but that reading the code did not give them additional information they needed" (after a five-minute introduction to Lean syntax). One said: "I trust the system more because I know there is code behind". Three used comments in the Lean code; one found that a verified step was true only because "both sides reduced to 0 = 0".
+- The authors' fix, asking students to confirm "this is what I meant" for every step, was used late: "participants sometimes ignored unfaithful interpretations during intermediate iterations".
+
+Two other sources point the same way. The authors of a 2026 study of proofs backed by generated Lean warn, untested, that "the interface's formal backing may lend such errors unwarranted credibility". In a rating study of 11 Cambridge mathematicians, knowing a proof was "checked by Lean" did not clearly raise their confidence that it was correct; the author calls the signal "not very strong" (M4). Field H's AI26 holds the wider evidence on what labels do to belief.
+
+**Bears on.** P4, H20, H10, H22; Q99.
+
+**Means for Archē.** If Archē checks a learner's proof by formalising it (H20), "correct" certifies the machine's reading of the step, and a learner may not notice a misreading. The checker should show back, in words, what it proved, and ask the learner to confirm it before marking anything correct; whether that works when asked at each step is untested `[our own inference]`. Showing the formal code to learners adds little for most; showing that it exists may add trust it has not earned.
+
+**Confidence.** Low: one observational study, 23 students at one university, no comparison group, double-coding of only 6 sessions with no agreement figure; the paper's counts do not all add up as printed.
+
+`[observation (think-aloud sessions and interviews); undergraduates (advanced linear algebra course, one university, 23 analysed, 14 computer-science majors); mathematicians (Cambridge students and post-docs, 11) for the confidence ratings; bears on P4, H20, H10; sources LeanSide2026, Explorable2026, Ayers2021; AI26]`
+
+### B. What formal libraries do and do not hold
+
+#### M4. The formal library carries almost no explanation, and what readers and mathematicians say makes a proof understandable is what formal proofs leave out
+
+**Found.** *What Mathlib holds (our count on the pinned commit; lexical, section 8.3).* Of 193,345 theorem and lemma declarations, 2,198 (1.1%) have a comment anywhere in the proof; a sample of 60 commented proofs suggests about seven in ten of those comments explain mathematics and the rest are about Lean, so about 0.7% of proofs carry a mathematical comment. Among proofs of six lines or more, 6.6% have a comment. 15.3% of declarations carry a docstring, which in spot checks restates the result in words. Of 8,730 files, 30 (0.35%) have a module heading or phrase stating a proof's idea or strategy by a narrow pattern, and 110 (1.3%) by a broad one, against 659 (7.7%) with "Implementation notes" and 1,624 (18.9%) with "Main definitions". Mathlib's documentation rules require a docstring for "every definition and major theorem" that conveys "the mathematical meaning", and module notes on design; no rule asks for a proof's idea. Mathlib's proof of the case study's theorem (`IsCompact.prod`) has no docstring and no comment, proves the result by ultrafilters, and nothing in its file explains the route; the repository's node teaches the tube lemma.
+
+*What maintainers say it is for.* "The library is not optimised for pedagogy or readability" (Buzzard, 2022). "Mathlib is not meant as an educational project" (Kontorovich, 2025). A maintainer in 2022: "Only a handful of proofs in all of mathlib even approach readability"; another contributor: "mathlib proofs aim to be at a higher level than just what comes after the :=, and instead it's in the statements of all the lemmas".
+
+*What readers said.* In the one study found that set a Lean proof, a machine-written prose proof and a textbook proof of the same statements before mathematicians (11 Cambridge students and post-docs, 10 with no prover experience; three elementary lemmas; ratings from 1 to 5, not a comprehension test), asked what makes a proof understandable, 6 said "it provides intuition or a sketch of the proof" and 4 "it emphasises the key difficult steps"; 4 said that a proof easy to check is not thereby understandable. The Lean proof was rated less understandable than the prose on two lemmas, and more on the third, where each line of a chain of equalities carried its reason. The author built the system and chose and edited every proof, and calls the quantitative part "fairly informal". Four Coq users interviewed in 2023 "tended to define understanding a Coq proof in terms of whether they could write a pen-and-paper version capturing the core ideas".
+
+*What mathematicians and formalisers testify.* Around a proof's deductive core lies "a penumbra of heuristic, empirical, or metamathematical reasoning ... on why the argument works, whether it extends to other contexts, what the motivation is ..., and how one might reconstruct the argument", which formal verification does not certify; human-written proofs "tend to provide this penumbra organically", while an AI trained only on formal correctness "could produce 'odorless' proofs" (Klowden and Tao, 2026). Buzzard calls an automatic port of a proof to Lean "tens of thousands of lines of completely unmotivated primitive code ... imparting no information whatsoever to the human reader other than the fact that the theorem was true". Scholze, as Granville reports, "cannot read the formalized proof". Five mathematicians whose result an AI found and Lean certified wrote: "we did not feel that we had a proof of this theorem", and set out to "understand it, make it more general, make it more enlightening". Formalisers do report insight, but it went to the person formalising (Scholze, quoted by Avigad: "What actually makes the proof work!"); no source found says a reader of the finished formal text gained it `[our own inference]`. Philosophers draw the same line: a derivation exists for every proof without "knowing a proof [having] any connection to knowing a derivation" (Aberdein, 2019).
+
+**Bears on.** P5, H5, H6, H3, P3, H11, H10, H1.
+
+**Means for Archē.** The formal library is a source of statements, names, dependencies and a check of proof. It is not a source of explanations, proof ideas, motivation or the "where else" of a technique; those must be written, by people or by AI at authoring time, and reviewed (P3, P5). H11's fallback "start from Mathlib" therefore buys statements and checks, not teaching text `[our own inference]`.
+
+**Confidence.** High on the counts (lexical, so approximate) and on the maintainers' statements. Medium that formal proofs lack what readers need: testimony is consistent across many witnesses; the one rating study is small, self-rated and run by the system's author.
+
+`[observation (our count; a rating study); expert testimony; mathematicians (11 Cambridge students and post-docs; 4 doctoral students using Coq, other: software verification); other: Mathlib, no people; bears on P5, H5, H6, H3, P3, H11; sources MathlibPinned, MathlibDoc, Buzzard2022, Kontorovich2025, ZulipPretty2022, Ayers2021, ShiPierceHead2023, KlowdenTao2026, Granville2023, DeDiosPont2026, Avigad2023, Aberdein2019]`
+
+#### M5. A library's formal proof is shaped for the machine: short, split into lemmas, by routes suited to the formal setting, with steps hidden by automation
+
+**Found.**
+- *Shape.* In a February 2026 snapshot of Mathlib, 55.1% of 170,985 theorems were proved in term mode and 44.9% by tactics. Tactic proofs had "median 2, mean 4.1" steps; "single-step proofs (by simp, by exact ..., etc.) account for 39.2%", and "only 9.4% require ten or more steps", where a whole `rw [...]` counts as one step. 74.2% of the dependency edges the compiler records are "invisible in the source code" (instances, coercions, notation); "the dependency network the compiler records is not the one mathematicians work with" (Li and others, 2026).
+- *Route.* Mathlib's proof of the case study's theorem uses ultrafilters (M4; case study F1). Massot describes Mathlib's Heine–Cantor proof as "essentially Bourbaki's proof, but turned into a computation using a lot of algebraic structure instead of lots of sentences", and counts that a gain. Aberdein: derivations "may follow an entirely different path from any recognisable proof".
+- *Automation.* A contributor: "When I read simp only [foo, bar, baz], I have no idea what happened". The style guide keeps the key lemmas of a final `simp` visible rather than "drown" them in a list. In a focus group of KeY and Isabelle users: "Users may lose the comprehension of the proof by applying automatic strategies". In the four-person Coq pilot, three of four readers rewrote automated steps by hand to find a planted bug, and two did not find it; the authors: "the automation of the proof script often stood in the way". In 2022 Mathlib contributors described a trade between readability and robustness: replacing `simp` by explicit rewrites "makes proofs longer and more brittle".
+- *Length.* A formal proof written out in full runs about three to six times the informal text after compression in the classic measurements (Wiedijk: 3.1 to 4.1), and about 20 times when the informal source only sketches; one Lean measurement gave 5.12. Units differ between studies.
+
+**Bears on.** P8, H6, H10, H5, Q102, Q125.
+
+**Means for Archē.** A step-by-step rendering of the library's proof would be long, would follow the machine's route, and would skip what automation closed. To teach a proof and check that proof, Archē must formalise the taught proof itself, step-aligned and with automation limited (P8, as field K's K3 and the case study's F1 also find). The compiler's dependencies of a proof can check a hand-written prerequisite list only for that formalised proof, and are mostly infrastructure `[our own inference]`.
+
+**Confidence.** High on shape and route (counts and primary texts); medium on what automation does to readers (testimony and a four-person pilot).
+
+`[observation (library statistics; a four-person pilot; focus groups); expert testimony; other: Mathlib, no people; other: Coq users (4 doctoral students), KeY and Isabelle users (12, mostly master's and doctoral students); bears on P8, H6, H10; sources Li2026, MathlibPinned, Massot2021, Aberdein2019, ZulipPretty2022, MathlibStyle, Beckert2014, ShiPierceHead2023, Wiedijk2000, Dzamonja2020, ZulipDeBruijn2020]`
+
+### C. Grain, displays and techniques
+
+#### M6. No step size suits every reader; tutors mostly accept one to three uses of a named definition or lemma per step and disagree at the edges; no presentation grain was tested on readers
+
+**Found.** The Saarbrücken DIALOG project studied step size in proof tutoring. Its unit is the *assertion-level step*: one application of a named definition, lemma or theorem (one such step equalled six natural-deduction steps in their example).
+- Students' own steps on binary relations "generally corresponded to one, two or three assertion level proof steps and very seldomly to four or more" (no counts given).
+- Four expert tutors judged steps of one assertion-level inference "of appropriate size in 93%, 69%, 83% and 96% of the cases"; "when the bias towards the 'appropriate' class is accounted for, agreement between tutors is moderate". The kappa is in a 2011 book not obtained.
+- On 47 steps selected for complaints, two one-rule predictors of "too coarse" fitted: more than one concept new to the student, or more than three assertion-level steps. Counting natural-deduction steps "alone appears to be insufficient".
+- One mathematician judged 135 steps of randomised size; classifiers matched him at kappa 0.57 to 0.68.
+- Two presenters that adapt the grain of a proof to a model of the reader (P.rex, 2001; granularity-adaptive presentation, 2009) were never tested with readers; the 2009 paper lists that as future work.
+
+Readers of generated proofs disagreed too. Of the 11 Cambridge raters, 2 wanted one rewriting done "in one step" and 2 "in two steps"; on how a proof chose its ε, 2 preferred the generated proof's justification, 2 preferred it "only for the purposes of teaching", and 2 preferred none. Blog readers of a program's write-ups in 2013 criticised it for spelling out how it found its δ and for not restating the target after expanding a definition. Nine people who translated 14 Nuprl proofs into English mapped 64% of the step-to-sentence pairings one to one (180 of 280). Experienced HOL users grouped their own tactics into "contexts" of about three (2.92 over all steps tried, 2.76 in final proofs).
+
+**Bears on.** H15, H22, H17, H5, Q13, Q158, P5.
+
+**Means for Archē.** The size of a step is relative to what the learner already knows, so a lesson's grain is a function of the profile, not of the unit `[our own inference]`. The assertion level gives a countable unit that can be read off a formal proof (each named lemma or definition used), and the two one-rule predictors are a cheap starting rule; neither has been tested on what readers understand. Adapting grain to the learner is the most-proposed and least-tested idea in this field.
+
+**Confidence.** Medium on what tutors accept (several small studies in one project, elementary set theory and relations); none on what grain helps a reader learn.
+
+`[observation (tutors' and one mathematician's judgements of steps; a translation corpus; expert users' self-reports); other: university students with at least one mathematics course (37, Saarland); other: expert tutors (4) and one mathematician; mathematicians (11); other: people familiar with formal languages (9); other: HOL users (7); bears on H15, H22, Q13; sources SchillerBenzmuller2009CSEDU, Autexier2012, Schiller2008, SchillerBenzmuller2009SEKI, Fiedler2001, Ayers2021, GG2013, HollandMinkley1999, Aitken1995]`
+
+#### M7. Displays built on formal proofs: one short positive test of detail on demand, a null result for trees against text, and testimony that the formal layer should be hidden by default
+
+**Found.**
+- *Detail on demand.* Explorable Proofs (2026) generates a Lean proof behind a written proof and uses it to add worked examples, a slider for the theorem's input and links between steps; readers never see Lean. In a within-subject study, 16 computer-science bachelor's students, each with two 15-minute tasks on short number-theory proofs, answered comprehension questions better with it than with the written proof and a chatbot (mean 2.59 against 1.67 on a 0–3 scale, 64 answers each; one blind grader with no reliability figure). On ordering the proof's lines they did no better (59.0% against 63.9%, p = .689). Testing was immediate. The authors: "It could be that velocity of interaction, rather than the formal backing per se, drove better outcomes"; the generated Lean "is not guaranteed to follow the original prose's logical path"; and it was checked by hand for the four study proofs only.
+- *Tree against text.* 173 crowd workers on Prolific read four logic proofs (description logic, nonsense words, hand-made in both forms) as a tree or as linear text, each static or interactive. There was no difference in comprehension or ratings, under a floor effect the authors state (mean 2.36 of 12); participants ranked trees higher, with very small effects.
+- *What expert users look at.* Seven HOL users said the current goal was a cue for 79% of their steps and past subgoals for 12%: "less evidence in favour of a proof tree representation". Thirty proof-assistant users found proof states "unwieldy and confusing for those who are not already fluent" (Shi and others, 2025).
+- *Testimony.* Massot, Buzzard, Tao and Avigad each describe a document in which the reader expands or collapses detail over a formal proof; Massot adds that this information "is not meant to be thrown to the reader by default. That would be overwhelming and not useful at all". A 2025 survey of proof assistants in teaching finds evaluation "still at its debut" and describes Massot's converter from Lean to interactive prose with no evaluation.
+- Field B's B1 holds that no tested layout beat linear text.
+
+**Bears on.** H19, H14, H15, Q158, P5, H20.
+
+**Means for Archē.** A lesson in which each step of a proof can be expanded, down to checked detail and computed examples, is the one form in this field with a positive test, and that test is immediate, short and on computer-science students; it may work through interaction, not through the formal backing. Showing learners Lean itself, or proof trees, has no support. The safest default is linear text with detail hidden and on demand `[our own inference]`.
+
+**Confidence.** Low: one controlled study of 16 students, one null study outside mathematics, and testimony.
+
+`[controlled study (within-subject, immediate); controlled study (crowd workers); observation; expert testimony; undergraduates (16, computer science); other: crowd workers on Prolific (173, logic proofs); other: HOL users (7), proof-assistant users (30, mostly doctoral students); bears on H19, H14, Q158; sources Explorable2026, Alrabbaa2021, Aitken1995, Shi2025QED, Massot2021, Buzzard2022, Tao2024MAP, Avigad2023, TranMinh2025; B1]`
+
+#### M8. Techniques cannot be read off formal proofs with any measured validity
+
+**Found.**
+- In Mathlib, three generic tactics (rw, simp, exact) make up 38.5% of 325,454 tactic uses, and the top ten 67.0%. The authors call a namespace's tactic mix "a proof-strategy fingerprint" but validate it against no human judgement (Li and others, 2026).
+- In Isabelle's libraries, simp, auto and rule make up 59.1% of proof-method uses. A recommender matched the method library authors had typed for simp 58% of the time at first guess, and for induction 0% at first guess (27% within five). Its labels are what authors typed, not judgements of technique (Nagashima and He, 2018).
+- Of a tool that clusters Coq proofs: "the essence of a Coq/SSReflect proof is not fully expressible by a sequence of applied tactics. The definitions, types, and shapes of auxiliary lemmas used in a proof can be much more sophisticated and conceptual than a proof script calling them"; whether a cluster is "interesting" is "left to the user's judgement" (Heras and Komendantskaya, 2014). Its one worked case recovers telescoping across lemmas, judged by the authors.
+- No study was found that labels formal proofs with human-recognised techniques and measures agreement with tactics or mined patterns, after searches by two agents of this session; field H's AI16 records the same absence, and its nearest figure (mathematicians judging which of two Lean proofs is less standard, kappa 0.52).
+
+**Bears on.** H3, H20, P6; Q25 option (b), Q95.
+
+**Means for Archē.** A formal proof can supply the lemmas it cites and a coarse kind of move (rewrite, case split, induction). The techniques of H3 must be tagged by people or by AI at authoring time and checked for agreement; recognising a learner's technique from a formal check has no basis yet `[our own inference]`.
+
+**Confidence.** Medium on the absence (two searches, consistent with field H); high on the frequency figures.
+
+`[observation (library statistics; a recommender's agreement with authors' choices); expert testimony (tool authors); other: Mathlib and Isabelle libraries, no people; bears on H3, H20, P6, Q25; sources Li2026, NagashimaHe2018, HerasKomendantskaya2014; AI16]`
+
+### D. Machine-found proofs, and the evidence base
+
+#### M9. Formal proofs found by machines are poorer raw material for explanation, and making them readable has been human work
+
+**Found.**
+- AlphaProof's released Lean solutions (2024) carried comments added by people: "We did those. The proofs can be a bit annoying to understand otherwise." A Mathlib maintainer: "Those formalized proofs are so incredibly ugly ... there are single proof steps where I have no idea what it's even doing".
+- AlphaGeometry's solutions were translated to prose by "a simple template" and graded by one coach; the paper says one is "extremely tedious to a human reader ... much less readable and much less intuitive than coordinate bashing", and that "a high-level proof outline, can improve readability".
+- The Equational Theories Project settled 22 million implications with human and automated proofs, all checked in Lean; it lists "converting a computer-generated proof into a human-readable format" among human tasks, and thinks early automation may have cost "more interesting human-readable proofs". A later tool shortened prover proofs (62 steps to 20 on one challenge; 6.6 to 4.5 on average over 1,431 problems), with step count as its only measure; no person rated the output.
+- Buzzard's account of an automatic port (M4) and the warning of "odorless" proofs (M4) point the same way. Two 2026 audits of AI-written Lean proofs, seen in part or as an abstract, report that "kernel acceptance alone cannot guarantee that generated mathematics is readable, modular, or mathematically insightful".
+
+**Bears on.** H8, P3, P8, H10.
+
+**Means for Archē.** "Who or what produced a proof does not matter" (H8) holds for whether a theorem is proved; as a default for what learners read, the evidence goes against it. A machine-found proof enters the library as a check or a lead; turning it into a taught proof is authoring work with its own review `[our own inference]`.
+
+**Confidence.** Medium: consistent testimony from expert users, no measurement of readers.
+
+`[expert testimony; observation (step counts); mathematicians and Lean experts; other: prover outputs, no readers; bears on H8, P3; sources ZulipIMO2024, ZulipAlphaProof2025, AlphaGeometry2024, ETP2025, Krympa2026, Buzzard2022, KlowdenTao2026, Ilin2026, Fu2026]`
+
+#### M10. The evidence about learners is thin, short and about other people
+
+**Found.** No study found measured what anyone learned, beyond the same hour, from an explanation derived from a formal proof. The populations studied were 16 computer-science undergraduates (immediate test), 11 Cambridge mathematicians (self-ratings), 23 linear-algebra students (think-aloud, no comparison), 173 crowd workers (logic, not mathematics), and 12 ninth-graders using a geometry tutor that writes readable proofs (a pre-test and post-test with no control group and an unexplained statistic). No evaluation of the Natural Number Game was found. The 2025 survey of proof assistants in teaching says "there has been no systematic comparative study"; field E's E20 holds the two small classroom comparisons with Lean. No study of adults who study for years was found (searches in section 8.2).
+
+**Bears on.** H19, H20, H22, every finding above.
+
+**Means for Archē.** Every design choice in this field that concerns learners (grain, displays, generated explanations, showing the formal layer) must be settled by a prototype with delayed tests, not by the literature `[our own inference]`.
+
+**Confidence.** Medium on the absence.
+
+`[observation of the literature; populations as listed; bears on H19, H20, H22; sources Explorable2026, Ayers2021, LeanSide2026, Alrabbaa2021, WangSu2015, TranMinh2025; E20]`
+
+## 3. The case study's questions
+
+Ten questions are routed to field M (case study 5.14); Q99 blocks the design.
+
+| Question | Verdict | Evidence | Leaning |
+|---|---|---|---|
+| **Q99 (blocking)**: what checks that the sentence a learner reads says what the formal statement says? | in part | Option (c), generating the sentence from the formal statement, was judged faithful for 0.575 of random Mathlib statements and 0.875 of basic ones (one 2024 study, fair agreement between raters); large generated corpora are unmeasured; under a green check students missed some misreadings (M2, M3). Field E holds options (a), (b) and (d). | (c) only as a draft followed by a separate check; (d) stays the honest default until a check is in place |
+| Q102: what "machine-checked" means for a proof when the library proves the statement another way; tying a formal proof to the text step by step | in part | Generating text from a formal proof (option c) produced errors its makers missed and reads "closer to formal language" (M1); step-by-step rendering needs a template per tactic; the library's proof is often another route (M5); the one step-aligned formalisation is in field K (K3). | (b) Archē's own step-aligned formal proof, with the prose written and reviewed, not generated unchecked |
+| Q101: is a content state per unit or per claim; what "machine-checked" can mean for kinds that are not formal statements | in part | Prose generated from a checked proof is not checked (M1); readers may extend a formal check to claims it does not cover (M3). | Per claim (b) or (e); never one state for a whole explanation |
+| Q13: is a proof one unit with variant steps, assembled per learner, or one unit per fixed text? | in part | Step size depends on what the learner knows and tutors disagree (M6); assembled or generated text is new prose to check (M1); no reader study of assembled variants. | (b) fixed texts reviewed once, unless each assembled text can be checked |
+| Q25: who tags proofs with their moves, and in what vocabulary? | in part | Tags read from formal proofs (option b) have no measured validity; generic tactics dominate (M8). | (a) tags made at authoring, with agreement measured |
+| Q63: what gate prose that no machine can check must pass | in part | Makers judged their own generated text accurate where an outside reader did not (M1); the "penumbra" of motivation and heuristics is exactly what formal checking leaves out (M4); no gate was found tested. | A separate reader, not the author, for any unverifiable prose; untested |
+| Q124: what contract of notation makes independently written pieces read as one text? | in part | Generating every piece from one formal source does not give a clean shared notation: generated text copies formal names "often" (Herald); a rating study aligned variable names across its three proofs by hand (M1, M4). | No evidence for any option; a notation sheet per cluster stays the cheapest |
+| Q125: what checks that nothing is missing from a "to read this you must know" list? | in part | A formal proof's dependencies can check the list only for that formalised proof, and most compiler edges are infrastructure (M5; E7). | (a) as a check for formalised proofs only |
+| Q158: is a proof shown as linear text, an outline, or both? | in part | Detail on demand over a formal proof helped immediate comprehension once; tree against text made no difference elsewhere; no outline derived from a formal proof was tested (M7; B1). | (b) linear text with a summary, detail on demand; untested beyond an hour |
+| Q62: how are the false beliefs an explanation invites found and recorded? | does not bear, except by inference | No source found. A formal counterexample could check option (b)'s pair (false statement, counterexample) where both are formalised `[our own inference]`. | None from this field |
+
+Two questions not routed here are touched: Q95 (recognising techniques in a learner's proof) gets no support from formal checking (M8), and Q98 (what a passing formal exercise shows) gains M3's point that the learner may not see what was proved.
+
+## 4. What the evidence says about each hypothesis
+
+| Hypothesis | Verdict from this field | Findings |
+|---|---|---|
+| H1 (understanding as fluency and connections) | Sharpened: readers place understanding in the sketch, the hard step and the motivation, which formal proofs omit. | M4 |
+| H3 (techniques) | Sharpened: technique units and "where else" links must be authored; formal proofs give no valid tags. | M8 |
+| H5 (many proofs and explanations) | Supported in need: the formal library gives one proof, often another route, and no explanations; Archē must supply both. | M4, M5 |
+| H6 (idea and packaging) | Sharpened: a formal proof gives neither the idea nor a human packaging; the idea must be written. | M4, M5 |
+| H8 (who produced a proof does not matter) | **Against, for explanation**: machine-found formal proofs needed human work to read; holds for correctness. | M9 |
+| H10 (checked against Lean) | Sharpened: the check does not pass to generated or written prose; the learner's sentence needs its own check. | M1, M2, M3 |
+| H11 (sources; formal fallback) | Sharpened: a formal source supplies statements and checks, not teaching text. | M4 |
+| H14, H15 (any order; unlocking) | Untested here; background on demand is proposed by formalisers, not tested. | M7 |
+| H19 (study in Archē; interface out of the way) | Weakly supported for hiding the formal layer by default. | M3, M7 |
+| H20 (the system checks proofs and recognises techniques) | **Against "recognises its techniques"** from formal checking; checking by formalisation needs the misreading shown back. | M3, M8 |
+| H22 (faithful profile) | Sharpened: a step's right size depends on the profile, so grain is a reading of the profile. | M6 |
+| P3 (AI spent at authoring) | Consistent: generation and review of explanations can happen at authoring; generated text then needs review. | M1, M9 |
+| P4 (three content states) | **Against as written**: "machine-checked" cannot cover generated prose or an explanation; states must be per claim. | M1, M2, M3 |
+| P5 (one thing of one kind; computed lessons) | Sharpened: explanations attached to units cannot come from the formal library; assembled lessons are new text. | M1, M4 |
+| P6 (checkable reasons) | Sharpened: formal dependencies check cited lemmas, not reasons, and are mostly infrastructure. | M5, M8 |
+| P8 (alternative formal proofs in Archē's project) | Supported: taught proofs are not in the library and its proofs are not readable. | M5 |
+
+No evidence here bears on H2, H4, H7, H9, H12, H13, H16, H17, H18, H21, H23 to H27, P1, P2, P7 or P9.
+
+## 5. What was left out, and follow-ups
+
+**Left out.**
+1. Systems in which the checked text is itself readable prose (Naproche, Lurch, controlled languages such as Verbose Lean, Diproche, Waterproof) as library formats. Field E listed this as its follow-up 5; this session read only what bears on M3 and M7.
+2. Tactic prediction as a field (TacticToe, Tactician, CoqGym) and proof planning (Bundy): recalled, not opened.
+3. Readable proofs in geometry beyond AlphaGeometry (the area method and its readability measures), and the 12-pupil geometry pilot's test materials.
+4. Isar and Mizar as readable proof languages: no reader study was found; the comparisons are analytic.
+5. Non-English work.
+
+**Follow-ups proposed.**
+1. **A measured fidelity rate for informalisation by current models** on Archē's own material: render the formal statements of the case study's cut and their neighbours, and have two people judge each against a written standard. Cheap; it would turn M2's 2024 figure into one for the models Archē would use.
+2. **A prototype of "show back what was proved"** (M3) with delayed tests, comparing confirmation at each step against confirmation at the end.
+3. **A prototype lesson with detail on demand** over a step-aligned formal proof of the case study's theorem (M7), tested after days, not minutes.
+4. **The assertion-level count as a grain rule** (M6): compute it on Archē's step-aligned proofs and compare with tutors' judgements of the same steps.
+5. **Field H:** whether model judges can catch the kinds of error M1 found in generated proof prose.
+
+**Sources that matter and could not be read; the owner may want to fetch them.**
+- Schiller (2011), *Granularity Analysis for Tutoring Mathematical Proofs*, AKA Verlag: holds the agreement between the four tutors (M6).
+- Wemmenhove, Hoofd, Schüler-Meyer and Portegies, "Comparative analysis of student proof structure following the use of Waterproof", to appear in the ThEdu'25 post-proceedings: known only from a citing paper.
+- The AlphaProof paper (Nature, 2025) and its supplementary material: recalled, not opened.
+- Rav (1999) and Azzouni (2004): known only through quotations.
+- An eye-tracking study of students reading formal proofs about algorithms (ICSE 2023): two downloads failed.
+
+## 6. Sources and how each was read
+
+"Used in" names findings. Labels are as defined in 1.4.
+
+| Key | Source | How read | Used in |
+|---|---|---|---|
+| Aberdein2019 | Aberdein, "Evidence, proofs, and derivations", ZDM 51 (2019); arXiv:1904.02593 | read in part (§§1–3, opening of §5) | M4, M5 |
+| Aitken1995 | Aitken, Gray, Melham, Thomas, "Interactive theorem proving: an empirical study of user activity", preprint 1995; J. Symbolic Computation 25 (1998) <https://www.dcs.gla.ac.uk/~muffy/papers/jsc_web.pdf> | read in part (§§1, 5, start of 6) | M6, M7 |
+| AlphaGeometry2024 | Trinh and others, "Solving olympiad geometry without human demonstrations", Nature 625 (2024); DeepMind blog post | read in part (human evaluation paragraph; Extended Data Figs 2–3; blog) | M9 |
+| Alrabbaa2021 | Alrabbaa and others, "In the hand of the beholder: comparing interactive proof visualizations", CEUR (2021) <https://lat.inf.tu-dresden.de/research/papers/2021/AlrabbaaBKKRW21.pdf> | read in part (§§1–6, references skipped) | M7, M10 |
+| Autexier2012 | Autexier, Dietrich, Schiller, "Towards an intelligent tutor for mathematical proofs", EPTCS 79 (2012); arXiv:1202.4828 | read in part (§2.1, §3.2, §5) | M6 |
+| Avigad2023 | Avigad, "Mathematics and the formal turn", Bull. AMS 61 (2024); arXiv:2311.00007 | read in full | M4, M7 |
+| Ayers2021 | Ayers, "A tool for producing verified, explainable proofs", PhD thesis, Cambridge (2021) <https://www.edayers.com/ayers_thesis_final.pdf> | read in part (ch. 6; §§2.5, 3.1, 3.2, 3.6; App. D.3; §7.2) | M3, M4, M6, M10 |
+| BarzilayLee2002 | Barzilay and Lee, "Bootstrapping lexical choice via multiple-sequence alignment", EMNLP 2002; arXiv:cs/0205065 | read in part (abstract, §1 opening, §4) | M1 |
+| Beckert2014 | Beckert, Grebing, Böhl, "How to put usability into focus", UITP 2014, EPTCS 167; arXiv:1410.8215 | read in full (body) | M5 |
+| Buzzard2022 | Buzzard, "What is the point of computers? A question for pure mathematicians", Proc. ICM 2022; arXiv:2112.11598 | read in part (§§1.1–1.4, 2, 4.1, 4.4) | M4, M7, M9 |
+| DeDiosPont2026 | de Dios Pont and others, "Banach lattices and phase retrieval: a case study for the use of AI in mathematics", arXiv:2608.07396 | read in part (keyword passages) | M4 |
+| Dzamonja2020 | Džamonja, Koutsoukou-Argyraki, Paulson, "Formalising ordinal partition relations using Isabelle/HOL", arXiv:2011.13218 | read in part (§6.4, end of §7) | M5 |
+| ETP2025 | Bolan and others, "The Equational Theories Project", arXiv:2512.07087 | read in part (abstract, §1, Fig. 4, §7.2.1, §14.1) | M9 |
+| Explorable2026 | Kambhamettu, Crichton, Welleck, Goldstein, Head, "Explorable proofs", UIST 2026; arXiv:2604.02598 | read in part (§§4–8; Fig. 5) | M3, M7, M10 |
+| Fiedler2001 | Fiedler, "Dialog-driven adaptation of explanations of proofs", IJCAI 2001 | read in part (abstract, §6) | M6 |
+| FormL4 | Lu and others, "Process-driven autoformalization in Lean 4", arXiv:2406.01940 | read in part (§§3.1–3.4, footnote 5, App. E, F, H, K) | M1, M2 |
+| Fu2026 | Fu, Liu, Yuan, Wang, "Proof-Refactor", arXiv:2606.03743 | read in part (abstract, evaluation) | M9 |
+| GG2013 | Ganesalingam and Gowers, "A fully automatic problem solver with human-style output", arXiv:1309.4501; J. Automated Reasoning (2017) | read in part (§§1.6, 1.7, 2.7, 3) | M6 |
+| Gowers2013poll | Gowers, "Answers, results of polls, and a brief description of the program", blog, 14 April 2013 | read in part | M6 |
+| Granville2023 | Granville, "Accepted proofs: objective truth, or culturally robust?", arXiv:2305.02115 | read in part (§3, §12) | M4 |
+| Hattori2025 | Hattori, Matsuzaki, Fujiwara, "Natural language translation of formal proofs through informalization of proof steps and recursive summarization along proof structure", INLG 2025; arXiv:2509.09726 | read in part (§§1–6; App. A, C, D, E; B partly) | M1 |
+| Herald2025 | Gao and others, "Herald: a natural language annotated Lean 4 dataset", ICLR 2025; arXiv:2410.10878 | read in part (§3.1, §4.1.2, §4.2, App. E) | M1, M2 |
+| HerasKomendantskaya2014 | Heras and Komendantskaya, "Proof-pattern search in Coq/SSReflect", arXiv:1402.0081 | read in part (§1, §4, §6) | M8 |
+| HollandMinkley1999 | Holland-Minkley, Barzilay, Constable, "Verbalization of high-level formal proofs", AAAI 1999 | read in full (references not read) | M1, M6 |
+| Ilin2026 | Ilin and others, "It compiles. Now what?", NeurIPS 2026 workshop | abstract only | M9 |
+| KlowdenTao2026 | Klowden and Tao, "Mathematical methods and human thought in the age of AI", arXiv:2603.26524 | read in part (§§4.3–4.6) | M4, M9 |
+| Kontorovich2025 | Kontorovich, "The shape of math to come", arXiv:2510.15924 | read in part (keyword passages) | M4 |
+| Krympa2026 | Kondylidou, Blanchette, Heule, "Tao's equational proof challenge accepted", arXiv:2605.21200 | read in part (abstract, §§1, 7, 8, 9) | M9 |
+| LeanFinder2026 | Lu and others, "Lean Finder", ICLR 2026; arXiv:2510.15940 | read in part (abstract, §1, App. B.3, §4.2) | M2 |
+| LeanSearch2024 | Gao and others, "A semantic search engine for Mathlib4", Findings of EMNLP 2024; arXiv:2403.13310 | read in part (§3.1, §4, §6) | M2 |
+| LeanSide2026 | Guo and others, "LeanSide: a formally verified co-reasoning system for natural-language proofs", arXiv:2610.00760 | read in part (§§3, 4.1, 5, 6, 7.1–7.2, 8 in part, 9.4, 10) | M3, M10 |
+| Li2026 | Li, Peng, Severini, Shafto, "The network structure of Mathlib", arXiv:2604.24797 | read in part (abstract, §1, limitations, App. B.2.9, C.2.8–C.2.9) | M5, M8 |
+| Massot2021 | Massot, "Why formalize mathematics?", note, 2021 | read in full | M5, M7 |
+| MathlibDoc | Mathlib, "Documentation style", retrieved 30 November 2026 | read in full | M4 |
+| MathlibPinned | Mathlib at commit 6ebcce37 (the repository's pin): our count (section 8.3) and the file `Topology/Compactness/Compact.lean` | read in part (named line ranges); counts over all of `Mathlib/` | M4, M5 |
+| MathlibStyle | Mathlib, "Library style guidelines", retrieved 30 November 2026 | read in part | M5 |
+| MMA2023 | Jiang, Li, Jamnik, "Multilingual mathematical autoformalization", arXiv:2311.03755 | read in part (§§1–3, §4 in part) | M2 |
+| NagashimaHe2018 | Nagashima and He, "PaMpeR", ASE 2018; arXiv:1806.07239 | read in part (abstract, §I, §VI, Table II) | M8 |
+| Shi2025QED | Shi, Torczon, Goldstein, Pierce, Head, "QED in context", OOPSLA 2025 | read in part (abstract, §3.1, §6.2) | M7 |
+| ShiPierceHead2023 | Shi, Pierce, Head, "Towards a science of interactive proof reading", PLATEAU 2023 (CMU KiltHub) | read in full | M4, M5 |
+| TranMinh2025 | Tran Minh, Gonnord, Narboux, "Proof assistants for teaching: a survey", ThEdu'24, EPTCS 419; arXiv:2505.13472 | read in part (§§1–3, conclusion) | M7, M10 |
+| WangSu2015 | Wang and Su, "Automated geometry theorem proving for human-readable proofs", IJCAI 2015 | read in part (abstract, §1, §3.3) | M10 |
+| Wiedijk2000 | Wiedijk, "The de Bruijn factor", note, Nijmegen (undated) | read in full | M5 |
+| ZulipAlphaProof2025 | Lean Zulip, "AlphaProof paper (discussion)", November 2025 | read in part | M9 |
+| ZulipDeBruijn2020 | Lean Zulip, "de Bruijn factor of Lean?", April 2020 | read in full | M5 |
+| ZulipIMO2024 | Lean Zulip, "IMO results from Google DeepMind", July 2024 | read in part | M9 |
+| ZulipPretty2022 | Lean Zulip, "Pretty proofs?", November 2022 | read in full | M4, M5 |
+| Wave reports | Case study (F1, Q-list); field E (E1, E4, E7, E18–E20); field K (K1, K3); field B (B1); field H (AI16, AI26) | merged reports of this wave | throughout |
+
+Also read, carrying no finding: Coqatoo (Bedford 2017, read in full: a proof of concept with no evaluation); Huang and Fiedler (1997, read in part: "basically accepted by the community", no evaluation); the DIALOG corpus paper (Benzmüller and others 2006, read in full: language style only); Edmonds and others (2022) and Paulson (2025) on de Bruijn factors of about 4 and 5.6 (read in part); Lamport (1993, read in part: readers' reactions to structured proofs "mixed"); Quaresma and Graziani (2023, read in part: syntactic readability proxies, no readers); Gießing and others (2026, read in part: linking Stacks tags to Mathlib); Hanna, Larvor and Yan (read in part: 3 students writing a proof in Lean); Bartzia, Boutry and Narboux (2024 slides, read in full: work in progress); Pelc (2014, read in part); Avigad (2010, read in part); Tao (2024, "Machine assisted proof", read in part: a reader-controlled textbook as "a particularly suitable format"); the position paper of Yousefzadeh and Cao (2025, read in part). Known only from another source's account: Rav (1999), Azzouni (2004), Coscoy, Kahn and Théry (1995, search snippet), Wemmenhove and others (2026).
+
+## 7. Objections and answers
+
+The attack has not yet run. This section will record every objection the second agents raise against each finding, and the answer.
+
+## 8. How the report was made
+
+### 8.1 The run
+
+The session started at 23:29 UTC on 30 November 2026 from `research/wave-1` and worked on `research/formal-to-informal`. It used the Workflow tool (multi-agent mode was on). Every agent ran on the session's configured model, the one the owner chose for all report sessions.
+
+| Stage | Agents | Workflow run | What each did |
+|---|---|---|---|
+| Sweep | S1 early proof-to-text systems, step size and the de Bruijn factor; S2 informalisation by language models and machine-found proofs; S3 people reading displays derived from formal systems; S4 testimony, Mathlib's own rules, techniques from formal proofs | wf_c0a72347-feb | Searched, downloaded and read sources; wrote notes with verbatim quotes, reading labels and grades |
+| Deep read | D1 the Cambridge rating study and early generators; D2 informalisation and Explorable Proofs; D3 LeanSide, display studies and step grain; D4 a count on the pinned Mathlib and the testimony | wf_aac1b2ec-4ef | Re-opened each source, checked every quote and figure against the text, and recorded corrections to the sweep notes |
+
+The writer (the main session) folded the notes into findings and wrote every section. Where the deep read corrected the sweep, the corrected figure is used (for example: the unfaithful claims in LeanSide came mostly from formalisation, not from the prose rendering; the step-size predictors come from 47 selected steps, not the four-tutor corpus).
+
+### 8.2 Searches, fetches and refusals
+
+The sweep agents ran 52 web searches in standard mode (S1 13, S2 12, S3 14, S4 13) and the deep-read agents 6 (D2 3, D3 3); none was refused or returned an error. Absences claimed in the findings rest on these searches: for example, for M2, "informalization Lean Mathlib theorems human evaluation accuracy natural language statements 2025" and two more by S2, and three by D2; for M8, three by S4; for M10, two on the Natural Number Game by S3. Failed downloads: the eye-tracking study of formal proofs (connection reset twice); a students'-perceptions paper on Lean (error page); two Lurch papers (HTML pages); the first copy of the Shi, Pierce and Head pilot (a 404; a second copy was found); the Huang 1994 dissertation (an empty file).
+
+### 8.3 Our own counts
+
+On Mathlib at the pinned commit 6ebcce37 (22 November 2026), 8,730 files under `Mathlib/`: a comment lexer found `--` line comments, nested `/- -/` blocks, `/--` docstrings and `/-!` module notes, skipping strings. Declarations: column-0 `theorem` or `lemma`, with attributes and modifiers allowed (193,345; a plain grep gives 193,275; 56 indented ones are missed). A proof body runs from the first `:=` at bracket depth 0 (or a `|` or `where` line) to the first blank line or column-0 line. A proof "has a comment" if a `--` or non-doc `/-` comment starts inside it (2,198); a line-based cross-check gave 2,213 of 193,496. Sixty commented proofs, drawn before a fix to the span of declarations with attributes on their own line, were hand-sorted: 42 explain a mathematical step or plan, 18 are about Lean. Docstrings: a `/--` comment immediately before the declaration, skipping attributes (29,579). Module notes: the first `/-!` block per file, matched against a narrow proof-idea pattern (`## (Main )?[Pp]roof|[Pp]roof (sketch|outline|strategy|idea)|[Ii]dea of (the )?proof`; 30 files, about 24 genuine on a hand check) and a broader phrase set (110 files, not hand-checked). All figures are lexical approximations, not Lean's parse.
+
+### 8.4 Cost record
+
+To be completed at the end of the run.

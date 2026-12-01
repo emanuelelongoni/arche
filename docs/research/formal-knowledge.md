@@ -1,3 +1,10 @@
+<!-- STATE
+Round-two follow-up (ticket #18, rank 4 of the first synthesis). Session on branch research/formal-knowledge-r2.
+Done: brief, vision statement, report, synthesis (H10, H20, P4, P8, follow-up 4) and the ticket's merge-check notes read. Scratch Lean 4 project at the pinned Mathlib (6ebcce37) being set up outside the repo for the coverage sample.
+Plan: (1) research workflow: R1 other fields' findings (K1, K11, JP F10, F11, M2, M3, M10, AI23, AI24, EX F9, J12, LS6) and their sources; R2 Naproche/ForTheL and Lurch; R3 Verbose Lean, Diproche, Waterproof; R4 Mathlib coverage sample (topology, analysis, algebra; statements compiled at the pin); R5 housekeeping lookups. (2) Draft section "Follow-up (round two)", body corrections, summary, housekeeping; push. (3) Attack by agents that did not write it; answers in section 8; check of corrections; push. (4) Final commit "Field E report: follow-up complete".
+Next: launch the research workflow.
+Workflow run ids: none yet.
+-->
 # Field E report
 
 ## Summary for the owner

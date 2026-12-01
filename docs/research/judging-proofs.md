@@ -1,6 +1,7 @@
 <!-- STATE
 Round-two follow-up (ticket #12, synthesis rank 2), branch research/judging-proofs-r2.
 Done: plan; research workflow wf_536609aa-efa (5 agents: R1 other fields, R2 route figures, R3 base rates, R4 technique agreement, R5 recourse; notes in the session scratchpad); draft of "## Follow-up (round two)" (F13-F17), body changes marked "(revised in round two)" in F1, F2, F5, F7, F9, F11, section 4 (Routes C, E, what no route offers), sections 5 and 6; summary trimmed (680 -> 623 words); 26 new source rows.
+Attack running: workflow wf_05cfbea0-e71.
 Next: attack workflow (attackers on F13-F14, F15-F16, F17 + body changes + summary, one recomputing every worked case); answer objections in 9 (round-two heading); corrections check; section 10 round-two paragraph; final commit.
 -->
 # Judging written proofs report

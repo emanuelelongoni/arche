@@ -1,6 +1,6 @@
 <!-- STATE
 Milestone: first draft (1 December 2026, about 01:00 UTC). Sweep and deep read done; the attack has not run.
-Next: attack (separate agents, disjoint slices of findings M1 to M10, plus one on the summary, section 3 and section 4), then corrections, answers in section 7, a check that each correction appears in the body, and the final commit.
+Next: the attack is running (wf_2d687253-2b9: A1 M1-M2, A2 M3/M7/M10, A3 M4-M5, A4 M6/M8/M9, A5 summary and sections 3-8). Then corrections, answers in section 7, a check that each correction appears in the body, and the final commit.
 Workflow run ids: sweep wf_c0a72347-feb (done); deep read wf_aac1b2ec-4ef (done). Agent notes are in the session scratchpad and are not committed; a new session would have to re-read the sources named in section 6.
 -->
 

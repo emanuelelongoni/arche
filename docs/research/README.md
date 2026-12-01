@@ -35,4 +35,8 @@ Started on 30 November 2026; the last report was merged on 1 December 2026. Each
 |---|---|---|
 | L. The owner's experience (interview) | #29 | waits for the owner; cannot run unattended |
 
-The first synthesis (#30) is being written in [`synthesis/round-1.md`](synthesis/round-1.md); its working data (one structured digest per report, a bearing matrix, and per-hypothesis slices) is in [`synthesis/round-1-data/`](synthesis/round-1-data/).
+## Syntheses
+
+| Synthesis | Ticket | Gist |
+|---|---|---|
+| [First synthesis (round one)](synthesis/round-1.md) | #30 | Of the 27 hypotheses and 9 unruled proposals, 18 are sharpened, 9 meet evidence against a clause (H3, H8, H10, H19, H20, H22, P2, P4, P5), 7 are unsettled and 2 were not examined; nothing studied the fixed audience; fields O and P support one rule for every learner, adapted only on present knowledge; ten follow-ups issued, so the loop continues. Working data in [`synthesis/round-1-data/`](synthesis/round-1-data/). |

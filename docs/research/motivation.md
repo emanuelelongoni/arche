@@ -443,7 +443,7 @@ Leaving is not always final. In a teachers' online course run seven times over t
 
 `[observation (course and school records; one survival analysis, abstract); other: undergraduates in a PSI course (Edwards and Powers); other: university correspondence enrollees (Pfeiffer and Sabers; Donehower); other: adult correspondence students in Norway (Rekkedal); other: adult distance students (Athabasca; FernUniversität); other: online-course learners, including in-service teachers in China (Chen B.); bears on H13, H19, H23; sources EdwardsPowers1973, PfeifferSabers1970, Mathieson1971, Rekkedal1972, Kemp2001, Peters1988, Eriksson2017, ChenB2020, YuPoster, ChenSonnert2020, DiSilvestroMarkowitz1982]`
 
-#### I17. What distinguished persisters in observational data is mostly what they brought (intent, preparation, goals and time); the traits nearest the fixed audience point both ways
+#### I17. What distinguished persisters in observational data is mostly what they brought (intent, preparation and goals); lack of time was the commonest reason for stopping; the traits nearest the fixed audience point both ways
 
 **Found.**
 

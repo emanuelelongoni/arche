@@ -1,7 +1,8 @@
 <!-- STATE
-Milestone: draft with gap-fill folded in (1 December 2026, about 01:10 UTC). Started 30 November 2026, 23:26 UTC.
+Milestone: draft with gap-fill folded in (1 December 2026, 00:24 UTC). Started 30 November 2026, 23:26 UTC.
 Done: plan; sweep (wf_096bd1dd-14d, four agents); gap-fill (wf_3b6ef05d-73b, two agents); every section drafted except 7 (objections) and the final cost record.
-Next: attack workflow (findings P1 to P11 assigned by number to attackers, plus one attacker for the summary and sections 3 to 6); answer every objection in section 7 and correct the body; a check that corrections appear; final commit "Field P report: complete".
+Running: attack workflow wf_34a54f82-b46 (five attackers: A1 P1-P2, A2 P3-P5, A3 P6, P7, P11, A4 P8-P10, A5 summary and sections 1, 3-6), launched 00:27 UTC.
+Next: answer every objection in section 7 and correct the body; a check that corrections appear; final commit "Field P report: complete".
 Sweep and gap-fill notes live in the session scratchpad (not durable). A fresh session should treat section 8 as the record of what was read.
 -->
 

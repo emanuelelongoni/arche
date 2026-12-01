@@ -1,3 +1,12 @@
+<!-- STATE (round-two follow-up, rank 9 of the first synthesis, ticket #13)
+Done: orientation (brief, vision statement, this report, synthesis H1-H3 and follow-up 9, ticket #13 merge-check comment). #12's round-two revision has reported (judging-proofs F9, F17: technique agreement), so its rider is used.
+Plan (about 11 agent runs, at most 3 search-heavy at once):
+ 1. Read, batch 1 (3 agents): R1 illumination (D: D7, D8, D11, D12; C: C2; case study F6 and Q35); R2 unprompted connection (A: A12; O: O2, O8, O9; G: G15, G17); R3 technique choice and proof comprehension (B: B6; J: J4; #12: F9, F17). Each reads the findings and the sources they cite.
+ 2. Search, batch 2 (3 agents): S1 rule-markable measures of strategy choice and flexibility, and technique choice in proofs; S2 proof-comprehension tests (Mejia-Ramos facets), items on the role of a lemma, explanatoriness judgements, connection items; H housekeeping (quotations, populations, Ericson 2018 label, case-study rows Q27, Q52, Q72, Q73, Q88, Q117, Q159).
+ 3. Draft (main session): new section "Follow-up (round two)" before section 7; body corrections marked "(revised in round two)"; summary; housekeeping; sources; section 9.
+ 4. Attack (3 agents): new section; body changes and summary; labels and housekeeping. Then 1 re-checker.
+Next: launch batch 1.
+-->
 # Exercises report
 
 Design question, ticket #13: how are effective exercises made at every level of difficulty, starting with forms that need no judging of written work?

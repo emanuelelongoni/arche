@@ -1,3 +1,10 @@
+<!-- STATE
+Round-two follow-up (rank 7, ticket #22), session started 2026-12-01 08:45 UTC.
+Done: brief, vision statement, report, synthesis and the relied-on findings (F: LS3, LS11; N: N9; R: F7, F12, F13, F19, F20, F21; B: B17; C: C8; A: A4) and the ticket's closing comment read; validate and tests pass on the untouched branch.
+Plan: (1) workflow W1, three search-and-download agents (Open University and distance proof study incl. M208; online-course and PSI persisters; self-taught adults in advanced mathematics and years without grades), each followed by a reader of local text only, with a verbatim search log and a selection / platform / cannot-tell tag per claim; (2) draft the section "Follow-up (round two)" before section 8, mark body changes "(revised in round two)", summary, sources, Zhang2017 housekeeping; (3) workflow W2, attack by three or four fresh agents; (4) one agent checks corrections; (5) final commit.
+Next: launch W1.
+Workflow run ids: none yet.
+-->
 # Field I report
 
 Motivation, habit and disciplined study without rewards.

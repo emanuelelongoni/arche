@@ -1,5 +1,7 @@
+import os
+ROUND=os.environ.get("ROUND","1")
 import json,glob,os,collections
-R='/home/user/arche/docs/research/synthesis/round-1-data'
+R=f'/home/user/arche/docs/research/synthesis/round-{ROUND}-data'
 dig={os.path.basename(f)[:-5]:json.load(open(f)) for f in sorted(glob.glob(R+'/digests/*.json'))}
 os.makedirs(R+'/by-hypothesis',exist_ok=True)
 ids=[f'H{i}' for i in range(1,28)]+[f'P{i}' for i in range(1,10)]

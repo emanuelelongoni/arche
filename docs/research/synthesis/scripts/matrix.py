@@ -1,5 +1,7 @@
+import os
+ROUND=os.environ.get("ROUND","1")
 import json,glob,os,collections
-D='docs/research/synthesis/round-1-data/digests'
+D=f'docs/research/synthesis/round-{ROUND}-data/digests'
 order=['scouting','case-study','learning-and-memory','proof-learning','mathematicians-accounts','philosophy-of-practice','formal-knowledge','learning-systems','measuring-understanding','ai-in-learning','motivation','neighbouring-crafts','engineering','formal-to-informal','artists-and-scholars','abstraction','individual-differences','judging-proofs','exercises','teacher-and-peers']
 short={'scouting':'Sc','case-study':'CS','learning-and-memory':'A','proof-learning':'B','mathematicians-accounts':'C','philosophy-of-practice':'D','formal-knowledge':'E','learning-systems':'F','measuring-understanding':'G','ai-in-learning':'H','motivation':'I','neighbouring-crafts':'J','engineering':'K','formal-to-informal':'M','artists-and-scholars':'N','abstraction':'O','individual-differences':'P','judging-proofs':'JP','exercises':'EX','teacher-and-peers':'R'}
 sym={'supports':'+','sharpens':'~','against_in_part':'(-)','against':'-','mixed':'±','silent':'·'}
@@ -13,5 +15,5 @@ for h in ids:
         row=[r for r in dig[c]['hypotheses'] if r['id']==h][0]
         cells.append(sym[row['bearing']]); cnt[row['bearing']]+=1
     out.append(f'| {h} | '+' | '.join(cells)+f" | {cnt['supports']} | {cnt['sharpens']} | {cnt['against']+cnt['against_in_part']} | {cnt['mixed']} | {cnt['silent']} |")
-open('docs/research/synthesis/round-1-data/matrix.md','w').write('# Bearing of each report on each hypothesis (round 1)\n\nBuilt by script from the digests in `digests/`. Symbols: + supports, ~ sharpens, (-) against in part, - against, ± mixed, · silent. Columns: '+', '.join(f"{short[c]} = {c}" for c in cols)+'.\n\n'+'\n'.join(out)+'\n')
+open(f'docs/research/synthesis/round-{ROUND}-data/matrix.md','w').write(f'# Bearing of each report on each hypothesis (round {ROUND})\n'+'\nBuilt by script from the digests in `digests/`. Symbols: + supports, ~ sharpens, (-) against in part, - against, ± mixed, · silent. Columns: '+', '.join(f"{short[c]} = {c}" for c in cols)+'.\n\n'+'\n'.join(out)+'\n')
 print('\n'.join(out))

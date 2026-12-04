@@ -435,9 +435,9 @@ route:
     proofs:
       - {of: grp.linear.psl2-f5-is-a5, slug: proof-act-on-the-five-sylow-2-subgroups, idea: "PSL_2(F_5) has five Sylow 2-subgroups; the conjugation action is faithful by simplicity and has image of index 2 in S_5"}
       - {of: grp.linear.psl2-f5-is-a5, slug: proof-simple-group-of-order-60-is-unique, idea: "PSL_2(F_5) is simple of order 60, and such a group is A_5"}
-      - {of: grp.linear.psl2-f5-is-a5, slug: proof-s5-acts-on-its-six-sylow-5-subgroups, idea: "from the other side: S_5 acts on its six Sylow 5-subgroups sharply 3-transitively, and a sharply 3-transitive group on six points is PGL_2(F_5)"}
+      - {of: grp.linear.psl2-f5-is-a5, slug: proof-s5-acts-on-its-six-sylow-5-subgroups, idea: "from the other side: S_5 acts transitively on its six Sylow 5-subgroups; label them by the projective line over F_5 so that the normaliser of one, of order 20, acts by z -> az + b, and check that one further element acts by a Mobius map"}
       - {of: grp.linear.psl2-f7-is-gl3-f2, slug: proof-act-on-the-eight-sylow-7-subgroups, idea: "GL_3(F_2) has eight Sylow 7-subgroups with normaliser of order 21; label them by the projective line over F_7 so that the normaliser acts by z -> az + b with a a square, and check that one further element acts by a Mobius map"}
-      - {of: grp.linear.psl2-f7-is-gl3-f2, slug: proof-build-a-fano-plane-from-subgroups-of-index-seven, idea: "PSL_2(F_7) has two classes of subgroups S_4, each of 7 subgroups; call one class points and the other lines, with a point incident to a line when the two subgroups meet in a subgroup of order 6; then PSL_2(F_7) acts faithfully by collineations on a plane with 7 points"}
+      - {of: grp.linear.psl2-f7-is-gl3-f2, slug: proof-build-a-fano-plane-from-subgroups-of-index-seven, idea: "PSL_2(F_7) has two classes of subgroups S_4, each of 7 subgroups; call one class points and the other lines, with a point incident to a line when the two subgroups meet in a subgroup of order 8; then PSL_2(F_7) acts faithfully by collineations on a plane with 7 points"}
       - {of: grp.linear.psl2-f9-is-a6, slug: proof-icosahedral-subgroup-of-index-six, idea: "find matrices of orders 2, 3, 5 in PSL_2(F_9) satisfying the relations of A_5 (5 is a square in F_9); the action on the 6 cosets of that subgroup embeds the simple group PSL_2(F_9) in A_6, and the orders agree"}
       - {of: grp.linear.psl2-f9-is-a6, slug: proof-a6-acts-on-ten-points, idea: "from the other side: A_6 acts 2-transitively on the 10 splittings of six points into two triples; identify them with the projective line over F_9"}
       - {of: grp.linear.same-order-not-isomorphic, slug: proof-compare-element-orders, idea: "A_8 has an element of order 15, the product of a 3-cycle and a disjoint 5-cycle; the elements of PSL_3(F_4) have orders 1, 2, 3, 4, 5, 7"}
@@ -445,7 +445,7 @@ route:
       - {of: grp.linear.s6-outer-automorphism-from-pgl2-f5, slug: proof-a-transitive-s5-is-not-a-point-stabiliser, idea: "an inner automorphism maps point stabilisers to point stabilisers; the coset action maps the transitive subgroup to a point stabiliser"}
       - {of: grp.linear.sl2-f3-structure, slug: proof-count-elements-of-order-two, idea: "a matrix of determinant 1 with square the identity over a field of odd characteristic is I or -I; S_4 has nine elements of order 2"}
     false_statements:
-      - {id: grp.linear.false-sl2-f3-is-s4, gist: "SL_2(F_3) is isomorphic to S_4, both having order 24 and quotient A_4 or containing A_4", witness: "SL_2(F_3) has one element of order 2 and S_4 has nine"}
+      - {id: grp.linear.false-sl2-f3-is-s4, gist: "SL_2(F_3) is isomorphic to S_4, since both have order 24 and both involve A_4", witness: "SL_2(F_3) has one element of order 2 and S_4 has nine"}
       - {id: grp.linear.false-pgl2-f9-is-s6, gist: "PGL_2(F_9) is isomorphic to S_6, since PSL_2(F_9) = A_6 has index 2 in each", witness: "PGL_2(F_9) has elements of order 8 and 10; S_6 has none"}
       - {id: grp.linear.false-simple-groups-determined-by-order, gist: "two finite simple groups of the same order are isomorphic", witness: "PSL_3(F_4) and A_8, of order 20160, the smallest such order"}
       - {id: grp.linear.false-sl2-f5-is-s5, gist: "SL_2(F_5), of order 120, is isomorphic to S_5", witness: "SL_2(F_5) has a single element of order 2, which is central; S_5 has trivial centre"}
@@ -531,7 +531,166 @@ route:
       - "order the lines: the companion matrix argument"
       - "explore: the conjugacy classes of GL_3(F_2) by rational canonical form, with sizes 1, 21, 56, 42, 24, 24"
       - "a 2-group with a single element of order 2 inside SL_2(F_q): which generalised quaternion group, in terms of the 2-part of q^2 - 1"
-      - "every matrix in SL_2(F_q) is a commutator of two matrices in GL_2(F_q): explore for q = 3, 5"
+      - "explore: which elements of SL_2(F_q) are commutators of two elements of GL_2(F_q), for q = 3 and q = 5"
     techniques: [tech.normal-form-by-a-cyclic-vector, tech.orbit-stabiliser-count, tech.count-two-ways, tech.pass-to-an-extension-field, tech.partition-a-group-and-count, tech.compare-invariants]
+
+  - slug: affine-groups
+    title: Affine groups
+    hard: false
+    assumes: [grp.linear.general-linear-group, grp.linear.order-of-gl, grp.linear.regular-action-on-bases, grp.linear.stabilisers-on-the-line, grp.products.semidirect-product, grp.products.holomorph, grp.actions.orbit-stabiliser, grp.permutations.primitive-group, grp.sylow.order-pq, grp.classification.order-30, grp.zoo.f20, grp.zoo.s4, grp.zoo.a4]
+    pair: "the maps x -> ax + b on F_5, a group of order 20 in which exactly one element takes any ordered pair of distinct points to any other, beside the maps x -> Ax + b on F_2^2, a group of order 24 realising every permutation of the four points"
+    statements:
+      - {id: grp.linear.affine-group, kind: definition, gist: "AGL_n(F) is the group of maps x -> Ax + b of F^n with A in GL_n(F); it is the semidirect product of the translations F^n by GL_n(F), and it is the group of block matrices with rows (A, b), (0, 1) in GL_{n+1}(F)"}
+      - {id: grp.linear.affine-group-of-the-line, kind: theorem, gist: "AGL_1(F) acts sharply 2-transitively on F; over F_q it has order q(q-1), and every non-identity element fixes at most one point; AGL_1(F_p) is the holomorph of C_p"}
+      - {id: grp.linear.affine-two-transitive, kind: theorem, gist: "AGL_n(F) acts 2-transitively on F^n; AGL_n(F_2) acts 3-transitively; a subgroup F^n x| H is 2-transitive iff H is transitive on non-zero vectors, and primitive iff H preserves no proper non-zero additive subgroup"}
+      - {id: grp.linear.translations-in-the-affine-group, kind: theorem, gist: "the translation subgroup of AGL_n(F_q) is abelian, equal to its own centraliser, and is the unique minimal normal subgroup"}
+      - {id: grp.linear.small-affine-groups, kind: theorem, gist: "AGL_1(F_3) = S_3, AGL_1(F_4) = A_4, AGL_1(F_5) is the Frobenius group of order 20, AGL_2(F_2) = S_4, and AGL_3(F_2) has order 1344"}
+      - {id: grp.linear.subgroups-of-the-affine-group-of-a-prime-field, kind: theorem, gist: "the subgroups of AGL_1(F_p) containing the translations are the groups C_p x| C_d, one for each divisor d of p-1; the non-abelian group of order pq with q dividing p-1 is the one with d = q; AGL_1(F_p) is the normaliser of a p-cycle in S_p"}
+      - {id: grp.linear.affine-inside-projective, kind: theorem, gist: "the stabiliser in PGL_{n+1}(F) of a hyperplane of projective space acts on its complement as AGL_n(F)"}
+    proofs:
+      - {of: grp.linear.affine-group-of-the-line, slug: proof-solve-two-linear-equations, idea: "ax + b = x' and ay + b = y' have exactly one solution (a, b) with a non-zero when x differs from y and x' from y'"}
+      - {of: grp.linear.affine-group-of-the-line, slug: proof-translations-then-scalings, idea: "the translations are transitive and the stabiliser of 0, the scalings, acts regularly on the non-zero elements"}
+      - {of: grp.linear.affine-two-transitive, slug: proof-point-stabiliser-on-the-remaining-points, idea: "the stabiliser of 0 is GL_n(F), transitive on non-zero vectors; over F_2 any two distinct non-zero vectors are independent, so GL_n(F_2) is 2-transitive on them"}
+      - {of: grp.linear.translations-in-the-affine-group, slug: proof-commutator-with-a-translation, idea: "a normal subgroup containing a non-translation contains its commutators with translations, which are non-trivial translations; a GL_n-invariant additive subgroup of F_q^n is 0 or everything"}
+      - {of: grp.linear.small-affine-groups, slug: proof-faithful-action-and-order, idea: "each group acts faithfully on q^n points; compare orders with S_3, A_4, S_4, using 2- or 3-transitivity where the order alone does not decide"}
+      - {of: grp.linear.subgroups-of-the-affine-group-of-a-prime-field, slug: proof-normaliser-of-a-p-cycle, idea: "a permutation normalising x -> x + 1 sends it to x -> x + a, and composing with a translation one finds it is x -> ax + b"}
+    false_statements:
+      - {id: grp.linear.false-affine-three-transitive, gist: "AGL_n(F) is 3-transitive on F^n", witness: "AGL_1(F_4) = A_4 on 4 points, of order 12; AGL_1(F_3) = S_3 is 3-transitive on its 3 points, so F_4 gives the smallest witness"}
+      - {id: grp.linear.false-affine-is-direct-product, gist: "AGL_n(F) is the direct product of the translations and GL_n(F)", witness: "AGL_1(F_3) = S_3"}
+      - {id: grp.linear.false-sharply-two-transitive-of-every-degree, gist: "for every n there is a group acting sharply 2-transitively on n points", witness: "n = 6: such a group would have order 30 and six Sylow 5-subgroups, but every group of order 30 has a normal Sylow 5-subgroup"}
+      - {id: grp.linear.false-affine-line-is-holomorph-for-prime-powers, gist: "AGL_1(F_q) is the holomorph of the additive group of F_q for every q", witness: "q = 4: AGL_1(F_4) = A_4 has order 12, and the holomorph of C_2 x C_2 is S_4"}
+      - {id: grp.linear.false-complements-of-translations-conjugate, gist: "the complements of the translation subgroup in AGL_n(F_q) are all conjugate", witness: "AGL_3(F_2): besides the point stabilisers GL_3(F_2) there is a class of complements acting transitively on the 8 points, as PSL_2(F_7) acts on the projective line over F_7"}
+    examples:
+      - "composition and inversion of maps x -> ax + b on F_7; the conjugacy classes of AGL_1(F_5)"
+      - "AGL_1(F_4) = A_4 and AGL_2(F_2) = S_4 with explicit generators"
+      - "the block matrix form: AGL_1(F) as the 2 x 2 matrices with rows (a, b), (0, 1)"
+      - "AGL_1(R): similarities of the line; solvable, centreless, not nilpotent"
+      - "non-example: on F_5 the three points 0, 1, 2 cannot be sent to 0, 1, 3 by a map x -> ax + b"
+    exercise_themes:
+      - "compute in AGL_1(F_5), AGL_1(F_7): products, inverses, orders, fixed points, conjugates"
+      - "the class equation of AGL_1(F_q): q classes, of sizes 1, q-1, and q (q-2 times)"
+      - "centre, derived subgroup, and all normal subgroups of AGL_1(F_q)"
+      - "AGL_1(F_p) is the holomorph of C_p and the normaliser of a Sylow p-subgroup of S_p; the number of Sylow p-subgroups of S_p (needs the Sylow theorems)"
+      - "subgroups of AGL_1(F_p) containing the translations; realise each non-abelian group of order pq, 21, 55, 57 inside one"
+      - "explicit isomorphisms AGL_1(F_3) -> S_3, AGL_1(F_4) -> A_4, AGL_2(F_2) -> S_4"
+      - "2-transitivity of AGL_n(F); 3-transitivity of AGL_n(F_2); the order of AGL_3(F_2) and its action on 8 points"
+      - "the translations are the unique minimal normal subgroup; the Fitting subgroup of AGL_n(F_q) (needs the Fitting subgroup)"
+      - "true or false: every element of AGL_n(F) has a fixed point; an element of AGL_1(F) without fixed points is a translation"
+      - "a sharply 2-transitive group of degree n has order n(n-1); find one for n = 2, 3, 4, 5, 7, 8, 9 and show there is none for n = 6"
+      - "the group of maps x -> a s(x) + b on F_4 with s the identity or the squaring map has order 24 and is S_4; on F_8 the analogous group has order 168 and is not simple"
+      - "AGL_n(F) inside GL_{n+1}(F): the stabiliser of a hyperplane and of a vector; AGL_1(F) as the stabiliser of infinity on the projective line"
+      - "find the flaw: a proof that AGL_1(F_q) is 3-transitive by solving three equations in two unknowns"
+      - "order the lines: the normaliser of a p-cycle"
+      - "explore: F_3^2 x| H for subgroups H of GL_2(F_3): which are 2-transitive, which are primitive"
+      - "a transitive subgroup of S_p containing a normal subgroup of order p lies in a conjugate of AGL_1(F_p); a solvable transitive subgroup of S_p does too (the second stated)"
+      - "elements of order 2 in AGL_1(F_q) for q odd, and the dihedral subgroup of order 2q"
+    techniques: [tech.solve-for-the-group-element, tech.orbit-stabiliser-count, tech.commute-down-a-normal-subgroup, tech.identify-by-a-faithful-action, tech.realise-as-block-matrices]
+
+  - slug: unitriangular-and-heisenberg
+    title: Unitriangular matrices and the Heisenberg group
+    hard: false
+    assumes: [grp.linear.elementary-matrix-relations, grp.linear.borel-subgroup, grp.linear.order-of-gl, grp.nilpotent.nilpotent-group, grp.nilpotent.three-subgroups-lemma, grp.solvable.derived-series, grp.sylow.sylow-of-gl, grp.sylow.containment, grp.actions.fixed-point-congruence, grp.pgroups.order-p-cubed, grp.free.von-dyck, grp.permutations.cayley, grp.zoo.heisenberg-p, grp.zoo.d4]
+    pair: "the 3 x 3 unitriangular matrices over F_2, a group of order 8 with five elements of order 2, beside the same matrices over F_3, a group of order 27 in which every non-identity element has order 3"
+    statements:
+      - {id: grp.linear.unitriangular-group, kind: theorem, gist: "U_n(F) is nilpotent of class n-1: the matrices whose first k-1 superdiagonals vanish form a normal subgroup U^(k), with [U^(i), U^(j)] = U^(i+j); this chain is both the lower and the upper central series, and the centre is the set of matrices 1 + a E_1n"}
+      - {id: grp.linear.heisenberg-group, kind: definition, gist: "the Heisenberg group H(F) = U_3(F): triples with (a,b,c)(a',b',c') = (a+a', b+b', c+c'+ab'); its centre and its derived subgroup are both the set of (0,0,c), and the quotient by the centre is F^2"}
+      - {id: grp.linear.heisenberg-over-prime-fields, kind: theorem, gist: "(a,b,c)^n = (na, nb, nc + n(n-1)ab/2); H(F_p) has order p^3; for p odd it has exponent p; H(F_2) is isomorphic to D_4"}
+      - {id: grp.linear.orders-of-unipotent-matrices, kind: theorem, gist: "in characteristic p, (1 + a)^{p^k} = 1 + a^{p^k}; a unipotent n x n matrix has order dividing the least power of p that is at least n, with equality for a single Jordan block; U_n(F_p) has exponent p iff n <= p; in characteristic 0 a non-identity unipotent matrix has infinite order"}
+      - {id: grp.linear.p-subgroups-fix-a-vector, kind: theorem, gist: "a finite p-subgroup of GL_n(F), F of characteristic p, fixes a non-zero vector and is conjugate to a subgroup of U_n(F); every finite p-group is isomorphic to a subgroup of some U_n(F_p)"}
+      - {id: grp.linear.triangular-group-solvable, kind: theorem, gist: "B is solvable; its derived subgroup is U when F has more than two elements; U_n(F) has derived length the least d with 2^d >= n"}
+      - {id: grp.linear.heisenberg-over-the-integers, kind: theorem, gist: "H(Z) is torsion-free of class 2 and has the presentation <x, y | [x,y] commutes with x and y>; reduction modulo m maps H(Z) onto H(Z/m)"}
+    proofs:
+      - {of: grp.linear.unitriangular-group, slug: proof-powers-of-the-strictly-upper-triangular-matrices, idea: "the strictly upper triangular matrices N satisfy N^i N^j <= N^{i+j} and N^n = 0; expand the commutator of 1 + a and 1 + b"}
+      - {of: grp.linear.unitriangular-group, slug: proof-stabilise-the-standard-flag, idea: "U_n(F) is the group of linear maps acting trivially on every factor of the standard flag, and such a group is nilpotent of class at most n-1 by the three subgroups lemma"}
+      - {of: grp.linear.p-subgroups-fix-a-vector, slug: proof-fixed-point-congruence-on-a-finite-invariant-subspace, idea: "the span over F_p of the orbit of a vector is a finite set of p-power size on which the group acts fixing 0, so it fixes at least p points"}
+      - {of: grp.linear.p-subgroups-fix-a-vector, slug: proof-conjugate-into-a-sylow-subgroup, idea: "over F_q: U_n(F_q) is a Sylow p-subgroup of GL_n(F_q), and every p-subgroup lies in a conjugate of it"}
+      - {of: grp.linear.heisenberg-over-prime-fields, slug: proof-power-formula-by-induction, idea: "multiply (a,b,c)^n by (a,b,c) and sum 0 + 1 + ... + (n-1)"}
+      - {of: grp.linear.heisenberg-over-the-integers, slug: proof-normal-form-in-the-presented-group, idea: "in the presented group every element is x^a y^b z^c with z = [x,y]; the map to H(Z) is onto and distinguishes these words"}
+      - {of: grp.linear.orders-of-unipotent-matrices, slug: proof-binomial-theorem-in-characteristic-p, idea: "1 and a commute, and the binomial coefficients of p^k other than the first and last vanish modulo p"}
+    false_statements:
+      - {id: grp.linear.false-heisenberg-over-f2-is-q8, gist: "the Heisenberg group over F_2 is the quaternion group", witness: "U_3(F_2) has five elements of order 2; it is D_4"}
+      - {id: grp.linear.false-unitriangular-has-exponent-p, gist: "U_n(F_p) has exponent p", witness: "U_3(F_2), with an element of order 4; in general any n > p"}
+      - {id: grp.linear.false-heisenberg-is-the-only-non-abelian-group-of-order-p-cubed, gist: "every non-abelian group of order p^3 is a Heisenberg group", witness: "for p odd, C_{p^2} x| C_p, of exponent p^2; for p = 2, Q_8"}
+      - {id: grp.linear.false-unipotent-matrices-have-finite-order, gist: "a matrix all of whose eigenvalues are 1 has finite order", witness: "x_12(1) over Q"}
+      - {id: grp.linear.false-nilpotent-linear-groups-are-triangularisable, gist: "a nilpotent subgroup of GL_n(F) is conjugate to a group of upper triangular matrices", witness: "the cyclic group of order 3 generated by the matrix with rows (0, 1), (1, 1) in GL_2(F_2): it has no eigenvector over F_2; over C, the group Q_8 in GL_2(C) is nilpotent and irreducible"}
+    examples:
+      - "U_3(F_2) = D_4: which matrices are the rotations and which the reflections"
+      - "U_3(F_3) is the non-abelian group of order 27 and exponent 3"
+      - "U_4(F_2), of order 64 and class 3: its three series"
+      - "the full Jordan block of size 3 over F_2 has order 4; of size 5 over F_3 has order 9"
+      - "H(Z): the commutator of (1,0,0) and (0,1,0), and the subgroup generated by them"
+      - "non-example: over Q, U_n contains no element of finite order except 1"
+    exercise_themes:
+      - "multiply, invert, conjugate and take commutators in H(F) for F = F_3, F_5, Z"
+      - "the power formula; elements of each order in U_3(F_p), U_3(Z/4), U_4(F_2)"
+      - "identify U_3(F_2) and U_3(F_3) among the groups of order 8 and 27 (needs the classification of groups of order p^3)"
+      - "centre, derived subgroup, both central series and class of U_n(F); [U^(i), U^(j)] = U^(i+j)"
+      - "the number of conjugacy classes of U_3(F_q) is q^2 + q - 1 (needs the class equation)"
+      - "abelian subgroups of U_3(F_q) of order q^2, and an abelian subgroup of U_4(F_q) of order q^4"
+      - "orders of Jordan blocks in characteristic p; the exponent of U_n(F_p); the least n with U_n(F_p) of exponent p^2"
+      - "a p-subgroup of GL_n(F_p) fixes a non-zero vector; deduce it stabilises a complete flag"
+      - "every group of order p^k embeds in U_{p^k}(F_p); embed C_4 and Q_8 in U_n(F_2) for the least n you can find"
+      - "B is solvable: the derived series of B for n = 2, 3 over F_q; the derived length of U_n"
+      - "true or false: U_n(F) is the set of all elements of p-power order in B over F_q; U_n(F_q) is normal in GL_n(F_q)"
+      - "H(Z): a presentation, the normal form, torsion-freeness, and the kernel of H(Z) -> H(Z/m)"
+      - "automorphisms of H(F_p): the homomorphism onto GL_2(F_p) and its kernel"
+      - "find the flaw: a proof that U_n(F_p) has exponent p which applies the binomial formula with exponent p when n > p"
+      - "order the lines: the commutator of 1 + a and 1 + b"
+      - "explore: count the elements of order p in U_n(F_p) for n = 3, 4 and compare with the order of the group"
+      - "the pairing F^2 x F^2 -> F given by the commutator in H(F) is the determinant"
+    techniques: [tech.filter-by-superdiagonals, tech.count-fixed-points-mod-p, tech.bilinear-commutator, tech.normal-form-for-words, tech.binomial-theorem-in-characteristic-p, tech.embed-in-a-known-group]
+
+  - slug: orthogonal-groups
+    title: Orthogonal groups in dimensions two and three
+    hard: false
+    assumes: [grp.linear.general-linear-group, grp.products.internal-semidirect-product, grp.products.internal-direct-product, grp.cosets.index-two-normal, grp.foundations.subgroups-of-cyclic, grp.actions.orbit-stabiliser, grp.zoo.dn, grp.zoo.infinite-dihedral, grp.zoo.q-and-q-mod-z]
+    pair: "the rotation of the plane by a quarter turn, which fixes no non-zero vector, beside the rotation of space taking the x-axis to the y-axis to the z-axis and back, which fixes the line through (1, 1, 1)"
+    statements:
+      - {id: grp.linear.orthogonal-group, kind: definition, gist: "O(n) is the group of real n x n matrices A with A^T A = I, the linear maps preserving the dot product; its elements have determinant 1 or -1, and SO(n) is the subgroup of determinant 1, of index 2"}
+      - {id: grp.linear.so2-is-the-circle, kind: theorem, gist: "SO(2) is the group of rotations of the plane; rotation by t is a homomorphism from R onto SO(2) with kernel 2 pi Z, so SO(2) is abelian and isomorphic to the group of complex numbers of modulus 1"}
+      - {id: grp.linear.structure-of-o2, kind: theorem, gist: "the elements of O(2) outside SO(2) are the reflections in lines through 0; a reflection s inverts every rotation, s r s = r^-1; O(2) = SO(2) x| C_2; the product of two reflections is the rotation by twice the angle between their axes"}
+      - {id: grp.linear.finite-subgroups-of-o2, kind: theorem, gist: "a finite subgroup of SO(2) is cyclic, generated by the rotation by 2 pi / n; a finite subgroup of O(2) is one of these or a dihedral group D_n generated by it and a reflection"}
+      - {id: grp.linear.euler-rotation-theorem, kind: theorem, gist: "every element of SO(3) fixes a non-zero vector, and acts on the plane perpendicular to it as a rotation by an angle t with trace 1 + 2 cos t"}
+      - {id: grp.linear.odd-orthogonal-groups-split, kind: theorem, gist: "O(n) is the direct product of SO(n) and {I, -I} iff n is odd; the centre of O(n) is {I, -I}; the centre of SO(n) is trivial for n odd"}
+      - {id: grp.linear.reflections-generate-orthogonal-groups, kind: theorem, gist: "every element of O(n) is a product of at most n reflections in hyperplanes; elements of SO(3) are products of two reflections"}
+      - {id: grp.linear.conjugacy-in-so3, kind: theorem, gist: "SO(3) acts transitively on the unit sphere with point stabiliser SO(2); two rotations are conjugate in SO(3) iff their angles agree up to sign"}
+    proofs:
+      - {of: grp.linear.euler-rotation-theorem, slug: proof-determinant-of-a-minus-identity, idea: "det(A - I) = det(A^T) det(A - I) = det(I - A) = -det(A - I) in odd dimension, so 1 is an eigenvalue"}
+      - {of: grp.linear.euler-rotation-theorem, slug: proof-real-root-of-the-cubic, idea: "the characteristic polynomial is a real cubic, its roots have modulus 1 and product 1, so the roots are 1 together with a conjugate pair or with two real roots of product 1"}
+      - {of: grp.linear.euler-rotation-theorem, slug: proof-two-reflections-share-a-line, idea: "an element of SO(3) is a product of two reflections, and the two mirror planes meet in a line fixed by both"}
+      - {of: grp.linear.finite-subgroups-of-o2, slug: proof-smallest-positive-rotation-angle, idea: "the rotation in the group with the smallest positive angle generates all the rotations in it, by division with remainder on angles; a group with a reflection is its rotation subgroup extended by that reflection"}
+      - {of: grp.linear.reflections-generate-orthogonal-groups, slug: proof-reflect-a-vector-back-and-induct, idea: "if A e_1 differs from e_1, the reflection in the hyperplane perpendicular to A e_1 - e_1 sends A e_1 back to e_1; then work in the orthogonal complement"}
+      - {of: grp.linear.conjugacy-in-so3, slug: proof-move-the-axis, idea: "conjugating a rotation by g gives the rotation by the same angle about the image of the oriented axis; a half turn about a perpendicular line reverses the axis"}
+    false_statements:
+      - {id: grp.linear.false-even-orthogonal-groups-split, gist: "O(n) is the direct product of SO(n) and {I, -I} for every n", witness: "n = 2: -I lies in SO(2), and O(2) is not abelian"}
+      - {id: grp.linear.false-rotations-of-space-commute, gist: "rotations of space about axes through the origin commute, as rotations of the plane do", witness: "the quarter turns about the x-axis and the y-axis"}
+      - {id: grp.linear.false-special-orthogonal-matrices-fix-a-vector, gist: "every element of SO(n) fixes a non-zero vector", witness: "the quarter turn in SO(2); in SO(4), a quarter turn in each of two perpendicular planes"}
+      - {id: grp.linear.false-involutions-of-o3-are-reflections, gist: "an element of order 2 in O(3) is a reflection in a plane", witness: "a half turn about an axis, and -I"}
+      - {id: grp.linear.false-rotations-have-finite-order, gist: "every element of SO(2) has finite order", witness: "the rotation by 1 radian"}
+    examples:
+      - "axis and angle of the permutation matrix of the 3-cycle: axis (1,1,1), angle a third of a turn"
+      - "the quarter turn about x followed by the quarter turn about y is a third of a turn about a diagonal"
+      - "the eight diagonal matrices with entries 1, -1: a subgroup C_2^3 of O(3), meeting SO(3) in a Klein four-group"
+      - "two half turns about axes at angle a generate a dihedral group, finite iff a is a rational multiple of pi"
+      - "non-example: a shear preserves area but not lengths, so it is not orthogonal"
+    exercise_themes:
+      - "decide which given matrices lie in O(2), SO(2), O(3), SO(3); find axis and angle of given rotation matrices"
+      - "compose two given rotations of space and find the axis and angle of the result"
+      - "the multiplication rules of O(2): rotation times reflection, reflection times reflection; conjugacy classes of O(2)"
+      - "elements of finite order in SO(2) form a subgroup isomorphic to Q/Z; SO(2) has exactly one subgroup of each finite order (needs the Prufer groups)"
+      - "finite subgroups of O(2); two subgroups of O(2) that are isomorphic and not conjugate (a half turn and a reflection)"
+      - "Euler's theorem by each of the three routes; why each breaks in dimension 2 and 4"
+      - "O(3) = SO(3) x {I, -I}; describe the elements of O(3) outside SO(3) as reflections followed by rotations about the perpendicular axis"
+      - "centres of O(n) and SO(n); normal subgroups of O(2); the derived subgroup of O(2)"
+      - "every element of O(2) and O(3) as a product of reflections; the least number needed for each kind of element"
+      - "when do two rotations of space commute"
+      - "true or false: the product of two rotations of space about axes through 0 is again such a rotation; the rotations by a fixed angle form a subgroup"
+      - "the sphere as the coset space SO(3)/SO(2); rotations by a half turn correspond to lines through 0"
+      - "every finite subgroup of GL_2(R) is conjugate to a subgroup of O(2), hence cyclic or dihedral (needs averaging an inner product over the group)"
+      - "find the flaw: a proof of Euler's theorem that works in every dimension"
+      - "order the lines: the smallest-angle argument"
+      - "explore: the subgroup of SO(3) generated by the quarter turns about the three coordinate axes; its order and its elements by axis"
+      - "the trace of a rotation by a multiple of 2 pi / n is an integer only for n = 1, 2, 3, 4, 6"
+    techniques: [tech.eigenvalue-one-by-determinant, tech.smallest-positive-element, tech.reflect-and-induct, tech.conjugation-moves-the-geometry, tech.orbit-stabiliser-count]
 
 # __MORE__

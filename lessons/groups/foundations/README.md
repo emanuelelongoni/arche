@@ -33,4 +33,4 @@ The table is regenerated from the lesson files.
 
 ## Decisions
 
-- Writers and fixers run on the session's own model, except that the lessons marked hard in `plan.yaml` (6, 10, 11) go to the stronger writer. Every attacker runs on the stronger model.
+- Writers and fixers run on the session's own model. The plan was to give the lessons marked hard in `plan.yaml` (6, 10, 11) to a stronger writer and to run every attacker on that stronger model. At 18:18 UTC its allowance ran out until after this session ends, and the first attacks of lessons 2 and 4 and the first writer of lesson 6 stopped before producing anything. From then on, hard lessons and all attacks run on the session's own model. The attacker never shares context with the writer: each is a fresh agent given only the lesson file.

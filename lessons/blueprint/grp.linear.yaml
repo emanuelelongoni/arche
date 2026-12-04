@@ -1,0 +1,323 @@
+# Blueprint of the cluster grp.linear.
+# Conventions used in the gists: F is a field, F_q the field with q elements, q a power of the prime p.
+# E_ij is the matrix unit, x_ij(a) = I + a E_ij for i different from j. B is the group of invertible upper
+# triangular matrices, U the upper unitriangular matrices, T the invertible diagonal matrices.
+# P^{n-1}(F) is the set of lines through 0 in F^n. D_n is the dihedral group of order 2n.
+# Witnesses were chosen as the smallest known to the planner.
+
+cluster: grp.linear
+title: Matrix groups over fields
+route:
+
+  - slug: general-linear-groups
+    title: GL_n and SL_n, and how many matrices are invertible
+    hard: false
+    assumes: [grp.foundations.group, grp.homs.homomorphism, grp.homs.first-isomorphism, grp.products.internal-semidirect-product, grp.actions.orbit-stabiliser, grp.pgroups.elementary-abelian, grp.zoo.s3]
+    pair: "GL_2(F_2), whose 6 matrices permute the three non-zero vectors of F_2^2 in every possible way, beside GL_2(F_3), whose 48 matrices are counted as 8 choices of first column times 6 of second"
+    statements:
+      - {id: grp.linear.general-linear-group, kind: definition, gist: "GL_n(F) is the group of invertible n x n matrices over F, equivalently of invertible linear maps of F^n; GL(V) for a vector space V"}
+      - {id: grp.linear.special-linear-group, kind: theorem, gist: "the determinant is a surjective homomorphism GL_n(F) -> F^* with kernel SL_n(F); the matrices diag(a, 1, ..., 1) form a complement, so GL_n(F) = SL_n(F) x| F^*"}
+      - {id: grp.linear.order-of-gl, kind: theorem, gist: "|GL_n(F_q)| = (q^n - 1)(q^n - q)...(q^n - q^{n-1}) = q^{n(n-1)/2} (q - 1)(q^2 - 1)...(q^n - 1)"}
+      - {id: grp.linear.order-of-sl, kind: theorem, gist: "|SL_n(F_q)| = |GL_n(F_q)| / (q - 1)"}
+      - {id: grp.linear.regular-action-on-bases, kind: theorem, gist: "GL_n(F) acts simply transitively on the ordered bases of F^n, and transitively on the linearly independent k-tuples and on the k-dimensional subspaces for each k"}
+      - {id: grp.linear.counting-subspaces, kind: theorem, gist: "the number of k-dimensional subspaces of F_q^n is the product over i = 0, ..., k-1 of (q^{n-i} - 1)/(q^{i+1} - 1)"}
+      - {id: grp.linear.aut-of-elementary-abelian, kind: theorem, gist: "the automorphism group of the elementary abelian group C_p^n is GL_n(F_p)"}
+    proofs:
+      - {of: grp.linear.order-of-gl, slug: proof-count-ordered-bases, idea: "a matrix is invertible iff its columns form a basis; the i-th column avoids the q^{i-1} vectors in the span of the earlier ones"}
+      - {of: grp.linear.order-of-gl, slug: proof-orbit-stabiliser-on-non-zero-vectors, idea: "GL_n is transitive on the q^n - 1 non-zero vectors and the stabiliser of e_1 has order q^{n-1} |GL_{n-1}(F_q)|; induct on n"}
+      - {of: grp.linear.counting-subspaces, slug: proof-count-independent-tuples-two-ways, idea: "independent k-tuples in F_q^n, counted directly and as a subspace together with a basis of it"}
+      - {of: grp.linear.counting-subspaces, slug: proof-orbit-stabiliser-with-a-block-triangular-stabiliser, idea: "GL_n is transitive on k-subspaces and the stabiliser of one is the block upper triangular group, whose order is read off its blocks"}
+      - {of: grp.linear.special-linear-group, slug: proof-determinant-and-a-diagonal-section, idea: "the determinant is multiplicative and a -> diag(a, 1, ..., 1) is a homomorphism splitting it"}
+      - {of: grp.linear.aut-of-elementary-abelian, slug: proof-additive-maps-are-linear-over-the-prime-field, idea: "an additive map commutes with multiplication by integers, hence by elements of F_p"}
+    false_statements:
+      - {id: grp.linear.false-gl-is-sl-times-scalars, gist: "GL_n(F) is the direct product of SL_n(F) and the group of scalar matrices", witness: "GL_2(F_3): the scalar matrix -I lies in SL_2(F_3), so the product is SL_2(F_3) itself; it holds over F_q exactly when gcd(n, q-1) = 1"}
+      - {id: grp.linear.false-gl-isomorphic-to-sl-times-units, gist: "GL_n(F_q) is isomorphic to SL_n(F_q) x C_{q-1}", witness: "GL_2(F_3): its centre has order 2, while SL_2(F_3) x C_2 has centre of order 4"}
+      - {id: grp.linear.false-transitive-on-pairs-of-vectors, gist: "GL_n(F) acts transitively on the ordered pairs of distinct non-zero vectors", witness: "F_3^2: the pair (e_1, 2e_1) cannot go to (e_1, e_2); over F_2 the statement is true"}
+      - {id: grp.linear.false-subspaces-counted-by-binomials, gist: "the number of k-dimensional subspaces of F_q^n is the binomial coefficient n choose k", witness: "F_2^2 has 3 one-dimensional subspaces"}
+      - {id: grp.linear.false-order-of-gl-without-the-power-of-q, gist: "|GL_n(F_q)| = (q^n - 1)(q^{n-1} - 1)...(q - 1)", witness: "n = 2, q = 2: the formula gives 3 and the group has order 6; the factor q^{n(n-1)/2} is missing"}
+    examples:
+      - "GL_2(F_2) is S_3, by its action on the three non-zero vectors"
+      - "orders: GL_2(F_3) 48, GL_2(F_4) 180, GL_2(F_5) 480, GL_3(F_2) 168, GL_3(F_3) 11232, GL_4(F_2) 20160"
+      - "F_2^3 has 7 lines and 7 planes; F_3^3 has 13 and 13; F_2^4 has 15 lines, 35 planes, 15 solids"
+      - "Aut(C_2 x C_2) = S_3 and |Aut(C_3 x C_3)| = 48"
+      - "non-example: the integer matrices with non-zero determinant are not a group; GL_n(Z) is the set with determinant 1 or -1"
+    exercise_themes:
+      - "orders of GL_n(F_q) and SL_n(F_q) for small n and q, with prime factorisations; the p-part is q^{n(n-1)/2}"
+      - "count 2 x 2 and 3 x 3 matrices over F_q of each rank; count the singular ones"
+      - "numbers of subspaces: lines, planes, complete flags; the symmetry between k and n-k; what the formula becomes as q tends to 1"
+      - "the number of complements of a k-dimensional subspace is q^{k(n-k)}"
+      - "an explicit isomorphism GL_2(F_2) -> S_3, and the image of each matrix"
+      - "the determinant splits: complements of SL_n(F) in GL_n(F), and when GL_n(F_q) is SL_n(F_q) times the scalars"
+      - "stabilisers of a non-zero vector, of a line, of a k-subspace: order and block shape"
+      - "Aut(C_p^n) = GL_n(F_p); the number of subgroups of order p^k of C_p^n; automorphisms of C_3 x C_3 of order 2"
+      - "true or false: GL_n(F) is abelian only for n = 1; SL_n(F_2) = GL_n(F_2); SL_n(F) has index 2 in GL_n(F) only when |F| = 3"
+      - "the proportion of invertible matrices among all n x n matrices over F_q, and its limit as n grows"
+      - "permutation matrices embed S_n in GL_n(F); every finite group embeds in some GL_n(F) (needs Cayley's theorem)"
+      - "GL_n over Z/m: the order of GL_2(Z/4), GL_2(Z/6), GL_2(Z/9) (needs the Chinese remainder theorem)"
+      - "the order of a Sylow p-subgroup of GL_n(F_q) and a subgroup of that order (needs the Sylow theorems)"
+      - "find the flaw: a count of GL_2(F_q) that removes the matrices with a zero row instead of those with dependent rows"
+      - "order the lines of the basis count, with one line that does not belong"
+      - "explore: the number of elements of order 2 in GL_2(F_q), for q odd and for q even"
+      - "the number of pairs of commuting elements of GL_2(F_q), from the number of conjugacy classes (needs orbit counting)"
+    techniques: [tech.count-ordered-bases, tech.orbit-stabiliser-count, tech.count-two-ways, tech.split-a-surjection, tech.identify-by-a-faithful-action]
+
+  - slug: centres-and-projective-groups
+    title: Scalar matrices, centres and the projective groups
+    hard: false
+    assumes: [grp.linear.general-linear-group, grp.linear.special-linear-group, grp.linear.order-of-gl, grp.linear.order-of-sl, grp.cosets.centre, grp.cosets.quotient-group, grp.homs.first-isomorphism, grp.homs.third-isomorphism, grp.homs.inner-automorphisms, grp.foundations.cyclic-by-counting]
+    pair: "SL_2(F_3), whose centre is {I, -I}, beside SL_3(F_3), whose centre is trivial because 1 is the only cube root of 1 in F_3"
+    statements:
+      - {id: grp.linear.centre-of-gl, kind: theorem, gist: "the centre of GL_n(F) is the group of non-zero scalar matrices, and the centre of SL_n(F) is the group of scalar matrices a I with a^n = 1; over F_q the latter is cyclic of order gcd(n, q-1)"}
+      - {id: grp.linear.centraliser-of-elementary-matrices, kind: theorem, gist: "a matrix that commutes with every x_ij(1) is scalar; so the centraliser of SL_n(F) in the ring of all matrices is the scalars"}
+      - {id: grp.linear.projective-groups, kind: definition, gist: "PGL_n(F) = GL_n(F)/Z(GL_n(F)) and PSL_n(F) = SL_n(F)/Z(SL_n(F)); |PGL_n(F_q)| = |SL_n(F_q)| = |GL_n(F_q)|/(q-1) and |PSL_n(F_q)| = |SL_n(F_q)| / gcd(n, q-1)"}
+      - {id: grp.linear.psl-inside-pgl, kind: theorem, gist: "PSL_n(F) is the image of SL_n(F) in PGL_n(F), a normal subgroup with quotient F^*/(F^*)^n; they are equal iff every element of F is an n-th power; over F_q the index is gcd(n, q-1)"}
+      - {id: grp.linear.projective-groups-centreless, kind: theorem, gist: "for n >= 2 the centres of PGL_n(F) and of PSL_n(F) are trivial: a matrix that commutes with every element of SL_n(F) up to scalars is scalar"}
+      - {id: grp.linear.kernel-on-lines, kind: theorem, gist: "a matrix maps every line through 0 to itself iff it is scalar; so PGL_n(F) acts faithfully on P^{n-1}(F)"}
+    proofs:
+      - {of: grp.linear.centre-of-gl, slug: proof-commute-with-elementary-matrices, idea: "comparing A x_ij(1) with x_ij(1) A entry by entry forces the off-diagonal entries to vanish and the diagonal ones to agree"}
+      - {of: grp.linear.centre-of-gl, slug: proof-a-central-matrix-preserves-every-line, idea: "each line is the fixed space of some unipotent matrix with a single Jordan block; a central matrix preserves that fixed space, so every vector is an eigenvector, and then all eigenvalues agree"}
+      - {of: grp.linear.psl-inside-pgl, slug: proof-determinant-modulo-nth-powers, idea: "the determinant of a scalar a I is a^n, so det induces a homomorphism PGL_n(F) -> F^*/(F^*)^n whose kernel is the image of SL_n(F)"}
+      - {of: grp.linear.projective-groups-centreless, slug: proof-a-scalar-multiple-of-a-unipotent-matrix, idea: "if g x g^-1 = c x for a transvection x then c x is unipotent, so c = 1; hence g commutes with all transvections"}
+      - {of: grp.linear.kernel-on-lines, slug: proof-eigenvectors-with-different-eigenvalues-add-badly, idea: "if u and v are eigenvectors with different eigenvalues then u + v is not an eigenvector"}
+    false_statements:
+      - {id: grp.linear.false-psl-equals-pgl, gist: "PSL_n(F_q) = PGL_n(F_q), since SL_n maps onto GL_n modulo scalars", witness: "n = 2, q = 3: PSL_2(F_3) has order 12 and PGL_2(F_3) has order 24"}
+      - {id: grp.linear.false-sl-isomorphic-to-pgl, gist: "SL_n(F_q) and PGL_n(F_q) have the same order, so they are isomorphic", witness: "SL_2(F_3) has one element of order 2 and PGL_2(F_3), which is S_4, has nine"}
+      - {id: grp.linear.false-sl-is-psl-times-centre, gist: "SL_n(F) is isomorphic to PSL_n(F) x Z(SL_n(F))", witness: "SL_2(F_3) is not A_4 x C_2: it has a single element of order 2"}
+      - {id: grp.linear.false-pgl-is-psl-times-cyclic, gist: "PGL_n(F_q) is isomorphic to PSL_n(F_q) x C_d with d = gcd(n, q-1)", witness: "PGL_2(F_3) = S_4 has trivial centre, A_4 x C_2 does not"}
+      - {id: grp.linear.false-centre-of-sl-has-order-n, gist: "the centre of SL_n(F_q) has order n", witness: "SL_2(F_2) and SL_3(F_3) have trivial centre; the order is gcd(n, q-1)"}
+    examples:
+      - "centres: SL_2(F_5) order 2, SL_3(F_4) order 3, SL_3(F_7) order 3, SL_4(F_5) order 4, SL_4(F_3) order 2, SL_6(F_7) order 6"
+      - "orders of PSL_2(F_q) for q = 2, 3, 4, 5, 7, 8, 9, 11: 6, 12, 60, 60, 168, 504, 360, 660"
+      - "PGL_2(R) contains PSL_2(R) with index 2; PGL_n(C) = PSL_n(C); PGL_3(R) = PSL_3(R)"
+      - "Inn(GL_n(F)) is PGL_n(F)"
+      - "non-example: the diagonal matrices commute with each other but are not central"
+    exercise_themes:
+      - "centre and order of GL_n, SL_n, PGL_n, PSL_n over F_q for a table of small n and q"
+      - "for which n and q is PSL_n(F_q) = PGL_n(F_q); is SL_n(F_q) = PSL_n(F_q)"
+      - "number of solutions of a^n = 1 in F_q (needs that F_q^* is cyclic)"
+      - "the centraliser in GL_n(F) of: all diagonal matrices; one diagonal matrix with distinct entries; one transvection; all permutation matrices"
+      - "PGL_n(F)/PSL_n(F) is F^*/(F^*)^n: compute it for R, C, Q with n = 2, and for F_q"
+      - "the centre of PGL_n(F) and of PSL_n(F) is trivial"
+      - "true or false: SL_2(F_q) is isomorphic to PGL_2(F_q) for q odd; for q even"
+      - "the subgroup SL_n(F) Z of GL_n(F): its index, and when it is everything"
+      - "a matrix preserving every line is scalar; a matrix preserving every hyperplane is scalar"
+      - "the centre of the group of upper triangular matrices, over F_2 and over larger fields"
+      - "scalar matrices in SL_n(R), SL_n(C), SL_n(Q)"
+      - "G/Z(G) for G = GL_2(F_3) and SL_2(F_3) identified with S_4 and A_4 (needs the action on four lines)"
+      - "find the flaw: a proof that Z(SL_n) = Z(GL_n) cap SL_n which only shows one inclusion"
+      - "order the lines of the entrywise proof"
+      - "explore: among SL_n(F_q), PGL_n(F_q) and PSL_n(F_q) x C_d with n q <= 12, which are isomorphic"
+      - "the group GL_n(F)/SL_n(F) Z and the homomorphisms from PGL_n(F_q) to abelian groups"
+    techniques: [tech.commute-with-a-generating-set, tech.every-vector-an-eigenvector, tech.first-isomorphism-and-count, tech.compare-invariants, tech.determinant-as-an-invariant]
+
+  - slug: transvections
+    title: Transvections and why they generate SL_n
+    hard: true
+    assumes: [grp.linear.special-linear-group, grp.linear.centre-of-gl, grp.linear.regular-action-on-bases, grp.solvable.commutator, grp.solvable.derived-subgroup, grp.foundations.generated-subgroup, grp.cosets.normal-subgroup]
+    pair: "in SL_2(F_5) the matrix diag(2, 3) is a product of four elementary matrices, beside SL_2(Z), where the Euclidean algorithm on the first column writes any matrix as a product of the two elementary matrices x_12(1), x_21(1) and their inverses"
+    statements:
+      - {id: grp.linear.transvection, kind: definition, gist: "a transvection is a linear map v -> v + f(v) u with u a non-zero vector and f a non-zero linear form with f(u) = 0; equivalently a non-identity map fixing a hyperplane pointwise and acting trivially on the quotient by it; the x_ij(a) with a non-zero are transvections"}
+      - {id: grp.linear.elementary-matrix-relations, kind: theorem, gist: "x_ij(a) x_ij(b) = x_ij(a+b); [x_ij(a), x_jk(b)] = x_ik(ab) for i, j, k distinct; x_ij(a) and x_kl(b) commute when j differs from k and i from l"}
+      - {id: grp.linear.transvections-generate, kind: theorem, gist: "SL_n(F) is generated by the elementary matrices x_ij(a), hence by transvections"}
+      - {id: grp.linear.row-reduction-in-gl, kind: theorem, gist: "every A in GL_n(F) is a product of elementary matrices x_ij(a) and the matrix diag(1, ..., 1, det A)"}
+      - {id: grp.linear.transvections-conjugate, kind: theorem, gist: "all transvections are conjugate in GL_n(F); they are conjugate in SL_n(F) when n >= 3; in SL_2(F) the classes of transvections correspond to F^*/(F^*)^2"}
+      - {id: grp.linear.sl-perfect, kind: theorem, gist: "SL_n(F) is its own derived subgroup, except SL_2(F_2) and SL_2(F_3); the derived subgroup of GL_n(F) is SL_n(F), except for GL_2(F_2)"}
+      - {id: grp.linear.sl2-over-the-integers, kind: theorem, gist: "SL_2(Z) is generated by x_12(1) and x_21(1); reduction modulo m maps SL_2(Z) onto SL_2(Z/m)"}
+    proofs:
+      - {of: grp.linear.transvections-generate, slug: proof-row-reduce-without-swaps-or-scalings, idea: "elementary operations of the third kind bring a matrix of determinant 1 to the identity; a swap up to sign and a scaling diag(a, a^-1) are themselves products of such operations"}
+      - {of: grp.linear.transvections-generate, slug: proof-move-a-vector-and-induct-on-dimension, idea: "transvections act transitively on non-zero vectors, in at most two steps; after moving the image of e_1 back, what is left fixes e_1 and induces an element of SL_{n-1} on the quotient"}
+      - {of: grp.linear.transvections-conjugate, slug: proof-adapt-a-basis-to-the-transvection, idea: "choose a basis starting with u and with the remaining vectors of ker f placed so that the matrix is x_12(1); the freedom left in the basis decides the question in SL_n"}
+      - {of: grp.linear.sl-perfect, slug: proof-a-transvection-is-a-commutator, idea: "for n >= 3 the relation [x_ij(a), x_jk(1)] = x_ik(a); for n = 2 the commutator of diag(a, a^-1) with x_12(b) is x_12 of a non-zero multiple of b once a^2 is not 1, which needs more than three elements in F"}
+      - {of: grp.linear.sl2-over-the-integers, slug: proof-euclidean-algorithm-on-a-column, idea: "multiplying by powers of the two generators performs division with remainder on the first column until it is (1, 0) up to sign"}
+    false_statements:
+      - {id: grp.linear.false-sl2-always-perfect, gist: "SL_2(F) is perfect for every field F", witness: "SL_2(F_2) = S_3, with derived subgroup of index 2, and SL_2(F_3), with derived subgroup Q_8 of index 3"}
+      - {id: grp.linear.false-transvections-conjugate-in-sl2, gist: "any two transvections are conjugate in SL_2(F)", witness: "x_12(1) and x_12(-1) in SL_2(F_3): conjugating by a matrix of determinant 1 multiplies the entry by a square; the same pair works in SL_2(R)"}
+      - {id: grp.linear.false-product-of-transvections-is-a-transvection, gist: "the product of two transvections is a transvection or the identity", witness: "x_12(1) x_21(1) over F_2 has order 3"}
+      - {id: grp.linear.false-unipotent-is-a-transvection, gist: "every matrix all of whose eigenvalues are 1 is a transvection or the identity", witness: "the 3 x 3 Jordan block over F_2: its fixed space is a line, not a plane"}
+      - {id: grp.linear.false-two-transvections-generate-sl2, gist: "x_12(1) and x_21(1) generate SL_2(F) for every field F", witness: "F_4: they generate SL_2(F_2), of order 6, inside SL_2(F_4), of order 60"}
+      - {id: grp.linear.false-derived-subgroup-of-gl2-f2, gist: "the derived subgroup of GL_n(F) is always SL_n(F)", witness: "GL_2(F_2) = SL_2(F_2) = S_3, whose derived subgroup has order 3"}
+    examples:
+      - "the matrix with rows (0, 1), (-1, 0) as x_12(1) x_21(-1) x_12(1)"
+      - "diag(a, 1/a) as a product of four elementary matrices"
+      - "a matrix of SL_3(F_2) reduced to the identity step by step"
+      - "SL_n(F_q) contains (q^n - 1)(q^{n-1} - 1)/(q - 1) transvections: 3 in SL_2(F_2), 8 in SL_2(F_3), 21 in SL_3(F_2)"
+      - "the Euclidean algorithm on the matrix with rows (7, 5), (4, 3)"
+      - "non-example: diag(-1, 1) is not a product of transvections; a row swap has determinant -1"
+    exercise_themes:
+      - "write given matrices of SL_2(F_5), SL_2(F_7), SL_3(F_2), SL_2(Z) as products of elementary matrices"
+      - "verify the relations among the x_ij(a); deduce that the x_{i,i+1}(a) and x_{i+1,i}(a) generate SL_n(F)"
+      - "count the transvections in SL_n(F_q); the centraliser of a transvection and its order"
+      - "conjugacy of transvections in GL_n(F), in SL_n(F) for n >= 3, and in SL_2(F) for F = F_q, R, C, Q"
+      - "the derived subgroups of SL_2(F_2), SL_2(F_3), GL_2(F_2), GL_2(F_3), computed by hand"
+      - "SL_n(F) is perfect outside the two exceptions; every homomorphism from GL_n(F) to an abelian group factors through the determinant"
+      - "the homomorphisms from GL_n(F_q) to C_m, and the number of subgroups of GL_n(F_q) containing SL_n(F_q)"
+      - "the subgroup generated by x_12(1) and x_21(1) over F_p, over F_{p^2}, over Z"
+      - "SL_2(Z) -> SL_2(Z/m) is onto; GL_2(Z) -> GL_2(Z/m) is not, for m = 5"
+      - "true or false: every element of SL_2(F_3) is a product of at most two transvections; the transvections of SL_2(F_q) together with 1 form a subgroup"
+      - "a transvection has order p in characteristic p and infinite order in characteristic 0; the transvections with a fixed hyperplane and direction form a group isomorphic to F"
+      - "the q + 1 Sylow p-subgroups of SL_2(F_q) and the transvections in each (needs the Sylow theorems)"
+      - "find the flaw: a row reduction that uses a row swap inside SL_n"
+      - "order the lines: moving a vector by at most two transvections"
+      - "explore: the least number of transvections needed for each element of SL_2(F_3) and SL_2(F_5)"
+      - "a normal subgroup of GL_n(F) containing one transvection contains SL_n(F)"
+      - "SL_n(F) is generated by its elements of order p when F has characteristic p; two explicit generators of SL_2(F_p) and of SL_3(F_2)"
+    techniques: [tech.row-reduce, tech.find-a-transvection, tech.commutator-expansion, tech.adapt-a-basis, tech.euclidean-algorithm, tech.check-on-generators]
+
+  - slug: projective-line
+    title: PGL_2 acting on the projective line
+    hard: false
+    assumes: [grp.linear.projective-groups, grp.linear.kernel-on-lines, grp.linear.psl-inside-pgl, grp.actions.action, grp.actions.orbit-stabiliser, grp.actions.stabilisers-conjugate, grp.actions.orbit-counting, grp.permutations.sign]
+    pair: "PGL_2(F_3) permuting the four points 0, 1, 2, infinity in all 24 ways, beside PGL_2(F_4), of order 60, which cannot realise all 120 permutations of its five points"
+    statements:
+      - {id: grp.linear.projective-line-action, kind: definition, gist: "P^1(F) is F together with a point infinity; the matrix with rows (a, b), (c, d) acts by z -> (az + b)/(cz + d), with the usual rules for infinity; this is the action of GL_2(F) on lines of F^2, with kernel the scalars"}
+      - {id: grp.linear.pgl2-sharply-three-transitive, kind: theorem, gist: "for any two ordered triples of distinct points of P^1(F) exactly one element of PGL_2(F) maps the first to the second; hence |PGL_2(F_q)| = (q+1) q (q-1)"}
+      - {id: grp.linear.psl2-two-transitive, kind: theorem, gist: "PSL_2(F) is 2-transitive on P^1(F); its orbits on ordered triples of distinct points correspond to F^*/(F^*)^2, so it is 3-transitive iff every element of F is a square"}
+      - {id: grp.linear.cross-ratio, kind: theorem, gist: "two ordered quadruples of distinct points of P^1(F) are in the same orbit of PGL_2(F) iff they have the same cross-ratio, which can be any element of F other than 0 and 1"}
+      - {id: grp.linear.stabilisers-on-the-line, kind: theorem, gist: "in PGL_2(F) the stabiliser of infinity is the group of maps z -> az + b, the stabiliser of infinity and 0 is the group of maps z -> az, and the stabiliser of three points is trivial"}
+      - {id: grp.linear.fixed-points-of-mobius-maps, kind: theorem, gist: "a non-identity element of PGL_2(F) fixes at most two points of P^1(F); its fixed points are the eigenlines of a matrix representing it: none, one (a non-diagonalisable matrix) or two"}
+    proofs:
+      - {of: grp.linear.pgl2-sharply-three-transitive, slug: proof-send-three-points-to-zero-one-infinity, idea: "write down the map taking a, b, c to 0, 1, infinity and check that only the identity fixes 0, 1 and infinity"}
+      - {of: grp.linear.pgl2-sharply-three-transitive, slug: proof-rescale-a-basis-to-hit-the-third-line, idea: "given three distinct lines choose spanning vectors v_1, v_2 of the first two with v_1 + v_2 on the third; the choice is unique up to a common scalar"}
+      - {of: grp.linear.psl2-two-transitive, slug: proof-determinant-of-the-normalising-map, idea: "the element of PGL_2 taking one triple to another is unique, so the triples are in one PSL_2-orbit iff its determinant is a square"}
+      - {of: grp.linear.cross-ratio, slug: proof-normalise-three-of-the-four-points, idea: "the cross-ratio is the image of the fourth point under the unique map sending the first three to infinity, 0, 1"}
+      - {of: grp.linear.fixed-points-of-mobius-maps, slug: proof-fixed-points-are-roots-of-a-quadratic, idea: "z = (az + b)/(cz + d) is a quadratic equation in z, or a linear one together with the point infinity"}
+    false_statements:
+      - {id: grp.linear.false-psl2-three-transitive, gist: "PSL_2(F_q) is 3-transitive on the projective line", witness: "PSL_2(F_3), of order 12, on 4 points; it fails for every odd q"}
+      - {id: grp.linear.false-pgl2-four-transitive, gist: "PGL_2(F) is 4-transitive on the projective line", witness: "PGL_2(F_4): order 60 on 5 points; PGL_2(F_3) is 4-transitive on its 4 points, so F_4 is the smallest witness"}
+      - {id: grp.linear.false-every-mobius-map-has-a-fixed-point, gist: "every element of PGL_2(F) fixes a point of P^1(F)", witness: "z -> 1/(z+1) over F_2 permutes the three points cyclically; over R, z -> -1/z"}
+      - {id: grp.linear.false-fixing-a-point-means-diagonalisable, gist: "an element of PGL_2(F) with a fixed point is represented by a diagonalisable matrix", witness: "z -> z + 1"}
+      - {id: grp.linear.false-three-fixed-lines-means-identity-matrix, gist: "a matrix in GL_2(F) fixing three points of the projective line is the identity matrix", witness: "-I in GL_2(F_3): it is the identity only in PGL_2"}
+    examples:
+      - "the three points of P^1(F_2) and GL_2(F_2) = S_3; the four points of P^1(F_3) and PGL_2(F_3) = S_4"
+      - "cycle types on P^1(F_5) of z -> z + 1, z -> 2z, z -> -1/z and z -> 1/(z+1)"
+      - "the six values of the cross-ratio under permutations of the four points, and the homomorphism S_4 -> S_3 it gives"
+      - "real Mobius maps: translations, dilations, the inversion"
+      - "non-example: z -> z^2 is not induced by a matrix"
+    exercise_themes:
+      - "compute the action of given matrices on P^1(F_5) and P^1(F_7): images, fixed points, cycle type"
+      - "find the map sending three given points to three given points, over F_7 and over R"
+      - "the order of PGL_2(F_q) from sharp 3-transitivity, compared with the count of matrices"
+      - "the orbits of PSL_2(F_q) on triples of distinct points, for q odd and q even"
+      - "cross-ratio: compute it, its six values, the special values with fewer than six, and the kernel V_4 of S_4 -> S_3"
+      - "stabiliser of a point, of two points, of a set of two points: orders and structure"
+      - "elements of PGL_2(F_q) with exactly 0, 1, 2 fixed points: count each kind and check that the average number of fixed points is 1"
+      - "involutions of PGL_2(F_q): how many fix two points, how many fix none"
+      - "the image of PGL_2(F_q) in S_{q+1}: is it inside A_{q+1}? is the image of PSL_2(F_q)?"
+      - "true or false: an element of PGL_2(F_q) of order p fixes exactly one point; an element of order dividing q+1 fixes none"
+      - "a sharply 3-transitive group of degree n has order n(n-1)(n-2); a sharply 2-transitive one n(n-1)"
+      - "the subgroup of PGL_2(F_q) fixing a point of P^1(F_{q^2}) not in P^1(F_q) is cyclic of order q+1"
+      - "find the flaw: a proof of 3-transitivity of PSL_2(F_q) that rescales by a non-square"
+      - "order the lines of the basis-rescaling proof"
+      - "explore: cycle types of all elements of PGL_2(F_7) on 8 points, grouped by order"
+      - "PGL_2(F_5) acting on 6 points is a subgroup of S_6 of index 6 that fixes no point (needs the classification of transitive actions)"
+    techniques: [tech.normalise-by-transitivity, tech.orbit-stabiliser-count, tech.count-fixed-points, tech.identify-by-a-faithful-action, tech.determinant-as-an-invariant]
+
+  - slug: projective-space
+    title: PGL_n acting on points, lines and frames of projective space
+    hard: false
+    assumes: [grp.linear.kernel-on-lines, grp.linear.regular-action-on-bases, grp.linear.counting-subspaces, grp.linear.transvection, grp.linear.pgl2-sharply-three-transitive, grp.actions.orbit-stabiliser, grp.actions.equivariant-map, grp.actions.orbit-counting, grp.permutations.primitive-group, grp.zoo.s4]
+    pair: "the Fano plane P^2(F_2), with 7 points and 7 lines and the group GL_3(F_2) of order 168, beside the projective line P^1(F_2), with 3 points and the group S_3"
+    statements:
+      - {id: grp.linear.projective-space-action, kind: definition, gist: "P^{n-1}(F) is the set of lines through 0 in F^n; PGL_n(F) acts faithfully on it; over F_q it has (q^n - 1)/(q - 1) points"}
+      - {id: grp.linear.sl-two-transitive-on-points, kind: theorem, gist: "for n >= 2, SL_n(F) acts 2-transitively on the points of P^{n-1}(F); in particular the action is primitive"}
+      - {id: grp.linear.collinear-triples, kind: theorem, gist: "for n >= 3, PGL_n(F) has exactly two orbits on ordered triples of distinct points, the collinear and the non-collinear ones; so the action is not 3-transitive"}
+      - {id: grp.linear.point-stabiliser-structure, kind: theorem, gist: "the stabiliser in GL_n(F) of the point <e_1> is the group of block matrices with rows (a, u), (0, A); the matrices with a = 1 and A = I form an abelian normal subgroup isomorphic to F^{n-1}, consisting of the identity and the transvections v -> v + f(v) e_1"}
+      - {id: grp.linear.projective-frames, kind: theorem, gist: "PGL_n(F) acts simply transitively on ordered projective frames: (n+1)-tuples of points any n of which span F^n"}
+      - {id: grp.linear.points-and-hyperplanes, kind: theorem, gist: "A -> the inverse transpose of A exchanges the action on points with the action on hyperplanes; each element fixes as many hyperplanes as points; the two actions are equivalent iff n = 2"}
+      - {id: grp.linear.fano-plane, kind: theorem, gist: "GL_3(F_2), of order 168, is the group of all permutations of the 7 points of P^2(F_2) that map lines to lines"}
+    proofs:
+      - {of: grp.linear.sl-two-transitive-on-points, slug: proof-extend-to-a-basis-and-fix-the-determinant, idea: "two distinct points give two independent vectors; extend both pairs to bases, map one basis to the other, and rescale one basis vector to make the determinant 1"}
+      - {of: grp.linear.projective-frames, slug: proof-rescale-the-basis-vectors, idea: "the first n points give a basis up to scaling each vector; the last point fixes the scalings up to a common factor"}
+      - {of: grp.linear.fano-plane, slug: proof-a-collineation-is-additive, idea: "a permutation of the non-zero vectors of F_2^3 preserving the triples {x, y, x+y} is additive once 0 is sent to 0"}
+      - {of: grp.linear.fano-plane, slug: proof-count-ordered-triangles, idea: "a collineation fixing three non-collinear points fixes all seven, so there are at most 7 x 6 x 4 = 168 collineations"}
+      - {of: grp.linear.points-and-hyperplanes, slug: proof-eigenlines-of-a-matrix-and-of-its-transpose, idea: "fixed points are eigenlines of A and fixed hyperplanes are eigenlines of the transpose, and the eigenspaces have equal dimensions; for n >= 3 a point stabiliser fixes no hyperplane"}
+      - {of: grp.linear.collinear-triples, slug: proof-reduce-to-a-line-or-a-frame-of-a-plane, idea: "a non-collinear triple extends to part of a basis; a collinear triple lies on a line whose stabiliser induces all of PGL_2 on it"}
+    false_statements:
+      - {id: grp.linear.false-pgl3-three-transitive, gist: "PGL_n(F) is 3-transitive on the points of projective space", witness: "PGL_3(F_2): order 168, fewer than the 7 x 6 x 5 = 210 ordered triples"}
+      - {id: grp.linear.false-points-and-lines-equivalent, gist: "the actions of GL_3(F_2) on the 7 points and on the 7 lines of the Fano plane are equivalent", witness: "the stabiliser of a point has orbits of sizes 3 and 4 on the lines, so it fixes no line"}
+      - {id: grp.linear.false-sl-faithful-on-points, gist: "SL_n(F) acts faithfully on the points of projective space", witness: "-I in SL_2(F_3)"}
+      - {id: grp.linear.false-point-stabiliser-is-smaller-gl, gist: "the stabiliser of a point of P^{n-1}(F_q) in GL_n(F_q) is isomorphic to GL_{n-1}(F_q)", witness: "n = 2, q = 2: the stabiliser has order 2 and GL_1(F_2) is trivial"}
+      - {id: grp.linear.false-same-fixed-points-means-equivalent, gist: "two actions of a group in which every element has the same number of fixed points are equivalent", witness: "GL_3(F_2) on points and on lines of the Fano plane"}
+    examples:
+      - "the Fano plane: points, lines, and the stabiliser of a point, of order 24 and isomorphic to S_4"
+      - "the two classes of subgroups S_4 in GL_3(F_2): point stabilisers and line stabilisers"
+      - "P^2(F_3): 13 points, 13 lines, 4 points on each line; P^3(F_2): 15 points, 35 lines, 15 planes"
+      - "an element of order 7 in GL_3(F_2) permutes the 7 points in one cycle"
+      - "non-example: three collinear points cannot be moved to three non-collinear ones"
+    exercise_themes:
+      - "count points, lines, planes, incident point-line pairs and complete flags of P^{n-1}(F_q) for small n and q"
+      - "2-transitivity of SL_n(F) on points; orbits of PGL_n(F) on triples, and on pairs of lines of P^3"
+      - "order and structure of the stabiliser of a point, of a line, of a flag in GL_3(F_q)"
+      - "the stabiliser of a point in GL_3(F_2) is S_4: an explicit isomorphism"
+      - "projective frames and the order of PGL_n(F_q) recovered by counting frames"
+      - "fixed points of an element are its eigenlines: count the fixed points of given matrices in GL_3(F_2), GL_3(F_3)"
+      - "check that the average number of fixed points is 1, and that the average of its square is 2, for GL_3(F_2) on 7 points"
+      - "cycle types on the 7 points of elements of GL_3(F_2) of each order 1, 2, 3, 4, 7"
+      - "the actions on points and on hyperplanes: same fixed point counts, not equivalent for n >= 3"
+      - "collineations of the Fano plane are linear; the number of ways to label the Fano plane"
+      - "true or false: the stabiliser of a point is a maximal subgroup; the stabiliser of a point acts transitively on the remaining points; on the lines through the point"
+      - "the transvections fixing a given point in the sense of the theorem: an abelian normal subgroup of the stabiliser, and its conjugates generate SL_n(F)"
+      - "the image of GL_3(F_2) in S_7 lies in A_7; index and number of conjugates"
+      - "find the flaw: a proof of 3-transitivity that extends three points to a basis"
+      - "order the lines of the triangle count"
+      - "explore: the orbits of the stabiliser of a line of P^3(F_2) on the 35 lines"
+      - "over F_q with q not prime there are collineations not induced by matrices: the Frobenius map on P^2(F_4)"
+    techniques: [tech.extend-to-a-basis, tech.orbit-stabiliser-count, tech.count-fixed-points, tech.normalise-by-transitivity, tech.duality-by-transpose]
+
+  - slug: borel-and-bruhat
+    title: Triangular matrices, flags and the Bruhat decomposition
+    hard: true
+    assumes: [grp.linear.general-linear-group, grp.linear.order-of-gl, grp.linear.regular-action-on-bases, grp.linear.transvection, grp.linear.sl-two-transitive-on-points, grp.cosets.product-formula, grp.cosets.normaliser, grp.products.internal-semidirect-product, grp.products.wreath-product, grp.sylow.sylow-of-gl, grp.sylow.counting, grp.permutations.generators-of-sn]
+    pair: "GL_2(F_2) = S_3, where B has order 2 and the two double cosets have sizes 2 and 4, beside GL_2(F_3), where B has order 12 and the double cosets have sizes 12 and 36"
+    statements:
+      - {id: grp.linear.borel-subgroup, kind: theorem, gist: "B is the stabiliser of the standard complete flag <e_1> < <e_1, e_2> < ...; U is normal in B and B = U x| T; over F_q, |B| = (q-1)^n q^{n(n-1)/2}"}
+      - {id: grp.linear.flag-action, kind: theorem, gist: "GL_n(F) acts transitively on complete flags, so they correspond to the cosets of B; over F_q their number is the product over i = 1, ..., n of (q^i - 1)/(q - 1)"}
+      - {id: grp.linear.monomial-group, kind: theorem, gist: "the monomial matrices form a subgroup N = T x| S_n, isomorphic to the wreath product of F^* by S_n; N is the normaliser of T when F has at least three elements"}
+      - {id: grp.linear.bruhat-gl2, kind: theorem, gist: "GL_2(F) is the disjoint union of B and B w B, where w is the swap; B w B is the set of matrices with non-zero lower left entry, and each of its elements is u w b for unique u in U and b in B"}
+      - {id: grp.linear.bruhat, kind: theorem, gist: "GL_n(F) is the disjoint union of the double cosets B w B, one for each permutation matrix w"}
+      - {id: grp.linear.bruhat-cell-size, kind: theorem, gist: "over F_q, |B w B| = |B| q^{l(w)} where l(w) is the number of inversions of w; hence the sum of q^{l(w)} over S_n equals the number of complete flags"}
+      - {id: grp.linear.borel-self-normalising, kind: theorem, gist: "N_G(U) = B and N_G(B) = B in G = GL_n(F); over F_q the number of Sylow p-subgroups of GL_n(F_q) is the number of complete flags"}
+      - {id: grp.linear.parabolic-subgroups, kind: theorem, gist: "the subgroups of GL_n(F) containing B are exactly the 2^{n-1} stabilisers of the subflags of the standard flag (block upper triangular groups)"}
+    proofs:
+      - {of: grp.linear.bruhat, slug: proof-row-reduce-from-the-bottom-keeping-pivots, idea: "existence: left multiplication by B adds lower rows to higher ones and right multiplication adds earlier columns to later ones; clear each column from the lowest non-zero entry and the pivots form a permutation matrix"}
+      - {of: grp.linear.bruhat, slug: proof-ranks-of-corner-submatrices, idea: "uniqueness: the rank of the block in rows i to n and columns 1 to j does not change under B on either side, and these ranks determine a permutation matrix"}
+      - {of: grp.linear.bruhat, slug: proof-relative-position-of-two-flags, idea: "double cosets of B are orbits on pairs of flags; the dimensions of V_i cap W_j jump along a permutation, and a basis adapted to both flags shows the permutation is the only invariant"}
+      - {of: grp.linear.bruhat-cell-size, slug: proof-intersect-b-with-its-conjugate, idea: "|B w B| = |B|^2 / |B cap w B w^-1|, and the intersection loses one factor q for each inversion"}
+      - {of: grp.linear.borel-self-normalising, slug: proof-recover-the-flag-from-the-subgroup, idea: "the standard flag is the only complete flag fixed by U: its terms are forced by the fixed vectors of U on successive quotients; a normaliser of U permutes the flags fixed by U"}
+      - {of: grp.linear.parabolic-subgroups, slug: proof-a-double-coset-brings-its-simple-reflections, idea: "a subgroup containing B is a union of double cosets; if it contains B w B it contains B s B for each adjacent transposition s in a shortest word for w, and the s it contains determine it"}
+      - {of: grp.linear.bruhat-gl2, slug: proof-two-orbits-on-pairs-of-points, idea: "B is the stabiliser of infinity on the projective line and is transitive on the other points, so there are two double cosets"}
+    false_statements:
+      - {id: grp.linear.false-double-cosets-multiply, gist: "(B w B)(B w' B) = B w w' B", witness: "GL_2(F_2) with w = w' the swap: the product of B w B with itself is the whole group, not B"}
+      - {id: grp.linear.false-lu-decomposition, gist: "every invertible matrix is a product LU of a lower triangular and an upper triangular matrix", witness: "the 2 x 2 swap matrix: the top left entry of LU is a product of two non-zero numbers"}
+      - {id: grp.linear.false-normaliser-of-torus-over-f2, gist: "the normaliser of the diagonal subgroup is the monomial group over every field", witness: "over F_2 the diagonal subgroup is trivial and its normaliser is all of GL_n(F_2)"}
+      - {id: grp.linear.false-double-cosets-equal-size, gist: "all double cosets B w B have the same number of elements", witness: "GL_2(F_2): sizes 2 and 4"}
+      - {id: grp.linear.false-borel-is-maximal, gist: "B is a maximal subgroup of GL_n(F)", witness: "GL_3(F_2): B has order 8 and lies in the stabiliser of a point, of order 24; for n = 2 the statement is true"}
+    examples:
+      - "the six double cosets of GL_3(F_2), of sizes 8, 16, 16, 32, 32, 64"
+      - "a 3 x 3 matrix over F_5 reduced to b w b', and its permutation read from corner ranks"
+      - "the big cell: matrices whose lower left corner minors are all non-zero"
+      - "1 + 2q + 2q^2 + q^3 = (1 + q)(1 + q + q^2), the flag count for n = 3"
+      - "the four subgroups of GL_3(F_q) containing B"
+      - "non-example: the swap matrix has no LU decomposition"
+    exercise_themes:
+      - "write given matrices of GL_2(F_5), GL_3(F_2), GL_3(F_3) in the form b w b'"
+      - "find the permutation of a matrix from the ranks of its corner blocks, without reducing"
+      - "sizes of all double cosets for n = 2, 3, 4 and the identity for the sum of q^{l(w)}"
+      - "the number of complete flags and of Sylow p-subgroups of GL_n(F_q) (needs the Sylow theorems)"
+      - "B = U x| T, B/U = T, the derived subgroup of B is U when F has more than two elements, B is solvable (needs the derived series)"
+      - "B cap w B w^-1 for each w in S_3, and its order"
+      - "a matrix is LU with L lower and U upper triangular iff its leading principal minors are all non-zero; count such matrices over F_q"
+      - "the monomial group as a wreath product; the normaliser of T; N cap B = T"
+      - "the cosets of B are the complete flags; the double cosets are the orbits of GL_n on pairs of flags; for n = 2 this is 2-transitivity on the projective line"
+      - "(B s B)(B s B) = B together with B s B for an adjacent transposition s; (B s B)(B w B) when l(sw) > l(w)"
+      - "the subgroups between B and GL_3(F_q): four of them, with orders"
+      - "true or false: U w B = B w B; B w B = B w^-1 B; B w B is a subgroup only for w = 1"
+      - "N_G(U) = B and N_G(B) = B; B is the normaliser of a Sylow p-subgroup, and what the theorem on normalisers of Sylow normalisers says here"
+      - "find the flaw: a uniqueness proof that compares pivots after using a row swap"
+      - "order the lines of the reduction algorithm"
+      - "explore: the Bruhat decomposition of SL_2(F_q) and of PGL_2(F_q), and the count q + 1 = |G : B|"
+      - "the cells of the flag set: the orbit of U on the flag w B has q^{l(w)} elements"
+      - "B is a maximal subgroup of GL_2(F) (needs primitive actions)"
+    techniques: [tech.row-reduce, tech.rank-as-an-invariant, tech.double-cosets-as-orbits-on-pairs, tech.orbit-stabiliser-count, tech.adapt-a-basis, tech.recover-the-geometry-from-the-subgroup]
+
+# __MORE__

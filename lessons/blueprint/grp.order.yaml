@@ -1,0 +1,589 @@
+# Blueprint of the cluster grp.order.
+#
+# Planned from the mathematics. Every finite witness below that names a group of order
+# at most 24 was checked by brute force when this file was written (subgroup counts,
+# modularity, distributivity, chain lengths, lattice isomorphisms); the writing session
+# must still assert each one in a check script.
+#
+# The cluster has depends_on: [] in clusters.yaml, and its order-theoretic statements
+# need nothing from group theory. The statements that tie it to groups assume anchors of
+# grp.foundations, grp.cosets and grp.homs, and three of them reach further
+# (grp.products.goursat, grp.pgroups.maximal-subgroups, grp.abelian.finitely-generated-structure);
+# each lesson's `assumes` says which.
+
+cluster: grp.order
+title: Sets, order and lattices behind group theory
+route:
+
+  - slug: sets-families-multisets
+    title: Sets, maps, families, multisets and relations
+    hard: false
+    assumes: []
+    pair: "The cycle type of (1 2)(3 4) in S_5, written as the multiset {2, 2, 1}, beside the orders of the composition factors of C_12, the multiset {2, 2, 3}: in both the order of listing is forgotten and repetition is kept."
+    statements:
+      - {id: grp.order.family, kind: definition, gist: "an indexed family (x_i) is a map from the index set; the Cartesian product of a family of sets is the set of families with x_i in X_i; projections; a family is not the set of its members"}
+      - {id: grp.order.multiset, kind: definition, gist: "a multiset on X is a multiplicity function X -> N; a finite multiset of size n is equally an n-tuple up to reordering"}
+      - {id: grp.order.multiset-as-orbit, kind: theorem, gist: "two n-tuples are reorderings of one another iff they have the same multiplicity function; so multisets of size n on X are the orbits of S_n on X^n, and on a k-element set there are C(n+k-1, n) of them"}
+      - {id: grp.order.binary-relation, kind: definition, gist: "a relation from X to Y is a subset of X x Y; converse and composite; reflexive, symmetric, antisymmetric, transitive; a map is a relation that is total and single-valued"}
+      - {id: grp.order.image-and-preimage, kind: theorem, gist: "preimage commutes with every union, intersection and complement; image commutes with unions and satisfies f(A cap B) subset f(A) cap f(B), with equality for all A, B iff f is injective"}
+      - {id: grp.order.one-sided-inverses, kind: theorem, gist: "a map from a non-empty set has a left inverse iff it is injective, a right inverse iff it is surjective, and a two-sided inverse iff it is bijective; the two-sided inverse is unique"}
+      - {id: grp.order.finite-injective-iff-surjective, kind: theorem, gist: "for a map between finite sets of the same size, injective, surjective and bijective are equivalent"}
+    proofs:
+      - {of: grp.order.multiset-as-orbit, slug: proof-match-the-fibres, idea: "equal multiplicities mean the fibres of the two tuples over each value have equal size; a bijection fibre by fibre is the reordering"}
+      - {of: grp.order.multiset-as-orbit, slug: proof-sort-to-a-canonical-form, idea: "fix a total order on the values that occur; each orbit contains exactly one sorted tuple, and the sorted tuple is read off from the multiplicities"}
+      - {of: grp.order.image-and-preimage, slug: proof-chase-one-element, idea: "x lies in a preimage iff f(x) lies in the set, so every Boolean statement about sets downstairs pulls back word for word; for images the existential quantifier does not commute with 'and'"}
+      - {of: grp.order.one-sided-inverses, slug: proof-send-each-value-back, idea: "a left inverse sends f(x) back to x and anything else to a fixed point; a right inverse picks one point of each fibre, which is a choice"}
+      - {of: grp.order.finite-injective-iff-surjective, slug: proof-add-up-the-fibres, idea: "the size of the domain is the sum of the sizes of the fibres; n fibres with total size n are all of size 1 iff none is empty"}
+      - {of: grp.order.finite-injective-iff-surjective, slug: proof-induct-on-the-size, idea: "remove one point and its image and apply the induction hypothesis to the restriction"}
+    false_statements:
+      - {id: grp.order.false-image-of-intersection, gist: "f(A cap B) = f(A) cap f(B) for every map f", witness: "the constant map {1, 2} -> {0} with A = {1}, B = {2}: the left side is empty and the right side is {0}"}
+      - {id: grp.order.false-injective-self-map-is-onto, gist: "an injective map from a set to itself is surjective, and a surjective one is injective", witness: "n -> 2n on Z is an injective endomorphism that is not onto; x -> px on the Prufer p-group is onto with kernel of order p"}
+      - {id: grp.order.false-left-inverse-unique, gist: "a left inverse of an injective map is unique", witness: "the inclusion {1, 2} -> {1, 2, 3} has two left inverses, sending 3 to 1 or to 2; with a smaller domain or codomain the left inverse is unique"}
+      - {id: grp.order.false-set-of-cycle-lengths, gist: "two permutations in S_n whose sets of cycle lengths agree are conjugate", witness: "(1 2) and (1 2)(3 4) in S_5 have cycle lengths 2,1,1,1 and 2,2,1, the same set {1, 2} and different multisets; for n <= 4 the partitions of n have distinct supports"}
+      - {id: grp.order.false-union-of-products, gist: "(A x B) cup (C x D) = (A cup C) x (B cup D)", witness: "A = B = {1}, C = D = {2}: two pairs on the left, four on the right; in a direct product H x K the union of H x 1 and 1 x K is not H x K"}
+      - {id: grp.order.false-composite-bijective, gist: "if g o f is bijective then f and g are bijective", witness: "f the inclusion {1} -> {1, 2} and g the constant map {1, 2} -> {1}; only 'f injective, g surjective' follows"}
+    examples:
+      - "the family (g, g) against the set {g}: a generating family may repeat, and the product of a family indexed by the empty set has exactly one element"
+      - "cycle types as multisets of cycle lengths, that is partitions of n; the five cycle types in S_4"
+      - "the multiset of element orders of C_4 and of V_4"
+      - "images and preimages under squaring on Z/12 and under the sign map S_3 -> {1, -1}"
+      - "for a homomorphism f, the set f^-1(f(H)) is H ker f: preimage of image is not the identity"
+      - "left translation x -> ax on a group is a bijection with inverse x -> a^-1 x"
+      - "non-example: 'conjugate to' as a relation on S_3 is not the graph of a map"
+      - "the relations on a set under composition form a monoid; its invertible elements are the graphs of permutations"
+    exercise_themes:
+      - "compute images and preimages of given subsets under explicit maps (squaring on Z/12, x -> 3x on Z/12, the sign map) and of subgroups under a homomorphism"
+      - "prove the preimage laws; decide which image laws hold; show f(A cap B) = f(A) cap f(B) for all A, B iff f is injective, and f(X minus A) = Y minus f(A) for all A iff f is bijective"
+      - "compute f^-1(f(A)) and f(f^-1(B)); prove f(f^-1(B)) = B cap im f; for a homomorphism prove f^-1(f(H)) = H ker f"
+      - "count maps, injections and bijections between finite sets, surjections in small cases, relations on an n-set, and the reflexive and the symmetric ones"
+      - "count multisets by stars and bars; list the multisets of size 3 on a 2-set; list the cycle types of S_5 as multisets"
+      - "find all left and all right inverses of given maps and count them; prove the cancellation forms (injective iff left cancellable, surjective iff right cancellable)"
+      - "true or false for composites: if g o f is injective, surjective or bijective, what follows for f and for g"
+      - "use 'injective iff surjective' on finite sets: a finite cancellative semigroup is a group; an injective endomorphism of a finite group is an automorphism; find where each argument breaks for Z"
+      - "families against sets: a product with an empty factor, the product over the empty index set, maps into a product as families of maps (the universal property), projections"
+      - "relations: compose and invert given relations; (R o S)^-1 = S^-1 o R^-1; which of the four properties pass to the converse, to intersections, to unions and to composites"
+      - "characterise maps among relations: R is a map iff R^-1 o R contains the identity of X and R o R^-1 lies in the identity of Y"
+      - "subsets as maps to {0, 1}: the power set has 2^n elements, is a group of exponent 2 under symmetric difference, and never receives a surjection from its set (Cantor)"
+      - "inclusion and exclusion for two and three sets; compare with the size of HK for subgroups H, K"
+      - "multiset operations: sum, union as maximum, intersection as minimum; prime factorisations as multisets, with gcd and lcm"
+      - "explore: the multiset of element orders as an invariant; compute it for every group of order 8, and find two non-isomorphic groups of order 16 on which it agrees"
+      - "find the flaw: a 'proof' that conjugacy in S_n is decided by the set of cycle lengths"
+    techniques: [tech.count-by-fibres, tech.injective-iff-surjective-on-finite-sets, tech.sort-to-a-canonical-form, tech.chase-one-element, tech.keep-the-multiplicities]
+
+  - slug: equivalence-and-partition
+    title: Equivalence relations and partitions
+    hard: false
+    assumes: [grp.order.binary-relation, grp.foundations.group, grp.foundations.subgroup]
+    pair: "Congruence modulo 3 on Z, with three classes that are the fibres of n -> n mod 3, beside conjugacy on S_3, with three classes of sizes 1, 2, 3 that are the fibres of the cycle type."
+    statements:
+      - {id: grp.order.equivalence-relation, kind: definition, gist: "a relation that is reflexive, symmetric and transitive; the class [x] of an element"}
+      - {id: grp.order.partition, kind: definition, gist: "a set of non-empty, pairwise disjoint subsets of X with union X; one partition refines another if each block lies in a block"}
+      - {id: grp.order.classes-equal-or-disjoint, kind: theorem, gist: "for an equivalence relation, [x] = [y] iff x ~ y iff [x] and [y] meet"}
+      - {id: grp.order.equivalence-and-partition, kind: theorem, gist: "sending an equivalence relation to its set of classes is a bijection onto the partitions of X, with inverse 'lie in the same block'; inclusion of relations corresponds to refinement"}
+      - {id: grp.order.kernel-of-a-map, kind: theorem, gist: "for a map f, 'f(x) = f(y)' is an equivalence relation whose classes are the non-empty fibres; every equivalence relation is the kernel of its projection"}
+      - {id: grp.order.generated-equivalence, kind: theorem, gist: "an intersection of equivalence relations is one; the smallest equivalence relation containing R relates x and y iff a finite zigzag of R-steps joins them"}
+      - {id: grp.order.counting-by-classes, kind: theorem, gist: "a finite set has as many elements as the sum of the sizes of its classes; if every class has k elements there are |X|/k classes"}
+      - {id: grp.order.equivalence-from-subset, kind: theorem, gist: "for a subset H of a group, 'x^-1 y in H' is reflexive iff e in H, symmetric iff H is closed under inverses, transitive iff H is closed under products; so it is an equivalence relation iff H is a subgroup"}
+    proofs:
+      - {of: grp.order.classes-equal-or-disjoint, slug: proof-common-element-links-the-classes, idea: "an element in both classes is related to x and to y; symmetry and transitivity then carry every element of one class into the other"}
+      - {of: grp.order.equivalence-and-partition, slug: proof-classes-are-blocks, idea: "build the two maps, relation to classes and partition to 'same block', and check that each composite is the identity"}
+      - {of: grp.order.equivalence-and-partition, slug: proof-fibres-of-a-surjection, idea: "both an equivalence relation and a partition are a surjection out of X up to renaming the target: the relation is its kernel, the partition is its set of fibres"}
+      - {of: grp.order.kernel-of-a-map, slug: proof-equality-is-an-equivalence, idea: "the three axioms for the kernel are the three axioms for equality in the target, pulled back"}
+      - {of: grp.order.generated-equivalence, slug: proof-intersect-from-above, idea: "the relations containing R include X x X, and their intersection is the smallest"}
+      - {of: grp.order.generated-equivalence, slug: proof-zigzags-from-below, idea: "'joined by a finite zigzag' is an equivalence relation containing R, and any equivalence relation containing R contains every zigzag by induction on its length"}
+      - {of: grp.order.counting-by-classes, slug: proof-disjoint-union, idea: "the classes are pairwise disjoint and cover X, so sizes add"}
+      - {of: grp.order.equivalence-from-subset, slug: proof-match-axiom-with-axiom, idea: "put x = e to read each property of the relation as a property of H, and translate back by left multiplication"}
+    false_statements:
+      - {id: grp.order.false-symmetric-transitive-reflexive, gist: "a symmetric and transitive relation is reflexive (from x ~ y and y ~ x get x ~ x)", witness: "the empty relation on a one-element set; the argument needs some y with x ~ y"}
+      - {id: grp.order.false-union-of-equivalences, gist: "the union of two equivalence relations is an equivalence relation", witness: "on {1, 2, 3} the relations with blocks {1,2},{3} and {1},{2,3}: the union has 1 ~ 2 and 2 ~ 3 but not 1 ~ 3; on a two-element set the statement is true"}
+      - {id: grp.order.false-commuting-is-transitive, gist: "'x commutes with y' is an equivalence relation on a group", witness: "S_3: (1 2) commutes with e and e commutes with (1 3), but (1 2) and (1 3) do not commute; the relation is transitive exactly when the group is abelian"}
+      - {id: grp.order.false-class-of-identity-is-subgroup, gist: "for an equivalence relation on a group, the class of the identity is a subgroup", witness: "C_3 = {e, a, a^2} with blocks {e, a} and {a^2}; nothing ties the relation to the multiplication"}
+      - {id: grp.order.false-sharing-a-power, gist: "on the non-identity elements of a group, 'the cyclic subgroups of x and y meet non-trivially' is an equivalence relation", witness: "C_6 with x of order 2, y of order 6, z of order 3: x ~ y and y ~ z but not x ~ z; no group of smaller order works, since y must have order divisible by two primes"}
+    examples:
+      - "left cosets and right cosets of {e, (1 2)} in S_3: two equivalence relations from one subgroup, with different partitions"
+      - "orbits of the rotation group of the square on its vertices and on its diagonals"
+      - "x ~ y iff x and y generate the same cyclic subgroup of C_12: classes of sizes phi(d), which add to 12"
+      - "x ~ y iff y is x or x^-1: classes of size 1 or 2"
+      - "the equivalence relation on {1,...,n} generated by i ~ s(i) for a permutation s: its classes are the cycles of s"
+      - "non-example: 'x divides y' on the positive integers (not symmetric); 'the orders of x and y have a common factor' (not transitive)"
+      - "the five partitions of a three-element set, drawn by refinement"
+    exercise_themes:
+      - "test a list of relations for each of the three properties: on Z, on a group (xy = yx; x^-1 y in a given subset; y in {x, x^-1}; equal orders; y a power of x), on subgroups (conjugate; isomorphic; one contained in the other)"
+      - "list the classes: congruence mod n, conjugacy in S_3, D_4 and Q_8, x ~ x^-1 in C_7, 'generate the same subgroup' in C_12"
+      - "independence of the axioms: for each of the eight combinations of the three properties give a relation on the smallest possible set (size 1 gives two combinations, size 2 five, size 3 all eight)"
+      - "find the flaw in the proof that symmetric and transitive imply reflexive"
+      - "count the equivalence relations on sets with up to five elements (1, 2, 5, 15, 52) and those with prescribed block sizes; the three ways to split four points into two pairs"
+      - "relations from a subset of a group: prove the axiom-by-axiom correspondence; show that 'x y^-1 in H' gives the right cosets and that the two partitions agree for every x iff H is normal"
+      - "kernels: find the fibres of given maps; show that every equivalence relation is a kernel; for a homomorphism show that the classes of its kernel relation are the cosets of the kernel subgroup"
+      - "two surjections out of X have the same kernel iff they differ by a bijection between their targets"
+      - "union, intersection and composite of two equivalence relations: settle each; show the composite is an equivalence relation iff the two commute, and translate this for cosets of H and K into HK = KH"
+      - "generated equivalence relations: the classes on Z/12 generated by x ~ x+4 and x ~ x+6; on {1,...,6} generated by i ~ s(i) for a given permutation s; prove the zigzag description"
+      - "counting by classes: pair x with x^-1 to show that a group of even order has an element of order 2 and that the number of solutions of x^2 = e has the parity of the order; the number of elements of order d is a multiple of phi(d)"
+      - "refinement: draw the equivalence relations on a 3-set and on a 4-set ordered by inclusion; show that each class of the coarser relation is a union of classes of the finer, and read off the index formula for subgroups K <= H <= G"
+      - "example hunt: an equivalence relation on a group with all classes of the same size that is not 'same left coset' or 'same right coset' of any subgroup"
+      - "explore: on the non-identity elements of a group, when is 'x and y lie in a common cyclic subgroup' transitive? test C_2 x C_4, C_6, Q_8, S_3"
+      - "restriction to a subset and products of equivalence relations; classes of 'conjugate' and of 'isomorphic' on the subgroups of S_3 and of D_4"
+      - "order the lines of the proof that classes are equal or disjoint, with two lines that do not belong"
+    techniques: [tech.partition-and-count, tech.pair-off-elements, tech.generate-from-above-and-from-below, tech.double-inclusion, tech.translate-axioms-one-by-one]
+
+  - slug: well-defined-map
+    title: Maps on classes, well-definedness and the quotient set
+    hard: false
+    assumes: [grp.order.equivalence-and-partition, grp.order.kernel-of-a-map, grp.order.one-sided-inverses, grp.foundations.group, grp.cosets.coset, grp.cosets.normal-subgroup]
+    pair: "Adding residue classes modulo 6, where any representatives give the same answer, beside 'multiplying' the left cosets of {e, (1 2)} in S_3, where (1 3) and (1 2 3) represent one coset and give two different products with (1 3)."
+    statements:
+      - {id: grp.order.quotient-set, kind: definition, gist: "the quotient set X/~ of classes and the canonical projection x -> [x]"}
+      - {id: grp.order.well-defined-map, kind: theorem, gist: "a map f on X induces a map on X/~ by [x] -> f(x) iff x ~ y implies f(x) = f(y); the induced map is then unique, has the image of f, and is injective iff ~ is exactly the kernel of f"}
+      - {id: grp.order.canonical-factorisation, kind: theorem, gist: "every map factors as a surjection onto X/ker f, a bijection onto the image, and an inclusion; so the non-empty fibres of f are in bijection with its image"}
+      - {id: grp.order.well-defined-operation, kind: theorem, gist: "a binary operation descends to X/~ iff x ~ x' and y ~ y' imply xy ~ x'y', iff ~ is compatible with multiplication on each side separately; associativity, identity, inverses and commutativity then pass to the quotient"}
+      - {id: grp.order.congruence-on-group, kind: theorem, gist: "the equivalence relations on a group compatible with its multiplication are exactly the relations 'x^-1 y in N' for N normal, and N is the class of the identity"}
+      - {id: grp.order.map-between-quotients, kind: theorem, gist: "f: X -> Y induces a map X/~ -> Y/= iff x ~ x' implies f(x) = f(x') in Y/=; for groups, a homomorphism f induces G/N -> H/M iff f(N) lies in M"}
+      - {id: grp.order.transversal, kind: definition, gist: "a transversal of an equivalence relation is a set meeting each class in exactly one element, equivalently the image of a right inverse of the projection"}
+    proofs:
+      - {of: grp.order.well-defined-map, slug: proof-graph-is-single-valued, idea: "the set of pairs ([x], f(x)) is a relation from X/~ to Y that is always total; it is single-valued exactly when f is constant on classes, and no representative is ever chosen"}
+      - {of: grp.order.well-defined-map, slug: proof-compose-with-a-section, idea: "pick a transversal, define the map through it, and show that the result does not depend on the transversal; this uses a choice that the first proof avoids"}
+      - {of: grp.order.canonical-factorisation, slug: proof-quotient-by-the-kernel, idea: "apply the criterion with ~ equal to the kernel of f: the induced map is injective by construction and onto the image"}
+      - {of: grp.order.well-defined-operation, slug: proof-change-one-argument-at-a-time, idea: "pass from xy to x'y' through x'y, using compatibility on one side at each step and transitivity"}
+      - {of: grp.order.well-defined-operation, slug: proof-product-relation, idea: "apply the criterion for maps to X x X with the product equivalence relation and the composite of the operation with the projection"}
+      - {of: grp.order.congruence-on-group, slug: proof-class-of-the-identity, idea: "the class N of e is closed under products and inverses by compatibility, and g n g^-1 ~ g e g^-1 = e makes it normal; x ~ y iff x^-1 y ~ e"}
+      - {of: grp.order.congruence-on-group, slug: proof-set-product-of-cosets, idea: "for N normal the set product (xN)(yN) equals xyN, so the product of two cosets is defined without choosing representatives at all"}
+      - {of: grp.order.map-between-quotients, slug: proof-compose-then-factor, idea: "apply the criterion to the composite of f with the projection of Y"}
+    false_statements:
+      - {id: grp.order.false-coset-product-any-subgroup, gist: "for any subgroup H of G, (xH)(yH) = xyH defines an operation on the left cosets of H", witness: "G = S_3, H = {e, (1 2)}: (1 3)H = (1 2 3)H, but (1 3)(1 3)H = H while (1 2 3)(1 3)H = (2 3)H; S_3 is the smallest group with a non-normal subgroup"}
+      - {id: grp.order.false-left-coset-to-right-coset, gist: "gH -> Hg is a well-defined map from left cosets to right cosets", witness: "S_3, H = {e, (1 2)}: (1 3)H = (1 2 3)H, but H(1 3) = {(1 3), (1 3 2)} and H(1 2 3) = {(1 2 3), (2 3)}; the rule gH -> Hg^-1 is well defined and bijective"}
+      - {id: grp.order.false-residues-any-moduli, gist: "[x] -> [x] defines a map Z/m -> Z/n for all m and n", witness: "m = 2, n = 3: [0] = [2] in Z/2 but [0] and [2] differ in Z/3; the rule is a map iff n divides m"}
+      - {id: grp.order.false-well-defined-so-injective, gist: "a rule on classes that is well defined gives an injective map", witness: "[x] -> [2x] on Z/4 is well defined and sends [0] and [2] to [0]; injectivity is the converse implication f(x) = f(y) implies x ~ y"}
+      - {id: grp.order.false-order-of-a-coset, gist: "gH -> |g| is a function on the cosets of H", witness: "G = H = C_2: the single coset contains elements of orders 1 and 2; in Z/4 the coset {0, 2} of {0, 2} does the same"}
+      - {id: grp.order.false-one-sided-compatibility, gist: "an equivalence relation on a group compatible with multiplication on the left is compatible on the right", witness: "'same left coset of {e, (1 2)}' on S_3: (1 3) ~ (1 2 3), but (1 3)(1 3) = e and (1 2 3)(1 3) = (2 3) are not related"}
+    examples:
+      - "[x] -> [x] from Z/6 to Z/3 is a map; from Z/3 to Z/6 it is not, but [x] -> [2x] is"
+      - "non-example outside groups: a/b -> a + b on fractions (1/2 = 2/4, but 3 is not 6)"
+      - "the determinant on the cosets of SL_n in GL_n; the cycle type and the number of fixed points on conjugacy classes of S_n"
+      - "the order of gN in G/N is defined; the order of 'a representative' is not"
+      - "canonical factorisation of x -> x^2 on the units mod 7 and of the sign map on S_3"
+      - "the eight left transversals of {e, (1 2)} in S_3; A_3 is one of them and is a subgroup"
+      - "Z/n -> the n-th roots of unity, [k] -> exp(2 pi i k/n), and R/Z -> the circle"
+      - "exponentiation does not descend to residues: 1 = 4 mod 3 but 2^1 = 2 and 2^4 = 1 mod 3"
+    exercise_themes:
+      - "decide whether rules on classes are maps: [x] -> [kx] and [x] -> [x^2] between given Z/m and Z/n; [x] -> [2^x] from Z/3 to Z/7, from Z/4 to Z/5 and from Z/3 to Z/5; a/b -> a, a/b -> b/a, a/b -> (a+b)/b on fractions"
+      - "prove that [x] -> [kx] from Z/m to Z/n is a map iff n divides km, and count the maps so obtained: gcd(m, n) of them"
+      - "coset maps: settle gH -> Hg, gH -> Hg^-1, gH -> gK, gH -> g^-1 H, gH -> xgH, gH -> gxH, gH -> gHg^-1, giving in each case the exact condition on the subgroups or on x"
+      - "class functions: which of order, cycle type, number of fixed points, trace, determinant, top-left matrix entry are constant on conjugacy classes"
+      - "find the flaw: a definition of a homomorphism out of G/N that chooses a representative and never returns to the choice; a 'homomorphism' Z/3 -> Z/6 given by [x] -> [x]"
+      - "prove the universal property of the quotient set: existence, uniqueness, and the criteria for the induced map to be injective or surjective"
+      - "canonical factorisation in examples; deduce that the domain is the disjoint union of the fibres, and that for a homomorphism all non-empty fibres have the size of the kernel"
+      - "operations on Z/n: addition and multiplication descend; maximum, gcd and exponentiation do not; find all congruences on the monoid (N, +) with two or three classes"
+      - "congruences on a group: the class of e is a normal subgroup; the relations compatible on the left only are exactly 'same left coset of H'; compatible on both sides forces H normal"
+      - "induced maps between quotients: f(N) inside M; the map G/N -> G/M for N <= M; the injection G/(H cap K) -> G/H x G/K and what it says about the index of H cap K"
+      - "order the lines of the proof that multiplication of cosets of a normal subgroup is well defined, with one line that assumes the conclusion"
+      - "transversals: list the left transversals of a subgroup of S_3 or D_4 and count them (|H| to the power of the index); find one that is a subgroup, or show none is; find a set that is both a left and a right transversal"
+      - "example hunt: a rule on cosets that is a well-defined map and not a homomorphism; two subgroups H, K with gH -> gK well defined and not injective"
+      - "definitions that hide a choice: for dimension, rank, the sign of a permutation as a parity, the index of a subgroup, say what is chosen and what must be shown independent of it"
+      - "explore: for which integers k is gN -> g^k N a map on G/N, for which k is gH -> g^k H a map on the left cosets of a non-normal H, and when is it a homomorphism"
+      - "true or false: a composite of induced maps is the induced map of the composite; if f is bijective and constant on classes then the classes are singletons"
+    techniques: [tech.check-well-definedness, tech.factor-through-the-quotient, tech.fibres-are-cosets, tech.change-one-argument-at-a-time, tech.define-without-choosing]
+
+  - slug: poset
+    title: Partially ordered sets, maximal against greatest, bounds
+    hard: false
+    assumes: [grp.order.binary-relation, grp.order.equivalence-relation, grp.order.well-defined-map, grp.foundations.subgroup]
+    pair: "The proper divisors of 12 under divisibility, with two maximal elements 4 and 6 and no greatest, beside the proper subgroups of C_8 under inclusion, with one maximal element that is also the greatest."
+    statements:
+      - {id: grp.order.poset, kind: definition, gist: "a partial order is reflexive, antisymmetric and transitive; comparable elements; the dual order; maximal, minimal, greatest and least elements; upper and lower bounds of a subset"}
+      - {id: grp.order.maximal-and-greatest, kind: theorem, gist: "a greatest element is unique, is maximal, and is then the only maximal element; in a chain maximal and greatest coincide; neither converse holds in general"}
+      - {id: grp.order.finite-poset-has-maximal, kind: theorem, gist: "in a finite poset every element lies below a maximal element; so a finite poset with exactly one maximal element has a greatest element"}
+      - {id: grp.order.supremum, kind: definition, gist: "the supremum of a subset is its least upper bound and the infimum its greatest lower bound; each is unique when it exists and depends on the ambient poset"}
+      - {id: grp.order.covering-and-hasse, kind: theorem, gist: "y covers x if x < y with nothing strictly between; in a finite poset x <= y iff a chain of covers leads from x to y, so the Hasse diagram determines the order"}
+      - {id: grp.order.preorder-quotient, kind: theorem, gist: "for a reflexive transitive relation, 'x <= y and y <= x' is an equivalence relation and the relation descends to a partial order on its classes"}
+      - {id: grp.order.interval-and-down-set, kind: definition, gist: "the interval [a, b]; down-sets and up-sets; the principal down-set of an element"}
+    proofs:
+      - {of: grp.order.maximal-and-greatest, slug: proof-antisymmetry-twice, idea: "two greatest elements lie below each other; an element above a greatest one lies below it too"}
+      - {of: grp.order.finite-poset-has-maximal, slug: proof-climb-until-stuck, idea: "from any element move to a strictly larger one while possible; the elements visited are distinct, so finiteness stops the climb at a maximal element"}
+      - {of: grp.order.finite-poset-has-maximal, slug: proof-induct-on-size, idea: "remove one element, take a maximal element of the rest above the given one, and compare it with the removed element"}
+      - {of: grp.order.supremum, slug: proof-two-least-upper-bounds-agree, idea: "each of two least upper bounds is an upper bound, so each lies below the other"}
+      - {of: grp.order.covering-and-hasse, slug: proof-longest-chain-is-saturated, idea: "among the finitely many chains from x to y take one of greatest length; a gap in it would allow a longer chain, so its steps are covers"}
+      - {of: grp.order.preorder-quotient, slug: proof-descend-to-classes, idea: "the relation is constant on pairs of classes by transitivity, and antisymmetry on classes is the definition of the equivalence relation"}
+    false_statements:
+      - {id: grp.order.false-maximal-is-greatest, gist: "a maximal element is a greatest element", witness: "the two-element antichain; among groups, the proper subgroups of V_4 have three maximal elements and no greatest, and V_4 is the smallest such group"}
+      - {id: grp.order.false-unique-maximal-is-greatest, gist: "a poset with exactly one maximal element has a greatest element", witness: "Z with its usual order together with one further element comparable to nothing; among groups, the proper subgroups of Q x C_2, where Q x 1 is the only maximal subgroup and does not contain 1 x C_2"}
+      - {id: grp.order.false-supremum-independent-of-ambient, gist: "the supremum of a set does not change when the ambient poset is enlarged or shrunk", witness: "two subgroups of order 2 in V_4: their supremum among subsets of V_4 is the union, with three elements, and among subgroups it is V_4"}
+      - {id: grp.order.false-divisibility-on-integers, gist: "divisibility is a partial order on Z", witness: "1 divides -1 and -1 divides 1; it is a preorder whose classes are {n, -n}, which is containment of the subgroups nZ read backwards"}
+      - {id: grp.order.false-normal-in-is-an-order, gist: "'is a normal subgroup of' is a partial order on the subgroups of a group", witness: "D_4 = <r, s>: <s> is normal in <s, r^2>, which is normal in D_4, but <s> is not normal in D_4; no group of order less than 8 has such a pair"}
+      - {id: grp.order.false-bounded-pairs-have-suprema, gist: "two elements with a common upper bound have a least upper bound", witness: "the four-element poset with a, b each below c and d and no other relations: a and b have upper bounds c and d and no least one"}
+    examples:
+      - "Hasse diagrams of the divisors of 12, of the subsets of {1, 2, 3}, and of the subgroups of C_12, V_4 and S_3"
+      - "maximal subgroups of Z (the pZ, none greatest) against the greatest proper subgroup of C_8"
+      - "minimal elements among the non-trivial subgroups of S_3: four of them"
+      - "divisibility on Z as a preorder; 'the cyclic subgroup of x lies in that of y' as a preorder on a group, with classes the sets of generators of one cyclic subgroup"
+      - "the interval [2, 12] in the divisors of 12 and the interval [Z(D_4), D_4] in the subgroups of D_4"
+      - "non-example: 'has smaller order than' on a group is not antisymmetric"
+      - "the rationals in their usual order: no element covers another"
+    exercise_themes:
+      - "check the three axioms: divisibility on N and on Z, inclusion of subgroups, 'is a normal subgroup of', 'is conjugate to a subgroup of', refinement of partitions, the product order and the lexicographic order on pairs"
+      - "draw Hasse diagrams: divisors of 12, 30, 36; subsets of a 3-set; subgroups of C_12, V_4, S_3, D_4, Q_8; partitions of a 3-set and of a 4-set"
+      - "read off from a diagram the maximal, minimal, greatest and least elements, and the upper bounds, supremum and infimum of given subsets"
+      - "count the partial orders on a labelled 2-set (3) and 3-set (19), and the posets with 3 and with 4 elements up to isomorphism (5 and 16)"
+      - "prove: a greatest element is unique and is the only maximal element; in a finite poset a unique maximal element is greatest; give an infinite poset where this fails"
+      - "strict against non-strict orders: the bijection between partial orders and irreflexive transitive relations"
+      - "preorders: carry out the quotient for divisibility on Z, for 'generates a subgroup inside' on C_12, and for 'is conjugate to a subgroup of' on the subgroups of a finite group; say where finiteness is used in the last"
+      - "suprema and infima: lcm and gcd in (N, |); union and intersection of subsets; generated subgroup and intersection of subgroups; the smallest poset with a bounded pair that has no supremum"
+      - "the union of two subgroups is a subgroup iff one contains the other; no group is the union of two proper subgroups; V_4 is the union of three"
+      - "maximal subgroups: find them all in C_n, S_3, D_4, Q_8, A_4; show that a group has a greatest proper subgroup iff it is cyclic of prime power order greater than 1"
+      - "minimal subgroups: a minimal non-trivial subgroup has prime order; Z has none; which finite groups have a least non-trivial subgroup"
+      - "duality: dualise given statements and their proofs; show that the divisors of n and the subsets of a set are self-dual; find the smallest poset that is not isomorphic to its dual (three elements)"
+      - "down-sets and intervals: count the down-sets of a chain and of an antichain; show the interval [d, n] in the divisors of n is isomorphic to the divisors of n/d"
+      - "product orders: the divisors of p^a q^b as a product of two chains"
+      - "linear extensions: every finite poset can be listed so that smaller elements come first; count the linear extensions of small posets"
+      - "true or false: maximal elements are pairwise incomparable; a poset with a greatest element is a chain; every non-empty poset has a minimal element; a subset of a poset with the induced relation is a poset"
+      - "example hunt: a group whose proper non-trivial subgroups form an antichain with more than one element; a poset in which every element is both maximal and minimal"
+      - "explore: the poset of conjugacy classes of subgroups of S_3, D_4, A_4 and S_4 (for S_4 there are eleven classes); is it determined by the orders of the subgroups?"
+    techniques: [tech.dualise, tech.climb-to-a-maximal-element, tech.read-the-hasse-diagram, tech.check-well-definedness, tech.double-inclusion]
+
+  - slug: order-isomorphism
+    title: Order-preserving maps and order isomorphisms
+    hard: false
+    assumes: [grp.order.poset, grp.order.supremum, grp.order.covering-and-hasse, grp.order.image-and-preimage, grp.foundations.order-of-element, grp.foundations.subgroups-of-cyclic, grp.homs.homomorphism, grp.homs.correspondence]
+    pair: "The subgroups of C_12 under inclusion beside the divisors of 12 under divisibility: matching each divisor d with the subgroup of order d carries one Hasse diagram onto the other."
+    statements:
+      - {id: grp.order.order-preserving-map, kind: definition, gist: "a map of posets is order-preserving if x <= y implies f(x) <= f(y), order-reversing if it implies f(y) <= f(x), and an order embedding if x <= y iff f(x) <= f(y)"}
+      - {id: grp.order.order-isomorphism, kind: theorem, gist: "an order isomorphism is a bijection that preserves order in both directions; equivalently a surjective order embedding; equivalently an order-preserving map with an order-preserving two-sided inverse"}
+      - {id: grp.order.isomorphism-invariants, kind: theorem, gist: "an order isomorphism preserves and reflects every existing supremum and infimum, maximal and greatest elements, covers, chains and antichains"}
+      - {id: grp.order.finite-monotone-bijection, kind: theorem, gist: "an order-preserving bijection from a finite poset onto itself is an order isomorphism"}
+      - {id: grp.order.down-set-embedding, kind: theorem, gist: "sending x to its principal down-set is an order embedding of any poset into the subsets of itself; every poset is isomorphic to a family of sets ordered by inclusion"}
+      - {id: grp.order.subgroups-of-cyclic-as-divisors, kind: theorem, gist: "d -> the subgroup of order d is an order isomorphism from the divisors of n under divisibility to the subgroups of C_n; n -> nZ is an order-reversing bijection from (N, |), with 0 included, to the subgroups of Z"}
+      - {id: grp.order.maps-induced-on-subgroups, kind: theorem, gist: "a homomorphism f: G -> H gives order-preserving maps 'image' and 'preimage' between the subgroup posets, with f(A) <= B iff A <= f^-1(B); a group isomorphism gives an order isomorphism of subgroup posets, and conjugation by g an automorphism of the subgroup poset of G"}
+    proofs:
+      - {of: grp.order.order-isomorphism, slug: proof-embedding-is-injective, idea: "an order embedding is injective by antisymmetry, and its inverse on the image preserves order because the embedding reflects it"}
+      - {of: grp.order.isomorphism-invariants, slug: proof-transport-the-defining-property, idea: "each notion is defined from the order alone, so apply the isomorphism to the definition and its inverse to the converse"}
+      - {of: grp.order.finite-monotone-bijection, slug: proof-inverse-is-a-power, idea: "a permutation of a finite set has finite order k, so its inverse is its (k-1)-th power, a composite of order-preserving maps"}
+      - {of: grp.order.finite-monotone-bijection, slug: proof-count-comparable-pairs, idea: "the map sends the finite set of comparable pairs injectively into itself, hence onto it, so every comparable pair of values comes from a comparable pair"}
+      - {of: grp.order.down-set-embedding, slug: proof-membership-is-the-order, idea: "x <= y iff x lies in the down-set of y, iff the down-set of x lies in that of y by transitivity and reflexivity"}
+      - {of: grp.order.subgroups-of-cyclic-as-divisors, slug: proof-one-subgroup-of-each-order, idea: "C_n has exactly one subgroup of each order d dividing n, and the subgroup of order d lies in the subgroup of order d' iff d divides d'"}
+      - {of: grp.order.subgroups-of-cyclic-as-divisors, slug: proof-pull-back-from-the-integers, idea: "the subgroups of Z/n are the subgroups mZ of Z that contain nZ, and mZ contains nZ iff m divides n; then pass from m to n/m"}
+      - {of: grp.order.maps-induced-on-subgroups, slug: proof-image-below-iff-below-preimage, idea: "f(A) lies in B iff every element of A lands in B iff A lies in f^-1(B); monotonicity of both maps is read off from this one equivalence"}
+    false_statements:
+      - {id: grp.order.false-monotone-bijection-is-isomorphism, gist: "an order-preserving bijection is an order isomorphism", witness: "the identity map from the two-element antichain to the two-element chain"}
+      - {id: grp.order.false-monotone-self-bijection-infinite, gist: "an order-preserving bijection from a poset onto itself is an order isomorphism", witness: "Z ordered by: m below n iff m = n or 0 <= m <= n, so that the negative integers are isolated; n -> n+1 is an order-preserving bijection, but its inverse sends the comparable pair 0, 1 to the incomparable pair -1, 0"}
+      - {id: grp.order.false-subgroup-poset-determines-group, gist: "groups with isomorphic subgroup posets are isomorphic", witness: "C_2 and C_3 (two-element chains); S_3 and C_3 x C_3 (a bottom, four atoms, a top); of equal order, C_8 x C_2 and the non-abelian group <a, b | a^8, b^2, bab^-1 = a^5> of order 16, and 16 is the smallest order at which this happens"}
+      - {id: grp.order.false-lattice-isomorphism-keeps-normality, gist: "an order isomorphism between subgroup posets carries normal subgroups to normal subgroups and preserves orders", witness: "any isomorphism from the subgroups of S_3 to those of C_3 x C_3 sends a non-normal subgroup of order 2 to a normal subgroup of order 3"}
+      - {id: grp.order.false-image-preserves-intersections, gist: "the image map on subgroups preserves intersections, and the preimage map preserves joins", witness: "V_4 = {e, a, b, ab} -> V_4/<ab>: <a> and <b> meet trivially and have the same image of order 2; the inclusion <ab> -> V_4: the preimages of <a> and of <b> are trivial and the preimage of their join is <ab>"}
+      - {id: grp.order.false-normaliser-is-monotone, gist: "H -> N_G(H) is order-preserving on subgroups", witness: "S_3: the trivial subgroup lies in <(1 2)>, but its normaliser S_3 does not lie in the normaliser <(1 2)> of <(1 2)>"}
+    examples:
+      - "the subgroups of C_12 and the divisors of 12; the subgroups of C_18 have the same diagram, and those of C_30 do not"
+      - "d -> n/d on the divisors of n, and complement on the subsets of a set: order-reversing bijections"
+      - "the subgroups of S_3 against those of C_3 x C_3, drawn side by side"
+      - "conjugation by (1 2 3) permuting the three subgroups of order 2 in S_3"
+      - "the subgroups of D_4 that contain the centre, matched with the subgroups of D_4/Z(D_4)"
+      - "non-example: n -> 2n on (N, <=) is an order embedding and not an isomorphism; on (N, |) it is an embedding too"
+      - "centraliser as an order-reversing map on subgroups"
+      - "the order-preserving bijections of (Z, <=) are the translations, a group isomorphic to Z"
+    exercise_themes:
+      - "classify given maps as order-preserving, order-reversing, embedding or isomorphism: n -> n+1 and n -> 2n on (N, <=) and on (N, |); d -> n/d; complement; H -> gHg^-1; H -> H cap K; H -> HN; H -> C_G(H); H -> N_G(H); H -> the core of H; H -> the normal closure of H"
+      - "count order-preserving maps between small chains (they are multisets), and the automorphisms of small posets; the automorphism group of the subsets of an n-set is S_n; that of a finite chain is trivial"
+      - "prove: an order embedding is injective; composites and inverses of isomorphisms are isomorphisms; a bijection is an isomorphism iff it and its inverse preserve order"
+      - "list the posets with three elements up to isomorphism and prove the list complete; do the same with four elements"
+      - "separate posets by invariants: numbers of maximal elements, of covers, of comparable pairs, height and width; apply to the subgroup posets of the five groups of order 8"
+      - "the theorem on finite posets and the witness on Z; find the flaw in a proof that drops finiteness"
+      - "subgroups of C_n as divisors: draw the poset for n = 12, 16, 30, 36; show the subgroup posets of C_m and C_n are isomorphic iff the exponents in the prime factorisations of m and n form the same multiset"
+      - "subgroups of Z: aZ + bZ = gcd(a, b)Z and aZ cap bZ = lcm(a, b)Z, read as an order-reversing isomorphism that exchanges suprema and infima"
+      - "the correspondence theorem as an order isomorphism onto an interval: draw the subgroups of D_4/Z(D_4) and of Z/12 inside those of D_4 and of Z; count the subgroups of G that contain N"
+      - "a group isomorphism induces an isomorphism of subgroup posets: use it to tell apart D_4 and Q_8, and C_4 x C_2 and C_2 x C_2 x C_2"
+      - "the converse fails: verify the witnesses of orders 2 and 3, 6 and 9, and 16; decide which properties of S_3 (order, abelian, a normal subgroup of order 3) the poset cannot see"
+      - "image and preimage: prove the adjunction f(A) <= B iff A <= f^-1(B); decide which of the two maps preserves intersections and which preserves joins, with witnesses for the failures"
+      - "represent a given poset as a family of sets; embed the divisors of n in a product of chains"
+      - "self-duality: the subgroup posets of C_n, V_4 and S_3 are self-dual; those of D_4 and Q_8 are not, and 8 is the smallest order at which this happens"
+      - "the action of Aut(G) on the subgroup poset: the kernel for C_n; the image for V_4 and for S_3; an automorphism of the subgroup poset of C_6 that no automorphism of C_6 induces"
+      - "explore: which finite groups have a subgroup poset with a bottom, a top and n pairwise incomparable elements between? show that n is 1, 2 or one more than a prime, so n = 5 and n = 7 never occur"
+    techniques: [tech.transport-along-an-isomorphism, tech.separate-by-an-invariant, tech.inverse-is-a-power, tech.count-two-ways, tech.represent-concretely, tech.correspondence-theorem]
+
+  - slug: chains-and-antichains
+    title: Chains, antichains and the chain conditions
+    hard: false
+    assumes: [grp.order.poset, grp.order.maximal-and-greatest, grp.order.finite-poset-has-maximal, grp.foundations.subgroup, grp.cosets.lagrange, grp.cosets.index-multiplicative, grp.pgroups.subgroups-of-every-order]
+    pair: "The subgroups of Z, where every ascending chain stops and 2Z > 4Z > 8Z > ... never does, beside the subgroups of the Prufer 2-group, where every descending chain stops and C_2 < C_4 < C_8 < ... never does."
+    statements:
+      - {id: grp.order.chains-and-antichains, kind: definition, gist: "a chain is a subset in which any two elements are comparable, an antichain one in which no two distinct elements are; length, height and width; maximal chains; the ascending and descending chain conditions; well-ordered sets"}
+      - {id: grp.order.acc-iff-maximal-condition, kind: theorem, gist: "a poset satisfies the ascending chain condition iff every non-empty subset has a maximal element; dually for the descending chain condition and minimal elements"}
+      - {id: grp.order.well-founded-induction, kind: theorem, gist: "in a poset with the descending chain condition, a property that holds for x whenever it holds for every y < x holds for all x; equivalently a non-empty set of counterexamples has a minimal member"}
+      - {id: grp.order.union-of-chain-of-subgroups, kind: theorem, gist: "the union of a non-empty chain of subgroups, or of a directed family of subgroups, is a subgroup; it is normal, abelian, or a p-group if every member is"}
+      - {id: grp.order.chain-length-bound, kind: theorem, gist: "in a finite group of order n every chain of subgroups has length at most the number of prime factors of n counted with multiplicity; groups of prime power order attain the bound"}
+      - {id: grp.order.conjugates-form-antichain, kind: theorem, gist: "if gHg^-1 lies in H and either H is finite, or H has finite index, or g has finite order, then gHg^-1 = H; so the conjugates of a finite subgroup form an antichain"}
+      - {id: grp.order.height-and-levels, kind: theorem, gist: "in a finite poset, the elements at which the longest chain ending there has a given length form an antichain; so the poset is a union of as many antichains as its longest chain has elements, and of no fewer"}
+    proofs:
+      - {of: grp.order.acc-iff-maximal-condition, slug: proof-keep-choosing-a-larger-element, idea: "a non-empty subset with no maximal element lets one choose a strictly larger element for ever, giving a strictly ascending sequence; conversely the terms of such a sequence form a set with no maximal element"}
+      - {of: grp.order.well-founded-induction, slug: proof-minimal-counterexample, idea: "the set of counterexamples, if non-empty, has a minimal member; everything below it has the property, so it has the property too"}
+      - {of: grp.order.union-of-chain-of-subgroups, slug: proof-two-elements-in-one-member, idea: "two elements of the union lie in two members of the chain, hence both in the larger, where their product and inverses are found"}
+      - {of: grp.order.chain-length-bound, slug: proof-indices-multiply, idea: "the order of the group is the product of the indices along the chain, each index is at least 2, and so each uses up at least one prime factor"}
+      - {of: grp.order.conjugates-form-antichain, slug: proof-same-size-or-same-index, idea: "conjugation is a bijection, so gHg^-1 has the order and the index of H; a subgroup of H of the same finite order or the same finite index is H"}
+      - {of: grp.order.conjugates-form-antichain, slug: proof-iterate-until-the-identity, idea: "from gHg^-1 inside H get g^k H g^-k inside H for all k >= 0; if g^n = e then g^-1 = g^(n-1), so g^-1 H g lies in H as well"}
+      - {of: grp.order.height-and-levels, slug: proof-heights-rise-along-the-order, idea: "if x < y a longest chain ending at x extends to y, so the height is strictly increasing and elements of equal height are incomparable; a chain meets each antichain at most once, which gives the lower bound"}
+    false_statements:
+      - {id: grp.order.false-conjugate-inside-is-equal, gist: "if gHg^-1 lies in H then gHg^-1 = H", witness: "in the group of maps x -> 2^k x + b of Q, with k an integer and b a rational with denominator a power of 2, let H be the translations by integers and g the map x -> 2x: gHg^-1 is the translations by even integers"}
+      - {id: grp.order.false-union-of-chain-of-proper, gist: "the union of a chain of proper subgroups is a proper subgroup", witness: "the Prufer 2-group is the union of the chain C_2 < C_4 < C_8 < ...; Q is the union of the chain of the subgroups (1/n!)Z"}
+      - {id: grp.order.false-all-maximal-chains-same-length, gist: "all maximal chains of subgroups of a finite group have the same length", witness: "A_4: 1 < C_3 < A_4 and 1 < C_2 < V_4 < A_4 are both maximal; every group of smaller order has all its maximal chains of one length"}
+      - {id: grp.order.false-acc-implies-dcc, gist: "a poset with one chain condition has the other", witness: "the subgroups of Z have the ascending condition only; the subgroups of the Prufer 2-group have the descending condition only"}
+      - {id: grp.order.false-both-conditions-finite-height, gist: "a poset with both chain conditions has chains of bounded length", witness: "the disjoint union of chains of n elements, one for each n: every chain is finite and there is no bound"}
+      - {id: grp.order.false-maximal-antichain-meets-chains, gist: "a maximal antichain meets every maximal chain", witness: "the poset on a, b, c, d with a < c, b < c, b < d only: the antichain {a, d} is maximal and misses the maximal chain {b, c}"}
+    examples:
+      - "the subgroups of C_8 form a chain; the three subgroups of order 2 of V_4 and the four Sylow 3-subgroups of A_4 are antichains"
+      - "height and width of the subgroup posets of S_3 (2 and 4), D_4 (3 and 5) and C_2 x C_2 x C_2 (3 and 7)"
+      - "Z has the ascending and not the descending chain condition on subgroups; the Prufer group the reverse; Q neither; a finite group both"
+      - "a longest chain in S_4: 1 < C_2 < V_4 < D_4 < S_4, of length 4, the number of prime factors of 24"
+      - "the levels of the subgroup poset of a group of order p^n are the sets of subgroups of each order"
+      - "the well-ordering of N at work: the order of an element is a least positive exponent, and a non-zero subgroup of Z is generated by its least positive element"
+      - "non-example: {g : gHg^-1 lies in H} for the witness above is closed under products and not under inverses"
+    exercise_themes:
+      - "find all maximal chains and a largest antichain: divisors of 12, 30, 36; subsets of a 3-set; subgroups of S_3, D_4, Q_8, A_4"
+      - "count maximal chains: n! in the subsets of an n-set; binomial coefficients in the divisors of p^a q^b; p + 1 in the subgroups of C_p x C_p; the flags of C_p x C_p x C_p"
+      - "test the two chain conditions: (N, <=), (N, |), (Z, <=), the finite subsets of N, the subgroups of Z, Q, the Prufer group, Z x Z and a finite group"
+      - "prove the equivalence of each chain condition with the maximal or minimal condition; show that subsets and finite products of posets inherit the conditions"
+      - "minimal-counterexample proofs: every integer above 1 is a product of primes; every non-trivial finite group has a maximal subgroup and a minimal normal subgroup; every finite group has a composition series"
+      - "the well-ordering of N in group theory: existence of the order of an element, the division algorithm, the subgroups of Z"
+      - "unions of chains: true or false that the union of a chain of subgroups that are normal, abelian, cyclic, finite, proper, finitely generated, simple, or p-groups has the same property"
+      - "a group has the ascending chain condition on subgroups iff every subgroup is finitely generated; apply to Z^n and to Q"
+      - "chains in finite groups: prove the bound; compute the greatest length of a chain in C_n, S_3, D_4, A_4, S_4, A_5; show groups of prime power order and finite abelian groups attain the bound"
+      - "antichains of subgroups: the subgroups of a fixed finite order; the Sylow p-subgroups; the conjugates of a finite subgroup; the maximal subgroups"
+      - "conjugates inside: prove equality under each of the three hypotheses; verify the witness; conclude that 'gHg^-1 inside H' does not define the normaliser, and show the set it defines is closed under products"
+      - "levels: split given posets into the fewest antichains; deduce that a poset with more than hw elements has a chain of more than h elements or an antichain of more than w"
+      - "the dual question: cover the divisors of 30 and the subgroups of V_4 by the fewest chains and compare with the width (Dilworth's theorem, stated; proved for width 2)"
+      - "groups whose subgroups form a chain: the finite ones are the cyclic groups of prime power order"
+      - "true or false: a subset of a chain is a chain; every chain in a finite poset lies in a maximal chain; a maximal chain contains a maximal element; an abelian group with both chain conditions on subgroups is finite"
+      - "example hunt: a group with the descending and not the ascending chain condition on subgroups; a poset with both chain conditions and an infinite antichain; a finite group with maximal subgroups of three different orders"
+      - "find the flaw: a proof that the union of a chain of proper subgroups is proper; a proof that the set of g with gHg^-1 inside H is closed under inverses"
+      - "explore: is the bound on chain lengths attained in every finite group? test the groups of order at most 24, then A_5, and say what a group attaining it must contain"
+    techniques: [tech.minimal-counterexample, tech.least-element-of-a-set-of-naturals, tech.union-of-a-chain, tech.finitely-many-elements-lie-in-one-member, tech.same-size-forces-equality, tech.grade-by-height, tech.induct-on-the-order-of-the-group]
+
+  # Zorn's lemma is stated and used in this lesson. Its proofs are planned in the next
+  # lesson, zorn-equivalents, as proofs `of: grp.order.zorn`.
+  - slug: zorn
+    title: Zorn's lemma and how to use it
+    hard: false
+    assumes: [grp.order.poset, grp.order.maximal-and-greatest, grp.order.chains-and-antichains, grp.order.union-of-chain-of-subgroups, grp.foundations.generated-subgroup, grp.cosets.normal-subgroup, grp.cosets.quotient-group, grp.homs.correspondence, grp.homs.simple-group, grp.free.finitely-generated-group]
+    pair: "The subgroups of Z, where every proper subgroup nZ lies in a maximal subgroup pZ, beside the Prufer p-group, whose proper subgroups form the single chain C_p < C_p^2 < C_p^3 < ... with union the whole group, so that no subgroup is maximal."
+    statements:
+      - {id: grp.order.zorn, kind: theorem, gist: "Zorn's lemma: a non-empty poset in which every non-empty chain has an upper bound has a maximal element"}
+      - {id: grp.order.zorn-for-set-families, kind: theorem, gist: "a non-empty family of subsets of a set that contains the union of each of its non-empty chains has a member maximal under inclusion, and every member lies in a maximal one"}
+      - {id: grp.order.maximal-subgroup-exists, kind: theorem, gist: "in a finitely generated group every proper subgroup lies in a maximal subgroup; the same holds for a proper subgroup H whenever G is generated by H and finitely many further elements"}
+      - {id: grp.order.maximal-normal-subgroup-exists, kind: theorem, gist: "in a finitely generated group every proper normal subgroup lies in a maximal normal subgroup; so every non-trivial finitely generated group has a simple quotient"}
+      - {id: grp.order.inductive-properties-of-subgroups, kind: theorem, gist: "if a property of subgroups passes to the union of every non-empty chain of subgroups that have it, then each subgroup with the property lies in one maximal with it; this covers abelian subgroups, p-subgroups, subgroups avoiding a given element, and subgroups meeting a given subgroup trivially"}
+      - {id: grp.order.basis-exists, kind: theorem, gist: "every vector space has a basis; every linearly independent set extends to a basis and every spanning set contains one"}
+      - {id: grp.order.abelian-maximal-subgroup-criterion, kind: theorem, gist: "an abelian group G has a maximal subgroup iff pG is not G for some prime p; so a divisible abelian group has none"}
+    proofs:
+      - {of: grp.order.zorn-for-set-families, slug: proof-union-is-the-upper-bound, idea: "in a family ordered by inclusion the union of a chain is an upper bound as soon as it belongs to the family; apply Zorn's lemma to the members containing a given one"}
+      - {of: grp.order.maximal-subgroup-exists, slug: proof-chain-of-proper-subgroups, idea: "if the union of a chain of proper subgroups were everything, each of the finitely many generators would lie in one member, hence all in the largest of these, which is then not proper"}
+      - {of: grp.order.maximal-subgroup-exists, slug: proof-avoid-the-last-generator, idea: "arrange that H with all but the last generator x is still proper, take a subgroup containing it maximal subject to not containing x, and note that anything larger contains x and so is everything"}
+      - {of: grp.order.maximal-subgroup-exists, slug: proof-enumerate-a-countable-group, idea: "a finitely generated group is countable; run through its elements once, adjoining each unless that would bring in the avoided generator; no form of choice is used"}
+      - {of: grp.order.maximal-normal-subgroup-exists, slug: proof-chain-of-proper-normal-subgroups, idea: "the union of a chain of normal subgroups is normal, and it is proper by the same finite-generation argument; a maximal normal subgroup has simple quotient by the correspondence theorem"}
+      - {of: grp.order.inductive-properties-of-subgroups, slug: proof-zorn-on-subgroups-with-the-property, idea: "the subgroups with the property that contain the given one form a family closed under unions of chains"}
+      - {of: grp.order.basis-exists, slug: proof-maximal-independent-set, idea: "independence is tested on finitely many vectors, so it passes to unions of chains; a maximal independent set spans, since a vector outside its span could be adjoined"}
+      - {of: grp.order.basis-exists, slug: proof-well-order-and-keep-what-is-new, idea: "well-order a spanning set and keep each vector that is not in the span of the earlier ones; the kept vectors are independent and span"}
+      - {of: grp.order.abelian-maximal-subgroup-criterion, slug: proof-simple-abelian-quotient, idea: "M is maximal iff G/M has no proper non-trivial subgroup iff G/M has prime order p, which forces pG inside M; conversely G/pG is a non-zero vector space over the field with p elements and has a subspace of codimension 1"}
+    false_statements:
+      - {id: grp.order.false-every-group-has-maximal-subgroup, gist: "every non-trivial group has a maximal subgroup", witness: "the Prufer 2-group, all of whose proper subgroups are finite and cyclic and form a chain without a top; also (Q, +), which is divisible"}
+      - {id: grp.order.false-proper-subgroup-in-maximal, gist: "in a group that has maximal subgroups, every proper subgroup lies in one", witness: "Q x C_2: the only maximal subgroup is Q x 1, and the subgroup 1 x C_2 does not lie in it"}
+      - {id: grp.order.false-minimal-generating-set, gist: "Zorn's lemma applied downwards shows that every generating set contains a minimal generating set", witness: "the sets S_n of integers at least n are a chain of generating sets of Z with empty intersection; and the Prufer 2-group has no minimal generating set at all, since removing one element from a generating set leaves a generating set"}
+      - {id: grp.order.false-zorn-with-sequences, gist: "it is enough in Zorn's lemma that every increasing sequence x_1 <= x_2 <= ... has an upper bound", witness: "the countable subsets of R under inclusion: the union of a sequence of them is countable, and none is maximal"}
+      - {id: grp.order.false-maximal-avoiding-unique, gist: "the subgroup maximal with respect to not containing x is unique", witness: "V_4 = {e, a, b, ab} with x = ab: both <a> and <b> are maximal among subgroups not containing ab; no smaller group has two"}
+      - {id: grp.order.false-maximal-normal-is-maximal, gist: "a maximal normal subgroup is a maximal subgroup", witness: "the trivial subgroup of A_5; a maximal normal subgroup is a maximal subgroup iff its quotient has prime order, and A_5 is the smallest simple group of composite order"}
+    examples:
+      - "the maximal subgroups of Z and of Z x Z (for each prime p, the p + 1 subgroups of index p)"
+      - "Q and the Prufer groups have no maximal subgroups; Q x C_2 has exactly one"
+      - "the subgroup of Q of fractions with numerator divisible by p and denominator prime to p is maximal among subgroups not containing 1, although Q has no maximal subgroup"
+      - "maximal abelian subgroups of S_3, D_4 and Q_8; each is its own centraliser"
+      - "a basis of R over Q, and what it gives: (R, +) is isomorphic to (C, +) and to (R x R, +), and has automorphisms that are not continuous"
+      - "an elementary abelian p-group of any size is a direct sum of copies of C_p"
+      - "non-example: the cyclic subgroups of Q are not closed under unions of chains; neither are the finite subgroups of the Prufer group"
+      - "A_5 has a maximal normal subgroup, the trivial one, that is far from being a maximal subgroup"
+    exercise_themes:
+      - "find all maximal subgroups and say which are normal: Z, Z/n, Z x Z, S_3, D_4, Q_8, A_4, S_4"
+      - "show that Q, Q/Z, the Prufer groups and (R, +) have no maximal subgroup; prove the criterion for abelian groups"
+      - "check the hypothesis of Zorn's lemma: for each family (proper subgroups of a finitely generated group; proper subgroups of Q; finite subgroups; abelian subgroups; cyclic subgroups; subgroups not containing x; finitely generated subgroups; independent sets) decide whether chains have upper bounds in the family"
+      - "prove with Zorn's lemma: a maximal abelian subgroup exists above any abelian subgroup and equals its centraliser; every p-subgroup lies in a maximal p-subgroup; there is a subgroup maximal with respect to meeting a given subgroup trivially"
+      - "find the flaw in arguments that misuse the lemma: the bound is not shown to lie in the poset; sequences are used in place of chains; 'maximal' is read as 'greatest'; the lemma is applied downwards to generating sets"
+      - "order the lines of a complete Zorn argument: the poset, non-emptiness, a chain, its union, membership of the union, the maximal element, the use of maximality"
+      - "strong form: under the hypothesis of the lemma every element lies below a maximal element"
+      - "bases and groups: an abelian group of exponent p is a direct sum of copies of C_p, and each of its subgroups has a complement; (R, +) and (C, +) are isomorphic; there is a homomorphism R -> Q that is the identity on Q"
+      - "complements by maximality: in an abelian group a divisible subgroup D is a direct summand, taking M maximal with M cap D trivial; a homomorphism into a divisible group extends from a subgroup to the whole group"
+      - "subgroups maximal with respect to avoiding x: find them in Z, Z/12, V_4, S_3 and Q; in the abelian case show the quotient has a least non-trivial subgroup; show every subgroup of an abelian group is an intersection of such subgroups"
+      - "without Zorn: finite groups, and countable groups by enumeration; explain why finitely generated groups need no choice here"
+      - "non-generators: x lies in every maximal subgroup iff x can be dropped from every generating set; where maximality with respect to avoiding x enters; the case of Q"
+      - "true or false: every group has a maximal normal subgroup; a maximal subgroup that is normal has prime index; every infinite group has a proper infinite subgroup; every non-trivial group has a minimal non-trivial subgroup"
+      - "minimal versions: minimal normal subgroups exist in finite groups and not in Z; state the dual of Zorn's lemma and test its hypothesis on the non-trivial subgroups of Z and of the Prufer group"
+      - "example hunt: a group with exactly one maximal subgroup that is not cyclic; show that a finitely generated group with exactly one maximal subgroup is cyclic of prime power order"
+      - "explore: which properties of subgroups pass to unions of chains? test abelian, exponent dividing n, torsion, p-group, simple, cyclic, finite, finitely generated, free"
+      - "every chain of subgroups lies in a maximal chain: prove it with Zorn's lemma and describe the maximal chains of subgroups of Z that contain 12Z"
+    techniques: [tech.zorn-on-a-family-closed-under-chain-unions, tech.union-of-a-chain, tech.finitely-many-elements-lie-in-one-member, tech.maximal-with-respect-to-avoiding, tech.enumerate-and-build, tech.pass-to-the-quotient]
+
+  - slug: zorn-equivalents
+    title: Why Zorn's lemma holds, and what it is equivalent to
+    hard: true
+    assumes: [grp.order.zorn, grp.order.zorn-for-set-families, grp.order.chains-and-antichains, grp.order.supremum, grp.order.one-sided-inverses, grp.order.transversal, grp.order.family, grp.foundations.group]
+    pair: "Choosing a representative of each coset of 3Z in Z, where 'the least non-negative element' is a rule, beside choosing a representative of each coset of Q in R, where no rule is known and any set of representatives is a Vitali set."
+    statements:
+      - {id: grp.order.axiom-of-choice, kind: definition, gist: "the axiom of choice: every family of non-empty sets has a choice function, a family (x_i) with x_i in X_i"}
+      - {id: grp.order.choice-formulations, kind: theorem, gist: "equivalent to the axiom of choice: every surjection has a right inverse; a product of non-empty sets is non-empty; every equivalence relation has a transversal"}
+      - {id: grp.order.bourbaki-witt, kind: theorem, gist: "if every chain of a poset, the empty one included, has a supremum, and f satisfies x <= f(x) for all x, then f has a fixed point"}
+      - {id: grp.order.hausdorff-maximality, kind: theorem, gist: "every chain in a poset lies in a maximal chain"}
+      - {id: grp.order.well-ordering-theorem, kind: theorem, gist: "every set admits a well-ordering"}
+      - {id: grp.order.tukey-finite-character, kind: theorem, gist: "a non-empty family of sets of finite character (a set belongs iff all its finite subsets do) has a maximal member"}
+      - {id: grp.order.zorn-equivalents, kind: theorem, gist: "over the other axioms of set theory the following are equivalent: the axiom of choice, Zorn's lemma, Hausdorff's maximality principle, the well-ordering theorem, Tukey's lemma"}
+      - {id: grp.order.every-set-a-group, kind: theorem, gist: "with the axiom of choice every non-empty set carries a group structure; conversely, if every non-empty set carries a group structure then the axiom of choice holds"}
+    proofs:
+      - {of: grp.order.choice-formulations, slug: proof-choose-from-the-fibres, idea: "a right inverse of a surjection is a choice function for its fibres, a transversal is a choice function for the classes, and an element of a product is a choice function by definition"}
+      - {of: grp.order.bourbaki-witt, slug: proof-the-least-tower-is-a-chain, idea: "take the smallest subset containing the least element and closed under f and under suprema of chains; a comparison lemma shows it is a chain, so its supremum lies in it and is fixed by f"}
+      - {of: grp.order.hausdorff-maximality, slug: proof-fixed-point-on-the-poset-of-chains, idea: "the chains of P under inclusion have suprema of chains (unions); a choice function enlarges each non-maximal chain by one element; a fixed point is a maximal chain"}
+      - {of: grp.order.hausdorff-maximality, slug: proof-zorn-on-the-poset-of-chains, idea: "a union of a chain of chains is a chain, so Zorn's lemma applies to the chains containing the given one"}
+      - {of: grp.order.zorn, slug: proof-bound-of-a-maximal-chain, idea: "take a maximal chain, by the fixed-point theorem and a choice function; an upper bound of it is maximal, since anything strictly larger could be added to the chain"}
+      - {of: grp.order.zorn, slug: proof-transfinite-climb, idea: "if no element were maximal, a choice of strict upper bounds would let one climb through the poset along all the ordinals, injecting into a set a well-ordered set too large to fit; given as an outline that names what it takes from the theory of ordinals"}
+      - {of: grp.order.well-ordering-theorem, slug: proof-zorn-on-well-ordered-subsets, idea: "order the well-ordered subsets of X by 'is an initial segment of'; the union of a chain is well ordered, and a maximal one is all of X because a missing point could be put on top"}
+      - {of: grp.order.well-ordering-theorem, slug: proof-choose-the-next-element, idea: "with a choice function on the non-empty subsets of X, list X by always taking the chosen element of what remains; outline, by transfinite recursion"}
+      - {of: grp.order.tukey-finite-character, slug: proof-finite-subsets-sit-in-one-member, idea: "a finite subset of the union of a chain lies in one member, so finite character makes the family closed under unions of chains"}
+      - {of: grp.order.zorn-equivalents, slug: proof-round-of-implications, idea: "choice gives Hausdorff by the fixed-point theorem, Hausdorff gives Zorn, Zorn gives Tukey, and Tukey gives choice because partial choice functions form a family of finite character; Zorn gives well-ordering, and well-ordering gives choice by taking least elements"}
+      - {of: grp.order.every-set-a-group, slug: proof-finite-subsets-under-symmetric-difference, idea: "a finite set is in bijection with a cyclic group; an infinite set is, by choice, in bijection with the set of its finite subsets, a group under symmetric difference"}
+      - {of: grp.order.every-set-a-group, slug: proof-multiply-into-a-well-ordered-part, idea: "put a group structure on the disjoint union of X and a well-ordered set W that does not inject into X; each x has a product x w in W for some w, and the least such pair (w, xw) recovers x, so X injects into W x W"}
+    false_statements:
+      - {id: grp.order.false-total-order-with-least-element, gist: "a totally ordered set with a least element is well ordered", witness: "the non-negative rationals: the set of positive ones has no least element"}
+      - {id: grp.order.false-countable-chains-suffice, gist: "the fixed-point theorem holds if only countable chains are required to have suprema", witness: "the countable ordinals with a -> a + 1: every countable chain has a supremum and no point is fixed"}
+      - {id: grp.order.false-translation-invariant-well-order, gist: "every group has a well-ordering with a < b implying ac < bc", witness: "C_2 = {e, a}: e < a gives a < aa = e, and a < e gives e = aa < a; no non-trivial group has one"}
+      - {id: grp.order.false-chain-unions-give-finite-character, gist: "a family of sets closed under unions of chains has finite character", witness: "the subgroups of C_2 = {e, a}, as subsets: {e, a} belongs and its subset {a} does not"}
+      - {id: grp.order.false-converse-of-zorn, gist: "if every element of a poset lies below a maximal element then every chain has an upper bound", witness: "N with its usual order together with elements m_n, one for each n, where k < m_n iff k <= n: each n lies below the maximal element m_n, and the chain N has no upper bound"}
+    examples:
+      - "choice functions that are rules: the least element of a non-empty set of natural numbers; the identity element of each group in a family of groups, so that a product of groups is never empty"
+      - "a right inverse of Z -> Z/n by least non-negative residues; it is not a homomorphism"
+      - "well-orderings of Z (0, 1, -1, 2, -2, ...) and of N x N (lexicographic), against the usual orders of Z and of the non-negative rationals"
+      - "families of finite character: linearly independent sets; chains of a poset; sets of pairwise commuting elements of a group; subsets S of a group with x not in <S>"
+      - "non-example: the subgroups of a group are not a family of finite character"
+      - "a Vitali set as a transversal of Q in R; a complement of Q in R as a transversal that is a subgroup"
+      - "group structures on a countable set (Z) and on a set of the size of R (R itself)"
+    exercise_themes:
+      - "prove the equivalence of the formulations of choice; from a surjection Y -> X obtain an injection X -> Y"
+      - "where no choice is needed: finite families; families of non-empty subsets of N; picking an element from each subgroup; representatives of the cosets of a subgroup of a countable group"
+      - "decide which orders are well-orderings: N, Z, the non-negative rationals, N x N lexicographic, N x N with the product order, N followed by one more element; write down well-orderings of Z, of Z x Z and of Q"
+      - "induction along a well-ordering; an order-preserving injection f of a well-ordered set into itself has f(x) >= x; the only automorphism is the identity, against the translations of Z"
+      - "prove single implications: Zorn gives choice (maximal partial choice functions); well-ordering gives choice; Hausdorff gives Zorn and back; Tukey gives Hausdorff"
+      - "the fixed-point theorem: order the lines of the tower proof; supply the comparison lemma; locate each use of the hypotheses; verify the witness on the countable ordinals"
+      - "find the flaw in the naive proof of Zorn's lemma, 'pick x_0 < x_1 < x_2 < ... and continue until it stops': what happens after all the x_n, and why must it stop"
+      - "finite character: decide for each family (independent sets; chains; antichains; pairwise commuting sets; subgroups; subsets S with x not in <S>; subsets generating a proper subgroup of a finitely generated group; partial injections) whether it has finite character"
+      - "derive the maximal-subgroup theorem for finitely generated groups from Tukey's lemma"
+      - "further uses: every partial order extends to a total order; of any two sets one injects into the other; every infinite set has a countably infinite subset"
+      - "every set a group: the finite and the countable case by hand; the general case with choice; the converse following the planned proof, with the facts about ordinals stated"
+      - "transversals: a transversal of Q in R; a transversal of Q in R that is a subgroup; a transversal of Z in R that is an interval"
+      - "ordered groups: no non-trivial group has a translation-invariant well-ordering; Z has a translation-invariant total order; a group with one has no non-trivial elements of finite order"
+      - "true or false: a subset of a well-ordered set is well ordered; the lexicographic product of two well-orderings is one; every well-ordered set is isomorphic to a subset of N; a poset in which every chain has a supremum has a greatest element"
+      - "explore: which uses of choice in this cluster need only countably many choices made one after another (the chain conditions) and which need the full axiom (bases, transversals)"
+      - "compare the two proofs of Zorn's lemma: what each takes for granted, and which makes it clear why a set cannot be climbed through for ever"
+    techniques: [tech.zorn-on-a-family-closed-under-chain-unions, tech.replace-a-choice-by-a-rule, tech.partial-objects-ordered-by-extension, tech.finite-character, tech.induct-along-a-well-ordering, tech.fixed-point-of-an-inflationary-map]
+
+  - slug: lattice
+    title: Lattices, as orders and as algebras, and complete lattices
+    hard: false
+    assumes: [grp.order.poset, grp.order.supremum, grp.order.order-isomorphism, grp.order.isomorphism-invariants, grp.foundations.subgroup, grp.foundations.generated-subgroup]
+    pair: "Greatest common divisor and least common multiple on the divisors of 12, beside intersection and generated subgroup on the subgroups of S_3: in each, any two elements have a greatest element below both and a least element above both, and in the second the least element above is not the union."
+    statements:
+      - {id: grp.order.lattice, kind: theorem, gist: "a lattice is a poset in which any two elements have an infimum (meet) and a supremum (join); equivalently a set with two commutative, associative operations satisfying the two absorption laws; the passages x <= y iff x meet y = x and back are mutually inverse"}
+      - {id: grp.order.lattice-inequalities, kind: theorem, gist: "in every lattice meet and join are order-preserving in each argument, and the distributive inequality (x meet y) join (x meet z) <= x meet (y join z) and the modular inequality x join (y meet z) <= (x join y) meet z for x <= z hold"}
+      - {id: grp.order.sublattice-and-homomorphism, kind: definition, gist: "a sublattice is a subset closed under the meet and join of the ambient lattice; a lattice homomorphism preserves both operations; it is then order-preserving, and a bijection is a lattice isomorphism iff it is an order isomorphism"}
+      - {id: grp.order.complete-lattice, kind: theorem, gist: "a complete lattice is a poset in which every subset has an infimum and a supremum; a poset in which every subset, the empty one included, has an infimum is already complete, the supremum of S being the infimum of its upper bounds"}
+      - {id: grp.order.finite-lattice-is-complete, kind: theorem, gist: "a non-empty finite lattice is complete, so it has a least and a greatest element; a finite poset with a greatest element in which any two elements have a meet is a lattice"}
+      - {id: grp.order.knaster-tarski, kind: theorem, gist: "an order-preserving map from a complete lattice to itself has a least and a greatest fixed point, and its fixed points form a complete lattice in the induced order"}
+    proofs:
+      - {of: grp.order.lattice, slug: proof-order-to-operations-and-back, idea: "from the order, the laws are properties of greatest lower bounds; from the laws, define x <= y by x meet y = x, show it is a partial order with the operations as its bounds, and check the two passages undo each other"}
+      - {of: grp.order.lattice-inequalities, slug: proof-test-against-the-bound, idea: "to show a join is below something show each joinand is; to show something is below a meet show it is below each term"}
+      - {of: grp.order.sublattice-and-homomorphism, slug: proof-order-is-encoded-by-meet, idea: "x <= y iff x meet y = x, so a map that preserves meets preserves order; an order isomorphism preserves meets and joins because they are defined from the order"}
+      - {of: grp.order.complete-lattice, slug: proof-join-is-the-meet-of-the-upper-bounds, idea: "the infimum of the set of upper bounds of S is itself an upper bound of S, because each element of S is a lower bound of that set, and it lies below every upper bound"}
+      - {of: grp.order.finite-lattice-is-complete, slug: proof-induct-on-the-number-of-elements-joined, idea: "the join of n + 1 elements is the join of the join of n of them with the last; the empty meet and join are supplied by the meet and join of all elements"}
+      - {of: grp.order.knaster-tarski, slug: proof-meet-of-the-pre-fixed-points, idea: "the infimum m of all x with f(x) <= x satisfies f(m) <= m, and then f(m) is such an x too, so m <= f(m)"}
+      - {of: grp.order.knaster-tarski, slug: proof-iterate-from-the-bottom, idea: "0 <= f(0) <= f(f(0)) <= ... is a chain; in a finite lattice, or when f preserves suprema of chains, the supremum of this chain is the least fixed point; in general the iteration must be continued past the first limit"}
+    false_statements:
+      - {id: grp.order.false-sublattice-is-subposet-lattice, gist: "a subset of a lattice that is a lattice in the induced order is a sublattice", witness: "the subgroups of V_4 inside the subsets of V_4: the join of two subgroups of order 2 is V_4 among subgroups and their union among subsets; the smallest ambient lattice with such a subset has five elements"}
+      - {id: grp.order.false-monotone-is-homomorphism, gist: "an order-preserving map between lattices is a lattice homomorphism", witness: "from the four-element lattice {0, a, b, 1} with a, b incomparable to the chain 0 < 1, send 0 to 0 and a, b, 1 to 1: order-preserving, and the meet of a and b goes to 0 while the meet of the images is 1"}
+      - {id: grp.order.false-bounded-lattice-is-complete, gist: "a lattice with a least and a greatest element is complete", witness: "the rationals q with 0 <= q <= 1: the set of q with q^2 < 1/2 has no supremum; the finite and cofinite subsets of N are another"}
+      - {id: grp.order.false-fixed-points-form-sublattice, gist: "the fixed points of an order-preserving map on a complete lattice form a sublattice", witness: "the lattice 0 < a, b < c < 1 with a, b incomparable, and the map fixing 0, a, b, 1 and sending c to 1: the join of a and b is c, which is not fixed"}
+      - {id: grp.order.false-finitely-generated-subgroups-lattice, gist: "the finitely generated subgroups of a group form a sublattice of its subgroup lattice, and so do the finite subgroups", witness: "in F_2 x Z with F_2 free on a, b and Z generated by t, the subgroups <a, b> and <a, bt> are finitely generated and their intersection is not; in the infinite dihedral group two subgroups of order 2 generate an infinite subgroup"}
+      - {id: grp.order.false-lattice-complement-is-group-complement, gist: "subgroups H, K with meet 1 and join G satisfy G = HK", witness: "S_3 with H = <(1 2)> and K = <(1 3)>: the meet is trivial, the join is S_3, and HK has four elements"}
+    examples:
+      - "the divisors of 12 with gcd and lcm; the subsets of a set with intersection and union; a chain with min and max"
+      - "the subgroups of S_3: meets and joins of every pair"
+      - "(N, |) with 0 on top is a complete lattice; without 0 it is a lattice that is not complete"
+      - "non-example: the four-element poset with a, b below c, d is not a lattice"
+      - "non-example: the abelian subgroups of S_3 do not form a lattice, for want of upper bounds"
+      - "H -> H cap K preserves meets and not joins; H -> HN, for N normal, preserves joins and not meets: both seen in V_4"
+      - "least and greatest fixed points on the subgroup lattice: for H -> [H, H] the greatest fixed point is the largest perfect subgroup; on normal subgroups, for N -> the preimage of the centre of G/N the least fixed point is the hypercentre"
+      - "the five lattices with five elements, and which of them is the subgroup lattice of a group (the chain, for C_p^4 cyclic of order p^4, and the one with three atoms, for V_4)"
+    exercise_themes:
+      - "decide which posets are lattices: divisors of n; (N, |); subsets of a set; subgroups of a group; partitions of a set; finite subsets of N; the conjugacy classes of subgroups of S_3 and of A_4"
+      - "compute meets and joins: in divisor lattices; in the subgroup lattices of C_12, S_3, D_4, Q_8, A_4; in the partitions of a 4-set, where the join is a generated equivalence relation"
+      - "derive the lattice laws from the order and the order from the laws; idempotence from absorption; x meet y = x iff x join y = y"
+      - "prove the distributive and the modular inequality; find triples of subgroups of V_4, S_3 and D_4 where each is strict"
+      - "sublattices: list all sublattices of the four-element lattice with two incomparable elements and of the divisors of 12; decide whether the normal, cyclic, abelian, finite, finitely generated, finite-index or characteristic subgroups form a sublattice"
+      - "homomorphisms: test d -> gcd(d, k) on divisors, H -> H cap K, H -> HN, H -> H/N on the subgroups containing N, H -> gHg^-1, image and preimage under a homomorphism, complement on subsets"
+      - "a bijection is a lattice isomorphism iff it is an order isomorphism; an order-preserving bijection need not be"
+      - "completeness: settle (N, <=), N with a top added, the real and the rational unit interval, the subsets of a set, (N, |) with and without 0, the finite and cofinite subsets of N, the subgroups of a group, the equivalence relations on a set"
+      - "infinite meets and joins of subgroups: the intersection and the join of all pZ in Z; the join of all finite subgroups of the Prufer group; the intersection of all subgroups of finite index in Z"
+      - "prove that arbitrary infima give arbitrary suprema; that a finite lattice is complete; that the greatest element is the infimum of the empty set"
+      - "fixed points: prove the theorem; compute least and greatest fixed points of given order-preserving maps on small lattices; for an endomorphism f of a group, of H -> f(H) and of H -> f^-1(H); of H -> [H, H] in S_4 and in A_5"
+      - "from the fixed-point theorem: if A injects into B and B into A then they are in bijection"
+      - "products and intervals: the subgroup lattice of C_m x C_n is the product of those of C_m and C_n when m and n are coprime, and not for m = n = 2"
+      - "atoms and coatoms: in a finite group the atoms of the subgroup lattice are the subgroups of prime order and the coatoms the maximal subgroups; Z has no atoms and the Prufer group no coatoms"
+      - "complements in a lattice against complements in a group: find all lattice complements of a subgroup of order 2 in S_3 and in V_4, and say which satisfy G = HK"
+      - "count the lattices with at most five elements (1, 1, 1, 2, 5) and draw them; decide which are subgroup lattices"
+      - "true or false: every chain is a lattice; every lattice has a least element; a sublattice of a complete lattice is complete; the image of a lattice homomorphism is a sublattice"
+      - "find the flaw: 'the subgroups of G form a sublattice of the subsets of G, hence a distributive lattice'"
+    techniques: [tech.dualise, tech.test-against-the-bound, tech.join-as-meet-of-upper-bounds, tech.double-inclusion, tech.least-fixed-point, tech.read-the-hasse-diagram]
+
+  - slug: closure-operator
+    title: Intersection-closed families, closure operators and Galois connections
+    hard: false
+    assumes: [grp.order.complete-lattice, grp.order.lattice, grp.order.order-preserving-map, grp.order.union-of-chain-of-subgroups, grp.foundations.subgroup, grp.foundations.generated-subgroup, grp.cosets.normal-closure, grp.cosets.centraliser]
+    pair: "The subgroup of Z generated by 4 and 6, found from above as the intersection of all subgroups containing both and from below as the set of all 4a + 6b, beside the normal closure of (1 2) in S_3, found from above as the intersection of the normal subgroups containing it and from below as the products of its conjugates."
+    statements:
+      - {id: grp.order.intersection-structure, kind: theorem, gist: "a family of subsets of X that contains X and the intersection of each of its non-empty subfamilies is a complete lattice under inclusion: the meet is the intersection and the join is the smallest member containing the union"}
+      - {id: grp.order.closure-operator, kind: theorem, gist: "a closure operator on X is a map c on subsets with A inside c(A), c order-preserving and c(c(A)) = c(A); sending c to its closed sets is a bijection from closure operators to intersection-closed families, with inverse 'intersect all members containing A'"}
+      - {id: grp.order.generated-from-below, kind: theorem, gist: "if the closed sets are the subsets closed under given operations with finitely many arguments, then c(A) is the union of the stages A_0 = A, A_(n+1) = A_n together with all results of the operations on A_n; for subgroups these are the words in A and its inverses, for normal subgroups the products of conjugates of such"}
+      - {id: grp.order.algebraic-closure-operator, kind: theorem, gist: "for a closure operator the following are equivalent: c(A) is the union of the c(F) over finite subsets F of A; the union of every directed family of closed sets is closed; and then the union of every non-empty chain of closed sets is closed"}
+      - {id: grp.order.galois-connection, kind: definition, gist: "a Galois connection between posets P and Q is a pair of order-reversing maps f, g with x <= g(y) iff y <= f(x); a relation between sets X and Y gives one between their subsets, A -> the elements related to all of A; the order-preserving form is a pair with f(x) <= y iff x <= g(y)"}
+      - {id: grp.order.galois-closure, kind: theorem, gist: "in a Galois connection gf and fg are closure operators, fgf = f and gfg = g, and f and g restrict to mutually inverse order-reversing bijections between the closed elements; in the order-preserving form f preserves all existing suprema and g all existing infima"}
+    proofs:
+      - {of: grp.order.intersection-structure, slug: proof-infima-are-intersections, idea: "the intersection of a subfamily is its greatest lower bound in the family, the empty subfamily giving X; a poset with all infima is a complete lattice"}
+      - {of: grp.order.closure-operator, slug: proof-closed-sets-and-back, idea: "the closed sets of c are closed under intersection by monotonicity; c(A) is the least closed set containing A; the two passages undo each other"}
+      - {of: grp.order.generated-from-below, slug: proof-the-union-of-the-stages-is-closed, idea: "finitely many elements of the union of the stages lie in one stage, so the result of an operation lies in the next; and every closed set containing A contains each stage by induction"}
+      - {of: grp.order.algebraic-closure-operator, slug: proof-finite-subsets-form-a-directed-family, idea: "the closures of the finite subsets of A are directed with union containing A; conversely a finite subset of a directed union lies in one member"}
+      - {of: grp.order.galois-closure, slug: proof-apply-the-maps-three-times, idea: "x <= g(f(x)) for all x; applying the order-reversing f gives f(g(f(x))) <= f(x), and the same inequality for f(x) in Q gives the reverse"}
+      - {of: grp.order.galois-closure, slug: proof-compare-the-upper-bounds, idea: "f of a supremum lies below y iff the supremum lies below g(y) iff each term does iff each f(x_i) lies below y; so f of the supremum and the supremum of the f(x_i) have the same upper bounds"}
+    false_statements:
+      - {id: grp.order.false-closure-of-union, gist: "c(A cup B) = c(A) cup c(B) for a closure operator", witness: "generated subgroups in V_4 = {e, a, b, ab}: <a, b> is V_4, and <a> cup <b> has three elements"}
+      - {id: grp.order.false-closure-of-intersection, gist: "c(A cap B) = c(A) cap c(B) for a closure operator", witness: "C_3 = <g> with A = {g} and B = {g^2}: the intersection is empty and generates the trivial subgroup, while <A> cap <B> is C_3; no smaller group has a witness"}
+      - {id: grp.order.false-one-stage-is-enough, gist: "A -> A together with its inverses and its pairwise products is a closure operator; in particular HK is the join of H and K, and the union of the conjugates of H is its normal closure", witness: "in C_3 = <g> the set {g} goes to {g, g^2} and then to all of C_3, so the map is not idempotent; in S_3, <(1 2)><(1 3)> has four elements and the conjugates of <(1 2)> have union of four elements, neither a subgroup"}
+      - {id: grp.order.false-every-closure-is-finitary, gist: "the union of a chain of closed sets is closed, for every closure operator", witness: "on N let the closed sets be the finite sets and N itself: {0}, {0, 2}, {0, 2, 4}, ... is a chain of closed sets whose union, the even numbers, is not closed"}
+      - {id: grp.order.false-double-centraliser, gist: "C_G(C_G(H)) = H for every subgroup H", witness: "H trivial in C_2: the centraliser of the trivial subgroup is C_2 and the centraliser of C_2 is C_2"}
+      - {id: grp.order.false-finite-index-intersections, gist: "the subgroups of finite index in a group are closed under arbitrary intersections", witness: "in Z the intersection of all pZ, p prime, is 0; only finite intersections keep the index finite"}
+      - {id: grp.order.false-composite-of-closures, gist: "the composite of two closure operators is a closure operator", witness: "on S_3, let c1 be 'generated subgroup' and c2 be 'union of conjugates': c1 after c2 is the normal closure, but c2 after c1 sends {(1 2)} to the four-element union of the conjugates of <(1 2)>, which it then sends to S_3"}
+    examples:
+      - "intersection-closed families in a group: subgroups; normal subgroups; characteristic subgroups; subgroups containing a given set; subsets invariant under a given action"
+      - "the cosets of all subgroups of a group, together with the empty set, form an intersection-closed family; the closure of a non-empty set A is the coset g<g^-1 A> for any g in A"
+      - "equivalence relations on X, as subsets of X x X; the closure of a relation is the equivalence relation it generates"
+      - "the subgroup of Z generated by {4, 6}; the normal closure of (1 2)(3 4) in S_4 and of (1 2) in S_4"
+      - "the core of a subgroup as the dual notion: the largest normal subgroup inside, an interior operator"
+      - "the commuting relation on a group: A -> C_G(A); the closed sets are the centralisers, and the least of them is the centre"
+      - "an action of G on X and the relation 'g fixes x': subsets of G go to their fixed points and subsets of X to their pointwise stabilisers"
+      - "image and preimage of subgroups under a homomorphism as an order-preserving Galois connection; normal closure and core as the two adjoints of the inclusion of the normal subgroups among the subgroups"
+      - "non-example: topological closure on R is a closure operator that is not finitary"
+    exercise_themes:
+      - "decide which families are intersection-closed: subgroups; normal subgroups; abelian subgroups; cyclic subgroups; finite subgroups; subgroups of finite index; cosets with the empty set; subsemigroups; equivalence relations; transitive relations; partial orders; down-sets of a poset"
+      - "compute closures: generated subgroups in Z/n, Z, Q, S_3, D_4; normal closures in S_3, D_4, A_4, S_4; the coset generated by a set; the equivalence relation and the transitive relation generated by given pairs"
+      - "test the three axioms on given operators: A -> A with inverses and products; A -> AA; A -> the union of the conjugates of A; A -> C_G(A); A -> C_G(C_G(A)); H -> HN on subgroups; H -> the core of H"
+      - "prove the bijection between closure operators and intersection-closed families; count the closure operators on a set of 1, 2 and 3 elements (2, 7 and 61)"
+      - "joins of closed sets: the join is the closure of the union; compute joins of subgroups; show the join of two subgroups is their product when one is normal"
+      - "generation from below: prove that <S> is the set of words in S and inverses and that the normal closure is the set of products of conjugates; find how many stages are needed for given S in S_3 and in Z/12"
+      - "the subsemigroup generated by S against the subgroup generated by S: equal when every element of S has finite order, different for S = {1} in Z"
+      - "finitary closure: x in <S> implies x in <F> for a finite subset F of S; unions of directed families of subgroups; the witness with finite sets and N"
+      - "compact elements: a subgroup H is finitely generated iff, whenever H lies in the join of a family of subgroups, it lies in the join of finitely many of them; G is finitely generated iff it is not the union of a chain of proper subgroups"
+      - "Galois connections from a relation: compute both maps and all closed sets for divisibility on {1,...,6}, for commuting on S_3, D_4 and Q_8, and for the actions of S_3 on three points and of D_4 on the vertices of a square"
+      - "prove: A lies in its double image; the triple image equals the single one; the closed sets on the two sides correspond; every closure operator arises from a relation"
+      - "centralisers: A inside C(C(A)); C(A) = C(C(C(A))); C(A) = C(<A>); A is commutative iff A lies in C(A); a subgroup is maximal abelian iff it equals its centraliser"
+      - "order-preserving Galois connections: image and preimage; the consequences for joins and intersections; normal closure, inclusion, core; H -> HN and inclusion; ceiling and inclusion of Z in R as a warm-up"
+      - "annihilators in a finite abelian group and its character group: an order-reversing bijection between their subgroup lattices, so that the number of subgroups of order d equals the number of index d"
+      - "true or false: the composite of two closure operators is one; the pointwise intersection of two closure operators is one; an order-preserving idempotent map on subsets is a closure operator"
+      - "interior operators: state the dual theory and apply it to the core, to the largest characteristic subgroup inside H and to the largest perfect subgroup of G"
+      - "explore: for an action of G on X, which subgroups are pointwise stabilisers of subsets? find an action of S_3 for which every subgroup is, and one for which only S_3 and the trivial subgroup are"
+    techniques: [tech.smallest-containing-as-an-intersection, tech.generate-from-below-by-stages, tech.generate-from-above-and-from-below, tech.double-inclusion, tech.apply-a-galois-map-three-times, tech.compare-the-upper-bounds, tech.finitely-many-elements-lie-in-one-member]

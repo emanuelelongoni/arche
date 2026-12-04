@@ -1,0 +1,100 @@
+techniques:
+- id: tech.chase-one-element
+  name: Chase one element
+  move: Prove an equality or inclusion of sets built by operations by following one arbitrary element through the definitions.
+  instances:
+  - grp.order.image-and-preimage
+  - x.grp.order.sets-families-multisets.03
+  - x.grp.order.sets-families-multisets.15
+  near:
+  - tech.double-inclusion
+- id: tech.count-by-fibres
+  name: Count by fibres
+  move: The size of a finite domain is the sum over the image of the sizes of the fibres of a map.
+  instances:
+  - x.grp.order.sets-families-multisets.06
+  - x.grp.order.sets-families-multisets.08
+  near:
+  - tech.fibres-are-cosets
+  - tech.count-two-ways
+- id: tech.sort-to-a-canonical-form
+  name: Sort to a canonical form
+  move: Decide whether two objects are equivalent by computing a unique representative of each class and comparing the representatives.
+  instances:
+  - grp.order.multiset-as-orbit
+  - grp.order.eg-cycle-types-of-s4
+  - x.grp.order.sets-families-multisets.07
+  near: []
+- id: tech.keep-the-multiplicities
+  name: Keep the multiplicities
+  move: When a list of data (cycle lengths, element orders, factor orders) is to be compared, record it as a multiset, not as a set, so that repetition is not lost.
+  instances:
+  - grp.order.false-set-of-cycle-lengths
+  - x.grp.order.sets-families-multisets.12
+  - x.grp.order.sets-families-multisets.20
+  near: []
+- id: tech.read-the-hasse-diagram
+  name: Read the Hasse diagram
+  move: Read covers, comparabilities, bounds and extremal elements of a finite poset off the upward paths of its Hasse diagram.
+  instances:
+  - grp.order.eg-hasse-diagrams
+  - x.grp.order.poset.02
+  - x.grp.order.poset.14
+  near: []
+- id: tech.double-inclusion
+  name: Double inclusion
+  move: Show two elements of a poset (two sets, two subgroups) are equal by showing that each lies below the other.
+  instances:
+  - grp.order.supremum.proof-two-least-upper-bounds-agree
+  - grp.order.preorder-quotient.proof-principal-down-sets
+  - x.grp.order.poset.01
+  near:
+  - tech.chase-one-element
+- id: tech.generate-from-above-and-from-below
+  name: Generate from above and from below
+  move: 'Describe the smallest closed object containing a set in two ways: as the intersection of all closed objects containing it, and as everything reached from it in finitely many steps; then show the
+    two agree.'
+  instances:
+  - grp.order.generated-equivalence
+  - x.grp.order.equivalence-and-partition.13
+  near:
+  - tech.double-inclusion
+- id: tech.translate-axioms-one-by-one
+  name: Translate the axioms one by one
+  move: Match each axiom of a structure with one property of the object that encodes it, and prove the correspondence axiom by axiom.
+  instances:
+  - grp.order.equivalence-from-subset
+  - x.grp.order.equivalence-and-partition.08
+  - x.grp.order.equivalence-and-partition.12
+  near: []
+- id: tech.change-one-argument-at-a-time
+  name: Change one argument at a time
+  move: To show an operation on classes is well defined, change one representative while the others stay fixed, and join the steps by transitivity.
+  instances:
+  - grp.order.well-defined-operation.proof-change-one-argument-at-a-time
+  - x.grp.order.well-defined-map.04
+  - x.grp.order.well-defined-map.17
+  near:
+  - tech.check-well-definedness
+- id: tech.define-without-choosing
+  name: Define without choosing
+  move: Define a map on classes from the whole class, or in the direction whose input is a single element, so that no representative is chosen and nothing needs checking.
+  instances:
+  - grp.order.well-defined-map.proof-graph-is-single-valued
+  - grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre
+  - grp.order.congruence-on-group.proof-set-product-of-cosets
+  near:
+  - tech.check-well-definedness
+cross_cluster_proofs: []
+cross_links: []
+disputed: []
+requests:
+- what: lessons/blueprint/grp.order.yaml was still being written when this session started (10 lessons, without the anchors grp.order.subgroup-lattice and grp.order.modular-lattice). The session follows
+    it as far as it goes and plans any missing lessons itself, recording the difference in README.md.
+  to: orchestrator
+- what: The blueprint grp.order.yaml names techniques that are not in lessons/techniques/registry.yaml. Those this cluster uses are proposed here under techniques. tech.injective-iff-surjective-on-finite-sets
+    is proposed to be folded into tech.compare-sizes-to-force-equality rather than added.
+  to: orchestrator
+notes:
+- 'Blueprint technique names matched to registry ids: tech.pair-off-elements is tech.pair-off-with-an-involution; tech.partition-and-count is tech.partition-and-compare-sizes extended to classes of unequal
+  size.'

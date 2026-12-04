@@ -9,15 +9,21 @@ assumes:
   - id: grp.foundations.subgroup
     reason: The proof that a stabiliser is a subgroup checks the three conditions of the subgroup test.
   - id: grp.cosets.coset
-    reason: Proof A uses the criterion for two left cosets to be equal. Proof B uses only the definition of a left coset. The solution of Exercise 8 uses that distinct left cosets are disjoint and of equal size.
+    reason: Proof A uses that two left cosets with a common element are equal. The solution of Exercise 11 uses the criterion that gH = hH exactly when h^{-1} g lies in H. Proof B uses only the definition of a left coset. The solution of Exercise 8 uses that distinct left cosets are disjoint and of equal size.
   - id: grp.cosets.index
     reason: The theorem is stated with the index of the stabiliser.
+  - id: grp.cosets.index-multiplicative
+    reason: The solution of Exercise 9 uses [G:H] = [G:N][N:H] for H ≤ N ≤ G to bound the number of conjugates of H by [G:H].
+  - id: grp.cosets.centraliser
+    reason: The example of conjugation in S_4 and the solutions of Exercises 13 and 16 identify the stabiliser of an element under conjugation with its centraliser.
   - id: grp.cosets.lagrange
     reason: Proof A turns the index of the stabiliser into a quotient of orders when the group is finite. Proof B does not use it.
   - id: grp.cosets.normal-subgroup
     reason: The proposition on stabilisers along an orbit is stated with conjugate subgroups and normal subgroups, and its proof uses that a normal subgroup equals each of its conjugates.
   - id: grp.cosets.normaliser
     reason: The false statement that points in one orbit have the same stabiliser says when a conjugate of a subgroup equals it, in terms of normalising. The solution of Exercise 9 uses the normaliser of a subgroup.
+  - id: grp.products.direct-product
+    reason: The connection to the product formula, in the front matter and in Connections, and the remark after Exercise 8 let the direct product H × K act on G by (h, k)·g = h g k^{-1}; no proof or solution on the default route uses it.
 techniques: [tech.let-the-group-act, tech.fibres-are-cosets, tech.count-two-ways, tech.orbit-sizes-divide-the-order]
 connections:
   - from: grp.cosets.lagrange
@@ -305,7 +311,7 @@ Both actions are transitive, then, and by [[grp.actions.stabilisers-conjugate]] 
 
 *Witness.* Let $X$ have three elements $p, q, r$, and let $M$ consist of three maps from $X$ to $X$: the identity map, the constant map $c_q$ with value $q$, and the constant map $c_r$ with value $r$. A composite of two of these is again one of them, so $M$ is a monoid under composition, with three elements, acting on $X$. The orbit of $q$ is the set with elements $q$ and $r$, of size $2$. The elements of $M$ fixing $q$ are the identity and $c_q$, so the stabiliser has size $2$. But $2 \times 2 = 4 \ne 3$, and $2$ does not even divide $3$.
 
-*Where the argument fails.* At both places where Proof B uses an inverse. Write $\mathrm{id}$ for the identity map and $M_q = \lbrace \mathrm{id}, c_q \rbrace$ for the stabiliser of $q$. The lemma [[grp.actions.transporter-is-coset]] acts by $h^{-1}$, and its conclusion fails here for $h = c_q$: the identity carries $q$ to $c_q \cdot q = q$ but does not lie in $c_q M_q = \lbrace c_q \circ \mathrm{id},\ c_q \circ c_q \rbrace = \lbrace c_q \rbrace$. Proof B then cancels $h$ from $hk = hk'$, and that fails here for $h = c_r$: $c_r \circ \mathrm{id} = c_r \circ c_q = c_r$, so the translate $c_r M_q = \lbrace c_r \rbrace$ has one element although $M_q$ has two. Proof B is free to choose $h$, and with good choices the lemma's conclusion holds for both piles: with $h = \mathrm{id}$ the elements carrying $q$ to $q$ are $\mathrm{id}\, M_q = M_q$, and the elements carrying $q$ to $r$ are $c_r M_q = \lbrace c_r \rbrace$. So the cancellation alone breaks the count. The piles are unequal: two elements carry $q$ to $q$ and one carries $q$ to $r$.
+*Where the argument fails.* At both places where Proof B uses an inverse. Write $\mathrm{id}$ for the identity map and $M_q = \lbrace \mathrm{id}, c_q \rbrace$ for the stabiliser of $q$. The lemma [[grp.actions.transporter-is-coset]] acts by $h^{-1}$, and its conclusion fails here for $h = c_q$: the identity carries $q$ to $c_q \cdot q = q$ but does not lie in $c_q M_q = \lbrace c_q \circ \mathrm{id},\ c_q \circ c_q \rbrace = \lbrace c_q \rbrace$. Proof B then cancels $h$ from $hk = hk'$, and that fails here for $h = c_r$: $c_r \circ \mathrm{id} = c_r \circ c_q = c_r$, so the translate $c_r M_q = \lbrace c_r \rbrace$ has one element although $M_q$ has two. Proof B is free to choose $h$ for each pile, though, and with $h = \mathrm{id}$ for the pile over $q$ and $h = c_r$ (the only choice) for the pile over $r$ the lemma's conclusion does hold: the elements carrying $q$ to $q$ are $\mathrm{id}\, M_q = M_q$, and the element carrying $q$ to $r$ is the one element of $c_r M_q$. With these choices the cancellation alone breaks the count. The piles are unequal: two elements carry $q$ to $q$ and one carries $q$ to $r$.
 
 ## Exercises
 

@@ -122,6 +122,9 @@ assert op((2, 2), (0, 2)) == (2, 0)  # (2,2) - (0,2) = (2,0), since -(0,2) = (0,
 assert op((3, 0), (4, 0)) == (1, 0)  # (3,0) - (2,0) = (1,0)
 assert {x for (x, y) in K if y == 0} == set(range(6))
 assert all(len(closure([g], op, e)) < 12 for g in K)  # K is not cyclic
+# 3 (2,2) = (0,2): the last generator x3 = (0,2) lies in <x1, x2>, so x3 = 3 x1 + 0 x3 = 0 x1 + 1 x3
+assert op(op((2, 2), (2, 2)), (2, 2)) == (0, 2)
+assert closure([(0, 2)], op, e) <= closure([(2, 2), (3, 0)], op, e) and order_of((0, 2), op, e) == 2
 done("grp.abelian.pair-last-coordinate-in-two-groups")
 
 # --- grp.abelian.eg-three-generators-two-suffice ---------------------------------------------
@@ -136,8 +139,17 @@ assert H == frozenset((x, y) for (x, y) in els if y % 2 == 0)
 assert len(H) == 16
 assert [order_of(g, op, e) for g in [(2, 2), (1, 6), (3, 4)]] == [4, 4, 4]
 assert max(order_of(g, op, e) for g in H) == 4 and d(H, op, e) == 2
-# (2, 0) = 2 x1 + 0 x2 = 2 x1 + 8 x2: the exponent of x2 is not determined by the element
+# (2, 0) = 2 x1 + 0 x2 = 2 x1 + 8 x2: the exponent of x2 is determined only modulo 8
 assert ((2 + 0) % 4, (0) % 8) == ((2 + 0) % 4, 8 % 8)
+# G1 = <x1> meets <x2> only in 0, so the exponent of x2 is determined modulo 8 and no better
+G1 = closure([(1, 0)], op, e)
+assert G1 & closure([(0, 1)], op, e) == frozenset([e])
+for a1 in G1:
+    for a2 in G1:
+        for j1 in range(8):
+            for j2 in range(8):
+                if op(a1, (0, j1)) == op(a2, (0, j2)):
+                    assert j1 == j2
 done("grp.abelian.eg-three-generators-two-suffice")
 
 # --- grp.abelian.eg-bound-attained -----------------------------------------------------------
@@ -200,6 +212,22 @@ for k in range(0, 12):
     bk = af(bk, b)
 assert af(af(b, a), afinv(b)) == (1, 2)  # b a b^-1: x -> x + 2
 assert af(af(af(b, a), afinv(b)), afinv(a)) == (1, 1)  # [b, a] = a
+def afpow(f, k):
+    out = (Fraction(1), Fraction(0))
+    for _ in range(abs(k)):
+        out = af(out, f if k > 0 else afinv(f))
+    return out
+for i in range(-3, 4):
+    for k in range(-3, 4):
+        assert afpow(a, i) == (1, i) and af(afpow(a, i), afpow(b, k)) == (Fraction(2) ** k, i)  # a^i b^k: x -> 2^k x + i
+        for j in range(-3, 4):
+            bkaj = af(afpow(b, k), afpow(a, j))
+            assert bkaj == (Fraction(2) ** k, Fraction(2) ** k * j)  # b^k a^j: x -> 2^k x + 2^k j
+            if k >= 0:
+                assert bkaj == af(afpow(a, 2 ** k * j), afpow(b, k))
+            elif j % 2:
+                assert bkaj[1].denominator > 1  # not a power of a after b^k
+assert af(af(afinv(b), a), b) == (1, Fraction(1, 2))  # b^-1 a b is the translation by 1/2
 done("grp.abelian.false-subgroups-of-n-generated-nonabelian")
 
 # --- grp.abelian.false-subgroup-generated-by-multiples-of-generators -------------------------

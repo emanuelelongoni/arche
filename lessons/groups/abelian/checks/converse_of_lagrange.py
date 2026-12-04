@@ -339,7 +339,11 @@ done("grp.abelian.cauchy-abelian (all abelian groups of order at most 32)")
 C4C6 = cyclic_product((4, 6), "C4xC6")
 g = C4C6.gen
 assert {C4C6.el[x] for x in range(C4C6.n) if C4C6.order(x) == 2} == {(2, 0), (0, 3), (2, 3)}
-assert all(L == g((1, 0), (0, 3)) for L in C4C6.subgroups() if len(L) == 8)
+assert [L for L in C4C6.subgroups() if len(L) == 8] == [g((1, 0), (0, 3))]  # exactly one subgroup of order 8
+# other chains: N_1 = <b^3> or <a^2 b^3> also lead, by index-2 steps, to the same subgroup of order 8
+for n1 in [(0, 3), (2, 3)]:
+    N1 = g(n1)
+    assert len(N1) == 2 and N1 < g((2, 0), (0, 3)) < g((1, 0), (0, 3))
 L1 = g((2, 0))
 L2 = g((2, 0), (0, 3))
 L3 = g((1, 0), (0, 3))
@@ -396,9 +400,43 @@ assert len(S4.centre()) == 1
 done("grp.abelian.eg-s4-is-clt")
 
 # ---------------------------------------------------------------------------
-# grp.abelian.clt-small-central-index: instances only. The statement is not proved and not checked in
-# general. Here: every group in the standard list of groups of order at most 15 (the list is taken from
-# the classification, not checked here), and a few more, is CLT whenever its centre has index below 12.
+# grp.abelian.clt-groups, the remark: instances only. The three cited facts (supersolvable => CLT,
+# CLT => solvable, [G:Z(G)] < 12 => CLT) are not proved and not checked in general. Here: every group in
+# the standard list of groups of order at most 15 (the list is taken from the classification, not checked
+# here), and a few more, is checked against each of them, and against the reduction of the third fact to
+# the first ([G:Z(G)] < 12 => supersolvable).
+
+
+def normal_subgroups(G, subs):
+    return [H for H in subs if G.is_normal(H)]
+
+
+def is_supersolvable(G, subs):
+    # supersolvable iff a chain of subgroups normal in G climbs from {e} to G by steps of prime index
+    # (a cyclic factor between two normal subgroups refines into prime steps of normal subgroups)
+    norm = normal_subgroups(G, subs)
+    reach, todo = {frozenset([G.e])}, [frozenset([G.e])]
+    while todo:
+        N = todo.pop()
+        for M in norm:
+            if N < M and M not in reach:
+                q = len(M) // len(N)
+                if all(q % r for r in range(2, q)):
+                    reach.add(M)
+                    todo.append(M)
+    return frozenset(range(G.n)) in reach
+
+
+def is_solvable(G):
+    H = frozenset(range(G.n))
+    while len(H) > 1:
+        inv = {a: next(b for b in range(G.n) if G.T[a][b] == G.e) for a in H}
+        D = G.closure([G.T[G.T[a][b]][G.T[inv[a]][inv[b]]] for a in H for b in H])
+        if D == H:
+            return False
+        H = D
+    return True
+
 
 small = [cyclic_product((n,)) for n in range(1, 16)]
 small += [cyclic_product((2, 2)), cyclic_product((2, 4)), cyclic_product((2, 2, 2)), cyclic_product((3, 3)),
@@ -417,14 +455,26 @@ for G in small + more:
     subs = G.subgroups()
     index = G.n // len(G.centre())
     clt = is_clt(G, subs)
-    table.append((G.name, G.n, index, clt))
+    ss = is_supersolvable(G, subs)
+    solv = is_solvable(G)
+    table.append((G.name, G.n, index, clt, ss, solv))
+    if ss:
+        assert clt, G.name  # fact (i), instance
+    if clt:
+        assert solv, G.name  # fact (ii), instance
     if index < 12:
-        assert clt, G.name
+        assert ss and clt, G.name  # the reduction and fact (iii), instances
     if G.n < 12:
-        assert clt, G.name  # used in x.grp.abelian.converse-of-lagrange.06
-non_clt = sorted((name, n, index) for name, n, index, clt in table if not clt)
+        assert ss and clt, G.name  # every group of order below 12 is supersolvable; used in exercise 06
+non_clt = sorted((name, n, index) for name, n, index, clt, ss, solv in table if not clt)
 assert non_clt == [("A4", 12, 12), ("SL2(F3)", 24, 12)], non_clt
-done("grp.abelian.clt-small-central-index (instances: %d groups)" % len(table))
+# S4 is CLT and not supersolvable; A4 is solvable, not supersolvable and not CLT
+info = {name: (clt, ss, solv) for name, n, index, clt, ss, solv in table}
+assert info["S4"] == (True, False, True)
+assert info["A4"] == (False, False, True)
+# the facts the remark takes from elsewhere in the lesson: Z(A4) = {e}, Z(SL2(F3)) has order 2
+assert len(A4.centre()) == 1 and len(sl2_f3().centre()) == 2
+done("grp.abelian.clt-groups (remark, instances: %d groups)" % len(table))
 
 # ---------------------------------------------------------------------------
 # grp.abelian.false-converse-of-lagrange-nonabelian

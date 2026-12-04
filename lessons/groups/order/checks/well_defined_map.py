@@ -237,6 +237,7 @@ print("instances only: grp.order.eg-roots-of-unity (n = 6)")
 
 # --- grp.order.eg-powers-of-two-mod-3 --------------------------------------------
 assert (4 - 1) % 3 == 0 and 2 ** 1 % 3 == 2 and 2 ** 4 % 3 == 1
+assert (2 * 2) % 3 == 1  # 2 is a unit modulo 3
 done("grp.order.eg-powers-of-two-mod-3")
 
 # --- grp.order.false-coset-product-any-subgroup ----------------------------------
@@ -304,6 +305,12 @@ done("grp.order.false-well-defined-so-injective")
 C2 = closure([perm([[1, 2]], 2)], 2)
 assert sorted(order(g) for g in C2) == [1, 2]
 assert [add_order(x, 4) for x in (0, 2)] == [1, 2]
+# for H = {e, (1 2)} not normal, the least k >= 1 with g^k in H depends on the representative
+least_k = lambda g: next(k for k in range(1, 7) if power(g, k) in H)
+assert left(t13, H) == frozenset({t13, c123})
+assert mul(t13, t13) == E3 and least_k(t13) == 2
+assert c123 not in H and power(c123, 2) == c132 and c132 not in H and power(c123, 3) == E3
+assert least_k(c123) == 3
 done("grp.order.false-order-of-a-coset")
 
 # --- grp.order.false-one-sided-compatibility -------------------------------------
@@ -408,18 +415,21 @@ done("x.grp.order.well-defined-map.07")
 
 # --- x.grp.order.well-defined-map.08 ---------------------------------------------
 assert (3 - 0) % 3 == 0 and 3 % 6 != 0 % 6
-done("x.grp.order.well-defined-map.08")
+print("witnesses only: x.grp.order.well-defined-map.08 (the flawed step is not script-checked)")
 
 # --- x.grp.order.well-defined-map.09 ---------------------------------------------
 choice = {0: 0, 1: 1}
 psi = lambda c: choice[c % 2]
 assert psi(1 + 1) == 0 and psi(1) + psi(1) == 2
-done("x.grp.order.well-defined-map.09")
+# the only u in Z with u + u = 0 is 0 (searched on a range), and 0 is not an odd c
+assert [u for u in range(-50, 51) if u + u == 0] == [0]
+assert all(c != 0 for c in range(-51, 52, 2))
+print("witnesses only: x.grp.order.well-defined-map.09 (the flawed step is not script-checked)")
 
 # --- x.grp.order.well-defined-map.10 ---------------------------------------------
 assert mul(c123, t12) == t13 and mul(t12, c123) == t23
 assert all(mul(inv(y), n, y) in A3 for y in S3 for n in A3)
-done("x.grp.order.well-defined-map.10")
+print("witnesses only: x.grp.order.well-defined-map.10 (the order of the lines is not script-checked)")
 
 # --- x.grp.order.well-defined-map.11 ---------------------------------------------
 Hs = frozenset({E4, s})
@@ -558,6 +568,13 @@ for i in range(0, 4):
         X = range(L)
         assert all(rel(x + a, y + a) for x in X for y in X for a in range(L - max(x, y)) if rel(x, y))
         assert len({min(y for y in X if rel(x, y)) for x in X}) == i + q
+# different pairs (i, p) give different relations, on the truncation
+rels = {}
+for i in range(0, 4):
+    for q in range(1, 5):
+        rels[(i, q)] = frozenset((x, y) for x in range(L) for y in range(L)
+                                 if x == y or (x >= i and y >= i and (x - y) % q == 0))
+assert len(set(rels.values())) == len(rels) == 16
 assert [(i, q) for i in range(4) for q in range(1, 5) if i + q == 2] == [(0, 2), (1, 1)]
 assert [(i, q) for i in range(4) for q in range(1, 5) if i + q == 3] == [(0, 3), (1, 2), (2, 1)]
 print("instances only: x.grp.order.well-defined-map.19")

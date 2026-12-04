@@ -27,7 +27,7 @@ assumes:
   - id: grp.foundations.subgroups-of-z
     reason: The proof of the classification of cyclic groups given here needs that every subgroup of Z is nZ for one n at least 0.
   - id: grp.foundations.laws-of-exponents
-    reason: The same proof, and the example on homomorphisms out of a cyclic group, use that k -> a^k is a homomorphism from Z.
+    reason: The same proof, and the proof here of the theorem on homomorphisms out of a cyclic group, use that k -> a^k is a homomorphism from Z.
   - id: grp.products.direct-product
     reason: A forward reference. The theorem on quotients of products is about the group of pairs with componentwise product, which is defined in one line where it is used.
   - id: grp.permutations.sign
@@ -162,7 +162,7 @@ $$G/\ker f \cong \operatorname{im} f .$$
 In particular:
 
 1. if $f$ is surjective then $G/\ker f \cong H$;
-2. $f$ is the composite of three maps, $f = \iota \circ \bar f \circ \pi$: the projection $\pi : G \to G/K$, which is surjective; the isomorphism $\bar f$; and the inclusion $\iota$ of $\operatorname{im} f$ in $H$, which is injective;
+2. $f$ is the composite of three maps, $f = \iota \circ \bar f \circ \pi$: the projection $\pi : G \to G/K$, which is surjective; the isomorphism $\bar f$; and the inclusion $\iota$ of $\operatorname{im} f$ in $H$, which is injective. In particular $\iota \circ \bar f : G/K \to H$, $aK \mapsto f(a)$, is an injective homomorphism, so $G/\ker f$ is isomorphic to a subgroup of $H$ whether or not $f$ is surjective;
 3. a group $Q$ is isomorphic to the image of some homomorphism out of $G$ if and only if $Q$ is isomorphic to $G/N$ for some normal subgroup $N$ of $G$.
 
 Nothing is assumed about $G$ and $H$: they may be infinite, and $f$ need not be injective or surjective.
@@ -237,7 +237,7 @@ The second step holds because $f$ is a homomorphism, so $f(a^{-1}b) = f(a)^{-1} 
 
 So $\bar f$ is a bijective homomorphism from $G/K$ to the group $\operatorname{im} f$, which is an isomorphism ([[grp.foundations.isomorphic-groups]]).
 
-*The three consequences.* (1) If $f$ is surjective, $\operatorname{im} f = H$. (2) For $a \in G$, $\iota(\bar f(\pi(a))) = \bar f(aK) = f(a)$. (3) If $Q \cong \operatorname{im} f$ for a homomorphism $f$ out of $G$, then $Q \cong G/\ker f$ and $\ker f$ is normal. Conversely, $G/N$ is the image of the projection $\pi : G \to G/N$, so a group isomorphic to $G/N$ is isomorphic to the image of a homomorphism out of $G$. $\blacksquare$
+*The three consequences.* (1) If $f$ is surjective, $\operatorname{im} f = H$. (2) For $a \in G$, $\iota(\bar f(\pi(a))) = \bar f(aK) = f(a)$; and $\iota \circ \bar f$ is injective and a homomorphism, as a composite of two injective homomorphisms. (3) If $Q \cong \operatorname{im} f$ for a homomorphism $f$ out of $G$, then $Q \cong G/\ker f$ and $\ker f$ is normal. Conversely, $G/N$ is the image of the projection $\pi : G \to G/N$, so a group isomorphic to $G/N$ is isomorphic to the image of a homomorphism out of $G$. $\blacksquare$
 
 *Uses.* [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].
 *Packaging.* Direct: an explicit map, with four checks that all come from one chain of equivalences.
@@ -300,7 +300,7 @@ Fix $x \in \operatorname{im} f$ and choose $a$ with $f(a) = x$. For $b \in G$, $
 *Uses.* [[grp.homs.homomorphism]] only. It uses neither the quotient group nor Lagrange's theorem.
 *Packaging.* Direct: a count of one set, sorted into equal piles.
 
-**Comparing the two proofs.** They share the fact that fibres are cosets, so they are one idea in two forms. The first needs the quotient group and Lagrange's theorem and gives statement 1 for infinite groups as well. The second needs neither and proves a special case of Lagrange's theorem on the way: applied to the projection $G \to G/N$ it gives $\lvert G \rvert = [G : N] \cdot \lvert N \rvert$ for a normal subgroup $N$. It is Proof B of [[grp.actions.orbit-stabiliser]] for the action $a \cdot h = f(a)h$ of $G$ on the set $H$.
+**Comparing the two proofs.** They share the fact that fibres are cosets, so they are one idea in two forms. The first needs the quotient group and Lagrange's theorem and gives statement 1 for infinite groups as well. The second needs neither and proves a special case of Lagrange's theorem on the way: applied to the projection $G \to G/N$ it gives $\lvert G \rvert = [G : N] \cdot \lvert N \rvert$ for a normal subgroup $N$. It is the fibre-counting proof of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser.proof-count-fibres]]) for the action $a \cdot h = f(a)h$ of $G$ on the set $H$.
 
 <!-- unit: kind=proof id=grp.homs.quotient-of-product.proof-surjection-onto-the-product of=grp.homs.quotient-of-product check=none -->
 **First proof of the theorem on quotients of products: a homomorphism on the product itself.**
@@ -436,13 +436,9 @@ $$(\mathbb{Z}/12\mathbb{Z})\,/\,(4\mathbb{Z}/12\mathbb{Z}) \cong \mathbb{Z}/4\ma
 an instance of the third isomorphism theorem ([[grp.homs.third-isomorphism]]).
 
 <!-- unit: kind=example id=grp.homs.eg-homs-out-of-cn check=script -->
-**Example (homomorphisms out of a finite cyclic group, by factoring through $\mathbb{Z}/n\mathbb{Z}$).** Let $C_n = \langle a \rangle$ be cyclic of order $n$ and let $H$ be any group. We show that sending a homomorphism $\varphi : C_n \to H$ to $\varphi(a)$ is a bijection from the set of homomorphisms $C_n \to H$ to the set of elements $h \in H$ with $h^n = e$. The lesson on homomorphisms out of cyclic groups proves this by checking that $a^k \mapsto h^k$ does not depend on the exponent $k$ chosen; the universal property removes that check.
+**Example (counting homomorphisms out of a finite cyclic group).** Let $C_n = \langle a \rangle$ be cyclic of order $n$ and let $H$ be a group. By [[grp.homs.homs-from-cyclic]], proved above by factoring $k \mapsto h^k$ through $\mathbb{Z}/n\mathbb{Z}$, sending a homomorphism $\varphi : C_n \to H$ to $\varphi(a)$ is a bijection from the set of homomorphisms $C_n \to H$ to the set of elements $h \in H$ with $h^n = e$. So counting homomorphisms out of $C_n$ is counting solutions of $h^n = e$ in the target.
 
-*Every homomorphism gives such an element.* $\varphi(a)^n = \varphi(a^n) = \varphi(e) = e$.
-
-*Every such element comes from exactly one homomorphism.* Let $h \in H$ with $h^n = e$. The map $p : \mathbb{Z} \to H$, $p(k) = h^k$, is a homomorphism ([[grp.foundations.laws-of-exponents]]), and $p(nq) = (h^n)^q = e$, so $n\mathbb{Z} \subseteq \ker p$. By [[grp.homs.quotient-universal-property]], $p$ factors through $\mathbb{Z}/n\mathbb{Z}$: there is a homomorphism $\bar p : \mathbb{Z}/n\mathbb{Z} \to H$ with $\bar p(k + n\mathbb{Z}) = h^k$ ([[tech.factor-through-the-quotient]]). Let $\theta : \mathbb{Z}/n\mathbb{Z} \to C_n$, $\theta(k + n\mathbb{Z}) = a^k$, be the isomorphism from the classification of cyclic groups proved above. Then $\varphi = \bar p \circ \theta^{-1}$ is a homomorphism $C_n \to H$ with $\varphi(a^k) = h^k$; in particular $\varphi(a) = h$. It is the only one: a homomorphism $\psi$ with $\psi(a) = h$ has $\psi(a^k) = \psi(a)^k = h^k$ for every $k$ ([[tech.pin-down-a-map-by-generator-images]]).
-
-*Two counts.* There are $4$ homomorphisms from $C_4$ to $S_3$, because the elements $h \in S_3$ with $h^4 = e$ are $e$ and the three transpositions. There are $2$ homomorphisms from $C_6$ to $C_4$, because in $C_4$ the condition $h^6 = e$ is the condition $h^2 = e$, which two elements satisfy.
+*Two counts.* There are $4$ homomorphisms from $C_4$ to $S_3$, because the elements $h \in S_3$ with $h^4 = e$ are $e$ and the three transpositions: the two $3$-cycles have order $3$, which does not divide $4$. There are $2$ homomorphisms from $C_6$ to $C_4$, because in $C_4 = \langle c \rangle$ the condition $h^6 = e$ is the condition $h^2 = e$ (as $h^4 = e$ always), which $e$ and $c^2$ satisfy.
 
 <!-- unit: kind=false-statement id=grp.homs.false-any-rule-on-cosets check=script -->
 **False: "a homomorphism $f$ on $G$ gives a map $aN \mapsto f(a)$ on $G/N$, for any normal subgroup $N$" (the hypothesis $N \subseteq \ker f$, dropped).**
@@ -458,7 +454,9 @@ an instance of the third isomorphism theorem ([[grp.homs.third-isomorphism]]).
 
 *Why it is tempting.* In the first examples one meets (the determinant, the sign, reduction modulo $n$) the homomorphism is onto its target, and the theorem is often remembered as "$G$ modulo the kernel is the other group".
 
-*Witness.* The smallest is the homomorphism from the trivial group to $C_2$: the quotient has one element and the target has two. A less degenerate one: $f : \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$, $f(x + 2\mathbb{Z}) = 2x + 4\mathbb{Z}$. It is a homomorphism with trivial kernel and image $\lbrace 0, 2 \rbrace$, so $G/\ker f$ has two elements and $H$ has four. Case 2 of the opening pair is an infinite witness in spirit, although there the quotient $\mathbb{R}/\mathbb{Z} \cong \mathbb{T}$ and the target $\mathbb{C}^{\times}$ need a further argument to be told apart: $\mathbb{T}$ has elements of every finite order and no others of the kind $\mathbb{C}^{\times}$ has, for instance $2$, which has infinite order and is a square, a cube, and so on, of elements of infinite order; a shorter route is the fourth row of the table, which shows that $\mathbb{T}$ is a proper quotient of $\mathbb{C}^{\times}$, but for infinite groups that alone does not rule out an isomorphism (Exercise 17).
+*Witness.* The smallest is the homomorphism from the trivial group to $C_2$: the quotient has one element and the target has two. A less degenerate one: $f : \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$, $f(x + 2\mathbb{Z}) = 2x + 4\mathbb{Z}$. It is a homomorphism with trivial kernel and image $\lbrace 0, 2 \rbrace$, so $G/\ker f$ has two elements and $H$ has four.
+
+Case 2 of the opening pair is not a safe witness. There the image $\mathbb{T}$ is a proper subgroup of the target $\mathbb{C}^{\times}$, but for infinite groups a proper subgroup can be isomorphic to the whole group: $x \mapsto 2x$ is an isomorphism from $\mathbb{Z}$ onto its proper subgroup $2\mathbb{Z}$. So the theorem's conclusion $\mathbb{R}/\mathbb{Z} \cong \mathbb{T}$ does not by itself show that $\mathbb{R}/\mathbb{Z} \not\cong \mathbb{C}^{\times}$; a witness has to show that the quotient and the target differ as groups, as the finite witnesses do by counting. For $\mathbb{T}$ and $\mathbb{C}^{\times}$ the answer is a surprise, given in the solution of Exercise 17.
 
 *Where the argument fails.* In Proof A, at "$\bar f$ is onto $\operatorname{im} f$": the elements reached are the values of $f$, and nothing reaches an element of $H$ outside $\operatorname{im} f$.
 

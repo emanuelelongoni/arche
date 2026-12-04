@@ -68,7 +68,7 @@ connections:
     reason: The inverse of a bijective homomorphism of groups is a homomorphism, but the inverse of a bijective order-preserving map need not preserve order; the false statement on ordered sets in this lesson gives a two-element witness.
 checks:
   scripts: [checks/isomorphisms.py]
-  attack: {date: null, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 13, open: 0}
 ---
 
 # Isomorphisms and what they preserve
@@ -77,7 +77,7 @@ Throughout, $G$, $H$ and $K$ are groups, written multiplicatively with identity 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.homs.pair-triangle-and-powers-of-two check=script -->
+<!-- unit: kind=pair id=grp.homs.pair-triangle-and-powers-of-two check=attacked,script -->
 **Two tables that are one table.**
 
 *Case 1: the symmetries of a triangle and the permutations of its corners.* Label the corners of an equilateral triangle $1, 2, 3$ anticlockwise. Let $r$ be the rotation by a third of a turn anticlockwise about the centre, which carries corner $1$ to $2$, $2$ to $3$ and $3$ to $1$, and let $s$ be the reflection in the line through corner $1$ and the centre, which fixes $1$ and swaps $2$ and $3$. The triangle has six symmetries, $e, r, r^2, s, sr, sr^2$, where $sr$ means "first $r$, then $s$". Record each symmetry by what it does to the corners:
@@ -128,7 +128,7 @@ A bijection $f$ with $f(xy) = f(x) f(y)$ for all $x, y$ is exactly a relabelling
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.homs.isomorphic-groups check=none -->
+<!-- unit: kind=definition id=grp.homs.isomorphic-groups check=attacked -->
 **Definition (isomorphism, isomorphic groups, isomorphism class).** An *isomorphism* from $G$ to $H$ is a homomorphism $f \colon G \to H$ that is a bijection. The groups $G$ and $H$ are *isomorphic*, written $G \cong H$, if there is an isomorphism from $G$ to $H$.
 
 - A property of groups is *invariant under isomorphism* if, whenever $G$ has it and $G \cong H$, then $H$ has it too.
@@ -138,13 +138,13 @@ A bijection $f$ with $f(xy) = f(x) f(y)$ for all $x, y$ is exactly a relabelling
 
 *Why "class" and not "set".* All the groups isomorphic to a given group do not form a set. Take a group $G$ and any set $x$. If $x$ is not an element of $G$, let $Y$ be the set obtained from $G$ by removing $e$ and putting $x$ in its place, and let $\beta \colon G \to Y$ send $e$ to $x$ and fix every other element; $\beta$ is a bijection. Carrying the operation of $G$ along $\beta$, that is, setting $y \ast y' = \beta\big(\beta^{-1}(y)\, \beta^{-1}(y')\big)$, makes $Y$ a group and $\beta$ an isomorphism ([[grp.foundations.transport-of-structure]]). So for every set $x$ some group isomorphic to $G$ has $x$ among its elements (if $x \in G$, the group $G$ itself). A set containing all the groups isomorphic to $G$ would then give, by taking the elements of each, a set containing every set, and there is no such set (Russell's paradox). So the relation is stated on a given set of groups, and "isomorphism class" is used as a figure of speech for "all groups isomorphic to this one". No argument in this library needs more.
 
-<!-- unit: kind=theorem id=grp.homs.inverse-of-isomorphism check=none -->
+<!-- unit: kind=theorem id=grp.homs.inverse-of-isomorphism check=attacked -->
 **Proposition (inverses and embeddings).** Let $f \colon G \to H$ be a homomorphism.
 
 1. If $f$ is a bijection, its inverse map $f^{-1} \colon H \to G$ is a homomorphism, so it is an isomorphism from $H$ to $G$.
 2. If $f$ is injective, its image $f(G)$ is a subgroup of $H$, and the map $f_0 \colon G \to f(G)$ given by $f_0(a) = f(a)$ is an isomorphism. So an injective homomorphism (an *embedding*) identifies $G$ with the subgroup $f(G)$ of $H$.
 
-<!-- unit: kind=theorem id=grp.homs.isomorphism-equivalence check=none -->
+<!-- unit: kind=theorem id=grp.homs.isomorphism-equivalence check=attacked -->
 **Proposition (being isomorphic is an equivalence relation).** For all groups $G$, $H$, $K$:
 
 1. $G \cong G$;
@@ -153,7 +153,7 @@ A bijection $f$ with $f(xy) = f(x) f(y)$ for all $x, y$ is exactly a relabelling
 
 So on any set of groups, being isomorphic is an equivalence relation, and the set is the disjoint union of its isomorphism classes ([[grp.order.equivalence-and-partition]]).
 
-<!-- unit: kind=theorem id=grp.homs.isomorphism-invariants check=none -->
+<!-- unit: kind=theorem id=grp.homs.isomorphism-invariants check=attacked -->
 **Theorem (what an isomorphism preserves).** Let $f \colon G \to H$ be an isomorphism.
 
 1. $G$ and $H$ have the same number of elements.
@@ -165,14 +165,14 @@ So on any set of groups, being isomorphic is an equivalence relation, and the se
 
 Each of these is used in the same way: to show that two groups are *not* isomorphic, find one of these features on which they differ.
 
-<!-- unit: kind=theorem id=grp.homs.d3-is-s3 check=none -->
+<!-- unit: kind=theorem id=grp.homs.d3-is-s3 check=attacked -->
 **Theorem (the symmetries of a triangle are all the permutations of its corners).** Let $D_3$ be the group of the six symmetries of an equilateral triangle with corners $1, 2, 3$, with $r$ and $s$ as in Case 1, so that $r$ has order $3$, $s$ has order $2$ and $s r s^{-1} = r^{-1}$.
 
 1. The map $\varphi \colon D_3 \to S_3$ that sends each symmetry to the permutation of the corners it causes is an isomorphism. On the elements written in the form $s^i r^k$ with $i \in \lbrace 0, 1 \rbrace$ and $k \in \lbrace 0, 1, 2 \rbrace$ it is
 $$\varphi(s^i r^k) = (2\,3)^i (1\,2\,3)^k .$$
 2. For $n \ge 4$, the map from $D_n$, the group of the $2n$ symmetries of a regular $n$-gon, to $S_n$ that sends a symmetry to the permutation of the $n$ corners it causes is an injective homomorphism and is not surjective, because $2n < n!$. In particular $D_n$ is not isomorphic to $S_n$ for $n \ge 4$.
 
-<!-- unit: kind=theorem id=grp.homs.circle-models check=none -->
+<!-- unit: kind=theorem id=grp.homs.circle-models check=attacked -->
 **Theorem (three models of the circle).** Let $\mathbb{T} = \lbrace z \in \mathbb{C} : z \bar z = 1 \rbrace$ be the complex numbers of modulus $1$ under multiplication ([[grp.zoo.circle]]); let $SO_2(\mathbb{R})$ be the real $2 \times 2$ matrices $A$ with $A^{\mathsf T} A = I$ and $\det A = 1$, under matrix multiplication; and let $\mathbb{R}/\mathbb{Z}$ be the quotient of the additive group of the reals by the integers ([[grp.cosets.quotient-group]]), written additively.
 
 1. The rule $\Phi(t + \mathbb{Z}) = e^{2\pi i t}$ is a well-defined isomorphism $\Phi \colon \mathbb{R}/\mathbb{Z} \to \mathbb{T}$. Its inverse sends $e^{2\pi i t}$ to $t + \mathbb{Z}$.
@@ -183,7 +183,7 @@ is an isomorphism $\Psi \colon \mathbb{T} \to SO_2(\mathbb{R})$. It sends $e^{i\
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.homs.inverse-of-isomorphism.proof-pull-back-through-f of=grp.homs.inverse-of-isomorphism check=none -->
+<!-- unit: kind=proof id=grp.homs.inverse-of-isomorphism.proof-pull-back-through-f of=grp.homs.inverse-of-isomorphism check=attacked -->
 **Proof of the proposition on inverses and embeddings.**
 
 *Idea.* To compare two elements of $G$, compare their images under $f$: an injective map loses nothing.
@@ -199,7 +199,7 @@ So $g(x) g(y)$ and $g(xy)$ have the same image under $f$, and as $f$ is injectiv
 *Uses.* [[grp.homs.homomorphism]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.homs.isomorphism-equivalence.proof-identity-inverse-composite of=grp.homs.isomorphism-equivalence check=none -->
+<!-- unit: kind=proof id=grp.homs.isomorphism-equivalence.proof-identity-inverse-composite of=grp.homs.isomorphism-equivalence check=attacked -->
 **Proof that being isomorphic is an equivalence relation.**
 
 *Idea.* Each property of an equivalence relation comes from one kind of isomorphism: the identity map, the inverse map and the composite.
@@ -219,7 +219,7 @@ On a set of groups the relation is therefore reflexive, symmetric and transitive
 *Uses.* [[grp.homs.inverse-of-isomorphism]], [[grp.order.equivalence-and-partition]].
 *Packaging.* Direct, one property at a time.
 
-<!-- unit: kind=proof id=grp.homs.isomorphism-invariants.proof-transport-each-property of=grp.homs.isomorphism-invariants check=none -->
+<!-- unit: kind=proof id=grp.homs.isomorphism-invariants.proof-transport-each-property of=grp.homs.isomorphism-invariants check=attacked -->
 **Proof A of the theorem on invariants: carry each defining equation across.**
 
 *Idea.* Each feature in the list is defined by equations in the group operation. A bijection that preserves products turns each such equation in $G$ into the same equation in $H$, and since every element of $H$ is $f$ of something, nothing in $H$ is missed.
@@ -243,7 +243,7 @@ The set of integers $k$ with $a^k = e$ is therefore the same as the set with $f(
 *Uses.* [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]], [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct, part by part; each converse by applying the forward direction to $f^{-1}$.
 
-<!-- unit: kind=proof id=grp.homs.isomorphism-invariants.proof-divisibility-both-ways of=grp.homs.isomorphism-invariants check=none -->
+<!-- unit: kind=proof id=grp.homs.isomorphism-invariants.proof-divisibility-both-ways of=grp.homs.isomorphism-invariants check=attacked -->
 **Proof B of part 2: the order of an image divides the order, in both directions.**
 
 *Idea.* A homomorphism can only shrink the order of an element, to a divisor. An isomorphism has a homomorphism going back, so the order cannot shrink either way.
@@ -257,7 +257,7 @@ If $a$ has infinite order, so does $f(a)$: otherwise the previous paragraph, app
 
 **Comparing the two proofs of part 2.** They rest on one fact, $f(a)^k = f(a^k)$, together with the fact that nothing but $e$ goes to $e$ in either direction. Proof A uses injectivity directly and shows that the two sets of exponents are equal; Proof B uses the homomorphism going back and the divisibility of orders. So they are one idea in two packagings. Proof A shows more for less: its argument for a single element never uses surjectivity, so it proves that any *injective* homomorphism preserves orders (Exercise 2). Proof B shows what survives for a homomorphism that is not injective: the order of $f(a)$ still divides that of $a$.
 
-<!-- unit: kind=proof id=grp.homs.d3-is-s3.proof-normal-form-and-relation of=grp.homs.d3-is-s3 check=script -->
+<!-- unit: kind=proof id=grp.homs.d3-is-s3.proof-normal-form-and-relation of=grp.homs.d3-is-s3 check=attacked,script -->
 **Proof A of part 1: write every element in one form and check one relation.**
 
 *Idea.* Every element of $D_3$ is $s^i r^k$ in exactly one way, and the relation $s r s^{-1} = r^{-1}$ gives a formula for the product of two such elements. The permutations $\sigma = (2\,3)$ and $\rho = (1\,2\,3)$ satisfy the same relation, so the same formula multiplies them.
@@ -287,7 +287,7 @@ which are distinct and are all six elements of $S_3$. So $\psi$ is a bijection, 
 *Uses.* [[grp.zoo.dn]], [[grp.homs.homomorphism]].
 *Packaging.* Direct: an explicit map, checked on a normal form.
 
-<!-- unit: kind=proof id=grp.homs.d3-is-s3.proof-faithful-action-and-count of=grp.homs.d3-is-s3 check=none -->
+<!-- unit: kind=proof id=grp.homs.d3-is-s3.proof-faithful-action-and-count of=grp.homs.d3-is-s3 check=attacked -->
 **Proof B of both parts: an action on the corners that loses nothing, and a count.**
 
 *Idea.* The corner map is a homomorphism because symmetries compose as maps. Only the identity fixes every corner, so the map is injective, and then the sizes decide whether it is onto.
@@ -305,7 +305,7 @@ Let $n \ge 3$ and let $\varphi \colon D_n \to S_n$ send a symmetry of the regula
 
 **Comparing the two proofs.** They have different ideas. Proof A is algebra: it needs the normal form and the relation of $D_3$, computes one conjugate in $S_3$, and produces the formula $s^i r^k \mapsto (2\,3)^i (1\,2\,3)^k$; it uses no geometry, so it shows that any group $G$ of order $6$ generated by an element $r$ of order $3$ and an element $s$ of order $2$ with $s r s^{-1} = r^{-1}$ is isomorphic to $S_3$. For such a $G$ the distinctness of the $s^i r^k$, which Proof A took from [[grp.zoo.dn]], needs one more step: by $(\ast)$ the six products $s^i r^k$ are closed under multiplication and include $e$; in a finite group the inverse of each element is a positive power of it, so every element of $G$, being a product of $r$, $s$ and their inverses, is a product of copies of $r$ and $s$ and so is one of the six; as $|G| = 6$, the six are distinct. Proof B uses one fact of geometry and multiplies no two permutations; it gets the formula only by reading off $\varphi(r)$ and $\varphi(s)$ and using that $\varphi$ is a homomorphism, but it explains *why* the map is a homomorphism (symmetries compose as maps) and it generalises at once to every $n$, where it shows exactly what breaks: injectivity survives and surjectivity was only an accident of $6 = 3!$. Proof B is an instance of identifying a group by a faithful action and a comparison of orders, which recurs throughout the subject.
 
-<!-- unit: kind=proof id=grp.homs.circle-models.proof-explicit-maps of=grp.homs.circle-models check=none -->
+<!-- unit: kind=proof id=grp.homs.circle-models.proof-explicit-maps of=grp.homs.circle-models check=attacked -->
 **Proof of the theorem on models of the circle.**
 
 *Idea.* Write down the maps and check each property; the one subtle point is that $\Phi$ is defined on cosets, so its value must not depend on the number $t$ chosen to name the coset.
@@ -329,7 +329,7 @@ The isomorphism of part 1 is obtained again, without the check that $\Phi$ is we
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.homs.eg-telling-groups-apart check=script -->
+<!-- unit: kind=example id=grp.homs.eg-telling-groups-apart check=attacked,script -->
 **Example (telling groups apart by an invariant).** Each row gives two groups with the same number of elements and a feature, preserved by every isomorphism by [[grp.homs.isomorphism-invariants]], on which they differ. Here $V_4$ is the Klein four-group, $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$ ([[grp.zoo.v4]]); $D_4$ is the group of the eight symmetries of a square ([[grp.zoo.d4]]); $Q_8$ is the quaternion group $\lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$.
 
 | Groups | Feature | Values |
@@ -343,7 +343,7 @@ The last row needs a feature finer than the first ones: $D_4$ and $Q_8$ both hav
 
 That $\mathbb{Q}$ is not cyclic: if $\mathbb{Q} = \langle q \rangle$ then $q \ne 0$, and $q/2 = mq$ for some integer $m$, so $m = 1/2$, which is not an integer.
 
-<!-- unit: kind=example id=grp.homs.eg-quaternion-by-conditions check=script -->
+<!-- unit: kind=example id=grp.homs.eg-quaternion-by-conditions check=attacked,script -->
 **Example (conditions that determine a group up to isomorphism).** Let $G$ be a group of order $8$ generated by two elements $a, b$ with
 
 $$a^4 = e, \qquad b^2 = a^2, \qquad b a b^{-1} = a^{-1} .$$
@@ -366,21 +366,21 @@ The right side depends only on $i, j, k, l$. So if $G'$ is a second group of ord
 
 *The condition on the order is needed.* The cyclic group $C_2 = \langle c \rangle$ with $a = b = c$ satisfies all three equations ($c^4 = e$, $c^2 = c^2$, $c c c^{-1} = c = c^{-1}$), and it is not a quaternion group. Presentations of groups by generators and equations, and what they determine without a condition on the order, are the subject of [[grp.free.presentation]].
 
-<!-- unit: kind=example id=grp.homs.eg-embedding-onto-image check=script -->
+<!-- unit: kind=example id=grp.homs.eg-embedding-onto-image check=attacked,script -->
 **Example (an embedding is an isomorphism onto its image).** By part 2 of [[grp.homs.inverse-of-isomorphism]]:
 
 - $n \mapsto 2n$ is an injective homomorphism from $(\mathbb{Z}, +)$ to itself, so $\mathbb{Z} \cong 2\mathbb{Z}$: an infinite group can be isomorphic to a proper subgroup of itself. A finite group cannot, since a proper subgroup has fewer elements.
 - The homomorphism $C_2 = \lbrace e, c \rbrace \to S_3$ with $c \mapsto (1\,2)$ is injective, so $C_2$ is isomorphic to the subgroup $\lbrace e, (1\,2) \rbrace$ of $S_3$.
 - Sending $\sigma \in S_3$ to the permutation of the set with elements $1, 2, 3, 4$ that agrees with $\sigma$ on $1, 2, 3$ and fixes $4$ is an injective homomorphism $S_3 \to S_4$. So $S_3$ is isomorphic to the subgroup of $S_4$ of permutations fixing $4$, which has $6$ elements.
 
-<!-- unit: kind=example id=grp.homs.eg-r-mod-z-as-interval check=script -->
+<!-- unit: kind=example id=grp.homs.eg-r-mod-z-as-interval check=attacked,script -->
 **Example ($\mathbb{R}/\mathbb{Z}$ as an interval with addition modulo $1$).** Each coset $t + \mathbb{Z}$ contains exactly one number in the interval $[0, 1)$: it contains $t - \lfloor t \rfloor$, where $\lfloor t \rfloor$ is the greatest integer at most $t$; and two numbers of $[0, 1)$ differ by less than $1$, so they cannot differ by a non-zero integer. So $\beta(x) = x + \mathbb{Z}$ is a bijection from $[0, 1)$ to $\mathbb{R}/\mathbb{Z}$. Carrying the addition of cosets back along $\beta$ gives the operation
 
 $$x \oplus y = \begin{cases} x + y & \text{if } x + y < 1, \\ x + y - 1 & \text{if } x + y \ge 1, \end{cases}$$
 
 since $0 \le x + y < 2$ and the representative of $x + y + \mathbb{Z}$ in $[0, 1)$ is the one given. With this operation $[0, 1)$ is a group and $\beta$ is an isomorphism ([[grp.foundations.transport-of-structure]]). For instance $0.7 \oplus 0.6 = 0.3$, the identity is $0$, the inverse of $x \ne 0$ is $1 - x$, and the only element of order $2$ is $1/2$: $x \oplus x = 0$ with $x \ne 0$ means $2x = 1$. Through [[grp.homs.circle-models]], $x$ corresponds to the rotation by the fraction $x$ of a full turn, and $\oplus$ is "turn, then turn again, and forget whole turns".
 
-<!-- unit: kind=false-statement id=grp.homs.false-same-order-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-same-order-isomorphic check=attacked,script -->
 **False: "two groups with the same number of elements are isomorphic."**
 
 *Why it is tempting.* There is a bijection between any two sets of the same size, and for the orders $1, 2, 3, 5, 7$ all groups of that order are isomorphic: for order $1$ because a group with one element is $\lbrace e \rbrace$ and any two such groups are isomorphic by the only map between them, and for the primes $2, 3, 5, 7$ because a group of prime order is cyclic ([[grp.cosets.prime-order-cyclic]]).
@@ -389,7 +389,7 @@ since $0 \le x + y < 2$ and the representative of $x + y + \mathbb{Z}$ in $[0, 1
 
 *Where the argument fails.* A bijection exists, but an isomorphism must also carry products to products, and then by part 2 of [[grp.homs.isomorphism-invariants]] it would carry the one element of order $2$ in $C_4$ onto the three in $V_4$.
 
-<!-- unit: kind=false-statement id=grp.homs.false-same-order-profile-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-same-order-profile-isomorphic check=attacked,script -->
 **False: "two finite groups with the same number of elements of each order are isomorphic."**
 
 *Why it is tempting.* The number of elements of each order told apart every pair of groups in the example above, and it is the first invariant one computes.
@@ -402,7 +402,7 @@ Both have $27$ elements. In $G$ every element other than the identity has order 
 
 *Where the argument fails.* An isomorphism must carry each element of order $n$ to an element of order $n$, so equal counts are necessary. They are not sufficient: a bijection matching orders need not carry products to products, and the counts say nothing about how two elements multiply.
 
-<!-- unit: kind=false-statement id=grp.homs.false-bijection-is-isomorphism check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-bijection-is-isomorphism check=attacked,script -->
 **False: "if $G \cong H$, then every bijection from $G$ to $H$ that sends $e$ to $e$ is an isomorphism."**
 
 *Why it is tempting.* Isomorphic groups are "the same group", so it seems that any matching of their elements should do.
@@ -411,7 +411,7 @@ Both have $27$ elements. In $G$ every element other than the identity has order 
 
 *Where the argument fails.* $G \cong H$ says that *some* bijection carries products to products, not that every one does. Here $\beta$ sends $c$, of order $4$, to $c^2$, of order $2$, which no isomorphism can do. Of the $3! = 6$ bijections of $C_4$ fixing $e$, exactly two are isomorphisms: the identity, and the map swapping $c$ and $c^3$.
 
-<!-- unit: kind=false-statement id=grp.homs.false-dn-is-sn check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-dn-is-sn check=attacked,script -->
 **False: "the symmetry group $D_n$ of a regular $n$-gon is isomorphic to $S_n$ for every $n \ge 3$."** (The hypothesis $n = 3$ of part 1 of [[grp.homs.d3-is-s3]], dropped.)
 
 *Why it is tempting.* For the triangle, every permutation of the corners is a symmetry, and the corner map is an isomorphism.
@@ -420,7 +420,7 @@ Both have $27$ elements. In $G$ every element other than the identity has order 
 
 *Where the argument fails.* In Proof B the corner map is injective for every $n$. Only the last step, the comparison of sizes, used $n = 3$: $2 \cdot 3 = 3!$, while $2n < n!$ for $n \ge 4$.
 
-<!-- unit: kind=false-statement id=grp.homs.false-hom-carries-centre check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-hom-carries-centre check=attacked,script -->
 **False: "a homomorphism carries the centre into the centre."** (The hypothesis that $f$ is bijective in part 4 of [[grp.homs.isomorphism-invariants]], dropped.)
 
 *Why it is tempting.* An isomorphism carries the centre onto the centre, and an element that commutes with everything seems to keep doing so after it is mapped.
@@ -429,7 +429,7 @@ Both have $27$ elements. In $G$ every element other than the identity has order 
 
 *Where the argument fails.* In Proof A of part 4, $f(z)$ is shown to commute with every element $y$ of $H$ by writing $y = f(g)$. That step needs $f$ to be onto. Here $f(z) = (1\,2)$ commutes with every element of $f(L)$, but not with $(1\,3)$, which is not in the image.
 
-<!-- unit: kind=false-statement id=grp.homs.false-monotone-bijection-inverse-monotone check=none -->
+<!-- unit: kind=false-statement id=grp.homs.false-monotone-bijection-inverse-monotone check=attacked -->
 **False: "a bijection between two partially ordered sets that preserves the order has an inverse that preserves the order."** (Part 1 of [[grp.homs.inverse-of-isomorphism]] with "group" and "product" replaced by "ordered set" and "order", in the sense of [[grp.order.order-isomorphism]].)
 
 *Why it is tempting.* For groups, the inverse of a bijective homomorphism is a homomorphism, and the proof looks as though it would go through for any kind of structure.
@@ -440,7 +440,7 @@ Both have $27$ elements. In $G$ every element other than the identity has order 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the groups $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$, each with $8$ elements, give the number of elements of order $1$, $2$, $4$ and $8$. Which of the five groups are isomorphic to each other?
 
 <details>
@@ -476,7 +476,7 @@ The five rows are different, so by part 2 of [[grp.homs.isomorphism-invariants]]
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.02 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.02 form=prove marking=judged level=1 check=attacked -->
 **Exercise 2.** Let $f \colon G \to H$ be an injective homomorphism, not necessarily surjective. Show that for every $a \in G$ the elements $a$ and $f(a)$ have the same order. Show by an example that "injective" cannot be replaced by "surjective".
 
 <details>
@@ -494,7 +494,7 @@ The five rows are different, so by part 2 of [[grp.homs.isomorphism-invariants]]
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** The following proof that $G \cong H$ implies $H \cong G$ quotes no result on inverses. One step is missing. Supply it.
 
 > Let $f \colon G \to H$ be an isomorphism. Since $f$ is a bijection it has an inverse map $g \colon H \to G$, which is also a bijection. Let $x, y \in H$.
@@ -516,7 +516,7 @@ The step uses both halves of "isomorphism": that $f$ preserves products (to comp
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.04 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.04 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 4.** For $n = 8, 10, 12$, the units modulo $n$, the residues coprime to $n$, form a group of order $4$ under multiplication modulo $n$. Decide in each case whether it is isomorphic to $C_4$ or to $V_4$, and write down an isomorphism.
 
 <details>
@@ -536,7 +536,7 @@ The step uses both halves of "isomorphism": that $f$ preserves products (to comp
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.05 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.05 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 5.** True or false? Give a proof or a witness for each.
 
 (a) Any two groups with $5$ elements are isomorphic.
@@ -563,7 +563,7 @@ The step uses both halves of "isomorphism": that $f$ preserves products (to comp
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.06 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.06 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Let $D_3 = \langle r, s \rangle$ with $r^3 = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$, and let $\varphi(s^i r^k) = (2\,3)^i (1\,2\,3)^k$. The following argument claims that $\varphi$ is not a homomorphism. Exactly one step is wrong. Which, and why?
 
 1. From $s r s^{-1} = r^{-1}$ we get $r s = s r^{-1} = s r^2$.
@@ -585,7 +585,7 @@ Steps 1, 2 and 3 are correct: step 1 is the relation rearranged, step 2 is the d
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** How many isomorphisms are there from $D_3 = \langle r, s \rangle$ to $S_3$? List them by the images of $r$ and $s$.
 
 <details>
@@ -605,7 +605,7 @@ The six are, writing $(\varphi(r), \varphi(s))$: $((1\,2\,3), (2\,3))$, $((1\,2\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.08 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.08 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 8.** Let $f \colon G \to H$ be a homomorphism.
 
 (a) Show that if $f$ is surjective then $f(Z(G)) \subseteq Z(H)$, and give an example where $f$ is surjective and $f(Z(G)) \ne Z(H)$.
@@ -634,7 +634,7 @@ Summary: surjectivity carries the centre into the centre, injectivity catches ev
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.09 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.09 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 9.** True or false? Give an isomorphism, or a feature that tells the groups apart.
 
 (a) $(\mathbb{R}, +) \cong (\mathbb{R}_{>0}, \times)$, the positive reals under multiplication.
@@ -661,7 +661,7 @@ Summary: surjectivity carries the centre into the centre, injectivity catches ev
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find two subgroups of $S_4$ that are isomorphic to each other, one normal in $S_4$ and the other not.
 
 <details>
@@ -683,7 +683,7 @@ So normality is not a property of a group up to isomorphism: it is a property of
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** List the subgroups of $D_4 = \langle r, s \rangle$ (with $r^4 = e$, $s^2 = e$, $s r s^{-1} = r^{-1}$) and of $Q_8$, sorted by their number of elements. Which features, among the number of elements, being abelian and the order of the centre, fail to tell $D_4$ and $Q_8$ apart, and does the count of subgroups succeed?
 
 <details>
@@ -701,7 +701,7 @@ So normality is not a property of a group up to isomorphism: it is a property of
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.12 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.12 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 12.** For each rule on $\mathbb{R}/\mathbb{Z}$, decide whether it defines a map from $\mathbb{R}/\mathbb{Z}$ to itself, and if it does, whether that map is an isomorphism.
 
 (a) $t + \mathbb{Z} \mapsto 2t + \mathbb{Z}$.
@@ -728,7 +728,7 @@ So normality is not a property of a group up to isomorphism: it is a property of
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Show that every group with $4$ elements is isomorphic to $C_4$ or to $V_4$, and not to both.
 
 <details>
@@ -750,7 +750,7 @@ So the condition "$4$ elements and not cyclic" determines the Klein four-group u
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** (a) Show that $t + \mathbb{Z}$ has finite order in $\mathbb{R}/\mathbb{Z}$ if and only if $t$ is rational.
 (b) Let $n \ge 1$. Show that exactly $n$ elements $x$ of $\mathbb{R}/\mathbb{Z}$ satisfy $nx = 0$, and list them.
 (c) Deduce that $\mathbb{R}/\mathbb{Z}$ is not isomorphic to $(\mathbb{R}, +)$ or to $(\mathbb{R}^{\times}, \times)$, and find the number of matrices $A \in SO_2(\mathbb{R})$ with $A^n = I$.
@@ -772,24 +772,23 @@ By [[grp.homs.circle-models]], $t + \mathbb{Z} \mapsto$ (rotation by $2\pi t$) i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.15 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.15 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 15.** The lines below, put in the right order, prove that $(\mathbb{Z}, +)$ and $(\mathbb{Q}, +)$ are not isomorphic. Two of the lines do not belong to the proof. Give the order and name the two lines left out.
 
-- A. So every rational number is an integer multiple of $q$.
+- A. Then $q/2 = mq$ for some integer $m$, and dividing by $q$ gives $m = 1/2$.
 - B. Suppose $f \colon \mathbb{Z} \to \mathbb{Q}$ is an isomorphism, and put $q = f(1)$.
-- C. In particular $q \ne 0$, since otherwise $\mathbb{Q}$ would be $\lbrace 0 \rbrace$.
-- D. Then $q/2 = mq$ for some integer $m$, and dividing by $q$ gives $m = 1/2$.
-- E. Every integer is $k \cdot 1$, so every element of $\mathbb{Q} = f(\mathbb{Z})$ is $f(k \cdot 1) = kq$.
+- C. Both groups are infinite and countable, so they have the same number of elements.
+- D. Every integer is $k \cdot 1$, so every element of $\mathbb{Q} = f(\mathbb{Z})$ is $f(k \cdot 1) = kq$ for some integer $k$.
+- E. As every rational number is an integer multiple of $q$ and $\mathbb{Q}$ is not $\lbrace 0 \rbrace$, $q \ne 0$.
 - F. But $1/2$ is not an integer, a contradiction; so no isomorphism exists.
-- G. Both groups are infinite and countable, so they have the same number of elements.
-- H. Since both groups are abelian, the inverse of $f$ is a homomorphism.
+- G. Since both groups are abelian, the inverse of $f$ is a homomorphism.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** B, E, A, C, D, F. Lines G and H do not belong.
+**Answer.** B, D, E, A, F. Lines C and G do not belong.
 
-B introduces $f$ and $q$. E uses that $f$ is onto and preserves multiples, which needs $f$ and $q$ from B. A restates E. C needs A: it is the fact that $\mathbb{Q}$ would be $\lbrace kq \rbrace$. D needs $q \ne 0$ from C to divide, and needs A to write $q/2$ as $mq$. F closes the contradiction from D. Line G is true but does not help: equal size is necessary for an isomorphism, not sufficient. Line H is true for every isomorphism, abelian or not ([[grp.homs.inverse-of-isomorphism]]), and the proof does not use the inverse.
+The order is forced. B introduces $f$ and $q$, which every other line of the proof mentions, so it comes first. D uses that $f$ is onto and preserves multiples, and needs $f$ and $q$ from B. E needs D: it uses that every rational number is a multiple of $q$. A needs D to write $q/2$ as $mq$, and needs $q \ne 0$ from E to divide; so A comes after both D and E. F closes the contradiction from A. Line C is true but does not help: equal size is necessary for an isomorphism, not sufficient. Line G is true for every isomorphism, abelian or not ([[grp.homs.inverse-of-isomorphism]]), and the proof does not use the inverse.
 
 **Techniques.** [[tech.distinguish-by-an-invariant]]: being cyclic.
 
@@ -797,7 +796,7 @@ B introduces $f$ and $q$. E uses that $f$ is onto and preserves multiples, which
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Consider three groups with $16$ elements:
 
 - $G_1 = C_4 \times C_4$;
@@ -829,7 +828,7 @@ B introduces $f$ and $q$. E uses that $f$ is onto and preserves multiples, which
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.17 form=example-hunt marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.isomorphisms.17 form=prove marking=judged level=4 check=attacked -->
 **Exercise 17.** (a) Show that if $G$ and $H$ are finite and each has an injective homomorphism into the other, then $G \cong H$.
 (b) Find two groups $G$ and $H$, each with an injective homomorphism into the other, that are not isomorphic.
 
@@ -844,13 +843,13 @@ B introduces $f$ and $q$. E uses that $f$ is onto and preserves multiples, which
 
 *$G$ into $H$.* Let $d \colon \mathbb{Z}/2 \to \mathbb{Z}/4$ send $0 \mapsto 0$ and $1 \mapsto 2$; it is an injective homomorphism, since $2 + 2 = 0$ in $\mathbb{Z}/4$. Then $(x_1, x_2, x_3, \dots) \mapsto (d(x_1), x_2, x_3, \dots)$ is an injective homomorphism.
 
-*Not isomorphic.* Call an element a *double* if it is $u + u$ for some $u$. An isomorphism carries doubles to doubles and elements of order $2$ to elements of order $2$ (part 6, written additively, and part 2 of [[grp.homs.isomorphism-invariants]]). In $H$ every element of order $2$ is a double: $2y = 0$ means every term is $0$ or $2$, and then $y = u + u$ where $u$ has a term $1$ wherever $y$ has a $2$. In $G$ the element $(1, 0, 0, \dots)$ has order $2$ but is not a double, since the first term of $u + u$ is $2u_1 = 0$ in $\mathbb{Z}/2$. So $G \not\cong H$.
+*Not isomorphic.* Call an element a *double* if it is $u + u$ for some $u$. Let $f \colon G \to H$ be an isomorphism. By part 6 of [[grp.homs.isomorphism-invariants]], written additively, $f$ maps the set of doubles of $G$ onto the set of doubles of $H$; as $f$ is injective, an element $x$ of $G$ is a double if and only if $f(x)$ is. By part 2, $x$ has order $2$ if and only if $f(x)$ has. So $f$ would carry an element of order $2$ that is not a double to an element of order $2$ that is not a double. In $H$ every element of order $2$ is a double: $2y = 0$ means every term is $0$ or $2$, and then $y = u + u$ where $u$ has a term $1$ wherever $y$ has a $2$. In $G$ the element $(1, 0, 0, \dots)$ has order $2$ but is not a double, since the first term of $u + u$ is $2u_1 = 0$ in $\mathbb{Z}/2$. So $G$ has an element of order $2$ that is not a double and $H$ has none, and $G \not\cong H$.
 
 *What else a reader might find.* Free groups of ranks $2$ and $3$ give another pair: the free group of rank $3$ is a subgroup of the free group of rank $2$ ([[grp.free.schreier-index-formula]]), the other embedding is plain, and the ranks differ ([[grp.free.rank]]).
 
 **Techniques.** [[tech.test-against-infinite-groups]], [[tech.distinguish-by-an-invariant]], [[tech.compare-sizes-to-force-equality]] in (a).
 
-**Where else.** The analogous statement for sets, with injective maps, is true (the Schröder–Bernstein theorem); for groups it holds only with finiteness. The same contrast between finite and infinite appears in [[grp.foundations.false-not-isomorphic-to-proper-subgroup]].
+**Where else.** The analogous statement for sets, with injective maps, is true (the Schröder–Bernstein theorem); for groups the hypothesis that $G$ and $H$ are finite cannot be dropped, by part (b). The same contrast between finite and infinite appears in [[grp.foundations.false-not-isomorphic-to-proper-subgroup]].
 
 </details>
 
@@ -870,7 +869,7 @@ B introduces $f$ and $q$. E uses that $f$ is onto and preserves multiples, which
 
 **[[tech.define-on-generators-and-check-relations]] and [[tech.pin-down-a-map-by-generator-images]].** Used together in Exercise 7: the images of the generators are listed by their orders, which bounds the number of isomorphisms by six, and each candidate is checked against the relation $s r s^{-1} = r^{-1}$; that each candidate is onto then comes from a count, the image having more than $3$ elements and an order dividing $6$. The first is also the core of Proof A that $D_3 \cong S_3$. Where else: [[grp.free.von-dyck]]; [[grp.homs.aut-of-cyclic]].
 
-**[[tech.check-on-generators]]: to prove something for every element, show that the elements for which it holds form a subgroup containing a generating set.** Used at the end of Proof A that $D_3 \cong S_3$: the elements on which $\varphi$ and $\psi$ agree form a subgroup containing $r$ and $s$, so $\varphi = \psi$. Where else: [[grp.free.von-dyck]]; [[grp.homs.inner-automorphisms]].
+**[[tech.check-on-generators]]: to prove something for every element, show that the elements for which it holds form a subgroup containing a generating set.** Used at the end of Proof A that $D_3 \cong S_3$: the elements on which $\varphi$ and $\psi$ agree form a subgroup containing $r$ and $s$, so $\varphi = \psi$. Where else: [[grp.cosets.centraliser]]; showing that a subgroup is normal by conjugating its generators ([[grp.cosets.normal-subgroup]]).
 
 **[[tech.check-well-definedness]]: a rule on cosets must give the same value for two names of one coset.** Used in the proof of [[grp.homs.circle-models]] and in Exercise 12, where two rules fail. Where else: [[grp.cosets.quotient-group]]; [[grp.homs.quotient-universal-property]].
 

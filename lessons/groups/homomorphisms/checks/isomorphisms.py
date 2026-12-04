@@ -223,6 +223,20 @@ assert compose(perm(3, (1, 2, 3)), perm(3, (2, 3))) == perm(3, (1, 2))
 for A in table.values():
     for B in table.values():
         assert to_perm(matmul(A, B)) == compose(to_perm(A), to_perm(B))
+# the multiplication table of the six symmetries shown in Case 1: row x, column y, entry xy
+names = ["e", "r", "r2", "s", "sr", "sr2"]
+shown = [["e", "r", "r2", "s", "sr", "sr2"],
+         ["r", "r2", "e", "sr2", "s", "sr"],
+         ["r2", "e", "r", "sr", "sr2", "s"],
+         ["s", "sr", "sr2", "e", "r", "r2"],
+         ["sr", "sr2", "s", "r2", "e", "r"],
+         ["sr2", "s", "sr", "r", "r2", "e"]]
+for x, row in zip(names, shown):
+    for y, entry in zip(names, row):
+        assert to_perm(matmul(table[x], table[y])) == expected[entry], (x, y)
+# relabelling the table by the corner map gives the multiplication table of S_3
+assert all(compose(expected[x], expected[y]) == expected[entry]
+           for x, row in zip(names, shown) for y, entry in zip(names, row))
 # Case 2
 pw = {k: pow(2, k, 5) for k in range(4)}
 assert [pw[k] for k in range(4)] == [1, 2, 4, 3]
@@ -366,6 +380,8 @@ done("grp.homs.eg-r-mod-z-as-interval")
 # ===============================================================================================
 # grp.homs.false-same-order-isomorphic
 assert C4.profile() == {1: 1, 2: 1, 4: 2} and V4.profile() == {1: 1, 2: 3}
+assert all(all(n % d for d in range(2, n)) for n in (2, 3, 5, 7))      # the primes named
+assert all(n == 1 or all(n % d for d in range(2, n)) for n in range(1, 4))  # orders below 4
 done("grp.homs.false-same-order-isomorphic")
 
 # ===============================================================================================

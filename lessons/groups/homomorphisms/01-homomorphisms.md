@@ -315,11 +315,11 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 - *Rings.* A ring homomorphism preserves addition and multiplication, and by convention also sends $1$ to $1$. The last condition does not follow from the other two: on $\mathbb{Z}/6$ the map $x \mapsto 3x$ preserves sums and products (because $3 \cdot 3 = 9 \equiv 3$), and sends $1$ to $3$. As in the theorem, what is forced is only that $h(1)$ equals its own square.
 - *Vector spaces.* A linear map between vector spaces over a field $F$ preserves addition and multiplication by each scalar $\lambda \in F$: $h(u + v) = h(u) + h(v)$ and $h(\lambda v) = \lambda h(v)$. Each scalar acts as a one-place operation, and the map must respect all of them. It is in particular a homomorphism of the additive groups, so it sends $0$ to $0$.
-- *Fields.* A homomorphism of fields is a ring homomorphism between fields. It is always injective, which is why such maps are called *embeddings*: if $h(a) = 0$ with $a \ne 0$, then $1 = h(1) = h(a a^{-1}) = h(a) h(a^{-1}) = 0$, which is impossible in a field.
+- *Fields.* A homomorphism of fields is a ring homomorphism between fields. It is always injective, which is why such maps are called *embeddings*: if $h(a) = 0$ with $a \ne 0$, then $1 = h(1) = h(a a^{-1}) = h(a) h(a^{-1}) = 0$, which is impossible in a field. So the kernel of $h$, as a homomorphism of the additive groups, is $\lbrace 0 \rbrace$, and $h$ is injective by [[grp.homs.injective-iff-trivial-kernel]] applied to the additive groups.
 - *Monoids.* A monoid homomorphism must be required to send $1$ to $1$; [[grp.homs.false-monoid-map-preserves-identity]] shows why.
 
 <!-- unit: kind=false-statement id=grp.homs.false-monoid-map-preserves-identity check=script -->
-**False: "a map between monoids that preserves products sends the identity to the identity."** (The hypothesis that the target has inverses, dropped.)
+**False: "a map between monoids that preserves products sends the identity to the identity."** (Inverses dropped from both the source and the target; Exercise 6 shows that it is the inverses of the target that matter.)
 
 *Why it is tempting.* For groups the condition $f(e) = e$ follows from the product rule, and the proof seems to use nothing but that rule.
 
@@ -343,7 +343,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 *Witness.* Reduction $\mathbb{Z}/4 \to \mathbb{Z}/2$, $x \mapsto x \bmod 2$, which is a homomorphism because addition modulo $4$ followed by reduction modulo $2$ is addition modulo $2$. The element $1$ has order $4$ in $\mathbb{Z}/4$, and its image $1$ has order $2$ in $\mathbb{Z}/2$. An infinite witness: reduction $\mathbb{Z} \to \mathbb{Z}/2$ sends $1$, of infinite order, to an element of order $2$.
 
-*Where the argument fails.* Part 1 of [[grp.homs.order-of-image-element]] gives only that the order of $f(a)$ divides the order of $a$. To get equality, Proof A needs $f(a)^k = e \Rightarrow a^k = e$, and that is injectivity: in the witness $f(1)^2 = 0$ while $1 + 1 = 2 \ne 0$, because $2$ lies in the kernel $\lbrace 0, 2 \rbrace$.
+*Where the argument fails.* Part 1 of [[grp.homs.order-of-image-element]] gives only that the order of $f(a)$ divides the order of $a$. To get equality, Proof A needs $f(a)^k = e \Rightarrow a^k = e$, that is, no power of $a$ other than $e$ lies in the kernel: $\langle a \rangle \cap \ker f = \lbrace e \rbrace$. Injectivity gives this for every $a$. In the witness it fails for $a = 1$: $f(1)^2 = 0$ while $1 + 1 = 2 \ne 0$, because $2$ lies in the kernel $\lbrace 0, 2 \rbrace$. A map that is not injective can still keep the order of a particular element: the projection $\mathbb{Z}/2 \times \mathbb{Z}/2 \to \mathbb{Z}/2$, $(u, v) \mapsto u$, has kernel $\lbrace (0, 0), (0, 1) \rbrace$ and sends $(1, 0)$, of order $2$, to $1$, of order $2$.
 
 <!-- unit: kind=false-statement id=grp.homs.false-injective-endo-onto check=none -->
 **False: "an injective endomorphism of a group is an automorphism."**
@@ -359,7 +359,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 *Why it is tempting.* The theorem's statement mentions only the elements sent to $e$, so the product rule seems to play no part.
 
-*Witness.* The map $g \colon \mathbb{Z}/3 \to \mathbb{Z}/3$ with $g(0) = 0$, $g(1) = 1$, $g(2) = 1$. Only $0$ is sent to $0$, and $g(1) = g(2)$. It is not a homomorphism: $g(1 + 1) = g(2) = 1$ while $g(1) + g(1) = 2$. No smaller witness exists: on a set with two elements, if only one is sent to $e$ then the other is not, so their images differ and the map is injective.
+*Witness.* The map $g \colon \mathbb{Z}/3 \to \mathbb{Z}/3$ with $g(0) = 0$, $g(1) = 1$, $g(2) = 1$. Only $0$ is sent to $0$, and $g(1) = g(2)$. It is not a homomorphism: $g(1 + 1) = g(2) = 1$ while $g(1) + g(1) = 2$. No witness has a smaller source. On a group of order $1$ every map is injective. On a group $\lbrace e, x \rbrace$ of order $2$, if only $e$ is sent to $e$ then $x$ is not, so the images of $e$ and $x$ differ and the map is injective. Measured by the target, there is a smaller witness: $\mathbb{Z}/3 \to \mathbb{Z}/2$ with $0 \mapsto 0$ and $1, 2 \mapsto 1$.
 
 *Where the argument fails.* Proof A turns the collision $g(1) = g(2)$ into $g(2 - 1) = g(2) - g(1) = 0$, and the step $g(2 - 1) = g(2) - g(1)$ is the product rule together with the rule for inverses. Without them a collision away from $e$ leaves no trace at $e$.
 
@@ -467,7 +467,7 @@ The equality before it, $f(b)^{-1} = f(b^{-1})$, is Part 2 of [[grp.homs.hom-pre
 
 **Answer.** Step (5).
 
-From $f(a^m) = f(e)$ the step concludes $a^m = e$, which would need $f$ to be injective, equivalently $\ker f = \lbrace e \rbrace$ ([[grp.homs.injective-iff-trivial-kernel]]). All the step knows is that $a^m \in \ker f$. Steps (1) and (2) are the theorem and the hypothesis; (3) is the criterion that $g^k = e$ exactly when the order of $g$ divides $k$; (4) is (1) with $m$ in place of $n$; (6) is the same criterion applied to $a$. The claim is false: for reduction $\mathbb{Z}/4 \to \mathbb{Z}/2$ and $a = 1$, $n = 4$ and $m = 2$, and step (5) would assert $1 + 1 = 0$ in $\mathbb{Z}/4$.
+From $f(a^m) = f(e)$ the step concludes $a^m = e$. All the step knows is that $a^m \in \ker f$, and to conclude $a^m = e$ from that it would need $\langle a \rangle \cap \ker f = \lbrace e \rbrace$: no power of $a$ other than $e$ is sent to $e$. Injectivity, equivalently $\ker f = \lbrace e \rbrace$ ([[grp.homs.injective-iff-trivial-kernel]]), is the hypothesis that gives this for every $a$ at once; the argument as stated assumes nothing that gives it. Steps (1) and (2) are the theorem and the hypothesis; (3) is the criterion that $g^k = e$ exactly when the order of $g$ divides $k$; (4) is (1) with $m$ in place of $n$; (6) is the same criterion applied to $a$. The claim is false: for reduction $\mathbb{Z}/4 \to \mathbb{Z}/2$ and $a = 1$, $n = 4$ and $m = 2$, and step (5) would assert $1 + 1 = 0$ in $\mathbb{Z}/4$.
 
 **Techniques.** None from the registry. Each step is tested against its stated reason.
 
@@ -491,9 +491,9 @@ From $f(a^m) = f(e)$ the step concludes $a^m = e$, which would need $f$ to be in
 
 **Answer.** B, E, G, A, C. Lines D and F do not belong.
 
-B proves the first direction and begins with "Suppose first". E opens the converse and introduces $a$ and $b$. G computes $f(a^{-1} b)$ from $f(a) = f(b)$, A reads the result as membership of the kernel and uses the hypothesis on the kernel, and C finishes. Line D assumes surjectivity, which is neither given nor needed. Line F draws a conclusion about commuting that has nothing to do with injectivity, and it is false in general: $f(a) f(b) = f(b) f(a)$ does not imply $ab = ba$ (Exercise 2(d)).
+B proves the first direction and begins with "Suppose first". E opens the converse and introduces $a$ and $b$. G computes $f(a^{-1} b)$ from $f(a) = f(b)$, A reads the result as membership of the kernel and uses the hypothesis on the kernel, and C finishes. Line D assumes surjectivity, which is neither given nor needed. Line F does not belong because neither direction of the proof needs anything about commuting: no line leads to it and no line uses it. (In the converse branch its conclusion would even hold, since $a = b$ follows; but it is not a step towards that.) Its own inference is also unsound in general: the sign gives $\operatorname{sgn}(1\,2)\operatorname{sgn}(1\,3) = \operatorname{sgn}(1\,3)\operatorname{sgn}(1\,2)$, yet $(1\,2)(1\,3) = (1\,3\,2) \ne (1\,2\,3) = (1\,3)(1\,2)$.
 
-**Techniques.** [[tech.measure-the-failure-with-a-subgroup]].
+**Techniques.** [[tech.turn-coset-equality-into-membership]], in lines G and A: the equality $f(a) = f(b)$ becomes the membership $a^{-1} b \in \ker f$. [[tech.measure-the-failure-with-a-subgroup]]: the kernel is the subgroup that records the failure of injectivity.
 
 **Where else.** The same proof, with the kernel replaced by any subgroup $N$, gives the criterion $aN = bN \iff a^{-1} b \in N$ of [[grp.cosets.coset]]. The kernel as the measure of non-injectivity is used again in [[grp.homs.first-isomorphism]].
 
@@ -514,7 +514,7 @@ B proves the first direction and begins with "Suppose first". E opens the conver
 
 (b) Let $G = \lbrace e \rbrace$ be the trivial group and $N$ the monoid $\lbrace 0, 1 \rbrace$ under multiplication, and let $f(e) = 0$. Then $f(ee) = 0 = 0 \cdot 0 = f(e) f(e)$, but $f(e) = 0$ is not the identity $1$ of $N$. A witness with a non-trivial group: $\mathbb{Z}/2 \to $ (real $2 \times 2$ matrices under multiplication), sending $0$ to $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $1$ to $\begin{pmatrix} -1 & 0 \\ 0 & 0 \end{pmatrix}$. It preserves products, and the image of $0$ is not the identity matrix, although it acts as an identity on the two image matrices.
 
-What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a group with identity $u$, sitting inside $N$ without containing the identity of $N$.
+What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a group with identity $u$. When $u \ne 1_N$, as in both witnesses, the image does not contain the identity $1_N$ of $N$: if $1_N = f(a)$, then $u = u \cdot 1_N = f(e) f(a) = f(ea) = f(a) = 1_N$. When $u = 1_N$ the image is a group inside $N$ with the identity of $N$.
 
 **Techniques.** [[tech.drop-a-hypothesis]].
 
@@ -536,7 +536,7 @@ What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a 
 
 (a) Since $(1\,2\,3\,4)^4 = e$, the value $(1\,2\,3\,4)^k$ depends only on $k$ modulo $4$, so the rule gives one value for each element $g^k$. It is a homomorphism because $(1\,2\,3\,4)^{k+l} = (1\,2\,3\,4)^k (1\,2\,3\,4)^l$. Its kernel is trivial, since $(1\,2\,3\,4)^k = e$ only when $4$ divides $k$; so it is injective.
 
-(b) Call the map $\varphi$. Each of the three image permutations squares to $e$, and composing right to left, $(1\,2)(3\,4) \cdot (1\,3)(2\,4) = (1\,4)(2\,3)$; since these three commute, the product of any two of them is the third. So $\varphi(xy) = \varphi(x)\varphi(y)$ holds when $x$ or $y$ is $e$, when $x = y$ (both sides are $e$), and when $x$ and $y$ are two different elements of $a, b, c$ (both sides are the image of the third). The four images are distinct, so $\varphi$ is injective.
+(b) Call the map $\varphi$ and write $x = (1\,2)(3\,4)$, $y = (1\,3)(2\,4)$, $z = (1\,4)(2\,3)$. Each of $x, y, z$ is a product of two disjoint transpositions, so it squares to $e$ and is its own inverse. Composing right to left, $xy$ sends $1 \mapsto 3 \mapsto 4$, $4 \mapsto 2 \mapsto 1$, $2 \mapsto 4 \mapsto 3$ and $3 \mapsto 1 \mapsto 2$, so $xy = z$. The other five products follow from this one, because each of $x, y, z$ is its own inverse: $yx = y^{-1} x^{-1} = (xy)^{-1} = z^{-1} = z$; $xz = x \cdot xy = y$ and $zx = z^{-1} x^{-1} = (xz)^{-1} = y$; $yz = y \cdot yx = x$ and $zy = (yz)^{-1} = x$. So the product of any two different ones of $x, y, z$, in either order, is the third. So $\varphi(xy) = \varphi(x)\varphi(y)$ holds when $x$ or $y$ is $e$, when $x = y$ (both sides are $e$), and when $x$ and $y$ are two different elements of $a, b, c$ (both sides are the image of the third). The four images are distinct, so $\varphi$ is injective.
 
 (c) An injective homomorphism preserves the order of every element ([[grp.homs.order-of-image-element]]), so it would send a generator of $C_8$ to an element of order $8$ in $S_4$. The order of a permutation is the least common multiple of its cycle lengths, and the cycle types of $S_4$ give orders $1$, $2$, $3$, $4$ only. So no element of $S_4$ has order $8$, and no such homomorphism exists.
 
@@ -573,12 +573,12 @@ What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a 
 <!-- unit: kind=exercise id=x.grp.homs.homomorphisms.09 form=example-hunt marking=rule level=2 check=none -->
 **Exercise 9.** (a) Give a group and an endomorphism of it that is injective and not surjective.
 (b) Give a group and an endomorphism of it that is surjective and not injective.
-(c) Show that no finite group has an endomorphism of either kind.
+(c) Give a finite group and an endomorphism of it of either kind, or show that none exists.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) Doubling, $n \mapsto 2n$, on $(\mathbb{Z}, +)$. (b) Squaring, $z \mapsto z^2$, on the circle group $\lbrace z \in \mathbb{C} : |z| = 1 \rbrace$ under multiplication. (c) See below.
+**Answer.** (a) Doubling, $n \mapsto 2n$, on $(\mathbb{Z}, +)$. (b) Squaring, $z \mapsto z^2$, on the circle group $\lbrace z \in \mathbb{C} : |z| = 1 \rbrace$ under multiplication. (c) None exists.
 
 (a) $2(m + n) = 2m + 2n$, so doubling is a homomorphism. Its kernel is $\lbrace 0 \rbrace$, so it is injective ([[grp.homs.injective-iff-trivial-kernel]]). Its image is the set of even integers, which does not contain $1$.
 
@@ -659,7 +659,7 @@ and the right-hand sides, over all choices, are exactly the products of elements
 
 A search of all $3^6$ maps from $S_3$ to $\mathbb{Z}/3$ confirms that only the trivial map is a homomorphism, and of all $2^6$ maps to $\mathbb{Z}/2$, exactly two are: the trivial map and the sign.
 
-**Techniques.** [[tech.check-on-generators]]: the kernel is a subgroup containing a generating set.
+**Techniques.** [[tech.squeeze-by-coprime-divisibility]] in (b): the order of $f(t)$ divides both $2$ and $3$, the second by Lagrange's theorem, so it is $1$. [[tech.check-on-generators]] in (b): the kernel is a subgroup containing a generating set.
 
 **Where else.** That transpositions generate $S_n$ is [[grp.permutations.generators-of-sn]]. The same argument shows that every homomorphism from $S_n$ to a group of odd order is trivial. The step from the two orders to $f(t) = e$ is the one that shows that subgroups of coprime orders meet only in $e$, by Lagrange's theorem ([[grp.cosets.lagrange]]) applied twice.
 
@@ -786,19 +786,19 @@ $$\alpha(g) = \alpha(x)^{-1}\, \alpha(\alpha(x)) = \alpha(x)^{-1} x = \big(x^{-1
 
 **[[tech.fibres-are-cosets]]: the elements with a given image form a coset of the kernel.** This is the theorem [[grp.homs.fibres-of-homomorphism]]. Used in Proof B of [[grp.homs.injective-iff-trivial-kernel]], Proof B of [[grp.homs.order-of-image-element]], Exercise 8 (the two fibres of the determinant have equal size) and Exercise 13 (the count $|G| = |\ker f| \cdot |\operatorname{im} f|$). Where else: the lemma on transporters in [[grp.actions.transporter-is-coset]], and the first isomorphism theorem ([[grp.homs.first-isomorphism]]).
 
-**[[tech.turn-coset-equality-into-membership]]: $f(a) = f(b)$ becomes $a^{-1} b \in \ker f$.** Used in [[grp.homs.fibres-of-homomorphism.proof-move-to-the-identity]] and Proof A of [[grp.homs.injective-iff-trivial-kernel]]. Where else: the criterion for equal cosets in [[grp.cosets.coset]], and the well-definedness checks of [[grp.homs.first-isomorphism]].
+**[[tech.turn-coset-equality-into-membership]]: $f(a) = f(b)$ becomes $a^{-1} b \in \ker f$.** Used in [[grp.homs.fibres-of-homomorphism.proof-move-to-the-identity]], Proof A of [[grp.homs.injective-iff-trivial-kernel]] and lines G and A of Exercise 5. Where else: the criterion for equal cosets in [[grp.cosets.coset]], and the well-definedness checks of [[grp.homs.first-isomorphism]].
 
 **[[tech.measure-the-failure-with-a-subgroup]]: the kernel measures non-injectivity.** The theorem [[grp.homs.injective-iff-trivial-kernel]], and its Proof B, which shows that every fibre has the size of the kernel. Used in Exercise 5. Where else: the centre measures commutativity ([[grp.cosets.centre]]), the core measures how far a subgroup is from normal ([[grp.cosets.core]]).
 
 **[[tech.compare-sizes-to-force-equality]]: on a finite set, injective is surjective.** Used in the false statement [[grp.homs.false-injective-endo-onto]] (to say why the finite case holds and where the infinite case fails), Exercise 9(c) and Exercise 16. Where else: each row of the table of a finite group contains every element once ([[grp.foundations.latin-square]]); a finite semigroup with cancellation is a group ([[grp.foundations.finite-cancellative-semigroup]]).
 
-**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used in [[grp.homs.false-monoid-map-preserves-identity]] (no inverses in the target), [[grp.homs.false-trivial-kernel-without-hom]] (no product rule), [[grp.homs.false-trivial-kernel-monoid]] (no inverses in the source), and Exercise 6. Where else: [[grp.actions.false-monoid-orbit-stabiliser]].
+**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used in [[grp.homs.false-monoid-map-preserves-identity]] (no inverses in the source or the target), [[grp.homs.false-trivial-kernel-without-hom]] (no product rule), [[grp.homs.false-trivial-kernel-monoid]] (no inverses in the source), and Exercise 6. Where else: [[grp.actions.false-monoid-orbit-stabiliser]].
 
-**[[tech.search-the-small-groups-first]].** Used to find the smallest witness in [[grp.homs.false-trivial-kernel-without-hom]] and to test the conjecture of Exercise 14(d) on $S_3$, $D_4$ and $Q_8$. Where else: [[grp.actions.false-same-orbit-same-stabiliser]].
+**[[tech.search-the-small-groups-first]].** Used to find a witness with the smallest source in [[grp.homs.false-trivial-kernel-without-hom]] and to test the conjecture of Exercise 14(d) on $S_3$, $D_4$ and $Q_8$. Where else: [[grp.actions.false-same-orbit-same-stabiliser]].
 
 **[[tech.check-on-generators]]: a subgroup containing the generators contains everything.** Used in Exercise 11 (the elements sent into $\langle f(S) \rangle$) and Exercise 12 (the kernel contains every transposition). Where else: [[grp.foundations.check-on-generators]], [[grp.cosets.normality-on-generators]].
 
-**[[tech.squeeze-by-coprime-divisibility]].** Used in Exercise 12(b) (the order of $f(t)$ divides $2$ and $3$) and Exercise 13(c). Where else: subgroups of coprime orders meet only in $e$ ([[grp.cosets.lagrange]] applied to the intersection twice); a homomorphism between finite groups of coprime orders is trivial, in the lesson on the first isomorphism theorem ([[grp.homs.first-isomorphism]]).
+**[[tech.squeeze-by-coprime-divisibility]].** Used in Exercise 12(b) (the order of $f(t)$ divides $2$ and, by Lagrange's theorem, $3$) and Exercise 13(c). Where else: subgroups of coprime orders meet only in $e$ ([[grp.cosets.lagrange]] applied to the intersection twice); a homomorphism between finite groups of coprime orders is trivial, in the lesson on the first isomorphism theorem ([[grp.homs.first-isomorphism]]).
 
 **[[tech.count-by-successive-choices]].** Used in Exercise 8 (rows of an invertible matrix). Where else: [[grp.linear.order-of-gl]], [[grp.permutations.order-of-sn]].
 

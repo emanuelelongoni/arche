@@ -25,15 +25,13 @@ assumes:
   - id: grp.foundations.cyclic-classification
     reason: Both proofs of the classification identify a group of order p^2 that has an element of order p^2 with C_(p^2).
   - id: grp.foundations.order-of-power
-    reason: The second proof of the classification and the pair use that g^k has order n / gcd(n, k) when g has order n.
+    reason: Both proofs of the classification and the pair use that g^k has order n / gcd(n, k) when g has order n.
   - id: grp.actions.class-equation
     reason: The centraliser proposition turns the order of a centraliser into the size of a conjugacy class.
   - id: grp.cosets.normal-subgroup
     reason: Proof C uses that a normal subgroup contains every conjugate of its elements, to place a commutator in H and in K.
   - id: grp.actions.orbit-stabiliser
     reason: Exercise 14(c) turns a trivial stabiliser into an orbit of p^2 points.
-  - id: grp.actions.stabilisers-conjugate
-    reason: Exercise 14(c) uses that points in one orbit of an abelian group have equal stabilisers.
   - id: grp.homs.correspondence
     reason: Exercise 17(c) counts the subgroups of order p^2 containing the centre through the subgroups of G/Z(G).
   - id: grp.permutations.order-from-cycle-type
@@ -43,7 +41,9 @@ assumes:
   - id: grp.sylow.counting
     reason: Exercise 16 counts the Sylow subgroups of a group of order 45.
   - id: grp.pgroups.centre-index-at-least-p-squared
-    reason: Not used by any proof here, so as not to argue in a circle (its case n = 2 is the main theorem). Exercise 13 uses its second statement.
+    reason: Not used by any proof here, so as not to argue in a circle (its case n = 2 is the main theorem). Exercise 13 proves its case n = 4 directly and points to it.
+  - id: grp.cosets.index-two-normal
+    reason: Proof C remarks that for p = 2 its normality step is this fact, the case p = 2 of grp.actions.smallest-prime-index.
 techniques: [tech.rule-out-cyclic-central-quotient, tech.work-in-a-quotient, tech.squeeze-a-centraliser, tech.use-the-smallest-prime-divisor, tech.recognise-a-product-from-inside, tech.split-cases-by-largest-element-order, tech.separate-existence-completeness-distinctness, tech.distinguish-by-an-invariant, tech.count-elements-by-order, tech.do-linear-algebra-over-fp, tech.orbit-sizes-divide-the-order, tech.class-equation, tech.turn-coset-equality-into-membership, tech.pin-down-a-map-by-generator-images, tech.search-the-small-groups-first, tech.compare-the-order-with-n-factorial, tech.count-by-successive-choices, tech.tabulate-and-guess, tech.lift-from-a-quotient]
 connections:
   - from: grp.pgroups.order-p-squared
@@ -84,7 +84,7 @@ connections:
     reason: An order with two prime factors forces commutativity when the primes are equal; when they differ, S_3 shows it need not, and grp.sylow.order-pq says exactly when it does.
 checks:
   scripts: [checks/order_p_squared.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 11, open: 0}
 ---
 
 # Groups of order p² are abelian
@@ -93,7 +93,7 @@ Throughout, $p$ is a prime. Groups are written multiplicatively with identity $e
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.pgroups.pair-c9-and-c3-by-c3 check=script -->
+<!-- unit: kind=pair id=grp.pgroups.pair-c9-and-c3-by-c3 check=attacked,script -->
 **Two groups of order nine.**
 
 *Case 1: the cyclic group of order $9$.* Let $C_9 = \langle g \rangle$ with $g$ of order $9$. The element $g^k$ has order $9 / \gcd(9, k)$ ([[grp.foundations.order-of-power]]). So $g^3$ and $g^6$ have order $3$, the six powers $g^k$ with $k$ not divisible by $3$ have order $9$, and $e$ has order $1$. The only subgroup of order $3$ is $\lbrace e, g^3, g^6 \rbrace$, since a subgroup of order $3$ consists of $e$ and two elements of order $3$, and there are only two. Any two powers of $g$ commute: $g^i g^j = g^{i+j} = g^j g^i$.
@@ -119,19 +119,19 @@ The attempt at a third group fails, and the reason is the subject of this lesson
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.pgroups.order-p-squared check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.order-p-squared check=attacked -->
 **Theorem (groups of order $p^2$ are abelian).** Let $p$ be a prime and let $G$ be a group of order $p^2$. Then $G$ is abelian.
 
 Every proof below uses that $p$ is prime, through Lagrange's theorem: the subgroups of $G$, and the orders of its elements, can only have the sizes $1$, $p$ and $p^2$. The exponent $2$ matters too: groups of order $p^3$ need not be abelian ([[grp.pgroups.false-order-p-cubed-abelian]]).
 
-<!-- unit: kind=theorem id=grp.pgroups.order-p-squared-classification check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.order-p-squared-classification check=attacked -->
 **Theorem (the two groups of order $p^2$).** Let $p$ be a prime. Every group of order $p^2$ is isomorphic to exactly one of
 
 $$C_{p^2} \qquad\text{and}\qquad C_p \times C_p .$$
 
 A group $G$ of order $p^2$ is isomorphic to $C_{p^2}$ exactly when it has an element of order $p^2$, and exactly when it has $p - 1$ elements of order $p$. Otherwise every element of $G$ other than $e$ has order $p$, and there are $p^2 - 1$ of them.
 
-<!-- unit: kind=theorem id=grp.pgroups.centraliser-sandwich check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.centraliser-sandwich check=attacked -->
 **Proposition (a centraliser lies strictly between the centre and the group).** Let $G$ be any group and let $x \in G$ be an element that is not in $Z(G)$. Then
 
 $$Z(G) \subsetneq C_G(x) \subsetneq G .$$
@@ -140,7 +140,7 @@ If $G$ is finite, $\lvert Z(G) \rvert$ is a proper divisor of $\lvert C_G(x) \rv
 
 If $G$ is a non-abelian group of order $p^3$, then $\lvert Z(G) \rvert = p$, and every element outside $Z(G)$ has a centraliser of order $p^2$ and a conjugacy class of $p$ elements.
 
-<!-- unit: kind=theorem id=grp.pgroups.subgroups-of-order-p-squared-group check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.subgroups-of-order-p-squared-group check=attacked -->
 **Proposition (the subgroups of the groups of order $p^2$).** Let $p$ be a prime.
 
 1. $C_{p^2}$ has exactly $p - 1$ elements of order $p$ and exactly one subgroup of order $p$. It has $3$ subgroups in all.
@@ -149,7 +149,7 @@ If $G$ is a non-abelian group of order $p^3$, then $\lvert Z(G) \rvert = p$, and
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.pgroups.centraliser-sandwich.proof-one-element-in-one-out of=grp.pgroups.centraliser-sandwich check=none -->
+<!-- unit: kind=proof id=grp.pgroups.centraliser-sandwich.proof-one-element-in-one-out of=grp.pgroups.centraliser-sandwich check=attacked -->
 **Proof of the centraliser proposition.**
 
 *Idea.* The element $x$ itself is in $C_G(x)$ but not in $Z(G)$; an element that fails to commute with $x$ is in $G$ but not in $C_G(x)$.
@@ -167,7 +167,7 @@ all three being powers of $p$. So $\lvert C_G(x) \rvert$ is a power of $p$ large
 *Uses.* [[grp.cosets.centre]], [[grp.cosets.centraliser]], [[grp.cosets.lagrange]]; for groups of order $p^3$ also [[grp.pgroups.centre-nontrivial]] and [[grp.actions.class-equation]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic of=grp.pgroups.order-p-squared check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic of=grp.pgroups.order-p-squared check=attacked -->
 **Proof A of the theorem: the quotient by the centre would be cyclic.**
 
 *Idea.* The centre has order $p$ or $p^2$. If it had order $p$, the quotient by it would have prime order, hence be cyclic, and a cyclic quotient by the centre forces the group to be abelian, which would make the centre everything.
@@ -181,7 +181,7 @@ So $\lvert Z \rvert = p^2$, which means $Z = G$: every element of $G$ commutes w
 *Uses.* [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]], [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]], whose case $n = 2$ is this theorem.
 *Packaging.* A case split on $\lvert Z(G) \rvert$, with the middle case refuted by contradiction.
 
-<!-- unit: kind=proof id=grp.pgroups.order-p-squared.proof-centraliser-too-big of=grp.pgroups.order-p-squared check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-p-squared.proof-centraliser-too-big of=grp.pgroups.order-p-squared check=attacked -->
 **Proof B of the theorem: no room for a centraliser.**
 
 *Idea.* An element outside the centre would have a centraliser strictly between the centre and the group. With the centre of order at least $p$ and the group of order $p^2$, there is no room between them.
@@ -191,7 +191,7 @@ Suppose $G$ is not abelian, and choose $x \in G$ outside $Z(G)$. By [[grp.pgroup
 *Uses.* [[grp.pgroups.centraliser-sandwich]] (and through it [[grp.cosets.lagrange]]), [[grp.pgroups.centre-nontrivial]].
 *Packaging.* Contradiction.
 
-<!-- unit: kind=proof id=grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p of=grp.pgroups.order-p-squared check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p of=grp.pgroups.order-p-squared check=attacked -->
 **Proof C of the theorem: two normal subgroups of order $p$.**
 
 *Idea.* If no element has order $p^2$, take two different subgroups of order $p$. Each has index $p$, the smallest prime dividing $p^2$, so each is normal; they meet only in $e$, so their elements commute with one another, and together they fill $G$.
@@ -212,14 +212,14 @@ $$(hk)(h'k') = h h' k k' = h' h k' k = (h'k')(hk) .$$
 
 So $G$ is abelian. In this case [[grp.products.internal-direct-product]] gives more: $G$ is isomorphic to $H \times K \cong C_p \times C_p$. $\blacksquare$
 
-*Uses.* [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.
+*Uses.* [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.
 *Packaging.* A case split on the largest order of an element; each case direct.
 
 **Comparing the three proofs.** Proofs A and B both rest on [[grp.pgroups.centre-nontrivial]], which is the class equation in disguise; they differ in what they do with it, so they count as two ideas. Proof A works in the quotient $G/Z(G)$ and needs the lemma on cyclic quotients ([[grp.cosets.quotient-by-centre-cyclic]]). Proof B works with one element and its centraliser and needs only Lagrange's theorem. Both generalise in the same direction, to "the centre of a non-abelian group never has prime index" and so to [[grp.pgroups.centre-index-at-least-p-squared]]: Proof A because a quotient of prime order is cyclic, Proof B because a subgroup of prime index has nothing strictly between it and the whole group. Proof B also gives the finer information of the centraliser proposition, which is what settles the class sizes of a non-abelian group of order $p^3$.
 
-Proof C has a different skeleton. It never mentions the centre or conjugacy classes, and it proves the classification at the same time as the theorem. It uses the normality of subgroups of the smallest prime index ([[grp.actions.smallest-prime-index]]), which is where the equality of the two primes enters: in a group of order $pq$ with $p < q$, a subgroup of order $q$ has index $p$ and is normal, but a subgroup of order $p$ has index $q$ and need not be ([[grp.pgroups.false-order-two-primes-abelian]]). Proof C does not extend to order $p^3$, where subgroups of order $p$ have index $p^2$.
+Proof C has a different skeleton. It never mentions the centre or conjugacy classes, and it proves at the same time that $G$ is isomorphic to $C_{p^2}$ or to $C_p \times C_p$ (though not that these two differ). It uses the normality of subgroups of the smallest prime index ([[grp.actions.smallest-prime-index]]), which is where the equality of the two primes enters: in a group of order $pq$ with $p < q$, a subgroup of order $q$ has index $p$ and is normal, but a subgroup of order $p$ has index $q$ and need not be ([[grp.pgroups.false-order-two-primes-abelian]]). Proof C does not extend to order $p^3$, where subgroups of order $p$ have index $p^2$.
 
-<!-- unit: kind=proof id=grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order of=grp.pgroups.order-p-squared-classification check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order of=grp.pgroups.order-p-squared-classification check=attacked -->
 **First proof of the classification: split by the largest element order.**
 
 *Idea.* An element of order $p^2$ makes $G$ cyclic. Otherwise two subgroups of order $p$ that meet only in $e$ make $G$ a direct product. The groups on the list are told apart by whether they have an element of order $p^2$.
@@ -228,12 +228,14 @@ Proof C has a different skeleton. It never mentions the centre or conjugacy clas
 
 *Every group of order $p^2$ is one of them.* Let $\lvert G \rvert = p^2$. If some $g \in G$ has order $p^2$ then $G = \langle g \rangle$ is cyclic of order $p^2$, and so $G \cong C_{p^2}$ ([[grp.foundations.cyclic-classification]]). If not, choose $H = \langle x \rangle$ and $K = \langle y \rangle$ of order $p$ with $y \notin H$, as in Case 2 of Proof C; then $H \cap K = \lbrace e \rbrace$ and $HK = G$ by the same count. Here $G$ is abelian by [[grp.pgroups.order-p-squared]], so $H$ and $K$ are normal without further argument, and [[grp.products.internal-direct-product]] gives $G \cong H \times K \cong C_p \times C_p$.
 
-*No group is both.* $C_{p^2}$ has an element of order $p^2$, namely $1$. In $C_p \times C_p$ every element satisfies $p \cdot (a, b) = (pa, pb) = (0, 0)$, so no element has order $p^2$. An isomorphism preserves the order of each element, so the two groups are not isomorphic. The same argument shows that $G \cong C_{p^2}$ exactly when $G$ has an element of order $p^2$. $\blacksquare$
+*No group is both.* $C_{p^2}$ has an element of order $p^2$, namely $1$. In $C_p \times C_p$ every element satisfies $p \cdot (a, b) = (pa, pb) = (0, 0)$, so no element has order $p^2$. An isomorphism preserves the order of each element, so the two groups are not isomorphic. The same argument shows that $G \cong C_{p^2}$ exactly when $G$ has an element of order $p^2$.
 
-*Uses.* [[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.foundations.cyclic-classification]].
+*The count of elements of order $p$.* In $C_{p^2}$, written additively, the element $k$ has order $p^2 / \gcd(p^2, k)$ ([[grp.foundations.order-of-power]]), which is $p$ exactly when $p$ divides $k$ and $k \ne 0$; there are $p - 1$ such $k$ modulo $p^2$, namely $p, 2p, \dots, (p-1)p$. In $C_p \times C_p$ every element other than $(0, 0)$ has order $p$, by the computation above, so there are $p^2 - 1$. Since $p - 1 \ne p^2 - 1$, a group of order $p^2$ is isomorphic to $C_{p^2}$ exactly when it has $p - 1$ elements of order $p$, and otherwise it is $C_p \times C_p$, in which every element other than $e$ has order $p$. $\blacksquare$
+
+*Uses.* [[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.foundations.cyclic-classification]], [[grp.foundations.order-of-power]].
 *Packaging.* Existence, completeness by two cases, distinctness by an invariant. The completeness step has the same skeleton as Proof C of the theorem.
 
-<!-- unit: kind=proof id=grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p of=grp.pgroups.order-p-squared-classification check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p of=grp.pgroups.order-p-squared-classification check=attacked -->
 **Second proof of the classification: count the solutions of $x^p = e$.**
 
 *Idea.* In an abelian group the solutions of $x^p = e$ form a subgroup. Its order, $p$ or $p^2$, decides which group $G$ is, and the number of elements of order $p$ tells the two groups apart.
@@ -255,7 +257,7 @@ Let $\lvert G \rvert = p^2$. By [[grp.pgroups.order-p-squared]], $G$ is abelian.
 
 **Comparing the two proofs of the classification.** Both need the theorem that $G$ is abelian; the first only to know that $H$ and $K$ are normal, which Proof C of the theorem gets without it. The first builds $G$ from two chosen elements and distinguishes by one element of order $p^2$. The second looks at a whole subgroup, $\Omega$, and treats the non-cyclic case as linear algebra. The second generalises further: for an abelian $p$-group, $\Omega$ and the vector-space structure on it are the start of [[grp.pgroups.elementary-abelian]] and of the count of elements of order $p$ in [[grp.abelian.finite-structure]]. The first generalises to [[grp.pgroups.order-p-cubed]], where the cases are again split by the largest order of an element.
 
-<!-- unit: kind=proof id=grp.pgroups.subgroups-of-order-p-squared-group.proof-count-elements-of-order-p of=grp.pgroups.subgroups-of-order-p-squared-group check=none -->
+<!-- unit: kind=proof id=grp.pgroups.subgroups-of-order-p-squared-group.proof-count-elements-of-order-p of=grp.pgroups.subgroups-of-order-p-squared-group check=attacked -->
 **Proof of the proposition on subgroups.**
 
 *Idea.* A subgroup of order $p$ consists of $e$ and $p - 1$ elements of order $p$, and two different subgroups of order $p$ share only $e$. So the subgroups of order $p$ split the elements of order $p$ into blocks of $p - 1$.
@@ -273,7 +275,7 @@ $$\#\lbrace \text{subgroups of order } p \rbrace = \frac{\#\lbrace \text{element
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.pgroups.eg-order-p-squared-small-orders check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-order-p-squared-small-orders check=attacked,script -->
 **Example (the groups of order 4, 9 and 25).** By the classification there are exactly two groups of each of these orders. The number of elements of each order, and the number of subgroups of order $p$, are:
 
 | Group | order $1$ | order $p$ | order $p^2$ | subgroups of order $p$ |
@@ -287,13 +289,13 @@ $$\#\lbrace \text{subgroups of order } p \rbrace = \frac{\#\lbrace \text{element
 
 The subgroups of $C_{p^2}$ form a chain of three: $\lbrace e \rbrace$, the subgroup of order $p$, the whole group. The subgroups of $C_p \times C_p$ form a diamond: $\lbrace e \rbrace$ at the bottom, the whole group at the top, and $p + 1$ subgroups of order $p$ between them, none containing another.
 
-<!-- unit: kind=example id=grp.pgroups.eg-order-p-squared-lines-in-the-plane check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-order-p-squared-lines-in-the-plane check=attacked,script -->
 **Example (subgroups of order $p$ as lines).** Write $C_p \times C_p$ additively as the plane $\mathbb{F}_p^2$ over the field with $p$ elements. A subgroup is closed under addition, and multiplying by $k \in \mathbb{F}_p$ is adding a vector to itself $k$ times, so the subgroups are exactly the subspaces. The subgroups of order $p$ are the lines through the origin. Each non-zero vector lies on exactly one line, and each line has $p - 1$ non-zero vectors, so there are $(p^2 - 1)/(p - 1) = p + 1$ lines. For $p = 3$ they are the lines spanned by $(1, 0)$, $(0, 1)$, $(1, 1)$ and $(1, 2)$, the four subgroups listed in the pair.
 
-<!-- unit: kind=example id=grp.pgroups.eg-order-p-squared-d4-central-quotient check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-order-p-squared-d4-central-quotient check=attacked,script -->
 **Non-example (the dihedral group of order 8).** Let $D_4 = \langle r, s \rangle$ with $r^4 = s^2 = e$ and $s r s^{-1} = r^{-1}$, the symmetries of a square. Its order is $8 = 2^3$, not $p^2$, and it is not abelian: $sr = r^{-1} s$, which is not $rs$ because $r^{-1} \ne r$. Its centre is $\lbrace e, r^2 \rbrace$. The quotient $D_4 / Z(D_4)$ has order $4$, so it is $C_4$ or $V_4$ by the classification. It is not $C_4$: every element of $D_4$ squares into the centre ($r^2$ is central, and $(r^k s)^2 = r^k s r^k s = r^k r^{-k} s s = e$), so every element of the quotient has order at most $2$. So $D_4 / Z(D_4) \cong V_4$, a group of order $p^2$ that is not cyclic, as [[grp.cosets.quotient-by-centre-cyclic]] requires of a non-abelian group. The centraliser of $s$ is $\lbrace e, r^2, s, r^2 s \rbrace$, of order $4$, strictly between the centre (order $2$) and the group (order $8$), as [[grp.pgroups.centraliser-sandwich]] says.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-order-p-cubed-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-order-p-cubed-abelian check=attacked,script -->
 **False: "a group of order $p^3$ is abelian."**
 
 *Why it is tempting.* Groups of order $p$ and $p^2$ are abelian, and a group of order $p^3$ also has non-trivial centre.
@@ -302,7 +304,7 @@ The subgroups of $C_{p^2}$ form a chain of three: $\lbrace e \rbrace$, the subgr
 
 *Where the argument fails.* In Proof A the centre now has order $p$, $p^2$ or $p^3$. The case $p^2$ is still refuted, since the quotient would have order $p$. But a centre of order $p$ leaves a quotient of order $p^2$, which may be $C_p \times C_p$, and the lemma on cyclic quotients says nothing. In Proof B a centraliser of order $p^2$ fits strictly between a centre of order $p$ and a group of order $p^3$. In Proof C a subgroup of order $p$ has index $p^2$, not $p$, so it need not be normal.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-abelian-central-quotient check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-abelian-central-quotient check=attacked,script -->
 **False: "if $G/Z(G)$ is abelian then $G$ is abelian."**
 
 *Why it is tempting.* It looks like the lemma [[grp.cosets.quotient-by-centre-cyclic]] with a weaker hypothesis, and in the proof of that lemma only commuting seems to matter.
@@ -311,7 +313,7 @@ The subgroups of $C_{p^2}$ form a chain of three: $\lbrace e \rbrace$, the subgr
 
 *Where the argument fails.* The proof of the lemma writes every element as $g^i z$ with one fixed $g$ and $z$ central, and powers of one element commute. When $G/Z(G)$ needs two generators $g_1 Z$ and $g_2 Z$, the elements of $G$ are words in $g_1, g_2$ times central elements, and nothing makes $g_1 g_2 = g_2 g_1$: the equation $g_1 g_2 Z = g_2 g_1 Z$ only says that $(g_2 g_1)^{-1} g_1 g_2$ lies in $Z(G)$. Exercise 7 is this argument with its one wrong step.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-order-p-squared-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-order-p-squared-cyclic check=attacked,script -->
 **False: "a group of order $p^2$ is cyclic."**
 
 *Why it is tempting.* A group of prime order is cyclic, and a group of order $p^2$ is abelian, so it seems close to that case.
@@ -320,7 +322,7 @@ The subgroups of $C_{p^2}$ form a chain of three: $\lbrace e \rbrace$, the subgr
 
 *Where the argument fails.* For a group of prime order, any element $x \ne e$ generates a subgroup of order dividing $p$ and larger than $1$, which must be everything. For order $p^2$ the same reasoning allows $\lvert \langle x \rangle \rvert = p$, and Lagrange's theorem says nothing that rules it out.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-order-two-primes-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-order-two-primes-abelian check=attacked,script -->
 **False: "a group whose order is a product of two primes is abelian."**
 
 *Why it is tempting.* $p^2$ is a product of two primes, and many orders $pq$ (for instance $15$ and $35$) have only abelian groups.
@@ -329,7 +331,7 @@ The subgroups of $C_{p^2}$ form a chain of three: $\lbrace e \rbrace$, the subgr
 
 *Where the argument fails.* In Proofs A and B, at the centre: the class sizes of $S_3$ are $1$, $2$ and $3$, which are not all multiples of one prime, so nothing forces the centre to be non-trivial, and it is trivial. In Proof C, at normality: the subgroup $\langle (1\,2\,3) \rangle$ has index $2$ and is normal, but the subgroup $\langle (1\,2) \rangle$ has index $3$, which is not the smallest prime dividing $6$, and it is not normal: conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$. Which orders $pq$ force commutativity is settled in [[grp.sylow.order-pq]].
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-square-order-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-square-order-abelian check=attacked,script -->
 **False: "a group whose order is the square of a whole number is abelian."** (The hypothesis that $p$ is prime, dropped.)
 
 *Why it is tempting.* The orders $1$, $4$ and $9$, the first three squares, have only abelian groups.
@@ -340,7 +342,7 @@ The subgroups of $C_{p^2}$ form a chain of three: $\lbrace e \rbrace$, the subgr
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of $C_9$, $C_3 \times C_3$, $C_{25}$ and $C_5 \times C_5$, find how many elements it has of each order. Then say how many groups of order $9$, and how many of order $25$, there are up to isomorphism.
 
 <details>
@@ -358,7 +360,7 @@ By [[grp.pgroups.order-p-squared-classification]] every group of order $p^2$ is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.02 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.02 form=prove marking=judged level=1 check=attacked -->
 **Exercise 2.** Let $G$ be a group of order $p^2$, with $p$ prime. Use only the following three facts, together with Lagrange's theorem for the subgroup $Z(G)$:
 
 (i) every element of $G$ lies in one conjugacy class and in no other;
@@ -388,7 +390,7 @@ The three facts alone stop here: they allow $\lvert Z(G) \rvert = 2p$, for insta
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Here is a proof that if $Z = Z(G)$ and $G/Z$ is cyclic then $G$ is abelian, with one step missing. Supply step (3).
 
 (1) Choose $g \in G$ with $G/Z = \langle gZ \rangle$, and let $a, b \in G$.
@@ -411,7 +413,7 @@ The equality $(gZ)^i = g^i Z$ is the rule for multiplying cosets, $(xZ)(yZ) = xy
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** True or false? Give a proof or a witness for each.
 
 (a) Every group of order $p^2$ has an element of order $p^2$.
@@ -438,8 +440,8 @@ The equality $(gZ)^i = g^i Z$ is the rule for multiplying cosets, $(xZ)(yZ) = xy
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.05 form=prove marking=judged level=2 check=none -->
-**Exercise 5.** Let $G$ be a group of order $p^2$, with $p$ prime. Prove that $G$ is abelian. You may use Lagrange's theorem and the fact that a non-trivial finite $p$-group has non-trivial centre; prove every other fact about groups that your argument needs.
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.05 form=prove marking=judged level=2 check=attacked -->
+**Exercise 5.** Let $G$ be a group of order $p^2$, with $p$ prime. Prove that $G$ is abelian. You may use Lagrange's theorem, the fact that a non-trivial finite $p$-group has non-trivial centre, and the construction of the quotient group $G/N$ by a normal subgroup $N$, with $(gN)(hN) = ghN$ and $\lvert G/N \rvert = \lvert G \rvert / \lvert N \rvert$; prove every other fact about groups that your argument needs.
 
 <details>
 <summary>Solution</summary>
@@ -452,11 +454,13 @@ Let $Z = Z(G)$.
 
 *If $\lvert Z \rvert = p$, then $G/Z$ is cyclic.* It has order $p$. Take a coset $gZ$ other than $Z$; the subgroup it generates has order dividing $p$ and larger than $1$, so it is all of $G/Z$.
 
-*If $G/Z = \langle gZ \rangle$, then $G$ is abelian.* For $a, b \in G$, write $aZ = g^i Z$ and $bZ = g^j Z$, so that $a = g^i z$ and $b = g^j w$ with $z, w \in Z$. Then, since $z$ and $w$ commute with everything,
+*If $G/Z = \langle gZ \rangle$, then $G$ is abelian.* For $a, b \in G$, the cosets $aZ$ and $bZ$ are powers of $gZ$, and by the rule $(gZ)(hZ) = ghZ$ applied repeatedly (with $(gZ)^{-1} = g^{-1}Z$ for negative powers) $(gZ)^i = g^i Z$; so $aZ = g^i Z$ and $bZ = g^j Z$ for some integers $i, j$. Since $a = ae \in aZ = g^i Z$, there is $z \in Z$ with $a = g^i z$; likewise $b = g^j w$ with $w \in Z$. Then, since $z$ and $w$ commute with everything,
 
 $$ab = g^i z g^j w = g^{i+j} zw = g^{j+i} wz = g^j w g^i z = ba .$$
 
 *Conclusion.* If $\lvert Z \rvert = p$, the last two steps make $G$ abelian, so $Z = G$ and $\lvert Z \rvert = p^2$, a contradiction. Hence $\lvert Z \rvert = p^2$, so $Z = G$ and $G$ is abelian.
+
+A route without quotients is also open, as in [[grp.pgroups.order-p-squared.proof-centraliser-too-big]]: for $x \notin Z$, the centraliser $C_G(x)$ is a subgroup (it contains $e$, and if $a, b$ commute with $x$ so does $ab^{-1}$) that contains $Z$ and $x$, so its order is more than $\lvert Z \rvert \ge p$ and divides $p^2$; it is $G$, and $x \in Z$ after all.
 
 **Techniques.** [[tech.rule-out-cyclic-central-quotient]], [[tech.work-in-a-quotient]].
 
@@ -464,7 +468,7 @@ $$ab = g^i z g^j w = g^{i+j} zw = g^{j+i} wz = g^j w g^i z = ba .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** (a) List all the subgroups of $C_9$ and all the subgroups of $C_3 \times C_3$. (b) How many subgroups do $C_{25}$ and $C_5 \times C_5$ have?
 
 <details>
@@ -482,7 +486,7 @@ In $C_9$ the elements of order $3$ are $3$ and $6$, which gives one subgroup of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Here is a "proof" that a finite group $G$ whose quotient $G/Z(G)$ is abelian must be abelian. Exactly one step is wrong. Which, and why?
 
 (1) Let $Z = Z(G)$, and choose $g_1, \dots, g_k \in G$ such that the cosets $g_1 Z, \dots, g_k Z$ generate $G/Z$.
@@ -507,12 +511,12 @@ When $G/Z$ is cyclic one generator suffices, step (4) asks only that $g_1$ commu
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Count the homomorphisms
 
 (a) from $C_3 \times C_3$ to $C_3$; (b) from $C_9$ to $C_3 \times C_3$; (c) from $C_3 \times C_3$ to $C_9$; (d) from $C_9$ to $C_9$.
 
-How many of those in (b) are injective, and how many of those in (c) are surjective? Answer the same four questions for $p = 2$, with $C_4$ and $V_4$ in place of $C_9$ and $C_3 \times C_3$.
+How many of those in (b) are injective, and how many of those in (c) are surjective? Answer the same four questions for $p = 2$, with $C_4$, $V_4$ and $C_2$ in place of $C_9$, $C_3 \times C_3$ and $C_3$.
 
 <details>
 <summary>Solution</summary>
@@ -534,7 +538,7 @@ In (b) the image is the subgroup generated by $y$, which has at most $3$ element
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.09 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.09 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 9.** For each property, find a group with it, or show that none exists.
 
 (a) $G/Z(G) \cong C_5$.
@@ -562,7 +566,7 @@ In (b) the image is the subgroup generated by $y$, which has at most $3$ element
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.10 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.10 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 10.** The lines below, put in the right order, prove that a group $G$ of order $p^2$ is abelian without using its centre. Two lines do not belong. Give the order of the lines that belong.
 
 A. By Lagrange's theorem every element of $G$ other than $e$ then has order $p$.
@@ -590,7 +594,7 @@ Line D assumes what is to be proved. Line I is false: in $C_4$ the cyclic subgro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.11 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.11 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 11.** True or false? Give a proof or a witness for each.
 
 (a) In every finite group $G$, every element outside $Z(G)$ has a centraliser of order at least $2 \lvert Z(G) \rvert$.
@@ -617,7 +621,7 @@ Line D assumes what is to be proved. Line I is false: in $C_4$ the cyclic subgro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $G$ be a non-abelian group of order $p^3$. Prove that $Z(G)$ has order $p$ and that $G/Z(G) \cong C_p \times C_p$.
 
 <details>
@@ -637,7 +641,7 @@ $G/Z$ is not cyclic, by the same lemma. By [[grp.pgroups.order-p-squared-classif
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.13 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.13 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 13.** Let $G$ be a group of order $p^4$. Prove that $\lvert Z(G) \rvert$ is $p$, $p^2$ or $p^4$. For $p = 2$, give a group of order $16$ for each of the three possibilities.
 
 <details>
@@ -657,7 +661,7 @@ For $p = 2$:
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $p$ be a prime.
 
 (a) Prove that no group of order $p^2$ acts faithfully on a set with fewer than $2p$ elements.
@@ -673,7 +677,7 @@ For which primes do the bounds in (a) and (c) agree?
 
 (b) Write $C_p \times C_p$ as pairs $(a, b)$ of integers modulo $p$, and let $X$ consist of the $2p$ symbols $(i, 0)$ and $(i, 1)$ with $i$ an integer modulo $p$. Let $(a, b) \cdot (i, 0) = (i + a, 0)$ and $(a, b) \cdot (i, 1) = (i + b, 1)$. The identity moves no point, and acting by $(a, b)$ and then by $(a', b')$ is acting by $(a + a', b + b')$, so this is an action. If $(a, b)$ moves no point then $i + a = i$ and $i + b = i$, so $a = b = 0$: the action is faithful.
 
-(c) Let $G = \langle g \rangle$ of order $p^2$ act faithfully on a set $X$; let $x$ be a point. Since $G$ is abelian, all points in the orbit of $x$ have the same stabiliser $G_x$ ([[grp.actions.stabilisers-conjugate]], as conjugate subgroups of an abelian group are equal). So $G_x$ fixes every point of its orbit; the kernel of the action is the intersection of the stabilisers $G_x$ over all points $x$. The subgroups of $G$ are $\lbrace e \rbrace$, $\langle g^p \rangle$ and $G$, and each contains the one before ([[grp.foundations.subgroups-of-cyclic]]), so an intersection of them equals the smallest one among them. The kernel is trivial, so some point $x$ has $G_x = \lbrace e \rbrace$, and its orbit has $[G : G_x] = p^2$ points ([[grp.actions.orbit-stabiliser]]). So $X$ has at least $p^2$ elements. The action of $G$ on itself by translation shows $p^2$ is attained.
+(c) Let $G = \langle g \rangle$ of order $p^2$ act faithfully on a set $X$. The set $X$ is not empty, since on the empty set every element acts as the identity and $G \ne \lbrace e \rbrace$. The kernel of the action, the set of elements that fix every point, is the intersection of the stabilisers $G_x$ over all points $x \in X$. The subgroups of $G$ are $\lbrace e \rbrace$, $\langle g^p \rangle$ and $G$, and each contains the one before ([[grp.foundations.subgroups-of-cyclic]]), so an intersection of a non-empty family of them equals the smallest one among them. The kernel is trivial, so some point $x$ has $G_x = \lbrace e \rbrace$, and its orbit has $[G : G_x] = p^2$ points ([[grp.actions.orbit-stabiliser]]). So $X$ has at least $p^2$ elements. The action of $G$ on itself by translation shows $p^2$ is attained. The argument used only that the subgroups of $G$ form a chain, not that $G$ is abelian; the same argument fails for $C_p \times C_p$, whose $p + 1$ subgroups of order $p$ meet only in $e$, and that is what (b) exploits.
 
 The bounds agree exactly when $2p = p^2$, that is $p = 2$: both groups of order $4$ act faithfully on $4$ points and on no fewer. For $p \ge 3$, $p^2 > 2p$, and the cyclic group needs more points than the non-cyclic one.
 
@@ -683,8 +687,8 @@ The bounds agree exactly when $2p = p^2$, that is $p = 2$: both groups of order 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.15 form=prove marking=judged level=3 check=none -->
-**Exercise 15.** (a) Prove that for any two elements $u, u'$ of $C_p \times C_p$, neither the identity, some automorphism of $C_p \times C_p$ carries $u$ to $u'$. (b) Prove that $C_p \times C_p$ has exactly $(p^2 - 1)(p^2 - p)$ automorphisms, and evaluate this for $p = 2$ and $p = 3$. (c) How many automorphisms has $C_{p^2}$, and into how many orbits do they divide its elements other than the identity?
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.15 form=prove marking=judged level=3 check=attacked -->
+**Exercise 15.** (a) Prove that for any two elements $u, u'$ of $C_p \times C_p$, neither of them the identity, some automorphism of $C_p \times C_p$ carries $u$ to $u'$. (b) Prove that $C_p \times C_p$ has exactly $(p^2 - 1)(p^2 - p)$ automorphisms, and evaluate this for $p = 2$ and $p = 3$. (c) How many automorphisms has $C_{p^2}$, and into how many orbits do they divide its elements other than the identity?
 
 <details>
 <summary>Solution</summary>
@@ -705,7 +709,7 @@ For $p = 2$, (b) gives $6$: the automorphisms of $V_4$ permute its three element
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.16 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** (a) Find every $n$ with $1 \le n \le 30$ such that every group of order $n$ is abelian. (b) Describe the list by a rule, and give a reason for each $n$ that is not on it. (c) Test your rule on $n = 45$ and $n = 75$.
 
 <details>
@@ -721,9 +725,13 @@ For $p = 2$, (b) gives $6$: the automorphisms of $V_4$ permute its three element
 
 **(c) The tests.** For $n = 45 = 3^2 \cdot 5$ the guess says every group is abelian, and that is true. Let $G$ have order $45$. The number of Sylow $5$-subgroups divides $9$ and is $1$ modulo $5$, so it is $1$; the number of Sylow $3$-subgroups divides $5$ and is $1$ modulo $3$, so it is $1$ ([[grp.sylow.counting]]). Both Sylow subgroups are normal and meet only in $e$, so $G$ is their direct product. The Sylow $3$-subgroup has order $9$ and is abelian by the theorem of this lesson, and the Sylow $5$-subgroup is cyclic, so $G$ is abelian.
 
-For $n = 75 = 3 \cdot 5^2$ the guess also says abelian, and it is wrong. The matrix $A = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$ over $\mathbb{F}_5$ satisfies $A^2 + A + I = 0$, so $A^3 = I$ with $A \ne I$. Letting a generator of $C_3$ act on $C_5 \times C_5 = \mathbb{F}_5^2$ by $A$ gives a semidirect product of order $75$ that is not abelian. What went wrong is that $3$ divides $5^2 - 1 = 24$ without dividing $5 - 1$: the group $C_5 \times C_5$ has an automorphism of order $3$ although $C_5$ and $C_{25}$ have none.
+For $n = 75 = 3 \cdot 5^2$ the guess also says abelian, and it is wrong. The matrix
 
-*The corrected rule,* stated here and not proved: every group of order $n$ is abelian exactly when $n$ is not divisible by the cube of a prime and there are no primes $p, q$ dividing $n$ such that $q$ divides $p - 1$, or $p^2$ divides $n$ and $q$ divides $p^2 - 1$. It gives the same list up to $30$, says yes for $45$ and no for $75$. A reader might go on to find the analogous rule for "every group of order $n$ is cyclic", which needs $n$ square-free as well.
+$$A = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$$
+
+over $\mathbb{F}_5$ satisfies $A^2 + A + I = 0$, so $A^3 = I$ with $A \ne I$. Letting a generator of $C_3$ act on $C_5 \times C_5 = \mathbb{F}_5^2$ by $A$ gives a semidirect product of order $75$ that is not abelian. What went wrong is that $3$ divides $5^2 - 1 = 24$ without dividing $5 - 1$: the group $C_5 \times C_5$ has an automorphism of order $3$ although $C_5$ and $C_{25}$ have none.
+
+*The corrected rule,* stated here and not proved: every group of order $n$ is abelian exactly when $n$ is not divisible by the cube of a prime and there are no primes $p, q$ dividing $n$ such that either $q$ divides $p - 1$, or $p^2$ divides $n$ and $q$ divides $p^2 - 1$. Equivalently: $n$ is cube-free, and for all primes $p, q$ dividing $n$, $q$ does not divide $p^a - 1$, where $p^a$ is the exact power of $p$ dividing $n$. It gives the same list up to $30$, says yes for $45$ and no for $75$. A reader might go on to find the analogous rule for "every group of order $n$ is cyclic", which needs $n$ square-free as well.
 
 **Techniques.** [[tech.tabulate-and-guess]], [[tech.search-the-small-groups-first]].
 
@@ -731,7 +739,7 @@ For $n = 75 = 3 \cdot 5^2$ the guess also says abelian, and it is wrong. The mat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.17 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-squared.17 form=prove marking=judged level=4 check=attacked -->
 **Exercise 17.** Let $G$ be a non-abelian group of order $p^3$. Prove:
 
 (a) $G$ has exactly $p^2 + p - 1$ conjugacy classes;
@@ -813,15 +821,27 @@ Exercise 4 uses none of these; its solution says what it uses instead.
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs or solutions. No unit is marked `attacked`, and none is disputed.
+**Attack, round 1 (2026-12-04).** A second agent, given only the text, re-derived every proof and solution and examined all 37 units, which are now marked `attacked`. It recomputed the concrete claims by its own script and found them correct: the pair, the tables for orders $4$, $9$, $25$, the lines of $\mathbb{F}_3^2$, $D_4$ and its central quotient, the Heisenberg group of order $27$, $S_3$, $D_8$, $S_6$, the homomorphism counts, $\lvert GL_2(\mathbb{F}_3) \rvert = 48$, the list and the Sylow counts of Exercise 16, and the counts of Exercise 17. It raised eleven objections; none is open and no unit is disputed.
+
+1. `grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order` (gap): the proof never counts the elements of order $p$, so it does not prove the "$p - 1$ elements of order $p$" criterion of the theorem. Fixed: a paragraph counting $p - 1$ in $C_{p^2}$ and $p^2 - 1$ in $C_p \times C_p$ now closes the proof.
+2. `x.grp.pgroups.order-p-squared.08` (unclear): for $p = 2$ the substitution left the target $C_3$ of (a) in place, so (a) read literally has $1$ homomorphism, not $4$. Fixed: the statement now replaces $C_3$ by $C_2$ as well.
+3. `x.grp.pgroups.order-p-squared.05` (gap): the solution used the quotient construction and $(gZ)^i = g^i Z$, $a = g^i z$ without proof, though the exercise allowed only Lagrange's theorem and a non-trivial centre. Fixed: the exercise now also allows the quotient construction, the solution derives $(gZ)^i = g^i Z$ and $a = g^i z$ from it, and a quotient-free route through a centraliser is sketched.
+4. `x.grp.pgroups.order-p-squared.14` (unclear): in (c) the step "equal stabilisers along an orbit, since $G$ is abelian" was idle; only the chain of subgroups matters. Fixed: the step and the `assumes` entry `grp.actions.stabilisers-conjugate` removed; a remark says that only the chain is used, and the non-emptiness of $X$ is now stated.
+5. `x.grp.pgroups.order-p-squared.15` (nit): ungrammatical hypothesis in (a). Fixed: "neither of them the identity".
+6. `grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p` (nit): it cites `grp.cosets.index-two-normal`, missing from `assumes`, and its Uses omit `grp.cosets.normal-subgroup`. Fixed: both added.
+7. Comparison after Proof C (nit, not a unit): "proves the classification at the same time" overstated it, since Proof C does not show the two groups differ. Fixed: reworded.
+8. `x.grp.pgroups.order-p-squared.13` (nit): the `assumes` reason for `grp.pgroups.centre-index-at-least-p-squared` said Exercise 13 uses it, but the solution proves the case $n = 4$ directly. Fixed: the reason now says so.
+9. `x.grp.pgroups.order-p-squared.16` (nit): the corrected rule could be parsed with the "or" at the wrong level. Fixed: "either ... or ..." and an equivalent form with $p^a$, the exact power of $p$ dividing $n$; the script checks that the worded rule agrees with that form for $n < 2000$.
+10. `x.grp.pgroups.order-p-squared.16` (nit): an inline matrix with `\\` may lose its row break in Markdown. Fixed: the matrix is now displayed mathematics.
+11. Check record (nit, not a unit): the front matter and this section disagreed about whether the lesson had been attacked. Fixed: both now record this round.
 
 **Script.** `checks/order_p_squared.py` (plain Python, under a second to run) builds each group as a list of elements with a multiplication and asserts:
 
 - the pair: the element orders and subgroups of order $3$ of $C_9$ and $C_3 \times C_3$, the element orders of $C_4$ and $V_4$, and that all four are abelian;
 - the examples: the table of element orders and subgroups for orders $4$, $9$, $25$; the four lines of $\mathbb{F}_3^2$ as the subgroups of order $3$; the centre of $D_4$, its central quotient (order $4$, exponent $2$) and the centraliser of $s$;
 - the false statements: that $D_4$, $Q_8$ and the Heisenberg group of order $27$ are not abelian, with the two products $(1,1,1)$ and $(1,1,0)$, the centre (as a set) and the central quotient of the last, and its element orders; the coset computation $rsZ = srZ$ in $D_4$; the element orders of $V_4$ and $C_3 \times C_3$; the products $(1\,2)(2\,3)$ and $(2\,3)(1\,2)$ and the conjugate of $(1\,2)$ by $(1\,3)$, composed right to left, the class sizes of $S_3$ and which of its subgroups of order $2$ and $3$ are normal; the centre of $D_8$, its central quotient (non-abelian of order $8$ with five elements of order $2$, as in $D_4$), and the trivial centre of $S_3 \times S_3$;
-- the answers of Exercises 1, 4, 6, 7, 8, 9, 11 and 13: element-order counts, the witnesses in Exercises 4 and 11 (including that $S_6$ has no element of order $9$ and the centraliser of $s$ in $D_8$), the lists and counts of subgroups, the homomorphism counts for $p = 2$ and $p = 3$ (by brute force over all maps where that is small) with the claims on injective and surjective ones, the central quotients of $D_4$, $Q_8$, the Heisenberg group of order $27$ and $C_2 \times D_4$, and the centres of $C_{16}$, $C_2 \times D_4$ and $D_8$ (the last two as sets).
+- the answers of Exercises 1, 4, 6, 7, 8, 9, 11, 13 and 16: element-order counts, the witnesses in Exercises 4 and 11 (including that $S_6$ has no element of order $9$ and the centraliser of $s$ in $D_8$), the lists and counts of subgroups, the homomorphism counts for $p = 2$ and $p = 3$ (by brute force over all maps where that is small) with the claims on injective and surjective ones, the central quotients of $D_4$, $Q_8$, the Heisenberg group of order $27$ and $C_2 \times D_4$, and the centres of $C_{16}$, $C_2 \times D_4$ and $D_8$ (the last two as sets); for Exercise 16, the list up to $30$, the non-abelian witnesses of orders $6, 8, 10, 14, 21, 22, 26, 27$ and that they cover every $n \le 30$ off the list, $2^3 \equiv 1$ modulo $7$, the Sylow counts for $45$, the identities $A^2 + A + I = 0$ and $A^3 = I$ over $\mathbb{F}_5$, that the group of order $75$ is not abelian, that the first guess first fails at $75$, and that the corrected rule as worded agrees with its form with $p^a$ and gives the list, yes for $45$ and no for $75$.
 
-It also asserts instances of general statements, which do not earn the mark `script`: the element and subgroup counts of the classification and of the proposition on subgroups for $p = 2, 3, 5, 7$; the centraliser proposition in $D_4$, $Q_8$, $D_8$, $C_2 \times D_4$, $S_3$, the Heisenberg groups of orders $27$ and $125$ and $C_9 \rtimes C_3$; Exercise 12 in six groups of order $p^3$ for $p = 2, 3, 5$; the divisibility facts of Exercise 14 for $p = 2, 3, 5, 7$, and the faithful actions of $C_3 \times C_3$ on $6$ points and $V_4$ on $4$; the automorphism counts and orbits of Exercise 15 for $p = 2, 3, 5$; for Exercise 16, the list up to $30$, the non-abelian witnesses of orders $6, 8, 10, 14, 21, 22, 26, 27$, the corrected rule, that the first guess first fails at $75$, and that the group of order $75$ is not abelian; and all four parts of Exercise 17 in $D_4$, $Q_8$, the Heisenberg groups of orders $27$ and $125$, and $C_9 \rtimes C_3$.
+It also asserts instances of general statements, which do not earn the mark `script`: the element and subgroup counts of the classification and of the proposition on subgroups for $p = 2, 3, 5, 7$; the centraliser proposition in $D_4$, $Q_8$, $D_8$, $C_2 \times D_4$, $S_3$, the Heisenberg groups of orders $27$ and $125$ and $C_9 \rtimes C_3$; Exercise 12 in six groups of order $p^3$ for $p = 2, 3, 5$; the divisibility facts of Exercise 14 for $p = 2, 3, 5, 7$, and the faithful actions of $C_3 \times C_3$ on $6$ points and $V_4$ on $4$; the automorphism counts and orbits of Exercise 15 for $p = 2, 3, 5$; and all four parts of Exercise 17 in $D_4$, $Q_8$, the Heisenberg groups of orders $27$ and $125$, and $C_9 \rtimes C_3$.
 
-Units marked `check=none` have not been checked by anyone but the writer.
+No unit is marked `check=none`; the units marked `attacked` without `script` have been checked by the attacker's re-derivation only.

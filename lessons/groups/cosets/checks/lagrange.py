@@ -221,6 +221,11 @@ assert 2 ** 10 == 1024 == 3 * 341 + 1 and 340 % 10 == 0
 assert phi(561) == 320 and 560 % 80 == 0 and 80 == 16 * 5
 from math import lcm
 assert lcm(2, 10, 16) == 80
+# a base that passes is coprime to n (a * a^(n-2) = 1 mod n)
+for n in (341, 561):
+    assert all(gcd(a, n) == 1 for a in range(1, n) if pow(a, n - 1, n) == 1)
+# a^80 = 1 modulo 3, 11, 17 and so modulo 561, for every a coprime to 561
+assert all(pow(a, 80, q) == 1 for a in range(1, 561) if gcd(a, 561) == 1 for q in (3, 11, 17, 561))
 done("grp.cosets.false-converse-of-fermat")
 
 # --- grp.cosets.false-euler-without-coprime -------------------------------------------

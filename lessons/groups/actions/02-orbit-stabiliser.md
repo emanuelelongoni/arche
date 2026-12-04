@@ -13,9 +13,9 @@ assumes:
   - id: grp.cosets.index
     reason: The theorem is stated with the index of the stabiliser.
   - id: grp.cosets.index-multiplicative
-    reason: The solution of Exercise 9 uses [G:H] = [G:N][N:H] for H ≤ N ≤ G to bound the number of conjugates of H by [G:H].
+    reason: The solution of Exercise 9 uses [G:H] = [G:N][N:H], for H ≤ N = N_G(H) ≤ G, to show that the number [G:N] of conjugates of H divides [G:H].
   - id: grp.cosets.centraliser
-    reason: The example of conjugation in S_4 and the solutions of Exercises 13 and 16 identify the stabiliser of an element under conjugation with its centraliser.
+    reason: The example of conjugation in S_4 and the solution of Exercise 16 identify the stabiliser of an element under conjugation with its centraliser C_G(x).
   - id: grp.cosets.lagrange
     reason: Proof A turns the index of the stabiliser into a quotient of orders when the group is finite. Proof B does not use it.
   - id: grp.cosets.normal-subgroup
@@ -490,7 +490,7 @@ Note that $HK$ need not be a subgroup; the count holds regardless.
 
 **Techniques.** [[tech.let-the-group-act]].
 
-**Where else.** This is a second proof of [[grp.cosets.product-formula]]. Letting a subgroup act on the cosets of another is how [[grp.sylow.conjugacy]] is proved. Letting the group $H \times K$ act on $G$ by $(h, k) \cdot g = h g k^{-1}$ gives the formula in one step: the orbit of $e$ is $HK$ and its stabiliser is $\lbrace (h, h) : h \in H \cap K \rbrace$, so [[grp.actions.orbit-stabiliser]] reads $|H| \cdot |K| = |HK| \cdot |H \cap K|$. The other orbits of that action are the double cosets $HgK$.
+**Where else.** This is a second proof of [[grp.cosets.product-formula]]. Restricting an action of the whole group to a subgroup and counting the subgroup's orbits is how [[grp.sylow.conjugacy]] is proved: in one standard proof the whole group acts on the left cosets of a Sylow subgroup, as here, and in another on its conjugates. Letting the group $H \times K$ act on $G$ by $(h, k) \cdot g = h g k^{-1}$ gives the formula in one step: the orbit of $e$ is $HK$ and its stabiliser is $\lbrace (h, h) : h \in H \cap K \rbrace$, so [[grp.actions.orbit-stabiliser]] reads $|H| \cdot |K| = |HK| \cdot |H \cap K|$. The other orbits of that action are the double cosets $HgK$.
 
 </details>
 
@@ -600,7 +600,7 @@ Each of $(1\,2)$, $(3\,4)$ and $(1\,3)(2\,4)$ commutes with $\tau$: the first tw
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-stabiliser.14 form=explore marking=judged level=3 check=attacked,script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-stabiliser.14 form=explore marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $p$ be a prime and let $GL_2(\mathbb{F}_p)$ be the group of invertible $2 \times 2$ matrices over the field with $p$ elements, acting on column vectors by multiplication.
 
 (a) Find the orbit of the vector $e_1$ with entries $1, 0$.
@@ -625,7 +625,7 @@ $$|GL_n(\mathbb{F}_p)| = (p^n - 1) \cdot p^{n-1} \cdot \prod_{i=0}^{n-2} (p^{n-1
 
 *What else a reader might find.* The same formula comes from counting ordered bases directly: the first column can be any of $p^n - 1$ non-zero vectors, the second any vector outside the line spanned by the first, and so on. The two derivations agree because choosing a matrix column by column is the same as walking down a chain of stabilisers. The power of $p$ dividing the order is $p^{n(n-1)/2}$, which is the order of the group of upper triangular matrices with ones on the diagonal.
 
-**Techniques.** [[tech.let-the-group-act]], [[tech.count-two-ways]].
+**Techniques.** [[tech.let-the-group-act]].
 
 **Where else.** The formula is [[grp.linear.order-of-gl]]. Finding the order of a group by walking down a chain of stabilisers also gives $|S_n| = n!$ and the order of the rotation group of each Platonic solid; the remark on the power of $p$ is [[grp.sylow.sylow-of-gl]].
 
@@ -679,11 +679,11 @@ So the finite groups with exactly three conjugacy classes are $C_3$ and $S_3$. $
 
 ## Techniques in this lesson
 
-**[[tech.let-the-group-act]]: choose a set for the group to act on, and read off an orbit and a stabiliser.** The theorem turns a question about a group into a question about one orbit and one stabiliser, so the work is in choosing the set. Used here on the faces, vertices and edges of a solid (the cube example, Exercise 3), on cosets of another subgroup (Exercise 8), on subgroups by conjugation (Exercise 9), on the group itself by conjugation (Exercises 13 and 16) and on vectors (Exercise 14, where the statement gives the action for $2 \times 2$ matrices and part (d) carries it to $n \times n$ matrices). It is not counted for Exercises 1, 2, 5, 7 and 15, where the statement gives the action and nothing has to be chosen. Where else: on the cosets of a subgroup to produce a homomorphism to a symmetric group ([[grp.actions.n-factorial]]); on the set of Sylow subgroups ([[grp.sylow.conjugacy]]); on tuples of group elements to find an element of prime order ([[grp.actions.cauchy]]).
+**[[tech.let-the-group-act]]: choose a set for the group to act on, and read off an orbit and a stabiliser.** The theorem turns a question about a group into a question about one orbit and one stabiliser, so the work is in choosing the set. Used here on the faces, vertices and edges of a solid (the cube example, Exercise 3), on cosets of another subgroup (Exercise 8), on subgroups by conjugation (Exercise 9), on the group itself by conjugation (Exercises 13 and 16) and on vectors (Exercise 14, where the statement gives the action for $2 \times 2$ matrices and part (d) carries it to $n \times n$ matrices). It is not counted for Exercises 1, 2, 5, 7 and 15, where the statement gives the action and nothing has to be chosen. Where else: on the cosets of a subgroup to produce a homomorphism to a symmetric group ([[grp.actions.n-factorial]]); on the left cosets of a Sylow subgroup, or on its conjugates, with the action restricted to another subgroup whose orbits are counted ([[grp.sylow.conjugacy]], whichever of the two standard proofs is used); on tuples of group elements to find an element of prime order ([[grp.actions.cauchy]]).
 
 **[[tech.fibres-are-cosets]]: the elements with a given effect form a coset.** If a map out of $G$ is compatible with multiplication, the set of elements with a given image is a coset of the set of elements with trivial effect. Used here as the lemma [[grp.actions.transporter-is-coset]], in both proofs of the theorem, and in Exercise 11 (the chain of equivalences behind Proof A, put in order). Where else: the fibres of a homomorphism are the cosets of its kernel ([[grp.homs.first-isomorphism]]); the solutions of a linear equation form a translate of the solutions of the homogeneous equation.
 
-**[[tech.count-two-ways]]: count one finite set in two ways.** Used here in Proof B (the elements of $G$, counted at once and again sorted by where they send $x$), in Exercise 7 (the pairs $(g, x)$ with $g \cdot x = x$, counted by $x$ and by $g$), and in Exercise 14 (the invertible matrices, counted through a chain of stabilisers and again as ordered bases). Where else: [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]]; Wielandt's proof of [[grp.sylow.existence]].
+**[[tech.count-two-ways]]: count one finite set in two ways.** Used here in Proof B (the elements of $G$, counted at once and again sorted by where they send $x$), in Exercise 7 (the pairs $(g, x)$ with $g \cdot x = x$, counted by $x$ and by $g$). Where else: [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]]; Wielandt's proof of [[grp.sylow.existence]].
 
 **[[tech.orbit-sizes-divide-the-order]]: the set is a sum of divisors of $|G|$.** Since the orbits partition $X$ and each has size dividing $|G|$, the number $|X|$ is a sum of divisors of $|G|$, and arithmetic can then force an orbit of a particular size. Used here in Exercises 4 and 16 (a sum of divisors, then arithmetic) and in Exercise 6 (only the fact that each orbit size divides $|G|$). Where else: [[grp.actions.fixed-point-congruence]]; [[grp.actions.class-equation]] and through it [[grp.pgroups.centre-nontrivial]]; [[grp.sylow.counting]].
 

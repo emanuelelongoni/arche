@@ -1,0 +1,762 @@
+# Blueprint of the cluster grp.pgroups. Planned from the mathematics, not from any book.
+# Conventions: D_n is the dihedral group of order 2n; Q_(2^n) is the generalised quaternion
+# group of order 2^n; "x|" is a semidirect product (normal factor on the left); "wr" is a
+# wreath product; "o" is a central product; [x, y] = x^-1 y^-1 x y.
+# Concrete counts for order 16 and order 32 were checked by script before being written here.
+
+cluster: grp.pgroups
+title: Finite p-groups
+route:
+
+  - slug: centre
+    title: "The centre of a p-group is not trivial"
+    hard: false
+    assumes: [grp.actions.class-equation, grp.actions.fixed-point-congruence, grp.actions.orbit-stabiliser, grp.actions.cauchy, grp.cosets.lagrange, grp.cosets.centre, grp.cosets.centraliser]
+    pair: "The class equations of D_4 (1 + 1 + 2 + 2 + 2) and of the Heisenberg group of order 27 (three 1s and eight 3s): every class size is a power of p, and the 1s cannot be alone."
+    statements:
+      - {id: grp.pgroups.p-group, kind: definition, gist: "a finite group is a p-group if its order is a power of the prime p; by Cauchy this is the same as every element having p-power order (the form used for infinite groups)"}
+      - {id: grp.pgroups.centre-nontrivial, kind: theorem, gist: "a non-trivial finite p-group has non-trivial centre"}
+      - {id: grp.pgroups.class-sizes-powers-of-p, kind: theorem, gist: "in a group of order p^n every conjugacy class has size p^k, a non-central class has size between p and p^(n-2), and |Z(G)| is congruent to |G| mod p"}
+      - {id: grp.pgroups.centre-index-at-least-p-squared, kind: theorem, gist: "a non-abelian p-group has [G : Z(G)] >= p^2; a group of order p^n never has centre of order p^(n-1)"}
+      - {id: grp.pgroups.class-number-congruence, kind: theorem, gist: "the number of conjugacy classes of a p-group is congruent to 1 mod p - 1, and a non-abelian group of order p^n has at most p^(n-2) + p^(n-1) - p^(n-3) classes"}
+    proofs:
+      - {of: grp.pgroups.centre-nontrivial, slug: proof-class-equation, idea: "every non-central class has size a positive power of p, so p divides |Z(G)| = |G| minus the sum of those sizes"}
+      - {of: grp.pgroups.centre-nontrivial, slug: proof-fixed-points-of-conjugation, idea: "G acts on itself by conjugation with fixed-point set Z(G); the fixed-point congruence gives |Z(G)| = |G| = 0 mod p. The lesson says plainly that this is the class-equation count in other packaging; a proof with a different skeleton is planned in the lesson normalisers-grow"}
+      - {of: grp.pgroups.centre-index-at-least-p-squared, slug: proof-cyclic-quotient-by-centre, idea: "index p would make G/Z(G) cyclic, which forces G abelian"}
+      - {of: grp.pgroups.centre-index-at-least-p-squared, slug: proof-centraliser-of-outside-element, idea: "for x outside Z(G) the centraliser contains Z(G) and x, so it strictly contains Z(G) and is not G; index p for Z(G) leaves no room"}
+      - {of: grp.pgroups.class-number-congruence, slug: proof-reduce-class-sizes-mod-p-minus-1, idea: "each class size p^k is 1 mod p - 1 and so is |G|; the bound counts at most |Z(G)| classes of size 1 and classes of size at least p for the rest, with |Z(G)| <= p^(n-2)"}
+    false_statements:
+      - {id: grp.pgroups.false-infinite-p-group-has-centre, gist: "an infinite group in which every element has p-power order has non-trivial centre", witness: "the restricted wreath product of C_p by an infinite elementary abelian p-group A (finitely supported functions A -> C_p, extended by A acting by translation): every element has order dividing p^2 and the centre is trivial, because a central element must fix every finitely supported function under translation"}
+      - {id: grp.pgroups.false-prime-power-class-sizes, gist: "a finite group all of whose class sizes are prime powers has non-trivial centre", witness: "S_3, with class sizes 1, 2, 3: the primes differ, so no congruence survives"}
+      - {id: grp.pgroups.false-centre-of-order-p, gist: "the centre of a non-abelian p-group has order exactly p", witness: "C_2 x D_4, of order 16, with centre of order 4 (order 16 is the smallest possible, since order p^3 forces |Z| = p)"}
+      - {id: grp.pgroups.false-central-quotient-centreless, gist: "G/Z(G) has trivial centre", witness: "D_4: the quotient by the centre is V_4, which is its own centre"}
+    examples:
+      - "class equations of D_4, Q_8, D_8 (1 + 1 + 2 + 2 + 2 + 4 + 4), the Heisenberg group of order 27 and C_2 x D_4"
+      - "the centre of the upper unitriangular n x n matrices over F_p is the corner entry alone"
+      - "non-example: S_3 and A_4 have trivial centre; their orders involve two primes"
+      - "non-example: the restricted wreath product C_p wr A with A infinite elementary abelian"
+    exercise_themes:
+      - "compute the class equation and the centre of D_4, Q_8, D_8, C_2 x D_4 and the Heisenberg group of order 27"
+      - "compute the centre of the unitriangular group of n x n matrices over F_p"
+      - "prove that a group of order p^n acting on a finite set whose size is not divisible by p has a fixed point"
+      - "prove that a p-group acting linearly on a non-zero vector space over F_p fixes a non-zero vector"
+      - "prove that a non-central class in a group of order p^n has size at most p^(n-2)"
+      - "true or false, with proof or witness: the centre of a p-group is cyclic; a group whose class sizes are all powers of 2 is a 2-group (witness C_3)"
+      - "example hunt: groups of order 16 with centre of order 2, of order 4, of order 16"
+      - "prove that the proportion of commuting pairs in a non-abelian p-group is at most (p^2 + p - 1)/p^3, and that 5/8 is the bound for every non-abelian finite group"
+      - "prove that the number of classes of a p-group is 1 mod p - 1, and test it on the groups of order 8 and 27"
+      - "prove that a group of order p^n with n >= 2 is not simple (uses the definition of a simple group)"
+      - "prove that a p-group has no faithful action on fewer than p points, and that a group of order p^2 has none on fewer than 2p points when it is not cyclic"
+      - "find the flaw in a proof that every finite group has non-trivial centre (the step that treats class sizes as multiples of one prime)"
+      - "order the lines of the fixed-point proof, with two lines that do not belong"
+      - "verify that the restricted wreath product of C_p by an infinite elementary abelian p-group has trivial centre and exponent p^2"
+      - "explore: for the groups of order 16, tabulate |Z(G)| against the number of classes and conjecture how one bounds the other"
+      - "prove that if a p-group G acts on a p-group N by automorphisms then some non-identity element of N is fixed (uses the semidirect product N x| G or the congruence directly)"
+    techniques: [tech.class-equation, tech.count-fixed-points-mod-p, tech.let-the-group-act]
+
+  - slug: order-p-squared
+    title: "Groups of order p^2 are abelian"
+    hard: false
+    assumes: [grp.pgroups.centre-nontrivial, grp.pgroups.centre-index-at-least-p-squared, grp.cosets.quotient-by-centre-cyclic, grp.cosets.lagrange, grp.cosets.centraliser, grp.actions.smallest-prime-index, grp.products.internal-direct-product, grp.foundations.cyclic-classification]
+    pair: "C_9 and C_3 x C_3 (and C_4 and V_4): count the elements of order p in each, then try to find a non-abelian multiplication on nine elements."
+    statements:
+      - {id: grp.pgroups.order-p-squared, kind: theorem, gist: "a group of order p^2 is abelian"}
+      - {id: grp.pgroups.order-p-squared-classification, kind: theorem, gist: "a group of order p^2 is isomorphic to exactly one of C_(p^2) and C_p x C_p"}
+      - {id: grp.pgroups.centraliser-sandwich, kind: theorem, gist: "for x outside the centre of a group, Z(G) < C_G(x) < G with both inclusions strict; in a group of order p^3 every non-central centraliser has order p^2"}
+      - {id: grp.pgroups.subgroups-of-order-p-squared-group, kind: theorem, gist: "C_(p^2) has one subgroup of order p and C_p x C_p has p + 1; a group of order p^2 with a unique subgroup of order p is cyclic"}
+    proofs:
+      - {of: grp.pgroups.order-p-squared, slug: proof-quotient-by-centre-cyclic, idea: "the centre has order p or p^2; order p would make G/Z(G) cyclic and G abelian, a contradiction"}
+      - {of: grp.pgroups.order-p-squared, slug: proof-centraliser-too-big, idea: "a non-central x has a centraliser containing Z(G) and x, of order more than p, hence all of G"}
+      - {of: grp.pgroups.order-p-squared, slug: proof-two-normal-subgroups-of-order-p, idea: "if no element has order p^2, every subgroup of order p has index p, the smallest prime, so is normal; two distinct ones meet trivially and G is their direct product"}
+      - {of: grp.pgroups.order-p-squared-classification, slug: proof-split-by-largest-element-order, idea: "an element of order p^2 gives C_(p^2); otherwise pick x and then y outside <x>, and <x> x <y> is all of G"}
+      - {of: grp.pgroups.order-p-squared-classification, slug: proof-distinct-by-elements-of-order-p, idea: "C_(p^2) has p - 1 elements of order p and C_p x C_p has p^2 - 1"}
+    false_statements:
+      - {id: grp.pgroups.false-order-p-cubed-abelian, gist: "a group of order p^3 is abelian", witness: "D_4 (or Q_8) for p = 2; the Heisenberg group of order 27 for p = 3"}
+      - {id: grp.pgroups.false-abelian-central-quotient, gist: "if G/Z(G) is abelian then G is abelian", witness: "D_4, where G/Z(G) is V_4: the lemma needs cyclic, not abelian"}
+      - {id: grp.pgroups.false-order-p-squared-cyclic, gist: "a group of order p^2 is cyclic", witness: "V_4"}
+      - {id: grp.pgroups.false-order-two-primes-abelian, gist: "a group whose order is a product of two primes is abelian", witness: "S_3: the two primes must be equal for the centre argument"}
+    examples:
+      - "the two groups of order 4, of order 9 and of order 25, with their element orders and subgroup lattices"
+      - "the p + 1 subgroups of order p of C_p x C_p as the lines through the origin of F_p^2"
+      - "non-example: D_4 has centre of order 2 and central quotient V_4"
+    exercise_themes:
+      - "classify the groups of order 4, 9, 25 and 49 by element orders"
+      - "count the subgroups of each group of order p^2 (3 and p + 3) and draw the lattices for p = 2, 3"
+      - "count the homomorphisms from C_p x C_p to C_p and from C_(p^2) to C_p x C_p"
+      - "prove that a non-abelian group of order p^3 has centre of order exactly p and central quotient C_p x C_p"
+      - "prove that the centre of a group of order p^4 has order p, p^2 or p^4"
+      - "fill the missing step: from G/Z(G) cyclic to G abelian"
+      - "true or false: every group of order p^2 has an element of order p^2; a group of order p^2 has exactly p + 1 proper non-trivial subgroups"
+      - "prove that the number of elements of order p in a group of order p^2 is p - 1 or p^2 - 1"
+      - "build an explicit isomorphism from a non-cyclic group of order p^2 to C_p x C_p from two independent elements (uses the recognition of internal direct products)"
+      - "find the flaw: a proof that G/Z(G) abelian implies G abelian"
+      - "example hunt: for each of 8, 12, 18, 27 a non-abelian group of that order, showing that p^2 is the only shape with two prime factors that forces commutativity besides pq with no congruence"
+      - "prove that a non-cyclic group of order p^2 has no faithful action on fewer than 2p points"
+      - "show that Aut(C_p x C_p) acts transitively on non-identity elements and count the automorphisms"
+      - "explore: for which n at most 30 is every group of order n abelian; state a conjecture about the shape of n"
+      - "prove that a group of order p^2 has a normal subgroup of order p without using the centre (uses the smallest prime index theorem)"
+    techniques: [tech.quotient-by-a-central-subgroup, tech.count-elements-by-order, tech.recognise-a-direct-product]
+
+  - slug: normal-meets-centre
+    title: "Normal subgroups meet the centre"
+    hard: false
+    assumes: [grp.pgroups.centre-nontrivial, grp.pgroups.order-p-squared, grp.actions.fixed-point-congruence, grp.actions.class-equation, grp.cosets.normal-subgroup, grp.homs.n-over-c, grp.homs.aut-of-cyclic, grp.homs.correspondence]
+    pair: "In D_4 the normal subgroups <r> and <s, r^2> both contain r^2; in the Heisenberg group of order 27 each of the four normal subgroups of order 9 contains the centre."
+    statements:
+      - {id: grp.pgroups.normal-meets-centre, kind: theorem, gist: "if N is a non-trivial normal subgroup of a finite p-group G then N meets Z(G) non-trivially"}
+      - {id: grp.pgroups.normal-of-order-p-central, kind: theorem, gist: "a normal subgroup of order p of a p-group lies in the centre"}
+      - {id: grp.pgroups.minimal-normal-order-p, kind: theorem, gist: "the minimal normal subgroups of a p-group are exactly the subgroups of order p of its centre; if the centre is cyclic there is only one and every non-trivial normal subgroup contains it"}
+      - {id: grp.pgroups.normal-of-order-p-squared, kind: theorem, gist: "a normal subgroup N of order p^2 of a p-group G is abelian and [G : C_G(N)] <= p"}
+      - {id: grp.pgroups.maximal-normal-abelian-self-centralising, kind: theorem, gist: "a maximal normal abelian subgroup A of a p-group satisfies C_G(A) = A, so G/A embeds in Aut(A)"}
+    proofs:
+      - {of: grp.pgroups.normal-meets-centre, slug: proof-union-of-classes, idea: "N is a union of conjugacy classes of G, each of p-power size; the classes of size 1 inside N form N cap Z(G), which therefore has order divisible by p"}
+      - {of: grp.pgroups.normal-meets-centre, slug: proof-induction-through-central-quotient, idea: "take z central of order p; if z is not in N, find by induction x in N whose image is central in G/<z>; every commutator of x lies in N and in <z>, so is trivial"}
+      - {of: grp.pgroups.normal-of-order-p-central, slug: proof-intersection-is-everything, idea: "N cap Z(G) is a non-trivial subgroup of a group of order p"}
+      - {of: grp.pgroups.normal-of-order-p-central, slug: proof-automorphisms-of-c-p, idea: "G/C_G(N) embeds in Aut(C_p), of order p - 1, and is a p-group, so it is trivial"}
+      - {of: grp.pgroups.normal-of-order-p-squared, slug: proof-p-part-of-the-automorphism-group, idea: "G/C_G(N) is a p-subgroup of Aut(N), and the p-part of |Aut(C_(p^2))| and of |GL_2(F_p)| is p"}
+      - {of: grp.pgroups.maximal-normal-abelian-self-centralising, slug: proof-enlarge-by-a-central-element-of-the-quotient, idea: "if C_G(A) > A then C_G(A)/A is a non-trivial normal subgroup of G/A, so it contains a central element xA of order p; <A, x> is abelian, normal and larger"}
+    false_statements:
+      - {id: grp.pgroups.false-every-subgroup-meets-centre, gist: "every non-trivial subgroup of a p-group meets the centre non-trivially", witness: "<s> in D_4"}
+      - {id: grp.pgroups.false-normal-comparable-with-centre, gist: "a normal subgroup of a p-group either contains the centre or lies inside it", witness: "in C_2 x D_4 the normal subgroup 1 x <r> and the centre C_2 x <r^2> both have order 4 and meet in a group of order 2 (no witness of order 8 exists)"}
+      - {id: grp.pgroups.false-normal-of-order-p-squared-central, gist: "a normal subgroup of order p^2 of a p-group is central", witness: "<r> in D_4"}
+      - {id: grp.pgroups.false-normal-meets-centre-in-general, gist: "in a finite group with non-trivial centre every non-trivial normal subgroup meets the centre non-trivially", witness: "S_3 x C_2: the normal subgroup A_3 x 1 meets the centre 1 x C_2 trivially"}
+    examples:
+      - "all normal subgroups of D_4, Q_8, D_8 and the Heisenberg group of order 27, each checked against the centre"
+      - "the three maximal normal abelian subgroups of D_4 (one cyclic, two Klein) and the action of D_4 on each"
+      - "non-example: in D_8 the subgroup <s, r^4> is maximal abelian (it is its own centraliser) but not normal and not of largest order"
+    exercise_themes:
+      - "list the normal subgroups of D_4, Q_8, D_8, C_4 x C_2 and the unitriangular 3 x 3 group over F_p; mark the intersection of each with the centre"
+      - "prove in two ways that a normal subgroup of order p is central"
+      - "prove that in a non-abelian group of order p^3 every subgroup of order p^2 contains the centre"
+      - "count the minimal normal subgroups of a p-group in terms of the rank of the elements of order dividing p in the centre"
+      - "prove that a p-group with cyclic centre has a unique minimal normal subgroup, and that a faithful transitive action of such a group has a point whose stabiliser contains no normal subgroup"
+      - "true or false: every normal subgroup of a p-group contains the centre (witness V_4); a normal subgroup of order p^2 is abelian"
+      - "prove that a normal subgroup of order p^2 has centraliser of index at most p, and find both cases in groups of order 16"
+      - "find a maximal normal abelian subgroup of Q_8, D_8, the Heisenberg group and C_2 x D_4; decide whether it is unique"
+      - "example hunt: a p-group with a maximal abelian subgroup that is not normal; one with maximal abelian subgroups of different orders"
+      - "prove that for N normal in a p-group G the subgroup generated by all n^-1 g^-1 n g (n in N, g in G) is properly contained in N"
+      - "prove that if N is normal of order p^k then N contains a subgroup of order p that is normal in G; iterate"
+      - "use the N/C theorem to bound the order of a p-group with a self-centralising normal subgroup isomorphic to C_p x C_p (answer: at most p^3)"
+      - "find the flaw: a proof that every subgroup meets the centre, which uses normality without saying so"
+      - "order the lines of the induction through G/<z>"
+      - "explore: in the groups of order 16, which normal subgroups are central, and how does |N cap Z(G)| vary with |N|"
+    techniques: [tech.union-of-conjugacy-classes, tech.count-fixed-points-mod-p, tech.quotient-by-a-central-subgroup, tech.n-over-c]
+
+  - slug: subgroups-of-every-order
+    title: "Subgroups, and normal subgroups, of every order"
+    hard: false
+    assumes: [grp.pgroups.centre-nontrivial, grp.pgroups.normal-meets-centre, grp.pgroups.normal-of-order-p-central, grp.homs.correspondence, grp.homs.third-isomorphism, grp.actions.cauchy, grp.cosets.quotient-group]
+    pair: "D_4 and Q_8: in each find a normal subgroup of order 1, 2, 4, 8 forming a chain; then try the same in A_4 for the divisors of 12."
+    statements:
+      - {id: grp.pgroups.subgroups-of-every-order, kind: theorem, gist: "a group of order p^n has a normal subgroup of order p^k for every k with 0 <= k <= n"}
+      - {id: grp.pgroups.central-chain, kind: theorem, gist: "a group of order p^n has a chain 1 = G_0 < G_1 < ... < G_n = G of normal subgroups with |G_i| = p^i and G_(i+1)/G_i central in G/G_i"}
+      - {id: grp.pgroups.normal-subgroups-around-a-normal-subgroup, kind: theorem, gist: "if N is normal in G of order p^k then G has a normal subgroup of order p^j inside N for every j <= k and one containing N for every j >= k; the chain can be taken through N"}
+      - {id: grp.pgroups.quotients-of-every-order, kind: theorem, gist: "a group of order p^n has a quotient of order p^k for every k <= n, and can be generated by n elements"}
+    proofs:
+      - {of: grp.pgroups.subgroups-of-every-order, slug: proof-quotient-by-central-element, idea: "induct on n: take z central of order p, find a normal subgroup of order p^(k-1) in G/<z>, and pull it back by the correspondence theorem. Building the chain upward from the centre one step at a time is the same idea unrolled"}
+      - {of: grp.pgroups.normal-subgroups-around-a-normal-subgroup, slug: proof-central-element-inside-n, idea: "N meets the centre, so the central element of order p can be chosen inside N; induct in G/<z> on N/<z>; above N work in G/N"}
+      - {of: grp.pgroups.central-chain, slug: proof-iterate-the-centre-of-the-quotient, idea: "G_(i+1)/G_i is a subgroup of order p of the centre of G/G_i, which is non-trivial while G_i is not G"}
+    false_statements:
+      - {id: grp.pgroups.false-every-subgroup-normal, gist: "every subgroup of a p-group is normal", witness: "<s> in D_4"}
+      - {id: grp.pgroups.false-converse-of-lagrange, gist: "a finite group has a subgroup of every order dividing its order", witness: "A_4 has no subgroup of order 6"}
+      - {id: grp.pgroups.false-unique-subgroup-of-each-order, gist: "a p-group has exactly one subgroup of each order", witness: "V_4 has three subgroups of order 2"}
+      - {id: grp.pgroups.false-normal-subgroup-inside-any-subgroup, gist: "a subgroup of order p^k of a p-group G contains a normal subgroup of G of every smaller order", witness: "<s> in D_4 has order 2 and is not normal"}
+      - {id: grp.pgroups.false-characteristic-subgroup-of-every-order, gist: "a p-group has a characteristic subgroup of every order", witness: "V_4 has none of order 2; Q_8 has none of order 4"}
+    examples:
+      - "explicit chains for D_4, Q_8, D_8, the Heisenberg group of order 27 and the unitriangular 4 x 4 group over F_2"
+      - "S_4 has a subgroup of every order dividing 24 without being a p-group; A_4 does not"
+      - "non-example: in D_4 the chain 1 < <s> < <s, r^2> < D_4 is a chain of subgroups of every order but <s> is not normal in D_4"
+    exercise_themes:
+      - "exhibit a normal subgroup of each order in D_4, Q_8, D_8, C_4 x C_2 and the Heisenberg group of order 27"
+      - "write a chain of normal subgroups with all steps of index p for the unitriangular 3 x 3 and 4 x 4 groups"
+      - "prove in two ways that a group of order p^n has a subgroup of index p"
+      - "prove that a group of order p^n has a quotient of every order p^k and that it needs n generators only if it is elementary abelian"
+      - "true or false: the normal subgroup of order p^k is unique; a p-group has a characteristic subgroup of every order"
+      - "example hunt: a group of order 16 with exactly one normal subgroup of order 2; one with exactly three"
+      - "decide for each of S_3, A_4, S_4, D_6, A_5 whether it has a subgroup of every order dividing its order"
+      - "prove that a finite abelian group has a subgroup of every order dividing its order by reducing to its p-parts (uses the primary decomposition)"
+      - "fill the missing step: pulling a normal subgroup of G/<z> back to G and checking its order and normality"
+      - "prove that every normal subgroup of a p-group is a term of a chain of normal subgroups with steps of index p"
+      - "prove that a group of order p^n has a normal series with cyclic factors, and that a group with such a series all of whose factors have order p need not be a p-group"
+      - "find the flaw: the induction applied to A_4 and the divisor 6"
+      - "prove that a non-abelian group of order p^3 has exactly p + 1 normal subgroups of order p^2 and one of order p"
+      - "explore: count the normal subgroups of each order in the five groups of order 8 and guess a congruence"
+      - "show that S_3 has a subgroup of every order dividing 6 although not every Sylow subgroup is normal, so the converse of Lagrange does not characterise p-groups or their products"
+    techniques: [tech.quotient-by-a-central-subgroup, tech.pull-back-along-a-quotient, tech.induct-on-the-order]
+
+  - slug: normalisers-grow
+    title: "Normalisers grow, and maximal subgroups are normal of index p"
+    hard: false
+    assumes: [grp.pgroups.centre-nontrivial, grp.pgroups.subgroups-of-every-order, grp.actions.fixed-point-congruence, grp.actions.coset-action, grp.actions.cauchy, grp.actions.smallest-prime-index, grp.cosets.normaliser, grp.homs.correspondence, grp.homs.characteristic-subgroup]
+    pair: "<s> in D_4, with normaliser <s, r^2>, and <s> in D_8, where the chain <s> < <s, r^4> < <s, r^2> < D_8 climbs by one normaliser at a time."
+    statements:
+      - {id: grp.pgroups.normalisers-grow, kind: theorem, gist: "a proper subgroup H of a finite p-group G is properly contained in N_G(H)"}
+      - {id: grp.pgroups.maximal-subgroups, kind: theorem, gist: "every maximal subgroup of a finite p-group is normal of index p"}
+      - {id: grp.pgroups.subgroups-subnormal, kind: theorem, gist: "every subgroup H of a p-group is the bottom of a chain H = H_0 < H_1 < ... < H_m = G with H_i normal of index p in H_(i+1); so a subgroup of order p^k lies in one of order p^(k+1)"}
+      - {id: grp.pgroups.homomorphism-onto-c-p, kind: theorem, gist: "every proper subgroup of a p-group lies in a normal subgroup of index p; a non-trivial p-group has a homomorphism onto C_p"}
+    proofs:
+      - {of: grp.pgroups.normalisers-grow, slug: proof-centre-induction, idea: "if Z(G) is not inside H then HZ(G) normalises H and is larger; if it is, pass to G/Z(G) and pull the normaliser back"}
+      - {of: grp.pgroups.normalisers-grow, slug: proof-fixed-cosets, idea: "H acts on the cosets of H by left multiplication; the fixed cosets are those of N_G(H), so [N_G(H) : H] = [G : H] = 0 mod p. This proof does not use the centre and works for a p-subgroup of any finite group"}
+      - {of: grp.pgroups.maximal-subgroups, slug: proof-normaliser-of-a-maximal-subgroup, idea: "N_G(M) is larger than M so it is G; G/M has no proper non-trivial subgroup, so it has order p"}
+      - {of: grp.pgroups.maximal-subgroups, slug: proof-centre-inside-or-outside, idea: "if Z(G) is not inside M then G = MZ(G), M is normal and G/M is a quotient of an abelian p-group with no proper subgroups; otherwise induct in G/Z(G)"}
+      - {of: grp.pgroups.centre-nontrivial, slug: proof-induct-through-a-maximal-subgroup, idea: "by the fixed-coset proof G has a normal subgroup M of index p; Z(M) is non-trivial by induction and normal in G; an element g outside M permutes Z(M) with orbits of size 1 or p, and its fixed points commute with M and g, hence with G"}
+      - {of: grp.pgroups.subgroups-subnormal, slug: proof-climb-inside-the-normaliser, idea: "N_G(H)/H is a non-trivial p-group, so by Cauchy it has a subgroup of order p; its preimage contains H as a normal subgroup of index p"}
+    false_statements:
+      - {id: grp.pgroups.false-normalisers-grow-in-general, gist: "a proper subgroup of a finite group is properly contained in its normaliser", witness: "<(12)> in S_3 is its own normaliser"}
+      - {id: grp.pgroups.false-maximal-subgroups-normal-in-general, gist: "maximal subgroups of a finite group are normal", witness: "<(12)> in S_3"}
+      - {id: grp.pgroups.false-maximal-subgroups-prime-index, gist: "maximal subgroups of a finite group have prime index", witness: "a subgroup of order 3 in A_4 is maximal of index 4 (no group of order below 12 has a maximal subgroup of composite index)"}
+      - {id: grp.pgroups.false-index-p-squared-normal, gist: "a subgroup of index p^2 of a p-group is normal", witness: "<s> in D_4"}
+      - {id: grp.pgroups.false-normality-transitive, gist: "in a p-group, a normal subgroup of a normal subgroup is normal", witness: "<s> is normal in <s, r^2>, which is normal in D_4, but <s> is not normal in D_4"}
+    examples:
+      - "normaliser chains of <s> in D_4 and D_8, and of a non-central subgroup of order 3 in the Heisenberg group of order 27"
+      - "the maximal subgroups of D_4 (three), Q_8 (three), C_8 (one), C_2^3 (seven)"
+      - "non-example: in S_4 the subgroup S_3 is maximal, self-normalising and of index 4"
+    exercise_themes:
+      - "compute N_G(H) for every subgroup H of D_4 and of Q_8, and the normaliser chain of <s> in D_8 and D_16"
+      - "list the maximal subgroups of each group of order 8 and of the Heisenberg group of order 27"
+      - "prove that a subgroup of index p in a p-group is normal in three ways (normalisers grow; the smallest prime index theorem; the action on cosets has a p-group as image inside S_p)"
+      - "prove that every subgroup of order p^k lies in a subgroup of order p^(k+1)"
+      - "prove that a p-group in which every subgroup of order p is normal has all elements of order p in the centre"
+      - "true or false: a subgroup of a p-group equal to its own normaliser is the whole group; a p-group has a self-normalising proper subgroup"
+      - "prove that if H is a proper subgroup of a p-group then the conjugates of H do not cover G (true in every finite group; give both the general count and the short p-group proof through a normal subgroup of index p)"
+      - "prove that a non-trivial p-group has a normal subgroup of index p and deduce that G' is a proper subgroup"
+      - "example hunt: a subgroup of a group of order 16 whose normaliser chain has three strict steps"
+      - "prove that the intersection of two distinct maximal subgroups of a p-group is normal of index p^2 with quotient C_p x C_p"
+      - "find the flaw: an argument that normalisers grow in S_4 for the subgroup S_3"
+      - "order the lines of the proof through the centre, with one line taken from the fixed-coset proof"
+      - "prove that a finite group in which every maximal subgroup is normal has the property that normalisers grow (pointer to nilpotent groups; C_6 shows such a group need not be a p-group)"
+      - "explore: for H of order 2 in the dihedral 2-groups, how long is the normaliser chain as a function of the order"
+      - "show that the number of conjugates of a subgroup of a p-group is a power of p and is 1 exactly for normal subgroups; deduce that the number of non-normal subgroups is divisible by p"
+    techniques: [tech.quotient-by-a-central-subgroup, tech.count-fixed-points-mod-p, tech.act-on-cosets, tech.restrict-an-action-to-a-subgroup]
+
+  - slug: elementary-abelian
+    title: "Elementary abelian groups are vector spaces"
+    hard: false
+    assumes: [grp.pgroups.order-p-squared-classification, grp.foundations.exponent-two-abelian, grp.products.direct-product, grp.products.internal-direct-product, grp.homs.homomorphism, grp.homs.automorphism-group, grp.homs.first-isomorphism, grp.actions.orbit-stabiliser, grp.linear.order-of-gl, grp.zoo.elementary-abelian]
+    pair: "V_4 as the plane F_2^2 with its three lines, and C_3 x C_3 as F_3^2 with its four lines: subgroups of order p are lines, automorphisms are invertible matrices."
+    statements:
+      - {id: grp.pgroups.elementary-abelian, kind: theorem, gist: "an abelian group in which x^p = e for all x (an elementary abelian p-group) is a vector space over F_p in exactly one way; its subgroups are the subspaces and its homomorphisms are the linear maps"}
+      - {id: grp.pgroups.elementary-abelian-classification, kind: theorem, gist: "a finite elementary abelian p-group is isomorphic to C_p^n for exactly one n, its rank"}
+      - {id: grp.pgroups.elementary-abelian-automorphisms, kind: theorem, gist: "Aut(C_p^n) is GL_n(F_p), of order (p^n - 1)(p^n - p)...(p^n - p^(n-1)), and acts transitively on bases"}
+      - {id: grp.pgroups.elementary-abelian-subgroup-count, kind: theorem, gist: "the number of subgroups of order p^k of C_p^n is the Gaussian binomial coefficient, the product over i < k of (p^(n-i) - 1)/(p^(k-i) - 1); it is congruent to 1 mod p"}
+      - {id: grp.pgroups.elementary-abelian-complements, kind: theorem, gist: "every subgroup of an elementary abelian group is a direct factor, and the only characteristic subgroups are the trivial one and the whole group"}
+      - {id: grp.pgroups.omega-and-p-th-powers, kind: theorem, gist: "in a finite abelian p-group A the elements with x^p = e and the p-th powers form subgroups Omega_1(A) and A^p, and A/A^p and Omega_1(A) are elementary abelian of the same order"}
+    proofs:
+      - {of: grp.pgroups.elementary-abelian, slug: proof-integers-act-through-f-p, idea: "let the integer k act by x -> x^k; since x^p = e this depends only on k mod p, and the vector space axioms are the laws of exponents in an abelian group"}
+      - {of: grp.pgroups.elementary-abelian-classification, slug: proof-choose-a-basis, idea: "a basis of n vectors gives an isomorphism with F_p^n, and n is determined by the order p^n"}
+      - {of: grp.pgroups.elementary-abelian-classification, slug: proof-split-off-a-cyclic-factor, idea: "without linear algebra: take x not e and a subgroup H maximal subject to meeting <x> trivially; then <x>H is everything and the product is direct"}
+      - {of: grp.pgroups.elementary-abelian-subgroup-count, slug: proof-count-independent-tuples, idea: "count ordered k-tuples of independent vectors in the whole space and in a k-dimensional subspace, and divide"}
+      - {of: grp.pgroups.elementary-abelian-subgroup-count, slug: proof-orbit-stabiliser-on-subspaces, idea: "GL_n(F_p) acts transitively on k-dimensional subspaces; divide its order by the order of the stabiliser of one of them"}
+      - {of: grp.pgroups.omega-and-p-th-powers, slug: proof-kernel-and-image-of-the-p-th-power-map, idea: "x -> x^p is an endomorphism of an abelian group with kernel Omega_1(A) and image A^p"}
+    false_statements:
+      - {id: grp.pgroups.false-exponent-p-abelian, gist: "a group in which every element satisfies x^p = e is abelian", witness: "the Heisenberg group of order 27, for p = 3 (the statement is true for p = 2, and 27 is the smallest order of a witness)"}
+      - {id: grp.pgroups.false-automorphisms-preserve-factors, gist: "every automorphism of C_p x C_p is a pair of automorphisms of the factors", witness: "the map (x, y) -> (x, xy) of V_4"}
+      - {id: grp.pgroups.false-subgroups-of-product-are-products, gist: "every subgroup of C_p x C_p is a product of subgroups of the factors", witness: "the diagonal of V_4"}
+      - {id: grp.pgroups.false-characteristic-line, gist: "C_p^n with n >= 2 has a characteristic subgroup of order p", witness: "V_4: the automorphism group S_3 permutes its three subgroups of order 2 transitively"}
+    examples:
+      - "V_4, C_3 x C_3 and C_2^3 with their subgroup counts (3; 4; 7 and 7)"
+      - "Aut(V_4) = GL_2(F_2) is S_3 and Aut(C_2^3) = GL_3(F_2) has order 168"
+      - "non-example: C_4 x C_2 is abelian of exponent 4; its subgroup <(2, 0)> is characteristic"
+      - "Omega_1 and the p-th powers of C_4 x C_2, C_9 x C_3 and C_8"
+    exercise_themes:
+      - "count the subgroups of each order in C_2^3, C_2^4, C_3^2, C_3^3 and check the congruence mod p"
+      - "compute |GL_2(F_p)| and |GL_3(F_2)| by counting bases, and identify GL_2(F_2) with S_3"
+      - "prove that an abelian group is elementary abelian of exponent p exactly when it admits a vector space structure over F_p"
+      - "prove that the number of subgroups of order p^k equals the number of subgroups of index p^k in C_p^n (duality or complements)"
+      - "prove that every subgroup of C_p^n has a complement and count the complements of a subgroup of order p in C_p^2 and in C_p^3"
+      - "true or false: every abelian p-group is a vector space over F_p; C_4 x C_2 has a subgroup with no complement"
+      - "show that a finite abelian group in which every subgroup is a direct factor is a product of elementary abelian groups for different primes"
+      - "compute Omega_1 and the group of p-th powers for C_4 x C_2, C_8 x C_2 x C_2 and C_9 x C_3, and check the orders against the theorem"
+      - "prove that a group of exponent 2 is elementary abelian, and explain where the proof fails for exponent 3"
+      - "example hunt: an abelian p-group with a characteristic subgroup of order p; an elementary abelian one cannot have it"
+      - "count the homomorphisms and the surjective homomorphisms from C_p^m to C_p^n"
+      - "prove that a finite group whose automorphism group acts transitively on its non-identity elements is elementary abelian (uses Cauchy and the centre of a p-group)"
+      - "find the flaw: a count of subgroups of order p^2 in C_p^3 that forgets to divide by the number of bases of a plane"
+      - "show that Aut(C_p^n) is non-abelian for n >= 2 and has centre the scalars"
+      - "explore: for which n and p is the number of subgroups of C_p^n of all orders odd, and how does the lattice of C_2^3 look as the Fano plane"
+      - "prove that a minimal normal subgroup of a p-group has order p, and contrast with the minimal normal subgroup V_4 of A_4, which is elementary abelian of rank 2"
+    techniques: [tech.linearise-over-f-p, tech.count-two-ways, tech.let-the-group-act]
+
+  - slug: frattini-and-burnside-basis
+    title: "The Frattini subgroup of a p-group and the Burnside basis theorem"
+    hard: true
+    assumes: [grp.pgroups.maximal-subgroups, grp.pgroups.elementary-abelian, grp.pgroups.elementary-abelian-subgroup-count, grp.pgroups.homomorphism-onto-c-p, grp.nilpotent.frattini-subgroup, grp.solvable.derived-subgroup, grp.homs.correspondence, grp.homs.first-isomorphism, grp.foundations.generated-subgroup]
+    pair: "D_4 and C_4 x C_2: each has Frattini subgroup of order 2, Frattini quotient V_4, three maximal subgroups and needs two generators; the quotient sees the generators and nothing else."
+    statements:
+      - {id: grp.pgroups.frattini-of-p-group, kind: theorem, gist: "for a finite p-group, Phi(G) = G^p G', the subgroup generated by all p-th powers and commutators; it is the smallest normal subgroup with elementary abelian quotient"}
+      - {id: grp.pgroups.burnside-basis, kind: theorem, gist: "G/Phi(G) is elementary abelian of order p^d; a subset generates G iff its image spans G/Phi(G); every minimal generating set has exactly d elements; every element outside Phi(G) belongs to one"}
+      - {id: grp.pgroups.rank-of-p-group, kind: definition, gist: "d(G), the dimension of G/Phi(G) over F_p, is the least number of generators of the p-group G"}
+      - {id: grp.pgroups.maximal-subgroup-count, kind: theorem, gist: "a p-group with d(G) = d has exactly (p^d - 1)/(p - 1) maximal subgroups, the preimages of the hyperplanes of G/Phi(G)"}
+      - {id: grp.pgroups.cyclic-iff-one-maximal, kind: theorem, gist: "for a p-group the following are equivalent: G is cyclic; G/Phi(G) is cyclic; G has a unique maximal subgroup; G/G' is cyclic"}
+      - {id: grp.pgroups.frattini-of-subgroups-and-quotients, kind: theorem, gist: "for p-groups Phi(G/N) = Phi(G)N/N and Phi(H) <= Phi(G) for every subgroup H; for 2-groups Phi(G) = G^2, generated by squares"}
+    proofs:
+      - {of: grp.pgroups.frattini-of-p-group, slug: proof-two-inclusions-through-hyperplanes, idea: "every maximal subgroup is the kernel of a map onto C_p, which kills p-th powers and commutators; conversely G/G^p G' is a vector space, where the hyperplanes meet in zero"}
+      - {of: grp.pgroups.burnside-basis, slug: proof-maximal-subgroups-are-hyperplanes, idea: "if a set does not generate, it lies in a maximal subgroup, whose image is a hyperplane of G/Phi(G), so the images do not span; the converse is immediate; then use that all bases of a vector space have the same size"}
+      - {of: grp.pgroups.burnside-basis, slug: proof-phi-consists-of-non-generators, idea: "elements of Phi(G) can be dropped from any generating set, so S generates G iff S together with Phi(G) does, iff the image of S generates the quotient"}
+      - {of: grp.pgroups.cyclic-iff-one-maximal, slug: proof-lift-one-generator, idea: "if the quotient is cyclic, one element spans it, and by the basis theorem that element generates G"}
+      - {of: grp.pgroups.frattini-of-subgroups-and-quotients, slug: proof-commutator-as-product-of-squares, idea: "x^-1 y^-1 x y = x^-2 (x y^-1)^2 y^2, so for p = 2 the commutators already lie in the subgroup generated by squares"}
+    false_statements:
+      - {id: grp.pgroups.false-minimal-generating-sets-same-size, gist: "in a finite group all minimal generating sets have the same number of elements", witness: "C_6 is generated by one element and also minimally by the pair of elements of orders 2 and 3"}
+      - {id: grp.pgroups.false-frattini-of-subgroup-in-general, gist: "Phi(H) <= Phi(G) for every subgroup H of a finite group G", witness: "the Frobenius group of order 20 has trivial Frattini subgroup, but its subgroup C_4 has Frattini subgroup of order 2 (D_4 inside S_4 is another witness)"}
+      - {id: grp.pgroups.false-rank-monotone, gist: "a subgroup of a p-group needs no more generators than the group", witness: "the group of order 16 generated by a of order 4 and c of order 2 with c a c^-1 = ab, where b is central of order 2: it has two generators and contains <a^2, b, c>, elementary abelian of rank 3 (checked by script; no witness has order 8)"}
+      - {id: grp.pgroups.false-frattini-is-p-th-powers, gist: "Phi(G) is generated by the p-th powers for every p-group", witness: "the Heisenberg group of order 27: all cubes are trivial but Phi(G) is the centre, of order 3"}
+      - {id: grp.pgroups.false-frattini-inside-centre, gist: "Phi(G) <= Z(G) for every p-group", witness: "D_8, of order 16: Phi = <r^2> has order 4 and the centre <r^4> has order 2"}
+    examples:
+      - "Phi, d and the maximal subgroups of the five groups of order 8, of D_8, of Q_16 and of the Heisenberg group of order 27"
+      - "all minimal generating sets of D_4 (pairs whose images are independent in V_4) counted: 24 ordered pairs"
+      - "non-example: in S_3 the Frattini subgroup is trivial and minimal generating sets all have size 2, but in C_6 sizes 1 and 2 both occur"
+    exercise_themes:
+      - "compute Phi(G), d(G) and the number of maximal subgroups for each group of order 8 and for D_8, Q_16, C_4 x C_4 and the Heisenberg group of order 27"
+      - "count the ordered generating pairs of D_4 and of Q_8, and the ordered generating d-tuples of a p-group in general (answer: |Phi|^d |GL_d(F_p)|)"
+      - "prove that a p-group is cyclic iff it has a unique maximal subgroup iff its abelianisation is cyclic"
+      - "prove that Phi(G) = G^p G' and that for p = 2 the squares suffice"
+      - "prove that a p-group generated by two elements has exactly p + 1 maximal subgroups"
+      - "true or false: d(H) <= d(G) for H <= G; d(G/N) <= d(G); Phi(G) contains the centre"
+      - "prove that Phi(G x H) = Phi(G) x Phi(H) for p-groups and that d is additive on direct products"
+      - "prove that a non-abelian group of order p^3 has Phi(G) = Z(G) = G'"
+      - "example hunt: a p-group with Phi(G) not contained in the centre; a p-group with the centre not contained in Phi(G)"
+      - "prove that if G/Phi(G) has order p^d then every generating set of G contains a generating set of size d"
+      - "find the flaw: an argument that minimal generating sets of a finite abelian group all have the same size"
+      - "prove that Phi(G) is trivial iff G is elementary abelian, for a p-group G"
+      - "prove that a p-group with d(G) = d has a quotient isomorphic to C_p^k for every k <= d and none for k > d"
+      - "show that the elements of Phi(G) are exactly the non-generators, for a p-group, directly from the linear algebra"
+      - "explore: the proportion of pairs of elements that generate D_4, Q_8, C_4 x C_2; show it depends only on d and p"
+      - "prove that an automorphism of a p-group that induces the identity on G/Phi(G) and has order prime to p fixes a generating set coset by coset (preparation for the lesson on automorphisms)"
+      - "show that a p-group all of whose maximal subgroups are cyclic is cyclic, C_p x C_p, or Q_8"
+    techniques: [tech.frattini-quotient, tech.linearise-over-f-p, tech.pull-back-along-a-quotient]
+
+  - slug: counting-subgroups
+    title: "Counting subgroups modulo p"
+    hard: true
+    assumes: [grp.pgroups.maximal-subgroup-count, grp.pgroups.burnside-basis, grp.pgroups.elementary-abelian-subgroup-count, grp.pgroups.subgroups-of-every-order, grp.pgroups.normal-meets-centre, grp.pgroups.minimal-normal-order-p, grp.actions.fixed-point-congruence, grp.actions.orbit-stabiliser, grp.homs.correspondence]
+    pair: "The subgroups of D_4 by order (1, 5, 3, 1) and of Q_8 (1, 1, 3, 1): every count is odd, and so is every count of normal subgroups (1, 1, 3, 1 in both)."
+    statements:
+      - {id: grp.pgroups.counting-subgroups, kind: theorem, gist: "in a group of order p^n the number of subgroups of order p^k is congruent to 1 mod p, for every k <= n"}
+      - {id: grp.pgroups.counting-normal-subgroups, kind: theorem, gist: "the number of normal subgroups of order p^k is also congruent to 1 mod p"}
+      - {id: grp.pgroups.counting-elements-of-order-p, kind: theorem, gist: "in a finite group of order divisible by p the number of solutions of x^p = e is divisible by p; so the number of elements of order p is -1 mod p and the number of subgroups of order p is 1 mod p"}
+      - {id: grp.pgroups.counting-subgroups-containing, kind: theorem, gist: "if H is a subgroup of order p^j of a group of order p^n and j <= k <= n, the number of subgroups of order p^k containing H is congruent to 1 mod p"}
+    proofs:
+      - {of: grp.pgroups.counting-subgroups, slug: proof-count-pairs-with-maximal-subgroups, idea: "count pairs (H, M) with H of order p^k inside a maximal subgroup M: each H lies in 1 mod p maximal subgroups (hyperplanes containing a proper subspace), so the count for G is congruent to the sum of the counts for the maximal subgroups, which by induction is their number, 1 mod p"}
+      - {of: grp.pgroups.counting-subgroups, slug: proof-conjugation-then-induct-through-the-centre, idea: "conjugation fixes exactly the normal subgroups, so it suffices to count those; pair each normal subgroup of order p^k with the central subgroups of order p inside it and induct in the quotients"}
+      - {of: grp.pgroups.counting-elements-of-order-p, slug: proof-cyclic-shift-on-p-tuples, idea: "C_p rotates the p-tuples with product e, of which there are |G|^(p-1); the fixed tuples are the solutions of x^p = e"}
+      - {of: grp.pgroups.counting-subgroups-containing, slug: proof-pairs-with-maximal-subgroups-containing-h, idea: "the same double count restricted to subgroups containing H; maximal subgroups containing H are hyperplanes containing the image of H"}
+      - {of: grp.pgroups.subgroups-of-every-order, slug: proof-conjugation-fixes-a-subgroup, idea: "the subgroups of order p^k number 1 mod p and conjugation permutes them in orbits of p-power size, so some orbit is a single normal subgroup"}
+    false_statements:
+      - {id: grp.pgroups.false-count-mod-p-squared, gist: "the number of subgroups of order p^k is congruent to 1 mod p^2", witness: "V_4 has three subgroups of order 2"}
+      - {id: grp.pgroups.false-cyclic-subgroup-count, gist: "the number of cyclic subgroups of order p^k is congruent to 1 mod p", witness: "C_4 x C_2 has exactly two cyclic subgroups of order 4"}
+      - {id: grp.pgroups.false-subgroups-of-given-type-count, gist: "the number of subgroups isomorphic to a given group is congruent to 1 mod p", witness: "D_4 has exactly two subgroups isomorphic to V_4"}
+      - {id: grp.pgroups.false-unique-subgroup-of-order-p-cyclic, gist: "a p-group with exactly one subgroup of order p is cyclic", witness: "Q_8"}
+    examples:
+      - "subgroup counts by order for the five groups of order 8, for D_8 (1, 9, 5, 3, 1) and for the Heisenberg group of order 27 (1, 13, 13, 1)"
+      - "the count for C_p^n, where the theorem is the congruence for Gaussian binomial coefficients"
+      - "non-example: A_4 has no subgroup of order 6 and S_4 has 9 subgroups of order 2; outside p-groups only the prime-power orders obey a congruence"
+    exercise_themes:
+      - "count the subgroups of each order in each group of order 8, in D_8, Q_16, C_4 x C_4 and the Heisenberg group of order 27; check each count mod p"
+      - "count the elements of order p and the subgroups of order p in M = C_(p^2) x| C_p and in the Heisenberg group, for p odd (p + 1 and p^2 + p + 1 subgroups)"
+      - "prove the congruence for subgroups of order p directly from the count of solutions of x^p = e"
+      - "prove the congruence for subgroups of index p from the Burnside basis theorem"
+      - "prove that the number of non-normal subgroups of a p-group is divisible by p"
+      - "true or false: the number of abelian subgroups of order p^k is 1 mod p; a p-group with exactly one subgroup of index p is cyclic"
+      - "prove that a non-cyclic p-group has at least p + 1 maximal subgroups and at least p + 1 subgroups of order p unless it is generalised quaternion"
+      - "prove that a p-group with a unique subgroup of order p^k for some k with 1 < k < n is cyclic, assuming the result for k = 1 from a later lesson"
+      - "example hunt: a p-group with exactly p + 1 subgroups of order p; one with exactly 1; show that exactly 2 never occurs for odd p"
+      - "fill the missing step: why each subgroup of order p^k lies in 1 mod p maximal subgroups"
+      - "find the flaw: a count of pairs (H, M) that treats the number of M containing H as independent of H"
+      - "use the theorem to show that a group of order p^n has a normal subgroup of every order, without the centre"
+      - "count the solutions of x^2 = e in D_n, Q_8 and S_4, and of x^3 = e in A_4 and S_4, and check divisibility (uses cycle types)"
+      - "explore: for odd p and non-cyclic G of order p^3 or p^4, compute the number of subgroups of each order mod p^2 and formulate a conjecture (1 + p)"
+      - "prove that in a p-group the number of subgroups of order p^k containing a given normal subgroup is 1 mod p, by passing to the quotient, and compare with the proof for arbitrary H"
+      - "show that the number of cyclic subgroups of order 4 in a 2-group can be even, and that the number of elements of order 4 is always even"
+    techniques: [tech.count-two-ways, tech.count-fixed-points-mod-p, tech.frattini-quotient, tech.induct-on-the-order]
+
+  - slug: class-two-and-order-p-cubed
+    title: "Commutators in class two and the shape of a non-abelian group of order p^3"
+    hard: false
+    assumes: [grp.pgroups.centre-nontrivial, grp.pgroups.order-p-squared, grp.pgroups.centre-index-at-least-p-squared, grp.pgroups.centraliser-sandwich, grp.pgroups.frattini-of-p-group, grp.pgroups.maximal-subgroup-count, grp.cosets.quotient-by-centre-cyclic, grp.solvable.commutator, grp.solvable.derived-subgroup, grp.actions.class-equation, grp.actions.orbit-counting]
+    pair: "D_4 and Q_8: the same centre, the same quotient V_4, the same derived subgroup, the same class equation 1 + 1 + 2 + 2 + 2; they differ only in the squares of elements outside the centre."
+    statements:
+      - {id: grp.pgroups.class-two-identities, kind: theorem, gist: "if every commutator of G is central then [xy, z] = [x, z][y, z], [x, yz] = [x, y][x, z], [x^m, y] = [x, y]^m and (xy)^m = x^m y^m [y, x]^(m(m-1)/2)"}
+      - {id: grp.pgroups.class-two-commutator-pairing, kind: theorem, gist: "if G' <= Z(G) then (xZ, yZ) -> [x, y] is a well-defined map G/Z x G/Z -> G' that is multiplicative in each variable and alternating"}
+      - {id: grp.pgroups.non-abelian-order-p-cubed-shape, kind: theorem, gist: "a non-abelian group of order p^3 has Z(G) = G' = Phi(G) of order p and G/Z(G) isomorphic to C_p x C_p; it has p + 1 maximal subgroups, all abelian and normal, and p^2 + p - 1 conjugacy classes"}
+      - {id: grp.pgroups.p-th-power-map-class-two, kind: theorem, gist: "if p is odd, G' <= Z(G) and G' has exponent p, then x -> x^p is a homomorphism; in a non-abelian group of order p^3 with p odd its image lies in Z(G)"}
+      - {id: grp.pgroups.central-quotient-of-order-p-squared, kind: theorem, gist: "if G is a p-group with [G : Z(G)] = p^2 then G' has order p and every non-central class has size p"}
+    proofs:
+      - {of: grp.pgroups.class-two-identities, slug: proof-move-central-commutators, idea: "write yx = xy[y, x] and collect: each swap produces one central commutator, which can be moved to the end; induct on m"}
+      - {of: grp.pgroups.non-abelian-order-p-cubed-shape, slug: proof-centre-then-quotient, idea: "|Z| = p because p^2 would give a cyclic quotient; G/Z has order p^2 so is abelian and not cyclic; G' is non-trivial inside Z; Phi contains G' and has elementary abelian quotient of order p^2"}
+      - {of: grp.pgroups.non-abelian-order-p-cubed-shape, slug: proof-classes-from-centraliser-orders, idea: "non-central centralisers have order p^2, so the p^3 - p non-central elements fall into classes of size p"}
+      - {of: grp.pgroups.non-abelian-order-p-cubed-shape, slug: proof-classes-by-counting-commuting-pairs, idea: "the number of classes is the average centraliser order: (p . p^3 + (p^3 - p) . p^2)/p^3"}
+      - {of: grp.pgroups.p-th-power-map-class-two, slug: proof-binomial-exponent-divisible-by-p, idea: "in (xy)^p = x^p y^p [y, x]^(p(p-1)/2) the exponent is divisible by p when p is odd"}
+      - {of: grp.pgroups.central-quotient-of-order-p-squared, slug: proof-two-generators-modulo-the-centre, idea: "G is generated by Z(G), x and y, so G' is generated by the central element [x, y], and [x, y]^p = [x^p, y] = e because x^p is central"}
+    false_statements:
+      - {id: grp.pgroups.false-p-th-power-map-homomorphism, gist: "(xy)^p = x^p y^p in every group of order p^3", witness: "D_4 with x = s and y = sr: both squares are e but xy = r has order 4"}
+      - {id: grp.pgroups.false-elements-of-order-p-form-subgroup, gist: "the elements of order dividing p in a p-group form a subgroup", witness: "D_4: two reflections with product of order 4 (8 is the smallest possible order)"}
+      - {id: grp.pgroups.false-commutator-multiplicative, gist: "[xy, z] = [x, z][y, z] in every group", witness: "S_3 with x a 3-cycle c and y = z a transposition: [y, z] = e, [x, z] = c and [xy, z] = c^-1"}
+      - {id: grp.pgroups.false-shape-determines-group, gist: "two non-abelian groups of order p^3 with isomorphic centres, central quotients and derived subgroups are isomorphic", witness: "D_4 and Q_8"}
+    examples:
+      - "the commutator pairing on D_4/Z and on the Heisenberg group of order p^3 (the determinant on F_p^2)"
+      - "the class equation and the p + 1 maximal subgroups of the Heisenberg group of order 27"
+      - "non-example: D_8 has commutators that are not central; (xy)^2 = x^2 y^2 [y, x] fails there"
+    exercise_themes:
+      - "compute all commutators [x, y] in D_4, Q_8 and the unitriangular 3 x 3 group over F_p"
+      - "prove (xy)^m = x^m y^m [y, x]^(m(m-1)/2) by induction when commutators are central, and find where the proof uses centrality"
+      - "prove that a non-abelian group of order p^3 has p^2 + p - 1 classes in two ways"
+      - "prove that in a non-abelian group of order p^3 every subgroup of order p^2 is abelian, normal and contains the centre, and that there are p + 1 of them"
+      - "prove that the centraliser of a non-central element of a non-abelian group of order p^3 is generated by it and the centre"
+      - "true or false: in a group of order p^3 the squaring map (p = 2) is a homomorphism; the cubing map (p = 3) is a homomorphism"
+      - "prove that if [G : Z(G)] = p^2 then G' has order p (G need not have order p^3)"
+      - "show that the commutator pairing of a non-abelian group of order p^3 is non-degenerate on G/Z"
+      - "example hunt: a group of order 16 in which commutators are central and one in which they are not"
+      - "find the flaw: a proof that the elements of order 2 of D_4 form a subgroup"
+      - "compute the probability that two elements of a non-abelian group of order p^3 commute"
+      - "prove that for odd p the elements of order dividing p in a non-abelian group of order p^3 form a subgroup of order p^2 or p^3"
+      - "order the lines of the proof that G/Z(G) cyclic implies G abelian, then adapt it to show [G : Z(G)] is never a prime (uses cosets and quotient by the centre)"
+      - "explore: for the groups of order 16, decide in which the commutators are central and compute the image of the squaring map"
+      - "prove that in a group with central commutators the map y -> [x, y] is a homomorphism G -> G' with kernel C_G(x), and deduce that class sizes divide |G'|"
+    techniques: [tech.move-central-commutators, tech.class-equation, tech.count-two-ways, tech.quotient-by-a-central-subgroup]
+
+  - slug: order-p-cubed
+    title: "The groups of order p^3"
+    hard: true
+    assumes: [grp.pgroups.non-abelian-order-p-cubed-shape, grp.pgroups.p-th-power-map-class-two, grp.pgroups.class-two-identities, grp.pgroups.order-p-squared-classification, grp.pgroups.omega-and-p-th-powers, grp.pgroups.maximal-subgroups, grp.abelian.finite-structure, grp.products.semidirect-product, grp.products.internal-semidirect-product, grp.homs.aut-of-cyclic, grp.foundations.exponent-two-abelian, grp.zoo.heisenberg-p, grp.zoo.d4, grp.zoo.q8]
+    pair: "The unitriangular 3 x 3 matrices over F_3 and over F_2: the first has exponent 3; the second contains an element of order 4 and is D_4."
+    statements:
+      - {id: grp.pgroups.order-p-cubed, kind: theorem, gist: "for every prime p there are exactly five groups of order p^3: three abelian and two non-abelian; for p odd the non-abelian ones are the Heisenberg group (exponent p) and C_(p^2) x| C_p (exponent p^2); for p = 2 they are D_4 and Q_8"}
+      - {id: grp.pgroups.abelian-order-p-cubed, kind: theorem, gist: "the abelian groups of order p^3 are C_(p^3), C_(p^2) x C_p and C_p^3"}
+      - {id: grp.pgroups.non-abelian-order-p-cubed-odd, kind: theorem, gist: "for p odd a non-abelian group of order p^3 is isomorphic to exactly one of the Heisenberg group and the semidirect product C_(p^2) x| C_p in which a generator y of C_p acts by x -> x^(1+p)"}
+      - {id: grp.pgroups.order-p-cubed-invariants, kind: theorem, gist: "numbers of elements of order p: p - 1 for C_(p^3); p^2 - 1 for C_(p^2) x C_p and for C_(p^2) x| C_p; p^3 - 1 for C_p^3 and for the Heisenberg group (p odd). For p = 2 the numbers of involutions are 1, 3, 7, 5 (D_4), 1 (Q_8)"}
+      - {id: grp.pgroups.omega-of-order-p-cubed, kind: theorem, gist: "for p odd, the elements of order dividing p in a non-abelian group of order p^3 form a subgroup of order p^3 or p^2, the kernel of the p-th power map"}
+    proofs:
+      - {of: grp.pgroups.non-abelian-order-p-cubed-odd, slug: proof-kernel-of-the-p-th-power-map, idea: "x -> x^p is a homomorphism into the centre; if its kernel is everything, two non-commuting elements and their commutator give the Heisenberg group; if the kernel has order p^2, take x of order p^2 and y of order p outside <x>, and replace y by a power so that y x y^-1 = x^(1+p)"}
+      - {of: grp.pgroups.non-abelian-order-p-cubed-odd, slug: proof-extend-a-normal-subgroup-of-order-p-squared, idea: "a maximal subgroup N is abelian and normal; sort by whether some N is cyclic, describe the action of an outside element on N, and find a complement of order p"}
+      - {of: grp.pgroups.order-p-cubed, slug: proof-case-p-equals-2-by-an-element-of-order-4, idea: "a non-abelian group of order 8 has an element a of order 4, since exponent 2 forces abelian; <a> is normal; an outside element b inverts a, and b^2 is e or a^2, giving D_4 or Q_8. The full data sheet for order 8 is left to the classification cluster"}
+      - {of: grp.pgroups.order-p-cubed, slug: proof-distinct-by-exponent-and-commutativity, idea: "the abelian three differ in exponent; the non-abelian two differ in exponent for p odd and in the number of involutions for p = 2"}
+      - {of: grp.pgroups.abelian-order-p-cubed, slug: proof-split-off-an-element-of-largest-order, idea: "by hand: an element of largest order generates a direct factor; or quote the structure theorem"}
+    false_statements:
+      - {id: grp.pgroups.false-heisenberg-exponent-p-for-all-p, gist: "for every prime p the unitriangular 3 x 3 group over F_p has exponent p", witness: "p = 2: the group is D_4 and the matrix with both superdiagonal entries 1 has order 4"}
+      - {id: grp.pgroups.false-order-statistics-determine-p-cubed, gist: "groups of order p^3 with the same number of elements of each order are isomorphic", witness: "the Heisenberg group of order 27 and C_3^3: 26 elements of order 3 each"}
+      - {id: grp.pgroups.false-q8-is-split, gist: "Q_8 is a semidirect product C_4 x| C_2", witness: "Q_8 has one involution and it lies in every subgroup of order 4, so no subgroup of order 4 has a complement"}
+      - {id: grp.pgroups.false-odd-analogue-of-q8, gist: "for odd p some non-abelian group of order p^3 is not a semidirect product of proper subgroups", witness: "none exists: both non-abelian groups split (C_p^2 x| C_p and C_(p^2) x| C_p); the statement is true only at p = 2, for Q_8"}
+      - {id: grp.pgroups.false-p-minus-1-modular-groups, gist: "the actions x -> x^(1+kp) for k = 1, ..., p - 1 give p - 1 different groups C_(p^2) x| C_p", witness: "p = 3: k = 1 and k = 2 give isomorphic groups, by replacing the generator y by y^2"}
+    examples:
+      - "the five groups of order 27 with exponent, centre, number of elements of order 3 and number of subgroups of order 3 (1, 4, 13, 13, 4)"
+      - "the five groups of order 8 as the case p = 2, where the list has the same length but the non-abelian pair is of a different kind"
+      - "non-example: for p = 2 the recipe C_4 x| C_2 with x -> x^3 and the Heisenberg recipe give the same group, D_4"
+    exercise_themes:
+      - "tabulate exponent, centre, element orders and subgroup counts for the five groups of order 27 and of order 125"
+      - "prove that for odd p the Heisenberg group has exponent p, and compute the order of each element of the unitriangular 3 x 3 group over F_2"
+      - "prove that C_(p^2) x| C_p does not depend on the choice of automorphism of order p"
+      - "show that C_(p^2) x| C_p and C_(p^2) x C_p have the same number of elements of each order and are not isomorphic"
+      - "realise C_(p^2) x| C_p as matrices (a, b; 0, 1) over Z/p^2 with a = 1 mod p"
+      - "true or false: every group of order p^3 is a semidirect product of two proper subgroups; every group of order p^3 has an abelian subgroup of index p"
+      - "prove that a non-abelian group of order 8 is D_4 or Q_8 without quoting the general theorem"
+      - "find the flaw: the proof for odd p applied at p = 2, at the step where squaring is used as a homomorphism"
+      - "count the subgroups of order p and p^2 in each non-abelian group of order p^3"
+      - "example hunt: two non-isomorphic groups with the same order statistics, of the smallest order you can manage among p-groups for odd p"
+      - "prove that a group of order p^3 with more than one subgroup of order p and an element of order p^2 has exactly p + 1 subgroups of order p (p odd)"
+      - "identify the Sylow p-subgroup of GL_3(F_p) and of the group of affine maps of Z/p^2 among the groups of order p^3 (uses the Sylow subgroups of GL_n in the next cluster)"
+      - "determine the automorphism group order of each abelian group of order p^3"
+      - "order the lines of the classification for odd p, with one line that is valid only for p = 2"
+      - "explore: which groups of order p^3 are generated by elements of order p, and which have every proper subgroup abelian"
+      - "prove that the Heisenberg group over F_p is isomorphic to the semidirect product C_p^2 x| C_p for a shear, for every p, and identify it at p = 2"
+    techniques: [tech.move-central-commutators, tech.adjust-the-generator, tech.separate-by-an-invariant, tech.recognise-a-semidirect-product]
+
+  - slug: cyclic-maximal-subgroup
+    title: "p-groups with a cyclic subgroup of index p"
+    hard: true
+    assumes: [grp.pgroups.maximal-subgroups, grp.pgroups.class-two-identities, grp.pgroups.non-abelian-order-p-cubed-odd, grp.pgroups.order-p-cubed, grp.homs.aut-of-cyclic, grp.homs.n-over-c, grp.products.semidirect-product, grp.zoo.dn, grp.zoo.q8]
+    pair: "D_8 and Q_16: each has a cyclic subgroup <x> of order 8 and an outside element y that inverts x; they differ only in whether y^2 is e or x^4."
+    statements:
+      - {id: grp.pgroups.units-mod-prime-power, kind: theorem, gist: "the unit group of Z/p^n is cyclic for p odd, with elements of order p exactly 1 + kp^(n-1); for p = 2 and n >= 3 it is <-1> x <5>, isomorphic to C_2 x C_(2^(n-2)), with involutions -1, 1 + 2^(n-1), -1 + 2^(n-1)"}
+      - {id: grp.pgroups.modular-group, kind: definition, gist: "M_(p^n) = <x, y : x^(p^(n-1)) = y^p = e, y x y^-1 = x^(1 + p^(n-2))>, of order p^n, for n >= 3 (n >= 4 when p = 2)"}
+      - {id: grp.pgroups.dihedral-quaternion-semidihedral, kind: definition, gist: "the 2-groups of order 2^n with a cyclic subgroup <x> of index 2 and y outside it: y x y^-1 = x^-1 with y^2 = e (dihedral) or y^2 = x^(2^(n-2)) (generalised quaternion Q_(2^n)); y x y^-1 = x^(-1 + 2^(n-2)) with y^2 = e (semidihedral SD_(2^n), n >= 4)"}
+      - {id: grp.pgroups.cyclic-maximal-subgroup, kind: theorem, gist: "a non-abelian group of order p^n with a cyclic subgroup of index p is M_(p^n) if p is odd; for p = 2 it is D_4 or Q_8 if n = 3 and exactly one of the dihedral, generalised quaternion, semidihedral and modular groups if n >= 4"}
+      - {id: grp.pgroups.two-groups-of-maximal-class-data, kind: theorem, gist: "for n >= 4 the numbers of involutions are 2^(n-1) + 1 (dihedral), 1 (quaternion), 2^(n-2) + 1 (semidihedral), 3 (modular); the centre has order 2 in the first three and 2^(n-2) in M_(2^n)"}
+      - {id: grp.pgroups.modular-group-properties, kind: theorem, gist: "M_(p^n) has centre <x^p> of index p^2 and derived subgroup of order p; its elements of order dividing p form C_p x C_p; it has the same number of elements of each order as C_(p^(n-1)) x C_p"}
+    proofs:
+      - {of: grp.pgroups.units-mod-prime-power, slug: proof-binomial-expansion-of-1-plus-p, idea: "show by induction that (1 + p)^(p^k) is 1 + p^(k+1) modulo p^(k+2) for odd p, and that 5^(2^k) is 1 + 2^(k+2) modulo 2^(k+3); combine with a primitive root mod p for odd p"}
+      - {of: grp.pgroups.cyclic-maximal-subgroup, slug: proof-action-on-the-cyclic-subgroup, idea: "<x> is normal of index p; an outside element y acts on it by an automorphism of order p, which the unit group lists; y^p lies in <x> and is fixed by y; replace y by y x^i to make y^p as simple as possible"}
+      - {of: grp.pgroups.cyclic-maximal-subgroup, slug: proof-distinct-by-involutions-and-centre, idea: "the four families for p = 2 have different numbers of involutions, and the modular group is the only one with centre larger than 2"}
+      - {of: grp.pgroups.modular-group-properties, slug: proof-p-th-powers-in-class-two, idea: "the group has central commutators of order p, so (x^i y^j)^p = x^(ip) for odd p (and for p = 2 when n >= 4, after checking the extra commutator factor)"}
+      - {of: grp.pgroups.two-groups-of-maximal-class-data, slug: proof-square-the-outside-elements, idea: "compute (y x^i)^2 in each family from the action of y on x"}
+    false_statements:
+      - {id: grp.pgroups.false-units-mod-2-power-cyclic, gist: "the unit group of Z/2^n is cyclic", witness: "n = 3: the units 1, 3, 5, 7 mod 8 form V_4"}
+      - {id: grp.pgroups.false-dihedral-or-quaternion-only, gist: "a non-abelian 2-group with a cyclic subgroup of index 2 is dihedral or generalised quaternion", witness: "SD_16 and M_16"}
+      - {id: grp.pgroups.false-four-families-at-order-8, gist: "the four families give four non-abelian groups of order 8", witness: "at n = 3 the modular relation y x y^-1 = x^3 gives D_4 again and the semidihedral relation y x y^-1 = x gives the abelian group C_4 x C_2"}
+      - {id: grp.pgroups.false-modular-distinguished-by-order-statistics, gist: "M_(p^n) and C_(p^(n-1)) x C_p are distinguished by their numbers of elements of each order", witness: "M_16 and C_8 x C_2: 3 involutions, 4 elements of order 4, 8 of order 8 in both (checked by script)"}
+      - {id: grp.pgroups.false-all-proper-subgroups-cyclic, gist: "a non-abelian p-group has a non-cyclic proper subgroup", witness: "Q_8, and it is the only one"}
+    examples:
+      - "the four non-abelian groups of order 16 with an element of order 8, with centre, involution count and the type of each maximal subgroup"
+      - "M_27 = C_9 x| C_3 as the odd case"
+      - "non-example: C_4 x| C_4 has order 16 and no element of order 8"
+    exercise_themes:
+      - "determine the structure of the unit group of Z/8, Z/16, Z/9, Z/27 and list the elements of order 2 or 3"
+      - "compute the number of involutions, the centre and the derived subgroup of D_8, Q_16, SD_16, M_16"
+      - "identify the three maximal subgroups of each of D_8, Q_16, SD_16, M_16 (for SD_16: one cyclic, one dihedral, one quaternion)"
+      - "prove that for odd p a non-abelian group of order p^n with a cyclic maximal subgroup has a complement to that subgroup"
+      - "prove that the dihedral, quaternion and semidihedral groups of order 2^n have G/G' of order 4 and the modular group does not"
+      - "true or false: M_(2^n) has all subgroups normal (false: <y> is not); every subgroup of Q_(2^n) is cyclic or generalised quaternion"
+      - "prove that M_(p^n) and C_(p^(n-1)) x C_p have the same number of elements of each order for p odd"
+      - "show that the semidihedral relation at n = 3 collapses to an abelian group and the modular relation to D_4"
+      - "example hunt: a non-abelian 2-group with exactly 3 involutions and an element of order 8; a 2-group with exactly 5 involutions and centre of order 2"
+      - "prove that the quotient of each of the dihedral, quaternion and semidihedral groups of order 2^n by its centre is dihedral of order 2^(n-1)"
+      - "find the flaw: an argument that replaces y by y x^i to kill y^2 in the quaternion case"
+      - "prove that a p-group in which every proper subgroup is cyclic is cyclic, C_p x C_p or Q_8"
+      - "recognise the Sylow 2-subgroups of GL_2(F_3) and SL_2(F_3) among these families (semidihedral of order 16 and Q_8; uses the next cluster)"
+      - "prove that an abelian group of order p^n with a cyclic subgroup of index p is C_(p^n) or C_(p^(n-1)) x C_p"
+      - "explore: for each of the four families of order 32, count subgroups of order 2 and 4 and check the congruence mod 2"
+      - "show that the dihedral group of order 2^n is generated by two involutions and that the quaternion and modular groups are not"
+    techniques: [tech.adjust-the-generator, tech.n-over-c, tech.count-involutions, tech.separate-by-an-invariant]
+
+  - slug: unique-subgroup-of-order-p
+    title: "p-groups with a unique subgroup of order p"
+    hard: true
+    assumes: [grp.pgroups.cyclic-maximal-subgroup, grp.pgroups.dihedral-quaternion-semidihedral, grp.pgroups.two-groups-of-maximal-class-data, grp.pgroups.modular-group-properties, grp.pgroups.units-mod-prime-power, grp.pgroups.maximal-normal-abelian-self-centralising, grp.pgroups.omega-and-p-th-powers, grp.pgroups.omega-of-order-p-cubed, grp.pgroups.subgroups-of-every-order, grp.pgroups.normal-subgroups-around-a-normal-subgroup, grp.homs.aut-of-cyclic, grp.homs.characteristic-subgroup, grp.zoo.q8]
+    pair: "C_8 and Q_8 have one subgroup of order 2 each; C_4 x C_2 and D_4 have three and five. What do the first two have that the others lack?"
+    statements:
+      - {id: grp.pgroups.unique-subgroup-of-order-p, kind: theorem, gist: "a finite p-group with exactly one subgroup of order p is cyclic, or p = 2 and it is generalised quaternion"}
+      - {id: grp.pgroups.abelian-unique-subgroup-of-order-p, kind: theorem, gist: "an abelian p-group with a unique subgroup of order p is cyclic"}
+      - {id: grp.pgroups.every-abelian-subgroup-cyclic, kind: theorem, gist: "for a p-group these are equivalent: a unique subgroup of order p; every abelian subgroup is cyclic; no subgroup isomorphic to C_p x C_p"}
+      - {id: grp.pgroups.odd-non-cyclic-has-normal-rank-two, kind: theorem, gist: "for p odd a non-cyclic p-group has a normal subgroup isomorphic to C_p x C_p"}
+      - {id: grp.pgroups.generalised-quaternion-properties, kind: theorem, gist: "Q_(2^n), n >= 3, has a unique involution, centre of order 2 and central quotient dihedral of order 2^(n-1); every subgroup is cyclic or generalised quaternion; every element outside <x> has order 4"}
+    proofs:
+      - {of: grp.pgroups.abelian-unique-subgroup-of-order-p, slug: proof-p-th-power-map-has-kernel-of-order-p, idea: "x -> x^p has kernel of order p, so A^p has index p; by induction A^p is cyclic, and an element whose p-th power generates A^p generates A"}
+      - {of: grp.pgroups.unique-subgroup-of-order-p, slug: proof-maximal-normal-abelian-subgroup, idea: "a maximal normal abelian subgroup A is cyclic and self-centralising, so G/A embeds in the unit group of Z/|A|; an element acting by 1 + |A|/p or (for p = 2) by -1 + |A|/2 would generate with A a group that the cyclic-maximal-subgroup theorem shows has two subgroups of order p; so G/A has order at most 2 and acts by inversion, and the same theorem finishes"}
+      - {of: grp.pgroups.unique-subgroup-of-order-p, slug: proof-normal-rank-two-for-odd-p, idea: "for p odd only: a non-cyclic group has a normal C_p x C_p and so p + 1 subgroups of order p. The proof shows why p = 2 is different: Q_8 has no Klein subgroup at all"}
+      - {of: grp.pgroups.odd-non-cyclic-has-normal-rank-two, slug: proof-elements-of-order-p-in-a-normal-subgroup-of-order-p-cubed, idea: "induct through G/<z>: lift a normal C_p x C_p of the quotient to a normal subgroup E of order p^3; for odd p the elements of order dividing p in E form a characteristic subgroup of order at least p^2"}
+      - {of: grp.pgroups.every-abelian-subgroup-cyclic, slug: proof-pair-with-a-central-subgroup, idea: "a second subgroup of order p together with a central one generates C_p x C_p"}
+    false_statements:
+      - {id: grp.pgroups.false-unique-involution-cyclic, gist: "a 2-group with a unique involution is cyclic", witness: "Q_8"}
+      - {id: grp.pgroups.false-unique-involution-q8-or-cyclic, gist: "a 2-group with a unique involution is cyclic or Q_8", witness: "Q_16"}
+      - {id: grp.pgroups.false-non-cyclic-has-normal-klein, gist: "a non-cyclic 2-group has a normal subgroup isomorphic to V_4", witness: "Q_8 has no Klein subgroup; D_8 has Klein subgroups but none is normal"}
+      - {id: grp.pgroups.false-unique-subgroups-of-prime-order-cyclic, gist: "a finite group with a unique subgroup of order p for every prime p dividing its order is cyclic", witness: "the dicyclic group of order 12, C_3 x| C_4: one involution, one subgroup of order 3, not abelian"}
+    examples:
+      - "Q_8 and Q_16: the involution, the cyclic subgroups, the quaternion subgroups"
+      - "the finite subgroups of the multiplicative group of the quaternions that are 2-groups: cyclic and generalised quaternion"
+      - "non-example: SD_16 has 5 involutions and M_16 has 3"
+    exercise_themes:
+      - "list all subgroups of Q_8 and Q_16 and check that each is cyclic or quaternion"
+      - "prove that an abelian p-group with a unique subgroup of order p is cyclic, without the structure theorem"
+      - "prove that a p-group with no subgroup isomorphic to C_p x C_p has a unique subgroup of order p"
+      - "prove that Q_(2^n) has a unique involution and that every element outside the cyclic subgroup of index 2 has order 4"
+      - "prove that a finite p-subgroup of the multiplicative group of a field is cyclic (uses the count of roots of x^d = 1), and contrast with the quaternions"
+      - "true or false: a 2-group in which every abelian subgroup is cyclic is cyclic; a p-group with a unique subgroup of index p is cyclic"
+      - "prove for odd p that a non-cyclic p-group has at least p + 1 subgroups of order p"
+      - "find all 2-groups of order 16 with exactly one involution, and all with exactly three"
+      - "show that Q_(2^n) is not a semidirect product of two proper subgroups, and that its only quotients that are not dihedral or of order at most 2 are itself"
+      - "example hunt: a non-cyclic 2-group with no normal Klein subgroup, other than a quaternion group"
+      - "find the flaw: the proof for odd p applied at p = 2, at the step that uses the p-th power map on a group of order 8"
+      - "prove that a group of order 2^n with a unique involution and an element of order 2^(n-1) is cyclic or Q_(2^n)"
+      - "prove that if a finite group acts freely on a set by permutations commuting with a faithful linear action without fixed vectors, its subgroups of order p^2 are cyclic (preview of fixed-point-free actions; uses actions)"
+      - "order the lines of the proof through a maximal normal abelian subgroup"
+      - "explore: SL_2(F_p) has a unique involution for odd p; identify its Sylow 2-subgroup for p = 3, 5, 7"
+      - "prove that a p-group with exactly one subgroup of order p^k for some 0 < k < n is cyclic unless k = 1 and it is quaternion (uses the counting lesson)"
+    techniques: [tech.n-over-c, tech.quotient-by-a-central-subgroup, tech.characteristic-in-normal, tech.linearise-over-f-p]
+
+  - slug: extraspecial
+    title: "Extraspecial groups"
+    hard: true
+    assumes: [grp.pgroups.class-two-commutator-pairing, grp.pgroups.class-two-identities, grp.pgroups.non-abelian-order-p-cubed-shape, grp.pgroups.order-p-cubed, grp.pgroups.elementary-abelian, grp.pgroups.frattini-of-p-group, grp.pgroups.central-quotient-of-order-p-squared, grp.products.direct-product, grp.homs.first-isomorphism, grp.zoo.heisenberg-p, grp.zoo.d4, grp.zoo.q8]
+    pair: "D_4 and Q_8, and then the two ways of gluing two such groups along their centres: D_4 o D_4 (19 involutions) and D_4 o Q_8 (11 involutions), both of order 32."
+    statements:
+      - {id: grp.pgroups.extraspecial-group, kind: definition, gist: "a p-group G is extraspecial if Z(G) = G' = Phi(G) has order p"}
+      - {id: grp.pgroups.central-product, kind: definition, gist: "the central product G o H of two groups with centres of order p (identified by a chosen isomorphism) is the quotient of G x H by the antidiagonal of the centres; inside it G and H commute and meet in the common centre"}
+      - {id: grp.pgroups.extraspecial-symplectic-form, kind: theorem, gist: "for G extraspecial the commutator makes G/Z(G) a non-degenerate alternating space over F_p; hence |G| = p^(1+2n)"}
+      - {id: grp.pgroups.extraspecial-central-product-decomposition, kind: theorem, gist: "an extraspecial group of order p^(1+2n) is a central product of n non-abelian groups of order p^3"}
+      - {id: grp.pgroups.extraspecial-classification, kind: theorem, gist: "for each n >= 1 there are exactly two extraspecial groups of order p^(1+2n); for p = 2, D_4 o D_4 is isomorphic to Q_8 o Q_8, and the two groups have 2^(2n) + 2^n - 1 and 2^(2n) - 2^n - 1 involutions; for p odd one has exponent p and the other exponent p^2"}
+      - {id: grp.pgroups.extraspecial-classes, kind: theorem, gist: "in an extraspecial group of order p^(1+2n) the non-central classes are the non-trivial cosets of the centre, so there are p^(2n) + p - 1 classes; maximal abelian subgroups have order p^(n+1)"}
+    proofs:
+      - {of: grp.pgroups.extraspecial-symplectic-form, slug: proof-radical-of-the-commutator-pairing-is-the-centre, idea: "the pairing is bilinear and alternating by the class-two identities; an element pairing trivially with everything is central, so the form is non-degenerate, and non-degenerate alternating forms live in even dimension"}
+      - {of: grp.pgroups.extraspecial-central-product-decomposition, slug: proof-split-off-a-hyperbolic-pair, idea: "choose x, y with [x, y] not e; <x, y> is non-abelian of order p^3 and G is the central product of it with its centraliser, which is extraspecial or equal to the centre; induct"}
+      - {of: grp.pgroups.extraspecial-classification, slug: proof-identify-coincidences-among-central-products, idea: "show D_4 o D_4 = Q_8 o Q_8 (and the analogous coincidence for odd p) by exhibiting new generating pairs, so at most two groups remain for each n"}
+      - {of: grp.pgroups.extraspecial-classification, slug: proof-distinct-by-counting-solutions-of-x-to-the-p, idea: "x -> x^p induces a quadratic form (p = 2) or a linear map (p odd) on G/Z; count its zeros to count elements of order dividing p in each group"}
+      - {of: grp.pgroups.extraspecial-classes, slug: proof-commutators-with-a-fixed-element-fill-the-centre, idea: "for x not central, y -> [x, y] is a homomorphism onto the centre, so the class of x is the coset xZ"}
+    false_statements:
+      - {id: grp.pgroups.false-central-products-of-different-factors-differ, gist: "D_4 o D_4 and Q_8 o Q_8 are different groups", witness: "they are isomorphic: both have order 32 and 19 involutions, and an explicit change of generators identifies them (checked by script)"}
+      - {id: grp.pgroups.false-centre-of-order-p-extraspecial, gist: "a p-group with centre of order p is extraspecial", witness: "D_8, of order 16: the centre has order 2 but the derived subgroup has order 4"}
+      - {id: grp.pgroups.false-derived-of-order-p-extraspecial, gist: "a p-group with derived subgroup of order p is extraspecial", witness: "C_2 x D_4, with centre of order 4"}
+      - {id: grp.pgroups.false-extraspecial-of-order-p-fourth, gist: "there is an extraspecial group of order p^4", witness: "none: the order is p^(1+2n); each of the nine non-abelian groups of order 16 has centre or derived subgroup of order 4"}
+    examples:
+      - "D_4 and Q_8 as the two extraspecial groups of order 8; the Heisenberg group and C_(p^2) x| C_p for odd p"
+      - "D_4 o D_4 and D_4 o Q_8 of order 32, with element orders (1, 19, 12) and (1, 11, 20)"
+      - "the Pauli group C_4 o D_4 of order 16 as a non-example: its centre has order 4 (and it equals C_4 o Q_8)"
+    exercise_themes:
+      - "check the definition for each group of order 8 and 16, and for the Heisenberg group of order p^3"
+      - "compute the commutator pairing of D_4 o D_4 in a basis of G/Z and show it is non-degenerate"
+      - "prove that the order of an extraspecial group is p^(1+2n)"
+      - "count the involutions of D_4 o D_4 and D_4 o Q_8 from the quadratic form x -> x^2 on F_2^4"
+      - "prove that D_4 o D_4 is isomorphic to Q_8 o Q_8 by finding two commuting quaternion subgroups"
+      - "prove that an extraspecial group of order p^(1+2n) has p^(2n) + p - 1 conjugacy classes"
+      - "true or false: every non-abelian group of order p^3 is extraspecial; a central product of extraspecial groups is extraspecial"
+      - "prove that maximal abelian subgroups of an extraspecial group of order p^(1+2n) have order p^(n+1), using isotropic subspaces"
+      - "example hunt: a group of order 32 with centre of order 2 that is not extraspecial"
+      - "show that C_4 o D_4 and C_4 o Q_8 are isomorphic and find the element orders"
+      - "find the flaw: a proof that the central product is independent of the identification of the centres, which fails for groups with larger centres"
+      - "prove that every proper normal subgroup of an extraspecial group that does not contain the centre is trivial, and every normal subgroup contains the centre or is trivial"
+      - "realise D_4 o D_4 by 4 x 4 real matrices as tensor products of the 2 x 2 matrices generating D_4 (uses matrix groups)"
+      - "order the lines of the proof that a hyperbolic pair splits off"
+      - "explore: the subgroups of an extraspecial 2-group of order 32 that contain the centre correspond to subspaces of F_2^4; which are abelian, which are normal"
+      - "prove that a p-group G with G' = Z(G) of order p has G/Z(G) elementary abelian, so is extraspecial"
+    techniques: [tech.linearise-over-f-p, tech.move-central-commutators, tech.count-involutions, tech.induct-on-the-order]
+
+  - slug: automorphisms
+    title: "Automorphisms of p-groups"
+    hard: true
+    assumes: [grp.pgroups.burnside-basis, grp.pgroups.rank-of-p-group, grp.pgroups.elementary-abelian-automorphisms, grp.pgroups.units-mod-prime-power, grp.pgroups.centre-index-at-least-p-squared, grp.pgroups.order-p-cubed, grp.homs.automorphism-group, grp.homs.inner-automorphisms, grp.homs.aut-of-cyclic, grp.homs.characteristic-subgroup, grp.actions.orbit-stabiliser, grp.zoo.d4, grp.zoo.q8, grp.zoo.s4]
+    pair: "Aut(D_4), of order 8, and Aut(Q_8), of order 24: both groups have Frattini quotient V_4, on which Aut acts through a subgroup of GL_2(F_2) = S_3, of order 2 for D_4 and all of S_3 for Q_8."
+    statements:
+      - {id: grp.pgroups.aut-acts-on-frattini-quotient, kind: theorem, gist: "for a p-group of order p^n with d generators, Aut(G) acts on G/Phi(G), giving a homomorphism to GL_d(F_p) whose kernel is a p-group of order dividing p^(d(n-d))"}
+      - {id: grp.pgroups.order-of-aut-divides, kind: theorem, gist: "|Aut(G)| divides p^(d(n-d)) |GL_d(F_p)|"}
+      - {id: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient, kind: theorem, gist: "an automorphism of a p-group whose order is prime to p and which acts trivially on G/Phi(G) is the identity"}
+      - {id: grp.pgroups.aut-of-small-p-groups, kind: theorem, gist: "Aut(D_4) is isomorphic to D_4, Aut(Q_8) to S_4, Aut(C_4 x C_2) to D_4, Aut(C_p x C_p) to GL_2(F_p), and Aut(C_(p^n)) to the unit group of Z/p^n"}
+      - {id: grp.pgroups.automorphism-of-order-p, kind: theorem, gist: "a p-group of order at least p^2 has an automorphism of order p; if it is non-abelian, Inn(G) has order at least p^2 and acts trivially on G/Phi(G)"}
+      - {id: grp.pgroups.outer-automorphism-of-p-power-order, kind: theorem, gist: "(Gaschutz; stated, not proved) every finite p-group of order at least p^2 has an automorphism of p-power order that is not inner"}
+    proofs:
+      - {of: grp.pgroups.aut-acts-on-frattini-quotient, slug: proof-free-action-on-generating-tuples, idea: "an automorphism is determined by the images of d generators; one in the kernel moves each generator within its coset of Phi(G), and every such tuple generates, so the kernel acts freely on a set of size |Phi|^d"}
+      - {of: grp.pgroups.aut-acts-on-frattini-quotient, slug: proof-stabiliser-of-a-chain, idea: "an automorphism that is trivial on G/Phi(G) is shown to have p-power order by refining to a chain with factors of order p and using that an automorphism trivial on N and on G/N for central N has order dividing the exponent of N"}
+      - {of: grp.pgroups.aut-of-small-p-groups, slug: proof-d4-images-of-generators, idea: "an automorphism of D_4 sends r to r or r^-1 and s to one of four reflections; all 8 choices work, and they are the conjugations by D_8 on its subgroup D_4"}
+      - {of: grp.pgroups.aut-of-small-p-groups, slug: proof-q8-action-on-three-cyclic-subgroups, idea: "Aut(Q_8) permutes the three subgroups of order 4; the kernel is the inner group V_4 and the image is S_3; identify the result with S_4 by its action on four objects"}
+      - {of: grp.pgroups.automorphism-of-order-p, slug: proof-abelian-and-non-abelian-cases, idea: "non-abelian: a non-trivial inner automorphism has p-power order; abelian non-cyclic: a shear; cyclic: x -> x^(1+p^(n-1))"}
+    false_statements:
+      - {id: grp.pgroups.false-aut-of-p-group-is-p-group, gist: "the automorphism group of a p-group is a p-group", witness: "C_3 has automorphism group of order 2; among non-abelian groups, Aut(Q_8) = S_4"}
+      - {id: grp.pgroups.false-aut-of-abelian-is-abelian, gist: "the automorphism group of an abelian group is abelian", witness: "Aut(V_4) is S_3"}
+      - {id: grp.pgroups.false-aut-determines-group, gist: "groups of the same order with isomorphic automorphism groups are isomorphic", witness: "D_4 and C_4 x C_2 both have automorphism group D_4"}
+      - {id: grp.pgroups.false-all-automorphisms-of-d4-inner, gist: "every automorphism of D_4 is inner", witness: "r -> r, s -> sr is an automorphism and not inner: there are 8 automorphisms and only 4 inner ones"}
+      - {id: grp.pgroups.false-trivial-on-frattini-quotient-is-trivial, gist: "an automorphism acting trivially on G/Phi(G) is the identity", witness: "any non-trivial inner automorphism of D_4"}
+    examples:
+      - "Aut(D_4) as conjugation by D_8; Aut(Q_8) acting on the six elements of order 4; Aut(C_2^3) of order 168"
+      - "Aut of the Heisenberg group of order p^3 (p odd), of order p^3 (p - 1)^2 (p + 1), mapping onto GL_2(F_p)"
+      - "non-example: an automorphism of order 3 of Q_8 acts faithfully on the Frattini quotient; an inner automorphism does not"
+    exercise_themes:
+      - "compute Aut(C_8), Aut(C_9), Aut(V_4), Aut(C_4 x C_2), Aut(D_4), Aut(Q_8) with orders and names"
+      - "count the automorphisms of D_4 and Q_8 by counting generating pairs with the right relations"
+      - "prove that the kernel of Aut(G) -> Aut(G/Phi(G)) is a p-group"
+      - "prove that |Aut(G)| divides p^(d(n-d)) |GL_d(F_p)| and compute the bound for each group of order 8"
+      - "prove that an automorphism of order 3 of a 2-group that fixes every element of G/Phi(G) is trivial"
+      - "true or false: Aut(G) is a p-group for every non-abelian p-group G; Inn(G) can be cyclic of order p"
+      - "show that Inn(D_4) is V_4 and that Out(D_4) has order 2; show that Out(Q_8) is S_3"
+      - "prove that a p-group of order at least p^2 has an automorphism of order p"
+      - "example hunt: a 2-group whose automorphism group is a 2-group; one whose automorphism group has order divisible by 3; one with order divisible by 7"
+      - "prove that the characteristic subgroups of D_4 are 1, the centre, the cyclic subgroup of order 4 and D_4, and that Q_8 has only 1, the centre and Q_8"
+      - "find the flaw: a count of automorphisms of C_4 x C_2 that allows the generator of order 4 to map to an element of order 2"
+      - "prove that Aut(C_(p^n)) is cyclic for odd p and not cyclic for p = 2, n >= 3"
+      - "show that the holomorph of C_4 is D_4 and the holomorph of C_8 has order 32 (uses the holomorph)"
+      - "prove that if G is a non-abelian p-group then p^2 divides |Aut(G)|"
+      - "explore: for the groups of order 16, compute the image of Aut(G) in GL_d(F_2) and decide when |Aut(G)| is a power of 2"
+      - "prove that the automorphism group of the Heisenberg group of order p^3 maps onto GL_2(F_p) with kernel the inner automorphisms extended by central ones, of order p^2"
+    techniques: [tech.frattini-quotient, tech.count-generating-tuples, tech.let-the-group-act, tech.characteristic-in-normal]
+
+  - slug: order-16-outline
+    title: "Order 16 in outline: the fourteen groups"
+    hard: true
+    assumes: [grp.pgroups.cyclic-maximal-subgroup, grp.pgroups.two-groups-of-maximal-class-data, grp.pgroups.modular-group-properties, grp.pgroups.order-p-cubed, grp.pgroups.burnside-basis, grp.pgroups.rank-of-p-group, grp.pgroups.frattini-of-subgroups-and-quotients, grp.pgroups.central-product, grp.pgroups.normal-of-order-p-squared, grp.abelian.finite-structure, grp.products.semidirect-product, grp.products.direct-product]
+    pair: "C_4 x C_4 and C_2 x Q_8: each has 3 involutions and 12 elements of order 4; one is abelian and has two generators, the other is not and needs three."
+    statements:
+      - {id: grp.pgroups.order-16-list, kind: theorem, gist: "there are fourteen groups of order 16: five abelian, and nine non-abelian: D_8, Q_16, SD_16, M_16, C_4 x| C_4, (C_4 x C_2) x| C_2, C_2 x D_4, C_2 x Q_8, C_4 o D_4. Completeness is proved in outline, with each case reduced to results of this cluster"}
+      - {id: grp.pgroups.order-16-invariants, kind: theorem, gist: "the nine non-abelian groups are separated by (d(G), number of involutions, exponent): D_8 (2, 9, 8), Q_16 (2, 1, 8), SD_16 (2, 5, 8), M_16 (2, 3, 8), C_4 x| C_4 (2, 3, 4), (C_4 x C_2) x| C_2 (2, 7, 4), C_2 x D_4 (3, 11, 4), C_2 x Q_8 (3, 3, 4), C_4 o D_4 (3, 7, 4); the centre has order 2 for the first three and 4 for the rest"}
+      - {id: grp.pgroups.order-16-by-rank, kind: theorem, gist: "sorted by d(G): d = 1 gives C_16; d = 4 gives C_2^4; d = 3 gives C_4 x C_2 x C_2, C_2 x D_4, C_2 x Q_8, C_4 o D_4; d = 2 gives the other eight"}
+      - {id: grp.pgroups.order-16-with-element-of-order-8, kind: theorem, gist: "exactly six groups of order 16 have an element of order 8: C_16, C_8 x C_2, D_8, Q_16, SD_16, M_16"}
+    proofs:
+      - {of: grp.pgroups.order-16-list, slug: proof-outline-by-frattini-rank, idea: "d = 1 and d = 4 are immediate; for d = 3 the Frattini subgroup has order 2 and the squaring map is a quadratic map on F_2^3; for d = 2 the Frattini subgroup has order 4 and one sorts by whether an element of order 8 exists"}
+      - {of: grp.pgroups.order-16-list, slug: proof-outline-by-largest-element-order, idea: "exponent 16 or 2: one group each; exponent 8: the cyclic-maximal-subgroup theorem; exponent 4: choose a normal subgroup of order 8 containing an element of order 4 and analyse the action of an outside element"}
+      - {of: grp.pgroups.order-16-invariants, slug: proof-compute-squares-and-centres, idea: "for each presentation compute the squares of all elements and the centre; every number in the table is asserted by a check script"}
+      - {of: grp.pgroups.order-16-with-element-of-order-8, slug: proof-quote-the-cyclic-maximal-subgroup-theorem, idea: "an element of order 8 generates a subgroup of index 2"}
+    false_statements:
+      - {id: grp.pgroups.false-order-statistics-determine-order-16, gist: "groups of order 16 with the same number of elements of each order are isomorphic", witness: "C_4 x C_4, C_4 x| C_4 and C_2 x Q_8 all have 3 involutions and 12 elements of order 4; 16 is the smallest order at which this happens"}
+      - {id: grp.pgroups.false-centre-of-order-2-dihedral, gist: "a group of order 16 with centre of order 2 is dihedral", witness: "SD_16 and Q_16"}
+      - {id: grp.pgroups.false-order-16-cyclic-index-2-or-direct-product, gist: "a non-abelian group of order 16 has a cyclic subgroup of index 2 or is a direct product of smaller groups", witness: "C_4 x| C_4, (C_4 x C_2) x| C_2 and C_4 o D_4"}
+      - {id: grp.pgroups.false-order-16-all-split, gist: "every group of order 16 other than C_16 is a semidirect product of two proper subgroups", witness: "Q_16: its unique involution lies in every non-trivial subgroup"}
+    examples:
+      - "the table of all fourteen groups with centre, derived subgroup, Frattini subgroup, d, exponent and element orders"
+      - "three triples with equal order statistics: (C_4 x C_4, C_4 x| C_4, C_2 x Q_8), (C_8 x C_2, M_16) and (C_4 x C_2 x C_2, (C_4 x C_2) x| C_2, C_4 o D_4)"
+      - "non-example: the five groups of order 8 are told apart by order statistics alone"
+    exercise_themes:
+      - "compute the centre, derived subgroup, Frattini subgroup and element orders of each non-abelian group of order 16 from its presentation"
+      - "identify a given group of order 16 from a description: the Sylow 2-subgroup of S_6, of GL_2(F_3), of SL_2(F_5)... ; the group of units of a small ring; the Pauli matrices (uses the next cluster for the Sylow subgroups)"
+      - "prove that a group of order 16 with an element of order 8 is one of six groups"
+      - "prove that a group of order 16 has an abelian subgroup of order 8"
+      - "true or false: every group of order 16 has a normal subgroup isomorphic to C_4 or to V_4; every non-abelian group of order 16 has centre of order 2 or 4"
+      - "show that C_4 x| C_4 and C_2 x Q_8 are not isomorphic although they share order statistics, centre type and derived subgroup order"
+      - "prove that the groups of order 16 with d = 3 and Frattini subgroup of order 2 are four in number, using the squaring map"
+      - "example hunt: a group of order 16 all of whose subgroups are normal and which is not abelian (C_2 x Q_8)"
+      - "decide which groups of order 16 are direct products, which are semidirect products of proper subgroups and which are neither"
+      - "find the flaw: a classification that lists C_4 x| C_2 x C_2 and C_2 x D_4 as different groups"
+      - "count the subgroups of order 2, 4, 8 in D_8, C_2 x D_4 and C_4 x C_4 and check the congruence mod 2"
+      - "show that C_4 o D_4 is isomorphic to C_4 o Q_8"
+      - "match each of the nine non-abelian groups with the type of its three or seven maximal subgroups"
+      - "find the fourteen groups among subgroups of S_8, giving generators where they embed (uses Cayley and cycle types)"
+      - "explore: which pairs of groups of order 16 have isomorphic subgroup lattices (C_8 x C_2 and M_16 do)"
+    techniques: [tech.frattini-quotient, tech.separate-by-an-invariant, tech.count-involutions, tech.sweep-by-cases]
+
+  - slug: mixed-sheet
+    title: "Mixed sheet on p-groups"
+    hard: true
+    assumes: [grp.pgroups.centre-nontrivial, grp.pgroups.normal-meets-centre, grp.pgroups.normal-of-order-p-squared, grp.pgroups.maximal-normal-abelian-self-centralising, grp.pgroups.subgroups-of-every-order, grp.pgroups.normalisers-grow, grp.pgroups.burnside-basis, grp.pgroups.order-of-aut-divides, grp.pgroups.counting-subgroups, grp.pgroups.extraspecial-classes, grp.pgroups.order-p-cubed, grp.pgroups.unique-subgroup-of-order-p]
+    pair: "No pair: the sheet mixes the whole cluster, and setting two instances side by side would cue the method."
+    statements:
+      - {id: grp.pgroups.order-p-fourth-abelian-subgroup, kind: theorem, gist: "a group of order p^4 has an abelian subgroup of order p^3 (needs the centre, a normal subgroup of order p^2 and its centraliser)"}
+      - {id: grp.pgroups.normal-abelian-subgroup-bound, kind: theorem, gist: "a group of order p^n has a normal abelian subgroup of order p^a with a(a + 1)/2 >= n (needs a self-centralising normal abelian subgroup and the bound on the p-part of |Aut(A)|)"}
+      - {id: grp.pgroups.abelianisation-not-cyclic, kind: theorem, gist: "a non-abelian p-group has [G : G'] >= p^2 and [G : Z(G)] >= p^2; a p-group of order p^n with n >= 2 whose abelianisation has order p^2 and whose centre has order p has the largest possible class when ... (stated as an exploration, not a theorem)"}
+    proofs:
+      - {of: grp.pgroups.order-p-fourth-abelian-subgroup, slug: proof-centre-large-or-centralise-a-normal-subgroup, idea: "if the centre has order at least p^2 adjoin one element; otherwise take a normal subgroup N of order p^2, whose centraliser has index at most p, and adjoin to N an element of the centraliser"}
+      - {of: grp.pgroups.normal-abelian-subgroup-bound, slug: proof-embed-the-quotient-in-automorphisms, idea: "for A maximal normal abelian of order p^a, G/A embeds in Aut(A), whose p-part is at most p^(a(a-1)/2) by the divisibility theorem for automorphism groups"}
+      - {of: grp.pgroups.abelianisation-not-cyclic, slug: proof-frattini-quotient-has-rank-two, idea: "G' lies in Phi(G) and a non-cyclic p-group has Frattini quotient of order at least p^2"}
+    false_statements:
+      - {id: grp.pgroups.false-abelian-subgroup-of-index-p, gist: "a group of order p^5 has an abelian subgroup of index p", witness: "D_4 o D_4, of order 32: its maximal abelian subgroups have order 8"}
+      - {id: grp.pgroups.false-abelian-index-p-gives-class-two, gist: "a p-group with an abelian subgroup of index p has all commutators central", witness: "D_8, of order 16: the commutator r^2 is not central"}
+      - {id: grp.pgroups.false-same-order-same-centre-quotient, gist: "two p-groups with isomorphic centres and isomorphic central quotients are isomorphic", witness: "D_4 and Q_8; also D_8, SD_16 and Q_16, all with centre C_2 and central quotient D_4"}
+    examples:
+      - "a worked identification: a group of order 16 given by two matrices over F_3, identified by counting involutions and finding the centre"
+      - "a worked proof that combines the class equation, a normal subgroup of order p^2 and a count of generators"
+    exercise_themes:
+      - "identify a p-group of order 8, 16 or 27 from mixed data: a class equation, a count of involutions, a presentation, or matrices"
+      - "prove that a group of order p^4 has an abelian subgroup of order p^3, and that a group of order p^5 need not have one of order p^4"
+      - "prove that a group of order p^n has a normal abelian subgroup of order p^a with a(a+1)/2 >= n; test on extraspecial groups"
+      - "true or false, twelve statements about centres, normalisers, maximal subgroups, generators and counts, each with a proof or a smallest witness"
+      - "example hunt: for each property (all subgroups normal; unique involution; trivial Frattini subgroup; centre equals derived subgroup; no normal Klein subgroup) a non-abelian 2-group of least order having it"
+      - "prove that every group of order p^n is isomorphic to a subgroup of the unitriangular group of degree p^n over F_p (uses Cayley's theorem and the conjugacy of Sylow subgroups)"
+      - "prove that if a p-group acts on a set of size prime to p then it fixes a point, and use it to show a p-subgroup of a finite group normalises some Sylow p-subgroup only if it lies in it (links to the next cluster)"
+      - "count the conjugacy classes of each group of order 16 and check the congruence mod p - 1 and mod p^2 - 1"
+      - "prove that a p-group with a faithful action on p^2 points has order at most p^(p+1) (uses the wreath product)"
+      - "prove that the only p-groups in which every subgroup is normal and which are non-abelian are 2-groups containing Q_8 (the first step only: a non-abelian such group has an element of order 4 inverted by another)"
+      - "find the flaw in three proofs, one each from the lessons on the centre, on normalisers and on counting"
+      - "order the lines of a proof that a non-cyclic group of order p^3, p odd, has a normal subgroup C_p x C_p"
+      - "prove that a finite group whose Sylow subgroups are all normal is the direct product of p-groups, and deduce which statements of this cluster extend to such groups (links to nilpotent groups)"
+      - "prove that the number of subgroups of a p-group that are not normal is divisible by p, and that the number of elements of order p is -1 mod p"
+      - "explore: the smallest order of a p-group with centre of order p in which the central quotient again has centre of order p, and again; relate to dihedral groups"
+      - "explore: for the nine non-abelian groups of order 16 decide which have every proper subgroup abelian, and state a general conjecture about such p-groups"
+      - "show that a group of order p^2 q with q < p a prime has a normal subgroup of order p^2 and identify when it is abelian (uses the smallest prime index theorem and Cauchy)"
+      - "prove that a p-group G with G/Z(G) of order p^2 has every centraliser of a non-central element of index p, and count its classes"
+    techniques: [tech.class-equation, tech.n-over-c, tech.frattini-quotient, tech.separate-by-an-invariant, tech.quotient-by-a-central-subgroup]
+
+cross_links:
+  - {from: grp.pgroups.centre-nontrivial, rel: specialises, to: grp.actions.fixed-point-congruence, reason: "it is the congruence for G acting on itself by conjugation, whose fixed points are the centre"}
+  - {from: grp.pgroups.centre-nontrivial, rel: uses, to: grp.actions.class-equation, reason: "the first proof reads the class equation modulo p"}
+  - {from: grp.nilpotent.p-groups-nilpotent, rel: uses, to: grp.pgroups.centre-nontrivial, reason: "applying the theorem to G/Z_i(G) at each stage makes the upper central series reach G"}
+  - {from: grp.pgroups.order-p-squared, rel: uses, to: grp.cosets.quotient-by-centre-cyclic, reason: "a centre of order p would make the central quotient cyclic"}
+  - {from: grp.pgroups.order-p-squared-classification, rel: specialises, to: grp.abelian.finite-structure, reason: "the two groups are the two partitions of 2"}
+  - {from: grp.pgroups.normal-meets-centre, rel: generalises, to: grp.pgroups.centre-nontrivial, reason: "take N = G"}
+  - {from: grp.pgroups.maximal-normal-abelian-self-centralising, rel: same-idea-as, to: grp.nilpotent.fitting-self-centralising, reason: "in both a normal subgroup that contains its own centraliser makes the quotient act faithfully on it"}
+  - {from: grp.pgroups.subgroups-of-every-order, rel: contrasts-with, to: grp.permutations.a4-no-subgroup-of-order-6, reason: "the converse of Lagrange holds for p-groups and fails for A_4 at the divisor 6"}
+  - {from: grp.pgroups.subgroups-of-every-order, rel: generalises, to: grp.actions.cauchy, reason: "for p-groups it gives subgroups of every order, not only of order p"}
+  - {from: grp.sylow.existence, rel: uses, to: grp.pgroups.subgroups-of-every-order, reason: "a Sylow subgroup supplies subgroups of every smaller p-power order"}
+  - {from: grp.pgroups.normalisers-grow, rel: specialises, to: grp.nilpotent.normaliser-condition, reason: "p-groups are nilpotent, and the nilpotent proof is the centre induction run along the upper central series"}
+  - {from: grp.pgroups.normalisers-grow, rel: contrasts-with, to: grp.sylow.normaliser-self-normalising, reason: "in a p-group no proper subgroup is self-normalising; the normaliser of a Sylow subgroup always is"}
+  - {from: grp.pgroups.maximal-subgroups, rel: specialises, to: grp.nilpotent.finite-characterisation, reason: "maximal subgroups being normal is one of the equivalent descriptions of finite nilpotent groups"}
+  - {from: grp.pgroups.maximal-subgroups, rel: specialises, to: grp.actions.smallest-prime-index, reason: "once the index is known to be p, normality also follows from the smallest prime index theorem"}
+  - {from: grp.pgroups.elementary-abelian, rel: illuminates, to: grp.zoo.elementary-abelian, reason: "the data sheet of C_p^n is linear algebra over F_p"}
+  - {from: grp.pgroups.elementary-abelian, rel: illuminates, to: grp.solvable.minimal-normal-elementary-abelian, reason: "minimal normal subgroups of solvable groups are vector spaces on which the group acts linearly"}
+  - {from: grp.pgroups.elementary-abelian-automorphisms, rel: uses, to: grp.linear.order-of-gl, reason: "the order of Aut(C_p^n) is the number of bases of F_p^n"}
+  - {from: grp.pgroups.frattini-of-p-group, rel: specialises, to: grp.nilpotent.frattini-subgroup, reason: "for p-groups the Frattini subgroup has the explicit description G^p G'"}
+  - {from: grp.pgroups.burnside-basis, rel: uses, to: grp.nilpotent.frattini-subgroup, reason: "one proof uses that the Frattini subgroup consists of non-generators"}
+  - {from: grp.pgroups.counting-subgroups, rel: same-idea-as, to: grp.sylow.counting, reason: "both are congruences 1 mod p obtained from a p-group permuting subgroups with a controlled set of fixed points"}
+  - {from: grp.pgroups.class-two-identities, rel: specialises, to: grp.solvable.commutator, reason: "the general commutator identities simplify when commutators are central"}
+  - {from: grp.pgroups.order-p-cubed, rel: generalises, to: grp.classification.order-8, reason: "order 8 is the case p = 2, where the non-abelian pair is D_4 and Q_8"}
+  - {from: grp.pgroups.order-p-cubed, rel: uses, to: grp.zoo.heisenberg-p, reason: "the Heisenberg group is one of the two non-abelian groups for odd p"}
+  - {from: grp.pgroups.abelian-order-p-cubed, rel: specialises, to: grp.abelian.finite-structure, reason: "three groups for the three partitions of 3"}
+  - {from: grp.pgroups.unique-subgroup-of-order-p, rel: contrasts-with, to: grp.foundations.subgroups-of-cyclic, reason: "cyclic groups have one subgroup of each order; the converse for p-groups fails exactly for generalised quaternion groups"}
+  - {from: grp.pgroups.unique-subgroup-of-order-p, rel: illuminates, to: grp.zoo.q8, reason: "Q_8 is the smallest non-cyclic group with a unique subgroup of prime order for its only prime"}
+  - {from: grp.pgroups.unique-subgroup-of-order-p, rel: illuminates, to: grp.extensions.all-sylow-cyclic, reason: "groups whose Sylow subgroups each have a unique subgroup of prime order are the next case after all Sylow subgroups cyclic"}
+  - {from: grp.pgroups.extraspecial-group, rel: generalises, to: grp.zoo.heisenberg-p, reason: "the Heisenberg group of order p^3 is the extraspecial group of exponent p with n = 1"}
+  - {from: grp.pgroups.aut-of-small-p-groups, rel: uses, to: grp.homs.inner-automorphisms, reason: "the inner automorphism group G/Z(G) is the kernel of the action on the cyclic subgroups of Q_8"}
+  - {from: grp.pgroups.units-mod-prime-power, rel: specialises, to: grp.homs.aut-of-cyclic, reason: "it gives the structure of Aut(C_(p^n))"}
+  - {from: grp.pgroups.order-16-list, rel: illuminates, to: grp.zoo.counterexamples, reason: "order 16 holds the smallest pairs of non-isomorphic groups with equal order statistics"}

@@ -26,3 +26,4 @@ The lessons of the cluster `grp.series` of Archē's test lessons on group theory
 ## Departures from the blueprint
 
 - No blueprint for `grp.series` was available; the route is the cluster session's own (`plan.yaml`). If a blueprint appears, it will be used for lessons not yet started and every pushed id will be kept.
+- The session was told to run attackers, and writers of hard lessons, on a stronger model. That model's allowance ran out at about 18:15 UTC and does not return before the session ends, so from then on every writer, attacker and fixer ran on the session's own model. The attacks are therefore by a model of the same family as the writers, which makes them weaker evidence than planned.

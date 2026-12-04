@@ -36,6 +36,17 @@ def on_tuples(g, t):
     return tuple(g(i) for i in t)
 
 
+def after(*gs):
+    """The lesson's product g1 g2 ... gn: apply gn first and g1 last.
+
+    sympy's a * b applies a first, the opposite of the lesson's convention, so the factors are reversed.
+    """
+    out = gs[-1]
+    for g in reversed(gs[:-1]):
+        out = out * g
+    return out
+
+
 def done(unit):
     print("ok", unit)
 
@@ -59,6 +70,16 @@ assert {tuple(g.array_form) for g in D4 if g(0) == 2} == {tuple(perm([[0, 2], [1
                                                           tuple(perm([[0, 2]], 4).array_form)}
 assert {tuple(g.array_form) for g in D4 if g(0) == 3} == {tuple(perm([[0, 3, 2, 1]], 4).array_form),
                                                           tuple(perm([[0, 3], [1, 2]], 4).array_form)}
+# the products as the lesson writes them (right to left): rs = (1 2)(3 4), r^2 s = (1 3), r^3 s = (1 4)(2 3)
+assert after(r, r) == perm([[0, 2], [1, 3]], 4) and after(r, r, r) == perm([[0, 3, 2, 1]], 4)
+assert after(r, s) == perm([[0, 1], [2, 3]], 4)
+assert after(r, r, s) == perm([[0, 2]], 4)
+assert after(r, r, r, s) == perm([[0, 3], [1, 2]], 4)
+# the rows of the table are the left cosets H, rH, r^2 H, r^3 H of H = {e, s}
+power = perm([], 4)
+for target in range(4):
+    assert {tuple(after(power, h).array_form) for h in stab0} == {tuple(g.array_form) for g in D4 if g(0) == target}
+    power = after(r, power)
 
 S4 = elements(PermutationGroup([perm([[0, 1, 2, 3]], 4), perm([[0, 1]], 4)]))
 assert len(S4) == 24
@@ -69,6 +90,13 @@ for Q in subsets:
     assert len([g for g in S4 if on_sets(g, P) == Q]) == 4
 stabP = {tuple(g.array_form) for g in S4 if on_sets(g, P) == P}
 assert stabP == {tuple(perm(c, 4).array_form) for c in ([], [[0, 1]], [[2, 3]], [[0, 1], [2, 3]])}
+# the permutations sending P to Q are tau H for any one tau sending P to Q, H the stabiliser of P
+HP = [g for g in S4 if on_sets(g, P) == P]
+for Q in subsets:
+    senders = {tuple(g.array_form) for g in S4 if on_sets(g, P) == Q}
+    for tau in S4:
+        if on_sets(tau, P) == Q:
+            assert {tuple(after(tau, h).array_form) for h in HP} == senders
 done("grp.actions.pair-square-vertices-and-two-subsets")
 
 # --- grp.actions.eg-cube-rotations ------------------------------------------------
@@ -83,9 +111,56 @@ vertices = [frozenset(v) for v in product((0, 1), (2, 3), (4, 5))]
 edges = [frozenset(e) for e in combinations(range(6), 2) if e not in ((0, 1), (2, 3), (4, 5))]
 assert len(vertices) == 8 and len(edges) == 12
 orbit, stab = orbit_and_stabiliser(cube, vertices[0], on_sets)
-assert orbit == set(vertices) and len(stab) == 3
+assert orbit == set(vertices) and len(stab) == 3 and sorted(g.order() for g in stab) == [1, 3, 3]
+assert len(cube) == len(orbit) * len(stab) == 8 * 3
 orbit, stab = orbit_and_stabiliser(cube, edges[0], on_sets)
-assert orbit == set(edges) and len(stab) == 2
+assert orbit == set(edges) and len(stab) == 2 and sorted(g.order() for g in stab) == [1, 2]
+assert len(cube) == len(orbit) * len(stab) == 12 * 2
+
+# The same group in coordinates, as in the text: vertices at (+-1, +-1, +-1), a rotation as a 3 x 3 integer matrix.
+def mat_mul(m, n):
+    return tuple(tuple(sum(m[i][k] * n[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+
+
+def mat_vec(m, v):
+    return tuple(sum(m[i][k] * v[k] for k in range(3)) for i in range(3))
+
+
+def det(m):
+    (a, b, c), (d, e, f), (g, h, i) = m
+    return a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+
+
+I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+turn_z = ((0, -1, 0), (1, 0, 0), (0, 0, 1))    # quarter turn about the vertical axis
+turn_x = ((1, 0, 0), (0, 0, -1), (0, 1, 0))    # quarter turn about a horizontal axis through face centres
+rot = {I3}
+frontier = [I3]
+while frontier:
+    m = frontier.pop()
+    for gen in (turn_z, turn_x):
+        n = mat_mul(gen, m)
+        if n not in rot:
+            rot.add(n)
+            frontier.append(n)
+assert len(rot) == 24 and all(det(m) == 1 for m in rot)
+corners = set(product((1, -1), repeat=3))
+assert all({mat_vec(m, c) for c in corners} == corners for m in rot)     # each carries the cube to itself
+v = (1, 1, 1)
+third = ((0, 0, 1), (1, 0, 0), (0, 1, 0))      # (a, b, c) -> (c, a, b)
+assert mat_vec(third, (2, 3, 5)) == (5, 2, 3) and mat_mul(third, mat_mul(third, third)) == I3 and third != I3
+stab_v = {m for m in rot if mat_vec(m, v) == v}
+assert stab_v == {I3, third, mat_mul(third, third)}
+assert {mat_vec(m, v) for m in rot} == corners and len(corners) == 8 == 24 // len(stab_v)
+edge = frozenset({(1, 1, 1), (1, 1, -1)})
+half = ((0, 1, 0), (1, 0, 0), (0, 0, -1))      # (a, b, c) -> (b, a, -c)
+assert mat_vec(half, (2, 3, 5)) == (3, 2, -5) and mat_mul(half, half) == I3 and half != I3
+assert mat_vec(half, (1, 1, 0)) == (1, 1, 0)   # it fixes the midpoint of the edge
+image = lambda m, e: frozenset(mat_vec(m, c) for c in e)
+stab_e = {m for m in rot if image(m, edge) == edge}
+assert stab_e == {I3, half}
+cube_edges = {frozenset({c, d}) for c in corners for d in corners if sum(x != y for x, y in zip(c, d)) == 1}
+assert len(cube_edges) == 12 and {image(m, edge) for m in rot} == cube_edges and 12 == 24 // len(stab_e)
 done("grp.actions.eg-cube-rotations")
 
 # --- grp.actions.eg-grid-under-quarter-turns --------------------------------------
@@ -132,6 +207,13 @@ stab_q = [f for f in M if f[1] == 1]
 assert orbit_q == {1, 2} and stab_q == [identity, c_q]
 assert len(orbit_q) * len(stab_q) == 4 != len(M) and len(M) % len(orbit_q) != 0
 assert len([f for f in M if f[1] == 2]) == 1   # one element carries q to r, two carry q to q
+assert [f for f in M if f[1] == 2] == [c_r] and len([f for f in M if f[1] == 1]) == 2
+# the lemma fails for h = c_q: the identity carries q to c_q . q = q but is not in c_q M_q = {c_q}
+assert c_q[1] == 1 and identity[1] == c_q[1]
+assert {compose(c_q, k) for k in stab_q} == {c_q} and identity not in {compose(c_q, k) for k in stab_q}
+# cancellation fails for h = c_r: c_r o id = c_r o c_q = c_r, so the translate c_r M_q has one element
+assert compose(c_r, identity) == compose(c_r, c_q) == c_r
+assert {compose(c_r, k) for k in stab_q} == {c_r} and len(stab_q) == 2
 done("grp.actions.false-monoid-orbit-stabiliser")
 
 # --- x.grp.actions.orbit-stabiliser.01 --------------------------------------------
@@ -172,7 +254,52 @@ C6 = elements(PermutationGroup([g]))
 assert len(C6) == 6
 assert sorted(len({h(x) for h in C6}) for x in (0, 2, 5)) == [1, 2, 3]
 assert len({frozenset(h(x) for h in C6) for x in range(6)}) == 3
+assert all(len(G) % 2 == 0 and len(G) % 3 == 0 for G in (C6, S3)) and not [n for n in range(1, 6) if n % 2 == 0 and n % 3 == 0]
+A3 = frozenset(tuple(h.array_form) for h in S3 if h.is_even)
+coset = lambda g, c: frozenset(tuple(after(g, Permutation(list(k))).array_form) for k in c)
+assert len(A3) == 3 and len({h(0) for h in S3}) == 3 and len({coset(h, A3) for h in S3}) == 2
 done("x.grp.actions.orbit-stabiliser.06")
+
+# --- x.grp.actions.orbit-stabiliser.07 (the remark on Exercise 9, one instance) ---
+# G = S_4 acting on the left cosets of H = D_4: g fixes aH exactly when g is in a H a^{-1}.
+key = lambda g: tuple(g.array_form)
+left_coset = lambda a, sub: frozenset(key(after(a, h)) for h in sub)
+cosets_of_D4 = {left_coset(a, D4) for a in S4}
+assert len(cosets_of_D4) == 3
+for g in S4:
+    for a in S4:
+        fixes = left_coset(after(g, a), D4) == left_coset(a, D4)
+        assert fixes == (key(g) in {key(after(a, h, a ** -1)) for h in D4})
+in_a_conjugate = {key(after(a, h, a ** -1)) for a in S4 for h in D4}
+fixes_no_coset = {key(g) for g in S4 if all(left_coset(after(g, a), D4) != left_coset(a, D4) for a in S4)}
+assert fixes_no_coset == {key(g) for g in S4} - in_a_conjugate and len(fixes_no_coset) == 8
+done("x.grp.actions.orbit-stabiliser.07 (one instance of the remark on cosets only)")
+
+# --- x.grp.actions.orbit-stabiliser.08 (instances only) ----------------------------
+# H x K acts on G by (h, k) . g = h g k^{-1}; the orbit of e is HK, its stabiliser is {(h, h) : h in H n K}.
+S3_in_S4 = [g for g in S4 if g(3) == 3]
+V = elements(PermutationGroup([perm([[0, 1]], 4), perm([[2, 3]], 4)]))
+e4 = perm([], 4)
+for Hs, Ks, meet, size in ((D4, S3_in_S4, 2, 24), (V, S3_in_S4, 2, 12), (V, D4, 2, 16)):
+    act = lambda hk, g: after(hk[0], g, hk[1] ** -1)
+    pairs = [(h, k) for h in Hs for k in Ks]
+    for (h, k) in pairs:                               # the two axioms, on every pair and a few points
+        for (h2, k2) in pairs[:7]:
+            for g in S4[:5]:
+                assert act((after(h, h2), after(k, k2)), g) == act((h, k), act((h2, k2), g))
+    assert all(act((e4, e4), g) == g for g in S4)
+    HK = {key(after(h, k)) for h in Hs for k in Ks}
+    both = {key(h) for h in Hs} & {key(k) for k in Ks}
+    assert {key(act(hk, e4)) for hk in pairs} == HK
+    stab = [(h, k) for (h, k) in pairs if act((h, k), e4) == e4]
+    assert {(key(h), key(k)) for (h, k) in stab} == {(x, x) for x in both}
+    assert len(both) == meet and len(HK) == size
+    assert len(Hs) * len(Ks) == len(HK) * len(both)    # statement 2 for this action: the product formula
+    assert len({left_coset(h, Ks) for h in Hs}) == len(Hs) // len(both)   # part (a) of the exercise
+# in the second instance HK is not a subgroup, and the count still holds
+VK = {key(after(h, k)) for h in V for k in S3_in_S4}
+assert any(key(after(Permutation(list(x)), Permutation(list(y)))) not in VK for x in VK for y in VK)
+done("x.grp.actions.orbit-stabiliser.08 (instances of the two actions only)")
 
 # --- x.grp.actions.orbit-stabiliser.13 --------------------------------------------
 S5 = elements(PermutationGroup([perm([[0, 1, 2, 3, 4]], 5), perm([[0, 1]], 5)]))

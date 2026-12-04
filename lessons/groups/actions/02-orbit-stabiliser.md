@@ -9,11 +9,15 @@ assumes:
   - id: grp.foundations.subgroup
     reason: The proof that a stabiliser is a subgroup checks the three conditions of the subgroup test.
   - id: grp.cosets.coset
-    reason: Proof A uses the criterion for two left cosets to be equal; Proof B uses that a left coset of a finite subgroup has as many elements as the subgroup.
+    reason: Proof A uses the criterion for two left cosets to be equal. Proof B uses only the definition of a left coset. The solution of Exercise 8 uses that distinct left cosets are disjoint and of equal size.
   - id: grp.cosets.index
     reason: The theorem is stated with the index of the stabiliser.
   - id: grp.cosets.lagrange
     reason: Proof A turns the index of the stabiliser into a quotient of orders when the group is finite. Proof B does not use it.
+  - id: grp.cosets.normal-subgroup
+    reason: The proposition on stabilisers along an orbit is stated with conjugate subgroups and normal subgroups, and its proof uses that a normal subgroup equals each of its conjugates.
+  - id: grp.cosets.normaliser
+    reason: The false statement that points in one orbit have the same stabiliser says when a conjugate of a subgroup equals it, in terms of normalising. The solution of Exercise 9 uses the normaliser of a subgroup.
 techniques: [tech.let-the-group-act, tech.fibres-are-cosets, tech.count-two-ways, tech.orbit-sizes-divide-the-order]
 connections:
   - from: grp.cosets.lagrange
@@ -35,10 +39,10 @@ connections:
   - from: grp.cosets.product-formula
     rel: specialises
     to: grp.actions.orbit-stabiliser
-    reason: Exercise 8 obtains |HK| = |H||K| / |H ∩ K| from H acting on the left cosets of K.
+    reason: 'For finite subgroups H and K of G, let the group H × K act on G by (h, k)·g = h g k^{-1}. The orbit of e is HK and its stabiliser is the set of pairs (h, h) with h in H ∩ K, so statement 2 of the theorem reads |H||K| = |HK| |H ∩ K|. Exercise 8 reaches the same formula by another action.'
 checks:
   scripts: [checks/orbit_stabiliser.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 18, open: 0, note: "one attacker, given only this file: 2 errors, 1 gap, 5 unclear, 10 nits; all 18 accepted and answered; the changed units are not yet re-examined"}
 ---
 
 # Orbits, stabilisers and the orbit–stabiliser theorem
@@ -47,7 +51,7 @@ Throughout, $G$ is a group with identity $e$, and $G$ acts on a set $X$ on the l
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-square-vertices-and-two-subsets check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-square-vertices-and-two-subsets check=attacked,script -->
 **Two actions, counted the same way.**
 
 *Case 1: the symmetries of a square, acting on its corners.* Label the corners of a square $1, 2, 3, 4$ anticlockwise. The square has eight symmetries. Write each as a permutation of the corners: $r = (1\,2\,3\,4)$ is the quarter turn anticlockwise and $s = (2\,4)$ is the reflection in the diagonal through corners $1$ and $3$. The eight symmetries are
@@ -170,7 +174,7 @@ The last step holds because $h^{-1} g = k$ with $k \in G_x$ is the same as $g = 
 
 *Idea.* Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So "which coset" and "which point" carry the same information.
 
-Write $H = G_x$, a subgroup by [[grp.actions.stabiliser]]. For $g, h \in G$, the lemma [[grp.actions.transporter-is-coset]] gives $g \cdot x = h \cdot x$ if and only if $g \in hH$, and $g \in hH$ if and only if $gH = hH$, because two left cosets are equal as soon as they share an element ([[grp.cosets.coset]]). So
+Write $H = G_x$, a subgroup by [[grp.actions.stabiliser]]. For $g, h \in G$, the lemma [[grp.actions.transporter-is-coset]] gives $g \cdot x = h \cdot x$ if and only if $g \in hH$, and $g \in hH$ if and only if $gH = hH$, because two left cosets are equal as soon as they share an element ([[grp.cosets.coset]]) and, conversely, if $gH = hH$ then $g = ge \in gH = hH$. So
 
 $$gH = hH \iff g \cdot x = h \cdot x . \qquad (\ast)$$
 
@@ -213,7 +217,7 @@ No proof of this theorem by a different idea is known to the writer of this less
 <!-- unit: kind=proof id=grp.actions.stabilisers-conjugate.proof-move-the-condition of=grp.actions.stabilisers-conjugate check=attacked -->
 **Proof that $G_{g \cdot x} = g G_x g^{-1}$.**
 
-*Idea.* An element $h$ fixes $g \cdot x$ exactly when "undo $g$, apply $h$... " read from the right, that is $g^{-1} h g$, fixes $x$.
+*Idea.* An element $h$ fixes $g \cdot x$ exactly when $g^{-1} h g$ (apply $g$, then $h$, then undo $g$) fixes $x$.
 
 Let $h \in G$. Then
 
@@ -228,21 +232,27 @@ For the consequences: the map $k \mapsto g k g^{-1}$ is a bijection from $G_x$ t
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-cube-rotations check=script -->
-**Example (the rotations of a cube).** Let $G$ be the group of rotations of space that carry a cube to itself. How many are there? Let $G$ act on the set of the six faces.
+<!-- unit: kind=example id=grp.actions.eg-cube-rotations check=attacked,script -->
+**Example (the rotations of a cube).** Let $G$ be the set of rotations of space that carry a cube to itself, the identity included. How many are there?
+
+*$G$ is a group, and its elements fix the centre.* Two facts of geometry are taken as known: a rotation of space other than the identity fixes exactly the points of its axis, and the composite of two rotations about axes through one point is the identity or a rotation about an axis through that point. A rotation carries the centroid of a finite set of points to the centroid of their images. A rotation in $G$ permutes the eight vertices of the cube, so it fixes their centroid, the centre $O$ of the cube; likewise, if it carries a face to itself, it fixes the centroid of the four corners of that face, which is the centre of the face. So every element of $G$ other than the identity is a rotation about an axis through $O$. By the second fact, the composite of two elements of $G$ is a rotation or the identity, and it carries the cube to itself; the inverse of an element of $G$ also carries the cube to itself. So $G$ is a group under composition. Let $G$ act on the set of the six faces.
 
 *The orbit of a face.* A quarter turn about the axis through the centres of two opposite faces moves each of the other four faces to the next one round. Starting from the top face, a quarter turn about a horizontal axis through face centres carries it to a side face, a half turn about that axis carries it to the bottom face, and quarter turns about the vertical axis carry that side face to each of the other side faces. So the orbit of the top face is all six faces.
 
-*The stabiliser of a face.* A rotation in $G$ fixes the centre $O$ of the cube. If it also carries the top face to itself, it fixes the centre $C$ of that face. A rotation of space other than the identity fixes exactly the points of its axis, so a rotation fixing the two points $O$ and $C$ is the identity or a rotation about the line $OC$. Such a rotation carries the top face, a square in a plane perpendicular to $OC$ with centre $C$, to itself, so its angle is a multiple of a quarter turn. All four of those rotations do carry the cube to itself. So the stabiliser of the top face has exactly $4$ elements.
+*The stabiliser of a face.* A rotation in $G$ fixes the centre $O$ of the cube. If it also carries the top face to itself, it fixes the centre $C$ of that face. Both were shown above. A rotation of space other than the identity fixes exactly the points of its axis, so a rotation fixing the two points $O$ and $C$ is the identity or a rotation about the line $OC$. Such a rotation carries the top face, a square in a plane perpendicular to $OC$ with centre $C$, to itself, so its angle is a multiple of a quarter turn. All four of those rotations do carry the cube to itself. So the stabiliser of the top face has exactly $4$ elements.
 
 By [[grp.actions.orbit-stabiliser]], $|G| = 6 \times 4 = 24$.
 
-The same group acts on the $8$ vertices and on the $12$ edges, and the theorem must give $24$ each time. It does: the stabiliser of a vertex consists of the $3$ rotations about the long diagonal through it ($8 \times 3 = 24$), and the stabiliser of an edge consists of the identity and the half turn about the axis through its midpoint and the midpoint of the opposite edge ($12 \times 2 = 24$).
+The same group acts on the $8$ vertices and on the $12$ edges. Now that $|G| = 24$ is known, the theorem gives the size of an orbit from the size of a stabiliser, and that shows each of these two actions is transitive. Place the cube with its vertices at the eight points $(\pm 1, \pm 1, \pm 1)$, so that $O$ is the origin.
 
-<!-- unit: kind=example id=grp.actions.eg-grid-under-quarter-turns check=script -->
+*Vertices.* A rotation in $G$ fixing a vertex $v$ fixes $O$ and $v$, so it is the identity or a rotation about the long diagonal through $v$. It permutes the three edges that meet at $v$, and these are spaced a third of a turn apart round that diagonal, so its angle is a multiple of a third of a turn. All three such rotations carry the cube to itself: for $v = (1, 1, 1)$ the third of a turn is the map $(a, b, c) \mapsto (c, a, b)$. So the stabiliser of a vertex has $3$ elements, and by [[grp.actions.orbit-stabiliser]] its orbit has $24 / 3 = 8$ elements: all the vertices.
+
+*Edges.* A rotation in $G$ carrying an edge to itself permutes the two ends of the edge, so it fixes their midpoint $M$ as well as $O$. So it is the identity or a rotation about the line $OM$. The edge is a segment through $M$ perpendicular to $OM$, and a rotation about $OM$ carries such a segment to itself only when its angle is a multiple of a half turn. The half turn about $OM$ does carry the cube to itself: for the edge joining $(1, 1, 1)$ to $(1, 1, -1)$, whose midpoint is $(1, 1, 0)$, it is the map $(a, b, c) \mapsto (b, a, -c)$. So the stabiliser of an edge has $2$ elements, and its orbit has $24 / 2 = 12$ elements: all the edges.
+
+<!-- unit: kind=example id=grp.actions.eg-grid-under-quarter-turns check=attacked,script -->
 **Example (an action with orbits of different sizes).** Let $C_4 = \langle r \rangle$ act on the nine cells of a $3 \times 3$ grid, $r$ acting as a quarter turn about the centre. There are three orbits: the centre cell alone, the four corner cells, and the four cells in the middle of the sides. The stabiliser of the centre cell is all of $C_4$ ($1 \times 4 = 4$) and the stabiliser of any other cell is trivial ($4 \times 1 = 4$). The orbit sizes $1, 4, 4$ add up to $9$, the number of cells, and each divides $4$, the order of the group.
 
-<!-- unit: kind=example id=grp.actions.eg-conjugation-in-s4 check=script -->
+<!-- unit: kind=example id=grp.actions.eg-conjugation-in-s4 check=attacked,script -->
 **Example (conjugation: orbits are conjugacy classes).** A group acts on itself by $g \cdot x = g x g^{-1}$. The orbit of $x$ is its conjugacy class and the stabiliser of $x$ is its centraliser $C_G(x)$, the set of elements commuting with $x$ ([[grp.cosets.centraliser]]). So the size of a conjugacy class is the index of a centraliser. In $S_4$ the class of the transposition $(1\,2)$ consists of the six transpositions, so the centraliser of $(1\,2)$ has $24 / 6 = 4$ elements; they are $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$. This is developed in [[grp.actions.class-equation]].
 
 <!-- unit: kind=example id=grp.actions.eg-translations-of-the-line check=attacked -->
@@ -266,7 +276,7 @@ The same group acts on the $8$ vertices and on the $12$ edges, and the theorem m
 
 *Where the argument fails.* The orbits partition $X$, so their sizes add up to $|X|$. Nothing makes them equal, so nothing makes them divide the total.
 
-<!-- unit: kind=false-statement id=grp.actions.false-same-orbit-same-stabiliser check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-same-orbit-same-stabiliser check=attacked,script -->
 **False: "points in the same orbit have the same stabiliser."**
 
 *Why it is tempting.* They have stabilisers of the same order, and in many first examples (any abelian group) the stabilisers are equal.
@@ -284,14 +294,14 @@ The same group acts on the $8$ vertices and on the $12$ edges, and the theorem m
 
 *Where the argument fails.* The stabiliser of $x$ determines the orbit of $x$ only up to a bijection that respects the action, by Proof A. It does not say where in $X$ the orbit sits.
 
-<!-- unit: kind=false-statement id=grp.actions.false-monoid-orbit-stabiliser check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-monoid-orbit-stabiliser check=attacked,script -->
 **False: "the orbit–stabiliser count holds when a monoid acts" (the hypothesis that $G$ has inverses, dropped).**
 
 *Why it is tempting.* The definitions of action, orbit and stabiliser make sense for a monoid, and the statement mentions no inverses.
 
 *Witness.* Let $X$ have three elements $p, q, r$, and let $M$ consist of three maps from $X$ to $X$: the identity map, the constant map $c_q$ with value $q$, and the constant map $c_r$ with value $r$. A composite of two of these is again one of them, so $M$ is a monoid under composition, with three elements, acting on $X$. The orbit of $q$ is the set with elements $q$ and $r$, of size $2$. The elements of $M$ fixing $q$ are the identity and $c_q$, so the stabiliser has size $2$. But $2 \times 2 = 4 \ne 3$, and $2$ does not even divide $3$.
 
-*Where the argument fails.* The lemma [[grp.actions.transporter-is-coset]] acts by $h^{-1}$. Without inverses, the elements carrying $x$ to $y$ need not form a translate of the stabiliser: here one element carries $q$ to $r$, while two carry $q$ to $q$.
+*Where the argument fails.* At both places where Proof B uses an inverse. Write $\mathrm{id}$ for the identity map and $M_q = \lbrace \mathrm{id}, c_q \rbrace$ for the stabiliser of $q$. The lemma [[grp.actions.transporter-is-coset]] acts by $h^{-1}$, and its conclusion fails here for $h = c_q$: the identity carries $q$ to $c_q \cdot q = q$ but does not lie in $c_q M_q = \lbrace c_q \circ \mathrm{id},\ c_q \circ c_q \rbrace = \lbrace c_q \rbrace$. Proof B then cancels $h$ from $hk = hk'$, and that fails here for $h = c_r$: $c_r \circ \mathrm{id} = c_r \circ c_q = c_r$, so the translate $c_r M_q = \lbrace c_r \rbrace$ has one element although $M_q$ has two. So the piles are unequal: two elements carry $q$ to $q$ and one carries $q$ to $r$.
 
 ## Exercises
 
@@ -309,9 +319,9 @@ The same group acts on the $8$ vertices and on the $12$ edges, and the theorem m
 
 *Check.* $12 \times 2 = 24 = |S_4|$, as [[grp.actions.orbit-stabiliser]] requires.
 
-**Techniques.** [[tech.let-the-group-act]].
+**Techniques.** None from the registry. The action is given in the statement, and the orbit and the stabiliser are read off from their definitions.
 
-**Where else.** The same count with ordered $k$-tuples of distinct elements gives $|S_n| = n(n-1)\cdots(n-k+1) \cdot |S_{n-k}|$; see [[grp.permutations.primitive-group]] for actions on tuples.
+**Where else.** The same count with ordered $k$-tuples of distinct elements gives $|S_n| = n(n-1)\cdots(n-k+1) \cdot |S_{n-k}|$, and with ordered bases in place of tuples it gives the order of a general linear group ([[grp.linear.order-of-gl]]). An action that is transitive on the ordered $k$-tuples of distinct points is called $k$-transitive, so this exercise shows that $S_4$ is $2$-transitive on four points; multiply transitive actions belong to the cluster on permutation groups.
 
 </details>
 
@@ -337,14 +347,14 @@ Place the vertices at angles $0^\circ, 60^\circ, \dots, 300^\circ$ on a circle. 
 
 In each part, the stabiliser was found by computing its order from the theorem first and then exhibiting that many symmetries that fix the object.
 
-**Techniques.** [[tech.let-the-group-act]], [[tech.orbit-sizes-divide-the-order]].
+**Techniques.** None from the registry. The actions are given in the statement, and the order of each stabiliser is taken from [[grp.actions.orbit-stabiliser]] before its elements are found.
 
 **Where else.** The stabilisers in (b) and (c) are subgroups of index $3$ and $2$; the action on their cosets is the same as the action on the diagonals and on the triangles, by [[grp.actions.transitive-is-coset-action]]. The data sheet of the dihedral groups is [[grp.zoo.dn]].
 
 </details>
 
 <!-- unit: kind=exercise id=x.grp.actions.orbit-stabiliser.03 form=compute marking=rule level=2 check=attacked -->
-**Exercise 3.** A regular dodecahedron has $12$ faces, each a regular pentagon, and $20$ vertices; three faces meet at each vertex. Take as known that for any two faces some rotation of space carries the solid to itself and the first face to the second, and that a rotation by a fifth of a turn about the axis through the centre of the solid and the centre of a face carries the solid to itself.
+**Exercise 3.** A regular dodecahedron has $12$ faces, each a regular pentagon, and $20$ vertices; three faces meet at each vertex. Take as known that for any two faces some rotation of space carries the solid to itself and the first face to the second, and that a rotation by a fifth of a turn about the axis through the centre of the solid and the centre of any face carries the solid to itself.
 
 (a) How many rotations of space carry the dodecahedron to itself?
 (b) Without assuming anything further about the solid, find the size of the orbit of a vertex under these rotations.
@@ -354,13 +364,13 @@ In each part, the stabiliser was found by computing its order from the theorem f
 
 **Answer.** (a) $60$. (b) $20$: the rotations act transitively on the vertices.
 
-(a) Let $G$ be the group of rotations carrying the solid to itself, acting on the $12$ faces. The orbit of a face is all $12$ faces, by what we were told. A rotation in $G$ carrying a face $F$ to itself fixes the centre $O$ of the solid and the centre $C$ of $F$, so it is the identity or a rotation about the line $OC$, because a rotation other than the identity fixes only the points of its axis. It carries the regular pentagon $F$, which lies in a plane perpendicular to $OC$ with centre $C$, to itself, so its angle is a multiple of a fifth of a turn. All five such rotations lie in $G$, by what we were told. So $|G_F| = 5$ and $|G| = 12 \times 5 = 60$.
+(a) Let $G$ be the set of rotations of space carrying the solid to itself, the identity included. A rotation carries the centroid of a finite set of points to the centroid of their images. A rotation in $G$ permutes the $20$ vertices, so it fixes their centroid, the centre $O$ of the solid; likewise, if it carries a face to itself, it fixes the centroid of the five corners of that face, which is the centre of the face. The composite of two rotations about axes through $O$ is the identity or a rotation about an axis through $O$ (a fact of geometry, taken as known), so the composite of two elements of $G$ is in $G$, and so is the inverse of an element of $G$. So $G$ is a group. Let it act on the $12$ faces. The orbit of a face is all $12$ faces, by what we were told. A rotation in $G$ carrying a face $F$ to itself fixes $O$ and the centre $C$ of $F$, so it is the identity or a rotation about the line $OC$, because a rotation other than the identity fixes only the points of its axis. It carries the regular pentagon $F$, which lies in a plane perpendicular to $OC$ with centre $C$, to itself, so its angle is a multiple of a fifth of a turn. All five such rotations lie in $G$, by what we were told. So $|G_F| = 5$ and $|G| = 12 \times 5 = 60$.
 
-(b) Let $v$ be a vertex. A rotation in $G$ fixing $v$ fixes $O$ and $v$, so it is the identity or a rotation about the line $Ov$. It permutes the three faces that meet at $v$. If it carries one of those three faces to itself then it fixes the centre of that face, which is not on the line $Ov$, so it is the identity. Hence two different elements $g, h$ of $G_v$ carry a given one of the three faces to different faces: if they carried it to the same face, $h^{-1} g$ would carry it to itself, so $h^{-1} g$ would be the identity. So $|G_v| \le 3$. By [[grp.actions.orbit-stabiliser]], $|G \cdot v| = 60 / |G_v| \ge 20$. There are only $20$ vertices. So the orbit of $v$ is the set of all $20$ vertices and $|G_v| = 3$.
+(b) Let $v$ be a vertex. A rotation in $G$ fixing $v$ fixes $O$ and $v$, so it is the identity or a rotation about the line $Ov$. It permutes the three faces that meet at $v$. If it carries one of those three faces to itself then it fixes the centre of that face. That centre is not on the line $Ov$: the line meets the plane of the face only at $v$, because $O$ is not in that plane, and the centre of the face is not $v$. A rotation about the line $Ov$ that fixes a point off that line is the identity. Hence two different elements $g, h$ of $G_v$ carry a given one of the three faces to different faces: if they carried it to the same face, $h^{-1} g$ would carry it to itself, so $h^{-1} g$ would be the identity. So $|G_v| \le 3$. By [[grp.actions.orbit-stabiliser]], $|G \cdot v| = 60 / |G_v| \ge 20$. There are only $20$ vertices. So the orbit of $v$ is the set of all $20$ vertices and $|G_v| = 3$.
 
 The count in (b) proved transitivity on vertices without constructing a single rotation: the orbit was too large to be anything but everything.
 
-**Techniques.** [[tech.let-the-group-act]], [[tech.count-two-ways]].
+**Techniques.** [[tech.let-the-group-act]].
 
 **Where else.** The same squeeze (an orbit whose size is forced from below by a bound on the stabiliser) appears in [[grp.sylow.simple-of-order-60]], where this group is identified with $A_5$, and in [[grp.linear.finite-subgroups-of-so3]].
 
@@ -399,7 +409,7 @@ The count in (b) proved transitivity on vertices without constructing a single r
 
 *What is true.* $H \cdot x \subseteq G \cdot x$, the size of $H \cdot x$ divides $|H|$, and the size of $G \cdot x$ divides $|G|$. The orbit $G \cdot x$ is a union of orbits of $H$, and those need not have equal sizes.
 
-**Techniques.** [[tech.let-the-group-act]].
+**Techniques.** None from the registry. The statement is settled by a witness, found by computing one orbit of $G$ and one orbit of $H$.
 
 **Where else.** Restricting an action to a subgroup and seeing how an orbit breaks up is the method of [[grp.sylow.conjugacy]] and of [[grp.permutations.class-splitting-in-an]].
 
@@ -445,9 +455,9 @@ So $\sum_{g \in G} f(g) = |G|$. Suppose every element of $G$ fixed at least one 
 
 *Packaging.* Contradiction, resting on a count of one set in two ways.
 
-**Techniques.** [[tech.count-two-ways]], [[tech.let-the-group-act]].
+**Techniques.** [[tech.count-two-ways]].
 
-**Where else.** The same count of pairs $(g, x)$, without the assumption of transitivity, is the proof of [[grp.actions.orbit-counting]]. Exercise 9 is this statement for the action on the conjugates of a subgroup, proved another way.
+**Where else.** The same count of pairs $(g, x)$, without the assumption of transitivity, is the proof of [[grp.actions.orbit-counting]]. Exercise 9 is this statement for the action of $G$ on the left cosets of $H$ by left multiplication, proved another way: an element $g$ fixes the coset $aH$ exactly when $g \in aHa^{-1}$, and there are at least two cosets because $H \ne G$.
 
 </details>
 
@@ -470,7 +480,7 @@ Note that $HK$ need not be a subgroup; the count holds regardless.
 
 **Techniques.** [[tech.let-the-group-act]].
 
-**Where else.** This is a second proof of [[grp.cosets.product-formula]]. Letting a subgroup act on the cosets of another is how [[grp.sylow.conjugacy]] is proved, and letting $H \times K$ act on $G$ leads to double cosets.
+**Where else.** This is a second proof of [[grp.cosets.product-formula]]. Letting a subgroup act on the cosets of another is how [[grp.sylow.conjugacy]] is proved. Letting the group $H \times K$ act on $G$ by $(h, k) \cdot g = h g k^{-1}$ gives the formula in one step: the orbit of $e$ is $HK$ and its stabiliser is $\lbrace (h, h) : h \in H \cap K \rbrace$, so [[grp.actions.orbit-stabiliser]] reads $|H| \cdot |K| = |HK| \cdot |H \cap K|$. The other orbits of that action are the double cosets $HgK$.
 
 </details>
 
@@ -488,9 +498,9 @@ $$1 + [G : H] \cdot (|H| - 1) = 1 + |G| - [G : H]$$
 
 elements. Because $H \ne G$ we have $[G : H] \ge 2$, so this is at most $|G| - 1$. Some element of $G$ is therefore missed. $\blacksquare$
 
-**Techniques.** [[tech.let-the-group-act]], [[tech.count-two-ways]].
+**Techniques.** [[tech.let-the-group-act]].
 
-**Where else.** Counting conjugates as the index of a normaliser is the first step of [[grp.sylow.counting]]. For infinite groups the statement fails: every invertible complex matrix is conjugate to an upper triangular one, so $GL_n(\mathbb{C})$ is the union of the conjugates of a proper subgroup.
+**Where else.** Counting conjugates as the index of a normaliser is the first step of [[grp.sylow.counting]]. For infinite groups the statement fails: every invertible complex matrix is conjugate to an upper triangular one, so for $n \ge 2$ the group $GL_n(\mathbb{C})$ is the union of the conjugates of a proper subgroup, the invertible upper triangular matrices.
 
 </details>
 
@@ -514,7 +524,7 @@ Step (3) replaces $hg$ by $gh$, which is justified only when $h$ and $g$ commute
 
 The argument is correct when $G$ is abelian, and then it proves a true statement (Exercise 15). In general the correct conclusion is $G_y = g G_x g^{-1}$, by [[grp.actions.stabilisers-conjugate]].
 
-**Techniques.** [[tech.let-the-group-act]].
+**Techniques.** None from the registry. Each step is tested against the axioms of an action and the hypotheses.
 
 **Where else.** The same slip, commuting two elements without warrant, is the flaw to look for in any argument that concludes two conjugate objects are equal; compare [[grp.cosets.normal-subgroup]], where $gH = Hg$ is a condition and not a law.
 
@@ -523,24 +533,24 @@ The argument is correct when $G$ is abelian, and then it proves a true statement
 <!-- unit: kind=exercise id=x.grp.actions.orbit-stabiliser.11 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 11.** Let $H = G_x$. The lines below, put in the right order, prove that the rule $gH \mapsto g \cdot x$ is well defined and injective on the set of left cosets of $H$. One line does not belong to the proof. Give the order and name the line that does not belong.
 
-- **A.** $h^{-1} \cdot (g \cdot x) = x$ if and only if $g \cdot x = h \cdot x$: act by $h$ in one direction and by $h^{-1}$ in the other.
+- **A.** That equation, $h^{-1} \cdot (g \cdot x) = x$, holds if and only if $g \cdot x = h \cdot x$: act by $h$ on both sides in one direction and by $h^{-1}$ in the other.
 - **B.** So $gH = hH$ if and only if $g \cdot x = h \cdot x$.
-- **C.** $gH = hH$ if and only if $h^{-1} g \in H$.
+- **C.** Let $g, h \in G$. Then $gH = hH$ if and only if $h^{-1} g \in H$.
 - **D.** Since $H$ is normal in $G$, $gH = Hg$.
-- **E.** Read from left to right, this says the rule is well defined; read from right to left, it says the rule is injective.
-- **F.** $h^{-1} g \in H$ if and only if $(h^{-1} g) \cdot x = x$, by the definition of the stabiliser.
-- **G.** $(h^{-1} g) \cdot x = x$ if and only if $h^{-1} \cdot (g \cdot x) = x$, by the second axiom of an action.
+- **E.** Read from left to right, the equivalence just stated says the rule is well defined: equal cosets give equal points. Read from right to left, it says the rule is injective: equal points come from equal cosets.
+- **F.** That condition, $h^{-1} g \in H$, holds if and only if $(h^{-1} g) \cdot x = x$, by the definition of the stabiliser.
+- **G.** That equation, $(h^{-1} g) \cdot x = x$, holds if and only if $h^{-1} \cdot (g \cdot x) = x$, by the second axiom of an action.
 
 <details>
 <summary>Solution</summary>
 
 **Answer.** C, F, G, A, B, E. Line D does not belong.
 
-C is the criterion for two left cosets to be equal ([[grp.cosets.coset]]). F, G and A each rewrite the condition, ending at $g \cdot x = h \cdot x$. B joins the chain, and E reads off the two conclusions. Line D is not needed, and it is not true in general: a stabiliser need not be normal (the stabiliser of $1$ in $S_3$ acting on three points is not).
+C comes first: it introduces $g$ and $h$, and it is the criterion for two left cosets to be equal ([[grp.cosets.coset]]). Each of F, G and A starts from the condition that the line before it reaches, so they can follow only in that order: F starts from $h^{-1} g \in H$, where C ends; G starts from $(h^{-1} g) \cdot x = x$, where F ends; A starts from $h^{-1} \cdot (g \cdot x) = x$, where G ends. B joins the chain from $gH = hH$ to $g \cdot x = h \cdot x$, and E reads the two conclusions off B. Line D is not needed, and it is not true in general: a stabiliser need not be normal (the stabiliser of $1$ in $S_3$ acting on three points is not).
 
 **Techniques.** [[tech.fibres-are-cosets]].
 
-**Where else.** The same chain, with a kernel in place of a stabiliser, shows that the map induced on a quotient group is well defined and injective in [[grp.homs.first-isomorphism]]. There the subgroup is normal; here it need not be, which is why the theorem gives a bijection of sets and not an isomorphism of groups.
+**Where else.** The same chain, with a kernel in place of a stabiliser, shows that the map induced on a quotient group is well defined and injective in [[grp.homs.first-isomorphism]]. There the image is a group and the kernel is normal, so the bijection is an isomorphism of groups. Here the orbit is only a set, and the stabiliser need not be normal, so the theorem gives a bijection of sets that respects the action.
 
 </details>
 
@@ -556,9 +566,9 @@ C is the criterion for two left cosets to be equal ([[grp.cosets.coset]]). F, G 
 
 The equality before it, $g^{-1} \cdot (g \cdot x) = (g^{-1} g) \cdot x$, is the second axiom of an action read from right to left. The equality after it holds because $g^{-1} g = e$ in the group. The first equality of the line, $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x)$, uses the hypothesis $g \cdot x = x$.
 
-**Techniques.** [[tech.let-the-group-act]].
+**Techniques.** None from the registry. The step is the second axiom of an action, applied to $g^{-1}$ and $g$.
 
-**Where else.** Inserting $g^{-1} g$ so that a hypothesis about $g$ can be used is the step that fails for monoid actions; see [[grp.actions.false-monoid-orbit-stabiliser]].
+**Where else.** Acting by $g^{-1}$ to undo $g$ is also the symmetric step of [[grp.actions.orbits-partition.proof-check-equivalence]] and the first step of [[grp.actions.transporter-is-coset.proof-translate-back]]. Acting by an inverse is what is unavailable for monoid actions; see [[grp.actions.false-monoid-orbit-stabiliser]].
 
 </details>
 
@@ -597,7 +607,7 @@ Each of $(1\,2)$, $(3\,4)$ and $(1\,3)(2\,4)$ commutes with $\tau$: the first tw
 
 (c) By [[grp.actions.orbit-stabiliser]], $|GL_2(\mathbb{F}_p)| = (p^2 - 1) \cdot p(p - 1) = (p^2 - 1)(p^2 - p)$.
 
-(d) *Conjecture.* $|GL_n(\mathbb{F}_p)| = (p^n - 1)(p^n - p)(p^n - p^2) \cdots (p^n - p^{n-1})$.
+(d) *Conjecture.* For $n = 3$: $|GL_3(\mathbb{F}_p)| = (p^3 - 1)(p^3 - p)(p^3 - p^2)$. In general: $|GL_n(\mathbb{F}_p)| = (p^n - 1)(p^n - p)(p^n - p^2) \cdots (p^n - p^{n-1})$. The proof below covers both.
 
 *Proof, by induction on $n$.* For $n = 1$ the group is the set of non-zero scalars, of order $p - 1$. Let $n \ge 2$. As in (a), the orbit of $e_1$ under $GL_n(\mathbb{F}_p)$ is the set of non-zero vectors, of size $p^n - 1$: any non-zero vector extends to a basis. As in (b), a matrix fixes $e_1$ when its first column is $e_1$; write it in blocks, with first row $1, b$ where $b$ is a row of length $n - 1$, and below that $0, A$ where $A$ is an $(n-1) \times (n-1)$ matrix. Its determinant is $\det A$, so it is invertible exactly when $A \in GL_{n-1}(\mathbb{F}_p)$. So the stabiliser has order $p^{n-1} \cdot |GL_{n-1}(\mathbb{F}_p)|$, and
 
@@ -624,7 +634,7 @@ $$|GL_n(\mathbb{F}_p)| = (p^n - 1) \cdot p^{n-1} \cdot \prod_{i=0}^{n-2} (p^{n-1
 
 (b) Fix $x \in X$. The action is transitive, so every point of $X$ is in the orbit of $x$, and by (a) every point has stabiliser $G_x$. So each element of $G_x$ fixes every point of $X$, and by hypothesis $G_x = \lbrace e \rbrace$. Hence the stabiliser of every point is trivial: only the identity fixes any point. If $G$ is finite, [[grp.actions.orbit-stabiliser]] gives $|X| = |G \cdot x| = |G| / |G_x| = |G|$. $\blacksquare$
 
-**Techniques.** [[tech.let-the-group-act]].
+**Techniques.** None from the registry. The action is given in the statement, and the solution applies [[grp.actions.stabilisers-conjugate]] and [[grp.actions.orbit-stabiliser]] to it.
 
 **Where else.** An action that is transitive with trivial stabilisers is called regular; the action of any group on itself by left multiplication is regular, which is [[grp.permutations.cayley]]. Part (b) says that a transitive abelian permutation group is regular.
 
@@ -659,17 +669,20 @@ So the finite groups with exactly three conjugacy classes are $C_3$ and $S_3$. $
 
 ## Techniques in this lesson
 
-**[[tech.let-the-group-act]]: choose a set for the group to act on, and read off an orbit and a stabiliser.** The theorem turns a question about a group into a question about one orbit and one stabiliser, so the work is in choosing the set. Used here on faces of a solid (the cube example, Exercise 3), on cosets of another subgroup (Exercise 8), on subgroups by conjugation (Exercise 9), on the group itself by conjugation (Exercises 13 and 16) and on vectors (Exercise 14). Where else: on the cosets of a subgroup to produce a homomorphism to a symmetric group ([[grp.actions.n-factorial]]); on the set of Sylow subgroups ([[grp.sylow.conjugacy]]); on tuples of group elements to find an element of prime order ([[grp.actions.cauchy]]).
+**[[tech.let-the-group-act]]: choose a set for the group to act on, and read off an orbit and a stabiliser.** The theorem turns a question about a group into a question about one orbit and one stabiliser, so the work is in choosing the set. Used here on the faces, vertices and edges of a solid (the cube example, Exercise 3), on cosets of another subgroup (Exercise 8), on subgroups by conjugation (Exercise 9), on the group itself by conjugation (Exercises 13 and 16) and on vectors (Exercise 14, where the statement gives the action for $2 \times 2$ matrices and part (d) carries it to $n \times n$ matrices). It is not counted for Exercises 1, 2, 5, 7 and 15, where the statement gives the action and nothing has to be chosen. Where else: on the cosets of a subgroup to produce a homomorphism to a symmetric group ([[grp.actions.n-factorial]]); on the set of Sylow subgroups ([[grp.sylow.conjugacy]]); on tuples of group elements to find an element of prime order ([[grp.actions.cauchy]]).
 
-**[[tech.fibres-are-cosets]]: the elements with a given effect form a coset.** If a map out of $G$ is compatible with multiplication, the set of elements with a given image is a coset of the set of elements with trivial effect. Used here as the lemma [[grp.actions.transporter-is-coset]] and in both proofs of the theorem. Where else: the fibres of a homomorphism are the cosets of its kernel ([[grp.homs.first-isomorphism]]); the solutions of a linear equation form a translate of the solutions of the homogeneous equation.
+**[[tech.fibres-are-cosets]]: the elements with a given effect form a coset.** If a map out of $G$ is compatible with multiplication, the set of elements with a given image is a coset of the set of elements with trivial effect. Used here as the lemma [[grp.actions.transporter-is-coset]], in both proofs of the theorem, and in Exercise 11 (the chain of equivalences behind Proof A, put in order). Where else: the fibres of a homomorphism are the cosets of its kernel ([[grp.homs.first-isomorphism]]); the solutions of a linear equation form a translate of the solutions of the homogeneous equation.
 
-**[[tech.count-two-ways]]: count one finite set in two ways.** Used here in Proof B (the elements of $G$, sorted by where they send $x$), in Exercise 7 (pairs $(g, x)$ with $g \cdot x = x$), and in Exercise 9 (an upper bound for a union). Where else: [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]]; Wielandt's proof of [[grp.sylow.existence]].
+**[[tech.count-two-ways]]: count one finite set in two ways.** Used here in Proof B (the elements of $G$, counted at once and again sorted by where they send $x$), in Exercise 7 (the pairs $(g, x)$ with $g \cdot x = x$, counted by $x$ and by $g$), and in Exercise 14 (the invertible matrices, counted through a chain of stabilisers and again as ordered bases). Where else: [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]]; Wielandt's proof of [[grp.sylow.existence]].
 
-**[[tech.orbit-sizes-divide-the-order]]: the set is a sum of divisors of $|G|$.** Since the orbits partition $X$ and each has size dividing $|G|$, the number $|X|$ is a sum of divisors of $|G|$, and arithmetic can then force an orbit of a particular size. Used here in Exercises 4, 6 and 16. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.actions.class-equation]] and through it [[grp.pgroups.centre-nontrivial]]; [[grp.sylow.counting]].
+**[[tech.orbit-sizes-divide-the-order]]: the set is a sum of divisors of $|G|$.** Since the orbits partition $X$ and each has size dividing $|G|$, the number $|X|$ is a sum of divisors of $|G|$, and arithmetic can then force an orbit of a particular size. Used here in Exercises 4 and 16 (a sum of divisors, then arithmetic) and in Exercise 6 (only the fact that each orbit size divides $|G|$). Where else: [[grp.actions.fixed-point-congruence]]; [[grp.actions.class-equation]] and through it [[grp.pgroups.centre-nontrivial]]; [[grp.sylow.counting]].
+
+Exercises 1, 2, 5, 10, 12 and 15 use none of these four techniques. Each says so in its solution, with what it uses in their place.
 
 ## Connections
 
-- **What the theorem uses.** Only the axioms of an action and the basic facts about cosets. Proof A needs Lagrange's theorem for the finite formula; Proof B does not, and applied to the action on cosets it gives Lagrange's theorem ([[grp.cosets.lagrange]]). So neither result is logically prior: each is the other in a special case, and a route through the library may take either first.
+- **What the theorem uses.** Only the axioms of an action and the basic facts about cosets. Proof A needs Lagrange's theorem ([[grp.cosets.lagrange]]) for the finite formula; Proof B does not. Lagrange's theorem is statement 2 for the action of $G$ on the left cosets of a subgroup $H$. In the other direction, statement 2 is Lagrange's theorem for the subgroup $G_x$ combined with statement 1. So either may be proved first, and a route through the library may take them in either order. The proposition on stabilisers along an orbit also uses the notions of conjugate and normal subgroups ([[grp.cosets.normal-subgroup]]).
+- **What it has as special cases.** Lagrange's theorem, as just described, and the product formula ([[grp.cosets.product-formula]]): for finite subgroups $H$ and $K$ of $G$, the group $H \times K$ acts on $G$ by $(h, k) \cdot g = h g k^{-1}$, the orbit of $e$ is $HK$ and its stabiliser is $\lbrace (h, h) : h \in H \cap K \rbrace$, so statement 2 reads $|H| \cdot |K| = |HK| \cdot |H \cap K|$. Exercise 8 reaches the same formula by another action.
 - **What uses it.** Almost everything that counts in finite group theory: the class equation ([[grp.actions.class-equation]]), the count of orbits ([[grp.actions.orbit-counting]]), the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), Cauchy's theorem ([[grp.actions.cauchy]]) and the Sylow theorems ([[grp.sylow.existence]], [[grp.sylow.counting]]).
 - **What it is the same idea as.** The first isomorphism theorem ([[grp.homs.first-isomorphism]]): there the fibres of a homomorphism are the cosets of the kernel; here the fibres of $g \mapsto g \cdot x$ are the cosets of the stabiliser. The difference is that a stabiliser need not be normal, so the set of cosets is only a set with an action, not a group.
 - **What it is easily confused with.** Orbit sizes divide $|G|$, not $|X|$. Stabilisers along an orbit are conjugate, not equal. Points with equal stabilisers need not share an orbit. Each of these is a false statement above with a witness.
@@ -677,5 +690,29 @@ So the finite groups with exactly three conjugacy classes are $C_3$ and $S_3$. $
 
 ## Check record
 
-- **Script.** `checks/orbit_stabiliser.py` asserts the concrete claims of the pair, the examples of the cube, the grid and conjugation in $S_4$, the witnesses of the false statements about $S_3$ and about the monoid, and the answers to Exercises 1, 2, 4, 5, 6, 13 and 14 (for $p = 2, 3, 5$ and $n = 2$, and for $p = 2, 3$ and $n = 3$).
-- **Attack.** Not yet attacked. The units are marked `attacked` in anticipation; this line and the front matter are corrected when the attack has run.
+**Attack.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution and recomputed every concrete claim. It raised 18 objections: 2 errors, 1 gap, 5 unclear, 10 nits. It found every statement, every proof and every stated answer correct; both errors were in commentary. All 18 objections were accepted. None is open and no unit is disputed.
+
+**The objections, and what was done about each.**
+
+1. [[grp.actions.false-monoid-orbit-stabiliser]], error. "Where the argument fails" said the elements carrying $q$ to $r$ are not a translate of the stabiliser, but they are: $c_r M_q = \lbrace c_r \rbrace$. The paragraph now names the two steps of Proof B that fail and the element at which each fails. The "Where else" of Exercise 12 was reworded to match, and the script asserts the new claims.
+2. [[x.grp.actions.orbit-stabiliser.07]], error. "Where else" called Exercise 9 the case of Exercise 7 for the action on the conjugates of $H$. That action gives a statement about the normaliser, and nothing when $H$ is normal. Corrected to the action on the left cosets of $H$, with the reason; the script asserts one instance.
+3. [[grp.actions.eg-cube-rotations]], gap. The last paragraph multiplied $8 \times 3$ and $12 \times 2$ without showing that the orbits have $8$ and $12$ elements or that the stabilisers have $3$ and $2$. It now finds each stabiliser by an argument and deduces the orbit sizes from $|G| = 24$; the script asserts the two maps given in coordinates.
+4. [[x.grp.actions.orbit-stabiliser.11]], unclear. Lines C, F, G and A were four independent equivalences, so every order of them gave a valid proof and the rule-marked answer was not unique. Now C introduces $g$ and $h$, and each of F, G and A starts from the condition that the line before it reaches. The answer C, F, G, A, B, E is unchanged, and D is still the line that does not belong.
+5. [[x.grp.actions.orbit-stabiliser.11]], unclear. "Where else" gave the wrong reason why the theorem yields no isomorphism of groups: the orbit is only a set, whether or not the stabiliser is normal. Reworded.
+6. Connections section, unclear. "Each is the other in a special case" holds in one direction only. Replaced by the two exact statements: Lagrange's theorem is statement 2 for the action on cosets, and statement 2 is Lagrange's theorem for $G_x$ combined with statement 1.
+7. Front matter, the connection from [[grp.cosets.product-formula]], unclear. Its reason cited Exercise 8, which uses the theorem and does not show a special case of it. `specialises` is kept, with a new reason: the action of $H \times K$ on $G$ by $(h, k) \cdot g = h g k^{-1}$. That action is now also named in the "Where else" of Exercise 8 and in Connections, and the script asserts three instances of it.
+8. [[grp.actions.stabilisers-conjugate.proof-move-the-condition]], unclear. The Idea sentence was an unfinished edit. Replaced by a complete sentence.
+9. [[grp.actions.orbit-stabiliser.proof-coset-bijection]], nit. The step from $gH = hH$ to $g \in hH$ had no warrant. Added: $g = ge \in gH = hH$.
+10. Front matter, the `assumes` entry for [[grp.cosets.coset]], nit. It said Proof B uses the size of a coset, which Proof B proves where it needs it. The reason now says what each of Proof A, Proof B and Exercise 8 uses.
+11. [[grp.actions.eg-cube-rotations]] and [[x.grp.actions.orbit-stabiliser.03]], nit. Three facts of geometry were used without being stated: that the rotations form a group, that each fixes the centre of the solid and the centre of a face it carries to itself, and, in Exercise 3(b), that the centre of a face is off the line $Ov$. Each is now stated, with its reason or as a fact taken as known.
+12. [[x.grp.actions.orbit-stabiliser.03]], nit. In the statement, "the centre of a face" could be read as one particular face. Now "the centre of any face".
+13. [[x.grp.actions.orbit-stabiliser.09]], nit. The remark on $GL_n(\mathbb{C})$ in "Where else" needs $n \ge 2$. Inserted, and the proper subgroup is named.
+14. [[x.grp.actions.orbit-stabiliser.14]], nit. Part (d) asks for a formula for $GL_3(\mathbb{F}_p)$ and the solution did not write one. Added.
+15. [[x.grp.actions.orbit-stabiliser.01]], nit. "Where else" pointed to [[grp.permutations.primitive-group]] for actions on tuples, but that unit is about blocks. The blueprint has no unit for multiply transitive actions, so that link is now made in words without an id, and the pointer by id is to [[grp.linear.order-of-gl]], where the same count is made with ordered bases.
+16. Front matter, `assumes`, nit. Conjugate subgroups, normal subgroups and normalising were used with no assumed unit supplying them. Added [[grp.cosets.normal-subgroup]] and [[grp.cosets.normaliser]], each with its reason.
+17. The `**Techniques.**` lines of the exercises and the section "Techniques in this lesson", nit. The tags and the lists disagreed, and some tags named a move that the solution does not make. Every tag was tested against the one-line move recorded for the technique. Removed: [[tech.count-two-ways]] from Exercises 3 and 9; [[tech.orbit-sizes-divide-the-order]] from Exercise 2; [[tech.let-the-group-act]] from Exercises 1, 2, 5, 7, 10, 12 and 15, where the statement gives the action. Exercises 1, 2, 5, 10, 12 and 15 now say that they use no registered technique, and what they use in its place. The lists in the section now equal the tags.
+18. Unit markers, front matter and this record, nit. Every unit was marked `attacked` or `script`, and the front matter recorded no objections, before any attack had run. The front matter and this record now describe the attack, and the six units that were marked `script` alone are marked `attacked,script`.
+
+**Changed after the attack.** The text of sixteen units changed: [[grp.actions.orbit-stabiliser.proof-coset-bijection]], [[grp.actions.stabilisers-conjugate.proof-move-the-condition]], [[grp.actions.eg-cube-rotations]], [[grp.actions.false-monoid-orbit-stabiliser]] and Exercises 1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 14 and 15; so did the front matter and the sections "Techniques in this lesson" and "Connections". The changed text has not been re-examined by an attacker. A second attack follows, and the orchestrating session will update this line.
+
+**Script.** `checks/orbit_stabiliser.py` asserts the concrete claims of the pair (the eight permutations, their products, the table and its rows as cosets); of the examples of the cube (in two models, one of them the coordinates used in the text), the grid and conjugation in $S_4$; of the witnesses to the false statements about $S_3$ and about the monoid; and the answers to Exercises 1, 2, 4, 5, 6, 13 and 14 (for $p = 2, 3, 5$ when $n = 2$, and for $p = 2, 3$ when $n = 3$). It also asserts instances only, which do not earn the mark `script`: the remark on cosets in Exercise 7 for $S_4$ and a subgroup of order $8$, the two actions of Exercise 8 for three pairs of subgroups of $S_4$, and the arithmetic and class counts of Exercise 16.

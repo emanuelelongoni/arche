@@ -166,6 +166,16 @@ red = lambda v: v % 2
 assert is_hom(red, Z4, add4, add2)
 assert order(1, add4, 0) == 4 and order(red(1), add2, 0) == 2
 assert {v for v in Z4 if red(v) == 0} == {0, 2}
+# the infinite witness Z -> Z/2, sampled on a range: reduction is additive, and no n * 1 with 1 <= n <= 200 is 0 in Z
+assert all((m + n) % 2 == (m % 2 + n % 2) % 2 for m in range(-50, 51) for n in range(-50, 51))
+assert all(n * 1 != 0 for n in range(1, 201)) and order(1 % 2, add2, 0) == 2
+# a non-injective map that keeps the order of one element: projection Z/2 x Z/2 -> Z/2, (u, v) -> u
+V22 = [(u, v) for u in Z2 for v in Z2]
+add22 = lambda s_, t_: ((s_[0] + t_[0]) % 2, (s_[1] + t_[1]) % 2)
+pr1 = lambda s_: s_[0]
+assert is_hom(pr1, V22, add22, add2)
+assert {s_ for s_ in V22 if pr1(s_) == 0} == {(0, 0), (0, 1)}
+assert order((1, 0), add22, (0, 0)) == 2 == order(pr1((1, 0)), add2, 0)
 done("grp.homs.false-hom-preserves-order")
 
 # --- grp.homs.false-trivial-kernel-without-hom ---------------------------------------------
@@ -174,6 +184,10 @@ g3 = {0: 0, 1: 1, 2: 1}.get
 assert [v for v in Z3 if g3(v) == 0] == [0] and g3(1) == g3(2)
 assert g3(add3(1, 1)) == 1 and add3(g3(1), g3(1)) == 2
 assert not is_hom(g3, Z3, add3, add3)
+# a witness with a smaller target: Z/3 -> Z/2, 0 -> 0, 1, 2 -> 1
+g32 = {0: 0, 1: 1, 2: 1}.get
+assert [v for v in Z3 if g32(v) == 0] == [0] and g32(1) == g32(2)
+assert not is_hom(g32, Z3, add3, add2)
 done("grp.homs.false-trivial-kernel-without-hom")
 
 # --- grp.homs.false-trivial-kernel-monoid --------------------------------------------------
@@ -224,6 +238,9 @@ Pm = {0: diag(1), 1: diag(-1)}
 assert all(Pm[(u + v) % 2] == Pm[u] * Pm[v] for u in Z2 for v in Z2)
 assert Pm[0] != sp.eye(2)
 assert all(Pm[0] * Pm[v] == Pm[v] == Pm[v] * Pm[0] for v in Z2)
+assert Pm[0] * Pm[0] == Pm[0]  # u = f(e) equals its own square
+# when u is not the identity of N, the image misses the identity of N
+assert 1 not in {zero(1)} and all(Pm[v] != sp.eye(2) for v in Z2)
 done("x.grp.homs.homomorphisms.06")
 
 # --- x.grp.homs.homomorphisms.07 -----------------------------------------------------------
@@ -238,6 +255,11 @@ V4 = [0, 1, 2, 3]
 xor = lambda u, v: u ^ v
 vmap = {0: e4, 1: cyc(4, (1, 2), (3, 4)), 2: cyc(4, (1, 3), (2, 4)), 3: cyc(4, (1, 4), (2, 3))}.get
 assert mul(vmap(1), vmap(2)) == vmap(3)
+assert all(mul(vmap(v), vmap(v)) == e4 for v in V4)
+# the other five products: yx = z, xz = zx = y, yz = zy = x
+assert mul(vmap(2), vmap(1)) == vmap(3)
+assert mul(vmap(1), vmap(3)) == vmap(2) == mul(vmap(3), vmap(1))
+assert mul(vmap(2), vmap(3)) == vmap(1) == mul(vmap(3), vmap(2))
 assert is_hom(vmap, V4, xor, mul) and len({vmap(v) for v in V4}) == 4
 assert {order(g, mul, e4) for g in S4} == {1, 2, 3, 4}
 done("x.grp.homs.homomorphisms.07")
@@ -274,6 +296,7 @@ def all_homs(G, mulG, H, mulH):
     return out
 
 
+assert all(order(v, add3, 0) in (1, 3) for v in Z3)  # every element of a group of order 3 has order dividing 3
 to3 = all_homs(S3, mul, Z3, add3)
 assert len(to3) == 1 and set(to3[0].values()) == {0}
 to2 = all_homs(S3, mul, Z2, add2)
@@ -307,6 +330,12 @@ p3 = lambda g: power(g, 3)
 p4 = lambda g: power(g, 4)
 assert p3(t12) == t12 and p3(c123) == e3 and p3(mul(t12, t13)) == e3 != mul(p3(t12), p3(t13))
 assert p4(t12) == e3 and p4(c132) == c132 and p4(mul(t12, t13)) == c132 != mul(p4(t12), p4(t13))
+p2 = lambda g: power(g, 2)
+p5 = lambda g: power(g, 5)
+assert p2(mul(t12, t13)) == c123 and mul(p2(t12), p2(t13)) == e3
+assert all(p5(g) == inv(g) for g in S3)
+assert all(p3(t) == t and p4(t) == e3 for t in (t12, t13, t23))
+assert all(p3(c) == e3 and p4(c) == c for c in (c123, c132))
 r4, s4 = cyc(4, (1, 2, 3, 4)), cyc(4, (2, 4))
 D4 = sorted(closure([r4, s4], mul, e4))
 assert len(D4) == 8 and exponent(D4, mul, e4) == 4
@@ -324,6 +353,8 @@ one = (1, 0, 0, 0)
 Q8 = sorted(closure([(0, 1, 0, 0), (0, 0, 1, 0)], qmul, one))
 assert len(Q8) == 8 and exponent(Q8, qmul, one) == 4
 assert power_hom_residues(Q8, qmul, one, 4) == {0, 1}
+assert any(mul(u, v) != mul(v, u) for u in D4 for v in D4)
+assert any(qmul(u, v) != qmul(v, u) for u in Q8 for v in Q8)
 
 
 # the group of order 27: pairs (i, j), i mod 9, j mod 3, with (i, j)(k, l) = (i + 4^j k, j + l)
@@ -338,7 +369,8 @@ assert all(m27(m27(u, v), w) == m27(u, m27(v, w)) for u in M27 for v in M27 for 
 assert all(m27(e27, u) == u == m27(u, e27) for u in M27)
 assert all(any(m27(u, v) == e27 for v in M27) for u in M27)
 assert any(m27(u, v) != m27(v, u) for u in M27 for v in M27)
-assert exponent(M27, m27, e27) == 9
+assert len(M27) == 27 and exponent(M27, m27, e27) == 9
+assert order((1, 0), m27, e27) == 9 and order((0, 1), m27, e27) == 3
 cube27 = lambda g: m27(g, m27(g, g))
 assert is_hom(cube27, M27, m27, m27)
 assert cube27((1, 0)) == (3, 0) != e27 and cube27((1, 0)) != (1, 0)

@@ -77,7 +77,7 @@ Throughout, $G$, $H$ and $K$ are groups, written multiplicatively. The identity 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.homs.pair-reduction-and-determinant check=script -->
+<!-- unit: kind=pair id=grp.homs.pair-reduction-and-determinant check=attacked,script -->
 **Two maps that respect an operation.**
 
 *Case 1: reduction modulo $6$.* Let $\rho$ send an integer $n$ to its residue class modulo $6$, an element of $\mathbb{Z}/6$, the six residues under addition ([[grp.foundations.integers-mod-n]]). Residues are added by adding representatives, so $\rho(m + n) = \rho(m) + \rho(n)$ for all integers $m, n$: the map turns sums of integers into sums of residues. The integers sent to the residue $0$ are the multiples of $6$, the set $6\mathbb{Z}$. The integers sent to the residue $2$ are
@@ -103,7 +103,7 @@ In both cases the map carries the operation of the source to the operation of th
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.homs.homomorphism check=none -->
+<!-- unit: kind=definition id=grp.homs.homomorphism check=attacked -->
 **Definition (homomorphism, kernel, image).** A *homomorphism* from $G$ to $H$ is a map $f \colon G \to H$ such that
 
 $$f(ab) = f(a)\, f(b) \qquad \text{for all } a, b \in G .$$
@@ -118,7 +118,7 @@ For a subset $S \subseteq G$ write $f(S) = \lbrace f(s) : s \in S \rbrace$. For 
 
 *Notation.* $f(a)^k$ means $(f(a))^k$, and $f(a)^{-1}$ means the inverse of $f(a)$ in $H$. This library writes a map to the left of its argument and composes right to left: $(g \circ f)(a) = g(f(a))$. Some books write maps on the right, as $(a)f$ or $a^f$, and then the composite "first $f$, then $g$" is written $fg$; the mathematics is the same, but formulas must be read in the other order.
 
-<!-- unit: kind=theorem id=grp.homs.hom-preserves-structure check=none -->
+<!-- unit: kind=theorem id=grp.homs.hom-preserves-structure check=attacked -->
 **Theorem (a homomorphism preserves the identity, inverses and powers).** Let $f \colon G \to H$ be a homomorphism. Then
 
 1. $f(e_G) = e_H$;
@@ -127,7 +127,7 @@ For a subset $S \subseteq G$ write $f(S) = \lbrace f(s) : s \in S \rbrace$. For 
 
 So a group has three pieces of structure (the product, the inverse, the identity), and a map between groups that respects the product respects the other two as well. To show that a map between groups is a homomorphism, only the product rule has to be checked.
 
-<!-- unit: kind=definition id=grp.homs.kinds-of-homomorphism check=none -->
+<!-- unit: kind=definition id=grp.homs.kinds-of-homomorphism check=attacked -->
 **Definition (kinds of homomorphism).** Let $f \colon G \to H$ be a homomorphism.
 
 - $f$ is a *monomorphism*, or an *embedding*, if it is injective. Then $G$ is said to *embed in* $H$.
@@ -138,16 +138,16 @@ So a group has three pieces of structure (the product, the inverse, the identity
 
 Three homomorphisms exist for all groups. The *identity map* $\mathrm{id}_G \colon G \to G$, $a \mapsto a$, is an automorphism. The *trivial homomorphism* $G \to H$, $a \mapsto e_H$, has kernel $G$; in additive notation it is called the *zero homomorphism*. For a subgroup $L \le G$, the *inclusion* $L \to G$, $a \mapsto a$, is a monomorphism.
 
-<!-- unit: kind=theorem id=grp.homs.composite-of-homomorphisms check=none -->
+<!-- unit: kind=theorem id=grp.homs.composite-of-homomorphisms check=attacked -->
 **Proposition (composites).** If $f \colon G \to H$ and $g \colon H \to K$ are homomorphisms, then $g \circ f \colon G \to K$ is a homomorphism. A composite of monomorphisms is a monomorphism, a composite of epimorphisms is an epimorphism, and a composite of isomorphisms is an isomorphism.
 
-<!-- unit: kind=theorem id=grp.homs.kernel-image-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.homs.kernel-image-subgroups check=attacked -->
 **Theorem (kernels and images are subgroups).** Let $f \colon G \to H$ be a homomorphism.
 
 1. $\ker f$ is a subgroup of $G$.
 2. For every subgroup $L \le G$, the image $f(L)$ is a subgroup of $H$. In particular $\operatorname{im} f = f(G)$ is a subgroup of $H$.
 
-<!-- unit: kind=theorem id=grp.homs.fibres-of-homomorphism check=none -->
+<!-- unit: kind=theorem id=grp.homs.fibres-of-homomorphism check=attacked -->
 **Theorem (the fibres are the cosets of the kernel).** Let $f \colon G \to H$ be a homomorphism and put $N = \ker f$. For $a, b \in G$,
 
 $$f(a) = f(b) \iff a^{-1} b \in N \iff b a^{-1} \in N .$$
@@ -158,10 +158,10 @@ $$\lbrace b \in G : f(b) = f(a) \rbrace = aN = Na .$$
 
 So every non-empty fibre is at once a left coset and a right coset of the kernel, and every non-empty fibre has as many elements as the kernel.
 
-<!-- unit: kind=theorem id=grp.homs.injective-iff-trivial-kernel check=none -->
+<!-- unit: kind=theorem id=grp.homs.injective-iff-trivial-kernel check=attacked -->
 **Theorem (injective exactly when the kernel is trivial).** A homomorphism $f \colon G \to H$ is injective if and only if $\ker f = \lbrace e \rbrace$.
 
-<!-- unit: kind=theorem id=grp.homs.order-of-image-element check=none -->
+<!-- unit: kind=theorem id=grp.homs.order-of-image-element check=attacked -->
 **Proposition (the order of an image).** Let $f \colon G \to H$ be a homomorphism and $a \in G$.
 
 1. If $a$ has finite order $n$, then $f(a)$ has finite order, and that order divides $n$.
@@ -169,7 +169,7 @@ So every non-empty fibre is at once a left coset and a right coset of the kernel
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.homs.hom-preserves-structure.proof-cancel-in-the-target of=grp.homs.hom-preserves-structure check=none -->
+<!-- unit: kind=proof id=grp.homs.hom-preserves-structure.proof-cancel-in-the-target of=grp.homs.hom-preserves-structure check=attacked -->
 **Proof that a homomorphism preserves the identity, inverses and powers.**
 
 *Idea.* Apply the product rule to products whose values are already known in $G$ ($ee = e$, and $a a^{-1} = a^{-1} a = e$). For the identity, use an inverse in the target $H$ to cancel; for inverses, read the two equations as saying that $f(a^{-1})$ is a two-sided inverse of $f(a)$.
@@ -189,7 +189,7 @@ $$f(a^{-m}) = f\big((a^{-1})^m\big) = f(a^{-1})^m = \big(f(a)^{-1}\big)^m = f(a)
 
 The only place the proof needs $H$ to have inverses is the multiplication by $f(e_G)^{-1}$ in Part 1: Part 2 produces the inverse of $f(a)$ from the inverse of $a$ in $G$, and Part 3 uses only Parts 1 and 2 and associativity. Other routes to Part 1 exist, for instance writing $f(a) = f(e_G a) = f(e_G) f(a)$ and cancelling $f(a)$ on the right, or noting that $f(e_G)$ equals its own square and that in a group only $e$ does ([[grp.foundations.idempotent-is-identity]]). Each of them cancels in $H$, so they are the same idea, and no proof by a different idea is known to the writer. The false statement [[grp.homs.false-monoid-map-preserves-identity]] shows that the cancellation cannot be avoided.
 
-<!-- unit: kind=proof id=grp.homs.composite-of-homomorphisms.proof-apply-the-rule-twice of=grp.homs.composite-of-homomorphisms check=none -->
+<!-- unit: kind=proof id=grp.homs.composite-of-homomorphisms.proof-apply-the-rule-twice of=grp.homs.composite-of-homomorphisms check=attacked -->
 **Proof that composites are homomorphisms.**
 
 *Idea.* Apply the product rule of $f$, then that of $g$.
@@ -199,7 +199,7 @@ For $a, b \in G$, $(g \circ f)(ab) = g(f(ab)) = g\big(f(a) f(b)\big) = g(f(a))\,
 *Uses.* [[grp.homs.homomorphism]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.homs.kernel-image-subgroups.proof-subgroup-test of=grp.homs.kernel-image-subgroups check=none -->
+<!-- unit: kind=proof id=grp.homs.kernel-image-subgroups.proof-subgroup-test of=grp.homs.kernel-image-subgroups check=attacked -->
 **Proof that kernels and images of subgroups are subgroups.**
 
 *Idea.* Check the three conditions of the subgroup test; each one is a part of [[grp.homs.hom-preserves-structure]] or the product rule.
@@ -215,7 +215,7 @@ By the subgroup test ([[grp.foundations.subgroup]]) both sets are subgroups. Tak
 
 Only one idea is offered here. The kernel is also the fibre over $e$, and the set of elements sent into any subgroup of $H$ is a subgroup of $G$; the lesson on kernels and normal subgroups of this cluster proves that, and obtains Part 1 again as its case for the trivial subgroup of $H$. It is the same subgroup test applied to a larger family.
 
-<!-- unit: kind=proof id=grp.homs.fibres-of-homomorphism.proof-move-to-the-identity of=grp.homs.fibres-of-homomorphism check=none -->
+<!-- unit: kind=proof id=grp.homs.fibres-of-homomorphism.proof-move-to-the-identity of=grp.homs.fibres-of-homomorphism check=attacked -->
 **Proof that the fibres are the cosets of the kernel.**
 
 *Idea.* Two elements have the same image exactly when the "quotient" of the two is sent to $e$; and being sent to $e$ is membership of the kernel.
@@ -231,7 +231,7 @@ Now $a^{-1} b \in N$ means $a^{-1} b = k$ for some $k \in N$, that is $b = ak$ w
 *Uses.* [[grp.homs.hom-preserves-structure]], [[grp.cosets.coset]].
 *Packaging.* Direct; a chain of equivalences.
 
-<!-- unit: kind=proof id=grp.homs.injective-iff-trivial-kernel.proof-kernel-test of=grp.homs.injective-iff-trivial-kernel check=none -->
+<!-- unit: kind=proof id=grp.homs.injective-iff-trivial-kernel.proof-kernel-test of=grp.homs.injective-iff-trivial-kernel check=attacked -->
 **Proof A: compare two elements through their quotient.**
 
 *Idea.* A collision $f(a) = f(b)$ with $a \ne b$ produces an element $a^{-1} b \ne e$ of the kernel, and an element $k \ne e$ of the kernel is a collision with $e$.
@@ -243,7 +243,7 @@ Conversely suppose $\ker f = \lbrace e \rbrace$ and let $f(a) = f(b)$. By [[grp.
 *Uses.* [[grp.homs.hom-preserves-structure]], [[grp.homs.fibres-of-homomorphism]].
 *Packaging.* Two directions, each direct.
 
-<!-- unit: kind=proof id=grp.homs.injective-iff-trivial-kernel.proof-fibre-size of=grp.homs.injective-iff-trivial-kernel check=none -->
+<!-- unit: kind=proof id=grp.homs.injective-iff-trivial-kernel.proof-fibre-size of=grp.homs.injective-iff-trivial-kernel check=attacked -->
 **Proof B: all fibres have the size of the kernel.**
 
 *Idea.* A map is injective exactly when every non-empty fibre has one element, and every non-empty fibre of a homomorphism has as many elements as the kernel.
@@ -255,7 +255,7 @@ By [[grp.homs.fibres-of-homomorphism]], every non-empty fibre of $f$ is a coset 
 
 **Comparing the two proofs.** Both rest on the equivalence $f(a) = f(b) \iff a^{-1} b \in \ker f$, so by the standard of this library they are one idea in two packagings. Proof A uses it once, element by element. Proof B uses it in the stronger form that all fibres look alike, which is what makes the kernel a *measure* of non-injectivity: the kernel does not only detect a failure of injectivity, it says how large every fibre is. That form is the one that generalises, to the count $|G| = |\ker f| \cdot |\operatorname{im} f|$ for finite $G$ (Exercise 13) and to the first isomorphism theorem ([[grp.homs.first-isomorphism]]). Neither proof survives without inverses in the source: see [[grp.homs.false-trivial-kernel-monoid]].
 
-<!-- unit: kind=proof id=grp.homs.order-of-image-element.proof-powers of=grp.homs.order-of-image-element check=none -->
+<!-- unit: kind=proof id=grp.homs.order-of-image-element.proof-powers of=grp.homs.order-of-image-element check=attacked -->
 **Proof A: push the equation $a^n = e$ forward.**
 
 *Idea.* Every equation $a^k = e$ in $G$ gives the equation $f(a)^k = e$ in $H$; for injective $f$ the converse holds too.
@@ -267,7 +267,7 @@ By [[grp.homs.fibres-of-homomorphism]], every non-empty fibre of $f$ is a coset 
 *Uses.* [[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-element]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.homs.order-of-image-element.proof-count-fibres of=grp.homs.order-of-image-element check=none -->
+<!-- unit: kind=proof id=grp.homs.order-of-image-element.proof-count-fibres of=grp.homs.order-of-image-element check=attacked -->
 **Proof B of Part 1: count the fibres on the cyclic subgroup.**
 
 *Idea.* Restrict $f$ to the cyclic subgroup generated by $a$. Its image is the cyclic subgroup generated by $f(a)$, and its fibres split $n$ elements into equal piles, one pile for each element of the image.
@@ -285,7 +285,7 @@ and $m$ divides $n$. $\blacksquare$
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.homs.eg-homomorphisms-out-of-s3 check=script -->
+<!-- unit: kind=example id=grp.homs.eg-homomorphisms-out-of-s3 check=attacked,script -->
 **Example (four homomorphisms out of $S_3$).** Write $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$.
 
 | Homomorphism | Target | Kernel | Image | Kind |
@@ -297,7 +297,7 @@ and $m$ divides $n$. $\blacksquare$
 
 Conjugation by $(1\,2)$ is a homomorphism because $(1\,2)^2 = e$, so $(1\,2)\sigma\tau(1\,2) = (1\,2)\sigma(1\,2)\cdot(1\,2)\tau(1\,2)$; applying it twice gives back $\sigma$, so it is its own inverse and therefore bijective. The sign is taken here as a concrete map ([[grp.permutations.sign]]); for $S_3$ the product rule can be checked on all $36$ pairs. Its two fibres are $A_3$ and the set of the three transpositions, and the second is $(1\,2) A_3 = A_3 (1\,2)$, as [[grp.homs.fibres-of-homomorphism]] predicts. Finally, the inclusion of $A_3$ in $S_3$ is a monomorphism that is not an epimorphism.
 
-<!-- unit: kind=example id=grp.homs.eg-standard-maps check=none -->
+<!-- unit: kind=example id=grp.homs.eg-standard-maps check=attacked -->
 **Example (standard homomorphisms of infinite groups).**
 
 - $\exp \colon (\mathbb{R}, +) \to (\mathbb{R}_{>0}, \times)$, since $e^{s + t} = e^s e^t$. It is an isomorphism, with inverse $\log$.
@@ -306,7 +306,7 @@ Conjugation by $(1\,2)$ is a homomorphism because $(1\,2)^2 = e$, so $(1\,2)\sig
 - Doubling, $n \mapsto 2n$, on $(\mathbb{Z}, +)$: an endomorphism that is injective (its kernel is $\lbrace 0 \rbrace$) and not surjective ($1$ is not even).
 - The trace, $\operatorname{tr}(A + B) = \operatorname{tr} A + \operatorname{tr} B$, is a homomorphism from the $2 \times 2$ real matrices under addition to $(\mathbb{R}, +)$. It is not a homomorphism from $\mathrm{GL}_2(\mathbb{R})$ under multiplication to $\mathbb{R}^\times$: it can take the value $0$, which is not in $\mathbb{R}^\times$, and $\operatorname{tr}(I \cdot I) = 2$ while $\operatorname{tr}(I)\operatorname{tr}(I) = 4$.
 
-<!-- unit: kind=example id=grp.homs.eg-other-structures check=script -->
+<!-- unit: kind=example id=grp.homs.eg-other-structures check=attacked,script -->
 **Example (the same idea for other structures).** A group carries a product, an inverse and a constant $e$. A map $h$ that "preserves the structure" should satisfy all three of
 
 $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
@@ -318,7 +318,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 - *Fields.* A homomorphism of fields is a ring homomorphism between fields. It is always injective, which is why such maps are called *embeddings*: if $h(a) = 0$ with $a \ne 0$, then $1 = h(1) = h(a a^{-1}) = h(a) h(a^{-1}) = 0$, which is impossible in a field. So the kernel of $h$, as a homomorphism of the additive groups, is $\lbrace 0 \rbrace$, and $h$ is injective by [[grp.homs.injective-iff-trivial-kernel]] applied to the additive groups.
 - *Monoids.* A monoid homomorphism must be required to send $1$ to $1$; [[grp.homs.false-monoid-map-preserves-identity]] shows why.
 
-<!-- unit: kind=false-statement id=grp.homs.false-monoid-map-preserves-identity check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-monoid-map-preserves-identity check=attacked,script -->
 **False: "a map between monoids that preserves products sends the identity to the identity."** (Inverses dropped from both the source and the target; Exercise 6 shows that it is the inverses of the target that matter.)
 
 *Why it is tempting.* For groups the condition $f(e) = e$ follows from the product rule, and the proof seems to use nothing but that rule.
@@ -327,7 +327,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 *Where the argument fails.* Part 1 of the proof of [[grp.homs.hom-preserves-structure]] reaches $f(e) = f(e) f(e)$ and then multiplies by $f(e)^{-1}$. In the witness, $f(1) = 0$ satisfies $0 = 0 \cdot 0$, but $0$ has no inverse in $M$, so the step cannot be taken. A monoid can have elements other than its identity that equal their own square; a group cannot. This is why the definition of a homomorphism of monoids requires $f(1) = 1$ separately.
 
-<!-- unit: kind=false-statement id=grp.homs.false-identity-and-inverses-suffice check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-identity-and-inverses-suffice check=attacked,script -->
 **False: "a map between groups that sends $e$ to $e$ and each inverse to the inverse of the image is a homomorphism."**
 
 *Why it is tempting.* It is the converse of [[grp.homs.hom-preserves-structure]]: a homomorphism has these two properties, so they look like a description of homomorphisms.
@@ -336,7 +336,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 *Where the argument fails.* The theorem goes one way only. The conditions on $e$ and on inverses each concern one element at a time; they say nothing about how the images of two different elements combine, and the product rule is exactly that.
 
-<!-- unit: kind=false-statement id=grp.homs.false-hom-preserves-order check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-hom-preserves-order check=attacked,script -->
 **False: "a homomorphism preserves the order of every element."**
 
 *Why it is tempting.* Isomorphisms do, and many first examples (inclusions, conjugations) are injective.
@@ -345,7 +345,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 *Where the argument fails.* Part 1 of [[grp.homs.order-of-image-element]] gives only that the order of $f(a)$ divides the order of $a$. To get equality, Proof A needs $f(a)^k = e \Rightarrow a^k = e$, that is, no power of $a$ other than $e$ lies in the kernel: $\langle a \rangle \cap \ker f = \lbrace e \rbrace$. Injectivity gives this for every $a$. In the witness it fails for $a = 1$: $f(1)^2 = 0$ while $1 + 1 = 2 \ne 0$, because $2$ lies in the kernel $\lbrace 0, 2 \rbrace$. A map that is not injective can still keep the order of a particular element: the projection $\mathbb{Z}/2 \times \mathbb{Z}/2 \to \mathbb{Z}/2$, $(u, v) \mapsto u$, has kernel $\lbrace (0, 0), (0, 1) \rbrace$ and sends $(1, 0)$, of order $2$, to $1$, of order $2$.
 
-<!-- unit: kind=false-statement id=grp.homs.false-injective-endo-onto check=none -->
+<!-- unit: kind=false-statement id=grp.homs.false-injective-endo-onto check=attacked -->
 **False: "an injective endomorphism of a group is an automorphism."**
 
 *Why it is tempting.* It is true for every finite group: an injective map from a finite set to itself is onto, because its image has as many elements as the set.
@@ -354,7 +354,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 *Where the argument fails.* The comparison of sizes needs the group to be finite. An infinite set can be in bijection with a proper subset of itself, and here $\mathbb{Z}$ is in bijection, through a homomorphism, with its proper subgroup $2\mathbb{Z}$ ([[grp.foundations.false-not-isomorphic-to-proper-subgroup]]).
 
-<!-- unit: kind=false-statement id=grp.homs.false-trivial-kernel-without-hom check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-trivial-kernel-without-hom check=attacked,script -->
 **False: "a map between groups that sends only $e$ to $e$ is injective."** (The hypothesis that $f$ is a homomorphism, dropped from [[grp.homs.injective-iff-trivial-kernel]].)
 
 *Why it is tempting.* The theorem's statement mentions only the elements sent to $e$, so the product rule seems to play no part.
@@ -363,7 +363,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 *Where the argument fails.* Proof A turns the collision $g(1) = g(2)$ into $g(2 - 1) = g(2) - g(1) = 0$, and the step $g(2 - 1) = g(2) - g(1)$ is the product rule together with the rule for inverses. Without them a collision away from $e$ leaves no trace at $e$.
 
-<!-- unit: kind=false-statement id=grp.homs.false-trivial-kernel-monoid check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-trivial-kernel-monoid check=attacked,script -->
 **False: "a homomorphism of monoids that sends only the identity to the identity is injective."** (The hypothesis that the source has inverses, dropped from [[grp.homs.injective-iff-trivial-kernel]].)
 
 *Why it is tempting.* The definitions of kernel and of injectivity make sense for monoids, and the statement mentions no inverses.
@@ -374,7 +374,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Decide which of the following maps are homomorphisms. For each that is, give its kernel and its image, and say whether it is injective, surjective, both or neither.
 
 (a) $\alpha \colon \mathbb{Z}/12 \to \mathbb{Z}/12$, $x \mapsto 3x$.
@@ -404,7 +404,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? Give a proof or a witness for each.
 
 (a) For every group $G$, the map $G \to G$, $x \mapsto x^{-1}$, is a homomorphism.
@@ -431,7 +431,7 @@ $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Supply the missing expression, and the reasons for the two equalities on either side of it, in this proof that the image of a subgroup is a subgroup.
 
 > Let $f \colon G \to H$ be a homomorphism and $L \le G$. The set $f(L)$ is not empty, since it contains $f(e)$. Let $x, y \in f(L)$, say $x = f(a)$ and $y = f(b)$ with $a, b \in L$. Then
@@ -451,7 +451,7 @@ The equality before it, $f(b)^{-1} = f(b^{-1})$, is Part 2 of [[grp.homs.hom-pre
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.04 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.04 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 4.** The following argument claims to show that a homomorphism $f \colon G \to H$ preserves the order of every element of finite order. Exactly one step is wrong. Which, and why?
 
 > Let $a \in G$ have order $n$.
@@ -475,7 +475,7 @@ From $f(a^m) = f(e)$ the step concludes $a^m = e$. All the step knows is that $a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.05 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.05 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 5.** The lines below, put in the right order, prove that a homomorphism $f \colon G \to H$ is injective if and only if $\ker f = \lbrace e \rbrace$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** Then $a^{-1} b \in \ker f$, so $a^{-1} b = e$.
@@ -499,7 +499,7 @@ B proves the first direction and begins with "Suppose first". E opens the conver
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** A map $f$ between monoids *preserves products* if $f(xy) = f(x) f(y)$ for all $x, y$ in the source. True or false?
 
 (a) If $M$ is a monoid, $H$ is a group, and $f \colon M \to H$ preserves products, then $f$ sends the identity of $M$ to the identity of $H$.
@@ -522,7 +522,7 @@ What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.07 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.07 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 7.** In each part, give an injective homomorphism with the stated source and target $S_4$, or show that none exists.
 
 (a) Source $C_4$, the cyclic group of order $4$.
@@ -546,7 +546,7 @@ What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Let $\mathbb{F}_3$ be the field $\mathbb{Z}/3$ and $\mathrm{GL}_2(\mathbb{F}_3)$ the group of invertible $2 \times 2$ matrices with entries in $\mathbb{F}_3$. The determinant is a homomorphism from $\mathrm{GL}_2(\mathbb{F}_3)$ to $\mathbb{F}_3^\times = \lbrace 1, 2 \rbrace$ under multiplication.
 
 (a) Find the order of $\mathrm{GL}_2(\mathbb{F}_3)$.
@@ -570,7 +570,7 @@ What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.09 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.09 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 9.** (a) Give a group and an endomorphism of it that is injective and not surjective.
 (b) Give a group and an endomorphism of it that is surjective and not injective.
 (c) Give a finite group and an endomorphism of it of either kind, or show that none exists.
@@ -592,7 +592,7 @@ What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** Let $f \colon G \to H$ and $g \colon H \to K$ be homomorphisms.
 
 (a) Prove that $\ker f \subseteq \ker(g \circ f)$, with equality when $g$ is injective.
@@ -617,7 +617,7 @@ What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $f \colon G \to H$ be a homomorphism and $S$ a subset of $G$.
 
 (a) Prove that $f(\langle S \rangle) = \langle f(S) \rangle$.
@@ -642,7 +642,7 @@ and the right-hand sides, over all choices, are exactly the products of elements
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.12 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.12 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 12.** True or false?
 
 (a) There is a surjective homomorphism from $S_3$ onto a group of order $2$.
@@ -655,7 +655,7 @@ and the right-hand sides, over all choices, are exactly the products of elements
 
 (a) The sign $S_3 \to \lbrace 1, -1 \rbrace$ is a homomorphism, and it is surjective because $\operatorname{sgn}(1\,2) = -1$ and $\operatorname{sgn}(e) = 1$.
 
-(b) Let $f$ be a homomorphism from $S_3$ to a group $Q$ of order $3$. Each transposition $t$ has order $2$, so $f(t)$ has order dividing $2$ by [[grp.homs.order-of-image-element]]. Every element of $Q$ has order dividing $3$, by Lagrange's theorem. The only common divisor of $2$ and $3$ is $1$, so $f(t) = e$. Thus all three transpositions lie in $\ker f$, which is a subgroup ([[grp.homs.kernel-image-subgroups]]). The transpositions generate $S_3$: $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3\,2)^2 = (1\,2\,3)$, so every element of $S_3$ is a product of transpositions. So $\ker f = S_3$, and $f$ is trivial; it is not surjective.
+(b) Let $f$ be a homomorphism from $S_3$ to a group $Q$ of order $3$. Each transposition $t$ has order $2$, so $f(t)$ has order dividing $2$ by [[grp.homs.order-of-image-element]]. Every element of $Q$ has order dividing $3$, by Lagrange's theorem ([[grp.cosets.lagrange]]) applied to the subgroup it generates. The only common divisor of $2$ and $3$ is $1$, so $f(t) = e$. Thus all three transpositions lie in $\ker f$, which is a subgroup ([[grp.homs.kernel-image-subgroups]]). The transpositions generate $S_3$: $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3\,2)^2 = (1\,2\,3)$, so every element of $S_3$ is a product of transpositions. So $\ker f = S_3$, and $f$ is trivial; it is not surjective.
 
 A search of all $3^6$ maps from $S_3$ to $\mathbb{Z}/3$ confirms that only the trivial map is a homomorphism, and of all $2^6$ maps to $\mathbb{Z}/2$, exactly two are: the trivial map and the sign.
 
@@ -665,7 +665,7 @@ A search of all $3^6$ maps from $S_3$ to $\mathbb{Z}/3$ confirms that only the t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be a finite group and $f \colon G \to H$ a homomorphism.
 
 (a) Prove that $|G| = |\ker f| \cdot |\operatorname{im} f|$.
@@ -687,7 +687,7 @@ A search of all $3^6$ maps from $S_3$ to $\mathbb{Z}/3$ confirms that only the t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** For a group $G$ and an integer $k$, let $p_k \colon G \to G$ be the power map $x \mapsto x^k$.
 
 (a) For which groups is $p_k$ a homomorphism for every $k$?
@@ -733,7 +733,7 @@ This is well defined because $4^3 = 64 \equiv 1 \pmod 9$, and a computation show
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $f \colon G \to G$ be an endomorphism with $f \circ f = f$.
 
 (a) Prove that $\ker f \cap \operatorname{im} f = \lbrace e \rbrace$, and that an element $x$ lies in $\operatorname{im} f$ exactly when $f(x) = x$.
@@ -756,7 +756,7 @@ This is well defined because $4^3 = 64 \equiv 1 \pmod 9$, and a computation show
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.homomorphisms.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $G$ be a finite group and $\alpha$ an automorphism of $G$ such that $\alpha \circ \alpha = \mathrm{id}_G$ and $\alpha(x) = x$ only for $x = e$. Prove that $\alpha(x) = x^{-1}$ for every $x \in G$, that $G$ is abelian, and that $|G|$ is odd.
 
 <details>

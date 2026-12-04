@@ -396,6 +396,19 @@ for G in [C6, C12, C8]:
         assert ker == [k for k in range(-3 * n, 3 * n + 1) if k % n == 0]   # the kernel of k -> x^k is nZ
 done("grp.foundations.cyclic-classification.proof-kernel-of-the-power-map", "(instances only)")
 
+# grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n: k -> h^k on Z is constant on the cosets of nZ
+# exactly when h^n = e, and the induced map on Z/nZ is then a homomorphism (instances)
+for n in range(1, 9):
+    for H in [C4, C6, V4, S3, D4, Q8]:
+        for hh in H.elts:
+            pw = lambda k: H.power(hh, k % H.order(hh))
+            constant = all(pw(k) == pw(k + n) for k in range(0, 2 * n))
+            assert constant == (H.power(hh, n) == H.e)
+            if constant:
+                pbar = {k: pw(k) for k in range(n)}
+                assert is_hom(pbar, cyclic(n), H) and pbar[1 % n] == hh     # the induced map sends 1 + nZ to h
+done("grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n", "(instances only)")
+
 # ---------------------------------------------------------------------------
 # grp.homs.eg-quotients-by-surjections (finite analogues of the rows of the table)
 for p in (2, 3, 5):
@@ -449,6 +462,11 @@ done("grp.homs.eg-reduction-z12-to-z4")
 # grp.homs.eg-homs-out-of-cn
 assert count_homs["C4", "S3"] == 4 and len([h for h in S3.elts if S3.power(h, 4) == S3.e]) == 4
 assert len(homs(C6, C4)) == 2 and len([h for h in C4.elts if C4.power(h, 6) == C4.e]) == 2
+transpositions = {perm([[1, 2]], 3), perm([[1, 3]], 3), perm([[2, 3]], 3)}
+assert {h for h in S3.elts if S3.power(h, 4) == S3.e} == {S3.e} | transpositions
+assert [S3.order(h) for h in S3.elts].count(3) == 2                     # the two 3-cycles have order 3
+assert all(C4.power(h, 4) == C4.e for h in C4.elts)
+assert {h for h in C4.elts if C4.power(h, 6) == C4.e} == {h for h in C4.elts if C4.power(h, 2) == C4.e} == {0, 2}
 for n in range(1, 9):
     Cn = cyclic(n)
     for H in [C4, C6, V4, S3, D4, Q8]:
@@ -460,7 +478,7 @@ done("grp.homs.eg-homs-out-of-cn")
 
 # ---------------------------------------------------------------------------
 # grp.homs.false-any-rule-on-cosets
-assert 0 % 6 == 6 % 6 and 0 % 4 != 6 % 4
+assert 0 % 6 == 6 % 6 and 0 % 4 != 6 % 4 and 6 % 4 == 2 and 6 % 4 != 0   # f(6) = 2 + 4Z, so 6Z is not in 4Z
 assert 0 % 2 == 2 % 2 and 0 % 3 != 2 % 3
 for m in range(1, 13):
     for n in range(1, 13):
@@ -474,6 +492,9 @@ assert is_hom(dbl, C2, C4) and kernel(dbl, C2, C4) == {0} and image(dbl) == {0, 
 assert not isomorphic(C2.quotient(frozenset([0])), C4)
 triv = {0: 0}
 assert is_hom(triv, C1, C2) and len(C1.quotient(frozenset([0]))) == 1 != len(C2)
+window = range(-50, 51)
+assert all(2 * (x + y) == 2 * x + 2 * y for x in window for y in window)        # x -> 2x is additive
+assert len({2 * x for x in window}) == len(window) and all((2 * x) % 2 == 0 for x in window)
 done("grp.homs.false-quotient-is-codomain")
 
 
@@ -492,6 +513,16 @@ assert [Q8.order(x) for x in Q8.elts].count(2) == 1
 assert "V4" not in subgroup_types(Q8)
 for G in SMALL:
     assert (quotient_types(G) <= subgroup_types(G)) == (G.name != "Q8")   # Q8 is the only witness of order <= 8
+for n in range(1, 13):   # every quotient of a finite cyclic group is isomorphic to a subgroup
+    Cn = cyclic(n)
+    sub_profiles = {Cn.sub(h).order_profile() for h in Cn.subgroups()}
+    assert all(Cn.quotient(nn).order_profile() in sub_profiles for nn in Cn.normal_subgroups())
+    assert all(Cn.quotient(nn).is_abelian() for nn in Cn.normal_subgroups())
+cosets_q8 = sorted(Q8.cosets(Z), key=lambda c: sorted(c))
+for choice in product(*[sorted(c) for c in cosets_q8]):        # all 16 sets of coset representatives
+    assert any(Q8.table[x, y] not in choice for x in choice for y in choice)
+assert {Q8.table[x, x] for x in Q8.elts if x not in Z} == {next(z for z in Z if z != Q8.e)}   # i^2 = j^2 = k^2 = -1
+assert all(Q8.table[z, z] == Q8.e for z in Z)
 done("grp.homs.false-quotient-embeds")
 
 # grp.homs.false-kernel-times-image
@@ -501,6 +532,13 @@ assert iso_type(direct(C4.sub(kernel(sq, C4, C4)), C4.sub(image(sq)))) == "V4" a
 sg = {x: (perm([[1, 2]], 3) if sign(x) == -1 else S3.e) for x in S3.elts}
 assert is_hom(sg, S3, S3) and len(kernel(sg, S3, S3)) == 3 and len(image(sg)) == 2
 assert direct(S3.sub(kernel(sg, S3, S3)), S3.sub(image(sg))).is_abelian() and not S3.is_abelian()
+assert [h for h in C4.subgroups() if len(h) == 2] == [frozenset({0, 2})]
+t12 = perm([[1, 2]], 3)
+assert {sg[x] for x in S3.generated([t12])} == image(sg) and len(S3.generated([t12])) == 2
+assert any(S3.table[t12, k] != S3.table[k, t12] for k in kernel(sg, S3, S3))
+for G in [C1, C2, C3, V4]:
+    for K in G.normal_subgroups():
+        assert isomorphic(G, direct(G.sub(K), G.quotient(K)))
 for G in [C1, C2, C3, V4]:   # groups of order below 4, and the other group of order 4: no witness
     for H in SMALL:
         for f in homs(G, H):
@@ -540,6 +578,9 @@ assert len(A_) == len(B_) == 4
 assert iso_type(C4xC2.sub(A_)) == "C4" and iso_type(C4xC2.sub(B_)) == "V4"
 assert iso_type(C4xC2.quotient(A_)) == "C2" and iso_type(C4xC2.quotient(B_)) == "C2"
 assert not any(witness_same_quotient_other_sub(G) for G in UP_TO_7)
+for G in (C4, V4):
+    assert any(len(n) == 2 and len(G.quotient(n)) == 2 for n in G.normal_subgroups())
+assert not isomorphic(C4, V4)
 rot_sub, four = D4.generated([r]), D4.generated([after(r, r), s])
 assert iso_type(D4.sub(rot_sub)) == "C4" and iso_type(D4.sub(four)) == "V4"
 assert iso_type(D4.quotient(rot_sub)) == "C2" and iso_type(D4.quotient(four)) == "C2"
@@ -618,6 +659,10 @@ assert is_hom(idm, C3, C3) and is_hom(inv, C3, C3) and idm != inv
 assert kernel(idm, C3, C3) == kernel(inv, C3, C3) and image(idm) == image(inv)
 # (d) the normal subgroups of S3 have orders 1, 3, 6, so no quotient has order 3
 assert sorted(len(n) for n in S3.normal_subgroups()) == [1, 3, 6]
+assert {h for h in S3.subgroups() if len(h) == 2} == {S3.generated([t]) for t in transpositions}
+t13, t23 = perm([[1, 3]], 3), perm([[2, 3]], 3)
+assert S3.m(t13, t12, S3.inverse[t13]) == t23 and t23 not in S3.generated([t12])
+assert S3.generated([perm([[1, 2, 3]], 3)]) == {x for x in S3.elts if sign(x) == 1}
 assert "C3" in subgroup_types(S3) and "C3" not in quotient_types(S3)
 assert count_homs["S3", "C3"] == 1
 done("x.grp.homs.first-isomorphism.04")
@@ -653,6 +698,8 @@ assert sorted(len(n) for n in D4.normal_subgroups()) == [1, 2, 4, 4, 4, 8]
 assert D4.normal_subgroups() == {frozenset([D4.e]), D4.generated([rr]), D4.generated([r]), D4.generated([rr, s]),
                                  D4.generated([rr, after(r, s)]), D4.set}
 assert quotient_types(D4) == {"D4", "V4", "C2", "C1"}
+assert {D4.table[x, x] for x in D4.elts} == {D4.e, rr}
+assert [D4.order(x) for x in D4.elts].count(2) == 5 and [Q8.order(x) for x in Q8.elts].count(2) == 1
 assert sorted(len(n) for n in Q8.normal_subgroups()) == [1, 2, 4, 4, 4, 8]
 assert len(Q8.subgroups()) == 6 and Q8.subgroups() == Q8.normal_subgroups()
 assert quotient_types(Q8) == {"Q8", "V4", "C2", "C1"}

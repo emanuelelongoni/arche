@@ -694,7 +694,7 @@ The normal subgroups of $A_4$ are $\lbrace e \rbrace$, the subgroup $V$ of order
 
 $$\text{the number of homomorphisms } G \to H \;=\; \sum_{N \trianglelefteq G} \big(\text{the number of injective homomorphisms } G/N \to H\big),$$
 
-and only those $N$ count for which $G/N$ is isomorphic to a subgroup of $H$. In all three parts $H$ is cyclic, so $G/N$ must be cyclic. A cyclic group $C_m$ has exactly one subgroup of each order $d$ dividing $m$, and it is cyclic ([[grp.foundations.subgroups-of-cyclic]]). An injective homomorphism from $C_d$ to $C_m$ sends a generator to one of the generators of that subgroup, and each choice gives one ([[grp.homs.eg-homs-out-of-cn]]).
+and only those $N$ count for which $G/N$ is isomorphic to a subgroup of $H$. In all three parts $H$ is cyclic, so $G/N$ must be cyclic. A cyclic group $C_m$ has exactly one subgroup of each order $d$ dividing $m$, and it is cyclic ([[grp.foundations.subgroups-of-cyclic]]). An injective homomorphism from $C_d$ to $C_m$ sends a generator to one of the generators of that subgroup, and each choice gives one ([[grp.homs.homs-from-cyclic]]).
 
 (a) Normal subgroups of $S_3$: $\lbrace e \rbrace$, $A_3$, $S_3$, with quotients $S_3$ (not cyclic: none), $C_2$ (one injective homomorphism into $C_6$, onto the subgroup of order $2$), and the trivial group (one). Total $2$.
 
@@ -993,7 +993,7 @@ By [[grp.homs.first-isomorphism]], $G/N_{a,b} \cong \mathbb{Z} \times \mathbb{Z}
 
 **[[tech.identify-a-quotient-by-a-surjection]]: to prove $G/N \cong Q$, build a surjective homomorphism $G \to Q$ with kernel $N$.** Nothing is defined on cosets. Used here in the first proof of [[grp.homs.quotient-of-product]], in the proof of the classification of cyclic groups, in every row of the table of examples, in the two examples on the circle and on the method, and in Exercises 1, 5, 11, 13, 17 and 18. Where else: the second isomorphism theorem ([[grp.homs.second-isomorphism]]), where the surjection is the projection restricted to a subgroup; $G/Z(G) \cong \operatorname{Inn}(G)$ ([[grp.homs.inner-automorphisms]]); the embedding of $N_G(H)/C_G(H)$ in $\operatorname{Aut}(H)$ ([[grp.homs.n-over-c]]).
 
-**[[tech.factor-through-the-quotient]]: to define a homomorphism out of $G/N$, define one out of $G$ and check that $N$ lies in its kernel.** Used here in Proof B of the first isomorphism theorem, in the examples on $\mathbb{Z}/12\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$ and on homomorphisms out of $C_n$, and in Exercises 3, 7, 8 and 10. Where else: the map $aN \mapsto aM$ of the third isomorphism theorem ([[grp.homs.third-isomorphism]]); every homomorphism to an abelian group factors through the abelianisation ([[grp.solvable.derived-subgroup]]); homomorphisms out of a group given by a presentation ([[grp.free.von-dyck]]).
+**[[tech.factor-through-the-quotient]]: to define a homomorphism out of $G/N$, define one out of $G$ and check that $N$ lies in its kernel.** Used here in Proof B of the first isomorphism theorem, in the fourth proof of [[grp.homs.homs-from-cyclic]], in the example on $\mathbb{Z}/12\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$, and in Exercises 3, 7, 8 and 10. Where else: the map $aN \mapsto aM$ of the third isomorphism theorem ([[grp.homs.third-isomorphism]]); every homomorphism to an abelian group factors through the abelianisation ([[grp.solvable.derived-subgroup]]); homomorphisms out of a group given by a presentation ([[grp.free.von-dyck]]).
 
 **[[tech.check-well-definedness]]: take two names for one coset and show that the outputs agree.** Used here in Proof A and in the second proof of [[grp.homs.quotient-of-product]]; its failure is the false statement [[grp.homs.false-any-rule-on-cosets]]; and Exercise 3 replaces it by a test on one generator. Where else: the product of cosets in [[grp.cosets.quotient-group]]; [[grp.order.well-defined-map]] and [[grp.order.well-defined-operation]].
 
@@ -1013,9 +1013,9 @@ By [[grp.homs.first-isomorphism]], $G/N_{a,b} \cong \mathbb{Z} \times \mathbb{Z}
 
 **[[tech.list-the-possible-kernels]]: the kernel of a homomorphism out of $G$ is one of the normal subgroups of $G$.** Used here in Exercises 4(d), 6 and 7. Where else: a homomorphism out of a simple group is injective or trivial ([[grp.homs.simple-group]]); [[grp.permutations.homomorphic-images-of-sn]].
 
-**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is determined by the images of generators, and those images are constrained.** Used here in the example on homomorphisms out of $C_n$ and in Exercise 14. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.permutations.automorphisms-preserving-transpositions]].
+**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is determined by the images of generators, and those images are constrained.** Used here in the fourth proof of [[grp.homs.homs-from-cyclic]] and in Exercise 14. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.permutations.automorphisms-preserving-transpositions]].
 
-**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup that meet trivially and together give everything.** Used here in Exercise 15. Where else: [[grp.products.internal-semidirect-product]]; [[grp.products.internal-direct-product]].
+**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup that meet only in the identity and together give everything.** Used here in Exercise 15. Where else: [[grp.products.internal-semidirect-product]]; [[grp.products.internal-direct-product]].
 
 **[[tech.work-in-a-quotient]]: pass to $G/N$, where membership of $N$ becomes equality with the identity.** Used here in Exercise 16(b). Where else: [[grp.cosets.quotient-by-centre-cyclic]]; [[grp.cosets.power-lands-in-finite-index]].
 

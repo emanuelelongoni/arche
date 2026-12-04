@@ -2,8 +2,8 @@
 
 Status: in progress
 
-The route is being planned in `plan.yaml` (no blueprint for this cluster was in the checkout when work started; see Departures).
+The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 
 ## Departures from the blueprint
 
-- No `lessons/blueprint/grp.permutations.yaml` was available at the start (4 December 2026, 17:44 UTC). The route was planned locally in `plan.yaml` from the cluster's scope and anchors in `lessons/blueprint/clusters.yaml`. If a blueprint appears, it is used for lessons not yet started, and every id already pushed is kept.
+- No blueprint was available at the start (17:44 UTC), so a local route was planned. The blueprint arrived at 18:02 UTC, before any lesson was started, so the local route was discarded and the blueprint is followed from lesson 1.

@@ -50,6 +50,23 @@ techniques:
   - x.grp.order.poset.01
   near:
   - tech.chase-one-element
+- id: tech.generate-from-above-and-from-below
+  name: Generate from above and from below
+  move: 'Describe the smallest closed object containing a set in two ways: as the intersection of all closed objects containing it, and as everything reached from it in finitely many steps; then show the
+    two agree.'
+  instances:
+  - grp.order.generated-equivalence
+  - x.grp.order.equivalence-and-partition.13
+  near:
+  - tech.double-inclusion
+- id: tech.translate-axioms-one-by-one
+  name: Translate the axioms one by one
+  move: Match each axiom of a structure with one property of the object that encodes it, and prove the correspondence axiom by axiom.
+  instances:
+  - grp.order.equivalence-from-subset
+  - x.grp.order.equivalence-and-partition.08
+  - x.grp.order.equivalence-and-partition.12
+  near: []
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
@@ -60,4 +77,6 @@ requests:
 - what: The blueprint grp.order.yaml names techniques that are not in lessons/techniques/registry.yaml. Those this cluster uses are proposed here under techniques. tech.injective-iff-surjective-on-finite-sets
     is proposed to be folded into tech.compare-sizes-to-force-equality rather than added.
   to: orchestrator
-notes: []
+notes:
+- 'Blueprint technique names matched to registry ids: tech.pair-off-elements is tech.pair-off-with-an-involution; tech.partition-and-count is tech.partition-and-compare-sizes extended to classes of unequal
+  size.'

@@ -1,7 +1,23 @@
 # Proposals from the grp.cosets cluster to the orchestrating session.
-techniques: []
+techniques:
+  - id: tech.choose-a-transversal
+    name: Choose a transversal
+    move: "Fix one representative in each coset and compute with the unique factorisation g = t h, t in the transversal and h in the subgroup."
+    instances: [grp.cosets.index-multiplicative.proof-refine-the-partition, grp.cosets.transversal-product, x.grp.cosets.index.09, x.grp.cosets.index.16, x.grp.cosets.index.18]
+    near: [tech.rewrite-along-a-transversal]
+  - id: tech.product-set-too-big
+    name: The product set is too big
+    move: "Since |HK| = |H||K|/|H ∩ K| cannot exceed |G|, subgroups whose orders multiply past |G| must meet non-trivially."
+    instances: [grp.cosets.intersection-lower-bound, grp.cosets.eg-order-twenty, x.grp.cosets.product-of-subgroups.12, x.grp.cosets.product-of-subgroups.13]
+    near: [tech.compare-sizes-to-force-equality]
+  - id: tech.translate-by-an-element
+    name: Translate by an element
+    move: "Multiplying a subset by one fixed element is a bijection of the group; use it to move a set to one containing e, or to compare sets of the same shape."
+    instances: [grp.cosets.cosets-same-size.proof-translation-is-a-bijection, grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup, x.grp.cosets.cosets.12, x.grp.cosets.cosets.13]
+    near: [tech.turn-coset-equality-into-membership]
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
-requests: []
+requests:
+  - "The blueprint lessons/blueprint/grp.cosets.yaml cites technique ids that are not in the registry: tech.count-by-partition, tech.sandwich-the-order, tech.translate-by-element, tech.check-well-defined, tech.inject-cosets, tech.product-set-too-big. Writers used registry ids in their place (tech.partition-and-compare-sizes, tech.compare-sizes-to-force-equality, tech.check-well-definedness) and proposed tech.translate-by-an-element and tech.product-set-too-big above."
 notes: []

@@ -342,8 +342,8 @@ using $(xyz)^{-1} = z^{-1} y^{-1} x^{-1}$. So inverting the elements $g a g^{-1}
 *Uses.* [[grp.actions.conjugacy-class]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.centre-nontrivial.proof-class-equation of=grp.pgroups.centre-nontrivial check=attacked -->
-**Proof that a non-trivial finite $p$-group has non-trivial centre ([[grp.pgroups.centre-nontrivial]]), from the class equation.**
+<!-- unit: kind=example id=grp.actions.eg-centre-of-a-p-group check=attacked -->
+**Example (the centre of a $p$-group, from the class equation).** This is the proof of [[grp.pgroups.centre-nontrivial]] that the $p$-groups cluster gives as [[grp.pgroups.centre-nontrivial.proof-class-equation]], worked here as an application of the class equation.
 
 *Idea.* In a group of order $p^n$, every term of the class equation except $|Z(G)|$ is divisible by $p$, and so is $|G|$. So $p$ divides $|Z(G)|$, which is at least $1$.
 
@@ -888,3 +888,5 @@ Exercises 1, 2, 3, 4, 5, 7 and 9 use none of these techniques; each says so in i
 **Changed after the second attack.** [[x.grp.actions.class-equation.11]], [[x.grp.actions.class-equation.12]] and [[x.grp.actions.class-equation.15]] (one sentence or link each), the front matter and the technique entry above. These changes have not been re-examined by an attacker; no concrete claim changed, so the script is unchanged.
 
 **Script.** `checks/class_equation.py` asserts, with the lesson's convention for products, the concrete claims of: the pair (the classes and centralisers of $S_3$ and $D_4$, the conjugates computed in the text, the centres); the example on $A_4$ (the classes as listed, the centralisers, that the unions of classes of size dividing $12$ have sizes $1, 4, 12$ and are normal subgroups, and that the $3$-cycles form one class of $8$ in $S_4$); the example on affine maps (the three identities, symbolically); the witnesses of all five false statements (including that $D_4$ and $Q_8$ have $5$ and $1$ elements of order $2$, and the class counts of the groups of order at most $7$); and the answers to Exercises 1 (both forms of the class equation), 5, 6, 7 (for $n = 3$ to $12$), 10, 12, 13, 15 (for $p = 2$ with $D_4$ and $Q_8$, for $p = 3$ with both non-abelian groups of order $27$, and part (d), where it builds $H \times C_p$ and $\mathbb{F}_p^3 \rtimes C_p$ for $p = 3$ and $p = 5$ and checks their centres, and the class sizes of $H \times C_p$) and 16. For Exercise 6 it also finds the normal subgroups of $S_4$ by brute force over all subgroups. It also tests, without earning a mark, the general statements of the Statements section on ten small groups, the claim of Exercise 9 on six groups, the claim of Exercise 11 on five groups of prime power order, and the bound of Exercise 14 on ten groups.
+
+**Id change after merge.** The unit that proved that a non-trivial finite $p$-group has non-trivial centre from the class equation was first written as a proof with the id of the $p$-groups cluster. That cluster owns that id, so the unit is now the example `grp.actions.eg-centre-of-a-p-group`; its text is unchanged apart from the heading, and it remains `attacked`.

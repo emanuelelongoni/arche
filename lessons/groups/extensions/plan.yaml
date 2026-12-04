@@ -1,0 +1,455 @@
+# Plan of the cluster grp.extensions, "Extensions, transfer and the reach of the theory".
+#
+# Written by the cluster's own session because no blueprint file
+# (lessons/blueprint/grp.extensions.yaml) existed when the session started; it stands in for
+# that blueprint. There is no must-cover list: the scope in blueprint/clusters.yaml was the guide.
+# Anchors from clusters.yaml covered here, each owned by exactly one lesson:
+#   grp.extensions.extension                   01    grp.extensions.schur-centre-finite-index   07
+#   grp.extensions.factor-set                  03    grp.extensions.burnside-normal-complement  08
+#   grp.extensions.central-extension           04    grp.extensions.all-sylow-cyclic            09
+#   grp.extensions.transfer                    06    grp.extensions.maschke                     10
+# Conventions, the same in every lesson (the writers of 03 to 06 must not drift from them):
+#   - "An extension of N by Q" is 1 -> N -> G -> Q -> 1: N is the kernel, Q the quotient. Some
+#     books say it the other way round; say so once, and prefer "kernel N, quotient Q".
+#   - Abelian kernel A, written additively in cocycle formulas; s a normalised section (s(1) = 1);
+#     Q acts on the left by x.a = s(x) a s(x)^-1. Factor set f(x,y) = s(x) s(y) s(xy)^-1.
+#     Cocycle identity x.f(y,z) + f(x,yz) = f(x,y) + f(xy,z). Replacing s by c.s adds the
+#     coboundary (dc)(x,y) = c(x) + x.c(y) - c(xy). Product (a,x)(b,y) = (a + x.b + f(x,y), xy).
+#   - Derivation d(xy) = d(x) + x.d(y); principal d_a(x) = a - x.a; complement = all (d(x), x).
+#   - Transfer: LEFT transversal t_1..t_n of H, g t_i = t_g(i) h_i, V(g) = h_1 ... h_n H'.
+#   - Commutators: follow grp.solvable.commutator. The identity in 07 is written for
+#     [x,y] = x^-1 y^-1 x y and c^y = y^-1 c y; translate it if that cluster fixes the other one.
+# Reading an entry. `owns`: definitions and theorems; `proved: false` = stated and used without
+# proof. `proofs`: main theorems only; any other owned theorem has one direct proof whose idea the
+# writer names. `draws_on`: the solution needs another lesson or cluster, and the exercise must not
+# say so. (checked) = confirmed by brute force over normalised cocycles when this plan was written.
+
+cluster: grp.extensions
+route:
+- nn: "01"
+  slug: extension-problem
+  title: The extension problem and when two extensions are the same
+  lesson_id: lesson.grp.extensions.extension-problem
+  hard: false
+  owns:
+    - {id: grp.extensions.extension, kind: definition, gist: "extension of N by Q: an exact sequence 1 -> N -> G -> Q -> 1; morphisms; equivalence is an isomorphism of middle groups that is the identity on N and on Q"}
+    - {id: grp.extensions.equivalence-is-isomorphism, kind: theorem, gist: "a homomorphism of middle groups that is the identity on N and induces the identity on Q is an isomorphism (short five lemma), so equivalence is an equivalence relation"}
+    - {id: grp.extensions.outer-action, kind: theorem, gist: "conjugation by lifts gives a homomorphism Q -> Out(N), an action of Q on N when N is abelian; equivalent extensions give the same one"}
+    - {id: grp.extensions.twisted-classes, kind: theorem, gist: "two extensions of N by Q have an isomorphism of middle groups carrying kernel to kernel iff one is obtained from the other by twisting with automorphisms of N and of Q"}
+    - {id: grp.extensions.extension-problem, kind: definition, gist: "the problem: given N and Q, list the extensions up to equivalence and the middle groups up to isomorphism; with Jordan-Holder this is what is left of classifying finite groups once the simple groups are known"}
+  proofs:
+    - {of: grp.extensions.equivalence-is-isomorphism, ideas: [proof-chase-kernel-and-image, proof-injective-and-equal-orders], note: "the second works for finite groups only; say so"}
+  false_statements:
+    - {id: grp.extensions.false-kernel-and-quotient-determine-group, claim: "N and Q determine G up to isomorphism", witness: "C4 and V4, both with kernel C2 and quotient C2; order 4 is least"}
+    - {id: grp.extensions.false-isomorphic-middle-groups-equivalent, claim: "two extensions of N by Q with isomorphic middle groups are equivalent", witness: "least order 8 (checked): kernel V4, quotient C2, trivial action has 4 classes, 3 of them with middle group C4 x C2, told apart by which element of V4 is the square of a lift. With N and Q of prime order the least is C9, N = Q = C3: reduction mod 3 and its negative give 2 inequivalent classes (an equivalence would be multiplication by u with u = 1 and u = -1 mod 3)"}
+    - {id: grp.extensions.false-isomorphic-kernels-isomorphic-quotients, claim: "if N and M are isomorphic normal subgroups of G then G/N and G/M are isomorphic", witness: "C4 x C2: <(2,0)> has quotient V4, <(0,1)> has quotient C4; order 8 is least. The same group refutes the dual: <(1,0)> = C4 and <(2,0),(0,1)> = V4 both have quotient C2"}
+  opening_pair: {id: grp.extensions.pair-two-ways-to-differ, a: "kernel C3, quotient C2: C6 and S3", b: "kernel C2, quotient C2: C4 and V4", shared: "kernel and quotient do not fix the group; in a the quotient acts differently on the kernel, in b the action is the same and the difference is whether a lift of the generator can have order 2"}
+  techniques: [tech.assemble-from-normal-subgroup-and-quotient, tech.distinguish-by-an-invariant, tech.act-on-normal-subgroup-by-automorphisms, tech.compare-sizes-to-force-equality, tech.search-the-small-groups-first]
+  assumes:
+    - {id: grp.homs.first-isomorphism, reason: "identifies G/i(N) with Q in the definition and in the five-lemma proof"}
+    - {id: grp.homs.inner-automorphisms, reason: "Out(N) = Aut(N)/Inn(N) is the target of the outer action"}
+    - {id: grp.series.jordan-holder, reason: "the statement of the extension problem refers to composition factors"}
+  exercise_ideas:
+    - {form: compute, idea: "for each group of order 8 list the pairs (normal subgroup, quotient) up to isomorphism", draws_on: [grp.classification.order-8]}
+    - {form: compute, idea: "count the automorphisms of C9 that fix 3C9 pointwise and induce the identity on the quotient (3); compare with the number of homomorphisms C3 -> C3"}
+    - {form: example-hunt, idea: "a nilpotent kernel and a nilpotent quotient with a middle group that is not nilpotent (S3)", draws_on: [grp.nilpotent.nilpotent-group]}
+    - {form: prove, idea: "the composition factors of G are those of N together with those of Q", draws_on: [grp.series.composition-series, grp.homs.correspondence]}
+    - {form: prove, idea: "for abelian N the self-equivalences of an extension form a group isomorphic to the derivations Q -> N", draws_on: [grp.extensions.derivation]}
+    - {form: order-lines, idea: "the five-lemma proof, shuffled, with a line that uses commutativity of G added"}
+    - {form: find-flaw, idea: "a proof that G is N x Q which treats a set-theoretic section as a homomorphism"}
+    - {form: explore, idea: "kernel C_p and quotient C_p: tabulate p = 2, 3, 5; conjecture and prove p classes and 2 middle groups", draws_on: [grp.pgroups.order-p-squared]}
+  must_cover: []
+- nn: "02"
+  slug: split-extensions
+  title: Split extensions, sections and complements
+  lesson_id: lesson.grp.extensions.split-extensions
+  hard: false
+  owns:
+    - {id: grp.extensions.section, kind: definition, gist: "a section of G -> Q: a choice of one element in each coset of N (a transversal); normalised if s(1) = 1"}
+    - {id: grp.extensions.split-extension, kind: definition, gist: "an extension is split if some section is a homomorphism"}
+    - {id: grp.extensions.split-iff-complement, kind: theorem, gist: "equivalent: the extension splits; N has a complement in G; the extension is equivalent to N -> N x| Q -> Q for some action. Homomorphic sections correspond one to one to complements"}
+    - {id: grp.extensions.retraction-gives-direct-product, kind: theorem, gist: "a homomorphism r: G -> N restricting to the identity on N exists iff the extension is equivalent to the direct product; a homomorphic section alone gives only a semidirect product"}
+    - {id: grp.extensions.free-quotient-splits, kind: theorem, gist: "an extension whose quotient is Z, or any free group, splits"}
+  proofs:
+    - {of: grp.extensions.split-iff-complement, ideas: [proof-image-of-the-section], note: "one idea; the three implications are steps of it"}
+    - {of: grp.extensions.retraction-gives-direct-product, ideas: [proof-kernel-of-the-retraction, proof-map-into-the-product]}
+  false_statements:
+    - {id: grp.extensions.false-every-extension-splits, claim: "every extension splits", witness: "C4 with kernel C2: the only element of order 2 lies in the kernel; order 4 is least"}
+    - {id: grp.extensions.false-split-means-direct, claim: "a split extension has middle group N x Q", witness: "S3 with kernel A3; order 6 is least, since an abelian split extension is direct"}
+    - {id: grp.extensions.false-complement-passes-down, claim: "if a proper normal subgroup N has a complement in G then so has every normal subgroup of G inside N", witness: "C4 x C2: N = C4 x 1 has the complement 1 x C2, but M = <(2,0)> lies in all three subgroups of order 4; order 8 is least"}
+    - {id: grp.extensions.false-abstract-product-means-split, claim: "if G is isomorphic to N x G/N then N has a complement", witness: "G = Z + (a countable direct sum of copies of Z/2), N = 2Z + 0: a complement would be torsion and so lie in 0 + (sum), which with N does not give G. No finite abelian witness exists (exercise)"}
+  opening_pair: {id: grp.extensions.pair-d4-and-q8-over-c4, a: "D4 with kernel <r>: the reflection s has order 2 and <s> is a complement", b: "Q8 with kernel <i>: every element outside <i> has order 4, so there is no complement", shared: "same kernel C4, same quotient C2, same action (inversion); what differs is whether the quotient can be lifted back as a subgroup"}
+  techniques: [tech.split-with-a-section, tech.rule-out-a-complement-by-element-orders, tech.recognise-a-product-from-inside, tech.build-a-semidirect-product, tech.apply-dedekind-modular-law, tech.extend-from-a-free-basis, tech.test-against-infinite-groups]
+  assumes:
+    - {id: grp.products.complement, reason: "the definition of a complement, used in split-iff-complement"}
+    - {id: grp.products.internal-semidirect-product, reason: "recognises G as N x| K from a complement K"}
+    - {id: grp.free.free-group, reason: "the universal property lifts a basis in free-quotient-splits"}
+  exercise_ideas:
+    - {form: compute, idea: "for each normal subgroup of D4 and of Q8 say whether it has a complement and count the complements (D4: centre 0, <r> 4, each Klein four-subgroup 2)", draws_on: [grp.zoo.d4, grp.zoo.q8]}
+    - {form: true-false, idea: "S_n splits over A_n; GL_n(F) splits over SL_n(F); Q does not split over Z", draws_on: [grp.permutations.alternating-group, grp.linear.order-of-gl, grp.zoo.q-and-q-mod-z]}
+    - {form: example-hunt, idea: "a non-split extension with kernel C2 and quotient A4 (SL_2(F_3), whose only involution is -1)", draws_on: [grp.zoo.sl2-f3]}
+    - {form: prove, idea: "the subgroup of order d of C_n has a complement iff gcd(d, n/d) = 1", draws_on: [grp.foundations.subgroups-of-cyclic, grp.products.crt]}
+    - {form: prove, idea: "a normal subgroup of order p of a finite p-group has a complement iff it does not lie in the Frattini subgroup", draws_on: [grp.pgroups.maximal-subgroups, grp.nilpotent.frattini-subgroup]}
+    - {form: prove, idea: "level 4: if G is finite abelian and G is isomorphic to N x G/N then N is a direct factor (count homomorphisms from G/N into N, G and G/N)"}
+    - {form: find-flaw, idea: "a section V4 -> Q8 defined on generators whose images do not satisfy the relations of V4"}
+    - {form: order-lines, idea: "if K is a complement of N in G and N <= H <= G then H cap K is a complement of N in H: the proof, shuffled", draws_on: [grp.cosets.dedekind-law]}
+  must_cover: []
+- nn: "03"
+  slug: factor-sets
+  title: Factor sets and the second cohomology group for an abelian kernel
+  lesson_id: lesson.grp.extensions.factor-sets
+  hard: true
+  owns:
+    - {id: grp.extensions.two-cocycle, kind: definition, gist: "for a Q-module A: normalised 2-cocycles Z^2(Q,A), 2-coboundaries B^2(Q,A) and H^2(Q,A) = Z^2/B^2, with the formulas of the header"}
+    - {id: grp.extensions.factor-set, kind: theorem, gist: "the factor set of a normalised section is a normalised 2-cocycle (the identity is associativity); another section changes it by a coboundary; its class gives a bijection from the equivalence classes of extensions of A by Q with the given action to H^2(Q,A)"}
+    - {id: grp.extensions.group-from-cocycle, kind: theorem, gist: "for a normalised 2-cocycle f the product (a,x)(b,y) = (a + x.b + f(x,y), xy) makes A x Q a group and an extension of A by Q with factor set f"}
+    - {id: grp.extensions.split-iff-class-zero, kind: theorem, gist: "an extension with abelian kernel splits iff its class in H^2 is zero; the zero class is the semidirect product"}
+    - {id: grp.extensions.h2-of-cyclic, kind: theorem, gist: "for Q = <t> of order n: H^2(Q,A) is A^Q / N(A) with N = 1 + t + ... + t^(n-1); the class is the n-th power of a lift of t, an element of A^Q"}
+  proofs:
+    - {of: grp.extensions.factor-set, ideas: [proof-associativity-is-the-cocycle-identity], note: "the bijection uses group-from-cocycle for surjectivity and equivalence-is-isomorphism for injectivity"}
+    - {of: grp.extensions.h2-of-cyclic, ideas: [proof-nth-power-of-a-lift, proof-reduce-to-the-carry-cocycle], note: "the second shows every cocycle is cohomologous to f(t^i,t^j) = a if i + j >= n, else 0"}
+  false_statements:
+    - {id: grp.extensions.false-any-function-is-a-factor-set, claim: "every normalised function Q x Q -> A defines a group by the product formula", witness: "A = C3, Q = C2 = <t> acting by inversion, f(t,t) = a generator: ((0,t)(0,t))(0,t) = (a,t) but (0,t)((0,t)(0,t)) = (-a,t). The identity at (t,t,t) forces t.f(t,t) = f(t,t)"}
+    - {id: grp.extensions.false-nonzero-factor-set-means-nonsplit, claim: "a section with non-zero factor set shows the extension does not split", witness: "C6 with kernel C3 and s(t) = 1: f(t,t) = 2, a coboundary; s(t) = 3 gives f = 0. Order 6 is least (checked: B^2 is non-zero here and zero for kernel C2, quotient C2)"}
+    - {id: grp.extensions.false-classes-count-groups, claim: "H^2(Q,A) has as many elements as there are middle groups", witness: "kernel C3, quotient C3: 3 classes, 2 groups (C3 x C3 once, C9 twice). Least order 8: kernel V4, quotient C2, trivial action: 4 classes, 2 groups (checked)"}
+    - {id: grp.extensions.false-h2-ignores-the-action, claim: "H^2(Q,A) depends only on the groups Q and A", witness: "Q = C2 on A = V4: trivial action 4 classes; swapping the two coordinates 1 class, only D4 (checked). Infinite: Q = C2 on Z, trivial action 2 classes, sign action 1"}
+  opening_pair: {id: grp.extensions.pair-carry-and-quaternion-signs, a: "Z/100 with kernel the multiples of 10 and the digits 0..9 as section: the factor set is the carry", b: "Q8 with kernel {1,-1} and section 1, i, j, k of V4: the factor set is the table of signs", shared: "representatives multiply as in the quotient up to a correction in the kernel, and associativity constrains the corrections"}
+  techniques: [tech.choose-a-section-and-measure-its-failure, tech.check-well-definedness, tech.take-an-outside-element-and-find-its-relations, tech.distinguish-by-an-invariant, tech.bezout-on-exponents, tech.tabulate-and-guess]
+  proposed: [tech.evaluate-a-word-on-lifts]
+  assumes:
+    - {id: grp.products.semidirect-product, reason: "the zero class in split-iff-class-zero is the semidirect product"}
+    - {id: grp.order.well-defined-map, reason: "a section is a choice of representatives; every construction must be checked against the choice"}
+    - {id: grp.homs.aut-of-cyclic, reason: "lists the actions of Q on a cyclic kernel in the examples and in h2-of-cyclic"}
+  exercise_ideas:
+    - {form: compute, idea: "the factor set of Q8 over {1,-1} for the section 1, i, j, k; show it is not symmetric", draws_on: [grp.zoo.q8]}
+    - {form: compute, idea: "H^2(C2, A) for A = C4 and A = V4 under each action, naming every middle group (C4 trivial: C4 x C2, C8; C4 inverted: D4, Q8; V4 trivial: C2^3, C4 x C2 three times; V4 swapped: D4)", draws_on: [grp.classification.order-8]}
+    - {form: compute, idea: "the groups with an infinite cyclic normal subgroup of index 2: Z, Z x C2 and the infinite dihedral group", draws_on: [grp.zoo.infinite-dihedral, grp.zoo.z]}
+    - {form: example-hunt, idea: "a module with H^2 = 0 although |Q| and |A| are not coprime (C2 swapping the coordinates of V4)", draws_on: [grp.zoo.d4]}
+    - {form: prove, idea: "for Q cyclic of order n and A finite of order prime to n, A^Q = N(A), so every such extension splits", draws_on: [grp.foundations.order-of-element]}
+    - {form: find-flaw, idea: "a check of the cocycle identity for D4 over <r> that leaves out the action on f(y,z)"}
+    - {form: fill-step, idea: "the computation that replacing s by c.s adds dc to the factor set"}
+    - {form: explore, idea: "add two factor sets: which class is the sum of the two C9 classes, and why is the set of classes a group?"}
+  must_cover: []
+- nn: "04"
+  slug: central-extensions
+  title: Central extensions
+  lesson_id: lesson.grp.extensions.central-extensions
+  hard: true
+  owns:
+    - {id: grp.extensions.central-extension, kind: definition, gist: "an extension whose kernel lies in the centre of G: abelian kernel with trivial action; its classes form H^2(Q,A) for the trivial action"}
+    - {id: grp.extensions.commutator-pairing, kind: theorem, gist: "in a central extension with kernel A and abelian quotient Q, c(x,y) = [s(x), s(y)] = f(x,y) - f(y,x) does not depend on the section, is bilinear with c(x,x) = 0, and depends only on the class; G is abelian iff c = 0 iff f is symmetric"}
+    - {id: grp.extensions.central-extensions-of-cyclic, kind: theorem, gist: "the central extensions with kernel A and quotient C_n correspond to A/nA and all have abelian middle group"}
+    - {id: grp.extensions.central-extensions-of-c2-by-v4, kind: theorem, gist: "the 8 classes of central extensions with kernel C2 and quotient V4 correspond to the 8 quadratic forms q on F_2^2, q(x) = square of a lift of x, with q(x+y) - q(x) - q(y) = c(x,y): C2^3 once, C4 x C2 three times, D4 three times, Q8 once"}
+    - {id: grp.extensions.split-central-is-direct, kind: theorem, gist: "a split central extension is a direct product: a complement of a central subgroup is normal"}
+  proofs:
+    - {of: grp.extensions.commutator-pairing, ideas: [proof-change-lifts-by-central-elements, proof-read-off-the-factor-set], note: "the second: coboundaries are symmetric when Q is abelian and the action trivial"}
+    - {of: grp.extensions.central-extensions-of-c2-by-v4, ideas: [proof-squares-of-lifts-form-a-quadratic-form, proof-enumerate-the-cocycles], note: "(checked) 16 cocycles, 2 coboundaries; counts 1, 3, 3, 1"}
+  false_statements:
+    - {id: grp.extensions.false-central-with-abelian-quotient-is-abelian, claim: "a central extension with abelian quotient has abelian middle group", witness: "Q8 or D4 over its centre; order 8 is least, since S3 has trivial centre"}
+    - {id: grp.extensions.false-pairing-determines-class, claim: "the commutator pairing determines the class", witness: "D4 and Q8 over their centres have the same pairing, the one non-zero alternating form on F_2^2; the squares of lifts differ"}
+    - {id: grp.extensions.false-abelian-by-abelian-central-or-split, claim: "an extension with abelian kernel and abelian quotient is central or split", witness: "Q8 with kernel <i>: the quotient inverts the kernel and there is no complement; order 8 is least"}
+  opening_pair: {id: grp.extensions.pair-q8-and-c4xc2-over-c2, a: "C4 x C2 with kernel <(2,0)>: lifts of any two elements of V4 commute", b: "Q8 with kernel {1,-1}: lifts of two different non-identity elements of V4 anticommute", shared: "both are non-split central extensions with kernel C2 and quotient V4; the commutator of two lifts lies in the kernel and does not depend on the lifts"}
+  techniques: [tech.compute-with-central-commutators, tech.rule-out-a-complement-by-element-orders, tech.rule-out-cyclic-central-quotient, tech.choose-a-section-and-measure-its-failure, tech.do-linear-algebra-over-fp, tech.translate-into-commutator-language]
+  proposed: [tech.evaluate-a-word-on-lifts]
+  assumes:
+    - {id: grp.cosets.quotient-by-centre-cyclic, reason: "a central extension with cyclic quotient is abelian"}
+    - {id: grp.solvable.commutator, reason: "the commutator identities give bilinearity of the pairing"}
+    - {id: grp.classification.order-8, reason: "names the middle groups of the eight classes"}
+  exercise_ideas:
+    - {form: compute, idea: "the commutator pairing of the Heisenberg group over F_p with kernel its centre", draws_on: [grp.zoo.heisenberg-p]}
+    - {form: compute, idea: "the quadratic form of each of the eight classes; which three give D4"}
+    - {form: true-false, idea: "there is a non-split central extension with kernel C2 and quotient A4 (true); with kernel C5 and quotient C6 (false)", draws_on: [grp.zoo.sl2-f3, grp.products.crt]}
+    - {form: example-hunt, idea: "a non-split central extension with kernel C2 and quotient S3 (the dicyclic group of order 12, whose only involution is central)", draws_on: [grp.zoo.dic3]}
+    - {form: prove, idea: "no group G has G/Z(G) isomorphic to Q8", draws_on: [grp.zoo.q8, grp.cosets.quotient-by-centre-cyclic]}
+    - {form: prove, idea: "if G/Z(G) is C_p x C_p then G' has order p"}
+    - {form: find-flaw, idea: "a proof that G/Z(G) abelian forces G abelian, which moves a lift past another without the commutator"}
+    - {form: explore, idea: "level 4, p odd: sort the central extensions with kernel C_p and quotient C_p x C_p using the pairing and the p-th power of lifts (a homomorphism here); expect p^3 classes and the four groups C_p^3, C_(p^2) x C_p and the two non-abelian groups; the writer must confirm the count for p = 3 by linear algebra over F_3 in a script", draws_on: [grp.pgroups.order-p-cubed]}
+  must_cover: []
+- nn: "05"
+  slug: derivations-and-schur-zassenhaus
+  title: Complements up to conjugacy, the first cohomology group, and Schur–Zassenhaus by averaging
+  lesson_id: lesson.grp.extensions.derivations-and-schur-zassenhaus
+  hard: true
+  owns:
+    - {id: grp.extensions.derivation, kind: definition, gist: "derivations (1-cocycles) Q -> A, principal derivations, H^1(Q,A) = Z^1/B^1; for the trivial action H^1 = Hom(Q,A)"}
+    - {id: grp.extensions.complements-and-h1, kind: theorem, gist: "in A x| Q the complements of A are the graphs of the derivations; two are conjugate in G iff conjugate by an element of A iff the derivations differ by a principal one; so classes of complements correspond to H^1(Q,A)"}
+    - {id: grp.extensions.h1-of-cyclic, kind: theorem, gist: "for Q = <t> of order n: d -> d(t) identifies Z^1 with ker N, and H^1(Q,A) with ker N / (1 - t)A"}
+    - {id: grp.extensions.order-kills-cohomology, kind: theorem, gist: "for Q finite of order n: n H^1(Q,A) = 0 and n H^2(Q,A) = 0; both vanish when multiplication by n is bijective on A, in particular when A is finite of order prime to n"}
+    - {id: grp.extensions.schur-zassenhaus-abelian-kernel, kind: theorem, gist: "an abelian normal subgroup A of a finite group G with |A| prime to [G:A] has a complement, and all its complements are conjugate"}
+    - {id: grp.extensions.central-coprime-is-direct, kind: theorem, gist: "a central extension of finite groups of coprime orders is a direct product"}
+  proofs:
+    - {of: grp.extensions.order-kills-cohomology, ideas: [proof-sum-the-cocycle-over-one-variable], note: "c(x) = sum over y of f(x,y) gives n f = dc; a = sum of d(y) gives n d(x) = a - x.a"}
+    - {of: grp.extensions.schur-zassenhaus-abelian-kernel, ideas: [proof-average-the-factor-set, proof-act-on-classes-of-transversals], note: "the same computation in two packagings; FORMAT asks to say so"}
+    - {of: grp.extensions.central-coprime-is-direct, ideas: [proof-split-and-the-complement-is-normal, proof-transfer-into-the-kernel], note: "the second waits for lesson 06 and may sit there as an exercise"}
+  false_statements:
+    - {id: grp.extensions.false-complements-are-conjugate, claim: "all complements of an abelian normal subgroup are conjugate", witness: "V4 with kernel <a>: <b> and <ab>; H^1(C2,C2) = Hom(C2,C2) has order 2; order 4 is least"}
+    - {id: grp.extensions.false-conjugate-complements-need-coprime, claim: "if A has a complement and all its complements are conjugate then |A| and [G:A] are coprime", witness: "D4 with A a Klein four-subgroup: 2 complements, conjugate, H^1 = 0 (checked); order 8 is least"}
+    - {id: grp.extensions.false-h1-counts-complements, claim: "A has |H^1(Q,A)| complements", witness: "S3: A3 has 3 complements and H^1 = 0; the number of complements is |Z^1|"}
+    - {id: grp.extensions.false-hall-subgroup-has-complement, claim: "every Hall subgroup of a finite group has a complement, normal or not", witness: "A5: a complement of a Sylow 2-subgroup would have order 15 and index 4, impossible for a simple group of order 60. Order 60 is least, since smaller groups are solvable and have Hall subgroups"}
+  opening_pair: {id: grp.extensions.pair-reflections-in-d3-and-d4, a: "D3 with kernel <r>: 3 complements <s r^i>, all conjugate", b: "D4 with kernel <r>: 4 complements <s r^i>, in 2 classes according to the parity of i", shared: "the complements are indexed by the elements of the kernel, and conjugating by r^j moves i by 2j: the classes are the kernel modulo its doubles"}
+  techniques: [tech.average-over-the-group, tech.choose-a-section-and-measure-its-failure, tech.split-with-a-section, tech.build-a-set-to-act-on, tech.bezout-on-exponents, tech.act-on-normal-subgroup-by-automorphisms, tech.test-against-infinite-groups]
+  assumes:
+    - {id: grp.products.complement, reason: "complements are what the derivations parametrise, inside A x| Q as grp.products.internal-semidirect-product writes it"}
+    - {id: grp.solvable.schur-zassenhaus, reason: "the general theorem; this lesson proves the abelian-kernel case to which it reduces"}
+    - {id: grp.solvable.hall-existence, reason: "groups of order below 60 are solvable, so have Hall subgroups: why A5 is the least witness in false-hall-subgroup-has-complement"}
+  exercise_ideas:
+    - {form: compute, idea: "Z^1, B^1, H^1 for C2 inverting C_n; the number of classes of reflections in D_n (1 for n odd, 2 for n even)", draws_on: [grp.zoo.dn]}
+    - {form: compute, idea: "the complements of V4 in S4 (the 4 point stabilisers, all conjugate) and in A4", draws_on: [grp.zoo.s4, grp.sylow.counting]}
+    - {form: true-false, idea: "in C_p x C_p every subgroup of order p has exactly p complements, no two conjugate (true)"}
+    - {form: example-hunt, idea: "a module with H^2 = 0 and H^1 non-zero (C2 acting on Z by sign: every extension is the infinite dihedral group, with two classes of reflections)", draws_on: [grp.zoo.infinite-dihedral]}
+    - {form: prove, idea: "the number of complements conjugate to Q in A x| Q is the index of the fixed points A^Q in A", draws_on: [grp.actions.orbit-stabiliser]}
+    - {form: prove, idea: "a group of order 20 is C5 x| K with K of order 4; list the groups", draws_on: [grp.classification.order-4p, grp.sylow.counting]}
+    - {form: find-flaw, idea: "the averaging proof applied to C4 over C2, dividing by 2 in a group of order 2"}
+    - {form: fill-step, idea: "the reindexing y -> xy when the derivation identity is summed over y"}
+  must_cover: []
+- nn: "06"
+  slug: transfer
+  title: The transfer homomorphism
+  lesson_id: lesson.grp.extensions.transfer
+  hard: true
+  owns:
+    - {id: grp.extensions.transfer, kind: theorem, gist: "for H of finite index n in G and a left transversal t_1..t_n, write g t_i = t_g(i) h_i; then V(g) = h_1 ... h_n H' in H/H' does not depend on the transversal, and V: G -> H/H' is a homomorphism"}
+    - {id: grp.extensions.transfer-cycle-formula, kind: theorem, gist: "if g permutes the cosets of H in cycles of lengths n_1..n_r through t_1 H..t_r H, then t_j^-1 g^(n_j) t_j lies in H and V(g) is the product of these modulo H'; the n_j add up to n"}
+    - {id: grp.extensions.transfer-into-central-subgroup, kind: theorem, gist: "if H lies in Z(G) and has index n then V(g) = g^n; so g -> g^n is a homomorphism G -> H. More generally V(z) = z^n H' for z in Z(G) cap H"}
+  proofs:
+    - {of: grp.extensions.transfer, ideas: [proof-change-the-transversal-and-reindex, proof-monomial-matrices], note: "the second: the coset action embeds G in H wr S_n, and multiplying the n entries modulo H' is a homomorphism"}
+  false_statements:
+    - {id: grp.extensions.false-transfer-without-abelianising, claim: "the product h_1 ... h_n in H itself does not depend on the transversal", witness: "G = H = S3, n = 1: the transversal {t} gives t^-1 g t"}
+    - {id: grp.extensions.false-transfer-restricts-to-projection, claim: "on H the transfer is the natural map H -> H/H'", witness: "C4 or V4 with H of order 2: V(h) = h^2 = 1; order 4 is least"}
+    - {id: grp.extensions.false-power-map-with-abelian-subgroup, claim: "if G has an abelian subgroup of index n then g -> g^n is a homomorphism", witness: "S3 with A3, n = 2: (12)^2 (13)^2 = e but ((12)(13))^2 is not e; the subgroup must be central"}
+  opening_pair: {id: grp.extensions.pair-gauss-lemma-and-sign-of-s3, a: "G the units mod 7, H = {1,-1}, transversal 1, 2, 3: V(3) = -1 because exactly one of 3, 6, 9 leaves the transversal up to sign; V is the Legendre symbol", b: "G = S3, H = <(12)>, transversal e, (13), (23): V is the sign", shared: "g permutes the cosets and leaves an element of H behind at each; the product of what is left behind is a homomorphism"}
+  techniques: [tech.use-the-transfer, tech.check-well-definedness, tech.act-on-cosets, tech.rewrite-along-a-transversal, tech.abelianise, tech.choose-a-section-and-measure-its-failure]
+  assumes:
+    - {id: grp.actions.coset-action, reason: "g permutes the left cosets of H; the cycle formula follows its cycles"}
+    - {id: grp.solvable.derived-subgroup, reason: "H/H' is the largest abelian quotient, where the order of the factors stops mattering"}
+    - {id: grp.products.wreath-product, reason: "the second proof of well-definedness"}
+  exercise_ideas:
+    - {form: compute, idea: "the transfer Q8 -> <i> (V(i) = 1, V(j) = V(k) = -1) and Q8 -> Z(Q8) (trivial)", draws_on: [grp.zoo.q8]}
+    - {form: true-false, idea: "every transfer out of a perfect group is trivial (true); the transfer into a subgroup of index 2 is g -> g^2 H' (false, S3)"}
+    - {form: prove, idea: "Gauss's lemma: for an odd prime p, the transfer from the units mod p to {1,-1} computed on 1..(p-1)/2 equals g^((p-1)/2)", draws_on: [grp.zoo.units-mod-n, grp.abelian.finite-subgroup-of-field-cyclic]}
+    - {form: prove, idea: "for K <= H <= G of finite index the transfer G -> K/K' is the transfer G -> H/H' followed by the map induced by the transfer H -> K/K'; and for H abelian and normal V(h) is the product of the conjugates of h over the transversal"}
+    - {form: prove, idea: "a finite group with a central Sylow p-subgroup P is P x K", draws_on: [grp.sylow.sylow-subgroup, grp.products.internal-direct-product]}
+    - {form: find-flaw, idea: "a computation of V that takes right-coset representatives in one factor and left in another"}
+    - {form: order-lines, idea: "independence of the transversal"}
+    - {form: explore, idea: "the transfer from S_n to the stabiliser of a point modulo its derived subgroup: compute on a transposition for n = 3, 4, 5, conjecture and prove V = sign^n", draws_on: [grp.permutations.sign]}
+  must_cover: []
+- nn: "07"
+  slug: schur-centre-finite-index
+  title: Schur's theorem, centre of finite index gives finite derived subgroup
+  lesson_id: lesson.grp.extensions.schur-centre-finite-index
+  hard: true
+  owns:
+    - {id: grp.extensions.commutators-depend-on-cosets, kind: theorem, gist: "[x,y] depends only on the cosets x Z(G) and y Z(G); a group with [G:Z(G)] = n has at most n^2 commutators"}
+    - {id: grp.extensions.derived-exponent-divides-index, kind: theorem, gist: "if [G:Z(G)] = n then g^n = 1 for every g in G'"}
+    - {id: grp.extensions.schur-centre-finite-index, kind: theorem, gist: "if Z(G) has finite index in G then G' is finite"}
+    - {id: grp.extensions.finite-derived-finitely-generated, kind: theorem, gist: "partial converse: a finitely generated group with finite derived subgroup has centre of finite index"}
+  proofs:
+    - {of: grp.extensions.schur-centre-finite-index, ideas: [proof-transfer-and-finite-generation, proof-bounded-commutator-length], note: "first: G' is generated by at most n^2 commutators, G' cap Z(G) has finite index in it, so is finitely generated abelian of exponent dividing n, so finite. Second: c^n is central for c = [x,y] and c^(n+1) = [x,y^2] [x^y,y]^(n-1), a product of n commutators, so every element of G' is a product of at most n^3 commutators"}
+  false_statements:
+    - {id: grp.extensions.false-abelian-subgroup-of-finite-index-suffices, claim: "if G has an abelian subgroup of finite index then G' is finite", witness: "the infinite dihedral group: <r> has index 2, G' = <r^2> is infinite, the centre is trivial"}
+    - {id: grp.extensions.false-converse-of-schur, claim: "if G' is finite then Z(G) has finite index", witness: "the central product of countably many copies of D4 with their centres identified: G' = Z(G) has order 2 and G/Z(G) is infinite. Every witness is infinite and not finitely generated"}
+    - {id: grp.extensions.false-central-by-finite-is-finite-times-abelian, claim: "if Z(G) has finite index then G is a direct product of a finite group and an abelian group", witness: "the integer Heisenberg group <x,y,z : [x,y] = z central> modulo z^2: centre <x^2,y^2,z> of index 4, torsion subgroup <z> of order 2, so a finite direct factor would be abelian"}
+  opening_pair: {id: grp.extensions.pair-z-times-s3-and-heisenberg-mod-squares, a: "Z x S3: centre Z x 1 of index 6, derived subgroup 1 x A3", b: "the integer Heisenberg group modulo z^2: centre of index 4, derived subgroup <z> of order 2", shared: "infinite groups in which a commutator depends only on two cosets of the centre, so takes finitely many values, and these generate a finite group"}
+  techniques: [tech.use-the-transfer, tech.rewrite-along-a-transversal, tech.translate-into-commutator-language, tech.expand-a-commutator-of-products, tech.compute-with-central-commutators, tech.test-against-infinite-groups, tech.bound-the-index-of-an-intersection]
+  proposed: [tech.evaluate-a-word-on-lifts]
+  assumes:
+    - {id: grp.free.schreier-lemma, reason: "first proof: G' cap Z(G), of finite index in the finitely generated group G', is finitely generated"}
+    - {id: grp.abelian.finitely-generated-structure, reason: "a finitely generated abelian group of finite exponent is finite"}
+    - {id: grp.solvable.commutator, reason: "second proof: [x,y^2] = [x,y] [x,y]^y and a conjugate of a commutator is a commutator"}
+    - {id: grp.cosets.poincare, reason: "the centre is the intersection of finitely many centralisers of finite index in the partial converse"}
+  exercise_ideas:
+    - {form: compute, idea: "centre, its index, the set of commutators and G' for Z x S3, Z x Q8 and the Heisenberg group modulo z^2"}
+    - {form: prove, idea: "if G/Z(G) is S3 then G' is cyclic of order 3 (a -> [a,t] is a homomorphism on the abelian preimage of A3, with kernel Z(G))", draws_on: [grp.zoo.s3, grp.cosets.quotient-by-centre-cyclic]}
+    - {form: true-false, idea: "if G/Z(G) is a finite p-group then G' is a finite p-group (true)", draws_on: [grp.actions.cauchy]}
+    - {form: example-hunt, idea: "a finitely generated group with an abelian subgroup of index 2 and infinite derived subgroup, other than the infinite dihedral group", draws_on: [grp.products.semidirect-product]}
+    - {form: prove, idea: "a finitely generated group in which every conjugacy class is finite has centre of finite index", draws_on: [grp.actions.orbit-stabiliser, grp.cosets.poincare]}
+    - {form: prove, idea: "a torsion-free group whose centre has finite index is abelian"}
+    - {form: find-flaw, idea: "'G has finitely many commutators, so G' is finite': a finite set can generate an infinite group"}
+    - {form: fill-step, idea: "the step c^(n+1) = c (c^y)^n in the second proof"}
+  must_cover: []
+- nn: "08"
+  slug: burnside-normal-complement
+  title: Burnside's normal p-complement theorem
+  lesson_id: lesson.grp.extensions.burnside-normal-complement
+  hard: true
+  owns:
+    - {id: grp.extensions.normal-p-complement, kind: definition, gist: "a normal subgroup K of a finite group with |K| prime to p and G/K a p-group; then G = K x| P, and K is the set of elements of order prime to p, so it is unique"}
+    - {id: grp.extensions.burnside-fusion, kind: theorem, gist: "if P is an abelian Sylow p-subgroup of G, two elements of P conjugate in G are conjugate in N_G(P)"}
+    - {id: grp.extensions.focal-subgroup, kind: theorem, gist: "for a Sylow p-subgroup P, P cap G' is generated by the x^-1 y with x, y in P conjugate in G, and it is the set of elements of P killed by the transfer G -> P/P'"}
+    - {id: grp.extensions.burnside-normal-complement, kind: theorem, gist: "if a Sylow p-subgroup P lies in the centre of its normaliser then G has a normal p-complement"}
+    - {id: grp.extensions.cyclic-sylow-smallest-prime, kind: theorem, gist: "if p is the smallest prime dividing |G| and the Sylow p-subgroups are cyclic, G has a normal p-complement; so a cyclic Sylow 2-subgroup always has one"}
+    - {id: grp.extensions.simple-group-order-restriction, kind: theorem, gist: "the order of a non-abelian finite simple group is divisible by 12 or by the cube of its smallest prime divisor"}
+  proofs:
+    - {of: grp.extensions.burnside-normal-complement, ideas: [proof-transfer-is-a-power-map-on-p, proof-focal-subgroup-is-trivial], note: "both rest on the transfer; the second separates what holds for every Sylow subgroup from the use of the hypothesis. Say so"}
+    - {of: grp.extensions.cyclic-sylow-smallest-prime, ideas: [proof-no-room-in-the-automorphism-group, proof-sign-of-the-regular-representation], note: "the second is for p = 2 only and uses no transfer"}
+  false_statements:
+    - {id: grp.extensions.false-abelian-sylow-suffices, claim: "an abelian Sylow p-subgroup has a normal p-complement", witness: "S3, p = 3: there is no normal subgroup of order 2; order 6 is least"}
+    - {id: grp.extensions.false-smallest-prime-abelian-sylow, claim: "for the smallest prime p an abelian Sylow p-subgroup has a normal p-complement", witness: "A4, p = 2: four Sylow 3-subgroups; order 12 is least"}
+    - {id: grp.extensions.false-self-normalising-sylow-suffices, claim: "if N_G(P) = P then G has a normal p-complement", witness: "S4, p = 2: P = D4 is self-normalising and there is no normal subgroup of order 3; order 24 is least, since P must be non-abelian"}
+  opening_pair: {id: grp.extensions.pair-s3-at-2-and-a4-at-3, a: "S3, p = 2: P = <(12)> is its own normaliser and A3 is a normal complement", b: "A4, p = 3: P = <(123)> is its own normaliser and V4 is a normal complement", shared: "nothing in the normaliser moves an element of P, and the elements of order prime to p form a normal subgroup; in A4 at p = 2 the normaliser permutes the elements of V4 and there is no complement"}
+  techniques: [tech.use-the-transfer, tech.act-on-normal-subgroup-by-automorphisms, tech.use-the-smallest-prime-divisor, tech.frattini-argument, tech.follow-a-sylow-into-subgroup-or-quotient, tech.track-a-parity-invariant, tech.act-on-itself-by-translation, tech.induct-on-the-order]
+  proposed: [tech.control-fusion-in-the-normaliser]
+  assumes:
+    - {id: grp.sylow.conjugacy, reason: "fusion lemma: P and its conjugate are Sylow subgroups of a centraliser"}
+    - {id: grp.homs.n-over-c, reason: "N_G(P)/C_G(P) embeds in Aut(P) in the corollaries (Aut of C_p x C_p is GL_2(F_p))"}
+    - {id: grp.homs.aut-of-cyclic, reason: "the order of the automorphism group of a cyclic p-group"}
+    - {id: grp.permutations.cayley, reason: "second proof for p = 2: the regular representation, with grp.permutations.sign"}
+  exercise_ideas:
+    - {form: compute, idea: "for each group of order 12 and p = 2, 3: N_G(P), whether P is central in it, and the normal p-complement if there is one", draws_on: [grp.classification.order-12]}
+    - {form: true-false, idea: "a group of order 2m with m odd has a normal subgroup of index 2 (true); a group whose Sylow 2-subgroups are Klein four-groups has a normal 2-complement (false)"}
+    - {form: prove, idea: "there is no simple group of order 396", draws_on: [grp.sylow.counting, grp.sylow.order-pq]}
+    - {form: prove, idea: "for a Sylow p-subgroup P, Z(G) cap G' cap P lies in P'; so with abelian Sylow 2-subgroups no central involution lies in G'", draws_on: [grp.zoo.sl2-f3]}
+    - {form: prove, idea: "a group with a normal p-complement for every prime p is nilpotent", draws_on: [grp.nilpotent.finite-characterisation]}
+    - {form: example-hunt, idea: "two elements of a Sylow 2-subgroup of S4 conjugate in S4 but not in its normaliser", draws_on: [grp.permutations.conjugacy-is-cycle-type, grp.zoo.s4]}
+    - {form: find-flaw, idea: "the transfer proof run for A4 at p = 2, using t^-1 x t = x for an element t of the normaliser"}
+    - {form: explore, idea: "in a simple group of order 60 find the normaliser of a Sylow 2-subgroup and see why Burnside's hypothesis fails at each prime", draws_on: [grp.sylow.simple-of-order-60]}
+  must_cover: []
+- nn: "09"
+  slug: all-sylow-cyclic
+  title: Groups all of whose Sylow subgroups are cyclic
+  lesson_id: lesson.grp.extensions.all-sylow-cyclic
+  hard: true
+  owns:
+    - {id: grp.extensions.metacyclic-group, kind: definition, gist: "metacyclic: a cyclic normal subgroup with cyclic quotient; Z-group: a finite group all of whose Sylow subgroups are cyclic"}
+    - {id: grp.extensions.z-group-is-solvable, kind: theorem, gist: "a Z-group is solvable; subgroups and quotients of Z-groups are Z-groups"}
+    - {id: grp.extensions.cyclic-sylow-in-or-out-of-derived, kind: theorem, gist: "a cyclic Sylow p-subgroup P of G lies in G' or meets G' trivially; for P non-trivial it meets G' trivially exactly when N_G(P) = C_G(P)"}
+    - {id: grp.extensions.all-sylow-cyclic, kind: theorem, gist: "in a Z-group, G' and G/G' are cyclic of coprime orders m and n; so G = <a> x| <b> with a^m = b^n = 1, b a b^-1 = a^r, r^n = 1 mod m and gcd(m, n(r-1)) = 1; in particular G is metacyclic and m is odd"}
+    - {id: grp.extensions.z-group-converse, kind: theorem, gist: "for m, n, r with r^n = 1 mod m and gcd(m, n(r-1)) = 1 the group so presented has order mn, cyclic Sylow subgroups and derived subgroup <a>"}
+    - {id: grp.extensions.cyclic-numbers, kind: theorem, gist: "every group of order n is cyclic iff gcd(n, phi(n)) = 1; every group of square-free order is a Z-group"}
+  proofs:
+    - {of: grp.extensions.cyclic-sylow-in-or-out-of-derived, ideas: [proof-coprime-automorphisms-of-a-cyclic-p-group], note: "an automorphism of order prime to p of a cyclic p-group that is not the identity moves the element of order p, so x -> x^(u-1) is onto"}
+    - {of: grp.extensions.all-sylow-cyclic, ideas: [proof-each-sylow-in-or-out-of-derived, proof-one-prime-at-a-time-in-a-quotient], note: "common steps: G'' = 1 because Aut of a cyclic group is abelian and central-by-cyclic is abelian; splitting by schur-zassenhaus-abelian-kernel. The two ideas are for coprimality: the second avoids the transfer by passing to G modulo the p'-part of G', showing the image of P is normal and equal to its own commutator with b"}
+  false_statements:
+    - {id: grp.extensions.false-cyclic-derived-and-quotient-suffice, claim: "if G' and G/G' are cyclic then every Sylow subgroup is cyclic", witness: "C3 x S3 (order 18): G' = C3, G/G' = C6, Sylow 3-subgroup C3 x C3; the orders must be coprime. Order 18 is least: below it a non-cyclic Sylow subgroup forces order 4, 8, 9, 12 or 16; a p-group with cyclic G/G' is cyclic, and no group of order 12 qualifies"}
+    - {id: grp.extensions.false-abelian-sylows-mean-solvable, claim: "a group all of whose Sylow subgroups are abelian is solvable", witness: "A5 (V4, C3, C5); order 60 is least"}
+    - {id: grp.extensions.false-m-and-n-determine-the-group, claim: "the orders m of G' and n of G/G' determine a Z-group", witness: "m = 5, n = 4: r = 4 gives C5 x| C4 with b^2 central (dicyclic of order 20), r = 2 gives F20 with trivial centre; order 20 is least"}
+  opening_pair: {id: grp.extensions.pair-s3-and-f20, a: "S3 = C3 x| C2", b: "F20 = C5 x| C4, the affine maps x -> ux + v of F_5", shared: "every Sylow subgroup is cyclic; G' is cyclic (C3, C5), G/G' is cyclic (C2, C4), the two orders are coprime, and a generator of the quotient acts on G' without non-trivial fixed points"}
+  techniques: [tech.use-the-transfer, tech.use-the-smallest-prime-divisor, tech.act-on-normal-subgroup-by-automorphisms, tech.take-an-outside-element-and-find-its-relations, tech.induct-on-the-order, tech.follow-a-sylow-into-subgroup-or-quotient, tech.rule-out-cyclic-central-quotient, tech.work-in-a-quotient, tech.build-a-semidirect-product]
+  assumes:
+    - {id: grp.homs.aut-of-cyclic, reason: "Aut of a cyclic group is abelian (G'' = 1) and its order has no room for large primes"}
+    - {id: grp.free.metacyclic-by-generators, reason: "existence and order of the group presented in z-group-converse"}
+    - {id: grp.abelian.primary-decomposition, reason: "an abelian group with cyclic Sylow subgroups is cyclic"}
+    - {id: grp.cosets.quotient-by-centre-cyclic, reason: "G'/G''' is central-by-cyclic, hence abelian"}
+  exercise_ideas:
+    - {form: compute, idea: "all triples (m, n, r) up to isomorphism for orders 30 and 42 (4 and 6 groups) and the group each gives", draws_on: [grp.classification.order-30]}
+    - {form: compute, idea: "is every group of order 255 cyclic? of order 1001? of order 21?", draws_on: [grp.zoo.c7-c3]}
+    - {form: true-false, idea: "Q8 is metacyclic (true); every metacyclic group is a split extension of a cyclic group by a cyclic group (false, Q8)", draws_on: [grp.zoo.q8]}
+    - {form: prove, idea: "in a Z-group the Sylow subgroup for the largest prime is normal"}
+    - {form: prove, idea: "a group of odd order in which every abelian subgroup is cyclic is a Z-group", draws_on: [grp.pgroups.unique-subgroup-of-order-p]}
+    - {form: prove, idea: "the centre of <a> x| <b> is <b^k>, k the order of r modulo m; so Z(G) cap G' = 1"}
+    - {form: find-flaw, idea: "a proof of coprimality that takes the order of r modulo p to be divisible by p"}
+    - {form: explore, idea: "count the groups of order pq and pqr from the divisibilities among p - 1, q - 1, r - 1", draws_on: [grp.sylow.order-pq, grp.sylow.order-pqr]}
+  must_cover: []
+- nn: "10"
+  slug: representations-and-maschke
+  title: Linear representations, Maschke's theorem and Schur's lemma
+  lesson_id: lesson.grp.extensions.representations-and-maschke
+  hard: false
+  owns:
+    - {id: grp.extensions.linear-representation, kind: definition, gist: "a representation of G on a vector space V over a field F: a homomorphism G -> GL(V); invariant subspaces, homomorphisms of representations, irreducible, direct sum, the regular representation"}
+    - {id: grp.extensions.maschke, kind: theorem, gist: "if G is finite and |G| is invertible in F, every invariant subspace of a finite-dimensional representation has an invariant complement"}
+    - {id: grp.extensions.complete-reducibility, kind: theorem, gist: "under the same hypothesis every finite-dimensional representation is a direct sum of irreducible ones"}
+    - {id: grp.extensions.maschke-converse, kind: theorem, gist: "if the characteristic of F divides |G|, the vectors of coordinate sum 0 in the regular representation have no invariant complement"}
+    - {id: grp.extensions.schur-lemma, kind: theorem, gist: "a homomorphism between irreducible representations is zero or an isomorphism; over an algebraically closed field an endomorphism of a finite-dimensional irreducible representation is a scalar"}
+    - {id: grp.extensions.irreducibles-of-abelian-groups, kind: theorem, gist: "a finite group is abelian iff all its irreducible complex representations have dimension 1"}
+  proofs:
+    - {of: grp.extensions.maschke, ideas: [proof-average-a-projection, proof-average-an-inner-product], note: "the second needs F = R or C; the first is the averaging of lesson 05 again, say so in Connections"}
+    - {of: grp.extensions.schur-lemma, ideas: [proof-kernel-and-image-are-invariant, proof-subtract-an-eigenvalue], note: "one idea for each half"}
+    - {of: grp.extensions.irreducibles-of-abelian-groups, ideas: [proof-commuting-operators-are-scalars, proof-common-eigenvector]}
+  false_statements:
+    - {id: grp.extensions.false-maschke-in-any-characteristic, claim: "Maschke's theorem holds over every field", witness: "C2 swapping the coordinates of F_2^2: the line through (1,1) is the only invariant line; group of order 2, dimension 2"}
+    - {id: grp.extensions.false-maschke-for-infinite-groups, claim: "Maschke's theorem holds for infinite groups over C", witness: "Z acting on C^2 by n -> the matrix with rows (1,n), (0,1)"}
+    - {id: grp.extensions.false-schur-scalar-over-any-field, claim: "an endomorphism of an irreducible representation is a scalar over any field", witness: "C3 rotating R^2 by a third of a turn: irreducible over R, and the rotation itself commutes with the action; C3 is least, since real representations of C2 split into eigenlines"}
+  opening_pair: {id: grp.extensions.pair-permuting-coordinates, a: "S3 permuting the coordinates of Q^3", b: "C2 swapping the coordinates of Q^2", shared: "the constant vectors form an invariant line, the vectors of sum 0 an invariant complement, and averaging a vector over the group projects it onto the constants"}
+  techniques: [tech.average-over-the-group, tech.let-the-group-act, tech.interpret-the-fixed-points, tech.split-with-a-section, tech.do-linear-algebra-over-fp, tech.pass-to-the-character-group, tech.test-against-infinite-groups]
+  assumes:
+    - {id: grp.actions.action, reason: "a representation is an action by linear maps"}
+    - {id: grp.abelian.dual-group, reason: "the one-dimensional representations of a finite abelian group"}
+    - {id: grp.permutations.cayley, reason: "the regular representation is faithful, for the converse in irreducibles-of-abelian-groups"}
+  exercise_ideas:
+    - {form: compute, idea: "decompose the permutation representation of S3 on C^3 and the regular representation of C4 over C", draws_on: [grp.zoo.s3]}
+    - {form: true-false, idea: "a 2-dimensional complex representation of a finite group is reducible iff its image is abelian (true)"}
+    - {form: prove, idea: "a finite p-group acting linearly on a non-zero finite-dimensional space over F_p fixes a non-zero vector; so its only irreducible representation there is the trivial one", draws_on: [grp.actions.fixed-point-congruence]}
+    - {form: prove, idea: "a finite group with a faithful irreducible complex representation has cyclic centre", draws_on: [grp.abelian.finite-subgroup-of-field-cyclic]}
+    - {form: example-hunt, idea: "an element of finite order in GL_2(F_p) that is not diagonalisable over any extension field; why none exists in GL_n(C)", draws_on: [grp.sylow.sylow-of-gl]}
+    - {form: example-hunt, idea: "a representation of S3 over F_3 with an invariant subspace that has no invariant complement (permuting the coordinates of F_3^3)"}
+    - {form: find-flaw, idea: "the averaged projection written down over F_p for a group of order divisible by p"}
+    - {form: explore, idea: "average an inner product on R^2: every finite subgroup of GL_2(R) is conjugate to a group of rotations and reflections, hence cyclic or dihedral", draws_on: [grp.zoo.dn, grp.zoo.euclidean-plane]}
+  must_cover: []
+- nn: "11"
+  slug: characters
+  title: Characters, their orthogonality, and what Burnside's p^a q^b theorem needs
+  lesson_id: lesson.grp.extensions.characters
+  hard: true
+  owns:
+    - {id: grp.extensions.character, kind: definition, gist: "the character of a finite-dimensional complex representation, chi(g) = trace of g; class functions; the inner product (1/|G|) sum of a(g) times the conjugate of b(g); chi(1) is the degree"}
+    - {id: grp.extensions.character-orthogonality, kind: theorem, gist: "the characters of two irreducible complex representations of a finite group have inner product 1 if the representations are isomorphic and 0 if not"}
+    - {id: grp.extensions.character-determines-representation, kind: theorem, gist: "complex representations with the same character are isomorphic; chi is irreducible iff its inner product with itself is 1; multiplicities are inner products"}
+    - {id: grp.extensions.linear-characters, kind: theorem, gist: "the characters of degree 1 are the homomorphisms G -> C^x; there are [G:G'] of them"}
+    - {id: grp.extensions.character-table-facts, kind: theorem, proved: false, gist: "stated and used: the number of irreducible characters is the number of conjugacy classes; the squares of the degrees add up to |G|; the columns of the table are orthogonal; the degrees divide |G|"}
+    - {id: grp.extensions.prime-power-class, kind: theorem, proved: false, gist: "stated: a finite group with a conjugacy class of prime-power size greater than 1 is not simple. The lesson says what the proof needs: character values are sums of roots of unity, |C| chi(g)/chi(1) is an algebraic integer, and |chi(g)| = chi(1) only when g acts as a scalar"}
+  proofs:
+    - {of: grp.extensions.character-orthogonality, ideas: [proof-average-a-linear-map-and-apply-schur, proof-dimension-of-the-fixed-space], note: "the second: the dimension of the fixed vectors is the average of the character, the linear twin of grp.actions.orbit-counting, applied to Hom(V,W)"}
+    - {of: grp.solvable.burnside-paqb, ideas: [proof-prime-power-class], note: "cross-cluster and conditional on prime-power-class: a minimal counterexample is simple; a non-identity z in the centre of a Sylow p-subgroup has a class of size dividing q^b; size 1 makes z central"}
+  false_statements:
+    - {id: grp.extensions.false-character-table-determines-group, claim: "groups with the same character table are isomorphic", witness: "D4 and Q8; order 8 is least, since the table of an abelian group determines it and S3 is the only non-abelian group of smaller order"}
+    - {id: grp.extensions.false-three-primes-solvable, claim: "a group whose order has three prime divisors is solvable", witness: "A5, of order 2^2 . 3 . 5; order 60 is least"}
+    - {id: grp.extensions.false-full-value-only-at-identity, claim: "if |chi(g)| = chi(1) then g = e", witness: "the 2-dimensional character of Q8 at -1 is -2: g acts as a scalar. For degree 1 already C2 and its sign character"}
+  opening_pair: {id: grp.extensions.pair-tables-of-c3-and-s3, a: "the table of C3, with a primitive cube root of unity", b: "the table of S3: trivial, sign, and (2, 0, -1), got by removing the trivial character from the permutation character (3, 1, 0)", shared: "the rows are orthonormal once each class is weighted by its size; there are as many rows as classes; the squares of the degrees add up to the order"}
+  techniques: [tech.average-over-the-group, tech.count-orbits-by-averaging, tech.abelianise, tech.pass-to-the-character-group, tech.take-a-minimal-counterexample, tech.build-normal-subgroups-from-classes, tech.interpret-the-fixed-points]
+  assumes:
+    - {id: grp.actions.class-equation, reason: "class sizes weight the inner product and enter the p^a q^b reduction"}
+    - {id: grp.abelian.dual-group, reason: "counts the characters of degree 1 of G/G'"}
+    - {id: grp.solvable.burnside-paqb, reason: "the statement whose proof is reduced here to prime-power-class; a minimal counterexample is simple because solvability passes to extensions"}
+    - {id: grp.pgroups.centre-nontrivial, reason: "supplies the element z in the reduction"}
+  exercise_ideas:
+    - {form: compute, idea: "the character tables of D4, Q8 and A4", draws_on: [grp.zoo.a4, grp.permutations.class-splitting-in-an]}
+    - {form: compute, idea: "the permutation character of S4 on 4 points: its inner product with the trivial character and with itself (1 and 2)", draws_on: [grp.actions.orbit-counting]}
+    - {form: compute, idea: "the degrees of the irreducible characters of a non-abelian group of order p^3 (p^2 of degree 1, p - 1 of degree p)", draws_on: [grp.pgroups.order-p-cubed]}
+    - {form: true-false, idea: "a finite group with exactly two irreducible characters has order 2 (true)", draws_on: [grp.actions.class-equation]}
+    - {form: prove, idea: "an irreducible character has degree at most the index of any abelian subgroup"}
+    - {form: prove, idea: "the g with chi(g) = chi(1) form a normal subgroup; read the normal subgroups of S4 off its table", draws_on: [grp.homs.kernel-normal, grp.zoo.s4]}
+    - {form: find-flaw, idea: "an orthogonality check that sums over classes without the class sizes"}
+    - {form: fill-step, idea: "in the p^a q^b reduction, why the class of z has size a power of q"}
+  must_cover: []
+- nn: "12"
+  slug: mixed-sheet
+  title: Mixed sheet on extensions, transfer and representations
+  lesson_id: lesson.grp.extensions.mixed-sheet
+  hard: true
+  min_exercises: 20
+  owns: []
+  proofs: []
+  false_statements: []
+  opening_pair: "None: a mixed sheet has no single phenomenon to open with; FORMAT.md allows one sentence saying so in place of the pair."
+  techniques: [tech.use-the-transfer, tech.average-over-the-group, tech.choose-a-section-and-measure-its-failure, tech.rule-out-a-complement-by-element-orders, tech.use-the-smallest-prime-divisor, tech.act-on-normal-subgroup-by-automorphisms, tech.take-a-minimal-counterexample, tech.compute-with-central-commutators]
+  assumes:
+    - {id: grp.classification.order-12, reason: "names the middle groups in the extension counts of the sheet"}
+    - {id: grp.sylow.counting, reason: "the non-simplicity exercises start from Sylow counts"}
+  exercise_ideas:
+    - {form: compute, idea: "the central extensions with kernel C2 and quotient S3: two classes, with middle groups C2 x S3 and the dicyclic group of order 12", draws_on: [grp.classification.order-12, grp.zoo.dic3]}
+    - {form: compute, idea: "the character degrees of the non-abelian group of order 21 from [G:G'] and the sum of squares (1, 1, 1, 3, 3)", draws_on: [grp.zoo.c7-c3, grp.actions.class-equation]}
+    - {form: compute, idea: "the complements of C5 in F20 and their classes (5, one class); the same for C5 x C4", draws_on: [grp.zoo.f20]}
+    - {form: true-false, idea: "a group of order 210 is solvable and has a normal subgroup of index 2 (true)", draws_on: [grp.sylow.sylow-subgroup]}
+    - {form: true-false, idea: "if [G:Z(G)] = n then g -> g^n is an endomorphism of G with G' in its kernel (true)"}
+    - {form: example-hunt, idea: "a non-abelian group and n > 1 for which g -> g^n is a non-trivial endomorphism (Z x Q8, n = 4)", draws_on: [grp.zoo.q8]}
+    - {form: prove, idea: "a perfect group with an abelian Sylow p-subgroup P (non-trivial) has N_G(P) different from C_G(P)", draws_on: [grp.solvable.derived-subgroup]}
+    - {form: prove, idea: "a group with a cyclic Sylow 2-subgroup of order 2^a has a normal subgroup of index 2^i for each i <= a", draws_on: [grp.pgroups.subgroups-of-every-order, grp.homs.correspondence]}
+    - {form: prove, idea: "Maschke's theorem by a derivation: an invariant subspace W of V gives a derivation G -> Hom(V/W, W), and averaging makes it principal"}
+    - {form: explore, idea: "groups of order p^2 q: which Sylow subgroups are central in their normalisers? Work out A4, D6 and the dicyclic group of order 12, then prove that at least one always is", draws_on: [grp.sylow.order-p2q, grp.zoo.a4]}
+  must_cover: []
+# For proposals.yaml (the orchestrating session's files are not edited by this plan).
+notes_for_proposals:
+  techniques:
+    - {id: tech.evaluate-a-word-on-lifts, move: "Lift elements of a quotient, apply a word to the lifts (a power, a commutator), and show the result does not depend on the lifts; it is then an invariant of the extension.", instances: [grp.extensions.h2-of-cyclic, grp.extensions.commutator-pairing, grp.extensions.central-extensions-of-c2-by-v4, grp.extensions.commutators-depend-on-cosets], near: [tech.choose-a-section-and-measure-its-failure, tech.distinguish-by-an-invariant]}
+    - {id: tech.control-fusion-in-the-normaliser, move: "When two subsets of a Sylow subgroup P are conjugate in G, find two Sylow subgroups inside the normaliser or centraliser of one of them and conjugate one to the other there, so that the conjugating element can be taken in N_G(P).", instances: [grp.extensions.burnside-fusion, grp.extensions.burnside-normal-complement, grp.extensions.focal-subgroup], near: [tech.frattini-argument, tech.normalise-a-sylow-intersection]}
+  cross_cluster_proofs:
+    - {id: grp.solvable.burnside-paqb.proof-prime-power-class, lesson: "11", note: "conditional on grp.extensions.prime-power-class, which is stated without proof"}
+  cross_links:
+    - {from: grp.extensions.schur-zassenhaus-abelian-kernel, rel: specialises, to: grp.solvable.schur-zassenhaus, reason: "the abelian-kernel case, proved here by cocycles; the general proof reduces to it"}
+    - {from: grp.extensions.maschke, rel: same-idea-as, to: grp.extensions.order-kills-cohomology, reason: "both average over the group and divide by its order"}
+  requests:
+    - "Extend depends_on of grp.extensions in clusters.yaml: this plan assumes anchors of grp.series, grp.free, grp.order, grp.classification and grp.permutations, which are not listed there (exercise ideas also draw on grp.zoo, grp.nilpotent and grp.linear)."
+  planning_decisions:
+    - "grp.extensions.factor-set is planned as a theorem (factor set, change of section, classification by H^2); the bare definition of cocycles is grp.extensions.two-cocycle."
+    - "The abelian-kernel case of Schur-Zassenhaus gets its own id here, because it is a weaker statement than grp.solvable.schur-zassenhaus and a proof unit proves one statement."

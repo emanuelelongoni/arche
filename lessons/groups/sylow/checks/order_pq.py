@@ -254,6 +254,11 @@ for p, q in PAIRS_WITH_TWO:
             for b in outside:
                 s = next(s for s in range(1, q) if G.conj(b, a) == G.power(a, s))
                 assert pow(s, p, q) == 1 and s != 1
+                # part 5: for k >= 1 with p not dividing k, b^k conjugates a to a^(s^k)
+                for k in range(1, 2 * p + 1):
+                    if k % p:
+                        bk = G.power(b, k)
+                        assert G.order_of(bk) == p and G.conj(bk, a) == G.power(a, pow(s, k, q))
                 # the action on the cosets a^i P, in the coordinate i: a is x -> x + 1 and b is x -> s x
                 P = G.generated([b])
                 coset = {i: frozenset(G.mul(G.power(a, i), y) for y in P) for i in range(q)}
@@ -349,6 +354,28 @@ assert presented_order(5, 4, 4) == presented_order(5, 4, 2) == 20
 assert H4.is_group() and H2.is_group() and not H4.is_abelian() and not H2.is_abelian()
 assert sorted(H4.centre()) == [(0, 0), (0, 2)] and H2.centre() == [(0, 0)]
 assert is_isomorphism(model(5, 4, 3), H2, {(i, j): (i, (3 * j) % 4) for (i, j) in H2.elements})  # t = 3 = 2^3
+
+
+def mult_order(t, m):
+    return next(k for k in range(1, m + 1) if pow(t, k, m) == 1)
+
+
+assert mult_order(2, 5) == mult_order(3, 5) == 4 and mult_order(4, 5) == 2      # the witness t = 4 has order 2
+# the "order n" version survives for a prime modulus q and any n >= 2: any two t of order n give
+# isomorphic groups, by (i, j) -> (i, k j) where s = t^k with k coprime to n
+for q in primerange(3, 20):
+    for n in divisors(q - 1):
+        if n < 2:
+            continue
+        of_order_n = [t for t in range(2, q) if mult_order(t, q) == n]
+        assert of_order_n
+        for t in of_order_n:
+            Gt = model(q, n, t)
+            for s_ in of_order_n:
+                k = next(k for k in range(1, n) if gcd(k, n) == 1 and pow(t, k, q) == s_)
+                Gs = model(q, n, s_)
+                if q * n <= 60:
+                    assert is_isomorphism(Gs, Gt, {(i, j): (i, (k * j) % n) for (i, j) in Gs.elements})
 # with a prime modulus m and a composite exponent n, order 20 is the first where two t other than 1 exist
 for m in primerange(2, 20):
     for n in range(4, 20):
@@ -374,6 +401,8 @@ assert V4.is_group() and V4.order_census() == {1: 1, 2: 3}          # order 4 = 
 assert (2 - 1) % 2 != 0
 C6 = model(3, 2, 1)
 assert C6.is_abelian() and 6 in C6.order_census() and (3 - 1) % 2 == 0
+S3 = model(3, 2, 2)                                                 # p = 3 > q = 2: 3 does not divide 1, S_3 not cyclic
+assert (2 - 1) % 3 != 0 and len(S3.elements) == 6 and not S3.is_abelian()
 done("grp.sylow.false-order-p-squared-is-cyclic")
 done("grp.sylow.false-divisibility-forces-non-abelian")
 
@@ -476,6 +505,7 @@ done("x.grp.sylow.order-pq.08")
 
 # 10
 assert 3**3 == 27 and 3 * 26 - 11 * 7 == 1 and presented_order(7, 3, 3) == 3
+assert 26 * (-4) + 7 * 15 == 1 and gcd(26, 7) == 1                 # the other filling, and the gcd argument
 done("x.grp.sylow.order-pq.10")
 
 # 11

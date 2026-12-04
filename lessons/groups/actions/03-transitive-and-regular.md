@@ -62,7 +62,7 @@ connections:
     reason: The orbit equation is the partition of the set into orbits, with the size of each orbit written as the index of a stabiliser.
 checks:
   scripts: [checks/transitive_and_regular.py]
-  attack: {date: 2026-12-04, objections: 10, open: 0}
+  attack: {date: 2026-12-04, objections: 13, open: 0}
 ---
 
 # Transitive, free and regular actions, and the orbit equation
@@ -725,7 +725,7 @@ So a rotation of the cube is determined by where it sends one vertex–edge pair
 
 **Techniques.** [[tech.compare-sizes-to-force-equality]].
 
-**Where else.** The same squeeze proves that the rotations act transitively on vertices and on edges in [[grp.actions.eg-cube-rotations]]. The rotation group of each Platonic solid acts regularly on its vertex–edge pairs; for the other Platonic solids, see the lesson on them in this cluster and [[grp.linear.finite-subgroups-of-so3]]. With faces added, the full group of symmetries, reflections included, acts regularly on the triples (vertex, edge, face) with the vertex on the edge and the edge on the face; such a triple is what is usually called a *flag*, and that property is the usual definition of a regular polyhedron.
+**Where else.** The same squeeze proves that the rotations act transitively on vertices and on edges in [[grp.actions.eg-cube-rotations]]. The rotation group of each Platonic solid acts regularly on its vertex–edge pairs; for the other Platonic solids, see the lesson on them in this cluster and [[grp.linear.finite-subgroups-of-so3]]. With faces added, the full group of symmetries, reflections included, acts regularly on the triples (vertex, edge, face) with the vertex on the edge and the edge on the face; such a triple is what is usually called a *flag*. A polyhedron is usually called regular when its symmetry group is transitive on flags; the action on flags is then free automatically, since a symmetry that fixes a flag fixes a vertex, the midpoint of an edge, the centre of a face and the centre of the solid, four points not in one plane, and so is the identity.
 
 </details>
 
@@ -830,7 +830,7 @@ using $c \in G_x$ and $b^{-1} \cdot x = y_2$. So $G$ is transitive on $X^{(2)}$.
 
 **Techniques.** [[tech.restrict-the-action-to-a-subgroup]].
 
-**Where else.** Parts (a) and (b) say that $G$ is the internal semidirect product of $N$ by $G_x$ ([[grp.products.internal-semidirect-product]]); for $S_4$ this is $S_4 = V_4 \rtimes S_3$. Part (a) without normality is the factorisation through a transitive subgroup studied in the lesson on actions on cosets, after [[grp.actions.transitive-is-coset-action]]. If the action of $G$ is faithful, part (b) identifies $G$ with a subgroup of the holomorph of $N$ ([[grp.products.holomorph]]); in general it does so only for the image of $G$ in the group of permutations of $X$. Without faithfulness the identification of $G$ itself fails: $G = C_2 \times C_2$ acting on two points through its first factor, with $N = C_2 \times \lbrace e \rbrace$, satisfies the hypotheses, but $G$ has order $4$ and the holomorph of $C_2$ has order $2$.
+**Where else.** Parts (a) and (b) say that $G$ is the internal semidirect product of $N$ by $G_x$ ([[grp.products.internal-semidirect-product]]); for $S_4$ this is $S_4 = V_4 \rtimes S_3$. Part (a) without normality is the factorisation through a transitive subgroup studied in the lesson on actions on cosets, after [[grp.actions.transitive-is-coset-action]]. If the action of $G$ is faithful, part (b) identifies $G$ with a subgroup of the holomorph of $N$ ([[grp.products.holomorph]]), through $nh \mapsto (n, \text{conjugation by } h)$. Faithfulness enters at one step: if $h \in G_x$ commutes with every element of $N$, then by (b) $h \cdot (n \cdot x) = n \cdot x$ for every $n$, so $h$ fixes every point and lies in the kernel; faithfulness gives $h = e$, so $G_x$ embeds in the automorphism group of $N$. In general it does so only for the image of $G$ in the group of permutations of $X$. Without faithfulness the identification of $G$ itself fails: $G = C_2 \times C_2$ acting on two points through its first factor, with $N = C_2 \times \lbrace e \rbrace$, satisfies the hypotheses, but $G$ has order $4$ and the holomorph of $C_2$ has order $2$.
 
 </details>
 
@@ -912,7 +912,15 @@ No connection was looked for outside group theory.
 9. [[grp.actions.regular-criteria.proof-orbit-map-is-a-bijection]] (the comparison of the two proofs), nit. "Proof A shows which subgroups occur as stabilisers" overstated what Proof A does. Fixed: it now says that Proof A uses that the stabilisers are the conjugates of one of them, so that triviality of one spreads to all.
 10. [[x.grp.actions.transitive-and-regular.14]], nit. "$Q_8$ is a subgroup of $S_8$" should be "isomorphic to a subgroup". Fixed, and the same wording was corrected in [[grp.actions.false-equal-sizes-means-regular]].
 
-**Changed after the attack.** The text of ten units changed: [[grp.actions.pair-rotations-and-four-group]], [[grp.actions.regular-criteria]], [[grp.actions.transitive-orbit-stabiliser.proof-one-orbit]], [[grp.actions.regular-criteria.proof-orbit-map-is-a-bijection]], [[grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit]], [[grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n]], [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]], [[grp.actions.false-equal-sizes-means-regular]] and Exercises 12, 14 and 16; so did the section "Techniques in this lesson". The changed text has not been re-examined by an attacker. A second attack follows, and the orchestrating session will update this line.
+**Changed after the attack.** The text of eleven units changed: [[grp.actions.pair-rotations-and-four-group]], [[grp.actions.regular-criteria]], [[grp.actions.transitive-orbit-stabiliser.proof-one-orbit]], [[grp.actions.regular-criteria.proof-orbit-map-is-a-bijection]], [[grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit]], [[grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n]], [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]], [[grp.actions.false-equal-sizes-means-regular]] and Exercises 12, 14 and 16; so did the section "Techniques in this lesson". The changed text was re-examined in round 2.
+
+**Attack, round 2.** On 4 December 2026 a second attacker, a fresh agent given this file, the round-1 objections and the list of changed units, worked from the mathematics only. It re-derived every changed unit and recomputed their concrete claims, by hand and with a script: the permutations $rs$, $r^2 s$, $r^3 s$; the normality of $\lbrace e, r^2, s, r^2 s \rbrace$ in $D_4$ and its stabilisers at corners $1$ and $2$; the blocks of $A_5$; the witness $C_2 \times C_2$; the counts of vertex–edge pairs and of flags; the labelling and conjugation of Exercise 16(c). It confirmed that all ten round-1 fixes do what this record says. It raised 3 objections, all nits. All 3 were accepted and fixed. None is open and no unit is disputed.
+
+1. The record of round 1 ("Changed after the attack"), nit. It said "ten units" and listed eleven. Fixed: "eleven".
+2. [[x.grp.actions.transitive-and-regular.12]], nit. "Where else" made regularity of the action on flags the definition of a regular polyhedron; the usual definition asks only for transitivity on flags, and freeness follows. Fixed: the sentence now states the definition with transitivity and gives the reason the action is then free (a symmetry fixing a flag fixes four points not in one plane).
+3. [[x.grp.actions.transitive-and-regular.16]], nit. "Where else" did not show where faithfulness is used in embedding $G$ in the holomorph of $N$. Fixed: it now names the map and shows that an element of $G_x$ centralising $N$ fixes every point by (b), so faithfulness makes it $e$. The script is unchanged; the new step is argued in the text.
+
+**Changed in round 2.** The text of two units changed: Exercises 12 and 16 (both in "Where else"), and this record. The script did not change.
 
 **Script.** `checks/transitive_and_regular.py` asserts the concrete claims of every unit marked `script`:
 

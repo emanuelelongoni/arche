@@ -184,6 +184,11 @@ done("grp.foundations.eg-conjugation-relation-and-a-congruence")
 Z6 = residues(6)
 assert Z6.order(1) == 6 and Z6.order(4) == 3 == 6 // gcd(6, 4)
 assert [(4 * m) % 6 for m in (1, 2, 3)] == [4, 2, 0]
+assert Z6.order(0) == 1 and Z6.order((-1) % 6) == 6  # k = 0 and k = -1
+for n in range(1, 40):  # |g^k| is the least m >= 1 with n | mk, which is n/gcd(n, k); n/k only for k | n
+    for k in range(1, 40):
+        least = next(m for m in range(1, n + 1) if (m * k) % n == 0)
+        assert least == n // gcd(n, k) and (least * k == n) == (n % k == 0)
 done("grp.foundations.false-order-of-power-is-n-over-k")
 
 # --- grp.foundations.false-kth-power-trivial-means-order-k -----------------------------

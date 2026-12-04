@@ -1,0 +1,589 @@
+{
+ "id": "H20",
+ "rows": [
+  {
+   "report": "abstraction",
+   "ticket": "#27 (O)",
+   "bearing": "supports",
+   "findings": [
+    "O4",
+    "O5",
+    "O10"
+   ],
+   "note": "Section 4 says 'Consistent with, untested'. Example moves are candidate techniques (O4). Prompts could be keyed to what the profile observes a learner leaning on, not to a declared type (O5). Perceptual steps read off a figure could be flagged (O10). 'Supported by inference' was withdrawn after objection a2.16.",
+   "sources": [
+    "Alcock 2004",
+    "Alcock–Weber 2005",
+    "Zhen n.d.",
+    "Inglis–Mejía-Ramos 2009"
+   ],
+   "evidence_kind": "own inference from observation and mathematicians' testimony",
+   "population": "undergraduates (maths), mathematicians",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "ai-in-learning",
+   "ticket": "#21 (H)",
+   "bearing": "against_in_part",
+   "findings": [
+    "AI3",
+    "AI8",
+    "AI10",
+    "AI16",
+    "AI19",
+    "AI20",
+    "AI21",
+    "AI22",
+    "AI23",
+    "AI27"
+   ],
+   "note": "Labels say 'against H20 ... if the verdict is autonomous'. There is no validated general AI judge of learners' proofs: model-grader agreement was 63-67% against 87%, and biases moved with prompt and model. Techniques are not recognised, and prose fails to translate to Lean. Structured or formal entry is sound by design but narrow. Narrow per-item graders reached about 90%. H20 clashes with P3.",
+   "sources": [
+    "Mahinpei2026",
+    "Sapkota2026",
+    "Zhao2025",
+    "Gonzalez2026",
+    "Ma2025",
+    "Luong2025",
+    "Ospanov2026",
+    "Dekoninck2025",
+    "Pathak2026",
+    "Carl2022",
+    "Patel2025",
+    "Somani2026",
+    "Chen2026"
+   ],
+   "evidence_kind": "observation (benchmarks graded by experts, small course studies)",
+   "population": "undergraduates; other: model-written proofs graded by PhD-level and olympiad experts",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "artists-and-scholars",
+   "ticket": "#26 (N)",
+   "bearing": "sharpens",
+   "findings": [
+    "N1",
+    "N2"
+   ],
+   "note": "Sharpened, checking clause only: any prose judge needs an error rate measured against known answers, adversarially (held-out, renewed challenge set) and per model/prompt/task, before verdicts count. Agreement is not correctness; e-rater was fooled upward; LLM graders erred both ways. Nothing on recognising techniques or widening repertoire.",
+   "sources": [
+    "Kaufman2008",
+    "Kaufman2009",
+    "Kaufman2013",
+    "Bramley2015",
+    "Powers2001",
+    "Perelman2020",
+    "LiH2025",
+    "Lundgren2024",
+    "KunduBarbosa2024",
+    "Mathew2026"
+   ],
+   "evidence_kind": "observation (rater-comparison studies; adversarial challenge study; agreement syntheses); simulation; expert testimony",
+   "population": "other: college students, poets, engineers, essay test takers, master's essays; no mathematicians",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "case-study",
+   "ticket": "#11",
+   "bearing": "mixed",
+   "findings": [
+    "F7",
+    "F13"
+   ],
+   "note": "Section 6: In conflict with P3 for free-prose proofs if entry belongs to an ordinary sitting; needs sharpening (standard of rigour). Lean entry checks with no AI but not which proof and needs a Lean-writing learner; free prose needs a live judge of unknown reliability; technique recognition failed without a model.",
+   "sources": [
+    "Mahinpei et al. 2026",
+    "Dekoninck et al. 2025",
+    "Mahdavi",
+    "Petrov",
+    "Zhao",
+    "Inglis–Alcock 2012",
+    "Inglis et al. 2013"
+   ],
+   "evidence_kind": "our own inference from four designs; observation (studies of model and human proof judging)",
+   "population": "mostly machine-written competition proofs; undergraduates (two studies); undergraduates and mathematicians judging short proofs",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "engineering",
+   "ticket": "#24 (K)",
+   "bearing": "against_in_part",
+   "findings": [
+    "K3",
+    "K5",
+    "K8",
+    "K9",
+    "K11",
+    "K12",
+    "K15",
+    "K16",
+    "K18"
+   ],
+   "note": "Not supported beyond introductory proofs: the authors' primary judge passed 34-38% of expert-failed university proofs; verifiers locate errors poorly; a formal check does not recognise technique or proof used (K3). At competition level best judges match expert agreement; cost is not the obstacle. Medium (rates drift); high on the K3 limit.",
+   "sources": [
+    "QEDBench2026",
+    "OPC2026",
+    "Hard2Verify2025",
+    "VerifGap2026",
+    "Mahinpei2026",
+    "Kim2025",
+    "Pistis2026",
+    "lean-validating",
+    "Carl2022"
+   ],
+   "evidence_kind": "observation (LLM judges against expert grades); expert testimony (documentation)",
+   "population": "other: LLM judges on LLM-written proofs graded by PhD experts; undergraduates' submissions (one course study)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "exercises",
+   "ticket": "#13",
+   "bearing": "against_in_part",
+   "findings": [
+    "F9",
+    "F20",
+    "F2"
+   ],
+   "note": "Against 'recognises its techniques': a formal pass shows a goal closed, not the idea; automation closes goals without the learner's steps; recognising technique in a learner's proof stays unmeasured (#12). A choice can be marked by declaration (20c) or forcing (20a), but that is declared or inferred, not recognised.",
+   "sources": [
+    "Survey2025",
+    "Otte2026",
+    "Iannone2025DIME",
+    "Keenan2026",
+    "Wemmenhove2024",
+    "Massot2024",
+    "#12: F17",
+    "ProofRank2026",
+    "StrategyDiversity2026"
+   ],
+   "evidence_kind": "observation and testimony; our own inference",
+   "population": "undergraduates; machines and human coders",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-knowledge",
+   "ticket": "#18 (E)",
+   "bearing": "sharpens",
+   "findings": [
+    "E20",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27"
+   ],
+   "note": "'The system checks it' holds only for formal or controlled input, and what a pass proves depends on what the item allowed (per-item restriction in Diproche; silent-lemma configuration in Verbose Lean/Waterproof). Round two: four learner tools cover intro to proof and first-year analysis; Naproche family goes further as library format with no learner use; authoring cost per area unmeasured. Learning evidence exploratory.",
+   "sources": [
+    "Massot2024",
+    "Carl2022",
+    "Carl2020",
+    "ThomaIannone2022",
+    "Bottoni2025",
+    "TranMinh2025",
+    "NaprocheRepo",
+    "Felix",
+    "Wemmenhove2024",
+    "Otte2026",
+    "LeanSide2026",
+    "WPExerciseSheets"
+   ],
+   "evidence_kind": "observation (systems' code and documents; exploratory self-selected comparisons); expert testimony (designers); our own inference",
+   "population": "undergraduates (UK first-year 18 vs 139; Swiss 5 vs 52; German first-semester 228 enrolled); software",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-to-informal",
+   "ticket": "#25 (M)",
+   "bearing": "sharpens",
+   "findings": [
+    "M3",
+    "M8",
+    "M10"
+   ],
+   "note": "Formal checking gives no support to 'recognises its techniques'. That is an absence; the argued case against is K3's, and 'Against' was withdrawn after objections A5-6 and R5-2. Checking by formalisation certifies the machine's reading: the proved claim must be shown back, and misreadings still slipped through.",
+   "sources": [
+    "LeanSide2026",
+    "Li2026",
+    "NagashimaHe2018",
+    "HerasKomendantskaya2014",
+    "AI16",
+    "K3"
+   ],
+   "evidence_kind": "observation (think-aloud study; library statistics); our own inference",
+   "population": "23 students of an advanced undergraduate linear-algebra course; Mathlib and Isabelle libraries",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "individual-differences",
+   "ticket": "#28 (P)",
+   "bearing": "sharpens",
+   "findings": [
+    "P6",
+    "P7"
+   ],
+   "note": "Consistent, but untested as a habit-keyed rule. A leaning is real within a course (medium confidence) but not shown stable across areas (low), so compute it per area and recent window and store no type (finding P6). Pushing against a habit was never tested. Generic self-explanation training for reading proofs worked (finding P7).",
+   "sources": [
+    "Alcock 2001",
+    "Alcock–Weber 2010",
+    "Pinto–Tall 1999",
+    "Mejía-Ramos 2015",
+    "Chabris 2017",
+    "Hodds 2014",
+    "Iannone 2011"
+   ],
+   "evidence_kind": "observation; controlled study; expert testimony",
+   "population": "undergraduates (maths); graduate students (maths); other: adult online participants",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "judging-proofs",
+   "ticket": "#12",
+   "bearing": "against_in_part",
+   "findings": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
+   ],
+   "note": "Not supported as written. 'Checks it' is untested on learners' free prose: frontier judges passed 38-46% of flawed university proofs, and Lean routes work only formally or on prepared exercises. Recognising techniques and noticing what the learner leans on are unmeasured on learners' proofs. Showing other approaches needs no judge. One randomised test of machine feedback found no examination gain.",
+   "sources": [
+    "QEDBench2026",
+    "Hard2Verify2025",
+    "Naik2026",
+    "PetrovUSAMO2025",
+    "TROJAN2026",
+    "ProofBench2025",
+    "Mahinpei2026",
+    "Mao2026",
+    "Guo2026LeanSide",
+    "Chen2026b",
+    "Zhao2024",
+    "ProofRank2026",
+    "StrategyDiversity2026",
+    "Sun2026",
+    "Grayzel2026",
+    "OPC2025",
+    "Otte2026"
+   ],
+   "evidence_kind": "observation and controlled study (benchmarks; one randomised classroom study); our own inference for routes",
+   "population": "other: language models judging machine-written proofs; undergraduates (LeanSide, Mahinpei, Chen, Zhao); school pupils (Mao)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-and-memory",
+   "ticket": "#14 (A)",
+   "bearing": "sharpens",
+   "findings": [
+    "A11",
+    "A14"
+   ],
+   "note": "Feedback should carry reasons (information-rich feedback d = 0.99 against 0.24 for reward or punishment). Noticing what a learner leans on needs a check made before any pointer, since pointers raise use at once. Evidence on proofs is thin (two proof tutors, one abstract only). A2, A8 and A13 tag H20 silent.",
+   "sources": [
+    "Wisniewski2020",
+    "Shute2007",
+    "Stamper2013",
+    "KoedingerAleven2007",
+    "Gick1983",
+    "Bassok1989"
+   ],
+   "evidence_kind": "meta-analyses, controlled studies, expert testimony",
+   "population": "school pupils to undergraduates; logic and geometry proof tutors",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-systems",
+   "ticket": "#19 (F)",
+   "bearing": "sharpens",
+   "findings": [
+    "LS1",
+    "LS5",
+    "LS6",
+    "LS14"
+   ],
+   "note": "'Checks it' has narrow-domain precedents, but a pass is not shown to be paper ability. Tagging moves and lemmas is engineering. Recognising techniques and noticing reliance have no precedent in pre-AI tools. Step-level tutoring beat answer-only (2 direct effects). Code sites show other approaches after a solve. Section 6 cites LS6, LS8, LS14.",
+   "sources": [
+    "KLM22",
+    "Survey2025",
+    "Keenan2026",
+    "Otte2026",
+    "CLS22",
+    "lean4game-docs",
+    "VanLehn2011",
+    "VanLehnICCE",
+    "EX-docs",
+    "EX-web",
+    "Matuschak2024",
+    "Hartl2026"
+   ],
+   "evidence_kind": "observation (documents, code); expert testimony (teacher-makers); quasi-experiments and small randomised studies by makers; meta-analysis (abstract, slides)",
+   "population": "undergraduates; other: first-semester trainee teachers; other: self-selected programming learners",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "mathematicians-accounts",
+   "ticket": "#16 (C)",
+   "bearing": "sharpens",
+   "findings": [
+    "C10",
+    "C13",
+    "C19",
+    "C20"
+   ],
+   "note": "'Widen their repertoire' supported as build on the preferred approach, then widen (one two-student case study). A checker that only accepts or rejects is not what practitioners call teaching: substance is reading the learner's text and the next question. Knowing a technique is not choosing it.",
+   "sources": [
+    "AlcockWeber2005",
+    "Rota1997",
+    "Tao2007",
+    "Schoenfeld1979",
+    "Davidovich2008",
+    "GK2010",
+    "Konstantinov2001",
+    "Shen2023"
+   ],
+   "evidence_kind": "observation (two case studies); expert testimony; small controlled study",
+   "population": "undergraduates; mathematicians; selected Moscow pupils",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "measuring-understanding",
+   "ticket": "#20 (G)",
+   "bearing": "sharpens",
+   "findings": [
+    "G13",
+    "G16",
+    "G17",
+    "G18"
+   ],
+   "note": "Finding lines never name H20 as Against; they target the self-compared typed proof (over-credit), P3, and P1. They narrow how checking can work: ordering items measure 'rebuild', judge of typed proofs is #12's. Section 6, added after ST6, says 'Against, as a present capability'.",
+   "sources": [
+    "Froese2024",
+    "Poulsen2023a",
+    "Poulsen2023b",
+    "Iannone2020",
+    "TorabMiandoab2026"
+   ],
+   "evidence_kind": "controlled studies (randomised trials); observation (case studies, review); our own inference",
+   "population": "German university students; US first-year discrete-maths students; UK maths undergraduates; medical students",
+   "confidence": "low",
+   "report_table_disagrees": true
+  },
+  {
+   "report": "motivation",
+   "ticket": "#22 (I)",
+   "bearing": "against_in_part",
+   "findings": [
+    "I3",
+    "I5",
+    "I14",
+    "I20"
+   ],
+   "note": "Feedback should be about the task and its solution, worded as information. On the most complex tasks feedback raised performance by almost nothing (d = .03), which counts against high expectations of the checker teaching. One spare-time mathematician names an independent check as an attraction of Lean.",
+   "sources": [
+    "KlugerDeNisi1996",
+    "Wisniewski2020",
+    "Deci1999",
+    "LeanZulip2025"
+   ],
+   "evidence_kind": "meta-analysis of controlled studies; testimony",
+   "population": "undergraduates, school pupils, other: workers; mathematicians (one)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "neighbouring-crafts",
+   "ticket": "#23 (J)",
+   "bearing": "against_in_part",
+   "findings": [
+    "J1",
+    "J5",
+    "J7",
+    "J8",
+    "J9",
+    "J11",
+    "J12",
+    "J13",
+    "J14",
+    "J15"
+   ],
+   "note": "Round two: 'against in part, medium'. 'Checks it' supported as a verdict with explanation (J9). 'Other approaches' untested. A machine doing the learner's step harms (J8). A formal pass does not show skill on paper (J12/J13); transfer is not shown either way, and no checker policy has evidence (J13-J15).",
+   "sources": [
+    "Gajos2022",
+    "Bastani2025",
+    "Shen2026",
+    "Lehmann2025",
+    "Shin2021",
+    "Shin2023",
+    "Choi2025",
+    "Southwick2026",
+    "BohneKreitz2018",
+    "ThomaIannone2021",
+    "Bottoni2025",
+    "Otte2026",
+    "Lodder2019",
+    "McKay2022",
+    "Salden2008",
+    "Keenan2026",
+    "Massot2025ICTS"
+   ],
+   "evidence_kind": "controlled studies (within a week); observation (archival, self-selected courses); expert testimony; our own inference",
+   "population": "school pupils; developers; professional Go players; online chess players; undergraduates (mathematics, computer science)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "philosophy-of-practice",
+   "ticket": "#17 (D)",
+   "bearing": "sharpens",
+   "findings": [
+    "D1",
+    "D2",
+    "D5",
+    "D8",
+    "D16",
+    "D18"
+   ],
+   "note": "Sharpened. Matching a typed proof to a stored proof needs the missing sameness test. Instead, report the plan level at which the learner's proof diverges from each stored proof and the criteria it meets. Credit viable plans that differ from the stored tree. An omission cannot be typed as routine without evidence the learner can do the step.",
+   "sources": [
+    "Gowers2007",
+    "KahleOitavem2018",
+    "HamamiMorris2024",
+    "DeDeoDuede2026"
+   ],
+   "evidence_kind": "expert testimony plus our own inference",
+   "population": "none studied",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "proof-learning",
+   "ticket": "#15 (B)",
+   "bearing": "sharpens",
+   "findings": [
+    "B3",
+    "B8",
+    "B13",
+    "B14",
+    "B16",
+    "B20"
+   ],
+   "note": "A judge needs a stated standard; checker messages should give the logical reason and separate logic from readability (inference); data-driven subgoal hints inserted into the learner's proof fit a checker; monitoring prompts are candidates. Proof assistants in teaching not searched.",
+   "sources": [
+    "Inglis2013",
+    "Moore2016",
+    "MooreByrne2016",
+    "Maniktala2020",
+    "Schoenfeld1992"
+   ],
+   "evidence_kind": "observation; one controlled study (logic tutor); our own inference",
+   "population": "mathematicians; undergraduates",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "scouting",
+   "ticket": "#10",
+   "bearing": "sharpens",
+   "findings": [
+    "Summary 4c",
+    "R/Tutoring",
+    "R/Dialogue",
+    "R/Self-explanation",
+    "R/Coaching",
+    "R/Testimony",
+    "3.1.7 b1-b2",
+    "3.1.16 b2",
+    "3.1.20 b1-b3",
+    "3.1.22 b1-b2",
+    "Q/Proof study",
+    "3.1.6 b1",
+    "3.1.11 b2",
+    "3.1.21 b2"
+   ],
+   "note": "Summary groups H10 and H20 under 'sharpen'. AI judges false-pass 38-75%; which tutoring row fits a proof checker is not established; self-explanation training improves proof comprehension (d=0.95); scrambled proof lines take a quarter of the time with no detected test difference. Report asks whether explaining to a questioner is core practice beside entering a proof.",
+   "sources": [
+    "QEDBench2026",
+    "VanLehnSlides",
+    "VanLehn2011",
+    "ChiWylie2014",
+    "Thurn2023",
+    "Hodds2014",
+    "Burgoyne2019",
+    "Davidovich2008",
+    "SioOrmerod2009",
+    "Shaw2020",
+    "Davies2020",
+    "Poulsen2023",
+    "PoulsenDistractors2023",
+    "Poulsen2024",
+    "Baniassad2021",
+    "Yang2024",
+    "LeanBenchAudit2026",
+    "Fonseca2017",
+    "Sommerhoff2021"
+   ],
+   "evidence_kind": "controlled study; observation; expert testimony",
+   "population": "undergraduates; AI judges; selected school pupils",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "teacher-and-peers",
+   "ticket": "#33 (R) teacher and peers, revised in round two (1 December 2026)",
+   "bearing": "sharpens",
+   "findings": [
+    "F1",
+    "F2",
+    "F3",
+    "F15",
+    "F16",
+    "F10",
+    "F12"
+   ],
+   "note": "Checker is not a step-level tutor: no hints, own effect on learning unstudied (F1). H20 lacks explaining proofs one reads; build one-off training first (F16). Required live listener unsupported, not ruled out; may matter above reach (F15). Report: verdict on ticket's option, 'not against H20'; R2.5's 'listener for proofs' label agrees, so no disagreement.",
+   "sources": [
+    "VanLehnSlides",
+    "VanLehn2011",
+    "Hodds2014",
+    "HoddsThesis2014",
+    "Bisra2018",
+    "RoscoeChi2008",
+    "VanLehn2007",
+    "Chen2026",
+    "Schmucker2024",
+    "ThomaIannone2021",
+    "Bottoni2025",
+    "Kalyuga2007"
+   ],
+   "evidence_kind": "controlled studies (small, short, mostly not on proof), testimony, and our own inference",
+   "population": "undergraduates (short proofs, physics), school pupils, adults online",
+   "confidence": "low",
+   "report_table_disagrees": false
+  }
+ ]
+}

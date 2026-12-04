@@ -1,0 +1,1074 @@
+{
+ "report": "/home/user/arche/docs/research/formal-knowledge.md",
+ "ticket": "#18 (E)",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "bearing": "silent",
+   "findings": [],
+   "note": "No finding names H1, and section 5 has no row for it.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H2",
+   "bearing": "silent",
+   "findings": [
+    "E17"
+   ],
+   "note": "Report verdict: unsettled. The only support is an analogy: expert boundaries between areas (MSC) are revised every decade, agree less at finer grain, and match computed clusters only moderately (NMI 0.34). Nothing bears directly on depth as breadth around a point.",
+   "sources": [
+    "MSC2020site",
+    "Fraser2019",
+    "Bannister2018",
+    "Li2026"
+   ],
+   "evidence_kind": "observation of classification schemes; our own inference by analogy",
+   "population": "classification schemes and codes assigned by authors, reviewers and editors; no learners",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H3",
+   "bearing": "sharpens",
+   "findings": [
+    "E6",
+    "E21"
+   ],
+   "note": "Sharpen. Techniques with an exact form are held as theorems with slots (IsCompact.induction_on), so their uses can be listed. Techniques without an exact form have no formal home. No agreement figure exists for tagging proof steps with techniques; labels of another kind reached kappa 0.24, so a vocabulary must be tested for agreement first.",
+   "sources": [
+    "MathlibCompact",
+    "MathlibPigeonhole",
+    "LeanCollectAxioms",
+    "MathlibExplode",
+    "NaturalProver2022",
+    "Dosen2003"
+   ],
+   "evidence_kind": "observation of a formal library's code (lexical counts); one annotation study; our own inference",
+   "population": "a formal library, no people studied; 15 mathematics students (undergraduate to doctoral, one US university) as labellers",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H4",
+   "bearing": "sharpens",
+   "findings": [
+    "E5",
+    "E6",
+    "E7",
+    "E16",
+    "E17"
+   ],
+   "note": "Sharpen (an earlier 'against as a complete list' was withdrawn in section 8). Working databases hold typed statement forms: a property's value for an example, implications, closure under constructions, maps. Whether these are a new kind or statements in a schema is a ruling. Refuted claims have working forms. The MSC is too coarse to define clusters, and nothing bears on clusters drawn by hand.",
+   "sources": [
+    "piBaseData",
+    "piBaseWeb",
+    "Groupprops",
+    "Topospaces",
+    "FindStat2014",
+    "MathlibCounterexamples",
+    "MathlibWanted",
+    "FormalConj2026",
+    "MSC2020site",
+    "Bannister2018",
+    "Fraser2019",
+    "MathlibCompact",
+    "Li2026"
+   ],
+   "evidence_kind": "observation of databases, code and data (our counts); our own inference",
+   "population": "databases, wikis and formal libraries; no people studied",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H5",
+   "bearing": "supports",
+   "findings": [
+    "E1",
+    "E4",
+    "E7",
+    "E22"
+   ],
+   "note": "Supported as a structure only. Per-proof prerequisites are an attribution function or directed hypergraph (and/or), with known theory and costs. Mathlib and the standard blueprint tool keep one proof per result, so Archē must hold the alternatives itself, in a structure that would be new. Untested on learners.",
+   "sources": [
+    "Falmagne1990",
+    "FalmagneDoignon2015",
+    "Hockemeyer2003",
+    "Gallo1993",
+    "plastexdepgraph",
+    "LeanBlueprint",
+    "ZulipDiffProofs",
+    "ZulipAltProofs",
+    "MathlibContribute",
+    "Metamath_setmm"
+   ],
+   "evidence_kind": "expert testimony (formal theories); observation of tools and libraries; our own inference (the holdings argument)",
+   "population": "formal theories and libraries; no people studied",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H6",
+   "bearing": "silent",
+   "findings": [
+    "E21"
+   ],
+   "note": "Report verdict: unsettled. The checker treats all proofs of a proposition as equal, and normalisation trivialises proof identity in classical logic. No validated test of 'same idea' exists. Sameness must be defined on proof terms or scripts, or judged by people with a stated test.",
+   "sources": [
+    "Dosen2003",
+    "MathlibPin",
+    "HerasKomendantskaya2014",
+    "NaturalProver2022"
+   ],
+   "evidence_kind": "expert testimony (a logic result); observation (a tool's case studies); our own inference",
+   "population": "formal systems; no learners",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H7",
+   "bearing": "sharpens",
+   "findings": [
+    "E11",
+    "E12",
+    "E13"
+   ],
+   "note": "Sharpen. Discovery programs give a written catalogue of moves (specialise, generalise, negate, echo and others), never checked against how mathematicians work. No designed study had mathematicians rate machine definitions or conjectures; recorded successes rest on human selection. A computed interest score would be an untested hypothesis.",
+   "sources": [
+    "Colton2000",
+    "Colton1999",
+    "DeLaVina",
+    "Davila2024",
+    "Davila2025",
+    "Johansson2011",
+    "Claessen2013",
+    "Tsoukalas2025",
+    "Gangloff2026",
+    "Patel2026",
+    "LenatBrown1983",
+    "Brankovic2014"
+   ],
+   "evidence_kind": "observation of software scored against human-made lists; expert testimony (participants' accounts); one informal demonstration",
+   "population": "software systems; programs' authors and collaborators; 5 undergraduates (CS and engineering, self-report)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H8",
+   "bearing": "sharpens",
+   "findings": [
+    "E1",
+    "E11",
+    "E12",
+    "E13"
+   ],
+   "note": "Sharpen (an earlier 'against' was withdrawn). Metamath notes who shortened a proof and when, but keeps no history of the shortened proofs, so a record of simplification needs more. For machine-made conjectures, recorded successes rest on human selection; E12 bears on H8 only by extension. Graffiti's rule (admit only what is strictly better somewhere) is a candidate admission rule.",
+   "sources": [
+    "Metamath_setmm",
+    "ZulipDiffProofs",
+    "DeLaVina",
+    "Davila2024",
+    "Davila2025",
+    "Colton2000"
+   ],
+   "evidence_kind": "observation (our counts); expert testimony; our own inference",
+   "population": "formal libraries; discovery programs' authors and collaborators",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H9",
+   "bearing": "silent",
+   "findings": [
+    "E5",
+    "E15",
+    "E16"
+   ],
+   "note": "Report verdict: unsettled. Typed relations, theory views and maps make unity computable, but this is untested with learners. Identity across sources is many-to-one and partial, so relations weaker than sameness are needed. 'Independent' has no machine-readable status in any library read.",
+   "sources": [
+    "piBaseData",
+    "Groupprops",
+    "Topospaces",
+    "FindStat2014",
+    "WikidataQuery",
+    "MathlibPin",
+    "RabeKohlhase2013",
+    "FormalConj2026"
+   ],
+   "evidence_kind": "observation of databases and systems; our own inference",
+   "population": "databases and formal systems; no people studied",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H10",
+   "bearing": "sharpens",
+   "findings": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E7",
+    "E14",
+    "E16",
+    "E18",
+    "E19"
+   ],
+   "note": "Sharpen. A formal check certifies validity, not fidelity: audits found many unfaithful formal statements. Mathlib retires hundreds of names a month and may reuse one, so Archē needs its own identifiers and a check of meaning at each update. Upstream contribution is open only to work an expert defends. A table of property records can be checked without Lean.",
+   "sources": [
+    "Ospanov2025",
+    "Poiroux2025",
+    "ReForm2025",
+    "FormalConj2026",
+    "FormalMATH2025",
+    "MathlibStyle",
+    "MathlibPin",
+    "ProofPatch2026",
+    "Luan2025",
+    "MathlibContribute",
+    "LeanBlueprint",
+    "Zhu2026",
+    "StacksTags",
+    "piBaseWeb",
+    "Li2026"
+   ],
+   "evidence_kind": "observation (expert audits; our counts; code); expert testimony (written policies)",
+   "population": "formal libraries and benchmarks, checked by Lean and domain experts; no learners",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H11",
+   "bearing": "sharpens",
+   "findings": [
+    "E2",
+    "E7",
+    "E8",
+    "E9",
+    "E11",
+    "E12",
+    "E15",
+    "E16",
+    "E17"
+   ],
+   "note": "Sharpen, not refuted. Used-by counts rank a syllabus's definitions well (AUROC 0.86) and its theorems weakly (0.65); depth-based and goal-relative measures are untested; the canon may lie outside the graph. The formal fallback is not neutral (Mathlib's generality; Tau Ceti disclaims curation). The source list omits π-Base and ProofWiki. Flag left false: E2 targets one clause, which the table folds into 'sharpen'.",
+   "sources": [
+    "MathlibGraphData",
+    "Gangloff2026",
+    "Li2026",
+    "TauCeti2026",
+    "MathlibContribute",
+    "MathlibPin",
+    "piBaseData",
+    "Kaliszyk2014",
+    "Berczi2025",
+    "Gonzaga2014"
+   ],
+   "evidence_kind": "observation (our computation; one preprint's retrospective analysis); expert testimony; our own inference",
+   "population": "a formal library, curated lists, a national syllabus; no learners",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H12",
+   "bearing": "silent",
+   "findings": [
+    "E9"
+   ],
+   "note": "Report verdict: unsettled. The one syllabus mapped to Mathlib is a single French examination programme, a weak reference for the starting point.",
+   "sources": [
+    "MathlibGraphData"
+   ],
+   "evidence_kind": "observation (our computation)",
+   "population": "a formal library and one curated list; no people studied",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H13",
+   "bearing": "silent",
+   "findings": [
+    "E13"
+   ],
+   "note": "Report verdict: unsettled. One conjecture loop (machine conjecture, learner proof or counterexample, harder conjecture) is a practice form that never completes. There is no evidence on lifelong study.",
+   "sources": [
+    "Brankovic2014",
+    "DeLaVina"
+   ],
+   "evidence_kind": "observation (one session, self-report)",
+   "population": "5 undergraduates (CS and engineering)",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H14",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H15",
+   "bearing": "sharpens",
+   "findings": [
+    "E2",
+    "E4",
+    "E7",
+    "E10",
+    "E22"
+   ],
+   "note": "Sharpen. Reach is cheap (linear) to compute on an and/or structure, and 'needed to state' against 'needed to prove' is working blueprint practice. Compiler dependencies are not prerequisites (74% inserted by the elaborator). People agree only moderately on prerequisites between introductory concepts (kappa about 0.6).",
+   "sources": [
+    "FalmagneDoignon2015",
+    "Gallo1993",
+    "LeanBlueprint",
+    "plastexdepgraph",
+    "Li2026",
+    "ZulipDepGraph",
+    "Alama2012",
+    "Liang2015",
+    "Pan2017",
+    "Gordon2016"
+   ],
+   "evidence_kind": "expert testimony (formal theory); observation (tools; one preprint; annotator agreement); our own inference",
+   "population": "formal libraries; annotators of introductory-concept pairs (not learners)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H16",
+   "bearing": "sharpens",
+   "findings": [
+    "E8",
+    "E9"
+   ],
+   "note": "Sharpen. A syllabus is a list of topics, far sparser than its dependencies and without a structure for techniques. A computed curriculum needs a rule for adding what the topics rest on, and outside input (syllabi or a judge at authoring).",
+   "sources": [
+    "MathlibGraphData",
+    "Gangloff2026",
+    "Li2026"
+   ],
+   "evidence_kind": "observation (our computation; one preprint); our own inference",
+   "population": "a formal library and curated lists; no learners",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H17",
+   "bearing": "sharpens",
+   "findings": [
+    "E10",
+    "E22"
+   ],
+   "note": "Sharpen. Connections held as records of their own have precedents (nanopublications, reified relations). A record of success does not say which route was used, so progress on connections needs events at the level of proofs.",
+   "sources": [
+    "FalmagneDoignon2015",
+    "Falmagne1990",
+    "Bucur2022",
+    "Groth2010",
+    "Nevzorova2023",
+    "Liang2015",
+    "Pan2017"
+   ],
+   "evidence_kind": "expert testimony (formal theories); observation of systems; our own inference",
+   "population": "formal theories and systems; no learners",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H18",
+   "bearing": "silent",
+   "findings": [
+    "E11",
+    "E13"
+   ],
+   "note": "Report verdict: unsettled. 'Hard but within reach' is the best-specified machine criterion, and it produced longer, more complicated statements. In the one small session a teacher controlled difficulty. The loop trains testing conjectures more than making them.",
+   "sources": [
+    "Poesia2024",
+    "Brankovic2014"
+   ],
+   "evidence_kind": "observation of software; one exploratory session",
+   "population": "software; 5 undergraduates",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H19",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H20",
+   "bearing": "sharpens",
+   "findings": [
+    "E20"
+   ],
+   "note": "Sharpen. 'The system checks it' holds only for formal or controlled-language input, and a pass proves only what the item allowed. Per-item restriction (Verbose Lean, Diproche) and audits of the constants a proof uses narrow this. Evidence that writing Lean helps learners is exploratory.",
+   "sources": [
+    "Massot2024",
+    "Carl2022",
+    "ThomaIannone2022",
+    "Bottoni2025",
+    "TranMinh2025"
+   ],
+   "evidence_kind": "observation (exploratory comparisons; logs; questionnaire); expert testimony (designers)",
+   "population": "first-year undergraduates (UK, 7 against 29; Switzerland, about 5 against 35; Germany, 228 enrolled)",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H21",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H22",
+   "bearing": "sharpens",
+   "findings": [
+    "E22"
+   ],
+   "note": "Sharpen (joint row with P2). Success on an item does not reveal which route or proof was used ('more than one way to arrive at a solution'), so the profile needs events at the level of proofs.",
+   "sources": [
+    "FalmagneDoignon2015",
+    "Falmagne1990"
+   ],
+   "evidence_kind": "expert testimony (knowledge-space theory); our own inference",
+   "population": "formal theory; no learners",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H23",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H24",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H25",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H26",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding (out of scope).",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H27",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P1",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by any finding.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P2",
+   "bearing": "sharpens",
+   "findings": [
+    "E22"
+   ],
+   "note": "Sharpen (joint row with H22). A record of success does not show which proof or route was used, so a profile drawn from ordinary work needs events at the level of proofs.",
+   "sources": [
+    "FalmagneDoignon2015",
+    "Falmagne1990"
+   ],
+   "evidence_kind": "expert testimony (formal theory); our own inference",
+   "population": "formal theory; no learners",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P3",
+   "bearing": "supports",
+   "findings": [
+    "E8",
+    "E19"
+   ],
+   "note": "Supported in direction only. In one preprint's reading, a judge spent when the library is made could supply knowledge of the canon that no graph holds. Model fidelity checks are filters that err both ways, not checks.",
+   "sources": [
+    "Gangloff2026",
+    "ReForm2025",
+    "BeyondCompilation2026",
+    "FormalMATH2025"
+   ],
+   "evidence_kind": "observation (one preprint; judges scored against expert labels); our own inference",
+   "population": "language-model judges; labellers with doctoral or medallist-level training; no learners",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P4",
+   "bearing": "against",
+   "findings": [
+    "E3",
+    "E4",
+    "E5",
+    "E14",
+    "E16",
+    "E18",
+    "E19"
+   ],
+   "note": "Against as three states. Practice needs states per statement and per proof, local and over declared ancestors, and fidelity ('the text matches') apart from validity, with its own check. Audits found unfaithful formal statements at at least 14% after expert review and 16 to 40% in older benchmarks. A review state can be keyed to a fingerprint of the elaborated statement.",
+   "sources": [
+    "LeanBlueprint",
+    "plastexdepgraph",
+    "Tao2023PFR",
+    "Zhu2026",
+    "Ospanov2025",
+    "Poiroux2025",
+    "ReForm2025",
+    "FormalConj2026",
+    "ProofPatch2026",
+    "piBaseWeb"
+   ],
+   "evidence_kind": "observation (tool code; expert audits of benchmarks; one preprint); expert testimony",
+   "population": "formal projects and benchmarks; no learners",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P5",
+   "bearing": "sharpens",
+   "findings": [
+    "E5",
+    "E6",
+    "E14",
+    "E15",
+    "E16"
+   ],
+   "note": "Sharpen. Every working database and every structure in section 3 holds records that are not units of H4's four kinds: traits, clauses, views, connections. Section 3 says each 'strains' P5. Flag left false because the table's 'sharpen' already covers this. Whether typed records are a new kind is a ruling.",
+   "sources": [
+    "piBaseData",
+    "Groupprops",
+    "Topospaces",
+    "FindStat2014",
+    "StacksTagsFile",
+    "MathlibCounterexamples",
+    "FalmagneDoignon2015",
+    "SpivakKent2012",
+    "RabeKohlhase2013"
+   ],
+   "evidence_kind": "observation of databases and systems; our own inference",
+   "population": "databases and formal systems; no people studied",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P6",
+   "bearing": "sharpens",
+   "findings": [
+    "E4",
+    "E7",
+    "E10",
+    "E15",
+    "E16",
+    "E22"
+   ],
+   "note": "Sharpen. A reason can be checked mechanically only where a formal proof exists (diff against its dependencies; 'does not use X' by re-checking without X). In a property table, an absent value is the working form of 'not known'. Connection types weaker than sameness are needed: 'part of', 'one direction of', 'generalises'.",
+   "sources": [
+    "LeanBlueprint",
+    "Zhu2026",
+    "Li2026",
+    "Alama2012",
+    "piBaseData",
+    "MathlibPin",
+    "Liang2015",
+    "Pan2017"
+   ],
+   "evidence_kind": "observation of tools and data; our own inference",
+   "population": "formal libraries and databases; no learners",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P7",
+   "bearing": "sharpens",
+   "findings": [
+    "E22"
+   ],
+   "note": "Sharpen. Hours to a theorem must say whether a shared prerequisite counts once. With shared prerequisites counted once, the cheapest route on a hypergraph is NP-hard in general, while reach is linear.",
+   "sources": [
+    "Gallo1993",
+    "FalmagneDoignon2015"
+   ],
+   "evidence_kind": "expert testimony (algorithms; Italiano and Nanni cited, not read)",
+   "population": "formal theory; no people",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P8",
+   "bearing": "supports",
+   "findings": [
+    "E1",
+    "E20",
+    "E21"
+   ],
+   "note": "Supports the premise for Mathlib: it keeps one proof per result and alternatives sit in outside repositories. Tau Ceti is unchecked. Metamath keeps a few hundred alternative proofs, a design precedent but not a Lean upstream. Whether kept proofs share one idea cannot be read off the checker.",
+   "sources": [
+    "ZulipDiffProofs",
+    "ZulipRedundancy",
+    "ZulipFormalizingDiff",
+    "ZulipAltProofs",
+    "MathlibContribute",
+    "MathlibPin",
+    "MathlibDocsLists",
+    "Metamath_setmm",
+    "Dosen2003"
+   ],
+   "evidence_kind": "expert testimony (maintainers on the forum); observation (our counts)",
+   "population": "formal libraries; no people studied",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P9",
+   "bearing": "mixed",
+   "findings": [
+    "E4",
+    "E5",
+    "E8",
+    "E9"
+   ],
+   "note": "Report verdict: unsettled, 'mixed and indirect'. A Mathlib roadmap sat untouched for a year but was later followed, and Formal Abstracts stalled in design. Blueprints and Mathlib's stub library do drive formalisation by gaps on the route to a target. E8 and E9 also name P9; the section 5 row cites only E4 and E5.",
+   "sources": [
+    "ZulipFAmaint",
+    "FormalAbstracts",
+    "MathlibWanted",
+    "LeanBlueprint"
+   ],
+   "evidence_kind": "expert testimony (forum, project page); observation of a library",
+   "population": "formal library projects; no people studied",
+   "confidence": "low",
+   "report_table_disagrees": false
+  }
+ ],
+ "key_findings": [
+  {
+   "id": "S1 (E4, E18, E19)",
+   "claim": "'Checked against Lean' is several claims (statement formalised, proof complete locally or over declared ancestors), and none of them is 'the sentence says what the formal statement says'. Audits found many unfaithful formal statements, and model judges err both ways.",
+   "means": "P4 needs separate states for formalised, proved and 'the text matches', the last with its own check. Option (d) of Q99 is the honest default.",
+   "confidence": "high on direction",
+   "sources": [
+    "LeanBlueprint",
+    "plastexdepgraph",
+    "Tao2023PFR",
+    "Zhu2026",
+    "Ospanov2025",
+    "Poiroux2025",
+    "ReForm2025",
+    "FormalConj2026",
+    "FormalMATH2025",
+    "BeyondCompilation2026"
+   ],
+   "evidence_kind": "observation (tool code, expert audits, judges scored against expert labels)",
+   "population": "formal projects and benchmarks; labellers with doctoral or medallist-level training; no learners"
+  },
+  {
+   "id": "S2 (E1, E3)",
+   "claim": "Mathlib keeps one proof per result and retires hundreds of names a month (6,141 dated deprecation lines since May 2026); a name can be reused. Metamath keeps a few hundred alternative proofs on purpose.",
+   "means": "P8's premise holds for Mathlib. Archē needs its own permanent identifiers and a check of meaning at each update; reviews can be keyed to a fingerprint of the elaborated statement.",
+   "confidence": "high for the policies, medium for the rate",
+   "sources": [
+    "ZulipDiffProofs",
+    "ZulipAltProofs",
+    "MathlibContribute",
+    "MathlibStyle",
+    "MathlibPin",
+    "Metamath_setmm",
+    "ProofPatch2026"
+   ],
+   "evidence_kind": "expert testimony (maintainers); observation (our counts)",
+   "population": "formal libraries"
+  },
+  {
+   "id": "S3 (E7)",
+   "claim": "The dependency graph a proof assistant records is not a map of prerequisites: 74% of Mathlib's edges are inserted by the elaborator, the top in-degree nodes are language machinery, and the library's order is general-first.",
+   "means": "Prerequisites must be authored; a formal proof's dependencies can only check a written list, and can certify 'P does not use X'.",
+   "confidence": "high; the figures come from one preprint",
+   "sources": [
+    "Li2026",
+    "ZulipDepGraph",
+    "Alama2012"
+   ],
+   "evidence_kind": "observation; expert testimony (forum)",
+   "population": "a formal library at one commit"
+  },
+  {
+   "id": "S4 (E8, E9)",
+   "claim": "Network importance picks out a syllabus's central definitions far better than its theorems. On Mathlib against the undergraduate list, in-degree gives AUROC 0.86 for definitions and 0.65 for theorems. One preprint also finds use the best signal for definitions, with the depth of the chain beneath better for theorems.",
+   "means": "H11 is sharpened, not refuted: depth-based and goal-relative measures are untested, and a canon needs outside input (syllabi or a judge at authoring).",
+   "confidence": "medium",
+   "sources": [
+    "MathlibGraphData",
+    "Li2026",
+    "Gangloff2026"
+   ],
+   "evidence_kind": "observation (our computation; one preprint)",
+   "population": "a formal library and curated lists; no learners"
+  },
+  {
+   "id": "S5 (E10)",
+   "claim": "People agree only moderately on prerequisites between introductory concepts (kappa about 0.59; one correlation of 0.36). Computed edges reach F1 of about 71.",
+   "means": "Any check of a prerequisite list has a noisy reference, and nothing comparable exists for theorems or proofs.",
+   "confidence": "medium",
+   "sources": [
+    "Liang2015",
+    "Pan2017",
+    "Gordon2016",
+    "Liang2018"
+   ],
+   "evidence_kind": "observation (algorithms scored against labels; annotator agreement)",
+   "population": "concept pairs labelled by experts, students and NLP researchers; not learners"
+  },
+  {
+   "id": "S6 (E22)",
+   "claim": "H5's per-proof prerequisites are a known and/or structure (attribution functions, directed hypergraphs). Holdings built item by item form a learning space once every item is reachable, and they exclude circular holdings. Reach is linear; the cheapest route with shared prerequisites counted once is NP-hard.",
+   "means": "Reach is the only check needed (Q111 option b). P7 must say whether shared prerequisites count once. The profile needs events at proof level.",
+   "confidence": "high on the mathematics; untested on learners",
+   "sources": [
+    "Falmagne1990",
+    "FalmagneDoignon2015",
+    "Hockemeyer2003",
+    "Gallo1993"
+   ],
+   "evidence_kind": "expert testimony (formal theory); our own inference checked by a second agent",
+   "population": "formal theory; no people"
+  },
+  {
+   "id": "S7 (E16)",
+   "claim": "Working databases (π-Base, Groupprops, Topospaces, FindStat) hold typed statement forms H4 does not specify: a property's value for an example, implications between properties, closure under constructions, maps. π-Base checks itself for consistency without a proof assistant.",
+   "means": "Whether these are a new kind or statements in a schema is a ruling (P5, Q133, Q157). 'Machine-checked' can have a meaning that needs no Lean.",
+   "confidence": "high",
+   "sources": [
+    "piBaseData",
+    "piBaseWeb",
+    "Groupprops",
+    "Topospaces",
+    "FindStat2014"
+   ],
+   "evidence_kind": "observation of data, code and contributor rules",
+   "population": "databases and wikis"
+  },
+  {
+   "id": "S8 (E14, E15)",
+   "claim": "Lasting identifiers are registered and never reused, most of them opaque with a changeable label; retired items keep their identifier as a signpost. No system read has a rule for splitting one, and no test of sameness exists for informal statements.",
+   "means": "Archē's units need their own identifiers and connection types weaker than sameness ('part of', 'one direction of', 'generalises'). Q01 option (b) is favoured.",
+   "confidence": "high on practice, medium on the absence",
+   "sources": [
+    "StacksTags",
+    "StacksTagsFile",
+    "OEISkeywords",
+    "Sloane2018",
+    "DLMFerrata",
+    "LMFDB2015",
+    "MathlibPin",
+    "WikidataQuery",
+    "Billey2013",
+    "Gao2024",
+    "SLRLN2018",
+    "Bianchetti2023"
+   ],
+   "evidence_kind": "observation (our counts and queries); expert testimony",
+   "population": "reference works, databases, a knowledge graph"
+  },
+  {
+   "id": "S9 (E11, E12)",
+   "claim": "No designed study had mathematicians rate machine-made definitions or conjectures. The programs' records (Graffiti, TxGraffiti, AM) rest on human selection.",
+   "means": "A computed score of interest would be an untested hypothesis, and machine-made conjectures or definitions would need a person's veto.",
+   "confidence": "medium",
+   "sources": [
+    "Colton1999",
+    "Colton2000",
+    "DeLaVina",
+    "Davila2024",
+    "Davila2025",
+    "Tsoukalas2025",
+    "Gangloff2026",
+    "Johansson2011",
+    "Claessen2013"
+   ],
+   "evidence_kind": "observation (software against human lists; one informal demonstration); expert testimony",
+   "population": "software; programs' authors and collaborators"
+  }
+ ],
+ "followups_proposed": [
+  {
+   "target": "E",
+   "question": "Compare the Stacks project's references with Mathlib's dependencies for the roughly 400 tags Mathlib cites.",
+   "why": "Human-authored informal 'uses' graphs are the nearest analogue to P6's per-proof reasons, and none was examined."
+  },
+  {
+   "target": "E",
+   "question": "Compare Mathlib's dependencies of IsCompact.prod with the case study's hand-written 'to read' lists.",
+   "why": "It is the one human prerequisite list at proof level this wave has; one theorem, cheap."
+  },
+  {
+   "target": "E",
+   "question": "Compute Gangloff's dependency height on the undergraduate list alone, and test Groupprops' 'importance rank' field against network measures.",
+   "why": "Both are human or near-human references for H11's network importance that have not been used; depth was the best graph measure for theorems."
+  },
+  {
+   "target": "F",
+   "question": "Tear down the nLab and Kerodon: their page structure and their treatment of rival definitions.",
+   "why": "Both are on H11's source list but were not read; they bear on Q02 and Q10."
+  },
+  {
+   "target": "E",
+   "question": "What has been formalised in libraries whose checked text is readable prose (Naproche/ForTheL, Lurch), and at what cost?",
+   "why": "If the learner's sentence is itself the checked object, Q99's fidelity gap narrows."
+  },
+  {
+   "target": "E",
+   "question": "Does the Isabelle Archive of Formal Proofs keep several proofs of one result, and how is Mathematical Components organised?",
+   "why": "It extends P8's premise and H5's precedents beyond Mathlib and Metamath."
+  },
+  {
+   "target": "E",
+   "question": "Read recent discovery systems in which people chose the targets (Davies et al. 2021, FunSearch, the Ramanujan Machine).",
+   "why": "Recalled, not opened; the report thinks them unlikely to change E11 or E12."
+  },
+  {
+   "target": "E",
+   "question": "Compare automatic classification of papers by subject class with editors' codes.",
+   "why": "It bears on whether clusters can be computed rather than drawn (Q110, H4)."
+  },
+  {
+   "target": "E",
+   "question": "Does Tau Ceti keep several proofs of a result?",
+   "why": "It decides P8's premise for the second formal library H11 names."
+  },
+  {
+   "target": "E",
+   "question": "Rerun E9 by kind of topic rather than of declaration, with the share of unused declarations among all theorems as a base rate, and with sibling forms counted as one.",
+   "why": "The attack showed that the split by Lean kind mixes theorem and concept topics."
+  },
+  {
+   "target": "B",
+   "question": "Take the classroom evidence on Lean and Diproche (E20) and on structured proofs (Fuller et al. 2011, 2014).",
+   "why": "These are exploratory studies of 5 to 7 self-selected students; whether writing formal proofs helps understanding is unsettled (Q127)."
+  },
+  {
+   "target": "D",
+   "question": "Take proof identity beyond formal systems (E21, E15; Bianchetti and Venturi 2023), and Gangloff's split between what theorems contain and what definitions enable.",
+   "why": "Field E found no test of sameness for informal statements or of 'same idea' for proofs (Q01, Q12)."
+  },
+  {
+   "target": "F",
+   "question": "Tear down π-Base, Groupprops and ALeA.",
+   "why": "They are working precedents for typed property records, equal definitions and a theory-graph learner model."
+  },
+  {
+   "target": "G",
+   "question": "Replay logs to compare learner-model updates (section 3 row 4), and apply E10's agreement ceilings to any check of a prerequisite list.",
+   "why": "ALeA's learner model was tested only on prediction, and human agreement on prerequisites is near kappa 0.6."
+  },
+  {
+   "target": "H",
+   "question": "How reliable are model judges of fidelity between a sentence and a formal statement (E19)?",
+   "why": "Accuracy ranged from 77 to 86%, and judges err both ways; this blocks Q99 and Q164."
+  },
+  {
+   "target": "K",
+   "question": "Specify prover runs and test lemmas as a gate on every formal statement, the per-statement cost of review, dependency audits of learner proofs, and route costs on a hypergraph at Archē's scale.",
+   "why": "The checks that scale are on the formal side, and the cheapest route with shared prerequisites is NP-hard in general (E19, E20, E22)."
+  },
+  {
+   "target": "M",
+   "question": "Can prose generated from formal statements, and step alignment between informal and formal proofs, be made reliable?",
+   "why": "Generation is easier for models but has been graded leniently, and step alignment is unpriced (E19, Q102)."
+  }
+ ],
+ "questions_for_other_fields": [
+  "B: Does writing formal or controlled-language proofs (Lean, Verbose Lean, Diproche) improve adults' paper proofs and understanding, beyond self-selection and extra instruction time?",
+  "B: Do learners reading hierarchical structured proofs (Lamport, Leron) understand key ideas better, at a cost elsewhere (Fuller et al. 2011)?",
+  "D: Is there a usable criterion for when two informal statements are 'the same result', or when two proofs share 'one idea', given that logical equivalence and normalisation are too coarse?",
+  "G: Can a learner model attribute success to a route when the success itself does not reveal which proof was used? How would events at proof level change profile updates?",
+  "G: What agreement ceiling should be assumed when validating prerequisite lists or technique tags against people (kappa about 0.6 for concepts, 0.24 for proof labels)?",
+  "H: How reliably do current models judge whether a sentence says what a formal statement says, and do they over-accept or under-accept on textbook-level material?",
+  "K: What does a pipeline of prover runs for proof and disproof plus test lemmas cost per formal statement at Archē's scale, and what does expert review cost?",
+  "M: Does generating the learner's sentence from an existing formal statement lower the fidelity error rate, and how should it be graded?",
+  "F: How do π-Base, Groupprops, ALeA, the nLab and Kerodon handle rival definitions, retired items and typed relations in practice?",
+  "A/G: Does any network measure of importance (depth, use, goal-relative) order routes that help learners, as opposed to matching syllabi?",
+  "Second wave: encode the case study's units for the finite-product theorem, with its alternative proofs, in each structure of section 3, and record what fails."
+ ],
+ "unread_critical_sources": [
+  {
+   "key": "RitchieHanna1984",
+   "why": "The main critique of AM's record (E12); only a search snippet was seen."
+  },
+  {
+   "key": "Quaresma and Graziani (2026), survey of experts on what makes geometric theorems interesting (no section 7 key)",
+   "why": "Among the most direct evidence on what mathematicians single out (E11); seen only through another paper."
+  },
+  {
+   "key": "TanswellInglis2025",
+   "why": "'Interesting and Important Mathematics', direct evidence on what mathematicians single out (E11); search snippet only."
+  },
+  {
+   "key": "IFLA Library Reference Model 2017 text (no section 7 key; SLRLN2018 is the slides quoting it)",
+   "why": "The standard for 'the same work' behind E15's identity argument; every route to it failed, so it was read only as quoted on slides."
+  },
+  {
+   "key": "Bianchetti2023",
+   "why": "The one work found on criteria for proof identity (E15); abstract only. Handed to field D."
+  },
+  {
+   "key": "Fuller2011",
+   "why": "The only learner evidence for structured proofs (section 3 row 6); not obtained, along with Fuller et al. 2014."
+  },
+  {
+   "key": "Gangloff2026 released data (no address found)",
+   "why": "It would give the undergraduate-list figure for depth-based importance directly (E8, E9)."
+  }
+ ],
+ "blocking_questions": [
+  {
+   "q": "Q01",
+   "verdict": "in part",
+   "note": "No test of sameness exists for informal statements. Logical equivalence is checkable only between formal statements, with recall of 31 to 73%, and is too coarse. Formal libraries file one declaration per form, while reference works keep one item with parts. The report favours option (b), one statement carrying its forms, with 'part of', 'one direction of' and 'generalises' as connection types. The 'translation that adds nothing' test waits on Q12."
+  },
+  {
+   "q": "Q18",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q32",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q37",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q38",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q44",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q77",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q78",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q93",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q94",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q95",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q99",
+   "verdict": "in part",
+   "note": "Nothing checks mechanically that a sentence says what a formal statement says. Unfaithful rates differ by definition and review: at least 14% after expert review, 16 to about 40% in older benchmarks, 31.8% in one ported set. Experts cost money and err, model judges err both ways, and formal-to-formal checks need a second formal statement. No figure exists for prose written against an existing formal statement. Favours (d) as the default, with (a)+(b) as a filter plus prover runs and test lemmas; (c) moves the risk to field M."
+  },
+  {
+   "q": "Q100",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  },
+  {
+   "q": "Q108",
+   "verdict": "not addressed",
+   "note": "Not among the questions routed to field E; not mentioned."
+  }
+ ],
+ "cross_field_tensions": [
+  "P4 (three visible states) is judged 'against as three states'. This conflicts with the vision statement's proposal and with any field or case-study design that assumes a single 'machine-checked' state; fidelity needs its own state and check.",
+  "E22 vs field G (G9, ALEKS): learning-space axioms applied directly to the space generated by per-proof prerequisites reject ordinary libraries. G's use of knowledge-space theory on procedural items may not transfer to proofs without the 'buildable item by item' rule.",
+  "E7 vs the older repo model (requires edges with Mathlib anchors) and any field treating Lean dependencies as prerequisites: compiler dependencies overshoot and follow a general-first order, and Mathlib names expire, so anchors need a check of meaning.",
+  "E1 and E16 vs H8's 'who or what produced a proof does not matter' and H10's 'contribute to external libraries': Mathlib closes unsupervised LLM pull requests and π-Base closes unedited AI output, so provenance matters upstream.",
+  "E2 vs H11: Tau Ceti, on H11's source list, says it does not do curation and defers to Mathlib, so the formal fallback is not neutral and brings Mathlib's generality.",
+  "E19 vs field H and P3: model judges of fidelity are filters that err both ways (77 to 86% accuracy), so AI at authoring cannot by itself certify that a unit's sentence matches its formal statement.",
+  "E20 vs field B and #12 (judging proofs): H20's 'the system checks it' holds only for formal or controlled input, and evidence that Lean helps learners is exploratory; written-proof judging must come from elsewhere.",
+  "E21 (kappa 0.24 for labels of machine proofs) and E10 (kappa about 0.6 for prerequisites) set low agreement ceilings that fields G, #12 and any technique-tagging scheme for H3 must reckon with.",
+  "Section 3: every structure other than a graph strains P5 ('one thing of exactly one kind'), since each holds records (clauses, traits, views, connections) that are not units of H4's four kinds.",
+  "E13: the machine-conjecture loop proposed for H18 trains testing conjectures more than making them (H7), and machine difficulty criteria produced longer statements rather than deeper ones.",
+  "E8: in one preprint's reading, knowledge of the canon lies outside the graph and in judges or syllabi. This pulls against H11's 'importance derived from the network' and toward H16's need for outside input.",
+  "Case study: E2 confirms and extends its F9, E4 and E18 its F1, and E20 its F7. The case study's split of a unit when one direction is first cited alone has no precedent in identifier practice (E14)."
+ ],
+ "fixed_audience_evidence": "None. The report states that no source studied the fixed audience (adults who study proof-based mathematics for years for its own sake), and that no person was studied by the session. Almost all evidence concerns texts, software and formal libraries. The nearest populations are:\n- first-year undergraduates in exploratory Lean or Diproche studies (7 against 29 in the UK; about 5 against 35 in Switzerland; 228 enrolled in Germany);\n- 5 CS and engineering undergraduates in one conjecture-loop session (self-report);\n- 15 mathematics students as labellers (kappa 0.24);\n- 260 students of one AI course (prediction only);\n- mathematicians only as discovery programs' authors and collaborators (DeLaViña's informal rating of 23 conjectures).",
+ "slug": "formal-knowledge"
+}

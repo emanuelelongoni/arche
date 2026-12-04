@@ -1,0 +1,135 @@
+{
+ "ticket": "23",
+ "slug": "neighbouring-crafts",
+ "run": "wf_9e74eb2c-840",
+ "checks": [
+  {
+   "verdict": "merge with notes",
+   "items": [
+    {
+     "item": "Scope: diff touches only docs/research/neighbouring-crafts.md",
+     "met": "yes",
+     "note": "git diff --stat origin/research/wave-1...origin/research/neighbouring-crafts-r2: 1 file, +244/-29, only docs/research/neighbouring-crafts.md. Both versions and the diff are saved in /tmp/rev-neighbouring-crafts-sources/ (old.md, new.md, diff.txt). Line numbers below refer to new.md."
+    },
+    {
+     "item": "(1) New claims tied to a source with a read label; source list agrees (sample of 20)",
+     "met": "yes",
+     "note": "20 new or changed claims sampled. Every one has a source ID, a read label in the body and a matching row in 9.1 or 9.3: L24 '25 to 28 points lower' (BohneKreitz2018, read in full; 77.73-53.23 and 83.80-55.98); L314 52.96% vs 37.82%, 9 of 12, 'clear progress', 'hallmark' (BohneKreitz2018); L314 'especially helpful at the start' (BohneKnobelsdorfKreitz2016HDI, read in full); L315 LogEx 74 students, n=30/44, 4.1 vs 3.5 of 6, p=.2 (Lodder2019, read in full); L316 Miwa2014 49 students, 33/16, 5.21 vs 2.69, t(47)=2.59 (read in full); L317 OnlineProver 165 students, 36 logs, 'at least once in every ten edit operations', 13 responses (read in part); L317 CalcLogic 58.72 vs 56.21 (read in part); L318 Massot 'disappointing' (slides read in full); L331 McKay2022 k=75, N=2,228, g=.19, BF 4.22 (preprint read in part); L332 Mullet2014 d=0.75, eta2=.12; L332 ManyClasses2021 38 classes, 2,081 students, 0.002 (preprint read in part (attack)); L333 Salden2008 .49 vs .38, N=57; L335 Dahmani2020 partial r=-.68, 13 drivers; L348 DeckerWoodrow2023 381/366, gamma=0.240 (read in part); L348 Vanacore2024 beta=-0.10, .98, 94% (read in part); L349 Rodrigues2025 586, r=.339, p=.068 (read in full); L351 Northcutt2016 1.3%, 25%, 0.1 vs 1.2% (read in part); L347 HelwerZulip2020 quotes (read in full); L225/365 Bottoni2025 p=.04 Mann-Whitney (attack); L367 Keenan2026 quote (read in part (attack)). A script found every source ID in the round-two label blocks has a row, and every 9.3 row is cited in the body. Small gaps, none blocking: (a) L364 cites the Proof Blocks figure '332 undergraduates' as '(EX: F2; JP: F12)' without the 'known only from another source's account' label that the section's own preamble (L308) promises. The source is named by field id, as the brief allows, so this is an inconsistency, not an untied claim. (b) L348 'Whether the sessions counted toward grades is not stated' is an absence claim from a source read only in part (DeckerWoodrow2023), and it carries the 'not established' ruling on JP: F12's grade clause at L378. The hedge 'in the parts read', used elsewhere for McKay2022, is missing here."
+    },
+    {
+     "item": "(2) Evidence graded by kind and population",
+     "met": "yes",
+     "note": "J13 (L323), J14 (L339) and J15 (L356) each end with a label block giving kind (observation / controlled, randomised or not / meta-analysis / expert testimony / known second-hand) and exact populations ('74 male second-year computer-science students', 'US seventh graders', 'laboratory motor-learning participants'), plus hypotheses and sources. J12's tag (L231) was corrected to Hamburg third-semester and Potsdam CS students. Summary items 12 and 13 (L24-25) carry confidences. The answer section (L360-379) has no label block of its own, but each bullet points to graded findings and states kind and population inline."
+    },
+    {
+     "item": "(3) Round-two attack recorded, every objection answered; 5 accepted corrections spot-checked",
+     "met": "yes",
+     "note": "Section 8.5 (L494-550) records three fresh attackers (B1, B2, B3). Counted 47 rows, 17+13+17, of which 9 major, matching the stated '47 objections (9 major)'. Every row has an answer: 44 accepted, 3 accepted in part or in substance (B3-9, B3-14, B3-16), none rejected. Spot-checks, with the line where the new wording sits: B1-2, OnlineProver as an average over 36 volunteers at L317 and L274, and 'some learners' appears nowhere outside the 8.5 table; B2-4, J14 heading 'not supported by meta-analysis' at L327 and L337, 'did not survive' gone; B3-3, the unknowns line names prose proofs and adults studying for their own sake at L29; B1-15/B3-6, Proof Blocks is the first item of the answer at L364; B3-15, both p values in J12 at L225 and in the answer at L365; B2-1, ManyClasses2021 added at L332 with a 9.3 row at L665, and the summary no longer claims support for delayed release (L25); B2-12, tag 'expert testimony (a designer) and a learner's own account' at L356. Every correction checked is present in the body. Section 10 (L712ff) also records a re-check agent that found 41 corrections present and 6 incomplete, all since fixed."
+    },
+    {
+     "item": "(4) Sources that matter and could not be read are flagged",
+     "met": "yes",
+     "note": "FLAGGED: Knobelsdorf2017 (L274 row, full text blocked again), Bayer2021, Kibble2007, McKay2022 published version, Marschall2007, WinsteinSchmidt1990, the unidentified faded-feedback motor study with 1- and 2-week tests, and Miwa 2012 (CogSci), which may hold the numbers missing from Miwa2011ICCE (L691). Failed fetches are listed in 9.4 (L693-695). Minor gap: ProofBuddy2023 (L678, 'search snippet only (attack)') is the only hint at L314 that Knobelsdorf2017 measured paper proofs before and after. It is open on arXiv (2308.06970) but is not flagged or fetched."
+    },
+    {
+     "item": "(5) Up to 4 new claims checked against downloaded open sources",
+     "met": "yes",
+     "note": "All four were arXiv PDFs, extracted with pdftotext; I searched each by keyword and read the relevant passages, so each counts as read in part. (i) BohneKreitz2018 (1803.01466): Figure 8 prints 83,80 / 55,98 / 52,96 / 44,97; Figure 4 prints 77.73 / 53.23 / 37.82; '9 of 12', 'written by 9 students', 'clear progress', 'hallmark', 'not too good news', 'completely new', 'mature and become independent of feedback' all match. 'No access to auto tactics' (txt L177) is stated for 'both courses', so it supports the claim at L314. (ii) Perhac2025OnlineProver (2505.05987): 165 students, 'Overall 36' logs, 'at least once in every ten edit operations', 'almost every derivation step', trial and error 9, pen-and-paper better 13, and the pen-and-paper assignment 'before submitting it for grading' all match L317. (iii) Bottoni2025 (2501.03352): 46 vs 34.92, n=5, t-test p=0.006, Mann-Whitney p=0.04, 'too small to draw any significant conclusions', 'temptation to rely on automated tactics' all match L225 and L365. (iv) Keenan2026 (2608.23309): 'impossible to truly know', the inductive step left blank, Fall 2025 and Winter 2026 asked the identical question, and Winter 2026 was a graduate class, all matching L367. One slight overstatement: L367 'the lowest paper induction scores of the semesters charted' leaves out the source's exception, 'except for part (a) in Winter 2023'. Not blocking."
+    }
+   ],
+   "blocking_gaps": [],
+   "notes_for_followup": [
+    "L364: give the Proof Blocks figure ('332 undergraduates', '(EX: F2; JP: F12)') the 'known only from another source's account' label that L308 promises, or a source row.",
+    "L348 and L378: 'Whether the sessions counted toward grades is not stated' comes from DeckerWoodrow2023, read in part. Add 'in the parts read', since it carries the 'not established' ruling on JP: F12's grade clause.",
+    "L367: 'the lowest paper induction scores of the semesters charted'. Keenan2026 excepts part (a) in Winter 2023. Qualify it as 'lowest on every part but one'.",
+    "L678: ProofBuddy2023 (arXiv 2308.06970) is open. It is the only hint that Knobelsdorf2017 measured paper proofs before and after, so fetch it or flag it beside Knobelsdorf2017.",
+    "The summary grew from about 605 to about 757 words (B3-9 accepted in part). Check that it still fits one page when rendered.",
+    "For the synthesis: the revision weakens JP: F12's clause that every study of checker limits had a grade at stake. DeckerWoodrow2023 is a per-item limit with a learning measure and no benefit, and its grade status is unknown (L354, L378). It also weakens the support for the clause 'click-through harmed paper proofs': one observation with the authors' own disclaimer, plus testimony (L367, L378). These are conflict notes under H20 and H19. The verdict words and confidences are not changed: H20 against in part (medium), H19 against in part (low), P8 sharpened (medium)."
+   ],
+   "verdict_changes": [],
+   "gist": "Clean single-file revision; 20 sampled claims sourced and labelled; 47 attack objections all answered, corrections present; four arXiv sources rechecked and matching. Minor label hedges (Proof Blocks, DeckerWoodrow grade status, Keenan 'lowest') remain; verdicts on H19, H20, P8 unchanged."
+  },
+  {
+   "verdict": "merge with notes",
+   "items": [
+    {
+     "item": "Scope: the diff touches only docs/research/neighbouring-crafts.md",
+     "met": "yes",
+     "note": "git diff --stat origin/research/wave-1...origin/research/neighbouring-crafts-r2 shows 1 file, +244/-29. The STATE block was removed. The last commit is 'Field J report: follow-up complete' and carries the cost record. Scratch copies are at /tmp/rev-neighbouring-crafts-structure/ (old.md, new.md, diff.txt)."
+    },
+    {
+     "item": "(1a) Part one of the question: controlled or delayed-unaided studies of withdrawing the goal display",
+     "met": "yes",
+     "note": "New section L304. J13 L314 reads Bohne-Kreitz in full and finds that it withdrew 'the formal medium and the machine's feedback in stages, not the goal display inside Coq'. J13 L319 records the null: 'No study was found that hides, shows or fades the goal and hypothesis display of a proof assistant or logic tutor'. J14 L327-341 covers the neighbouring crafts: the motor-learning guidance hypothesis is 'not supported by meta-analysis' (McKay2022), and faded worked steps are covered (Salden2008 and others)."
+    },
+    {
+     "item": "(1b) Part two of the question: checking only after a finished attempt, with unaided paper skill weeks later",
+     "met": "yes",
+     "note": "J13 L315 covers Lodder2019 (LogEx): a full feedback package against 'a check mark only after an exercise was finished', with no difference on an exam 5 weeks later, on formal equivalence proofs. The report flags that the contrast 'is a package, not timing alone'. J14 L334 adds SchoolerAnderson1990, CorbettAnderson1990 and Mathan2003. The headline null, that no such study exists on prose proofs, is in the J13 heading at L310 and in working hypothesis 1 at L377."
+    },
+    {
+     "item": "(1c) Part three of the question: how learners without grades at stake use a free or rationed checker",
+     "met": "yes",
+     "note": "J15 L343-358 has the null for ungraded adults (L347) and the nearest evidence: DeckerWoodrow2023/Vanacore2024 on a per-item limit, Rodrigues2025 on a free judge that 'did not impact course grades', LiKupei on a daily ration, and Northcutt2016 on credentials. One small tension: L347 says no study of learners 'with no grade or credential at stake' exists, while L349 reports a voluntary judge whose use 'did not impact course grades', with a learning measure. The null holds because those were credit-course students, and objection B3-1 (L530) addresses it, but the summary at L25 ('nothing studied ungraded adults' use of a checker') depends on that distinction."
+    },
+    {
+     "item": "(1d) Revise J12, and answer whether H20's checked-entry route trains skill that reaches paper proofs",
+     "met": "yes",
+     "note": "J12 is revised at L220-234: the heading, the 'Found' paragraph at L222, the Bottoni p values at L225, Bohne-Kreitz at L227, the 'What it means' paragraph at L230 and the tags at L232, each marked. The plain answer is at L360-362: 'Not shown, in either direction', followed by evidence in order of strength and three inferences (L371). Each working hypothesis is tested at L375-379."
+    },
+    {
+     "item": "(1e) Other fields' findings used, by id",
+     "met": "partly",
+     "note": "JP: F10 at L366, L367 and L371; JP: F12 at L354, L364 and L378; EX: F9 at L225, L365, L367, L371 and L373; K: K11 at L318 and L365; B: B17 only at L369 ('or the fixed audience (B: B17)'). I checked the attributions against the wave-1 texts and they hold: JP F10's 'towards normal', EX F9's graduate-class point, EX F9 assigning transfer to H19 and P8 rather than H20, and EX F9's p = .04. The gap is thin use of B17. Its heading says 'No controlled study of proof skill runs past about three weeks', but the revision never sets Lodder2019's 5-week exam (L315, L377) against that bound. Non-blocking."
+    },
+    {
+     "item": "(2) Body changes marked '(revised in round two)' and consistent with the new section",
+     "met": "yes",
+     "note": "Marks appear at L3, L9, L24, L25, L29, L31, L36, L220, L222, L225, L227, L230, L232, L274-276, L282, L283, L300 and L639. The section 6 rows for H19, H20, H22, P8 and P2 match the answer at L373. Source rows in 9.1 carry inline 'round two:' notes, for example BohneKreitz2018 at L565 and Knobelsdorf2017 at L604."
+    },
+    {
+     "item": "(2b) Nothing of round one lost without reason",
+     "met": "partly",
+     "note": "The old J12 inference ('the checker's running display of goals should be withdrawn as a learner advances') is replaced, with a mark, by 'display and checking policies are prototype tests, not defaults' (L230). That is justified by J13 and J14. Several summary items were trimmed without marks, and B3-9 (L538) gives the reason ('cut to about 750 words by shortening round-one items'). Item 9, old 'A verdict on the learner's attempt with an explanation, or an explanation without the answer, taught', is now L21 without the explanation-before clause. Item 2 loses 'with no stated test' and '(community-built in Go)' (L14). Item 5 loses 'not its unit' (L17). Item 11 loses 'adversarially' (L23). 'What was done' loses 'almost none used proofs' (L9). The findings bodies keep all of this. Non-blocking."
+    },
+    {
+     "item": "(3) Summary updated, still at most about one page",
+     "met": "yes",
+     "note": "L25 adds a new item 13. L27 adds 'Round two's answer': 'not shown either way', with the inferred defaults. L29 revises the unknowns and L31 revises the ideas. The summary grew from 594 to 746 words, which matches the largest summaries already merged (formal-knowledge 742, proof-learning 726). It sits at the upper edge of one page."
+    },
+    {
+     "item": "(4) Bundled housekeeping",
+     "met": "yes",
+     "note": "Rank 10 records 'None is recorded for J' in both round-1.md and resolved.json. Section 10 at L716 says so, makes the one ticket-#23 note that fell in revised text, and lists the rest as left for later."
+    },
+    {
+     "item": "(5) Hypotheses named by number; evidence against a hypothesis or another field stated plainly",
+     "met": "yes",
+     "note": "L354 says plainly that 'The trial with seventh graders goes against part of JP: F12'. L367 rules between JP: F10 and EX: F9 ('We side with EX: F9'). L373 notes EX: F9's disagreement with the synthesis on H20. L377 corrects J12's own loose wording. H20, H19, H22, P2 and P8 are each addressed at L373. The one miss is B17's three-week bound (see 1e)."
+    },
+    {
+     "item": "(6) No personal detail of the owner",
+     "met": "yes",
+     "note": "The owner is referred to only by role. A grep of the file and the commit messages for name or email found nothing."
+    },
+    {
+     "item": "Vision criteria 2-4 for the new material",
+     "met": "yes",
+     "note": "Every new source has a row in 9.3 (L643-689) with an honest reading label. FLAGGED items include Knobelsdorf2017, Bayer2021, Kibble2007, McKay2022 published and Marschall2007. Each finding carries a kind and population tag (L323, L339, L356). Section 8.5 (L494-550) records 47 objections from three fresh attackers, all answered: 44 accepted, 3 in part. A re-check agent verified the corrections (L714)."
+    }
+   ],
+   "blocking_gaps": [],
+   "notes_for_followup": [
+    "The revision does not say plainly that Lodder2019 runs past B17's bound. B17 says 'No controlled study of proof skill runs past about three weeks', but the revision reports a two-arm comparison with an exam 5 weeks later on formal equivalence proofs (L315, L377), and cites B17 only for the fixed audience (L369). The synthesis should note that Lodder2019 extends B17's bound narrowly: assignment unstated, 6 of 100 exam points, formal not prose proofs.",
+    "JP: F12's clause 'no study of limits or penalties read beyond its abstract measured learning' is contradicted by DeckerWoodrow2023 read as a per-item limit (J15, L354). The synthesis should carry that into H19 and H20's basis and into JP's next revision.",
+    "L373 proposes a non-verdict change to H20's sharpened wording: add that a formal pass does not show skill on paper and that no checker policy is evidenced for transfer. The synthesis can take this without changing the verdict.",
+    "The 'Ideas not considered before' item 'Withdrawing a checker's display of goals as a learner advances' (L31) is now 'untested on proofs, weak basis elsewhere' (J14). Any later synthesis text that relays the round-one J12 inference should be updated.",
+    "Summary trims unmarked in place (L9, L14, L17, L21, L23), with the reason given at B3-9 (L538). The summary is at 746 words, the upper edge of one page; a later revision should trim rather than add.",
+    "Tension in J15's null: L347 ('no grade or credential at stake') against Rodrigues2025 at L349 (a judge that 'did not impact course grades', in a credit course). The wording holds only because the learners were course students. Keep 'adults outside courses' explicit when the synthesis restates it.",
+    "Knobelsdorf2017 is still unread, and its accounts conflict (L314, L368). It stays on the owner's fetch list; ProofBuddy2023's snippet suggests a pre/post paper measure that nobody here has read."
+   ],
+   "verdict_changes": [],
+   "gist": "The revision answers every part of rank 10. No proof-checker policy has been tested on prose proofs at a delay, and nothing on ungraded adults. H20's checked entry is not shown to reach paper. JP F12 is contradicted in part, and B17 is used only thinly. No verdicts change. Merge with notes."
+  }
+ ]
+}

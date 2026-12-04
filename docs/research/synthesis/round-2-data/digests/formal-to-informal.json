@@ -1,0 +1,933 @@
+{
+ "report": "docs/research/formal-to-informal.md (field M: turning formalised proofs back into explanations for people)",
+ "ticket": "#25 (M)",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "bearing": "sharpens",
+   "findings": [
+    "M4"
+   ],
+   "note": "Readers place understanding partly in the sketch, the hard step and the motivation, which formal proofs leave out; formal proofs do supply cited lemmas and hide trivia. Coq users define understanding as being able to write a pen-and-paper version with the core ideas.",
+   "sources": [
+    "Ayers2021",
+    "ShiPierceHead2023",
+    "KlowdenTao2026",
+    "Aberdein2019",
+    "Buzzard2022"
+   ],
+   "evidence_kind": "expert testimony; observation (one small self-rated rating study)",
+   "population": "11 Cambridge mathematics students and post-docs; 4 Coq doctoral students; mathematicians (testimony)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H2",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H2 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H3",
+   "bearing": "sharpens",
+   "findings": [
+    "M4",
+    "M8"
+   ],
+   "note": "Technique units and 'where else' links must be authored, by people or by AI at authoring, with agreement measured. No technique label read off formal proofs has been validated. Generic tactics dominate. A signal from cited lemmas measures route, not technique (AI16). Mathlib rarely states a proof's idea.",
+   "sources": [
+    "Li2026",
+    "NagashimaHe2018",
+    "HerasKomendantskaya2014",
+    "MathlibPinned",
+    "AI16"
+   ],
+   "evidence_kind": "observation (library statistics, recommender agreement); expert testimony (tool authors); our own inference",
+   "population": "Mathlib and Isabelle libraries (no people); 3 mathematicians via AI16",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H4",
+   "bearing": "silent",
+   "findings": [],
+   "note": "No finding's bears-on line names H4. Section 4's table nevertheless gives 'weak precedent', citing section 3's Q62 row: Mathlib keeps formal counterexamples in their own files (Counterexamples/, 31 files at the pin; source MathlibPinned).",
+   "sources": [],
+   "evidence_kind": "none in findings (table: observation of the library)",
+   "population": "none (Mathlib, no people)",
+   "confidence": "none",
+   "report_table_disagrees": true
+  },
+  {
+   "id": "H5",
+   "bearing": "supports",
+   "findings": [
+    "M4",
+    "M5"
+   ],
+   "note": "'Supported in need'. The formal library gives one proof per result, sometimes by another route than the one taught, and few explanations, so Archē must supply many proofs and explanations itself.",
+   "sources": [
+    "MathlibPinned",
+    "Li2026",
+    "Massot2021",
+    "Buzzard2022",
+    "Kontorovich2025",
+    "ZulipPretty2022"
+   ],
+   "evidence_kind": "observation (library counts); expert testimony; our own inference",
+   "population": "Mathlib (no people); Mathlib contributors and mathematicians (testimony)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H6",
+   "bearing": "sharpens",
+   "findings": [
+    "M4"
+   ],
+   "note": "A formal proof makes the logical packaging explicit (contradiction and contraposition are tactics) but does not state the idea. About 1–3% of Mathlib files state a proof's idea, so ideas must be written.",
+   "sources": [
+    "MathlibPinned",
+    "MathlibDoc",
+    "MathlibStyle",
+    "KlowdenTao2026",
+    "Buzzard2022"
+   ],
+   "evidence_kind": "observation (our count on the pinned Mathlib); expert testimony",
+   "population": "Mathlib (no people); mathematicians (testimony)",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H7",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H7 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H8",
+   "bearing": "sharpens",
+   "findings": [
+    "M9"
+   ],
+   "note": "Raw formal output is not teaching text, whoever produced it; library proofs are hard to read too. Once a proof is rewritten and reviewed, provenance matters little. Whether machine proofs need extra checking is disputed (AI17). Shortening and refactoring tools exist, measured only by step counts or an LLM judge, never by readers.",
+   "sources": [
+    "ZulipIMO2024",
+    "ZulipAlphaProof2025",
+    "AlphaGeometry2024",
+    "ETP2025",
+    "Krympa2026",
+    "Fu2026",
+    "Blanchette2016",
+    "Buzzard2022",
+    "KlowdenTao2026",
+    "Ilin2026",
+    "AI17"
+   ],
+   "evidence_kind": "expert testimony; observation (step counts; one LLM judge against a human review); our own inference",
+   "population": "mathematicians and Lean experts; prover outputs (no readers)",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H9",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H9 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H10",
+   "bearing": "sharpens",
+   "findings": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M9"
+   ],
+   "note": "The Lean check does not pass to generated prose. Nor does it pass to written prose, unless that prose is aligned step by step with Archē's own formal proof and reviewed. The sentence a learner reads needs its own check: experts accepted 0.575 of renderings of library statements, and under a green check students missed misreadings.",
+   "sources": [
+    "HollandMinkley1999",
+    "BarzilayLee2002",
+    "Hattori2025",
+    "FormL4",
+    "Herald2025",
+    "TheoremLlama2024",
+    "LeanSide2026",
+    "MMA2023",
+    "LeanSearch2024",
+    "LeanFinder2026",
+    "MathlibPinned",
+    "Li2026",
+    "K1",
+    "E19"
+   ],
+   "evidence_kind": "observation (expert and author ratings of program output; think-aloud study; library counts); our own reading",
+   "population": "program outputs (no learners); Lean experts (4); 23 linear-algebra students",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H11",
+   "bearing": "sharpens",
+   "findings": [
+    "M4"
+   ],
+   "note": "The fallback 'start from Mathlib' buys statements, names, dependencies and checks, and some raw text in long commented proofs. It does not buy teaching text: proof ideas, motivation or 'where else'.",
+   "sources": [
+    "MathlibPinned",
+    "Buzzard2022",
+    "Kontorovich2025",
+    "ZulipPretty2022"
+   ],
+   "evidence_kind": "observation (our count); expert testimony; our own inference",
+   "population": "Mathlib (no people); Mathlib contributors",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H12",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H12 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H13",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H13 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H14",
+   "bearing": "silent",
+   "findings": [
+    "M7"
+   ],
+   "note": "M7's bears-on line names H14, but no direction is given, and section 4 says 'Untested here'.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H15",
+   "bearing": "sharpens",
+   "findings": [
+    "M6",
+    "M7"
+   ],
+   "note": "The table says 'Untested here'. The right step grain depends on what the learner already knows. Opening background in place (prerequisites shown on demand) is proposed by formalisers and has not been tested. This is a narrowing, not support.",
+   "sources": [
+    "SchillerBenzmuller2009CSEDU",
+    "Autexier2012",
+    "Schiller2008",
+    "Massot2021"
+   ],
+   "evidence_kind": "observation (tutors' judgements of steps); expert testimony; our own inference",
+   "population": "university students (37, Saarland); 4 expert tutors; formalisers (testimony)",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H16",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H16 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H17",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H17 among those with no evidence from this field. An earlier draft linked it to M6, and that link was removed after objections A4-9 and A5-7.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H18",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H18 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H19",
+   "bearing": "supports",
+   "findings": [
+    "M7",
+    "M10"
+   ],
+   "note": "Weak support for hiding the formal layer by default. Showing learners Lean or proof trees has no support. The candidate default is linear text with optional computed aids, untested beyond an hour. On-demand commentary once harmed retention (B2).",
+   "sources": [
+    "Explorable2026",
+    "Alrabbaa2021",
+    "Aitken1995",
+    "Shi2025QED",
+    "Massot2021",
+    "Tao2024MAP",
+    "B1",
+    "B2"
+   ],
+   "evidence_kind": "controlled study (within-subject, immediate; crowd workers); observation; expert testimony",
+   "population": "16 computer-science undergraduates; 173 Prolific crowd workers (logic proofs); HOL and proof-assistant users",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H20",
+   "bearing": "sharpens",
+   "findings": [
+    "M3",
+    "M8",
+    "M10"
+   ],
+   "note": "Formal checking gives no support to 'recognises its techniques'. That is an absence; the argued case against is K3's, and 'Against' was withdrawn after objections A5-6 and R5-2. Checking by formalisation certifies the machine's reading: the proved claim must be shown back, and misreadings still slipped through.",
+   "sources": [
+    "LeanSide2026",
+    "Li2026",
+    "NagashimaHe2018",
+    "HerasKomendantskaya2014",
+    "AI16",
+    "K3"
+   ],
+   "evidence_kind": "observation (think-aloud study; library statistics); our own inference",
+   "population": "23 students of an advanced undergraduate linear-algebra course; Mathlib and Isabelle libraries",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H21",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H21 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H22",
+   "bearing": "sharpens",
+   "findings": [
+    "M3",
+    "M6",
+    "M10"
+   ],
+   "note": "A step's right size depends on the profile, since tutors disagreed even on single steps. A green formal check is not evidence that the learner meant what was proved.",
+   "sources": [
+    "LeanSide2026",
+    "SchillerBenzmuller2009CSEDU",
+    "Autexier2012",
+    "Schiller2008",
+    "SchillerLPAR2006",
+    "Ayers2021"
+   ],
+   "evidence_kind": "observation (think-aloud; tutors' judgements); our own inference",
+   "population": "23 linear-algebra students; 37 Saarland students; 4 expert tutors; 11 Cambridge students and post-docs",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H23",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H23 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H24",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H24 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H25",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H25 among those with no evidence from this field. M3 notes in passing that checking by formalisation costs money at use.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H26",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H26 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "H27",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists H27 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P1",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists P1 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P2",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists P2 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P3",
+   "bearing": "mixed",
+   "findings": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M9"
+   ],
+   "note": "Consistent with generating and reviewing explanations at authoring, though each generated text needs review. In tension with checking learners' proofs by formalisation (M3), which needs a model at each learner step and costs money at use.",
+   "sources": [
+    "Hattori2025",
+    "FormL4",
+    "HollandMinkley1999",
+    "LeanSide2026",
+    "MathlibPinned",
+    "ZulipAlphaProof2025"
+   ],
+   "evidence_kind": "observation; our own inference",
+   "population": "program outputs; 23 linear-algebra students",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P4",
+   "bearing": "sharpens",
+   "findings": [
+    "M1",
+    "M2",
+    "M3"
+   ],
+   "note": "'Machine-checked' belongs to the formal object. Prose needs its own state, per claim or none (Q101 b or e). The one possible exception is prose written and reviewed against Archē's own step-aligned formal proof (Q101 d). Generated prose never qualifies. The draft's 'Against as written' became 'Sharpened' (A5-5, R5-1).",
+   "sources": [
+    "HollandMinkley1999",
+    "BarzilayLee2002",
+    "Hattori2025",
+    "FormL4",
+    "Herald2025",
+    "LeanSide2026",
+    "Explorable2026",
+    "Ayers2021"
+   ],
+   "evidence_kind": "observation (ratings of program output; think-aloud study; our reading of published examples)",
+   "population": "program outputs (no learners); 4 Lean experts; 23 linear-algebra students",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P5",
+   "bearing": "sharpens",
+   "findings": [
+    "M4",
+    "M6",
+    "M7"
+   ],
+   "note": "Explanations attached to units cannot come from the formal library. Assembled lessons are new text that needs checking. Grain varies by learner.",
+   "sources": [
+    "MathlibPinned",
+    "KlowdenTao2026",
+    "Ayers2021",
+    "SchillerBenzmuller2009CSEDU",
+    "Autexier2012",
+    "Explorable2026",
+    "Alrabbaa2021"
+   ],
+   "evidence_kind": "observation; expert testimony; our own inference",
+   "population": "Mathlib; 11 Cambridge students and post-docs; Saarland students and tutors; 16 CS undergraduates",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P6",
+   "bearing": "sharpens",
+   "findings": [
+    "M5",
+    "M8"
+   ],
+   "note": "Formal dependencies and tactics check cited lemmas, not reasons. 74.2% of compiler dependency edges are infrastructure invisible in the source. They can check a prerequisite list only for that formalised proof.",
+   "sources": [
+    "Li2026",
+    "MathlibPinned",
+    "NagashimaHe2018",
+    "HerasKomendantskaya2014"
+   ],
+   "evidence_kind": "observation (library statistics); our own inference",
+   "population": "Mathlib and Isabelle libraries (no people)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P7",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists P7 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P8",
+   "bearing": "supports",
+   "findings": [
+    "M5"
+   ],
+   "note": "Supported where the library's route differs from the taught one, as for the case study's theorem: Mathlib's IsCompact.prod uses ultrafilters (Proof C), not the tube lemma. Archē would formalise the taught proof step-aligned, with automation limited. Library proof shape is high confidence; route rests on two cases (medium).",
+   "sources": [
+    "MathlibPinned",
+    "Massot2021",
+    "Li2026",
+    "ZulipPretty2022",
+    "MathlibStyle",
+    "Beckert2014",
+    "ShiPierceHead2023",
+    "K3"
+   ],
+   "evidence_kind": "observation (library statistics; small pilot and focus groups); expert testimony",
+   "population": "Mathlib (no people); 4 Coq doctoral students; 12 KeY/Isabelle users",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "id": "P9",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report lists P9 among those with no evidence from this field.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  }
+ ],
+ "key_findings": [
+  {
+   "id": "M1",
+   "claim": "Prose generated from a formal proof is new prose with its own errors. Every fidelity judgement found was small and was run by a study with a stake in the result. Close reading of published examples found unflagged errors: about 5% of steps misrendered, a statement slip ('metric space' for a seminormed space), and meaning shifted by one-pass summaries.",
+   "means": "'Machine-checked' never passes to generated text; generated text needs its own review.",
+   "confidence": "medium on direction, low on any rate",
+   "sources": [
+    "HollandMinkley1999",
+    "BarzilayLee2002",
+    "Hattori2025",
+    "FormL4",
+    "Herald2025",
+    "TheoremLlama2024"
+   ],
+   "evidence_kind": "observation (author or small-panel ratings; our own reading)",
+   "population": "program outputs, no learners"
+  },
+  {
+   "id": "M2",
+   "claim": "Generating the learner's sentence from the formal statement does not close Q99's gap. Four Lean experts rated 0.575 of model renderings of a filtered random sample of Mathlib statements a success (probably optimistic), against 0.875 for basic ones, with fair agreement (kappa 0.37). No independent 2025–2026 rate on library statements exists.",
+   "means": "Option (c) of Q99 still needs a separate check and a written house standard of what a faithful sentence includes.",
+   "confidence": "low to medium",
+   "sources": [
+    "FormL4",
+    "LeanSide2026",
+    "MMA2023",
+    "Herald2025",
+    "LeanSearch2024",
+    "LeanFinder2026",
+    "K1",
+    "E19"
+   ],
+   "evidence_kind": "observation (expert ratings of model output)",
+   "population": "4 Lean experts; LeanSide expert group"
+  },
+  {
+   "id": "M3",
+   "claim": "Under a green check, students missed some misreadings even with the proved claim shown back. Their confidence grew from checking each step, not from the mark.",
+   "means": "Showing back is necessary, not sufficient. Checking by formalisation needs a model at each learner step, against P3.",
+   "confidence": "low (23 students, one study, no comparison group)",
+   "sources": [
+    "LeanSide2026",
+    "Explorable2026",
+    "Ayers2021",
+    "AI26"
+   ],
+   "evidence_kind": "observation (think-aloud)",
+   "population": "23 students of an advanced undergraduate linear-algebra course; 11 Cambridge students and post-docs"
+  },
+  {
+   "id": "M4",
+   "claim": "Mathlib rarely states a proof's idea: about 1–3% of files do. 1.1% of proofs carry a comment, but 54.6% of proofs of 40 or more lines do. Readers value the sketch and the hard step, which formal proofs omit, and cited reasons, which formal proofs supply.",
+   "means": "Ideas and motivation must be written. The library gives statements, checks and some raw text.",
+   "confidence": "high on counts, medium otherwise",
+   "sources": [
+    "MathlibPinned",
+    "MathlibDoc",
+    "MathlibStyle",
+    "Buzzard2022",
+    "Kontorovich2025",
+    "ZulipPretty2022",
+    "Ayers2021",
+    "ShiPierceHead2023",
+    "KlowdenTao2026",
+    "Granville2023",
+    "DeDiosPont2026",
+    "Avigad2023",
+    "Massot2021",
+    "Aberdein2019"
+   ],
+   "evidence_kind": "observation (our count; a rating study); expert testimony",
+   "population": "Mathlib; 11 Cambridge students and post-docs; 4 Coq users; mathematicians"
+  },
+  {
+   "id": "M5",
+   "claim": "Library proofs are shaped for a large reusable library: tactic proofs have 2 steps at the median, with general lemmas and automation. They sometimes take another route than the one taught: IsCompact.prod is proved by ultrafilters, not by the tube lemma.",
+   "means": "Where the route differs, Archē formalises the taught proof itself, step-aligned, with automation limited (P8).",
+   "confidence": "high on shape; medium on route and automation",
+   "sources": [
+    "Li2026",
+    "MathlibPinned",
+    "Massot2021",
+    "ZulipPretty2022",
+    "MathlibStyle",
+    "Kontorovich2025",
+    "Beckert2014",
+    "ShiPierceHead2023",
+    "Wiedijk2000",
+    "Dzamonja2020",
+    "ZulipDeBruijn2020"
+   ],
+   "evidence_kind": "observation (library statistics; pilot; focus groups); expert testimony",
+   "population": "Mathlib; 4 Coq doctoral students; 12 KeY/Isabelle users"
+  },
+  {
+   "id": "M6",
+   "claim": "No step size suits every reader. Students' own steps were mostly one to three uses of a named lemma, tutors disagreed even on single steps, and no presentation grain has been tested on readers.",
+   "means": "Grain follows the profile. A count of named-lemma uses is a candidate measure on Archē's own step-aligned proofs.",
+   "confidence": "medium on tutors, none on readers",
+   "sources": [
+    "SchillerBenzmuller2009CSEDU",
+    "Autexier2012",
+    "Schiller2008",
+    "SchillerLPAR2006",
+    "SchillerBenzmuller2009SEKI",
+    "Fiedler2001",
+    "Ayers2021",
+    "GG2013",
+    "HollandMinkley1999",
+    "Aitken1995"
+   ],
+   "evidence_kind": "observation",
+   "population": "37 Saarland students; 4 tutors; one mathematician; 11 Cambridge raters; 9 translators; 7 HOL users"
+  },
+  {
+   "id": "M7",
+   "claim": "There is one short positive test of displays built on a formal proof. Worked examples and dependency links computed from a hidden Lean proof beat a written proof plus a chatbot on comprehension for 16 CS students, tested at once, but not on ordering the steps. Expandable displays showed no difference outside mathematics.",
+   "means": "A candidate aid, not a default; on-demand commentary once harmed retention (B2).",
+   "confidence": "low",
+   "sources": [
+    "Explorable2026",
+    "Alrabbaa2021",
+    "Aitken1995",
+    "Shi2025QED",
+    "Massot2021",
+    "Buzzard2022",
+    "Tao2024MAP",
+    "Avigad2023",
+    "TranMinh2025",
+    "B1",
+    "B2"
+   ],
+   "evidence_kind": "controlled study (within-subject, immediate; crowd workers); observation; expert testimony",
+   "population": "16 CS undergraduates; 173 crowd workers; HOL and proof-assistant users"
+  },
+  {
+   "id": "M8",
+   "claim": "No technique label read off formal proofs has been validated against human labels. The nearest measure is of route, not technique: a lemma-use signal agreed with mathematicians on 69.7% of pairs (AI16).",
+   "means": "Techniques are tagged at authoring, with agreement measured.",
+   "confidence": "medium on the absence; high on frequency figures",
+   "sources": [
+    "Li2026",
+    "NagashimaHe2018",
+    "HerasKomendantskaya2014",
+    "AI16"
+   ],
+   "evidence_kind": "observation; expert testimony (tool authors)",
+   "population": "Mathlib and Isabelle libraries; 3 mathematicians (via AI16)"
+  },
+  {
+   "id": "M9",
+   "claim": "Raw machine-found proofs are hard to read, as library proofs often are. Making them readable is human and tool work, and no reader has rated the tools' output.",
+   "means": "Raw output is rewritten and reviewed before learners see it.",
+   "confidence": "low to medium",
+   "sources": [
+    "ZulipIMO2024",
+    "ZulipAlphaProof2025",
+    "AlphaGeometry2024",
+    "ETP2025",
+    "Krympa2026",
+    "Fu2026",
+    "Blanchette2016",
+    "Buzzard2022",
+    "KlowdenTao2026",
+    "Ilin2026"
+   ],
+   "evidence_kind": "expert testimony; observation (step counts)",
+   "population": "mathematicians and Lean experts; prover outputs"
+  },
+  {
+   "id": "M10",
+   "claim": "No source read measured learning beyond an hour from formal-derived explanations, and none studied this audience. Two unopened studies (Lurch classroom experiments; an ICSE 2023 eye-tracking study) may be exceptions.",
+   "means": "Prototypes with delayed tests decide the learner-facing choices.",
+   "confidence": "medium on the absence",
+   "sources": [
+    "Explorable2026",
+    "Ayers2021",
+    "LeanSide2026",
+    "Alrabbaa2021",
+    "WangSu2015",
+    "TranMinh2025",
+    "E20",
+    "B2",
+    "B17"
+   ],
+   "evidence_kind": "observation of the literature",
+   "population": "as listed: CS undergraduates, Cambridge students, linear-algebra students, crowd workers, Saarland students, Coq doctoral students, 12 ninth-graders"
+  }
+ ],
+ "followups_proposed": [
+  {
+   "target": "M",
+   "question": "Measure a fidelity rate for informalisation by current models on Archē's own material: render the formal statements of the case study's cut and their neighbours, and have two people judge each against a written standard.",
+   "why": "It would turn M2's 2024 figure into one for the models Archē would use, and it is cheap. The report names no target field; this is the report's own follow-up 1."
+  },
+  {
+   "target": "M",
+   "question": "Build a prototype of confirmation at each step (M3), with delayed tests. Compare confirmation before any mark against confirmation at the end, and measure tedium.",
+   "why": "M3: misreadings slipped through under a green check, and per-step confirmation was set aside untested as tedious. The report names no target; it touches #12 (judging proofs)."
+  },
+  {
+   "target": "M",
+   "question": "Build a prototype lesson with computed worked examples over a step-aligned formal proof of the case study's theorem. Test it after days, not minutes, against linear text alone.",
+   "why": "M7's only positive test was immediate and against a chatbot, and B2 found on-demand commentary harmed retention. The report names no target."
+  },
+  {
+   "target": "M",
+   "question": "Compute a grain count in named lemmas on Archē's step-aligned proofs, and compare it with tutors' judgements of the same steps.",
+   "why": "M6: no presentation grain has been tested, and the DIALOG unit suggests a measure. The report names no target."
+  },
+  {
+   "target": "H",
+   "question": "Do model judges catch the kinds of error M1 found in generated proof prose (step misrenderings, statement slips, meaning shifted by summaries)?",
+   "why": "If generated prose needs review at authoring (P3, P4), the reliability of AI review decides the cost."
+  }
+ ],
+ "questions_for_other_fields": [
+  "Field H / #12: if a learner's proof is checked by formalising it (H20), does a model at each learner step fit P3 and H25? Can the misreadings LeanSide found be caught? (M3 bears on Q93 and Q94, though the report does not route them.)",
+  "Field H: do model judges catch the errors M1 found in generated proof prose (follow-up 5)?",
+  "Field E: how do systems in which the checked text is itself readable prose (Naproche, Lurch, Verbose Lean, Diproche, Waterproof) serve as library formats? This is field E's follow-up 5, left out here.",
+  "Field K: what does a step-aligned formalisation of the taught proof cost per proof, and for which proofs is it worth it? Q102 found no cost figure.",
+  "Field E / K: M2's figures are also the error rate of the back-translation step in Q99 option (b). Does that change E's ranking of options (a), (b) and (d)?",
+  "Field B / G: what tests after days, not minutes, would show whether computed worked examples or step grain fitted to the profile help long-term learners?",
+  "Field D: is a formal proof's packaging (contradiction and contraposition as tactics) the same object as H6's 'logical packaging'?"
+ ],
+ "unread_critical_sources": [
+  {
+   "key": "Schiller2011",
+   "why": "Granularity Analysis for Tutoring Mathematical Proofs (AKA Verlag). It holds the agreement (kappa) between the four tutors behind M6."
+  },
+  {
+   "key": "Lurch classroom experiments (Carter and Monks)",
+   "why": "One of two studies that M10 says may break the absence of learning measured beyond an hour; downloads returned HTML pages."
+  },
+  {
+   "key": "ICSE2023 eye-tracking study",
+   "why": "Students reading formal proofs about algorithms; the other possible exception to M10. Two downloads failed."
+  },
+  {
+   "key": "Wemmenhove et al. (Waterproof, ThEdu'25)",
+   "why": "Comparative analysis of student proof structure after using Waterproof; known only from a citing paper."
+  },
+  {
+   "key": "Hentschel, Hähnle and Bubel 2016",
+   "why": "An empirical evaluation of two user interfaces of a program verifier (ASE 2016); title only."
+  },
+  {
+   "key": "Iannone and Thoma 2023",
+   "why": "Students' perceptions of Lean; the download returned an error page."
+  },
+  {
+   "key": "Zammit1999",
+   "why": "PhD thesis, Kent, on the readability of machine-checkable formal proofs; a lead on Isar and Mizar readability, known only as a citation."
+  },
+  {
+   "key": "AlphaProof paper (Nature 2025) and supplement",
+   "why": "Recalled, not opened; it bears on M9's readability of machine-found proofs."
+  },
+  {
+   "key": "Rav1999 / Azzouni2004",
+   "why": "Known only through quotations; philosophy of proof versus derivation."
+  },
+  {
+   "key": "Blanchette2016 (full paper)",
+   "why": "Sledgehammer's machine proofs turned into Isar proofs; M9 uses a search snippet only."
+  }
+ ],
+ "blocking_questions": [
+  {
+   "q": "Q01",
+   "verdict": "not addressed",
+   "note": "Not routed to M and not discussed."
+  },
+  {
+   "q": "Q18",
+   "verdict": "not addressed",
+   "note": "Not discussed. M8 only says techniques must be tagged at authoring, not which moves get units."
+  },
+  {
+   "q": "Q32",
+   "verdict": "not addressed",
+   "note": "Not discussed."
+  },
+  {
+   "q": "Q37",
+   "verdict": "not addressed",
+   "note": "Not discussed."
+  },
+  {
+   "q": "Q38",
+   "verdict": "not addressed",
+   "note": "Not discussed."
+  },
+  {
+   "q": "Q44",
+   "verdict": "not addressed",
+   "note": "Not discussed."
+  },
+  {
+   "q": "Q77",
+   "verdict": "not addressed",
+   "note": "Not discussed."
+  },
+  {
+   "q": "Q78",
+   "verdict": "not addressed",
+   "note": "Not discussed."
+  },
+  {
+   "q": "Q93",
+   "verdict": "not addressed",
+   "note": "Not named. M3 is relevant: checking a learner's proof by formalising it needs a model at each step, against P3; and a green check certifies the machine's reading, not what the learner meant."
+  },
+  {
+   "q": "Q94",
+   "verdict": "not addressed",
+   "note": "Not named. M3 shows that a formal check can prove an unfaithful reading and mark it correct, but the report does not take up how the system would know."
+  },
+  {
+   "q": "Q95",
+   "verdict": "in part",
+   "note": "Formal checking gives no support for recognising techniques in a learner's proof: no validated technique labels from formal proofs (M8; field K's K3). This rules out one route and does not answer the question."
+  },
+  {
+   "q": "Q99",
+   "verdict": "in part",
+   "note": "Option (c): experts called 0.575 of renderings of filtered random Mathlib statements a success (probably optimistic), against 0.875 of basic ones, kappa 0.37. These figures are also the error rate of option (b)'s back-translation. Under a green check, misreadings were missed (M3). Leaning: (c) only as a draft followed by a separate check; (d) stays the honest default."
+  },
+  {
+   "q": "Q100",
+   "verdict": "not addressed",
+   "note": "Named only in the Q63 row, as unresolved reviewer time for option (c)."
+  },
+  {
+   "q": "Q108",
+   "verdict": "not addressed",
+   "note": "Not discussed. M10 says only that prototypes with delayed tests must decide."
+  }
+ ],
+ "cross_field_tensions": [
+  "M3 against P3, H20 and H25: checking learners' proofs by formalisation (as H20 envisages) needs a model at each learner step, which contradicts 'AI spent when a unit is made' and costs money at use.",
+  "M7 against field B's B1 and B2: the one positive test of computed aids (immediate, against a chatbot) sits beside B1 (no layout beat linear text) and B2 (on-demand commentary harmed retention at two weeks). The report keeps linear text as the default, with aids as candidates.",
+  "M2 against field E's handling of Q99: the informalisation error rates are also the error rate of option (b)'s back-translation step, so field E's options are not independent of M2's figures.",
+  "H8 and field H's AI17: whether machine-found proofs need extra checking is disputed. M9 says provenance matters little once a proof is rewritten and reviewed.",
+  "Case study F1 and the repository's existing node: Mathlib proves IsCompact.prod by ultrafilters (the case study's Proof C), not by the tube-lemma route the node teaches. Alignment with the library is therefore impossible for the taught proof without P8.",
+  "Q13 internally and against P3/P4: M6 says grain should follow the learner, which favours assembling proofs per learner, but every assembled text needs checking. The report leaves Q13 undecided.",
+  "Q101 against P4/H10: the report allows option (d), mapping prose claim by claim, for proof prose reviewed against Archē's own step-aligned proof, while saying 'machine-checked' belongs to the formal object. The check agent V1 flagged this, and P4 and H10 were qualified rather than (d) being dropped.",
+  "Ayers2021, where participants were less confident in a Lean-checked proof, against the Explorable2026 warning that formal backing lends errors unwarranted credibility, and field H's AI26 on what labels do to belief.",
+  "Massot's testimony that in advanced mathematics the first need is to understand the statement, not finer steps, sits against designs that focus on step grain (M6) for this audience."
+ ],
+ "fixed_audience_evidence": "The report found none. No source studied adults who study proof-based mathematics for years for its own sake (summary, section 1.3, M10), and the searches for long-term adult learners and for delayed learning came up empty (section 8.2). The populations it did study were 16 CS undergraduates, 11 Cambridge mathematics students and post-docs (self-ratings), 23 linear-algebra students, 173 crowd workers, 37 Saarland students, 4 Coq doctoral students and 12 ninth-graders. The only material from experienced mathematicians is testimony about research practice: Buzzard, Tao, Scholze via Granville, Massot and the de Dios Pont et al. authors. They say formal proofs carry no motivation, that they cannot read formalised proofs, and that a Lean certificate did not feel like having a proof. Massot adds that in advanced mathematics the statement is what most needs opening. None of this is evidence about the fixed audience as learners.",
+ "slug": "formal-to-informal"
+}

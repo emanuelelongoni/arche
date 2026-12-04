@@ -1,0 +1,331 @@
+{
+ "id": "P6",
+ "rows": [
+  {
+   "report": "abstraction",
+   "ticket": "#27 (O)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named by the report. O9 proposes recording 'seen as a special case' as its own connection, but files this under H17.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "n/a",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "ai-in-learning",
+   "ticket": "#21 (H)",
+   "bearing": "sharpens",
+   "findings": [
+    "AI13",
+    "AI14",
+    "AI16",
+    "AI27"
+   ],
+   "note": "Section 5: sharpened. A citation counts as a checkable reason only once the cited text has been fetched and checked, because models invent citations. Close reading should be driven by tasks such as 'say what this step uses' (our own inference).",
+   "sources": [
+    "Abouzaid2026b",
+    "Mahdavi2025",
+    "Petrov2025b"
+   ],
+   "evidence_kind": "observation (benchmarks) plus our own inference",
+   "population": "other: model outputs read by mathematicians",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "artists-and-scholars",
+   "ticket": "#26 (N)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "case-study",
+   "ticket": "#11",
+   "bearing": "sharpens",
+   "findings": [
+    "F2",
+    "F4",
+    "F10"
+   ],
+   "note": "Section 6: Needs sharpening ('can be checked'; 'no connection is known'). Every connection got a reason, none machine-checked; six of ten types need their own form of reason; only the mathematical half of an 'illuminates' reason is checkable; two of three 'no connection' entries were wrong; checkable reasons don't show a list is complete.",
+   "sources": [],
+   "evidence_kind": "our own inference (agents' design attempts on one theorem)",
+   "population": "no people studied (agents' designs on one theorem)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "engineering",
+   "ticket": "#24 (K)",
+   "bearing": "sharpens",
+   "findings": [
+    "K3",
+    "K13"
+   ],
+   "note": "Sharpened: hand-written dependency lists (blueprint \\uses) go unchecked; derived ones are formal dependencies, not taught prerequisites; Stacks' reference graph lists 2 direct users of a definition whose term 57 of 196 topology statements use. No check has a measured catch rate for prerequisite lists (K8). Medium.",
+   "sources": [
+    "LeanblueprintREADME",
+    "StacksTag005A",
+    "StacksTopologySource"
+   ],
+   "evidence_kind": "observation; own inference",
+   "population": "no people studied",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "exercises",
+   "ticket": "#13",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed (label list only).",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-knowledge",
+   "ticket": "#18 (E)",
+   "bearing": "sharpens",
+   "findings": [
+    "E4",
+    "E7",
+    "E10",
+    "E15",
+    "E16",
+    "E22"
+   ],
+   "note": "Reasons are mechanically checkable only where a formal proof exists (diff a human list against formal dependencies; 'P does not use X' certified by re-checking without X); for prose, people agree only moderately. An absent value in a property table is the working form of 'no connection is known'. Relations weaker than sameness needed.",
+   "sources": [
+    "LeanBlueprint",
+    "Zhu2026",
+    "Li2026",
+    "Alama2012",
+    "piBaseData",
+    "Liang2015",
+    "Pan2017",
+    "Gordon2016"
+   ],
+   "evidence_kind": "observation (tool code; case reports; algorithms vs labels); our own inference",
+   "population": "formal projects; concept-pair labellers; no learners",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-to-informal",
+   "ticket": "#25 (M)",
+   "bearing": "sharpens",
+   "findings": [
+    "M5",
+    "M8"
+   ],
+   "note": "Formal dependencies and tactics check cited lemmas, not reasons. 74.2% of compiler dependency edges are infrastructure invisible in the source. They can check a prerequisite list only for that formalised proof.",
+   "sources": [
+    "Li2026",
+    "MathlibPinned",
+    "NagashimaHe2018",
+    "HerasKomendantskaya2014"
+   ],
+   "evidence_kind": "observation (library statistics); our own inference",
+   "population": "Mathlib and Isabelle libraries (no people)",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "individual-differences",
+   "ticket": "#28 (P)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report does not bear on proposal P6 (every connection with a checkable reason).",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "judging-proofs",
+   "ticket": "#12",
+   "bearing": "silent",
+   "findings": [],
+   "note": "No finding tags P6.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "n/a",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-and-memory",
+   "ticket": "#14 (A)",
+   "bearing": "sharpens",
+   "findings": [
+    "A12",
+    "A15",
+    "A16"
+   ],
+   "note": "An edge can in principle be checked against learners' pass and fail patterns, though a 1982 review found the methods inadequate. A drawn network aids recall a little. Prompted comparison is how a learner comes to see a connection.",
+   "sources": [
+    "Reckase1982",
+    "Koedinger2012",
+    "Nesbit2006",
+    "Gentner2003"
+   ],
+   "evidence_kind": "expert testimony, meta-analyses, controlled studies",
+   "population": "mixed; mostly undergraduates",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-systems",
+   "ticket": "#19 (F)",
+   "bearing": "supports",
+   "findings": [
+    "LS8"
+   ],
+   "note": "Feasible: Metacademy's small team attached a one-sentence reason to 797 of 985 edges (81%). Whether such reasons are checkable is untested; some are motivational rather than dependence claims. The project stalled. High that the convention exists; untested on checkability or learners.",
+   "sources": [
+    "MetaContent",
+    "MetaApp"
+   ],
+   "evidence_kind": "observation (data read and counted)",
+   "population": "no learners studied",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "mathematicians-accounts",
+   "ticket": "#16 (C)",
+   "bearing": "sharpens",
+   "findings": [
+    "C17"
+   ],
+   "note": "Historical claims behind a unit (including the author-only 'indirect' use) still make historical claims and need a cited historian, i.e. sourced reasons.",
+   "sources": [
+    "FriedJahnke2015",
+    "Bressoud2008",
+    "Jankvist2007"
+   ],
+   "evidence_kind": "expert testimony; our own inference",
+   "population": "historians, practitioners",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "measuring-understanding",
+   "ticket": "#20 (G)",
+   "bearing": "silent",
+   "findings": [
+    "G15"
+   ],
+   "note": "Named in G15's Bears-on line; section 6: unchanged (an earlier 'against P6' was removed after ST6). P6 concerns the library's connections; no measure read checks a reason for a learner's connection.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "motivation",
+   "ticket": "#22 (I)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "neighbouring-crafts",
+   "ticket": "#23 (J)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "philosophy-of-practice",
+   "ticket": "#17 (D)",
+   "bearing": "against_in_part",
+   "findings": [
+    "D4",
+    "D12",
+    "D14",
+    "D2",
+    "D3",
+    "D11",
+    "D13",
+    "D17"
+   ],
+   "note": "D4's Against line opposes a single 'uses' edge: a checkable reason must name its sense (interface, closure or topic) and context. If the owner rules for the ontic reading, acyclic 'explains' links can be enforced, but that checks shape only. 'No connection is known' is weak when scoped to written sources. The table says only 'Sharpened'.",
+   "sources": [
+    "Avigad2020",
+    "Arana2023",
+    "Martinot2024",
+    "Dawson2015",
+    "Strassburger2006",
+    "Nikolaou2026",
+    "Lange2009",
+    "Thurston1994"
+   ],
+   "evidence_kind": "expert testimony, a computational study, our inference",
+   "population": "none studied",
+   "confidence": "medium",
+   "report_table_disagrees": true
+  },
+  {
+   "report": "proof-learning",
+   "ticket": "#15 (B)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed; attackers confirmed correctly absent.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "scouting",
+   "ticket": "#10",
+   "bearing": "silent",
+   "findings": [],
+   "note": "No sentence names this proposal. Nearest material: 3.1.13 b2 (motivation or analogy connections are not recorded in Lean) and the G sentence asking whether a link measure captures a stated reason or only association.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "teacher-and-peers",
+   "ticket": "#33 (R) teacher and peers, revised in round two (1 December 2026)",
+   "bearing": "silent",
+   "findings": [
+    "F19"
+   ],
+   "note": "No finding label names P6. It appears in the as-worded column (row 9) and in F19's own untested inference that stated connections answer rediscovery and invisible gaps. That is not counted as evidence.",
+   "sources": [],
+   "evidence_kind": "our own inference only",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  }
+ ]
+}

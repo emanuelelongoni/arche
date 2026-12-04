@@ -1,0 +1,327 @@
+{
+ "id": "P8",
+ "rows": [
+  {
+   "report": "abstraction",
+   "ticket": "#27 (O)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "The report does not bear on this.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "n/a",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "ai-in-learning",
+   "ticket": "#21 (H)",
+   "bearing": "sharpens",
+   "findings": [
+    "AI23",
+    "AI24",
+    "AI26"
+   ],
+   "note": "Section 5: sharpened. A formal statement's match to its prose needs a person, since automatic checks are unreliable and experts agree only moderately (kappa 0.49). Learners' Lean use is sound by design, but optional uptake faded.",
+   "sources": [
+    "Ospanov2025",
+    "Lu2024",
+    "Ammanamanchi2026",
+    "Otte2026",
+    "Thoma2022"
+   ],
+   "evidence_kind": "observation (audits) and small self-selected field studies",
+   "population": "other: Lean experts; undergraduates",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "artists-and-scholars",
+   "ticket": "#26 (N)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "case-study",
+   "ticket": "#11",
+   "bearing": "supports",
+   "findings": [
+    "F1"
+   ],
+   "note": "Section 6: Touched only ('what was found points P8's way'). F1 reads as conditional support: if Archē teaches proofs upstream libraries lack, it needs its own formal proofs. Neither taught proof nor the cover definition found upstream (Mathlib by name; 23 Tau Ceti files). Nothing compiled; upstream contribution not weighed.",
+   "sources": [
+    "M/Mathlib/Topology/Compactness/Compact.lean",
+    "Tau Ceti"
+   ],
+   "evidence_kind": "observation of formal library source (read, not compiled)",
+   "population": "no people studied (agents' designs on one theorem); documents read",
+   "confidence": "low",
+   "report_table_disagrees": true
+  },
+  {
+   "report": "engineering",
+   "ticket": "#24 (K)",
+   "bearing": "sharpens",
+   "findings": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K9",
+    "K14"
+   ],
+   "note": "The need is supported: a taught proof is checked only if Archē formalises it, and Mathlib keeps one proof by intent. K14's Against line qualifies the premise, since alternatives do sit in Mathlib's Archive, to which Archē could also contribute. Section 6 leads with 'Supported in need'; the content matches, so the flag is false.",
+   "sources": [
+    "ZulipDifferentProofs",
+    "Pistis2026",
+    "MathlibRepo",
+    "GrowingMathlib2025"
+   ],
+   "evidence_kind": "expert testimony and observation",
+   "population": "Mathlib contributors; no people studied",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "exercises",
+   "ticket": "#13 (exercises)",
+   "bearing": "sharpens",
+   "findings": [
+    "F9"
+   ],
+   "note": "Evidence concerns learner practice in a checker, not where formal proofs are stored: no controlled study shows better paper proofs; transfer can fail; a pass shows a closed goal, not the idea. Pair any formal item with the step in words and block automation.",
+   "sources": [
+    "Survey2025",
+    "Otte2026",
+    "Thoma2021",
+    "Zurich2025",
+    "Bohne2018",
+    "Keenan2026"
+   ],
+   "evidence_kind": "observation and expert testimony",
+   "population": "undergraduates",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-knowledge",
+   "ticket": "#18 (E)",
+   "bearing": "supports",
+   "findings": [
+    "E1",
+    "E20",
+    "E21"
+   ],
+   "note": "Supports the premise for Mathlib: it keeps one proof per result and alternatives sit in outside repositories. Tau Ceti is unchecked. Metamath keeps a few hundred alternative proofs, a design precedent but not a Lean upstream. Whether kept proofs share one idea cannot be read off the checker.",
+   "sources": [
+    "ZulipDiffProofs",
+    "ZulipRedundancy",
+    "ZulipFormalizingDiff",
+    "ZulipAltProofs",
+    "MathlibContribute",
+    "MathlibPin",
+    "MathlibDocsLists",
+    "Metamath_setmm",
+    "Dosen2003"
+   ],
+   "evidence_kind": "expert testimony (maintainers on the forum); observation (our counts)",
+   "population": "formal libraries; no people studied",
+   "confidence": "high",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "formal-to-informal",
+   "ticket": "#25 (M)",
+   "bearing": "supports",
+   "findings": [
+    "M5"
+   ],
+   "note": "Supported where the library's route differs from the taught one, as for the case study's theorem: Mathlib's IsCompact.prod uses ultrafilters (Proof C), not the tube lemma. Archē would formalise the taught proof step-aligned, with automation limited. Library proof shape is high confidence; route rests on two cases (medium).",
+   "sources": [
+    "MathlibPinned",
+    "Massot2021",
+    "Li2026",
+    "ZulipPretty2022",
+    "MathlibStyle",
+    "Beckert2014",
+    "ShiPierceHead2023",
+    "K3"
+   ],
+   "evidence_kind": "observation (library statistics; small pilot and focus groups); expert testimony",
+   "population": "Mathlib (no people); 4 Coq doctoral students; 12 KeY/Isabelle users",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "individual-differences",
+   "ticket": "#28 (P)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named in any finding bracket or in section 4.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "judging-proofs",
+   "ticket": "#12 (judging proofs)",
+   "bearing": "silent",
+   "findings": [
+    "F10",
+    "F11"
+   ],
+   "note": "F10 and F11 list P8 under 'Bears on' with no direction. Section 5 says 'Not addressed' (changed after objection A5-11), with the inference that formal judging would also need a home for exercises' formal statements and lemma libraries. No evidence bears on where alternative proofs live.",
+   "sources": [],
+   "evidence_kind": "our own inference only",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": true
+  },
+  {
+   "report": "learning-and-memory",
+   "ticket": "#14 (A)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Section 6 lists it among hypotheses the field does not bear on.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "learning-systems",
+   "ticket": "#19 (F)",
+   "bearing": "supports",
+   "findings": [
+    "LS6"
+   ],
+   "note": "Weak support: teaching systems (NNG, Waterproof, Verbose Lean, Macbeth) keep their own Lean or Coq layer. They do so for notation and pedagogy, not for alternative proofs. Orsay's teachers see the library-layer question as minor.",
+   "sources": [
+    "NNG4",
+    "Wemmenhove2024",
+    "Massot2024",
+    "Macbeth",
+    "KLM22"
+   ],
+   "evidence_kind": "observation (code, documents); expert testimony (teacher-makers)",
+   "population": "undergraduates (teacher reports)",
+   "confidence": "low",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "mathematicians-accounts",
+   "ticket": "#16 (C)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "measuring-understanding",
+   "ticket": "#20 (G)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not named.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "motivation",
+   "ticket": "#22 (I)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "No finding bears on P8.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "neighbouring-crafts",
+   "ticket": "#23 (J)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "philosophy-of-practice",
+   "ticket": "#17 (D)",
+   "bearing": "sharpens",
+   "findings": [
+    "D5",
+    "D4",
+    "D1",
+    "D6"
+   ],
+   "note": "Sharpened. Each alternative formal proof needs a reviewed tracking map from informal steps to declarations, and an independence flag over dependency closures. Never use definitional equality or a Lean axiom list (Classical.choice) as a test of sameness or of a need for choice.",
+   "sources": [
+    "DeDeoDuede2026",
+    "Nikolaou2026",
+    "Porto2026",
+    "Ammanamanchi2026"
+   ],
+   "evidence_kind": "testimony (preprint argument) plus small computational studies",
+   "population": "none studied; other: author-written Lean proofs",
+   "confidence": "medium",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "proof-learning",
+   "ticket": "#15 (B)",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed; proof assistants in undergraduate teaching were not searched (follow-up 10).",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "scouting",
+   "ticket": "#10",
+   "bearing": "silent",
+   "findings": [],
+   "note": "No sentence names this proposal. Nearest: 3.1.13 b2, at most the 43.9% proof-only share of Mathlib edges could change with the proof chosen.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  },
+  {
+   "report": "teacher-and-peers",
+   "ticket": "#33 (R) teacher and peers",
+   "bearing": "silent",
+   "findings": [],
+   "note": "Not addressed.",
+   "sources": [],
+   "evidence_kind": "none",
+   "population": "none",
+   "confidence": "none",
+   "report_table_disagrees": false
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "ticket": "12",
+ "slug": "judging-proofs",
+ "run": "wf_33ad0941-45b",
+ "checks": [
+  {
+   "verdict": "merge with notes",
+   "items": [
+    {
+     "item": "Diff scope: only docs/research/judging-proofs.md changed",
+     "met": "yes",
+     "note": "`git diff --stat origin/research/wave-1...origin/research/judging-proofs-r2` shows 1 file, docs/research/judging-proofs.md (+335/-60). No STATE block remains at the top. Saved to /tmp/rev-judging-proofs-checker/before.md, after.md and diff.patch. The brief's <followup> text matches rank 2 in resolved.json word for word."
+    },
+    {
+     "item": "(1a) Measured false-pass and false-fail figures for each route A to E, with the kind of proof and population",
+     "met": "yes",
+     "note": "F13 (lines 412-436) has one row per route, including A on others' proofs, A on the learner's own proofs, B, C, C/E whole-proof, C/E on learners' work, D, and the 'E-like' classifier. Each row gives the kind of proof, who was studied and the base rate. All five named sources are there: QEDBench, Open Proof Corpus, Hard2Verify, Mahinpei ('67% of rubric items ... against 87%', line 423) and LeanSide (line 424). Route E is handled honestly: nothing is measured on Archē's proofs, and the model rows are labelled 'C or E'."
+    },
+    {
+     "item": "(1b) Search for base rates of flawed submissions among undergraduates in proof courses",
+     "met": "yes",
+     "note": "F14 (lines 438-465) has a 10-row table, which adds Melhuish 2019, Poulsen 2021, Ding 2025, the Zhao public dataset and Alcock & Attridge 2025. It says plainly that the synthesis's 'not been measured for learners' is 'wrong as worded' (line 440). It also corrects the OPC 'about 50%' to 57%/64% (line 457)."
+    },
+    {
+     "item": "(1c) Formula, worked cases, acceptable risk left to the owner",
+     "met": "yes",
+     "note": "F15 (lines 467-504) gives P(flawed|pass) = b·p/(b·p+(1−b)(1−f)), P(correct|reject), the inverse bound on p for a risk r, the resubmission case and the n-record case. The worked-case table is at lines 479-485. I recomputed all 25 cells, b*, the r examples, the three-try 27% and the two-record 30%, and all match to rounding. One trivial rounding: line 484, b=90% is 51.4%, shown as 52%. Line 490 says 'These values of r are examples, not a proposed bar', and line 502 leaves r, the rejection risk and the confidence level to the owner. No threshold is set."
+    },
+    {
+     "item": "(1d) What the profile and the learner see when a route falls short (flag / unjudged / attempt record)",
+     "met": "yes",
+     "note": "F16 display table, lines 520-525. There are four states: within the bar, measured but above the bar ('flag'), not measured ('unjudged', distinct from 'no evidence') and rejection. Line 538 says today every free-prose route is in the third row."
+    },
+    {
+     "item": "(1e) Recourse for a contested rejection",
+     "met": "yes",
+     "note": "F16 lines 527-532 set out five requirements: step and reason; an arbiter other than the judge; sampling that does not depend on the learner asking; no retry loop; a record. The evidence is Azad 2020, Li 2023, Li & Zafar 2020 and Hong 2024 (lines 512-516), with an honest confidence of 'Low to medium' (line 540)."
+    },
+    {
+     "item": "(1f) Rider: agreement on technique labels; effect on H20's recognition clause",
+     "met": "yes",
+     "note": "F17 (lines 542-560) reports 12 searches and covers ProofRank, StrategyDiversity κ=0.865, Waluyo κ=0.88/0.93, Siswono, Bieda and Poulsen α=0.82/0.88. Line 556 answers directly: H20 clause 'unchanged', and recognition stays unmeasured on learners' proofs. F9 is revised in place (lines 240, 244-245, 254, 256). Line 552 also shows that the synthesis's '0.24 to 0.52' is not agreement on technique labels."
+    },
+    {
+     "item": "(1g) Other fields' findings used by id",
+     "met": "partly",
+     "note": "Used by id in the new section: G: G1, G2, G3 (lines 496, 498); G: G12, G13 (lines 419, 524); A: A3 (line 496); A: A5 (line 419); EX: F11 (line 496); EX: F12 (line 524); H: AI19 (lines 423, 430); H: AI21 (lines 496, 511); I: I5 (lines 525, 528, faithful to motivation.md I5); R: F4 (line 496); B: B5 (line 455); K: K5 (lines 477, 500). Not used by id in the findings: EX: F1, B: B4 and K: K11. These three appear only in the process list at line 1087 ('R1 read the other fields' findings ... EX F1 ... B4, B5, K5, K11'). AI20 appears only as an alias for QEDBench (line 410). K11's Diproche figures are used through CarlLorenzenSchmitz2022 without naming K11. B4 (self-rated understanding of proofs r = −0.54) bears directly on F13's 'A, learner judging their own work' row (line 419) and on the working hypothesis 'B4 is one conference paper', which is not tested. This does not block the merge."
+    },
+    {
+     "item": "(2) Body changes marked '(revised in round two)' and consistent; nothing lost without reason",
+     "met": "yes",
+     "note": "I checked every body hunk in the word diff. Each substantive change carries the marker: section 2 row (line 85), F2 (lines 98, 114, 124, 134), F5 (lines 167, 171), F7 (line 211), F9 (lines 240-256), F11 (line 282), section 4 (lines 324, 333-335, 340), section 5 H20/H22/H3 rows (lines 348-354), section 6 Q77/Q94/Q95/Q97/Q126/Q143/Q160 (lines 367-388) and section 7 item 5 (line 404). They agree with F13-F17. The P3 conditional survives in the body (section 5 P3 row: 'unless P3 is read to allow a locally run model'). Section 8 rows were changed only by adding round-two reading ranges. No label was upgraded (Hard2Verify, Kortemeyer, Li2023, Naik, OPC, StrategyDiversity, Vanhoyweghen and Zhao were all checked). Every evidence key cited in F13-F17 has a row in section 8.2 (48 keys, none missing), and new sources carry honest labels (e.g. Zerr 'known only from another source's account', Recio & Godino flagged Fetch at line 655). Section 9.4 answers 66 round-two objections from four attackers, and section 10.6 records the round."
+    },
+    {
+     "item": "(3) Summary updated and still about one page",
+     "met": "partly",
+     "note": "The summary grows from 11 to 13 items covering F13-F17 (lines 20-23), and 'Unknown' and 'Ideas' are updated. It shrinks from 680 to 616 words, so it is within about one page and meets criterion 1. The trim lost two qualifiers. (a) Line 11: item 1 now ends '*High.*', but F1's confidence (line 107) is 'High that ... was found. Medium that none exists', which the round-one summary carried. (b) Lines 13 and 25: 'H20 and P3 conflict for free prose' / 'P3 and H20 conflict for free prose' drop 'unless the owner reads P3 to allow it'. That conditional is still in the body's section 5 P3 row, and it is why the synthesis rates P3 'unsettled'. The summary now states more than the body. This can be fixed later."
+    },
+    {
+     "item": "(4) Bundled housekeeping",
+     "met": "yes",
+     "note": "Summary trimmed (680 to 616 words, line 1092). Li2023 has no fetch flag: line 627 reads 'the remaining sections are unread, no fetch needed'. Lawrence2023 keeps 'Fetch' at line 623. Recio & Godino 2001 is newly flagged (line 655)."
+    },
+    {
+     "item": "(5) Hypotheses named by number; evidence against hypotheses or other fields stated plainly",
+     "met": "yes",
+     "note": "Evidence labels and Bears-on lines name H20, H22, P3 (F13); H22, H20, P2 (F14); H22 (F15); H22, H20, P3, H19 (F16); H20, H3, H6 (F17). Against the synthesis: line 410, 'Two go against the evidence as worded ... and one figure is misdescribed'; line 428 on Route B; line 440, 'That is wrong as worded'; line 552 on 0.24-0.52. Against other fields: line 430 says AI19's harsh direction 'rests on described, not counted, directions'; line 511 says AI21's figures are mean absolute differences, not error rates; line 500 explains K5's 'about 9% held back'. One internal tension: the F13 title (line 412) says figures 'exist for every route', while line 420 and line 428 say Route B has 'no measured false pass' and only an authors' estimate of false fails."
+    },
+    {
+     "item": "(6) No personal detail of the owner",
+     "met": "yes",
+     "note": "I searched the diff and the commit messages for the owner's name, email and personal terms and found nothing. The owner is referred to by role only."
+    },
+    {
+     "item": "Vision criteria 1-4 overall",
+     "met": "yes",
+     "note": "C1: summary within about one page, with findings, meaning, confidence, unknowns and ideas. C2: every new claim is keyed to a section 8.2 row with an honest reading label. C3: evidence is graded by kind and population in each Evidence label. C4: four separate attackers (section 9.4, 66 objections answered), plus a checker of corrections (section 10.6)."
+    }
+   ],
+   "blocking_gaps": [],
+   "notes_for_followup": [
+    "Summary line 11: restore F1's split confidence ('High that none was found; medium that none exists'). The bare '*High.*' overstates F1 (line 107) and F13's 'Medium that no measured false-pass rate ... was missed' (line 436).",
+    "Summary lines 13 and 25: restore the P3 conditional ('unless the owner reads P3 to allow a locally run model'). The body's section 5 P3 row keeps it, and the synthesis's 'unsettled' verdict on P3 rests on it.",
+    "F13 title (line 412) 'Measured false-pass and false-fail figures exist for every route' conflicts with line 420 ('False pass: none measured against human judgement') and line 428 ('Route B has no measured false pass ... only the authors' estimate'). Reword the title, e.g. 'exist for Routes A, C and D; Route B has only a design zero and an authors' estimate'.",
+    "EX: F1, B: B4 and K: K11 are listed as read (line 1087) but never named in F13-F17. B4 (self-rated understanding of proofs r = −0.54, one conference paper) belongs in F13's 'learner judging their own work' row (line 419), and K11 should be named beside the Diproche figures (line 420). The working hypothesis 'B4 is one conference paper' is not tested.",
+    "Line 484: LeanSide upper-bound row, b = 90% cell, shows 52%; it computes to 51.4%. Trivial.",
+    "For the next synthesis (text corrections, not verdict changes): H3's settle_by and the table of owner rulings call '0.24 to 0.52' agreement on technique labels. F17 (line 552) shows the 0.24 is NaturalProver's Fleiss κ on correctness/usefulness/error type, and the 0.52 is Somani's κ on which Lean proof is less standard. H20's settle_by cites 'StrategyDiversity's kappa about 0.8 on contest answers'; F9/F17 show that figure was measured on summaries in which the model named its own strategy, and the human-human figure is κ=0.865 only after label alignment. H22's settle_by research item 'judging-proofs on measured judge error rates and base rates' is partly met: F14 finds learner base rates measured (about 40% to over 90%, task- and occasion-dependent), and F15 gives the formula. Two working hypotheses of rank 2 are contradicted as worded: Route B 'measured rates' and learner base rates 'not measured'."
+   ],
+   "verdict_changes": [],
+   "gist": "Revision answers every part of rank 2 (F13-F17: per-route rates, learner base rates, a formula with verified worked cases, display and recourse, technique agreement). Markers, housekeeping and sources are sound. Non-blocking gaps: the summary trim dropped F1's 'medium that none exists' and the P3 conditional; B4, K11 and EX F1 are unused by id; the F13 title overstates Route B. No verdict changes."
+  },
+  {
+   "verdict": "merge with notes",
+   "items": [
+    {
+     "item": "Scope of the branch",
+     "met": "yes",
+     "note": "`git diff --stat origin/research/wave-1...origin/research/judging-proofs-r2` shows one file changed: docs/research/judging-proofs.md (335 insertions, 60 deletions). Both versions and the diff are saved in /tmp/rev-judging-proofs-sources/ (before.md, after.md, diff.txt)."
+    },
+    {
+     "item": "(1) Every new claim is tied to a source with a read label, and the source list agrees (sample of 35 new or changed claims)",
+     "met": "yes",
+     "note": "I sampled 35 claims in F13–F17 and in the revised F5, F7 and F9. Each names a source, and every key in the Evidence brackets of F13–F17 (48 checked by script) has a row in section 8.2. The 26 new rows carry honest labels: 'read in part' with sections; 'known only from another source's account' for Froese2024, GaoEvans2026 and RecioGodino2001; 'read in full (all rows processed by script)' for PoulsenInductionData. Where another field's figure was not opened, the text says so: Froese 2024 via G: G13 (line 419), A5 (line 419), Gao and Evans via B: B5 (line 455), Zerr via van Bommel (line 418). Four minor label gaps, none blocking. (a) Line 436 says F13's figures were 'each re-read in this round except Froese…, Zerr…, A5', but the 8.2 rows for InglisAlcock2012 (l.613), CarlLorenzenSchmitz2022 (l.587), Mahinpei2026 (l.631), Mao2026 (l.632), Sun2026 (l.666), QEDBench2026 (l.654) and Yue2025 (l.681) have no round-two reading note, unlike the Hard2Verify, Naik, OPC, Zhao and Li rows. So the source list does not record what was re-read. (b) Sommerhoff2016 (l.662) says 'read in full', while F13 (l.418) says 'proposition 2 only in a figure' and that an attacker re-read it. (c) QEDBench's new figure, 'under the course-specific rubric GPT-5.2 Pro moved to 34.4% and 11.0%' (l.422), is not in the round-one text, and the QEDBench row lists no round-two section. I did not verify it. Line 970 says the attackers checked the QEDBench figures. (d) GaoEvans2026 (l.602) has no bibliographic detail beyond 'as cited in proof-learning.md, B5'."
+    },
+    {
+     "item": "(2) Evidence graded by kind and by who was studied",
+     "met": "yes",
+     "note": "F13 (l.432), F14 (l.459), F15 (l.498), F16 (l.534) and F17 (l.554) each carry a bracket giving the kind of evidence and the population. F15 is labelled 'our own inference' (l.469, l.498). F16 separates observation, controlled study, expert testimony (the design choices, the vendor) and our inference (the display and recourse design). Populations are specific, for example 'school pupils (physics olympiad) and undergraduates (quantum mechanics)' for Pathak, and 'other: simulated students on essays' for Hong. F14's table gives how each figure was obtained (counted by the authors, our computation, read off a histogram, second hand). Confidence lines grade each finding: high for the arithmetic, low for any one cell or base rate as Archē's prior."
+    },
+    {
+     "item": "(3) Round-two attack recorded and every objection answered",
+     "met": "yes",
+     "note": "Section 9.4 (l.966–1041) records 4 attackers (X1 to X4) and 66 objections. I counted 3 major, 28 moderate and 35 minor, which matches line 968. 65 are accepted and corrected and 1 is partly accepted (X1-13); none is rejected. I spot-checked accepted corrections against the body. X1-1: line 410 now says 'Two go against' and F13's title is narrowed (l.412). X1-12: 'from about a third to over 80%' appears in F2 (l.~119) and F13 (l.422). X2-8: Route E now says 'to about 1.2%, about 300 (about 370 for under 1%; two-sided 95%)' and F15 line 491 matches. X3-1: F16 line 512 says 'the same direction as below, but not significant with 7 cases', with 'whether stakes change this signal is untested', and summary item 12 says '7 wrong rejections'. X3-12: Route C says 'between 13% and 62%, on average under half … 76% to 92%'. X4-17: section 7 now has follow-up 5 (l.404). A grep finds none of the objected-to wording surviving ('by task and stage', 'generously', 'up to a third of correct', 'carried no signal', 'even a good judge'). One stale answer, not blocking: X2-9's answer (l.1003) quotes the correction as 'about three at every base rate shown', but the body (l.491) says 'about three at base rates up to 59% … and about two at 90%'. The body is right (23.3% to 51.4% is about 2.2 times), so only the answer text is out of date. Material added after the attack was checked only by the correction checker, not by an attacker: the b = 90% column, the Q143 row and the AI21 clause in F16 (l.970, l.1091). I recomputed all 25 cells of the worked table, both values in each, and the five b* values myself (71, 93, 97, 89 and 96%), and they match the table. The other derivations also check out: the p-threshold and b-inverse formulas, the illustrative r values (17, 1.9 and 0.6%; 9.9 and 3.2%; 21 and 6.7%), the three-try case (27% against 17%), Azad's independent-draw figure (38%), and the Clopper-Pearson bounds (3.6%, 1.2%, 370)."
+    },
+    {
+     "item": "(4) Sources that matter and could not be read are flagged",
+     "met": "yes",
+     "note": "Recio and Godino 2001 is newly flagged 'Matters; not read. Fetch.'. Zerr and Zerr 2011 and Lawrence 2023 keep their flags, as the housekeeping asked. Li 2023 has no fetch flag, also as asked. Section 10.6 (l.1094) lists the failed downloads: Froese and Roelle 2022, Zerr, Recio and Godino, Lawrence, Weber 2001 (not cited) and Hsu 2021 (not cited). Not blocking: Froese2024 (l.599) and GaoEvans2026 (l.602) are second hand with an empty flag column. Both are secondary (Froese is outside proofs; Gao and Evans is a proxy that F14 labels second hand), so leaving them unflagged is defensible, but the owner may want Gao and Evans if its 83% is used again."
+    },
+    {
+     "item": "(5) Four new claims checked against downloaded text",
+     "met": "yes",
+     "note": "Each source was downloaded with curl into its own folder under /tmp/rev-judging-proofs-sources/dl-*/ and read in part as extracted text. All four claims hold. (a) Grayzel 2026 (arXiv 2608.00004v2; pdftotext; Table 2, §4, App. F, App. D). Fail-everything agreement of 0.659 gives 659 flawed and 341 correct proofs; 'disagrees … on 121 of 1000 instances (45 false positives, 76 false negatives)', so 6.8% and 22.3%; '32 of the 45 FPs carry a human grade of 4 or 5'; pass is '≥ 6 on the 0–7 IMO scale'; the unanimous rules 'were noticed during analysis' and were checked on 'the 600 instances untouched'. Single judges derived from precision and recall run from about 9.5% to 27.7% false pass and 4.7% to 18.8% false fail, matching '9% to 28%' and '5% to 19%'. (b) Hong 2024 (arXiv 2409.07453v1; pdftotext; evaluation setup and Table 3). Baseline 'Maintain Truth' runs from 13.21% to 61.78%, with a mean of about 32%, so 'under half' holds; CAELF runs from 75.72% to 91.90%; the simulated user 'is instructed to refute the initial feedback'. (c) StrategyDiversity 2026 (arXiv 2605.09292v1; pdftotext; §3.2, §4.2, Table 1, App. A Table 4). It gives 'pooled agreement was 93.3%, with Cohen's κ = 0.865' on 180 'temporary within-problem comparison slots', and says 'reliability was not computed on those raw names'. It warns that labels such as casework do not 'carry uniform meaning'. The structured JSON output includes strategy_name, which supports F17's 'model had named its own strategy'. Table 1 gives 0.805 on 924 rows and 0.793 / 84.7% on 261 rows. (d) Azad 2020. The PMC HTML returned a reCAPTCHA page to me, so I read the Europe PMC full-text XML with tags stripped; figures not seen. It gives '203 … graded as incorrect … 69 appealed … 4 of these were truly correct … 3 were truly correct … p = 0.20' (so 4 of 7 against 65 of 196, about a third); 'false positive rate (14.9% to 32.9%)'; 'all students who were falsely graded as incorrect … eventually … graded as correct (as TP or FP)'; 'shots in the dark'; 'rewards “noisier” students'; 'student unrest'; a midterm 'worth 10%'; and the single-attempt alternative ('just shifting the implementation along its ROC curve')."
+    },
+    {
+     "item": "Unsampled checks of the follow-up's scope (for the synthesis's reference; not my assigned part)",
+     "met": "yes",
+     "note": "F13 covers routes A to E, including the learner's own comparison with criteria (unmeasured on proofs, l.419), QEDBench, the Open Proof Corpus, Hard2Verify, Mahinpei's 30 scripts and LeanSide. F14 reports the base-rate search. F15 gives the formula with worked cases and leaves r, the risk of a wrong rejection and the confidence level to the owner (l.490, l.502). F16 says what the profile and the learner see, and what recourse needs. F17 answers the rider: H20's technique clause is unchanged (l.556). No threshold is set; the r values are labelled 'examples, not a proposed bar'."
+    }
+   ],
+   "blocking_gaps": [],
+   "notes_for_followup": [
+    "Source list, l.613/587/631/632/666/654/681: add round-two reading notes to the rows that F13's Confidence (l.436) says were 're-read in this round' (InglisAlcock2012, CarlLorenzenSchmitz2022, Mahinpei2026, Mao2026, Sun2026, QEDBench2026, Yue2025), as was done for Hard2Verify, Naik, OPC and Zhao.",
+    "Sommerhoff2016 row (l.662) says 'read in full', while F13 (l.418) says 'proposition 2 only in a figure'; align the two.",
+    "QEDBench 'course-specific rubric … 34.4% and 11.0%' (l.422) is a new figure with no round-two section in the QEDBench row; record where it was read.",
+    "Section 10.6 contradicts itself: l.1086 says the session 'consulted the advisor tool twice' and l.1091 records a 'Second advice', but the cost record at l.1096 says 'one advisor call'.",
+    "X2-9's answer (l.1003) quotes 'about three at every base rate shown'; the body (l.491) correctly says about three up to 59% and about two at 90%. Update the answer text.",
+    "The b = 90% column, the Q143 row and F16's AI21 clause were added after the attack and seen only by the correction checker; the table cells recompute correctly.",
+    "Froese2024 (l.599) and GaoEvans2026 (l.602) are second hand and unflagged; GaoEvans2026 lacks a bibliographic entry. Flag them for fetching if their figures are used again.",
+    "For the synthesis: the H3 settle_by in verdicts.json and the owner-rulings table call 'agreement so far 0.24 to 0.52' agreement on a technique vocabulary; F17 (l.552) shows the 0.24 is Fleiss κ on correctness, usefulness and error type in machine-written proofs, and the 0.52 is on which of two Lean proofs is less standard. Correct the settle_by wording.",
+    "For the synthesis: two round-one working hypotheses are overturned as worded. Route B has no measured false-pass rate (its zero is by design), and its false-fail figure is only the authors' estimate. Learner base rates have been measured, from about two fifths to over 90% by task and occasion (F14). The Open Proof Corpus's 'about 50%' is a design target; the realised shares are 57% overall and 64% in the test set.",
+    "For the synthesis: F13 and F16 challenge the wording of H: AI19 (its 'harshness' rests on described, not counted, directions) and H: AI21 (Pathak's figures are mean absolute differences, not error rates, on physics, not proofs).",
+    "For the synthesis: the item for judging-proofs in H22's settle_by (judges' error rates and base rates) is now delivered as F14 and F15; what remains for H22 is the owner's choice of acceptable risk and the measurement on Archē's own proofs."
+   ],
+   "verdict_changes": [],
+   "gist": "Only the report file changed. All sampled claims are sourced and labelled, and four downloaded sources (Grayzel, Hong, StrategyDiversity, Azad) confirm the figures. The 66 objections are counted and answered, and the spot-checked corrections appear in the body. The worked-case table recomputes. Minor read-label and record inconsistencies remain; merge with notes."
+  }
+ ]
+}

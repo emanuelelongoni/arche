@@ -1,6 +1,6 @@
 # Archē: vision statement
 
-Written on 29 November 2026 from two working conversations between the repo owner and Claude. Where it differs from Part 1 of [the 27 November record](2026-11-27-conversation.md), this file is the later one.
+Written on 29 November 2026 from two working conversations between the repo owner and Claude. Where it differs from Part 1 of [the 27 November record](2026-11-27-conversation.md), this file is the later one. Three rulings the owner made after it was written are recorded where they apply, under "How the research runs", "Where reports live" and "What every report must meet".
 
 **If you are an agent starting a new session:** do not take a job; all jobs are retired. The specs, glossary and README still describe an older model, and `CLAUDE.md` opens with a notice for the research phase. Work the research task you were given, or ask the owner what they want.
 
@@ -89,7 +89,7 @@ Research comes before building. The first deliverables are research reports for 
 
 1. **First, two reports.** A scouting report amends the list of fields below, and says what it added and what it considered and rejected. The first case study produces a list of questions. Both finish before anything else starts, and they show what a report costs.
 2. **Then one report per field,** all at once, together with two design questions the owner marked critical: how written proofs can be judged reliably, and how to make effective exercises at every level, starting with forms that need no judging. Each report is produced by an unattended cloud session that runs several agents and includes verification, correction and follow-up.
-3. **Then a loop.** One synthesis per round reads every report and issues follow-up questions, each aimed at one field and using the findings of the others. The follow-ups run at once, and another synthesis follows.
+3. **Then a loop.** One synthesis per round reads every report and issues follow-up questions, each aimed at one field and using the findings of the others. Each follow-up question is recorded on the ticket of the field it is aimed at. The follow-ups run at once, and another synthesis follows.
 4. **The loop stops** when a synthesis changes the verdict on no hypothesis in this file and raises no follow-up that passes the inclusion test. The synthesis session judges this, and a separate critic agent looks for what is missing. The loop also stops after three follow-up rounds, and the final synthesis then lists what was still moving.
 5. **The final synthesis ends the first wave.** Only then does a second wave begin: existing systems taken apart, further design questions, further case studies, and an assessment of structures other than a graph. The second wave is planned separately, and "The fundamental approach" is written after it.
 
@@ -101,7 +101,7 @@ An orchestrating session drives the loop once the owner says go. It starts the r
 - **One file per report.** Each report session owns exactly one file, `docs/research/<field>.md`, and revises it in later rounds. Git keeps every round.
 - **One writer for shared files.** Only the orchestrating session writes the index, each `docs/research/synthesis/round-N.md`, and the merges into the research branch.
 - **One page for the owner.** The pull request's description is rewritten after every round: the current synthesis summary and one line per report. No round waits on the owner. They merge once, at the end, and steer by commenting on the pull request.
-- **Added fields.** A field the scouting report adds gets a report in the first round if it passes the inclusion test. Additions are listed on the pull request for the owner's veto.
+- **Added fields.** A field the scouting report adds gets a report in the first round if it passes the inclusion test. The orchestrating session files the ticket for each added field. Additions are listed on the pull request for the owner's veto.
 
 ### What the platform allows
 
@@ -144,6 +144,8 @@ O and P pull against each other: if profiles matter, the steepness of the climb 
 2. Every claim tied to a source, with a note of what was read in full and what only as an abstract or summary.
 3. Evidence graded by kind (controlled study, observation, expert testimony, our own inference) and by who was studied (school pupils, undergraduates, mathematicians).
 4. A second agent has tried to show each finding wrong, overstated or unsupported, and the report answers its objections.
+
+Findings also name the hypotheses they bear on by number, so that a synthesis can collect them.
 
 ## Vocabulary
 

@@ -1,0 +1,847 @@
+{
+ "final_followups": [
+  {
+   "rank": 1,
+   "target": "K",
+   "question": "Reconcile the provisional ruling in engineering.md section 3 (what each content state may claim) with the reports merged after K's base: philosophy-of-practice (D), ai-in-learning (H) and judging-proofs (#12), and with formal-knowledge (E) and formal-to-informal (M) where they bear on it. For each state, say what it may claim, what it must say it did not check, and on what evidence. Say whether machine checks come before human review. Say whether the standard of the check that admits a proof may depend on its recorded provenance (H8). Mark each clause as evidence or as K's own inference. Say in advance that the provenance clause will come back as K's inference: reading yields only one curated library's written policy (pi-Base, K14, testimony) and D16's 'an AI author has no track record', which is D's own inference in its 'Means' line. That clause therefore needs the owner ruling named in H8's settle_by. Add one clause: for each state, list the human or measured checks it requires, so that the synthesis can set them against the review budget (Q100). Do not estimate the budget.",
+   "uses_findings_from": [
+    "D: D5",
+    "D: D16",
+    "D: D17",
+    "D: D18",
+    "H: AI17",
+    "H: AI24",
+    "H: AI25",
+    "H: AI26",
+    "H: AI27",
+    "#12: F6",
+    "#12: F10",
+    "#12: F11",
+    "E: E4",
+    "E: E18",
+    "E: E19",
+    "M: M2",
+    "M: M3",
+    "F: LS8",
+    "J: J10",
+    "B: B8"
+   ],
+   "hypotheses": [
+    "'Reviewed by a human' must name the reader, the background assumed, the written standard and how far the reading went. D16 rests on three independent observational sources on research mathematicians: Greiffenhagen 2024 (interviews with editors), Geist 2010 (13 editors) and Mejía-Ramos and Weber 2014 (self-report survey). Löwe 2022 adds a model (testimony). On contested proofs there is one judgement-task study, Inglis 2013, cited by B, #12, D, K and scouting, counted once and read in part only by B. Its counterweight, Weber and Czocher 2019, is known second-hand. None of these studied the fixed audience.",
+    "Whether a machine-written unit needs wider review than a human-written one cannot be settled by reading. The only support is D16's inference and pi-Base's written policy (K14). Provenance is recorded either way.",
+    "Readers over-read state words, and explaining a label helps. Four sources bear on labels. Carreira 2025 is a formative usability study in which 3 of 10 password-manager users took a 'verified' icon to cover the whole product (read in part). Pennycook 2020 is read as an abstract only. Altay 2024 and Wingen 2022 are online controlled experiments with lay adults. In Wingen 2022 (read in part), the credibility gap was d = 0.14 to 0.18 with minimal information and 0.25 to 0.70 with an explanation of what 'peer-reviewed' means, measured in separate studies. So each state should list what it did not check. M's rating study (Ayers 2021: 11 Cambridge students and post-docs rating a proof in Lean syntax) is confounded by unfamiliar syntax and ceiling effects. It shows only that one study did not find over-trust; it does not reverse the direction. None of these sources is on mathematics learners or the fixed audience.",
+    "Fidelity review errs, but its rate has been measured only on benchmarks. D5's case, where the audit flagged a true generalisation, is our own check of one statement [I]: it shows that review can err and gives no rate. The measured figures come from about four observational benchmark sources in E19: model judges at 77 to 86% accuracy on 859 items labelled by doctoral candidates; medallist checkers rejecting about 28% of model-passed statements; and BEq at 98 to 100% precision with 31 to 48% recall. They are preprints on competition and textbook statements, with no learners. So 'formal statement matches this sentence' must carry its check's measured error or say that the error is unmeasured."
+   ],
+   "inclusion": "how the library is made and trusted",
+   "why_now": "Proposal P4 is 'against in part' (medium), H10 'against in part' (medium) and H8 'against in part' (medium), with the check standard left open. K's ruling (engineering.md lines 312 to 329) says it is provisional until D, H and #12 report. All three have merged, so this is real revision, not housekeeping. All inputs are merged reports, so the session can run unattended.",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "Give summary items 3, 5, 6, 12 and 13 a 'means for Archē' clause. Add H6 and H20 (from K3) to the 'against' line and H19 to item 11. Revisit the Q158 and Q148 rows. Flag Richardson 1968 (from memory), Berzak 2016 and Koyama 2020 (abstract only), and Erol 2025. For Inglis 2013, carry B's reading (in part), not K's snippet. Source or drop the Q126 range '2.5–16%', the word-to-token conversion, and 'pinning and bisecting is established practice'. Note that Anthony 2005 also studied graduate students, and that K2 drew no objection."
+  },
+  {
+   "rank": 2,
+   "target": "#12",
+   "question": "For each route in judging-proofs section 4, collect the measured false-pass and false-fail figures that exist and say on what kind of proof and population each was measured. The routes are: A, no judge of free prose, including the learner comparing an attempt with prepared criteria; B, formal or controlled-language entry; C, a model as error-finder; D, prose translated into Lean; and E, a measured judge. The sources include QEDBench (Gonzalez et al. 2026), the Open Proof Corpus, Hard2Verify, Mahinpei's 30 scripts and the LeanSide classroom trial (F11). Search for reported base rates of flawed submissions among undergraduates' proofs in proof courses. Write the formula that links a judge's two rates and a base rate to the chance that a profile entry is false, with worked cases, and leave the acceptable risk to the owner. Say what the profile and the learner should see when a route falls short of a bar the owner sets: a flag, an 'unjudged' state or an attempt record. Say what recourse a contested rejection needs. Rider, revising F9: search the literature on coding solution and proof strategies (coding schemes in mathematics education; contest-solution classifiers) for measured agreement on technique labels. Say whether it changes H20's clause on recognising techniques in learners' proofs, or whether recognition stays unmeasured on proofs. Do not set the threshold. That choice belongs to the owner, like the standard of rigour in H20's settle_by.",
+   "uses_findings_from": [
+    "G: G1",
+    "G: G2",
+    "G: G3",
+    "G: G12",
+    "G: G13",
+    "A: A3",
+    "A: A5",
+    "#13: F1",
+    "#13: F11",
+    "#13: F12",
+    "H: AI19",
+    "H: AI20",
+    "H: AI21",
+    "I: I5",
+    "R: F4",
+    "B: B4",
+    "B: B5",
+    "K: K5",
+    "K: K11"
+   ],
+   "hypotheses": [
+    "Only Routes B and D have measured rates on learners' proofs, and Route D's come from one course. LeanSide had 137 submissions from 23 people in supervised sessions, so the submissions are not independent. It passed no submission with a wrong step and 2 of 24 incomplete ones, and it failed 27% of correct ones. No stand-alone model judge has a measured false-pass rate on learners' proofs (F1). On flawed university proofs, frontier judges passed 38 to 46% (QEDBench = Gonzalez et al. 2026, cited under several keys and counted once; observation, model-written proofs).",
+    "The base rate of flawed submissions has not been measured for learners. Measured base rates exist only for model-written proofs on curated problems: QEDBench about 32% pooled, the Open Proof Corpus chosen to be about 50%, and Hard2Verify about 79%. The arithmetic in Route E and K5 is our own inference: at an assumed 5%, about 2% of passed proofs are flawed; at a third, about 1 in 6. Even with a reliable judge, one judged proof is one item. G2 finds that variance across tasks and occasions dominates, so a judged proof supports only a dated record of one task.",
+    "The learner-as-judge route over-credits. G13 rests on one research group with two papers, on university students outside mathematics (Froese and Roelle 2022, N = 131; Froese 2024, N = 139 and 170). B4 is one conference paper. This route can record an attempt but cannot move 'produced'.",
+    "Errors cost the learner in both directions. Li 2023 (read in part from the full text; quasi-experimental; paid volunteers from an introductory programming course for non-majors answering short code-explanation questions; not proofs) found that false passes harmed learning, largely because students did not notice them. Wrong rejections also harmed learning for students working alone and often led them to conclude that their correct answers were wrong. So recourse is needed for contested rejections, not only a guard against false passes. I5 (Kluger and DeNisi 1996) supports only a separate point: feedback of any kind is not shown to improve performance on complex tasks.",
+    "Technique recognition: agreement on proof steps so far is 0.24 to 0.52, and none has been measured on proof techniques. StrategyDiversity reached a kappa of about 0.8 on contest answers. A strategy-coding search may find reliabilities for solution strategies, but probably none for proofs. None of these sources studied the fixed audience."
+   ],
+   "inclusion": "how understanding is measured",
+   "why_now": "H22 is 'against in part' for stated confidence on prose proofs judged by a machine or by the learner, and its settle_by names #12 for judges' error rates and base rates. H20 is 'against in part' on free prose, and its settle_by names the research on recognising techniques. Proposal P3 is 'unsettled' until the owner rules on H20 against P3, and that ruling needs the measured figures and the formula. Route E already sets out the interval arithmetic. What is new here is the collected figures for each route, the base-rate search, the formula for profile entries and the technique-agreement search.",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "Trim the summary, which is at the one-page limit. Do not add a fetch flag for Li 2023: section 8.2 records it as read in part from the full text, with no fetch needed. Keep the fetch flag on Lawrence 2023."
+  },
+  {
+   "rank": 3,
+   "target": "R",
+   "question": "Revise the list of jobs a teacher or partner does, as ticket #33 asks, from the reports of A, B, C, G, H, I and J. For each job, say whether the library and checker already do it, which stand-in has evidence (of what kind, with whom and over how long), and which jobs have no tested stand-in. For each job with no stand-in, say whether filling it would need a person, a live model (in conflict with proposal P3) or nothing yet known. Distinguish 'no study found' from 'shown not to work'. Rider: weigh the evidence for solitude as fully as the evidence for company. Include the tested social stand-ins that failed or helped briefly, the split by motivation, and a search of mathematicians' memoirs and accounts of learning alone. Section 9 names that search as the largest gap on the solitude side.",
+   "uses_findings_from": [
+    "A: section 4.8",
+    "A: A8",
+    "A: A12",
+    "B: B3",
+    "B: B5",
+    "B: B16",
+    "C: C8",
+    "C: C19",
+    "C: C20",
+    "C: C21",
+    "G: G16",
+    "G: G18",
+    "H: AI5",
+    "H: AI8",
+    "H: AI10",
+    "I: I13",
+    "I: I14",
+    "J: J11",
+    "N: N8",
+    "N: N9"
+   ],
+   "hypotheses": [
+    "No study was found of a stand-in for the follow-up question that depends on the learner's last answer. The searches in A 4.8, B16, G16 and J11 found nothing, and B16's point is an inference from one study with four graders (Moore 2016). C19 and C21 place the substance of the Moscow sheets in this question (testimony). That a profile drawn from written work alone claims too much is our inference.",
+    "Generic self-explanation training is the strongest stand-in for making the learner say the argument, but it rests on one group's studies. Hodds 2014 (d = 0.95 in the lab, about 0.4 in lectures; undergraduates) is cited by A, B, O, P, R and the case study and is counted once. R carries it as 'one group, replication unknown', and cites B's rider only if that has already reported.",
+    "AI has been shown to take over only the help that can be prepared from stored solutions (H section 3). The one comparison of prepared and live help (Eedi 2025) had a person approving the AI's messages. So pacing, encouragement and a listener who asks back remain unshown.",
+    "C reports jobs with no stand-in found: setting rigour and enforcing debts, regulating load and morale, keeping excitement alive, and acting as an unfamiliar examiner. I14 finds a person present in every tradition read, but whether the person causes persistence is untested beyond weeks.",
+    "Rider, solitude. Some strong mathematicians learned largely alone, at a cost (C8, testimony). The tested stand-ins for company are weak. Matching strangers failed at the meeting step: 27 of 473 pairs met, and the self-selected pairs who met gained about 10% the next week (Zhang, Allon and Van Mieghem 2017, cited by R and I14 and counted once). Accountability partners went with less study (abstract only). Where results were split by motivation, study trios helped the less motivated and cost the more motivated time (Zhou 2023, one randomised study, plus practitioners' testimony; R F12). For a committed audience, this weakens the case for building company in early (low confidence). Nothing studied the fixed audience."
+   ],
+   "inclusion": "how it is practised; how understanding is measured",
+   "why_now": "H24 and proposal P3 are 'unsettled'. H19 is 'against in part', and H20 and H22 are 'against in part' on clauses that turn on what a person does. The three decisions in ticket #33 wait on this list: a listener for H20, written work alone for H22 and proposal P2, and a human role for H24. R's base read only the scouting report and the case study, so this is a real revision.",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "Reword 'nothing has been tested over years' (lines 18, 69, 154 and 264) to match line 281. Give keys to the claims at lines 78, 106 and 160. Flag Ma 2018, add a row for Charness 2005 and check Golde 2005's population. Paraphrase the A3-13 quotation, which comes from a paper that asks not to be quoted. Use Alcock 2016 (read in full), and weigh Mullen 1991 among the costs of groups. In the summary, replace 'decision 1' and 'decision 3' with H20 and H24. Mark the P2 row as bearing through B16 by inference only."
+  },
+  {
+   "rank": 4,
+   "target": "E",
+   "question": "Treat libraries whose checked text is itself readable prose as a library format, not a learner tool (E's own follow-up 5). The systems are Naproche/ForTheL, Lurch, Verbose Lean, Diproche and Waterproof. What has been formalised in each beyond the introduction to proof? At what authoring cost? What exactly does a pass certify about the prose a reader sees? Rider, from judging-proofs: run a sampling check of how far Mathlib's coverage allows prepared exercises at Archē's level in topology, analysis and algebra. Try to state a small sample of exercises per area at the pinned Mathlib commit, and record which ones fail and why. Learner entry is out of scope here; it belongs to K11 and #12 Route B.",
+   "uses_findings_from": [
+    "K: K11",
+    "K: K1",
+    "#12: F10",
+    "#12: F11",
+    "M: M2",
+    "M: M3",
+    "M: M10",
+    "H: AI23",
+    "H: AI24",
+    "#13: F9",
+    "J: J12",
+    "F: LS6"
+   ],
+   "hypotheses": [
+    "If the checked text is the text the reader reads, the fidelity gap of Q99 narrows to the language's semantics but does not vanish. Under a green check, students still missed misreadings (M3), and a rule-checker flags some attempts a human would accept (AI23).",
+    "Beyond the introduction to proof, the evidence will probably be demonstrations and authors' testimony, not measured authoring costs. The learner evidence now in hand is all at the introductory level and observational: Carl 2022 (Diproche, 127 respondents) and Otte 2026 (Waterproof, 34 consenting), plus one teacher-developer's testimony (Massot 2024).",
+    "Mathlib's coverage at Archē's level is unmeasured. A sample is likely to show that many exercises need definitions or lemmas that are missing or stated differently. Those failures would bound H10's 'checked against Lean where possible', Route B of H20 and P8, and their extent is unknown. Nothing here concerns the fixed audience."
+   ],
+   "inclusion": "how the library is made and trusted",
+   "why_now": "H10 and proposal P4 are 'against in part' (medium) on the gap between prose and formal statement. H20 is 'against in part' because free prose cannot be checked today. Proposal P8 is 'sharpened' (medium) and depends on what can be stated in Lean. A prose-readable checked format, and a measured coverage at Archē's level, bear on all four without live AI. E's own follow-up 5 and M's question to E name these systems as unread.",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "Complete section 5's findings column: H11 row (E7, E11, E12, E15, E17), P9 (E8, E9) and H10 (E2, E4, E7, E14, E16, E19). Put 'against' for proposal P4 in summary item 1 and hypotheses in item 8. Reconsider Q24 as 'in part' (E6). Name Hipster in E11. Fix the 'used in' cells and the malformed URLs. Add rows for Quaresma and Graziani 2026 and for Fuller et al. 2014. Source or drop 'over 2,600 pull requests'. Label Peeters 2009 as second-hand. Mark section 3's ALEKS figures as taken from field G."
+  },
+  {
+   "rank": 5,
+   "target": "B",
+   "question": "What is known about how knowledge of proofs and proof techniques is kept or lost over months and years? Which form of review protects it: repeating the same item, a new variant, rebuilding the proof from its idea, or later use in other proofs? Search the proof-education literature for delayed post-tests, and report the searches run if none is found. Rider: has the generic self-explanation training for reading proofs (B3) been repeated by a group other than its authors? First try to obtain the three candidates known by title: a 2016 Helsinki study, chapter 9 of a 2025 Springer volume, and Samkoff and Weber 2015. Then search by citation for any other study of self-explanation training on proofs that the Loughborough group did not run. If neither works, keep the flag.",
+   "uses_findings_from": [
+    "A: A1",
+    "A: A2",
+    "A: A4",
+    "A: A17",
+    "P: P4",
+    "G: G8",
+    "G: G10",
+    "F: LS2",
+    "C: C4",
+    "#13: F14",
+    "I: I12",
+    "R: F2"
+   ],
+   "hypotheses": [
+    "No controlled study of proof skill runs past about three weeks (B17), and A found nothing on memory for proofs (A17). A targeted search that again finds no delayed post-tests would confirm that no forgetting curve exists for proof knowledge. H23's first job would then have to be defined and measured by Archē itself, for example as failure on a delayed, uncued variant. The search leaves forgetting unmeasured; it cannot show un-learning to be undefined.",
+    "The only proof-adjacent evidence on loss in B is testimony from programme designers that knowledge is lost after an examination closes it (Bosch 2021, one source, B15). It is not a decay rate.",
+    "The form of review is open. A2's finding that identical and isomorphic re-testing were no better than restudy comes from one experiment in VanGog and Kester 2015, on pre-service teachers learning number theory, not proofs. Preferring variants rests on the reports' inference (#13 F14).",
+    "Protection by later use is weak for proofs, because proof work often does not practise its prerequisites (LS2; G10, makers' associations only). Rebuilding from the idea rests on one hedged witness, and another contradicts it (C4).",
+    "Rider: B3 rests on one group (Hodds 2014; d = 0.95 in the lab and about 0.4 in lectures; undergraduates; cited by A, B, O, P, R and the case study and counted once). Finding P7 of field P adds that generic reading training worked. Nothing studied the fixed audience."
+   ],
+   "inclusion": "how it is practised; how understanding is measured",
+   "why_now": "H23 is 'sharpened' at low confidence, and its settle_by names this research. Finding P4 of field P and G8 say that no forgetting model covers proofs. H5's default and R's strongest stand-in rest on the one group the rider checks. H23's settle_by named field A, but A already carries Q, and A itself asked B for proof-retention studies.",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "Give summary items 1, 2 and 9 a meaning for Archē, and add B6, B9, B12, B14 and B16 to the summary. For B4's 'about 0.18', name the source (the metacomprehension meta-analysis, Yang et al. 2023, read in full by G) instead of the scouting report. Add 'named from memory' rows for Rohrer on interleaving, Chi, Feltovich and Glaser 1981, and Cheng et al. 1986. Source 'rapid flitting' and the Q56 row. Change the Q127 row from 'does not bear' to 'not searched'. Add the missing kind and population tags. Give B16's Moore-method description a source key. Name B15's testimony in the H23 row of section 5."
+  },
+  {
+   "rank": 6,
+   "target": "A",
+   "question": "Issue the scouting report's question Q (scouting.md section 2, 'Considered and not added: Q'), and answer its parts in this order. (1) How free should the order of study be (H14), and should the lesson be computed or authored (P5)? (2) Does the library need connecting text or long-form routes beside its units? (3) Should the small unit the library stores (H4) also be the unit a learner studies? Part 3 is last because its settle_by goes to a prototype. Revise A's answers in 4.1 and 4.3 using the findings of B, J and O, which A did not have when it wrote them, and those of C and F where they bear. Rider (Q44's research part): when two proofs of one theorem are compared, does comparison at first meeting beat comparison after one proof is known? Rittle-Johnson and colleagues 2009 and 2012 are known only from the authors' later account. Run after the owner has tried to fetch the learner-control and connecting-text studies (owner_to_fetch items 1 and 2). If they cannot be had, run anyway and keep the flags, and say that the answers then rest mostly on abstracts.",
+   "uses_findings_from": [
+    "B: B1",
+    "B: B2",
+    "B: B3",
+    "J: J1",
+    "J: J2",
+    "J: J3",
+    "J: J5",
+    "O: O1",
+    "O: O2",
+    "O: O7",
+    "C: C21",
+    "M: M6",
+    "M: M7",
+    "F: LS4",
+    "F: LS9",
+    "I: I6",
+    "K: K13",
+    "R: F11",
+    "case study: F11"
+   ],
+   "hypotheses": [
+    "Free order is harmless on average and not shown to help. I6 (Patall 2008, a meta-analysis, plus the Karich 2014 abstract) finds choice not shown to improve learning (d = 0.10, not significant) and is silent on harm. So a computed default is needed. The evidence leaves open a lock that only withholds a recommendation (A6, LS4, I6). Learners alone use choice and help badly (R F11), and M6 and M7 bear here. The one test of order in a craft found no difference (Daniels 2022, via J), and no ordering of examples is evidenced (O1).",
+    "The stored unit can stay small while the studied unit is a computed sequence (A 4.1). But proofs should be shown as plain linear text, the only layout that no tested rival beat (B1). On commentary, the evidence is narrow. One small randomised study found worse two-week retention after narrated, animated commentary on one proof (49 real-analysis students). A second found lower reading effort, but no loss of comprehension, when such commentary was available but switched off (34 students). Both are one group (Roy 2017, cited by B2 and D15 and counted once). Connecting text kept as written text is untested in proofs.",
+    "The case study found that pieces written apart did not compose into one lesson, and that its rule for computing the lesson could not be completed (case study F11; our own inference from one designed lesson; no learners). That points to authored long-form routes. Examples are the Moscow sheets, whose authored order is itself the hint (C21), and the crafts' drafted cores (J2). None of these has outcome data. A compared pair with a prompt is the best-supported shape for attached examples (O2, small in mathematics).",
+    "Rider: comparison at first meeting beat comparison a day later at a slower pace (partly second-hand). It is untested on proofs. Nothing studied the fixed audience."
+   ],
+   "inclusion": "in what units; how it is practised",
+   "why_now": "H14 is 'sharpened' at low confidence. Proposal P5 is 'against in part' (low) on 'attached to units' and on the computed lesson. H4's display question is open, and Q44 blocks the first lesson of every theorem with several proofs. The scouting report recorded Q for this synthesis to issue once A, B, J and O had reported, and all four have. It ranks below B because, until the fetches land, it would mostly reread the same abstracts.",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "Add a summary item for A9, or say why it is left out, and record what the attack tried against it. Give A18 its hypothesis numbers. Take up the second clause of Q108 in its row. Add a row and tag for Beagley and Capaldi (via Lyle). Re-flag Hopkins 2016, Lyle 2020 and Kaminski 2008 as second-hand. Add fetch flags for Nelson and Dunlosky 1991, Soderstrom and Bjork 2015, Custers and ten Cate 2011, and Pawl 2012. Reword the Sala and Gobet 2017 figures (music and working memory). Add the grades 2 to 5 subgroup to A10's population. Do not cite M for H4: M's findings are silent on it."
+  },
+  {
+   "rank": 7,
+   "target": "I",
+   "question": "Adults who study alone or part-time mostly stop (LS3, LS11). What kept the minority who persisted, in Open University, open-online-course and personalised-system-of-instruction (PSI) data, and in any study of adults learning proof-based mathematics on their own? Run searches that no report has run: proof study in distance and open education, including part-time pure mathematics at the Open University (M208); self-taught adults in advanced mathematics; and accounts of people who persisted for years without grades. List each search and its result. A result of 'none found, searches listed' is valid and should be reported as such. Keep separate what selection explains (who enrols) from what the platform could sustain.",
+   "uses_findings_from": [
+    "F: LS3",
+    "F: LS11",
+    "N: N9",
+    "R: F12",
+    "R: F13",
+    "B: B17",
+    "C: C8",
+    "A: A4"
+   ],
+   "hypotheses": [
+    "Persistence data will be observational and about other populations: distance students, online-course learners and PSI cohorts. None of it will show what causes persistence.",
+    "Many of the few who persisted had a person in their study, such as a tutor, a study partner or a correspondent (I14, N9). Whether that person caused persistence is untested beyond weeks.",
+    "B17 already ran a dozen searches for self-directed adults learning proof-based mathematics and found none, including 'Open University pure mathematics distance learning students proof'. The new searches may also find none. The Open University's own retention reports were blocked (owner_to_fetch). If they still find none, the fixed-audience null is exhaustive for these routes and not only for the ones run so far.",
+    "Whether the audience's persistence is given by selection or must be sustained by Archē cannot be settled by reading. It needs a followed cohort."
+   ],
+   "inclusion": "how it is practised",
+   "why_now": "H13 and H24 are 'unsettled', and H13's verdict sends the persistence data to field I. H19 is 'against in part'. Two follow-ups addressed to I, from learning-systems and teacher-and-peers, are otherwise unaccounted. Scouting and teacher-and-peers record distance education and self-taught adults as not searched. Without this follow-up, the statement that 'nothing studied the fixed audience' would overstate the null.",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "None is recorded for I. Use Zhang, Allon and Van Mieghem 2017 at its read status. It is cited by I14 and R and counted once."
+  },
+  {
+   "rank": 8,
+   "target": "P",
+   "question": "Do defaults chosen because they suit the weaker or newer learner fit a self-selected, probably high-aptitude audience badly, and when should a default change as knowledge grows? The defaults are generous help, worked steps, full warrants, teaching before attempting, and guidance offered unasked. Separate what aptitude predicts from what present knowledge predicts. Read what no report has used. (1) The spread of aptitude in a self-selected audience: Park, Lubinski and Benbow 2013 was read in part and not used. (2) The prior-knowledge and adult-subgroup moderators in Sinha and Kapur 2021 and in Alfieri, Brooks, Aldrich and Tenenbaum 2011 on discovery-based instruction. Both are reachable: A read them, in full and in part respectively. (3) A search for any attempt-first study at the level of proofs. (4) Accounts of when a worked-step or guidance default should fade as knowledge grows. If the readings in (2) to (4) add nothing beyond P, O, A and #13's findings, say so in one paragraph and stop.",
+   "uses_findings_from": [
+    "A: A7",
+    "A: A10",
+    "A: section 4.6",
+    "O: O6",
+    "#13: F16",
+    "R: F10",
+    "R: F12",
+    "I: I8",
+    "B: B3"
+   ],
+   "hypotheses": [
+    "The reversal is carried by present knowledge, not aptitude. In one meta-analysis of 60 experiments, help raised learning for learners with low prior knowledge and lowered it for those with high (Tetzlaff 2025; read by O, used by A, cited by P through them; counted once). Aptitude alone has no replicated crossover (P1; Kowollik 2009), and Whitener 1989 points the other way.",
+    "High aptitude therefore does not remove the case for generous defaults when an adult is new to an area. The cost of over-help (about -0.2 when knowledge is measured within the sample, by O's and A's own arithmetic) falls mostly on time.",
+    "Attempting before teaching reversed for students with more prior knowledge in one randomised study (He 2025; 505 science undergraduates; small effects; near transfer; #13 F16). Every study in A 4.6 imposed the order, and none was on proofs. Guidance an advanced learner does not need added nothing or hurt (R F10). So the defaults for attempting and for help should move with the measured knowledge of the area.",
+    "I8 says, from abstracts only (Hidi and Renninger 2006 is in owner_to_fetch), that supports suited to beginners may hinder a well-developed interest. This session cannot settle that. Nothing studied the fixed audience. Most reports searched for it without result, but distance education and self-taught adults were not searched (I's follow-up)."
+   ],
+   "inclusion": "how it is practised; what is taught",
+   "why_now": "H18 is 'sharpened' (low), and its settle_by puts research first: the meta-analyses' moderators and a proof-level search. H16 and H23 adapt on knowledge only. The O x P crossing left open the question of 'defaults suited to the weaker learner' (P's follow-up 8, not examined).",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "Give summary items 10 and 11 a meaning for Archē, and trim the summary. Add a sentence that no hypothesis as written is contradicted; the only 'against' is on declared learning styles. Add fetch flags for Little, Nepangue and Longares 2025, Belanger 2013, Kollar 2014, McNamara 1996, O'Reilly 2007, Goldwater 2018, EJ1248039, Kalyuga and Sweller 2004, and Mageau 2009. Add rows for Schoenfeld 1985 and for Massa and Mayer. Name the later account behind the Burton figures. Qualify finding P2 with its threshold (p < 0.1). Fill the missing populations, and drop or mark the uncited rows."
+  },
+  {
+   "rank": 9,
+   "target": "#13",
+   "question": "What item forms could give evidence that a learner sees what a piece of mathematics illuminates, sees a connection unprompted, and chooses a technique unprompted, at the level of proofs? Which of them can be marked by rule, and which need a judge? Start from the case study's attempts (F6), from D's account of illumination as a relation distinct from explanation, and from the facets in the one named model of proof comprehension (B6). State at the outset that, without the owner's ruling on what 'illuminates' means (H1's settle_by), the answer can only be candidate forms. Tag each form as rule-markable or judge-needed and give its evidence. Validity is left to a prototype. If #12's rider on technique agreement has reported, use it for the technique-choice item.",
+   "uses_findings_from": [
+    "D: D7",
+    "D: D8",
+    "D: D11",
+    "D: D12",
+    "A: A12",
+    "O: O2",
+    "O: O8",
+    "O: O9",
+    "G: G15",
+    "G: G17",
+    "C: C2",
+    "J: J4",
+    "B: B6",
+    "#12: F9"
+   ],
+   "hypotheses": [
+    "The one tested item form is an item that does not name the connection, scored before and after a hint (A12). It is one strand of controlled studies outside proofs. Adapted to proofs, it could test unprompted connection, with a judge needed only for the free answer.",
+    "That 'illuminates' splits into checkable parts and a judged remainder is the synthesis's inference. The candidate parts are which step of a later proof a result does (D12) and the near neighbours mathematicians generate by asking standard questions (C2, testimony). D12 itself says that illumination may be symmetric and that nothing makes it checkable on its own (testimony and philosophical argument). The case study found no item of any kind for it (F6).",
+    "B6's facets, 'transfer of its method' and 'illustration with examples', are the nearest existing templates. Their evidence is testimony from 9 mathematicians plus one observational study of 64 students, in which the local and holistic facets did not separate. The validated tests (Mejía-Ramos 2017) are withheld.",
+    "Unprompted choice of technique can be measured only if the item does not name the technique before the attempt (J4). Even then, an attempt shows the choice, not the grasp, and direct link measures reach only association (G15). Marking the choice needs technique recognition, which has not been measured on proofs (#12 F9). Nothing studied the fixed audience."
+   ],
+   "inclusion": "how understanding is measured; how it is practised",
+   "why_now": "H1's sharpened wording says 'illuminates' has no tested measure, and its settle_by asks for an operational meaning and a test of whether rule-checked items reach the three legs. H2 is 'unsettled'. H3 is 'against in part' on naming techniques before the attempt. This does not duplicate rank 2: rank 2 concerns judging whole proofs, and this concerns items for single facets.",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "Add case-study rows for Q117, Q159, Q27, Q52 and Q88, and reconsider Q72 and Q73. Reconcile Ericson 2018's read label. Mark the Edwards and Ward 2004 and Schoenfeld 1979 quotations as not located verbatim. Add populations for Frisbie 1971, Sinha and Kapur 2021, Evans and Dietrich 2022, and PD2004. Update synthesis-20, synthesis-21 and findings-1-06, and the line 'often in less time'. Soften the figure of '100 learners per item', which is the author's testimony. Add H numbers to summary items 3, 5 and 10."
+  },
+  {
+   "rank": 10,
+   "target": "J",
+   "question": "Search for controlled or delayed-unaided studies of proof-checker policies: withdrawing the running display of goals as a learner advances, or checking only after a finished attempt. In these studies, unaided proof skill on paper should be measured weeks later. Also look for any study of how learners without grades at stake use a free or rationed checker. Revise J12 with what is found, and say whether the checked-entry route H20 keeps trains skill that reaches paper proofs.",
+   "uses_findings_from": [
+    "#12: F10",
+    "#12: F12",
+    "#13: F9",
+    "K: K11",
+    "B: B17"
+   ],
+   "hypotheses": [
+    "None will be found that is controlled and runs for weeks. J12's evidence is one course with weak transfer to paper and gains of unknown size on paper. The staged withdrawal (Bohne and Kreitz 2018, read in part) was one small attempt without controls and gave mixed results.",
+    "#12 F10 reports that where checked entry let learners click through, their paper proofs suffered. Every study of checker limits had a grade at stake (#12 F12), and the ungraded audience lacks that pressure. So results with grades may not carry over to it.",
+    "If transfer stays unknown, the profile should include proofs written without the checker. This is J's own inference. Nothing studied the fixed audience."
+   ],
+   "inclusion": "how it is practised; how understanding is measured",
+   "why_now": "H20 is 'against in part' (medium) and keeps formal or controlled entry as its one reliable route. If that route trains a skill that does not reach paper proofs, it serves the aim less than the verdict suggests. The question also bears on H19 and P8. J proposed the search to B or K, and judging-proofs asked I and P about ungraded checker use. Neither request was issued until now.",
+   "runnable_unattended": true,
+   "bundle_housekeeping": "None is recorded for J."
+  }
+ ],
+ "objection_answers": [
+  {
+   "source": "skeptic",
+   "item": "rank 1 (K): the question as a whole",
+   "decision": "accepted",
+   "reason": "Kept. engineering.md lines 312 to 329 call the ruling provisional until D, H and #12 report. The question now says in advance that the provenance clause will come back as K's inference. Its only reading sources are pi-Base's policy (K14, testimony) and D16's 'Means' line, so it needs the owner ruling in H8's settle_by. D16's three independent observational sources and Inglis 2013 (one study, counted once) are named in the hypotheses."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 1 (K), hypothesis 3 (label effects)",
+   "decision": "accepted",
+   "reason": "formal-to-informal.md line 125 says the Ayers rating study (11 Cambridge students and post-docs, a proof in Lean syntax) is confounded by syntax and ceiling effects and 'points against over-trust, not towards it'. It does not make the direction unsettled. Wingen 2022 (read in part) is the one controlled result on explaining a label. Its two figures come from separate studies, as AI26's own correction notes, and the hypothesis now says so. Four label sources are counted, none of them on mathematics learners."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 1 (K), hypothesis 4 (fidelity review errs)",
+   "decision": "accepted",
+   "reason": "D5's Axler case is our own check of one statement [I] and gives no rate. The measured figures (E19) come from about four observational benchmark sources on competition and textbook statements, with no learners. The hypothesis now separates the two."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 2 (#12), hypothesis 4 and its housekeeping (Li 2023)",
+   "decision": "accepted",
+   "reason": "judging-proofs.md line 457 records Li 2023 as read in part from the NSF repository copy, with no fetch needed. Line 798 records that Li shows wrong rejections leading students to think their correct answers were wrong. The hypothesis now gives both directions of harm, and the fetch-flag housekeeping is deleted. Li 2023 is one quasi-experimental study outside mathematics."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 2 (#12), hypothesis 4 (I5 as evidence on the cost of a wrong rejection)",
+   "decision": "accepted",
+   "reason": "Kluger and DeNisi 1996 concern how much feedback of any kind helps on complex tasks, not the direction of error. I5 is kept only for that separate point, and Li 2023 carries the clause on wrong rejections."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 2 (#12), hypothesis 2 (base rate cites F5)",
+   "decision": "accepted",
+   "reason": "F5 (judging-proofs.md line 166) concerns judges' self-knowledge. The base-rate argument is in Route E and in K5's arithmetic, both our own inference. The hypothesis now cites those and marks the base rate as unmeasured for learners. The measured base rates (QEDBench, OPC, Hard2Verify) are for model-written proofs."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 2 (#12), the question as a whole",
+   "decision": "accepted",
+   "reason": "Narrowed as proposed: measured figures for each route, a search for base rates in undergraduate proof courses, and the formula, with the threshold left to the owner. Route names now follow section 4 (A to E). The human reader and comparative judgement are not routes there. Hypothesis 1 is also corrected: judging-proofs line 95 shows that LeanSide (F11) did measure false passes and false fails with a base rate on learners' proofs. It is one course with 23 people, and the submissions are not independent. G13 is counted as one research group."
+  },
+  {
+   "source": "skeptic",
+   "item": "owner_to_fetch: the 'Lawrence et al. 2023; Li 2023' entry",
+   "decision": "accepted",
+   "reason": "Li 2023 is dropped from the fetch list (section 8.2 says no fetch is needed). Lawrence 2023 stays (abstract only, flagged 'Fetch'). Its 'why' no longer calls Li the only source of the asymmetry, which the report labels its own inference."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 3 (R): the question as a whole",
+   "decision": "accepted",
+   "reason": "Kept, with the fixes. Null searches are now written as 'no study found', and the profile clause is marked as inference. I14's tested stand-ins are in the rider. Zhang, Allon and Van Mieghem 2017 is cited by I14 and R and counted once. On the B3 dependency I depart from the skeptic: R ranks above B, and only about four sessions run before 7 December. So R carries Hodds 2014 as 'one group, replication unknown' instead of waiting for B. I read B16's P2 row (proof-learning.md line 414) as bearing through inference only, as the skeptic did."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 4 (E): the question as a whole",
+   "decision": "accepted",
+   "reason": "formal-knowledge.md line 479 (E's follow-up 5) asks about these systems 'as a library format, not a learner tool'. E keeps the library half. The learner-burden half goes to not_issued with a reason: the introduction-level evidence is already in K11 and #12 Route B, and beyond that level there is nothing to read. The judging-proofs request to sample Mathlib's coverage at Archē's level is added as E's rider."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 5 (A), hypothesis 1 (B2)",
+   "decision": "accepted",
+   "reason": "proof-learning.md B2 shows the two results come from separate studies. The worse retention at two weeks came from Study 1 (49 students). The lower reading effort came from Study 2, with commentary available but switched off and no loss of comprehension. Both concern narrated, animated commentary on one proof, by one group (Roy 2017, counted once with D15). The hypothesis is rewritten as proposed."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 5 (A), uses_findings_from 'R: F11' against case study F11",
+   "decision": "accepted",
+   "reason": "Confirmed. Case study F11 (line 1142) is about pieces written apart not composing into a lesson. teacher-and-peers F11 (line 202) is about learners using choice and help badly. Both are listed now, each tied to its own clause. The case study's F11 is marked as our inference from one designed lesson."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 5 (A): the question as a whole",
+   "decision": "accepted",
+   "reason": "Kept as committed, with the sub-questions reordered: free order and the computed lesson first, display last. M is no longer cited for H4: formal-to-informal.md line 289 is only a weak precedent, and M's findings are silent on H4. I read I6 on H14 as 'harmless on average, not shown to help'. It is ranked sixth, below B, because without the fetches it would mostly reread abstracts."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 6 (P): the question as a whole",
+   "decision": "accepted",
+   "reason": "The rewritten question names reading that no report has used. Park, Lubinski and Benbow 2013 was read in part and not used (individual-differences.md line 333). Sinha and Kapur 2021 and Alfieri, Brooks, Aldrich and Tenenbaum 2011 can be reached: learning-and-memory read them in full and in part, so they do not go to owner_to_fetch. The question adds a proof-level attempt-first search and fading accounts, and it stops in one paragraph if these add nothing. It is ranked eighth."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 7 (B), hypothesis 1 ('would settle un-learning as undefined')",
+   "decision": "accepted",
+   "reason": "A null search leaves forgetting of proofs unmeasured, and a definition of un-learning remains a choice. The hypothesis is reworded, and B15's testimony (Bosch 2021, programme designers, one source) is named. A2 is qualified as one experiment with pre-service teachers on number theory."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 7 (B), rider (independent replication of B3)",
+   "decision": "accepted",
+   "reason": "The rider now tries to obtain the three title-only candidates first, then searches by citation, and keeps the flag if both fail. On the H5 row, D's table says 'supported as practice, untested as pedagogy' (philosophy-of-practice.md line 412). That agrees with the skeptic's reading, so the rider tests a format of explanation, not H5's number of explanations."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 8 (#13): uses_findings_from",
+   "decision": "accepted",
+   "reason": "B6 is added: Mejía-Ramos and colleagues' facets, on testimony from 9 mathematicians and one observational study of 64 students; the tests are withheld. The checkable parts of 'illuminates' are marked as the synthesis's inference. A12 is counted as one strand of controlled studies outside proofs."
+  },
+  {
+   "source": "skeptic",
+   "item": "rank 8 (#13): the question as a whole",
+   "decision": "accepted",
+   "reason": "Kept. It now says at the outset that, without the owner's ruling in H1, it yields only candidate forms tagged rule-markable or judge-needed, with validity left to a prototype."
+  },
+  {
+   "source": "skeptic",
+   "item": "missing follow-up: technique recognition and agreement on technique tags",
+   "decision": "accepted",
+   "reason": "It is issued as a rider to #12, which owns F9, so it is answered in #12's own file. A literature search on agreement in coding strategies can run unattended and could move H20's recognition clause and H3. A fresh measurement with expert labellers stays a prototype (not_issued). #13 uses the result for its technique-choice item."
+  },
+  {
+   "source": "skeptic",
+   "item": "missing follow-up: H18's research step",
+   "decision": "accepted",
+   "reason": "It is folded into P (rank 8) as prior-knowledge and adult-subgroup moderators plus a proof-level attempt-first search. Sinha and Kapur 2021 was already read in full by learning-and-memory (line 807), so the remaining work is the moderators and the proof-level search, not a fetch. The 'which theorems to recommend' part stays a prototype."
+  },
+  {
+   "source": "skeptic",
+   "item": "not_issued: accounting for settle_by research in P6, P7, H15, H25, H21, H10",
+   "decision": "accepted",
+   "reason": "Each now has a not_issued line with a reason. On P7, I read the motivation report's text: I1's finding line goes against P7 for goal-directed study on the basis of Harkin 2016, health goals, while section 6 says 'unsettled'. Both rest on adults pursuing health goals, not the fixed audience. I take section 6's 'unsettled' as the report's verdict."
+  },
+  {
+   "source": "critic",
+   "item": "The fixed audience: no follow-up looks for it, and the reason for not looking is wrong",
+   "decision": "partly accepted",
+   "reason": "Confirmed. scouting.md line 1192 says distance and open education 'was not searched'. teacher-and-peers.md line 230 says self-taught adults were 'not searched specifically'. B17, however, did run about a dozen searches, including one on Open University pure mathematics. The searches are issued to I (rank 7) together with persistence, so as not to load R further, and R's rider adds the memoirs of mathematicians who learned alone. Wilkerson-Jerde 2011, Stylianou 2002 and Lew and Zazkis 2019 go to owner_to_fetch. Stylianou 2002 is held by individual-differences, not proof-learning. The not_issued wording is corrected. Mathematicians learning unfamiliar mathematics stays with the Wilkerson-Jerde fetch, since B is carrying retention. Contact with the audience goes to the owner."
+  },
+  {
+   "source": "critic",
+   "item": "Field L (the owner's interview) is not run",
+   "decision": "accepted",
+   "reason": "L is not a valid target for an unattended session: it waits on the owner. It goes to critic_items, with the verdicts and questions it bears on: H16, H23, P7, P9, Q78, Q100 and Q46."
+  },
+  {
+   "source": "critic",
+   "item": "The total load of human review and judging is a conflict between verdicts",
+   "decision": "partly accepted",
+   "reason": "The cross-verdict conflict, Q136 (who writes) and Q137 (the reviewer's competence) go to critic_items for the synthesis and the owner. K's rank 1 gets one clause: list the human or measured checks each state requires, so they can be set against Q100. Measuring reviewer minutes per kind of unit and whether a second agent's review holds (Q164) are prototype measurements on Archē's own units, so they go to not_issued. Volunteer libraries stalling is observation and founders' testimony (C11, LS7)."
+  },
+  {
+   "source": "critic",
+   "item": "Q01, Q18 and Q44 are answered only in part and are unaccounted",
+   "decision": "accepted",
+   "reason": "Q01 and Q18 are added to the owner-ruling line in not_issued, with their evidence noted in critic_items. Q44's research part (comparison at first meeting against after one proof is known) is a rider on A (rank 6), and its ruling part goes to the owner-ruling line. Q100's budget half is in critic_items."
+  },
+  {
+   "source": "critic",
+   "item": "The two fixed points have no verdict lines",
+   "decision": "partly accepted",
+   "reason": "A short section on the fixed points is synthesis work and goes to critic_items: I12, testimony plus one study of musicians, on two to four hours of the hardest work; persistence (LS3, LS11, N9); and Q108 on the lack of a validated measure. The persistence follow-ups addressed to I are issued (rank 7). None of this is to be read as overturning a fixed point."
+  },
+  {
+   "source": "critic",
+   "item": "H12 examines only the logic layer; return after years",
+   "decision": "partly accepted",
+   "reason": "Adding A4 (Conway 1991; Bahrick and Hall 1991, second-hand) and Fisher and Keil 2015 to H12, H21 and H22, and noting that self-report errs in both directions, is synthesis editing. It goes to critic_items. No new follow-up is issued, because whether the computational layer is checked at entry is an open choice that needs a prototype, as H12's settle_by says."
+  },
+  {
+   "source": "critic",
+   "item": "The level gap",
+   "decision": "partly accepted",
+   "reason": "The Mathlib coverage sampling check is issued as E's rider (rank 4). The level dependence in H20 and P8 goes to critic_items. The search for exercise forms beyond the first proof course goes to not_issued: B17 and the round's searches found evidence concentrated at the introductory level, and B's session already carries retention plus a rider."
+  },
+  {
+   "source": "critic",
+   "item": "The checker as a crutch",
+   "decision": "accepted",
+   "reason": "It is issued to J (rank 10), which owns J12 and proposed the search; it is answered in J's own file. The question also covers how ungraded adults use free or rationed checkers (#12 F12's grade caveat). Adding J12 and F12 to H20's conflicts goes to critic_items."
+  },
+  {
+   "source": "critic",
+   "item": "Testimony is weighted without the round's own caveat",
+   "decision": "accepted",
+   "reason": "This belongs to the synthesis's method note, not to a follow-up, so it goes to critic_items. C5 is confirmed (mathematicians-accounts.md line 125). Individual-differences P8 concerns learners' preferences, so it supports the caveat only in part. No confidence is raised."
+  },
+  {
+   "source": "critic",
+   "item": "distinct_sources follows two conventions; H22 double-counts QEDBench",
+   "decision": "accepted",
+   "reason": "This is bookkeeping, not a follow-up, so it goes to critic_items. QEDBench2026 and Gonzalez2026 are the same paper (Gonzalez et al. 2026) and are counted once here and throughout."
+  },
+  {
+   "source": "critic",
+   "item": "Non-silent rows skipped; two report_table_disagrees rows not decided",
+   "decision": "accepted",
+   "reason": "I read both rows. learning-systems.md line 337 says H17 'sharpens: Math Academy holds the balance as a share of tasks (Q53), unevaluated', which is a product precedent with no outcome. judging-proofs.md line 357 says P8 is 'not addressed', with an inference only. Neither changes a verdict word. The additions to the bases (J3 to H16 and H23; I6 and P11 to H15; C21 and C22 to H17) go to critic_items."
+  },
+  {
+   "source": "critic",
+   "item": "Accessibility is treated as 'no verdict turns on it'",
+   "decision": "accepted",
+   "reason": "The not_issued reason is corrected: picture-only explanations could change H5 and H15, and with them which paths are computed. Whether accessibility belongs to wave 1 is an owner question, in critic_items. The search itself stays deferred."
+  },
+  {
+   "source": "critic",
+   "item": "Pooled data against a small, self-selected audience and P1",
+   "decision": "accepted",
+   "reason": "This is a cross-cutting conflict (H22, H23, P1, Q77, Q109) and an owner ruling on pooled parameters that are never shown, so it goes to critic_items. No reading follow-up would settle it."
+  },
+  {
+   "source": "critic",
+   "item": "No verdict uses the evidence on age",
+   "decision": "partly accepted",
+   "reason": "Adding Kornell 2010, Maddox and Balota 2015, and Beier and Ackerman (abstracts) to H22 and H23 at their read status, and listing ageing as unstudied, is synthesis work, so it goes to critic_items. No follow-up is issued, because none of these is on mathematics and no verdict word would move."
+  },
+  {
+   "source": "critic",
+   "item": "F12's motivation split is left out of H24 and H19",
+   "decision": "accepted",
+   "reason": "It is added to R's rider on solitude (rank 3), at low confidence: one randomised study (Zhou 2023, study trios in online chemistry) plus testimony. Adding it to the statements of H24 and H19 goes to critic_items. Its key differs from Zhang 2017."
+  },
+  {
+   "source": "critic",
+   "item": "Areas the round as a whole did not study",
+   "decision": "accepted",
+   "reason": "These are whole areas, not round-one follow-ups: self-study from books, demographic differences, language, H11's trigger clause, H8's research clause and H27's depth, and long-term outcomes. They go to critic_items for a 'not studied in round one' section. Gender also gets a not_issued line."
+  },
+  {
+   "source": "critic",
+   "item": "Further proposed follow-ups unaccounted (Larsen, problem posing, G-study, holiday spacing)",
+   "decision": "accepted",
+   "reason": "Each now has a not_issued line. Larsen's guided reinvention and problem posing go to round 2, because H7's settle_by names the Zandieh and Rasmussen and Alcock and Simpson studies first, and both are in owner_to_fetch. The G-study is a prototype. Holiday spacing and incubation wait for B's proof-retention result, and H23's return after absence is a prototype."
+  }
+ ],
+ "not_issued": [
+  {
+   "proposal": "Field G follow-ups named in H22's settle_by (learners' accuracy in judging their own proofs; the reach of an entrance examination) and the blocking Q108 (an outside criterion for the profile)",
+   "reason": "Folded where they can move a verdict: the learner-as-judge route is part of #12's follow-up (rank 2). The reach of an entrance examination and the outside criterion are already named in H22's wording (delayed unaided work on fresh items; blind pooled expert judgement). Choosing between them is an owner ruling, and validating either needs a prototype with the audience. Zell and Krizan 2014 and Preheim 2023 are in owner_to_fetch."
+  },
+  {
+   "proposal": "Seeded test sets of planted-flaw proofs and units to measure the miss rates of judges, reviewers and checks (H follow-up 1, K miss-rate audit, D seeded review, N adversarial challenge set, #12 measure-don't-search, engineering judging pilot), and a fresh agreement study of technique tags with expert labellers",
+   "reason": "These are prototype measurements. They need expert labellers and Archē's own units, which an unattended research session lacks. #12's rank-2 follow-up collects the existing figures and the formula, and its rider searches the literature on agreement in coding strategies."
+  },
+  {
+   "proposal": "Measuring reviewer minutes per kind of unit (ai-in-learning); what quality check replaces the volunteer editor (learning-systems to H and K); expert review cost per statement (formal-knowledge to K); whether a second agent's reading can carry review (Q164)",
+   "reason": "These are prototype measurements on Archē's own units. K's rank-1 follow-up lists which checks each state requires, and the synthesis sets that list against Q100 as a cross-cutting conflict (critic_items)."
+  },
+  {
+   "proposal": "The learner-burden half of E's controlled-language question (controlled languages as the learner's entry form beyond the introduction to proof)",
+   "reason": "K11 and #12 Route B already carry the evidence, which is all at the introductory level and observational: Carl 2022, Otte 2026 and Massot 2024 (testimony). No study beyond that level is known to exist. What it costs learners is a prototype question."
+  },
+  {
+   "proposal": "Other prototypes proposed by reports: O's order by learner, compared pair against bare definition, abstraction deepening the concrete, and conversion between forms; P's orientation x order and warrant density; A's delayed reconstruction and attempt-then-show; B's layout and impasse-ladder trials; I's profile display and return-after-absence tests; J and #13's naming-before-attempt test; M's fidelity measurement and per-step confirmation; H's label experiment; K's fidelity, step-alignment and upgrade pilots; measuring-understanding's smallest generalizability study on proof material (G2's open point)",
+   "reason": "Each is a prototype test, not reading. They go to the list of what only a prototype can settle in 'The fundamental approach'."
+  },
+  {
+   "proposal": "Proposed teardowns (Math Academy's proof courses for H16, the Moscow problem sheets, nLab and Kerodon, pi-Base, Groupprops, ALeA, Lichess, the Steps Method) and a case study of a long-lived study community",
+   "reason": "The vision statement reserves teardowns and further case studies for the second wave. H16's verdict already says there is no evidence either way on Math Academy's principles for proofs. Field L, the owner's interview, is the first-hand route to them (critic_items)."
+  },
+  {
+   "proposal": "J follow-up on olympiad training: how named techniques are ordered against whole problems, and with what outcomes",
+   "reason": "It would add one more craft precedent of the kind C (Moscow sheets, Schoenfeld) and J already report. H3's open points (when to name a technique; which moves earn technique units) need a prototype and an owner ruling, not more testimony. J's session carries the checker-transfer question instead."
+  },
+  {
+   "proposal": "Agreement study of mathematicians judging proof sameness (H6, H9; D's follow-up) and D's philosophy of examples and techniques (Q155, Q157, Q161)",
+   "reason": "The agreement study would have to be commissioned or run as a prototype. The philosophy rows add argument only. The measurement side of 'illuminates' and of techniques is routed to #13 (rank 9)."
+  },
+  {
+   "proposal": "E's network-importance reruns (Gangloff's dependency height on the undergraduate list; Groupprops' importance rank; a rerun of E9 by topic) for H11",
+   "reason": "H11 is 'sharpened' (medium), and its practical rule (a computed canon fitted to drafted lists; use counts weak for theorems) would stand whatever a rerun gives. E9's data were deleted, so a rerun would be a new computation, better done with the second wave's structures. E's session carries the controlled-language and Mathlib-coverage questions."
+  },
+  {
+   "proposal": "E's checks of whether Tau Ceti and the Isabelle AFP keep several proofs (proposal P8), of Stacks references against Mathlib dependencies (proposal P6), and of IsCompact.prod against the case study's lists",
+   "reason": "Proposals P8 and P6 are 'sharpened' (medium). These checks would refine where formal alternatives live and how 'uses' edges compare, which does not change the approach now. They can join a later E revision."
+  },
+  {
+   "proposal": "H12: transition-to-proof reading on whether a logic layer or entrance check helps, and whether conditional reasoning develops through proof study (B's follow-up on Vinner and Dreyfus, Attridge and Inglis 2013, Cheng 1986); where the platform should start, and adults returning after years",
+   "reason": "B's session carries proof retention plus one rider. H12's open choice (taught, checked or left to develop) needs a prototype with the audience. Finding P11 of field P already read Attridge and Inglis 2013 in part. The evidence on return after years (A4; Fisher and Keil 2015) is to be added to H12, H21 and H22 by the synthesis (critic_items). Carry this to round 2 if a verdict still turns on it."
+  },
+  {
+   "proposal": "Exercise forms beyond the first proof course (exercises to B)",
+   "reason": "B17 and the round's searches found proof-learning evidence concentrated at the transition-to-proof level. B's session carries retention and the B3 rider. The level dependence is recorded as a conflict on H20 and P8 (critic_items). Carry to round 2 if a verdict turns on it."
+  },
+  {
+   "proposal": "K's accessibility search (blind mathematicians' accounts; Nemeth against UEB) and K's 'own words' pipeline (Q105)",
+   "reason": "Accessibility is deferred, but not because no verdict turns on it. Picture-only explanations could change H5 and H15, and with them which paths are computed (individual-differences). Whether it belongs to wave 1 or the second wave is an owner question (critic_items). 'In Archē's own words' sits beside law, which is out of scope."
+  },
+  {
+   "proposal": "The Math Academy 'non-interference' principle against prompted comparison for near-neighbour theorems (Q114), and the Kestin 2025 against Bastani 2025 tutor results",
+   "reason": "Reading cannot settle either. Non-interference rests on the maker's untested account (LS1, G10), and prompted comparison has controlled support (A12, O2). The P3 verdict already records that Kestin compared live tutoring with class teaching. Both need prototypes."
+  },
+  {
+   "proposal": "Owner rulings raised as follow-ups: whether proposal P1 forbids computing normed learner parameters; whether system-chosen probes are ordinary work (Q78); what a lock does (Q38); unlock thresholds (Q37); the conflict between H20 and P3; stating the solitary-learner assumption as a hypothesis; whether a statement's formulations are one unit and by what sameness test (Q01); which moves earn technique units (Q18); the ruling part of Q44 (one proof or several in a first lesson); who writes (Q136); and checking a reviewer's command of the material (Q137)",
+   "reason": "These are owner rulings, not research questions. The follow-ups at ranks 1, 2, 3, 6 and 9 supply evidence for them, and Q44's research part is A's rider."
+  },
+  {
+   "proposal": "Settle_by research for P6 (per-type checking procedures, including whether learners' pass and fail patterns can test an edge)",
+   "reason": "It comes after the owner rulings on connection types and the sense of 'uses', and testing edges with learners' patterns needs learner data (a prototype). P6 is 'sharpened' (medium)."
+  },
+  {
+   "proposal": "Settle_by research for P7 (using hours to judge the library, which no report examined) and fitting hours from logs",
+   "reason": "Fitting hours needs logs from use (a prototype). Math Academy's practice of using hours is first-hand only through the owner (field L, critic_items). P7 is 'unsettled'. The motivation report's I1 finding line rests on health goals (Harkin 2016), not the fixed audience."
+  },
+  {
+   "proposal": "Settle_by research for H15 (checking a statement's intelligibility for proof-level definitions)",
+   "reason": "Its settle_by puts it after the owner rulings on the lock and the reach rule (Q37, Q38)."
+  },
+  {
+   "proposal": "Settle_by research for H25 (K re-pricing with measured token counts on learner-like proofs, including Lean-backed judging)",
+   "reason": "K9 already says cost does not force P3, so a re-pricing is unlikely to move a verdict. K's session carries the content-state ruling. Round 2 if a judging route becomes a candidate."
+  },
+  {
+   "proposal": "Settle_by research for H21 (read Bisin and Hyndman's results tables)",
+   "reason": "Housekeeping for the motivation report's next revision. It refines one source and does not need a session of its own."
+  },
+  {
+   "proposal": "Settle_by research for H10 (review cost and calibrated raters for a written house standard; how blind learners write proofs)",
+   "reason": "Review cost is a prototype measurement (see the review-throughput line above). Rank 1 covers what a 'reviewed' state must name. How blind learners write proofs is deferred with accessibility, pending the owner's answer."
+  },
+  {
+   "proposal": "Abstraction's follow-up to B (university design research on abstract algebra and topology: Larsen's guided reinvention of groups; the permutation-groups-first debate) and artists-and-scholars' follow-up to B (how problem posing is observed or trained), for H7 and O1",
+   "reason": "H7's settle_by names Zandieh and Rasmussen 2010 and Alcock and Simpson 2017 first, and both are in owner_to_fetch. B's session carries retention plus a rider. Round 2, after the fetch, if H7's practice clause is still without evidence."
+  },
+  {
+   "proposal": "Motivation's follow-up to A (spacing and retention across gaps of weeks, so that review survives holidays; incubation)",
+   "reason": "For proofs it waits on B's retention follow-up (rank 5). For generic material A already reports spacing results. Return after long absence is in H23's prototype, and incubation over days for proofs is untested (B13). Round 2."
+  },
+  {
+   "proposal": "Demographic differences (gender results in inquiry-oriented abstract algebra and IBL, C18 and C23)",
+   "reason": "P did not treat gender. Both results come from graded classroom settings, and whether demographic differences belong in wave 1 is an owner question (critic_items)."
+  },
+  {
+   "proposal": "N's seminars and cognitive apprenticeship; C's Cambridge and Oxford supervision study and the Carnegie Initiative appendices; A's later-round topics (retrieval-induced forgetting, knowledge revision); mathematicians learning unfamiliar mathematics (learning-and-memory to B)",
+   "reason": "The yield is thin for the cost. R's rank-3 revision covers what a supervisor or teacher does, and its rider covers memoirs of learning alone. The A topics bear on no unsettled verdict. The one study of mathematicians learning unfamiliar mathematics (Wilkerson-Jerde 2011) is in owner_to_fetch."
+  },
+  {
+   "proposal": "Fetch requests phrased as follow-ups (H's Kumar 2025; #12's Lawrence 2023 and Weber and Czocher 2019; B's flagged sources; D's section 7.3 list; G's abstract-only leads; A's ticket-named readings)",
+   "reason": "An unattended session cannot read sources that were paywalled or blocked. The most consequential are in owner_to_fetch."
+  }
+ ],
+ "owner_to_fetch": [
+  {
+   "source": "Learner-control meta-analyses: Karich, Burns and Maki 2014; Carolan et al. 2014; Landers and Reddock 2017; Scheiter's 2021 handbook chapter on learner control",
+   "reports": [
+    "learning-and-memory",
+    "scouting",
+    "learning-systems",
+    "motivation",
+    "teacher-and-peers"
+   ],
+   "why": "They carry H14 and H19 (learner control has about no average effect; sequence control does least harm), read as abstracts only, with moderators such as prior knowledge unknown. A's follow-up (rank 6) should run after these."
+  },
+  {
+   "source": "Connecting-text studies: McNamara et al. 1996; O'Reilly and McNamara 2007; Ozuru et al. 2009",
+   "reports": [
+    "learning-and-memory",
+    "scouting",
+    "individual-differences"
+   ],
+   "why": "The only direct tests of whether connecting text helps newcomers and costs knowledgeable readers. Without them, A's answer to Q in 4.1 is inference."
+  },
+  {
+   "source": "Weber and Czocher 2019; Andersen 2017 and 2020",
+   "reports": [
+    "judging-proofs",
+    "philosophy-of-practice"
+   ],
+   "why": "Weber and Czocher is the counterweight to Inglis 2013: mathematicians agreed above 98% on typical proofs, known second-hand. The Andersen interview studies concern acceptable gaps and refereeing. Both bear on what 'reviewed by a human' may claim (K's follow-up, rank 1)."
+  },
+  {
+   "source": "Lawrence et al. 2023",
+   "reports": [
+    "judging-proofs"
+   ],
+   "why": "The one randomised trial of checker submission policies, read as an abstract only and flagged 'Fetch'. It bears on #12's follow-up (rank 2) and J's (rank 10). Li 2023 is not needed: it was read in part from the full text and qualifies the report's own inference that a false pass is worse than a false fail."
+  },
+  {
+   "source": "VanLehn 2011 (human against computer tutoring)",
+   "reports": [
+    "scouting",
+    "teacher-and-peers",
+    "learning-systems",
+    "measuring-understanding"
+   ],
+   "why": "It carries R's tutoring figures and the checker's place among step-level and answer-only tutors, and is known only through slides and other reviews."
+  },
+  {
+   "source": "Bahrick and Hall 1991 (with Bahrick 1984)",
+   "reports": [
+    "learning-and-memory",
+    "measuring-understanding",
+    "scouting"
+   ],
+   "why": "The only lifetime study of retained school mathematics, known second-hand. It bears on H23, H12 (return after years) and B's follow-up (rank 5)."
+  },
+  {
+   "source": "Candidate independent replications of proof self-explanation training: a 2016 Helsinki study; chapter 9 of a 2025 Springer volume; Samkoff and Weber 2015",
+   "reports": [
+    "proof-learning"
+   ],
+   "why": "Known only by title. They decide whether B3 (one group) holds, and with it H5's default and R's strongest stand-in. B's rider (rank 5) will try them first."
+  },
+  {
+   "source": "Kumar et al. 2023 / 2025 (AI explanations before or after an attempt)",
+   "reports": [
+    "ai-in-learning",
+    "neighbouring-crafts"
+   ],
+   "why": "Abstract only, with no effect sizes, and the two abstracts differ. It is central to proposal P3 and H18."
+  },
+  {
+   "source": "Poulsen et al. 2024; Powers et al. 2010; Sommerhoff 2018",
+   "reports": [
+    "exercises",
+    "judging-proofs",
+    "proof-learning"
+   ],
+   "why": "Poulsen 2024 is the only design isolating proof ordering from reading. Powers 2010 and Sommerhoff 2018 are the two studies of transfer between validating and constructing proofs, and they disagree. All are abstract or second-hand only."
+  },
+  {
+   "source": "Mejía-Ramos et al. 2017 proof-comprehension tests",
+   "reports": [
+    "mathematicians-accounts",
+    "proof-learning"
+   ],
+   "why": "The one reliable proof-comprehension test and a candidate outside criterion for the profile (Q108). Its facets (B6) are #13's nearest item templates (rank 9). The developers withhold it, so the owner may need to ask the authors."
+  },
+  {
+   "source": "Kalyuga and Sweller 2004 and 2005; Salden et al. 2010; Shareghi Najar et al. 2016",
+   "reports": [
+    "individual-differences",
+    "learning-and-memory"
+   ],
+   "why": "Whether routing on knowledge beats a well-designed fixed sequence: the conflict between A7 and finding P2 in the O x P crossing, which bears on H16 and H23, and on P's follow-up (rank 8). Accounts of the 2005 result disagree, and the 2010 abstract contradicts the conference version."
+  },
+  {
+   "source": "Pennycook et al. 2020; Gallegos 2026; Flores-Cruz 2026; Davies 2021",
+   "reports": [
+    "ai-in-learning"
+   ],
+   "why": "Studies of the implied-truth effect and of provenance labels, abstracts only. They bear on what state labels and authorship do to readers (K's follow-up, proposal P4, H8)."
+  },
+  {
+   "source": "Matayoshi 2018, 2019 and 2020",
+   "reports": [
+    "measuring-understanding"
+   ],
+   "why": "ALEKS's forgetting models and the strongest candidate evidence for protection through later work (Q78, H23). The publisher refused access."
+  },
+  {
+   "source": "Zandieh and Rasmussen 2010; Alcock and Simpson 2017",
+   "reports": [
+    "proof-learning",
+    "exercises",
+    "abstraction"
+   ],
+   "why": "The defining study central to H7, and the only possibly controlled study of writing one's own definition. H7's settle_by names both."
+  },
+  {
+   "source": "Zell and Krizan 2014; Preheim 2023 (dissertation)",
+   "reports": [
+    "measuring-understanding",
+    "scouting"
+   ],
+   "why": "Moderators of self-insight, and the only candidate study on confidence calibration for proof items. They bear on H22's self-report clause and on the learner-as-judge route in #12's follow-up."
+  },
+  {
+   "source": "Hidi and Renninger 2006",
+   "reports": [
+    "motivation"
+   ],
+   "why": "What sustains a well-developed interest, the fixed audience's state, and which supports harm it. Abstract only. I8 and P's follow-up (rank 8) depend on it."
+  },
+  {
+   "source": "Open University retention reports (M208 and part-time pure mathematics)",
+   "reports": [
+    "learning-systems"
+   ],
+   "why": "Blocked. They would show adults studying proof part-time over years, the nearest population to the fixed audience. I's follow-up (rank 7) needs them."
+  },
+  {
+   "source": "Wilkerson-Jerde and Wilensky 2011, 'How do mathematicians learn math?' (Educational Studies in Mathematics 78)",
+   "reports": [
+    "proof-learning",
+    "abstraction",
+    "learning-and-memory",
+    "teacher-and-peers"
+   ],
+   "why": "The only study found of mathematicians learning unfamiliar mathematics (10 mathematicians and graduate students), and proof-learning's most important unread source. The author copy refused every request and the journal is paywalled. It is the nearest study to the fixed audience."
+  },
+  {
+   "source": "Stylianou 2002, 'On the interaction of visualization and analysis' (Journal of Mathematical Behavior 21)",
+   "reports": [
+    "individual-differences"
+   ],
+   "why": "Mathematicians' use of visualisation and analysis: a study of mathematicians at work, near the fixed audience. Flagged FETCH and not opened."
+  },
+  {
+   "source": "Lew and Zazkis 2019 (undergraduates' at-home exploration of a prove-or-disprove task)",
+   "reports": [
+    "proof-learning"
+   ],
+   "why": "Students working alone at home, the design nearest the audience among student studies. Seen by title only."
+  },
+  {
+   "source": "Siler and Willows 2014",
+   "reports": [
+    "abstraction",
+    "individual-differences"
+   ],
+   "why": "Field O's only lead on individual differences in concreteness, where O meets P. No abstract could be found anywhere, so it may need a library or an interlibrary loan."
+  },
+  {
+   "source": "Gelfand correspondence-school prefaces (Metod koordinat; Funktsii i grafiki)",
+   "reports": [
+    "mathematicians-accounts"
+   ],
+   "why": "Key texts on a written preface and written replies for a learner without a teacher (C20, ticket #33), and on how the audience learns from books. They are held as djvu files in Russian, which no tool could open."
+  }
+ ],
+ "critic_items_for_owner_or_wave2": [
+  "Field L (owner's interview, ticket #29) has not run, and the round has no evidence from it. It is the only first-hand route to Math Academy's principles and proof courses, and to the owner's earlier projects. It bears on H16, H23, P7, P9, Q78, Q100 and Q46. Ask the owner to schedule it before round 2.",
+  "Fixed audience: most reports searched and found nothing. Scouting (line 1192) and teacher-and-peers (lines 230 and 347) record distance and open education, self-taught adults, mentoring and peer tutoring as not searched or not searched specifically, so the null is not exhaustive. I's follow-up (rank 7) runs those searches. Besides a prototype, the only other route is direct contact with members of the audience, such as interviews or a small survey like the L interview. That is the owner's decision.",
+  "Cross-cutting conflict for the synthesis: review and judging load. Clauses in H6, H7, H8, H9, H10, P4, P6, H20 and H22 each require a human or measured judge. Together they may describe a library that cannot be produced within one reviewer's budget (Q100; case study F12, our inference). Volunteer libraries stalled for lack of writers and editors: the Tricki and Arbital (C11, LS7, observation and founders' testimony). Owner rulings needed: Q136 (who writes; 'agents write everything' was never ruled) and Q137 (who checks the reviewer's command of the material).",
+  "Cross-cutting conflict: pooled data against a small audience and P1. Calibrated confidence (H22), the review scheduler (H23) and item calibration (Q77, Q109) all need data pooled across many learners. The '100 learners per item' figure is the author's testimony. Owner ruling needed: may Archē compute pooled parameters that are never shown? The fallback is authored rules plus the learner's own record. Its known cost: in a large simulation over logs, a set-level average did worse than pooled estimates.",
+  "A short section on the fixed points, none of it read as overturning them. (a) 'Hours a day for years': I12 puts the sustainable core of the hardest work at about two to four hours a day, on testimony (Littlewood, Poincaré) plus one study of musicians, at low confidence. (b) Persistence: adults studying alone or part-time mostly stopped (LS3, LS11; observation of other populations). (c) 'Judged by the understanding itself': Q108 found no learner model for proof-based mathematics validated against an outside criterion, so the aim has no validated measure yet.",
+  "Owner rulings to add, with their evidence: Q01 (whether a statement's several formulations are one unit, and by what sameness test: E favours one statement carrying its forms with typed relations; D finds no agreed identity test); Q18 (which moves earn technique units: the rules tried kept 3 or 16 of 33 moves); and Q44's ruling part (one proof or several in a first lesson; A's rider takes the research part).",
+  "Method note on weighting testimony. C5 (mathematicians-accounts) finds that mathematicians' accounts leave out failures, false steps and private images. Individual-differences P8 adds, in part, that learners' beliefs about what helps them are unreliable. Recheck H2, H9 and H13, which rest largely on testimony, against this caveat. Raise no confidence.",
+  "Bookkeeping: recount distinct_sources for every verdict on one convention. Make sources that carry the verdict the main figure, with all cited sources as a secondary figure. Merge Gonzalez2026 and QEDBench2026 in H22 (at most 157 on the all-cited count), and match other cross-report keys by author and year. Remove H12's sentence on a 'count convention for all six items'.",
+  "Additions to verdict bases (no verdict word changes). J3 (Butler 2015, engagement only) goes to H16 and H23. I6 and P11 go to H15. C21 and C22 go to H17. Two report_table_disagrees rows, decided from the text: the learning-systems row on H17 (line 337) is a weak sharpening, a product precedent with no outcome data, and the judging-proofs row on P8 (line 357) is not addressed, with the inference that Archē's Lean project may also need to host exercises' formal statements.",
+  "H12, H21 and H22: add A4 (Conway 1991, mature part-time Open University students who under-estimated what they had kept; Bahrick and Hall 1991, second-hand) and Fisher and Keil 2015 (adults over-rating their ability to explain their former major; one experiment plus an abstract). Self-report about past study errs in both directions. Extend H12's wording to state the assumed computational layer, and leave open whether it is checked at entry.",
+  "Level dependence: rule-checked entry and the evidence on exercises, judging and self-explanation all come from introductory proof courses. Record this as a conflict on H20 and P8. E's rider measures how far Mathlib covers Archē's level.",
+  "H20's conflicts: add J12 (weak transfer from checked entry to paper proofs, one course) and #12 F12's caveat that every study of checker limits had a grade at stake. J's follow-up (rank 10) searches further.",
+  "Accessibility: picture-only explanations would put units out of reach for blind readers, which changes the computed paths (H5, H15), not only the format. The round's evidence is one thin search (MathCAT, K12, low). Owner question: does accessibility belong to wave 1 or the second wave?",
+  "Age: add Kornell et al. 2010 (48 older adults, read in part), Maddox and Balota 2015 (read in part, word pairs) and Beier and Ackerman 2005/2006 (abstracts) to H22 and H23 as nearest-population evidence, at their read status. List change in adults' learning of mathematics over decades as unstudied.",
+  "H24 and H19: add teacher-and-peers F12's split by motivation (company helped the less motivated and cost the more motivated time; one randomised study, Zhou 2023, plus testimony; low confidence) to their statements.",
+  "Not studied in round one (for the synthesis's list): (1) how the audience learns today from books (Gelfand's prefaces and Pólya and Szegő are testimony or unread; second wave or round 2); (2) demographic differences (C18, C23; an owner question); (3) language, meaning the language of 'Archē's own words' and terminology across languages (second wave); (4) H11's trigger clause and its named sources (round 2); (5) H8's research-contribution clause and H27's 'at full depth' (owner ruling or second wave); (6) long-term outcomes, since no controlled proof study runs past about three weeks (prototype)."
+ ]
+}

@@ -181,6 +181,9 @@ for A, B in product(subs3, repeat=2):
         assert permute and S3.is_subgroup(S3.sp(A, B))
 for T in order2:
     assert S3.sp(T, A3) == frozenset(S3.els)
+for X in subs3:
+    assert S3.sp(X, X) == X          # XX = X for every subgroup, A_3 A_3 = A_3 included
+assert S3.sp(A3, A3) == A3
 done("grp.cosets.eg-products-in-s3")
 
 # --- grp.cosets.eg-factorisations-of-s4 ----------------------------------------------
@@ -259,6 +262,9 @@ done("grp.cosets.false-order-of-product-divides")
 C3 = Grp(range(3), lambda a, b: (a + b) % 3, 0)
 Sset = frozenset([0, 1])
 assert len(C3.sp(Sset, Sset)) == 3 and len(Sset) * len(Sset) // len(Sset & Sset) == 2
+assert len(Sset & Sset) == 2 and len(C3.sp(Sset, Sset)) * len(Sset & Sset) == 6 != len(Sset) * len(Sset) == 4
+# Disjoint non-empty subsets: the left side is 0 and the right side is not.
+assert len(frozenset([1]) & frozenset([2])) == 0 and len(C3.sp(frozenset([1]), frozenset([2]))) == 1
 done("grp.cosets.false-product-formula-for-subsets")
 
 # --- theorems, tested on every pair or triple of subgroups of S_4 (instances only) -------
@@ -407,6 +413,13 @@ for n in (3, 4, 5):
     for sigma in Sn.els:
         ks = [k for k in range(n) if comp(sigma, inv(powers[k]))[n - 1] == n - 1]
         assert len(ks) == 1 and inv(powers[ks[0]])[n - 1] == inv(sigma)[n - 1]
+    is_normal = lambda A: all(frozenset(comp(comp(g, a), inv(g)) for a in A) == A for g in Sn.els)
+    tau = cyc([(n - 1, n)], n)
+    assert frozenset(comp(comp(tau, a), inv(tau)) for a in Fix) == frozenset(p for p in Sn.els if p[n - 2] == n - 2)
+    assert not is_normal(Fix)
+    assert is_normal(C) == (n == 3)      # C = A_3 is normal in S_3; for n >= 4 neither factor is normal
+    if n == 3:
+        assert C == frozenset(p for p in Sn.els if sign(p) == 1)
 done("x.grp.cosets.product-of-subgroups.14", "(instances n = 3, 4, 5)")
 
 # --- Exercise 15 -----------------------------------------------------------------------

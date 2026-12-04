@@ -4,8 +4,14 @@ title: The product set HK, its size, and when it is a subgroup
 cluster: grp.cosets
 state: draft
 assumes:
+  - id: grp.foundations.group
+    reason: "The proof of the rules for products of subsets uses associativity in G and the inverse of a product, (st)^{-1} = t^{-1} s^{-1}."
   - id: grp.foundations.subgroup
-    reason: "Proof B that HK is a subgroup when HK = KH applies the one-step subgroup test; the solution of Exercise 8 uses the test for finite subsets."
+    reason: "Proof B that HK is a subgroup when HK = KH, and Proof A of the theorem on permuting families, apply the one-step subgroup test."
+  - id: grp.foundations.finite-subgroup-test
+    reason: "The solution of Exercise 8 uses that a non-empty subset of a finite group closed under products is a subgroup, to accept step (6) and to say what the repaired argument proves."
+  - id: grp.classification.order-up-to-7
+    reason: "The solutions of Exercises 2 and 7 and the false statement on divisibility of |HK| use that every group of order at most 5 is abelian, and that S_3 is the only non-abelian group of order at most 7."
   - id: grp.foundations.intersection-of-subgroups
     reason: "Every count in the lesson is made with the subgroup H ∩ K, and the proofs use that it is a subgroup of H and of K."
   - id: grp.foundations.generated-subgroup
@@ -54,7 +60,7 @@ connections:
     reason: "Both rest on the map h(H ∩ K) -> hK from cosets in H to cosets of K; Proof B here shows it is a bijection onto the cosets inside HK, and the Poincaré lesson reads the same injection into all cosets of K as an inequality."
 checks:
   scripts: [checks/product_of_subgroups.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 11, open: 0, note: "Round 1: 2 errors, 1 gap, 1 unclear, 7 nits; all fixed. Every unit attacked."}
 ---
 
 # The product set HK, its size, and when it is a subgroup
@@ -63,7 +69,7 @@ Throughout, $G$ is a group with identity $e$, and $H$, $K$, $L$ are subgroups of
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.cosets.pair-two-products-in-s3 check=script -->
+<!-- unit: kind=pair id=grp.cosets.pair-two-products-in-s3 check=attacked,script -->
 **Two products of subgroups of $S_3$.**
 
 *Case 1.* Let $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. Multiply each element of $H$ on the right by each element of $K$. Three of the four products are $e$, $(1\,2)$ and $(1\,3)$. For the fourth, $(1\,2)(1\,3)$, apply $(1\,3)$ first: $1 \mapsto 3 \mapsto 3$, $3 \mapsto 1 \mapsto 2$ and $2 \mapsto 2 \mapsto 1$, so $(1\,2)(1\,3) = (1\,3\,2)$. The set of products is
@@ -89,7 +95,7 @@ In both cases $H \cap K = \lbrace e \rbrace$, and $|HK| = |H| \cdot |K|$: four p
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.cosets.product-set check=none -->
+<!-- unit: kind=definition id=grp.cosets.product-set check=attacked -->
 **Definition and proposition (products of subsets).** For subsets $S$ and $T$ of $G$, their *product* is the set $ST = \lbrace st : s \in S,\ t \in T \rbrace$, and the *inverse* of $S$ is $S^{-1} = \lbrace s^{-1} : s \in S \rbrace$. For $g \in G$ write $gS$ for $\lbrace g \rbrace S$ and $Sg$ for $S \lbrace g \rbrace$. Then, for all subsets $S$, $T$, $U$ of $G$ and every subgroup $H$:
 
 1. $(ST)U = S(TU)$, so a product of several subsets needs no brackets;
@@ -98,10 +104,10 @@ In both cases $H \cap K = \lbrace e \rbrace$, and $|HK| = |H| \cdot |K|$: four p
 
 For subgroups $H$ and $K$, the set $HK$ contains $H = He$ and $K = eK$. Say that $H$ and $K$ *permute* if $HK = KH$; this is an equality of sets and does not ask that $hk = kh$ for each $h \in H$ and $k \in K$. If $G = HK$, call this a *factorisation* of $G$; it is *exact* if moreover $H \cap K = \lbrace e \rbrace$ (some texts write $G = H \cdot K$ for an exact factorisation).
 
-<!-- unit: kind=theorem id=grp.cosets.product-fibres check=none -->
+<!-- unit: kind=theorem id=grp.cosets.product-fibres check=attacked -->
 **Lemma (when two products agree).** Let $h, h' \in H$ and $k, k' \in K$. Then $hk = h'k'$ if and only if there is an $x \in H \cap K$ with $h' = hx$ and $k' = x^{-1} k$. Consequently every element of $HK$ is a product $hk$ with $h \in H$ and $k \in K$ in exactly $|H \cap K|$ ways, a cardinal that may be infinite.
 
-<!-- unit: kind=theorem id=grp.cosets.product-formula check=none -->
+<!-- unit: kind=theorem id=grp.cosets.product-formula check=attacked -->
 **Theorem (the product formula).**
 
 1. For any subgroups $H$ and $K$ of any group, $HK$ is the union of the left cosets $hK$ with $h \in H$, and the rule $h(H \cap K) \mapsto hK$ is a bijection from the left cosets of $H \cap K$ in $H$ to the left cosets of $K$ contained in $HK$. So $HK$ is a union of exactly $[H : H \cap K]$ left cosets of $K$.
@@ -111,7 +117,7 @@ whether or not $HK$ is a subgroup. In particular, if $H \cap K = \lbrace e \rbra
 
 The group $G$ itself need not be finite in part 2.
 
-<!-- unit: kind=theorem id=grp.cosets.product-is-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.cosets.product-is-subgroup check=attacked -->
 **Theorem (when the product is a subgroup).** For subgroups $H$ and $K$ of $G$ the following are equivalent:
 
 - (a) $HK$ is a subgroup of $G$;
@@ -122,13 +128,13 @@ The group $G$ itself need not be finite in part 2.
 
 When they hold, $HK$ is the join $\langle H, K \rangle$ of $H$ and $K$, the smallest subgroup of $G$ containing both.
 
-<!-- unit: kind=theorem id=grp.cosets.intersection-lower-bound check=none -->
+<!-- unit: kind=theorem id=grp.cosets.intersection-lower-bound check=attacked -->
 **Corollary (large subgroups meet).** If $G$ is finite, then $|H \cap K| \ge |H| \cdot |K| / |G|$. In particular, if $|H| \cdot |K| > |G|$ then $H \cap K \ne \lbrace e \rbrace$.
 
-<!-- unit: kind=theorem id=grp.cosets.factorisation-criterion check=none -->
+<!-- unit: kind=theorem id=grp.cosets.factorisation-criterion check=attacked -->
 **Corollary (recognising a factorisation).** For any group $G$, $G = HK$ if and only if $G = KH$. If $G$ is finite, these hold if and only if $|H| \cdot |K| = |G| \cdot |H \cap K|$.
 
-<!-- unit: kind=theorem id=grp.cosets.join-of-permuting-family check=none -->
+<!-- unit: kind=theorem id=grp.cosets.join-of-permuting-family check=attacked -->
 **Theorem (joins of subgroups that permute in pairs).** Let $(H_i)_{i \in I}$ be a non-empty family of subgroups of $G$ with $H_i H_j = H_j H_i$ for all $i, j \in I$. For a non-empty finite set $F = \lbrace i_1, \dots, i_n \rbrace$ of distinct indices, put $H_F = H_{i_1} H_{i_2} \cdots H_{i_n}$.
 
 1. $H_F$ does not depend on the order in which the members of $F$ are listed.
@@ -139,7 +145,7 @@ For a finite family $H_1, \dots, H_m$ this says that the join is $H_1 H_2 \cdots
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.cosets.product-set.proof-unwind-the-definitions of=grp.cosets.product-set check=none -->
+<!-- unit: kind=proof id=grp.cosets.product-set.proof-unwind-the-definitions of=grp.cosets.product-set check=attacked -->
 **Proof of the rules for products of subsets.**
 
 *Idea.* Each rule is the corresponding rule for elements, applied to every choice of elements at once.
@@ -151,7 +157,7 @@ For a finite family $H_1, \dots, H_m$ this says that the join is $H_1 H_2 \cdots
 *Uses.* [[grp.foundations.group]], [[grp.foundations.subgroup]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.cosets.product-fibres.proof-solve-for-the-overlap of=grp.cosets.product-fibres check=none -->
+<!-- unit: kind=proof id=grp.cosets.product-fibres.proof-solve-for-the-overlap of=grp.cosets.product-fibres check=attacked -->
 **Proof of the lemma.**
 
 *Idea.* From $hk = h'k'$, the element $h^{-1} h' = k k'^{-1}$ is written once with letters from $H$ and once with letters from $K$, so it lies in both.
@@ -165,7 +171,7 @@ For the count, fix $g = hk$ in $HK$. By what was just shown, the pairs $(h', k')
 *Uses.* [[grp.foundations.intersection-of-subgroups]].
 *Packaging.* Direct; two inclusions, then a bijection with $H \cap K$.
 
-<!-- unit: kind=proof id=grp.cosets.product-formula.proof-fibres-of-multiplication of=grp.cosets.product-formula check=none -->
+<!-- unit: kind=proof id=grp.cosets.product-formula.proof-fibres-of-multiplication of=grp.cosets.product-formula check=attacked -->
 **Proof A of part 2: count the pairs.**
 
 *Idea.* Count the set $H \times K$ of pairs in two ways: there are $|H| \cdot |K|$ of them, and they fall into one pile for each element of $HK$, each pile with $|H \cap K|$ pairs.
@@ -179,7 +185,7 @@ and dividing by $|H \cap K|$, which is at least $1$, gives the formula. $\blacks
 *Uses.* [[grp.cosets.product-fibres]].
 *Packaging.* Direct: one finite set counted twice.
 
-<!-- unit: kind=proof id=grp.cosets.product-formula.proof-count-cosets-of-k-in-hk of=grp.cosets.product-formula check=none -->
+<!-- unit: kind=proof id=grp.cosets.product-formula.proof-count-cosets-of-k-in-hk of=grp.cosets.product-formula check=attacked -->
 **Proof B of both parts: count the cosets of $K$ inside $HK$.**
 
 *Idea.* $HK$ is made of whole left cosets $hK$, and two elements of $H$ name the same coset of $K$ exactly when they lie in the same coset of $H \cap K$.
@@ -199,7 +205,7 @@ The first and last steps are the criterion for equality of left cosets ([[grp.co
 
 **Comparing the two proofs.** Proof A sorts the pairs $(h, k)$ by their product; Proof B sorts the elements of $H$ by the coset of $K$ they name. They are different ideas. Proof A gives only the count, and only for finite $H$ and $K$; its single tool is the lemma on when two products agree, and it never mentions a coset. Proof B needs the facts about cosets, but it proves more: part 1 holds in every group, finite or not, and it shows how $HK$ is built from cosets of $K$. The same argument with right cosets shows that $HK$ is also the union of $[K : H \cap K]$ right cosets $Hk$ of $H$. Proof B generalises in a second direction too: the map $h(H \cap K) \mapsto hK$ is injective into the set of all left cosets of $K$, which gives $[H : H \cap K] \le [G : K]$ ([[grp.cosets.index-of-intersection]]). Proof A is the orbit–stabiliser count for an action of $H \times K$, as the Connections section explains.
 
-<!-- unit: kind=proof id=grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors of=grp.cosets.product-is-subgroup check=none -->
+<!-- unit: kind=proof id=grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors of=grp.cosets.product-is-subgroup check=attacked -->
 **Proof A of the theorem on when $HK$ is a subgroup: invert the set.**
 
 *Idea.* Inverting the set $HK$ reverses the factors: $(HK)^{-1} = K^{-1} H^{-1} = KH$. A subgroup equals its own inverse, so a subgroup $HK$ must equal $KH$; and if $HK = KH$, the rules for products of subsets show at once that $HK$ is closed.
@@ -227,7 +233,7 @@ It is closed under inverses, because $(HK)^{-1} = KH = HK$ by $(\ast)$. So $HK$ 
 *Uses.* [[grp.cosets.product-set]], [[grp.foundations.join-of-subgroups]].
 *Packaging.* A cycle of implications, each direct.
 
-<!-- unit: kind=proof id=grp.cosets.product-is-subgroup.proof-one-step-test of=grp.cosets.product-is-subgroup check=none -->
+<!-- unit: kind=proof id=grp.cosets.product-is-subgroup.proof-one-step-test of=grp.cosets.product-is-subgroup check=attacked -->
 **Proof B: suppose it is a subgroup, see what is forced, and check that this is enough.**
 
 *Idea.* If $HK$ is a subgroup, then it contains each $kh$, because $kh$ is the inverse of $h^{-1} k^{-1} \in HK$; so $KH \subseteq HK$ is necessary. The one-step subgroup test shows that this necessary condition is also sufficient.
@@ -255,7 +261,7 @@ These implications connect all five statements: (a) and (b) imply each other and
 
 **Comparing the two proofs.** Proof A works with whole sets and turns the question into algebra of subsets: one identity, $(HK)^{-1} = KH$, does nearly all the work. Proof B works with elements and shows how the condition $HK = KH$ is found rather than guessed: assume $HK$ is a subgroup, see that $KH \subseteq HK$ is forced, then check that this condition suffices. Proof B also shows that one inclusion is enough, which Proof A gets only by inverting. The two use different tools (rules for products of subsets against the one-step subgroup test), so they count as two ideas, though both rest on the fact that inverting a product reverses its factors. Proof B's method of finding the condition (assume, derive a necessary condition, test whether it is sufficient) is the one to reach for when asked "when is this set a subgroup?"
 
-<!-- unit: kind=proof id=grp.cosets.intersection-lower-bound.proof-product-set-fits-in-g of=grp.cosets.intersection-lower-bound check=none -->
+<!-- unit: kind=proof id=grp.cosets.intersection-lower-bound.proof-product-set-fits-in-g of=grp.cosets.intersection-lower-bound check=attacked -->
 **Proof that large subgroups meet.**
 
 *Idea.* The product set $HK$ is a subset of $G$, and the product formula says how large it is.
@@ -267,7 +273,7 @@ Let $G$ be finite. $HK \subseteq G$, so $|HK| \le |G|$. By the product formula [
 
 No second proof with a different idea is given. The natural alternative, the injection $h(H \cap K) \mapsto hK$ of [[grp.cosets.index-of-intersection]], gives $|H| / |H \cap K| \le |G| / |K|$; that is the argument of Proof B of the product formula, read as an inequality.
 
-<!-- unit: kind=proof id=grp.cosets.factorisation-criterion.proof-count-and-invert of=grp.cosets.factorisation-criterion check=none -->
+<!-- unit: kind=proof id=grp.cosets.factorisation-criterion.proof-count-and-invert of=grp.cosets.factorisation-criterion check=attacked -->
 **Proof of the criterion for a factorisation.**
 
 *Idea.* Inverting the set $HK$ gives $KH$, and inverting $G$ gives $G$. For finite $G$, the subset $HK$ is all of $G$ exactly when it has $|G|$ elements.
@@ -281,7 +287,7 @@ Now let $G$ be finite. $HK$ is a subset of $G$, so $HK = G$ if and only if $|HK|
 
 In particular a factorisation $G = HK$ has $HK = KH$, so by [[grp.cosets.product-is-subgroup]] the two factors always permute.
 
-<!-- unit: kind=proof id=grp.cosets.join-of-permuting-family.proof-build-up-from-pairs of=grp.cosets.join-of-permuting-family check=none -->
+<!-- unit: kind=proof id=grp.cosets.join-of-permuting-family.proof-build-up-from-pairs of=grp.cosets.join-of-permuting-family check=attacked -->
 **Proof A of the theorem on permuting families: build the join up two subgroups at a time.**
 
 *Idea.* Adjacent factors of a product of subgroups that permute can be swapped. So a product of finitely many of them is a product of two subgroups that permute, and the theorem for two subgroups applies; induct on the number of factors.
@@ -303,7 +309,7 @@ By the induction hypothesis $H_{F'}$ is a subgroup. So $H_i$ and $H_{F'}$ are tw
 *Uses.* [[grp.cosets.product-set]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.subgroup]], [[grp.foundations.join-of-subgroups]].
 *Packaging.* Induction on the number of factors.
 
-<!-- unit: kind=proof id=grp.cosets.join-of-permuting-family.proof-shorten-words of=grp.cosets.join-of-permuting-family check=none -->
+<!-- unit: kind=proof id=grp.cosets.join-of-permuting-family.proof-shorten-words of=grp.cosets.join-of-permuting-family check=attacked -->
 **Proof B: start from all words and shorten them.**
 
 *Idea.* The join consists of all finite products of elements of the $H_i$, with repetitions allowed. A repeated subgroup can be moved next to its earlier occurrence and absorbed, because $H_i H_i = H_i$. So every product shortens to one with factors from distinct members.
@@ -326,23 +332,23 @@ For statement 2, apply statement 3 to the family $(H_j)_{j \in F}$, which also p
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.cosets.eg-products-in-s3 check=script -->
-**Example (every product of two subgroups of $S_3$).** $S_3$ has six subgroups: $\lbrace e \rbrace$, the three subgroups of order $2$, namely $T_1 = \lbrace e, (2\,3) \rbrace$, $T_2 = \lbrace e, (1\,3) \rbrace$, $T_3 = \lbrace e, (1\,2) \rbrace$, the subgroup $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, and $S_3$. A product with $\lbrace e \rbrace$ or with $S_3$ as one factor is the other factor or $S_3$. $T_i T_i = T_i$. For $i \ne j$, $T_i \cap T_j = \lbrace e \rbrace$, so $|T_i T_j| = 4$ by the product formula, and $T_i T_j$ is not a subgroup. $T_i \cap A_3 = \lbrace e \rbrace$, so $|T_i A_3| = 6$, and $T_i A_3 = A_3 T_i = S_3$. So two subgroups of $S_3$ fail to permute exactly when they are two different subgroups of order $2$.
+<!-- unit: kind=example id=grp.cosets.eg-products-in-s3 check=attacked,script -->
+**Example (every product of two subgroups of $S_3$).** $S_3$ has six subgroups: $\lbrace e \rbrace$, the three subgroups of order $2$, namely $T_1 = \lbrace e, (2\,3) \rbrace$, $T_2 = \lbrace e, (1\,3) \rbrace$, $T_3 = \lbrace e, (1\,2) \rbrace$, the subgroup $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, and $S_3$. A product with $\lbrace e \rbrace$ or with $S_3$ as one factor is the other factor or $S_3$. A subgroup times itself is itself: $XX = X$ for every subgroup $X$ (rule 3 of [[grp.cosets.product-set]]), so $A_3 A_3 = A_3$ and $T_i T_i = T_i$. For $i \ne j$, $T_i \cap T_j = \lbrace e \rbrace$, so $|T_i T_j| = 4$ by the product formula, and $T_i T_j$ is not a subgroup. $T_i \cap A_3 = \lbrace e \rbrace$, so $|T_i A_3| = 6$, and $T_i A_3 = A_3 T_i = S_3$. So two subgroups of $S_3$ fail to permute exactly when they are two different subgroups of order $2$.
 
-<!-- unit: kind=example id=grp.cosets.eg-factorisations-of-s4 check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-factorisations-of-s4 check=attacked,script -->
 **Example (three factorisations of $S_4$).** Each is found by the criterion [[grp.cosets.factorisation-criterion]]: check that $|H| \cdot |K| = 24 \cdot |H \cap K|$.
 
 - Let $D$ be the subgroup generated by $(1\,2\,3\,4)$ and $(1\,3)$, the symmetries of a square with corners $1, 2, 3, 4$ in order; it has $8$ elements: $e$, $(1\,2\,3\,4)$, $(1\,3)(2\,4)$, $(1\,4\,3\,2)$, $(1\,3)$, $(2\,4)$, $(1\,2)(3\,4)$, $(1\,4)(2\,3)$. Let $S$ be the subgroup of the six permutations fixing $4$. The only elements of $D$ fixing $4$ are $e$ and $(1\,3)$, so $|D \cap S| = 2$ and $8 \cdot 6 = 24 \cdot 2$. So $S_4 = DS$.
 - $A_4$, of order $12$, contains no transposition, so $A_4 \cap \lbrace e, (1\,2) \rbrace = \lbrace e \rbrace$ and $12 \cdot 2 = 24$. So $S_4 = A_4 \lbrace e, (1\,2) \rbrace$.
 - $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$: each of its non-identity elements moves $4$, so $V_4 \cap S = \lbrace e \rbrace$ and $4 \cdot 6 = 24$. So $S_4 = V_4 S$, an exact factorisation.
 
-<!-- unit: kind=example id=grp.cosets.eg-order-twenty check=none -->
+<!-- unit: kind=example id=grp.cosets.eg-order-twenty check=attacked -->
 **Example (a group of order $20$ has at most one subgroup of order $5$).** Let $G$ have order $20$ and let $P$ and $Q$ be subgroups of order $5$ with $P \ne Q$. Their intersection is a subgroup of $P$, so its order divides $5$ ([[grp.cosets.lagrange]]); it is not $5$, since then $P \cap Q = P$ would give $P \subseteq Q$ and so $P = Q$, the two having the same order. So $P \cap Q = \lbrace e \rbrace$ and $|PQ| = 25$ by the product formula. But $PQ$ is a subset of $G$, which has $20$ elements. So $P = Q$. Nothing here says that such a subgroup exists; that needs Cauchy's theorem ([[grp.actions.cauchy]]).
 
-<!-- unit: kind=example id=grp.cosets.eg-a5-as-a-product check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-a5-as-a-product check=attacked,script -->
 **Example ($A_5$ as a product).** In $A_5$, of order $60$, let $A$ be the subgroup of even permutations fixing $5$, a copy of $A_4$ of order $12$, and let $C$ be the subgroup generated by the $5$-cycle $c = (1\,2\,3\,4\,5)$, of order $5$. A power $c^k$ with $1 \le k \le 4$ sends $5$ to $k$, so it does not fix $5$; hence $A \cap C = \lbrace e \rbrace$. Since $12 \cdot 5 = 60$, $A_5 = AC = CA$, an exact factorisation.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-product-is-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-product-is-subgroup check=attacked,script -->
 **False: "the product $HK$ of two subgroups is a subgroup."**
 
 *Why it is tempting.* $HK$ contains $e$, $H$ and $K$, and in every abelian group it is a subgroup, by [[grp.cosets.product-is-subgroup]], since there $HK = KH$.
@@ -351,16 +357,16 @@ For statement 2, apply statement 3 to the family $(H_j)_{j \in F}$, which also p
 
 *Where the argument fails.* To show $(hk)(h'k') \in HK$ one must rewrite the middle $kh'$ as some $h''k''$, that is, one needs $KH \subseteq HK$. Here $(1\,3)(1\,2) = (1\,2\,3)$ lies in $KH$ and not in $HK$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-product-size-divides-means-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-product-size-divides-means-subgroup check=attacked,script -->
 **False: "if $|HK|$ divides $|G|$, then $HK$ is a subgroup."**
 
-*Why it is tempting.* It is the converse of a true statement: if $HK$ is a subgroup then $|HK|$ divides $|G|$, by Lagrange's theorem. And in $S_3$, the only small group where products fail to be subgroups, every failure has $|HK| = 4$, which does not divide $6$.
+*Why it is tempting.* It is the converse of a true statement: if $HK$ is a subgroup then $|HK|$ divides $|G|$, by Lagrange's theorem. And in $S_3$, the only group of order less than $8$ in which products of two subgroups fail to be subgroups, every failure has $|HK| = 4$, which does not divide $6$.
 
 *Witness.* $D_4$ with $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr \rbrace$. Since $s \cdot sr = r$, $HK = \lbrace e, s, sr, r \rbrace$, which has $4$ elements, and $4$ divides $8$. But $r^2 = r \cdot r$ is not in $HK$, so $HK$ is not a subgroup. No group of order less than $8$ is a witness: every group of order at most $7$ other than $S_3$ is abelian ([[grp.classification.order-up-to-7]]), where every $HK$ is a subgroup, and $S_3$ was just described.
 
 *Where the argument fails.* Divisibility is a consequence of being a subgroup, not a test for it. The test is $HK = KH$, and here $KH = \lbrace e, s, sr, r^3 \rbrace$, since $sr \cdot s = s s r^{-1} = r^3$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-permuting-means-commuting check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-permuting-means-commuting check=attacked,script -->
 **False: "$HK = KH$ means that $hk = kh$ for all $h \in H$ and $k \in K$."**
 
 *Why it is tempting.* The words "$H$ and $K$ permute" sound like "their elements commute", and commuting elements do give $HK = KH$.
@@ -369,7 +375,7 @@ For statement 2, apply statement 3 to the family $(H_j)_{j \in F}$, which also p
 
 *Where the argument fails.* $HK = KH$ is an equality of sets: each product $kh$ equals some $h'k'$, with $h'$ and $k'$ allowed to differ from $h$ and $k$. Here $(1\,2)(1\,2\,3) = (2\,3)$, and $(2\,3)$ is also $(1\,3\,2)(1\,2)$: the element of $A_3$ changes when the factors change places.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-factorisation-needs-normal-factor check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-factorisation-needs-normal-factor check=attacked,script -->
 **False: "if $G = HK$, then $H$ or $K$ is normal in $G$."**
 
 *Why it is tempting.* The factorisations met first, $\mathbb{Z} = 2\mathbb{Z} + 3\mathbb{Z}$, internal direct products and semidirect products, all have a normal factor, and a normal factor makes $HK$ a subgroup for free.
@@ -378,7 +384,7 @@ For statement 2, apply statement 3 to the family $(H_j)_{j \in F}$, which also p
 
 *Where the argument fails.* There is no argument: normality is one way to make two subgroups permute, but the only thing a factorisation forces is $HK = KH$ ([[grp.cosets.factorisation-criterion]]).
 
-<!-- unit: kind=false-statement id=grp.cosets.false-order-of-product-divides check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-order-of-product-divides check=attacked,script -->
 **False: "if $h$ and $k$ have finite order, then the order of $hk$ divides $|h| \cdot |k|$."**
 
 *Why it is tempting.* When $\langle h \rangle \langle k \rangle$ is a finite subgroup the statement is true (Exercise 6), and it holds for commuting elements.
@@ -387,18 +393,20 @@ For statement 2, apply statement 3 to the family $(H_j)_{j \in F}$, which also p
 
 *Where the argument fails.* The true version puts $hk$ inside the subgroup $\langle h \rangle \langle k \rangle$, of order dividing $|h| \cdot |k|$. Here $\langle h \rangle \langle k \rangle$ is the four-element set of the pair, which is not a subgroup, and the subgroup generated by $h$ and $k$ is $S_3$, of order $6$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-product-formula-for-subsets check=script -->
-**False: "$|ST| = |S| \cdot |T| / |S \cap T|$ for finite subsets $S$ and $T$" (the hypothesis that $S$ and $T$ are subgroups, dropped).**
+<!-- unit: kind=false-statement id=grp.cosets.false-product-formula-for-subsets check=attacked,script -->
+**False: "$|ST| \cdot |S \cap T| = |S| \cdot |T|$ for finite subsets $S$ and $T$" (the hypothesis that $S$ and $T$ are subgroups, dropped).**
+
+The formula is written without division so that it makes sense when $S \cap T$ is empty; for disjoint non-empty subsets it fails at once, since the left side is $0$. The witness below has $S \cap T$ non-empty, so it refutes the form with division too.
 
 *Why it is tempting.* The product formula mentions nothing but sizes and an intersection, all of which make sense for subsets.
 
-*Witness.* In the cyclic group $C_3 = \lbrace e, a, a^2 \rbrace$ let $S = T = \lbrace e, a \rbrace$. Then $ST = \lbrace e, a, a^2 \rbrace$ has $3$ elements, but $|S| \cdot |T| / |S \cap T| = 4/2 = 2$.
+*Witness.* In the cyclic group $C_3 = \lbrace e, a, a^2 \rbrace$ let $S = T = \lbrace e, a \rbrace$. Then $ST = \lbrace e, a, a^2 \rbrace$ has $3$ elements and $S \cap T = S$ has $2$, so $|ST| \cdot |S \cap T| = 6$, but $|S| \cdot |T| = 4$.
 
 *Where the argument fails.* At the lemma [[grp.cosets.product-fibres]], which uses that $h^{-1} h'$ lies in $H$ and $k k'^{-1}$ lies in $K$. For subsets the number of ways to write an element is not constant: $e = e \cdot e$ in one way, $a = e \cdot a = a \cdot e$ in two, and $a^2 = a \cdot a$ in one.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $D_4$, with $r$ the quarter turn and $s$ a reflection, list the sets $HK$ and $KH$ for each pair below, and say whether $HK$ is a subgroup.
 
 (a) $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr^2 \rbrace$.
@@ -421,7 +429,7 @@ Use $s^2 = e$ and $r^a s = s r^{-a}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.02 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.02 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Find a group $G$ of the smallest possible order with two subgroups $H$ and $K$ such that $HK$ is not a subgroup. Say why no group of smaller order will do.
 
 <details>
@@ -439,7 +447,7 @@ Use $s^2 = e$ and $r^a s = s r^{-a}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Supply the missing reason in this proof that $HK$ is a subgroup when $HK = KH$.
 
 > Suppose $HK = KH$. The set $HK$ contains $e = ee$. It is closed under products, since $(HK)(HK) = H(KH)K = H(HK)K = (HH)(KK) = HK$. It is closed under inverses, since $\underline{\qquad\qquad}$. So $HK$ is a subgroup.
@@ -457,7 +465,7 @@ In words: the inverse of an element $hk$ is $k^{-1} h^{-1}$, which lies in $KH$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.04 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.04 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 4.** In the group $\mathbb{Z}$ under addition, the product set of two subgroups is written $H + K = \lbrace h + k : h \in H,\ k \in K \rbrace$ and its cosets $a + K$.
 
 (a) For $H = 4\mathbb{Z}$ and $K = 6\mathbb{Z}$, find $H + K$, the number of cosets of $K$ contained in $H + K$, and $[H : H \cap K]$.
@@ -472,7 +480,7 @@ In words: the inverse of an element $hk$ is $k^{-1} h^{-1}$, which lies in $KH$ 
 
 (b) Again $2 = 4 \cdot 3 + 10 \cdot (-1)$, so $H + K = 2\mathbb{Z}$. The cosets of $10\mathbb{Z}$ in $2\mathbb{Z}$ are $2j + 10\mathbb{Z}$ for $j = 0, \dots, 4$: five. $4\mathbb{Z} \cap 10\mathbb{Z} = 20\mathbb{Z}$, with cosets $4j + 20\mathbb{Z}$ for $j = 0, \dots, 4$ in $4\mathbb{Z}$: five.
 
-The groups are infinite, so part 2 of [[grp.cosets.product-formula]] does not apply, but part 1 does, and the two counts agree as it says.
+The subgroups $H$ and $K$ are infinite, so part 2 of [[grp.cosets.product-formula]] does not apply, but part 1 does, and the two counts agree as it says.
 
 **Techniques.** None from the registry. The sets are computed from the arithmetic of $\mathbb{Z}$ and the counts compared with part 1 of the product formula.
 
@@ -480,7 +488,7 @@ The groups are infinite, so part 2 of [[grp.cosets.product-formula]] does not ap
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** In $S_4$ let $H$ be the subgroup of permutations fixing $4$ and $K$ the subgroup of permutations fixing $1$. Find $|HK|$, decide whether $HK$ is a subgroup, and describe $HK$ and $KH$ by a condition on the permutations they contain.
 
 <details>
@@ -502,7 +510,7 @@ The two sets differ: $(1\,2\,4)$ sends $1$ to $2$ and $4$ to $1$, so it lies in 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** True or false? Give a proof or a witness for each.
 
 (a) If $H$ and $K$ are finite subgroups of $G$ and $HK$ is a subgroup, then for all $h \in H$ and $k \in K$ the order of $hk$ divides $|H| \cdot |K|$.
@@ -526,7 +534,7 @@ The two sets differ: $(1\,2\,4)$ sends $1$ to $2$ and $4$ to $1$, so it lies in 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.07 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.07 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 7.** True or false? Give a proof or a witness for each.
 
 (a) If $G = HK$ for subgroups $H$ and $K$, then $H$ and $K$ permute.
@@ -543,7 +551,7 @@ The two sets differ: $(1\,2\,4)$ sends $1$ to $2$ and $4$ to $1$, so it lies in 
 
 $$e,\ (2\,3),\ (1\,3),\ (1\,3)(2\,3) = (1\,3\,2),\ (1\,2),\ (1\,2)(2\,3) = (1\,2\,3),\ (1\,2)(1\,3) = (1\,3\,2),\ (1\,2)(1\,3)(2\,3) = (1\,3),$$
 
-which between them give all six elements of $S_3$. So $S_3 = HKL$. But no two of $H$, $K$, $L$ permute: they are distinct subgroups of order $2$, and by [[grp.cosets.eg-products-in-s3]] the product of two of them has $4$ elements and is not a subgroup. A more degenerate witness: $L = G$ and $H$, $K$ any two subgroups that do not permute. $S_3$ is the smallest group with a witness, since in an abelian group any two subgroups permute.
+which between them give all six elements of $S_3$. So $S_3 = HKL$. But no two of $H$, $K$, $L$ permute: they are distinct subgroups of order $2$, and by [[grp.cosets.eg-products-in-s3]] the product of two of them has $4$ elements and is not a subgroup. A more degenerate witness: $L = G$ and $H$, $K$ any two subgroups that do not permute. $S_3$ is the smallest group with a witness: in an abelian group any two subgroups permute, and every group of order at most $5$ is abelian ([[grp.classification.order-up-to-7]]).
 
 So the argument of (a) does not extend. Inverting $G = HKL$ gives only $G = LKH$, which says nothing about a pair.
 
@@ -553,7 +561,7 @@ So the argument of (a) does not extend. Inverting $G = HKL$ gives only $G = LKH$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims that in a finite group the product of two subgroups is always a subgroup. Exactly one step is wrong. Which, and why?
 
 > Let $H$ and $K$ be subgroups of a finite group $G$.
@@ -571,7 +579,7 @@ So the argument of (a) does not extend. Inverting $G = HKL$ gives only $G = LKH$
 
 Step (4) assumes that $k$ and $h'$ commute, and nothing in the hypotheses says so. The other steps are sound: (6) is the subgroup test for finite subsets ([[grp.foundations.finite-subgroup-test]]). The claim is false: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$, take $x = e (1\,3)$ and $y = (1\,2) e$; then $xy = (1\,3)(1\,2) = (1\,2\,3)$, which is not in $HK = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$.
 
-What step (4) needs is weaker than commuting: that $kh'$ can be written as $h''k''$ for some $h'' \in H$ and $k'' \in K$, that is, $KH \subseteq HK$. With that in place of (4), the argument becomes Proof B of [[grp.cosets.product-is-subgroup]].
+What step (4) needs is weaker than commuting: that $kh'$ can be written as $h''k''$ for some $h'' \in H$ and $k'' \in K$, that is, $KH \subseteq HK$. With that in place of (4), step (5) becomes $xy = h(h''k'')k' = (hh'')(k''k') \in HK$, and the argument proves that $KH \subseteq HK$ makes $HK$ a subgroup when $G$ is finite, which is (b) implies (a) of [[grp.cosets.product-is-subgroup]] for finite groups. Proof B of that theorem proves the same in every group by testing $xy^{-1}$ in place of $xy$, so that it needs no finiteness; Proof A reaches it through the computation $(HK)(HK) = H(KH)K \subseteq HK$, which is the repaired steps (3) to (5) done for whole sets.
 
 **Techniques.** None from the registry. Each step is tested against the hypotheses, and the failing step is confirmed by a witness.
 
@@ -579,13 +587,13 @@ What step (4) needs is weaker than commuting: that $kh'$ can be written as $h''k
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.09 form=order-lines marking=rule level=2 check=none -->
-**Exercise 9.** The lines below, put in the right order, prove that for any subgroups $H$ and $K$ of any group, the rule $\varphi(h(H \cap K)) = hK$ is a bijection from the left cosets of $H \cap K$ in $H$ to the set $X$ of left cosets of $K$ contained in $HK$. Two lines do not belong to the proof. Give the order and name the lines that do not belong.
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.09 form=order-lines marking=rule level=2 check=attacked -->
+**Exercise 9.** The lines below, put in the right order, prove that for any subgroups $H$ and $K$ of any group, the left cosets of $H \cap K$ in $H$ are in one-to-one correspondence with the set $X$ of left cosets of $K$ contained in $HK$. Two lines do not belong to the proof. Give the order and name the lines that do not belong.
 
 - **A.** To compare two values of $\varphi$, let $h, h' \in H$. Then $hK = h'K$ if and only if $h^{-1} h' \in K$.
 - **B.** Since $h^{-1} h'$ lies in $H$ in any case, the condition of the line before holds if and only if $h^{-1} h' \in H \cap K$, that is, if and only if $h(H \cap K) = h'(H \cap K)$.
 - **C.** Read from right to left, the equivalence just obtained says that $\varphi$ is well defined; read from left to right, it says that $\varphi$ is injective.
-- **D.** For $h \in H$ the coset $hK$ lies in $HK$, because each of its elements $hk$ does. So the rule $\varphi(h(H \cap K)) = hK$ sends cosets of $H \cap K$ in $H$ into $X$.
+- **D.** Define $\varphi$ on the left cosets of $H \cap K$ in $H$ by the rule $\varphi(h(H \cap K)) = hK$. For $h \in H$ the coset $hK$ lies in $HK$, because each of its elements $hk$ does; so every value the rule gives lies in $X$.
 - **E.** Finally, let $C \in X$. It contains some element $hk$ of $HK$, and the left coset of $K$ containing $hk$ is $hK$, so $C = \varphi(h(H \cap K))$. So $\varphi$, already shown to be injective, is onto $X$.
 - **F.** Since $HK$ is a subgroup containing $K$, the left cosets of $K$ in $HK$ partition it.
 - **G.** $hK = h'K$ if and only if $h h'^{-1} \in K$.
@@ -595,7 +603,7 @@ What step (4) needs is weaker than commuting: that $kh'$ can be written as $h''k
 
 **Answer.** D, A, B, C, E. Lines F and G do not belong.
 
-D comes first, because it defines $\varphi$ and every other line of the proof uses it. A starts the comparison of two values and needs $\varphi$; B starts from the condition A reaches; C reads off the equivalence of B; E says "already shown to be injective", so it follows C. Line F assumes that $HK$ is a subgroup, which is false in general and not needed: the cosets of $K$ partition all of $G$, so those inside $HK$ are disjoint anyway. Line G is wrong: $hh'^{-1} \in K$ is the criterion for the right cosets $Kh$ and $Kh'$ to be equal, not the left cosets ([[grp.cosets.coset-equality]]).
+D comes first, because it defines $\varphi$, which the statement does not name and which A, C and E use. A starts the comparison of two values and needs $\varphi$; B starts from the condition A reaches; C reads off the equivalence of B; E says "already shown to be injective", so it follows C. Line F assumes that $HK$ is a subgroup, which is false in general and not needed: the cosets of $K$ partition all of $G$, so those inside $HK$ are disjoint anyway. Line G is wrong: $hh'^{-1} \in K$ is the criterion for the right cosets $Kh$ and $Kh'$ to be equal, not the left cosets ([[grp.cosets.coset-equality]]).
 
 **Techniques.** [[tech.fibres-are-cosets]], [[tech.turn-coset-equality-into-membership]].
 
@@ -603,7 +611,7 @@ D comes first, because it defines $\varphi$ and every other line of the proof us
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Say that the product $HK$ has *unique factorisation* if every element of $HK$ is $hk$ for exactly one pair $(h, k) \in H \times K$.
 
 (a) Prove that $HK$ has unique factorisation if and only if $H \cap K = \lbrace e \rbrace$.
@@ -626,7 +634,7 @@ Both parts can also be read off [[grp.cosets.product-fibres]]: each element of $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.11 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.11 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 11.** Let $G$ be a finite group and $S$, $T$ subsets of $G$.
 
 (a) Prove that if $|S| + |T| > |G|$ then $ST = G$.
@@ -645,7 +653,7 @@ Both parts can also be read off [[grp.cosets.product-fibres]]: each element of $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** (a) A group $G$ of order $36$ has subgroups $H$ of order $12$ and $K$ of order $18$. Find $|H \cap K|$ and $|HK|$.
 (b) A group of order $24$ has subgroups $H$ of order $8$ and $K$ of order $12$. Find $|H \cap K|$ and $|HK|$, and identify $H \cap K$ when the group is $S_4$ and $K = A_4$.
 
@@ -666,12 +674,12 @@ Neither part needs to know whether such a group exists; both do, for instance th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.13 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.13 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 13.** Let $p$ be a prime.
 
 (a) Let $G$ have order $pm$ with $m < p$. Prove that $G$ has at most one subgroup of order $p$.
 (b) Let $G$ have order $p^2$ and let $P$ and $Q$ be distinct subgroups of order $p$. Prove that $G = PQ$.
-(c) Show by an example that (a) fails without the hypothesis $m < p$.
+(c) Is the hypothesis $m < p$ needed in (a)? Prove your answer.
 
 <details>
 <summary>Solution</summary>
@@ -682,7 +690,7 @@ First, two distinct subgroups $P$ and $Q$ of order $p$ meet only in $e$. Their i
 
 (b) Here $|PQ| = p^2 = |G|$, so the subset $PQ$ is all of $G$.
 
-(c) $S_3$ has order $6 = 2 \cdot 3$, so $p = 2$ and $m = 3 > p$, and it has three subgroups of order $2$.
+(c) Yes. $S_3$ has order $6 = 2 \cdot 3$, so with $p = 2$ it has the form $pm$ with $m = 3 > p$, and it has three subgroups of order $2$, generated by the three transpositions. So the conclusion of (a) fails once $m < p$ is dropped.
 
 **Techniques.** [[tech.drop-a-hypothesis]], in (c). Parts (a) and (b) use no registered technique: they bound the size of a product set by the size of the group.
 
@@ -690,7 +698,7 @@ First, two distinct subgroups $P$ and $Q$ of order $p$ meet only in $e$. Their i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $n \ge 2$, let $S$ be the subgroup of $S_n$ of permutations fixing $n$, and let $C$ be the subgroup generated by the $n$-cycle $c = (1\,2\,\cdots\,n)$. Prove that $S_n = SC = CS$, and that every permutation in $S_n$ is $\tau c^k$ for exactly one $\tau \in S$ and one $k$ with $0 \le k \le n - 1$.
 
 <details>
@@ -704,11 +712,11 @@ The factors of a given $\sigma$ can be found directly: $\tau = \sigma c^{-k}$ mu
 
 **Techniques.** [[tech.compare-sizes-to-force-equality]].
 
-**Where else.** The same count gives $A_5 = A_4 C_5$ in [[grp.cosets.eg-a5-as-a-product]], and exact factorisations of this kind are the complements of [[grp.products.complement]] when one factor is normal. Here neither factor is normal when $n \ge 3$.
+**Where else.** The same count gives $A_5 = A_4 C_5$ in [[grp.cosets.eg-a5-as-a-product]], and exact factorisations of this kind are the complements of [[grp.products.complement]] when one factor is normal. Here $S$ is not normal when $n \ge 3$, since conjugating it by $(n-1\ n)$ gives the permutations fixing $n - 1$. For $n = 3$ the factor $C$ is $A_3$, which is normal in $S_3$, so $S_3 = SC$ is a semidirect product; for $n \ge 4$ neither factor is normal.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.15 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.15 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 15.** (a) Show that every two subgroups of the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ permute.
 (b) List all pairs of distinct subgroups of $D_4$ that do not permute.
 
@@ -727,7 +735,7 @@ The factors of a given $\sigma$ can be found directly: $\tau = \sigma c^{-k}$ mu
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $H$, $K$ and $L$ be subgroups of $G$ with $HK = KH$ and $HL = LH$. Let $J$ be the join of $K$ and $L$. Prove that $HJ = JH$.
 
 <details>
@@ -745,7 +753,7 @@ and $x_1' j \in J$. This proves the claim, and the claim says $HJ \subseteq JH$.
 
 For the other inclusion, take inverses: by the rules of [[grp.cosets.product-set]], $(HJ)^{-1} = JH$ and $(JH)^{-1} = HJ$, so $HJ \subseteq JH$ gives $JH \subseteq HJ$. Hence $HJ = JH$. $\blacksquare$
 
-So the subgroups that permute with a fixed $H$ are closed under joins.
+So the subgroups that permute with a fixed $H$ are closed under joins of two subgroups. The same induction, with each $x_t$ taken from any member of a family of subgroups that each permute with $H$, shows that they are closed under joins of any family, because every element of a join is a finite word.
 
 **Techniques.** [[tech.induct-on-word-length]].
 
@@ -753,7 +761,7 @@ So the subgroups that permute with a fixed $H$ are closed under joins.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $G$ be a finite group with subgroups $H$ and $K$ whose indices $m = [G:H]$ and $n = [G:K]$ have no common factor greater than $1$. Prove that $[G : H \cap K] = mn$ and $G = HK$.
 
 <details>
@@ -777,13 +785,12 @@ So $[G : H \cap K] \le mn$. With the first bound, $[G : H \cap K] = mn$, and the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.18 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.18 form=explore marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $n \ge 3$. In $D_n$ the elements $s r^a$, for $a = 0, \dots, n-1$, are the $n$ reflections. For $a \ne b$ put $H = \lbrace e, s r^a \rbrace$ and $K = \lbrace e, s r^b \rbrace$.
 
 (a) Compute $HK$ and $KH$.
-(b) Tabulate, for $n = 3, 4, 5, 6$, which pairs $a \ne b$ make $HK$ a subgroup.
-(c) Conjecture a rule, and prove it.
-(d) Describe the rule geometrically, for $D_n$ as the symmetries of a regular $n$-gon.
+(b) For which $n$ and which pairs $a \ne b$ is $HK$ a subgroup? Prove your answer.
+(c) Describe your answer to (b) geometrically, for $D_n$ as the symmetries of a regular $n$-gon.
 
 <details>
 <summary>Solution</summary>
@@ -792,13 +799,13 @@ So $[G : H \cap K] \le mn$. With the first bound, $[G : H \cap K] = mn$, and the
 
 $$HK = \lbrace e,\ s r^a,\ s r^b,\ r^{b-a} \rbrace, \qquad KH = \lbrace e,\ s r^a,\ s r^b,\ r^{a-b} \rbrace .$$
 
-(b) By [[grp.cosets.product-is-subgroup]], $HK$ is a subgroup exactly when $HK = KH$, that is, when $r^{b-a} = r^{a-b}$. For $n = 3$ and $n = 5$ no pair works. For $n = 4$ the pairs with $b - a \equiv 2$ work (two pairs: $\lbrace 0, 2 \rbrace$ and $\lbrace 1, 3 \rbrace$). For $n = 6$ the pairs with $b - a \equiv 3$ work (three pairs).
+(b) *Answer.* $HK$ is a subgroup if and only if $n$ is even and $b - a \equiv n/2 \pmod n$.
 
-(c) *Conjecture.* $HK$ is a subgroup if and only if $n$ is even and $b - a \equiv n/2 \pmod n$.
+*Finding it.* By [[grp.cosets.product-is-subgroup]], $HK$ is a subgroup exactly when $HK = KH$, that is, when $r^{b-a} = r^{a-b}$. A table of small cases suggests the rule. For $n = 3$ and $n = 5$ no pair works. For $n = 4$ the pairs with $b - a \equiv 2$ work (two pairs: $\lbrace 0, 2 \rbrace$ and $\lbrace 1, 3 \rbrace$). For $n = 6$ the pairs with $b - a \equiv 3$ work (three pairs). So the guess is the rule stated in the answer.
 
 *Proof.* $r^{b-a} = r^{a-b}$ holds if and only if $r^{2(b-a)} = e$, that is, since $r$ has order $n$, if and only if $n$ divides $2(b - a)$. Since $a \ne b$ we may take $0 < b - a < n$ after reducing modulo $n$, so $0 < 2(b - a) < 2n$, and $n$ divides $2(b-a)$ exactly when $2(b - a) = n$. That needs $n$ even and $b - a = n/2$. When it holds, $HK = \lbrace e, r^{n/2}, s r^a, s r^{a + n/2} \rbrace$, a four-group. $\blacksquare$
 
-(d) The reflection $s r^a$ is the reflection in a line through the centre, and the lines of $s r^a$ and $s r^b$ make an angle of $(b - a)\pi / n$ (modulo $\pi$). The rule says: two reflection subgroups permute exactly when their mirror lines are perpendicular. Then the product of the two reflections is the half turn, which commutes with both.
+(c) The reflection $s r^a$ is the reflection in a line through the centre, and the lines of $s r^a$ and $s r^b$ make an angle of $(b - a)\pi / n$ (modulo $\pi$). The rule says: two reflection subgroups permute exactly when their mirror lines are perpendicular. Then the product of the two reflections is the half turn, which commutes with both.
 
 *What else a reader might find.* The join of $H$ and $K$ is generated by $s r^a$ and $r^{b-a}$, so it is a dihedral group of order $2n / d$, where $d$ is the greatest common divisor of $n$ and $b - a$. The product set $HK$ has $4$ elements, so it equals the join only when $2n/d = 4$, which is the rule again.
 
@@ -808,7 +815,7 @@ $$HK = \lbrace e,\ s r^a,\ s r^b,\ r^{b-a} \rbrace, \qquad KH = \lbrace e,\ s r^
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.19 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.product-of-subgroups.19 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 19.** Is there a formula for $|HKL|$, for finite subgroups $H$, $K$, $L$, like the formula for $|HK|$?
 
 (a) Compute $|HKL|$ for three distinct subgroups of order $2$ in each of $V_4$, $S_3$, and $C_2 \times C_2 \times C_2$ (in the last, take the subgroups generated by three elements no one of which is the product of the other two).
@@ -877,8 +884,20 @@ Exercises 1, 3, 4, 6, 8, 10, 11, 12 and 17 use none of the registered techniques
 
 ## Check record
 
-**Attack.** None yet. No second agent has read this lesson, so no unit is marked `attacked`, and the front matter records no objections.
+**Attack, round 1 (4 December 2026).** A second agent, given only the lesson text, re-derived every unit, recomputed the permutation products, both examples in $S_3$ and $S_4$, $A_5 = AC = CA$, and the answers to Exercises 5, 7, 15(b) and 18 (for $n = 3, \dots, 8$) with its own scripts, and found the other units sound. Every unit is now marked `attacked`. It raised eleven objections: 2 errors, 1 gap, 1 unclear point and 7 nits. All are fixed; none is open.
 
-**Script.** `checks/product_of_subgroups.py` is plain Python with its own right-to-left composition of permutations, and recomputes every permutation product in the lesson. It asserts the concrete claims of the pair (both product sets, their inverses, the four products computed by hand, and the square of $(1\,3\,2)$); of the examples (the six subgroups of $S_3$ and which pairs permute; the three factorisations of $S_4$ with the elements of $D$; $A_5 = A_4 C$); of the witnesses to all six false statements; and the answers to Exercises 1, 2, 4, 5, 6, 7, 8, 11, 12, 13, 15 and 19. It also asserts instances only, which do not earn the mark `script`: the lemma on products, both parts of the product formula, the five equivalent conditions and the join, the bound on intersections and the factorisation criterion, for all $900$ ordered pairs of subgroups of $S_4$; statement 1 of the theorem on permuting families for every pairwise permuting triple of subgroups of $S_4$; part (a) of Exercise 6 for all pairs in $S_4$ whose product is a subgroup; Exercise 11 for all pairs of subsets of $S_3$; Exercise 14 for $n = 3, 4, 5$; Exercises 16 and 17 for all relevant subgroups of $S_4$; and the rule of Exercise 18, with the order of the join, for $n = 3, \dots, 12$.
+1. *Error*, x.grp.cosets.product-of-subgroups.14. The solution said that neither factor of $S_n = SC$ is normal when $n \ge 3$; for $n = 3$, $C = A_3$ is normal in $S_3$. Fixed: the solution now says that $S$ is never normal for $n \ge 3$ (conjugating by $(n-1\ n)$ moves it), that for $n = 3$ the factor $C = A_3$ is normal and $S_3 = SC$ is a semidirect product, and that for $n \ge 4$ neither factor is normal. The script asserts these for $n = 3, 4, 5$.
+2. *Error*, x.grp.cosets.product-of-subgroups.09. The statement defined $\varphi$ itself, so line D was not needed first and the order A, B, C, D, E was also a valid proof, while the answer key accepted only D, A, B, C, E. Fixed: the statement no longer names $\varphi$ (it asks for a one-to-one correspondence), and line D now defines $\varphi$; since A, C and E use $\varphi$, and A, B, C, E are chained by "the line before", "the equivalence just obtained" and "already shown to be injective", the order D, A, B, C, E is the only one.
+3. *Gap*, x.grp.cosets.product-of-subgroups.07. "$S_3$ is the smallest group with a witness" needed that every group of order at most $5$ is abelian. Fixed: the solution now says so, citing [[grp.classification.order-up-to-7]], as Exercise 2 does.
+4. *Unclear*, x.grp.cosets.product-of-subgroups.08. The repaired argument was said to "become Proof B" of the theorem on when $HK$ is a subgroup, but it tests $xy$ and uses the finite-subset test, so it proves (b) implies (a) only for finite $G$. Fixed: the solution now says exactly that, and how Proof B (testing $xy^{-1}$) and Proof A (the computation $(HK)(HK) = H(KH)K$) relate to it.
+5. *Nit*, x.grp.cosets.product-of-subgroups.13 and x.grp.cosets.product-of-subgroups.18. The statements described the move of the technique the solution tags: 13(c) asked for an example showing that (a) fails without $m < p$, and 18 asked to tabulate cases and conjecture a rule. Fixed: 13(c) now asks "Is the hypothesis $m < p$ needed in (a)? Prove your answer", and Exercise 18 now asks for which $n$ and which pairs $HK$ is a subgroup, with a proof, and for a geometric description; parts (b)-(d) became (b)-(c), and the solution still finds the rule from a table of small cases.
+6. *Nit*, front matter `assumes` (affecting x.grp.cosets.product-of-subgroups.02, x.grp.cosets.product-of-subgroups.07, x.grp.cosets.product-of-subgroups.08, grp.cosets.false-product-size-divides-means-subgroup and grp.cosets.product-set.proof-unwind-the-definitions). The ids [[grp.foundations.finite-subgroup-test]], [[grp.classification.order-up-to-7]] and [[grp.foundations.group]] were cited but not assumed. Fixed: all three are added to `assumes`, each with the place it is used.
+7. *Nit*, x.grp.cosets.product-of-subgroups.04. "The groups are infinite, so part 2 does not apply": part 2 asks that $H$ and $K$ be finite. Fixed: "The subgroups $H$ and $K$ are infinite".
+8. *Nit*, grp.cosets.false-product-formula-for-subsets. The false formula divided by $|S \cap T|$, which is $0$ for disjoint subsets. Fixed: the statement is now $|ST| \cdot |S \cap T| = |S| \cdot |T|$, with a sentence on the disjoint case and on why the witness ($S \cap T$ non-empty) refutes the form with division too. The script asserts the new numbers.
+9. *Nit*, grp.cosets.false-product-size-divides-means-subgroup. "The only small group" was vague. Fixed: "the only group of order less than $8$ in which products of two subgroups fail to be subgroups", matching the witness paragraph.
+10. *Nit*, x.grp.cosets.product-of-subgroups.16. The closing line claimed closure under joins, while only joins of two subgroups were proved. Fixed: the line now says joins of two subgroups, and explains why the same induction gives joins of any family (every element of a join is a finite word).
+11. *Nit*, grp.cosets.eg-products-in-s3. The case analysis omitted $A_3 A_3$. Fixed: it now says $XX = X$ for every subgroup $X$, by rule 3 of [[grp.cosets.product-set]]; the script asserts this for all six subgroups.
+
+**Script.** `checks/product_of_subgroups.py` is plain Python with its own right-to-left composition of permutations, and recomputes every permutation product in the lesson. It asserts the concrete claims of the pair (both product sets, their inverses, the four products computed by hand, and the square of $(1\,3\,2)$); of the examples (the six subgroups of $S_3$ and which pairs permute; the three factorisations of $S_4$ with the elements of $D$; $A_5 = A_4 C$); of the witnesses to all six false statements; and the answers to Exercises 1, 2, 4, 5, 6, 7, 8, 11, 12, 13, 15 and 19. After the attack it also asserts that $S$ is not normal in $S_n$ and that $C$ is normal only for $n = 3$, for $n = 3, 4, 5$ (Exercise 14). It also asserts instances only, which do not earn the mark `script`: the lemma on products, both parts of the product formula, the five equivalent conditions and the join, the bound on intersections and the factorisation criterion, for all $900$ ordered pairs of subgroups of $S_4$; statement 1 of the theorem on permuting families for every pairwise permuting triple of subgroups of $S_4$; part (a) of Exercise 6 for all pairs in $S_4$ whose product is a subgroup; Exercise 11 for all pairs of subsets of $S_3$; Exercise 14 for $n = 3, 4, 5$; Exercises 16 and 17 for all relevant subgroups of $S_4$; and the rule of Exercise 18, with the order of the join, for $n = 3, \dots, 12$.
 
 **Settled by script.** The question whether $G = HKL$ forces $H$, $K$, $L$ to permute in pairs was settled by searching all triples of subgroups of $S_3$ and $S_4$; the three subgroups of order $2$ of $S_3$ are the witness given in Exercise 7.

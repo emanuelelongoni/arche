@@ -232,12 +232,31 @@ assert t[0] != 0  # faithful
 assert stab(C2, 2, on_pt) == C2
 assert 0 not in {g[2] for g in C2}
 done("grp.actions.false-abelian-faithful-is-free")
+# the remark after grp.actions.regular-criteria (instance, not a mark): without transitivity, a trivial
+# stabiliser at one point does not make the action free
+assert stab(C2, 0, on_pt) == fs(e3) and stab(C2, 2, on_pt) != fs(e3)
 
 # --- grp.actions.false-normal-subgroup-of-transitive-is-transitive -------------------------------
 assert is_transitive(C4, corners, on_pt) and is_free(C4, corners, on_pt, e4)
 N = fs(e4, r2)
 assert all(frozenset(mul(g, h, inv(g)) for h in N) == N for g in C4)
 assert orbits(N, corners, on_pt) == {fs(0, 2), fs(1, 3)}
+# the statement can hold for an action that is not primitive: A_5 acting on itself by left multiplication
+A5 = closure([P("(1 2 3)", 5), P("(1 2 3 4 5)", 5)], 5)
+assert len(A5) == 60
+e5 = ident(5)
+left = lambda g, x: mul(g, x)
+assert is_transitive(A5, list(A5), left) and is_free(A5, list(A5), left, e5)
+# A_5 is simple: the normal closure of every non-identity element is all of A_5
+for g in A5:
+    if g != e5:
+        assert closure([mul(k, g, inv(k)) for k in A5], 5) == A5
+# so its only non-trivial normal subgroup is A_5, which is transitive; and the left cosets of a subgroup of
+# order 2 form 30 blocks of size 2, carried to one another by every element
+H2 = fs(e5, P("(1 2)(3 4)", 5))
+blocks = {frozenset(mul(x, h) for h in H2) for x in A5}
+assert len(blocks) == 30 and all(len(B) == 2 for B in blocks)
+assert all(frozenset(mul(g, b) for b in B) in blocks for g in A5 for B in blocks)
 done("grp.actions.false-normal-subgroup-of-transitive-is-transitive")
 
 # --- grp.actions.false-equal-sizes-means-regular ------------------------------------------------
@@ -461,6 +480,16 @@ for h in G4s:
         assert mul(h, n_, inv(h))[3] == h[n_[3]]
 h12 = P("(1 2)", 4)
 assert mul(h12, P("(1 4)(2 3)", 4), inv(h12)) == P("(2 4)(1 3)", 4)
+# the remark on faithfulness: G = C2 x C2 acting on two points through its first factor
+GK = [(i, j) for i in (0, 1) for j in (0, 1)]
+actK = lambda g, x: (x + g[0]) % 2
+NK = [(0, 0), (1, 0)]
+assert is_transitive(GK, [0, 1], actK) and is_free(NK, [0, 1], actK, (0, 0))
+assert {actK(g, 0) for g in GK if g[0] == 0} == {0} and len(GK) == 4
+# the holomorph of C2, the normaliser in S_2 of the regular copy of C2, has order 2 < 4
+S2 = list(permutations(range(2)))
+regC2 = {ident(2), (1, 0)}
+assert len([g for g in S2 if {mul(g, n_, inv(g)) for n_ in regC2} == regC2]) == 2
 done("x.grp.actions.transitive-and-regular.16")
 
 # --- x.grp.actions.transitive-and-regular.17 -------------------------------------------------
@@ -502,4 +531,10 @@ assert sp.expand(prod_[0, 1] + prod_[1, 0]) == 0 and sp.expand(prod_[0, 0] - pro
 Minv = sp.simplify(Mv.inv())
 assert sp.simplify(Minv[0, 0] - Minv[1, 1]) == 0 and sp.simplify(Minv[0, 1] + Minv[1, 0]) == 0
 assert sp.Matrix([[1, bb], [0, dd2]]).det() == dd2
-print("instances asserted: Exercises 3, 4, 8, 10, 11, 13")
+# instance (not a mark) for the comparison after Proof B of grp.actions.normal-subgroup-orbits-equal-size:
+# in D4 on the corners, W = {e, r^2, s, r^2 s} is normal and its stabilisers of corners 1 and 2 are not conjugate in W
+W = fs(e4, r2, s, r2s)
+assert all(frozenset(mul(g, w, inv(g)) for w in W) == W for g in D4)
+assert stab(W, 0, on_pt) == fs(e4, s) and stab(W, 1, on_pt) == fs(e4, r2s)
+assert all(frozenset(mul(w, k, inv(w)) for k in stab(W, 0, on_pt)) != stab(W, 1, on_pt) for w in W)
+print("instances asserted: Exercises 3, 4, 8, 10, 11, 13; remarks after grp.actions.regular-criteria and Proof B of grp.actions.normal-subgroup-orbits-equal-size")

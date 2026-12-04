@@ -404,6 +404,12 @@ for X in ([1], [1, 2]):
             R = set(R)
             if is_reflexive(X, R) and is_symmetric(X, R):
                 assert is_transitive(X, R)
+# the steps each witness breaks
+assert (1, 2) in path and cls(X3, path, 1) != cls(X3, path, 2)                         # 1 => 2
+assert cls(X3, path, 1) & cls(X3, path, 3) == {2} and (1, 3) not in path              # 3 => 1
+assert (1, 2) in LE and cls([1, 2], LE, 1) != cls([1, 2], LE, 2)                     # 1 => 2
+assert cls([1, 2], LE, 2) & cls([1, 2], LE, 1) == {2} and (2, 1) not in LE          # 3 => 1, x = 2, y = 1
+assert cls(["a"], set(), "a") == frozenset()                                          # 2 => 3 and covering
 done("grp.order.false-two-axioms-give-classes")
 
 # --- x.grp.order.equivalence-and-partition.01 --------------------------------------
@@ -443,7 +449,7 @@ for G in (S3, D4):
     assert props(subs, iso) == (True, True, True)
     assert props(subs, incl) == (True, False, True)
 assert 2 in C4.cyclic(1) and 1 not in C4.cyclic(2)
-done("x.grp.order.equivalence-and-partition.01")
+done("x.grp.order.equivalence-and-partition.01 (witnesses, and instances in S_3 and D_4 and on a window of Z)")
 
 # --- x.grp.order.equivalence-and-partition.02 --------------------------------------
 r2 = compose(r, r)
@@ -466,11 +472,11 @@ done("x.grp.order.equivalence-and-partition.02")
 
 # --- x.grp.order.equivalence-and-partition.05 --------------------------------------
 assert props([1], set()) == (False, True, True)            # (b): symmetric and antisymmetric, not equality
-done("x.grp.order.equivalence-and-partition.05")
+done("x.grp.order.equivalence-and-partition.05 (the witness in (b) only)")
 
 # --- x.grp.order.equivalence-and-partition.06 --------------------------------------
 smallest = {}
-for n in (1, 2, 3):
+for n in (0, 1, 2, 3):
     X = list(range(n))
     allpairs = [(a, b) for a in X for b in X]
     for k in range(len(allpairs) + 1):
@@ -478,12 +484,13 @@ for n in (1, 2, 3):
             pr = props(X, set(R))
             smallest.setdefault(pr, n)
 assert len(smallest) == 8
-assert {pr for pr, n in smallest.items() if n == 1} == {(True, True, True), (False, True, True)}
+assert {pr for pr, n in smallest.items() if n == 0} == {(True, True, True)}      # the empty relation on the empty set
+assert {pr for pr, n in smallest.items() if n == 1} == {(False, True, True)}
 assert {pr for pr, n in smallest.items() if n == 2} == {(True, False, True), (False, False, True), (False, True, False)}
 assert {pr for pr, n in smallest.items() if n == 3} == {(True, True, False), (True, False, False), (False, False, False)}
 # the witnesses given in the solution
 W = {
-    (True, True, True): ([0], {(0, 0)}),
+    (True, True, True): ([], set()),
     (False, True, True): ([0], set()),
     (True, False, True): ([0, 1], {(0, 0), (1, 1), (0, 1)}),
     (False, False, True): ([0, 1], {(0, 1)}),
@@ -534,7 +541,7 @@ double_transpositions = [g for g in S4.elements if cycle_type(g) == (2, 2)]
 assert len(double_transpositions) == 3
 assert {frozenset(frozenset(b) for b in p) for p in pairings} == \
     {frozenset(frozenset([i, g[i - 1]]) for i in range(1, 5)) for g in double_transpositions}
-done("x.grp.order.equivalence-and-partition.07")
+done("x.grp.order.equivalence-and-partition.07 ((a)-(c) in full, the formula of (d) for n <= 6)")
 
 # --- x.grp.order.equivalence-and-partition.11 --------------------------------------
 A_R, B_R = from_blocks([[1, 2], [3]]), from_blocks([[1], [2, 3]])
@@ -545,11 +552,19 @@ assert props(X3, A_R & B_R) == (True, True, True)
 # restriction and product
 Yr = [1, 2]
 assert props(Yr, {(x, y) for (x, y) in U if x in Yr and y in Yr}) == (True, True, True)
+# (d) for an equivalence relation: classes of the restriction are the non-empty [x] n Y, x in X
+for Rr in (A_R, B_R):
+    for k in range(4):
+        for Yd in combinations(X3, k):
+            restr = {(x, y) for (x, y) in Rr if x in Yd and y in Yd}
+            assert all(props(list(Yd), restr))
+            want = {frozenset(y for y in Yd if (x, y) in Rr) for x in X3} - {frozenset()}
+            assert blocks_of(list(Yd), restr) == want
 XY = list(product(X3, X3))
 prodrel = {((a, b), (c, d)) for (a, c) in A_R for (b, d) in B_R}
 assert props(XY, prodrel) == (True, True, True)
 assert blocks_of(XY, prodrel) == {frozenset(product(p, q)) for p in ({1, 2}, {3}) for q in ({1}, {2, 3})}
-done("x.grp.order.equivalence-and-partition.11")
+done("x.grp.order.equivalence-and-partition.11 (witnesses, and instances on a three-point set)")
 
 # --- x.grp.order.equivalence-and-partition.12 (instances) ---------------------------
 rel_of = lambda G, Sset: {(x, y) for x in G.elements for y in G.elements if G.mul(G.inv[x], y) in Sset}
@@ -579,7 +594,7 @@ ZZ = list(range(-40, 41))
 RZ = {(x, x + 4) for x in ZZ if x + 4 in ZZ} | {(x, x + 6) for x in ZZ if x + 6 in ZZ}
 assert blocks_of(ZZ, zigzag_relation(ZZ, RZ)) == {frozenset(x for x in ZZ if x % 2 == 0),
                                                   frozenset(x for x in ZZ if x % 2 == 1)}
-done("x.grp.order.equivalence-and-partition.13")
+done("x.grp.order.equivalence-and-partition.13 ((a), (b) in full, (c) on a window of Z)")
 
 # --- x.grp.order.equivalence-and-partition.15 (instances) ---------------------------
 for G in (S3, D4, Q8, cyclic_group(8), cyclic_group(12), product_group(2, 4), sym(4)):
@@ -653,6 +668,13 @@ conj_cl = classes_of(list(D4subs), lambda A, B: any(frozenset(D4.mul(D4.mul(g, a
 assert sorted(len(c) for c in conj_cl) == [1, 1, 1, 1, 1, 1, 2, 2]
 assert frozenset([frozenset([D4.e, s]), frozenset([D4.e, compose(r2, s)])]) in conj_cl
 assert frozenset([frozenset([D4.e, compose(r, s)]), frozenset([D4.e, compose(r3, s)])]) in conj_cl
+assert all(frozenset([A]) in conj_cl for A in (frozenset([D4.e]), frozenset([D4.e, r2]), cyclic4, V_s, V_rs,
+                                                frozenset(D4.elements)))
+iso_D4 = classes_of(list(D4subs), lambda A, B: isomorphic_small(A, B, D4))
+assert frozenset([V_s, V_rs]) in iso_D4 and frozenset([cyclic4]) in iso_D4
+assert sorted(len(c) for c in iso_D4) == [1, 1, 1, 2, 5]
+assert frozenset(order2) in iso_D4 and frozenset([frozenset([D4.e])]) in iso_D4
+assert frozenset([frozenset(D4.elements)]) in iso_D4
 done("x.grp.order.equivalence-and-partition.18")
 
 
@@ -697,4 +719,40 @@ assert not any((0, 1) in G24.cyclic(z) and (1, 1) in G24.cyclic(z) for z in G24.
 assert neg(ONE) in Q8.cyclic(I) and neg(ONE) in Q8.cyclic(J)
 assert not any(I in Q8.cyclic(z) and J in Q8.cyclic(z) for z in Q8.elements)
 assert sorted(len(A) for A in maximal_cyclic(D4)) == [2, 2, 2, 2, 4]
-done("x.grp.order.equivalence-and-partition.19")
+done("x.grp.order.equivalence-and-partition.19 ((b) in full, the criterion of (c) in nine groups)")
+
+# --- x.grp.order.equivalence-and-partition.03 (the witness) -------------------------
+C3w = cyclic_group(3)
+Ew = from_blocks([[0], [1, 2]])
+assert all(props(C3w.elements, Ew)) and C3w.is_subgroup(frozenset([0]))       # the class of e is the subgroup {e}
+assert (1, 2) in Ew and C3w.mul(C3w.inv[1], 2) not in {0}                    # a ~ a^2, a^-1 a^2 = a not in H
+assert not any({1, 2} <= left_coset(C3w, x, frozenset([0])) for x in C3w.elements)
+assert (C3w.mul(2, 1), C3w.mul(2, 2)) == (0, 1) and (0, 1) not in Ew          # step (2) at x = a, y = a^2 gives e ~ a
+done("x.grp.order.equivalence-and-partition.03 (the witness only)")
+
+# --- x.grp.order.equivalence-and-partition.04 (instances) ---------------------------
+for n in (0, 1, 2, 3):
+    X = list(range(n))
+    allpairs = [(a, b) for a in X for b in X]
+    for k in range(len(allpairs) + 1):
+        for R in combinations(allpairs, k):
+            R = set(R)
+            circular = all((z, x) in R for (x, y) in R for (y2, z) in R if y == y2)
+            assert (is_reflexive(X, R) and circular) == all(props(X, R))
+done("x.grp.order.equivalence-and-partition.04 (instances on sets of at most three points)")
+
+# --- x.grp.order.equivalence-and-partition.14 (instances) ---------------------------
+for n in range(1, 6):
+    for s_ in permutations(range(1, n + 1)):
+        X = range(1, n + 1)
+        R = {(i, s_[i - 1]) for i in X}
+        Zr = zigzag_relation(X, R)
+        for i in X:
+            powers, y = {i}, s_[i - 1]
+            while y != i:
+                powers.add(y)
+                y = s_[y - 1]
+            assert {j for j in X if (i, j) in Zr} == powers
+Rf = {(1, 1), (2, 1)}                                                           # f(1) = f(2) = 1
+assert (1, 2) in zigzag_relation([1, 2], Rf)
+done("x.grp.order.equivalence-and-partition.14 (instances for n <= 5, and the map that is not a bijection)")

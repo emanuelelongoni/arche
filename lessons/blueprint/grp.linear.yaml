@@ -320,4 +320,102 @@ route:
       - "B is a maximal subgroup of GL_2(F) (needs primitive actions)"
     techniques: [tech.row-reduce, tech.rank-as-an-invariant, tech.double-cosets-as-orbits-on-pairs, tech.orbit-stabiliser-count, tech.adapt-a-basis, tech.recover-the-geometry-from-the-subgroup]
 
+  - slug: iwasawa
+    title: Iwasawa's criterion
+    hard: true
+    assumes: [grp.permutations.primitive-group, grp.actions.action, grp.actions.stabilisers-conjugate, grp.actions.coset-action, grp.solvable.derived-subgroup, grp.homs.second-isomorphism, grp.homs.simple-group, grp.permutations.an-generated-by-3-cycles, grp.zoo.a5, grp.zoo.a4]
+    pair: "A_5 on five points, with point stabiliser A_4 and its normal subgroup V_4, beside SL_2(F_5) on the six points of the projective line, with point stabiliser the upper triangular matrices and its normal subgroup of matrices x_12(a)"
+    statements:
+      - {id: grp.linear.normal-subgroups-of-primitive-groups, kind: theorem, gist: "if G acts primitively on X then a normal subgroup of G either acts trivially on X or acts transitively; a 2-transitive action is primitive"}
+      - {id: grp.linear.transitive-subgroup-factorisation, kind: theorem, gist: "if a subgroup N of G acts transitively on X then G = N G_x for every point x"}
+      - {id: grp.linear.iwasawa, kind: theorem, gist: "let G act primitively on X with kernel K, and let the stabiliser of a point contain a normal abelian subgroup A whose conjugates in G generate G; then every normal subgroup of G lies in K or contains G'; if also G = G' then G/K is simple"}
+      - {id: grp.linear.iwasawa-with-solvable-subgroup, kind: theorem, gist: "if G = G', the conclusion that G/K is simple still holds when A is only assumed solvable"}
+      - {id: grp.linear.a5-by-iwasawa, kind: theorem, gist: "A_5 is simple: it acts 2-transitively on 5 points, the stabiliser A_4 has the normal abelian subgroup V_4, the double transpositions generate A_5, and A_5 is perfect"}
+    proofs:
+      - {of: grp.linear.iwasawa, slug: proof-normal-subgroup-times-point-stabiliser, idea: "a normal N outside K is transitive, so G = N G_x; then NA is normal in G and contains every conjugate of A, so G = NA and G/N is a quotient of A, hence abelian"}
+      - {of: grp.linear.normal-subgroups-of-primitive-groups, slug: proof-orbits-of-a-normal-subgroup-are-blocks, idea: "G permutes the orbits of a normal subgroup, so they form a system of blocks"}
+      - {of: grp.linear.normal-subgroups-of-primitive-groups, slug: proof-stabiliser-is-maximal, idea: "N G_x is a subgroup containing the maximal subgroup G_x, so it is G_x or G; in the first case N fixes x and all its images"}
+      - {of: grp.linear.iwasawa-with-solvable-subgroup, slug: proof-perfect-and-solvable-is-trivial, idea: "G/N is a quotient of A, hence solvable, and a quotient of the perfect group G, hence perfect"}
+      - {of: grp.linear.a5-by-iwasawa, slug: proof-check-the-hypotheses, idea: "each hypothesis is a short computation in A_5"}
+    false_statements:
+      - {id: grp.linear.false-iwasawa-without-perfect, gist: "the criterion gives simplicity without assuming G = G'", witness: "S_3 on three points with A a point stabiliser: primitive, faithful, A abelian with conjugates generating S_3, and S_3 is not simple"}
+      - {id: grp.linear.false-iwasawa-without-primitive, gist: "the criterion holds for transitive actions", witness: "SL_2(F_5) on the 24 non-zero vectors of F_5^2: faithful, transitive, the stabiliser of e_1 is the abelian group of matrices x_12(a) whose conjugates generate, the group is perfect, and it is not simple; the lines are blocks"}
+      - {id: grp.linear.false-iwasawa-without-generation, gist: "the criterion holds without asking that the conjugates of A generate G", witness: "A_5 x A_5 acting on A_5 by (g,h).x = g x h^-1 with A = 1: faithful, primitive, perfect, not simple"}
+      - {id: grp.linear.false-iwasawa-with-any-normal-subgroup, gist: "the criterion holds with A any normal subgroup of the stabiliser", witness: "A_5 x A_5 acting on A_5 as before, with A the whole stabiliser, the diagonal subgroup: its conjugates generate the group"}
+      - {id: grp.linear.false-perfect-two-transitive-is-simple, gist: "a perfect group with a faithful 2-transitive action is simple", witness: "F_4^2 x| SL_2(F_4), of order 960, acting on the 16 vectors; also the affine group of F_2^3, of order 1344, on 8 points"}
+    examples:
+      - "the criterion run in full on A_5"
+      - "S_4 on four points with A = A_3 inside the stabiliser S_3: the conjugates of A generate only A_4, so the hypothesis fails, as it must, since V_4 is a normal subgroup not containing the derived subgroup A_4"
+      - "the Frobenius group of order 20 on five points: primitive with abelian point stabiliser, so every non-trivial normal subgroup contains the derived subgroup C_5"
+      - "non-example: SL_2(F_5) on non-zero vectors, where the blocks are the punctured lines"
+    exercise_themes:
+      - "a normal subgroup of a primitive group is trivial on X or transitive; orbits of a normal subgroup of a transitive group all have the same size"
+      - "2-transitive implies primitive; primitive iff point stabilisers are maximal; a transitive group of prime degree is primitive"
+      - "G = N G_x for a transitive subgroup N; deduce G = N x| G_x when N is regular and normal (needs semidirect products)"
+      - "fill the step: why NA is normal in G and why it contains all conjugates of A"
+      - "drop each hypothesis of the criterion in turn and find a group where the conclusion fails"
+      - "the criterion for A_5; then for A_n acting on 3-element subsets, n = 5 and n >= 7, with A generated by a 3-cycle, and the reason n = 6 is excluded"
+      - "the version without G = G': list the normal subgroups of the Frobenius group of order 20, of S_4, of the affine group of F_3, using it"
+      - "a primitive group with abelian point stabilisers has a unique minimal normal subgroup or is of prime order"
+      - "a primitive group with a non-trivial abelian normal subgroup: that subgroup is regular and elementary abelian, so the degree is a prime power (needs minimal normal subgroups)"
+      - "true or false: a faithful primitive action of a perfect group forces simplicity; a simple group acts primitively in each of its transitive actions"
+      - "find the flaw: a proof of the criterion that uses A normal in G"
+      - "order the lines of the proof, with two lines that do not belong"
+      - "the conjugates of V_4 in A_5 and the subgroup they generate; the conjugates of a Sylow 5-subgroup"
+      - "explore: for S_n on k-element subsets, when is the action primitive, and what does the criterion give"
+      - "a transitive abelian group acts regularly; a regular normal subgroup of a 2-transitive group is elementary abelian"
+      - "if G is simple and H is a maximal subgroup then the core of H is trivial and G embeds in the symmetric group on the cosets (needs the action on cosets)"
+    techniques: [tech.normal-subgroup-times-stabiliser, tech.orbits-of-a-normal-subgroup-are-blocks, tech.drop-a-hypothesis, tech.generate-by-conjugates, tech.identify-by-a-faithful-action]
+
+  - slug: psl-simple
+    title: The simplicity of PSL_n(F)
+    hard: true
+    assumes: [grp.linear.iwasawa, grp.linear.sl-two-transitive-on-points, grp.linear.point-stabiliser-structure, grp.linear.transvections-generate, grp.linear.transvections-conjugate, grp.linear.sl-perfect, grp.linear.projective-groups, grp.linear.projective-groups-centreless, grp.linear.kernel-on-lines, grp.homs.correspondence, grp.homs.simple-group, grp.actions.class-equation, grp.solvable.solvable-group, grp.series.composition-series]
+    pair: "PSL_2(F_3), of order 12, which has the normal subgroup V_4, beside PSL_2(F_5), of order 60, whose class sizes 1, 15, 20, 12, 12 admit no union of size dividing 60 other than 1 and 60"
+    statements:
+      - {id: grp.linear.psl-simple, kind: theorem, gist: "PSL_n(F) is simple for every n >= 2 and every field F, except PSL_2(F_2) and PSL_2(F_3)"}
+      - {id: grp.linear.normal-subgroups-of-sl-and-gl, kind: theorem, gist: "outside the two exceptions, a normal subgroup of SL_n(F) is central or is SL_n(F), and a normal subgroup of GL_n(F) is central or contains SL_n(F)"}
+      - {id: grp.linear.exceptional-cases-solvable, kind: theorem, gist: "PSL_2(F_2) = S_3 and PSL_2(F_3) = A_4 are solvable; GL_n(F_q) with n >= 2 is solvable exactly for (n, q) = (2, 2) and (2, 3)"}
+      - {id: grp.linear.orders-of-simple-psl, kind: theorem, gist: "the simple groups PSL_2(F_q) for q = 4, 5, 7, 8, 9, 11, 13 have orders 60, 60, 168, 504, 360, 660, 1092; PSL_3(F_2), PSL_3(F_3), PSL_3(F_4) have orders 168, 5616, 20160"}
+      - {id: grp.linear.infinite-simple-linear-groups, kind: theorem, gist: "for an infinite field F the group PSL_n(F) is an infinite simple group; in particular PSL_2(Q), PSL_2(R), PSL_2(C) and SL_3(R) are simple"}
+    proofs:
+      - {of: grp.linear.psl-simple, slug: proof-iwasawa-on-projective-space, idea: "SL_n(F) acts 2-transitively on points with kernel the scalars, the stabiliser of a point has the abelian normal subgroup of transvections fixing that point's line direction, their conjugates are all transvections and generate, and SL_n(F) is perfect outside the exceptions"}
+      - {of: grp.linear.psl-simple, slug: proof-a-normal-subgroup-of-sl2-contains-a-transvection, idea: "for n = 2 only: starting from a non-central element of a normal subgroup, commutators with well chosen triangular matrices produce a matrix x_12(a) with a non-zero; conjugating by diagonal matrices and multiplying gives all x_12(b), hence everything"}
+      - {of: grp.linear.psl-simple, slug: proof-class-sizes-have-no-admissible-union, idea: "for PSL_2(F_5) and PSL_2(F_7) only: a normal subgroup is a union of classes containing 1 whose size divides the order, and the class sizes 1, 15, 20, 12, 12 and 1, 21, 56, 42, 24, 24 allow none"}
+      - {of: grp.linear.normal-subgroups-of-sl-and-gl, slug: proof-lift-through-the-centre-using-perfectness, idea: "a normal N of SL_n maps to 1 or to all of PSL_n; in the second case SL_n = NZ, so SL_n = (NZ)' = N' <= N; for GL_n intersect with SL_n and use that commuting with SL_n up to scalars forces a scalar"}
+      - {of: grp.linear.exceptional-cases-solvable, slug: proof-identify-by-the-action-on-the-line, idea: "PGL_2(F_2) and PGL_2(F_3) act faithfully on 3 and 4 points and have orders 6 and 24"}
+    false_statements:
+      - {id: grp.linear.false-psl-always-simple, gist: "PSL_n(F) is simple for all n >= 2 and all F", witness: "PSL_2(F_2) = S_3 and PSL_2(F_3) = A_4"}
+      - {id: grp.linear.false-sl-simple, gist: "SL_n(F_q) is simple whenever PSL_n(F_q) is", witness: "SL_2(F_5), with centre of order 2; on the other hand SL_2(F_4) and SL_3(F_2) are simple, having trivial centre"}
+      - {id: grp.linear.false-pgl-simple, gist: "PGL_n(F_q) is simple whenever PSL_n(F_q) is", witness: "PGL_2(F_5) = S_5, which has PSL_2(F_5) as a subgroup of index 2"}
+      - {id: grp.linear.false-perfect-implies-simple, gist: "a perfect group is simple", witness: "SL_2(F_5), of order 120, the smallest perfect group that is not simple"}
+      - {id: grp.linear.false-normal-subgroups-of-gl-in-exceptional-case, gist: "a normal subgroup of GL_n(F_q) is always central or contains SL_n(F_q)", witness: "the subgroup Q_8 of GL_2(F_3), and the subgroup A_3 of GL_2(F_2)"}
+      - {id: grp.linear.false-psl2-z-simple, gist: "PSL_2(Z) is simple, like PSL_2(Q)", witness: "the kernel of reduction modulo 2, a proper non-trivial normal subgroup of index 6"}
+    examples:
+      - "the criterion checked line by line for PSL_2(F_4), PSL_2(F_5), PSL_3(F_2)"
+      - "where the proof breaks for q = 2 and q = 3: SL_2 is not perfect"
+      - "class sizes of PSL_2(F_5) and PSL_2(F_7)"
+      - "normal subgroups of GL_2(F_5): the three subgroups of the centre, and one subgroup containing SL_2(F_5) for each subgroup of the determinant image C_4"
+      - "composition factors of GL_2(F_7): C_2, C_3, C_2 and PSL_2(F_7)"
+      - "non-example: SL_2(F_5) is perfect and not simple"
+    exercise_themes:
+      - "verify each hypothesis of the criterion for SL_n(F) acting on points"
+      - "the direct proof for SL_2(F): given a specific non-central matrix, produce a transvection in its normal closure"
+      - "class sizes of PSL_2(F_5), PSL_2(F_7), PSL_2(F_8), and the simplicity of each from them (needs the class equation)"
+      - "all normal subgroups of SL_2(F_5), GL_2(F_5), GL_2(F_7), GL_3(F_2), GL_3(F_4)"
+      - "normal subgroups of GL_2(F_3) and SL_2(F_3), the exceptional cases, with a composition series of each"
+      - "composition factors of GL_n(F_q) and of SL_n(F_q) (needs the Jordan-Holder theorem)"
+      - "GL_n(F_q) is solvable only for (2,2) and (2,3); the derived series of GL_2(F_3)"
+      - "true or false: SL_n(F_q) is simple iff gcd(n, q-1) = 1 and (n, q) is not exceptional; PSL_2(Z) is simple; PSL_n(R) is simple"
+      - "SL_2(F_q) for q odd has a single element of order 2, so it has no subgroup isomorphic to PSL_2(F_q)"
+      - "the orders of the simple groups PSL_2(F_q) below 2000, and which orders occur twice"
+      - "a normal subgroup of GL_n(F) containing a non-scalar matrix contains every transvection"
+      - "a homomorphism from SL_n(F_q) to a group of order less than |PSL_n(F_q)| is trivial; SL_n(F_q) has no proper subgroup of index less than a bound to be found for n = 2 and q = 5, 7"
+      - "find the flaw: a proof of simplicity of PSL_2(F_3) by the criterion"
+      - "order the lines of the lifting argument from PSL to SL"
+      - "explore: the smallest degree of a faithful permutation action of PSL_2(F_q) for q = 5, 7, 9, 11"
+      - "PSL_2(F_4) and PSL_2(F_5) both have order 60; PSL_2(F_7) and PSL_3(F_2) both have order 168: what would have to be shown to identify them"
+      - "the kernel of SL_2(Z) -> SL_2(Z/m), and why SL_n(Z) is far from simple"
+    techniques: [tech.iwasawa-criterion, tech.find-a-transvection, tech.union-of-conjugacy-classes, tech.lift-through-a-central-quotient, tech.identify-by-a-faithful-action]
+
 # __MORE__

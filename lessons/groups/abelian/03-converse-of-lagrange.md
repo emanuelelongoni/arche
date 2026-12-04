@@ -25,12 +25,12 @@ assumes:
   - id: grp.permutations.a4-no-subgroup-of-order-6
     reason: The example on A_4 proves this again in the form used here; the false statement on non-abelian groups and Exercises 4, 6 and 10 rest on it.
   - id: grp.zoo.a4
-    reason: A_4 is the witness for the false statements and for the sharpness of the bound on the index of the centre.
+    reason: A_4 is the witness for the false statements and, in the remark on CLT groups, for the sharpness of the cited bound on the index of the centre.
   - id: grp.zoo.s4
     reason: S_4 is the CLT group with a subgroup that is not CLT.
   - id: grp.pgroups.subgroups-of-every-order
     reason: Cited, not used in any default proof (grp.pgroups is not a dependency of this cluster). The solution of Exercise 6 uses it for the groups of prime power order, and the Connections section compares it with Proof A.
-techniques: [tech.induct-on-the-order, tech.work-in-a-quotient, tech.lift-from-a-quotient, tech.argue-one-prime-at-a-time, tech.do-linear-algebra-over-fp, tech.ask-for-the-converse, tech.search-the-small-groups-first, tech.choose-an-extremal-object, tech.count-elements-by-order, tech.compute-order-as-lcm, tech.multiply-by-a-normal-subgroup, tech.count-two-ways, tech.tabulate-and-guess]
+techniques: [tech.induct-on-the-order, tech.work-in-a-quotient, tech.lift-from-a-quotient, tech.argue-one-prime-at-a-time, tech.do-linear-algebra-over-fp, tech.cover-by-a-product-of-cyclics, tech.study-the-nth-power-map, tech.pair-off-with-an-involution, tech.fibres-are-cosets, tech.ask-for-the-converse, tech.search-the-small-groups-first, tech.choose-an-extremal-object, tech.count-elements-by-order, tech.compute-order-as-lcm, tech.multiply-by-a-normal-subgroup, tech.count-two-ways, tech.tabulate-and-guess]
 connections:
   - from: grp.abelian.converse-of-lagrange
     rel: contrasts-with
@@ -62,7 +62,7 @@ connections:
     reason: Proof B reduces the converse to groups of prime power order through the primary decomposition, and Exercise 14 counts subgroups of a given order the same way.
 checks:
   scripts: [checks/converse_of_lagrange.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 12, open: 0, note: "round 1, attacker on the session's own model (a stronger model was unavailable): 1 error, 1 gap, 4 unclear, 6 nit, all fixed; the cited condition on the index of the centre is now a remark in the CLT definition, reduced to the cited theorem on supersolvable groups and not proved"}
 ---
 
 # Cauchy's theorem for abelian groups, the converse of Lagrange, and CLT groups

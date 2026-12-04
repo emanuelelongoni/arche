@@ -28,6 +28,6 @@ The lessons of the `grp.abelian` cluster: finite abelian groups first, then free
 
 ## Departures from the blueprint
 
-- **No blueprint.** `lessons/blueprint/grp.abelian.yaml` was not on the branch when this session started (17:43 UTC, 4 December 2026), so the cluster follows its own route, `plan.yaml`, written by a planning subagent from the cluster's scope and anchors in `clusters.yaml`. If the blueprint arrives, the lessons not yet started will follow it and every pushed id is kept.
+- **No blueprint.** `lessons/blueprint/grp.abelian.yaml` was not on the branch when this session started (17:43 UTC, 4 December 2026), so the cluster follows its own route, `plan.yaml`, written by a planning subagent from the cluster's scope and anchors in `clusters.yaml`. The orchestrating session confirmed at 18:23 UTC that no blueprint will come for this cluster, so `plan.yaml` is the route.
 - **References.** The gate does not read `plan.yaml`, so lessons cite by id only anchors, registry techniques and units already written; units planned but not yet written are named in prose.
 - **Models.** The session prompt asked for every attacker, and the writers of lessons marked `hard`, to run on a stronger model. That model's usage limit was reached at about 18:15 UTC and resets after this session's deadline, so from then on attackers and hard-lesson writers ran on the session's own model, each as a fresh subagent that saw only the lesson file. Lessons whose attackers ran on the session's own model are listed in the status table.

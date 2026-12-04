@@ -221,3 +221,209 @@ route:
       - "order the lines of the proof that two free groups on the same set are isomorphic"
       - "explore: the word-class construction without normal forms: what can and cannot be proved about it before uniqueness of reduced forms is known"
     techniques: [tech.define-a-map-on-generators, tech.universal-property-uniqueness, tech.separate-by-a-homomorphism, tech.act-on-normal-forms, tech.exponent-sum]
+
+  - slug: cyclic-reduction
+    title: "Computing in a free group: cyclic reduction, conjugacy, roots and commuting elements"
+    hard: true
+    assumes: [grp.free.free-group, grp.free.reduced-words, grp.free.reduced-product-length, grp.free.tree-of-reduced-words, grp.free.universal-property, grp.cosets.centraliser, grp.cosets.centre, grp.foundations.cyclic-classification, grp.actions.action]
+    pair: "In Z x Z the elements (2, 0) and (0, 3) commute without being multiples of one element, beside F(a, b), where every pair of commuting words one tries (a^2 and a^3, a b a b and a b, b a^2 b^-1 and b a^-5 b^-1) turns out to consist of two powers of one word."
+    statements:
+      - {id: grp.free.cyclically-reduced-word, kind: definition, gist: "a reduced word is cyclically reduced if its first and last letters are not inverse; every reduced word is u c u^-1, reduced as written, with c cyclically reduced, and the pair (u, c) is unique"}
+      - {id: grp.free.conjugacy-in-free-groups, kind: theorem, gist: "two cyclically reduced words are conjugate in F(X) iff one is a cyclic permutation of the other; so conjugacy in a free group can be decided"}
+      - {id: grp.free.free-groups-torsion-free, kind: theorem, gist: "a free group has no element of finite order other than e; if c is cyclically reduced then c^n has length |n| |c|"}
+      - {id: grp.free.commuting-elements, kind: theorem, gist: "if u v = v u in a free group then u and v are powers of one element"}
+      - {id: grp.free.roots-in-free-groups, kind: theorem, gist: "every non-identity element of a free group is r^k for exactly one pair (r, k) with k >= 1 and r not a proper power; if u^n = v^n with n not 0 then u = v"}
+      - {id: grp.free.centralisers-cyclic, kind: theorem, gist: "the centraliser of a non-identity element w = r^k (r not a proper power) of a free group is the infinite cyclic group <r>; commuting is an equivalence relation on the non-identity elements"}
+    proofs:
+      - {of: grp.free.conjugacy-in-free-groups, slug: proof-peel-the-conjugator, idea: "induct on the length of the conjugator g in g c g^-1 = d: since d is cyclically reduced, cancellation must occur at one end, and removing one letter of g replaces c by a rotation of c"}
+      - {of: grp.free.conjugacy-in-free-groups, slug: proof-axis-in-the-tree, idea: "a cyclically reduced c translates the tree of reduced words along the line through the powers of c; the cyclic word read along the axis is unchanged by conjugation, which only moves the axis"}
+      - {of: grp.free.free-groups-torsion-free, slug: proof-powers-of-a-cyclically-reduced-word, idea: "conjugate to a cyclically reduced c; the powers of c are reduced as written, so they are not empty"}
+      - {of: grp.free.free-groups-torsion-free, slug: proof-finite-order-fixes-a-point-of-a-tree, idea: "a finite group acting on a tree fixes a vertex or the midpoint of an edge (centre of a bounded orbit); left multiplication on the tree of reduced words fixes neither unless the element is e"}
+      - {of: grp.free.commuting-elements, slug: proof-induction-on-total-length, idea: "conjugate so that u is cyclically reduced; if u v has no cancellation then u v = v u as words and the shorter is a prefix of the longer, which lowers |u| + |v|; if there is cancellation replace v by u v or u^-1 v"}
+      - {of: grp.free.commuting-elements, slug: proof-common-axis-in-the-tree, idea: "v maps the axis of u to the axis of v u v^-1 = u, so u and v both translate one line; the translation length is an injective homomorphism from the stabiliser of the line to Z"}
+      - {of: grp.free.roots-in-free-groups, slug: proof-compare-periodic-words, idea: "existence because |x^k| >= k; for uniqueness cyclically reduce, so that r^k = s^l is an equality of words; then r s and s r are prefixes of the same infinite periodic word, so r and s commute and are powers of one element"}
+      - {of: grp.free.centralisers-cyclic, slug: proof-everything-commuting-with-w-shares-its-root, idea: "an element commuting with w is, with w, a power of one element c; c is a power of the root r of w by uniqueness of roots"}
+    false_statements:
+      - {id: grp.free.false-cyclically-reduced-conjugates-are-equal, gist: "two cyclically reduced words that are conjugate are equal", witness: "a b and b a = a^-1 (a b) a in F(a, b)"}
+      - {id: grp.free.false-conjugates-have-equal-length, gist: "conjugate elements of a free group have reduced forms of the same length", witness: "a and b a b^-1"}
+      - {id: grp.free.false-torsion-free-two-generator-is-free, gist: "a torsion-free non-abelian group generated by two elements is free", witness: "the group of maps of Q generated by x -> x + 1 and x -> 2x: an element x -> 2^k x + c of finite order is the identity, but x -> x + 1 is a 2^k-th power for every k, which cannot happen in a free group because |g^n| >= |n| after cyclic reduction"}
+      - {id: grp.free.false-proper-power-seen-in-the-reduced-word, gist: "an element is a proper power iff its reduced word is a repeated block", witness: "a b b a^-1 = (a b a^-1)^2 is not a repeated block; the test is correct after cyclic reduction"}
+      - {id: grp.free.false-free-times-z-is-free, gist: "the direct product F(a, b) x Z is free", witness: "(e, 1) commutes with (a, 0) and with (b, 0), which do not commute with each other; in a free group commuting is transitive on non-identity elements"}
+    examples:
+      - "cyclic reduction of a b a b^-1 a^-1 and of a^-1 b a b a: the pair (u, c) in each case"
+      - "deciding conjugacy: a b a^-1 b and b^2; a^2 b and a b a; a b and a b^-1"
+      - "the centraliser of a b a b in F(a, b) is generated by a b; the centraliser of b a^6 b^-1 is generated by b a b^-1"
+      - "solving equations: x^2 = a b a b, x^3 = a^6, x a = a x, x a x^-1 = b (no solution: exponent sums)"
+      - "the axis of a b in the tree of reduced words, and of b a b^-1"
+      - "non-examples: Z x Z (commuting without a common root), the Klein bottle group <a, b | b a b^-1 = a^-1> (torsion-free, but a^2 commutes with b while a does not: commuting is not transitive)"
+    exercise_themes:
+      - "cyclically reduce given words and write them as u c u^-1"
+      - "decide whether two given words are conjugate in F(a, b); count the cyclically reduced words of length 2 and 3 up to rotation"
+      - "find the centraliser of a given element and its root"
+      - "decide whether a given word is a proper power; find all solutions of x^n = w for given w"
+      - "prove |g^n| >= |n| for g not e, and that no non-identity element of a free group is a k-th power for infinitely many k"
+      - "prove: if u^m = v^n with m, n not 0 then u and v commute; if u^m and v^n commute then u and v commute"
+      - "prove the centre of a free group of rank at least 2 is trivial, in two ways"
+      - "prove a free group is not a direct product of two non-trivial groups"
+      - "true or false: conjugate elements have the same length; a b a^-1 b^-1 is a proper power; u v and v u are always conjugate; u v = v u implies u = v or one is a power of the other"
+      - "show that x^2 y^2 = z^2 has the solutions with x, y, z powers of one element, and test small words for others (statement of the theorem that there are none)"
+      - "prove that the commutator of two non-commuting elements of a free group is not a proper power in small cases; explore by computing"
+      - "show that two elements u, v of a free group either commute or generate a subgroup in which no non-trivial relation of length at most 4 holds; conjecture what is true in general (answered by the Nielsen-Schreier theorem)"
+      - "prove that a free group has no subgroup isomorphic to Z x Z, to Q, or to the Klein bottle group"
+      - "fill a step: the case with cancellation in the proof that commuting elements have a common root"
+      - "combinatorics on words: if two words satisfy x y = y x as words they are powers of a common word; if x z = z y then x and y are rotations of each other"
+      - "example hunt: a torsion-free group in which commuting is not transitive on non-identity elements, generated by two elements"
+    techniques: [tech.cyclic-reduction, tech.induct-on-word-length, tech.cancel-at-the-junction, tech.walk-in-a-tree, tech.compare-lengths-of-powers, tech.exponent-sum]
+
+  - slug: rank
+    title: Rank, bases and counting homomorphisms out of a free group
+    hard: false
+    assumes: [grp.free.free-group, grp.free.universal-property, grp.free.free-group-unique, grp.free.finitely-generated-group, grp.free.false-generator-number-monotone, grp.homs.homomorphism, grp.homs.first-isomorphism, grp.cosets.index-two-normal]
+    pair: "F(a) and F(a, b): the first has 2 homomorphisms to C_2 and 3 to C_3, the second has 4 and 9; beside R^1 and R^2, told apart by the size of a basis because dimension is well defined. What plays the part of dimension for a free group?"
+    statements:
+      - {id: grp.free.rank, kind: theorem, gist: "F(X) and F(Y) are isomorphic iff X and Y have the same cardinality; the rank of a free group is the cardinality of any free basis"}
+      - {id: grp.free.homs-from-a-free-group, kind: theorem, gist: "homomorphisms from F(X) to G correspond to maps from X to G; for finite G there are |G|^n from F_n, and the surjective ones correspond to generating n-tuples of G"}
+      - {id: grp.free.cardinality-of-free-group, kind: theorem, gist: "F(X) is countably infinite when X is finite and not empty, and has the cardinality of X when X is infinite"}
+      - {id: grp.free.free-group-needs-rank-generators, kind: theorem, gist: "F_n cannot be generated by fewer than n elements; a group can be generated by n elements iff it is a quotient of F_n"}
+      - {id: grp.free.maps-between-free-groups, kind: theorem, gist: "there is a surjection from F(X) onto F(Y) iff |X| >= |Y|; an injection of X into Y induces an injective homomorphism F(X) -> F(Y) with a left inverse"}
+      - {id: grp.free.normal-subgroups-by-quotient, kind: theorem, gist: "the normal subgroups N of F_n with F_n / N isomorphic to a finite group Q number |Epi(F_n, Q)| / |Aut(Q)|; for example F_2 has 3 with quotient C_2, 4 with quotient C_3, 3 with quotient S_3"}
+    proofs:
+      - {of: grp.free.rank, slug: proof-count-homs-to-c2, idea: "an isomorphism preserves the number of homomorphisms to C_2, which is 2^|X|; that separates finite ranks from each other and from infinite ranks, and infinite ranks are separated by the cardinality of the group"}
+      - {of: grp.free.rank, slug: proof-quotient-by-squares-is-a-vector-space, idea: "the quotient of F(X) by the normal subgroup generated by all squares is a vector space over the field of 2 elements with basis the image of X, and dimension is an invariant"}
+      - {of: grp.free.rank, slug: proof-abelianisation-is-free-abelian, idea: "outside the default route: the largest abelian quotient of F(X) is free abelian on X, and rank of free abelian groups is well defined (grp.abelian.rank-well-defined)"}
+      - {of: grp.free.homs-from-a-free-group, slug: proof-universal-property-as-a-bijection, idea: "restriction to X is a bijection from homomorphisms to maps, by existence and uniqueness of extensions; the image is generated by the images of X"}
+      - {of: grp.free.cardinality-of-free-group, slug: proof-count-words-by-length, idea: "there are finitely many words of each length over a finite alphabet, and |X|^k = |X| for infinite X"}
+      - {of: grp.free.free-group-needs-rank-generators, slug: proof-map-onto-an-elementary-abelian-2-group, idea: "F_n maps onto C_2^n, and k elements of C_2^n generate at most 2^k elements"}
+      - {of: grp.free.maps-between-free-groups, slug: proof-extend-a-map-of-bases, idea: "a surjection or injection of bases extends; a left inverse of an injection of sets extends to a left inverse; conversely a surjection F(X) -> F(Y) gives one onto C_2^Y, so compare dimensions"}
+      - {of: grp.free.normal-subgroups-by-quotient, slug: proof-epimorphisms-modulo-automorphisms, idea: "two epimorphisms onto Q have the same kernel iff they differ by an automorphism of Q, and Aut(Q) acts freely on epimorphisms"}
+    false_statements:
+      - {id: grp.free.false-subgroup-rank-at-most-ambient-rank, gist: "every subgroup of F(a, b) can be generated by two elements", witness: "the index 2 subgroup H of words with even exponent sum in a: send a, b to the generators a, c of the group of order 16 in grp.free.false-generator-number-monotone; H maps onto C_2 x C_2 x C_2, which needs three generators"}
+      - {id: grp.free.false-same-cardinality-same-rank, gist: "free groups with the same number of elements are isomorphic", witness: "F_1 = Z and F_2 are both countably infinite; one is abelian"}
+      - {id: grp.free.false-surjective-endomorphism-is-injective, gist: "a surjective endomorphism of a free group is injective", witness: "on the free group with basis x_1, x_2, ... send x_1 to e and x_(i+1) to x_i; for finite rank the statement is true (grp.free.hopfian)"}
+      - {id: grp.free.false-injective-endomorphism-is-surjective, gist: "an injective endomorphism of a free group of finite rank is surjective", witness: "a -> a^2 on F(a) = Z"}
+    examples:
+      - "Hom(F_2, C_2), Hom(F_2, C_3), Hom(F_2, S_3) listed; the 18 generating pairs of S_3 and the 3 normal subgroups of F_2 with quotient S_3"
+      - "the three subgroups of index 2 in F_2 as kernels, each described by a parity condition on exponent sums"
+      - "F_3 maps onto F_2, and F_2 does not map onto F_3"
+      - "d(G) as the least n with G a quotient of F_n, for G = C_2^3, S_4, Q_8"
+      - "non-example: counting homomorphisms to C_2 cannot separate Z from Z x C_3; what can"
+    exercise_themes:
+      - "count homomorphisms and epimorphisms from F_2 and F_3 to C_2, C_4, V_4, S_3, D_4, Q_8, A_4"
+      - "count the normal subgroups of F_2 with quotient C_p, C_p x C_p, C_4, S_3, D_4, A_4 (uses automorphism groups of small groups)"
+      - "count the subgroups of index 2 in F_n and the normal subgroups of index p"
+      - "prove F_m is not isomorphic to F_n for m not n by each of the three proofs, and say what each needs"
+      - "prove that F_n cannot be generated by n - 1 elements and that C_2^n is not a quotient of F_(n-1)"
+      - "true or false: F_2 maps onto every finite group; F_2 maps onto every finite simple group (stated: true, by the classification); F_2 maps onto F_3; F_3 embeds in F_2 (true, later)"
+      - "prove |F(X)| = |X| for infinite X and deduce the rank theorem for infinite ranks"
+      - "show the probability that two random elements of S_3 generate it is 1/2, via the count of epimorphisms from F_2"
+      - "example hunt: a surjective endomorphism of a free group that is not injective; an injective one that is not surjective, in rank 2"
+      - "prove that a retract of F_n (the image of an idempotent endomorphism) is generated by at most n elements"
+      - "prove: if F(X) maps onto G and G maps onto F(Y) then |X| >= |Y|"
+      - "explore: the number of generating pairs of C_n, and Hall's question of the largest k with G^k generated by 2 elements, for G = C_2 and S_3"
+      - "show that an automorphism of F_n induces an invertible n x n matrix over the field of 2 elements, and compute it for given automorphisms of F_2"
+      - "find-the-flaw: an argument that F_2 and F_3 are not isomorphic because their bases have different sizes"
+    techniques: [tech.count-homs-to-a-finite-group, tech.define-a-map-on-generators, tech.pass-to-a-vector-space-quotient, tech.compare-cardinalities, tech.separate-by-a-homomorphism]
+
+  - slug: presentations
+    title: Presentations, relators and consequences
+    hard: false
+    assumes: [grp.free.free-group, grp.free.universal-property, grp.free.group-specified-by-relations, grp.free.normal-form-set, grp.free.finitely-generated-group, grp.free.q-not-finitely-generated, grp.free.fg-subgroup-not-fg, grp.cosets.normal-closure, grp.cosets.quotient-group, grp.homs.quotient-universal-property, grp.homs.first-isomorphism]
+    pair: "Z x Z as F(a, b) modulo the smallest normal subgroup containing a b a^-1 b^-1, beside S_3 as F(s, t) modulo the smallest normal subgroup containing s^2, t^2, (s t)^3: in each, which words become trivial, and how would one certify it for a given word?"
+    statements:
+      - {id: grp.free.every-group-a-quotient, kind: theorem, gist: "every group is isomorphic to a quotient of a free group; a group generated by a set of size n is a quotient of a free group of rank n"}
+      - {id: grp.free.presentation, kind: definition, gist: "<X | R> is F(X) modulo the normal closure of R; a presentation of G is an isomorphism from some <X | R> to G; relators and relations; finitely presented means X and R can be taken finite"}
+      - {id: grp.free.consequence-of-relations, kind: theorem, gist: "a word w has value e in <X | R> iff w is freely equal to a product of conjugates of elements of R and their inverses, iff w can be turned into the empty word by inserting and deleting x x^-1, x^-1 x and relators; this makes grp.free.group-specified-by-relations exact"}
+      - {id: grp.free.multiplication-table-presentation, kind: theorem, gist: "a finite group G of order n has the finite presentation with a generator for each element and the n^2 relations g . h = (g h)"}
+      - {id: grp.free.positive-deficiency-infinite, kind: theorem, gist: "a presentation with n generators and fewer than n relators defines a group that maps onto Z; in particular it is infinite"}
+      - {id: grp.free.presentation-is-largest-model, kind: theorem, gist: "<X | R> is generated by X, satisfies R, and maps onto every group generated by a copy of X satisfying R, by a unique homomorphism fixing X"}
+    proofs:
+      - {of: grp.free.every-group-a-quotient, slug: proof-free-on-a-generating-set, idea: "extend the inclusion of a generating set S to F(S) -> G; it is onto, so the first isomorphism theorem applies"}
+      - {of: grp.free.every-group-a-quotient, slug: proof-free-on-the-underlying-set, idea: "the same with S = G, which needs no choice of generators and gives the multiplication-table presentation"}
+      - {of: grp.free.consequence-of-relations, slug: proof-products-of-conjugates-form-the-normal-closure, idea: "the set of products of conjugates of relators and inverses is a normal subgroup containing R and lies in every such subgroup; inserting a relator in the middle of a word is multiplying by a conjugate of it"}
+      - {of: grp.free.multiplication-table-presentation, slug: proof-table-relations-collapse-words-to-letters, idea: "the table relations rewrite every word to a single letter, so the presented group has at most n elements, and it maps onto G"}
+      - {of: grp.free.positive-deficiency-infinite, slug: proof-solve-linear-equations-over-q, idea: "a homomorphism to (Q, +) is a rational solution of one homogeneous linear equation per relator in n unknowns; with fewer equations than unknowns there is a non-zero solution, and its image is a non-zero finitely generated subgroup of Q, so infinite cyclic"}
+      - {of: grp.free.positive-deficiency-infinite, slug: proof-rank-of-the-abelianised-presentation, idea: "outside the default route: the largest abelian quotient is Z^n modulo the subgroup spanned by m < n vectors, of rank at least n - m (grp.abelian.finitely-generated-structure)"}
+      - {of: grp.free.presentation-is-largest-model, slug: proof-kernel-contains-the-normal-closure, idea: "the evaluation F(X) -> G kills R, so its kernel contains the normal closure, and the map factors through the quotient"}
+    false_statements:
+      - {id: grp.free.false-subgroup-generated-by-relators-is-normal, gist: "the normal closure of R in F(X) is the subgroup generated by R", witness: "X = {a, b}, R = {a}: b a b^-1 is not a power of a"}
+      - {id: grp.free.false-normal-closure-finitely-generated, gist: "the normal closure of a finite set in a finitely generated free group is finitely generated (so subgroups of finitely presented groups are finitely presented)", witness: "the normal closure N of a in F(a, b): under a -> (x -> x + 1), b -> (x -> 2x) it maps onto the group of dyadic translations, which is not finitely generated"}
+      - {id: grp.free.false-number-of-relators-decides-finiteness, gist: "a presentation with at least as many relators as generators defines a finite group", witness: "<a, b | a^2, b^2> is infinite (the maps x -> -x and x -> 1 - x have a product of infinite order); <a, b | a b a^-1 b^-1, a^2 b a^-2 b^-1, a b^2 a^-1 b^-2> is Z x Z"}
+      - {id: grp.free.false-isomorphic-presentations-have-equal-normal-closures, gist: "if <X | R> and <X | S> are isomorphic then R and S have the same normal closure in F(X)", witness: "<a, b | a> and <a, b | b> are both infinite cyclic; a lies in the first normal closure and not in the second"}
+    examples:
+      - "<a | a^n>, <a, b | a b a^-1 b^-1>, <s, t | s^2, t^2, (s t)^3>, <a, b | > read as quotients of free groups"
+      - "certifying a consequence: (t s)^3 as a product of conjugates of the relators of S_3; a b^2 a^-1 b^-2 from a b a^-1 b^-1"
+      - "the multiplication-table presentation of C_3 and of V_4 written out, and then shortened by hand"
+      - "<a, b | a^2 b^3> maps onto Z; <a, b, c | a b c, a^2 b^-1> maps onto Z: the linear systems solved"
+      - "the normal closure of a in F(a, b): the words with exponent sum 0 in b"
+      - "stated without proof: there are finitely generated groups that are not finitely presented (the group of the pair in the lesson on finitely generated groups is finitely presented, the lamplighter group is not), and there are uncountably many groups with two generators"
+    exercise_themes:
+      - "decide whether a given word is in the normal closure of given relators, by an invariant (exponent sums, image in a finite group) or by an explicit product of conjugates"
+      - "write a product of conjugates of relators certifying a given consequence in <s, t | s^2, t^2, (s t)^3> and in <a, b | a b a^-1 b^-1>"
+      - "prove: the normal closure of R is the set of products of conjugates of elements of R and their inverses (uses the definition of normal closure)"
+      - "show a presentation maps onto Z or onto C_n by solving the linear system of exponent sums"
+      - "prove that a group with a presentation with more generators than relators is infinite, and find when a one-relator group <a, b | w> has abelianisation Z"
+      - "write the multiplication-table presentation of a group of order 3 or 4 and reduce it to the standard one"
+      - "true or false: every group has a presentation; every countable group has a countable presentation; a group with a finite presentation is finite; a quotient of a finitely presented group by a finitely generated normal subgroup is finitely presented"
+      - "prove: if G = <X | R> and N is the normal closure of the image of a set S of words, then G/N = <X | R, S>"
+      - "show that <X | R> is finite iff some finite set of words is a set of normal forms, and give a presentation where no finite set works"
+      - "example hunt: a finitely generated free group and a finite set whose normal closure is not finitely generated; a presentation of the trivial group with two generators and two relators neither of which is a generator"
+      - "prove the normal closure of a in F(a, b) is the kernel of the exponent-sum map in b and contains b^n a b^-n for all n"
+      - "find-the-flaw: an argument that a word is not a consequence because it is not in the subgroup generated by the relators"
+      - "prove that a finitely presented group is countable and that there are only countably many finitely presented groups up to isomorphism"
+      - "explore: for <a, b | a^m b^n> determine the largest abelian quotient as a function of m and n (uses the structure of finitely generated abelian groups)"
+    techniques: [tech.define-a-map-on-generators, tech.exponent-sum, tech.separate-by-a-homomorphism, tech.bound-above-by-normal-forms, tech.linear-algebra-over-q]
+
+  - slug: von-dyck
+    title: Von Dyck's theorem and proving that a presentation gives a named group
+    hard: false
+    assumes: [grp.free.presentation, grp.free.presentation-is-largest-model, grp.free.consequence-of-relations, grp.free.normal-forms-bound-order, grp.free.model-gives-lower-bound, grp.free.metacyclic-by-generators, grp.free.universal-property, grp.homs.quotient-universal-property, grp.homs.first-isomorphism, grp.homs.aut-of-cyclic, grp.products.semidirect-product, grp.products.direct-product, grp.zoo.dn, grp.zoo.q8]
+    pair: "Sending the generator of <a | a^6> to an element g of a group works exactly when g^6 = e, beside sending r, s of <r, s | r^4, s^2, s r s r> to two elements of a group: which pairs are allowed, and why is nothing else needed?"
+    statements:
+      - {id: grp.free.von-dyck, kind: theorem, gist: "a map from X to a group H extends to a homomorphism from <X | R> to H iff every relator of R has value e at the images; the extension is unique, and is onto iff the images generate H"}
+      - {id: grp.free.presentation-recognition, kind: theorem, gist: "if a finite group H is generated by elements satisfying R and <X | R> has at most |H| elements, then <X | R> is isomorphic to H; for infinite H, replace the count by normal forms with distinct values in H"}
+      - {id: grp.free.cyclic-and-abelian-presentations, kind: theorem, gist: "<a | a^n> is C_n; <a | > is Z; <a, b | a^m, b^n, a b a^-1 b^-1> is C_m x C_n; <a, b | a b a^-1 b^-1> is Z x Z"}
+      - {id: grp.free.dihedral-presentation, kind: theorem, gist: "<r, s | r^n, s^2, s r s r> and <s, t | s^2, t^2, (s t)^n> both present D_n, with r = s t"}
+      - {id: grp.free.quaternion-presentation, kind: theorem, gist: "<a, b | a^4, a^2 b^-2, b a b^-1 a> presents Q_8; so do <a, b | a^2 = b^2 = (a b)^2> and <a, b | a b a = b, b a b = a>"}
+      - {id: grp.free.homs-out-of-a-presentation, kind: theorem, gist: "homomorphisms from <X | R> to H correspond to the solutions in H of the equations R; homomorphisms to an abelian group are the solutions of a linear system, and the largest abelian quotient is <X | R and all commutators of generators>"}
+      - {id: grp.free.metacyclic-presentation, kind: theorem, gist: "<a, b | a^m, b^n, b a b^-1 a^-t> has order n gcd(m, t^n - 1); it is C_d x| C_n with d = gcd(m, t^n - 1), and has order m n iff t^n = 1 mod m"}
+    proofs:
+      - {of: grp.free.von-dyck, slug: proof-factor-through-the-quotient, idea: "extend to F(X) by the universal property of the free group; the kernel is normal and contains R, so it contains the normal closure, and the map factors through the quotient"}
+      - {of: grp.free.von-dyck, slug: proof-define-on-words-and-check-moves, idea: "the same idea unpacked: define the map on words and check that the value does not change under inserting or deleting x x^-1 or a relator"}
+      - {of: grp.free.presentation-recognition, slug: proof-surjection-between-sets-of-equal-size, idea: "von Dyck gives a surjection from <X | R> onto H; a surjection from a set of at most |H| elements onto H is a bijection"}
+      - {of: grp.free.cyclic-and-abelian-presentations, slug: proof-normal-forms-and-the-named-group, idea: "commutation gives normal forms a^i b^j, bounding the order by m n; the named group satisfies the relations"}
+      - {of: grp.free.dihedral-presentation, slug: proof-normal-forms-and-symmetries, idea: "s r = r^-1 s gives 2n normal forms; the symmetries of the n-gon satisfy the relations and number 2n"}
+      - {of: grp.free.dihedral-presentation, slug: proof-mutually-inverse-homomorphisms, idea: "for the second presentation use von Dyck twice: r -> s t, s -> s one way and s -> s, t -> s r the other; the composites fix the generators"}
+      - {of: grp.free.quaternion-presentation, slug: proof-model-by-matrices, idea: "eight normal forms a^i b^j from the relations; the complex matrices diag(i, -i) and (0 1; -1 0) satisfy them and generate a group of order 8"}
+      - {of: grp.free.quaternion-presentation, slug: proof-act-on-the-normal-forms, idea: "with no model at hand, write down by the rules what a and b should do to the eight normal forms, check these two permutations satisfy the relations, and note they generate a group of order 8"}
+      - {of: grp.free.homs-out-of-a-presentation, slug: proof-von-dyck-as-a-bijection, idea: "restriction to X is injective because X generates, and its image is the solution set by von Dyck; into an abelian group the equations become linear in exponent sums"}
+      - {of: grp.free.metacyclic-presentation, slug: proof-collapse-then-semidirect-model, idea: "a = b^n a b^-n = a^(t^n) forces a^d = e; with d in place of m the condition t^n = 1 mod d holds, so C_d x| C_n is a model of order d n and the normal forms a^i b^j bound the order by d n"}
+    false_statements:
+      - {id: grp.free.false-any-map-on-generators-extends, gist: "any map from the generators of a presentation to a group extends to a homomorphism", witness: "<a | a^2> to Z with a -> 1: the image of the relator is 2, not 0"}
+      - {id: grp.free.false-relations-hold-implies-isomorphism, gist: "if elements of H satisfy the relations and generate H then <X | R> is isomorphic to H", witness: "<a | a^4> onto C_2: only a surjection"}
+      - {id: grp.free.false-order-is-the-product-of-exponents, gist: "<a, b | a^m, b^n, b a b^-1 a^-t> has order m n", witness: "m = n = 3, t = 2: order 3; m = 5, n = 2, t = 2: order 2; m = 9, n = 2, t = 2: order 6"}
+      - {id: grp.free.false-right-orders-of-generators-imply-injective, gist: "if the images of the generators have the orders the relators suggest, the homomorphism is injective", witness: "<a, b | a^2, b^2> to V_4 with a, b sent to two different involutions: the source is infinite"}
+    examples:
+      - "all homomorphisms from D_4 = <r, s | r^4, s^2, s r s r> to C_2, to V_4, to D_4 itself (its endomorphisms and automorphisms), found as solutions of the relations"
+      - "homomorphisms from <a | a^n> to a group G: the elements of order dividing n"
+      - "Q_8 by matrices and by the permutations of its eight normal forms"
+      - "C_7 x| C_3 and C_5 x| C_4 from the metacyclic presentation; the collapses for t outside the allowed values"
+      - "the largest abelian quotient of D_n (C_2 for n odd, V_4 for n even) and of Q_8 from the linear system"
+      - "non-example: r -> a 3-cycle, s -> a transposition does not define a homomorphism from D_4 to S_3"
+    exercise_themes:
+      - "decide whether a given assignment of generators extends to a homomorphism, for presentations of C_n, D_n, Q_8, S_3, Z x Z"
+      - "count homomorphisms from C_n, D_n, Q_8 or Z x Z into a given finite group (S_3, S_4, D_4) by counting solutions of the relations (uses element orders and commuting pairs in the standard groups)"
+      - "prove a presentation defines a named group: C_m x C_n, D_n, Q_8, C_7 x| C_3, the group of order 20, by the two-sided bound"
+      - "compute the order of <a, b | a^m, b^n, b a b^-1 a^-t> for given m, n, t and identify the group"
+      - "find Aut(D_n) and Aut(Q_8) by listing the pairs that satisfy the relations and generate (uses automorphism groups)"
+      - "show two presentations give isomorphic groups by exhibiting mutually inverse homomorphisms: the two presentations of D_n, of Q_8, of S_3"
+      - "compute the largest abelian quotient from a presentation and use it to tell groups apart"
+      - "true or false: a presentation with relators a^2, b^2 and one more relator defines a group of order at most 4; if a^n is a relator then a has order n"
+      - "prove: <a, b | a^2, b^2, (a b)^n> has order exactly 2n, and a b has order exactly n, without quoting the dihedral group"
+      - "prove: D_n has a quotient D_m iff m divides n, by von Dyck"
+      - "show that <a, b | a^2 = b^2 = (a b)^2> has order 8: first that a^2 is central, then that a^4 = e"
+      - "find-the-flaw: a proof that a presentation gives order 16 by counting normal forms only"
+      - "fill a step: the well-definedness check in the unpacked proof of von Dyck's theorem"
+      - "example hunt: two non-isomorphic groups of order 8 and a presentation of each such that the same assignment of generators is a homomorphism for one and not the other"
+      - "show that a presentation of a direct product is obtained by adding commutation relations between the two sets of generators, and of a semidirect product by adding the action (proved in the next lesson; here for C_m x C_n and D_n)"
+      - "explore: the groups <a, b | a^m, b^n, a b = b^k a^l> for small parameters; which collapse"
+    techniques: [tech.define-a-map-on-generators, tech.bound-above-by-normal-forms, tech.bound-below-by-a-model, tech.mutually-inverse-homs, tech.act-on-normal-forms, tech.derive-a-collapse-by-conjugating-repeatedly, tech.count-homs-to-a-finite-group]

@@ -48,3 +48,5 @@ Test lessons for the cluster `grp.products`, written by one cluster session from
 
 - The blueprint was not in this session's checkout when it started. A route of the session's own was drafted and then discarded unused when the blueprint arrived, before any lesson was written; every lesson follows the blueprint.
 
+- Lesson 13 (`order-pq-and-metacyclic`) was written early, alongside lessons 01 to 04, because it carries many of the cluster's must-cover items.
+- The session was told to give hard lessons and every attack to a stronger model. That model's allowance ran out at 18:15 UTC, before any lesson was finished, and does not return before the session ends. Every writer, attacker and fixer of this cluster therefore ran on the session's own model. An attacker is still a fresh agent that sees only the lesson file.

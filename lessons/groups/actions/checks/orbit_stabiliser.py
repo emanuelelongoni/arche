@@ -149,7 +149,29 @@ while frontier:
 assert len(rot) == 24 and all(det(m) == 1 for m in rot)
 corners = set(product((1, -1), repeat=3))
 assert all({mat_vec(m, c) for c in corners} == corners for m in rot)     # each carries the cube to itself
+# the two quarter turns as the text writes them: (a, b, c) -> (-b, a, c) and (a, b, c) -> (a, -c, b)
+assert mat_vec(turn_z, (2, 3, 5)) == (-3, 2, 5) and mat_vec(turn_x, (2, 3, 5)) == (2, -5, 3)
+assert {mat_vec(turn_z, c) for c in corners} == corners and {mat_vec(turn_x, c) for c in corners} == corners
+# faces as (coordinate index, sign); the face images claimed in the orbit paragraph
+face = lambda i, s: frozenset(c for c in corners if c[i] == s)
+img = lambda m, f: frozenset(mat_vec(m, c) for c in f)
+top = face(2, 1)
+assert mat_vec(turn_z, (0, 0, 1)) == (0, 0, 1)                           # the vertical axis is the line OC
+assert img(turn_x, top) == face(1, -1) and img(turn_x, img(turn_x, top)) == face(2, -1)
+side = face(1, -1)
+assert [img(m, side) for m in (turn_z, mat_mul(turn_z, turn_z), mat_mul(turn_z, mat_mul(turn_z, turn_z)))] == \
+    [face(0, 1), face(1, 1), face(0, -1)]
+# the stabiliser of the top face is the four powers of the quarter turn about the vertical axis
+powers_z = {I3, turn_z, mat_mul(turn_z, turn_z), mat_mul(turn_z, mat_mul(turn_z, turn_z))}
+assert len(powers_z) == 4 and {m for m in rot if img(m, top) == top} == powers_z
 v = (1, 1, 1)
+# the other ends of the three edges at v lie in the plane a + b + c = 1, perpendicular to Ov,
+# and form an equilateral triangle of side 2 sqrt 2 centred at (1/3, 1/3, 1/3), on Ov
+ends = [(-1, 1, 1), (1, -1, 1), (1, 1, -1)]
+assert all(c in corners and sum(x != y for x, y in zip(c, v)) == 1 for c in ends)
+assert all(sum(c) == 1 for c in ends)                                     # normal (1, 1, 1) is the direction of Ov
+assert all(sum((x - y) ** 2 for x, y in zip(c, d)) == 8 for c, d in combinations(ends, 2))
+assert tuple(sum(c[i] for c in ends) for i in range(3)) == (1, 1, 1)      # 3 times the centre (1/3, 1/3, 1/3)
 third = ((0, 0, 1), (1, 0, 0), (0, 1, 0))      # (a, b, c) -> (c, a, b)
 assert mat_vec(third, (2, 3, 5)) == (5, 2, 3) and mat_mul(third, mat_mul(third, third)) == I3 and third != I3
 stab_v = {m for m in rot if mat_vec(m, v) == v}
@@ -217,6 +239,10 @@ assert {compose(c_q, k) for k in stab_q} == {c_q} and identity not in {compose(c
 # cancellation fails for h = c_r: c_r o id = c_r o c_q = c_r, so the translate c_r M_q has one element
 assert compose(c_r, identity) == compose(c_r, c_q) == c_r
 assert {compose(c_r, k) for k in stab_q} == {c_r} and len(stab_q) == 2
+# with h = id over q and h = c_r over r the lemma's conclusion holds for both piles
+pile = lambda y: {f for f in M if f[1] == y}
+assert pile(1) == {compose(identity, k) for k in stab_q} == set(stab_q)
+assert pile(2) == {compose(c_r, k) for k in stab_q} == {c_r}
 done("grp.actions.false-monoid-orbit-stabiliser")
 
 # --- x.grp.actions.orbit-stabiliser.01 --------------------------------------------
@@ -316,7 +342,7 @@ assert gens.order() == 8
 assert {tuple(h.array_form) for h in gens.generate()} == {tuple(h.array_form) for h in cent}
 done("x.grp.actions.orbit-stabiliser.13")
 
-# --- x.grp.actions.orbit-stabiliser.14 --------------------------------------------
+# --- x.grp.actions.orbit-stabiliser.14 (instances only) ---------------------------
 def det2(m, p):
     return (m[0] * m[3] - m[1] * m[2]) % p
 
@@ -336,7 +362,7 @@ for p in (2, 3):
     GL3 = [m for m in product(range(p), repeat=9) if det3(m, p)]
     assert len(GL3) == (p ** 3 - 1) * (p ** 3 - p) * (p ** 3 - p ** 2)
     assert len([m for m in GL3 if (m[0], m[3], m[6]) == (1, 0, 0)]) == p ** 2 * (p ** 2 - 1) * (p ** 2 - p)
-done("x.grp.actions.orbit-stabiliser.14")
+done("x.grp.actions.orbit-stabiliser.14 (instances for p = 2, 3, 5 and n = 2, and p = 2, 3 and n = 3, only)")
 
 # --- x.grp.actions.orbit-stabiliser.16 --------------------------------------------
 solutions = {(n, x, y) for n in range(1, 200) for x in range(2, n + 1) for y in range(2, x + 1)

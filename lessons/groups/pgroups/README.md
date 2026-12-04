@@ -47,4 +47,5 @@ Test lessons of the cluster `grp.pgroups`, written to the blueprint `lessons/blu
 ## Departures from the blueprint
 
 - The blueprint arrived after a planning subagent had drafted a route of its own; that draft was discarded unpushed, and the blueprint's route and ids are followed.
+- The session was told to run attackers, and writers of lessons marked `hard`, on a stronger model. That model's allowance ran out at 18:15 UTC, before the first attack finished, and does not reset until after the session's end. From then on, attackers and hard writers ran on the session's own model, each a fresh subagent that saw only the lesson file (attackers) or the brief (writers).
 

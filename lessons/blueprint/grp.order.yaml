@@ -293,13 +293,13 @@ route:
       - "represent a given poset as a family of sets; embed the divisors of n in a product of chains"
       - "self-duality: the subgroup posets of C_n, V_4 and S_3 are self-dual; those of D_4 and Q_8 are not, and 8 is the smallest order at which this happens"
       - "the action of Aut(G) on the subgroup poset: the kernel for C_n; the image for V_4 and for S_3; an automorphism of the subgroup poset of C_6 that no automorphism of C_6 induces"
-      - "explore: which finite groups have a subgroup poset with a bottom, a top and n pairwise incomparable elements between? show that n - 1 must be prime or n at most 2, so n = 7 never occurs"
+      - "explore: which finite groups have a subgroup poset with a bottom, a top and n pairwise incomparable elements between? show that n is 1, 2 or one more than a prime, so n = 5 and n = 7 never occur"
     techniques: [tech.transport-along-an-isomorphism, tech.separate-by-an-invariant, tech.inverse-is-a-power, tech.count-two-ways, tech.represent-concretely, tech.correspondence-theorem]
 
   - slug: chains-and-antichains
     title: Chains, antichains and the chain conditions
     hard: false
-    assumes: [grp.order.poset, grp.order.maximal-and-greatest, grp.order.finite-poset-has-maximal, grp.foundations.subgroup, grp.cosets.lagrange, grp.cosets.index-multiplicative, grp.cosets.normaliser]
+    assumes: [grp.order.poset, grp.order.maximal-and-greatest, grp.order.finite-poset-has-maximal, grp.foundations.subgroup, grp.cosets.lagrange, grp.cosets.index-multiplicative, grp.pgroups.subgroups-of-every-order]
     pair: "The subgroups of Z, where every ascending chain stops and 2Z > 4Z > 8Z > ... never does, beside the subgroups of the Prufer 2-group, where every descending chain stops and C_2 < C_4 < C_8 < ... never does."
     statements:
       - {id: grp.order.chains-and-antichains, kind: definition, gist: "a chain is a subset in which any two elements are comparable, an antichain one in which no two distinct elements are; length, height and width; maximal chains; the ascending and descending chain conditions; well-ordered sets"}
@@ -348,7 +348,7 @@ route:
       - "the dual question: cover the divisors of 30 and the subgroups of V_4 by the fewest chains and compare with the width (Dilworth's theorem, stated; proved for width 2)"
       - "groups whose subgroups form a chain: the finite ones are the cyclic groups of prime power order"
       - "true or false: a subset of a chain is a chain; every chain in a finite poset lies in a maximal chain; a maximal chain contains a maximal element; an abelian group with both chain conditions on subgroups is finite"
-      - "example hunt: a group with the descending and not the ascending chain condition on subgroups; a finite group with a maximal subgroup of prime order that is not a Sylow subgroup"
+      - "example hunt: a group with the descending and not the ascending chain condition on subgroups; a poset with both chain conditions and an infinite antichain; a finite group with maximal subgroups of three different orders"
       - "find the flaw: a proof that the union of a chain of proper subgroups is proper; a proof that the set of g with gHg^-1 inside H is closed under inverses"
       - "explore: is the bound on chain lengths attained in every finite group? test the groups of order at most 24, then A_5, and say what a group attaining it must contain"
     techniques: [tech.minimal-counterexample, tech.least-element-of-a-set-of-naturals, tech.union-of-a-chain, tech.finitely-many-elements-lie-in-one-member, tech.same-size-forces-equality, tech.grade-by-height, tech.induct-on-the-order-of-the-group]

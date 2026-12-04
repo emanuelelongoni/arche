@@ -4,7 +4,7 @@ Status: in progress
 
 ## Source of the route
 
-When this session started, the blueprint `lessons/blueprint/grp.solvable.yaml` was not in the checkout, so the cluster follows its own route, `plan.yaml` in this directory, written from the cluster's scope and anchors in `lessons/blueprint/clusters.yaml`. If the blueprint appears, the lessons not yet started will follow it, every id already pushed will be kept, and the differences will be listed below.
+When this session started, the blueprint `lessons/blueprint/grp.solvable.yaml` was not in the checkout, so the cluster follows its own route, `plan.yaml` in this directory, written from the cluster's scope and anchors in `lessons/blueprint/clusters.yaml`. At 18:23 UTC the orchestrating session reported that no blueprint will be written for this cluster, so `plan.yaml` is the route.
 
 ## Default route
 
@@ -28,7 +28,7 @@ What the route reduces or leaves out is listed under `cut:` in `plan.yaml`.
 
 ## Departures from the blueprint
 
-None yet: no blueprint exists for this cluster.
+None: no blueprint exists for this cluster. Departures from `plan.yaml` are listed here.
 
 ## Decisions
 

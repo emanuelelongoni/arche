@@ -194,13 +194,15 @@ where the middle step uses $f(k) = e$ and $f(g^{-1}) = f(g)^{-1}$, which holds b
 
 *Part 2.* Let $N \trianglelefteq G$. By [[grp.homs.canonical-projection]], $\pi : G \to G/N$ is a homomorphism with kernel $N$.
 
+*Part 3.* Let $a, x \in G$. Multiplying $f(x) = f(a)$ on the left by $f(a)^{-1}$, and the result on the left by $f(a)$ for the converse, shows that $f(x) = f(a)$ if and only if $f(a)^{-1} f(x) = e$. Since $f(a)^{-1} f(x) = f(a^{-1}) f(x) = f(a^{-1} x)$, this says $a^{-1} x \in K$, that is $x \in aK$. By part 1, $K$ is normal, so $aK = Ka$.
+
 *The final sentence.* Part 1 says every kernel of a homomorphism on $G$ is normal, and part 2 that every normal subgroup is such a kernel. $\blacksquare$
 
 *Uses.* [[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].
 *Packaging.* Direct, in both parts.
 
 <!-- unit: kind=proof id=grp.homs.kernel-normal.proof-left-and-right-fibres of=grp.homs.kernel-normal check=none -->
-**Proof B of part 1: a fibre is a left coset and a right coset at once.**
+**Proof B of parts 1 and 3: a fibre is a left coset and a right coset at once.**
 
 *Idea.* The set of elements with the same value as $a$ can be described from the left, as $a \ker f$, and from the right, as $(\ker f)\, a$. One set, two descriptions: so the left coset equals the right coset.
 
@@ -209,12 +211,12 @@ Write $K = \ker f$, and fix $a \in G$. For $x \in G$:
 - $f(x) = f(a)$ holds if and only if $f(a^{-1} x) = f(a)^{-1} f(x) = e$, that is $a^{-1} x \in K$, that is $x \in aK$. (Multiply both sides of $f(x) = f(a)$ on the left by $f(a)^{-1}$ for one direction, by $f(a)$ for the other.)
 - $f(x) = f(a)$ holds if and only if $f(x a^{-1}) = f(x) f(a)^{-1} = e$, that is $x a^{-1} \in K$, that is $x \in Ka$. (The same, multiplying on the right.)
 
-So the fibre $f^{-1}(\lbrace f(a) \rbrace)$ equals both $aK$ and $Ka$, and therefore $aK = Ka$. This holds for every $a \in G$, so $K \trianglelefteq G$ by the description of normality by cosets in [[grp.cosets.normal-subgroup]]. Part 2 is proved as in Proof A. $\blacksquare$
+So the fibre $f^{-1}(\lbrace f(a) \rbrace)$ equals both $aK$ and $Ka$, which is part 3, and therefore $aK = Ka$. This holds for every $a \in G$, so $K \trianglelefteq G$ by the description of normality by cosets in [[grp.cosets.normal-subgroup]], which is part 1. Part 2 is proved as in Proof A. $\blacksquare$
 
 *Uses.* [[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct.
 
-**Comparing the two proofs.** They have different ideas. Proof A works one element at a time: it pushes a conjugate through $f$ and uses only that $f$ respects products and inverses. Proof B works with whole fibres and proves more: every fibre of a homomorphism is a coset of the kernel, on either side. That stronger fact is what the first isomorphism theorem needs ([[grp.homs.first-isomorphism]]), since it says that $f(a)$ depends only on the coset $aK$ and that different cosets have different values. Proof A generalises in another direction: the same computation shows that the preimage of any normal subgroup is normal (Proof A of [[grp.homs.preimage-of-subgroup]] below). Neither proof can be run for a map that does not respect products, and the set of elements sent to $e$ by such a map need not be a subgroup at all.
+**Comparing the two proofs.** They have different ideas. Proof A works one element at a time: it pushes a conjugate through $f$ and uses only that $f$ respects products and inverses; for part 3 it finds the fibre as a left coset and then needs part 1 to make it a right coset as well. Proof B works with whole fibres and runs the other way: it finds every fibre as a left coset and as a right coset directly, and reads normality off that. That stronger fact is what the first isomorphism theorem needs ([[grp.homs.first-isomorphism]]), since it says that $f(a)$ depends only on the coset $aK$ and that different cosets have different values. Proof A generalises in another direction: the same computation shows that the preimage of any normal subgroup is normal (Proof A of [[grp.homs.preimage-of-subgroup]] below). Neither proof can be run for a map that does not respect products, and the set of elements sent to $e$ by such a map need not be a subgroup at all.
 
 <!-- unit: kind=proof id=grp.homs.image-preimage-set-rules.proof-chase-elements of=grp.homs.image-preimage-set-rules check=none -->
 **Proof of the set rules: chase one element.**
@@ -284,9 +286,9 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 <!-- unit: kind=proof id=grp.homs.image-preimage-formulas.proof-same-value-same-coset of=grp.homs.image-preimage-formulas check=none -->
 **Proof of the formulas: two elements have the same value exactly when they differ by the kernel.**
 
-*Idea.* $f(x) = f(a)$ if and only if $x \in aK$ (Proof B of [[grp.homs.kernel-normal]]). So $x$ has the same value as some element of $X$ exactly when $x$ lies in $aK$ for some $a \in X$.
+*Idea.* $f(x) = f(a)$ if and only if $x \in aK$ (part 3 of [[grp.homs.kernel-normal]]). So $x$ has the same value as some element of $X$ exactly when $x$ lies in $aK$ for some $a \in X$.
 
-*Part 1.* For $x \in G$: $x \in f^{-1}(f(X))$ iff $f(x) = f(a)$ for some $a \in X$ iff $x \in aK$ for some $a \in X$ (as in Proof B of [[grp.homs.kernel-normal]]) iff $x \in XK$. Since $K$ is normal, $aK = Ka$ for every $a$, and taking the union over $a \in X$ gives $XK = KX$.
+*Part 1.* For $x \in G$: $x \in f^{-1}(f(X))$ iff $f(x) = f(a)$ for some $a \in X$ iff $x \in aK$ for some $a \in X$ (part 3 of [[grp.homs.kernel-normal]]) iff $x \in XK$. Since $K$ is normal, $aK = Ka$ for every $a$, and taking the union over $a \in X$ gives $XK = KX$.
 
 *Part 2.* This is part 3 of [[grp.homs.image-preimage-set-rules]], with $f(S) = \operatorname{im} f$.
 
@@ -294,7 +296,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Part 4.* By part 1, $AK = f^{-1}(f(A))$; $f(A)$ is a subgroup of $H$ ([[grp.homs.image-of-normal-subgroup]]), so its preimage $AK$ is a subgroup of $G$ ([[grp.homs.preimage-of-subgroup]]). It contains $A = Ae$ and $K = eK$. Any subgroup containing $A$ and $K$ contains every product $ak$, so it contains $AK$. $\blacksquare$
 
-*Uses.* [[grp.homs.kernel-normal]] (Proof B), [[grp.homs.image-preimage-set-rules]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]].
+*Uses.* [[grp.homs.kernel-normal]] (parts 1 and 3), [[grp.homs.image-preimage-set-rules]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]].
 *Packaging.* Direct. One idea, that $f(x) = f(a)$ iff $x \in aK$; the four parts are that idea read four ways.
 
 ## Examples and false neighbours
@@ -330,7 +332,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Witness.* The sign $S_3 \to \lbrace 1, -1 \rbrace$ and $A = T = \lbrace e, (1\,2) \rbrace$. The image $\lbrace 1, -1 \rbrace$ is normal, since the codomain is abelian; $T$ is not normal in $S_3$.
 
-*Where the argument fails.* To pull normality back one would write $A$ as $f^{-1}(f(A))$ and use [[grp.homs.preimage-of-subgroup]]. But $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], which is $T A_3 = S_3$, not $T$: the step fails because $A$ does not contain the kernel. With the kernel inside $A$ the converse holds (Exercise 10).
+*Where the argument fails.* To pull normality back one would write $A$ as $f^{-1}(f(A))$ and use [[grp.homs.preimage-of-subgroup]]. But $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], which is $T A_3 = S_3$, not $T$: the step fails because $A$ does not contain the kernel. Exercise 10 asks what rescues the converse.
 
 <!-- unit: kind=false-statement id=grp.homs.false-normal-preimage-means-normal check=script -->
 **False: "if $f^{-1}(L)$ is normal in $G$, then $L$ is normal in $H$" (the converse of part 2 of [[grp.homs.preimage-of-subgroup]]).**

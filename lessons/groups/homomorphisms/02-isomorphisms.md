@@ -23,15 +23,15 @@ assumes:
   - id: grp.order.equivalence-and-partition
     reason: The theorem that being isomorphic is an equivalence relation is used to split a set of groups into isomorphism classes.
   - id: grp.zoo.dn
-    reason: Proof A that D_3 is isomorphic to S_3 uses the normal form s^i r^k of the elements of D_3 and the relation s r s^-1 = r^-1.
+    reason: Proof A that D_3 is isomorphic to S_3 uses the normal form s^i r^k of the elements of D_3 and the relation s r s^-1 = r^-1; Proof B uses the normal form to derive the formula of part 1; Exercises 6 and 7 use the same normal form and relation in D_3, and Exercise 11 in D_4.
   - id: grp.zoo.q8
-    reason: The example of conditions that fix a group up to isomorphism checks them in Q_8 = {±1, ±i, ±j, ±k}; Exercises 1 and 11 count in Q_8.
+    reason: The example of telling groups apart and the example of conditions that fix a group up to isomorphism compute in Q_8 = {±1, ±i, ±j, ±k}; Exercises 1, 5(c) and 11 count in Q_8, and Exercise 16 uses Q_8 x C_2.
   - id: grp.zoo.circle
     reason: The theorem on models of the circle compares the unit circle in the complex plane with SO_2(R) and R/Z.
   - id: grp.zoo.v4
-    reason: The example of telling groups apart, the false statement on equal orders and Exercises 4, 10 and 13 compare groups with the Klein four-group V_4 = {e, a, b, ab}.
+    reason: The example of telling groups apart, the false statement on equal orders and Exercises 4, 5(d), 10 and 13 compare groups with the Klein four-group V_4 = {e, a, b, ab}.
   - id: grp.zoo.d4
-    reason: The example of telling groups apart and Exercises 1, 5 and 11 count elements and subgroups in D_4, the symmetries of a square.
+    reason: The example of telling groups apart and Exercises 1, 5(c) and 11 count elements and subgroups in D_4, the symmetries of a square; the false statement that D_n is isomorphic to S_n takes D_4 as its witness.
   - id: grp.zoo.heisenberg-p
     reason: The witness to the false statement on equal counts of elements of each order is the unitriangular group over Z/3.
   - id: grp.permutations.conjugacy-is-cycle-type
@@ -40,6 +40,8 @@ assumes:
     reason: Exercise 8(a) uses the sign of a permutation as a surjective homomorphism from S_3 onto {1, -1}.
   - id: grp.foundations.transport-of-structure
     reason: The example of R/Z as an interval and the remark on why isomorphism classes are not sets carry a group operation along a bijection.
+  - id: grp.products.direct-product
+    reason: A forward reference, used only as a source of concrete groups with the product taken coordinate by coordinate. Exercise 1 counts orders in C_4 x C_2 and C_2 x C_2 x C_2, the false statement on equal counts of orders uses C_3 x C_3 x C_3, Exercise 8(c) computes the centre of C_2 x S_3, and Exercise 16 uses C_4 x C_4, Q_8 x C_2 and C_6 x C_2.
 techniques: [tech.transport-structure-along-an-isomorphism, tech.distinguish-by-an-invariant, tech.identify-by-a-faithful-action-and-order, tech.compare-sizes-to-force-equality, tech.count-elements-by-order, tech.check-well-definedness, tech.rewrite-to-a-normal-form, tech.define-on-generators-and-check-relations, tech.pin-down-a-map-by-generator-images, tech.check-on-generators, tech.split-cases-by-largest-element-order, tech.search-the-small-groups-first, tech.drop-a-hypothesis, tech.test-against-infinite-groups]
 connections:
   - from: grp.homs.isomorphic-groups
@@ -68,7 +70,7 @@ connections:
     reason: The inverse of a bijective homomorphism of groups is a homomorphism, but the inverse of a bijective order-preserving map need not preserve order; the false statement on ordered sets in this lesson gives a two-element witness.
 checks:
   scripts: [checks/isomorphisms.py]
-  attack: {date: 2026-12-04, objections: 13, open: 0}
+  attack: {date: 2026-12-04, objections: 17, open: 0}
 ---
 
 # Isomorphisms and what they preserve

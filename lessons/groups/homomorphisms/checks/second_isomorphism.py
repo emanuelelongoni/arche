@@ -197,6 +197,10 @@ def check_eg_s4():
     assert quotient_is_cyclic(A4, N)
     # S_4/V_4 is not abelian (it is a copy of S_3)
     assert not quotient_abelian(S4, N)
+    # the copy of S_3 (first row) and <(1 2)>: both meet V_4 only in e; only S_3 fills S_4
+    T = gen(4, [_cyc(4, [(1, 2)])])
+    assert T & N == {e4} and len(setmul(T, N)) // len(N) == 2 and setmul(T, N) != S4
+    assert S3_in_S4 & N == {e4} and setmul(S3_in_S4, N) == S4 and len(S4) // len(N) == 6
     report(uid, "intersections with V_4, orders of HV_4 and HV_4/V_4 for <(1 2 3 4)>, A_4, D_4")
 
 
@@ -368,6 +372,10 @@ def check_false_other_side():
     assert coset(mul(a, b), H) != coset(mul(a2, b), H)
     assert coset(a, H) == frozenset([_cyc(3, [(1, 3)]), _cyc(3, [(1, 2, 3)])])
     assert mul(a, b) == ident(3) and mul(a2, b) == _cyc(3, [(2, 3)])
+    assert mul(_cyc(3, [(1, 2, 3)]), _cyc(3, [(1, 2)])) == _cyc(3, [(1, 3)])
+    assert coset(_cyc(3, [(2, 3)]), H) != H and len(N) // len(H & N) == 3
+    g = _cyc(3, [(1, 2, 3)])
+    assert mul(mul(g, _cyc(3, [(1, 2)])), inv(g)) == _cyc(3, [(2, 3)]) and _cyc(3, [(2, 3)]) not in H
     report(uid, "S_3 with H = <(1 2)>, N = A_3: indices 3 and 3, but (1 3)H = (1 2 3)H while (1 3)(1 3)H != (1 2 3)(1 3)H")
 
 
@@ -404,7 +412,8 @@ def check_ex02():
     assert H & N == {e4}
     HN = setmul(H, N)
     assert HN == frozenset([e4, r2, s, mul(r2, s)]) and is_subgroup(HN) and len(HN) // len(N) == 2
-    assert mul(r2, s) == _cyc(4, [(1, 3)])
+    assert mul(r2, s) == _cyc(4, [(1, 3)]) and r2 == _cyc(4, [(1, 3), (2, 4)])
+    assert all(mul(r2, g) == mul(g, r2) for g in D4)
     R = gen(4, [r])
     assert R & N == N and setmul(R, N) == R and len(R) // len(N) == 2
     assert len(R) // len(R & N) == 2
@@ -447,9 +456,21 @@ def check_ex07():
         assert len(HN) // len(N) == q, name
     H = gen(4, [_cyc(4, [(1, 2)]), _cyc(4, [(3, 4)])])
     assert H & N == {e4, _cyc(4, [(1, 2), (3, 4)])}
+    T = _cyc(4, [(1, 2)])
+    assert coset(T, N) == frozenset([_cyc(4, [(1, 2)]), _cyc(4, [(3, 4)]), _cyc(4, [(1, 3, 2, 4)]), _cyc(4, [(1, 4, 2, 3)])])
+    assert setmul(H, N) == setmul(gen(4, [T]), N) == (N | coset(T, N))
+    assert all(sum(1 for i in range(4) for j in range(i + 1, 4) if p[i] > p[j]) % 2 == 0 for p in setmul(gen(4, [_cyc(4, [(1, 2, 3)])]), N))
     assert setmul(gen(4, [_cyc(4, [(1, 2, 3)])]), N) == A4
     assert setmul(gen(4, [_cyc(4, [(1, 2)])]), N) == gen(4, [_cyc(4, [(1, 2)]), _cyc(4, [(1, 3), (2, 4)])])
     report(uid, "orders of HV_4/V_4 in S_4: 2, 3, 2, 6 for <(1 2)>, <(1 2 3)>, <(1 2),(3 4)>, S_3")
+
+
+def check_ex09():
+    uid = "x.grp.homs.second-isomorphism.09"
+    subs = {gen(4, [x, y]) for x in S4 for y in S4}
+    eights = [P for P in subs if len(P) == 8]
+    assert len(eights) == 3 and all(V4 <= P for P in eights)
+    report(uid, "the three subgroups of order 8 of S_4 contain V_4")
 
 
 def check_ex10():
@@ -489,7 +510,7 @@ def check_ex15():
     invol = [p for p in S3 if order(p) == 2]
     assert len(invol) == 3
     g = _cyc(3, [(1, 2, 3)])
-    assert frozenset(mul(mul(g, x), inv(g)) for x in comps[0]) in comps[1:]
+    assert frozenset(mul(mul(g, x), inv(g)) for x in comps[0]) == comps[2]
     # V_4: <b> and <ab> are complements of <a> and are not conjugate (V_4 is abelian)
     V, ns = zgroup(2, 2)
     N, H1, H2 = sub_gen([(1, 0)], ns), sub_gen([(0, 1)], ns), sub_gen([(1, 1)], ns)
@@ -536,6 +557,8 @@ def check_ex16():
     A, B, C = sub_gen([(1, 0)], ns), sub_gen([(0, 1)], ns), sub_gen([(1, 1)], ns)
     sm = lambda X, Y: frozenset(add(x, y, ns) for x in X for y in Y)
     assert sm(A, B) & C == C and sm(A & C, B & C) == {(0, 0)}
+    assert sm(A & B, C) == C and sm(A, C) & sm(B, C) == frozenset(V)
+    assert 60 * 2 * 2 * 2 == 480 == 240 * 2 and gcd(4, 6) == 2 and gcd(6, 10) == 2 and gcd(10, 4) == 2
     report(uid, "lcm(a,b,c) gcd(a,b) gcd(b,c) gcd(c,a) = abc gcd(a,b,c) and both distributive laws for a, b, c <= 30; 2,2,2 and 4,6,10; V_4")
 
 
@@ -581,6 +604,7 @@ if __name__ == "__main__":
     check_ex04()
     check_ex05()
     check_ex07()
+    check_ex09()
     check_ex10()
     check_ex11()
     check_ex12_instances()

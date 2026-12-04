@@ -16,3 +16,4 @@ To be filled as lessons are written.
 ## Departures from the blueprint
 
 - No blueprint file for this cluster was available on 4 December 2026 at the start of work. A planning agent wrote `plan.yaml` from the cluster's scope and anchors in `lessons/blueprint/clusters.yaml`. Planned but unwritten units of this cluster are cited by id in backticks, since the gate does not read `plan.yaml` (request recorded in `proposals.yaml`).
+- The prompt asked for lessons marked `hard` to be written, and for every attack to be run, by a stronger model. That model's allowance ran out at 18:15 UTC and did not return before the end of the session, so all writers and attackers ran on the session's own model. Attacks are still made by fresh agents given only the lesson file.

@@ -311,6 +311,11 @@ assert all(Q8.is_normal(H) for H in Q8.subgroups())
 assert A4.centre() == frozenset([A4.e])
 assert count_by_order(A4.normal_subgroups()) == {1: 1, 4: 1, 12: 1}
 assert A4.subgroup_orders() == {1, 2, 3, 4, 12}
+# the first non-trivial term of each chain is the centre, and D_4 / <r^2> is V_4:
+# order 4, every square of D_4 lies in <r^2>, and the image of <r> is one of its subgroups of order 2
+assert chain_d4[1] == D4.centre() and chain_q8[1] == Q8.centre()
+assert len(D4) // len(chain_d4[1]) == 4 and all(D4.m(x, x) in chain_d4[1] for x in D4.elements)
+assert len(chain_d4[2]) // len(chain_d4[1]) == 2
 done("grp.pgroups.pair-d4-q8-and-a4")
 
 
@@ -429,6 +434,14 @@ done("grp.pgroups.false-converse-of-lagrange")
 assert count_by_order(V4.subgroups()) == {1: 1, 2: 3, 4: 1}
 assert count_by_order(V4.normal_subgroups()) == {1: 1, 2: 3, 4: 1}
 assert count_by_order(D4.normal_subgroups()) == {1: 1, 2: 1, 4: 3, 8: 1}
+# in D_4 the choice in Proof A that varies is made in D_4 / Z(D_4), not in Z(D_4):
+# Z(D_4) has one subgroup of order 2, and the three normal subgroups of order 4 are the preimages
+# Z u xZ of the three subgroups of order 2 of the quotient (one for each coset xZ other than Z)
+ZD4 = D4.centre()
+assert len(ZD4) == 2
+cosets = {frozenset(D4.mul(x, z) for z in ZD4) for x in D4.elements} - {ZD4}
+assert len(cosets) == 3
+assert {ZD4 | C for C in cosets} == {H for H in D4.normal_subgroups() if len(H) == 4}
 done("grp.pgroups.false-unique-subgroup-of-each-order")
 
 H = D4.gen([s])
@@ -456,6 +469,15 @@ fours = [H for H in Q8.subgroups() if len(H) == 4]
 assert len(fours) == 3
 for K in fours:
     assert any(frozenset(f[x] for x in K) != K for f in auts_q8)
+# the level at which the choice is made: in V_4 the centre is V_4 itself, with three subgroups of order 2;
+# in Q_8 the centre has a single subgroup of order 2 (forced), every subgroup of order 4 contains it, and
+# the automorphism i -> j -> k permutes the three subgroups of order 4 (the preimages of the three
+# subgroups of order 2 of Q_8 / Z(Q_8)) in one cycle
+assert V4.centre() == V4.set
+assert [x for x in Q8.elements if Q8.order(x) == 2] == [m1]
+assert all(K >= Q8.centre() for K in fours)
+img = lambda K: frozenset(cycle[x] for x in K)
+assert img(Q8.gen([qi])) == Q8.gen([qj]) and img(Q8.gen([qj])) == Q8.gen([qk]) and img(Q8.gen([qk])) == Q8.gen([qi])
 done("grp.pgroups.false-characteristic-subgroup-of-every-order")
 
 
@@ -485,10 +507,14 @@ assert H27.is_normal(B27) and Z27 <= B27 and len(B27) == 9
 done("x.grp.pgroups.subgroups-of-every-order.02", "(p = 3, 5)")
 
 # Exercise 4
-assert 4 in S4.subgroup_orders() and 8 in S4.subgroup_orders()
+# (c) an instance: S_4 x C_2 has order 48, a subgroup of order 16 (D_4 x C_2), and one of order 8 inside it
+S4C2 = direct(S4, C2, "S_4 x C_2")
+H16 = S4C2.gen([(cyc(4, [0, 1, 2, 3]), 0), (cyc(4, [0, 2]), 0), (S4.e, 1)])
+H8 = S4C2.gen([(cyc(4, [0, 1, 2, 3]), 0), (cyc(4, [0, 2]), 0)])
+assert len(S4C2) == 48 and len(H16) == 16 and len(H8) == 8 and H8 <= H16
 C6 = cyclic(6)
 assert count_by_order(C6.normal_subgroups()) == {1: 1, 2: 1, 3: 1, 6: 1}
-done("x.grp.pgroups.subgroups-of-every-order.04", "(witnesses V_4, A_4 and C_6; (c) on S_4)")
+done("x.grp.pgroups.subgroups-of-every-order.04", "(witnesses V_4, A_4 and C_6; (c) on S_4 x C_2)")
 
 # Exercise 5: which groups have a subgroup of every order dividing their order
 def every_divisor(G):

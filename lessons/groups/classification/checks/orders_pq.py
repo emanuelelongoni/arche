@@ -312,6 +312,13 @@ done(unit)
 
 unit = "grp.classification.false-pq-cyclic"
 assert len(S3) == 6 and not S3.is_abelian()
+# "Why it is tempting": 15 is the smallest product of two odd primes; 15, 33, 35, 51 are cyclic only,
+# while 21 and 39 (and 21 lies between 15 and 33) have a non-abelian group: p | q - 1 decides.
+odd_pq = sorted(p * q for q in primes_below(60) for p in primes_below(q) if p > 2 and p * q < 60)
+assert odd_pq[:6] == [15, 21, 33, 35, 39, 51]
+for n, (p, q), cyc_only in [(15, (3, 5), True), (33, (3, 11), True), (35, (5, 7), True), (51, (3, 17), True),
+                            (21, (3, 7), False), (39, (3, 13), False)]:
+    assert p * q == n and ((q - 1) % p != 0) == cyc_only
 done(unit)
 
 unit = "grp.classification.false-each-twist-a-new-group"
@@ -363,6 +370,10 @@ assert len(A39) == 39 and not A39.is_abelian()
 b3, b9 = (3, 0), (9, 0)
 assert A39.power(b3, 2) == b9 and A39.power(b9, 2) == b3
 assert A39.conj(b3, (1, 1)) == (1, 3) and A39.conj(b9, (1, 1)) == (1, 9)
+# (b) not unique: every x -> 3x + c has order 3 and twist 3 on a; (c) unique inside <b> = {e, b, b^2}
+assert all(A39.order((3, c)) == 3 and A39.conj((3, c), (1, 1)) == (1, 3) for c in range(13))
+assert all(A39.order((9, c)) == 3 and A39.conj((9, c), (1, 1)) == (1, 9) for c in range(13))
+assert [g for g in A39.generated([b3]) if A39.conj(g, (1, 1)) == (1, 9)] == [b9]
 done(unit)
 
 unit = "x.grp.classification.orders-2p-pq-and-p-squared.05"

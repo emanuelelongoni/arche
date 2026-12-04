@@ -312,7 +312,7 @@ done(unit)
 
 unit = "grp.classification.false-pq-cyclic"
 assert len(S3) == 6 and not S3.is_abelian()
-# "Why it is tempting": 15 is the smallest product of two odd primes; 15, 33, 35, 51 are cyclic only,
+# "Why it is tempting": 15 is the smallest product of two distinct odd primes; 15, 33, 35, 51 are cyclic only,
 # while 21 and 39 (and 21 lies between 15 and 33) have a non-abelian group: p | q - 1 decides.
 odd_pq = sorted(p * q for q in primes_below(60) for p in primes_below(q) if p > 2 and p * q < 60)
 assert odd_pq[:6] == [15, 21, 33, 35, 39, 51]
@@ -370,10 +370,17 @@ assert len(A39) == 39 and not A39.is_abelian()
 b3, b9 = (3, 0), (9, 0)
 assert A39.power(b3, 2) == b9 and A39.power(b9, 2) == b3
 assert A39.conj(b3, (1, 1)) == (1, 3) and A39.conj(b9, (1, 1)) == (1, 9)
-# (b) not unique: every x -> 3x + c has order 3 and twist 3 on a; (c) unique inside <b> = {e, b, b^2}
+# (b) not unique: every x -> 3x + c has order 3 and twist 3 on a
 assert all(A39.order((3, c)) == 3 and A39.conj((3, c), (1, 1)) == (1, 3) for c in range(13))
-assert all(A39.order((9, c)) == 3 and A39.conj((9, c), (1, 1)) == (1, 9) for c in range(13))
-assert [g for g in A39.generated([b3]) if A39.conj(g, (1, 1)) == (1, 9)] == [b9]
+# (c) the elements with twist 9 on a are exactly the 13 maps x -> 9x + c, i.e. the a^j b^2; b^2 among them
+a13 = (1, 1)
+twist9 = sorted(g for g in A39.elements if A39.conj(g, a13) == A39.power(a13, 9))
+assert twist9 == sorted((9, c) for c in range(13)) and len(twist9) == 13
+assert twist9 == sorted(A39.mul(A39.power(a13, j), A39.power(b3, 2)) for j in range(13))
+assert b9 in twist9 and A39.generated([b9]) == A39.generated([b3])
+# normal form: every element is a^j b^k (0 <= j < 13, 0 <= k < 3) in exactly one way, with twist 3^k
+nf = [A39.mul(A39.power(a13, j), A39.power(b3, k)) for j in range(13) for k in range(3)]
+assert len(set(nf)) == 39
 done(unit)
 
 unit = "x.grp.classification.orders-2p-pq-and-p-squared.05"

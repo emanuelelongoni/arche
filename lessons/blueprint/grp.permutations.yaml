@@ -140,6 +140,9 @@ route:
       - {of: grp.permutations.centre-of-sn, slug: proof-conjugate-by-a-transposition, idea: "if sigma(a) = b with a != b, pick c different from a and b; conjugating sigma by (b c) changes where a goes"}
       - {of: grp.permutations.centre-of-sn, slug: proof-classes-of-size-one, idea: "a central element is alone in its class, and the class size formula equals 1 only for the identity when n >= 3"}
       - {of: grp.permutations.conjugate-to-coprime-powers, slug: proof-same-cycle-type, idea: "a power coprime to every cycle length keeps every cycle a cycle of the same length"}
+      - {of: grp.permutations.number-of-classes-of-sn, slug: proof-classes-are-cycle-types, idea: "two permutations are conjugate exactly when they have the same cycle type, and the cycle types of elements of S_n are the partitions of n"}
+      - {of: grp.permutations.centraliser-of-n-cycle, slug: proof-commuting-forces-a-power, idea: "if tau commutes with the n-cycle sigma and tau(1) = sigma^j(1) then tau(sigma^i(1)) = sigma^(i+j)(1) for every i, so tau = sigma^j; for an (n-1)-cycle tau must fix the fixed point, and the same argument runs on the other n-1 points"}
+      - {of: grp.permutations.centraliser-of-n-cycle, slug: proof-compare-with-the-order-formula, idea: "the cyclic group lies in the centraliser, and the formula for the order of a centraliser gives n for an n-cycle and n-1 for an (n-1)-cycle"}
     false_statements:
       - {id: grp.permutations.false-same-order-conjugate, gist: "elements of S_n of the same order are conjugate", witness: "(1 2) and (1 2)(3 4) in S_4"}
       - {id: grp.permutations.false-same-type-conjugate-in-a-subgroup, gist: "two elements of a subgroup H of S_n with the same cycle type are conjugate in H", witness: "(1 2 3) and (1 3 2) in A_3, which is abelian"}
@@ -196,6 +199,8 @@ route:
       - {of: grp.permutations.transposition-merges-or-splits, slug: proof-cut-or-join-the-cycles, idea: "write the cycle or two cycles containing a and b starting at a and at b and multiply out"}
       - {of: grp.permutations.minimal-transposition-length, slug: proof-count-cycles-step-by-step, idea: "the identity has n cycles and each transposition changes the count by exactly one, so at least n - c are needed; splitting each cycle shows n - c suffice"}
       - {of: grp.permutations.adjacent-length-is-inversions, slug: proof-each-adjacent-swap-moves-the-inversion-count-by-one, idea: "an adjacent swap creates or destroys exactly one inversion, and a permutation with an inversion has an adjacent one to remove"}
+      - {of: grp.permutations.cycle-as-transpositions, slug: proof-follow-each-point, idea: "apply the product from right to left to each a_i: a_i is first moved by (a_1 a_i), to a_1, and then by (a_1 a_(i+1)), to a_(i+1)"}
+      - {of: grp.permutations.cycle-as-transpositions, slug: proof-peel-off-one-transposition, idea: "(a_1 ... a_k) = (a_1 a_k)(a_1 ... a_(k-1)), and induct on k"}
     false_statements:
       - {id: grp.permutations.false-any-transposition-with-an-n-cycle, gist: "any transposition together with any n-cycle generates S_n", witness: "(1 3) and (1 2 3 4) generate a dihedral group of order 8 in S_4; n = 4 is the smallest case"}
       - {id: grp.permutations.false-any-n-minus-one-transpositions, gist: "any n-1 distinct transpositions generate S_n", witness: "(1 2), (1 3), (2 3) in S_4 all fix 4 and generate a copy of S_3; n = 4 is the smallest case"}
@@ -249,6 +254,8 @@ route:
       - {of: grp.permutations.sign, slug: proof-determinant-of-the-permutation-matrix, idea: "send sigma to its permutation matrix and take the determinant; this is a proof only when det and its multiplicativity have been built without the sign, for example by cofactor expansion and row operations, and the lesson says so"}
       - {of: grp.permutations.sign-formulas, slug: proof-evaluate-on-a-cycle, idea: "all the formulas are multiplicative or computed from a factorisation into k-1 transpositions per k-cycle, so it suffices to compare them on transpositions and cycles"}
       - {of: grp.permutations.sign-is-unique, slug: proof-transpositions-are-conjugate-and-generate, idea: "a homomorphism to an abelian group is constant on a conjugacy class; all transpositions are conjugate, generate S_n, and have image of order at most 2"}
+      - {of: grp.permutations.sign-of-a-cycle, slug: proof-write-the-cycle-as-transpositions, idea: "a k-cycle is a product of k-1 transpositions, each of sign -1, and the sign is multiplicative"}
+      - {of: grp.permutations.sign-of-a-cycle, slug: proof-count-the-inversions-of-a-standard-cycle, idea: "conjugate permutations have the same sign, so take (1 2 ... k), whose bottom row 2, 3, ..., k, 1 has exactly k-1 inversions"}
     false_statements:
       - {id: grp.permutations.false-even-order-means-odd, gist: "a permutation of even order is an odd permutation", witness: "(1 2)(3 4) in S_4 has order 2 and is even"}
       - {id: grp.permutations.false-even-length-cycle-is-even, gist: "a cycle of even length is an even permutation", witness: "the transposition (1 2) in S_2 is a cycle of length 2 and is odd"}
@@ -414,6 +421,7 @@ route:
       - {of: grp.permutations.classes-of-a5, slug: proof-apply-the-criterion-type-by-type, idea: "of the types 1^5, 2^2 1, 3 1^2 and 5 only the last has distinct odd parts; the normaliser of the subgroup generated by a 5-cycle has order 20 in S_5 and 10 in A_5, which decides which powers are conjugate"}
       - {of: grp.permutations.number-of-classes-of-an, slug: proof-count-split-types-twice, idea: "each even type gives one class, or two when it splits"}
       - {of: grp.permutations.conjugate-to-inverse-in-an, slug: proof-sign-of-the-cycle-reversing-permutation, idea: "x is carried to x^-1 by reversing each cycle, a product of (k-1)/2 transpositions on a cycle of odd length k; when the centraliser is even all conjugators have this parity"}
+      - {of: grp.permutations.classes-of-small-an, slug: proof-test-each-even-cycle-type, idea: "list the even cycle types with their sizes in S_n; exactly those with distinct odd parts split in half: (3,1) for n = 4, (5,1) for n = 6, (7) for n = 7"}
     false_statements:
       - {id: grp.permutations.false-same-type-conjugate-in-an, gist: "two elements of A_n of the same cycle type are conjugate in A_n", witness: "(1 2 3) and (1 3 2) in A_3; in A_4 for a non-abelian example"}
       - {id: grp.permutations.false-every-class-splits, gist: "every class of S_n contained in A_n splits into two classes of A_n", witness: "the three double transpositions form a single class of A_4"}
@@ -468,6 +476,8 @@ route:
       - {of: grp.permutations.a4-no-subgroup-of-order-6, slug: proof-intersect-with-the-klein-four-group, idea: "if H had order 6 then H and V would both be normal, and the product formula gives an intersection of order 2; a normal subgroup of order 2 is central, but the three double transpositions are conjugate"}
       - {of: grp.permutations.a4-no-subgroup-of-order-6, slug: proof-neither-group-of-order-6-fits, idea: "a group of order 6 is cyclic or isomorphic to S_3 (grp.classification.order-up-to-7); A_4 has no element of order 6, and its elements of order 2 commute while those of S_3 do not"}
       - {of: grp.permutations.subgroups-of-a4, slug: proof-go-through-the-possible-orders, idea: "orders 2 and 3 give cyclic subgroups; a subgroup of order 4 contains no 3-cycle so it lies in V; order 6 is excluded"}
+      - {of: grp.permutations.klein-four-in-s4, slug: proof-a-whole-class-closed-under-products, idea: "the three double transpositions form a whole conjugacy class of S_4 and the product of any two of them is the third, so with e they form a subgroup that is a union of classes"}
+      - {of: grp.permutations.klein-four-in-s4, slug: proof-kernel-of-a-map-to-s3, idea: "V is the set of permutations that keep each of the three partitions of {1,2,3,4} into two pairs, and so is the kernel of a homomorphism from S_4 to S_3"}
     false_statements:
       - {id: grp.permutations.false-every-klein-four-in-s4-is-normal, gist: "every subgroup of S_4 isomorphic to the Klein four-group is normal", witness: "{e, (1 2), (3 4), (1 2)(3 4)} is not: conjugating (1 2) by (1 3) gives (2 3)"}
       - {id: grp.permutations.false-normal-in-normal-in-a4, gist: "a normal subgroup of a normal subgroup of A_4 is normal in A_4", witness: "the subgroup generated by (1 2)(3 4) is normal in V and V is normal in A_4, but conjugation by (1 2 3) moves (1 2)(3 4)"}
@@ -572,7 +582,7 @@ route:
       - {id: grp.permutations.false-an-simple-iff-n-at-least-5, gist: "A_n is simple iff n >= 5", witness: "A_3 has order 3 and is simple; A_1 and A_2 are trivial and A_4 is not simple"}
       - {id: grp.permutations.false-a4-is-simple, gist: "A_n is simple for every n >= 4", witness: "the Klein four-group is normal in A_4"}
       - {id: grp.permutations.false-normal-subgroups-of-sn-for-all-n, gist: "for every n the normal subgroups of S_n are 1, A_n, S_n", witness: "S_4 has the Klein four-group as well; n = 4 is the only exception"}
-      - {id: grp.permutations.false-simple-subgroup-of-index-two-gives-three-normal-subgroups, gist: "a group with a simple normal subgroup of index 2 has exactly three normal subgroups", witness: "the cyclic group of order 6 has four: its subgroup of order 3 is simple of index 2, and the subgroup of order 2 is normal too"}
+      - {id: grp.permutations.false-simple-subgroup-of-index-two-gives-three-normal-subgroups, gist: "a group with a simple normal subgroup of index 2 has exactly three normal subgroups", witness: "the Klein four-group has five normal subgroups, and each subgroup of order 2 in it is simple of index 2; the cyclic group of order 6 has four"}
     examples:
       - "the commutator computation for each of the four cases, in A_6 and A_7"
       - "A_6 by arithmetic: no sum of 1 with some of 45, 40, 40, 90, 72, 72 divides 360 except 1 and 360"

@@ -280,3 +280,83 @@ Let $H$ and $K$ be finite. Consider the map $\mu : H \times K \to HK$, $\mu(h, k
 *Packaging.* Direct; a double count.
 
 **Comparing the two proofs.** These are different ideas. Proof A matches cosets one for one, so it works for infinite groups and gives an explicit bijection: the map that, when $K$ is normal, is the isomorphism of the second isomorphism theorem. Proof B counts the fibres of multiplication $H \times K \to HK$ and gives only sizes, so it needs $H$ and $K$ finite and says nothing about which coset corresponds to which. Proof B's count is the one to remember when $HK$ is not a subgroup and only its size matters; Proof A's bijection is the one that becomes a group isomorphism when $K$ is normal.
+
+## Examples and false neighbours
+
+<!-- unit: kind=example id=grp.homs.eg-s4-modulo-v4 check=script -->
+**Example (several subgroups of $S_4$ seen modulo $V_4$).** Keep $N = V_4 \trianglelefteq S_4$ as in the opening pair, and let $H$ vary. The theorem predicts $|HV_4/V_4| = |H| / |H \cap V_4|$, and the table confirms it.
+
+| $H$ | $\lvert H \rvert$ | $H \cap V_4$ | $HV_4$ | $HV_4/V_4$ |
+|---|---|---|---|---|
+| copy of $S_3$ fixing $4$ | $6$ | $\lbrace e \rbrace$ | $S_4$ | order $6$, a copy of $S_3$ |
+| $\langle (1\,2\,3\,4) \rangle$ | $4$ | $\lbrace e, (1\,3)(2\,4) \rbrace$ | $D = \langle (1\,2\,3\,4), (1\,3) \rangle$, order $8$ | order $2$ |
+| $A_4$ | $12$ | $V_4$ | $A_4$ | order $3$, cyclic |
+| $D$ | $8$ | $V_4$ | $D$ | order $2$ |
+
+Three points stand out. First, $H = \langle (1\,2\,3\,4) \rangle$ is cyclic of order $4$, and its image in $S_4/V_4$ has order only $2$, because its square $(1\,3)(2\,4)$ is collapsed. Second, when $H$ contains $V_4$ the theorem says only that $H/V_4 \cong H/V_4$. It is the third isomorphism theorem ([[grp.homs.third-isomorphism]]) that describes such subgroups inside $S_4/V_4$. Third, the first row and the trivial intersection of $\langle (1\,2) \rangle$ with $V_4$ show the two hypotheses of part 3 of [[grp.homs.complement-copies-quotient]] at work. Both $S_3$ and $\langle (1\,2) \rangle$ meet $V_4$ only in $e$, so each is isomorphic to its image. Only $S_3$ satisfies $HV_4 = S_4$, and only $S_3$ is a copy of the whole quotient $S_4/V_4$, which has order $6$, while $\langle (1\,2) \rangle$ has order $2$.
+
+<!-- unit: kind=example id=grp.homs.eg-dihedral-quotients check=script -->
+**Example (quotients of dihedral groups read off from a subgroup).** In $D_n$, of order $2n$, let $r$ be a rotation of order $n$ and $s$ a reflection, so that $srs^{-1} = r^{-1}$ and $D_n = \lbrace r^k, sr^k : 0 \le k < n \rbrace$ ([[grp.zoo.dn]]).
+
+- The rotations $R = \langle r \rangle$ form a subgroup of index $2$, hence a normal one ([[grp.cosets.index-two-normal]]). The subgroup $\langle s \rangle = \lbrace e, s \rbrace$ meets $R$ only in $e$, and $\langle s \rangle R$ has $2 \cdot n = 2n$ elements, so it is $D_n$. By [[grp.homs.complement-copies-quotient]], $D_n/R \cong \langle s \rangle$, cyclic of order $2$.
+- In $D_6$ (order $12$), let $N = \langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$. It is normal, because conjugation by $s$ sends $r^2$ to $r^{-2} = r^4 \in N$ and conjugation by $r$ fixes it. Let $H = \lbrace e, r^3, s, r^3 s \rbrace$. The rotation $r^3$ commutes with $s$, since $sr^3s^{-1} = r^{-3} = r^3$, and $r^3, s, r^3 s$ all have order $2$. So $H$ is a subgroup, a copy of $V_4$. It meets $N$ only in $e$, and $|HN| = 4 \cdot 3 = 12$ by [[grp.homs.diamond-indices]], so $HN = D_6$. Hence $D_6/\langle r^2 \rangle \cong H \cong V_4$, with no multiplication table of cosets written down.
+
+<!-- unit: kind=example id=grp.homs.eg-gcd-and-lcm check=script -->
+**Example (the diamond in $\mathbb{Z}$ gives $\gcd \cdot \operatorname{lcm} = ab$).** Let $a, b$ be positive integers. Every subgroup of $\mathbb{Z}$ is $c\mathbb{Z}$ for a unique $c \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+- $a\mathbb{Z} + b\mathbb{Z}$ is a subgroup, say $d\mathbb{Z}$ with $d > 0$. It contains $a$ and $b$, so $d$ divides both. Any common divisor of $a$ and $b$ divides every $ax + by$, in particular $d$. So $d = \gcd(a, b)$.
+- $a\mathbb{Z} \cap b\mathbb{Z}$ is a subgroup, say $m\mathbb{Z}$ with $m > 0$ (it contains $ab$). Its elements are the common multiples of $a$ and $b$, and each of them is a multiple of $m$. So $m = \operatorname{lcm}(a, b)$.
+
+Every subgroup of $\mathbb{Z}$ is normal, so the theorem applies with $H = a\mathbb{Z}$ and $N = b\mathbb{Z}$:
+
+$$d\mathbb{Z}/b\mathbb{Z} \;\cong\; a\mathbb{Z}/m\mathbb{Z} .$$
+
+The left side has $b/d$ elements (the cosets of $0, d, 2d, \dots, b - d$), and the right side has $m/a$. So $b/d = m/a$, that is
+
+$$\gcd(a, b)\cdot \operatorname{lcm}(a, b) = ab ,$$
+
+proved without factorising into primes. For $a = 12$, $b = 18$: $d = 6$, $m = 36$, and $18/6 = 3 = 36/12$.
+
+<!-- unit: kind=example id=grp.homs.eg-quotients-are-not-fractions check=script -->
+**Example (quotients are not fractions).** Written as
+
+$$\frac{HN}{N} \cong \frac{H}{H \cap N}, \qquad \frac{HK}{K} \cong H \ \text{ when } H \cap K = \lbrace e \rbrace, \qquad \frac{G/N}{M/N} \cong \frac{G}{M} \ \text{ when } N \le M ,$$
+
+the second and third isomorphism theorems ([[grp.homs.third-isomorphism]] is the third) look like rules for cancelling fractions. That is a fair way to remember them. But each cancellation needs hypotheses that fractions do not: normality, so that the quotients exist; a trivial intersection for the middle rule ([[grp.homs.false-hn-over-n-is-h]]); and containment for the third. Other rules of arithmetic do not carry over at all. Here are three that fail, all in $G = C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$, with $a$ of order $4$, $b$ of order $2$, and $G$ abelian, so every subgroup is normal.
+
+1. *"Equal quotients have equal denominators": if $G/H \cong G/K$ then $H \cong K$.* False: $H = \langle a \rangle$ is cyclic of order $4$, while $K = \langle a^2, b \rangle$ has three elements of order $2$ and so is a copy of $V_4$. Both have index $2$, so both quotients have order $2$ and are isomorphic.
+2. *"Equal denominators give equal quotients": if $H \cong K$ then $G/H \cong G/K$.* False: $\langle a^2 \rangle$ and $\langle b \rangle$ both have order $2$. In $G/\langle a^2 \rangle$ every element has order at most $2$, so it is a copy of $V_4$. In $G/\langle b \rangle$ the coset of $a$ has order $4$, so it is cyclic of order $4$.
+3. *"Cross-multiplying": if $N \cong N'$ and $G/N \cong G'/N'$ then $G \cong G'$.* False: $C_4$ and $V_4$ each have a subgroup of order $2$ with quotient of order $2$, and $C_4 \not\cong V_4$. A group is not determined by a normal subgroup and the quotient.
+
+The other side of the diamond, $HN/H \cong N/(H \cap N)$, is a fourth tempting cancellation that fails: [[grp.homs.false-diamond-other-side]].
+
+<!-- unit: kind=false-statement id=grp.homs.false-product-of-subgroups-is-subgroup check=script -->
+**False: "for any two subgroups $H$ and $N$ of $G$, the set $HN$ is a subgroup", so that the second isomorphism theorem would need no normality.**
+
+*Why it is tempting.* In an abelian group it is true, and $HN$ looks like the smallest subgroup containing $H$ and $N$. Part 1 of [[grp.homs.second-isomorphism]] even calls it that.
+
+*Witness.* In $S_3$ let $H = \langle (1\,2) \rangle$ and $N = \langle (1\,3) \rangle$. Then
+
+$$HN = \lbrace e,\ (1\,2),\ (1\,3),\ (1\,2)(1\,3) \rbrace = \lbrace e,\ (1\,2),\ (1\,3),\ (1\,3\,2) \rbrace ,$$
+
+which has $4$ elements. Since $4$ does not divide $6$, it is not a subgroup ([[grp.cosets.lagrange]]); concretely, $(1\,3)(1\,2) = (1\,2\,3) \notin HN$. No smaller group is a witness, because groups of order less than $6$ are abelian. (This is the same witness as [[grp.cosets.false-product-is-subgroup]], read against the second isomorphism theorem.)
+
+*Where the argument fails.* Part 1 of Proof B rewrites $(hn)(h'n') = (hh')(h'^{-1}nh')n'$ and needs $h'^{-1}nh' \in N$. With $h' = (1\,2)$ and $n = (1\,3)$ the conjugate is $(2\,3)$, which is not in $N$. What survives is [[grp.homs.diamond-indices]]: $HN$ is still the union of $[H : H \cap N] = 2$ cosets of $N$, namely $N$ and $(1\,2)N$.
+
+<!-- unit: kind=false-statement id=grp.homs.false-hn-over-n-is-h check=script -->
+**False: "for $H \le G$ and $N \trianglelefteq G$, $\ HN/N \cong H$."**
+
+*Why it is tempting.* It is the corollary [[grp.homs.complement-copies-quotient]] with its hypothesis forgotten, and it is the fraction rule "cancel $N$".
+
+*Witness.* Let $G = H = C_4 = \langle a \rangle$ and $N = \langle a^2 \rangle$, of order $2$. Then $HN = G$, and $HN/N$ has $4/2 = 2$ elements, while $H$ has $4$.
+
+*Where the argument fails.* Proof A of the corollary sends each coset of $N$ in $HN$ to "its" element of $H$. Here the coset $N = \lbrace e, a^2 \rbrace$ contains two elements of $H$, so the rule does not define a map. The step "if $hN = h'N$ then $h = h'$" used $h^{-1}h' \in H \cap N = \lbrace e \rbrace$, and here $H \cap N = \langle a^2 \rangle$. What is true is $HN/N \cong H/(H \cap N) = C_4/\langle a^2 \rangle$. For finite groups, $HN/N \cong H$ forces $|H \cap N| = 1$ by counting; for infinite groups it does not (Exercise 14).
+
+<!-- unit: kind=false-statement id=grp.homs.false-diamond-other-side check=script -->
+**False: "for $H \le G$ and $N \trianglelefteq G$, also $HN/H \cong N/(H \cap N)$", the other pair of opposite sides of the diamond.**
+
+*Why it is tempting.* The diamond looks symmetric, and the indices do match: by [[grp.homs.diamond-indices]] with the roles of the two subgroups exchanged, $HN = NH$ is the union of $[N : N \cap H]$ left cosets of $H$, so $[HN : H] = [N : H \cap N]$.
+
+*Witness.* In $S_3$ let $H = \langle (1\,2) \rangle$ and $N = A_3 = \langle (1\,2\,3) \rangle$. Then $HN = S_3$ and $H \cap N = \lbrace e \rbrace$, and both indices are $3$. But $H$ is not normal in $S_3$, and the left cosets of $H$ cannot be multiplied: $(1\,3)H = (1\,2\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$, yet multiplying on the right by $(1\,3)$ gives $(1\,3)(1\,3) = e$ and $(1\,2\,3)(1\,3) = (2\,3)$, which lie in the different cosets $H$ and $(2\,3)H$. So $HN/H$ is not a group, and there is nothing to be isomorphic to the group $N/(H \cap N)$ of order $3$.
+
+*Where the argument fails.* Exchanging the roles of $H$ and $N$ in either proof needs $H$ to be normalised by $N$: Proof A projects onto $G/H$, and Proof B moves elements of $H$ past elements of $N$. Here $(1\,2\,3)(1\,2)(1\,2\,3)^{-1} = (2\,3) \notin H$. When both $H$ and $N$ are normal, the theorem applies on both pairs of opposite sides.

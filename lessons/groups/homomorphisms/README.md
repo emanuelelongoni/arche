@@ -30,3 +30,4 @@ The cluster blueprint `lessons/blueprint/grp.homs.yaml` was not on the orchestra
 - No cluster blueprint was available; the route is `plan.yaml`, written in this session.
 
 ## Decisions
+- 18:16 UTC: the stronger model named for hard lessons and for every attacker reached its usage limit (resets after this session's working window). From then on, attackers and the writers of hard lessons run on the session's own model. Each Check record says which attack rounds were made; no lesson claims an attack by the stronger model.

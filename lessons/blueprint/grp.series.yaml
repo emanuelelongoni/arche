@@ -45,7 +45,7 @@ route:
       - "true or false: the product of two subnormal subgroups is a subgroup; a subgroup containing a subnormal subgroup is subnormal; a characteristic subgroup of a subnormal subgroup is subnormal"
       - "example hunt: the smallest group with a subgroup of defect 2; of defect 3; a group with subgroups of every defect up to k"
       - "show that in an abelian or Hamiltonian group every subgroup has defect at most 1, and that in D_(2^k) the subgroup <s> has defect k (uses groups in which every subgroup is normal)"
-      - "prove: if H sn G and H is simple and non-abelian then every conjugate of H either equals H or commutes with it elementwise (level 4)"
+      - "prove: if G is finite, H sn G and H is simple and non-abelian, then every conjugate of H either equals H or commutes with it elementwise (level 4)"
       - "prove: in a finite group in which every subgroup is subnormal, every maximal subgroup is normal and of prime index"
       - "show that a subnormal subgroup of a direct product need not be a product of subgroups of the factors, with an example in V_4"
       - "fill a step: why H_i N is normal in H_(i+1) N"
@@ -104,15 +104,16 @@ route:
     assumes: [grp.series.subnormal-series, grp.series.refinement, grp.series.splicing-series, grp.series.order-from-factors, grp.homs.simple-group, grp.homs.correspondence, grp.cosets.lagrange, grp.foundations.subgroups-of-cyclic, grp.foundations.cyclic-classification, grp.permutations.an-simple, grp.zoo.z, grp.zoo.v4]
     pair: "Z/12, where one can keep refining until the factors have prime order and then no further, beside Z, where every series can be refined again: what stops the refining in the first and not in the second?"
     statements:
-      - {id: grp.series.composition-series, kind: definition, gist: "a composition series is a subnormal series all of whose factors are simple; its factors are composition factors; every finite group has a composition series"}
+      - {id: grp.series.composition-series, kind: definition, gist: "a composition series is a subnormal series all of whose factors are simple (so without repeated terms); every finite group has one, by grp.series.composition-series-exists"}
+      - {id: grp.series.composition-series-exists, kind: theorem, gist: "every finite group has a composition series"}
       - {id: grp.series.maximal-normal-subgroup, kind: theorem, gist: "a normal subgroup N is maximal among proper normal subgroups iff G/N is simple; every non-trivial finite group has one"}
       - {id: grp.series.composition-iff-unrefinable, kind: theorem, gist: "a subnormal series without repeated terms is a composition series iff it has no proper refinement"}
       - {id: grp.series.composition-series-through-a-normal-subgroup, kind: theorem, gist: "in a finite group every subnormal series without repetition refines to a composition series; in particular every normal subgroup is a term of one"}
       - {id: grp.series.composition-series-of-cyclic-groups, kind: theorem, gist: "the composition series of C_n correspond to the orderings of the prime factors of n counted with multiplicity; there are (a_1 + ... + a_k)! / (a_1! ... a_k!) of them for n = p_1^a_1 ... p_k^a_k"}
       - {id: grp.series.abelian-composition-series, kind: theorem, gist: "an abelian group is simple iff it has prime order; an abelian group has a composition series iff it is finite"}
     proofs:
-      - {of: grp.series.composition-series, slug: proof-descend-through-maximal-normal-subgroups, idea: "induct on the order: take a maximal normal subgroup, whose quotient is simple, and continue inside it"}
-      - {of: grp.series.composition-series, slug: proof-take-a-series-of-greatest-length, idea: "a series without repetition has at most log_2 |G| terms, so one of greatest length exists, and it cannot be refined"}
+      - {of: grp.series.composition-series-exists, slug: proof-descend-through-maximal-normal-subgroups, idea: "induct on the order: take a maximal normal subgroup, whose quotient is simple, and continue inside it"}
+      - {of: grp.series.composition-series-exists, slug: proof-take-a-series-of-greatest-length, idea: "a series without repetition has at most log_2 |G| terms, so one of greatest length exists, and it cannot be refined"}
       - {of: grp.series.maximal-normal-subgroup, slug: proof-correspondence-of-normal-subgroups, idea: "normal subgroups of G/N correspond to normal subgroups of G containing N"}
       - {of: grp.series.composition-iff-unrefinable, slug: proof-insert-a-normal-subgroup-of-a-factor, idea: "a proper non-trivial normal subgroup of a factor G_i / G_(i+1) pulls back to a term that can be inserted, and conversely an inserted term gives one"}
       - {of: grp.series.composition-series-through-a-normal-subgroup, slug: proof-refine-until-the-length-bound, idea: "keep refining; the length is bounded by log_2 |G|, so the process stops at an unrefinable series"}
@@ -139,7 +140,7 @@ route:
       - "decide which of a list of infinite groups have composition series: Z, Q, Q/Z, an infinite simple group, Z x C_2, the infinite dihedral group"
       - "true or false: the false statements of this lesson; a group with a composition series is finitely generated; a quotient of a group with a composition series has one (true, proved after the refinement theorem)"
       - "count the composition series of C_(p^a q^b) and of C_p x C_p"
-      - "prove: a finite group whose composition factors all have prime order has, for each factor order p, an element... no: has order equal to the product of those primes; deduce the order of a group with factors C_2, C_2, C_3"
+      - "prove: the order of a finite group is the product of the orders of the factors of any composition series; find the order of a group with factors C_2, C_2, C_3 and of one with factors C_2, A_5"
       - "show the composition factors of a finite abelian group are the cyclic groups of order p for the primes p dividing its order, with multiplicity"
       - "example hunt: a group with exactly two composition series; with exactly one and not cyclic; an infinite group with a composition series of length 2"
       - "prove: if G has a composition series and N is a normal subgroup then N has a maximal normal subgroup (finite case here; general case after the refinement theorem)"
@@ -167,9 +168,9 @@ route:
       - {of: grp.series.refine-to-composition-series, slug: proof-refine-against-a-composition-series, idea: "take equivalent refinements of the given series and a composition series; the composition series only gains repetitions, so the refined given series has exactly n non-trivial factors, all simple"}
     false_statements:
       - {id: grp.series.false-two-series-have-a-common-refinement, gist: "any two subnormal series have a common refinement", witness: "order 4 is least: V_4 > <a> > 1 and V_4 > <b> > 1 are both unrefinable and different"}
-      - {id: grp.series.false-grid-refinements-have-no-repetitions, gist: "the refinements H_(i,j) and K_(j,i) have no repeated terms", witness: "Z/6 > 3Z/6 > 0 against Z/6 > 2Z/6 > 0: the refined first series is Z/6, Z/6, 3Z/6, 3Z/6, 0"}
+      - {id: grp.series.false-grid-refinements-have-no-repetitions, gist: "the refinements H_(i,j) and K_(j,i) have no repeated terms", witness: "Z/6 > 3Z/6 > 0 against Z/6 > 2Z/6 > 0: the refined first series begins H_(0,0) = Z/6 and H_(0,1) = 3Z/6 + 2Z/6 = Z/6, a repetition"}
       - {id: grp.series.false-maximal-chains-of-subgroups-have-equal-length, gist: "the refinement theorem holds for chains of arbitrary subgroups, with indices in place of factors; in particular all unrefinable chains of subgroups of a finite group have the same length", witness: "order 12 is least: in A_4 the chains 1 < C_3 < A_4 and 1 < C_2 < V_4 < A_4 are both unrefinable"}
-      - {id: grp.series.false-equivalent-refinements-match-in-order, gist: "the equivalent refinements have their isomorphic factors in the same positions", witness: "for Z/6 the refined series have factors C_2, C_3 and C_3, C_2 from the top; the bijection is (i, j) to (j, i)"}
+      - {id: grp.series.false-equivalent-refinements-match-in-order, gist: "the equivalent refinements have their isomorphic factors in the same positions", witness: "for Z/6 > 3Z/6 > 0 and Z/6 > 2Z/6 > 0 the first has factors C_3, C_2 from the top and the second C_2, C_3; the bijection sends cell (i, j) to cell (j, i)"}
     examples:
       - "the full grid for Z/12 > 2Z/12 > 0 and Z/12 > 3Z/12 > 0, with every term and factor"
       - "the grid for S_4 > A_4 > 1 and S_4 > V_4 > 1, giving S_4 > A_4 > V_4 > 1 twice"
@@ -239,5 +240,5 @@ route:
       - "find-the-flaw: a proof that matches the factors of two series in the same order"
       - "fill a step: why M meet N has a composition series in the direct proof for infinite groups"
       - "explore: which multisets of cyclic groups of prime order are the composition factors of exactly one group? (cyclic numbers: uses Sylow theory for the answer)"
-      - "show that a normal subgroup N of a finite group G with gcd(|N|, |G/N|) = 1 is the only subgroup of its order that is subnormal"
+      - "show that a normal subgroup N of a finite group G with gcd(|N|, |G/N|) = 1 is the only subgroup of its order, and that its composition factors and those of G/N can be told apart by their orders"
     techniques: [tech.two-maximal-normal-subgroups, tech.refine-against-a-reference-series, tech.induct-on-length, tech.induct-on-group-order, tech.splice-series, tech.second-isomorphism-in-a-diamond]

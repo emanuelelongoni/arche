@@ -7,9 +7,11 @@
 #
 # The cluster has depends_on: [] in clusters.yaml, and its order-theoretic statements
 # need nothing from group theory. The statements that tie it to groups assume anchors of
-# grp.foundations, grp.cosets and grp.homs, and three of them reach further
-# (grp.products.goursat, grp.pgroups.maximal-subgroups, grp.abelian.finitely-generated-structure);
-# each lesson's `assumes` says which.
+# grp.foundations, grp.cosets and grp.homs throughout, and a few reach further: lesson 6
+# (grp.pgroups.subgroups-of-every-order), lesson 7 (grp.free.finitely-generated-group),
+# lesson 11 (grp.products.goursat), lesson 12 (grp.products.crt, grp.pgroups.maximal-subgroups,
+# grp.abelian.primary-decomposition, grp.abelian.finitely-generated-structure) and the
+# mixed sheet (grp.actions.coset-action). Each lesson's `assumes` lists them.
 
 cluster: grp.order
 title: Sets, order and lattices behind group theory
@@ -98,7 +100,7 @@ route:
       - {id: grp.order.false-union-of-equivalences, gist: "the union of two equivalence relations is an equivalence relation", witness: "on {1, 2, 3} the relations with blocks {1,2},{3} and {1},{2,3}: the union has 1 ~ 2 and 2 ~ 3 but not 1 ~ 3; on a two-element set the statement is true"}
       - {id: grp.order.false-commuting-is-transitive, gist: "'x commutes with y' is an equivalence relation on a group", witness: "S_3: (1 2) commutes with e and e commutes with (1 3), but (1 2) and (1 3) do not commute; the relation is transitive exactly when the group is abelian"}
       - {id: grp.order.false-class-of-identity-is-subgroup, gist: "for an equivalence relation on a group, the class of the identity is a subgroup", witness: "C_3 = {e, a, a^2} with blocks {e, a} and {a^2}; nothing ties the relation to the multiplication"}
-      - {id: grp.order.false-sharing-a-power, gist: "on the non-identity elements of a group, 'the cyclic subgroups of x and y meet non-trivially' is an equivalence relation", witness: "C_6 with x of order 2, y of order 6, z of order 3: x ~ y and y ~ z but not x ~ z; no group of smaller order works, since y must have order divisible by two primes"}
+      - {id: grp.order.false-sharing-a-power, gist: "on the non-identity elements of a group, 'the cyclic subgroups of x and y have more than the identity in common' is an equivalence relation", witness: "C_6 with x of order 2, y of order 6, z of order 3: x ~ y and y ~ z but not x ~ z; no group of smaller order works, since y must have order divisible by two primes"}
     examples:
       - "left cosets and right cosets of {e, (1 2)} in S_3: two equivalence relations from one subgroup, with different partitions"
       - "orbits of the rotation group of the square on its vertices and on its diagonals"
@@ -192,7 +194,7 @@ route:
       - {id: grp.order.poset, kind: definition, gist: "a partial order is reflexive, antisymmetric and transitive; comparable elements; the dual order; maximal, minimal, greatest and least elements; upper and lower bounds of a subset"}
       - {id: grp.order.maximal-and-greatest, kind: theorem, gist: "a greatest element is unique, is maximal, and is then the only maximal element; in a chain maximal and greatest coincide; neither converse holds in general"}
       - {id: grp.order.finite-poset-has-maximal, kind: theorem, gist: "in a finite poset every element lies below a maximal element; so a finite poset with exactly one maximal element has a greatest element"}
-      - {id: grp.order.supremum, kind: definition, gist: "the supremum of a subset is its least upper bound and the infimum its greatest lower bound; each is unique when it exists and depends on the ambient poset"}
+      - {id: grp.order.supremum, kind: theorem, gist: "the supremum of a subset is its least upper bound and the infimum its greatest lower bound; each is unique when it exists and depends on the ambient poset"}
       - {id: grp.order.covering-and-hasse, kind: theorem, gist: "y covers x if x < y with nothing strictly between; in a finite poset x <= y iff a chain of covers leads from x to y, so the Hasse diagram determines the order"}
       - {id: grp.order.preorder-quotient, kind: theorem, gist: "for a reflexive transitive relation, 'x <= y and y <= x' is an equivalence relation and the relation descends to a partial order on its classes"}
       - {id: grp.order.interval-and-down-set, kind: definition, gist: "the interval [a, b]; down-sets and up-sets; the principal down-set of an element"}
@@ -266,7 +268,7 @@ route:
       - {id: grp.order.false-monotone-self-bijection-infinite, gist: "an order-preserving bijection from a poset onto itself is an order isomorphism", witness: "Z ordered by: m below n iff m = n or 0 <= m <= n, so that the negative integers are isolated; n -> n+1 is an order-preserving bijection, but its inverse sends the comparable pair 0, 1 to the incomparable pair -1, 0"}
       - {id: grp.order.false-subgroup-poset-determines-group, gist: "groups with isomorphic subgroup posets are isomorphic", witness: "C_2 and C_3 (two-element chains); S_3 and C_3 x C_3 (a bottom, four atoms, a top); of equal order, C_8 x C_2 and the non-abelian group <a, b | a^8, b^2, bab^-1 = a^5> of order 16, and 16 is the smallest order at which this happens"}
       - {id: grp.order.false-lattice-isomorphism-keeps-normality, gist: "an order isomorphism between subgroup posets carries normal subgroups to normal subgroups and preserves orders", witness: "any isomorphism from the subgroups of S_3 to those of C_3 x C_3 sends a non-normal subgroup of order 2 to a normal subgroup of order 3"}
-      - {id: grp.order.false-image-preserves-intersections, gist: "the image map on subgroups preserves intersections, and the preimage map preserves joins", witness: "V_4 = {e, a, b, ab} -> V_4/<ab>: <a> and <b> meet trivially and have the same image of order 2; the inclusion <ab> -> V_4: the preimages of <a> and of <b> are trivial and the preimage of their join is <ab>"}
+      - {id: grp.order.false-image-preserves-intersections, gist: "the image map on subgroups preserves intersections, and the preimage map preserves joins", witness: "V_4 = {e, a, b, ab} -> V_4/<ab>: <a> and <b> meet only in e and have the same image of order 2; the inclusion <ab> -> V_4: the preimages of <a> and of <b> are trivial and the preimage of their join is <ab>"}
       - {id: grp.order.false-normaliser-is-monotone, gist: "H -> N_G(H) is order-preserving on subgroups", witness: "S_3: the trivial subgroup lies in <(1 2)>, but its normaliser S_3 does not lie in the normaliser <(1 2)> of <(1 2)>"}
     examples:
       - "the subgroups of C_12 and the divisors of 12; the subgroups of C_18 have the same diagram, and those of C_30 do not"
@@ -365,7 +367,7 @@ route:
       - {id: grp.order.zorn-for-set-families, kind: theorem, gist: "a non-empty family of subsets of a set that contains the union of each of its non-empty chains has a member maximal under inclusion, and every member lies in a maximal one"}
       - {id: grp.order.maximal-subgroup-exists, kind: theorem, gist: "in a finitely generated group every proper subgroup lies in a maximal subgroup; the same holds for a proper subgroup H whenever G is generated by H and finitely many further elements"}
       - {id: grp.order.maximal-normal-subgroup-exists, kind: theorem, gist: "in a finitely generated group every proper normal subgroup lies in a maximal normal subgroup; so every non-trivial finitely generated group has a simple quotient"}
-      - {id: grp.order.inductive-properties-of-subgroups, kind: theorem, gist: "if a property of subgroups passes to the union of every non-empty chain of subgroups that have it, then each subgroup with the property lies in one maximal with it; this covers abelian subgroups, p-subgroups, subgroups avoiding a given element, and subgroups meeting a given subgroup trivially"}
+      - {id: grp.order.inductive-properties-of-subgroups, kind: theorem, gist: "if a property of subgroups passes to the union of every non-empty chain of subgroups that have it, then each subgroup with the property lies in one maximal with it; this covers abelian subgroups, p-subgroups, subgroups avoiding a given element, and subgroups meeting a given subgroup only in the identity"}
       - {id: grp.order.basis-exists, kind: theorem, gist: "every vector space has a basis; every linearly independent set extends to a basis and every spanning set contains one"}
       - {id: grp.order.abelian-maximal-subgroup-criterion, kind: theorem, gist: "an abelian group G has a maximal subgroup iff pG is not G for some prime p; so a divisible abelian group has none"}
     proofs:
@@ -398,7 +400,7 @@ route:
       - "find all maximal subgroups and say which are normal: Z, Z/n, Z x Z, S_3, D_4, Q_8, A_4, S_4"
       - "show that Q, Q/Z, the Prufer groups and (R, +) have no maximal subgroup; prove the criterion for abelian groups"
       - "check the hypothesis of Zorn's lemma: for each family (proper subgroups of a finitely generated group; proper subgroups of Q; finite subgroups; abelian subgroups; cyclic subgroups; subgroups not containing x; finitely generated subgroups; independent sets) decide whether chains have upper bounds in the family"
-      - "prove with Zorn's lemma: a maximal abelian subgroup exists above any abelian subgroup and equals its centraliser; every p-subgroup lies in a maximal p-subgroup; there is a subgroup maximal with respect to meeting a given subgroup trivially"
+      - "prove with Zorn's lemma: a maximal abelian subgroup exists above any abelian subgroup and equals its centraliser; every p-subgroup lies in a maximal p-subgroup; there is a subgroup maximal with respect to meeting a given subgroup only in the identity"
       - "find the flaw in arguments that misuse the lemma: the bound is not shown to lie in the poset; sequences are used in place of chains; 'maximal' is read as 'greatest'; the lemma is applied downwards to generating sets"
       - "order the lines of a complete Zorn argument: the poset, non-emptiness, a chain, its union, membership of the union, the maximal element, the use of maximality"
       - "strong form: under the hypothesis of the lemma every element lies below a maximal element"
@@ -482,7 +484,7 @@ route:
     statements:
       - {id: grp.order.lattice, kind: theorem, gist: "a lattice is a poset in which any two elements have an infimum (meet) and a supremum (join); equivalently a set with two commutative, associative operations satisfying the two absorption laws; the passages x <= y iff x meet y = x and back are mutually inverse"}
       - {id: grp.order.lattice-inequalities, kind: theorem, gist: "in every lattice meet and join are order-preserving in each argument, and the distributive inequality (x meet y) join (x meet z) <= x meet (y join z) and the modular inequality x join (y meet z) <= (x join y) meet z for x <= z hold"}
-      - {id: grp.order.sublattice-and-homomorphism, kind: definition, gist: "a sublattice is a subset closed under the meet and join of the ambient lattice; a lattice homomorphism preserves both operations; it is then order-preserving, and a bijection is a lattice isomorphism iff it is an order isomorphism"}
+      - {id: grp.order.sublattice-and-homomorphism, kind: theorem, gist: "a sublattice is a subset closed under the meet and join of the ambient lattice; a lattice homomorphism preserves both operations; it is then order-preserving, and a bijection is a lattice isomorphism iff it is an order isomorphism"}
       - {id: grp.order.complete-lattice, kind: theorem, gist: "a complete lattice is a poset in which every subset has an infimum and a supremum; a poset in which every subset, the empty one included, has an infimum is already complete, the supremum of S being the infimum of its upper bounds"}
       - {id: grp.order.finite-lattice-is-complete, kind: theorem, gist: "a non-empty finite lattice is complete, so it has a least and a greatest element; a finite poset with a greatest element in which any two elements have a meet is a lattice"}
       - {id: grp.order.knaster-tarski, kind: theorem, gist: "an order-preserving map from a complete lattice to itself has a least and a greatest fixed point, and its fixed points form a complete lattice in the induced order"}
@@ -616,7 +618,7 @@ route:
     false_statements:
       - {id: grp.order.false-product-of-subgroup-lattices, gist: "the subgroup lattice of G x H is the product of the subgroup lattices of G and H", witness: "C_2 x C_2 has five subgroups, and the product of two two-element chains has four; the diagonal subgroup is the one that is missed"}
       - {id: grp.order.false-join-of-normal-abelian, gist: "the join of two abelian normal subgroups is abelian", witness: "D_4 = <r, s>: <r> and <s, r^2> are abelian and normal and their join is D_4; no group of order less than 8 has two such subgroups"}
-      - {id: grp.order.false-multiplying-by-n-is-homomorphism, gist: "for N normal, H -> HN is a lattice homomorphism from the subgroups of G to those containing N", witness: "V_4 = {e, a, b, ab} with N = <ab>: <a> and <b> meet trivially, so the meet goes to N, while <a>N and <b>N are both V_4; joins are preserved, meets are not"}
+      - {id: grp.order.false-multiplying-by-n-is-homomorphism, gist: "for N normal, H -> HN is a lattice homomorphism from the subgroups of G to those containing N", witness: "V_4 = {e, a, b, ab} with N = <ab>: <a> and <b> meet only in e, so the meet goes to N, while <a>N and <b>N are both V_4; joins are preserved, meets are not"}
       - {id: grp.order.false-every-lattice-is-a-subgroup-lattice, gist: "every finite lattice is the subgroup lattice of some group", witness: "the pentagon N_5: a group with exactly five subgroups is cyclic of order p^4 or is V_4, whose lattices are a chain and the lattice with three atoms; every lattice with at most four elements does occur"}
       - {id: grp.order.false-finitely-many-normal-subgroups, gist: "a group with only finitely many normal subgroups is finite", witness: "the group of even permutations of N that move only finitely many points is simple, being the union of the chain A_5 < A_6 < ..."}
       - {id: grp.order.false-normal-chain-means-cyclic, gist: "if the normal subgroups of G form a chain then G is cyclic of prime power order", witness: "S_3, whose normal subgroups are 1 < A_3 < S_3; it is the smallest witness"}
@@ -793,19 +795,19 @@ cross_links:
   - {from: grp.series.chain-conditions, rel: specialises, to: grp.order.acc-iff-maximal-condition, reason: "the maximal condition on subgroups is the ascending chain condition for the poset of subgroups"}
   - {from: grp.series.composition-series, rel: uses, to: grp.order.finite-poset-has-maximal, reason: "a finite group has a maximal proper normal subgroup because a finite poset has maximal elements, and the series is built by repeating this"}
   - {from: grp.series.minimal-normal-subgroup, rel: uses, to: grp.order.poset, reason: "a minimal normal subgroup is a minimal element of the poset of non-trivial normal subgroups, and is in general neither unique nor least"}
-  - {from: grp.foundations.order-of-element, rel: uses, to: grp.order.well-founded-induction, reason: "the order is the least element of a non-empty set of positive integers"}
+  - {from: grp.foundations.order-of-element, rel: uses, to: grp.order.well-founded-induction, reason: "the order is the least element of a non-empty set of positive integers, which exists by the minimal condition on N"}
   - {from: grp.order.chain-length-bound, rel: uses, to: grp.cosets.index-multiplicative, reason: "the order of the group is the product of the indices along a chain of subgroups"}
   - {from: grp.pgroups.subgroups-of-every-order, rel: illuminates, to: grp.order.chain-length-bound, reason: "it produces a chain of subgroups with every index equal to p, so the bound is attained"}
-  - {from: grp.cosets.normaliser, rel: uses, to: grp.order.conjugates-form-antichain, reason: "defining the normaliser by gHg^-1 = H and by gHg^-1 inside H agree for finite H and differ in general"}
+  - {from: grp.order.conjugates-form-antichain, rel: illuminates, to: grp.cosets.normaliser, reason: "the conditions gHg^-1 = H and gHg^-1 inside H define the same set for finite H and different sets in general, so the normaliser must be defined with equality"}
   - {from: grp.sylow.conjugacy, rel: illuminates, to: grp.order.conjugates-form-antichain, reason: "the Sylow p-subgroups are the conjugates of one finite subgroup, hence pairwise incomparable"}
   - {from: grp.order.maximal-subgroup-exists, rel: uses, to: grp.free.finitely-generated-group, reason: "finite generation is what keeps the union of a chain of proper subgroups proper"}
   - {from: grp.nilpotent.frattini-subgroup, rel: uses, to: grp.order.inductive-properties-of-subgroups, reason: "an element outside some maximal subgroup is found by taking a subgroup maximal with respect to avoiding it, in the proof that the Frattini subgroup is the set of non-generators"}
-  - {from: grp.homs.simple-group, rel: uses, to: grp.order.maximal-normal-subgroup-exists, reason: "a normal subgroup is maximal normal iff the quotient is simple, so finitely generated groups have simple quotients"}
-  - {from: grp.abelian.divisible-group, rel: uses, to: grp.order.inductive-properties-of-subgroups, reason: "a complement of a divisible subgroup D is obtained as a subgroup maximal with respect to meeting D trivially"}
+  - {from: grp.order.maximal-normal-subgroup-exists, rel: uses, to: grp.homs.simple-group, reason: "a proper normal subgroup is maximal among normal subgroups iff its quotient is simple, which turns the maximal normal subgroup into a simple quotient"}
+  - {from: grp.abelian.divisible-group, rel: uses, to: grp.order.inductive-properties-of-subgroups, reason: "a complement of a divisible subgroup D is obtained as a subgroup maximal with respect to meeting D only in the identity"}
   - {from: grp.abelian.divisible-structure, rel: uses, to: grp.order.basis-exists, reason: "a torsion-free divisible group is a vector space over Q and is a direct sum of copies of Q because it has a basis"}
   - {from: grp.pgroups.elementary-abelian, rel: uses, to: grp.order.basis-exists, reason: "an infinite elementary abelian p-group is a direct sum of copies of C_p because a vector space over the field with p elements has a basis"}
   - {from: grp.sylow.containment, rel: contrasts-with, to: grp.order.inductive-properties-of-subgroups, reason: "in a finite group every p-subgroup lies in a Sylow subgroup by counting, and these are conjugate; in an infinite group Zorn's lemma gives maximal p-subgroups, with no conjugacy"}
-  - {from: grp.free.nielsen-schreier, rel: uses, to: grp.order.axiom-of-choice, reason: "for a subgroup of infinite index the proof chooses a transversal or a spanning tree, which needs a choice function"}
+  - {from: grp.free.nielsen-schreier, rel: uses, to: grp.order.axiom-of-choice, reason: "in general the proof chooses a transversal of the subgroup, or a spanning tree, and for that it needs a choice function"}
   # Lattices, closure and Galois connections
   - {from: grp.order.subgroup-lattice, rel: uses, to: grp.foundations.generated-subgroup, reason: "the join of a family of subgroups is the subgroup generated by their union"}
   - {from: grp.foundations.generated-subgroup, rel: specialises, to: grp.order.generated-from-below, reason: "'smallest subgroup containing S' and 'all words in S' are the descriptions of a closure from above and from below"}
@@ -839,4 +841,3 @@ cross_links:
   - {from: grp.order.ore-locally-cyclic, rel: uses, to: grp.abelian.finitely-generated-structure, reason: "a two-generator abelian group that is not cyclic has a quotient C_p x C_p"}
   - {from: grp.order.ore-locally-cyclic, rel: uses, to: grp.pgroups.maximal-subgroups, reason: "in the finite proof two maximal subgroups of a p-group are normal of index p and give a quotient C_p x C_p"}
   - {from: grp.zoo.q-and-q-mod-z, rel: illuminates, to: grp.order.ore-locally-cyclic, reason: "Q and the Prufer groups are locally cyclic and not cyclic, so their subgroup lattices are distributive"}
-  - {from: grp.order.one-maximal-subgroup, rel: specialises, to: grp.order.maximal-subgroup-exists, reason: "in a finite group every proper subgroup lies in a maximal one, which is what makes an element outside the only maximal subgroup a generator"}

@@ -33,3 +33,4 @@ None yet: no blueprint exists for this cluster.
 ## Decisions
 
 - Commutator convention: $[a,b] = aba^{-1}b^{-1}$ throughout the cluster.
+- Models. The prompt asked for attackers and for writers of `hard` lessons on a stronger model. At 18:19 UTC the first attacker on that model was refused for a usage limit that resets at 23:00 UTC, after this session's working window closes. So every attacker and every writer, hard lessons included, runs on the session's own model. An attacker is still always a fresh agent that sees only the lesson file.

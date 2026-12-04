@@ -16,6 +16,9 @@ This cluster is background for the rest of the group-theory library: every lesso
 8. `08-zorn-equivalents.md`: Why Zorn's lemma holds, and what it is equivalent to (hard) (not yet written)
 9. `09-lattice.md`: Lattices, as orders and as algebras, and complete lattices (not yet written)
 10. `10-closure-operator.md`: Intersection-closed families, closure operators and Galois connections (not yet written)
+11. `11-subgroup-lattice.md`: The lattice of subgroups and the lattice of normal subgroups (not yet written)
+12. `12-modular-lattice.md`: Modular and distributive lattices, Dedekind's law and the normal subgroups (hard) (not yet written)
+13. `13-mixed-sheet.md`: Mixed sheet, sets, order and lattices at work in groups (not yet written)
 
 ## Status
 
@@ -31,8 +34,10 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 08-zorn-equivalents.md | not written | | | | |
 | 09-lattice.md | not written | | | | |
 | 10-closure-operator.md | not written | | | | |
+| 11-subgroup-lattice.md | not written | | | | |
+| 12-modular-lattice.md | not written | | | | |
+| 13-mixed-sheet.md | not written | | | | |
 
 ## Departures from the blueprint
 
-- When this session started, lessons/blueprint/grp.order.yaml was still being written and held ten lessons, without the anchors grp.order.subgroup-lattice and grp.order.modular-lattice. The route follows it as far as it goes; lessons it lacks are added at the end of the route and noted here.
 - Models: the brief asked for attackers and the writer of the hard lesson to run on a stronger model. That model's allowance ran out at about 18:30 UTC and resets after this session's deadline, so every attacker and every writer ran on the session's own model. Each attacker was still a fresh agent, given only the lesson file.

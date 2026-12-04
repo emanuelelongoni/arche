@@ -17,15 +17,15 @@ assumes:
   - id: grp.foundations.order-of-element
     reason: The condition h^n = e is turned into "|h| divides n", and the count of homomorphisms between cyclic groups solves n | km with it.
   - id: grp.foundations.subgroups-of-cyclic
-    reason: Proof B of the count of homomorphisms between cyclic groups identifies the solutions of x^m = e in C_n with the unique subgroup of order gcd(m, n).
+    reason: Proof B of the count of homomorphisms between cyclic groups identifies the solutions of x^m = e in C_n with the unique subgroup of order gcd(m, n); Exercise 8 reads off its counts from C_18 having exactly one subgroup of each order dividing 18; Exercise 13(b) uses that a subgroup of a cyclic group is cyclic.
   - id: grp.foundations.commuting-powers
-    reason: The power map x -> x^k is a homomorphism of C_n because (xy)^k = x^k y^k for commuting x and y.
+    reason: The power map x -> x^k is a homomorphism of C_n because (xy)^k = x^k y^k for commuting x and y; Exercise 15(a) uses that powers of commuting elements commute, to show that (m, n) -> x^m y^n respects products.
   - id: grp.order.well-defined-map
     reason: Proof A of existence defines a map by a rule on exponents, which are representatives, and checks that the rule does not depend on the representative.
   - id: grp.zoo.q8
-    reason: The worked examples compute every homomorphism from C_4 and from C_2 x C_2 into Q_8, modelled as eight 2 x 2 complex matrices.
+    reason: The worked examples compute every homomorphism from C_4 and from C_2 x C_2 into Q_8, modelled as eight 2 x 2 complex matrices. Exercise 12(c) uses the element orders of Q_8 found there, and Exercise 15(c) uses its five conjugacy classes, which the lesson takes as known and does not derive.
   - id: grp.zoo.s3
-    reason: The pair at the start counts the homomorphisms from Z and from C_4 into S_3, and two false statements use S_3 as a witness.
+    reason: The pair at the start counts the homomorphisms from Z and from C_4 into S_3, and the false statements on two generators and on symmetric counts use S_3 as a witness. Exercise 9 uses S_3 for the witness against line F, Exercise 12 its elements by order, Exercise 13(c) the product of two transpositions, and Exercise 15 its three conjugacy classes and the centralisers of its elements.
   - id: grp.zoo.v4
     reason: The example of C_2 x C_2 into Q_8 and the false statement on two generators concern maps out of the Klein four-group, the smallest group that is not cyclic; the false statement on symmetric counts includes it among the groups of order at most 5.
   - id: grp.foundations.subgroup
@@ -46,6 +46,10 @@ assumes:
     reason: Exercise only. Exercise 15 counts, for each x, the elements commuting with x as the centraliser C_G(x).
   - id: grp.actions.orbit-stabiliser
     reason: Exercise only. Exercise 15 uses that a conjugacy class times the centraliser of one of its elements has |G| elements.
+  - id: grp.zoo.s4
+    reason: Exercise only. Exercise 4 uses the number of elements of S_4 of each cycle shape (1, 6, 3, 8 and 6).
+  - id: grp.foundations.integers-mod-n
+    reason: Exercise only. Exercises 6 and 7 use Z/n and the reduction homomorphisms (Z -> Z/2 in Exercise 6(b), Z/n -> Z/r for r dividing n in its general rule, and 2k -> k + 2Z into Z/2 in Exercise 7(a)).
   - id: grp.zoo.a4
     reason: Exercise only. Exercises 10, 12 and 15 use the elements of A_4 by order and its four conjugacy classes.
 techniques: [tech.pin-down-a-map-by-generator-images, tech.check-well-definedness, tech.check-on-generators, tech.count-elements-by-order, tech.realise-inside-a-concrete-group, tech.drop-a-hypothesis, tech.test-against-infinite-groups, tech.squeeze-by-coprime-divisibility, tech.tabulate-and-guess, tech.act-by-conjugation-on-elements, tech.compare-sizes-to-force-equality]
@@ -326,13 +330,13 @@ Two of them, $p_1$ and $p_5$, are bijective; these are the automorphisms, studie
 *Where the argument fails.* In a cyclic group, two words in the generator name the same element only when their exponents differ by a multiple of $n$, so $h^n = e$ settles every consistency question. In $V$ there are further coincidences between words, $uw = wu$ and $(uw)^2 = e$, and the images must satisfy those too. The general test, that the images must satisfy every defining relation, is [[grp.free.von-dyck]].
 
 <!-- unit: kind=false-statement id=grp.homs.false-hom-extends-from-subgroup check=attacked -->
-**False: "if $H$ is a subgroup of $G$ and $K$ is a group, every homomorphism $H \to K$ is the restriction of a homomorphism $G \to K$ into the same group $K$."**
+**False: "if $L$ is a subgroup of a group $G$ and $K$ is a group, every homomorphism $L \to K$ is the restriction of a homomorphism $G \to K$ into the same group $K$."**
 
 *Why it is tempting.* When the subgroup and the group are both cyclic, each homomorphism is fixed by one generator, and it seems that one could choose the image of the bigger group's generator to match.
 
-*Witness.* $G = \mathbb{Z}$, the subgroup $2\mathbb{Z}$, and $\theta \colon 2\mathbb{Z} \to \mathbb{Z}$, $\theta(2k) = k$. Here $K = \mathbb{Z}$. It is a homomorphism, since $\theta(2k + 2l) = k + l$. If $F \colon \mathbb{Z} \to \mathbb{Z}$ were a homomorphism extending $\theta$, then $1 = \theta(2) = F(2) = F(1 + 1) = 2F(1)$, and no integer $F(1)$ satisfies $2F(1) = 1$.
+*Witness.* $G = \mathbb{Z}$, the subgroup $L = 2\mathbb{Z}$, and $\theta \colon 2\mathbb{Z} \to \mathbb{Z}$, $\theta(2k) = k$. Here $K = \mathbb{Z}$. It is a homomorphism, since $\theta(2k + 2l) = k + l$. If $F \colon \mathbb{Z} \to \mathbb{Z}$ were a homomorphism extending $\theta$, then $1 = \theta(2) = F(2) = F(1 + 1) = 2F(1)$, and no integer $F(1)$ satisfies $2F(1) = 1$.
 
-*Where the argument fails.* The generator $2$ of the subgroup is not free to go anywhere: it is $1 + 1$, a multiple of the generator of $G$, and a homomorphism sends multiples to multiples. So the image of $2$ must be divisible by $2$ in the target, and $1$ is not. The target must stay fixed: $\theta$ is the restriction of the homomorphism $\mathbb{Z} \to \mathbb{Q}$, $n \mapsto n/2$, so enlarging $K$ to a group in which $1$ is a double removes the obstruction. Exercise 7 asks for a witness in which all three groups are finite.
+*Where the argument fails.* The generator $2$ of the subgroup is not free to go anywhere: it is $1 + 1$, a multiple of the generator of $G$, and a homomorphism sends multiples to multiples. So the image of $2$ must be divisible by $2$ in the target, and $1$ is not. The target must stay fixed: $\theta$ is the restriction of the homomorphism $\mathbb{Z} \to \mathbb{Q}$, $n \mapsto n/2$, so enlarging $K$ to a group in which $1$ is a double removes the obstruction. Exercise 7(a) asks for a witness with a finite target, and Exercise 7(b) for one in which all three groups are finite.
 
 <!-- unit: kind=false-statement id=grp.homs.false-hom-count-symmetric check=attacked,script -->
 **False: "there are as many homomorphisms from $G$ to $H$ as from $H$ to $G$."**
@@ -488,20 +492,20 @@ The general rule: two homomorphisms that agree on $k$ and $l$ agree on $\gcd(k, 
 </details>
 
 <!-- unit: kind=exercise id=x.grp.homs.maps-from-cyclic.07 form=example-hunt marking=rule level=2 check=attacked,script -->
-**Exercise 7.** (a) Find a subgroup $H$ of $\mathbb{Z}$, a finite group $K$ and a homomorphism $\theta \colon H \to K$ that is not the restriction of any homomorphism $\mathbb{Z} \to K$. (b) Find a finite group $G$, a subgroup $H$ of $G$, a finite group $K$ and a homomorphism $H \to K$ that is not the restriction of any homomorphism $G \to K$.
+**Exercise 7.** (a) Find a subgroup $L$ of $\mathbb{Z}$, a finite group $K$ and a homomorphism $\theta \colon L \to K$ that is not the restriction of any homomorphism $\mathbb{Z} \to K$. (b) Find a finite group $G$, a subgroup $L$ of $G$, a finite group $K$ and a homomorphism $L \to K$ that is not the restriction of any homomorphism $G \to K$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $H = 2\mathbb{Z}$, $K = \mathbb{Z}/2$, $\theta(2k) = k + 2\mathbb{Z}$. (b) $G = C_4 = \langle c \rangle$, $H = \lbrace e, c^2 \rbrace$, $K = C_2 = \lbrace e, t \rbrace$, $\theta(c^2) = t$.
+**Answer.** (a) $L = 2\mathbb{Z}$, $K = \mathbb{Z}/2$, $\theta(2k) = k + 2\mathbb{Z}$. (b) $G = C_4 = \langle c \rangle$, $L = \lbrace e, c^2 \rbrace$, $K = C_2 = \lbrace e, t \rbrace$, $\theta(c^2) = t$.
 
 (a) $\theta$ is a homomorphism: $\theta(2k + 2l) = (k + l) + 2\mathbb{Z} = \theta(2k) + \theta(2l)$. A homomorphism $F \colon \mathbb{Z} \to \mathbb{Z}/2$ has $F(2) = F(1) + F(1)$, which is $0$ in $\mathbb{Z}/2$ whichever of the two values $F(1)$ takes. But $\theta(2) = 1 + 2\mathbb{Z} \ne 0$. So no $F$ extends $\theta$.
 
 (b) $\theta$ is a homomorphism: it is the unique bijection between two groups of order $2$ sending identity to identity, and $\theta(c^2 c^2) = \theta(e) = e = t^2$. A homomorphism $F \colon C_4 \to C_2$ has $F(c^2) = F(c)^2 = e$, since both elements of $C_2$ square to $e$. But $\theta(c^2) = t$. So no $F$ extends $\theta$.
 
-In both, the generator of $H$ is a square (or a double) of an element of $G$, and its image under $\theta$ is not a square (or double) in $K$; a homomorphism keeps squares squares.
+In both, the generator of $L$ is a square (or a double) of an element of $G$, and its image under $\theta$ is not a square (or double) in $K$; a homomorphism keeps squares squares.
 
-**Techniques.** None from the registry. The solution finds an equation that the generator of $H$ satisfies in $G$ (it is a double, or a square) and that its prescribed image fails in $K$, and uses that a homomorphism keeps such equations.
+**Techniques.** None from the registry. The solution finds an equation that the generator of $L$ satisfies in $G$ (it is a double, or a square) and that its prescribed image fails in $K$, and uses that a homomorphism keeps such equations.
 
 **Where else.** [[grp.homs.false-hom-extends-from-subgroup]]; [[tech.extend-a-homomorphism-one-element-at-a-time]], where extension does succeed because the target is divisible; [[grp.abelian.divisible-group]].
 
@@ -711,7 +715,7 @@ $$|\operatorname{Hom}(\mathbb{Z}^2, G)| = |G| \cdot k(G).$$
 
 ## Connections
 
-- **What these results use.** The theorems and their default proofs use the definition of a homomorphism, the subgroup test ([[grp.foundations.subgroup]]), the two descriptions of a generated subgroup ([[grp.foundations.generated-subgroup]]), the arithmetic of powers of one element ([[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]]) and the check that a rule on representatives defines a map ([[grp.order.well-defined-map]]). Proof B of the count between cyclic groups also uses [[grp.foundations.subgroups-of-cyclic]], and Proof C of the main theorem uses the direct product ([[grp.products.direct-product]]). The false statements and exercises draw on more, each listed with its reason in the front matter: the sign of a permutation, the order of a permutation from its cycle type, the order of a power, Lagrange's theorem, centralisers, conjugacy classes, the orbit–stabiliser theorem, and the groups $A_4$, $Q_8$, $S_3$ and $V_4$.
+- **What these results use.** The theorems and their default proofs use the definition of a homomorphism, the subgroup test ([[grp.foundations.subgroup]]), the two descriptions of a generated subgroup ([[grp.foundations.generated-subgroup]]), the arithmetic of powers of one element ([[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]]) and the check that a rule on representatives defines a map ([[grp.order.well-defined-map]]). Proof B of the count between cyclic groups also uses [[grp.foundations.subgroups-of-cyclic]], and Proof C of the main theorem uses the direct product ([[grp.products.direct-product]]). The false statements and exercises draw on more, each listed with its reason in the front matter: the sign of a permutation, the order of a permutation from its cycle type, the order of a power, Lagrange's theorem, centralisers, conjugacy classes, the orbit–stabiliser theorem, the integers modulo $n$ with their reduction homomorphisms ([[grp.foundations.integers-mod-n]], in Exercises 6 and 7), and the groups $S_3$, $S_4$, $A_4$, $Q_8$ and $V_4$ ([[grp.zoo.s3]], [[grp.zoo.s4]], [[grp.zoo.a4]], [[grp.zoo.q8]], [[grp.zoo.v4]]). Exercises 8 and 13(b) also use [[grp.foundations.subgroups-of-cyclic]], and Exercise 15(a) uses [[grp.foundations.commuting-powers]].
 - **What they are a case of.** The theorem on cyclic groups is the one-generator case of von Dyck's theorem ([[grp.free.von-dyck]]): a cyclic group of order $n$ is given by one generator and the one relation $a^n = e$, and a choice of image extends exactly when it satisfies that relation. The infinite cyclic case is the universal property of the free group on one generator ([[grp.free.free-group]]).
 - **What they are the same idea as.** Writing $C_n$ as $\mathbb{Z}/n\mathbb{Z}$, existence of $a \mapsto h$ says that $k \mapsto h^k$ factors through the quotient, which happens exactly when $n\mathbb{Z}$ lies in the kernel $\lbrace k : h^k = e \rbrace$ ([[grp.homs.quotient-universal-property]]). The remark on exponents is that condition seen element by element. Proof C asks whether a subgroup of a product is single-valued, the same test as in [[grp.order.well-defined-map]].
 - **What uses them.** The automorphisms of $C_n$ ([[grp.homs.aut-of-cyclic]]) are the bijective power maps of part 2 of the theorem between cyclic groups. Listing homomorphisms out of a small group by the images of generators is how automorphism groups of small groups are computed ([[grp.homs.automorphism-group]]) and how groups of small order are classified ([[grp.classification.order-2p]]). The count $\operatorname{Hom}(C_n, H)$ by solutions of $x^n = e$ reappears wherever elements of a given order are counted.

@@ -44,6 +44,24 @@ assumes:
     reason: The second case of the pair, and the false statement on class equations.
   - id: grp.zoo.q8
     reason: Exercise 1 and the false statement on class equations.
+  - id: grp.actions.orbit
+    reason: Item 1 of the conjugation action, and its proof, read the class of x off the definition of an orbit.
+  - id: grp.actions.stabiliser
+    reason: Item 2 of the conjugation action, and its proof, read the centraliser off the definition of a stabiliser.
+  - id: grp.actions.stabilisers-conjugate
+    reason: Exercise 4 uses that the stabilisers of two points of one orbit are conjugate, to show the index form does not depend on the representatives.
+  - id: grp.zoo.a4
+    reason: The example on A_4 and Exercise 13 take A_4 and its elements from the data sheet.
+  - id: grp.zoo.dic3
+    reason: Exercise 13 gives C_3 ⋊ C_4 as a second example of order 12.
+  - id: grp.zoo.heisenberg-p
+    reason: Exercise 15 uses the group of upper unitriangular 3 x 3 matrices over F_p as a non-abelian group of order p^3, in the remark on p = 3 and in part (d).
+  - id: grp.classification.order-8
+    reason: Exercise 13 uses that the non-abelian groups of order 8 are D_4 and Q_8.
+  - id: grp.classification.order-2p
+    reason: Exercise 13 uses that the only non-abelian group of order 10 is D_5.
+  - id: grp.products.semidirect-product
+    reason: Exercise 16(c) builds C_7 ⋊ C_3, and Exercise 15(d) builds F_p^3 ⋊ C_p, as semidirect products.
 techniques: [tech.act-by-conjugation-on-elements, tech.orbit-sizes-divide-the-order, tech.interpret-the-fixed-points, tech.build-normal-subgroups-from-classes, tech.use-the-smallest-prime-divisor, tech.act-on-normal-subgroup-by-automorphisms, tech.conjugate-by-relabelling, tech.rule-out-cyclic-central-quotient, tech.search-the-small-groups-first]
 connections:
   - from: grp.actions.class-equation
@@ -72,7 +90,7 @@ connections:
     reason: The class equation adds up the sizes of the classes; the orbit-counting lemma applied to conjugation counts the classes, and the number of classes need not divide |G| (the false statement on the number of classes).
 checks:
   scripts: [checks/class_equation.py]
-  attack: {date: null, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 10, open: 0, note: "one attacker on the same model as the writer, given only this file: 0 errors, 0 gaps, 4 unclear, 6 nits; 9 fixed, 1 rejected with a reason; the changed units are not yet re-examined"}
 ---
 
 # The conjugation action, conjugacy classes and the class equation
@@ -81,7 +99,7 @@ Throughout, $G$ is a group with identity $e$. Products are written $gh$; for per
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-s3-and-d4-under-conjugation check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-s3-and-d4-under-conjugation check=attacked,script -->
 **Two groups, each sorted by conjugation.**
 
 *Case 1: $S_3$.* For $g, x \in S_3$, the element $g x g^{-1}$ is $x$ with its entries renamed by $g$: if $x$ sends $i$ to $j$, then $g x g^{-1}$ sends $g(i)$ to $g(j)$. For instance, conjugating $(1\,2)$ by $(1\,3)$ renames $1$ as $3$ and gives $(3\,2)$, and conjugating $(1\,2\,3)$ by $(1\,2)$ gives $(2\,1\,3) = (1\,3\,2)$. Collect each element with all its conjugates $g x g^{-1}$, and beside each collection write the set of elements that commute with one member of it:
@@ -119,7 +137,7 @@ All three facts come from one source: $g \cdot x = g x g^{-1}$ is an action of t
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.actions.conjugation-action check=none -->
+<!-- unit: kind=definition id=grp.actions.conjugation-action check=attacked -->
 **Definition and proposition (the conjugation action).** For $g, x \in G$ put
 
 $$g \cdot x = g x g^{-1} .$$
@@ -135,14 +153,14 @@ In items 2 and 3 the element $x$ is a point of the set; in item 4 the element $g
 
 *Remark.* Each map $x \mapsto g x g^{-1}$ is an automorphism of $G$, an *inner automorphism* ([[grp.homs.inner-automorphisms]]). The homomorphism $G \to \mathrm{Sym}(G)$ sending $g$ to this map has kernel $Z(G)$ by item 4, so by [[grp.homs.first-isomorphism]] the inner automorphisms form a group isomorphic to $G / Z(G)$.
 
-<!-- unit: kind=definition id=grp.actions.conjugacy-class check=none -->
+<!-- unit: kind=definition id=grp.actions.conjugacy-class check=attacked -->
 **Definition and proposition (conjugacy classes).** Elements $x, y \in G$ are *conjugate in $G$* if $y = g x g^{-1}$ for some $g \in G$. Conjugacy is an equivalence relation on $G$. Its classes are the *conjugacy classes*; the class of $a$ is
 
 $$\mathrm{cl}(a) = \lbrace g a g^{-1} : g \in G \rbrace ,$$
 
 written $\mathrm{cl}_G(a)$ when the group must be named. The class of $a$ is the one-element set $\lbrace a \rbrace$ if and only if $a \in Z(G)$. Conjugate elements have the same order.
 
-<!-- unit: kind=theorem id=grp.actions.class-size-is-centraliser-index check=none -->
+<!-- unit: kind=theorem id=grp.actions.class-size-is-centraliser-index check=attacked -->
 **Theorem (the size of a class).** Let $a \in G$ and write $C = C_G(a)$. For $x, y \in G$,
 
 $$x a x^{-1} = y a y^{-1} \iff y^{-1} x \in C \iff xC = yC .$$
@@ -153,14 +171,16 @@ $$|\mathrm{cl}(a)| = [G : C_G(a)] .$$
 
 If $G$ is finite, $|\mathrm{cl}(a)| = |G| / |C_G(a)|$, which divides $|G|$. Nothing is assumed about $G$ for the first two statements: for an infinite group they hold as statements about sets and cardinals.
 
-<!-- unit: kind=theorem id=grp.actions.class-equation check=none -->
-**Theorem (the class equation).** Let $G$ be finite. The centre $Z(G)$ is the union of the conjugacy classes with one element. Let $a_1, \dots, a_k$ be one element from each conjugacy class with more than one element ($k = 0$ if $G$ is abelian). Then
+<!-- unit: kind=theorem id=grp.actions.class-equation check=attacked -->
+**Theorem (the class equation).** Let $G$ be finite. The centre $Z(G)$ is the union of the conjugacy classes with one element. Let $a_1, \dots, a_k$ be one element from each conjugacy class with more than one element ($k = 0$ exactly when $G$ is abelian). Then
 
 $$|G| = |Z(G)| + \sum_{i=1}^{k} [G : C_G(a_i)] .$$
 
 Each term $[G : C_G(a_i)]$ is greater than $1$ and divides $|G|$; it also divides $[G : Z(G)]$. Written with class sizes, the same equation reads $|G| = |Z(G)| + \sum_{i=1}^{k} |\mathrm{cl}(a_i)|$.
 
-<!-- unit: kind=theorem id=grp.actions.normal-subgroup-is-union-of-classes check=none -->
+The class equation is also written as the list of the sizes of all the classes, with a term $1$ for each central element: for $D_4$, $8 = 1 + 1 + 2 + 2 + 2$ in place of $8 = 2 + 2 + 2 + 2$. The two forms carry the same information, because the one-element classes are exactly the central elements, so the number of terms equal to $1$ in the second form is $|Z(G)|$. This lesson uses both.
+
+<!-- unit: kind=theorem id=grp.actions.normal-subgroup-is-union-of-classes check=attacked -->
 **Theorem (normal subgroups are unions of classes).** Let $N$ be a subgroup of $G$. Then $N$ is normal in $G$ if and only if $N$ is a union of conjugacy classes of $G$. When $N$ is normal:
 
 1. $G$ acts on the set $N$ by conjugation; its orbits are the conjugacy classes of $G$ that lie in $N$, and its fixed points are the elements of $N \cap Z(G)$;
@@ -172,17 +192,17 @@ $$|N| = |N \cap Z(G)| + \sum_{j=1}^{m} [G : C_G(b_j)] ;$$
 
 The terms divide $|G|$, the order of the group that acts. They need not divide $|N|$, the size of the set acted on.
 
-<!-- unit: kind=theorem id=grp.actions.normal-of-smallest-prime-order-is-central check=none -->
+<!-- unit: kind=theorem id=grp.actions.normal-of-smallest-prime-order-is-central check=attacked -->
 **Theorem (a normal subgroup of smallest prime order is central).** Let $G$ be a finite group and $p$ the smallest prime dividing $|G|$. Every normal subgroup of $G$ of order $p$ is contained in $Z(G)$.
 
 Both hypotheses are needed: see the two false statements at the end of the section on examples.
 
-<!-- unit: kind=theorem id=grp.actions.inverse-of-class-is-class check=none -->
+<!-- unit: kind=theorem id=grp.actions.inverse-of-class-is-class check=attacked -->
 **Proposition (the inverses of a class form a class).** Let $K$ be a conjugacy class of $G$ and $K^{-1} = \lbrace x^{-1} : x \in K \rbrace$. Then $K^{-1}$ is a conjugacy class: if $K = \mathrm{cl}(a)$ then $K^{-1} = \mathrm{cl}(a^{-1})$. In particular $|\mathrm{cl}(a^{-1})| = |\mathrm{cl}(a)|$, and either $K^{-1} = K$ or the two classes are disjoint.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.actions.conjugation-action.proof-check-the-axioms of=grp.actions.conjugation-action check=none -->
+<!-- unit: kind=proof id=grp.actions.conjugation-action.proof-check-the-axioms of=grp.actions.conjugation-action check=attacked -->
 **Proof that conjugation is an action, and of items 1 to 4.**
 
 *Idea.* Check the two axioms by multiplying out. Then each item is the definition of orbit, stabiliser, fixed point or kernel with $g \cdot x = g x g^{-1}$ written in, and the equation $g x g^{-1} = x$ rewritten as $gx = xg$.
@@ -204,7 +224,7 @@ using $(gh)^{-1} = h^{-1} g^{-1}$ and associativity. So the rule is an action ([
 *Uses.* [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabiliser]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.conjugacy-class.proof-orbits-of-conjugation of=grp.actions.conjugacy-class check=none -->
+<!-- unit: kind=proof id=grp.actions.conjugacy-class.proof-orbits-of-conjugation of=grp.actions.conjugacy-class check=attacked -->
 **Proof of the facts about conjugacy classes.**
 
 *Idea.* "$y$ is conjugate to $x$" says "$y$ is in the orbit of $x$" for the conjugation action, and orbits partition any set acted on.
@@ -218,7 +238,7 @@ For the orders: the map $x \mapsto g x g^{-1}$ preserves products, since $(g x g
 *Uses.* [[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation of=grp.actions.class-size-is-centraliser-index check=none -->
+<!-- unit: kind=proof id=grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation of=grp.actions.class-size-is-centraliser-index check=attacked -->
 **Proof A of the class-size theorem: orbit–stabiliser for conjugation.**
 
 *Idea.* A class is an orbit and a centraliser is a stabiliser, so the orbit–stabiliser theorem says it all.
@@ -228,7 +248,7 @@ By [[grp.actions.conjugation-action]], under the conjugation action the orbit of
 *Uses.* [[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].
 *Packaging.* Direct: a special case.
 
-<!-- unit: kind=proof id=grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly of=grp.actions.class-size-is-centraliser-index check=none -->
+<!-- unit: kind=proof id=grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly of=grp.actions.class-size-is-centraliser-index check=attacked -->
 **Proof B of the class-size theorem: the chain of equivalences, by hand.**
 
 *Idea.* Two elements conjugate $a$ to the same place exactly when one followed by the inverse of the other commutes with $a$.
@@ -246,7 +266,7 @@ Now define $\psi(xC) = x a x^{-1}$ on left cosets of $C = C_G(a)$. Read from rig
 
 **Comparing the two proofs.** They are one idea. Proof B is Proof A of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser.proof-coset-bijection]]) rewritten for this one action, with the lemma that the elements carrying $a$ to a given point form a coset of the stabiliser ([[grp.actions.transporter-is-coset]]) worked out by multiplying equations. Proof A is shorter and shows where the result comes from; Proof B shows the coset condition $y^{-1} x \in C_G(a)$ in the open, which is the form used when a centraliser is found by hand. Neither generalises the other.
 
-<!-- unit: kind=proof id=grp.actions.class-equation.proof-orbit-equation-for-conjugation of=grp.actions.class-equation check=none -->
+<!-- unit: kind=proof id=grp.actions.class-equation.proof-orbit-equation-for-conjugation of=grp.actions.class-equation check=attacked -->
 **Proof of the class equation: sort $G$ into orbits under conjugation.**
 
 *Idea.* The classes partition $G$. Count the one-element classes together, as the centre, and the others one by one, each as the index of a centraliser.
@@ -260,7 +280,7 @@ Each term is the size of a class with more than one element, so it is greater th
 
 The class equation has one idea, and this is it. Other derivations found in the literature write the same partition in other words.
 
-<!-- unit: kind=proof id=grp.actions.normal-subgroup-is-union-of-classes.proof-closed-under-conjugation of=grp.actions.normal-subgroup-is-union-of-classes check=none -->
+<!-- unit: kind=proof id=grp.actions.normal-subgroup-is-union-of-classes.proof-closed-under-conjugation of=grp.actions.normal-subgroup-is-union-of-classes check=attacked -->
 **Proof that normal subgroups are the subgroups that are unions of classes.**
 
 *Idea.* "Normal" says that $N$ is closed under conjugation, and a set closed under conjugation is a union of orbits of conjugation.
@@ -276,7 +296,7 @@ A subgroup $N$ is normal when $g n g^{-1} \in N$ for every $g \in G$ and $n \in 
 *Uses.* [[grp.cosets.normal-subgroup]], [[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]], [[grp.actions.class-size-is-centraliser-index]].
 *Packaging.* Direct; two inclusions for the "if and only if".
 
-<!-- unit: kind=proof id=grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper of=grp.actions.normal-of-smallest-prime-order-is-central check=none -->
+<!-- unit: kind=proof id=grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper of=grp.actions.normal-of-smallest-prime-order-is-central check=attacked -->
 **Proof A: there is no room in $N$ for a class of size at least $p$.**
 
 *Idea.* Write the class equation of $G$ acting on $N$. Any non-central class in $N$ has at least $p$ elements, and $N$ has only $p$ elements, one of which is $e$.
@@ -290,7 +310,7 @@ where each term of the sum is at least $p$, because $p$ is the smallest prime di
 *Uses.* [[grp.actions.normal-subgroup-is-union-of-classes]].
 *Packaging.* Contradiction, on the assumption that some class in $N$ has more than one element.
 
-<!-- unit: kind=proof id=grp.actions.normal-of-smallest-prime-order-is-central.proof-map-to-the-automorphism-group of=grp.actions.normal-of-smallest-prime-order-is-central check=none -->
+<!-- unit: kind=proof id=grp.actions.normal-of-smallest-prime-order-is-central.proof-map-to-the-automorphism-group of=grp.actions.normal-of-smallest-prime-order-is-central check=attacked -->
 **Proof B: $G$ has no room to act on $N$ except as the identity.**
 
 *Idea.* Conjugation gives a homomorphism from $G$ to the automorphism group of $N$, a group of order $p - 1$. Its image has order dividing both $|G|$ and $p - 1$, and those have no common prime factor.
@@ -304,7 +324,7 @@ Let $I$ be the image of $\gamma$. By [[grp.homs.first-isomorphism]], $I \cong G 
 
 **Comparing the two proofs.** They are two ideas. Proof A counts elements and needs only the class equation; it uses nothing about $N$ beyond its size, and it would fail for $|N| > p$, where a class of size $p$ fits. Proof B never looks at a single class: it uses the structure of $N$, through $\mathrm{Aut}(N)$, and the only arithmetic is that $|G|$ and $p - 1$ are coprime. Proof B is the one that generalises: the same argument shows that a normal subgroup $N$ with $|G|$ and $|\mathrm{Aut}(N)|$ coprime lies in the centre (Exercise 16), whatever the order of $N$. Proof B is also the same idea as the proof that a subgroup of index $p$ is normal ([[grp.actions.smallest-prime-index]]), with $\mathrm{Aut}(N)$ of order $p - 1$ in place of $S_p$ of order $p!$.
 
-<!-- unit: kind=proof id=grp.actions.inverse-of-class-is-class.proof-invert-a-conjugate of=grp.actions.inverse-of-class-is-class check=none -->
+<!-- unit: kind=proof id=grp.actions.inverse-of-class-is-class.proof-invert-a-conjugate of=grp.actions.inverse-of-class-is-class check=attacked -->
 **Proof that the inverses of a class form a class.**
 
 *Idea.* The inverse of a conjugate is the conjugate of the inverse.
@@ -318,7 +338,7 @@ using $(xyz)^{-1} = z^{-1} y^{-1} x^{-1}$. So inverting the elements $g a g^{-1}
 *Uses.* [[grp.actions.conjugacy-class]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.centre-nontrivial.proof-class-equation of=grp.pgroups.centre-nontrivial check=none -->
+<!-- unit: kind=proof id=grp.pgroups.centre-nontrivial.proof-class-equation of=grp.pgroups.centre-nontrivial check=attacked -->
 **Proof that a non-trivial finite $p$-group has non-trivial centre ([[grp.pgroups.centre-nontrivial]]), from the class equation.**
 
 *Idea.* In a group of order $p^n$, every term of the class equation except $|Z(G)|$ is divisible by $p$, and so is $|G|$. So $p$ divides $|Z(G)|$, which is at least $1$.
@@ -336,7 +356,7 @@ The fixed points of the conjugation action are the central elements, so this pro
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-class-equation-of-a4 check=script -->
+<!-- unit: kind=example id=grp.actions.eg-class-equation-of-a4 check=attacked,script -->
 **Example (the class equation of $A_4$, and its normal subgroups).** $A_4$ is the group of the twelve even permutations of four points: $e$, the three products of two disjoint transpositions, and the eight $3$-cycles ([[grp.zoo.a4]]).
 
 *Centralisers.* For a permutation $g$, the conjugate $g x g^{-1}$ is $x$ with its entries renamed by $g$, so $g$ commutes with $x$ exactly when the renaming gives $x$ back. Take $x = (1\,2)(3\,4)$. Renaming by $g$ gives $(g(1)\,g(2))(g(3)\,g(4))$, which equals $x$ exactly when $g$ carries the pairs $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$ to pairs of the same split. The four elements $e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)$ of $V_4$ do. A $3$-cycle does not: it fixes one point $d$ and moves the partner of $d$ to another point, so the pair containing $d$ is not carried to a pair of the split. So $C_{A_4}((1\,2)(3\,4)) = V_4$, of order $4$, and the class of $(1\,2)(3\,4)$ has $12 / 4 = 3$ elements: the three products of two transpositions. Now take $x = (1\,2\,3)$, which fixes only the point $4$. The renamed cycle $g x g^{-1}$ fixes only $g(4)$, so if $g$ commutes with $x$ then $g(4) = 4$. The elements of $A_4$ fixing $4$ are $e, (1\,2\,3), (1\,3\,2)$, and all three commute with $x$, being its powers. So $C_{A_4}((1\,2\,3))$ has order $3$, and the class of $(1\,2\,3)$ has $12 / 3 = 4$ elements:
@@ -351,7 +371,7 @@ In $S_4$ the eight $3$-cycles form one class ([[grp.permutations.conjugacy-is-cy
 
 *Normal subgroups from the class sizes.* By [[grp.actions.normal-subgroup-is-union-of-classes]], a normal subgroup of $A_4$ is a union of classes containing $\lbrace e \rbrace$, and its order divides $12$ ([[grp.cosets.lagrange]]). The possible sums are $1$, $1 + 3 = 4$, $1 + 4 = 5$, $1 + 3 + 4 = 8$, $1 + 4 + 4 = 9$ and $1 + 3 + 4 + 4 = 12$. Of these only $1$, $4$ and $12$ divide $12$. Each of those is reached by exactly one union, and each union is a subgroup: $\lbrace e \rbrace$, $V_4$ and $A_4$. So these are the normal subgroups of $A_4$.
 
-<!-- unit: kind=example id=grp.actions.eg-affine-maps-of-the-line check=script -->
+<!-- unit: kind=example id=grp.actions.eg-affine-maps-of-the-line check=attacked,script -->
 **Example (an infinite group: the affine maps of the line).** Let $G$ be the group, under composition, of the maps $f_{a,c}(x) = ax + c$ of the real line, with $a \ne 0$ and $c$ real; write $t_b = f_{1,b}$ for the translation by $b$. The inverse of $f_{a,c}$ is $x \mapsto (x - c)/a$.
 
 *A class.* For $b$ real,
@@ -364,7 +384,7 @@ so conjugating $t_b$ gives $t_{ab}$. Hence the class of $t_1$ is the set of all 
 
 *Its centre.* An element commuting with $t_1$ is a translation $t_c$, and $f_{2,0} t_c f_{2,0}^{-1} = t_{2c}$, so $t_c$ commutes with $f_{2,0}$ only when $c = 0$. So $Z(G) = \lbrace e \rbrace$. The class equation does not apply, because $G$ is infinite; the class-size theorem still does.
 
-<!-- unit: kind=false-statement id=grp.actions.false-class-equation-determines-group check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-class-equation-determines-group check=attacked,script -->
 **False: "two finite groups with the same class equation are isomorphic."**
 
 *Why it is tempting.* The class equation looks like a fingerprint: it records the centre and the size of every class, and small groups with different structure usually have different equations.
@@ -373,7 +393,7 @@ so conjugating $t_b$ gives $t_{ab}$. Hence the class of $t_1$ is the set of all 
 
 *Where the argument fails.* The class equation records how many elements commute with each element, not how the elements multiply. Two groups can agree on every centraliser order and still differ in the orders of their elements.
 
-<!-- unit: kind=false-statement id=grp.actions.false-number-of-classes-divides-order check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-number-of-classes-divides-order check=attacked,script -->
 **False: "the number of conjugacy classes of a finite group divides its order."**
 
 *Why it is tempting.* The size of every class divides $|G|$, and in every abelian group the number of classes is $|G|$ itself. In $S_3$ there are $3$ classes and $3$ divides $6$.
@@ -382,7 +402,7 @@ so conjugating $t_b$ gives $t_{ab}$. Hence the class of $t_1$ is the set of all 
 
 *Where the argument fails.* Divisibility holds for the sizes of the orbits of an action, not for their number. Nothing in the orbit–stabiliser theorem controls how many orbits there are.
 
-<!-- unit: kind=false-statement id=grp.actions.false-same-order-means-conjugate check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-same-order-means-conjugate check=attacked,script -->
 **False: "two elements of the same order are conjugate."**
 
 *Why it is tempting.* The converse is true: conjugate elements have the same order ([[grp.actions.conjugacy-class]]). And in $S_3$ and $D_4$, elements of the same order are often conjugate.
@@ -391,7 +411,7 @@ so conjugating $t_b$ gives $t_{ab}$. Hence the class of $t_1$ is the set of all 
 
 *Where the argument fails.* Conjugation is an automorphism, and automorphisms preserve order; but order is one invariant among several, and conjugation is only one kind of automorphism. In $C_3$ the map $x \mapsto x^2$ is an automorphism carrying $g$ to $g^2$, but it is not conjugation by any element.
 
-<!-- unit: kind=false-statement id=grp.actions.false-normal-of-prime-order-is-central check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-normal-of-prime-order-is-central check=attacked,script -->
 **False: "every normal subgroup of prime order lies in the centre" (the hypothesis that the prime is the smallest one dividing $|G|$, dropped).**
 
 *Why it is tempting.* A group of prime order is cyclic and so abelian, and normality says $G$ carries it to itself; it seems there is nothing for $G$ to do to it but fix it.
@@ -400,7 +420,7 @@ so conjugating $t_b$ gives $t_{ab}$. Hence the class of $t_1$ is the set of all 
 
 *Where the argument fails.* In Proof A, at the step "each term is at least $p$": the class $\lbrace (1\,2\,3), (1\,3\,2) \rbrace$ inside $A_3$ has size $2 < 3$, and $3 = 1 + 2$. In Proof B, at "$|G|$ and $p - 1$ are coprime": $\mathrm{Aut}(A_3)$ has order $2$, which divides $6$, and conjugation by $(1\,2)$ is the automorphism of $A_3$ that is not the identity.
 
-<!-- unit: kind=false-statement id=grp.actions.false-subgroup-of-smallest-prime-order-is-central check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-subgroup-of-smallest-prime-order-is-central check=attacked,script -->
 **False: "every subgroup of order $p$, for $p$ the smallest prime dividing $|G|$, lies in the centre" (the hypothesis of normality, dropped).**
 
 *Why it is tempting.* It is the theorem with one word fewer, and for abelian groups it is true.
@@ -411,13 +431,13 @@ so conjugating $t_b$ gives $t_{ab}$. Hence the class of $t_1$ is the set of all 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** The quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ has $-1$ central, $(-1)^2 = 1$, $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$ and $ki = j = -ik$. Find its centre, its conjugacy classes, the centraliser of $i$, and its class equation.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $Z(Q_8) = \lbrace 1, -1 \rbrace$. The classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace i, -i \rbrace$, $\lbrace j, -j \rbrace$, $\lbrace k, -k \rbrace$. $C_{Q_8}(i) = \lbrace 1, -1, i, -i \rbrace$. The class equation is $8 = 2 + 2 + 2 + 2$, that is $|Z| = 2$ and three classes of size $2$.
+**Answer.** $Z(Q_8) = \lbrace 1, -1 \rbrace$. The classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace i, -i \rbrace$, $\lbrace j, -j \rbrace$, $\lbrace k, -k \rbrace$. $C_{Q_8}(i) = \lbrace 1, -1, i, -i \rbrace$. The class equation is $8 = 2 + 2 + 2 + 2$, with $|Z(Q_8)| = 2$ as one term and three classes of size $2$; written as the list of all class sizes, it is $8 = 1 + 1 + 2 + 2 + 2$. Either form is a correct answer.
 
 *Centraliser of $i$.* The elements $\pm 1$ commute with everything and $\pm i$ commute with $i$. But $ji = -k \ne k = ij$, so $j$ does not commute with $i$. The centraliser is a subgroup containing the four elements $\pm 1, \pm i$ and not $j$, so its order is a multiple of $4$ dividing $8$ and less than $8$: it is $\lbrace \pm 1, \pm i \rbrace$.
 
@@ -425,11 +445,11 @@ so conjugating $t_b$ gives $t_{ab}$. Hence the class of $t_1$ is the set of all 
 
 **Techniques.** None from the registry. The statement asks for the classes and a centraliser; the solution finds the centraliser by hand and reads the class size off [[grp.actions.class-size-is-centraliser-index]].
 
-**Where else.** The same equation as $D_4$; see [[grp.actions.false-class-equation-determines-group]]. The data sheet is [[grp.zoo.q8]], and $Q_8$ is one of the two non-abelian groups of order $8$ ([[grp.classification.order-8]]).
+**Where else.** The same class equation as $D_4$, in either form; see [[grp.actions.false-class-equation-determines-group]]. The data sheet is [[grp.zoo.q8]], and $Q_8$ is one of the two non-abelian groups of order $8$ ([[grp.classification.order-8]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.02 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.02 form=prove marking=judged level=1 check=attacked -->
 **Exercise 2.** (a) Show that the centre $Z(G)$ of a group $G$ is exactly the union of the conjugacy classes of $G$ that have one element.
 (b) Deduce that $Z(G)$ is a normal subgroup of $G$.
 
@@ -446,7 +466,7 @@ so conjugating $t_b$ gives $t_{ab}$. Hence the class of $t_1$ is the set of all 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.03 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.03 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 3.** Let $G$ be a group with more than one element, finite or infinite. True or false?
 
 (a) The action of $G$ on itself by conjugation, $g \cdot x = g x g^{-1}$, is transitive.
@@ -469,7 +489,7 @@ The two actions have the same set and the same group; they differ in what $e$ is
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** Supply the missing step (3) in this proof of the class equation, and say why the two forms of the equation, one with indices and one with class sizes, are the same equation.
 
 > Let $G$ be finite.
@@ -493,7 +513,7 @@ The first part of the step holds because a class is the class of each of its ele
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.05 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.05 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 5.** True or false, in every group $G$?
 
 (a) Every element $x$ is conjugate to its inverse $x^{-1}$.
@@ -516,9 +536,9 @@ In (a), the classes of $x$ and $x^{-1}$ always have the same size ([[grp.actions
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** (a) Find the class equation of $S_4$, with the order of the centraliser of one element in each class.
-(b) Using only the class sizes found in (a), find every normal subgroup of $S_4$.
+(b) Find every normal subgroup of $S_4$, and show that there are no others.
 
 <details>
 <summary>Solution</summary>
@@ -541,7 +561,7 @@ A union of classes of suitable size must still be checked to be a subgroup; here
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $n \ge 3$ and let $D_n = \lbrace e, r, \dots, r^{n-1}, s, rs, \dots, r^{n-1} s \rbrace$ be the dihedral group of order $2n$, with $r^n = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$. Find its conjugacy classes, its centre and its class equation, separately for $n$ odd and $n$ even. How many classes are there?
 
 <details>
@@ -559,7 +579,7 @@ with $m + 3 = (n + 6)/2$ classes.
 
 From $s r s^{-1} = r^{-1}$ we get $s r^k s^{-1} = r^{-k}$ and hence $s r^k = r^{-k} s$ for all $k$; also $s^{-1} = s$, and $(r^j s)^{-1} = r^j s$ because $r^j s r^j s = r^j r^{-j} s s = e$.
 
-*Rotations.* Conjugating $r^k$ by $r^j$ gives $r^k$, since powers of $r$ commute; conjugating by $r^j s$ gives $r^j s r^k s r^{-j} = r^j r^{-k} r^{-j} = r^{-k}$. So $\mathrm{cl}(r^k) = \lbrace r^k, r^{-k} \rbrace$. This has one element exactly when $r^{2k} = e$, that is when $n$ divides $2k$; for $0 \le k < n$ that means $k = 0$, or $k = n/2$ when $n$ is even.
+*Rotations.* Conjugating $r^k$ by $r^j$ gives $r^k$, since powers of $r$ commute; conjugating by $r^j s$ gives $r^j s r^k s r^{-j} = r^j r^{-k} r^{-j} = r^{-k}$. So $\mathrm{cl}(r^k) = \lbrace r^k, r^{-k} \rbrace$. This has one element exactly when $r^{2k} = e$, that is when $n$ divides $2k$; for $0 \le k < n$ that means $k = 0$, or $k = n/2$ when $n$ is even. The pairs listed in the answer are distinct: if $1 \le k < k'$ and both are at most $(n-1)/2$ (for $n$ odd) or at most $m - 1$ (for $n = 2m$), then $0 < k' - k < k' + k < n$, so neither $k' - k$ nor $k' + k$ is divisible by $n$, and $r^{k'}$ is neither $r^k$ nor $r^{-k}$. Each listed pair has two elements, since $r^{2k} \ne e$ for those $k$. Together with $e$, and $r^m$ when $n = 2m$, the pairs take up all $n$ rotations: $1 + 2 \cdot \tfrac{n-1}{2} = n$, and $2 + 2(m - 1) = n$.
 
 *Reflections.* Conjugating $r^k s$ by $r^j$ gives $r^j r^k s r^{-j} = r^{k+2j} s$; by $r^j s$ it gives $(r^j s)(r^k s)(r^j s) = r^j r^{-k} s s r^j s = r^{2j - k} s$. So $\mathrm{cl}(r^k s) = \lbrace r^{k + 2j} s,\ r^{2j - k} s : 0 \le j < n \rbrace$, with exponents taken modulo $n$. If $n$ is odd, $2j$ runs over all residues modulo $n$ as $j$ does ($2$ is invertible modulo $n$), so every reflection is in the class. If $n$ is even, $k + 2j$ and $2j - k$ have the same parity as $k$ and between them run over all exponents of that parity, so there are two classes of $n/2$ reflections, by the parity of the exponent.
 
@@ -571,7 +591,7 @@ From $s r s^{-1} = r^{-1}$ we get $s r^k s^{-1} = r^{-k}$ and hence $s r^k = r^{
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** Let $p$ be a prime. Prove that every group of order $p^2$ is abelian.
 
 <details>
@@ -591,7 +611,7 @@ Suppose $|Z(G)| = p$. Then $Z(G)$ is a normal subgroup (Exercise 2) and $G / Z(G
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $G$ be a group, not necessarily finite, with a conjugacy class of exactly two elements. Show that $G$ has a normal subgroup of index $2$.
 
 <details>
@@ -601,13 +621,13 @@ Let $\mathrm{cl}(a)$ have two elements. By [[grp.actions.class-size-is-centralis
 
 For example, in $S_3$ the class $\lbrace (1\,2\,3), (1\,3\,2) \rbrace$ gives the centraliser $A_3$, and in $D_4$ the class $\lbrace r, r^3 \rbrace$ gives the rotations $\langle r \rangle$.
 
-**Techniques.** [[tech.act-by-conjugation-on-elements]].
+**Techniques.** None from the registry. The solution applies the class-size theorem to turn the class into a subgroup of index $2$, then the fact that a subgroup of index $2$ is normal.
 
 **Where else.** The same step, from a class size to the index of a centraliser and then to a subgroup of known index, recurs in [[grp.sylow.counting]] (with normalisers in place of centralisers). A group with a class of exactly $2$ elements need not have a centre of index $2$: in $S_3$ the centre is trivial.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.10 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.10 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 10.** The following argument claims to show that every normal subgroup of prime order $p$ of a finite group $G$ lies in the centre. Exactly one step is wrong. Which, and why? Give a group in which the conclusion fails.
 
 > Let $N$ be normal in $G$ with $|N| = p$.
@@ -628,13 +648,13 @@ The size of an orbit divides the order of the group that acts, here $|G|$, not t
 
 *Repair.* Each orbit size divides $|G|$ and exceeds $1$, so it is at least the smallest prime dividing $|G|$. If $p$ is that prime, step (4) can be replaced by "each orbit with more than one element has at least $p$ elements", and the argument becomes Proof A of [[grp.actions.normal-of-smallest-prime-order-is-central]].
 
-**Techniques.** None from the registry. Each step is tested against the statement it cites.
+**Techniques.** [[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer turns on what the orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors of $|G|$ and uses that each divisor greater than $1$ is at least the smallest prime factor of $|G|$.
 
 **Where else.** The same slip, dividing by the size of the set instead of the order of the group, is [[grp.actions.false-orbit-size-divides-set]]. The witness is the one of [[grp.actions.false-normal-of-prime-order-is-central]], where the same failure is located in both proofs of the true theorem.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.11 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.11 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 11.** Let $p$ be a prime, $G$ a group of order $p^n$, and $N$ a normal subgroup of $G$ with $N \ne \lbrace e \rbrace$. The lines below, in the right order, prove that $N$ contains a central element other than $e$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** Also $p$ divides $|N|$, because $|N|$ divides $p^n$ and $|N| > 1$. Together with the previous line, $p$ divides $|N| - s = |N \cap Z(G)|$.
@@ -661,7 +681,7 @@ Line D is false: $D_4$ has order $2^3$ and is not abelian. Line G is false: an o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** (a) Find the orders of the centralisers in $A_5$ of $(1\,2\,3)$, of $(1\,2)(3\,4)$ and of $(1\,2\,3\,4\,5)$.
 (b) Deduce the class equation of $A_5$.
 (c) Deduce that the only normal subgroups of $A_5$ are $\lbrace e \rbrace$ and $A_5$.
@@ -674,7 +694,7 @@ Line D is false: $D_4$ has order $2^3$ and is not abelian. Line G is false: an o
 (a) First find the centralisers in $S_5$. By cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), the class of $(1\,2\,3)$ in $S_5$ is the set of $3$-cycles, of which there are $\binom{5}{3} \times 2 = 20$; the class of $(1\,2)(3\,4)$ has $15$ elements (choose the fixed point in $5$ ways, then split the other four into two pairs in $3$ ways); the class of $(1\,2\,3\,4\,5)$ is the set of $5$-cycles, of which there are $4! = 24$. So the centralisers in $S_5$ have orders $120/20 = 6$, $120/15 = 8$ and $120/24 = 5$ ([[grp.actions.class-size-is-centraliser-index]]). For each $x \in A_5$, $C_{A_5}(x) = C_{S_5}(x) \cap A_5$, the even elements of $C_{S_5}(x)$.
 
 - $x = (1\,2\,3)$. The six elements $(1\,2\,3)^i (4\,5)^j$, $0 \le i \le 2$, $0 \le j \le 1$, are distinct and commute with $x$ (the factors are powers of $x$ or disjoint from it), so they are the whole centraliser in $S_5$. The even ones are those with $j = 0$: $e, (1\,2\,3), (1\,3\,2)$. Order $3$.
-- $x = (1\,2)(3\,4)$. The centraliser in $S_5$ has order $8$ and contains the odd permutation $(1\,2)$. The even elements of a subgroup containing an odd permutation form a subgroup of index $2$ in it (the kernel of the sign map restricted to it), so there are $4$: $e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)$. Order $4$.
+- $x = (1\,2)(3\,4)$. The centraliser in $S_5$ has order $8$ and contains the odd permutation $(1\,2)$. The even elements of a subgroup containing an odd permutation form a subgroup of index $2$ in it (the kernel of the sign map restricted to it), so there are $4$. The four even permutations $e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)$ commute with $x$, because they form the abelian group $V_4$, which contains $x$; so they are the four. Order $4$.
 - $x = (1\,2\,3\,4\,5)$. The centraliser in $S_5$ has order $5$ and contains the five powers of $x$, so it is $\langle x \rangle$; all of these are even. Order $5$.
 
 (b) An $A_5$-class lies inside one $S_5$-class, since elements conjugate in $A_5$ are conjugate in $S_5$; so it consists of elements of one cycle type. The even cycle types in $S_5$ are: the identity ($1$ element), $3$-cycles ($20$), double transpositions ($15$) and $5$-cycles ($24$); and $1 + 20 + 15 + 24 = 60$. By (a) the $A_5$-class of $(1\,2\,3)$ has $60/3 = 20$ elements, so it is all the $3$-cycles; the class of $(1\,2)(3\,4)$ has $60/4 = 15$ elements, all the double transpositions. Every $5$-cycle $y$ has a centraliser in $S_5$ of order $5$, by the same count, so its $A_5$-class has $60/5 = 12$ elements; the $24$ five-cycles therefore fall into exactly two classes of $12$. So
@@ -693,7 +713,7 @@ The only divisors of $60$ in this list are $1$ and $60$. So $N$ is $\lbrace e \r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.13 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.13 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 13.** Find a non-abelian finite group of the smallest possible order that contains an element not conjugate to its own inverse. Show that no non-abelian group of smaller order will do.
 
 <details>
@@ -703,7 +723,7 @@ The only divisors of $60$ in this list are $1$ and $60$. So $N$ is $\lbrace e \r
 
 *An example of order $12$.* By the example on $A_4$ above, $\mathrm{cl}_{A_4}((1\,2\,3)) = \lbrace (1\,2\,3), (1\,3\,4), (1\,4\,2), (2\,4\,3) \rbrace$, which does not contain $(1\,3\,2)$.
 
-*No smaller non-abelian group.* The non-abelian groups of order less than $12$ are: $S_3$ (order $6$; [[grp.classification.order-up-to-7]]), $D_4$ and $Q_8$ (order $8$; [[grp.classification.order-8]]), and $D_5$ (order $10$; [[grp.classification.order-2p]]). Orders $9$ and $11$ give only abelian groups ([[grp.pgroups.order-p-squared]] and Lagrange's theorem). Check each:
+*No smaller non-abelian group.* The non-abelian groups of order less than $12$ are: $S_3$ (order $6$; [[grp.classification.order-up-to-7]]), $D_4$ and $Q_8$ (order $8$; [[grp.classification.order-8]]), and $D_5$ (order $10$; [[grp.classification.order-2p]]). Orders $9$ and $11$ give only abelian groups: order $9 = 3^2$ by Exercise 8 ([[grp.pgroups.order-p-squared]]), and order $11$ because a group of prime order is cyclic, by Lagrange's theorem. Check each:
 
 - $S_3$: $x^{-1}$ has the same cycle type as $x$, so they are conjugate ([[grp.permutations.conjugacy-is-cycle-type]]).
 - $D_4$: by the pair, the classes are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$. $r^{-1} = r^3$, and $r^2$ and every reflection are their own inverses. Each class is closed under inverses.
@@ -720,7 +740,7 @@ So every element of these groups is conjugate to its inverse. $\blacksquare$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a finite non-abelian group.
 
 (a) Show that $[G : Z(G)] \ge 4$.
@@ -738,17 +758,17 @@ $$|\mathrm{cl}(a)| = [G : C_G(a)] = \frac{[G : Z(G)]}{[C_G(a) : Z(G)]} \le \frac
 
 (c) $S_3$: the centre is trivial, so $[G : Z(G)]/2 = 3$, and the class of transpositions has $3$ elements. The bound is attained exactly when some non-central $a$ has $[C_G(a) : Z(G)] = 2$.
 
-**Techniques.** [[tech.rule-out-cyclic-central-quotient]], [[tech.act-by-conjugation-on-elements]].
+**Techniques.** [[tech.rule-out-cyclic-central-quotient]], in (a). Part (b) applies the class-size theorem directly and sets up no action.
 
 **Where else.** Part (a) also shows that $|Z(G)| \le |G|/4$ in a non-abelian group, which is the first step of the bound on the number of classes of a non-abelian group in the lesson on classes and subgroups. The fact that $Z(G) \le C_G(a)$, with equality impossible for non-central $a$, is the second route of Exercise 8.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** (a) Write down the centre and the class equation of $D_4$ and of $Q_8$.
 (b) Both are non-abelian groups of order $2^3$. For a prime $p$ and a non-abelian group $G$ of order $p^3$, guess the order of $Z(G)$, the sizes of the classes, and the number of classes.
 (c) Prove your guesses.
-(d) Does a non-abelian group of order $p^4$ have a single possible class equation?
+(d) Let $p$ be any prime. Do all non-abelian groups of order $p^4$ have the same class equation?
 
 <details>
 <summary>Solution</summary>
@@ -765,17 +785,28 @@ $$|\mathrm{cl}(a)| = [G : C_G(a)] = \frac{[G : Z(G)]}{[C_G(a) : Z(G)]} \le \frac
 
 For $p = 3$ there are two non-abelian groups of order $27$, the upper unitriangular $3 \times 3$ matrices over the field with three elements ([[grp.zoo.heisenberg-p]]) and $C_9 \rtimes C_3$; each has centre of order $3$ and $11$ classes, as predicted.
 
-(d) No. $D_8$, of order $16$, has centre $\lbrace e, r^4 \rbrace$ and class equation $16 = 1 + 1 + 2 + 2 + 2 + 4 + 4$ (Exercise 7 with $n = 8$), with $7$ classes. $D_4 \times C_2$, also of order $16$, has centre of order $4$ and class equation $16 = 1 + 1 + 1 + 1 + 2 + 2 + 2 + 2 + 2 + 2$, with $10$ classes: each class of $D_4 \times C_2$ is a class of $D_4$ paired with one element of $C_2$. So already for $p = 2$, a non-abelian group of order $p^4$ can have centre of order $p$ or $p^2$, and classes of size $p^2$ can occur.
+(d) No, for every prime $p$: there are non-abelian groups of order $p^4$ with centre of order $p^2$ and others with centre of order $p$, and the order of the centre is part of the class equation.
+
+*Centre of order $p^2$.* Let $H$ be a non-abelian group of order $p^3$, for instance the group of upper unitriangular $3 \times 3$ matrices over the field with $p$ elements ([[grp.zoo.heisenberg-p]]), and let $G = H \times C_p$, with componentwise product. It has order $p^4$ and is not abelian, since $H$ is not. An element $(h, c)$ commutes with every $(h', c')$ exactly when $h$ commutes with every $h'$, because $C_p$ is abelian; so $Z(G) = Z(H) \times C_p$, which has order $p \cdot p = p^2$ by (c). For a non-central $(h, c)$ the same reasoning gives $C_G((h, c)) = C_H(h) \times C_p$, of order $p^2 \cdot p = p^3$ by (c), so every non-central class has $p$ elements and the class equation is $p^4 = p^2 + p \cdot (p^3 - p)$. For $p = 2$, $H$ is $D_4$ and the list of all class sizes of $D_4 \times C_2$ is $16 = 1 + 1 + 1 + 1 + 2 + 2 + 2 + 2 + 2 + 2$, with $10$ classes: each class of $D_4 \times C_2$ is a class of $D_4$ paired with one element of $C_2$.
+
+*Centre of order $p$, for $p = 2$.* $D_8$, of order $16$, has centre $\lbrace e, r^4 \rbrace$ and class equation $16 = 1 + 1 + 2 + 2 + 2 + 4 + 4$ (Exercise 7 with $n = 8$), with $7$ classes. It also shows that classes of size $p^2$ can occur.
+
+*Centre of order $p$, for odd $p$.* Write elements of $\mathbb{F}_p^3$ as columns, let $J$ be the $3 \times 3$ matrix with $1$ on the diagonal and just above it and $0$ elsewhere, and write $J = I + M$, so that $M e_1 = 0$, $M e_2 = e_1$, $M e_3 = e_2$ and $M^3 = 0$. For an integer $t \ge 0$ the binomial theorem (valid because $I$ and $M$ commute) gives $J^t = I + tM + \binom{t}{2} M^2$. For $t = p$ odd, $p$ divides both $p$ and $\binom{p}{2} = p(p-1)/2$, so $J^p = I$; and for $0 < t < p$, $J^t e_2 = e_2 + t e_1 \ne e_2$, so $J^t \ne I$. Let $G$ be the set of pairs $(v, t)$ with $v \in \mathbb{F}_p^3$ and $t$ an integer modulo $p$, with product $(v, t)(w, u) = (v + J^t w, t + u)$. Since $J$ has order $p$, this is the semidirect product $\mathbb{F}_p^3 \rtimes C_p$ ([[grp.products.semidirect-product]]), a group of order $p^4$. Its centre:
+
+- If $(v, t)$ is central with $t \ne 0$, compare $(v, t)(w, 0) = (v + J^t w, t)$ with $(w, 0)(v, t) = (w + v, t)$: then $J^t w = w$ for every $w$, so $J^t = I$, which fails for $0 < t < p$. So central elements have $t = 0$.
+- $(v, 0)$ commutes with $(w, u)$ exactly when $v + w = w + J^u v$, that is $J^u v = v$. This holds for every $u$ exactly when $Jv = v$, that is $Mv = 0$, that is $v$ is a multiple of $e_1$.
+
+So $Z(G) = \lbrace (c e_1, 0) : c \in \mathbb{F}_p \rbrace$ has order $p$, and $G$ is not abelian. Its class equation begins $p^4 = p + \dots$, while that of $H \times C_p$ begins $p^4 = p^2 + \dots$. (For $p = 2$ this construction fails, since $J^2 = I + M^2 \ne I$ over $\mathbb{F}_2$; $D_8$ takes its place.)
 
 *What else a reader might find.* For order $p^3$ the class sizes $1$ and $p$ forced the number of classes. For larger $p$-groups something weaker survives: every class size is a power of $p$, and every power of $p$ is $1$ more than a multiple of $p - 1$, so the number of classes is congruent to $|G|$ modulo $p - 1$. The argument of (c) also shows that in any group, a centraliser of a non-central element strictly contains the centre.
 
-**Techniques.** [[tech.rule-out-cyclic-central-quotient]], [[tech.act-by-conjugation-on-elements]].
+**Techniques.** [[tech.rule-out-cyclic-central-quotient]], in (c). The count of classes in (c) applies the class-size theorem directly and sets up no action.
 
 **Where else.** The groups of order $p^3$ are classified in [[grp.pgroups.order-p-cubed]]. The squeeze on $|Z(G)|$ is Exercise 8 one order up. Counting classes by centraliser orders is the subject of [[grp.actions.orbit-counting]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.class-equation.16 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.class-equation.16 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 16.** (a) Let $N$ be a normal subgroup of a finite group $G$ such that $|G|$ and $|\mathrm{Aut}(N)|$ have no common prime factor. Show that $N \subseteq Z(G)$.
 (b) Let $G$ have order $35$ and let $N$ be a normal subgroup of order $7$. Show that $N \subseteq Z(G)$, although $7$ is not the smallest prime dividing $35$.
 (c) Show that in (a) the hypothesis on $|\mathrm{Aut}(N)|$ cannot be dropped, even when $|N|$ is prime and $|G|$ is odd.
@@ -797,15 +828,15 @@ For $p = 3$ there are two non-abelian groups of order $27$, the upper unitriangu
 
 ## Techniques in this lesson
 
-**[[tech.act-by-conjugation-on-elements]]: let the group act on its own elements by conjugation.** The orbits are the classes, the stabilisers the centralisers and the fixed points the centre, so a question about commuting becomes a question about orbit sizes. Used here in Proof A of the class-size theorem, in the proof of the class equation, and in Exercises 9, 14 and 15, where the statement asks about a class or the centre and the solution passes to centralisers. It is not counted for Exercises 1 and 12, whose statements already ask for centralisers. Where else: [[grp.pgroups.centre-nontrivial]]; the count of classes in [[grp.actions.orbit-counting]]; [[grp.solvable.burnside-paqb]], whose proof starts from a class of prime power size.
+**[[tech.act-by-conjugation-on-elements]]: let the group act on its own elements by conjugation.** The orbits are the classes, the stabilisers the centralisers and the fixed points the centre, so a question about commuting becomes a question about orbit sizes. Used here in Proof A of the class-size theorem and in the proof of the class equation, where the action is set up and its orbits, stabilisers and fixed points are named. It is not counted for Exercises 1, 9, 12, 14 and 15: their solutions pass between a class and a centraliser, but they do so by applying the class-size theorem, a statement of this lesson, and set up no action of their own. Where else: [[grp.pgroups.centre-nontrivial]]; the count of classes in [[grp.actions.orbit-counting]]; [[grp.solvable.burnside-paqb]], whose proof starts from a class of prime power size.
 
-**[[tech.orbit-sizes-divide-the-order]]: the set is a sum of divisors of the group order.** Here the set is $G$ or a normal subgroup $N$, and the divisors are class sizes. Used in Proof A of the smallest-prime theorem (every non-central term is at least $p$), in the proof that $p$-groups have non-trivial centre, and in Exercise 11. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.sylow.counting]]; [[x.grp.actions.orbit-stabiliser.04]].
+**[[tech.orbit-sizes-divide-the-order]]: the set is a sum of divisors of the group order.** Here the set is $G$ or a normal subgroup $N$, and the divisors are class sizes. Used in Proof A of the smallest-prime theorem (every non-central term is at least $p$), in the proof that $p$-groups have non-trivial centre, and in Exercises 10 and 11; in Exercise 10 the flaw is to take the divisors of $|N|$ in place of those of $|G|$. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.sylow.counting]]; [[x.grp.actions.orbit-stabiliser.04]].
 
 **[[tech.interpret-the-fixed-points]]: say what a fixed point means.** A fixed point of conjugation is a central element. Used in the proof that $p$-groups have non-trivial centre and in Exercise 11, where a count produces fixed points and the conclusion is about the centre. Where else: [[grp.pgroups.normal-meets-centre]]; [[grp.sylow.conjugacy]], where a fixed coset gives a containment; [[grp.pgroups.normalisers-grow]].
 
 **[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes.** Used in the example on $A_4$ and in Exercises 6 ($S_4$) and 12 ($A_5$). Where else: [[grp.permutations.normal-subgroups-of-sn]]; [[grp.permutations.a5-simple]]; [[grp.sylow.simple-of-order-60]].
 
-**[[tech.use-the-smallest-prime-divisor]]: no prime factor of the order is smaller than $p$.** Used in both proofs of [[grp.actions.normal-of-smallest-prime-order-is-central]]: in Proof A to make every non-central class too big for $N$, in Proof B to make $|G|$ and $p - 1$ coprime. Exercise 16(b) shows the second use reaching further than the hypothesis. Where else: [[grp.actions.smallest-prime-index]]; [[grp.sylow.order-pq]].
+**[[tech.use-the-smallest-prime-divisor]]: no prime factor of the order is smaller than $p$.** Used in both proofs of [[grp.actions.normal-of-smallest-prime-order-is-central]]: in Proof A to make every non-central class too big for $N$, in Proof B to make $|G|$ and $p - 1$ coprime. Also in the repair in Exercise 10, which turns the flawed argument into Proof A. Exercise 16(b) shows the second use reaching further than the hypothesis. Where else: [[grp.actions.smallest-prime-index]]; [[grp.sylow.order-pq]].
 
 **[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation on a normal subgroup lands in its automorphism group.** Used in Proof B of the smallest-prime theorem and in Exercise 16. Where else: [[grp.homs.n-over-c]]; [[grp.sylow.order-pq]]; [[grp.products.semidirect-product]], where the action is given instead of found.
 
@@ -815,7 +846,7 @@ For $p = 3$ there are two non-abelian groups of order $27$, the upper unitriangu
 
 **[[tech.search-the-small-groups-first]]: test the standard small groups in turn.** Used in Exercise 13, and in finding the smallest witnesses of the false statements on the number of classes and on class equations. Where else: [[grp.zoo.counterexamples]]; [[x.grp.actions.orbit-stabiliser.06]].
 
-Exercises 1, 2, 3, 4, 5, 7 and 10 use none of these techniques; each says so in its solution, with what it uses in their place.
+Exercises 1, 2, 3, 4, 5, 7 and 9 use none of these techniques; each says so in its solution, with what it uses in their place.
 
 ## Connections
 
@@ -827,6 +858,21 @@ Exercises 1, 2, 3, 4, 5, 7 and 10 use none of these techniques; each says so in 
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs or solutions. Every unit is marked `none` or `script` accordingly.
+**Attack.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution and recomputed the concrete claims (the tables of $S_3$ and $D_4$, the classes and centralisers of $A_4$, the class sizes of $S_4$, $A_5$ and $D_8$, the sums of Exercises 6 and 12, the products in $C_7 \rtimes C_3$, and the class of an element of order $4$ in $C_3 \rtimes C_4$). The attacker ran on the same model as the writer, because the stronger model was not available; an attack by a different model has not been made. It found no mathematical error and raised 10 objections: 0 errors, 0 gaps, 4 unclear, 6 nits. Nine were fixed and one was rejected with a reason. None is open and no unit is disputed. Every unit was examined, so every unit is now marked `attacked`, and those whose concrete claims the script asserts are marked `attacked,script`.
 
-**Script.** `checks/class_equation.py` asserts, with the lesson's convention for products, the concrete claims of: the pair (the classes and centralisers of $S_3$ and $D_4$, the conjugates computed in the text, the centres); the example on $A_4$ (the classes as listed, the centralisers, that the unions of classes of size dividing $12$ have sizes $1, 4, 12$ and are normal subgroups, and that the $3$-cycles form one class of $8$ in $S_4$); the example on affine maps (the three identities, symbolically); the witnesses of all five false statements (including that $D_4$ and $Q_8$ have $5$ and $1$ elements of order $2$, and the class counts of the groups of order at most $7$); and the answers to Exercises 1, 5, 6, 7 (for $n = 3$ to $12$), 10, 12, 13, 15 (for $p = 2$ with $D_4$ and $Q_8$, for $p = 3$ with both non-abelian groups of order $27$, and part (d)) and 16. For Exercise 6 it also finds the normal subgroups of $S_4$ by brute force over all subgroups. It also tests, without earning a mark, the general statements of the Statements section on ten small groups, the claim of Exercise 9 on six groups, the claim of Exercise 11 on five groups of prime power order, and the bound of Exercise 14 on ten groups.
+**The objections, and what was done about each.**
+
+1. [[x.grp.actions.class-equation.01]], with [[grp.actions.false-class-equation-determines-group]], [[x.grp.actions.class-equation.07]] and [[x.grp.actions.class-equation.15]], unclear. The lesson wrote "the class equation" in two forms, with $|Z(G)|$ as one term (the theorem, Exercise 1's answer) and as the list of all class sizes (the pair, the false statement, Exercises 7 and 15), and Exercise 1, marked by rule, expected only the first. Fixed: a paragraph after [[grp.actions.class-equation]] now names both forms and says why they carry the same information; Exercise 1's answer prints both and says either is correct; its "Where else" now says "the same class equation as $D_4$, in either form".
+2. [[x.grp.actions.class-equation.06]], part (b), unclear. "Using only the class sizes found in (a)" all but named the method, and was inaccurate, since the solution also needs to know which elements make up each class. Fixed: (b) now reads "Find every normal subgroup of $S_4$, and show that there are no others." The solution is unchanged.
+3. [[x.grp.actions.class-equation.09]] and the section "Techniques in this lesson", unclear. Exercise 9 was tagged [[tech.act-by-conjugation-on-elements]] though its solution sets up no action and applies the class-size theorem, as Exercise 1 does untagged; Exercises 14 and 15 had the same tag on the same grounds. Fixed: the tag is removed from Exercises 9, 14 and 15, each of which now says what its solution does instead; the section now counts the technique only where an action is set up (Proof A of the class-size theorem, the proof of the class equation) and says why Exercises 1, 9, 12, 14 and 15 are not counted. The closing list of exercises with no technique now names Exercise 9 in place of Exercise 10.
+4. [[x.grp.actions.class-equation.10]], nit. The tag "None from the registry" missed that the answer turns on [[tech.orbit-sizes-divide-the-order]] and that the repair makes the move of [[tech.use-the-smallest-prime-divisor]]. Fixed: both are tagged, with a sentence saying where each move is made, and both entries of the techniques section now list Exercise 10.
+5. [[x.grp.actions.class-equation.15]], part (d), unclear. The question did not say whether $p$ was fixed, arbitrary or some prime, and the solution answered only for $p = 2$. Fixed: (d) now asks about every prime $p$, and the solution gives, for every $p$, the group $H \times C_p$ with $H$ non-abelian of order $p^3$ (centre of order $p^2$, with its class equation proved), and a group with centre of order $p$: $D_8$ for $p = 2$, and for odd $p$ the semidirect product $\mathbb{F}_p^3 \rtimes C_p$ with $C_p$ acting by a unipotent $3 \times 3$ Jordan block, whose centre is computed in full. The script asserts both families for $p = 3$ and $p = 5$ and the case $p = 2$.
+6. [[x.grp.actions.class-equation.07]], nit. Nothing showed that the listed pairs $\lbrace r^k, r^{-k} \rbrace$ are distinct, on which the counts of classes rest. Fixed: one sentence shows that for $1 \le k < k'$ in the range, neither $k' - k$ nor $k' + k$ is divisible by $n$, and checks that the pairs with $e$ (and $r^m$) account for all $n$ rotations.
+7. [[x.grp.actions.class-equation.12]], part (a), nit. The solution listed the four even elements of $C_{S_5}((1\,2)(3\,4))$ without saying they commute with $x$. Fixed: it now says they form the abelian group $V_4$, which contains $x$.
+8. [[grp.actions.class-equation]], nit. "($k = 0$ if $G$ is abelian)" stated only one direction. Fixed: "($k = 0$ exactly when $G$ is abelian)".
+9. Front matter `assumes`, nit. Units used by proofs, the example on $A_4$ and Exercises 4, 13, 15 and 16 were not listed. Fixed: added [[grp.actions.orbit]], [[grp.actions.stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4]], [[grp.zoo.dic3]], [[grp.zoo.heisenberg-p]], [[grp.classification.order-8]], [[grp.classification.order-2p]] and [[grp.products.semidirect-product]], each with the unit that uses it. For [[grp.pgroups.order-p-squared]], which the attacker also named, no entry was added: it is proved in this lesson as Exercise 8, and Exercise 13 now cites Exercise 8 for it.
+10. [[x.grp.actions.class-equation.02]], nit (the attacker marked its fix optional). Part (a) repeats what the conjugacy-class proposition and the class equation already state. Rejected: the exercise is a level-1 exercise in unwinding the two definitions, and Exercises 8 and 14 cite part (b) for the normality of $Z(G)$; the suggested replacement, a class of two elements giving a centraliser of index $2$, is the first step of Exercise 9 and would duplicate it.
+
+**Changed after the attack.** The text of these units changed: [[grp.actions.class-equation]] and Exercises 1, 6, 7, 9, 10, 12, 13, 14 and 15; so did the front matter and the section "Techniques in this lesson". The changed text has not been re-examined by an attacker.
+
+**Script.** `checks/class_equation.py` asserts, with the lesson's convention for products, the concrete claims of: the pair (the classes and centralisers of $S_3$ and $D_4$, the conjugates computed in the text, the centres); the example on $A_4$ (the classes as listed, the centralisers, that the unions of classes of size dividing $12$ have sizes $1, 4, 12$ and are normal subgroups, and that the $3$-cycles form one class of $8$ in $S_4$); the example on affine maps (the three identities, symbolically); the witnesses of all five false statements (including that $D_4$ and $Q_8$ have $5$ and $1$ elements of order $2$, and the class counts of the groups of order at most $7$); and the answers to Exercises 1 (both forms of the class equation), 5, 6, 7 (for $n = 3$ to $12$), 10, 12, 13, 15 (for $p = 2$ with $D_4$ and $Q_8$, for $p = 3$ with both non-abelian groups of order $27$, and part (d), where it builds $H \times C_p$ and $\mathbb{F}_p^3 \rtimes C_p$ for $p = 3$ and $p = 5$ and checks their centres, and the class sizes of $H \times C_p$) and 16. For Exercise 6 it also finds the normal subgroups of $S_4$ by brute force over all subgroups. It also tests, without earning a mark, the general statements of the Statements section on ten small groups, the claim of Exercise 9 on six groups, the claim of Exercise 11 on five groups of prime power order, and the bound of Exercise 14 on ten groups.

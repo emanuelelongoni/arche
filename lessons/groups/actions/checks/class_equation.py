@@ -293,6 +293,7 @@ done("grp.actions.false-subgroup-of-smallest-prime-order-is-central")
 # --- x.grp.actions.class-equation.01: Q_8 ------------------------------------------
 assert Q8.class_sizes() == [1, 1, 2, 2, 2]
 assert set(Q8.centre()) == {one, -one}
+assert len(Q8.centre()) + sum(s_ for s_ in Q8.class_sizes() if s_ > 1) == 2 + 2 + 2 + 2 == 8
 for q in (qi, qj, qk):
     assert Q8.cl(q) == frozenset([q, -q])
     assert set(Q8.centraliser(q)) == {one, -one, q, -q}
@@ -444,4 +445,40 @@ D4C2 = perm_group([P([[1, 2, 3, 4]], 6), P([[2, 4]], 6), P([[5, 6]], 6)], 6)
 assert len(D4C2) == 16 and len(D4C2.centre()) == 4 and D4C2.class_sizes() == [1] * 4 + [2] * 6
 for G, p in ((H3, 3), (M9, 3), (D8, 2), (D4C2, 2)):
     assert (len(G.classes()) - len(G)) % (p - 1) == 0
-done("x.grp.actions.class-equation.15 (d)")
+
+
+def direct_with_cyclic(H, p):
+    """H x C_p with componentwise product."""
+    elts = [(h, c) for h in H.elts for c in range(p)]
+    mul = lambda g, k: (H.mul(g[0], k[0]), (g[1] + k[1]) % p)
+    inv = lambda g: (H.inv(g[0]), (-g[1]) % p)
+    return Grp(elts, mul, inv, (H.e, 0))
+
+
+def jordan_semidirect(p):
+    """F_p^3 x| C_p, the generator acting by J = I + M, M e1 = 0, M e2 = e1, M e3 = e2 (p odd)."""
+    def jpow(t, v):  # J^t v = v + t M v + C(t, 2) M^2 v, with M (a, b, c) = (b, c, 0)
+        a, b, c = v
+        return ((a + t * b + (t * (t - 1) // 2) * c) % p, (b + t * c) % p, c % p)
+    for t in range(1, p):
+        assert jpow(t, (0, 1, 0)) != (0, 1, 0)  # J^t != I for 0 < t < p
+    assert all(jpow(p, v) == v for v in product(range(p), repeat=3))  # J^p = I
+    elts = [(v, t) for v in product(range(p), repeat=3) for t in range(p)]
+    def mul(g, h):
+        w = jpow(g[1], h[0])
+        return (tuple((x + y) % p for x, y in zip(g[0], w)), (g[1] + h[1]) % p)
+    def inv(g):
+        t = (-g[1]) % p
+        return (tuple((-x) % p for x in jpow(t, g[0])), t)
+    return Grp(elts, mul, inv, ((0, 0, 0), 0))
+
+
+assert len(D4C2.centre()) == 4 and len(D8.centre()) == 2  # p = 2: centres of order p^2 and p
+for p in (3, 5):
+    HC = direct_with_cyclic(heisenberg(p), p)
+    assert len(HC) == p ** 4 and len(HC.centre()) == p ** 2
+    assert HC.class_sizes() == [1] * p ** 2 + [p] * (p ** 3 - p)
+    JG = jordan_semidirect(p)
+    assert len(JG) == p ** 4 and all(JG.mul(g, JG.inv(g)) == JG.e for g in JG.elts)
+    assert set(JG.centre()) == {((c, 0, 0), 0) for c in range(p)}
+done("x.grp.actions.class-equation.15 (d)", "p = 2, 3, 5")

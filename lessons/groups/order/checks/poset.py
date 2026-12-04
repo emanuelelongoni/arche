@@ -209,6 +209,7 @@ assert is_partial_order(P, divides)
 assert {(a, b) for a in P for b in P if a != b and divides(a, b)} == {
     (1, 2), (1, 3), (1, 4), (1, 6), (2, 4), (2, 6), (3, 6)}
 assert maximal(P, divides) == {4, 6} and greatest(P, divides) is None
+assert not divides(3, 4) and not divides(6, 4) and divides(3, 6)  # reveal: 3 and 6 would have to divide 4
 assert all(m % 12 == 0 for m in range(1, 200) if m % 4 == 0 and m % 6 == 0)
 subs12 = subgroups(C[12], 12)
 assert len(subs12) == 6
@@ -340,6 +341,7 @@ H, K = frozenset([e4, ea]), frozenset([e4, eb])
 power_set_v4 = [frozenset(c) for k in range(5) for c in combinations(sorted(V4), k)]
 assert sup(power_set_v4, subset_leq, [H, K]) == H | K and len(H | K) == 3
 assert H | K not in sv4 and mul(ea, eb) not in H | K
+assert not divides(3, 4) and not any(len(L) == 3 for L in sv4)
 assert sup(sv4, subset_leq, [H, K]) == V4
 done("grp.order.false-supremum-independent-of-ambient")
 
@@ -503,6 +505,21 @@ for rel_ in iso[4].values():
         h = height(rel_, 4)
         by_height[h] = by_height.get(h, 0) + 1
 assert by_height == {2: 4, 3: 5, 4: 1}
+
+
+def invariants(rel_, n):
+    le = lambda x, y: (x, y) in rel_
+    pts = list(range(n))
+    return (components(rel_, n), height(rel_, n), len(minimal(pts, le)), len(maximal(pts, le)),
+            sum(1 for x in pts for y in pts if lt(le, x, y)))
+
+
+inv4 = [invariants(rel_, 4) for rel_ in iso[4].values()]
+assert len(set(inv4)) == 16  # the five invariants separate the sixteen shapes
+assert sorted(t[2:] for t in inv4 if t[:2] == (1, 3)) == sorted([(1, 2, 4), (2, 1, 4), (1, 1, 5), (1, 2, 5), (2, 1, 5)])
+assert sorted(t[2:] for t in inv4 if t[:2] == (1, 2)) == sorted([(1, 3, 3), (3, 1, 3), (2, 2, 3), (2, 2, 4)])
+assert sorted(t[1:] for t in inv4 if t[0] == 2) == sorted([(3, 2, 2, 3), (2, 2, 3, 2), (2, 3, 2, 2), (2, 2, 2, 2)])
+assert sorted(invariants(rel_, 3)[4] for rel_ in iso[3].values()) == [0, 1, 2, 2, 3]
 done("x.grp.order.poset.10")
 
 # --- x.grp.order.poset.14 -------------------------------------------------------------

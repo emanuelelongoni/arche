@@ -67,6 +67,24 @@ techniques:
   - x.grp.order.equivalence-and-partition.08
   - x.grp.order.equivalence-and-partition.12
   near: []
+- id: tech.change-one-argument-at-a-time
+  name: Change one argument at a time
+  move: To show an operation on classes is well defined, change one representative while the others stay fixed, and join the steps by transitivity.
+  instances:
+  - grp.order.well-defined-operation.proof-change-one-argument-at-a-time
+  - x.grp.order.well-defined-map.04
+  - x.grp.order.well-defined-map.17
+  near:
+  - tech.check-well-definedness
+- id: tech.define-without-choosing
+  name: Define without choosing
+  move: Define a map on classes from the whole class, or in the direction whose input is a single element, so that no representative is chosen and nothing needs checking.
+  instances:
+  - grp.order.well-defined-map.proof-graph-is-single-valued
+  - grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre
+  - grp.order.congruence-on-group.proof-set-product-of-cosets
+  near:
+  - tech.check-well-definedness
 cross_cluster_proofs: []
 cross_links: []
 disputed: []

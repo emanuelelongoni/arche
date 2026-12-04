@@ -440,7 +440,7 @@ Each partition is the set of orbits of a subgroup of $S_3$ acting on the three p
 
 **Techniques.** None from the registry. Each property is tested against its definition, and each failure is shown by one instance.
 
-**Where else.** Relation (g) is a preorder, and the equivalence relation it induces, "each is a power of the other", is "$\langle x \rangle = \langle y \rangle$" ([[grp.order.eg-same-cyclic-subgroup-in-c12]], [[grp.order.preorder-quotient]]). Relation (j) is the order of the subgroup lattice ([[grp.foundations.subgroup-lattice]]). Exercise 18 compares the classes of (h) and (i).
+**Where else.** Relation (g) is a preorder, and the equivalence relation it induces, "each is a power of the other", is "$\langle x \rangle = \langle y \rangle$" ([[grp.order.eg-same-cyclic-subgroup-in-c12]], [[grp.order.preorder-quotient]]). Relation (j) is the order of the subgroup lattice ([[lesson.grp.foundations.subgroup-lattice]]). Exercise 18 compares the classes of (h) and (i).
 
 </details>
 

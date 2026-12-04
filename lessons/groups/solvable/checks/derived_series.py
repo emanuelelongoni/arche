@@ -364,6 +364,16 @@ for H in subs:
     assert subnormal(H, S3, subs) == P3.is_normal(H, S3)
 done("x.grp.solvable.derived-series.06")
 
+# --- x.grp.solvable.derived-series.08 (the witness against line G only) -------------
+# D_4 > <r> > 1 is an abelian series; its factors have orders 2, 4, while the
+# derived series D_4 > <r^2> > 1 has factors of orders 4, 2.
+sD4 = P4.series(D4)
+assert [len(H) for H in sD4] == [8, 2, 1] and sD4[1] == P4.gen([pmul(r4, r4)])
+assert P4.is_normal(R, D4) and P4.quotient_abelian(D4, R) and P4.is_abelian(R)
+assert (len(D4) // len(R), len(R)) == (2, 4)
+assert (len(sD4[0]) // len(sD4[1]), len(sD4[1]) // len(sD4[2])) == (4, 2)
+done("x.grp.solvable.derived-series.08 (the witness against line G only)")
+
 # --- x.grp.solvable.derived-series.10 (instances only) -------------------------------
 def dprod(G1, G2, g1, g2):
     return Grp(lambda x, y: (G1.mul(x[0], y[0]), G2.mul(x[1], y[1])),

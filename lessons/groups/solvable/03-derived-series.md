@@ -15,7 +15,7 @@ assumes:
   - id: grp.homs.homomorphism
     reason: The functoriality theorem is a statement about images under homomorphisms.
   - id: grp.homs.characteristic-subgroup
-    reason: Part 3 of the functoriality theorem says each term of the derived series is characteristic, and that a characteristic subgroup of a normal subgroup is normal; Proof B of that part uses that characteristic in characteristic is characteristic. Exercise 11 uses that characteristic in normal is normal.
+    reason: Part 3 of the functoriality theorem says each term of the derived series is characteristic, and Proof A of that part uses that a subgroup fixed by every inner automorphism is normal; Proof B of that part uses that characteristic in characteristic is characteristic. Exercise 11 uses that characteristic in normal is normal.
   - id: grp.homs.simple-group
     reason: The theorem on simple solvable groups uses the definition of a simple group (non-trivial, with no normal subgroups but 1 and itself).
   - id: grp.homs.correspondence
@@ -34,6 +34,18 @@ assumes:
     reason: Definition (c) of a solvable group, for finite groups, is stated with a composition series, and every finite group has one.
   - id: grp.series.jordan-holder
     reason: The equivalent definitions conclude that every composition series of a finite solvable group has factors of prime order, because all composition series of a group have the same factors.
+  - id: grp.solvable.derived-subgroup-functorial
+    reason: Proof B of Part 3 of the functoriality theorem uses that an automorphism of a group H maps H' onto itself, which is the case of automorphisms of the functoriality of the derived subgroup.
+  - id: grp.pgroups.order-p-squared
+    reason: A group of order p^2 is abelian. The GL_2(F_3) example uses it for Q/{+-I}, of order 4; Exercise 3 for G/Z(G), of order p^2; Exercise 6 for the groups of order 4.
+  - id: grp.pgroups.centre-nontrivial
+    reason: Exercise 3 uses that a non-trivial finite p-group has a non-trivial centre.
+  - id: grp.cosets.quotient-by-centre-cyclic
+    reason: Exercise 3 uses that a group G with G/Z(G) cyclic is abelian, to rule out a centre of order p^2.
+  - id: grp.sylow.order-pq
+    reason: Exercise 6 uses that a group of order 6 is cyclic or isomorphic to S_3.
+  - id: grp.permutations.a5-simple
+    reason: Exercise 2(c) uses that A_5 is simple, to see that its derived series is constant without reaching 1.
 techniques: [tech.induct-along-a-series, tech.translate-into-commutator-language, tech.pass-through-a-characteristic-subgroup, tech.lift-from-a-quotient, tech.induct-on-the-order, tech.write-generators-as-commutators, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.restrict-and-project-a-series, tech.ask-what-the-proof-used, tech.drop-a-hypothesis, tech.tabulate-and-guess, tech.reduce-to-the-identity-by-generators]
 connections:
   - from: grp.solvable.derived-series-descends-fastest
@@ -62,7 +74,7 @@ connections:
     reason: The passage from one composition series with factors of prime order to every composition series having factors of prime order is the uniqueness of composition factors.
 checks:
   scripts: [checks/derived_series.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 11, open: 0, note: "one attacker, given only this file: 3 errors, 2 gaps, 3 unclear, 3 nits; 10 accepted and fixed, 1 answered with a clarified record; the changed units are not yet re-examined"}
 ---
 
 # The derived series and the definitions of a solvable group
@@ -71,7 +83,7 @@ Throughout, $G$ is a group with identity $e$. The commutator of $a, b \in G$ is 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.solvable.pair-derived-series-of-s4-and-triangular-matrices check=script -->
+<!-- unit: kind=pair id=grp.solvable.pair-derived-series-of-s4-and-triangular-matrices check=attacked,script -->
 **Taking derived subgroups again and again, in two groups.**
 
 *Case 1: $S_4$.* The derived subgroup of $S_4$ is $A_4$, of order $12$: the sign is a homomorphism onto the abelian group $\lbrace 1, -1 \rbrace$ with kernel $A_4$, so $S_4' \le A_4$, and every $3$-cycle is a commutator, for instance $[(1\,2), (1\,3)] = (1\,2\,3)$, while the $3$-cycles generate $A_4$. The derived subgroup of $A_4$ is the Klein four-group $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, of order $4$. The derived subgroup of $V_4$ is trivial, because $V_4$ is abelian. So taking derived subgroups gives
@@ -103,14 +115,14 @@ The chain $S_4 > V_4 > 1$ has normal terms, but its first quotient is not abelia
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.solvable.derived-series check=none -->
+<!-- unit: kind=definition id=grp.solvable.derived-series check=attacked -->
 **Definition (derived series, derived length).** The *derived series* of $G$ is the sequence of subgroups defined by
 
 $$G^{(0)} = G, \qquad G^{(i+1)} = \big(G^{(i)}\big)' \quad (i \ge 0).$$
 
 So $G^{(1)} = G'$ and $G^{(2)} = G''$. Each term contains the next. If $G^{(n)} = 1$ for some $n \ge 0$, the least such $n$ is the *derived length* of $G$. The trivial group has derived length $0$, and a non-trivial abelian group has derived length $1$. If no term of the derived series is trivial, $G$ has no derived length.
 
-<!-- unit: kind=theorem id=grp.solvable.derived-series-functorial check=none -->
+<!-- unit: kind=theorem id=grp.solvable.derived-series-functorial check=attacked -->
 **Theorem (the derived series under homomorphisms and in subgroups).** Let $G$ be a group and let $i, j \ge 0$.
 
 0. $\big(G^{(i)}\big)^{(j)} = G^{(i+j)}$.
@@ -118,7 +130,7 @@ So $G^{(1)} = G'$ and $G^{(2)} = G''$. Each term contains the next. If $G^{(n)} 
 2. If $H \le G$, then $H^{(i)} \le G^{(i)}$.
 3. Every endomorphism of $G$ maps $G^{(i)}$ into itself, and every automorphism maps $G^{(i)}$ onto itself. So $G^{(i)}$ is characteristic in $G$, and in particular normal in $G$.
 
-<!-- unit: kind=theorem id=grp.solvable.derived-series-descends-fastest check=none -->
+<!-- unit: kind=theorem id=grp.solvable.derived-series-descends-fastest check=attacked -->
 **Theorem (the derived series descends fastest).** Let
 
 $$G = G_0 \ge G_1 \ge G_2 \ge \dots \ge G_n$$
@@ -127,7 +139,7 @@ be subgroups such that, for each $0 \le i < n$, $G_{i+1} \trianglelefteq G_i$ an
 
 Nothing is assumed about $G_n$, and the terms need not be normal in $G$. Terms may repeat.
 
-<!-- unit: kind=definition id=grp.solvable.solvable-group check=none -->
+<!-- unit: kind=definition id=grp.solvable.solvable-group check=attacked -->
 **Definition (solvable group).** A *subnormal series with abelian factors*, or *abelian series* for short, of a group $G$ is a finite sequence of subgroups
 
 $$G = G_0 \ge G_1 \ge \dots \ge G_n = 1$$
@@ -141,9 +153,9 @@ For a finite group $G$ there is a third formulation, equivalent to (a) and (b) f
 
 - **(c)** $G$ has a composition series ([[grp.series.composition-series]]) all of whose factors have prime order.
 
-Formulation (c) says nothing about infinite groups: $\mathbb{Z}$ satisfies (a) and (b) and has no composition series at all ([[grp.solvable.false-solvable-has-composition-series]]).
+Formulation (c) fails for every infinite group, since a composition series whose factors have prime orders $q_1, \dots, q_n$ makes $G$ finite, of order $q_1 \cdots q_n$ (Lagrange's theorem, one factor at a time). So it cannot serve as the definition in general: $\mathbb{Z}$ satisfies (a) and (b) and has no composition series at all ([[grp.solvable.false-solvable-has-composition-series]]).
 
-<!-- unit: kind=theorem id=grp.solvable.solvable-equivalent-definitions check=none -->
+<!-- unit: kind=theorem id=grp.solvable.solvable-equivalent-definitions check=attacked -->
 **Theorem (the definitions of a solvable group agree).** For every group $G$ the following are equivalent:
 
 - (a) $G^{(n)} = 1$ for some $n \ge 0$;
@@ -157,17 +169,17 @@ If $G$ is finite, (a), (b) and (b$'$) are also equivalent to
 - (c) $G$ has a composition series all of whose factors have prime order;
 - (c$'$) every composition series of $G$ has all its factors of prime order.
 
-<!-- unit: kind=definition id=grp.solvable.metabelian-group check=none -->
+<!-- unit: kind=definition id=grp.solvable.metabelian-group check=attacked -->
 **Definition (metabelian group).** A group $G$ is *metabelian* if $G'' = 1$, that is, if its derived subgroup $G'$ is abelian. Equivalently, $G$ is solvable of derived length at most $2$. Every abelian group is metabelian.
 
-<!-- unit: kind=theorem id=grp.solvable.solvable-simple-is-prime-order check=none -->
+<!-- unit: kind=theorem id=grp.solvable.solvable-simple-is-prime-order check=attacked -->
 **Theorem (simple solvable groups).** A simple group is solvable if and only if it is cyclic of prime order. A non-abelian simple group $G$ is *perfect*, that is $G' = G$, and so it is not solvable.
 
 Here a group is simple when it is non-trivial and its only normal subgroups are $1$ and itself ([[grp.homs.simple-group]]).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.solvable.derived-series-functorial.proof-image-of-a-commutator of=grp.solvable.derived-series-functorial check=none -->
+<!-- unit: kind=proof id=grp.solvable.derived-series-functorial.proof-image-of-a-commutator of=grp.solvable.derived-series-functorial check=attacked -->
 **Proof A of the functoriality theorem: a homomorphism carries commutators to commutators.**
 
 *Idea.* $f([a,b]) = [f(a), f(b)]$, so a homomorphism carries the generators of $G'$ onto the generators of $f(G)'$; repeat $i$ times.
@@ -193,21 +205,21 @@ For $N \trianglelefteq G$, apply this to the projection $\pi \colon G \to G/N$, 
 *Uses.* [[grp.solvable.commutator]], [[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]], [[grp.homs.characteristic-subgroup]].
 *Packaging.* Direct for $i = 1$; induction on $i$ (and on $j$ for Part 0).
 
-<!-- unit: kind=proof id=grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic of=grp.solvable.derived-series-functorial check=none -->
+<!-- unit: kind=proof id=grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic of=grp.solvable.derived-series-functorial check=attacked -->
 **Proof B of Part 3 only: characteristic in characteristic is characteristic.**
 
 *Idea.* Each step of the derived series takes a characteristic subgroup of the term before, and a characteristic subgroup of a characteristic subgroup is characteristic.
 
 For any group $H$, the derived subgroup $H'$ is characteristic in $H$: an automorphism $\beta$ of $H$ permutes the commutators of $H$, since $\beta([a,b]) = [\beta(a), \beta(b)]$ and $\beta^{-1}$ does the same, so it maps the subgroup they generate onto itself. (This is part of [[grp.solvable.derived-subgroup-functorial]].)
 
-Induct on $i$. $G^{(0)} = G$ is characteristic in $G$. Suppose $G^{(i)}$ is characteristic in $G$, and let $\alpha$ be an automorphism of $G$. Then $\alpha\big(G^{(i)}\big) = G^{(i)}$, so the restriction of $\alpha$ is a bijective homomorphism from $G^{(i)}$ to itself, that is an automorphism $\beta$ of $G^{(i)}$. By the paragraph above, applied to $H = G^{(i)}$, $\beta$ maps $\big(G^{(i)}\big)' = G^{(i+1)}$ onto itself. So $\alpha\big(G^{(i+1)}\big) = G^{(i+1)}$ for every automorphism $\alpha$ of $G$, and $G^{(i+1)}$ is characteristic in $G$. The same argument, with "endomorphism" for "automorphism" and "into" for "onto", shows that every endomorphism maps each $G^{(i)}$ into itself. $\blacksquare$
+Induct on $i$. $G^{(0)} = G$ is characteristic in $G$. Suppose $G^{(i)}$ is characteristic in $G$, and let $\alpha$ be an automorphism of $G$. Then $\alpha\big(G^{(i)}\big) = G^{(i)}$, so the restriction of $\alpha$ is a bijective homomorphism from $G^{(i)}$ to itself, that is an automorphism $\beta$ of $G^{(i)}$. By the paragraph above, applied to $H = G^{(i)}$, $\beta$ maps $\big(G^{(i)}\big)' = G^{(i+1)}$ onto itself. So $\alpha\big(G^{(i+1)}\big) = G^{(i+1)}$ for every automorphism $\alpha$ of $G$, and $G^{(i+1)}$ is characteristic in $G$. The same argument, with "endomorphism" for "automorphism" and "into" for "onto", shows that every endomorphism maps each $G^{(i)}$ into itself. Finally, for $g \in G$, conjugation $x \mapsto gxg^{-1}$ is an automorphism of $G$, so $gG^{(i)}g^{-1} = G^{(i)}$: each $G^{(i)}$ is normal in $G$. $\blacksquare$
 
-*Uses.* [[grp.solvable.commutator]], [[grp.homs.characteristic-subgroup]].
+*Uses.* [[grp.solvable.commutator]], [[grp.solvable.derived-subgroup-functorial]], [[grp.homs.characteristic-subgroup]].
 *Packaging.* Induction on $i$.
 
 **Comparing the two proofs.** Proof A rests on the formula $f([a,b]) = [f(a), f(b)]$ for every homomorphism $f$, and gets Part 3 as a consequence of Parts 1 and 2, which are about images and subgroups and are what lesson [[lesson.grp.solvable.closure-properties]] needs. Proof B never mentions homomorphisms between different groups: it uses only that a rule which picks a characteristic subgroup of every group, applied again and again, picks characteristic subgroups of the original group. That is the idea which generalises, to any series built by iterating such a rule (for instance the subgroups generated by all $p$-th powers, taken repeatedly). It cannot give Parts 1 and 2. The two proofs are different ideas.
 
-<!-- unit: kind=proof id=grp.solvable.derived-series-descends-fastest.proof-induct-down-the-series of=grp.solvable.derived-series-descends-fastest check=none -->
+<!-- unit: kind=proof id=grp.solvable.derived-series-descends-fastest.proof-induct-down-the-series of=grp.solvable.derived-series-descends-fastest check=attacked -->
 **Proof that the derived series descends fastest.**
 
 *Idea.* An abelian quotient $G_i/G_{i+1}$ forces $G_i' \le G_{i+1}$, and taking derived subgroups preserves inclusion; so one step down the derived series stays inside one step down the given series.
@@ -223,7 +235,7 @@ $$G^{(i+1)} = \big(G^{(i)}\big)' \le G_i' \le G_{i+1}. \qquad \blacksquare$$
 
 The same idea can be packaged as an induction on $n$ from the top: $G/G_1$ is abelian, so $G' \le G_1$; the shorter series $G_1 \ge \dots \ge G_n$ gives $G_1^{(i-1)} \le G_i$ by induction; and $G^{(i)} = (G')^{(i-1)} \le G_1^{(i-1)}$ by Parts 0 and 2. Both versions turn on the inclusion $G_i' \le G_{i+1}$, so they are one idea. No proof by a different idea is known to the writer of this lesson.
 
-<!-- unit: kind=proof id=grp.solvable.solvable-equivalent-definitions.proof-derived-series-descends-fastest of=grp.solvable.solvable-equivalent-definitions check=none -->
+<!-- unit: kind=proof id=grp.solvable.solvable-equivalent-definitions.proof-derived-series-descends-fastest of=grp.solvable.solvable-equivalent-definitions check=attacked -->
 **Proof that (a), (b) and (b$'$) are equivalent, and the statement on length.**
 
 *Idea.* The derived series is itself a normal series with abelian factors, and by the previous theorem it lies below every abelian series.
@@ -239,7 +251,7 @@ The same idea can be packaged as an induction on $n$ from the top: $G/G_1$ is ab
 *Uses.* [[grp.solvable.derived-series-functorial]], [[grp.solvable.derived-series-descends-fastest]].
 *Packaging.* A cycle of implications.
 
-<!-- unit: kind=proof id=grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order of=grp.solvable.solvable-equivalent-definitions check=none -->
+<!-- unit: kind=proof id=grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order of=grp.solvable.solvable-equivalent-definitions check=attacked -->
 **Proof that, for finite $G$, (b), (c) and (c$'$) are equivalent.**
 
 *Idea.* A finite abelian group can be cut into steps of prime order; cut each abelian factor in this way and lift the cuts back into $G$. Conversely a group of prime order is abelian.
@@ -255,9 +267,9 @@ The same idea can be packaged as an induction on $n$ from the top: $G/G_1$ is ab
 *Uses.* [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]], [[grp.series.composition-series]], [[grp.series.jordan-holder]].
 *Packaging.* Induction on $|A|$ for the lemma; a cycle of implications.
 
-**Comparing the two proofs.** They prove different parts of the theorem, and each part has one idea. The first part rests on the fastest-descent theorem and uses nothing about the size of $G$. The second rests on the lemma, and the lemma is the one place where finiteness is used: it is an induction on $|A|$, and it needs an element of prime order. Both fail for infinite abelian groups: $\mathbb{Z}$ has no element of prime order and no composition series at all, and in $\mathbb{Q}$ no chain of subgroups with cyclic factors reaches $1$ from $\mathbb{Q}$ in finitely many steps ([[grp.solvable.false-solvable-has-series-with-cyclic-factors]]). So (a), (b) and (b$'$) are the definitions for all groups, and (c) is a test that works for finite groups.
+**Comparing the two proofs.** They prove different parts of the theorem, and each part has one idea. The first part rests on the fastest-descent theorem and uses nothing about the size of $G$. The second uses finiteness in two places: in the lemma, which is an induction on $|A|$ and needs an element of prime order, and in (c$'$) implies (b), for the existence of a composition series. The lemma and its analogue with cyclic factors both fail for infinite abelian groups: $\mathbb{Z}$ has no element of prime order and no composition series at all, and in $\mathbb{Q}$ no chain of subgroups with cyclic factors reaches $1$ from $\mathbb{Q}$ in finitely many steps ([[grp.solvable.false-solvable-has-series-with-cyclic-factors]]). So (a), (b) and (b$'$) are the definitions for all groups, and (c) is a test that works for finite groups.
 
-<!-- unit: kind=proof id=grp.solvable.solvable-simple-is-prime-order.proof-derived-subgroup-is-normal of=grp.solvable.solvable-simple-is-prime-order check=none -->
+<!-- unit: kind=proof id=grp.solvable.solvable-simple-is-prime-order.proof-derived-subgroup-is-normal of=grp.solvable.solvable-simple-is-prime-order check=attacked -->
 **Proof A of the theorem on simple solvable groups: the derived subgroup is normal.**
 
 *Idea.* $G'$ is a normal subgroup, so in a simple group it is $1$ or $G$; if it is $G$ the derived series never moves.
@@ -273,7 +285,7 @@ Conversely, a group of prime order is cyclic, hence abelian, hence solvable ($G'
 *Uses.* [[grp.solvable.derived-series-functorial]], [[grp.homs.simple-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]].
 *Packaging.* Direct, by cases on $G'$.
 
-<!-- unit: kind=proof id=grp.solvable.solvable-simple-is-prime-order.proof-shortest-abelian-series of=grp.solvable.solvable-simple-is-prime-order check=none -->
+<!-- unit: kind=proof id=grp.solvable.solvable-simple-is-prime-order.proof-shortest-abelian-series of=grp.solvable.solvable-simple-is-prime-order check=attacked -->
 **Proof B of the first sentence: an abelian series of a simple group has one step.**
 
 *Idea.* In an abelian series of a simple group, the first term below $G$ is normal in $G$, so it is $1$, and the single factor is $G$ itself.
@@ -289,7 +301,7 @@ Let $G$ be simple and solvable. By [[grp.solvable.solvable-equivalent-definition
 
 Hypotheses dropped from the main theorems, in summary. In the fastest-descent theorem, drop "abelian factors" and the conclusion fails already for $S_3 \ge 1$ ([[grp.solvable.false-derived-series-below-every-series]]). In the equivalence of (a) and (c), drop "finite" and (c) fails for $\mathbb{Z}$ ([[grp.solvable.false-solvable-has-composition-series]]); the finitely generated analogue of (c), a series with cyclic factors, fails for $\mathbb{Q}$ ([[grp.solvable.false-solvable-has-series-with-cyclic-factors]]). In the theorem on simple solvable groups, drop "solvable" and $A_5$ is simple of order $60$; drop "simple" and $S_3$ is solvable of order $6$. In the example of triangular matrices, drop "more than two elements" and the derived subgroup shrinks to $1$ ([[grp.solvable.eg-triangular-matrices-2x2]]).
 
-<!-- unit: kind=example id=grp.solvable.eg-derived-series-of-s4 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-derived-series-of-s4 check=attacked,script -->
 **Example (the derived series of $S_4$).** $S_4 > A_4 > V_4 > 1$ is the derived series of $S_4$, so $S_4$ is solvable of derived length $3$.
 
 *$S_4' = A_4$.* The sign is a homomorphism from $S_4$ onto the abelian group $\lbrace 1, -1 \rbrace$ with kernel $A_4$, so $S_4/A_4$ is abelian and $S_4' \le A_4$. For distinct $a, b, c$, computing right to left,
@@ -302,7 +314,7 @@ so every one of the eight $3$-cycles of $S_4$ is a commutator. The $3$-cycles ge
 
 *$V_4' = 1$*, as $V_4$ is abelian. The derived subgroups of $S_n$ and $A_n$ in general are [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]], and why the series of $S_n$ never reaches $1$ for $n \ge 5$ is [[grp.solvable.sn-not-solvable]].
 
-<!-- unit: kind=example id=grp.solvable.eg-derived-series-of-dihedral-groups check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-derived-series-of-dihedral-groups check=attacked,script -->
 **Example (dihedral groups are metabelian).** Let $D_n = \langle r, s \rangle$ with $r^n = s^2 = e$ and $srs^{-1} = r^{-1}$, of order $2n$. Then $D_n$ is metabelian for every $n \ge 1$, and it is abelian only for $n = 1$ and $n = 2$.
 
 *Metabelian.* The rotations $\langle r \rangle$ form a subgroup of index $2$, hence normal, and $D_n/\langle r \rangle$ has order $2$, hence is abelian. So $D_n' \le \langle r \rangle$. A subgroup of the cyclic group $\langle r \rangle$ is abelian, so $D_n'' = 1$.
@@ -315,7 +327,7 @@ For $n \ge 3$, $r^2 \ne e$, so $r$ and $s$ do not commute and $D_n$ has derived 
 
 In fact $D_n' = \langle r^2 \rangle$, of order $n$ for $n$ odd and $n/2$ for $n$ even ([[grp.solvable.eg-derived-subgroup-of-dihedral-groups]]), but the derived length needs only $D_n' \le \langle r \rangle$ and $[r,s] \ne e$.
 
-<!-- unit: kind=example id=grp.solvable.eg-triangular-matrices-2x2 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-triangular-matrices-2x2 check=attacked,script -->
 **Example (triangular $2 \times 2$ matrices).** Let $F$ be a field with more than two elements, let $B$ be the group of invertible upper triangular matrices $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$ ($a, d \in F^\times$, $b \in F$), and let $U$ be its subgroup of *unitriangular* matrices, those with $a = d = 1$. Then $B' = U$, the group $U$ is abelian, and so $B$ is metabelian of derived length $2$.
 
 *$B' \le U$.* The product of two upper triangular matrices has diagonal entries the products of their diagonal entries, so $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix} \mapsto (a, d)$ is a homomorphism from $B$ onto the abelian group $F^\times \times F^\times$, with kernel $U$. Hence $B/U$ is abelian and $B' \le U$.
@@ -330,7 +342,7 @@ As $x$ runs over $F$, so does $(t-1)x$, because $t - 1 \ne 0$. So every element 
 
 *Over $\mathbb{F}_2$.* If $F = \mathbb{F}_2$ then $F^\times = \lbrace 1 \rbrace$, so $B = U$ has order $2$ and is abelian: $B' = 1 \ne U$. The step that fails is the choice of $t$. The $n \times n$ case is Exercise 15.
 
-<!-- unit: kind=example id=grp.solvable.eg-derived-series-of-gl2-f3 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-derived-series-of-gl2-f3 check=attacked,script -->
 **Example (the derived series of $GL_2(\mathbb{F}_3)$).** The derived series of $G = GL_2(\mathbb{F}_3)$ is
 
 $$GL_2(\mathbb{F}_3) \;>\; SL_2(\mathbb{F}_3) \;>\; Q \;>\; \lbrace \pm I \rbrace \;>\; 1, \qquad \text{of orders } 48,\ 24,\ 8,\ 2,\ 1,$$
@@ -339,13 +351,15 @@ where $Q$ is a copy of the quaternion group $Q_8$ described below. So $GL_2(\mat
 
 *The group $Q$.* For $A \in SL_2(\mathbb{F}_3)$ with trace $\tau$, the Cayley–Hamilton theorem gives $A^2 = \tau A - I$. If $\tau = 0$ then $A^2 = -I$, so $A$ has order $4$. The matrices of trace $0$ and determinant $1$ are $\begin{pmatrix} a & b \\ c & -a \end{pmatrix}$ with $bc = -1 - a^2$: for $a = 0$, $bc = 2$, two choices of $(b, c)$; for $a = \pm 1$, $bc = 1$, two choices each. So there are $6$ of them. Let $Q$ be the set of these six together with $\pm I$. It is closed under conjugation by elements of $GL_2(\mathbb{F}_3)$, because conjugation keeps the trace and the determinant. With $i = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ and $j = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, both of trace $0$, one has $i^2 = j^2 = (ij)^2 = -I$ and $ji = -ij$, and $Q = \lbrace \pm I, \pm i, \pm j, \pm ij \rbrace$; these are the relations of the quaternion group, so $Q$ is a subgroup isomorphic to $Q_8$, with one element of order $2$ and six of order $4$. So $Q$ is a normal subgroup of $G$ of order $8$. (The script checks each of these products.)
 
-*$G' = SL_2(\mathbb{F}_3)$.* The determinant is a homomorphism onto the abelian group $\mathbb{F}_3^\times$ with kernel $SL_2(\mathbb{F}_3)$, so $G' \le SL_2(\mathbb{F}_3)$, a group of order $24$. With $h = \mathrm{diag}(-1, 1)$ and $u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ the triangular example gives $[h, u] = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix} = u$, of order $3$. And $G' \ge SL_2(\mathbb{F}_3)' = Q$ by the next paragraph and Part 2 of [[grp.solvable.derived-series-functorial]]. So $|G'|$ is divisible by $3$ and by $8$ (Lagrange), and $G' \le SL_2(\mathbb{F}_3)$ forces $G' = SL_2(\mathbb{F}_3)$.
+*The orders.* An invertible matrix over $\mathbb{F}_3$ has as first row any of the $9 - 1 = 8$ non-zero vectors, and as second row any of the $9 - 3 = 6$ vectors that are not multiples of the first, so $|G| = 48$. The determinant is a homomorphism from $G$ onto $\mathbb{F}_3^\times = \lbrace 1, -1 \rbrace$ (it takes the value $d$ on $\mathrm{diag}(d, 1)$), with kernel $SL_2(\mathbb{F}_3)$, so $|SL_2(\mathbb{F}_3)| = 48/2 = 24$.
+
+*$G' = SL_2(\mathbb{F}_3)$.* As $\mathbb{F}_3^\times$ is abelian and the determinant has kernel $SL_2(\mathbb{F}_3)$, $G' \le SL_2(\mathbb{F}_3)$, a group of order $24$. With $h = \mathrm{diag}(-1, 1)$ and $u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ the triangular example gives $[h, u] = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix} = u$, of order $3$. And $G' \ge SL_2(\mathbb{F}_3)' = Q$ by the next paragraph and Part 2 of [[grp.solvable.derived-series-functorial]]. So $|G'|$ is divisible by $3$ and by $8$ (Lagrange), and $G' \le SL_2(\mathbb{F}_3)$ forces $G' = SL_2(\mathbb{F}_3)$.
 
 *$SL_2(\mathbb{F}_3)' = Q$.* The quotient $SL_2(\mathbb{F}_3)/Q$ has order $3$, so it is abelian, and $SL_2(\mathbb{F}_3)' \le Q$. The commutator $[u, i]$ has trace $0$ (the script computes it), so $SL_2(\mathbb{F}_3)'$ contains an element of order $4$. It is normal in $SL_2(\mathbb{F}_3)$, and the six elements of order $4$ form one conjugacy class of $SL_2(\mathbb{F}_3)$ (checked by the script), so it contains all six, and with them $\pm I$. So $SL_2(\mathbb{F}_3)' = Q$.
 
 *$Q' = \lbrace \pm I \rbrace$ and the end.* $[i, j] = -I$, so $Q' \ne 1$; and $Q/\lbrace \pm I \rbrace$ has order $4$, so it is abelian ([[grp.pgroups.order-p-squared]]) and $Q' \le \lbrace \pm I \rbrace$. Finally $\lbrace \pm I \rbrace$ is abelian. This agrees with [[grp.solvable.eg-derived-subgroup-of-q8]].
 
-<!-- unit: kind=false-statement id=grp.solvable.false-every-normal-series-has-abelian-factors check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-every-normal-series-has-abelian-factors check=attacked,script -->
 **False: "every normal series of a solvable group has abelian factors."**
 
 *Why it is tempting.* A solvable group is defined by having a series with abelian factors, and it is easy to read this as a property of all its series.
@@ -354,7 +368,7 @@ where $Q$ is a copy of the quaternion group $Q_8$ described below. So $GL_2(\mat
 
 *Where the argument fails.* The definition asks for one abelian series. Solvability gives a lower bound on every abelian series, through [[grp.solvable.derived-series-descends-fastest]], and says nothing about series whose factors are not abelian. What is true: every normal series of a solvable group can be *refined* to one with abelian factors. Each factor is solvable, by the closure properties of [[lesson.grp.solvable.closure-properties]], and the derived series of each factor, lifted back into the group, cuts it into abelian steps.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-derived-series-below-every-series check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-derived-series-below-every-series check=attacked,script -->
 **False: "for any subnormal series $G = G_0 \ge G_1 \ge \dots \ge G_n$, $G^{(i)} \le G_i$ for every $i$."** (The fastest-descent theorem with the hypothesis "abelian factors" dropped.)
 
 *Why it is tempting.* The proof of [[grp.solvable.derived-series-descends-fastest]] looks like a formal induction in which nothing special happens.
@@ -363,16 +377,16 @@ where $Q$ is a copy of the quaternion group $Q_8$ described below. So $GL_2(\mat
 
 *Where the argument fails.* At the step $G_i' \le G_{i+1}$. It holds exactly when $G_i/G_{i+1}$ is abelian, by the criterion [[grp.solvable.abelian-quotient-criterion]]; here $S_3/1$ is not abelian.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-solvable-has-series-with-cyclic-factors check=none -->
+<!-- unit: kind=false-statement id=grp.solvable.false-solvable-has-series-with-cyclic-factors check=attacked -->
 **False: "every solvable group has a subnormal series $G = G_0 \ge \dots \ge G_n = 1$ with cyclic factors."**
 
 *Why it is tempting.* For a finite solvable group it is true, by formulation (c): a group of prime order is cyclic. And an abelian factor seems as good as a cyclic one.
 
 *Witness.* The additive group $\mathbb{Q}$ is abelian, so solvable (with the series $\mathbb{Q} \ge 0$). Suppose it had a series $\mathbb{Q} = G_0 \ge \dots \ge G_n = 0$ with cyclic factors. Then $\mathbb{Q}$ would be finitely generated: going up from the bottom, $G_n$ is generated by no elements, and if $G_{i+1}$ is generated by finitely many elements and $G_i/G_{i+1}$ is generated by the coset $g_i + G_{i+1}$, then $G_i$ is generated by $g_i$ together with the generators of $G_{i+1}$ (any $x \in G_i$ has $x + G_{i+1} = k g_i + G_{i+1}$ for some integer $k$, so $x - k g_i \in G_{i+1}$). But $\mathbb{Q}$ is not finitely generated: if $\mathbb{Q}$ were generated by $p_1/q_1, \dots, p_k/q_k$ with integers $q_j \ge 1$, every element of $\mathbb{Q}$ would be an integer multiple of $1/(q_1 \cdots q_k)$, and $1/(2 q_1 \cdots q_k)$ is not.
 
-*Where the argument fails.* Refining an abelian factor into cyclic steps needs the factor to be finitely generated (Exercise 12); for finite factors the refinement is the lemma in [[grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order]]. Exercise 13 shows that a series with cyclic factors makes every subgroup finitely generated. Groups with such a series are called polycyclic; they are not studied further in this cluster.
+*Where the argument fails.* Refining an abelian factor into cyclic steps can be done when the factor is finitely generated (Exercise 12), and only then (Exercise 13, applied to the factor); for finite factors the refinement is the lemma in [[grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order]]. Exercise 13 shows that a series with cyclic factors makes every subgroup finitely generated. Groups with such a series are called polycyclic; they are not studied further in this cluster.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-solvable-has-composition-series check=none -->
+<!-- unit: kind=false-statement id=grp.solvable.false-solvable-has-composition-series check=attacked -->
 **False: "every solvable group has a composition series."**
 
 *Why it is tempting.* Every finite group has a composition series, and for finite groups formulation (c) of solvability is a statement about one.
@@ -383,7 +397,7 @@ where $Q$ is a copy of the quaternion group $Q_8$ described below. So $GL_2(\mat
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Give the derived length of each of $C_6$, $S_3$, $D_4$, $Q_8$, $A_4$ and $S_4$, and say which of them are metabelian.
 
 <details>
@@ -399,7 +413,7 @@ $C_6$ is abelian and non-trivial, so its derived length is $1$. $S_3 = D_3$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? Give a proof or a witness for each.
 
 (a) Every abelian group is metabelian.
@@ -429,7 +443,7 @@ $C_6$ is abelian and non-trivial, so its derived length is $1$. $S_3 = D_3$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $p$ be a prime. Find the derived length of every group of order $p^3$.
 
 <details>
@@ -439,7 +453,7 @@ $C_6$ is abelian and non-trivial, so its derived length is $1$. $S_3 = D_3$ and 
 
 Let $G$ have order $p^3$ and be non-abelian. Then $G' \ne 1$, so the derived length is at least $2$. The centre $Z(G)$ is non-trivial ([[grp.pgroups.centre-nontrivial]]) and not all of $G$. If $|Z(G)| = p^2$, then $G/Z(G)$ has order $p$, so it is cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]), which is not the case. So $|Z(G)| = p$ and $G/Z(G)$ has order $p^2$, so it is abelian ([[grp.pgroups.order-p-squared]]). Hence $G' \le Z(G)$, because a quotient by a normal subgroup is abelian exactly when the derived subgroup lies in it. So $G'$ is a non-trivial subgroup of a group of order $p$: $G' = Z(G)$, abelian, and $G'' = 1$. The derived length is $2$.
 
-For $p = 2$ the non-abelian groups are $D_4$ and $Q_8$. For odd $p$ one is the group of unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$; the script checks the answer on it for $p = 2, 3, 5$, and on the group of maps $x \mapsto ax + b$ of $\mathbb{Z}/9$ with $a \in \lbrace 1, 4, 7 \rbrace$, a non-abelian group of order $27$ with an element of order $9$.
+For $p = 2$ the non-abelian groups are $D_4$ and $Q_8$. For every $p$, one non-abelian group of order $p^3$ is the group of unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$ (for $p = 2$ it is $D_4$); the script checks the answer on it for $p = 2, 3, 5$, on $Q_8$, and on the group of maps $x \mapsto ax + b$ of $\mathbb{Z}/9$ with $a \in \lbrace 1, 4, 7 \rbrace$, a non-abelian group of order $27$ with an element of order $9$.
 
 **Techniques.** [[tech.translate-into-commutator-language]]: "$G/Z(G)$ is abelian" becomes "$G' \le Z(G)$".
 
@@ -447,7 +461,7 @@ For $p = 2$ the non-abelian groups are $D_4$ and $Q_8$. For odd $p$ one is the g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $G$ be the set of maps $\mathbb{F}_7 \to \mathbb{F}_7$ of the form $x \mapsto ax + b$ with $a \in \lbrace 1, 2, 4 \rbrace$ and $b \in \mathbb{F}_7$, under composition. It is a group of order $21$. Find its derived series and its derived length.
 
 <details>
@@ -467,7 +481,7 @@ So $[g, t] = t$, and $T = \langle t \rangle \le G'$. Hence $G' = T$. $T$ is abel
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $G$ be a solvable group of derived length $d$. True or false?
 
 (a) $G$ has no abelian series of length less than $d$.
@@ -488,7 +502,7 @@ So $[g, t] = t$, and $T = \langle t \rangle \le G'$. Hence $G' = T$. $T$ is abel
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find a group of the smallest possible order that has an abelian series $G = G_0 \ge G_1 \ge \dots \ge G_n = 1$ in which some $G_i$ is not normal in $G$. Say why no smaller group will do.
 
 <details>
@@ -510,7 +524,7 @@ $$D_4 \;>\; \lbrace e, r^2, s, r^2 s \rbrace \;>\; \langle s \rangle \;>\; 1 .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.07 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.07 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 7.** Find a group $G$ that is not metabelian but has an abelian normal subgroup $N$ with $G/N$ abelian, or show that no such group exists.
 
 <details>
@@ -528,7 +542,7 @@ So "metabelian" can be read as "an extension of an abelian group by an abelian g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** Let $G = G_0 \ge G_1 \ge \dots \ge G_n$ be subgroups with $G_{i+1} \trianglelefteq G_i$ and $G_i/G_{i+1}$ abelian for each $i < n$. The claim is that $G^{(i)} \le G_i$ for every $0 \le i \le n$. Put the lines that prove it in order. Two lines do not belong.
 
 - **A.** Let $i < n$ and suppose that $G^{(i)} \le G_i$.
@@ -546,7 +560,7 @@ So "metabelian" can be read as "an extension of an abelian group by an abelian g
 
 C is the base case. A is the induction hypothesis. D uses A ($a, b \in G^{(i)} \le G_i$). B refers to "such a commutator", the commutators of D, and uses that the factor is abelian. E collects them, using that $G_{i+1}$ is a subgroup and that $G^{(i+1)}$ is by definition generated by those commutators.
 
-F is false twice over: $G_{i+1}$ need not be normal in $G$ (Exercise 6), and a normal subgroup need not contain $G'$ unless the quotient by it is abelian. G is false: in $S_4$ with the series $S_4 > A_4 > 1$, the factor $A_4/1$ has order $12$ and $S_4^{(1)}/S_4^{(2)} = A_4/V_4$ has order $3$.
+F is false twice over: $G_{i+1}$ need not be normal in $G$ (Exercise 6), and a normal subgroup need not contain $G'$ unless the quotient by it is abelian. G is false, even for series that meet the hypotheses: take $D_4 > \langle r \rangle > 1$, an abelian series (Exercise 5(b)), with $D_4' = \langle r^2 \rangle$ and $D_4'' = 1$. For $i = 0$, $G_0/G_1 = D_4/\langle r \rangle$ has order $2$, but $D_4/D_4' = D_4/\langle r^2 \rangle$ has order $4$; for $i = 1$, $G_1/G_2 = \langle r \rangle$ has order $4$, but $D_4'/D_4'' \cong \langle r^2 \rangle$ has order $2$.
 
 **Techniques.** [[tech.induct-along-a-series]].
 
@@ -554,7 +568,7 @@ F is false twice over: $G_{i+1}$ need not be normal in $G$ (Exercise 6), and a n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.09 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.09 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 9.** Here is a "proof" that every solvable group has a composition series all of whose factors have prime order. Exactly one step is wrong. Which, and why?
 
 1. Let $G$ be solvable. By the definition, $G$ has a subnormal series $G = G_0 \ge \dots \ge G_n = 1$ with abelian factors.
@@ -578,7 +592,7 @@ Steps 2, 4 and 5 are correct as written: step 4 needs only that $G_{i+1} \triang
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $G$ and $H$ be groups. Prove that $G \times H$ is solvable if and only if $G$ and $H$ are, and that then the derived length of $G \times H$ is the larger of the derived lengths of $G$ and $H$.
 
 <details>
@@ -598,7 +612,7 @@ Hence the commutators of $G \times H$ are exactly the pairs $(x, y)$ with $x$ a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $G$ be a group whose derived subgroup $G'$ is cyclic. Prove that $G$ is metabelian and that every subgroup of $G'$ is normal in $G$.
 
 <details>
@@ -618,7 +632,7 @@ The hypothesis "cyclic" cannot be weakened to "abelian": in $A_4$, $A_4' = V_4$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $G$ be a solvable group in which every subgroup is finitely generated. Prove that $G$ has a subnormal series $G = H_0 \ge H_1 \ge \dots \ge H_r = 1$ in which every factor $H_k/H_{k+1}$ is cyclic.
 
 <details>
@@ -640,7 +654,7 @@ The proof used only that each $G^{(i)}$ is finitely generated, not every subgrou
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Suppose $G$ has a subnormal series $G = G_0 \ge G_1 \ge \dots \ge G_n = 1$ in which every factor $G_i/G_{i+1}$ is cyclic. Prove that every subgroup of $G$ can be generated by $n$ elements. Deduce once more that the additive group $\mathbb{Q}$ has no such series.
 
 <details>
@@ -662,7 +676,7 @@ Let $H \le G$ and put $H_i = H \cap G_i$, so $H = H_0 \ge H_1 \ge \dots \ge H_n 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.14 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.14 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 14.** Let $F$ be a field with more than two elements, $B$ the group of invertible upper triangular $2 \times 2$ matrices over $F$, and $u_x = \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}$ for $x \in F$. Supply the missing step.
 
 1. Choose $t \in F$ with $t \ne 0$ and $t \ne 1$, and let $h = \begin{pmatrix} t & 0 \\ 0 & 1 \end{pmatrix} \in B$.
@@ -685,7 +699,7 @@ Step 3 needs exactly this, together with $u_x^{-1} = u_{-x}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-series.15 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-series.15 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 15.** Let $F$ be a field with more than two elements, $B_n$ the group of invertible upper triangular $n \times n$ matrices over $F$, and $U_n$ its subgroup of unitriangular matrices (ones on the diagonal).
 
 (a) Find the derived length of $B_2$, $B_3$ and $B_4$.
@@ -738,7 +752,7 @@ A reader might also find: $U(m)/U(m+1)$ is central in $U_n/U(m+1)$, which says t
 
 **[[tech.restrict-and-project-a-series]]: intersect a series with a subgroup.** Used in Exercise 13. Where else: [[grp.solvable.closure-properties]]; [[grp.solvable.supersolvable-group]].
 
-**[[tech.ask-what-the-proof-used]].** Used in the comparison after the proofs of [[grp.solvable.solvable-equivalent-definitions]] (the one place finiteness enters) and in the remark closing Exercise 12. Where else: [[grp.solvable.hall-converse]]; [[grp.solvable.schur-zassenhaus]].
+**[[tech.ask-what-the-proof-used]].** Used in the comparison after the proofs of [[grp.solvable.solvable-equivalent-definitions]] (the two places where finiteness enters) and in the remark closing Exercise 12. Where else: [[grp.solvable.hall-converse]]; [[grp.solvable.schur-zassenhaus]].
 
 **[[tech.drop-a-hypothesis]].** Used at the head of "Examples and false neighbours": each hypothesis of the main theorems is dropped in turn, with a witness. Where else: [[grp.solvable.closure-properties]]; `lesson.grp.solvable.supersolvable-groups`.
 
@@ -757,6 +771,22 @@ Exercises 1, 10 and 14 use none of these techniques; each says so in its solutio
 
 ## Check record
 
-**Attack.** Not yet attacked. No unit has been examined by a second agent, and no unit is marked `attacked`.
+**Attack.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution and recomputed the concrete claims by hand and in Python. It raised 11 objections: 3 errors, 2 gaps, 3 unclear, 3 nits. It found every statement, every proof and every stated answer correct; the errors were in a solution's commentary, in a comparison paragraph and in the front matter. Ten objections were accepted and fixed; one (objection 6) was answered by rewording this record, with the marks kept. None is open and no unit is disputed.
 
-**Script.** `checks/derived_series.py` (plain Python with `assert`, using sympy for the larger triangular groups; it runs in under ten seconds) asserts every concrete claim of the units marked `script`: the pair (the derived series of $S_4$ with orders $24, 12, 4, 1$ and its terms $A_4$ and $V_4$; the triangular group over $\mathbb{F}_5$ of order $80$ with $B' = U$ of order $5$, the diagonal map with kernel $U$, the conjugation by $\mathrm{diag}(2,1)$, and the non-abelian quotient $S_4/V_4$); the example of $S_4$ (the commutators $[(a\,b),(a\,c)] = (a\,b\,c)$ for all distinct $a, b, c$, $[(1\,2\,3),(1\,2\,4)] = (1\,2)(3\,4)$ and the two conjugates); the dihedral example for $n \le 12$ (derived length, $[r,s] = r^2$, $D_n' = \langle r^2 \rangle$ and its order); the triangular example over $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$; the example of $GL_2(\mathbb{F}_3)$ (orders $48, 24, 8, 2, 1$, the six matrices of trace $0$, the subgroup $Q$, the element orders of $SL_2(\mathbb{F}_3)$, the commutators used, and the conjugacy class of size $6$); the witnesses of the false statements about $S_4/V_4$ and $S_3 \ge 1$; and the answers to Exercises 1, 2 (the witnesses $S_3$ and $A_5$), 3 (unitriangular groups over $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5$ and the group of order $27$ on $\mathbb{Z}/9$), 4, 5, 6 (the series in $D_4$, and a search of all subgroups of $S_3$ for a subnormal subgroup that is not normal), 14 (for $\mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$) and 15 (the commutator of elementary matrices for $n = 4$ over $\mathbb{F}_3$, and the derived lengths of $B_n(\mathbb{F}_3)$ for $n \le 5$, $B_n(\mathbb{F}_5)$ for $n \le 3$, $U_n(\mathbb{F}_2)$ for $n \le 9$ and $U_n(\mathbb{F}_3)$ for $n \le 5$). For Exercise 15 the script checks the formula on these cases only; the proof is not checked. It also checks instances that do not earn the mark `script`: the functoriality theorem on four subgroups of $S_4$, on inner automorphisms and on a homomorphism $S_4 \to S_3$; the fastest-descent theorem on three abelian series of $S_4$; and Exercise 10 on three products. The theorems, the proofs and the solutions of Exercises 7 to 13 rest on argument alone and are marked `none`.
+**The objections, and what was done about each.**
+
+1. [[x.grp.solvable.derived-series.08]], error. The solution refuted line G with $S_4 > A_4 > 1$, which is not an abelian series ($A_4/1$ is not abelian), so the witness lay outside the exercise's hypotheses. Replaced by the abelian series $D_4 > \langle r \rangle > 1$ of Exercise 5(b): its factors have orders $2$ and $4$, those of the derived series $D_4 > \langle r^2 \rangle > 1$ have orders $4$ and $2$. The script asserts the new witness. The answer C, A, D, B, E is unchanged.
+2. [[grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order]], error (with an unclear sentence). The comparison paragraph called the lemma "the one place where finiteness is used", but (c$'$) implies (b) also uses it, for the existence of a composition series; and "Both fail" had no clear antecedent. The paragraph now names both places, and says that the lemma and its analogue with cyclic factors are what fail for infinite abelian groups. The matching phrase in "Techniques in this lesson" (under [[tech.ask-what-the-proof-used]]) was changed to "the two places where finiteness enters".
+3. Front matter, `checks.attack`, error. It recorded an attack with no objections while this record said the lesson had not been attacked. Both now describe this attack and its counts.
+4. Front matter, `assumes`, gap. Six results used in proofs or solutions were neither assumed nor proved here. Added, each with the proof or exercise that uses it: [[grp.solvable.derived-subgroup-functorial]] (Proof B of Part 3), [[grp.pgroups.order-p-squared]] (the $GL_2(\mathbb{F}_3)$ example, Exercises 3 and 6), [[grp.pgroups.centre-nontrivial]] and [[grp.cosets.quotient-by-centre-cyclic]] (Exercise 3), [[grp.sylow.order-pq]] (Exercise 6) and [[grp.permutations.a5-simple]] (Exercise 2(c)). Exercise 10 only points to [[grp.solvable.derived-subgroup-functorial]] in "Where else" and does not use it.
+5. [[grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic]], gap. The proof stopped at "characteristic" and never derived "normal in $G$", the last clause of Part 3; its *Uses* line omitted [[grp.solvable.derived-subgroup-functorial]], which it cites. Added the closing sentence (conjugation by $g$ is an automorphism, so $gG^{(i)}g^{-1} = G^{(i)}$), and the id to *Uses*.
+6. [[x.grp.solvable.derived-series.03]], [[x.grp.solvable.derived-series.15]] and [[x.grp.solvable.derived-series.02]], unclear. These units are marked `script`, but their answers are general statements (every group of order $p^3$, every $n \ge 2$, every group), which a script can test only on instances. Answered: section 8 of the format asks the script to assert every *concrete* claim (orders, counts, lists), and a statement about every member of a family is not one; it rests on the argument, which this attack re-derived, so the units are now `attacked,script`. The marks are kept, but the old sentence "asserts every concrete claim of the units marked `script`" read as more than was done. The **Script.** paragraph below now says, unit by unit, which members of each family are checked, and that the general statements of Exercises 2(a), (c), (d), (e), 3 and 15, and of the dihedral and triangular examples, are checked only on those members.
+7. [[grp.solvable.false-solvable-has-series-with-cyclic-factors]], unclear. "Where the argument fails" said refining an abelian factor into cyclic steps *needs* the factor to be finitely generated, citing Exercise 12, which proves sufficiency. Now: it can be done when the factor is finitely generated (Exercise 12), and only then (Exercise 13, applied to the factor).
+8. [[grp.solvable.solvable-group]], unclear. "Formulation (c) says nothing about infinite groups" was inaccurate: (c) is false for every infinite group, since a composition series with factors of prime order makes the group finite. The sentence now says so, and keeps $\mathbb{Z}$ as the example of a solvable group that (c) would exclude.
+9. [[grp.solvable.eg-derived-series-of-gl2-f3]], nit. The orders $48$ and $24$ were stated, not derived. Added a paragraph *The orders*: $8 \cdot 6$ choices of rows, and the determinant onto $\mathbb{F}_3^\times$ of order $2$. The script already asserted both orders.
+10. [[x.grp.solvable.derived-series.03]], nit. "For odd $p$ one is the group of unitriangular matrices; the script checks it for $p = 2, 3, 5$" included $p = 2$, which is not odd. Now "for every $p$", noting that for $p = 2$ it is $D_4$, and naming $Q_8$ among the groups the script checks.
+11. Front matter, the `assumes` reason for [[grp.homs.characteristic-subgroup]], nit. It attributed "a characteristic subgroup of a normal subgroup is normal" to Part 3 of the functoriality theorem, which does not say it; Exercise 11 uses it. The reason now says what Proof A, Proof B and Exercise 11 each use.
+
+**Changed after the attack.** The text of seven units changed: [[grp.solvable.solvable-group]], [[grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic]], [[grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order]] (its comparison paragraph), [[grp.solvable.eg-derived-series-of-gl2-f3]], [[grp.solvable.false-solvable-has-series-with-cyclic-factors]], and Exercises 3 and 8; so did the front matter, the section "Techniques in this lesson" and this record. Every unit was examined by the attacker and is marked `attacked`. The changed text has not been re-examined by an attacker.
+
+**Script.** `checks/derived_series.py` (plain Python with `assert`, using sympy for the larger triangular groups; it runs in under ten seconds) asserts the concrete claims of the units marked `script`. Where a unit makes a claim about a whole family, the script checks the members named here, and the claim for the rest of the family rests on the argument in the text. The pair: the derived series of $S_4$ with orders $24, 12, 4, 1$ and its terms $A_4$ and $V_4$; the triangular group over $\mathbb{F}_5$ of order $80$ with $B' = U$ of order $5$, the diagonal map with kernel $U$, the conjugation by $\mathrm{diag}(2,1)$, and the non-abelian quotient $S_4/V_4$. The example of $S_4$: the commutators $[(a\,b),(a\,c)] = (a\,b\,c)$ for all distinct $a, b, c$, $[(1\,2\,3),(1\,2\,4)] = (1\,2)(3\,4)$ and the two conjugates. The dihedral example for $n \le 12$ only (derived length, $[r,s] = r^2$, $D_n' = \langle r^2 \rangle$ and its order). The triangular example over $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$ only. The example of $GL_2(\mathbb{F}_3)$: orders $48, 24, 8, 2, 1$, the six matrices of trace $0$, the subgroup $Q$, the element orders of $SL_2(\mathbb{F}_3)$, the commutators used, and the conjugacy class of size $6$. The witnesses of the false statements about $S_4/V_4$ and $S_3 \ge 1$. The answers to Exercise 1; Exercise 2 (the witnesses $S_3$ and $A_5$; parts (a), (c), (d) and (e) are general statements, proved and not computed); Exercise 3 (on the unitriangular groups over $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5$, on $Q_8$, and on the group of order $27$ on $\mathbb{Z}/9$; the statement for every $p$ rests on the argument); Exercises 4 and 5; Exercise 6 (the series in $D_4$, and a search of all subgroups of $S_3$ for a subnormal subgroup that is not normal); Exercise 14 (for $\mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$); and Exercise 15 (the commutator of elementary matrices for $n = 4$ over $\mathbb{F}_3$, and the derived lengths of $B_n(\mathbb{F}_3)$ for $n \le 5$, $B_n(\mathbb{F}_5)$ for $n \le 3$, $U_n(\mathbb{F}_2)$ for $n \le 9$ and $U_n(\mathbb{F}_3)$ for $n \le 5$; the formula for every $n$ and every field rests on the proof in the solution). It also checks instances that do not earn the mark `script`: the functoriality theorem on four subgroups of $S_4$, on inner automorphisms and on a homomorphism $S_4 \to S_3$; the fastest-descent theorem on three abelian series of $S_4$; the witness $D_4 > \langle r \rangle > 1$ against line G of Exercise 8; and Exercise 10 on three products. The theorems, the proofs and the solutions of Exercises 7 to 13 rest on argument alone and are marked `attacked` only.

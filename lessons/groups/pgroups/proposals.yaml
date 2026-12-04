@@ -1,0 +1,32 @@
+# Proposals from the grp.pgroups cluster to the orchestrating session.
+techniques:
+  - id: tech.class-equation
+    name: Read the class equation modulo a number, or bound it
+    move: "Write |G| as |Z(G)| plus the sizes of the non-central conjugacy classes, each the index of a centraliser; then use what is known of those indices (a prime dividing all of them, a congruence they all satisfy, a lower bound) to learn about Z(G) or about the number of classes."
+    instances: [grp.pgroups.centre-nontrivial.proof-class-equation, grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample, grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1, x.grp.pgroups.centre.02, x.grp.pgroups.centre.10, x.grp.pgroups.centre.14, x.grp.pgroups.centre.17]
+    near: [tech.act-by-conjugation-on-elements, tech.orbit-sizes-divide-the-order, tech.count-fixed-points-mod-p]
+    from: lesson.grp.pgroups.centre
+  - id: tech.squeeze-a-centraliser
+    name: Squeeze a centraliser between the centre and the group
+    move: "For x outside the centre, Z(G) < C_G(x) < G with both inclusions strict (x is in the first gap, an element not commuting with x in the second), so in a finite group |Z(G)| properly divides |C_G(x)|, which properly divides |G|; when the orders leave no room, no such x exists, and when they leave one place, |C_G(x)| is pinned down."
+    instances: [grp.pgroups.centraliser-sandwich.proof-one-element-in-one-out, grp.pgroups.order-p-squared.proof-centraliser-too-big, grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element, x.grp.pgroups.order-p-squared.11, x.grp.pgroups.order-p-squared.17]
+    near: [tech.rule-out-cyclic-central-quotient, tech.act-by-conjugation-on-elements, tech.compare-sizes-to-force-equality]
+    from: lesson.grp.pgroups.order-p-squared
+  - id: tech.find-a-central-element-in-a-normal-subgroup
+    name: Find a central element inside a normal subgroup
+    move: "In a finite p-group, apply 'normal subgroups meet the centre' to a non-trivial normal subgroup of G, or of a quotient G/A, to get an element of order p inside it that is central (or central modulo A); then divide by the subgroup it generates, or adjoin it to A."
+    instances: [grp.pgroups.minimal-normal-order-p.proof-central-subgroups-of-order-p, grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset, grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient, x.grp.pgroups.normal-meets-centre.14, grp.pgroups.normal-subgroups-around-a-normal-subgroup.proof-central-element-inside-n]
+    near: [tech.induct-through-the-centre, tech.interpret-the-fixed-points, tech.take-a-self-centralising-normal-subgroup]
+    from: lesson.grp.pgroups.normal-meets-centre
+  - id: tech.adjoin-elements-and-count-the-growth
+    name: Adjoin generators one at a time and count the growth
+    move: "Build a generating set by adding, one at a time, an element outside the subgroup generated so far; by Lagrange each addition multiplies the order by at least the smallest prime dividing |G|, so the number of additions is bounded, and starting from a large subgroup saves generators."
+    instances: [grp.pgroups.quotients-of-every-order.proof-adjoin-outside-elements, x.grp.pgroups.subgroups-of-every-order.15]
+    near: [tech.do-linear-algebra-over-fp, tech.discard-non-generators, tech.count-by-successive-choices]
+    from: lesson.grp.pgroups.subgroups-of-every-order
+    note: "Two instances so far, both in this lesson, so it does not yet meet the three-instance rule; recorded so that later lessons can add instances or the orchestrator can decline it."
+cross_cluster_proofs: []
+cross_links: []
+disputed: []
+requests: []
+notes: []

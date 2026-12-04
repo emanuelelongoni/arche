@@ -1,0 +1,52 @@
+# Direct and semidirect products (grp.products)
+
+Status: in progress
+
+Test lessons for the cluster `grp.products`, written by one cluster session from the blueprint `lessons/blueprint/grp.products.yaml`. Nothing here has been read by a mathematician; every lesson is `draft`, and each unit says how it was checked.
+
+## Default route
+
+1. `01-direct-product.md`: The external direct product.
+2. `02-internal-direct-product.md`: Recognising a direct product inside a group.
+3. `03-crt.md`: The Chinese remainder theorem for cyclic groups.
+4. `04-homs-and-automorphisms-of-products.md`: Homomorphisms of products, automorphisms and cancellation (hard).
+5. `05-goursat.md`: Subgroups of a direct product, subdirect products and Goursat's lemma (hard).
+6. `06-infinite-products-and-direct-sums.md`: Products and direct sums of infinitely many groups.
+7. `07-semidirect-product.md`: The external semidirect product.
+8. `08-internal-semidirect-product.md`: Recognising a semidirect product inside a group.
+9. `09-complements-and-splitting.md`: Complements, sections and split extensions.
+10. `10-semidirect-families.md`: Families built as semidirect products: dihedral, affine, symmetric, Euclidean.
+11. `11-holomorph.md`: The holomorph.
+12. `12-semidirect-isomorphism-criterion.md`: When two semidirect products are isomorphic (hard).
+13. `13-order-pq-and-metacyclic.md`: Building groups of a given order: pq, 2p, 12 and cyclic-by-cyclic groups.
+14. `14-central-products.md`: Central products.
+15. `15-wreath-product.md`: The wreath product (hard).
+16. `16-mixed-sheet.md`: Mixed sheet: products of every kind.
+
+## Status
+
+| Lesson | Exercises | Objections raised | Objections open | Disputed units |
+|---|---|---|---|---|
+| 01 direct-product | not written | | | |
+| 02 internal-direct-product | not written | | | |
+| 03 crt | not written | | | |
+| 04 homs-and-automorphisms-of-products | not written | | | |
+| 05 goursat | not written | | | |
+| 06 infinite-products-and-direct-sums | not written | | | |
+| 07 semidirect-product | not written | | | |
+| 08 internal-semidirect-product | not written | | | |
+| 09 complements-and-splitting | not written | | | |
+| 10 semidirect-families | not written | | | |
+| 11 holomorph | not written | | | |
+| 12 semidirect-isomorphism-criterion | not written | | | |
+| 13 order-pq-and-metacyclic | not written | | | |
+| 14 central-products | not written | | | |
+| 15 wreath-product | not written | | | |
+| 16 mixed-sheet | not written | | | |
+
+## Departures from the blueprint
+
+- The blueprint was not in this session's checkout when it started. A route of the session's own was drafted and then discarded unused when the blueprint arrived, before any lesson was written; every lesson follows the blueprint.
+
+- Lesson 13 (`order-pq-and-metacyclic`) was written early, alongside lessons 01 to 04, because it carries many of the cluster's must-cover items.
+- The session was told to give hard lessons and every attack to a stronger model. That model's allowance ran out at 18:15 UTC, before any lesson was finished, and does not return before the session ends. Every writer, attacker and fixer of this cluster therefore ran on the session's own model. An attacker is still a fresh agent that sees only the lesson file.

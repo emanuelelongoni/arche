@@ -1,0 +1,50 @@
+# Finite p-groups (grp.pgroups)
+
+Status: in progress
+
+Test lessons of the cluster `grp.pgroups`, written to the blueprint `lessons/blueprint/grp.pgroups.yaml`. Each lesson passes through a writer, an attacker that sees only the lesson's text, a fixer and a second attacker before it is committed. Nothing here has been read by a mathematician.
+
+## Default route
+
+1. `01-centre.md` (`lesson.grp.pgroups.centre`): The centre of a p-group is not trivial.
+2. `02-order-p-squared.md` (`lesson.grp.pgroups.order-p-squared`): Groups of order p^2 are abelian.
+3. `03-normal-meets-centre.md` (`lesson.grp.pgroups.normal-meets-centre`): Normal subgroups meet the centre.
+4. `04-subgroups-of-every-order.md` (`lesson.grp.pgroups.subgroups-of-every-order`): Subgroups, and normal subgroups, of every order.
+5. `05-normalisers-grow.md` (`lesson.grp.pgroups.normalisers-grow`): Normalisers grow, and maximal subgroups are normal of index p.
+6. `06-elementary-abelian.md` (`lesson.grp.pgroups.elementary-abelian`): Elementary abelian groups are vector spaces.
+7. `07-frattini-and-burnside-basis.md` (`lesson.grp.pgroups.frattini-and-burnside-basis`): The Frattini subgroup of a p-group and the Burnside basis theorem.
+8. `08-counting-subgroups.md` (`lesson.grp.pgroups.counting-subgroups`): Counting subgroups modulo p.
+9. `09-class-two-and-order-p-cubed.md` (`lesson.grp.pgroups.class-two-and-order-p-cubed`): Commutators in class two and the shape of a non-abelian group of order p^3.
+10. `10-order-p-cubed.md` (`lesson.grp.pgroups.order-p-cubed`): The groups of order p^3.
+11. `11-cyclic-maximal-subgroup.md` (`lesson.grp.pgroups.cyclic-maximal-subgroup`): p-groups with a cyclic subgroup of index p.
+12. `12-unique-subgroup-of-order-p.md` (`lesson.grp.pgroups.unique-subgroup-of-order-p`): p-groups with a unique subgroup of order p.
+13. `13-extraspecial.md` (`lesson.grp.pgroups.extraspecial`): Extraspecial groups.
+14. `14-automorphisms.md` (`lesson.grp.pgroups.automorphisms`): Automorphisms of p-groups.
+15. `15-order-16-outline.md` (`lesson.grp.pgroups.order-16-outline`): Order 16 in outline: the fourteen groups.
+16. `16-mixed-sheet.md` (`lesson.grp.pgroups.mixed-sheet`): Mixed sheet on p-groups.
+
+## Status
+
+| Lesson | Exercises | Objections raised | Objections open | Disputed units |
+|---|---|---|---|---|
+| 01 centre | not written | | | |
+| 02 order-p-squared | not written | | | |
+| 03 normal-meets-centre | not written | | | |
+| 04 subgroups-of-every-order | not written | | | |
+| 05 normalisers-grow | not written | | | |
+| 06 elementary-abelian | not written | | | |
+| 07 frattini-and-burnside-basis | not written | | | |
+| 08 counting-subgroups | not written | | | |
+| 09 class-two-and-order-p-cubed | not written | | | |
+| 10 order-p-cubed | not written | | | |
+| 11 cyclic-maximal-subgroup | not written | | | |
+| 12 unique-subgroup-of-order-p | not written | | | |
+| 13 extraspecial | not written | | | |
+| 14 automorphisms | not written | | | |
+| 15 order-16-outline | not written | | | |
+| 16 mixed-sheet | not written | | | |
+
+## Departures from the blueprint
+
+- The blueprint arrived after a planning subagent had drafted a route of its own; that draft was discarded unpushed, and the blueprint's route and ids are followed.
+

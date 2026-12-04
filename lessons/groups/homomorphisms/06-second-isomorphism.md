@@ -154,3 +154,129 @@ $$|HK| = \frac{|H|\,|K|}{|H \cap K|} .$$
 3. If $HK$ is a subgroup (for instance when $K \trianglelefteq G$), then $[HK : K] = [H : H \cap K]$: the cosets of $K$ in $HK$ are in bijection with the cosets of $H \cap K$ in $H$.
 
 Part 2 for finite subgroups is the product formula [[grp.cosets.product-formula]]. Part 3 is the shadow of the second isomorphism theorem that survives without normality: the two indices agree even when there is no quotient group to compare.
+
+## Proofs
+
+<!-- unit: kind=proof id=grp.homs.restriction-of-projection.proof-kernel-and-preimage of=grp.homs.restriction-of-projection check=none -->
+**Proof of the proposition on the image of a subgroup: read off the kernel, then pull the image back.**
+
+*Idea.* The map $h \mapsto hN$ is the projection with its domain cut down to $H$, so its kernel is the part of $N$ inside $H$. Pulling its image back to $G$ adds the whole kernel $N$ of the projection, which turns $H$ into $HN$.
+
+1. For $h, h' \in H$, $\rho(hh') = hh'N = (hN)(h'N) = \rho(h)\rho(h')$ by the definition of the product in $G/N$, so $\rho$ is a homomorphism. Next, $\rho(h)$ is the identity $N$ of $G/N$ exactly when $hN = N$, that is when $h \in N$ ([[grp.cosets.coset-equality]]). Since $h$ ranges over $H$, $\ker \rho = H \cap N$.
+2. The image $\rho(H)$ is the set $\pi(H)$. By part 1 of [[grp.homs.image-preimage-formulas]], applied to $\pi$, whose kernel is $N$ ([[grp.homs.canonical-projection]]), the preimage $\pi^{-1}(\pi(H))$ is $HN$, and also $NH$; so $HN = NH$. The set $\pi(H)$ is a subgroup of $G/N$, being the image of a subgroup under a homomorphism ([[grp.homs.kernel-image-subgroups]]). Its preimage is therefore a subgroup of $G$ that contains $\ker \pi = N$ ([[grp.homs.preimage-of-subgroup]]).
+3. $N$ is normal in $G$ and $N \le HN \le G$, so $N \trianglelefteq HN$ ([[grp.cosets.normality-is-relative]]). The group $HN/N$ consists of the cosets $xN$ with $x \in HN$. Write $x = hn$ with $h \in H$ and $n \in N$; then $xN = h(nN) = hN = \rho(h)$. Conversely each $\rho(h) = hN$ is the coset of the element $h = he$ of $HN$. So $\rho(H)$ and $HN/N$ are the same set of cosets, multiplied by the same rule. $\blacksquare$
+
+*Uses.* [[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].
+*Packaging.* Direct.
+
+<!-- unit: kind=proof id=grp.homs.second-isomorphism.proof-restrict-the-projection of=grp.homs.second-isomorphism check=none -->
+**Proof A of the second isomorphism theorem: restrict the projection and apply the first isomorphism theorem.**
+
+*Idea.* Do not define a map on the quotient $H/(H \cap N)$ at all. Define one on $H$, namely $h \mapsto hN$, which is a homomorphism because it is a restriction of the projection. Its kernel is $H \cap N$ and its image is $HN/N$; the first isomorphism theorem turns those two facts into the isomorphism.
+
+Let $\rho : H \to G/N$, $\rho(h) = hN$.
+
+*Part 1.* By part 2 of [[grp.homs.restriction-of-projection]], $HN = NH$ and it is a subgroup of $G$. It contains $H$ (take $n = e$) and $N$ (take $h = e$). Any subgroup that contains $H$ and $N$ contains every product $hn$, so it contains $HN$.
+
+*Part 2.* This is part 3 of [[grp.homs.restriction-of-projection]].
+
+*Part 3.* By part 1 of [[grp.homs.restriction-of-projection]], $H \cap N = \ker \rho$, and the kernel of a homomorphism is normal in its domain ([[grp.homs.kernel-normal]]).
+
+*Part 4.* By [[grp.homs.first-isomorphism]] applied to $\rho$, the rule $h \ker\rho \mapsto \rho(h)$ is a well-defined isomorphism from $H/\ker\rho$ onto $\operatorname{im}\rho$. Here $\ker \rho = H \cap N$ (part 1 of [[grp.homs.restriction-of-projection]]), $\rho(h) = hN$, and $\operatorname{im}\rho = HN/N$ (part 3 of the same). So the rule is $h(H \cap N) \mapsto hN$, which is $\varphi$, and $\varphi$ is an isomorphism onto $HN/N$.
+
+*Part 5.* Suppose only that $N \le G$ and $hNh^{-1} = N$ for every $h \in H$. Let $L = N_G(N) = \lbrace g \in G : gNg^{-1} = N \rbrace$, the normaliser of $N$. It is a subgroup of $G$ that contains $N$, and $N \trianglelefteq L$ ([[grp.cosets.normaliser]]). The hypothesis says exactly that $H \le L$. So parts 1 to 4 apply with $L$ in place of $G$. Their conclusions concern only the sets $HN$, $H \cap N$, their cosets and their products, which are the same sets whether they are formed in $L$ or in $G$; and a subgroup of $L$ is a subgroup of $G$. The one clause that mentions the ambient group, that $HN$ is the smallest subgroup containing $H$ and $N$, holds in $G$ by the argument of part 1. $\blacksquare$
+
+*Uses.* [[grp.homs.restriction-of-projection]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.normaliser]].
+*Packaging.* Direct; part 5 by reduction to the normal case inside a smaller group.
+
+<!-- unit: kind=proof id=grp.homs.second-isomorphism.proof-check-by-hand of=grp.homs.second-isomorphism check=none -->
+**Proof B of the second isomorphism theorem: compute with products, and check the map on cosets by hand.**
+
+*Idea.* Every argument moves an element of $N$ past an element of $H$, writing $nh = h(h^{-1}nh)$ with $h^{-1}nh \in N$. Then the map is defined on the cosets of $H \cap N$ and checked directly: well defined, a homomorphism, injective, onto. Only $hNh^{-1} = N$ for $h \in H$ is used, so the proof gives part 5 at the same time as parts 1 to 4.
+
+Assume only that $N \le G$ and $hNh^{-1} = N$ for every $h \in H$; then also $h^{-1}Nh = N$, applying the hypothesis to $h^{-1} \in H$.
+
+*Part 1.* First, $e = ee \in HN$. Let $h, h' \in H$ and $n, n' \in N$. Then
+
+$$(hn)(h'n') = (hh')\,(h'^{-1} n h')\, n' ,$$
+
+and $h'^{-1} n h' \in N$ by the hypothesis, so the product lies in $HN$. Also $(hn)^{-1} = n^{-1}h^{-1} = h^{-1}(h n^{-1} h^{-1})$, and $h n^{-1} h^{-1} \in N$, so the inverse lies in $HN$. Hence $HN$ is a subgroup. It equals $NH$, because $hn = (hnh^{-1})h \in NH$ and $nh = h(h^{-1}nh) \in HN$. A subgroup containing $H$ and $N$ contains every $hn$, so $HN$ is the smallest such subgroup.
+
+*Part 2.* Let $x = hn \in HN$. Then $xNx^{-1} = h(nNn^{-1})h^{-1} = hNh^{-1} = N$, using $nNn^{-1} = N$ (as $n \in N$) and the hypothesis.
+
+*Part 3.* $H \cap N$ is a subgroup, being an intersection of subgroups. For $h \in H$ and $x \in H \cap N$, the element $hxh^{-1}$ lies in $H$ because $H$ is closed under products and inverses, and lies in $N$ by the hypothesis. So $h(H \cap N)h^{-1} \subseteq H \cap N$ for every $h \in H$, which is normality in $H$.
+
+*Part 4.* By parts 2 and 3 both quotients are groups. For $h, h' \in H$,
+
+$$h(H \cap N) = h'(H \cap N) \iff h^{-1}h' \in H \cap N \iff h^{-1}h' \in N \iff hN = h'N .$$
+
+The first and last steps are [[grp.cosets.coset-equality]]. The middle step holds because $h^{-1}h'$ lies in $H$ in any case. Reading the equivalence from left to right shows that $\varphi$ is well defined: equal cosets of $H \cap N$ give equal values. Reading it from right to left shows that $\varphi$ is injective. It is a homomorphism: $\varphi\big(h(H \cap N)\cdot h'(H \cap N)\big) = \varphi\big(hh'(H \cap N)\big) = hh'N = (hN)(h'N)$. It is onto: an element of $HN/N$ is $xN$ with $x = hn$, and $xN = hN = \varphi\big(h(H \cap N)\big)$. $\blacksquare$
+
+*Uses.* [[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].
+*Packaging.* Direct. Well-definedness and injectivity are the two directions of one chain of equivalences.
+
+**Comparing the two proofs.** For parts 1 to 3 the ideas differ. Proof A gets each fact from a general statement about homomorphisms: $HN$ is a subgroup because it is a preimage, and $H \cap N$ is normal in $H$ because it is a kernel. Proof B computes with products, moving elements of $N$ past elements of $H$. For part 4 the two proofs share one idea. Proof B is Proof A with the proof of the first isomorphism theorem written out for this one map. The checks it makes by hand (well defined, injective) are the two directions of the equivalence $h(H \cap N) = h'(H \cap N) \iff hN = h'N$, and the first isomorphism theorem makes the same two checks once, for every homomorphism. What Proof A gains by defining its map on $H$ rather than on $H/(H \cap N)$ is that there is nothing to check for well-definedness: a map defined on elements needs no choice of representative. This is the habit of [[tech.identify-a-quotient-by-a-surjection]]. Proof B has two advantages. It shows exactly which hypothesis each step uses, and it proves part 5 directly, without passing to the normaliser. Proof A generalises unchanged to every setting with a first isomorphism theorem: for subspaces $U, W$ of a vector space it gives $(U + W)/W \cong U/(U \cap W)$, hence $\dim(U + W) + \dim(U \cap W) = \dim U + \dim W$, and for a subring and an ideal it gives the corresponding statement for rings. A third approach, counting, shows only that the two quotients have the same order when $H$ is finite ([[grp.homs.diamond-indices]]). Equal orders do not give an isomorphism, so counting proves the index statement and not the theorem.
+
+<!-- unit: kind=proof id=grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor of=grp.homs.complement-copies-quotient check=none -->
+**Proof A of the corollary: define the map on the quotient and check it.**
+
+*Idea.* A coset $hkK$ forgets $k$ and remembers $h$, and it remembers $h$ exactly because $H$ and $K$ share only $e$. To multiply two cosets, push the middle factor $k_0$ past $h_1$ using the normality of $K$.
+
+*Part 1.* If $hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $h'^{-1}h = k'k^{-1}$. The left side lies in $H$ and the right side in $K$, so both equal $e$, since $H \cap K = \lbrace e \rbrace$. Hence $h = h'$ and $k = k'$.
+
+*Part 2.* $HK$ is a subgroup and $K \trianglelefteq HK$ (parts 1 and 2 of [[grp.homs.second-isomorphism]]). A coset of $K$ in $HK$ is $xK$ with $x = hk$, and $xK = h(kK) = hK$, so it contains the element $h$ of $H$. If it contains $h, h' \in H$, then $hK = h'K$, so $h^{-1}h' \in H \cap K = \lbrace e \rbrace$ ([[grp.cosets.coset-equality]]) and $h = h'$. So each coset contains exactly one element of $H$; this makes $\psi$ a well-defined map, and $\psi(hkK) = h$.
+
+$\psi$ is a homomorphism. Take two cosets $h_0k_0K$ and $h_1k_1K$. Their product is $h_0k_0h_1k_1K$. Since $K \trianglelefteq G$, the element $k_0' = h_1^{-1}k_0h_1$ lies in $K$, and $k_0h_1 = h_1k_0'$. So
+
+$$h_0k_0h_1k_1 = (h_0h_1)(k_0'k_1), \qquad h_0h_1 \in H,\ \ k_0'k_1 \in K ,$$
+
+and therefore $\psi(h_0k_0h_1k_1K) = h_0h_1 = \psi(h_0k_0K)\,\psi(h_1k_1K)$.
+
+$\psi$ has trivial kernel: if $\psi(hkK) = e$ then $h = e$ and the coset is $kK = K$, the identity of $HK/K$. So $\psi$ is injective ([[grp.homs.injective-iff-trivial-kernel]]). It is onto, since $h = \psi(hK)$ for each $h \in H$.
+
+*Part 3.* If $HK = G$ then $HK/K$ is $G/K$. $\blacksquare$
+
+*Uses.* [[grp.homs.second-isomorphism]] (parts 1 and 2 only), [[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.homs.injective-iff-trivial-kernel]].
+*Packaging.* Direct.
+
+<!-- unit: kind=proof id=grp.homs.complement-copies-quotient.proof-from-the-diamond of=grp.homs.complement-copies-quotient check=none -->
+**Proof B of the corollary: map $H$ into the quotient instead.**
+
+*Idea.* The map $h \mapsto hK$ on $H$ needs no checking to be a homomorphism. Its kernel is $H \cap K = \lbrace e \rbrace$ and its image is $HK/K$. An injective homomorphism onto $HK/K$ is an isomorphism, and its inverse is $\psi$.
+
+Let $\rho : H \to G/K$, $\rho(h) = hK$. By [[grp.homs.restriction-of-projection]], $\rho$ is a homomorphism with kernel $H \cap K = \lbrace e \rbrace$ and image $HK/K$. So $\rho$ is injective ([[grp.homs.injective-iff-trivial-kernel]]) and maps $H$ onto $HK/K$: it is an isomorphism $H \to HK/K$. Its inverse sends a coset $C$ of $K$ in $HK$ to the unique $h \in H$ with $hK = C$, the element of $H$ that $C$ contains; that is $\psi$. The inverse of an isomorphism is an isomorphism, so $\psi$ is one. Part 1 is the case $H \cap K = \lbrace e \rbrace$ of part 1 of [[grp.homs.diamond-indices]]: each coset $hK$ comes from a single coset $h\lbrace e \rbrace = \lbrace h \rbrace$, and the $k$ in $x = hk$ is then $h^{-1}x$. Part 3 follows as before. Equivalently, part 4 of [[grp.homs.second-isomorphism]] with $H \cap K = \lbrace e \rbrace$ gives $H/\lbrace e \rbrace \cong HK/K$, and $H/\lbrace e \rbrace$ is a copy of $H$ by $\lbrace h \rbrace \mapsto h$. $\blacksquare$
+
+*Uses.* [[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]].
+*Packaging.* Direct.
+
+**Comparing the two proofs.** The two proofs build mutually inverse maps, $\psi : HK/K \to H$ and $\rho : H \to HK/K$, and they use the hypotheses at different steps. In Proof A the map leaves a quotient. So it must be shown to be well defined, and that is where $H \cap K = \lbrace e \rbrace$ is used. The homomorphism property needs the normality of $K$, to move $k_0$ past $h_1$. In Proof B the map is defined on elements, so it is well defined with nothing to check, and it is a homomorphism because the projection is. The normality of $K$ was used once, to make $G/K$ a group, and $H \cap K = \lbrace e \rbrace$ is used to show injectivity. A map out of a quotient must be checked for well-definedness, while a map into a quotient that is onto and has the right kernel identifies the quotient without that check. This is the lesson of [[grp.homs.first-isomorphism]] in miniature. The ideas are the same as in the comparison above; Proof A is the hand-checked route and Proof B the route through a surjection.
+
+<!-- unit: kind=proof id=grp.homs.diamond-indices.proof-match-cosets of=grp.homs.diamond-indices check=none -->
+**Proof A of the index proposition: match the cosets.**
+
+*Idea.* For two elements of $H$, lying in the same coset of $H \cap K$ is the same as lying in the same coset of $K$, because their quotient $h^{-1}h'$ is in $H$ already.
+
+*Part 1.* For $h, h' \in H$,
+
+$$h(H \cap K) = h'(H \cap K) \iff h^{-1}h' \in H \cap K \iff h^{-1}h' \in K \iff hK = h'K ,$$
+
+by [[grp.cosets.coset-equality]] at both ends and because $h^{-1}h' \in H$ in the middle. From left to right this says that the rule $h(H \cap K) \mapsto hK$ is well defined. From right to left it says that the rule is injective. Every $hK$ meets $H$, at $h$. Conversely, if a coset $xK$ meets $H$, say at $h$, then $h \in xK$ gives $xK = hK$. So the rule is a bijection onto the cosets of $K$ that meet $H$. Finally $HK = \bigcup_{h \in H} hK$, the union of exactly these cosets.
+
+*Part 2.* Distinct left cosets of $K$ are disjoint ([[grp.cosets.coset]]), and by part 1 there are $[H : H \cap K]$ of them in $HK$. When $K$ is finite each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). So $|HK| = [H : H \cap K]\,|K| = |H|\,|K| / |H \cap K|$ when $H$ and $K$ are finite, using $[H : H \cap K] = |H| / |H \cap K|$ ([[grp.cosets.lagrange]]).
+
+*Part 3.* If $HK$ is a subgroup, its left cosets of $K$ are the $xK$ with $x \in HK$. Each meets $H$: write $x = hk$, so that $xK = hK \ni h$. And every coset that meets $H$ lies in $HK$. So the cosets of $K$ in $HK$ are exactly the cosets of part 1, and $[HK : K] = [H : H \cap K]$. $\blacksquare$
+
+*Uses.* [[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].
+*Packaging.* Direct. The proof does not use the product formula, and its part 2 is a proof of it.
+
+<!-- unit: kind=proof id=grp.homs.diamond-indices.proof-count-pairs of=grp.homs.diamond-indices check=none -->
+**Proof B of parts 2 and 3, for finite subgroups: count the pairs.**
+
+*Idea.* Multiplication sends the $|H|\,|K|$ pairs $(h, k)$ onto $HK$, and every element of $HK$ is hit by the same number of pairs, namely $|H \cap K|$.
+
+Let $H$ and $K$ be finite. Consider the map $\mu : H \times K \to HK$, $\mu(h, k) = hk$; it is onto by the definition of $HK$. Fix $x = h_0k_0 \in HK$. For $y \in H \cap K$ the pair $(h_0y,\ y^{-1}k_0)$ lies in $H \times K$ and has product $h_0yy^{-1}k_0 = x$; distinct $y$ give distinct first entries $h_0y$. Conversely, if $hk = x = h_0k_0$, put $y = h_0^{-1}h$. Then $y \in H$, and $y = k_0k^{-1} \in K$, so $y \in H \cap K$, with $h = h_0y$ and $k = y^{-1}k_0$. So the pairs with product $x$ are exactly the $|H \cap K|$ pairs $(h_0y, y^{-1}k_0)$ ([[grp.cosets.product-fibres]]). Counting the pairs of $H \times K$ once directly and once by their products gives $|H|\,|K| = |HK|\,|H \cap K|$, which is part 2. If $HK$ is a subgroup, then $[HK : K] = |HK| / |K| = |H| / |H \cap K| = [H : H \cap K]$ by Lagrange's theorem ([[grp.cosets.lagrange]]), which is part 3. $\blacksquare$
+
+*Uses.* [[grp.cosets.product-fibres]], [[grp.cosets.lagrange]].
+*Packaging.* Direct; a double count.
+
+**Comparing the two proofs.** These are different ideas. Proof A matches cosets one for one, so it works for infinite groups and gives an explicit bijection: the map that, when $K$ is normal, is the isomorphism of the second isomorphism theorem. Proof B counts the fibres of multiplication $H \times K \to HK$ and gives only sizes, so it needs $H$ and $K$ finite and says nothing about which coset corresponds to which. Proof B's count is the one to remember when $HK$ is not a subgroup and only its size matters; Proof A's bijection is the one that becomes a group isomorphism when $K$ is normal.

@@ -42,8 +42,8 @@ assumes:
     reason: The solution of Exercise 15 starts from the fact that a group of order p^2 is abelian.
   - id: grp.abelian.finite-structure
     reason: The solution of Exercise 13 starts from the decomposition of a finite abelian group into cyclic groups of prime power order.
-  - id: grp.classification.order-up-to-15
-    reason: Only for the remarks that no pair of groups of order below 9 (Exercise 11) or below 16 (Exercise 12 and the last false statement) has the stated property; these remarks run through the list of the groups of order at most 15.
+  - id: grp.zoo.dic3
+    reason: The order statistics of the dicyclic group of order 12, used in Exercise 16(d).
 techniques: [tech.distinguish-by-an-invariant, tech.transport-structure-along-an-isomorphism, tech.count-elements-by-order, tech.search-the-small-groups-first, tech.test-against-infinite-groups, tech.separate-existence-completeness-distinctness, tech.recognise-a-product-from-inside, tech.pin-down-a-map-by-generator-images, tech.argue-one-prime-at-a-time, tech.tabulate-and-guess, tech.check-well-definedness, tech.identify-a-quotient-by-a-surjection, tech.work-in-a-quotient]
 connections:
   - from: grp.classification.order-complete-on-cyclic
@@ -66,9 +66,21 @@ connections:
     rel: contrasts-with
     to: grp.abelian.finite-structure
     reason: The number of elements of each order is a complete invariant on finite abelian groups (Exercise 13, which uses the structure theorem) but not on finite groups in general (C_4 x C_4 and C_2 x Q_8).
+  - from: grp.classification.order-up-to-7
+    rel: illuminates
+    to: grp.classification.false-agreeing-invariants-isomorphic
+    reason: Forward reference. The list of the groups of order at most 7 has S_3 as its only non-abelian group, which is why the statement holds below order 8 and why order 8 is the smallest order of a witness.
+  - from: grp.classification.order-8
+    rel: illuminates
+    to: grp.classification.false-involutions-complete-on-order-8
+    reason: Forward reference. The list of the five groups of order 8 is what makes the count of elements of order 2 settle every pair of groups of order 8 except those with value 1, and it is the list run through in Exercises 11 and 16(b).
+  - from: grp.classification.order-up-to-15
+    rel: illuminates
+    to: grp.classification.false-order-statistics-complete
+    reason: Forward reference. The list of the 28 groups of order at most 15 shows that the order statistics separate any two groups of the same order below 16, so that no witness is smaller than C_4 x C_4 and C_2 x Q_8; it also shows that A_4 is the smallest group without a subgroup of some order dividing its order.
 checks:
   scripts: [checks/invariants.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 8, open: 0}
 ---
 
 # What it means to classify, and how invariants tell groups apart
@@ -77,7 +89,7 @@ Throughout, groups are written multiplicatively with identity $e$, except that $
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.classification.pair-same-and-different check=script -->
+<!-- unit: kind=pair id=grp.classification.pair-same-and-different check=attacked,script -->
 **Two questions of the form "are these the same group?", settled in opposite directions.**
 
 *Case 1: $C_6$ and $C_2 \times C_3$.* Write $C_6$ as $\mathbb{Z}/6$ and $C_2 \times C_3$ as the set of pairs $(a, b)$ with $a \in \mathbb{Z}/2$ and $b \in \mathbb{Z}/3$, added componentwise. Define $f(k) = (k \bmod 2,\ k \bmod 3)$. Reducing a sum modulo $2$ gives the sum of the reductions, and the same holds modulo $3$, so $f(k + l) = f(k) + f(l)$: $f$ is a homomorphism. Its values are
@@ -105,7 +117,7 @@ Neither kind can do the other's work. Agreement of a number like this proves not
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.classification.isomorphism-invariant check=none -->
+<!-- unit: kind=definition id=grp.classification.isomorphism-invariant check=attacked -->
 **Definition (isomorphism invariant; complete invariant).** Let $\mathcal{F}$ be a family of groups. An *isomorphism invariant* on $\mathcal{F}$, or simply an *invariant*, is a rule $I$ that assigns to each group $G$ in $\mathcal{F}$ a value $I(G)$ (a number, a yes or no, a table, a function, another group up to isomorphism) such that
 
 $$G \cong H \implies I(G) = I(H) \qquad \text{for all } G, H \in \mathcal{F} .$$
@@ -114,7 +126,7 @@ The invariant is *complete* on $\mathcal{F}$ if the converse also holds: $I(G) =
 
 Two consequences are built into the definition. *Different values prove that two groups are not isomorphic*: that is the contrapositive of the implication displayed. *Equal values prove nothing*, unless the invariant is known to be complete on a family containing both groups. To prove that two groups are isomorphic one needs either an isomorphism or a complete invariant.
 
-<!-- unit: kind=definition id=grp.classification.classification-problem check=none -->
+<!-- unit: kind=definition id=grp.classification.classification-problem check=attacked -->
 **Definition (the classification problem).** To *classify* a family $\mathcal{F}$ of groups is to give
 
 1. a list of groups in $\mathcal{F}$ such that every group in $\mathcal{F}$ is isomorphic to exactly one group on the list, and
@@ -126,10 +138,10 @@ The problem is solved for some families and open for others. It is solved for cy
 
 *History, as reported and not checked here.* In 1854 Cayley, in the paper that first defined a group abstractly, found the groups of order at most $6$. Determining the groups of each order became a long project; the groups of every order up to $100$ were known by about 1980. Some orders cost nothing: a group of order $1$ is trivial, and a group of prime order $p$ is cyclic, because any element other than $e$ generates a subgroup whose order divides $p$ by [[grp.cosets.lagrange]] and is not $1$. That settles the orders $1, 2, 3, 5, 7, 11, 13$ among those up to $15$. Other orders take real work: there are exactly five groups of order $12$ ([[grp.classification.order-12]]), and proving that there are no others occupies two lessons of this cluster.
 
-<!-- unit: kind=theorem id=grp.classification.order-complete-on-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.classification.order-complete-on-cyclic check=attacked -->
 **Theorem (the order is complete on cyclic groups).** On the family of all groups, the order $|G|$, taking values in $\lbrace 1, 2, 3, \dots \rbrace \cup \lbrace \infty \rbrace$, is an isomorphism invariant. On the family of cyclic groups it is complete, and every value occurs: two cyclic groups of the same order are isomorphic, $\mathbb{Z}/n$ is a cyclic group of order $n$ for each $n \ge 1$, and $\mathbb{Z}$ is a cyclic group of infinite order. On the family of all groups the order is not complete.
 
-<!-- unit: kind=theorem id=grp.classification.standard-invariants check=none -->
+<!-- unit: kind=theorem id=grp.classification.standard-invariants check=attacked -->
 **Theorem (five standard invariants).** Let $\varphi : G \to H$ be an isomorphism. Then:
 
 1. $|G| = |H|$;
@@ -142,7 +154,7 @@ Here "the same number" means that there is a bijection between the two sets, so 
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.classification.order-complete-on-cyclic.proof-map-the-generator of=grp.classification.order-complete-on-cyclic check=none -->
+<!-- unit: kind=proof id=grp.classification.order-complete-on-cyclic.proof-map-the-generator of=grp.classification.order-complete-on-cyclic check=attacked -->
 **Proof A: send a generator to a generator.**
 
 *Idea.* In a cyclic group $\langle g \rangle$, whether two powers $g^k$ and $g^l$ are equal depends only on the order of $g$. So if $\langle h \rangle$ has the same order, the rule $g^k \mapsto h^k$ makes sense and is an isomorphism.
@@ -162,7 +174,7 @@ The middle step holds by [[grp.foundations.order-of-element]]: if $n$ is finite,
 *Uses.* [[grp.foundations.order-of-element]], [[grp.homs.homomorphism]], [[grp.classification.pair-same-and-different]].
 *Packaging.* Direct: an explicit isomorphism.
 
-<!-- unit: kind=proof id=grp.classification.order-complete-on-cyclic.proof-quotient-of-the-integers of=grp.classification.order-complete-on-cyclic check=none -->
+<!-- unit: kind=proof id=grp.classification.order-complete-on-cyclic.proof-quotient-of-the-integers of=grp.classification.order-complete-on-cyclic check=attacked -->
 **Proof B of completeness: every cyclic group is a quotient of $\mathbb{Z}$.**
 
 *Idea.* Compare each cyclic group with one standard group, $\mathbb{Z}/n$ or $\mathbb{Z}$, instead of with each other.
@@ -174,7 +186,7 @@ Let $G = \langle g \rangle$ have order $n \in \lbrace 1, 2, \dots \rbrace \cup \
 
 **Comparing the two proofs.** Both rest on one fact: the exponents $k$ with $g^k = e$ are the multiples of the order of $g$. Proof A uses it to build the isomorphism between two given groups; Proof B uses it to identify each group with a quotient of $\mathbb{Z}$, so it also produces the list of the classification ($\mathbb{Z}/n$ for each $n \ge 1$, and $\mathbb{Z}$) at the same stroke. Proof B is the pattern that generalises: every group is a quotient of a free group ([[grp.free.every-group-a-quotient]]), and that is where presentations come from. Proof A is the pattern of a map defined on generators, which reappears whenever two presentations are compared ([[grp.free.von-dyck]]). By the standard of this library they are one idea in two packagings.
 
-<!-- unit: kind=proof id=grp.classification.standard-invariants.proof-carry-across of=grp.classification.standard-invariants check=none -->
+<!-- unit: kind=proof id=grp.classification.standard-invariants.proof-carry-across of=grp.classification.standard-invariants check=attacked -->
 **Proof of the five standard invariants: carry each property across.**
 
 *Idea.* An isomorphism renames the elements and keeps the multiplication. Anything defined from the multiplication alone is renamed with them.
@@ -200,7 +212,7 @@ The five parts are one idea applied five times, so no second proof by a differen
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.classification.eg-invariant-table check=script -->
+<!-- unit: kind=example id=grp.classification.eg-invariant-table check=attacked,script -->
 **Example (the five invariants on two pairs).** Take $C_6$ against $S_3$, and $C_4 \times C_2$ against $D_4$, where $D_4 = \langle r, s \rangle$ is the group of the eight symmetries of a square, $r$ a quarter turn and $s$ a reflection. The values are:
 
 | | $C_6$ | $S_3$ | $C_4 \times C_2$ | $D_4$ |
@@ -221,7 +233,7 @@ Each group also has exactly one subgroup of order $1$ and one equal to itself. T
 
 In both pairs the first row to differ is "abelian", and the order statistics and the centre separate them as well. One row agrees where the groups differ: $C_4 \times C_2$ and $D_4$ each have three subgroups of order $4$. The kinds differ (two cyclic and one not in $C_4 \times C_2$; one cyclic and two not in $D_4$), but the count alone does not see that.
 
-<!-- unit: kind=example id=grp.classification.eg-a4-not-d6 check=script -->
+<!-- unit: kind=example id=grp.classification.eg-a4-not-d6 check=attacked,script -->
 **Example ($A_4$ is not $D_6$).** $A_4$ is the group of even permutations of $1, 2, 3, 4$; its twelve elements are the identity, the three products of two disjoint transpositions (order $2$) and the eight $3$-cycles (order $3$) ([[grp.zoo.a4]]). $D_6$ is the group of the twelve symmetries of a regular hexagon: six rotations $e, r, \dots, r^5$, with $r$ a sixth of a turn, and six reflections ([[grp.zoo.dn]]). Both have order $12$ and neither is abelian. They are not isomorphic, because the number of subgroups of order $6$ separates them.
 
 *$D_6$ has a subgroup of order $6$.* The rotations form the cyclic subgroup $\langle r \rangle$ of order $6$. (There are two more: $\lbrace e, r^2, r^4 \rbrace$ together with either set of three alternate reflections.)
@@ -234,13 +246,13 @@ In both pairs the first row to differ is "abelian", and the order statistics and
 
 $$12 \ge |HV| = \frac{|H| \cdot |V|}{|H \cap V|} = \frac{24}{|H \cap V|},$$
 
-so $|H \cap V| \ge 2$. But $H \cap V$ is a subgroup of both $H$ and $V$, so its order divides $6$ and $4$ by [[grp.cosets.lagrange]], hence divides $2$. So $|H \cap V| = 2$. Every element of order $2$ in $A_4$ lies in $V$, so $H$ contains exactly one element of order $2$. Elements of $A_4$ have order $1$, $2$ or $3$, so the other four elements of $H$ have order $3$. Each subgroup of order $3$ contains exactly two elements of order $3$, and two different subgroups of order $3$ meet only in $e$ (their intersection has order dividing $3$ and less than $3$). So the four elements of order $3$ in $H$ form two subgroups $P, Q$ of order $3$, and by [[grp.cosets.product-formula]] the set $PQ \subseteq H$ has $3 \cdot 3 / 1 = 9$ elements, more than $6$. This is a contradiction.
+so $|H \cap V| \ge 2$. But $H \cap V$ is a subgroup of both $H$ and $V$, so its order divides $6$ and $4$ by [[grp.cosets.lagrange]], hence divides $2$. So $|H \cap V| = 2$. Every element of order $2$ in $A_4$ lies in $V$, so $H$ contains exactly one element of order $2$. Elements of $A_4$ have order $1$, $2$ or $3$, so the other four elements of $H$ have order $3$. If $x \in H$ has order $3$, then $\langle x \rangle = \lbrace e, x, x^2 \rbrace$ lies in $H$, because $H$ is closed under multiplication, and $x^2 = x^{-1}$ also has order $3$; so each element of order $3$ in $H$ lies, together with its inverse, in a subgroup of order $3$ contained in $H$. Each subgroup of order $3$ contains exactly two elements of order $3$, and two different subgroups of order $3$ meet only in $e$ (their intersection has order dividing $3$ and less than $3$). So the four elements of order $3$ in $H$ fall into two pairs $\lbrace x, x^{-1} \rbrace$, each pair making up with $e$ a subgroup of order $3$ inside $H$; call these two subgroups $P$ and $Q$. Then by [[grp.cosets.product-formula]] the set $PQ \subseteq H$ has $3 \cdot 3 / 1 = 9$ elements, more than $6$. This is a contradiction.
 
 So $D_6 \not\cong A_4$ by [[grp.classification.standard-invariants]], part 4. Other invariants separate them too: $D_6$ has elements of order $6$ ($r$ and $r^5$) and $A_4$ has none, and $Z(D_6) = \lbrace e, r^3 \rbrace$ has order $2$ while $Z(A_4)$ is trivial.
 
-*Comparing the two proofs.* Proof A uses only that a subgroup of index $2$ contains every square, so it shows more: a finite group in which the squares make up more than half the elements has no subgroup of index $2$. Proof B uses the orders of the elements and the size of a product of subgroups; it is the pattern of counting elements until no room is left, which returns when Sylow subgroups are counted. Neither uses the other's fact. The statement is [[grp.permutations.a4-no-subgroup-of-order-6]], and it is the smallest witness that the converse of Lagrange's theorem fails.
+*Comparing the two proofs.* Proof A uses only that a subgroup of index $2$ contains every square, so it shows more: a finite group in which the squares make up more than half the elements has no subgroup of index $2$. Proof B uses the orders of the elements and the size of a product of subgroups; it is the pattern of counting elements until no room is left, which returns when Sylow subgroups are counted. Neither uses the other's fact. The statement is [[grp.permutations.a4-no-subgroup-of-order-6]], and it shows that the converse of Lagrange's theorem fails. *Forward reference:* that $A_4$ is the smallest such witness rests on the list of the groups of order at most $15$, proved later in this cluster ([[grp.classification.order-up-to-15]]); it is not used here.
 
-<!-- unit: kind=false-statement id=grp.classification.false-same-order-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-same-order-isomorphic check=attacked,script -->
 **False: "two groups of the same order are isomorphic."**
 
 *Why it is tempting.* It holds for every order up to $3$, for every prime order, and for cyclic groups (this is [[grp.classification.order-complete-on-cyclic]]).
@@ -249,34 +261,34 @@ So $D_6 \not\cong A_4$ by [[grp.classification.standard-invariants]], part 4. Ot
 
 *Where the argument fails.* The theorem on cyclic groups uses its hypothesis in the first step of Proof A: a generator of each group is needed to define the map $g^k \mapsto h^k$. $V_4$ has no generator. This is the hypothesis "cyclic" dropped, and the witness shows it is needed.
 
-<!-- unit: kind=false-statement id=grp.classification.false-agreeing-invariants-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-agreeing-invariants-isomorphic check=attacked,script -->
 **False: "two non-abelian groups of the same order whose centres have the same order are isomorphic."**
 
-*Why it is tempting.* Below order $8$ it holds vacuously, because $S_3$ is the only non-abelian group of order less than $8$ ([[grp.classification.order-up-to-7]]); and three invariants agreeing at once feels like a lot of evidence.
+*Why it is tempting.* Three invariants agreeing at once feels like a lot of evidence. And below order $8$ the statement is true: two non-abelian groups of order less than $8$ both have order $6$ and are both isomorphic to $S_3$. *Forward reference:* that $S_3$ is, up to isomorphism, the only non-abelian group of order less than $8$ is proved later in this cluster ([[grp.classification.order-up-to-7]]); nothing in this lesson depends on it.
 
-*Witness.* $D_4$ and $Q_8$ ([[grp.zoo.d4]], [[grp.zoo.q8]]). Both have order $8$, neither is abelian, and both centres have order $2$: $Z(D_4) = \lbrace e, r^2 \rbrace$ and $Z(Q_8) = \lbrace 1, -1 \rbrace$. But $D_4$ has five elements of order $2$ and $Q_8$ has one. Order $8$ is the smallest possible order of a witness, by the remark under "Why it is tempting".
+*Witness.* $D_4$ and $Q_8$ ([[grp.zoo.d4]], [[grp.zoo.q8]]). Both have order $8$, neither is abelian, and both centres have order $2$: $Z(D_4) = \lbrace e, r^2 \rbrace$ and $Z(Q_8) = \lbrace 1, -1 \rbrace$. But $D_4$ has five elements of order $2$ and $Q_8$ has one. By the forward reference above, order $8$ is the smallest possible order of a witness.
 
 *Where the argument fails.* There is no argument: agreement of three invariants is not a proof of anything, unless together they form an invariant known to be complete on a family containing both groups. Exercise 8 is a proof that makes this step.
 
-<!-- unit: kind=false-statement id=grp.classification.false-involutions-complete-on-order-8 check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-involutions-complete-on-order-8 check=attacked,script -->
 **False: "among groups of order 8, the number of elements of order 2 is a complete invariant."**
 
-*Why it is tempting.* The five groups of order $8$ have $1$ ($C_8$), $3$ ($C_4 \times C_2$), $7$ ($C_2 \times C_2 \times C_2$), $5$ ($D_4$) and $1$ ($Q_8$) elements of order $2$. Four of the five values are different.
+*Why it is tempting.* The five groups $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$ have $1$, $3$, $7$, $5$ and $1$ elements of order $2$. Four of the five values are different. *Forward reference:* that these five are, up to isomorphism, all the groups of order $8$ is proved later in this cluster ([[grp.classification.order-8]]); the witness below does not depend on it.
 
 *Witness.* $C_8$ and $Q_8$ each have exactly one element of order $2$. They are not isomorphic: $C_8$ is abelian and $Q_8$ is not.
 
-*Where the argument fails.* Four different values among five groups leave one value shared. A count that is almost complete on a family proves isomorphism for no pair; for a pair with a shared value, another invariant is needed. Here the number of elements of order $4$ (two in $C_8$, six in $Q_8$) separates them. The list of the five groups is proved in the lesson on groups of order $8$ ([[grp.classification.order-8]]).
+*Where the argument fails.* Four different values among five groups leave one value shared. Equal values prove isomorphism only for values that no two classes share, and only once the list of the family is known: given the list of the groups of order $8$, two groups of order $8$ with $3$, $5$ or $7$ elements of order $2$ are isomorphic. For a pair with the shared value $1$, another invariant is needed. Here the number of elements of order $4$ (two in $C_8$, six in $Q_8$) separates them.
 
-<!-- unit: kind=false-statement id=grp.classification.false-order-statistics-complete check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-order-statistics-complete check=attacked,script -->
 **False: "two finite groups with the same number of elements of each order are isomorphic."**
 
-*Why it is tempting.* The order statistics separate the groups of every order up to $15$, and on finite abelian groups they form a complete invariant (Exercise 13).
+*Why it is tempting.* On finite abelian groups the order statistics form a complete invariant (Exercise 13), and they separate the groups of each order up to $15$ (a forward reference; see below).
 
-*Witness.* $C_4 \times C_4$ and $C_2 \times Q_8$, both of order $16$. In each, one element has order $1$, three have order $2$ and twelve have order $4$ (Exercise 12 does the count). The first is abelian and the second is not, since $Q_8$ is not, so they are not isomorphic. No smaller witness exists: running through the list of the $28$ groups of order at most $15$ ([[grp.classification.order-up-to-15]]), any two of the same order have different order statistics.
+*Witness.* $C_4 \times C_4$ and $C_2 \times Q_8$, both of order $16$. In each, one element has order $1$, three have order $2$ and twelve have order $4$ (Exercise 12 does the count). The first is abelian and the second is not, since $Q_8$ is not, so they are not isomorphic. *Forward reference:* no smaller witness exists. This rests on the list of the $28$ groups of order at most $15$, proved later in this cluster ([[grp.classification.order-up-to-15]]): running through it, any two groups of the same order have different order statistics. Nothing in this lesson depends on it.
 
 *Where the argument fails.* The order statistics record which elements have which order, but nothing about how elements multiply with one another; whether two elements commute is invisible to them. The proof of completeness on abelian groups in Exercise 13 uses the structure theorem for finite abelian groups, and that is the step that has no analogue here.
 
-<!-- unit: kind=example id=grp.classification.eg-census-of-small-groups check=none -->
+<!-- unit: kind=example id=grp.classification.eg-census-of-small-groups check=attacked -->
 **Example (how many groups there are: a census).** Write the number of groups of order $n$, counted up to isomorphism, in a table. The row labelled $10a$ and the column labelled $+b$ hold the number for $n = 10a + b$.
 
 | | +0 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 | +9 |
@@ -289,7 +301,7 @@ So $D_6 \not\cong A_4$ by [[grp.classification.standard-invariants]], part 4. Ot
 
 So there are $28$ groups of order at most $15$ and $93$ of order at most $31$.
 
-*Where the numbers come from.* These values are reported from the Small Groups Library of Besche, Eick and O'Brien, not derived here; that is why this unit is marked `check=none`. Several of them are theorems of this library or of this cluster, and the table agrees with each: a group of prime order is cyclic, so $1$ at every prime; there are $2$ groups of order $p^2$ for each prime $p$ (Exercise 15), at $4, 9, 25, 49$; for primes $p < q$ there is $1$ group of order $pq$ if $p$ does not divide $q - 1$ and $2$ if it does ([[grp.sylow.order-pq]]), at $15, 33, 35$ and at $6, 10, 14, 21, 22, 26, 34, 38, 39, 46$; there are $5$ groups of order $p^3$ ([[grp.pgroups.order-p-cubed]]), at $8$ and $27$; and there are $5$ groups of order $12$ ([[grp.classification.order-12]]). The two largest entries, $51$ at $32$ and $52$ at $48$, are at the only orders in the table divisible by $16$ apart from $16$ itself, where there are $14$. The lesson on orders 16 to 31 takes the counting further.
+*Where the numbers come from.* These values are reported from the Small Groups Library of Besche, Eick and O'Brien, not derived here; that is why this unit is not marked `script`. Several of them are theorems of this library or of this cluster, and the table agrees with each: a group of prime order is cyclic, so $1$ at every prime; there are $2$ groups of order $p^2$ for each prime $p$ (Exercise 15), at $4, 9, 25, 49$; for primes $p < q$ there is $1$ group of order $pq$ if $p$ does not divide $q - 1$ and $2$ if it does ([[grp.sylow.order-pq]]), at $15, 33, 35$ and at $6, 10, 14, 21, 22, 26, 34, 38, 39, 46$; there are $5$ groups of order $p^3$ ([[grp.pgroups.order-p-cubed]]), at $8$ and $27$; and there are $5$ groups of order $12$ ([[grp.classification.order-12]]). The two largest entries, $51$ at $32$ and $52$ at $48$, are at the only orders in the table divisible by $16$ apart from $16$ itself, where there are $14$. The lesson on orders 16 to 31 takes the counting further.
 
 *Far beyond the table.* The Small Groups Library, completed around 2000 to 2002, holds every group of order at most $2000$, except that the groups of order $1024$ were counted but are too many to store. As published with the library, there are $49{,}910{,}529{,}484$ groups of order at most $2000$, and $49{,}487{,}365{,}422$ of them have order $1024$. A recount by Burrell (2021) corrected the number of order $1024$ to $49{,}487{,}367{,}289$, which raises the total to $49{,}910{,}531{,}351$; the two figures move by the same $1{,}867$. On either count more than $99$ per cent of the groups of order at most $2000$ have order exactly $1024$ (about $99.2$ per cent), and all the other orders together contribute $423{,}164{,}062$ groups. When the library was built, $2048$ was the first order whose groups were left uncounted. These figures are reported, not checked by this library; the check script asserts only the arithmetic relating them.
 
@@ -297,7 +309,7 @@ The census is why the classification problem is open for finite groups in genera
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of $C_4 \times C_4$, $C_2 \times C_8$ and $C_{16}$, count the elements of each order. Are any two of the three groups isomorphic?
 
 <details>
@@ -317,7 +329,7 @@ The three rows differ (only $C_{16}$ has an element of order $16$, and only $C_2
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.02 form=prove marking=judged level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.02 form=prove marking=judged level=1 check=attacked,script -->
 **Exercise 2.** Decide whether $D_4$ and $Q_8$ are isomorphic, and prove your answer.
 
 <details>
@@ -339,7 +351,7 @@ A second invariant gives the same verdict: $Q_8$ has three cyclic subgroups of o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** For each rule below, say whether it is an isomorphism invariant on the family of all groups (in (d), on the family of subgroups of $S_4$). Give a proof or a witness.
 
 (a) $G \mapsto$ the order of $Z(G)$.
@@ -374,7 +386,7 @@ Throughout, $\varphi : G \to H$ is an isomorphism; $\varphi^{-1}$ is one too.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** The groups $S_3 \times C_2$ and $A_4$ both have order $12$ and neither is abelian. For each group compute (i) the order of the centre, (ii) the number of subgroups of order $6$, and (iii) the number of elements of order $6$. Which of the three invariants separate the two groups?
 
 <details>
@@ -382,7 +394,7 @@ Throughout, $\varphi : G \to H$ is an isomorphism; $\varphi^{-1}$ is one too.
 
 **Answer.** (i) $2$ and $1$. (ii) Three and none. (iii) $2$ and $0$. All three separate them.
 
-(i) In a direct product, $(a, b)$ commutes with everything exactly when $a$ commutes with everything in $S_3$ and $b$ with everything in $C_2$, so $Z(S_3 \times C_2) = Z(S_3) \times C_2$. Only the identity of $S_3$ commutes with every element (a transposition fails to commute with a $3$-cycle, and two different transpositions do not commute), so the centre is $\lbrace e \rbrace \times C_2$, of order $2$. In $A_4$, a product of two disjoint transpositions does not commute with every $3$-cycle: for example $(1\,2\,3)$ conjugates $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$. The same pair shows that the $3$-cycle $(1\,2\,3)$ does not commute with $(1\,2)(3\,4)$, and every $3$-cycle fails in the same way with a suitable product of two transpositions, by relabelling. So no element other than $e$ is central, and $Z(A_4) = \lbrace e \rbrace$.
+(i) In a direct product, $(a, b)$ commutes with everything exactly when $a$ commutes with everything in $S_3$ and $b$ with everything in $C_2$, so $Z(S_3 \times C_2) = Z(S_3) \times C_2$. Only the identity of $S_3$ commutes with every element (a transposition fails to commute with a $3$-cycle, and two different transpositions do not commute), so the centre is $\lbrace e \rbrace \times C_2$, of order $2$. In $A_4$, conjugation by $c = (1\,2\,3)$ sends a permutation that swaps $i$ and $j$ to one that swaps $c(i)$ and $c(j)$, so it sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, then $(1\,4)(2\,3)$ to $(2\,4)(3\,1) = (1\,3)(2\,4)$, then $(1\,3)(2\,4)$ to $(2\,1)(3\,4) = (1\,2)(3\,4)$: it permutes the three products of two disjoint transpositions cyclically and fixes none of them. So none of them commutes with $c$, and none is central. Now let $c'$ be any $3$-cycle; it fixes exactly one point $i$. Every product $t$ of two disjoint transpositions moves every point, so $t(i) \ne i$. If $c'$ commuted with $t$, then $c'(t(i)) = t(c'(i)) = t(i)$, so $c'$ would fix $t(i)$ as well as $i$, which a $3$-cycle does not. So no $3$-cycle is central either, and $Z(A_4) = \lbrace e \rbrace$.
 
 (ii) Write $C_2 = \lbrace e, z \rbrace$ and $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. A subgroup of order $6$ of $S_3 \times C_2$ has index $2$, so it contains every square, as in Proof A of [[grp.classification.eg-a4-not-d6]], and the squares are the elements $(a, e)$ with $a \in A_3$; so it contains $A_3 \times \lbrace e \rbrace$, and it is that subgroup together with one coset of it. The cosets other than $A_3 \times \lbrace e \rbrace$ itself are $A_3 \times \lbrace z \rbrace$, $(S_3 \setminus A_3) \times \lbrace e \rbrace$ and $(S_3 \setminus A_3) \times \lbrace z \rbrace$, and each gives a subgroup: $A_3 \times C_2$, $S_3 \times \lbrace e \rbrace$, and the set of $(a, e)$ with $a$ even together with $(a, z)$ with $a$ odd, which is the kernel of the homomorphism to $\lbrace 1, -1 \rbrace$ sending $(a, e)$ to the sign of $a$ and $(a, z)$ to minus the sign of $a$. So there are three. $A_4$ has none: this is shown in [[grp.classification.eg-a4-not-d6]].
 
@@ -394,7 +406,7 @@ Throughout, $\varphi : G \to H$ is an isomorphism; $\varphi^{-1}$ is one too.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.05 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.05 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 5.** Prove that $S_3 \times C_2 \cong D_6$.
 
 <details>
@@ -422,7 +434,7 @@ The map can be written out: $(\sigma, z^j) \mapsto \sigma' r^{3j}$, where $\sigm
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.06 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.06 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 6.** True or false: the additive groups $\mathbb{Z}$ and $\mathbb{Q}$ are isomorphic.
 
 <details>
@@ -430,7 +442,7 @@ The map can be written out: $(\sigma, z^j) \mapsto \sigma' r^{3j}$, where $\sigm
 
 **Answer.** False.
 
-Being cyclic is an isomorphism invariant: if $G = \langle g \rangle$ and $\varphi : G \to H$ is an isomorphism, every element of $H$ is $\varphi(g^k) = \varphi(g)^k$ for some $k$, so $H = \langle \varphi(g) \rangle$. $\mathbb{Z}$ is cyclic, generated by $1$. $\mathbb{Q}$ is not: suppose $\mathbb{Q}$ were generated by one element $x$. Then $x \ne 0$, since $\mathbb{Q} \ne \lbrace 0 \rbrace$, and $x/2$ would be an integer multiple $mx$ of $x$, so $m = 1/2$, which is not an integer. So $\mathbb{Z} \not\cong \mathbb{Q}$.
+Being cyclic is an isomorphism invariant. Let $G = \langle g \rangle$ and let $\varphi : G \to H$ be an isomorphism. First, $\varphi(g^k) = \varphi(g)^k$ for every integer $k$: for $k \ge 1$ this is in the proof of [[grp.classification.standard-invariants]]; for $k = 0$ both sides are $e$, since $\varphi(e) = e$; and for $k = -m$ with $m \ge 1$, $\varphi(g^{-1}) = \varphi(g)^{-1}$ because $\varphi(g)\varphi(g^{-1}) = \varphi(e) = e$, so $\varphi(g^{-m}) = \varphi((g^{-1})^m) = \varphi(g^{-1})^m = \varphi(g)^{-m}$. Since $\varphi$ is surjective, every element of $H$ is $\varphi(g^k) = \varphi(g)^k$ for some integer $k$, so $H = \langle \varphi(g) \rangle$. $\mathbb{Z}$ is cyclic, generated by $1$. $\mathbb{Q}$ is not: suppose $\mathbb{Q}$ were generated by one element $x$. Then $x \ne 0$, since $\mathbb{Q} \ne \lbrace 0 \rbrace$, and $x/2$ would be an integer multiple $mx$ of $x$, so $m = 1/2$, which is not an integer. So $\mathbb{Z} \not\cong \mathbb{Q}$.
 
 A second invariant: in $\mathbb{Q}$ every element is twice some element ($y = 2 \cdot (y/2)$), while in $\mathbb{Z}$ the element $1$ is not. The property "every element is a square", in multiplicative language, is defined from the operation alone, so it is carried across by an isomorphism.
 
@@ -440,7 +452,7 @@ A second invariant: in $\mathbb{Q}$ every element is twice some element ($y = 2 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.07 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.07 form=prove marking=judged level=3 check=attacked -->
 **Exercise 7.** Consider the additive groups $\mathbb{Q}$ and $\mathbb{Q} \times \mathbb{Q}$.
 
 (a) Show that they agree on all five invariants of [[grp.classification.standard-invariants]].
@@ -467,7 +479,7 @@ The moral: the counting invariants are designed for finite groups, and on infini
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims to prove that $S_3 \times C_2 \cong D_6$. Exactly one step is wrong. Which, and why? Is the conclusion true?
 
 > (1) Both groups have order $12$.
@@ -491,7 +503,7 @@ Agreement of invariants never proves isomorphism without a theorem saying that t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, put in the right order, prove that an isomorphism $\varphi : G \to H$ preserves the order of every element. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** That equation, $\varphi(g^k) = \varphi(e)$, holds if and only if $\varphi(g)^k = \varphi(e)$, because $\varphi(g^k) = \varphi(g)^k$ by repeated use of $\varphi(xy) = \varphi(x)\varphi(y)$.
@@ -518,7 +530,7 @@ Line D is a non-sequitur: two numbers that divide the same number need not be eq
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.10 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.10 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 10.** Supply the missing sentence in this proof that an isomorphism $\varphi : G \to H$ carries the centre of $G$ into the centre of $H$.
 
 > Let $z \in Z(G)$ and let $h \in H$. $\underline{\qquad\qquad}$ Then $\varphi(z) h = \varphi(z)\varphi(g) = \varphi(zg) = \varphi(gz) = \varphi(g)\varphi(z) = h \varphi(z)$. Since $h$ was arbitrary, $\varphi(z) \in Z(H)$.
@@ -536,8 +548,8 @@ The next line uses an element $g$ with $\varphi(g) = h$, and nothing so far prov
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.11 form=example-hunt marking=rule level=2 check=script -->
-**Exercise 11.** Find two groups of the same order, not isomorphic, with the same number of elements of order $2$ and with centres of the same order. Make the order as small as you can, and say why no smaller order works.
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.11 form=example-hunt marking=rule level=2 check=attacked,script -->
+**Exercise 11.** Find two groups of the same order, not isomorphic, with the same number of elements of order $2$ and with centres of the same order. Make the order as small as you can. If you know the lists of the groups of order at most $8$, say why no smaller order works.
 
 <details>
 <summary>Solution</summary>
@@ -546,7 +558,7 @@ The next line uses an element $g$ with $\varphi(g) = h$, and nothing so far prov
 
 *The example.* Both groups have order $9$ and are abelian, so each centre is the whole group, of order $9$. Neither has an element of order $2$, since $2$ does not divide $9$ ([[grp.cosets.lagrange]]). They are not isomorphic: $C_9$ has an element of order $9$, and every element $x$ of $C_3 \times C_3$ has $x^3 = e$.
 
-*Nothing smaller.* Use the lists of the groups of order at most $8$ ([[grp.classification.order-up-to-7]], [[grp.classification.order-8]]). Orders $1, 2, 3, 5, 7$ have one group each, so offer no pair. Order $4$: $C_4$ has one element of order $2$ and $V_4$ three. Order $6$: $C_6$ has one and $S_3$ three. Order $8$: the numbers are $1$ for $C_8$, $3$ for $C_4 \times C_2$, $7$ for $C_2 \times C_2 \times C_2$, $5$ for $D_4$ and $1$ for $Q_8$; the only pair that agrees is $C_8$ and $Q_8$, and their centres have orders $8$ and $2$.
+*Nothing smaller.* This part is a forward reference: it uses the lists of the groups of order at most $8$, which are proved later in this cluster ([[grp.classification.order-up-to-7]], [[grp.classification.order-8]]) and are not on this lesson's route. Orders $1, 2, 3, 5, 7$ have one group each, so offer no pair. Order $4$: $C_4$ has one element of order $2$ and $V_4$ three. Order $6$: $C_6$ has one and $S_3$ three. Order $8$: the numbers are $1$ for $C_8$, $3$ for $C_4 \times C_2$, $7$ for $C_2 \times C_2 \times C_2$, $5$ for $D_4$ and $1$ for $Q_8$; the only pair that agrees is $C_8$ and $Q_8$, and their centres have orders $8$ and $2$.
 
 **Techniques.** [[tech.search-the-small-groups-first]].
 
@@ -554,13 +566,21 @@ The next line uses an element $g$ with $\varphi(g) = h$, and nothing so far prov
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.12 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.12 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 12.** Find two finite groups that are not isomorphic but have, for every $d$, the same number of elements of order $d$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $C_4 \times C_4$ and $C_2 \times Q_8$, of order $16$.
+**Answer.** For example $C_4 \times C_4$ and $C_2 \times Q_8$, of order $16$. The answer is not unique.
+
+*Marking rule.* Accept any pair of finite groups that the answer shows to have, for every $d$, the same number of elements of order $d$, and shows not to be isomorphic. Among the groups of order $16$ the pairs that work are exactly the pairs taken from one of three classes, each class sharing one set of counts:
+
+- $C_4 \times C_4$, $C_2 \times Q_8$ and $C_4 \rtimes C_4 = \langle a, b \mid a^4 = b^4 = e,\ b a b^{-1} = a^{-1} \rangle$, with one element of order $1$, three of order $2$ and twelve of order $4$;
+- $C_8 \times C_2$ and the modular group $\langle a, b \mid a^8 = b^2 = e,\ b a b^{-1} = a^5 \rangle$, with $1$, $3$, $4$, $8$ elements of orders $1$, $2$, $4$, $8$;
+- $C_4 \times C_2 \times C_2$, the semidirect product $(C_2 \times C_2) \rtimes C_4$ in which a generator of $C_4$ swaps two generators of $C_2 \times C_2$, and the group generated by the $2 \times 2$ Pauli matrices, with $1$, $7$, $8$ elements of orders $1$, $2$, $4$.
+
+That makes seven pairs. In each class the first group is abelian and the others are not. That no other pair of order $16$ works rests on the count of $14$ groups of order $16$ reported in [[grp.classification.eg-census-of-small-groups]]: the check script builds fourteen groups of order $16$, shows that no two of them are isomorphic, so that on the reported count they are all the groups of order $16$, and computes their counts.
 
 *$C_4 \times C_4$.* Written additively, the elements with $2x = 0$ are the pairs with both coordinates in $\lbrace 0, 2 \rbrace$: four of them, so three of order $2$. Every element has $4x = 0$, so the remaining twelve have order $4$.
 
@@ -570,15 +590,15 @@ So both groups have one element of order $1$, three of order $2$ and twelve of o
 
 *How to find it.* For abelian groups the search is hopeless (Exercise 13 shows the counts determine a finite abelian group), so one of the two must be non-abelian. A non-abelian group with many elements of order $4$ and few of order $2$ suggests $Q_8$; multiplying by $C_2$ doubles the order and adds two elements of order $2$, giving the counts $1, 3, 12$, which match those of the abelian group $C_4 \times C_4$.
 
-*Smallest.* No pair of smaller order exists: the $28$ groups of order at most $15$ ([[grp.classification.order-up-to-15]]) have pairwise different order statistics within each order. The check script verifies this on the list.
+*Smallest.* A forward reference: no pair of smaller order exists, because the $28$ groups of order at most $15$, listed later in this cluster ([[grp.classification.order-up-to-15]]), have pairwise different order statistics within each order. The check script verifies this on the list.
 
 **Techniques.** [[tech.search-the-small-groups-first]], [[tech.count-elements-by-order]].
 
-**Where else.** This pair is the witness for [[grp.classification.false-order-statistics-complete]]. There is a third group of order $16$ with the same counts, the semidirect product $C_4 \rtimes C_4$ with one factor inverting the other; it is non-abelian like $C_2 \times Q_8$, with a centre of order $4$ like it, and the number of subgroups of order $8$ (seven in $C_2 \times Q_8$, three in $C_4 \rtimes C_4$) is one invariant that separates those two. The groups of order $16$ are listed in the lesson on orders 16 to 31.
+**Where else.** This pair is the witness for [[grp.classification.false-order-statistics-complete]]. The third group with the same counts, $C_4 \rtimes C_4$, is non-abelian like $C_2 \times Q_8$, with a centre of order $4$ like it, and the number of subgroups of order $8$ (seven in $C_2 \times Q_8$, three in $C_4 \rtimes C_4$) is one invariant that separates those two. The groups of order $16$ are listed in the lesson on orders 16 to 31.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.13 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.13 form=true-false marking=rule level=3 check=attacked -->
 **Exercise 13.** True or false? Give a proof or a witness.
 
 (a) Two finite abelian groups with the same number of elements of each order are isomorphic.
@@ -609,7 +629,7 @@ For example, the five abelian groups of order $16$, $C_{16}$, $C_8 \times C_2$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.14 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.14 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 14.** (a) Show that if $G \cong H$ then $\mathrm{Aut}(G) \cong \mathrm{Aut}(H)$, so that the isomorphism class of the automorphism group is an isomorphism invariant.
 (b) Use it to show again that $C_4 \not\cong V_4$.
 
@@ -630,7 +650,7 @@ The automorphism groups have orders $2$ and $6$, so they are not isomorphic, and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.** Fix a prime $p$. Find an invariant with exactly two values that is complete on the family of groups of order $p^2$, and prove that it is complete.
 
 <details>
@@ -652,7 +672,7 @@ The rule is an invariant by [[grp.classification.standard-invariants]], part 3. 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.what-classifying-means.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** For a finite group $G$ let $c(G)$ be the number of cyclic subgroups of $G$.
 
 (a) Compute $c(C_n)$ for $n \le 12$. Is $c$ a complete invariant on finite cyclic groups?
@@ -665,7 +685,7 @@ The rule is an invariant by [[grp.classification.standard-invariants]], part 3. 
 
 (a) A cyclic group of order $n$ has exactly one subgroup of each order dividing $n$, and all of them are cyclic ([[grp.foundations.subgroups-of-cyclic]]). So $c(C_n)$ is the number of divisors of $n$: for $n = 1, \dots, 12$ it is $1, 2, 2, 3, 2, 4, 2, 4, 3, 4, 2, 6$. It is not complete on cyclic groups: $c(C_2) = c(C_3) = 2$.
 
-(b) $c(C_8) = 4$ (divisors $1, 2, 4, 8$). For the others, count subgroups $\langle x \rangle$ by the order of $x$, using (c) below or directly: $C_4 \times C_2$ has $1 + 3 + 2 = 6$ (the trivial subgroup, three of order $2$, two of order $4$); $C_2 \times C_2 \times C_2$ has $1 + 7 = 8$; $D_4$ has $1 + 5 + 1 = 7$; $Q_8$ has $1 + 1 + 3 = 5$. The five values $4, 6, 8, 7, 5$ are different, so on the groups of order $8$ the invariant $c$ is complete.
+(b) $c(C_8) = 4$ (divisors $1, 2, 4, 8$). For the others, count subgroups $\langle x \rangle$ by the order of $x$, using (c) below or directly: $C_4 \times C_2$ has $1 + 3 + 2 = 6$ (the trivial subgroup, three of order $2$, two of order $4$); $C_2 \times C_2 \times C_2$ has $1 + 7 = 8$; $D_4$ has $1 + 5 + 1 = 7$; $Q_8$ has $1 + 1 + 3 = 5$. The five values $4, 6, 8, 7, 5$ are different, so $c$ separates these five groups. That makes $c$ complete on the groups of order $8$ once these five are known to be all of them, which is proved later in this cluster ([[grp.classification.order-8]]); this step is a forward reference.
 
 (c) *Claim.* $c(G) = \sum_d N_d / \varphi(d)$, where $N_d$ is the number of elements of order $d$ and $\varphi$ is Euler's function.
 
@@ -673,7 +693,7 @@ The rule is an invariant by [[grp.classification.standard-invariants]], part 3. 
 
 So $c$ is determined by the order statistics, and two groups with the same order statistics have the same $c$.
 
-(d) No. On the groups of order $12$, by (c): $C_{12}$ has $c = 6$; $C_6 \times C_2$ has $1 + 3 + 1 + 3 = 8$ (orders $1, 2, 3, 6$, with $1, 3, 2, 6$ elements); $A_4$ has $1 + 3 + 4 = 8$ (orders $1, 2, 3$, with $1, 3, 8$ elements); $D_6$ has $1 + 7 + 1 + 1 = 10$; and $\mathrm{Dic}_3$, the dicyclic group of order $12$ ([[grp.zoo.dic3]]), with $1, 1, 2, 6, 2$ elements of orders $1, 2, 3, 4, 6$, has $1 + 1 + 1 + 3 + 1 = 7$. So $C_6 \times C_2$ and $A_4$ share $c = 8$ while their order statistics differ: $c$ is strictly weaker than the order statistics.
+(d) No. On the groups of order $12$, by (c): $C_{12}$ has $c = 6$; $C_6 \times C_2$ has $1 + 3 + 1 + 3 = 8$ (orders $1, 2, 3, 6$, with $1, 3, 2, 6$ elements); $A_4$ has $1 + 3 + 4 = 8$ (orders $1, 2, 3$, with $1, 3, 8$ elements); $D_6$ has $1 + 7 + 1 + 1 = 10$; and $\mathrm{Dic}_3$, the dicyclic group of order $12$ ([[grp.zoo.dic3]]), with $1, 1, 2, 6, 2$ elements of orders $1, 2, 3, 4, 6$, has $1 + 1 + 1 + 3 + 1 = 7$. So $C_6 \times C_2$ and $A_4$ share $c = 8$ while their order statistics differ: $c$ is strictly weaker than the order statistics. (That these five are all the groups of order $12$ is proved later in this cluster, [[grp.classification.order-12]]; the answer does not need it, since the one pair $C_6 \times C_2$, $A_4$ settles (d).)
 
 *What else a reader might find.* (c) explains (b): on a family where the order statistics separate the groups, $c$ may or may not, depending on whether the sums $\sum N_d/\varphi(d)$ happen to collide. A reader might also compare $c$ with the total number of subgroups, which is not determined by the order statistics.
 
@@ -720,10 +740,20 @@ Exercise 8 uses none of these techniques; its solution says so and says what it 
 - **What it is the same idea as.** The rank of a free group is a complete invariant on free groups ([[grp.free.rank]]), as the order is on cyclic groups; in both cases one number determines the group.
 - **What uses it.** Every classification in this cluster proves distinctness with the invariants of [[grp.classification.standard-invariants]]: the five groups of order $8$ ([[grp.classification.order-8]]), the five of order $12$ ([[grp.classification.order-12]]), the full list up to order $15$ ([[grp.classification.order-up-to-15]]) and the four of order $30$ ([[grp.classification.order-30]]).
 - **What illuminates the classification problem.** The structure theorem for finite abelian groups ([[grp.abelian.finite-structure]]) solves it for finite abelian groups, with the multiset of prime power orders of the cyclic factors as complete invariant; Exercise 13 shows that the order statistics are an equivalent complete invariant there.
+- **Forward references.** This is the first lesson of the route, so the lists of small groups come later. The remarks that a witness is the smallest possible rest on them and are marked in the text as forward references; no proof or solution on this lesson's route uses them. The list of the groups of order at most $7$ ([[grp.classification.order-up-to-7]]) shows that order $8$ is the smallest order for [[grp.classification.false-agreeing-invariants-isomorphic]]; the list of order $8$ ([[grp.classification.order-8]]) is the family of [[grp.classification.false-involutions-complete-on-order-8]] and is run through in Exercises 11 and 16(b); the list up to order $15$ ([[grp.classification.order-up-to-15]]) shows that order $16$ is the smallest order for [[grp.classification.false-order-statistics-complete]] and that $A_4$ is the smallest group without a subgroup of some order dividing its order.
 - **What it is easily confused with.** "Equal invariants" and "isomorphic". Each of the four false statements is a version of that confusion, and the last one, [[grp.classification.false-order-statistics-complete]], contrasts with Exercise 13: the order statistics are complete on finite abelian groups and not on finite groups.
 
 ## Check record
 
-**Attack.** Not yet attacked. No second agent has re-derived the proofs or solutions, so no unit is marked `attacked`, and no objections have been raised.
+**Attack (2026-12-04).** A second agent examined every unit, recomputed every concrete claim (all correct, including the census table and the figures of the Small Groups Library) and raised eight objections: one error, two gaps, one unclear point and four nits. All eight were accepted after re-deriving the mathematics, and all are resolved; every unit is now marked `attacked`.
 
-**Script.** `checks/invariants.py` builds each group it needs as a multiplication table (cyclic groups, direct products, dihedral and dicyclic groups by their normal forms, $S_3$, $S_4$ and $A_4$ as permutations, $C_4 \rtimes C_4$), checks that each table is a group, and computes every invariant from the table. It asserts: the map and the counts of the opening pair; that $V_4$ is not cyclic; every entry of the table of invariants, and the kinds of the subgroups of order $4$; for $A_4$ and $D_6$ the order statistics, the subgroups of order $6$ (none in $A_4$, three in $D_6$, the rotations among them), the facts used in both proofs that $A_4$ has none, the centres, and that $A_4$ is the only group of order at most $15$ lacking a subgroup of some order dividing its order; the witnesses of the four false statements, including that the order statistics separate any two of the $28$ groups of order at most $15$ that have the same order; the answers to Exercises 1, 2, 3 (the witnesses in (b) and (d) and the counts in (e)), 4, 5 (by an explicit search for an isomorphism, and the subgroups $H$ and $K$), 8 (the counts in steps (3) and (4), and the witness $C_9$, $C_3 \times C_3$), 11 (over every order up to $15$), 12 (with the centres and the subgroups of order $8$ of $C_2 \times Q_8$ and $C_4 \rtimes C_4$), 14 and 16. It asserts instances only, which do not earn the mark `script`: Exercise 13 for the five abelian groups of order $16$, Exercise 15 for $p = 2, 3$. For the census it asserts that the table in this file equals the list it holds, that the list agrees with each theorem named in the unit (prime orders, $p^2$, $pq$, $p^3$, $2p$), the totals $28$ and $93$, and the arithmetic relating the published and corrected counts of the Small Groups Library (the difference $1{,}867$ and the share above $99$ per cent on both counts). The values themselves are reported from the library and not checked, so the census unit is marked `check=none`.
+1. [[grp.classification.false-involutions-complete-on-order-8]], *error.* "A count that is almost complete on a family proves isomorphism for no pair" is false: once the list of the groups of order $8$ is known, two groups of order $8$ with $3$, $5$ or $7$ elements of order $2$ are isomorphic. *Fixed:* the sentence now says that equal values prove isomorphism only for values no two classes share, and only once the list of the family is known, and gives the values $3$, $5$, $7$ as the case where they do.
+2. Front matter `assumes`; [[grp.classification.false-agreeing-invariants-isomorphic]], [[grp.classification.false-involutions-complete-on-order-8]], Exercises 11 and 16, *gap.* Exercise 11 and two false statements cite [[grp.classification.order-up-to-7]] and [[grp.classification.order-8]], which were not assumed; the reason given for assuming [[grp.classification.order-up-to-15]] did not match the solution of Exercise 11; Exercise 16(d) uses [[grp.zoo.dic3]], not assumed; and the assumed classification lessons themselves use [[grp.classification.standard-invariants]], a prerequisite cycle. *Fixed* by the second remedy offered: since this is the first lesson of the route, every remark that a witness is the smallest possible, and every claim that a list of groups of one order is complete, is now marked in the text as a forward reference that the lesson does not use, and recorded as an `illuminates` connection from the later lesson to the unit concerned. [[grp.classification.order-up-to-15]] is removed from `assumes`, and [[grp.zoo.dic3]] is added. Exercise 11 now asks for the minimality argument only from a reader who knows the lists of the groups of order at most $8$; Exercise 16(b) says that completeness on order $8$ needs the list; Exercise 16(d) notes that its answer needs only one pair. The same treatment is given to the remark that $A_4$ is the smallest witness against the converse of Lagrange's theorem in [[grp.classification.eg-a4-not-d6]], and the Connections section has a new item on forward references.
+3. [[grp.classification.false-agreeing-invariants-isomorphic]], *nit.* "Below order $8$ it holds vacuously" is wrong, since pairs of non-abelian groups of order $6$ exist. *Fixed:* below order $8$ the statement holds because any two non-abelian groups of order less than $8$ have order $6$ and are both isomorphic to $S_3$ (a forward reference).
+4. [[x.grp.classification.what-classifying-means.06]], *gap.* The proof that being cyclic is an invariant uses $\varphi(g^k) = \varphi(g)^k$ for all integers $k$, but the proof of the standard invariants gives it only for $k \ge 1$. *Fixed:* the solution now proves the cases $k = 0$ and $k < 0$ from $\varphi(e) = e$ and $\varphi(g^{-1}) = \varphi(g)^{-1}$.
+5. [[grp.classification.eg-a4-not-d6]], Proof B, *nit.* "The four elements of order $3$ in $H$ form two subgroups" needs that each lies in $H$ with its inverse. *Fixed:* the proof now says that an element $x$ of order $3$ in $H$ gives $\langle x \rangle = \lbrace e, x, x^{-1} \rbrace \subseteq H$, so the four elements fall into two inverse pairs, each making a subgroup of order $3$ inside $H$.
+6. [[x.grp.classification.what-classifying-means.04]], part (i), *nit.* "By relabelling" is vague. *Fixed:* the solution shows that conjugation by $(1\,2\,3)$ permutes the three products of two disjoint transpositions cyclically, and that a $3$-cycle commuting with such a product $t$ would fix $t(i)$ as well as its fixed point $i$. The script asserts both facts.
+7. [[x.grp.classification.what-classifying-means.12]], *unclear.* The exercise is marked by rule but its answer is not unique. *Fixed:* the solution states the marking rule (accept any pair shown to have equal order statistics and shown not to be isomorphic) and lists the three classes of groups of order $16$ with equal order statistics, seven pairs in all. The script builds fourteen pairwise non-isomorphic groups of order $16$ and asserts these classes.
+8. Check record against front matter, *nit.* *Fixed* by this update: `checks.attack` records eight objections, none open, and the unit markers say `attacked`.
+
+**Script.** `checks/invariants.py` builds each group it needs as a multiplication table (cyclic groups, direct products, dihedral and dicyclic groups by their normal forms, $S_3$, $S_4$ and $A_4$ as permutations, $C_4 \rtimes C_4$), checks that each table is a group, and computes every invariant from the table. It asserts: the map and the counts of the opening pair; that $V_4$ is not cyclic; every entry of the table of invariants, and the kinds of the subgroups of order $4$; for $A_4$ and $D_6$ the order statistics, the subgroups of order $6$ (none in $A_4$, three in $D_6$, the rotations among them), the facts used in both proofs that $A_4$ has none, the centres, and that $A_4$ is the only group of order at most $15$ lacking a subgroup of some order dividing its order; the witnesses of the four false statements, including that the order statistics separate any two of the $28$ groups of order at most $15$ that have the same order; the answers to Exercises 1, 2, 3 (the witnesses in (b) and (d) and the counts in (e)), 4 (with the conjugation by $(1\,2\,3)$ and the failure of every $3$-cycle to commute with every product of two disjoint transpositions), 5 (by an explicit search for an isomorphism, and the subgroups $H$ and $K$), 8 (the counts in steps (3) and (4), and the witness $C_9$, $C_3 \times C_3$), 11 (over every order up to $15$), 12 (with the centres and the subgroups of order $8$ of $C_2 \times Q_8$ and $C_4 \rtimes C_4$, and, for the marking rule, fourteen pairwise non-isomorphic groups of order $16$, built as products, as metacyclic groups by normal forms, as $(C_2 \times C_2) \rtimes C_4$ and as the Pauli matrices, with their three classes of equal order statistics and the one abelian group in each), 14 and 16. It asserts instances only, which do not earn the mark `script`: Exercise 13 for the five abelian groups of order $16$, Exercise 15 for $p = 2, 3$. For the census it asserts that the table in this file equals the list it holds, that the list agrees with each theorem named in the unit (prime orders, $p^2$, $pq$, $p^3$, $2p$), the totals $28$ and $93$, and the arithmetic relating the published and corrected counts of the Small Groups Library (the difference $1{,}867$ and the share above $99$ per cent on both counts). The values themselves are reported from the library and not checked, so the census unit is not marked `script`.

@@ -8,8 +8,9 @@ directory: lessons/groups/classification/
 
 notes:
   route: >
-    Twelve lessons. Lessons 1 to 6 carry every item of the must-cover list and are to be
-    written first (1 to 4 in the first batch, 5 to 8 in the second, 9 to 12 in the third).
+    Twelve lessons, the upper end of what was asked: the eight anchors, the split of
+    order 12 and the mixed sheet leave no honest merge among the first seven. Lessons 1 to
+    6 carry every item of the must-cover list and are to be written first (1 to 4 in the first batch, 5 to 8 in the second, 9 to 12 in the third).
     Lessons 8 to 11 carry the more ambitious scope. If only eleven can be written, drop
     lesson 10 as a file and move its table of orders 16 to 31 into lesson 7 as one example
     unit; lesson 10 carries no must-cover item and owns no anchor.
@@ -320,8 +321,8 @@ route:
         gist: "Every non-abelian group of order 8 is a semidirect product of a subgroup of order 4 by a subgroup of order 2."
         smallest_witness: "Q_8: its only involution lies in every subgroup of order 4."
       - id: grp.classification.false-b-squared-is-a
-        gist: "In the quaternion branch b^2 can be a or a^3."
-        smallest_witness: "No group at all: b^2 = a would give b order 8. Shows the step of the proof that rules it out."
+        gist: "There is a group of order 8 with a of order 4, b outside <a>, b a b^-1 = a^3 and b^2 = a."
+        smallest_witness: "No such group: b commutes with b^2 = a, so b a b^-1 = a. Recorded because it is the step of the proof that leaves only b^2 = e and b^2 = a^2."
     opening_pair:
       id: grp.classification.pair-d4-and-q8
       cases:
@@ -483,7 +484,7 @@ route:
     false_statements:
       - id: grp.classification.false-inverted-cyclic-is-dihedral
         gist: "A group of order 2n with a cyclic normal subgroup of order n and an outside element that inverts it is D_n."
-        smallest_witness: "Q_8 for n = 4; for this lesson Dic_3 with n = 6. The tempting proof forgets that the outside element need not have order 2."
+        smallest_witness: "C_4 for n = 2, where inverting does nothing; Q_8 for n = 4 is the first with n > 2 (for n = 3 the statement holds); in this lesson Dic_3 with n = 6. The tempting proof forgets that the outside element need not have order 2."
       - id: grp.classification.false-s3-times-c2-is-new
         gist: "S_3 x C_2 is a sixth group of order 12."
         smallest_witness: "It is D_6."
@@ -755,7 +756,7 @@ route:
     exercise_ideas:
       - "compute: list the groups of orders 44 and 52 with the action that defines each."
       - "Separate the three non-abelian groups of order 20 by two invariants; do the same for the three non-abelian groups of order 18."
-      - "compute: name among the five groups of order 20 the maps x -> ux + v on F_5, its subgroup with u = 1 or -1 extended by a central involution, and the symmetry group of a regular decagon (uncued: grp.zoo.f20, tech.realise-inside-a-concrete-group)."
+      - "compute: name among the five groups of order 20 the group of maps x -> ux + v on F_5 and the symmetry group of a regular decagon (uncued: grp.zoo.f20, tech.realise-inside-a-concrete-group)."
       - "true-false: for p = 1 mod 4 the two faithful actions of C_4 on C_p give different groups."
       - "Every group of order 45 and of order 99 is abelian (uncued: grp.sylow.counting, grp.products.internal-direct-product)."
       - "example-hunt: a non-abelian group of order 75, or a proof that none exists (uncued: grp.linear.order-of-gl, grp.actions.cauchy)."
@@ -836,8 +837,8 @@ route:
       - "find-flaw: a counting argument for order 30 that counts some elements twice."
       - "No group of order 90 or 150 is simple (uncued within the sheet: the index 2 theorem)."
       - "Solve t^2 = 1 mod 15 and mod 21 and match each solution with a group (uncued: grp.products.crt, grp.homs.aut-of-cyclic)."
-      - "A group of order 2m, m odd, has exactly one conjugacy class of involutions if and only if ...: explore with D_m, C_2m and the groups of order 18 and 30."
-      - "Is S_3 x C_5 isomorphic to D_15? Is D_3 x D_5 a group of order 30?"
+      - "explore: in a group of order 2m with m odd, when do the involutions form a single conjugacy class? Test on D_m, C_2m and the groups of orders 18 and 30 (uncued: grp.sylow.conjugacy)."
+      - "Is S_3 x C_5 isomorphic to D_15? Is C_3 x D_5 isomorphic to C_5 x S_3?"
       - "order-lines: the proof that an involution is an odd permutation in the regular representation when m is odd."
       - "explore (level 4): the groups of order 42."
 
@@ -866,9 +867,9 @@ route:
       - id: grp.classification.eg-table-16-to-31
         gist: "The table: for each order from 16 to 31 the groups, the lesson or cluster that proves the list complete, and for 16 and 24 the list with a model of each group and an honest statement of what is not proved."
       - id: grp.classification.eg-order-16-families
-        gist: "The 14 groups of order 16 sorted by how they arise: 5 abelian, 4 products of C_2 with nothing new but D_4 and Q_8, and the rest with a cyclic subgroup of index 2 or as C_4 acting on C_4 or on V_4."
+        gist: "The 14 groups of order 16 sorted by how they arise: 5 abelian; C_2 x D_4 and C_2 x Q_8; four with a cyclic subgroup of index 2 (D_8, the generalised quaternion group, the semidihedral group, the modular group); and three more (C_4 x| C_4, a semidirect product of C_4 x C_2 by C_2, the central product of C_4 with D_4). List from memory: the writer checks it against the pgroups cluster."
       - id: grp.classification.eg-order-24-families
-        gist: "The 15 groups of order 24: 3 abelian, products of C_2 with the groups of order 12 and of C_3 with the groups of order 8, and the ones that are not products (S_4, SL_2(F_3), D_12, Dic_6 and the rest)."
+        gist: "The 15 groups of order 24: 3 abelian; the products C_2 x A_4, C_2 x D_6, C_2 x Dic_3, C_3 x D_4, C_3 x Q_8, C_4 x S_3; and six that are not direct products of proper subgroups (S_4, SL_2(F_3), D_12, Dic_6, C_3 x| C_8, C_3 x| D_4). List from memory: the writer checks it, and the unit says that completeness is not proved here."
       - id: grp.classification.eg-why-powers-of-two
         gist: "Why prime powers, and powers of 2 most of all, dominate the census of lesson 1: a prime-power order allows long chains of central extensions with a choice at every step; stated with the known growth rate as a quoted fact, not proved."
     false_statements:
@@ -948,13 +949,12 @@ route:
       - id: grp.classification.false-unforced-means-simple
         gist: "If the Sylow congruences allow n_p > 1 for every prime p dividing n, there is a simple group of order n."
         smallest_witness: "n = 12: n_2 = 3 and n_3 = 4 are both allowed, and no group of order 12 is simple."
-      - id: grp.classification.false-every-group-of-order-60-simple
-        gist: "Every group of order 60 without a normal Sylow 5-subgroup is simple."
-        smallest_witness: "C_5-free check: A_4 x C_5 has a normal Sylow 5-subgroup, so use S_3 x D_5 or the correct witness the writer finds by script; if none exists, record the statement as true and move it to Statements."
-        note: "Writer must settle this by script before using it. A group of order 60 with six Sylow 5-subgroups is simple, so this statement is in fact true: keep it as a true-false exercise, not as a false statement."
-      - id: grp.classification.false-simple-order-divisible-by-many-primes
-        gist: "A non-abelian simple group has order divisible by at least four primes, or: by 5."
-        smallest_witness: "Order 168 = 8 x 3 x 7 is not divisible by 5; orders 60 and 168 have only three prime divisors."
+      - id: grp.classification.false-filters-suffice
+        gist: "If n is neither a prime power nor twice an odd number, and for every prime p some value n_p > 1 allowed by the Sylow congruences has n dividing n_p!/2, then there is a simple group of order n."
+        smallest_witness: "n = 56: seven Sylow 2-subgroups and eight Sylow 7-subgroups pass every arithmetic filter, and a count of elements shows that no group of order 56 is simple. To be confirmed as smallest by checks/simple_sieve.py."
+      - id: grp.classification.false-simple-order-divisible-by-5
+        gist: "The order of a non-abelian simple group is divisible by 5."
+        smallest_witness: "Order 168 = 8 x 3 x 7, the next order of a simple group after 60."
     opening_pair:
       id: grp.classification.pair-order-84-and-order-72
       cases:

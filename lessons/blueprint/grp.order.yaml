@@ -238,3 +238,117 @@ route:
       - "example hunt: a group whose proper non-trivial subgroups form an antichain with more than one element; a poset in which every element is both maximal and minimal"
       - "explore: the poset of conjugacy classes of subgroups of S_3, D_4, A_4 and S_4 (for S_4 there are eleven classes); is it determined by the orders of the subgroups?"
     techniques: [tech.dualise, tech.climb-to-a-maximal-element, tech.read-the-hasse-diagram, tech.check-well-definedness, tech.double-inclusion]
+
+  - slug: order-isomorphism
+    title: Order-preserving maps and order isomorphisms
+    hard: false
+    assumes: [grp.order.poset, grp.order.supremum, grp.order.covering-and-hasse, grp.order.image-and-preimage, grp.foundations.order-of-element, grp.foundations.subgroups-of-cyclic, grp.homs.homomorphism, grp.homs.correspondence]
+    pair: "The subgroups of C_12 under inclusion beside the divisors of 12 under divisibility: matching each divisor d with the subgroup of order d carries one Hasse diagram onto the other."
+    statements:
+      - {id: grp.order.order-preserving-map, kind: definition, gist: "a map of posets is order-preserving if x <= y implies f(x) <= f(y), order-reversing if it implies f(y) <= f(x), and an order embedding if x <= y iff f(x) <= f(y)"}
+      - {id: grp.order.order-isomorphism, kind: theorem, gist: "an order isomorphism is a bijection that preserves order in both directions; equivalently a surjective order embedding; equivalently an order-preserving map with an order-preserving two-sided inverse"}
+      - {id: grp.order.isomorphism-invariants, kind: theorem, gist: "an order isomorphism preserves and reflects every existing supremum and infimum, maximal and greatest elements, covers, chains and antichains"}
+      - {id: grp.order.finite-monotone-bijection, kind: theorem, gist: "an order-preserving bijection from a finite poset onto itself is an order isomorphism"}
+      - {id: grp.order.down-set-embedding, kind: theorem, gist: "sending x to its principal down-set is an order embedding of any poset into the subsets of itself; every poset is isomorphic to a family of sets ordered by inclusion"}
+      - {id: grp.order.subgroups-of-cyclic-as-divisors, kind: theorem, gist: "d -> the subgroup of order d is an order isomorphism from the divisors of n under divisibility to the subgroups of C_n; n -> nZ is an order-reversing bijection from (N, |), with 0 included, to the subgroups of Z"}
+      - {id: grp.order.maps-induced-on-subgroups, kind: theorem, gist: "a homomorphism f: G -> H gives order-preserving maps 'image' and 'preimage' between the subgroup posets, with f(A) <= B iff A <= f^-1(B); a group isomorphism gives an order isomorphism of subgroup posets, and conjugation by g an automorphism of the subgroup poset of G"}
+    proofs:
+      - {of: grp.order.order-isomorphism, slug: proof-embedding-is-injective, idea: "an order embedding is injective by antisymmetry, and its inverse on the image preserves order because the embedding reflects it"}
+      - {of: grp.order.isomorphism-invariants, slug: proof-transport-the-defining-property, idea: "each notion is defined from the order alone, so apply the isomorphism to the definition and its inverse to the converse"}
+      - {of: grp.order.finite-monotone-bijection, slug: proof-inverse-is-a-power, idea: "a permutation of a finite set has finite order k, so its inverse is its (k-1)-th power, a composite of order-preserving maps"}
+      - {of: grp.order.finite-monotone-bijection, slug: proof-count-comparable-pairs, idea: "the map sends the finite set of comparable pairs injectively into itself, hence onto it, so every comparable pair of values comes from a comparable pair"}
+      - {of: grp.order.down-set-embedding, slug: proof-membership-is-the-order, idea: "x <= y iff x lies in the down-set of y, iff the down-set of x lies in that of y by transitivity and reflexivity"}
+      - {of: grp.order.subgroups-of-cyclic-as-divisors, slug: proof-one-subgroup-of-each-order, idea: "C_n has exactly one subgroup of each order d dividing n, and the subgroup of order d lies in the subgroup of order d' iff d divides d'"}
+      - {of: grp.order.subgroups-of-cyclic-as-divisors, slug: proof-pull-back-from-the-integers, idea: "the subgroups of Z/n are the subgroups mZ of Z that contain nZ, and mZ contains nZ iff m divides n; then pass from m to n/m"}
+      - {of: grp.order.maps-induced-on-subgroups, slug: proof-image-below-iff-below-preimage, idea: "f(A) lies in B iff every element of A lands in B iff A lies in f^-1(B); monotonicity of both maps is read off from this one equivalence"}
+    false_statements:
+      - {id: grp.order.false-monotone-bijection-is-isomorphism, gist: "an order-preserving bijection is an order isomorphism", witness: "the identity map from the two-element antichain to the two-element chain"}
+      - {id: grp.order.false-monotone-self-bijection-infinite, gist: "an order-preserving bijection from a poset onto itself is an order isomorphism", witness: "Z ordered by: m below n iff m = n or 0 <= m <= n, so that the negative integers are isolated; n -> n+1 is an order-preserving bijection, but its inverse sends the comparable pair 0, 1 to the incomparable pair -1, 0"}
+      - {id: grp.order.false-subgroup-poset-determines-group, gist: "groups with isomorphic subgroup posets are isomorphic", witness: "C_2 and C_3 (two-element chains); S_3 and C_3 x C_3 (a bottom, four atoms, a top); of equal order, C_8 x C_2 and the non-abelian group <a, b | a^8, b^2, bab^-1 = a^5> of order 16, and 16 is the smallest order at which this happens"}
+      - {id: grp.order.false-lattice-isomorphism-keeps-normality, gist: "an order isomorphism between subgroup posets carries normal subgroups to normal subgroups and preserves orders", witness: "any isomorphism from the subgroups of S_3 to those of C_3 x C_3 sends a non-normal subgroup of order 2 to a normal subgroup of order 3"}
+      - {id: grp.order.false-image-preserves-intersections, gist: "the image map on subgroups preserves intersections, and the preimage map preserves joins", witness: "V_4 = {e, a, b, ab} -> V_4/<ab>: <a> and <b> meet trivially and have the same image of order 2; the inclusion <ab> -> V_4: the preimages of <a> and of <b> are trivial and the preimage of their join is <ab>"}
+      - {id: grp.order.false-normaliser-is-monotone, gist: "H -> N_G(H) is order-preserving on subgroups", witness: "S_3: the trivial subgroup lies in <(1 2)>, but its normaliser S_3 does not lie in the normaliser <(1 2)> of <(1 2)>"}
+    examples:
+      - "the subgroups of C_12 and the divisors of 12; the subgroups of C_18 have the same diagram, and those of C_30 do not"
+      - "d -> n/d on the divisors of n, and complement on the subsets of a set: order-reversing bijections"
+      - "the subgroups of S_3 against those of C_3 x C_3, drawn side by side"
+      - "conjugation by (1 2 3) permuting the three subgroups of order 2 in S_3"
+      - "the subgroups of D_4 that contain the centre, matched with the subgroups of D_4/Z(D_4)"
+      - "non-example: n -> 2n on (N, <=) is an order embedding and not an isomorphism; on (N, |) it is an embedding too"
+      - "centraliser as an order-reversing map on subgroups"
+      - "the order-preserving bijections of (Z, <=) are the translations, a group isomorphic to Z"
+    exercise_themes:
+      - "classify given maps as order-preserving, order-reversing, embedding or isomorphism: n -> n+1 and n -> 2n on (N, <=) and on (N, |); d -> n/d; complement; H -> gHg^-1; H -> H cap K; H -> HN; H -> C_G(H); H -> N_G(H); H -> the core of H; H -> the normal closure of H"
+      - "count order-preserving maps between small chains (they are multisets), and the automorphisms of small posets; the automorphism group of the subsets of an n-set is S_n; that of a finite chain is trivial"
+      - "prove: an order embedding is injective; composites and inverses of isomorphisms are isomorphisms; a bijection is an isomorphism iff it and its inverse preserve order"
+      - "list the posets with three elements up to isomorphism and prove the list complete; do the same with four elements"
+      - "separate posets by invariants: numbers of maximal elements, of covers, of comparable pairs, height and width; apply to the subgroup posets of the five groups of order 8"
+      - "the theorem on finite posets and the witness on Z; find the flaw in a proof that drops finiteness"
+      - "subgroups of C_n as divisors: draw the poset for n = 12, 16, 30, 36; show the subgroup posets of C_m and C_n are isomorphic iff the exponents in the prime factorisations of m and n form the same multiset"
+      - "subgroups of Z: aZ + bZ = gcd(a, b)Z and aZ cap bZ = lcm(a, b)Z, read as an order-reversing isomorphism that exchanges suprema and infima"
+      - "the correspondence theorem as an order isomorphism onto an interval: draw the subgroups of D_4/Z(D_4) and of Z/12 inside those of D_4 and of Z; count the subgroups of G that contain N"
+      - "a group isomorphism induces an isomorphism of subgroup posets: use it to tell apart D_4 and Q_8, and C_4 x C_2 and C_2 x C_2 x C_2"
+      - "the converse fails: verify the witnesses of orders 2 and 3, 6 and 9, and 16; decide which properties of S_3 (order, abelian, a normal subgroup of order 3) the poset cannot see"
+      - "image and preimage: prove the adjunction f(A) <= B iff A <= f^-1(B); decide which of the two maps preserves intersections and which preserves joins, with witnesses for the failures"
+      - "represent a given poset as a family of sets; embed the divisors of n in a product of chains"
+      - "self-duality: the subgroup posets of C_n, V_4 and S_3 are self-dual; those of D_4 and Q_8 are not, and 8 is the smallest order at which this happens"
+      - "the action of Aut(G) on the subgroup poset: the kernel for C_n; the image for V_4 and for S_3; an automorphism of the subgroup poset of C_6 that no automorphism of C_6 induces"
+      - "explore: which finite groups have a subgroup poset with a bottom, a top and n pairwise incomparable elements between? show that n - 1 must be prime or n at most 2, so n = 7 never occurs"
+    techniques: [tech.transport-along-an-isomorphism, tech.separate-by-an-invariant, tech.inverse-is-a-power, tech.count-two-ways, tech.represent-concretely, tech.correspondence-theorem]
+
+  - slug: chains-and-antichains
+    title: Chains, antichains and the chain conditions
+    hard: false
+    assumes: [grp.order.poset, grp.order.maximal-and-greatest, grp.order.finite-poset-has-maximal, grp.foundations.subgroup, grp.cosets.lagrange, grp.cosets.index-multiplicative, grp.cosets.normaliser]
+    pair: "The subgroups of Z, where every ascending chain stops and 2Z > 4Z > 8Z > ... never does, beside the subgroups of the Prufer 2-group, where every descending chain stops and C_2 < C_4 < C_8 < ... never does."
+    statements:
+      - {id: grp.order.chains-and-antichains, kind: definition, gist: "a chain is a subset in which any two elements are comparable, an antichain one in which no two distinct elements are; length, height and width; maximal chains; the ascending and descending chain conditions; well-ordered sets"}
+      - {id: grp.order.acc-iff-maximal-condition, kind: theorem, gist: "a poset satisfies the ascending chain condition iff every non-empty subset has a maximal element; dually for the descending chain condition and minimal elements"}
+      - {id: grp.order.well-founded-induction, kind: theorem, gist: "in a poset with the descending chain condition, a property that holds for x whenever it holds for every y < x holds for all x; equivalently a non-empty set of counterexamples has a minimal member"}
+      - {id: grp.order.union-of-chain-of-subgroups, kind: theorem, gist: "the union of a non-empty chain of subgroups, or of a directed family of subgroups, is a subgroup; it is normal, abelian, or a p-group if every member is"}
+      - {id: grp.order.chain-length-bound, kind: theorem, gist: "in a finite group of order n every chain of subgroups has length at most the number of prime factors of n counted with multiplicity; groups of prime power order attain the bound"}
+      - {id: grp.order.conjugates-form-antichain, kind: theorem, gist: "if gHg^-1 lies in H and either H is finite, or H has finite index, or g has finite order, then gHg^-1 = H; so the conjugates of a finite subgroup form an antichain"}
+      - {id: grp.order.height-and-levels, kind: theorem, gist: "in a finite poset, the elements at which the longest chain ending there has a given length form an antichain; so the poset is a union of as many antichains as its longest chain has elements, and of no fewer"}
+    proofs:
+      - {of: grp.order.acc-iff-maximal-condition, slug: proof-keep-choosing-a-larger-element, idea: "a non-empty subset with no maximal element lets one choose a strictly larger element for ever, giving a strictly ascending sequence; conversely the terms of such a sequence form a set with no maximal element"}
+      - {of: grp.order.well-founded-induction, slug: proof-minimal-counterexample, idea: "the set of counterexamples, if non-empty, has a minimal member; everything below it has the property, so it has the property too"}
+      - {of: grp.order.union-of-chain-of-subgroups, slug: proof-two-elements-in-one-member, idea: "two elements of the union lie in two members of the chain, hence both in the larger, where their product and inverses are found"}
+      - {of: grp.order.chain-length-bound, slug: proof-indices-multiply, idea: "the order of the group is the product of the indices along the chain, each index is at least 2, and so each uses up at least one prime factor"}
+      - {of: grp.order.conjugates-form-antichain, slug: proof-same-size-or-same-index, idea: "conjugation is a bijection, so gHg^-1 has the order and the index of H; a subgroup of H of the same finite order or the same finite index is H"}
+      - {of: grp.order.conjugates-form-antichain, slug: proof-iterate-until-the-identity, idea: "from gHg^-1 inside H get g^k H g^-k inside H for all k >= 0; if g^n = e then g^-1 = g^(n-1), so g^-1 H g lies in H as well"}
+      - {of: grp.order.height-and-levels, slug: proof-heights-rise-along-the-order, idea: "if x < y a longest chain ending at x extends to y, so the height is strictly increasing and elements of equal height are incomparable; a chain meets each antichain at most once, which gives the lower bound"}
+    false_statements:
+      - {id: grp.order.false-conjugate-inside-is-equal, gist: "if gHg^-1 lies in H then gHg^-1 = H", witness: "in the group of maps x -> 2^k x + b of Q, with k an integer and b a rational with denominator a power of 2, let H be the translations by integers and g the map x -> 2x: gHg^-1 is the translations by even integers"}
+      - {id: grp.order.false-union-of-chain-of-proper, gist: "the union of a chain of proper subgroups is a proper subgroup", witness: "the Prufer 2-group is the union of the chain C_2 < C_4 < C_8 < ...; Q is the union of the chain of the subgroups (1/n!)Z"}
+      - {id: grp.order.false-all-maximal-chains-same-length, gist: "all maximal chains of subgroups of a finite group have the same length", witness: "A_4: 1 < C_3 < A_4 and 1 < C_2 < V_4 < A_4 are both maximal; every group of smaller order has all its maximal chains of one length"}
+      - {id: grp.order.false-acc-implies-dcc, gist: "a poset with one chain condition has the other", witness: "the subgroups of Z have the ascending condition only; the subgroups of the Prufer 2-group have the descending condition only"}
+      - {id: grp.order.false-both-conditions-finite-height, gist: "a poset with both chain conditions has chains of bounded length", witness: "the disjoint union of chains of n elements, one for each n: every chain is finite and there is no bound"}
+      - {id: grp.order.false-maximal-antichain-meets-chains, gist: "a maximal antichain meets every maximal chain", witness: "the poset on a, b, c, d with a < c, b < c, b < d only: the antichain {a, d} is maximal and misses the maximal chain {b, c}"}
+    examples:
+      - "the subgroups of C_8 form a chain; the three subgroups of order 2 of V_4 and the four Sylow 3-subgroups of A_4 are antichains"
+      - "height and width of the subgroup posets of S_3 (2 and 4), D_4 (3 and 5) and C_2 x C_2 x C_2 (3 and 7)"
+      - "Z has the ascending and not the descending chain condition on subgroups; the Prufer group the reverse; Q neither; a finite group both"
+      - "a longest chain in S_4: 1 < C_2 < V_4 < D_4 < S_4, of length 4, the number of prime factors of 24"
+      - "the levels of the subgroup poset of a group of order p^n are the sets of subgroups of each order"
+      - "the well-ordering of N at work: the order of an element is a least positive exponent, and a non-zero subgroup of Z is generated by its least positive element"
+      - "non-example: {g : gHg^-1 lies in H} for the witness above is closed under products and not under inverses"
+    exercise_themes:
+      - "find all maximal chains and a largest antichain: divisors of 12, 30, 36; subsets of a 3-set; subgroups of S_3, D_4, Q_8, A_4"
+      - "count maximal chains: n! in the subsets of an n-set; binomial coefficients in the divisors of p^a q^b; p + 1 in the subgroups of C_p x C_p; the flags of C_p x C_p x C_p"
+      - "test the two chain conditions: (N, <=), (N, |), (Z, <=), the finite subsets of N, the subgroups of Z, Q, the Prufer group, Z x Z and a finite group"
+      - "prove the equivalence of each chain condition with the maximal or minimal condition; show that subsets and finite products of posets inherit the conditions"
+      - "minimal-counterexample proofs: every integer above 1 is a product of primes; every non-trivial finite group has a maximal subgroup and a minimal normal subgroup; every finite group has a composition series"
+      - "the well-ordering of N in group theory: existence of the order of an element, the division algorithm, the subgroups of Z"
+      - "unions of chains: true or false that the union of a chain of subgroups that are normal, abelian, cyclic, finite, proper, finitely generated, simple, or p-groups has the same property"
+      - "a group has the ascending chain condition on subgroups iff every subgroup is finitely generated; apply to Z^n and to Q"
+      - "chains in finite groups: prove the bound; compute the greatest length of a chain in C_n, S_3, D_4, A_4, S_4, A_5; show groups of prime power order and finite abelian groups attain the bound"
+      - "antichains of subgroups: the subgroups of a fixed finite order; the Sylow p-subgroups; the conjugates of a finite subgroup; the maximal subgroups"
+      - "conjugates inside: prove equality under each of the three hypotheses; verify the witness; conclude that 'gHg^-1 inside H' does not define the normaliser, and show the set it defines is closed under products"
+      - "levels: split given posets into the fewest antichains; deduce that a poset with more than hw elements has a chain of more than h elements or an antichain of more than w"
+      - "the dual question: cover the divisors of 30 and the subgroups of V_4 by the fewest chains and compare with the width (Dilworth's theorem, stated; proved for width 2)"
+      - "groups whose subgroups form a chain: the finite ones are the cyclic groups of prime power order"
+      - "true or false: a subset of a chain is a chain; every chain in a finite poset lies in a maximal chain; a maximal chain contains a maximal element; an abelian group with both chain conditions on subgroups is finite"
+      - "example hunt: a group with the descending and not the ascending chain condition on subgroups; a finite group with a maximal subgroup of prime order that is not a Sylow subgroup"
+      - "find the flaw: a proof that the union of a chain of proper subgroups is proper; a proof that the set of g with gHg^-1 inside H is closed under inverses"
+      - "explore: is the bound on chain lengths attained in every finite group? test the groups of order at most 24, then A_5, and say what a group attaining it must contain"
+    techniques: [tech.minimal-counterexample, tech.least-element-of-a-set-of-naturals, tech.union-of-a-chain, tech.finitely-many-elements-lie-in-one-member, tech.same-size-forces-equality, tech.grade-by-height, tech.induct-on-the-order-of-the-group]

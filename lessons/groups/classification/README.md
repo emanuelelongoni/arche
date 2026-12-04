@@ -41,3 +41,4 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 - No blueprint file existed at the start; `plan.yaml` is the route. If a blueprint appears, lessons not yet started will follow it and ids already pushed are kept.
 - Time is limited to one evening. Lessons are written in this order of priority: 1 to 7, then the mixed sheet (12), then 8 to 11 as time allows. A lesson is counted done only after write, attack, fix, second attack and gate.
 - References to lessons of this cluster that are not yet written cannot be resolved by the gate, so early lessons name later ones in plain words.
+- The stronger model named for hard lessons and for every attacker hit its usage limit at about 18:15 UTC and does not reset before this session's end. From then on, hard-lesson writers and all attackers run on the session's own model, each attacker still a fresh subagent that reads only the lesson file. The Check record of each lesson is true to this.

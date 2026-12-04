@@ -473,3 +473,117 @@ route:
       - "explore: which uses of choice in this cluster need only countably many choices made one after another (the chain conditions) and which need the full axiom (bases, transversals)"
       - "compare the two proofs of Zorn's lemma: what each takes for granted, and which makes it clear why a set cannot be climbed through for ever"
     techniques: [tech.zorn-on-a-family-closed-under-chain-unions, tech.replace-a-choice-by-a-rule, tech.partial-objects-ordered-by-extension, tech.finite-character, tech.induct-along-a-well-ordering, tech.fixed-point-of-an-inflationary-map]
+
+  - slug: lattice
+    title: Lattices, as orders and as algebras, and complete lattices
+    hard: false
+    assumes: [grp.order.poset, grp.order.supremum, grp.order.order-isomorphism, grp.order.isomorphism-invariants, grp.foundations.subgroup, grp.foundations.generated-subgroup]
+    pair: "Greatest common divisor and least common multiple on the divisors of 12, beside intersection and generated subgroup on the subgroups of S_3: in each, any two elements have a greatest element below both and a least element above both, and in the second the least element above is not the union."
+    statements:
+      - {id: grp.order.lattice, kind: theorem, gist: "a lattice is a poset in which any two elements have an infimum (meet) and a supremum (join); equivalently a set with two commutative, associative operations satisfying the two absorption laws; the passages x <= y iff x meet y = x and back are mutually inverse"}
+      - {id: grp.order.lattice-inequalities, kind: theorem, gist: "in every lattice meet and join are order-preserving in each argument, and the distributive inequality (x meet y) join (x meet z) <= x meet (y join z) and the modular inequality x join (y meet z) <= (x join y) meet z for x <= z hold"}
+      - {id: grp.order.sublattice-and-homomorphism, kind: definition, gist: "a sublattice is a subset closed under the meet and join of the ambient lattice; a lattice homomorphism preserves both operations; it is then order-preserving, and a bijection is a lattice isomorphism iff it is an order isomorphism"}
+      - {id: grp.order.complete-lattice, kind: theorem, gist: "a complete lattice is a poset in which every subset has an infimum and a supremum; a poset in which every subset, the empty one included, has an infimum is already complete, the supremum of S being the infimum of its upper bounds"}
+      - {id: grp.order.finite-lattice-is-complete, kind: theorem, gist: "a non-empty finite lattice is complete, so it has a least and a greatest element; a finite poset with a greatest element in which any two elements have a meet is a lattice"}
+      - {id: grp.order.knaster-tarski, kind: theorem, gist: "an order-preserving map from a complete lattice to itself has a least and a greatest fixed point, and its fixed points form a complete lattice in the induced order"}
+    proofs:
+      - {of: grp.order.lattice, slug: proof-order-to-operations-and-back, idea: "from the order, the laws are properties of greatest lower bounds; from the laws, define x <= y by x meet y = x, show it is a partial order with the operations as its bounds, and check the two passages undo each other"}
+      - {of: grp.order.lattice-inequalities, slug: proof-test-against-the-bound, idea: "to show a join is below something show each joinand is; to show something is below a meet show it is below each term"}
+      - {of: grp.order.sublattice-and-homomorphism, slug: proof-order-is-encoded-by-meet, idea: "x <= y iff x meet y = x, so a map that preserves meets preserves order; an order isomorphism preserves meets and joins because they are defined from the order"}
+      - {of: grp.order.complete-lattice, slug: proof-join-is-the-meet-of-the-upper-bounds, idea: "the infimum of the set of upper bounds of S is itself an upper bound of S, because each element of S is a lower bound of that set, and it lies below every upper bound"}
+      - {of: grp.order.finite-lattice-is-complete, slug: proof-induct-on-the-number-of-elements-joined, idea: "the join of n + 1 elements is the join of the join of n of them with the last; the empty meet and join are supplied by the meet and join of all elements"}
+      - {of: grp.order.knaster-tarski, slug: proof-meet-of-the-pre-fixed-points, idea: "the infimum m of all x with f(x) <= x satisfies f(m) <= m, and then f(m) is such an x too, so m <= f(m)"}
+      - {of: grp.order.knaster-tarski, slug: proof-iterate-from-the-bottom, idea: "0 <= f(0) <= f(f(0)) <= ... is a chain; in a finite lattice, or when f preserves suprema of chains, the supremum of this chain is the least fixed point; in general the iteration must be continued past the first limit"}
+    false_statements:
+      - {id: grp.order.false-sublattice-is-subposet-lattice, gist: "a subset of a lattice that is a lattice in the induced order is a sublattice", witness: "the subgroups of V_4 inside the subsets of V_4: the join of two subgroups of order 2 is V_4 among subgroups and their union among subsets; the smallest ambient lattice with such a subset has five elements"}
+      - {id: grp.order.false-monotone-is-homomorphism, gist: "an order-preserving map between lattices is a lattice homomorphism", witness: "from the four-element lattice {0, a, b, 1} with a, b incomparable to the chain 0 < 1, send 0 to 0 and a, b, 1 to 1: order-preserving, and the meet of a and b goes to 0 while the meet of the images is 1"}
+      - {id: grp.order.false-bounded-lattice-is-complete, gist: "a lattice with a least and a greatest element is complete", witness: "the rationals q with 0 <= q <= 1: the set of q with q^2 < 1/2 has no supremum; the finite and cofinite subsets of N are another"}
+      - {id: grp.order.false-fixed-points-form-sublattice, gist: "the fixed points of an order-preserving map on a complete lattice form a sublattice", witness: "the lattice 0 < a, b < c < 1 with a, b incomparable, and the map fixing 0, a, b, 1 and sending c to 1: the join of a and b is c, which is not fixed"}
+      - {id: grp.order.false-finitely-generated-subgroups-lattice, gist: "the finitely generated subgroups of a group form a sublattice of its subgroup lattice, and so do the finite subgroups", witness: "in F_2 x Z with F_2 free on a, b and Z generated by t, the subgroups <a, b> and <a, bt> are finitely generated and their intersection is not; in the infinite dihedral group two subgroups of order 2 generate an infinite subgroup"}
+      - {id: grp.order.false-lattice-complement-is-group-complement, gist: "subgroups H, K with meet 1 and join G satisfy G = HK", witness: "S_3 with H = <(1 2)> and K = <(1 3)>: the meet is trivial, the join is S_3, and HK has four elements"}
+    examples:
+      - "the divisors of 12 with gcd and lcm; the subsets of a set with intersection and union; a chain with min and max"
+      - "the subgroups of S_3: meets and joins of every pair"
+      - "(N, |) with 0 on top is a complete lattice; without 0 it is a lattice that is not complete"
+      - "non-example: the four-element poset with a, b below c, d is not a lattice"
+      - "non-example: the abelian subgroups of S_3 do not form a lattice, for want of upper bounds"
+      - "H -> H cap K preserves meets and not joins; H -> HN, for N normal, preserves joins and not meets: both seen in V_4"
+      - "least and greatest fixed points on the subgroup lattice: for H -> [H, H] the greatest fixed point is the largest perfect subgroup; on normal subgroups, for N -> the preimage of the centre of G/N the least fixed point is the hypercentre"
+      - "the five lattices with five elements, and which of them is the subgroup lattice of a group (the chain, for C_p^4 cyclic of order p^4, and the one with three atoms, for V_4)"
+    exercise_themes:
+      - "decide which posets are lattices: divisors of n; (N, |); subsets of a set; subgroups of a group; partitions of a set; finite subsets of N; the conjugacy classes of subgroups of S_3 and of A_4"
+      - "compute meets and joins: in divisor lattices; in the subgroup lattices of C_12, S_3, D_4, Q_8, A_4; in the partitions of a 4-set, where the join is a generated equivalence relation"
+      - "derive the lattice laws from the order and the order from the laws; idempotence from absorption; x meet y = x iff x join y = y"
+      - "prove the distributive and the modular inequality; find triples of subgroups of V_4, S_3 and D_4 where each is strict"
+      - "sublattices: list all sublattices of the four-element lattice with two incomparable elements and of the divisors of 12; decide whether the normal, cyclic, abelian, finite, finitely generated, finite-index or characteristic subgroups form a sublattice"
+      - "homomorphisms: test d -> gcd(d, k) on divisors, H -> H cap K, H -> HN, H -> H/N on the subgroups containing N, H -> gHg^-1, image and preimage under a homomorphism, complement on subsets"
+      - "a bijection is a lattice isomorphism iff it is an order isomorphism; an order-preserving bijection need not be"
+      - "completeness: settle (N, <=), N with a top added, the real and the rational unit interval, the subsets of a set, (N, |) with and without 0, the finite and cofinite subsets of N, the subgroups of a group, the equivalence relations on a set"
+      - "infinite meets and joins of subgroups: the intersection and the join of all pZ in Z; the join of all finite subgroups of the Prufer group; the intersection of all subgroups of finite index in Z"
+      - "prove that arbitrary infima give arbitrary suprema; that a finite lattice is complete; that the greatest element is the infimum of the empty set"
+      - "fixed points: prove the theorem; compute least and greatest fixed points of given order-preserving maps on small lattices; for an endomorphism f of a group, of H -> f(H) and of H -> f^-1(H); of H -> [H, H] in S_4 and in A_5"
+      - "from the fixed-point theorem: if A injects into B and B into A then they are in bijection"
+      - "products and intervals: the subgroup lattice of C_m x C_n is the product of those of C_m and C_n when m and n are coprime, and not for m = n = 2"
+      - "atoms and coatoms: in a finite group the atoms of the subgroup lattice are the subgroups of prime order and the coatoms the maximal subgroups; Z has no atoms and the Prufer group no coatoms"
+      - "complements in a lattice against complements in a group: find all lattice complements of a subgroup of order 2 in S_3 and in V_4, and say which satisfy G = HK"
+      - "count the lattices with at most five elements (1, 1, 1, 2, 5) and draw them; decide which are subgroup lattices"
+      - "true or false: every chain is a lattice; every lattice has a least element; a sublattice of a complete lattice is complete; the image of a lattice homomorphism is a sublattice"
+      - "find the flaw: 'the subgroups of G form a sublattice of the subsets of G, hence a distributive lattice'"
+    techniques: [tech.dualise, tech.test-against-the-bound, tech.join-as-meet-of-upper-bounds, tech.double-inclusion, tech.least-fixed-point, tech.read-the-hasse-diagram]
+
+  - slug: closure-operator
+    title: Intersection-closed families, closure operators and Galois connections
+    hard: false
+    assumes: [grp.order.complete-lattice, grp.order.lattice, grp.order.order-preserving-map, grp.order.union-of-chain-of-subgroups, grp.foundations.subgroup, grp.foundations.generated-subgroup, grp.cosets.normal-closure, grp.cosets.centraliser]
+    pair: "The subgroup of Z generated by 4 and 6, found from above as the intersection of all subgroups containing both and from below as the set of all 4a + 6b, beside the normal closure of (1 2) in S_3, found from above as the intersection of the normal subgroups containing it and from below as the products of its conjugates."
+    statements:
+      - {id: grp.order.intersection-structure, kind: theorem, gist: "a family of subsets of X that contains X and the intersection of each of its non-empty subfamilies is a complete lattice under inclusion: the meet is the intersection and the join is the smallest member containing the union"}
+      - {id: grp.order.closure-operator, kind: theorem, gist: "a closure operator on X is a map c on subsets with A inside c(A), c order-preserving and c(c(A)) = c(A); sending c to its closed sets is a bijection from closure operators to intersection-closed families, with inverse 'intersect all members containing A'"}
+      - {id: grp.order.generated-from-below, kind: theorem, gist: "if the closed sets are the subsets closed under given operations with finitely many arguments, then c(A) is the union of the stages A_0 = A, A_(n+1) = A_n together with all results of the operations on A_n; for subgroups these are the words in A and its inverses, for normal subgroups the products of conjugates of such"}
+      - {id: grp.order.algebraic-closure-operator, kind: theorem, gist: "for a closure operator the following are equivalent: c(A) is the union of the c(F) over finite subsets F of A; the union of every directed family of closed sets is closed; and then the union of every non-empty chain of closed sets is closed"}
+      - {id: grp.order.galois-connection, kind: definition, gist: "a Galois connection between posets P and Q is a pair of order-reversing maps f, g with x <= g(y) iff y <= f(x); a relation between sets X and Y gives one between their subsets, A -> the elements related to all of A; the order-preserving form is a pair with f(x) <= y iff x <= g(y)"}
+      - {id: grp.order.galois-closure, kind: theorem, gist: "in a Galois connection gf and fg are closure operators, fgf = f and gfg = g, and f and g restrict to mutually inverse order-reversing bijections between the closed elements; in the order-preserving form f preserves all existing suprema and g all existing infima"}
+    proofs:
+      - {of: grp.order.intersection-structure, slug: proof-infima-are-intersections, idea: "the intersection of a subfamily is its greatest lower bound in the family, the empty subfamily giving X; a poset with all infima is a complete lattice"}
+      - {of: grp.order.closure-operator, slug: proof-closed-sets-and-back, idea: "the closed sets of c are closed under intersection by monotonicity; c(A) is the least closed set containing A; the two passages undo each other"}
+      - {of: grp.order.generated-from-below, slug: proof-the-union-of-the-stages-is-closed, idea: "finitely many elements of the union of the stages lie in one stage, so the result of an operation lies in the next; and every closed set containing A contains each stage by induction"}
+      - {of: grp.order.algebraic-closure-operator, slug: proof-finite-subsets-form-a-directed-family, idea: "the closures of the finite subsets of A are directed with union containing A; conversely a finite subset of a directed union lies in one member"}
+      - {of: grp.order.galois-closure, slug: proof-apply-the-maps-three-times, idea: "x <= g(f(x)) for all x; applying the order-reversing f gives f(g(f(x))) <= f(x), and the same inequality for f(x) in Q gives the reverse"}
+      - {of: grp.order.galois-closure, slug: proof-compare-the-upper-bounds, idea: "f of a supremum lies below y iff the supremum lies below g(y) iff each term does iff each f(x_i) lies below y; so f of the supremum and the supremum of the f(x_i) have the same upper bounds"}
+    false_statements:
+      - {id: grp.order.false-closure-of-union, gist: "c(A cup B) = c(A) cup c(B) for a closure operator", witness: "generated subgroups in V_4 = {e, a, b, ab}: <a, b> is V_4, and <a> cup <b> has three elements"}
+      - {id: grp.order.false-closure-of-intersection, gist: "c(A cap B) = c(A) cap c(B) for a closure operator", witness: "C_3 = <g> with A = {g} and B = {g^2}: the intersection is empty and generates the trivial subgroup, while <A> cap <B> is C_3; no smaller group has a witness"}
+      - {id: grp.order.false-one-stage-is-enough, gist: "A -> A together with its inverses and its pairwise products is a closure operator; in particular HK is the join of H and K, and the union of the conjugates of H is its normal closure", witness: "in C_3 = <g> the set {g} goes to {g, g^2} and then to all of C_3, so the map is not idempotent; in S_3, <(1 2)><(1 3)> has four elements and the conjugates of <(1 2)> have union of four elements, neither a subgroup"}
+      - {id: grp.order.false-every-closure-is-finitary, gist: "the union of a chain of closed sets is closed, for every closure operator", witness: "on N let the closed sets be the finite sets and N itself: {0}, {0, 2}, {0, 2, 4}, ... is a chain of closed sets whose union, the even numbers, is not closed"}
+      - {id: grp.order.false-double-centraliser, gist: "C_G(C_G(H)) = H for every subgroup H", witness: "H trivial in C_2: the centraliser of the trivial subgroup is C_2 and the centraliser of C_2 is C_2"}
+      - {id: grp.order.false-finite-index-intersections, gist: "the subgroups of finite index in a group are closed under arbitrary intersections", witness: "in Z the intersection of all pZ, p prime, is 0; only finite intersections keep the index finite"}
+      - {id: grp.order.false-composite-of-closures, gist: "the composite of two closure operators is a closure operator", witness: "on S_3, let c1 be 'generated subgroup' and c2 be 'union of conjugates': c1 after c2 is the normal closure, but c2 after c1 sends {(1 2)} to the four-element union of the conjugates of <(1 2)>, which it then sends to S_3"}
+    examples:
+      - "intersection-closed families in a group: subgroups; normal subgroups; characteristic subgroups; subgroups containing a given set; subsets invariant under a given action"
+      - "the cosets of all subgroups of a group, together with the empty set, form an intersection-closed family; the closure of a non-empty set A is the coset g<g^-1 A> for any g in A"
+      - "equivalence relations on X, as subsets of X x X; the closure of a relation is the equivalence relation it generates"
+      - "the subgroup of Z generated by {4, 6}; the normal closure of (1 2)(3 4) in S_4 and of (1 2) in S_4"
+      - "the core of a subgroup as the dual notion: the largest normal subgroup inside, an interior operator"
+      - "the commuting relation on a group: A -> C_G(A); the closed sets are the centralisers, and the least of them is the centre"
+      - "an action of G on X and the relation 'g fixes x': subsets of G go to their fixed points and subsets of X to their pointwise stabilisers"
+      - "image and preimage of subgroups under a homomorphism as an order-preserving Galois connection; normal closure and core as the two adjoints of the inclusion of the normal subgroups among the subgroups"
+      - "non-example: topological closure on R is a closure operator that is not finitary"
+    exercise_themes:
+      - "decide which families are intersection-closed: subgroups; normal subgroups; abelian subgroups; cyclic subgroups; finite subgroups; subgroups of finite index; cosets with the empty set; subsemigroups; equivalence relations; transitive relations; partial orders; down-sets of a poset"
+      - "compute closures: generated subgroups in Z/n, Z, Q, S_3, D_4; normal closures in S_3, D_4, A_4, S_4; the coset generated by a set; the equivalence relation and the transitive relation generated by given pairs"
+      - "test the three axioms on given operators: A -> A with inverses and products; A -> AA; A -> the union of the conjugates of A; A -> C_G(A); A -> C_G(C_G(A)); H -> HN on subgroups; H -> the core of H"
+      - "prove the bijection between closure operators and intersection-closed families; count the closure operators on a set of 1, 2 and 3 elements (2, 7 and 61)"
+      - "joins of closed sets: the join is the closure of the union; compute joins of subgroups; show the join of two subgroups is their product when one is normal"
+      - "generation from below: prove that <S> is the set of words in S and inverses and that the normal closure is the set of products of conjugates; find how many stages are needed for given S in S_3 and in Z/12"
+      - "the subsemigroup generated by S against the subgroup generated by S: equal when every element of S has finite order, different for S = {1} in Z"
+      - "finitary closure: x in <S> implies x in <F> for a finite subset F of S; unions of directed families of subgroups; the witness with finite sets and N"
+      - "compact elements: a subgroup H is finitely generated iff, whenever H lies in the join of a family of subgroups, it lies in the join of finitely many of them; G is finitely generated iff it is not the union of a chain of proper subgroups"
+      - "Galois connections from a relation: compute both maps and all closed sets for divisibility on {1,...,6}, for commuting on S_3, D_4 and Q_8, and for the actions of S_3 on three points and of D_4 on the vertices of a square"
+      - "prove: A lies in its double image; the triple image equals the single one; the closed sets on the two sides correspond; every closure operator arises from a relation"
+      - "centralisers: A inside C(C(A)); C(A) = C(C(C(A))); C(A) = C(<A>); A is commutative iff A lies in C(A); a subgroup is maximal abelian iff it equals its centraliser"
+      - "order-preserving Galois connections: image and preimage; the consequences for joins and intersections; normal closure, inclusion, core; H -> HN and inclusion; ceiling and inclusion of Z in R as a warm-up"
+      - "annihilators in a finite abelian group and its character group: an order-reversing bijection between their subgroup lattices, so that the number of subgroups of order d equals the number of index d"
+      - "true or false: the composite of two closure operators is one; the pointwise intersection of two closure operators is one; an order-preserving idempotent map on subsets is a closure operator"
+      - "interior operators: state the dual theory and apply it to the core, to the largest characteristic subgroup inside H and to the largest perfect subgroup of G"
+      - "explore: for an action of G on X, which subgroups are pointwise stabilisers of subsets? find an action of S_3 for which every subgroup is, and one for which only S_3 and the trivial subgroup are"
+    techniques: [tech.smallest-containing-as-an-intersection, tech.generate-from-below-by-stages, tech.generate-from-above-and-from-below, tech.double-inclusion, tech.apply-a-galois-map-three-times, tech.compare-the-upper-bounds, tech.finitely-many-elements-lie-in-one-member]

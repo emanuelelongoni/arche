@@ -11,6 +11,16 @@ Since 29 November 2026 the project is in a research phase. Until this notice is 
 - **Keep the owner's personal details out of everything public:** files, issues, pull request text and briefs to other agents.
 - Still run `python3 tools/validate.py` and `python3 -m pytest -q tests` before you commit, and leave both passing.
 
+### Test lessons: the owner's ruling of 4 December 2026
+
+On 4 December 2026 the owner stopped the research loop after the second synthesis and ruled that the next step is to design and test new approaches directly, starting with many test lessons written in depth. Where this ruling and the notice above disagree, this ruling wins.
+
+- **Test lessons may be written, and only under `lessons/`.** Still do not write or edit `graph/`, courses, viewpoints, the schema or `site/`.
+- **Read `lessons/FORMAT.md` in full before writing or checking a lesson.** It sets the units, the ids, the sections, the exercises and what may be claimed about checking.
+- **If you were started with a cluster brief, write only inside that cluster's directory.** Shared files under `lessons/` belong to the orchestrating session; put requests in your cluster's `proposals.yaml`.
+- **Everything is written in Archē's own words.** Copy no text from any book, notes or website, and never commit a book, a PDF or an extract from one.
+- Before every commit run `python3 tools/check_lessons.py --run-checks` as well as the two commands above, and leave all three passing.
+
 The sections below describe the older model. They stay for reference.
 
 ## The older model

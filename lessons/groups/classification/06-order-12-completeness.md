@@ -121,7 +121,7 @@ connections:
     reason: The list of the groups of order at most 15 takes its five groups of order 12 from this theorem.
 checks:
   scripts: [checks/order_12_complete.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 5, open: 0}
 ---
 
 # Every group of order 12 is one of the five
@@ -138,7 +138,7 @@ Throughout, $n_p$ is the number of Sylow $p$-subgroups of the group in hand. For
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.classification.pair-a4-and-d6-sylow check=script -->
+<!-- unit: kind=pair id=grp.classification.pair-a4-and-d6-sylow check=attacked,script -->
 **Two groups of order 12, with the roles of 3 and 4 exchanged.**
 
 *Case 1: $A_4$.* The eight $3$-cycles are the elements of order $3$. Each subgroup of order $3$ holds two of them, so there are four subgroups of order $3$:
@@ -153,7 +153,7 @@ and $V$ is a subgroup: each of the three products of two transpositions has orde
 
 $$(1\,2)(3\,4) \ \mapsto\ (1\,4)(2\,3) \ \mapsto\ (1\,3)(2\,4) \ \mapsto\ (1\,2)(3\,4) .$$
 
-In the other direction, conjugation by $(1\,2)(3\,4)$ carries $(1\,2\,3)$ to $(2\,1\,4) = (1\,4\,2)$, which is not in $\langle (1\,2\,3) \rangle$. So no subgroup of order $3$ is carried to itself by all of $V$.
+In the other direction, conjugation by $(1\,2)(3\,4)$ carries $(1\,2\,3)$ to $(2\,1\,4) = (1\,4\,2)$, which is not in $\langle (1\,2\,3) \rangle$. The same happens for every subgroup of order $3$ and every element $v \ne e$ of $V$. Each subgroup of order $3$ consists of $e$ and the two $3$-cycles that leave one point $k$ fixed. Conjugation by $v$ relabels the entries of a cycle by $v$, so it carries a $3$-cycle that leaves $k$ fixed to a $3$-cycle that leaves $v(k)$ fixed; and each $v \ne e$ in $V$ moves every point, so $v(k) \ne k$. So no subgroup of order $3$ is carried to itself by any element of $V$ other than $e$.
 
 *Case 2: $D_6$.* The powers of $r$ have orders $1, 6, 3, 2, 3, 6$, and each of the six elements $r^i s$ has order $2$, since $(r^i s)^2 = r^i (s r^i s^{-1}) = r^i r^{-i} = e$. So the elements of order $3$ are $r^2$ and $r^4$, and there is one subgroup of order $3$:
 
@@ -182,7 +182,7 @@ In both groups one Sylow subgroup $N$ is normal, a Sylow subgroup $H$ for the ot
 
 Three lemmas come first. Each is used several times, in the proofs and in the exercises.
 
-<!-- unit: kind=theorem id=grp.classification.split-data-determine-group check=none -->
+<!-- unit: kind=theorem id=grp.classification.split-data-determine-group check=attacked -->
 **Lemma (two parts and an action determine the group).** Let $G$ and $G'$ be groups. Suppose that $G$ has a normal subgroup $N$ and a subgroup $H$ with $N \cap H = \lbrace e \rbrace$ and $NH = G$, and that $G'$ has a normal subgroup $N'$ and a subgroup $H'$ with $N' \cap H' = \lbrace e \rbrace$ and $N'H' = G'$. Let $\varphi : N \to N'$ and $\psi : H \to H'$ be isomorphisms such that
 
 $$\varphi(h n h^{-1}) = \psi(h)\, \varphi(n)\, \psi(h)^{-1} \qquad \text{for all } n \in N \text{ and } h \in H. \qquad (\dagger)$$
@@ -193,18 +193,18 @@ Moreover, $(\dagger)$ holds for all $n$ and $h$ as soon as it holds for all $n$ 
 
 Nothing is assumed finite. The normality of $N$ and of $N'$ is used to make sense of $(\dagger)$ and in the product rule of the proof.
 
-<!-- unit: kind=theorem id=grp.classification.dihedral-from-inverting-involution check=none -->
+<!-- unit: kind=theorem id=grp.classification.dihedral-from-inverting-involution check=attacked -->
 **Lemma (recognising a dihedral group).** Let $n \ge 3$ and let $G$ be a group of order $2n$.
 
 1. If $G$ has an element $\rho$ of order $n$ and an element $\sigma$ of order $2$ with $\sigma \rho \sigma^{-1} = \rho^{-1}$, then $\sigma \notin \langle \rho \rangle$ and $G \cong D_n$, by an isomorphism carrying $\rho$ to $r$ and $\sigma$ to $s$.
 2. If $G$ has elements $\alpha$ and $\beta$ of order $2$ whose product $\alpha\beta$ has order $n$, then $G \cong D_n$.
 
-Each hypothesis of part 1 is needed. If $\sigma$ is allowed to have order $4$ the conclusion fails: in $\mathrm{Dic}_3$ the element $c = x y^2$ has order $6$ and $y c y^{-1} = c^{-1}$, yet $\mathrm{Dic}_3$ is not $D_6$ (the lesson on the five groups of order $12$ treats this in general). If the order of $G$ is not $2n$ the conclusion fails for the plain reason that $G$ is too large: in $D_6$ the reflection $s$ inverts $r^2$, of order $3$.
+Two of the hypotheses of part 1 cannot be dropped. If $\sigma$ is allowed to have order $4$ the conclusion fails: in $\mathrm{Dic}_3$ the element $c = x y^2$ has order $6$ and $y c y^{-1} = c^{-1}$, yet $\mathrm{Dic}_3$ is not $D_6$ (the lesson on the five groups of order $12$ treats this in general). If the order of $G$ is not $2n$ the conclusion fails for the plain reason that $G$ is too large: in $D_6$ the reflection $s$ inverts $r^2$, of order $3$.
 
-<!-- unit: kind=theorem id=grp.classification.s4-index-two-is-a4 check=script -->
+<!-- unit: kind=theorem id=grp.classification.s4-index-two-is-a4 check=attacked,script -->
 **Lemma (the subgroup of order 12 of $S_4$).** The only subgroup of order $12$ of $S_4$ is $A_4$.
 
-<!-- unit: kind=theorem id=grp.classification.order-12-normal-sylow check=none -->
+<!-- unit: kind=theorem id=grp.classification.order-12-normal-sylow check=attacked -->
 **Theorem (which Sylow subgroup is normal).** Let $G$ be a group of order $12$. Then exactly one of the following holds.
 
 1. $G$ has exactly one subgroup of order $3$, and it is normal.
@@ -212,7 +212,7 @@ Each hypothesis of part 1 is needed. If $\sigma$ is allowed to have order $4$ th
 
 In particular every group of order $12$ has a normal Sylow subgroup, and no group of order $12$ has both $n_3 = 4$ and $n_2 = 3$.
 
-<!-- unit: kind=theorem id=grp.classification.order-12 check=none -->
+<!-- unit: kind=theorem id=grp.classification.order-12 check=attacked -->
 **Theorem (the groups of order 12).** Every group of order $12$ is isomorphic to exactly one of
 
 $$C_{12}, \qquad C_6 \times C_2, \qquad A_4, \qquad D_6, \qquad \mathrm{Dic}_3 .$$
@@ -231,7 +231,7 @@ The statement has two halves. That $G$ is isomorphic to *at least* one of the fi
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.classification.split-data-determine-group.proof-forced-multiplication of=grp.classification.split-data-determine-group check=none -->
+<!-- unit: kind=proof id=grp.classification.split-data-determine-group.proof-forced-multiplication of=grp.classification.split-data-determine-group check=attacked -->
 **Proof of the lemma on two parts and an action.**
 
 *Idea.* Writing every element as $nh$, the product of two elements is forced once it is known how to move an element of $H$ past an element of $N$, and that is what conjugation records.
@@ -266,7 +266,7 @@ which is $(\dagger)$ for $hk$. If $h \in H_0$, apply $(\dagger)$ to $h$ and the 
 *Uses.* The definition of a normal subgroup and of a generating set; the move of [[tech.check-on-generators]]. The lemma is a form of [[grp.products.internal-semidirect-product]], proved here so that the lesson needs only the statement it uses.
 *Packaging.* Direct: an explicit map.
 
-<!-- unit: kind=proof id=grp.classification.dihedral-from-inverting-involution.proof-rotations-and-one-flip of=grp.classification.dihedral-from-inverting-involution check=none -->
+<!-- unit: kind=proof id=grp.classification.dihedral-from-inverting-involution.proof-rotations-and-one-flip of=grp.classification.dihedral-from-inverting-involution check=attacked -->
 **Proof of the lemma on dihedral groups.**
 
 *Idea.* The powers of $\rho$ are a normal subgroup of index $2$ and $\sigma$ supplies the other coset, so the lemma on two parts and an action applies, with $D_n$ as the second group.
@@ -288,7 +288,7 @@ So part 1 applies. $\blacksquare$
 *Uses.* [[grp.classification.split-data-determine-group]], [[grp.cosets.index-two-normal]], [[grp.zoo.dn]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.classification.s4-index-two-is-a4.proof-three-cycles-are-squares of=grp.classification.s4-index-two-is-a4 check=script -->
+<!-- unit: kind=proof id=grp.classification.s4-index-two-is-a4.proof-three-cycles-are-squares of=grp.classification.s4-index-two-is-a4 check=attacked,script -->
 **Proof of the lemma on $S_4$.**
 
 *Idea.* A subgroup of index $2$ contains every square, and every $3$-cycle is a square.
@@ -302,7 +302,7 @@ So $M \cap A_4$ is a subgroup of $A_4$ that contains the identity and eight $3$-
 *Uses.* [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.permutations.alternating-group]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups of=grp.classification.order-12-normal-sylow check=none -->
+<!-- unit: kind=proof id=grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups of=grp.classification.order-12-normal-sylow check=attacked -->
 **Proof A of the theorem on the normal Sylow subgroup: let $G$ permute its four subgroups of order 3.**
 
 *Idea.* Sylow's count leaves $n_3 = 1$ or $n_3 = 4$. Four subgroups of order $3$ use up $8$ elements, which leaves room for only one subgroup of order $4$; and $G$ permutes the four subgroups faithfully, which puts $G$ inside $S_4$ as a subgroup of order $12$.
@@ -324,7 +324,7 @@ An element of the kernel of $\pi$ fixes every member of $X$, so it lies in every
 *Uses.* [[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]], [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].
 *Packaging.* Direct, in two cases.
 
-<!-- unit: kind=proof id=grp.classification.order-12-normal-sylow.proof-v4-by-c3 of=grp.classification.order-12-normal-sylow check=none -->
+<!-- unit: kind=proof id=grp.classification.order-12-normal-sylow.proof-v4-by-c3 of=grp.classification.order-12-normal-sylow check=attacked -->
 **Proof B of the theorem on the normal Sylow subgroup: build $G$ from $V$ and an element of order 3.**
 
 *Idea.* Steps 1 and 2 of Proof A stand. In the case $n_3 = 4$ they give a normal subgroup $V$ of order $4$. An element of order $3$ then acts on $V$ by an automorphism of order $3$, and only one group of order $4$ has such an automorphism, in essentially one way.
@@ -351,7 +351,7 @@ Let $\varphi : V \to V'$ send $e$ to $e$ and $u_i$ to $u_i'$. It is an isomorphi
 
 The two proofs give different descriptions of the isomorphism. Proof A sends $g$ to the permutation it induces on the four subgroups of order $3$. Proof B sends $u_i a^j$ to $u_i' a'^j$.
 
-<!-- unit: kind=proof id=grp.classification.order-12.proof-normal-sylow-3 of=grp.classification.order-12 check=none -->
+<!-- unit: kind=proof id=grp.classification.order-12.proof-normal-sylow-3 of=grp.classification.order-12 check=attacked -->
 **Proof A of the theorem on the groups of order 12: the Sylow 2-subgroup acts on the subgroup of order 3 by a sign.**
 
 *Idea.* Set $A_4$ aside. In every other group of order $12$ there is a normal subgroup $\langle a \rangle$ of order $3$, and each element of a Sylow $2$-subgroup $P$ either fixes $a$ or inverts it. The shape of $P$ and the set of its elements that fix $a$ determine the group.
@@ -403,7 +403,7 @@ So no two of the five are isomorphic, and $G$ is isomorphic to exactly one of th
 *Uses.* [[grp.classification.order-12-normal-sylow]], [[grp.cosets.product-formula]], [[grp.classification.order-up-to-7]], [[grp.products.internal-direct-product]], [[grp.products.crt]], [[grp.homs.first-isomorphism]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].
 *Packaging.* Direct, by cases.
 
-<!-- unit: kind=proof id=grp.classification.order-12.proof-element-of-order-6 of=grp.classification.order-12 check=none -->
+<!-- unit: kind=proof id=grp.classification.order-12.proof-element-of-order-6 of=grp.classification.order-12 check=attacked -->
 **Proof B of the theorem on the groups of order 12: a cyclic subgroup of order 6 and one element outside it.**
 
 *Idea.* If the subgroup $\langle a \rangle$ of order $3$ is normal, at least half of $G$ commutes with $a$, so some element of order $2$ does, and $G$ has an element $c$ of order $6$. Then $\langle c \rangle$ has index $2$, and an element $b$ outside it is pinned down by two things: whether it fixes or inverts $c$, and which power of $c$ its square is.
@@ -444,7 +444,7 @@ Case 3 of Proof A is a small instance of counting actions up to a change of gene
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.classification.eg-order-12-case-tree check=script -->
+<!-- unit: kind=example id=grp.classification.eg-order-12-case-tree check=attacked,script -->
 **Example (the tree of cases).** Proof A is a tree with three forks. At each fork one quantity is read off the group.
 
 - **How many subgroups of order $3$?**
@@ -467,9 +467,9 @@ The answers for the five groups themselves, with the number $n_2$ of subgroups o
 | $D_6$ | $1$ | $3$ | $V_4$ | two |
 | $\mathrm{Dic}_3$ | $1$ | $3$ | $C_4$ | two |
 
-Counted before any identification, the branch $n_3 = 1$ has six leaves: a homomorphism from $C_4$ to $\lbrace 1, -1 \rbrace$ is fixed by the image of a generator, so there are two; a homomorphism from $V_4$ is fixed by the images of two generators, so there are four. Six actions give four groups, because three of the four actions of $V_4$ give $D_6$.
+Counted before any identification, the branch $n_3 = 1$ holds six actions: a homomorphism from $C_4$ to $\lbrace 1, -1 \rbrace$ is fixed by the image of a generator, so there are two; a homomorphism from $V_4$ is fixed by the images of two generators, so there are four. Six actions give four groups, the four leaves of the tree under $n_3 = 1$, because three of the four actions of $V_4$ give $D_6$.
 
-<!-- unit: kind=example id=grp.classification.eg-three-kernels-one-group check=script -->
+<!-- unit: kind=example id=grp.classification.eg-three-kernels-one-group check=attacked,script -->
 **Example (three kernels, one group).** Let $P = \lbrace e, x, y, xy \rbrace \cong V_4$ act on $\langle a \rangle$ of order $3$ through a sign $\varepsilon$ that is not trivial. The kernel of $\varepsilon$ is one of the three subgroups of order $2$, so there are three possibilities:
 
 | Kernel of $\varepsilon$ | $x$ | $y$ | $xy$ |
@@ -486,7 +486,7 @@ $$\varphi(h a h^{-1}) = \varphi(a^{\varepsilon(h)}) = a'^{\varepsilon(h)} = a'^{
 
 So $G \cong G'$. Two actions that differ by an automorphism of the acting group give isomorphic groups; this is the move [[tech.classify-actions-up-to-equivalence]].
 
-<!-- unit: kind=example id=grp.classification.eg-a4-as-v4-by-c3 check=script -->
+<!-- unit: kind=example id=grp.classification.eg-a4-as-v4-by-c3 check=attacked,script -->
 **Example ($A_4$ as $V_4$ with $C_3$ acting on it).** In $A_4$ put $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $H = \langle (1\,2\,3) \rangle$. Then $V$ is normal, $V \cap H = \lbrace e \rbrace$ and $VH$ has $12$ elements, so every even permutation of four points is $vh$ in exactly one way, with $v \in V$ and $h \in H$. For instance
 
 $$(1\,2\,4) = (1\,4)(2\,3) \cdot (1\,3\,2) :$$
@@ -505,7 +505,7 @@ This is the scheme of Proof A with the two primes exchanged: the normal subgroup
 
 $A_4$ is the only one of the five in which the subgroup of order $3$ is not normal, so it is the only one that Proof A cannot reach from a normal subgroup of order $3$. In $D_6$ and $\mathrm{Dic}_3$ only the subgroup of order $3$ is normal. In the two abelian groups both are, and the group is a direct product. Exercise 13 runs the scheme with the normal subgroup of order $4$ and finds exactly the three groups with "yes" in the last column.
 
-<!-- unit: kind=example id=grp.classification.eg-upper-triangular-f3 check=script -->
+<!-- unit: kind=example id=grp.classification.eg-upper-triangular-f3 check=attacked,script -->
 **Example (placing a group in the tree).** Let $B$ be the group of invertible upper triangular $2 \times 2$ matrices over the field $\mathbb{F}_3$ with three elements:
 
 $$B = \left\lbrace \begin{pmatrix} p & t \\ 0 & q \end{pmatrix} : p, q \in \lbrace 1, 2 \rbrace,\ t \in \mathbb{F}_3 \right\rbrace .$$
@@ -524,7 +524,7 @@ so the diagonal matrices carry $N$ to itself. So does $N$. The $4 \times 3$ prod
 
 So $B \cong D_6$. A rotation and a reflection can be written down: $\rho = az = \begin{pmatrix} 2 & 2 \\ 0 & 2 \end{pmatrix}$ has order $6$, and $\sigma = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ has order $2$ and inverts $\rho$, because it inverts $a$ and commutes with $z$.
 
-<!-- unit: kind=false-statement id=grp.classification.false-order-12-normal-sylow-3 check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-order-12-normal-sylow-3 check=attacked,script -->
 **False: "every group of order 12 has a normal subgroup of order 3."**
 
 *Why it is tempting.* For orders $6$, $10$, $14$, $15$ and $21$ the Sylow subgroup for the larger prime is always normal, and $3$ is the larger prime here. In four of the five groups of order $12$ the statement holds.
@@ -533,7 +533,7 @@ So $B \cong D_6$. A rotation and a reflection can be written down: $\rho = az = 
 
 *Where the argument fails.* For order $pq$ with $p > q$ the count $n_p$ divides $q$ and is congruent to $1$ modulo $p$, and $q < p$ rules out $n_p = q$. For order $12$ the count $n_3$ divides $4$, not $2$, and $4 \equiv 1 \pmod 3$. The exponent $2$ in $2^2 \cdot 3$ is what opens the door.
 
-<!-- unit: kind=false-statement id=grp.classification.false-neither-sylow-normal check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-neither-sylow-normal check=attacked,script -->
 **False: "some group of order 12 has four Sylow 3-subgroups and three Sylow 2-subgroups."**
 
 *Why it is tempting.* Sylow's count allows $n_3 \in \lbrace 1, 4 \rbrace$ and $n_2 \in \lbrace 1, 3 \rbrace$, and nothing in the two congruences links one count to the other. Four combinations seem possible, and three of them occur.
@@ -542,7 +542,7 @@ So $B \cong D_6$. A rotation and a reflection can be written down: $\rho = az = 
 
 *Where the argument fails.* At "nothing links one count to the other". The congruences do not, but the two kinds of subgroup compete for the same twelve elements.
 
-<!-- unit: kind=false-statement id=grp.classification.false-three-actions-three-groups check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-three-actions-three-groups check=attacked,script -->
 **False: "the three non-trivial actions of $V_4$ on $C_3$ give three different groups of order 12."**
 
 *Why it is tempting.* The three actions are different homomorphisms, with different kernels, and for a cyclic group acting the two homomorphisms from $C_4$ do give two different groups, $C_{12}$ and $\mathrm{Dic}_3$.
@@ -551,7 +551,7 @@ So $B \cong D_6$. A rotation and a reflection can be written down: $\rho = az = 
 
 *Where the argument fails.* Different homomorphisms can give isomorphic groups. An automorphism of $V_4$ carries any of its subgroups of order $2$ to any other, so it turns each non-trivial action into each other one. The two homomorphisms from $C_4$ are not related in this way: no automorphism of $C_4$ turns the trivial homomorphism into a non-trivial one.
 
-<!-- unit: kind=false-statement id=grp.classification.false-order-12-in-s5-is-a4 check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-order-12-in-s5-is-a4 check=attacked,script -->
 **False: "every subgroup of order 12 of $S_5$ is isomorphic to $A_4$" (the lemma on $S_4$, with $4$ replaced by $5$).**
 
 *Why it is tempting.* It holds in $S_4$, and $S_5$ contains $A_4$ too, as the even permutations fixing the point $5$.
@@ -560,7 +560,7 @@ So $B \cong D_6$. A rotation and a reflection can be written down: $\rho = az = 
 
 *Where the argument fails.* The proof of the lemma starts from index $2$: a subgroup of order $12$ of $S_4$ has index $2$, so it contains every square. In $S_5$ a subgroup of order $12$ has index $10$, and nothing forces it to contain the $3$-cycles.
 
-<!-- unit: kind=false-statement id=grp.classification.false-same-parts-same-group check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-same-parts-same-group check=attacked,script -->
 **False: "two groups with isomorphic normal subgroups and isomorphic complements are isomorphic" (the lemma on two parts and an action, with condition $(\dagger)$ dropped).**
 
 In full: if $G = NH$ and $G' = N'H'$ as in the lemma, with $N \cong N'$ and $H \cong H'$, then $G \cong G'$.
@@ -573,7 +573,7 @@ In full: if $G = NH$ and $G' = N'H'$ as in the lemma, with $N \cong N'$ and $H \
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $\mathrm{Dic}_3$, generated by $x$ of order $3$ and $y$ of order $4$ with $y x y^{-1} = x^2$, every element is $x^i y^j$ for exactly one pair with $0 \le i < 3$ and $0 \le j < 4$.
 
 (a) Write $x y x^{-1}$ in the form $x^i y^j$.
@@ -611,7 +611,7 @@ In the tree of cases $\mathrm{Dic}_3$ sits at: one subgroup of order $3$, cyclic
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.02 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.02 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 2.** One step of this proof is missing. Supply it, with its reason.
 
 *Claim.* Let $G$ be a group of order $12$, $N$ a subgroup of order $3$ and $P$ a subgroup of order $4$. Then every element of $G$ is $np$ for exactly one pair $(n, p)$ with $n \in N$ and $p \in P$.
@@ -638,7 +638,7 @@ Neither subgroup was assumed normal. The claim holds in $A_4$, where $N$ is not 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** True or false: a group of order $12$ in which a Sylow $2$-subgroup and a Sylow $3$-subgroup are both normal is abelian.
 
 <details>
@@ -656,7 +656,7 @@ This agrees with the table of the theorem: the groups with $n_3 = 1$ and $n_2 = 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.04 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.04 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 4.** Let $G$ be a group with a normal subgroup $\langle a \rangle$ of order $3$, and let $g \in G$ have order $4$. Find the order of $ag$
 
 (a) if $g a g^{-1} = a$;
@@ -684,12 +684,12 @@ The same computation with $a^2$ in place of $a$ shows that $a^2 g$ has order $4$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.05 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.05 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 5.** Let $G$ be a group of order $12$ with a normal subgroup $\langle a \rangle$ of order $3$ and a subgroup $P = \lbrace e, x, y, xy \rbrace$ of order $4$, where $x$ and $y$ are different commuting elements of order $2$. Suppose that both $x$ and $y$ invert $a$:
 
 $$x a x^{-1} = a^2 = y a y^{-1} .$$
 
-Prove that $G$ is isomorphic to $D_6$, by finding an element of order $6$ and an element of order $2$ that inverts it.
+Prove that $G$ is isomorphic to $D_6$.
 
 <details>
 <summary>Solution</summary>
@@ -716,7 +716,7 @@ For comparison, in $D_6$ itself take $a = r^2$, $x = s$, $y = r^3 s$. Both inver
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.06 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.06 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 6.** Let $G$ be a group of order $12$ with a normal subgroup $\langle a \rangle$ of order $3$ and a subgroup $P = \lbrace e, x, y, xy \rbrace$ of order $4$, where $x$ and $y$ are different commuting elements of order $2$, with
 
 $$x a x^{-1} = a, \qquad y a y^{-1} = a^2 .$$
@@ -760,7 +760,7 @@ with the exponents reduced modulo $6$ and modulo $2$ by the first two equations.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.07 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.07 form=prove marking=judged level=3 check=attacked -->
 **Exercise 7.** Let $G$ be a group of order $12$ that has no normal subgroup of order $3$. Prove that $G \cong A_4$ without using any of Sylow's theorems, and so without the theorem on the normal Sylow subgroup.
 
 <details>
@@ -778,7 +778,7 @@ If $K$ had order $3$ then $K = H$ would be a normal subgroup of order $3$, which
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument "proves" a false statement. Exactly one step is wrong. Which one, and why?
 
 *Claim.* A group $G$ of order $12$ with a normal subgroup $\langle a \rangle$ of order $3$ and an element $b$ of order $4$ is abelian.
@@ -804,7 +804,7 @@ What steps 1 to 3 do prove is worth keeping: in a group of order $12$ with a nor
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** $G$ is a group of order $12$ with exactly four subgroups of order $3$. The lines below, put in the right order, prove that $G$ is isomorphic to a subgroup of order $12$ of the group of permutations of a set of four things. Two of the lines do not belong to the proof. Give the order of the lines that do, and name the two that do not.
 
 - **A.** That stabiliser contains $H$, which has order $3$, so it is equal to $H$.
@@ -832,7 +832,7 @@ What steps 1 to 3 do prove is worth keeping: in a group of order $12$ with a nor
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find a subgroup of $S_5$ of order $12$ that is not isomorphic to $A_4$, or show that there is none. If you find one, say which of the five groups of order $12$ it is.
 
 <details>
@@ -856,7 +856,7 @@ $K$ has order $12 = 2 \cdot 6$, so $K \cong D_6$ by part 1 of [[grp.classificati
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Each of the following is a group of order $12$. Say which of $C_{12}$, $C_6 \times C_2$, $A_4$, $D_6$, $\mathrm{Dic}_3$ it is isomorphic to.
 
 (a) The invertible elements of $\mathbb{Z}/13$ under multiplication.
@@ -894,7 +894,7 @@ $K$ has order $12 = 2 \cdot 6$, so $K \cong D_6$ by part 1 of [[grp.classificati
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.12 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.12 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 12.** Let $G$ be a group of order $12$. Prove each of the following.
 
 (a) If $G$ has no element of order $6$, then $G \cong A_4$.
@@ -920,8 +920,8 @@ By the theorem, $G$ is isomorphic to one of the five groups, and falls under the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.13 form=compute marking=rule level=2 check=script -->
-**Exercise 13.** Run the scheme of this lesson the other way round. Let $Q$ be a group of order $4$, so $Q \cong C_4$ or $Q \cong V_4$, and let $C_3 = \langle t \rangle$.
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.13 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 13.** This exercise builds groups of order $12$ in which a subgroup of order $4$ is normal and a cyclic group of order $3$ acts on it by conjugation. Let $Q$ be a group of order $4$, so $Q \cong C_4$ or $Q \cong V_4$, and let $C_3 = \langle t \rangle$.
 
 (a) How many homomorphisms are there from $C_3$ to $\mathrm{Aut}(C_4)$? From $C_3$ to $\mathrm{Aut}(V_4)$?
 
@@ -946,7 +946,7 @@ So the groups of order $12$ with a normal subgroup of order $4$ are $C_{12}$, $C
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.14 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.14 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Let $G$ be a group of order $12$.
 
 (a) Suppose $G$ has a normal subgroup of order $3$. Prove, without using the list of the five groups, that the centre of $G$ has even order.
@@ -974,7 +974,7 @@ So the groups of order $12$ with a normal subgroup of order $4$ are $C_{12}$, $C
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.15 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.15 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 15.** The scheme of Proof A is: find a normal Sylow subgroup $N$; take a Sylow subgroup $P$ for the other prime; list the ways $P$ can act on $N$; decide which actions give the same group.
 
 (a) Run the scheme on a group of order $20$. How many groups can there be, at most? Find something that tells your candidates apart.
@@ -1028,7 +1028,7 @@ The argument above proves "at most". For "exactly" one must show that the candid
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.16 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.order-12-completeness.16 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 16.** True or false: there is a non-abelian group of order $12$ that has a normal cyclic subgroup of order $4$.
 
 <details>
@@ -1111,14 +1111,21 @@ Exercises 1 and 8, and part (b) of Exercise 4, use none of these; each says so i
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs and solutions. No unit is marked `attacked`, and the front matter records no objections.
+**Attack (4 December 2026).** A second agent, given only the text, examined every unit, re-derived every proof and solution and recomputed every concrete claim; it found all the concrete claims right and no false mathematics, and raised 5 objections (0 error, 0 gap, 2 unclear, 3 nit). All 5 were accepted after re-deriving the mathematics, and all are resolved; every unit is now marked `attacked`, and none is disputed.
+
+1. Front matter `checks.attack` against the Check record, nit. The front matter recorded 0 objections while this record said the lesson had not been attacked. *Fixed:* both now record this attack (5 objections, none open).
+2. [[grp.classification.pair-a4-and-d6-sylow]], nit. "No subgroup of order $3$ is carried to itself by all of $V$" was shown only for $\langle (1\,2\,3) \rangle$. *Fixed:* the pair now shows the stronger statement for all four subgroups: each consists of $e$ and the two $3$-cycles leaving one point $k$ fixed, conjugation by $v$ carries those to $3$-cycles leaving $v(k)$ fixed, and every $v \ne e$ in $V$ moves every point. The script now asserts that $(1\,2)(3\,4)$ carries $(1\,2\,3)$ to $(1\,4\,2)$, that every $v \ne e$ in $V$ moves every point, and that no such $v$ carries any subgroup of order $3$ to itself.
+3. [[grp.classification.dihedral-from-inverting-involution]], nit. "Each hypothesis of part 1 is needed" was followed by examples for only two hypotheses. *Fixed:* the sentence now says that two of the hypotheses cannot be dropped, which is what the two examples show.
+4. `x.grp.classification.order-12-completeness.05` and `.13`, unclear. The statement of Exercise 5 named the method ("by finding an element of order $6$ and an element of order $2$ that inverts it"), which is [[tech.recognise-a-dihedral-group]]; Exercise 13 opened with "Run the scheme of this lesson the other way round". *Fixed:* Exercise 5 now ends at "Prove that $G$ is isomorphic to $D_6$"; Exercise 13 now describes its setup (a normal subgroup of order $4$ with a cyclic group of order $3$ acting on it by conjugation) without calling it the scheme. The solutions are unchanged.
+5. [[grp.classification.eg-order-12-case-tree]], unclear. The drawn tree has four leaves under $n_3 = 1$, but the text said that branch "has six leaves"; the six are actions. *Fixed:* the text now says the branch holds six actions, which give four groups, the four leaves of the tree.
+
 
 **Script.** `checks/order_12_complete.py` builds the five groups as permutation groups and tables (with $\mathrm{Dic}_3$ inside $S_7$ as in the preamble), finds explicit isomorphisms by search, and asserts the concrete claims of the units marked `script`:
 
-- the counts of the opening pair (subgroups of orders $3$ and $4$ in $A_4$ and $D_6$, which are normal, and the conjugations quoted);
+- the counts of the opening pair (subgroups of orders $3$ and $4$ in $A_4$ and $D_6$, which are normal, the conjugations quoted, and that no element of $V$ other than $e$ carries a subgroup of order $3$ of $A_4$ to itself);
 - [[grp.classification.s4-index-two-is-a4]]: $A_4$ is the only subgroup of order $12$ of $S_4$, and every $3$-cycle $c$ equals $(c^2)^2$;
 - the examples: the row of the tree for each of the five groups, that the six actions of $C_4$ and $V_4$ on $C_3$ give $C_{12}$, $\mathrm{Dic}_3$, $C_6 \times C_2$ and three copies of $D_6$, the three kernels inside one $D_6$, $A_4 = V \langle (1\,2\,3) \rangle$, and the matrix group $B$ with its $\rho$ and $\sigma$;
 - the witnesses of the five false statements (for [[grp.classification.false-neither-sylow-normal]], the count $12 - 8 = 4$ and that no one of the five groups has $n_3 = 4$ and $n_2 = 3$);
 - the answers to Exercises 1, 3, 4, 5, 6, 8, 10, 11, 12, 13, 14 and 16, and the counts in Exercise 15: the eight actions at order $20$ give five groups with the element-order counts of the table, the six at order $28$ give four, and the powers of $2$ modulo $5$ and of $3$ modulo $7$ are as stated.
 
-It also asserts instances only, which do not earn the mark `script`: that among the five groups only $D_6$ has an element of order $6$ inverted by an involution outside it, or two involutions with a product of order $6$ (the lemma on dihedral groups); that each of the four groups with a normal subgroup of order $3$ has the element of order $6$ and the pair $(t, k)$ that Proof B of [[grp.classification.order-12]] finds; that in $A_4$ the action on the four subgroups of order $3$ is faithful and each is its own normaliser; and that in every non-trivial action of $V_4$ on $C_3$ the two involutions of Case 3 of Proof A have orders $2$ and a product of order $6$. The theorems and their proofs, Exercise 2, Exercise 7 and Exercise 9 are marked `none`: they are arguments, with no concrete claim beyond those listed above.
+It also asserts instances only, which do not earn the mark `script`: that among the five groups only $D_6$ has an element of order $6$ inverted by an involution outside it, or two involutions with a product of order $6$ (the lemma on dihedral groups); that each of the four groups with a normal subgroup of order $3$ has the element of order $6$ and the pair $(t, k)$ that Proof B of [[grp.classification.order-12]] finds; that in $A_4$ the action on the four subgroups of order $3$ is faithful and each is its own normaliser; and that in every non-trivial action of $V_4$ on $C_3$ the two involutions of Case 3 of Proof A have orders $2$ and a product of order $6$. The theorems and their proofs, Exercise 2, Exercise 7 and Exercise 9 are marked `attacked` only, not `script`: they are arguments, with no concrete claim beyond those listed above.

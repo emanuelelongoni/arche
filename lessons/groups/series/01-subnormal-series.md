@@ -54,7 +54,7 @@ connections:
     reason: Exercise 15 shows that a finite group has every subgroup subnormal if and only if it is the direct product of its Sylow subgroups, which is one of the descriptions of a finite nilpotent group.
 checks:
   scripts: [checks/subnormal_series.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 10, open: 0, note: "First attack by a fresh agent of the session's model, given only the lesson and its script: 0 errors, 1 gap, 4 unclear, 5 nits, all accepted and fixed; the changed units await a second attack."}
 ---
 
 # Subnormal subgroups and series
@@ -63,7 +63,7 @@ Throughout, $G$ is a group with identity $e$. A subgroup $H$ of a subgroup $K$ i
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-reflection-in-d4-and-transposition-in-s3 check=script -->
+<!-- unit: kind=pair id=grp.series.pair-reflection-in-d4-and-transposition-in-s3 check=attacked,script -->
 **A reflection in $D_4$ and a transposition in $S_3$.**
 
 *Case 1: a reflection of the square.* Label the corners of a square $1, 2, 3, 4$ anticlockwise. Its eight symmetries form $D_4$; as permutations of the corners, $r = (1\,2\,3\,4)$ is the quarter turn and $s = (2\,4)$ is the reflection in the diagonal through corners $1$ and $3$. Let $H = \langle s \rangle = \lbrace e, s \rbrace$.
@@ -95,7 +95,7 @@ Case 1 is also the standard witness that normality is not transitive: $H \triang
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.series.subnormal-subgroup check=none -->
+<!-- unit: kind=definition id=grp.series.subnormal-subgroup check=attacked -->
 **Definition (series; subnormal and normal series; subnormal subgroups and their defect).**
 
 A *series* of a group $G$ is a finite chain of subgroups
@@ -117,14 +117,14 @@ each normal in the one before. The *defect* of $H$ in $G$ is the least $d$ for w
 
 A subgroup is subnormal exactly when it is a term of some subnormal series of $G$: a term $G_i$ of a subnormal series is joined to $G$ by the chain $G_i \trianglelefteq G_{i-1} \trianglelefteq \cdots \trianglelefteq G_0$; conversely a chain from $H$ to $G$ followed by the step $1 \trianglelefteq H$ is a subnormal series with $H$ as a term.
 
-<!-- unit: kind=definition id=grp.series.refinement check=none -->
+<!-- unit: kind=definition id=grp.series.refinement check=attacked -->
 **Definition (refinement; equivalent series).** Let $G = G_0 \ge \cdots \ge G_m = 1$ and $G = H_0 \ge \cdots \ge H_n = 1$ be series of $G$.
 
-- The second is a *refinement* of the first if every term of the first occurs among the terms of the second, in the same order: there are indices $0 = j_0 \le j_1 \le \cdots \le j_m = n$ with $G_i = H_{j_i}$. In other words, the second is obtained by inserting finitely many further subgroups between consecutive terms. A refinement of a subnormal series is called subnormal only if it is itself a subnormal series, that is, each inserted term is normal in the term above it and contains the term below as a normal subgroup.
+- The second is a *refinement* of the first if the first is a subsequence of the second, term by term and with multiplicity: there are indices $0 = j_0 < j_1 < \cdots < j_m = n$ with $G_i = H_{j_i}$ for every $i$. The indices are strictly increasing, so each term of the first series, repeated terms included, is matched to its own place in the second, and $m \le n$. In other words, the second is obtained by inserting finitely many further subgroups between consecutive terms, and deleting none. An inserted subgroup may equal a term already there: such repeated terms are needed for the refinement theorem of [[grp.series.schreier-refinement]], where two refinements must be brought to the same length. A refinement of a subnormal series is called subnormal only if it is itself a subnormal series, that is, each inserted term is normal in the term above it and contains the term below as a normal subgroup.
 - A refinement is *proper* if some term of the refinement is not a term of the original series. Inserting a copy of a term that is already there gives a refinement that is not proper.
 - Two subnormal series are *equivalent* if they have the same length $n$ and there is a bijection $\sigma$ of $\lbrace 0, \dots, n-1 \rbrace$ with $G_i / G_{i+1} \cong H_{\sigma(i)} / H_{\sigma(i)+1}$ for every $i$. So the two lists of factors agree up to order and isomorphism, counted with multiplicity.
 
-<!-- unit: kind=theorem id=grp.series.subnormal-closure-properties check=none -->
+<!-- unit: kind=theorem id=grp.series.subnormal-closure-properties check=attacked -->
 **Theorem (what subnormality survives).** Let $G$ be a group.
 
 1. *Transitivity.* If $H \mathrel{\trianglelefteq\trianglelefteq} K$ and $K \mathrel{\trianglelefteq\trianglelefteq} G$, then $H \mathrel{\trianglelefteq\trianglelefteq} G$, with defect at most the sum of the two defects.
@@ -135,7 +135,7 @@ A subgroup is subnormal exactly when it is a term of some subnormal series of $G
 
 Surjectivity in part 4 cannot be dropped: [[grp.series.false-image-of-subnormal-is-subnormal]].
 
-<!-- unit: kind=theorem id=grp.series.normal-closure-series check=none -->
+<!-- unit: kind=theorem id=grp.series.normal-closure-series check=attacked -->
 **Theorem (the normal closure series decides subnormality).** For subgroups $H \le K$ of $G$, write $H^K$ for the normal closure of $H$ in $K$: the subgroup generated by all conjugates $kHk^{-1}$ with $k \in K$. It is the smallest normal subgroup of $K$ containing $H$ ([[grp.cosets.normal-closure]]): it is normal because conjugation by an element of $K$ permutes the set of conjugates of $H$, and every normal subgroup of $K$ containing $H$ contains all these conjugates.
 
 Let $H \le G$. The *normal closure series* of $H$ in $G$ is defined by
@@ -151,14 +151,14 @@ Then:
 
 So a subgroup that is not subnormal has a normal closure series that stalls at a subgroup larger than $H$, as in $S_3$, or (in an infinite group) descends for ever without reaching $H$.
 
-<!-- unit: kind=theorem id=grp.series.subnormal-coprime-index-normal check=none -->
+<!-- unit: kind=theorem id=grp.series.subnormal-coprime-index-normal check=attacked -->
 **Theorem (a subnormal subgroup of coprime order and index is normal).** Let $G$ be a finite group and $H$ a subnormal subgroup of $G$ such that $|H|$ and $[G:H]$ are coprime. Then $H \trianglelefteq G$; indeed $H$ is characteristic in $G$.
 
 In particular, a subnormal Sylow subgroup of a finite group is normal. Neither hypothesis can be dropped: [[grp.series.false-coprime-normal-without-subnormal]] and [[grp.series.false-subnormal-prime-power-index-normal]].
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.series.subnormal-closure-properties.proof-intersect-and-project of=grp.series.subnormal-closure-properties check=none -->
+<!-- unit: kind=proof id=grp.series.subnormal-closure-properties.proof-intersect-and-project of=grp.series.subnormal-closure-properties check=attacked -->
 **Proof of the closure theorem: intersect the chain, or push it through the map, term by term.**
 
 *Idea.* Take a chain of normal steps from $H$ up to $G$. Intersecting every term with $K$, or applying $f$ to every term, or pulling every term back along $f$, gives a chain of the same length, and each step is still normal.
@@ -180,7 +180,7 @@ Fix a chain $H = H_d \trianglelefteq H_{d-1} \trianglelefteq \cdots \trianglelef
 
 **On a second proof.** Part 3 also follows from parts 1 and 2: $H \cap K$ is subnormal in $K$ by part 2, and $K$ is subnormal in $G$, so part 1 applies. That route gives only the bound $d + d'$ for the defect, where intersecting the two chains term by term gives $\max(d, d')$. The parts can also be proved by comparing normal closure series in place of arbitrary chains, using [[grp.series.normal-closure-series]]; that is the same idea, a term-by-term comparison of two chains, in other packaging. No proof by a different idea is known to the writer.
 
-<!-- unit: kind=proof id=grp.series.normal-closure-series.proof-descend-at-least-as-fast of=grp.series.normal-closure-series check=none -->
+<!-- unit: kind=proof id=grp.series.normal-closure-series.proof-descend-at-least-as-fast of=grp.series.normal-closure-series check=attacked -->
 **Proof A of the normal closure series theorem: compare term by term.**
 
 *Idea.* Each term of the closure series is the smallest normal subgroup of the previous term containing $H$, so it sits inside the corresponding term of any chain from $H$ to $G$.
@@ -196,8 +196,10 @@ Fix a chain $H = H_d \trianglelefteq H_{d-1} \trianglelefteq \cdots \trianglelef
 *Uses.* [[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].
 *Packaging.* Induction along the chain, on the index $i$.
 
-<!-- unit: kind=proof id=grp.series.normal-closure-series.proof-induct-on-defect of=grp.series.normal-closure-series check=none -->
-**Proof B of statement 4: induction on the defect, moving the ambient group.**
+<!-- unit: kind=proof id=grp.series.normal-closure-series.proof-induct-on-defect of=grp.series.normal-closure-series check=attacked -->
+**Proof B of the forward half of statement 4: induction on the defect, moving the ambient group.**
+
+This proof shows only that a chain of length $d$ from $H$ up to $G$ forces $N_d = H$. Statements 1, 2 and 3, the converse half of statement 4, and the claim that the series strictly decreases down to $H$ are proved in Proof A and not here.
 
 *Idea.* The closure series of $H$ in $G$, with its first term removed, is the closure series of $H$ in $N_1$. Shrinking the ambient group can only shrink every term of the closure series. Since $N_1$ lies in the first step $H_1$ of any chain, induction inside $H_1$ finishes.
 
@@ -211,19 +213,19 @@ Now prove, by induction on $d$, that a chain $H = H_d \trianglelefteq \cdots \tr
 
 $$N_d(H, G) = N_{d-1}\bigl(H, N_1(H, G)\bigr) \le N_{d-1}(H, H_1) = H .$$
 
-Since $H \le N_d(H, G)$, equality holds. The converse direction of statement 4, and statements 1 and 2, are as in Proof A. $\blacksquare$
+Since $H \le N_d(H, G)$, equality holds. $\blacksquare$
 
 *Uses.* [[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].
-*Packaging.* Induction on the defect $d$, over all groups at once.
+*Packaging.* Induction on the length $d$ of a chain, over all groups at once.
 
-**Comparing the two proofs.** Both rest on one fact: the normal closure is the smallest normal subgroup containing $H$. So by the standard of this library they are one idea in two packagings. Proof A walks down a fixed chain and compares it with the closure series step by step; it shows directly that the closure series is the fastest-descending chain of normal steps, which is statement 3. Proof B fixes nothing but the defect, and lets the ambient group change; its monotonicity lemma (a smaller ambient group gives a smaller closure series) is useful on its own. Proof A proves statement 3, which Proof B does not state.
+**Comparing the two proofs.** Both rest on one fact: the normal closure is the smallest normal subgroup containing $H$. So by the standard of this library they are one idea in two packagings. Proof A walks down a fixed chain and compares it with the closure series step by step; it shows directly that the closure series is the fastest-descending chain of normal steps, which is statement 3. Proof B fixes nothing but the defect, and lets the ambient group change; its monotonicity lemma (a smaller ambient group gives a smaller closure series) is useful on its own. Proof A proves every statement of the theorem; Proof B proves only the forward half of statement 4, and does not reach statement 3.
 
-<!-- unit: kind=proof id=grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order of=grp.series.subnormal-coprime-index-normal check=none -->
+<!-- unit: kind=proof id=grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order of=grp.series.subnormal-coprime-index-normal check=attacked -->
 **Proof A of the coprime-index theorem: $H$ is the only subgroup of its order one step up.**
 
 *Idea.* If $H \trianglelefteq L$ and $[L:H]$ is coprime to $|H|$, then no other subgroup of $L$ has the order of $H$. So $H$ is characteristic in $L$, and therefore normal in the term above $L$. Repeat up the chain.
 
-Induction on the defect $d$ of $H$. If $d \le 1$ then $H \trianglelefteq G$. Let $d \ge 2$, take a chain $H = H_d \trianglelefteq H_{d-1} \trianglelefteq \cdots \trianglelefteq H_0 = G$, and put $L = H_{d-1}$.
+We prove, by induction on $d$, that if $H$ has a chain $H = H_d \trianglelefteq H_{d-1} \trianglelefteq \cdots \trianglelefteq H_0 = G$ of length $d$, then $H \trianglelefteq G$. Here $d$ is the length of some chain, not necessarily the defect. If $d \le 1$ then $H \trianglelefteq G$. Let $d \ge 2$, take such a chain, and put $L = H_{d-1}$.
 
 *$H$ is the only subgroup of $L$ of order $|H|$.* Let $K \le L$ with $|K| = |H|$. Since $H \trianglelefteq L$, the quotient $L/H$ is a group ([[grp.cosets.quotient-group]]) and the image of $K$ in it is $KH/H$. By the second isomorphism theorem ([[grp.homs.second-isomorphism]]), $KH/H \cong K/(K \cap H)$, so by Lagrange's theorem the order of $KH/H$ divides $|K| = |H|$. The group $KH/H$ is a subgroup of $L/H$, so its order also divides $|L/H| = [L:H]$, and $[L:H]$ divides $[G:H] = [G:L][L:H]$ ([[grp.cosets.index-multiplicative]]). Since $|H|$ and $[G:H]$ are coprime, $KH/H$ is trivial, so $K \le H$, and $K = H$ because the orders are equal.
 
@@ -234,9 +236,9 @@ Induction on the defect $d$ of $H$. If $d \le 1$ then $H \trianglelefteq G$. Let
 *Characteristic in $G$.* Now that $H \trianglelefteq G$, the argument above with $L = G$ shows that $H$ is the only subgroup of $G$ of order $|H|$, so it is characteristic in $G$. $\blacksquare$
 
 *Uses.* [[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].
-*Packaging.* Induction on the defect; the step is a uniqueness argument.
+*Packaging.* Induction on the length of a chain; the step is a uniqueness argument.
 
-<!-- unit: kind=proof id=grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup of=grp.series.subnormal-coprime-index-normal check=none -->
+<!-- unit: kind=proof id=grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup of=grp.series.subnormal-coprime-index-normal check=attacked -->
 **Proof B of the coprime-index theorem: climb inside the largest normal $\pi$-subgroup.**
 
 *Idea.* Let $\pi$ be the set of primes dividing $|H|$. Every finite group has a largest normal subgroup whose order involves only primes in $\pi$, and it is characteristic. A subnormal subgroup of that kind climbs into it one step at a time. At the top, orders force it to be all of it.
@@ -245,18 +247,18 @@ Call a finite group a *$\pi$-group* if every prime dividing its order lies in $\
 
 *Step 1: a largest normal $\pi$-subgroup.* Let $X$ be a finite group. If $M$ and $N$ are normal $\pi$-subgroups of $X$, then $MN$ is a subgroup, normal in $X$, and $|MN| = |M||N|/|M \cap N|$ ([[grp.cosets.product-formula]]) divides $|M||N|$, so $MN$ is a $\pi$-group. Hence the product $O_\pi(X)$ of all normal $\pi$-subgroups of $X$ (finitely many) is a normal $\pi$-subgroup containing every normal $\pi$-subgroup. An automorphism of $X$ carries normal $\pi$-subgroups to normal $\pi$-subgroups, so it carries $O_\pi(X)$ into itself, hence onto itself: $O_\pi(X)$ is characteristic in $X$.
 
-*Step 2: a subnormal $\pi$-subgroup lies in $O_\pi$.* Let $H$ be a subnormal $\pi$-subgroup of a finite group $X$, of defect $d$; we show $H \le O_\pi(X)$ by induction on $d$. If $d = 0$ then $H = X$ is a normal $\pi$-subgroup of itself. If $d \ge 1$, take a chain $H = H_d \trianglelefteq \cdots \trianglelefteq H_1 \trianglelefteq H_0 = X$. In $H_1$ the subgroup $H$ has defect at most $d - 1$, so $H \le O_\pi(H_1)$ by induction. Now $O_\pi(H_1)$ is characteristic in $H_1$ and $H_1 \trianglelefteq X$, so $O_\pi(H_1) \trianglelefteq X$ ([[grp.homs.characteristic-subgroup]]). It is a normal $\pi$-subgroup of $X$, so it lies in $O_\pi(X)$. Hence $H \le O_\pi(X)$.
+*Step 2: a subnormal $\pi$-subgroup lies in $O_\pi$.* Let $H$ be a subnormal $\pi$-subgroup of a finite group $X$, of defect $d$; we show $H \le O_\pi(X)$ by strong induction on $d$, assuming the claim for every subnormal $\pi$-subgroup of defect less than $d$ in any finite group. If $d = 0$ then $H = X$ is a normal $\pi$-subgroup of itself. If $d \ge 1$, take a chain $H = H_d \trianglelefteq \cdots \trianglelefteq H_1 \trianglelefteq H_0 = X$. In $H_1$ the subgroup $H$ has defect at most $d - 1$, so $H \le O_\pi(H_1)$ by induction. Now $O_\pi(H_1)$ is characteristic in $H_1$ and $H_1 \trianglelefteq X$, so $O_\pi(H_1) \trianglelefteq X$ ([[grp.homs.characteristic-subgroup]]). It is a normal $\pi$-subgroup of $X$, so it lies in $O_\pi(X)$. Hence $H \le O_\pi(X)$.
 
 *Step 3: orders.* Return to $G$ and $H$ as in the theorem, with $\pi$ the primes dividing $|H|$, and let $O = O_\pi(G)$. By step 2, $H \le O$. The order of $O$ divides $|G| = |H| \cdot [G:H]$ by Lagrange's theorem. Every prime dividing $|O|$ lies in $\pi$, and no prime in $\pi$ divides $[G:H]$, so $|O|$ is coprime to $[G:H]$ and therefore divides $|H|$. With $H \le O$ this gives $O = H$. So $H = O_\pi(G)$, which is characteristic, and so normal, in $G$. $\blacksquare$
 
 *Uses.* [[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.homs.characteristic-subgroup]].
 *Packaging.* Induction on the defect for step 2, then a direct comparison of orders.
 
-**Comparing the two proofs.** Both climb the chain from $H$ to $G$ and pass normality through a characteristic subgroup at each step, which normality alone could not do. They differ in which characteristic subgroup. Proof A uses $H$ itself, made characteristic by a uniqueness argument that needs the coprimality at every step. Proof B uses a subgroup defined without reference to $H$, the largest normal $\pi$-subgroup, and uses coprimality only once, at the top. So Proof B proves more: *every* subnormal $\pi$-subgroup of a finite group lies in $O_\pi(G)$, with no condition on the index. For $\pi = \lbrace p \rbrace$ this says that a subnormal $p$-subgroup lies in the largest normal $p$-subgroup, which Exercise 11 reaches by another road. Proof A shows something Proof B hides: at each step $H$ is the unique subgroup of its order in the next term up.
+**Comparing the two proofs.** Both climb the chain from $H$ to $G$ and pass normality through a characteristic subgroup at each step, which normality alone could not do. They differ in which characteristic subgroup. Proof A uses $H$ itself, made characteristic by a uniqueness argument that needs the coprimality at every step. Proof B uses a subgroup defined without reference to $H$, the largest normal $\pi$-subgroup, and uses coprimality only once, at the top. So Proof B proves more: *every* subnormal $\pi$-subgroup of a finite group lies in $O_\pi(G)$, with no condition on the index. For $\pi = \lbrace p \rbrace$ this says that a subnormal $p$-subgroup lies in the largest normal $p$-subgroup $O_p(G)$. Exercise 11(b) reaches the same place by another road: it puts a subnormal $p$-subgroup inside every Sylow $p$-subgroup, so inside their intersection, and that intersection is $O_p(G)$. Indeed the intersection is a $p$-group, and normal because conjugation permutes the Sylow $p$-subgroups ([[grp.sylow.conjugacy]]), so it lies in $O_p(G)$; and $O_p(G)$, a normal $p$-subgroup, lies in every Sylow $p$-subgroup ([[grp.sylow.containment]] and [[grp.sylow.conjugacy]]). Proof A shows something Proof B hides: at each step $H$ is the unique subgroup of its order in the next term up.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-series-of-s4 check=script -->
+<!-- unit: kind=example id=grp.series.eg-series-of-s4 check=attacked,script -->
 **Example (a subnormal series of $S_4$ that is not normal).** Let $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $Z = \lbrace e, (1\,2)(3\,4) \rbrace$. Then
 
 $$S_4 > A_4 > V_4 > Z > 1$$
@@ -265,20 +267,20 @@ is a subnormal series without repetition: $A_4$ has index $2$ in $S_4$, $V_4$ is
 
 Deleting $Z$ gives $S_4 > A_4 > V_4 > 1$, a normal series with factors $C_2$, $C_3$ and $V_4$; the last is not cyclic, since every element of $V_4$ has order at most $2$. The first series is a proper refinement of this one. The chain $S_4 > S_3 > \cdots$, with $S_3$ the stabiliser of the point $4$, cannot begin a subnormal series: $S_3$ is not normal in $S_4$.
 
-<!-- unit: kind=example id=grp.series.eg-equivalent-series check=script -->
+<!-- unit: kind=example id=grp.series.eg-equivalent-series check=attacked,script -->
 **Example (equivalent and non-equivalent series).**
 
 - In $C_6 = \langle x \rangle$ the series $C_6 > \langle x^2 \rangle > 1$ and $C_6 > \langle x^3 \rangle > 1$ have factors $C_2, C_3$ and $C_3, C_2$. They are equivalent, by the bijection that swaps the two places.
 - In $V_4 = \lbrace e, a, b, ab \rbrace$ the series $V_4 > \langle a \rangle > 1$ and $V_4 > \langle b \rangle > 1$ are equivalent (both have factors $C_2, C_2$), yet no series refines both: a refinement of both would be a chain containing $\langle a \rangle$ and $\langle b \rangle$, and neither of these contains the other.
 - In $D_4$ the normal series $D_4 > \langle r \rangle > 1$ and $D_4 > \langle r^2, s \rangle > 1$ are not equivalent: the factors are $C_2, C_4$ and $C_2, V_4$, and $C_4 \not\cong V_4$ because $C_4$ has an element of order $4$. Inserting the centre $\langle r^2 \rangle$ into each gives $D_4 > \langle r \rangle > \langle r^2 \rangle > 1$ and $D_4 > \langle r^2, s \rangle > \langle r^2 \rangle > 1$, each with three factors of order $2$. These refinements are equivalent. That two subnormal series always have equivalent refinements is [[grp.series.schreier-refinement]].
 
-<!-- unit: kind=example id=grp.series.eg-subnormal-subgroups-of-d4 check=script -->
+<!-- unit: kind=example id=grp.series.eg-subnormal-subgroups-of-d4 check=attacked,script -->
 **Example (every subgroup of $D_4$ is subnormal).** With $r$ of order $4$ and $s$ a reflection, $D_4$ has ten subgroups: $1$, the centre $\langle r^2 \rangle$, the four subgroups $\langle s \rangle$, $\langle rs \rangle$, $\langle r^2 s \rangle$, $\langle r^3 s \rangle$ generated by one reflection, the rotation subgroup $\langle r \rangle$, the two Klein four-subgroups $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$, and $D_4$. Six are normal: $1$ and the centre, and the three subgroups of index $2$, and $D_4$. The other four have defect exactly $2$: $\langle s \rangle, \langle r^2 s \rangle \trianglelefteq \langle r^2, s \rangle \trianglelefteq D_4$ and $\langle rs \rangle, \langle r^3 s \rangle \trianglelefteq \langle r^2, rs \rangle \trianglelefteq D_4$. The normal closure series of $\langle s \rangle$ is $D_4 > \langle r^2, s \rangle > \langle s \rangle$, as in the pair. In $Q_8$, and in any abelian group, every subgroup is normal, so subnormal of defect at most $1$.
 
-<!-- unit: kind=example id=grp.series.eg-subnormal-sylow check=script -->
+<!-- unit: kind=example id=grp.series.eg-subnormal-sylow check=attacked,script -->
 **Example (a Sylow subgroup that is not subnormal).** By the coprime-index theorem a subnormal Sylow subgroup of a finite group is normal, so a Sylow subgroup that is not normal is not subnormal. In $D_6$, the twelve symmetries of a regular hexagon with $r$ of order $6$ and $s$ a reflection, the subgroup $P = \lbrace e, s, r^3, r^3 s \rbrace$ has order $4$, the largest power of $2$ dividing $12$, so it is a Sylow $2$-subgroup. It is not normal, since $r s r^{-1} = r^2 s \notin P$. So $P$ is not subnormal in $D_6$. Its normal closure is already $D_6$: it contains $s$, $r^2 s$ and $r^3$, hence $r^2$ and $r^3$, hence $r$.
 
-<!-- unit: kind=false-statement id=grp.series.false-every-subgroup-subnormal check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-every-subgroup-subnormal check=attacked,script -->
 **False: "every subgroup of a finite group is subnormal."**
 
 *Why it is tempting.* It holds in every abelian group, in $Q_8$, in $D_4$, and in every group of prime power order (Exercise 10). A finite group has finite chains of subgroups everywhere, so it looks as though one should always be able to climb from $H$ to $G$ in normal steps.
@@ -287,7 +289,7 @@ Deleting $Z$ gives $S_4 > A_4 > V_4 > 1$, a normal series with factors $C_2$, $C
 
 *Where the argument fails.* Every chain from $H$ upward ends at a subgroup of $G$, but its last step must be normal in $G$. In $S_3$ the only normal subgroups are $1$, $A_3$ and $S_3$, and the only one containing $(1\,2)$ is $S_3$, so the first step from $S_3$ down towards $H$ cannot be taken.
 
-<!-- unit: kind=false-statement id=grp.series.false-subnormal-defect-at-most-two check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-subnormal-defect-at-most-two check=attacked,script -->
 **False: "a subnormal subgroup of a finite group has defect at most $2$."**
 
 *Why it is tempting.* The standard witness that normality is not transitive has two steps, and in every group of order less than $16$ every subnormal subgroup has defect at most $2$. The reason for the second claim: if $H$ has defect $3$, the closure series $N_0 > N_1 > N_2 > N_3 = H$ is strictly decreasing, so $[G:H] \ge 2^3$, and $H \ne 1$ because the trivial subgroup is normal; so $|G| \ge 16$.
@@ -300,7 +302,7 @@ so by [[grp.series.normal-closure-series]] the subgroup $\langle s \rangle$ has 
 
 *Where the argument fails.* The evidence comes only from groups of order less than $16$, and the one constraint it reflects is $[G:H] \ge 2^d$: each step of the closure series at least halves the order. Nothing else limits the number of steps, so in larger groups the defect can grow with the order, as $D_{2^k}$ shows.
 
-<!-- unit: kind=false-statement id=grp.series.false-image-of-subnormal-is-subnormal check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-image-of-subnormal-is-subnormal check=attacked,script -->
 **False: "the image of a subnormal subgroup under any homomorphism is subnormal in the target"** (surjectivity dropped from part 4 of [[grp.series.subnormal-closure-properties]]).
 
 *Why it is tempting.* Images of normal steps are normal steps, and preimages need no surjectivity.
@@ -309,7 +311,7 @@ so by [[grp.series.normal-closure-series]] the subgroup $\langle s \rangle$ has 
 
 *Where the argument fails.* Pushing the chain through $f$ gives $f(H) = f(H_d) \trianglelefteq \cdots \trianglelefteq f(H_0) = f(G)$, a chain that ends at the image $f(G)$, not at the target. So $f(H)$ is subnormal in $f(G)$, here $\langle (1\,2) \rangle$ in itself, and nothing connects $f(G)$ to $S_3$.
 
-<!-- unit: kind=false-statement id=grp.series.false-coprime-normal-without-subnormal check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-coprime-normal-without-subnormal check=attacked,script -->
 **False: "a subgroup of a finite group whose order is coprime to its index is normal"** (subnormality dropped from [[grp.series.subnormal-coprime-index-normal]]).
 
 *Why it is tempting.* For normal Hall subgroups the coprimality makes the subgroup unique of its order, and it is tempting to think that coprimality alone makes it so.
@@ -318,7 +320,7 @@ so by [[grp.series.normal-closure-series]] the subgroup $\langle s \rangle$ has 
 
 *Where the argument fails.* Proof A needs a chain of normal steps from $H$ to climb; without one, the uniqueness argument has no subgroup $L$ in which $H$ is normal, so no quotient $L/H$ to work in. Proof B needs $H \le O_\pi(G)$, which comes from subnormality; here $\pi = \lbrace 2 \rbrace$ and $O_\pi(S_3) = 1$.
 
-<!-- unit: kind=false-statement id=grp.series.false-subnormal-prime-power-index-normal check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-subnormal-prime-power-index-normal check=attacked,script -->
 **False: "a subnormal subgroup of prime power index is normal"** (coprimality dropped from [[grp.series.subnormal-coprime-index-normal]]).
 
 *Why it is tempting.* A subnormal subgroup of prime index is normal (Exercise 6), and the coprime-index theorem covers a Sylow subgroup, whose index is coprime to $p$.
@@ -329,7 +331,7 @@ so by [[grp.series.normal-closure-series]] the subgroup $\langle s \rangle$ has 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $S_4$, compute the normal closure series of $H = \langle (1\,2)(3\,4) \rangle$ and of $K = \langle (1\,2\,3) \rangle$. Which of $H$ and $K$ is subnormal in $S_4$, and with what defect?
 
 <details>
@@ -347,7 +349,7 @@ so by [[grp.series.normal-closure-series]] the subgroup $\langle s \rangle$ has 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.02 form=find-flaw marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.02 form=find-flaw marking=rule level=1 check=attacked,script -->
 **Exercise 2.** The following argument claims that normality is transitive. Exactly one step is wrong. Which, and why?
 
 > Suppose $H \trianglelefteq K$ and $K \trianglelefteq G$, and let $g \in G$.
@@ -374,7 +376,7 @@ Step (4) becomes true if "$H \trianglelefteq K$" is replaced by "$H$ is characte
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Supply the missing sentence in this proof that $H \cap K$ is subnormal in $K$ whenever $H$ is subnormal in $G$ and $K \le G$.
 
 > Let $H = H_d \trianglelefteq H_{d-1} \trianglelefteq \cdots \trianglelefteq H_0 = G$ and put $L_i = H_i \cap K$. Then $L_0 = K$, $L_d = H \cap K$ and $L_{i+1} \le L_i$. To show $L_{i+1} \trianglelefteq L_i$, let $x \in L_i$ and $y \in L_{i+1}$. $\underline{\qquad\qquad}$ So $x y x^{-1} \in H_{i+1} \cap K = L_{i+1}$.
@@ -392,7 +394,7 @@ Both halves are needed: the first uses the chain, the second only that $K$ is cl
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.04 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.04 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Find a group $G$ of the smallest possible order with subgroups $H \trianglelefteq K \trianglelefteq G$ such that $H$ is not normal in $G$. Show that no group of smaller order has such subgroups.
 
 <details>
@@ -410,7 +412,7 @@ Both halves are needed: the first uses the chain, the second only that $K$ is cl
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** List the subnormal subgroups, with their defects, of (a) $S_4$, (b) $A_4$, (c) $D_6$, the twelve symmetries of a regular hexagon. (d) Check that every subgroup of $Q_8$ is subnormal.
 
 <details>
@@ -418,11 +420,17 @@ Both halves are needed: the first uses the chain, the second only that $K$ is cl
 
 A subgroup is subnormal exactly when its normal closure series reaches it ([[grp.series.normal-closure-series]]), and if $H \le N$ with $N$ normal then $H$ is subnormal in $G$ whenever it is subnormal in $N$ (part 1 of [[grp.series.subnormal-closure-properties]]).
 
-**(a) $S_4$: seven subnormal subgroups.** $S_4$ (defect $0$); $A_4$, $V_4$ and $1$ (defect $1$); and the three subgroups $\langle (1\,2)(3\,4) \rangle$, $\langle (1\,3)(2\,4) \rangle$, $\langle (1\,4)(2\,3) \rangle$ (defect $2$, by Exercise 1). No other subgroup is subnormal. A subgroup containing a transposition or a $4$-cycle contains an odd permutation, so its normal closure is a normal subgroup of $S_4$ containing an odd permutation. The normal subgroups of $S_4$ are $1$, $V_4$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-sn]]), so the normal closure is $S_4$ and the closure series stalls there. This disposes of the subgroups of order $2$ generated by a transposition, the cyclic subgroups of order $4$, the Klein four-subgroups containing a transposition, the subgroups of order $6$ and of order $8$. A subgroup of order $3$ is not subnormal by Exercise 1. Every subgroup of $S_4$ is of one of the kinds listed ([[grp.zoo.s4]]): the thirty subgroups are $1$, nine of order $2$, four of order $3$, seven of order $4$, four of order $6$, three of order $8$, $A_4$ and $S_4$.
+**(a) $S_4$: seven subnormal subgroups.** $S_4$ (defect $0$); $A_4$, $V_4$ and $1$ (defect $1$); and the three subgroups $\langle (1\,2)(3\,4) \rangle$, $\langle (1\,3)(2\,4) \rangle$, $\langle (1\,4)(2\,3) \rangle$ (defect $2$). Exercise 1 gives defect $2$ for $\langle (1\,2)(3\,4) \rangle$. The other two are its conjugates in $S_4$, since the three double transpositions have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), and a conjugate of a subnormal subgroup has the same defect (part 4 of [[grp.series.subnormal-closure-properties]]). No other subgroup is subnormal. A subgroup containing a transposition or a $4$-cycle contains an odd permutation, so its normal closure is a normal subgroup of $S_4$ containing an odd permutation. The normal subgroups of $S_4$ are $1$, $V_4$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-sn]]), so the normal closure is $S_4$ and the closure series stalls there. This disposes of the subgroups of order $2$ generated by a transposition, the cyclic subgroups of order $4$, the Klein four-subgroups containing a transposition, the subgroups of order $6$ and of order $8$. A subgroup of order $3$ is generated by a $3$-cycle, so it is a conjugate in $S_4$ of $\langle (1\,2\,3) \rangle$, all $3$-cycles having the same cycle type. Exercise 1 shows that $\langle (1\,2\,3) \rangle$ is not subnormal; if a conjugate of it were subnormal, then so would it be, by part 4 applied to conjugation back. So no subgroup of order $3$ is subnormal. Every subgroup of $S_4$ is of one of the kinds listed ([[grp.zoo.s4]]): the thirty subgroups are $1$, nine of order $2$, four of order $3$, seven of order $4$, four of order $6$, three of order $8$, $A_4$ and $S_4$.
 
-**(b) $A_4$: six subnormal subgroups.** $A_4$ (defect $0$), $V_4$ and $1$ (defect $1$), and the three subgroups of order $2$ (defect $2$, through $V_4$). The subgroups of order $3$ are not subnormal: as in Exercise 1, the normal closure of one of them in $A_4$ is $A_4$.
+**(b) $A_4$: six subnormal subgroups.** $A_4$ (defect $0$), $V_4$ and $1$ (defect $1$), and the three subgroups of order $2$ (defect $2$).
 
-**(c) $D_6$: exactly the seven normal subgroups.** They are $1$, the centre $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ and $D_6$. The other nine subgroups are the six generated by one reflection and the three Klein four-subgroups $\langle r^3, r^i s \rangle$. For a reflection $r^i s$, the conjugates are the reflections $r^{i + 2j} s$ (conjugating by $r^k$ or by $r^k s$ gives $r^{i+2k} s$ or $r^{2k-i} s$), which generate $\langle r^2, r^i s \rangle$, a copy of $S_3$; inside that copy the reflection again has normal closure the whole copy. So the closure series stalls at a group of order $6$. A Klein four-subgroup $\langle r^3, r^i s \rangle$ contains $r^i s$ and $r^3$, so its normal closure contains $\langle r^2, r^i s \rangle$ and $r^3$, and is $D_6$.
+*The ten subgroups of $A_4$.* The elements of $A_4$ are $e$, the three double transpositions and the eight $3$-cycles. By Lagrange's theorem a subgroup has order $1$, $2$, $3$, $4$, $6$ or $12$. A subgroup of prime order is cyclic, generated by any of its non-identity elements, so there are three of order $2$ (one for each double transposition) and four of order $3$ (each contains two of the eight $3$-cycles). A subgroup of order $4$ has no element of order $3$, so it consists of $e$ and the three double transpositions: it is $V_4$. There is none of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). With $1$ and $A_4$ that makes ten.
+
+*Order $2$: defect exactly $2$.* Each subgroup of order $2$ is normal in the abelian group $V_4$, and $V_4 \trianglelefteq A_4$, so its defect is at most $2$. It is not normal in $A_4$: conjugating a double transposition by a $3$-cycle moves it to another, for instance $(1\,2\,3)(1\,2)(3\,4)(1\,2\,3)^{-1} = (2\,3)(1\,4)$. So the defect is not $1$, and it is not $0$ either.
+
+*Order $3$: not subnormal.* Exercise 1 shows that the normal closure of $\langle (1\,2\,3) \rangle$ in $A_4$ is $A_4$, so its closure series in $A_4$ stalls at $A_4$. Conjugation by an element of $S_4$ restricts to an automorphism of the normal subgroup $A_4$, and carries $\langle (1\,2\,3) \rangle$ to any other subgroup of order $3$, since all $3$-cycles are conjugate in $S_4$. Automorphisms preserve subnormality (part 4 of [[grp.series.subnormal-closure-properties]]), so none of the four is subnormal in $A_4$.
+
+**(c) $D_6$: exactly the seven normal subgroups.** They are $1$, the centre $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ and $D_6$. The defects are $0$ for $D_6$ and $1$ for each of the other six, since each is normal and not all of $D_6$. The other nine of the sixteen subgroups ([[grp.zoo.dn]]) are the six generated by one reflection and the three Klein four-subgroups $\langle r^3, r^i s \rangle$. For a reflection $r^i s$, the conjugates are the reflections $r^{i + 2j} s$ (conjugating by $r^k$ or by $r^k s$ gives $r^{i+2k} s$ or $r^{2k-i} s$), which generate $\langle r^2, r^i s \rangle$, a copy of $S_3$; inside that copy the reflection again has normal closure the whole copy. So the closure series stalls at a group of order $6$. A Klein four-subgroup $\langle r^3, r^i s \rangle$ contains $r^i s$ and $r^3$, so its normal closure contains $\langle r^2, r^i s \rangle$ and $r^3$, and is $D_6$.
 
 **(d) $Q_8$.** Every subgroup of $Q_8$ is normal: the subgroups other than $1$ and $Q_8$ are the centre $\lbrace \pm 1 \rbrace$ and three subgroups of index $2$. So each is subnormal of defect at most $1$.
 
@@ -432,7 +440,7 @@ A subgroup is subnormal exactly when its normal closure series reaches it ([[grp
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $G$ be a group, not necessarily finite, and let $H$ be a subnormal subgroup of $G$ whose index $[G:H]$ is a prime $p$. Prove that $H$ is normal in $G$.
 
 <details>
@@ -450,7 +458,7 @@ Subnormality is needed: $\langle (1\,2) \rangle$ has prime index $3$ in $S_3$ an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.07 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.07 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 7.** True or false? Give a proof or a witness for each.
 
 (a) If $H$ is subnormal in $G$ and $H \le K \le G$, then $H$ is subnormal in $K$.
@@ -474,7 +482,7 @@ Subnormality is needed: $\langle (1\,2) \rangle$ has prime index $3$ in $S_3$ an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.08 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.08 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 8.** True or false? Give a proof or a witness for each.
 
 (a) If $H$ is subnormal in $G$ and $N \trianglelefteq G$, then $HN$ is subnormal in $G$.
@@ -500,7 +508,7 @@ On (b): the subgroup generated by two subnormal subgroups of a finite group is a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $G$ be finite, and let $H$ be subnormal in $G$ with $|H|$ coprime to $[G:H]$. The lines below, put in the right order, prove the inductive step of a proof that $H \trianglelefteq G$, by induction on the length of a chain. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** Let $K \le L$ with $|K| = |H|$. The image $KH/H$ of $K$ in $L/H$ is isomorphic to $K/(K \cap H)$, so its order divides $|K| = |H|$.
@@ -528,19 +536,25 @@ Line X is false in general: it claims that normality is transitive (Exercise 2).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.10 form=prove marking=judged level=2 check=none -->
-**Exercise 10.** Let $p$ be a prime and $G$ a group of order $p^n$. Prove that every subgroup $H$ of $G$ is subnormal in $G$, and that if $|H| = p^m$ its defect is at most $n - m$. Is the bound attained?
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.10 form=prove marking=judged level=2 check=attacked,script -->
+**Exercise 10.** Let $p$ be a prime and $G$ a group of order $p^n$. (a) Prove that every subgroup $H$ of $G$ is subnormal in $G$, and that if $|H| = p^m$ its defect is at most $n - m$.
+(b) Show that when $m = 0$ and $n \ge 2$ the bound is never attained.
+(c) Take $p = 2$. For each $n \ge 2$, find a group of order $2^n$ and a subgroup of order $2$ in it whose defect is exactly $n - 1$.
 
 <details>
 <summary>Solution</summary>
 
-In a finite $p$-group every proper subgroup is strictly smaller than its normaliser ([[grp.pgroups.normalisers-grow]]). Define $K_0 = H$ and $K_{j+1} = N_G(K_j)$. Each $K_j$ is normal in its normaliser $K_{j+1}$. While $K_j \ne G$, the inclusion $K_j < K_{j+1}$ is strict, so $|K_{j+1}| \ge p \, |K_j|$ by Lagrange's theorem, the orders being powers of $p$. Starting from $|K_0| = p^m$, after at most $n - m$ strict steps the order reaches $p^n$, so $K_t = G$ for some $t \le n - m$. Read backwards,
+(a) In a finite $p$-group every proper subgroup is strictly smaller than its normaliser ([[grp.pgroups.normalisers-grow]]). Define $K_0 = H$ and $K_{j+1} = N_G(K_j)$. Each $K_j$ is normal in its normaliser $K_{j+1}$. While $K_j \ne G$, the inclusion $K_j < K_{j+1}$ is strict, so $|K_{j+1}| \ge p \, |K_j|$ by Lagrange's theorem, the orders being powers of $p$. Starting from $|K_0| = p^m$, after at most $n - m$ strict steps the order reaches $p^n$, so $K_t = G$ for some $t \le n - m$. Read backwards,
 
 $$H = K_0 \trianglelefteq K_1 \trianglelefteq \cdots \trianglelefteq K_t = G$$
 
 is a chain of normal steps of length $t$, so $H$ is subnormal with defect at most $t \le n - m$. $\blacksquare$
 
-*The bound is attained.* In $D_{2^k}$, of order $2^{k+1}$, the subgroup $\langle s \rangle$ of order $2$ has defect exactly $k = (k+1) - 1$ ([[grp.series.false-subnormal-defect-at-most-two]] and Exercise 12).
+(b) If $m = 0$ then $H = 1$, which is normal in $G$, so its defect is at most $1$. When $n \ge 2$ this is less than the bound $n - 0 = n$.
+
+(c) Let $k = n - 1 \ge 1$ and take $D_{2^k}$, of order $2 \cdot 2^k = 2^n$, generated by a rotation $r$ of order $2^k$ and a reflection $s$. The subgroup $\langle s \rangle$ has order $2$ and defect exactly $k = n - 1$ (Exercise 12, with $n = 2^k$ there; for $k = 3$ this is [[grp.series.false-subnormal-defect-at-most-two]]). For $n = 2$ the group $D_2$ is the Klein four-group and the defect is $1$.
+
+*What else is true.* The bound is always attained when $m = n$ (defect $0$) and when $m = n - 1$: a subgroup of index $p$ in a $p$-group is normal and proper, so has defect $1$. For $p = 2$ and every $m$ with $1 \le m \le n - 1$, the subgroup $\langle r^{2^{n-m}}, s \rangle$ of $D_{2^{n-1}}$ has order $2^m$. For $0 \le i < n - m$, its normal closure in $\langle r^{2^i}, s \rangle$ contains the normal closure of $\langle s \rangle$, which is $\langle r^{2^{i+1}}, s \rangle$ by the lemma of Exercise 12; that subgroup is normal in $\langle r^{2^i}, s \rangle$ and contains $r^{2^{n-m}}$ and $s$, so it is the normal closure. Hence the normal closure series is $\langle r, s \rangle > \langle r^2, s \rangle > \cdots > \langle r^{2^{n-m}}, s \rangle$, strictly decreasing, and the defect is exactly $n - m$.
 
 **Techniques.** [[tech.climb-by-normalisers]].
 
@@ -548,7 +562,7 @@ is a chain of normal steps of length $t$, so $H$ is subnormal with defect at mos
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $G$ be a finite group, $p$ a prime, $P$ a Sylow $p$-subgroup of $G$ and $H$ a subnormal subgroup of $G$.
 
 (a) Show that $P \cap H$ is a Sylow $p$-subgroup of $H$.
@@ -578,7 +592,7 @@ Part (c) is also a case of [[grp.series.subnormal-coprime-index-normal]], since 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.12 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.12 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 12.** Let $D_n$ (of order $2n$) be generated by a rotation $r$ of order $n$ and a reflection $s$, with $s r s = r^{-1}$.
 
 (a) Compute the normal closure series of $\langle s \rangle$ in $D_n$ for $n = 4, 6, 8, 12$.
@@ -611,19 +625,20 @@ Part (c) is also a case of [[grp.series.subnormal-coprime-index-normal]], since 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.13 form=example-hunt marking=rule level=3 check=none -->
-**Exercise 13.** Find a group $G$ and subgroups $G = K_0 \ge K_1 \ge K_2 \ge \cdots$, each subnormal in $G$, whose intersection is not subnormal in $G$. Show that no finite group has such a chain.
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.13 form=example-hunt marking=rule level=3 check=attacked -->
+**Exercise 13.** (a) Find a group $G$ and subgroups $G = K_0 \ge K_1 \ge K_2 \ge \cdots$, each subnormal in $G$, whose intersection is not subnormal in $G$.
+(b) Can $G$ in (a) be finite? Prove your answer.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** The infinite dihedral group $G = \langle r, s \rangle$, with $r$ of infinite order, $s^2 = e$ and $s r s = r^{-1}$ ([[grp.zoo.infinite-dihedral]]), with $K_j = \langle r^{2^j}, s \rangle$.
+**Answer.** (a) The infinite dihedral group $G = \langle r, s \rangle$, with $r$ of infinite order, $s^2 = e$ and $s r s = r^{-1}$ ([[grp.zoo.infinite-dihedral]]), with $K_j = \langle r^{2^j}, s \rangle$. (b) No: in a finite group every such intersection is subnormal.
 
 Every element of $G$ is $r^a$ or $r^a s$ for a unique integer $a$, and $K_j$ consists of the $r^a$ and $r^a s$ with $2^j$ dividing $a$. So $K_{j+1}$ has index $2$ in $K_j$, hence is normal in it, and $K_j$ is subnormal in $G$ with defect at most $j$. The intersection of all the $K_j$ consists of the $r^a$ and $r^a s$ with $a$ divisible by every power of $2$, that is $a = 0$: it is $\langle s \rangle = \lbrace e, s \rbrace$.
 
 *$\langle s \rangle$ is not subnormal.* The computation in the lemma of Exercise 12 uses no finiteness: the normal closure of $\langle s \rangle$ in $\langle r^a, s \rangle$ is $\langle r^{2a}, s \rangle$. Starting from $N_0 = G = \langle r, s \rangle$, induction on $j$ gives that the normal closure series of $\langle s \rangle$ in $G$ is $N_j = \langle r^{2^j}, s \rangle = K_j$, and each $N_j$ is infinite. It never reaches $\langle s \rangle$, so by [[grp.series.normal-closure-series]] the subgroup $\langle s \rangle$ is not subnormal.
 
-*No finite example.* A finite group has finitely many subgroups, so a descending chain $K_0 \ge K_1 \ge \cdots$ in it is constant from some point on, and its intersection is one of the $K_j$, which is subnormal. More generally, in a finite group an intersection of any family of subnormal subgroups is an intersection of finitely many of them, and is subnormal by part 3 of [[grp.series.subnormal-closure-properties]], applied repeatedly.
+*(b) No finite example.* A finite group has finitely many subgroups, so a descending chain $K_0 \ge K_1 \ge \cdots$ in it is constant from some point on, and its intersection is one of the $K_j$, which is subnormal. More generally, in a finite group an intersection of any family of subnormal subgroups is an intersection of finitely many of them, and is subnormal by part 3 of [[grp.series.subnormal-closure-properties]], applied repeatedly.
 
 **Techniques.** [[tech.test-against-infinite-groups]], [[tech.combine-all-conjugates]].
 
@@ -631,7 +646,7 @@ Every element of $G$ is $r^a$ or $r^a s$ for a unique integer $a$, and $K_j$ con
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.14 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.14 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Find every subnormal subgroup of $S_5$, with its defect.
 
 <details>
@@ -647,7 +662,7 @@ The normal subgroups of $S_5$ are $1$, $A_5$ and $S_5$ ([[grp.permutations.norma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.subnormal-series.15 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.subnormal-series.15 form=prove marking=judged level=4 check=attacked -->
 **Exercise 15.** Let $G$ be a finite group. Prove that the following are equivalent.
 
 (i) Every subgroup of $G$ is subnormal in $G$.
@@ -665,7 +680,7 @@ Let $p_1, \dots, p_k$ be the distinct primes dividing $|G|$.
 
 *(iii) implies (i).* Let $G = P_1 \times \cdots \times P_k$ internally, with $|P_i|$ a power of $p_i$, and let $H \le G$.
 
-*Step 1: $H$ is the product of the subgroups $H \cap P_i$.* Let $h \in H$ and write $h = h_1 \cdots h_k$ with $h_i \in P_i$; the $h_i$ commute with one another. Let $n$ be the order of $h$, write $n = p_i^{a_i} q_i$ with $q_i$ coprime to $p_i$, and put $u = h^{q_i}$. For $l \ne i$ the order of $h_l$ is a power of $p_l$ dividing $n$, hence divides $q_i$, so $h_l^{q_i} = e$; thus $u = h_i^{q_i}$. Since $q_i$ is coprime to the order of $h_i$, some power of $h_i^{q_i}$ is $h_i$. So $h_i$ is a power of $u \in H$, and $h_i \in H \cap P_i$. Hence $H = (H \cap P_1) \cdots (H \cap P_k)$.
+*Step 1: $H$ is the product of the subgroups $H \cap P_i$.* Let $h \in H$ and write $h = h_1 \cdots h_k$ with $h_i \in P_i$; the $h_i$ commute with one another. Let $n$ be the order of $h$, write $n = p_i^{a_i} q_i$ with $q_i$ coprime to $p_i$, and put $u = h^{q_i}$. Then $e = h^n = h_1^n \cdots h_k^n$, because the $h_l$ commute, and each $h_l^n$ lies in $P_l$; since an element of the internal direct product is written in only one way as a product of one element from each factor, $h_l^n = e$ for every $l$, so the order of $h_l$ divides $n$. For $l \ne i$ the order of $h_l$ is a power of $p_l$ dividing $n$, hence divides $q_i$, so $h_l^{q_i} = e$; thus $u = h_i^{q_i}$. Since $q_i$ is coprime to the order of $h_i$, some power of $h_i^{q_i}$ is $h_i$. So $h_i$ is a power of $u \in H$, and $h_i \in H \cap P_i$. Hence $H = (H \cap P_1) \cdots (H \cap P_k)$.
 
 *Step 2: chains in each factor.* Each $H \cap P_i$ is a subgroup of the $p_i$-group $P_i$, so by Exercise 10 there is a chain $H \cap P_i = A_{i,t} \trianglelefteq A_{i,t-1} \trianglelefteq \cdots \trianglelefteq A_{i,0} = P_i$; repeating the last term of the shorter chains, all $k$ chains can be given the same length $t$.
 
@@ -687,7 +702,7 @@ The groups described are the finite nilpotent groups ([[grp.nilpotent.finite-cha
 
 **[[tech.define-the-smallest-such-object]]: define the smallest (or largest) object of a kind.** The normal closure series is built from smallest normal subgroups containing $H$, and both proofs of [[grp.series.normal-closure-series]] turn on that minimality. [[grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup]] defines the largest normal $\pi$-subgroup by multiplying all normal $\pi$-subgroups. Where else: [[grp.cosets.core]]; [[grp.solvable.derived-subgroup]]; [[grp.nilpotent.fitting-subgroup]].
 
-**[[tech.induct-along-a-series]]: induct on the length of a chain, one step at a time.** Both proofs of [[grp.series.subnormal-coprime-index-normal]] induct on the defect and handle the top or bottom step of a chain. Where else: [[grp.series.jordan-holder]]; [[grp.solvable.solvable-group]]; [[grp.nilpotent.normaliser-condition]].
+**[[tech.induct-along-a-series]]: induct on the length of a chain, one step at a time.** Both proofs of [[grp.series.subnormal-coprime-index-normal]] induct along a chain (Proof A on the length of a chain, Proof B on the defect) and handle the top or bottom step of a chain. Where else: [[grp.series.jordan-holder]]; [[grp.solvable.solvable-group]]; [[grp.nilpotent.normaliser-condition]].
 
 **[[tech.pass-through-a-characteristic-subgroup]]: a characteristic subgroup of a normal subgroup is normal.** Both proofs of [[grp.series.subnormal-coprime-index-normal]] use it at every step of the chain ($H$ itself in Proof A, $O_\pi$ in Proof B); Exercise 9 puts the steps of Proof A in order. Exercise 2 is the failed version of the move, with "normal" where "characteristic" is needed. Where else: [[grp.homs.characteristic-subgroup]]; [[grp.sylow.order-pqr]]; [[grp.series.minimal-normal-subgroup]].
 
@@ -720,17 +735,33 @@ Exercises 2, 6, 7 and 14 use none of these techniques; each says so in its solut
 - **What uses it.** Every later lesson of the cluster: a composition series ([[grp.series.composition-series]]) is a subnormal series with simple factors, and a chief series ([[grp.series.chief-series]]) is a normal series that cannot be refined by normal subgroups of $G$. Refinement and equivalence, defined here, are the language of [[grp.series.schreier-refinement]] and [[grp.series.jordan-holder]]. The chain conditions on subnormal subgroups appear in [[grp.series.chain-conditions]].
 - **What it illuminates.** In a finite nilpotent group every subgroup is subnormal, and conversely (Exercise 15); this is one of the descriptions collected in [[grp.nilpotent.finite-characterisation]], and the climb by normalisers of Exercise 10 is [[grp.nilpotent.normaliser-condition]].
 - **The same idea.** The proof of the closure theorem intersects a chain with a subgroup and pushes it through a surjection term by term, as [[grp.solvable.closure-properties]] does with the derived series.
-- **Stated, not proved.** The intersection of two subnormal subgroups is subnormal in any group (part 3 of the closure theorem). The subgroup generated by two subnormal subgroups is subnormal in every finite group, a theorem of Wielandt that is deeper and is not proved in this cluster; in infinite groups it can fail. An intersection of infinitely many subnormal subgroups need not be subnormal (Exercise 13).
+- **Intersections and joins.** The intersection of two subnormal subgroups is subnormal in any group, and so is the intersection of finitely many (part 3 of the closure theorem, proved above). An intersection of infinitely many subnormal subgroups need not be subnormal; Exercise 13 gives a witness in the infinite dihedral group and proves that none exists in a finite group.
+- **Stated, not proved.** The subgroup generated by two subnormal subgroups is subnormal in every finite group, a theorem of Wielandt that is deeper and is not proved in this cluster; in infinite groups it can fail.
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs and solutions or tried to break them. No unit is marked `attacked`, and none is disputed.
+**Attack.** On 4 December 2026 one attacker, a fresh agent given only this file and its script, re-derived every proof and solution, recomputed the counts (thirty subgroups of $S_4$, ten of $A_4$, sixteen of $D_6$ with exactly the seven normal ones subnormal) and ran the script. It raised 10 objections: 0 errors, 1 gap, 4 unclear, 5 nits. It found every statement, proof and stated answer correct. All 10 objections were accepted. None is open and no unit is disputed.
+
+**The objections, and what was done about each.**
+
+1. Connections section, unclear. "Stated, not proved" listed the intersection of two subnormal subgroups and the failure for infinitely many, both of which the lesson proves (part 3 of the closure theorem; Exercise 13). Fixed: those two facts now sit in their own bullet, with where they are proved, and only Wielandt's theorem on joins, and its failure in infinite groups, remains under "Stated, not proved".
+2. [[grp.series.refinement]], unclear. The indices $j_0 \le j_1 \le \cdots$ let a "refinement" drop a repeated term, against "inserting further subgroups" and against counting factors with multiplicity. Fixed: the indices are now strictly increasing, so the original series is a subsequence of the refinement term by term with multiplicity; the definition says that an inserted term may equal one already there, and why the refinement theorem needs this.
+3. [[x.grp.series.subnormal-series.05]], gap. (a) applied Exercise 1 to all three double-transposition subgroups and all four subgroups of order $3$, though it treats one of each; (b) did not show the order-$2$ subgroups are not normal in $A_4$, nor that its list of subgroups of $A_4$ is complete; (c) did not state the defects. Fixed: (a) now passes from Exercise 1 to the conjugates by cycle type and part 4 of the closure theorem; (b) lists the ten subgroups of $A_4$ with a reason for each order, shows the order-$2$ subgroups are not normal, and moves the order-$3$ case to all four subgroups by conjugation in $S_4$; (c) states the defects and cites the subgroup list. The script now asserts the subgroup counts by order for $S_4$, $A_4$ and $D_6$, the two conjugacy classes of subgroups used in (a), the non-normality and defects in (b), and the defects in (c).
+4. [[x.grp.series.subnormal-series.10]], unclear. "Is the bound attained?" was ambiguous: for $m = 0$ and $n \ge 2$ it never is, and the solution treated only $m = 1$. Fixed: the question is split into (b), showing the bound fails for $m = 0$, and (c), asking for $p = 2$ and each $n \ge 2$ for a subgroup of order $2$ of defect $n - 1$. The solution answers both and adds that the bound is attained for $m = n - 1$, $m = n$, and, for $p = 2$, every $m \ge 1$, with a proof. The script asserts these for $D_{2^k}$ with $k \le 5$, and the bound itself for every subgroup of $D_4$, $D_8$, $D_{16}$ and $Q_8$; the unit is now marked `script`.
+5. [[grp.series.normal-closure-series.proof-induct-on-defect]], unclear. Filed as a proof of the theorem, it proves only the forward half of statement 4. Fixed: the heading and an opening sentence now say exactly what it proves and what it leaves to Proof A, and the comparison paragraph says the same.
+6. [[x.grp.series.subnormal-series.13]], nit. "Show that no finite group has such a chain" told the reader the witness must be infinite. Fixed: that sentence is now part (b), "Can $G$ in (a) be finite? Prove your answer."
+7. [[x.grp.series.subnormal-series.15]], nit. Step 1 asserted that the order of $h_l$ divides $n$ without a warrant. Fixed: the solution now derives $h_l^n = e$ from $h^n = h_1^n \cdots h_k^n = e$ and the uniqueness of the decomposition in an internal direct product.
+8. [[grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup]], nit. The comparison said Exercise 11 reaches "a subnormal $p$-subgroup lies in the largest normal $p$-subgroup", but Exercise 11(b) gives containment in every Sylow $p$-subgroup. Fixed: the paragraph now proves that the intersection of the Sylow $p$-subgroups is $O_p(G)$, which closes the gap.
+9. [[grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order]], nit. "Induction on the defect" did not fit a step that produces a chain of length $d - 1$, which need not be a shortest one. Fixed: the induction is now on the length of a chain, stated as such, as in Exercise 9.
+10. [[x.grp.series.subnormal-series.08]], nit. Marked `script`, but nothing checked (a). Answered and strengthened: the one concrete claim of the unit is the witness in (b), which the script asserts; (a) and (c) are general statements. The script now also asserts instances of (a) (for every subnormal $H$ and normal $N$ in six groups, $HN$ is subnormal with defect at most that of $H$), alongside its instances of (c). The mark `script` is kept on the strength of (b).
+
+**Changed after the attack.** The text of these units changed: [[grp.series.refinement]], [[grp.series.normal-closure-series.proof-induct-on-defect]], [[grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order]], [[grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup]], and Exercises 5, 10, 13 and 15; so did the Connections section, one sentence of "Techniques in this lesson" (on the induction in the coprime-index proofs), and the script's checks of Exercises 5, 8 and 10. The changed text has not been re-examined by an attacker. A second attack follows, and the orchestrating session will update this line.
 
 **Script.** `checks/subnormal_series.py` builds the groups $S_3$, $S_4$, $A_4$, $S_5$, $A_5$, $D_n$ for $n \le 32$, $Q_8$ and $D_4 \times C_3$ by hand and asserts:
 
 - the pair: the normal closures in $D_4$ and $S_3$, the chain $\langle s \rangle \trianglelefteq V \trianglelefteq D_4$ and that $\langle s \rangle$ is not normal in $D_4$;
 - the examples: the series of $S_4$ and its factors, the equivalent and non-equivalent series of $C_6$, $V_4$ and $D_4$, the ten subgroups of $D_4$ with six normal and four of defect $2$, and the Sylow $2$-subgroup of $D_6$ that is not subnormal;
 - the witnesses to the five false statements, including the defect of $\langle s \rangle$ in $D_4$, $D_8$ and $D_{16}$ ($2$, $3$, $4$);
-- the answers to Exercises 1, 2 (the witness), 4, 5, 8(b), 12 (for every $n \le 32$) and 14 (the normal closures of all cyclic subgroups of $S_5$ and $A_5$).
+- the answers to Exercises 1, 2 (the witness), 4, 5 (with the subgroup counts by order of $S_4$, $A_4$ and $D_6$), 8(b), 10(b) and 10(c) (for $D_{2^k}$, $k \le 5$, including the defects of $\langle r^{2^j}, s \rangle$), 12 (for every $n \le 32$) and 14 (the normal closures of all cyclic subgroups of $S_5$ and $A_5$).
 
-It also asserts instances of the three theorems, which do not earn the mark `script`: for every subgroup of $S_3$, $S_4$, $A_4$, $D_4$, $D_6$, $D_8$, $D_{16}$ and $Q_8$, the defect read from the normal closure series equals the least length of a chain found by search over all subgroups; intersections of subnormal subgroups in six of these groups are subnormal within the stated defect bounds; every subnormal subgroup of coprime order and index in them is normal; the inequality $[G:H] \ge 2^d$ of Exercise 8(c); and, for Exercise 15, that every subgroup of $D_4 \times C_3$ is subnormal and is the product of its $2$-part and its $3$-part.
+It also asserts instances of the three theorems, which do not earn the mark `script`: for every subgroup of $S_3$, $S_4$, $A_4$, $D_4$, $D_6$, $D_8$, $D_{16}$ and $Q_8$, the defect read from the normal closure series equals the least length of a chain found by search over all subgroups; intersections of subnormal subgroups in six of these groups are subnormal within the stated defect bounds; every subnormal subgroup of coprime order and index in them is normal; Exercise 8(a), that $HN$ is subnormal with defect at most that of $H$, and the inequality $[G:H] \ge 2^d$ of Exercise 8(c); the bound of Exercise 10(a) for every subgroup of $D_4$, $D_8$, $D_{16}$ and $Q_8$; and, for Exercise 15, that every subgroup of $D_4 \times C_3$ is subnormal and is the product of its $2$-part and its $3$-part.

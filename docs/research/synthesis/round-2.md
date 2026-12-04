@@ -2,6 +2,8 @@
 
 *Final for round two.* This is the synthesis of round two of the first research wave, written by the orchestrating session (ticket #31). Round two ran on 1 December 2026. Only the orchestrating session edits this file. Its working data are in [`round-2-data/`](round-2-data/); the first synthesis is [round-1.md](round-1.md), which this file does not edit.
 
+**Where the wave stopped.** On 4 December 2026 the owner stopped the loop here, after this synthesis: round three (the follow-ups to H, #21, and B, #15, below) was not run, and no final synthesis was written. The owner's reason: most remaining empirical questions are likely to come back empty, so the next step is to design and test new approaches directly. The stopping test below therefore did not end the loop; the owner did. The verdicts, corrections, rulings needed and the round-three questions below stand as the wave's last word, and the briefs for round three stay in `docs/research/briefs/round-3/` in case they are wanted later.
+
 ## Summary for the owner
 
 Round two ran the first synthesis's ten follow-ups, each revising one report. This synthesis revised all 36 verdicts (hypotheses H1 to H27, unruled proposals P1 to P9), each attacked by a skeptic.

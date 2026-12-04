@@ -37,6 +37,8 @@ Started on 30 November 2026; the last report was merged on 1 December 2026. Each
 
 ## Syntheses
 
+The owner stopped the research loop on 4 December 2026 after the second synthesis. Round three and the final synthesis were not run; see the note at the top of [`synthesis/round-2.md`](synthesis/round-2.md).
+
 | Synthesis | Ticket | Gist |
 |---|---|---|
 | [First synthesis (round one)](synthesis/round-1.md) | #30 | Of the 27 hypotheses and 9 unruled proposals, 18 are sharpened, 9 meet evidence against a clause (H3, H8, H10, H19, H20, H22, P2, P4, P5), 7 are unsettled and 2 were not examined; nothing studied the fixed audience; fields O and P support one rule for every learner, adapted only on present knowledge; ten follow-ups issued, so the loop continues. Working data in [`synthesis/round-1-data/`](synthesis/round-1-data/). |

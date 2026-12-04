@@ -245,6 +245,7 @@ assert is_group_table(K, compose, e4) and all(compose(x, x) == e4 for x in K)
 U12 = [1, 5, 7, 11]
 assert sorted(u for u in range(12) if __import__("math").gcd(u, 12) == 1) == U12
 assert all(x * x % 12 == 1 for x in U12) and all(x * y % 12 in U12 for x in U12 for y in U12)
+assert 5 * 7 % 12 == 11 and 5 * 11 % 12 == 7 and 7 * 11 % 12 == 5
 assert sorted(u for u in range(8) if u % 2 == 1) == U8
 models = [
     (dict(zip(V, K)), compose),
@@ -428,6 +429,9 @@ for S in subsV:
 done("grp.zoo.false-all-proper-subgroups-cyclic-means-cyclic")
 
 assert frozenset(alpha[x] for x in [E_, A_]) == frozenset([E_, B_])
+assert frozenset(alpha[x] for x in [E_, B_]) == frozenset([E_, A_])
+gamma = {E_: E_, A_: AB_, AB_: A_, B_: B_}
+assert gamma in autV and frozenset(gamma[x] for x in [E_, AB_]) == frozenset([E_, A_])
 char = [S for S in subsV if all(frozenset(f[x] for x in S) == S for f in autV)]
 assert set(char) == {frozenset([E_]), frozenset(V)}
 done("grp.zoo.false-subgroups-of-abelian-groups-are-characteristic")
@@ -656,6 +660,10 @@ for p, n in [(2, 1), (2, 2), (2, 3), (2, 4), (3, 1), (3, 2), (3, 3), (5, 2)]:
         ker = frozenset(x for x in Vn if sum(a * b for a, b in zip(c, x)) % p == 0)
         kers.setdefault(ker, []).append(c)
     assert set(kers) == set(idx_p) and all(len(v) == p - 1 for v in kers.values())
+    # the p - 1 maps lambda * phi are different: they take different values at a vector v0 with phi(v0) = 1
+    for c in funcs:
+        v0 = next(x for x in Vn if sum(a * b for a, b in zip(c, x)) % p == 1)
+        assert len({sum(lam * a * b for a, b in zip(c, v0)) % p for lam in range(1, p)}) == p - 1
 print("ok", X1 + "15 (instances p^n <= 27 only)")
 
 rows = {n: [gauss(n, k, 2) for k in range(n + 1)] for n in range(6)}
@@ -684,10 +692,23 @@ for p, n in [(2, 3), (2, 4), (3, 3)]:
             for x in outside:
                 assert sum(1 for U in Us if x in U) == 1
             assert all(len(U - Wn) == p ** k - p ** (k - 1) for U in Us) and len(Us) == p ** (n - k)
-# the row sums: s_{n+1} = 2 s_n + (p^n - 1) s_{n-1}, instances p = 2, 3, 5 and n <= 7
-for p in (2, 3, 5):
-    s_ = [sum(gauss(n, k, p) for k in range(n + 1)) for n in range(9)]
-    for n in range(1, 8):
+# the row sums: s_{n+1} = 2 s_n + (p^n - 1) s_{n-1} for n >= 1, and each step of its proof,
+# instances p = 2, 3, 5, 7 and n <= 8
+def gz(n, k, p):
+    return gauss(n, k, p) if 0 <= k <= n else 0
+for p in (2, 3, 5, 7):
+    s_ = [sum(gauss(n, k, p) for k in range(n + 1)) for n in range(10)]
+    for n in range(1, 9):
+        # absorption
+        for k in range(1, n + 1):
+            assert gz(n, k, p) * (p ** k - 1) == (p ** n - 1) * gz(n - 1, k - 1, p)
+        # step 1: Pascal rule for 0 <= k <= n + 1 with the conventions
+        for k in range(n + 2):
+            assert gz(n + 1, k, p) == gz(n, k, p) + p ** (n + 1 - k) * gz(n, k - 1, p)
+        # steps 2 and 3
+        t = sum(p ** (n - j) * gz(n, j, p) for j in range(n + 1))
+        assert s_[n + 1] == s_[n] + t == s_[n] + sum(p ** j * gz(n, j, p) for j in range(n + 1))
+        assert t == s_[n] + sum((p ** j - 1) * gz(n, j, p) for j in range(1, n + 1)) == s_[n] + (p ** n - 1) * s_[n - 1]
         assert s_[n + 1] == 2 * s_[n] + (p ** n - 1) * s_[n - 1]
 assert 5 == 2 * 2 + 1 * 1 and 16 == 2 * 5 + 3 * 2 and 67 == 2 * 16 + 7 * 5 and 374 == 2 * 67 + 15 * 16
 assert [len(all_subspaces(3, n)) for n in range(4)] == [sum(gauss(n, k, 3) for k in range(n + 1)) for n in range(4)]

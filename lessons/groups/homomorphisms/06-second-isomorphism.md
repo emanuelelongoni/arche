@@ -360,3 +360,337 @@ which has $4$ elements. Since $4$ does not divide $6$, it is not a subgroup ([[g
 *Witness.* In $S_3$ let $H = \langle (1\,2) \rangle$ and $N = A_3 = \langle (1\,2\,3) \rangle$. Then $HN = S_3$ and $H \cap N = \lbrace e \rbrace$, and both indices are $3$. But $H$ is not normal in $S_3$, and the left cosets of $H$ cannot be multiplied: $(1\,3)H = (1\,2\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$, yet multiplying on the right by $(1\,3)$ gives $(1\,3)(1\,3) = e$ and $(1\,2\,3)(1\,3) = (2\,3)$, which lie in the different cosets $H$ and $(2\,3)H$. So $HN/H$ is not a group, and there is nothing to be isomorphic to the group $N/(H \cap N)$ of order $3$.
 
 *Where the argument fails.* Exchanging the roles of $H$ and $N$ in either proof needs $H$ to be normalised by $N$: Proof A projects onto $G/H$, and Proof B moves elements of $H$ past elements of $N$. Here $(1\,2\,3)(1\,2)(1\,2\,3)^{-1} = (2\,3) \notin H$. When both $H$ and $N$ are normal, the theorem applies on both pairs of opposite sides.
+
+## Exercises
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.01 form=compute marking=rule level=1 check=script -->
+**Exercise 1.** In $\mathbb{Z}$, let $H = 10\mathbb{Z}$ and $N = 15\mathbb{Z}$. Find $H + N$ and $H \cap N$, find the orders of $(H + N)/N$ and $H/(H \cap N)$, and write down where the isomorphism between them sends each element.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** $H + N = 5\mathbb{Z}$ and $H \cap N = 30\mathbb{Z}$. Both quotients have order $3$. The isomorphism sends $30\mathbb{Z} \mapsto 15\mathbb{Z}$, $\ 10 + 30\mathbb{Z} \mapsto 10 + 15\mathbb{Z}$, $\ 20 + 30\mathbb{Z} \mapsto 20 + 15\mathbb{Z} = 5 + 15\mathbb{Z}$.
+
+Every $10x + 15y$ is a multiple of $5$, and $5 = 10 \cdot (-1) + 15 \cdot 1$, so $10\mathbb{Z} + 15\mathbb{Z} = 5\mathbb{Z}$. The common multiples of $10$ and $15$ are the multiples of $30$, so $10\mathbb{Z} \cap 15\mathbb{Z} = 30\mathbb{Z}$. The cosets of $15\mathbb{Z}$ in $5\mathbb{Z}$ are those of $0, 5, 10$, and the cosets of $30\mathbb{Z}$ in $10\mathbb{Z}$ are those of $0, 10, 20$: three each. The isomorphism of [[grp.homs.second-isomorphism]] is $h + (H \cap N) \mapsto h + N$, which gives the list above. It is onto, and it respects addition modulo the two subgroups; for instance $(10 + 30\mathbb{Z}) + (20 + 30\mathbb{Z}) = 30\mathbb{Z}$ goes to $(10 + 15\mathbb{Z}) + (5 + 15\mathbb{Z}) = 15\mathbb{Z}$.
+
+**Techniques.** None from the registry. The solution computes a sum and an intersection of subgroups of $\mathbb{Z}$ and reads the map off the statement of the theorem.
+
+**Where else.** The same computation for general $a$ and $b$ is [[grp.homs.eg-gcd-and-lcm]]; the case $4$, $6$ is Case 2 of [[grp.homs.pair-s4-and-integers]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.02 form=compute marking=rule level=1 check=script -->
+**Exercise 2.** In $D_4$, with $r = (1\,2\,3\,4)$, $s = (2\,4)$ and $N = \lbrace e, r^2 \rbrace$, take first $H = \langle s \rangle$ and then $H = \langle r \rangle$. In each case find $H \cap N$, the subgroup $HN$ and the order of $HN/N$, and say whether $HN/N$ is isomorphic to $H$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** For $H = \langle s \rangle$: $H \cap N = \lbrace e \rbrace$, $HN = \lbrace e, r^2, s, r^2 s \rbrace$ with $r^2 s = (1\,3)$, and $HN/N$ has order $2$; it is isomorphic to $H$. For $H = \langle r \rangle$: $H \cap N = N$, $HN = \langle r \rangle$, and $HN/N$ has order $2$; it is not isomorphic to $H$, which has order $4$.
+
+$N$ is normal: $r^2$ commutes with $r$, and $sr^2s^{-1} = r^{-2} = r^2$, so $r^2$ commutes with both generators and hence with all of $D_4$. For $H = \langle s \rangle = \lbrace e, s \rbrace$, the element $s$ is not $r^2$, so $H \cap N = \lbrace e \rbrace$ and $HN = \lbrace e, s, r^2, r^2 s \rbrace$. Here $r^2 = (1\,3)(2\,4)$, and $r^2 s = (1\,3)(2\,4)(2\,4) = (1\,3)$. By [[grp.homs.complement-copies-quotient]], $HN/N \cong H$. For $H = \langle r \rangle$, $N \subseteq H$, so $HN = H$ and $H \cap N = N$, and $HN/N = \langle r \rangle/\lbrace e, r^2 \rbrace$ has $4/2 = 2$ elements. The theorem gives $H/(H \cap N) = \langle r \rangle/N$ on both sides, which is no information, as always when $N \le H$.
+
+**Techniques.** None from the registry. The solution lists two small products and applies the corollary.
+
+**Where else.** The second case is the witness pattern of [[grp.homs.false-hn-over-n-is-h]]; the first is a small case of [[grp.homs.eg-dihedral-quotients]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.03 form=fill-step marking=rule level=1 check=none -->
+**Exercise 3.** Supply the missing step (2) of this proof, for $H \le G$ and $N \trianglelefteq G$.
+
+> Let $\rho : H \to G/N$ be $\rho(h) = hN$.
+> (1) $\rho$ is a homomorphism, since $\rho(hh') = hh'N = (hN)(h'N)$.
+> (2) ...
+> (3) The image of $\rho$ is $HN/N$, because every coset of $N$ contained in $HN$ has the form $hnN = hN$ with $h \in H$.
+> (4) By the first isomorphism theorem, $H/(H \cap N) \cong HN/N$, by $h(H \cap N) \mapsto hN$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (2) $\ker \rho = H \cap N$: for $h \in H$, $\rho(h)$ is the identity $N$ of $G/N$ if and only if $hN = N$, that is if and only if $h \in N$; since $h$ is in $H$ already, this says $h \in H \cap N$.
+
+Step (4) needs exactly this: the first isomorphism theorem identifies $H/\ker\rho$ with $\operatorname{im}\rho$, so it needs the kernel, found in (2), and the image, found in (3). As a by-product, $H \cap N$ is normal in $H$, being a kernel.
+
+**Techniques.** [[tech.turn-coset-equality-into-membership]]: $hN = N$ is rewritten as $h \in N$.
+
+**Where else.** [[grp.homs.canonical-projection]], whose kernel is found the same way; [[grp.homs.kernel-normal]], which gives the normality of $H \cap N$ for free.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.04 form=true-false marking=rule level=1 check=script -->
+**Exercise 4.** True or false: if $N \trianglelefteq G$, $H \le G$ and $HN = G$, then $H \trianglelefteq G$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** False.
+
+*Witness.* $G = S_4$, $N = V_4$, and $H$ the copy of $S_3$ fixing $4$. By the opening pair, $HN = S_4$. But $H$ is not normal: $(1\,4)(1\,2)(1\,4)^{-1} = (2\,4)$, which moves $4$ and so is not in $H$.
+
+The theorem still gives $S_4/V_4 \cong H/(H \cap V_4) = H$. A subgroup can be isomorphic to a quotient of $G$ without being normal; what is normal here is $N$, and the isomorphism says nothing about how $G$ conjugates $H$.
+
+**Techniques.** None from the registry. The witness is the opening pair, and one conjugate is computed with the rule that conjugating a cycle relabels its entries.
+
+**Where else.** [[grp.cosets.false-factorisation-needs-normal-factor]], a factorisation of $S_4$ with neither factor normal; [[x.grp.homs.second-isomorphism.15]], where complements of one normal subgroup are compared.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.05 form=find-flaw marking=rule level=2 check=script -->
+**Exercise 5.** The following argument claims that $HN/N \cong H$ whenever $H \le G$ and $N \trianglelefteq G$. Exactly one step is wrong. Which one, and why? Give a witness in $S_4$ against the claim, and say what the argument proves once the error is repaired.
+
+> (1) Every element of $HN$ is $hn$ with $h \in H$, $n \in N$, so every element of $HN/N$ is $hnN = hN$ for some $h \in H$.
+> (2) So we may define $\psi : HN/N \to H$ by $\psi(hN) = h$.
+> (3) $\psi$ is a homomorphism: $\psi\big((hN)(h'N)\big) = \psi(hh'N) = hh' = \psi(hN)\psi(h'N)$.
+> (4) $\psi$ is onto, since $h = \psi(hN)$ for every $h \in H$.
+> (5) $\psi$ is injective: if $\psi(hN) = \psi(h'N)$ then $h = h'$, so $hN = h'N$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** Step (2).
+
+The rule names $h$ from the coset $hN$, but a coset of $N$ can contain several elements of $H$. If $hN = h'N$ with $h \ne h'$, the rule gives two values to one coset. That happens exactly when $h^{-1}h' \in H \cap N$ with $h \ne h'$, so the rule is well defined only when $H \cap N = \lbrace e \rbrace$. Steps (3) to (5) are correct calculations for a map that exists.
+
+*Witness.* In $S_4$ take $H = \langle (1\,2\,3\,4) \rangle$ and $N = V_4$. The elements $e$ and $(1\,3)(2\,4) = (1\,2\,3\,4)^2$ both lie in $H$ and in the coset $N$, so (2) would have to send $N$ to both. Indeed $HN/N$ has order $2$ while $H$ has order $4$ ([[grp.homs.eg-s4-modulo-v4]]).
+
+*Repair.* With the extra hypothesis $H \cap N = \lbrace e \rbrace$ the argument is Proof A of [[grp.homs.complement-copies-quotient]], except that step (3) then also needs the normality of $N$ to multiply representatives ($hnh'n'N = hh'N$). Without it, the correct statement is $HN/N \cong H/(H \cap N)$.
+
+**Techniques.** [[tech.check-well-definedness]]: two representatives of one coset are taken and their images compared.
+
+**Where else.** [[grp.homs.false-hn-over-n-is-h]]; the well-definedness check in Proof B of [[grp.homs.second-isomorphism]]; [[grp.homs.first-isomorphism]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.06 form=order-lines marking=rule level=2 check=none -->
+**Exercise 6.** Let $H$ and $N$ be subgroups of $G$ with $hNh^{-1} = N$ for every $h \in H$. Put the lines below in order to prove that $HN$ is a subgroup of $G$. Two lines do not belong. Give the order and name the two lines that do not belong.
+
+- **A.** Let $x = hn$ and $y = h'n'$ be elements of $HN$, with $h, h' \in H$ and $n, n' \in N$.
+- **B.** Then $xy = hnh'n' = (hh')(h'^{-1}nh')n'$.
+- **C.** Since $h'^{-1} \in H$ normalises $N$, $h'^{-1}nh' \in N$; so $(h'^{-1}nh')n' \in N$ and $xy \in HN$.
+- **D.** Also $x^{-1} = n^{-1}h^{-1} = h^{-1}(hn^{-1}h^{-1})$.
+- **E.** Since $h$ normalises $N$, $hn^{-1}h^{-1} \in N$, so $x^{-1} \in HN$.
+- **F.** So $HN$, which contains $e = ee$, is closed under products and inverses, and is a subgroup.
+- **G.** Since $N$ is normalised by $H$, also $H$ is normalised by $N$, so $nh = hn$.
+- **H.** Since $hn = nh$ for all $h \in H$ and $n \in N$, $xy = hh'nn'$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** A, B, C, D, E, F. Lines G and H do not belong. (The pair B, C and the pair D, E may be exchanged, since neither uses the other.)
+
+A introduces the four elements used by B to E. B rewrites the product so that the factor of $N$ is conjugated by an element of $H$, and C uses the hypothesis on that conjugate. D and E do the same for the inverse. F concludes by the subgroup test. Line G is false: being normalised by $H$ does not make $N$ normalise $H$ (in $S_3$, $A_3$ is normalised by $\langle (1\,2) \rangle$ and does not normalise it), and in any case normalising does not mean commuting. Line H assumes that elements of $H$ and $N$ commute, which is not given; the whole point of B is to replace commuting by conjugating.
+
+**Techniques.** [[tech.multiply-by-a-normal-subgroup]]: the product $HN$ is formed, and conjugation by $H$ is used to keep products inside it.
+
+**Where else.** Proof B of [[grp.homs.second-isomorphism]]; [[grp.cosets.permutable-subgroups]]; [[grp.homs.butterfly]], where each product of the lemma is a subgroup for this reason.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.07 form=compute marking=rule level=2 check=script -->
+**Exercise 7.** In $S_4$ let $V = V_4$. For each of $H = \langle (1\,2) \rangle$, $\ \langle (1\,2\,3) \rangle$, $\ \langle (1\,2), (3\,4) \rangle$ and $\langle (1\,2\,3), (1\,2) \rangle$, find $|H \cap V|$, $|HV|$ and $|HV/V|$, and say which subgroup of $S_4$ the product $HV$ is.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.**
+
+| $H$ | $\lvert H \cap V \rvert$ | $\lvert HV \rvert$ | $\lvert HV/V \rvert$ | $HV$ |
+|---|---|---|---|---|
+| $\langle (1\,2) \rangle$ | $1$ | $8$ | $2$ | $V \cup (1\,2)V$, of order $8$ |
+| $\langle (1\,2\,3) \rangle$ | $1$ | $12$ | $3$ | $A_4$ |
+| $\langle (1\,2), (3\,4) \rangle$ | $2$ | $8$ | $2$ | the same subgroup of order $8$ |
+| $\langle (1\,2\,3), (1\,2) \rangle$ | $1$ | $24$ | $6$ | $S_4$ |
+
+$V$ consists of $e$ and the three products of two disjoint transpositions. The groups $\langle (1\,2) \rangle$, $\langle (1\,2\,3) \rangle$ and $\langle (1\,2\,3), (1\,2) \rangle$ (the six permutations fixing $4$) contain no such product, so they meet $V$ in $e$; $\langle (1\,2), (3\,4) \rangle = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ meets it in $\lbrace e, (1\,2)(3\,4) \rbrace$. Then $|HV| = |H|\,|V| / |H \cap V|$ ([[grp.homs.diamond-indices]]) gives $8$, $12$, $8$, $24$, and $|HV/V| = |HV|/4$. For $\langle (1\,2\,3) \rangle$, $HV$ has order $12$ and consists of even permutations, so it is $A_4$. For $\langle (1\,2) \rangle$, $HV = V \cup (1\,2)V$, and
+
+$$(1\,2)V = \lbrace (1\,2),\ (3\,4),\ (1\,3\,2\,4),\ (1\,4\,2\,3) \rbrace .$$
+
+That set contains $(1\,2)$ and $(3\,4)$, so the third $H$ also lies in this subgroup of order $8$, and since $|HV| = 8$ again it is the same subgroup.
+
+**Techniques.** [[tech.multiply-by-a-normal-subgroup]]: each $HV$ is a subgroup because $V$ is normal, and its order comes from $|H|$, $|V|$ and $|H \cap V|$.
+
+**Where else.** [[grp.homs.eg-s4-modulo-v4]]; part 4 of [[grp.homs.image-preimage-formulas]], where $AK$ is a subgroup because it is a preimage.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.08 form=prove marking=judged level=2 check=none -->
+**Exercise 8.** Let $N \trianglelefteq G$ with $[G : N]$ finite, and let $H$ be a finite subgroup of $G$ whose order is coprime to $[G : N]$. Prove that $H \le N$. Deduce that every permutation of odd order in $S_n$ is even.
+
+<details>
+<summary>Solution</summary>
+
+By [[grp.homs.second-isomorphism]], $HN/N \cong H/(H \cap N)$, so $|HN/N| = [H : H \cap N] = |H| / |H \cap N|$, which divides $|H|$ ([[grp.cosets.lagrange]] in $H$). On the other hand $HN/N$ is a subgroup of the finite group $G/N$, of order $[G : N]$, so $|HN/N|$ divides $[G : N]$ (Lagrange in $G/N$). A positive integer dividing two coprime integers is $1$. So $HN/N$ is trivial: $hN = N$ for every $h \in H$, that is $H \subseteq N$.
+
+For the deduction, let $\sigma \in S_n$ have odd order and put $H = \langle \sigma \rangle$, of odd order. The alternating group $A_n$ is normal of index $2$ in $S_n$ for $n \ge 2$ ([[grp.permutations.alternating-group]]), and $2$ is coprime to $|H|$. So $\sigma \in A_n$. (For $n = 1$ every permutation is the identity, which is even.)
+
+**Techniques.** [[tech.slide-across-the-diamond]]: the image of $H$ in $G/N$ is identified with $H/(H \cap N)$, so that one order is seen inside two groups at once. [[tech.squeeze-by-coprime-divisibility]]: that order divides $|H|$ and $[G : N]$.
+
+**Where else.** [[x.grp.homs.second-isomorphism.09]], the same squeeze on the other side of the diamond; [[x.grp.homs.second-isomorphism.13]]; the fact that a homomorphism between finite groups of coprime orders sends everything to $e$, which follows from [[grp.homs.first-isomorphism]] by the same squeeze.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.09 form=prove marking=judged level=2 check=script -->
+**Exercise 9.** Let $G$ be finite, $H \le G$ and $N \trianglelefteq G$, with $[G : H]$ coprime to $|N|$. Prove that $N \le H$. Deduce that every subgroup of order $8$ in $S_4$ contains $V_4$.
+
+<details>
+<summary>Solution</summary>
+
+Since $N$ is normal, $HN$ is a subgroup ([[grp.homs.second-isomorphism]]), and $H \le HN \le G$. So $[G : H] = [G : HN]\,[HN : H]$ ([[grp.cosets.index-multiplicative]]), and $[HN : H]$ divides $[G : H]$.
+
+On the other side, apply [[grp.homs.diamond-indices]] to the two subgroups $N$ and $H$, in that order. The set $NH$, which equals $HN$, is the union of $[N : N \cap H]$ left cosets of $H$, and since it is a subgroup, $[HN : H] = [N : N \cap H]$. This divides $|N|$ by [[grp.cosets.lagrange]].
+
+So $[HN : H]$ divides both $[G : H]$ and $|N|$, which are coprime, and it is $1$. Hence $[N : N \cap H] = 1$, so $N = N \cap H$ and $N \le H$.
+
+Note that only the index statement of the diamond was used. The quotient $HN/H$ need not be a group, because $H$ need not be normal ([[grp.homs.false-diamond-other-side]]).
+
+For the deduction: a subgroup $P$ of order $8$ in $S_4$ has index $3$, which is coprime to $|V_4| = 4$, and $V_4 \trianglelefteq S_4$. So $V_4 \le P$. There are three such subgroups, and each contains $V_4$.
+
+**Techniques.** [[tech.squeeze-by-coprime-divisibility]]: $[HN : H]$ divides two coprime numbers. [[tech.multiply-by-a-normal-subgroup]]: forming $HN$ is what places $H$ in a chain of subgroups whose indices can be compared.
+
+**Where else.** [[x.grp.homs.second-isomorphism.08]]; [[grp.cosets.coprime-indices]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.10 form=true-false marking=rule level=2 check=script -->
+**Exercise 10.** Let $N \trianglelefteq G$ and let $H, H' \le G$ satisfy $HN = H'N$ and $H \cap N = H' \cap N$. True or false: $H = H'$? Does the answer change if also $H \le H'$?
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** False in general; true when $H \le H'$.
+
+*Witness.* $V_4 = \lbrace e, a, b, ab \rbrace$ (abelian, every subgroup normal), $N = \langle a \rangle$, $H = \langle b \rangle$, $H' = \langle ab \rangle$. Both $H$ and $H'$ meet $N$ only in $e$, and $HN = H'N = V_4$, since each product has $2 \cdot 2 = 4$ elements. But $H \ne H'$.
+
+*With $H \le H'$.* Let $x \in H'$. Then $x \in H'N = HN$, so $x = hn$ with $h \in H$ and $n \in N$. Now $n = h^{-1}x$ lies in $H'$, because $h \in H \le H'$ and $x \in H'$, and it lies in $N$. So $n \in H' \cap N = H \cap N \subseteq H$, and $x = hn \in H$. Hence $H' \subseteq H$, and $H = H'$. In one line this is Dedekind's law ([[grp.cosets.dedekind-law]]): since $H \le H'$, $\ H' = HN \cap H' = H(N \cap H') = H(N \cap H) = H$.
+
+The diamond with corners $HN$ and $H \cap N$ therefore does not determine $H$, but it does among subgroups ordered by inclusion. For finite groups the counting formula gives only $|H| = |H'|$, which the witness also satisfies.
+
+**Techniques.** [[tech.apply-dedekind-modular-law]]: the factorisation $H'N = HN$ is intersected with $H'$, which contains $H$.
+
+**Where else.** [[grp.cosets.dedekind-cancellation]], which is this statement for arbitrary subgroups in place of the normal $N$; [[grp.homs.butterfly]], whose proof computes an intersection the same way.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.11 form=compute marking=rule level=2 check=script -->
+**Exercise 11.** In $D_6$, of order $12$, with $r$ of order $6$, $s$ a reflection and $srs^{-1} = r^{-1}$: find the centre $Z(D_6)$, and identify $D_6/Z(D_6)$ with a familiar group without writing a table of cosets.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** $Z(D_6) = \lbrace e, r^3 \rbrace$, and $D_6/Z(D_6) \cong S_3$.
+
+*The centre.* A rotation $r^k$ commutes with $r$, and it commutes with $s$ exactly when $sr^ks^{-1} = r^{-k}$ equals $r^k$, that is when $6$ divides $2k$, that is $k \in \lbrace 0, 3 \rbrace$. A reflection $sr^k$ does not commute with $r$: $r(sr^k) = s r^{-1} r^k = sr^{k-1}$ (using $rs = sr^{-1}$), while $(sr^k)r = sr^{k+1}$, and these differ because $r^2 \ne e$. So $Z = \lbrace e, r^3 \rbrace$.
+
+*The quotient.* Let $H = \lbrace e, r^2, r^4, s, sr^2, sr^4 \rbrace = \langle r^2, s \rangle$. It is a subgroup of order $6$: the rotation $r^2$ has order $3$, and $s r^2 s^{-1} = r^{-2}$, so $H$ is a dihedral group of order $6$, a copy of $D_3 \cong S_3$ ([[grp.homs.d3-is-s3]]). It does not contain $r^3$, so $H \cap Z = \lbrace e \rbrace$, and $|HZ| = 6 \cdot 2 = 12$, so $HZ = D_6$. By part 3 of [[grp.homs.complement-copies-quotient]], $D_6/Z \cong H \cong S_3$.
+
+**Techniques.** [[tech.slide-across-the-diamond]]: the quotient is identified with a subgroup that meets $Z$ only in $e$ and fills up $D_6$ with it.
+
+**Where else.** [[grp.homs.eg-dihedral-quotients]]; the quotient by the centre as the group of inner automorphisms, [[grp.homs.inner-automorphisms]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.12 form=prove marking=judged level=3 check=none -->
+**Exercise 12.** Let $N \trianglelefteq G$ with $[G : N] = p$ prime, and let $H \le G$ with $H \not\subseteq N$. Prove that $HN = G$ and $[H : H \cap N] = p$. Deduce that a finite subgroup of $S_n$ that contains an odd permutation has exactly as many even elements as odd ones.
+
+<details>
+<summary>Solution</summary>
+
+The group $G/N$ has prime order $p$, so its only subgroups are $\lbrace N \rbrace$ and $G/N$ itself ([[grp.cosets.prime-order-cyclic]]). The image $HN/N$ of $H$ is a subgroup of $G/N$ ([[grp.homs.restriction-of-projection]]). It is not trivial: choose $h \in H$ with $h \notin N$; then $hN \ne N$ and $hN \in HN/N$. So $HN/N = G/N$.
+
+Now $HN = G$: for $g \in G$, the coset $gN$ lies in $HN/N$, so $gN = xN$ for some $x \in HN$, and $g \in xN \subseteq HN$ because $HN$ is a subgroup containing $x$ and $N$. Finally, by [[grp.homs.second-isomorphism]] the cosets of $H \cap N$ in $H$ correspond to the elements of $HN/N = G/N$, so $[H : H \cap N] = p$.
+
+For the deduction, $A_n$ is the kernel of the sign and has index $2$ in $S_n$ for $n \ge 2$ ([[grp.permutations.alternating-group]]). If a finite $H \le S_n$ contains an odd permutation, then $H \not\subseteq A_n$, so $[H : H \cap A_n] = 2$. That means $|H \cap A_n| = |H|/2$: half the elements of $H$ are even, and the other half odd.
+
+**Techniques.** [[tech.slide-across-the-diamond]]: the size of $H$ modulo $H \cap N$ is read off from its image in $G/N$. [[tech.lift-from-a-quotient]]: the equality $HN/N = G/N$ in the quotient is lifted to $HN = G$.
+
+**Where else.** [[grp.homs.correspondence]], of which the lift is a special case; [[grp.permutations.alternating-group]]; [[x.grp.homs.second-isomorphism.08]], where the image of $H$ in $G/N$ is forced to be trivial instead of everything.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.13 form=prove marking=judged level=3 check=none -->
+**Exercise 13.** Let $G$ be finite, $p$ a prime, and $|G| = p^a m$ with $p \nmid m$. Call a subgroup of $G$ of order $p^a$ a *Sylow $p$-subgroup* of $G$. Let $P$ be one, and let $N \trianglelefteq G$. Prove that $P \cap N$ is a Sylow $p$-subgroup of $N$ and that $PN/N$ is a Sylow $p$-subgroup of $G/N$. (Do not assume any theorem about Sylow subgroups.)
+
+<details>
+<summary>Solution</summary>
+
+$PN$ is a subgroup, since $N$ is normal ([[grp.homs.second-isomorphism]]), and $P \le PN \le G$, so $[PN : P]$ divides $[G : P] = m$ ([[grp.cosets.index-multiplicative]]). Hence $[PN : P]$ is prime to $p$. Likewise $[G : PN]$ divides $m$ and is prime to $p$.
+
+*In $N$.* The order of $P \cap N$ divides $|P| = p^a$ ([[grp.cosets.lagrange]]), so it is a power of $p$. Apply [[grp.homs.diamond-indices]] to $N$ and $P$: since $NP = PN$ is a subgroup, $[N : N \cap P] = [PN : P]$, which is prime to $p$. So $|N| = |P \cap N|\,[N : P \cap N]$ is a power of $p$ times a number prime to $p$. By unique factorisation, $|P \cap N|$ is the largest power of $p$ dividing $|N|$, so $P \cap N$ is a Sylow $p$-subgroup of $N$.
+
+*In $G/N$.* By the second isomorphism theorem, $|PN/N| = [P : P \cap N]$, which divides $p^a$ and so is a power of $p$. Its index in $G/N$ is
+
+$$\frac{|G/N|}{|PN/N|} = \frac{|G|/|N|}{|PN|/|N|} = [G : PN] ,$$
+
+which is prime to $p$. So, as before, $|PN/N|$ is the largest power of $p$ dividing $|G/N|$, and $PN/N$ is a Sylow $p$-subgroup of $G/N$.
+
+**Techniques.** [[tech.follow-a-sylow-into-subgroup-or-quotient]]: this exercise is that move, proved. [[tech.slide-across-the-diamond]]: one side of the diamond is used for $N$ and the opposite side for $G/N$.
+
+**Where else.** [[grp.sylow.existence]], which guarantees that a $P$ exists; [[grp.sylow.frattini-argument]]; [[x.grp.homs.second-isomorphism.08]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.14 form=example-hunt marking=rule level=3 check=none -->
+**Exercise 14.** Find a group $G$, a normal subgroup $K$ and a subgroup $H$ such that $H \cap K \ne \lbrace e \rbrace$ and yet $HK/K \cong H$, or show that none exists. What changes if $G$ is required to be finite?
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** No finite example exists; an infinite one does.
+
+*Finite groups.* By [[grp.homs.second-isomorphism]], $|HK/K| = |H| / |H \cap K|$. If $H \cap K \ne \lbrace e \rbrace$ this is less than $|H|$, and isomorphic groups have the same order. So no finite example exists.
+
+*An infinite example.* Let $G$ be the set of sequences $x = (x_1, x_2, x_3, \dots)$ with each $x_i \in \mathbb{Z}/2\mathbb{Z}$ and only finitely many $x_i$ non-zero, added coordinatewise; it is an abelian group. Let $H = G$ and $K = \lbrace (t, 0, 0, \dots) : t \in \mathbb{Z}/2\mathbb{Z} \rbrace$, of order $2$. Then $H \cap K = K \ne \lbrace 0 \rbrace$ and $HK = G$. The shift $\sigma(x_1, x_2, x_3, \dots) = (x_2, x_3, \dots)$ is a homomorphism, because addition is coordinatewise. It is onto, because $y = \sigma(0, y_1, y_2, \dots)$, and its kernel is the set of sequences with $x_2 = x_3 = \dots = 0$, which is $K$. By [[grp.homs.first-isomorphism]], $G/K \cong G$, that is $HK/K \cong H$.
+
+Dividing by a non-trivial subgroup can return a copy of the same group only when the group is infinite. The Prüfer group, divided by its subgroup of order $p$, is another example ([[grp.zoo.q-and-q-mod-z]]).
+
+**Techniques.** [[tech.test-against-infinite-groups]]: a statement whose proof is a count is tested on an infinite group. [[tech.identify-a-quotient-by-a-surjection]]: $G/K$ is identified by the shift, not by listing cosets.
+
+**Where else.** [[grp.homs.false-hn-over-n-is-h]]; [[grp.cosets.false-proper-subgroup-infinite-index]], another count that infinite groups escape.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.15 form=prove marking=judged level=1 check=script -->
+**Exercise 15.** Let $N \trianglelefteq G$, and let $H_1, H_2 \le G$ each satisfy $H_i \cap N = \lbrace e \rbrace$ and $H_i N = G$. Prove that $H_1 \cong H_2$. Must $H_1 = H_2$? Must $H_1$ and $H_2$ be conjugate in $G$? Settle the last two questions with examples in $S_3$ and in $V_4$.
+
+<details>
+<summary>Solution</summary>
+
+By part 3 of [[grp.homs.complement-copies-quotient]], $H_1 \cong G/N$ and $H_2 \cong G/N$, so $H_1 \cong H_2$; explicitly, $h \in H_1$ goes to the unique element of $H_2$ in the coset $hN$.
+
+They need not be equal. In $S_3$ with $N = A_3$, each of $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$ and $\langle (2\,3) \rangle$ meets $A_3$ only in $e$ and has product with it of order $2 \cdot 3 = 6$. In $S_3$ they are conjugate: $(1\,2\,3)\langle (1\,2) \rangle(1\,2\,3)^{-1} = \langle (2\,3) \rangle$.
+
+They need not be conjugate either. In $V_4 = \lbrace e, a, b, ab \rbrace$ with $N = \langle a \rangle$, both $\langle b \rangle$ and $\langle ab \rangle$ meet $N$ only in $e$ and have product $V_4$ with it. Since $V_4$ is abelian, every subgroup is its own only conjugate, so these two are not conjugate.
+
+**Techniques.** None from the registry. The corollary is applied twice, and two small groups are inspected.
+
+**Where else.** [[grp.products.complement]], where such subgroups are called complements of $N$; [[grp.products.internal-semidirect-product]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.homs.second-isomorphism.16 form=explore marking=judged level=4 check=script -->
+**Exercise 16.** (a) For positive integers $a, b$, show from subgroups of $\mathbb{Z}$, without factorising into primes, that $\gcd(a, b)\operatorname{lcm}(a, b) = ab$. (b) Compare $\gcd(a, b, c)\operatorname{lcm}(a, b, c)$ with $abc$ for a few triples. (c) Find and prove a formula for $\operatorname{lcm}(a, b, c)$ in terms of $abc$ and greatest common divisors. (d) Which property of the subgroups of $\mathbb{Z}$ did (c) need, and does every abelian group have it?
+
+<details>
+<summary>Solution</summary>
+
+*(a)* This is [[grp.homs.eg-gcd-and-lcm]]. With $d = \gcd(a, b)$ and $m = \operatorname{lcm}(a, b)$, $a\mathbb{Z} + b\mathbb{Z} = d\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} = m\mathbb{Z}$, and the theorem gives $d\mathbb{Z}/b\mathbb{Z} \cong a\mathbb{Z}/m\mathbb{Z}$, so $b/d = m/a$.
+
+*(b)* For $(2, 2, 2)$: $\gcd \cdot \operatorname{lcm} = 2 \cdot 2 = 4$, while $abc = 8$. For $(4, 6, 10)$: $\gcd = 2$ and $\operatorname{lcm} = 60$, so the product is $120$, while $abc = 240$. The two-number identity does not survive.
+
+*(c)* A tabulation over small triples suggests, and the argument below proves,
+
+$$\operatorname{lcm}(a, b, c)\cdot \gcd(a, b)\gcd(b, c)\gcd(c, a) = abc\cdot \gcd(a, b, c) .$$
+
+Proof. Let $L = \operatorname{lcm}(a, b)$, so $a\mathbb{Z} \cap b\mathbb{Z} = L\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} \cap c\mathbb{Z} = L\mathbb{Z} \cap c\mathbb{Z}$; hence $\operatorname{lcm}(a, b, c) = \operatorname{lcm}(L, c) = Lc/\gcd(L, c)$ by (a). Next,
+
+$$\gcd(L, c) = \gcd\big(\operatorname{lcm}(a, b), c\big) = \operatorname{lcm}\big(\gcd(a, c), \gcd(b, c)\big),$$
+
+which is the distributive law discussed in (d). By (a) again, the right side is $\gcd(a, c)\gcd(b, c)/\gcd\big(\gcd(a, c), \gcd(b, c)\big) = \gcd(a, c)\gcd(b, c)/\gcd(a, b, c)$. Substituting this and $L = ab/\gcd(a, b)$ gives the formula. Check with $(4, 6, 10)$: $60 \cdot 2 \cdot 2 \cdot 2 = 480 = 240 \cdot 2$.
+
+*(d)* In subgroup language the step is $(a\mathbb{Z} \cap b\mathbb{Z}) + c\mathbb{Z} = (a\mathbb{Z} + c\mathbb{Z}) \cap (b\mathbb{Z} + c\mathbb{Z})$: the subgroups of $\mathbb{Z}$ satisfy a distributive law. Here it is proved one prime at a time. The power of $p$ in a gcd is the minimum of the powers, and in an lcm the maximum, and $\min(\max(x, y), z) = \max(\min(x, z), \min(y, z))$ holds for any three numbers. So part (c), unlike part (a), uses factorisation into primes. The law fails in other abelian groups. In $V_4 = \lbrace e, a, b, ab \rbrace$ with $A = \langle a \rangle$, $B = \langle b \rangle$, $C = \langle ab \rangle$, the left side $(A \cap B)C$ is $C$, while $(AC) \cap (BC) = V_4$. What every abelian group, indeed every group's normal subgroups, does satisfy is the weaker modular law of [[grp.cosets.dedekind-law]], which needs one subgroup to contain another. A reader might go on to ask which finite groups have a distributive lattice of subgroups; a theorem of Ore, not proved here, says that they are exactly the cyclic ones.
+
+**Techniques.** [[tech.tabulate-and-guess]]: the formula of (c) is guessed from computed cases. [[tech.slide-across-the-diamond]]: part (a), and each use of it in (c).
+
+**Where else.** [[grp.homs.eg-gcd-and-lcm]]; [[grp.order.modular-lattice]]; [[grp.cosets.false-distributive-law-for-products]].
+
+</details>

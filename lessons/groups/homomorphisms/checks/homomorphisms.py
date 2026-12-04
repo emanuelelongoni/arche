@@ -232,6 +232,12 @@ done("x.grp.homs.homomorphisms.02")
 assert order(red(1), add2, 0) == 2 and red((1 + 1) % 4) == 0 and (1 + 1) % 4 != 0
 done("x.grp.homs.homomorphisms.04")
 
+# --- x.grp.homs.homomorphisms.05 (instance only: the witness that rejects line F) --------
+# the unit is order-lines, so it is not marked script; this asserts only the witness in its solution
+assert sign(t12) * sign(t13) == sign(t13) * sign(t12)
+assert mul(t12, t13) == c132 and mul(t13, t12) == c123 and c132 != c123
+done("x.grp.homs.homomorphisms.05 (witness for line F only)")
+
 # --- x.grp.homs.homomorphisms.06 -----------------------------------------------------------
 assert zero(1) * zero(1) == zero(1) and zero(1) != 1  # trivial group {e} -> ({0, 1}, x), e -> 0
 Pm = {0: diag(1), 1: diag(-1)}

@@ -35,3 +35,4 @@ This cluster is background for the rest of the group-theory library: every lesso
 ## Departures from the blueprint
 
 - When this session started, lessons/blueprint/grp.order.yaml was still being written and held ten lessons, without the anchors grp.order.subgroup-lattice and grp.order.modular-lattice. The route follows it as far as it goes; lessons it lacks are added at the end of the route and noted here.
+- Models: the brief asked for attackers and the writer of the hard lesson to run on a stronger model. That model's allowance ran out at about 18:30 UTC and resets after this session's deadline, so every attacker and every writer ran on the session's own model. Each attacker was still a fresh agent, given only the lesson file.

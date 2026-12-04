@@ -116,6 +116,9 @@ assert len(cube) == len(orbit) * len(stab) == 8 * 3
 orbit, stab = orbit_and_stabiliser(cube, edges[0], on_sets)
 assert orbit == set(edges) and len(stab) == 2 and sorted(g.order() for g in stab) == [1, 2]
 assert len(cube) == len(orbit) * len(stab) == 12 * 2
+# both actions are transitive, so every vertex has a stabiliser of 3 elements and every edge one of 2
+assert all(len(orbit_and_stabiliser(cube, x, on_sets)[1]) == 3 for x in vertices)
+assert all(len(orbit_and_stabiliser(cube, x, on_sets)[1]) == 2 for x in edges)
 
 # The same group in coordinates, as in the text: vertices at (+-1, +-1, +-1), a rotation as a 3 x 3 integer matrix.
 def mat_mul(m, n):

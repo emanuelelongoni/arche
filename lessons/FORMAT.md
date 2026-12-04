@@ -144,7 +144,7 @@ Give at least two proofs with different ideas wherever the mathematics offers th
 A lesson goes in depth through its exercises. Write **at least twelve** per lesson, across **at least five forms**, and at every level from 1 to 3; add level 4 where the mathematics has a good one.
 
 - Every exercise has a **full solution** inside `<details><summary>Solution</summary> ... </details>`, written to the same standard as a proof in the Proofs section. Leave a blank line after the `<summary>` line and before `</details>`, or the mathematics will not render.
-- **The statement of an exercise never names the technique** it needs, and never says "use the previous theorem". After the solution, still inside `<details>`, give `**Techniques.**` with ids and `**Where else.**` with one to three other places the same move appears, by id.
+- **The statement of an exercise never names the technique** it needs, and never says "use the previous theorem". After the solution, still inside `<details>`, give `**Techniques.**` with ids and `**Where else.**` with one to three other places the same move appears, by id. Tag a technique only if the solution makes the move the registry records for it. A solution that only reads off a definition or applies a statement directly says `**Techniques.** None from the registry.` and then, in one sentence, what it does instead.
 - Exercises must not all be cued by the lesson they sit in. In every lesson include at least three whose solution uses a result or technique from another lesson or cluster, without saying which.
 - Forms that a fixed rule can mark (`marking=rule`):
   - `compute`: a definite answer (a number, a list, a subgroup).

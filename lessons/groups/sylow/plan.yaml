@@ -1,0 +1,256 @@
+cluster: grp.sylow
+note: >
+  Eleven lessons. Lessons 1 to 4 build the theory: a Sylow p-subgroup is first a maximal
+  p-subgroup, so that much follows from maximality and Cauchy alone; lesson 2 proves by
+  three different ideas that a subgroup of the full p-power order exists; lesson 3 proves
+  conjugacy and the counting statements and shows that the two formulations of the
+  definition agree (a fourth proof of existence, independent of lesson 2); lesson 4 treats
+  normalisers and inheritance. Lesson 5 computes Sylow subgroups in concrete groups, so
+  that later arguments have examples to test against. Lessons 6 to 10 are the uses, ordered
+  by the tool needed: order pq, arithmetic on n_p alone, counting elements, factorials and
+  intersections (nothing simple below 60), recognising A_5. Lesson 11 is the mixed sheet.
+  All statements are for finite groups.
+route:
+  - n: 1
+    slug: sylow-subgroups
+    title: Sylow subgroups as maximal p-subgroups
+    hard: false
+    owns:
+      - {id: grp.sylow.sylow-subgroup, gist: "definition, two named formulations: (A) a maximal p-subgroup, (B) a subgroup of order p^n where |G| = p^n m and p does not divide m; Syl_p(G) and n_p(G); B implies A here, A implies B in lesson 3"}
+      - {id: grp.sylow.first-facts, gist: "in a finite group every p-subgroup lies in a maximal one; conjugates and automorphic images of Sylow p-subgroups are Sylow p-subgroups; a subgroup of order the full power of p is one"}
+      - {id: grp.sylow.product-with-normal-p-subgroup, gist: "N a normal p-subgroup and T a p-subgroup: NT is a p-subgroup; so a p-element together with a normal p-subgroup generates a p-subgroup"}
+      - {id: grp.sylow.p-core, gist: "a normal p-subgroup lies in every Sylow p-subgroup; the intersection of all of them is the largest normal p-subgroup"}
+      - {id: grp.sylow.normal-iff-unique, gist: "a Sylow p-subgroup S is normal iff n_p = 1; then S holds every p-subgroup and every element of p-power order"}
+      - {id: grp.sylow.normal-sylow-index, gist: "if a maximal p-subgroup N is normal then p does not divide [G:N]"}
+      - {id: grp.sylow.eg-s3-and-a4, gist: "all Sylow subgroups of S_3 and of A_4, found by hand"}
+      - {id: grp.sylow.false-p-elements-generate-a-p-group, gist: "a p-subgroup and a p-element need not generate a p-subgroup: two transpositions in S_3"}
+    proofs:
+      - {of: grp.sylow.normal-iff-unique, slug: proof-absorb-into-the-normal-one, idea: "if S is normal, ST is a p-subgroup containing S for every p-subgroup T, so T lies in S by maximality; conversely conjugates of S are Sylow"}
+      - {of: grp.sylow.normal-sylow-index, slug: proof-cauchy-in-the-quotient, idea: "an element of order p in G/N would pull back to a p-subgroup strictly larger than N"}
+    opening_pair: ["the maximal 2-subgroups and 3-subgroups of S_3", "the same lists for A_4"]
+    techniques: [tech.multiply-by-a-normal-subgroup, tech.choose-an-extremal-object, tech.show-normal-by-uniqueness, tech.work-in-a-quotient, tech.combine-all-conjugates]
+    must_cover: [1, 6, 9, 10, 27, 30, 31, 34, 42, 43]
+    uses_lessons: []
+    notes: "Uses only grp.actions.cauchy, grp.cosets.product-formula and grp.homs.correspondence: no Sylow theorem yet, and say so. Do not use that a maximal p-subgroup has full order (lesson 3). A second proof of normal-iff-unique, by conjugacy, is written in lesson 3 under the same statement id. Script: list Syl_p for S_3, A_4, Q_8, C_12."
+  - n: 2
+    slug: existence
+    title: A subgroup of the full p-power order exists
+    hard: true
+    owns:
+      - {id: grp.sylow.existence, gist: "if |G| = p^n m with p not dividing m then G has a subgroup of order p^n"}
+      - {id: grp.sylow.binomial-congruence, gist: "the binomial coefficient (p^n m choose p^n) is congruent to m modulo p"}
+      - {id: grp.sylow.prime-power-subgroups, gist: "G has a subgroup of order p^k for every power p^k dividing |G|"}
+      - {id: grp.sylow.sylow-descends-to-subgroup, gist: "if P has the full p-power order in G and H is a subgroup, some conjugate of P meets H in a subgroup of the full p-power order of H"}
+      - {id: grp.sylow.false-element-of-full-p-power-order, gist: "a group need not have an element of order p^n: V_4, and A_4 for p = 2"}
+    proofs:
+      - {of: grp.sylow.existence, slug: proof-wielandt-subsets, idea: "translate the subsets of size p^n; their number is not divisible by p, so some orbit is not, and its stabiliser has order exactly p^n"}
+      - {of: grp.sylow.existence, slug: proof-class-equation-induction, idea: "induct on |G|: either a proper centraliser has index prime to p, or p divides |Z(G)| and one lifts from the quotient by a central subgroup of order p"}
+      - {of: grp.sylow.existence, slug: proof-embed-in-gl, idea: "embed G in GL_n(F_p) by permutation matrices, where the unitriangular matrices have full p-power order, then descend to G"}
+      - {of: grp.sylow.sylow-descends-to-subgroup, slug: proof-orbits-on-cosets, idea: "H acts on G/P; an orbit of size prime to p has stabiliser H cap gPg^-1 of full p-power order in H"}
+      - {of: grp.sylow.binomial-congruence, slug: proof-count-in-a-cyclic-group, idea: "the count does not depend on the group, so read it off in the cyclic group, where the subgroups are known"}
+      - {of: grp.sylow.binomial-congruence, slug: proof-freshman-power, idea: "compare coefficients in (1+x)^(p^n m) = (1+x^(p^n))^m over F_p"}
+    opening_pair: ["S_3 translating its twenty 3-element subsets", "C_6 translating its fifteen 2-element subsets"]
+    techniques: [tech.act-on-subsets-of-fixed-size, tech.induct-on-the-order, tech.induct-through-the-centre, tech.lift-from-a-quotient, tech.realise-inside-a-concrete-group, tech.act-on-cosets, tech.orbit-sizes-divide-the-order, tech.restrict-the-action-to-a-subgroup]
+    must_cover: []
+    uses_lessons: [sylow-subgroups]
+    notes: "No list item sits here: the list reaches existence through lesson 3. The embedding proof needs only the order count of the unitriangular group (grp.linear.order-of-gl, grp.sylow.sylow-of-gl in lesson 5): check there is no circle. The class-equation proof needs Cauchy for abelian groups only. prime-power-subgroups: either by Wielandt's count for p^k or by existence plus grp.pgroups.subgroups-of-every-order; a level 4 exercise may show the number of such subgroups is 1 mod p. Compare the three proofs: which give conjugacy for free (descent does). Script: orbit sizes on subsets for S_3, C_6, A_4; the binomial congruence for small p, n, m."
+  - n: 3
+    slug: conjugacy-and-counting
+    title: Conjugacy, the number of Sylow subgroups, and the Sylow theorems
+    hard: true
+    owns:
+      - {id: grp.sylow.normaliser-p-elements, gist: "for a maximal p-subgroup S: every p-element of N(S) lies in S, a p-subgroup normalising S lies in S, and p does not divide [N(S):S]"}
+      - {id: grp.sylow.conjugacy, gist: "any two Sylow p-subgroups are conjugate"}
+      - {id: grp.sylow.containment, gist: "every p-subgroup lies in a conjugate of any given Sylow p-subgroup"}
+      - {id: grp.sylow.counting, gist: "n_p = [G:N(S)], n_p is 1 mod p, and n_p divides m = [G:S]"}
+      - {id: grp.sylow.maximal-has-full-order, gist: "a maximal p-subgroup has order p^n: the two formulations of the definition agree"}
+      - {id: grp.sylow.sylow-theorems, gist: "the Sylow theorems collected in one statement, with what each part needs"}
+      - {id: grp.sylow.counting-mod-higher-power, gist: "if every two distinct Sylow p-subgroups meet in index at least p^e in each, then n_p is 1 mod p^e"}
+      - {id: grp.sylow.false-same-order-means-conjugate, gist: "p-subgroups of equal order below the full power need not be conjugate: two kinds of V_4 in S_4"}
+      - {id: grp.sylow.false-every-allowed-count-occurs, gist: "a value of n_p allowed by the congruence and divisibility need not occur: n_5 = 6 in order 30"}
+    proofs:
+      - {of: grp.sylow.conjugacy, slug: proof-fixed-point-among-conjugates, idea: "S acts on its own conjugates with exactly one fixed point, so their number is 1 mod p; another maximal p-subgroup T then fixes one of them and equals it"}
+      - {of: grp.sylow.conjugacy, slug: proof-fixed-coset, idea: "a p-subgroup H acting on G/P, of size prime to p, fixes a coset gP, which says H lies in gPg^-1; needs lesson 2"}
+      - {of: grp.sylow.counting, slug: proof-orbit-stabiliser-on-sylows, idea: "G is transitive on Syl_p with stabiliser N(S); the congruence comes from S acting on Syl_p"}
+      - {of: grp.sylow.maximal-has-full-order, slug: proof-index-factorisation, idea: "[G:S] = [G:N(S)][N(S):S] and neither factor is divisible by p"}
+      - {of: grp.sylow.existence, slug: proof-maximal-subgroup-index, idea: "the same factorisation read as a fourth proof of existence, using Cauchy but not lesson 2"}
+      - {of: grp.sylow.normal-iff-unique, slug: proof-conjugacy, idea: "the Sylow p-subgroups form one conjugacy class, which is a single subgroup iff it is normal"}
+    opening_pair: ["one subgroup of order 2 of S_3 conjugating the three subgroups of order 2", "one subgroup of order 3 of A_4 conjugating the four subgroups of order 3"]
+    techniques: [tech.act-by-conjugation-on-subgroups, tech.restrict-the-action-to-a-subgroup, tech.count-fixed-points-mod-p, tech.interpret-the-fixed-points, tech.act-on-cosets, tech.compute-order-by-orbit-and-stabiliser, tech.narrow-the-sylow-count]
+    must_cover: [5, 12, 14, 15]
+    uses_lessons: [sylow-subgroups, existence]
+    notes: "State for each proof whether it uses lesson 2. The fixed-coset proof and lesson 2's descent are one idea in two packagings: say so. Keep the route non-circular: normaliser-p-elements uses Cauchy in N(S)/S and lesson 1 only. Drop hypotheses: infinite groups (conjugacy can fail), non-Sylow p-subgroups. Script: n_p, normalisers and the fixed-point counts for S_4, A_4, A_5, D_6; n_p = 1 mod p^e check on small groups."
+  - n: 4
+    slug: normalisers-and-inheritance
+    title: Normalisers, the Frattini argument, and Sylow subgroups of subgroups, quotients and products
+    hard: false
+    owns:
+      - {id: grp.sylow.normaliser-self-normalising, gist: "N(N(P)) = N(P), and every subgroup containing N(P) is its own normaliser"}
+      - {id: grp.sylow.frattini-argument, gist: "if N is normal in G and P is a Sylow p-subgroup of N then G = N N_G(P)"}
+      - {id: grp.sylow.self-normalising-sylow, gist: "S = N(S) iff n_p = [G:S]; then every Sylow p-subgroup is self-normalising"}
+      - {id: grp.sylow.sylow-of-normal-subgroup, gist: "for N normal, P cap N is a Sylow p-subgroup of N, and every Sylow p-subgroup of N arises so"}
+      - {id: grp.sylow.sylow-of-quotient, gist: "PN/N is a Sylow p-subgroup of G/N, every one arises so, and n_p(G/N) is at most n_p(G)"}
+      - {id: grp.sylow.sylow-of-subgroup, gist: "every Sylow p-subgroup of H is H cap P for some Sylow p-subgroup P of G; n_p(H) is at most n_p(G)"}
+      - {id: grp.sylow.sylow-of-direct-product, gist: "the Sylow p-subgroups of G x H are the products P x Q"}
+      - {id: grp.sylow.normal-sylow-of-normal-subgroup, gist: "a normal Sylow subgroup of a normal subgroup of G is normal in G"}
+      - {id: grp.sylow.generated-by-sylow, gist: "G is generated by one Sylow subgroup for each prime, so by all its Sylow subgroups"}
+      - {id: grp.sylow.all-sylow-normal, gist: "if every Sylow subgroup is normal then G is their internal direct product"}
+      - {id: grp.sylow.false-intersection-with-subgroup-is-sylow, gist: "P cap H need not be a Sylow subgroup of H when H is not normal: two subgroups of order 2 in S_3"}
+      - {id: grp.sylow.false-sylow-count-divides, gist: "n_p(H) need not divide n_p(G): A_4 in A_5 for p = 3"}
+    proofs:
+      - {of: grp.sylow.frattini-argument, slug: proof-conjugate-back-inside, idea: "gPg^-1 is again a Sylow p-subgroup of N, so some n in N undoes it and n^-1 g normalises P"}
+      - {of: grp.sylow.frattini-argument, slug: proof-transitive-normal-subgroup, idea: "the general form: if N is transitive on a set G permutes then G = N G_x; apply to Syl_p(N). Same idea, wider packaging"}
+      - {of: grp.sylow.normaliser-self-normalising, slug: proof-unique-sylow-of-its-normaliser, idea: "P is the only Sylow p-subgroup of N(P), so anything normalising N(P) normalises P"}
+      - {of: grp.sylow.normaliser-self-normalising, slug: proof-frattini, idea: "for K containing N(P), apply the Frattini argument to K normal in N(K)"}
+      - {of: grp.sylow.sylow-of-normal-subgroup, slug: proof-index-count, idea: "[N : P cap N] = [PN : P] divides [G:P], which is prime to p"}
+    opening_pair: ["A_4 inside S_4 with P of order 3: S_4 = A_4 N(P) and N(P) is a copy of S_3", "the rotations inside D_6 with P of order 3, where N(P) is everything"]
+    techniques: [tech.frattini-argument, tech.follow-a-sylow-into-subgroup-or-quotient, tech.pass-through-a-characteristic-subgroup, tech.show-normal-by-uniqueness, tech.compare-sizes-to-force-equality, tech.argue-one-prime-at-a-time, tech.recognise-a-product-from-inside]
+    must_cover: [3, 33, 36, 37, 41]
+    uses_lessons: [sylow-subgroups, existence, conjugacy-and-counting]
+    notes: "all-sylow-normal overlaps grp.nilpotent.finite-characterisation: prove only the direct-product direction and connect. Have the script confirm the false-sylow-count-divides witness and test whether n_p(N) divides n_p(G) for normal N on small groups before claiming anything about it. D_6 means order 12 (FORMAT notation)."
+  - n: 5
+    slug: sylow-in-concrete-groups
+    title: Sylow subgroups of symmetric, linear, dihedral and alternating groups
+    hard: true
+    owns:
+      - {id: grp.sylow.sylow-of-sn, gist: "the order of a Sylow p-subgroup of S_n from the base-p digits of n; for n = p^k an iterated wreath product of cyclic groups of order p; in general a product over the digits"}
+      - {id: grp.sylow.sylow-of-sp, gist: "in S_p the Sylow p-subgroups are generated by p-cycles, n_p = (p-2)! by counting p-cycles, the normaliser has order p(p-1); Wilson's theorem follows"}
+      - {id: grp.sylow.sylow-of-gl, gist: "the upper unitriangular matrices form a Sylow p-subgroup of GL_n(F_p); its normaliser is the upper triangular group and n_p is the number of complete flags"}
+      - {id: grp.sylow.sylow-of-dihedral, gist: "D_n with n = 2^a k, k odd: k Sylow 2-subgroups, each dihedral of order 2^(a+1) (cyclic of order 2 when a = 0); the odd Sylow subgroups are cyclic and normal"}
+      - {id: grp.sylow.eg-a5, gist: "A_5: five Sylow 2-subgroups with normaliser A_4, ten Sylow 3-subgroups, six Sylow 5-subgroups; the element count adds to 60"}
+      - {id: grp.sylow.eg-gl2-f3, gist: "GL_2(F_3): four Sylow 3-subgroups matching the four lines, three Sylow 2-subgroups of order 16"}
+      - {id: grp.sylow.false-unitriangular-for-other-primes, gist: "the unitriangular group is a Sylow subgroup only for the characteristic: in GL_2(F_3) it has order 3, not 16"}
+      - {id: grp.sylow.false-sylow-2-of-sn-is-dihedral, gist: "true in S_4 and S_5, false from S_6 on, where it is D_4 x C_2"}
+    proofs:
+      - {of: grp.sylow.sylow-of-gl, slug: proof-order-count, idea: "the p-part of the order of GL_n(F_p) is p^(n(n-1)/2), the order of the unitriangular group"}
+      - {of: grp.sylow.sylow-of-gl, slug: proof-flag-stabiliser, idea: "the normaliser is the stabiliser of the standard flag, so conjugates correspond to flags and n_p is the number of flags"}
+      - {of: grp.sylow.sylow-of-sn, slug: proof-legendre-and-wreath, idea: "count the power of p in n! digit by digit, and build a subgroup of that order by permuting p blocks of size p^(k-1) cyclically"}
+    opening_pair: ["S_4: the three Sylow 2-subgroups as the symmetries of the three ways to label a square", "GL_2(F_3): the four Sylow 3-subgroups as the stabilisers of the four lines"]
+    techniques: [tech.realise-inside-a-concrete-group, tech.stabilise-a-flag, tech.act-on-lines, tech.count-by-successive-choices, tech.compute-order-by-orbit-and-stabiliser, tech.conjugate-by-relabelling, tech.count-elements-by-order]
+    must_cover: [29, 32]
+    uses_lessons: [sylow-subgroups, conjugacy-and-counting, normalisers-and-inheritance]
+    notes: "The order count of sylow-of-gl must not use any Sylow theorem (lesson 2 leans on it). Uses grp.products.wreath-product and grp.linear.order-of-gl: state the wreath product concretely as block permutations so the lesson reads alone. Every count by script (sympy permutation groups; GL_2(F_3) as permutations of the 8 non-zero vectors). D_k has order 2k."
+  - n: 6
+    slug: order-pq
+    title: Groups of order pq, with presentations
+    hard: true
+    owns:
+      - {id: grp.sylow.order-pq-structure, gist: "|G| = pq with p < q: the Sylow q-subgroup Q is normal, G = PQ, G is cyclic iff n_p = 1, and otherwise n_p = q and p divides q - 1"}
+      - {id: grp.sylow.order-pq, gist: "classification: only the cyclic group when p does not divide q - 1; exactly two groups, cyclic and one non-abelian, when it does"}
+      - {id: grp.sylow.order-pq-presentation, gist: "the group with generators a, b and relations a^q = b^p = e, b a b^-1 = a^t, where t has order p modulo q: it has order pq, every such t gives the same group, and every non-abelian group of order pq is a quotient of it and so isomorphic to it"}
+      - {id: grp.sylow.eg-affine-maps, gist: "the maps x -> ax + b on F_q with a in the subgroup of order p of the units: a concrete non-abelian group of order pq"}
+      - {id: grp.sylow.false-presentation-with-any-t, gist: "if t^p is not 1 modulo q the presented group collapses: q = 7, p = 3, t = 3 gives a group of order 3"}
+      - {id: grp.sylow.false-different-t-different-groups, gist: "t = 2 and t = 4 modulo 7 look different and give isomorphic groups"}
+    proofs:
+      - {of: grp.sylow.order-pq-structure, slug: proof-sylow-counts, idea: "n_q divides p and is 1 mod q, so n_q = 1; n_p is 1 or q"}
+      - {of: grp.sylow.order-pq-structure, slug: proof-smallest-prime-index, idea: "without counting: a subgroup of order q from Cauchy has index the smallest prime, so it is normal"}
+      - {of: grp.sylow.order-pq, slug: proof-semidirect-and-aut-of-cyclic, idea: "G is Q extended by P acting through Aut(Q), cyclic of order q - 1; non-trivial actions all have the same image, and changing the generator of P moves one to another"}
+      - {of: grp.sylow.order-pq, slug: proof-presentation-and-order-bound, idea: "pick a in Q and b in P, find the relation b a b^-1 = a^t, map the presented group onto G and bound its order by pq with a normal form"}
+    opening_pair: ["order 15: nothing but the cyclic group", "order 21: the maps x -> ax + b modulo 7 with a in {1, 2, 4}"]
+    techniques: [tech.narrow-the-sylow-count, tech.use-the-smallest-prime-divisor, tech.build-a-semidirect-product, tech.take-an-outside-element-and-find-its-relations, tech.define-on-generators-and-check-relations, tech.rewrite-to-a-normal-form, tech.change-the-presentation, tech.separate-existence-completeness-distinctness, tech.realise-inside-a-concrete-group]
+    must_cover: [4, 11, 13, 26, 44]
+    uses_lessons: [sylow-subgroups, conjugacy-and-counting]
+    notes: "Delicate: the three claims of the classification kept apart; that the presented group has order exactly pq (bound above by normal form, below by the affine model); that the units modulo q are cyclic (grp.homs.aut-of-cyclic, grp.abelian.finite-subgroup-of-field-cyclic). Order 2p is the case p = 2: its statement is grp.classification.order-2p; write the proof here as a cross-cluster proof and list it in proposals.yaml. Item 44 is posed with a false premise: settle it truthfully as a true-false or example-hunt exercise (a group of order 15 is cyclic, A_5 has no element of order 15, so A_5 has no subgroup of order 15 at all; also 60 does not divide 4!). Script: build the groups for (p,q) = (3,7), (5,11), (2,q), check orders, the collapse for bad t, element orders in A_5."
+  - n: 7
+    slug: forcing-a-normal-sylow
+    title: Forcing a normal Sylow subgroup by arithmetic
+    hard: false
+    owns:
+      - {id: grp.sylow.arithmetic-condition, gist: "definition: n = p^a m is forced at p when no divisor d > 1 of m is 1 mod p; then every group of order n has n_p = 1"}
+      - {id: grp.sylow.normal-subgroup-toolkit, gist: "four ways to produce a normal subgroup: a kernel, n_p = 1, index the smallest prime, and the core of H when |G| does not divide [G:H]!"}
+      - {id: grp.sylow.sylow-count-factorial, gist: "if n_p = k > 1 then G maps to S_k with kernel inside N(P) and not all of G; if |G| does not divide k! the kernel is not trivial"}
+      - {id: grp.sylow.index-below-p, gist: "|G| = p^a m with m < p: the Sylow p-subgroup is normal"}
+      - {id: grp.sylow.order-p-times-q-power, gist: "|G| = p q^k with p < q: the Sylow q-subgroup is normal"}
+      - {id: grp.sylow.eg-order-75, gist: "order 75: a normal subgroup of order 25"}
+      - {id: grp.sylow.eg-order-9982, gist: "order 2.7.23.31: exactly one subgroup of order 7"}
+      - {id: grp.sylow.eg-order-561, gist: "order 3.11.17: abelian, although the arithmetic alone allows n_3 = 187"}
+      - {id: grp.sylow.eg-unforced-orders, gist: "the orders up to 10000, not prime powers, forced at no prime: the list starts 12, 24, 30, 36, 48, 56, 60; the count comes from the script"}
+      - {id: grp.sylow.false-unforced-means-not-normal, gist: "order 30 is forced at no prime, yet every group of order 30 has normal Sylow 3- and 5-subgroups"}
+    proofs:
+      - {of: grp.sylow.index-below-p, slug: proof-narrow-the-count, idea: "n_p divides m < p and is 1 mod p; the same count, or index the smallest prime, gives order-p-times-q-power"}
+      - {of: grp.sylow.index-below-p, slug: proof-core-of-the-sylow, idea: "the action on the m cosets of S: p^a does not divide m!, so the core is a non-trivial normal p-subgroup; weaker conclusion, wider reach"}
+      - {of: grp.sylow.sylow-count-factorial, slug: proof-conjugation-on-sylows, idea: "the action on Syl_p is transitive, so not trivial, and its kernel fixes P"}
+    opening_pair: ["order 15: the lists of allowed n_3 and n_5 are both {1}", "order 12: the lists allow n_3 = 4 and n_2 = 3, and A_4 and D_6 show each happens"]
+    techniques: [tech.narrow-the-sylow-count, tech.show-normal-by-uniqueness, tech.use-the-smallest-prime-divisor, tech.compare-the-order-with-n-factorial, tech.show-normal-as-a-kernel, tech.map-into-a-product-by-components, tech.multiply-by-a-normal-subgroup, tech.tabulate-and-guess]
+    must_cover: [2, 8, 17, 18, 19, 20, 21, 24, 28, 39, 45]
+    uses_lessons: [sylow-subgroups, conjugacy-and-counting, normalisers-and-inheritance, order-pq]
+    notes: "Item 24: recompute by script before stating. My run, with 'forced at no prime' as defined above over non-prime-power n: 569 for n <= 10000 and 568 for n < 10000 (10000 itself qualifies), so state the range exactly. Item 39: the arithmetic gives n_p in {1, 4p+1}, with the extra value 3 only for p = 2; state it as a list of possible values and say which occur (for p = 2 all of 1, 3, 9 occur already in order 18; for p = 5 the value 21 does not occur in order 105): check by search before claiming. Item 21 holds for every m < p. Item 45 needs more than counting: both quotients by the normal Sylow subgroups are cyclic, or 3 does not divide the order of Aut(C_187). The n! tools are owned by grp.actions (n-factorial, smallest-prime-index): cite them."
+  - n: 8
+    slug: counting-elements
+    title: Counting elements; orders p^2 q, pqr, 30 and 12
+    hard: false
+    owns:
+      - {id: grp.sylow.elements-of-order-p, gist: "if p divides |G| exactly once there are exactly n_p (p - 1) elements of order p; distinct subgroups of prime order meet in the identity"}
+      - {id: grp.sylow.order-p2q, gist: "a group of order p^2 q has a normal Sylow subgroup, so none is simple"}
+      - {id: grp.sylow.order-pqr, gist: "a group of order pqr, p < q < r, has a normal Sylow subgroup; in fact the Sylow r-subgroup is normal and there is a normal subgroup of order qr"}
+      - {id: grp.sylow.order-30, gist: "in a group of order 30 the Sylow 3- and 5-subgroups are both normal and their product is cyclic of index 2"}
+      - {id: grp.sylow.order-12, gist: "a group of order 12 has a normal Sylow 2- or 3-subgroup; if the Sylow 3-subgroup is not normal the group is A_4"}
+      - {id: grp.sylow.mersenne-order, gist: "|G| = 2^p q with q = 2^p - 1 prime: a Sylow 2-subgroup or a Sylow q-subgroup is normal"}
+      - {id: grp.sylow.false-sylow-subgroups-meet-trivially, gist: "Sylow subgroups of order p^2 or more can overlap, so n_p (p^a - 1) overcounts: S_4, D_6"}
+    proofs:
+      - {of: grp.sylow.order-p2q, slug: proof-count-elements, idea: "if p < q and n_q = p^2, the elements of order q leave exactly p^2 others, which are the one Sylow p-subgroup"}
+      - {of: grp.sylow.order-p2q, slug: proof-arithmetic-down-to-12, idea: "n_q = p^2 forces q to divide p + 1, so p = 2, q = 3, and order 12 is done by hand"}
+      - {of: grp.sylow.order-pqr, slug: proof-count-elements, idea: "n_r = pq, n_q at least r and n_p at least q give more than pqr elements"}
+      - {of: grp.sylow.order-30, slug: proof-count-then-cyclic-15, idea: "counting makes one of the two normal; their product has order 15, is cyclic of index 2, and its Sylow subgroups are characteristic in it"}
+      - {of: grp.sylow.order-12, slug: proof-act-on-four-sylows, idea: "four self-normalising subgroups of order 3 give a faithful action on 4 points with image of order 12"}
+    opening_pair: ["order 56: 8 x 6 = 48 elements of order 7", "order 30: 6 x 4 + 10 x 2 is already more than 29"]
+    techniques: [tech.count-elements-until-no-room, tech.count-elements-by-order, tech.narrow-the-sylow-count, tech.multiply-by-a-normal-subgroup, tech.pass-through-a-characteristic-subgroup, tech.lift-from-a-quotient, tech.use-the-smallest-prime-divisor, tech.identify-by-a-faithful-action-and-order]
+    must_cover: [7, 16, 22, 23, 25, 40, 49, 50, 51]
+    uses_lessons: [conjugacy-and-counting, normalisers-and-inheritance, order-pq, forcing-a-normal-sylow]
+    notes: "Item 7 checked: for q = 2^p - 1 the only divisors of 2^p that are 1 mod q are 1 and 2^p, and 2^p (q - 1) elements of order q leave exactly 2^p; p = 2 is order 12. Item 40 needs p to be the smallest of the three primes. Full lists of the groups of order 12 and 30 belong to grp.classification: prove only the Sylow facts. In order-pqr write the inequality out; it is easy to get wrong. Script: the counts for every order used, and the Sylow numbers of all groups of order 12 and 30 built by hand."
+  - n: 9
+    slug: no-simple-below-60
+    title: No non-abelian simple group of order less than 60
+    hard: true
+    owns:
+      - {id: grp.sylow.no-simple-below-60, gist: "there is no non-abelian simple group of order less than 60"}
+      - {id: grp.sylow.simple-embeds-in-alternating, gist: "a non-abelian simple group with a subgroup of index n > 1, or with n_p = n, embeds in A_n, so its order divides n!/2"}
+      - {id: grp.sylow.prime-power-factorial-test, gist: "if |G| = p^k m with m > 1 and p^k does not divide (m - 1)! then G is not simple"}
+      - {id: grp.sylow.sylow-intersection-normaliser, gist: "if two Sylow p-subgroups meet in D of index p in each, then N(D) contains both; so N(D) has several Sylow p-subgroups and is large"}
+      - {id: grp.sylow.twice-odd-order, gist: "a group of order 2k with k odd has a subgroup of index 2"}
+      - {id: grp.sylow.eg-orders-324-3393-4095, gist: "three larger orders, each excluded by a different argument"}
+      - {id: grp.sylow.eg-table-below-60, gist: "every order below 60 with the argument that excludes it; the stubborn ones are 12, 24, 30, 36, 48, 56"}
+      - {id: grp.sylow.false-not-simple-means-normal-sylow, gist: "a group can fail to be simple with no normal Sylow subgroup: S_4"}
+    proofs:
+      - {of: grp.sylow.no-simple-below-60, slug: proof-order-by-order, idea: "prime powers have a centre; most orders are forced by arithmetic; 30 and 56 by counting; 12, 24, 36, 48 by the action on the Sylow subgroups and a factorial"}
+      - {of: grp.sylow.no-simple-below-60, slug: proof-by-families, idea: "the families p^a, pq, p^2 q, pqr, 2 x odd and p^a m with m < p cover everything but 24, 36, 40, 48, 56, and these fall to intersections of Sylow subgroups or counting"}
+      - {of: grp.sylow.prime-power-factorial-test, slug: proof-act-on-cosets, idea: "a simple group acts faithfully on the m cosets of a Sylow p-subgroup, so p^k m divides m!"}
+      - {of: grp.sylow.twice-odd-order, slug: proof-parity-of-translations, idea: "in the regular action an element of order 2 is a product of k transpositions, an odd permutation"}
+    opening_pair: ["order 24: three Sylow 2-subgroups give a map to S_3", "order 36: four Sylow 3-subgroups give a map to S_4"]
+    techniques: [tech.compare-the-order-with-n-factorial, tech.narrow-the-sylow-count, tech.count-elements-until-no-room, tech.normalise-a-sylow-intersection, tech.act-by-conjugation-on-subgroups, tech.act-on-cosets, tech.track-a-parity-invariant, tech.list-the-possible-kernels]
+    must_cover: [35, 46, 47, 48]
+    uses_lessons: [conjugacy-and-counting, order-pq, forcing-a-normal-sylow, counting-elements]
+    notes: "The proof must visibly cover every order from 2 to 59: have the script print the table and assert that each order is handled by a named arithmetic test. Item 35 needs m > 1. Item 47: arithmetic alone leaves n_29 = 117 and n_13 = 261 possible; counting, or n_3 = 13 with 29 not dividing 13!, finishes. Item 48: counting and factorials do not finish; use N(P_7) of order 273, whose Sylow 13-subgroup is normal in it, against a normaliser of order 39. That move (one Sylow normaliser inside another) is not in the registry: propose it in proposals.yaml. The simple groups up to 200 are owned by grp.classification."
+  - n: 10
+    slug: order-60-and-168
+    title: A simple group of order 60 is A_5; a first look at order 168
+    hard: true
+    owns:
+      - {id: grp.sylow.simple-of-order-60, gist: "a simple group of order 60 is isomorphic to A_5"}
+      - {id: grp.sylow.order-60-several-sylow-5, gist: "a group of order 60 with more than one Sylow 5-subgroup is simple"}
+      - {id: grp.sylow.order-60-sylow-numbers, gist: "in a simple group of order 60, n_5 = 6, n_3 = 10 and n_2 = 5"}
+      - {id: grp.sylow.simple-168-first-facts, gist: "in a simple group of order 168: n_7 = 8, the normaliser of a Sylow 7-subgroup has order 21 and is not abelian, there are 48 elements of order 7, and no proper subgroup has index below 7"}
+      - {id: grp.sylow.eg-gl3-f2, gist: "GL_3(F_2) has order 168; its Sylow subgroups and their numbers, computed"}
+      - {id: grp.sylow.false-order-60-means-a5, gist: "order 60 alone does not give A_5: C_60, A_4 x C_5, D_30"}
+      - {id: grp.sylow.false-six-sylow-5-in-order-120, gist: "six Sylow 5-subgroups in order 120 do not pin the group down: S_5 and SL_2(F_5)"}
+    proofs:
+      - {of: grp.sylow.simple-of-order-60, slug: proof-index-five-subgroup, idea: "find a subgroup of index 5, as N(P_2) if n_2 = 5 or as the normaliser of an intersection of two Sylow 2-subgroups if n_2 = 15; the action on its cosets embeds G in A_5"}
+      - {of: grp.sylow.simple-of-order-60, slug: proof-six-sylow-5-subgroups, idea: "the action on the six Sylow 5-subgroups puts G in A_6 with index 6; A_6 acting on the six cosets of G shows G is a point stabiliser, a copy of A_5"}
+      - {of: grp.sylow.order-60-several-sylow-5, slug: proof-orders-of-a-normal-subgroup, idea: "a proper normal subgroup of order divisible by 5 would hold all 24 elements of order 5 and have order 30; one of order prime to 5 leads, through a quotient, back to that case"}
+    opening_pair: ["A_5 permuting its five Sylow 2-subgroups", "A_5 permuting its six Sylow 5-subgroups"]
+    techniques: [tech.identify-by-a-faithful-action-and-order, tech.act-on-cosets, tech.act-by-conjugation-on-subgroups, tech.normalise-a-sylow-intersection, tech.count-elements-until-no-room, tech.follow-a-sylow-into-subgroup-or-quotient, tech.pass-through-a-characteristic-subgroup, tech.lift-from-a-quotient]
+    must_cover: [38]
+    uses_lessons: [conjugacy-and-counting, normalisers-and-inheritance, sylow-in-concrete-groups, counting-elements, no-simple-below-60]
+    notes: "In the six-point proof justify every step: the image lies in A_6 because G has no subgroup of index 2, and the second action of A_6 is faithful because A_6 is simple (grp.permutations.an-simple). The several-sylow-5 statement re-proves grp.permutations.a5-simple: list it as a cross-cluster proof. Order 168: prove only what is cheap (the gist above; the normaliser is not abelian because A_8 has no element of order 21). Do not assert n_3 = 28 or n_2 = 21 for an abstract simple group without a complete proof; give them for GL_3(F_2) from the script (as permutations of the 7 non-zero vectors). Simplicity and uniqueness at 168 belong to grp.linear and grp.classification."
+  - n: 11
+    slug: mixed-sheet
+    title: Mixed sheet on the Sylow theorems
+    hard: false
+    owns: []
+    proofs: []
+    opening_pair: ["none: a mixed sheet has no single phenomenon", "say so in one sentence, as FORMAT section 4 allows"]
+    techniques: [tech.narrow-the-sylow-count, tech.count-elements-until-no-room, tech.compare-the-order-with-n-factorial, tech.normalise-a-sylow-intersection, tech.follow-a-sylow-into-subgroup-or-quotient, tech.frattini-argument, tech.count-fixed-points-mod-p, tech.act-by-conjugation-on-subgroups, tech.act-on-cosets, tech.show-normal-by-uniqueness, tech.use-the-smallest-prime-divisor, tech.induct-on-the-order, tech.build-a-semidirect-product, tech.identify-by-a-faithful-action-and-order, tech.stabilise-a-flag]
+    must_cover: []
+    also_mixed: [7, 16, 20, 33, 37, 39, 44, 45, 48, 50]
+    uses_lessons: [sylow-subgroups, existence, conjugacy-and-counting, normalisers-and-inheritance, sylow-in-concrete-groups, order-pq, forcing-a-normal-sylow, counting-elements, no-simple-below-60, order-60-and-168]
+    notes: "At least 24 exercises, all eight forms, levels 1 to 4, shuffled so that neighbours need different tools. Reuse the also_mixed items with changed numbers or as find-flaw and true-false, never verbatim from their home lesson. Include several where the first tool tried fails (counting when Sylow subgroups overlap; a factorial that divides), several from earlier clusters (grp.actions, grp.pgroups, grp.cosets, grp.permutations), and orders of each kind: forced by arithmetic, by counting, by a factorial, by a normaliser. Every numerical claim by script."

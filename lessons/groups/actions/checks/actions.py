@@ -184,8 +184,16 @@ def kernel_is_a_stabiliser(images, k):
     return ker in stab
 
 
-# every action of C_2 and of C_3 on 1..5 points, and of V_4 on 1..3 points, has its kernel among the stabilisers
-for m in (2, 3):
+# a larger group with fewer points: S_3 on three points; its stabilisers are its three subgroups of order 2
+S3stabs = [frozenset(g for g in S3 if g[i] == i) for i in range(3)]
+assert len(set(S3stabs)) == 3 and all(len(st) == 2 for st in S3stabs)
+assert not any(a < b for a in S3stabs for b in S3stabs)
+assert frozenset.intersection(*S3stabs) == frozenset({ident(3)}) and not kernel_is_a_stabiliser(sorted(S3), 3)
+# C_4 has exactly one subgroup of order 2
+C4p = generate([cyc(4, (0, 1, 2, 3))])
+assert len([q for q in C4p if order(q) == 2]) == 1
+# every action of C_2, C_3 and C_4 on 1..5 points, and of V_4 on 1..3 points, has its kernel among the stabilisers
+for m in (2, 3, 4):
     for k in range(1, 6):
         for p in permutations(range(k)):
             if m % order(p) == 0:
@@ -267,6 +275,8 @@ orbit6 = {act_poly(p, f6) for p in S4}
 assert orbit6 == {sympy.expand(x[0] * x[1] + x[2] * x[3]), f6, sympy.expand(x[0] * x[3] + x[1] * x[2])}
 # the sum of the images of x1 x3 over the eight elements is four times f6
 assert sympy.expand(sum(act_poly(p, x[0] * x[2]) for p in H6) - 4 * f6) == 0
+# every subgroup of S_4 containing H6 is H6 or S_4, so every valid polynomial has stabiliser H6
+assert all(len(generate(list(H6) + [p])) == 24 for p in S4 - H6)
 done("x.grp.actions.actions.06")
 
 # --- x.grp.actions.actions.07 -------------------------------------------------------

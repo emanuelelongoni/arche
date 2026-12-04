@@ -182,6 +182,24 @@ techniques:
 
 A move earns a technique unit when it is used in at least three places that are not copies of one another, and when a reader could fail to think of it. A theorem can also be a technique: record the theorem as a unit and the habit of reaching for it as a technique.
 
+### Technique lessons
+
+A technique that is used across several clusters gets a lesson of its own, at `lessons/techniques/<slug>.md`, where `<slug>` is the technique id without `tech.`. A lesson on a statement asks "why is this true?"; a technique lesson asks "how would I have thought of that, and when should I reach for it?". Its exercises practise the choice of a technique, which a lesson on one statement cannot do.
+
+Front matter: `id: lesson.tech.<slug>`, `title`, `technique: tech.<slug>`, `state: draft`, `near` (the technique ids it is contrasted with) and `checks` as in section 4.
+
+The `##` sections, in this order:
+
+1. `Three problems first`. Three problems from three different clusters that the one move solves, stated without naming it, each with its solution behind `<details>`. Then the prompt: what did the three solutions share?
+2. `The move`. What you do, what you need for it and what it gives, in a few sentences.
+3. `The cue`. What in a problem suggests the move, and what looks like the cue but is not.
+4. `Worked instances`. Four to six short complete arguments from at least three clusters, in order of increasing disguise, each an `example` unit with id `tech.<slug>.eg-<name>` that names the statement it serves by `[[id]]`.
+5. `Where it fails`. Two or three situations where the move looks available and breaks, each a `false-statement` unit with id `tech.<slug>.false-<name>` and a witness.
+6. `Near techniques`. For each technique in `near`: one problem where both work, compared, or one problem where this move works and the near one does not, or the reverse.
+7. `Choose the technique`. At least twelve exercises with ids `x.tech.<slug>.<nn>`, drawn from at least four clusters. No statement names a technique. About half are solved by this move; the others need a near technique or a different idea, so the reader must decide. Each has a full solution in `<details><summary>Solution</summary>` that starts by saying how the choice could have been made, then `**Techniques.**` and `**Where else.**` as in section 5.
+8. `Where it lives`. Every place the move is used, by id.
+9. `Check record`, as in section 8.
+
 ## 8. Checking, and what may be claimed
 
 Agents erred at every stage of the first case study. Nothing here has been read by a mathematician, and every unit says how it was checked.

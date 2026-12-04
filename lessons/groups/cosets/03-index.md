@@ -47,10 +47,10 @@ connections:
   - from: x.grp.cosets.index.16
     rel: same-idea-as
     to: grp.free.schreier-lemma
-    reason: Exercise 16 proves that a subgroup of finite index in a finitely generated group is finitely generated, with the generators that the lemma names (written here for left cosets).
+    reason: Exercise 16 proves that a subgroup of finite index in a finitely generated group is finitely generated; its set R_X, built from the generators in X alone, is the set of generators that the lemma names (written here for left cosets), and the rest of R consists of their inverses.
 checks:
   scripts: [checks/index.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 13, open: 0, note: "round 1: 13 objections (1 error, 2 gaps, 1 unclear, 1 mark, 8 nits), all fixed; every unit attacked"}
 ---
 
 # The index of a subgroup and the tower law
@@ -59,7 +59,7 @@ Throughout, $G$ is a group with identity $e$, and $H$ and $K$ are subgroups of $
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.cosets.pair-two-towers-of-index-six check=script -->
+<!-- unit: kind=pair id=grp.cosets.pair-two-towers-of-index-six check=attacked,script -->
 **Two towers, each with total index $6$.**
 
 *Case 1: $6\mathbb{Z} \le 2\mathbb{Z} \le \mathbb{Z}$, under addition.* The cosets of $2\mathbb{Z}$ in $\mathbb{Z}$ are the even integers and the odd integers. The cosets of $6\mathbb{Z}$ are the six residue classes $r + 6\mathbb{Z}$ with $r = 0, 1, \dots, 5$. Sort the six classes by the coset of $2\mathbb{Z}$ that contains them:
@@ -95,17 +95,17 @@ In Case 2 one can also divide orders: $24/4 = (24/12)(12/4)$. In Case 1 there ar
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.cosets.index check=none -->
+<!-- unit: kind=definition id=grp.cosets.index check=attacked -->
 **Definition and proposition (index).** The *index* of $H$ in $G$, written $[G:H]$, is the number of left cosets of $H$ in $G$: the cardinal of the set $G/H$. It may be finite or infinite. It equals the number of right cosets of $H$ in $G$. If $G$ is finite, then $[G:H] = |G| / |H|$.
 
 Two facts follow at once from the definition and are used throughout: $[G:H] = 1$ exactly when $H = G$ (the only coset is then $H$ itself, and $e H = H$ must be all of $G$); and $[G : \lbrace e \rbrace] = |G|$, since the left cosets of $\lbrace e \rbrace$ are the one-element sets $\lbrace g \rbrace$.
 
-<!-- unit: kind=definition id=grp.cosets.tower check=none -->
+<!-- unit: kind=definition id=grp.cosets.tower check=attacked -->
 **Definition (tower).** A *tower* of subgroups of $G$ is a chain $K \le H \le G$, or more generally a chain
 $$G = G_0 \ge G_1 \ge G_2 \ge \dots \ge G_n$$
 of subgroups, each a subgroup of the one before. The number $n$ is its *length*. The tower is *strict* if every inclusion is proper, that is $G_{i-1} \ne G_i$ for each $i$.
 
-<!-- unit: kind=theorem id=grp.cosets.index-multiplicative check=none -->
+<!-- unit: kind=theorem id=grp.cosets.index-multiplicative check=attacked -->
 **Theorem (the tower law).** Let $K \le H \le G$. Then
 $$[G:K] = [G:H]\,[H:K]$$
 as cardinal numbers, where the product of two cardinals $|A|$ and $|B|$ means the cardinal of the set $A \times B$. In particular:
@@ -116,23 +116,23 @@ as cardinal numbers, where the product of two cardinals $|A|$ and $|B|$ means th
 
 The group $G$ is not assumed to be finite. For finite $G$ the theorem reads $|G|/|K| = (|G|/|H|)(|H|/|K|)$.
 
-<!-- unit: kind=theorem id=grp.cosets.transversal-product check=none -->
+<!-- unit: kind=theorem id=grp.cosets.transversal-product check=attacked -->
 **Theorem (multiplying transversals).** Let $K \le H \le G$. Let $S$ be a left transversal of $H$ in $G$ (one element from each left coset of $H$ in $G$) and $T$ a left transversal of $K$ in $H$ ([[grp.cosets.transversal]]). Then the products $st$ with $s \in S$ and $t \in T$ are pairwise distinct, that is $st = s't'$ only when $s = s'$ and $t = t'$, and the set $ST$ of these products is a left transversal of $K$ in $G$.
 
-<!-- unit: kind=theorem id=grp.cosets.prime-index-maximal check=none -->
+<!-- unit: kind=theorem id=grp.cosets.prime-index-maximal check=attacked -->
 **Theorem (prime index).** Let $p$ be a prime.
 
 1. If $[G:H] = p$, then $H$ is a maximal subgroup of $G$: $H \ne G$, and no subgroup $M$ satisfies $H < M < G$ ([[grp.foundations.maximal-subgroup]]).
 2. A group of order $p$ has no subgroups other than itself and $\lbrace e \rbrace$.
 
-<!-- unit: kind=theorem id=grp.cosets.power-lands-in-finite-index check=none -->
+<!-- unit: kind=theorem id=grp.cosets.power-lands-in-finite-index check=attacked -->
 **Theorem (powers land in a subgroup of finite index).** Let $[G:H] = n$ be finite and let $g \in G$. Then $g^k \in H$ for some $k$ with $1 \le k \le n$. Consequently $g^{n!} \in H$. More precisely, the set of integers $k$ with $g^k \in H$ is $d\mathbb{Z}$, where $d$ is the number of distinct cosets among $H, gH, g^2 H, \dots$, and $1 \le d \le n$.
 
 Here $H$ is not assumed normal, and $g^n$ itself need not lie in $H$ ([[grp.cosets.false-index-power-lands]]).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.cosets.index.proof-inversion-bijection of=grp.cosets.index check=none -->
+<!-- unit: kind=proof id=grp.cosets.index.proof-inversion-bijection of=grp.cosets.index check=attacked -->
 **Proof that the index can be counted on either side.**
 
 *Idea.* Taking inverses turns each left coset of $H$ into a right coset of $H$, and back.
@@ -144,7 +144,7 @@ If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G| = [G:H
 *Uses.* [[grp.cosets.left-right-bijection]], and for the finite formula [[grp.cosets.lagrange]].
 *Packaging.* Direct: an explicit bijection.
 
-<!-- unit: kind=proof id=grp.cosets.index-multiplicative.proof-refine-the-partition of=grp.cosets.index-multiplicative check=none -->
+<!-- unit: kind=proof id=grp.cosets.index-multiplicative.proof-refine-the-partition of=grp.cosets.index-multiplicative check=attacked -->
 **Proof A of the tower law: cut each coset of $H$ into cosets of $K$.**
 
 *Idea.* Every left coset of $H$ is a disjoint union of left cosets of $K$, and translating by one element carries the cosets of $K$ inside $H$ onto the cosets of $K$ inside any other coset of $H$. So the cosets of $K$ are labelled by pairs (a coset of $H$, a coset of $K$ in $H$).
@@ -162,14 +162,14 @@ So $\Phi$ is a bijection, and $[G:K] = |G/K| = |(G/H) \times (H/K)| = [G:H]\,[H:
 
 *Statement 1.* If both factors are finite, so is the product. Conversely, both sets $G/H$ and $H/K$ are non-empty, since they contain $H$ and $K$; if $(G/H) \times (H/K)$ is finite, then fixing an element of one factor shows that the other factor is finite. (Exercise 14 gives a proof of this direction that chooses nothing.)
 
-*Statement 2,* by induction on the length $n$. For $n = 1$ there is nothing to prove. For $n \ge 2$ apply the theorem to $G_n \le G_{n-1} \le G_0$, then the induction hypothesis to the tower $G_0 \ge \dots \ge G_{n-1}$ of length $n - 1$: $[G_0 : G_n] = [G_0 : G_{n-1}][G_{n-1} : G_n] = [G_0:G_1] \cdots [G_{n-2}:G_{n-1}] \cdot [G_{n-1} : G_n]$.
+*Statement 2,* by induction on the length $n$. For $n = 0$ both sides are $1$: the left side is $[G_0 : G_0] = 1$ and the right side is the empty product. For $n = 1$ there is nothing to prove. For $n \ge 2$ apply the theorem to $G_n \le G_{n-1} \le G_0$, then the induction hypothesis to the tower $G_0 \ge \dots \ge G_{n-1}$ of length $n - 1$: $[G_0 : G_n] = [G_0 : G_{n-1}][G_{n-1} : G_n] = [G_0:G_1] \cdots [G_{n-2}:G_{n-1}] \cdot [G_{n-1} : G_n]$.
 
 *Statement 3.* Take $K = \lbrace e \rbrace$ and use $[G : \lbrace e \rbrace] = |G|$ and $[H : \lbrace e \rbrace] = |H|$ ([[grp.cosets.index]]). $\blacksquare$
 
 *Uses.* [[grp.cosets.coset]], [[grp.cosets.index]], and for infinitely many cosets [[grp.order.axiom-of-choice]].
 *Packaging.* Direct: an explicit bijection; statement 2 by induction on the length of the tower.
 
-<!-- unit: kind=proof id=grp.cosets.index-multiplicative.proof-divide-orders of=grp.cosets.index-multiplicative check=none -->
+<!-- unit: kind=proof id=grp.cosets.index-multiplicative.proof-divide-orders of=grp.cosets.index-multiplicative check=attacked -->
 **Proof B of the tower law, for finite $G$ only: divide orders.**
 
 *Idea.* When every group in sight is finite, each index is a quotient of orders, and the quotients cancel.
@@ -182,7 +182,7 @@ $$[G:H]\,[H:K] = \frac{|G|}{|H|} \cdot \frac{|H|}{|K|} = \frac{|G|}{|K|} = [G:K]
 
 **Comparing the two proofs.** Proof B is shorter, but its idea is hidden inside Lagrange's theorem, which was itself proved by cutting $G$ into cosets of equal size. Proof A makes the cutting visible: it cuts each coset of $H$ into cosets of $K$, so it is the proof of Lagrange's theorem carried out one level up, and Lagrange's theorem is its case $K = \lbrace e \rbrace$ (statement 3). Proof B needs $G$ finite and says nothing about Case 1 of the pair, where $6\mathbb{Z} \le 2\mathbb{Z} \le \mathbb{Z}$ has finite indices and infinite orders; Proof A covers every group, and also infinite indices. Proof A needs a choice of representatives, which Proof B does not. [[grp.cosets.transversal-product]] is Proof A with the representatives kept: the coset $\Phi(C, hK)$ is named by $\sigma(C) t$, where $t$ is the representative of $hK$ in a transversal of $K$ in $H$. By the standard of this library that is the same idea in other packaging, so the lesson has two ideas for the tower law, not three. Exercise 4 asks for Proof A again with the cosets listed, for finite indices, where no axiom of choice is needed.
 
-<!-- unit: kind=proof id=grp.cosets.transversal-product.proof-unique-factorisation of=grp.cosets.transversal-product check=none -->
+<!-- unit: kind=proof id=grp.cosets.transversal-product.proof-unique-factorisation of=grp.cosets.transversal-product check=attacked -->
 **Proof that the products of transversals form a transversal.**
 
 *Idea.* Factor $g = sh$ along $S$, then $h = tk$ along $T$; each factorisation is unique.
@@ -196,7 +196,7 @@ By [[grp.cosets.transversal]], every $g \in G$ is $g = sh$ for exactly one pair 
 *Uses.* [[grp.cosets.transversal]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.cosets.prime-index-maximal.proof-tower-law-forces-a-trivial-factor of=grp.cosets.prime-index-maximal check=none -->
+<!-- unit: kind=proof id=grp.cosets.prime-index-maximal.proof-tower-law-forces-a-trivial-factor of=grp.cosets.prime-index-maximal check=attacked -->
 **Proof of the theorem on prime index.**
 
 *Idea.* A prime has no factorisation into two numbers greater than $1$, and the tower law would produce one from any subgroup strictly between.
@@ -210,7 +210,7 @@ By [[grp.cosets.transversal]], every $g \in G$ is $g = sh$ for exactly one pair 
 
 Statement (2) is also a consequence of Lagrange's theorem ([[grp.cosets.prime-order-cyclic]]): the order of a subgroup divides $p$. The proof here is that argument in the language of indices. No second proof of (1) with a different idea is known to the writer of this lesson.
 
-<!-- unit: kind=proof id=grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets of=grp.cosets.power-lands-in-finite-index check=none -->
+<!-- unit: kind=proof id=grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets of=grp.cosets.power-lands-in-finite-index check=attacked -->
 **Proof A of the statement on powers: pigeonhole on cosets.**
 
 *Idea.* The $n + 1$ cosets $H, gH, \dots, g^n H$ cannot all be different, since there are only $n$ cosets; a repetition gives a power of $g$ in $H$.
@@ -222,7 +222,7 @@ Since $k \le n$, the number $k$ divides $n!$. A subgroup is closed under product
 *Uses.* [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]].
 *Packaging.* Direct; the pigeonhole principle.
 
-<!-- unit: kind=proof id=grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z of=grp.cosets.power-lands-in-finite-index check=none -->
+<!-- unit: kind=proof id=grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z of=grp.cosets.power-lands-in-finite-index check=attacked -->
 **Proof B of the statement on powers: the good exponents form a subgroup of $\mathbb{Z}$.**
 
 *Idea.* The integers $k$ with $g^k \in H$ form a subgroup $d\mathbb{Z}$ of $\mathbb{Z}$, and the coset $g^k H$ depends only on $k$ modulo $d$. Finitely many cosets force $d \ne 0$.
@@ -232,18 +232,18 @@ $$g^a H = g^b H \iff g^{b-a} \in H \iff b - a \in E . \qquad (\ast)$$
 
 *$E \ne \lbrace 0 \rbrace$.* If $E = \lbrace 0 \rbrace$, then by $(\ast)$ the cosets $g^a H$ for $a \in \mathbb{Z}$ would be pairwise distinct, infinitely many cosets, against $[G:H] = n$.
 
-*$E = d\mathbb{Z}$.* So $E$ contains a non-zero integer, and with it its negative, so a positive one. Let $d$ be the least positive element of $E$. For $k \in E$, divide with remainder: $k = qd + r$ with $0 \le r < d$. Then $r = k - qd \in E$, because $E$ is a subgroup, and the minimality of $d$ forces $r = 0$. So $E = d\mathbb{Z}$, as [[grp.foundations.subgroups-of-z]] also says.
+*$E = d\mathbb{Z}$.* So $E$ contains a non-zero integer, and with it its negative, so a positive one. Let $d$ be the least positive element of $E$. For $k \in E$, divide with remainder: $k = qd + r$ with $0 \le r < d$. Then $r = k - qd \in E$, because $E$ is a subgroup, and the minimality of $d$ forces $r = 0$, so $k \in d\mathbb{Z}$. Conversely $d\mathbb{Z} \subseteq E$, since $d \in E$ and $E$ is a subgroup. So $E = d\mathbb{Z}$, as [[grp.foundations.subgroups-of-z]] also says.
 
 *$d$ counts the cosets.* By $(\ast)$, $g^a H = g^b H$ exactly when $d$ divides $b - a$. So the cosets $H, gH, \dots, g^{d-1}H$ are pairwise distinct, and every $g^a H$ is one of them. There are at most $n$ cosets in all, so $d \le n$, and $g^d \in H$ with $1 \le d \le n$. Finally $d \le n$ divides $n!$, so $n! \in E$. $\blacksquare$
 
 *Uses.* [[grp.cosets.coset-equality]], [[grp.foundations.subgroups-of-z]].
 *Packaging.* Direct, with one step by contradiction ($E \ne \lbrace 0 \rbrace$).
 
-**Comparing the two proofs.** Proof A is the pigeonhole principle and gives only that some $k \le n$ works. Proof B finds every $k$ that works: $g^k \in H$ exactly when $d$ divides $k$, and the least one, $d$, is the number of distinct cosets $g^j H$, which is the length of the orbit of the coset $H$ when the cyclic group $\langle g \rangle$ acts on $G/H$ by left multiplication. So Proof B gives the sharper statement that $g^{L} \in H$ for $L$ the least common multiple of $1, 2, \dots, n$, and it explains the answers of Exercise 13. Proof A generalises in another direction: it uses only that $G/H$ is finite and that $g$ permutes it, so it shows that some power of any permutation of a finite set fixes a chosen point.
+**Comparing the two proofs.** Proof A is the pigeonhole principle and gives only that some $k \le n$ works. Proof B finds every $k$ that works: $g^k \in H$ exactly when $d$ divides $k$, and the least one, $d$, is the number of distinct cosets $g^j H$, which is the length of the orbit of the coset $H$ when the cyclic group $\langle g \rangle$ acts on $G/H$ by left multiplication. Both proofs give the sharper statement that $g^{L} \in H$ for $L$ the least common multiple of $1, 2, \dots, n$: the $k \le n$ that each finds divides $L$, and $g^L = (g^k)^{L/k}$. What Proof B adds is the exact set of good exponents, $d\mathbb{Z}$, with $d$ the number of distinct cosets $g^j H$; this is what explains the answers of Exercise 13 and the failure in [[grp.cosets.false-index-power-lands]]. Both proofs use only that $G/H$ is finite and that left multiplication by $g$ permutes it, so both apply word for word to a permutation $\pi$ of a finite set $X$ and a point $x \in X$: some $k \le |X|$ has $\pi^k(x) = x$, and the $k$ with $\pi^k(x) = x$ are the multiples of the length of the cycle of $\pi$ through $x$. The pigeonhole step of Proof A uses less than that: for any map $f$ from a finite set $X$ to itself, two of $x, f(x), \dots, f^{|X|}(x)$ coincide. It is the cancellation of $g^i$ that needs a bijection.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.cosets.eg-familiar-indices check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-familiar-indices check=attacked -->
 **Example (indices of familiar subgroups).**
 
 - $[\mathbb{Z} : n\mathbb{Z}] = n$ for $n \ge 1$: the cosets are the residue classes $r + n\mathbb{Z}$, and $0, 1, \dots, n-1$ is a transversal, by division with remainder.
@@ -252,23 +252,23 @@ $$g^a H = g^b H \iff g^{b-a} \in H \iff b - a \in E . \qquad (\ast)$$
 
 The same argument over any field $F$ gives $[GL_n(F) : SL_n(F)] = |F^\times|$, which is infinite for $F = \mathbb{R}$.
 
-<!-- unit: kind=example id=grp.cosets.eg-infinite-index check=none -->
+<!-- unit: kind=example id=grp.cosets.eg-infinite-index check=attacked -->
 **Example (infinite index).**
 
 - $\mathbb{Z}$ in $\mathbb{Q}$, under addition. For integers $m > n \ge 2$ the numbers $1/m$ and $1/n$ lie in different cosets of $\mathbb{Z}$, since $0 < 1/n - 1/m < 1$ is not an integer. So $[\mathbb{Q} : \mathbb{Z}]$ is infinite.
 - The unit circle $U = \lbrace z \in \mathbb{C} : |z| = 1 \rbrace$ in the group $\mathbb{C}^\times$ of non-zero complex numbers under multiplication. The coset $wU$ is the circle of radius $|w|$ about $0$, so there is one coset for each positive real number, and $[\mathbb{C}^\times : U]$ is the cardinal of the real numbers. The subgroup $\mathbb{R}_{>0}$ has the rays from $0$ as its cosets, one for each point of $U$.
 
-<!-- unit: kind=example id=grp.cosets.eg-lattice-index check=script -->
-**Example (a subgroup of $\mathbb{Z} \times \mathbb{Z}$).** Let $L$ be the subgroup of $\mathbb{Z}^2$, under addition, consisting of the integer combinations $a(2, 1) + b(1, 3)$. Solving $x = 2a + b$, $y = a + 3b$ gives $a = (3x - y)/5$ and $b = (2y - x)/5$, and when $y \equiv 3x \pmod 5$ both are integers, because then $2y - x \equiv 5x \equiv 0$. So
+<!-- unit: kind=example id=grp.cosets.eg-lattice-index check=attacked,script -->
+**Example (a subgroup of $\mathbb{Z} \times \mathbb{Z}$).** Let $L$ be the subgroup of $\mathbb{Z}^2$, under addition, consisting of the integer combinations $a(2, 1) + b(1, 3)$. Solving $x = 2a + b$, $y = a + 3b$ gives $a = (3x - y)/5$ and $b = (2y - x)/5$, and when $y \equiv 3x \pmod 5$ both are integers, because then $2y - x \equiv 5x \equiv 0$. Conversely, if $(x, y) \in L$ then $a = (3x - y)/5$ is an integer, since this solution of the two equations is the only one, so $y \equiv 3x \pmod 5$. (Or: both spanning vectors satisfy the congruence, $1 \equiv 6$ and $3 \equiv 3$, and the pairs satisfying it form a subgroup.) So
 $$L = \lbrace (x, y) \in \mathbb{Z}^2 : y \equiv 3x \pmod 5 \rbrace ,$$
 and $(x, y) + L = (x', y') + L$ exactly when $y - 3x \equiv y' - 3x' \pmod 5$. There are five cosets, one for each residue of $y - 3x$, and the points $(0,0), (1,0), (2,0), (3,0), (4,0)$ form a transversal, since $y - 3x$ takes the residues $0, 2, 4, 1, 3$ on them. So $[\mathbb{Z}^2 : L] = 5 = |2 \cdot 3 - 1 \cdot 1|$. Exercise 18 shows that the index is always the absolute value of this determinant when it is not $0$.
 
-<!-- unit: kind=example id=grp.cosets.eg-transversals-v4-a4-s4 check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-transversals-v4-a4-s4 check=attacked,script -->
 **Example (transversals along $V_4 \le A_4 \le S_4$).** The set $S = \lbrace e, (1\,2) \rbrace$ is a left transversal of $A_4$ in $S_4$: one even and one odd permutation. The set $T = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ is a left transversal of $V_4$ in $A_4$, by the first row of the second table of the pair. By [[grp.cosets.transversal-product]] the six products $st$,
 $$e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2),\ (1\,2)(1\,2\,3) = (2\,3),\ (1\,2)(1\,3\,2) = (1\,3),$$
 form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fixing $4$, a copy of $S_3$. So $S_4$ is cut into the six cosets $\sigma V_4$ with $\sigma$ in this copy of $S_3$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-same-index-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-same-index-isomorphic check=attacked,script -->
 **False: "two subgroups of the same index in a group are isomorphic."**
 
 *Why it is tempting.* In a finite group, subgroups of the same index have the same order. In a cyclic group they are even equal, and the first non-cyclic examples ($V_4$, $S_3$) give no trouble.
@@ -279,7 +279,7 @@ form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fix
 
 *Where the argument fails.* Equal index gives equal order (in a finite group), and equal order does not give isomorphic groups ([[grp.foundations.false-same-order-isomorphic]]).
 
-<!-- unit: kind=false-statement id=grp.cosets.false-maximal-has-prime-index check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-maximal-has-prime-index check=attacked,script -->
 **False: "a maximal subgroup has prime index."** (The converse of [[grp.cosets.prime-index-maximal]].)
 
 *Why it is tempting.* It holds in every finite abelian group and in many small groups, and a composite index $ab$ looks as though it should leave room for a subgroup of index $a$ in between.
@@ -290,7 +290,7 @@ form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fix
 
 *Where the argument fails.* The tower law says that a subgroup between $P$ and $A_4$ would have index $1$, $2$ or $4$ over $P$; it does not say such a subgroup exists. Here the one that would split $4 = 2 \times 2$ would have order $6$, and there is none.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-proper-subgroup-infinite-index check=none -->
+<!-- unit: kind=false-statement id=grp.cosets.false-proper-subgroup-infinite-index check=attacked -->
 **False: "a proper subgroup of an infinite group has infinite index."**
 
 *Why it is tempting.* By statement 3 of the tower law, $|G| = [G:H]\,|H|$; if $G$ is infinite, it seems that something infinite must be lost when passing to $H$.
@@ -299,16 +299,16 @@ form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fix
 
 *Where the argument fails.* The product $[G:H]\,|H|$ is infinite as soon as $|H|$ is infinite, whatever $[G:H]$ is. The statement does hold in some infinite groups: $\mathbb{Q}$ under addition has no proper subgroup of finite index (Exercise 10).
 
-<!-- unit: kind=false-statement id=grp.cosets.false-tower-without-containment check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-tower-without-containment check=attacked,script -->
 **False: "for any subgroups $H$ and $K$ of $G$, $[G:K] = [G:H]\,[H : H \cap K]$."** (The tower law with the hypothesis $K \le H$ dropped, $K$ replaced by $H \cap K$ on the right.)
 
 *Why it is tempting.* When $K \le H$ it is the tower law, since then $H \cap K = K$.
 
 *Witness.* $G = S_3$, $H = \langle (1\,2) \rangle$, $K = \langle (1\,3) \rangle$. Then $H \cap K = \lbrace e \rbrace$, $[G:K] = 3$ and $[G:H]\,[H : H \cap K] = 3 \times 2 = 6$.
 
-*Where the argument fails.* The tower law applied to $H \cap K \le H \le G$ gives $[G:H]\,[H : H \cap K] = [G : H \cap K]$, which is $6$ here, not $[G:K]$. Proof A cuts the cosets of $H$ into cosets of the smaller subgroup; when $K \not\le H$ the cosets of $K$ are not unions of pieces of cosets of $H$ in that way. How $[G : H \cap K]$ compares with $[G:H]$ and $[G:K]$ is the subject of [[grp.cosets.poincare]].
+*Where the argument fails.* The tower law applied to $H \cap K \le H \le G$ gives $[G:H]\,[H : H \cap K] = [G : H \cap K]$, which is $6$ here, not $[G:K]$. The tower law applied to $H \cap K \le K \le G$ gives $[G : H \cap K] = [G:K]\,[K : H \cap K]$. So when $[G : H \cap K]$ is finite, the tempting formula holds exactly when $[K : H \cap K] = 1$, that is when $K = H \cap K$, that is when $K \le H$. In the witness $[K : H \cap K] = 2$, and the formula is off by that factor. How $[G : H \cap K]$ compares with $[G:H]$ and $[G:K]$ is the subject of [[grp.cosets.poincare]].
 
-<!-- unit: kind=false-statement id=grp.cosets.false-index-power-lands check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-index-power-lands check=attacked,script -->
 **False: "if $[G:H] = n$ then $g^n \in H$ for every $g \in G$."**
 
 *Why it is tempting.* It looks like the statement $g^{|G|} = e$ with $G$ replaced by the cosets of $H$, and it is true when $H$ is normal (by Lagrange's theorem in the quotient group, [[grp.cosets.quotient-group]]).
@@ -319,7 +319,7 @@ form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fix
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Find each index, or say that it is infinite.
 
 (a) $[S_4 : \langle (1\,2\,3\,4) \rangle]$.
@@ -349,11 +349,11 @@ form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fix
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $K \le H \le G$.
 
 (a) If $[G:K] = 60$ and $[H:K] = 12$, find $[G:H]$.
-(b) Find $[S_5 : A_4]$, where $A_4$ is the group of even permutations of $1, 2, 3, 4$ fixing $5$, by passing through the subgroup of permutations fixing $5$.
+(b) Find $[S_5 : A_4]$, where $A_4$ is the group of even permutations of $1, 2, 3, 4$ fixing $5$.
 (c) If $[G:H] = 3$ and $[H:K]$ is infinite, what is $[G:K]$?
 (d) If $[G:K] = 35$, which values can $[G:H]$ take? Show that each occurs.
 
@@ -376,12 +376,12 @@ form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fix
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.03 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.03 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 (a) If $G$ is infinite and $[G:H]$ is finite, then $H$ is infinite.
 (b) Every subgroup of $\mathbb{Z}$ other than $\lbrace 0 \rbrace$ has finite index.
-(c) If $H \le K \le G$ and $[G:H] = [G:K]$, then $H = K$.
+(c) If $K \le H \le G$ and $[G:K] = [G:H]$, then $K = H$.
 (d) If $K \le H \le G$ and $[G:K]$ is finite, then $[H:K]$ divides $[G:K]$.
 
 <details>
@@ -393,9 +393,9 @@ form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fix
 
 (b) The subgroups of $\mathbb{Z}$ are the sets $n\mathbb{Z}$ with $n \ge 0$ ([[grp.foundations.subgroups-of-z]]). For $n \ge 1$ the index is $n$, by [[grp.cosets.eg-familiar-indices]].
 
-(c) *Witness.* $G = \mathbb{Z} \times \mathbb{Z}$ under addition, $H = \lbrace 0 \rbrace \times 2\mathbb{Z}$, $K = \lbrace 0 \rbrace \times \mathbb{Z}$. The coset $(a, b) + K$ is determined by $a$, so the cosets of $K$ are indexed by $\mathbb{Z}$; the coset $(a, b) + H$ is determined by $a$ and the parity of $b$, so the cosets of $H$ are indexed by $\mathbb{Z} \times \lbrace 0, 1 \rbrace$. Both sets are countably infinite, so $[G:H] = [G:K]$, and $H \ne K$.
+(c) *Witness.* $G = \mathbb{Z} \times \mathbb{Z}$ under addition, $K = \lbrace 0 \rbrace \times 2\mathbb{Z}$, $H = \lbrace 0 \rbrace \times \mathbb{Z}$. The coset $(a, b) + H$ is determined by $a$, so the cosets of $H$ are indexed by $\mathbb{Z}$; the coset $(a, b) + K$ is determined by $a$ and the parity of $b$, so the cosets of $K$ are indexed by $\mathbb{Z} \times \lbrace 0, 1 \rbrace$. Both sets are countably infinite, so $[G:K] = [G:H]$, and $K \ne H$.
 
-*What is true.* If $[G:H]$ is finite, the statement holds: the tower law gives $[G:H] = [G:K]\,[K:H]$ with all three finite, so $[K:H] = 1$ and $H = K$.
+*What is true.* If $[G:K]$ is finite, the statement holds: the tower law gives $[G:K] = [G:H]\,[H:K]$ with all three finite, so $[H:K] = 1$ and $K = H$.
 
 (d) By statement 1, $[G:H]$ and $[H:K]$ are finite, and $[G:K] = [G:H]\,[H:K]$.
 
@@ -405,7 +405,7 @@ form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fix
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.04 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.04 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 4.** Let $K \le H \le G$ with $[G:H] = m$ and $[H:K] = n$ finite. Nothing is assumed about the order of $G$. The lines below, put in the right order, prove that $[G:K] = mn$. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Let $g_1 H, \dots, g_m H$ be the distinct left cosets of $H$ in $G$, and $h_1 K, \dots, h_n K$ the distinct left cosets of $K$ in $H$.
@@ -424,7 +424,7 @@ form a left transversal of $V_4$ in $S_4$. They are exactly the permutations fix
 
 A names the cosets that every later line uses, so it comes first. F starts from an arbitrary $g$ and ends with $gK = g_i h_j K$; C draws the conclusion "so every coset is in the list" from F. E refers to "that list", which C introduced, and ends with $i = i'$; B continues from E, with $i = i'$ already known, to $j = j'$. G concludes from C (every coset is in the list) and from E and B (no repetitions).
 
-Line D uses Lagrange's theorem, which says nothing here because $G$ may be infinite. Line H assumes that $K$ is normal in $H$, which is not given and not needed.
+Line D is not used: it relates orders, and the proof must count cosets without using orders. (As an equation of cardinals it is true for every group, as statement 3 of the tower law; cited as Lagrange's theorem it would also need $G$ finite.) Line H assumes that $K$ is normal in $H$, which is not given and not needed.
 
 **Techniques.** [[tech.partition-and-compare-sizes]].
 
@@ -432,7 +432,7 @@ Line D uses Lagrange's theorem, which says nothing here because $G$ may be infin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.05 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.05 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 5.** The following argument claims to prove the tower law for all groups in which the two indices are finite. Exactly one step is wrong. Which, and why? Is the conclusion true?
 
 > Let $K \le H \le G$ with $[G:H] = m$ and $[H:K] = n$ finite.
@@ -457,7 +457,7 @@ The conclusion is true, by [[grp.cosets.index-multiplicative.proof-refine-the-pa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.06 form=example-hunt marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.06 form=example-hunt marking=rule level=1 check=attacked -->
 **Exercise 6.** (a) Find an infinite group $G$ with an infinite subgroup $H$ of infinite index. (b) Show that no example has $G = \mathbb{Z}$.
 
 <details>
@@ -475,7 +475,7 @@ The conclusion is true, by [[grp.cosets.index-multiplicative.proof-refine-the-pa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $H$ be a subgroup of finite index in $G$, and suppose every element of $H$ has finite order.
 
 (a) Prove that every element of $G$ has finite order.
@@ -496,7 +496,7 @@ The contrapositive form is often the useful one: if $G$ has an element of infini
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.08 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.08 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 8.** (a) Find a maximal subgroup of $S_4$ whose index is not a prime, and prove that it is maximal. (b) Is $\langle (1\,2\,3\,4) \rangle$, of index $6$, maximal in $S_4$?
 
 <details>
@@ -504,19 +504,23 @@ The contrapositive form is often the useful one: if $G$ has an element of infini
 
 **Answer.** (a) The stabiliser $S = \lbrace \sigma \in S_4 : \sigma(4) = 4 \rbrace$, a copy of $S_3$ of index $24/6 = 4$. (b) No.
 
-(a) Let $M$ be a subgroup with $S \le M \le S_4$, and let $M$ act on the set with elements $1, 2, 3, 4$. The orbit of $4$ under $M$ is a union of orbits of the smaller group $S$, whose orbits are the set with the single element $4$ and the set with elements $1, 2, 3$. So the orbit of $4$ under $M$ has $1$ or $4$ elements. The stabiliser of $4$ in $M$ is $M \cap S = S$, of order $6$. By [[grp.actions.orbit-stabiliser]], $|M| = 6 \times 1$ or $6 \times 4$, so $M = S$ or $M = S_4$. Hence $S$ is maximal, and its index $4$ is not prime.
+(a) *The left cosets of $S$.* For $\sigma, \tau \in S_4$, [[grp.cosets.coset-equality]] gives $\sigma S = \tau S$ exactly when $\tau^{-1}\sigma \in S$, that is $\tau^{-1}\sigma(4) = 4$, that is $\sigma(4) = \tau(4)$. So the left coset $\sigma S$ is the set of permutations that send $4$ where $\sigma$ does, and there are four cosets, one for each of $\sigma(4) = 1, 2, 3, 4$.
+
+*Maximality.* Let $M$ be a subgroup with $S \le M \le S_4$ and $M \ne S$. Then $M$ contains some $\sigma$ with $\sigma(4) = j \ne 4$. For each $i \in \lbrace 1, 2, 3 \rbrace$ some $\tau \in S$ sends $j$ to $i$, for instance the transposition $(j\,i)$ when $i \ne j$ and $e$ when $i = j$; then $\tau\sigma \in M$ and $\tau\sigma(4) = i$. With $e$ for the value $4$, $M$ meets all four left cosets of $S$. Since $S \le M$, for $m \in M$ the whole coset $mS$ lies in $M$, so $M$ contains all four cosets, and $M = S_4$. Hence $S$ is maximal, and its index $4$ is not prime.
+
+*Another route*, for a reader who knows [[grp.actions.orbit-stabiliser]] (from the lesson on actions, not assumed here). Let $M$ act on the set with elements $1, 2, 3, 4$. The orbit of $4$ under $M$ is a union of orbits of the smaller group $S$, whose orbits are the set with the single element $4$ and the set with elements $1, 2, 3$, so it has $1$ or $4$ elements. The stabiliser of $4$ in $M$ is $M \cap S = S$, of order $6$, so $|M| = 6 \times 1$ or $6 \times 4$.
 
 (b) $\langle (1\,2\,3\,4) \rangle$ lies in the subgroup of the eight symmetries of the square with corners $1, 2, 3, 4$ in that order, which is generated by $(1\,2\,3\,4)$ and $(1\,3)$ and has order $8$. So $\langle (1\,2\,3\,4) \rangle < D_4 < S_4$, and it is not maximal.
 
 The script lists all maximal subgroups of $S_4$: $A_4$ (index $2$), three copies of $D_4$ (index $3$) and four copies of $S_3$ (index $4$).
 
-**Techniques.** [[tech.restrict-the-action-to-a-subgroup]].
+**Techniques.** [[tech.turn-coset-equality-into-membership]], in the main route (cosets of $S$ as the values of $\sigma(4)$); [[tech.restrict-the-action-to-a-subgroup]], in the other route.
 
 **Where else.** The same argument shows that the stabiliser of a point is maximal in $S_n$ for every $n \ge 2$; it is the simplest case of [[grp.permutations.primitive-group]], where point stabilisers are maximal exactly when the action is primitive. [[grp.cosets.false-maximal-has-prime-index]] gives a witness of order $12$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Let $D_6$ be the group of the twelve symmetries of a regular hexagon with corners $1, \dots, 6$ in order, with $r = (1\,2\,3\,4\,5\,6)$ and $s = (2\,6)(3\,5)$, so that $s r s^{-1} = r^{-1}$ and the elements are $r^i$ and $r^i s$ for $0 \le i \le 5$. Let $K = \lbrace e, s \rbrace$ and $H = \lbrace e, r^2, r^4, s, r^2 s, r^4 s \rbrace$.
 
 (a) Check that $S = \lbrace e, rs \rbrace$ is a left transversal of $H$ in $D_6$ and that $T = \lbrace e, r^2 s, r^4 \rbrace$ is a left transversal of $K$ in $H$.
@@ -539,7 +543,7 @@ and the other four products are $e$, $r^2 s$, $r^4$ and $rs$. The left cosets of
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.10 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.10 form=prove marking=judged level=3 check=attacked -->
 **Exercise 10.** (a) Let $G$ be a group in which, for every $g \in G$ and every integer $m \ge 1$, there is $y \in G$ with $y^m = g$. Prove that $G$ has no proper subgroup of finite index.
 (b) Deduce that $\mathbb{Q}$ under addition has no subgroup of index $2$, and name two other groups to which (a) applies.
 
@@ -556,7 +560,7 @@ and the other four products are $e$, $r^2 s$, $r^4$ and $rs$. The left cosets of
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $G$ be a finite group of order $N > 1$, and write $\Omega(N)$ for the number of prime factors of $N$ counted with multiplicity (so $\Omega(12) = 3$).
 
 (a) Prove that every strict tower $G = G_0 > G_1 > \dots > G_m$ has length $m \le \Omega(N) \le \log_2 N$.
@@ -568,19 +572,19 @@ and the other four products are $e$, $r^2 s$, $r^4$ and $rs$. The left cosets of
 
 (a) By statement 2 of [[grp.cosets.index-multiplicative]], $[G_0 : G_m] = \prod_{i=1}^{m} [G_{i-1} : G_i]$. Each factor is an integer at least $2$, because the tower is strict, and the product is $|G|/|G_m|$, which divides $N$ by Lagrange's theorem. Each factor has at least one prime factor, so $N$ has at least $m$ prime factors counted with multiplicity: $m \le \Omega(N)$. Each prime is at least $2$, so $2^{\Omega(N)} \le N$, that is $\Omega(N) \le \log_2 N$.
 
-(b) Choose $g_1 \ne e$. Having chosen $g_1, \dots, g_i$, stop if they generate $G$; otherwise choose $g_{i+1}$ outside $\langle g_1, \dots, g_i \rangle$. The subgroups
-$$\lbrace e \rbrace < \langle g_1 \rangle < \langle g_1, g_2 \rangle < \dots$$
-form a strict tower, read from the top, so by (a) the process stops after at most $\Omega(N)$ steps, with a generating set of at most $\Omega(N) \le \log_2 N$ elements. $\blacksquare$
+(b) Choose $g_1 \ne e$. Having chosen $g_1, \dots, g_i$, stop if they generate $G$; otherwise choose $g_{i+1}$ outside $\langle g_1, \dots, g_i \rangle$. Each new $g_{i+1}$ lies outside $\langle g_1, \dots, g_i \rangle$, and $g_1 \ne e$, so every inclusion below is proper. While the process has not stopped after $i$ choices,
+$$G > \langle g_1, \dots, g_i \rangle > \langle g_1, \dots, g_{i-1} \rangle > \dots > \langle g_1 \rangle > \lbrace e \rbrace$$
+is a strict tower of length $i + 1$, so $i + 1 \le \Omega(N)$ by (a). Hence the process cannot run past $\Omega(N)$ choices: it stops after some number $i \le \Omega(N)$ of choices, when $g_1, \dots, g_i$ generate $G$. So $G$ is generated by at most $\Omega(N) \le \log_2 N$ elements. $\blacksquare$
 
 (c) Write $G = C_2^k$ additively, with $\epsilon_i$ the element with $1$ in place $i$ and $0$ elsewhere. The subgroups $G_i = \langle \epsilon_{i+1}, \dots, \epsilon_k \rangle$, for $0 \le i \le k$, form a strict tower of length $k = \log_2 N$. For generators: $j$ elements of $G$ commute and have order at most $2$, so every element of the subgroup they generate is a sum of some of them ([[grp.foundations.generated-by-commuting]]), and there are at most $2^j$ such sums. To generate all $2^k$ elements needs $2^j \ge 2^k$, so $j \ge k$.
 
 **Techniques.** None from the registry. Part (a) applies the tower law to a chain; part (b) builds a chain greedily, one new generator at a time.
 
-**Where else.** Part (a) is [[grp.order.chain-length-bound]]. The least number of generators $d(G)$ is defined in [[grp.foundations.finitely-generated]]; for $p$-groups it is found exactly by [[grp.pgroups.burnside-basis]].
+**Where else.** Part (a) is [[grp.order.chain-length-bound]]. The least number of generators $d(G)$ is defined in [[grp.free.finitely-generated-group]]; for $p$-groups it is found exactly by [[grp.pgroups.burnside-basis]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find all subgroups of index $2$ in (a) $\mathbb{Z}$, (b) $\mathbb{Z} \times \mathbb{Z}$, (c) $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$.
 
 <details>
@@ -602,7 +606,7 @@ form a strict tower, read from the top, so by (a) the process stops after at mos
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.13 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.13 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 13.** In $S_4$ let $H$ be the subgroup of permutations fixing $4$, of index $4$. For each $g$ below find the least $k \ge 1$ with $g^k \in H$, and say whether $g^4 \in H$.
 
 (a) $g = (1\,2\,4)$. (b) $g = (1\,2)(3\,4)$. (c) $g = (1\,2\,3\,4)$.
@@ -626,7 +630,7 @@ In each case $k \le 4 = [S_4 : H]$, as [[grp.cosets.power-lands-in-finite-index]
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.14 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.14 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 14.** Supply the missing step in this proof, which chooses no representatives.
 
 > Let $K \le H \le G$ with $[G:K]$ finite. Define $f$ from the set of left cosets of $K$ in $G$ to the set of left cosets of $H$ in $G$ by $f(gK) = gH$.
@@ -647,7 +651,7 @@ The step is needed because one coset $gK$ has many names $g$, and $f$ must give 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.15 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.15 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 15.** Let $K \le H \le G$, let $S$ be a left transversal of $H$ in $G$ and $T$ a left transversal of $K$ in $H$.
 
 (a) True or false: the products $ts$, with $t \in T$ and $s \in S$, in that order, form a left transversal of $K$ in $G$.
@@ -670,7 +674,7 @@ In the witness of (a), $(1\,3)$ and $(1\,3\,2)$ lie in the same right coset $H(1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $G$ be generated by a finite set $X$, and let $H$ be a subgroup of finite index $n$. Prove that $H$ is finitely generated, by at most $2n|X|$ elements.
 
 <details>
@@ -684,15 +688,17 @@ Let $h \in H$. Every element of $G$ is a product of elements of $Y$ ([[grp.found
 $$r_1 r_2 \cdots r_m = t_1^{-1}\, y_1 y_2 \cdots y_m\, t_{m+1} = t_1^{-1} h .$$
 Hence $t_1 = h\,(r_1 \cdots r_m)^{-1}$, a product of elements of $H$, so $t_1 \in H$. The only element of $T$ in the coset $H$ is $e$, so $t_1 = e$ and $h = r_1 r_2 \cdots r_m \in \langle R \rangle$. $\blacksquare$
 
-The hypothesis of finite index cannot be dropped: a finitely generated group can have a subgroup that is not finitely generated ([[grp.foundations.false-subgroup-of-finitely-generated]]).
+*A sharper bound.* Let $R_X = \lbrace \overline{xt}^{-1}\, x\, t : x \in X,\ t \in T \rbrace$, the part of $R$ built from $X$ alone. Every other element of $R$ is the inverse of one in $R_X$. Indeed, take $x \in X$, $t \in T$, and let $t' = \overline{x^{-1} t}$. Then $t' H = x^{-1} t H$, so $x t' H = tH$, and since $t \in T$ this says $\overline{x t'} = t$. So the element of $R_X$ for the pair $(x, t')$ is $t^{-1} x t'$, and its inverse $t'^{-1} x^{-1} t$ is the element of $R$ for the pair $(x^{-1}, t)$. Hence $R = R_X \cup R_X^{-1}$, so $H = \langle R \rangle = \langle R_X \rangle$, and $H$ is generated by at most $n|X|$ elements. For example, with $G = \mathbb{Z}$ generated by $X = \lbrace 1 \rbrace$, $H = 2\mathbb{Z}$ and $T = \lbrace 0, 1 \rbrace$, written additively, $R = \lbrace -2, 0, 2 \rbrace$ and $R_X = \lbrace 0, 2 \rbrace$.
+
+The hypothesis of finite index cannot be dropped: a finitely generated group can have a subgroup that is not finitely generated ([[grp.free.finitely-generated-group]]).
 
 **Techniques.** [[tech.rewrite-along-a-transversal]].
 
-**Where else.** This is [[grp.free.schreier-lemma]], usually written with right cosets. When $G$ is free on $X$ and $T$ is chosen well, the elements of $R$ other than $e$ form a free basis of $H$ ([[grp.free.nielsen-schreier]]), and counting them gives [[grp.free.schreier-index-formula]].
+**Where else.** This is [[grp.free.schreier-lemma]], usually written with right cosets. When $G$ is free on $X$ and $T$ is chosen well, the elements of $R_X$ other than $e$ form a free basis of $H$; those of $R$ do not, since $R$ contains each of them together with its inverse ([[grp.free.nielsen-schreier]]), and counting them gives [[grp.free.schreier-index-formula]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.17 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.17 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 17.** How many subgroups of index $2$ does $\mathbb{Z}^n$ have, under addition?
 
 (a) Find the number for $n = 1, 2, 3$.
@@ -715,7 +721,7 @@ The hypothesis of finite index cannot be dropped: a finitely generated group can
 
 The subgroups are explicit: $H_a = \lbrace x \in \mathbb{Z}^n : a_1 x_1 + \dots + a_n x_n \text{ is even} \rbrace$ for $a \in \lbrace 0, 1 \rbrace^n$, $a \ne 0$.
 
-*What else a reader might find.* The same argument with a prime $p$ in place of $2$ needs a change in Step 1: a subgroup of index $p$ contains $px$ for every $x$ only once one knows it is normal, which holds in an abelian group, and then Lagrange's theorem in the quotient gives it. With that, the subgroups of index $p$ in $\mathbb{Z}^n$ number $(p^n - 1)/(p - 1)$, the number of lines through $0$ in $\mathbb{F}_p^n$; the script checks $4$ for $p = 3$, $n = 2$.
+*What else a reader might find.* The same argument with a prime $p$ in place of $2$ needs a change in Step 1: a subgroup of index $p$ contains $px$ for every $x$ only once one knows it is normal, which holds in an abelian group, and then Lagrange's theorem in the quotient gives it. With that, the subgroups of index $p$ in $\mathbb{Z}^n$ match the hyperplanes (subspaces of dimension $n - 1$) of $\mathbb{F}_p^n$. A hyperplane is the set of solutions of one non-zero linear equation, determined up to a non-zero scalar, so there are $(p^n - 1)/(p - 1)$ of them, which is also the number of lines through $0$; the script checks $4$ for $p = 3$, $n = 2$.
 
 **Techniques.** [[tech.do-linear-algebra-over-fp]].
 
@@ -723,7 +729,7 @@ The subgroups are explicit: $H_a = \lbrace x \in \mathbb{Z}^n : a_1 x_1 + \dots 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.index.18 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.index.18 form=prove marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $v_1 = (a, b)$ and $v_2 = (c, d)$ be vectors in $\mathbb{Z}^2$ with $ad - bc \ne 0$, and let $L$ be the subgroup of all integer combinations $m v_1 + n v_2$. Prove that $[\mathbb{Z}^2 : L] = |ad - bc|$.
 
 <details>
@@ -749,7 +755,7 @@ If $ad - bc = 0$, the vectors $v_1, v_2$ lie on one line through $0$, and the in
 
 **[[tech.check-well-definedness]]: a rule on cosets must not depend on the name of the coset.** Used in Proof A of the tower law (the map $\Phi$) and in Exercise 14 (the map $gK \mapsto gH$). Where else: [[grp.cosets.coset-multiplication-well-defined]]; [[grp.order.well-defined-map]]; [[grp.homs.first-isomorphism]].
 
-**[[tech.turn-coset-equality-into-membership]]: $aH = bH$ means $a^{-1} b \in H$.** Used in both proofs of [[grp.cosets.power-lands-in-finite-index]], in Exercise 13 (cosets of a point stabiliser as points) and in Exercise 14. Where else: [[grp.cosets.quotient-group]]; [[grp.actions.coset-action]].
+**[[tech.turn-coset-equality-into-membership]]: $aH = bH$ means $a^{-1} b \in H$.** Used in both proofs of [[grp.cosets.power-lands-in-finite-index]], in Exercises 8 and 13 (cosets of a point stabiliser as points) and in Exercise 14. Where else: [[grp.cosets.quotient-group]]; [[grp.actions.coset-action]].
 
 **[[tech.pigeonhole-on-powers]]: list powers in a finite set and let two collide.** Used in [[grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets]], where the powers are listed through their cosets, and in Exercise 7. Where else: [[grp.foundations.order-of-element]] (in a finite group every element has finite order); [[grp.foundations.finite-subgroup-test]].
 
@@ -761,7 +767,7 @@ If $ad - bc = 0$, the vectors $v_1, v_2$ lie on one line through $0$, and the in
 
 **[[tech.search-the-small-groups-first]]: try $S_3$, $D_4$, $A_4$ before anything larger.** Used in Exercise 15(a), and behind the witnesses in $D_4$ and $A_4$ of [[grp.cosets.false-same-index-isomorphic]] and [[grp.cosets.false-maximal-has-prime-index]], whose minimality the script checks. Where else: [[grp.zoo.counterexamples]]; [[grp.permutations.a4-no-subgroup-of-order-6]].
 
-**[[tech.restrict-the-action-to-a-subgroup]]: an orbit of a group is a union of orbits of a subgroup.** Used in Exercise 8(a), where the orbit of $4$ under $M$ is a union of orbits of the copy of $S_3$. Where else: [[grp.sylow.conjugacy]]; [[grp.permutations.class-splitting-in-an]].
+**[[tech.restrict-the-action-to-a-subgroup]]: an orbit of a group is a union of orbits of a subgroup.** Used in the second route of Exercise 8(a), where the orbit of $4$ under $M$ is a union of orbits of the copy of $S_3$. Where else: [[grp.sylow.conjugacy]]; [[grp.permutations.class-splitting-in-an]].
 
 **[[tech.rewrite-along-a-transversal]]: generators of a subgroup from a transversal.** Used in Exercise 16. Where else: [[grp.free.schreier-lemma]]; [[grp.free.nielsen-schreier]].
 
@@ -780,8 +786,24 @@ Exercises 1, 2, 6, 9, 10, 11, 12 and 18 use none of these techniques; each says 
 
 ## Check record
 
-**Attack.** No attacker has read this lesson yet. No unit is marked `attacked`, and no objection has been raised or answered.
+**Attack, round 1 (2026-12-04).** A second agent, given only the lesson text, recomputed its concrete claims with its own scripts and examined every unit. It raised thirteen objections; all thirteen are fixed and none is open. Every unit is now marked `attacked`.
 
-**Script.** `checks/index.py` asserts the concrete claims of the pair (the residue classes, the cosets of $V_4$ and $A_4$ in $S_4$ and the products $(1\,2)(1\,2\,3) = (2\,3)$, $(1\,2)(1\,3\,2) = (1\,3)$); of the examples of familiar indices ($[\mathbb{Z} : n\mathbb{Z}] = n$ for $n \le 12$; $[GL_n(\mathbb{F}_p) : SL_n(\mathbb{F}_p)] = p - 1$ for $p = 2, 3, 5, 7$ with $n = 2$ and $p = 2, 3$ with $n = 3$; the orders $48$ and $24$; the cosets of $SL_2$ as the sets of a given determinant for $p = 2, 3$), of the lattice of index $5$ and of the transversals along $V_4 \le A_4 \le S_4$; of the witnesses to the false statements about $D_4$, $A_4$ and $S_3$, including the claims that no group of order less than $8$, respectively less than $12$, is a witness, checked on the nine, respectively nineteen, groups of those orders built as permutation groups; and the answers to Exercises 1, 2, 8, 9, 12, 13, 15 and 17. Every permutation product in the text is computed by the script with the right-to-left convention. The script also checks instances only, which do not earn the mark `script`: that left and right cosets are equal in number in $S_4$ for every subgroup, the index formula of Exercise 18 for six lattices, and the arithmetic of $n!$ and the least common multiple in [[grp.cosets.power-lands-in-finite-index]].
+1. *Error,* [[x.grp.cosets.index.16]]. The remark that "the elements of $R$ other than $e$ form a free basis of $H$" is false: $R$ is built from $X \cup X^{-1}$ and contains each of its elements with its inverse (for $G = \mathbb{Z}$, $H = 2\mathbb{Z}$, $T = \lbrace 0, 1 \rbrace$, $R = \lbrace -2, 0, 2 \rbrace$). The elements built from $X$ alone already generate $H$, so the bound improves to $n|X|$. *Fixed:* the solution now defines $R_X$, proves $R = R_X \cup R_X^{-1}$ and $H = \langle R_X \rangle$, gives the bound $n|X|$ and the example in $\mathbb{Z}$; the remark now speaks of $R_X$ and says why $R$ is not a basis; the front-matter reason of the connection to [[grp.free.schreier-lemma]] now names $R_X$. The script checks $R = R_X \cup R_X^{-1}$ and $\langle R_X \rangle = H$ in $S_4$ and the example in $\mathbb{Z}$, as instances; the unit stays without `script`.
+2. *Gap,* [[grp.cosets.eg-lattice-index]]. Only one inclusion of $L = \lbrace (x, y) : y \equiv 3x \pmod 5 \rbrace$ was shown. *Fixed:* the converse is added (the integer solution $a = (3x - y)/5$ is the only one; or both spanning vectors satisfy the congruence). The script asserts the congruence for both spanning vectors and the residues $0, 2, 4, 1, 3$.
+3. *Gap,* [[x.grp.cosets.index.08]]. Part (a) rested on [[grp.actions.orbit-stabiliser]], which the lesson does not assume. *Fixed:* the main proof now uses cosets only: the left cosets of $S$ are the four sets $\lbrace \pi : \pi(4) = j \rbrace$, a subgroup $M > S$ meets all four, and $M$ is a union of cosets of $S$. The orbit argument stays as a second route marked as looking ahead to the lesson on actions; the techniques line names which route makes which move. The script asserts the description of the cosets and the elements $\tau\sigma$ used.
+4. *Unclear,* [[grp.cosets.power-lands-in-finite-index]] (the comparison paragraph, which sits in the unit [[grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z]]). It credited the bound with $\operatorname{lcm}(1, \dots, n)$ to Proof B alone, and its "other direction" for Proof A was weak, since Proof B also works for a permutation and a point. *Fixed:* the paragraph now says that both proofs give the lcm, that Proof B adds the exact set $d\mathbb{Z}$ of good exponents, that both apply to a permutation of a finite set, and that only the pigeonhole step of Proof A works for an arbitrary self-map.
+5. *Unclear (mark),* [[grp.cosets.eg-familiar-indices]]. The unit was marked `script`, but its claims are mostly general ($[\mathbb{Z} : n\mathbb{Z}] = n$ for all $n$, every finite field, $\mathbb{R}^\times$, any field), and the script checks instances only. *Fixed:* the mark `script` is removed; the unit is `attacked`. The script still asserts the instances, and says so in its output.
+6. *Nit,* [[x.grp.cosets.index.04]]. Line D was dismissed as saying "nothing here because $G$ may be infinite", but as statement 3 of the tower law it is true for every group. *Fixed:* line D is now said not to belong because it relates orders, which the proof must not use; the solution notes that it is true as an equation of cardinals.
+7. *Nit,* [[x.grp.cosets.index.02]]. Part (b) named the route through the stabiliser of $5$. *Fixed:* the statement asks only for $[S_5 : A_4]$; the route is in the solution.
+8. *Nit,* [[grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z]]. Under "$E = d\mathbb{Z}$" only $E \subseteq d\mathbb{Z}$ was argued. *Fixed:* the reverse inclusion is added.
+9. *Nit,* [[x.grp.cosets.index.11]]. In (b) the chain of generated subgroups is a tower in the sense of (a) only once $G$ is put on top. *Fixed:* the solution now writes $G > \langle g_1, \dots, g_i \rangle > \dots > \lbrace e \rbrace$, of length $i + 1$, while the process has not stopped, and concludes that at most $\Omega(N)$ choices are made.
+10. *Nit,* [[x.grp.cosets.index.17]]. The subgroups of index $p$ in $\mathbb{Z}^n$ match hyperplanes of $\mathbb{F}_p^n$, not lines; the counts agree only by duality. *Fixed:* the remark now says hyperplanes, counts them by their equations, and notes that the number equals the number of lines.
+11. *Nit,* [[x.grp.cosets.index.03]]. Part (c) used $H \le K \le G$ against the lesson's $K \le H \le G$. *Fixed:* part (c), its witness and its "What is true" paragraph now use $K \le H \le G$.
+12. *Nit,* [[grp.cosets.index-multiplicative.proof-refine-the-partition]]. The definition of a tower allows length $0$, but the induction for statement 2 began at $n = 1$. *Fixed:* the proof now treats $n = 0$ (both sides are $1$, the right one an empty product).
+13. *Nit,* [[grp.cosets.false-tower-without-containment]]. The sentence "the cosets of $K$ are not unions of pieces of cosets of $H$ in that way" was vague. *Fixed:* it is replaced by the exact failure: the tower law on $H \cap K \le K \le G$ gives $[G : H \cap K] = [G:K][K : H \cap K]$, so when $[G : H \cap K]$ is finite the formula holds exactly when $K \le H$; in the witness the lost factor $[K : H \cap K]$ is $2$. The script asserts $[G : H \cap K] = 6$ and $[K : H \cap K] = 2$.
 
-**Not checked by any script.** The proofs, the general statements, and Exercises 3, 4, 5, 6, 7, 10, 11, 14, 16 and 18 are marked `check=none`.
+The attacker found the other units sound, recomputing among other things every permutation product, the maximal subgroups of $S_4$, the minimality claims on the nine and nineteen small groups, and the answers of Exercises 1, 9, 13, 15 and 17.
+
+**Script.** `checks/index.py` asserts the concrete claims of the pair (the residue classes, the cosets of $V_4$ and $A_4$ in $S_4$ and the products $(1\,2)(1\,2\,3) = (2\,3)$, $(1\,2)(1\,3\,2) = (1\,3)$); of the lattice of index $5$ (the claims about the infinite sets $L$ and $\mathbb{Z}$ are asserted on a finite window and proved in the text) and of the transversals along $V_4 \le A_4 \le S_4$; of the witnesses to the false statements about $D_4$, $A_4$ and $S_3$, including the claims that no group of order less than $8$, respectively less than $12$, is a witness, checked on the nine, respectively nineteen, groups of those orders built as permutation groups; and the answers to Exercises 1, 2, 8, 9, 12, 13, 15 and 17. Every permutation product in the text is computed by the script with the right-to-left convention. The script also checks instances only, which do not earn the mark `script`: the examples of familiar indices ($[\mathbb{Z} : n\mathbb{Z}] = n$ for $n \le 12$; $[GL_n(\mathbb{F}_p) : SL_n(\mathbb{F}_p)] = p - 1$ for $p = 2, 3, 5, 7$ with $n = 2$ and $p = 2, 3$ with $n = 3$; the orders $48$ and $24$; the cosets of $SL_2$ as the sets of a given determinant for $p = 2, 3$), whose unit states general facts and so is not marked `script`; the generators of Exercise 16 in $S_4$ and in $\mathbb{Z}$; that left and right cosets are equal in number in $S_4$ for every subgroup, the index formula of Exercise 18 for six lattices, and the arithmetic of $n!$ and the least common multiple in [[grp.cosets.power-lands-in-finite-index]].
+
+**Not checked by any script.** The proofs, the general statements, [[grp.cosets.eg-familiar-indices]], [[grp.cosets.eg-infinite-index]], [[grp.cosets.false-proper-subgroup-infinite-index]], and Exercises 3, 4, 5, 6, 7, 10, 11, 14, 16 and 18 are marked `attacked` without `script`: they rest on the proofs in the text and on the attack.

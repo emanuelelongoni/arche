@@ -148,7 +148,7 @@ assert sorted(f[1] for f in h4) == sorted(x for x in S3[0] if order(x, S3[1], e3
 t12 = cyc(3, (1, 2))
 assert any(f == {0: e3, 1: t12, 2: e3, 3: t12} for f in h4)
 assert all(power(x, 4, S3[1], e3) == x for x in S3[0] if order(x, S3[1], e3) == 3)
-done("grp.homs.pair-z-and-c4-into-s3")
+print("ok grp.homs.pair-z-and-c4-into-s3 (Case 1 on a finite range of integers only)")
 
 # ---------------------------------------------------------------- grp.homs.eg-one-element-many-exponents
 # C_6 = <a>, C_4 = <c>; a^2 = a^8 = a^14 = a^-4
@@ -217,6 +217,20 @@ for m in range(1, 13):
 for m, n in ((2, 4), (4, 6), (6, 4), (3, 5)):
     assert len(all_homs(cyclic(m), cyclic(n))) == gcd(m, n)
 print("ok grp.homs.homs-between-cyclic (instances only, m, n <= 12)")
+
+# ---------------------------------------------------------------- grp.homs.homs-between-cyclic.proof-unique-subgroup (the comparison)
+# in C_2 x C_2 with m = 2 the solutions of x^2 = e are all four elements, and there are three subgroups of order 2
+assert len(solutions(2, V4)) == 4
+assert len({frozenset({V4[2], x}) for x in V4[0] if x != V4[2]}) == 3
+print("ok grp.homs.homs-between-cyclic.proof-unique-subgroup (the C_2 x C_2 instance in the comparison)")
+
+# ---------------------------------------------------------------- grp.homs.false-hom-extends-from-subgroup (instances)
+from fractions import Fraction
+half = lambda n: Fraction(n, 2)                       # Z -> Q, n -> n/2
+assert all(half(m + n) == half(m) + half(n) for m in range(-20, 21) for n in range(-20, 21))
+assert all(half(2 * k) == k for k in range(-20, 21))   # it restricts to theta(2k) = k
+assert not any(2 * F1 == 1 for F1 in range(-50, 51))   # no integer F(1) with 2F(1) = 1, on a range
+print("ok grp.homs.false-hom-extends-from-subgroup (instances only)")
 
 # ---------------------------------------------------------------- grp.homs.false-generator-image-arbitrary
 assert (1 * 2) % 3 != 0                      # a^2 = e would go to c^2 != e
@@ -308,7 +322,7 @@ g_red = lambda n: n % 2
 assert f_triv(6) == g_red(6) and f_triv(10) == g_red(10) and f_triv(1) != g_red(1)
 assert gcd(6, 10) == 2
 assert all(g_red(m + n) == (g_red(m) + g_red(n)) % 2 for m in range(-20, 21) for n in range(-20, 21))
-done("x.grp.homs.maps-from-cyclic.06")
+print("ok x.grp.homs.maps-from-cyclic.06 (instances only: (a) for four targets)")
 
 # ---------------------------------------------------------------- x.grp.homs.maps-from-cyclic.07
 theta = lambda k2: (k2 // 2) % 2                     # theta(2k) = k + 2Z
@@ -376,7 +390,7 @@ for G in (Q8G, A4, S4):
     for n in range(1, 25):
         assert len(solutions(n, G)) % gcd(n, len(G[0])) == 0
 assert 6 % 4 != 0
-done("x.grp.homs.maps-from-cyclic.12")
+print("ok x.grp.homs.maps-from-cyclic.12 (instances only: the tables, not the general formulas)")
 
 # ---------------------------------------------------------------- x.grp.homs.maps-from-cyclic.13
 for m in range(1, 10):
@@ -390,7 +404,7 @@ psi = {0: e3, 1: t13}
 prod_map = {x: S3[1](phi[x], psi[x]) for x in (0, 1)}
 assert is_hom(phi, cyclic(2), S3) and is_hom(psi, cyclic(2), S3)
 assert prod_map[1] == cyc(3, (1, 3, 2)) and not is_hom(prod_map, cyclic(2), S3)
-done("x.grp.homs.maps-from-cyclic.13")
+print("ok x.grp.homs.maps-from-cyclic.13 (instances only: (b) for m, n <= 9, and the witness of (c))")
 
 # ---------------------------------------------------------------- x.grp.homs.maps-from-cyclic.15
 for G, k_G, total in ((S3, 3, 18), (Q8G, 5, 40), (A4, 4, 48)):
@@ -408,4 +422,4 @@ assert cnt == 18
 triples = [(x, y, z) for x in S3[0] for y in S3[0] for z in S3[0]
            if S3[1](x, y) == S3[1](y, x) and S3[1](x, z) == S3[1](z, x) and S3[1](y, z) == S3[1](z, y)]
 assert len(triples) == 48 == 6 * (3 + 2 + 3)
-done("x.grp.homs.maps-from-cyclic.15")
+print("ok x.grp.homs.maps-from-cyclic.15 (instances only: (c), (d) for S_3, and Z/6 x Z/6 for Z^2)")

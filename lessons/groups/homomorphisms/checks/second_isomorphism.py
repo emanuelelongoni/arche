@@ -479,8 +479,8 @@ def check_ex11():
     report(uid, "Z(D_6) = <r^3>; <r^2, s> has order 6, is non-abelian, meets Z(D_6) trivially and with it gives D_6")
 
 
-def check_ex17():
-    uid = "x.grp.homs.second-isomorphism.17"
+def check_ex15():
+    uid = "x.grp.homs.second-isomorphism.15"
     A3 = gen(3, [_cyc(3, [(1, 2, 3)])])
     comps = [frozenset([ident(3), t]) for t in (_cyc(3, [(1, 2)]), _cyc(3, [(1, 3)]), _cyc(3, [(2, 3)]))]
     for C in comps:
@@ -586,5 +586,5 @@ if __name__ == "__main__":
     check_ex12_instances()
     check_ex13_instances()
     check_ex16()
-    check_ex17()
+    check_ex15()
     check_diamond_indices_instances()

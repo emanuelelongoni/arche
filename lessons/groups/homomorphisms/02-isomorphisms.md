@@ -15,7 +15,9 @@ assumes:
   - id: grp.cosets.normal-subgroup
     reason: Part 5 of the theorem on invariants says that an isomorphism carries normal subgroups to normal subgroups; Exercise 10 compares a normal and a non-normal subgroup.
   - id: grp.cosets.lagrange
-    reason: Exercises 5, 11 and 13 use that the order of an element or subgroup divides the order of a finite group.
+    reason: Exercises 5, 7, 11 and 13 use that the order of an element or subgroup divides the order of a finite group.
+  - id: grp.cosets.prime-order-cyclic
+    reason: The false statement that groups of equal order are isomorphic uses that a group of prime order is cyclic, to say that no witness has fewer than 4 elements.
   - id: grp.cosets.quotient-group
     reason: The theorem on models of the circle is about the quotient group R/Z, whose elements are the cosets t + Z.
   - id: grp.order.equivalence-and-partition
@@ -26,6 +28,18 @@ assumes:
     reason: The example of conditions that fix a group up to isomorphism checks them in Q_8 = {±1, ±i, ±j, ±k}; Exercises 1 and 11 count in Q_8.
   - id: grp.zoo.circle
     reason: The theorem on models of the circle compares the unit circle in the complex plane with SO_2(R) and R/Z.
+  - id: grp.zoo.v4
+    reason: The example of telling groups apart, the false statement on equal orders and Exercises 4, 10 and 13 compare groups with the Klein four-group V_4 = {e, a, b, ab}.
+  - id: grp.zoo.d4
+    reason: The example of telling groups apart and Exercises 1, 5 and 11 count elements and subgroups in D_4, the symmetries of a square.
+  - id: grp.zoo.heisenberg-p
+    reason: The witness to the false statement on equal counts of elements of each order is the unitriangular group over Z/3.
+  - id: grp.permutations.conjugacy-is-cycle-type
+    reason: Exercises 7 and 10 use that conjugating a permutation renames the points in its cycles.
+  - id: grp.permutations.sign
+    reason: Exercise 8(a) uses the sign of a permutation as a surjective homomorphism from S_3 onto {1, -1}.
+  - id: grp.foundations.transport-of-structure
+    reason: The example of R/Z as an interval and the remark on why isomorphism classes are not sets carry a group operation along a bijection.
 techniques: [tech.transport-structure-along-an-isomorphism, tech.distinguish-by-an-invariant, tech.identify-by-a-faithful-action-and-order, tech.compare-sizes-to-force-equality, tech.count-elements-by-order, tech.check-well-definedness, tech.rewrite-to-a-normal-form, tech.define-on-generators-and-check-relations, tech.pin-down-a-map-by-generator-images, tech.check-on-generators, tech.split-cases-by-largest-element-order, tech.search-the-small-groups-first, tech.drop-a-hypothesis, tech.test-against-infinite-groups]
 connections:
   - from: grp.homs.isomorphic-groups
@@ -74,6 +88,17 @@ Throughout, $G$, $H$ and $K$ are groups, written multiplicatively with identity 
 
 For instance $sr$ takes corner $1$ to $2$ (by $r$) and then to $3$ (by $s$), takes $3$ to $1$ and then leaves it at $1$, and takes $2$ to $3$ and then back to $2$: it is $(1\,3)$. All six permutations of the three corners appear, each once. Now multiply. Doing $s$ and then $r$ is the symmetry $rs$, which turns out to be $sr^2$: both send corner $1$ to $2$, $2$ to $1$ and fix $3$. On the other side, $(1\,2\,3)(2\,3)$ sends $1 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 1$ and $3 \mapsto 2 \mapsto 3$, so it is $(1\,2)$, the entry under $sr^2$.
 
+Working out every product in the same way gives the multiplication table of the six symmetries. The entry in row $x$ and column $y$ is $xy$, "first $y$, then $x$":
+
+| $\cdot$ | $e$ | $r$ | $r^2$ | $s$ | $sr$ | $sr^2$ |
+|---|---|---|---|---|---|---|
+| $e$ | $e$ | $r$ | $r^2$ | $s$ | $sr$ | $sr^2$ |
+| $r$ | $r$ | $r^2$ | $e$ | $sr^2$ | $s$ | $sr$ |
+| $r^2$ | $r^2$ | $e$ | $r$ | $sr$ | $sr^2$ | $s$ |
+| $s$ | $s$ | $sr$ | $sr^2$ | $e$ | $r$ | $r^2$ |
+| $sr$ | $sr$ | $sr^2$ | $s$ | $r^2$ | $e$ | $r$ |
+| $sr^2$ | $sr^2$ | $s$ | $sr$ | $r$ | $r^2$ | $e$ |
+
 *Case 2: adding modulo $4$ and multiplying modulo $5$.* Let $\mathbb{Z}/4$ be the integers modulo $4$ under addition, and let $U$ be the set with elements $1, 2, 3, 4$ of non-zero residues modulo $5$, under multiplication modulo $5$. The powers of $2$ modulo $5$ are $2^0 = 1$, $2^1 = 2$, $2^2 = 4$, $2^3 = 8 = 3$, so $k \mapsto 2^k$ is a bijection from $\mathbb{Z}/4$ to $U$. Here are the two tables, with the rows and columns of the second in the order $1, 2, 4, 3$:
 
 | $+$ | $0$ | $1$ | $2$ | $3$ |
@@ -90,12 +115,12 @@ For instance $sr$ takes corner $1$ to $2$ (by $r$) and then to $3$ (by $s$), tak
 | $4$ | $4$ | $3$ | $1$ | $2$ |
 | $3$ | $3$ | $1$ | $2$ | $4$ |
 
-**Prompt.** In each case there is a bijection between two groups. Take the multiplication table of the first group and replace every entry, and every row and column label, by its image under the bijection. What do you get? What does that say about the bijection and products?
+**Prompt.** In each case there is a bijection between two groups. Take the multiplication table of the first group (the table of the six symmetries in Case 1, the addition table in Case 2) and replace every entry, and every row and column label, by its image under the bijection. What do you get? What does that say about the bijection and products?
 
 <details>
 <summary>What the two cases share</summary>
 
-In both cases relabelling turns the first table into the second. In Case 2, replacing $0, 1, 2, 3$ by $1, 2, 4, 3$ in the addition table gives the multiplication table entry for entry, because $2^{k + l} = 2^k \cdot 2^l$: the image of a sum is the product of the images. In Case 1 the bijection sends a symmetry to the permutation of the corners it causes, and doing one symmetry after another causes the composite permutation, so the image of a product is the product of the images; the check of $rs = sr^2$ against $(1\,2\,3)(2\,3) = (1\,2)$ is one entry of this.
+In both cases relabelling turns the first table into the second. In Case 2, replacing $0, 1, 2, 3$ by $1, 2, 4, 3$ in the addition table gives the multiplication table entry for entry, because $2^{k + l} = 2^k \cdot 2^l$: the image of a sum is the product of the images. In Case 1, replacing each symmetry by the permutation under it in the first table turns the table of symmetries into the multiplication table of $S_3$: the bijection sends a symmetry to the permutation of the corners it causes, and doing one symmetry after another causes the composite permutation, so the image of a product is the product of the images. The check of $rs = sr^2$ against $(1\,2\,3)(2\,3) = (1\,2)$ is one entry of this.
 
 A bijection $f$ with $f(xy) = f(x) f(y)$ for all $x, y$ is exactly a relabelling of the elements under which the table of one group becomes the table of the other. The two groups differ in the names of their elements and in nothing that the group operation can see. Such a bijection is called an isomorphism.
 
@@ -111,7 +136,7 @@ A bijection $f$ with $f(xy) = f(x) f(y)$ for all $x, y$ is exactly a relabelling
 - A list of conditions on a group *determines the group up to isomorphism*, and the group is then *essentially unique*, if some group satisfies the conditions and any two groups that satisfy them are isomorphic.
 - Names attach to classes, not to single groups. *The* cyclic group of order $n$, written $C_n$, means any cyclic group of order $n$; this is a fair use of "the" because any two cyclic groups of order $n$ are isomorphic ([[grp.foundations.cyclic-classification]]). Likewise any group isomorphic to $Q_8$ is called a *quaternion group*, and any group isomorphic to $V_4$ a *Klein four-group*.
 
-*Why "class" and not "set".* All the groups isomorphic to a given group do not form a set. For every set $x$ there is a group with the single element $x$, and all of these trivial groups are isomorphic to one another; a set containing all of them would give, by taking their elements, a set containing every set, and there is no such set (Russell's paradox). So the relation is stated on a given set of groups, and "isomorphism class" is used as a figure of speech for "all groups isomorphic to this one". No argument in this library needs more.
+*Why "class" and not "set".* All the groups isomorphic to a given group do not form a set. Take a group $G$ and any set $x$. If $x$ is not an element of $G$, let $Y$ be the set obtained from $G$ by removing $e$ and putting $x$ in its place, and let $\beta \colon G \to Y$ send $e$ to $x$ and fix every other element; $\beta$ is a bijection. Carrying the operation of $G$ along $\beta$, that is, setting $y \ast y' = \beta\big(\beta^{-1}(y)\, \beta^{-1}(y')\big)$, makes $Y$ a group and $\beta$ an isomorphism ([[grp.foundations.transport-of-structure]]). So for every set $x$ some group isomorphic to $G$ has $x$ among its elements (if $x \in G$, the group $G$ itself). A set containing all the groups isomorphic to $G$ would then give, by taking the elements of each, a set containing every set, and there is no such set (Russell's paradox). So the relation is stated on a given set of groups, and "isomorphism class" is used as a figure of speech for "all groups isomorphic to this one". No argument in this library needs more.
 
 <!-- unit: kind=theorem id=grp.homs.inverse-of-isomorphism check=none -->
 **Proposition (inverses and embeddings).** Let $f \colon G \to H$ be a homomorphism.
@@ -257,7 +282,7 @@ $$e,\quad \rho = (1\,2\,3),\quad \rho^2 = (1\,3\,2),\quad \sigma = (2\,3),\quad 
 
 which are distinct and are all six elements of $S_3$. So $\psi$ is a bijection, hence an isomorphism.
 
-*It is the map on corners.* The map $\varphi$ that sends a symmetry to the permutation of the corners it causes is a homomorphism, because doing one symmetry after another permutes the corners by the composite permutation. It agrees with $\psi$ on $r$ and on $s$, so on every $s^i r^k$: $\varphi(s^i r^k) = \varphi(s)^i \varphi(r)^k = \sigma^i \rho^k$. So $\varphi = \psi$. $\blacksquare$
+*It is the map on corners.* The map $\varphi$ that sends a symmetry to the permutation of the corners it causes is a homomorphism, because doing one symmetry after another permutes the corners by the composite permutation. By Case 1 it agrees with $\psi$ on $r$ and on $s$: $\varphi(r) = (1\,2\,3) = \rho$ and $\varphi(s) = (2\,3) = \sigma$. The elements on which two homomorphisms agree form a subgroup: if $\varphi(a) = \psi(a)$ and $\varphi(b) = \psi(b)$, then $\varphi(ab) = \varphi(a)\varphi(b) = \psi(a)\psi(b) = \psi(ab)$ and $\varphi(a^{-1}) = \varphi(a)^{-1} = \psi(a)^{-1} = \psi(a^{-1})$, and both send $e$ to $e$. This subgroup contains $r$ and $s$, and every element of $D_3$ is a product $s^i r^k$ of them, so it is all of $D_3$. So $\varphi = \psi$. $\blacksquare$
 
 *Uses.* [[grp.zoo.dn]], [[grp.homs.homomorphism]].
 *Packaging.* Direct: an explicit map, checked on a normal form.
@@ -271,14 +296,14 @@ Let $n \ge 3$ and let $\varphi \colon D_n \to S_n$ send a symmetry of the regula
 
 *Injective.* Suppose $\varphi(g) = e$, so that $g$ fixes every corner. Then $g$ is an isometry of the plane fixing three corners, which do not lie on one line. An isometry of the plane that fixes three points not on one line is the identity (a fact of plane geometry, taken as known: a point of the plane is determined by its distances from three such points). So $g = e$, the kernel of $\varphi$ is trivial and $\varphi$ is injective.
 
-*Part 1.* For $n = 3$, $D_3$ has $6$ elements and $S_3$ has $3! = 6$. An injective map between two finite sets with the same number of elements is a bijection. So $\varphi$ is an isomorphism, and its values on $r$ and $s$ are read off from Case 1.
+*Part 1.* For $n = 3$, $D_3$ has $6$ elements and $S_3$ has $3! = 6$. An injective map between two finite sets with the same number of elements is a bijection. So $\varphi$ is an isomorphism. Its values on $r$ and $s$ are read off from Case 1: $\varphi(r) = (1\,2\,3)$ and $\varphi(s) = (2\,3)$. Every element of $D_3$ is $s^i r^k$ ([[grp.zoo.dn]]), and since $\varphi$ is a homomorphism, $\varphi(s^i r^k) = \varphi(s)^i \varphi(r)^k = (2\,3)^i (1\,2\,3)^k$, which is the formula of part 1.
 
 *Part 2.* For $n \ge 4$, $\varphi$ is still injective, but $n! \ge n(n-1)(n-2) \ge n \cdot 3 \cdot 2 = 6n > 2n$, using $n - 1 \ge 3$ and $n - 2 \ge 2$. So $\varphi$ is not surjective, and since $D_n$ and $S_n$ have different numbers of elements, part 1 of [[grp.homs.isomorphism-invariants]] shows they are not isomorphic at all. $\blacksquare$
 
-*Uses.* [[grp.homs.homomorphism]], [[grp.homs.isomorphism-invariants]].
+*Uses.* [[grp.homs.homomorphism]], [[grp.zoo.dn]], [[grp.homs.isomorphism-invariants]].
 *Packaging.* Direct; injectivity by the kernel, then a comparison of sizes.
 
-**Comparing the two proofs.** They have different ideas. Proof A is algebra: it needs the normal form and the relation of $D_3$, computes one conjugate in $S_3$, and produces the formula $s^i r^k \mapsto (2\,3)^i (1\,2\,3)^k$; it uses no geometry, so it shows that any group of order $6$ generated by an element of order $3$ and an element of order $2$ satisfying the same relation is isomorphic to $S_3$. Proof B uses one fact of geometry and computes no product at all; it does not produce the formula, but it explains *why* the map is a homomorphism (symmetries compose as maps) and it generalises at once to every $n$, where it shows exactly what breaks: injectivity survives and surjectivity was only an accident of $6 = 3!$. Proof B is an instance of identifying a group by a faithful action and a comparison of orders, which recurs throughout the subject.
+**Comparing the two proofs.** They have different ideas. Proof A is algebra: it needs the normal form and the relation of $D_3$, computes one conjugate in $S_3$, and produces the formula $s^i r^k \mapsto (2\,3)^i (1\,2\,3)^k$; it uses no geometry, so it shows that any group $G$ of order $6$ generated by an element $r$ of order $3$ and an element $s$ of order $2$ with $s r s^{-1} = r^{-1}$ is isomorphic to $S_3$. For such a $G$ the distinctness of the $s^i r^k$, which Proof A took from [[grp.zoo.dn]], needs one more step: by $(\ast)$ the six products $s^i r^k$ are closed under multiplication and include $e$; in a finite group the inverse of each element is a positive power of it, so every element of $G$, being a product of $r$, $s$ and their inverses, is a product of copies of $r$ and $s$ and so is one of the six; as $|G| = 6$, the six are distinct. Proof B uses one fact of geometry and multiplies no two permutations; it gets the formula only by reading off $\varphi(r)$ and $\varphi(s)$ and using that $\varphi$ is a homomorphism, but it explains *why* the map is a homomorphism (symmetries compose as maps) and it generalises at once to every $n$, where it shows exactly what breaks: injectivity survives and surjectivity was only an accident of $6 = 3!$. Proof B is an instance of identifying a group by a faithful action and a comparison of orders, which recurs throughout the subject.
 
 <!-- unit: kind=proof id=grp.homs.circle-models.proof-explicit-maps of=grp.homs.circle-models check=none -->
 **Proof of the theorem on models of the circle.**
@@ -358,9 +383,9 @@ since $0 \le x + y < 2$ and the representative of $x + y + \mathbb{Z}$ in $[0, 1
 <!-- unit: kind=false-statement id=grp.homs.false-same-order-isomorphic check=script -->
 **False: "two groups with the same number of elements are isomorphic."**
 
-*Why it is tempting.* There is a bijection between any two sets of the same size, and for the orders $1, 2, 3, 5, 7$ all groups of that order are isomorphic: a group of prime order is cyclic ([[grp.cosets.prime-order-cyclic]]).
+*Why it is tempting.* There is a bijection between any two sets of the same size, and for the orders $1, 2, 3, 5, 7$ all groups of that order are isomorphic: for order $1$ because a group with one element is $\lbrace e \rbrace$ and any two such groups are isomorphic by the only map between them, and for the primes $2, 3, 5, 7$ because a group of prime order is cyclic ([[grp.cosets.prime-order-cyclic]]).
 
-*Witness.* $C_4 = \lbrace e, c, c^2, c^3 \rbrace$ and $V_4$. In $C_4$ only $c^2$ has order $2$; in $V_4$ all three elements other than $e$ do. No smaller witness exists, by the remark on prime orders.
+*Witness.* $C_4 = \lbrace e, c, c^2, c^3 \rbrace$ and $V_4$. In $C_4$ only $c^2$ has order $2$; in $V_4$ all three elements other than $e$ do. No smaller witness exists, since every order below $4$ is $1$ or a prime.
 
 *Where the argument fails.* A bijection exists, but an isomorphism must also carry products to products, and then by part 2 of [[grp.homs.isomorphism-invariants]] it would carry the one element of order $2$ in $C_4$ onto the three in $V_4$.
 
@@ -391,7 +416,7 @@ Both have $27$ elements. In $G$ every element other than the identity has order 
 
 *Why it is tempting.* For the triangle, every permutation of the corners is a symmetry, and the corner map is an isomorphism.
 
-*Witness.* $n = 4$: $D_4$ has $8$ elements and $S_4$ has $24$. Concretely, the transposition $(1\,2)$ of two neighbouring corners of a square is not caused by any symmetry: corners $2$ and $3$ are neighbours, and $(1\,2)$ sends them to $1$ and $3$, which are opposite, while a symmetry carries neighbouring corners to neighbouring corners.
+*Witness.* $n = 4$: $D_4$ has $8$ elements and $S_4$ has $24$. Concretely, label the corners of the square $1, 2, 3, 4$ in order round it, so that $1$ and $2$, $2$ and $3$, $3$ and $4$, $4$ and $1$ are neighbours and $1$ and $3$ are opposite. The transposition $(1\,2)$ of two neighbouring corners is not caused by any symmetry: corners $2$ and $3$ are neighbours, and $(1\,2)$ sends them to $1$ and $3$, which are opposite, while a symmetry carries neighbouring corners to neighbouring corners.
 
 *Where the argument fails.* In Proof B the corner map is injective for every $n$. Only the last step, the comparison of sizes, used $n = 3$: $2 \cdot 3 = 3!$, while $2n < n!$ for $n \ge 4$.
 
@@ -570,11 +595,11 @@ Steps 1, 2 and 3 are correct: step 1 is the relation rearranged, step 2 is the d
 
 *At most six.* An isomorphism preserves orders ([[grp.homs.isomorphism-invariants]]), so it sends $r$, of order $3$, to $(1\,2\,3)$ or $(1\,3\,2)$, and $s$, of order $2$, to one of $(1\,2)$, $(1\,3)$, $(2\,3)$. A homomorphism is determined by the images of $r$ and $s$, because every element of $D_3$ is $s^i r^k$ and must go to $\varphi(s)^i \varphi(r)^k$. So there are at most $2 \times 3 = 6$.
 
-*All six occur.* Let $\rho$ be a $3$-cycle and $\tau$ a transposition; $\tau$ fixes one point $c$ and swaps the other two, $x$ and $y$. Every $3$-cycle in $S_3$ moves all three points, so $\rho$ can be written $(c\,x\,y)$ or $(c\,y\,x)$; say $\rho = (c\,x\,y)$, the other case being the same with $x$ and $y$ exchanged. Conjugating renames the points of a cycle ([[grp.permutations.conjugacy-is-cycle-type]]): $\tau\rho\tau^{-1} = (\tau(c)\,\tau(x)\,\tau(y)) = (c\,y\,x) = \rho^{-1}$. Then $\tau^2 = e$, $\rho^3 = e$ and $\tau\rho\tau^{-1} = \rho^{-1}$, which are the three equations used in [[grp.homs.d3-is-s3.proof-normal-form-and-relation]]; the same argument shows that $s^i r^k \mapsto \tau^i \rho^k$ is a homomorphism. Its image is a subgroup containing $\rho$ and $\tau$; it contains the three elements of $\langle \rho \rangle$ and also $\tau \notin \langle \rho \rangle$, so it has more than $3$ elements, and its order divides $6$, so it is all of $S_3$. A surjective map between two sets of $6$ elements is a bijection. So each of the six choices gives an isomorphism.
+*All six occur.* Let $\rho$ be a $3$-cycle and $\tau$ a transposition; $\tau$ fixes one point $c$ and swaps the other two, $x$ and $y$. Every $3$-cycle in $S_3$ moves all three points, so $\rho$ can be written $(c\,x\,y)$ or $(c\,y\,x)$; say $\rho = (c\,x\,y)$, the other case being the same with $x$ and $y$ exchanged. Conjugating renames the points of a cycle ([[grp.permutations.conjugacy-is-cycle-type]]): $\tau\rho\tau^{-1} = (\tau(c)\,\tau(x)\,\tau(y)) = (c\,y\,x) = \rho^{-1}$. Then $\tau^2 = e$, $\rho^3 = e$ and $\tau\rho\tau^{-1} = \rho^{-1}$, which are the three equations used in [[grp.homs.d3-is-s3.proof-normal-form-and-relation]]; the same argument shows that $s^i r^k \mapsto \tau^i \rho^k$ is a homomorphism. Its image is a subgroup of $S_3$ ([[grp.homs.inverse-of-isomorphism]], part 2, whose proof that the image is a subgroup does not use injectivity); it contains the three elements of $\langle \rho \rangle$ and also $\tau \notin \langle \rho \rangle$, so it has more than $3$ elements, and its order divides $6$ ([[grp.cosets.lagrange]]), so it has $6$ elements and is all of $S_3$. A surjective map between two sets of $6$ elements is a bijection. So each of the six choices gives an isomorphism.
 
 The six are, writing $(\varphi(r), \varphi(s))$: $((1\,2\,3), (2\,3))$, $((1\,2\,3), (1\,3))$, $((1\,2\,3), (1\,2))$, $((1\,3\,2), (2\,3))$, $((1\,3\,2), (1\,3))$, $((1\,3\,2), (1\,2))$. The first is the corner map of [[grp.homs.d3-is-s3]].
 
-**Techniques.** [[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.check-on-generators]], [[tech.compare-sizes-to-force-equality]].
+**Techniques.** [[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].
 
 **Where else.** Composing one fixed isomorphism with each automorphism of $S_3$ gives the six; so this count is the order of the automorphism group of $S_3$, studied in [[grp.homs.automorphism-group]] and [[grp.permutations.aut-of-sn]]. Counting homomorphisms by the images of generators is the subject of [[grp.free.von-dyck]].
 
@@ -843,13 +868,15 @@ B introduces $f$ and $q$. E uses that $f$ is onto and preserves multiples, which
 
 **[[tech.rewrite-to-a-normal-form]]: push every word into one shape, such as $a^i b^j$.** Used in Proof A that $D_3 \cong S_3$ (the shape $s^i r^k$) and in the example of conditions that fix $Q_8$ (the shape $a^i b^j$, which also gave the product formula). Where else: [[grp.free.dihedral-presentation]]; [[grp.free.dicyclic-presentation]]; [[grp.classification.order-8]].
 
-**[[tech.define-on-generators-and-check-relations]], [[tech.pin-down-a-map-by-generator-images]] and [[tech.check-on-generators]].** Used together in Exercise 7: generator images are listed by order, each candidate is checked against the relation $s r s^{-1} = r^{-1}$, and the image is all of $S_3$ because it is a subgroup containing a generating set. The first is also the core of Proof A that $D_3 \cong S_3$. Where else: [[grp.free.von-dyck]]; [[grp.homs.aut-of-cyclic]].
+**[[tech.define-on-generators-and-check-relations]] and [[tech.pin-down-a-map-by-generator-images]].** Used together in Exercise 7: the images of the generators are listed by their orders, which bounds the number of isomorphisms by six, and each candidate is checked against the relation $s r s^{-1} = r^{-1}$; that each candidate is onto then comes from a count, the image having more than $3$ elements and an order dividing $6$. The first is also the core of Proof A that $D_3 \cong S_3$. Where else: [[grp.free.von-dyck]]; [[grp.homs.aut-of-cyclic]].
+
+**[[tech.check-on-generators]]: to prove something for every element, show that the elements for which it holds form a subgroup containing a generating set.** Used at the end of Proof A that $D_3 \cong S_3$: the elements on which $\varphi$ and $\psi$ agree form a subgroup containing $r$ and $s$, so $\varphi = \psi$. Where else: [[grp.free.von-dyck]]; [[grp.homs.inner-automorphisms]].
 
 **[[tech.check-well-definedness]]: a rule on cosets must give the same value for two names of one coset.** Used in the proof of [[grp.homs.circle-models]] and in Exercise 12, where two rules fail. Where else: [[grp.cosets.quotient-group]]; [[grp.homs.quotient-universal-property]].
 
 **[[tech.split-cases-by-largest-element-order]].** Used in Exercise 13 (an element of order $4$, or every element of order at most $2$). Where else: [[grp.classification.order-8]]; [[grp.pgroups.order-p-squared]].
 
-**[[tech.search-the-small-groups-first]] and [[tech.drop-a-hypothesis]].** The false statements were found by dropping one hypothesis at a time: $n = 3$ in [[grp.homs.false-dn-is-sn]], bijectivity in [[grp.homs.false-hom-carries-centre]], the group structure in [[grp.homs.false-monotone-bijection-inverse-monotone]]; their witnesses, and those of Exercise 8, are small groups ($C_4$, $V_4$, $S_3$, $D_4$). Where else: [[grp.cosets.false-same-index-isomorphic]]; [[grp.foundations.false-same-order-isomorphic]].
+**[[tech.search-the-small-groups-first]] and [[tech.drop-a-hypothesis]].** The false statements were found by dropping one hypothesis at a time: $n = 3$ in [[grp.homs.false-dn-is-sn]], bijectivity in [[grp.homs.false-hom-carries-centre]], the group structure in [[grp.homs.false-monotone-bijection-inverse-monotone]]; their witnesses, with those of the false statement on equal orders and of Exercise 8, are small: $C_4$ and $V_4$, $D_4$ inside $S_4$, the subgroup $\lbrace e, (1\,2) \rbrace$ inside $S_3$, an ordered set with two elements, and in Exercise 8 the sign map on $S_3$ and the group $C_2 \times S_3$. Where else: [[grp.cosets.false-same-index-isomorphic]]; [[grp.foundations.false-same-order-isomorphic]].
 
 **[[tech.test-against-infinite-groups]].** Used in Exercise 17, where a fact about finite groups (mutual embeddings force an isomorphism) fails for infinite ones, and in the example of the embedding $n \mapsto 2n$. Where else: [[grp.foundations.false-not-isomorphic-to-proper-subgroup]]; [[grp.zoo.q-and-q-mod-z]].
 

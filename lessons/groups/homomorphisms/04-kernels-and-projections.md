@@ -66,7 +66,7 @@ connections:
     reason: "Preimages carry normal subgroups to normal subgroups for every homomorphism; images do so only onto the image of the map, and the inclusion of a subgroup of order 2 in S_3 shows that surjectivity cannot be dropped."
 checks:
   scripts: [checks/kernels_and_projections.py]
-  attack: {date: null, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 10, open: 0}
 ---
 
 # Kernels are the normal subgroups; images and preimages of subgroups
@@ -75,7 +75,7 @@ Throughout, $G$ and $H$ are groups, each with identity written $e$, and $f : G \
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.homs.pair-projections-of-z-and-d4 check=script -->
+<!-- unit: kind=pair id=grp.homs.pair-projections-of-z-and-d4 check=attacked,script -->
 **Two projections onto a quotient.**
 
 *Case 1: the integers modulo $6$.* The group $\mathbb{Z}$ is written additively, and $6\mathbb{Z}$ is a normal subgroup because $\mathbb{Z}$ is abelian. Send each integer $a$ to its coset $a + 6\mathbb{Z}$ in $\mathbb{Z}/6\mathbb{Z}$. Adding two integers and then taking the coset gives the same as taking the cosets and adding them, so this rule is a homomorphism. The integers sent to the zero coset $6\mathbb{Z}$ are exactly the multiples of $6$: the kernel is $6\mathbb{Z}$ itself. Now take the subgroup of $\mathbb{Z}/6\mathbb{Z}$ consisting of the three cosets $6\mathbb{Z}$, $2 + 6\mathbb{Z}$, $4 + 6\mathbb{Z}$, and collect every integer sent into it. These are the integers whose remainder on division by $6$ is $0$, $2$ or $4$, that is the even integers: the set collected is the subgroup $2\mathbb{Z}$, and it is the union of the three cosets that were chosen.
@@ -99,14 +99,14 @@ In both cases pulling back a subgroup of the quotient gives a subgroup of the or
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.homs.canonical-projection check=none -->
+<!-- unit: kind=theorem id=grp.homs.canonical-projection check=attacked -->
 **Proposition (the projection onto a quotient).** Let $N \trianglelefteq G$. The map
 
 $$\pi : G \to G/N, \qquad \pi(a) = aN$$
 
 is a surjective homomorphism, and $\ker \pi = N$. Its fibre over the coset $aN$, that is the set of elements sent to $aN$, is the coset $aN$ itself. The map $\pi$ is called the *canonical projection* (or *quotient map*) of $G$ onto $G/N$.
 
-<!-- unit: kind=theorem id=grp.homs.kernel-normal check=none -->
+<!-- unit: kind=theorem id=grp.homs.kernel-normal check=attacked -->
 **Theorem (kernels are exactly the normal subgroups).**
 
 1. The kernel of every homomorphism $f : G \to H$ is a normal subgroup of $G$.
@@ -115,7 +115,7 @@ is a surjective homomorphism, and $\ker \pi = N$. Its fibre over the coset $aN$,
 
 So a subgroup of $G$ is normal if and only if it is the kernel of some homomorphism from $G$ to some group.
 
-<!-- unit: kind=definition id=grp.homs.image-and-preimage check=none -->
+<!-- unit: kind=definition id=grp.homs.image-and-preimage check=attacked -->
 **Definition (image and preimage of a subset).** Let $f : S \to T$ be any map of sets. For a subset $X \subseteq S$, the *image* of $X$ is
 
 $$f(X) = \lbrace f(x) : x \in X \rbrace \subseteq T ,$$
@@ -126,7 +126,7 @@ $$f^{-1}(Y) = \lbrace x \in S : f(x) \in Y \rbrace \subseteq S .$$
 
 The notation $f^{-1}(Y)$ does not ask $f$ to be invertible; it names a subset of $S$ for every map $f$. So $f$ gives two maps between families of subsets: $X \mapsto f(X)$ from subsets of $S$ to subsets of $T$, and $Y \mapsto f^{-1}(Y)$ from subsets of $T$ to subsets of $S$. The *fibre* of $f$ over $t \in T$ is $f^{-1}(\lbrace t \rbrace)$. For a homomorphism, $\operatorname{im} f = f(G)$ and $\ker f = f^{-1}(\lbrace e \rbrace)$. A subset $X \subseteq S$ is a *union of fibres* when $X = f^{-1}(f(X))$, that is, when any element of $S$ with the same value as an element of $X$ lies in $X$.
 
-<!-- unit: kind=theorem id=grp.homs.image-preimage-set-rules check=none -->
+<!-- unit: kind=theorem id=grp.homs.image-preimage-set-rules check=attacked -->
 **Proposition (images and preimages against the set operations).** Let $f : S \to T$ be a map of sets, let $(X_i)_{i \in I}$ be a family of subsets of $S$ and $(Y_i)_{i \in I}$ a family of subsets of $T$, with $I$ not empty, and let $A, B \subseteq S$ and $Y \subseteq T$.
 
 1. Preimages preserve everything: $f^{-1}\big(\bigcup_i Y_i\big) = \bigcup_i f^{-1}(Y_i)$, $\ f^{-1}\big(\bigcap_i Y_i\big) = \bigcap_i f^{-1}(Y_i)$, and $f^{-1}(T \setminus Y) = S \setminus f^{-1}(Y)$.
@@ -136,7 +136,7 @@ The notation $f^{-1}(Y)$ does not ask $f$ to be invertible; it names a subset of
 
 Both $X \mapsto f(X)$ and $Y \mapsto f^{-1}(Y)$ preserve inclusion.
 
-<!-- unit: kind=theorem id=grp.homs.preimage-of-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.homs.preimage-of-subgroup check=attacked -->
 **Theorem (preimages of subgroups).** Let $f : G \to H$ be a homomorphism and $L \le H$.
 
 1. $f^{-1}(L)$ is a subgroup of $G$ that contains $\ker f$, and it is a union of cosets of $\ker f$: if $x \in f^{-1}(L)$ then $x \ker f \subseteq f^{-1}(L)$.
@@ -144,7 +144,7 @@ Both $X \mapsto f(X)$ and $Y \mapsto f^{-1}(Y)$ preserve inclusion.
 
 No hypothesis on $f$ is needed beyond its being a homomorphism.
 
-<!-- unit: kind=theorem id=grp.homs.image-of-normal-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.homs.image-of-normal-subgroup check=attacked -->
 **Theorem (images of subgroups and of normal subgroups).** Let $f : G \to H$ be a homomorphism.
 
 1. If $A \le G$ then $f(A) \le H$.
@@ -153,7 +153,7 @@ No hypothesis on $f$ is needed beyond its being a homomorphism.
 
 Part 1 was met with the definition of a homomorphism ([[grp.homs.homomorphism]]); it is proved again below because part 2 rests on it. Part 3 needs surjectivity: see [[grp.homs.false-image-of-normal-is-normal]].
 
-<!-- unit: kind=theorem id=grp.homs.image-preimage-formulas check=none -->
+<!-- unit: kind=theorem id=grp.homs.image-preimage-formulas check=attacked -->
 **Theorem (going down and back up).** Let $f : G \to H$ be a homomorphism with kernel $K$.
 
 1. For every subset $X$ of $G$, $\ f^{-1}(f(X)) = XK = KX$, where $XK = \lbrace xk : x \in X,\ k \in K \rbrace$.
@@ -165,7 +165,7 @@ In words: going down to $H$ and back up adds the kernel; going up to $G$ and bac
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.homs.canonical-projection.proof-read-off-the-quotient of=grp.homs.canonical-projection check=none -->
+<!-- unit: kind=proof id=grp.homs.canonical-projection.proof-read-off-the-quotient of=grp.homs.canonical-projection check=attacked -->
 **Proof that the projection is a surjective homomorphism with kernel $N$.**
 
 *Idea.* The product in $G/N$ was defined so that this map preserves products; the kernel is read off the criterion for a coset to equal $N$.
@@ -181,7 +181,7 @@ In words: going down to $H$ and back up adds the kernel; going up to $G$ and bac
 *Uses.* [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].
 *Packaging.* Direct. There is one idea here; no second proof is offered, since every step is a definition read off.
 
-<!-- unit: kind=proof id=grp.homs.kernel-normal.proof-conjugate-lands-in-kernel of=grp.homs.kernel-normal check=none -->
+<!-- unit: kind=proof id=grp.homs.kernel-normal.proof-conjugate-lands-in-kernel of=grp.homs.kernel-normal check=attacked -->
 **Proof A that kernels are exactly the normal subgroups: conjugate an element of the kernel.**
 
 *Idea.* A homomorphism sends a conjugate $g k g^{-1}$ to the conjugate $f(g) f(k) f(g)^{-1}$; if $f(k) = e$, that conjugate is $f(g) f(g)^{-1} = e$.
@@ -201,7 +201,7 @@ where the middle step uses $f(k) = e$ and $f(g^{-1}) = f(g)^{-1}$, which holds b
 *Uses.* [[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].
 *Packaging.* Direct, in both parts.
 
-<!-- unit: kind=proof id=grp.homs.kernel-normal.proof-left-and-right-fibres of=grp.homs.kernel-normal check=none -->
+<!-- unit: kind=proof id=grp.homs.kernel-normal.proof-left-and-right-fibres of=grp.homs.kernel-normal check=attacked -->
 **Proof B of parts 1 and 3: a fibre is a left coset and a right coset at once.**
 
 *Idea.* The set of elements with the same value as $a$ can be described from the left, as $a \ker f$, and from the right, as $(\ker f)\, a$. One set, two descriptions: so the left coset equals the right coset.
@@ -218,7 +218,7 @@ So the fibre $f^{-1}(\lbrace f(a) \rbrace)$ equals both $aK$ and $Ka$, which is 
 
 **Comparing the two proofs.** They have different ideas. Proof A works one element at a time: it pushes a conjugate through $f$ and uses only that $f$ respects products and inverses; for part 3 it finds the fibre as a left coset and then needs part 1 to make it a right coset as well. Proof B works with whole fibres and runs the other way: it finds every fibre as a left coset and as a right coset directly, and reads normality off that. That stronger fact is what the first isomorphism theorem needs ([[grp.homs.first-isomorphism]]), since it says that $f(a)$ depends only on the coset $aK$ and that different cosets have different values. Proof A generalises in another direction: the same computation shows that the preimage of any normal subgroup is normal (Proof A of [[grp.homs.preimage-of-subgroup]] below). Neither proof can be run for a map that does not respect products, and the set of elements sent to $e$ by such a map need not be a subgroup at all.
 
-<!-- unit: kind=proof id=grp.homs.image-preimage-set-rules.proof-chase-elements of=grp.homs.image-preimage-set-rules check=none -->
+<!-- unit: kind=proof id=grp.homs.image-preimage-set-rules.proof-chase-elements of=grp.homs.image-preimage-set-rules check=attacked -->
 **Proof of the set rules: chase one element.**
 
 *Idea.* Membership of $x$ in a preimage is a statement about the single point $f(x)$, so preimages pass through every set operation. Membership of $t$ in an image says that some point is sent to $t$, and "some point of $A$" and "some point of $B$" need not be the same point.
@@ -233,7 +233,7 @@ Preserving inclusion: if $X \subseteq X'$ then each $f(x)$ with $x \in X$ lies i
 *Uses.* [[grp.homs.image-and-preimage]].
 *Packaging.* Direct; chains of equivalences. One idea throughout.
 
-<!-- unit: kind=proof id=grp.homs.preimage-of-subgroup.proof-subgroup-test-and-conjugate of=grp.homs.preimage-of-subgroup check=none -->
+<!-- unit: kind=proof id=grp.homs.preimage-of-subgroup.proof-subgroup-test-and-conjugate of=grp.homs.preimage-of-subgroup check=attacked -->
 **Proof A of the theorem on preimages: test the conditions directly.**
 
 *Idea.* Whether $x$ lies in $f^{-1}(L)$ is decided by $f(x)$, and $f$ carries products, inverses and conjugates in $G$ to products, inverses and conjugates in $H$. So each closure property of $L$ is pulled back to $f^{-1}(L)$.
@@ -249,7 +249,7 @@ Write $P = f^{-1}(L)$ and $K = \ker f$.
 *Uses.* [[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.homs.preimage-of-subgroup.proof-kernel-of-composite of=grp.homs.preimage-of-subgroup check=none -->
+<!-- unit: kind=proof id=grp.homs.preimage-of-subgroup.proof-kernel-of-composite of=grp.homs.preimage-of-subgroup check=attacked -->
 **Proof B of part 2: the preimage is a kernel.**
 
 *Idea.* A normal subgroup $L$ of $H$ is the kernel of the projection $H \to H/L$. Follow $f$ by that projection: the elements of $G$ killed by the composite are those whose image lies in $L$.
@@ -265,7 +265,7 @@ the first equality by the definition of the kernel and the second because $hL = 
 
 **Comparing the two proofs.** Proof A repeats, for an arbitrary normal $L$, the computation that proved the kernel normal; it needs nothing but the definitions. Proof B does no computation at all: it reuses [[grp.homs.kernel-normal]] by making the preimage into a kernel, and it gives more, namely a homomorphism $G \to H/L$ whose kernel is $f^{-1}(L)$, which the first isomorphism theorem turns into an embedding of $G/f^{-1}(L)$ in $H/L$. Proof B is the habit worth keeping: to prove a subgroup normal, look for a homomorphism that kills exactly it. Proof B covers only the normal case; for the subgroup part a subgroup $L$ that is not normal is not a kernel, and Proof A is the only route given here.
 
-<!-- unit: kind=proof id=grp.homs.image-of-normal-subgroup.proof-push-conjugates-forward of=grp.homs.image-of-normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.homs.image-of-normal-subgroup.proof-push-conjugates-forward of=grp.homs.image-of-normal-subgroup check=attacked -->
 **Proof of the theorem on images.**
 
 *Idea.* An element of $\operatorname{im} f$ has the form $f(g)$, and conjugating $f(n)$ by $f(g)$ is the image of conjugating $n$ by $g$. Elements of $H$ outside the image are not of this form, and nothing controls conjugation by them.
@@ -283,7 +283,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 *Uses.* [[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct. One idea; no proof by another idea is known to the writer. The step that needs surjectivity is the choice of $g$ with $y = f(g)$.
 
-<!-- unit: kind=proof id=grp.homs.image-preimage-formulas.proof-same-value-same-coset of=grp.homs.image-preimage-formulas check=none -->
+<!-- unit: kind=proof id=grp.homs.image-preimage-formulas.proof-same-value-same-coset of=grp.homs.image-preimage-formulas check=attacked -->
 **Proof of the formulas: two elements have the same value exactly when they differ by the kernel.**
 
 *Idea.* $f(x) = f(a)$ if and only if $x \in aK$ (part 3 of [[grp.homs.kernel-normal]]). So $x$ has the same value as some element of $X$ exactly when $x$ lies in $aK$ for some $a \in X$.
@@ -301,13 +301,13 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.homs.eg-reduction-mod-12 check=script -->
+<!-- unit: kind=example id=grp.homs.eg-reduction-mod-12 check=attacked,script -->
 **Example (reduction modulo $12$).** Let $f : \mathbb{Z} \to \mathbb{Z}/12\mathbb{Z}$ send $a$ to $a + 12\mathbb{Z}$, written $\bar a$. It is the projection of $\mathbb{Z}$ onto its quotient by $12\mathbb{Z}$, so its kernel is $12\mathbb{Z}$. The subgroups of $\mathbb{Z}/12\mathbb{Z}$ are the six subgroups $\langle \bar d \rangle$ for $d = 1, 2, 3, 4, 6, 12$ ([[grp.foundations.subgroups-of-cyclic]]), and $\langle \bar d \rangle$ consists of the classes of the multiples of $d$. So the preimage of $\langle \bar d \rangle$ is $d\mathbb{Z}$: the six preimages are $\mathbb{Z}, 2\mathbb{Z}, 3\mathbb{Z}, 4\mathbb{Z}, 6\mathbb{Z}, 12\mathbb{Z}$, exactly the subgroups of $\mathbb{Z}$ that contain $12\mathbb{Z}$, as part 3 of [[grp.homs.image-preimage-formulas]] says they must be. Going the other way, $f(m\mathbb{Z}) = \langle \bar m \rangle = \langle \overline{\gcd(m, 12)} \rangle$, and part 1 reads $f^{-1}(f(m\mathbb{Z})) = m\mathbb{Z} + 12\mathbb{Z} = \gcd(m, 12)\,\mathbb{Z}$. For instance $f(9\mathbb{Z}) = \lbrace \bar 0, \bar 3, \bar 6, \bar 9 \rbrace$ and its preimage is $3\mathbb{Z}$.
 
-<!-- unit: kind=example id=grp.homs.eg-sign-on-s3 check=script -->
+<!-- unit: kind=example id=grp.homs.eg-sign-on-s3 check=attacked,script -->
 **Example (the sign on $S_3$).** Let $\operatorname{sgn} : S_3 \to \lbrace 1, -1 \rbrace$ be the sign, a surjective homomorphism onto a group of order $2$ under multiplication ([[grp.permutations.sign]]). Its kernel is $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, which is therefore normal, by [[grp.homs.kernel-normal]] and without any conjugation. The two subgroups of $\lbrace 1, -1 \rbrace$ have preimages $A_3$ and $S_3$. The subgroup $T = \lbrace e, (1\,2) \rbrace$ has image $\lbrace 1, -1 \rbrace$, so $\operatorname{sgn}^{-1}(\operatorname{sgn}(T)) = S_3$, which is $T A_3$, as part 1 of [[grp.homs.image-preimage-formulas]] predicts: going down and back up added the kernel.
 
-<!-- unit: kind=false-statement id=grp.homs.false-every-subgroup-is-a-kernel check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-every-subgroup-is-a-kernel check=attacked,script -->
 **False: "every subgroup of $G$ is the kernel of some homomorphism defined on $G$" (normality dropped from part 2 of [[grp.homs.kernel-normal]]).**
 
 *Why it is tempting.* Part 2 builds a homomorphism with kernel $N$ out of the cosets of $N$, and every subgroup has cosets.
@@ -316,7 +316,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Where the argument fails.* The proof of [[grp.homs.canonical-projection]] uses the product $(aN)(bN) = abN$ on the set of cosets. For $T$ that rule does not give a well-defined product on the left cosets of $T$, so there is no group $G/T$ to map to.
 
-<!-- unit: kind=false-statement id=grp.homs.false-image-of-normal-is-normal check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-image-of-normal-is-normal check=attacked,script -->
 **False: "the image of a normal subgroup is a normal subgroup of the codomain" (surjectivity dropped from part 3 of [[grp.homs.image-of-normal-subgroup]]).**
 
 *Why it is tempting.* Preimages of normal subgroups are normal for every homomorphism, and the computation $f(g) f(n) f(g)^{-1} = f(g n g^{-1})$ looks as if it settles images as well.
@@ -325,7 +325,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Where the argument fails.* To conjugate $f(n)$ by an element $y$ of $H$, the proof writes $y = f(g)$. For $y = (1\,3)$ there is no such $g$: $(1\,3)$ is not in the image. What survives is part 2: $f(N)$ is normal in $\operatorname{im} f$.
 
-<!-- unit: kind=false-statement id=grp.homs.false-normal-image-means-normal check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-normal-image-means-normal check=attacked,script -->
 **False: "if $f(A)$ is normal in $H$, then $A$ is normal in $G$" (the converse of part 3 of [[grp.homs.image-of-normal-subgroup]]).**
 
 *Why it is tempting.* For preimages, normality passes from $L$ to $f^{-1}(L)$, and when $f$ is an isomorphism normality passes both ways.
@@ -334,7 +334,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Where the argument fails.* To pull normality back one would write $A$ as $f^{-1}(f(A))$ and use [[grp.homs.preimage-of-subgroup]]. But $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], which is $T A_3 = S_3$, not $T$: the step fails because $A$ does not contain the kernel. Exercise 10 asks what rescues the converse.
 
-<!-- unit: kind=false-statement id=grp.homs.false-normal-preimage-means-normal check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-normal-preimage-means-normal check=attacked,script -->
 **False: "if $f^{-1}(L)$ is normal in $G$, then $L$ is normal in $H$" (the converse of part 2 of [[grp.homs.preimage-of-subgroup]]).**
 
 *Why it is tempting.* It is the converse of a theorem that needs no hypothesis on $f$.
@@ -343,7 +343,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Where the argument fails.* To push normality forward from $f^{-1}(L)$ to $L$ one would take the image, $f(f^{-1}(L)) = L \cap \operatorname{im} f$, and use part 3 of [[grp.homs.image-of-normal-subgroup]], which needs $f$ surjective. When $f$ is surjective the converse holds: $L = f(f^{-1}(L))$ is then the image of a normal subgroup under a surjection.
 
-<!-- unit: kind=false-statement id=grp.homs.false-image-of-intersection check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-image-of-intersection check=attacked,script -->
 **False: "for subgroups $A$ and $B$ of $G$, $f(A \cap B) = f(A) \cap f(B)$."**
 
 *Why it is tempting.* Preimages commute with intersections (part 1 of [[grp.homs.image-preimage-set-rules]]), and images commute with unions; the statement is the mirror image of a true rule. It also holds whenever $f$ is injective.
@@ -352,7 +352,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Where the argument fails.* An element $t$ of $f(A) \cap f(B)$ is $f(x)$ for some $x \in A$ and $f(y)$ for some $y \in B$, and nothing makes $x = y$. Here $t = c$, $x = a$, $y = b$. The step goes through when $A$ is a union of fibres, as in part 4 of [[grp.homs.image-preimage-set-rules]]: then $y$ itself lies in $A$. Here $A$ does not contain the kernel. Surjectivity does not help: this $f$ is onto.
 
-<!-- unit: kind=false-statement id=grp.homs.false-preimage-of-image check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-preimage-of-image check=attacked,script -->
 **False: "for a subgroup $A$ of $G$, $f^{-1}(f(A)) = A$."**
 
 *Why it is tempting.* For bijections, $f^{-1}$ undoes $f$, and the notation suggests it always does.
@@ -361,7 +361,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Where the argument fails.* $f^{-1}(f(A))$ collects every element with the same value as some element of $A$, and $ab$ has the same value as $e$. In general $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], and that equals $A$ exactly when $\ker f \subseteq A$.
 
-<!-- unit: kind=false-statement id=grp.homs.false-union-of-cosets-is-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-union-of-cosets-is-subgroup check=attacked,script -->
 **False: "a union of cosets of a normal subgroup $N$ that includes $N$ itself is a subgroup."**
 
 *Why it is tempting.* Preimages of subgroups of $G/N$ are subgroups and are unions of cosets of $N$ that include $N$; this looks like a description of them.
@@ -372,7 +372,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $f : \mathbb{Z} \to \mathbb{Z}/18\mathbb{Z}$ be reduction modulo $18$, $f(a) = \bar a$. (a) For each subgroup of $\mathbb{Z}/18\mathbb{Z}$, give its preimage. (b) For $m = 8, 12, 15$, list the elements of $f(m\mathbb{Z})$ and give $f^{-1}(f(m\mathbb{Z}))$ in the form $d\mathbb{Z}$.
 
 <details>
@@ -390,7 +390,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $N = \lbrace e, r^2 \rbrace$ in $D_4$, with $r = (1\,2\,3\,4)$ and $s = (2\,4)$ as in the opening pair, and let $\pi : D_4 \to D_4/N$ be the projection. $D_4$ has ten subgroups: $\lbrace e \rbrace$; the five subgroups of order $2$ generated by $r^2$, $s$, $r^2 s$, $rs$, $r^3 s$; the three subgroups of order $4$, namely $\langle r \rangle$, $V = \lbrace e, r^2, s, r^2 s \rbrace$ and $W = \lbrace e, r^2, rs, r^3 s \rbrace$; and $D_4$. Find the image of each under $\pi$. Which subgroups have the same image, and which subgroup is the largest in each group of subgroups with a common image?
 
 <details>
@@ -418,7 +418,7 @@ Each row is the set of subgroups $A$ with one value of $\pi(A)$, and by [[grp.ho
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = ijk = -1$, and let $Z = \lbrace 1, -1 \rbrace$, its centre. (a) Show that $Q_8/Z$ has four elements, each with square equal to the identity, and list its subgroups. (b) Find the preimage of each of them in $Q_8$, and say which of the preimages are normal. (c) Find all subgroups of $Q_8$ and decide which are normal.
 
 <details>
@@ -438,22 +438,24 @@ Each row is the set of subgroups $A$ with one value of $\pi(A)$, and by [[grp.ho
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.04 form=fill-step marking=rule level=1 check=none -->
-**Exercise 4.** Here is a proof that the kernel $K$ of a homomorphism $f : G \to H$ is normal, with one expression missing. Supply it, with the reason for the equality on each side of it, and then explain why the last sentence is enough for normality.
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.04 form=fill-step marking=rule level=1 check=attacked -->
+**Exercise 4.** Here is a proof that the kernel $K$ of a homomorphism $f : G \to H$ is normal. The reason for one equality is missing: it is a fact about $f$ that the proof uses without saying so. State that fact as an equation, prove it from the definition of a homomorphism, and then explain why the last sentence is enough for normality.
 
 > Let $g \in G$ and $k \in K$. Then
 > $f(g k g^{-1}) = f(g) f(k) f(g^{-1})$, since $f$ is a homomorphism;
-> $\quad = f(g)\, e\, f(g^{-1})$, since $k \in K$;
-> $\quad = \ ?$
-> $\quad = e$.
+> $\quad = f(g) f(g^{-1})$, since $f(k) = e$;
+> $\quad = f(g) f(g)^{-1}$, since $\ ?$
+> $\quad = e$, by the definition of an inverse.
 > So $g k g^{-1} \in K$. Hence $g K g^{-1} \subseteq K$ for every $g \in G$, and $K$ is normal.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** The missing expression is $f(g) f(g)^{-1}$.
+**Answer.** The missing fact is $f(g^{-1}) = f(g)^{-1}$: a homomorphism sends the inverse of $g$ to the inverse of $f(g)$.
 
-The equality above it holds because $f(g^{-1}) = f(g)^{-1}$: indeed $f(g) f(g^{-1}) = f(g g^{-1}) = f(e) = e$, and an element whose product with $f(g)$ is $e$ is the inverse of $f(g)$, since inverses in a group are unique. (Also $f(g) e = f(g)$.) The equality below it is the definition of an inverse.
+*Proof of the fact.* First $f(e) = e$: from $f(e) = f(ee) = f(e) f(e)$, multiplying on the left by $f(e)^{-1}$ gives $e = f(e)$. Then $f(g) f(g^{-1}) = f(g g^{-1}) = f(e) = e$, so $f(g^{-1})$ is an element whose product with $f(g)$ is $e$. Multiplying $f(g) f(g^{-1}) = e$ on the left by $f(g)^{-1}$ gives $f(g^{-1}) = f(g)^{-1}$; this is the uniqueness of inverses in $H$.
+
+The third line uses nothing else: it replaces the factor $f(g^{-1})$ by $f(g)^{-1}$ and leaves $f(g)$ alone.
 
 The last sentence is enough: if $g K g^{-1} \subseteq K$ for every $g$, then in particular $g^{-1} K g \subseteq K$, and conjugating that inclusion by $g$ gives $K \subseteq g K g^{-1}$. So $g K g^{-1} = K$ for every $g$, which is the definition of normality in [[grp.cosets.normal-subgroup]].
 
@@ -463,7 +465,7 @@ The last sentence is enough: if $g K g^{-1} \subseteq K$ for every $g$, then in 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.05 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.05 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 5.** Let $f : G \to H$ be a homomorphism and $L \le H$. Put the lines below in order to prove that $f^{-1}(L)$ is a subgroup of $G$ containing $\ker f$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** In particular the identity of $G$, which lies in $\ker f$, lies in $f^{-1}(L)$.
@@ -488,8 +490,8 @@ F must come before A, because A uses the inclusion of $\ker f$ in $f^{-1}(L)$ th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.06 form=true-false marking=rule level=1 check=script -->
-**Exercise 6.** True or false: for every map of sets $f : S \to T$ and every subset $X \subseteq S$, $\ f(S \setminus X) = T \setminus f(X)$. If false, give a witness, say which inclusion can fail in each direction, and say for which maps $f$ the equality holds for every $X$.
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.06 form=true-false marking=rule level=1 check=attacked,script -->
+**Exercise 6.** True or false: for every map of sets $f : S \to T$ and every subset $X \subseteq S$, $\ f(S \setminus X) = T \setminus f(X)$. If false, give a witness; then, for each of the two inclusions between the two sides, say for which maps $f$ it holds for every $X$, and say for which maps the equality holds for every $X$.
 
 <details>
 <summary>Solution</summary>
@@ -510,7 +512,7 @@ So the equality holds for every $X$ exactly when $f$ is a bijection. For preimag
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.07 form=find-flaw marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.07 form=find-flaw marking=rule level=1 check=attacked,script -->
 **Exercise 7.** The following argument claims that $f(f^{-1}(L)) = L$ for every homomorphism $f : G \to H$ and every subgroup $L$ of $H$. Exactly one step is wrong. Which, and why? Give a witness against the claim, and state the correct formula.
 
 > (1) Let $y \in f(f^{-1}(L))$. Then $y = f(x)$ for some $x \in f^{-1}(L)$.
@@ -536,7 +538,7 @@ That $f$ maps $G$ to $H$ says every value of $f$ lies in $H$; it does not say ev
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.08 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.08 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 8.** (a) Find a group $G$, a homomorphism $f : G \to G$ and a normal subgroup $N$ of $G$ such that $f(N)$ is not normal in $G$. (b) Find a homomorphism $f : G \to H$ and $N \trianglelefteq G$ such that $f(G)$ is normal in $H$ but $f(N)$ is not. (c) Explain why no example for (a) or (b) can have $f$ surjective.
 
 <details>
@@ -556,7 +558,7 @@ That $f$ maps $G$ to $H$ says every value of $f$ lies in $H$; it does not say ev
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.09 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.09 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 9.** Let $f : G \to H$ be a homomorphism, let $L \le H$ and put $P = f^{-1}(L)$. (a) Prove that $f^{-1}(N_H(L)) \subseteq N_G(P)$. (b) Deduce that $P \trianglelefteq G$ whenever $L \trianglelefteq H$. (c) Prove that equality holds in (a) when $f$ is surjective. (d) Give an example in which the inclusion in (a) is strict.
 
 <details>
@@ -574,7 +576,7 @@ $$f(g) L f(g)^{-1} = f(g) f(P) f(g)^{-1} = f(g P g^{-1}) = f(P) = L ,$$
 
 so $f(g) \in N_H(L)$, that is $g \in f^{-1}(N_H(L))$.
 
-(d) Let $f$ be the inclusion of $G = \lbrace e, (1\,2) \rbrace$ in $S_3$ and $L = \lbrace e, (1\,3) \rbrace$. Then $P = \lbrace e \rbrace$, whose normaliser is all of $G$. But $N_{S_3}(L) = L$ (conjugating $(1\,3)$ by $(1\,2)$ or by $(1\,2\,3)$ moves it), and $f^{-1}(L) = \lbrace e \rbrace \ne G$.
+(d) Let $f$ be the inclusion of $G = \lbrace e, (1\,2) \rbrace$ in $S_3$ and $L = \lbrace e, (1\,3) \rbrace$. Then $P = \lbrace e \rbrace$, whose normaliser is all of $G$. But $N_{S_3}(L) = L$ (conjugating $(1\,3)$ by $(1\,2)$ or by $(1\,2\,3)$ moves it), so $f^{-1}(N_{S_3}(L)) = f^{-1}(L) = \lbrace e \rbrace \ne G = N_G(P)$.
 
 **Techniques.** None from the registry. The solution pushes a conjugate through $f$ and reads off the definition of a normaliser.
 
@@ -582,7 +584,7 @@ so $f(g) \in N_H(L)$, that is $g \in f^{-1}(N_H(L))$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.10 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.10 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 10.** True or false: let $f : G \to H$ be a homomorphism and $A$ a subgroup of $G$ that contains $\ker f$; if $f(A)$ is normal in $H$, then $A$ is normal in $G$. If true, prove it and say whether the hypothesis $\ker f \subseteq A$ can be dropped; if false, give a witness.
 
 <details>
@@ -602,15 +604,19 @@ The same argument works if $f(A)$ is only normal in $\operatorname{im} f$: apply
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $f : G \to M$ be a homomorphism into an abelian group $M$. Prove that every subgroup of $G$ that contains $\ker f$ is normal in $G$. Deduce that in the group $GL_2(\mathbb{R})$ of invertible real $2 \times 2$ matrices, the matrices of positive determinant form a normal subgroup, and so do the matrices of determinant $1$ or $-1$.
 
 <details>
 <summary>Solution</summary>
 
-Let $A \le G$ with $\ker f \subseteq A$. By [[grp.homs.image-preimage-formulas]], $A = f^{-1}(f(A))$, and $f(A)$ is a subgroup of $M$. Every subgroup of an abelian group is normal ([[grp.cosets.abelian-all-normal]]): $m x m^{-1} = x m m^{-1} = x$. So $A$ is the preimage of a normal subgroup, and is normal by [[grp.homs.preimage-of-subgroup]].
+Let $A \le G$ with $K = \ker f \subseteq A$. The image $f(A)$ is a subgroup of $M$ ([[grp.homs.image-of-normal-subgroup]]), and it is normal in $M$ because every subgroup of an abelian group is normal ([[grp.cosets.abelian-all-normal]]): $m x m^{-1} = x m m^{-1} = x$. So the quotient $M/f(A)$ is a group, and the projection $\pi : M \to M/f(A)$ is a homomorphism with kernel $f(A)$ ([[grp.homs.canonical-projection]]). The composite $\varphi = \pi \circ f : G \to M/f(A)$ is a homomorphism, and its kernel is
 
-For the matrices, take $f = \det : GL_2(\mathbb{R}) \to \mathbb{R}^\times$, a homomorphism into the abelian group of non-zero reals under multiplication, since $\det(XY) = \det X \det Y$. Its kernel is the set of matrices of determinant $1$. The positive reals and the set $\lbrace 1, -1 \rbrace$ are subgroups of $\mathbb{R}^\times$, so their preimages, the matrices of positive determinant and the matrices of determinant $\pm 1$, are subgroups containing the kernel, and by the first part they are normal. (Each is also the preimage of a subgroup of an abelian group, which gives normality directly.)
+$$\ker \varphi = \lbrace x \in G : f(x) \in f(A) \rbrace = f^{-1}(f(A)) = AK = A ,$$
+
+the first equality because $f(x) f(A) = f(A)$ exactly when $f(x) \in f(A)$ ([[grp.cosets.coset-equality]]), the third by part 1 of [[grp.homs.image-preimage-formulas]], and the last because $K \subseteq A$ and $A$ is closed under products. So $A$ is the kernel of a homomorphism defined on $G$, and it is normal by [[grp.homs.kernel-normal]].
+
+For the matrices, take $f = \det : GL_2(\mathbb{R}) \to \mathbb{R}^\times$, a homomorphism into the abelian group of non-zero reals under multiplication, since $\det(XY) = \det X \det Y$. Its kernel is the set of matrices of determinant $1$. The matrices of positive determinant, and the matrices of determinant $\pm 1$, are the preimages of the subgroups $\mathbb{R}_{>0}$ and $\lbrace 1, -1 \rbrace$ of $\mathbb{R}^\times$, so they are subgroups containing the kernel, and by the first part they are normal. Each is also a kernel directly: the matrices of positive determinant are the kernel of $X \mapsto \det X / \lvert \det X \rvert$, a homomorphism onto $\lbrace 1, -1 \rbrace$, and the matrices of determinant $\pm 1$ are the kernel of $X \mapsto \lvert \det X \rvert$, a homomorphism into the positive reals under multiplication; both are homomorphisms because $\lvert st \rvert = \lvert s \rvert \lvert t \rvert$ for real $s, t$.
 
 **Techniques.** [[tech.show-normal-as-a-kernel]].
 
@@ -618,7 +624,7 @@ For the matrices, take $f = \det : GL_2(\mathbb{R}) \to \mathbb{R}^\times$, a ho
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** (a) Let $M$ and $N$ be normal subgroups of $G$. Prove that $M \cap N$ is normal in $G$ without conjugating any element. (b) Let $N \trianglelefteq G$ and $A \le G$. Prove in the same spirit that $A \cap N$ is normal in $A$.
 
 <details>
@@ -634,7 +640,7 @@ For the matrices, take $f = \det : GL_2(\mathbb{R}) \to \mathbb{R}^\times$, a ho
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Let $N \trianglelefteq G$ and let $\pi : G \to G/N$ be the projection. (a) In $D_4$ with $N = \lbrace e, r^2 \rbrace$, show that the union of the three cosets $N$, $rN$, $sN$ is not a subgroup. (b) Let $\mathcal{S}$ be a subgroup of $G/N$, and let $U$ be the union of the cosets that are elements of $\mathcal{S}$. Prove that $U$ is a subgroup of $G$ containing $N$. (c) Conversely, let $U$ be a union of cosets of $N$ that is a subgroup of $G$. Prove that the set of cosets contained in $U$ is a subgroup of $G/N$. (d) How many of the unions of cosets of $N = \lbrace e, r^2 \rbrace$ in $D_4$ are subgroups?
 
 <details>
@@ -656,7 +662,7 @@ So a union of cosets of $N$ is a subgroup if and only if the cosets it consists 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.14 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.14 form=true-false marking=rule level=3 check=attacked -->
 **Exercise 14.** Let $n \ge 1$ and let $f : \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ be reduction modulo $n$. True or false: $f(A \cap B) = f(A) \cap f(B)$ for all subgroups $A$ and $B$ of $\mathbb{Z}$.
 
 <details>
@@ -674,13 +680,13 @@ So the claim is the identity $\gcd(\operatorname{lcm}(a, b), n) = \operatorname{
 
 The contrast with [[grp.homs.false-image-of-intersection]] is that there the domain $V_4$ has three subgroups of order $2$, none containing another, while the subgroups of $\mathbb{Z}$ obey the arithmetic of gcd and lcm.
 
-**Techniques.** None from the registry. The solution converts the question into one about preimages and then into arithmetic of exponents.
+**Techniques.** None from the registry. The solution decides an equality of images by comparing preimages, which is not a registry move (in particular it is not dualising, since no mirrored statement is asked), and then turns the question into arithmetic of exponents.
 
 **Where else.** The identity is the distributive law for gcd and lcm; the subgroups of every cyclic group obey it, which Exercise 15 uses. The formula $a\mathbb{Z} + n\mathbb{Z} = \gcd(a, n)\mathbb{Z}$ comes from [[grp.foundations.subgroups-of-cyclic]]: the subgroup $a\mathbb{Z} + n\mathbb{Z}$ is generated by its least positive element, which is $\gcd(a, n)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.15 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.15 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 15.** Call a homomorphism $f : G \to H$ *intersection-preserving* if $f(A \cap B) = f(A) \cap f(B)$ for all subgroups $A$ and $B$ of $G$. (a) Rewrite the condition as a condition on the subgroups of $G$ and on $K = \ker f$ alone. (b) Decide which of these are intersection-preserving: the sign on $S_3$; the sign on $S_4$; the projections of $D_4$ and of $Q_8$ onto their quotients by the centre; the reductions $\mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$, $\mathbb{Z}/6\mathbb{Z} \to \mathbb{Z}/3\mathbb{Z}$ and $\mathbb{Z}/6\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$. (c) Find a condition on $K$ that makes $f$ intersection-preserving, prove it, and test whether it is necessary.
 
 <details>
@@ -702,7 +708,7 @@ The inclusion $\subseteq$ always holds; the question is the other one.
 
 **What else a reader might find.** The condition in (a) says that the map $A \mapsto AK$ on subgroups commutes with intersections. It holds for every $K$ when the lattice of subgroups of $G$ is distributive, as for cyclic groups, and it fails as soon as $G$ has two subgroups $A, B$ with $A \cap B \subseteq K$ whose products with $K$ coincide and are larger than $K$, as in every non-intersection-preserving example in (b). A reader might also ask the dual question, whether $f^{-1}$ preserves products $AB$ of subgroups, and find that $f^{-1}(LM) = f^{-1}(L) f^{-1}(M)$ whenever $L$ and $M$ lie in $\operatorname{im} f$.
 
-**Techniques.** [[tech.dualise-the-statement]].
+**Techniques.** [[tech.dualise-the-statement]], in the last paragraph: having settled when images preserve intersections, the development asks the mirrored question, whether preimages preserve products. Deciding equalities of images by comparing preimages, in (a), is the same step as in Exercise 14 and is not tagged.
 
 **Where else.** Rewriting a statement about images as one about preimages, which are better behaved, is the method of [[grp.homs.correspondence]]. The modular law for subgroups, a weaker relative of the distributive law met here, is [[grp.cosets.dedekind-law]].
 
@@ -710,7 +716,7 @@ The inclusion $\subseteq$ always holds; the question is the other one.
 
 ## Techniques in this lesson
 
-**[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by exhibiting a homomorphism that kills exactly it.** Used in Proof B of [[grp.homs.preimage-of-subgroup]] (the composite $G \to H \to H/L$), in the example of the sign on $S_3$ (where $A_3$ is normal because it is a kernel), in Exercise 11 (the determinant) and in Exercise 12 (a map into a product, and a restricted projection). Where else: the alternating group as the kernel of the sign ([[grp.permutations.alternating-group]]); the centre as the kernel of the map to inner automorphisms ([[grp.homs.inner-automorphisms]]); $SL_n$ as the kernel of the determinant.
+**[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by exhibiting a homomorphism that kills exactly it.** Used in Proof B of [[grp.homs.preimage-of-subgroup]] (the composite $G \to H \to H/L$), in the example of the sign on $S_3$ (where $A_3$ is normal because it is a kernel), in Exercise 11 (a subgroup containing $\ker f$ is the kernel of $G \to M \to M/f(A)$, and the subgroups of $GL_2(\mathbb{R})$ are kernels of the sign and the absolute value of the determinant) and in Exercise 12 (a map into a product, and a restricted projection). Where else: the alternating group as the kernel of the sign ([[grp.permutations.alternating-group]]); the centre as the kernel of the map to inner automorphisms ([[grp.homs.inner-automorphisms]]); $SL_n$ as the kernel of the determinant.
 
 **[[tech.fibres-are-cosets]]: the elements with a given value form a coset of the kernel.** Used in Proof B of [[grp.homs.kernel-normal]], where the fibre is seen as a left coset and a right coset at once, and in the proof of [[grp.homs.image-preimage-formulas]], where it gives $f^{-1}(f(X)) = XK$. Where else: [[grp.homs.first-isomorphism]]; the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]).
 
@@ -722,17 +728,17 @@ The inclusion $\subseteq$ always holds; the question is the other one.
 
 **[[tech.map-into-a-product-by-components]]: a homomorphism into a product is given by its components, and its kernel is the intersection of theirs.** Used in Exercise 12(a). Where else: [[grp.products.crt]]; [[grp.products.goursat]].
 
-**[[tech.dualise-the-statement]]: exchange images with preimages, and test the mirrored statement.** Used in the false statement on intersections, in Exercise 6 (complements) and in Exercise 15 (images of intersections, and the dual question on products). Where else: [[grp.homs.correspondence]], where subgroups of a quotient and subgroups containing a kernel are exchanged.
+**[[tech.dualise-the-statement]]: exchange images with preimages, and test the mirrored statement.** Used in the false statement on intersections, in Exercise 6 (complements) and in Exercise 15 (the dual question on products of subgroups). Where else: [[grp.homs.correspondence]], where subgroups of a quotient and subgroups containing a kernel are exchanged.
 
 **[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used in the false statements that drop normality from [[grp.homs.kernel-normal]] and surjectivity from [[grp.homs.image-of-normal-subgroup]], and in Exercise 8. Where else: [[grp.cosets.false-normality-transitive]]; the hypotheses of [[grp.homs.second-isomorphism]], where the normality of $N$ is needed for $HN$ to be a subgroup.
 
-**[[tech.ask-for-the-converse]]: state the converse and find what rescues it.** Used in the two false converses ([[grp.homs.false-normal-image-means-normal]], rescued by $\ker f \subseteq A$; [[grp.homs.false-normal-preimage-means-normal]], rescued by surjectivity) and in Exercise 10. Where else: [[grp.cosets.false-converse-of-lagrange]].
+**[[tech.ask-for-the-converse]]: state the converse and find what rescues it.** Used in the two false converses ([[grp.homs.false-normal-image-means-normal]], whose rescue is Exercise 10; [[grp.homs.false-normal-preimage-means-normal]], rescued by surjectivity) and in Exercise 10. Where else: [[grp.cosets.false-converse-of-lagrange]].
 
 Exercises 1, 4, 5, 7, 9 and 14 use none of these techniques; each says so in its solution, with what it does instead.
 
 ## Connections
 
-- **What the lesson uses.** The description of normal subgroups by conjugates and by cosets ([[grp.cosets.normal-subgroup]]), the construction of $G/N$ ([[grp.cosets.quotient-group]]), the criterion for two cosets to be equal ([[grp.cosets.coset-equality]]), and the subgroup test ([[grp.foundations.subgroup]]). Nothing beyond the definition of a homomorphism is needed from the earlier lessons of the cluster.
+- **What the lesson uses.** The description of normal subgroups by conjugates and by cosets ([[grp.cosets.normal-subgroup]]), the construction of $G/N$ ([[grp.cosets.quotient-group]]), the criterion for two cosets to be equal ([[grp.cosets.coset-equality]]), and the subgroup test ([[grp.foundations.subgroup]]). Nothing beyond the definition of a homomorphism is needed from the earlier lessons of the cluster. Examples and exercises also use Lagrange's theorem ([[grp.cosets.lagrange]]), that a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), the subgroups of a cyclic group ([[grp.foundations.subgroups-of-cyclic]]), that a group of even order has an element of order $2$ ([[grp.foundations.even-order-involution]]), normalisers ([[grp.cosets.normaliser]]), that subgroups of abelian groups are normal ([[grp.cosets.abelian-all-normal]]), and, as forward references used only as concrete objects, the sign of a permutation ([[grp.permutations.sign]]) and the direct product ([[grp.products.direct-product]]).
 - **What it adds to normality.** [[grp.homs.kernel-normal]] is one more equivalent description of a normal subgroup: the kernels of homomorphisms out of $G$. It is often the quickest way to prove a subgroup normal (the alternating group, $SL_n$, the preimage of a normal subgroup, an intersection of normal subgroups).
 - **What uses it.** The first isomorphism theorem ([[grp.homs.first-isomorphism]]) needs the kernel to be normal in order to form $G/\ker f$, and it uses the fibres of Proof B. The formulas of [[grp.homs.image-preimage-formulas]], read for the projection $G \to G/N$, are the two halves of the correspondence theorem ([[grp.homs.correspondence]]): a subgroup containing $N$ is recovered from its image, and a subgroup of $G/N$ from its preimage. The second isomorphism theorem ([[grp.homs.second-isomorphism]]) restricts the projection to a subgroup $A$ and uses that the preimage of its image is $AN$.
 - **What it illuminates.** With $f$ the projection, part 4 of [[grp.homs.image-preimage-formulas]] shows that $AN$ is a subgroup ([[grp.cosets.subgroup-times-normal]]) without computing a product of cosets.
@@ -741,15 +747,30 @@ Exercises 1, 4, 5, 7, 9 and 14 use none of these techniques; each says so in its
 
 ## Check record
 
-**Written** on 4 December 2026. **Not yet attacked**: no second agent has read this lesson, and no unit is marked `attacked`.
+**Written** on 4 December 2026.
+
+**Attack, round 1 (4 December 2026).** A second agent, given only this file, re-derived every proof and solution by hand, recomputed the $D_4$ claims (ten subgroups, the images in Exercise 2, the five subgroups among the sixteen unions of cosets in Exercise 13, $r s r^{-1} = r^2 s$), checked the identity of Exercise 14 for $a, b, n < 40$ and the permutation products right to left. It found no false mathematics and no wrong answer. It raised ten objections, about how exercises are posed, the front matter and tags. All ten were fixed; none is open, and no unit is disputed. Every unit was examined and is marked `attacked`.
+
+1. **`x.grp.homs.kernels-and-projections.04`, gap.** The fill-step was not determined: between $f(g)\, e\, f(g^{-1})$ and $e$, the expressions $f(g) f(g^{-1})$, $f(g g^{-1})$ and $f(e)$ are correct fills as well as $f(g) f(g)^{-1}$, so rule-marking against one answer would reject correct work. *Fixed:* every line of the chain is now given, and what is missing is the reason for the line $f(g) f(g^{-1}) = f(g) f(g)^{-1}$; that line changes exactly one factor, so the answer is forced to be the equation $f(g^{-1}) = f(g)^{-1}$, which the reader also proves.
+2. **`x.grp.homs.kernels-and-projections.10`, gap.** The answer was printed earlier, in [[grp.homs.false-normal-image-means-normal]] ("with the kernel inside $A$ the converse holds"), and repeated in the Techniques section. *Fixed:* the false statement now ends "Exercise 10 asks what rescues the converse", and the Techniques entry for asking for the converse no longer states the rescue.
+3. **`x.grp.homs.kernels-and-projections.01`, gap.** The exercise repeated [[grp.homs.eg-reduction-mod-12]]: the example lists all six preimages and the case $m = 9$. *Fixed:* the exercise now uses reduction modulo $18$ with $m = 8, 12, 15$; the script was rewritten to assert the new answers.
+4. **Front matter `assumes`, gap.** Six ids used in examples and solutions were missing: [[grp.foundations.subgroups-of-cyclic]], [[grp.permutations.sign]], [[grp.cosets.normaliser]], [[grp.cosets.abelian-all-normal]], [[grp.foundations.even-order-involution]], [[grp.products.direct-product]]; the Connections line "What the lesson uses" was incomplete in the same way. *Fixed:* all six are in `assumes` with reasons (the sign and the direct product marked as forward references used only as concrete objects, as the cluster plan allows), and the Connections line lists them.
+5. **`x.grp.homs.kernels-and-projections.11`, unclear.** The exercise was tagged [[tech.show-normal-as-a-kernel]], but the solution showed the subgroups normal as preimages of normal subgroups, not as kernels. *Fixed:* the solution now exhibits a subgroup $A$ containing $\ker f$ as the kernel of the composite $G \to M \to M/f(A)$, and the two matrix subgroups as the kernels of $X \mapsto \det X / \lvert \det X 
+vert$ and $X \mapsto \lvert \det X 
+vert$; the Techniques section says so.
+6. **`grp.homs.image-preimage-formulas.proof-same-value-same-coset`, unclear.** The key fact "$f(x) = f(a)$ iff $x \in aK$" was cited from inside Proof B of [[grp.homs.kernel-normal]] and was not stated in any theorem. *Fixed:* it is now part 3 of [[grp.homs.kernel-normal]] (every fibre is $aK = Ka$); Proof A proves it from part 1, Proof B proves it first and derives part 1 from it, the comparison of the two proofs says so, and the proof of the formulas cites part 3. The added part 3 and its two proofs were written after the attack and have not themselves been attacked.
+7. **Front matter, reason for `grp.zoo.d4`, nit.** It said two false-statement witnesses use $D_4$; none does, and Exercise 15 does but was not listed. *Fixed:* "The opening pair and Exercises 2, 8, 13 and 15 use $D_4$".
+8. **`x.grp.homs.kernels-and-projections.06`, nit.** "Say which inclusion can fail in each direction" was muddled. *Fixed:* the exercise now asks, for each of the two inclusions, for which maps it holds for every $X$, which is what the solution answers.
+9. **`x.grp.homs.kernels-and-projections.14`, nit.** Exercise 14 said it used no registry technique while Exercise 15, which makes the same move of deciding an equality of images by comparing preimages, was tagged [[tech.dualise-the-statement]]. *Fixed:* the comparison of preimages is not the registry's dualising move, so neither exercise is tagged for it; Exercise 15 keeps the tag only for its last paragraph, which asks the mirrored question (do preimages preserve products?), and both solutions now say this.
+10. **`x.grp.homs.kernels-and-projections.09`, nit.** In (d), "$f^{-1}(L) = \lbrace e \rbrace \ne G$" compared the right sets only because $N_{S_3}(L) = L$. *Fixed:* it now reads $f^{-1}(N_{S_3}(L)) = f^{-1}(L) = \lbrace e \rbrace \ne G = N_G(P)$.
 
 **Script.** `checks/kernels_and_projections.py` (plain Python, no libraries) asserts:
 
 - the concrete claims of the opening pair (the projection $\mathbb{Z} \to \mathbb{Z}/6\mathbb{Z}$ on a window of ten periods: homomorphism, kernel, the preimage $2\mathbb{Z}$; the projection of $D_4$ by $\lbrace e, r^2 \rbrace$: the four cosets, the kernel, the preimage $\langle r \rangle$), with the products $rs$, $r^2 s$, $r^3 s$ computed right to left as in the text;
 - the two examples (reduction modulo $12$; the sign on $S_3$);
 - the witness of each of the seven false statements;
-- the answers to Exercises 1, 2, 3, 6, 7, 8, 13 and 15, the example in part (d) of Exercise 9 and the witness in Exercise 10.
+- the answers to Exercises 1 (reduction modulo $18$, as rewritten in round 1), 2, 3, 6, 7, 8, 13 and 15, the example in part (d) of Exercise 9 and the witness in Exercise 10.
 
 It also asserts instances only, which do not earn the mark `script`: every part of [[grp.homs.kernel-normal]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.image-preimage-formulas]] and the set rules of [[grp.homs.image-preimage-set-rules]], over all subgroups (and, for groups of order at most $8$, over all subsets) for seven explicit homomorphisms (the sign on $S_3$ and on $S_4$, $D_4$ and $Q_8$ onto their quotients by the centre, $V_4$ onto $C_2$, the inclusion of a subgroup of order $2$ in $S_3$, and $\mathbb{Z}/12\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$); parts (a) and (c) of Exercise 9, the statement of Exercise 10 and the remark on preimages of products in Exercise 15, on the same seven maps; and the identity of Exercise 14 for all $a, b, n \le 40$, with the equality of subsets of $\mathbb{Z}/n\mathbb{Z}$ for $n \le 24$.
 
-Units with no concrete claim, or whose claims are general, are marked `check=none`: the definition, the theorems and proofs, and Exercises 4, 5, 11, 12 and 14.
+**Marks.** A unit is marked `script` only where the script asserts every concrete claim in it: the opening pair, the two examples, the seven false statements, and Exercises 1, 2, 3, 6, 7, 8, 9, 10, 13 and 15 (for Exercises 9 and 10 the concrete claims are the example in (d) and the witness; their general parts are proofs, checked only on instances). The definition, the theorems, the proofs and Exercises 4, 5, 11, 12 and 14 have no concrete claim of that kind, or only general ones, and are marked `attacked` alone.

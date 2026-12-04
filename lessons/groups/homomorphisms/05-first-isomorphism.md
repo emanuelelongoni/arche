@@ -356,6 +356,24 @@ If $n = 0$ the kernel is $\lbrace 0 \rbrace$, $\varphi$ is injective, and $C \co
 *Uses.* [[grp.homs.first-isomorphism]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroups-of-z]].
 *Packaging.* Direct ([[tech.identify-a-quotient-by-a-surjection]]). The statement belongs to the cluster on foundations, where it is proved without quotients; this proof is listed as a cross-cluster proof.
 
+<!-- unit: kind=proof id=grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n of=grp.homs.homs-from-cyclic check=none -->
+**A fourth proof of the theorem on homomorphisms out of a cyclic group ([[grp.homs.homs-from-cyclic]]): factor $k \mapsto h^k$ through $\mathbb{Z}/n\mathbb{Z}$.**
+
+*Idea.* The rule $k \mapsto h^k$ is a homomorphism on $\mathbb{Z}$ with no condition on $h$ at all. A cyclic group is a copy of a quotient $\mathbb{Z}/n\mathbb{Z}$, and the rule passes to that quotient exactly when $n\mathbb{Z}$ lies in its kernel, that is, when $h^n = e$.
+
+Let $A = \langle a \rangle$, let $H$ be a group and $h \in H$. Write $n$ for the order of $a$ if it is finite, and $n = 0$ if $a$ has infinite order, so that $n\mathbb{Z} = \lbrace 0 \rbrace$ in that case. By the proof of the classification of cyclic groups just given, $\theta : \mathbb{Z} \to A$, $\theta(k) = a^k$, is a surjective homomorphism with kernel $n\mathbb{Z}$, and $\bar\theta : \mathbb{Z}/n\mathbb{Z} \to A$, $\bar\theta(k + n\mathbb{Z}) = a^k$, is an isomorphism. Let $p : \mathbb{Z} \to H$, $p(k) = h^k$; it is a homomorphism because $h^{k + l} = h^k h^l$ ([[grp.foundations.laws-of-exponents]]).
+
+*Existence.* Suppose that $a$ has infinite order, or that it has finite order $n$ and $h^n = e$. In either case $n\mathbb{Z} \subseteq \ker p$: for $n = 0$ because $p(0) = e$, and otherwise because $p(nq) = (h^n)^q = e$. By parts 1 and 2 of [[grp.homs.quotient-universal-property]] there is a homomorphism $\bar p : \mathbb{Z}/n\mathbb{Z} \to H$ with $\bar p(k + n\mathbb{Z}) = h^k$ ([[tech.factor-through-the-quotient]]). The composite $\varphi = \bar p \circ \bar\theta^{-1} : A \to H$ is a homomorphism, as a composite of two, and $\varphi(a^k) = \bar p(k + n\mathbb{Z}) = h^k$ for every integer $k$; in particular $\varphi(a) = h$.
+
+*Necessity.* If $a$ has finite order $n$ and $\varphi : A \to H$ is a homomorphism with $\varphi(a) = h$, then $h^n = \varphi(a^n) = \varphi(e) = e$.
+
+*Uniqueness and part 3.* A homomorphism $\psi$ with $\psi(a) = h$ sends $k$-th powers to $k$-th powers ([[grp.homs.hom-preserves-structure]]), so $\psi(a^k) = h^k$ for every $k$; every element of $A$ is a power of $a$, so $\psi$ is determined by $h$ ([[tech.pin-down-a-map-by-generator-images]]). Hence a homomorphism $\varphi : A \to H$ is the one attached to $h = \varphi(a)$, and to no other element, since another element would give another value at $a$. $\blacksquare$
+
+*Uses.* [[grp.homs.quotient-universal-property]], [[grp.foundations.cyclic-classification]] in the form proved just above, [[grp.foundations.laws-of-exponents]], [[grp.homs.hom-preserves-structure]].
+*Packaging.* Direct.
+
+Compared with the proof that checks exponents ([[grp.homs.homs-from-cyclic.proof-exponents-agree]]), the check that $a^k \mapsto h^k$ does not depend on the exponent $k$ chosen for an element has become the single check $n \in \ker p$, and the universal property has done the rest. The arithmetic fact spent is the same, that $h^n = e$ absorbs every multiple of $n$ in an exponent, so by the standard of this library this is the same idea in the language of quotients. What it adds is the pattern: to map out of a group given as a quotient, map out of the bigger group and check the kernel.
+
 ## Examples and false neighbours
 
 <!-- unit: kind=example id=grp.homs.eg-quotients-by-surjections check=none -->

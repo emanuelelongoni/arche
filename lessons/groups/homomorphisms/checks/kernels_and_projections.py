@@ -305,16 +305,23 @@ assert 1 in U and 0 in U and 2 not in U
 done("grp.homs.false-union-of-cosets-is-subgroup")
 
 # --- x.grp.homs.kernels-and-projections.01 -------------------------------------------
-pre = {d: {a for a in window if a % 12 in range(0, 12, d)} for d in (1, 2, 3, 4, 6, 12)}
-for d in (1, 2, 3, 4, 6, 12):
-    assert pre[d] == {a for a in window if a % d == 0}
-assert len(subs12) == 6
-for m, g, listed in ((8, 4, {0, 4, 8}), (9, 3, {0, 3, 6, 9}), (10, 2, {0, 2, 4, 6, 8, 10})):
-    img = {(m * k) % 12 for k in range(12)}
-    assert img == listed and gcd(m, 12) == g
-    assert {a for a in window if a % 12 in img} == {a for a in window if a % g == 0}
-    assert {a for a in window if a % g == 0} == {x + y for x in range(-60 * m, 60 * m, m)
-                                                 for y in range(-120, 120, 12)} & set(window)
+Z18 = zmod(18)
+win18 = range(-180, 180)                      # twenty periods of 18
+subs18 = subgroups(Z18)
+assert subs18 == {frozenset(range(0, 18, d)) for d in (1, 2, 3, 6, 9, 18)} and len(subs18) == 6
+for d in (1, 2, 3, 6, 9, 18):
+    assert {a for a in win18 if a % 18 in range(0, 18, d)} == {a for a in win18 if a % d == 0}
+assert frozenset(range(0, 18, 9)) == {0, 9} and frozenset(range(0, 18, 6)) == {0, 6, 12}
+assert frozenset(range(0, 18, 3)) == {0, 3, 6, 9, 12, 15}
+for m, g, listed in ((8, 2, set(range(0, 18, 2))), (12, 6, {0, 6, 12}), (15, 3, {0, 3, 6, 9, 12, 15})):
+    img = {(m * k) % 18 for k in range(18)}
+    assert img == listed and gcd(m, 18) == g
+    assert {a for a in win18 if a % 18 in img} == {a for a in win18 if a % g == 0}
+    assert {a for a in win18 if a % g == 0} == {x + y for x in range(-180 * m, 180 * m, m)
+                                                for y in range(-360, 360, 18)} & set(win18)
+assert [(8 * k) % 18 for k in range(1, 10)] == [8, 16, 6, 14, 4, 12, 2, 10, 0]
+assert [(12 * k) % 18 for k in range(1, 4)] == [12, 6, 0]
+assert [(15 * k) % 18 for k in range(1, 7)] == [15, 12, 9, 6, 3, 0]
 done("x.grp.homs.kernels-and-projections.01")
 
 # --- x.grp.homs.kernels-and-projections.02 -------------------------------------------

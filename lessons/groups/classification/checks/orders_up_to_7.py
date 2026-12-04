@@ -149,8 +149,9 @@ def isomorphic(G, H):
     return False
 
 
-def all_group_tables(n):
-    """Every group table on 0..n-1 with 0 as identity, by filling a Latin square."""
+def all_group_tables(n, require_assoc=True):
+    """Every group table on 0..n-1 with 0 as identity, by filling a Latin square.
+    With require_assoc=False, every Latin square with identity row and column."""
     t = [[None] * n for _ in range(n)]
     for i in range(n):
         t[0][i] = i
@@ -163,7 +164,7 @@ def all_group_tables(n):
 
     def fill(k):
         if k == len(cells):
-            if assoc():
+            if not require_assoc or assoc():
                 out.append(tuple(tuple(r) for r in t))
             return
         r, c = cells[k]
@@ -261,6 +262,12 @@ for name, G in NINE + [("C8", C8), ("D4", D4), ("Q8", Q8), ("C4xC2", C4xC2), ("C
                        ("D5", D5), ("D6", D6), ("Dic3", DIC3), ("S4", S4)]:
     check_dichotomy(G)
 done("grp.classification.largest-order-dichotomy (instances: the nine groups, the groups of order 8, A4, D5, D6, Dic3, S4)")
+# the parts overlap (V4: m = 2 and |G| = 2m) and do not cover A4 (m = 3, |G| = 12)
+mV4 = max(V4.order(x) for x in range(4))
+assert mV4 == 2 and V4.n == 2 * mV4
+mA4 = max(A4.order(x) for x in range(12))
+assert mA4 == 3 and mA4 not in (A4.n, 2) and A4.n != 2 * mA4
+done("grp.classification.largest-order-dichotomy (parts 2 and 3 overlap on V4; no part applies to A4)")
 
 # exponent two: subgroups double -- in C2^3 the chain 1 < <x> < <x,y> < G
 x, y, z = 1, 2, 4
@@ -280,6 +287,11 @@ R4 = classes(T4)
 assert len(R4) == 2 and {is_cyclic(G) for G in R4} == {True, False}
 assert any(isomorphic(G, C4) for G in R4) and any(isomorphic(G, V4) for G in R4)
 done("grp.classification.order-4 (all 4 group tables on four symbols with fixed identity; 2 classes: C4, V4)")
+# the comparison after the proofs for order 6: every Latin square of side 4 with identity row and column
+# is a group table (4 squares, all associative), two up to renaming
+L4 = all_group_tables(4, require_assoc=False)
+assert len(L4) == 4 and sorted(L4) == sorted(T4)
+done("grp.classification.order-4.proof-fill-the-table (all 4 Latin squares of side 4 with identity row and column are group tables)")
 
 T5 = all_group_tables(5)
 assert len(T5) == 6 and len(classes(T5)) == 1 and isomorphic(Group(T5[0]), C5)
@@ -328,9 +340,15 @@ for g in s3:
     if c not in cosets:
         cosets.append(c)
 assert len(cosets) == 3
+c123_ = cyc([[1, 2, 3]], 3)
 kernel = [g for g in s3 if all(frozenset(compose(g, x) for x in c) == c for c in cosets)]
 assert kernel == [e3]
-done("grp.classification.order-6.proof-coset-action (the coset action of S3 on 3 cosets has trivial kernel)")
+# step 4: every transposition squares to e and inverts both 3-cycles
+c132 = cyc([[1, 3, 2]], 3)
+for sg in (cyc([[1, 2]], 3), cyc([[1, 3]], 3), cyc([[2, 3]], 3)):
+    assert compose(sg, sg) == e3
+    assert compose(compose(sg, c123_), sg) == c132 and compose(compose(sg, c132), sg) == c123_
+done("grp.classification.order-6.proof-coset-action (the coset action of S3 on 3 cosets has trivial kernel; step 4 relations)")
 
 
 # --- grp.classification.eg-nine-groups-table ----------------------------------------
@@ -369,6 +387,9 @@ assert isomorphic(units(7), C6) and isomorphic(units(9), C6)
 # no unit group has order 3, 5 or 7: phi(n) is even for n >= 3, and phi(1) = phi(2) = 1
 phi = lambda n: sum(1 for u in range(1, n + 1) if gcd(u, n) == 1)
 assert all(phi(n) % 2 == 0 for n in range(3, 500))
+# an element of order 6 needs at least 5 points: none in S4, (1 2)(3 4 5) in S5
+assert all(S4.order(x) != 6 for x in range(S4.n))
+assert perm_group([cyc([[1, 2], [3, 4, 5]], 5)], 5).n == 6
 done("grp.classification.eg-nine-groups-table")
 
 
@@ -417,7 +438,7 @@ done("grp.classification.false-index-two-cyclic-means-dihedral")
 
 
 # --- exercises ------------------------------------------------------------------------
-# 01: unit groups and GL_2(F_2)
+# Exercise 1: unit groups and GL_2(F_2)
 assert isomorphic(units(12), V4)
 mats = [((a_, b_), (c_, d_)) for a_, b_, c_, d_ in product(range(2), repeat=4) if (a_ * d_ - b_ * c_) % 2 == 1]
 ident = ((1, 0), (0, 1))
@@ -441,24 +462,24 @@ assert [pow(2, k, 9) for k in range(1, 7)].index(1) == 5
 assert all((u * u) % 8 == 1 for u in (1, 3, 5, 7)) and all((u * u) % 12 == 1 for u in (1, 5, 7, 11))
 done("x.grp.classification.orders-up-to-7.01")
 
-# 02: profiles of groups of order 4
+# Exercise 2: profiles of groups of order 4
 profiles = {tuple(sorted(Group(tb).order_stats().items())) for tb in T4}
 assert profiles == {((1, 1), (2, 1), (4, 2)), ((1, 1), (2, 3))}
 eight = [C8, C4xC2, C2_3, D4, Q8]
 assert len({tuple(sorted(G.order_stats().items())) for G in eight}) == 5
 done("x.grp.classification.orders-up-to-7.02")
 
-# 03: two non-commuting elements give five distinct elements e, x, y, xy, yx
+# Exercise 5: two non-commuting elements give five distinct elements e, x, y, xy, yx
 x_, y_ = 1, next(v for v in range(6) if S3.t[1][v] != S3.t[v][1])
 five = {0, x_, y_, S3.t[x_][y_], S3.t[y_][x_]}
 assert len(five) == 5
-done("x.grp.classification.orders-up-to-7.03 (instance in S3)")
+done("x.grp.classification.orders-up-to-7.05 (part (a): the five distinct elements, instance in S3)")
 
-# 04: involution counts in groups of order 6 are 1 (C6) and 3 (S3)
+# Exercise 8: involution counts in groups of order 6 are 1 (C6) and 3 (S3)
 assert sorted(sum(1 for v in range(6) if G.order(v) == 2) for G in R6) == [1, 3]
-done("x.grp.classification.orders-up-to-7.04")
+done("x.grp.classification.orders-up-to-7.08")
 
-# 05: battery
+# Exercise 3: battery
 for G in R6:
     sub3 = [Hs for Hs in G.subgroups() if len(Hs) == 3]
     assert len(sub3) == 1
@@ -466,31 +487,35 @@ assert len([Hs for Hs in S3.subgroups() if len(Hs) == 2]) == 3
 for G in (S3, D4, Q8, A4, D5, D6, DIC3, S4):
     Z = set(G.centre())
     assert any(G.order(v) > 2 and v not in Z for v in range(G.n))
-done("x.grp.classification.orders-up-to-7.05 (parts (a)-(c); part (d) on S3, D4, Q8, A4, D5, D6, Dic3, S4)")
+done("x.grp.classification.orders-up-to-7.03 (parts (a)-(c); part (d) on S3, D4, Q8, A4, D5, D6, Dic3, S4)")
 
-# 06: in S3 a transposition conjugates a 3-cycle to its inverse, not to itself
+# Exercise 6: in S3 a transposition conjugates a 3-cycle to its inverse, not to itself
 assert compose(compose(t12, c123), t12) == compose(c123, c123)
 done("x.grp.classification.orders-up-to-7.06")
 
-# 07: in S3 every element outside A3 squares to e
-done("x.grp.classification.orders-up-to-7.07 (checked with the pair)")
+# Exercise 4: in a non-cyclic group of order 6, every element outside the subgroup of order 3 has order 2
+for G in R6:
+    if not is_cyclic(G):
+        H3 = next(Hs for Hs in G.subgroups() if len(Hs) == 3)
+        assert all(G.order(v) == 2 for v in range(6) if v not in H3)
+done("x.grp.classification.orders-up-to-7.04")
 
-# 08: a normal subgroup of order 2 in a group of order 6 exists only in C6
+# Exercise 10: a normal subgroup of order 2 in a group of order 6 exists only in C6
 for G in R6:
     normal2 = [Hs for Hs in G.subgroups() if len(Hs) == 2
                and all(G.mul(g, h, G.inv(g)) in Hs for g in range(6) for h in Hs)]
     assert (len(normal2) == 1) == is_cyclic(G)
-done("x.grp.classification.orders-up-to-7.08")
+done("x.grp.classification.orders-up-to-7.10")
 
-# 09: S3 acting by conjugation on its three subgroups of order 2 is faithful
+# Exercise 12: S3 acting by conjugation on its three subgroups of order 2 is faithful
 inv2 = [v for v in range(6) if S3.order(v) == 2]
 assert len(inv2) == 3
 ker = [g for g in range(6) if all(S3.mul(g, s, S3.inv(g)) == s for s in inv2)]
 assert ker == [0]
 assert len(S3.generate(inv2[:2])) == 6
-done("x.grp.classification.orders-up-to-7.09")
+done("x.grp.classification.orders-up-to-7.12")
 
-# 10: groups generated by two distinct involutions s, t: order 2|st|; dihedral
+# Exercise 13: groups generated by two distinct involutions s, t: order 2|st|; dihedral
 for k in range(3, 9):
     refl = [[i, k + 2 - i] for i in range(2, k + 1) if i < k + 2 - i]
     Dk = perm_group([cyc([list(range(1, k + 1))], k), cyc(refl, k)], k)
@@ -505,14 +530,14 @@ for n in range(1, 8):
              and any(len(G.generate([s_, t_])) == G.n
                      for s_ in range(G.n) for t_ in range(G.n) if G.order(s_) == 2 and G.order(t_) == 2)]
     assert (len(gens2) > 0) == (n in (2, 4, 6)), n
-done("x.grp.classification.orders-up-to-7.10")
+done("x.grp.classification.orders-up-to-7.13")
 
-# 11: a group of order 6 has an element of order 3
+# Exercise 9: a group of order 6 has an element of order 3
 for G in R6:
     assert any(G.order(v) == 3 for v in range(6))
-done("x.grp.classification.orders-up-to-7.11")
+done("x.grp.classification.orders-up-to-7.09")
 
-# 12: the partial table has exactly one completion among the group tables on six labelled symbols
+# Exercise 7: the partial table has exactly one completion among the group tables on six labelled symbols
 L = ["e", "a", "b", "c", "d", "f"]
 given = {("a", "a"): "b", ("c", "c"): "e", ("a", "c"): "d", ("c", "a"): "f"}
 fits = [tb for tb in T6 if all(tb[L.index(u)][L.index(v)] == L.index(w) for (u, v), w in given.items())]
@@ -524,9 +549,9 @@ answer = [
     "c f d e b a".split(), "d c f a e b".split(), "f d c b a e".split(),
 ]
 assert [[L[G12.t[i][j]] for j in range(6)] for i in range(6)] == answer
-done("x.grp.classification.orders-up-to-7.12")
+done("x.grp.classification.orders-up-to-7.07")
 
-# 13: number of group tables with fixed identity: 4 (n = 4), 6 (n = 5), 80 (n = 6); (n-1)!/|Aut|
+# Exercise 14: number of group tables with fixed identity: 4 (n = 4), 6 (n = 5), 80 (n = 6); (n-1)!/|Aut|
 assert (len(T4), len(T5), len(T6)) == (4, 6, 80)
 
 
@@ -542,8 +567,8 @@ def aut_count(G):
 assert [aut_count(G) for G in (C4, V4, C5, C6, S3)] == [2, 6, 4, 2, 6]
 assert 6 // 2 + 6 // 6 == 4 and 24 // 4 == 6 and 120 // 2 + 120 // 6 == 80 and 720 // 6 == 120
 assert 24 // 2 + 24 // 6 == 16 and 720 // 2 + 720 // 6 == 480
-done("x.grp.classification.orders-up-to-7.13")
-
-# 14: number of subgroups
-assert [len(G.subgroups()) for G in (C4, V4, C6, S3)] == [3, 5, 4, 6]
 done("x.grp.classification.orders-up-to-7.14")
+
+# Exercise 11: number of subgroups
+assert [len(G.subgroups()) for G in (C4, V4, C6, S3)] == [3, 5, 4, 6]
+done("x.grp.classification.orders-up-to-7.11")

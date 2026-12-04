@@ -28,3 +28,4 @@ The route follows `lessons/blueprint/grp.cosets.yaml` (written "as far as writte
 ## Departures from the blueprint
 
 - When this session began the blueprint was not in the checkout, so a planning subagent wrote a fallback route, `plan.yaml`. The blueprint arrived before any lesson was started, and the route above follows the blueprint. `plan.yaml` is kept only as the fallback for lessons the blueprint has not yet planned; no id in it has been used.
+- The prompt asked for attackers, and writers of lessons marked hard, on a stronger model. That model's allowance was exhausted at about 18:15 UTC and does not return before this session's deadline, so from then on every attacker and writer runs on the session's own model. Attacks are still by a fresh agent, given only the lesson file.

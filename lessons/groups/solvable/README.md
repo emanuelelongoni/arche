@@ -8,7 +8,18 @@ When this session started, the blueprint `lessons/blueprint/grp.solvable.yaml` w
 
 ## Default route
 
-(Filled in as the plan lands.)
+1. `01-commutators.md`: commutators, their identities, commutator subgroups $[H,K]$, and the power rules when $[x,y]$ is central.
+2. `02-derived-subgroup.md`: the derived subgroup as the smallest normal subgroup with abelian quotient; the abelianisation.
+3. `03-derived-series.md`: the derived series and the equivalent definitions of a solvable group.
+4. `04-closure-properties.md`: subgroups, quotients and extensions of solvable groups.
+5. `05-orders-and-symmetric-groups.md`: which finite groups are solvable; special orders; $S_n$ for $n \ge 5$; Burnside and the odd order theorem as statements.
+6. `06-minimal-normal-and-maximal-subgroups.md`: minimal normal subgroups are elementary abelian; maximal subgroups have prime-power index.
+7. `07-schur-zassenhaus.md`: a normal Hall subgroup has a complement (hard).
+8. `08-hall-theorems.md`: Hall subgroups, Hall's theorems, Sylow systems in outline (hard).
+9. `09-supersolvable-groups.md`: supersolvable groups (hard).
+10. `10-mixed-sheet.md`: a mixed sheet on the whole cluster.
+
+What the route reduces or leaves out is listed under `cut:` in `plan.yaml`.
 
 ## Status
 

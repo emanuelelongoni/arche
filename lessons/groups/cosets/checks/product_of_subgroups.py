@@ -177,6 +177,7 @@ for A, B in product(subs3, repeat=2):
     permute = S3.sp(A, B) == S3.sp(B, A)
     if A in order2 and B in order2 and A != B:
         assert not permute and len(S3.sp(A, B)) == 4
+        assert 6 % len(S3.sp(A, B)) != 0 and not S3.is_subgroup(S3.sp(A, B))   # 4 does not divide 6, so not a subgroup
     else:
         assert permute and S3.is_subgroup(S3.sp(A, B))
 for T in order2:

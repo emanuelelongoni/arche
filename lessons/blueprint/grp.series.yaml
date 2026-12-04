@@ -520,14 +520,14 @@ route:
       - "prove a group with a unique minimal normal subgroup lying in all non-trivial normal subgroups is indecomposable; apply to S_n, Q_8, C_(p^n), D_(2^k)"
       - "prove D_n is decomposable iff n = 2 mod 4"
       - "prove that Q, Z and the Prufer groups are indecomposable"
-      - "show that a finite p-group with cyclic centre is indecomposable (uses the non-trivial centre of a p-group), and that the converse fails"
+      - "show that a finite p-group with cyclic centre is indecomposable (uses the non-trivial centre of a p-group); the converse fails first at order 16, for <a, b | a^4, b^4, b a b^-1 = a^-1>, whose centre is <a^2, b^2>"
       - "prove the existence of a Remak decomposition for finite groups by induction on the order, and for groups with min-n"
       - "true or false: the false statements of this lesson; a direct factor of a direct factor is a direct factor; if N is a direct factor of G and N <= H <= G then N is a direct factor of H"
       - "find all idempotent endomorphisms of a given small group and the decomposition each gives"
-      - "prove: if S_3 is a normal subgroup of G then G is S_3 x C_G(S_3); find a group with a normal subgroup A_4... D_4 that is not a direct factor although it has trivial... non-trivial centre, to see which hypothesis fails"
+      - "prove: if S_3 is a normal subgroup of G then G = S_3 x C_G(S_3); then show each hypothesis is needed: A_4 in S_4 (trivial centre, but an automorphism that is not inner) and C_2 in C_4 (only the trivial automorphism, but a non-trivial centre)"
       - "example hunt: an indecomposable group with a decomposable normal subgroup and a decomposable quotient; two non-isomorphic indecomposable groups of order 12"
       - "prove the centre of a direct product is the product of the centres and use it to show Q_8 x C_2 is not isomorphic to D_4 x C_2 (uses the centres and element orders of the standard groups)"
-      - "show that a group G with a normal subgroup N and a homomorphism r from G to N that is the identity on N and has normal image... conclude G = N x ker r"
+      - "show that if N is normal in G and r is a homomorphism from G onto N that is the identity on N, then G = N x ker r; conversely every direct factor arises this way"
       - "fill a step: why the image of a normal idempotent endomorphism is a normal subgroup"
       - "explore: for which n is the group of units of Z/n indecomposable? (uses the structure of the unit groups)"
       - "find-the-flaw: an argument that S_3 = A_3 x C_2 because A_3 is normal with a complement"
@@ -571,7 +571,7 @@ route:
     exercise_themes:
       - "find the Fitting decomposition of C_n for the endomorphism x -> x^k, for given n and k"
       - "decide which endomorphisms of a given small group are normal: V_4, S_3, D_4, Q_8"
-      - "prove: the image and kernel of a normal endomorphism are normal; a normal endomorphism that is onto maps the centre into the centre; g^-1 f(g) centralises im f"
+      - "prove: the image and kernel of a normal endomorphism are normal; g^-1 f(g) centralises im f; if f is onto then g^-1 f(g) lies in the centre for every g"
       - "prove Fitting's lemma for finite groups by counting, and say where normality of f is used"
       - "prove: every normal endomorphism of a finite indecomposable group is nilpotent or an automorphism, and deduce the same for cyclic groups of prime power order directly"
       - "prove the criterion for the pointwise product of two endomorphisms to be an endomorphism; show the endomorphisms of an abelian group form a ring"
@@ -613,7 +613,7 @@ route:
       - {id: grp.series.false-factors-are-unique-as-subgroups, gist: "the indecomposable factors of a finite group are unique as subgroups", witness: "order 4 is least: V_4 = <a> x <b> = <a> x <a b>"}
       - {id: grp.series.false-cancellation-in-all-groups, gist: "if G x H is isomorphic to G x K then H is isomorphic to K, for all groups", witness: "G the direct sum of countably many copies of Z, H = Z, K trivial: G x Z is isomorphic to G"}
       - {id: grp.series.false-direct-factor-is-a-product-of-given-factors, gist: "if G = H_1 x ... x H_r with indecomposable factors, every direct factor of G is a product of some of the H_i", witness: "<a b> in V_4 = <a> x <b>"}
-      - {id: grp.series.false-semidirect-decompositions-are-unique, gist: "the factors of a decomposition as a semidirect product are unique up to isomorphism", witness: "order 8 is least: D_4 = <r> x| <s> = <s, r^2> x| <r s>, with normal factors C_4 and V_4"}
+      - {id: grp.series.false-semidirect-decompositions-are-unique, gist: "the factors of a decomposition as a semidirect product are unique up to isomorphism", witness: "D_4 = <r> x| <s> = <s, r^2> x| <r s>: the normal factors are C_4 and V_4, the complement is C_2 both times"}
     examples:
       - "the decompositions of V_4, of C_2 x C_4 and of C_6 x C_2, with the central automorphisms relating them"
       - "S_3 x S_3 and A_5 x A_5: unique as subgroups"
@@ -636,7 +636,7 @@ route:
       - "fill a step: why an injective homomorphism onto a direct factor of an indecomposable group is onto"
       - "find-the-flaw: a proof of uniqueness that assumes the projections of the two decompositions commute"
       - "explore: for which finite abelian groups is the Remak decomposition unique as a set of subgroups? (answer: cyclic groups)"
-      - "example hunt: a finite group with exactly two Remak decompositions as sets of subgroups, or a proof that the number is never 2"
+      - "example hunt: a finite group with exactly two Remak decompositions as sets of subgroups (D_6 is one), and one with exactly three (V_4)"
       - "show that if G = H x K and G = H x L then K and L are isomorphic for every group G, with no chain condition"
     techniques: [tech.projection-endomorphisms, tech.exchange-one-factor-at-a-time, tech.sum-to-the-identity-forces-an-automorphism, tech.count-homs-to-a-finite-group, tech.count-solutions-of-a-power-equation, tech.homomorphisms-to-the-centre]
 
@@ -657,7 +657,7 @@ route:
     false_statements:
       - {id: grp.series.false-length-two-means-a-product, gist: "a finite group with a normal subgroup N such that N and G/N are simple is a direct or semidirect product of N and G/N", witness: "order 4 is least: C_4 with N of order 2"}
       - {id: grp.series.false-normal-series-with-simple-factors-exists, gist: "every finite group has a normal series (all terms normal in G) with simple factors", witness: "order 12 is least: the only normal subgroups of A_4 are 1, V_4 and A_4"}
-      - {id: grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor, gist: "if N is normal in G and N is a direct factor of a normal subgroup M of G, then N is a direct factor of G", witness: "order 8 is least: N = Z(D_4), M = <s, r^2> = N x <s>, and D_4 is indecomposable"}
+      - {id: grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor, gist: "if N is normal in G and N is a direct factor of a normal subgroup M of G, then N is a direct factor of G", witness: "N = Z(D_4) inside M = <s, r^2> = N x <s>: M is normal in D_4, and D_4 is indecomposable"}
     examples:
       - "S_4 against C_2 x A_4 against SL_2(F_3): the full comparison of series, socle and decompositions"
       - "a characteristic series of D_4 x C_2 and of C_4 x C_2"
@@ -669,11 +669,11 @@ route:
       - "true or false with witnesses drawn from the whole cluster: about subnormality, refinements, uniqueness of series, chain conditions, indecomposability and cancellation"
       - "prove a finite group is a direct product of simple groups iff every normal subgroup is a direct factor; list such groups of small order"
       - "prove the length inequalities and find all groups of order at most 16 attaining each"
-      - "use Jordan-Holder to prove a statement that does not mention series: if N and M are normal in a finite group G with G/N and G/M simple and non-isomorphic, then G/(N meet M) is their direct product (uses the internal direct product)"
-      - "show that a finite group in which every subnormal subgroup is normal has every chief series a composition series iff its chief factors are simple; test on Q_8, A_4, S_4 (uses groups in which every subgroup is normal)"
+      - "if N and M are different maximal normal subgroups of G then G/(N meet M) is isomorphic to G/N x G/M (uses the internal direct product); deduce that in a finite group the quotient by the intersection of all maximal normal subgroups is a direct product of simple groups"
+      - "show that every composition series of a finite group G is a chief series iff every subnormal subgroup of G is normal; test on Q_8, D_4, A_4, S_4 (uses groups in which every subgroup is normal)"
       - "show that a finite group all of whose composition factors are C_p for one prime p has order a power of p, and that its chief factors are all central of order p (uses the centre of a p-group)"
-      - "show that a finite group with a composition series of length 2 whose factors are non-abelian simple and non-isomorphic... is their direct product when the bottom factor has only inner automorphisms modulo a solvable group; do it for a bottom factor with all automorphisms inner (uses the N/C theorem)"
-      - "count: the number of composition series of a direct product in terms of the factors when the factors have no common composition factor"
+      - "explore: the groups with composition factors C_2 and A_5 are S_5, A_5 x C_2 and SL_2(F_5); show the three are pairwise non-isomorphic, and that a group with a normal subgroup A_5 of index 2 is one of the first two (uses the N/C theorem and the automorphisms of A_5)"
+      - "count: if H and K have no composition factor in common, every subnormal subgroup of H x K is a product of subnormal subgroups, and H x K has binomial(l(H) + l(K), l(H)) times as many composition series as H and K together allow; check on C_6, C_12, C_30 and see it fail for S_3 x C_2"
       - "problems that need other clusters without saying so: a subnormal subgroup of prime power order and index prime to it; a group of order pq and its series; a group acting on the set of its composition series by conjugation, with the stabilisers identified (uses actions and Sylow theory)"
       - "explore: the poset of subnormal subgroups of D_4, A_4, S_4; is it a lattice? (true for finite groups by Wielandt's theorem, stated)"
       - "explore: groups in which every subnormal series refines to a chief series"
@@ -689,7 +689,7 @@ cross_links:
   - {from: grp.series.refinement-of-normal-series, rel: uses, to: grp.order.modular-lattice, reason: "the second proof is the refinement theorem for finite chains in a modular lattice, applied to the lattice of normal subgroups"}
   - {from: grp.series.refinement-of-normal-series, rel: uses, to: grp.cosets.dedekind-law, reason: "modularity of the lattice of normal subgroups is Dedekind's law"}
   - {from: grp.series.chain-conditions, rel: uses, to: grp.order.chains-and-antichains, reason: "the equivalence of the chain form and the maximal-element form is a statement about partially ordered sets"}
-  - {from: grp.series.jordan-holder, rel: same-idea-as, to: grp.free.confluence-lemma, reason: "the direct proof joins two different first steps of composition series through M meet N, a diamond argument with induction on length"}
+  - {from: grp.series.jordan-holder, rel: same-idea-as, to: grp.free.reduced-words, reason: "the direct proof joins two different first steps of composition series through M meet N; uniqueness of the reduced form of a word is proved by the same diamond argument with induction on length"}
   - {from: grp.series.arithmetic-from-jordan-holder, rel: uses, to: grp.foundations.subgroups-of-cyclic, reason: "composition series of C_n are chains of divisors because subgroups of C_n correspond to divisors of n"}
   - {from: grp.series.composition-factors-of-symmetric-groups, rel: uses, to: grp.permutations.an-simple, reason: "A_n is a composition factor of S_n for n >= 5 because it is simple"}
   - {from: grp.series.composition-factors-of-symmetric-groups, rel: uses, to: grp.permutations.normal-subgroups-of-sn, reason: "uniqueness of the composition series of S_n needs that A_n is the only proper non-trivial normal subgroup"}
@@ -703,7 +703,6 @@ cross_links:
   - {from: grp.series.extension-problem, rel: illuminates, to: grp.extensions.extension, reason: "Jordan-Holder reduces the classification of finite groups to simple groups and extensions"}
   - {from: grp.series.krull-remak-schmidt, rel: generalises, to: grp.abelian.finite-structure, reason: "the uniqueness of the decomposition of a finite abelian group into cyclic groups of prime power order is the theorem for abelian groups, whose indecomposables are those cyclic groups"}
   - {from: grp.series.cancellation-and-roots, rel: generalises, to: grp.products.cancellation, reason: "cancellation for finite groups follows from uniqueness of Remak decompositions, and the same proof works under max-n and min-n"}
-  - {from: grp.series.endomorphisms-under-chain-conditions, rel: same-idea-as, to: grp.free.hopfian, reason: "both show that a surjective endomorphism is injective from a finiteness condition: an ascending chain of kernels here, finitely many subgroups of each index there"}
   - {from: grp.series.max-iff-subgroups-finitely-generated, rel: contrasts-with, to: grp.free.schreier-index-formula, reason: "F_2 is finitely generated and has subgroups of every finite rank and of infinite rank, so it fails max"}
   - {from: grp.series.max-iff-subgroups-finitely-generated, rel: uses, to: grp.free.finitely-generated-group, reason: "the statement is about finite generation of all subgroups"}
   - {from: grp.series.max-and-min-are-independent, rel: uses, to: grp.zoo.q-and-q-mod-z, reason: "the Prufer group is the standard group with min and without max"}

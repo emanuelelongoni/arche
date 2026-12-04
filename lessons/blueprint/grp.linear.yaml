@@ -418,4 +418,120 @@ route:
       - "the kernel of SL_2(Z) -> SL_2(Z/m), and why SL_n(Z) is far from simple"
     techniques: [tech.iwasawa-criterion, tech.find-a-transvection, tech.union-of-conjugacy-classes, tech.lift-through-a-central-quotient, tech.identify-by-a-faithful-action]
 
+  - slug: exceptional-isomorphisms
+    title: The coincidences among small linear, symmetric and alternating groups
+    hard: true
+    assumes: [grp.linear.psl-simple, grp.linear.pgl2-sharply-three-transitive, grp.linear.psl2-two-transitive, grp.linear.projective-groups, grp.linear.fano-plane, grp.linear.orders-of-simple-psl, grp.sylow.counting, grp.sylow.simple-of-order-60, grp.actions.coset-action, grp.actions.n-factorial, grp.permutations.an-simple, grp.permutations.aut-of-sn, grp.permutations.order-from-cycle-type, grp.free.von-dyck, grp.zoo.sl2-f3, grp.zoo.gl2-f3, grp.zoo.psl2-f7, grp.zoo.s4, grp.zoo.a5, grp.zoo.s5]
+    pair: "PGL_2(F_3), a group of order 24 acting faithfully on 4 points and therefore all of S_4, beside SL_2(F_3), also of order 24, which has a single element of order 2 and so is not S_4"
+    statements:
+      - {id: grp.linear.exceptional-isomorphisms, kind: theorem, gist: "GL_2(F_2) = S_3; PGL_2(F_3) = S_4 and PSL_2(F_3) = A_4; PGL_2(F_4) = PSL_2(F_4) = A_5; PSL_2(F_5) = A_5 and PGL_2(F_5) = S_5; PSL_2(F_7) = GL_3(F_2); PSL_2(F_9) = A_6; and PSL_4(F_2) = A_8 (stated without proof); all up to isomorphism"}
+      - {id: grp.linear.small-projective-groups-by-the-line, kind: theorem, gist: "for q = 2, 3, 4 the faithful action of PGL_2(F_q) on the q+1 points of the projective line identifies it with S_3, S_4, A_5 by comparing orders"}
+      - {id: grp.linear.psl2-f5-is-a5, kind: theorem, gist: "PSL_2(F_5) is isomorphic to A_5 and PGL_2(F_5) to S_5"}
+      - {id: grp.linear.psl2-f7-is-gl3-f2, kind: theorem, gist: "PSL_2(F_7) is isomorphic to GL_3(F_2); both have order 168"}
+      - {id: grp.linear.psl2-f9-is-a6, kind: theorem, gist: "PSL_2(F_9) is isomorphic to A_6; both have order 360"}
+      - {id: grp.linear.sl2-f3-structure, kind: theorem, gist: "SL_2(F_3) = Q_8 x| C_3 has a single element of order 2 and is not isomorphic to S_4; GL_2(F_3), of order 48, has GL_2(F_3)/{I, -I} = S_4 and is not isomorphic to S_4 x C_2"}
+      - {id: grp.linear.s6-outer-automorphism-from-pgl2-f5, kind: theorem, gist: "PGL_2(F_5) acting on the 6 points of the projective line is a transitive subgroup of S_6 isomorphic to S_5; the action of S_6 on its 6 cosets is an automorphism of S_6 that is not inner"}
+      - {id: grp.linear.same-order-not-isomorphic, kind: theorem, gist: "PSL_3(F_4) and A_8 are simple groups of order 20160 that are not isomorphic"}
+    proofs:
+      - {of: grp.linear.psl2-f5-is-a5, slug: proof-act-on-the-five-sylow-2-subgroups, idea: "PSL_2(F_5) has five Sylow 2-subgroups; the conjugation action is faithful by simplicity and has image of index 2 in S_5"}
+      - {of: grp.linear.psl2-f5-is-a5, slug: proof-simple-group-of-order-60-is-unique, idea: "PSL_2(F_5) is simple of order 60, and such a group is A_5"}
+      - {of: grp.linear.psl2-f5-is-a5, slug: proof-s5-acts-on-its-six-sylow-5-subgroups, idea: "from the other side: S_5 acts on its six Sylow 5-subgroups sharply 3-transitively, and a sharply 3-transitive group on six points is PGL_2(F_5)"}
+      - {of: grp.linear.psl2-f7-is-gl3-f2, slug: proof-act-on-the-eight-sylow-7-subgroups, idea: "GL_3(F_2) has eight Sylow 7-subgroups with normaliser of order 21; label them by the projective line over F_7 so that the normaliser acts by z -> az + b with a a square, and check that one further element acts by a Mobius map"}
+      - {of: grp.linear.psl2-f7-is-gl3-f2, slug: proof-build-a-fano-plane-from-subgroups-of-index-seven, idea: "PSL_2(F_7) has two classes of subgroups S_4, each of 7 subgroups; call one class points and the other lines, with a point incident to a line when the two subgroups meet in a subgroup of order 6; then PSL_2(F_7) acts faithfully by collineations on a plane with 7 points"}
+      - {of: grp.linear.psl2-f9-is-a6, slug: proof-icosahedral-subgroup-of-index-six, idea: "find matrices of orders 2, 3, 5 in PSL_2(F_9) satisfying the relations of A_5 (5 is a square in F_9); the action on the 6 cosets of that subgroup embeds the simple group PSL_2(F_9) in A_6, and the orders agree"}
+      - {of: grp.linear.psl2-f9-is-a6, slug: proof-a6-acts-on-ten-points, idea: "from the other side: A_6 acts 2-transitively on the 10 splittings of six points into two triples; identify them with the projective line over F_9"}
+      - {of: grp.linear.same-order-not-isomorphic, slug: proof-compare-element-orders, idea: "A_8 has an element of order 15, the product of a 3-cycle and a disjoint 5-cycle; the elements of PSL_3(F_4) have orders 1, 2, 3, 4, 5, 7"}
+      - {of: grp.linear.same-order-not-isomorphic, slug: proof-compare-classes-of-involutions, idea: "A_8 has two classes of elements of order 2, with cycle types 2+2 and 2+2+2+2; in PSL_3(F_4) every element of order 2 is the image of a transvection and these are all conjugate"}
+      - {of: grp.linear.s6-outer-automorphism-from-pgl2-f5, slug: proof-a-transitive-s5-is-not-a-point-stabiliser, idea: "an inner automorphism maps point stabilisers to point stabilisers; the coset action maps the transitive subgroup to a point stabiliser"}
+      - {of: grp.linear.sl2-f3-structure, slug: proof-count-elements-of-order-two, idea: "a matrix of determinant 1 with square the identity over a field of odd characteristic is I or -I; S_4 has nine elements of order 2"}
+    false_statements:
+      - {id: grp.linear.false-sl2-f3-is-s4, gist: "SL_2(F_3) is isomorphic to S_4, both having order 24 and quotient A_4 or containing A_4", witness: "SL_2(F_3) has one element of order 2 and S_4 has nine"}
+      - {id: grp.linear.false-pgl2-f9-is-s6, gist: "PGL_2(F_9) is isomorphic to S_6, since PSL_2(F_9) = A_6 has index 2 in each", witness: "PGL_2(F_9) has elements of order 8 and 10; S_6 has none"}
+      - {id: grp.linear.false-simple-groups-determined-by-order, gist: "two finite simple groups of the same order are isomorphic", witness: "PSL_3(F_4) and A_8, of order 20160, the smallest such order"}
+      - {id: grp.linear.false-sl2-f5-is-s5, gist: "SL_2(F_5), of order 120, is isomorphic to S_5", witness: "SL_2(F_5) has a single element of order 2, which is central; S_5 has trivial centre"}
+      - {id: grp.linear.false-gl2-f3-is-s4-times-c2, gist: "GL_2(F_3) is isomorphic to S_4 x C_2", witness: "GL_2(F_3) has elements of order 8, for instance the matrix with rows (0, 1), (1, 1); S_4 x C_2 has none"}
+    examples:
+      - "explicit isomorphisms for q = 2 and q = 3, with the image of each generator"
+      - "the five Sylow 2-subgroups of PSL_2(F_5) and the permutations induced by z -> z + 1 and z -> -1/z"
+      - "the three groups containing A_6 with index 2 that are relevant here: S_6, PGL_2(F_9), and a third (the Mathieu group of degree 10, named only)"
+      - "elements of each order in PSL_2(F_7) and in GL_3(F_2): 1, 21, 56, 42, 48 of orders 1, 2, 3, 4, 7"
+      - "the image of a transposition under the outer automorphism of S_6 is a product of three disjoint transpositions"
+      - "non-example: SL_2(F_3) and S_4; SL_2(F_5), S_5 and A_5 x C_2, three groups of order 120"
+    exercise_themes:
+      - "write out the isomorphisms GL_2(F_2) -> S_3 and PGL_2(F_3) -> S_4 on generators"
+      - "PGL_2(F_4) = A_5 from the five points; an explicit isomorphism PSL_2(F_4) -> PSL_2(F_5) is not asked, only existence"
+      - "PSL_2(F_5) = A_5 by three routes, each as a guided proof"
+      - "PGL_2(F_5) = S_5, and the transitive embedding of S_5 in S_6"
+      - "count the elements of each order in PSL_2(F_7) and GL_3(F_2); count Sylow subgroups of each"
+      - "PSL_2(F_7) acting on 7 points in two ways and on 8 points in one"
+      - "PSL_2(F_9) = A_6: find the icosahedral subgroup; the element orders 1, 2, 3, 4, 5 and class sizes on both sides"
+      - "non-isomorphism by invariants: SL_2(F_3) and S_4; GL_2(F_3) and S_4 x C_2; SL_2(F_5), S_5, A_5 x C_2; PGL_2(F_9) and S_6"
+      - "PSL_3(F_4) and A_8: element orders, involution classes, centre of a Sylow 2-subgroup"
+      - "the outer automorphism of S_6: cycle types exchanged, and why the same construction gives nothing for S_5 in S_6 as a point stabiliser"
+      - "true or false: PSL_2(F_8) is isomorphic to a subgroup of A_9; PSL_2(F_11) has a subgroup of index 11"
+      - "S_4 four ways: PGL_2(F_3), the affine group of F_2^2, GL_2(F_3) modulo its centre, the rotations of a cube"
+      - "A_5 as PSL_2(F_4), PSL_2(F_5), and the rotations of an icosahedron: match the conjugacy classes"
+      - "find the flaw: an argument that two simple groups of order 168 must be isomorphic because their Sylow numbers agree"
+      - "order the lines: the embedding of PSL_2(F_9) in A_6"
+      - "explore: for which q does PSL_2(F_q) have a subgroup isomorphic to A_4, to S_4, to A_5 (compute for q up to 13)"
+      - "a simple group of order 168 embeds in A_8 and in A_7 (needs the Sylow theorems)"
+      - "the orders |PSL_2(F_q)| and n!/2 coincide only for the pairs in the theorem, for q up to 100 and n up to 10"
+    techniques: [tech.identify-by-a-faithful-action, tech.compare-invariants, tech.act-on-sylow-subgroups, tech.embed-by-a-subgroup-of-small-index, tech.verify-relations-on-generators]
+
+  - slug: conjugacy-in-gl2
+    title: Conjugacy classes, tori and element orders in GL_2(F_q) and SL_2(F_q)
+    hard: true
+    assumes: [grp.linear.order-of-gl, grp.linear.centre-of-gl, grp.linear.transvections-conjugate, grp.linear.borel-subgroup, grp.linear.fixed-points-of-mobius-maps, grp.actions.class-equation, grp.actions.orbit-stabiliser, grp.actions.orbit-counting, grp.foundations.cyclic-by-counting, grp.sylow.sylow-subgroup, grp.pgroups.unique-subgroup-of-order-p, grp.zoo.gl2-f3]
+    pair: "the 8 classes of GL_2(F_3), of sizes 1, 1, 8, 8, 12, 6, 6, 6, beside the 3 classes of GL_2(F_2), of sizes 1, 3, 2"
+    statements:
+      - {id: grp.linear.conjugacy-by-characteristic-polynomial, kind: theorem, gist: "a non-scalar 2 x 2 matrix over a field is conjugate to the companion matrix of its characteristic polynomial; so two non-scalar matrices in GL_2(F) are conjugate iff they have the same trace and determinant"}
+      - {id: grp.linear.conjugacy-classes-of-gl2, kind: theorem, gist: "GL_2(F_q) has q^2 - 1 classes: q-1 central of size 1; q-1 with a repeated eigenvalue and not diagonalisable, of size q^2 - 1; (q-1)(q-2)/2 with two eigenvalues in F_q, of size q(q+1); q(q-1)/2 with no eigenvalue in F_q, of size q(q-1)"}
+      - {id: grp.linear.tori-of-gl2, kind: theorem, gist: "the centraliser of a matrix with two distinct eigenvalues in F_q is conjugate to the diagonal group, of order (q-1)^2; the centraliser of a matrix with no eigenvalue in F_q is cyclic of order q^2 - 1; their normalisers contain them with index 2"}
+      - {id: grp.linear.singer-cycle, kind: theorem, gist: "GL_n(F_q) contains a cyclic subgroup of order q^n - 1 acting regularly on the non-zero vectors: multiplication by the elements of the field with q^n elements"}
+      - {id: grp.linear.element-orders-in-gl2, kind: theorem, gist: "the order of an element of GL_2(F_q) divides q^2 - 1 or p(q-1); the exponent of GL_2(F_q) is p(q^2 - 1)"}
+      - {id: grp.linear.class-numbers-of-sl2-and-psl2, kind: theorem, gist: "the number of conjugacy classes is q+4 for SL_2(F_q) and (q+5)/2 for PSL_2(F_q) when q is odd, and q+1 for both when q is even; for PGL_2(F_q) it is q+2 when q is odd"}
+      - {id: grp.linear.partition-of-psl2, kind: theorem, gist: "with d = gcd(2, q-1), every non-identity element of PSL_2(F_q) lies in exactly one conjugate of exactly one of three subgroups: one of order q, a cyclic one of order (q-1)/d, a cyclic one of order (q+1)/d"}
+      - {id: grp.linear.sylow-subgroups-of-sl2, kind: theorem, gist: "in SL_2(F_q): the Sylow p-subgroups are the q+1 conjugates of the group of matrices x_12(a), elementary abelian of order q; for an odd prime r other than p they are cyclic; for q odd the Sylow 2-subgroups are generalised quaternion, and those of PSL_2(F_q) are dihedral"}
+    proofs:
+      - {of: grp.linear.conjugacy-by-characteristic-polynomial, slug: proof-a-vector-that-is-not-an-eigenvector, idea: "a non-scalar matrix A has a vector v with v, Av independent; in that basis A is the companion matrix"}
+      - {of: grp.linear.conjugacy-by-characteristic-polynomial, slug: proof-sort-by-eigenvalues-over-an-extension, idea: "treat separately two eigenvalues in F, one repeated eigenvalue, and a pair of conjugate eigenvalues in a quadratic extension, giving a normal form in each case"}
+      - {of: grp.linear.conjugacy-classes-of-gl2, slug: proof-count-polynomials-and-centralisers, idea: "classes of non-scalar matrices correspond to monic quadratics with non-zero constant term, sorted by their roots; the size of each class is the index of a centraliser computed from the normal form"}
+      - {of: grp.linear.singer-cycle, slug: proof-multiplication-in-the-extension-field, idea: "the field with q^n elements is an n-dimensional space over F_q and its multiplicative group is cyclic"}
+      - {of: grp.linear.partition-of-psl2, slug: proof-each-element-is-unipotent-split-or-non-split, idea: "an element is represented by a matrix with a repeated eigenvalue, two eigenvalues in F_q or none, and its centraliser picks out the subgroup; the three families then account for all q(q^2-1)/d elements"}
+      - {of: grp.linear.sylow-subgroups-of-sl2, slug: proof-a-single-involution-forces-quaternion, idea: "for q odd, -I is the only element of order 2 in SL_2(F_q); a 2-group with one element of order 2 is cyclic or generalised quaternion, and the Sylow 2-subgroup is not cyclic because it maps onto a non-cyclic subgroup of PSL_2"}
+      - {of: grp.linear.element-orders-in-gl2, slug: proof-read-orders-off-the-normal-forms, idea: "diagonalisable over F_q: order divides q-1; over the quadratic extension: divides q^2-1; a scalar times a transvection: divides p(q-1)"}
+    false_statements:
+      - {id: grp.linear.false-same-characteristic-polynomial-conjugate, gist: "two matrices in GL_2(F) with the same characteristic polynomial are conjugate", witness: "I and x_12(1), already over F_2"}
+      - {id: grp.linear.false-same-trace-conjugate-in-sl2, gist: "two non-central elements of SL_2(F_q) with the same trace are conjugate in SL_2(F_q)", witness: "x_12(1) and x_12(-1) in SL_2(F_3), both of trace 2; for traces other than 2 and -2 the statement is true"}
+      - {id: grp.linear.false-order-divides-q-squared-minus-one, gist: "every element of GL_2(F_q) has order dividing q^2 - 1", witness: "x_12(1) in GL_2(F_2) has order 2"}
+      - {id: grp.linear.false-sylow-2-of-sl2-dihedral, gist: "the Sylow 2-subgroups of SL_2(F_q), q odd, are dihedral", witness: "SL_2(F_3): the Sylow 2-subgroup is Q_8"}
+      - {id: grp.linear.false-diagonalisable-over-an-extension, gist: "every element of GL_2(F_q) is diagonalisable over the field with q^2 elements", witness: "x_12(1)"}
+    examples:
+      - "class tables of GL_2(F_2), GL_2(F_3), GL_2(F_4), GL_2(F_5) with representatives, centraliser orders and class sizes"
+      - "an element of order 8 in GL_2(F_3) and of order 24 in GL_2(F_5); an element of order 7 in GL_3(F_2)"
+      - "the Sylow 2-subgroup of GL_2(F_3) is semidihedral of order 16, that of SL_2(F_3) is Q_8, that of PGL_2(F_3) is D_4"
+      - "classes of SL_2(F_5): 9 of them; of PSL_2(F_5): 5; of PSL_2(F_7): 6"
+      - "the count 1 + (q^2 - 1) + q(q+1)(q-3)/4 + q(q-1)^2/4 = q(q^2-1)/2 for q odd"
+      - "non-example: I and x_12(1) share a characteristic polynomial and are not conjugate"
+    exercise_themes:
+      - "list the conjugacy classes of GL_2(F_q) for q = 2, 3, 4, 5 with representatives and sizes; check the class equation"
+      - "centralisers of each type of element in GL_2(F_q) and in SL_2(F_q)"
+      - "number of elements of each order in GL_2(F_3), SL_2(F_3), SL_2(F_5), PSL_2(F_7)"
+      - "classes of SL_2(F_q): which classes of GL_2(F_q) inside SL_2(F_q) split in two"
+      - "the number of classes of PGL_2(F_q) and PSL_2(F_q), verified for q up to 9 against S_4, A_4, A_5, S_5, A_6"
+      - "a Singer cycle in GL_2(F_3), GL_2(F_5), GL_3(F_2): find a generator; its normaliser"
+      - "orders of elements and the exponent of GL_2(F_q), SL_2(F_q), PSL_2(F_q)"
+      - "Sylow subgroups of GL_2(F_q) and SL_2(F_q) for each prime: structure and number, for q = 3, 5, 7 (needs the Sylow theorems)"
+      - "the number of commuting pairs in GL_2(F_q) is (q^2 - 1) times the order (needs orbit counting)"
+      - "involutions: their number and classes in GL_2(F_q), SL_2(F_q), PGL_2(F_q), PSL_2(F_q)"
+      - "the partition of PSL_2(F_q) into conjugates of three subgroups, with the count, for q = 5, 7, 8, 9"
+      - "true or false: an element of SL_2(F_q) is conjugate to its inverse; every element of PSL_2(F_q) of order p lies in a unique Sylow p-subgroup"
+      - "subgroups of SL_2(F_q) of orders q(q-1), 2(q-1), 2(q+1) and what they stabilise"
+      - "find the flaw: a class count that treats the pairs of eigenvalues as ordered"
+      - "order the lines: the companion matrix argument"
+      - "explore: the conjugacy classes of GL_3(F_2) by rational canonical form, with sizes 1, 21, 56, 42, 24, 24"
+      - "a 2-group with a single element of order 2 inside SL_2(F_q): which generalised quaternion group, in terms of the 2-part of q^2 - 1"
+      - "every matrix in SL_2(F_q) is a commutator of two matrices in GL_2(F_q): explore for q = 3, 5"
+    techniques: [tech.normal-form-by-a-cyclic-vector, tech.orbit-stabiliser-count, tech.count-two-ways, tech.pass-to-an-extension-field, tech.partition-a-group-and-count, tech.compare-invariants]
+
 # __MORE__

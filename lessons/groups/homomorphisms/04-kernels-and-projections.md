@@ -18,8 +18,20 @@ assumes:
     reason: "The solution of Exercise 8 uses that a subgroup of index 2 is normal."
   - id: grp.cosets.lagrange
     reason: "The solutions of Exercises 3 and 13 use that the order of a subgroup of a finite group divides the order of the group."
+  - id: grp.foundations.subgroups-of-cyclic
+    reason: "The example of reduction modulo 12 and Exercises 1 and 14 use that the subgroups of Z are the sets dZ and that a cyclic group of order n has exactly one subgroup of each order dividing n."
+  - id: grp.foundations.even-order-involution
+    reason: "Part (c) of Exercise 3 uses that a group of even order has an element of order 2, to show that every non-trivial subgroup of Q_8 contains -1."
+  - id: grp.cosets.normaliser
+    reason: "Exercise 9 compares the normaliser of a subgroup of H with the normaliser of its preimage."
+  - id: grp.cosets.abelian-all-normal
+    reason: "Exercise 11 uses that every subgroup of an abelian group is normal."
+  - id: grp.permutations.sign
+    reason: "A forward reference, used only as a concrete homomorphism: the example of the sign on S_3, the witnesses of two false statements and Exercises 6, 8, 10 and 15 use that the sign is a surjective homomorphism onto {1, -1} with kernel A_n."
+  - id: grp.products.direct-product
+    reason: "A forward reference, used only as a concrete group: part (a) of Exercise 12 maps into G/M x G/N with the product taken coordinate by coordinate."
   - id: grp.zoo.d4
-    reason: "The opening pair, Exercises 2, 8 and 13 and two witnesses use D_4 with its ten subgroups."
+    reason: "The opening pair and Exercises 2, 8, 13 and 15 use D_4 with its ten subgroups."
   - id: grp.zoo.s3
     reason: "Most witnesses to false statements live in S_3."
   - id: grp.zoo.v4
@@ -99,6 +111,7 @@ is a surjective homomorphism, and $\ker \pi = N$. Its fibre over the coset $aN$,
 
 1. The kernel of every homomorphism $f : G \to H$ is a normal subgroup of $G$.
 2. Every normal subgroup $N$ of $G$ is the kernel of a homomorphism defined on $G$, namely the projection $\pi : G \to G/N$.
+3. Every fibre of a homomorphism $f : G \to H$ is a coset of its kernel $K$, on either side: for $a, x \in G$, $\ f(x) = f(a)$ if and only if $x \in aK$, if and only if $x \in Ka$. So $f^{-1}(\lbrace f(a) \rbrace) = aK = Ka$.
 
 So a subgroup of $G$ is normal if and only if it is the kernel of some homomorphism from $G$ to some group.
 

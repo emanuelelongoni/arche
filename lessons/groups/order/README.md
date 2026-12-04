@@ -6,10 +6,10 @@ This cluster is background for the rest of the group-theory library: every lesso
 
 ## Default route
 
-1. `01-sets-families-multisets.md`: Sets, maps, families, multisets and relations (not yet written)
-2. `02-equivalence-and-partition.md`: Equivalence relations and partitions (not yet written)
-3. `03-well-defined-map.md`: Maps on classes, well-definedness and the quotient set (not yet written)
-4. `04-poset.md`: Partially ordered sets, maximal against greatest, bounds (not yet written)
+1. `01-sets-families-multisets.md`: Sets, maps, families, multisets and relations
+2. `02-equivalence-and-partition.md`: Equivalence relations and partitions
+3. `03-well-defined-map.md`: Maps on classes, well-definedness and the quotient set
+4. `04-poset.md`: Partially ordered sets, maximal against greatest, bounds
 5. `05-order-isomorphism.md`: Order-preserving maps and order isomorphisms (not yet written)
 6. `06-chains-and-antichains.md`: Chains, antichains and the chain conditions (not yet written)
 7. `07-zorn.md`: Zorn's lemma and how to use it (not yet written)
@@ -21,10 +21,10 @@ This cluster is background for the rest of the group-theory library: every lesso
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units | Attacks |
 |---|---|---|---|---|---|
-| 01-sets-families-multisets.md | not written | | | | |
-| 02-equivalence-and-partition.md | not written | | | | |
-| 03-well-defined-map.md | not written | | | | |
-| 04-poset.md | not written | | | | |
+| 01-sets-families-multisets.md | 21 | 0 | 0 | 0 | none yet |
+| 02-equivalence-and-partition.md | 19 | 0 | 0 | 0 | none yet |
+| 03-well-defined-map.md | 0 | 0 | 0 | 0 | none yet |
+| 04-poset.md | 17 | 0 | 0 | 0 | none yet |
 | 05-order-isomorphism.md | not written | | | | |
 | 06-chains-and-antichains.md | not written | | | | |
 | 07-zorn.md | not written | | | | |

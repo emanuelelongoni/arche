@@ -1,9 +1,46 @@
-# Proposals from the grp.order cluster to the orchestrating session.
-techniques: []
+techniques:
+- id: tech.chase-one-element
+  name: Chase one element
+  move: Prove an equality or inclusion of sets built by operations by following one arbitrary element through the definitions.
+  instances:
+  - grp.order.image-and-preimage
+  - x.grp.order.sets-families-multisets.03
+  - x.grp.order.sets-families-multisets.15
+  near:
+  - tech.double-inclusion
+- id: tech.count-by-fibres
+  name: Count by fibres
+  move: The size of a finite domain is the sum over the image of the sizes of the fibres of a map.
+  instances:
+  - x.grp.order.sets-families-multisets.06
+  - x.grp.order.sets-families-multisets.08
+  near:
+  - tech.fibres-are-cosets
+  - tech.count-two-ways
+- id: tech.sort-to-a-canonical-form
+  name: Sort to a canonical form
+  move: Decide whether two objects are equivalent by computing a unique representative of each class and comparing the representatives.
+  instances:
+  - grp.order.multiset-as-orbit
+  - grp.order.eg-cycle-types-of-s4
+  - x.grp.order.sets-families-multisets.07
+  near: []
+- id: tech.keep-the-multiplicities
+  name: Keep the multiplicities
+  move: When a list of data (cycle lengths, element orders, factor orders) is to be compared, record it as a multiset, not as a set, so that repetition is not lost.
+  instances:
+  - grp.order.false-set-of-cycle-lengths
+  - x.grp.order.sets-families-multisets.12
+  - x.grp.order.sets-families-multisets.20
+  near: []
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
 requests:
-  - what: "lessons/blueprint/grp.order.yaml was still being written when this session started (10 lessons, without the anchors grp.order.subgroup-lattice and grp.order.modular-lattice). The session follows it as far as it goes and plans any missing lessons itself, recording the difference in README.md."
-    to: orchestrator
+- what: lessons/blueprint/grp.order.yaml was still being written when this session started (10 lessons, without the anchors grp.order.subgroup-lattice and grp.order.modular-lattice). The session follows
+    it as far as it goes and plans any missing lessons itself, recording the difference in README.md.
+  to: orchestrator
+- what: The blueprint grp.order.yaml names techniques that are not in lessons/techniques/registry.yaml. Those this cluster uses are proposed here under techniques. tech.injective-iff-surjective-on-finite-sets
+    is proposed to be folded into tech.compare-sizes-to-force-equality rather than added.
+  to: orchestrator
 notes: []

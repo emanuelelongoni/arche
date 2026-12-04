@@ -463,7 +463,7 @@ Case 2 of the opening pair is not a safe witness. There the image $\mathbb{T}$ i
 <!-- unit: kind=false-statement id=grp.homs.false-quotient-embeds check=script -->
 **False: "a quotient $G/N$ is isomorphic to a subgroup of $G$."**
 
-*Why it is tempting.* Pick one element from each coset; the chosen elements are in bijection with $G/N$, and they multiply "like the cosets do". For every cyclic group, for $S_3$, and for $D_4$ the statement is true.
+*Why it is tempting.* Pick one element from each coset; the chosen elements are in bijection with $G/N$, and they multiply "like the cosets do". For every finite cyclic group, for $S_3$, and for $D_4$ the statement is true.
 
 *Witness.* Let $G = Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ ([[grp.zoo.q8]]) and $N = Z(Q_8) = \lbrace 1, -1 \rbrace$. The quotient has four elements, and the square of each is the identity coset, because $i^2 = j^2 = k^2 = -1 \in N$. So $Q_8/N \cong V_4$. But $Q_8$ has exactly one element of order $2$, namely $-1$, while $V_4$ has three; so no subgroup of $Q_8$ is isomorphic to $V_4$ ([[tech.distinguish-by-an-invariant]]). No group of order less than $8$ is a witness, and among the five groups of order $8$ only $Q_8$ is: the check script compares the quotients and the subgroups of every group in the lists of [[grp.classification.order-up-to-7]] and [[grp.classification.order-8]] ([[tech.search-the-small-groups-first]]). An infinite witness: $\mathbb{Z}/2\mathbb{Z}$ has an element of order $2$ and $\mathbb{Z}$ has none, since $2x = 0$ forces $x = 0$.
 
@@ -935,6 +935,8 @@ No finite group will do: for finite $G$, $\lvert G/N \rvert = \lvert G \rvert / 
 
 Other examples: $\mathbb{C}^{\times}$ with the same map and kernel; $\mathbb{Q}/\mathbb{Z}$ with $x + \mathbb{Z} \mapsto 2x + \mathbb{Z}$, whose kernel is the two classes of $0$ and $\tfrac12$; the group of all sequences of integers under addition, with the map that deletes the first term, whose kernel is the set of sequences that are zero after the first term.
 
+A further fact, quoted here and not proved: $\mathbb{T}$ and $\mathbb{C}^{\times}$ are isomorphic as abstract groups, although $\mathbb{T}$ is a proper subgroup of $\mathbb{C}^{\times}$. Both are divisible abelian groups; in each, the elements of finite order are the roots of unity, a copy of $\mathbb{Q}/\mathbb{Z}$; and in each, the quotient by the elements of finite order is a vector space over $\mathbb{Q}$ of dimension equal to the cardinality of $\mathbb{R}$. The structure theorem for divisible abelian groups ([[grp.abelian.divisible-group]]) says that these data determine the group up to isomorphism, and its proof chooses a basis of a vector space over $\mathbb{Q}$, so no formula for the isomorphism is offered. So Case 2 of the opening pair is in fact no witness for [[grp.homs.false-quotient-is-codomain]].
+
 **Techniques.** [[tech.identify-a-quotient-by-a-surjection]], [[tech.test-against-infinite-groups]].
 
 **Where else.** A surjective homomorphism from a group to itself that is not injective is the mirror image of an injective one that is not surjective, such as $x \mapsto 2x$ on $\mathbb{Z}$; for finite groups neither exists ([[grp.order.finite-injective-iff-surjective]]). The companion statement for subgroups is [[grp.foundations.false-not-isomorphic-to-proper-subgroup]]. The groups $\mathbb{T}$ and $\mathbb{Q}/\mathbb{Z}$ are described in [[grp.zoo.circle]] and [[grp.zoo.q-and-q-mod-z]].
@@ -1005,7 +1007,7 @@ By [[grp.homs.first-isomorphism]], $G/N_{a,b} \cong \mathbb{Z} \times \mathbb{Z}
 
 **[[tech.show-normal-as-a-kernel]]: a subgroup is normal if it is the kernel of a homomorphism.** Used here for $N_1 \times N_2$ in the first proof of [[grp.homs.quotient-of-product]] and for $SL_n(\mathbb{R})$ in Exercise 1. Where else: [[grp.homs.kernel-normal]]; [[grp.permutations.alternating-group]]; the core of a subgroup as the kernel of the action on its cosets ([[grp.actions.coset-action]]).
 
-**[[tech.squeeze-by-coprime-divisibility]]: a number dividing two coprime numbers is $1$.** Used here in statement 4 of [[grp.homs.order-of-image]] and in Exercise 12. Where else: [[grp.cosets.coprime-orders-meet-trivially]]; [[grp.products.coprime-normal-subgroups]].
+**[[tech.squeeze-by-coprime-divisibility]]: a number dividing two coprime numbers is $1$.** Used here in statement 4 of [[grp.homs.order-of-image]] and in Exercise 12. Where else: an element whose order is coprime to $[G:N]$ lies in $N$ ([[grp.permutations.orders-in-a-quotient]]); a normal subgroup of order coprime to its index is the only subgroup of its order ([[grp.cosets.normal-coprime-index-unique]]); [[grp.products.coprime-normal-subgroups]].
 
 **[[tech.compare-sizes-to-force-equality]]: between finite sets of equal size, an inclusion or a surjection is already a bijection.** Used here in Exercises 10 and 12. Where else: [[grp.order.finite-injective-iff-surjective]]; [[grp.foundations.finite-subgroup-test]].
 

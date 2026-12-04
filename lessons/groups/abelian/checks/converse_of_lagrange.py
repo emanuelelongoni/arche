@@ -216,6 +216,11 @@ C2C6.check_group_axioms()
 subs_c2c6 = C2C6.subgroups()
 assert subgroup_orders(C2C6, subs_c2c6) == {1: 1, 2: 3, 3: 1, 4: 1, 6: 3, 12: 1}
 assert len(subs_c2c6) == 10
+by_order = {}
+for x in range(C2C6.n):
+    by_order.setdefault(C2C6.order(x), set()).add(C2C6.el[x])
+assert by_order == {1: {(0, 0)}, 2: {(1, 0), (0, 3), (1, 3)}, 3: {(0, 2), (0, 4)},
+                    6: {(0, 1), (0, 5), (1, 1), (1, 2), (1, 4), (1, 5)}}
 g = C2C6.gen
 a, b = (1, 0), (0, 1)
 
@@ -333,6 +338,8 @@ done("grp.abelian.cauchy-abelian (all abelian groups of order at most 32)")
 
 C4C6 = cyclic_product((4, 6), "C4xC6")
 g = C4C6.gen
+assert {C4C6.el[x] for x in range(C4C6.n) if C4C6.order(x) == 2} == {(2, 0), (0, 3), (2, 3)}
+assert all(L == g((1, 0), (0, 3)) for L in C4C6.subgroups() if len(L) == 8)
 L1 = g((2, 0))
 L2 = g((2, 0), (0, 3))
 L3 = g((1, 0), (0, 3))

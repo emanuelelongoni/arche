@@ -3,7 +3,7 @@
 
 Usage:
   python3 tools/check_lessons.py                     # errors and warnings; exit 1 on errors
-  python3 tools/check_lessons.py --run-checks        # also run every lessons/groups/*/checks/*.py
+  python3 tools/check_lessons.py --run-checks        # also run every checks/*.py (clusters and techniques)
   python3 tools/check_lessons.py --cluster actions   # report on one cluster directory only
   python3 tools/check_lessons.py --report            # also print a table per cluster
   python3 tools/check_lessons.py --strict            # warnings count as errors
@@ -774,10 +774,12 @@ def check_maths(lib: Library, lessons: list[Lesson]) -> int:
     return len(items)
 
 
-def run_check_scripts(lib: Library, dirs: list[str]) -> int:
+def run_check_scripts(lib: Library, dirs: list[str], run_techniques: bool = False) -> int:
     ran = 0
-    for name in dirs:
-        d = lib.dir / "groups" / name
+    places = [(name, lib.dir / "groups" / name) for name in dirs]
+    if run_techniques:
+        places.append(("techniques", lib.dir / "techniques"))
+    for name, d in places:
         for script in sorted(d.glob("checks/*.py")):
             ran += 1
             rel = lib.rel(script)
@@ -855,7 +857,7 @@ def main(argv=None) -> int:
         dirs = [cluster] if (groups / cluster).is_dir() else []
 
     formulas = 0 if args.no_math else check_maths(lib, lessons + tech_lessons)
-    scripts = run_check_scripts(lib, dirs) if args.run_checks else 0
+    scripts = run_check_scripts(lib, dirs, run_techniques=not args.cluster) if args.run_checks else 0
 
     shown = log.shown(cluster)
     for m in shown:

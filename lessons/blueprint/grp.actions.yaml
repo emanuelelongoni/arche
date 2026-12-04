@@ -1,0 +1,796 @@
+# Blueprint of the cluster grp.actions.
+#
+# No lesson here assumes anything from lessons 12 to 15 of grp.permutations (small index,
+# transitive and primitive groups, automorphisms of S_n), which themselves assume this
+# cluster. Conventions as in FORMAT.md: actions are left actions, D_n has order 2n.
+
+cluster: grp.actions
+title: Group actions
+route:
+
+  - slug: actions
+    title: "Group actions: two definitions and a gallery"
+    hard: false
+    assumes: [grp.foundations.group, grp.foundations.subgroup, grp.homs.homomorphism, grp.homs.kernel-normal, grp.permutations.cayley]
+    pair: "The symmetry group of a square moving the four vertices, and the same group moving the two diagonals: each symmetry gives a permutation of four things and a permutation of two things. What rules do both assignments obey?"
+    statements:
+      - {id: grp.actions.action, kind: definition, gist: "a left action of G on X is a map G x X -> X, (g,x) -> g.x, with e.x = x and g.(h.x) = (gh).x; equivalently, a homomorphism G -> Sym(X)"}
+      - {id: grp.actions.two-forms-agree, kind: theorem, gist: "g -> (x -> g.x) turns an action into a homomorphism G -> Sym(X), rho -> (g.x = rho(g)(x)) turns a homomorphism into an action, and the two constructions are inverse"}
+      - {id: grp.actions.right-action, kind: definition, gist: "a right action satisfies (x.g).h = x.(gh); g.x = x.g^-1 turns a right action into a left action"}
+      - {id: grp.actions.kernel-of-action, kind: definition, gist: "the kernel of an action is the set of g with g.x = x for all x, a normal subgroup; the action is faithful if the kernel is trivial"}
+      - {id: grp.actions.invariant-subset, kind: definition, gist: "a subset Y of X is invariant if g.y lies in Y for all g and y; then G acts on Y; a point x is fixed if g.x = x for all g"}
+      - {id: grp.actions.induced-actions, kind: theorem, gist: "an action of G on X induces actions on the subsets of X, on the k-element subsets, on the k-tuples, and on the functions X -> Y by (g.f)(x) = f(g^-1.x)"}
+      - {id: grp.actions.pull-back-and-quotient, kind: theorem, gist: "an action of G restricts along any homomorphism H -> G, in particular to subgroups; if a normal subgroup N acts trivially then G/N acts, and G modulo the kernel acts faithfully"}
+    proofs:
+      - {of: grp.actions.two-forms-agree, slug: proof-unwind-both-definitions, idea: "the axiom e.x = x with g.(g^-1.x) = x makes each x -> g.x a bijection, and the axiom g.(h.x) = (gh).x is the homomorphism property read pointwise"}
+      - {of: grp.actions.induced-actions, slug: proof-check-the-two-axioms, idea: "each induced formula is checked on e and on a product; for functions the inverse is what makes the order of g and h come out right"}
+      - {of: grp.actions.pull-back-and-quotient, slug: proof-compose-homomorphisms, idea: "in the homomorphism form restriction is composition with H -> G, and passing to G/N is the universal property of the quotient"}
+    false_statements:
+      - {id: grp.actions.false-right-multiplication-is-a-left-action, gist: "g.x = xg defines a left action of G on itself", witness: "in S_3, g.(h.x) = xhg while (gh).x = xgh; any non-abelian group is a witness and S_3 is the smallest"}
+      - {id: grp.actions.false-functions-without-the-inverse, gist: "(g.f)(x) = f(g.x) defines a left action of G on the functions on X", witness: "S_3 acting on functions on {1,2,3}: the formula gives g.(h.f) = (hg).f, which differs from (gh).f for g = (1 2), h = (2 3) and f the indicator of 1"}
+      - {id: grp.actions.false-an-action-embeds-the-group, gist: "if G acts on X then G is isomorphic to a subgroup of Sym(X)", witness: "the symmetry group of a square acting on the two diagonals has a kernel of order 4; the smallest witness is a group of order 2 acting trivially on one point"}
+      - {id: grp.actions.false-every-subset-inherits-the-action, gist: "if G acts on X then G acts on every subset of X by the same formula", witness: "the group of order 2 exchanging 1 and 2 does not map the subset {1} to itself"}
+      - {id: grp.actions.false-compatibility-alone-suffices, gist: "a map G x X -> X with g.(h.x) = (gh).x is an action", witness: "g.x = x_0 for a fixed point x_0 of a set with two points satisfies compatibility but not e.x = x"}
+    examples:
+      - "the symmetries of a square acting on vertices, on edges, on diagonals, and on the two lines joining midpoints of opposite edges"
+      - "S_n acting on {1,...,n}, on 2-element subsets, and on polynomials in n variables"
+      - "GL_2(R) acting on the plane, on the lines through the origin, and on 2 x 2 matrices by conjugation"
+      - "an action of Z is one bijection and its powers; an action of C_n is a bijection whose n-th power is the identity"
+      - "a group acting on itself in three ways: g.x = gx, g.x = x g^-1, g.x = g x g^-1"
+      - "the real numbers acting on the plane by t.v = rotation of v through the angle t, with kernel the multiples of a full turn"
+      - "non-example: n.x = nx is not an action of the additive group Z on Z, since 0.x is not x"
+    exercise_themes:
+      - "decide which of g.x = gx, xg, x g^-1, g^-1 x, g x g^-1, g^-1 x g, g x g define left actions of G on itself, with proof or a witness"
+      - "translate an action into a homomorphism: the permutations of the vertices and of the diagonals given by each symmetry of a square"
+      - "compute kernels and decide which actions in a list are faithful"
+      - "actions of Z and of C_n: count the actions of C_2 on a 3-element set and of C_3 on a 4-element set"
+      - "count the homomorphisms S_3 -> S_3 and say which actions of S_3 on {1,2,3} they give"
+      - "turn a right action into a left action; show that (g.f)(x) = f(g^-1.x) is a left action on functions"
+      - "induced actions on subsets, pairs and functions: verify the axioms and compute one orbit in each"
+      - "true or false: statements on actions, kernels and invariant subsets"
+      - "linear actions: GL_n(F) on vectors, on lines, on subspaces of a given dimension, on matrices by conjugation and by A -> P A P^T"
+      - "find the invariant subsets and the fixed points of given actions"
+      - "show that each of the two axioms is needed, by maps satisfying one and not the other"
+      - "restrict an action to a subgroup and pull it back along a homomorphism; an action of G/N as an action of G (uses grp.homs.quotient-universal-property)"
+      - "product actions: G on X x Y and on the disjoint union of X and Y"
+      - "all actions of a given group on a set with one or two points; a group of odd order acts trivially on a 2-element set (uses grp.cosets.lagrange)"
+      - "which of the three actions of G on itself are by automorphisms (uses grp.homs.inner-automorphisms)"
+      - "Cayley's theorem restated as: left multiplication is a faithful action (uses grp.permutations.cayley)"
+      - "S_n acting on polynomials: the polynomials fixed by every permutation, and the stabiliser of x_1 + x_2 and of x_1 x_2 + x_3 x_4"
+    techniques: [tech.let-the-group-act, tech.build-an-action-to-get-a-homomorphism, tech.well-definedness-check, tech.transport-of-structure]
+
+  - slug: orbit-stabiliser
+    title: "Orbits, stabilisers and the orbit-stabiliser theorem"
+    hard: false
+    assumes: [grp.cosets.lagrange, grp.cosets.coset, grp.cosets.index, grp.foundations.subgroup, grp.actions.action]
+    pair: "The rotation group of a cube acting on its 6 faces and on its 8 vertices, and the symmetry group of a square acting on its 4 vertices and on its 2 diagonals: in each case multiply the size of an orbit by the number of group elements fixing one of its members."
+    statements:
+      - {id: grp.actions.orbit, kind: theorem, gist: "the orbit of x is G.x = {g.x : g in G}; 'y = g.x for some g' is an equivalence relation, so the orbits partition X"}
+      - {id: grp.actions.stabiliser, kind: theorem, gist: "the stabiliser G_x = {g in G : g.x = x} is a subgroup of G"}
+      - {id: grp.actions.orbit-stabiliser, kind: theorem, gist: "g G_x -> g.x is a well defined bijection from the left cosets of G_x to the orbit of x; so |G.x| = [G : G_x], and |G| = |G.x| |G_x| when G is finite"}
+      - {id: grp.actions.stabilisers-conjugate, kind: theorem, gist: "G_(g.x) = g G_x g^-1: stabilisers of points in one orbit are conjugate"}
+    proofs:
+      - {of: grp.actions.orbit, slug: proof-equivalence-relation, idea: "reflexive by e, symmetric by inverses, transitive by products: the three group axioms give the three properties"}
+      - {of: grp.actions.stabiliser, slug: proof-subgroup-test, idea: "e fixes x; if g and h fix x then so do gh and g^-1, by the two action axioms"}
+      - {of: grp.actions.orbit-stabiliser, slug: proof-coset-bijection, idea: "g.x = h.x iff g^-1 h fixes x iff g G_x = h G_x: one chain of equivalences gives well defined and injective, and onto is the definition of the orbit"}
+      - {of: grp.actions.orbit-stabiliser, slug: proof-fibres-of-orbit-map, idea: "the map G -> G.x, g -> g.x, is onto and the fibre over g.x is the coset g G_x; for finite G every fibre has |G_x| elements, so |G| = |G.x| |G_x|"}
+      - {of: grp.actions.stabilisers-conjugate, slug: proof-chase-the-definition, idea: "h fixes g.x iff g^-1 h g fixes x"}
+    false_statements:
+      - {id: grp.actions.false-orbits-have-equal-size, gist: "all orbits of an action have the same size", witness: "the group of order 2 generated by (1 2) acting on {1,2,3} has orbits {1,2} and {3}"}
+      - {id: grp.actions.false-orbit-size-divides-size-of-set, gist: "the size of an orbit divides |X|", witness: "the same action: an orbit of size 2 in a set of size 3; orbit sizes divide |G|, not |X|"}
+      - {id: grp.actions.false-same-orbit-same-stabiliser, gist: "two points in the same orbit have the same stabiliser", witness: "S_3 on {1,2,3}: the stabilisers of 1 and 2 are generated by (2 3) and (1 3); S_3 is the smallest group with a subgroup that is not normal"}
+      - {id: grp.actions.false-equal-orbits-conjugate-stabilisers, gist: "two points whose orbits have the same size have conjugate stabilisers", witness: "the Klein four-group {e, (1 2), (3 4), (1 2)(3 4)} on {1,2,3,4}: the stabilisers of 1 and 3 are generated by (3 4) and (1 2)"}
+    examples:
+      - "the cube: 6 faces x 4, 8 vertices x 3, 12 edges x 2, each giving 24 rotations"
+      - "the square: 4 vertices x 2 and 2 diagonals x 4, each giving 8 symmetries"
+      - "S_n on {1,...,n}: one orbit of size n with stabiliser S_(n-1), so n! = n (n-1)!"
+      - "G acting on the left cosets of H: one orbit of size [G:H] with stabiliser H at the coset H, which recovers Lagrange's theorem"
+      - "conjugation: the orbit of x is its conjugacy class and the stabiliser its centraliser"
+      - "GL_2 over the field of p elements on the non-zero vectors: one orbit of size p^2 - 1 with stabiliser of order p^2 - p"
+      - "infinite groups: Z translating the real line has infinite orbits and trivial stabilisers; the rotations of the plane about the origin have circles and one point as orbits"
+      - "non-example: for the action on {1,2,3} of the group generated by (1 2), |G| is not |X| divided by anything: the formula is per orbit"
+    exercise_themes:
+      - "compute all orbits and stabilisers for explicit permutation groups on small sets"
+      - "find the order of a symmetry group as orbit times stabiliser: tetrahedron, cube, octahedron, dodecahedron, prisms, a regular n-gon in the plane and in space"
+      - "given two of |G|, an orbit size and a stabiliser order, find the third; check the theorem in listed cases"
+      - "stabilisers along an orbit: compute two of them and an element conjugating one to the other"
+      - "true or false: the near misses listed above"
+      - "possible orbit sizes: a group of order 55 acting on 39 points fixes a point; a group of order 35 acting on 19 points need not"
+      - "the theorem by each route: order the lines of the coset bijection proof; supply the step on fibres; find the flaw in a proof that never checks g G_x -> g.x is well defined"
+      - "infinite groups: the statement |G.x| = [G : G_x] for Z acting on Z/n and for rotations acting on a sphere"
+      - "counting by orbit and stabiliser: the number of k-element subsets of an n-set; the number of ordered bases of a 2-dimensional space over the field of p elements (grp.linear.order-of-gl)"
+      - "deduce Lagrange's theorem from orbit-stabiliser in two ways: H acting on G by multiplication, and G acting on the cosets of H"
+      - "setwise against pointwise stabilisers: for {1,2} in S_4 they have orders 4 and 2"
+      - "if |G| is a power of a prime p, every orbit has p-power size"
+      - "the stabiliser of a pair of points is the intersection of two stabilisers; a faithful group on n points in which the stabiliser of some b points is trivial has order at most n^b"
+      - "orbits of a subgroup: a G-orbit splits into H-orbits whose sizes divide |H|; an element of prime order p acting on a set of size not divisible by p fixes a point"
+      - "the size of HK from H acting on the cosets of K (uses grp.cosets.product-formula)"
+      - "the symmetries of the Petersen graph number at most 10 x 3 x 2 x 2, by stabilising a vertex, then a neighbour, and so on"
+      - "explore: the orbits of GL_2 over the field of 2 elements on vectors and on pairs of vectors, compared with S_3 on three points"
+    techniques: [tech.let-the-group-act, tech.fibres-are-cosets, tech.count-by-orbit-stabiliser, tech.well-definedness-check]
+
+  - slug: kinds-of-action
+    title: "Faithful, free, transitive and regular actions"
+    hard: false
+    assumes: [grp.actions.action, grp.actions.kernel-of-action, grp.actions.orbit, grp.actions.stabiliser, grp.actions.orbit-stabiliser, grp.actions.stabilisers-conjugate, grp.cosets.normal-subgroup, grp.cosets.core, grp.cosets.lagrange, grp.homs.first-isomorphism]
+    pair: "S_3 acting on the three points 1, 2, 3 and S_3 acting on its own six elements by left multiplication: in each, can any point be moved to any other, and in how many ways?"
+    statements:
+      - {id: grp.actions.transitive-action, kind: definition, gist: "an action on a non-empty set is transitive if it has a single orbit: for all x, y some g has g.x = y"}
+      - {id: grp.actions.free-action, kind: definition, gist: "an action is free if every stabiliser is trivial: g.x = x for some x forces g = e"}
+      - {id: grp.actions.regular-action, kind: definition, gist: "an action is regular if it is transitive and free: for all x, y exactly one g has g.x = y"}
+      - {id: grp.actions.kernel-is-intersection-of-stabilisers, kind: theorem, gist: "the kernel of an action is the intersection of all the stabilisers; for a transitive action it is the core of any one stabiliser, the intersection of its conjugates"}
+      - {id: grp.actions.free-orbits, kind: theorem, gist: "if a finite group G acts freely on a finite set X then every orbit has |G| elements and |G| divides |X|"}
+      - {id: grp.actions.regular-is-the-group-itself, kind: theorem, gist: "for a regular action and a chosen base point x_0, g -> g.x_0 is a bijection G -> X that carries left multiplication on G to the action on X"}
+      - {id: grp.actions.abelian-transitive-faithful-is-regular, kind: theorem, gist: "a faithful transitive action of an abelian group is regular"}
+    proofs:
+      - {of: grp.actions.kernel-is-intersection-of-stabilisers, slug: proof-unwind-then-conjugate, idea: "g acts trivially iff it lies in every stabiliser; in a transitive action the stabilisers are the conjugates of one of them"}
+      - {of: grp.actions.free-orbits, slug: proof-orbit-stabiliser-with-trivial-stabiliser, idea: "each orbit is in bijection with the cosets of the trivial subgroup, and X is the disjoint union of its orbits"}
+      - {of: grp.actions.regular-is-the-group-itself, slug: proof-choose-a-base-point, idea: "onto by transitivity, one-to-one by freeness, and g.(h.x_0) = (gh).x_0 is the compatibility"}
+      - {of: grp.actions.abelian-transitive-faithful-is-regular, slug: proof-conjugate-stabilisers-coincide, idea: "in an abelian group the conjugates of G_x equal G_x, so by transitivity G_x fixes every point and lies in the kernel"}
+    false_statements:
+      - {id: grp.actions.false-faithful-is-free, gist: "a faithful action is free", witness: "the group of order 2 generated by (1 2) acting on {1,2,3}: faithful, and its non-identity element fixes 3"}
+      - {id: grp.actions.false-faithful-transitive-is-regular, gist: "a faithful transitive action is regular", witness: "S_3 on {1,2,3}; the statement holds for abelian groups, and S_3 is the smallest non-abelian group"}
+      - {id: grp.actions.false-faithful-has-a-point-with-trivial-stabiliser, gist: "a faithful action has a point with trivial stabiliser", witness: "the Klein four-group {e, (1 2), (3 4), (1 2)(3 4)} on {1,2,3,4}: every point is fixed by an element of order 2. Cyclic groups of prime power order cannot be witnesses, so order 4 is the smallest"}
+      - {id: grp.actions.false-kernel-is-a-stabiliser, gist: "the kernel of a transitive action is the stabiliser of a point", witness: "S_3 on {1,2,3}: the kernel is trivial and the stabilisers have order 2"}
+    examples:
+      - "left multiplication is regular; conjugation on a non-trivial group is neither transitive nor free, since e is fixed"
+      - "S_n on n points is faithful and transitive, and free only for n <= 2"
+      - "the rotations of a cube act regularly on the 24 pairs (vertex, edge at that vertex)"
+      - "a vector space acting by translations on an affine space: regular, and the bijection with the group depends on the choice of an origin"
+      - "Z translating the real line: free and not transitive"
+      - "the symmetries of a square on its two diagonals: transitive, with kernel of order 4"
+      - "Q_8: every non-trivial subgroup contains -1, so in a faithful action some point has trivial stabiliser and an orbit of 8 points"
+    exercise_themes:
+      - "classify each action in a list as faithful, free, transitive, regular, or none of these"
+      - "compute kernels as intersections of stabilisers and as cores (uses grp.cosets.core)"
+      - "free actions: |G| divides |X|; a group of order 5 cannot act freely on 12 points"
+      - "regular actions: how the bijection with G changes with the base point; any two regular actions of G are isomorphic"
+      - "a transitive abelian subgroup of S_n has order n"
+      - "true or false: the near misses listed above"
+      - "the least number of points on which C_6, V_4, D_4, C_8 and Q_8 act faithfully (uses grp.zoo.q8, grp.zoo.d4)"
+      - "from an action with kernel K to a faithful action of G/K (uses grp.homs.first-isomorphism)"
+      - "a transitive action is faithful iff the core of a stabiliser is trivial; a non-trivial transitive action of a simple group is faithful (uses grp.homs.simple-group)"
+      - "in a transitive action of a finite group exactly |G_x| elements carry x to y, and each point is fixed by |G|/|X| elements"
+      - "a normal subgroup that fixes one point of a transitive action lies in the kernel"
+      - "G acts freely on X iff (g,x) -> (g.x, x) is injective, transitively iff it is surjective, regularly iff it is bijective"
+      - "a subgroup acts freely on the group by left multiplication: Lagrange's theorem once more (uses grp.cosets.lagrange)"
+      - "example hunt: a faithful action of V_4 with no orbit of size 4; a transitive action of D_4 that is not faithful; a free action of C_3 that is not transitive"
+      - "which groups have a faithful transitive action that is not regular: exactly those with a non-trivial subgroup whose core is trivial; test abelian groups, Q_8, S_3, D_4"
+      - "order the lines of the proof that the kernel of a transitive action is a core; find the flaw in 'faithful, so some orbit has |G| points'"
+    techniques: [tech.kernel-is-the-core, tech.choose-a-base-point, tech.let-the-group-act, tech.count-by-orbit-stabiliser]
+
+  - slug: coset-action
+    title: "The action on cosets and the n! theorem"
+    hard: false
+    assumes: [grp.actions.action, grp.actions.orbit-stabiliser, grp.actions.stabilisers-conjugate, grp.actions.transitive-action, grp.actions.kernel-is-intersection-of-stabilisers, grp.cosets.coset, grp.cosets.index, grp.cosets.core, grp.cosets.normal-subgroup, grp.cosets.poincare, grp.cosets.normaliser, grp.homs.first-isomorphism, grp.homs.simple-group, grp.permutations.cayley, grp.permutations.sign, grp.permutations.alternating-group]
+    pair: "S_3 acting on the three left cosets of the subgroup generated by (1 2), and the symmetry group of a square acting on the four left cosets of the subgroup generated by one reflection: write each group element as a permutation of the cosets and find the elements that move no coset."
+    statements:
+      - {id: grp.actions.coset-action, kind: theorem, gist: "G acts on the set G/H of left cosets by g.(aH) = gaH; the action is transitive, the stabiliser of aH is a H a^-1, and the kernel is the core of H"}
+      - {id: grp.actions.right-cosets-need-the-inverse, kind: theorem, gist: "g.(Ha) = H a g^-1 is a left action on the right cosets, and aH -> H a^-1 identifies it with the action on left cosets; g.(Ha) = Hga is not well defined unless H is normal"}
+      - {id: grp.actions.n-factorial, kind: theorem, gist: "if [G:H] = n then G/core(H) is isomorphic to a subgroup of S_n; so [G : core(H)] is a multiple of n and divides n!"}
+      - {id: grp.actions.finite-index-contains-normal-finite-index, kind: theorem, gist: "in any group, a subgroup of finite index contains a normal subgroup of finite index"}
+      - {id: grp.actions.simple-group-index-bound, kind: theorem, gist: "if a simple group G has a subgroup of index n > 1 then G is isomorphic to a subgroup of S_n, so |G| divides n!; if |G| > 2 it is isomorphic to a subgroup of A_n"}
+      - {id: grp.actions.power-lands-in-subgroup, kind: theorem, gist: "if [G:H] = n then for every g in G some power g^k with 1 <= k <= n lies in H, and g^(n!) lies in the core of H"}
+    proofs:
+      - {of: grp.actions.coset-action, slug: proof-well-defined-then-compute-the-stabiliser, idea: "aH = bH implies gaH = gbH; g fixes aH iff a^-1 g a lies in H; the kernel is the intersection of the conjugates of H"}
+      - {of: grp.actions.right-cosets-need-the-inverse, slug: proof-check-the-axioms-and-a-failing-case, idea: "with the inverse the product comes out in the right order; without it Ha = Hb does not imply Hga = Hgb"}
+      - {of: grp.actions.n-factorial, slug: proof-first-isomorphism-for-the-coset-action, idea: "the action is a homomorphism G -> S_n with kernel core(H); its image has order dividing n! and is transitive on n points"}
+      - {of: grp.actions.finite-index-contains-normal-finite-index, slug: proof-kernel-of-the-coset-action, idea: "the core is the kernel of a homomorphism to a finite symmetric group"}
+      - {of: grp.actions.finite-index-contains-normal-finite-index, slug: proof-intersect-the-finitely-many-conjugates, idea: "H has at most [G:H] conjugates since its normaliser contains it; a finite intersection of subgroups of finite index has finite index"}
+      - {of: grp.actions.simple-group-index-bound, slug: proof-the-kernel-is-trivial-then-restrict-the-sign, idea: "the kernel is a proper normal subgroup, so trivial; the even elements of the image form a normal subgroup of index at most 2"}
+      - {of: grp.actions.power-lands-in-subgroup, slug: proof-pigeonhole-on-cosets, idea: "two of the n+1 cosets H, gH, ..., g^n H coincide; and the image of g in G/core(H) has order dividing n!"}
+    false_statements:
+      - {id: grp.actions.false-kernel-of-coset-action-is-h, gist: "the kernel of the action of G on G/H is H", witness: "S_3 with H generated by (1 2): the kernel is trivial. A subgroup that is not normal is needed, and S_3 is the smallest group with one"}
+      - {id: grp.actions.false-left-multiplication-on-right-cosets, gist: "g.(Ha) = Hga is a well defined action of G on the right cosets of H", witness: "S_3 with H generated by (1 2): H = H(1 2), but H(1 3) and H(1 3)(1 2) are different cosets"}
+      - {id: grp.actions.false-index-of-core-is-the-index, gist: "if [G:H] = n then the core of H has index n", witness: "S_3 with H of index 3: the core is trivial, of index 6"}
+      - {id: grp.actions.false-index-of-core-is-n-factorial, gist: "if [G:H] = n then the core of H has index n!", witness: "the trivial subgroup of the cyclic group of order 3 has index 3 and is its own core"}
+    examples:
+      - "S_3 on the cosets of the subgroup generated by (1 2): the same as S_3 on three points"
+      - "the symmetries of a square on the cosets of a reflection subgroup: faithful, of degree 4; on the cosets of the rotation subgroup: two points, kernel the rotations"
+      - "A_4 on the cosets of V_4 (three points, image of order 3), of a subgroup of order 3 (four points, faithful), of a subgroup of order 2 (six points, faithful)"
+      - "S_4 on the three cosets of a subgroup of order 8: a homomorphism onto S_3 with kernel V_4"
+      - "Z on the cosets of nZ: translation modulo n"
+      - "GL_2 over the field of p elements on the cosets of the upper triangular matrices: its action on the p + 1 lines (grp.linear.projective-groups)"
+      - "non-example: in Q_8 the core of every non-trivial subgroup is non-trivial, so no action on cosets of a non-trivial subgroup is faithful"
+    exercise_themes:
+      - "write out the coset action as explicit permutations for subgroups of S_3, D_4, A_4, Q_8 and D_6"
+      - "compute the core of each subgroup of S_4, D_4, A_4 and D_6 (uses grp.cosets.core)"
+      - "well-definedness: left multiplication on left cosets; why Hga fails; right cosets with the inverse"
+      - "if |G| does not divide n! and G has a subgroup of index n > 1 then G is not simple: a group of order 36 with a subgroup of order 9, of order 48 with a subgroup of order 16, of order 80 with a subgroup of order 16"
+      - "infinite groups: a subgroup of finite index contains a normal one; an infinite simple group has no proper subgroup of finite index; the rationals have no proper subgroup of finite index (uses grp.zoo.q-and-q-mod-z)"
+      - "a simple group of order 60 has no subgroup of index 2, 3 or 4"
+      - "true or false: the near misses listed above"
+      - "the cosets fixed by H in its action on G/H are the cosets nH with n in the normaliser, so there are [N_G(H) : H] of them (uses grp.cosets.normaliser)"
+      - "order the lines of the proof that the kernel is the core; supply the step that the core is the largest normal subgroup inside H"
+      - "subgroups of index 2 as kernels of homomorphisms onto C_2: count them in V_4, D_4, Z x Z"
+      - "Cayley's theorem as the case H = 1 (uses grp.permutations.cayley)"
+      - "the core of an intersection is the intersection of the cores; the core of H in G against the core of H in a subgroup containing H"
+      - "example hunt: for n = 4, subgroups of index 4 whose core has index 4, 8, 12 and 24"
+      - "if [G:H] = n then g^(n!) lies in H for every g; compare with the bound from Lagrange when H is normal"
+      - "when H is normal the action on G/H is the regular action of G/H pulled back to G (uses grp.cosets.quotient-group)"
+      - "a group of order 2m with m odd has a subgroup of index 2, by the sign of the regular action (uses grp.permutations.sign)"
+      - "find the flaw in an argument that takes the kernel of the coset action to be H"
+    techniques: [tech.act-on-cosets, tech.kernel-is-the-core, tech.well-definedness-check, tech.simple-group-acts-faithfully, tech.compare-orders, tech.restrict-the-homomorphism]
+
+  - slug: equivariant-maps
+    title: "Equivariant maps and the classification of transitive actions"
+    hard: false
+    assumes: [grp.actions.action, grp.actions.orbit, grp.actions.orbit-stabiliser, grp.actions.stabilisers-conjugate, grp.actions.transitive-action, grp.actions.coset-action, grp.actions.kernel-of-action, grp.cosets.normaliser, grp.cosets.quotient-group, grp.cosets.normal-subgroup]
+    pair: "The rotation group of a cube acting on its 4 long diagonals and on its 4 pairs of opposite vertices; and S_3 acting on {1,2,3} and on the three left cosets of the subgroup generated by (1 2). In each case find a bijection between the two sets that commutes with every group element."
+    statements:
+      - {id: grp.actions.equivariant-map, kind: definition, gist: "a map f from X to Y between sets with G-actions is equivariant if f(g.x) = g.f(x) for all g and x; an equivariant bijection is an isomorphism of actions, and its inverse is equivariant"}
+      - {id: grp.actions.stabilisers-under-equivariant-maps, kind: theorem, gist: "if f is equivariant then G_x <= G_f(x), f maps the orbit of x onto the orbit of f(x), and for finite orbits the size of the image divides the size of the orbit"}
+      - {id: grp.actions.transitive-is-coset-action, kind: theorem, gist: "if G acts transitively on X and x is a point of X, then g G_x -> g.x is an isomorphism of actions from G/G_x to X"}
+      - {id: grp.actions.coset-actions-isomorphic-iff-conjugate, kind: theorem, gist: "G/H and G/K are isomorphic as actions iff H and K are conjugate; so the transitive actions of G up to isomorphism correspond to the conjugacy classes of subgroups of G"}
+      - {id: grp.actions.maps-between-coset-spaces, kind: theorem, gist: "the equivariant maps G/H -> G/K are the maps gH -> gaK with a^-1 H a <= K; they correspond to the cosets aK fixed by H"}
+      - {id: grp.actions.automorphisms-of-a-coset-space, kind: theorem, gist: "the equivariant bijections from G/H to itself form a group isomorphic to N_G(H)/H"}
+      - {id: grp.actions.decomposition-into-orbits, kind: theorem, gist: "every action is the disjoint union of its orbits, each isomorphic to a coset space; a finite action is determined up to isomorphism by the number of orbits of each type G/H"}
+    proofs:
+      - {of: grp.actions.stabilisers-under-equivariant-maps, slug: proof-apply-f-to-both-sides, idea: "g.x = x gives g.f(x) = f(x); f(G.x) = G.f(x); and [G : G_f(x)] divides [G : G_x]"}
+      - {of: grp.actions.transitive-is-coset-action, slug: proof-the-orbit-stabiliser-bijection-is-equivariant, idea: "the bijection of the orbit-stabiliser theorem sends h.(g G_x) = hg G_x to (hg).x = h.(g.x)"}
+      - {of: grp.actions.coset-actions-isomorphic-iff-conjugate, slug: proof-compare-stabilisers, idea: "an isomorphism preserves stabilisers, and the stabilisers of the points of G/H are exactly the conjugates of H; conversely gH -> g a K is an isomorphism when a K a^-1 = H"}
+      - {of: grp.actions.maps-between-coset-spaces, slug: proof-determined-by-the-image-of-the-base-coset, idea: "an equivariant map is fixed by where it sends the coset H, and that image must be fixed by H"}
+      - {of: grp.actions.automorphisms-of-a-coset-space, slug: proof-right-multiplication-by-the-normaliser, idea: "gH -> g n^-1 H is well defined exactly when n normalises H, composes correctly, and is trivial exactly for n in H"}
+      - {of: grp.actions.decomposition-into-orbits, slug: proof-orbit-by-orbit, idea: "orbits are invariant and transitive; apply the classification to each and count types, which an isomorphism preserves"}
+    false_statements:
+      - {id: grp.actions.false-isomorphic-stabilisers-isomorphic-actions, gist: "if H and K are isomorphic subgroups of G then G/H and G/K are isomorphic actions", witness: "in the Klein four-group the cosets of two different subgroups of order 2 give actions with different kernels; in D_4 a reflection subgroup gives a faithful action and the centre does not"}
+      - {id: grp.actions.false-isomorphism-of-actions-is-unique, gist: "between two isomorphic transitive actions there is exactly one isomorphism", witness: "the group of order 2 acting on itself: the identity and the exchange are both equivariant; in general there are [N_G(H) : H] of them"}
+      - {id: grp.actions.false-equal-fixed-point-counts-isomorphic, gist: "two finite actions of G in which every element has the same number of fixed points are isomorphic", witness: "for V = {e,a,b,c} the Klein four-group, compare the 6-point sets V/<a> + V/<b> + V/<c> and V/1 + two fixed points: e fixes 6 and each of a, b, c fixes 2 in both. For cyclic groups the statement is true, so V is the smallest witness"}
+      - {id: grp.actions.false-there-is-always-an-equivariant-map, gist: "between any two transitive actions of G there is an equivariant map", witness: "from one point to the regular action of the group of order 2: the image would be a fixed point, and there is none"}
+    examples:
+      - "the transitive actions up to isomorphism: 4 for S_3, 5 for V_4, 8 for D_4, 6 for Q_8, 5 for A_4"
+      - "the cube: faces, vertices, edges, diagonals are G/C_4, G/C_3, G/C_2, G/S_3, and vertex -> diagonal through it is an equivariant 2-to-1 map"
+      - "left multiplication and right multiplication by the inverse are isomorphic actions of G on itself, by x -> x^-1"
+      - "a conjugacy class as the coset space of a centraliser"
+      - "the equivariant maps from G with left multiplication to X are x-valued: g -> g.x, one for each point x"
+      - "non-example: the three actions of the Klein four-group on two points with kernels of order 2 are pairwise non-isomorphic"
+    exercise_themes:
+      - "decide whether two given actions are isomorphic: exhibit an isomorphism, or an invariant that differs (kernel, stabilisers, fixed point counts)"
+      - "list all transitive actions up to isomorphism of C_n, V_4, S_3, D_4, Q_8 and A_4"
+      - "count the actions of S_3 on a set of 3 points, and of 6 points, up to isomorphism"
+      - "count the equivariant maps between two coset spaces as the number of cosets fixed by a subgroup"
+      - "the automorphism group of G/H for the regular action, for S_n on n points, for a normal H"
+      - "the inverse of an equivariant bijection is equivariant; composites are equivariant; preimages of invariant subsets are invariant"
+      - "an equivariant map onto a transitive action is surjective and all its fibres have the same size"
+      - "true or false: the near misses listed above"
+      - "every action is a disjoint union of coset spaces: decompose given actions"
+      - "the action on left cosets and the action on right cosets with the inverse are isomorphic"
+      - "the product of two coset spaces G/H x G/K: its orbits for S_3 with H = K of order 2, of sizes 3 and 6"
+      - "twisting an action by an automorphism: inner automorphisms give isomorphic actions (uses grp.homs.inner-automorphisms); the Klein four-group gives twists that are not isomorphic"
+      - "find the flaw: a bijection between two sets with actions that is not equivariant"
+      - "equivariant maps from G/H to X correspond to the points of X fixed by H"
+      - "order the lines of the proof that G/H and G/K are isomorphic iff H and K are conjugate"
+      - "explore: the table of numbers of points of S_3/K fixed by H, for all subgroups H and K up to conjugacy; why it is triangular"
+      - "two faithful transitive actions of D_4 on 4 points that are not isomorphic, from the two classes of reflections (uses grp.zoo.d4)"
+    techniques: [tech.transport-of-structure, tech.choose-a-base-point, tech.compare-stabilisers, tech.fibres-are-cosets, tech.well-definedness-check]
+
+  - slug: smallest-prime-index
+    title: "Subgroups of prime index and the smallest prime"
+    hard: false
+    assumes: [grp.actions.coset-action, grp.actions.n-factorial, grp.actions.orbit-stabiliser, grp.actions.orbit, grp.actions.stabilisers-conjugate, grp.cosets.index-two-normal, grp.cosets.lagrange, grp.cosets.index-multiplicative, grp.cosets.normal-subgroup, grp.cosets.core, grp.homs.first-isomorphism]
+    pair: "In S_3 the subgroup of index 2 is normal and the subgroups of index 3 are not; in a group of order 15, take a subgroup of index 3 and one of index 5. For each of the four, which primes can divide the order of the image of the action on its cosets?"
+    statements:
+      - {id: grp.actions.smallest-prime-index, kind: theorem, gist: "if G is finite and [G:H] = p is the smallest prime dividing |G| then H is normal in G"}
+      - {id: grp.actions.subgroup-acting-on-its-own-cosets, kind: theorem, gist: "H acts on G/H fixing the coset H; the orbit of aH has [H : H intersect a H a^-1] elements, and H is normal iff H fixes every coset"}
+      - {id: grp.actions.prime-index-quotient, kind: theorem, gist: "if [G:H] = p is prime then G/core(H) is isomorphic to a transitive subgroup of S_p, of order p times a divisor of (p-1)!; H is normal iff that order is p"}
+      - {id: grp.actions.index-three, kind: theorem, gist: "if [G:H] = 3 and H is not normal then G/core(H) is isomorphic to S_3, so G has a subgroup of index 2"}
+      - {id: grp.actions.small-primes-missing-from-h, kind: theorem, gist: "if [G:H] = n and no prime less than n divides |H| then H is normal; in particular a subgroup of index p in a group of order a power of p is normal"}
+    proofs:
+      - {of: grp.actions.smallest-prime-index, slug: proof-kernel-of-the-coset-action, idea: "the core K of H has index dividing p!, and dividing |G|, whose prime factors are all at least p; so [G:K] = p and K = H"}
+      - {of: grp.actions.smallest-prime-index, slug: proof-orbits-of-h-on-its-cosets, idea: "H fixes the coset H; the other p-1 cosets fall into orbits of H whose sizes divide |H| and are less than p, hence equal 1; so H fixes every coset and is normal"}
+      - {of: grp.actions.subgroup-acting-on-its-own-cosets, slug: proof-stabiliser-of-a-coset-inside-h, idea: "the stabiliser of aH in G is a H a^-1, so in H it is the intersection"}
+      - {of: grp.actions.prime-index-quotient, slug: proof-transitive-image-in-sp, idea: "the image is transitive on p points so p divides its order, and p^2 does not divide p!"}
+      - {of: grp.actions.index-three, slug: proof-transitive-subgroups-of-s3, idea: "the image is a transitive subgroup of S_3, of order 3 or 6, and order 3 would make H normal"}
+      - {of: grp.actions.small-primes-missing-from-h, slug: proof-orbits-of-h-on-its-cosets-again, idea: "the same orbit argument: an orbit of H on the other n-1 cosets has size dividing |H| and less than n"}
+    false_statements:
+      - {id: grp.actions.false-prime-index-is-normal, gist: "a subgroup of prime index is normal", witness: "the subgroup generated by (1 2) has index 3 in S_3"}
+      - {id: grp.actions.false-largest-prime-index-is-normal, gist: "a subgroup whose index is the largest prime dividing |G| is normal", witness: "the same subgroup of S_3"}
+      - {id: grp.actions.false-subgroup-of-smallest-prime-index-exists, gist: "a finite group has a subgroup of index p, for p the smallest prime dividing its order", witness: "A_4 has no subgroup of index 2; every group of even order less than 12 has one"}
+      - {id: grp.actions.false-normal-only-if-smallest-prime, gist: "a normal subgroup of prime index has index the smallest prime dividing |G|", witness: "the Klein four-group is normal of index 3 in A_4; the theorem gives a sufficient condition only"}
+    examples:
+      - "S_3: index 2 is normal, index 3 is not"
+      - "groups of order 15 and 21: a subgroup of index 3 is normal; in the non-abelian group of order 21 a subgroup of index 7 is not"
+      - "in a group of order 27 or 81 every subgroup of index 3 is normal"
+      - "S_4: a subgroup of order 8 has index 3 and is not normal; the quotient by its core V_4 is S_3"
+      - "D_5: a subgroup of order 2 has index 5, the largest prime, and is not normal"
+      - "non-example: A_5 has subgroups of index 5 but none of index 2, and no subgroup of prime index in it is normal"
+    exercise_themes:
+      - "decide from the index alone whether a subgroup must be normal, in a list of cases"
+      - "prove the theorem both ways: order the lines of each proof; supply the divisibility step; find the flaw in a proof that uses only that p is prime"
+      - "in a group of order pq with primes p < q, a subgroup of order q is normal, and it is the only subgroup of order q"
+      - "in a group of order p^n every subgroup of index p is normal (the wider statement is grp.pgroups.maximal-subgroups)"
+      - "index 3: a subgroup of index 3 in a group of odd order, or in a group with no subgroup of index 2, is normal"
+      - "index 4: the possible quotients G/core(H) have orders 4, 8, 12, 24; realise each"
+      - "in a group of odd order a subgroup of index 3 or 5 is normal; index 7 can fail (uses grp.zoo.c7-c3)"
+      - "true or false: the near misses listed above"
+      - "orbits of H on G/H: their sizes, and the number of fixed cosets as [N_G(H) : H] (uses grp.cosets.normaliser)"
+      - "example hunt: a non-normal subgroup of index p for p = 3, 5, 7, in a group of smallest possible order"
+      - "a finite group has a subgroup of index the smallest prime p iff it has a normal subgroup of index p iff it has a homomorphism onto C_p"
+      - "the intersection of two different subgroups of index p, p the smallest prime, is normal of index p^2 (uses grp.cosets.index-multiplicative)"
+      - "A_4 has no subgroup of index 2 (uses grp.permutations.a4-no-subgroup-of-order-6): so the subgroup in the theorem need not exist"
+      - "a simple group has no subgroup of index the smallest prime dividing its order unless it has prime order (uses grp.homs.simple-group)"
+      - "if [G:H] = n and no prime less than n divides |H|, then H is normal: prove it and find a use not covered by the smallest-prime theorem"
+      - "infinite groups: a subgroup of index 2 is always normal; a subgroup of index 3 need not be, in a group with a quotient S_3"
+      - "explore: in each group of order 12, which subgroups of index 2 and 3 are normal (uses grp.zoo.a4, grp.zoo.dic3, grp.zoo.dn)"
+    techniques: [tech.act-on-cosets, tech.kernel-is-the-core, tech.orbit-sizes-divide-the-order, tech.compare-orders]
+
+  - slug: class-equation
+    title: "Conjugation: classes, centralisers and the class equation"
+    hard: false
+    assumes: [grp.actions.action, grp.actions.orbit, grp.actions.stabiliser, grp.actions.orbit-stabiliser, grp.actions.kernel-of-action, grp.cosets.centraliser, grp.cosets.centre, grp.cosets.quotient-by-centre-cyclic, grp.cosets.lagrange, grp.cosets.index-two-normal, grp.permutations.conjugacy-is-cycle-type]
+    pair: "S_3, whose six elements fall into conjugacy classes of sizes 1, 2, 3, and the symmetry group of a square, whose eight elements fall into classes of sizes 1, 1, 2, 2, 2: for one element of each class count the elements that commute with it."
+    statements:
+      - {id: grp.actions.conjugation-action, kind: definition, gist: "G acts on itself by g.x = g x g^-1; the orbits are the conjugacy classes, the stabiliser of x is the centraliser C_G(x), and the fixed points and the kernel are both the centre"}
+      - {id: grp.actions.class-size, kind: theorem, gist: "the conjugacy class of x has [G : C_G(x)] elements; in a finite group its size divides |G|"}
+      - {id: grp.actions.class-equation, kind: theorem, gist: "for a finite group, |G| = |Z(G)| + the sum of [G : C_G(x_i)] over representatives x_i of the classes with more than one element"}
+      - {id: grp.actions.commuting-pairs, kind: theorem, gist: "the number of pairs (x,y) with xy = yx is k|G|, where k is the number of conjugacy classes; if G is not abelian then k/|G| is at most 5/8"}
+      - {id: grp.actions.few-classes, kind: theorem, gist: "a finite group with exactly two conjugacy classes has order 2; one with exactly three is cyclic of order 3 or isomorphic to S_3"}
+      - {id: grp.actions.finitely-many-groups-with-k-classes, kind: theorem, gist: "for each k there are only finitely many finite groups with exactly k conjugacy classes"}
+    proofs:
+      - {of: grp.actions.class-size, slug: proof-orbit-stabiliser-for-conjugation, idea: "the class is an orbit and the centraliser is the stabiliser"}
+      - {of: grp.actions.class-equation, slug: proof-add-up-the-orbits, idea: "G is the disjoint union of its classes; the classes of size 1 make up the centre"}
+      - {of: grp.actions.commuting-pairs, slug: proof-add-centraliser-orders-class-by-class, idea: "the pairs number the sum of |C_G(x)| over x, and each class contributes |class| |C_G(x)| = |G|"}
+      - {of: grp.actions.commuting-pairs, slug: proof-centre-of-index-at-least-four, idea: "G/Z(G) is not cyclic so |Z| <= |G|/4, and a non-central element has centraliser of order at most |G|/2; add up"}
+      - {of: grp.actions.few-classes, slug: proof-unit-fractions, idea: "dividing the class equation by |G| writes 1 as a sum of k unit fractions 1/|C_G(x_i)|, one of which is 1/|G|; solve for k = 2 and k = 3 and identify the groups"}
+      - {of: grp.actions.finitely-many-groups-with-k-classes, slug: proof-bounded-denominators, idea: "an equation 1 = 1/n_1 + ... + 1/n_k has only finitely many solutions in positive integers, and the largest n_i is |G|"}
+    false_statements:
+      - {id: grp.actions.false-any-sum-of-divisors-is-a-class-equation, gist: "every way of writing n as a sum of divisors of n that includes a 1 is the class equation of a group of order n", witness: "4 = 1 + 1 + 2: the centre would have index 2, the quotient by it would be cyclic, and the group abelian"}
+      - {id: grp.actions.false-same-class-equation-isomorphic, gist: "two groups with the same class equation are isomorphic", witness: "C_4 and V_4, both 1 + 1 + 1 + 1; among non-abelian groups D_4 and Q_8, both 1 + 1 + 2 + 2 + 2"}
+      - {id: grp.actions.false-every-group-has-non-trivial-centre, gist: "the class equation shows that every finite group has a non-trivial centre", witness: "S_3: 6 = 1 + 2 + 3; the argument needs every other term divisible by one prime"}
+      - {id: grp.actions.false-number-of-classes-divides-order, gist: "the number of conjugacy classes divides the order of the group", witness: "D_4 and Q_8 have order 8 and 5 classes; it holds for all groups of order less than 8"}
+      - {id: grp.actions.false-equal-centraliser-orders-conjugate, gist: "two elements whose centralisers have the same order are conjugate", witness: "a rotation of order 4 and a reflection in D_4 both have centralisers of order 4"}
+    examples:
+      - "class equations: S_3: 1+2+3; D_4 and Q_8: 1+1+2+2+2; A_4: 1+3+4+4; D_5: 1+2+2+5; D_6: 1+1+2+2+3+3; S_4: 1+3+6+6+8; A_5: 1+12+12+15+20"
+      - "D_n: for n odd, 1, then (n-1)/2 classes of size 2, then one class of n reflections; for n even, 1, 1, then (n-2)/2 classes of size 2, then two classes of n/2 reflections"
+      - "the group of maps x -> ax + b over the field of 5 elements: 20 = 1 + 4 + 5 + 5 + 5"
+      - "the proportion of commuting pairs: 1/2 for S_3, 5/8 for D_4 and Q_8"
+      - "an infinite example: in the infinite dihedral group the class of a reflection is infinite"
+      - "non-example: 4 = 1 + 1 + 2 and 6 = 1 + 1 + 2 + 2 are not class equations"
+    exercise_themes:
+      - "compute the class equation of S_3, D_4, Q_8, D_5, D_6, A_4, S_4, A_5, D_n, and the group x -> ax + b over a finite field"
+      - "the class equation of the non-abelian groups of order p^3: p central elements and p^2 - 1 classes of size p (uses grp.zoo.heisenberg-p)"
+      - "centralisers of given elements, and the check |class| |centraliser| = |G|"
+      - "which of the given sums are class equations: 1+1+2+2+2; 1+2+2+5; 1+1+2; 1+1+1+3; 1+1+1+1+2+2; 1+3+6+6+8"
+      - "the groups with at most 4 conjugacy classes"
+      - "the proportion of commuting pairs, the bound 5/8, and the groups attaining it"
+      - "a group of prime power order has non-trivial centre, and a group of order p^2 is abelian (grp.pgroups.centre-nontrivial, grp.pgroups.order-p-squared; uses grp.cosets.quotient-by-centre-cyclic)"
+      - "a class with exactly two elements gives a normal subgroup of index 2 (uses grp.cosets.index-two-normal)"
+      - "true or false: the near misses listed above"
+      - "in a group of odd order no element other than e is conjugate to its inverse; so the number of classes is odd"
+      - "the number of classes of G against that of a quotient, of a subgroup of index 2, and of a direct product (uses grp.products.direct-product)"
+      - "the class equations of S_n and A_n for n up to 6 from cycle types (uses grp.permutations.conjugacy-is-cycle-type, grp.permutations.class-splitting-in-an)"
+      - "the centraliser of x contains x and the centre: bounds on class sizes; if [G : Z(G)] = n every class has at most n elements"
+      - "order the lines of the proof of the class equation; find the flaw in a proof that S_3 has non-trivial centre"
+      - "a finite group in which all non-identity elements are conjugate has order 2"
+      - "the order of a normal subgroup is a sum of class sizes: find the normal subgroups of S_4 and D_6 this way (compare grp.permutations.a5-simple)"
+      - "explore: solve 1 = 1/a + 1/b + 1/c + 1/d with d the largest and find which solutions come from groups"
+    techniques: [tech.act-by-conjugation, tech.sum-over-orbits, tech.count-two-ways, tech.unit-fraction-bound, tech.fibres-are-cosets]
+
+  - slug: subgroups-and-subsets
+    title: "Acting on subgroups, subsets and cosets: normalisers and double cosets"
+    hard: false
+    assumes: [grp.actions.action, grp.actions.orbit, grp.actions.orbit-stabiliser, grp.actions.coset-action, grp.actions.transitive-action, grp.actions.subgroup-acting-on-its-own-cosets, grp.actions.conjugation-action, grp.cosets.normaliser, grp.cosets.product-formula, grp.cosets.coset, grp.cosets.lagrange, grp.cosets.index-multiplicative]
+    pair: "S_3 conjugating its three subgroups of order 2, which form one orbit, and the symmetry group of a square conjugating its five subgroups of order 2, which form orbits of sizes 1, 2, 2: in each case find the elements that carry a chosen subgroup to itself."
+    statements:
+      - {id: grp.actions.conjugation-on-subgroups, kind: theorem, gist: "G acts on its subgroups by g.H = g H g^-1; the stabiliser of H is N_G(H), the fixed points are the normal subgroups, and H has [G : N_G(H)] conjugates, a number dividing [G:H] when that is finite"}
+      - {id: grp.actions.union-of-conjugates, kind: theorem, gist: "a finite group is not the union of the conjugates of a proper subgroup H: the union has at most |G| - [G:H] + 1 elements"}
+      - {id: grp.actions.translation-on-subsets, kind: theorem, gist: "G acts on its subsets by g.S = gS; for a finite non-empty S the stabiliser G_S satisfies G_S S = S, so S is a union of right cosets of G_S and |G_S| divides |S|, with equality iff S is a right coset of a subgroup"}
+      - {id: grp.actions.double-cosets, kind: theorem, gist: "for subgroups H and K the double cosets HgK are the orbits of H x K on G under (h,k).g = h g k^-1; they partition G and correspond to the orbits of H on G/K"}
+      - {id: grp.actions.double-coset-size, kind: theorem, gist: "|HgK| = |H||K| / |H intersect g K g^-1| for finite H and K; the orbit of gK under H has [H : H intersect g K g^-1] elements"}
+      - {id: grp.actions.cosets-fixed-by-a-subgroup, kind: theorem, gist: "the cosets aH fixed by a subgroup K are those with a^-1 K a <= H; for K = H they are the cosets of H in N_G(H)"}
+      - {id: grp.actions.transitive-subgroup-factorisation, kind: theorem, gist: "if G acts transitively on X and a subgroup K is also transitive, then G = K G_x for every point x"}
+    proofs:
+      - {of: grp.actions.conjugation-on-subgroups, slug: proof-orbit-stabiliser-on-the-set-of-subgroups, idea: "the stabiliser is the normaliser by definition, and H <= N_G(H) gives the divisibility"}
+      - {of: grp.actions.union-of-conjugates, slug: proof-count-non-identity-elements, idea: "there are at most [G:H] conjugates, each with |H| - 1 non-identity elements"}
+      - {of: grp.actions.translation-on-subsets, slug: proof-the-stabiliser-translates-inside-the-subset, idea: "G_S s lies in S for each s in S, so S is a union of right cosets G_S s"}
+      - {of: grp.actions.double-cosets, slug: proof-orbits-partition, idea: "double cosets are orbits of an action, and HgK is the union of the cosets in the H-orbit of gK"}
+      - {of: grp.actions.double-coset-size, slug: proof-orbit-stabiliser-for-h-on-cosets-of-k, idea: "HgK is a union of [H : H intersect g K g^-1] left cosets of K, by the orbit-stabiliser theorem for H acting on G/K"}
+      - {of: grp.actions.double-coset-size, slug: proof-product-formula-for-h-and-a-conjugate-of-k, idea: "HgK = (H g K g^-1) g, and the product formula gives the size of H (g K g^-1)"}
+      - {of: grp.actions.cosets-fixed-by-a-subgroup, slug: proof-unwind-the-fixing-condition, idea: "k a H = aH for all k in K says a^-1 K a lies in H"}
+      - {of: grp.actions.transitive-subgroup-factorisation, slug: proof-correct-by-an-element-of-k, idea: "given g, choose k in K with k.x = g.x; then k^-1 g fixes x"}
+    false_statements:
+      - {id: grp.actions.false-double-cosets-have-equal-size, gist: "all double cosets HgK have the same size, so their number is |G|/(|H||K|)", witness: "S_3 with H = K generated by (1 2): the double cosets have 2 and 4 elements"}
+      - {id: grp.actions.false-number-of-conjugates-is-the-index, gist: "a subgroup H has exactly [G:H] conjugates", witness: "a reflection subgroup of D_4 has index 4 and 2 conjugates; any proper normal subgroup is a smaller witness"}
+      - {id: grp.actions.false-normaliser-is-normal, gist: "the normaliser of a subgroup is a normal subgroup", witness: "in S_3 the subgroup generated by (1 2) is its own normaliser"}
+      - {id: grp.actions.false-no-group-is-a-union-of-conjugates, gist: "no group is the union of the conjugates of a proper subgroup", witness: "every invertible complex 2 x 2 matrix is conjugate to an upper triangular one, so GL_2(C) is the union of the conjugates of its upper triangular subgroup"}
+      - {id: grp.actions.false-stabiliser-of-a-subset-has-its-size, gist: "the stabiliser of a subset S under left translation has |S| elements", witness: "S = {e, g} in the cyclic group of order 3 generated by g has trivial stabiliser"}
+    examples:
+      - "conjugates of subgroups: the three subgroups of order 8 and the four of order 3 in S_4; the subgroups of D_4 in orbits of sizes 1 and 2"
+      - "S_3 with H = K of order 2: two double cosets, of sizes 2 and 4"
+      - "S_4 with H = K = the stabiliser of a point: two double cosets, of sizes 6 and 18; with H of order 8 and K = S_3: one double coset, so S_4 = HK"
+      - "invertible 2 x 2 matrices with B the upper triangular ones: two double cosets B and B w B (grp.linear.bruhat)"
+      - "the stabiliser under left translation of a left coset aH is a H a^-1, and of a right coset Ha is H"
+      - "non-example: GL_2(C) is a union of conjugates of a proper subgroup; so is the rotation group of space, of the rotations about one axis"
+    exercise_themes:
+      - "compute normalisers and the number of conjugates of each subgroup of S_3, D_4, Q_8, A_4 and S_4"
+      - "list the double cosets HgK and their sizes for given H and K; check the size formula and that the sizes add up to |G|"
+      - "the orbits of H on G/K and the number of fixed cosets"
+      - "a subgroup that meets every conjugacy class of a finite group is the whole group"
+      - "true or false: the near misses listed above"
+      - "the stabiliser of a subset under translation: when it has as many elements as the subset; subsets of size p^k in a group of order p^k m (this is the start of one proof of grp.sylow.existence)"
+      - "the number of conjugates of H divides [G:H]; a subgroup equal to its normaliser has exactly [G:H] conjugates"
+      - "the product formula read as an orbit count; HK = G iff H is transitive on G/K (uses grp.cosets.product-formula)"
+      - "if a normal subgroup N acts transitively on X then G = N G_x; check it for V_4 in S_4 (the same argument is grp.sylow.frattini-argument)"
+      - "N_G(H) acts on H by conjugation with kernel C_G(H); for H of prime order p the index [N_G(H) : C_G(H)] divides p - 1 (uses grp.homs.n-over-c, grp.homs.aut-of-cyclic)"
+      - "count the subgroups of S_4 by adding the sizes of the conjugacy classes of subgroups"
+      - "the orbits of G on the k-element subsets of G under translation, for G of order 4 and 6 and k = 2, 3"
+      - "order the lines of the proof of the double coset size formula; find the flaw in a count that treats all double cosets as equal"
+      - "the number of subgroups of order 3 in A_4 and of order 5 in A_5 as indices of normalisers"
+      - "the orbits of G on G/H x G/K correspond to the double cosets H g K"
+      - "if P is a subgroup of p-power order and p does not divide [G:H], then some conjugate of H contains P (the wider statement is grp.sylow.containment)"
+      - "explore: the number of double cosets HgH is 2 iff G moves any ordered pair of distinct cosets of H to any other"
+    techniques: [tech.act-by-conjugation, tech.let-the-group-act, tech.count-by-orbit-stabiliser, tech.frattini-argument, tech.sum-over-orbits]
+
+  - slug: fixed-point-congruence
+    title: "Groups of prime power order acting on finite sets: the fixed-point congruence"
+    hard: false
+    assumes: [grp.actions.orbit, grp.actions.orbit-stabiliser, grp.actions.invariant-subset, grp.actions.induced-actions, grp.actions.conjugation-action, grp.actions.cosets-fixed-by-a-subgroup, grp.actions.coset-action, grp.cosets.lagrange, grp.cosets.normaliser, grp.permutations.conjugacy-is-cycle-type]
+    pair: "The cyclic group of order 3 rotating the 8 colourings of a 3-bead necklace in 2 colours, of which 2 are fixed, and the cyclic group of order 5 rotating the 32 colourings of a 5-bead necklace, of which 2 are fixed: compare the number of colourings with the number of fixed ones modulo the prime."
+    statements:
+      - {id: grp.actions.fixed-point-set, kind: definition, gist: "X^G is the set of points of X fixed by every element of G; fix(g) is the set of points fixed by the single element g"}
+      - {id: grp.actions.fixed-point-congruence, kind: theorem, gist: "if a group P of order p^k, p prime, acts on a finite set X then |X^P| is congruent to |X| modulo p"}
+      - {id: grp.actions.fixed-point-exists, kind: theorem, gist: "if a group of order p^k acts on a finite set of size not divisible by p it fixes a point; if p divides |X| and there is one fixed point there are at least p"}
+      - {id: grp.actions.normaliser-index-congruence, kind: theorem, gist: "if H is a subgroup of p-power order in a finite group G then [N_G(H) : H] is congruent to [G : H] modulo p; so if p divides [G:H] then H is a proper subgroup of its normaliser"}
+      - {id: grp.actions.fermat-and-wilson, kind: theorem, gist: "for a prime p and an integer a, a^p is congruent to a modulo p; and (p-1)! is congruent to -1 modulo p"}
+      - {id: grp.actions.lucas-congruence, kind: theorem, gist: "for a prime p, C(pa, pb) is congruent to C(a, b) modulo p; hence C(p^k m, p^k) is congruent to m modulo p"}
+      - {id: grp.actions.fixed-vector, kind: theorem, gist: "a group of order p^k acting linearly on a non-zero finite-dimensional vector space over the field of p elements fixes a non-zero vector"}
+    proofs:
+      - {of: grp.actions.fixed-point-congruence, slug: proof-other-orbits-have-size-divisible-by-p, idea: "X is the disjoint union of its orbits; an orbit has size dividing p^k, so size 1 or a multiple of p, and the orbits of size 1 are the fixed points"}
+      - {of: grp.actions.fixed-point-exists, slug: proof-read-the-congruence, idea: "a number congruent to a non-multiple of p is not 0; a positive multiple of p is at least p"}
+      - {of: grp.actions.normaliser-index-congruence, slug: proof-h-acts-on-its-own-cosets, idea: "H acts on G/H, a set of size [G:H], and the fixed cosets are those of H in its normaliser"}
+      - {of: grp.actions.fermat-and-wilson, slug: proof-rotate-necklaces-and-conjugate-p-cycles, idea: "the cyclic group of order p rotates the a^p colourings of p beads, fixing the a constant ones; and it acts by conjugation on the (p-1)! p-cycles of S_p, fixing the p-1 that are its own generators"}
+      - {of: grp.actions.lucas-congruence, slug: proof-rotate-the-columns, idea: "the cyclic group of order p rotates the second coordinate of {1,...,a} x Z/p and so acts on the pb-element subsets; the fixed subsets are unions of b whole rows"}
+      - {of: grp.actions.fixed-vector, slug: proof-count-vectors-modulo-p, idea: "the number of fixed vectors is congruent to p^n, so divisible by p, and the zero vector is fixed"}
+    false_statements:
+      - {id: grp.actions.false-congruence-for-any-group, gist: "for any finite group G acting on X and any prime p dividing |G|, |X^G| is congruent to |X| modulo p", witness: "S_3 on {1,2,3} with p = 2: no fixed points and |X| = 3. Order 6 is the smallest order that is not a prime power"}
+      - {id: grp.actions.false-congruence-modulo-the-order, gist: "if a group P of order p^k acts on X then |X^P| is congruent to |X| modulo p^k", witness: "the cyclic group of order 4 acting on {1,2} through the exchange of the two points: 0 fixed points, |X| = 2"}
+      - {id: grp.actions.false-each-element-fixing-a-point-gives-a-common-fixed-point, gist: "if every element of G fixes at least one point of X then some point is fixed by all of G", witness: "the Klein four-group V = {e,a,b,c} acting on the six points V/<a> + V/<b> + V/<c>: each of a, b, c fixes two points and no point is fixed by all. For a cyclic group the statement is true, so order 4 is the smallest"}
+      - {id: grp.actions.false-fixed-vector-over-any-field, gist: "a group of order p^k acting linearly on a non-zero vector space over any field fixes a non-zero vector", witness: "the group of order 2 acting on a 1-dimensional space over the field of 3 elements by x -> -x"}
+    examples:
+      - "necklaces: 2^p - 2 is divisible by p because the non-constant colourings fall into orbits of size p"
+      - "the p-cycles of S_p under conjugation by one of them: (p-1)! is congruent to p - 1"
+      - "the cyclic group of order p acting on the k-element subsets of Z/p for 0 < k < p: no fixed subsets, so p divides C(p,k)"
+      - "a group of order p^k acting on itself by conjugation: the fixed points are the centre, so p divides the order of the centre (grp.pgroups.centre-nontrivial)"
+      - "the upper unitriangular matrices over the field of p elements fix the first basis vector"
+      - "a group of order 27 acting on 50 points has a number of fixed points congruent to 2 modulo 3"
+      - "non-example: S_3 on three points has no fixed point although 3 is odd"
+    exercise_themes:
+      - "check the congruence in explicit actions of C_2, C_3, C_4, V_4, D_4 and Q_8"
+      - "what the congruence allows: the possible numbers of fixed points of a group of order 27 on 50 points, of order 8 on 15 points"
+      - "Fermat's little theorem and Wilson's theorem by actions; compare with the proof of Fermat's theorem from Lagrange's theorem (uses grp.cosets.lagrange)"
+      - "binomial coefficients modulo p: C(p,k), C(2p,p), C(p^k m, p^k), and the general digit-by-digit rule as an exploration"
+      - "write down the action that proves: a group of order p^k has non-trivial centre; a non-trivial normal subgroup of it meets the centre (grp.pgroups.centre-nontrivial, grp.pgroups.normal-meets-centre)"
+      - "a subgroup of p-power order whose index is divisible by p is strictly smaller than its normaliser (the case of a p-group is grp.pgroups.normalisers-grow)"
+      - "true or false: the near misses listed above"
+      - "a set with fewer than p points: every group of order p^k acts on it with all orbits of size 1 when it has fewer than p points"
+      - "linear actions: a fixed non-zero vector in characteristic p; no such vector need exist in other characteristics"
+      - "involutions: a map of order 2 on a finite set of odd size has a fixed point; every group of even order has an element of order 2"
+      - "the number of points of G/H fixed by a subgroup P of p-power order, modulo p"
+      - "order the lines of the proof of the congruence; find the flaw in a proof that works modulo |P|"
+      - "a group of order p^k acting on a group of order p^m by automorphisms fixes a non-identity element (uses grp.homs.automorphism-group)"
+      - "count the p-tuples (x_1, ..., x_p) of elements of G with product e, and the ones fixed by rotation of the entries"
+      - "the number of solutions of x^p = e in a finite group G is congruent to |G|^(p-1) modulo p, whether or not p divides |G|"
+      - "explore: for which finite groups does every action on a set of size coprime to the order of the group have a fixed point"
+      - "a challenge: a prime congruent to 1 modulo 4 is a sum of two squares, by two maps of order 2 on a finite set of triples"
+    techniques: [tech.count-fixed-points-mod-p, tech.let-the-group-act, tech.sum-over-orbits, tech.cyclic-shift-on-tuples]
+
+  - slug: cauchy
+    title: "Cauchy's theorem"
+    hard: true
+    assumes: [grp.actions.fixed-point-congruence, grp.actions.class-equation, grp.actions.class-size, grp.actions.orbit-stabiliser, grp.actions.translation-on-subsets, grp.actions.lucas-congruence, grp.actions.smallest-prime-index, grp.cosets.lagrange, grp.cosets.quotient-group, grp.cosets.centre, grp.cosets.centraliser, grp.cosets.product-formula, grp.foundations.order-of-element, grp.foundations.order-of-power, grp.foundations.generated-subgroup]
+    pair: "S_3, of order 6, in which one finds elements of order 2 and 3; and A_4, of order 12, in which one finds elements of order 2 and 3 and none of order 4, 6 or 12: which divisors of the order of a group are certain to be orders of elements?"
+    statements:
+      - {id: grp.actions.cauchy, kind: theorem, gist: "if a prime p divides the order of a finite group G then G has an element of order p"}
+      - {id: grp.actions.cauchy-abelian, kind: theorem, gist: "if a prime p divides the order of a finite abelian group then the group has an element of order p"}
+      - {id: grp.actions.solutions-of-x-to-the-p, kind: theorem, gist: "if p divides |G| then the number of solutions of x^p = e in G is divisible by p; so the number of elements of order p is congruent to -1, and the number of subgroups of order p to 1, modulo p"}
+      - {id: grp.actions.prime-power-order-by-elements, kind: theorem, gist: "the order of a finite group is a power of p iff the order of each of its elements is a power of p"}
+      - {id: grp.actions.order-pq-normal-subgroup, kind: theorem, gist: "a group of order pq, with primes p < q, has exactly one subgroup of order q, and it is normal"}
+    proofs:
+      - {of: grp.actions.cauchy, slug: proof-rotate-tuples-with-product-e, idea: "the cyclic group of order p rotates the |G|^(p-1) tuples (x_1,...,x_p) with product e; the fixed tuples are (x,...,x) with x^p = e; their number is divisible by p and (e,...,e) is one of them"}
+      - {of: grp.actions.cauchy, slug: proof-induction-with-the-class-equation, idea: "strong induction on |G|: if p divides the order of a proper centraliser, use it; otherwise p divides the size of every class with more than one element, hence the order of the centre, and the abelian case applies"}
+      - {of: grp.actions.cauchy, slug: proof-stabiliser-of-a-subset-of-prime-power-size, idea: "let p^k be the full power of p in |G|; G acts by translation on the subsets of size p^k, whose number is not divisible by p; a subset in an orbit of size prime to p has stabiliser of order exactly p^k, and a suitable power of one of its non-identity elements has order p"}
+      - {of: grp.actions.cauchy-abelian, slug: proof-quotient-by-a-cyclic-subgroup, idea: "induct on |G|: take x != e; if p divides the order of x a power of x works; otherwise the quotient by the subgroup generated by x has an element of order p, and any lift has order a multiple of p"}
+      - {of: grp.actions.cauchy-abelian, slug: proof-order-divides-the-product-of-element-orders, idea: "G is the product of the cyclic subgroups generated by its elements, and by the product formula |G| divides the product of their orders; so p divides the order of some element"}
+      - {of: grp.actions.solutions-of-x-to-the-p, slug: proof-read-off-the-fixed-tuples, idea: "the count of fixed tuples in the rotation proof is the number of solutions; each subgroup of order p holds p-1 elements of order p and two such subgroups share only e"}
+      - {of: grp.actions.prime-power-order-by-elements, slug: proof-lagrange-one-way-cauchy-the-other, idea: "orders of elements divide |G|; and a prime q other than p dividing |G| would give an element of order q"}
+      - {of: grp.actions.order-pq-normal-subgroup, slug: proof-cauchy-then-smallest-prime-index, idea: "an element of order q generates a subgroup of index p, the smallest prime dividing pq, so it is normal; a second subgroup of order q would make a product set of q^2 > pq elements"}
+    false_statements:
+      - {id: grp.actions.false-element-of-every-divisor-order, gist: "if d divides |G| then G has an element of order d", witness: "the Klein four-group has no element of order 4; this is the smallest witness, and also shows that p^2 dividing |G| does not give an element of order p^2"}
+      - {id: grp.actions.false-unique-subgroup-of-order-p, gist: "a group whose order is divisible by p has exactly one subgroup of order p", witness: "the Klein four-group has three subgroups of order 2; the number is only congruent to 1 modulo p"}
+      - {id: grp.actions.false-lift-has-order-p, gist: "if xN has order p in G/N then x has order p", witness: "in the cyclic group of order 4 generated by g, with N generated by g^2, the coset gN has order 2 and g has order 4"}
+      - {id: grp.actions.false-elements-of-order-d-congruence, gist: "if d divides |G| then the number of elements of order d is congruent to -1 modulo d", witness: "the cyclic group of order 4 has two elements of order 4"}
+    examples:
+      - "the rotation proof for S_3: with p = 2, 6 pairs of which 4 are fixed; with p = 3, 36 triples of which 3 are fixed"
+      - "the class equation proof run on S_3, A_4 and D_5"
+      - "elements of order p: A_4 has 3 of order 2 and 8 of order 3; S_4 has 9 and 8; A_5 has 15, 20 and 24 of orders 2, 3, 5; Q_8 has 1 of order 2"
+      - "a group of order 6 has elements of orders 2 and 3, and a normal subgroup of order 3 (grp.classification.order-up-to-7)"
+      - "the case p = 2 alone: pair each x with its inverse; the unpaired elements are the solutions of x^2 = e"
+      - "non-example: A_4 has no element of order 6, and no subgroup of order 6 either (grp.permutations.a4-no-subgroup-of-order-6)"
+    exercise_themes:
+      - "carry out the rotation count for small groups and small primes: list the fixed tuples"
+      - "order the lines of each of the three proofs; supply the step that fixed tuples are constant; find the flaw in an induction that applies the hypothesis to G itself, and in a lifting step that claims order exactly p"
+      - "count the elements and the subgroups of order p in S_4, A_4, D_n, Q_8 and S_5 and check the two congruences"
+      - "the abelian case in two ways"
+      - "a finite group in which every element has order a power of p; a finite group with x^2 = e for all x has order a power of 2 (uses grp.foundations.exponent-two-abelian)"
+      - "groups of order 6, 10, 14, 15: what Cauchy's theorem and the index theorems give (grp.classification.order-2p)"
+      - "true or false: the near misses listed above"
+      - "a group of order pq with p < q: the subgroup of order q is unique and normal; when must the group be cyclic"
+      - "a group of even order has an odd number of elements of order 2"
+      - "Cauchy's theorem for S_n directly from cycle types (uses grp.permutations.order-from-cycle-type)"
+      - "a transitive action on a set with a prime number p of points: the group contains an element acting as a p-cycle (uses grp.permutations.cycle-decomposition)"
+      - "explore: for d dividing |G|, the number of solutions of x^d = e in S_3, S_4, Q_8 and A_4 is a multiple of d"
+      - "example hunt: a group of order divisible by pq, p and q distinct primes, with no element of order pq, of smallest order"
+      - "the order of a finite group and the least common multiple of the orders of its elements have the same prime divisors"
+      - "infinite groups: one in which every element has order a power of p, and one with no element of finite order except e (uses grp.zoo.q-and-q-mod-z, grp.zoo.z)"
+      - "compare the three proofs: which gives the count modulo p, which gives a subgroup of order p^k (grp.sylow.existence), which uses only the class equation"
+      - "a finite group in which the map x -> x^p is a bijection has order prime to p, and conversely"
+    techniques: [tech.cyclic-shift-on-tuples, tech.count-fixed-points-mod-p, tech.induct-on-the-order, tech.pass-to-the-quotient, tech.sum-over-orbits, tech.let-the-group-act]
+
+  - slug: orbit-counting
+    title: "Counting orbits: the Cauchy-Frobenius lemma"
+    hard: false
+    assumes: [grp.actions.orbit, grp.actions.orbit-stabiliser, grp.actions.stabilisers-conjugate, grp.actions.transitive-action, grp.actions.coset-action, grp.actions.induced-actions, grp.actions.fixed-point-set, grp.actions.conjugation-action, grp.actions.class-size, grp.actions.commuting-pairs, grp.actions.union-of-conjugates, grp.actions.double-cosets]
+    pair: "The four rotations of a square acting on the 16 colourings of its vertices in 2 colours, and S_3 acting on {1,2,3}: for each group element count the things it fixes, add up, and divide by the order of the group."
+    statements:
+      - {id: grp.actions.orbit-counting, kind: theorem, gist: "if a finite group G acts on a finite set X, the number of orbits is (1/|G|) times the sum over g in G of |fix(g)|"}
+      - {id: grp.actions.fixed-points-constant-on-classes, kind: theorem, gist: "conjugate elements fix the same number of points: fix(h g h^-1) = h.fix(g); so the sum may be taken class by class"}
+      - {id: grp.actions.derangement-exists, kind: theorem, gist: "a finite group acting transitively on a set with more than one point contains an element that fixes no point"}
+      - {id: grp.actions.orbits-on-pairs, kind: theorem, gist: "the number of orbits of G on X x X is the average of |fix(g)|^2; for a transitive action it equals the number of orbits of a point stabiliser on X"}
+      - {id: grp.actions.weighted-orbit-counting, kind: theorem, gist: "if w is a function on X constant on orbits, the sum of w over the orbits is (1/|G|) times the sum over g of the sum of w(x) over the points x fixed by g"}
+    proofs:
+      - {of: grp.actions.orbit-counting, slug: proof-count-pairs-two-ways, idea: "count the pairs (g,x) with g.x = x by g and by x; by x the count is the sum of |G_x|, and along one orbit these add up to |G|"}
+      - {of: grp.actions.orbit-counting, slug: proof-reduce-to-one-orbit, idea: "both sides add over invariant subsets, and in a transitive action each point is fixed by |G|/|X| elements"}
+      - {of: grp.actions.orbit-counting, slug: proof-trace-of-the-averaging-operator, idea: "on the vector space with basis X the average of the permutation matrices is a projection onto the fixed vectors; its trace is the average number of fixed points and its rank is the number of orbits"}
+      - {of: grp.actions.fixed-points-constant-on-classes, slug: proof-translate-the-fixed-set, idea: "x is fixed by g iff h.x is fixed by h g h^-1"}
+      - {of: grp.actions.derangement-exists, slug: proof-average-one-and-the-identity-fixes-more, idea: "the average number of fixed points is 1 and the identity fixes more than one, so some element fixes fewer than one"}
+      - {of: grp.actions.orbits-on-pairs, slug: proof-fixed-pairs-are-pairs-of-fixed-points, idea: "g fixes (x,y) iff it fixes x and y; and an orbit on pairs meets {x} x X in an orbit of G_x"}
+      - {of: grp.actions.weighted-orbit-counting, slug: proof-count-pairs-with-weights, idea: "the same double count with each pair (g,x) weighted by w(x)"}
+      - {of: grp.actions.union-of-conjugates, slug: proof-a-derangement-on-the-cosets, idea: "G acts transitively on the cosets of a proper subgroup H; an element fixing no coset lies in no conjugate of H"}
+      - {of: grp.actions.commuting-pairs, slug: proof-orbit-counting-for-conjugation, idea: "for conjugation, fix(g) is the centraliser of g, so the number of classes is the average order of a centraliser"}
+    false_statements:
+      - {id: grp.actions.false-orbits-number-size-over-order, gist: "the number of orbits is |X| / |G|", witness: "the group of order 2 generated by (1 2) on {1,2,3} has 2 orbits, not 3/2; the formula holds only when the action is free"}
+      - {id: grp.actions.false-no-common-fixed-point-gives-a-derangement, gist: "a finite group acting with no point fixed by the whole group contains an element that fixes no point", witness: "the Klein four-group V = {e,a,b,c} on the six points V/<a> + V/<b> + V/<c>: every element fixes at least two points. The action is not transitive"}
+      - {id: grp.actions.false-derangement-in-infinite-groups, gist: "an infinite group acting transitively on an infinite set contains an element that fixes no point", witness: "invertible complex 2 x 2 matrices acting on the lines through the origin: every matrix has an eigenvector"}
+      - {id: grp.actions.false-orbits-on-pairs-is-a-square, gist: "the number of orbits on X x X is the square of the number of orbits on X", witness: "S_2 on {1,2}: one orbit on points, two on pairs"}
+    examples:
+      - "rotations of a square on 2-coloured vertices: (16 + 2 + 4 + 2)/4 = 6 orbits"
+      - "S_4 on four points, class by class: (1.4 + 6.2 + 3.0 + 8.1 + 6.0)/24 = 1"
+      - "S_n on n points: the average number of fixed points is 1 and the average of its square is 2, for n >= 2"
+      - "elements fixing no point: 3 of the 12 in A_4 on four points, 9 of the 24 in S_4"
+      - "conjugation in S_3: (6 + 3.2 + 2.3)/6 = 3 classes"
+      - "the number of graphs on 4 vertices up to isomorphism is 11, from S_4 acting on the 64 sets of edges"
+      - "non-example: invertible complex matrices on lines, where every element fixes a point"
+    exercise_themes:
+      - "count the orbits of explicit small actions, organising the sum by conjugacy classes"
+      - "given the number of orbits and all but one of the fixed point counts, find the missing one"
+      - "order the lines of the double counting proof; supply the step that stabiliser orders along an orbit add up to |G|; find the flaw in a count that divides |X| by |G|"
+      - "a transitive action has average 1, hence an element with no fixed point; a challenge: at least |G|/|X| elements have none"
+      - "a finite group is not the union of the conjugates of a proper subgroup, by fixed-point-free elements"
+      - "the average of |fix(g)|^2 and the number of orbits of a point stabiliser, for D_4 on 4 points, A_4 on 4 points, and x -> ax + b on the field of 5 elements (uses grp.zoo.f20)"
+      - "the number of conjugacy classes as an average of centraliser orders"
+      - "necklaces of 3, 4 and 5 beads in 2 colours under rotation, by hand, as a warm-up"
+      - "orbits of invertible 2 x 2 matrices over the field of p elements on vectors, on lines, on pairs of lines"
+      - "the number of double cosets HgK as the number of orbits of H on G/K"
+      - "true or false: the near misses listed above"
+      - "the number of orbits of S_n on k-tuples of points, as the average of |fix|^k, for k up to 3"
+      - "the weighted form: add a weight over orbits"
+      - "the number of fixed points of a random group element: its mean is the number of orbits; for a transitive action its variance is the number of orbits on pairs minus 1"
+      - "the number of graphs on 3, 4 and 5 vertices up to isomorphism"
+      - "the number of orbits of G on the functions from X to a set of k colours is the average of k^c(g), with c(g) the number of cycles of g on X (uses grp.permutations.cycle-decomposition)"
+      - "the average number of points fixed by an element of S_n on k-element subsets"
+    techniques: [tech.count-two-ways, tech.average-over-the-group, tech.sum-over-orbits, tech.sum-over-classes, tech.let-the-group-act]
+
+  - slug: colourings
+    title: "Counting colourings: necklaces, bracelets and solids"
+    hard: false
+    assumes: [grp.actions.orbit-counting, grp.actions.fixed-points-constant-on-classes, grp.actions.weighted-orbit-counting, grp.actions.induced-actions, grp.actions.free-orbits, grp.actions.kernel-of-action, grp.permutations.cycle-decomposition, grp.foundations.totient-sum, grp.foundations.order-of-power, grp.foundations.subgroups-of-cyclic]
+    pair: "Necklaces of 4 beads in 2 colours counted up to the 4 rotations, giving 6, and up to all 8 symmetries of the square, giving 6 again; necklaces of 6 beads in 2 colours counted up to rotation, giving 14, and up to all 12 symmetries, giving 13: when does allowing reflections change the count?"
+    statements:
+      - {id: grp.actions.colouring-count, kind: theorem, gist: "if a finite group G acts on a finite set X, the number of orbits of G on the colourings of X in k colours is (1/|G|) times the sum over g of k^c(g), where c(g) is the number of cycles of g on X"}
+      - {id: grp.actions.necklace-count, kind: theorem, gist: "the number of colourings of the vertices of a regular n-gon in k colours up to rotation is (1/n) times the sum over d dividing n of phi(d) k^(n/d)"}
+      - {id: grp.actions.bracelet-count, kind: theorem, gist: "up to rotation and reflection the number is half the necklace count plus k^((n+1)/2) / 2 for n odd, and plus (k^(n/2) + k^(n/2 + 1)) / 4 for n even"}
+      - {id: grp.actions.cube-colourings, kind: theorem, gist: "up to rotation a cube has (k^6 + 3k^4 + 12k^3 + 8k^2)/24 colourings of its faces, (k^8 + 17k^4 + 6k^2)/24 of its vertices and (k^12 + 6k^7 + 3k^6 + 8k^4 + 6k^3)/24 of its edges in k colours"}
+      - {id: grp.actions.distinct-colourings, kind: theorem, gist: "if G acts faithfully on a set X of n points then G acts freely on the n! colourings of X that use n different colours once each, so there are n!/|G| of them up to symmetry"}
+      - {id: grp.actions.cycle-index, kind: definition, gist: "the cycle index of G on X is the average over g in G of the monomial in a_1, a_2, ... recording the cycle type of g: the product of a_i^(number of i-cycles of g)"}
+      - {id: grp.actions.polya-enumeration, kind: theorem, gist: "substituting for a_i the sum of the i-th powers of the colour variables in the cycle index gives the generating function that counts orbits of colourings by the number of points of each colour"}
+    proofs:
+      - {of: grp.actions.colouring-count, slug: proof-fixed-means-constant-on-cycles, idea: "a colouring is fixed by g iff it is constant on each cycle of g, so g fixes k^c(g) colourings; then count orbits by the Cauchy-Frobenius lemma"}
+      - {of: grp.actions.necklace-count, slug: proof-cycles-of-a-rotation, idea: "rotation by j steps has gcd(n,j) cycles; grouping the rotations by their order d, there are phi(d) of them, each with n/d cycles"}
+      - {of: grp.actions.necklace-count, slug: proof-count-colourings-by-period, idea: "the rotation group acts freely on the colourings of exact period d, viewed on a d-gon; count those by inclusion and exclusion over divisors and add up over d"}
+      - {of: grp.actions.bracelet-count, slug: proof-add-the-reflections-by-parity, idea: "for n odd each of the n reflections has (n+1)/2 cycles; for n even half of them have n/2 + 1 cycles and half have n/2"}
+      - {of: grp.actions.cube-colourings, slug: proof-sort-the-rotations-by-axis, idea: "the 24 rotations are the identity, 6 quarter turns and 3 half turns about face axes, 8 turns about vertex axes and 6 half turns about edge axes; count the cycles of each kind on faces, vertices and edges"}
+      - {of: grp.actions.distinct-colourings, slug: proof-the-action-on-bijections-is-free, idea: "an element fixing a colouring with all colours different fixes every point of X, so it is the identity by faithfulness"}
+      - {of: grp.actions.polya-enumeration, slug: proof-weighted-count-with-monomial-weights, idea: "give a colouring the monomial of its colours as weight; the weights of the colourings fixed by g factor over the cycles of g"}
+    false_statements:
+      - {id: grp.actions.false-divide-by-the-order-of-the-group, gist: "the number of colourings up to symmetry is k^n divided by |G|", witness: "2 beads in 2 colours under the exchange: 3 colourings up to symmetry, not 4/2"}
+      - {id: grp.actions.false-reflections-halve-the-count, gist: "allowing reflections halves the number of necklaces", witness: "3 beads in 2 colours: 4 up to rotation and 4 up to rotation and reflection"}
+      - {id: grp.actions.false-two-colour-necklaces-are-symmetric, gist: "with 2 colours every necklace is the same as its mirror image, for every n", witness: "n = 6: 14 necklaces and 13 bracelets; for n <= 5 the two counts agree"}
+      - {id: grp.actions.false-count-depends-only-on-the-group, gist: "the number of colourings up to symmetry depends only on the group and on the number of points", witness: "S_4 acts on the 6 faces of a cube as its rotation group and on the 6 edges of a tetrahedron as its full symmetry group; in 2 colours the counts are 10 and 11"}
+    examples:
+      - "necklaces in 2 colours for n = 3, ..., 7: 4, 6, 8, 14, 20; in 3 colours: 11, 24, 51, 130, 315"
+      - "bracelets in 2 colours for n = 3, ..., 7: 4, 6, 8, 13, 18"
+      - "the cube: 10 colourings of the faces in 2 colours and 57 in 3; 23 of the vertices and 218 of the edges in 2 colours; 30 with six different colours on the faces"
+      - "the tetrahedron: (k^4 + 11k^2)/12 colourings of the faces up to rotation; 5, 15, 36 for k = 2, 3, 4, while up to all symmetries k = 4 gives 35"
+      - "the dodecahedron: (k^12 + 15k^6 + 44k^4)/60 colourings of the faces, 96 for k = 2"
+      - "the cycle index of the rotations of a square, of all its symmetries, and of the cube on its faces"
+      - "2-coloured necklaces of 6 beads by the number of black beads: 1, 1, 3, 4, 3, 1, 1"
+      - "non-example: colourings in which neighbouring beads must differ are not counted by k^c(g); the fixed colourings must be recounted"
+    exercise_themes:
+      - "necklaces for given n and k; for n prime the count is (k^p - k)/p + k"
+      - "bracelets for n odd and n even; the first n at which bracelets and necklaces differ for 2 and for 3 colours"
+      - "the cube: faces, vertices and edges in k colours; faces with 3 red and 3 blue; with 2 red, 2 blue, 2 green"
+      - "the tetrahedron, the octahedron, the dodecahedron, a prism, a pyramid over an n-gon"
+      - "all colours different: the 30 colourings of a cube with six colours; the 2 ways to number a die so that opposite faces add up to 7"
+      - "true or false: the near misses listed above"
+      - "cycle indices of C_n and D_n on n points, of S_3, A_4 and S_4 on their natural sets, and of the cube on faces, vertices and edges"
+      - "pattern inventories: the generating function for 2-coloured necklaces of 6 beads; for the faces of a cube in 2 colours"
+      - "the number of graphs on 3, 4 and 5 vertices up to isomorphism, and on 4 vertices by number of edges"
+      - "counting isomers: substituted benzene rings as 2- and 3-coloured hexagons; a carbon atom with four different neighbours as a 4-coloured tetrahedron"
+      - "colourings with neighbouring beads different, up to rotation: recount the fixed colourings"
+      - "colourings of the faces of a cube in 2 colours up to rotation and exchange of the two colours"
+      - "find the flaw: a count that divides by |G|, one that forgets a class of rotations, one that miscounts the cycles of an edge rotation on faces"
+      - "order the lines of the proof that g fixes k^c(g) colourings"
+      - "the necklace formula from colourings of exact period d; the number of colourings of exact period n up to rotation"
+      - "colourings of the cells of a 2 x 2 and of a 3 x 3 board in 2 colours up to the symmetries of the square: 6 and 102"
+      - "necklaces of n beads with exactly m black beads: (1/n) times the sum over d dividing gcd(n,m) of phi(d) C(n/d, m/d)"
+      - "explore: which 2-coloured necklaces of 6, 7 and 8 beads differ from their mirror images"
+    techniques: [tech.average-over-the-group, tech.sum-over-classes, tech.fixed-means-constant-on-cycles, tech.classify-symmetries-by-axis, tech.count-two-ways]
+
+  - slug: platonic-solids
+    title: "The rotation groups of the Platonic solids"
+    hard: true
+    assumes: [grp.actions.action, grp.actions.orbit-stabiliser, grp.actions.kernel-of-action, grp.actions.regular-action, grp.actions.equivariant-map, grp.actions.transitive-is-coset-action, grp.actions.orbit-counting, grp.actions.class-equation, grp.homs.first-isomorphism, grp.homs.simple-group, grp.cosets.lagrange, grp.cosets.centre, grp.permutations.alternating-group, grp.permutations.an-generated-by-3-cycles, grp.permutations.generators-of-sn, grp.permutations.sign]
+    pair: "The rotations of a regular tetrahedron permuting its 4 vertices, and the rotations of a cube permuting its 4 long diagonals: in each case count the rotations by orbit and stabiliser, and ask which permutations of the four objects occur."
+    statements:
+      - {id: grp.actions.rotation-group-orders, kind: theorem, gist: "the rotation groups of the tetrahedron, cube, octahedron, dodecahedron and icosahedron have orders 12, 24, 24, 60, 60: twice the number of edges in each case"}
+      - {id: grp.actions.tetrahedron-is-a4, kind: theorem, gist: "the rotation group of a regular tetrahedron acts faithfully on the 4 vertices with image A_4; its full symmetry group, with reflections, is S_4"}
+      - {id: grp.actions.cube-is-s4, kind: theorem, gist: "the rotation group of a cube acts faithfully on the 4 long diagonals and is isomorphic to S_4; the full symmetry group has order 48 and is the direct product of the rotation group with the group of order 2 generated by x -> -x"}
+      - {id: grp.actions.cube-and-its-tetrahedra, kind: theorem, gist: "the rotations of a cube permute its 2 inscribed tetrahedra with kernel the rotation group of a tetrahedron, and its 3 axes through face centres with kernel a Klein four-group and image S_3"}
+      - {id: grp.actions.dodecahedron-is-a5, kind: theorem, gist: "the rotation group of a dodecahedron acts faithfully on its 5 inscribed cubes and is isomorphic to A_5; the full symmetry group has order 120, is the direct product of the rotation group with the group generated by x -> -x, and is not isomorphic to S_5"}
+      - {id: grp.actions.dual-solids, kind: theorem, gist: "dual solids have the same symmetry group: face -> its centre is an equivariant bijection from the faces of a solid to the vertices of its dual"}
+      - {id: grp.actions.pole-counting-equation, kind: theorem, gist: "if G is a finite group of rotations of space of order n > 1 and its orbits of poles have stabilisers of orders r_1, ..., r_m, then 2 - 2/n = the sum of (1 - 1/r_i); so m is 2 or 3"}
+    proofs:
+      - {of: grp.actions.rotation-group-orders, slug: proof-orbit-stabiliser-on-faces, idea: "the faces form one orbit and the stabiliser of a face is the cyclic group of rotations about its centre"}
+      - {of: grp.actions.rotation-group-orders, slug: proof-regular-on-directed-edges, idea: "the rotations move any directed edge to any other in exactly one way, and there are twice as many directed edges as edges"}
+      - {of: grp.actions.tetrahedron-is-a4, slug: proof-faithful-and-generated-by-3-cycles, idea: "a rotation fixing all four vertices is the identity; the rotations about vertex axes act as 3-cycles, so the image contains A_4, and it has order 12"}
+      - {of: grp.actions.cube-is-s4, slug: proof-faithful-on-diagonals-then-compare-orders, idea: "a rotation mapping each long diagonal to itself is the identity, checked on the possible axes; an injective map between groups of order 24 is an isomorphism"}
+      - {of: grp.actions.cube-is-s4, slug: proof-edge-half-turns-are-transpositions, idea: "the half turn about the axis through the midpoints of two opposite edges exchanges two diagonals and keeps the other two; transpositions generate S_4, so the map is onto, and the orders agree"}
+      - {of: grp.actions.cube-and-its-tetrahedra, slug: proof-two-further-actions-of-the-cube-group, idea: "act on the 2 tetrahedra and on the 3 axes and identify the kernels by counting which rotations preserve each"}
+      - {of: grp.actions.dodecahedron-is-a5, slug: proof-act-on-the-five-inscribed-cubes, idea: "check the three kinds of rotation: those about face axes cycle the five diagonals of a face, one from each cube; those about vertex axes act as 3-cycles; the half turns act as double transpositions; so the action is faithful, and its image contains all 20 of the 3-cycles of S_5, which generate A_5, of order 60"}
+      - {of: grp.actions.dodecahedron-is-a5, slug: proof-classes-by-angle-then-simplicity, idea: "rotations through the same angle about equivalent axes are conjugate, which sorts the group into sets of sizes 1, 15, 20, 12, 12, each inside one class; no union of them containing the identity has size dividing 60 except sizes 1 and 60; so the group is simple, the action on the five cubes is faithful, and the image lies in A_5 because its even elements form a normal subgroup of index at most 2"}
+      - {of: grp.actions.dual-solids, slug: proof-centres-of-faces-move-with-the-solid, idea: "a symmetry maps faces to faces and centres to centres, so the bijection commutes with the group"}
+      - {of: grp.actions.pole-counting-equation, slug: proof-count-pole-rotation-pairs-two-ways, idea: "each of the n - 1 non-identity rotations has 2 poles; a pole with stabiliser of order r is fixed by r - 1 of them and lies in an orbit of n/r poles"}
+    false_statements:
+      - {id: grp.actions.false-icosahedral-full-group-is-s5, gist: "the full symmetry group of the icosahedron, of order 120, is isomorphic to S_5", witness: "it contains x -> -x, which commutes with every symmetry; the centre of S_5 is trivial"}
+      - {id: grp.actions.false-full-group-is-rotations-times-c2, gist: "the full symmetry group of every Platonic solid is the direct product of its rotation group with a group of order 2", witness: "the tetrahedron: its full group is S_4, which has elements of order 4, while A_4 x C_2 has none; x -> -x is not a symmetry of a tetrahedron"}
+      - {id: grp.actions.false-five-solids-five-groups, gist: "the five Platonic solids have five different rotation groups", witness: "the cube and the octahedron share one, the dodecahedron and the icosahedron another: there are three"}
+      - {id: grp.actions.false-cube-group-faithful-on-face-axes, gist: "the rotation group of the cube acts faithfully on its 3 axes through face centres", witness: "the half turn about one of these axes maps each of the three axes to itself"}
+    examples:
+      - "the cube by axis: 1 + 6 + 3 + 8 + 6 = 24 rotations, acting on the diagonals as the identity, 4-cycles, double transpositions, 3-cycles and transpositions"
+      - "the tetrahedron: 1 + 8 + 3 = 12; the dodecahedron: 1 + 24 + 20 + 15 = 60"
+      - "orbit times stabiliser for faces, vertices and edges of each solid: for the dodecahedron 12 x 5, 20 x 3, 30 x 2"
+      - "the cube group on 2 tetrahedra, 3 axes, 4 diagonals, 6 faces, 8 vertices, 12 edges: the coset spaces of subgroups of orders 12, 8, 6, 4, 3, 2"
+      - "the rotations of a dodecahedron through 72 and through 144 degrees form the two classes of elements of order 5"
+      - "the 60 vertices of a truncated icosahedron: the rotation group acts regularly on them"
+      - "non-example: x -> -x is a symmetry of the cube, octahedron, dodecahedron and icosahedron but not of the tetrahedron"
+    exercise_themes:
+      - "the order of each rotation group by orbit and stabiliser on faces, on vertices and on edges"
+      - "list the rotations of each solid by axis and angle; count the elements of each order and match them with cycle types"
+      - "the permutation of the four diagonals given by each kind of rotation of the cube"
+      - "identify the stabiliser of a face, a vertex, an edge, a diagonal, a face axis, an inscribed tetrahedron"
+      - "the actions of the cube group on 2, 3, 4, 6, 8 and 12 objects: kernels, images, and which pairs are isomorphic actions"
+      - "full symmetry groups: S_4 for the tetrahedron, S_4 x C_2 for the cube, A_5 x C_2 for the icosahedron and why that is not S_5 (uses grp.products.internal-direct-product, grp.cosets.centre)"
+      - "true or false: the near misses listed above"
+      - "the dodecahedron: its 5 cubes, its 6 face axes, 10 vertex axes and 15 edge axes; the 15 edge axes form 5 triples of perpendicular axes"
+      - "conjugacy classes read geometrically: same angle about equivalent axes; compare with the classes of A_5 (grp.permutations.class-splitting-in-an)"
+      - "subgroups seen in the solids: the tetrahedral group inside the cube group; dihedral groups as stabilisers of axes; A_4 as the stabiliser of an inscribed cube in the dodecahedron"
+      - "derive the pole equation and solve it; match the solutions with cyclic groups, dihedral groups and the three groups of the solids (the classification is grp.linear.finite-subgroups-of-so3)"
+      - "the rotation group of a regular n-gon lying in space is dihedral of order 2n; of a pyramid, cyclic (uses grp.zoo.dn)"
+      - "duality: write the equivariant bijections between the cube and the octahedron; the tetrahedron is its own dual"
+      - "the order of the rotation group is twice the number of edges; relate V, E, F to orbit sizes"
+      - "find the flaw in 'the cube group has order 24 and permutes 8 vertices, so it is S_4'; order the lines of the proof through the diagonals"
+      - "the rotation group of the dodecahedron is simple: redo the class count and compare with grp.permutations.a5-simple"
+      - "explore: the map from the cube group to S_3 through the three axes, the preimages of the subgroups of S_3, and the solids they preserve"
+      - "the number of colourings of the faces of a dodecahedron in 2 colours, as a check on the list of rotations"
+    techniques: [tech.count-by-orbit-stabiliser, tech.build-an-action-to-get-a-homomorphism, tech.compare-orders, tech.classify-symmetries-by-axis, tech.transport-of-structure, tech.count-two-ways]
+
+  - slug: mixed-sheet
+    title: "Mixed sheet: group actions"
+    hard: false
+    assumes: [grp.actions.orbit-stabiliser, grp.actions.coset-action, grp.actions.n-factorial, grp.actions.transitive-is-coset-action, grp.actions.class-equation, grp.actions.cauchy, grp.actions.fixed-point-congruence, grp.actions.orbit-counting, grp.actions.kernel-is-intersection-of-stabilisers, grp.actions.decomposition-into-orbits, grp.cosets.lagrange, grp.foundations.generated-subgroup]
+    pair: "No pair: this sheet introduces no new phenomenon; its four statements are applications that each need several lessons of the cluster."
+    statements:
+      - {id: grp.actions.q8-needs-eight-points, kind: theorem, gist: "Q_8 has no faithful action on a set with fewer than 8 points; so it is not isomorphic to a subgroup of S_7"}
+      - {id: grp.actions.petersen-graph-symmetries, kind: theorem, gist: "the group of symmetries of the Petersen graph is isomorphic to S_5, acting on the 2-element subsets of a 5-element set"}
+      - {id: grp.actions.finitely-many-subgroups-of-index-n, kind: theorem, gist: "a group generated by d elements has at most n (n!)^(d-1) subgroups of index n; in particular finitely many"}
+      - {id: grp.actions.two-squares-by-involutions, kind: theorem, gist: "a prime congruent to 1 modulo 4 is a sum of two squares"}
+    proofs:
+      - {of: grp.actions.q8-needs-eight-points, slug: proof-every-non-trivial-subgroup-contains-minus-one, idea: "the kernel is the intersection of the stabilisers; every non-trivial subgroup of Q_8 contains -1, so a faithful action has a point with trivial stabiliser, whose orbit has 8 points"}
+      - {of: grp.actions.petersen-graph-symmetries, slug: proof-s5-on-pairs-and-an-upper-bound, idea: "S_5 acts faithfully on the 10 pairs preserving disjointness, so the symmetry group has at least 120 elements; a symmetry fixing a vertex and its three neighbours is determined by what it does to the two other neighbours of one of them, which bounds the order by 10 x 3 x 2 x 2"}
+      - {of: grp.actions.finitely-many-subgroups-of-index-n, slug: proof-subgroups-are-point-stabilisers-of-homomorphisms-to-sn, idea: "a subgroup H of index n and a numbering of its cosets with H numbered 1 give a transitive homomorphism to S_n in which H is the stabiliser of 1; there are (n-1)! numberings and at most (n!)^d homomorphisms"}
+      - {of: grp.actions.two-squares-by-involutions, slug: proof-two-involutions-on-a-finite-set, idea: "on the finite set of triples of positive integers with x^2 + 4yz = p one map of order 2 has exactly one fixed point, so the set has odd size, so the map exchanging y and z has a fixed point, which gives p = x^2 + (2y)^2"}
+    false_statements:
+      - {id: grp.actions.false-non-cyclic-groups-act-faithfully-on-fewer-points, gist: "a group of order n that is not cyclic has a faithful action on fewer than n points", witness: "the Klein four-group needs 4 points; Q_8 needs 8"}
+      - {id: grp.actions.false-subgroup-of-right-index-is-a-stabiliser, gist: "if G acts transitively on X then every subgroup of index |X| is the stabiliser of a point", witness: "the Klein four-group acting on 2 points with kernel one subgroup of order 2: the other two subgroups of order 2 fix no point"}
+      - {id: grp.actions.false-transitive-subgroup-is-the-whole-group, gist: "if G acts faithfully and transitively on X and a subgroup H is also transitive on X then H = G", witness: "A_3 inside S_3 on 3 points; what is true is G = H G_x"}
+      - {id: grp.actions.false-orbits-of-a-subgroup-have-equal-size, gist: "if G acts transitively on X then the orbits of any subgroup of G all have the same size", witness: "the subgroup generated by (1 2) in S_3 on 3 points has orbits of sizes 2 and 1; the statement holds for normal subgroups"}
+    examples:
+      - "the Petersen graph drawn on the 2-element subsets of {1,...,5}, two subsets joined when disjoint"
+      - "the triples (x,y,z) with x^2 + 4yz = p for p = 13 and p = 17, with both maps of order 2 written out"
+      - "the subgroups of index 2 and of index 3 in Z x Z counted through homomorphisms to S_2 and S_3: 3 and 4"
+      - "non-example: the dihedral group of order 8 does act faithfully on 4 points, since it has a non-trivial subgroup with trivial core"
+    exercise_themes:
+      - "compute without being told which tool: orbits, stabilisers, kernels, numbers of orbits, class equations, for actions given concretely"
+      - "the order of a symmetry group found two ways: a solid, a graph, a design such as the Fano plane (168)"
+      - "true or false across the cluster, each with a proof or the smallest witness"
+      - "example hunts: an action with prescribed orbit sizes or none; a group with a prescribed class equation or none; a faithful action of smallest degree"
+      - "normality from index: mixed cases needing index 2, the smallest prime, the n! theorem, or none of them (uses grp.cosets.index-two-normal)"
+      - "non-simplicity from a subgroup of small index: orders 12, 24, 36, 48, 56 with a subgroup of stated order (compare grp.sylow.no-simple-below-60)"
+      - "existence of elements and subgroups: what Lagrange, Cauchy and the class equation give for groups of order 6, 10, 15, 21, 30 (uses grp.cosets.lagrange)"
+      - "fixed points by arithmetic: orbit sizes dividing the order, congruences modulo p, and averages"
+      - "find the flaw: an ill-defined action on cosets, a count that divides by |G|, an induction that applies its hypothesis to the group itself"
+      - "order the lines: orbit-stabiliser, the smallest-prime theorem, the rotation proof of Cauchy's theorem, each with lines that do not belong"
+      - "counting up to symmetry: boards, necklaces with constraints, graphs, colourings of a solid, with the group to be found first"
+      - "two actions to compare: isomorphic or not, with the invariant that decides"
+      - "actions of S_n and A_n: on points, pairs, cosets of small subgroups; kernels and images (uses grp.permutations.normal-subgroups-of-sn, grp.permutations.an-simple)"
+      - "prove: if G acts transitively on X and N is a normal subgroup, the orbits of N all have the same size and G permutes them"
+      - "prove: a finite group with a proper subgroup of index n > 1 has a normal subgroup of index at most n! other than G; an infinite group with a proper subgroup of finite index is not simple"
+      - "prove: a group of order p^k acting on a set of size prime to p; a subgroup of order p^k and a subgroup of index prime to p in the same group"
+      - "explore: the number of subgroups of index n in Z x Z for n up to 6, and a formula"
+      - "explore: for the groups of order 8 and 12, the least number of points on which each acts faithfully (uses grp.zoo.d4, grp.zoo.q8, grp.zoo.a4, grp.zoo.dic3)"
+    techniques: [tech.let-the-group-act, tech.act-on-cosets, tech.count-fixed-points-mod-p, tech.count-two-ways, tech.count-by-orbit-stabiliser, tech.kernel-is-the-core]
+
+cross_links:
+  - {from: grp.actions.action, rel: generalises, to: grp.permutations.cayley, reason: "Cayley's theorem is the faithful action of G on itself by left multiplication"}
+  - {from: grp.actions.orbit, rel: generalises, to: grp.cosets.coset, reason: "the right cosets of H are the orbits of H acting on G by left multiplication"}
+  - {from: grp.actions.orbit, rel: generalises, to: grp.permutations.cycle-decomposition, reason: "the cycles of a permutation are the orbits of the cyclic group it generates"}
+  - {from: grp.actions.orbit-stabiliser, rel: generalises, to: grp.cosets.lagrange, reason: "Lagrange's theorem is the case of H acting on G by left multiplication: the action is free, so every orbit, a coset of H, has |H| elements"}
+  - {from: grp.actions.orbit-stabiliser, rel: uses, to: grp.cosets.index, reason: "the size of the orbit is the index of the stabiliser"}
+  - {from: grp.actions.orbit-stabiliser, rel: same-idea-as, to: grp.homs.first-isomorphism, reason: "both identify the image of a map out of G with the cosets of the subgroup on which the map is constant"}
+  - {from: grp.actions.orbit-stabiliser, rel: illuminates, to: grp.linear.order-of-gl, reason: "the order of GL_n over a finite field is found by orbit and stabiliser on bases"}
+  - {from: grp.actions.stabilisers-conjugate, rel: illuminates, to: grp.cosets.normal-subgroup, reason: "a stabiliser is the same at every point of an orbit exactly when it is normalised by the elements moving the points"}
+  - {from: grp.actions.kernel-is-intersection-of-stabilisers, rel: uses, to: grp.cosets.core, reason: "the kernel of a transitive action is the core of a stabiliser"}
+  - {from: grp.actions.coset-action, rel: generalises, to: grp.permutations.cayley, reason: "H = 1 gives the regular action"}
+  - {from: grp.actions.coset-action, rel: uses, to: grp.cosets.core, reason: "the kernel of the action on G/H is the core of H"}
+  - {from: grp.actions.n-factorial, rel: uses, to: grp.homs.first-isomorphism, reason: "G modulo the kernel of the coset action is isomorphic to its image in S_n"}
+  - {from: grp.actions.finite-index-contains-normal-finite-index, rel: uses, to: grp.cosets.poincare, reason: "the second proof intersects finitely many conjugates of finite index"}
+  - {from: grp.actions.smallest-prime-index, rel: generalises, to: grp.cosets.index-two-normal, reason: "index 2 is the case p = 2"}
+  - {from: grp.actions.smallest-prime-index, rel: illuminates, to: grp.pgroups.maximal-subgroups, reason: "in a group of order p^n the smallest prime is p, so subgroups of index p are normal"}
+  - {from: grp.actions.smallest-prime-index, rel: illuminates, to: grp.sylow.order-pq, reason: "in a group of order pq with p < q the subgroup of order q has index the smallest prime"}
+  - {from: grp.actions.simple-group-index-bound, rel: illuminates, to: grp.sylow.no-simple-below-60, reason: "a subgroup of small index forces a simple group into a small symmetric group, the main tool for excluding orders"}
+  - {from: grp.actions.simple-group-index-bound, rel: illuminates, to: grp.sylow.simple-of-order-60, reason: "a simple group of order 60 with a subgroup of index 5 embeds in A_5"}
+  - {from: grp.actions.equivariant-map, rel: same-idea-as, to: grp.homs.homomorphism, reason: "both are the maps that respect the structure: here the action, there the product"}
+  - {from: grp.actions.transitive-is-coset-action, rel: generalises, to: grp.actions.orbit-stabiliser, reason: "the bijection of the orbit-stabiliser theorem is an isomorphism of actions"}
+  - {from: grp.actions.transitive-is-coset-action, rel: illuminates, to: grp.permutations.primitive-group, reason: "blocks of a transitive action are read off from the subgroups containing a point stabiliser"}
+  - {from: grp.actions.automorphisms-of-a-coset-space, rel: uses, to: grp.cosets.normaliser, reason: "the automorphism group of G/H is N_G(H)/H"}
+  - {from: grp.actions.class-size, rel: uses, to: grp.cosets.centraliser, reason: "the stabiliser of x under conjugation is its centraliser"}
+  - {from: grp.actions.class-equation, rel: illuminates, to: grp.pgroups.centre-nontrivial, reason: "for a group of order p^n every term other than |Z(G)| is divisible by p"}
+  - {from: grp.actions.class-equation, rel: illuminates, to: grp.permutations.a5-simple, reason: "the class equation 60 = 1 + 12 + 12 + 15 + 20 leaves no room for a normal subgroup"}
+  - {from: grp.actions.class-equation, rel: uses, to: grp.cosets.centre, reason: "the classes of size 1 are the elements of the centre"}
+  - {from: grp.actions.commuting-pairs, rel: uses, to: grp.cosets.quotient-by-centre-cyclic, reason: "the bound 5/8 needs the centre of a non-abelian group to have index at least 4"}
+  - {from: grp.actions.conjugation-on-subgroups, rel: uses, to: grp.cosets.normaliser, reason: "the stabiliser of H under conjugation is its normaliser"}
+  - {from: grp.actions.conjugation-on-subgroups, rel: illuminates, to: grp.sylow.counting, reason: "the number of Sylow p-subgroups is the index of the normaliser of one of them"}
+  - {from: grp.actions.double-coset-size, rel: generalises, to: grp.cosets.product-formula, reason: "g = e gives |HK| = |H||K| / |H intersect K|"}
+  - {from: grp.actions.double-cosets, rel: illuminates, to: grp.linear.bruhat, reason: "the Bruhat decomposition lists the double cosets of the upper triangular subgroup"}
+  - {from: grp.actions.translation-on-subsets, rel: illuminates, to: grp.sylow.existence, reason: "Wielandt's proof finds a Sylow subgroup as the stabiliser of a subset of size p^k"}
+  - {from: grp.actions.transitive-subgroup-factorisation, rel: generalises, to: grp.sylow.frattini-argument, reason: "G = N N_G(P) is the factorisation for N transitive on its own Sylow subgroups under conjugation"}
+  - {from: grp.actions.normaliser-index-congruence, rel: generalises, to: grp.pgroups.normalisers-grow, reason: "it gives H < N_G(H) for any subgroup of p-power order whose index is divisible by p, not only inside a p-group"}
+  - {from: grp.actions.fixed-point-congruence, rel: illuminates, to: grp.pgroups.centre-nontrivial, reason: "conjugation of a group of order p^n on itself has the centre as fixed set"}
+  - {from: grp.actions.fixed-point-congruence, rel: illuminates, to: grp.sylow.counting, reason: "a Sylow p-subgroup acting on the set of all of them by conjugation fixes exactly one, which gives the congruence modulo p"}
+  - {from: grp.actions.fixed-point-congruence, rel: illuminates, to: grp.sylow.conjugacy, reason: "a p-subgroup acting on the cosets of a Sylow subgroup has a fixed coset"}
+  - {from: grp.actions.fixed-vector, rel: illuminates, to: grp.sylow.sylow-of-gl, reason: "a subgroup of p-power order of GL_n over the field of p elements fixes a vector, and by induction is conjugate into the unitriangular group"}
+  - {from: grp.actions.cauchy, rel: specialises, to: grp.sylow.existence, reason: "when p divides |G| a Sylow p-subgroup is not trivial, and a non-trivial group of p-power order contains an element of order p"}
+  - {from: grp.actions.cauchy, rel: contrasts-with, to: grp.permutations.a4-no-subgroup-of-order-6, reason: "a prime divisor of |G| is the order of an element, but a composite divisor need not be the order of an element or of a subgroup"}
+  - {from: grp.actions.cauchy, rel: illuminates, to: grp.classification.order-2p, reason: "a group of order 2p has elements of orders 2 and p, the start of its classification"}
+  - {from: grp.actions.cauchy-abelian, rel: specialises, to: grp.abelian.converse-of-lagrange, reason: "a finite abelian group has a subgroup of every order dividing its order, in particular of prime order"}
+  - {from: grp.actions.orbit-counting, rel: uses, to: grp.actions.orbit-stabiliser, reason: "the stabiliser orders along an orbit add up to |G|"}
+  - {from: grp.actions.orbit-counting, rel: illuminates, to: grp.extensions.maschke, reason: "the third proof averages over the group to build a projection, the device used in Maschke's theorem"}
+  - {from: grp.actions.derangement-exists, rel: equivalent-to, to: grp.actions.union-of-conjugates, reason: "an element fixing no coset of H is an element outside every conjugate of H"}
+  - {from: grp.actions.necklace-count, rel: uses, to: grp.foundations.totient-sum, reason: "the rotations of an n-gon are grouped by order d, phi(d) of each, and the sum of phi(d) is n"}
+  - {from: grp.actions.cube-is-s4, rel: illuminates, to: grp.zoo.s4, reason: "it realises S_4 as a rotation group and its subgroups as stabilisers of parts of the cube"}
+  - {from: grp.actions.tetrahedron-is-a4, rel: illuminates, to: grp.zoo.a4, reason: "it realises A_4 as a rotation group"}
+  - {from: grp.actions.dodecahedron-is-a5, rel: illuminates, to: grp.zoo.a5, reason: "it realises A_5 as a rotation group and its classes as rotations by angle"}
+  - {from: grp.actions.pole-counting-equation, rel: illuminates, to: grp.linear.finite-subgroups-of-so3, reason: "the solutions of the equation are the first step of the classification of finite rotation groups"}
+  - {from: grp.actions.q8-needs-eight-points, rel: illuminates, to: grp.zoo.q8, reason: "it uses that every non-trivial subgroup of Q_8 contains -1"}
+  - {from: grp.actions.finitely-many-subgroups-of-index-n, rel: illuminates, to: grp.free.schreier-index-formula, reason: "subgroups of index n of a free group are counted through homomorphisms to S_n"}
+  - {from: grp.actions.order-pq-normal-subgroup, rel: specialises, to: grp.sylow.order-pq, reason: "it is the first step of the classification of groups of order pq"}

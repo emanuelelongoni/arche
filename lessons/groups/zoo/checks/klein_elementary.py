@@ -228,13 +228,19 @@ for i, x in enumerate(V):
 r_d2, s_d2 = perm([[1, 2], [3, 4]]), perm([[3, 4]])
 D2 = closure([r_d2, s_d2], compose, perm([]))
 assert len(D2) == 4 and all(compose(x, x) == perm([]) for x in D2)
+assert compose(r_d2, s_d2) == compose(s_d2, r_d2)
+d2pow = lambda g, k: g if k == 1 else perm([])
+d2map = {compose(d2pow(r_d2, i), d2pow(s_d2, j)): (i, j) for i in (0, 1) for j in (0, 1)}
+assert set(d2map) == set(D2) and sorted(d2map.values()) == sorted(V)  # the four r^i s^j are distinct
+assert all(d2map[compose(x, y)] == vmul(d2map[x], d2map[y]) for x in D2 for y in D2)  # r^i s^j -> a^i b^j
 done("grp.zoo.v4")
 
 # --- grp.zoo.v4-realisations ------------------------------------------------------------
 e4 = perm([])
 dt = [perm([[1, 2], [3, 4]]), perm([[1, 3], [2, 4]]), perm([[1, 4], [2, 3]])]
 K = [e4] + dt
-assert compose(dt[0], dt[1]) == dt[2] and compose(dt[1], dt[0]) == dt[2]
+for i, j in permutations(range(3), 2):  # all six ordered products of different double transpositions
+    assert compose(dt[i], dt[j]) == dt[3 - i - j]
 assert is_group_table(K, compose, e4) and all(compose(x, x) == e4 for x in K)
 U12 = [1, 5, 7, 11]
 assert sorted(u for u in range(12) if __import__("math").gcd(u, 12) == 1) == U12
@@ -268,6 +274,7 @@ for S in subsV:
 covers = {(S, T) for S in subsV for T in subsV if S < T and not any(S < M < T for M in subsV)}
 assert len(covers) == 6
 assert all(len(S) == 1 and len(T) == 2 or len(S) == 2 and len(T) == 4 for S, T in covers)
+assert (frozenset([E_]), frozenset(V)) not in covers and frozenset([E_]) < frozenset([E_, A_]) < frozenset(V)
 done("grp.zoo.v4-subgroup-lattice")
 
 # --- grp.zoo.v4-automorphisms ---------------------------------------------------------
@@ -441,6 +448,17 @@ xh = ((1, 1, 0), (0, 1, 0), (0, 0, 1))
 yh = ((1, 0, 0), (0, 1, 1), (0, 0, 1))
 assert m3(xh, yh) == ((1, 1, 1), (0, 1, 1), (0, 0, 1))
 assert m3(yh, xh) == ((1, 1, 0), (0, 1, 1), (0, 0, 1))
+# every odd prime: the unitriangular group over F_p has p^3 elements, exponent p, and xy != yx (instances p = 3, 5, 7)
+for p in (3, 5, 7):
+    mp = lambda a, b, p=p: m3(a, b, p)
+    hp = [((1, x, z), (0, 1, y), (0, 0, 1)) for x in range(p) for y in range(p) for z in range(p)]
+    assert len(hp) == p ** 3 and all(mp(a, b) in hp for a in hp for b in hp)
+    assert all(order(g, mp, I3) == p for g in hp if g != I3)
+    assert p % p == 0 and (p * (p - 1) // 2) % p == 0  # p and binom(p, 2) are multiples of p
+    assert mp(xh, yh) != mp(yh, xh) and mp(xh, yh)[0][2] == 1 and mp(yh, xh)[0][2] == 0
+# p = 2: the argument stops, (I + E12 + E23)^2 = I + E13
+g2 = ((1, 1, 0), (0, 1, 1), (0, 0, 1))
+assert m3(g2, g2, 2) == ((1, 0, 1), (0, 1, 0), (0, 0, 1))
 done("grp.zoo.false-exponent-p-implies-abelian")
 
 # --- exercises ------------------------------------------------------------------------
@@ -638,7 +656,7 @@ for p, n in [(2, 1), (2, 2), (2, 3), (2, 4), (3, 1), (3, 2), (3, 3), (5, 2)]:
         ker = frozenset(x for x in Vn if sum(a * b for a, b in zip(c, x)) % p == 0)
         kers.setdefault(ker, []).append(c)
     assert set(kers) == set(idx_p) and all(len(v) == p - 1 for v in kers.values())
-done(X1 + "15")
+print("ok", X1 + "15 (instances p^n <= 27 only)")
 
 rows = {n: [gauss(n, k, 2) for k in range(n + 1)] for n in range(6)}
 assert rows[2] == [1, 3, 1] and rows[3] == [1, 7, 7, 1] and rows[4] == [1, 15, 35, 15, 1]
@@ -654,4 +672,23 @@ for p in (2, 3, 5):
             if 1 <= k <= n - 1:
                 assert gauss(n, k, p) == gauss(n - 1, k, p) + p ** (n - k) * gauss(n - 1, k - 1, p)
 assert 35 == 7 + 4 * 7 and 155 == 35 + 8 * 15
+# Pascal-rule proof: with W = {last coordinate 0} and D of dimension k-1 in W, every x outside W lies in
+# exactly one k-dimensional U with U & W == D, and each such U has p^k - p^(k-1) vectors outside W
+for p, n in [(2, 3), (2, 4), (3, 3)]:
+    subs = all_subspaces(p, n)
+    Wn = frozenset(x for x in product(range(p), repeat=n) if x[-1] == 0)
+    outside = [x for x in product(range(p), repeat=n) if x[-1] != 0]
+    for k in range(1, n):
+        for D in [S for S in subs if S <= Wn and len(S) == p ** (k - 1)]:
+            Us = [U for U in subs if len(U) == p ** k and U & Wn == D]
+            for x in outside:
+                assert sum(1 for U in Us if x in U) == 1
+            assert all(len(U - Wn) == p ** k - p ** (k - 1) for U in Us) and len(Us) == p ** (n - k)
+# the row sums: s_{n+1} = 2 s_n + (p^n - 1) s_{n-1}, instances p = 2, 3, 5 and n <= 7
+for p in (2, 3, 5):
+    s_ = [sum(gauss(n, k, p) for k in range(n + 1)) for n in range(9)]
+    for n in range(1, 8):
+        assert s_[n + 1] == 2 * s_[n] + (p ** n - 1) * s_[n - 1]
+assert 5 == 2 * 2 + 1 * 1 and 16 == 2 * 5 + 3 * 2 and 67 == 2 * 16 + 7 * 5 and 374 == 2 * 67 + 15 * 16
+assert [len(all_subspaces(3, n)) for n in range(4)] == [sum(gauss(n, k, 3) for k in range(n + 1)) for n in range(4)]
 done(X1 + "16")

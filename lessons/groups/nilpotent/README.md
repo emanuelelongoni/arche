@@ -6,5 +6,6 @@ Cluster `grp.nilpotent`. The default route and the status table are filled in as
 
 ## Decisions
 
-- 4 December 2026: the blueprint `lessons/blueprint/grp.nilpotent.yaml` was not on the planning branch when work started, so the route was planned in this directory, in `plan.yaml`, from the cluster's scope and anchors in `lessons/blueprint/clusters.yaml`.
+- 4 December 2026: the blueprint `lessons/blueprint/grp.nilpotent.yaml` arrived, partly written, a few minutes after work started. A route of our own was begun and then dropped before any lesson was written from it; the lessons follow the blueprint.
+- Several technique ids in the blueprint are not in the registry. Four are taken as the registry's existing moves: `tech.induct-on-order` as `tech.induct-on-the-order`; `tech.smallest-witness-search` and `tech.compute-in-a-small-group` as `tech.search-the-small-groups-first`; `tech.embed-in-a-known-group` as `tech.realise-inside-a-concrete-group`. The other seven are proposed in `proposals.yaml`.
 - There is no must-cover list for this cluster; `coverage.yaml` is an empty mapping.

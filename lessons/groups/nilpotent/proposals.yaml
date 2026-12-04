@@ -1,5 +1,40 @@
 # Proposals from the grp.nilpotent cluster to the orchestrating session.
-techniques: []
+techniques:
+  - id: tech.squeeze-between-series
+    name: Squeeze a central series between the upper and lower series
+    move: "Given any central series of length n, show by induction upwards that its i-th term lies in Z_i and by induction downwards that gamma_{i+1} lies in its (n-i)-th term."
+    instances: [grp.nilpotent.central-series.proof-squeeze-any-central-series]
+    near: [tech.induct-along-a-series]
+  - id: tech.commutator-map-is-a-homomorphism
+    name: The commutator with a fixed element of Z_2 is a homomorphism
+    move: "For x in Z_2(G), or for x whose commutators are central, the map g -> [x, g] is a homomorphism from G into the centre, so it vanishes on G' and on every element of order prime to the exponent of its image."
+    instances: [grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism]
+    near: [tech.compute-with-central-commutators]
+  - id: tech.pass-to-quotient-by-centre
+    name: Pass to the quotient by the centre and induct on the class
+    move: "In a nilpotent group of class c, the quotient G/Z(G) has class c - 1; prove the statement for G/Z(G) by induction and lift it, using that Z(G) is non-trivial when G is."
+    instances: [grp.nilpotent.nilpotent-group]
+    near: [tech.induct-through-the-centre, tech.work-in-a-quotient]
+  - id: tech.commute-down-a-normal-subgroup
+    name: Commute a normal subgroup down the lower central series
+    move: "For N normal in a nilpotent group G, the chain N >= [N,G] >= [N,G,G] >= ... lies inside gamma_i and reaches 1, and its last non-trivial term is a normal subgroup inside N and inside the centre."
+    instances: [grp.nilpotent.normal-meets-centre.proof-commute-down-with-g]
+    near: [tech.induct-along-a-series]
+  - id: tech.filter-by-superdiagonals
+    name: Filter unitriangular matrices by superdiagonals
+    move: "Write a unitriangular matrix as 1 + a with a strictly upper triangular; the matrices with a vanishing on the first k-1 superdiagonals form normal subgroups whose commutators shift the filtration up by the sum of the indices."
+    instances: [grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal]
+    near: [tech.expand-one-plus-nilpotent-binomially]
+  - id: tech.induct-on-nilpotency-class
+    name: Induct on the nilpotency class
+    move: "Prove a statement for nilpotent groups of class c by applying it to G/Z(G) or to G/gamma_c(G), which have class c - 1, and handling the central piece that remains."
+    instances: [grp.nilpotent.nilpotent-group]
+    near: [tech.induct-on-the-order, tech.induct-along-a-series]
+  - id: tech.subdirect-embedding
+    name: Embed in the product of two quotients
+    move: "If N and M are normal with N cap M = 1, the map g -> (gN, gM) embeds G in G/N x G/M, so any property closed under subgroups and finite products passes from the two quotients to G."
+    instances: [grp.nilpotent.nilpotent-group]
+    near: [tech.map-into-a-product-by-components]
 cross_cluster_proofs: []
 cross_links: []
 disputed: []

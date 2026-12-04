@@ -467,6 +467,20 @@ for c in cosets:
 assert exponent(G) == 4 != lcm(2, 2) and (2 * 2) % 4 == 0
 # S_3 with H = A_3: exp(H) exp(G/H) = 3 * 2 = 6 = exp(S_3); C_2 x C_2 with H = C_2 x 1: lcm attained
 assert exponent(S3) == 6
+# Where else (added after attack round 1): for a, b in an abelian group with |a| = m, |b| = n,
+# lcm(m, n) divides |<a, b>|, which equals m n / |<a> cap <b>| and so divides m n.
+for ns in [(12,), (4, 6), (2, 4), (2, 2, 6), (3, 9)]:
+    Gx = abelian(*ns)
+    mul, e = Gx[1], Gx[2]
+    for a in Gx[0]:
+        m = order(a, mul, e)
+        A = {power(a, i, mul, e) for i in range(m)}
+        for b in Gx[0]:
+            n = order(b, mul, e)
+            B = {power(b, j, mul, e) for j in range(n)}
+            sub = {mul(x, y) for x in A for y in B}
+            assert len(sub) % lcm(m, n) == 0 and (m * n) % len(sub) == 0
+            assert len(sub) * len(A & B) == m * n
 done("x.grp.abelian.exponent.11")
 
 # --- x.grp.abelian.exponent.12 ------------------------------------------------------------------

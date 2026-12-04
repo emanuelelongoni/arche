@@ -117,10 +117,22 @@ So the two groups agree on the pieces (subgroups of each prime order, and of ord
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.abelian.clt-groups check=script -->
+<!-- unit: kind=definition id=grp.abelian.clt-groups check=attacked,script -->
 **Definition (CLT group).** A finite group $G$ is a *CLT group* (for "converse of Lagrange's theorem") if for every positive divisor $d$ of $|G|$ it has at least one subgroup of order $d$.
 
 Lagrange's theorem says the orders of subgroups are among the divisors of $|G|$; a CLT group is one in which every divisor occurs. Every finite cyclic group is CLT, with exactly one subgroup of each order ([[grp.foundations.subgroups-of-cyclic]]). $A_4$ is not CLT: it has no subgroup of order $6$ ([[grp.abelian.eg-a4-not-clt]]). The definition asks for existence only. It does not ask for uniqueness, and it does not ask for cyclic subgroups; see [[grp.abelian.false-subgroup-of-given-order-unique]] and [[grp.abelian.false-cyclic-subgroup-of-every-order]].
+
+**Remark: CLT groups beyond abelian groups (cited from the literature, not proved here).** Which finite groups are CLT is an open question: no usable characterisation is known. This lesson quotes three facts from the literature on CLT groups. It does not prove them, does not give their source, and has not checked them in general.
+
+- (i) Every finite supersolvable group ([[grp.solvable.supersolvable-group]]) is CLT.
+- (ii) Every CLT group is solvable ([[grp.solvable.solvable-group]]).
+- (iii) Every finite group $G$ whose centre has index $[G : Z(G)] < 12$ is CLT.
+
+Neither inclusion in (i) and (ii) is an equality: $S_4$ is CLT ([[grp.abelian.eg-s4-is-clt]]) and not supersolvable, and $A_4$ is solvable and not CLT. Finite abelian groups and groups of prime power order are supersolvable, which fits the theorems of this lesson and [[grp.pgroups.subgroups-of-every-order]].
+
+Fact (iii) reduces to fact (i); since (i) is not proved here, neither is (iii). Write $Z = Z(G)$. The group $G/Z$ has order at most $11$, so its order is $1$, a prime power, or $2p$ with $p$ an odd prime. A group of prime power order is supersolvable (a standard fact about groups of prime power order, also not proved here). A group of order $2p$ has a subgroup of order $p$ (Exercise 4(c)), which has index $2$ and so is normal, and its factors in the series $\lbrace e \rbrace < C_p < G/Z$ are cyclic. So $G/Z$ is supersolvable. Its normal series with cyclic factors pulls back to a series of normal subgroups of $G$ from $Z$ up to $G$ with the same factors up to isomorphism ([[grp.homs.correspondence]], [[grp.homs.third-isomorphism]]). Below $Z$, the finite abelian group $Z$ has a chain of subgroups from $\lbrace e \rbrace$ to $Z$ in which each has prime index in the next (by [[grp.abelian.converse-of-lagrange]] below, or Exercise 10); each of them is central, hence normal in $G$, and each factor, of prime order, is cyclic. So $G$ is supersolvable, and (i) makes it CLT. The reduction stops at $12$ because $A_4$, of order $12$, is not supersolvable.
+
+The bound in (iii) cannot be raised. $Z(A_4) = \lbrace e \rbrace$, so $[A_4 : Z(A_4)] = 12$, and $A_4$ is not CLT ([[grp.abelian.eg-a4-not-clt]]). $\mathrm{SL}_2(\mathbb{F}_3)$, of order $24$ with centre of order $2$, is a second group with central index $12$ that is not CLT (Exercise 13). What the script checks of (i), (ii) and (iii) is a set of instances only, listed in the Check record.
 
 <!-- unit: kind=theorem id=grp.abelian.cauchy-abelian check=none -->
 **Theorem (Cauchy's theorem for abelian groups).** Let $G$ be a finite abelian group and $p$ a prime dividing $|G|$. Then $G$ has an element of order $p$, and so a subgroup of order $p$.
@@ -130,21 +142,12 @@ The theorem holds without the hypothesis that $G$ is abelian ([[grp.actions.cauc
 <!-- unit: kind=theorem id=grp.abelian.converse-of-lagrange check=none -->
 **Theorem (the converse of Lagrange's theorem for abelian groups).** Let $G$ be a finite abelian group and $d$ a positive divisor of $|G|$. Then $G$ has a subgroup of order $d$. In other words, every finite abelian group is a CLT group.
 
-Both hypotheses are used. Finiteness: both proofs induct on an order. Commutativity: Proof A needs every subgroup to be normal, Proof B needs the elements of prime power order for one prime to form a subgroup. Dropping either gives a false statement: [[grp.abelian.false-converse-of-lagrange-nonabelian]] and [[grp.abelian.false-converse-infinite]].
+Both hypotheses are used. Finiteness: both proofs induct on an order. Commutativity: Proof A needs every subgroup to be normal and every quotient to be abelian again, so that the induction stays among abelian groups; Proof B needs the elements of prime power order for one prime to form a subgroup. Dropping either gives a false statement: [[grp.abelian.false-converse-of-lagrange-nonabelian]] and [[grp.abelian.false-converse-infinite]].
 
 <!-- unit: kind=theorem id=grp.abelian.intermediate-subgroups check=none -->
 **Theorem (subgroups between two subgroups).** Let $G$ be a finite abelian group, let $H \le K \le G$, and let $d$ be a positive divisor of the index $[K:H] = |K| / |H|$. Then there is a subgroup $L$ with $H \le L \le K$ and $[L:H] = d$.
 
 With $H = \lbrace e \rbrace$ and $K = G$ this is the converse of Lagrange's theorem. Its consequence for maximal subgroups is Exercise 10.
-
-<!-- unit: kind=theorem id=grp.abelian.clt-small-central-index check=none -->
-**Theorem (a sufficient condition from the literature; stated without proof here).** Let $G$ be a finite group whose centre $Z(G)$ has index $[G : Z(G)] < 12$. Then $G$ is a CLT group.
-
-This lesson does not prove this statement and does not give its source; it is taken from the literature on CLT groups and has not been checked here in general. What has been checked, by the script, is a set of instances: every group in the standard list of groups of order at most $15$, and sixteen further groups of orders up to $24$, is CLT whenever its centre has index below $12$ (the Check record lists them).
-
-The bound cannot be raised. $Z(A_4) = \lbrace e \rbrace$, so $[A_4 : Z(A_4)] = 12$, and $A_4$ is not CLT ([[grp.abelian.eg-a4-not-clt]]). $\mathrm{SL}_2(\mathbb{F}_3)$, of order $24$ with centre of order $2$, is a second group with central index $12$ that is not CLT (Exercise 13).
-
-Which finite groups are CLT is an open question: no usable characterisation is known. Two facts from the literature place the CLT groups, again stated here without proof: every finite supersolvable group ([[grp.solvable.supersolvable-group]]) is CLT, and every CLT group is solvable ([[grp.solvable.solvable-group]]). Neither inclusion is an equality: $S_4$ is CLT ([[grp.abelian.eg-s4-is-clt]]) and not supersolvable, and $A_4$ is solvable and not CLT. Finite abelian groups and groups of prime power order are supersolvable, which fits the theorems of this lesson and [[grp.pgroups.subgroups-of-every-order]].
 
 ## Proofs
 
@@ -182,7 +185,7 @@ By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G$ is isomor
 *Uses.* [[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].
 *Packaging.* Direct: one homomorphism and a divisibility.
 
-**Comparing the two proofs.** They have different ideas. Proof A shrinks the group by an induction and needs quotients; Proof B uses one map, no induction, and shows more: $|G|$ divides the product of the orders of the elements of $G$, so every prime dividing $|G|$ divides the order of some element. Each uses commutativity at exactly one point: Proof A to know that $\langle a \rangle$ is normal, Proof B to know that $f$ is a homomorphism. Neither survives in a non-abelian group as it stands. Proof A can be repaired there by choosing $a$ in the centre, which needs the class equation to handle the case where $p$ does not divide $|Z(G)|$; Proof B cannot, since in a non-abelian group the map $f$ is not a homomorphism. The proof for all finite groups is by an action ([[grp.actions.cauchy]]). The map $f$ of Proof B, a product of cyclic groups mapping onto $G$, is the starting point of the lesson on generators in this cluster.
+**Comparing the two proofs.** They have different ideas. Proof A shrinks the group by an induction and needs quotients; Proof B uses one map, no induction, and shows more: $|G|$ divides the product of the orders of the elements of $G$, so every prime dividing $|G|$ divides the order of some element. Proof A uses commutativity at two points: to know that $\langle a \rangle$ is normal, and to know that $G/\langle a \rangle$ is abelian, so that it lies in the class of groups the induction runs over. Proof B uses it at one point: to know that $f$ is a homomorphism. Neither survives in a non-abelian group as it stands. Proof A can be repaired there by choosing $a$ in the centre, so that $\langle a \rangle$ is normal, and by running the induction over all finite groups, since $G/\langle a \rangle$ need no longer be abelian; this needs the class equation to handle the case where $p$ does not divide $|Z(G)|$. Proof B cannot be repaired, since in a non-abelian group the map $f$ is not a homomorphism. The proof for all finite groups is by an action ([[grp.actions.cauchy]]). The map $f$ of Proof B, a product of cyclic groups mapping onto $G$, is the move [[tech.cover-by-a-product-of-cyclics]], and it is the starting point of the lesson on generators in this cluster.
 
 <!-- unit: kind=proof id=grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back of=grp.abelian.converse-of-lagrange check=none -->
 **Proof A of the converse: divide out a subgroup of prime order and pull back.**
@@ -230,11 +233,11 @@ The two ranges together cover every $0 \le k \le n$, which proves the claim.
 
 **Comparing the two proofs.** The ideas differ. Proof A builds a subgroup of order $d$ from the bottom up, one prime factor of $d$ at a time, each new factor sitting on a normal subgroup already found; unwound, it produces a chain $\lbrace e \rbrace = L_0 < L_1 < \cdots < L_r$ in which each $L_i$ has prime index in $L_{i+1}$ ([[grp.abelian.eg-chain-in-c4xc6]]). Proof B builds it side by side, one prime of $|G|$ at a time, and multiplies pieces from different primes that do not interact.
 
-- *What each uses.* Proof A uses Cauchy's theorem, quotients and the correspondence theorem, and commutativity only to make $N$ normal. Proof B uses the primary decomposition, which is proved later in the cluster, and the $p$-th power map; it forms no quotient group (the first isomorphism theorem is used only to count).
+- *What each uses.* Proof A uses Cauchy's theorem, quotients and the correspondence theorem, and commutativity to make $N$ normal and to keep $G/N$ abelian, so that the induction hypothesis, which is about abelian groups, applies to it. Proof B uses the primary decomposition, which is proved later in the cluster, and the $p$-th power map; it forms no quotient group of its own (the first isomorphism theorem is used only to count).
 - *What each shows that the other hides.* Proof A shows that the argument needs only a normal subgroup of prime order in each group met along the way. For groups of order $p^n$ a central subgroup of order $p$ will do, which is how [[grp.pgroups.subgroups-of-every-order]] is proved. Proof B shows that every subgroup of order $d$ can be built from subgroups of the prime parts, which is how the subgroups of a given order are counted (Exercise 14), and that the small subgroups of a $p$-part can be taken inside $P[p]$.
-- *Which generalises.* Proof A, to any finite group in which, at every stage of the induction, the group met has a normal subgroup of order $p$ for some prime $p$ dividing the order still wanted; groups of prime power order are the main example. Proof B, to finite nilpotent groups, which are the direct products of their Sylow subgroups ([[grp.nilpotent.finite-characterisation]]), each of them CLT.
+- *Which generalises.* Proof A, to any finite group in which, at every stage of the induction, the group met has a normal subgroup of order $p$ for some prime $p$ dividing the order still wanted; groups of prime power order are the main example. Proof B, in part, to finite nilpotent groups, which are the direct products of their Sylow subgroups ([[grp.nilpotent.finite-characterisation]]): Steps 1 and 3 carry over, since subgroups of different direct factors commute elementwise. Step 2 does not, because $x \mapsto x^p$ is not a homomorphism on a non-abelian group of prime power order; it is replaced by [[grp.pgroups.subgroups-of-every-order]], which makes each Sylow subgroup CLT. (For the generalisation of Proof A, the induction must likewise run over all groups of the class, not over abelian ones.)
 
-A third proof uses the structure theorem ([[grp.abelian.finite-structure]]): write $G$ as $C_{n_1} \times \cdots \times C_{n_k}$, split $d$ as $d_1 \cdots d_k$ with each $d_i$ dividing $n_i$, and take the product of the subgroups of order $d_i$ of the factors. It is given in the lesson on invariant factors. A fourth, which forms no quotient group at all, is Exercise 12.
+A third proof uses the structure theorem ([[grp.abelian.finite-structure]]): write $G$ as $C_{n_1} \times \cdots \times C_{n_k}$, split $d$ as $d_1 \cdots d_k$ with each $d_i$ dividing $n_i$, and take the product of the subgroups of order $d_i$ of the factors. It is given in the lesson on invariant factors. A fourth, which forms no quotient group once Cauchy's theorem is known, is Exercise 12.
 
 <!-- unit: kind=proof id=grp.abelian.intermediate-subgroups.proof-converse-in-the-quotient of=grp.abelian.intermediate-subgroups check=none -->
 **Proof of the theorem on subgroups between $H$ and $K$.**
@@ -257,7 +260,7 @@ Only one proof is given. The theorem and the converse of Lagrange's theorem are 
 
 $$\lbrace e \rbrace < \langle a^2 \rangle < \langle a^2, b^3 \rangle < \langle a, b^3 \rangle ,$$
 
-each step of index $2$. Other choices at each stage give other subgroups of order $8$; here, since the elements of $2$-power order form a subgroup of order $8$ (next paragraph), every choice ends at the same one.
+each step of index $2$. Other choices at each stage give other chains: for instance $N_1 = \langle b^3 \rangle$ or $N_1 = \langle a^2 b^3 \rangle$. But every chain ends at the same subgroup of order $8$. A subgroup of order $8$ contains only elements whose order divides $8$, that is, elements of $2$-power order, and these form the subgroup $\langle a, b^3 \rangle$ of order $8$ (next paragraph); so $\langle a, b^3 \rangle$ is the only subgroup of order $8$.
 
 *Proof B, for $d = 12$.* The elements of $2$-power order form $G_2 = \langle a, b^3 \rangle$, of order $8$, and those of $3$-power order form $G_3 = \langle b^2 \rangle$, of order $3$. We need $A_2 \le G_2$ of order $4$ and $A_3 = G_3$. In $G_2$, $G_2[2] = \lbrace e, a^2, b^3, a^2 b^3 \rbrace$ has order $4 = 2^s$ with $s = 2$, and the squares form $G_2^2 = \langle a^2 \rangle$, of order $8/4 = 2$, as Step 2 predicts. Order $4$ is in the range $k \le s$, so $A_2$ may be $G_2[2]$ itself. Then $A = A_2 A_3 = \langle a^2, b \rangle$, of order $12$.
 
@@ -269,7 +272,7 @@ Suppose $H \le A_4$ with $|H| = 6$. Then $H$ has index $2$, so it is normal ([[g
 The orders of subgroups of $A_4$ are $1, 2, 3, 4, 12$ (the table in the opening pair). The centre of $A_4$ is $\lbrace e \rbrace$: the elements commuting with $(1\,2\,3)$ are its three powers, so no double transposition is central, and the elements commuting with $(1\,2)(3\,4)$ are the four elements of $V$, so no $3$-cycle is central. So $[A_4 : Z(A_4)] = 12$.
 
 <!-- unit: kind=example id=grp.abelian.eg-s4-is-clt check=script -->
-**Example ($S_4$ is CLT).** $S_4$ has order $24$, with divisors $1, 2, 3, 4, 6, 8, 12, 24$. Subgroups of these orders: $\lbrace e \rbrace$; $\langle (1\,2) \rangle$; $\langle (1\,2\,3) \rangle$; $\langle (1\,2\,3\,4) \rangle$; the six permutations fixing $4$; $\langle (1\,2\,3\,4), (1\,3) \rangle$, the eight symmetries of a square with corners $1, 2, 3, 4$ in order; $A_4$; and $S_4$. So $S_4$ is CLT although it contains $A_4$, which is not. Its centre is $\lbrace e \rbrace$ ([[grp.zoo.s4]]), of index $24$, so [[grp.abelian.clt-small-central-index]] says nothing about $S_4$: it is CLT for other reasons.
+**Example ($S_4$ is CLT).** $S_4$ has order $24$, with divisors $1, 2, 3, 4, 6, 8, 12, 24$. Subgroups of these orders: $\lbrace e \rbrace$; $\langle (1\,2) \rangle$; $\langle (1\,2\,3) \rangle$; $\langle (1\,2\,3\,4) \rangle$; the six permutations fixing $4$; $\langle (1\,2\,3\,4), (1\,3) \rangle$, the eight symmetries of a square with corners $1, 2, 3, 4$ in order; $A_4$; and $S_4$. So $S_4$ is CLT although it contains $A_4$, which is not. Its centre is $\lbrace e \rbrace$ ([[grp.zoo.s4]]), of index $24$, so the cited condition on the index of the centre (the remark in [[grp.abelian.clt-groups]]) says nothing about $S_4$: it is CLT for other reasons.
 
 <!-- unit: kind=false-statement id=grp.abelian.false-converse-of-lagrange-nonabelian check=script -->
 **False: "every finite group has a subgroup of every order dividing its order"** (the hypothesis that $G$ is abelian, dropped).
@@ -296,7 +299,7 @@ The orders of subgroups of $A_4$ are $1, 2, 3, 4, 12$ (the table in the opening 
 
 *Witness.* $V_4$, of order $4$, has no element of order $4$: each of its three elements other than $e$ has order $2$. Taking $m = |G|$ shows that the statement would make every finite abelian group cyclic. So a CLT abelian group need not be cyclic: $V_4$ is CLT (orders $1, 2, 4$ all occur) and not cyclic.
 
-*Where the argument fails.* In Proof A of Cauchy's theorem, Case 2 uses that $p$ is prime: from "$p$ divides $n$ and not $m$" it concludes "$p$ divides $n/m$". With $m = 4$ in $V_4 = \langle u \rangle \times \langle v \rangle$ and $a = u$: $4$ does not divide $|u| = 2$, and $4$ does not divide $|V_4 / \langle u \rangle| = 2$ either, so the induction has nowhere to go. In Proof A of the converse, the subgroup $L$ is pulled back from a cyclic subgroup $Q$ of $G/N$ with $N$ cyclic, and $L$ need not be cyclic: in $V_4$ with $N = \langle u \rangle$ and $Q = G/N$, the subgroup $L$ is $V_4$ itself.
+*Where the argument fails.* In Proof A of Cauchy's theorem, Case 2 uses that $p$ is prime: with $n = |G|$ and $m = |a|$ there, from "$p$ divides $n$ and not $m$" it concludes "$p$ divides $n/m$". Run the same step with a target order $q = 4$ in place of the prime $p$, in $V_4 = \langle u \rangle \times \langle v \rangle$ with $a = u$: $q$ does not divide $|u| = 2$, and $q$ does not divide $|V_4 / \langle u \rangle| = 2$ either, so the induction has nowhere to go. In Proof A of the converse, the subgroup $L$ is pulled back from a cyclic subgroup $Q$ of $G/N$ with $N$ cyclic, and $L$ need not be cyclic: in $V_4$ with $N = \langle u \rangle$ and $Q = G/N$, the subgroup $L$ is $V_4$ itself.
 
 <!-- unit: kind=false-statement id=grp.abelian.false-clt-passes-to-subgroups-and-quotients check=script -->
 **False: "subgroups and quotients of CLT groups are CLT."**
@@ -312,7 +315,7 @@ The orders of subgroups of $A_4$ are $1, 2, 3, 4, 12$ (the table in the opening 
 
 *Why it is tempting.* In $\mathbb{Z}$ the subgroups $n\mathbb{Z}$ have every finite index $n$, so one of the two readings looks safe.
 
-*Witness.* $\mathbb{Z}$ has no subgroup of order $2$: a non-zero integer has infinite order, so any subgroup containing one is infinite, and the only finite subgroup is $\lbrace 0 \rbrace$. $\mathbb{Q}$ has no subgroup of finite index other than $\mathbb{Q}$: if $H \le \mathbb{Q}$ has index $n$, then $\mathbb{Q}/H$ has order $n$, so $n(x + H) = H$, that is $nx \in H$, for every $x \in \mathbb{Q}$ (Lagrange's theorem in $\mathbb{Q}/H$); every $y \in \mathbb{Q}$ is $n \cdot (y/n)$, so $H = \mathbb{Q}$ and $n = 1$.
+*Witness.* $\mathbb{Q}$ fails both parts at once. It has no subgroup of order $2$: a non-zero rational number has infinite order, so any subgroup containing one is infinite, and the only finite subgroup is $\lbrace 0 \rbrace$. It has no subgroup of finite index other than $\mathbb{Q}$: if $H \le \mathbb{Q}$ has index $n$, then $\mathbb{Q}/H$ has order $n$, so $n(x + H) = H$, that is $nx \in H$, for every $x \in \mathbb{Q}$ (Lagrange's theorem in $\mathbb{Q}/H$); every $y \in \mathbb{Q}$ is $n \cdot (y/n)$, so $H = \mathbb{Q}$ and $n = 1$. $\mathbb{Z}$ is a witness to the first part alone: for the same reason it has no subgroup of order $2$, though it has a subgroup $n\mathbb{Z}$ of every finite index $n$.
 
 *Where the argument fails.* Both proofs induct on the order of the group, and Cauchy's theorem needs "$p$ divides $|G|$"; for an infinite group neither makes sense. An infinite abelian group may have few finite subgroups ($\mathbb{Z}$) or few subgroups of finite index ($\mathbb{Q}$); the groups with no proper subgroup of finite index are studied in the lesson on divisible groups ([[grp.abelian.divisible-group]]).
 
@@ -600,7 +603,7 @@ The proof chooses the prime from $|G|/d$ and works downwards from $G$ through su
 **Exercise 13.** Let $G = \mathrm{SL}_2(\mathbb{F}_3)$, the group of $2 \times 2$ matrices of determinant $1$ with entries in the field with three elements. Take as known: $|G| = 24$; $-I$ is the only element of order $2$; $G$ has exactly $8$ elements of order $3$ and $6$ elements of order $4$; and $Z(G) = \lbrace I, -I \rbrace$.
 
 (a) Prove that $G$ has no subgroup of order $12$.
-(b) What does this say about the bound $12$ in [[grp.abelian.clt-small-central-index]]?
+(b) What does this say about the bound $12$ in the cited condition $[G : Z(G)] < 12$ of the remark in [[grp.abelian.clt-groups]]?
 
 <details>
 <summary>Solution</summary>
@@ -712,7 +715,7 @@ Exercises 7 and 9 use none of these techniques; each says so in its solution, wi
 - **What they contrast with.** The converse is the converse of [[grp.cosets.lagrange]], and it fails for finite groups in general, first at $A_4$. What survives in every finite group is the prime power part: Sylow subgroups exist ([[grp.sylow.existence]]), and a group of prime power order has subgroups of every possible order. The failure in $A_4$ is in combining the primes $2$ and $3$.
 - **What uses them.** Cauchy's theorem gives the order of each primary component in the primary decomposition ([[grp.abelian.primary-decomposition]]; the lesson on primary decomposition also proves this without it). The criterion for maximal subgroups (Exercise 10) shows that a composition series of a finite abelian group ([[grp.series.composition-series]]) has all its factors of prime order, and Exercise 14 counts subgroups of a given order through the primary decomposition.
 - **What they are easily confused with.** "A subgroup of every order" is not "exactly one subgroup of every order" (that characterises cyclic groups, Exercise 11) and not "an element of every order" (also only cyclic groups). Abelian CLT groups need not be cyclic, and CLT is not inherited by subgroups or quotients. Each is a false statement above with a witness.
-- **Beyond abelian groups.** The CLT groups lie between the supersolvable groups and the solvable groups, and no usable characterisation is known. The condition $[G : Z(G)] < 12$ is sufficient ([[grp.abelian.clt-small-central-index]], stated without proof), and $A_4$ and $\mathrm{SL}_2(\mathbb{F}_3)$ show that it cannot be weakened to $\le 12$.
+- **Beyond abelian groups.** The CLT groups lie between the supersolvable groups and the solvable groups, and no usable characterisation is known. The condition $[G : Z(G)] < 12$ is sufficient (cited in the remark in [[grp.abelian.clt-groups]], not proved here, and reduced there to the cited theorem that supersolvable groups are CLT), and $A_4$ and $\mathrm{SL}_2(\mathbb{F}_3)$ show that it cannot be weakened to $\le 12$.
 
 No connection outside group theory was looked for.
 

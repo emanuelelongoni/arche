@@ -66,16 +66,16 @@ connections:
     reason: The direct proof of the invariant-factor form planned for the lesson on invariant factors starts from an element whose order is the exponent and splits off the cyclic subgroup it generates; conversely that form gives a third proof of the exponent theorem (the exponent is the largest invariant factor).
 checks:
   scripts: [checks/exponent.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 6, open: 0, note: "Round 1 (attacker on the session's own model; a stronger model was unavailable): 2 unclear, 4 nits, all fixed; re-examined the comparison of the exponent proofs, Exercise 11's Where else, Exercise 1(a) and the opening."}
 ---
 
 # The exponent of a group and elements of largest order
 
-Throughout, groups are written multiplicatively with identity $e$, and $|g|$ is the order of an element $g$. Two numbers measure how large the element orders of a group get: the least common multiple of all of them, and the largest of them. This lesson asks when they agree, and answers: always in an abelian group, often not otherwise.
+Throughout, groups are written multiplicatively with identity $e$, and $|g|$ is the order of an element $g$. Two numbers measure how large the element orders of a group get: the least common multiple of all of them, and the largest of them. This lesson asks when they agree, and answers: always in an abelian group of finite exponent, often not otherwise.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.abelian.pair-c4-x-c6-and-s3 check=script -->
+<!-- unit: kind=pair id=grp.abelian.pair-c4-x-c6-and-s3 check=attacked,script -->
 **Two groups of small order, and their element orders.**
 
 *Case 1: $C_4 \times C_6$, of order $24$.* Let $C_4 = \langle g \rangle$ and $C_6 = \langle h \rangle$. In the direct product, $(g^a, h^b)^k = (g^{ak}, h^{bk})$, which is the identity exactly when both components are. So the order of $(g^a, h^b)$ is the least common multiple of $|g^a|$ and $|h^b|$. The element orders in $C_4$ are $1, 2, 4, 4$ and in $C_6$ they are $1, 2, 3, 3, 6, 6$. Taking least common multiples over all $4 \times 6$ pairs and sorting:
@@ -93,7 +93,7 @@ The least common multiple of the orders that occur is $12$, and $(g, h)$ has ord
 <details>
 <summary>What the two cases share</summary>
 
-Both groups have finite exponent, that is, a power $n$ with $x^n = e$ for every element $x$: the least such $n$ is the least common multiple of the element orders, $12$ in Case 1 and $6$ in Case 2. In Case 1 the largest element order is also $12$ and every element order divides it. In Case 2 the largest element order is $3$, and the order $2$ of a transposition does not divide it.
+Both groups have finite exponent, that is, a positive integer $n$ with $x^n = e$ for every element $x$: the least such $n$ is the least common multiple of the element orders, $12$ in Case 1 and $6$ in Case 2. In Case 1 the largest element order is also $12$ and every element order divides it. In Case 2 the largest element order is $3$, and the order $2$ of a transposition does not divide it.
 
 The construction in Case 1 used that $(g, e)$ and $(e, h^2)$ commute and have coprime orders $4$ and $3$; for such elements the order of the product is the product of the orders ([[grp.foundations.commuting-coprime-orders]]). In $S_3$ the elements $(1\,2\,3)$ and $(1\,2)$ have coprime orders but do not commute: $ab = (1\,3)$ while $ba = (2\,3)$. The lesson shows that commuting is all the construction needs: in every abelian group of finite exponent some element has order equal to the exponent ([[grp.abelian.exponent]]).
 
@@ -101,7 +101,7 @@ The construction in Case 1 used that $(g, e)$ and $(e, h^2)$ commute and have co
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.abelian.exponent-of-a-group check=none -->
+<!-- unit: kind=definition id=grp.abelian.exponent-of-a-group check=attacked -->
 **Definition (exponent; largest element order).** Let $G$ be a group.
 
 - If there is a positive integer $n$ with $g^n = e$ for every $g \in G$, the least such $n$ is the *exponent* of $G$, written $\exp(G)$, and $G$ has *finite exponent*. If there is no such $n$, $G$ has *infinite exponent*.
@@ -109,7 +109,7 @@ The construction in Case 1 used that $(g, e)$ and $(e, h^2)$ commute and have co
 
 For example $\exp(C_n) = m(C_n) = n$, $\exp(S_3) = 6$ and $m(S_3) = 3$.
 
-<!-- unit: kind=theorem id=grp.abelian.maximal-order-and-exponent check=script -->
+<!-- unit: kind=theorem id=grp.abelian.maximal-order-and-exponent check=attacked,script -->
 **Proposition (the exponent and the largest element order).** Let $G$ be a group.
 
 1. Suppose $G$ has finite exponent. For an integer $n$, $g^n = e$ for every $g \in G$ if and only if $\exp(G)$ divides $n$. Only finitely many different orders occur among the elements of $G$, and $\exp(G)$ is their least common multiple.
@@ -119,29 +119,29 @@ For example $\exp(C_n) = m(C_n) = n$, $\exp(S_3) = 6$ and $m(S_3) = 3$.
 
 The conditions in 4 can fail: in $S_3$, $m(S_3) = 3$ and $\exp(S_3) = 6$.
 
-<!-- unit: kind=theorem id=grp.abelian.element-of-lcm-order check=script -->
+<!-- unit: kind=theorem id=grp.abelian.element-of-lcm-order check=attacked,script -->
 **Lemma (an element of order $\operatorname{lcm}(m, n)$).** Let $a$ and $b$ be commuting elements of a group, of finite orders $m$ and $n$. For each prime $p$, give $p$ to $m$ if $p$ occurs in $m$ to at least as high a power as in $n$, and to $n$ otherwise; let $m'$ be the product of the full powers of $p$ in $m$ over the primes given to $m$, and $n'$ the product of the full powers of $p$ in $n$ over the primes given to $n$. Then $m'$ divides $m$, $n'$ divides $n$, $\gcd(m', n') = 1$, $m' n' = \operatorname{lcm}(m, n)$, and
 
 $$a^{m/m'}\, b^{n/n'} \quad \text{has order} \quad \operatorname{lcm}(m, n).$$
 
 For instance, with $m = 12 = 2^2 \cdot 3$ and $n = 18 = 2 \cdot 3^2$, the prime $2$ goes to $m$ and $3$ to $n$, so $m' = 4$, $n' = 9$, and $a^3 b^2$ has order $36$.
 
-<!-- unit: kind=theorem id=grp.abelian.exponent check=script -->
+<!-- unit: kind=theorem id=grp.abelian.exponent check=attacked,script -->
 **Theorem (the exponent is an element order).** Let $G$ be an abelian group of finite exponent; every finite abelian group is one. Then every element order of $G$ divides the largest element order $m(G)$. Equivalently, $m(G) = \exp(G)$, and $G$ has an element whose order is $\exp(G)$.
 
 The equivalence of the three forms is statement 4 of [[grp.abelian.maximal-order-and-exponent]]. Finite exponent is needed for $m(G)$ to exist at all; commutativity is used at one step of each proof, and $S_3$ shows it cannot be dropped.
 
-<!-- unit: kind=theorem id=grp.abelian.finite-subgroup-of-field-cyclic check=script -->
+<!-- unit: kind=theorem id=grp.abelian.finite-subgroup-of-field-cyclic check=attacked,script -->
 **Theorem (finite multiplicative groups of fields are cyclic).** Let $F$ be a field and let $G$ be a finite subgroup of the group $F^\times$ of non-zero elements of $F$ under multiplication. Then $G$ is cyclic. In particular, the multiplicative group of a finite field is cyclic, and for a prime $p$ the group $(\mathbb{Z}/p)^\times$ is cyclic of order $p - 1$.
 
 Both proofs below quote one fact from algebra: a non-zero polynomial of degree $d$ with coefficients in a field has at most $d$ roots in that field. That fact uses that $F$ is commutative and has no zero divisors, and each of these hypotheses has a false neighbour below.
 
-<!-- unit: kind=theorem id=grp.abelian.product-of-all-elements check=script -->
+<!-- unit: kind=theorem id=grp.abelian.product-of-all-elements check=attacked,script -->
 **Theorem (the product of all elements).** Let $G$ be a finite abelian group. The product of all the elements of $G$ equals the product of the elements of order $2$, and is $e$ if $G$ has no element of order $2$. Since $G$ is abelian, neither product depends on the order of the factors.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.abelian.maximal-order-and-exponent.proof-orders-divide of=grp.abelian.maximal-order-and-exponent check=none -->
+<!-- unit: kind=proof id=grp.abelian.maximal-order-and-exponent.proof-orders-divide of=grp.abelian.maximal-order-and-exponent check=attacked -->
 **Proof of the proposition.**
 
 *Idea.* An element $g$ satisfies $g^n = e$ exactly when $|g|$ divides $n$. So "$g^n = e$ for every $g$" says that $n$ is a common multiple of all the element orders, and everything follows from what common multiples are.
@@ -159,7 +159,7 @@ By [[grp.foundations.order-of-element]], for an element $g$ of finite order and 
 *Uses.* [[grp.foundations.order-of-element]]; for statement 3, [[grp.cosets.lagrange]].
 *Packaging.* Direct, statement by statement; statements 2 and 4 are proved as cycles of implications.
 
-<!-- unit: kind=proof id=grp.abelian.element-of-lcm-order.proof-split-the-primes of=grp.abelian.element-of-lcm-order check=none -->
+<!-- unit: kind=proof id=grp.abelian.element-of-lcm-order.proof-split-the-primes of=grp.abelian.element-of-lcm-order check=attacked -->
 **Proof of the lemma: share out the primes.**
 
 *Idea.* The least common multiple takes, for each prime, the larger of the two powers. So let $a$ supply the primes where its power is at least as large, let $b$ supply the rest, cut each element down to the part it supplies, and multiply: the two parts commute and have coprime orders.
@@ -171,7 +171,7 @@ By [[grp.foundations.order-of-power]], $a^{m/m'}$ has order $m / \gcd(m, m/m') =
 *Uses.* [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].
 *Packaging.* Direct: an explicit element.
 
-<!-- unit: kind=proof id=grp.abelian.exponent.proof-larger-element of=grp.abelian.exponent check=script -->
+<!-- unit: kind=proof id=grp.abelian.exponent.proof-larger-element of=grp.abelian.exponent check=attacked,script -->
 **Proof A of the exponent theorem: an element of largest order cannot be beaten.**
 
 *Idea.* Take an element $a$ of largest order. If some order failed to divide $|a|$, one prime would occur to a higher power in that order than in $|a|$, and trading the part of $a$ at that prime for the larger part would produce an element of larger order.
@@ -187,7 +187,7 @@ By [[grp.foundations.order-of-power]], $a^{p^j}$ has order $m / \gcd(m, p^j) = m
 
 *How the proof is found.* The statement to prove is "every order divides $m$". Its failure is witnessed by a single prime $p$ at which $b$ beats $a$, so it is natural to look at that prime alone. The two elements can each be cut down by taking powers: raising $a$ to the power $p^j$ removes exactly its $p$-part and keeps the rest $u$, and raising $b$ to the power $v$ keeps exactly its $p$-part $p^i$. The pieces now have coprime orders, and in an abelian group coprime orders multiply. The new element has the better $p$-part of $b$ and all the other primes of $a$, so it beats $a$. In $C_4 \times C_6$ with $a = (e, h)$ of order $6 = 2 \cdot 3$ and $b = (g, e)$ of order $4 = 2^2$: $p = 2$, $j = 1$, $u = 3$, $i = 2$, $v = 1$, and $a^2 b = (g, h^2)$ has order $12 > 6$.
 
-<!-- unit: kind=proof id=grp.abelian.exponent.proof-assemble-from-lcm of=grp.abelian.exponent check=none -->
+<!-- unit: kind=proof id=grp.abelian.exponent.proof-assemble-from-lcm of=grp.abelian.exponent check=attacked -->
 **Proof B of the exponent theorem: assemble the exponent one order at a time.**
 
 *Idea.* The exponent is the least common multiple of finitely many element orders. Two commuting elements give an element of order the least common multiple of their orders, by the lemma; repeat along the list of orders.
@@ -197,9 +197,9 @@ By [[grp.abelian.maximal-order-and-exponent]] (statement 1), only finitely many 
 *Uses.* [[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.element-of-lcm-order]].
 *Packaging.* Induction on the number of element orders already absorbed.
 
-**Comparing the two proofs.** Both rest on the same fact, that commuting elements of coprime orders multiply their orders, and both apply it to powers of the given elements cut down to coprime pieces. They organise it differently, and by the standard of this library the difference is real: Proof A is an extremal argument, choosing an element of largest order and showing it cannot be beaten, and it never builds the element of order $\exp(G)$ except as that maximiser; Proof B builds the element, and the lemma it uses names it explicitly as $a^{m/m'} b^{n/n'}$. Proof A needs only the one prime at which things go wrong; Proof B handles all primes at once. Proof B shows more: in any group, two commuting elements of finite order generate an element of order the least common multiple of their orders, with no assumption on the rest of the group. Proof A generalises in a different direction: it shows that in any group of finite exponent, an element of largest order commuting with every other element has order the exponent. A third proof, from the structure theorem in invariant-factor form, is given in the lesson on invariant factors ([[grp.abelian.invariant-factors]]): if $G \cong C_{d_1} \times \dots \times C_{d_r}$ with each $d_i$ dividing the next, the exponent is $d_r$, and a generator of the last factor has that order. That proof is shorter, but it uses a much deeper theorem to prove a shallow one.
+**Comparing the two proofs.** Both rest on the same fact, that commuting elements of coprime orders multiply their orders, and both apply it to powers of the given elements cut down to coprime pieces. They organise it differently, and by the standard of this library the difference is real: Proof A is an extremal argument, choosing an element of largest order and showing it cannot be beaten, and it never builds the element of order $\exp(G)$ except as that maximiser; Proof B builds the element, and the lemma it uses names it explicitly as $a^{m/m'} b^{n/n'}$. Proof A needs only the one prime at which things go wrong; Proof B handles all primes at once. Proof B names the element: for two commuting elements $a$ and $b$ of finite orders $m$ and $n$, in any group, it writes down an element of order $\operatorname{lcm}(m, n)$, namely $a^{m/m'} b^{n/n'}$, where Proof A, applied to the abelian subgroup $\langle a, b \rangle$ (whose exponent is $\operatorname{lcm}(m, n)$), only shows that one exists. Proof A generalises in a different direction: it shows that in any group of finite exponent, an element of largest order commuting with every other element has order the exponent. A third proof, from the structure theorem in invariant-factor form, is given in the lesson on invariant factors ([[grp.abelian.invariant-factors]]): if $G \cong C_{d_1} \times \dots \times C_{d_r}$ with each $d_i$ dividing the next, the exponent is $d_r$, and a generator of the last factor has that order. That proof is shorter, but it uses a much deeper theorem to prove a shallow one.
 
-<!-- unit: kind=proof id=grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent of=grp.abelian.finite-subgroup-of-field-cyclic check=none -->
+<!-- unit: kind=proof id=grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent of=grp.abelian.finite-subgroup-of-field-cyclic check=attacked -->
 **Proof A that finite subgroups of $F^\times$ are cyclic: the exponent is the order.**
 
 *Idea.* Every element of $G$ is a root of $X^e - 1$, where $e$ is the exponent, so $G$ has at most $e$ elements. An element of order $e$ exists by the exponent theorem, and it generates a subgroup with $e$ elements, which must be all of $G$.
@@ -209,7 +209,7 @@ Multiplication in a field is commutative, so $G$ is abelian; it is finite, so it
 *Uses.* [[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.exponent]], and the bound on the number of roots of a polynomial over a field.
 *Packaging.* Direct: a squeeze $e \le |G| \le e$.
 
-<!-- unit: kind=proof id=grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions of=grp.abelian.finite-subgroup-of-field-cyclic check=none -->
+<!-- unit: kind=proof id=grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions of=grp.abelian.finite-subgroup-of-field-cyclic check=attacked -->
 **Proof B that finite subgroups of $F^\times$ are cyclic: few solutions of $x^d = 1$.**
 
 *Idea.* A finite group in which $x^d = e$ has at most $d$ solutions for every $d$ is cyclic; in a field the equation $x^d = 1$ has at most $d$ solutions because they are roots of a polynomial of degree $d$.
@@ -219,9 +219,9 @@ Let $d \ge 1$. The elements $x \in G$ with $x^d = 1$ are roots in $F$ of the non
 *Uses.* [[grp.foundations.cyclic-by-counting]] and the bound on the number of roots.
 *Packaging.* Direct: the hypotheses of a criterion are checked.
 
-**Comparing the two proofs.** Both use the root bound, and they use it differently. Proof A uses it once, for the single polynomial $X^e - 1$, and gets the rest from the exponent theorem, which is where commutativity of $G$ enters. Proof B uses it for every $d$ and never mentions commutativity of $G$ explicitly; the work is hidden in the counting criterion, whose proof sorts the elements by order and uses $\sum_{d \mid n} \varphi(d) = n$. Proof A shows a little more: a finite abelian group $G$ is cyclic as soon as $|G| \le \exp(G)$, which is Exercise 9. Proof B shows a different thing: the commutativity of $G$ is not needed at all once $x^d = e$ has few solutions for each $d$. A third proof, from the structure theorem, is given in the lesson on invariant factors: if $G$ were not cyclic, its first two invariant factors $d_1 \mid d_2$, with $d_1 > 1$, would give $d_1^2 > d_1$ solutions of $x^{d_1} = 1$.
+**Comparing the two proofs.** Both use the root bound, and they use it differently. Proof A uses it once, for the single polynomial $X^e - 1$, and gets the rest from the exponent theorem, which is where commutativity of $G$ enters. Proof B uses it for every $d$ and never mentions commutativity of $G$ explicitly; the work is hidden in the counting criterion, whose proof sorts the elements by order and uses $\sum_{d \mid n} \varphi(d) = n$. Proof A shows a little more: a finite abelian group $G$ is cyclic as soon as $|G| \le \exp(G)$, which is Exercise 9. Proof B shows a different thing: the commutativity of $G$ is not needed at all once $x^d = e$ has few solutions for each $d$. A third proof, from the structure theorem, is given in the lesson on invariant factors: if $G$ were not cyclic, its first two invariant factors $d_1 \mid d_2$, with $d_1 > 1$, would give at least $d_1^2 > d_1$ solutions of $x^{d_1} = 1$ (exactly $d_1^r$ if there are $r$ invariant factors, one factor $d_1$ from each, since $d_1$ divides every $d_i$).
 
-<!-- unit: kind=proof id=grp.abelian.product-of-all-elements.proof-pair-with-inverse of=grp.abelian.product-of-all-elements check=none -->
+<!-- unit: kind=proof id=grp.abelian.product-of-all-elements.proof-pair-with-inverse of=grp.abelian.product-of-all-elements check=attacked -->
 **Proof that the product of all elements is the product of the elements of order $2$.**
 
 *Idea.* Pair each element with its inverse. A pair multiplies to $e$; the elements left unpaired are those equal to their own inverse.
@@ -235,21 +235,21 @@ No second proof with a different idea is given here. The mixed sheet at the end 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.abelian.eg-units-mod-11 check=script -->
+<!-- unit: kind=example id=grp.abelian.eg-units-mod-11 check=attacked,script -->
 **Example (the units modulo $11$).** The non-zero classes modulo $11$ form a group $(\mathbb{Z}/11)^\times$ of order $10$, cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]]. The powers of $2$ modulo $11$ are
 
 $$2^0, 2^1, \dots, 2^9 \equiv 1, 2, 4, 8, 5, 10, 9, 7, 3, 6,$$
 
 all ten classes, so $2$ is a generator. By [[grp.foundations.order-of-power]], $2^k$ has order $10 / \gcd(10, k)$: the class $1$ has order $1$, the class $10 = 2^5$ has order $2$, the classes $4, 5, 9, 3$ (the powers $2^k$ with $k = 2, 4, 6, 8$) have order $5$, and the classes $2, 8, 7, 6$ (with $k = 1, 3, 7, 9$) have order $10$. So $\exp = m = 10$, and every element order divides $10$, as [[grp.abelian.exponent]] says.
 
-<!-- unit: kind=example id=grp.abelian.eg-infinite-exponent-no-largest-order check=none -->
+<!-- unit: kind=example id=grp.abelian.eg-infinite-exponent-no-largest-order check=attacked -->
 **Example (two infinite abelian groups: one with no largest order, one with).** In this example $\mathbb{Q}/\mathbb{Z}$ is written additively.
 
 *$\mathbb{Q}/\mathbb{Z}$.* The elements are the rationals modulo the integers. If $a/b$ is in lowest terms with $b \ge 1$, then $k \cdot (a/b)$ is an integer exactly when $b$ divides $ka$, that is when $b$ divides $k$, since $\gcd(a, b) = 1$. So the class of $a/b$ has order $b$. Every element has finite order, and every positive integer $n$ occurs as an order (the class of $1/n$). So the orders are unbounded, $m(\mathbb{Q}/\mathbb{Z})$ is not defined, and the exponent is infinite by [[grp.abelian.maximal-order-and-exponent]]. The exponent theorem says nothing here, because its hypothesis of finite exponent fails, and its conclusion has no meaning: there is no largest order for the others to divide.
 
 *An infinite group of finite exponent.* Let $G = C_3 \times C_2^{\mathbb{N}}$, the set of pairs $(x, s)$ with $x \in C_3 = \langle h \rangle$ and $s$ an infinite sequence of elements of $C_2 = \langle g \rangle$, multiplied componentwise. Every element satisfies $(x, s)^6 = e$, so $G$ has finite exponent, and it is $6$ because the element $(h, (g, g, g, \dots))$ has order $\operatorname{lcm}(3, 2) = 6$. The theorem applies to $G$ although $G$ is infinite.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-exponent-attained-without-commuting check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-exponent-attained-without-commuting check=attacked,script -->
 **False: "every group of finite exponent has an element whose order is the exponent" (the hypothesis that $G$ is abelian, dropped).**
 
 *Why it is tempting.* It holds in every abelian group, in every cyclic group, and in many small non-abelian groups: $D_4$ and $Q_8$ have exponent $4$ and elements of order $4$.
@@ -258,7 +258,7 @@ all ten classes, so $2$ is a generator. By [[grp.foundations.order-of-power]], $
 
 *Where the argument fails.* In Proof A with $a = (1\,2\,3)$, of the largest order $3$, and $b = (1\,2)$, of order $2$, which does not divide $3$: here $p = 2$, $j = 0$, $u = 3$, $i = 1$, $v = 1$. The two pieces are $a^{p^j} = a$, of order $3$, and $b^v = b$, of order $2$. The step "they commute, so their product has order $6$" fails: $ab = (1\,3)$ and $ba = (2\,3)$, so they do not commute, and $ab$ has order $2$. Proof B fails at the same place, in the lemma on an element of lcm order.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-order-of-product-is-lcm check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-order-of-product-is-lcm check=attacked,script -->
 **False: "in an abelian group, the order of $ab$ is the least common multiple of $|a|$ and $|b|$."**
 
 *Why it is tempting.* In an abelian group $(ab)^k = a^k b^k$, and the least common multiple is the least $k$ that kills both $a$ and $b$ at once. In the opening case the product of $(g, e)$ and $(e, h^2)$ does have order $\operatorname{lcm}(4, 3)$.
@@ -267,7 +267,7 @@ all ten classes, so $2$ is a generator. By [[grp.foundations.order-of-power]], $
 
 *Where the argument fails.* From $(ab)^k = e$ one gets $a^k = b^{-k}$, an element of $\langle a \rangle \cap \langle b \rangle$, and not $a^k = e = b^k$. What is true: $|ab|$ divides $\operatorname{lcm}(|a|, |b|)$ always, and equals it when $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, in particular when $|a|$ and $|b|$ are coprime. Exercise 7 sets out the faulty argument in full.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-finite-unit-group-of-ring-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-finite-unit-group-of-ring-cyclic check=attacked,script -->
 **False: "the group of units of a finite commutative ring is cyclic" (the field, replaced by a commutative ring).**
 
 *Why it is tempting.* The units of a ring form a finite abelian group, as do the non-zero elements of a finite field, and the root count looks as though it belongs to any commutative ring.
@@ -276,7 +276,7 @@ all ten classes, so $2$ is a generator. By [[grp.foundations.order-of-power]], $
 
 *Where the argument fails.* At the root count in both proofs: the polynomial $X^2 - 1$ of degree $2$ has the four roots $1, 3, 5, 7$ in $\mathbb{Z}/8$. The root count needs that a product of two non-zero elements is non-zero, and in $\mathbb{Z}/8$ the product $(3 - 1)(3 + 1) = 2 \cdot 4$ is $0$ although neither factor is.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-finite-subgroup-of-division-ring-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-finite-subgroup-of-division-ring-cyclic check=attacked,script -->
 **False: "a finite subgroup of the non-zero elements of a division ring is cyclic" (the commutativity of the field, dropped).**
 
 *Why it is tempting.* In a division ring every non-zero element is invertible and there are no zero divisors, which looks like everything the root count used.
@@ -285,7 +285,7 @@ all ten classes, so $2$ is a generator. By [[grp.foundations.order-of-power]], $
 
 *Where the argument fails.* At the root count. All eight elements of $Q_8$ are roots of $X^4 - 1$, and the six elements $\pm i, \pm j, \pm k$ are roots of $X^2 + 1$. The usual proof of the root count writes $f = (X - c)q$ for a root $c$ and argues that another root $a$ satisfies $0 = f(a) = (a - c)q(a)$. Evaluating a product at $a$ gives the product of the values only when $a$ commutes with the coefficients. Here $X^2 + 1 = (X - i)(X + i)$, and at $a = j$: $j^2 + 1 = 0$, while $(j - i)(j + i) = j^2 + ji - ij - i^2 = -1 - k - k + 1 = -2k \ne 0$. Proof A also loses the exponent theorem, since $Q_8$ is not abelian; but $Q_8$ has an element of order $\exp(Q_8) = 4$ anyway, so that is not where this witness breaks the argument.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-subgroup-of-field-cyclic-infinite check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-subgroup-of-field-cyclic-infinite check=attacked,script -->
 **False: "every subgroup of the multiplicative group of a field is cyclic" (finiteness, dropped).**
 
 *Why it is tempting.* The equation $x^d = 1$ still has at most $d$ solutions in any subgroup of $F^\times$.
@@ -294,7 +294,7 @@ all ten classes, so $2$ is a generator. By [[grp.foundations.order-of-power]], $
 
 *Where the argument fails.* Proof A needs a finite exponent, and $\mathbb{Q}^\times$ has elements of infinite order such as $2$. Proof B needs the group to be finite: the counting criterion compares the number of elements of each order with $\varphi(d)$, and that comparison requires a finite total.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-product-of-all-elements-nonabelian check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-product-of-all-elements-nonabelian check=attacked,script -->
 **False: "in a finite group, the product of all the elements, in any order, equals the product of the elements of order $2$" (the hypothesis that $G$ is abelian, dropped).**
 
 *Why it is tempting.* The pairing of each element with its inverse makes sense in any group.
@@ -305,7 +305,7 @@ all ten classes, so $2$ is a generator. By [[grp.foundations.order-of-power]], $
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each group, find the exponent and the largest element order: (a) $C_6 \times C_{10}$; (b) $D_4$, of order $8$; (c) $A_4$; (d) $S_4$.
 
 <details>
@@ -313,7 +313,7 @@ all ten classes, so $2$ is a generator. By [[grp.foundations.order-of-power]], $
 
 **Answer.** (a) $30$ and $30$. (b) $4$ and $4$. (c) $6$ and $3$. (d) $12$ and $4$.
 
-(a) Write $C_6 = \langle g \rangle$ and $C_{10} = \langle h \rangle$. Every element $(g^a, h^b)$ satisfies $(g^a, h^b)^{30} = (e, e)$, since $6$ and $10$ divide $30$, so every order divides $30$. The cyclic subgroups $\langle (g, e) \rangle$ and $\langle (e, h) \rangle$ meet only in the identity, and the two elements commute, so $(g, h) = (g, e)(e, h)$ has order $\operatorname{lcm}(6, 10) = 30$. So both numbers are $30$.
+(a) Write $C_6 = \langle g \rangle$ and $C_{10} = \langle h \rangle$. Every element $(g^a, h^b)$ satisfies $(g^a, h^b)^{30} = (e, e)$, since $6$ and $10$ divide $30$, so every order divides $30$. By the componentwise computation in the pair (the order of $(x, y)$ in a direct product is $\operatorname{lcm}(|x|, |y|)$), $(g, h)$ has order $\operatorname{lcm}(6, 10) = 30$. So both numbers are $30$.
 
 (b) $D_4$ consists of four rotations, of orders $1, 4, 2, 4$, and four reflections, of order $2$. The orders are $1, 2, 4$: exponent $4$, largest order $4$.
 
@@ -329,7 +329,7 @@ The non-abelian groups $A_4$ and $S_4$ fail the conclusion of [[grp.abelian.expo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Compute the product of all the elements of each group: (a) $(\mathbb{Z}/9)^\times$; (b) $(\mathbb{Z}/15)^\times$; (c) $(\mathbb{Z}/8)^\times$.
 
 <details>
@@ -351,7 +351,7 @@ By [[grp.abelian.product-of-all-elements]] it is enough to find the elements of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.03 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.03 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 3.** Supply the missing expression, and the reason for the equality before it, in this step of a proof.
 
 > Let $a$ have order $m$ and let $m'$ be a divisor of $m$. By the formula for the order of a power, $|a^{m/m'}| = m / \gcd(m, m/m') = \ \underline{\qquad}\ = m'$.
@@ -369,7 +369,7 @@ The equality $\gcd(m, m/m') = m/m'$ holds because $m/m'$ is a positive integer d
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? Give a proof or a witness for each.
 
 (a) In an abelian group, if $|a| = 4$ and $|b| = 6$, then $|ab| = 12$.
@@ -398,7 +398,7 @@ What separates the true case from the false ones: in (a) each prime occurs to di
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.05 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.05 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Find a finite group of the smallest possible order whose largest element order is less than its exponent, and show that no smaller group will do.
 
 <details>
@@ -418,7 +418,7 @@ What separates the true case from the false ones: in (a) each prime occurs to di
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find a group and two elements $a, b$ of finite order such that $ab$ has infinite order. Show that no abelian group contains such a pair.
 
 <details>
@@ -438,7 +438,7 @@ A second witness, by matrices: $a$ with rows $(0, -1)$ and $(1, 0)$ has order $4
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims that in an abelian group, if $|a| = m$ and $|b| = n$ are finite, then $|ab| = \operatorname{lcm}(m, n)$. Exactly one step is wrong. Which, and why?
 
 > Let $\ell = \operatorname{lcm}(m, n)$.
@@ -465,7 +465,7 @@ Step (5) is valid when $\langle a \rangle \cap \langle b \rangle = \lbrace e \rb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** Let $G$ be an abelian group of finite exponent. The lines below, put in the right order, prove that every element order of $G$ divides the largest element order. One line does not belong. Give the order and name the line that does not belong.
 
 - **A.** Then $a^{p^j}$ has order $u$ and $b^v$ has order $p^i$, by the formula for the order of a power.
@@ -489,7 +489,7 @@ B sets up the contradiction and introduces $a$, $b$, $m$ and $n$. E needs $n \nm
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.09 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.09 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 9.** (a) Prove that a finite abelian group $G$ is cyclic if and only if $\exp(G) = |G|$.
 (b) Show that the word "abelian" cannot be removed from (a).
 
@@ -508,7 +508,7 @@ Conversely, suppose $\exp(G) = |G|$. By [[grp.abelian.exponent]] some $a \in G$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** (a) Prove that $(p - 1)! \equiv -1 \pmod p$ for every prime $p$.
 (b) Prove that if $n > 1$ is not prime then $(n - 1)! \not\equiv -1 \pmod n$.
 
@@ -527,7 +527,7 @@ So $(n-1)! \equiv -1 \pmod n$ holds exactly when $n$ is prime.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.11 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.11 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 11.** Let $G$ be an abelian group of finite exponent and $H$ a subgroup. True or false?
 
 (a) $\exp(H)$ and $\exp(G/H)$ both divide $\exp(G)$.
@@ -551,11 +551,11 @@ By (a) and (c), $\operatorname{lcm}(\exp(H), \exp(G/H))$ divides $\exp(G)$, whic
 
 **Techniques.** None from the registry. Each part checks which powers are trivial, using statement 1 of [[grp.abelian.maximal-order-and-exponent]].
 
-**Where else.** The same squeeze of an invariant between a least common multiple and a product appears for orders of elements in [[grp.abelian.element-of-lcm-order]]. If $G$ were isomorphic to $H \times G/H$, the exponent of $G$ would be the least common multiple in (b); the witness $C_4$, with $H$ of order $2$, is the smallest group with a subgroup $H$ for which $G$ is not isomorphic to $H \times G/H$ ([[grp.products.internal-direct-product]]).
+**Where else.** The same squeeze of a number between a least common multiple and a product holds for the subgroup generated by two commuting elements $a$ and $b$ of finite orders $m$ and $n$: its order is divisible by $m$ and by $n$ ([[grp.cosets.lagrange]]), hence by $\operatorname{lcm}(m, n)$, and it divides $mn$, because the subgroup is $\lbrace a^i b^j \rbrace$ and its order is $mn / |\langle a \rangle \cap \langle b \rangle|$. (The order of the single element $ab$ obeys no such lower bound: Exercise 4(b) and (d).) If $G$ were isomorphic to $H \times G/H$, the exponent of $G$ would be the least common multiple in (b); the witness $C_4$, with $H$ of order $2$, is the smallest group with a subgroup $H$ for which $G$ is not isomorphic to $H \times G/H$ ([[grp.products.internal-direct-product]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find the orders of the classes $2, 3, 4, 5$ and $12$ in $(\mathbb{Z}/13)^\times$, and list all the classes that generate $(\mathbb{Z}/13)^\times$.
 
 <details>
@@ -573,7 +573,7 @@ The group is cyclic, generated by $2$, and $2^k$ has order $12 / \gcd(12, k)$. I
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.13 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.13 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 13.** For a prime $p$ and an integer $n \ge 1$, let $N_p(n)$ be the number of classes $x \in (\mathbb{Z}/p)^\times$ with $x^n \equiv 1 \pmod p$.
 
 (a) Compute $N_7(n)$ and $N_{13}(n)$ for $n = 1, \dots, 12$.
@@ -605,7 +605,7 @@ The group is cyclic, generated by $2$, and $2^k$ has order $12 / \gcd(12, k)$. I
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.14 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.14 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Let $p$ be a prime with $p > 3$. Prove that the product of all the generators of $(\mathbb{Z}/p)^\times$ is $\equiv 1 \pmod p$. What happens for $p = 2$ and $p = 3$?
 
 <details>
@@ -623,7 +623,7 @@ For $p = 2$ the group is trivial, its only generator is $1$, and the product is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.exponent.15 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.exponent.15 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 15.** Let $G$ be an abelian group of finite exponent $E$. Prove that $G$ is generated by its elements of order $E$. Is the same true for $S_3$ with $E$ replaced by its largest element order?
 
 <details>
@@ -681,8 +681,17 @@ Exercises 2, 3, 4, 9, 11 and 15 use none of these techniques; each says so in it
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked. Every unit is marked `script` or `none` accordingly.
+**Attack, round 1 (4 December 2026).** A second agent, given only the text, re-derived every proof and solution and recomputed the concrete claims by its own scripts. It ran on the session's own model, because a stronger model was unavailable. It found no step of any proof wrong and no circularity, and raised six objections, all fixed:
 
-**Script.** `checks/exponent.py` asserts, by brute force in models of the groups ($C_{n_1} \times \dots \times C_{n_k}$ as tuples of residues, permutations of $1, \dots, n$ composed right to left, $Q_8$ by Hamilton's rules, $(\mathbb{Z}/n)^\times$ by residues), the concrete claims of the pair (the table of element orders of $C_4 \times C_6$, the products named, the orders in $S_3$ and the products $ab = (1\,3)$, $ba = (2\,3)$); of the proposition on the exponent (for $C_4 \times C_6$, $S_3$, $S_4$, $A_4$, $D_4$ and $Q_8$: the exponent is the least common multiple of the orders, the largest order divides it, it divides $\operatorname{lcm}(1, \dots, m)$ and the group order); of the lemma (the recipe for $m'$ and $n'$ for all $m, n < 40$, realised in $C_m \times C_n$, and the instance $m = 12$, $n = 18$); of the exponent theorem (for every product of cyclic groups of order at most $64$) and the worked instance of Proof A; of the theorem on fields (for $(\mathbb{Z}/p)^\times$, $p < 200$); of the product theorem (for every product of cyclic groups of order at most $48$ and every $(\mathbb{Z}/n)^\times$ with $n < 80$); of the example on units modulo $11$; of every false statement's witness (including $(j - i)(j + i) = -2k$ in the quaternions and the two orders of the factors in $Q_8$, among all $8!$ orders of which exactly the two values $\pm 1$ occur); and the answers of Exercises 1 to 7 and 9 to 15. For Exercise 4(a), Exercise 13(c) and Exercise 15 it asserts instances only (all pairs in seven small abelian groups; all primes below $60$ and $n < 40$; every product of cyclic groups of order at most $48$ and two more), as it does for the example on infinite groups ($\mathbb{Q}/\mathbb{Z}$ for denominators up to $40$, and finite pieces $C_2^r \times C_3$); those instances do not earn the mark `script`, which is why the example is marked `none`. Wilson's theorem and its converse are asserted for $n < 200$ and $n < 60$.
+1. grp.abelian.exponent.proof-assemble-from-lcm (the comparison paragraph); unclear. "Proof B shows more" was wrong: the exponent theorem applied to $\langle a, b \rangle$ already gives an element of order $\operatorname{lcm}(|a|, |b|)$, as the Connections section says, and "generate an element" was the wrong verb. Answer: fixed: the paragraph now says that Proof B names the element $a^{m/m'} b^{n/n'}$ where Proof A only shows that one exists.
+2. x.grp.abelian.exponent.11 (Where else); unclear. The lemma on an element of lcm order contains no squeeze between a least common multiple and a product; the order of $ab$ has no lower bound. Answer: fixed: the sentence now states the squeeze that holds, $\operatorname{lcm}(m, n) \mid |\langle a, b \rangle| \mid mn$, with its reason, and points to Exercise 4(b), (d) for $ab$; the script asserts it in five small abelian groups.
+3. x.grp.abelian.exponent.01; nit. Part (a) justified $|(g, h)| = 30$ by the trivial-intersection argument that is only proved later (Exercise 7). Answer: fixed: it now cites the componentwise computation of the pair.
+4. Opening paragraph (not a unit); nit. "Always in an abelian group" omitted finite exponent. Answer: fixed: "always in an abelian group of finite exponent".
+5. grp.abelian.pair-c4-x-c6-and-s3; nit. "a power $n$" should be "a positive integer $n$". Answer: fixed.
+6. grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions (the comparison paragraph); nit. With $r$ invariant factors the count of solutions of $x^{d_1} = 1$ is $d_1^r$, not $d_1^2$. Answer: fixed: "at least $d_1^2 > d_1$ (exactly $d_1^r$ ...)".
+
+Every unit is marked `attacked`; those whose concrete claims the script asserts are also marked `script`.
+
+**Script.** `checks/exponent.py` asserts, by brute force in models of the groups ($C_{n_1} \times \dots \times C_{n_k}$ as tuples of residues, permutations of $1, \dots, n$ composed right to left, $Q_8$ by Hamilton's rules, $(\mathbb{Z}/n)^\times$ by residues), the concrete claims of the pair (the table of element orders of $C_4 \times C_6$, the products named, the orders in $S_3$ and the products $ab = (1\,3)$, $ba = (2\,3)$); of the proposition on the exponent (for $C_4 \times C_6$, $S_3$, $S_4$, $A_4$, $D_4$ and $Q_8$: the exponent is the least common multiple of the orders, the largest order divides it, it divides $\operatorname{lcm}(1, \dots, m)$ and the group order); of the lemma (the recipe for $m'$ and $n'$ for all $m, n < 40$, realised in $C_m \times C_n$, and the instance $m = 12$, $n = 18$); of the exponent theorem (for every product of cyclic groups of order at most $64$) and the worked instance of Proof A; of the theorem on fields (for $(\mathbb{Z}/p)^\times$, $p < 200$); of the product theorem (for every product of cyclic groups of order at most $48$ and every $(\mathbb{Z}/n)^\times$ with $n < 80$); of the example on units modulo $11$; of every false statement's witness (including $(j - i)(j + i) = -2k$ in the quaternions and the two orders of the factors in $Q_8$, among all $8!$ orders of which exactly the two values $\pm 1$ occur); and the answers of Exercises 1 to 7 and 9 to 15, with instances of the squeeze in the Where else of Exercise 11 (all pairs in five small abelian groups). For Exercise 4(a), Exercise 13(c) and Exercise 15 it asserts instances only (all pairs in seven small abelian groups; all primes below $60$ and $n < 40$; every product of cyclic groups of order at most $48$ and two more), as it does for the example on infinite groups ($\mathbb{Q}/\mathbb{Z}$ for denominators up to $40$, and finite pieces $C_2^r \times C_3$); those instances do not earn the mark `script`, which is why the example is not marked `script`. Wilson's theorem and its converse are asserted for $n < 200$ and $n < 60$.
 
 **Not checked by the script.** The proofs, the order of lines in Exercise 8, and every argument about infinite groups.

@@ -479,3 +479,242 @@ route:
       - "find-the-flaw: an argument that max-n passes to normal subgroups because normal subgroups of N are normal in G"
       - "explore: the lattice of subgroups of the Prufer group and of Z side by side, as mirror images"
     techniques: [tech.stabilise-a-chain, tech.intersection-and-image-determine-the-subgroup, tech.ascending-union, tech.take-an-extremal-object, tech.kernels-of-powers]
+
+  - slug: indecomposable-groups
+    title: Indecomposable groups and the existence of direct decompositions
+    hard: false
+    assumes: [grp.products.direct-product, grp.products.internal-direct-product, grp.products.internal-product-of-many, grp.products.crt, grp.cosets.normal-subgroup, grp.cosets.centre, grp.cosets.centraliser, grp.cosets.dedekind-law, grp.homs.inner-automorphisms, grp.homs.n-over-c, grp.homs.automorphism-group, grp.series.chain-conditions, grp.series.maximal-normal-subgroup, grp.series.minimal-normal-subgroups-commute, grp.zoo.dn, grp.zoo.q8, grp.zoo.q-and-q-mod-z]
+    pair: "C_6 = C_2 x C_3 and D_6 = S_3 x C_2 (they split) beside C_4 and D_4 (they do not): in each case, what would a second factor have to be, and why is it there or not there?"
+    statements:
+      - {id: grp.series.indecomposable-group, kind: definition, gist: "a non-trivial group is indecomposable if it is not the internal direct product of two non-trivial normal subgroups"}
+      - {id: grp.series.direct-decomposition-exists, kind: theorem, gist: "a group satisfying max-n or min-n is the direct product of finitely many indecomposable groups (a Remak decomposition)"}
+      - {id: grp.series.indecomposability-criteria, kind: theorem, gist: "a non-trivial group is indecomposable if any two non-trivial normal subgroups meet non-trivially; in particular if it has a minimal normal subgroup contained in every non-trivial normal subgroup; a finite group with only one maximal normal subgroup is indecomposable"}
+      - {id: grp.series.indecomposable-cyclic-groups, kind: theorem, gist: "a finite cyclic group is indecomposable iff its order is a prime power; Z, Q and the Prufer groups are indecomposable"}
+      - {id: grp.series.direct-factors-and-idempotents, kind: theorem, gist: "G = H x K iff there is an endomorphism e of G with e e = e that commutes with all inner automorphisms, with image H and kernel K"}
+      - {id: grp.series.complete-normal-subgroup-is-a-direct-factor, kind: theorem, gist: "if N is normal in G, Z(N) = 1 and every automorphism of N is inner, then G = N x C_G(N)"}
+      - {id: grp.series.decomposition-of-dihedral-groups, kind: theorem, gist: "for n >= 3 the dihedral group D_n is decomposable iff n = 2 mod 4, and then D_n is isomorphic to D_(n/2) x C_2; S_n (n >= 3), Q_8 and A_4 are indecomposable"}
+    proofs:
+      - {of: grp.series.direct-decomposition-exists, slug: proof-keep-splitting-until-a-chain-condition-objects, idea: "if G is not a finite product of indecomposables, split it and keep a factor with the same defect; this gives a strictly decreasing chain of direct factors and a strictly increasing chain of their complements, both made of normal subgroups"}
+      - {of: grp.series.indecomposability-criteria, slug: proof-factors-meet-trivially, idea: "in H x K the factors are non-trivial normal subgroups with trivial intersection; and M_H x K, H x M_K are two different maximal normal subgroups"}
+      - {of: grp.series.indecomposable-cyclic-groups, slug: proof-two-subgroups-always-meet, idea: "in a cyclic group of prime power order the subgroups form a chain; in Z, Q and the Prufer groups any two non-trivial subgroups meet non-trivially; for other orders use the Chinese remainder theorem"}
+      - {of: grp.series.direct-factors-and-idempotents, slug: proof-projection-onto-a-factor, idea: "the projection onto H along K is such an endomorphism; conversely G = im e x ker e because x = e(x) . (e(x)^-1 x), and normality of e makes the image normal"}
+      - {of: grp.series.complete-normal-subgroup-is-a-direct-factor, slug: proof-every-conjugation-is-inner-on-n, idea: "conjugation by g restricts to an automorphism of N, which is conjugation by some n in N; then n^-1 g centralises N, so G = N C_G(N), and N meet C_G(N) = Z(N) = 1"}
+      - {of: grp.series.decomposition-of-dihedral-groups, slug: proof-inspect-the-normal-subgroups, idea: "list the normal subgroups of D_n and look for two that are complementary; they exist only when the centre has order 2 and lies outside a dihedral subgroup of index 2"}
+      - {of: grp.series.decomposition-of-dihedral-groups, slug: proof-centre-and-abelian-quotient-of-a-product, idea: "the centre and the largest abelian quotient of H x K are the products of those of H and K; compare with the centre and abelian quotient of D_n (orders 1 or 2, and 2 or 4) to bound the possible factors"}
+    false_statements:
+      - {id: grp.series.false-subgroups-of-indecomposable-groups-are-indecomposable, gist: "a subgroup of an indecomposable group is indecomposable", witness: "order 8 is least: V_4 in D_4"}
+      - {id: grp.series.false-quotients-of-indecomposable-groups-are-indecomposable, gist: "a quotient of an indecomposable group is indecomposable", witness: "order 8 is least: Q_8 modulo its centre is V_4"}
+      - {id: grp.series.false-indecomposable-means-simple, gist: "an indecomposable group is simple", witness: "order 4 is least: C_4"}
+      - {id: grp.series.false-normal-subgroup-of-a-product-is-a-product, gist: "a normal subgroup of H x K is (N meet H) x (N meet K)", witness: "the diagonal of C_2 x C_2"}
+      - {id: grp.series.false-dihedral-groups-are-indecomposable, gist: "every dihedral group D_n with n >= 3 is indecomposable", witness: "n = 6 is least: D_6 = <r^2, s> x <r^3>, a copy of S_3 x C_2"}
+      - {id: grp.series.false-complemented-normal-subgroup-is-a-direct-factor, gist: "a normal subgroup with a complement is a direct factor", witness: "order 6 is least: A_3 in S_3, with complement <(1 2)>, which is not normal"}
+    examples:
+      - "the Remak decompositions of C_12, C_2 x C_4, D_6, S_3 x S_3, C_6 x S_3"
+      - "indecomposable: C_(p^n), Z, Q, S_n, Q_8, D_4, D_5, A_4, every simple group"
+      - "decomposable in more than one way: V_4, C_2 x C_4, and D_6 with its two complements to the centre"
+      - "the idempotent endomorphisms of V_4, C_6, S_3 and which of them are normal"
+      - "S_3 normal in a group G: then G = S_3 x C_G(S_3); the same for S_n with n not 2 or 6"
+      - "non-example: an infinite direct sum of copies of C_2 is not a finite product of indecomposable groups"
+    exercise_themes:
+      - "decide whether each of a list of groups is indecomposable, and decompose those that are not: C_n, D_n, Q_8, S_n, A_4, groups of order 8 and 12"
+      - "prove a group with a unique minimal normal subgroup lying in all non-trivial normal subgroups is indecomposable; apply to S_n, Q_8, C_(p^n), D_(2^k)"
+      - "prove D_n is decomposable iff n = 2 mod 4"
+      - "prove that Q, Z and the Prufer groups are indecomposable"
+      - "show that a finite p-group with cyclic centre is indecomposable (uses the non-trivial centre of a p-group), and that the converse fails"
+      - "prove the existence of a Remak decomposition for finite groups by induction on the order, and for groups with min-n"
+      - "true or false: the false statements of this lesson; a direct factor of a direct factor is a direct factor; if N is a direct factor of G and N <= H <= G then N is a direct factor of H"
+      - "find all idempotent endomorphisms of a given small group and the decomposition each gives"
+      - "prove: if S_3 is a normal subgroup of G then G is S_3 x C_G(S_3); find a group with a normal subgroup A_4... D_4 that is not a direct factor although it has trivial... non-trivial centre, to see which hypothesis fails"
+      - "example hunt: an indecomposable group with a decomposable normal subgroup and a decomposable quotient; two non-isomorphic indecomposable groups of order 12"
+      - "prove the centre of a direct product is the product of the centres and use it to show Q_8 x C_2 is not isomorphic to D_4 x C_2 (uses the centres and element orders of the standard groups)"
+      - "show that a group G with a normal subgroup N and a homomorphism r from G to N that is the identity on N and has normal image... conclude G = N x ker r"
+      - "fill a step: why the image of a normal idempotent endomorphism is a normal subgroup"
+      - "explore: for which n is the group of units of Z/n indecomposable? (uses the structure of the unit groups)"
+      - "find-the-flaw: an argument that S_3 = A_3 x C_2 because A_3 is normal with a complement"
+    techniques: [tech.find-two-normal-subgroups-meeting-trivially, tech.projection-endomorphisms, tech.centre-of-a-product, tech.stabilise-a-chain, tech.conjugation-is-inner-on-a-complete-subgroup]
+
+  - slug: fitting-lemma
+    title: Normal endomorphisms and Fitting's lemma
+    hard: true
+    assumes: [grp.series.chain-conditions, grp.series.endomorphisms-under-chain-conditions, grp.series.indecomposable-group, grp.series.direct-factors-and-idempotents, grp.series.operator-group, grp.series.special-cases-of-operators, grp.homs.homomorphism, grp.homs.inner-automorphisms, grp.homs.first-isomorphism, grp.products.internal-direct-product, grp.cosets.normal-subgroup, grp.cosets.centre, grp.cosets.lagrange]
+    pair: "The matrix with rows (1 1 0), (0 1 0), (0 0 0) splits space into the part where it is invertible and the part it eventually kills, beside the endomorphism x -> x^3 of C_12 = C_4 x C_3, an automorphism of C_4 that kills C_3 after one step: the same splitting, for a vector space and for a group."
+    statements:
+      - {id: grp.series.normal-endomorphism, kind: definition, gist: "an endomorphism f of G is normal if f(g x g^-1) = g f(x) g^-1 for all g, x; then the images and kernels of its powers are normal subgroups and g^-1 f(g) centralises the image of f"}
+      - {id: grp.series.endomorphism-chains-stabilise, kind: theorem, gist: "for a normal endomorphism f the kernels of f^n increase and the images decrease, all normal; with max-n the kernels are eventually constant and with min-n the images are"}
+      - {id: grp.series.fitting-lemma, kind: theorem, gist: "if G satisfies max-n and min-n and f is a normal endomorphism, then G = im f^n x ker f^n for some n; f is an automorphism of the first factor and nilpotent on the second"}
+      - {id: grp.series.indecomposable-normal-endomorphisms, kind: theorem, gist: "in an indecomposable group with max-n and min-n every normal endomorphism is nilpotent or an automorphism"}
+      - {id: grp.series.sum-of-endomorphisms, kind: theorem, gist: "for endomorphisms f, g the map x -> f(x) g(x) is an endomorphism iff the images of f and g commute elementwise; it is then written f + g, it is normal if f and g are, and composition distributes over it"}
+      - {id: grp.series.sum-of-nilpotent-normal-endomorphisms, kind: theorem, gist: "in an indecomposable group with max-n and min-n, if f and g are nilpotent normal endomorphisms and f + g is an endomorphism, then f + g is nilpotent"}
+      - {id: grp.series.fitting-decomposition-of-a-linear-map, kind: theorem, gist: "for a linear map T of a finite-dimensional vector space V there is n with V = im T^n + ker T^n as a direct sum; this is Fitting's lemma for V with the scalars as operators"}
+    proofs:
+      - {of: grp.series.endomorphism-chains-stabilise, slug: proof-apply-the-chain-conditions-to-kernels-and-images, idea: "kernels of powers form an increasing chain and images a decreasing chain; normality of f makes the images normal, so the conditions on normal subgroups apply"}
+      - {of: grp.series.fitting-lemma, slug: proof-stabilise-then-split, idea: "choose n with im f^n = im f^2n and ker f^n = ker f^2n; for x pick y with f^n(x) = f^2n(y), so x = f^n(y) . (f^n(y)^-1 x) with the second factor in the kernel; the intersection is trivial because f^n is injective on im f^n"}
+      - {of: grp.series.fitting-lemma, slug: proof-count-orders-in-a-finite-group, idea: "for finite G only: once im f^n = im f^2n, the map f^n is injective on im f^n, so the image and kernel meet trivially and their orders multiply to |G|; two normal subgroups with these properties give a direct product"}
+      - {of: grp.series.indecomposable-normal-endomorphisms, slug: proof-one-factor-must-be-trivial, idea: "in the Fitting decomposition of an indecomposable group one factor is trivial: ker f^n = G means f is nilpotent, im f^n = G with ker f^n = 1 means f is bijective"}
+      - {of: grp.series.sum-of-endomorphisms, slug: proof-expand-the-product, idea: "f(x) g(x) f(y) g(y) = f(x) f(y) g(x) g(y) for all x, y iff g(x) and f(y) commute"}
+      - {of: grp.series.sum-of-nilpotent-normal-endomorphisms, slug: proof-commuting-nilpotents-and-the-binomial-theorem, idea: "if h = f + g were an automorphism, f h^-1 and g h^-1 would be nilpotent normal endomorphisms with sum the identity; they commute with each other, so a high power of their sum expands by the binomial theorem into terms that vanish, which contradicts the identity being non-zero"}
+      - {of: grp.series.fitting-decomposition-of-a-linear-map, slug: proof-vector-space-as-an-operator-group, idea: "a finite-dimensional space satisfies both chain conditions on subspaces and a linear map is an operator endomorphism; run the same proof"}
+      - {of: grp.series.fitting-decomposition-of-a-linear-map, slug: proof-ranks-of-powers-stabilise, idea: "the rank of T^n decreases and must stop; when rank T^n = rank T^2n the image and kernel of T^n meet in 0 and their dimensions add up to dim V"}
+    false_statements:
+      - {id: grp.series.false-fitting-for-arbitrary-endomorphisms, gist: "the conclusion of Fitting's lemma holds for every endomorphism of a finite group; in particular every endomorphism of an indecomposable finite group is nilpotent or an automorphism", witness: "order 6 is least: the endomorphism of S_3 with kernel A_3 and image <(1 2)> satisfies f f = f; its image is not normal and S_3 is not im f x ker f"}
+      - {id: grp.series.false-fitting-without-chain-conditions, gist: "Fitting's lemma holds for all groups", witness: "multiplication by 2 on Z: injective, not surjective, the images 2^n Z never stabilise and Z is not 2^n Z x 0; dually multiplication by p on the Prufer p-group is surjective with kernels that never stabilise"}
+      - {id: grp.series.false-sum-of-endomorphisms-is-an-endomorphism, gist: "the pointwise product of two endomorphisms is an endomorphism", witness: "order 6 is least: the identity of S_3 with itself gives x -> x^2, which is not a homomorphism"}
+      - {id: grp.series.false-nilpotent-normal-endomorphism-is-trivial, gist: "a nilpotent normal endomorphism of an indecomposable group is trivial", witness: "x -> x^2 on C_4"}
+      - {id: grp.series.false-image-of-a-normal-endomorphism-is-a-direct-factor, gist: "the image of a normal endomorphism of a finite group is a direct factor", witness: "x -> x^2 on C_4 has image of order 2, which has no complement; only the image of a high enough power is a direct factor"}
+    examples:
+      - "x -> x^k on C_n for several k, n: the stable image and kernel, and the resulting splitting of C_n"
+      - "normal endomorphisms of S_3 (only the trivial one and the identity), of D_4 and of Q_8 (uses the centre and the abelian quotient)"
+      - "x -> x z(x) for a homomorphism z from G to Z(G): always a normal endomorphism"
+      - "the two projections of a direct product and their sum"
+      - "the Fitting decomposition of a 3 x 3 matrix with eigenvalues 0, 0, 2"
+      - "non-example: the retraction of S_3 onto a subgroup of order 2"
+    exercise_themes:
+      - "find the Fitting decomposition of C_n for the endomorphism x -> x^k, for given n and k"
+      - "decide which endomorphisms of a given small group are normal: V_4, S_3, D_4, Q_8"
+      - "prove: the image and kernel of a normal endomorphism are normal; a normal endomorphism that is onto maps the centre into the centre; g^-1 f(g) centralises im f"
+      - "prove Fitting's lemma for finite groups by counting, and say where normality of f is used"
+      - "prove: every normal endomorphism of a finite indecomposable group is nilpotent or an automorphism, and deduce the same for cyclic groups of prime power order directly"
+      - "prove the criterion for the pointwise product of two endomorphisms to be an endomorphism; show the endomorphisms of an abelian group form a ring"
+      - "true or false: the false statements of this lesson; the composite of two normal endomorphisms is normal; the inverse of a normal automorphism is normal"
+      - "show that the normal automorphisms of G are exactly the automorphisms inducing the identity on G/Z(G) (uses inner automorphisms and the centre)"
+      - "find the Fitting decomposition of a given 3 x 3 or 4 x 4 matrix and compare with its Jordan form"
+      - "prove: in a finite indecomposable group the normal endomorphisms that are not automorphisms are closed under those sums that are defined"
+      - "example hunt: a group and an endomorphism f with im f meet ker f non-trivial but im f^2 meet ker f^2 trivial"
+      - "fill a step: why f^n is injective on im f^n once the kernels have stabilised"
+      - "find-the-flaw: a proof of the lemma that never uses that f is normal"
+      - "explore: for a finite abelian group and f = multiplication by a prime p, identify the two Fitting factors (the p-part and the part of order prime to p), and relate to the primary decomposition (uses the primary decomposition of finite abelian groups)"
+      - "show that a surjective normal endomorphism of a group with max-n is an automorphism, and compare with the Hopf property of finitely generated free groups"
+    techniques: [tech.stabilise-a-chain, tech.kernels-of-powers, tech.projection-endomorphisms, tech.commuting-nilpotents-binomial, tech.read-linear-algebra-as-group-theory, tech.count-two-ways]
+
+  - slug: krull-remak-schmidt
+    title: The Krull-Remak-Schmidt theorem
+    hard: true
+    assumes: [grp.series.indecomposable-group, grp.series.direct-decomposition-exists, grp.series.direct-factors-and-idempotents, grp.series.normal-endomorphism, grp.series.fitting-lemma, grp.series.indecomposable-normal-endomorphisms, grp.series.sum-of-endomorphisms, grp.series.sum-of-nilpotent-normal-endomorphisms, grp.series.indecomposable-cyclic-groups, grp.series.chain-conditions, grp.products.internal-product-of-many, grp.products.direct-product, grp.products.crt, grp.cosets.centre, grp.homs.homomorphism, grp.homs.inner-automorphisms]
+    pair: "V_4 = <a> x <b> = <a> x <a b>: two decompositions with different subgroups and isomorphic factors, beside S_3 x S_3, where the two factors are the only possible ones even as subgroups. What is unique in both, and what extra is unique in the second?"
+    statements:
+      - {id: grp.series.krull-remak-schmidt, kind: theorem, gist: "let G satisfy max-n and min-n; if G = H_1 x ... x H_r = K_1 x ... x K_s with all factors indecomposable, then r = s and after renumbering H_i is isomorphic to K_i for every i"}
+      - {id: grp.series.exchange-property, kind: theorem, gist: "in the situation of the theorem the K_j can be numbered so that G = K_1 x ... x K_i x H_(i+1) x ... x H_r for every i"}
+      - {id: grp.series.central-automorphism, kind: theorem, gist: "an automorphism a of G is central if x^-1 a(x) lies in Z(G) for all x; equivalently it commutes with all inner automorphisms; the central endomorphisms x -> x z(x) correspond to the homomorphisms z from G to Z(G)"}
+      - {id: grp.series.remak-decompositions-and-central-automorphisms, kind: theorem, gist: "under max-n and min-n, any two decompositions into indecomposable factors are carried to each other, factor by factor, by a central automorphism of G"}
+      - {id: grp.series.unique-decomposition-without-central-automorphisms, kind: theorem, gist: "if G satisfies max-n and min-n and either Z(G) = 1 or G has no non-trivial abelian quotient, then the indecomposable direct factors of G are unique as subgroups"}
+      - {id: grp.series.cancellation-and-roots, kind: theorem, gist: "for groups with max-n and min-n (in particular finite groups): if G x H is isomorphic to G x K then H is isomorphic to K, and if the n-th direct powers of G and H are isomorphic then G is isomorphic to H"}
+      - {id: grp.series.krull-remak-schmidt-for-finite-abelian-groups, kind: theorem, gist: "two direct products of cyclic groups of prime power orders are isomorphic iff the orders agree as multisets"}
+    proofs:
+      - {of: grp.series.krull-remak-schmidt, slug: proof-exchange-one-factor-at-a-time, idea: "the projections p_j onto the K_j sum to the identity; restricted to H_1 and followed by the projection onto H_1 they give normal endomorphisms of H_1 summing to the identity, so one is not nilpotent and is an automorphism; that K_j is isomorphic to H_1 and can replace it; induct"}
+      - {of: grp.series.exchange-property, slug: proof-composite-of-projections-is-an-automorphism, idea: "if the composite H_1 -> K_j -> H_1 of projections is an automorphism then H_1 -> K_j is injective with image a direct factor of the indecomposable K_j, so it is an isomorphism, and K_j meets H_2 x ... x H_r trivially"}
+      - {of: grp.series.central-automorphism, slug: proof-apply-the-automorphism-to-a-conjugate, idea: "a(g x g^-1) = g a(x) g^-1 for all x iff g^-1 a(g) commutes with every a(x), that is with everything"}
+      - {of: grp.series.remak-decompositions-and-central-automorphisms, slug: proof-assemble-the-exchange-isomorphisms, idea: "the isomorphisms H_i -> K_i from the exchange steps are restrictions of projections, which are normal endomorphisms; their product over i is a normal automorphism"}
+      - {of: grp.series.unique-decomposition-without-central-automorphisms, slug: proof-no-homomorphisms-to-the-centre, idea: "a central automorphism is x -> x z(x) with z a homomorphism to the centre; if the centre is trivial or there is no non-trivial abelian quotient then z is trivial"}
+      - {of: grp.series.cancellation-and-roots, slug: proof-compare-remak-decompositions, idea: "decompose G, H, K into indecomposables; the two decompositions of the product have the same factors with multiplicity, so removing those of G leaves the same on both sides"}
+      - {of: grp.series.cancellation-and-roots, slug: proof-count-homomorphisms, idea: "for finite groups only: |Hom(T, G x H)| = |Hom(T, G)| |Hom(T, H)|, so H and K receive the same number of homomorphisms from every finite T; subtracting those with non-trivial kernel by induction gives the same number of injective ones, so H embeds in K and K in H"}
+      - {of: grp.series.krull-remak-schmidt-for-finite-abelian-groups, slug: proof-count-elements-killed-by-prime-powers, idea: "the number of solutions of x^(p^k) = e in a product of cyclic p-groups determines how many factors have order at least p^k"}
+      - {of: grp.series.krull-remak-schmidt-for-finite-abelian-groups, slug: proof-specialise-the-general-theorem, idea: "cyclic groups of prime power order are indecomposable, so this is the general theorem for an abelian group"}
+    false_statements:
+      - {id: grp.series.false-factors-are-unique-as-subgroups, gist: "the indecomposable factors of a finite group are unique as subgroups", witness: "order 4 is least: V_4 = <a> x <b> = <a> x <a b>"}
+      - {id: grp.series.false-cancellation-in-all-groups, gist: "if G x H is isomorphic to G x K then H is isomorphic to K, for all groups", witness: "G the direct sum of countably many copies of Z, H = Z, K trivial: G x Z is isomorphic to G"}
+      - {id: grp.series.false-direct-factor-is-a-product-of-given-factors, gist: "if G = H_1 x ... x H_r with indecomposable factors, every direct factor of G is a product of some of the H_i", witness: "<a b> in V_4 = <a> x <b>"}
+      - {id: grp.series.false-semidirect-decompositions-are-unique, gist: "the factors of a decomposition as a semidirect product are unique up to isomorphism", witness: "order 8 is least: D_4 = <r> x| <s> = <s, r^2> x| <r s>, with normal factors C_4 and V_4"}
+    examples:
+      - "the decompositions of V_4, of C_2 x C_4 and of C_6 x C_2, with the central automorphisms relating them"
+      - "S_3 x S_3 and A_5 x A_5: unique as subgroups"
+      - "D_6 = S_3 x C_2: two choices of the subgroup S_3, one choice of the centre, and the central automorphism swapping the two"
+      - "Hom(G, Z(G)) and the central automorphisms for G = D_4, Q_8, S_3 x C_2"
+      - "cancellation used: if G x C_2 is isomorphic to D_6 then G is S_3"
+      - "non-example: the direct sum of infinitely many copies of Z, where factors can be absorbed"
+    exercise_themes:
+      - "find all Remak decompositions of V_4, C_2 x C_4, C_6 x C_2, D_6, S_3 x C_2 x C_2 and count them"
+      - "compute the group of central automorphisms of D_4, Q_8, S_3 x C_2, C_2 x C_4"
+      - "prove: an automorphism is central iff it commutes with every inner automorphism"
+      - "prove the theorem for a group with two indecomposable factors in full"
+      - "prove uniqueness as subgroups for groups with trivial centre and apply to S_3 x S_3, S_3 x A_4"
+      - "use cancellation: decide whether C_2 x D_4 is isomorphic to C_2 x Q_8, and whether D_6 x C_3 is isomorphic to S_3 x C_6"
+      - "prove: if G x G is isomorphic to H x H for finite G, H then G is isomorphic to H, in two ways"
+      - "true or false: the false statements of this lesson; a finite group has only finitely many Remak decompositions; two Remak decompositions always share a factor as a subgroup (false: V_4 with three)"
+      - "deduce the uniqueness part of the classification of finite abelian groups, and compare with the counting proof (uses the existence part of the classification)"
+      - "count homomorphisms from C_2, C_4 and V_4 into C_2 x D_4 and C_2 x Q_8 to separate them, as the counting proof would"
+      - "prove: the number of indecomposable factors of a finite group is at most its chief length"
+      - "fill a step: why an injective homomorphism onto a direct factor of an indecomposable group is onto"
+      - "find-the-flaw: a proof of uniqueness that assumes the projections of the two decompositions commute"
+      - "explore: for which finite abelian groups is the Remak decomposition unique as a set of subgroups? (answer: cyclic groups)"
+      - "example hunt: a finite group with exactly two Remak decompositions as sets of subgroups, or a proof that the number is never 2"
+      - "show that if G = H x K and G = H x L then K and L are isomorphic for every group G, with no chain condition"
+    techniques: [tech.projection-endomorphisms, tech.exchange-one-factor-at-a-time, tech.sum-to-the-identity-forces-an-automorphism, tech.count-homs-to-a-finite-group, tech.count-solutions-of-a-power-equation, tech.homomorphisms-to-the-centre]
+
+  - slug: mixed-sheet
+    title: Mixed sheet on series, chain conditions and decompositions
+    hard: true
+    assumes: [grp.series.subnormal-subgroup, grp.series.composition-series, grp.series.schreier-refinement, grp.series.jordan-holder, grp.series.length-additive, grp.series.chief-series, grp.series.chief-jordan-holder, grp.series.minimal-normal-subgroup, grp.series.socle, grp.series.chain-conditions, grp.series.fitting-lemma, grp.series.krull-remak-schmidt, grp.series.operator-jordan-holder, grp.series.special-cases-of-operators, grp.series.characteristically-simple-group, grp.series.direct-decomposition-exists, grp.series.order-from-factors, grp.cosets.dedekind-law, grp.homs.characteristic-subgroup, grp.products.internal-direct-product]
+    pair: "S_4 and C_2 x A_4, both of order 24 with composition factors C_2, C_2, C_2, C_3: set side by side their composition series, chief series, socles and direct decompositions, and see which of these tell them apart."
+    statements:
+      - {id: grp.series.characteristic-series, kind: theorem, gist: "every finite group has a series of characteristic subgroups that cannot be refined by characteristic subgroups; its factors are characteristically simple, hence direct products of isomorphic simple groups, and any two such series have the same factors up to order"}
+      - {id: grp.series.length-inequalities, kind: theorem, gist: "for a finite group G: every chain of subnormal subgroups has length at most l(G); l(G) <= log_2 |G| with equality iff every composition factor is C_2; the chief length is at most l(G); the number of indecomposable direct factors is at most the chief length"}
+      - {id: grp.series.completely-reducible-groups, kind: theorem, gist: "for a finite group G the following are equivalent: G is a direct product of simple groups; every normal subgroup of G is a direct factor; G is equal to its socle"}
+    proofs:
+      - {of: grp.series.characteristic-series, slug: proof-operators-are-all-automorphisms, idea: "apply the operator form of Jordan-Holder with W = Aut(G); a factor with no proper characteristic-in-G subgroup between is a minimal characteristic subgroup of a quotient, and such a subgroup is characteristically simple"}
+      - {of: grp.series.length-inequalities, slug: proof-refine-and-count, idea: "a chain of subnormal subgroups refines to a composition series; each factor has order at least 2; a chief series refines to a composition series; a direct decomposition gives a normal series"}
+      - {of: grp.series.completely-reducible-groups, slug: proof-split-off-a-minimal-normal-subgroup, idea: "if every normal subgroup is a direct factor, a minimal normal subgroup N splits off, N is simple because its normal subgroups are normal in G, and the complement inherits the property by Dedekind's law; the other implications use that a simple normal subgroup is minimal normal"}
+      - {of: grp.series.completely-reducible-groups, slug: proof-maximal-direct-product-of-simple-normal-subgroups, idea: "a second route: take a largest direct product P of simple normal subgroups; if every normal subgroup is a direct factor, a complement to P contains a minimal normal subgroup, which is simple and enlarges P"}
+    false_statements:
+      - {id: grp.series.false-length-two-means-a-product, gist: "a finite group with a normal subgroup N such that N and G/N are simple is a direct or semidirect product of N and G/N", witness: "order 4 is least: C_4 with N of order 2"}
+      - {id: grp.series.false-normal-series-with-simple-factors-exists, gist: "every finite group has a normal series (all terms normal in G) with simple factors", witness: "order 12 is least: the only normal subgroups of A_4 are 1, V_4 and A_4"}
+      - {id: grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor, gist: "if N is normal in G and N is a direct factor of a normal subgroup M of G, then N is a direct factor of G", witness: "order 8 is least: N = Z(D_4), M = <s, r^2> = N x <s>, and D_4 is indecomposable"}
+    examples:
+      - "S_4 against C_2 x A_4 against SL_2(F_3): the full comparison of series, socle and decompositions"
+      - "a characteristic series of D_4 x C_2 and of C_4 x C_2"
+      - "the completely reducible groups of order at most 60"
+      - "a group given by its lattice of normal subgroups: read off the chief length, the socle and the indecomposability"
+    exercise_themes:
+      - "for a given group of order at most 48 find composition factors, all chief series, the socle, a Remak decomposition and a characteristic series"
+      - "decide from partial data whether two groups can be isomorphic: same composition factors, different chief factors; same chief factors, different socles"
+      - "true or false with witnesses drawn from the whole cluster: about subnormality, refinements, uniqueness of series, chain conditions, indecomposability and cancellation"
+      - "prove a finite group is a direct product of simple groups iff every normal subgroup is a direct factor; list such groups of small order"
+      - "prove the length inequalities and find all groups of order at most 16 attaining each"
+      - "use Jordan-Holder to prove a statement that does not mention series: if N and M are normal in a finite group G with G/N and G/M simple and non-isomorphic, then G/(N meet M) is their direct product (uses the internal direct product)"
+      - "show that a finite group in which every subnormal subgroup is normal has every chief series a composition series iff its chief factors are simple; test on Q_8, A_4, S_4 (uses groups in which every subgroup is normal)"
+      - "show that a finite group all of whose composition factors are C_p for one prime p has order a power of p, and that its chief factors are all central of order p (uses the centre of a p-group)"
+      - "show that a finite group with a composition series of length 2 whose factors are non-abelian simple and non-isomorphic... is their direct product when the bottom factor has only inner automorphisms modulo a solvable group; do it for a bottom factor with all automorphisms inner (uses the N/C theorem)"
+      - "count: the number of composition series of a direct product in terms of the factors when the factors have no common composition factor"
+      - "problems that need other clusters without saying so: a subnormal subgroup of prime power order and index prime to it; a group of order pq and its series; a group acting on the set of its composition series by conjugation, with the stabilisers identified (uses actions and Sylow theory)"
+      - "explore: the poset of subnormal subgroups of D_4, A_4, S_4; is it a lattice? (true for finite groups by Wielandt's theorem, stated)"
+      - "explore: groups in which every subnormal series refines to a chief series"
+      - "find-the-flaw and order-the-lines tasks on the proofs of the cluster: Schreier, Jordan-Holder, the structure of minimal normal subgroups, Fitting, Krull-Remak-Schmidt"
+      - "show that the Jordan-Holder theorem for the operator group (V, T) with T a linear map gives the uniqueness of the multiset of irreducible factors of the characteristic polynomial (explore; uses linear algebra)"
+    techniques: [tech.operators-unify-the-cases, tech.refine-against-a-reference-series, tech.maximal-direct-product-of-conjugates, tech.two-maximal-normal-subgroups, tech.stabilise-a-chain, tech.projection-endomorphisms, tech.splice-series]
+
+cross_links:
+  - {from: grp.series.schreier-refinement, rel: uses, to: grp.homs.butterfly, reason: "each cell of the refinement grid is one application of the butterfly lemma to H_(i+1) normal in H_i and K_(j+1) normal in K_j"}
+  - {from: grp.series.two-maximal-normal-subgroups, rel: uses, to: grp.homs.second-isomorphism, reason: "G = M N gives G/M isomorphic to N/(M meet N)"}
+  - {from: grp.series.series-on-subgroups-and-quotients, rel: uses, to: grp.homs.second-isomorphism, reason: "(H meet G_i)/(H meet G_(i+1)) embeds in G_i/G_(i+1) by the second isomorphism theorem inside G_i"}
+  - {from: grp.series.splicing-series, rel: uses, to: grp.homs.correspondence, reason: "a series of G/N is pulled back to a series from G to N by the correspondence theorem"}
+  - {from: grp.series.refinement-of-normal-series, rel: uses, to: grp.order.modular-lattice, reason: "the second proof is the refinement theorem for finite chains in a modular lattice, applied to the lattice of normal subgroups"}
+  - {from: grp.series.refinement-of-normal-series, rel: uses, to: grp.cosets.dedekind-law, reason: "modularity of the lattice of normal subgroups is Dedekind's law"}
+  - {from: grp.series.chain-conditions, rel: uses, to: grp.order.chains-and-antichains, reason: "the equivalence of the chain form and the maximal-element form is a statement about partially ordered sets"}
+  - {from: grp.series.jordan-holder, rel: same-idea-as, to: grp.free.confluence-lemma, reason: "the direct proof joins two different first steps of composition series through M meet N, a diamond argument with induction on length"}
+  - {from: grp.series.arithmetic-from-jordan-holder, rel: uses, to: grp.foundations.subgroups-of-cyclic, reason: "composition series of C_n are chains of divisors because subgroups of C_n correspond to divisors of n"}
+  - {from: grp.series.composition-factors-of-symmetric-groups, rel: uses, to: grp.permutations.an-simple, reason: "A_n is a composition factor of S_n for n >= 5 because it is simple"}
+  - {from: grp.series.composition-factors-of-symmetric-groups, rel: uses, to: grp.permutations.normal-subgroups-of-sn, reason: "uniqueness of the composition series of S_n needs that A_n is the only proper non-trivial normal subgroup"}
+  - {from: grp.series.subnormal-coprime-is-normal, rel: illuminates, to: grp.sylow.normal-iff-unique, reason: "a subnormal Sylow subgroup has order coprime to its index, so it is normal"}
+  - {from: grp.pgroups.normalisers-grow, rel: illuminates, to: grp.series.subnormal-subgroup, reason: "in a finite p-group the chain H < N(H) < N(N(H)) < ... reaches G, so every subgroup is subnormal"}
+  - {from: grp.series.subnormal-subgroup, rel: illuminates, to: grp.nilpotent.finite-characterisation, reason: "a finite group is nilpotent iff every subgroup is subnormal"}
+  - {from: grp.solvable.solvable-group, rel: uses, to: grp.series.series-with-factors-in-a-class, reason: "a solvable group is one with a subnormal series with abelian factors, the case X = abelian groups"}
+  - {from: grp.solvable.closure-properties, rel: specialises, to: grp.series.series-with-factors-in-a-class, reason: "closure of solvability under subgroups, quotients and extensions is the general theorem for the class of abelian groups"}
+  - {from: grp.solvable.minimal-normal-elementary-abelian, rel: specialises, to: grp.series.abelian-or-centreless-minimal-normal, reason: "in a solvable group the non-abelian alternative is excluded"}
+  - {from: grp.solvable.supersolvable-group, rel: uses, to: grp.series.chief-series, reason: "a finite group is supersolvable iff every chief factor has prime order"}
+  - {from: grp.series.extension-problem, rel: illuminates, to: grp.extensions.extension, reason: "Jordan-Holder reduces the classification of finite groups to simple groups and extensions"}
+  - {from: grp.series.krull-remak-schmidt, rel: generalises, to: grp.abelian.finite-structure, reason: "the uniqueness of the decomposition of a finite abelian group into cyclic groups of prime power order is the theorem for abelian groups, whose indecomposables are those cyclic groups"}
+  - {from: grp.series.cancellation-and-roots, rel: generalises, to: grp.products.cancellation, reason: "cancellation for finite groups follows from uniqueness of Remak decompositions, and the same proof works under max-n and min-n"}
+  - {from: grp.series.endomorphisms-under-chain-conditions, rel: same-idea-as, to: grp.free.hopfian, reason: "both show that a surjective endomorphism is injective from a finiteness condition: an ascending chain of kernels here, finitely many subgroups of each index there"}
+  - {from: grp.series.max-iff-subgroups-finitely-generated, rel: contrasts-with, to: grp.free.schreier-index-formula, reason: "F_2 is finitely generated and has subgroups of every finite rank and of infinite rank, so it fails max"}
+  - {from: grp.series.max-iff-subgroups-finitely-generated, rel: uses, to: grp.free.finitely-generated-group, reason: "the statement is about finite generation of all subgroups"}
+  - {from: grp.series.max-and-min-are-independent, rel: uses, to: grp.zoo.q-and-q-mod-z, reason: "the Prufer group is the standard group with min and without max"}
+  - {from: grp.pgroups.normal-meets-centre, rel: illuminates, to: grp.series.socle, reason: "in a finite p-group every minimal normal subgroup is central of order p, so the socle is the group of elements of order dividing p in the centre"}
+  - {from: grp.series.complete-normal-subgroup-is-a-direct-factor, rel: uses, to: grp.homs.n-over-c, reason: "G/C_G(N) embeds in Aut(N) = Inn(N), which is the image of N itself"}
+  - {from: grp.permutations.aut-of-sn, rel: illuminates, to: grp.series.complete-normal-subgroup-is-a-direct-factor, reason: "S_n has trivial centre and only inner automorphisms for n not 2 or 6, so a normal subgroup isomorphic to it is a direct factor"}
+  - {from: grp.series.normal-subgroups-of-products-of-simple-groups, rel: specialises, to: grp.products.goursat, reason: "Goursat's lemma lists subgroups of S x T as graphs of isomorphisms between sections; for non-abelian simple factors normality excludes the graphs"}
+  - {from: grp.series.minimal-normal-subgroup, rel: uses, to: grp.products.internal-product-of-many, reason: "the proof recognises N as an internal direct product of a family of conjugate subgroups"}
+  - {from: grp.series.special-cases-of-operators, rel: illuminates, to: grp.extensions.maschke, reason: "a representation is an abelian group with the group algebra as operators; Maschke's theorem says its composition series split"}
+  - {from: grp.series.groups-with-given-small-factors, rel: illuminates, to: grp.classification.order-12, reason: "the five groups of order 12 are exactly the groups with composition factors C_2, C_2, C_3"}
+  - {from: grp.linear.psl-simple, rel: illuminates, to: grp.series.composition-factors, reason: "apart from the two exceptions the composition factors of GL_n(F_q) are PSL_n(F_q) and cyclic groups of prime order"}
+  - {from: grp.series.chief-jordan-holder, rel: specialises, to: grp.series.operator-jordan-holder, reason: "a chief series is a composition series for the operators G acting by conjugation"}
+  - {from: grp.series.fitting-decomposition-of-a-linear-map, rel: specialises, to: grp.series.fitting-lemma, reason: "a finite-dimensional vector space with a linear map is an operator group with both chain conditions"}
+  - {from: grp.series.dimension-from-jordan-holder, rel: same-idea-as, to: grp.abelian.rank-well-defined, reason: "both show that the size of a basis is an invariant by reading it as a length that does not depend on choices"}

@@ -9,6 +9,7 @@ from fractions import Fraction
 from itertools import combinations, permutations, product
 from math import comb, gcd, lcm, prod
 
+import sympy
 from sympy.combinatorics import Permutation, PermutationGroup
 from sympy.combinatorics.named_groups import DihedralGroup, SymmetricGroup
 from sympy.utilities.iterables import partitions
@@ -111,6 +112,12 @@ S4 = list(SymmetricGroup(4).generate())
 types4 = Counter(cycle_type(x, 4) for x in S4)
 assert types4 == {(1, 1, 1, 1): 1, (2, 1, 1): 6, (2, 2): 3, (3, 1): 8, (4,): 6}
 assert len(types4) == sum(1 for _ in partitions(4)) == 5
+# entries add up to n; the size of the multiset is the number of cycles, not n
+assert all(sum(ct) == 4 for ct in types4)
+assert {ct: len(ct) for ct in types4} == {(1, 1, 1, 1): 4, (2, 1, 1): 3, (2, 2): 2, (3, 1): 2, (4,): 1}
+assert all(len(x.full_cyclic_form) == len(cycle_type(x, 4)) for x in S4)
+# written in decreasing order: sorted for the reversed order on whole numbers
+assert all(list(ct) == sorted(ct, reverse=True) for ct in types4)
 done("grp.order.eg-cycle-types-of-s4")
 
 # --- grp.order.eg-element-orders-c4-v4 -----------------------------------------------
@@ -189,6 +196,22 @@ done("grp.order.eg-relation-monoid")
 # --- grp.order.false-image-of-intersection -------------------------------------------
 const = {1: 0, 2: 0}
 assert image(const, {1} & {2}) == set() and image(const, {1}) & image(const, {2}) == {0}
+
+
+def law_holds(f, X):
+    return all(image(f, A & B) == image(f, A) & image(f, B) for A in subsets(X) for B in subsets(X))
+
+
+# minimality, on instances: domains of at most one point (any codomain up to 4 points) satisfy the law,
+# and a domain of two points has no map to an empty codomain
+for nx in (0, 1):
+    for ny in range(0, 5):
+        assert all(law_holds(f, range(nx)) for f in maps(range(nx), range(ny)))
+assert maps(range(2), range(0)) == []
+# the law holds exactly for injective maps (statement 3), on all maps between sets of at most 3 points
+for nx in range(4):
+    for ny in range(4):
+        assert all(law_holds(f, range(nx)) == (len(set(f.values())) == nx) for f in maps(range(nx), range(ny)))
 done("grp.order.false-image-of-intersection")
 
 # --- grp.order.false-injective-self-map-is-onto --------------------------------------
@@ -204,7 +227,8 @@ for p in (2, 3, 5):
         assert set(times_p.values()) == lower                        # onto the level below
         assert {x for x in level if times_p[x] == 0} == {Fraction(a, p) for a in range(p)}
         assert all((p * x) % 1 in level for x in {Fraction(a, p ** (k + 1)) for a in range(p ** (k + 1))})
-done("grp.order.false-injective-self-map-is-onto")
+# finite shadows only: surjectivity onto the whole Prufer group and "1 is not a value on all of Z" are not checked
+print("instances checked: grp.order.false-injective-self-map-is-onto")
 
 
 # --- grp.order.false-left-inverse-unique ---------------------------------------------
@@ -221,6 +245,13 @@ li = left_inverses(incl, [1, 2, 3])
 assert len(li) == 2 and sorted(g[3] for g in li) == [1, 2]
 assert len(left_inverses({1: 1}, [1, 2, 3])) == 1                 # one-point domain
 assert len(left_inverses({1: 1, 2: 2}, [1, 2])) == 1              # bijection
+# minimality, on instances: an injective map with domain of at most 1 point, or codomain of at most
+# 2 points, has at most one left inverse (domains up to 3 points, codomains up to 4)
+for m in range(4):
+    for n in range(5):
+        for f in maps(range(m), range(n)):
+            if len(set(f.values())) == m and (m <= 1 or n <= 2):
+                assert len(left_inverses(f, range(n))) <= 1
 done("grp.order.false-left-inverse-unique")
 
 # --- grp.order.false-set-of-cycle-lengths --------------------------------------------
@@ -323,9 +354,25 @@ for f in maps(range(4), range(2)):
         assert len(right_inverses(f, range(2))) == prod(len(preimage(f, {y})) for y in range(2))
 done("x.grp.order.sets-families-multisets.08")
 
-# --- x.grp.order.sets-families-multisets.10 (the witnesses) --------------------------
+# --- x.grp.order.sets-families-multisets.10 (the witnesses; instances) ---------------
 assert compose(g_const, f_in) == {1: 1}
-done("x.grp.order.sets-families-multisets.10")
+# for finite sets, a witness to (b) needs |Y| > |X| and one to (d) needs |Y| > |Z| (all sets of at most 3 points)
+for nx in range(4):
+    for ny in range(4):
+        for nz in range(4):
+            for f in maps(range(nx), range(ny)):
+                for gg in maps(range(ny), range(nz)):
+                    gf = compose(gg, f)
+                    if len(set(gf.values())) == nx and len(set(gg.values())) < ny:
+                        assert ny > nx
+                    if set(gf.values()) == set(range(nz)) and set(f.values()) != set(range(ny)):
+                        assert ny > nz
+# the shift on N, on a window: g(f(n)) = n, 0 is not a value of f, g(0) = g(1)
+shift = lambda n: n + 1
+back = lambda n: 0 if n == 0 else n - 1
+assert all(back(shift(n)) == n for n in range(1000)) and 0 not in {shift(n) for n in range(1000)}
+assert back(0) == back(1) == 0
+print("instances checked: x.grp.order.sets-families-multisets.10")
 
 # --- x.grp.order.sets-families-multisets.12 ------------------------------------------
 first = None
@@ -336,6 +383,14 @@ for n in range(1, 8):
         break
 assert first == 5
 assert all(x * a * ~x != b for x in S5)
+# in S_5 the only two cycle types with the same set of parts are 2+1+1+1 and 2+2+1
+shared = Counter(frozenset(q.keys()) for q in partitions(5))
+assert [s for s, c in shared.items() if c > 1] == [frozenset({1, 2})]
+assert sorted(tuple(sorted(q.items())) for q in partitions(5) if set(q) == {1, 2}) == [((1, 1), (2, 2)), ((1, 3), (2, 1))]
+# every element of type 2+1+1+1 is conjugate to (1 2), and none of type 2+2+1 is
+cls_a = {x * a * ~x for x in S5}
+assert cls_a == {x for x in S5 if cycle_type(x, 5) == (2, 1, 1, 1)}
+assert all(cycle_type(x, 5) != (2, 2, 1) for x in cls_a)
 done("x.grp.order.sets-families-multisets.12")
 
 # --- x.grp.order.sets-families-multisets.15 ------------------------------------------
@@ -384,6 +439,11 @@ EK = frozenset((x, y) for x in S3 for y in S3 if (~x) * y in Kx)
 HKx = {h * k for h in Hx for k in Kx}
 assert rel_compose(EK, EH) == frozenset((x, y) for x in S3 for y in S3 if (~x) * y in HKx)
 assert not trans(rel_compose(EK, EH))                              # HK has 4 elements: not a subgroup
+# (a): the second equation fails for R = {(1,2)}, Q = {(2,3)}
+R, S = frozenset({(1, 2)}), frozenset({(2, 3)})
+assert rel_compose(S, R) == frozenset({(1, 3)}) and conv(rel_compose(S, R)) == frozenset({(3, 1)})
+assert conv(R) == frozenset({(2, 1)}) and conv(S) == frozenset({(3, 2)})
+assert rel_compose(conv(S), conv(R)) == frozenset()               # Q^-1 o R^-1: R^-1 first, then Q^-1
 # (S o R)^-1 = R^-1 o S^-1 on all pairs of relations on a 2-set
 assert all(conv(rel_compose(S, R)) == rel_compose(conv(R), conv(S)) for R in rels2 for S in rels2)
 done("x.grp.order.sets-families-multisets.15")
@@ -413,6 +473,15 @@ print("instances checked: x.grp.order.sets-families-multisets.17")
 Hs = {perm([], 3), perm([[0, 1]], 3)}
 Ks = {perm([], 3), perm([[0, 2]], 3)}
 assert len(Hs | Ks) == 3 and len({h * k for h in Hs for k in Ks}) == 4
+# (a): both sides of each formula as linear forms in the sizes of the Venn regions, which can be any
+# whole numbers; equality of the forms proves the formula for all finite sets
+r = sympy.symbols("r1:8")                                          # regions: A only, B only, C only, AB, AC, BC, ABC
+size = lambda regs: sum(r[i] for i in regs)
+sA, sB, sC = size([0, 3, 4, 6]), size([1, 3, 5, 6]), size([2, 4, 5, 6])
+sAB, sAC, sBC, sABC = size([3, 6]), size([4, 6]), size([5, 6]), size([6])
+assert sympy.expand(size(range(7)) - (sA + sB + sC - sAB - sAC - sBC + sABC)) == 0
+q = sympy.symbols("q1:4")                                          # two sets: A only, B only, both
+assert sympy.expand((q[0] + q[1] + q[2]) - ((q[0] + q[2]) + (q[1] + q[2]) - q[2])) == 0
 V4 = [(0, 0), (1, 0), (0, 1), (1, 1)]
 subs = [{(0, 0), (1, 0)}, {(0, 0), (0, 1)}, {(0, 0), (1, 1)}]
 assert len(subs[0] | subs[1] | subs[2]) == 4 == 2 + 2 + 2 - 1 - 1 - 1 + 1

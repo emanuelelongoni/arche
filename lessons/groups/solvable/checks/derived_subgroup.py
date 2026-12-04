@@ -238,6 +238,17 @@ assert sorted(len(N) for N in abelian_q) == [3, 6]
 assert all(A3 <= N for N in abelian_q)
 assert S3.commutators() == A3
 assert S3.comm(P([(1, 2)], 3), P([(1, 3)], 3)) == P([(1, 2, 3)], 3)
+assert S3.comm(P([(1, 3)], 3), P([(1, 2)], 3)) == P([(1, 3, 2)], 3)
+# every conjugate of a transposition by a different transposition is the third transposition
+T3 = [P([(1, 2)], 3), P([(1, 3)], 3), P([(2, 3)], 3)]
+for t in T3:
+    for u in T3:
+        if t != u:
+            c = pmul(pmul(u, t), u)
+            assert c in T3 and c not in (t, u)
+# only two elements of order 3, both in A_3; A_3 has index 2
+assert sum(1 for x in S3.elements if S3.order_of(x) == 3) == 2 and len(S3) // len(A3) == 2
+assert sum(1 for N in S3.subgroups() if len(N) == 3) == 1
 
 Z2 = frozenset([ONE, MINUS])
 subs_Q8 = Q8.subgroups()
@@ -667,4 +678,33 @@ assert (tuple(-t for t in QI), 1) not in iu
 # in Q_8, g x g^-1 is x or -x, and -x = x^-1 for x other than 1 and -1
 assert all(qmul(qmul(g, x), Q8.inv[g]) in (x, tuple(-t for t in x)) for g in Q8.elements for x in Q8.elements)
 assert all(Q8.inv[x] == tuple(-t for t in x) for x in Q8.elements if x not in Z2)
+assert all(qmul(qmul(g, x), Q8.inv[g]) == x for g in Q8.elements for x in Z2)
+# the test of the conjecture: candidates of orders 10, 12, 14 without Q_8, each with a non-normal cyclic subgroup
+Dic3 = perm_group([P([(1, 2, 3)], 7), P([(1, 2), (4, 5, 6, 7)], 7)], 7)
+for n in (5, 6, 7):
+    Dn = dihedral(n)
+    s_ = Dn.closure([(0, 1)])
+    assert s_ == frozenset([(0, 0), (0, 1)]) and not Dn.is_normal(s_)
+    assert Dn.mul(Dn.mul((1, 0), (0, 1)), Dn.inv[(1, 0)]) == (2, 1) and (2, 1) not in s_
+    assert not all_subgroups_normal(Dn)
+for G in (dihedral(5), dihedral(6), dihedral(7), A4, Dic3):
+    assert len(G) in (10, 12, 14) and len(G) % 8 != 0 and G.derived() != frozenset([G.e])
+v = P([(1, 2), (3, 4)], 4)
+assert pmul(pmul(P([(1, 2, 3)], 4), v), P([(1, 3, 2)], 4)) == P([(1, 4), (2, 3)], 4)
+assert not A4.is_normal(A4.closure([v]))
+a7, b7 = P([(1, 2, 3)], 7), P([(1, 2), (4, 5, 6, 7)], 7)
+Bsub = Dic3.closure([b7])
+conj = pmul(pmul(a7, b7), Dic3.inv[a7])
+assert conj == P([(2, 3), (4, 5, 6, 7)], 7) and conj not in Bsub
+assert Bsub == frozenset([Dic3.e, b7, P([(4, 6), (5, 7)], 7), P([(1, 2), (4, 7, 6, 5)], 7)])
+assert not Dic3.is_normal(Bsub)
+# the converse fails in Q_8 x C_4: asserted above ((-i, u) is not a power of (i, u))
+# Q_8 x C_2 and Q_8 x C_3: (x^-1, y) = (x, y)^3 resp. (x, y)^7
+for H, m in ((direct(Q8, cyclic(2)), 3), (direct(Q8, cyclic(3)), 7)):
+    for x in H.elements:
+        p_ = H.e
+        for _ in range(m):
+            p_ = H.mul(p_, x)
+        assert p_ == (Q8.inv[x[0]], x[1])
+        assert all(H.mul(H.mul(g, x), H.inv[g]) in (x, p_) for g in H.elements)
 done("x.grp.solvable.derived-subgroup.14")

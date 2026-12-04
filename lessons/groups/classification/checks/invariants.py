@@ -539,6 +539,9 @@ for n, gs in by_order.items():
 assert min(p[0] for p in pairs) == 9
 assert [p for p in pairs if p[0] == 9] == [(9, "C9", "C3xC3")]
 assert all(not (n < 9) for n, _, _ in pairs)
+# "Where else": with all element orders and the centres agreeing, C2 x Q8 and C4 x| C4 at order 16
+assert C2xQ8.order_stats() == C4C4.order_stats() and len(C2xQ8.centre()) == len(C4C4.centre()) == 4
+assert C2xQ8.subgroup_stats()[8] != C4C4.subgroup_stats()[8]
 done(X + "11")
 
 # --- Exercise 14: automorphism groups of C4 and V4 ------------------------------------

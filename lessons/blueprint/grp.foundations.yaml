@@ -1,0 +1,830 @@
+# Blueprint of the cluster grp.foundations.
+#
+# Planned from the mathematics, not from any book. The cluster depends on no other
+# cluster, so every `assumes` entry is a statement of an earlier lesson of this route.
+# Results of later clusters appear only in `cross_links` and in exercise themes.
+# Two notions that later clusters own in full are needed here in a first form and are
+# given their own ids: isomorphic groups (for the classification of cyclic groups) and
+# "the order of an element divides the order of the group" (for the counting
+# characterisation of cyclic groups), the second proved directly, without cosets.
+
+cluster: grp.foundations
+title: Groups, subgroups and cyclic groups
+route:
+
+  - slug: binary-operations
+    title: Binary operations, semigroups and monoids
+    hard: false
+    assumes: []
+    pair: "Strings over an alphabet under concatenation, and maps from a set to itself under composition: both are associative with an identity, neither is commutative, and in neither does every element have an inverse"
+    statements:
+      - {id: grp.foundations.binary-operation, kind: definition, gist: "a binary operation on a set; closure; associative and commutative operations; the Cayley table"}
+      - {id: grp.foundations.semigroup-monoid, kind: definition, gist: "semigroup (associative operation), monoid (semigroup with a two-sided identity), left and right identities, left and right inverses"}
+      - {id: grp.foundations.identity-unique, kind: theorem, gist: "if an operation has a left identity e and a right identity f then e = f; so a two-sided identity is unique"}
+      - {id: grp.foundations.generalised-associativity, kind: theorem, gist: "in a semigroup every way of bracketing a_1 a_2 ... a_n gives the same element"}
+      - {id: grp.foundations.inverse-in-monoid-unique, kind: theorem, gist: "in a monoid, if l a = e and a r = e then l = r; so a two-sided inverse is unique"}
+      - {id: grp.foundations.idempotent-in-finite-semigroup, kind: theorem, gist: "every non-empty finite semigroup contains an element x with x x = x"}
+    proofs:
+      - {of: grp.foundations.identity-unique, slug: proof-evaluate-e-f-two-ways, idea: "the product e f equals f because e is a left identity and equals e because f is a right identity"}
+      - {of: grp.foundations.generalised-associativity, slug: proof-induction-on-last-multiplication, idea: "strong induction on n: split a bracketing at its outermost multiplication and move it to the left-normed product with one use of associativity"}
+      - {of: grp.foundations.generalised-associativity, slug: proof-rebracketing-terminates, idea: "treat (xy)z -> x(yz) as a rewriting step; a weight that strictly drops shows every bracketing reaches the unique right-normed form"}
+      - {of: grp.foundations.inverse-in-monoid-unique, slug: proof-bracket-l-a-r-two-ways, idea: "l = l(ar) = (la)r = r"}
+      - {of: grp.foundations.idempotent-in-finite-semigroup, slug: proof-pigeonhole-on-powers, idea: "two powers of a coincide, a^i = a^(i+k); then a suitable multiple of k in the exponent gives an idempotent power"}
+    false_statements:
+      - {id: grp.foundations.false-left-identity-unique, gist: "a semigroup has at most one left identity", witness: "the two-element set {a, b} with x*y = y: it is associative and both elements are left identities (there is then no right identity)"}
+      - {id: grp.foundations.false-left-inverse-is-right-inverse, gist: "in a monoid an element with a left inverse has a right inverse", witness: "in the monoid of maps N -> N the shift n -> n+1 has left inverses (several) and no right inverse; no finite monoid is a witness"}
+      - {id: grp.foundations.false-commutative-implies-associative, gist: "a commutative operation is associative", witness: "NAND on {0, 1}: (0*0)*1 = 0 but 0*(0*1) = 1; also x*y = |x - y| on the integers and the average on the rationals"}
+    examples:
+      - "strings under concatenation: a monoid, cancellative, only the empty string invertible"
+      - "maps of a three-element set to itself: 27 elements, 6 of them invertible"
+      - "subtraction on the integers: not associative, 0 is a right identity and there is no left identity"
+      - "n by n real matrices under multiplication: a monoid with zero divisors"
+      - "gcd on the positive integers: a commutative semigroup with no identity; lcm has identity 1; max on the natural numbers has identity 0"
+      - "non-example: the cross product on R^3 is neither associative nor commutative and has no identity"
+    exercise_themes:
+      - "for each of a list of operations on number sets (a+b+ab, a+b-1, a^b, |a-b|, the average, max, gcd, lcm, a-b) decide associativity, commutativity, identity"
+      - "count the binary operations on an n-element set, the commutative ones, and those with a two-sided identity"
+      - "read a Cayley table: find identities and one-sided identities, test commutativity by symmetry, and explain why associativity cannot be read off at a glance"
+      - "complete a partly filled table so that the operation is associative; find all associative operations on a two-element set (8 of the 16) and sort them up to relabelling"
+      - "prove that a left identity and a right identity coincide, and give operations with two left identities"
+      - "count the bracketings of a product of n factors (Catalan numbers) and prove that in a semigroup they all agree; the proof given as shuffled lines"
+      - "one-sided inverses of maps: a map has a left inverse iff it is injective and a right inverse iff it is surjective; on a finite set the two agree"
+      - "true or false: in a finite monoid every left-invertible element is invertible; the same for the monoid of n by n matrices over a field"
+      - "every finite semigroup has an idempotent; find the idempotents among the maps of a three-element set"
+      - "cancellation in semigroups: where it fails for matrices, and a cancellative monoid that is not a group"
+      - "the free monoid on an alphabet: unique factorisation into letters, the length map, cancellation"
+      - "transport an operation along a bijection, for example a*b = (a^3 + b^3)^(1/3), and read off its identity and inverses"
+      - "a subset closed under the operation may have an identity different from that of the whole monoid: {0} inside the integers under multiplication, diag(1, 0) among matrices"
+      - "find the flaw in an argument that every left identity is a right identity"
+      - "explore: for a three-element set, how many commutative operations with identity are associative; state and test a criterion using the table"
+      - "needs later material: the invertible n by n matrices are exactly those with a left inverse (rank), a first meeting with the general linear group"
+    techniques: [tech.evaluate-a-product-two-ways, tech.pigeonhole-on-powers, tech.transport-structure-along-an-isomorphism, tech.compare-sizes-to-force-equality, tech.tabulate-and-guess]
+
+  - slug: group-axioms
+    title: The group axioms and their first consequences
+    hard: false
+    assumes: [grp.foundations.semigroup-monoid, grp.foundations.identity-unique, grp.foundations.inverse-in-monoid-unique, grp.foundations.generalised-associativity]
+    pair: "The six symmetries of an equilateral triangle under composition and the residues 0, ..., 5 under addition mod 6: in both every equation a x = b has exactly one solution, and only one of the two is commutative"
+    statements:
+      - {id: grp.foundations.group, kind: definition, gist: "a group: a set with an associative operation, an identity, and an inverse for every element; abelian group; order of a group"}
+      - {id: grp.foundations.inverse-unique, kind: theorem, gist: "the identity and the inverse of each element are unique; (a^-1)^-1 = a"}
+      - {id: grp.foundations.inverse-of-product, kind: theorem, gist: "(ab)^-1 = b^-1 a^-1, and (a_1 ... a_n)^-1 = a_n^-1 ... a_1^-1"}
+      - {id: grp.foundations.cancellation, kind: theorem, gist: "ab = ac implies b = c, and ba = ca implies b = c"}
+      - {id: grp.foundations.equations-solvable, kind: theorem, gist: "for all a, b the equations a x = b and y a = b have unique solutions; left and right translations are bijections"}
+      - {id: grp.foundations.latin-square, kind: theorem, gist: "in the Cayley table of a finite group every element occurs exactly once in each row and each column"}
+      - {id: grp.foundations.idempotent-is-identity, kind: theorem, gist: "in a group the only solution of x x = x is the identity"}
+      - {id: grp.foundations.even-order-involution, kind: theorem, gist: "a finite group of even order has an element a != e with a a = e; the number of such elements is odd"}
+    proofs:
+      - {of: grp.foundations.inverse-unique, slug: proof-bracket-b-a-c-two-ways, idea: "two inverses b, c of a satisfy b = b(ac) = (ba)c = c"}
+      - {of: grp.foundations.inverse-of-product, slug: proof-verify-then-uniqueness, idea: "multiply ab by b^-1 a^-1, see the middle collapse, and appeal to uniqueness of inverses"}
+      - {of: grp.foundations.cancellation, slug: proof-multiply-by-inverse, idea: "multiply both sides on the correct side by a^-1"}
+      - {of: grp.foundations.equations-solvable, slug: proof-exhibit-then-cancel, idea: "x = a^-1 b works, and cancellation shows nothing else does"}
+      - {of: grp.foundations.latin-square, slug: proof-translation-is-a-bijection, idea: "row a lists the images of the bijection x -> a x, column a those of x -> x a"}
+      - {of: grp.foundations.idempotent-is-identity, slug: proof-cancel-one-factor, idea: "x x = x e, cancel x"}
+      - {of: grp.foundations.even-order-involution, slug: proof-pair-with-inverse, idea: "pair each element with its inverse; the unpaired elements are the solutions of a a = e, so their number has the parity of the order of the group"}
+    false_statements:
+      - {id: grp.foundations.false-latin-square-is-group, gist: "a Latin square with an identity row and column is the table of a group", witness: "a loop of order 5 in which every element squares to the identity; every such table of order at most 4 is a group table, so 5 is the smallest order"}
+      - {id: grp.foundations.false-inverse-of-product-same-order, gist: "(ab)^-1 = a^-1 b^-1 in every group", witness: "S_3 with a = (1 2), b = (1 3): a^-1 b^-1 = ab, while (ab)^-1 = ba is different; the identity holds for all a, b exactly in abelian groups"}
+      - {id: grp.foundations.false-cancel-across-sides, gist: "ab = ca implies b = c", witness: "S_3 with a = (1 2), b = (1 2 3), c = (1 3 2): ab = ca = (2 3) but b != c"}
+    examples:
+      - "the integers under addition; the non-zero rationals under multiplication; the residues mod n under addition"
+      - "the symmetries of an equilateral triangle and of a square, as maps of the plane"
+      - "the invertible 2 by 2 real matrices"
+      - "non-examples, with the axiom that fails: the integers under multiplication, the natural numbers under addition, the odd integers under addition, all 2 by 2 matrices under multiplication, the non-zero residues mod 6 under multiplication"
+      - "the two group tables on four elements, built from the Latin square property alone"
+    exercise_themes:
+      - "decide whether each of a list of sets with operations is a group, naming the first axiom that fails"
+      - "complete a partly filled group table of order 4, 5 or 6 using the Latin square property and associativity"
+      - "solve equations in a group for x: a x b = c, x a x = b given extra relations, x^2 a = b x^-1"
+      - "simplify (ab)^-1, (a^-1 b a)^-1, (a b a^-1)(a c a^-1) and products of many inverses"
+      - "true or false with a witness: ab = ca implies b = c; a x = b and y a = b have the same solution; a group can have two elements solving x x = x"
+      - "every group with at most four elements is abelian, by completing tables; the same question for five elements, by tables and by a later theorem"
+      - "a group is abelian iff (ab)^-1 = a^-1 b^-1 for all a, b; later form: iff inversion is a homomorphism"
+      - "a finite group of even order has an element equal to its own inverse; the number of elements with a^2 != e is even"
+      - "in a finite abelian group the product of all the elements equals the product of the elements with a a = e"
+      - "translations: x -> a x and x -> x b are bijections that commute with each other; composing left translations multiplies the labels (a first sight of Cayley's theorem)"
+      - "the bijections of a set form a group and the set of all maps does not"
+      - "derive consequences of relations by substitution: if ab = b a^-1 and ba = a b^-1 then a^4 = b^4 = e"
+      - "find the flaw in a proof that cancels a factor on the left of one side and on the right of the other"
+      - "example hunt: a Latin square with identity that is not a group table, and a proof that none exists of order at most 4"
+      - "how many group structures are there on a fixed three-element set, and on a fixed four-element set with a chosen identity"
+      - "order the lines of the proof that inverses are unique, with one line that does not belong"
+    techniques: [tech.evaluate-a-product-two-ways, tech.act-on-itself-by-translation, tech.pair-off-with-an-involution, tech.verify-then-uniqueness, tech.search-the-small-groups-first]
+
+  - slug: recognising-groups
+    title: Recognising a group, units of a monoid and the first examples
+    hard: false
+    assumes: [grp.foundations.group, grp.foundations.inverse-in-monoid-unique, grp.foundations.equations-solvable, grp.foundations.cancellation]
+    pair: "The residues coprime to 5 and the residues coprime to 8, each under multiplication: both are the invertible elements of a monoid of residues and both have four elements, but in one every element squares to 1 and in the other only two do"
+    statements:
+      - {id: grp.foundations.integers-mod-n, kind: theorem, gist: "addition and multiplication of residue classes mod n are well defined; (Z/n, +) is a group of order n and (Z/n, x) is a monoid"}
+      - {id: grp.foundations.units-of-monoid, kind: theorem, gist: "the invertible elements of a monoid form a group under the monoid's operation"}
+      - {id: grp.foundations.units-mod-n, kind: theorem, gist: "a residue a is invertible mod n iff gcd(a, n) = 1; the unit group (Z/n)^x has phi(n) elements, which defines Euler's phi"}
+      - {id: grp.foundations.symmetric-group-of-set, kind: definition, gist: "Sym(X), the bijections of a set X under composition; S_n when X = {1, ..., n}, of order n!"}
+      - {id: grp.foundations.general-linear-group, kind: definition, gist: "GL_n(F), the invertible n by n matrices over a field F; over a commutative ring, the matrices whose determinant is a unit"}
+      - {id: grp.foundations.transport-of-structure, kind: theorem, gist: "a bijection f from a group G to a set X makes X a group under x*y = f(f^-1(x) f^-1(y))"}
+      - {id: grp.foundations.isomorphic-groups, kind: definition, gist: "an isomorphism is a bijection f with f(ab) = f(a) f(b); isomorphic groups have the same table up to relabelling; first form of a notion treated in full in grp.homs"}
+    proofs:
+      - {of: grp.foundations.integers-mod-n, slug: proof-independent-of-representatives, idea: "changing a and b by multiples of n changes a + b and ab by multiples of n"}
+      - {of: grp.foundations.units-of-monoid, slug: proof-closed-under-product-and-inverse, idea: "b^-1 a^-1 inverts ab, a inverts a^-1, and associativity is inherited"}
+      - {of: grp.foundations.units-mod-n, slug: proof-bezout, idea: "gcd(a, n) = 1 iff ua + vn = 1 for some integers u, v, and then u inverts a mod n"}
+      - {of: grp.foundations.units-mod-n, slug: proof-injective-so-surjective, idea: "if gcd(a, n) = 1 then x -> a x is injective on the finite set Z/n, hence surjective, so 1 is a value"}
+      - {of: grp.foundations.transport-of-structure, slug: proof-pull-each-axiom-back, idea: "every axiom for * on X becomes the same axiom in G after applying f^-1"}
+    false_statements:
+      - {id: grp.foundations.false-nonzero-residues-form-group, gist: "the non-zero residues mod n form a group under multiplication", witness: "n = 4: 2 * 2 = 0; true exactly when n is prime"}
+      - {id: grp.foundations.false-nonzero-determinant-over-integers, gist: "the integer matrices with non-zero determinant form a group under multiplication", witness: "diag(2, 1) has no integer inverse; the invertible integer matrices are those of determinant 1 or -1"}
+      - {id: grp.foundations.false-group-needs-ambient-identity, gist: "a set of residues that is a group under multiplication mod n must contain 1", witness: "{2, 4, 6, 8} mod 10 is a group with identity 6; also the real matrices with all four entries equal to a != 0, with identity the matrix of halves"}
+    examples:
+      - "tables of (Z/5)^x, (Z/8)^x, (Z/10)^x, (Z/12)^x"
+      - "GL_2(F_2): six matrices, which permute the three non-zero vectors of F_2^2"
+      - "R without -1 under a*b = a + b + ab is the non-zero reals transported along x -> x - 1"
+      - "the subsets of a set under symmetric difference; maps from a set into a group under the pointwise operation"
+      - "the interval (-1, 1) under a*b = (a + b)/(1 + ab), transported from (R, +) by tanh"
+      - "non-examples: the non-zero residues mod 6, integer matrices of non-zero determinant, all maps from a set to itself"
+      - "the symmetries of a non-square rectangle: four elements, each its own inverse (see grp.zoo.v4)"
+    exercise_themes:
+      - "list the units mod n and build the multiplication table for n = 5, 7, 8, 9, 10, 12, 15, 16; find inverses by the Euclidean algorithm"
+      - "decide which sets of matrices are groups under multiplication: upper triangular invertible, determinant 1, integer with determinant 1 or -1, symmetric invertible, orthogonal, rotations, the maps x -> ax + b written as matrices"
+      - "the matrices with four equal non-zero entries form a group although none is invertible: find its identity and explain"
+      - "recognise a transported operation and name the bijection: a+b+ab, a+b-1, ab/2, (a^3+b^3)^(1/3), (a+b)/(1+ab)"
+      - "compute phi(n) by listing; prove that the non-zero residues mod n form a group iff n is prime"
+      - "sets of residues that are groups with an identity other than 1: {2, 4, 6, 8} mod 10, {5, 15, 25, 35} mod 40, and how to find more"
+      - "write out GL_2(F_2) and set its table beside that of the triangle symmetries; find a relabelling that matches them"
+      - "symmetries of a triangle, a rectangle and a square as groups of maps; count them and find the elements equal to their own inverse"
+      - "symmetric difference: verify the axioms, solve A + X = B, and identify the group with maps into Z/2 under pointwise addition"
+      - "units of familiar monoids: the integers, the Gaussian integers, 2 by 2 integer matrices, maps of a set, polynomials over a field"
+      - "the n-th roots of unity, all roots of unity, and the unit circle as groups of complex numbers (see grp.zoo.circle)"
+      - "the eight matrices generated by two given 2 by 2 complex matrices of order 4: check closure and build the table (see grp.zoo.q8)"
+      - "the affine maps x -> ax + b with a != 0 under composition: a non-abelian group; compute inverses and conjugates"
+      - "explore: for which n does every unit mod n square to 1 (answer: the divisors of 24); prove the easy direction and test the other"
+      - "the left-invertible elements of a monoid are closed under products but need not form a group: prove and give a monoid where they do not"
+      - "needs later material: show that (Z/8)^x and (Z/12)^x are isomorphic to each other and not to (Z/5)^x, by an invariant"
+    techniques: [tech.transport-structure-along-an-isomorphism, tech.bezout-on-exponents, tech.compare-sizes-to-force-equality, tech.sit-inside-a-known-group, tech.check-well-definedness, tech.realise-inside-a-concrete-group]
+
+  - slug: one-sided-axioms
+    title: Weaker axioms that still give a group
+    hard: false
+    assumes: [grp.foundations.group, grp.foundations.cancellation, grp.foundations.equations-solvable, grp.foundations.idempotent-in-finite-semigroup]
+    pair: "A semigroup with a left identity and left inverses, and a semigroup with a left identity and right inverses: the first is always a group, the second need not be, as x*y = y on two points shows"
+    statements:
+      - {id: grp.foundations.left-axioms-suffice, kind: theorem, gist: "a semigroup with a left identity e in which every a has some a' with a' a = e is a group"}
+      - {id: grp.foundations.division-axioms, kind: theorem, gist: "a non-empty semigroup in which a x = b and y a = b are solvable for all a, b is a group"}
+      - {id: grp.foundations.finite-cancellative-semigroup, kind: theorem, gist: "a non-empty finite semigroup with left and right cancellation is a group"}
+      - {id: grp.foundations.unique-pseudo-inverse, kind: theorem, gist: "a non-empty semigroup in which for each a there is exactly one x with a x a = a is a group"}
+    proofs:
+      - {of: grp.foundations.left-axioms-suffice, slug: proof-invert-the-inverse, idea: "take a left inverse a'' of a' and compute a a' = (a'' a')(a a') = a'' (a' a) a' = e; then a e = a (a' a) = (a a') a = a"}
+      - {of: grp.foundations.left-axioms-suffice, slug: proof-idempotents-are-e, idea: "left inverses force every idempotent to equal e; a a' is idempotent"}
+      - {of: grp.foundations.division-axioms, slug: proof-solve-for-identity-and-inverse, idea: "a solution of y a = a is a left identity for every b = a x; solving y b = e gives left inverses; then use the left-handed axioms"}
+      - {of: grp.foundations.finite-cancellative-semigroup, slug: proof-translations-injective-hence-surjective, idea: "cancellation makes x -> a x and x -> x a injective on a finite set, so all equations are solvable"}
+      - {of: grp.foundations.finite-cancellative-semigroup, slug: proof-idempotent-power-is-identity, idea: "some power of a is idempotent; cancellation turns an idempotent into a two-sided identity and the previous power of a into an inverse"}
+      - {of: grp.foundations.unique-pseudo-inverse, slug: proof-idempotents-commute-and-coincide, idea: "uniqueness gives x a x = x, then that idempotents commute, then that there is only one idempotent, which is the identity"}
+    false_statements:
+      - {id: grp.foundations.false-left-identity-right-inverses, gist: "a semigroup with a left identity and right inverses is a group", witness: "{a, b} with x*y = y: a is a left identity and x*a = a for every x, yet b*b = a*b breaks right cancellation"}
+      - {id: grp.foundations.false-cancellative-semigroup-is-group, gist: "a semigroup with both cancellation laws is a group", witness: "the positive integers under addition; any witness is infinite"}
+      - {id: grp.foundations.false-one-sided-cancellation-finite, gist: "a finite semigroup with left cancellation is a group", witness: "{a, b} with x*y = y is left cancellative and a x = b is always solvable, but y a = b is not"}
+    examples:
+      - "the two-element semigroups x*y = y and x*y = x, and which one-sided axioms each satisfies"
+      - "the positive integers under addition and the non-zero integers under multiplication: cancellative, not groups"
+      - "the non-zero elements of a finite integral domain: a finite cancellative semigroup, hence a group"
+      - "a finite subset of a group closed under multiplication, seen as a finite cancellative semigroup"
+    exercise_themes:
+      - "prove that a left identity and left inverses give a group, from shuffled lines with one line that does not belong"
+      - "state and prove the right-handed version by passing to the opposite operation"
+      - "example hunt: all semigroups of order 2 and 3 with a left identity and right inverses that are not groups"
+      - "a finite cancellative semigroup is a group: prove it, mark the step that uses finiteness, and give an infinite witness"
+      - "the non-zero elements of a finite integral domain form a group; so a finite integral domain is a field"
+      - "a non-empty finite subset of a group closed under products is a group under the same operation"
+      - "solvability of a x = b and y a = b gives a group; one-sided solvability does not"
+      - "a monoid in which every element has a left inverse is a group"
+      - "true or false for each mix of one-sided hypotheses: left identity with left inverses, left identity with right inverses, left cancellation with right solvability, and so on"
+      - "find the flaw in a proof that uses a e = a before it has been shown"
+      - "idempotents: only e in a group; at least one in a finite semigroup; an idempotent in a cancellative semigroup is a two-sided identity"
+      - "a semigroup in which each a has exactly one x with a x a = a is a group (hard)"
+      - "explore: describe a group through its division a / b = a b^-1; which identities of / recover the group axioms"
+      - "needs later material: a finite semigroup of invertible matrices over a field contains the identity matrix"
+    techniques: [tech.evaluate-a-product-two-ways, tech.pigeonhole-on-powers, tech.compare-sizes-to-force-equality, tech.act-on-itself-by-translation, tech.drop-a-hypothesis]
+
+  - slug: exponents
+    title: Powers, the laws of exponents and commuting elements
+    hard: false
+    assumes: [grp.foundations.group, grp.foundations.inverse-of-product, grp.foundations.generalised-associativity, grp.foundations.cancellation]
+    pair: "(ab)^2 and a^2 b^2 computed for two transpositions of S_3 and for two units mod 8: equal in one case and not in the other, and the difference is exactly that between ab and ba"
+    statements:
+      - {id: grp.foundations.integer-powers, kind: definition, gist: "a^n for every integer n: a^0 = e, a^(n+1) = a^n a, a^(-n) = (a^-1)^n; multiples n a in additive notation"}
+      - {id: grp.foundations.laws-of-exponents, kind: theorem, gist: "a^m a^n = a^(m+n) and (a^m)^n = a^(mn) for all integers m, n; in particular (a^n)^-1 = a^(-n)"}
+      - {id: grp.foundations.commuting-powers, kind: theorem, gist: "if ab = ba then a^m b^n = b^n a^m and (ab)^n = a^n b^n for all integers m, n"}
+      - {id: grp.foundations.conjugate-power, kind: theorem, gist: "(g a g^-1)^n = g a^n g^-1 for every integer n"}
+      - {id: grp.foundations.exponent-two-abelian, kind: theorem, gist: "a group in which every square is the identity is abelian"}
+      - {id: grp.foundations.square-law-abelian, kind: theorem, gist: "a group is abelian iff (ab)^2 = a^2 b^2 for all a, b"}
+      - {id: grp.foundations.three-consecutive-powers, kind: theorem, gist: "if (ab)^n = a^n b^n for all a, b and for three consecutive integers n, the group is abelian"}
+      - {id: grp.foundations.cube-law, kind: theorem, gist: "if (ab)^3 = a^3 b^3 for all a, b then every cube is central; if also no element has order 3, the group is abelian"}
+    proofs:
+      - {of: grp.foundations.laws-of-exponents, slug: proof-induction-then-signs, idea: "induction on n for non-negative exponents, then a case split on signs using a^(-n) = (a^-1)^n"}
+      - {of: grp.foundations.commuting-powers, slug: proof-move-one-factor-at-a-time, idea: "induction: each step moves one b past one a"}
+      - {of: grp.foundations.conjugate-power, slug: proof-inner-factors-cancel, idea: "in (g a g^-1)(g a g^-1)... every inner g^-1 g cancels"}
+      - {of: grp.foundations.exponent-two-abelian, slug: proof-expand-the-square, idea: "abab = e = aabb; cancel a on the left and b on the right"}
+      - {of: grp.foundations.exponent-two-abelian, slug: proof-inversion-is-the-identity-map, idea: "every element is its own inverse, and inversion reverses products: ab = (ab)^-1 = b^-1 a^-1 = ba"}
+      - {of: grp.foundations.square-law-abelian, slug: proof-cancel-outer-factors, idea: "abab = aabb; cancel a on the left and b on the right"}
+      - {of: grp.foundations.three-consecutive-powers, slug: proof-compare-consecutive-identities, idea: "the identities for n and n+1 give a b^n = b^n a, those for n+1 and n+2 give a b^(n+1) = b^(n+1) a; together ab = ba"}
+      - {of: grp.foundations.cube-law, slug: proof-squares-anticommute-then-fourth-powers, idea: "cancelling gives (ba)^2 = a^2 b^2; applying this twice gives (ab)^4 = a^4 b^4, and comparison with (ab)^3 ab shows b^3 commutes with a; without elements of order 3 cubing is an injective map respecting products, and it sends a b a^-1 b^-1 to e"}
+    false_statements:
+      - {id: grp.foundations.false-power-of-product, gist: "(ab)^n = a^n b^n in every group", witness: "S_3 with a = (1 2), b = (1 3), n = 2: (ab)^2 is a 3-cycle and a^2 b^2 = e"}
+      - {id: grp.foundations.false-two-consecutive-powers, gist: "if (ab)^n = a^n b^n for all a, b and two consecutive n then the group is abelian", witness: "n = 0, 1 in S_3; less cheaply n = 3, 4 in the non-abelian group of order 27 and exponent 3"}
+      - {id: grp.foundations.false-cube-law-abelian, gist: "if (ab)^3 = a^3 b^3 for all a, b then the group is abelian", witness: "the non-abelian group of order 27 and exponent 3 (upper unitriangular 3 by 3 matrices over F_3); no smaller group is a witness, because G/Z(G) must have exponent 3 and be non-cyclic"}
+      - {id: grp.foundations.false-commuting-is-transitive, gist: "if a commutes with b and b commutes with c then a commutes with c", witness: "b = e, a = (1 2), c = (1 3) in S_3; with b not central: a = (1 2), b = (1 2)(3 4), c = (1 3)(2 4) in S_4"}
+    examples:
+      - "powers in additive notation: the multiples of 5 in Z/12"
+      - "powers of the shear matrix with rows (1, 1), (0, 1) and of the quarter-turn matrix"
+      - "(ab)^2 against a^2 b^2 in S_3 and in (Z/8)^x"
+      - "if a b a^-1 = b^2 and a^5 = e then b^31 = e, by conjugating repeatedly"
+      - "non-commuting a, b with (ab)^6 = a^6 b^6 in S_3, because every sixth power there is e"
+    exercise_themes:
+      - "compute powers, including negative ones, in Z/n, (Z/n)^x, S_3 and GL_2: the shear, the quarter turn, a rotation by 60 degrees"
+      - "translate statements between multiplicative and additive notation"
+      - "fill the missing case in the proof of a^m a^n = a^(m+n) when the exponents have opposite signs"
+      - "use a relation to bound an order: from a b a^-1 = b^2 and a^5 = e deduce b^31 = e; variants with other exponents"
+      - "every square trivial implies abelian; a finite such group has order a power of 2 (needs a later theorem or a direct doubling argument)"
+      - "abelian iff (ab)^2 = a^2 b^2 iff (ab)^-1 = a^-1 b^-1 for all a, b"
+      - "three consecutive exponents force commutativity; find groups showing that two do not"
+      - "if cubing respects products and no element has order 3, the group is abelian (hard); what fails in the group of order 27"
+      - "if a commutes with b then every power of a commutes with every power of b; the elements commuting with a fixed element are closed under products and inverses (see grp.cosets.centraliser)"
+      - "compute (g a g^-1)^n; use it to find high powers of a matrix that is conjugate to a diagonal one"
+      - "true or false: a^2 = b^2 implies a = b; a^2 b^2 = b^2 a^2 implies ab = ba; a^m = b^m and a^n = b^n with gcd(m, n) = 1 imply a = b"
+      - "normal forms from a commutation rule: if b a = a^k b, move every b to the right of a word and compute (ab)^n"
+      - "in a finite group of odd order every element is a square, and x -> x^2 is a bijection (needs the order of an element dividing the group order)"
+      - "if gcd(n, |G|) = 1 then every element of the finite group G has exactly one n-th root (needs grp.cosets.lagrange)"
+      - "find the flaw in a proof of (ab)^n = a^n b^n that silently swaps two factors"
+      - "explore: for which n is the law (ab)^n = a^n b^n satisfied by S_3, by D_4, by Q_8; conjecture the answer in terms of the exponent and the centre"
+    techniques: [tech.expand-and-cancel, tech.bezout-on-exponents, tech.transport-structure-along-an-isomorphism, tech.evaluate-a-product-two-ways, tech.ask-what-the-proof-used]
+
+  - slug: order-of-element
+    title: The order of an element
+    hard: false
+    assumes: [grp.foundations.laws-of-exponents, grp.foundations.cancellation, grp.foundations.conjugate-power, grp.foundations.equations-solvable]
+    pair: "The powers of 3 among the units mod 7 and the powers of a quarter turn of the square: each list repeats with a period, and an exponent gives the identity exactly when the period divides it"
+    statements:
+      - {id: grp.foundations.order-of-element, kind: theorem, gist: "the order |g| is the least n >= 1 with g^n = e, or infinite if there is none; g^k = e iff |g| divides k"}
+      - {id: grp.foundations.distinct-powers, kind: theorem, gist: "if |g| = n then e, g, ..., g^(n-1) are distinct and g^i = g^j iff i = j mod n; if |g| is infinite all powers are distinct"}
+      - {id: grp.foundations.finite-group-finite-orders, kind: theorem, gist: "every element of a finite group has finite order, at most the order of the group"}
+      - {id: grp.foundations.order-divides-group-order, kind: theorem, gist: "in a finite group G the order of every element divides |G|, so g^|G| = e (proved here without cosets)"}
+      - {id: grp.foundations.order-invariants, kind: theorem, gist: "|g^-1| = |g|, |h g h^-1| = |g|, and |ab| = |ba|"}
+      - {id: grp.foundations.unique-involution-central, kind: theorem, gist: "if a group has exactly one element of order 2, that element commutes with every element"}
+    proofs:
+      - {of: grp.foundations.order-of-element, slug: proof-division-algorithm, idea: "write k = qn + r with 0 <= r < n; then g^r = e, and minimality of n forces r = 0"}
+      - {of: grp.foundations.order-of-element, slug: proof-exponents-closed-under-subtraction, idea: "the exponents k with g^k = e are closed under subtraction, so they are the multiples of their least positive member; the same division step, seen as a fact about sets of integers"}
+      - {of: grp.foundations.distinct-powers, slug: proof-cancel-to-a-smaller-exponent, idea: "g^i = g^j gives g^(i-j) = e; apply the divisibility criterion"}
+      - {of: grp.foundations.finite-group-finite-orders, slug: proof-pigeonhole-on-powers, idea: "among e, g, ..., g^|G| two coincide; cancel"}
+      - {of: grp.foundations.order-divides-group-order, slug: proof-cycles-of-translation, idea: "x -> g x moves each x round a cycle x, gx, ..., g^(n-1) x of exactly n distinct elements; the cycles partition G"}
+      - {of: grp.foundations.order-divides-group-order, slug: proof-product-of-all-elements, idea: "for abelian G only: multiplying every element by g permutes G, so the product P of all elements satisfies P = g^|G| P"}
+      - {of: grp.foundations.order-invariants, slug: proof-conjugates-and-powers, idea: "(h g h^-1)^k = h g^k h^-1, and ba = a^-1 (ab) a is a conjugate of ab"}
+      - {of: grp.foundations.unique-involution-central, slug: proof-conjugate-has-the-same-order, idea: "every conjugate of the element has order 2, so equals it"}
+    false_statements:
+      - {id: grp.foundations.false-order-of-product-divides-lcm, gist: "|ab| divides lcm(|a|, |b|)", witness: "S_3: two transpositions have product of order 3"}
+      - {id: grp.foundations.false-product-of-finite-orders-finite, gist: "the product of two elements of finite order has finite order", witness: "the reflections x -> -x and x -> 1 - x of the line compose to the translation x -> x + 1; in GL_2(Z), elements of orders 4 and 3 with product the shear (1, 1), (0, 1)"}
+      - {id: grp.foundations.false-element-of-group-order, gist: "a group of order n has an element of order n, or at least one of each order dividing n", witness: "the group of order 4 in which every element squares to e: no element of order 4"}
+      - {id: grp.foundations.false-infinite-group-infinite-order, gist: "an infinite group has an element of infinite order", witness: "the finite subsets of N under symmetric difference; the group of all roots of unity"}
+    examples:
+      - "the orders of all elements of Z/12, (Z/15)^x, S_3, D_4 and Q_8, tabulated"
+      - "matrices of orders 2, 3, 4, 6 and of infinite order in GL_2(Z)"
+      - "a, b, c in S_3 with abc = e and cba of order 3"
+      - "the cycles of x -> g x on Z/12 for g = 8: four cycles of length 3"
+    exercise_themes:
+      - "tabulate the orders of all elements of Z/n, (Z/n)^x, S_3, D_4, Q_8 and GL_2(F_2)"
+      - "find the order of given matrices in GL_2 over R, Z and F_p: rotations, shears, companion matrices"
+      - "use g^k = e iff |g| divides k: if g^m = e = g^n then g^gcd(m, n) = e; determine |g| from two such relations"
+      - "prove |g^-1| = |g|, |h g h^-1| = |g|, |ab| = |ba|; find a, b, c with |abc| != |cba|"
+      - "if a has order 5 and a^3 b = b a^3 then ab = ba; generalise"
+      - "every element of a finite group has finite order; find an infinite group in which every element has finite order, and one in which the orders are unbounded"
+      - "prove that |g| divides |G| by the cycles of x -> g x; in an abelian group, by multiplying all the elements"
+      - "true or false: |ab| <= |a||b|; two elements of order 2 have product of order at most 2; a unique element of order 2 is central"
+      - "explore: the possible orders of ab when a and b have order 2, by looking at the symmetries of regular polygons and of the line"
+      - "in an abelian group the elements with x^n = e are closed under products; in S_3 the elements with x^2 = e are not"
+      - "two distinct commuting elements of order 2 together with their product and e are closed under multiplication (see grp.zoo.v4)"
+      - "the number of elements of order d in a finite group is a multiple of phi(d) for d = 3, 4, 5, by grouping an element with its powers of the same order"
+      - "find the flaw in a proof that |ab| = lcm(|a|, |b|)"
+      - "order the lines of the proof that g^k = e iff |g| divides k"
+      - "needs later material: Fermat's little theorem and Euler's theorem from g^|G| = e (grp.cosets.lagrange); orders of elements of S_n from cycle type (grp.permutations.order-from-cycle-type)"
+      - "an element of order mn with gcd(m, n) = 1 is a product of two of its own powers of orders m and n"
+    techniques: [tech.take-least-exponent-and-divide, tech.pigeonhole-on-powers, tech.partition-and-compare-sizes, tech.act-on-itself-by-translation, tech.transport-structure-along-an-isomorphism, tech.test-against-infinite-groups]
+
+  - slug: order-of-power
+    title: Orders of powers
+    hard: false
+    assumes: [grp.foundations.order-of-element, grp.foundations.distinct-powers, grp.foundations.laws-of-exponents]
+    pair: "The additive orders of the residues k mod 12 and the orders of the powers 2^k among the units mod 13: the same table, n / gcd(n, k) with n = 12"
+    statements:
+      - {id: grp.foundations.order-of-power, kind: theorem, gist: "if |g| = n then |g^k| = n / gcd(n, k) for every integer k"}
+      - {id: grp.foundations.powers-of-a-power, kind: theorem, gist: "if |g| = n and d = gcd(n, k) then g^k and g^d have the same set of powers; g^k has the same powers as g iff gcd(n, k) = 1"}
+      - {id: grp.foundations.roots-of-identity-among-powers, kind: theorem, gist: "if |g| = n then exactly gcd(m, n) of the powers x of g satisfy x^m = e, namely the powers of g^(n / gcd(m, n))"}
+      - {id: grp.foundations.order-of-power-infinite, kind: theorem, gist: "if g has infinite order then so has g^k for k != 0, and g^k has the same powers as g only for k = 1 and k = -1"}
+    proofs:
+      - {of: grp.foundations.order-of-power, slug: proof-divisibility-criterion, idea: "(g^k)^m = e iff n divides km iff n/d divides m, where d = gcd(n, k), because n/d and k/d are coprime"}
+      - {of: grp.foundations.order-of-power, slug: proof-reduce-to-a-divisor, idea: "for d dividing n the order of g^d is visibly n/d; in general g^k and g^gcd(n, k) are powers of each other by Bezout, so they have the same order"}
+      - {of: grp.foundations.powers-of-a-power, slug: proof-bezout, idea: "d = un + vk gives g^d = (g^k)^v, and g^k is a power of g^d because d divides k"}
+      - {of: grp.foundations.roots-of-identity-among-powers, slug: proof-count-multiples, idea: "(g^j)^m = e iff n / gcd(m, n) divides j; count such j in 0, ..., n-1"}
+      - {of: grp.foundations.order-of-power-infinite, slug: proof-distinct-powers, idea: "g^(km) = e forces km = 0; and g = (g^k)^m forces km = 1"}
+    false_statements:
+      - {id: grp.foundations.false-order-of-power-is-quotient, gist: "if |g| = n then |g^k| = n / k whenever that makes sense, or |g^k| = n for k < n", witness: "|g| = 4, k = 2: g^2 has order 2; |g| = 6, k = 4: g^4 has order 3"}
+      - {id: grp.foundations.false-order-of-root, gist: "if g^k has order m then g has order km", witness: "g of order 3 and k = 2: g^2 has order 3 and g does not have order 6"}
+      - {id: grp.foundations.false-same-order-same-power, gist: "if g^j and g^k have the same order then g^j = g^k or g^j = g^-k", witness: "|g| = 5: g and g^2 both have order 5"}
+    examples:
+      - "the table of orders in Z/12 and in Z/30"
+      - "|g| = 100: the order of g^35 is 20; the k with |g^k| = 10"
+      - "the 2 in the non-zero rationals: every non-trivial power has infinite order"
+      - "the k-th power of an n-cycle splits into gcd(n, k) cycles of length n / gcd(n, k)"
+    exercise_themes:
+      - "compute |g^k| for many pairs (n, k); list every k with |g^k| equal to a given d"
+      - "for which k does g^k have the same powers as g; count them for n = 12, 18, 30, 100"
+      - "count the powers x of g with x^m = e, and list them"
+      - "recover |g| from the orders of two of its powers, for example |g^4| = 15 and |g^6| = 10"
+      - "prove the formula for |g^k| in two ways; one proof given with a step missing"
+      - "true or false: |g^k| divides |g|; |g^k| = |g^gcd(n, k)|; equal orders force equal powers up to inversion"
+      - "the additive version: the order of k in Z/n; the order of a pair in Z/m x Z/n (needs grp.products.direct-product)"
+      - "elements of every possible order among the units mod 13, given that 2 has order 12"
+      - "for a prime p, |g^p| is |g| or |g|/p; deduce that a non-trivial finite group has an element of prime order (contrast with grp.actions.cauchy, which fixes the prime)"
+      - "for each d dividing n the element g^(n/d) has order d"
+      - "explore: for which k and which x among the powers of g does y^k = x have a solution among the powers of g; count the solutions"
+      - "the infinite case: orders of powers of 2 in the non-zero rationals and of multiples in Z"
+      - "the order of e^(2 pi i k / n); primitive n-th roots of unity"
+      - "cycle type of a power of an n-cycle (needs grp.permutations.cycle-decomposition)"
+      - "find the flaw in an argument that passes from n dividing km to n dividing m"
+    techniques: [tech.take-least-exponent-and-divide, tech.bezout-on-exponents, tech.replace-exponent-by-gcd]
+
+  - slug: subgroups
+    title: Subgroups and the subgroup tests
+    hard: false
+    assumes: [grp.foundations.group, grp.foundations.inverse-unique, grp.foundations.idempotent-is-identity, grp.foundations.finite-group-finite-orders, grp.foundations.equations-solvable]
+    pair: "The even integers inside the integers and the rotations inside the symmetries of a square: each is closed under the operation and under inverses; set against the non-negative integers and the reflections, which are not"
+    statements:
+      - {id: grp.foundations.subgroup, kind: definition, gist: "a subgroup: a subset that is a group under the same operation; the two-step and one-step subgroup tests as equivalent formulations; notation H <= G; trivial and proper subgroups"}
+      - {id: grp.foundations.subgroup-tests, kind: theorem, gist: "for a non-empty subset H of a group these are equivalent: H is a subgroup; H is closed under products and inverses; H is closed under a b^-1"}
+      - {id: grp.foundations.subgroup-identity, kind: theorem, gist: "a subgroup has the same identity as the group, and inverses in it are the inverses in the group"}
+      - {id: grp.foundations.finite-subgroup-test, kind: theorem, gist: "a non-empty finite subset closed under products is a subgroup"}
+      - {id: grp.foundations.intersection-of-subgroups, kind: theorem, gist: "the intersection of any family of subgroups is a subgroup"}
+      - {id: grp.foundations.union-of-two-subgroups, kind: theorem, gist: "H union K is a subgroup iff H lies in K or K lies in H; so no group is the union of two proper subgroups"}
+      - {id: grp.foundations.subgroups-of-z, kind: theorem, gist: "the subgroups of the integers are exactly nZ for n >= 0"}
+      - {id: grp.foundations.union-of-chain, kind: theorem, gist: "the union of a chain of subgroups is a subgroup"}
+    proofs:
+      - {of: grp.foundations.subgroup-tests, slug: proof-tests-are-equivalent, idea: "from closure under a b^-1 get e = a a^-1, then b^-1 = e b^-1, then ab = a (b^-1)^-1; associativity is inherited"}
+      - {of: grp.foundations.subgroup-identity, slug: proof-idempotent-is-identity, idea: "the identity of the subgroup is an idempotent of the group"}
+      - {of: grp.foundations.finite-subgroup-test, slug: proof-inverse-is-a-power, idea: "a has finite order n, so a^-1 = a^(n-1) is a product of elements of the subset"}
+      - {of: grp.foundations.finite-subgroup-test, slug: proof-translation-injective-on-subset, idea: "x -> a x maps the finite subset injectively into itself, hence onto, so a and then e and a^-1 are values"}
+      - {of: grp.foundations.intersection-of-subgroups, slug: proof-test-in-each-member, idea: "a b^-1 lies in every member of the family"}
+      - {of: grp.foundations.union-of-two-subgroups, slug: proof-pick-one-from-each-difference, idea: "take h in H outside K and k in K outside H; the product hk can lie in neither"}
+      - {of: grp.foundations.subgroups-of-z, slug: proof-least-positive-element, idea: "divide any member by the least positive member; the remainder is a smaller non-negative member"}
+      - {of: grp.foundations.union-of-chain, slug: proof-two-elements-in-one-member, idea: "any two elements of the union lie together in the larger of two members"}
+    false_statements:
+      - {id: grp.foundations.false-closed-subset-is-subgroup, gist: "a non-empty subset closed under the operation is a subgroup", witness: "the positive integers in Z; any witness is infinite and contains an element of infinite order"}
+      - {id: grp.foundations.false-union-of-subgroups, gist: "the union of two subgroups is a subgroup", witness: "two subgroups of order 2 in the four-group V_4, whose union misses their product; V_4 is the smallest group with two incomparable subgroups"}
+      - {id: grp.foundations.false-never-union-of-three, gist: "no group is the union of three proper subgroups", witness: "V_4 is the union of its three subgroups of order 2"}
+      - {id: grp.foundations.false-group-inside-is-subgroup, gist: "a subset of a group that is a group under some operation is a subgroup", witness: "the positive reals inside (R, +): a group under multiplication, not closed under negation"}
+      - {id: grp.foundations.false-squares-form-subgroup, gist: "the squares of a group form a subgroup", witness: "A_4: the squares are e and the eight 3-cycles, nine elements that are not closed; no group of order less than 12 is a witness (the dicyclic group of order 12 is another)"}
+    examples:
+      - "nZ in Z; the matrices of determinant 1 in GL_n; the rotations among the symmetries of a polygon; the n-th roots of unity in the non-zero complex numbers"
+      - "the six subgroups of S_3, the five of V_4, the four of Z/6"
+      - "the matrices with rows (a, b), (-b, a) and a^2 + b^2 != 0: a subgroup of GL_2(R)"
+      - "non-examples: the odd integers, the reflections of a square, the natural numbers, the matrices of determinant 2"
+      - "the union of the chain of groups of 2^k-th roots of unity"
+    exercise_themes:
+      - "decide which of a list of subsets are subgroups, of Z, the non-zero rationals, R, the non-zero complex numbers, GL_2, S_3, D_4 and groups of functions"
+      - "apply the one-step test: nZ; the elements with g^n = e in an abelian group; the elements commuting with a fixed element; determinant 1; upper triangular"
+      - "list all subgroups of Z/6, Z/8, V_4, S_3, D_4 and Q_8"
+      - "prove the finite subgroup test in two ways; give a subset showing finiteness is needed"
+      - "intersections: mZ meet nZ is lcm(m, n) Z; an arbitrary intersection of subgroups is a subgroup"
+      - "a union of two subgroups is a subgroup iff one contains the other; no group is a union of two proper subgroups; V_4 is a union of three"
+      - "if a group is the union of three proper subgroups, each has index 2 (hard; needs grp.cosets.index)"
+      - "the subgroups of Z; mZ + nZ = gcd(m, n) Z"
+      - "in an abelian group the n-th powers form a subgroup and so do the elements with x^n = e; find non-abelian groups where each fails"
+      - "g H g^-1 is a subgroup whenever H is (see grp.cosets.normal-subgroup)"
+      - "true or false: a subgroup of a subgroup is a subgroup; a subset closed under inverses is a subgroup; the complement of a subgroup is never a subgroup"
+      - "the product set HK of two subgroups need not be a subgroup: two subgroups of order 2 in S_3 (see grp.cosets.product-is-subgroup)"
+      - "if H is a proper subgroup then every element of the group is a product of two elements outside H, or lies outside H itself"
+      - "a subgroup containing more than half of the elements of a finite group is the whole group"
+      - "unions of chains: the group of all 2-power roots of unity; Q as the union of the subgroups (1/n!) Z"
+      - "find the flaw in a subgroup proof that never checks the subset is non-empty"
+      - "explore: which groups have exactly two, three or four subgroups (complete answer needs grp.cosets.lagrange and grp.actions.cauchy)"
+    techniques: [tech.sit-inside-a-known-group, tech.pigeonhole-on-powers, tech.take-least-exponent-and-divide, tech.pick-outside-and-multiply, tech.compare-sizes-to-force-equality, tech.test-against-infinite-groups]
+
+  - slug: generated-subgroup
+    title: The subgroup generated by a set, and joins
+    hard: false
+    assumes: [grp.foundations.subgroup, grp.foundations.intersection-of-subgroups, grp.foundations.subgroups-of-z, grp.foundations.commuting-powers, grp.foundations.inverse-of-product]
+    pair: "The subgroup of Z generated by 4 and 6 and the subgroup of S_3 generated by two transpositions: each is the smallest subgroup containing the set, and each is the set of all products of the generators and their inverses"
+    statements:
+      - {id: grp.foundations.generated-subgroup, kind: theorem, gist: "the subgroup generated by S: the intersection of all subgroups containing S equals the set of all finite products of elements of S and their inverses"}
+      - {id: grp.foundations.check-on-generators, kind: theorem, gist: "a subgroup that contains S contains the subgroup generated by S; so an element commuting with every member of S commutes with everything S generates"}
+      - {id: grp.foundations.generated-by-commuting, kind: theorem, gist: "if the elements of S commute in pairs then S generates an abelian subgroup, whose elements are the products s_1^(k_1) ... s_r^(k_r) of powers of distinct members of S"}
+      - {id: grp.foundations.join-of-subgroups, kind: definition, gist: "the join of subgroups H and K is the subgroup generated by their union, the smallest subgroup containing both"}
+      - {id: grp.foundations.generating-set, kind: definition, gist: "generating set of a group; a group is finitely generated if it has a finite one; irredundant generating set; the least number of generators d(G)"}
+      - {id: grp.foundations.q-not-finitely-generated, kind: theorem, gist: "every finitely generated subgroup of (Q, +) is cyclic, generated by one rational; so Q is not finitely generated"}
+      - {id: grp.foundations.countable-generation, kind: theorem, gist: "a group generated by a countable set is countable; in particular every finitely generated group is countable"}
+    proofs:
+      - {of: grp.foundations.generated-subgroup, slug: proof-words-form-the-smallest-subgroup, idea: "the set of words is a subgroup containing S, and every subgroup containing S contains every word"}
+      - {of: grp.foundations.check-on-generators, slug: proof-minimality, idea: "the generated subgroup is the intersection of all subgroups containing S; the elements commuting with a fixed x form a subgroup"}
+      - {of: grp.foundations.generated-by-commuting, slug: proof-sort-the-word, idea: "commuting letters can be sorted, collecting the occurrences of each generator into one power"}
+      - {of: grp.foundations.q-not-finitely-generated, slug: proof-common-denominator, idea: "finitely many rationals lie in (1/N) Z, a copy of Z, whose subgroups are generated by one element; and (1/N) Z misses 1/(2N)"}
+      - {of: grp.foundations.countable-generation, slug: proof-count-the-words, idea: "there are countably many finite words in a countable alphabet"}
+    false_statements:
+      - {id: grp.foundations.false-generated-by-products-only, gist: "the subgroup generated by S is the set of products of elements of S", witness: "S = {1} in Z gives only the positive integers; inverses are needed (in a group where every element has finite order they are not)"}
+      - {id: grp.foundations.false-irredundant-sets-same-size, gist: "all irredundant generating sets of a group have the same size", witness: "Z/6 is generated by {1} and, irredundantly, by {2, 3}; no group of order less than 6 is a witness"}
+      - {id: grp.foundations.false-join-is-product-set, gist: "the join of H and K is the set of products hk", witness: "S_3 with H, K generated by two transpositions: HK has 4 elements and the join is S_3"}
+      - {id: grp.foundations.false-two-involutions-small, gist: "a group generated by two elements of order 2 has at most four elements", witness: "S_3, generated by two transpositions; the reflections x -> -x and x -> 1 - x generate an infinite group"}
+    examples:
+      - "the subgroup of Z generated by 4 and 6 is 2Z; by a set of integers, the multiples of their gcd"
+      - "S_3 from two transpositions; the symmetries of a regular polygon from two adjacent reflections; Q_8 from i and j"
+      - "(Z/8)^x is generated by 3 and 5 and by no single element"
+      - "the dyadic rationals: generated by 1, 1/2, 1/4, ... and by no finite set"
+      - "non-example of a generating set: the 3-cycles of S_3 generate only a subgroup of order 3"
+    exercise_themes:
+      - "compute the subgroup generated by given sets in Z, Z/n, (Z/n)^x, S_3, S_4, D_4, Q_8, GL_2(F_2)"
+      - "prove that the description from above and the description by words agree, from shuffled lines"
+      - "show that a given set generates: S_3 by two transpositions, D_n by two reflections, Z by 2 and 3, Z/n by a and b iff gcd(a, b, n) = 1"
+      - "find every irredundant generating set of Z/6, V_4, S_3; compute d(G) for V_4, S_3, D_4, Q_8 and (Z/2)^3"
+      - "a group generated by two elements of order 2: its elements are alternating words, and its size is twice the order of the product (see grp.zoo.dn and grp.zoo.infinite-dihedral)"
+      - "Q is not finitely generated; every finitely generated subgroup of Q/Z is finite cyclic (see grp.zoo.q-and-q-mod-z)"
+      - "example hunt (hard): a finitely generated group with a subgroup that is not finitely generated, such as the translations inside the group of maps of Q generated by x -> 2x and x -> x + 1 (see grp.free.finitely-generated-group)"
+      - "joins: mZ join nZ in Z; joins of pairs of subgroups of S_3 and D_4; when the join equals the product set"
+      - "checking on generators: an element commuting with each generator is central; later forms for normality and for homomorphisms (grp.cosets.normal-subgroup, grp.homs.homomorphism)"
+      - "true or false: the subgroup generated by S union T is the product of those generated by S and T; the subgroup generated by S meet T is the intersection of those generated by S and by T"
+      - "countability: R is not finitely generated; a finitely generated group has countably many finitely generated subgroups"
+      - "two integer vectors (a, b), (c, d) generate Z x Z iff ad - bc is 1 or -1"
+      - "every finite group of order n is generated by at most log_2(n) elements (needs grp.cosets.lagrange)"
+      - "elements that can be dropped from every generating set: 2 in Z/4, r^2 in D_4 (see grp.nilpotent.frattini-subgroup)"
+      - "reduce words in the generators of D_4 or Q_8 to a normal form and count the distinct elements"
+      - "explore: words in the two matrices with rows (1, 1), (0, 1) and (1, 0), (1, 1); which integer matrices of determinant 1 appear (see grp.linear.transvections-generate)"
+      - "find the flaw in a description of the generated subgroup that omits inverses"
+    techniques: [tech.define-the-smallest-such-object, tech.induct-on-word-length, tech.check-on-generators, tech.sit-inside-a-known-group]
+
+  - slug: subgroup-lattice
+    title: The lattice of subgroups
+    hard: false
+    assumes: [grp.foundations.subgroup, grp.foundations.intersection-of-subgroups, grp.foundations.join-of-subgroups, grp.foundations.generated-subgroup, grp.foundations.subgroups-of-z, grp.foundations.union-of-chain, grp.foundations.finite-group-finite-orders]
+    pair: "The subgroup diagrams of the two groups with four elements: the powers of a quarter turn give a chain of three subgroups, the symmetries of a rectangle give a diamond with three subgroups in the middle"
+    statements:
+      - {id: grp.foundations.lattice-of-z, kind: theorem, gist: "mZ lies in nZ iff n divides m; mZ meet nZ = lcm(m, n) Z and mZ join nZ = gcd(m, n) Z"}
+      - {id: grp.foundations.maximal-subgroup, kind: definition, gist: "maximal subgroup: a proper subgroup with no subgroup strictly between it and the group; minimal subgroup"}
+      - {id: grp.foundations.finitely-generated-has-maximal, kind: theorem, gist: "in a finitely generated group every proper subgroup lies in a maximal subgroup"}
+      - {id: grp.foundations.q-no-maximal-subgroup, kind: theorem, gist: "(Q, +) has no maximal subgroup"}
+      - {id: grp.foundations.finitely-many-subgroups, kind: theorem, gist: "a group with only finitely many subgroups is finite"}
+      - {id: grp.foundations.unique-maximal-subgroup, kind: theorem, gist: "a finite group with exactly one maximal subgroup is generated by one element"}
+    proofs:
+      - {of: grp.foundations.lattice-of-z, slug: proof-containment-is-divisibility, idea: "mZ lies in nZ iff m is a multiple of n; the rest is the definition of gcd and lcm"}
+      - {of: grp.foundations.finitely-generated-has-maximal, slug: proof-union-of-chain-stays-proper, idea: "Zorn: a chain of proper subgroups containing H has proper union, because finitely many generators would already lie in one member"}
+      - {of: grp.foundations.q-no-maximal-subgroup, slug: proof-divide-the-missing-element, idea: "if M were maximal and x outside it then Q = M + Zx; writing x/2 and then x/c in this form puts x in M"}
+      - {of: grp.foundations.finitely-many-subgroups, slug: proof-union-of-cyclic-subgroups, idea: "no element has infinite order, since Z has infinitely many subgroups; so the group is a finite union of finite sets of powers"}
+      - {of: grp.foundations.unique-maximal-subgroup, slug: proof-element-outside-generates, idea: "an element outside the maximal subgroup generates a subgroup lying in no maximal subgroup, so it generates the group"}
+    false_statements:
+      - {id: grp.foundations.false-lattice-determines-group, gist: "groups with isomorphic subgroup lattices are isomorphic", witness: "the groups of orders 2 and 3 (a two-element chain); more strikingly S_3 and Z/3 x Z/3, each with a bottom, four atoms and a top"}
+      - {id: grp.foundations.false-every-group-has-maximal-subgroup, gist: "every non-trivial group has a maximal subgroup", witness: "(Q, +); also the group of all 2-power roots of unity"}
+      - {id: grp.foundations.false-join-of-finite-subgroups-finite, gist: "the join of two finite subgroups is finite", witness: "the subgroups of order 2 generated by the reflections x -> -x and x -> 1 - x of the line"}
+      - {id: grp.foundations.false-lattice-distributive, gist: "H meet (K join L) = (H meet K) join (H meet L) for subgroups", witness: "the three subgroups of order 2 of V_4: the left side is H, the right side is trivial; V_4 is the smallest witness"}
+      - {id: grp.foundations.false-maximal-subgroups-same-order, gist: "all maximal subgroups of a finite group have the same order", witness: "S_3 and Z/6, each with maximal subgroups of orders 2 and 3; no group of order less than 6 is a witness"}
+    examples:
+      - "Hasse diagrams of Z/12, Z/8, V_4, S_3, D_4 (10 subgroups), Q_8 (6 subgroups), Z/2 x Z/4 (8 subgroups), A_4 (10 subgroups)"
+      - "Z: no minimal subgroups, maximal subgroups pZ for p prime"
+      - "the pentagon inside the lattice of D_4: trivial, a reflection subgroup, a four-group containing it, another reflection subgroup, the whole group"
+      - "the group of 2-power roots of unity: its proper subgroups form an infinite ascending chain"
+    exercise_themes:
+      - "draw the Hasse diagram of Z/12, Z/18, Z/p^2 q, V_4, S_3, D_4, Q_8, Z/2 x Z/4, A_4, and count subgroups by order"
+      - "compute meets and joins of given pairs of subgroups of D_4, S_3, Z/12"
+      - "the lattice of Z: gcd and lcm; every non-trivial subgroup properly contains another; chains of length n"
+      - "identify the maximal and the minimal subgroups of the standard small groups; the intersection of all maximal subgroups (see grp.nilpotent.frattini-subgroup)"
+      - "a finite group with a unique maximal subgroup is cyclic, of prime power order (second half needs the lesson on subgroups of cyclic groups)"
+      - "a group with finitely many subgroups is finite; an infinite group has infinitely many subgroups"
+      - "explore: groups with exactly n subgroups for n up to 6 (complete answer needs grp.cosets.lagrange and grp.actions.cauchy)"
+      - "Q has no maximal subgroup; mark the step of the Zorn argument that fails for Q"
+      - "in a finite group every proper subgroup lies in a maximal one, without Zorn"
+      - "true or false: isomorphic lattices force isomorphic groups; the lattice of a group is distributive; a group whose subgroups form a chain is abelian"
+      - "the modular identity for H inside L: compare H join (K meet L) with (H join K) meet L in D_4 (see grp.cosets.dedekind-law)"
+      - "the lattice of a product is not the product of the lattices: the diagonal of V_4 (see grp.products.goursat)"
+      - "Z/p x Z/p has p + 1 subgroups of order p (see grp.pgroups.elementary-abelian)"
+      - "the longest chain of subgroups of Z/n has as many steps as n has prime factors counted with multiplicity; find the longest chains in S_3 and D_4"
+      - "example hunt: groups whose lattice is a bottom, k atoms and a top, for k = 3, 4, 6"
+      - "a minimal subgroup is generated by any of its non-identity elements and has prime order"
+    techniques: [tech.draw-the-lattice, tech.take-a-maximal-object-by-zorn, tech.pick-outside-and-multiply, tech.choose-an-extremal-object, tech.search-the-small-groups-first]
+
+  - slug: cyclic-groups
+    title: Cyclic groups and their classification
+    hard: false
+    assumes: [grp.foundations.generated-subgroup, grp.foundations.order-of-element, grp.foundations.distinct-powers, grp.foundations.laws-of-exponents, grp.foundations.integers-mod-n, grp.foundations.isomorphic-groups]
+    pair: "The fifth roots of unity under multiplication beside Z/5 under addition, and the powers of 2 in the non-zero rationals beside Z: in each case the arithmetic of exponents is the whole structure"
+    statements:
+      - {id: grp.foundations.cyclic-group, kind: definition, gist: "a group is cyclic if it is generated by one element, that is, consists of the powers of one element"}
+      - {id: grp.foundations.order-of-cyclic-group, kind: theorem, gist: "the subgroup generated by g has |g| elements; a finite group of order n is cyclic iff it has an element of order n"}
+      - {id: grp.foundations.cyclic-is-abelian, kind: theorem, gist: "every cyclic group is abelian"}
+      - {id: grp.foundations.cyclic-classification, kind: theorem, gist: "a cyclic group is isomorphic to Z if infinite and to Z/n if of order n; so cyclic groups of the same order are isomorphic"}
+      - {id: grp.foundations.isomorphism-preserves-order, kind: theorem, gist: "an isomorphism preserves the order of every element, commutativity, and being cyclic"}
+    proofs:
+      - {of: grp.foundations.order-of-cyclic-group, slug: proof-distinct-powers, idea: "the powers e, g, ..., g^(n-1) are distinct and exhaust the powers of g"}
+      - {of: grp.foundations.cyclic-is-abelian, slug: proof-exponents-add, idea: "g^i g^j = g^(i+j) = g^j g^i"}
+      - {of: grp.foundations.cyclic-classification, slug: proof-exponent-map, idea: "k -> g^k turns addition into multiplication, is onto, and sends k and l to the same element exactly when n divides k - l; so it is a bijection from Z or from Z/n"}
+      - {of: grp.foundations.isomorphism-preserves-order, slug: proof-transport-each-equation, idea: "f(g)^k = f(g^k), and f(x) = e only for x = e"}
+    false_statements:
+      - {id: grp.foundations.false-abelian-is-cyclic, gist: "every abelian group is cyclic", witness: "V_4, the smallest: order 4 and every element squares to e"}
+      - {id: grp.foundations.false-same-order-isomorphic, gist: "two groups of the same order are isomorphic", witness: "Z/4 and V_4: only one has an element of order 4; orders 1, 2, 3 have one group each"}
+      - {id: grp.foundations.false-cyclic-unique-generator, gist: "a cyclic group has only one generator", witness: "Z/3 is generated by 1 and by 2; only the groups of order 1 and 2 have a unique generator"}
+      - {id: grp.foundations.false-two-generators-not-cyclic, gist: "a group given by an irredundant generating set of two elements is not cyclic", witness: "Z/6 with the generating set {2, 3}"}
+    examples:
+      - "Z; Z/n; the n-th roots of unity; the rotations of a regular n-gon"
+      - "(Z/7)^x is generated by 3; (Z/9)^x by 2; the explicit isomorphism from Z/6 to (Z/7)^x as a table of powers"
+      - "the subgroup of GL_2(Z) generated by the shear is infinite cyclic"
+      - "non-examples: V_4, (Z/8)^x, S_3, Z x Z, Q, R"
+    exercise_themes:
+      - "decide which of a list of groups are cyclic: (Z/n)^x for n up to 20, Z x Z, Q, R, groups of roots of unity, small matrix groups"
+      - "find all generators of given cyclic groups: Z/12, (Z/7)^x, (Z/11)^x, the 8th roots of unity"
+      - "prove the classification; write the explicit isomorphism between (Z/7)^x and Z/6 and use it to solve 3^x = 5 mod 7"
+      - "cyclic implies abelian; the converse fails; a group of order n is cyclic iff it has an element of order n"
+      - "every group with at most three elements is cyclic, by tables; groups of prime order (needs grp.cosets.lagrange)"
+      - "Z x Z, Q and the non-zero rationals are not cyclic"
+      - "telling groups apart by invariants: Z/4 and V_4; (Z/8)^x, (Z/12)^x and V_4 are isomorphic; (Z/5)^x and (Z/10)^x are isomorphic to Z/4"
+      - "an infinite cyclic group has exactly two generators"
+      - "rotation by an angle t generates a finite group iff t / (2 pi) is rational; describe the group otherwise"
+      - "true or false: a group with an irredundant generating set of size 2 is not cyclic; a cyclic group has a unique generator; isomorphic groups have the same number of elements of each order"
+      - "the maps x -> kx of Z/n that are bijections (see grp.homs.aut-of-cyclic)"
+      - "a group generated by two commuting elements of coprime orders is cyclic (needs the lesson on coprime orders; see grp.products.crt)"
+      - "the image of a cyclic group under a map respecting products is cyclic (see grp.homs.homomorphism)"
+      - "explore: compute (Z/n)^x for n up to 30 and conjecture for which n it is cyclic (see grp.zoo.units-mod-n)"
+      - "find the flaw in a proof that an abelian group of order 4 is cyclic"
+      - "show that R under addition and the positive reals under multiplication are isomorphic, and that Q and the positive rationals are not"
+    techniques: [tech.exponent-map, tech.distinguish-by-an-invariant, tech.transport-structure-along-an-isomorphism, tech.take-least-exponent-and-divide]
+
+  - slug: subgroups-of-cyclic
+    title: Subgroups of cyclic groups
+    hard: false
+    assumes: [grp.foundations.cyclic-group, grp.foundations.cyclic-classification, grp.foundations.order-of-cyclic-group, grp.foundations.order-of-power, grp.foundations.powers-of-a-power, grp.foundations.roots-of-identity-among-powers, grp.foundations.subgroups-of-z, grp.foundations.subgroup]
+    pair: "The subgroups of Z/12 and the subgroups of Z: in both, every subgroup is generated by its least positive member, and containment of subgroups is divisibility of those members"
+    statements:
+      - {id: grp.foundations.subgroups-of-cyclic, kind: theorem, gist: "every subgroup of a cyclic group is cyclic; a cyclic group of order n has exactly one subgroup of order d for each d dividing n, namely the set of solutions of x^d = e, and no others"}
+      - {id: grp.foundations.subgroup-lattice-of-cyclic, kind: theorem, gist: "in a cyclic group of order n generated by g, the subgroup generated by g^a lies in that generated by g^b iff gcd(n, b) divides gcd(n, a); the lattice is that of the divisors of n"}
+      - {id: grp.foundations.subgroups-of-infinite-cyclic, kind: theorem, gist: "the subgroups of an infinite cyclic group generated by g are those generated by g^m for m >= 0, all different, and each non-trivial one is infinite cyclic"}
+      - {id: grp.foundations.no-proper-subgroups, kind: theorem, gist: "a non-trivial group with no subgroups other than itself and the trivial one is finite cyclic of prime order"}
+      - {id: grp.foundations.chain-of-subgroups-cyclic, kind: theorem, gist: "the subgroups of a finite group form a chain iff the group is cyclic of prime power order"}
+    proofs:
+      - {of: grp.foundations.subgroups-of-cyclic, slug: proof-least-positive-exponent, idea: "if H is non-trivial take the least m >= 1 with g^m in H; dividing any exponent by m shows H consists of the powers of g^m"}
+      - {of: grp.foundations.subgroups-of-cyclic, slug: proof-pull-back-to-the-integers, idea: "the exponents k with g^k in H form a subgroup of Z, hence mZ; push it forward again"}
+      - {of: grp.foundations.subgroups-of-cyclic, slug: proof-uniqueness-by-solutions, idea: "a subgroup of order d is cyclic, so its elements satisfy x^d = e; there are only d such elements in the whole group"}
+      - {of: grp.foundations.subgroup-lattice-of-cyclic, slug: proof-containment-is-divisibility, idea: "replace each exponent by its gcd with n; for divisors of n containment is divisibility"}
+      - {of: grp.foundations.subgroups-of-infinite-cyclic, slug: proof-least-positive-exponent, idea: "the same division argument, with distinct powers giving distinct subgroups"}
+      - {of: grp.foundations.no-proper-subgroups, slug: proof-any-element-generates, idea: "each non-identity element generates the group; an infinite cyclic group has proper subgroups, and so has one of composite order"}
+      - {of: grp.foundations.chain-of-subgroups-cyclic, slug: proof-maximal-cyclic-subgroup, idea: "in a chain, a cyclic subgroup of largest order contains every other cyclic subgroup, hence every element; two prime divisors would give incomparable subgroups"}
+    false_statements:
+      - {id: grp.foundations.false-all-proper-subgroups-cyclic, gist: "a group all of whose proper subgroups are cyclic is cyclic", witness: "V_4, the smallest; also S_3 and Q_8"}
+      - {id: grp.foundations.false-one-subgroup-per-order-abelian, gist: "an abelian group has at most one subgroup of each order", witness: "V_4 has three subgroups of order 2"}
+      - {id: grp.foundations.false-not-isomorphic-to-proper-subgroup, gist: "a group is never isomorphic to a proper subgroup of itself", witness: "Z and 2Z; true for finite groups"}
+      - {id: grp.foundations.false-infinite-group-infinite-proper-subgroup, gist: "an infinite group has an infinite proper subgroup", witness: "the group of all 2-power roots of unity: every proper subgroup is finite"}
+      - {id: grp.foundations.false-power-subgroup-order, gist: "in a cyclic group of order n the subgroup generated by g^a has order n / a", witness: "n = 12, a = 8: the subgroup equals that generated by g^4 and has order 3"}
+    examples:
+      - "the six subgroups of Z/12 with generators and containments; the subgroups of Z/30 and of Z/p^k"
+      - "the subgroup generated by g^8 when |g| = 12"
+      - "the d-th roots of unity inside the n-th roots of unity, for d dividing n"
+      - "the subgroup of order 4 of (Z/13)^x"
+      - "nZ inside Z, each isomorphic to Z"
+    exercise_themes:
+      - "list all subgroups of Z/n for n = 12, 18, 24, 30, 36, with a generator of each and the Hasse diagram"
+      - "find the subgroup of a given order in (Z/p)^x; the unique element of order 2 in a cyclic group of even order"
+      - "replace a generator g^a by g^gcd(a, n); decide containments between subgroups given by different exponents"
+      - "intersections and joins of subgroups of a cyclic group in terms of lcm and gcd"
+      - "prove that a subgroup of a cyclic group is cyclic, from shuffled lines or with one step missing"
+      - "the number of subgroups of Z/n is the number of divisors of n; which n give exactly k subgroups"
+      - "in a cyclic group of order n the equation x^d = e has gcd(d, n) solutions; count elements of order 2, of order d"
+      - "a group with no proper non-trivial subgroups has prime order"
+      - "the subgroups of a finite group form a chain iff the group is cyclic of prime power order (hard)"
+      - "an infinite cyclic group is isomorphic to each of its non-trivial subgroups; contrast with finite groups"
+      - "true or false: every subgroup of an abelian group is cyclic; a group whose proper subgroups are all cyclic is cyclic; a finite group with one subgroup for each divisor of its order is cyclic"
+      - "example hunt: non-cyclic groups all of whose proper subgroups are cyclic; an infinite group all of whose proper subgroups are finite (see grp.zoo.q-and-q-mod-z)"
+      - "subgroups of coprime orders in a cyclic group meet trivially and together generate the subgroup of product order"
+      - "every subgroup of a cyclic group is carried to itself by every automorphism (see grp.homs.characteristic-subgroup)"
+      - "identify the cosets of a subgroup of Z/n and the group they form (see grp.cosets.quotient-group)"
+      - "a finite abelian group with a unique subgroup of order p for every prime p dividing its order is cyclic (needs grp.abelian.finite-structure); the quaternion group shows that abelian is needed (grp.pgroups.unique-subgroup-of-order-p)"
+      - "find the flaw in a proof that takes the smallest element of H instead of the smallest positive exponent"
+    techniques: [tech.take-least-exponent-and-divide, tech.replace-exponent-by-gcd, tech.exponent-map, tech.draw-the-lattice, tech.show-normal-by-uniqueness, tech.choose-an-extremal-object]
+
+  - slug: generators-and-totient
+    title: Generators of cyclic groups and the totient identity
+    hard: false
+    assumes: [grp.foundations.order-of-power, grp.foundations.powers-of-a-power, grp.foundations.subgroups-of-cyclic, grp.foundations.units-mod-n, grp.foundations.order-of-cyclic-group, grp.foundations.order-divides-group-order]
+    pair: "Sorting the twelve residues mod 12 by their additive order, and sorting the twelve fractions k/12 by their denominator in lowest terms: both split 12 objects into classes of sizes phi(d), one for each d dividing 12"
+    statements:
+      - {id: grp.foundations.generators-of-cyclic, kind: theorem, gist: "if |g| = n then g^k generates the same group iff gcd(k, n) = 1, so a cyclic group of order n has phi(n) generators; an infinite cyclic group has two"}
+      - {id: grp.foundations.elements-of-order-d-in-cyclic, kind: theorem, gist: "a cyclic group of order n has exactly phi(d) elements of order d for each d dividing n, and none of any other order"}
+      - {id: grp.foundations.totient-sum, kind: theorem, gist: "the sum of phi(d) over the divisors d of n equals n"}
+      - {id: grp.foundations.totient-multiplicative, kind: theorem, gist: "phi(mn) = phi(m) phi(n) when gcd(m, n) = 1; phi(p^k) = p^k - p^(k-1); hence phi(n) is n times the product of (1 - 1/p) over the primes p dividing n"}
+      - {id: grp.foundations.elements-of-order-d-multiple-of-phi, kind: theorem, gist: "in any finite group the number of elements of order d is phi(d) times the number of cyclic subgroups of order d"}
+    proofs:
+      - {of: grp.foundations.generators-of-cyclic, slug: proof-order-of-power, idea: "g^k generates iff it has order n iff n / gcd(n, k) = n"}
+      - {of: grp.foundations.generators-of-cyclic, slug: proof-bezout-recovers-g, idea: "g is a power of g^k iff ku = 1 mod n has a solution u"}
+      - {of: grp.foundations.elements-of-order-d-in-cyclic, slug: proof-generators-of-the-unique-subgroup, idea: "the elements of order d are exactly the generators of the one subgroup of order d"}
+      - {of: grp.foundations.totient-sum, slug: proof-sort-elements-by-order, idea: "count the n elements of Z/n by their order"}
+      - {of: grp.foundations.totient-sum, slug: proof-fractions-in-lowest-terms, idea: "each of the fractions 1/n, 2/n, ..., n/n has a unique lowest-terms form a/d with d dividing n, and every such form occurs once"}
+      - {of: grp.foundations.totient-sum, slug: proof-multiplicative-functions, idea: "both sides are multiplicative in n, and for a prime power the sum telescopes"}
+      - {of: grp.foundations.totient-multiplicative, slug: proof-residue-pairs, idea: "for coprime m, n the map x -> (x mod m, x mod n) is injective on Z/mn, hence bijective, and x is a unit iff both residues are"}
+      - {of: grp.foundations.totient-multiplicative, slug: proof-inclusion-exclusion, idea: "count the integers in 1, ..., n divisible by none of the primes dividing n"}
+      - {of: grp.foundations.elements-of-order-d-multiple-of-phi, slug: proof-partition-by-cyclic-subgroup, idea: "each element of order d lies in exactly one cyclic subgroup of order d, which contains phi(d) of them"}
+    false_statements:
+      - {id: grp.foundations.false-totient-multiplicative-always, gist: "phi(mn) = phi(m) phi(n) for all m, n", witness: "m = n = 2: phi(4) = 2 and phi(2) phi(2) = 1"}
+      - {id: grp.foundations.false-phi-d-elements-in-any-group, gist: "a group of order n has exactly phi(d) elements of order d for each d dividing n", witness: "V_4: three elements of order 2 and none of order 4"}
+      - {id: grp.foundations.false-totient-injective, gist: "phi(m) = phi(n) implies m = n", witness: "phi(1) = phi(2) = 1; phi(3) = phi(4) = phi(6) = 2"}
+    examples:
+      - "the generators of Z/12 are 1, 5, 7, 11; Z/12 sorted by order has 1, 1, 2, 2, 2, 4 elements of orders 1, 2, 3, 4, 6, 12"
+      - "the generators of (Z/7)^x are 3 and 5; (Z/13)^x has phi(12) = 4 generators"
+      - "the fractions k/12 in lowest terms"
+      - "Q_8 has six elements of order 4, in three cyclic subgroups; A_4 has eight elements of order 3, in four"
+    exercise_themes:
+      - "compute phi(n) from the factorisation of n; solve phi(n) = m for m = 1, 2, 4, 6, 8, 14"
+      - "list the generators of Z/n and of (Z/p)^x given one generator; the number of generators of (Z/p)^x is phi(p - 1)"
+      - "sort the elements of Z/n by order and check the totient identity for n = 12, 30, 36"
+      - "prove the totient identity in three ways; one proof given as shuffled lines"
+      - "in a finite group the number of elements of order d is a multiple of phi(d); count the cyclic subgroups of order 4 in Q_8, of order 3 in A_4, of order 5 in A_5 (the last needs grp.permutations.cycle-decomposition)"
+      - "phi(n) is even for n >= 3, by pairing each generator with its inverse"
+      - "phi is multiplicative on coprime arguments and not in general; the product formula"
+      - "Z/p x Z/p has p^2 - 1 elements of order p and p + 1 subgroups of order p (needs grp.products.direct-product)"
+      - "the sum of the integers in 1, ..., n coprime to n is n phi(n) / 2 for n >= 2"
+      - "count by gcd: the sum of gcd(k, n) over k = 1, ..., n equals the sum of d phi(n/d) over d dividing n"
+      - "true or false: phi(n) divides n; a dividing b implies phi(a) dividing phi(b); phi(n) = n - 1 iff n is prime"
+      - "which elements of a cyclic group of order n are k-th powers, and how many k-th roots each has"
+      - "the divisor-sum identity inside a cyclic group: the d solutions of x^d = e sorted by order"
+      - "explore: recover phi(n) from the identity by inclusion and exclusion over the divisors of n (Moebius inversion)"
+      - "the sum of the primitive n-th roots of unity for n = 1, ..., 12; conjecture and prove the pattern (hard)"
+      - "the number of bijections x -> kx of Z/n is phi(n) (see grp.homs.aut-of-cyclic); Euler's theorem a^phi(n) = 1 mod n (needs grp.cosets.lagrange or the direct theorem on orders)"
+      - "find the flaw in a proof of the totient identity that counts fractions not in lowest terms twice"
+    techniques: [tech.count-elements-by-order, tech.count-two-ways, tech.partition-and-compare-sizes, tech.pair-off-with-an-involution, tech.bezout-on-exponents, tech.argue-one-prime-at-a-time, tech.compare-sizes-to-force-equality]
+
+  - slug: coprime-orders
+    title: Products of commuting elements, coprime orders and torsion
+    hard: false
+    assumes: [grp.foundations.order-of-element, grp.foundations.order-of-power, grp.foundations.powers-of-a-power, grp.foundations.commuting-powers, grp.foundations.generated-by-commuting, grp.foundations.subgroup, grp.foundations.order-of-cyclic-group]
+    pair: "In Z/12 the elements 4 and 3, of orders 3 and 4, add to 7 of order 12, while 2 and 10, both of order 6, add to 0; in S_3 a transposition and a 3-cycle, of orders 2 and 3, multiply to an element of order 2"
+    statements:
+      - {id: grp.foundations.commuting-coprime-orders, kind: theorem, gist: "if ab = ba and the orders m, n of a, b are coprime then ab has order mn"}
+      - {id: grp.foundations.order-of-commuting-product, kind: theorem, gist: "if ab = ba with |a| = m, |b| = n then |ab| divides lcm(m, n) and is a multiple of lcm(m, n) / gcd(m, n); it equals lcm(m, n) when the powers of a and the powers of b share only e"}
+      - {id: grp.foundations.coprime-factorisation, kind: theorem, gist: "an element g of order mn with gcd(m, n) = 1 is in exactly one way a product g = xy = yx with |x| = m and |y| = n, and x, y are powers of g"}
+      - {id: grp.foundations.element-of-lcm-order, kind: theorem, gist: "if ab = ba with |a| = m, |b| = n then some product of a power of a and a power of b has order lcm(m, n)"}
+      - {id: grp.foundations.torsion, kind: definition, gist: "torsion element (finite order), torsion group, torsion-free group, mixed group"}
+      - {id: grp.foundations.exponent-of-group, kind: definition, gist: "the exponent of a group: the least n >= 1 with x^n = e for all x, if there is one; for a finite group, the lcm of the orders of its elements, a divisor of the order of the group"}
+    proofs:
+      - {of: grp.foundations.commuting-coprime-orders, slug: proof-powers-meet-trivially, idea: "(ab)^k = e gives a^k = b^(-k), an element whose order divides both m and n, so a^k = e = b^k"}
+      - {of: grp.foundations.commuting-coprime-orders, slug: proof-raise-to-kill-one-factor, idea: "(ab)^(kn) = a^(kn), so m divides kn and hence k; symmetrically n divides k"}
+      - {of: grp.foundations.commuting-coprime-orders, slug: proof-bezout-recovers-the-factors, idea: "a and b are powers of ab, so the order of ab is divisible by m and by n"}
+      - {of: grp.foundations.order-of-commuting-product, slug: proof-raise-to-kill-one-factor, idea: "raise ab to the lcm for the upper bound; raise (ab)^k = e to the n-th power to see that m / gcd(m, n) divides k"}
+      - {of: grp.foundations.coprime-factorisation, slug: proof-bezout-split, idea: "with um + vn = 1 put x = g^(vn) and y = g^(um); any other such factorisation is recovered from g by the same exponents"}
+      - {of: grp.foundations.element-of-lcm-order, slug: proof-split-the-lcm-into-coprime-parts, idea: "write lcm(m, n) = m'n' with m' dividing m, n' dividing n and gcd(m', n') = 1; then a^(m/m') b^(n/n') has order m'n'"}
+    false_statements:
+      - {id: grp.foundations.false-coprime-orders-without-commuting, gist: "elements of coprime orders m and n have product of order mn", witness: "S_3: (1 2)(1 2 3) has order 2, not 6"}
+      - {id: grp.foundations.false-commuting-product-order-is-lcm, gist: "commuting elements of orders m and n have product of order lcm(m, n)", witness: "a = b of order 2 in the group of order 2: the product is e"}
+      - {id: grp.foundations.false-torsion-elements-form-subgroup, gist: "the elements of finite order of a group form a subgroup", witness: "the reflections x -> -x and x -> 1 - x of the line have product a translation; true in abelian groups"}
+      - {id: grp.foundations.false-element-of-order-exponent, gist: "a finite group has an element whose order is its exponent", witness: "S_3, the smallest non-abelian group: exponent 6, no element of order 6; true in abelian groups"}
+      - {id: grp.foundations.false-torsion-group-finite-exponent, gist: "a torsion group has finite exponent", witness: "the group of all roots of unity"}
+    examples:
+      - "sums in Z/12 against the bounds lcm and lcm/gcd"
+      - "an element of order 12 from commuting a of order 4 and b of order 6: a b^2"
+      - "an element of order 30 written as a product of its powers of orders 2, 3 and 5"
+      - "exponents: S_3 has 6, S_4 has 12, V_4 has 2, Q_8 has 4, Z/4 x Z/6 has 12"
+      - "torsion elements of the non-zero complex numbers (the roots of unity) and of R/Z (the classes of rationals)"
+      - "the glide reflections (x, y) -> (x + 1, -y) and (x, y) -> (x + 1, 1 - y): different, with the same square, in a torsion-free group (see grp.zoo.euclidean-plane)"
+    exercise_themes:
+      - "compute |ab| for commuting a, b in Z/n, Z/m x Z/n and (Z/n)^x and compare with lcm(m, n) and lcm(m, n)/gcd(m, n)"
+      - "prove the coprime-orders theorem in three ways"
+      - "find the step that needs ab = ba in each proof, and a pair in S_3 for which the conclusion fails"
+      - "factor an element of order 12, 30 or 360 into commuting factors of prime power order, as explicit powers"
+      - "build an element of order lcm(m, n) from commuting a, b; for example orders 4 and 6, orders 12 and 18"
+      - "compute the exponent of the standard small groups; in an abelian group some element has order equal to the exponent (see grp.abelian.exponent)"
+      - "find the torsion elements of the non-zero complex numbers, the non-zero reals, Q/Z, R/Z, GL_2(Z), Z x Z/n; give torsion-free and mixed groups"
+      - "in an abelian group the torsion elements form a subgroup (see grp.abelian.torsion-subgroup); example hunt for a non-abelian group where they do not"
+      - "true or false: |ab| = |a||b|; in an abelian group |ab| divides lcm(|a|, |b|); commuting a, b of coprime orders generate a cyclic group"
+      - "the order of a pair (a, b) in a product is the lcm of the orders (needs grp.products.direct-product); Z/m x Z/n is cyclic iff gcd(m, n) = 1 (grp.products.crt)"
+      - "an abelian group of order pq, with p and q distinct primes, is cyclic (needs grp.actions.cauchy or a counting argument)"
+      - "build a generator of (Z/p)^x from elements of prime power orders, for p = 13, 31, 41"
+      - "disjoint cycles commute and their product has order the lcm of the lengths, even when the lengths are not coprime: explain by the middle statement (needs grp.permutations.cycle-decomposition)"
+      - "explore: in which of the small groups do every two elements of coprime orders commute (see grp.nilpotent.finite-characterisation)"
+      - "in a torsion-free abelian group x^n = y^n implies x = y; example hunt (hard) for a torsion-free group with x^2 = y^2 and x != y"
+      - "find the flaw in an argument that the torsion elements of any group are closed under products"
+    techniques: [tech.bezout-on-exponents, tech.compute-order-as-lcm, tech.squeeze-by-coprime-divisibility, tech.argue-one-prime-at-a-time, tech.drop-a-hypothesis]
+
+  - slug: cyclic-by-counting
+    title: Recognising cyclic groups by counting solutions of x^d = e
+    hard: true
+    assumes: [grp.foundations.totient-sum, grp.foundations.elements-of-order-d-in-cyclic, grp.foundations.elements-of-order-d-multiple-of-phi, grp.foundations.order-divides-group-order, grp.foundations.subgroups-of-cyclic, grp.foundations.order-of-cyclic-group, grp.foundations.element-of-lcm-order, grp.foundations.units-mod-n, grp.foundations.integers-mod-n]
+    pair: "The equation x^2 = 1 among the units mod 7, with two solutions, and among the units mod 8, with four: the first group is cyclic and the second is not, and over a field a polynomial of degree 2 cannot have four roots"
+    statements:
+      - {id: grp.foundations.at-most-phi-elements-of-order-d, kind: theorem, gist: "if x^d = e has at most d solutions in a group, the group has either no element of order d or exactly phi(d) of them"}
+      - {id: grp.foundations.cyclic-by-counting, kind: theorem, gist: "a finite group in which x^d = e has at most d solutions for every d dividing its order is cyclic"}
+      - {id: grp.foundations.cyclic-iff-unique-subgroups, kind: theorem, gist: "a finite group is cyclic iff it has at most one subgroup of each order, iff it has at most one cyclic subgroup of each order"}
+      - {id: grp.foundations.primitive-root-mod-p, kind: theorem, gist: "for a prime p the unit group (Z/p)^x is cyclic of order p - 1"}
+    proofs:
+      - {of: grp.foundations.at-most-phi-elements-of-order-d, slug: proof-solutions-fill-one-cyclic-subgroup, idea: "the d powers of one element of order d are already d solutions, so every element of order d is among them, and phi(d) of them have order d"}
+      - {of: grp.foundations.cyclic-by-counting, slug: proof-squeeze-against-the-totient-sum, idea: "n is the sum over d dividing n of the number of elements of order d, each at most phi(d), and the phi(d) sum to n; so every term is phi(d), in particular the one for d = n"}
+      - {of: grp.foundations.cyclic-iff-unique-subgroups, slug: proof-count-elements-by-cyclic-subgroup, idea: "at most one cyclic subgroup of order d means at most phi(d) elements of order d; squeeze as before"}
+      - {of: grp.foundations.primitive-root-mod-p, slug: proof-root-bound-then-count, idea: "a polynomial of degree d has at most d roots mod p, because Z/p has no zero divisors; so x^d = 1 has at most d solutions and the counting theorem applies"}
+      - {of: grp.foundations.primitive-root-mod-p, slug: proof-element-of-maximal-order, idea: "in an abelian group the largest order m of an element is a multiple of every order, so all p - 1 units are roots of x^m - 1 and p - 1 <= m"}
+    false_statements:
+      - {id: grp.foundations.false-units-mod-n-cyclic, gist: "the unit group mod n is cyclic for every n", witness: "n = 8, the smallest: x^2 = 1 has four solutions 1, 3, 5, 7, since Z/8 is not a field"}
+      - {id: grp.foundations.false-prime-exponents-suffice, gist: "a finite group in which x^p = e has at most p solutions for every prime p is cyclic", witness: "Q_8, the smallest: x^2 = e has two solutions, but x^4 = e has eight"}
+      - {id: grp.foundations.false-finite-subgroup-of-division-ring, gist: "a finite multiplicative subgroup of a division ring is cyclic", witness: "Q_8 inside the quaternions, where x^2 + 1 has more than two roots"}
+      - {id: grp.foundations.false-counting-criterion-infinite, gist: "a group in which x^d = e has at most d solutions for every d is cyclic", witness: "Q/Z, where x^d = e has exactly d solutions for every d; also Q, where it has one"}
+    examples:
+      - "solutions of x^d = 1 in (Z/7)^x, (Z/8)^x, (Z/15)^x, counted for each d"
+      - "the units of the field with 9 elements, written as a + bi with i^2 = -1 over F_3: a generator, of order 8"
+      - "generators of (Z/p)^x for p = 7, 11, 13, 17, 19, 23, with the test g^((p-1)/q) != 1 for each prime q dividing p - 1"
+      - "Q_8 in the quaternions: six square roots of -1"
+    exercise_themes:
+      - "count the solutions of x^d = 1 in (Z/n)^x for small n and decide from the counts whether the group is cyclic"
+      - "find a generator of (Z/p)^x for given primes p, and then all of them"
+      - "prove that there are 0 or phi(d) elements of order d under the hypothesis; prove the counting theorem from shuffled lines"
+      - "the two proofs for Z/p work word for word in any field (grp.abelian.finite-subgroup-of-field-cyclic): apply them to explicit fields with 4, 8 and 9 elements and to finite subgroups of the non-zero complex and real numbers"
+      - "a finite group with at most one subgroup of each order is cyclic"
+      - "find the step of the field argument that fails in the quaternions"
+      - "the number of solutions of x^2 = 1 mod n for n = 8, 12, 15, 24, and in general (needs grp.products.crt)"
+      - "Wilson's theorem from a generator of (Z/p)^x; the squares mod p are half of the units; -1 is a square mod p iff p = 1 mod 4"
+      - "the number of solutions of x^d = 1 mod p is gcd(d, p - 1); k-th power residues"
+      - "a table of discrete logarithms mod 13 and its use to solve x^5 = 7 mod 13"
+      - "true or false: the hypothesis for prime d suffices; the hypothesis for d dividing the order suffices; a cyclic group of order n has exactly gcd(d, n) solutions of x^d = e"
+      - "the infinite case: Q/Z is not cyclic although x^d = e has exactly d solutions; every finite subgroup of Q/Z and of the circle group is cyclic"
+      - "for a prime p and d dividing p - 1 there is an element of order d mod p; the order of 2 mod p for small p"
+      - "explore: lift a generator of (Z/p)^x to one of (Z/p^2)^x; when does g fail and g + p succeed (see grp.homs.aut-of-cyclic)"
+      - "a finite abelian group in which x^p = e has at most p solutions for every prime p is cyclic (needs grp.abelian.primary-decomposition); why Q_8 is not a counterexample to this"
+      - "a group of order 15 is cyclic: with at most one subgroup of order 3 and of order 5 from later theorems, finish by counting (needs grp.sylow.counting)"
+      - "find the flaw in a proof that applies the root bound for polynomials over Z/8"
+    techniques: [tech.count-elements-by-order, tech.squeeze-a-sum, tech.polynomial-root-bound, tech.choose-an-extremal-object, tech.partition-and-compare-sizes, tech.test-against-infinite-groups]
+
+  - slug: mixed-sheet
+    title: Mixed sheet on groups, subgroups and cyclic groups
+    hard: false
+    assumes: [grp.foundations.even-order-involution, grp.foundations.exponent-two-abelian, grp.foundations.generated-by-commuting, grp.foundations.subgroups-of-infinite-cyclic, grp.foundations.primitive-root-mod-p, grp.foundations.units-mod-n, grp.foundations.cyclic-classification]
+    pair: "No pair: a mixed sheet draws on the whole cluster and has no single phenomenon to set side by side."
+    statements:
+      - {id: grp.foundations.product-of-all-elements, kind: theorem, gist: "in a finite abelian group the product of all elements is the unique element of order 2 if there is exactly one, and e otherwise"}
+      - {id: grp.foundations.wilson-theorem, kind: theorem, gist: "for a prime p, (p - 1)! = -1 mod p"}
+      - {id: grp.foundations.exponent-two-order, kind: theorem, gist: "a finite group in which every square is e has order 2^k, and its elements are uniquely the products of subsets of k suitable generators"}
+      - {id: grp.foundations.infinite-cyclic-by-subgroups, kind: theorem, gist: "an infinite group is cyclic iff it is isomorphic to each of its non-trivial subgroups"}
+    proofs:
+      - {of: grp.foundations.product-of-all-elements, slug: proof-pair-with-inverse-then-pair-by-translation, idea: "elements that are not their own inverse cancel in pairs; the rest form a subgroup T, and multiplying by an element a of order 2 pairs T off into |T|/2 pairs of product a, for every choice of a"}
+      - {of: grp.foundations.wilson-theorem, slug: proof-pair-residues-with-inverses, idea: "apply the product theorem to (Z/p)^x, whose only element of order 2 is -1"}
+      - {of: grp.foundations.wilson-theorem, slug: proof-powers-of-a-generator, idea: "the product of all powers of a generator g is g to the sum 0 + 1 + ... + (p - 2), which is an odd power of g^((p-1)/2) = -1 when p is odd"}
+      - {of: grp.foundations.exponent-two-order, slug: proof-each-new-generator-doubles, idea: "the group is abelian; adjoining an element a outside a subgroup H gives the subgroup H union aH of twice the size"}
+      - {of: grp.foundations.infinite-cyclic-by-subgroups, slug: proof-look-at-one-cyclic-subgroup, idea: "the subgroup generated by any non-identity element is cyclic and isomorphic to the whole group; the converse is the description of the subgroups of Z"}
+    false_statements:
+      - {id: grp.foundations.false-wilson-for-composite, gist: "(n - 1)! = -1 mod n for every n >= 2", witness: "n = 4: 3! = 6 = 2 mod 4; the congruence holds exactly for primes"}
+      - {id: grp.foundations.false-exponent-three-abelian, gist: "a group in which every cube is e is abelian", witness: "the group of upper unitriangular 3 by 3 matrices over F_3, of order 27; no smaller group is a witness"}
+      - {id: grp.foundations.false-exponent-four-abelian, gist: "a group in which every fourth power is e is abelian", witness: "D_4 and Q_8, of order 8, the smallest possible"}
+    examples:
+      - "the product of all elements of Z/6, of V_4, of (Z/8)^x, of (Z/7)^x"
+      - "a group of order 8 with every square trivial, built by adjoining three generators one at a time"
+      - "S_3: the product of all six elements depends on the order of the factors"
+    exercise_themes:
+      - "identify a group from its table: find the identity, the orders, whether it is abelian, cyclic, and which familiar group it is"
+      - "true or false, twenty short statements across the cluster, each with a proof or a smallest witness"
+      - "example hunts: an infinite group with every element of finite order; a non-cyclic group with all proper subgroups cyclic; a group with exactly five subgroups; a non-abelian group with (ab)^3 = a^3 b^3 for all a, b"
+      - "the product of all elements of a finite abelian group; Wilson's theorem and its converse"
+      - "a finite group with every square trivial has order a power of 2; describe it completely"
+      - "a group in which every element other than e has order 2 and which has more than two elements contains a copy of V_4"
+      - "solve x^k = a in a cyclic group of order n: when solvable and how many solutions; apply to congruences x^k = a mod p"
+      - "if G is cyclic of order n and d divides n, count the pairs (x, y) with xy of order d"
+      - "in a finite group every element is a square iff the order of the group is odd; what replaces this for cubes"
+      - "an abelian group generated by elements of orders 4 and 6: the possible orders of the group and of its elements"
+      - "order the lines of a proof that a finite group with at most one subgroup of each order is cyclic"
+      - "find the flaw: three short proofs, one each misusing cancellation, the order of a product, and the subgroup test"
+      - "explore: the sequence a^n b^n (ab)^-n in S_3 and in D_4 as n varies; for which n is it always e"
+      - "needs later material: groups of order up to 7 (grp.classification.order-up-to-7): which steps are available now and which need Lagrange"
+      - "needs later material: restate five results of this cluster in the language of homomorphisms (the exponent map, transport of structure, conjugation, translations, inversion) and say which become shorter (grp.homs.first-isomorphism)"
+      - "needs later material: the group of rotations of a cube contains elements of orders 1, 2, 3, 4; count them and compare with the divisors of 24 (grp.actions.orbit-stabiliser)"
+      - "the subgroups of Z x Z generated by one element; which pairs generate; a subgroup that is not a product of subgroups of the factors"
+      - "explore: for which n is every group of order n cyclic, by experiment for n up to 15 using the tools of this cluster and a table of small groups"
+    techniques: [tech.pair-off-with-an-involution, tech.act-on-itself-by-translation, tech.exponent-map, tech.distinguish-by-an-invariant, tech.count-elements-by-order, tech.expand-and-cancel, tech.search-the-small-groups-first]
+
+cross_links:
+  - {from: grp.foundations.order-divides-group-order, rel: specialises, to: grp.cosets.lagrange, reason: "It is Lagrange's theorem for the subgroup generated by g: the cycles of x -> g x are the right cosets of that subgroup."}
+  - {from: grp.foundations.cyclic-classification, rel: specialises, to: grp.homs.first-isomorphism, reason: "k -> g^k is a surjective homomorphism from Z onto the group with kernel nZ or 0."}
+  - {from: grp.foundations.isomorphic-groups, rel: specialises, to: grp.homs.homomorphism, reason: "An isomorphism is a bijective homomorphism; grp.homs treats the notion in full."}
+  - {from: grp.foundations.latin-square, rel: illuminates, to: grp.permutations.cayley, reason: "Each row of the table is the permutation x -> a x; Cayley's theorem is the statement that a -> (row a) respects products."}
+  - {from: grp.foundations.even-order-involution, rel: specialises, to: grp.actions.cauchy, reason: "It is Cauchy's theorem for p = 2; the pairing with inverses is the case p = 2 of the count of p-tuples with product e."}
+  - {from: grp.foundations.exponent-two-abelian, rel: illuminates, to: grp.pgroups.elementary-abelian, reason: "A group of exponent 2 is abelian and so is a vector space over F_2; the doubling argument chooses a basis."}
+  - {from: grp.foundations.subgroups-of-cyclic, rel: specialises, to: grp.abelian.converse-of-lagrange, reason: "A cyclic group has a subgroup of every order dividing its order, the simplest case of the converse of Lagrange for abelian groups."}
+  - {from: grp.foundations.subgroups-of-cyclic, rel: contrasts-with, to: grp.permutations.a4-no-subgroup-of-order-6, reason: "In a cyclic group every divisor of the order is the order of a subgroup; in A_4 the divisor 6 is not."}
+  - {from: grp.foundations.cyclic-iff-unique-subgroups, rel: contrasts-with, to: grp.pgroups.unique-subgroup-of-order-p, reason: "Uniqueness for every order forces cyclic; uniqueness for order p alone allows the generalised quaternion groups."}
+  - {from: grp.foundations.commuting-coprime-orders, rel: same-idea-as, to: grp.products.crt, reason: "In Z/m x Z/n the element (1, 1) is the product of commuting elements of orders m and n, so it has order mn when gcd(m, n) = 1."}
+  - {from: grp.abelian.exponent, rel: uses, to: grp.foundations.element-of-lcm-order, reason: "An element of maximal order in a finite abelian group has order divisible by every other order, by the lcm construction."}
+  - {from: grp.abelian.torsion-subgroup, rel: uses, to: grp.foundations.order-of-commuting-product, reason: "The product of commuting elements of finite order has finite order, which is closure of the torsion elements of an abelian group."}
+  - {from: grp.foundations.torsion, rel: contrasts-with, to: grp.zoo.infinite-dihedral, reason: "In the infinite dihedral group two elements of order 2 have product of infinite order, so the torsion elements are not a subgroup."}
+  - {from: grp.homs.aut-of-cyclic, rel: uses, to: grp.foundations.units-mod-n, reason: "The automorphisms of Z/n are the maps x -> kx with k a unit mod n."}
+  - {from: grp.sylow.order-pq, rel: uses, to: grp.foundations.primitive-root-mod-p, reason: "The unit group mod q is cyclic, so it has exactly one subgroup of order p when p divides q - 1; this makes the non-abelian group of order pq unique."}
+  - {from: grp.foundations.false-finite-subgroup-of-division-ring, rel: uses, to: grp.zoo.q8, reason: "Q_8 is a finite multiplicative subgroup of the quaternions and is not cyclic; the root bound needs commutativity."}
+  - {from: grp.foundations.join-of-subgroups, rel: uses, to: grp.order.subgroup-lattice, reason: "The join is the least upper bound in the complete lattice of subgroups; grp.order states the lattice once, and the lesson on the lattice of subgroups here computes it for particular groups."}
+  - {from: grp.foundations.lattice-of-z, rel: illuminates, to: grp.homs.correspondence, reason: "The subgroups of Z containing nZ are the dZ with d dividing n, which is the lattice of Z/n; in general the lattice of G/N is the part of the lattice of G above N."}
+  - {from: grp.foundations.finitely-generated-has-maximal, rel: uses, to: grp.order.zorn, reason: "The proof applies Zorn's lemma to the proper subgroups containing a given one; finite generation makes unions of chains proper."}
+  - {from: grp.foundations.generating-set, rel: illuminates, to: grp.free.finitely-generated-group, reason: "Only the definition is given here; grp.free treats finitely generated groups, including one with a subgroup that is not finitely generated."}
+  - {from: grp.abelian.finite-subgroup-of-field-cyclic, rel: uses, to: grp.foundations.cyclic-by-counting, reason: "In a field x^d - 1 has at most d roots, so a finite group of units satisfies the counting hypothesis."}
+  - {from: grp.abelian.finite-subgroup-of-field-cyclic, rel: generalises, to: grp.foundations.primitive-root-mod-p, reason: "The unit group mod p is the case of the field Z/p."}
+  - {from: grp.foundations.units-mod-n, rel: illuminates, to: grp.zoo.units-mod-n, reason: "The unit groups are defined here; their structure and the list of n for which they are cyclic are in the zoo."}
+  - {from: grp.foundations.integers-mod-n, rel: uses, to: grp.order.well-defined-map, reason: "Addition of residue classes is a rule on representatives that has to be checked on classes."}
+  - {from: grp.foundations.false-lattice-distributive, rel: contrasts-with, to: grp.cosets.dedekind-law, reason: "Distributivity fails already in V_4, but the weaker modular identity holds whenever the subgroups involved permute."}
+  - {from: grp.foundations.maximal-subgroup, rel: illuminates, to: grp.nilpotent.frattini-subgroup, reason: "The Frattini subgroup is the intersection of the maximal subgroups; the non-generators of the generated-subgroup lesson are its elements."}
+  - {from: grp.foundations.q-no-maximal-subgroup, rel: specialises, to: grp.abelian.divisible-group, reason: "The proof uses only that every element of Q can be divided by every non-zero integer."}
+  - {from: grp.foundations.unique-involution-central, rel: illuminates, to: grp.cosets.centre, reason: "A conjugate of an element has the same order, so a unique element of a given order lies in the centre."}
+  - {from: grp.foundations.conjugate-power, rel: specialises, to: grp.homs.inner-automorphisms, reason: "Conjugation by g is an automorphism, and automorphisms commute with taking powers."}
+  - {from: grp.foundations.cube-law, rel: contrasts-with, to: grp.zoo.heisenberg-p, reason: "The Heisenberg group over F_3 has exponent 3, so cubing respects products there although the group is not abelian."}
+  - {from: grp.foundations.generated-subgroup, rel: illuminates, to: grp.free.every-group-a-quotient, reason: "The description by words says that a generating set gives a surjection from the free group on it."}
+  - {from: grp.foundations.transport-of-structure, rel: same-idea-as, to: grp.foundations.isomorphic-groups, reason: "Transport along a bijection is the construction of a group isomorphic to a given one on a prescribed set."}
+  - {from: grp.foundations.finite-cancellative-semigroup, rel: same-idea-as, to: grp.foundations.finite-subgroup-test, reason: "Both rest on an injective translation of a finite set being surjective, or equally on a power of a being its inverse."}
+  - {from: grp.foundations.order-of-power, rel: illuminates, to: grp.permutations.order-from-cycle-type, reason: "The k-th power of an n-cycle has gcd(n, k) cycles of length n / gcd(n, k), matching |g^k| = n / gcd(n, k)."}
+  - {from: grp.foundations.wilson-theorem, rel: specialises, to: grp.foundations.product-of-all-elements, reason: "It is the product theorem for the unit group mod p, whose only element of order 2 is -1."}
+  - {from: grp.foundations.union-of-two-subgroups, rel: same-idea-as, to: grp.cosets.index-two-normal, reason: "Both pick an element outside a subgroup and ask where a product must lie."}

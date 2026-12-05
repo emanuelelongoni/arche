@@ -30,7 +30,7 @@ Test lessons of the cluster `grp.pgroups`, written to the blueprint `lessons/blu
 | 01 centre | 17 | 14 (two rounds) | 0 | 0 |
 | 02 order-p-squared | 17 | 16 (two rounds) | 0 | 0 |
 | 03 normal-meets-centre | 18 | 14 (two rounds) | 0 | 0 |
-| 04 subgroups-of-every-order | 17 | 10 | 0 | 0 |
+| 04 subgroups-of-every-order | 17 | 15 (two rounds) | 0 | 0 |
 | 05 normalisers-grow | 17 | 14 (two rounds) | 0 | 0 |
 | 06 elementary-abelian | 19 | 11 (round 1) | 0 | 0 |
 | 07 frattini-and-burnside-basis | not written | | | |

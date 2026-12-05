@@ -27,8 +27,8 @@ The cluster session for `grp.free` writes these lessons. Its plan is `lessons/bl
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01-words-and-relations | not written | | | |
-| 02-finitely-generated-groups | not written | | | |
+| 01-words-and-relations | 19 | 25 | 0 | 0 |
+| 02-finitely-generated-groups | 16 | 22 | 0 | 0 |
 | 03-reduced-words | not written | | | |
 | 04-free-group | not written | | | |
 | 05-cyclic-reduction | not written | | | |
@@ -48,3 +48,5 @@ The cluster session for `grp.free` writes these lessons. Its plan is `lessons/bl
 
 - The blueprint was not on the branch when the session started, and a planning agent began a plan of its own. The blueprint arrived before any lesson was written, so the route above is the blueprint's and the session's own plan was dropped.
 - The brief asked for the stronger model on lessons marked `hard: true` and for every attack. That model's allowance was exhausted for the whole working window, so writers, attackers and fixers all ran on the session's own model. Every attacker was a fresh agent given only the lesson file.
+- Second run (5 December 2026): no lesson had been pushed in the first run, so the route starts again at lesson 01. Every writer, attacker and fixer is a fresh subagent on the one model named for the run; each attacker is given only the lesson file. Lessons go through the loop two at a time.
+- `coverage.yaml` maps each item of the session's private must-cover list to the units that cover it, and is updated with every lesson.

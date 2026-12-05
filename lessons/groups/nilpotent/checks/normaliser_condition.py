@@ -252,6 +252,11 @@ Z = D8.upper_series()
 assert [len(z) for z in Z] == [1, 2, 4, 16] and D8.nilpotency_class() == 3
 assert Z[1] == D8.gen([rp(4)]) and Z[2] == D8.gen([rp(2)])
 assert N1 == D8.gen(list(H) + list(Z[1])) and N2 == D8.gen(list(H) + list(Z[2]))
+assert D8.comm(s, rp(2)) == rp(4) and D8.centre() == D8.gen([rp(4)])
+assert len(D8.gen([s, rp(2)])) == 8 and D8.is_normal(N2)
+for j in range(8):                                                      # the formulas (*)
+    assert D8.conj(s, rp(j)) == D8.mul(rp(-2 * j), s) and D8.conj(s, D8.mul(rp(j), s)) == D8.mul(rp(2 * j), s)
+assert {S3.prod(g, t12, S3.inv(g)) for g in S3.elts} == {perm_from_cycles(c, 3) for c in ([[0, 1]], [[0, 2]], [[1, 2]])}
 H3 = S3.gen([t12])
 assert S3.normaliser(H3) == H3 and len(H3) == 2
 assert S3.centre() == frozenset([S3.e])
@@ -281,6 +286,13 @@ for name, G in (("Q8", Q8), ("D4", D4), ("C4xC2", C4xC2)):
     assert len(Ms) == 3, name
     assert all(len(M) == 4 and G.is_normal(M) and derived <= M for M in Ms), name
     assert len(derived) == (1 if name == "C4xC2" else 2), name
+    # for Q_8 and D_4, G/G' has order 4 and is not cyclic (every element squares into G')
+    if name != "C4xC2":
+        assert G.order // len(derived) == 4 and all(G.mul(x, x) in derived for x in G.elts), name
+    # the maximal subgroups are exactly the subgroups of index 2 containing G'
+    assert set(Ms) == {K for K in G.subgroups() if 2 * len(K) == 8 and derived <= K}, name
+assert len(C8.maximal_subgroups()) == 1 and len(C2cubed.maximal_subgroups()) == 7
+assert C8.maximal_subgroups()[0] == C8.gen([C8.power(perm_from_cycles([list(range(8))], 8), 2)])
 assert set(Q8.maximal_subgroups()) == {Q8.gen([qi]), Q8.gen([qj]), Q8.gen([qk])}
 assert set(D4.maximal_subgroups()) == {D4.gen([r4]), D4.gen([rr(2), s4]), D4.gen([rr(2), D4.mul(r4, s4)])}
 a4, b2 = perm_from_cycles([[0, 1, 2, 3]], 6), perm_from_cycles([[4, 5]], 6)
@@ -300,6 +312,8 @@ def maximal_abelian(G, subs):
 
 
 # --- grp.nilpotent.eg-maximal-abelian-normal-in-d4-and-q8 ---------------------------
+abn_D4 = [A for A in subs_D4 if D4.is_abelian(A) and D4.is_normal(A)]
+assert sorted(len(A) for A in abn_D4) == [1, 2, 4, 4, 4] and D4.gen([rr(2)]) in abn_D4
 man = maximal_abelian_normal(D4, subs_D4)
 assert set(man) == {D4.gen([r4]), D4.gen([rr(2), s4]), D4.gen([rr(2), D4.mul(r4, s4)])}
 assert all(D4.centraliser(A) == A for A in man)
@@ -331,6 +345,13 @@ for p in (2, 3, 5):
         assert {A for A in subs_U if len(A) == p * p} == order_p2
 done("grp.nilpotent.eg-maximal-abelian-normal-in-heisenberg (instances p = 2, 3, 5 only)")
 
+# --- grp.nilpotent.abelian-normal-self-centralising.proof-central-element-of-the-quotient (one remark only) ---
+# the automorphisms of C_3 x C_3 = F_3^2 mapping the line spanned by e_1 to itself number 12 > 3
+GL23 = [((a, b), (c, d)) for a in range(3) for b in range(3) for c in range(3) for d in range(3)
+        if (a * d - b * c) % 3]
+assert len(GL23) == 48 and len([m for m in GL23 if m[1][0] == 0]) == 12
+done("grp.nilpotent.abelian-normal-self-centralising.proof-central-element-of-the-quotient (the count 12 in its remark only)")
+
 # --- grp.nilpotent.eg-self-normalising-sylow-subgroups -----------------------------
 P2 = S3.gen([t12])
 assert S3.normaliser(P2) == P2
@@ -341,6 +362,8 @@ assert A4.nilpotency_class() is None and S3.nilpotency_class() is None
 # the Sylow 2-subgroup V_4 of A_4 is normal, so the failure is at the prime 3 only
 V4 = A4.gen([perm_from_cycles([[0, 1], [2, 3]], 4), perm_from_cycles([[0, 2], [1, 3]], 4)])
 assert len(V4) == 4 and A4.is_normal(V4)
+sylow3 = {K for K in A4.subgroups() if len(K) == 3}
+assert len(sylow3) == 4 and A4.order // len(A4.normaliser(P3)) == 4
 done("grp.nilpotent.eg-self-normalising-sylow-subgroups")
 
 # --- grp.nilpotent.eg-s4-maximal-subgroup-of-index-four ----------------------------
@@ -350,7 +373,24 @@ subs_S4 = S4.subgroups()
 assert [K for K in subs_S4 if stab3 < K] == [S4.elts]
 assert not S4.is_normal(stab3) and S4.normaliser(stab3) == stab3
 assert [len(K) for K in subs_S4 if len(K) == 12] == [12]                # A_4 is the only subgroup of order 12
+assert all(perm_from_cycles([[0, 1]], 4) not in K for K in subs_S4 if len(K) == 12)
 assert S4.nilpotency_class() is None
+# the third conclusion fails too: S_4' = A_4, of order 12, is not inside the subgroup of order 6
+S4p = S4.comm_sub(S4.elts, S4.elts)
+assert S4p == frozenset(g for g in S4.elts if g in A4.elts) and len(S4p) == 12 and not S4p <= stab3
+assert S4.comm(perm_from_cycles([[0, 1]], 4), perm_from_cycles([[0, 2]], 4)) == perm_from_cycles([[0, 1, 2]], 4)
+three_cycles = {g for g in S4.elts if sum(g[i] != i for i in range(4)) == 3}
+assert len(three_cycles) == 8 and S4.normal_closure([perm_from_cycles([[0, 1, 2]], 4)], S4.elts) >= frozenset(three_cycles)
+assert S4.gen(list(three_cycles)) == S4p
+# the subgroup of order 12 contains every square, and each 3-cycle is the square of its inverse
+K12 = [K for K in subs_S4 if len(K) == 12][0]
+assert K12 == S4p and all(S4.mul(g, g) in K12 for g in S4.elts)
+assert all(S4.mul(S4.inv(t), S4.inv(t)) == t for t in three_cycles)
+# conjugation by (3 4) sends the stabiliser of 4 to the stabiliser of 3, which contains (1 4) and T does not
+t34 = perm_from_cycles([[2, 3]], 4)
+stab_of_3 = frozenset(g for g in S4.elts if g[2] == 2)
+assert frozenset(S4.conj(h, t34) for h in stab3) == stab_of_3 != stab3
+assert perm_from_cycles([[0, 3]], 4) in stab_of_3 and perm_from_cycles([[0, 3]], 4) not in stab3
 done("grp.nilpotent.eg-s4-maximal-subgroup-of-index-four")
 
 # --- grp.nilpotent.false-subgroups-of-nilpotent-normal ------------------------------
@@ -391,11 +431,19 @@ for G in ORDER_EIGHT.values():
     sg = G.subgroups()
     assert all(G.is_normal(B) for B in maximal_abelian(G, sg))
     if not G.is_abelian(G.elts):
+        assert len(G.centre()) == 2 and all(G.centre() <= B for B in maximal_abelian(G, sg))
         assert all(len(B) == 4 for B in maximal_abelian(G, sg))
 done("grp.nilpotent.false-maximal-abelian-subgroup-normal")
 
 # --- grp.nilpotent.false-supplement-of-derived-without-nilpotent ---------------------
 assert S3.gen(list(H3) + list(A3)) == S3.elts and H3 != S3.elts
+assert S3.comm_sub(S3.elts, S3.elts) == A3 and S3.comm_sub(A3, S3.elts) == A3       # gamma_2 = gamma_3 = A_3
+assert S3.normal_closure(H3, S3.elts) == S3.elts
+transpositions = {perm_from_cycles(c, 3) for c in ([[0, 1]], [[0, 2]], [[1, 2]])}
+assert {S3.conj(t12, g) for g in S3.elts} == transpositions
+proper_normal = [K for K in S3.subgroups() if S3.is_normal(K) and K != S3.elts]
+assert sorted(proper_normal, key=len) == [frozenset([S3.e]), A3] and all(not (K & transpositions) for K in proper_normal)
+assert S3.defect(H3) is None
 done("grp.nilpotent.false-supplement-of-derived-without-nilpotent")
 
 # --- grp.nilpotent.false-powers-without-subnormality ---------------------------------
@@ -424,16 +472,47 @@ for k in range(0, m):
 assert all(Dm.mul(Dm.mul(Dm.power(R, i), T), Dm.mul(Dm.power(R, i), T)) == Dm.e for i in range(2 ** m))
 done("grp.nilpotent.false-normaliser-condition-implies-nilpotent (finite shadows in D_32 only)")
 
+# --- grp.nilpotent.false-maximal-abelian-normal-self-centralising-in-any-group ---------
+A5 = perm_group([perm_from_cycles([[0, 1, 2]], 5), perm_from_cycles([[0, 1, 2, 3, 4]], 5)], 5)
+assert A5.order == 60
+# A_5 is simple: the normal closure of every non-identity element is A_5
+assert all(A5.normal_closure([x], A5.elts) == A5.elts for x in A5.elts if x != A5.e)
+assert A5.centraliser([A5.e]) == A5.elts
+assert A5.centre() == frozenset([A5.e])
+# SL_2(F_3): order 24, centre {I, -I}; normal subgroups 1, Z, Q_8, G
+sl_gens = [((1, 1), (0, 1)), ((1, 0), (1, 1))]
+SL = mat_group(sl_gens, 3, 2)
+assert SL.order == 24 and all((m[0][0] * m[1][1] - m[0][1] * m[1][0]) % 3 == 1 for m in SL.elts)
+ZSL = SL.centre()
+assert ZSL == frozenset([((1, 0), (0, 1)), ((2, 0), (0, 2))])
+subs_SL = SL.subgroups()
+normal_SL = [K for K in subs_SL if SL.is_normal(K)]
+assert sorted(len(K) for K in normal_SL) == [1, 2, 8, 24]
+Q8_in_SL = [K for K in normal_SL if len(K) == 8][0]
+assert not SL.is_abelian(Q8_in_SL)
+assert maximal_abelian_normal(SL, subs_SL) == [ZSL] and SL.centraliser(ZSL) == SL.elts
+# the quotient SL/Z has trivial centre (it is A_4): no element outside Z is central modulo Z
+assert all(any(SL.comm(x, g) not in ZSL for g in SL.elts) for x in SL.elts if x not in ZSL)
+done("grp.nilpotent.false-maximal-abelian-normal-self-centralising-in-any-group")
+
 # ---------------------------------------------------------------------------
+# Exercises
+
 # --- x.grp.nilpotent.normaliser-condition.01 ----------------------------------------
-assert all(Q8.is_normal(K) for K in subs_Q8) and len(subs_Q8) == 6
-assert all(Q8.defect(K) <= 1 for K in subs_Q8)
-assert all(Q8.tower(K) in ([len(K), 8], [8]) for K in subs_Q8)
+subs_Q8 = Q8.subgroups()
+assert len(subs_Q8) == 6 and all(Q8.is_normal(K) for K in subs_Q8)
+assert all(Q8.normaliser(K) == Q8.elts for K in subs_Q8)
+assert set(subs_Q8) == {frozenset([Q8.e]), Q8.gen([minus]), Q8.gen([qi]), Q8.gen([qj]), Q8.gen([qk]), Q8.elts}
+assert Q8.centre() == Q8.gen([minus])
 z = perm_from_cycles([[0, 1], [2, 3]], 4)
 Hz = A4.gen([z])
 assert A4.normaliser(Hz) == V4 and A4.tower(Hz) == [2, 4, 12] and A4.defect(Hz) == 2
+c123 = perm_from_cycles([[0, 1, 2]], 4)
+inv123 = A4.inv(c123)
+assert compose(compose(c123, z), inv123) == perm_from_cycles([[1, 2], [0, 3]], 4)       # (2 3)(1 4)
 assert A4.tower(P3) == [3, "stuck"] and A4.defect(P3) is None
 assert A4.normal_closure(P3, A4.elts) == A4.elts
+assert sorted(len(K) for K in A4.subgroups() if A4.is_normal(K)) == [1, 4, 12]
 done("x.grp.nilpotent.normaliser-condition.01")
 
 # --- x.grp.nilpotent.normaliser-condition.02 ----------------------------------------
@@ -447,136 +526,291 @@ defect2 = {K for K in subs_D8 if D8.defect(K) == 2}
 assert defect2 == {D8.gen([D8.mul(rp(i), s), rp(4)]) for i in range(4)}
 normal8 = {K for K in subs_D8 if len(K) == 8}
 assert normal8 == {D8.gen([r]), D8.gen([rp(2), s]), D8.gen([rp(2), D8.mul(r, s)])}
-# for every subgroup the tower length equals the defect in D_8
+for i in range(8):
+    ris = D8.mul(rp(i), s)
+    assert D8.normaliser(D8.gen([ris])) == D8.gen([rp(4), ris])
+    assert D8.normaliser(D8.gen([rp(4), ris])) == D8.gen([rp(2), ris])
+    for j in range(8):
+        assert D8.conj(ris, rp(j)) == D8.mul(rp(i - 2 * j), s)
+        assert D8.conj(ris, D8.mul(rp(j), s)) == D8.mul(rp(2 * j - i), s)
+    K1 = D8.normal_closure([ris], D8.elts)
+    K2 = D8.normal_closure([ris], K1)
+    assert K1 == D8.gen([rp(2), ris]) and K2 == D8.gen([rp(4), ris])
+    assert D8.normal_closure([ris], K2) == D8.gen([ris])
 assert all(len(D8.tower(K)) - 1 == D8.defect(K) for K in subs_D8)
 assert max(D8.defect(K) for K in subs_D8) == 3 == D8.nilpotency_class()
 done("x.grp.nilpotent.normaliser-condition.02")
 
-# --- x.grp.nilpotent.normaliser-condition.05 ----------------------------------------
-Hf = D8.gen([s, rp(4)])
-assert D8.centre() == D8.gen([rp(4)]) and D8.centre() <= Hf
-assert D8.normaliser(Hf) == D8.gen([s, rp(2)]) and D8.normaliser(Hf) != Hf
-done("x.grp.nilpotent.normaliser-condition.05")
-
-# --- x.grp.nilpotent.normaliser-condition.07 ----------------------------------------
+# --- x.grp.nilpotent.normaliser-condition.03 (parts a, b, d; part c on instances) ----
 Ks = D4.gen([s4, rr(2)])
 assert D4.is_normal(Hs, Ks) and D4.is_normal(Ks) and not D4.is_normal(Hs)          # (a)
-assert S3.power(x13, 3) not in H3                                                   # (b)
+assert D4.conj(s4, r4) == D4.mul(rr(2), s4)
+assert S3.power(x13, 3) == x13 and x13 not in H3 and S3.order // len(H3) == 3       # (b)
 for G in (D4, D8, Q8, C4xC2):                                                       # (c), instances
     for K in G.subgroups():
         if 4 * len(K) == G.order:
             assert all(G.power(x, 4) in K for x in G.elts)
-assert any(4 * len(K) == 16 for K in subs_D8)
-# (c) fails without nilpotency: a subgroup of order 3 in A_4 has index 4 and misses the fourth power of a 3-cycle
-c124 = perm_from_cycles([[0, 1, 3]], 4)
+c124 = perm_from_cycles([[0, 1, 3]], 4)                                             # (d)
 assert A4.order // len(P3) == 4 and A4.power(c124, 4) == c124 and c124 not in P3
-done("x.grp.nilpotent.normaliser-condition.07")
+assert all(len(K) == 3 for K in A4.subgroups() if 4 * len(K) == 12)
+done("x.grp.nilpotent.normaliser-condition.03 (parts a, b, d; part c on instances only)")
 
-# --- x.grp.nilpotent.normaliser-condition.09 ----------------------------------------
+# --- x.grp.nilpotent.normaliser-condition.06 ----------------------------------------
+ZD4 = D4.centre()
+assert ZD4 == D4.gen([rr(2)]) and ZD4 != D4.elts and (ZD4 & D4.centre()) != frozenset([D4.e])
+Hf = D8.gen([s, rp(4)])
+assert D8.centre() == D8.gen([rp(4)]) and D8.centre() <= Hf and Hf != D8.elts
+assert D8.gen(list(Hf) + list(D8.centre())) == Hf
+assert D8.normaliser(Hf) == D8.gen([s, rp(2)]) and D8.normaliser(Hf) != Hf
+done("x.grp.nilpotent.normaliser-condition.06")
+
+# --- x.grp.nilpotent.normaliser-condition.07 ----------------------------------------
 D8p = D8.comm_sub(D8.elts, D8.elts)
 assert D8p == D8.gen([rp(2)]) and D8.order // len(D8p) == 4
 assert all(D8.mul(x, x) in D8p for x in D8.elts)                                    # D_8/D_8' is C_2 x C_2
-assert D8.gen([r, s]) == D8.elts and D8.gen([s, D8.mul(r, s)]) == D8.elts
-# a pair whose images generate G/G' generates G; a pair whose images do not, does not
+assert D8.gen([r, s]) == D8.elts
+def d8_class(x):
+    """0: even rotations, 1: odd rotations, 2: reflections r^(2m) s, 3: reflections r^(2m+1) s."""
+    for i in range(8):
+        if x == rp(i):
+            return i % 2
+        if x == D8.mul(rp(i), s):
+            return 2 + i % 2
 cosets = lambda X: frozenset(frozenset(D8.mul(x, d) for d in D8p) for x in D8.gen(list(X) + list(D8p)))
+pairs = 0
 for a in D8.elts:
     for b in D8.elts:
-        assert (len(cosets([a, b])) == 4) == (D8.gen([a, b]) == D8.elts)
+        gen = D8.gen([a, b]) == D8.elts
+        assert (len(cosets([a, b])) == 4) == gen
+        ca, cb = d8_class(a), d8_class(b)
+        assert gen == (ca != cb and ca != 0 and cb != 0)
+        pairs += 1
+assert pairs == 256
 U4 = unitriangular(4, 2)
 assert U4.order == 64
 U4p = U4.comm_sub(U4.elts, U4.elts)
-assert len(U4p) == 8 and all(U4.mul(x, x) in U4p for x in U4.elts)                  # U/U' is C_2^3
+superdiag = lambda m: (m[0][1], m[1][2], m[2][3])
+assert U4p == frozenset(m for m in U4.elts if superdiag(m) == (0, 0, 0)) and len(U4p) == 8
+for a in U4.elts:                                                                   # superdiagonal map is a homomorphism
+    for b in U4.elts:
+        sa, sb, sab = superdiag(a), superdiag(b), superdiag(U4.mul(a, b))
+        assert sab == tuple((x + y) % 2 for x, y in zip(sa, sb))
 gens3 = [elementary(4, i, i + 1, 2) for i in range(3)]
 assert U4.gen(gens3) == U4.elts
-# no two elements generate U, because two elements cannot generate C_2^3
 assert not any(len(U4.gen(list(U4p) + [a, b])) == 64 for a in U4.elts for b in U4.elts)
+# the marking rule of (b): three elements generate U exactly when their superdiagonals are independent in F_2^3.
+# Checked over all 64^3 triples, generating <a, b> once per pair and then <<a, b>, c>.
+def rank_f2(vs):
+    rows, rank = [int("".join(map(str, v)), 2) for v in vs], 0
+    for bit in (4, 2, 1):
+        piv = next((i for i in range(rank, len(rows)) if rows[i] & bit), None)
+        if piv is None:
+            continue
+        rows[rank], rows[piv] = rows[piv], rows[rank]
+        rows = [r ^ rows[rank] if i != rank and r & bit else r for i, r in enumerate(rows)]
+        rank += 1
+    return rank
+sd_vecs = list(product((0, 1), repeat=3))
+independent = {(u, v, w3): rank_f2([u, v, w3]) == 3 for u in sd_vecs for v in sd_vecs for w3 in sd_vecs}
+U4_list = sorted(U4.elts)
+U4_idx = {m: i for i, m in enumerate(U4_list)}
+U4_table = [[U4_idx[U4.mul(a, b)] for b in U4_list] for a in U4_list]   # multiplication table, by index
+def gen_idx(S):
+    """The subgroup generated by the elements with indices in S, as a frozenset of indices."""
+    H, frontier = {U4_idx[U4.e]}, [U4_idx[U4.e]]
+    while frontier:
+        new = []
+        for i in frontier:
+            for j in S:
+                k = U4_table[i][j]
+                if k not in H:
+                    H.add(k)
+                    new.append(k)
+        frontier = new
+    return frozenset(H)
+assert all(gen_idx([U4_idx[a], U4_idx[b]]) == frozenset(U4_idx[m] for m in U4.gen([a, b]))
+           for a in U4_list[:8] for b in U4_list)                                    # the fast version agrees
+sd = [superdiag(m) for m in U4_list]
+pair_gen = {(a, b): gen_idx([a, b]) for a in range(64) for b in range(64)}
+ext = {}
+triples = 0
+for (a, b), Sab in pair_gen.items():
+    for c in range(64):
+        key = (Sab, c)
+        if key not in ext:
+            ext[key] = len(gen_idx(list(Sab) + [c])) == 64
+        assert ext[key] == independent[(sd[a], sd[b], sd[c])]
+        triples += 1
+assert triples == 64 ** 3 and sum(independent.values()) == 7 * 6 * 4
+done("x.grp.nilpotent.normaliser-condition.07")
+
+# --- x.grp.nilpotent.normaliser-condition.09 ----------------------------------------
+ma = maximal_abelian(D8, subs_D8)
+assert sorted(len(B) for B in ma) == [4, 4, 4, 4, 8]
+assert set(ma) == {D8.gen([r])} | {D8.gen([rp(4), D8.mul(rp(i), s)]) for i in range(4)}
+for i in range(8):
+    assert D8.centraliser([D8.mul(rp(i), s)]) == D8.gen([rp(4), D8.mul(rp(i), s)])
+for G in ORDER_EIGHT.values():
+    assert len({len(B) for B in maximal_abelian(G, G.subgroups())}) == 1
+ab4 = [B for B in subs_D4 if len(B) == 4 and D4.is_abelian(B)]
+assert set(ab4) == {D4.gen([r4]), D4.gen([rr(2), s4]), D4.gen([rr(2), D4.mul(r4, s4)])}
+assert not D4.is_abelian(D4.elts)
+assert {B for B in subs_Q8 if len(B) == 4 and Q8.is_abelian(B)} == {Q8.gen([qi]), Q8.gen([qj]), Q8.gen([qk])}
+# among the five groups of order 8, exactly D_4 and Q_8 have more than one abelian subgroup of the largest order
+def largest_abelian(G):
+    ab = [B for B in G.subgroups() if G.is_abelian(B)]
+    top = max(len(B) for B in ab)
+    return [B for B in ab if len(B) == top]
+assert {name for name, G in ORDER_EIGHT.items() if len(largest_abelian(G)) > 1} == {"D4", "Q8"}
+assert {name for name, G in ORDER_EIGHT.items() if not G.is_abelian(G.elts)} == {"D4", "Q8"}
 done("x.grp.nilpotent.normaliser-condition.09")
 
-# --- x.grp.nilpotent.normaliser-condition.12 (instances k = 2, 3, 4, 5 only) --------
-for k in (2, 3, 4, 5):
+# --- x.grp.nilpotent.normaliser-condition.10 (arithmetic only) -----------------------
+least_a = lambda n: min(a for a in range(n + 1) if a * (a + 1) // 2 >= n)
+assert [least_a(n) for n in range(1, 12)] == [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5]
+assert least_a(6) == 3 and least_a(10) == 4 and least_a(11) == 5
+done("x.grp.nilpotent.normaliser-condition.10 (arithmetic only)")
+
+# --- x.grp.nilpotent.normaliser-condition.14 (instances k = 1, ..., 5 only) ----------
+for k in (1, 2, 3, 4, 5):
     n = 2 ** k
-    Dk, Rk, Sk = dihedral(n)
+    Dk, Rk, Sk = dihedral(n) if n > 2 else (None, None, None)
+    if n == 2:
+        # D_2 = C_2 x C_2, modelled on 4 points: r = (0 1)(2 3), s = (0 2)(1 3)... any Klein group
+        Rk, Sk = perm_from_cycles([[0, 1], [2, 3]], 4), perm_from_cycles([[0, 2], [1, 3]], 4)
+        Dk = perm_group([Rk, Sk], 4)
     Hk = Dk.gen([Sk])
     assert Dk.order == 2 ** (k + 1)
     assert Dk.tower(Hk) == [2 ** j for j in range(1, k + 2)]
     assert Dk.defect(Hk) == k == Dk.nilpotency_class()
     conjugates = {frozenset(Dk.conj(h, g) for h in Hk) for g in Dk.elts}
     assert len(conjugates) == 2 ** (k - 1)
-    # the j-th normaliser is <s, r^(2^(k-j))>
     K = Hk
     for j in range(1, k + 1):
         K = Dk.normaliser(K)
-        assert K == Dk.gen([Sk, Dk.power(Rk, 2 ** (k - j))])
-done("x.grp.nilpotent.normaliser-condition.12 (instances k = 2, 3, 4, 5 only)")
+        assert K == Dk.gen([Sk, Dk.power(Rk, 2 ** (k - j))]) and len(K) == 2 ** (j + 1)
+    # the normal closure series is K_0 > K_1 > ... > K_k
+    N = Dk.elts
+    for m in range(1, k + 1):
+        N = Dk.normal_closure(Hk, N)
+        assert N == Dk.gen([Sk, Dk.power(Rk, 2 ** m)])
+done("x.grp.nilpotent.normaliser-condition.14 (instances k = 1, ..., 5 only)")
 
-# --- x.grp.nilpotent.normaliser-condition.13 ----------------------------------------
-ma = maximal_abelian(D8, subs_D8)
-assert sorted(len(B) for B in ma) == [4, 4, 4, 4, 8]
-assert D8.gen([r]) in ma
-for G in ORDER_EIGHT.values():
-    assert len({len(B) for B in maximal_abelian(G, G.subgroups())}) == 1
-ab4 = [B for B in subs_D4 if len(B) == 4 and D4.is_abelian(B)]
-assert len(ab4) == 3 and not D4.is_abelian(D4.elts)
-done("x.grp.nilpotent.normaliser-condition.13")
-
-# --- x.grp.nilpotent.normaliser-condition.14 (arithmetic only) -----------------------
-least_a = lambda n: min(a for a in range(n + 1) if a * (a + 1) // 2 >= n)
-assert [least_a(n) for n in range(1, 11)] == [1, 2, 2, 3, 3, 3, 4, 4, 4, 4]
-assert least_a(6) == 3 and least_a(10) == 4 and least_a(11) == 5
-done("x.grp.nilpotent.normaliser-condition.14 (arithmetic only)")
-
-# --- x.grp.nilpotent.normaliser-condition.17 ----------------------------------------
+# --- x.grp.nilpotent.normaliser-condition.16 ----------------------------------------
 cyc = {U4.gen([x]) for x in U4.elts}
 assert U4.nilpotency_class() == 3
-data = Counter((len(C), U4.defect(C), len(U4.tower(C)) - 1) for C in cyc)
-assert data == Counter({(2, 2, 3): 12, (4, 3, 3): 12, (2, 2, 2): 14, (4, 2, 2): 6, (2, 1, 1): 1, (1, 1, 1): 1})
-assert sum(data.values()) == 46
-# twelve subgroups of order 2 whose normaliser tower takes 3 steps but whose defect is 2
-longer = [C for C in cyc if U4.defect(C) < len(U4.tower(C)) - 1]
-assert len(longer) == 12 and all(len(C) == 2 for C in longer)
-# the superdiagonal (a12, a23, a34) of a generator sorts the cyclic subgroups
-superdiag = lambda m: (m[0][1], m[1][2], m[2][3])
-def sd_of(C):
-    return {superdiag(y) for y in C if U4.gen([y]) == C}
-d3 = [C for C in cyc if U4.defect(C) == 3]
-assert len(d3) == 12 and all(len(C) == 4 for C in d3)
-assert {v for C in d3 for v in sd_of(C)} == {(1, 1, 0), (0, 1, 1), (1, 1, 1)}
-assert all(U4.defect(C) == 2 for C in cyc if len(C) == 4 and C not in d3)
-assert {v for C in longer for v in sd_of(C)} == {(1, 0, 0), (0, 0, 1), (1, 0, 1)}
-assert len([C for C in cyc if len(C) == 4]) == 18
-# the hand computation for x = 1 + E12 + E23
+Zs, Ls = U4.upper_series(), U4.lower_series()
 def E(*pairs):
     """1 + the sum of the matrix units E_ij, indices from 1 as in the lesson."""
     M = [[int(a == b) for b in range(4)] for a in range(4)]
     for (i, j) in pairs:
         M[i - 1][j - 1] = (M[i - 1][j - 1] + 1) % 2
     return tuple(map(tuple, M))
+assert Zs[1] == Ls[2] == U4.gen([E((1, 4))]) and Zs[2] == Ls[1] == U4p
+data = Counter((len(C), U4.defect(C), len(U4.tower(C)) - 1) for C in cyc)
+assert data == Counter({(2, 2, 3): 12, (4, 3, 3): 12, (2, 2, 2): 14, (4, 2, 2): 6, (2, 1, 1): 1, (1, 1, 1): 1})
+assert sum(data.values()) == 46
+assert {C for C in cyc if U4.defect(C) == 1 and len(C) == 2} == {Zs[1]}
+# subgroups inside Z_2 have defect at most 2
+assert all(U4.defect(C) <= 2 for C in cyc if C <= Zs[2])
+def sd_of(C):
+    return {superdiag(y) for y in C if U4.gen([y]) == C}
+d3 = [C for C in cyc if U4.defect(C) == 3]
+assert len(d3) == 12 and all(len(C) == 4 for C in d3)
+assert {v for C in d3 for v in sd_of(C)} == {(1, 1, 0), (0, 1, 1), (1, 1, 1)}
+# conversely, every cyclic subgroup with a generator of one of these superdiagonals has defect 3 and order 4
+for m in U4.elts:
+    if superdiag(m) in {(1, 1, 0), (0, 1, 1), (1, 1, 1)}:
+        assert U4.defect(U4.gen([m])) == 3 and len(U4.gen([m])) == 4
+assert all(U4.defect(C) == 2 for C in cyc if len(C) == 4 and C not in d3)
+longer = [C for C in cyc if U4.defect(C) < len(U4.tower(C)) - 1]
+assert len(longer) == 12 and all(len(C) == 2 for C in longer)
+assert {v for C in longer for v in sd_of(C)} == {(1, 0, 0), (0, 0, 1), (1, 0, 1)}
+# conversely, every involution with one of these superdiagonals generates one of the twelve
+assert {U4.gen([m]) for m in U4.elts
+        if superdiag(m) in {(1, 0, 0), (0, 0, 1), (1, 0, 1)} and U4.mul(m, m) == U4.e} == set(longer)
+assert all(U4.defect(C) <= len(U4.tower(C)) - 1 for C in cyc)
+# part (b): x = 1 + E12 + E23
 x = E((1, 2), (2, 3))
 Cx = U4.gen([x])
 assert U4.mul(x, x) == E((1, 3)) and len(Cx) == 4
 assert U4.inv(x) == E((1, 2), (2, 3), (1, 3))
-g34 = E((3, 4))
-assert U4.conj(x, g34) == E((1, 2), (2, 3), (2, 4))
-y = U4.mul(U4.inv(x), U4.conj(x, g34))
-assert y == E((1, 4), (2, 4)) and U4.mul(y, y) == U4.e
-assert U4.conj(x, y) == U4.mul(x, E((1, 4))) == E((1, 2), (2, 3), (1, 4)) and U4.conj(x, y) not in Cx
-assert U4.defect(Cx) == 3 and U4.tower(Cx) == [4, 16, 32, 64]
+for (a, b) in [(1, 2), (2, 3), (3, 4), (1, 3), (2, 4), (1, 4)]:
+    g = E((a, b))
+    assert U4.inv(g) == g
+assert U4.conj(x, E((1, 2))) == U4.inv(x) == U4.conj(x, E((2, 3)))
+assert U4.conj(x, E((3, 4))) == E((1, 2), (2, 3), (2, 4))
+y = U4.mul(U4.inv(x), U4.conj(x, E((3, 4))))
+assert y == E((1, 4), (2, 4))
+assert U4.conj(y, E((1, 2))) == E((2, 4)) and U4.mul(y, E((2, 4))) == E((1, 4))
 K1 = U4.normal_closure(Cx, U4.elts)
+assert K1 == U4.gen([x] + list(U4p)) and len(K1) == 16
+assert U4.conj(x, E((2, 4))) == U4.mul(x, E((1, 4)))
 K2 = U4.normal_closure(Cx, K1)
-U2 = frozenset(m for m in U4.elts if superdiag(m) == (0, 0, 0))
-assert len(U2) == 8 and U2 == U4.lower_series()[1] == U4.upper_series()[2]
-assert K1 == U4.gen([x] + list(U2)) and len(K1) == 16
-assert K2 == U4.gen([x, E((1, 3)), E((1, 4))]) and len(K2) == 8 and U4.normal_closure(Cx, K2) == Cx
-# the hand computation for w = 1 + E12
+assert K2 == U4.gen([x, E((1, 4))]) and len(K2) == 8 and U4.is_abelian(K2)
+assert U4.normal_closure(Cx, K2) == Cx and U4.defect(Cx) == 3
+assert U4.tower(Cx) == [4, 16, 32, 64]
+# part (c): w = 1 + E12
 w = E((1, 2))
 Cw = U4.gen([w])
+assert U4.conj(w, E((2, 3))) == E((1, 2), (1, 3)) and U4.conj(w, E((2, 4))) == E((1, 2), (1, 4))
+assert all(U4.conj(w, E(p)) == w for p in [(1, 2), (1, 3), (1, 4), (3, 4)])
 conj_w = {U4.conj(w, g) for g in U4.elts}
 assert conj_w == {E((1, 2)), E((1, 2), (1, 3)), E((1, 2), (1, 4)), E((1, 2), (1, 3), (1, 4))}
 K1w = U4.normal_closure(Cw, U4.elts)
 assert K1w == U4.gen([E((1, 2)), E((1, 3)), E((1, 4))]) and len(K1w) == 8 and U4.is_abelian(K1w)
+assert K1w == frozenset(m for m in U4.elts if m[1][2] == 0 and m[1][3] == 0 and m[2][3] == 0)
 assert U4.normal_closure(Cw, K1w) == Cw and U4.defect(Cw) == 2
 N1 = U4.normaliser(Cw)
-assert N1 == frozenset(m for m in U4.elts if m[1][2] == 0 and m[1][3] == 0) and len(N1) == 16
-assert U4.conj(E((3, 4)), E((2, 3))) == E((3, 4), (2, 4)) and E((3, 4), (2, 4)) not in N1
+assert N1 == U4.centraliser([w]) == frozenset(m for m in U4.elts if m[1][2] == 0 and m[1][3] == 0) and len(N1) == 16
+assert E((3, 4)) in N1 and U4.conj(E((3, 4)), E((2, 3))) == E((3, 4), (2, 4)) and E((3, 4), (2, 4)) not in N1
 assert U4.tower(Cw) == [2, 16, 32, 64]
-done("x.grp.nilpotent.normaliser-condition.17")
+# the general formulas of (b) and (c), for every g = 1 + b in U (entries indexed from 1 in the comments)
+def plus(M, *pairs):
+    M = [list(row) for row in M]
+    for (i, j) in pairs:
+        M[i - 1][j - 1] = (M[i - 1][j - 1] + 1) % 2
+    return tuple(map(tuple, M))
+for g in U4.elts:
+    b = lambda i, j: g[i - 1][j - 1]
+    xg = x
+    for (i, j), coeff in [((1, 3), b(1, 2) + b(2, 3)), ((1, 4), b(2, 4) + b(1, 2) * b(3, 4)), ((2, 4), b(3, 4))]:
+        if coeff % 2:
+            xg = plus(xg, (i, j))
+    assert U4.conj(x, g) == xg
+    wg = w
+    for (i, j), coeff in [((1, 3), b(2, 3)), ((1, 4), b(2, 4))]:
+        if coeff:
+            wg = plus(wg, (i, j))
+    assert U4.conj(w, g) == wg
+    assert [U4.inv(g)[i][0] for i in range(4)] == [1, 0, 0, 0]                    # first column of g^-1 is e_1
+    assert [U4.inv(g)[i][1] for i in range(4)] == [b(1, 2), 1, 0, 0]             # second column of g^-1
+assert U4.inv(x) == plus(x, (1, 3))
+P1 = U4.normaliser(Cx)
+assert P1 == frozenset(m for m in U4.elts if m[1][3] == 0 and m[2][3] == 0) and len(P1) == 16
+M1 = frozenset(m for m in U4.elts if m[2][3] == 0)
+assert len(M1) == 32 and U4.gen(list(M1)) == M1 and U4.is_normal(P1, M1) and U4.normaliser(P1) == M1
+assert U4.conj(E((2, 3)), E((3, 4))) == E((2, 3), (2, 4)) and E((2, 3)) in P1 and E((2, 3), (2, 4)) not in P1
+M2 = frozenset(m for m in U4.elts if m[1][2] == 0)
+assert len(M2) == 32 and U4.gen(list(M2)) == M2 and U4.normaliser(N1) == M2 and U4.is_normal(M2)
+done("x.grp.nilpotent.normaliser-condition.16")
+
+# --- grp.nilpotent.powers-land-in-subgroups-of-finite-index and Exercise 17 (instances only) ---
+def core(G, K):
+    out = set(G.elts)
+    for g in G.elts:
+        out &= {G.conj(k, g) for k in K}
+    return frozenset(out)
+def prime_divisors(m):
+    return {q for q in range(2, m + 1) if m % q == 0 and all(q % d for d in range(2, q))}
+for G in [D8] + list(ORDER_EIGHT.values()):
+    for K in G.subgroups():
+        n = G.order // len(K)
+        assert all(G.power(x, n) in K for x in G.elts)                    # the theorem on powers
+        Kc = core(G, K)
+        assert G.is_normal(Kc) and Kc <= K
+        assert all(G.power(x, n) in Kc for x in G.elts)                   # 17(a): exponent of G/K divides n
+        assert prime_divisors(G.order // len(Kc)) <= prime_divisors(n) | set()  # 17(b)
+assert core(S3, H3) == frozenset([S3.e]) and S3.order // len(H3) == 3      # 17(c)
+assert [K for K in S3.subgroups() if S3.is_normal(K) and K <= H3] == [frozenset([S3.e])]
+done("grp.nilpotent.powers-land-in-subgroups-of-finite-index and x.grp.nilpotent.normaliser-condition.17 (instances only)")

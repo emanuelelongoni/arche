@@ -190,6 +190,12 @@ assert K & D == frozenset({e4, P(4, (2, 4))})
 left, right = law_sides(H, K, D)
 target = frozenset({e4, P(4, (1, 3)), P(4, (2, 4)), P(4, (1, 3), (2, 4))})
 assert left == right == target and S4.is_subgroup(target)
+# used in the comparison after the proofs of the index formula: [HK meet L : H] = 2 = [K meet L : H meet K]
+assert len(right) // len(H) == 2 == len(K & D) // len(H & K)
+# (after round 2) and [L : HK meet L] = 2 = |LK| / |HK| = 24 / 12, with LK = S_4; [L : H] = 4 = 2 * 2
+assert prod(D, K) == S4.elements and len(prod(D, K)) == 24
+assert len(D) // len(right) == 2 == len(prod(D, K)) // len(HK)
+assert len(D) // len(H) == 4 == (len(D) // len(right)) * (len(right) // len(H))
 done("grp.cosets.pair-multiples-and-dihedral-in-s4")
 
 # ---------------------------------------------------------------------------
@@ -281,6 +287,14 @@ assert l == H12 and rr == triv3
 A_, B_, C_ = frozenset({e4, a}), frozenset({e4, b}), frozenset({e4, c})
 l, rr = law_sides(A_, B_, C_)
 assert l == A_ and rr == C_
+# the two sides agree only when H <= L, for every K (all triples of subgroups of the test groups)
+for G in [S3, D4, Q8, A4, S4]:
+    subs = G.subgroups()
+    for H, K, L in product(subs, subs, subs):
+        x, y = law_sides(H, K, L)
+        assert H <= x and y <= L
+        if not H <= L:
+            assert x != y
 done("grp.cosets.false-dedekind-without-containment")
 
 # grp.cosets.false-distributive-law-for-products
@@ -350,7 +364,8 @@ assert not D4.is_subgroup(prod(Hs, Ks & D4.elements))
 done("x.grp.cosets.dedekind-law.04")
 
 # x.grp.cosets.dedekind-law.06 : the find-flaw witness is the D_4 pentagon
-assert D4.join(Hs, Ks) != prod(Hs, Ks)
+assert D4.join(Hs, Ks) == D4.elements and len(prod(Hs, Ks)) == 4
+assert join_sides(D4, Hs, Ks, Ls) == (Hs, Ls) and len(Hs) == 2 and len(Ls) == 4
 done("x.grp.cosets.dedekind-law.06")
 
 # x.grp.cosets.dedekind-law.07 : index formula in S_4
@@ -375,6 +390,18 @@ for L in S3.subgroups():
         if H <= L:
             for K in subsets3:
                 assert prod(H, K) & L == prod(H, K & L)
+                assert prod(K, H) & L == prod(K & L, H)   # second equality, by the mirror argument
+# grp.cosets.dedekind-intermediate with K any subset, and grp.cosets.dedekind-cancellation with
+# K any subset containing e (instances only), for subgroups H <= L of S_3
+for H in S3.subgroups():
+    for L in S3.subgroups():
+        if not H <= L:
+            continue
+        for K in subsets3:
+            if L <= prod(H, K):
+                assert L == prod(H, K & L)
+            if e3 in K and H & K == L & K and prod(H, K) == prod(L, K):
+                assert H == L
 done("x.grp.cosets.dedekind-law.08")
 
 # x.grp.cosets.dedekind-law.09 : G = S_4 = C D with C = <(1 2 3)>, D dihedral; L = A_4 and L = Sym{1,2,3}
@@ -474,10 +501,17 @@ assert chain_lengths(Z12) == {3} and modular(Z12)
 assert chain_lengths(Q8) == {3} and modular(Q8)
 assert chain_lengths(D4) == {3} and not modular(D4)
 assert chain_lengths(A4) == {2, 3} and not modular(A4)
+assert chain_lengths(S3) == {2} and modular(S3)
 # the A_4 failure: H of order 2 inside L = V_4, K of order 3
 H2 = frozenset({e4, a})
 K3 = generate([P(4, (1, 2, 3))])
 assert join_sides(A4, H2, K3, V4) == (H2, V4)
+# (after round 2) K meet L = {e}, and the join of H and K is A_4, while A_4 has no subgroup of order 6
+assert K3 & V4 == frozenset({e4}) and len(K3) == 3
+assert A4.join(H2, K3) == A4.elements
+assert not any(len(X) == 6 for X in A4.subgroups())
+# the chain {e} < <(1 2 3)> < A_4 is maximal: no subgroup strictly between
+assert not any(K3 < X < A4.elements for X in A4.subgroups())
 # all the other test groups with a modular lattice have chains of one length
 for G in test_groups + small:
     if modular(G):

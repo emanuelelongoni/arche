@@ -27,12 +27,12 @@ Test lessons of the cluster `grp.pgroups`, written to the blueprint `lessons/blu
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01 centre | not written | | | |
-| 02 order-p-squared | not written | | | |
-| 03 normal-meets-centre | not written | | | |
-| 04 subgroups-of-every-order | not written | | | |
-| 05 normalisers-grow | not written | | | |
-| 06 elementary-abelian | not written | | | |
+| 01 centre | 17 | 14 (two rounds) | 0 | 0 |
+| 02 order-p-squared | 17 | 16 (two rounds) | 0 | 0 |
+| 03 normal-meets-centre | 18 | 14 (two rounds) | 0 | 0 |
+| 04 subgroups-of-every-order | 17 | 15 (two rounds) | 0 | 0 |
+| 05 normalisers-grow | 17 | 14 (two rounds) | 0 | 0 |
+| 06 elementary-abelian | 19 | 11 (round 1) | 0 | 0 |
 | 07 frattini-and-burnside-basis | not written | | | |
 | 08 counting-subgroups | not written | | | |
 | 09 class-two-and-order-p-cubed | not written | | | |
@@ -49,3 +49,6 @@ Test lessons of the cluster `grp.pgroups`, written to the blueprint `lessons/blu
 - The blueprint arrived after a planning subagent had drafted a route of its own; that draft was discarded unpushed, and the blueprint's route and ids are followed.
 - The session was told to run attackers, and writers of lessons marked `hard`, on a stronger model. That model's allowance ran out at 18:15 UTC, before the first attack finished, and does not reset until after the session's end. From then on, attackers and hard writers ran on the session's own model, each a fresh subagent that saw only the lesson file (attackers) or the brief (writers).
 
+- Second run (from 5 December 2026): every subagent (writers, attackers, fixers) runs on one model, and two lessons are kept in the loop at a time. Lesson 03 had not been attacked in the first run and is attacked first; lessons 01, 02 and 04 get a second round on their changed units and on the units that had an `error` or `gap` objection.
+- Lesson 05: the blueprint's id `grp.pgroups.normalisers-grow.proof-fixed-cosets` was already defined, as a cross-cluster proof, in `lessons/groups/actions/08-fixed-point-congruence.md`. Lesson 05 cites that unit and gives its own full proof by the same idea under `grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets`. The blueprint's technique ids `tech.quotient-by-a-central-subgroup` (not in the registry) and `tech.restrict-an-action-to-a-subgroup` (spelled `tech.restrict-the-action-to-a-subgroup`) are replaced by registry ids. Added: a second proof of `grp.pgroups.subgroups-subnormal`, a proof of `grp.pgroups.homomorphism-onto-c-p`, three false statements and three examples.
+- Lesson 06: adds binary linear codes and the Hamming codes (the code as the kernel of the syndrome homomorphism), a third proof of the subgroup count, a second proof of the complements theorem and a false statement on the Prüfer group. The blueprint's theme on minimal normal subgroups of p-groups is already a theorem of lesson 03, so Exercise 14 proves instead that an abelian minimal normal subgroup of any finite group is elementary abelian. The blueprint's `tech.linearise-over-f-p` is not in the registry; `tech.do-linear-algebra-over-fp` is used.

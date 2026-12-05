@@ -25,8 +25,19 @@ The lessons of the `grp.abelian` cluster: finite abelian groups first, then free
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
 | 01-exponent | 15 | 16 | 0 | none |
+| 02-generators | 16 | 19 | 0 | none |
+| 03-converse-of-lagrange | 15 | 21 | 0 | none |
+| 04-primary-decomposition | 15 | 17 | 0 | none |
+| 05-p-groups | 17 | 16 | 0 | none |
+| 06-finite-structure | 15 | 22 | 0 | none |
 
-State of each lesson: 01 attacked twice and fixed twice (done).
+State of each lesson: 01, 02, 03 and 04 attacked twice and fixed twice (done; the second rounds of 02 and 03 ran in the second run). 05 written, attacked twice and fixed twice (done). 06 written, attacked twice and fixed twice (done). 07 and 08 being written.
+
+## Second run (from 5 December 2026)
+
+- Every subagent of the second run (writers, attackers, fixers) runs on the one model named for the run.
+- `coverage.yaml` maps each item of the cluster's private must-cover list to the units that cover it; it is updated with every lesson.
+- The scripts `checks/p_groups.py` and `checks/invariant_factors.py` were pushed in the first run without their lessons, which were lost. The writers of 05 and 07 rewrite them to match the new lessons.
 
 ## Departures from the blueprint
 

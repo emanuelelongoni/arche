@@ -1,9 +1,26 @@
 # Proposals from technique session C (families products, abelian, commutators,
 # series, free-groups, matrix-groups, extensions) to the orchestrating session.
-techniques: []
+techniques:
+  - id: tech.compose-an-action-with-the-sign
+    family: commutators
+    move: "Let G act on a finite set (itself, its cosets, the vertices of a solid) and compose with the sign, to get a homomorphism from G to {1, -1}; it is non-trivial as soon as one element acts as an odd permutation, which can be read off its cycle type."
+    cue: "A normal subgroup of index 2 is wanted in a group known only by its order, or the determinant of a permutation matrix is wanted."
+    instances: [grp.permutations.order-twice-odd, grp.extensions.cyclic-sylow-smallest-prime, grp.zoo.a4-tetrahedron, grp.permutations.sign]
+    near: [tech.abelianise, tech.track-a-parity-invariant]
+    source: "writer of lessons/techniques/abelianise.md, 5 December 2026"
+  - id: tech.split-off-a-regular-normal-subgroup
+    family: products
+    move: "If a normal subgroup N of G acts regularly on a set on which G acts, then the stabiliser of any point is a complement to N, so G is the semidirect product of N by that stabiliser; in practice compose g with the element of N that carries g(x) back to x."
+    cue: "A group of transformations that contains all the translations, or a transitive normal subgroup whose point stabilisers are trivial."
+    instances: [grp.products.sn-as-semidirect, grp.products.euclidean-group, grp.linear.translations-normal-in-euclidean-group, grp.products.affine-group, grp.products.holomorph-as-normaliser, grp.products.point-stabiliser-normal-complement]
+    near: [tech.recognise-a-product-from-inside, tech.let-the-group-act]
+    source: "writer of lessons/techniques/recognise-a-product-from-inside.md, 5 December 2026"
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
-requests: []
+requests:
+  - "registry.yaml, tech.abelianise: the cue says 'whether a group given by a presentation is trivial'. Abelianising shows non-triviality only; a trivial abelianisation does not make a group trivial (A_5). Suggest 'non-trivial'. Raised by the attacker of lessons/techniques/abelianise.md."
+  - "lessons/groups/classification/plan.yaml (about line 527) says the largest abelian quotient separates the five groups of order 8. It does not: D_4 and Q_8 both have abelianisation C_2 x C_2. Exercise 10 of lessons/techniques/abelianise.md turns on that pair. For the classification cluster to correct."
 notes:
   - "Session C, 4 December 2026, 18:15 UTC: the allowance for the writer and attacker model named in the session prompt ran out until after the session's end. From then on writers, attackers and fixers run on another model, still each as a fresh subagent; the attacker is given only the lesson path."
+  - "Session C, second run, 5 December 2026: all subagents run on the model named in the prompt. Order of work chosen by the brief's rule (instances spanning most clusters, then those least likely to be thought of unaided): recognise-a-product-from-inside and abelianise; then split-with-a-section and compute-with-central-commutators; then expand-one-plus-nilpotent-binomially and rewrite-to-a-normal-form; then the three-cluster techniques, starting with average-over-the-group, take-a-minimal-normal-subgroup and rule-out-a-complement-by-element-orders. define-on-generators-and-check-relations (first run) is not rewritten."

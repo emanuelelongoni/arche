@@ -34,30 +34,30 @@ The first writing run, on 4 December 2026, was cut short at 18:33 UTC with work 
 
 | Cluster | Lessons written | Lessons planned | Attacked at least once | Attacked twice |
 |---|---:|---:|---:|---:|
-| [`foundations`](groups/foundations/) | 4 | 16 | 2 | 1 |
-| [`cosets`](groups/cosets/) | 7 | 16 | 4 | 3 |
-| [`homomorphisms`](groups/homomorphisms/) | 7 | 13 | 4 | 4 |
-| [`products`](groups/products/) | 2 | 16 | 0 | 0 |
-| [`permutations`](groups/permutations/) | 6 | 16 | 0 | 0 |
-| [`actions`](groups/actions/) | 7 | 14 | 4 | 4 |
-| [`pgroups`](groups/pgroups/) | 4 | 16 | 3 | 0 |
-| [`sylow`](groups/sylow/) | 4 | 11 | 2 | 1 |
-| [`abelian`](groups/abelian/) | 4 | 13 | 4 | 2 |
-| [`series`](groups/series/) | 1 | 14 | 1 | 1 |
-| [`solvable`](groups/solvable/) | 4 | 10 | 4 | 0 |
-| [`nilpotent`](groups/nilpotent/) | 4 | 14 | 0 | 0 |
-| [`free`](groups/free/) | 0 | 16 | 0 | 0 |
-| [`classification`](groups/classification/) | 5 | 12 | 4 | 2 |
-| [`linear`](groups/linear/) | 2 | 16 | 0 | 0 |
-| [`extensions`](groups/extensions/) | 0 | 12 | 0 | 0 |
-| [`zoo`](groups/zoo/) | 11 | 16 | 5 | 1 |
-| [`order`](groups/order/) | 4 | 13 | 4 | 0 |
+| [`foundations`](groups/foundations/) | 6 | 16 | 6 | 6 |
+| [`cosets`](groups/cosets/) | 8 | 16 | 8 | 7 |
+| [`homomorphisms`](groups/homomorphisms/) | 8 | 13 | 8 | 7 |
+| [`products`](groups/products/) | 4 | 16 | 3 | 3 |
+| [`permutations`](groups/permutations/) | 7 | 16 | 3 | 2 |
+| [`actions`](groups/actions/) | 9 | 14 | 8 | 8 |
+| [`pgroups`](groups/pgroups/) | 6 | 16 | 6 | 5 |
+| [`sylow`](groups/sylow/) | 6 | 11 | 6 | 6 |
+| [`abelian`](groups/abelian/) | 6 | 13 | 6 | 6 |
+| [`series`](groups/series/) | 4 | 14 | 3 | 3 |
+| [`solvable`](groups/solvable/) | 8 | 10 | 7 | 7 |
+| [`nilpotent`](groups/nilpotent/) | 5 | 14 | 3 | 3 |
+| [`free`](groups/free/) | 4 | 16 | 2 | 2 |
+| [`classification`](groups/classification/) | 7 | 12 | 7 | 7 |
+| [`linear`](groups/linear/) | 4 | 16 | 4 | 4 |
+| [`extensions`](groups/extensions/) | 4 | 12 | 3 | 3 |
+| [`zoo`](groups/zoo/) | 12 | 16 | 8 | 4 |
+| [`order`](groups/order/) | 7 | 13 | 6 | 6 |
 
-In all, **76 of the 254 planned lessons**. Between them they hold 3,314 units, among them 1,276 exercises with full solutions, 420 false statements with witnesses and 680 proofs, and 82 check scripts. 1 technique lesson is written, 0 of them attacked.
+In all, **115 of the 254 planned lessons**. Between them they hold 5,077 units, among them 1,966 exercises with full solutions, 663 false statements with witnesses and 1,025 proofs, and 119 check scripts. 9 technique lessons are written, 7 of them attacked.
 
 How far the lessons were checked:
 
-- 41 of the 76 cluster lessons have had at least one attack by an agent that saw only the finished lesson; 19 of them record a second round. Objections recorded as open: 0. Each lesson's front matter (`checks.attack`) gives its count, and its Check record says what each round examined.
-- 35 lessons have not been attacked; their Check records say so, and none of their units claims the `attacked` mark. They are `foundations/01`, `foundations/02`, `cosets/01`, `cosets/06`, `cosets/07`, `homomorphisms/05`, `homomorphisms/06`, `homomorphisms/09`, `products/01`, `products/02`, `permutations/01`, `permutations/02`, `permutations/03`, `permutations/04`, `permutations/06`, `permutations/07`, `actions/05`, `actions/07`, `actions/08`, `pgroups/03`, `sylow/03`, `sylow/07`, `nilpotent/01`, `nilpotent/02`, `nilpotent/03`, `nilpotent/04`, `classification/07`, `linear/01`, `linear/13`, `zoo/04`, `zoo/05`, `zoo/06`, `zoo/08`, `zoo/09`, `zoo/10`.
+- 97 of the 115 cluster lessons have had at least one attack by an agent that saw only the finished lesson; 89 of them record a second round. Objections recorded as open: 0. Each lesson's front matter (`checks.attack`) gives its count, and its Check record says what each round examined.
+- 18 lessons have not been attacked; their Check records say so, and none of their units claims the `attacked` mark. They are `products/04`, `permutations/03`, `permutations/04`, `permutations/06`, `permutations/07`, `actions/09`, `series/04`, `solvable/08`, `nilpotent/03`, `nilpotent/04`, `free/03`, `free/04`, `extensions/04`, `zoo/06`, `zoo/08`, `zoo/09`, `zoo/10`, `order/07`.
 - Units marked disputed: 0.
 

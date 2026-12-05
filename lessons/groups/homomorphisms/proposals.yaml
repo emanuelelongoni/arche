@@ -4,7 +4,22 @@ cross_cluster_proofs:
   - id: grp.foundations.cyclic-classification.proof-kernel-of-the-power-map
     in: lesson.grp.homs.first-isomorphism
     note: A cyclic group is a quotient of Z by the kernel of k -> g^k, so it is Z or Z/n by the first isomorphism theorem.
-cross_links: []
+    text_in: grp.homs.eg-cyclic-groups-as-quotients-of-z
+  - id: grp.abelian.converse-of-lagrange.proof-induct-through-prime-quotient
+    in: lesson.grp.homs.correspondence
+    note: Strong induction on the order; Cauchy gives a subgroup P of prime order p dividing d, normal because G is abelian; a subgroup of order d/p in G/P lifts through the correspondence theorem to a subgroup of order d.
+    text_in: grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order
+cross_links:
+  - from: grp.homs.order-iso-preserves-bounds
+    rel: specialises
+    to: grp.order.isomorphism-invariants
+    note: lesson.grp.homs.correspondence states and proves, for subgroup lattices, the clause of grp.order.isomorphism-invariants about suprema and infima; grp.order may cite it or replace it.
+  - from: grp.homs.correspondence
+    rel: equivalent-to
+    to: grp.order.correspondence-lattice-isomorphism
+    note: The two blueprints plan the same theorem, in grp.homs as a statement about subgroups and in grp.order as an isomorphism of complete lattices; one should cite the other rather than prove it again.
 disputed: []
 requests: []
-notes: []
+notes:
+  - from: lesson.grp.homs.correspondence
+    note: "The plan makes grp.homs.subgroups-above a definition whose gist includes closure under intersections and joins, and the lesson proves that closure in grp.homs.subgroups-above.proof-intersect-and-generate, a proof unit whose of= is a definition. FORMAT section 1 calls a proof 'one proof of one statement'. Should a definition unit be allowed to carry a proposition with its own proof unit, or should such propositions be split into a theorem unit (which would need a new statement id for the existing proof)? Raised as objection 17 of round 1 of the attack on lesson 07."

@@ -85,8 +85,59 @@ techniques:
   - grp.order.congruence-on-group.proof-set-product-of-cosets
   near:
   - tech.check-well-definedness
+- id: tech.grade-by-height
+  name: Grade by height
+  move: Give each element of a finite poset the length of a longest chain ending at it; the grade rises strictly along the order, so each grade is an antichain.
+  instances:
+  - grp.order.height-and-levels.proof-heights-rise-along-the-order
+  - grp.order.eg-levels-of-a-p-group
+  - x.grp.order.chains-and-antichains.05
+  - x.grp.order.chains-and-antichains.13
+  near: []
+- id: tech.finitely-many-elements-lie-in-one-member
+  name: Finitely many elements lie in one member
+  move: Finitely many elements of the union of a chain or a directed family lie together in a single member, so a property tested on finitely many elements at a time passes to the union.
+  instances:
+  - grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member
+  - grp.order.false-union-of-chain-of-proper
+  - x.grp.order.chains-and-antichains.07
+  - x.grp.order.chains-and-antichains.09
+  near: []
+- id: tech.inverse-is-a-power
+  name: The inverse is a power
+  move: The inverse of an element of finite order, such as a permutation of a finite set, is a positive power of it, so it inherits every property closed under composition.
+  instances:
+  - grp.order.finite-monotone-bijection.proof-inverse-is-a-power
+  - grp.foundations.finite-subgroup-test.proof-inverse-is-a-power
+  near:
+  - tech.compare-sizes-to-force-equality
+- id: tech.maximal-with-respect-to-avoiding
+  name: Maximal with respect to avoiding an element
+  move: Take a subgroup maximal among those that contain the given data and avoid one element x; avoiding x passes to unions of chains with no finiteness needed, and every strictly larger subgroup contains x.
+  instances:
+  - grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
+  - grp.order.eg-avoiding-one-in-q
+  - x.grp.order.zorn.07
+  - x.grp.order.zorn.08
+  - x.grp.order.zorn.16
+  near:
+  - tech.take-a-maximal-object-by-zorn
+- id: tech.enumerate-and-build
+  name: Enumerate and build
+  move: For a countable object, run through a list of its elements and adjoin each one unless that would spoil the property sought, so that a maximal object is built with no use of choice.
+  instances:
+  - grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group
+  - grp.order.basis-exists.proof-well-order-and-keep-what-is-new
+  near:
+  - tech.take-a-maximal-object-by-zorn
 cross_cluster_proofs: []
-cross_links: []
+cross_links:
+- from: x.grp.order.zorn.12
+  to: grp.abelian.divisible-group
+  note: The exercise proves that a divisible subgroup of an abelian group is a direct summand, using a subgroup maximal with respect to meeting it trivially (planned here by the blueprint); the abelian cluster may cite it.
+- from: x.grp.order.zorn.16
+  to: grp.nilpotent.frattini-subgroup
+  note: The exercise proves that the non-generators are exactly the elements lying in every maximal subgroup (planned here by the blueprint); the nilpotent cluster may cite it.
 disputed: []
 requests:
 - what: lessons/blueprint/grp.order.yaml was still being written when this session started (10 lessons, without the anchors grp.order.subgroup-lattice and grp.order.modular-lattice). The session follows
@@ -98,3 +149,6 @@ requests:
 notes:
 - 'Blueprint technique names matched to registry ids: tech.pair-off-elements is tech.pair-off-with-an-involution; tech.partition-and-count is tech.partition-and-compare-sizes extended to classes of unequal
   size.'
+- 'tech.inverse-is-a-power has two instances so far (one of them in grp.foundations); it is proposed in case other clusters supply a third.'
+- 'grp.order.false-left-inverse-unique also uses the move proposed as tech.injective-iff-surjective-on-finite-sets (to be folded into tech.compare-sizes-to-force-equality).'
+- 'The blueprint''s explore theme for order-isomorphism (n pairwise incomparable subgroups between bottom and top) omitted n = 0 (C_p) and the non-cyclic groups of order pq; the lesson states the corrected answer, n in {0, 1, 2} or n = p + 1.'

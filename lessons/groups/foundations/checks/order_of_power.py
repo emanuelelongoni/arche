@@ -526,6 +526,8 @@ a, b = perm([[1, 2]], 3), perm([[2, 3]], 3)
 cc = inv(comp(a, b))
 assert cc == perm([[1, 3, 2]], 3) and comp(a, b, cc) == e3
 assert comp(cc, b, a) == perm([[1, 2, 3]], 3) and porder(comp(cc, b, a)) == 3
+# (d) remark: the other non-cyclic rearrangements acb and bac also have order 3 for these a, b, c
+assert porder(comp(a, cc, b)) == 3 and porder(comp(b, a, cc)) == 3
 assert all(porder(comp(x, y, z)) == porder(comp(z, x, y)) for x in S3 for y in S3 for z in S3)
 assert porder(comp(a, b)) == 3
 for x in S3:

@@ -288,3 +288,48 @@ for n in range(2, 7):
     t0 = transp[0]
     assert {mul(mul(g, t0), inv(g)) for g in Sn} == set(transp)
 done("x.grp.products.infinite-products-and-direct-sums.20")
+
+
+# --- grp.products.eg-dropping-hypotheses-of-internal-sum ------------------------------------
+# In S_3 with H = A_3 (normal) and L = <(1 2)> (not normal), every element is h k in exactly
+# one way with h in A_3 and k in L, in that fixed order; but the order-free reduced expressions
+# are not unique. For h in A_3 and l = (1 2),
+# both non-identity, h l = l (l^-1 h l) with l^-1 h l a different non-identity element of A_3.
+A3 = [e3, cycle(3, 1, 2, 3), cycle(3, 1, 3, 2)]
+fixed_order = [mul(h, k) for h in A3 for k in (e3, t12)]
+assert len(set(fixed_order)) == 6 == len(set(permutations(range(3))))
+assert set(fixed_order) == set(permutations(range(3)))
+# <(1 2)> is not normal: (1 2 3)(1 2)(1 2 3)^-1 is not in it.
+assert mul(mul(cycle(3, 1, 2, 3), t12), inv(cycle(3, 1, 2, 3))) not in (e3, t12)
+for h in A3[1:]:
+    conj = mul(mul(inv(t12), h), t12)
+    assert conj in A3 and conj != e3 and conj != h
+    assert mul(h, t12) == mul(t12, conj)
+# The instance in the text: (1 3) = (1 2 3)(1 2) = (1 2)(1 3 2).
+assert mul(cycle(3, 1, 2, 3), t12) == cycle(3, 1, 3) == mul(t12, cycle(3, 1, 3, 2))
+done("grp.products.eg-dropping-hypotheses-of-internal-sum")
+
+
+# --- x.grp.products.infinite-products-and-direct-sums.16, part (b) ---------------------------
+# Instance only (the unit is not marked script): the code c(w) = 2^n + sum w_k 2^(k-1) of a
+# 0-1 string of length n is injective (all strings of length <= 12), and for two sequences that
+# first differ in place m, the codes of their beginnings (lengths 1..L, L = 20) share exactly
+# m - 1 values (pseudo-random sequences).
+def code01(w):
+    return 2 ** len(w) + sum(b << k for k, b in enumerate(w))
+
+
+codes = [code01(w) for n in range(0, 13) for w in product((0, 1), repeat=n)]
+assert len(codes) == len(set(codes))
+seed = 5
+for trial in range(300):
+    seq = []
+    for k in range(20):
+        seed = (seed * 1103515245 + 12345) % 2 ** 31
+        seq.append((seed >> 7) % 2)
+    m = 1 + trial % 20
+    other = seq[:m - 1] + [1 - seq[m - 1]] + seq[m:]
+    A_s = {code01(seq[:n]) for n in range(1, 21)}
+    A_t = {code01(other[:n]) for n in range(1, 21)}
+    assert len(A_s) == 20 and len(A_s & A_t) == m - 1
+print("ok (instance) x.grp.products.infinite-products-and-direct-sums.16")

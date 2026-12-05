@@ -194,6 +194,9 @@ for n in range(2, 8):
         if n >= 6:
             break
 assert prod(2, t(2, 1, 2), t(2, 1, 2)) == ident(2)
+# the identity is the empty product, of n - c(e) = 0 transpositions (round 1, objection 13)
+for n in range(2, 8):
+    assert prod(n) == ident(n) and n - ncycles(ident(n)) == 0
 print("ok grp.permutations.cycle-as-transpositions (instances, n <= 7)")
 
 # --- grp.permutations.eg-generators-splitting-cycles ---------------------------------
@@ -243,6 +246,14 @@ for n in range(2, 8):
                 dj = prod(n, *([delta] * j))
                 assert conj(dj, t(n, 1, k)) == t(n, 1, dj[k])
             assert {prod(n, *([delta] * j))[k] for j in range(n - 1)} == set(range(2, n + 1))
+    # Proof D: the (1 i) with i <= n - 1 generate the stabiliser K of n (round 1, objection 8)
+    K_n = {g for g in all_perms(n) if g[n] == n}
+    if n >= 3:
+        assert group(n, [t(n, 1, i) for i in range(2, n)]) == K_n
+    # Proof D: the left coset sigma K is the set of tau with tau(n) = sigma(n)
+    if n <= 5:
+        for sg in all_perms(n):
+            assert {compose(sg, k) for k in K_n} == {g for g in all_perms(n) if g[n] == sg[n]}
 print("ok grp.permutations.generators-of-sn (instances, n <= 7, and the identities in the proofs)")
 
 # --- grp.permutations.eg-generators-transposition-and-shorter-cycle ------------------
@@ -374,6 +385,14 @@ C6 = group(6, [c6])
 KC = {compose(k, x) for k in K for x in C6}
 assert len(KC) == 24 and KC == H14 and len(K & C6) == 2
 assert len([g for g in all_perms(6) if blocks_preserved(6, g, 3)]) == 48
+# case (1 4), as revised in round 1 (objection 9): K is the 8 products of subsets of three commuting
+# disjoint transpositions, all of order <= 2; the powers of rho of order <= 2 are e and rho^3
+gens14 = [t(6, 1, 4), t(6, 2, 5), t(6, 3, 6)]
+subset_prods = {prod(6, *[g for g, keep in zip(gens14, bits) if keep]) for bits in product((0, 1), repeat=3)}
+assert subset_prods == K and len(subset_prods) == 8 and all(order(k) <= 2 for k in K)
+assert order(c6) == 6
+assert {x for x in C6 if order(x) <= 2} == {ident(6), prod(6, c6, c6, c6)} == K & C6
+assert all(conj(c6, k) in K for k in K)
 done("grp.permutations.eg-generators-six-cycle")
 
 # --- grp.permutations.eg-generators-redundant-set ------------------------------------
@@ -468,6 +487,8 @@ assert len(group(3, [t(3, 1, 2), t(3, 2, 3)])) == 6
 assert max(order(g) for g in all_perms(4)) == 4
 for x, y in combinations(invols4, 2):
     assert len(group(4, [x, y])) <= 2 * order(compose(x, y))
+    G2 = group(4, [x, y])
+    assert len(G2) <= 2 * len(group(4, [compose(x, y)]))   # <r> has index at most 2 in <x, y>
 done("grp.permutations.false-two-involutions-generate-sn")
 
 # =============================== exercises ==========================================
@@ -541,6 +562,8 @@ done(X + "05")
 assert len(group(4, [rho(4), t(4, 1, 2)])) == 24
 assert len(group(4, [rho(4), cyc(4, (1, 2), (3, 4))])) == 8
 assert set(square_sym) == group(4, [rho(4), cyc(4, (1, 2), (3, 4))])
+assert len(group(4, [rho(4)])) == 4 and group(4, [rho(4)]) <= set(square_sym)
+assert cyc(4, (1, 2), (3, 4)) not in group(4, [rho(4)])                     # (b): a fifth element
 H = group(4, [cyc(4, (1, 2, 3)), t(4, 1, 4)])
 assert len(H) == 24
 assert conj(cyc(4, (1, 2, 3)), t(4, 1, 4)) == t(4, 2, 4)
@@ -567,6 +590,14 @@ assert len(bad) == 4 and len(list(combinations(pairs4, 3))) == 20
 for T in bad:
     pts = set(x for e in T for x in e)
     assert len(pts) == 3
+# the most edges a graph on 4 points can have with components of given sizes (objection 11)
+max_edges = {}
+for m in range(0, 7):
+    for T in combinations(pairs4, m):
+        key = tuple(sorted((len(C) for C in components(4, T)), reverse=True))
+        max_edges[key] = max(max_edges.get(key, 0), m)
+assert max_edges[(2, 2)] == 2 and max_edges[(2, 1, 1)] == 1 and max_edges[(1, 1, 1, 1)] == 0
+assert max_edges[(3, 1)] == 3
 done(X + "07")
 
 # 08
@@ -617,6 +648,7 @@ for n in range(4, 9):
         if dd > 1:
             assert (a - b) % dd == 0 and blocks_preserved(n, t(n, a, b), dd)
             assert not blocks_preserved(n, t(n, 1, 2), dd)
+            assert dd <= b - a < n and 1 + dd <= n
 done(X + "12")
 
 # 13
@@ -706,6 +738,17 @@ for n in range(2, 7):
         m = inverse(sg)[n]
         tn = ident(n) if m == n else t(n, m, n)
         assert compose(sg, tn)[n] == n
+    Kn = [g for g in all_perms(n) if g[n] == n]
+    right = {frozenset(compose(k, x) for k in Kn) for x in Ts[n]}
+    left = {frozenset(compose(x, k) for k in Kn) for x in Ts[n]}
+    assert len(right) == len(left) == n                                    # n distinct cosets each side
+    for x in Ts[n]:
+        assert set(compose(k, x) for k in Kn) == {g for g in all_perms(n) if inverse(g)[n] == inverse(x)[n]}
+    for sg in all_perms(n):
+        # sigma lies in K t_n, where t_n is the last factor of its normal form
+        m = inverse(sg)[n]
+        tn = ident(n) if m == n else t(n, m, n)
+        assert compose(sg, inverse(tn))[n] == n
 done(X + "18")
 
 # 19: sliding tiles; the cells of a 2 x 2 board are 1, 2, 3, 4 round the ring
@@ -769,5 +812,49 @@ assert {w for w in product(transpositions(3), repeat=2) if prod(3, *w) == rho(3)
     (t(3, 1, 3), t(3, 1, 2)), (t(3, 1, 2), t(3, 2, 3)), (t(3, 2, 3), t(3, 1, 3))}
 assert len([g for g in all_perms(4) if len(cycles(g)) == 1]) == 6
 done(X + "20")
+
+# 21 (added in round 1, for the two permutations of x.grp.permutations.cycles.23)
+al = from_row((6, 4, 3, 2, 8, 1, 7, 5))
+be = from_row((5, 6, 1, 7, 8, 4, 2, 3))
+assert cycles(al, keep_fixed=False) == [(1, 6), (2, 4), (5, 8)]
+assert cycles(be, keep_fixed=False) == [(1, 5, 8, 3), (2, 6, 4, 7)]
+assert al == prod(8, t(8, 1, 6), t(8, 2, 4), t(8, 5, 8))
+assert cyc(8, (1, 5, 8, 3)) == prod(8, t(8, 1, 3), t(8, 1, 8), t(8, 1, 5))
+assert cyc(8, (2, 6, 4, 7)) == prod(8, t(8, 2, 7), t(8, 2, 4), t(8, 2, 6))
+assert be == prod(8, t(8, 1, 3), t(8, 1, 8), t(8, 1, 5), t(8, 2, 7), t(8, 2, 4), t(8, 2, 6))
+assert ncycles(al) == 5 and 8 - ncycles(al) == 3
+assert ncycles(be) == 2 and 8 - ncycles(be) == 6
+def smaller_to_right(p):
+    r = row(p)
+    return [sum(1 for y in r[i + 1:] if y < r[i]) for i in range(len(r))]
+assert smaller_to_right(al) == [5, 3, 2, 1, 3, 0, 1, 0] and inv_count(al) == 15
+assert smaller_to_right(be) == [4, 4, 0, 3, 3, 2, 0, 0] and inv_count(be) == 16
+# the greedy sort reaches e in exactly inv steps (so 15 and 16 suffice); that no fewer will do is the
+# theorem, checked by breadth-first search below
+for p_, m_ in ((al, 15), (be, 16)):
+    q_, steps = p_, 0
+    while q_ != ident(8):
+        i = next(i for i in range(1, 8) if q_[i] > q_[i + 1])
+        q_ = compose(q_, s(8, i))
+        steps += 1
+    assert steps == m_
+# no fewer: breadth-first search of adjacent-transposition word length in S_8 (40320 elements)
+S8 = [s(8, i) for i in range(1, 8)]
+dist8 = {ident(8): 0}
+frontier = [ident(8)]
+while frontier and (al not in dist8 or be not in dist8):
+    new = []
+    for g in frontier:
+        for x in S8:
+            h = compose(g, x)
+            if h not in dist8:
+                dist8[h] = dist8[g] + 1
+                new.append(h)
+    frontier = new
+assert dist8[al] == 15 and dist8[be] == 16
+# no fewer transpositions: c changes by exactly one per transposition (checked for n <= 6 above), so
+# a product of m transpositions has at least 8 - m cycles
+assert all(abs(ncycles(compose(al, x)) - ncycles(al)) == 1 for x in transpositions(8))
+done(X + "21")
 
 print("all checks passed")

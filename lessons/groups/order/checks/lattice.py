@@ -371,7 +371,20 @@ for x in range(0, 13):
         assert gcd(x, y) == inf(NN, divides, [x, y])
         if lcm <= 40:
             assert lcm == sup(NN, divides, [x, y])
+assert sup(NN, divides, []) == 1 and inf(NN, divides, []) == 0
+assert sup(NN, divides, [2, 3, 4]) == 12
 print("ok (instances only) grp.order.eg-divisibility-complete")
+
+
+# --- Connections, "What uses it": a family closed under non-empty intersections, without
+# the whole set, need not be a lattice: {0, {1}, {2}} in P({1, 2}) ---------------------------
+FAM = [frozenset(), frozenset({1}), frozenset({2})]
+for k in range(1, len(FAM) + 1):
+    for sub in combinations(FAM, k):
+        assert frozenset.intersection(*sub) in FAM
+assert upper_bounds(FAM, subset_leq, [frozenset({1}), frozenset({2})]) == []
+assert not is_lattice(FAM, subset_leq)
+print("ok (Connections) intersection-closed family without the whole set")
 
 
 # --- grp.order.eg-abelian-subgroups-of-s3 --------------------------------------------
@@ -446,6 +459,10 @@ done("grp.order.false-meets-suffice")
 # --- grp.order.false-lattice-complement-is-group-complement ----------------------------
 assert T1 & T2 == E3 and join(T1, T2, 3) == S3 and len(product_set(T1, T2)) == 4
 assert product_set(T1, T2) != product_set(T2, T1)
+# (1 2)(1 3) = (1 3 2) lies in T12 T13; T13 T12 is {e, (1 2), (1 3), (1 2 3)} (points from 0 here)
+assert mul(cyc(3, (0, 1)), cyc(3, (0, 2))) == cyc(3, (0, 2, 1)) and cyc(3, (0, 2, 1)) in product_set(T1, T2)
+assert set(product_set(T2, T1)) == {identity(3), cyc(3, (0, 1)), cyc(3, (0, 2)), cyc(3, (0, 1, 2))}
+assert mul(cyc(3, (0, 2)), cyc(3, (0, 1))) == cyc(3, (0, 1, 2))
 done("grp.order.false-lattice-complement-is-group-complement")
 
 

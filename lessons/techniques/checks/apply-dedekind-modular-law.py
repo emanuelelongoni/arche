@@ -390,7 +390,11 @@ for G in (S4, D4):
     pairs = [(Ss, S) for S in G.subgroups() for Ss in G.subgroups() if Ss <= S and G.sub(S).is_normal(Ss)]
     for (As, A_) in pairs:
         for (Bs, B_) in pairs:
-            assert (A_ & B_) & G.prod(As, A_ & Bs) == G.prod(As & B_, A_ & Bs)
+            Dset = G.prod(As & B_, A_ & Bs)
+            assert (A_ & B_) & G.prod(As, A_ & Bs) == Dset
+            # the other wing, letters exchanged, gives the reversed product, which is the same set
+            assert (A_ & B_) & G.prod(Bs, B_ & As) == G.prod(A_ & Bs, As & B_) == Dset
+            assert G.is_sub(Dset) and {G.inv(d) for d in Dset} == Dset
 done(u)
 
 # Worked instance 5: the diamond, X -> XN and Y -> Y cap H.
@@ -625,6 +629,14 @@ for (G, deg) in ((D6, 6), (D4, 4), (S4, 4)):
         imgs = {frozenset(g[x] for x in Bk) for g in G.els}
         assert all(A == B_ or not (A & B_) for A in imgs for B_ in imgs)
         assert len(Bk) == len(H) // len(stab)
+        # the second route: for every transitive K, K_x <= K cap L, L.x = (K cap L).x, and the
+        # translates k.(L.x) are the images of the left cosets k(K cap L), equal or disjoint
+        for K in (K_ for K_ in G.subgroups() if len(orbit(K_, 0)) == deg):
+            J = K & H
+            assert (K & stab) <= J and orbit(J, 0) == Bk
+            for k in K:
+                assert frozenset(k[x] for x in Bk) == frozenset(G.mul(k, j)[0] for j in J)
+            assert set().union(*({k[x] for x in Bk} for k in K)) == set(range(deg))
 done(u)
 
 u = "x.tech.apply-dedekind-modular-law.12"
@@ -667,7 +679,10 @@ for G in (S4, D6, A42):
             P = sylows(G.sub(N), p)[0]
             M = G.normaliser(P)
             for L in overgroups(G, M):
-                assert G.normaliser(L) == L
+                X = G.normaliser(L)
+                assert X == L
+                # the move factorises X = (N cap X) N_G(P), since X contains N_G(P)
+                assert G.prod(N & X, M) == X
 # line 5 is wrong: with N = G = S_4 and p = 3, L = S_4 and P is not normal in it
 assert S4.normaliser(P3) == STAB4 and not S4.is_normal(P3)
 # the accepted orders: 3 before 7, 6 and 1 (they mention X); 7 and 4 before 6; 6 before 1.

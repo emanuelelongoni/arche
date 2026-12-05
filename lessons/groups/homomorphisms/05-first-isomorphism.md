@@ -78,7 +78,7 @@ connections:
     reason: The theorem realises G/K as the image of f, which lies in H. A subgroup of G that the projection maps isomorphically onto G/K is a complement of K, and need not exist; the quaternion group and its centre are a witness.
 checks:
   scripts: [checks/first_isomorphism.py]
-  attack: {date: null, objections: 0, open: 0}
+  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
 ---
 
 # The universal property of the quotient and the first isomorphism theorem

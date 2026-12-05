@@ -297,7 +297,20 @@ assert m_orders.count(2) == 1
 assert all(D6.mul(D6.mul(D6.pw(a1, i), b1), D6.mul(D6.pw(a1, i), b1)) == D6.mul(b1, b1) for i in range(6))
 # order 8: D_4 has five involutions, Q_8 one
 assert D4.stats()[2] == 5 and Q8.stats()[2] == 1
-say(uid, "hexagon: 7 involutions; matrices: relations hold, 12 matrices, (a^i b)^2 = -I, 1 involution; D4 5, Q8 1")
+# instances of the general claim in the answer: in each of the five groups, whenever a has order 6, b inverts a
+# and a, b generate, b^2 is e or a^3 (the unit is not marked script: the claim is proved by an argument)
+n_pairs = 0
+for G in FIVE:
+    for a_ in G.elements:
+        if G.order(a_) != 6:
+            continue
+        for b_ in G.elements:
+            if G.conj(b_, a_) == G.inv(a_) and len(G.closure([a_, b_])) == 12:
+                assert G.mul(b_, b_) in (G.e, G.pw(a_, 3)), G.name
+                n_pairs += 1
+assert n_pairs > 0
+say(uid, "hexagon: 7 involutions; matrices: relations hold, 12 matrices, (a^i b)^2 = -I, 1 involution; D4 5, Q8 1; "
+    "instances: b^2 in {e, a^3} in all five groups")
 
 # --- dic3-two-presentations ----------------------------------------------------------
 uid = "grp.classification.dic3-two-presentations"
@@ -332,6 +345,12 @@ assert len({S3C4.mul(S3C4.pw(X, i), S3C4.pw(Y, j)) for i in range(3) for j in ra
 assert S3C4.closure([X, Y]) == M
 assert isomorphic(DIC, S3C4.sub(M))
 say(uid, "both presentations have order 12; substitutions inverse; normal forms distinct; one involution; centre order 2; S3xC4 model")
+
+uid = "grp.classification.dic3-two-presentations.proof-tietze-and-twist-criterion"
+# Part 2: phi(x^i y^j) = a^(2i) b^j = a^(2i+3q) b^j' with j = 2q + j'; the exponents 2i + 3q cover Z/6 once
+assert sorted((2 * i + 3 * q) % 6 for i in range(3) for q in range(2)) == list(range(6))
+assert {DIC.mul(DIC.pw(A7, 2 * i), DIC.pw(B7, j)) for i in range(3) for j in range(4)} == {dic_word(k, jj) for k in range(6) for jj in range(2)}
+say(uid, "instances of the steps: 2i + 3q (i < 3, q < 2) runs over Z/6 once; the images a^(2i) b^j are the twelve a^k b^j'")
 
 # --- order-12-five-distinct and its two proofs --------------------------------------
 uid = "grp.classification.order-12-five-distinct"
@@ -373,6 +392,7 @@ say(uid, "abelian: C12, C6xC2; element of order 4: C12, Dic3; subgroup of order 
 
 # --- examples -------------------------------------------------------------------------
 uid = "grp.classification.eg-twist-3-4"
+# here fa plays x (order 3) and fb plays y (order 4), as in the lesson
 for t in range(6):
     rels = [fa**3, fb**4, fb * fa * fb**-1 * fa**-t]
     n = presented_order(rels)
@@ -387,7 +407,7 @@ for t in range(6):
         assert not G.is_abelian() and isomorphic(G, DIC)
     if t % 3 == 0:
         assert G.is_abelian() and any(G.order(g) == 4 for g in G.elements)
-assert pow(2, 3, 3) == 2   # b -> b^3 changes the twist 2 to 2^3 = 2 mod 3
+assert pow(2, 3, 3) == 2   # y -> y^3 changes the twist 2 to 2^3 = 2 mod 3
 say(uid, "t = 0..5: orders 4,12,12,4,12,12; t=1 gives C12, t=2 gives Dic3, t=0 gives C4")
 
 uid = "grp.classification.eg-five-groups-of-order-12"
@@ -426,6 +446,11 @@ assert D6.closure([r]) in six
 assert frozenset({D6.e, D6.pw(r, 2), D6.pw(r, 4)} | {D6.mul(D6.pw(r, i), s) for i in (0, 2, 4)}) in six
 assert frozenset({D6.e, D6.pw(r, 2), D6.pw(r, 4)} | {D6.mul(D6.pw(r, i), s) for i in (1, 3, 5)}) in six
 assert all(D6.conj(r, D6.mul(D6.pw(r, i), s)) == D6.mul(D6.pw(r, i + 2), s) for i in range(6))
+assert six == {D6.closure([r]),
+               frozenset({D6.e, D6.pw(r, 2), D6.pw(r, 4)} | {D6.mul(D6.pw(r, i), s) for i in (0, 2, 4)}),
+               frozenset({D6.e, D6.pw(r, 2), D6.pw(r, 4)} | {D6.mul(D6.pw(r, i), s) for i in (1, 3, 5)})}
+assert [g for g in D6.elements if D6.order(g) == 3] and all(g in (D6.pw(r, 2), D6.pw(r, 4)) for g in D6.elements if D6.order(g) == 3)
+assert all(D6.mul(D6.mul(D6.pw(r, i), s), D6.pw(r, 3)) == D6.mul(D6.pw(r, 3), D6.mul(D6.pw(r, i), s)) for i in range(6))
 # A_4 is not abelian: (1 2 3)(1 2)(3 4) = (1 3 4), (1 2)(3 4)(1 2 3) = (2 4 3)
 assert A4.mul(v4, u4) == perm([(2, 4, 3)], 4)
 # the S_7 models: (1 2 3)(4 5 6 7) has order 12
@@ -504,18 +529,19 @@ assert isomorphic(S3C2, D6) and len(S3C2) == 12
 say(uid, "S3 x C2 is isomorphic to D6")
 
 uid = "grp.classification.false-twist-4-3"
+# fa plays x (order 4) and fb plays y (order 3)
 rels = [fa**4, fb**3, fb * fa * fb**-1 * fa**-3]
 assert presented_order(rels) == 6
 G = presented_perm_group(rels)
 assert len(G) == 6 and G.is_abelian() and any(G.order(g) == 6 for g in G.elements)
 assert pow(3, 3, 4) == 3 and 3**3 == 27
-# in C_6 = <g>: a = g^3, b = g^2 satisfy the relations
+# in C_6 = <g>: x = g^3, y = g^2 satisfy the relations
 C6 = perm_group([perm([(1, 2, 3, 4, 5, 6)], 6)], 6)
 g = perm([(1, 2, 3, 4, 5, 6)], 6)
 aa, bb = C6.pw(g, 3), C6.pw(g, 2)
 assert C6.pw(aa, 4) == C6.e and C6.pw(bb, 3) == C6.e and C6.conj(bb, aa) == C6.pw(aa, 3)
 assert C6.closure([aa, bb]) == frozenset(C6.elements)
-say(uid, "a^4 = b^3 = e, b a b^-1 = a^3 defines a group of order 6, cyclic; 3^3 = 27 = 3 mod 4")
+say(uid, "x^4 = y^3 = e, y x y^-1 = x^3 defines a group of order 6, cyclic; 3^3 = 27 = 3 mod 4")
 
 uid = "grp.classification.false-quotient-by-centre-separates"
 QD6 = quotient(D6, D6.centre())
@@ -560,24 +586,53 @@ assert frozenset({D6.e, zD, s6, D6.mul(zD, s6)}) in D6.subgroups()
 say(uid, "subgroups C4, C6, V4, S3 in the five; C12 and Dic3 have the same row")
 
 uid = "x.grp.classification.five-groups-of-order-12.05"
-pairs = {G.name: (len(G.centre()), G.stats().get(2, 0)) for G in FIVE}
-assert pairs == {"C12": (12, 1), "C6xC2": (12, 3), "A4": (1, 3), "D6": (2, 7), "Dic3": (2, 1)}
+
+
+def classes(G):
+    out, seen = [], set()
+    for u in G.elements:
+        if u not in seen:
+            c = frozenset(G.conj(g, u) for g in G.elements)
+            seen |= c
+            out.append(c)
+    return out
+
+
+pairs = {G.name: (len(classes(G)), G.stats().get(2, 0)) for G in FIVE}
+assert pairs == {"C12": (12, 1), "C6xC2": (12, 3), "A4": (4, 3), "D6": (6, 7), "Dic3": (6, 1)}
 assert len(set(pairs.values())) == 5
 assert len({p[0] for p in pairs.values()}) == 3 and len({p[1] for p in pairs.values()}) == 3
-say(uid, "(order of centre, involutions) = (12,1),(12,3),(1,3),(2,7),(2,1): all different")
+# the classes named in the solution
+P6 = lambda k: D6.pw(r6, k)
+assert set(classes(D6)) == {frozenset({D6.e}), frozenset({P6(3)}), frozenset({P6(1), P6(5)}), frozenset({P6(2), P6(4)}),
+                            frozenset(D6.mul(P6(i), s6) for i in (0, 2, 4)), frozenset(D6.mul(P6(i), s6) for i in (1, 3, 5))}
+assert set(classes(DIC)) == {frozenset({DIC.e}), frozenset({a3}), frozenset({A7, DIC.pw(A7, 5)}), frozenset({DIC.pw(A7, 2), DIC.pw(A7, 4)}),
+                             frozenset(dic_word(i, 1) for i in (0, 2, 4)), frozenset(dic_word(i, 1) for i in (1, 3, 5))}
+c3 = perm([(1, 2, 3)], 4)
+assert frozenset(g for g in A4.elements if A4.mul(g, c3) == A4.mul(c3, g)) == A4.closure([c3])
+assert sorted(len(c) for c in classes(A4)) == [1, 3, 4, 4]
+assert A4.conj(c3, perm([(2, 3), (1, 4)], 4)) == perm([(3, 1), (2, 4)], 4)
+assert A4.centre() == frozenset({A4.e})
+say(uid, "(classes, involutions) = (12,1),(12,3),(4,3),(6,7),(6,1): all different; neither number alone separates")
 
 uid = "x.grp.classification.five-groups-of-order-12.06"
 assert A4.centre() == frozenset({A4.e})
 T = presented_perm_group(P2)
 assert len(T) == 12 and isomorphic(T, DIC)
-# in the S_7 copy (x = a, y = b of the exercise): y^2 central and not e; <y> cyclic of order 4
+# in the S_7 copy (x7, y7 are the x and y of the exercise): y^2 central and not e; <y> cyclic of order 4
 assert DIC.pw(y7, 2) in DIC.centre() and DIC.pw(y7, 2) != DIC.e and len(DIC.closure([y7])) == 4
 assert zD in D6.centre() and zD != D6.e
 P = frozenset({D6.e, zD, s6, D6.mul(zD, s6)})
 assert P in D6.subgroups() and isomorphic(D6.sub(P), V4)
 assert all(isomorphic(D6.sub(h), V4) for h in D6.subgroups() if len(h) == 4)
 assert all(isomorphic(DIC.sub(h), C4) for h in DIC.subgroups() if len(h) == 4)
-say(uid, "Z(A4) trivial; b^2 central in T, r^3 central in D6; Sylow 2: cyclic in T, V4 in D6")
+say(uid, "Z(A4) trivial; y^2 central in T, r^3 central in D6; Sylow 2: cyclic in T, V4 in D6")
+
+uid = "x.grp.classification.five-groups-of-order-12.08"
+# reason W does not belong: the elements of order 6 in D6 are r, r^5, with cube r^3, and nothing in D6 squares to r^3
+assert {g for g in D6.elements if D6.order(g) == 6} == {r6, D6.pw(r6, 5)} and D6.pw(D6.pw(r6, 5), 3) == zD
+assert not any(D6.mul(g, g) == zD for g in D6.elements)
+say(uid, "instances only: no element of D6 squares to r^3, the cube of each element of order 6")
 
 uid = "x.grp.classification.five-groups-of-order-12.09"
 subs = [h for h in DIC.subgroups() if 1 < len(h) < 12]

@@ -361,6 +361,7 @@ assert is_char(GL, Q, SL) and GL.is_normal(Q)
 assert sum(1 for K in GL.subgroups() if len(K) == 8) == 7
 assert sum(1 for K in GL.subgroups() if len(K) == 16) == 3 and not any(len(K) == 32 for K in GL.subgroups())
 assert sorted(GL.order(m) for m in Q) == [1, 2] + [4] * 6
+assert all(24 % GL.order(m) == 0 for m in SL) and not any(GL.order(m) >= 16 for m in SL)   # no order 16 or more
 done(U)
 
 # --- eg-minimal-normal-is-elementary-abelian ---------------------------------------------
@@ -453,6 +454,12 @@ for k in range(4):
 assert all(alpha[D4.mul(x, y)] == D4.mul(alpha[x], alpha[y]) for x in D4.els for y in D4.els)
 assert frozenset(alpha[x] for x in N4) == frozenset([D4.e, D4.rot(2), pmul(r, s), pmul(D4.rot(3), s)])
 assert is_char(A4, V4, A4.all) and nn_witnesses(A4, need_char=True)
+autD4 = automorphisms(D4, D4.all)
+charD4 = [K for K in D4.subgroups() if is_char(D4, K, D4.all, autD4)]
+assert set(charD4) == {frozenset([D4.e]), D4.centre(), D4.gen([r]), D4.all}
+assert D4.centre() == D4.gen([D4.rot(2)])
+for C in charD4[:-1]:                                   # {e}, Z(D_4), <r>: every subgroup is normal in D_4
+    assert all(D4.is_normal(K) for K in D4.subgroups() if K <= C)
 cr = {x: D4.conj(r, x) for x in N4}
 assert cr[s] == pmul(D4.rot(2), s) and cr[pmul(D4.rot(2), s)] == s and cr[D4.rot(2)] == D4.rot(2)
 done(U)
@@ -516,6 +523,9 @@ two = [K for K in D12.subgroups() if len(K) == 2]
 assert len(two) == 13 and sum(1 for K in two if not D12.is_normal(K)) == 12
 for k in range(12):
     assert D12.conj(D12.r, pmul(D12.rot(k), D12.s)) == pmul(D12.rot(k + 2), D12.s)
+    assert D12.conj(D12.s, D12.rot(k)) == D12.rot(-k)                  # s r^d s^-1 = r^-d
+assert sorted(len(K) for K in D12.subgroups() if K <= R12) == [1, 2, 3, 4, 6, 12]
+assert all(K == D12.gen([D12.rot(12 // len(K))]) for K in D12.subgroups() if K <= R12)
 done("x.tech.pass-through-a-characteristic-subgroup.01")
 
 assert [d % 5 for d in (1, 3, 9)] == [1, 3, 4]
@@ -550,6 +560,15 @@ core = frozenset.intersection(*syl2)
 assert core == V4 and all(V4 <= Q_ for Q_ in syl2)
 largest = max((K for K in S4.normal_subgroups() if K <= P), key=len)
 assert largest == V4
+transp = [x for x in S4.els if S4.order(x) == 2 and sign(x) == -1]
+four_cycles = [x for x in S4.els if S4.order(x) == 4]
+assert len(transp) == 6 and len(four_cycles) == 6 and S4.gen(transp) == S4.all
+for x in transp + four_cycles:                                     # each class is a cycle type
+    assert frozenset(S4.conj(g, x) for g in S4.els) == frozenset(transp if x in transp else four_cycles)
+assert {S4.mul(x, x) for x in four_cycles} == V4 - {S4.e} and len(four_cycles) + 3 + 1 == 10 > 8
+for Q_ in syl2:
+    assert not Q_ <= A4_in_S4 and Q_ & A4_in_S4 == V4
+    assert all(K <= A4_in_S4 for K in S4.normal_subgroups() if K <= Q_)
 done("x.tech.pass-through-a-characteristic-subgroup.05")
 
 
@@ -583,6 +602,9 @@ for G in order30:
     H = frozenset(G.mul(a, b) for a in P3_ for b in P5_)
     assert len(H) == 15 and G.gen(H) == H and G.is_normal(H)
     assert any(G.order(x) == 15 for x in H)                 # cyclic
+    assert all(x in H for x in G.els if G.order(x) % 2 == 1)  # the other route: odd order lies in H
+    assert sum(1 for K in G.subgroups() if len(K) == 5 and K <= H) == 1
+    assert sum(1 for K in G.subgroups() if len(K) == 3 and K <= H) == 1
 done("x.tech.pass-through-a-characteristic-subgroup.08 (the four groups of order 30)")
 
 D8 = dihedral(8)
@@ -679,6 +701,8 @@ for G, N in ((S4, A4_in_S4), (GL, SL)):
     yes = [G.centre(N), O_p(G, 2, N), O_p(G, 3, N), frozenset.intersection(*maxN),
            G.gen([x for x in N if G.order(x) == 2])]
     assert all(G.is_normal(Y) for Y in yes)
+a = perm(4, (1, 2), (3, 4)); b = A4.conj(c123, a); c = A4.conj(c123, b)
+assert len({a, b, c}) == 3 and A4.conj(c123, c) == a and {a, b, c} == V4 - {A4.e}
 assert [K for K in A4.subgroups() if K < V4 and len(K) == 2] and not any(
     A4.is_normal(K) for K in A4.subgroups() if K < V4 and len(K) == 2)
 done("x.tech.pass-through-a-characteristic-subgroup.15 (the witnesses; the 'yes' items in S_4 > A_4 and GL_2(F_3) > SL_2(F_3))")

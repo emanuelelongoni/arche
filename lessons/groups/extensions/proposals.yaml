@@ -1,12 +1,33 @@
-# Proposals from the grp.extensions cluster to the orchestrating session.
 techniques: []
 cross_cluster_proofs: []
-cross_links: []
+cross_links:
+- from: grp.extensions.split-iff-complement
+  rel: equivalent-to
+  to: grp.products.split-iff-section
+  reason: the same criterion, stated for an extension here and for a normal subgroup there; grp.products
+    should link back
+- from: grp.extensions.retraction-gives-direct-product
+  rel: equivalent-to
+  to: grp.products.retraction-gives-direct-factor
+  reason: the same statement in the two clusters; grp.products should link back
+- from: grp.extensions.free-quotient-splits
+  rel: generalises
+  to: grp.products.infinite-cyclic-quotient-splits
+  reason: an infinite cyclic group is free of rank one
+- from: grp.extensions.false-complement-passes-down
+  rel: contrasts-with
+  to: grp.products.complements-in-intermediate-and-quotient
+  reason: complements pass to intermediate subgroups and quotients in the stated sense, but not in the
+    tempting one refuted here
 disputed: []
 requests:
-  - what: >
-      Extend depends_on of grp.extensions in clusters.yaml: plan.yaml assumes anchors of
-      grp.series, grp.free, grp.order, grp.classification and grp.permutations, which are not
-      listed there (exercise ideas also draw on grp.zoo, grp.nilpotent and grp.linear).
+- what: 'Extend depends_on of grp.extensions in clusters.yaml: plan.yaml assumes anchors of grp.series,
+    grp.free, grp.order, grp.classification and grp.permutations, which are not listed there (exercise
+    ideas also draw on grp.zoo, grp.nilpotent and grp.linear).
+
+    '
+- what: Register x.grp.extensions.split-extensions.10 as an instance of tech.supplement-a-maximal-subgroup
+    and x.grp.extensions.split-extensions.12 as an instance of tech.tabulate-and-guess in lessons/techniques/registry.yaml.
 notes:
-  - "Resolved in the second run: the gate now reads a cluster's plan.yaml, so the earlier request to copy plan.yaml into lessons/blueprint/ is withdrawn and lessons cite planned ids in [[...]]."
+- 'Resolved in the second run: the gate now reads a cluster''s plan.yaml, so the earlier request to copy
+  plan.yaml into lessons/blueprint/ is withdrawn and lessons cite planned ids in [[...]].'

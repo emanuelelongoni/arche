@@ -305,10 +305,14 @@ for n in (1, 2, 3):
     C = cyclic(n)
     assert all(C.count_order(d) >= 1 for d in range(1, n + 1) if n % d == 0)
 assert {d: A4.count_order(d) for d in (4, 6, 12)} == {4: 0, 6: 0, 12: 0}
+closed = lambda H: all(A4.mul(x, y) in H for x in H for y in H)
+assert not [H for H in combinations(A4.el, 6) if A4.e in H and closed(set(H))]   # no subgroup of order 6
 done("grp.actions.false-element-of-every-divisor-order")
 
 assert len(V4.subgroups_of_prime_order(2)) == 3 and V4.count_order(2) == 3
 assert len(S3.subgroups_of_prime_order(2)) == 3
+assert len(S3.subgroups_of_prime_order(3)) == 1 and len(D5.subgroups_of_prime_order(5)) == 1
+assert len(direct(cyclic(3), cyclic(3)).subgroups_of_prime_order(3)) == 4
 done("grp.actions.false-unique-subgroup-of-order-p")
 
 C4 = cyclic(4)                      # g = 1, N = {0, 2}
@@ -336,7 +340,7 @@ done("x.grp.actions.cauchy.01")
 
 # --- x.grp.actions.cauchy.04 ----------------------------------------------------------
 C3xC3 = direct(cyclic(3), cyclic(3))
-assert C3xC3.count_order(3) == 8 and V4.count_order(2) == 3 and cyclic(5).count_order(5) == 4
+assert C3xC3.count_order(3) == 8 and V4.count_order(2) == 3 and cyclic(3).count_order(3) == 2
 subs = D4.subgroups_of_prime_order(2)
 assert len(subs) == 5 and 8 % 5 != 0
 assert frozenset({D4.e, pmul(r4, r4)}) in subs
@@ -383,7 +387,9 @@ done("x.grp.actions.cauchy.09")
 
 # --- x.grp.actions.cauchy.11 ----------------------------------------------------------
 C8 = cyclic(8)
-assert Q8.count_order(2) == 1 and C8.count_order(2) == 1
+assert Q8.count_order(2) == 1 and C8.count_order(2) == 1 and C8.order(4) == 2
+assert not Q8.is_abelian() and mmul(QI, QJ) == QK and mmul(QJ, QI) == neg(QK)
+assert len(S3.centre()) == 1 and S3.count_order(2) == 3
 done("x.grp.actions.cauchy.11")
 
 # --- x.grp.actions.cauchy.13 ----------------------------------------------------------
@@ -409,7 +415,7 @@ done("x.grp.actions.cauchy.15")
 # --- x.grp.actions.cauchy.16 ----------------------------------------------------------
 assert len(C3xC3.subgroups_of_prime_order(3)) == 4 and C3xC3.count_order(3) == 8
 assert len(cyclic(9).subgroups_of_prime_order(3)) == 1
-for G in (cyclic(3), cyclic(6), S3):                  # every group of order below 9 divisible by 3 is one of these
+for G in (cyclic(3), cyclic(6), S3):                  # small groups with one subgroup of order 3, for comparison
     assert len(G.subgroups_of_prime_order(3)) == 1
 assert all(p * p - 1 + 1 >= 9 for p in (3, 5, 7))
 done("x.grp.actions.cauchy.16")

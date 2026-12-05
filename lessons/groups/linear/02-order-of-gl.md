@@ -19,7 +19,7 @@ assumes:
   - id: grp.homs.automorphism-group
     reason: The theorem on C_p^n is a statement about its automorphism group under composition.
   - id: grp.pgroups.elementary-abelian
-    reason: The solutions of Exercises 9 and 10 use that the subgroups of C_p^n are its F_p-subspaces; the theorem on automorphisms is proved here without it.
+    reason: The comparison of the two proofs of the theorem on C_p^n cites it (in an elementary abelian group, subgroups are subspaces and homomorphisms are linear maps); Exercise 9 re-proves the part it needs, that the subgroups of C_p^n are its F_p-subspaces, and the theorem on automorphisms is proved here without it.
   - id: grp.zoo.s3
     reason: The example identifying GL_2(F_2) names the group S_3 of permutations of three objects.
   - id: grp.products.internal-direct-product
@@ -73,10 +73,10 @@ connections:
   - from: grp.linear.false-gl-is-sl-times-scalars
     rel: contrasts-with
     to: grp.linear.sl-normal-in-gl
-    reason: GL_n(F) always splits over SL_n(F) by the matrices diag(d, 1, ..., 1), which are not normal; the scalars are normal but give a direct product only when gcd(n, q - 1) = 1.
+    reason: GL_n(F) always splits over SL_n(F) by the matrices diag(d, 1, ..., 1), which form a normal subgroup only when n = 1 or F = F_2; the scalars are normal, but for F = F_q they give a direct product only when gcd(n, q - 1) = 1.
 checks:
   scripts: [checks/order_of_gl.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 19, open: 0, note: "one round: round 1 read the whole lesson; 4 errors, 1 gap, 6 unclear, 8 nits; all accepted and fixed, none disputed"}
 ---
 
 # How many invertible matrices: the orders of $GL_n$ and $SL_n$ over a finite field, bases and subspaces
@@ -85,7 +85,7 @@ Throughout, $F$ is a field and $F^\ast$ its group of non-zero elements under mul
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.linear.pair-gl2-f2-and-gl2-f3 check=script -->
+<!-- unit: kind=pair id=grp.linear.pair-gl2-f2-and-gl2-f3 check=attacked,script -->
 **Two small groups of matrices, counted.**
 
 *Case 1: $GL_2(\mathbb{F}_2)$ moving the non-zero vectors.* The plane $\mathbb{F}_2^2$ has four vectors, and three of them are non-zero:
@@ -122,7 +122,7 @@ Over $\mathbb{F}_q$ a line has $q$ vectors, so this gives $(q^2 - 1)(q^2 - q)$: 
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.linear.regular-action-on-bases check=none -->
+<!-- unit: kind=theorem id=grp.linear.regular-action-on-bases check=attacked -->
 **Theorem ($GL_n$ acts simply transitively on ordered bases).** Let $F$ be any field and $n \ge 1$. An *ordered basis* of $F^n$ is a list $(v_1, \dots, v_n)$ of vectors forming a basis. The rule
 
 $$g \cdot (v_1, \dots, v_n) = (g v_1, \dots, g v_n)$$
@@ -133,35 +133,35 @@ is an action of $GL_n(F)$ on the set of ordered bases, and:
 2. For $1 \le k \le n$, $GL_n(F)$ acts transitively on the set of linearly independent $k$-tuples of vectors of $F^n$, by the same rule.
 3. For $0 \le k \le n$, $GL_n(F)$ acts transitively on the set of $k$-dimensional subspaces of $F^n$, by $g \cdot W = gW = \lbrace gw : w \in W \rbrace$.
 
-<!-- unit: kind=theorem id=grp.linear.count-independent-tuples check=none -->
+<!-- unit: kind=theorem id=grp.linear.count-independent-tuples check=attacked -->
 **Lemma (independent tuples over a finite field).** For $0 \le k \le n$, the number of linearly independent $k$-tuples $(v_1, \dots, v_k)$ of vectors of $\mathbb{F}_q^n$ is
 
 $$N_q(n, k) = \prod_{i=0}^{k-1} (q^n - q^i) = (q^n - 1)(q^n - q) \cdots (q^n - q^{k-1}),$$
 
 the empty product $1$ when $k = 0$.
 
-<!-- unit: kind=theorem id=grp.linear.order-of-gl check=none -->
+<!-- unit: kind=theorem id=grp.linear.order-of-gl check=attacked -->
 **Theorem (the order of $GL_n(\mathbb{F}_q)$).** For $n \ge 1$ and every prime power $q$,
 
 $$|GL_n(\mathbb{F}_q)| = \prod_{i=0}^{n-1} (q^n - q^i) = q^{n(n-1)/2} \prod_{i=1}^{n} (q^i - 1).$$
 
 In particular, if $q$ is a power of the prime $p$, the largest power of $p$ dividing $|GL_n(\mathbb{F}_q)|$ is $q^{n(n-1)/2}$, because no factor $q^i - 1$ is divisible by $p$.
 
-<!-- unit: kind=theorem id=grp.linear.order-of-sl check=none -->
+<!-- unit: kind=theorem id=grp.linear.order-of-sl check=attacked -->
 **Theorem (the order of $SL_n(\mathbb{F}_q)$).** For $n \ge 1$ and every prime power $q$,
 
 $$|SL_n(\mathbb{F}_q)| = \frac{|GL_n(\mathbb{F}_q)|}{q - 1} = q^{n(n-1)/2} \prod_{i=2}^{n} (q^i - 1).$$
 
 For $n = 1$ the product is empty and $SL_1(\mathbb{F}_q) = \lbrace 1 \rbrace$.
 
-<!-- unit: kind=theorem id=grp.linear.counting-subspaces check=none -->
+<!-- unit: kind=theorem id=grp.linear.counting-subspaces check=attacked -->
 **Theorem (counting subspaces).** For $0 \le k \le n$, the number of $k$-dimensional subspaces of $\mathbb{F}_q^n$ is
 
 $$\binom{n}{k}_q = \prod_{i=0}^{k-1} \frac{q^{n-i} - 1}{q^{i+1} - 1} = \frac{N_q(n, k)}{N_q(k, k)} = \frac{|GL_n(\mathbb{F}_q)|}{|GL_k(\mathbb{F}_q)|\,|GL_{n-k}(\mathbb{F}_q)|\, q^{k(n-k)}},$$
 
 with $|GL_0(\mathbb{F}_q)|$ read as $1$. The number $\binom{n}{k}_q$ is called a *Gaussian binomial coefficient*. For $k = 1$ it is $(q^n - 1)/(q - 1)$, the number of lines.
 
-<!-- unit: kind=theorem id=grp.linear.aut-of-elementary-abelian check=none -->
+<!-- unit: kind=theorem id=grp.linear.aut-of-elementary-abelian check=attacked -->
 **Theorem (the automorphisms of $C_p^n$).** Let $p$ be a prime and $n \ge 1$. Write the direct product $C_p^n$ of $n$ cyclic groups of order $p$ additively, as the group $\mathbb{F}_p^n$ of column vectors under addition (a generator of the $j$-th factor becomes $e_j$). Then every automorphism of this group has the form $x \mapsto Ax$ for exactly one $A \in GL_n(\mathbb{F}_p)$, every $A \in GL_n(\mathbb{F}_p)$ gives an automorphism in this way, and the map sending the automorphism to $A$ is an isomorphism
 
 $$\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p) .$$
@@ -170,7 +170,7 @@ So $|\mathrm{Aut}(C_p^n)| = (p^n - 1)(p^n - p) \cdots (p^n - p^{n-1})$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.linear.regular-action-on-bases.proof-matrix-with-given-columns of=grp.linear.regular-action-on-bases check=none -->
+<!-- unit: kind=proof id=grp.linear.regular-action-on-bases.proof-matrix-with-given-columns of=grp.linear.regular-action-on-bases check=attacked -->
 **Proof that $GL_n(F)$ acts simply transitively on ordered bases.**
 
 *Idea.* The matrix sending $e_1, \dots, e_n$ to $v_1, \dots, v_n$ is the matrix with columns $v_1, \dots, v_n$, and nothing else does it. Every other statement is reduced to this one by extending to a basis.
@@ -186,7 +186,7 @@ So $|\mathrm{Aut}(C_p^n)| = (p^n - 1)(p^n - p) \cdots (p^n - p^{n-1})$.
 *Uses.* [[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective linear maps preserve independence; independent sets extend to bases; a square matrix is invertible exactly when its columns form a basis.
 *Packaging.* Direct; statements 2 and 3 are reduced to statement 1.
 
-<!-- unit: kind=proof id=grp.linear.count-independent-tuples.proof-avoid-the-span of=grp.linear.count-independent-tuples check=none -->
+<!-- unit: kind=proof id=grp.linear.count-independent-tuples.proof-avoid-the-span of=grp.linear.count-independent-tuples check=attacked -->
 **Proof of the count of independent tuples.**
 
 *Idea.* Choose the vectors one at a time. Each new vector must avoid the span of the earlier ones, and that span has the same size whatever the earlier choices were.
@@ -198,7 +198,7 @@ Every independent $k$-tuple is reached in exactly one way by choosing $v_1$, the
 *Uses.* Linear algebra only.
 *Packaging.* Direct; a count by successive choices, which is an induction on $k$.
 
-<!-- unit: kind=proof id=grp.linear.order-of-gl.proof-count-ordered-bases of=grp.linear.order-of-gl check=none -->
+<!-- unit: kind=proof id=grp.linear.order-of-gl.proof-count-ordered-bases of=grp.linear.order-of-gl check=attacked -->
 **Proof A of the order of $GL_n(\mathbb{F}_q)$: count ordered bases.**
 
 *Idea.* A matrix is its list of columns, and it is invertible exactly when the columns form a basis; the $i$-th column must avoid the $q^{i-1}$ vectors in the span of the earlier ones.
@@ -212,7 +212,7 @@ For the power of $p$: $q^j$ is divisible by $p$ for $j \ge 1$, so $q^j - 1$ leav
 *Uses.* [[grp.linear.regular-action-on-bases]], [[grp.linear.count-independent-tuples]].
 *Packaging.* Direct; a bijection followed by a count.
 
-<!-- unit: kind=proof id=grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors of=grp.linear.order-of-gl check=none -->
+<!-- unit: kind=proof id=grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors of=grp.linear.order-of-gl check=attacked -->
 **Proof B of the order of $GL_n(\mathbb{F}_q)$: the orbit of $e_1$ and its stabiliser.**
 
 *Idea.* $GL_n(\mathbb{F}_q)$ moves $e_1$ to every non-zero vector, and the matrices fixing $e_1$ are built from an arbitrary row and a matrix in $GL_{n-1}(\mathbb{F}_q)$. Induct on $n$.
@@ -236,9 +236,9 @@ because $(n - 1) + (n-1)(n-2)/2 = (n-1)n/2$. $\blacksquare$
 *Uses.* [[grp.actions.orbit-stabiliser]], [[grp.linear.regular-action-on-bases]] (statement 2, for $k = 1$ only), and the expansion of a determinant along a column.
 *Packaging.* Induction on $n$.
 
-**Comparing the two proofs.** Proof A counts a set that the group is in bijection with; it uses no group theory beyond the definition, and it counts more than the group: the same lemma counts independent $k$-tuples, which is what the count of subspaces needs. Proof B uses the action and gives structure that Proof A hides: the stabiliser of a non-zero vector is the set of matrices displayed above, of order $q^{n-1} |GL_{n-1}(\mathbb{F}_q)|$. The map sending that matrix to $A$ is a homomorphism (block multiplication gives $\begin{pmatrix} 1 & b \\ 0 & A \end{pmatrix} \begin{pmatrix} 1 & b' \\ 0 & A' \end{pmatrix} = \begin{pmatrix} 1 & b' + bA' \\ 0 & AA' \end{pmatrix}$), with kernel the $q^{n-1}$ matrices with $A = I$, which multiply by adding their rows $b$. So the stabiliser is an extension of $GL_{n-1}(\mathbb{F}_q)$ by a group isomorphic to $(\mathbb{F}_q^{n-1}, +)$, and the recursion of Proof B is a statement about subgroups, not only about numbers. The two proofs are close relatives, since Proof B's first factor $q^n - 1$ is Proof A's choice of first column; but Proof A builds each matrix and Proof B divides the group into cosets of a stabiliser, so they are counted here as two ideas. Proof B is the one that generalises to groups given as symmetries of something, where no "list of columns" is available: the order of the rotation group of a cube is found the same way in [[grp.actions.eg-cube-rotations]].
+**Comparing the two proofs.** Proof A counts a set that the group is in bijection with; it uses no group theory beyond the definition, and it counts more than the group: the same lemma counts independent $k$-tuples, which is what the count of subspaces needs. Proof B uses the action and gives structure that Proof A hides: the stabiliser of a non-zero vector is the set of matrices displayed above, of order $q^{n-1} |GL_{n-1}(\mathbb{F}_q)|$. The map sending that matrix to $A$ is a homomorphism (block multiplication gives $\begin{pmatrix} 1 & b \\ 0 & A \end{pmatrix} \begin{pmatrix} 1 & b' \\ 0 & A' \end{pmatrix} = \begin{pmatrix} 1 & b' + bA' \\ 0 & AA' \end{pmatrix}$), with kernel the $q^{n-1}$ matrices with $A = I$, which multiply by adding their rows $b$. So the stabiliser has a normal subgroup isomorphic to $(\mathbb{F}_q^{n-1}, +)$, the kernel, with quotient isomorphic to $GL_{n-1}(\mathbb{F}_q)$ (the map is onto, since $b = 0$ is allowed), and the recursion of Proof B is a statement about subgroups, not only about numbers. The two proofs are close relatives, since Proof B's first factor $q^n - 1$ is Proof A's choice of first column; but Proof A builds each matrix and Proof B divides the group into cosets of a stabiliser, so they are counted here as two ideas. Proof B is the one that generalises to groups given as symmetries of something, where no "list of columns" is available: the order of the rotation group of a cube is found the same way in [[grp.actions.eg-cube-rotations]].
 
-<!-- unit: kind=proof id=grp.linear.order-of-sl.proof-index-of-the-kernel of=grp.linear.order-of-sl check=none -->
+<!-- unit: kind=proof id=grp.linear.order-of-sl.proof-index-of-the-kernel of=grp.linear.order-of-sl check=attacked -->
 **Proof A of the order of $SL_n(\mathbb{F}_q)$: the index of a kernel.**
 
 *Idea.* $SL_n(\mathbb{F}_q)$ is the kernel of a homomorphism onto a group of order $q - 1$.
@@ -248,7 +248,7 @@ By [[grp.linear.sl-normal-in-gl]], the determinant is a homomorphism from $GL_n(
 *Uses.* [[grp.linear.sl-normal-in-gl]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.order-of-sl.proof-last-column-on-an-affine-hyperplane of=grp.linear.order-of-sl check=none -->
+<!-- unit: kind=proof id=grp.linear.order-of-sl.proof-last-column-on-an-affine-hyperplane of=grp.linear.order-of-sl check=attacked -->
 **Proof B of the order of $SL_n(\mathbb{F}_q)$: count column by column, with a condition on the last column.**
 
 *Idea.* Choose the first $n - 1$ columns as for $GL_n$. The determinant is then a non-zero linear function of the last column, and it takes the value $1$ on exactly $q^{n-1}$ vectors.
@@ -264,7 +264,7 @@ For $n = 1$ the argument reads: there are no earlier columns, $\lambda(v) = v$, 
 
 **Comparing the two proofs.** Proof A is one line once the determinant is known to be a surjective homomorphism, and it says more than the count: every fibre of the determinant is a coset of $SL_n$, so every non-zero value is taken equally often. Proof B uses no group theory, only linear algebra, and it shows where the factor $q - 1$ goes: the last column has $q^n - q^{n-1} = q^{n-1}(q - 1)$ choices for $GL_n$ and $q^{n-1}$ for $SL_n$. Proof B also adapts to counting matrices with any prescribed non-zero determinant, but so does Proof A, by the cosets. Proof A generalises to any surjective homomorphism; Proof B to any condition that is affine in one column.
 
-<!-- unit: kind=proof id=grp.linear.counting-subspaces.proof-count-independent-tuples-two-ways of=grp.linear.counting-subspaces check=none -->
+<!-- unit: kind=proof id=grp.linear.counting-subspaces.proof-count-independent-tuples-two-ways of=grp.linear.counting-subspaces check=attacked -->
 **Proof A of the count of subspaces: count independent tuples in two ways.**
 
 *Idea.* An independent $k$-tuple is the same as a $k$-dimensional subspace together with an ordered basis of it. Every subspace has the same number of ordered bases.
@@ -284,7 +284,7 @@ after cancelling $q^i$ from the $i$-th factor. As $i$ runs over $0, \dots, k-1$,
 *Uses.* [[grp.linear.count-independent-tuples]].
 *Packaging.* Direct; a double count.
 
-<!-- unit: kind=proof id=grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser of=grp.linear.counting-subspaces check=none -->
+<!-- unit: kind=proof id=grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser of=grp.linear.counting-subspaces check=attacked -->
 **Proof B of the count of subspaces: one orbit, and a block triangular stabiliser.**
 
 *Idea.* $GL_n$ moves any $k$-dimensional subspace to any other, and the matrices fixing $\langle e_1, \dots, e_k \rangle$ are the block upper triangular ones, whose order can be read off their blocks.
@@ -308,7 +308,7 @@ $$\frac{\prod_{i=1}^{n} (q^i - 1)}{\prod_{i=1}^{k} (q^i - 1) \prod_{i=1}^{n-k} (
 
 **Comparing the two proofs.** Proof A needs only the count of independent tuples and no group. Proof B needs the order of $GL$ and the action, and in exchange it finds the stabiliser of a subspace, a *parabolic subgroup* ([[grp.linear.parabolic-subgroups]]): for $k = 1$ and $n = 2$ it is $B_2(\mathbb{F}_q)$, and the stabiliser of a complete flag, which is the intersection of such stabilisers, is $B_n(\mathbb{F}_q)$ (Exercise 7). Proof B's last expression is visibly unchanged when $k$ is replaced by $n - k$, a symmetry that the product form hides (Exercise 8). Neither proof shows that $\binom{n}{k}_q$ is a polynomial in $q$; a third idea, sorting the subspaces by the pivots of a normal form, does (Exercise 19).
 
-<!-- unit: kind=proof id=grp.linear.aut-of-elementary-abelian.proof-additive-maps-are-linear-over-the-prime-field of=grp.linear.aut-of-elementary-abelian check=none -->
+<!-- unit: kind=proof id=grp.linear.aut-of-elementary-abelian.proof-additive-maps-are-linear-over-the-prime-field of=grp.linear.aut-of-elementary-abelian check=attacked -->
 **Proof A of $\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$: additive maps are linear over the prime field.**
 
 *Idea.* Multiplying a vector by an element of $\mathbb{F}_p$ is adding it to itself a whole number of times, and an additive map commutes with that.
@@ -324,7 +324,7 @@ Write $V = \mathbb{F}_p^n$ for the group. An automorphism of $V$ is a bijection 
 *Uses.* [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], and that linear maps of $\mathbb{F}_p^n$ are given by matrices.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.aut-of-elementary-abelian.proof-images-of-a-generating-tuple of=grp.linear.aut-of-elementary-abelian check=none -->
+<!-- unit: kind=proof id=grp.linear.aut-of-elementary-abelian.proof-images-of-a-generating-tuple of=grp.linear.aut-of-elementary-abelian check=attacked -->
 **Proof B of $\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$: an endomorphism is decided by where it sends $e_1, \dots, e_n$.**
 
 *Idea.* List all homomorphisms $V \to V$ by the images of the generators $e_1, \dots, e_n$; every list of images is allowed, because every element of $V$ has order dividing $p$. Then ask which lists give bijections.
@@ -336,11 +336,11 @@ A homomorphism from the finite set $V$ to itself is bijective exactly when it is
 *Uses.* [[grp.homs.automorphism-group]], and that $n$ spanning vectors of an $n$-dimensional space form a basis.
 *Packaging.* Direct: a parametrisation by images of generators, then a test.
 
-**Comparing the two proofs.** Proof A starts from an arbitrary automorphism and shows that it respects scalars; Proof B starts from the generators and builds every homomorphism. Proof A is the reason behind [[grp.pgroups.elementary-abelian]]: in an elementary abelian group, "subgroup" and "subspace", "homomorphism" and "linear map" mean the same. It also shows exactly where primality is used: for $q = p^k$ with $k > 1$, the additive group of $\mathbb{F}_q$ is $C_p^k$, whose automorphism group is $GL_k(\mathbb{F}_p)$, much larger than the group $GL_1(\mathbb{F}_q) = \mathbb{F}_q^\ast$ of $\mathbb{F}_q$-linear bijections. For instance $x \mapsto x^2$ on $\mathbb{F}_4$ is additive, since $(x + y)^2 = x^2 + 2xy + y^2 = x^2 + y^2$ there; it is injective, because only $0$ squares to $0$ and the map is additive, so it is bijective on the finite set $\mathbb{F}_4$. It is not multiplication by a constant: it fixes $1$ but sends $w$ to $w^2 = w + 1 \ne w$. Proof B generalises in another direction: the same argument, with $m$ in place of $p$, shows that $\mathrm{Aut}((\mathbb{Z}/m)^n)$ is the group $GL_n(\mathbb{Z}/m)$ of matrices over $\mathbb{Z}/m$ with an inverse over $\mathbb{Z}/m$ (Exercise 13 finds some of their orders), and for $n = 1$ it is [[grp.homs.aut-of-cyclic]].
+**Comparing the two proofs.** Proof A starts from an arbitrary automorphism and shows that it respects scalars; Proof B starts from the generators and builds every homomorphism. Proof A is the reason behind [[grp.pgroups.elementary-abelian]]: in an elementary abelian group, "subgroup" and "subspace", "homomorphism" and "linear map" mean the same. It also shows exactly where primality is used: for $q = p^k$ with $k > 1$, the additive group of $\mathbb{F}_q$ is $C_p^k$, whose automorphism group is $GL_k(\mathbb{F}_p)$, much larger than the group $GL_1(\mathbb{F}_q) = \mathbb{F}_q^\ast$ of $\mathbb{F}_q$-linear bijections. For instance $x \mapsto x^2$ on $\mathbb{F}_4$ is additive, since $(x + y)^2 = x^2 + 2xy + y^2 = x^2 + y^2$ there; it is injective, because only $0$ squares to $0$ and the map is additive, so it is bijective on the finite set $\mathbb{F}_4$. It is not multiplication by a constant: it fixes $1$ but sends $w$ to $w^2 = w + 1 \ne w$. Proof B generalises in another direction, though only its first half carries over unchanged. With $m$ in place of $p$, its first paragraph shows that the homomorphisms $(\mathbb{Z}/m)^n \to (\mathbb{Z}/m)^n$ are the maps $x \mapsto Ax$ for the $n \times n$ matrices $A$ over $\mathbb{Z}/m$, with composition matching multiplication. The second paragraph used that $n$ spanning vectors form a basis, which is linear algebra over a field, and is replaced by this step: if $x \mapsto Ax$ is bijective, its inverse map is again a homomorphism, so it is $x \mapsto Bx$ for some matrix $B$, and $AB = BA = I$ because both composites are the identity map; conversely, if $AB = BA = I$ then $x \mapsto Bx$ is an inverse map. So $\mathrm{Aut}((\mathbb{Z}/m)^n)$ is the group $GL_n(\mathbb{Z}/m)$ of matrices over $\mathbb{Z}/m$ with an inverse over $\mathbb{Z}/m$ (Exercise 13 finds some of their orders), and for $n = 1$ it is [[grp.homs.aut-of-cyclic]].
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.linear.eg-gl2-f2-is-s3 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-gl2-f2-is-s3 check=attacked,script -->
 **Example ($GL_2(\mathbb{F}_2)$ is $S_3$).** Let $X = \lbrace v_1, v_2, v_3 \rbrace$ be the set of non-zero vectors of $\mathbb{F}_2^2$, numbered as in the pair. $GL_2(\mathbb{F}_2)$ acts on $X$ by $g \cdot v = gv$, so the rule $\rho(g) = (v_i \mapsto g v_i)$ is a homomorphism $\rho : GL_2(\mathbb{F}_2) \to S_3$ ([[grp.actions.action]]), reading a permutation of $v_1, v_2, v_3$ as a permutation of $1, 2, 3$.
 
 *$\rho$ is injective.* If $\rho(g)$ is the identity then $g e_1 = e_1$ and $g e_2 = e_2$, so $g = I$, since the columns of $g$ are $g e_1$ and $g e_2$.
@@ -349,7 +349,7 @@ A homomorphism from the finite set $V$ to itself is bijective exactly when it is
 
 So $\rho$ is an isomorphism $GL_2(\mathbb{F}_2) \cong S_3$ ([[grp.zoo.s3]]), and the table of the pair lists it: $u \mapsto (2\,3)$, $l \mapsto (1\,3)$, $s \mapsto (1\,2)$, $r \mapsto (1\,2\,3)$, $r' \mapsto (1\,3\,2)$. As a check on the homomorphism property, [[grp.linear.eg-gl2-f2]] found $ul = r$, and indeed $(2\,3)(1\,3) = (1\,2\,3)$: right to left, $1 \mapsto 3 \mapsto 2$, $2 \mapsto 2 \mapsto 3$, $3 \mapsto 1 \mapsto 1$. The three matrices of order $2$ go to the three transpositions and the two of order $3$ to the two $3$-cycles. Since every element of $GL_2(\mathbb{F}_2)$ has determinant $1$, the same map identifies $SL_2(\mathbb{F}_2)$ with $S_3$.
 
-<!-- unit: kind=example id=grp.linear.eg-small-orders check=script -->
+<!-- unit: kind=example id=grp.linear.eg-small-orders check=attacked,script -->
 **Example (the orders of some small linear groups).** From [[grp.linear.order-of-gl]] and [[grp.linear.order-of-sl]]:
 
 | Group | Order of $GL_n(\mathbb{F}_q)$ | Factorised | Power of $p$ | Order of $SL_n(\mathbb{F}_q)$ |
@@ -364,7 +364,7 @@ So $\rho$ is an isomorphism $GL_2(\mathbb{F}_2) \cong S_3$ ([[grp.zoo.s3]]), and
 
 In each row the power of $p$ is $q^{n(n-1)/2}$. Over $\mathbb{F}_2$ the groups $GL_n$ and $SL_n$ coincide, because $\mathbb{F}_2^\ast$ has one element. The order $168$ of $GL_3(\mathbb{F}_2)$ is also the order of $PSL_2(\mathbb{F}_7)$, a coincidence that [[grp.linear.psl2-f7-is-gl3-f2]] explains; $20160$ is also the order of the alternating group $A_8$. Equal orders alone prove nothing about isomorphism: $GL_2(\mathbb{F}_3)$ and $S_4 \times C_2$ both have order $48$, but the first has $13$ elements of order $2$ (Exercise 17) and the second $19$ (pairs $(a, b)$ with $a^2 = e$, $b^2 = e$, not both the identity: $10 \cdot 2 - 1$), so they are not isomorphic ([[grp.linear.false-gl2-f3-is-s4-times-c2]]).
 
-<!-- unit: kind=example id=grp.linear.eg-subspace-counts check=script -->
+<!-- unit: kind=example id=grp.linear.eg-subspace-counts check=attacked,script -->
 **Example (counting lines and planes).** From [[grp.linear.counting-subspaces]]:
 
 - $\mathbb{F}_2^3$ has $\binom{3}{1}_2 = \frac{8 - 1}{2 - 1} = 7$ lines and $\binom{3}{2}_2 = \frac{(8 - 1)(4 - 1)}{(2 - 1)(4 - 1)} = 7$ planes. These are the seven points and seven lines of the Fano plane ([[grp.linear.fano-plane]]).
@@ -373,12 +373,12 @@ In each row the power of $p$ is $q^{n(n-1)/2}$. Over $\mathbb{F}_2$ the groups $
 
 The equal numbers of lines and planes in a three-dimensional space are the case $n = 3$, $k = 1$ of the symmetry $\binom{n}{k}_q = \binom{n}{n-k}_q$ (Exercise 8). Over $\mathbb{F}_2$ a line $\langle v \rangle$ is just $\lbrace 0, v \rbrace$, so the lines of $\mathbb{F}_2^n$ correspond to its $2^n - 1$ non-zero vectors; over $\mathbb{F}_3$ each line holds two non-zero vectors, $v$ and $2v$, and $26 / 2 = 13$.
 
-<!-- unit: kind=example id=grp.linear.eg-aut-of-small-elementary-abelian check=script -->
+<!-- unit: kind=example id=grp.linear.eg-aut-of-small-elementary-abelian check=attacked,script -->
 **Example (automorphisms of $C_2 \times C_2$ and of $C_3 \times C_3$).** By [[grp.linear.aut-of-elementary-abelian]], $\mathrm{Aut}(C_2 \times C_2) \cong GL_2(\mathbb{F}_2) \cong S_3$, using [[grp.linear.eg-gl2-f2-is-s3]]. This can be seen without matrices. Write the group as $\lbrace 0, a, b, c \rbrace$ with $a + b = c$, $a + c = b$, $b + c = a$ and $x + x = 0$ for each $x$. An automorphism fixes $0$ and permutes $a, b, c$. Conversely every permutation $\sigma$ of $a, b, c$, extended by $\sigma(0) = 0$, is an automorphism: the sum of two distinct non-zero elements is the third, a description that every permutation of the three respects, and $x + x = 0$ and $x + 0 = x$ are respected as well. So the automorphisms are exactly the six permutations of $a, b, c$.
 
 For $C_3 \times C_3$ there are $|GL_2(\mathbb{F}_3)| = 48$ automorphisms, though the group has only $8$ non-identity elements and $8! = 40320$ permutations of them. An automorphism is decided by the images of two generators: any ordered pair of elements that generate the group, and there are $8 \times 6 = 48$ such pairs, as in Case 2 of the pair. Likewise $|\mathrm{Aut}(C_2^3)| = 168$ and $|\mathrm{Aut}(C_5^2)| = 480$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-gl-is-sl-times-scalars check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-gl-is-sl-times-scalars check=attacked,script -->
 **False: "$GL_n(F)$ is the direct product of $SL_n(F)$ and the group $Z = \lbrace cI : c \in F^\ast \rbrace$ of non-zero scalar matrices."**
 
 *Why it is tempting.* Both subgroups are normal, $GL_n(F)/SL_n(F) \cong F^\ast \cong Z$, and every invertible matrix looks like "a matrix of determinant $1$ times a scale factor".
@@ -387,9 +387,9 @@ For $C_3 \times C_3$ there are $|GL_2(\mathbb{F}_3)| = 48$ automorphisms, though
 
 *When it holds, over a finite field.* The statement holds for $GL_n(\mathbb{F}_q)$ exactly when $\gcd(n, q - 1) = 1$. The scalar $cI$ has determinant $c^n$, so $SL_n(\mathbb{F}_q) \cap Z$ consists of the $cI$ with $c^n = 1$. The group $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]); if $g$ generates it, $(g^j)^n = 1$ exactly when $q - 1$ divides $jn$, that is, when $(q-1)/d$ divides $j$, where $d = \gcd(n, q - 1)$; so exactly $d$ of the elements $g^0, \dots, g^{q-2}$ qualify, and $|SL_n \cap Z| = d$. By the product formula $|SL_n(\mathbb{F}_q)\,Z| = |SL_n(\mathbb{F}_q)| (q - 1)/d = |GL_n(\mathbb{F}_q)|/d$. Both subgroups are normal, so by the criterion for an internal direct product ([[grp.products.internal-direct-product]]) the statement holds exactly when $d = 1$. For example $GL_2(\mathbb{F}_4) = SL_2(\mathbb{F}_4) \times Z$, while $GL_2(\mathbb{F}_q)$ for odd $q$ and $GL_3(\mathbb{F}_4)$, $GL_3(\mathbb{F}_7)$ are not.
 
-*Where the argument fails.* "A matrix of determinant $1$ times a scale factor" needs an $n$-th root: to write $A = S \cdot cI$ with $\det S = 1$ one needs $c^n = \det A$, and $c \mapsto c^n$ need not be onto $F^\ast$ (nor one-to-one). The complement that always works is $\lbrace \mathrm{diag}(d, 1, \dots, 1) \rbrace$ ([[grp.linear.sl-normal-in-gl]]), which uses the first coordinate in place of an $n$-th root and is not normal.
+*Where the argument fails.* "A matrix of determinant $1$ times a scale factor" needs an $n$-th root: to write $A = S \cdot cI$ with $\det S = 1$ one needs $c^n = \det A$, and $c \mapsto c^n$ need not be onto $F^\ast$ (nor one-to-one). The complement that always works is $\lbrace \mathrm{diag}(d, 1, \dots, 1) \rbrace$ ([[grp.linear.sl-normal-in-gl]]), which uses the first coordinate in place of an $n$-th root; it is not normal when $n \ge 2$ and $|F| > 2$. (For $n = 1$ it is all of $GL_1(F)$, and over $\mathbb{F}_2$ it is trivial, so in those two cases it is normal, and $GL_n(F)$ is then the direct product of $SL_n(F)$ and it.) To see that it is not normal otherwise, take $d \ne 0, 1$ and conjugate $\mathrm{diag}(d, 1, \dots, 1)$ by the matrix $s$ that swaps $e_1$ and $e_2$: the result $\mathrm{diag}(1, d, 1, \dots, 1)$ is not of the form $\mathrm{diag}(d', 1, \dots, 1)$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-gl-isomorphic-to-sl-times-units check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-gl-isomorphic-to-sl-times-units check=attacked,script -->
 **False: "$GL_n(\mathbb{F}_q)$ is isomorphic to $SL_n(\mathbb{F}_q) \times C_{q-1}$."**
 
 *Why it is tempting.* It is weaker than the previous statement: it asks only for an abstract isomorphism, with no particular subgroups. The orders agree, and $GL_n(\mathbb{F}_q)$ has a normal subgroup $SL_n(\mathbb{F}_q)$ with quotient $C_{q-1}$ and a complement $\lbrace \mathrm{diag}(d, 1, \dots, 1) \rbrace \cong C_{q-1}$.
@@ -402,18 +402,18 @@ so $c = 0$ and $a = d$; commuting with $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmat
 
 *Where the argument fails.* A normal subgroup with a complement gives a semidirect product ([[grp.products.internal-semidirect-product]]), and it is a direct product only if the complement is also normal, or some other complement is. Here conjugation by $\mathrm{diag}(2, 1)$ moves some elements of $SL_2(\mathbb{F}_3)$, and the invariant shows that no choice of complement can repair it.
 
-<!-- unit: kind=false-statement id=grp.linear.false-transitive-on-pairs-of-vectors check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-transitive-on-pairs-of-vectors check=attacked,script -->
 **False: "$GL_n(F)$ acts transitively on ordered pairs of distinct non-zero vectors."**
 
 *Why it is tempting.* It acts transitively on non-zero vectors, and its action on ordered bases is as transitive as an action can be.
 
 *Witness.* $F = \mathbb{F}_3$, $n = 2$: no $g$ carries $(e_1, 2e_1)$ to $(e_1, e_2)$, because $g(2e_1) = 2\,g e_1$, so the image of the pair $(e_1, 2e_1)$ is always a pair $(w, 2w)$, and $e_2 \ne 2e_1$. The pairs fall into two orbits: the dependent pairs $(v, 2v)$ and the independent pairs.
 
-*Over $\mathbb{F}_2$ the statement is true.* Two distinct non-zero vectors $v, w$ of $\mathbb{F}_2^n$ are independent: a relation $av + bw = 0$ with $a, b$ not both $0$ is $v = 0$, $w = 0$ or $v + w = 0$, that is $v = w$. So by statement 2 of [[grp.linear.regular-action-on-bases]], $GL_n(\mathbb{F}_2)$ is transitive on such pairs (when $n \ge 2$). It fails for triples: $(e_1, e_2, e_1 + e_2)$ is dependent and $(e_1, e_2, e_3)$ is not.
+*Over $\mathbb{F}_2$ the statement is true.* Two distinct non-zero vectors $v, w$ of $\mathbb{F}_2^n$ are independent: a relation $av + bw = 0$ with $a, b$ not both $0$ is $v = 0$, $w = 0$ or $v + w = 0$, that is $v = w$. So by statement 2 of [[grp.linear.regular-action-on-bases]], $GL_n(\mathbb{F}_2)$ is transitive on such pairs (when $n \ge 2$). It fails for triples when $n \ge 3$: $(e_1, e_2, e_1 + e_2)$ is dependent and $(e_1, e_2, e_3)$ is not. For $n = 2$ it holds even for triples: the only triples of distinct non-zero vectors are the six orderings of $v_1, v_2, v_3$, and $GL_2(\mathbb{F}_2)$ realises all six permutations of them ([[grp.linear.eg-gl2-f2-is-s3]]).
 
 *Where the argument fails.* A linear map preserves every linear relation, so an orbit on $k$-tuples never mixes tuples satisfying different relations. Transitivity holds on independent tuples, and "distinct and non-zero" means independent only for pairs over $\mathbb{F}_2$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-subspaces-counted-by-binomials check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-subspaces-counted-by-binomials check=attacked,script -->
 **False: "the number of $k$-dimensional subspaces of $\mathbb{F}_q^n$ is the binomial coefficient $\binom{n}{k}$."**
 
 *Why it is tempting.* Choosing $k$ of the $n$ standard basis vectors gives $\binom{n}{k}$ subspaces, and the Gaussian binomial coefficient $\binom{n}{k}_q$ becomes $\binom{n}{k}$ when $q$ is replaced by $1$ (Exercise 8).
@@ -422,16 +422,16 @@ so $c = 0$ and $a = d$; commuting with $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmat
 
 *Where the argument fails.* Only the coordinate subspaces come from subsets of the basis; a subspace in general position, such as $\langle e_1 + e_2 \rangle$, is spanned by no subset of $e_1, \dots, e_n$. The count of subsets is the count of subspaces spanned by standard basis vectors, which is the "$q = 1$" shadow of the true count.
 
-<!-- unit: kind=false-statement id=grp.linear.false-order-of-gl-without-the-power-of-q check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-order-of-gl-without-the-power-of-q check=attacked,script -->
 **False: "$|GL_n(\mathbb{F}_q)| = (q^n - 1)(q^{n-1} - 1) \cdots (q - 1)$."**
 
 *Why it is tempting.* It looks like the first choice of column, $q^n - 1$, followed by smaller and smaller choices; and it is the second form of the true order with a factor left out.
 
 *Witness.* $n = 2$, $q = 2$: the formula gives $3 \times 1 = 3$, while $GL_2(\mathbb{F}_2)$ has $6$ elements.
 
-*Where the argument fails.* The second column must avoid the $q$ vectors of the line through the first column, not just $q$ vectors "used up": it has $q^2 - q = q(q - 1)$ choices, not $q - 1$. In general the $(i+1)$-th column has $q^n - q^i = q^i(q^{n-i} - 1)$ choices, and the formula drops every factor $q^i$, which together make $q^{n(n-1)/2}$, the order of $U_n(\mathbb{F}_q)$. So the false formula counts the cosets of $U_n(\mathbb{F}_q)$ in $GL_n(\mathbb{F}_q)$, not the elements.
+*Where the argument fails.* The false formula gives the second column $q^{n-1} - 1$ choices, as if it were a non-zero vector of an $(n-1)$-dimensional space. In fact the second column may be any vector off the line through the first column, which leaves $q^n - q = q(q^{n-1} - 1)$ choices; the factor $q$ that is lost counts the ways to add a multiple of the first column. For $n = 2$ that is $q^2 - q = q(q - 1)$ choices, not $q - 1$. In general the $(i+1)$-th column has $q^n - q^i = q^i(q^{n-i} - 1)$ choices, and the formula drops every factor $q^i$, which together make $q^{n(n-1)/2}$, the order of $U_n(\mathbb{F}_q)$. So the false formula counts the cosets of $U_n(\mathbb{F}_q)$ in $GL_n(\mathbb{F}_q)$, not the elements.
 
-<!-- unit: kind=false-statement id=grp.linear.false-order-formula-over-z-mod-m check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-order-formula-over-z-mod-m check=attacked,script -->
 **False: "for every whole number $m \ge 2$, the number of invertible $n \times n$ matrices over $\mathbb{Z}/m$ is $\prod_{i=0}^{n-1} (m^n - m^i)$"** (the hypothesis that the coefficients form a field, dropped).
 
 *Why it is tempting.* The formula mentions only the number of elements of the coefficient ring, and $\mathbb{Z}/m$ has $m$ elements.
@@ -442,7 +442,7 @@ so $c = 0$ and $a = d$; commuting with $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmat
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Find the orders of $GL_2(\mathbb{F}_7)$, $GL_3(\mathbb{F}_4)$ and $GL_4(\mathbb{F}_3)$, and of the corresponding special linear groups, as products of primes. In each case give the largest power of the characteristic dividing the order of $GL$.
 
 <details>
@@ -464,7 +464,7 @@ The power of the characteristic is $q^{n(n-1)/2}$: $7^1$, $4^3 = 2^6$ and $3^6$,
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** In $G = GL_3(\mathbb{F}_3)$, find the block shape and the order of the stabiliser of (a) the vector $e_1$, (b) the line $\langle e_1 \rangle$, (c) the plane $\langle e_1, e_2 \rangle$. In each case check the answer against the number of vectors, lines or planes.
 
 <details>
@@ -480,13 +480,13 @@ The power of the characteristic is $q^{n(n-1)/2}$: $7^1$, $4^3 = 2^6$ and $3^6$,
 
 In each case the action is transitive by [[grp.linear.regular-action-on-bases]], so [[grp.actions.orbit-stabiliser]] predicts the order from the count, and the two agree.
 
-**Techniques.** [[tech.count-by-successive-choices]].
+**Techniques.** [[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in the checks, run backwards: the order of the group divided by the order of a stabiliser is the size of the orbit).
 
-**Where else.** The stabiliser of a line in $GL_2$ is $B_2$, the case $n = 2$ of (b), and it reappears as the point stabiliser of the projective line in [[grp.linear.stabilisers-on-the-line]]. Stabilisers of subspaces are the parabolic subgroups of [[grp.linear.parabolic-subgroups]].
+**Where else.** The stabiliser of the line $\langle e_1 \rangle$ in $GL_2$ is $B_2$, the case $n = 2$ of (b) (the stabilisers of the other lines are its conjugates), and it reappears as the point stabiliser of the projective line in [[grp.linear.stabilisers-on-the-line]]. Stabilisers of subspaces are the parabolic subgroups of [[grp.linear.parabolic-subgroups]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.03 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 3.** True or false? Give a reason or a witness for each.
 
 (a) $SL_n(\mathbb{F}_2) = GL_n(\mathbb{F}_2)$ for every $n \ge 1$.
@@ -513,7 +513,7 @@ In each case the action is transitive by [[grp.linear.regular-action-on-bases]],
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** Supply the missing step in this proof.
 
 *Claim.* $|SL_2(\mathbb{F}_q)| = q(q^2 - 1)$.
@@ -529,11 +529,11 @@ The same fact in the language of linear algebra: $(b, d) \mapsto ad - bc$ is a n
 
 **Techniques.** [[tech.count-by-successive-choices]].
 
-**Where else.** Proof B of [[grp.linear.order-of-gl]] makes the same column-by-column count; [[grp.linear.count-independent-tuples]] counts each column in the same way.
+**Where else.** Proof A of [[grp.linear.order-of-gl]] makes the same column-by-column count; [[grp.linear.count-independent-tuples]] counts each column in the same way.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.05 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.05 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 5.** The following argument claims that $|GL_2(\mathbb{F}_q)| = (q^2 - 1)^2$. Exactly one step is wrong. Which, and why?
 
 (1) A $2 \times 2$ matrix over $\mathbb{F}_q$ is invertible exactly when its determinant is not zero.
@@ -548,7 +548,7 @@ The same fact in the language of linear algebra: $(b, d) \mapsto ad - bc$ is a n
 
 *Witness.* $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ has determinant $0$ and no zero row. For $q = 2$ the argument gives $(4 - 1)^2 = 9$, but $GL_2(\mathbb{F}_2)$ has $6$ elements.
 
-*The correct count of singular matrices.* The rows $(x, y)$ are dependent when one is zero or each is a multiple of the other. By [[grp.linear.order-of-gl]] there are $q^4 - (q^2 - 1)(q^2 - q) = q^3 + q^2 - q$ singular matrices; for $q = 2$ that is $10$, while step (3) counted only $7$. The argument missed $(q^2 - 1)(q - 1)$ singular matrices, those whose two rows are non-zero multiples of one non-zero row: $q^2 - 1$ choices for the first row and $q - 1$ for the non-zero factor. Steps (1) and (3) are correct, and (4) follows from them.
+*The correct count of singular matrices.* The rows $(x, y)$ are dependent when one is zero or each is a multiple of the other. By [[grp.linear.order-of-gl]] there are $q^4 - (q^2 - 1)(q^2 - q) = q^3 + q^2 - q$ singular matrices; for $q = 2$ that is $10$, while step (3) counted only $7$. The argument missed $(q^2 - 1)(q - 1)$ singular matrices, those whose two rows are non-zero multiples of one non-zero row: $q^2 - 1$ choices for the first row and $q - 1$ for the non-zero factor. Steps (1) and (3) are correct, and (4) is a correct deduction from (1), (2) and (3); its conclusion is false only because (2) is.
 
 **Techniques.** None from the registry. A single witness refutes step (2).
 
@@ -556,7 +556,7 @@ The same fact in the language of linear algebra: $(b, d) \mapsto ad - bc$ is a n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.06 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.06 form=compute marking=rule level=2 check=attacked -->
 **Exercise 6.** (a) For each $r = 0, 1, 2$, how many $2 \times 2$ matrices over $\mathbb{F}_q$ have rank $r$?
 (b) For each $r = 0, 1, 2, 3$, how many $3 \times 3$ matrices over $\mathbb{F}_2$ have rank $r$?
 
@@ -579,7 +579,7 @@ $$\#\lbrace M : \mathrm{rank}\, M = r \rbrace = \binom{n}{r}_q \prod_{i=0}^{r-1}
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.07 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.07 form=compute marking=rule level=2 check=attacked -->
 **Exercise 7.** (a) How many two-dimensional subspaces does $\mathbb{F}_q^4$ have? Give the answer as a product of two quadratic polynomials in $q$.
 (b) A *complete flag* in $\mathbb{F}_q^3$ is a pair $(L, P)$ of a line $L$ and a plane $P$ with $L \subset P$. How many are there?
 (c) A complete flag in $\mathbb{F}_q^n$ is a chain $W_1 \subset W_2 \subset \cdots \subset W_{n-1}$ of subspaces with $\dim W_k = k$. How many are there?
@@ -605,7 +605,7 @@ For $n = 3$ this is $(q + 1)(q^2 + q + 1)$, agreeing with (b).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** (a) Prove that $\binom{n}{k}_q = \binom{n}{n-k}_q$ for $0 \le k \le n$, once from the formulas and once by a bijection between the $k$-dimensional and the $(n-k)$-dimensional subspaces of $\mathbb{F}_q^n$.
 (b) Write each factor of $\prod_{i=0}^{k-1} \frac{q^{n-i} - 1}{q^{i+1} - 1}$ in terms of the polynomials $[m]_q = 1 + q + \dots + q^{m-1}$, and find the value of the resulting expression at $q = 1$.
 
@@ -634,7 +634,7 @@ At $q = 1$, $[m]_1 = m$, so the expression becomes $\prod_{i=0}^{k-1} \frac{n - 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** (a) How many subgroups of order $4$ does $C_2 \times C_2 \times C_2$ have?
 (b) How many subgroups of order $9$ does $C_3^4$ have?
 (c) How many subgroups, of all orders, does $C_2^4$ have?
@@ -658,7 +658,7 @@ Write $C_p^n$ additively as $\mathbb{F}_p^n$. A subgroup $H$ is closed under add
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $G = C_3 \times C_3$. For each part, find an automorphism with the stated property or prove that none exists.
 
 (a) An automorphism of order $2$ that fixes exactly three elements of $G$.
@@ -678,20 +678,22 @@ Write $G$ as $\mathbb{F}_3^2$; its automorphisms are the maps $x \mapsto Ax$ wit
 
 (c) $A^2 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = -I$, so $A^4 = I$ and $A^2 \ne I$: order $4$. $\det(A - I) = \det \begin{pmatrix} -1 & 2 \\ 1 & -1 \end{pmatrix} = 1 - 2 = -1 \ne 0$, so $A - I$ is invertible and only $x = 0$ is fixed.
 
-**Techniques.** [[tech.do-linear-algebra-over-fp]], [[tech.classify-matrices-by-canonical-form]].
+*Marking.* The answers to (a) and (c) are not unique, and the marking checks the stated property, not the matrix. In (a) any automorphism of order $2$ with exactly three fixed elements is correct: there are $12$, the involutions of $GL_2(\mathbb{F}_3)$ other than $-I$ (Exercise 17), each of which fixes the three vectors of its line $E_+$. In (c) any $A$ of order $4$ with $A - I$ invertible is correct.
+
+**Techniques.** [[tech.do-linear-algebra-over-fp]].
 
 **Where else.** The argument of (b) shows that every element of order $p$ in $GL_n(\mathbb{F}_p)$ fixes a non-zero vector, the first case of [[grp.linear.p-subgroups-fix-a-vector]]. The automorphism in (c) generates a group $C_4$ acting on $C_3^2$ with no non-trivial fixed points, from which a semidirect product $C_3^2 \rtimes C_4$ of order $36$ is built ([[grp.products.semidirect-product]]). The number of automorphisms of order $2$ is found in Exercise 17.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.11 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.11 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 11.** The lines below, put in the right order, prove that $|GL_n(\mathbb{F}_q)| = \prod_{i=0}^{n-1} (q^n - q^i)$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 A. That span has dimension $i$, so it contains exactly $q^i$ vectors.
 B. Any non-zero vector other than $v_1, \dots, v_i$ may be taken as $v_{i+1}$, so there are $q^n - 1 - i$ choices.
 C. A matrix is invertible exactly when its columns form a basis of $\mathbb{F}_q^n$, so $|GL_n(\mathbb{F}_q)|$ is the number of ordered bases $(v_1, \dots, v_n)$, where $v_j$ is column $j$.
 D. Hence there are $q^n - q^i$ choices for $v_{i+1}$, whatever $v_1, \dots, v_i$ were.
-E. Let $0 \le i < n$, and suppose linearly independent vectors $v_1, \dots, v_i$ have been chosen.
+E. Choose the columns one at a time: let $0 \le i < n$, and suppose the first $i$ columns $v_1, \dots, v_i$ have been chosen, linearly independent.
 F. The determinant is a homomorphism onto $\mathbb{F}_q^\ast$, so each non-zero value of the determinant is taken by the same number of matrices.
 G. An $n$-tuple of linearly independent vectors in $\mathbb{F}_q^n$ is a basis, so multiplying the numbers of choices for $i = 0, \dots, n-1$ counts the ordered bases: $\prod_{i=0}^{n-1} (q^n - q^i)$.
 H. The vectors $v_1, \dots, v_i, v$ are linearly independent exactly when $v$ is not in the span of $v_1, \dots, v_i$.
@@ -701,7 +703,7 @@ H. The vectors $v_1, \dots, v_i, v$ are linearly independent exactly when $v$ is
 
 **Answer.** C, E, H, A, D, G. Lines B and F do not belong.
 
-C turns the order into a number of ordered bases. E sets up the choice of the next column. H says what that column must avoid, A says how large the forbidden set is, D draws the conclusion, and G multiplies. This is [[grp.linear.order-of-gl.proof-count-ordered-bases]] with [[grp.linear.count-independent-tuples.proof-avoid-the-span]] written into it.
+C turns the order into a number of ordered bases and names the columns $v_j$; it must come first, because E speaks of those columns. E sets up the choice of the next column. H says what that column must avoid, A says how large the forbidden set is, D draws the conclusion, and G multiplies. This is [[grp.linear.order-of-gl.proof-count-ordered-bases]] with [[grp.linear.count-independent-tuples.proof-avoid-the-span]] written into it.
 
 B is false: it forbids only the earlier vectors themselves, when every vector of their span is forbidden. For $n = 2$ it would give $(q^2 - 1)(q^2 - 2)$, which is $3 \cdot 2 = 6$ for $q = 2$, the right answer by coincidence (the span of one non-zero vector over $\mathbb{F}_2$ is that vector and $0$), and $8 \cdot 7 = 56 \ne 48$ for $q = 3$. F is true but belongs to the order of $SL_n$, not of $GL_n$.
 
@@ -711,7 +713,7 @@ B is false: it forbids only the earlier vectors themselves, when every vector of
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $W$ be a $k$-dimensional subspace of $\mathbb{F}_q^n$. A *complement* of $W$ is a subspace $U$ with $W \cap U = 0$ and $W + U = \mathbb{F}_q^n$.
 
 (a) Prove that $W$ has exactly $q^{k(n-k)}$ complements.
@@ -732,13 +734,13 @@ So complements correspond to linear maps $U_0 \to W$, that is, after choosing ba
 
 (b) $k = 2$, $n = 4$, $q = 3$: $3^{2 \cdot 2} = 81$.
 
-**Techniques.** None from the registry. The complements are parametrised as graphs of linear maps, and the parametrisation is shown to be a bijection.
+**Techniques.** [[tech.compare-sizes-to-force-equality]]: twice, an injective linear map $\pi : U \to U_0$ between spaces of equal dimension is bijective, and the inclusion $U_f \subseteq U$ between spaces of equal dimension is an equality. Beyond that, the complements are parametrised as graphs of linear maps.
 
 **Where else.** The same count follows from [[grp.actions.orbit-stabiliser]]: the block matrices $\begin{pmatrix} I & B \\ 0 & I \end{pmatrix}$ fix $W = V_k$ and act simply transitively on its complements. The complements of $\langle e_{k+1}, \dots, e_n \rangle$ are the largest family in Exercise 19, and the largest Bruhat cell of [[grp.linear.bruhat-cell-size]] is the analogous family for complete flags.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** For a whole number $m \ge 2$, let $GL_2(\mathbb{Z}/m)$ be the group of $2 \times 2$ matrices with entries in $\mathbb{Z}/m$ that have an inverse with entries in $\mathbb{Z}/m$. Find the orders of $GL_2(\mathbb{Z}/4)$, $GL_2(\mathbb{Z}/6)$ and $GL_2(\mathbb{Z}/9)$.
 
 <details>
@@ -762,7 +764,7 @@ The formula for fields fails for all three rings: with $q = 4, 6, 9$ it would gi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.14 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.14 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 14.** (a) Find the smallest $n$ such that $GL_n(\mathbb{F}_2)$ has an element of order $7$, and give one.
 (b) Do the same for an element of order $5$.
 
@@ -777,6 +779,8 @@ The formula for fields fails for all three rings: with $q = 4, 6, 9$ it would gi
 
 (b) $D e_1 = e_2$, $D e_2 = e_3$, $D e_3 = e_4$ and $D e_4 = e_1 + e_2 + e_3 + e_4$. So $(D^4 + D^3 + D^2 + D + I) e_1 = (e_1 + e_2 + e_3 + e_4) + e_4 + e_3 + e_2 + e_1 = 0$, and as before $D^4 + D^3 + D^2 + D + I = 0$, since it commutes with $D$ and kills $e_1, D e_1, D^2 e_1, D^3 e_1$. Multiplying by $D - I$ gives $D^5 - I = 0$. As $D \ne I$ and $5$ is prime, $D$ has order $5$.
 
+*Marking.* The elements $C$ and $D$ are not the only answers: any element of order $7$ of $GL_3(\mathbb{F}_2)$, or of order $5$ of $GL_4(\mathbb{F}_2)$, is correct, together with the smallest $n$, and the marking checks the order.
+
 The permutation matrix of a $5$-cycle has order $5$ in $GL_5(\mathbb{F}_2)$ and that of a $7$-cycle has order $7$ in $GL_7(\mathbb{F}_2)$ ([[x.grp.linear.gl-and-sl.10]]); linear algebra over $\mathbb{F}_2$ does better than permutations.
 
 **Techniques.** [[tech.realise-inside-a-concrete-group]].
@@ -785,7 +789,7 @@ The permutation matrix of a $5$-cycle has order $5$ in $GL_5(\mathbb{F}_2)$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.15 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.15 form=compute marking=rule level=2 check=attacked -->
 **Exercise 15.** Take as known that $GL_2(\mathbb{F}_q)$ has exactly $q^2 - 1$ conjugacy classes. How many ordered pairs $(x, y)$ of elements of $GL_2(\mathbb{F}_q)$ satisfy $xy = yx$? What fraction of all ordered pairs is that? Check the first answer for $q = 2$ directly.
 
 <details>
@@ -805,11 +809,11 @@ For $G = GL_2(\mathbb{F}_q)$, $k = q^2 - 1$ and $|G| = (q^2 - 1)(q^2 - q) = q(q 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $q$ be a power of the prime $p$.
 
 (a) Prove that $U_n(\mathbb{F}_q)$ is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$.
-(b) Prove that $GL_2(\mathbb{F}_q)$ has exactly $q + 1$ Sylow $p$-subgroups, and that each fixes exactly one line of $\mathbb{F}_q^2$, different ones fixing different lines.
+(b) Prove that $GL_2(\mathbb{F}_q)$ has exactly $q + 1$ Sylow $p$-subgroups, that for each of them the vectors fixed by all its elements form a line of $\mathbb{F}_q^2$, and that different Sylow $p$-subgroups give different lines.
 
 <details>
 <summary>Solution</summary>
@@ -824,7 +828,9 @@ For $G = GL_2(\mathbb{F}_q)$, $k = q^2 - 1$ and $|G| = (q^2 - 1)(q^2 - q) = q(q 
 
 $$\frac{q(q-1)^2(q+1)}{q(q-1)^2} = q + 1 .$$
 
-*Lines.* Send each Sylow $p$-subgroup to the line of vectors it fixes: $gUg^{-1} \mapsto g\langle e_1 \rangle$, well defined by the computation above. Different subgroups go to different lines: if $g\langle e_1 \rangle = h\langle e_1 \rangle$ then $h^{-1}g \in B_2(\mathbb{F}_q) = N_G(U)$, so $gUg^{-1} = hUh^{-1}$. There are $q + 1$ lines and $q + 1$ subgroups, so the correspondence is a bijection. $\blacksquare$
+*Lines.* Send each Sylow $p$-subgroup to the line of vectors fixed by all its elements: $gUg^{-1} \mapsto g\langle e_1 \rangle$, well defined by the computation above. Different subgroups go to different lines: if $g\langle e_1 \rangle = h\langle e_1 \rangle$ then $h^{-1}g \in B_2(\mathbb{F}_q) = N_G(U)$, so $gUg^{-1} = hUh^{-1}$. There are $q + 1$ lines and $q + 1$ subgroups, so the correspondence is a bijection. $\blacksquare$
+
+The same holds if "fixes a line" is read as "carries the line to itself": $U$ carries no line other than $\langle e_1 \rangle$ to itself. For if $U$ carries $\langle v \rangle$ to itself with $v_2 \ne 0$, then the element with $x = 1$ gives $(v_1 + v_2, v_2) = c\,(v_1, v_2)$ for some $c$; the second entries give $c = 1$, and then the first give $v_2 = 0$, a contradiction. Conjugating by $g$, as above, $gUg^{-1}$ carries only the line $g\langle e_1 \rangle$ to itself.
 
 The count agrees with the Sylow counting theorem: $q + 1 \equiv 1 \pmod p$. For $q = 2$, $GL_2(\mathbb{F}_2) \cong S_3$ has $3$ Sylow $2$-subgroups, one for each transposition.
 
@@ -834,7 +840,7 @@ The count agrees with the Sylow counting theorem: $q + 1 \equiv 1 \pmod p$. For 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.17 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.17 form=explore marking=judged level=3 check=attacked -->
 **Exercise 17.** Count the elements of order $2$ in $GL_2(\mathbb{F}_q)$ for $q = 2, 3, 4, 5, 7$. Find a formula, prove it, and say how the cases of odd and even $q$ differ.
 
 <details>
@@ -854,7 +860,7 @@ The count agrees with the Sylow counting theorem: $q + 1 \equiv 1 \pmod p$. For 
 
 *The difference.* For odd $q$ an involution is diagonalisable, with eigenvalues $\pm 1$; for even $q$ the only eigenvalue is $1$ and no involution is diagonalisable: each is a transvection, $I + N$ with $N^2 = 0$. For odd $q$ the involutions form two classes, $\lbrace -I \rbrace$ and the $q(q + 1)$ conjugates of $\mathrm{diag}(1, -1)$; for even $q$ they form one class. For $q = 3$ the count $13$ is also the number of automorphisms of order $2$ of $C_3 \times C_3$, and Exercise 10(a) found one of the $12$ that are not $-I$.
 
-*What else a reader might find.* For $SL_2(\mathbb{F}_q)$ with $q$ odd, $\mathrm{diag}(1, -1)$ has determinant $-1$, so $-I$ is the only involution; this is the start of [[grp.linear.false-sylow-2-of-sl2-dihedral]].
+*What else a reader might find.* For $SL_2(\mathbb{F}_q)$ with $q$ odd: by the proof for odd $q$, every involution other than $-I$ has $E_+$ and $E_-$ as two lines, so in a basis of one vector from each it is $\mathrm{diag}(1, -1)$, and its determinant is $-1 \ne 1$. So $-I$ is the only involution of $SL_2(\mathbb{F}_q)$; this is the start of [[grp.linear.false-sylow-2-of-sl2-dihedral]].
 
 **Techniques.** [[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]].
 
@@ -862,7 +868,7 @@ The count agrees with the Sylow counting theorem: $q + 1 \equiv 1 \pmod p$. For 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.18 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.18 form=explore marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $P_n(q)$ be the fraction of all $n \times n$ matrices over $\mathbb{F}_q$ that are invertible. Compute $P_n(2)$ for $n = 1, \dots, 5$. What happens as $n$ grows? Prove what you find, and find a lower bound for the limit.
 
 <details>
@@ -880,7 +886,7 @@ $$P_n(q) \ge (1 - x)(1 - x^2)\Bigl(1 - \sum_{j=3}^{n} x^j\Bigr) \ge (1 - x)(1 - 
 
 where $\frac{x^3}{1-x} \le \frac{1/8}{1/2} = \frac14$ keeps the last bracket positive, and the last equality is multiplication: $(1 - x)(1 - x^2) - x^3(1 - x^2) = 1 - x - x^2 + x^3 - x^3 + x^5$. So $P_\infty(q) \ge 1 - \frac1q - \frac1{q^2} + \frac1{q^5}$, which for $q = 2$ is $\frac{9}{32} = 0.28125$. From above, $P_\infty(2) \le P_3(2) = \frac{21}{64}$. Numerically $P_\infty(2) \approx 0.2888$.
 
-*Meaning.* A large square matrix over $\mathbb{F}_2$ with entries chosen at random is invertible with probability about $0.289$, and over $\mathbb{F}_q$ with probability a little less than $1 - 1/q$, since $1 - x - x^2 \le P_\infty(q) \le P_1(q) = 1 - x$: the main way to fail is for the last column to fall into the span of the others, which has about $1/q$ of all vectors when the others are independent.
+*Meaning.* A large square matrix over $\mathbb{F}_2$ with entries chosen at random is invertible with probability about $0.289$, and over $\mathbb{F}_q$ with probability between $1 - 1/q - 1/q^2$ and $1 - 1/q$, since $1 - x - x^2 \le P_\infty(q) \le P_1(q) = 1 - x$; so for large $q$ it is a little less than $1 - 1/q$, while for $q = 2$ it is $0.289$, well below $1 - 1/2$. For large $q$ the main way to fail is for the last column to fall into the span of the others, which has about $1/q$ of all vectors when the others are independent.
 
 *What else a reader might find.* The infinite product $\prod_{j \ge 1} (1 - x^j)$ expands as $1 - x - x^2 + x^5 + x^7 - x^{12} - x^{15} + \cdots$ (Euler's pentagonal number theorem, not proved in this library), which explains why the bound $1 - x - x^2 + x^5$ is so close.
 
@@ -890,8 +896,8 @@ where $\frac{x^3}{1-x} \le \frac{1/8}{1/2} = \frac14$ keeps the last bracket pos
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.19 form=prove marking=judged level=4 check=none -->
-**Exercise 19.** Every $k$-dimensional subspace of $\mathbb{F}_q^n$ is the row space of exactly one $k \times n$ matrix in reduced row echelon form (a fact of linear algebra, which you may use). Prove that
+<!-- unit: kind=exercise id=x.grp.linear.order-of-gl.19 form=prove marking=judged level=4 check=attacked -->
+**Exercise 19.** Since vectors are columns, call the *row space* of a $k \times n$ matrix the span in $\mathbb{F}_q^n$ of the transposes of its rows. Every $k$-dimensional subspace of $\mathbb{F}_q^n$ is the row space of exactly one $k \times n$ matrix in reduced row echelon form (a fact of linear algebra, which you may use). Prove that
 
 $$\binom{n}{k}_q = \sum_{\lambda} q^{\lambda_1 + \lambda_2 + \dots + \lambda_k},$$
 
@@ -916,7 +922,7 @@ The leading term comes from the pivot set $J = \lbrace 1, \dots, k \rbrace$, the
 
 **Techniques.** None from the registry. Each subspace is given one normal form, and the normal forms are counted by their shape.
 
-**Where else.** The pieces of this sum are orbits of $B_n(\mathbb{F}_q)$ on $k$-dimensional subspaces, a case of the Bruhat decomposition [[grp.linear.bruhat]] with the cell sizes of [[grp.linear.bruhat-cell-size]]; the symmetry of Exercise 8 is the reflection of a $k \times (n-k)$ box of squares to an $(n-k) \times k$ one.
+**Where else.** The pieces of this sum, the sets of subspaces with a given pivot set, are the orbits on $k$-dimensional subspaces of the lower triangular group $B_n^-(\mathbb{F}_q)$, not of $B_n(\mathbb{F}_q)$: the pivot set records the dimensions of $W \cap \langle e_j, \dots, e_n \rangle$, and $B_n^-(\mathbb{F}_q)$ is the stabiliser of the flag of these subspaces. It is the conjugate of $B_n(\mathbb{F}_q)$ by the permutation matrix that reverses $e_1, \dots, e_n$, so its orbits are the $B_n(\mathbb{F}_q)$-orbits after the coordinates are read in reverse order, and they have the same sizes. For $n = 2$, $k = 1$, $q = 2$ the pieces are $\lbrace \langle e_1 \rangle, \langle e_1 + e_2 \rangle \rbrace$ and $\lbrace \langle e_2 \rangle \rbrace$, while the $B_2(\mathbb{F}_2)$-orbits are $\lbrace \langle e_1 \rangle \rbrace$ and $\lbrace \langle e_2 \rangle, \langle e_1 + e_2 \rangle \rbrace$. This is a case of the Bruhat decomposition [[grp.linear.bruhat]] with the cell sizes of [[grp.linear.bruhat-cell-size]]; the symmetry of Exercise 8 is the reflection of a $k \times (n-k)$ box of squares to an $(n-k) \times k$ one.
 
 </details>
 
@@ -924,7 +930,7 @@ The leading term comes from the pivot set $J = \lbrace 1, \dots, k \rbrace$, the
 
 **[[tech.count-by-successive-choices]]: build the object one piece at a time and multiply.** Used in [[grp.linear.count-independent-tuples.proof-avoid-the-span]], and through it in Proof A of [[grp.linear.order-of-gl]]; in Proof B of [[grp.linear.order-of-sl]] (the last column); in the pair (Case 2); and in Exercises 2, 4, 6 and 11. Where else: $|S_n| = n!$; the count of colourings and words in [[grp.actions.orbit-counting]]; [[grp.permutations.conjugacy-is-cycle-type]] for the sizes of classes.
 
-**[[tech.compute-order-by-orbit-and-stabiliser]]: an order is an orbit times a stabiliser.** Used in Proof B of [[grp.linear.order-of-gl]] (non-zero vectors, then the stabiliser of $e_1$) and, run backwards to find the size of an orbit, in Proof B of [[grp.linear.counting-subspaces]] and in Exercise 7. Where else: [[grp.actions.eg-cube-rotations]]; [[grp.linear.pgl2-sharply-three-transitive]]; [[grp.linear.rotation-groups-of-the-solids]].
+**[[tech.compute-order-by-orbit-and-stabiliser]]: an order is an orbit times a stabiliser.** Used in Proof B of [[grp.linear.order-of-gl]] (non-zero vectors, then the stabiliser of $e_1$) and, run backwards to find the size of an orbit, in Proof B of [[grp.linear.counting-subspaces]], in Exercise 7 and in the checks of Exercise 2. Where else: [[grp.actions.eg-cube-rotations]]; [[grp.linear.pgl2-sharply-three-transitive]]; [[grp.linear.rotation-groups-of-the-solids]].
 
 **[[tech.count-two-ways]]: count one set in two ways.** Used in Proof A of [[grp.linear.counting-subspaces]] (independent tuples, directly and as a subspace with a basis) and in Exercise 15 (commuting pairs, by $x$ and by classes). Where else: [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]]; [[grp.linear.pole-counting-equation]].
 
@@ -950,9 +956,9 @@ The leading term comes from the pivot set $J = \lbrace 1, \dots, k \rbrace$, the
 
 **[[tech.count-orbits-by-averaging]]** and **[[tech.act-by-conjugation-on-subgroups]].** The first is used in Exercise 15 (classes as the average order of a centraliser), the second in Exercise 16 (the number of Sylow subgroups as an index of a normaliser). Where else: [[grp.actions.orbit-counting]] for the first; [[grp.sylow.counting]] for the second.
 
-**[[tech.classify-matrices-by-canonical-form]]** and **[[tech.tabulate-and-guess]].** Both are used in Exercise 17 (the involutions tabulated, then sorted by eigenvalues); the first also in Exercise 10, the second also in Exercise 18. Where else: [[grp.linear.conjugacy-classes-of-gl2]] for the first; [[x.grp.linear.gl-and-sl.15]] for the second.
+**[[tech.classify-matrices-by-canonical-form]]** and **[[tech.tabulate-and-guess]].** Both are used in Exercise 17 (the involutions tabulated, then sorted by eigenvalues); the second also in Exercise 18. Where else: [[grp.linear.conjugacy-classes-of-gl2]] for the first; [[x.grp.linear.gl-and-sl.15]] for the second.
 
-Exercises 1, 5, 12 and 19 use none of these techniques. Each says so in its solution, with what it uses in their place.
+Exercises 1, 5 and 19 use none of these techniques. Each says so in its solution, with what it uses in their place.
 
 ## Connections
 
@@ -965,7 +971,31 @@ Exercises 1, 5, 12 and 19 use none of these techniques. Each says so in its solu
 
 ## Check record
 
-**Attack.** No attack has yet been made: no second agent has re-derived the proofs and solutions of this lesson or tried to break them. No unit is marked `attacked`, and none is disputed. The front matter records zero objections for that reason only.
+**Attack.** On 5 December 2026 one attacker, given only this file, read the whole lesson: it re-derived every proof and every solution, recomputed every concrete claim with its own scripts (fields built as in the cluster's conventions), and read the front matter, the Techniques and Connections sections and this record. It found every theorem, every proof and every stated answer correct. It raised 19 objections: 4 errors, 1 gap, 6 unclear, 8 nits. All four errors were in commentary ("Where else" lines, a technique list, and a remark in a false statement), and the gap was in a remark after the proofs. All 19 objections were accepted and fixed. None is open and no unit is disputed. Every unit is now marked `attacked`.
+
+**The objections, and what was done about each.**
+
+1. [[x.grp.linear.order-of-gl.04]], error. "Where else" said Proof B of [[grp.linear.order-of-gl]] makes the same column-by-column count, but Proof B is the orbit of $e_1$ and its stabiliser; the column count is Proof A. Corrected to Proof A.
+2. [[x.grp.linear.order-of-gl.19]], error. "Where else" called the pieces of the sum orbits of $B_n(\mathbb{F}_q)$, the upper triangular group. The pivot set records the dimensions of $W \cap \langle e_j, \dots, e_n \rangle$, so the pieces are the orbits of the lower triangular group $B_n^-(\mathbb{F}_q)$, which stabilises the opposite flag; for $n = 2$, $k = 1$, $q = 2$ the two partitions differ. Corrected, with that example, and with the remark that the two groups are conjugate by the permutation matrix reversing the coordinates, so the orbit sizes agree. The script now asserts, for $(n, k, q) = (2, 1, 2), (3, 1, 2), (3, 2, 2), (4, 2, 2), (3, 1, 3)$, that the pieces are the $B_n^-$-orbits, that they are not the $B_n$-orbits, and that the sizes agree.
+3. [[x.grp.linear.order-of-gl.12]] and "Techniques in this lesson", error. The Techniques section listed Exercise 12 under [[tech.compare-sizes-to-force-equality]], while the solution said it used no registered technique and the closing line of the section agreed with the solution. The solution does make the move twice (an injective $\pi$ between spaces of equal dimension, and $U_f \subseteq U$ with equal dimensions). Exercise 12 is now tagged with it, and the closing line reads "Exercises 1, 5 and 19".
+4. [[grp.linear.false-gl-is-sl-times-scalars]] and the front-matter connection from it, error. Both said the complement $\lbrace \mathrm{diag}(d, 1, \dots, 1) \rbrace$ is not normal; that fails for $n = 1$ (it is all of $GL_1(F)$) and over $\mathbb{F}_2$ (it is trivial). Both now say it is not normal exactly when $n \ge 2$ and $|F| > 2$; the unit proves this by conjugating by the matrix swapping $e_1$ and $e_2$. The connection reason no longer mixes an arbitrary $F$ with $q$: "for $F = \mathbb{F}_q$, … only when $\gcd(n, q - 1) = 1$". The script asserts normality for $(n, q) = (1, 3), (1, 5), (2, 2), (3, 2)$ and its failure for $(2, 3), (2, 4)$, with the swapped conjugate.
+5. [[x.grp.linear.order-of-gl.11]], unclear. The rule-marked answer was not unique: C could go last (E, H, A, D, G, C), since no line referred back to C. Line E now speaks of "the first $i$ columns $v_1, \dots, v_i$", which C defines, so C must come first; the solution says so. The answer C, E, H, A, D, G and the two lines that do not belong are unchanged.
+6. [[grp.linear.false-transitive-on-pairs-of-vectors]], unclear. "It fails for triples" is false for $n = 2$, where $GL_2(\mathbb{F}_2) \cong S_3$ is transitive on the six orderings of $v_1, v_2, v_3$. Now "when $n \ge 3$", with the case $n = 2$ explained. The script asserts both cases.
+7. [[grp.linear.false-order-of-gl-without-the-power-of-q]], unclear. The sentence on where the argument fails described the correct count, not the reasoning behind the false factor. It now says that the false formula treats the second column as a non-zero vector of an $(n-1)$-dimensional space, giving $q^{n-1} - 1$ choices, that the true number is $q^n - q = q(q^{n-1} - 1)$, and what the lost factor $q$ counts.
+8. [[grp.linear.aut-of-elementary-abelian.proof-images-of-a-generating-tuple]] (the remark on $(\mathbb{Z}/m)^n$ in the comparison), gap. "The same argument, with $m$ in place of $p$" does not carry over whole: the second half of Proof B uses that $n$ spanning vectors form a basis, which is linear algebra over a field. The remark now says that only the first half carries over, and supplies the replacement step: the inverse of a bijective homomorphism is a homomorphism, hence $x \mapsto Bx$, and $AB = BA = I$; and conversely.
+9. [[x.grp.linear.order-of-gl.03]], unclear (a claim about checking). Parts (a) and (b) are statements about every $n$ and every field, which no script can check, yet the unit was marked `script`. By section 8 of the format that mark needs every claim asserted, so the unit is now marked `attacked` only, and the paragraph on the script lists what it asserts for Exercise 3: parts (c) and (d), and instances of (a).
+10. [[x.grp.linear.order-of-gl.16]], unclear. "Each fixes exactly one line" could mean fixed vector by vector or carried to itself, and only the first was proved. The statement now says the first in words ("the vectors fixed by all its elements form a line"), and the solution adds a short proof of the second: $U$ carries no line other than $\langle e_1 \rangle$ to itself. The script asserts the second for $q = 2, 3, 4, 5$.
+11. [[grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors]] (the comparison of the two proofs of the order of $GL_n$), unclear. "An extension of $GL_{n-1}(\mathbb{F}_q)$ by $(\mathbb{F}_q^{n-1}, +)$" reads the wrong way round under one common convention. Replaced by the explicit statement: a normal subgroup isomorphic to $(\mathbb{F}_q^{n-1}, +)$, the kernel, with quotient isomorphic to $GL_{n-1}(\mathbb{F}_q)$, with the reason the map is onto.
+12. [[x.grp.linear.order-of-gl.05]], nit. "(4) follows from them" named only (1) and (3), but (4) needs the false step (2). Now: (4) is a correct deduction from (1), (2) and (3), and false only because (2) is.
+13. [[x.grp.linear.order-of-gl.02]], nit. "The stabiliser of a line in $GL_2$ is $B_2$" holds only for $\langle e_1 \rangle$. Now names that line and says the other stabilisers are its conjugates.
+14. [[x.grp.linear.order-of-gl.17]], nit. The remark on $SL_2(\mathbb{F}_q)$ for odd $q$ did not say why every involution other than $-I$ has determinant $-1$. Added: by the proof for odd $q$ it has two eigenlines $E_+$ and $E_-$, so it is $\mathrm{diag}(1, -1)$ in a suitable basis.
+15. Front matter, the `assumes` entry for [[grp.pgroups.elementary-abelian]], nit. The reason said Exercises 9 and 10 use it; Exercise 9 re-proves the part it needs and Exercise 10 uses the theorem on automorphisms instead. The reason now names the comparison of the two proofs on $C_p^n$, which cites it, and says that Exercise 9 re-proves the part it needs.
+16. Technique tags of [[x.grp.linear.order-of-gl.02]] and [[x.grp.linear.order-of-gl.10]], nit. The checks in Exercise 2 divide the order of the group by a stabiliser, which is [[tech.compute-order-by-orbit-and-stabiliser]] run backwards, but the tag was missing; Exercise 10 was tagged [[tech.classify-matrices-by-canonical-form]], but uses no canonical form. The first tag is added and the second removed, and the lists in "Techniques in this lesson" are changed to match.
+17. [[x.grp.linear.order-of-gl.18]], nit. "A little less than $1 - 1/q$" misleads for small $q$ ($0.289$ against $0.5$ for $q = 2$). Now the two bounds $1 - 1/q - 1/q^2$ and $1 - 1/q$ are stated, with "a little less than $1 - 1/q$" kept only for large $q$.
+18. [[x.grp.linear.order-of-gl.19]], nit. The statement spoke of a "row space" although vectors are columns. The statement now defines the row space as the span of the transposes of the rows.
+19. [[x.grp.linear.order-of-gl.10]] and [[x.grp.linear.order-of-gl.14]], nit. These rule-marked example hunts have many correct answers, so a marker matching the given matrix would be wrong. Each solution now says that any object with the stated property is correct and that the marking checks the property; for Exercise 10(a) it says there are $12$ such automorphisms, which the script asserts.
+
+**Changed after the attack.** The text of sixteen units changed: [[grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors]], [[grp.linear.aut-of-elementary-abelian.proof-images-of-a-generating-tuple]], [[grp.linear.false-gl-is-sl-times-scalars]], [[grp.linear.false-transitive-on-pairs-of-vectors]], [[grp.linear.false-order-of-gl-without-the-power-of-q]], and Exercises 2, 4, 5, 10, 11, 12, 14, 16, 17, 18 and 19; so did the front matter (one `assumes` reason and one connection reason), the section "Techniques in this lesson" and this record. In Exercise 3 only the marker changed. These changes have not yet been attacked a second time.
 
 **Script.** `checks/order_of_gl.py` uses exact arithmetic: integers modulo $p$ for prime fields, and $\mathbb{F}_4$, $\mathbb{F}_8$, $\mathbb{F}_9$ built as in the cluster's conventions, with their tables tested for the field axioms that could fail. It runs in a few seconds and asserts, unit by unit:
 
@@ -974,7 +1004,7 @@ Exercises 1, 5, 12 and 19 use none of these techniques. Each says so in its solu
 - [[grp.linear.eg-small-orders]]: every order in the table by enumerating the matrices of non-zero determinant and of determinant $1$, every factorisation and power of $p$, the products of the factors, $2 \cdot 20160 = 8!$, and the $13$ elements of order $2$ of $GL_2(\mathbb{F}_3)$ against the $10 \cdot 2 - 1 = 19$ of $S_4 \times C_2$.
 - [[grp.linear.eg-subspace-counts]]: the counts of lines, planes and solids by enumerating the subspaces of $\mathbb{F}_2^3$, $\mathbb{F}_3^3$ and $\mathbb{F}_2^4$.
 - [[grp.linear.eg-aut-of-small-elementary-abelian]]: by testing every permutation fixing $0$ for additivity, $6$ automorphisms of $C_2^2$, $48$ of $C_3^2$ and $168$ of $C_2^3$, each given by an invertible matrix; and $480$ generating pairs of $C_5^2$.
-- The six false statements: $-I \in SL_2(\mathbb{F}_3)$, the product $SL_2(\mathbb{F}_3)\,Z$ of order $24$ missing $\mathrm{diag}(2, 1)$; the criterion $\gcd(n, q - 1) = 1$ by enumeration for $(n, q) = (2, 3), (2, 4), (2, 5), (3, 2), (3, 3)$ (the intersection with the scalars has $\gcd(n, q-1)$ elements and the product has index $\gcd(n, q-1)$), and through the scalars of determinant $1$ for $GL_3(\mathbb{F}_4)$ and $GL_3(\mathbb{F}_7)$; the centres of $GL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$ (both $\lbrace I, 2I \rbrace$), the two commutation conditions for all $81$ matrices, and a non-trivial conjugation of $SL_2(\mathbb{F}_3)$ by $\mathrm{diag}(2, 1)$; the two orbits, of sizes $8$ and $48$, of $GL_2(\mathbb{F}_3)$ on ordered pairs of distinct non-zero vectors, the transitivity of $GL_2(\mathbb{F}_2)$ and $GL_3(\mathbb{F}_2)$ on such pairs, and the dependent triple; the three lines of $\mathbb{F}_2^2$; the value $3$ against $6$, and that the false formula is the order divided by $q^{n(n-1)/2}$ for $n \le 5$, $q \le 5$; the two units of $\mathbb{Z}/4$, and that no invertible matrix over $\mathbb{Z}/4$ has $2e_1$ as a column.
-- The answers to Exercises 1, 2, 3, 5, 9, 10, 13 and 14. In Exercise 1, $GL_2(\mathbb{F}_7)$ is enumerated, $GL_3(\mathbb{F}_4)$ is counted by building its ordered bases, and $GL_4(\mathbb{F}_3)$ is computed from the formula only. In Exercise 5 the general counts of singular matrices and of matrices with a zero row are asserted for $q \le 5$. In Exercise 9 the subgroups are found by closing under addition alone, and they turn out to be the subspaces. In Exercise 13 each inverse is found by search and checked on both sides.
+- The six false statements: $-I \in SL_2(\mathbb{F}_3)$, the product $SL_2(\mathbb{F}_3)\,Z$ of order $24$ missing $\mathrm{diag}(2, 1)$; the criterion $\gcd(n, q - 1) = 1$ by enumeration for $(n, q) = (2, 3), (2, 4), (2, 5), (3, 2), (3, 3)$ (the intersection with the scalars has $\gcd(n, q-1)$ elements and the product has index $\gcd(n, q-1)$), and through the scalars of determinant $1$ for $GL_3(\mathbb{F}_4)$ and $GL_3(\mathbb{F}_7)$; the centres of $GL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$ (both $\lbrace I, 2I \rbrace$), the two commutation conditions for all $81$ matrices, and a non-trivial conjugation of $SL_2(\mathbb{F}_3)$ by $\mathrm{diag}(2, 1)$; the two orbits, of sizes $8$ and $48$, of $GL_2(\mathbb{F}_3)$ on ordered pairs of distinct non-zero vectors, the transitivity of $GL_2(\mathbb{F}_2)$ and $GL_3(\mathbb{F}_2)$ on such pairs, and, for triples, the transitivity of $GL_2(\mathbb{F}_2)$ and the failure for $GL_3(\mathbb{F}_2)$ with the dependent triple; the normality of the complement $\lbrace \mathrm{diag}(d, 1, \dots, 1) \rbrace$ for $(n, q) = (1, 3), (1, 5), (2, 2), (3, 2)$ and its failure, by the swapped conjugate, for $(2, 3), (2, 4)$; the three lines of $\mathbb{F}_2^2$; the value $3$ against $6$, and that the false formula is the order divided by $q^{n(n-1)/2}$ for $n \le 5$, $q \le 5$; the two units of $\mathbb{Z}/4$, and that no invertible matrix over $\mathbb{Z}/4$ has $2e_1$ as a column.
+- The answers to Exercises 1, 2, 5, 9, 10, 13 and 14; in Exercise 10 also that exactly $12$ automorphisms of order $2$ fix exactly three elements, namely the involutions other than $-I$. In Exercise 1, $GL_2(\mathbb{F}_7)$ is enumerated, $GL_3(\mathbb{F}_4)$ is counted by building its ordered bases, and $GL_4(\mathbb{F}_3)$ is computed from the formula only. In Exercise 5 the general counts of singular matrices and of matrices with a zero row are asserted for $q \le 5$. In Exercise 9 the subgroups are found by closing under addition alone, and they turn out to be the subspaces. In Exercise 13 each inverse is found by search and checked on both sides.
 
-It also asserts instances only, which do not earn the mark `script`, since the statements are general: the orders of $GL_n$ and $SL_n$ by enumeration for $n \le 4$ over $\mathbb{F}_2$, $n \le 3$ over $\mathbb{F}_3$, and $n = 2$ over $\mathbb{F}_4$, $\mathbb{F}_5$, $\mathbb{F}_7$, with the exact power of $p$, and the two forms equal symbolically (sympy) for $n \le 7$; the lemma on independent tuples for the small cases (at most $200000$ tuples); simple transitivity on ordered bases for $GL_2(\mathbb{F}_3)$ and $GL_3(\mathbb{F}_2)$, and transitivity on subspaces of each dimension there; the count of subspaces by enumeration for $n \le 4$ over $\mathbb{F}_2$ and $\mathbb{F}_3$ and $n = 2$ over $\mathbb{F}_4$, $\mathbb{F}_5$, with its three forms equal symbolically for $n \le 7$; the theorem on $C_p^n$ for $C_2^2$, $C_3^2$, $C_2^3$; Exercise 4 for $q = 2, 3, 4, 5$; Exercise 6 for $q = 2, 3, 4$ and for $3 \times 3$ matrices over $\mathbb{F}_2$; Exercise 7 for $q = 2, 3$ and the flags of $\mathbb{F}_2^3$, $\mathbb{F}_2^4$, $\mathbb{F}_3^3$, $\mathbb{F}_5^2$; Exercise 8 for $n \le 6$ and $q \le 5$, the map $W \mapsto W^\perp$ by enumeration over $\mathbb{F}_2^n$ for $n \le 4$ and $\mathbb{F}_3^n$ for $n \le 3$, the self-perpendicular line, and the value at $q = 1$ for $n \le 7$; Exercise 11's numbers $6$ and $56$; Exercise 12 for every subspace of $\mathbb{F}_2^n$ ($n \le 4$) and of $\mathbb{F}_3^2$, $\mathbb{F}_3^3$, and for one plane of $\mathbb{F}_3^4$; Exercise 15 for $q = 2, 3, 5$, with the class counts $3, 8, 24$; Exercise 16 for $q = 2, 3, 4, 5$, with the fixed lines and the normaliser $B_2$; the table of Exercise 17 for all seven values of $q$; the values, the decrease and the bounds of Exercise 18 for $n \le 60$ and $q = 2, 3, 4, 5$; and the identity of Exercise 19 as polynomials for $n \le 8$, with the reduced row echelon forms of $\mathbb{F}_2^4$, $\mathbb{F}_3^3$ and $\mathbb{F}_3^4$ enumerated and their row spaces shown distinct and exhaustive. The general proofs are unchecked.
+It also asserts instances only, which do not earn the mark `script`, since the statements are general: the orders of $GL_n$ and $SL_n$ by enumeration for $n \le 4$ over $\mathbb{F}_2$, $n \le 3$ over $\mathbb{F}_3$, and $n = 2$ over $\mathbb{F}_4$, $\mathbb{F}_5$, $\mathbb{F}_7$, with the exact power of $p$, and the two forms equal symbolically (sympy) for $n \le 7$; the lemma on independent tuples for the small cases (at most $200000$ tuples); simple transitivity on ordered bases for $GL_2(\mathbb{F}_3)$ and $GL_3(\mathbb{F}_2)$, and transitivity on subspaces of each dimension there; the count of subspaces by enumeration for $n \le 4$ over $\mathbb{F}_2$ and $\mathbb{F}_3$ and $n = 2$ over $\mathbb{F}_4$, $\mathbb{F}_5$, with its three forms equal symbolically for $n \le 7$; the theorem on $C_p^n$ for $C_2^2$, $C_3^2$, $C_2^3$; Exercise 3, parts (c) and (d) in full and part (a) for $n \le 4$ (parts (a) and (b) are statements about every $n$ and every field, so the unit is not marked `script`); Exercise 4 for $q = 2, 3, 4, 5$; Exercise 6 for $q = 2, 3, 4$ and for $3 \times 3$ matrices over $\mathbb{F}_2$; Exercise 7 for $q = 2, 3$ and the flags of $\mathbb{F}_2^3$, $\mathbb{F}_2^4$, $\mathbb{F}_3^3$, $\mathbb{F}_5^2$; Exercise 8 for $n \le 6$ and $q \le 5$, the map $W \mapsto W^\perp$ by enumeration over $\mathbb{F}_2^n$ for $n \le 4$ and $\mathbb{F}_3^n$ for $n \le 3$, the self-perpendicular line, and the value at $q = 1$ for $n \le 7$; Exercise 11's numbers $6$ and $56$; Exercise 12 for every subspace of $\mathbb{F}_2^n$ ($n \le 4$) and of $\mathbb{F}_3^2$, $\mathbb{F}_3^3$, and for one plane of $\mathbb{F}_3^4$; Exercise 15 for $q = 2, 3, 5$, with the class counts $3, 8, 24$; Exercise 16 for $q = 2, 3, 4, 5$, with the fixed lines, the one line each Sylow subgroup carries to itself, and the normaliser $B_2$; the table of Exercise 17 for all seven values of $q$; the values, the decrease and the bounds of Exercise 18 for $n \le 60$ and $q = 2, 3, 4, 5$; and the identity of Exercise 19 as polynomials for $n \le 8$, with the reduced row echelon forms of $\mathbb{F}_2^4$, $\mathbb{F}_3^3$ and $\mathbb{F}_3^4$ enumerated and their row spaces shown distinct and exhaustive, and the pieces of the sum shown to be the orbits of the lower triangular group, not of $B_n$, for five small cases. The general proofs are unchecked.

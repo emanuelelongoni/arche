@@ -183,7 +183,10 @@ for n in range(1, 31):
         for k in range(0, 3 * n + 2):
             assert acc == (k * x) % n
             acc = add(acc, x)
+    # Conventions: the element written 1 is r_n(1); it generates, with j * r_n(1) reducing to j
+    assert all((j * (1 % n)) % n == j for j in Zn) and order_in(1 % n, n) == n
 assert list(range(1)) == [0]
+assert 1 % 1 == 0 and order_in(1 % 1, 1) == 1  # in Z/1 the element written 1 is 0, of order 1
 done("grp.zoo.zn-is-a-group")
 
 # --- grp.zoo.order-two-forced ---------------------------------------------------------
@@ -205,6 +208,8 @@ for n in range(1, 25):
     # so check the exponent claim and that 1 has order n
     assert order_in(1, n) == n
     assert max(order_in(k, n) for k in range(n)) == n  # exponent n
+    assert all((n * x) % n == 0 for x in range(n))  # n x = 0 for every x
+    assert all(n % order_in(x, n) == 0 for x in range(n))  # so every order divides n
 done("grp.zoo.cn")
 
 # --- grp.zoo.cn-subgroup-lattice -----------------------------------------------------
@@ -222,6 +227,13 @@ for n in range(1, 61):
         assert H(d, n) == frozenset(x for x in range(n) if (d * x) % n == 0)
         for e in divisors(n):
             assert (H(d, n) <= H(e, n)) == (e % d == 0)
+        # H_d = <n/d>, with n/d read as r_n(n/d) (for d = 1 this is <0> = {0})
+        assert H(d, n) == cyclic_subgroup((n // d) % n, n)
+    assert H(1, n) == frozenset({0}) == cyclic_subgroup(n % n, n)
+    # Proof B: pi(mZ) is the set of multiples of r_n(m), which is H_{n/m}, for each m dividing n
+    for m in divisors(n):
+        assert frozenset(x % n for x in range(-3 * n * m, 3 * n * m + 1) if x % m == 0) \
+            == cyclic_subgroup(m % n, n) == H(n // m, n)
 done("grp.zoo.cn-subgroup-lattice")
 
 # --- grp.zoo.cn-generators -------------------------------------------------------------
@@ -267,6 +279,8 @@ for n in range(1, 9):
     assert all(list(p) == [(p[1 % n] * x) % n for x in range(n)] for p in autos)
     assert len(autos) == phi(n)
 for n in range(1, 13):
+    # mu_k(1) = r_n(k * r_n(1)) = k for k in {0, ..., n - 1}
+    assert all((k * (1 % n)) % n == k for k in range(n))
     # every homomorphism is mu_k with k = f(1); mu_k is a homomorphism for every k
     for k in range(n):
         mu = [(k * x) % n for x in range(n)]
@@ -318,6 +332,8 @@ for n in range(1, 16):
     img = {n * a for a in range(-40, 41)}
     assert img == {x for x in mult_set(n) if abs(x) <= 40 * n}
     assert all(n * a != 0 for a in range(-40, 41) if a != 0)
+# n = 0: the cosets of {0} are single points, so a + {0} -> a is a bijection onto Z
+assert all({x for x in WINDOW if x - a == 0} == {a} for a in range(-50, 51))
 # the least positive element of nZ is n
 assert all(min(x for x in mult_set(n) if x > 0) == n for n in range(1, 16))
 done("grp.zoo.z-subgroups")
@@ -383,6 +399,8 @@ Hs = {(0, 0), (1, 0), (2, 0), (3, 0)}
 Ks = {(0, 0), (2, 0), (0, 1), (2, 1)}
 for S in (Hs, Ks):
     assert all(padd(x, y, 4, 2) in S for x in S for y in S)
+assert Ks == {x for x in G if x[0] % 2 == 0}  # K is the set of elements with even first coordinate
+assert padd((1, 0), padd((1, 0), padd((1, 0), (1, 0), 4, 2), 4, 2), 4, 2) == (0, 0)  # 4(1, 0) = (0, 0)
 assert sorted(porder(x, 4, 2) for x in Hs) == [1, 2, 4, 4]
 assert sorted(porder(x, 4, 2) for x in Ks) == [1, 2, 2, 2]
 assert quotient_element_orders(G, Hs, 4, 2) == (2, [1, 2])
@@ -472,6 +490,13 @@ assert [pow(2, k, 13) for k in range(1, 13)] == [2, 4, 8, 3, 6, 12, 11, 9, 5, 10
 assert 121 == 8 * 15 + 1 and 196 == 13 * 15 + 1
 done(X + "05")
 
+# Exercise 6: the orders of b, e, f, h, a, c, g compatible with the dependencies named in the solution
+needs = {"b": "", "e": "b", "f": "e", "h": "e", "a": "fh", "c": "a", "g": "ch"}
+valid = ["".join(p) for p in permutations("befhacg")
+         if all(p.index(q) < p.index(x) for x in p for q in needs[x])]
+assert sorted(valid) == ["befhacg", "behfacg"]
+print("ok (dependency order only)", X + "06")
+
 assert [r for r in (3 % 3, (2 + 2) % 3)] == [0, 1]
 assert ((2 + 2) % 3) % 2 == 1 and (2 % 2 + 2 % 2) % 2 == 0
 for n in range(1, 13):
@@ -532,7 +557,62 @@ for n in range(1, 200):
         u = n // 2 + 1
         assert u * u % n == 1 and u not in (1, n - 1)
 assert not units_cyclic(21)
+
+
+def bezout(a, b):
+    if b == 0:
+        return 1, 0
+    s, t = bezout(b, a % b)
+    return t, s - (a // b) * t
+
+
+def prime_power_part(n, p):
+    q = 1
+    while n % (q * p) == 0:
+        q *= p
+    return q
+
+
+for n in range(1, 400):
+    if in_list(n):
+        continue
+    odd_primes = [p for p in range(3, n + 1, 2) if n % p == 0 and all(p % r for r in range(2, p))]
+    if len(odd_primes) >= 2:
+        a = prime_power_part(n, odd_primes[0])
+    elif n % 8 == 0 and n == prime_power_part(n, 2):
+        a = None
+    else:
+        a = prime_power_part(n, 2)  # n = 2^s p^k with s >= 2
+    if a is None:
+        u = n // 2 + 1
+    else:
+        b = n // a
+        assert gcd(a, b) == 1 and a >= 3 and b >= 3
+        s_, t_ = bezout(a, b)
+        assert s_ * a + t_ * b == 1
+        u = (t_ * b - s_ * a) % n
+        assert u % a == 1 % a and u % b == (-1) % b
+    assert u * u % n == 1 and u not in (1, n - 1) and gcd(u, n) == 1
 done(X + "13")
+
+# Exercise 14: no (a, b) generates Z x Z; checked for |a|, |b| <= 30 with multipliers |k| <= 60
+for a in range(-30, 31):
+    for b in range(-30, 31):
+        mults = {(k * a, k * b) for k in range(-60, 61)}
+        assert not ((1, 0) in mults and (0, 1) in mults)
+done(X + "14")
+
+# Exercise 15: in Z/n (n <= 30) subgroups of equal order are equal, so H = K in both questions;
+# in Z, quotients Z/mZ (m >= 1) have order m, and 2Z, 3Z are both images of Z under injective maps
+for n in range(1, 31):
+    subs = {cyclic_subgroup(k, n) for k in range(n)}
+    assert all(A == B for A in subs for B in subs if len(A) == len(B))
+for m in range(1, 16):
+    assert len({x % m for x in WINDOW}) == m
+for c in (2, 3):
+    assert {c * a for a in range(-200, 201)} == {x for x in WINDOW if x % c == 0 and abs(x) <= 200 * c}
+    assert all(c * a != 0 for a in range(-200, 201) if a != 0)
+done(X + "15")
 
 mu4 = [1, 1j, -1, -1j]
 isos = []

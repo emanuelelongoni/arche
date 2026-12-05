@@ -35,7 +35,7 @@ connections:
   - from: grp.zoo.q-and-q-mod-z
     rel: illuminates
     to: grp.abelian.divisible-group
-    reason: In Q, in Q/Z and in each Prüfer group every element is n times another for every n at least 1; the theorem on the consequences of divisibility in Q uses nothing else about Q for its first three parts.
+    reason: In Q, in Q/Z and in each Prüfer group every element is n times another for every n at least 1; the theorem on the consequences of divisibility in Q uses nothing else about Q, beyond its being abelian, for its first three parts.
   - from: grp.abelian.divisible-structure
     rel: uses
     to: grp.zoo.q-and-q-mod-z
@@ -62,7 +62,7 @@ connections:
     reason: Q is a countable abelian group that no finite set generates, and all of whose finitely generated subgroups are cyclic.
 checks:
   scripts: [checks/rationals.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 11, open: 0, note: "Round 1, one attacker who read every unit: 1 error, 3 gaps, 2 unclear, 5 nits; all 11 fixed in the text, none disputed. Round 2 pending."}
 ---
 
 # The rationals, Q/Z, the Prüfer groups and the circle
@@ -71,7 +71,7 @@ checks:
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.zoo.pair-dyadic-rationals-and-two-power-roots check=script -->
+<!-- unit: kind=pair id=grp.zoo.pair-dyadic-rationals-and-two-power-roots check=attacked,script -->
 **Two groups built from halving.**
 
 *Case 1: fractions whose denominator is a power of $2$.* Let $A_k = \langle 1/2^k \rangle$ be the set of integer multiples of $1/2^k$, for $k = 0, 1, 2, \dots$; so $A_0 = \mathbb{Z}$, $A_1$ is the set of half-integers together with the integers, and so on. Since $1/2^k = 2 \cdot 1/2^{k+1}$, each $A_k$ lies in $A_{k+1}$. It is a proper subgroup, because $1/2^{k+1}$ is not an integer multiple of $1/2^k$. A multiple $j/2^{k+1}$ lies in $A_k$ when $j$ is even and in $1/2^{k+1} + A_k$ when $j$ is odd, so $A_k$ has exactly two cosets in $A_{k+1}$. Let $A$ be the union of all the $A_k$. To add two elements of $A$, move to a layer containing both: $3/8 \in A_3$ and $5/16 \in A_4$, both lie in $A_4$, and $3/8 + 5/16 = 6/16 + 5/16 = 11/16$.
@@ -83,7 +83,7 @@ checks:
 <details>
 <summary>What the two cases share</summary>
 
-Each is the union of a chain of cyclic groups, $A_0 < A_1 < A_2 < \cdots$ and $W_0 < W_1 < W_2 < \cdots$, in which each group has index $2$ in the next. In Case 2 this is a count: $W_k$ has $2^k$ elements (the theorem [[grp.zoo.roots-of-unity-cyclic]]). The union of a chain of subgroups is a subgroup, because any two of its elements lie in one layer and are added or multiplied there. No finite set generates the union: finitely many elements lie in one layer, and that layer is not everything. For the same reason neither union has a largest proper subgroup: the layers are proper and each is inside a larger one.
+Each is the union of a chain of cyclic groups, $A_0 < A_1 < A_2 < \cdots$ and $W_0 < W_1 < W_2 < \cdots$, in which each group has index $2$ in the next. In Case 2 this is a count: $W_k$ has $2^k$ elements (the theorem [[grp.zoo.roots-of-unity-cyclic]]). The union of a chain of subgroups is a subgroup, because any two of its elements lie in one layer and are added or multiplied there. No finite set generates the union: finitely many elements lie in one layer, and that layer is not everything. Neither union has a largest proper subgroup: such a subgroup would contain every proper subgroup, so every layer, so the whole union, and it would not be proper. The two cases part company over *maximal* proper subgroups (those with no subgroup strictly between them and the whole group). $W$ has none, by Part 3 of [[grp.zoo.pruefer-group-subgroups]]. $A$ has some: $3A = \lbrace 3a/2^k : a \in \mathbb{Z},\ k \ge 0 \rbrace$ has exactly three cosets in $A$, those of $0$, $1$ and $2$. Indeed $a/2^k$ differs from the integer $2^k a$ by $a(4^k - 1)/2^k$, which lies in $3A$ because $3$ divides $4^k - 1$; an integer differs from its remainder modulo $3$ by an element of $3\mathbb{Z} \subseteq 3A$; and the differences $1$ and $2$ of $0, 1, 2$ are not in $3A$, since an integer $3a/2^k$ has $2^k \mid a$ and so is a multiple of $3$. A subgroup strictly between $3A$ and $A$ would give a subgroup strictly between $\lbrace 0 \rbrace$ and the group $A/3A$ of order $3$ ([[grp.homs.correspondence]]), which Lagrange's theorem forbids. So $3A$ is maximal in $A$.
 
 The cases differ in that each $A_k$ is infinite and each $W_k$ is finite. The map $x \mapsto e^{2 \pi i x}$ joins them: it turns addition into multiplication, sends $A_k$ onto $W_k$, and sends exactly the integers $A_0$ to $1$. So $W$ is $A$ with the integers made invisible, $W \cong A / \mathbb{Z}$. In this lesson $A$ is called $\mathbb{Z}[1/2]$ and $W$ is the Prüfer $2$-group.
 
@@ -91,7 +91,7 @@ The cases differ in that each $A_k$ is infinite and each $W_k$ is finite. The ma
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.zoo.q-and-q-mod-z check=none -->
+<!-- unit: kind=definition id=grp.zoo.q-and-q-mod-z check=attacked -->
 **Definition (the groups $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$).** $\mathbb{Q}$ is the group of rational numbers under addition. $\mathbb{Q}/\mathbb{Z}$ is its quotient by the subgroup of integers: its elements are the classes $\overline{x} = x + \mathbb{Z}$, and $\overline{x} = \overline{y}$ exactly when $x - y$ is an integer, so each class has one representative in the interval $0 \le x < 1$. For a prime $p$:
 
 - $\mathbb{Z}[1/p]$ is the set of rationals $a/p^n$ with $a \in \mathbb{Z}$ and $n \ge 0$; it is a subgroup of $\mathbb{Q}$ containing $\mathbb{Z}$.
@@ -99,14 +99,14 @@ The cases differ in that each $A_k$ is infinite and each $W_k$ is finite. The ma
 
 A second model of $\mathbb{Z}(p^\infty)$, by complex roots of unity, is given in [[grp.zoo.circle]].
 
-<!-- unit: kind=definition id=grp.zoo.circle check=none -->
+<!-- unit: kind=definition id=grp.zoo.circle check=attacked -->
 **Definition and proposition (the circle group and the roots of unity).** The *circle group* is $\mathbb{T} = \lbrace w \in \mathbb{C} : |w| = 1 \rbrace$ under multiplication. The rule
 
 $$e : \mathbb{R}/\mathbb{Z} \to \mathbb{T}, \qquad e(\overline{t}) = e^{2 \pi i t}$$
 
 is a well-defined isomorphism of groups, so $\mathbb{R}/\mathbb{Z}$ is a second model of the circle group. For $n \ge 1$, the group of *$n$-th roots of unity* is $\mu_n = \lbrace w \in \mathbb{C} : w^n = 1 \rbrace$, and $\mu_{p^\infty}$ is the union of the $\mu_{p^n}$ over $n \ge 0$. By [[grp.zoo.roots-of-unity-cyclic]], $e$ carries $\langle \overline{1/n} \rangle$ onto $\mu_n$; hence it carries the layer $L_n$ onto $\mu_{p^n}$, the Prüfer group $\mathbb{Z}(p^\infty)$ onto $\mu_{p^\infty}$, and $\mathbb{Q}/\mathbb{Z}$ onto the group of all roots of unity. Statements below about $\mathbb{Z}(p^\infty)$ are proved in $\mathbb{Q}/\mathbb{Z}$ and hold for $\mu_{p^\infty}$ through $e$.
 
-<!-- unit: kind=definition id=grp.zoo.q-subgroup-denominators check=script -->
+<!-- unit: kind=definition id=grp.zoo.q-subgroup-denominators check=attacked,script -->
 **Definition (reduced form, denominators, numerators, least positive integer).** A fraction $a/b$ is in *reduced form* if $a, b$ are integers with $b > 0$ and $\gcd(a, b) = 1$. Every rational has exactly one reduced form; that of $0$ is $0/1$. Let $S$ be a subgroup of $\mathbb{Q}$ with $S \ne \lbrace 0 \rbrace$.
 
 - A positive integer $b$ is a *denominator of $S$* if some $a/b$ in reduced form lies in $S$; each such $a$ is a *numerator for $b$*. The set of denominators of $S$ is $D_S$, and the set of numerators for $b$ is $N_b$.
@@ -114,7 +114,7 @@ is a well-defined isomorphism of groups, so $\mathbb{R}/\mathbb{Z}$ is a second 
 
 For example, $S = \langle 2/3 \rangle$ has $z_S = 2$ and $D_S = \lbrace 1, 3 \rbrace$, with $N_3 = \lbrace \pm 2, \pm 4, \pm 8, \pm 10, \dots \rbrace$ and $N_1 = 2\mathbb{Z}$.
 
-<!-- unit: kind=theorem id=grp.zoo.q-subgroup-invariants check=none -->
+<!-- unit: kind=theorem id=grp.zoo.q-subgroup-invariants check=attacked -->
 **Theorem (the integers, numerators and denominators of a subgroup of $\mathbb{Q}$).** Let $S \ne \lbrace 0 \rbrace$ be a subgroup of $\mathbb{Q}$, and write $z = z_S$, $D = D_S$.
 
 1. $S$ contains a positive integer, and $S \cap \mathbb{Z} = z\mathbb{Z}$.
@@ -127,10 +127,10 @@ $$S = \lbrace qz/b : b \in D,\ q \in \mathbb{Z},\ \gcd(q, b) = 1 \rbrace = \lbra
 
 The fraction $1/b$ itself need not lie in $S$ for $b \in D$: $1/3 \notin \langle 2/3 \rangle$.
 
-<!-- unit: kind=definition id=grp.zoo.q-subgroup-exponent-sequence check=script -->
+<!-- unit: kind=definition id=grp.zoo.q-subgroup-exponent-sequence check=attacked,script -->
 **Definition (the exponent sequence of a subgroup; admissible sequences; the sets $S_{z,M}$).** An *exponent sequence* $M = (m_p)$ assigns to each prime $p$ a value $m_p \in \lbrace 0, 1, 2, \dots \rbrace \cup \lbrace \infty \rbrace$. (Listing the primes in increasing order $p_1 < p_2 < \cdots$ makes $M$ a sequence $(m_1, m_2, \dots)$ in the usual sense.) Write $D_M$ for the set of positive integers $d$ with $v_p(d) \le m_p$ for every prime $p$.
 
-- For a subgroup $S \ne \lbrace 0 \rbrace$ of $\mathbb{Q}$, its *maximal prime exponent sequence* $M_S$ has $m_p$ equal to the largest $k$ with $p^k \in D_S$, and $m_p = \infty$ if $p^k \in D_S$ for every $k$. (Since $p^0 = 1 \in D_S$, each $m_p$ is defined.)
+- For a subgroup $S \ne \lbrace 0 \rbrace$ of $\mathbb{Q}$, its *maximal prime exponent sequence* $M_S$ has $m_p$ equal to the largest $k$ with $p^k \in D_S$, and $m_p = \infty$ if $p^k \in D_S$ for every $k$. (Since $D_S$ contains $1$ and is closed under divisors, by Part 4 of [[grp.zoo.q-subgroup-invariants]], the $k$ with $p^k \in D_S$ are either $0, 1, \dots, m_p$ for some finite $m_p$ or all $k \ge 0$; so exactly one of the two cases holds.)
 - $M$ is *admissible for* a positive integer $z$ if $m_p = 0$ for every prime $p$ dividing $z$.
 - For a positive integer $z$ and any exponent sequence $M$,
 
@@ -138,7 +138,7 @@ $$S_{z,M} = \lbrace za/d : a \in \mathbb{Z},\ d \in D_M \rbrace .$$
 
 For example, $\mathbb{Z}[1/p] = S_{1,M}$ with $m_p = \infty$ and $m_q = 0$ for primes $q \ne p$; $\mathbb{Q} = S_{1,M}$ with every $m_p = \infty$; and $\langle 2/3 \rangle = S_{2,M}$ with $m_3 = 1$ and all other $m_p = 0$. The sequence with $m_2 = 1$ and all other $m_p = 0$ is not admissible for $z = 2$.
 
-<!-- unit: kind=theorem id=grp.zoo.q-subgroup-classification check=none -->
+<!-- unit: kind=theorem id=grp.zoo.q-subgroup-classification check=attacked -->
 **Theorem (classification of the subgroups of $\mathbb{Q}$).**
 
 1. Let $S \ne \lbrace 0 \rbrace$ be a subgroup of $\mathbb{Q}$, with $z = z_S$ and $M = M_S$. Then $D_S = D_M$, the sequence $M$ is admissible for $z$, and
@@ -150,22 +150,22 @@ $$S = S_{z,M} = \lbrace qz/b : q \in \mathbb{Z},\ b \in D_M,\ \gcd(q, b) = 1 \rb
 
 Admissibility is needed only for the last sentence of part 2 and for part 3. Without it the set $S_{z,M}$ is still a subgroup, but the pair is not recovered from it: for $z = 2$ and $m_2 = 1$ (other $m_p = 0$) the set $S_{z,M} = \lbrace 2a/d : d \in \lbrace 1, 2 \rbrace \rbrace$ is $\mathbb{Z}$, whose invariants are $z = 1$ and the zero sequence.
 
-<!-- unit: kind=theorem id=grp.zoo.q-finitely-generated-subgroups-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.zoo.q-finitely-generated-subgroups-cyclic check=attacked -->
 **Theorem (finitely generated subgroups of $\mathbb{Q}$ are cyclic).** Let $x_1, \dots, x_k \in \mathbb{Q}$, with $x_i = a_i/b_i$ for integers $a_i$ and $b_i > 0$. Then $\langle x_1, \dots, x_k \rangle$ is cyclic. With $b = b_1 b_2 \cdots b_k$ it is generated by $g/b$, where $g = \gcd(a_1 b/b_1, \dots, a_k b/b_k)$. For two generators, $\langle a/b, c/d \rangle = \langle \gcd(ad, bc)/(bd) \rangle$. (Here $\gcd(0, \dots, 0) = 0$.)
 
-<!-- unit: kind=theorem id=grp.zoo.q-not-finitely-generated check=none -->
+<!-- unit: kind=theorem id=grp.zoo.q-not-finitely-generated check=attacked -->
 **Theorem ($\mathbb{Q}$ is not finitely generated).** No finite subset of $\mathbb{Q}$ generates $\mathbb{Q}$. In particular $\mathbb{Q}$ is not cyclic. More exactly, a finitely generated subgroup of $\mathbb{Q}$ contains $1/p$ for only finitely many primes $p$.
 
-<!-- unit: kind=theorem id=grp.zoo.q-no-minimal-or-maximal-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.zoo.q-no-minimal-or-maximal-subgroup check=attacked -->
 **Theorem ($\mathbb{Q}$ has no minimal and no maximal subgroup).**
 
 1. Every subgroup $S \ne \lbrace 0 \rbrace$ of $\mathbb{Q}$ properly contains a subgroup other than $\lbrace 0 \rbrace$. So $\mathbb{Q}$ has no minimal non-zero subgroup.
 2. $\mathbb{Q}$ has no maximal proper subgroup: there is no subgroup $H \ne \mathbb{Q}$ such that the only subgroups containing $H$ are $H$ and $\mathbb{Q}$.
 
-<!-- unit: kind=theorem id=grp.zoo.q-ascending-union check=none -->
+<!-- unit: kind=theorem id=grp.zoo.q-ascending-union check=attacked -->
 **Theorem ($\mathbb{Q}$ is an ascending union of cyclic subgroups).** Let $H_n = \langle 1/n! \rangle$ for $n \ge 1$. Then $H_1 < H_2 < H_3 < \cdots$ is a strictly ascending chain of cyclic subgroups of $\mathbb{Q}$, and $\mathbb{Q}$ is the union of the $H_n$.
 
-<!-- unit: kind=theorem id=grp.zoo.q-divisibility-consequences check=none -->
+<!-- unit: kind=theorem id=grp.zoo.q-divisibility-consequences check=attacked -->
 **Theorem (consequences of divisibility in $\mathbb{Q}$).**
 
 1. For every integer $n \ge 1$, $n\mathbb{Q} = \mathbb{Q}$: every rational is $n$ times a rational.
@@ -173,16 +173,16 @@ Admissibility is needed only for the last sentence of part 2 and for part 3. Wit
 3. Every homomorphism from $\mathbb{Q}$ to a finite group is trivial.
 4. Every homomorphism $f : \mathbb{Q} \to \mathbb{Q}$ is multiplication by the rational $c = f(1)$. It is an automorphism exactly when $c \ne 0$, and $c \mapsto (x \mapsto cx)$ is an isomorphism from the multiplicative group $\mathbb{Q}^\times$ of non-zero rationals to $\operatorname{Aut}(\mathbb{Q})$.
 
-Parts 2 and 3 use only part 1 and hold in any group with that property.
+The proofs of Parts 2 and 3 use only Part 1 and that $\mathbb{Q}$ is abelian (Part 2 forms the quotient by $H$, which needs $H$ to be normal), so Parts 2 and 3 hold in every abelian group with the property of Part 1.
 
-<!-- unit: kind=theorem id=grp.zoo.q-mod-z-torsion check=none -->
+<!-- unit: kind=theorem id=grp.zoo.q-mod-z-torsion check=attacked -->
 **Theorem (the group $\mathbb{Q}/\mathbb{Z}$).**
 
 1. If $a/b$ is in reduced form, the order of $\overline{a/b}$ in $\mathbb{Q}/\mathbb{Z}$ is exactly $b$. So every element of $\mathbb{Q}/\mathbb{Z}$ has finite order, there are elements of every order $b \ge 1$, and $\mathbb{Q}/\mathbb{Z}$ is infinite.
 2. For each $n \ge 1$, the set of $x \in \mathbb{Q}/\mathbb{Z}$ with $nx = 0$ is $\langle \overline{1/n} \rangle$, a cyclic group of order $n$, and it is the only subgroup of $\mathbb{Q}/\mathbb{Z}$ of order $n$. So every finite subgroup of $\mathbb{Q}/\mathbb{Z}$ is cyclic.
 3. $\mathbb{Z}(p^\infty) = \mathbb{Z}[1/p]/\mathbb{Z}$. It is a subgroup of $\mathbb{Q}/\mathbb{Z}$ and the union of its layers $L_n = \langle \overline{1/p^n} \rangle$, where $L_n$ is cyclic of order $p^n$.
 
-<!-- unit: kind=theorem id=grp.zoo.roots-of-unity-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.zoo.roots-of-unity-cyclic check=attacked -->
 **Theorem (the $n$-th roots of unity form a cyclic group of order $n$).** Let $n \ge 1$ and $\zeta_n = e^{2 \pi i / n}$.
 
 1. $\mu_n$ is a subgroup of $\mathbb{T}$ with exactly $n$ elements $\zeta_n^k = e^{2 \pi i k/n}$, $0 \le k < n$; it is cyclic, generated by $\zeta_n$, and it is the image of $\langle \overline{1/n} \rangle$ under $e$.
@@ -191,7 +191,7 @@ Parts 2 and 3 use only part 1 and hold in any group with that property.
 
 In particular, for a prime $p$ the $p^n$-th roots of unity form a cyclic group of order $p^n$, and $\mu_{p^n} \le \mu_{p^m}$ whenever $n \le m$.
 
-<!-- unit: kind=theorem id=grp.zoo.pruefer-group-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.zoo.pruefer-group-subgroups check=attacked -->
 **Theorem (the Prüfer $p$-group).** Let $P = \mathbb{Z}(p^\infty)$ and $L_n = \langle \overline{1/p^n} \rangle$, the layer of order $p^n$; in the model $\mu_{p^\infty}$ the layer is $\mu_{p^n}$.
 
 1. $L_0 < L_1 < L_2 < \cdots$ with union $P$, so $P$ is infinite. Every element of $P$ has order a power of $p$. For $m \ge 1$ the elements of order $p^m$ are the $\overline{a/p^m}$ with $0 < a < p^m$ and $p \nmid a$; there are $p^m - p^{m-1}$ of them, each generates $L_m$, and in $\mu_{p^\infty}$ they are the $p^m$-th roots of unity $e^{2 \pi i a/p^m}$ that are not $p^{m-1}$-th roots of unity.
@@ -199,7 +199,7 @@ In particular, for a prime $p$ the $p^n$-th roots of unity form a cyclic group o
 3. $P$ is not finitely generated, and has no maximal proper subgroup. Its only minimal non-zero subgroup is $L_1$.
 4. For every $n \ge 0$, $P/L_n \cong P$. Also $pP = P$.
 
-<!-- unit: kind=theorem id=grp.zoo.circle-finite-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.zoo.circle-finite-subgroups check=attacked -->
 **Theorem (elements of finite order and finite subgroups of the circle).**
 
 1. The element $\overline{t}$ of $\mathbb{R}/\mathbb{Z}$ has finite order exactly when $t$ is rational. So the set of elements of finite order in $\mathbb{R}/\mathbb{Z}$ is $\mathbb{Q}/\mathbb{Z}$, and in $\mathbb{T}$ it is the set of all roots of unity.
@@ -207,7 +207,7 @@ In particular, for a prime $p$ the $p^n$-th roots of unity form a cyclic group o
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.zoo.q-subgroup-invariants.proof-least-positive-integer-and-division of=grp.zoo.q-subgroup-invariants check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-subgroup-invariants.proof-least-positive-integer-and-division of=grp.zoo.q-subgroup-invariants check=attacked -->
 **Proof of [[grp.zoo.q-subgroup-invariants]] (least positive integer, then division and Bézout).**
 
 *Idea.* Study $S$ through one extreme element, its least positive integer $z$. Division with remainder by $z$ finds all the integers of $S$; multiplying a fraction by its denominator sends it to an integer of $S$; Bézout's identity, scaled by $z$, comes back from one fraction with denominator $b$ to $z/b$.
@@ -232,7 +232,7 @@ using Part 3 for $z/b$ and $z/c$. Every prime dividing $l$ divides $b$ or $c$, s
 
 *Packaging.* Direct. Part 1 chooses a least element and shows by division that a remainder vanishes.
 
-<!-- unit: kind=proof id=grp.zoo.q-subgroup-classification.proof-rescale-then-read-off-one-prime-at-a-time of=grp.zoo.q-subgroup-classification check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-subgroup-classification.proof-rescale-then-read-off-one-prime-at-a-time of=grp.zoo.q-subgroup-classification check=attacked -->
 **Proof of [[grp.zoo.q-subgroup-classification]] (rescale by $z$, then read the denominators one prime at a time).**
 
 *Idea.* By the theorem on invariants, $S$ is $z$ times the set of fractions whose denominators lie in $D_S$, and $D_S$ is known as soon as its prime powers are; for each prime these are recorded by one number $m_p$.
@@ -255,7 +255,7 @@ So $S_{z,M}$ is a subgroup ([[grp.foundations.subgroup]]). Now let $M$ be admiss
 
 *Packaging.* Direct: two maps are shown to be mutually inverse.
 
-<!-- unit: kind=proof id=grp.zoo.q-finitely-generated-subgroups-cyclic.proof-common-denominator of=grp.zoo.q-finitely-generated-subgroups-cyclic check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-finitely-generated-subgroups-cyclic.proof-common-denominator of=grp.zoo.q-finitely-generated-subgroups-cyclic check=attacked -->
 **Proof A of [[grp.zoo.q-finitely-generated-subgroups-cyclic]] (a common denominator).**
 
 *Idea.* Finitely many fractions have a common denominator $b$, so they all live in the cyclic group $\langle 1/b \rangle$, and subgroups of cyclic groups are cyclic.
@@ -266,7 +266,7 @@ Let $b = b_1 \cdots b_k$. Then $x_i = (a_i b/b_i) \cdot (1/b)$ with $a_i b / b_i
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.q-finitely-generated-subgroups-cyclic.proof-two-generators-then-induct of=grp.zoo.q-finitely-generated-subgroups-cyclic check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-finitely-generated-subgroups-cyclic.proof-two-generators-then-induct of=grp.zoo.q-finitely-generated-subgroups-cyclic check=attacked -->
 **Proof B of [[grp.zoo.q-finitely-generated-subgroups-cyclic]] (two generators, then induction).**
 
 *Idea.* Two rationals can always be replaced by one, by a formula; repeat.
@@ -285,7 +285,7 @@ where $ad/g$ and $bc/g$ are integers. So $\langle x, y \rangle = \langle g/(bd) 
 
 **Comparing the two proofs.** Proof A makes one move, into a cyclic group that contains all the generators, and then quotes the theorem on subgroups of cyclic groups. Proof B never leaves the given subgroup and quotes nothing beyond Bézout's identity; it yields a generator by a formula at each step. Proof A depends on common denominators, which is particular to $\mathbb{Q}$. Proof B's induction works word for word in any group in which every two elements lie in a common cyclic subgroup, for instance $\mathbb{Q}/\mathbb{Z}$ and the Prüfer groups.
 
-<!-- unit: kind=proof id=grp.zoo.q-not-finitely-generated.proof-a-prime-missing-from-the-denominators of=grp.zoo.q-not-finitely-generated check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-not-finitely-generated.proof-a-prime-missing-from-the-denominators of=grp.zoo.q-not-finitely-generated check=attacked -->
 **Proof A of [[grp.zoo.q-not-finitely-generated]] (a prime missing from the denominators).**
 
 *Idea.* Adding fractions never creates a prime in the denominator that was not there before.
@@ -296,7 +296,7 @@ Let $x_1, \dots, x_k \in \mathbb{Q}$ with $x_i = a_i/b_i$, $b_i > 0$, and let $b
 
 *Packaging.* Direct: every finitely generated subgroup is shown to be proper.
 
-<!-- unit: kind=proof id=grp.zoo.q-not-finitely-generated.proof-halve-the-generator of=grp.zoo.q-not-finitely-generated check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-not-finitely-generated.proof-halve-the-generator of=grp.zoo.q-not-finitely-generated check=attacked -->
 **Proof B of [[grp.zoo.q-not-finitely-generated]] (halve the generator).**
 
 *Idea.* A finitely generated subgroup is cyclic, and a cyclic subgroup of $\mathbb{Q}$ does not contain half of its generator.
@@ -309,7 +309,7 @@ Suppose a finite set generates $\mathbb{Q}$. By [[grp.zoo.q-finitely-generated-s
 
 **Comparing the two proofs.** Proof A does not use the theorem on finitely generated subgroups and proves the sharper last sentence of the statement. Proof B is shorter and uses one property of $\mathbb{Q}$ only, that every element can be halved; with the theorem it shows that no non-zero subgroup $S$ of $\mathbb{Q}$ with $2S = S$ is finitely generated, for instance $\mathbb{Z}[1/2]$, which contains $1/p$ for no odd prime $p$ and so is outside the reach of the last sentence of the statement.
 
-<!-- unit: kind=proof id=grp.zoo.q-no-minimal-or-maximal-subgroup.proof-shrink-by-doubling-and-divide-by-the-index of=grp.zoo.q-no-minimal-or-maximal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-no-minimal-or-maximal-subgroup.proof-shrink-by-doubling-and-divide-by-the-index of=grp.zoo.q-no-minimal-or-maximal-subgroup check=attacked -->
 **Proof of [[grp.zoo.q-no-minimal-or-maximal-subgroup]] (double a generator; divide by the index).**
 
 *Idea.* Downwards, a cyclic subgroup $\langle x \rangle$ contains the smaller $\langle 2x \rangle$. Upwards, a maximal subgroup would have a quotient of prime order $p$, and no such quotient exists because every rational is $p$ times a rational.
@@ -322,7 +322,7 @@ Suppose a finite set generates $\mathbb{Q}$. By [[grp.zoo.q-finitely-generated-s
 
 *Packaging.* Part 1 direct; Part 2 by contradiction.
 
-<!-- unit: kind=proof id=grp.zoo.q-ascending-union.proof-every-denominator-divides-a-factorial of=grp.zoo.q-ascending-union check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-ascending-union.proof-every-denominator-divides-a-factorial of=grp.zoo.q-ascending-union check=attacked -->
 **Proof of [[grp.zoo.q-ascending-union]] (every denominator divides a factorial).**
 
 *Idea.* $b$ divides $b!$, and $n!$ divides $(n+1)!$.
@@ -333,7 +333,7 @@ Since $1/n! = (n+1) \cdot 1/(n+1)!$, we have $H_n \le H_{n+1}$. If $1/(n+1)!$ we
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.q-divisibility-consequences.proof-divide-by-the-index of=grp.zoo.q-divisibility-consequences check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-divisibility-consequences.proof-divide-by-the-index of=grp.zoo.q-divisibility-consequences check=attacked -->
 **Proof of [[grp.zoo.q-divisibility-consequences]] (divide by the index).**
 
 *Idea.* In a quotient of order $n$ everything is killed by $n$; but in $\mathbb{Q}$ everything is $n$ times something.
@@ -350,7 +350,7 @@ Since $1/n! = (n+1) \cdot 1/(n+1)!$, we have $H_n \le H_{n+1}$. If $1/(n+1)!$ we
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.q-mod-z-torsion.proof-clear-the-denominator of=grp.zoo.q-mod-z-torsion check=none -->
+<!-- unit: kind=proof id=grp.zoo.q-mod-z-torsion.proof-clear-the-denominator of=grp.zoo.q-mod-z-torsion check=attacked -->
 **Proof of [[grp.zoo.q-mod-z-torsion]] (clear the denominator).**
 
 *Idea.* A multiple of a fraction is an integer exactly when the multiplier clears the reduced denominator.
@@ -365,7 +365,7 @@ Since $1/n! = (n+1) \cdot 1/(n+1)!$, we have $H_n \le H_{n+1}$. If $1/(n+1)!$ we
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.circle.proof-exponential-map of=grp.zoo.circle check=none -->
+<!-- unit: kind=proof id=grp.zoo.circle.proof-exponential-map of=grp.zoo.circle check=attacked -->
 **Proof of the proposition in [[grp.zoo.circle]] (the exponential map).**
 
 *Idea.* Build a surjective homomorphism from $\mathbb{R}$ to $\mathbb{T}$ with kernel $\mathbb{Z}$.
@@ -376,7 +376,7 @@ Define $E : \mathbb{R} \to \mathbb{C}^\times$ by $E(t) = e^{2 \pi i t} = \cos 2 
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.roots-of-unity-cyclic.proof-exponential-map-from-z-mod-n of=grp.zoo.roots-of-unity-cyclic check=none -->
+<!-- unit: kind=proof id=grp.zoo.roots-of-unity-cyclic.proof-exponential-map-from-z-mod-n of=grp.zoo.roots-of-unity-cyclic check=attacked -->
 **Proof A of [[grp.zoo.roots-of-unity-cyclic]] (through the exponential map).**
 
 *Idea.* Under $e$, the equation $w^n = 1$ in $\mathbb{T}$ becomes $n\overline{t} = 0$ in $\mathbb{R}/\mathbb{Z}$, whose solutions are the classes of the $k/n$.
@@ -391,20 +391,22 @@ Define $E : \mathbb{R} \to \mathbb{C}^\times$ by $E(t) = e^{2 \pi i t} = \cos 2 
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.roots-of-unity-cyclic.proof-roots-of-a-polynomial-in-a-field of=grp.zoo.roots-of-unity-cyclic check=none -->
-**Proof B of Part 1 of [[grp.zoo.roots-of-unity-cyclic]] (roots of a polynomial in a field).**
+<!-- unit: kind=proof id=grp.zoo.roots-of-unity-cyclic.proof-roots-of-a-polynomial-in-a-field of=grp.zoo.roots-of-unity-cyclic check=attacked -->
+**Proof B that $\mu_n$ is cyclic of order $n$, part of Part 1 of [[grp.zoo.roots-of-unity-cyclic]] (roots of a polynomial in a field).**
 
 *Idea.* $\mu_n$ is the set of roots of $x^n - 1$, a finite subgroup of the multiplicative group of a field.
 
-If $w^n = 1$ and $w'^n = 1$ then $(ww')^n = 1$ and $(w^{-1})^n = 1$, and $1^n = 1$; so $\mu_n$ is a subgroup of $\mathbb{C}^\times$. A polynomial of degree $n$ over a field has at most $n$ roots, so $\mu_n$ is finite, and a finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]). It has exactly $n$ elements: over $\mathbb{C}$ the polynomial $x^n - 1$ is a product of $n$ linear factors, and it has no repeated root, since a repeated root would also be a root of the derivative $n x^{n-1}$, whose only root is $0$. $\blacksquare$
+This proof shows only that $\mu_n$ is a cyclic group with exactly $n$ elements. The rest of Part 1 (that $\mu_n \subseteq \mathbb{T}$, that its elements are the $\zeta_n^k$, that $\zeta_n$ generates it, and that it is the image of $\langle \overline{1/n} \rangle$ under $e$) is proved by Proof A.
+
+If $w^n = 1$ and $w'^n = 1$ then $(ww')^n = 1$ and $(w^{-1})^n = 1$, and $1^n = 1$; so $\mu_n$ is a subgroup of $\mathbb{C}^\times$. A polynomial of degree $n$ over a field has at most $n$ roots, so $\mu_n$ is finite, and a finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]). It has exactly $n$ elements: over $\mathbb{C}$ the polynomial $x^n - 1$ is a product of $n$ linear factors, and it has no repeated root, since a repeated root would also be a root of the derivative $n x^{n-1}$, whose only root is $0$, and $0$ is not a root of $x^n - 1$. $\blacksquare$
 
 *Uses.* [[grp.abelian.finite-subgroup-of-field-cyclic]]; that $\mathbb{C}$ is algebraically closed; that a repeated root of a polynomial is a root of its derivative.
 
 *Packaging.* Direct.
 
-**Comparing the two proofs.** Proof A is particular to $\mathbb{C}$: it uses the exponential function, and in return it names a generator and gives the order of every element. Proof B uses no analysis beyond the factorisation of polynomials over $\mathbb{C}$, and it works in any field in which $x^n - 1$ splits into linear factors and $n$ is not zero; but it shows only that some generator exists.
+**Comparing the two proofs.** Proof A is particular to $\mathbb{C}$: it uses the exponential function, and in return it names a generator and gives the order of every element. Proof B uses no analysis beyond the factorisation of polynomials over $\mathbb{C}$, and it works in any field in which $x^n - 1$ splits into linear factors and $n$ is not zero; but it shows only that $\mu_n$ is cyclic of order $n$, that is that some generator exists, and not which numbers are in $\mu_n$.
 
-<!-- unit: kind=proof id=grp.zoo.pruefer-group-subgroups.proof-largest-order-present of=grp.zoo.pruefer-group-subgroups check=none -->
+<!-- unit: kind=proof id=grp.zoo.pruefer-group-subgroups.proof-largest-order-present of=grp.zoo.pruefer-group-subgroups check=attacked -->
 **Proof A of [[grp.zoo.pruefer-group-subgroups]] (the largest order present).**
 
 *Idea.* An element of order $p^m$ generates the whole layer $L_m$. So a subgroup is known once the orders of its elements are: either they are unbounded, or there is a largest.
@@ -421,7 +423,7 @@ If $w^n = 1$ and $w'^n = 1$ then $(ww')^n = 1$ and $(w^{-1})^n = 1$, and $1^n = 
 
 *Packaging.* Direct, with two cases in Part 2; in Case 2 an element of largest order is chosen.
 
-<!-- unit: kind=proof id=grp.zoo.pruefer-group-subgroups.proof-pull-back-to-the-rationals of=grp.zoo.pruefer-group-subgroups check=none -->
+<!-- unit: kind=proof id=grp.zoo.pruefer-group-subgroups.proof-pull-back-to-the-rationals of=grp.zoo.pruefer-group-subgroups check=attacked -->
 **Proof B of Part 2 of [[grp.zoo.pruefer-group-subgroups]] (pull back to the rationals).**
 
 *Idea.* Subgroups of the quotient $\mathbb{Z}[1/p]/\mathbb{Z}$ are subgroups of $\mathbb{Q}$ lying between $\mathbb{Z}$ and $\mathbb{Z}[1/p]$, and the classification lists those.
@@ -432,9 +434,9 @@ By the correspondence theorem ([[grp.homs.correspondence]]), $S \mapsto S/\mathb
 
 *Packaging.* Direct.
 
-**Comparing the two proofs.** Proof A works inside $P$ and uses only that $P$ is a union of a chain of cyclic groups of orders $p^n$; it would apply to any such union. Proof B gets the list from the classification in $\mathbb{Q}$, and the same argument does more: the subgroups of $\mathbb{Q}/\mathbb{Z}$ correspond to the subgroups of $\mathbb{Q}$ containing $\mathbb{Z}$, which are the $S_{1,M}$, one for every exponent sequence $M$. Proof A shows why the list is a chain; Proof B shows it as the case of a single prime.
+**Comparing the two proofs.** Proof A works inside $P$ and uses only that $P$ is a union of a chain of cyclic groups of orders $p^n$; it would apply to any such union $C_0 < C_1 < \cdots$, with one more step for "an element of order $p^m$ generates $C_m$": the element lies in some $C_N$, which is cyclic, and a cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]), so the subgroup it generates is $C_m$. (Inside $\mathbb{Q}/\mathbb{Z}$ Proof A reads this off reduced denominators instead.) Proof B gets the list from the classification in $\mathbb{Q}$, and the same argument does more: the subgroups of $\mathbb{Q}/\mathbb{Z}$ correspond to the subgroups of $\mathbb{Q}$ containing $\mathbb{Z}$, which are the $S_{1,M}$, one for every exponent sequence $M$. Proof A shows why the list is a chain; Proof B shows it as the case of a single prime.
 
-<!-- unit: kind=proof id=grp.zoo.circle-finite-subgroups.proof-killed-by-n-means-denominator-n of=grp.zoo.circle-finite-subgroups check=none -->
+<!-- unit: kind=proof id=grp.zoo.circle-finite-subgroups.proof-killed-by-n-means-denominator-n of=grp.zoo.circle-finite-subgroups check=attacked -->
 **Proof of [[grp.zoo.circle-finite-subgroups]] (what $n$ kills has denominator $n$).**
 
 *Idea.* $n\overline{t} = 0$ says that $nt$ is an integer, which makes $t$ a rational with denominator $n$.
@@ -449,7 +451,7 @@ By the correspondence theorem ([[grp.homs.correspondence]]), $S \mapsto S/\mathb
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.zoo.eg-three-small-subgroups check=script -->
+<!-- unit: kind=example id=grp.zoo.eg-three-small-subgroups check=attacked,script -->
 **Example (three cyclic subgroups and their invariants).**
 
 - $S = \langle 2/3 \rangle = \lbrace 2k/3 \rbrace$. Its integers are the $2k/3$ with $3 \mid k$, that is $2\mathbb{Z}$, so $z_S = 2$. The reduced forms are $2k/3$ for $3 \nmid k$ and $2k'/1$, so $D_S = \lbrace 1, 3 \rbrace$, and $m_3 = 1$ with every other $m_p = 0$. The denominator $3$ is coprime to $z_S = 2$, and $z_S/3 = 2/3 \in S$ while $1/3 \notin S$.
@@ -458,7 +460,7 @@ By the correspondence theorem ([[grp.homs.correspondence]]), $S \mapsto S/\mathb
 
 In general $\langle a/b \rangle$ with $a/b$ reduced and $a > 0$ has $z = a$ and $D$ the set of divisors of $b$ (Exercise 5).
 
-<!-- unit: kind=example id=grp.zoo.eg-subgroups-that-are-not-cyclic check=none -->
+<!-- unit: kind=example id=grp.zoo.eg-subgroups-that-are-not-cyclic check=attacked -->
 **Example (subgroups of $\mathbb{Q}$ that are not cyclic).** By [[grp.zoo.q-subgroup-classification]] each of the following is a subgroup, and by Exercise 5 none is cyclic.
 
 - $\mathbb{Z}[1/2]$: $z = 1$, $m_2 = \infty$, other $m_p = 0$. Likewise $\mathbb{Z}[1/p]$ for each prime $p$.
@@ -468,7 +470,7 @@ In general $\langle a/b \rangle$ with $a/b$ reduced and $a > 0$ has $z = a$ and 
 
 There are as many subgroups of $\mathbb{Q}$ as there are admissible pairs, so uncountably many; only countably many are cyclic.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic check=none -->
+<!-- unit: kind=false-statement id=grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic check=attacked -->
 **False statement.** *A group all of whose finitely generated subgroups are cyclic is cyclic.*
 
 *Why it is tempting.* For a finite group it is true: the group is one of its own finitely generated subgroups.
@@ -477,7 +479,7 @@ There are as many subgroups of $\mathbb{Q}$ as there are admissible pairs, so un
 
 *Where the argument fails.* At "the group is one of its finitely generated subgroups": $\mathbb{Q}$ is not finitely generated.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-torsion-group-is-finite check=none -->
+<!-- unit: kind=false-statement id=grp.zoo.false-torsion-group-is-finite check=attacked -->
 **False statement.** *A group in which every element has finite order is finite.*
 
 *Why it is tempting.* In all finite groups every element has finite order, and the familiar infinite groups ($\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, groups of matrices over $\mathbb{Q}$) have elements of infinite order.
@@ -486,7 +488,7 @@ There are as many subgroups of $\mathbb{Q}$ as there are admissible pairs, so un
 
 *Where the argument fails.* A group generated by finitely many commuting elements of finite orders $n_1, \dots, n_k$ has at most $n_1 \cdots n_k$ elements. The step that fails is the passage from finitely many generators to the whole group: $\mathbb{Q}/\mathbb{Z}$ is not finitely generated.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-all-proper-subgroups-finite-means-finite check=none -->
+<!-- unit: kind=false-statement id=grp.zoo.false-all-proper-subgroups-finite-means-finite check=attacked -->
 **False statement.** *A group all of whose proper subgroups are finite is finite.*
 
 *Why it is tempting.* One expects an infinite group to contain an infinite proper subgroup, as $\mathbb{Z}$ contains $2\mathbb{Z}$; or one argues "take a maximal proper subgroup; it is finite, and the group is not much bigger".
@@ -495,7 +497,7 @@ There are as many subgroups of $\mathbb{Q}$ as there are admissible pairs, so un
 
 *Where the argument fails.* There is no maximal proper subgroup to take: the group is the union of an ascending chain of finite subgroups.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-every-nontrivial-group-has-a-maximal-subgroup check=none -->
+<!-- unit: kind=false-statement id=grp.zoo.false-every-nontrivial-group-has-a-maximal-subgroup check=attacked -->
 **False statement.** *Every non-trivial group has a maximal proper subgroup.*
 
 *Why it is tempting.* In a finite group a proper subgroup of largest order is maximal. In a finitely generated group the union of a chain of proper subgroups is proper, since a subgroup containing the finitely many generators would already appear in the chain, and Zorn's lemma then gives a maximal one.
@@ -504,7 +506,7 @@ There are as many subgroups of $\mathbb{Q}$ as there are admissible pairs, so un
 
 *Where the argument fails.* At "the union of a chain of proper subgroups is proper": the chains $\langle 1/n! \rangle$ in $\mathbb{Q}$ and $L_n$ in $\mathbb{Z}(p^\infty)$ consist of proper subgroups and have union the whole group.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-every-nontrivial-group-has-a-minimal-subgroup check=none -->
+<!-- unit: kind=false-statement id=grp.zoo.false-every-nontrivial-group-has-a-minimal-subgroup check=attacked -->
 **False statement.** *Every non-trivial group has a minimal non-trivial subgroup.*
 
 *Why it is tempting.* In a finite group a non-trivial subgroup of least order is minimal, and it has prime order.
@@ -513,7 +515,7 @@ There are as many subgroups of $\mathbb{Q}$ as there are admissible pairs, so un
 
 *Where the argument fails.* At "of least order": a group in which every non-trivial subgroup is infinite offers no least order, and descending chains need not stop. A minimal subgroup is generated by each of its non-zero elements and has prime order, so a group with no element of prime order has none.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-proper-quotient-is-never-isomorphic-to-the-group check=none -->
+<!-- unit: kind=false-statement id=grp.zoo.false-proper-quotient-is-never-isomorphic-to-the-group check=attacked -->
 **False statement.** *If $N$ is a non-trivial normal subgroup of $G$, then $G/N$ is not isomorphic to $G$.*
 
 *Why it is tempting.* For finite $G$ the quotient has fewer elements.
@@ -522,7 +524,7 @@ There are as many subgroups of $\mathbb{Q}$ as there are admissible pairs, so un
 
 *Where the argument fails.* At the count: an infinite set can be in bijection with a proper quotient of itself. The witness is a surjective endomorphism that is not injective, which a finite group cannot have.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-doubling-always-shrinks check=none -->
+<!-- unit: kind=false-statement id=grp.zoo.false-doubling-always-shrinks check=attacked -->
 **False statement.** *For every subgroup $S \ne \lbrace 0 \rbrace$ of $\mathbb{Q}$, the subgroup $2S$ is properly contained in $S$.*
 
 *Why it is tempting.* It holds for every cyclic $S$, and it would give a quick proof that $\mathbb{Q}$ has no minimal subgroup.
@@ -533,7 +535,7 @@ There are as many subgroups of $\mathbb{Q}$ as there are admissible pairs, so un
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $S = \langle 2/3, 6/5 \rangle \le \mathbb{Q}$. (a) Find one rational that generates $S$. (b) Find the least positive integer in $S$, the set of denominators of $S$ and its exponent sequence. (c) Which of $4/5$, $1/15$, $2/9$ lie in $S$?
 
 <details>
@@ -551,7 +553,7 @@ There are as many subgroups of $\mathbb{Q}$ as there are admissible pairs, so un
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** In $\mathbb{Q}/\mathbb{Z}$: (a) find the order of $\overline{15/36}$; (b) list the elements of order $12$; (c) list the elements of the subgroup of order $4$; (d) find the order of $\overline{7/12} + \overline{5/18}$.
 
 <details>
@@ -573,8 +575,8 @@ The order of a class is the reduced denominator of any representative ([[grp.zoo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.03 form=true-false marking=rule level=1 check=script -->
-**Exercise 3.** True or false? (a) The rationals whose reduced denominator is squarefree (divisible by the square of no prime) form a subgroup of $\mathbb{Q}$. (b) The rationals whose reduced denominator is a power of a prime (any prime, the power $1$ included) form a subgroup of $\mathbb{Q}$.
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.03 form=true-false marking=rule level=1 check=attacked,script -->
+**Exercise 3.** True or false? (a) The rationals whose reduced denominator is squarefree (divisible by the square of no prime) form a subgroup of $\mathbb{Q}$. (b) The rationals whose reduced denominator is $p^k$ for some prime $p$ and some $k \ge 0$ form a subgroup of $\mathbb{Q}$. (The case $k = 0$ is the denominator $1$, so the integers are in this set.)
 
 <details>
 <summary>Solution</summary>
@@ -585,11 +587,11 @@ The order of a class is the reduced denominator of any representative ([[grp.zoo
 
 **Techniques.** None from the registry. Part (a) is the subgroup test; part (b) is a witness.
 
-**Where else.** The set in (b) is the union of the subgroups $\mathbb{Z}[1/p]$; a union of two subgroups is a subgroup only when one contains the other, the fact behind [[grp.zoo.s3]] being the union of four proper subgroups without being one of them.
+**Where else.** The set in (b) is the union of the subgroups $\mathbb{Z}[1/p]$ over all primes $p$, no one of which contains another, and (b) shows that this union is not a subgroup. A union of a chain of subgroups, by contrast, is always a subgroup, as in [[grp.zoo.pair-dyadic-rationals-and-two-power-roots]]: any two of its elements lie in one member of the chain.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** In the Prüfer group $\mathbb{Z}(3^\infty) \le \mathbb{Q}/\mathbb{Z}$: (a) list the elements of order $9$; (b) how many elements have order $27$? (c) how many $x$ satisfy $27x = 0$? (d) Which complex numbers correspond to the elements in (a) under $e$, and of which polynomial of degree $6$ are they the roots? (e) For a prime $p$ and $m \ge 1$, how many elements of $\mathbb{Z}(p^\infty)$ have order $p^m$?
 
 <details>
@@ -611,7 +613,7 @@ The order of a class is the reduced denominator of any representative ([[grp.zoo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $z$ be a positive integer and $M = (m_p)$ an exponent sequence admissible for $z$. Prove that $S_{z,M}$ is cyclic if and only if every $m_p$ is finite and $m_p = 0$ for all but finitely many primes $p$. Give a generator in that case, and find the invariants of $\langle a/b \rangle$ for a reduced fraction $a/b$ with $a > 0$.
 
 <details>
@@ -625,11 +627,11 @@ Invariants of $\langle a/b \rangle$: the element $ka/b$ is an integer exactly wh
 
 **Techniques.** None from the registry. Both directions read the denominators off the classification.
 
-**Where else.** The same criterion says which subgroups of $\mathbb{Q}/\mathbb{Z}$ are finite: the $S_{1,M}/\mathbb{Z}$ with $M$ of this kind, which are the cyclic groups $\langle \overline{1/d} \rangle$ of [[grp.zoo.q-mod-z-torsion]].
+**Where else.** With one more step the same criterion says which subgroups of $\mathbb{Q}/\mathbb{Z}$ are finite. Each subgroup of $\mathbb{Q}/\mathbb{Z}$ is $S/\mathbb{Z}$ for a subgroup $S \ge \mathbb{Z}$ of $\mathbb{Q}$ ([[grp.homs.correspondence]]), and $S = S_{1,M}$ since $z_S = 1$. If $S/\mathbb{Z}$ is finite, then $S$ is generated by $1$ and one representative of each class, so it is finitely generated, hence cyclic ([[grp.zoo.q-finitely-generated-subgroups-cyclic]]), and $M$ is of the kind above. Conversely $\langle 1/d \rangle/\mathbb{Z}$ has $d$ elements. So the finite subgroups are the cyclic groups $\langle \overline{1/d} \rangle$ of [[grp.zoo.q-mod-z-torsion]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.06 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.06 form=explore marking=judged level=3 check=attacked -->
 **Exercise 6.** Let $S = S_{z,M}$ and $S' = S_{z',M'}$, with $M$ admissible for $z$ and $M'$ for $z'$. (a) When $z = z'$, for which $M, M'$ is $S \subseteq S'$? (b) When $M = M'$, for which $z, z'$ is $S \subseteq S'$? (c) Find a condition on $(z, M)$ and $(z', M')$, prime by prime, that holds exactly when $S \subseteq S'$, and prove it. Test it on $2\mathbb{Z}$ and $\langle 1/2 \rangle$, in both directions.
 
 <details>
@@ -643,7 +645,7 @@ $$x \in S' = z' S_{1,M'} \iff \text{the reduced denominator of } x/z' \text{ lie
 
 $$m_p + v_p(z') \le m'_p + v_p(z),$$
 
-where $\infty \le \infty$ counts as true and $\infty \le$ (a finite number) as false.
+with the usual conventions: (a finite number) $\le \infty$ and $\infty \le \infty$ count as true, and $\infty \le$ (a finite number) as false.
 
 *Proof.* Every element of $S$ is an integer multiple of some $z/d$ with $d \in D_M$, and these lie in $S$; so, $S'$ being a subgroup, $S \subseteq S'$ exactly when every $z/d$ with $d \in D_M$ lies in $S'$. By the display, that says $v_p(d) + v_p(z') \le m'_p + v_p(z)$ for every $d \in D_M$ and every $p$. For fixed $p$, the values $v_p(d)$ for $d \in D_M$ are all the integers from $0$ to $m_p$ (all non-negative integers if $m_p = \infty$). So the condition holds for all $d$ exactly when it holds with $m_p$ in place of $v_p(d)$, with the stated conventions.
 
@@ -659,7 +661,7 @@ where $\infty \le \infty$ counts as true and $\infty \le$ (a finite number) as f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $d_1, d_2, d_3, \dots$ be positive integers such that $d_k$ divides $d_{k+1}$ and $d_k \ne d_{k+1}$ for every $k$, and every positive integer divides some $d_k$. Prove that $\langle 1/d_1 \rangle < \langle 1/d_2 \rangle < \cdots$ is a strictly ascending chain of cyclic subgroups of $\mathbb{Q}$ with union $\mathbb{Q}$. Give such a sequence other than $d_k = k!$, and say why $d_k = \operatorname{lcm}(1, 2, \dots, k)$ is not one.
 
 <details>
@@ -677,7 +679,7 @@ The sequence $\operatorname{lcm}(1, \dots, k)$ has the two divisibility properti
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.08 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.08 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 8.** The following argument claims to show that $2S \ne S$ for every subgroup $S \ne \lbrace 0 \rbrace$ of $\mathbb{Q}$. Exactly one step is wrong. Which, and why? Is the claim true?
 
 > (1) $2S = \lbrace 2x : x \in S \rbrace$ is a subgroup of $S$.
@@ -701,17 +703,17 @@ In terms of the invariants: $2S = S$ exactly when $m_2 = \infty$. If $m_2 = \inf
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.09 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.09 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 9.** Find a subgroup $S$ of $\mathbb{Q}$ that is not cyclic and has this property: for every $x \ne 0$ in $S$ and every prime $p$ there is a $k \ge 1$ with $x/p^k \notin S$. Or show that there is none.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** One exists: the set $S$ of rationals with squarefree reduced denominator, $S = S_{1,M}$ with every $m_p = 1$. More generally any $S_{z,M}$ with every $m_p$ finite and infinitely many $m_p \ge 1$ is an answer.
+**Answer.** One exists: the set $S$ of rationals with squarefree reduced denominator, $S = S_{1,M}$ with every $m_p = 1$. More generally any $S_{z,M}$ with $M$ admissible for $z$, every $m_p$ finite and infinitely many $m_p \ge 1$ is an answer.
 
 $S$ is a subgroup by Part 2 of [[grp.zoo.q-subgroup-classification]]. It is not cyclic: it contains $1/p$ for every prime $p$, and a finitely generated subgroup contains $1/p$ for only finitely many $p$ ([[grp.zoo.q-not-finitely-generated]]). Let $x = a/d \in S$ be reduced with $a \ne 0$, let $p$ be a prime and $k = v_p(a) + 2$. In $x/p^k = a/(d p^k)$ the factor $p^{v_p(a)}$ cancels and no more powers of $p$ do, so the reduced denominator is divisible by $p^2$ and $x/p^k \notin S$.
 
-No cyclic group would do as a second answer only because the question excludes it: $\mathbb{Z}$ has the property too. The subgroups without the property are those with some $m_p = \infty$.
+Without the requirement that $S$ be not cyclic the question would be easy: $\mathbb{Z}$, and every cyclic subgroup of $\mathbb{Q}$, has the property, since its exponent sequence has every $m_p$ finite (Exercise 5). The subgroups without the property are those with some $m_p = \infty$.
 
 **Techniques.** None from the registry. The example is chosen from the classification by prescribing the exponent sequence.
 
@@ -719,7 +721,7 @@ No cyclic group would do as a second answer only because the question excludes i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.10 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.10 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 10.** True or false? The group $\mathbb{Q}$ is isomorphic to the direct product $\mathbb{Q} \times \mathbb{Q}$.
 
 <details>
@@ -735,7 +737,7 @@ Said with elements: any two rationals $x = a/b$ and $y = c/d$ satisfy $(bc)x = (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $S$ and $T$ be subgroups of $\mathbb{Q}$ and $f : S \to T$ a homomorphism. (a) Prove that there is a rational $c$ with $f(x) = cx$ for every $x \in S$. (b) Deduce that every homomorphism $\mathbb{Q} \to \mathbb{Z}$ is zero. (c) Deduce that $\mathbb{Z}[1/2]$ and $\mathbb{Z}[1/3]$ are not isomorphic.
 
 <details>
@@ -753,7 +755,7 @@ Said with elements: any two rationals $x = a/b$ and $y = c/d$ satisfy $(bc)x = (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.12 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.12 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 12.** Let $S \ne \lbrace 0 \rbrace$ be a subgroup of $\mathbb{Q}$, $z$ its least positive integer and $b$ a denominator of $S$. The lines below, in the right order, prove that $z/b \in S$. Two of them do not belong to the proof. Give the order and say which two are left out, and why.
 
 > A. Each of the two terms on the right lies in $S$: the first is an integer multiple of $a/b$, the second an integer multiple of $z$.
@@ -773,11 +775,11 @@ Line B is false in general: the integers in $S$ are the multiples of $z$ only. I
 
 **Techniques.** None from the registry. The move is Bézout's identity scaled by $z$; the registered [[tech.bezout-on-exponents]] is its relative for elements of finite order, and is not tagged here because no order is involved.
 
-**Where else.** Part 3 of [[grp.zoo.q-subgroup-invariants]]; the unscaled move is right when $z = 1$, for instance in showing that an element of order $p^m$ of [[grp.zoo.cn]] with $n = p^m$ is a generator.
+**Where else.** Part 3 of [[grp.zoo.q-subgroup-invariants]]; the unscaled move is the one used for [[grp.zoo.cn]], for instance in showing that $g^k$ generates $C_n = \langle g \rangle$ when $\gcd(k, n) = 1$: from $uk + vn = 1$, $g = (g^k)^u (g^n)^v = (g^k)^u$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.13 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.13 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 13.** Let $M = (m_p)$ be a sequence of non-negative integers, one for each prime, and let $R$ be the set of rationals whose reduced denominator $d$ satisfies $v_p(d) \le m_p$ for every prime $p$. Supply the missing step (3) in this proof that $R$ is a subgroup of $\mathbb{Q}$.
 
 > (1) $0 = 0/1 \in R$, and if $a/d \in R$ is reduced then $-a/d$ is reduced with the same denominator, so $-a/d \in R$.
@@ -798,7 +800,7 @@ The step is needed because $n/l$ need not be reduced: $1/6 + 1/10 = 8/30$, with 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.14 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.14 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Write $\overline{7/60} \in \mathbb{Q}/\mathbb{Z}$ as a sum $x_2 + x_3 + x_5$ with $x_p \in \mathbb{Z}(p^\infty)$. In how many ways can this be done?
 
 <details>
@@ -816,7 +818,7 @@ Uniqueness: if $x_2 + x_3 + x_5 = x_2' + x_3' + x_5'$, then $x_2 - x_2' = (x_3' 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.** Let $H$ be a finite subgroup of the multiplicative group $\mathbb{C}^\times$ of non-zero complex numbers, of order $n$. Prove that $H = \mu_n$. Deduce that $\mathbb{C}^\times$ has no subgroup isomorphic to $V_4$.
 
 <details>
@@ -830,7 +832,7 @@ The order of each $w \in H$ divides $n$ ([[grp.cosets.lagrange]]), so $w^n = 1$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $H$ be a subgroup of $\mathbb{Q}$ with $H \ne \mathbb{Q}$. Describe, in terms of $H$, a subgroup $K$ with $H < K < \mathbb{Q}$, both inclusions proper, and prove that it is one.
 
 <details>
@@ -848,7 +850,7 @@ If $H = \lbrace 0 \rbrace$, take $K = \mathbb{Z}$. Let $H \ne \lbrace 0 \rbrace$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.17 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.17 form=prove marking=judged level=4 check=attacked -->
 **Exercise 17.** Let $S = S_{z,M}$ and $S' = S_{z',M'}$, with $M$ admissible for $z$ and $M'$ for $z'$. Prove that $S \cong S'$ if and only if both of these hold: (i) for every prime $p$, $m_p = \infty$ exactly when $m'_p = \infty$; (ii) $m_p = m'_p$ for all but finitely many primes $p$.
 
 <details>
@@ -874,7 +876,7 @@ For example $\mathbb{Z}[1/2] \not\cong \mathbb{Z}[1/3]$ by (i), the group of squ
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.18 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.rationals-and-pruefer-groups.18 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 18.** True or false? (a) The groups $\mathbb{Z}(2^\infty)$ and $\mathbb{Z}(3^\infty)$ are isomorphic. (b) The subgroups of the direct product $\mu_{2^\infty} \times \mu_{2^\infty}$ form a chain: of any two, one contains the other. (c) The quotient of $\mathbb{Z}(p^\infty)$ by any proper subgroup is infinite. (d) $\mathbb{Z}(p^\infty)$ has a subgroup isomorphic to $\mathbb{Z}$.
 
 <details>
@@ -914,7 +916,7 @@ For example $\mathbb{Z}[1/2] \not\cong \mathbb{Z}[1/3]$ by (i), the group of squ
 
 **[[tech.check-on-generators]]: test a property on generators only.** Used in Exercise 6, where $S \subseteq S'$ is tested on the elements $z/d$ that generate $S$. Where else: [[grp.foundations.generated-subgroup]]; [[grp.cosets.normal-subgroup]]; [[grp.free.presentation]].
 
-**[[tech.test-against-infinite-groups]]: check a statement proved by counting in $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ or a Prüfer group.** The six false statements of this lesson are what the move turns up: each is true for finite groups and fails for $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$, $\mathbb{Z}$ or $\mathbb{Z}(p^\infty)$. Where else: [[grp.zoo.z]]; [[grp.series.chain-conditions]]; [[grp.products.cancellation]].
+**[[tech.test-against-infinite-groups]]: check a statement proved by counting in $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ or a Prüfer group.** The lesson has seven false statements. Six of them, about arbitrary groups, are what the move turns up: each is true for finite groups and fails for $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$, $\mathbb{Z}$ or $\mathbb{Z}(p^\infty)$. The seventh, [[grp.zoo.false-doubling-always-shrinks]], is about subgroups of $\mathbb{Q}$ only: it is true for cyclic subgroups, and the move there is to test it against a subgroup that is not cyclic, $\mathbb{Z}[1/2]$. Where else: [[grp.zoo.z]]; [[grp.series.chain-conditions]]; [[grp.products.cancellation]].
 
 Exercises 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 16, 17 and 18 use none of these techniques. Each says so in its solution, with what it does instead.
 
@@ -922,18 +924,36 @@ Exercises 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 16, 17 and 18 use none of thes
 
 - **What the lesson uses.** The subgroup test and generated subgroups ([[grp.foundations.subgroup]], [[grp.foundations.generated-subgroup]]), Lagrange's theorem for the uniqueness of finite subgroups ([[grp.cosets.lagrange]]), quotient groups and the first isomorphism and correspondence theorems ([[grp.cosets.quotient-group]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]]), and, for Proof B on roots of unity, that a finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]); the theorem on roots of unity is the case of that theorem for the field $\mathbb{C}$, with an explicit generator. From arithmetic it uses division with remainder, Bézout's identity and unique factorisation.
 - **What it generalises.** The subgroups of [[grp.zoo.z]] are found by dividing by the least positive element; the theorem on invariants does the same for the integers of a subgroup of $\mathbb{Q}$ and then adds Bézout's identity for the fractions. The cyclic subgroups $\langle \overline{1/n} \rangle$ of $\mathbb{Q}/\mathbb{Z}$ are the groups [[grp.zoo.cn]], all inside one group.
-- **What it illuminates.** $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and the Prüfer groups are divisible ([[grp.abelian.divisible-group]]), and the first three parts of [[grp.zoo.q-divisibility-consequences]] use nothing else. $\mathbb{Q}/\mathbb{Z}$ is the torsion subgroup of the circle ([[grp.abelian.torsion-subgroup]]), and it splits into Prüfer groups as a finite abelian group splits into primary parts ([[grp.abelian.primary-decomposition]], Exercise 14). $\mathbb{Q}$ is the standard example of a group that is not finitely generated ([[grp.free.finitely-generated-group]]) although all its finitely generated subgroups are cyclic. The Prüfer groups satisfy the descending chain condition on subgroups and not the ascending one, $\mathbb{Z}$ the reverse, and $\mathbb{Q}$ neither ([[grp.series.chain-conditions]]).
+- **What it illuminates.** $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and the Prüfer groups are divisible ([[grp.abelian.divisible-group]]), and the first three parts of [[grp.zoo.q-divisibility-consequences]] use nothing else besides commutativity. $\mathbb{Q}/\mathbb{Z}$ is the torsion subgroup of the circle ([[grp.abelian.torsion-subgroup]]), and it splits into Prüfer groups as a finite abelian group splits into primary parts ([[grp.abelian.primary-decomposition]], Exercise 14). $\mathbb{Q}$ is the standard example of a group that is not finitely generated ([[grp.free.finitely-generated-group]]) although all its finitely generated subgroups are cyclic. The Prüfer groups satisfy the descending chain condition on subgroups and not the ascending one, $\mathbb{Z}$ the reverse, and $\mathbb{Q}$ neither ([[grp.series.chain-conditions]]).
 - **What uses it.** The structure theorem for divisible abelian groups ([[grp.abelian.divisible-structure]]) writes each one as a direct sum of copies of $\mathbb{Q}$ and of Prüfer groups.
 - **What it is easily confused with.** The least positive integer $z_S$ of a subgroup of $\mathbb{Q}$ is not its least positive element, which exists only for cyclic subgroups. A denominator $b$ of $S$ gives $z_S/b \in S$, not $1/b$. "Every finitely generated subgroup is cyclic" is not "cyclic". A group of elements of finite order need not be finite, a group with only finite proper subgroups need not be finite, and a group can be isomorphic to its quotient by a non-trivial subgroup: each is a false statement above, with the witness from this lesson.
 - **Not found.** No connection was looked for outside group theory beyond the complex exponential, which is used and not studied.
 
 ## Check record
 
-**Attack.** None yet. No attacker has seen this lesson, so no unit is marked `attacked` and no objection is recorded.
+**Attack.** One attacker read the whole lesson, so every unit is marked `attacked`. It recomputed every concrete computation in exact arithmetic and found them correct, and re-derived the classification, both proofs on the Prüfer subgroups, Part 4 of that theorem and Exercises 5, 6, 8, 11, 16 and 17, finding them sound apart from the points below.
+
+### Round 1 (4 December 2026)
+
+1. [[grp.zoo.pair-dyadic-rationals-and-two-power-roots]], **gap.** The answer said neither union has a largest proper subgroup "because the layers are proper and each is inside a larger one", which only shows that no layer is largest; and it could be read as saying that $A = \mathbb{Z}[1/2]$ has no maximal subgroup, which is false ($3A$ has index $3$). *Done:* the reason is now that a largest proper subgroup would contain every layer, hence the union. A paragraph now shows that $3A$ is a maximal subgroup of $A$, with its three cosets, while $W$ has no maximal subgroup. The script asserts the three cosets on a sample, and asserts that $1, 2 \notin 3A$.
+2. [[grp.zoo.q-subgroup-exponent-sequence]], **gap.** "Since $p^0 = 1 \in D_S$, each $m_p$ is defined" does not exclude a set of exponents that is unbounded but not all of $\mathbb{N}$. *Done:* the parenthesis now cites closure of $D_S$ under divisors (Part 4 of [[grp.zoo.q-subgroup-invariants]]), which leaves exactly the two cases.
+3. [[grp.zoo.q-divisibility-consequences]], with the front-matter connection to [[grp.abelian.divisible-group]] and the Connections bullet, **nit.** "Parts 2 and 3 hold in any group with that property" was not shown by the proof, which forms $\mathbb{Q}/H$ and so needs $H$ normal. *Done:* all three places now say "abelian" and name the use of commutativity.
+4. [[grp.zoo.roots-of-unity-cyclic.proof-roots-of-a-polynomial-in-a-field]], **gap.** Titled a proof of Part 1, it proves neither $\mu_n \subseteq \mathbb{T}$, nor that the elements are the $\zeta_n^k$, nor the link with $e$; and "whose only root is $0$" needed "and $0$ is not a root of $x^n - 1$". *Done:* retitled "Proof B that $\mu_n$ is cyclic of order $n$", with a sentence saying which claims of Part 1 it leaves to Proof A; the missing clause is added; the comparison paragraph says the same.
+5. Techniques section, paragraph on [[tech.test-against-infinite-groups]], **error.** It said "the six false statements", but there are seven, and the seventh ([[grp.zoo.false-doubling-always-shrinks]]) is about subgroups of $\mathbb{Q}$, not a statement true for finite groups. *Done:* the paragraph now counts seven, says the six about arbitrary groups are true for finite groups, and describes the seventh as true for cyclic subgroups and broken by the non-cyclic $\mathbb{Z}[1/2]$.
+6. [[x.grp.zoo.rationals-and-pruefer-groups.03]], **unclear.** "The power $1$ included" could mean $p^1$ or $p^0$; and the "Where else" remark on unions of two subgroups and $S_3$ did not fit an infinite union. *Done:* (b) now says $p^k$ with $k \ge 0$ and that the integers are in the set (the script asserts that integers have denominator $1$). The "Where else" now contrasts this union, which is not a subgroup, with the union of a chain, which always is, as in the pair. The $S_3$ remark is dropped.
+7. [[x.grp.zoo.rationals-and-pruefer-groups.09]], **unclear.** The sentence on cyclic groups was garbled, and the general answer quoted results that assume admissibility. *Done:* rewritten as "without the requirement that $S$ be not cyclic the question would be easy: $\mathbb{Z}$, and every cyclic subgroup, has the property", with the reason; "with $M$ admissible for $z$" added.
+8. [[x.grp.zoo.rationals-and-pruefer-groups.05]], "Where else", **nit.** The criterion says when $S_{1,M}$ is cyclic, not when $S_{1,M}/\mathbb{Z}$ is finite. *Done:* the step is supplied (a finite $S/\mathbb{Z}$ makes $S$ generated by $1$ and finitely many representatives, hence cyclic; conversely $\langle 1/d 
+angle/\mathbb{Z}$ has $d$ elements, which the script asserts for $d < 30$).
+9. [[grp.zoo.pruefer-group-subgroups.proof-pull-back-to-the-rationals]] (the comparison paragraph after it), **nit.** "Proof A would apply to any union of a chain of cyclic groups of orders $p^n$" hides a step, since Proof A finds the subgroup generated by an element from reduced denominators. *Done:* the step is added: the element lies in some cyclic $C_N$, which has one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]).
+10. [[x.grp.zoo.rationals-and-pruefer-groups.06]], **nit.** The conventions omitted "finite $\le \infty$ is true". *Done:* added. The script asserts all three conventions on instances of the criterion.
+11. [[x.grp.zoo.rationals-and-pruefer-groups.12]], "Where else", **nit.** An element of order $n$ of $C_n$ generates it by counting, with no Bézout step. *Done:* the example is now that $g^k$ generates $C_n = \langle g 
+angle$ when $\gcd(k, n) = 1$, from $uk + vn = 1$; the script asserts $uk \equiv 1 \pmod n$ for $n < 25$.
+
+No objection is open, and no unit is disputed.
 
 **Script.** `checks/rationals.py` works in exact arithmetic: rationals as fractions, classes in $\mathbb{Q}/\mathbb{Z}$ by their representative in $[0, 1)$, and roots of unity as powers of $x$ in $\mathbb{Q}[x]$ modulo a cyclotomic polynomial (with a few symbolic checks of complex numbers for the pair). A script cannot check a statement about all subgroups of $\mathbb{Q}$ or all elements of an infinite group, so what it asserts is finite.
 
-- It asserts every concrete claim of the units marked `script`: the pair (the layers $A_k$ for $k \le 5$ and $W_k$ for $k \le 4$, their sizes and inclusions, the sums and products named, and the eight $8$-th roots of unity); the examples in [[grp.zoo.q-subgroup-denominators]], [[grp.zoo.q-subgroup-exponent-sequence]] and [[grp.zoo.eg-three-small-subgroups]] (least positive integers, denominator sets, numerator sets for $|a| \le 60$, the descriptions of $\langle 2/3 \rangle$ and $\mathbb{Z}[1/p]$ as $S_{z,M}$ in a box, and the failure of admissibility for $z = 2$, $m_2 = 1$); and the answers of Exercises 1, 2, 3, 4, 14 and 18 (for 18, the orders in the layers of $\mathbb{Z}(3^\infty)$ up to order $81$ and the two incomparable subgroups of order $2$).
+- It asserts every concrete claim of the units marked `script`: the pair (the layers $A_k$ for $k \le 5$ and $W_k$ for $k \le 4$, their sizes and inclusions, the sums and products named, the eight $8$-th roots of unity, and the three cosets of $3A$ in $A$ on numerators $|a| \le 30$ and $k < 8$); the examples in [[grp.zoo.q-subgroup-denominators]], [[grp.zoo.q-subgroup-exponent-sequence]] and [[grp.zoo.eg-three-small-subgroups]] (least positive integers, denominator sets, numerator sets for $|a| \le 60$, the descriptions of $\langle 2/3 \rangle$ and $\mathbb{Z}[1/p]$ as $S_{z,M}$ in a box, and the failure of admissibility for $z = 2$, $m_2 = 1$); and the answers of Exercises 1, 2, 3, 4, 14 and 18 (for 18, the orders in the layers of $\mathbb{Z}(3^\infty)$ up to order $81$ and the two incomparable subgroups of order $2$).
 - It asserts instances only, which do not earn the mark `script`: the parts of [[grp.zoo.q-subgroup-invariants]] and [[grp.zoo.q-subgroup-classification]] on six non-cyclic subgroups $S_{z,M}$ and six cyclic ones, cut down to bounded numerators and denominators; the two generator formulas of [[grp.zoo.q-finitely-generated-subgroups-cyclic]] on sets of two and three fractions; both witnesses of [[grp.zoo.q-not-finitely-generated]] on samples; the chain of [[grp.zoo.q-ascending-union]] for $n \le 10$; the orders and the subgroups of order $n$ in $\mathbb{Q}/\mathbb{Z}$ for $n < 30$; the orders of roots of unity for $N = 8, 9, 12, 25, 27$; the subgroup chain of the layers of $\mathbb{Z}(p^\infty)$ of orders $16$, $9$ and $8$ by brute force; and samples for Exercises 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16 and 17.
 
 Two claims were settled by test before being proved. The description of a subgroup of $\mathbb{Q}$ as the set of $qz_S/b$ with $\gcd(q, b) = 1$ and $b$ allowed by $M_S$ holds on every sample, and agrees there with the form without the condition $\gcd(q, b) = 1$, which the classification states as well. That the numerator of a reduced fraction of $S$ lies in $S$ holds on every sample, and the proof is one line: $a = b \cdot (a/b)$.

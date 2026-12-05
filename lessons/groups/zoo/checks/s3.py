@@ -297,6 +297,12 @@ C_a = {g for g in S3 if mul(g, a) == mul(a, g)}
 C_b = {g for g in S3 if mul(g, b) == mul(b, g)}
 assert C_a == set(A3) and C_b == {e, b}
 assert conj(a, b) == t1 and conj(a2, b) == t2 and conj(b, a) == a2
+# the conjugates of b computed from the relations alone, step by step
+assert mul(b, inv(a), inv(b)) == a and mul(b, inv(a)) == mul(a, b)
+assert mul(a, b, inv(a)) == mul(a, mul(b, inv(a))) == mul(a, a, b) == mul(a2, b) == t1
+assert inv(mul(a2)) == a and mul(b, a) == mul(a2, b)
+assert mul(a2, b, inv(a2)) == mul(a2, b, a) == mul(a2, a2, b) == mul(a, b) == t2
+assert {b, mul(a, b), mul(a2, b)} == transpositions
 assert C_a & C_b == {e}
 done("grp.zoo.s3-classes-and-centre.proof-centralisers-of-the-generators")
 
@@ -314,6 +320,16 @@ for g in S3:
         assert conj(g, tk[k]) == tk[g[k]]
 # Proof B: candidates for (alpha(a), alpha(b))
 assert len([x for x in S3 if order(x) == 3]) * len([x for x in S3 if order(x) == 2]) == 6
+# grp.zoo.s3-automorphisms.proof-count-generator-images, comparison paragraph:
+# for S_4 with generators (1 2 3 4), (1 2) the bound 6 * 9 = 54 is not attained
+S4g = generate([cyc(4, (1, 2, 3, 4)), cyc(4, (1, 2))])
+assert len(S4g) == 24
+assert sum(1 for x in S4g if order(x) == 4) == 6 and sum(1 for x in S4g if order(x) == 2) == 9
+auts_S4 = [f for f in homs_from_generators([cyc(4, (1, 2, 3, 4)), cyc(4, (1, 2))], S4g, S4g)
+           if len(set(f.values())) == 24]
+assert len(auts_S4) == 24 < 6 * 9
+inner_S4 = {tuple(sorted({x: conj(g, x) for x in S4g}.items())) for g in S4g}
+assert {tuple(sorted(f.items())) for f in auts_S4} == inner_S4
 done("grp.zoo.s3-automorphisms")
 done("grp.zoo.s3-automorphisms.proof-act-on-the-three-involutions")
 done("grp.zoo.s3-automorphisms.proof-count-generator-images")
@@ -432,6 +448,7 @@ Kc = {(x, odd[x]) for x in S3}
 assert is_subgroup(Hc, pmul) and is_subgroup(Kc, pmul)
 assert centre(Hc, pmul) == {E} and centre(Kc, pmul) == {E}
 assert Hc & Kc == {(x, 0) for x in A3}
+assert centre(Hc, pmul) == {E} and ZG == {(z, u) for z in centre(S3) for u in (0, 1)}  # Z(S_3) x Z(C_2)
 assert setprod(Hc, Kc, pmul) == G and len(ZG) == 2
 for t in transpositions:
     assert pmul((t, 0), (t, 1)) == (e, 1)
@@ -499,6 +516,12 @@ assert H7 == T and is_subgroup(K7) and centre(H7) == {ident(6)} and centre(K7) =
 assert all(sum(g[i] == i for i in range(6)) == 2 for g in corner_refl)
 assert all(sum(g[i] == i for i in range(6)) == 0 for g in side_refl)
 assert {mul(g, eta) for g in corner_refl} == side_refl
+# delta: id on rotations (det 1), r^3 on reflections (det -1); a homomorphism, and K = {g delta(g)}
+rotations6 = {power(r6, k) for k in range(6)}
+delta = {g: (ident(6) if g in rotations6 else eta) for g in H7}
+assert is_hom(delta, H7) and eta not in H7 and eta[0] == 3
+twist = {g: mul(g, delta[g]) for g in H7}
+assert is_hom(twist, H7) and set(twist.values()) == K7 and len(set(twist.values())) == 6
 assert H7 & K7 == rot3 and setprod(H7, K7) == D6 and centre(D6) == {ident(6), eta}
 done("x.grp.zoo.symmetric-group-s3.07")
 assert {frozenset(conj(g, h) for h in L) for L in subs for g in S3} == subs

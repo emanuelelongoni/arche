@@ -172,6 +172,22 @@ for w in W3[4:]:
 for w in W3[:4]:
     assert expand(w ** 4) == 1
 assert expand(I * (1 + I) / sqrt(2) - (-1 + I) / sqrt(2)) == 0
+# A = Z[1/2] has the maximal subgroup 3A = {3a/2^k}, of index 3, with cosets those of 0, 1, 2
+def in_3A(y):
+    """Is y in 3 Z[1/2]?  y/3 must have a power of 2 as reduced denominator."""
+    d = (y / 3).denominator
+    return d & (d - 1) == 0
+
+
+for k in range(0, 8):
+    assert (4 ** k - 1) % 3 == 0
+    for a in range(-30, 31):
+        y = F(a, 2 ** k)
+        assert in_3A(y - 2 ** k * a)                                    # a/2^k differs from 2^k a by an element of 3A
+        assert sum(1 for r in (0, 1, 2) if in_3A(y - r)) == 1           # exactly one of the three cosets
+assert not in_3A(F(1)) and not in_3A(F(2)) and in_3A(F(3)) and in_3A(F(3, 2))
+assert all(F(3 * a, 2 ** k).denominator != 1 or (3 * a) % (3 * 2 ** k) == 0
+           for k in range(6) for a in range(-40, 41))                   # an integer 3a/2^k is a multiple of 3
 done("grp.zoo.pair-dyadic-rationals-and-two-power-roots")
 
 # --- grp.zoo.q-subgroup-denominators, grp.zoo.q-subgroup-invariants, grp.zoo.eg-three-small-subgroups ---
@@ -378,6 +394,7 @@ sqf = [F(a, b) for b in range(1, 31) for a in range(-12, 13) if gcd(a, b) == 1 a
 assert all(SQUAREFREE.allows((s + t).denominator) for s, t in combinations(sqf[::3], 2))
 assert F(1, 6) + F(1, 10) == F(4, 15) and F(1, 2) + F(1, 2) == 1
 assert F(1, 2) + F(1, 3) == F(5, 6) and len(factorint(6)) == 2            # 6 is not a prime power
+assert all(len(factorint(F(n).denominator)) == 0 for n in range(-5, 6))  # integers have denominator 1 = p^0, so lie in the set of (b)
 done("x.grp.zoo.rationals-and-pruefer-groups.03")
 
 # --- x.grp.zoo.rationals-and-pruefer-groups.04 --------------------------------------------------------
@@ -403,6 +420,9 @@ for z, spec in [(1, {2: 2, 3: 1}), (5, {2: 1, 7: 1}), (9, {2: 3}), (7, {})]:
     for y in box(z, m, 40, 60):
         assert in_cyclic(y, F(z, d))
     assert all(in_S(k * F(z, d), z, m) for k in range(-30, 31))
+# "Where else": a finite subgroup <1/d>/Z of Q/Z has d elements
+for d in range(1, 30):
+    assert len({k * F(1, d) - (k * F(1, d)).numerator // (k * F(1, d)).denominator for k in range(3 * d)}) == d
 done("x.grp.zoo.rationals-and-pruefer-groups.05 (instances)")
 
 # --- x.grp.zoo.rationals-and-pruefer-groups.06: the inclusion criterion ---------------------------------
@@ -420,6 +440,9 @@ for (z1, m1), (z2, m2) in product(samples + [(2, M()), (1, M()), (6, M({5: 2})),
     gens = [F(z1, d) for d in range(1, 200) if m1.allows(d)]             # generators of S(z1, M1) up to a bound
     assert all(in_S(y, z2, m2) for y in gens) == criterion(z1, m1, z2, m2, PR)
 assert criterion(2, M(), 1, M({2: 1}), PR) and not criterion(1, M({2: 1}), 2, M(), PR)   # 2Z < (1/2)Z
+# the conventions: finite <= inf and inf <= inf are true, inf <= finite is false
+assert criterion(1, M(), 1, M({2: INF}), PR) and criterion(1, M({2: INF}), 1, M({2: INF}), PR)
+assert not criterion(1, M({2: INF}), 1, M({2: 5}), PR)
 done("x.grp.zoo.rationals-and-pruefer-groups.06 (instances)")
 
 # --- x.grp.zoo.rationals-and-pruefer-groups.07 ---------------------------------------------------------
@@ -453,6 +476,11 @@ a, b, z = 4, 3, 2                                                        # S = <
 u, v = 1, -1
 assert u * a + v * b == 1 and F(z, b) == u * z * F(a, b) + v * z
 assert not in_cyclic(F(v), F(2, 3)) and in_cyclic(F(v * z), F(2, 3))     # v is not in S; v z is
+for n in range(1, 25):                                                  # "Where else": g^k generates C_n when gcd(k, n) = 1
+    for k in range(n):
+        if gcd(k, n) == 1:
+            _, uu, vv = ext_gcd(k, n)
+            assert uu * k + vv * n == 1 and (uu * k) % n == 1 % n            # g = (g^k)^u in Z/n
 done("x.grp.zoo.rationals-and-pruefer-groups.12")
 
 # --- x.grp.zoo.rationals-and-pruefer-groups.13 ---------------------------------------------------------

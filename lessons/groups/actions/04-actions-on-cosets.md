@@ -371,7 +371,7 @@ Conversely, if $K = a^{-1}Ha$ then both $a^{-1}Ha \le K$ and $(a^{-1})^{-1}K(a^{
 *Uses.* [[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]] (part 1, that $f^{-1}$ is equivariant).
 *Packaging.* Direct: two inclusions.
 
-**Comparing the two proofs.** Proof A uses one invariant, the stabiliser, and gets the conjugating element as "where $f$ sends the base point". Proof B never mentions a stabiliser of a point other than through the description of all maps, and shows more: it proves that if $H$ maps onto $G/K$ and $K$ maps onto $G/H$ then they are conjugate, which is the step one wants for finite groups, where $a^{-1}Ha \le K$ and $|H| = |K|$ already give equality. In infinite groups that shortcut fails (a subgroup can be conjugate to a proper subgroup of itself, as in [[grp.actions.false-conjugate-inside-means-normalises]]), and Proof B's use of both directions is exactly what avoids it.
+**Comparing the two proofs.** Proof A uses one invariant, the stabiliser, and gets the conjugating element as "where $f$ sends the base point". Proof B never compares stabilisers of single points; it uses the description of all equivariant maps, so it shows where the work lies. Maps in both directions give the two inclusions $a^{-1}Ha \le K$ and $b^{-1}Kb \le H$. For finite groups these alone force $K = a^{-1}Ha$, by comparing orders, since the first inclusion gives $|H| \le |K|$ and the second $|K| \le |H|$. For infinite groups an inclusion of a conjugate need not be an equality ([[grp.actions.false-conjugate-inside-means-normalises]]), and Proof B uses instead that the two maps are inverse to each other, which gives $ab \in H$.
 
 <!-- unit: kind=proof id=grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset of=grp.actions.maps-between-coset-spaces check=none -->
 **Proof of the theorem on maps out of a coset space.**
@@ -717,7 +717,7 @@ So in (a) the failure is between orbits: $f$ is injective on each orbit, but two
 
 **Techniques.** None from the registry. Each part applies the definition of an equivariant map, together with transitivity.
 
-**Where else.** Part (b) is the injectivity step of [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] and of the surjectivity step in [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]]. Part (c) is used in Exercise 13.
+**Where else.** Part (b) is the injectivity step of [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]]; its converse, that an injective equivariant map keeps stabilisers, is used in [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]]. Part (c) is used in Exercise 13.
 
 </details>
 

@@ -474,8 +474,8 @@ V4g = direct(cyclic(2), cyclic(2))
 H = frozenset([(0, 0), (1, 0)])
 for T in V4g.left_transversals(H):
     assert V(V4g, H, T, (1, 0)) == frozenset([(0, 0)])
-# least order 4: groups of order 2 and 3 have no subgroup other than 1 and G
-for n in (2, 3):
+# least order 4: groups of order 1, 2 and 3 have no subgroup other than 1 and G
+for n in (1, 2, 3):
     assert {len(S) for S in cyclic(n).subgroups()} == {1, n}
 done(u)
 
@@ -603,8 +603,30 @@ perm, hs = transfer_data(A4, VA, T, a)
 assert perm == [0, 1, 2]
 assert hs == [a, compose(compose(A4.inv(t), a), t), compose(compose(A4.inv(t2), a), t2)]
 assert prod(A4, hs) == e4
-# the flawed step: a t = (t a t^-1) t, so the factor recorded is t a t^-1
-flawed = [a, compose(compose(t, a), A4.inv(t)), compose(compose(A4.inv(t2), a), t2)]
+# the flawed step (3) claims a t = (t a t^-1) t; that is false: (t a t^-1) t = t a != a t
+tat = compose(compose(t, a), A4.inv(t))
+assert compose(a, t) == P("(2 4 3)", 4) and compose(t, a) == P("(1 3 4)", 4)
+assert compose(tat, t) == compose(t, a) != compose(a, t)
+assert tat in VA
+# the correct rewriting a t = t (t^-1 a t)
+assert compose(t, compose(compose(A4.inv(t), a), t)) == compose(a, t)
+# t a t^-1 is the factor the right-coset recipe r_i g = h_i r_sigma(i) attaches to r = t:
+# e, t, t^2 is also a right transversal (V4 is normal), and t a = (t a t^-1) t with sigma fixing t
+R = [e4, t, t2]
+assert {frozenset(compose(h, r) for h in VA) for r in R} == {coset(A4, x, VA) for x in R}
+right_factors = []
+for r in R:
+    x = compose(r, a)
+    js = [j for j in range(3) if compose(x, A4.inv(R[j])) in VA]
+    assert len(js) == 1
+    right_factors.append(compose(x, A4.inv(R[js[0]])))
+assert right_factors[1] == tat
+# step (4) is correct: a t^2 = t^2 (t^-2 a t^2), and t^-2 a t^2 = t a t^-1
+assert compose(t2, compose(compose(A4.inv(t2), a), t2)) == compose(a, t2)
+assert A4.inv(t2) == t and t2 == A4.inv(t)
+# step (1): a fixes every left coset of V4
+assert all(coset(A4, compose(a, x), VA) == coset(A4, x, VA) for x in T)
+flawed = [a, tat, compose(compose(A4.inv(t2), a), t2)]
 assert compose(compose(A4.inv(t2), a), t2) == compose(compose(t, a), A4.inv(t))
 assert prod(A4, flawed) == a != e4
 assert set(hs) == {a, P("(1 3)(2 4)", 4), P("(1 4)(2 3)", 4)}

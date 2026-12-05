@@ -78,7 +78,7 @@ connections:
     reason: Proof B writes g as a monomial matrix with entries in H, that is as an element of the wreath product of H by S_n, and composes with the product of the entries modulo H'.
 checks:
   scripts: [checks/transfer.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 7, open: 0, note: "one round: round 1 read the whole lesson; the round-1 fixes were not re-attacked"}
 ---
 
 # The transfer homomorphism
@@ -87,7 +87,7 @@ Throughout, $G$ is a group and $H \le G$ is a subgroup of finite index $n = [G:H
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.extensions.pair-gauss-lemma-and-sign-of-s3 check=script -->
+<!-- unit: kind=pair id=grp.extensions.pair-gauss-lemma-and-sign-of-s3 check=attacked,script -->
 **Two groups, each leaving something behind at every coset.**
 
 *Case 1: the units modulo $7$.* Let $G$ be the group of the six non-zero remainders $1, 2, \dots, 6$ modulo $7$ under multiplication, and let $H = \lbrace 1, -1 \rbrace$, where $-1$ is the remainder $6$. The three cosets of $H$ are $\lbrace 1, 6 \rbrace$, $\lbrace 2, 5 \rbrace$ and $\lbrace 3, 4 \rbrace$, so $1, 2, 3$ is a transversal: each remainder is $\pm 1$, $\pm 2$ or $\pm 3$. Multiply the transversal by $g = 3$:
@@ -123,7 +123,7 @@ In both cases $g$ permutes the cosets of $H$ (it sends the coset of $t_i$ to the
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.extensions.transfer check=none -->
+<!-- unit: kind=theorem id=grp.extensions.transfer check=attacked -->
 **Theorem (the transfer).** Let $H$ be a subgroup of finite index $n$ in $G$, and let $t_1, \dots, t_n$ be a left transversal of $H$. For $g \in G$ and each $i$ there is exactly one index $g(i)$ with $g t_i \in t_{g(i)} H$; put
 
 $$h_i = t_{g(i)}^{-1}\, g\, t_i \in H, \qquad \text{so that} \qquad g\, t_i = t_{g(i)}\, h_i .$$
@@ -136,14 +136,14 @@ depends only on $g$: not on the choice of transversal, nor on the order in which
 
 The hypothesis that the index is finite is what makes the product finite. The passage to $H/H'$ cannot be dropped: [[grp.extensions.false-transfer-without-abelianising]].
 
-<!-- unit: kind=theorem id=grp.extensions.transfer-cycle-formula check=none -->
+<!-- unit: kind=theorem id=grp.extensions.transfer-cycle-formula check=attacked -->
 **Theorem (computing the transfer along cycles).** Let $H$ have finite index $n$ in $G$ and let $g \in G$. By part 1 of [[grp.extensions.transfer]], $g$ permutes the $n$ left cosets of $H$; let its cycles have lengths $n_1, \dots, n_r$, and for each cycle choose an element $x_j \in G$ whose coset $x_j H$ lies in that cycle. Then:
 
 1. $n_1 + \dots + n_r = n$;
 2. $x_j^{-1} g^{n_j} x_j \in H$ for each $j$;
 3. $V(g) = \left( x_1^{-1} g^{n_1} x_1 \right) \cdots \left( x_r^{-1} g^{n_r} x_r \right) H'$.
 
-<!-- unit: kind=theorem id=grp.extensions.transfer-into-central-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.extensions.transfer-into-central-subgroup check=attacked -->
 **Theorem (the transfer into a central subgroup is a power map).** Let $H$ have finite index $n$ in $G$.
 
 1. If $z \in Z(G) \cap H$ then $V(z) = z^n H'$.
@@ -153,7 +153,7 @@ The hypothesis in 2 is that $H$ is central, not merely abelian: [[grp.extensions
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.extensions.transfer.proof-change-the-transversal-and-reindex of=grp.extensions.transfer check=none -->
+<!-- unit: kind=proof id=grp.extensions.transfer.proof-change-the-transversal-and-reindex of=grp.extensions.transfer check=attacked -->
 **Proof A of the theorem on the transfer: change the transversal and reindex.**
 
 *Idea.* Changing a transversal member $t_i$ to $t_i k_i$ changes the factor at $i$ to $k_{g(i)}^{-1} h_i k_i$; multiplying over all $i$ in the abelian group $H/H'$, the $k$'s cancel because $i \mapsto g(i)$ is a permutation. The same reindexing gives the homomorphism property.
@@ -166,9 +166,9 @@ The hypothesis in 2 is that $H$ is central, not merely abelian: [[grp.extensions
 
 $$g\, t'_i = g\, t_i\, k_i = t_{g(i)}\, h_i\, k_i = t'_{g(i)}\, \left( k_{g(i)}^{-1} h_i k_i \right),$$
 
-using $t_{g(i)} = t'_{g(i)} k_{g(i)}^{-1}$. The element in brackets lies in $H$, and $t'_{g(i)} H = t_{g(i)} H$, so for the new transversal the index of $g$ at $i$ is again $g(i)$ and the factor is $h'_i = k_{g(i)}^{-1} h_i k_i$. In $H/H'$, where factors may be reordered,
+using $t_{g(i)} = t'_{g(i)} k_{g(i)}^{-1}$. The element in brackets lies in $H$, and $t'_{g(i)} H = t_{g(i)} H$, so for the new transversal the index of $g$ at $i$ is again $g(i)$ and the factor is $\tilde h_i = k_{g(i)}^{-1} h_i k_i$. In $H/H'$, where factors may be reordered,
 
-$$h'_1 \cdots h'_n\, H' = \left( \prod_{i=1}^{n} k_{g(i)} H' \right)^{-1} \left( \prod_{i=1}^{n} h_i H' \right) \left( \prod_{i=1}^{n} k_i H' \right) .$$
+$$\tilde h_1 \cdots \tilde h_n\, H' = \left( \prod_{i=1}^{n} k_{g(i)} H' \right)^{-1} \left( \prod_{i=1}^{n} h_i H' \right) \left( \prod_{i=1}^{n} k_i H' \right) .$$
 
 As $i$ runs over $1, \dots, n$, so does $g(i)$, by part 1; so $\prod_i k_{g(i)} H' = \prod_i k_i H'$, and the first and last factors cancel. The value is $h_1 \cdots h_n H'$, as before. This proves part 2.
 
@@ -185,7 +185,7 @@ where the second step reorders factors in the abelian group $H/H'$ and the third
 *Uses.* [[grp.cosets.coset]], [[grp.actions.coset-action]], [[grp.solvable.derived-subgroup]].
 *Packaging.* Direct: two computations, each closed by reindexing a product along a permutation.
 
-<!-- unit: kind=proof id=grp.extensions.transfer.proof-monomial-matrices of=grp.extensions.transfer check=none -->
+<!-- unit: kind=proof id=grp.extensions.transfer.proof-monomial-matrices of=grp.extensions.transfer check=attacked -->
 **Proof B of parts 2 and 3: monomial matrices.**
 
 *Idea.* Record the action of $g$ on the transversal as an $n \times n$ matrix with one entry from $H$ in each row and column. These matrices multiply like the elements of $G$; changing the transversal conjugates them by a diagonal matrix; and the product of the entries modulo $H'$ is a homomorphism, so it cannot see the conjugation.
@@ -196,7 +196,7 @@ $$(\sigma, a)(\tau, b) = \left( \sigma \tau,\ (a_{\tau(1)} b_1, \dots, a_{\tau(n
 
 This multiplication is associative: both bracketings of $(\sigma, a)(\tau, b)(\rho, c)$ give the permutation $\sigma\tau\rho$ and the entries $a_{\tau(\rho(i))} b_{\rho(i)} c_i$. (These pairs form the wreath product of $H$ by $S_n$, [[grp.products.wreath-product]]; only the multiplication rule is needed here.)
 
-*The matrix of $g$.* Let $M(g) = (g, (h_1, \dots, h_n))$, writing $g$ also for the permutation $i \mapsto g(i)$. The computation in part 3 of Proof A shows that the factor of $gg'$ at $i$ is $h_{g'(i)} h'_i$, and that is the entry in column $i$ of $M(g) M(g')$. So $M(gg') = M(g) M(g')$.
+*The matrix of $g$.* Let $M(g) = (g, (h_1, \dots, h_n))$, writing $g$ also for the permutation $i \mapsto g(i)$. For $g' \in G$ write $g' t_i = t_{g'(i)} h'_i$, so that $M(g') = (g', (h'_1, \dots, h'_n))$. Then $(gg')\, t_i = g\, t_{g'(i)}\, h'_i = t_{g(g'(i))}\, h_{g'(i)}\, h'_i$, with $h_{g'(i)} h'_i \in H$ and $g(g'(i)) = (gg')(i)$ by part 1; so the factor of $gg'$ at $i$ is $h_{g'(i)} h'_i$, and that is the entry in column $i$ of $M(g) M(g')$. The permutations agree too, so $M(gg') = M(g) M(g')$.
 
 *The product of the entries.* Let $\pi(\sigma, a) = a_1 \cdots a_n H' \in H/H'$. Then
 
@@ -204,18 +204,18 @@ $$\pi\big( (\sigma, a)(\tau, b) \big) = \prod_{i} a_{\tau(i)} b_i\, H' = \left( 
 
 reordering in the abelian group $H/H'$ and using that $\tau$ is a permutation. Since $V(g) = \pi(M(g))$, part 3 follows: $V(gg') = \pi(M(g)M(g')) = \pi(M(g))\pi(M(g')) = V(g)V(g')$.
 
-*Changing the transversal.* For a second transversal $t'_i = t_i k_i$ as in Proof A, let $D = (\mathrm{id}, (k_1, \dots, k_n))$ and $\bar D = (\mathrm{id}, (k_1^{-1}, \dots, k_n^{-1}))$. By the multiplication rule, $\bar D M(g) D$ has permutation $g$ and entry $k_{g(i)}^{-1} h_i k_i$ in column $i$, which by Proof A is the factor of $g$ at $i$ for the new transversal. So the new matrix of $g$ is $\bar D M(g) D$, and
+*Changing the transversal.* Let $t'_1, \dots, t'_n$ be a second left transversal, numbered so that $t'_i H = t_i H$ (renumbering a transversal only renumbers the factors, which does not change their product in the abelian group $H/H'$). Then $k_i = t_i^{-1} t'_i \in H$ and $t'_i = t_i k_i$, so $g\, t'_i = t_{g(i)}\, h_i\, k_i = t'_{g(i)}\, \left( k_{g(i)}^{-1} h_i k_i \right)$ with the bracket in $H$: the factor of $g$ at $i$ for the new transversal is $k_{g(i)}^{-1} h_i k_i$. Let $D = (\mathrm{id}, (k_1, \dots, k_n))$ and $\bar D = (\mathrm{id}, (k_1^{-1}, \dots, k_n^{-1}))$. By the multiplication rule, $\bar D M(g) D$ has permutation $g$ and entry $k_{g(i)}^{-1} h_i k_i$ in column $i$, the factor just found. So the new matrix of $g$ is $\bar D M(g) D$, and
 
 $$\pi(\bar D M(g) D) = \pi(\bar D)\, \pi(M(g))\, \pi(D) = \pi(M(g)),$$
 
 because $\pi(\bar D)\pi(D) = \pi(\bar D D) = \pi(\mathrm{id}, (e, \dots, e)) = H'$ and $H/H'$ is abelian. This is part 2. $\blacksquare$
 
-*Uses.* Part 1 of [[grp.extensions.transfer]] (proved in Proof A, from [[grp.actions.coset-action]]), [[grp.solvable.derived-subgroup]], and for the remark [[grp.products.wreath-product]].
+*Uses.* Part 1 of [[grp.extensions.transfer]] (proved in Proof A, from [[grp.actions.coset-action]]), [[grp.solvable.derived-subgroup]], and for the remark [[grp.products.wreath-product]]. The two one-line computations of the factors (of $gg'$, and of $g$ for a new transversal) are made here; they are the same as in Proof A.
 *Packaging.* Direct: factor $V$ as $\pi \circ M$ and check that each factor is multiplicative.
 
 **Comparing the two proofs.** They make the same two computations: the factor of $gg'$ at $i$ is $h_{g'(i)} h'_i$, and changing $t_i$ to $t_i k_i$ changes the factor to $k_{g(i)}^{-1} h_i k_i$. By the standard of this library they are one idea in two packagings. What Proof B adds is the shape of the argument: $V$ is the composite $G \to H \wr S_n \to H/H'$ of two homomorphisms, the first being the action of $G$ on the transversal and the second a "determinant" that multiplies the entries; independence of the transversal becomes the fact that a homomorphism into an abelian group takes the same value on conjugate elements. Proof A hides that structure but needs no new objects. Proof B is the one that generalises: with $H$ acting linearly instead of being a group of entries, $M$ becomes the matrix of an induced representation, and $\pi$ its determinant; this cluster's lessons on representations ([[grp.extensions.linear-representation]], [[grp.extensions.character]]) do not develop induction. No proof by a genuinely different idea is known to the writer of this lesson.
 
-<!-- unit: kind=proof id=grp.extensions.transfer-cycle-formula.proof-telescope-along-each-cycle of=grp.extensions.transfer-cycle-formula check=none -->
+<!-- unit: kind=proof id=grp.extensions.transfer-cycle-formula.proof-telescope-along-each-cycle of=grp.extensions.transfer-cycle-formula check=attacked -->
 **Proof A of the cycle formula: the factors telescope along each cycle.**
 
 *Idea.* Along one cycle of $g$, the factors $h_i$ chain together: multiplying them in the right order gives exactly the conjugate of $g^{n_j}$ by the transversal member at the start of the cycle.
@@ -233,7 +233,7 @@ A cycle is the same whichever of its members is listed first, so we may choose $
 *Uses.* [[grp.extensions.transfer]] (part 1 and the definition of $V$; not part 2), [[grp.solvable.derived-subgroup]].
 *Packaging.* Direct, with an induction on the position in a cycle.
 
-<!-- unit: kind=proof id=grp.extensions.transfer-cycle-formula.proof-choose-the-transversal-along-the-cycles of=grp.extensions.transfer-cycle-formula check=none -->
+<!-- unit: kind=proof id=grp.extensions.transfer-cycle-formula.proof-choose-the-transversal-along-the-cycles of=grp.extensions.transfer-cycle-formula check=attacked -->
 **Proof B of the cycle formula: choose a transversal adapted to $g$.**
 
 *Idea.* Since $V(g)$ does not depend on the transversal, pick the one in which $g$ carries each member to the next member with nothing left behind, except once per cycle.
@@ -249,7 +249,7 @@ so the factor is $x_j^{-1} g^{n_j} x_j$. The product of all factors is therefore
 
 The two proofs differ in what they need and what they give. Proof B is shorter, but it leans on the independence of the transversal. Proof A uses only the definition and gives more: for every transversal, the factors along a cycle, multiplied in the order opposite to the cycle, give exactly an element of $H$ conjugate in $H$ to $x_j^{-1} g^{n_j} x_j$, before any passage to $H/H'$.
 
-<!-- unit: kind=proof id=grp.extensions.transfer-into-central-subgroup.proof-conjugates-of-central-elements of=grp.extensions.transfer-into-central-subgroup check=none -->
+<!-- unit: kind=proof id=grp.extensions.transfer-into-central-subgroup.proof-conjugates-of-central-elements of=grp.extensions.transfer-into-central-subgroup check=attacked -->
 **Proof of the theorem on central subgroups.**
 
 *Idea.* A central element is moved by nothing: it fixes every coset and leaves itself behind each time; and conjugating a central element gives it back.
@@ -267,14 +267,14 @@ Since $V$ is a homomorphism ([[grp.extensions.transfer]], part 3), so is $g \map
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.extensions.eg-transfer-from-the-integers check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-transfer-from-the-integers check=attacked,script -->
 **Example (an infinite group: the integers over the multiples of $n$).** Let $G = \mathbb{Z}$ under addition and $H = n\mathbb{Z}$, of index $n \ge 1$, with transversal $0, 1, \dots, n-1$. Written additively, the defining equation is $a + t_i = t_{a(i)} + h_i$. For $a \in \mathbb{Z}$ and $0 \le i \le n-1$, let $j$ be the remainder of $a + i$ on division by $n$; then $a + i = j + (a + i - j)$ with $a + i - j \in n\mathbb{Z}$, so that is the factor. As $i$ runs over $0, \dots, n-1$, the remainders $j$ run over $0, \dots, n-1$ in some order, so the sum of the factors is
 
 $$\sum_{i=0}^{n-1} (a + i) - \sum_{j=0}^{n-1} j = na .$$
 
-So $V(a) = na$. This is the theorem on central subgroups, written additively: $H$ is central because $G$ is abelian. Here $V$ is a bijection from $\mathbb{Z}$ onto $n\mathbb{Z}$, so the transfer is an isomorphism, which is possible only because $G$ is infinite (Exercise 7).
+So $V(a) = na$. This is the theorem on central subgroups, written additively: $H$ is central because $G$ is abelian. Here $V$ is a bijection from $\mathbb{Z}$ onto $n\mathbb{Z}$, so the transfer is an isomorphism. For $n \ge 2$, where $H \ne G$, this is possible only because $G$ is infinite (Exercise 7); for $n = 1$ the transfer from any group to itself is its quotient map $G \to G/G'$, here the identity.
 
-<!-- unit: kind=example id=grp.extensions.eg-transfer-from-s4-to-d4 check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-transfer-from-s4-to-d4 check=attacked,script -->
 **Example (a non-abelian subgroup: $S_4$ over $D_4$).** Let $G = S_4$ and $H = D_4 = \langle (1\,2\,3\,4), (1\,3) \rangle$, of order $8$ and index $3$. It is the stabiliser of the splitting of $\lbrace 1, 2, 3, 4 \rbrace$ into the pairs $\lbrace 1, 3 \rbrace, \lbrace 2, 4 \rbrace$, written $13|24$. Its derived subgroup is $H' = \lbrace e, (1\,3)(2\,4) \rbrace$, the subgroup generated by the square of the rotation ([[grp.solvable.eg-derived-subgroup-of-dihedral-groups]]), so $H/H'$ has four elements: the cosets $\lbrace e, (1\,3)(2\,4) \rbrace$, $\lbrace (1\,3), (2\,4) \rbrace$, $\lbrace (1\,2\,3\,4), (1\,4\,3\,2) \rbrace$ and $\lbrace (1\,2)(3\,4), (1\,4)(2\,3) \rbrace$.
 
 Here $H/H'$ matters: $H$ is not abelian, and a product of factors in $H$ depends on their order (see the false statement below). The left cosets of $H$ correspond to the three splittings $13|24$, $12|34$, $14|23$, the coset $xH$ corresponding to the image of $13|24$ under $x$.
@@ -287,7 +287,7 @@ $$V(g) = \begin{cases} H' & g \text{ even}, \\ (1\,3) H' = \lbrace (1\,3), (2\,4
 
 The image has order $2$, inside a group $H/H'$ of order $4$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-transfer-without-abelianising check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-transfer-without-abelianising check=attacked,script -->
 **False: "the product $h_1 h_2 \cdots h_n$ in $H$ itself does not depend on the transversal."**
 
 *Why it is tempting.* The coset $h_1 \cdots h_n H'$ does not depend on it, and when $H$ is abelian there is no difference.
@@ -296,16 +296,16 @@ The image has order $2$, inside a group $H/H'$ of order $4$.
 
 *Where the argument fails.* In Proof A the new factor is $k_{g(i)}^{-1} h_i k_i$, and the $k$'s cancel only after the factors are reordered, which is allowed in $H/H'$ and not in $H$. For $n = 1$ the transfer is the quotient map $G \to G/G'$, and the witness shows two elements, $(1\,2)$ and $(2\,3)$, of the same coset of $G' = A_3$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-transfer-restricts-to-projection check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-transfer-restricts-to-projection check=attacked,script -->
 **False: "on $H$, the transfer is the quotient map $h \mapsto hH'$."**
 
 *Why it is tempting.* For $h \in H$ one may take $t_1 = e$, and then $h t_1 = t_1 h$, so the first factor is $h$ itself. It is tempting to think the other factors are $e$.
 
-*Witness.* $G = C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition modulo $4$, $H = \lbrace 0, 2 \rbrace$, transversal $0, 1$. For $h = 2$: $2 + 0 = 0 + 2$ and $2 + 1 = 1 + 2$, so both factors are $2$ and $V(2) = 2 + 2 = 0$, while the quotient map sends $2$ to the non-trivial element of $H/H' = H$. The Klein group $V_4$ with $H$ of order $2$ behaves the same way. Order $4$ is the least: a group of order $2$ or $3$ has no subgroup other than $\lbrace e \rbrace$ and itself, and for those two the two maps agree (both trivial, or both the quotient map with $n = 1$).
+*Witness.* $G = C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition modulo $4$, $H = \lbrace 0, 2 \rbrace$, transversal $0, 1$. For $h = 2$: $2 + 0 = 0 + 2$ and $2 + 1 = 1 + 2$, so both factors are $2$ and $V(2) = 2 + 2 = 0$, while the quotient map sends $2$ to the non-trivial element of $H/H' = H$. The Klein group $V_4$ with $H$ of order $2$ behaves the same way. Order $4$ is the least: a group of order $1$, $2$ or $3$ has no subgroup other than $\lbrace e \rbrace$ and itself, and for those two the two maps agree (both trivial, or both the quotient map with $n = 1$).
 
 *Where the argument fails.* The other factors are $h_i = t_{h(i)}^{-1} h t_i$, which are $e$ only if $h t_i = t_{h(i)}$. Here $H$ is central of index $2$, so $V(h) = h^2$ by [[grp.extensions.transfer-into-central-subgroup]]: each coset leaves $h$ behind.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-power-map-with-abelian-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-power-map-with-abelian-subgroup check=attacked,script -->
 **False: "if $G$ has an abelian subgroup of index $n$, then $g \mapsto g^n$ is a homomorphism."**
 
 *Why it is tempting.* The proof of the central case uses $H' = \lbrace e \rbrace$, which needs only that $H$ is abelian.
@@ -316,7 +316,7 @@ The image has order $2$, inside a group $H/H'$ of order $4$.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ let $H = \langle i \rangle$. Compute the transfer $V \colon Q_8 \to H/H'$ on all eight elements, and give its image and kernel. Then compute the transfer from $Q_8$ to $Z(Q_8)$.
 
 <details>
@@ -340,7 +340,7 @@ Since $V$ is a homomorphism, $V(k) = V(ij) = V(i)V(j) = -1$, $V(-1) = V(i)^2 = 1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $G = \langle g \rangle$ be cyclic of order $12$ and $H = \langle g^3 \rangle$. Find $V(g^k)$ for every $k$, the image of $V$ and its kernel.
 
 <details>
@@ -358,7 +358,7 @@ The image is $\lbrace g^{3k} \rbrace = \langle g^3 \rangle = H$. The kernel is t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** In $D_4 = \langle r, s \rangle$ with $r = (1\,2\,3\,4)$ and $s = (2\,4)$, let $K = \lbrace e, r^2, s, r^2 s \rbrace$. Compute $V(r)$, $V(s)$ and $V(rs)$ for the transfer $D_4 \to K/K'$, and find the kernel of $V$.
 
 <details>
@@ -382,7 +382,7 @@ So $V$ maps onto $\lbrace e, r^2 \rbrace$ and its kernel has order $4$. It conta
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** Let $G$ be a group with $G' = G$. True or false: for every subgroup $H$ of finite index in $G$, the transfer $G \to H/H'$ is trivial.
 
 <details>
@@ -398,7 +398,7 @@ The transfer is a homomorphism from $G$ to the abelian group $H/H'$. Every homom
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $H$ be a subgroup of index $2$ in $G$. True or false: $V(g) = g^2 H'$ for every $g \in G$.
 
 <details>
@@ -418,7 +418,7 @@ The transfer is a homomorphism from $G$ to the abelian group $H/H'$. Every homom
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.06 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.06 form=true-false marking=rule level=3 check=attacked -->
 **Exercise 6.** Define a second map using right cosets: for a right transversal $r_1, \dots, r_n$ of $H$ (so $G$ is the disjoint union of $H r_1, \dots, H r_n$), write $r_i\, g = h_i\, r_{\sigma(i)}$ with $h_i \in H$, and put $V_R(g) = h_1 \cdots h_n H'$. True or false: there is a group $G$, a subgroup $H$ of finite index and an element $g$ with $V_R(g) \ne V(g)$.
 
 <details>
@@ -438,7 +438,7 @@ reordering in the abelian group $H/H'$. Since $V$ is a homomorphism, $V(g^{-1}) 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.07 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.07 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 7.** (a) Find a finite group $G$ and a subgroup $H \ne G$ such that the transfer $G \to H/H'$ is injective, or show that none exists. (b) The same with $G$ infinite.
 
 <details>
@@ -456,7 +456,7 @@ reordering in the abelian group $H/H'$. Since $V$ is a homomorphism, $V(g^{-1}) 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.08 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.08 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 8.** The proof that $V$ is a homomorphism ends as follows, where $g t_j = t_{g(j)} h_j$ and $g' t_i = t_{g'(i)} h'_i$, and the factor of $gg'$ at $i$ has been found to be $h_{g'(i)} h'_i$. Supply the missing expression and the reason for the equality just before it.
 
 $$V(gg') = \prod_{i=1}^{n} h_{g'(i)} h'_i\, H' = \left( \prod_{i=1}^{n} h_{g'(i)} H' \right) \left( \prod_{i=1}^{n} h'_i H' \right) = \underline{\qquad\qquad} = V(g)\, V(g') .$$
@@ -474,24 +474,24 @@ The reason: as $i$ runs over $1, \dots, n$, so does $j = g'(i)$, because $i \map
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $t_1, \dots, t_n$ be a left transversal of $H$ in $G$, with $g t_i = t_{g(i)} h_i$. The lines below, in the right order, prove that $V(g)$ does not depend on the transversal. Two lines do not belong. Give the order and name the two lines.
 
-- **A.** In the abelian group $H/H'$, the product $h'_1 \cdots h'_n H'$ is $\left( \prod_i k_{g(i)} H' \right)^{-1} \left( \prod_i h_i H' \right) \left( \prod_i k_i H' \right)$.
+- **A.** In the abelian group $H/H'$, the product $\tilde h_1 \cdots \tilde h_n H'$ is $\left( \prod_i k_{g(i)} H' \right)^{-1} \left( \prod_i h_i H' \right) \left( \prod_i k_i H' \right)$.
 - **B.** Let $t'_1, \dots, t'_n$ be a second left transversal, numbered so that $t'_i H = t_i H$ for each $i$.
 - **C.** Since $H$ is normal in $G$, $k_{g(i)}^{-1} h_i k_i = h_i$.
 - **D.** Therefore $g t'_i = g t_i k_i = t_{g(i)} h_i k_i = t'_{g(i)} \left( k_{g(i)}^{-1} h_i k_i \right)$.
 - **E.** As $i$ runs over $1, \dots, n$ so does $g(i)$, so the first and last products in that expression are inverse to each other and cancel, leaving $h_1 \cdots h_n H'$.
 - **F.** Then $k_i = t_i^{-1} t'_i$ lies in $H$, and $t'_i = t_i k_i$.
-- **G.** The element in brackets lies in $H$, so with the new transversal the index of $g$ at $i$ is again $g(i)$ and the factor is $h'_i = k_{g(i)}^{-1} h_i k_i$.
-- **H.** Hence $h'_i = h_i$ for every $i$, so even the product in $H$ is unchanged.
+- **G.** The element in brackets lies in $H$, so with the new transversal the index of $g$ at $i$ is again $g(i)$ and the factor is $\tilde h_i = k_{g(i)}^{-1} h_i k_i$.
+- **H.** Hence $\tilde h_i = h_i$ for every $i$, so even the product in $H$ is unchanged.
 
 <details>
 <summary>Solution</summary>
 
 **Answer.** B, F, D, G, A, E. Lines C and H do not belong.
 
-B introduces the second transversal and its numbering. F defines $k_i$, which needs that numbering. D uses $t'_i = t_i k_i$ from F, and the step $t_{g(i)} = t'_{g(i)} k_{g(i)}^{-1}$ from the same line. G reads the factor off D. A needs the $h'_i$ of G. E finishes A.
+B introduces the second transversal and its numbering. F defines $k_i$, which needs that numbering. D uses $t'_i = t_i k_i$ from F, and the step $t_{g(i)} = t'_{g(i)} k_{g(i)}^{-1}$ from the same line. G reads the factor off D. A needs the $\tilde h_i$ of G. E finishes A.
 
 Line C is false: $H$ need not be normal, and even when it is, conjugating $h_i$ by $k_i$ and by $k_{g(i)}^{-1}$ need not give $h_i$ back. Line H draws a false conclusion from it: the product in $H$ can change, as [[grp.extensions.false-transfer-without-abelianising]] shows.
 
@@ -501,7 +501,7 @@ Line C is false: $H$ need not be normal, and even when it is, conjugating $h_i$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.10 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.10 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $G = A_4$, $H = V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, with transversal $e$, $t = (1\,2\,3)$, $t^2 = (1\,3\,2)$, and $a = (1\,2)(3\,4)$. The computation below concludes that $V(a) = a$. Exactly one step is wrong. Which, and why? What is $V(a)$?
 
 > (1) $H$ is normal in $A_4$, so $a$ fixes every left coset of $H$.
@@ -515,7 +515,7 @@ Line C is false: $H$ need not be normal, and even when it is, conjugating $h_i$ 
 
 **Answer.** Step (3). $V(a) = e$.
 
-The definition asks for $a t = t\, h$ with $h \in H$: the transversal member on the left and the factor on the right. Step (3) writes $a t = h\, t$, the form for right cosets, and records $t a t^{-1}$. The correct factor is $h = t^{-1} a t$, which relabels the entries of $a$ by $t^{-1}$ and gives $(1\,3)(2\,4)$. Step (4) is correct: $t^{-2} = t$ and $t^2 = t^{-1}$. With the correct second factor,
+The equation in step (3) is false. Its right side is $(t a t^{-1})\, t = t a$, and $t a \ne a t$: here $a t = (2\,4\,3)$ while $t a = (1\,3\,4)$. The definition asks for $a t = t\, h$ with $h \in H$: the transversal member on the left and the factor on the right. The correct rewriting is $a t = t\, (t^{-1} a t)$, so the factor is $h = t^{-1} a t$, which relabels the entries of $a$ by $t^{-1}$ and gives $(1\,3)(2\,4)$. The element $t a t^{-1}$ that step (3) records is what the right-coset recipe $r_i\, g = h_i\, r_{\sigma(i)}$ of Exercise 6 attaches to the member $t$, through the true equation $t\, a = (t a t^{-1})\, t$: step (3) has in effect multiplied in the wrong order, $t a$ in place of $a t$. Step (4) is correct: its equation holds because $t^2 t^{-2} = e$, and $t^{-2} a t^2 = t a t^{-1}$ because $t^{-2} = t$ and $t^2 = t^{-1}$. Steps (1), (2) and (5) are correct as well: $a \in H$ and $H$ is normal, so $a t H = t (t^{-1} a t) H = t H$; and step (5) multiplies the factors it is given. With the correct second factor,
 
 $$V(a) = (1\,2)(3\,4) \cdot (1\,3)(2\,4) \cdot (1\,4)(2\,3) = e .$$
 
@@ -523,11 +523,11 @@ A second check, without computing: $A_4' = V_4$, so $A_4/A_4'$ has order $3$, an
 
 **Techniques.** [[tech.abelianise]], for the second check.
 
-**Where else.** Mixing left and right conventions is the commonest error in transfer computations; Exercise 6 shows that the right-coset recipe used consistently gives the same map. The second check is the reasoning of Exercise 4.
+**Where else.** Mixing the left and right recipes is a common error in transfer computations: step (3) records the factor that the right-coset recipe attaches to $t$, while steps (2) and (4) follow the left one. Exercise 6 shows that the right-coset recipe used consistently gives the same map. The second check is the reasoning of Exercise 4.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** (a) Let $H$ be a normal subgroup of finite index $n$ in $G$, with left transversal $t_1, \dots, t_n$. Prove that for $h \in H$,
 
 $$V(h) = \left( t_1^{-1} h t_1 \right) \left( t_2^{-1} h t_2 \right) \cdots \left( t_n^{-1} h t_n \right) H' .$$
@@ -549,11 +549,11 @@ $V_4$ is abelian, so $V_4' = \lbrace e \rbrace$, and it has index $6$. The six p
 
 **Techniques.** None from the registry. Part (a) reads the factors off the definition, using normality; part (b) counts how often each conjugate occurs.
 
-**Where else.** Part (a) with $H$ central gives part 1 of [[grp.extensions.transfer-into-central-subgroup]]; Exercise 3 computes $V(s)$ in this way. Part (b) also follows from the abelianisation: a transfer out of $S_4$ factors through $S_4/A_4$, so it is trivial on $V_4 \le A_4$ ([[grp.extensions.eg-transfer-from-s4-to-d4]] uses the same reasoning).
+**Where else.** Part (a) with $H \le Z(G)$ gives part 1 of [[grp.extensions.transfer-into-central-subgroup]] in that case, and the same computation ($z t_i = t_i z$) proves part 1 in general; Exercise 3 computes $V(s)$ in this way. Part (b) also follows from the abelianisation: a transfer out of $S_4$ factors through $S_4/A_4$, so it is trivial on $V_4 \le A_4$ ([[grp.extensions.eg-transfer-from-s4-to-d4]] uses the same reasoning).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $p$ be an odd prime, $G$ the group of non-zero remainders modulo $p$ under multiplication, $H = \lbrace 1, -1 \rbrace$ and $n = (p-1)/2$. For $g \in G$ let $\mu(g)$ be the number of $i \in \lbrace 1, \dots, n \rbrace$ for which the remainder of $gi$ modulo $p$ is greater than $n$.
 
 (a) Prove that $V(g) = (-1)^{\mu(g)}$.
@@ -579,7 +579,7 @@ This is Gauss's lemma on quadratic residues, and $V$ is the Legendre symbol.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $K \le H \le G$ with $[G:H] = n$ and $[H:K] = m$ finite. Write $V_{G,H}$ for the transfer $G \to H/H'$, and similarly $V_{G,K}$ and $V_{H,K}$. Prove that there is a homomorphism $\bar V \colon H/H' \to K/K'$ with $\bar V(hH') = V_{H,K}(h)$, and that $V_{G,K} = \bar V \circ V_{G,H}$.
 
 <details>
@@ -605,7 +605,7 @@ where the second step is the definition of $V_{H,K}(h_i)$ with transversal $u_1,
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a finite group and $P$ a Sylow $p$-subgroup of $G$ that lies in $Z(G)$. Prove that $G$ has a normal subgroup $K$ with $G = P \times K$.
 
 <details>
@@ -627,7 +627,7 @@ For instance, in $S_3 \times C_5$ with $p = 5$ the transfer to $P = C_5$ is $g \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $G$ be a finite group of order $2m$ with $m$ odd. Prove that $G$ has a normal subgroup of index $2$.
 
 <details>
@@ -647,7 +647,7 @@ So $V$ maps onto $H$, a group of order $2$, and its kernel has index $2$ by the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.16 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.16 form=explore marking=judged level=3 check=attacked -->
 **Exercise 16.** For $n \ge 3$, let $H$ be the stabiliser of the point $n$ in $S_n$, a copy of $S_{n-1}$. Its abelianisation $H/H'$ has order $2$, the coset of $h$ being determined by the sign of $h$; so the transfer $V \colon S_n \to H/H'$ can be read as a map to $\lbrace 1, -1 \rbrace$.
 
 (a) Compute $V((1\,2))$ for $n = 3, 4, 5$.
@@ -673,7 +673,7 @@ For $n = 3$ this is Case 2 of the pair. A reader might go on to the stabiliser o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.transfer.17 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.transfer.17 form=prove marking=judged level=4 check=attacked -->
 **Exercise 17.** Let $G$ be a finite group whose Sylow $2$-subgroups are cyclic and non-trivial. Prove that $G$ has a normal subgroup of index $2$.
 
 <details>
@@ -700,7 +700,7 @@ With $a = 1$ this is Exercise 15. The kernel $G_1$ does not contain $x$, so $P G
 
 ## Techniques in this lesson
 
-**[[tech.use-the-transfer]]: build a homomorphism to an abelian group from a subgroup of finite index, and compute it along the cycles.** Used here in Exercises 14, 15 and 17, whose statements do not mention the transfer. Exercises 1, 3, 5, 11, 12 and 16 compute a transfer that their statements name, so they practise the computation and not the choice, and they are not tagged with it. The move pays when the subgroup is abelian and its elements are not fused too much in $G$ (central, or a Sylow subgroup), so that the cycle formula yields a power map. Where else: [[grp.extensions.burnside-normal-complement]], [[grp.extensions.all-sylow-cyclic]], [[grp.extensions.schur-centre-finite-index]].
+**[[tech.use-the-transfer]]: build a homomorphism to an abelian group from a subgroup of finite index, and compute it along the cycles.** Used here in Exercises 14, 15 and 17, whose statements do not mention the transfer. Exercises 1, 2, 3, 5, 11, 12 and 16 compute a transfer that their statements name, so they practise the computation and not the choice, and they are not tagged with it. The move pays when the subgroup is abelian and its elements are not fused too much in $G$ (central, or a Sylow subgroup), so that the cycle formula yields a power map. Where else: [[grp.extensions.burnside-normal-complement]], [[grp.extensions.all-sylow-cyclic]], [[grp.extensions.schur-centre-finite-index]].
 
 **[[tech.check-well-definedness]]: a definition that chooses representatives must not depend on the choice.** Used in part 2 of the theorem (both proofs) and in Exercises 6 and 9. Where else: [[grp.permutations.sign]], [[grp.cosets.quotient-group]], [[grp.extensions.factor-set]].
 
@@ -727,8 +727,22 @@ Exercises 1, 2, 3, 5, 7, 8, 11 and 12 use none of these techniques. Each says so
 
 ## Check record
 
-Written on 5 December 2026. The lesson has not yet been attacked: no second agent has re-derived its proofs or solutions, and no unit is marked `attacked`.
+Written on 5 December 2026 and attacked once the same day. Round 1 read the whole lesson, so every unit is marked `attacked`. The units whose every concrete claim the script asserts are also marked `script`. No unit is disputed. The changes made after round 1 were not attacked again.
 
-**Script.** `checks/transfer.py` asserts the concrete claims of the pair (both tables of factors, the values of $V$ on all six elements of each group, the squares modulo $7$, and the independence of the transversal in both cases); of the example on the integers (for $n \le 7$ and $|a| \le 20$) and the example on $S_4$ over $D_4$ (the derived subgroup, the four cosets, the cycle computation for $(1\,2)$ and the values of $V$ on all of $S_4$); of the witnesses to the three false statements, including the product of three factors in two orders and the least order $4$; and the answers to Exercises 1, 2, 3, 4 (the instance $A_5$, with four of its subgroups), 5, 7 and 10, including the flawed and the correct factors of Exercise 10. These units are marked `script`.
+**Script.** `checks/transfer.py` asserts the concrete claims of the pair (both tables of factors, the values of $V$ on all six elements of each group, the squares modulo $7$, and the independence of the transversal in both cases); of the example on the integers (for $n \le 7$ and $|a| \le 20$) and the example on $S_4$ over $D_4$ (the derived subgroup, the four cosets, the cycle computation for $(1\,2)$ and the values of $V$ on all of $S_4$); of the witnesses to the three false statements, including the product of three factors in two orders and the least order $4$; and the answers to Exercises 1, 2, 3, 4 (the instance $A_5$, with four of its subgroups), 5, 7 and 10, including for Exercise 10 the flawed and the correct factors, the products $a t = (2\,4\,3)$ and $t a = (1\,3\,4)$ that show the equation of step (3) false, the correct rewriting $a t = t (t^{-1} a t)$, that $t a t^{-1}$ is the factor of the right-coset recipe at $t$, and that steps (1) and (4) are correct. These units are marked `script`.
 
 The script also checks instances only, which do not earn the mark `script`. For the three theorems and Proof B: well-definedness and the homomorphism property for nine pairs $(G, H)$ (all transversals where there are at most $600$, otherwise $600$ drawn at random), the cycle formula and its exact telescoped form for up to $40$ transversals of each, the power-map form for four central subgroups and two central elements, and the two matrix identities of Proof B ($M(gg') = M(g)M(g')$, and the change of transversal as conjugation by a diagonal matrix) for $S_4$ over $D_4$. For the exercises: Exercise 6 for five pairs and up to $60$ right transversals; Exercise 11 for six normal subgroups and part (b) on $V_4$ in $S_4$; Exercise 12 for every odd prime below $80$ (and by the definition of the transfer for primes up to $23$); Exercise 13 for three chains in $S_4$; Exercise 14 for $S_3 \times C_5$; Exercise 15 for $S_3$, $D_5$, $D_7$ and $S_3 \times C_3$; Exercise 16 for $n = 3, 4, 5$ on every element; Exercise 17 for five groups with a cyclic Sylow $2$-subgroup of order $4$ or $8$.
+
+### Attack round 1 (5 December 2026)
+
+The attacker read the whole lesson and recomputed, from the left-transversal definition with explicit transversals, the pair (both tables, all six values in each group, and independence of the transversal in Case 2 over all $36$ numbered transversals), the example on $S_4$ over $D_4$, the witnesses of the false statements, and Exercises 1, 3, 6 (all $8^3$ right transversals), 10, 11(b), 12 (odd primes up to $31$) and 16 ($n = 3, 4, 5, 6$); it re-derived every proof and found that they hold. It raised seven objections: one *error*, one *unclear* and five *nits*. All seven were checked and accepted; all are fixed, and none is open.
+
+1. [[x.grp.extensions.transfer.10]], error: the solution said that step (3) "writes $a t = h t$, the form for right cosets", but the equation of step (3), $a t = (t a t^{-1})\, t$, is itself false (its right side is $t a$), and solving $a t = h t$ would give $h = a$. *Fixed:* the statement of the exercise is unchanged, so step (3) is still the one wrong step; the solution now says that its equation is false, with $a t = (2\,4\,3)$ and $t a = (1\,3\,4)$, gives the correct rewriting $a t = t (t^{-1} a t)$, explains that $t a t^{-1}$ is what the right-coset recipe of Exercise 6 attaches to $t$ (step (3) multiplied in the wrong order), and says why steps (1), (2), (4) and (5) are correct. The attacker's other proposal, to make step (3) the true equation $t a = (t a t^{-1})\, t$, was not taken: steps (2) and (3) would then form a consistent right-coset computation, and a reader could name step (4) as the wrong one, so the exercise would no longer have exactly one wrong step. "Where else" now says which steps follow which recipe. The script asserts the new claims.
+2. [[grp.extensions.transfer.proof-monomial-matrices]], nit: Proof B imported two computations from Proof A (the factor of $gg'$, and the factor for a new transversal) while its *Uses* named only part 1. *Fixed:* both one-line computations are now made inside Proof B, with the renumbering of the second transversal, and *Uses* says so.
+3. [[grp.extensions.transfer.proof-change-the-transversal-and-reindex]], unclear: $h'_i$ meant the factor of $g$ for the new transversal in one paragraph and the factor of $g'$ in Part 3. *Fixed:* the factor for the new transversal is now $\tilde h_i$, in Proof A and in lines A, G and H and the solution of [[x.grp.extensions.transfer.09]]; $h'_i$ keeps the meaning "factor of $g'$" in Part 3, Proof B and Exercise 8.
+4. [[grp.extensions.eg-transfer-from-the-integers]], nit: "possible only because $G$ is infinite" fails for $n = 1$, where every group's transfer to itself is $G \to G/G'$. *Fixed:* the sentence now says "for $n \ge 2$, where $H \ne G$", and adds the case $n = 1$.
+5. [[grp.extensions.false-transfer-restricts-to-projection]], nit: the minimality argument omitted the group of order $1$. *Fixed:* it now says "order $1$, $2$ or $3$"; the script checks order $1$ too.
+6. [[x.grp.extensions.transfer.11]], nit: "Part (a) with $H$ central gives part 1" of the theorem on central subgroups overstated it, since part 1 is for any $H$ and part (a) needs $H$ normal. *Fixed:* "Where else" now says part (a) gives part 1 in the case $H \le Z(G)$, and that the same computation $z t_i = t_i z$ proves part 1 in general.
+7. The paragraph on [[tech.use-the-transfer]] in the Techniques section, nit: the list of exercises that compute a named transfer omitted Exercise 2. *Fixed:* the list is now Exercises 1, 2, 3, 5, 11, 12 and 16.
+
+Changed after round 1, and not yet re-attacked: [[x.grp.extensions.transfer.10]], [[grp.extensions.transfer.proof-monomial-matrices]], [[grp.extensions.transfer.proof-change-the-transversal-and-reindex]], [[x.grp.extensions.transfer.09]], [[grp.extensions.eg-transfer-from-the-integers]], [[grp.extensions.false-transfer-restricts-to-projection]], [[x.grp.extensions.transfer.11]], the paragraph on [[tech.use-the-transfer]] in the Techniques section, the front matter and this Check record.

@@ -6,16 +6,24 @@ state: draft
 assumes:
   - id: grp.actions.action
     reason: Every statement is about an action; Proof B and Exercise 11 check the two axioms of an action for a quotient group acting on a set of fixed points.
+  - id: grp.actions.two-forms-agree
+    reason: The solutions of Exercises 2 and 5 build an action of a cyclic group from a homomorphism to a symmetric group, k -> g^k.
+  - id: grp.actions.fixed-points
+    reason: The whole lesson counts Fix_G(X), the set of points fixed by every element of G, and Exercise 10 the set Fix(g) of one element.
+  - id: grp.actions.orbit-representatives
+    reason: The orbit equation in Proof A and in the divisibility statement sums over a set R' of representatives of the orbits with more than one point.
   - id: grp.actions.orbits-partition
     reason: Proof B and the solutions of Exercises 1 and 4 add up orbit sizes, which needs the orbits to partition the set.
   - id: grp.actions.orbit-stabiliser
-    reason: Proof A and Proof B find the possible orbit sizes of a group of prime power order as indices of stabilisers, which divide the order of the group.
+    reason: The divisibility statement reads orbit sizes as indices of stabilisers, which holds for any group; Proof A and Proof B then use that for a finite group these indices divide the order of the group.
   - id: grp.actions.orbit-equation
-    reason: Proof A and the proof of the divisibility statement start from |X| = |Fix_G(X)| plus the sizes of the non-trivial orbits.
+    reason: Proof A and the proof of the divisibility statement start from |X| = |Fix_G(X)| plus the sizes of the non-trivial orbits, written as indices of stabilisers, for any group acting on a finite set.
   - id: grp.actions.conjugation-action
     reason: The proof that a non-trivial normal subgroup of a p-group meets the centre, and Exercises 8 and 15, let a group act by conjugation and use that its fixed points are central elements.
   - id: grp.cosets.coset
-    reason: The proof of the normaliser congruence uses that gH = g'H exactly when g^{-1}g' lies in H, to count the fixed cosets.
+    reason: The proof of the normaliser congruence lets H act on the left cosets of H and counts the fixed ones.
+  - id: grp.cosets.coset-equality
+    reason: The proof of the normaliser congruence and Exercise 9 use that aH = bH exactly when a^{-1}b lies in H, with a = g and b = hg.
   - id: grp.cosets.lagrange
     reason: Proof B uses it for the order of G/Z and the order of an element of the centre; the normaliser congruence counts the cosets of H inside N_G(H) as |N_G(H)|/|H|.
   - id: grp.cosets.normaliser
@@ -23,16 +31,20 @@ assumes:
   - id: grp.cosets.centre
     reason: Proof B takes a subgroup of the centre; the proof on normal subgroups and Exercises 8 and 15 identify fixed points of conjugation with central elements.
   - id: grp.cosets.normal-subgroup
-    reason: Proof B and Exercise 11 use that a central subgroup, and more generally a normal subgroup, is carried to itself by conjugation.
+    reason: Proof B uses that a central subgroup is normal, so that G/Z is a group; Exercise 11 uses that a normal subgroup is carried to itself by conjugation.
   - id: grp.cosets.quotient-group
     reason: Proof B and Exercise 11 let the quotient group G/Z act on the points fixed by Z.
   - id: grp.foundations.order-of-element
-    reason: Proof B and Exercise 15 use that the order of an element of a group of order p^n is a power of p.
+    reason: Proof B and Exercise 15 use that the order of an element of a group of order p^n is a power of p; Exercises 2 and 5 use that g^k = e when the order of g divides k, so that k -> g^k is well defined on Z/NZ.
+  - id: grp.permutations.order-from-cycle-type
+    reason: Exercises 2 and 5 find the order of a permutation as the lcm of its cycle lengths, and Exercise 12 uses it to show that an element of order p in S_p is a p-cycle.
+  - id: grp.homs.first-isomorphism
+    reason: Exercise 16 uses that the image of a homomorphism from P has order dividing |P|.
   - id: grp.foundations.order-of-power
     reason: Proof B and Exercise 15 pass from an element of order p^j to one of order p by taking its p^(j-1)-th power.
   - id: grp.pgroups.centre-nontrivial
     reason: Proof B needs a central element other than e in a non-trivial p-group; Exercise 15 uses the same fact.
-techniques: [tech.count-fixed-points-mod-p, tech.orbit-sizes-divide-the-order, tech.interpret-the-fixed-points, tech.build-a-set-to-act-on, tech.restrict-the-action-to-a-subgroup, tech.act-by-conjugation-on-elements, tech.act-by-conjugation-on-subgroups, tech.induct-through-the-centre, tech.work-in-a-quotient, tech.ask-what-the-proof-used]
+techniques: [tech.count-fixed-points-mod-p, tech.orbit-sizes-divide-the-order, tech.interpret-the-fixed-points, tech.build-a-set-to-act-on, tech.act-on-subsets-of-fixed-size, tech.restrict-the-action-to-a-subgroup, tech.act-by-conjugation-on-elements, tech.act-by-conjugation-on-subgroups, tech.induct-through-the-centre, tech.work-in-a-quotient, tech.ask-what-the-proof-used]
 connections:
   - from: grp.actions.fixed-point-congruence
     rel: uses
@@ -64,7 +76,7 @@ connections:
     reason: Orbit counting gives the exact number of orbits of any finite group from the fixed points of each element; the congruence gives only the number of points fixed by the whole group, only modulo p, and only for a group of prime power order.
 checks:
   scripts: [checks/fixed_point_congruence.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 13, open: 0, note: "one round so far: round 1 read the whole lesson (1 error, 4 gaps, 3 unclear, 5 nits); 10 accepted and fixed, 3 answered with a reason and a clarifying change; the solution of Exercise 14 was rewritten without Sylow along the line the attacker proposed; no changed unit has been re-attacked"}
 ---
 
 # The fixed-point congruence for p-groups
@@ -73,7 +85,7 @@ Throughout, $p$ is a prime. A *$p$-group* in this lesson is a finite group whose
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-triangle-colourings-and-square-conjugation check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-triangle-colourings-and-square-conjugation check=attacked,script -->
 **Two actions of groups of prime power order.**
 
 *Case 1: turning the colourings of a triangle.* Colour each corner of an equilateral triangle black or white. There are $2^3 = 8$ colourings. The group $C_3$ of rotations through multiples of a third of a turn acts on them: a rotation carries a colouring to the colouring it produces when the triangle is turned. Sort the colourings by the number of black corners:
@@ -106,7 +118,7 @@ In both, every orbit has size a power of the prime: an orbit size divides the or
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.actions.fixed-point-congruence check=none -->
+<!-- unit: kind=theorem id=grp.actions.fixed-point-congruence check=attacked -->
 **Theorem (the fixed-point congruence).** Let $G$ be a group of order $p^n$, $n \ge 0$, acting on a finite set $X$. Then:
 
 1. every orbit has size $p^t$ for some $t$ with $0 \le t \le n$, so an orbit with more than one point has size divisible by $p$;
@@ -114,20 +126,20 @@ In both, every orbit has size a power of the prime: an orbit size divides the or
 
 The hypotheses are used as follows: that $|G|$ is a power of a prime gives statement 1, and that $X$ is finite makes the count in statement 2 a count of finite sets.
 
-<!-- unit: kind=theorem id=grp.actions.fixed-point-exists check=none -->
+<!-- unit: kind=theorem id=grp.actions.fixed-point-exists check=attacked -->
 **Corollary (when a fixed point must exist).** Let $G$ be a group of order $p^n$ acting on a finite set $X$, and let $\rho$ be the remainder of $|X|$ on division by $p$, so $0 \le \rho \le p - 1$.
 
 1. $G$ fixes at least $\rho$ points. In particular, if $p$ does not divide $|X|$, then $G$ fixes at least one point.
 2. If $p$ divides $|X|$ and $G$ fixes at least one point, then $G$ fixes at least $p$ points.
 
-<!-- unit: kind=theorem id=grp.actions.lucas-congruence check=none -->
+<!-- unit: kind=theorem id=grp.actions.lucas-congruence check=attacked -->
 **Proposition (a congruence for binomial coefficients).** Let $p$ be a prime and $a \ge b \ge 0$ integers. Then
 
 $$\binom{pa}{pb} \equiv \binom{a}{b} \pmod p .$$
 
 Consequently, for $k \ge 0$ and $m \ge 1$, $\binom{p^k m}{p^k} \equiv m \pmod p$; in particular this binomial coefficient is prime to $p$ when $m$ is.
 
-<!-- unit: kind=theorem id=grp.actions.fixed-points-divisibility check=none -->
+<!-- unit: kind=theorem id=grp.actions.fixed-points-divisibility check=attacked -->
 **Proposition (a divisibility for fixed points).** Let a group $G$ act on a finite set $X$ ($G$ need not be finite). Let $k$ be a positive integer that divides the index $[G : G_x]$ for every $x \in X$ with $[G : G_x] > 1$. Then
 
 $$|\operatorname{Fix}_G(X)| \equiv |X| \pmod k .$$
@@ -136,7 +148,7 @@ In particular, if $k$ also divides $|X|$, then $k$ divides the number of fixed p
 
 The indices $[G : G_x]$ are finite because $[G : G_x] = |G \cdot x|$ by [[grp.actions.orbit-stabiliser]] and $X$ is finite; the indices greater than $1$ are the sizes of the orbits with more than one point.
 
-<!-- unit: kind=theorem id=grp.actions.p-subgroup-normaliser-congruence check=none -->
+<!-- unit: kind=theorem id=grp.actions.p-subgroup-normaliser-congruence check=attacked -->
 **Proposition (the normaliser of a $p$-subgroup).** Let $G$ be a finite group and $H \le G$ a subgroup of order $p^m$, $m \ge 0$. Then
 
 $$[N_G(H) : H] \equiv [G : H] \pmod p .$$
@@ -145,21 +157,21 @@ In particular, if $p$ divides $[G : H]$, then $p$ divides $[N_G(H) : H]$, and $N
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.actions.fixed-points-divisibility.proof-orbit-equation of=grp.actions.fixed-points-divisibility check=none -->
+<!-- unit: kind=proof id=grp.actions.fixed-points-divisibility.proof-orbit-equation of=grp.actions.fixed-points-divisibility check=attacked -->
 **Proof of the divisibility statement.**
 
 *Idea.* Write $|X|$ as the number of fixed points plus the sizes of the other orbits; by hypothesis $k$ divides each of those sizes.
 
-Let $R'$ be a set of representatives of the orbits with more than one point. By the orbit equation ([[grp.actions.orbit-equation]]),
+Let $R'$ be a set of representatives of the orbits with more than one point ([[grp.actions.orbit-representatives]]). By the orbit equation ([[grp.actions.orbit-equation]]), which is stated for any group acting on a finite set,
 
 $$|X| = |\operatorname{Fix}_G(X)| + \sum_{x \in R'} [G : G_x] ,$$
 
-and each index in the sum is greater than $1$. By hypothesis $k$ divides each of them, so $k$ divides the sum, which is $|X| - |\operatorname{Fix}_G(X)|$. That is the congruence. If also $k$ divides $|X|$, then $k$ divides $|X| - (|X| - |\operatorname{Fix}_G(X)|) = |\operatorname{Fix}_G(X)|$. Nothing forces a fixed point: if every orbit has more than one point, the number of fixed points is $0$, which every $k$ divides. $\blacksquare$
+and each index in the sum is greater than $1$. Here $[G : G_x] = |G \cdot x|$ by [[grp.actions.orbit-stabiliser]], whose bijection $g G_x \mapsto g \cdot x$ between the left cosets of $G_x$ and the orbit needs no finiteness of $G$; so the indices are finite even when $G$ is infinite. By hypothesis $k$ divides each of them, so $k$ divides the sum, which is $|X| - |\operatorname{Fix}_G(X)|$. That is the congruence. If also $k$ divides $|X|$, then $k$ divides $|X| - (|X| - |\operatorname{Fix}_G(X)|) = |\operatorname{Fix}_G(X)|$. Nothing forces a fixed point: if every orbit has more than one point, the number of fixed points is $0$, which every $k$ divides. $\blacksquare$
 
-*Uses.* [[grp.actions.orbit-equation]].
+*Uses.* [[grp.actions.orbit-equation]], [[grp.actions.orbit-stabiliser]] (the bijection between cosets and orbit, for any group), [[grp.actions.orbit-representatives]].
 *Packaging.* Direct: a divisibility read off a sum.
 
-<!-- unit: kind=proof id=grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p of=grp.actions.fixed-point-congruence check=none -->
+<!-- unit: kind=proof id=grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p of=grp.actions.fixed-point-congruence check=attacked -->
 **Proof A of the fixed-point congruence: every non-trivial orbit has size a multiple of $p$.**
 
 *Idea.* Orbit sizes divide $p^n$, so they are powers of $p$; the orbits of size more than $1$ therefore contribute multiples of $p$ to $|X|$, and only the fixed points are left over.
@@ -177,7 +189,7 @@ $\blacksquare$
 *Uses.* [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-equation]].
 *Packaging.* Direct. Statement 2 is the case $k = p$ of [[grp.actions.fixed-points-divisibility]], and the argument above is the proof of that statement written out again with $p$ for $k$.
 
-<!-- unit: kind=proof id=grp.actions.fixed-point-exists.proof-read-the-congruence of=grp.actions.fixed-point-exists check=none -->
+<!-- unit: kind=proof id=grp.actions.fixed-point-exists.proof-read-the-congruence of=grp.actions.fixed-point-exists check=attacked -->
 **Proof of the corollary.**
 
 *Idea.* A non-negative number congruent to $\rho$ is at least $\rho$; a positive multiple of $p$ is at least $p$.
@@ -187,23 +199,23 @@ Let $f = |\operatorname{Fix}_G(X)|$. By [[grp.actions.fixed-point-congruence]], 
 *Uses.* [[grp.actions.fixed-point-congruence]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.lucas-congruence.proof-rotate-the-columns of=grp.actions.lucas-congruence check=none -->
-**Proof of the binomial congruence: rotate each row.**
+<!-- unit: kind=proof id=grp.actions.lucas-congruence.proof-rotate-the-columns of=grp.actions.lucas-congruence check=attacked -->
+**Proof of the binomial congruence: rotate each column.**
 
-*Idea.* Lay out $pa$ objects in $a$ rows of $p$ and let a cyclic group of order $p$ turn every row at once. A set of $pb$ objects is fixed exactly when it is made of whole rows, and there are $\binom{a}{b}$ ways to choose $b$ rows.
+*Idea.* Lay out $pa$ objects in $a$ columns of $p$ and let a cyclic group of order $p$ turn every column at once, moving each object one place down its column and the bottom one to the top. A set of $pb$ objects is fixed exactly when it is made of whole columns, and there are $\binom{a}{b}$ ways to choose $b$ columns.
 
-Let $S = \lbrace 1, \dots, a \rbrace \times \mathbb{Z}/p\mathbb{Z}$, a set of $pa$ elements; call $\lbrace i \rbrace \times \mathbb{Z}/p\mathbb{Z}$ the $i$-th row. Let $C_p = \mathbb{Z}/p\mathbb{Z}$ act on $S$ by $t \cdot (i, c) = (i, c + t)$. It acts on the set $X$ of subsets of $S$ with $pb$ elements by $t \cdot A = \lbrace t \cdot s : s \in A \rbrace$, which again has $pb$ elements because $s \mapsto t \cdot s$ is a bijection of $S$; the axioms of an action hold elementwise. So $|X| = \binom{pa}{pb}$.
+Let $S = \lbrace 1, \dots, a \rbrace \times \mathbb{Z}/p\mathbb{Z}$, a set of $pa$ elements; call $\lbrace i \rbrace \times \mathbb{Z}/p\mathbb{Z}$ the $i$-th column, its $p$ elements being the places $c \in \mathbb{Z}/p\mathbb{Z}$ down that column. Let $C_p = \mathbb{Z}/p\mathbb{Z}$ act on $S$ by $t \cdot (i, c) = (i, c + t)$. It acts on the set $X$ of subsets of $S$ with $pb$ elements by $t \cdot A = \lbrace t \cdot s : s \in A \rbrace$, which again has $pb$ elements because $s \mapsto t \cdot s$ is a bijection of $S$; the axioms of an action hold elementwise. So $|X| = \binom{pa}{pb}$.
 
-A subset $A$ is fixed by all of $C_p$ exactly when it is a union of orbits of $C_p$ on $S$: if $A$ is fixed and $s \in A$, the whole orbit of $s$ lies in $A$, and a union of orbits is carried to itself. The orbits of $C_p$ on $S$ are the $a$ rows, each with $p$ elements. A union of rows with $pb$ elements consists of exactly $b$ rows, so there are $\binom{a}{b}$ fixed subsets. By [[grp.actions.fixed-point-congruence]], applied to the group $C_p$ of order $p$, $\binom{pa}{pb} \equiv \binom{a}{b} \pmod p$.
+A subset $A$ is fixed by all of $C_p$ exactly when it is a union of orbits of $C_p$ on $S$: if $A$ is fixed and $s \in A$, the whole orbit of $s$ lies in $A$, and a union of orbits is carried to itself. The orbits of $C_p$ on $S$ are the $a$ columns, each with $p$ elements. A union of columns with $pb$ elements consists of exactly $b$ columns, so there are $\binom{a}{b}$ fixed subsets. By [[grp.actions.fixed-point-congruence]], applied to the group $C_p$ of order $p$, $\binom{pa}{pb} \equiv \binom{a}{b} \pmod p$.
 
 For the consequence, apply this with $a = p^{k-1} m$ and $b = p^{k-1}$, then again, $k$ times in all:
 
 $$\binom{p^k m}{p^k} \equiv \binom{p^{k-1} m}{p^{k-1}} \equiv \dots \equiv \binom{m}{1} = m \pmod p . \qquad \blacksquare$$
 
 *Uses.* [[grp.actions.fixed-point-congruence]].
-*Packaging.* Direct, then induction on $k$ for the consequence. Exercise 13 reaches the consequence in one step, with a group of order $p^k$ in place of $k$ steps with a group of order $p$.
+*Packaging.* Direct, then induction on $k$ for the consequence. Exercise 13 reaches the consequence in one step, with a group of order $p^k$ in place of $k$ steps with a group of order $p$; it lays the objects out in rows, which are the columns here turned on their side.
 
-<!-- unit: kind=proof id=grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time of=grp.actions.fixed-point-congruence check=none -->
+<!-- unit: kind=proof id=grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time of=grp.actions.fixed-point-congruence check=attacked -->
 **Proof B of statement 2: peel off one factor of $p$ at a time.**
 
 *Idea.* A central subgroup $Z$ of order $p$ has orbits of size $1$ or $p$, so the points it fixes are congruent in number to $|X|$. The whole group carries those points among themselves, every element of $Z$ fixes each of them, and $G/Z$, of order $p^{n-1}$, acts on them; induction finishes.
@@ -214,7 +226,7 @@ The proof is by induction on $n$, the claim for $n$ being: for every group of or
 
 *Step.* Let $n \ge 1$, let $|G| = p^n$, and assume the claim for groups of order $p^{n-1}$.
 
-(i) *A central subgroup of order $p$.* By [[grp.pgroups.centre-nontrivial]] the centre $Z(G)$ contains an element $z_0 \ne e$. Its order divides $p^n$ by [[grp.cosets.lagrange]] and [[grp.foundations.order-of-element]], so it is $p^j$ with $j \ge 1$. The element $z = z_0^{p^{j-1}}$ has order $p^j / \gcd(p^j, p^{j-1}) = p$ by [[grp.foundations.order-of-power]], and it is central because it is a power of a central element. Let $Z = \langle z \rangle$, a subgroup of order $p$ all of whose elements are central.
+(i) *A central subgroup of order $p$.* By [[grp.pgroups.centre-nontrivial]] the centre $Z(G)$ contains an element $z_0 \ne e$. Its order divides $p^n$ by [[grp.cosets.lagrange]] and [[grp.foundations.order-of-element]], so it is $p^j$ with $j \ge 1$. The element $z = z_0^{p^{j-1}}$ has order $p^j / \gcd(p^j, p^{j-1}) = p$ by [[grp.foundations.order-of-power]], and it is central because it is a power of a central element. Let $Z = \langle z \rangle$, a subgroup of order $p$ all of whose elements are central. Since $g w g^{-1} = w$ for every $g \in G$ and $w \in Z$, the subgroup $Z$ is normal in $G$ ([[grp.cosets.normal-subgroup]]), so the cosets of $Z$ form the quotient group $G/Z$ ([[grp.cosets.quotient-group]]).
 
 (ii) *The points fixed by $Z$.* Let $Z$ act on $X$ by the same rule. Each orbit of $Z$ has size dividing $p$ ([[grp.actions.orbit-stabiliser]]), so size $1$ or $p$. Let $Y = \operatorname{Fix}_Z(X)$, the union of the orbits of $Z$ of size $1$. The orbits partition $X$ ([[grp.actions.orbits-partition]]), so $|X| = |Y| + p \cdot (\text{number of orbits of } Z \text{ of size } p)$, and $|Y| \equiv |X| \pmod p$.
 
@@ -226,30 +238,30 @@ The proof is by induction on $n$, the claim for $n$ being: for every group of or
 
 By the induction hypothesis applied to $G/Z$ acting on $Y$, $|\operatorname{Fix}_{G/Z}(Y)| \equiv |Y| \pmod p$. Combining with (ii) and (v), $|\operatorname{Fix}_G(X)| \equiv |Y| \equiv |X| \pmod p$. $\blacksquare$
 
-*Uses.* [[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].
+*Uses.* [[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].
 *Packaging.* Induction on $n$, the exponent of $|G|$, for all actions at once.
 
 **Comparing the two proofs.** They make the same count. Proof A removes every non-trivial orbit at once and needs to know that every divisor of $p^n$ other than $1$ is a multiple of $p$. Proof B removes the non-trivial orbits of a subgroup of order $p$, where the only possible sizes are $1$ and $p$, and passes the rest of the work to a smaller group. So by the standard of this library they are one idea, not two.
 
-They differ in what they need and in what they show. Proof A needs nothing about the structure of $G$, and it generalises at once: the divisibility statement [[grp.actions.fixed-points-divisibility]] is Proof A with any $k$ in place of $p$, and the group need not be a $p$-group. Proof B needs a central subgroup of order $p$, which comes from the non-trivial centre, itself proved by the same count applied to conjugation; and it shows a structural fact that Proof A hides: for a normal subgroup $N$, the points fixed by $G$ are the points of $\operatorname{Fix}_N(X)$ fixed by $G/N$. Read for what it uses, Proof B never needs $Z$ to be central, only normal of order $p$ (Exercise 11 makes this exact). That form generalises along any chain of normal subgroups, and it is the form in which fixed-point arguments are run one layer at a time.
+They differ in what they need and in what they show. Proof A needs nothing about the structure of $G$, and it generalises at once: the divisibility statement [[grp.actions.fixed-points-divisibility]] is Proof A with any $k$ in place of $p$, and the group need not be a $p$-group. Proof B needs a central subgroup of order $p$, which comes from the non-trivial centre, itself proved by the same count applied to conjugation; and it shows a structural fact that Proof A hides: for a normal subgroup $N$, the points fixed by $G$ are the points of $\operatorname{Fix}_N(X)$ fixed by $G/N$. Read for what it uses, Proof B never needs $Z$ to be central, only normal; and if the induction is made strong, so that the congruence is known for all smaller $p$-groups, any normal subgroup other than $\lbrace e \rbrace$ and $G$ will do in place of one of order $p$ (Exercise 11 makes this exact). That form generalises along any chain of normal subgroups, and it is the form in which fixed-point arguments are run one layer at a time.
 
-<!-- unit: kind=proof id=grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets of=grp.actions.p-subgroup-normaliser-congruence check=none -->
+<!-- unit: kind=proof id=grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets of=grp.actions.p-subgroup-normaliser-congruence check=attacked -->
 **Proof of the normaliser congruence: count the cosets that $H$ fixes.**
 
 *Idea.* Let $H$ act on its own left cosets by left multiplication. A coset $gH$ is fixed exactly when $g$ normalises $H$, so the fixed cosets are the cosets of $H$ inside $N_G(H)$, and the congruence counts them.
 
 Let $X$ be the set of left cosets of $H$ in $G$, so $|X| = [G : H]$. Let $H$ act on $X$ by $h \cdot gH = hgH$: this is the action of $G$ on its left cosets of $H$, restricted to the subgroup $H$. The axioms hold because $e g H = gH$ and $(h h') g H = h (h' g H)$.
 
-*Which cosets are fixed.* Let $g \in G$. The coset $gH$ is fixed by every $h \in H$ exactly when $hgH = gH$ for all $h \in H$, that is (by [[grp.cosets.coset]]) when $g^{-1} h g \in H$ for all $h \in H$, that is when $g^{-1} H g \subseteq H$. The map $x \mapsto g^{-1} x g$ is injective, so $g^{-1} H g$ has $|H|$ elements; a subset of the finite set $H$ with $|H|$ elements is $H$ itself. So $gH$ is fixed exactly when $g^{-1} H g = H$, which is equivalent to $H = g H g^{-1}$, that is to $g \in N_G(H)$ ([[grp.cosets.normaliser]]).
+*Which cosets are fixed.* Let $g \in G$. The coset $gH$ is fixed by every $h \in H$ exactly when $hgH = gH$ for all $h \in H$. By [[grp.cosets.coset-equality]], $aH = bH$ exactly when $a^{-1} b \in H$; with $a = g$ and $b = hg$ this says $g^{-1} h g \in H$. (Reading the equation the other way round, with $a = hg$ and $b = g$, gives $g^{-1} h^{-1} g \in H$ instead; for all $h \in H$ at once the two conditions agree, because $h \mapsto h^{-1}$ is a bijection of $H$.) So $gH$ is fixed exactly when $g^{-1} h g \in H$ for all $h \in H$, that is when $g^{-1} H g \subseteq H$. The map $x \mapsto g^{-1} x g$ is injective, so $g^{-1} H g$ has $|H|$ elements; a subset of the finite set $H$ with $|H|$ elements is $H$ itself. So $gH$ is fixed exactly when $g^{-1} H g = H$, which is equivalent to $H = g H g^{-1}$, that is to $g \in N_G(H)$ ([[grp.cosets.normaliser]]).
 
 *How many.* The fixed cosets are therefore the cosets $gH$ with $g \in N_G(H)$. Since $H \le N_G(H)$, these are the left cosets of $H$ in the group $N_G(H)$, and there are $[N_G(H) : H] = |N_G(H)| / |H|$ of them ([[grp.cosets.lagrange]]).
 
 *The congruence.* $H$ has order $p^m$, so by [[grp.actions.fixed-point-congruence]], $[N_G(H) : H] = |\operatorname{Fix}_H(X)| \equiv |X| = [G : H] \pmod p$. If $p$ divides $[G : H]$, it divides $[N_G(H) : H]$, which is at least $1$ (the coset $H$ itself is fixed), hence at least $p \ge 2$; so $N_G(H) \ne H$. $\blacksquare$
 
-*Uses.* [[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.normaliser]], [[grp.cosets.lagrange]].
+*Uses.* [[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.normaliser]], [[grp.cosets.lagrange]].
 *Packaging.* Direct: interpret the fixed points, then count them modulo $p$.
 
-<!-- unit: kind=proof id=grp.pgroups.normalisers-grow.proof-fixed-cosets of=grp.pgroups.normalisers-grow check=none -->
+<!-- unit: kind=proof id=grp.pgroups.normalisers-grow.proof-fixed-cosets of=grp.pgroups.normalisers-grow check=attacked -->
 **Proof that a proper subgroup of a $p$-group is strictly smaller than its normaliser ([[grp.pgroups.normalisers-grow]]).**
 
 *Idea.* In a $p$-group the index of a proper subgroup is a multiple of $p$, and the normaliser congruence turns that into a multiple of $p$ for $[N_G(H) : H]$.
@@ -259,7 +271,7 @@ Let $G$ have order $p^n$ and let $H$ be a subgroup with $H \ne G$. By [[grp.cose
 *Uses.* [[grp.actions.p-subgroup-normaliser-congruence]], [[grp.cosets.lagrange]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation of=grp.pgroups.normal-meets-centre check=none -->
+<!-- unit: kind=proof id=grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation of=grp.pgroups.normal-meets-centre check=attacked -->
 **Proof that a non-trivial normal subgroup of a $p$-group meets the centre in more than $e$ ([[grp.pgroups.normal-meets-centre]]).**
 
 *Idea.* Let the group act on the normal subgroup by conjugation. The fixed points are the elements of $N$ that are central, and the identity is one of them; the congruence then supplies at least $p - 1$ more.
@@ -273,7 +285,7 @@ By [[grp.cosets.lagrange]], $|N| = p^k$ with $k \ge 1$ since $N \ne \lbrace e \r
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-normalisers-in-s4 check=script -->
+<!-- unit: kind=example id=grp.actions.eg-normalisers-in-s4 check=attacked,script -->
 **Example (normalisers of $p$-subgroups of $S_4$).** The table checks [[grp.actions.p-subgroup-normaliser-congruence]] on four subgroups $H$ of $S_4$, which has order $24 = 2^3 \cdot 3$.
 
 | $H$ | $p$ | $[S_4 : H]$ | $N_{S_4}(H)$ | $[N_{S_4}(H) : H]$ |
@@ -287,14 +299,14 @@ In each row the two indices agree modulo $p$: $12 \equiv 2$ and $6 \equiv 2$ mod
 
 The normaliser in the third row: a permutation $g$ normalises $\langle (1\,2\,3) \rangle$ exactly when $g (1\,2\,3) g^{-1} = (g(1)\, g(2)\, g(3))$ is $(1\,2\,3)$ or $(1\,3\,2)$, which happens exactly when $g$ fixes $4$.
 
-<!-- unit: kind=example id=grp.actions.eg-scalars-on-vectors check=script -->
+<!-- unit: kind=example id=grp.actions.eg-scalars-on-vectors check=attacked,script -->
 **Example (a divisibility from a group that is not a $p$-group).** Let $q$ be a prime and let the multiplicative group $\mathbb{F}_q^\times$ of non-zero elements of the field $\mathbb{F}_q = \mathbb{Z}/q\mathbb{Z}$, of order $q - 1$, act on the set $\mathbb{F}_q^n$ of vectors of length $n$ by scaling, $c \cdot v = cv$. The zero vector is fixed. If $v \ne 0$, then $cv = v$ forces $c = 1$ (look at a non-zero entry of $v$ and cancel it), so the stabiliser of $v$ is trivial and its orbit has $q - 1$ elements. So $k = q - 1$ divides every index greater than $1$, and [[grp.actions.fixed-points-divisibility]] gives
 
 $$q^n \equiv 1 \pmod{q - 1} .$$
 
 For $q = 7$ and $n = 2$: $49 = 1 + 8 \times 6$, the $8$ being the number of lines through the origin in $\mathbb{F}_7^2$. Here $k = 6$ is not a prime power, and $\mathbb{F}_7^\times$ is not a $p$-group. The congruence itself is elementary ($q \equiv 1$ modulo $q - 1$); the example shows only that the divisibility statement asks for nothing about the group.
 
-<!-- unit: kind=false-statement id=grp.actions.false-congruence-for-any-group check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-congruence-for-any-group check=attacked,script -->
 **False: "if a prime $p$ divides $|G|$, then $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ for every action of $G$ on a finite set."** (The hypothesis that $|G|$ is a power of $p$, weakened to $p$ dividing $|G|$.)
 
 *Why it is tempting.* The proof seems to need only that $p$ divides the order of the group, since the orbit sizes divide it.
@@ -303,7 +315,7 @@ For $q = 7$ and $n = 2$: $49 = 1 + 8 \times 6$, the $8$ being the number of line
 
 *Where the argument fails.* At statement 1 of [[grp.actions.fixed-point-congruence]]: an orbit size divides $|G|$, but a divisor of $|G|$ greater than $1$ need not be divisible by $p$ unless $|G|$ is a power of $p$. Here the orbit has size $3$, a divisor of $6$ prime to $2$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-congruence-modulo-group-order check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-congruence-modulo-group-order check=attacked,script -->
 **False: "if $|G| = p^n$, then $|\operatorname{Fix}_G(X)| \equiv |X|$ modulo $|G|$."**
 
 *Why it is tempting.* Each non-trivial orbit has size a power of $p$, and one may forget that the power can be smaller than $p^n$.
@@ -312,16 +324,16 @@ For $q = 7$ and $n = 2$: $49 = 1 + 8 \times 6$, the $8$ being the number of line
 
 *Where the argument fails.* An orbit has size $[G : G_x]$, which equals $|G|$ only when the stabiliser is trivial. Here every stabiliser is $\langle g^2 \rangle$, of order $2$, and the orbit has size $2$. Only $p$, the smallest possible size of a non-trivial orbit, is sure to divide every such size.
 
-<!-- unit: kind=false-statement id=grp.actions.false-elementwise-fixed-points-give-common-one check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-elementwise-fixed-points-give-common-one check=attacked,script -->
 **False: "if a $p$-group acts on a finite set and each of its elements fixes some point, then some point is fixed by all of them."**
 
 *Why it is tempting.* By the theorem, each cyclic subgroup $\langle g \rangle$ fixes a number of points congruent to $|X|$, and the whole group fixes a number congruent to the same thing; it seems the common fixed points should exist whenever the separate ones do.
 
 *Witness.* Let $V_4 = \lbrace e, a, b, c \rbrace$, with $a^2 = b^2 = c^2 = e$ and $ab = c$. It has three subgroups of order $2$, $\langle a \rangle$, $\langle b \rangle$ and $\langle c \rangle$, each with $2$ left cosets. Let $V_4$ act by left multiplication on the set $X$ of these $6$ cosets. The element $a$ fixes the two cosets of $\langle a \rangle$: $a x \langle a \rangle = x a \langle a \rangle = x \langle a \rangle$, using that $V_4$ is abelian. Likewise $b$ and $c$ each fix two cosets, and $e$ fixes all six. But $a$ swaps the two cosets of $\langle b \rangle$, and so on round, so each of the three pairs of cosets is an orbit of size $2$ and no point is fixed by all of $V_4$.
 
-*Where the argument fails.* The congruence says $|\operatorname{Fix}(g)| \equiv |X| \equiv |\operatorname{Fix}_{V_4}(X)| \pmod 2$. Here $|X| = 6$, so all three numbers are even: $|\operatorname{Fix}(a)| = 2$ and $|\operatorname{Fix}_{V_4}(X)| = 0$ agree modulo $2$. A congruence says nothing about whether a number is $0$ or $2$. Fixed points are forced only when $p$ does not divide $|X|$.
+*Where the argument fails.* The congruence says $|\operatorname{Fix}(g)| \equiv |X| \equiv |\operatorname{Fix}_{V_4}(X)| \pmod 2$. Here $|X| = 6$, so all three numbers are even: $|\operatorname{Fix}(a)| = 2$ and $|\operatorname{Fix}_{V_4}(X)| = 0$ agree modulo $2$. A congruence says nothing about whether a number is $0$ or $2$. The congruence alone forces a fixed point only when $p$ does not divide $|X|$; when $p$ divides $|X|$, it forces more fixed points only once one is known (statement 2 of [[grp.actions.fixed-point-exists]]).
 
-<!-- unit: kind=false-statement id=grp.actions.false-fixed-vector-over-any-field check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-fixed-vector-over-any-field check=attacked,script -->
 **False: "a group of order $p^n$ acting by invertible linear maps on a non-zero finite-dimensional vector space over any field fixes a non-zero vector."** (The field with $p$ elements, replaced by any field.)
 
 *Why it is tempting.* Over $\mathbb{F}_p$ it is true (Exercise 7), and the statement mentions only the group and linearity.
@@ -334,8 +346,8 @@ Dropping the hypothesis that $X$ is finite leaves nothing to state: the congruen
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.01 form=prove marking=judged level=1 check=none -->
-**Exercise 1.** A group $G$ of order $p^n$ acts on a finite set $X$. Show that $p$ divides $|X|$ if and only if $p$ divides the number of points fixed by every element of $G$.
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.01 form=prove marking=judged level=1 check=attacked -->
+**Exercise 1.** A group $G$ of order $p^n$ acts on a finite set $X$. Show that $p$ divides $|X|$ if and only if $p$ divides $|\operatorname{Fix}_G(X)|$, the number of points fixed by the whole group $G$ (that is, by all its elements at once).
 
 <details>
 <summary>Solution</summary>
@@ -350,7 +362,7 @@ If $p$ divides $|X|$, then $p$ divides $|X| - (|X| - f) = f$. If $p$ divides $f$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? Give a proof or a witness for each.
 
 (a) Whenever a group of order $16$ acts on a set with $15$ elements, some point is fixed by the whole group.
@@ -367,11 +379,11 @@ The orbit sizes divide the order of the group ([[grp.actions.orbit-stabiliser]])
 
 (a) Every orbit has size $1, 2, 4, 8$ or $16$; the sizes other than $1$ are even and add up to $15 - f$, where $f$ is the number of fixed points. So $15 - f$ is even and $f$ is odd, in particular $f \ge 1$.
 
-(b) $15 = 1 + 2 + 4 + 8$ allows exactly one fixed point, and it happens. Let $g = (1\,2)(3\,4\,5\,6)(7\,8\,9\,10\,11\,12\,13\,14)$ in $S_{15}$. Its order is $\operatorname{lcm}(2, 4, 8) = 8$, which divides $16$, so $k \mapsto g^k$ is a homomorphism from $C_{16} = \mathbb{Z}/16\mathbb{Z}$ to $S_{15}$, and $C_{16}$ acts on the $15$ points through it. The orbits are the supports of the three cycles and the single point $15$, so exactly one point is fixed.
+(b) $15 = 1 + 2 + 4 + 8$ allows exactly one fixed point, and it happens. Let $g = (1\,2)(3\,4\,5\,6)(7\,8\,9\,10\,11\,12\,13\,14)$ in $S_{15}$. Its order is $\operatorname{lcm}(2, 4, 8) = 8$ ([[grp.permutations.order-from-cycle-type]]), which divides $16$, so $g^{16} = e$ and $k \mapsto g^k$ is a well-defined homomorphism from $C_{16} = \mathbb{Z}/16\mathbb{Z}$ to $S_{15}$ ([[grp.foundations.order-of-element]]); by [[grp.actions.two-forms-agree]], $C_{16}$ acts on the $15$ points through it. The orbits are the supports of the three cycles and the single point $15$, so exactly one point is fixed.
 
 (c) Every orbit has size $1, 3$ or $9$; the sizes other than $1$ are multiples of $3$, so $f \equiv 11 \equiv 2 \pmod 3$. A non-negative integer congruent to $2$ modulo $3$ is at least $2$.
 
-(d) $6 = 2 + 4$, and it happens. Let $g = (1\,2)(3\,4\,5\,6)$ in $S_6$, of order $4$, which divides $8$. Then $C_8$ acts on the six points through $k \mapsto g^k$, with orbits of sizes $2$ and $4$ and no fixed point. Here $6$ is even, so the residue of $6$ modulo $2$ is $0$ and nothing forces a fixed point.
+(d) $6 = 2 + 4$, and it happens. Let $g = (1\,2)(3\,4\,5\,6)$ in $S_6$, of order $\operatorname{lcm}(2, 4) = 4$, which divides $8$. Then, as in (b), $C_8$ acts on the six points through $k \mapsto g^k$, with orbits of sizes $2$ and $4$ and no fixed point. Here $6$ is even, so the residue of $6$ modulo $2$ is $0$ and nothing forces a fixed point.
 
 **Techniques.** [[tech.count-fixed-points-mod-p]], [[tech.orbit-sizes-divide-the-order]].
 
@@ -379,7 +391,7 @@ The orbit sizes divide the order of the group ([[grp.actions.orbit-stabiliser]])
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** Colour each corner of a square black or white, giving $16$ colourings. Let the rotation group $C_4 = \langle r \rangle$, and then the full symmetry group $D_4$, act on the colourings. For each group, list the orbit sizes and the colourings fixed by the whole group, and compare $16$ with the number of fixed colourings.
 
 <details>
@@ -399,7 +411,7 @@ In both cases $16 \equiv 2 \pmod 2$, as [[grp.actions.fixed-point-congruence]] r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** Supply the missing step, with its reason, in this proof.
 
 > *Claim.* A group $G$ of order $p^n$ acting on a finite set $X$ whose size is not a multiple of $p$ fixes some point.
@@ -412,13 +424,13 @@ In both cases $16 \equiv 2 \pmod 2$, as [[grp.actions.fixed-point-congruence]] r
 
 Without this step the next sentence has no warrant: "a sum of multiples of $p$" is exactly what it supplies.
 
-**Techniques.** None from the registry. The missing step is statement 1 of [[grp.actions.fixed-point-congruence]], read off from the orbit–stabiliser theorem.
+**Techniques.** [[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors of $p^n$ and notes which of those divisors are multiples of $p$. (The claim being proved is itself the case $p \nmid |X|$ of [[tech.count-fixed-points-mod-p]], so that move is the conclusion here, not a tool.)
 
 **Where else.** The same step is statement 1 of [[grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p]] and the step "each term is a power $p^t$ with $t \ge 1$" of [[grp.pgroups.centre-nontrivial.proof-class-equation]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.05 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.05 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 5.** A group of order $27$ acts on a set with $10$ elements. Which numbers can occur as the number of points fixed by the whole group? For each that can occur, give an action that realises it.
 
 <details>
@@ -428,11 +440,11 @@ Without this step the next sentence has no warrant: "a sum of multiples of $p$" 
 
 *Nothing else.* The fixed count $f$ satisfies $f \equiv 10 \equiv 1 \pmod 3$ by [[grp.actions.fixed-point-congruence]], and $0 \le f \le 10$. The integers in that range congruent to $1$ modulo $3$ are $1, 4, 7, 10$.
 
-*Each occurs.* Let $C_{27} = \mathbb{Z}/27\mathbb{Z}$ act on the points $1, \dots, 10$ through $k \mapsto g^k$ for a permutation $g$ whose order divides $27$; then this is a homomorphism to $S_{10}$, hence an action, and its orbits are the cycles of $g$ (with fixed points of $g$ as orbits of size $1$).
+*Each occurs.* Let $C_{27} = \mathbb{Z}/27\mathbb{Z}$ act on the points $1, \dots, 10$ through $k \mapsto g^k$ for a permutation $g$ whose order divides $27$; then $g^{27} = e$, so this is a well-defined homomorphism to $S_{10}$ ([[grp.foundations.order-of-element]]), hence an action ([[grp.actions.two-forms-agree]]), and its orbits are the cycles of $g$ (with fixed points of $g$ as orbits of size $1$).
 
 - $g = e$: all $10$ points are fixed.
 - $g = (1\,2\,3)$, of order $3$: $7$ points are fixed.
-- $g = (1\,2\,3)(4\,5\,6)$, of order $3$: $4$ points are fixed.
+- $g = (1\,2\,3)(4\,5\,6)$, of order $\operatorname{lcm}(3, 3) = 3$ ([[grp.permutations.order-from-cycle-type]]): $4$ points are fixed.
 - $g = (1\,2\,3\,4\,5\,6\,7\,8\,9)$, of order $9$: $1$ point, the point $10$, is fixed. (So is $g = (1\,2\,3)(4\,5\,6)(7\,8\,9)$.)
 
 **Techniques.** [[tech.count-fixed-points-mod-p]].
@@ -441,7 +453,7 @@ Without this step the next sentence has no warrant: "a sum of multiples of $p$" 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $p$ be a prime and $a$ a positive integer. Prove that $a^p \equiv a \pmod p$, by finding a group of order $p$ and a set of $a^p$ elements on which it acts with exactly $a$ fixed points.
 
 <details>
@@ -461,7 +473,7 @@ Along the way: a non-constant string has an orbit of exactly $p$ strings, so the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $P$ be a subgroup of $GL_n(\mathbb{F}_p)$, the invertible $n \times n$ matrices over the field with $p$ elements, and suppose $|P|$ is a power of $p$. Here $n \ge 1$.
 
 (a) Show that some non-zero vector $v \in \mathbb{F}_p^n$ satisfies $Av = v$ for every $A \in P$.
@@ -473,7 +485,7 @@ Along the way: a non-constant string has an orbit of exactly $p$ strings, so the
 
 (a) Let $P$ act on $X = \mathbb{F}_p^n$ by $A \cdot v = Av$; this is an action because $Iv = v$ and $(AB)v = A(Bv)$. Then $|X| = p^n$ with $n \ge 1$, so by [[grp.actions.fixed-point-congruence]] the number of vectors fixed by all of $P$ is a multiple of $p$. The zero vector is fixed, so there are at least $p \ge 2$ fixed vectors, and one of them is not $0$.
 
-(b) The fixed vectors are the common solutions of $(A - I)v = 0$ for $A \in P$, an intersection of kernels of linear maps, so they form a subspace $W$. A subspace of dimension $d$ over $\mathbb{F}_p$ has $p^d$ elements. By (a), $d \ge 1$, and $p^d$ is indeed a multiple of $p$.
+(b) The fixed vectors are the common solutions of $(A - I)v = 0$ for $A \in P$, an intersection of kernels of linear maps, so they form a subspace $W$. A subspace of dimension $d$ over $\mathbb{F}_p$ has $p^d$ elements, one for each choice of $d$ coordinates in a basis. (These two facts are linear algebra, used here without an id in this library.) By (a), $d \ge 1$, and $p^d$ is indeed a multiple of $p$.
 
 (c) In $GL_2(\mathbb{F}_3)$ let $P = \lbrace I, -I \rbrace$, of order $2$. A vector with $-v = v$ satisfies $2v = 0$, so $v = 0$ because $2$ is invertible modulo $3$. Only $0$ is fixed. The set has $9$ elements, odd, and the group has order $2$, which is not a power of $3$; with $p = 2$ the congruence would demand an odd number of fixed vectors, and $1$ is odd, so no contradiction arises. This is [[grp.actions.false-fixed-vector-over-any-field]] in dimension $2$.
 
@@ -483,7 +495,7 @@ Along the way: a non-constant string has an orbit of exactly $p$ strings, so the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** Let $G$ be a group of order $p^n$ and $N$ a normal subgroup of $G$ of order $p$. The lines below, put in the right order, prove that $N \subseteq Z(G)$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** That number, $|N \cap Z(G)|$, is at least $1$ because $e \in N \cap Z(G)$; being a multiple of $p$, it is at least $p$.
@@ -509,7 +521,7 @@ Line C is false reasoning: $N$ being abelian says its elements commute with each
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.09 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 9.** The argument below sets out to show that if $H$ is a subgroup of order $p^m$ of a finite group $G$ and $p$ divides $[G : H]$, then $N_G(H) \ne H$. Exactly one step is wrong. Which, and why? Is the conclusion of the argument true?
 
 > (1) Let $H$ act on the set of left cosets of $H$ in $G$ by $h \cdot gH = hgH$.
@@ -524,7 +536,7 @@ Line C is false reasoning: $N$ being abelian says its elements commute with each
 
 **Answer.** Step (4). The conclusion $N_G(H) \ne H$ is true; the intermediate claim in step (5) is not.
 
-$hgH = gH$ means $g^{-1} h g \in H$, not $g^{-1} h g = h$. So $gH$ is fixed by $H$ exactly when $g^{-1} H g \subseteq H$, that is, when $g \in N_G(H)$ (see [[grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets]]), and the centraliser is in general smaller than the normaliser.
+$hgH = gH$ means $g^{-1} h g \in H$ ([[grp.cosets.coset-equality]], with $a = g$ and $b = hg$), not $g^{-1} h g = h$. So $gH$ is fixed by $H$ exactly when $g^{-1} H g \subseteq H$, that is, when $g \in N_G(H)$ (see [[grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets]]), and the centraliser is in general smaller than the normaliser.
 
 *Witness that (4) and (5) fail.* In $S_4$ let $H = \langle (1\,2\,3\,4) \rangle$, of order $4$, with $[S_4 : H] = 6$ even. The coset $(1\,3)H$ is fixed by $H$, because $(1\,3)$ conjugates $(1\,2\,3\,4)$ to its inverse $(3\,2\,1\,4)$ and so normalises $H$; but $(1\,3)$ does not commute with $(1\,2\,3\,4)$. In fact $C_{S_4}(H) = H$: the class of $(1\,2\,3\,4)$ has $6$ elements, so its centraliser has order $4$ ([[grp.actions.orbit-stabiliser]]) and is $H$. So step (5) is false here, while $N_{S_4}(H)$ has order $8$ and the conclusion holds.
 
@@ -536,7 +548,7 @@ Replacing $C_G(H)$ by $N_G(H)$ in steps (4) to (6) gives a correct proof.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.10 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.10 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 10.** A group $G$ of order $p^n$ acts on a finite set $X$. True or false?
 
 (a) For every $g \in G$, the number of points fixed by $g$ is congruent to $|X|$ modulo $p$.
@@ -563,7 +575,7 @@ Replacing $C_G(H)$ by $N_G(H)$ in steps (4) to (6) gives a correct proof.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $G$ be a finite group acting on a finite set $X$, let $N \trianglelefteq G$, and let $Y = \operatorname{Fix}_N(X)$ be the set of points fixed by every element of $N$.
 
 (a) Show that $g \cdot y \in Y$ for every $g \in G$ and $y \in Y$.
@@ -580,7 +592,7 @@ Replacing $C_G(H)$ by $N_G(H)$ in steps (4) to (6) gives a correct proof.
 
 (c) Given an action of $G$ on $X$, restrict it to $N$: by hypothesis $|Y| \equiv |X| \pmod p$. By (b) and the hypothesis on $G/N$, $|\operatorname{Fix}_G(X)| = |\operatorname{Fix}_{G/N}(Y)| \equiv |Y| \pmod p$. Together, $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$. $\blacksquare$
 
-(d) Proof B used the centrality of $Z$ in one place only, step (iii), to show that $G$ carries $\operatorname{Fix}_Z(X)$ to itself; part (a) shows normality is enough. It used $|Z| = p$ only to know the congruence for $Z$ by inspection. By (c), any normal subgroup $N$ with $\lbrace e \rbrace \ne N \ne G$ will do: both $N$ and $G/N$ then have order a smaller power of $p$, so strong induction on $n$ gives the theorem, and a group of order $p$ needs no subgroup at all, since its orbits have size $1$ or $p$. So the centre was used only as a place to find a proper non-trivial normal subgroup; its elements commuting with everything was more than the proof needed.
+(d) Proof B used the centrality of $Z$ in one place only, step (iii), to show that $G$ carries $\operatorname{Fix}_Z(X)$ to itself; part (a) shows normality is enough. It used $|Z| = p$ only to know the congruence for $Z$ by inspection. By (c), any normal subgroup $N$ with $\lbrace e \rbrace \ne N \ne G$ will do: both $N$ and $G/N$ then have order a smaller power of $p$ ([[grp.cosets.lagrange]]), so strong induction on $n$ gives the theorem. The induction runs only if such an $N$ exists whenever $n \ge 2$, and it does: step (i) of Proof B finds a subgroup $Z$ of order $p$ inside the centre, which is normal, and $Z \ne G$ because $p < p^n$. A group of order $p$ (the case $n = 1$) needs no subgroup at all, since its orbits have size $1$ or $p$, and the case $n = 0$ is the base. So the centre was used only as a place to find a proper non-trivial normal subgroup; its elements commuting with everything was more than the proof needed.
 
 **Techniques.** [[tech.work-in-a-quotient]], [[tech.ask-what-the-proof-used]].
 
@@ -588,7 +600,7 @@ Replacing $C_G(H)$ by $N_G(H)$ in steps (4) to (6) gives a correct proof.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $p$ be a prime. Prove that $(p - 1)! \equiv -1 \pmod p$, by letting a group of order $p$ act on the set of $p$-cycles in $S_p$.
 
 <details>
@@ -600,7 +612,7 @@ Label the points $1, \dots, p$ and read them modulo $p$, so that $p$ and $0$ nam
 
 *The action.* Let $\sigma = (1\,2\,\dots\,p)$, so $\sigma(i) = i + 1$, and let $C = \langle \sigma \rangle$, of order $p$, act on $X$ by conjugation, $\sigma^k \cdot \tau = \sigma^k \tau \sigma^{-k}$. Conjugating a cycle relabels its entries: $\sigma \tau \sigma^{-1} = (\sigma(b_1)\, \dots\, \sigma(b_p))$ when $\tau = (b_1\, \dots\, b_p)$, because $\sigma \tau \sigma^{-1}$ sends $\sigma(b_i)$ to $\sigma(\tau(b_i)) = \sigma(b_{i+1})$. So the conjugate of a $p$-cycle is a $p$-cycle, obtained by adding $1$ to every entry, and conjugation is an action ([[grp.actions.conjugation-action]], restricted to $C$ and to the subset $X$, which it preserves).
 
-*The fixed points.* A $p$-cycle $\tau$ is fixed exactly when $\sigma \tau = \tau \sigma$, that is $\tau(i + 1) = \tau(i) + 1$ for every $i$. Then $\tau(i) = \tau(0) + i$ for all $i$, by induction on $i$, so $\tau = \sigma^c$ with $c = \tau(0)$. Conversely each power of $\sigma$ commutes with $\sigma$. A power $\sigma^c$ with $c \not\equiv 0$ has order $p / \gcd(p, c) = p$ ([[grp.foundations.order-of-power]]), and an element of order $p$ in $S_p$ is a $p$-cycle: its cycles have lengths whose least common multiple is $p$, so each has length $1$ or $p$, and not all have length $1$. So the fixed points are $\sigma, \sigma^2, \dots, \sigma^{p-1}$: there are $p - 1$.
+*The fixed points.* A $p$-cycle $\tau$ is fixed exactly when $\sigma \tau = \tau \sigma$, that is $\tau(i + 1) = \tau(i) + 1$ for every $i$. Then $\tau(i) = \tau(0) + i$ for all $i$, by induction on $i$, so $\tau = \sigma^c$ with $c = \tau(0)$. Conversely each power of $\sigma$ commutes with $\sigma$. A power $\sigma^c$ with $c \not\equiv 0$ has order $p / \gcd(p, c) = p$ ([[grp.foundations.order-of-power]]), and an element of order $p$ in $S_p$ is a $p$-cycle: its cycles have lengths whose least common multiple is $p$ ([[grp.permutations.order-from-cycle-type]]), so each has length $1$ or $p$, and not all have length $1$. So the fixed points are $\sigma, \sigma^2, \dots, \sigma^{p-1}$: there are $p - 1$.
 
 By [[grp.actions.fixed-point-congruence]], $(p - 1)! \equiv p - 1 \equiv -1 \pmod p$. $\blacksquare$
 
@@ -612,7 +624,7 @@ For $p = 5$: $24 = 4 + 20$, the $20$ non-fixed $5$-cycles falling into $4$ orbit
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $p$ be a prime, $k \ge 0$ and $m \ge 1$. Prove that
 
 $$\binom{p^k m}{p^k} \equiv m \pmod p .$$
@@ -630,11 +642,11 @@ In particular, if $p$ does not divide $m$, then $p$ does not divide $\binom{p^k 
 
 **Techniques.** [[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].
 
-**Where else.** [[grp.actions.lucas-congruence]] reaches the same congruence in $k$ steps, each with a group of order $p$. The last remark, that $\binom{p^k m}{p^k}$ is prime to $p$ when $p \nmid m$, is the arithmetic at the heart of Wielandt's proof of [[grp.sylow.existence]], where a group of order $p^k m$ acts on its subsets of size $p^k$ ([[tech.act-on-subsets-of-fixed-size]]); the same rows-and-rotations set appears with $k = 1$ in [[x.grp.actions.fixed-point-congruence.06]].
+**Where else.** [[grp.actions.lucas-congruence]] reaches the same congruence in $k$ steps, each with a group of order $p$. The last remark, that $\binom{p^k m}{p^k}$ is prime to $p$ when $p \nmid m$, is the arithmetic at the heart of Wielandt's proof of [[grp.sylow.existence]], where a group of order $p^k m$ acts on its subsets of size $p^k$ ([[tech.act-on-subsets-of-fixed-size]]); with $k = 1$ the set and the action here are those of [[grp.actions.lucas-congruence.proof-rotate-the-columns]] with $a = m$ and $b = 1$, the rows here being the columns there; a similar rotation, of strings rather than subsets, is [[x.grp.actions.fixed-point-congruence.06]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.14 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.14 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 14.** True or false? Let $p$ be a prime and $G$ a finite group such that, for every action of $G$ on every finite set $X$, the number of points fixed by $G$ is congruent to $|X|$ modulo $p$. Then $|G|$ is a power of $p$.
 
 <details>
@@ -642,21 +654,27 @@ In particular, if $p$ does not divide $m$, then $p$ does not divide $\binom{p^k 
 
 **Answer.** True.
 
-Write $|G| = p^a m$ with $p \nmid m$, and suppose, for a contradiction, that $m > 1$. By Sylow's theorem ([[grp.sylow.existence]]) $G$ has a subgroup $P$ of order $p^a$. Let $G$ act on the set $X$ of left cosets of $P$ by $g \cdot xP = gxP$; then $|X| = [G : P] = m$, not a multiple of $p$.
+Write $|G| = p^a m$ with $a \ge 0$ and $p \nmid m$, and suppose, for a contradiction, that $m > 1$. Let $X$ be the set of subsets of $G$ with $p^a$ elements, and let $G$ act on $X$ by left multiplication, $g \cdot A = gA = \lbrace gs : s \in A \rbrace$. This is an action: $gA$ again has $p^a$ elements because $x \mapsto gx$ is a bijection of $G$, $eA = A$, and $g(hA) = (gh)A$ by associativity.
 
-A coset $xP$ is fixed by all of $G$ exactly when $x^{-1} g x \in P$ for every $g \in G$, that is $x^{-1} G x \subseteq P$. But $x^{-1} G x = G$, and $|G| > |P|$ because $m > 1$. So no coset is fixed: $0 \equiv m \pmod p$ fails. This contradicts the hypothesis, so $m = 1$ and $|G| = p^a$. $\blacksquare$
+*How many points.* $|X| = \binom{p^a m}{p^a} \equiv m \pmod p$ by the consequence in [[grp.actions.lucas-congruence]] (or by Exercise 13), so $|X|$ is not a multiple of $p$.
 
-When $p$ does not divide $|G|$ at all ($a = 0$), Sylow's theorem is not needed: $G \ne \lbrace e \rbrace$ acting on itself by left multiplication has $|G|$ points, prime to $p$, and no fixed point. The smallest witness of the failure is $S_3$ with $p = 2$ on the three cosets of a subgroup of order $2$, which is [[grp.actions.false-congruence-for-any-group]] in another form.
+*No fixed point.* Suppose $gA = A$ for every $g \in G$. The set $A$ is non-empty, since $p^a \ge 1$; take $x \in A$. Then $gx \in gA = A$ for every $g \in G$, and every $y \in G$ has this form, with $g = y x^{-1}$. So $A = G$, and $p^a = |A| = |G| = p^a m$, which contradicts $m > 1$. Hence no subset is fixed by all of $G$.
+
+So the number of fixed points is $0$, while $|X| \equiv m \not\equiv 0 \pmod p$. This contradicts the hypothesis, so $m = 1$ and $|G| = p^a$. $\blacksquare$
+
+The argument covers $a = 0$, where $p$ does not divide $|G|$: then $X$ is the set of single elements, that is, $G$ acting on itself by left multiplication, with $|G|$ points and none fixed. It uses nothing from the cluster on Sylow's theorems. The count of $X$ modulo $p$ is the first step of Wielandt's proof of [[grp.sylow.existence]], which goes on to find a stabiliser of order $p^a$; here the count is used only to show that $G$ has no fixed point.
+
+*Small witnesses.* A failure of the congruence needs an orbit whose size is greater than $1$ and prime to $p$, and that orbit alone is then a witness; a set of $0$ or $1$ points never fails. So a witness has at least $2$ points, and many groups give one with exactly $2$ (any group with a subgroup of index $2$, with $p$ odd). The smallest group that gives a witness at all is $C_2$, acting on itself with any odd prime $p$: $2$ points, none fixed, and $2 \not\equiv 0 \pmod p$; it is the only group of order $2$, and the trivial group never fails. If $p$ is also to divide $|G|$, then $|G|$ has at least two prime factors, so the smallest such groups have order $6$: $C_6$ and $S_3$. With $p = 3$ each acts on the $2$ cosets of its subgroup of order $3$ with no fixed point; with $p = 2$ each acts on the $3$ cosets of a subgroup of order $2$ with no fixed point, which for $S_3$ is [[grp.actions.false-congruence-for-any-group]] in another form.
 
 So the congruence for all actions characterises $p$-groups among finite groups.
 
-**Techniques.** [[tech.interpret-the-fixed-points]].
+**Techniques.** [[tech.act-on-subsets-of-fixed-size]]: the group acts on its own subsets of size $p^a$, and their number is taken modulo $p$; here no stabiliser is sought, only the absence of a fixed subset.
 
-**Where else.** [[grp.actions.coset-action]], whose kernel is the core, is the action used here; [[grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets]] counts fixed cosets in the same way.
+**Where else.** [[x.grp.actions.fixed-point-congruence.13]], which counts the same kind of set modulo $p$; [[grp.sylow.existence]] in Wielandt's form; [[grp.actions.lucas-congruence.proof-rotate-the-columns]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** (a) Count the subgroups of order $2$ in $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$, and the subgroups of order $3$ in $C_9$, $C_3 \times C_3$ and the two non-abelian groups of order $27$.
 (b) State a conjecture about the number of subgroups of order $p$ in a non-trivial $p$-group.
 (c) Prove it.
@@ -690,7 +708,7 @@ $$\frac{p^d - 1}{p - 1} = 1 + p + \dots + p^{d-1} \equiv 1 \pmod p$$
 
 subgroups of order $p$. By [[grp.actions.fixed-point-congruence]], $|S|$ is congruent to this number, hence to $1$, modulo $p$. $\blacksquare$
 
-*What else a reader might find.* The same holds for subgroups of order $p^k$ for each $k \le n$ ([[grp.pgroups.counting-subgroups]]), and for subgroups of order $p$ in any finite group whose order $p$ divides, a statement of the lesson on Cauchy's theorem. Elementary abelian groups $C_p^d$ attain the largest possible count, $(p^d - 1)/(p - 1)$, the number of lines in a vector space of dimension $d$ over $\mathbb{F}_p$.
+*What else a reader might find.* The same holds for subgroups of order $p^k$ for each $k \le n$ ([[grp.pgroups.counting-subgroups]]), and for subgroups of order $p$ in any finite group whose order $p$ divides, a statement of the lesson on Cauchy's theorem. Among groups of order $p^d$ the count is at most $(p^d - 1)/(p - 1)$, since there are at most $p^d - 1$ elements of order $p$, and it equals that bound exactly when every element other than $e$ has order $p$, that is, for the groups of exponent $p$. The elementary abelian group $C_p^d$ is one, where the count is the number of lines in a vector space of dimension $d$ over $\mathbb{F}_p$; the unitriangular group of order $27$ in the table, which is not abelian, is another, with $13 = (27 - 1)/2$. For $p = 2$ a group attaining it is abelian, because a group in which every square is $e$ is abelian ([[grp.foundations.exponent-two-abelian]]); so non-abelian groups attain the bound only for odd $p$.
 
 **Techniques.** [[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].
 
@@ -698,11 +716,13 @@ subgroups of order $p$. By [[grp.actions.fixed-point-congruence]], $|S|$ is cong
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.fixed-point-congruence.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $P$ be a subgroup of $GL_n(\mathbb{F}_p)$ whose order is a power of $p$. Prove that there is an invertible matrix $Q$ such that $Q^{-1} A Q$ is upper triangular with every diagonal entry $1$, for every $A \in P$.
 
 <details>
 <summary>Solution</summary>
+
+Besides the group theory cited, the solution uses linear algebra that has no id in this library: the quotient $V/L$ of a vector space by a subspace and its dimension, and the matrix of a linear map in a basis, whose $j$-th column holds the coordinates of the image of the $j$-th basis vector.
 
 Write $V = \mathbb{F}_p^n$. It is enough to find a basis $v_1, \dots, v_n$ of $V$ such that, for every $A \in P$ and every $j$, $A v_j - v_j$ lies in the span of $v_1, \dots, v_{j-1}$: then $Q$ with columns $v_1, \dots, v_n$ works, because the $j$-th column of $Q^{-1} A Q$ gives the coordinates of $A v_j$ in that basis. The proof is by induction on $n$, for all such $P$ at once.
 
@@ -722,11 +742,13 @@ Lifting, $A u_j - u_j$ lies in the span of $u_2, \dots, u_{j-1}$ and $L$, that i
 
 **[[tech.count-fixed-points-mod-p]]: when a $p$-group acts on a finite set, the number of fixed points is congruent to the size of the set modulo $p$.** This lesson proves it (Proof A and Proof B) and uses it in the corollary on fixed points, the binomial congruence, the normaliser congruence, in the two proofs for the cluster on $p$-groups, and in Exercises 1, 2, 5, 6, 7, 8, 10, 12, 13, 15 and 16. Where else: [[grp.actions.cauchy]], where a cyclic group of order $p$ turns tuples; [[grp.sylow.counting]]; [[grp.pgroups.counting-subgroups]].
 
-**[[tech.orbit-sizes-divide-the-order]]: the set is a sum of divisors of the group order.** Used in Exercise 2, where the possible orbit sizes are listed before any congruence is taken. Where else: [[x.grp.actions.orbit-stabiliser.04]]; [[grp.actions.class-equation]].
+**[[tech.orbit-sizes-divide-the-order]]: the set is a sum of divisors of the group order.** Used in Exercise 2, where the possible orbit sizes are listed before any congruence is taken, and in Exercise 4, whose missing step is that the orbit sizes other than $1$ are divisors of $p^n$ greater than $1$, hence multiples of $p$. Where else: [[x.grp.actions.orbit-stabiliser.04]]; [[grp.actions.class-equation]].
 
-**[[tech.interpret-the-fixed-points]]: say what a fixed point means in the group.** A fixed coset $gH$ under $H$ means $g$ normalises $H$; an element fixed by conjugation is central; a subgroup fixed by conjugation is normal. Used in the proof of the normaliser congruence, in the proof on normal subgroups, and in Exercises 8, 9, 14 and 15. Where else: [[grp.pgroups.centre-nontrivial.proof-class-equation]]; [[grp.sylow.counting]]; [[grp.sylow.conjugacy]].
+**[[tech.interpret-the-fixed-points]]: say what a fixed point means in the group.** A fixed coset $gH$ under $H$ means $g$ normalises $H$; an element fixed by conjugation is central; a subgroup fixed by conjugation is normal. Used in the proof of the normaliser congruence, in the proof on normal subgroups, and in Exercises 8, 9 and 15. Where else: [[grp.pgroups.centre-nontrivial.proof-class-equation]]; [[grp.sylow.counting]]; [[grp.sylow.conjugacy]].
 
 **[[tech.build-a-set-to-act-on]]: construct a set whose fixed points are the objects wanted.** Used in the proof of [[grp.actions.lucas-congruence]] and in Exercises 6 (strings), 12 ($p$-cycles) and 13 (subsets of a set laid out in rows). Where else: [[grp.actions.cauchy]] (tuples with product $e$); [[grp.sylow.existence]] (Wielandt's subsets).
+
+**[[tech.act-on-subsets-of-fixed-size]]: let the group act by left multiplication on its subsets of one size.** Used in Exercise 14, where $G$ acts on its subsets of size $p^a$, their number is prime to $p$, and no subset is fixed unless $G$ has order $p^a$. Where else: [[grp.sylow.existence]] (Wielandt's proof, which looks for a stabiliser of order $p^a$); [[x.grp.actions.fixed-point-congruence.13]], which counts such subsets.
 
 **[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act.** Used in the proof of the normaliser congruence, where $H$ alone acts on the cosets of $H$, and in Exercise 10, where $\langle g \rangle$ and $H$ act by the rule of $G$. Where else: [[x.grp.actions.orbit-stabiliser.05]]; [[grp.sylow.conjugacy]].
 
@@ -740,7 +762,7 @@ Lifting, $A u_j - u_j$ lies in the span of $u_2, \dots, u_{j-1}$ and $L$, that i
 
 **[[tech.ask-what-the-proof-used]]: reread a proof for what it needed.** Used in the comparison of the two proofs and in Exercise 11(d), which finds that Proof B needed a normal subgroup, not a central one. Where else: [[grp.actions.fixed-points-divisibility]], which is what Proof A used, with $k$ for $p$.
 
-Exercises 3 and 4 use none of these techniques; each says so in its solution, with what it does in their place.
+Exercise 3 uses none of these techniques; it says so in its solution, with what it does in their place.
 
 ## Connections
 
@@ -752,6 +774,24 @@ Exercises 3 and 4 use none of these techniques; each says so in its solution, wi
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs or solutions. Every unit is marked `none` or `script` accordingly.
+**Attack, round 1.** On 5 December 2026 one attacker, given only this file, read the whole lesson and examined every unit. It re-derived the proofs and solutions and recomputed the concrete claims, by hand and by brute force: the pair, every row of the table of normalisers in $S_4$, the orbits of $C_4$ and $D_4$ on the colourings of a square with the fixed counts of $r^2$ and of a diagonal reflection, the binomial congruence for $p \le 7$ and $a \le 7$, Wilson's congruence for $p \le 13$, the table of Exercise 15, and the witnesses of Exercises 2, 5 and 9 and of the four false statements. It found all of these correct. It raised 13 objections: 1 error, 4 gaps, 3 unclear, 5 nits. The writer checked each one; 10 were accepted and fixed, and 3 (objections 5, 9 and 12) were answered with a reason and led to a clarifying change only. None is open and no unit is disputed.
 
-**Script.** `checks/fixed_point_congruence.py` asserts, with the lesson's convention for products, the concrete claims of: the pair (the orbits of $C_3$ on the eight colourings and the two fixed ones; the five conjugacy classes and the centre of $D_4$, with the classes named in the text); the example on normalisers in $S_4$ (every entry of the table, the normaliser of $\langle (1\,2\,3) \rangle$ fixing $4$, and the three conjugates of $D_4$); the example on scalars (orbit sizes for $q^n = 7^2, 5^3, 3^2, 11^2$, and $49 = 1 + 8 \times 6$); the witnesses of the four false statements; and the answers to Exercises 2 (both witnesses and the residue arithmetic), 3 (orbits under $C_4$ and $D_4$, and the fixed counts of $r^2$ and of a reflection), 5 (the four realisations), 9 (that $(1\,3)H$ is fixed while $(1\,3)$ does not commute with $(1\,2\,3\,4)$, $C_{S_4}(H) = H$, $|N_{S_4}(H)| = 8$, two fixed cosets), 10 (the witness of (c)) and 15 (every entry of the table, by brute force in each group). It also tests, without earning a mark, instances of the binomial congruence (for $p \le 7$, $a \le 7$, and the three fixed subsets when $p = a = 3$, $b = 1$) and of Exercises 6 (for $p \le 7$, $a \le 5$), 7 (two $p$-subgroups of $GL_3(\mathbb{F}_2)$ and $GL_2(\mathbb{F}_3)$, and the non-example of (c)), 10 (parts (a), (b), (d) for $D_4$ on three sets), 12 (for $p \le 7$), 13 (for $p^k m \le 200$, and the three fixed subsets when $p^k = 4$, $m = 3$) and 14 (the witness $S_3$, $p = 2$).
+**The objections, and what was done about each.**
+
+1. [[x.grp.actions.fixed-point-congruence.14]], error. The solution called $S_3$ with $p = 2$ on three cosets "the smallest witness" of the failure of the congruence for a group that is not a $p$-group; it is not the smallest in any natural sense. Accepted and fixed. A search over every group of order at most $6$ and every prime $p \le 7$, using that a witness can be cut down to one orbit and that the transitive actions are the actions on cosets, taking the list of these groups ($C_1$, $C_2$, $C_3$, $C_4$, $V_4$, $C_5$, $C_6$, $S_3$) as known, found: the fewest points is $2$, attained by many groups with $p$ odd; the smallest group giving a witness is $C_2$, acting on itself with $p$ odd; when $p$ must divide $|G|$ the smallest groups have order $6$, and both $C_6$ and $S_3$ fail with $p = 3$ on $2$ points and with $p = 2$ on $3$ points. The solution now states these exactly, and the script asserts them.
+2. [[x.grp.actions.fixed-point-congruence.14]], gap. The proof cited Sylow's theorem, which belongs to a later cluster and is not in `assumes`. Accepted and fixed, by the argument the attacker proposed: $G$, of order $p^a m$, acts by left multiplication on its subsets of size $p^a$; their number is congruent to $m$ modulo $p$ by [[grp.actions.lucas-congruence]], and a fixed subset contains $Gx = G$, which is impossible when $m > 1$. The case $a = 0$ is now covered by the same argument. Sylow's theorem is mentioned only as a place where the same count reappears, and the solution says that it uses nothing from that cluster. The script asserts the count and the absence of fixed subsets for $S_3$, $C_6$, $D_6$ and $A_4$ with $p = 2, 3, 5$.
+3. [[grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time]], gap. Step (iv) forms $G/Z$ without saying that $Z$ is normal. Accepted and fixed: step (i) now says that $g w g^{-1} = w$ for $w \in Z$, so $Z$ is normal and $G/Z$ is a group; [[grp.cosets.normal-subgroup]] and [[grp.cosets.centre]] were added to *Uses*.
+4. [[x.grp.actions.fixed-point-congruence.16]], [[x.grp.actions.fixed-point-congruence.14]], [[x.grp.actions.fixed-point-congruence.12]], [[x.grp.actions.fixed-point-congruence.02]], [[x.grp.actions.fixed-point-congruence.05]] and the opening paragraph, gap. Results used but neither assumed nor proved. Accepted and fixed: `assumes` now lists [[grp.homs.first-isomorphism]] (Exercise 16), [[grp.permutations.order-from-cycle-type]] (Exercises 2, 5 and 12), [[grp.actions.two-forms-agree]] (an action from a homomorphism to a symmetric group, Exercises 2 and 5), [[grp.actions.fixed-points]] and [[grp.actions.orbit-representatives]], each with a reason, and the solutions cite them where they are used. Exercises 7 and 16 now say which facts of linear algebra they use, since those have no id in this library. Sylow's theorem is no longer used (objection 2).
+5. [[grp.actions.fixed-points-divisibility.proof-orbit-equation]], gap. The statement allows $G$ infinite, and the objection asked whether orbit sizes may be read as indices then. Answered: [[grp.actions.orbit-stabiliser]] is stated for every group, finite or not, as a bijection from the cosets of $G_x$ to the orbit, and [[grp.actions.orbit-equation]] is itself stated for any group acting on a finite set, with indices; so the case of infinite $G$ was supported. The proof now says so, cites [[grp.actions.orbit-stabiliser]] and [[grp.actions.orbit-representatives]] in *Uses*, and the `assumes` reasons for both theorems no longer suggest that $G$ is finite.
+6. [[x.grp.actions.fixed-point-congruence.01]], unclear. "The number of points fixed by every element of $G$" could be read element by element. Accepted and fixed: the statement now names $|\operatorname{Fix}_G(X)|$, the points fixed by all elements at once.
+7. [[x.grp.actions.fixed-point-congruence.15]], unclear. The remark suggested that only elementary abelian groups attain the largest count of subgroups of order $p$, while the non-abelian unitriangular group of order $27$ in the same table attains it. Accepted and fixed: the remark now proves the bound, says that it is attained exactly by the groups of exponent $p$, gives both examples, and notes that for $p = 2$ only abelian groups attain it. The script asserts, for every group in the table, that the count reaches the bound exactly when every element other than $e$ has order $p$.
+8. [[x.grp.actions.fixed-point-congruence.11]], unclear. Part (d) did not say why a normal subgroup other than $\lbrace e \rbrace$ and $G$ exists for every $n \ge 2$, which the strong induction needs. Accepted and fixed: (d) now takes it from step (i) of Proof B, a subgroup of order $p$ of the centre, and treats $n = 0$ and $n = 1$ separately. The comparison of the two proofs was aligned with (d): it now says that Proof B needs only normality, and that with strong induction any normal subgroup other than $\lbrace e \rbrace$ and $G$ will do.
+9. [[grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets]], nit. The objection read $hgH = gH$ as $(hg)^{-1} g \in H$ and said that passing to $g^{-1} h g \in H$ needs $h \mapsto h^{-1}$. Answered: [[grp.cosets.coset-equality]] says $aH = bH$ exactly when $a^{-1} b \in H$, and with $a = g$, $b = hg$ this gives $g^{-1} h g \in H$ with no inversion. The proof now cites that unit (added to `assumes`), names $a$ and $b$, and remarks that the other reading gives an equivalent condition because $h \mapsto h^{-1}$ is a bijection of $H$. Exercise 9 cites the same unit for the same step.
+10. [[grp.actions.false-elementwise-fixed-points-give-common-one]], nit. "Fixed points are forced only when $p$ does not divide $|X|$" overlooked statement 2 of the corollary. Accepted and fixed: the sentence now says that the congruence alone forces a fixed point only when $p \nmid |X|$, and that when $p \mid |X|$ it forces more only once one is known.
+11. [[x.grp.actions.fixed-point-congruence.13]], nit. "Where else" called the set of Exercise 6 the same as the set here with $k = 1$; it is not. Accepted and fixed: it now points to [[grp.actions.lucas-congruence.proof-rotate-the-columns]] with $a = m$, $b = 1$, and calls Exercise 6 a similar rotation.
+12. [[grp.actions.lucas-congruence.proof-rotate-the-columns]], nit. The id says columns while the heading and the proof rotate rows. Answered: the id is fixed by the cluster blueprint and unit ids are kept stable, so it was not renamed. Instead the heading and the proof now lay the objects out in columns and rotate each column, so that text and id agree; the proof's *Packaging* line notes that Exercise 13 lays the same set out in rows.
+13. [[x.grp.actions.fixed-point-congruence.04]] and "Techniques in this lesson", nit. The missing step of Exercise 4 is the move of [[tech.orbit-sizes-divide-the-order]], yet the exercise was tagged with no technique. Accepted and fixed: Exercise 4 is tagged with it, and its solution says why [[tech.count-fixed-points-mod-p]] is the conclusion there rather than a tool; the section "Techniques in this lesson" now lists Exercise 4 under that technique and names Exercise 3 alone as using none.
+
+**Changed after the attack.** The text of these units changed: [[grp.actions.fixed-points-divisibility.proof-orbit-equation]], [[grp.actions.lucas-congruence.proof-rotate-the-columns]], [[grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time]] (with the comparison of the two proofs), [[grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets]], [[grp.actions.false-elementwise-fixed-points-give-common-one]], and Exercises 1, 2, 4, 5, 7, 9, 11, 12, 13, 14, 15 and 16; so did the front matter (`assumes` and `techniques`) and the section "Techniques in this lesson". The solution of Exercise 14 was rewritten along the line the attacker proposed. No changed text has yet been re-read by a second attacker.
+
+**Script.** `checks/fixed_point_congruence.py` asserts, with the lesson's convention for products, the concrete claims of: the pair (the orbits of $C_3$ on the eight colourings and the two fixed ones; the five conjugacy classes and the centre of $D_4$, with the classes named in the text); the example on normalisers in $S_4$ (every entry of the table, the normaliser of $\langle (1\,2\,3) \rangle$ fixing $4$, and the three conjugates of $D_4$); the example on scalars (orbit sizes for $q^n = 7^2, 5^3, 3^2, 11^2$, and $49 = 1 + 8 \times 6$); the witnesses of the four false statements; and the answers to Exercises 2 (both witnesses and the residue arithmetic), 3 (orbits under $C_4$ and $D_4$, and the fixed counts of $r^2$ and of a reflection), 5 (the four realisations), 9 (that $(1\,3)H$ is fixed while $(1\,3)$ does not commute with $(1\,2\,3\,4)$, $C_{S_4}(H) = H$, $|N_{S_4}(H)| = 8$, two fixed cosets), 10 (the witness of (c)), 14 (every small witness named in the solution, and that they are the smallest, by a search over all groups of order at most $6$ and primes $p \le 7$; and, as instances of the proof, the count modulo $p$ of the subsets of size $p^a$ and the absence of fixed subsets for $S_3$, $C_6$, $D_6$ and $A_4$) and 15 (every entry of the table, by brute force in each group, and that the count reaches $(|G| - 1)/(p - 1)$ exactly for the groups of exponent $p$). It also tests, without earning a mark, instances of the binomial congruence (for $p \le 7$, $a \le 7$, and the three fixed subsets when $p = a = 3$, $b = 1$) and of Exercises 6 (for $p \le 7$, $a \le 5$), 7 (two $p$-subgroups of $GL_3(\mathbb{F}_2)$ and $GL_2(\mathbb{F}_3)$, and the non-example of (c)), 10 (parts (a), (b), (d) for $D_4$ on three sets), 12 (for $p \le 7$), 13 (for $p^k m \le 200$, and the three fixed subsets when $p^k = 4$, $m = 3$).

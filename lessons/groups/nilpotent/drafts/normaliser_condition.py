@@ -312,6 +312,8 @@ def maximal_abelian(G, subs):
 
 
 # --- grp.nilpotent.eg-maximal-abelian-normal-in-d4-and-q8 ---------------------------
+abn_D4 = [A for A in subs_D4 if D4.is_abelian(A) and D4.is_normal(A)]
+assert sorted(len(A) for A in abn_D4) == [1, 2, 4, 4, 4] and D4.gen([rr(2)]) in abn_D4
 man = maximal_abelian_normal(D4, subs_D4)
 assert set(man) == {D4.gen([r4]), D4.gen([rr(2), s4]), D4.gen([rr(2), D4.mul(r4, s4)])}
 assert all(D4.centraliser(A) == A for A in man)
@@ -364,6 +366,7 @@ subs_S4 = S4.subgroups()
 assert [K for K in subs_S4 if stab3 < K] == [S4.elts]
 assert not S4.is_normal(stab3) and S4.normaliser(stab3) == stab3
 assert [len(K) for K in subs_S4 if len(K) == 12] == [12]                # A_4 is the only subgroup of order 12
+assert all(perm_from_cycles([[0, 1]], 4) not in K for K in subs_S4 if len(K) == 12)
 assert S4.nilpotency_class() is None
 done("grp.nilpotent.eg-s4-maximal-subgroup-of-index-four")
 
@@ -633,6 +636,10 @@ def sd_of(C):
 d3 = [C for C in cyc if U4.defect(C) == 3]
 assert len(d3) == 12 and all(len(C) == 4 for C in d3)
 assert {v for C in d3 for v in sd_of(C)} == {(1, 1, 0), (0, 1, 1), (1, 1, 1)}
+# conversely, every cyclic subgroup with a generator of one of these superdiagonals has defect 3 and order 4
+for m in U4.elts:
+    if superdiag(m) in {(1, 1, 0), (0, 1, 1), (1, 1, 1)}:
+        assert U4.defect(U4.gen([m])) == 3 and len(U4.gen([m])) == 4
 assert all(U4.defect(C) == 2 for C in cyc if len(C) == 4 and C not in d3)
 longer = [C for C in cyc if U4.defect(C) < len(U4.tower(C)) - 1]
 assert len(longer) == 12 and all(len(C) == 2 for C in longer)

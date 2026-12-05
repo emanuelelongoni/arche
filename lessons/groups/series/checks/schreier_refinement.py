@@ -282,6 +282,11 @@ assert H == [D4.all, D4.all, D4.all, R, R2, D4.one, D4.one]
 assert K == [D4.all, D4.all, Ls, Ls, S_, D4.one, D4.one]
 assert hf == ["1", "1", "C2", "C2", "C2", "1"] and kf == ["1", "C2", "1", "C2", "C2", "1"]
 assert not D4.is_normal(S_, D4.all) and D4.is_normal(S_, Ls)
+# subnormality: <r> has index 2 in D4, and each term of K has index 2 in the one before;
+# 1 has index 4 in <r>, and is normal there as in every group
+assert len(D4.all) == 2 * len(R) and D4.is_normal(R, D4.all) and len(R) == 4 * len(D4.one) and D4.is_normal(D4.one, R)
+assert len(D4.all) == 2 * len(Ls) == 4 * len(S_) == 8 * len(D4.one)
+assert D4.is_normal(Ls, D4.all) and D4.is_normal(D4.one, S_)
 assert R2 == frozenset([D4.e, r2]) and Ls == frozenset([D4.e, r2, s, r2s])
 # cell (0, 2): D4/<r> and <s>/1 are perspective directly
 assert S_ <= D4.all and D4.prod(R, S_) == D4.all and (R & S_) == D4.one
@@ -404,6 +409,17 @@ assert all(len(G.elements) == 12 for G in twelve)
 assert len({invariant(G) for G in twelve}) == 5
 for G in twelve:
     assert (len({len(c) for c in maximal_chains(G)}) > 1) == (G is A4g), G.name
+
+
+def index_multisets(G):
+    return {tuple(sorted(len(c[t]) // len(c[t + 1]) for t in range(len(c) - 1))) for c in maximal_chains(G)}
+
+
+# the first clause too: in every group of order at most 12 other than A4, all unrefinable
+# chains have one multiset of indices; A4 has two ({3, 4} and {2, 2, 3})
+for G in small + twelve:
+    assert (len(index_multisets(G)) > 1) == (G is A4g), G.name
+assert index_multisets(A4g) == {(3, 4), (2, 2, 3)}
 done("grp.series.false-maximal-chains-of-subgroups-have-equal-length")
 
 # --- grp.series.false-equivalent-refinements-match-in-order ---------------------------

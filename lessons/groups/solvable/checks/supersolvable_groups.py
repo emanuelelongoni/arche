@@ -453,6 +453,16 @@ def pair():
     assert D6.conj(s, r) == D6.inv[r]
     assert D6.is_normal(R3) and factor_orders([D6.G, R, R3, D6.one]) == [2, 3, 2]
     assert R3 == D6.centre()
+    # a Sylow 2-subgroup <s, r^3> and its conjugate by r, <r^2 s, r^3>, are different
+    P2 = D6.gen([s, D6.m(r, r, r)])
+    assert len(P2) == 4 and len(D6.sylow(2)) == 3
+    rs_ = D6.m(r, s, D6.inv[r])
+    assert rs_ == D6.ix[(2, 1)]
+    P2r = frozenset(D6.conj(r, x) for x in P2)
+    assert P2r == D6.gen([D6.ix[(2, 1)], D6.m(r, r, r)]) and P2r != P2
+    # point stabilisers of the group of order 21: seven different subgroups of order 3
+    stabs = {frozenset(i for i, (a, b) in enumerate(G21.el) if (a * x + b) % 7 == x) for x in range(7)}
+    assert len(stabs) == 7 and all(len(H) == 3 for H in stabs)
     # order 21: translations normal, 7 Sylow 3-subgroups, normal subgroups 1, T, G
     T = frozenset(G21.ix[(1, b)] for b in range(7))
     assert G21.gen(T) == T and G21.is_normal(T)
@@ -491,7 +501,7 @@ def theorems_on_examples(groups):
                     assert all(G.comm(g, h) in K for g in D for h in H), G.name
                     p = len(H) // len(K)
                     C = frozenset(g for g in range(G.n) if all(G.comm(g, h) in K for h in H))
-                    assert (G.n // len(C)) % 1 == 0 and (p - 1) % (G.n // len(C)) == 0, G.name
+                    assert (p - 1) % (G.n // len(C)) == 0, G.name
                     assert G.cyclic_quotient(G.G, C), G.name
                 # the series D cap G_i: each factor central in D modulo the next term
                 Ds = [D & X for X in c]
@@ -568,6 +578,10 @@ def false_statements():
     u = "grp.solvable.false-minimal-normal-prime-order-implies-supersolvable"
     mins = SL23.minimal_normals()
     assert len(mins) == 1 and len(mins[0]) == 2
+    minusI = SL23.ix[((2, 0), (0, 2))]
+    assert mins[0] == frozenset([SL23.e, minusI]) and SL23.centre() == mins[0]
+    Q = [N for N in SL23.normals() if len(N) == 8][0]
+    assert not SL23.is_abelian(Q) and [x for x in Q if SL23.order(x) == 2] == [minusI]
     assert sorted(len(N) for N in SL23.normals()) == [1, 2, 8, 24]
     cs = SL23.chief_series()
     assert len(cs) == 1 and factor_orders(cs[0]) == [2, 4, 3]
@@ -578,8 +592,18 @@ def false_statements():
     assert sorted(len(N) for N in S3.normals()) == [1, 3, 6]
     done(u)
 
-    u = "grp.solvable.false-abelian-derived-subgroup-implies-supersolvable"
+    u = "grp.solvable.false-converse-of-derived-subgroup-theorem"
     assert A4.derived() == V4 and A4.is_abelian(A4.derived())
+    cs = A4.chief_series()
+    assert len(cs) == 1 and cs[0] == [A4.G, V4, A4.one]
+    for i in range(len(cs[0]) - 1):
+        H, K = cs[0][i], cs[0][i + 1]
+        assert all(A4.comm(g, h) in K for g in V4 for h in H)
+    # an element of order 3 permutes the three involutions of V4 cyclically
+    c = A4.ix[cyc(4, (1, 2, 3))]
+    invs = [x for x in V4 if x != A4.e]
+    images = [A4.conj(c, x) for x in invs]
+    assert sorted(images) == sorted(invs) and all(images[k] != invs[k] for k in range(3))
     done(u)
 
     u = "grp.solvable.false-largest-prime-sylow-normal-in-solvable-group"
@@ -616,6 +640,14 @@ def examples():
 
     u = "grp.solvable.eg-s4-has-subgroups-of-every-order"
     assert sorted({len(H) for H in S4.subgroups()}) == divisors(24)
+    named = [S4.gen([S4.ix[cyc(4, (1, 2))]]), S4.gen([S4.ix[cyc(4, (1, 2, 3))]]),
+             frozenset(x for x in S4.G if S4.el[x][3] == 3),
+             S4.gen([S4.ix[cyc(4, (1, 2, 3, 4))], S4.ix[cyc(4, (1, 3))]])]
+    assert [len(H) for H in named] == [2, 3, 6, 8] and all(H in S4.subgroups() for H in named)
+    V4s = frozenset(S4.ix[p] for p in [cyc(4), cyc(4, (1, 2), (3, 4)), cyc(4, (1, 3), (2, 4)), cyc(4, (1, 4), (2, 3))])
+    A4s = frozenset(x for x in S4.G if sign(S4.el[x]) == 1)
+    assert V4s in S4.normals() and A4s in S4.normals() and len(A4s) == 12
+    assert S4.chief_series() == [[S4.G, A4s, V4s, S4.one]]
     assert len(S4.subgroups()) == 30
     assert sorted(len(N) for N in S4.normals()) == [1, 4, 12, 24]
     assert sorted(len(M) for M in S4.maximal()) == [6, 6, 6, 6, 8, 8, 8, 12]
@@ -695,8 +727,20 @@ def exercises():
     XZ = G54.gen([G54.ix[X]] + list(Z))
     ch = [G54.G, U, XZ, Z, G54.one]
     assert all(G54.is_normal(H) for H in ch) and factor_orders(ch) == [3, 3, 3, 2]
-    xi, di = G54.ix[X], G54.ix[Dm]
-    assert G54.comm(xi, di) == G54.m(xi, xi)
+    xi, di, yi = G54.ix[X], G54.ix[Dm], G54.ix[Y]
+    zi = G54.ix[((1, 0, 1), (0, 1, 0), (0, 0, 1))]
+    assert G54.comm(xi, di) == G54.m(xi, xi) and G54.m(xi, xi, xi) == G54.e
+    assert G54.comm(xi, yi) == zi and Z == G54.gen([zi]) and Z == G54.centre()
+    assert G54.el[G54.m(xi, yi)] == ((1, 1, 1), (0, 1, 1), (0, 0, 1))
+    assert G54.el[G54.m(yi, xi)] == ((1, 1, 0), (0, 1, 1), (0, 0, 1))
+    assert G54.conj(yi, xi) == G54.m(xi, G54.inv[zi])
+    assert G54.conj(di, xi) == G54.inv[xi] and G54.conj(di, yi) == G54.inv[yi] and G54.conj(di, zi) == zi
+    assert len(XZ) == 9 and G54.derived(U, XZ) <= Z
+    assert XZ == frozenset(i for i in U if G54.el[i][1][2] == 0)
+    for a_ in range(3):
+        for b_ in range(3):
+            w = G54.m(*([xi] * a_ + [yi] * b_))
+            assert G54.el[w] == ((1, a_, (a_ * b_) % 3), (0, 1, b_), (0, 0, 1))
     # derived subgroup of U is Z, and Z is central in U: the series of the theorem
     assert G54.derived(U) == Z
     done(u)
@@ -712,6 +756,15 @@ def exercises():
         assert T in G.minimal_normals(), q
         assert not G.is_supersolvable(), q
         assert G.is_solvable()
+        # the stabiliser of 0 is maximal of index q
+        S0 = frozenset(i for i, (a, b) in enumerate(G.el) if b == G.el[0][1])
+        assert len(S0) == q - 1 and S0 in G.maximal(), q
+    # T x| F_3^* inside AGL_1(F_9), of order 18, is supersolvable
+    G9 = affine_line(9)
+    one9 = (1, 0)
+    sub = frozenset(i for i, (a, b) in enumerate(G9.el) if a in [one9, (2, 0)])
+    assert len(sub) == 18 and G9.gen(sub) == sub
+    assert FG(sorted(sub), lambda x, y: G9.T[x][y]).is_supersolvable()
     # AGL_1(F_4) acts on the 4 field elements by even permutations, so it is A_4 on those points
     G = affine_line(4)
     els, add, mul, _ = field(4)
@@ -759,6 +812,8 @@ def exercises():
 
     # 17: subgroups of S4 that are supersolvable
     u = "x.grp.solvable.supersolvable-groups.17"
+    from collections import Counter
+    assert Counter(len(H) for H in S4.subgroups()) == Counter({1: 1, 2: 9, 3: 4, 4: 7, 6: 4, 8: 3, 12: 1, 24: 1})
     good = [H for H in S4.subgroups() if FG(sorted(H), lambda x, y: S4.T[x][y]).is_supersolvable()]
     assert len(good) == 28
     bad = [H for H in S4.subgroups() if H not in good]

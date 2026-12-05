@@ -235,6 +235,11 @@ assert centre == [E]
 assert frozenset(g for g in S4 if mul(g, x) == mul(x, g)) == frozenset({E, x, power(x, 2)})
 assert len([p for p in S4 if cycle_type(p) == (3, 1)]) == 8
 assert frozenset(g for g in A4 if mul(g, a) == mul(a, g)) == V
+# proof B: |C_A4(x)| = 12 / |class of x| = 3, and it contains <x> = P_4, so it is P_4;
+# |C_A4(a)| = 12 / 3 = 4
+assert len(A4) // len(K1) == 3 and frozenset({E, x, power(x, 2)}) == P[4]
+assert frozenset(g for g in A4 if mul(g, x) == mul(x, g)) == P[4]
+assert len(A4) // len(V - {E}) == 4
 # conjugation by x permutes a -> c -> b -> a
 assert conj(x, a) == c and conj(x, c) == b and conj(x, b) == a
 # proof B: conjugates of x by V
@@ -351,7 +356,7 @@ assert generate([x, y]) == A4
 assert all(generate([t, u]) == A4 for t in threecycles for u in (a, b, c))
 assert generate(threecycles) == A4
 assert generate([cyc((1, 2, 3)), cyc((1, 2, 4))]) == A4
-# the subgroup K = {e, y, x y x^-1, x^-1 y x} of the proof, realised in A4
+# the subgroup W = {e, y, x y x^-1, x^-1 y x} of the proof, realised in A4
 v_ = conj(x, y)
 w_ = conj(inv(x), y)
 assert mul(y, v_) == w_ and mul(v_, y) == w_ and {E, y, v_, w_} == V
@@ -473,6 +478,16 @@ done("grp.zoo.eg-order-statistics-of-order-12")
 
 # --- false statements -----------------------------------------------------------------------
 assert not any(len(s) == 6 for s in SUBS) and 12 % 6 == 0
+# for t of order 3 and s of order 2: <t, s> = A4; the 6 products t^i s^j are distinct and not closed;
+# N(<t>) = <t> contains no element of order 2
+for t in threecycles:
+    T_ = frozenset({E, t, power(t, 2)})
+    N_T = frozenset(g for g in A4 if frozenset(conj(g, h) for h in T_) == T_)
+    assert N_T == T_ and not any(order(g) == 2 for g in N_T)
+    for s_ in (a, b, c):
+        prod_set = {mul(power(t, i), power(s_, j)) for i in range(3) for j in range(2)}
+        assert len(prod_set) == 6 and not is_subgroup(frozenset(prod_set))
+        assert generate([t, s_]) == A4
 done("grp.zoo.false-subgroup-of-every-divisor-order")
 assert x in K1 and inv(x) in K2 and inv(x) == cyc((1, 3, 2))
 assert any(conj(g, x) == inv(x) for g in S4) and not any(conj(g, x) == inv(x) for g in A4)
@@ -535,6 +550,11 @@ Yc = iso_mul(Xr, iso_mul(Yh, Xinv))           # X Y X^-1: half turn about X(1, 0
 Tr = iso_mul(Yh, Yc)                            # product of two half turns: a translation
 assert all(Tr[0][i][j] == Id[0][i][j] for i in range(2) for j in range(2))
 assert not (Tr[1][0] == Q3(0) and Tr[1][1] == Q3(0))
+# Y and X Y X^-1 are involutions; their product, a non-zero translation, does not square to id,
+# so they do not commute
+assert iso_eq(iso_mul(Yc, Yc), Id) and not iso_eq(Yc, Id) and not iso_eq(Yh, Id)
+assert not iso_eq(iso_mul(Tr, Tr), Id)
+assert not iso_eq(iso_mul(Yh, Yc), iso_mul(Yc, Yh))
 XY = iso_mul(Xr, Yh)
 XY3 = iso_mul(XY, iso_mul(XY, XY))
 assert not iso_eq(XY3, Id)
@@ -578,6 +598,28 @@ assert generate([x, inv(x)]) == P[4]
 done("x.grp.zoo.alternating-group-a4.07")
 # 08: derived subgroup V (lines of the proof)
 assert comms == V
+# line B: A4 / V has order 3; line D: the normal subgroups inside V are 1 and V;
+# line A: (1 2 3) and (1 2)(3 4) do not commute; line F (does not belong): no commutator is a 3-cycle
+assert len(A4) // len(V) == 3
+assert {s for s in normal if s <= V} == {frozenset({E}), V}
+assert mul(x, a) != mul(a, x)
+assert not any(cycle_type(k) == (3, 1) for k in comms)
+# the key: each proof line has premises and a conclusion; exactly one order of B, E, D, A works
+LINES8 = {"B": (set(), "A4/V abelian"), "E": ({"A4/V abelian"}, "D <= V"),
+          "D": ({"D <= V"}, "D in {1, V}"), "A": ({"D in {1, V}"}, "D = V")}
+
+
+def valid_order(seq):
+    known = set()
+    for lab in seq:
+        prem, concl = LINES8[lab]
+        if not prem <= known:
+            return False
+        known.add(concl)
+    return "D = V" in known
+
+
+assert [seq for seq in permutations("ABDE") if valid_order(seq)] == [("B", "E", "D", "A")]
 s1, s2 = cyc((1, 2, 3)), cyc((1, 2, 4))
 assert cycle_type(mul(s1, s2, inv(s1), inv(s2))) == (2, 2)
 assert mul(x, a) == cyc((1, 3, 4)) and mul(a, x) == cyc((2, 4, 3))
@@ -646,4 +688,20 @@ for n in range(3, 7):
     tc = [p for p in An if cycle_type(p) == (3,) + (1,) * (n - 3)]
     assert all(power(power(p, 2), 2) == p for p in tc)
     assert generate(tc, n) == An
+# small cases: for n = 2..6 the squares of A_n generate A_n, so A_n has no subgroup of index 2
+# (A_1, A_2 trivial; A_3 of odd order 3); the squares of S_n generate A_n, which has index 2,
+# so A_n is the only subgroup of index 2 in S_n for n = 2..6
+for n in range(2, 7):
+    Sn = frozenset(permutations(range(n)))
+    An = frozenset(p for p in Sn if sign(p) == 1)
+    assert generate(list({mul(g, g) for g in An}), n) == An
+    assert generate(list({mul(g, g) for g in Sn}), n) == An and len(Sn) == 2 * len(An)
+assert len([p for p in permutations(range(3)) if sign(p) == 1]) == 3
+assert len(list(permutations(range(1)))) == 1
 done("x.grp.zoo.alternating-group-a4.16")
+# Connections: the subgroups of order 6 of S4 are the four point stabilisers, each a copy of S3
+subs6 = {s for s in subs12 if len(s) == 6}
+stabs = {frozenset(g for g in S4 if g[i] == i) for i in range(4)}
+assert subs6 == stabs and len(stabs) == 4
+assert all(not all(mul(g, h) == mul(h, g) for g in s for h in s) for s in stabs)   # non-abelian, so S3
+print("ok Connections (subgroups of order 6 in S4)")

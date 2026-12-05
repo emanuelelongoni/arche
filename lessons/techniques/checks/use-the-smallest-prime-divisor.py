@@ -204,6 +204,16 @@ for G in twice_odd:
     assert all(G.t[t][x] != x for x in range(n)) and (n // 2) % 2 == 1
 done("Problem 3 (odd-order elements form a subgroup of index 2, in 11 groups of order 2m)")
 
+# --- The move, "What it gives" (use 3 in Dic3) ---------------------------------------
+# Dic3: cyclic Sylow 2-subgroup, normal 2-complement K of order 3, G/K cyclic of order 4,
+# and the preimage of its subgroup of index 2 is a normal subgroup of order 6 and index 2.
+K3 = normal_subgroups_of_order(Dic3, 3, cyclic=True)
+assert len(K3) == 1
+idx2_dic3 = [S for S in Dic3.subgroups_2gen() if len(S) == 6]
+assert len(idx2_dic3) == 1 and Dic3.is_normal(idx2_dic3[0]) and K3[0] <= idx2_dic3[0]
+assert any(Dic3.order(i) == 4 for i in range(12))
+done("The move (use 3 in Dic3: a normal subgroup of order 6 and index 2)")
+
 # --- eg-index-two ---------------------------------------------------------------------
 expect = {"S4": 1, "D4": 3, "D6": 3, "Q8": 3, "A4": 0}
 for G in (S4, D4, D6, Q8, A4):
@@ -235,6 +245,10 @@ assert S4C2.conj(pidx[perm(6, (1, 2))], pidx[perm(6, (1, 3))]) == pidx[perm(6, (
 assert pidx[perm(6, (2, 3))] not in D4C2
 F20_4 = [S for S in F20.subgroups_2gen() if len(S) == 4]
 assert len(F20_4) == 5 and not any(F20.is_normal(S) for S in F20_4)
+# the conclusions of the last two rows: the core of D4 x C2 has order 8, so G/N has order 6;
+# the core of a subgroup of order 4 in F20 is trivial, so G/N is all of G
+assert len(S4C2.core(D4C2)) == 8 and len(S4C2) // len(S4C2.core(D4C2)) == 6
+assert all(F20.core(S) == {F20.e} for S in F20_4)
 done("tech.use-the-smallest-prime-divisor.eg-index-p")
 
 # --- eg-central-and-cyclic-quotient ---------------------------------------------------
@@ -261,6 +275,22 @@ for G in thirty:
 for G in (cyc(105), C5F21):
     check_pqr(G, 5, 7)
 assert len(C5F21.cyclic_subgroups(3)) == 7
+# counting would do each step: a subgroup of order v in a group of order uv, u < v primes,
+# has n_v dividing u and 1 mod v, so n_v = 1
+small_primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
+for i, u in enumerate(small_primes):
+    for v in small_primes[i + 1:]:
+        assert [d for d in (1, u) if d % v == 1] == [1], (u, v)
+# counting reaches Problem 1 by a detour: n_7 in {1, 15}, n_5 in {1, 21}, 174 > 105, and
+# a subgroup of order 35 normalising P_7 (or P_5) gives n_7 (or n_5) <= 105/35 = 3
+assert [d for d in (1, 3, 5, 15) if d % 7 == 1] == [1, 15] and [d for d in (1, 3, 7, 21) if d % 5 == 1] == [1, 21]
+assert 15 * 6 + 21 * 4 == 174 > 105 and 105 // 35 == 3 < 15 and 3 < 21
+assert [d for d in (1, 5) if d % 7 == 1] == [1] and [d for d in (1, 7) if d % 5 == 1] == [1]  # order 35
+for G in (cyc(105), C5F21):
+    P5, P7 = G.cyclic_subgroups(5), G.cyclic_subgroups(7)
+    assert len(P5) == 1 and len(P7) == 1, G.name
+    P57 = G.closure(list(next(iter(P5)) | next(iter(P7))))
+    assert len(P57) == 35 and any(G.order(i) == 35 for i in P57) and P57 <= G.normaliser(next(iter(P7)))
 done("tech.use-the-smallest-prime-divisor.eg-order-pqr")
 
 # --- eg-cyclic-sylow-complement -------------------------------------------------------
@@ -286,8 +316,15 @@ K2 = frozenset(i for i in el if gcd(G.order(i), 15) == 1)
 K3 = frozenset(i for i in el if G.order(i) in (1, 11))
 for K, k in ((K1, 385), (K2, 77), (K3, 11)):
     assert len(K) == k and G.closure(list(K)) == K and G.is_normal(K)
-# each is the only subgroup of its order in the one before: a subgroup of order 385 has
-# elements of orders prime to 3 only, so lies in K1; likewise for K2 and K3
+# K1, K2, K3 are exactly the elements of order dividing 385, 77, 11; a subgroup of that
+# order has only such elements, so it lies in K_i and equals it (the uniqueness argument)
+assert K1 == frozenset(i for i in el if 385 % G.order(i) == 0)
+assert K2 == frozenset(i for i in el if 77 % G.order(i) == 0)
+assert K3 == frozenset(i for i in el if 11 % G.order(i) == 0)
+assert K3 < K2 < K1 and (1155 // 385, 385 // 77, 77 // 11) == (3, 5, 7)
+# K1 is C7 x F55 (centre of order 7, not abelian), K2 is C7 x C11 (abelian)
+assert sum(1 for a in K1 if all(G.t[a][b] == G.t[b][a] for b in K1)) == 7
+assert all(G.t[a][b] == G.t[b][a] for a in K2 for b in K2)
 done("tech.use-the-smallest-prime-divisor.eg-all-sylow-cyclic-solvable (instance F21 x F55)")
 
 # --- false-index-p-squared ------------------------------------------------------------
@@ -318,6 +355,8 @@ done("tech.use-the-smallest-prime-divisor.false-normal-of-order-p-squared-centra
 
 # --- false-abelian-sylow-complement ---------------------------------------------------
 assert len(A4.cyclic_subgroups(3)) == 4 and normal_subgroups_of_order(A4, 3, cyclic=True) == []
+H3a = next(iter(A4.cyclic_subgroups(3)))
+assert {A4.conj_set(g, H3a) for g in range(12)} == A4.cyclic_subgroups(3)  # all conjugate
 assert len(A4.normaliser(V4)) // len(A4.centraliser(V4)) == 3
 assert normal_subgroups_of_order(S3, 2, cyclic=True) == []
 assert len(S3.normaliser(A3)) // len(S3.centraliser(A3)) == 2
@@ -374,7 +413,8 @@ r15, s15, i15 = rot_refl(D15, 15)
 N3 = D15.closure([i15[(5, 0)]])
 assert len(N3) == 3 and D15.is_normal(N3) and not N3 <= D15.centre()
 assert D15.conj(s15, i15[(5, 0)]) == i15[(10, 0)] and gcd(30, 2) == 2 and gcd(63, 2) == 1
-done("x.tech.use-the-smallest-prime-divisor.03")
+assert phi(3) == 2 and 63 == 3 ** 2 * 7
+done("x.tech.use-the-smallest-prime-divisor.03 (arithmetic, witness and a sample of order 63)")
 
 # --- Exercise 4 -----------------------------------------------------------------------
 twelve = {"C12": cyc(12), "Dic3": Dic3, "A4": A4, "C6xC2": direct(cyc(6), cyc(2)), "D6": D6}
@@ -383,6 +423,13 @@ assert has4 == {"C12", "Dic3"}
 normal3 = {k for k, G in twelve.items() if normal_subgroups_of_order(G, 3, cyclic=True)}
 assert normal3 == {"C12", "Dic3", "C6xC2", "D6"}
 assert not any(A4.order(i) == 4 for i in range(12))
+# third route: n_3 in {1, 4}; n_3 = 4 gives 8 elements of order 3 and leaves 4 (as in A4,
+# where those 4 form V4); |Aut(C4)| = 2 is prime to 3
+assert [d for d in (1, 2, 4) if d % 3 == 1] == [1, 4] and 4 * 2 + 4 == 12
+assert phi(4) == 2 and gcd(3, 2) == 1
+assert sum(1 for i in range(12) if A4.order(i) == 3) == 8 and len(A4.cyclic_subgroups(3)) == 4
+for k in ("C12", "Dic3"):
+    assert len(twelve[k].cyclic_subgroups(3)) == 1
 done("x.tech.use-the-smallest-prime-divisor.04")
 
 # --- Exercise 5 (instances only) ------------------------------------------------------
@@ -412,6 +459,9 @@ assert sub15 and not any(C5F21.is_normal(S) for S in sub15)
 for G in (cyc(105), C5F21):
     assert any(len(S) == 35 and G.is_normal(S) for S in G.subgroups_2gen())
     assert len(G.cyclic_subgroups(7)) == 1
+# lines F and A by counting instead: n_7 | 3, n_5 | 3 (in G/S) and n_7 | 5 (in M) are 1
+assert [d for d in (1, 3) if d % 7 == 1] == [1] and [d for d in (1, 3) if d % 5 == 1] == [1]
+assert [d for d in (1, 5) if d % 7 == 1] == [1]
 done("x.tech.use-the-smallest-prime-divisor.07")
 
 # --- Exercise 8 (arithmetic) ----------------------------------------------------------
@@ -458,8 +508,27 @@ tested = {G.name: ex10_11(G) for G in (S3, D5, D6, F21, Dic3, direct(cyc(3), S3)
 assert tested["D6"] == (1, 3) and tested["Dic3"] == (1, 3)
 assert all(tested[k][0] == 0 for k in ("S3", "D5", "F21", "C3xS3"))
 assert all(A3 <= S for S in S3.subgroups_2gen() if len(S) == 3)
-done("x.tech.use-the-smallest-prime-divisor.10 (instances)")
 done("x.tech.use-the-smallest-prime-divisor.11 (instances)")
+
+# Exercise 10 as stated: odd order, H of index 3, K (generated by two elements) not in H
+odd_with_3 = [F21, M27, semi(9, 3, 1, "C9xC3"), direct(cyc(3), F21), C5F21]
+n_pairs = 0
+for G in odd_with_3:
+    n = len(G)
+    assert n % 2 == 1 and n % 3 == 0
+    subs = G.subgroups_2gen()
+    for H in subs:
+        if 3 * len(H) == n:
+            assert G.is_normal(H), G.name
+            for K in subs:
+                if not K <= H:
+                    KH_ = K & H
+                    HK = frozenset(G.t[h][k] for h in H for k in K)
+                    assert len(H) * len(K) // len(KH_) == len(HK) == n
+                    assert len(K) == 3 * len(KH_) and all(G.conj(k, x) in KH_ for k in K for x in KH_)
+                    n_pairs += 1
+assert n_pairs > 0
+done("x.tech.use-the-smallest-prime-divisor.10 (instances)")
 
 # --- Exercise 12 (instances) ----------------------------------------------------------
 F42 = semi(7, 6, 3, "F42")
@@ -474,12 +543,17 @@ for G in two_ten:
     assert len(L) == 35 and G.closure(list(L)) == L and G.is_normal(L), G.name
 assert [d for d in (1, 2, 3, 5, 6, 10, 15, 30) if d % 7 == 1] == [1, 15]
 assert [d for d in (1, 2, 3, 6, 7, 14, 21, 42) if d % 5 == 1] == [1, 6, 21]
+assert 15 * 6 + 21 * 4 == 174 < 210
+for G in two_ten:  # the allowed values 6, 15, 21 never occur
+    assert len(G.cyclic_subgroups(5)) == 1 and len(G.cyclic_subgroups(7)) == 1, G.name
 done("x.tech.use-the-smallest-prime-divisor.12 (instances)")
 
 # --- Exercise 13 (arithmetic and existence) -------------------------------------------
 pq = {15: (3, 5), 21: (3, 7), 33: (3, 11), 35: (5, 7), 39: (3, 13), 51: (3, 17), 55: (5, 11), 57: (3, 19)}
 ts = {21: 2, 39: 3, 55: 3, 57: 7}
 assert {n for n, (p, q) in pq.items() if (q - 1) % p == 0} == set(ts)
+for n, (p, q) in pq.items():  # counting: n_q divides p < q and is 1 mod q, so it is 1
+    assert p * q == n and p < q and [d for d in (1, p) if d % q == 1] == [1]
 for n, t in ts.items():
     p, q = pq[n]
     G = semi(q, p, t, f"F{n}")

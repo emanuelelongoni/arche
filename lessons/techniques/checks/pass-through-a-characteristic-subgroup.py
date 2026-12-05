@@ -362,6 +362,14 @@ assert sum(1 for K in GL.subgroups() if len(K) == 8) == 7
 assert sum(1 for K in GL.subgroups() if len(K) == 16) == 3 and not any(len(K) == 32 for K in GL.subgroups())
 assert sorted(GL.order(m) for m in Q) == [1, 2] + [4] * 6
 assert all(24 % GL.order(m) == 0 for m in SL) and not any(GL.order(m) >= 16 for m in SL)   # no order 16 or more
+order4_GL = [m for m in GL.els if GL.order(m) == 4]                 # second attack, objection 1
+assert len(order4_GL) == 6 and set(order4_GL) <= SL and GL.gen(order4_GL) == Q
+eight = [K for K in GL.subgroups() if len(K) == 8]
+cyc8 = [K for K in eight if any(GL.order(x) == 8 for x in K)]
+dih8 = [K for K in eight if sorted(GL.order(x) for x in K) == [1] + [2] * 5 + [4] * 2
+        and any(GL.mul(x, y) != GL.mul(y, x) for x in K for y in K)]  # 5 involutions, non-abelian: D_4
+quat8 = [K for K in eight if sorted(GL.order(x) for x in K) == [1, 2] + [4] * 6]
+assert len(cyc8) == 3 and len(dih8) == 3 and quat8 == [Q] and len(cyc8) + len(dih8) + len(quat8) == 7
 done(U)
 
 # --- eg-minimal-normal-is-elementary-abelian ---------------------------------------------
@@ -512,7 +520,20 @@ while len(H) > 1:
     H = S4.derived(H)
     ds.append(len(H))
 assert ds == [24, 12, 4, 1] and S4.derived(A4_in_S4) == V4
-done("Near techniques: cores in S_4 x C_2 equal O_2(S_4); derived series of S_4 is 24, 12, 4, 1")
+S3C3 = direct(S3, cyclic(3))
+dser, H = [S3C3.all], S3C3.all
+while len(H) > 1:
+    H = S3C3.derived(H)
+    dser.append(H)
+assert [len(X) for X in dser] == [18, 3, 1]
+A3x1 = frozenset((x, 0) for x in S3.gen([perm(3, (1, 2, 3))]))
+oneC3 = frozenset((S3.e, k) for k in range(3))
+assert dser[1] == A3x1 and S3C3.derived(A3x1) == frozenset([S3C3.e])     # last non-trivial term, abelian
+three = [K for K in S3C3.subgroups() if len(K) == 3]
+assert len(three) == 4                                                    # all cyclic, being of prime order
+assert {K for K in three if S3C3.is_normal(K)} == {A3x1, oneC3}
+done("Near techniques: cores in S_4 x C_2 equal O_2(S_4); derived series of S_4 is 24, 12, 4, 1; "
+     "in S_3 x C_3 the derived series is 18, 3, 1, ending in A_3 x 1, one of 4 subgroups of order 3, 2 of them normal")
 
 # --- Exercises ------------------------------------------------------------------------------
 D12 = dihedral(12)
@@ -556,6 +577,8 @@ P = S4.gen([perm(4, (1, 2, 3, 4)), perm(4, (1, 3))])
 assert P in syl2 and perm(4, (2, 3)) not in P
 assert S4.conj(perm(4, (1, 2)), perm(4, (1, 2, 3, 4))) == perm(4, (1, 3, 4, 2))
 assert S4.conj(perm(4, (1, 2)), perm(4, (1, 3))) == perm(4, (2, 3))
+P_conj = S4.gen([perm(4, (1, 3, 4, 2)), perm(4, (2, 3))])
+assert frozenset(S4.conj(perm(4, (1, 2)), x) for x in P) == P_conj and P_conj in syl2 and P_conj != P
 core = frozenset.intersection(*syl2)
 assert core == V4 and all(V4 <= Q_ for Q_ in syl2)
 largest = max((K for K in S4.normal_subgroups() if K <= P), key=len)
@@ -594,7 +617,10 @@ for G in (S4, D6):
 done("x.tech.pass-through-a-characteristic-subgroup.07 (instances S_4, D_6)")
 
 assert [d for d in (1, 2, 3, 6) if d % 5 == 1] == [1, 6] and [d for d in (1, 2, 5, 10) if d % 3 == 1] == [1, 10]
-assert 6 * 4 + 10 * 2 == 44 > 30 and 6 % 6 == 0 and (5 - 1) % 3 != 0
+assert 6 * 4 + 10 * 2 == 44 > 30 and (5 - 1) % 3 != 0
+assert [d for d in (1, 2, 3, 6) if d % 5 == 1] == [1, 6]           # line (8): 6 divides 6 and is 1 mod 5
+G42 = semidirect(7, 6, 3)                                            # second attack, objection 4
+assert G42.n == 42 and len(G42.sylows(3)) == 7 and len(G42.sylows(7)) == 1
 for G in order30:
     assert n_sylow_prime(G, 5) == 1 and n_sylow_prime(G, 3) == 1
     P3_ = G.gen([x for x in G.els if G.order(x) == 3])
@@ -643,6 +669,11 @@ assert sorted(len(c) for c in classes) == [1, 3, 4, 4]
 assert [len(N) for N in A4.normal_subgroups()] == [1, 4, 12] and A4.minimal_normal() == [V4]
 L = A4.gen([perm(4, (1, 2), (3, 4))])
 assert A4.is_normal(L, V4) and not A4.is_normal(L)
+for G in (A4, S4):                       # minimal normal V_4: no L of order 2 inside it is normal in G
+    assert V4 in G.minimal_normal()
+    two_in_V4 = [K for K in G.subgroups() if K < V4 and len(K) == 2]
+    assert len(two_in_V4) == 3 and not any(G.is_normal(K) for K in two_in_V4)
+assert A5.minimal_normal() == [A5.all] and A5.normal_subgroups() == [frozenset([A5.e]), A5.all]   # simple M
 done("x.tech.pass-through-a-characteristic-subgroup.11")
 
 for G in (S4, A4, A5):

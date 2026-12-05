@@ -342,6 +342,9 @@ def check_false_statements():
         return len(factorint(n)) >= 2 and all(len(allowed(n, p)) > 1 for p in factorint(n))
     assert allowed(12, 2) == [1, 3] and allowed(12, 3) == [1, 4], unit
     assert [n for n in range(2, 13) if unforced(n)] == [12], unit
+    # the sentence as written: every n with 1 < n < 12 is a prime power or is forced at some prime
+    assert all(is_prime_power(n) or forced_primes(n) for n in range(2, 12)), unit
+    assert not is_prime_power(12) and forced_primes(12) == [], unit
     assert (factorial(3) // 2) % 12 != 0, unit
     done(unit)
 
@@ -381,6 +384,8 @@ def check_exercises():
     assert allowed(126, 3) == [1, 7] and allowed(126, 2) == [1, 3, 7, 9, 21, 63], unit
     assert allowed(156, 3) == [1, 4, 13, 52] and allowed(200, 2) == [1, 5, 25], unit
     assert allowed(140, 2) == [1, 5, 7, 35], unit
+    # the closing sentence: none of the six orders is prime (abelian groups of these orders are not simple)
+    assert all(len(divisors(n)) > 2 for n in expected), unit
     done(unit)
 
     unit = "x.grp.classification.simple-groups-up-to-200.02"
@@ -447,6 +452,11 @@ def check_exercises():
         perm = [S5l.index(frozenset(g ** -1 * h * g for h in P)) for P in S5l]
         image.add(tuple(perm))
     assert len(image) == 60 and all(Permutation(list(q)).is_even for q in image), unit
+    # the image is isomorphic to A_5: the A_5 factor (elements fixing the points 5, 6, 7 of C_3) acts
+    # injectively and already gives all 60 permutations of the image
+    A5_part = [g for g in E if all(g(i) == i for i in (5, 6, 7))]
+    A5_image = {tuple(S5l.index(frozenset(g ** -1 * h * g for h in P)) for P in S5l) for g in A5_part}
+    assert len(A5_part) == 60 and A5_image == image, unit
     assert 360 // 60 == 6, unit
     done(unit)
 

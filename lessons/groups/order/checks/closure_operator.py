@@ -471,6 +471,9 @@ HK = {mul(h, k) for h in gen([t12], 3) for k in gen([t13], 3)}
 assert len(HK) == 4 and not is_subgroup(HK, 3)
 UC = set().union(*[{conj(g, h) for h in gen([t12], 3)} for g in S3])
 assert len(UC) == 4 and not is_subgroup(UC, 3)
+# "why it is tempting": one stage with the identity takes {8} to <8> = {0, 4, 8} in Z/12
+one8 = {8} | {0} | {(-x) % 12 for x in {8}} | {(x + y) % 12 for x in {8} for y in {8}}
+assert one8 == {0, 4, 8} and one8 == {(8 * k) % 12 for k in range(12)}
 done(U)
 
 U = "grp.order.false-double-centraliser"

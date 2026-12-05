@@ -690,8 +690,11 @@ assert [pow(2, k, 17) for k in range(1, 9)] == [2, 4, 8, 16, 15, 13, 9, 1]
 assert mult_order(2, 17) == 8 and mult_order(4, 17) == 4 and pow(2, 3, 17) == 8 and pow(2, 5, 17) == 15
 assert all(pow(t, 8, 17) == 1 for t in (2, 4, 8, 15)) and (15 + 2) % 17 == 0
 G2, G4, G8, G15 = (twist_cyclic(17, 8, t) for t in (2, 4, 8, 15))
-assert len(G2) == 136
-for Gt, k in ((G8, 3), (G15, 5)):  # a^i b^j -> a^i b^(k j) from G_t to G_2
+assert all(len(Gt) == 136 for Gt in (G2, G4, G8, G15))
+for k, tk in ((3, 8), (5, 15)):  # b_2^k has order 8 and twist 2^k on a_2
+    bk = G2.power((0, 1), k)
+    assert G2.order(bk) == 8 and G2.conj(bk, (1, 0)) == (tk, 0)
+for Gt, k in ((G8, 3), (G15, 5)):  # a_t^i b_t^j -> a_2^i b_2^(k j) from G_t to G_2
     f = {(i, j): (i, (k * j) % 8) for i in range(17) for j in range(8)}
     assert is_hom(Gt, G2, f) and len(set(f.values())) == 136
 assert G2.centre() == [(0, 0)]
@@ -812,7 +815,11 @@ assert sylow_candidates(28, 7) == [1] and sylow_candidates(28, 2) == [1, 7]
 assert roots(4, 7) == [1, 6]
 assert all(mult_order(t, 7) in (1, 2) for t in range(1, 7) if pow(t, 4, 7) == 1)
 assert isomorphic(twist_c4(7, 6), M28["Dic_p"]) and isomorphic(twist_c4(7, 1), M28["C_4p"])
-assert len(M28["Dic_p"].subgroups_of_order(4)) == 7
+assert len(M28["Dic_p"].subgroups_of_order(4)) == 7  # line Y: n_2(Dic_7) = 7
+# the conclusion, on every group of the list of order 28 (eg-order-28): the ones whose Sylow
+# 2-subgroups are cyclic are exactly C_28 and Dic_7
+cyclic_sylow2 = sorted(k for k, G in M28.items() if all(any(G.order(g) == 4 for g in H) for H in G.subgroups_of_order(4)))
+assert cyclic_sylow2 == ["C_4p", "Dic_p"]
 done(unit)
 
 unit = "x.grp.classification.orders-4p-and-p-squared-q.12"

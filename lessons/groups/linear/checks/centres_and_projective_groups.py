@@ -274,6 +274,9 @@ gens33 = [elem(3, i, j, 1) for i in range(1, 4) for j in range(1, 4) if i != j]
 assert len(closure(gens33, f3)) == 5616  # the six E_ij(1) generate SL_3(F_3)
 centre33 = [z for z in SL33 if all(commute(z, g, f3) for g in gens33)]
 assert centre33 == [ident(3)]
+# among all 3^9 matrices over F_3, those commuting with the six E_ij(1) are exactly the aI
+assert sorted(m for m in all_matrices(3, f3) if all(commute(m, g, f3) for g in gens33)) == \
+    sorted(scalar(c, 3) for c in range(3))
 assert len(SL23) // len(centre23) == 12
 assert sorted(roots_of_one(2, F[5])) == [1, 4] and sorted(roots_of_one(3, F[7])) == [1, 2, 4]
 done("grp.linear.pair-centres-of-sl2-f3-and-sl3-f3")
@@ -352,6 +355,17 @@ sq_mI = [g for g in GL23 if mmul(g, g, f3) == scalar(2, 2)]
 assert len(sq_I) == 12 and len(sq_mI) == 6
 assert all((g[0][0] + g[1][1]) % 3 == 0 and det(g, f3) == 2 for g in sq_I)
 assert all((g[0][0] + g[1][1]) % 3 == 0 and det(g, f3) == 1 for g in sq_mI)
+# Cayley-Hamilton: the non-scalar g with g^2 scalar are exactly the invertible g of trace 0
+trace0 = [g for g in GL23 if (g[0][0] + g[1][1]) % 3 == 0]
+assert not any(is_scalar(g) for g in trace0)
+assert sorted(trace0) == sorted(g for g in GL23 if not is_scalar(g) and is_scalar(mmul(g, g, f3)))
+assert sorted(trace0) == sorted(sq_I + sq_mI) and len(trace0) == 18
+# the count of (a, b, c) with a^2 + bc = 1 (det -1) and = 2 (det 1), split by a = 0, 1, 2
+for target, split in [(1, [2, 5, 5]), (2, [2, 2, 2])]:
+    assert [sum(1 for b_ in range(3) for c_ in range(3) if (a_ * a_ + b_ * c_) % 3 == target) for a_ in range(3)] == split
+    assert sorted(g for g in trace0 if det(g, f3) == (-target) % 3) == sorted(
+        ((a_, b_), (c_, (-a_) % 3)) for a_ in range(3) for b_ in range(3) for c_ in range(3) if (a_ * a_ + b_ * c_) % 3 == target)
+assert len({frozenset([g, mmul(scalar(2, 2), g, f3)]) for g in trace0}) == 9
 inv_sl = [g for g in SL23 if mat_order(g, f3) == 2]
 assert inv_sl == [scalar(2, 2)]
 def commutator_is_scalar(g, h, f):
@@ -456,7 +470,8 @@ assert roots_of_one(4, F[8]) == [1]
 f9 = F[9]
 i_ = 3  # the element i of F_9 (digits 0, 1)
 assert f9.mul[i_][i_] == f9.neg[1]
-assert sorted(roots_of_one(4, f9)) == sorted([1, f9.neg[1], i_, f9.neg[i_]])
+assert f9.neg[1] == 2 and f9.neg[i_] == f9.mul[2][i_]  # -1 = 2 and -i = 2i
+assert sorted(roots_of_one(4, f9)) == sorted([1, 2, i_, f9.mul[2][i_]])
 print("instances only: x.grp.linear.centres-and-projective-groups.05")
 
 
@@ -555,4 +570,13 @@ print("instances only: x.grp.linear.centres-and-projective-groups.15")
 # PGL_2(F_2) = GL_2(F_2) acts on the three non-zero vectors with odd permutations among its images
 PG, PS = projective_orders(2, 2)
 assert PG.order() == 6 and any(not p.is_even for p in PG.elements)
+# (2, 3): the derived subgroup of PGL_2(F_3) is the image of SL_2(F_3), so (a) and (b) still hold there
+PG3, PS3 = projective_orders(2, 3)
+assert PG3.derived_subgroup().order() == 12 and PG3.derived_subgroup().is_subgroup(PS3)
+# (1 2 3) = [(1 2), (1 3)] in S_4, on the points 0..3 standing for 1..4; right factor first
+t12, t13 = Permutation([1, 0, 2, 3]), Permutation([2, 1, 0, 3])
+rl = lambda x, y: y * x  # the product x y read right to left (first y, then x); sympy's y * x applies y first
+comm = rl(rl(rl(t12, t13), t12), t13)  # t12 t13 t12 t13 read right to left
+assert rl(t12, t13) == Permutation([2, 0, 1, 3])  # (1 3 2): 1 -> 3, 3 -> 2, 2 -> 1
+assert comm == Permutation([1, 2, 0, 3])  # (1 2 3)
 print("instance only: x.grp.linear.centres-and-projective-groups.16")

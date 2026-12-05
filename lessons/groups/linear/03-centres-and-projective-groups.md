@@ -33,13 +33,19 @@ assumes:
   - id: grp.actions.action
     reason: The theorem on the kernel of the action on lines checks the two axioms of an action for GL_n(F) on P^(n-1)(F).
   - id: grp.actions.kernel-of-action
-    reason: That PGL_n(F) acts faithfully on P^(n-1)(F) is read off the kernel of the action of GL_n(F); Proof B of the centrelessness theorem and Exercise 14 use the faithful action.
+    reason: The proof of the theorem on the kernel of the action on lines passes from the action of GL_n(F), whose kernel is the scalars, to a faithful action of PGL_n(F); Exercise 14 uses that faithful action to embed PGL_2(F_3) in S_4.
   - id: grp.abelian.finite-subgroup-of-field-cyclic
     reason: Proof A of the theorem on centres counts the n-th roots of 1 in F_q using that F_q^* is cyclic; the fact is restated where it is used, since grp.abelian is not among this cluster's dependencies. Exercises 5 and 16 use it too.
   - id: grp.products.direct-product
     reason: The false statements about direct products and Exercise 15 use that the centre of H x K is Z(H) x Z(K) and that a direct factor is the image of a projection.
   - id: grp.linear.sl-perfect
     reason: Exercises 15 and 16 only, which are not on the default route; that SL_n(F_q) is perfect outside two cases is proved in a later lesson of this cluster.
+  - id: grp.solvable.commutator
+    reason: Exercise 16 only, which is not on the default route; it uses the commutator [x, y] = x y x^(-1) y^(-1) and restates it in one line, since grp.solvable is not among this cluster's dependencies.
+  - id: grp.solvable.derived-subgroup
+    reason: Exercise 16 only; it uses the definition of a perfect group as one equal to its derived subgroup, restated in one line.
+  - id: grp.linear.eg-gl2-f2-is-s3
+    reason: Exercise 16(c) uses the isomorphism GL_2(F_2) ≅ S_3 to produce a non-trivial homomorphism from PGL_2(F_2) to C_2.
 techniques: [tech.act-on-lines, tech.factor-through-the-quotient, tech.show-normal-as-a-kernel, tech.identify-a-quotient-by-a-surjection, tech.distinguish-by-an-invariant, tech.compare-sizes-to-force-equality, tech.count-elements-by-order, tech.identify-by-a-faithful-action-and-order, tech.tabulate-and-guess]
 connections:
   - from: grp.linear.centre-of-gl
@@ -72,16 +78,16 @@ connections:
     reason: Simplicity is claimed for PSL_n(F), not SL_n(F); the centre of SL_n(F) is a normal subgroup, non-trivial whenever F has an n-th root of 1 other than 1, and dividing it out is what leaves room for a simple group.
 checks:
   scripts: [checks/centres_and_projective_groups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 22, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # Scalar matrices, centres and the projective groups
 
-Throughout, $F$ is a field and $F^\ast$ is its group of non-zero elements under multiplication. $\mathbb{F}_q$ is the field with $q$ elements, $q$ a power of a prime $p$; the field $\mathbb{F}_4$ is $\mathbb{F}_2[w]/(w^2 + w + 1)$, with elements $0, 1, w, w^2 = w + 1$, and $\mathbb{F}_9$ is $\mathbb{F}_3[i]/(i^2 + 1)$. Vectors are columns and a matrix $g$ acts on them on the left, $v \mapsto gv$. $e_1, \dots, e_n$ is the standard basis of $F^n$, $e_{ij}$ is the $n \times n$ matrix with $1$ in row $i$ and column $j$ and $0$ elsewhere, and for $i \ne j$ we write $E_{ij}(c) = I + c\, e_{ij}$. A *scalar matrix* is a matrix $aI$ with $a \in F$. $GL_n(F)$, $SL_n(F)$, $B_n(F)$ and $T_n(F)$ are as in [[grp.linear.general-linear-group]], [[grp.linear.special-linear-group]] and [[grp.linear.triangular-and-diagonal-groups]]. Linear algebra over a field (bases, dimension, the determinant and its multiplicativity, that a triangular matrix has its diagonal entries as eigenvalues, and that conjugate matrices have the same characteristic polynomial) is taken as known; where a step uses one of its facts, the step says which. Throughout, $d$ stands for $\gcd(n, q - 1)$ when the field is $\mathbb{F}_q$.
+Throughout, $F$ is a field and $F^\ast$ is its group of non-zero elements under multiplication. $\mathbb{F}_q$ is the field with $q$ elements, $q$ a power of a prime $p$; the field $\mathbb{F}_4$ is $\mathbb{F}_2[w]/(w^2 + w + 1)$, with elements $0, 1, w, w^2 = w + 1$, and $\mathbb{F}_9$ is $\mathbb{F}_3[i]/(i^2 + 1)$. Vectors are columns and a matrix $g$ acts on them on the left, $v \mapsto gv$. $e_1, \dots, e_n$ is the standard basis of $F^n$, $e_{ij}$ is the $n \times n$ matrix with $1$ in row $i$ and column $j$ and $0$ elsewhere, and for $i \ne j$ we write $E_{ij}(c) = I + c\, e_{ij}$. A *scalar matrix* is a matrix $aI$ with $a \in F$. $GL_n(F)$, $SL_n(F)$, $B_n(F)$ and $T_n(F)$ are as in [[grp.linear.general-linear-group]], [[grp.linear.special-linear-group]] and [[grp.linear.triangular-and-diagonal-groups]]. Linear algebra over a field is taken as known: bases and dimension; the determinant, its multiplicativity, that it is linear in each row and unchanged by adding a multiple of one row to another; that the characteristic polynomial of a triangular matrix with diagonal entries $a_{11}, \dots, a_{nn}$ is $(t - a_{11}) \cdots (t - a_{nn})$; that conjugate matrices have the same characteristic polynomial; and, for a $2 \times 2$ matrix $g$ with trace $\mathrm{tr}\, g$, the Cayley–Hamilton identity $g^2 - (\mathrm{tr}\, g)\, g + (\det g) I = 0$; where a step uses one of its facts, the step says which. Throughout, $d$ stands for $\gcd(n, q - 1)$ when the field is $\mathbb{F}_q$.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.linear.pair-centres-of-sl2-f3-and-sl3-f3 check=script -->
+<!-- unit: kind=pair id=grp.linear.pair-centres-of-sl2-f3-and-sl3-f3 check=attacked,script -->
 **Two special linear groups over the field with three elements.**
 
 *Case 1: $SL_2(\mathbb{F}_3)$.* This group has $24$ elements ([[grp.linear.order-of-sl]]). Let $u = E_{12}(1)$ and $l = E_{21}(1)$; both have determinant $1$, so both lie in $SL_2(\mathbb{F}_3)$. For any matrix $A$ with rows $(a, b)$ and $(c, d)$ over $\mathbb{F}_3$,
@@ -107,10 +113,10 @@ Dividing out the centre gives a group of order $24/2 = 12$ in Case 1 and leaves 
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.linear.centraliser-of-elementary-matrices check=none -->
+<!-- unit: kind=theorem id=grp.linear.centraliser-of-elementary-matrices check=attacked -->
 **Lemma (what commutes with the elementary transvections).** Let $n \ge 2$. An $n \times n$ matrix $A$ over $F$, invertible or not, that commutes with $E_{ij}(1)$ for every ordered pair $i \ne j$ is a scalar matrix. Consequently the $n \times n$ matrices over $F$ that commute with every element of $SL_n(F)$ are exactly the scalar matrices.
 
-<!-- unit: kind=theorem id=grp.linear.centre-of-gl check=none -->
+<!-- unit: kind=theorem id=grp.linear.centre-of-gl check=attacked -->
 **Theorem (the centres of $GL_n$ and $SL_n$).** Let $n \ge 1$.
 
 1. $Z(GL_n(F)) = \lbrace aI : a \in F^\ast \rbrace$, the group of non-zero scalar matrices. The map $aI \mapsto a$ is an isomorphism from it to $F^\ast$.
@@ -119,12 +125,12 @@ Dividing out the centre gives a group of order $24/2 = 12$ in Case 1 and leaves 
 
 For $n = 1$ there is nothing to prove: $GL_1(F) = F^\ast$ is abelian and every $1 \times 1$ matrix is scalar, and $SL_1(F) = \lbrace 1 \rbrace$.
 
-<!-- unit: kind=theorem id=grp.linear.kernel-on-lines check=none -->
+<!-- unit: kind=theorem id=grp.linear.kernel-on-lines check=attacked -->
 **Theorem (the matrices that fix every line).** Let $P^{n-1}(F)$ be the set of one-dimensional subspaces of $F^n$, called *points*; the point spanned by a non-zero vector $v$ is written $\langle v \rangle$. The rule $g \cdot \langle v \rangle = \langle gv \rangle$ is an action of $GL_n(F)$ on $P^{n-1}(F)$, and a matrix $g \in GL_n(F)$ fixes every point if and only if $g$ is scalar. So the kernel of the action is $Z(GL_n(F))$, and $PGL_n(F)$, defined below, acts faithfully on $P^{n-1}(F)$ by $gZ \cdot \langle v \rangle = \langle gv \rangle$.
 
 The action on points is studied in its own right in [[grp.linear.projective-space-action]]; here only its kernel is needed.
 
-<!-- unit: kind=definition id=grp.linear.projective-groups check=none -->
+<!-- unit: kind=definition id=grp.linear.projective-groups check=attacked -->
 **Definition (the projective general and special linear groups).** Let $n \ge 1$ and write $Z = Z(GL_n(F))$. The *projective general linear group* and the *projective special linear group* are the quotient groups
 
 $$PGL_n(F) = GL_n(F) / Z(GL_n(F)), \qquad PSL_n(F) = SL_n(F) / Z(SL_n(F)).$$
@@ -137,15 +143,15 @@ $$|PGL_n(\mathbb{F}_q)| = \frac{|GL_n(\mathbb{F}_q)|}{q - 1} = |SL_n(\mathbb{F}_
 
 the equality $|GL_n(\mathbb{F}_q)|/(q-1) = |SL_n(\mathbb{F}_q)|$ being [[grp.linear.order-of-sl]]. For $n = 1$ both groups are trivial.
 
-<!-- unit: kind=theorem id=grp.linear.psl-inside-pgl check=none -->
+<!-- unit: kind=theorem id=grp.linear.psl-inside-pgl check=attacked -->
 **Theorem ($PSL_n$ inside $PGL_n$).** Let $n \ge 1$, $Z = Z(GL_n(F))$, and $\pi$ the quotient map onto $PGL_n(F)$. Write $(F^\ast)^n = \lbrace a^n : a \in F^\ast \rbrace$, a subgroup of $F^\ast$.
 
-1. The restriction of $\pi$ to $SL_n(F)$ is a homomorphism with kernel $Z(SL_n(F))$. So its image $\pi(SL_n(F)) = SL_n(F)Z/Z$ is isomorphic to $PSL_n(F)$. Through this isomorphism $PSL_n(F)$ is regarded as a subgroup of $PGL_n(F)$; it is isomorphic to a subgroup, not a subset.
+1. The restriction of $\pi$ to $SL_n(F)$ is a homomorphism with kernel $Z(SL_n(F))$. So its image $\pi(SL_n(F)) = SL_n(F)Z/Z$ is isomorphic to $PSL_n(F)$. Strictly, $PSL_n(F)$ is not a subset of $PGL_n(F)$: its elements are cosets of $Z(SL_n(F))$, not of $Z$. Through this isomorphism it is identified with the subgroup $\pi(SL_n(F))$ of $PGL_n(F)$.
 2. $\pi(SL_n(F))$ is a normal subgroup of $PGL_n(F)$, and $PGL_n(F)/\pi(SL_n(F)) \cong F^\ast/(F^\ast)^n$.
 3. Hence $\pi(SL_n(F)) = PGL_n(F)$ exactly when every element of $F^\ast$ is an $n$-th power.
 4. Over $\mathbb{F}_q$, the index of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_n(\mathbb{F}_q)$ is $\gcd(n, q - 1)$.
 
-<!-- unit: kind=theorem id=grp.linear.projective-groups-centreless check=none -->
+<!-- unit: kind=theorem id=grp.linear.projective-groups-centreless check=attacked -->
 **Theorem (the projective groups have trivial centre).** Let $n \ge 2$. Then $Z(PGL_n(F))$ and $Z(PSL_n(F))$ are trivial. Both follow from:
 
 $(\ast)$ if $g \in GL_n(F)$ and, for every $h \in SL_n(F)$, the commutator $g h g^{-1} h^{-1}$ is a scalar matrix, then $g$ is a scalar matrix.
@@ -154,7 +160,7 @@ For $n = 1$ the two groups are trivial, so the conclusion holds then too.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.linear.centraliser-of-elementary-matrices.proof-compare-entries of=grp.linear.centraliser-of-elementary-matrices check=none -->
+<!-- unit: kind=proof id=grp.linear.centraliser-of-elementary-matrices.proof-compare-entries of=grp.linear.centraliser-of-elementary-matrices check=attacked -->
 **Proof of the lemma.**
 
 *Idea.* Commuting with $I + e_{ij}$ is commuting with $e_{ij}$, and the two products $A e_{ij}$ and $e_{ij} A$ copy one column and one row of $A$ into different places; comparing them kills a column, a row, and makes two diagonal entries equal.
@@ -173,7 +179,7 @@ For the consequence: each $E_{ij}(1)$ is triangular with every diagonal entry $1
 *Uses.* Matrix multiplication; the determinant of a triangular matrix.
 *Packaging.* Direct: a comparison of entries.
 
-<!-- unit: kind=proof id=grp.linear.centre-of-gl.proof-commute-with-elementary-matrices of=grp.linear.centre-of-gl check=none -->
+<!-- unit: kind=proof id=grp.linear.centre-of-gl.proof-commute-with-elementary-matrices of=grp.linear.centre-of-gl check=attacked -->
 **Proof A of the theorem on centres: commute with the elementary transvections.**
 
 *Idea.* A central element of $GL_n(F)$ or of $SL_n(F)$ commutes with the elementary transvections, which lie in both groups, so it is scalar by the lemma; the rest is to decide which scalars are in each group.
@@ -185,7 +191,7 @@ The case $n = 1$ was dealt with in the statement; let $n \ge 2$. Let $z$ lie in 
 *Uses.* [[grp.linear.centraliser-of-elementary-matrices]], [[grp.cosets.centre]], and for statement 3 [[grp.abelian.finite-subgroup-of-field-cyclic]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line of=grp.linear.centre-of-gl check=none -->
+<!-- unit: kind=proof id=grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line of=grp.linear.centre-of-gl check=attacked -->
 **Proof B of the theorem on centres: a central matrix fixes every line.**
 
 *Idea.* Every line is the set of fixed vectors of some element of $SL_n(F)$. A matrix that commutes with that element carries its fixed vectors to fixed vectors, so a matrix commuting with all of $SL_n(F)$ carries every line into itself, and a matrix that fixes every line is scalar.
@@ -197,9 +203,9 @@ If $x \in L$ then $g(zx) = z(gx) = zx$, because $z$ commutes with $g$; so $zx \i
 *Uses.* [[grp.linear.kernel-on-lines]], only its statement that a matrix fixing every point is scalar, whose proof does not use this theorem; the determinant of a triangular matrix; for statement 3, the count in Proof A.
 *Packaging.* Direct.
 
-**Comparing the two proofs.** They differ in idea. Proof A is a computation with $n(n-1)$ particular matrices and needs nothing but matrix multiplication; it works word for word over any commutative ring in place of $F$, and it shows that a small explicit set of elements already has only scalars in its centraliser. Proof B uses no coordinates beyond the choice of $g$: it says that whatever commutes with $SL_n(F)$ must carry each line to itself, and then applies the fact that a matrix fixing every line is scalar. That fact is also what makes $PGL_n(F)$ act faithfully on points, so Proof B ties the centre to the geometry that the later lessons use; it needs a field, since it argues with lines and dimension. The same two ideas appear again in the two proofs that the projective groups have trivial centre.
+**Comparing the two proofs.** They differ in idea. Proof A is a computation with $n(n-1)$ particular matrices and needs nothing but matrix multiplication. For statements 1 and 2 it works over any commutative ring $R$ in place of $F$, with "non-zero" replaced by "a unit" and $F^\ast$ by the group $R^\ast$ of units (statement 3 has no analogue there). It also shows that a small explicit set of elements already has only scalars in its centraliser. Proof B uses no coordinates beyond the choice of $g$: it says that whatever commutes with $SL_n(F)$ must carry each line to itself, and then applies the fact that a matrix fixing every line is scalar. That fact is also what makes $PGL_n(F)$ act faithfully on points, so Proof B ties the centre to the geometry that the later lessons use; it needs a field, since it argues with lines and dimension. The same two ideas appear again in the two proofs that the projective groups have trivial centre.
 
-<!-- unit: kind=proof id=grp.linear.kernel-on-lines.proof-eigenvectors-with-different-eigenvalues-add-badly of=grp.linear.kernel-on-lines check=none -->
+<!-- unit: kind=proof id=grp.linear.kernel-on-lines.proof-eigenvectors-with-different-eigenvalues-add-badly of=grp.linear.kernel-on-lines check=attacked -->
 **Proof that only scalar matrices fix every line.**
 
 *Idea.* If $g$ fixes every line, every non-zero vector is an eigenvector of $g$. If two independent vectors $u$ and $v$ had different eigenvalues, then $u + v$ could not be an eigenvector.
@@ -219,7 +225,7 @@ so $(\lambda_{u+v} - \lambda_u)u + (\lambda_{u+v} - \lambda_v)v = 0$, and by lin
 *Uses.* [[grp.actions.action]], [[grp.actions.kernel-of-action]], and for the last paragraph only [[grp.linear.centre-of-gl]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.psl-inside-pgl.proof-determinant-modulo-nth-powers of=grp.linear.psl-inside-pgl check=none -->
+<!-- unit: kind=proof id=grp.linear.psl-inside-pgl.proof-determinant-modulo-nth-powers of=grp.linear.psl-inside-pgl check=attacked -->
 **Proof of the theorem on $PSL_n$ inside $PGL_n$: the determinant modulo $n$-th powers.**
 
 *Idea.* The determinant of a scalar matrix $aI$ is $a^n$, so the determinant is well defined on $PGL_n(F)$ once values are taken modulo $n$-th powers; the kernel of that map is the image of $SL_n(F)$.
@@ -245,7 +251,7 @@ A kernel is normal ([[grp.homs.kernel-normal]]), so $\pi(SL_n(F)) \trianglelefte
 
 No proof by a different idea is given here. A route through the second and third isomorphism theorems (first $SL_n(F)Z/Z \cong SL_n(F)/(SL_n(F) \cap Z)$, then $GL_n(F)/SL_n(F)Z$ via the determinant) reaches the same statements with the same map, so by the standard of this library it is the same idea in other packaging.
 
-<!-- unit: kind=proof id=grp.linear.projective-groups-centreless.proof-a-scalar-multiple-of-a-unipotent-matrix of=grp.linear.projective-groups-centreless check=none -->
+<!-- unit: kind=proof id=grp.linear.projective-groups-centreless.proof-a-scalar-multiple-of-a-unipotent-matrix of=grp.linear.projective-groups-centreless check=attacked -->
 **Proof A that the projective groups have trivial centre: a scalar multiple of a transvection.**
 
 *Idea.* If $g$ commutes with a transvection $x$ up to a scalar $c$, then $cx$ is conjugate to $x$. But $x$ has only the eigenvalue $1$ and $cx$ only the eigenvalue $c$, so $c = 1$: $g$ commutes with $x$ exactly, and the lemma applies.
@@ -257,7 +263,7 @@ No proof by a different idea is given here. A route through the second and third
 *Uses.* [[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate matrices have the same characteristic polynomial.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.projective-groups-centreless.proof-move-a-point-off-its-image of=grp.linear.projective-groups-centreless check=none -->
+<!-- unit: kind=proof id=grp.linear.projective-groups-centreless.proof-move-a-point-off-its-image of=grp.linear.projective-groups-centreless check=attacked -->
 **Proof B that the projective groups have trivial centre: a central element cannot move a point.**
 
 *Idea.* Under the hypothesis of $(\ast)$, $g$ and every $h \in SL_n(F)$ commute as maps of points. If $g$ moved a point $\langle u \rangle$ to $\langle v \rangle$, a transvection that fixes $\langle u \rangle$ but moves $\langle v \rangle$ would tell $gh$ and $hg$ apart.
@@ -277,7 +283,7 @@ and $\langle v + u \rangle \ne \langle v \rangle$, because $v + u = cv$ would ma
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.linear.eg-centres-of-small-special-linear-groups check=script -->
+<!-- unit: kind=example id=grp.linear.eg-centres-of-small-special-linear-groups check=attacked,script -->
 **Example (centres of some special linear groups).** By [[grp.linear.centre-of-gl]] the centre of $SL_n(\mathbb{F}_q)$ is the group of $aI$ with $a^n = 1$, of order $\gcd(n, q - 1)$.
 
 | Group | $\gcd(n, q - 1)$ | Centre |
@@ -291,7 +297,7 @@ and $\langle v + u \rangle \ne \langle v \rangle$, because $v + u = cv$ would ma
 
 When $n$ divides $q - 1$ the centre has order $n$, and every element of $\mathbb{F}_q^\ast$ whose order divides $n$ appears; in $SL_3(\mathbb{F}_4)$, for instance, $w^3 = w \cdot w^2 = w(w + 1) = w^2 + w = 1$.
 
-<!-- unit: kind=example id=grp.linear.eg-orders-of-small-projective-groups check=script -->
+<!-- unit: kind=example id=grp.linear.eg-orders-of-small-projective-groups check=attacked,script -->
 **Example (orders of small projective groups).** For $n = 2$ the formulas in [[grp.linear.projective-groups]] give $|PGL_2(\mathbb{F}_q)| = (q^2 - 1)(q^2 - q)/(q - 1) = q(q^2 - 1)$ and $|PSL_2(\mathbb{F}_q)| = q(q^2 - 1)/\gcd(2, q - 1)$:
 
 | $q$ | $2$ | $3$ | $4$ | $5$ | $7$ | $8$ | $9$ | $11$ |
@@ -301,22 +307,22 @@ When $n$ divides $q - 1$ the centre has order $n$, and every element of $\mathbb
 
 For $q$ even the two groups have the same order, and by [[grp.linear.psl-inside-pgl]] they coincide. Also $|PSL_3(\mathbb{F}_2)| = |PGL_3(\mathbb{F}_2)| = |GL_3(\mathbb{F}_2)| = 168$, since $\mathbb{F}_2^\ast$ is trivial. The repeated orders $60$ and $168$ are not accidents; they are explained in [[grp.linear.exceptional-isomorphisms]].
 
-<!-- unit: kind=example id=grp.linear.eg-real-and-complex-projective-groups check=none -->
+<!-- unit: kind=example id=grp.linear.eg-real-and-complex-projective-groups check=attacked -->
 **Example (real and complex projective groups).** By [[grp.linear.psl-inside-pgl]], $PGL_n(F)/\pi(SL_n(F)) \cong F^\ast/(F^\ast)^n$.
 
 - $F = \mathbb{R}$, $n = 2$. The squares in $\mathbb{R}^\ast$ are the positive reals, so the quotient has order $2$: the coset $gZ$ lies in $\pi(SL_2(\mathbb{R}))$ exactly when $\det g > 0$, and $\pi(\mathrm{diag}(-1, 1))$ lies in the other coset. Here $Z(SL_2(\mathbb{R})) = \lbrace I, -I \rbrace$.
 - $F = \mathbb{C}$, any $n$. Every complex number is an $n$-th power (write it as $re^{i\theta}$ and take $r^{1/n}e^{i\theta/n}$), so $\pi(SL_n(\mathbb{C})) = PGL_n(\mathbb{C})$, although $Z(SL_n(\mathbb{C}))$ has order $n$.
 - $F = \mathbb{R}$, $n = 3$ (or any odd $n$). The map $x \mapsto x^3$ is a bijection of $\mathbb{R}$, so every real number is a cube and $1$ is the only real cube root of $1$. So $Z(SL_3(\mathbb{R}))$ is trivial and $\pi(SL_3(\mathbb{R})) = PGL_3(\mathbb{R})$: the three groups $SL_3(\mathbb{R})$, $PSL_3(\mathbb{R})$ and $PGL_3(\mathbb{R})$ are isomorphic.
 
-<!-- unit: kind=example id=grp.linear.eg-inner-automorphisms-of-gl check=none -->
+<!-- unit: kind=example id=grp.linear.eg-inner-automorphisms-of-gl check=attacked -->
 **Example (inner automorphisms).** For any group $G$, conjugation $g \mapsto (x \mapsto gxg^{-1})$ is a homomorphism onto the group $\mathrm{Inn}(G)$ of inner automorphisms, with kernel $Z(G)$, so $\mathrm{Inn}(G) \cong G/Z(G)$ ([[grp.homs.inner-automorphisms]]). With the centres found here: $\mathrm{Inn}(GL_n(F)) \cong PGL_n(F)$ and $\mathrm{Inn}(SL_n(F)) \cong PSL_n(F)$.
 
 More is true. Since $SL_n(F)$ is normal in $GL_n(F)$ ([[grp.linear.sl-normal-in-gl]]), conjugation by any $g \in GL_n(F)$ restricts to an automorphism of $SL_n(F)$. For $n \ge 2$, the elements of $GL_n(F)$ that act on $SL_n(F)$ as the identity are those commuting with every element of $SL_n(F)$, which are the non-zero scalar matrices by [[grp.linear.centraliser-of-elementary-matrices]]. So $PGL_n(F)$ is isomorphic to a group of automorphisms of $SL_n(F)$, in which the inner automorphisms form the subgroup $\pi(SL_n(F))$, of index $\gcd(n, q - 1)$ over $\mathbb{F}_q$. For example, $GL_2(\mathbb{F}_3)$ induces $24$ distinct automorphisms of $SL_2(\mathbb{F}_3)$, of which $12$ are inner.
 
-<!-- unit: kind=example id=grp.linear.eg-diagonal-matrices-not-central check=none -->
+<!-- unit: kind=example id=grp.linear.eg-diagonal-matrices-not-central check=attacked -->
 **Non-example (diagonal matrices commute with each other but are not central).** Let $n \ge 2$ and $|F| \ge 3$. The group $T_n(F)$ is abelian, since diagonal matrices multiply entry by entry. But a diagonal matrix that is not scalar is not central: if $t \in F$ with $t \ne 0, 1$, then $\mathrm{diag}(t, 1, \dots, 1)\, E_{12}(1)$ has $t$ in position $(1, 2)$, while $E_{12}(1)\, \mathrm{diag}(t, 1, \dots, 1)$ has $1$ there. More generally a diagonal matrix commutes with $E_{ij}(1)$ only if its $i$-th and $j$-th diagonal entries are equal. So an abelian subgroup need not lie in the centre, and here the centre, the scalars, is far smaller than $T_n(F)$. Over $\mathbb{F}_2$ the example is empty: $T_n(\mathbb{F}_2) = \lbrace I \rbrace$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-psl-equals-pgl check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-psl-equals-pgl check=attacked,script -->
 **False: "$PSL_n(\mathbb{F}_q) = PGL_n(\mathbb{F}_q)$, since $SL_n$ maps onto $GL_n$ modulo scalars."**
 
 *Why it is tempting.* Up to a scalar factor, every invertible matrix looks like a matrix of determinant $1$: divide it by a suitable number. And for $q$ even and $n = 2$ the statement is true.
@@ -325,25 +331,27 @@ More is true. Since $SL_n(F)$ is normal in $GL_n(F)$ ([[grp.linear.sl-normal-in-
 
 *Where the argument fails.* To rescale $g$ to determinant $1$ one divides by $c$ with $c^n = \det g$, an $n$-th root of $\det g$, and $\det g$ need not have one. The index of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_n(\mathbb{F}_q)$ is $\gcd(n, q - 1)$ ([[grp.linear.psl-inside-pgl]]), so the statement holds exactly when $\gcd(n, q - 1) = 1$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-sl-isomorphic-to-pgl check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-sl-isomorphic-to-pgl check=attacked,script -->
 **False: "$SL_n(\mathbb{F}_q)$ and $PGL_n(\mathbb{F}_q)$ have the same order, so they are isomorphic."**
 
 *Why it is tempting.* The orders are equal ([[grp.linear.projective-groups]]), and there is a natural homomorphism $SL_n(\mathbb{F}_q) \to PGL_n(\mathbb{F}_q)$, the restriction of $\pi$.
 
-*Witness.* $SL_2(\mathbb{F}_3)$ and $PGL_2(\mathbb{F}_3)$, both of order $24$. The centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, -I \rbrace$ (the pair), and the centre of $PGL_2(\mathbb{F}_3)$ is trivial ([[grp.linear.projective-groups-centreless]]). An isomorphism carries the centre onto the centre, so there is none. A second invariant tells them apart as well: $SL_2(\mathbb{F}_3)$ has one element of order $2$, and $PGL_2(\mathbb{F}_3)$ has nine. In $SL_2(\mathbb{F}_3)$, a matrix $g \ne \pm I$ with $g^2 = I$ would have eigenvalues $1$ and $-1$ (its minimal polynomial would be $(t - 1)(t + 1)$, with $1 \ne -1$), so $\det g = -1 \ne 1$; only $-I$ remains. In $PGL_2(\mathbb{F}_3)$ the elements of order $2$ are the cosets $\lbrace g, -g \rbrace$ with $g$ not scalar and $g^2$ scalar: the $12$ matrices with $g^2 = I$, $g \ne \pm I$ (trace $0$, determinant $-1$) and the $6$ with $g^2 = -I$ (trace $0$, determinant $1$) give $18/2 = 9$ cosets.
+*Witness.* $SL_2(\mathbb{F}_3)$ and $PGL_2(\mathbb{F}_3)$, both of order $24$. The centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, -I \rbrace$ (the pair), and the centre of $PGL_2(\mathbb{F}_3)$ is trivial ([[grp.linear.projective-groups-centreless]]). An isomorphism carries the centre onto the centre, so there is none. A second invariant tells them apart as well: $SL_2(\mathbb{F}_3)$ has one element of order $2$, and $PGL_2(\mathbb{F}_3)$ has nine. Both counts rest on one consequence of the Cayley–Hamilton identity $g^2 = (\mathrm{tr}\, g)\, g - (\det g) I$ for $2 \times 2$ matrices: if $g$ is not scalar and $g^2$ is scalar, then $\mathrm{tr}\, g = 0$ (otherwise $g = (g^2 + (\det g) I)/\mathrm{tr}\, g$ would be scalar), and then $g^2 = -(\det g) I$. Conversely, a matrix of trace $0$ has $g^2 = -(\det g) I$ by the same identity.
+
+In $SL_2(\mathbb{F}_3)$, a matrix $g \ne \pm I$ with $g^2 = I$ is not scalar (the only scalars are $\pm I$), so $I = g^2 = -(\det g) I$ and $\det g = -1 \ne 1$; only $-I$ remains. In $PGL_2(\mathbb{F}_3)$ the elements of order $2$ are the cosets $\lbrace g, -g \rbrace$ with $g$ not scalar and $g^2$ scalar, that is, by the above, with $\mathrm{tr}\, g = 0$ and $g$ invertible (an invertible scalar $aI$ has trace $2a \ne 0$ in $\mathbb{F}_3$, so such a $g$ is not scalar). A matrix of trace $0$ has rows $(a, b)$ and $(c, -a)$ and determinant $-(a^2 + bc)$. Determinant $-1$ means $a^2 + bc = 1$: for $a = 0$, $bc = 1$ has $2$ solutions, and for each of $a = \pm 1$, $bc = 0$ has $5$; that is $12$ matrices, those with $g^2 = I$. Determinant $1$ means $a^2 + bc = -1 = 2$: for $a = 0$, $bc = 2$ has $2$ solutions, and for each of $a = \pm 1$, $bc = 1$ has $2$; that is $6$ matrices, those with $g^2 = -I$. The $18$ matrices fall into $18/2 = 9$ cosets $\lbrace g, -g \rbrace$, since $-g$ also has trace $0$.
 
 *Where the argument fails.* Equal orders do not make the natural map an isomorphism. Its kernel is $Z(SL_n(\mathbb{F}_q))$, of order $\gcd(n, q - 1)$, and when that is $1$ the map is injective between groups of the same order, hence an isomorphism. Otherwise it is not, and here no other map is either.
 
-<!-- unit: kind=false-statement id=grp.linear.false-sl-is-psl-times-centre check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-sl-is-psl-times-centre check=attacked,script -->
 **False: "$SL_n(F)$ is isomorphic to $PSL_n(F) \times Z(SL_n(F))$."**
 
 *Why it is tempting.* $Z(SL_n(F))$ is a normal subgroup, abelian, with quotient $PSL_n(F)$, and a central subgroup looks as though it should split off as a direct factor.
 
 *Witness.* $SL_2(\mathbb{F}_3)$, of order $24$, against $PSL_2(\mathbb{F}_3) \times C_2$. The first has exactly one element of order $2$, namely $-I$, as shown in the previous false statement. In the second, let $y$ be the image in $PSL_2(\mathbb{F}_3)$ of the matrix with rows $(0, 2)$ and $(1, 0)$, which has determinant $1$; its square is $2I = -I$, so $y^2$ is the identity of $PSL_2(\mathbb{F}_3)$, while $y$ itself is not, the matrix not being scalar. With $c$ the generator of $C_2$, the elements $(y, 1)$, $(1, c)$ and $(y, c)$ all have order $2$; in fact $PSL_2(\mathbb{F}_3) \times C_2$ has seven elements of order $2$. The number of elements of order $2$ is preserved by isomorphisms, so the groups are not isomorphic.
 
-*Where the argument fails.* A direct factor isomorphic to $PSL_2(\mathbb{F}_3)$ would be a subgroup of order $12$ meeting $\lbrace I, -I \rbrace$ only in $I$. A group of order $12$ has an element of order $2$ (Cauchy's theorem, [[grp.actions.cauchy]]), and the only element of order $2$ in $SL_2(\mathbb{F}_3)$ is $-I$. So no such subgroup exists: the centre is not a direct factor, nor even complemented.
+*Where the argument fails.* A direct factor isomorphic to $PSL_2(\mathbb{F}_3)$ would be a subgroup of order $12$ meeting $\lbrace I, -I \rbrace$ only in $I$. A group of order $12$ has an element of order $2$: its elements that differ from their own inverse fall into pairs $\lbrace x, x^{-1} \rbrace$, so the number of elements equal to their own inverse has the same parity as $12$, that is, it is even; the identity is one of them, so there is at least one more, and it has order $2$. The only element of order $2$ in $SL_2(\mathbb{F}_3)$ is $-I$. So no such subgroup exists: the centre is not a direct factor, nor even complemented.
 
-<!-- unit: kind=false-statement id=grp.linear.false-pgl-is-psl-times-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-pgl-is-psl-times-cyclic check=attacked,script -->
 **False: "$PGL_n(\mathbb{F}_q) \cong PSL_n(\mathbb{F}_q) \times C_d$, where $d = \gcd(n, q - 1)$."**
 
 *Why it is tempting.* $\pi(SL_n(\mathbb{F}_q)) \cong PSL_n(\mathbb{F}_q)$ is normal in $PGL_n(\mathbb{F}_q)$ with quotient $\mathbb{F}_q^\ast/(\mathbb{F}_q^\ast)^n$, a cyclic group of order $d$ ([[grp.linear.psl-inside-pgl]]), and the orders agree.
@@ -352,7 +360,7 @@ More is true. Since $SL_n(F)$ is normal in $GL_n(F)$ ([[grp.linear.sl-normal-in-
 
 *Where the argument fails.* A normal subgroup with a cyclic quotient need not be a direct factor. In a direct product $H \times C_d$ the factor $\lbrace 1 \rbrace \times C_d$ is central, and for $n \ge 2$ the centre of $PGL_n(F)$ is trivial; so the statement fails for every $n \ge 2$ and $q$ with $d > 1$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-centre-of-sl-has-order-n check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-centre-of-sl-has-order-n check=attacked,script -->
 **False: "the centre of $SL_n(\mathbb{F}_q)$ has order $n$."**
 
 *Why it is tempting.* Over $\mathbb{C}$ the centre of $SL_n(\mathbb{C})$ is the group of $n$-th roots of unity, which has $n$ elements; and in the first examples one meets ($SL_2(\mathbb{F}_q)$ for $q$ odd) the order is indeed $n = 2$.
@@ -363,7 +371,7 @@ More is true. Since $SL_n(F)$ is normal in $GL_n(F)$ ([[grp.linear.sl-normal-in-
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Complete the table: for each pair $(n, q)$ give the orders of $Z(GL_n(\mathbb{F}_q))$, $Z(SL_n(\mathbb{F}_q))$, $PGL_n(\mathbb{F}_q)$ and $PSL_n(\mathbb{F}_q)$.
 
 | $(n, q)$ | centre of $GL_n$ | centre of $SL_n$ | $PGL_n$ | $PSL_n$ |
@@ -395,11 +403,11 @@ The centre of $GL_n(\mathbb{F}_q)$ has order $q - 1$ and that of $SL_n(\mathbb{F
 
 **Techniques.** None from the registry. Each entry is read off a formula of this lesson or of [[grp.linear.order-of-gl]].
 
-**Where else.** The orders of the simple groups among these are listed in [[grp.linear.orders-of-simple-psl]]; the equalities $60 = 60$ (for $q = 4$ and $q = 5$) and $168 = 168$ (for $PSL_2(\mathbb{F}_7)$ against $PSL_3(\mathbb{F}_2)$) are explained in [[grp.linear.exceptional-isomorphisms]].
+**Where else.** The orders of the simple groups among these are listed in [[grp.linear.orders-of-simple-psl]]; the equality $60 = 60$ (for $q = 4$ and $q = 5$ in this table), and the equality $168 = 168$ of $|PSL_3(\mathbb{F}_2)|$ in this table with $|PSL_2(\mathbb{F}_7)|$ in [[grp.linear.eg-orders-of-small-projective-groups]], are explained in [[grp.linear.exceptional-isomorphisms]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.02 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.02 form=compute marking=rule level=1 check=attacked -->
 **Exercise 2.** Find the centre of $SL_n(F)$, for every $n \ge 1$, when $F$ is $\mathbb{R}$, $\mathbb{C}$ and $\mathbb{Q}$.
 
 <details>
@@ -415,7 +423,7 @@ By [[grp.linear.centre-of-gl]] the centre is the set of $aI$ with $a \in F$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** True or false? Here $PSL_n(\mathbb{F}_q)$ is regarded as the subgroup $\pi(SL_n(\mathbb{F}_q))$ of $PGL_n(\mathbb{F}_q)$, as in [[grp.linear.psl-inside-pgl]].
 
 (a) $PSL_2(\mathbb{F}_8) = PGL_2(\mathbb{F}_8)$.
@@ -445,7 +453,7 @@ By [[grp.linear.psl-inside-pgl]] the index of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.04 form=fill-step marking=judged level=1 check=attacked -->
 **Exercise 4.** Supply the missing equation, and say why $\lambda_{u+v}$ is defined at all.
 
 > Let $n \ge 2$ and let $g \in GL_n(F)$ fix every point of $P^{n-1}(F)$, so that for each non-zero vector $v$ there is $\lambda_v \in F$ with $gv = \lambda_v v$. Let $u, v$ be linearly independent. Then $g(u + v) = \lambda_{u+v}(u + v)$, and also $g(u + v) = gu + gv = \lambda_u u + \lambda_v v$. Subtracting, $\underline{\qquad\qquad}$. Since $u$ and $v$ are linearly independent, $\lambda_u = \lambda_{u+v} = \lambda_v$.
@@ -455,6 +463,8 @@ By [[grp.linear.psl-inside-pgl]] the index of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_
 
 **Answer.** $(\lambda_{u+v} - \lambda_u)\, u + (\lambda_{u+v} - \lambda_v)\, v = 0$.
 
+**Marking.** The equation is marked by a rule, which accepts any equation equivalent to this one by rearrangement, such as $\lambda_{u+v}(u + v) - \lambda_u u - \lambda_v v = 0$, the literal result of subtracting. The reason why $\lambda_{u+v}$ is defined is free text and is read by a person.
+
 Linear independence then makes both coefficients zero, which is the last sentence. The number $\lambda_{u+v}$ is defined only for a non-zero vector, and $u + v \ne 0$ because $u + v = 0$ would be a non-trivial linear relation between $u$ and $v$.
 
 **Techniques.** None from the registry. The step is the distributive law followed by a comparison of coefficients in a basis.
@@ -463,7 +473,7 @@ Linear independence then makes both coefficients zero, which is the last sentenc
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.05 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.05 form=compute marking=judged level=2 check=attacked -->
 **Exercise 5.** (a) For each of $q = 13, 9, 7, 8$, list the elements $a \in \mathbb{F}_q$ with $a^4 = 1$. For $\mathbb{F}_9$ write the elements as $x + yi$ with $x, y \in \mathbb{F}_3$ and $i^2 = -1$.
 (b) Find a formula for the number of solutions of $a^n = 1$ in $\mathbb{F}_q$, and prove it.
 (c) Write down the elements of the centre of $SL_4(\mathbb{F}_9)$.
@@ -471,11 +481,13 @@ Linear independence then makes both coefficients zero, which is the last sentenc
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $\mathbb{F}_{13}$: $1, 5, 8, 12$. $\mathbb{F}_9$: $1, -1, i, -i$. $\mathbb{F}_7$: $1, 6$. $\mathbb{F}_8$: $1$ only. (b) $\gcd(n, q - 1)$. (c) $I, -I, iI, -iI$.
+**Answer.** (a) $\mathbb{F}_{13}$: $1, 5, 8, 12$. $\mathbb{F}_9$: $1, 2, i, 2i$. $\mathbb{F}_7$: $1, 6$. $\mathbb{F}_8$: $1$ only. (b) $\gcd(n, q - 1)$. (c) $I, 2I, iI, 2iI$.
 
-(a) In $\mathbb{F}_{13}$: $5^2 = 25 = -1$, so $5^4 = 1$, and $8 = -5$ has $8^2 = 25 = -1$ as well; with $\pm 1$ that makes four solutions, and a polynomial of degree $4$ has at most four roots in a field. In $\mathbb{F}_9$: $i^2 = -1$ gives $i^4 = 1$ and $(-i)^4 = 1$; with $\pm 1$ again four. In $\mathbb{F}_7$: $a^6 = 1$ for every $a \ne 0$, so $a^4 = 1$ gives $a^2 = a^6 \cdot (a^4)^{-1} = 1$, so $a = \pm 1$, that is $1$ or $6$. In $\mathbb{F}_8$: $a^7 = 1$ for $a \ne 0$, so $a^4 = 1$ gives $a = a^8 \cdot a^{-7} = (a^4)^2 = 1$.
+**Marking.** The lists in (a), the formula in (b) and the list in (c) are marked by a rule; a list in (a) or (c) may be in any order, and in $\mathbb{F}_9$ the forms $-1$ and $-i$ of $2$ and $2i$ are accepted. The proof asked for in (b) is read by a person.
 
-(b) The group $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$, since every finite subgroup of the multiplicative group of a field is cyclic. In a cyclic group $\langle \gamma \rangle$ of order $m$, the element $\gamma^j$ satisfies $(\gamma^j)^n = 1$ exactly when $m$ divides $jn$, that is, when $m/\gcd(n, m)$ divides $j$; there are $\gcd(n, m)$ such $j$ with $0 \le j < m$. With $m = q - 1$ this gives $\gcd(n, q - 1)$ solutions, all non-zero. The values in (a) agree: $\gcd(4, 12) = 4$, $\gcd(4, 8) = 4$, $\gcd(4, 6) = 2$, $\gcd(4, 7) = 1$.
+(a) In $\mathbb{F}_{13}$: $5^2 = 25 = -1$, so $5^4 = 1$, and $8 = -5$ has $8^2 = 25 = -1$ as well; with $\pm 1$ that makes four solutions, and a polynomial of degree $4$ has at most four roots in a field. In $\mathbb{F}_9$: $i^2 = -1 = 2$ gives $i^4 = 1$, and $2i = -i$ has $(2i)^4 = i^4 = 1$; with $1$ and $2 = -1$ that makes four again, and there are no more for the same reason. In $\mathbb{F}_7$: $a^6 = 1$ for every $a \ne 0$, so $a^4 = 1$ gives $a^2 = a^6 \cdot (a^4)^{-1} = 1$, so $a = \pm 1$, that is $1$ or $6$. In $\mathbb{F}_8$: $a^7 = 1$ for $a \ne 0$, so $a^4 = 1$ gives $a = a^8 \cdot (a^7)^{-1} = a^8 = (a^4)^2 = 1$.
+
+(b) The group $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$, since every finite subgroup of the multiplicative group of a field is cyclic. In a cyclic group $\langle \gamma \rangle$ of order $m$, the element $\gamma^j$ satisfies $(\gamma^j)^n = 1$ exactly when $m$ divides $jn$, that is, when $m/\gcd(n, m)$ divides $j$ (divide $m$ and $jn$ by $\gcd(n, m)$, and use that $m/\gcd(n, m)$ and $n/\gcd(n, m)$ are coprime, as in Proof A of [[grp.linear.centre-of-gl]]); there are $\gcd(n, m)$ such $j$ with $0 \le j < m$. With $m = q - 1$ this gives $\gcd(n, q - 1)$ solutions, all non-zero. The values in (a) agree: $\gcd(4, 12) = 4$, $\gcd(4, 8) = 4$, $\gcd(4, 6) = 2$, $\gcd(4, 7) = 1$.
 
 (c) By [[grp.linear.centre-of-gl]] the centre is the set of $aI$ with $a^4 = 1$, and (a) lists those $a$ in $\mathbb{F}_9$.
 
@@ -485,7 +497,7 @@ Linear independence then makes both coefficients zero, which is the last sentenc
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.06 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.06 form=compute marking=rule level=2 check=attacked -->
 **Exercise 6.** (a) Find the centraliser of $E_{12}(1)$ in $GL_2(F)$, and its order when $F = \mathbb{F}_q$.
 (b) Let $n \ge 2$. For $w \in S_n$ let $P_w$ be the permutation matrix with $P_w e_j = e_{w(j)}$. Find the set of matrices in $GL_n(F)$ that commute with every $P_w$.
 (c) Find the order of the set in (b) when $F = \mathbb{F}_q$, and evaluate it for $GL_3(\mathbb{F}_2)$ and $GL_3(\mathbb{F}_3)$.
@@ -501,17 +513,17 @@ Linear independence then makes both coefficients zero, which is the last sentenc
 
 $$\det(aI + bJ) = (a + nb)\,a^{n-1},$$
 
-since adding a multiple of one row to another does not change a determinant. So $aI + bJ$ is invertible exactly when $a \ne 0$ and $a + nb \ne 0$.
+since the determinant is linear in each row (which allows the factor $a + nb$ to be taken out of row $1$) and is unchanged by adding a multiple of one row to another. So $aI + bJ$ is invertible exactly when $a \ne 0$ and $a + nb \ne 0$.
 
 (c) Different pairs $(a, b)$ give different matrices, since $b$ is the $(1, 2)$ entry and $a + b$ the $(1, 1)$ entry. Choose $a \ne 0$ in $q - 1$ ways. If $p$ divides $n$, then $n = 0$ in $\mathbb{F}_q$ and $a + nb = a \ne 0$ for all $q$ values of $b$. Otherwise $a + nb = 0$ for exactly one $b$, leaving $q - 1$. For $n = 3$, $q = 2$: $3 = 1$ in $\mathbb{F}_2$, so $(2 - 1)^2 = 1$, and the only element is $I$ (indeed $I + J$, with zeros on the diagonal and ones elsewhere, has determinant $(1 + 3)\cdot 1 = 0$ in $\mathbb{F}_2$). For $n = 3$, $q = 3$: $3 = 0$, so $3 \cdot 2 = 6$.
 
 **Techniques.** None from the registry. Both centralisers are computed from the definition, entry by entry.
 
-**Where else.** The order in (a) gives the size $|GL_2(\mathbb{F}_q)|/(q(q - 1)) = q^2 - 1$ of the conjugacy class of a transvection in [[grp.linear.conjugacy-classes-of-gl2]]. The centraliser of the diagonal matrices was found in [[x.grp.linear.gl-and-sl.06]]. Part (b) is a first case of a general rule: the matrices commuting with a group of permutation matrices are the combinations of the $0$-$1$ matrices of its orbits on ordered pairs of indices. $S_n$ has two such orbits, the pairs $(i, i)$ and the pairs $(i, j)$ with $i \ne j$, whose matrices are $I$ and $J - I$.
+**Where else.** The order in (a) gives the size $|GL_2(\mathbb{F}_q)|/(q(q - 1)) = q^2 - 1$ of the conjugacy class of a transvection in [[grp.linear.conjugacy-classes-of-gl2]]. The centraliser of one diagonal matrix with pairwise distinct entries, which is $T_n(F)$, was found in [[x.grp.linear.gl-and-sl.06]]. Part (b) is a first case of a general rule: the matrices commuting with a group of permutation matrices are the combinations of the $0$-$1$ matrices of its orbits on ordered pairs of indices. $S_n$ has two such orbits, the pairs $(i, i)$ and the pairs $(i, j)$ with $i \ne j$, whose matrices are $I$ and $J - I$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.07 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.07 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 7.** Let $n \ge 2$, let $c$ be the $n$-cycle $(1\,2\,\cdots\,n)$, and let $P_c$ be its permutation matrix, with $P_c e_j = e_{c(j)}$. True or false, for every field $F$?
 
 (a) A matrix in $GL_n(F)$ that commutes with every element of $T_n(F)$ is scalar.
@@ -530,11 +542,11 @@ since adding a multiple of one row to another does not change a determinant. So 
 
 **Techniques.** None from the registry. The centralisers are computed entry by entry.
 
-**Where else.** The centraliser of one diagonal matrix with distinct entries is [[x.grp.linear.gl-and-sl.06]]. The group generated by $T_n(F)$ and the permutation matrices, the monomial matrices, is the normaliser of $T_n(F)$ for $|F| \ge 3$ ([[grp.linear.monomial-group]]); this exercise finds its centre to be the scalars. The exception $\mathbb{F}_2$ is the same one as in [[grp.linear.false-triangular-group-always-non-abelian]].
+**Where else.** The centraliser of one diagonal matrix with pairwise distinct entries, which is $T_n(F)$, was found in [[x.grp.linear.gl-and-sl.06]]. The group generated by $T_n(F)$ and the permutation matrices, the monomial matrices, is the normaliser of $T_n(F)$ for $|F| \ge 3$ ([[grp.linear.monomial-group]]); this exercise finds its centre to be the scalars. The exception $\mathbb{F}_2$ is the same one as in [[grp.linear.false-triangular-group-always-non-abelian]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.08 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.08 form=compute marking=rule level=2 check=attacked -->
 **Exercise 8.** For each of $F = \mathbb{R}$, $\mathbb{C}$, $\mathbb{Q}$ and $\mathbb{F}_q$, describe the group $PGL_2(F)/\pi(SL_2(F))$: give its order, and if it is infinite say what orders its elements have.
 
 <details>
@@ -558,7 +570,7 @@ $\mathbb{F}_q$: the order is $\gcd(2, q - 1)$, which is $2$ for $q$ odd and $1$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** A *hyperplane* of $F^n$ is a subspace of dimension $n - 1$. Prove that a matrix $g \in GL_n(F)$ with $gH = H$ for every hyperplane $H$ is scalar.
 
 <details>
@@ -576,7 +588,7 @@ Since $g$ is a bijection of $F^n$, it carries an intersection of subsets to the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.10 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.10 form=compute marking=rule level=2 check=attacked -->
 **Exercise 10.** (a) Let $n \ge 2$ and $|F| \ge 3$. Find the centre of $B_n(F)$, the group of invertible upper triangular matrices.
 (b) Find the centres of $B_2(\mathbb{F}_2)$ and of $B_3(\mathbb{F}_2)$.
 
@@ -601,7 +613,7 @@ The step of (a) that fails over $\mathbb{F}_2$ is the choice of $t \ne 0, 1$: $T
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.11 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.11 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 11.** The following argument claims to prove that $Z(SL_n(F)) = Z(GL_n(F)) \cap SL_n(F)$. The claim is true, but exactly one step of the argument is wrong. Which, and why?
 
 > (1) Let $z \in Z(GL_n(F)) \cap SL_n(F)$.
@@ -626,12 +638,12 @@ The claim is true for another reason. An element of $Z(SL_n(F))$ commutes with e
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.12 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.12 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 12.** Let $n \ge 2$. The lines below, put in the right order, prove that an $n \times n$ matrix commuting with every $E_{ij}(1)$, $i \ne j$, is scalar. One line does not belong. Give the order and name the line that does not belong.
 
 - **A.** Let $A = (a_{kl})$ be an $n \times n$ matrix with $A E_{ij}(1) = E_{ij}(1) A$ for every ordered pair $i \ne j$.
 - **B.** Since $E_{ij}(1) = I + e_{ij}$, each of these equations says $A e_{ij} = e_{ij} A$.
-- **C.** The product $A e_{ij}$ has column $j$ equal to column $i$ of $A$ and every other column zero; the product $e_{ij} A$ has row $i$ equal to row $j$ of $A$ and every other row zero.
+- **C.** In the equation $A e_{ij} = e_{ij} A$ of line B, the left side has column $j$ equal to column $i$ of $A$ and every other column zero; the right side has row $i$ equal to row $j$ of $A$ and every other row zero.
 - **D.** Comparing the two products in every position other than $(i, j)$ gives $a_{ki} = 0$ for $k \ne i$ and $a_{jl} = 0$ for $l \ne j$.
 - **E.** With those entries zero, the only position left to compare is $(i, j)$, which gives $a_{ii} = a_{jj}$.
 - **F.** As $(i, j)$ runs over all ordered pairs of distinct indices, every off-diagonal entry of $A$ is zero and all diagonal entries are equal, so $A = a_{11} I$.
@@ -642,7 +654,7 @@ The claim is true for another reason. An element of $Z(SL_n(F))$ commutes with e
 
 **Answer.** A, B, C, D, E, F. Line G does not belong.
 
-A sets up the hypothesis and B rewrites it. C describes the two products in B, and D and E read off the comparison: D first, because E starts "with those entries zero", which are the entries D found to vanish. F collects the conditions over all pairs; it needs $n \ge 2$ so that for each off-diagonal position $(k, l)$ there is a pair $(i, j) = (l, j)$ with $j \ne l$, and D for that pair kills $a_{kl}$. Line G is not used, and it is false as soon as $|F| \ge 3$: every product of the $E_{ij}(1)$ has determinant $1$, so these products do not make up all of $GL_n(F)$.
+A sets up the hypothesis and B rewrites it, referring to the equations of A. C describes the two sides of the equation of B and names B, so it comes after B. D compares the two products that C describes, so it comes after C; D and E read off the comparison: D first, because E starts "with those entries zero", which are the entries D found to vanish. F collects the conditions over all pairs; it needs $n \ge 2$ so that for each off-diagonal position $(k, l)$ there is a pair $(i, j) = (l, j)$ with $j \ne l$, and D for that pair kills $a_{kl}$. Line G is not used. Its inference is invalid when $|F| \ge 3$: every product of the $E_{ij}(1)$ has determinant $1$, so these products do not make up all of $GL_n(F)$. (Over $\mathbb{F}_2$ they do, since $SL_n(\mathbb{F}_2) = GL_n(\mathbb{F}_2)$ and the transvections generate $SL_n$ ([[grp.linear.transvections-generate]]), a fact this proof does not need.) Its conclusion, that $A$ commutes with every element of $GL_n(F)$, happens to be true, but only because $A$ is scalar by F; so G cannot stand before F, and after F it adds nothing to what is to be proved.
 
 **Techniques.** None from the registry. The proof compares entries.
 
@@ -650,7 +662,7 @@ A sets up the hypothesis and B rewrites it. C describes the two products in B, a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.13 form=example-hunt marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.13 form=example-hunt marking=judged level=3 check=attacked -->
 **Exercise 13.** (a) Find a field $F$ and $n \ge 2$ such that $Z(SL_n(F))$ is trivial but $\pi(SL_n(F)) \ne PGL_n(F)$.
 (b) Find a field $F$ and $n \ge 2$ such that $Z(SL_n(F))$ is not trivial but $\pi(SL_n(F)) = PGL_n(F)$.
 (c) Show that neither can happen when $F$ is finite.
@@ -659,6 +671,8 @@ A sets up the hypothesis and B rewrites it. C describes the two products in B, a
 <summary>Solution</summary>
 
 **Answer.** (a) $F = \mathbb{Q}$, $n = 3$. (b) $F = \mathbb{C}$, $n = 2$. (c) See below.
+
+**Marking.** Many answers to (a) and (b) are correct (a second answer to (a) is given below), and the rule checks properties, not agreement with the answers above: a proposed $(F, n)$ earns the mark in (a) if $1$ is the only $n$-th root of $1$ in $F$ and some element of $F^\ast$ is not an $n$-th power, and in (b) if every element of $F^\ast$ is an $n$-th power and $F$ has an $n$-th root of $1$ other than $1$. The argument in (c) is read by a person.
 
 Let $\rho : F^\ast \to F^\ast$ be the homomorphism $a \mapsto a^n$. By [[grp.linear.centre-of-gl]], $Z(SL_n(F))$ is isomorphic to the kernel of $\rho$, and by [[grp.linear.psl-inside-pgl]], $\pi(SL_n(F)) = PGL_n(F)$ exactly when $\rho$ is onto. So (a) asks for $\rho$ injective but not onto, and (b) for $\rho$ onto but not injective.
 
@@ -670,11 +684,11 @@ Let $\rho : F^\ast \to F^\ast$ be the homomorphism $a \mapsto a^n$. By [[grp.lin
 
 **Techniques.** [[tech.compare-sizes-to-force-equality]] in (c).
 
-**Where else.** The same equivalence of injective and surjective, for the power map $x \mapsto x^k$ on a finite group, appears when $k$ is coprime to the order ([[tech.bezout-on-exponents]]). The finite case is [[grp.linear.false-psl-equals-pgl]] together with [[grp.linear.false-centre-of-sl-has-order-n]], and the real and complex cases are [[grp.linear.eg-real-and-complex-projective-groups]].
+**Where else.** The power map $x \mapsto x^k$ on a finite group is a bijection when $k$ is coprime to the order, and there [[tech.bezout-on-exponents]] gives its inverse map directly, without the count. The finite case is [[grp.linear.false-psl-equals-pgl]] together with [[grp.linear.false-centre-of-sl-has-order-n]], and the real and complex cases are [[grp.linear.eg-real-and-complex-projective-groups]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Prove that $PGL_2(\mathbb{F}_3) \cong S_4$ and $PSL_2(\mathbb{F}_3) \cong A_4$.
 
 <details>
@@ -690,7 +704,7 @@ By [[grp.linear.psl-inside-pgl]], $PSL_2(\mathbb{F}_3)$ is isomorphic to the sub
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** For $n \ge 2$ and a prime power $q$, let $d = \gcd(n, q - 1)$ and compare the three groups $SL_n(\mathbb{F}_q)$, $PGL_n(\mathbb{F}_q)$ and $PSL_n(\mathbb{F}_q) \times C_d$, which all have the same order.
 
 (a) List the pairs $(n, q)$ with $nq \le 12$ and find $d$ for each.
@@ -715,7 +729,7 @@ The three groups have the same order because $|PGL_n(\mathbb{F}_q)| = |SL_n(\mat
 
 *$PGL_n$ against the other two.* $Z(PGL_n(\mathbb{F}_q))$ is trivial ([[grp.linear.projective-groups-centreless]]). $Z(SL_n(\mathbb{F}_q))$ has order $d > 1$. The centre of $PSL_n(\mathbb{F}_q) \times C_d$ contains $\lbrace 1 \rbrace \times C_d$. An isomorphism preserves the centre, so $PGL_n(\mathbb{F}_q)$ is isomorphic to neither.
 
-*$SL_n$ against $PSL_n \times C_d$, for $n = 2$ and $q = 3, 5$.* $SL_2(\mathbb{F}_q)$ with $q$ odd has exactly one element of order $2$, namely $-I$: a matrix $g \ne \pm I$ with $g^2 = I$ has eigenvalues $1$ and $-1$, hence determinant $-1$. In $PSL_2(\mathbb{F}_q)$ the image $y$ of the matrix with rows $(0, -1)$ and $(1, 0)$ has order $2$, since that matrix squares to $-I$ and is not scalar. So $PSL_2(\mathbb{F}_q) \times C_2$ has at least three elements of order $2$: $(y, 1)$, $(1, c)$ and $(y, c)$.
+*$SL_n$ against $PSL_n \times C_d$, for $n = 2$ and $q = 3, 5$.* $SL_2(\mathbb{F}_q)$ with $q$ odd has exactly one element of order $2$, namely $-I$: a matrix $g \ne \pm I$ with $g^2 = I$ is not scalar (the only scalars $aI$ with $a^2 = 1$ are $\pm I$), so by the consequence of the Cayley–Hamilton identity used in [[grp.linear.false-sl-isomorphic-to-pgl]], $I = g^2 = -(\det g) I$, and $\det g = -1 \ne 1$. In $PSL_2(\mathbb{F}_q)$ the image $y$ of the matrix with rows $(0, -1)$ and $(1, 0)$ has order $2$, since that matrix squares to $-I$ and is not scalar. So $PSL_2(\mathbb{F}_q) \times C_2$ has at least three elements of order $2$: $(y, 1)$, $(1, c)$ and $(y, c)$.
 
 *$SL_n$ against $PSL_n \times C_d$, for $(3, 4)$ and $(4, 3)$.* Here $SL_n(\mathbb{F}_q)$ is perfect, that is, generated by its commutators $xyx^{-1}y^{-1}$ ([[grp.linear.sl-perfect]]). A homomorphism from a perfect group to an abelian group sends every commutator to the identity, hence sends everything to the identity. But $PSL_n(\mathbb{F}_q) \times C_d$ has the projection onto $C_d$, a surjective homomorphism onto a non-trivial abelian group. So it is not perfect, and not isomorphic to $SL_n(\mathbb{F}_q)$.
 
@@ -731,7 +745,7 @@ The three groups have the same order because $|PGL_n(\mathbb{F}_q)| = |SL_n(\mat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.centres-and-projective-groups.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $n \ge 2$, let $(n, q)$ be neither $(2, 2)$ nor $(2, 3)$, and let $d = \gcd(n, q - 1)$.
 
 (a) Show that every homomorphism from $PGL_n(\mathbb{F}_q)$ to an abelian group is trivial on $\pi(SL_n(\mathbb{F}_q))$.
@@ -751,7 +765,7 @@ Write $[x, y] = xyx^{-1}y^{-1}$ for the commutator of $x$ and $y$ ([[grp.solvabl
 
 By [[grp.linear.psl-inside-pgl]], $Q \cong \mathbb{F}_q^\ast/(\mathbb{F}_q^\ast)^n$, a quotient of the cyclic group $\mathbb{F}_q^\ast$, hence cyclic, of order $d$. Let $g$ generate $Q$. A homomorphism $Q \to C_m$ is determined by the image $x$ of $g$, which must satisfy $x^d = e$; conversely, for any $x \in C_m$ with $x^d = e$, the rule $g^k \mapsto x^k$ is well defined (if $g^k = g^l$ then $d$ divides $k - l$, so $x^k = x^l$) and is a homomorphism. The number of $x$ in the cyclic group $C_m$ with $x^d = e$ is $\gcd(d, m)$, by the count of Exercise 5(b) with $C_m$ in place of $\mathbb{F}_q^\ast$. So there are $\gcd(d, m)$ homomorphisms.
 
-(c) For $(n, q) = (2, 2)$, $d = \gcd(2, 1) = 1$, so the formula would give one homomorphism to $C_2$. But $PGL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$, since $\mathbb{F}_2^\ast$ is trivial, and $GL_2(\mathbb{F}_2)$ permutes the three non-zero vectors of $\mathbb{F}_2^2$, giving an isomorphism with $S_3$ ([[grp.linear.eg-gl2-f2-is-s3]]). The sign of a permutation is a homomorphism from $S_3$ onto a group of order $2$, not trivial. So there are at least two homomorphisms to $C_2$. The proof of (a) breaks because $SL_2(\mathbb{F}_2) \cong S_3$ is not perfect: its commutators all lie in $A_3$. For $(2, 3)$ the proof of (a) breaks in the same way; the count there needs the structure of $PGL_2(\mathbb{F}_3) \cong S_4$ from Exercise 14.
+(c) For $(n, q) = (2, 2)$, $d = \gcd(2, 1) = 1$, so the formula would give one homomorphism to $C_2$. But $PGL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$, since $\mathbb{F}_2^\ast$ is trivial, and $GL_2(\mathbb{F}_2)$ permutes the three non-zero vectors of $\mathbb{F}_2^2$, giving an isomorphism with $S_3$ ([[grp.linear.eg-gl2-f2-is-s3]]). The sign of a permutation is a homomorphism from $S_3$ onto a group of order $2$, not trivial. So there are at least two homomorphisms to $C_2$. The proof of (a) breaks because $SL_2(\mathbb{F}_2) \cong S_3$ is not perfect: its commutators all lie in $A_3$. For $(2, 3)$ the proof of (a) also breaks, since $SL_2(\mathbb{F}_3)$ is not perfect, but the conclusions of (a) and (b) still hold there; only $(2, 2)$ is an exception to the statement, while $(2, 3)$ is an exception only to the proof. Indeed, by Exercise 14, $PGL_2(\mathbb{F}_3) \cong S_4$ with $\pi(SL_2(\mathbb{F}_3))$ corresponding to $A_4$. Every $3$-cycle is a commutator in $S_4$, for instance $(1\,2\,3) = [(1\,2), (1\,3)]$, since $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3\,2)^2 = (1\,2\,3)$; so a homomorphism to an abelian group sends every $3$-cycle to the identity, and with it $A_4$, which the eight $3$-cycles generate (as Exercise 14 shows, a subgroup of $A_4$ containing them has order $12$). That is (a) for $(2, 3)$, and the proof of (b) then gives $\gcd(2, m) = \gcd(d, m)$ homomorphisms.
 
 **Techniques.** [[tech.factor-through-the-quotient]], [[tech.count-elements-by-order]].
 
@@ -767,7 +781,7 @@ By [[grp.linear.psl-inside-pgl]], $Q \cong \mathbb{F}_q^\ast/(\mathbb{F}_q^\ast)
 
 **[[tech.show-normal-as-a-kernel]] and [[tech.identify-a-quotient-by-a-surjection]].** Both are used in [[grp.linear.psl-inside-pgl.proof-determinant-modulo-nth-powers]]: $\pi(SL_n(F))$ is normal as the kernel of $\bar\delta$, and the quotient is named as $F^\ast/(F^\ast)^n$ because $\bar\delta$ is onto. The second is used again in Exercise 8, for $\mathbb{R}^\ast/(\mathbb{R}^\ast)^2$ and $\mathbb{Q}^\ast/(\mathbb{Q}^\ast)^2$. Where else: [[grp.linear.sl-normal-in-gl]], where the determinant does both jobs for $SL_n(F)$; [[grp.permutations.alternating-group]]; [[grp.homs.inner-automorphisms]].
 
-**[[tech.distinguish-by-an-invariant]]: compute something every isomorphism preserves.** Used in Exercises 3(f) and 15, with the centre, the number of elements of order $2$ and perfectness as invariants; the false statements [[grp.linear.false-sl-isomorphic-to-pgl]], [[grp.linear.false-sl-is-psl-times-centre]] and [[grp.linear.false-pgl-is-psl-times-cyclic]] use the same three. Where else: [[grp.linear.false-gl-isomorphic-to-sl-times-units]]; [[grp.classification.order-8]]; [[grp.linear.same-order-not-isomorphic]].
+**[[tech.distinguish-by-an-invariant]]: compute something every isomorphism preserves.** Used in Exercises 3(f) and 15, with the centre, the number of elements of order $2$ and perfectness as invariants; the false statements [[grp.linear.false-sl-isomorphic-to-pgl]], [[grp.linear.false-sl-is-psl-times-centre]] and [[grp.linear.false-pgl-is-psl-times-cyclic]] use the first two. Where else: [[grp.linear.false-gl-isomorphic-to-sl-times-units]]; [[grp.classification.order-8]]; [[grp.linear.same-order-not-isomorphic]].
 
 **[[tech.compare-sizes-to-force-equality]]: prove injective, let the count give bijective.** Used in Exercise 3(e) ($SL_2(\mathbb{F}_4) \to PGL_2(\mathbb{F}_4)$) and Exercise 13(c) (the power map on $F^\ast$). Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]].
 
@@ -777,11 +791,11 @@ By [[grp.linear.psl-inside-pgl]], $Q \cong \mathbb{F}_q^\ast/(\mathbb{F}_q^\ast)
 
 **[[tech.tabulate-and-guess]].** Used in Exercise 15, where the comparison of three groups is tabulated for $nq \le 12$ before a conjecture is made. Where else: [[grp.classification.order-up-to-15]].
 
-Exercises 1, 2, 4, 6, 7, 10, 11 and 12 use none of these techniques; each says so in its solution, with what it uses in their place. Two moves recur in this lesson that the registry does not record: comparing entries after multiplying by the elementary transvections (the lemma, Proof A of each of the two main theorems, Exercises 6, 7, 10 and 12), and recognising that a map with every non-zero vector as an eigenvector is scalar (the theorem on lines, Proof B of each main theorem, Exercises 4 and 9).
+Exercises 1, 2, 4, 6, 7, 10, 11 and 12 use none of these techniques; each says so in its solution, with what it uses in their place. Two moves recur in this lesson that the registry does not record: comparing entries after multiplying by the elementary transvections (the lemma, Proof A of each of the two main theorems, Exercises 6(a), 10 and 12; Exercises 6(b) and 7 compare entries in the same way after multiplying by permutation matrices and diagonal matrices instead), and recognising that a map with every non-zero vector as an eigenvector is scalar (the theorem on lines, Proof B of each main theorem, Exercises 4 and 9).
 
 ## Connections
 
-- **What the results use.** The lemma uses only matrix multiplication. The theorem on centres uses the lemma (Proof A) or the action on lines (Proof B), and for the count over $\mathbb{F}_q$ the cyclicity of $\mathbb{F}_q^\ast$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]). The comparison of $PSL_n$ with $PGL_n$ uses the determinant as a surjective homomorphism ([[grp.linear.sl-normal-in-gl]]), the universal property of a quotient and the first isomorphism theorem ([[grp.homs.first-isomorphism]]). The kernel of the action on lines is read with [[grp.actions.kernel-of-action]].
+- **What the results use.** The lemma uses only matrix multiplication and, for its consequence about $SL_n(F)$, the determinant of a triangular matrix. The theorem on centres uses the lemma (Proof A) or the action on lines (Proof B), and for the count over $\mathbb{F}_q$ the cyclicity of $\mathbb{F}_q^\ast$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]). The comparison of $PSL_n$ with $PGL_n$ uses the determinant as a surjective homomorphism ([[grp.linear.sl-normal-in-gl]]), the universal property of a quotient and the first isomorphism theorem ([[grp.homs.first-isomorphism]]). The kernel of the action on lines is read with [[grp.actions.kernel-of-action]].
 - **The same idea as.** [[grp.linear.psl-inside-pgl]] is [[grp.linear.sl-normal-in-gl]] taken modulo the scalars: $GL_n(F)/SL_n(F) \cong F^\ast$ there, and $PGL_n(F)/\pi(SL_n(F)) \cong F^\ast/(F^\ast)^n$ here, the $n$-th powers being the determinants of the scalars that were divided out.
 - **What specialises what.** With the centres found here, $\mathrm{Inn}(G) \cong G/Z(G)$ ([[grp.homs.inner-automorphisms]]) reads $\mathrm{Inn}(GL_n(F)) \cong PGL_n(F)$ and $\mathrm{Inn}(SL_n(F)) \cong PSL_n(F)$ ([[grp.linear.eg-inner-automorphisms-of-gl]]).
 - **What uses them.** The faithful action of $PGL_2(\mathbb{F}_q)$ on the $q + 1$ points of the projective line identifies the small projective groups with $S_3$, $S_4$ and $A_5$ ([[grp.linear.small-projective-groups-by-the-line]]); it needs [[grp.linear.kernel-on-lines]]. Simplicity is claimed for $PSL_n(F)$, not for $SL_n(F)$ ([[grp.linear.psl-simple]]): the centre of $SL_n(F)$ is a normal subgroup, non-trivial whenever $F$ has an $n$-th root of $1$ other than $1$, and the definition in [[grp.linear.projective-groups]] divides it out.
@@ -791,15 +805,42 @@ Exercises 1, 2, 4, 6, 7, 10, 11 and 12 use none of these techniques; each says s
 
 ## Check record
 
-**Attack.** No attack has yet been made: no second agent has re-derived the proofs and solutions of this lesson or tried to break them. No unit is marked `attacked`, and none is disputed. The front matter records zero objections for that reason only.
+**Attack.** On 5 December 2026 one attacker, given only this file, read the whole lesson: it re-derived every proof and every solution by hand, and recomputed the concrete claims with exact arithmetic over $\mathbb{F}_2, \dots, \mathbb{F}_{11}$, $\mathbb{F}_4$, $\mathbb{F}_8$ and $\mathbb{F}_9$, and symbolically where a claim was general. It found no false mathematical statement in a theorem, proof, example or solution. It raised 22 objections: 3 errors, 2 gaps, 8 unclear, 9 nits. All three errors were false descriptions in the sections "Techniques in this lesson" and "Connections". All 22 objections were accepted and fixed. None is open and no unit is disputed.
 
-**Script.** `checks/centres_and_projective_groups.py` uses exact arithmetic: integers modulo $p$ for prime fields, and $\mathbb{F}_4$, $\mathbb{F}_8$, $\mathbb{F}_9$ built as in the cluster's conventions, with their tables tested for distributivity and associativity. Projective groups are modelled as permutation groups on the points of $P^{n-1}(\mathbb{F}_q)$, generated by the images of all $E_{ij}(c)$ and, for $PGL_n$, all $\mathrm{diag}(c, 1, \dots, 1)$; since the scalars act as the identity, an image of order $|GL_n(\mathbb{F}_q)|/(q - 1)$ (or $|SL_n(\mathbb{F}_q)|/d$) confirms at once that the generators generate and that the kernel is exactly the scalars. The script runs in a few seconds and asserts, unit by unit:
+**The objections, and what was done about each.**
 
-- [[grp.linear.pair-centres-of-sl2-f3-and-sl3-f3]]: the four products $Au$, $uA$, $Al$, $lA$ for all $81$ matrices $A$ over $\mathbb{F}_3$; that the elements of $SL_2(\mathbb{F}_3)$ commuting with $u$ and $l$, and its centre found by brute force, are $I$ and $2I$; that $a^3 = a$ in $\mathbb{F}_3$; that $|SL_3(\mathbb{F}_3)| = 5616$, that the six $E_{ij}(1)$ generate it and that only $I$ commutes with all six; the square roots of $1$ in $\mathbb{F}_5$ and the cube roots of $1$ in $\mathbb{F}_7$; and the quotient order $12$.
+1. [[grp.linear.false-sl-isomorphic-to-pgl]], gap. The counts of $12$ matrices with $g^2 = I$, $g \ne \pm I$, and $6$ with $g^2 = -I$, and their description by trace and determinant, were asserted without derivation and needed the Cayley–Hamilton identity, which was not among the facts taken as known. The unit now states the consequence of Cayley–Hamilton it uses (a non-scalar $g$ with $g^2$ scalar has trace $0$ and $g^2 = -(\det g) I$), uses it for the single element of order $2$ of $SL_2(\mathbb{F}_3)$ as well, and counts the trace-$0$ matrices with $a^2 + bc = 1$ ($2 + 5 + 5$) and $a^2 + bc = 2$ ($2 + 2 + 2$). The identity is added to the facts taken as known; the script asserts the counts and the description.
+2. [[x.grp.linear.centres-and-projective-groups.05]], gap. In part (b), which says "prove it", the step from "$m$ divides $jn$" to "$m/\gcd(n, m)$ divides $j$" had no warrant. Added: divide by $\gcd(n, m)$ and use that the two quotients are coprime, as in Proof A of [[grp.linear.centre-of-gl]].
+3. [[x.grp.linear.centres-and-projective-groups.12]], unclear. Line C depended only on A, so A, C, B, D, E, F was as valid as the stated answer. Line C now names the equation of line B, so it must follow B; the solution derives the order from the references between lines. The answer is unchanged.
+4. [[x.grp.linear.centres-and-projective-groups.12]], unclear. The solution called line G false for $|F| \ge 3$, but its conclusion is true (by F, $A$ is scalar); what fails is its inference, and over $\mathbb{F}_2$ even the inference is valid. The solution now says exactly this.
+5. [[x.grp.linear.centres-and-projective-groups.16]], unclear. Part (c) suggested that the answer to (b) might fail for $(2, 3)$; it does not. The solution now says that $(2, 3)$ is an exception to the proof only, and proves (a) there: every $3$-cycle is a commutator in $S_4$, and the $3$-cycles generate $A_4$, the image of $SL_2(\mathbb{F}_3)$ by Exercise 14. The script asserts that the derived subgroup of $PGL_2(\mathbb{F}_3)$ is that image, and the commutator identity.
+6. [[grp.linear.psl-inside-pgl]], unclear. "It is isomorphic to a subgroup, not a subset" did not say what was meant. Statement 1 now says that the elements of $PSL_n(F)$ are cosets of $Z(SL_n(F))$, not of $Z$, so it is not a subset of $PGL_n(F)$, and is identified with the subgroup $\pi(SL_n(F))$.
+7. This record, the paragraph "Script", unclear. It said that an image of the right order confirms that the generators generate; it confirms only that their images generate the projective group (and that the kernel on points is exactly the scalars). Corrected below.
+8. [[x.grp.linear.centres-and-projective-groups.04]], [[x.grp.linear.centres-and-projective-groups.05]] and [[x.grp.linear.centres-and-projective-groups.13]], unclear. Each was marked `rule` but has a part that a person must read (the reason in Exercise 4, the proof in 5(b), the argument in 13(c)), and Exercise 13 and the equation of Exercise 4 have many correct answers. Each is now marked `judged` and has a **Marking.** paragraph saying which parts a rule can mark, that the rule in Exercise 13 tests the stated properties, and which equivalent forms are accepted in Exercises 4 and 5.
+9. [[x.grp.linear.centres-and-projective-groups.05]], unclear. In $\mathbb{F}_8$, the step $a = a^8 \cdot a^{-7} = (a^4)^2$ dropped a factor. Now $a = a^8 \cdot (a^7)^{-1} = a^8 = (a^4)^2 = 1$.
+10. The paragraph comparing the two proofs of [[grp.linear.centre-of-gl]], nit. Proof A does not work "word for word" over a commutative ring. Now: for statements 1 and 2, with "non-zero" replaced by "a unit" and $F^\ast$ by the units; statement 3 has no analogue.
+11. The opening paragraph, nit. Facts used were missing from the list taken as known: the characteristic polynomial of a triangular matrix, and Cayley–Hamilton for $2 \times 2$ matrices. Both are added, with the linearity of the determinant in a row (see 17). The minimal polynomial is no longer used.
+12. [[grp.linear.false-sl-is-psl-times-centre]] and [[x.grp.linear.centres-and-projective-groups.16]], nit. Cauchy's theorem and three units cited in Exercise 16 were not in `assumes`. The citation of Cauchy's theorem is replaced by the pairing argument ($x$ with $x^{-1}$) for a group of even order; [[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]] and [[grp.linear.eg-gl2-f2-is-s3]] are added to `assumes`, each with its reason.
+13. "Techniques in this lesson", the entry for [[tech.distinguish-by-an-invariant]], error. It said that the false statements use the same three invariants; none uses perfectness. Now "the first two".
+14. "Techniques in this lesson", the closing paragraph, error. Exercise 7 was listed among the uses of comparing entries after multiplying by elementary transvections, but it multiplies by diagonal and permutation matrices. Now Exercises 6(a), 10 and 12 are listed, and 6(b) and 7 are named as the same comparison after multiplying by permutation and diagonal matrices.
+15. [[x.grp.linear.centres-and-projective-groups.01]], nit. "Where else" placed $PSL_2(\mathbb{F}_7)$ in the table of Exercise 1. It now points to [[grp.linear.eg-orders-of-small-projective-groups]] for it.
+16. [[x.grp.linear.centres-and-projective-groups.05]], nit. The statement asks for elements of $\mathbb{F}_9$ as $x + yi$ with $x, y \in \mathbb{F}_3$, but the answers used $-1$ and $-i$. Now $1, 2, i, 2i$ and $I, 2I, iI, 2iI$; the marking accepts the other forms.
+17. [[x.grp.linear.centres-and-projective-groups.06]], nit. Taking out the factor $a + nb$ uses that the determinant is linear in a row, which was not cited. Added.
+18. [[x.grp.linear.centres-and-projective-groups.13]], nit. "Where else" tied the equivalence of injective and surjective to [[tech.bezout-on-exponents]], which gives an inverse map instead. Reworded: when $k$ is coprime to the order, that technique gives the inverse of $x \mapsto x^k$ directly, without the count.
+19. Front matter, the `assumes` entry for [[grp.actions.kernel-of-action]], nit. It said Proof B of the centrelessness theorem uses the faithful action; it uses [[grp.linear.kernel-on-lines]]. The reason now names the proof of that theorem and Exercise 14.
+20. This record, Exercise 3, nit. The record did not say how parts (a), (c) and (e) are checked. The paragraph below now lists every part.
+21. "Connections", the item "What the results use", error. It said the lemma uses only matrix multiplication; its consequence about $SL_n(F)$ also uses the determinant of a triangular matrix. Corrected.
+22. [[x.grp.linear.centres-and-projective-groups.06]] and [[x.grp.linear.centres-and-projective-groups.07]], unclear. The two "Where else" lines described [[x.grp.linear.gl-and-sl.06]] differently. That exercise finds the centraliser of one diagonal matrix with pairwise distinct entries, which is $T_n(F)$; both lines now say so.
+
+**Changed after the attack.** The text of thirteen units changed: [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line]] (the paragraph comparing the two proofs, which closes that unit), [[grp.linear.false-sl-isomorphic-to-pgl]], [[grp.linear.false-sl-is-psl-times-centre]] and Exercises 1, 4, 5, 6, 7, 12, 13, 15 and 16 (in Exercises 4, 5 and 13 also the marker; in Exercise 15 the argument for the single element of order $2$ now uses the Cayley–Hamilton identity, to match item 11); so did the opening paragraph, the front matter, the sections "Techniques in this lesson" and "Connections", and this record. Every other unit changed only its `check` marker. These changes have not yet been attacked again.
+
+**Script.** `checks/centres_and_projective_groups.py` uses exact arithmetic: integers modulo $p$ for prime fields, and $\mathbb{F}_4$, $\mathbb{F}_8$, $\mathbb{F}_9$ built as in the cluster's conventions, with their tables tested for distributivity and associativity. Projective groups are modelled as permutation groups on the points of $P^{n-1}(\mathbb{F}_q)$, generated by the images of all $E_{ij}(c)$ and, for $PGL_n$, all $\mathrm{diag}(c, 1, \dots, 1)$; since the scalars act as the identity, an image of order $|GL_n(\mathbb{F}_q)|/(q - 1)$ (or $|SL_n(\mathbb{F}_q)|/d$) confirms that the images of the generators generate the projective group and that the kernel of the action on points is exactly the scalars. It does not by itself show that the generators generate $GL_n(\mathbb{F}_q)$ or $SL_n(\mathbb{F}_q)$; where that is needed, it is shown by a separate closure computation. The script runs in a few seconds and asserts, unit by unit:
+
+- [[grp.linear.pair-centres-of-sl2-f3-and-sl3-f3]]: the four products $Au$, $uA$, $Al$, $lA$ for all $81$ matrices $A$ over $\mathbb{F}_3$; that the elements of $SL_2(\mathbb{F}_3)$ commuting with $u$ and $l$, and its centre found by brute force, are $I$ and $2I$; that $a^3 = a$ in $\mathbb{F}_3$; that $|SL_3(\mathbb{F}_3)| = 5616$, that the six $E_{ij}(1)$ generate it, that among all $3^9$ matrices over $\mathbb{F}_3$ those commuting with all six are exactly the $aI$, and that only $I$ among them lies in $SL_3(\mathbb{F}_3)$; the square roots of $1$ in $\mathbb{F}_5$ and the cube roots of $1$ in $\mathbb{F}_7$; and the quotient order $12$.
 - [[grp.linear.eg-centres-of-small-special-linear-groups]]: the number of $n$-th roots of $1$ in $\mathbb{F}_q$ for the six groups, equal to $\gcd(n, q - 1)$, and the listed roots in $\mathbb{F}_4$, $\mathbb{F}_5$, $\mathbb{F}_7$.
 - [[grp.linear.eg-orders-of-small-projective-groups]]: the orders of $PGL_2(\mathbb{F}_q)$ and $PSL_2(\mathbb{F}_q)$ for $q = 2, 3, 4, 5, 7, 8, 9, 11$, and of $PGL_3(\mathbb{F}_2)$ and $PSL_3(\mathbb{F}_2)$, as permutation groups.
-- The five false statements: the orders $12$ and $24$, the determinants $c^2 = 1$ of $s \cdot cI$ and that $\pi(\mathrm{diag}(2, 1))$ is not in the image of $SL_2(\mathbb{F}_3)$; the single element of order $2$ of $SL_2(\mathbb{F}_3)$, the nine of $PGL_2(\mathbb{F}_3)$ from the $12$ and $6$ matrices described, with their traces and determinants, and the trivial centre of $PGL_2(\mathbb{F}_3)$ by brute force; the matrix $y$, the three elements of order $2$ of $PSL_2(\mathbb{F}_3)$ and the seven of $PSL_2(\mathbb{F}_3) \times C_2$; the trivial centres of $SL_2(\mathbb{F}_2)$ and $SL_3(\mathbb{F}_3)$.
-- The answers to Exercises 1 and 3. In Exercise 1 the centres of $GL_n(\mathbb{F}_q)$ and $SL_n(\mathbb{F}_q)$ are found by brute force for every pair except $(3, 4)$, after a closure computation shows that the elementary transvections (with the matrices $\mathrm{diag}(c, 1, \dots, 1)$ for $GL_n$) generate the group; all the projective orders, including those for $(3, 4)$, are computed as permutation groups. In Exercise 3 the index claims (b) and (d) are computed as orders of permutation groups on $57$ and $156$ points, and the trivial centre of $PGL_2(\mathbb{F}_5)$ by testing commutation up to scalars with three generators.
+- The five false statements: the orders $12$ and $24$, the determinants $c^2 = 1$ of $s \cdot cI$ and that $\pi(\mathrm{diag}(2, 1))$ is not in the image of $SL_2(\mathbb{F}_3)$; the single element of order $2$ of $SL_2(\mathbb{F}_3)$, the nine of $PGL_2(\mathbb{F}_3)$ from the $12$ and $6$ matrices described, with their traces and determinants, and the trivial centre of $PGL_2(\mathbb{F}_3)$ by brute force; that the non-scalar matrices with scalar square are exactly the $18$ invertible matrices of trace $0$, and the counts $2 + 5 + 5$ and $2 + 2 + 2$ of the solutions of $a^2 + bc = 1$ and $a^2 + bc = 2$; the matrix $y$, the three elements of order $2$ of $PSL_2(\mathbb{F}_3)$ and the seven of $PSL_2(\mathbb{F}_3) \times C_2$; the trivial centres of $SL_2(\mathbb{F}_2)$ and $SL_3(\mathbb{F}_3)$.
+- The answers to Exercises 1 and 3. In Exercise 1 the centres of $GL_n(\mathbb{F}_q)$ and $SL_n(\mathbb{F}_q)$ are found by brute force for every pair except $(3, 4)$, after a closure computation shows that the elementary transvections (with the matrices $\mathrm{diag}(c, 1, \dots, 1)$ for $GL_n$) generate the group; all the projective orders, including those for $(3, 4)$, are computed as permutation groups. In Exercise 3: (a) the orders of $PGL_2(\mathbb{F}_8)$ and of the image of $SL_2(\mathbb{F}_8)$, both $504$, as permutation groups on $9$ points; (b) and (d) the indices $3$ and $4$, as orders of permutation groups on $57$ and $156$ points; (c) that $1$ is the only cube root of $1$ in $\mathbb{F}_5$; (e) that $SL_2(\mathbb{F}_4)$ has $60$ elements, of which only $I$ is scalar, and that $PGL_2(\mathbb{F}_4)$ has order $60$; (f) that the matrices of $SL_2(\mathbb{F}_5)$ commuting with $E_{12}(1)$ and $E_{21}(1)$ are $I$ and $4I$, and that $PGL_2(\mathbb{F}_5)$ has trivial centre, by testing commutation up to scalars with three generators of $GL_2(\mathbb{F}_5)$ (a closure computation shows that they generate it).
 - [[grp.linear.centraliser-of-elementary-matrices]]: symbolically, for $n = 2, 3, 4, 5$, that the entries of $Ae_{ij} - e_{ij}A$ are exactly $0$, $a_{ki}$, $-a_{jl}$ and $a_{ii} - a_{jj}$ in the positions the proof says, so that the conditions force every off-diagonal entry to vanish and every diagonal entry to agree over any field. This does not earn the mark `script`, which is for concrete claims.
 
-It also asserts instances only, which do not earn the mark `script`: for Exercise 5, the lists in (a) for $\mathbb{F}_{13}$, $\mathbb{F}_9$, $\mathbb{F}_7$, $\mathbb{F}_8$ and the four elements of (c), against the formula of (b); for Exercise 7, the witnesses over $\mathbb{F}_2$ and $\mathbb{F}_3$, and the positive statement for $(n, q) = (3, 3), (2, 3), (2, 4)$ by brute force; for [[grp.linear.eg-diagonal-matrices-not-central]], the two products over $\mathbb{F}_3$ and that $T_2(\mathbb{F}_2)$ is trivial; for [[grp.linear.eg-inner-automorphisms-of-gl]], that $GL_2(\mathbb{F}_3)$ induces $24$ distinct conjugations on itself and on $SL_2(\mathbb{F}_3)$, of which $SL_2(\mathbb{F}_3)$ induces $12$; for Exercise 6, the centraliser of $E_{12}(1)$ in $GL_2(\mathbb{F}_q)$ for $q \le 5$, the centraliser of the permutation matrices for $(n, q) = (2, 2), (2, 3), (2, 4), (2, 5), (3, 2), (3, 3)$, matched against the matrices $aI + bJ$, and the determinant formula symbolically for $n \le 5$; for Exercise 10, the centres of $B_2(\mathbb{F}_2)$, $B_3(\mathbb{F}_2)$, and of $B_n(\mathbb{F}_q)$ for $(n, q) = (2, 3), (3, 3), (2, 4), (2, 5)$; for Exercise 14, that the image of $SL_2(\mathbb{F}_3)$ on the four points has order $12$ and consists of even permutations; for Exercise 15, the list of pairs and of those with $d > 1$, the element orders $1, 2, 3, 4, 6$ of $SL_2(\mathbb{F}_3)$, the single element of order $2$ of $SL_2(\mathbb{F}_5)$ and the matrix squaring to $-I$ over $\mathbb{F}_5$; for Exercise 16, that $PGL_2(\mathbb{F}_2)$ has order $6$ and acts by some odd permutation.
+It also asserts instances only, which do not earn the mark `script`: for Exercise 5, the lists in (a) for $\mathbb{F}_{13}$, $\mathbb{F}_9$ (as $1, 2, i, 2i$), $\mathbb{F}_7$, $\mathbb{F}_8$ and the four elements of (c), against the formula of (b); for Exercise 7, the witnesses over $\mathbb{F}_2$ and $\mathbb{F}_3$, and the positive statement for $(n, q) = (3, 3), (2, 3), (2, 4)$ by brute force; for [[grp.linear.eg-diagonal-matrices-not-central]], the two products over $\mathbb{F}_3$ and that $T_2(\mathbb{F}_2)$ is trivial; for [[grp.linear.eg-inner-automorphisms-of-gl]], that $GL_2(\mathbb{F}_3)$ induces $24$ distinct conjugations on itself and on $SL_2(\mathbb{F}_3)$, of which $SL_2(\mathbb{F}_3)$ induces $12$; for Exercise 6, the centraliser of $E_{12}(1)$ in $GL_2(\mathbb{F}_q)$ for $q \le 5$, the centraliser of the permutation matrices for $(n, q) = (2, 2), (2, 3), (2, 4), (2, 5), (3, 2), (3, 3)$, matched against the matrices $aI + bJ$, and the determinant formula symbolically for $n \le 5$; for Exercise 10, the centres of $B_2(\mathbb{F}_2)$, $B_3(\mathbb{F}_2)$, and of $B_n(\mathbb{F}_q)$ for $(n, q) = (2, 3), (3, 3), (2, 4), (2, 5)$; for Exercise 14, that the image of $SL_2(\mathbb{F}_3)$ on the four points has order $12$ and consists of even permutations; for Exercise 15, the list of pairs and of those with $d > 1$, the element orders $1, 2, 3, 4, 6$ of $SL_2(\mathbb{F}_3)$, the single element of order $2$ of $SL_2(\mathbb{F}_5)$ and the matrix squaring to $-I$ over $\mathbb{F}_5$; for Exercise 16, that $PGL_2(\mathbb{F}_2)$ has order $6$ and acts by some odd permutation, that the derived subgroup of $PGL_2(\mathbb{F}_3)$, as a permutation group on four points, is the image of $SL_2(\mathbb{F}_3)$, and that $(1\,2\,3) = [(1\,2), (1\,3)]$ in $S_4$.

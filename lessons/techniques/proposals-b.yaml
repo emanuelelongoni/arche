@@ -18,6 +18,12 @@ techniques:
     move: "When two choices (two bases, two decompositions, two factorisations) cannot be related by a formula, show that each gives the same value as a quantity defined without any choice: |F/2F| for the rank of a free abelian group, the number of solutions of 2x = 0 for the number of even cyclic factors, n minus the number of cycles for the sign."
     instances: [grp.abelian.rank-well-defined, grp.permutations.sign, tech.check-well-definedness.eg-rank]
     near: [tech.check-well-definedness, tech.track-a-parity-invariant]
+  - id: tech.transitive-subgroup-factorises
+    name: A transitive subgroup supplements every point stabiliser
+    move: "If a subgroup K of G is transitive on a set X that G permutes, then G = K G_x for every point x; normality of K is not needed."
+    instances: [grp.actions.transitive-subgroup-factorisation, grp.sylow.frattini-argument, lesson.tech.apply-dedekind-modular-law]
+    near: [tech.frattini-argument, tech.apply-dedekind-modular-law]
+    note: "The registry folds this into tech.frattini-argument, whose move is phrased for a normal subgroup; the lesson on apply-dedekind-modular-law uses it for a non-normal transitive subgroup in Problem 2 and Exercise 4. Proposed either as its own technique or as a widening of the Frattini entry."
 cross_cluster_proofs: []
 cross_links: []
 disputed: []

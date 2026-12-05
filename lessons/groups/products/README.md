@@ -27,7 +27,7 @@ Test lessons for the cluster `grp.products`, written by one cluster session from
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01 direct-product | 18 | not yet attacked | | |
+| 01 direct-product | 18 | 38 (two rounds) | 0 | none |
 | 02 internal-direct-product | 20 | 21 (two rounds) | 0 | none |
 | 03 crt | not written | | | |
 | 04 homs-and-automorphisms-of-products | not written | | | |

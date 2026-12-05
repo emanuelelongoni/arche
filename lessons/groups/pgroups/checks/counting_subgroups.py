@@ -707,6 +707,9 @@ assert all(comm(x, E32.mul(y, y2)) == E32.mul(comm(x, y), comm(x, y2)) and
            comm(E32.mul(x, y), y2) == E32.mul(comm(x, y2), comm(y, y2))
            for x in E32.elements for y in E32.elements for y2 in E32.elements)
 assert not E32.is_abelian()
+# G is not abelian because [r, s] = r^2 in D_4 (s r^-1 s^-1 = r), so the images of (r, e) and (s, e) have commutator z
+assert D4.m(s, D4.inv(r), D4.inv(s)) == r and D4.m(r, s, D4.inv(r), D4.inv(s)) == r2
+assert comm(canon((r, e4)), canon((s, e4))) == canon((r2, e4)) == zE
 for G in order16:
     assert sum(1 for H in subgroups_of_order(G, 8) if is_abelian_set(G, H)) % 2 == 1, G.name
 done("x.grp.pgroups.counting-subgroups.10")
@@ -792,4 +795,9 @@ for G, ps in ((S3, (2, 3)), (S4, (2, 3)), (A4, (2, 3)), (dihedral(5)[0], (2, 5))
 for G in order8 + order16 + order27:
     p = p_of(len(G))
     assert solutions(G, p) % p == 0
+# --- grp.pgroups.counting-subgroups, the remark on S_3 (an instance; the unit is not marked script) ---
+maxS3 = S3.maximal_subgroups()
+assert sorted(6 // len(M) for M in maxS3) == [2, 3, 3, 3]
+assert frozenset.intersection(*maxS3) == frozenset([S3.e]) and len(S3_2) == 3 and len(S3_2) % 2 == 1
+instances("grp.pgroups.counting-subgroups", "the remark: maximal subgroups of S_3 of index 2 and 3, Phi(S_3) = e, three subgroups of order 2")
 instances("grp.pgroups.counting-elements-of-order-p", "on S_3, S_4, A_4, D_5, D_6 and the p-groups of order 8, 16, 27")

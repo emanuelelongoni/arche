@@ -30,7 +30,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 04-poset.md | 17 | 37 | 0 | 0 | three rounds, all answered |
 | 05-order-isomorphism.md | 17 | 16 | 0 | 0 | three rounds, all answered |
 | 06-chains-and-antichains.md | 18 | 14 | 0 | 0 | two rounds, all answered |
-| 07-zorn.md | 16 | 7 | 0 | 0 | first attack answered; second attack running |
+| 07-zorn.md | 16 | 12 | 0 | 0 | two rounds, all answered |
 | 08-zorn-equivalents.md | not written | | | | |
 | 09-lattice.md | not written | | | | |
 | 10-closure-operator.md | not written | | | | |

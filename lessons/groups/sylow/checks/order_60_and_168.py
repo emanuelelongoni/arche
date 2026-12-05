@@ -259,6 +259,12 @@ types = {}
 for g in range(60):
     types.setdefault(A5.ord[g], set()).add(cycle_type(hom6[g]))
 assert types == {1: {(1,) * 6}, 2: {(2, 2, 1, 1)}, 3: {(3, 3)}, 5: {(5, 1)}}
+# the stabiliser of V_5 is its normaliser, the even permutations of 1..4, of order 12 and index 5
+assert A5.normaliser(V[4]) == frozenset(g for g in range(60) if A5.els[g][4] == 4)
+assert len(A5.normaliser(V[4])) == 12 and 60 // 12 == 5
+# s = (1 2)(3 4) sends (1 2 3 4 5) to (2 1 4 3 5), whose inverse is (1 2 5 3 4), in subgroup 534
+assert A5.t[A5.t[s2][c5]][A5.inv[s2]] == P([[1, 0, 3, 2, 4]])
+assert A5.inv[P([[1, 0, 3, 2, 4]])] == P([[0, 1, 4, 2, 3]]) and labels[4] == (4, 2, 3)
 done("grp.sylow.pair-sylow-2-and-sylow-5-in-a5")
 
 # --- grp.sylow.order-60-several-sylow-5 ------------------------------------------------
@@ -370,6 +376,16 @@ assert {len(GL.normaliser(Q)) for Q in GL.sylow(3)} == {6}
 assert {len(GL.normaliser(Q)) for Q in GL.sylow(2)} == {8}
 assert GL.simple()
 assert all(sign(x) == 1 for x in GL.els)  # even on the eight points 0..7, and on 1..7
+
+
+def det3(M):
+    return (M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+            + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0])) % 2
+
+
+assert all(det3(M) == 1 for M in mats)  # every determinant is 1
+assert [M for M in mats if M in (((1, 0, 0), (0, 1, 0), (0, 0, 1)), ((0, 0, 0), (0, 0, 0), (0, 0, 0)))] == [((1, 0, 0), (0, 1, 0), (0, 0, 1))]
+assert 7 * 6 * 4 == 168 and 1 * 3 * 7 == 21
 # the matrices A (x -> alpha x) and B (x -> x^2) on F_8 = F_2[alpha], alpha^3 = alpha + 1
 A = ((0, 0, 1), (1, 0, 1), (0, 1, 0))  # e1 -> e2, e2 -> e3, e3 -> e1 + e2
 B = ((1, 0, 0), (0, 0, 1), (0, 1, 1))  # e1 -> e1, e2 -> e3, e3 -> e2 + e3
@@ -407,6 +423,8 @@ for G in (C60, A4C5, D30):
     assert G.census() != A5.census()
 assert C60.census()[60] == 16 and 4 not in A5.census()
 assert all(max(G.ord) >= 10 for G in (C60, A4C5, D30)) and max(A5.ord) == 5
+assert set(A5.census()) == {1, 2, 3, 5} and 15 in A4C5.census() and 30 in D30.census()
+assert set(A4C5.census()) == {1, 2, 3, 5, 10, 15} and set(D30.census()) == {1, 2, 3, 5, 6, 10, 15, 30}
 done("grp.sylow.false-order-60-means-a5")
 
 # --- grp.sylow.false-several-sylow-5-means-simple ---------------------------------------
@@ -468,7 +486,7 @@ done("grp.sylow.false-six-sylow-5-in-order-120")
 # --- exercises ----------------------------------------------------------------------
 # 01: counting in order 60 with n_5 = 6 and n_3 = 10
 assert 6 * 4 == 24 and 60 - 24 == 36 and 10 * 2 == 20 and 60 - 24 - 20 == 16 and 1 + 5 * 3 == 16
-done("x.grp.sylow.order-60-and-168.01")
+done("x.grp.sylow.order-60-and-168.01", "(arithmetic only)")
 # 02: verdicts; A_5 has no normal subgroup of order 3 or 5, while A_4 x C_5 has one of order 5
 assert A5.simple() and any(len(H) == 5 and A4C5.is_normal(H) for H in A4C5.sylow(5))
 done("x.grp.sylow.order-60-and-168.02")
@@ -485,6 +503,18 @@ assert all(sum(1 for Q in Syl5 if x in A5.normaliser(Q)) == 1 for x in range(60)
 done("x.grp.sylow.order-60-and-168.03")
 # 04: D_30 has fifteen Sylow 2-subgroups
 assert D30.n_p(2) == 15 and D30.n_p(3) == 1 and len(D30.centre()) == 2 and C60.n_p(2) == C60.n_p(3) == 1
+assert allowed(60, 2) == [1, 3, 5, 15] and A5.n_p(2) == 5
+# the subgroups {e, r^15, s r^k, s r^(k+15)} for k = 0..14 are the fifteen Sylow 2-subgroups of D_30
+d = D30.idx
+assert {frozenset([d[(0, 0)], d[(15, 0)], d[(k, 1)], d[((k + 15) % 30, 1)]]) for k in range(15)} == D30.sylow(2)
+# S_3 x C_10 has n_2 = 3: the subgroups {e, t, z, tz}, t a transposition of S_3, z of order 2 in C_10
+S3 = perm_group([perm([[0, 1, 2]], 3), perm([[0, 1]], 3)], "S3")
+S3C10 = direct(S3, cyclic(10))
+assert S3C10.n == 60 and S3C10.n_p(2) == 3
+transp = [i for i in range(6) if S3.ord[i] == 2]
+z = S3C10.idx[(S3.e, 5)]
+expect = {frozenset([S3C10.e, z, S3C10.idx[(t_, 0)], S3C10.idx[(t_, 5)]]) for t_ in transp}
+assert len(transp) == 3 and expect == S3C10.sylow(2)
 done("x.grp.sylow.order-60-and-168.04")
 # 05: with a normal Sylow 5-subgroup, n_3 is 1 or 4; A_4 x C_5 has 4, A_5 has 10
 assert A4C5.n_p(3) == 4 and A5.n_p(3) == 10 and [d for d in divisors(60) if 60 % d == 0 and d % 15 == 0]
@@ -498,10 +528,13 @@ assert {lcm_ for lcm_ in (__import__("functools").reduce(lcm, p, 1) for p in par
 assert sign(perm([[0, 1], [2, 3, 4]], 5)) == -1
 done("x.grp.sylow.order-60-and-168.06")
 # 07: SL_2(F_5): kernel {I, -I} of order 2 (asserted above), normaliser of order 20
-done("x.grp.sylow.order-60-and-168.07")
+done("x.grp.sylow.order-60-and-168.07", "(the instance SL_2(F_5))")
+# 08: no permutation of eight points has order 21 (above); a cycle of length 14 or 21 does not fit
+assert 14 > 8 and 21 > 8 and 7 + 3 == 10 > 8 and 21 not in orders_s8
+done("x.grp.sylow.order-60-and-168.08", "(arithmetic of line E)")
 # 09: counting in the n_2 = 15 branch
 assert 15 * 3 + 6 * 4 == 69 and 45 + 24 + 1 == 70 > 60
-done("x.grp.sylow.order-60-and-168.09")
+done("x.grp.sylow.order-60-and-168.09", "(arithmetic only)")
 # 10: the subgroups of order 12 of A_5 are the five normalisers N(V_i), each isomorphic to A_4
 assert A5.subgroups_of_order(12) == {A5.normaliser(Vi) for Vi in V}
 for Hs in A5.subgroups_of_order(12):
@@ -550,9 +583,43 @@ assert sorted(len(c) for c in classes) == [6, 6]
 fixers = [c for c in classes if all(any(all(A6.els[h][i] == i for h in Hs) for i in range(6)) for Hs in c)]
 assert len(fixers) == 1 and K in [Hs for c in classes if c is not fixers[0] for Hs in c]
 assert all(A6.normaliser(Hs) == Hs for Hs in sub60)
+# (a), (b): every subgroup of order 60 is simple with the census of A_5; the point stabilisers H_i
+H6 = [frozenset(g for g in range(360) if A6.els[g][i] == i) for i in range(6)]
+assert all(len(Hi) == 60 for Hi in H6) and set(H6) == fixers[0]
+assert all(any(A6.els[x][i] != i for x in K) for i in range(6))  # K moves every point
+for Hs in sub60:
+    sub = Group([A6.els[h] for h in sorted(Hs)], mul, "J")
+    assert sub.census() == A5.census() and sub.simple()
+# (c) orbits: each J fixes a point (orbits 5 + 1) or is transitive with point stabilisers of order 10
+for Hs in sub60:
+    orbit_sizes = sorted(len({A6.els[h][i] for h in Hs}) for i in range(6))
+    assert orbit_sizes in ([1, 5, 5, 5, 5, 5], [6] * 6)
+    if orbit_sizes == [6] * 6:
+        assert all(len([h for h in Hs if A6.els[h][i] == i]) == 10 for i in range(6))
+# (c) in A_5 the subgroups of order 10 are the six normalisers of Sylow 5-subgroups, all conjugate
+sub10 = A5.subgroups_of_order(10)
+assert sub10 == {A5.normaliser(Q) for Q in Syl5} and len(sub10) == 6
+assert {A5.conj(g, A5.normaliser(Syl5[0])) for g in range(60)} == sub10
+# (c) tau = image of (1 2) under S_5 on the six subgroups, numbered as in the opening pair
+S5syl = [S5.gen([S5.idx[perm([[0, 1, a, b, c]], 5)]]) for a, b, c in labels]
+assert set(S5syl) == S5.sylow(5)
+Phi = action_hom(S5, S5syl, on_subgroups(S5))
+assert {Phi[S5.idx[A5.els[g]]] for g in range(60)} == set(hom6)  # restricted to A_5 the image is K
+assert len(set(Phi)) == 120 and len({x[0] for x in Phi}) == 6 and 720 // 120 == 6  # transitive, index 6
+tau = Phi[S5.idx[perm([[0, 1]], 5)]]
+assert tau == perm([[0, 5], [1, 3], [2, 4]], 6) and sign(tau) == -1  # (1 6)(2 4)(3 5), odd
+assert all(labels[tau[k]] == labels[k][::-1] for k in range(6))  # abc -> cba
+assert frozenset(A6.idx[mul(mul(tau, A6.els[x]), tau)] for x in K) == K  # tau normalises K
+# so the S_6-class of K is its A_6-class, and each of the twelve is A_6-conjugate to H_6 or to K
+classK = {A6.conj(g, K) for g in range(360)}
+classH = {A6.conj(g, H6[5]) for g in range(360)}
+assert len(classK) == 6 and len(classH) == 6 and sub60 == classK | classH
+Kperm = {A6.els[x] for x in K}
+S6classK = {frozenset(mul(mul(s, x), tuple(s.index(i) for i in range(6))) for x in Kperm) for s in S6.els}
+assert S6classK == {frozenset(A6.els[x] for x in c) for c in classK}  # S_6-class of K = its A_6-class
 done("x.grp.sylow.order-60-and-168.16")
 # 17: A_5 on the five cosets of a subgroup of order 12: faithful, image A_5 (asserted above)
-done("x.grp.sylow.order-60-and-168.17")
+done("x.grp.sylow.order-60-and-168.17", "(the instance A_5 only)")
 # 18: in A_5 a Sylow 5-subgroup normalises no subgroup of order 3 or 4
 for Q in Syl5:
     for T in A5.sylow(3) | A5.sylow(2):

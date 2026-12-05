@@ -31,7 +31,7 @@ No blueprint for this cluster (`lessons/blueprint/grp.sylow.yaml`) was present w
 | 07-forcing-a-normal-sylow | 16 | 18 (two rounds) | 0 | 0 |
 | 08-counting-elements | 18 | 16 (two rounds) | 0 | 0 |
 | 09-no-simple-below-60 | 18 | 23 (two rounds) | 0 | 0 |
-| 10-order-60-and-168 | 18 | 0 (not yet attacked) | 0 | 0 |
+| 10-order-60-and-168 | 18 | 13 (round 1; round 2 pending) | 0 | 0 |
 
 ## Departures from a blueprint
 

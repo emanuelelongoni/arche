@@ -17,11 +17,18 @@ techniques:
       q-subgroup Q of the full q-power order of G, then N_G(P) lies in N_G(Q), so n_q(G) divides n_p(G).
       It finishes order 4095, where counting elements and factorials do not.
 cross_cluster_proofs:
+  - id: grp.permutations.a5-simple.proof-six-sylow-5-subgroups
+    of: grp.permutations.a5-simple
+    in: lessons/groups/sylow/10-order-60-and-168.md
+    note: A_5 has six Sylow 5-subgroups, so by grp.sylow.order-60-several-sylow-5 it is simple.
   - id: grp.classification.order-2p.proof-only-inversion-has-order-two
     of: grp.classification.order-2p
     in: lessons/groups/sylow/06-order-pq.md
     note: the case p = 2 of the classification of groups of order pq, written as a proof of the classification cluster's statement, as this cluster's plan says.
-cross_links: []
+cross_links:
+  - from: grp.sylow.order-60-several-sylow-5
+    to: grp.permutations.a5-simple
+    note: a group of order 60 with more than one Sylow 5-subgroup is simple; A_5 has six, so this re-proves the simplicity of A_5 by Sylow arithmetic alone.
 disputed: []
 requests:
   - what: >

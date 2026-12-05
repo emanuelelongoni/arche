@@ -34,6 +34,7 @@ Numbers are file numbers. The blueprint's sixteen lessons become eighteen: its `
 | 01 gl-and-sl | 16 | 37 (two rounds) | 0 | none |
 | 02 order-of-gl | 19 | 24 (two rounds) | 0 | none |
 | 03 centres-and-projective-groups | 16 | 35 (two rounds) | 0 | none |
+| 04 transvections | 17 | 27 (two rounds) | 0 | none |
 | 13 plane-isometries | 16 | 34 (two rounds) | 0 | none |
 
 ## Departures from the blueprint

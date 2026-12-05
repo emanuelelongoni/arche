@@ -248,43 +248,55 @@ d = D4.el
 R, S, E4 = d(r4), d(s4), D4.e
 R2, R3 = D4.m(R, R), D4.m(R, R, R)
 RS, R2S, R3S = D4.m(R, S), D4.m(R2, S), D4.m(R3, S)
+ALL4 = frozenset(range(8))
 ROT = frozenset([E4, R, R2, R3])
 KLEIN1 = frozenset([E4, R2, S, R2S])
 KLEIN2 = frozenset([E4, R2, RS, R3S])
 ZD4 = frozenset([E4, R2])
+TRIV4 = frozenset([E4])
 
 
-def d4_map(img_r, img_s):
+def d4_map(img_r, img_s, among=None):
     """The endomorphism of D4 with r -> img_r, s -> img_s, if there is one."""
-    for f in ends(D4):
+    for f in (ends(D4) if among is None else among):
         if f[R] == img_r and f[S] == img_s:
             return f
     return None
 
 
-# --- grp.homs.pair-rotations-and-cubes -----------------------------------------
-assert sorted(D4.order(x) for x in range(8)) == [1, 2, 2, 2, 2, 2, 4, 4]
-assert {x for x in range(8) if D4.order(x) == 4} == {R, R3}
-cyclic4 = [h for h in D4.subgroups() if len(h) == 4 and any(D4.order(x) == 4 for x in h)]
-assert cyclic4 == [ROT]
-assert len(auts(D4)) == 8 and all(image(f, ROT) == ROT for f in auts(D4))
-cubes = frozenset(x for x in range(6) if S3.power(x, 3) == S3.e)
-A3 = S3.gen([S3.el(cyc(3, (1, 2, 3)))])
-assert cubes == A3 and len(A3) == 3
-assert len(auts(S3)) == 6 and all(image(f, A3) == A3 for f in auts(S3))
-# the subgroups of order 2 are moved: in D4 the subgroup <s>, in S3 the subgroup <(1 2)>
-assert any(image(f, frozenset([E4, S])) != frozenset([E4, S]) for f in auts(D4))
-T12 = S3.gen([S3.el(cyc(3, (1, 2)))])
-assert any(image(f, T12) != T12 for f in auts(S3))
-done("grp.homs.pair-rotations-and-cubes")
+def sub(G, h):
+    """The subgroup h of G as a group in its own right."""
+    return Group(G.name + "-sub", sorted(h), lambda x, y: G.t[x][y], G.e)
 
-# --- grp.homs.centre-characteristic (the solution sets of x^m = e) ----------------
-# in D4 the solutions of x^2 = e are not a subgroup; in V4, C2 x C4 and Q8 they are
-sol2 = lambda G: frozenset(x for x in range(G.n) if G.power(x, 2) == G.e)
-assert len(sol2(D4)) == 6 and sol2(D4) not in D4.subgroups()
-assert sol2(C2C4) in C2C4.subgroups() and len(sol2(C2C4)) == 4
-assert sol2(Q8) == Q8.centre() and len(sol2(Q8)) == 2
-done("grp.homs.centre-characteristic")
+
+sol = lambda G, m: frozenset(x for x in range(G.n) if G.power(x, m) == G.e)
+squares = lambda G: frozenset(G.power(x, 2) for x in range(G.n))
+
+
+def power_subgroup(G, k):
+    return G.gen([G.power(x, k) for x in range(G.n)])
+
+
+s3 = S3.el
+T12, T13, T23 = s3(cyc(3, (1, 2))), s3(cyc(3, (1, 3))), s3(cyc(3, (2, 3)))
+C123 = s3(cyc(3, (1, 2, 3)))
+A3 = S3.gen([C123])
+
+# --- grp.homs.pair-rotations-and-cubes -----------------------------------------
+orders = {x: D4.order(x) for x in range(8)}
+assert orders[E4] == 1 and orders[R] == orders[R3] == 4 and orders[R2] == 2
+assert all(orders[x] == 2 for x in (S, RS, R2S, R3S))
+assert [h for h in D4.subgroups() if len(h) == 4 and any(D4.order(x) == 4 for x in h)] == [ROT]
+assert len(auts(D4)) == 8 and all(f[R] in (R, R3) and image(f, ROT) == ROT for f in auts(D4))
+tau = d4_map(R, RS, auts(D4))
+assert tau is not None
+assert image(tau, frozenset([E4, S])) == frozenset([E4, RS])
+assert image(tau, KLEIN1) == KLEIN2 and D4.is_normal(KLEIN1)
+assert sol(S3, 3) == A3 and A3 == frozenset([S3.e, C123, S3.m(C123, C123)])
+assert all(S3.power(t, 3) == t != S3.e for t in (T12, T13, T23))
+assert all(image(f, A3) <= A3 for f in auts(S3))
+assert S3.conj(T13, T12) == T23
+done("grp.homs.pair-rotations-and-cubes")
 
 # --- grp.homs.eg-six-small-groups ------------------------------------------------
 table = {}
@@ -293,49 +305,45 @@ for G in [V4, C[4], S3, D4, Q8, A4]:
     nor = [h for h in subs if G.is_normal(h)]
     ch = [h for h in subs if characteristic(G, h)]
     fi = [h for h in subs if fully_invariant(G, h)]
-    table[G.name] = (len(subs), len(nor), len(ch), len(fi), len(auts(G)), sorted(len(h) for h in ch))
-    # in each of these six groups the characteristic subgroups are fully invariant, except in D4
-    assert (ch == fi) == (G.name != "D4")
+    table[G.name] = (len(auts(G)), len(subs), len(nor), len(ch), len(fi), sorted(len(h) for h in ch))
 assert table == {
-    "V4": (5, 5, 2, 2, 6, [1, 4]),
-    "C4": (3, 3, 3, 3, 2, [1, 2, 4]),
-    "S3": (6, 3, 3, 3, 6, [1, 3, 6]),
-    "D4": (10, 6, 4, 3, 8, [1, 2, 4, 8]),
-    "Q8": (6, 6, 3, 3, 24, [1, 2, 8]),
-    "A4": (10, 3, 3, 3, 24, [1, 4, 12]),
+    "V4": (6, 5, 5, 2, 2, [1, 4]),
+    "C4": (2, 3, 3, 3, 3, [1, 2, 4]),
+    "S3": (6, 6, 3, 3, 3, [1, 3, 6]),
+    "D4": (8, 10, 6, 4, 3, [1, 2, 4, 8]),
+    "Q8": (24, 6, 6, 3, 3, [1, 2, 8]),
+    "A4": (24, 10, 3, 3, 3, [1, 4, 12]),
 }, table
-# the characteristic subgroups of D4 are 1, Z(D4) = <r^2>, <r>, D4; the fully invariant ones are 1, Z, D4
-assert set(h for h in D4.subgroups() if characteristic(D4, h)) == {frozenset([E4]), ZD4, ROT, frozenset(range(8))}
-assert set(h for h in D4.subgroups() if fully_invariant(D4, h)) == {frozenset([E4]), ZD4, frozenset(range(8))}
-assert D4.centre() == ZD4
-# A4: the characteristic subgroups are 1, V, A4, where V is the subgroup of double transpositions
+assert set(h for h in D4.subgroups() if characteristic(D4, h)) == {TRIV4, ZD4, ROT, ALL4}
+assert set(h for h in D4.subgroups() if fully_invariant(D4, h)) == {TRIV4, ZD4, ALL4}
+assert set(h for h in D4.subgroups() if D4.is_normal(h)) == {TRIV4, ZD4, ROT, KLEIN1, KLEIN2, ALL4}
+assert D4.centre() == ZD4 == squares(D4)
+assert Q8.centre() == squares(Q8) and len(Q8.centre()) == 2
+for n_ in (1, 2, 4):
+    assert sol(C[4], n_) in C[4].subgroups() and len(sol(C[4], n_)) == n_
+assert all(len([h for h in C[4].subgroups() if len(h) == k]) == 1 for k in (1, 2, 4))
+assert [h for h in S3.subgroups() if len(h) == 3] == [A3]
 VA4 = frozenset(x for x in range(12) if A4.power(x, 2) == A4.e)
-assert len(VA4) == 4 and VA4 in A4.subgroups()
-assert set(h for h in A4.subgroups() if characteristic(A4, h)) == {frozenset([A4.e]), VA4, frozenset(range(12))}
-assert [h for h in A4.subgroups() if len(h) == 4] == [VA4]
+assert len(VA4) == 4 and VA4 in A4.subgroups() and power_subgroup(A4, 3) == VA4
 done("grp.homs.eg-six-small-groups")
 
 # --- grp.homs.eg-dihedral-and-quaternion ----------------------------------------
-f = d4_map(R, RS)
-assert f is not None and len(set(f)) == 8
-assert image(f, KLEIN1) == KLEIN2 and image(f, KLEIN2) == KLEIN1 and image(f, ROT) == ROT
-assert D4.is_normal(KLEIN1) and D4.is_normal(KLEIN2)
+assert image(tau, KLEIN2) == KLEIN1 and image(tau, ROT) == ROT
+assert tau[RS] == R2S and tau[R3S] == S and tau[R2S] == R3S and tau[R2] == R2
+assert D4.is_normal(KLEIN2) and not characteristic(D4, KLEIN1) and not characteristic(D4, KLEIN2)
 qn = Q8.el
 I, J = qn(qi), qn(qj)
 K = Q8.m(I, J)
 MINUS = Q8.m(I, I)
-assert Q8.order(I) == Q8.order(J) == Q8.order(K) == 4 and Q8.m(J, J) == MINUS == Q8.m(K, K)
-assert Q8.centre() == frozenset([Q8.e, MINUS])
-cyc4 = [Q8.gen([x]) for x in (I, J, K)]
-assert len(set(cyc4)) == 3 and all(Q8.is_normal(h) for h in cyc4)
-assert all(len(h) == 4 for h in Q8.subgroups() if len(h) == 4) and len([h for h in Q8.subgroups() if len(h) == 4]) == 3
-# the automorphism i -> j, j -> k: it carries k = ij to ki = j... check it permutes the three subgroups in a 3-cycle
+assert Q8.order(J) == 4 and Q8.m(K, K) == Q8.m(J, J) == MINUS
+assert Q8.conj(K, J) == Q8.inv[J] == Q8.m(MINUS, J)
+assert Q8.gen([J, K]) == frozenset(range(8))
 rot = [f for f in auts(Q8) if f[I] == J and f[J] == K]
-assert len(rot) == 1
+assert len(rot) == 1 and rot[0][K] == I
+cyc4 = [Q8.gen([x]) for x in (I, J, K)]
 f = rot[0]
-assert f[K] == I
 assert image(f, cyc4[0]) == cyc4[1] and image(f, cyc4[1]) == cyc4[2] and image(f, cyc4[2]) == cyc4[0]
-assert len(auts(Q8)) == 24
+assert all(Q8.is_normal(h) for h in cyc4) and len(auts(Q8)) == 24
 done("grp.homs.eg-dihedral-and-quaternion")
 
 # --- grp.homs.eg-alternating-four -----------------------------------------------
@@ -343,73 +351,107 @@ a = A4.el
 c123 = a(cyc(4, (1, 2, 3)))
 x1, x2, x3 = a(cyc(4, (1, 2), (3, 4))), a(cyc(4, (1, 3), (2, 4))), a(cyc(4, (1, 4), (2, 3)))
 assert VA4 == frozenset([A4.e, x1, x2, x3])
+assert sum(1 for x in range(12) if A4.order(x) == 3) == 8
+assert [h for h in A4.subgroups() if len(h) == 4] == [VA4]
 assert A4.conj(c123, x1) == x3 and A4.conj(c123, x3) == x2 and A4.conj(c123, x2) == x1
-Kx = frozenset([A4.e, x1])
-assert A4.is_normal(Kx, within=VA4) and not A4.is_normal(Kx)
-assert A4.centraliser(VA4) == VA4 and A4.normaliser(VA4) == frozenset(range(12))
-assert len(auts(V4)) == 6
+assert all(not A4.is_normal(frozenset([A4.e, x])) for x in (x1, x2, x3))
+assert A4.centraliser(VA4) == VA4 and len(auts(V4)) == 6
 done("grp.homs.eg-alternating-four")
+
+# --- grp.homs.eg-n-over-c-in-d4 -------------------------------------------------
+S2 = frozenset([E4, S])
+rows = {}
+for nm, h in (("rot", ROT), ("Z", ZD4), ("s", S2), ("K1", KLEIN1)):
+    N, Cc = D4.normaliser(h), D4.centraliser(h)
+    assert Cc <= N
+    rows[nm] = (N, Cc, len(N) // len(Cc), len(auts(sub(D4, h))))
+assert rows["rot"] == (ALL4, ROT, 2, 2)
+assert rows["Z"] == (ALL4, ALL4, 1, 1)
+assert rows["s"] == (KLEIN1, KLEIN1, 1, 1)
+assert rows["K1"] == (ALL4, KLEIN1, 2, 6)
+assert all(D4.m(R, x) != D4.m(x, R) for x in (S, RS, R2S, R3S))
+assert D4.conj(S, R) == R3 and D4.conj(R, R2) == R2 and D4.conj(R, S) == R2S
+done("grp.homs.eg-n-over-c-in-d4")
 
 # --- grp.homs.false-normal-is-characteristic ------------------------------------
 for G in UP_TO_12:
     if G.n < 4:
         assert all(characteristic(G, h) for h in G.subgroups())
+assert all(characteristic(C[4], h) for h in C[4].subgroups())
 v = V4.el
 y1, y2, y3 = v(cyc(4, (1, 2), (3, 4))), v(cyc(4, (1, 3), (2, 4))), v(cyc(4, (1, 4), (2, 3)))
 swap = [f for f in auts(V4) if f[y1] == y2 and f[y2] == y1]
 assert len(swap) == 1 and swap[0][y3] == y3
 assert V4.is_normal(frozenset([V4.e, y1])) and image(swap[0], frozenset([V4.e, y1])) == frozenset([V4.e, y2])
-assert all(characteristic(C[4], h) for h in C[4].subgroups())
+assert len(auts(V4)) == 6 and all(len({f[x] for x in range(4)}) == 4 for f in auts(V4))
 done("grp.homs.false-normal-is-characteristic")
 
-# --- grp.homs.false-normal-in-characteristic ------------------------------------
-witness_orders = set()
-for G in UP_TO_12:
-    chars = [h for h in G.subgroups() if characteristic(G, h)]
-    for h in chars:
+# --- grp.homs.false-normality-transitive ----------------------------------------
+assert KLEIN1.issuperset(S2) and sub(D4, KLEIN1).is_normal(frozenset(sub(D4, KLEIN1).el(x) for x in S2))
+assert D4.is_normal(KLEIN1) and not D4.is_normal(S2) and D4.conj(R, S) == R2S
+
+
+def has_nn_witness(G):
+    for h in G.subgroups():
+        if not G.is_normal(h):
+            continue
         for k in G.subgroups():
             if k <= h and G.is_normal(k, within=h) and not G.is_normal(k):
-                witness_orders.add((G.n, G.name))
-assert min(witness_orders)[0] == 12 and ("A4" in {nm for _, nm in witness_orders})
+                return True
+    return False
+
+
+wit = [G.name for G in UP_TO_12 if G.n <= 8 and has_nn_witness(G)]
+assert wit == ["D4"], wit
+done("grp.homs.false-normality-transitive")
+
+# --- grp.homs.false-normal-in-characteristic ------------------------------------
+Kx = frozenset([A4.e, x1])
+assert characteristic(A4, VA4) and A4.is_normal(Kx, within=VA4) and not A4.is_normal(Kx)
+assert image([A4.conj(c123, z) for z in range(12)], Kx) == frozenset([A4.e, x3])
+witness = []
+for G in UP_TO_12:
+    if any(k <= h and G.is_normal(k, within=h) and not G.is_normal(k)
+           for h in G.subgroups() if characteristic(G, h) for k in G.subgroups()):
+        witness.append((G.n, G.name))
+assert min(witness)[0] == 12 and (12, "A4") in witness
 done("grp.homs.false-normal-in-characteristic")
 
-# --- grp.homs.false-invariant-means-fixed ---------------------------------------
-# finite case: an automorphism is injective, so f(H) has |H| elements; checked on all subgroups
-# and automorphisms of the groups of order at most 12
-for G in UP_TO_12:
-    for f in auts(G):
-        for h in G.subgroups():
-            if image(f, h) <= h:
-                assert image(f, h) == h
-done("grp.homs.false-invariant-means-fixed")
+# --- grp.homs.false-characteristic-through-normal -------------------------------
+Ha = frozenset([V4.e, y1])
+assert characteristic(sub(V4, Ha), frozenset(range(2))) and V4.is_normal(Ha) and not characteristic(V4, Ha)
+done("grp.homs.false-characteristic-through-normal")
 
-# --- grp.homs.false-characteristic-is-fully-invariant ----------------------------
-first = [G for G in UP_TO_12 if any(characteristic(G, h) and not fully_invariant(G, h) for h in G.subgroups())]
-assert all(G.n >= 8 for G in first)
-assert [G.name for G in first if G.n == 8] == ["D4"]
-f = d4_map(S, S)
-assert f is not None
-assert image(f, ROT) == frozenset([E4, S]) and not image(f, ROT) <= ROT
-assert {x for x in range(8) if f[x] == E4} == frozenset([E4, R2, RS, R3S]) == KLEIN2
-done("grp.homs.false-characteristic-is-fully-invariant")
-
-# --- grp.homs.false-centre-fully-invariant --------------------------------------
-bad = [G for G in UP_TO_12 if not fully_invariant(G, G.centre())]
-assert [G.name for G in bad] == ["C2xS3"]
+# --- grp.homs.false-characteristic-is-fully-invariant ---------------------------
+first = [G.name for G in UP_TO_12 if any(characteristic(G, h) and not fully_invariant(G, h) for h in G.subgroups())]
+assert all(G.n >= 8 for G in UP_TO_12 if G.name in first)
+assert [G.name for G in UP_TO_12 if G.n == 8 and G.name in first] == ["D4"]
+phi = d4_map(S, S)
+assert phi is not None and R not in KLEIN2 and S not in KLEIN2
+assert {x for x in range(8) if phi[x] == E4} == KLEIN2
+assert image(phi, ROT) == S2 and not image(phi, ROT) <= ROT
+# the centre of C2 x S3
+bad = [G.name for G in UP_TO_12 if not fully_invariant(G, G.centre())]
+assert bad == ["C2xS3"], bad
 c2s3 = C2S3.el
 t = c2s3(cyc(5, (1, 2)))
-tau = c2s3(cyc(5, (3, 4)))
+tau12, tau13 = c2s3(cyc(5, (3, 4))), c2s3(cyc(5, (3, 5)))
 assert C2S3.centre() == frozenset([C2S3.e, t])
-# the endomorphism: project onto the factor C_2, then send its generator to (1 2) in S_3 (here (3 4))
-proj = [f for f in ends(C2S3) if f[t] == tau and all(f[x] == C2S3.e for x in C2S3.gen([c2s3(cyc(5, (3, 4, 5))), c2s3(cyc(5, (3, 4)))]))]
-assert len(proj) == 1 and proj[0][t] not in C2S3.centre()
-# the centre is invariant under every automorphism and every surjective endomorphism
-assert all(image(f, C2S3.centre()) <= C2S3.centre() for f in ends(C2S3) if len(set(f)) == 12)
-done("grp.homs.false-centre-fully-invariant")
+S3part = C2S3.gen([c2s3(cyc(5, (3, 4, 5))), tau12])
+psi = [f for f in ends(C2S3) if f[t] == tau12 and all(f[x] == C2S3.e for x in S3part)]
+assert len(psi) == 1 and psi[0][t] not in C2S3.centre()
+assert C2S3.m(tau12, tau13) != C2S3.m(tau13, tau12)
+assert set(psi[0]) == {C2S3.e, tau12}
+done("grp.homs.false-characteristic-is-fully-invariant")
 
 # --- grp.homs.false-coprime-without-normal ---------------------------------------
-assert len(T12) == 2 and 6 // len(T12) == 3 and not S3.is_normal(T12)
+assert len(S3.gen([T12])) == 2 and S3.n // 2 == 3 and not S3.is_normal(S3.gen([T12]))
 assert len([h for h in S3.subgroups() if len(h) == 2]) == 3
+prod = {S3.m(x, y) for x in S3.gen([T12]) for y in S3.gen([T13])}
+assert len(prod) == 4
+CB = C[4]
+b2 = frozenset(CB.power(x, 2) for x in range(4))
+assert len(b2) == 2 and characteristic(CB, b2)
 done("grp.homs.false-coprime-without-normal")
 
 # --- grp.homs.false-n-over-c-is-aut -----------------------------------------------
@@ -417,103 +459,118 @@ full = frozenset(range(4))
 assert V4.normaliser(full) == full and V4.centraliser(full) == full and len(auts(V4)) == 6
 done("grp.homs.false-n-over-c-is-aut")
 
-# --- grp.homs.normal-hall-characteristic, on all groups of order at most 12 -----
+# --- x.grp.homs.characteristic-subgroups.01 ----------------------------------------
+assert sol(D4, 2) == frozenset([E4, R2, S, RS, R2S, R3S]) and sol(D4, 2) not in D4.subgroups()
+assert D4.m(RS, S) == R
+assert sol(Q8, 2) == frozenset([Q8.e, MINUS]) and sol(Q8, 2) in Q8.subgroups() and characteristic(Q8, sol(Q8, 2))
+c = C2C4.el
+ga, gb = c(cyc(6, (1, 2))), c(cyc(6, (3, 4, 5, 6)))
+gb2 = C2C4.m(gb, gb)
+OMEGA = frozenset([C2C4.e, ga, gb2, C2C4.m(ga, gb2)])
+assert sol(C2C4, 2) == OMEGA and OMEGA in C2C4.subgroups() and characteristic(C2C4, OMEGA)
+done("x.grp.homs.characteristic-subgroups.01")
+
+# --- x.grp.homs.characteristic-subgroups.04 ----------------------------------------
+subs = C2C4.subgroups()
+assert len(subs) == 8
+B2 = frozenset([C2C4.e, gb2])
+ch = {h for h in subs if characteristic(C2C4, h)}
+assert ch == {frozenset([C2C4.e]), B2, OMEGA, frozenset(range(8))}
+assert ch == {h for h in subs if fully_invariant(C2C4, h)}
+assert B2 == squares(C2C4)
+assert {x for x in range(8) if C2C4.order(x) == 4} == {gb, C2C4.power(gb, 3), C2C4.m(ga, gb), C2C4.m(ga, C2C4.power(gb, 3))}
+f1 = [f for f in auts(C2C4) if f[ga] == ga and f[gb] == C2C4.m(ga, gb)]
+assert len(f1) == 1 and image(f1[0], C2C4.gen([gb])) == C2C4.gen([C2C4.m(ga, gb)])
+f2 = [f for f in auts(C2C4) if f[ga] == C2C4.m(ga, gb2) and f[gb] == gb]
+assert len(f2) == 1 and image(f2[0], C2C4.gen([ga])) == C2C4.gen([C2C4.m(ga, gb2)])
+done("x.grp.homs.characteristic-subgroups.04")
+
+# --- x.grp.homs.characteristic-subgroups.07 ----------------------------------------
+s = S4.el
+Vs4 = frozenset(s(p) for p in (ident(4), cyc(4, (1, 2), (3, 4)), cyc(4, (1, 3), (2, 4)), cyc(4, (1, 4), (2, 3))))
+assert S4.normaliser(Vs4) == frozenset(range(24)) and S4.centraliser(Vs4) == Vs4
+assert len(auts(sub(S4, Vs4))) == 6
+H4 = S4.gen([s(cyc(4, (1, 2, 3, 4)))])
+N4, C4c = S4.normaliser(H4), S4.centraliser(H4)
+assert len(N4) == 8 and C4c == H4 and s(cyc(4, (1, 3))) in N4
+assert N4 == S4.gen([s(cyc(4, (1, 2, 3, 4))), s(cyc(4, (1, 3)))])
+assert sum(1 for x in range(24) if S4.order(x) == 4) == 6
+assert len({S4.gen([x]) for x in range(24) if S4.order(x) == 4}) == 3
+H3 = S4.gen([s(cyc(4, (1, 2, 3)))])
+N3, C3c = S4.normaliser(H3), S4.centraliser(H3)
+assert len(N3) == 6 and C3c == H3 and all(S4.elts[x][3] == 4 for x in N3)
+assert sum(1 for x in range(24) if S4.order(x) == 3) == 8
+assert len({S4.gen([x]) for x in range(24) if S4.order(x) == 3}) == 4
+done("x.grp.homs.characteristic-subgroups.07")
+
+# --- x.grp.homs.characteristic-subgroups.09 ----------------------------------------
+assert psi[0][t] == tau12 and C2S3.m(psi[0][t], tau13) != C2S3.m(tau13, psi[0][t])
+done("x.grp.homs.characteristic-subgroups.09")
+
+# --- x.grp.homs.characteristic-subgroups.14 ----------------------------------------
+nc = [G for G in UP_TO_12 if any(G.is_normal(h) and not characteristic(G, h) for h in G.subgroups())]
+assert min(G.n for G in nc) == 4 and [G.name for G in nc if G.n == 4] == ["V4"]
+cf = [G for G in UP_TO_12 if any(characteristic(G, h) and not fully_invariant(G, h) for h in G.subgroups())]
+assert min(G.n for G in cf) == 8 and [G.name for G in cf if G.n == 8] == ["D4"]
+assert {G.name for G in UP_TO_12 if G.n < 8} == {"C1", "C2", "C3", "C4", "V4", "C5", "C6", "S3", "C7"}
+for n_ in range(1, 9):
+    G = C[n_]
+    for h in G.subgroups():
+        assert h == sol(G, len(h)) and fully_invariant(G, h)
+assert [h for h in C2C2C2.subgroups() if characteristic(C2C2C2, h)] == [frozenset([C2C2C2.e]), frozenset(range(8))]
+# the permutations of a, b, c and the map c -> ac already move every other subgroup
+e8 = C2C2C2.el
+A_, B_, C_ = e8(cyc(6, (1, 2))), e8(cyc(6, (3, 4))), e8(cyc(6, (5, 6)))
+gens3 = [A_, B_, C_]
+from itertools import permutations
+chosen = []
+for perm in permutations(gens3):
+    chosen += [f for f in auts(C2C2C2) if [f[g] for g in gens3] == list(perm)]
+chosen += [f for f in auts(C2C2C2) if f[A_] == A_ and f[B_] == B_ and f[C_] == C2C2C2.m(A_, C_)]
+assert len(chosen) == 7
+for h in C2C2C2.subgroups():
+    if 1 < len(h) < 8:
+        assert any(image(f, h) != h for f in chosen)
+assert set(h for h in Q8.subgroups() if characteristic(Q8, h)) == {frozenset([Q8.e]), Q8.centre(), frozenset(range(8))}
+assert Q8.centre() == power_subgroup(Q8, 2)
+done("x.grp.homs.characteristic-subgroups.14")
+
+# --- x.grp.homs.characteristic-subgroups.15 ----------------------------------------
+got = {G.name: (len(power_subgroup(G, 2)), len(power_subgroup(G, 3))) for G in (S3, D4, Q8, A4, S4)}
+assert got == {"S3": (3, 6), "D4": (2, 8), "Q8": (2, 8), "A4": (12, 4), "S4": (12, 24)}, got
+issub = {G.name: squares(G) in G.subgroups() for G in (S3, D4, Q8, A4, S4)}
+assert issub == {"S3": True, "D4": True, "Q8": True, "A4": False, "S4": True}, issub
+assert squares(S3) == A3 and squares(D4) == ZD4 and squares(Q8) == Q8.centre() and len(squares(A4)) == 9
+evenS4 = frozenset(i for i, p in enumerate(S4.elts) if sum(1 for x in range(4) for y in range(x + 1, 4) if p[x] > p[y]) % 2 == 0)
+assert squares(S4) == evenS4 and len(evenS4) == 12
+assert power_subgroup(A4, 3) == VA4 and power_subgroup(S4, 2) == evenS4
+quot = {G.name: G.n // len(power_subgroup(G, 2)) for G in (S3, D4, Q8, S4)}
+assert quot == {"S3": 2, "D4": 4, "Q8": 4, "S4": 2}
+assert all(D4.power(x, 2) in ZD4 for x in range(8)) and all(Q8.power(x, 2) in Q8.centre() for x in range(8))
+done("x.grp.homs.characteristic-subgroups.15")
+
+# ---------------------------------------------------------------------------
+# Instances of general statements (do not earn the mark script)
 from math import gcd
 for G in UP_TO_12:
     for h in G.subgroups():
         if G.is_normal(h) and gcd(len(h), G.n // len(h)) == 1:
-            assert h == frozenset(x for x in range(G.n) if G.power(x, len(h)) == G.e)
+            assert h == sol(G, len(h))
             assert all(k <= h for k in G.subgroups() if len(h) % len(k) == 0)
             assert characteristic(G, h) and fully_invariant(G, h)
-print("ok instances: grp.homs.normal-hall-characteristic and Exercise 13 on all groups of order at most 12")
+print("ok instances: grp.homs.normal-hall-characteristic and x.grp.homs.characteristic-subgroups.10 on all groups of order at most 12")
 
-# --- x.grp.homs.characteristic-subgroups.01 ----------------------------------------
-c = C2C4.el
-ga, gb = c(cyc(6, (1, 2))), c(cyc(6, (3, 4, 5, 6)))
-subs = C2C4.subgroups()
-assert len(subs) == 8
-ch = {h for h in subs if characteristic(C2C4, h)}
-B2 = frozenset([C2C4.e, C2C4.m(gb, gb)])
-OMEGA = C2C4.gen([ga, C2C4.m(gb, gb)])
-assert ch == {frozenset([C2C4.e]), B2, OMEGA, frozenset(range(8))}
-assert ch == {h for h in subs if fully_invariant(C2C4, h)}
-assert OMEGA == sol2(C2C4) and B2 == frozenset(C2C4.power(x, 2) for x in range(8))
-assert len(auts(C2C4)) == 8
-f = [f for f in auts(C2C4) if f[ga] == ga and f[gb] == C2C4.m(ga, gb)]
-assert len(f) == 1 and image(f[0], C2C4.gen([gb])) == C2C4.gen([C2C4.m(ga, gb)])
-f = [f for f in auts(C2C4) if f[ga] == C2C4.m(ga, gb, gb) and f[gb] == gb]
-assert len(f) == 1 and image(f[0], frozenset([C2C4.e, ga])) == frozenset([C2C4.e, C2C4.m(ga, gb, gb)])
-done("x.grp.homs.characteristic-subgroups.01")
-
-# --- x.grp.homs.characteristic-subgroups.03 ----------------------------------------
-# Z(D4) is characteristic in D4 but not in the Klein subgroup K = {e, r^2, s, r^2 s}
-Kg = Group("K", sorted(KLEIN1), lambda x, y: D4.t[x][y], E4)
-zk = frozenset(Kg.el(x) for x in ZD4)
-assert characteristic(D4, ZD4) and not characteristic(Kg, zk)
-done("x.grp.homs.characteristic-subgroups.03")
-
-# --- x.grp.homs.characteristic-subgroups.04 ----------------------------------------
-def squares_subgroup(G):
-    return G.gen([G.m(x, x) for x in range(G.n)])
-
-
-S5 = Group.perm("S5", 5, [cyc(5, (1, 2, 3, 4, 5)), cyc(5, (1, 2))])
-for G, n in ((S3, 3), (S4, 4), (S5, 5)):
-    even = frozenset(i for i, p in enumerate(G.elts) if sum(1 for a in range(n) for b in range(a + 1, n) if p[a] > p[b]) % 2 == 0)
-    assert squares_subgroup(G) == even and len(even) * 2 == G.n
-assert cyc(3, (1, 3, 2)) == mul(cyc(3, (1, 2, 3)), cyc(3, (1, 2, 3)))
-assert squares_subgroup(C[2]) == frozenset([C[2].e])
-print("ok instances: x.grp.homs.characteristic-subgroups.04 for n = 3, 4, 5")
-
-# --- x.grp.homs.characteristic-subgroups.08 ----------------------------------------
-s = S4.el
-Vs4 = frozenset(x for x in range(24) if S4.power(x, 2) == S4.e and S4.elts[x] in
-                (ident(4), cyc(4, (1, 2), (3, 4)), cyc(4, (1, 3), (2, 4)), cyc(4, (1, 4), (2, 3))))
-assert len(Vs4) == 4 and S4.is_normal(Vs4) and S4.centraliser(Vs4) == Vs4
-H4 = S4.gen([s(cyc(4, (1, 2, 3, 4)))])
-N4, C4c = S4.normaliser(H4), S4.centraliser(H4)
-assert len(N4) == 8 and C4c == H4 and s(cyc(4, (1, 3))) in N4
-assert {S4.elts[x] for x in N4} == set(D4.elts)
-H3 = S4.gen([s(cyc(4, (1, 2, 3)))])
-N3, C3c = S4.normaliser(H3), S4.centraliser(H3)
-assert len(N3) == 6 and C3c == H3 and all(S4.elts[x][3] == 4 for x in N3)
-done("x.grp.homs.characteristic-subgroups.08")
-
-# --- x.grp.homs.characteristic-subgroups.09 ----------------------------------------
-assert S3.is_normal(A3) and len(A3) == 3 and S3.centre() == frozenset([S3.e])
-assert S3.centraliser(A3) == A3
-done("x.grp.homs.characteristic-subgroups.09")
-
-# --- x.grp.homs.characteristic-subgroups.15 ----------------------------------------
-def power_subgroup(G, k):
-    return G.gen([G.power(x, k) for x in range(G.n)])
-
-
-Q8C = Q8.centre()
-got = {
-    ("S3", 2): len(power_subgroup(S3, 2)), ("S3", 3): len(power_subgroup(S3, 3)),
-    ("D4", 2): len(power_subgroup(D4, 2)), ("D4", 4): len(power_subgroup(D4, 4)),
-    ("Q8", 2): len(power_subgroup(Q8, 2)),
-    ("A4", 2): len(power_subgroup(A4, 2)), ("A4", 3): len(power_subgroup(A4, 3)),
-    ("S4", 2): len(power_subgroup(S4, 2)), ("S4", 3): len(power_subgroup(S4, 3)),
-}
-assert got == {("S3", 2): 3, ("S3", 3): 6, ("D4", 2): 2, ("D4", 4): 1, ("Q8", 2): 2,
-               ("A4", 2): 12, ("A4", 3): 4, ("S4", 2): 12, ("S4", 3): 24}, got
-assert power_subgroup(D4, 2) == ZD4 and power_subgroup(Q8, 2) == Q8C and power_subgroup(A4, 3) == VA4
-# G^n is fully invariant, and G/G^n has exponent dividing n; on every group of order at most 12 and n <= 6
-for G in UP_TO_12 + [S4]:
+for G in UP_TO_12:
     for k in range(1, 7):
         P = power_subgroup(G, k)
-        assert G.is_normal(P) and fully_invariant(G, P) if G.n <= 12 else G.is_normal(P)
-        assert all(G.power(x, k) in P for x in range(G.n))
-        # smallest normal subgroup with quotient of exponent dividing k
+        assert fully_invariant(G, P) and G.is_normal(P)
         for h in G.subgroups():
             if G.is_normal(h) and all(G.power(x, k) in h for x in range(G.n)):
                 assert P <= h
-done("x.grp.homs.characteristic-subgroups.15")
+print("ok instances: grp.homs.power-subgroup-fully-invariant and the conjecture of x.grp.homs.characteristic-subgroups.15, n <= 6, order <= 12")
 
-# --- grp.homs.fully-invariant-subgroup: the derived subgroup, on all groups of order at most 12
 for G in UP_TO_12:
-    comm = G.gen([G.m(x, y, G.inv[x], G.inv[y]) for x in range(G.n) for y in range(G.n)])
-    assert fully_invariant(G, comm)
-print("ok instances: the derived subgroup is fully invariant in every group of order at most 12")
+    if G.is_abelian():
+        cyclic_ = any(G.order(x) == G.n for x in range(G.n))
+        assert cyclic_ == all(characteristic(G, h) for h in G.subgroups()), G.name
+print("ok instances: x.grp.homs.characteristic-subgroups.16 on the abelian groups of order at most 12")

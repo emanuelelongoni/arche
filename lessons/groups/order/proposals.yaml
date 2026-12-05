@@ -103,6 +103,14 @@ techniques:
   - x.grp.order.chains-and-antichains.07
   - x.grp.order.chains-and-antichains.09
   near: []
+- id: tech.inverse-is-a-power
+  name: The inverse is a power
+  move: The inverse of an element of finite order, such as a permutation of a finite set, is a positive power of it, so it inherits every property closed under composition.
+  instances:
+  - grp.order.finite-monotone-bijection.proof-inverse-is-a-power
+  - grp.foundations.finite-subgroup-test.proof-inverse-is-a-power
+  near:
+  - tech.compare-sizes-to-force-equality
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
@@ -116,3 +124,6 @@ requests:
 notes:
 - 'Blueprint technique names matched to registry ids: tech.pair-off-elements is tech.pair-off-with-an-involution; tech.partition-and-count is tech.partition-and-compare-sizes extended to classes of unequal
   size.'
+- 'tech.inverse-is-a-power has two instances so far (one of them in grp.foundations); it is proposed in case other clusters supply a third.'
+- 'grp.order.false-left-inverse-unique also uses the move proposed as tech.injective-iff-surjective-on-finite-sets (to be folded into tech.compare-sizes-to-force-equality).'
+- 'The blueprint''s explore theme for order-isomorphism (n pairwise incomparable subgroups between bottom and top) omitted n = 0 (C_p) and the non-cyclic groups of order pq; the lesson states the corrected answer, n in {0, 1, 2} or n = p + 1.'

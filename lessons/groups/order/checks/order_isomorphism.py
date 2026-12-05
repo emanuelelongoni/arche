@@ -484,7 +484,6 @@ perms_induced = {tuple(conj(S3, g, H) for H in (H12, H13, H23)) for g in range(6
 assert len(perms_induced) == 6
 assert all(conj(S3, g, A3) == A3 for g in range(6))
 for g in range(6):
-    assert isomorphic([0], lambda a, b: True, [0], lambda a, b: True)
     assert embedding(subgroups(S3), sub, sub, lambda H, g=g: conj(S3, g, H))
 done("grp.order.eg-conjugation-in-s3")
 
@@ -510,7 +509,7 @@ done("grp.order.eg-correspondence-in-d4")
 W = range(0, 60)
 assert all((m <= n) == (2 * m <= 2 * n) and divides(m, n) == divides(2 * m, 2 * n) for m in W for n in W)
 assert 1 not in {2 * n for n in range(1000)}
-done("grp.order.eg-doubling-is-an-embedding")
+print("ok grp.order.eg-doubling-is-an-embedding (window only)")
 
 
 # --- grp.order.eg-centraliser-reverses-order -----------------------------------------
@@ -527,8 +526,8 @@ done("grp.order.eg-centraliser-reverses-order")
 WZ = range(-15, 16)
 for c in range(-4, 5):
     assert all((m <= n) == (m + c <= n + c) for m in WZ for n in WZ)
-assert all(not (m < k < m + 1) for m in WZ for k in WZ)
-done("grp.order.eg-translations-of-z")
+assert covers(list(WZ), lambda x, y: x <= y) == {(m, m + 1) for m in range(-15, 15)}   # m + 1 is the only cover of m
+print("ok grp.order.eg-translations-of-z (window only)")
 
 
 # --- grp.order.false-monotone-bijection-is-isomorphism -------------------------------
@@ -569,8 +568,11 @@ assert all(prec(m + 1, n + 1) for m in Wz for n in Wz if prec(m, n))
 assert prec(0, 1) and not prec(-1, 0)
 R = {(x, y) for x in range(-12, 12) for y in range(-12, 12) if prec(x, y)}
 assert (0, 1) in R and not any((x + 1, y + 1) == (0, 1) for (x, y) in R)
-assert all(k != 0 for k in range(1, 50))   # f^k(0) = k
-done("grp.order.false-monotone-self-bijection-infinite")
+f_iter = 0
+for k in range(1, 50):                     # f^k(0) = k, never 0
+    f_iter += 1
+    assert f_iter == k and f_iter != 0
+print("ok grp.order.false-monotone-self-bijection-infinite (window only)")
 
 
 # --- grp.order.false-subgroup-poset-determines-group ---------------------------------
@@ -695,14 +697,26 @@ for k in range(1, 5):
 done("x.grp.order.order-isomorphism.04")
 
 
+# --- x.grp.order.order-isomorphism.05 ------------------------------------------------
+assert 0 not in {n + 1 for n in range(1000)}            # n -> n + 1 is injective on N and misses 0
+assert (0, 1) in R and all((x + 1, y + 1) != (0, 1) for (x, y) in R)
+print("ok x.grp.order.order-isomorphism.05 (window only)")
+
+
+# --- x.grp.order.order-isomorphism.06 ------------------------------------------------
+P6 = lambda x, y: x == y or (x, y) == (0, 2)
+assert is_partial_order(range(3), P6) and preserving(range(3), P6, le, lambda x: x)
+assert (0, 2) in covers(range(3), P6) and (0, 2) not in covers(range(3), le)
+done("x.grp.order.order-isomorphism.06")
+
+
 # --- x.grp.order.order-isomorphism.08 ------------------------------------------------
 R8 = range(-45, 46)        # Bezout coefficients for a, b <= 40 can be taken of size at most 40
 for a in range(0, 41):
     for b in range(0, 41):
         d = gcd(a, b)
         span = {a * x + b * y for x in R8 for y in R8}
-        assert {t for t in span if abs(t) <= 60} == {t for t in range(-60, 61) if divides(d, t)}
-        assert all(divides(d, t) for t in span)
+        assert d in span and all(divides(d, t) for t in span)   # so aZ + bZ = dZ
         lower = [c for c in range(0, 41) if divides(c, a) and divides(c, b)]
         if a or b:
             assert [c for c in lower if all(divides(x, c) for x in lower)] == [d] and d == max(lower)
@@ -744,6 +758,15 @@ assert table == {"C8": (4, 1, 1), "C4xC2": (8, 3, 3), "C2^3": (16, 7, 7), "D4": 
 for G in eight.values():
     assert all(len(H) == 2 for H in atoms(*sub_poset(G))) and all(len(H) == 4 for H in coatoms(*sub_poset(G)))
 assert len(set(table.values())) == 5
+
+
+def self_dual(G):
+    return isomorphic(subgroups(G), sub, subgroups(G), sup_)
+
+
+# self-duality: every group of order below 8 (C_1, ..., C_7, V_4, S_3) and C_8, C_4 x C_2, C_2^3; not D_4, Q_8
+assert all(self_dual(G) for G in [C(k) for k in range(1, 9)] + [V4, S3, C4C2, C222])
+assert not self_dual(D4) and not self_dual(Q8)
 done("x.grp.order.order-isomorphism.10")
 
 
@@ -768,7 +791,6 @@ assert by_order(A4) == [(1, 1), (2, 3), (3, 4), (4, 1), (12, 1)]
 assert by_order(small[12][4][1]) == [(1, 1), (2, 1), (3, 1), (4, 3), (6, 1), (12, 1)]
 assert len(atoms(*sub_poset(small[12][1][1]))) == 4 and len(atoms(*sub_poset(A4))) == 7
 for n, L in small.items():
-    assert len({order_profile(G) for _, G in L} | {(abelian(G),) for _, G in L}) >= len(L)
     profiles = [(order_profile(G), abelian(G)) for _, G in L]
     assert len(set(profiles)) == len(L)                       # pairwise non-isomorphic groups
     for (n1, G1), (n2, G2) in combinations(L, 2):
@@ -849,8 +871,6 @@ def induced_hom(G):
 assert induced_hom(C(6)) == (2, 2, 1, 2)
 assert induced_hom(V4) == (6, 1, 6, 6)
 assert induced_hom(S3) == (6, 1, 6, 24)
-for f in [dict(zip(subgroups(C(6)), subgroups(C(6))))]:
-    pass
 swap6 = {H: H for H in subgroups(C(6))}
 two, three = [H for H in subgroups(C(6)) if len(H) == 2][0], [H for H in subgroups(C(6)) if len(H) == 3][0]
 swap6[two], swap6[three] = three, two

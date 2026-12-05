@@ -465,6 +465,7 @@ done("grp.pgroups.false-normal-meets-centre-infinite", "finite analogues C_2 wr 
 
 # --- x.grp.pgroups.normal-meets-centre.01 --------------------------------------------
 Zc = C2D4.centre()
+assert Zc == frozenset({(0, rp(0)), (1, rp(0)), (0, rp(2)), (1, rp(2))})
 order_p_in_Z = [H for H in C2D4.subgroups() if len(H) == 2 and H <= Zc]
 assert len(order_p_in_Z) == 3
 assert set(minimal_normal(C2D4)) == set(order_p_in_Z)
@@ -597,6 +598,9 @@ done("x.grp.pgroups.normal-meets-centre.14", "instances only")
 # --- x.grp.pgroups.normal-meets-centre.15 --------------------------------------------
 assert Q8.centre() == frozenset({(0, 0), minus1})
 assert all(minus1 in H for H in Q8.subgroups() if len(H) > 1)
+# so the only subgroup of Q_8 with trivial core is 1: a faithful transitive action has 8 points
+cores = {H: frozenset.intersection(*[frozenset(Q8.conj(g, h) for h in H) for g in Q8.els]) for H in Q8.subgroups()}
+assert [H for H, K in cores.items() if len(K) == 1] == [frozenset({Q8.e})]
 # D_4 acting on the corners of a square, faithfully: r = (0 1 2 3), s = (1 3)
 rr, ss = (1, 2, 3, 0), (0, 3, 2, 1)
 P = Group("D_4 on corners", [], lambda a, b: tuple(a[b[i]] for i in range(4)), (0, 1, 2, 3))
@@ -679,4 +683,33 @@ for p in (2, 3, 5, 7, 11, 13):
     assert p_part(p ** 2 * (p - 1), p) == p ** 2
     assert p_part(p ** 3 * (p - 1) ** 2, p) == p ** 3
     assert p_part((p ** 3 - 1) * (p ** 3 - p) * (p ** 3 - p * p), p) == p ** 3
+
+
+# the witness attaining p^6: upper unitriangular 4 x 4 matrices over F_p, A = the last column
+def UT4(p):
+    pos = [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]  # the entries above the diagonal
+
+    def to_matrix(x):
+        m = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
+        for (i, j), v in zip(pos, x):
+            m[i][j] = v
+        return m
+
+    def mul(x, y):
+        a, b = to_matrix(x), to_matrix(y)
+        return tuple(sum(a[i][k] * b[k][j] for k in range(4)) % p for (i, j) in pos)
+    return Group(f"UT_4(F_{p})", list(product(range(p), repeat=6)), mul, (0,) * 6)
+
+
+for p in (2, 3):
+    G = UT4(p)
+    assert len(G) == p ** 6
+    A = frozenset(x for x in G.els if x[:3] == (0, 0, 0))  # only the last column is non-zero
+    assert len(A) == p ** 3 and G.gen(A) == A and G.is_normal(A) and G.is_abelian(A)
+    assert all(G.order(a) <= p for a in A)  # A is C_p^3
+    assert G.centraliser(A) == A  # so no abelian subgroup contains A strictly
+    # the block rule (u, v)(u', v') = (u u', u v' + v): the map to u is a homomorphism with kernel A
+    for x in G.els[:: max(1, len(G) // 60)]:
+        for y in G.els:
+            assert G.mul(x, y)[:3] == G.mul(tuple(x[:3]) + (0, 0, 0), tuple(y[:3]) + (0, 0, 0))[:3]
 done("x.grp.pgroups.normal-meets-centre.18")

@@ -29,7 +29,7 @@ Test lessons of the cluster `grp.pgroups`, written to the blueprint `lessons/blu
 |---|---|---|---|---|
 | 01 centre | 17 | 11 | 0 | 0 |
 | 02 order-p-squared | 17 | 11 | 0 | 0 |
-| 03 normal-meets-centre | 18 | not yet attacked | | |
+| 03 normal-meets-centre | 18 | 7 | 0 | 0 |
 | 04 subgroups-of-every-order | 17 | 10 | 0 | 0 |
 | 05 normalisers-grow | not written | | | |
 | 06 elementary-abelian | not written | | | |

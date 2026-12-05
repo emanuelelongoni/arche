@@ -449,7 +449,25 @@ def heis2(x, y):
     return ((a + d) % 2, (b + e) % 2, (c + f + a * e) % 2)
 z = (1, 1, 0)
 assert heis2(z, z) == (0, 0, 1) and heis2(heis2(z, z), heis2(z, z)) == (0, 0, 0)
-done("grp.pgroups.false-exponent-p-abelian")
+# "the same witness for every odd p": the Heisenberg group over F_p for p = 5, 7 has exponent p and is not abelian
+for p in [5, 7]:
+    def heis_p(x, y, p=p):
+        a, b, c = x
+        d, e, f = y
+        return ((a + d) % p, (b + e) % p, (c + f + a * e) % p)
+    Hp = list(product(range(p), repeat=3))
+    for x in Hp:
+        y = x
+        for _ in range(p - 1):
+            y = heis_p(y, x)
+        assert y == (0, 0, 0)
+    if p == 5:
+        for x in Hp:
+            for y in Hp:
+                for z in Hp:
+                    assert heis_p(heis_p(x, y), z) == heis_p(x, heis_p(y, z))
+    assert heis_p((1, 0, 0), (0, 1, 0)) != heis_p((0, 1, 0), (1, 0, 0))
+done("grp.pgroups.false-exponent-p-abelian", "(p = 3; exponent p and non-commuting also for p = 5, 7)")
 
 # grp.pgroups.false-automorphisms-preserve-factors
 ns = (2, 2)
@@ -461,6 +479,10 @@ for p in [2, 3, 5]:
     auts = automorphisms(ns)
     pairs = [g for g in auts if all(g[(a, 0)][1] == 0 and g[(0, b)][0] == 0 for a in range(p) for b in range(p))]
     assert len(pairs) == (p - 1) ** 2 and len(auts) == (p * p - 1) * (p * p - p)
+    if p == 5:
+        # grp.pgroups.pair-planes-over-f2-and-f3, "what the two cases share" for p = 5: p + 1 lines and
+        # (p^2 - 1)(p^2 - p) automorphisms
+        assert len([H for H in subgroups(ns) if len(H) == p]) == p + 1 == 6 and len(auts) == 480
 done("grp.pgroups.false-automorphisms-preserve-factors")
 
 # grp.pgroups.false-subgroups-of-product-are-products
@@ -851,6 +873,13 @@ t = cycles_to_perm(4, (0, 1, 2))
 assert pmul(pmul(t, cycles_to_perm(4, (0, 1), (2, 3))), pinv(t)) == cycles_to_perm(4, (1, 2), (0, 3))
 assert pmul(pmul(t, cycles_to_perm(4, (0, 2), (1, 3))), pinv(t)) == cycles_to_perm(4, (0, 1), (2, 3))
 assert pmul(pmul(t, cycles_to_perm(4, (0, 3), (1, 2))), pinv(t)) == cycles_to_perm(4, (0, 2), (1, 3))
+# every element of order 3 of A_4 permutes the three non-identity elements of V cyclically by conjugation
+order3 = [g for g in A4 if g != (0, 1, 2, 3) and pmul(pmul(g, g), g) == (0, 1, 2, 3)]
+assert len(order3) == 8
+for g in order3:
+    for v_ in V - {(0, 1, 2, 3)}:
+        w_ = pmul(pmul(g, v_), pinv(g))
+        assert w_ != v_ and pmul(pmul(g, w_), pinv(g)) != v_
 # the normal subgroups of A_4: 1, V, A_4
 normal = []
 A4set = set(A4)
@@ -922,6 +951,8 @@ for p in [2, 3, 5, 7]:
 assert [totals[(2, n)] for n in range(7)] == [1, 2, 5, 16, 67, 374, 2825]
 assert [totals[(3, n)] for n in range(5)] == [1, 2, 6, 28, 212]
 assert [totals[(5, n)] for n in range(4)] == [1, 2, 8, 64]
+# "what else a reader might find": S(p, 1) = 2 and S(p, 2) = p + 3
+assert all(totals[(p, 1)] == 2 and totals[(p, 2)] == p + 3 for p in [2, 3, 5, 7])
 for (p, n), t_ in totals.items():
     odd = (n == 0) or (p == 2 and n % 2 == 0)
     assert (t_ % 2 == 1) == odd, (p, n)

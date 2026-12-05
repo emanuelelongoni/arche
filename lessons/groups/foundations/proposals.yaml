@@ -4,17 +4,29 @@ cross_cluster_proofs: []
 cross_links: []
 disputed: []
 requests:
-  - what: >
-      The gate resolves [[id]] references against written units, anchors in clusters.yaml and
-      blueprint files under lessons/blueprint/, but not against a cluster's own plan. While
-      lessons/blueprint/grp.foundations.yaml is absent, lessons of this cluster write forward
-      references to planned but unwritten units in backticks instead of [[...]]. Once the blueprint
-      lands, or once all lessons are written, these can become bracketed references.
-  - what: >
-      Widen the move of tech.act-on-itself-by-translation so that it also covers monoids: left
-      multiplication turns each element of a monoid into a map of the monoid to itself, the
-      product into composition, and the element is recovered as the value at the neutral element;
-      only in a group are these maps permutations and the action free.
-    from: lesson.grp.foundations.binary-operations
-    used_in: [grp.foundations.generalised-associativity.proof-compose-left-translations]
+- what: The blueprint lessons/blueprint/grp.foundations.yaml now exists, so references to its ids resolve.
+    Lessons 1 to 4 of this cluster were written before it, from plan.yaml, and write some forward references
+    in backticks; they can become bracketed references.
+- what: 'Widen the move of tech.act-on-itself-by-translation so that it also covers monoids: left multiplication
+    turns each element of a monoid into a map of the monoid to itself, the product into composition, and
+    the element is recovered as the value at the neutral element; only in a group are these maps permutations
+    and the action free.
+
+    '
+  from: lesson.grp.foundations.binary-operations
+  used_in:
+  - grp.foundations.generalised-associativity.proof-compose-left-translations
+- what: 'Several blueprint ids of grp.foundations are covered by first-run units under other ids, and
+    are not written under the blueprint id. Other clusters citing them should cite the written ids: binary-operation
+    -> grp.foundations.operation; semigroup-monoid -> grp.foundations.semigroup, grp.foundations.monoid;
+    identity-unique -> grp.foundations.neutral-element-unique; inverse-in-monoid-unique -> grp.foundations.inverse-in-a-monoid-unique;
+    inverse-unique -> grp.foundations.identity-and-inverse-unique; latin-square, equations-solvable ->
+    grp.foundations.cayley-table, grp.foundations.translations-are-bijections; even-order-involution ->
+    grp.foundations.even-order-has-involution; units-of-monoid -> grp.foundations.units-of-a-monoid; units-mod-n
+    -> grp.foundations.units-mod-n-form-a-group; integers-mod-n -> grp.foundations.eg-residues-under-addition;
+    symmetric-group-of-set -> grp.foundations.eg-bijections-of-a-set; general-linear-group -> grp.foundations.eg-invertible-matrices;
+    left-axioms-suffice -> grp.foundations.one-sided-axioms; division-axioms -> grp.foundations.division-characterisation;
+    finite-cancellative-semigroup -> grp.foundations.finite-cancellative-monoid; finite-group-finite-orders
+    -> grp.foundations.finite-group-is-torsion. Either the blueprint could record these as aliases, or
+    the gate could accept an alias list.'
 notes: []

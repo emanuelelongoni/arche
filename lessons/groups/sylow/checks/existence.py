@@ -447,6 +447,20 @@ for a in range(1, 30):
 assert comb(16, 8) == 12870 and 12870 % 8 == 6 and (12870 - 2) % 8 != 0, u
 assert not [Hh for Hh in subgroups(A4, 4) if len(Hh) == 6], u
 assert sorted(12 // dv for dv in (1, 2, 3, 6)) == [2, 4, 6, 12], u
+# the orbits of a cyclic group of order 12 on its 6-subsets: 924 = 2 + 4 + 3*6 + 75*12;
+# the orbit of size 2 is the set of cosets of the subgroup of order 6 (the orbit Proof A
+# sets apart), and the only other orbit whose size is not a multiple of 6 has size 4 and
+# stabiliser of order 3
+C12 = closure([tuple((i + 1) % 12 for i in range(12))], 12)
+orbs12 = subset_orbits(C12, 6)
+assert Counter(len(o) for o, st in orbs12) == Counter({12: 75, 6: 3, 4: 1, 2: 1}), u
+assert sorted({len(st) for o, st in orbs12}) == [1, 2, 3, 6], u
+Z6 = [Hh for Hh in subgroups(C12, 12) if len(Hh) == 6]
+assert len(Z6) == 1, u
+two = [(o, st) for o, st in orbs12 if len(o) == 2]
+assert len(two) == 1 and two[0][1] == Z6[0] and set(two[0][0]) == left_cosets(C12, Z6[0]), u
+assert sorted((len(o), len(st)) for o, st in orbs12 if len(o) % 6) == [(2, 6), (4, 3)], u
+assert [len(st) for o, st in orbs12 if len(o) == 4] == [3], u
 done(u)
 
 # --- exercises -----------------------------------------------------------------------------

@@ -11,7 +11,7 @@ assumes:
   - id: grp.cosets.lagrange
     reason: Every proof reads the order of a subgroup or an orbit through Lagrange's theorem; the descent proof uses it to see that a subgroup of a p-group is a p-group, and Case 1 of the inductive proof to find the p-part of a centraliser's order.
   - id: grp.cosets.coset
-    reason: The lemma on the stabiliser of a subset uses that the right cosets of a subgroup partition the group and each has as many elements as the subgroup; the solution of Exercise 7 uses that the cosets of a subgroup form a group only when it is normal.
+    reason: The lemma on the stabiliser of a subset uses that the right cosets of a subgroup partition the group and each has as many elements as the subgroup; the solution of Exercise 7 computes a coset of ⟨(1 2)⟩ in S_3, and counts the cosets of X in Q for step (6).
   - id: grp.actions.stabiliser
     reason: Part 1 of the lemma on the stabiliser of a subset is the statement that a stabiliser is a subgroup.
   - id: grp.actions.orbits-partition
@@ -29,7 +29,7 @@ assumes:
   - id: grp.abelian.cauchy-abelian
     reason: Case 2 of the inductive proof takes an element of order p in the centre; Cauchy's theorem for abelian groups is the only form of Cauchy's theorem that proof uses.
   - id: grp.cosets.quotient-group
-    reason: Case 2 of the inductive proof works in G/Z for a central subgroup Z of order p.
+    reason: Case 2 of the inductive proof works in G/Z for a central subgroup Z of order p, and the solution of Exercise 7 uses that the cosets form a group only when the subgroup is normal.
   - id: grp.homs.correspondence
     reason: Case 2 of the inductive proof pulls a subgroup of G/Z back to a subgroup of G containing Z, with its order multiplied by |Z|.
   - id: grp.permutations.cayley
@@ -61,9 +61,9 @@ assumes:
 techniques: [tech.act-on-subsets-of-fixed-size, tech.orbit-sizes-divide-the-order, tech.count-two-ways, tech.induct-on-the-order, tech.induct-through-the-centre, tech.lift-from-a-quotient, tech.realise-inside-a-concrete-group, tech.act-on-itself-by-translation, tech.act-on-cosets, tech.restrict-the-action-to-a-subgroup, tech.follow-a-sylow-into-subgroup-or-quotient, tech.count-fixed-points-mod-p, tech.interpret-the-fixed-points, tech.compare-sizes-to-force-equality, tech.stabilise-a-flag, tech.narrow-the-sylow-count, tech.do-linear-algebra-over-fp, tech.tabulate-and-guess, tech.search-the-small-groups-first, tech.drop-a-hypothesis]
 connections:
   - from: grp.sylow.binomial-congruence
-    rel: specialises
+    rel: illuminates
     to: grp.actions.lucas-congruence
-    reason: Applying C(pa, pb) ≡ C(a, b) modulo p n times, with a = p^(n-1) m, ..., m and b = p^(n-1), ..., 1, gives C(p^n m, p^n) ≡ C(m, 1) = m modulo p, which is the case k = n of the binomial congruence; the general congruence modulo p^(n-k+1), for k < n, is not a case of it.
+    reason: The two statements overlap in one case and neither contains the other. Applying C(pa, pb) ≡ C(a, b) modulo p n times, with a = p^(n-1) m, ..., m and b = p^(n-1), ..., 1, gives C(p^n m, p^n) ≡ C(m, 1) = m modulo p, which is the case k = n of the binomial congruence; the general congruence modulo p^(n-k+1), for k < n, is not a case of it.
   - from: grp.sylow.existence.proof-wielandt-subsets
     rel: uses
     to: grp.sylow.binomial-congruence
@@ -98,7 +98,7 @@ connections:
     reason: The exercise proves that the number of subgroups of order p^k is 1 modulo p in every finite group of order divisible by p^k, by Wielandt's count compared with a cyclic group; the p-group case is the theorem of the p-groups cluster, proved there by another idea.
 checks:
   scripts: [checks/existence.py]
-  attack: {date: 2026-12-05, objections: 7, open: 0, note: "one round so far: round 1 read the whole lesson; a second round on the 4 changed units is to follow"}
+  attack: {date: 2026-12-05, objections: 10, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the four changed units, the front matter, Connections and the Check record; the small edits after round 2 have not been re-examined"}
 ---
 
 # A subgroup of the full p-power order exists
@@ -428,7 +428,7 @@ the symmetries of a square with corners $1, 3, 2, 4$ in order, which contains $(
 
 *Witness.* $d = 6$, $n = 1$, $m = 2$: $\binom{12}{6} = 924 = 6 \cdot 154$, so the left side is $0$ modulo $6$ and the right side is $2$. No case with $d$ not prime and $d^n m < 12$ is a witness: those cases are $n = 0$, where both sides are $m$; $m = 1$, where both sides are $1$; and $d = 4$, $n = 1$, $m = 2$, where $\binom{8}{4} = 70 \equiv 2 \pmod 4$. In group terms, $A_4$ has order $12 = 6 \cdot 2$ and no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]), so no argument of Wielandt's kind could have worked for $d = 6$; [[grp.sylow.false-prime-power-in-place-of-prime]] collects such failures for the other Sylow theorems.
 
-*Where the argument fails.* In Proof A, at the step "every other orbit has size divisible by $p^{n-k+1}$". In a cyclic group of order $12$ the stabilisers of subsets of size $6$ have order $1$, $2$, $3$ or $6$, so the orbits have $12$, $6$, $4$ or $2$ elements, and $4$ and $2$ are not multiples of $6$. For a prime $p$ the divisors of $p^n$ smaller than $p^n$ are $p^j$ with $j < n$, and each leaves a factor $p$ in the orbit size; for $d = 6$ the divisor $3$ leaves the factor $4$. In Proof B, at the first line: $\binom{6}{2} = 15$ is not divisible by $6$, so $(1 + x)^6 \ne 1 + x^6$ modulo $6$. For $d = 4$ Proof B fails in the same way, since $\binom{4}{2} = 6$ is not divisible by $4$.
+*Where the argument fails.* In Proof A, at the step "every other orbit has size divisible by $p^{n-k+1}$". In a cyclic group of order $12$ the stabilisers of subsets of size $6$ have order $1$, $2$, $3$ or $6$, so the orbits have $12$, $6$, $4$ or $2$ elements. The orbit of size $2$ is the one formed by the cosets of the subgroup of order $6$, the orbit that the proof sets apart; the orbit of size $4$, with stabiliser of order $3$, is not a multiple of $6$. For a prime $p$ the divisors of $p^n$ smaller than $p^n$ are $p^j$ with $j < n$, and each leaves a factor $p$ in the orbit size; for $d = 6$ the divisor $3$ leaves the factor $4$. In Proof B, at the first line: $\binom{6}{2} = 15$ is not divisible by $6$, so $(1 + x)^6 \ne 1 + x^6$ modulo $6$. For $d = 4$ Proof B fails in the same way, since $\binom{4}{2} = 6$ is not divisible by $4$.
 
 The congruence for $d = 4$ is nevertheless true for every $n \ge 0$ and $m \ge 1$, by an argument that neither proof here gives. Let $a \ge 1$. Over the integers $(1 + x)^2 = (1 + x^2) + 2x$, so by the binomial theorem
 
@@ -968,13 +968,23 @@ Objections: 7 (error 0, gap 0, unclear 2, nit 5). All seven were verified indepe
 6. *Nit,* [[x.grp.sylow.existence.07]]. The solution said that steps (5) and (6) need $X$ normal; step (6) is Lagrange's theorem for $X \le Q$ and needs no normality. *Changed:* only step (5) is now said to need it.
 7. *Nit,* [[grp.sylow.eg-subsets-of-s4]]. "Each has $8$ cosets. These $32$ subsets fall into four orbits" could be read as saying that the right cosets of one subgroup make up one orbit, which is false. *Changed:* the example now says that the $32$ right cosets are also the $32$ left cosets of the four subgroups, and that the right coset $Hs$ lies in the orbit of left cosets of $s^{-1}Hs$, so that each orbit contains exactly two right cosets of a given $H$; the script asserts both.
 
-**Units whose text changed after round 1:** [[grp.sylow.existence.proof-class-equation-induction]], [[grp.sylow.false-binomial-congruence-for-any-modulus]], [[x.grp.sylow.existence.07]], [[grp.sylow.eg-subsets-of-s4]]. The front matter and the Connections section also changed, and are not units. These changes have not yet been re-examined by an attacker; a second round on the changed units is to follow.
+**Units whose text changed after round 1:** [[grp.sylow.existence.proof-class-equation-induction]], [[grp.sylow.false-binomial-congruence-for-any-modulus]], [[x.grp.sylow.existence.07]], [[grp.sylow.eg-subsets-of-s4]]. The front matter and the Connections section also changed, and are not units. These changes were re-examined in round 2, below.
+
+**Attack, round 2 (5 December 2026).** A fresh agent, given only this lesson file, read the front matter, the Connections section, this Check record and the four units changed after round 1, together with the units they lean on (the lemma on stabilisers of subsets, both proofs of the binomial congruence, and the remark on the case $k = n$ as an iterate of [[grp.actions.lucas-congruence]]). By hand it re-derived Cases 1 and 2 of the inductive proof and the new remark on $p$-groups; the new proof that $\binom{2a}{2b} \equiv \binom{a}{b} \pmod 4$ and its iterate; the flaw in Exercise 7 and its witness in $S_3$; and the coset bookkeeping of the example in $S_4$. With its own script it recomputed $\binom{12}{6}$, $\binom{8}{4}$ and $\binom{16}{8}$ with their residues, the minimality list for composite moduli, the congruence modulo $4$ for $a < 400$ and its iterate for $t < 10$ and $m < 100$, the orbits of a cyclic group of order $12$ on its subsets of size $6$ ($924 = 2 + 4 + 3 \cdot 6 + 75 \cdot 12$), the products in $S_3$, the subgroups of order $3$ of $S_4$ and the split $2024 = 4 \cdot 8 + 83 \cdot 24$, and found every one correct. It found the answers to round 1 accurate and all seven objections resolved.
+
+Objections: 3 (error 0, gap 0, unclear 0, nit 3). All three were verified independently and accepted; none is open and none is disputed.
+
+1. *Nit,* [[grp.sylow.false-binomial-congruence-for-any-modulus]]. "Where the argument fails" said that the orbit sizes $4$ and $2$ are not multiples of $6$, as if both broke the step of Proof A. The orbit of size $2$ is the one formed by the cosets of the subgroup of order $6$, the orbit that Proof A sets apart, whose size is the right-hand side $m = 2$; only the orbit of size $4$, with stabiliser of order $3$, breaks the step. *Changed:* the sentence now says exactly that, in agreement with the next sentence; the script now computes these orbits and asserts both facts.
+2. *Nit,* front matter. The connection from [[grp.sylow.binomial-congruence]] to [[grp.actions.lucas-congruence]] had the relation `specialises`, but its own reason says that the congruence modulo $p^{n-k+1}$ for $k < n$ is not a case of the Lucas congruence; and the Lucas congruence for general $a$ and $b$ is not a case of the binomial congruence either. *Changed:* the relation is now `illuminates`, and the reason begins by saying that the two statements overlap in one case and neither contains the other; the rest of the reason is unchanged.
+3. *Nit,* front matter. The reason given for [[grp.cosets.coset]] credited it with the fact, used in Exercise 7, that cosets form a group only for a normal subgroup; the solution cites [[grp.cosets.quotient-group]] for that, and the reason for that entry left Exercise 7 out. *Changed:* the reason for [[grp.cosets.coset]] now says that the solution of Exercise 7 computes a coset of $\langle (1\,2) \rangle$ in $S_3$ and counts the cosets of $X$ in $Q$ for step (6); the reason for [[grp.cosets.quotient-group]] now includes Exercise 7.
+
+**Units whose text changed after round 2:** [[grp.sylow.false-binomial-congruence-for-any-modulus]] (one sentence). The front matter also changed (one connection's relation and reason, and two reasons under `assumes`), and so did this Check record; these are not units. There is no third round: these edits after round 2 have not been re-examined by an attacker.
 
 **Script.** `checks/existence.py` builds its groups as sets of permutations with its own product (apply the right-hand factor first, as in the lesson), finds subgroups by joining cyclic subgroups, and lets groups translate their subsets by brute force. It asserts:
 
 - the pair: the orbits of $S_3$ on its $20$ subsets of size $3$ and of $C_6$ on its $15$ subsets of size $2$, with their stabilisers, the orbits of size $2$ and $3$ named in the text, and the two remainders;
 - the worked examples: the $2024 = 4 \cdot 8 + 83 \cdot 24$ subsets of $S_4$ and the four subgroups of order $3$, with their $32$ right cosets equal to their $32$ left cosets and two right cosets of each subgroup in each orbit; the class sizes and centralisers in $A_4$; the centre, the class sizes and the quotient of $D_4 \times C_3$, with the preimage $D_4$; the descent in $S_4$, with $H \cap P$, the orbit sizes $1$ and $2$, the coset $(2\,3)P$ and its conjugate subgroup;
-- the five false statements: each witness, the minimality arithmetic (for the composite modulus, every case with $d^n m \le 12$, $n = 0$ included, and the witness $\binom{16}{8} \equiv 6 \pmod 8$ for $d = 8$), and, by listing every group table of order at most $5$, that every group of order less than $6$ is abelian;
+- the five false statements: each witness, the minimality arithmetic (for the composite modulus, every case with $d^n m \le 12$, $n = 0$ included, the witness $\binom{16}{8} \equiv 6 \pmod 8$ for $d = 8$, and the orbits of a cyclic group of order $12$ on its subsets of size $6$, with the orbit of size $2$ formed by the cosets of the subgroup of order $6$ and the orbit of size $4$ with stabiliser of order $3$), and, by listing every group table of order at most $5$, that every group of order less than $6$ is abelian;
 - the answers to Exercises 1, 2, 3, 4, 6, 7, 10 (all of $GL_3(\mathbb{F}_2)$, the matrix $g$, and the orbit sizes of the remark), 11 (including $D_{100}$), 12, 13 and 20.
 
 It also checks instances only, which do not earn the mark `script`: the lemma on stabilisers of subsets for every subset of size at most $4$ of $S_3$, $A_4$ and $C_6$; the binomial congruence for $p \le 7$, $n \le 3$, $m < 16$ and every $k \le n$, and its Proof A in six cyclic groups; the congruence $\binom{2a}{2b} \equiv \binom{a}{b} \pmod 4$ for $a < 200$, its iterate $\binom{2^t m}{2^t} \equiv m \pmod 4$ for $t \le 6$ and $m < 40$, and the polynomial identity behind it for $a < 30$; the polynomial identity of Proof B for small $p$, $n$, $m$; the factor-by-factor claims of Exercise 17 for $p \le 7$, $n \le 3$, $m < 12$; the table and the bijection of Exercise 18; and the congruence of Exercise 19 in seven groups up to order $24$. The script finishes in under a second.

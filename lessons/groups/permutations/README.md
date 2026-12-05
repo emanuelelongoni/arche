@@ -27,7 +27,7 @@ The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01 | 22 | not yet attacked | | |
+| 01 | 23 | 26 (two rounds) | 0 | none |
 | 02 | 20 | not yet attacked | | |
 | 03 | 19 | not yet attacked | | |
 | 04 | 20 | not yet attacked | | |

@@ -358,6 +358,33 @@ instances("grp.pgroups.subgroups-subnormal", "(every proper subgroup of the same
 instances("grp.pgroups.homomorphism-onto-c-p", "(every proper subgroup lies in a maximal subgroup, of index p)")
 
 
+# --- grp.pgroups.subgroups-subnormal.proof-descend-through-a-maximal-subgroup: the comparison paragraph --
+def upper_central(G):
+    zs = [frozenset([G.e])]
+    while zs[-1] != G.set:
+        Z = zs[-1]
+        nxt = frozenset(g for g in G.elements
+                        if all(G.m(G.inv(g), G.inv(h), g, h) in Z for h in G.elements))
+        assert nxt > Z
+        zs.append(nxt)
+    return zs
+
+
+def products_chain(G, H):
+    return [G.gen(set(H) | set(Z)) for Z in upper_central(G)]
+
+
+zD8 = upper_central(D8)
+assert zD8 == [frozenset([D8.e]), D8.gen([R4]), D8.gen([R2]), D8.set]
+HD = D8.gen([S, R2])
+assert products_chain(D8, HD) == [HD, HD, HD, D8.set]  # one strict step, as n - k = 1
+assert len(set(products_chain(D8, frozenset([D8.e])))) - 1 == 3  # three strict steps for H = {e}, against n - k = 4
+for G in [abelian(4, 2), abelian(2, 2, 2), abelian(9), abelian(3, 3)]:
+    assert len(set(products_chain(G, frozenset([G.e])))) - 1 == 1
+instances("grp.pgroups.subgroups-subnormal.proof-descend-through-a-maximal-subgroup",
+          "(upper central series of D_8 and the chains H Z_i; abelian groups: one step from {e})")
+
+
 # --- grp.pgroups.eg-normaliser-chain-in-heisenberg ------------------------------------------
 x = (1, 0, 0)
 Hx = H27.gen([x])
@@ -451,6 +478,25 @@ assert len(H0) == 2 and len(N0) == 8 and N0 == frozenset((g, c) for g in K4 for 
 assert not D4xC2.is_normal(H0)
 done("grp.pgroups.false-normaliser-grows-by-p")
 
+# grp.pgroups.false-normalisers-grow-in-infinite-p-groups: the infinite dihedral 2-group is the union of the
+# dihedral groups D_(2^M), r standing for a generator of mu_M. Inside each, for k < M, the elements normalising
+# H_k = mu_k u mu_k s are exactly H_(k+1); and eta^2 omega s is the conjugate of omega s by a rotation eta.
+for M in range(2, 7):
+    G, rr, ss = dihedral(2 ** M)
+    rot = [G.power(rr, i) for i in range(2 ** M)]
+    for eta in rot:
+        for om in rot:
+            assert G.conj(eta, G.m(om, ss)) == G.m(eta, eta, om, ss)
+
+    def Hk(k):
+        mu = G.gen([G.power(rr, 2 ** (M - k))]) if k > 0 else frozenset([G.e])
+        return frozenset(mu | {G.m(w, ss) for w in mu})
+    assert Hk(0) == G.gen([ss])
+    for k in range(M):
+        assert len(Hk(k)) == 2 ** (k + 1) and G.normaliser(Hk(k)) == Hk(k + 1)
+instances("grp.pgroups.false-normalisers-grow-in-infinite-p-groups",
+          "(the finite dihedral groups D_(2^M), 2 <= M <= 6, inside the infinite dihedral 2-group: N(H_k) = H_(k+1))")
+
 
 # --- exercises --------------------------------------------------------------------------------
 # Exercise 1: every normaliser in D_4 and in Q_8
@@ -460,6 +506,16 @@ assert {H for H in nd if nd[H] == D4.set} == {frozenset([e4]), D4.gen([r2]), D4.
 assert nd[D4.gen([s])] == nd[D4.gen([r2s])] == K4
 assert nd[D4.gen([rs])] == nd[D4.gen([r3s])] == D4.gen([rs, r2])
 assert len(Q8.subgroups()) == 6 and all(Q8.normaliser(H) == Q8.set for H in Q8.subgroups())
+# the conjugation formulas of the solution: r^j (r^i s) r^-j = r^(i+2j) s and (r^j s)(r^i s)(r^j s)^-1 = r^(2j-i) s,
+# and the normaliser of <r^i s> is {e, r^2, r^i s, r^(i+2) s}
+for i in range(4):
+    ris = D4.m(D4.power(r, i), s)
+    for j in range(4):
+        rj = D4.power(r, j)
+        assert D4.conj(rj, ris) == D4.m(D4.power(r, (i + 2 * j) % 4), s)
+        assert D4.conj(D4.m(rj, s), ris) == D4.m(D4.power(r, (2 * j - i) % 4), s)
+        assert (D4.conj(D4.m(rj, s), ris) == ris) == ((j - i) % 4 in (0, 2))
+    assert D4.normaliser(D4.gen([ris])) == frozenset([e4, r2, ris, D4.m(D4.power(r, (i + 2) % 4), s)])
 done("x.grp.pgroups.normalisers-grow.01")
 
 # Exercise 2
@@ -529,6 +585,9 @@ orbits = set()
 for C in cos:
     orbits.add(frozenset(frozenset(S4.mul(h, c) for c in C) for h in S3in4))
 assert sorted(len(O) for O in orbits) == [1, 3]
+# only one coset is fixed (so the conclusion of step (4) is false), and K is its own normaliser (so is that of (6))
+assert [C for C in cos if all(frozenset(S4.mul(h, c) for c in C) == C for h in S3in4)] == [S3in4]
+assert S4.normaliser(S3in4) == S3in4
 done("x.grp.pgroups.normalisers-grow.08")
 
 # Exercise 9: G' is proper and lies in every maximal subgroup

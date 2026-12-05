@@ -374,6 +374,8 @@ U = "grp.homs.false-aut-of-abelian-is-units"
 V = [0, 1, 2, 3]  # V_4 as bit pairs under xor
 autV = [f for f in permutations(V) if f[0] == 0 and all(f[x ^ y] == f[x] ^ f[y] for x in V for y in V)]
 assert len(autV) == 6 and phi(4) == 2, U
+# round 2: an automorphism may send the generators 1, 2 to any two distinct non-identity elements, 3 * 2 = 6 choices
+assert sorted((f[1], f[2]) for f in autV) == sorted((x, y) for x in (1, 2, 3) for y in (1, 2, 3) if x != y), U
 for k in range(1, 9):
     power_map = tuple(x if k % 2 else 0 for x in V)  # x^k in V_4
     assert power_map == ((0, 1, 2, 3) if k % 2 else (0, 0, 0, 0)), U
@@ -398,6 +400,15 @@ for p in ODD_PRIMES:
     if first:
         break
 assert first == (3, 8), U
+# least modulus: the smaller positive primitive roots 2 and 5 modulo 3 are primitive roots modulo 9
+assert [g for g in range(1, 8) if is_prim_root(g, 3)] == [2, 5] and is_prim_root(2, 9) and is_prim_root(5, 9), U
+assert [pow(2, i, 9) for i in range(1, 7)] == [2, 4, 8, 7, 5, 1], U
+assert [pow(5, i, 9) for i in range(1, 7)] == [5, 7, 8, 4, 2, 1], U
+# round 2: for p = 3 the witnesses are exactly the g = 8 = -1 (mod 9); primitive roots mod 3 are g = 2, 5, 8 (mod 9)
+for g in range(-50, 51):
+    assert (is_prim_root(g % 3, 3)) == (g % 9 in (2, 5, 8)), (U, g)
+    assert (is_prim_root(g % 3, 3) and not is_prim_root(g % 9, 9)) == (g % 9 == 8), (U, g)
+assert min(g for g in range(1, 50) if is_prim_root(g, 3) and not is_prim_root(g, 9)) == 8, U
 assert is_prim_root(7, 5) and mord(7, 25) == 4, U
 # with 1 < g < p, the smallest prime with a witness is 29, witness 14
 found = [(p, g) for p in ODD_PRIMES for g in range(2, p) if is_prim_root(g, p) and pow(g, p - 1, p * p) == 1]
@@ -474,7 +485,16 @@ done(U, "instances only")
 U = "x.grp.homs.aut-of-cyclic.07"
 assert 360 == 8 * 9 * 5 and phi(360) == 96 == 4 * 6 * 4, U
 assert unit_order_profile(360) == cyclic_order_profile([2, 2, 6, 4]), U
+# (a) as asked since round 1: cyclic factors of prime-power order, C_2 x C_2 x C_2 x C_3 x C_4,
+# the same group as C_2 x C_2 x C_6 x C_4 and C_2 x C_2 x C_2 x C_12
+assert unit_order_profile(360) == cyclic_order_profile([2, 2, 2, 3, 4]) == cyclic_order_profile([2, 2, 2, 12]), U
 assert len(sqrt_one(360)) == 16, U
+# round 2: (b) counts x with 0 <= x < 360, and every solution is a unit
+sols = [x for x in range(360) if x * x % 360 == 1]
+assert len(sols) == 16 and all(gcd(x, 360) == 1 for x in sols), U
+# round 2: (c) the unit 137 has coordinates of orders 1, 6, 4 and order 12
+assert (137 % 8, 137 % 9, 137 % 5) == (1, 2, 2), U
+assert (mord(1, 8), mord(2, 9), mord(2, 5), mord(137, 360)) == (1, 6, 4, 12), U
 assert max(mord(u, 360) for u in units(360)) == 12 and not is_cyclic_units(360), U
 done(U)
 

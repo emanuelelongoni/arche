@@ -356,6 +356,11 @@ assert c["C"] == c["K"] == T and c["L"] == c["L0"] == A4 and c["R"] == c["R0"] =
 s123 = P("(1 2 3)")
 assert mul(mul(s123, P("(1 2)(3 4)")), inv(s123)) == P("(1 4)(2 3)")
 assert not normal4(S4set("e", "(1 2)(3 4)"), A4)
+# (c), the remark: with B = V4 and B0 = {e} the conclusion still holds
+A0c = S4set("e", "(1 2)(3 4)")
+c = check_butterfly(S4, A4, A0c, V4, E4)
+assert c["C"] == c["L"] == c["R"] == V4 and c["K"] == c["L0"] == c["R0"] == A0c
+assert normalises4(c["C"], A0c) and len(V4) // len(A0c) == 2
 done("x.grp.homs.butterfly.02")
 
 
@@ -457,6 +462,12 @@ assert not normal4(c["K"], FIX2) and not normal4(c["K"], FIX4)
 # no witness in S3 or in D4; in S3 two different subgroups include one of order at most 3
 subs3 = S3.subgroups()
 assert all(min(len(A), len(B)) <= 3 for A in subs3 for B in subs3 if A != B)
+# in D4 two different subgroups include one of order at most 4; those are abelian, as are those of S3 of order at most 3
+subsD = [X for X in S4.subgroups() if X <= DP]
+assert all(min(len(A), len(B)) <= 4 for A in subsD for B in subsD if A != B)
+t4, t3 = S4.table, S3.table
+assert all(t4[x][y] == t4[y][x] for X in subsD if len(X) <= 4 for x in X for y in X)
+assert all(t3[x][y] == t3[y][x] for X in subs3 if len(X) <= 3 for x in X for y in X)
 for G, H in ((S3, S3.all), (S4, DP)):
     prodG, _, _, normalG, _, _ = tools(G)
     subsH = [X for X in G.subgroups() if X <= H]

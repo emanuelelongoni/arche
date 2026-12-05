@@ -377,6 +377,12 @@ for p in (2, 3, 5):
     nil = [(a, b, c, d) for a, b, c, d in product(range(p), repeat=4)
            if ((a * a + b * c) % p, (a * b + b * d) % p, (c * a + d * c) % p, (c * b + d * d) % p) == (0, 0, 0, 0)]
     assert len(nil) == p * p
+    # by Cayley-Hamilton, N^2 = 0 exactly when trace N = 0 and det N = 0
+    assert sorted(nil) == sorted((a, b, c, d) for a, b, c, d in product(range(p), repeat=4)
+                                 if (a + d) % p == 0 and (a * d - b * c) % p == 0)
+    # the count of a^2 + bc = 0: (p - 1) p with b != 0, and p with b = 0
+    assert sum(1 for a, b, c in product(range(p), repeat=3) if b and (a * a + b * c) % p == 0) == (p - 1) * p
+    assert sum(1 for a, c in product(range(p), repeat=2) if (a * a) % p == 0) == p
     # A has order p exactly when A - I is a non-zero N with N^2 = 0
     assert sorted(ordp) == sorted(((a + 1) % p, b, c, (d + 1) % p) for a, b, c, d in nil if (a, b, c, d) != (0, 0, 0, 0))
     syl = {G.closure([A]) for A in ordp}
@@ -542,6 +548,15 @@ for seq in S6:
     q = perm(6, (a, b, c), (d, e, f))
     counts[q] = counts.get(q, 0) + 1
 assert len(counts) == 40 and set(counts.values()) == {18}
+# S_6 sorted by the conjugate sigma pi sigma^-1: 40 batches, each a left coset of the centraliser
+byconj = {}
+for g in S6:
+    byconj.setdefault(pmul(pmul(g, sigma), pinv(g)), set()).add(g)
+assert set(byconj) == set(t33) and len(byconj) == 40
+for tau, batch in byconj.items():
+    g0 = next(iter(batch))
+    assert batch == {pmul(g0, z) for z in cent} and len(batch) == 18
+assert 720 == 40 * len(cent)
 done("x.tech.count-two-ways.05")
 
 # --- Exercise 6 -----------------------------------------------------------------------
@@ -711,6 +726,10 @@ assert {rebase((u0, v0), M) for M in mats} == {(u0, v0), (v0, u0), (u0, uv), (uv
 rorbits = {frozenset(rebase(P, M) for M in mats) for P in pairs}
 assert len(rorbits) == 7 == 42 // 6
 assert all(len({E.closure(list(P)) for P in O}) == 1 for O in rorbits)
+# each orbit is exactly the set of the 6 generating pairs of one subgroup of order 4
+assert rorbits == {frozenset(v) for v in gen.values()}
+# 11 points, orbits of size 3 and 7: two orbits of size 7 would make 14 > 11
+assert 2 * 7 > 11
 # a group of order 8 on 5 points: the number of fixed points is odd, so at least 1
 assert all(f % 2 == 1 for f in range(6) for m in range(3) for q in range(2) if f + 2 * m + 4 * q == 5)
 # left and right inverse: nothing to count; the order of GL_2(F_p)

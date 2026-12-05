@@ -294,6 +294,17 @@ assert frozenset(new.values()) == stab1
 # the other complements are its conjugates by elements of V: one class of four
 assert check_complements_vs_h1(A4, V, "A4/V4")[:2] == (4, 1)
 assert {A4.conj_set(v, stab1) for v in V} == set(complements(A4, V))
+# Composed left to right instead, the same formulas give a different factor set and the stabiliser of 2.
+A4lr = Grp(A4.elts, lambda s_, t_: compose(t_, s_))
+Q_ = lambda *cs: A4lr.i(cyc(4, *cs))
+seclr = {0: A4lr.e, 1: Q_((1, 2, 3)), 2: Q_((1, 2, 4))}
+assert A4lr.mul[Q_((1, 3, 2))][Q_((1, 4, 2))] == Q_((1, 3), (2, 4))
+flr = {(x, y): A4lr.mul[A4lr.mul[seclr[x]][seclr[y]]][A4lr.inv[seclr[(x + y) % 3]]] for x in range(3) for y in range(3)}
+assert flr[(1, 1)] == Q_((1, 3), (2, 4)) and flr[(1, 2)] == Q_((1, 4), (2, 3))
+clr = {x: A4lr.mul[A4lr.mul[flr[(x, 0)]][flr[(x, 1)]]][flr[(x, 2)]] for x in range(3)}
+newlr = {x: A4lr.mul[clr[x]][seclr[x]] for x in range(3)}
+assert newlr[1] == Q_((1, 3, 4)) and newlr[2] == Q_((1, 4, 3))
+assert frozenset(newlr.values()) == frozenset(g for g in range(A4lr.n) if A4lr.elts[g][1] == 1)
 # Proof B's picture: the classes of transversals and their stabilisers (computed in the next block).
 done("grp.extensions.eg-averaging-in-a4")
 
@@ -424,6 +435,10 @@ nc, ncl, (z1, b1) = check_complements_vs_h1(S3, A3, "S3")
 assert (nc, ncl, z1, b1) == (3, 1, 3, 3)
 done("grp.extensions.false-h1-counts-complements")
 
+# Proof A, the remark on item 3: in V4, a subgroup A of order 2 has order [V4 : A] = 2 and is not a complement of itself.
+assert len(Aa) == V4.n // len(Aa) == 2 and Aa & Aa != {V4.e} and Aa not in complements(V4, Aa)
+done("grp.extensions.schur-zassenhaus-abelian-kernel.proof-average-the-factor-set (the remark on item 3)")
+
 
 # False: every Hall subgroup has a complement. A5 and a Sylow 2-subgroup.
 A5 = perm_group([cyc(5, (1, 2, 3)), cyc(5, (1, 2, 3, 4, 5))])
@@ -524,6 +539,15 @@ assert check_order_kills(range(4), lambda x, y: (x + y) % 4, 0, act=lambda x, a:
 assert check_order_kills(range(3), lambda x, y: (x + y) % 3, 0, act=lambda x, a: a, **z(3)) > 0
 done("grp.extensions.order-kills-cohomology (instances)")
 
+# The remark after order-kills-cohomology: C2 acting on Q/Z by sign. Multiplication by 2 is onto and not one to one,
+# A^Q = {a : -a = a} = {0, 1/2} and N(a) = a + t.a = 0, so A^Q / N(A) has order 2 (H^2 by h2-of-cyclic; the
+# infinite group is sampled on all fractions with denominator at most 24).
+sample = sorted({Fraction(k, m) for m in range(1, 25) for k in range(m)})
+assert [q for q in sample if modone(-q) == q] == [Fraction(0), half]
+assert all(modone(q + modone(-q)) == 0 for q in sample)  # N = 0
+assert all(modone(2 * (q / 2)) == q for q in sample) and modone(2 * half) == 0
+done("grp.extensions.order-kills-cohomology (the remark: Q/Z with the sign action of C_2, the finite part)")
+
 
 # central-coprime-is-direct, instance: S3 x C5 with centre C5; Proof B's complement {g : g^6 = e} is S3 x 0.
 S3xC5 = Grp([(g, k) for g in range(S3.n) for k in range(5)], lambda u, v: (S3.mul[u[0]][v[0]], (u[1] + v[1]) % 5))
@@ -564,6 +588,11 @@ stabs = {frozenset(g for g in range(S4.n) if S4.elts[g][p] == p) for p in range(
 assert set(cs) == stabs and len(cs) == 4 and len(classes_of(S4, cs)) == 1
 assert {K for K in S4.small_subgroups() if len(K) == 6} == stabs
 assert check_complements_vs_h1(S4, VS, "S4/V4")[:2] == (4, 1)
+# no element of V other than e commutes with every element of a point stabiliser; (1 2)(3 4) and (1 3)
+for K in stabs:
+    assert [v for v in VS if all(S4.mul[v][k] == S4.mul[k][v] for k in K)] == [S4.e]
+v1234, t13 = S4.i(cyc(4, (1, 2), (3, 4))), S4.i(cyc(4, (1, 3)))
+assert S4.elts[t13][3] == 3 and S4.mul[v1234][t13] != S4.mul[t13][v1234]
 cs = complements(A4, V)
 assert len(cs) == 4 and len(classes_of(A4, cs)) == 1
 assert set(cs) == {K for K in A4.small_subgroups() if len(K) == 3}
@@ -627,6 +656,162 @@ for G, A in ((S3, A3), (A4, V), (D4, Akl), (S4, VS), (F21, A7)):
         assert NK == frozenset(G.mul[x][k] for x in CA for k in K)
         assert len({G.conj_set(g, K) for g in range(G.n)}) == len(A) // len(CA)
 done("x.grp.extensions.derivations-and-schur-zassenhaus.10 (instances)")
+
+# 11: the finite example. S3 permuting the coordinates of F_3^3, acting on W = the sum-zero vectors.
+def rank_mod(rows, p):
+    rows = [list(r) for r in rows]
+    rank = 0
+    for col in range(len(rows[0]) if rows else 0):
+        piv = next((i for i in range(rank, len(rows)) if rows[i][col] % p), None)
+        if piv is None:
+            continue
+        rows[rank], rows[piv] = rows[piv], rows[rank]
+        inv = pow(rows[rank][col], p - 2, p)
+        rows[rank] = [x * inv % p for x in rows[rank]]
+        for i in range(len(rows)):
+            if i != rank and rows[i][col] % p:
+                fac = rows[i][col]
+                rows[i] = [(x - fac * y) % p for x, y in zip(rows[i], rows[rank])]
+        rank += 1
+    return rank
+
+
+def cohomology_dims(Q, p, k, mat):
+    """Q a Grp, acting on F_p^k by the matrices mat[x]. Returns dims of Z^1, B^1, Z^2, B^2 (normalised)."""
+    Qs = [x for x in range(Q.n) if x != Q.e]
+    ix1 = {x: i for i, x in enumerate(Qs)}
+    pairs = [(x, y) for x in Qs for y in Qs]
+    ix2 = {pr: i for i, pr in enumerate(pairs)}
+    n1, n2 = len(Qs) * k, len(pairs) * k
+
+    def put(row, base, coeff):  # add coeff (a k x k matrix) acting on block `base`, for output row r
+        for r in range(k):
+            for c in range(k):
+                row[r][base + c] = (row[r][base + c] + coeff[r][c]) % p
+
+    I = [[int(r == c) for c in range(k)] for r in range(k)]
+    neg = lambda M: [[(-v) % p for v in row] for row in M]
+    # d on 1-cochains: (dc)(x, y) = c(x) + x.c(y) - c(xy), one block of k rows per pair
+    D1 = []
+    for (x, y) in pairs:
+        row = [[0] * n1 for _ in range(k)]
+        put(row, ix1[x] * k, I)
+        put(row, ix1[y] * k, mat[x])
+        if Q.mul[x][y] != Q.e:
+            put(row, ix1[Q.mul[x][y]] * k, neg(I))
+        D1.extend(row)
+    # derivations: c(xy) = c(x) + x.c(y) for all x, y (including those with xy = e)
+    rank_d1 = rank_mod([list(col) for col in zip(*D1)], p) if D1 else 0
+    z1 = n1 - rank_d1
+    b2 = rank_d1
+    # cocycle identity: x.f(y,z) + f(x,yz) - f(x,y) - f(xy,z) = 0 for x, y, z != e
+    D2 = []
+    for x in Qs:
+        for y in Qs:
+            for z_ in Qs:
+                row = [[0] * n2 for _ in range(k)]
+                put(row, ix2[(y, z_)] * k, mat[x])
+                if Q.mul[y][z_] != Q.e:
+                    put(row, ix2[(x, Q.mul[y][z_])] * k, I)
+                put(row, ix2[(x, y)] * k, neg(I))
+                if Q.mul[x][y] != Q.e:
+                    put(row, ix2[(Q.mul[x][y], z_)] * k, neg(I))
+                D2.extend(row)
+    z2 = n2 - rank_mod(D2, p)
+    # principal derivations: a -> (a - x.a)_x
+    B1rows = []
+    for c in range(k):
+        e_c = [int(r == c) for r in range(k)]
+        B1rows.append([(e_c[r] - mat[x][r][c]) % p for x in Qs for r in range(k)])
+    return z1, rank_mod(B1rows, p), z2, b2
+
+
+# sanity: known cases. C3 trivially on F_3: H^1 = H^2 = F_3. S3 trivially on F_3: H^1 = H^2 = 0.
+C3 = Grp(range(3), lambda x, y: (x + y) % 3)
+z1_, b1_, z2_, b2_ = cohomology_dims(C3, 3, 1, {x: [[1]] for x in range(3)})
+assert (z1_ - b1_, z2_ - b2_) == (1, 1)
+z1_, b1_, z2_, b2_ = cohomology_dims(S3, 3, 1, {x: [[1]] for x in range(6)})
+assert (z1_ - b1_, z2_ - b2_) == (0, 0)
+# C2 inverting Z/3: H^1 = H^2 = 0 (gcd(2, 3) = 1)
+C2 = Grp(range(2), lambda x, y: (x + y) % 2)
+z1_, b1_, z2_, b2_ = cohomology_dims(C2, 3, 1, {0: [[1]], 1: [[2]]})
+assert (z1_ - b1_, z2_ - b2_) == (0, 0)
+
+S3p = perm_group([cyc(3, (1, 2)), cyc(3, (1, 2, 3))])
+
+
+def pact(x, v):  # the coordinate of x.v at place x(i) is v_i
+    out = [0, 0, 0]
+    for i in range(3):
+        out[S3p.elts[x][i]] = v[i]
+    return tuple(out)
+
+
+F33 = list(product(range(3), repeat=3))
+W = [v for v in F33 if sum(v) % 3 == 0]
+add33 = lambda u, v: tuple((a_ + b_) % 3 for a_, b_ in zip(u, v))
+sub33 = lambda u, v: tuple((a_ - b_) % 3 for a_, b_ in zip(u, v))
+assert len(W) == 9 and all(pact(x, v) in W for x in range(6) for v in W)
+assert all(pact(S3p.mul[x][y], v) == pact(x, pact(y, v)) for x in range(6) for y in range(6) for v in F33)
+L = [(c_, c_, c_) for c_ in range(3)]
+assert set(L) <= set(W) and [v for v in W if all(pact(x, v) == v for x in range(6))] == L  # W^{S3} = L
+rho, tau = S3p.i(cyc(3, (1, 2, 3))), S3p.i(cyc(3, (1, 2)))
+for g in (rho, S3p.mul[rho][rho]):
+    g2 = S3p.mul[g][g]
+    # the norm of a cyclic shift is zero on W, and its fixed vectors are L
+    assert all(add33(add33(v, pact(g, v)), pact(g2, v)) == (0, 0, 0) for v in W)
+    assert [v for v in W if pact(g, v) == v] == L
+# the derivation d(x) = x.w0 - w0, w0 = (1, 0, 0): values in W, a derivation, not principal in W
+w0 = (1, 0, 0)
+dW = {x: sub33(pact(x, w0), w0) for x in range(6)}
+assert all(dW[x] in W for x in range(6))
+assert all(dW[S3p.mul[x][y]] == add33(dW[x], pact(x, dW[y])) for x in range(6) for y in range(6))
+principalW = {tuple(sub33(b_, pact(x, b_)) for x in range(6)) for b_ in W}
+assert tuple(dW[x] for x in range(6)) not in principalW and len(principalW) == 3
+# the semidirect product W x| S3 of order 54: 9 complements in 3 classes
+G54 = semidirect(W, add33, range(6), lambda x, y: S3p.mul[x][y], pact)
+W54 = frozenset(G54.i((v, S3p.e)) for v in W)
+assert G54.n == 54
+nc, ncl, (z1, b1) = check_complements_vs_h1(G54, W54, "W x| S3")
+assert (nc, ncl, z1, b1) == (9, 3, 9, 3)
+# the complements by hand: the graphs of d^w(x) = x.w - w for w in F_3^3; w, w' give the same graph exactly when
+# w - w' lies in L, and conjugate graphs exactly when w and w' have the same coordinate sum
+comps54 = complements(G54, W54)
+dw = lambda w: tuple(sub33(pact(x, w), w) for x in range(6))
+assert all(v in W for w in F33 for v in dw(w))
+assert all(dw(w)[S3p.mul[x][y]] == add33(dw(w)[x], pact(x, dw(w)[y])) for w in F33 for x in range(6) for y in range(6))
+graph54 = {w: frozenset(G54.i((dw(w)[x], x)) for x in range(6)) for w in F33}
+assert set(graph54.values()) == set(comps54) and len(comps54) == 9
+assert all((graph54[w] == graph54[w2]) == (sub33(w, w2) in L) for w in F33 for w2 in F33)
+cls54 = classes_of(G54, comps54)
+cl_index = {K: j for j, cl in enumerate(cls54) for K in cl}
+assert sorted(len(cl) for cl in cls54) == [3, 3, 3]
+assert all((cl_index[graph54[w]] == cl_index[graph54[w2]]) == (sum(w) % 3 == sum(w2) % 3) for w in F33 for w2 in F33)
+# d^v is principal in W exactly when v lies in W
+assert all((dw(v) in principalW) == (v in W) for v in F33)
+# the pairing in step 3: for each lift u of tau of order 2, an odd number of lifts g of rho have u g u^-1 = g^-1
+lifts_rho = [G54.i((v, rho)) for v in W]
+lifts_tau2 = [G54.i((v, tau)) for v in W if G54.order(G54.i((v, tau))) == 2]
+assert lifts_tau2 and all(G54.order(g) == 3 for g in lifts_rho)
+for u in lifts_tau2:
+    fixed = [g for g in lifts_rho if G54.conj(u, g) == G54.inv[g]]
+    assert len(fixed) % 2 == 1
+# H^2(S3, W) = 0 and |H^1| = 3, by linear algebra over F_3 in the basis w1 = (1, 2, 0), w2 = (0, 1, 2) of W
+basis = [(1, 2, 0), (0, 1, 2)]
+coords = {}
+for a_ in range(3):
+    for b_ in range(3):
+        coords[add33(tuple(a_ * c_ % 3 for c_ in basis[0]), tuple(b_ * c_ % 3 for c_ in basis[1]))] = (a_, b_)
+assert len(coords) == 9 and set(coords) == set(W)
+matW = {x: [list(r) for r in zip(*[coords[pact(x, w)] for w in basis])] for x in range(6)}
+z1_, b1_, z2_, b2_ = cohomology_dims(S3p, 3, 2, matW)
+assert (3 ** z1_, 3 ** b1_) == (9, 3) and z2_ == b2_  # |Z^1| = 9, |B^1| = 3, H^2 = 0
+# the cyclic case: |H^1| = |H^2| for C3 acting on W by the shift (both of order 3), so a cyclic Q cannot work
+C3p = S3p.closure([rho])
+C3sub = Grp(sorted(C3p), lambda x, y: S3p.mul[x][y])
+z1_, b1_, z2_, b2_ = cohomology_dims(C3sub, 3, 2, {C3sub.i(x): matW[x] for x in C3p})
+assert z1_ - b1_ == z2_ - b2_ == 1
+done("x.grp.extensions.derivations-and-schur-zassenhaus.11 (the finite example: S3 on the sum-zero vectors of F_3^3)")
 
 # 12: S3 x C5: centre C5 of order prime to 6, and G / Z(G) = S3 has trivial centre.
 assert len(Z) == 5 and gcd(5, 6) == 1 and S3.centre() == frozenset({S3.e})

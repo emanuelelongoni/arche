@@ -472,6 +472,17 @@ for A in subsets12:
             assert any(all(dv(a, b) for a in A) for b in B)
 # in a lattice, lcm(B) lies above A but need not lie in B
 assert 6 not in {2, 3}
+# B finite and P a chain: fails only at B empty (A = B = empty, A below B, no b at all) ...
+assert dom(set(), set(), usual) and not any(True for b in set())
+# ... and holds for every non-empty B in a finite chain (here 0 < 1 < ... < 5)
+chain6 = list(range(6))
+subsets6 = [set(S) for k in range(7) for S in combinations(chain6, k)]
+for A in subsets6:
+    for B in subsets6:
+        if B and dom(A, B, usual):
+            assert any(all(usual(a, b) for a in A) for b in B)
+# B finite and non-empty in a lattice is not enough: the witness {2, 3} in (N, |) above
+assert dom({2, 3}, {2, 3}, dv) and not any(all(dv(a, b) for a in (2, 3)) for b in (2, 3))
 done("x.grp.order.mixed-sheet.03")
 
 
@@ -755,9 +766,12 @@ def sigma(n):
 
 for n in range(3, 13):
     assert len(subgroups(dihedral(n)[0])) == len(divisors(n)) + sigma(n), n
-over = [n for n in range(2, 61) if len(divisors(n)) + sigma(n) > 2 * n]
-equal = [n for n in range(2, 61) if len(divisors(n)) + sigma(n) == 2 * n]
-assert equal == [3, 14, 52] and over[:12] == [2, 4, 6, 8, 10, 12, 16, 18, 20, 24, 28, 30]
+# D_1 = C_2 and D_2 = V_4 also have d(n) + sigma(n) subgroups
+assert len(subgroups(C2)) == 2 == len(divisors(1)) + sigma(1) and len(C2) == 2 * 1
+assert len(SUB["V4"]) == 5 == len(divisors(2)) + sigma(2)
+over = [n for n in range(1, 61) if len(divisors(n)) + sigma(n) > 2 * n]
+equal = [n for n in range(1, 61) if len(divisors(n)) + sigma(n) == 2 * n]
+assert equal == [1, 3, 14, 52] and over[:12] == [2, 4, 6, 8, 10, 12, 16, 18, 20, 24, 28, 30]
 assert all(n % 2 == 0 for n in over)
 odd_over = [n for n in range(3, 1001, 2) if len(divisors(n)) + sigma(n) > 2 * n]
 assert odd_over == [315, 945] and (len(divisors(315)), sigma(315)) == (12, 624)
@@ -790,6 +804,9 @@ assert len({conj(g, H2) for g in S4}) == 3 and len({conj(g, H3) for g in S4}) ==
 assert len({conj(g, H4) for g in S4}) == 4
 T3 = closure([cyc(4, (0, 1, 2))], 4)
 assert len(A4) // len(T3) == 4 and core(T3, A4) == E4 and len({conj(g, T3) for g in A4}) == 4
+# the bound n! is attained exactly for the Sylow 2-subgroup, the point stabiliser and A_4
+attained = [i for i, (H, n, K) in enumerate(expect) if len(S4) // len(K) == factorial(n)]
+assert attained == [2, 3, 4] and len(A4) // len(core(T3, A4)) != factorial(4)
 done("x.grp.order.mixed-sheet.19")
 
 

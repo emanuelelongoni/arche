@@ -25,7 +25,7 @@ assumes:
   - id: grp.order.subgroups-form-a-chain
     reason: The theorem on one maximal subgroup is set beside it, and Exercise 7(e) uses its infinite case.
   - id: grp.order.finitely-many-subgroups
-    reason: Exercise 7 uses that a group with finitely many subgroups is finite.
+    reason: Exercise 7, the solution of Exercise 21(b) and the comparison after Proof B on Boolean lattices use that a group with finitely many subgroups is finite.
   - id: grp.order.correspondence-lattice-isomorphism
     reason: The example on infinite groups and the solution of Exercise 11 match the subgroups above a normal subgroup with the subgroups of the quotient, maximal subgroups with maximal subgroups.
   - id: grp.order.abelian-maximal-subgroup-criterion
@@ -126,7 +126,7 @@ connections:
     reason: The subgroups of finite index are closed under finite meets and not under infinite ones, so they form a sublattice that need not be complete.
 checks:
   scripts: [checks/mixed_sheet.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 6, open: 0, note: "one round so far: round 1 read the whole lesson; 6 raised (1 error, 1 gap, 2 unclear, 2 nits), all resolved; the changed units have not yet been attacked again"}
 ---
 
 # Mixed sheet, sets, order and lattices at work in groups
@@ -137,7 +137,7 @@ Notation, as in [[lesson.grp.order.subgroup-lattice]]: $\operatorname{Sub}(G)$ i
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.order.pair-c8-and-c30 check=script -->
+<!-- unit: kind=pair id=grp.order.pair-c8-and-c30 check=attacked,script -->
 **A chain and a cube.**
 
 *Case 1: $C_8$.* Let $C_8 = \langle b \rangle$. It has one subgroup of each order dividing $8$ ([[grp.foundations.subgroups-of-cyclic]]):
@@ -148,7 +148,7 @@ of orders $1, 2, 4, 8$. Any two are comparable, so $\operatorname{Sub}(C_8)$ is 
 
 *Case 2: $C_{30}$.* Let $C_{30} = \langle c \rangle$. It has one subgroup of each order $d$ dividing $30$, namely $\langle c^{30/d} \rangle$, eight in all, and the subgroup of order $d$ lies in the subgroup of order $d'$ exactly when $d \mid d'$ ([[grp.order.subgroups-of-cyclic-as-divisors]]). Label the subgroup of order $d$ by the set of primes dividing $d$. Since $30 = 2 \cdot 3 \cdot 5$ has no repeated prime, $d \mid d'$ exactly when the label of $d$ lies inside the label of $d'$ ([[grp.order.eg-subsets-as-squarefree-divisors]]). So $\operatorname{Sub}(C_{30})$ has the shape of $\mathcal{P}(\lbrace 2, 3, 5 \rbrace)$: a cube, with $\lbrace e \rbrace$ at the bottom, the subgroups of orders $2, 3, 5$ above it, those of orders $6, 10, 15$ above those, and $C_{30}$ at the top. There are three maximal subgroups, of orders $15$, $10$ and $6$. Every subgroup $H$ has a partner $K$, the subgroup of order $30/|H|$, with $H \cap K = \lbrace e \rbrace$ and $H \vee K = C_{30}$, just as every subset has a complement.
 
-**Prompt.** Both groups are cyclic. What in the order of a cyclic group decides whether its subgroups form a chain, whether they form a lattice of subsets, or neither? Is either shape possible for a group that is not cyclic?
+**Prompt.** Both groups are cyclic. What in the order of a cyclic group decides whether its subgroups form a chain, whether they form a lattice of subsets, or neither? Is either shape possible for a finite group that is not cyclic?
 
 <details>
 <summary>What the two cases share</summary>
@@ -157,11 +157,13 @@ Both lattices are divisor lattices: $\operatorname{Sub}(C_n) \cong D(n)$, and wr
 
 The two shapes are also characteristic of these orders among all finite groups, not only among cyclic ones. A finite group whose subgroups form a chain, or which has exactly one maximal subgroup, is cyclic of prime power order ([[grp.order.one-maximal-subgroup]]); a finite group whose subgroup lattice is a lattice of subsets is cyclic of squarefree order ([[grp.order.boolean-subgroup-lattice]]). The number of maximal subgroups of $C_n$ is the number of primes dividing $n$: one in Case 1, three in Case 2.
 
+Finiteness matters here. Among infinite groups both shapes occur without a cyclic group: the subgroups of the Prüfer group $C_{p^\infty}$ form a chain ([[grp.order.subgroups-form-a-chain]]), and the group $G_S$ of [[x.grp.order.mixed-sheet.21]], built from an infinite set $S$ of primes, has a lattice of subsets as its subgroup lattice. Neither is cyclic: each is infinite and every element has finite order, while an infinite cyclic group is a copy of $\mathbb{Z}$.
+
 </details>
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.order.one-maximal-subgroup check=script -->
+<!-- unit: kind=theorem id=grp.order.one-maximal-subgroup check=attacked,script -->
 **Theorem (one maximal subgroup).** Let $G$ be a finite group with $G \ne \lbrace e \rbrace$. The following are equivalent:
 
 1. $G$ has exactly one maximal subgroup;
@@ -173,12 +175,12 @@ When they hold, the maximal subgroup has index $p$. For a finite cyclic group $C
 
 Finiteness is used in passing from 1 to the others: [[grp.order.false-one-maximal-subgroup-infinite]]. The same conclusion holds for finitely generated groups ([[x.grp.order.zorn.09]]). Statements 2 and 4 are equivalent for every group ([[x.grp.order.poset.11]]), and statements 3 and 4 are equivalent for finite groups by [[grp.order.subgroups-form-a-chain]], whose infinite case adds the Prüfer groups.
 
-<!-- unit: kind=theorem id=grp.order.boolean-subgroup-lattice check=script -->
+<!-- unit: kind=theorem id=grp.order.boolean-subgroup-lattice check=attacked,script -->
 **Theorem (subgroup lattices that are lattices of subsets).** Let $G$ be a finite group. Then $\operatorname{Sub}(G)$ is order-isomorphic to $\mathcal{P}(X)$ for some set $X$ if and only if $G$ is cyclic of squarefree order $n$, that is, $n$ is a product of distinct primes ($n = 1$ allowed, as the empty product). In that case $|X| = \omega(n)$, and $H \mapsto \lbrace p \text{ prime} : p \text{ divides } |H| \rbrace$ is an isomorphism from $\operatorname{Sub}(G)$ onto the subsets of the set of primes dividing $n$.
 
-Having a complement for every element, one of the two properties that make a lattice of subsets special, is not enough: [[grp.order.false-complemented-means-squarefree-cyclic]]. Without finiteness the statement fails, though the method of Proof B survives ([[x.grp.order.mixed-sheet.21]]).
+Having a complement for every element, one of the two properties that make a lattice of subsets special, is not enough: [[grp.order.false-complemented-means-squarefree-cyclic]]. Without finiteness the statement fails. Proof B, with two steps added where it uses that $G$ is finite (an atom is finite, and the join of two atoms is finite), describes every group whose subgroup lattice is a lattice of subsets ([[x.grp.order.mixed-sheet.21]]).
 
-<!-- unit: kind=theorem id=grp.order.finite-index-sublattice check=script -->
+<!-- unit: kind=theorem id=grp.order.finite-index-sublattice check=attacked,script -->
 **Theorem (subgroups of finite index).** Let $G$ be a group and $\mathcal{F}$ the set of subgroups of $G$ of finite index.
 
 1. If $H \in \mathcal{F}$ and $H \le K \le G$, then $K \in \mathcal{F}$, and $[G:K]$ divides $[G:H]$. So $\mathcal{F}$ is an up-set of $\operatorname{Sub}(G)$ ([[grp.order.interval-and-down-set]]), and it contains $G$.
@@ -190,7 +192,7 @@ The sublattice need not be closed under infinite meets ([[grp.order.false-finite
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.order.one-maximal-subgroup.proof-an-element-outside-generates of=grp.order.one-maximal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.order.one-maximal-subgroup.proof-an-element-outside-generates of=grp.order.one-maximal-subgroup check=attacked -->
 **Proof of the theorem on one maximal subgroup.**
 
 *Idea.* In a finite group every proper subgroup lies in a maximal one, so an element outside the only maximal subgroup cannot lie in a proper subgroup and generates the group; and a cyclic group has one maximal subgroup for each prime dividing its order.
@@ -213,7 +215,7 @@ It remains to count the maximal subgroups of a cyclic group $C_n$. Under the iso
 
 A second route to statement 4 from statement 1 shows first that $G$ has prime power order: if two primes divided $|G|$, every Sylow subgroup would be proper, hence inside the greatest proper subgroup, and that subgroup would have order divisible by every prime power dividing $|G|$, so it would be $G$. But to show that $G$ is cyclic this route still takes an element outside $M$. The theorem has one idea, and the lesson gives one proof.
 
-<!-- unit: kind=proof id=grp.order.boolean-subgroup-lattice.proof-distributive-so-cyclic-then-divisors of=grp.order.boolean-subgroup-lattice check=none -->
+<!-- unit: kind=proof id=grp.order.boolean-subgroup-lattice.proof-distributive-so-cyclic-then-divisors of=grp.order.boolean-subgroup-lattice check=attacked -->
 **Proof A of the theorem on lattices of subsets.**
 
 *Idea.* A lattice of subsets is distributive, so the group is cyclic; the lattice of a cyclic group is a product of chains, one for each prime, and it has the size of a lattice of subsets only when every chain has two elements.
@@ -226,14 +228,14 @@ A second route to statement 4 from statement 1 shows first that $G$ has prime po
 
 *Packaging.* Direct, in both directions.
 
-<!-- unit: kind=proof id=grp.order.boolean-subgroup-lattice.proof-atoms-have-distinct-prime-orders of=grp.order.boolean-subgroup-lattice check=none -->
+<!-- unit: kind=proof id=grp.order.boolean-subgroup-lattice.proof-atoms-have-distinct-prime-orders of=grp.order.boolean-subgroup-lattice check=attacked -->
 **Proof B of the theorem on lattices of subsets (only if).**
 
 *Idea.* Two atoms of a lattice of subsets span an interval with four elements, and a group with exactly four subgroups is cyclic of order $p^3$ or $pq$. So distinct atoms of $\operatorname{Sub}(G)$ have distinct prime orders and commute, and the group is generated by commuting elements of pairwise coprime prime orders.
 
 Let $\varphi \colon \mathcal{P}(X) \to \operatorname{Sub}(G)$ be an order isomorphism. $G$ is finite, so $\operatorname{Sub}(G)$ is finite, so $X$ is finite.
 
-*Atoms.* An order isomorphism carries the least element to the least element and covers to covers ([[grp.order.isomorphism-invariants]]), so it carries the *atoms*, the elements covering the least element, to the atoms. The atoms of $\mathcal{P}(X)$ are the singletons. An atom of $\operatorname{Sub}(G)$ is a subgroup $A \ne \lbrace e \rbrace$ with no subgroup strictly between $\lbrace e \rbrace$ and $A$. Such an $A$ is generated by any of its elements $a \ne e$, since $\lbrace e \rbrace \ne \langle a \rangle \le A$; so $A$ is cyclic of some order $m > 1$, and since $C_m$ has a subgroup for each divisor of $m$, $m$ has no divisors other than $1$ and $m$: $A$ has prime order. For $x \in X$ write $A_x = \varphi(\lbrace x \rbrace) = \langle a_x \rangle$, of prime order $p_x$.
+*Atoms.* An order isomorphism carries the least element to the least element and covers to covers ([[grp.order.isomorphism-invariants]]), so it carries the *atoms*, the elements covering the least element, to the atoms. The atoms of $\mathcal{P}(X)$ are the singletons. An atom of $\operatorname{Sub}(G)$ is a subgroup $A \ne \lbrace e \rbrace$ with no subgroup strictly between $\lbrace e \rbrace$ and $A$. Such an $A$ is generated by any of its elements $a \ne e$, since $\lbrace e \rbrace \ne \langle a \rangle \le A$; so $A$ is cyclic, of some finite order $m > 1$ as $G$ is finite, and since $C_m$ has a subgroup for each divisor of $m$, $m$ has no divisors other than $1$ and $m$: $A$ has prime order. For $x \in X$ write $A_x = \varphi(\lbrace x \rbrace) = \langle a_x \rangle$, of prime order $p_x$.
 
 *Two atoms.* Let $x \ne y$ in $X$. The interval $[\varnothing, \lbrace x, y \rbrace]$ of $\mathcal{P}(X)$ has four elements. An order isomorphism maps the interval $[u, v]$ onto $[\varphi(u), \varphi(v)]$, since $u \le w \le v$ exactly when $\varphi(u) \le \varphi(w) \le \varphi(v)$; and it carries joins to joins, so $\varphi(\lbrace x, y \rbrace) = A_x \vee A_y =: L$. So $[\lbrace e \rbrace, L]$ has four elements: the group $L$ has exactly four subgroups. By [[x.grp.order.subgroup-lattice.15]] such a group is cyclic of order $q^3$ or $qr$ for primes $q \ne r$. A cyclic group of order $q^3$ has one subgroup of prime order, and $L$ has two, $A_x \ne A_y$. So $L$ is cyclic of order $qr$, its two subgroups of prime order have orders $q$ and $r$, and so $p_x \ne p_y$. And $L$ is abelian, so $a_x a_y = a_y a_x$.
 
@@ -243,9 +245,9 @@ Let $\varphi \colon \mathcal{P}(X) \to \operatorname{Sub}(G)$ be an order isomor
 
 *Packaging.* Direct.
 
-*Comparing the proofs.* Proof A is short because it rests on the theorem that a finite group with a distributive subgroup lattice is cyclic, and it uses only that a lattice of subsets is distributive and has $2^k$ elements. Proof B uses only the list of groups with four subgroups, which comes from counting, and looks at the lattice locally, two atoms at a time. Proof B shows more: it never uses the finiteness of $X$ except to call the product of the $a_x$ an element, and with that replaced by finite products it describes every group, finite or not, whose subgroup lattice is a lattice of subsets ([[x.grp.order.mixed-sheet.21]]). Proof A does not generalise in this way, since the infinite form of the theorem on distributive lattices gives only that every finitely generated subgroup is cyclic.
+*Comparing the proofs.* Proof A is short because it rests on the theorem that a finite group with a distributive subgroup lattice is cyclic, and it uses only that a lattice of subsets is distributive and has $2^k$ elements. Proof B uses only the list of groups with four subgroups, which comes from counting, and looks at the lattice locally, two atoms at a time. Proof B shows more, after three changes. It uses that $G$ is finite in three places: to make each atom a finite cyclic group, to make the join $L$ of two atoms a finite group, and to make $X$ finite, so that the product of all the $a_x$ is an element and $|G| \le \prod_x p_x$. Without finiteness, an atom $\langle a \rangle$ is still finite, since if $a$ had infinite order then $\lbrace e \rbrace \ne \langle a^2 \rangle \subsetneq \langle a \rangle$; $L$ is still finite, since it has only four subgroups ([[grp.order.finitely-many-subgroups]]); and the product of all the $a_x$ is replaced by finite products. So changed, Proof B describes every group, finite or not, whose subgroup lattice is a lattice of subsets ([[x.grp.order.mixed-sheet.21]]). Proof A does not generalise in this way, since the infinite form of the theorem on distributive lattices gives only that every finitely generated subgroup is cyclic.
 
-<!-- unit: kind=proof id=grp.order.finite-index-sublattice.proof-intersect-the-finitely-many-conjugates of=grp.order.finite-index-sublattice check=none -->
+<!-- unit: kind=proof id=grp.order.finite-index-sublattice.proof-intersect-the-finitely-many-conjugates of=grp.order.finite-index-sublattice check=attacked -->
 **Proof A of the theorem on subgroups of finite index.**
 
 *Idea.* The normaliser of $H$ contains $H$, so it has finite index and $H$ has finitely many conjugates; their intersection is normal and is a finite intersection of subgroups of finite index.
@@ -264,7 +266,7 @@ This proof bounds the index of the core by $n^m$ and does not show that it divid
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.order.finite-index-sublattice.proof-kernel-of-the-action-on-cosets of=grp.order.finite-index-sublattice check=none -->
+<!-- unit: kind=proof id=grp.order.finite-index-sublattice.proof-kernel-of-the-action-on-cosets of=grp.order.finite-index-sublattice check=attacked -->
 **Proof B of statement 4.**
 
 *Idea.* $G$ permutes the $n$ left cosets of $H$; the kernel of this action is a normal subgroup inside $H$, and the quotient by it embeds in $S_n$.
@@ -283,7 +285,7 @@ By the first isomorphism theorem $G/K \cong \rho(G)$ ([[grp.homs.first-isomorphi
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.order.eg-c8-c12-c30 check=script -->
+<!-- unit: kind=example id=grp.order.eg-c8-c12-c30 check=attacked,script -->
 **Example ($C_8$, $C_{12}$ and $C_{30}$).** By [[grp.order.subgroups-of-cyclic-as-divisors]] and [[grp.order.eg-divisors-as-exponent-vectors]], $\operatorname{Sub}(C_n)$ has the shape of a product of chains, one for each prime dividing $n$, the chain for $p$ having one more element than the exponent of $p$ in $n$.
 
 | Group | Shape | Subgroups | Maximal subgroups | Lattice of subsets? |
@@ -294,7 +296,7 @@ By the first isomorphism theorem $G/K \cong \rho(G)$ ([[grp.homs.first-isomorphi
 
 $C_{12}$ shows the in-between case. Its lattice is not a chain, since the subgroups of orders $4$ and $6$ are incomparable, and it is not a lattice of subsets, since $6$ is not a power of $2$. Its subgroups of orders $2$ and $6$ have no complement: a subgroup $K$ with $K \cap H = \lbrace e \rbrace$ for $|H| = 2$ has odd order, $1$ or $3$, and then $H \vee K$ has order $2$ or $6$, not $12$; for $|H| = 6$ the same holds with $K$ of order $1$ (the only order prime to $6$), giving order $6$. The subgroups of orders $3$ and $4$ are complements of each other.
 
-<!-- unit: kind=example id=grp.order.eg-lattice-properties-of-infinite-groups check=none -->
+<!-- unit: kind=example id=grp.order.eg-lattice-properties-of-infinite-groups check=attacked -->
 **Example (five infinite groups).** For each group, the table records its maximal subgroups, its minimal non-trivial subgroups (the atoms of $\operatorname{Sub}(G)$), the ascending and descending chain conditions on subgroups (ACC, DCC), whether $\operatorname{Sub}(G)$ is a chain, and whether it is distributive. $C_{2^\infty}$ is the Prüfer $2$-group with its subgroups $P_0 \subsetneq P_1 \subsetneq \cdots$, $P_m$ of order $2^m$ ([[grp.order.subgroups-form-a-chain]]), and $D_\infty = \langle r, s \rangle$ is the infinite dihedral group, whose elements are $r^k$ and $r^k s$, $k \in \mathbb{Z}$, with $r$ of infinite order and $s r s^{-1} = r^{-1}$ ([[grp.zoo.infinite-dihedral]]).
 
 | $G$ | maximal subgroups | atoms | ACC | DCC | chain | distributive |
@@ -313,12 +315,12 @@ The chain conditions for $\mathbb{Z}$, $\mathbb{Q}$ and $C_{2^\infty}$ are in [[
 
 Distributivity: $\mathbb{Z}$, $\mathbb{Q}$ and $C_{2^\infty}$ are locally cyclic (finitely many elements lie in one cyclic subgroup), so their lattices are distributive ([[grp.order.ore-locally-cyclic]]); a chain is distributive anyway. In $\mathbb{Q} \times C_2$, the subgroups $\langle (1, 0) \rangle$, $\langle (1, 1) \rangle$ and $2\mathbb{Z} \times C_2$ pairwise meet in $2\mathbb{Z} \times \lbrace 0 \rbrace$ and pairwise join to $\mathbb{Z} \times C_2$, a diamond, so the lattice is not distributive ([[grp.order.m3-n5-criterion]]). In $D_\infty$, $\langle r^2 \rangle$ is normal and $D_\infty / \langle r^2 \rangle$ has the four elements given by $e, r, s, rs$, all of order at most $2$, so it is $V_4$; the interval above $\langle r^2 \rangle$ is a copy of $\operatorname{Sub}(V_4)$, a diamond, and is a sublattice.
 
-<!-- unit: kind=example id=grp.order.eg-cores-by-conjugates-and-cosets check=script -->
+<!-- unit: kind=example id=grp.order.eg-cores-by-conjugates-and-cosets check=attacked,script -->
 **Example (two cores, two ways).** *In $S_3$*, let $H = \langle (1\,2) \rangle$, of index $3$. Its normaliser is $H$ itself, so it has three conjugates, $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$, which meet in $\lbrace e \rbrace$: $\operatorname{core}(H) = \lbrace e \rbrace$, of index $6 = 3!$. By cosets: $S_3$ permutes the three cosets of $H$, the kernel is the core, trivial, and $S_3$ maps isomorphically onto the symmetric group of the cosets.
 
 *In $D_4$*, with $D_4 = \langle r, s \rangle$, $r = (1\,2\,3\,4)$, $s = (2\,4)$, let $H = \langle s \rangle$, of index $4$. Its normaliser is $\langle s, r^2 \rangle$, of index $2$, so $H$ has two conjugates, $\langle s \rangle$ and $r \langle s \rangle r^{-1} = \langle r^2 s \rangle$, since $r s r^{-1} = r \cdot r s = r^2 s$, using $s r^{-1} = r s$. They meet in $\lbrace e \rbrace$, so $\operatorname{core}(H) = \lbrace e \rbrace$, of index $8$, which is a multiple of $4$ and divides $4! = 24$. By cosets: $D_4$ acts faithfully on the four cosets of $\langle s \rangle$, an embedding of $D_4$ in $S_4$. For the centre $Z = \langle r^2 \rangle$, normal of index $4$, the core is $Z$, of index $4$: the bound $n \mid [G : \operatorname{core}]$ is attained when $H$ is normal.
 
-<!-- unit: kind=false-statement id=grp.order.false-one-maximal-subgroup-infinite check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-one-maximal-subgroup-infinite check=attacked -->
 **False: "a group with exactly one maximal subgroup is cyclic of prime power order."**
 
 *Why it is tempting.* It is true for finite groups ([[grp.order.one-maximal-subgroup]]) and for finitely generated groups ([[x.grp.order.zorn.09]]).
@@ -327,7 +329,7 @@ Distributivity: $\mathbb{Z}$, $\mathbb{Q}$ and $C_{2^\infty}$ are locally cyclic
 
 *Where the argument fails.* The proof takes $x$ outside the maximal subgroup $M$ and puts $\langle x \rangle$ inside a maximal subgroup, which must then be $M$. For $x = (0, 1)$ or $x = (1, 1)$ the subgroup $\langle x \rangle$ is proper, but no maximal subgroup contains it: the only maximal subgroup does not contain $x$. In a finite group the climb from $\langle x \rangle$ to a maximal subgroup always ends; here it does not. Statements 2 and 3 of the theorem fail as well: $\lbrace 0 \rbrace \times C_2$ is a proper subgroup not inside $\mathbb{Q} \times \lbrace 0 \rbrace$, so there is no greatest proper subgroup, and the lattice is not a chain.
 
-<!-- unit: kind=false-statement id=grp.order.false-complemented-means-squarefree-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-complemented-means-squarefree-cyclic check=attacked,script -->
 **False: "a finite group in whose subgroup lattice every element has a complement is cyclic of squarefree order."** Here a complement of $H$ is a subgroup $K$ with $H \cap K = \lbrace e \rbrace$ and $H \vee K = G$.
 
 *Why it is tempting.* In $\mathcal{P}(X)$ every subset has a complement, and complements are what is lost in $C_{12}$ and $C_8$, where some subgroup has none.
@@ -336,7 +338,7 @@ Distributivity: $\mathbb{Z}$, $\mathbb{Q}$ and $C_{2^\infty}$ are locally cyclic
 
 *Where the argument fails.* A lattice of subsets is complemented and distributive. Proof A of [[grp.order.boolean-subgroup-lattice]] uses distributivity to get a cyclic group; complements alone do not give it, and in $V_4$ the complement of a subgroup of order $2$ is not even unique, which cannot happen in a distributive lattice.
 
-<!-- unit: kind=false-statement id=grp.order.false-normal-subgroup-of-same-index check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-normal-subgroup-of-same-index check=attacked,script -->
 **False: "a subgroup of index $n$ contains a normal subgroup of the group of index $n$."**
 
 *Why it is tempting.* It holds for $n = 2$, since a subgroup of index $2$ is itself normal ([[grp.cosets.index-two-normal]]), and statement 4 of [[grp.order.finite-index-sublattice]] does give a normal subgroup of finite index inside it.
@@ -345,7 +347,7 @@ Distributivity: $\mathbb{Z}$, $\mathbb{Q}$ and $C_{2^\infty}$ are locally cyclic
 
 *Where the argument fails.* A normal subgroup inside $H$ lies inside the core, and the core has index $n$ only if it equals $H$, that is, only if $H$ is normal. In general the index of the core is a multiple of $n$ dividing $n!$, and here it is $3! = 6$, the largest value allowed.
 
-<!-- unit: kind=false-statement id=grp.order.false-infinite-group-has-finite-index-subgroup check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-infinite-group-has-finite-index-subgroup check=attacked -->
 **False: "every infinite group has a proper subgroup of finite index."**
 
 *Why it is tempting.* $\mathbb{Z}$ has $n\mathbb{Z}$ of index $n$, $\mathbb{Z}^k$ maps onto $C_2$, and an infinite group has many proper subgroups.
@@ -358,7 +360,7 @@ Distributivity: $\mathbb{Z}$, $\mathbb{Q}$ and $C_{2^\infty}$ are locally cyclic
 
 Exercises 1 to 4 use one relation. For subsets $A$ and $B$ of a poset $(P, \le)$, write $A \sqsubseteq B$ when every element of $A$ lies below some element of $B$: for each $a \in A$ there is $b \in B$ with $a \le b$. Write $A \approx B$ when $A \sqsubseteq B$ and $B \sqsubseteq A$. This is not the relation $A \le B$ of [[grp.order.supremum]], which asks every element of $A$ to lie below every element of $B$.
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** (a) In $\mathbb{N}$ with its usual order, decide whether $\lbrace 1, 5, 9 \rbrace \sqsubseteq \lbrace 2, 11 \rbrace$, whether $\lbrace 2, 11 \rbrace \sqsubseteq \lbrace 1, 5, 9 \rbrace$, and whether $\lbrace 1, 5, 12 \rbrace \sqsubseteq \lbrace 2, 11 \rbrace$.
 
 (b) In $\operatorname{Sub}(S_3)$, let $\mathcal{A}$ be the set of the three subgroups of order $2$. Decide whether $\mathcal{A} \sqsubseteq \lbrace A_3 \rbrace$, whether $\lbrace A_3 \rbrace \sqsubseteq \mathcal{A}$, and whether $\mathcal{A} \sqsubseteq \lbrace S_3 \rbrace$.
@@ -378,7 +380,7 @@ Exercises 1 to 4 use one relation. For subsets $A$ and $B$ of a poset $(P, \le)$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.02 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.02 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 2.** Let $(P, \le)$ be a poset and let $M$ be the set of maximal elements of $P$.
 
 (a) Prove that $\sqsubseteq$ is a preorder on the set $\mathcal{P}(P)$ of subsets of $P$, in the sense of [[grp.order.preorder-quotient]].
@@ -405,19 +407,19 @@ So by [[grp.order.preorder-quotient]] the classes of $\approx$ are partially ord
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** True or false? If $A \sqsubseteq B$ in a poset $P$, then there is a single $b \in B$ with $a \le b$ for every $a \in A$. If false, find a condition on $B$ alone that makes it true for every $A$ with $A \sqsubseteq B$, and decide whether "$B$ finite and $P$ a chain" or "$B$ finite and $P$ a lattice" is enough.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** False.
+**Answer.** False. The condition on $B$ is that $B$ has a greatest element. "$B$ finite and $P$ a chain" is not enough as stated, because of $B = \varnothing$; it is enough when $B$ is also non-empty. "$B$ finite and $P$ a lattice" is not enough, even with $B$ non-empty.
 
 *Witness.* In $(\mathbb{N}, \mid)$ let $A = B = \lbrace 2, 3 \rbrace$. Then $A \sqsubseteq B$, but neither $2$ nor $3$ is a multiple of both. In a group: in $\operatorname{Sub}(S_3)$ let $A = B = \lbrace \langle (1\,2) \rangle, \langle (1\,3) \rangle \rbrace$; neither subgroup contains the other.
 
 *The right condition.* The conclusion holds for every $A$ with $A \sqsubseteq B$ if and only if $B$ has a greatest element. If $g$ is greatest in $B$ and $a \in A$, then $a \le b$ for some $b \in B$, and $b \le g$, so $g$ works for all of $A$. Conversely, take $A = B$: then $A \sqsubseteq B$, and a single $b \in B$ above every element of $B$ is a greatest element of $B$. (For $B = \varnothing$ the conclusion fails at $A = \varnothing$, as it should: $\varnothing$ has no greatest element.)
 
-*Chains.* If $P$ is a chain and $B$ is finite and non-empty, then $B$ is a finite non-empty chain and has a greatest element ([[grp.order.finite-poset-has-maximal]] with statement 3 of [[grp.order.maximal-and-greatest]]); so the conclusion holds. Finiteness is needed: in $\mathbb{N}$ with its usual order, $\mathbb{N} \sqsubseteq \mathbb{N}$ and no element of $\mathbb{N}$ lies above all of $\mathbb{N}$.
+*Chains.* "$B$ finite and $P$ a chain" fails only at $B = \varnothing$: in any non-empty chain $P$, $A = B = \varnothing$ gives $A \sqsubseteq B$ and no $b \in B$ at all. (The convention that chains are non-empty applies to $P$, not to the subset $B$.) If $P$ is a chain and $B$ is finite and non-empty, then $B$ is a finite non-empty chain and has a greatest element ([[grp.order.finite-poset-has-maximal]] with statement 3 of [[grp.order.maximal-and-greatest]]); so the conclusion holds. Finiteness is needed: in $\mathbb{N}$ with its usual order, $\mathbb{N} \sqsubseteq \mathbb{N}$ and no element of $\mathbb{N}$ lies above all of $\mathbb{N}$.
 
 *Lattices.* "$B$ finite and $P$ a lattice" is not enough: $(\mathbb{N}, \mid)$ and $\operatorname{Sub}(S_3)$ are lattices and the witnesses above have $B$ finite. What a lattice gives is an element of $P$, not of $B$: if $B$ is finite and non-empty, its join $\bigvee B$ lies above every element of $B$ and hence of $A$. For $B = \lbrace 2, 3 \rbrace$ this is $6 \notin B$; for the two subgroups of order $2$ in $S_3$ it is $S_3$.
 
@@ -427,7 +429,7 @@ So by [[grp.order.preorder-quotient]] the classes of $\approx$ are partially ord
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.04 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.04 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 4.** For a subset $A$ of a poset $P$, let $\operatorname{Max}(A)$ be the set of maximal elements of $A$ with the induced order.
 
 (a) Prove that $A \approx B$ implies $\operatorname{Max}(A) = \operatorname{Max}(B)$, in any poset.
@@ -454,7 +456,7 @@ The statement "every proper subgroup lies in a maximal one" is the relation $\ma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.05 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.05 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 5.** For each rule, decide whether it defines a map on the classes named, and if so, whether the map is injective and whether it is a homomorphism (where both sides are groups). Here $[x]_m$ is the residue of $x$ modulo $m$.
 
 (a) $\mathbb{Z}/12 \to \mathbb{Z}/4$, $[x]_{12} \mapsto [x]_4$.
@@ -490,7 +492,7 @@ The statement "every proper subgroup lies in a maximal one" is the relation $\ma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** True or false? Give a proof or a witness.
 
 (a) If $H$ and $K$ are subgroups of $G$ and $H \cup K$ is a subgroup, then $H \subseteq K$ or $K \subseteq H$.
@@ -526,7 +528,7 @@ The statement "every proper subgroup lies in a maximal one" is the relation $\ma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.07 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.07 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 7.** For each poset, find every group (up to isomorphism) whose subgroup lattice is isomorphic to it, or show that there is none.
 
 (a) A chain of four elements.
@@ -558,7 +560,7 @@ In (a) to (d) the lattice is finite, so the group is finite ([[grp.order.finitel
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** (a) Count the equivalence relations $\sim$ on each of $C_{12}$, $S_3$, $D_4$ and $Q_8$ that are compatible with multiplication: $x \sim y$ implies $zx \sim zy$ and $xz \sim yz$ for every $z$.
 (b) Count the left transversals of $H = \langle (1\,2) \rangle$ in $S_3$ (sets meeting each left coset of $H$ in exactly one element), and count those that are also right transversals.
 (c) Count the maximal chains in $\operatorname{Sub}(G)$ for $G = S_3$, $C_{12}$, $D_4$ and $Q_8$.
@@ -580,7 +582,7 @@ In (a) to (d) the lattice is finite, so the group is finite ([[grp.order.finitel
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.09 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.09 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 9.** Let $G$ be a finite group.
 
 (a) Prove that $G$ is the union of its proper subgroups if and only if $G$ is not cyclic.
@@ -609,7 +611,7 @@ The script checks (a) and (b) on twenty-five groups, among them the ten that can
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** Prove that a finite group with exactly two maximal subgroups is cyclic, of order $p^a q^b$ with $p \ne q$ primes and $a, b \ge 1$, and that every such cyclic group has exactly two maximal subgroups.
 
 <details>
@@ -623,7 +625,7 @@ Let $M_1$ and $M_2$ be the maximal subgroups. No group is the union of two prope
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.11 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.11 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 11.** Describe the finite groups with exactly three maximal subgroups. Start with the cyclic ones; then find non-cyclic examples, find what all the non-cyclic examples have in common, and prove it.
 
 <details>
@@ -649,7 +651,7 @@ Let $M_1$ and $M_2$ be the maximal subgroups. No group is the union of two prope
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Let $D_4 = \langle r, s \rangle$ with $r = (1\,2\,3\,4)$ and $s = (2\,4)$, $Z = \langle r^2 \rangle$, $K_1 = \langle s, r^2 \rangle$ and $K_2 = \langle rs, r^2 \rangle$. For each of the ten subgroups $H$ of $D_4$ compute the normal closure $\overline{H}$ (the smallest normal subgroup containing $H$), the core, the normaliser $N(H)$ and the double centraliser $C(C(H))$. Then say which of the four maps $\operatorname{Sub}(D_4) \to \operatorname{Sub}(D_4)$ preserve order, which are closure operators and which are interior operators (order-preserving, $f(H) \le H$, $f(f(H)) = f(H)$).
 
 <details>
@@ -678,7 +680,7 @@ The normal subgroups are $\lbrace e \rbrace$, $Z$, $\langle r \rangle$, $K_1$, $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.13 form=find-flaw marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.13 form=find-flaw marking=rule level=1 check=attacked -->
 **Exercise 13.** Find the wrong step.
 
 *Claim.* In every group $G$, the intersection of all subgroups of finite index has finite index.
@@ -701,7 +703,7 @@ The normal subgroups are $\lbrace e \rbrace$, $Z$, $\langle r \rangle$, $K_1$, $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.14 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.14 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 14.** Find the wrong step.
 
 *Claim.* A group $G$ with exactly one maximal subgroup $M$ is cyclic.
@@ -725,7 +727,7 @@ The normal subgroups are $\lbrace e \rbrace$, $Z$, $\langle r \rangle$, $K_1$, $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.15 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.15 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 15.** Put lines in order to prove: *if $G$ is finitely generated and $N$ is a proper normal subgroup of $G$, there is a homomorphism from $G$ onto a simple group whose kernel contains $N$.* Two lines do not belong.
 
 - A. Let $\mathcal{N}$ be the set of proper normal subgroups of $G$ containing $N$; it contains $N$.
@@ -751,7 +753,7 @@ F is false in general: $M$ is maximal among normal subgroups, not among all subg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.16 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.16 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 16.** For $n = 8, 12, 30, 36, 60$, find: the number of subgroups of $C_n$; the number of maximal subgroups; whether $\operatorname{Sub}(C_n)$ is a chain; whether it is isomorphic to a lattice of subsets; and the number of subgroups that have a complement (a subgroup $K$ with $H \cap K = \lbrace e \rbrace$ and $H \vee K = C_n$). Find a formula for the last number.
 
 <details>
@@ -779,7 +781,7 @@ The subgroups correspond to the divisors of $n$, with intersection and join corr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.17 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.17 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Which groups have more subgroups than elements? Test every group of order at most $8$, state a conjecture for the groups $C_2^n$ and for the dihedral groups $D_n$ of order $2n$, and test the conjecture.
 
 <details>
@@ -789,7 +791,7 @@ The subgroups correspond to the divisors of $n$, with intersection and join corr
 
 *Elementary abelian groups.* $C_2^n$ is a vector space of dimension $n$ over the field with two elements, and its subgroups are its subspaces. Counting the subspaces of each dimension gives $2, 5, 16, 67, 374, 2825$ for $n = 1, \dots, 6$. *Conjecture:* $C_2^n$ has more subgroups than elements for every $n \ge 2$. *Proof:* for $n \ge 2$, the subgroups of order $2$ are the $\langle v \rangle$ with $v \ne 0$, which are $2^n - 1$, and the subgroups of index $2$ are the kernels of the $2^n - 1$ non-zero linear maps to the field with two elements; for $n \ge 3$ these two sets are disjoint, and with $\lbrace 0 \rbrace$ and $C_2^n$ they give at least $2^{n+1}$ subgroups, more than $2^n$. For $n = 2$ the count is $5 > 4$.
 
-*Dihedral groups.* $D_n$, $n \ge 3$, has $d(n) + \sigma(n)$ subgroups ([[grp.order.eg-dihedral-subgroup-counts]]); the script confirms it for $3 \le n \le 12$. So the question is whether $d(n) + \sigma(n) > 2n$. For $n = 2^k$: $d(n) = k + 1$ and $\sigma(n) = 2^{k+1} - 1$, so the count is $2n + k > 2n$. For $n = p$ an odd prime: $2 + (p + 1) = p + 3$, which is more than $2p$ only for $p < 3$; it is equal for $p = 3$ ($S_3$). For $n = 2p$, $p$ an odd prime: $4 + 3(p + 1) = 3p + 7$, which is more than $4p$ iff $p < 7$, and equal for $p = 7$. The values $n \le 60$ with more subgroups than elements are all even, beginning $2, 4, 6, 8, 10, 12, 16, 18, 20, 24, 28, 30$ (counting $D_2 = V_4$). *A first conjecture,* "only for even $n$", fails: $n = 315 = 3^2 \cdot 5 \cdot 7$ has $d(n) = 12$ and $\sigma(n) = 624$, so $D_{315}$ has $636 > 630$ subgroups; it is the least odd $n$ that works. *A conjecture that survives:* $D_n$ has more subgroups than elements iff $\sigma(n) > 2n - d(n)$, which holds whenever $\sigma(n) \ge 2n$ (for instance for every multiple $6m$ of $6$, whose divisors include $6m, 3m, 2m, m$, with sum $12m$) and, by the count above, for every power of $2$; equality $d(n) + \sigma(n) = 2n$ occurs for $n = 3, 14, 52$ among $n \le 60$.
+*Dihedral groups.* $D_n$, $n \ge 3$, has $d(n) + \sigma(n)$ subgroups ([[grp.order.eg-dihedral-subgroup-counts]]); the script confirms it for $3 \le n \le 12$. The count holds also for $D_1 = C_2$, with $2 = d(1) + \sigma(1)$ subgroups, and for $D_2 = V_4$, with $5 = d(2) + \sigma(2)$. So the question is whether $d(n) + \sigma(n) > 2n$. For $n = 2^k$: $d(n) = k + 1$ and $\sigma(n) = 2^{k+1} - 1$, so the count is $2n + k > 2n$. For $n = p$ an odd prime: $2 + (p + 1) = p + 3$, which is more than $2p$ only for $p < 3$; it is equal for $p = 3$ ($S_3$). For $n = 2p$, $p$ an odd prime: $4 + 3(p + 1) = 3p + 7$, which is more than $4p$ iff $p < 7$, and equal for $p = 7$. The values $n \le 60$ with more subgroups than elements are all even, beginning $2, 4, 6, 8, 10, 12, 16, 18, 20, 24, 28, 30$ (counting $D_2 = V_4$). *A first conjecture,* "only for even $n$", fails: $n = 315 = 3^2 \cdot 5 \cdot 7$ has $d(n) = 12$ and $\sigma(n) = 624$, so $D_{315}$ has $636 > 630$ subgroups; it is the least odd $n$ that works. *A conjecture that survives:* $D_n$ has more subgroups than elements iff $\sigma(n) > 2n - d(n)$, which holds whenever $\sigma(n) \ge 2n$ (for instance for every multiple $6m$ of $6$, whose divisors include $6m, 3m, 2m, m$, with sum $12m$) and, by the count above, for every power of $2$; equality $d(n) + \sigma(n) = 2n$ occurs for $n = 1, 3, 14, 52$ among $n \le 60$, where $n = 1$ is $D_1 = C_2$, with two subgroups and two elements.
 
 *What else a reader might find.* $Q_8$ has fewer subgroups than elements, though it has the order of $D_4$: the answer depends on more than the order.
 
@@ -799,7 +801,7 @@ The subgroups correspond to the divisors of $n$, with intersection and join corr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.18 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.18 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 18.** Supply the missing step in this proof that $[G : H \cap K] \le [G:H][G:K]$ when $H$ and $K$ have finite index in $G$.
 
 1. Let $\Omega_H$, $\Omega_K$, $\Omega$ be the sets of left cosets of $H$, $K$ and $H \cap K$.
@@ -820,7 +822,7 @@ For example, in $S_3$ with $H = \langle (1\,2) \rangle$ and $K = \langle (1\,3) 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.19 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.19 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 19.** Find the index $n$ of each subgroup in $S_4$ and the index of its core: $\langle (1\,2) \rangle$; $\langle (1\,2\,3\,4) \rangle$; $\langle (1\,2\,3\,4), (1\,3) \rangle$; the stabiliser of the point $4$; $A_4$. Then do the same for $\langle (1\,2\,3) \rangle$ in $A_4$. In each case check that the index of the core is a multiple of $n$ and divides $n!$.
 
 <details>
@@ -841,7 +843,7 @@ Here $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
 
 The core is the intersection of the conjugates. The conjugates of $\langle (1\,2) \rangle$ are the six subgroups generated by transpositions, meeting in $\lbrace e \rbrace$. $\langle (1\,2\,3\,4) \rangle$ has three conjugates, the cyclic subgroups of order $4$, whose subgroups of order $2$ are generated by $(1\,3)(2\,4)$, $(1\,2)(3\,4)$, $(1\,4)(2\,3)$ respectively; two of them meet in $\lbrace e \rbrace$. $\langle (1\,2\,3\,4), (1\,3) \rangle$ is a Sylow $2$-subgroup, of order $8$; it contains $(1\,3)(2\,4) = (1\,2\,3\,4)^2$ and $(1\,4)(2\,3) = (1\,2\,3\,4)(1\,3)$, hence $V_4$, and $V_4$ is normal, so each of its three conjugates contains $V_4$; and two distinct subgroups of order $8$ meet in a subgroup of order $4$ (their product has at most $24$ elements, by [[grp.cosets.product-formula]]), so the core is $V_4$. The stabilisers of the four points are the conjugates of the stabiliser of $4$, and a permutation fixing every point is $e$. $A_4$ is normal. In $A_4$, the four subgroups of order $3$ are conjugate and meet in $\lbrace e \rbrace$.
 
-Equivalently, the core is the kernel of the action on the $n$ cosets ([[grp.actions.coset-action]]), and $S_4$ acts faithfully on the $4$ cosets of a point stabiliser because that action is its action on the four points. Divisibility: $12 \mid 24 \mid 12!$; $6 \mid 24 \mid 6! = 720$; $3 \mid 6 \mid 3! = 6$; $4 \mid 24 \mid 4! = 24$; $2 \mid 2 \mid 2$; $4 \mid 12 \mid 24$. For the Sylow $2$-subgroup and the point stabiliser the bound $n!$ is attained.
+Equivalently, the core is the kernel of the action on the $n$ cosets ([[grp.actions.coset-action]]), and $S_4$ acts faithfully on the $4$ cosets of a point stabiliser because that action is its action on the four points. Divisibility: $12 \mid 24 \mid 12!$; $6 \mid 24 \mid 6! = 720$; $3 \mid 6 \mid 3! = 6$; $4 \mid 24 \mid 4! = 24$; $2 \mid 2 \mid 2$; $4 \mid 12 \mid 24$. The bound $n!$ is attained for the Sylow $2$-subgroup ($6 = 3!$), the point stabiliser ($24 = 4!$) and $A_4$ ($2 = 2!$), and for no other subgroup of the table.
 
 **Techniques.** [[tech.combine-all-conjugates]]; [[tech.act-on-cosets]].
 
@@ -849,7 +851,7 @@ Equivalently, the core is the kernel of the action on the $n$ cosets ([[grp.acti
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.20 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.20 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 20.** Find a group with each property, as small as possible where asked, or show that none exists.
 
 (a) A finite group whose subgroup lattice is isomorphic to $\mathcal{P}(X)$ with $|X| = 3$, of least order.
@@ -876,7 +878,7 @@ Equivalently, the core is the kernel of the action on the $n$ cosets ([[grp.acti
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.21 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.mixed-sheet.21 form=prove marking=judged level=4 check=attacked -->
 **Exercise 21.** Let $S$ be a set of primes, finite or infinite, and let $G_S$ be the set of families $(g_p)_{p \in S}$ with $g_p \in \mathbb{Z}/p$ and only finitely many $g_p \ne 0$, under coordinatewise addition. For $T \subseteq S$ let $G_T \le G_S$ be the families that vanish outside $T$.
 
 (a) Prove that $T \mapsto G_T$ is an order isomorphism from $\mathcal{P}(S)$ onto $\operatorname{Sub}(G_S)$.
@@ -888,7 +890,7 @@ Equivalently, the core is the kernel of the action on the $n$ cosets ([[grp.acti
 
 (a) $G_T$ is a subgroup, and $T \subseteq T'$ gives $G_T \subseteq G_{T'}$. If $p \in T \setminus T'$, the family $\delta_p$ with $1$ in place $p$ and $0$ elsewhere lies in $G_T$ and not in $G_{T'}$; so $G_T \subseteq G_{T'}$ only if $T \subseteq T'$. It remains to show that every subgroup $H$ is some $G_T$. Let $T$ be the set of $p$ such that some $h \in H$ has $h_p \ne 0$. Then $H \subseteq G_T$. Conversely let $p \in T$ and $h \in H$ with $h_p \ne 0$. Let $m$ be the product of the finitely many primes $q \ne p$ with $h_q \ne 0$. Then $mh$ has $q$-coordinate $m h_q = 0$ for those $q$, since $q \mid m$, and $p$-coordinate $m h_p \ne 0$, since $p \nmid m$ and $\mathbb{Z}/p$ is a field. So $mh$ is a non-zero multiple of $\delta_p$ in $H$, and a suitable multiple of it is $\delta_p$. So $H$ contains every $\delta_p$ with $p \in T$, and these generate $G_T$. Hence $H = G_T$.
 
-(b) Follow Proof B of [[grp.order.boolean-subgroup-lattice]] with $\varphi \colon \mathcal{P}(X) \to \operatorname{Sub}(G)$ an order isomorphism. The atoms $A_x = \varphi(\lbrace x \rbrace) = \langle a_x \rangle$ have prime orders $p_x$; any two of them join to a group with exactly four subgroups, so $a_x a_y = a_y a_x$ and $p_x \ne p_y$ for $x \ne y$. An order isomorphism carries every supremum to a supremum ([[grp.order.isomorphism-invariants]]), and $X = \bigcup_x \lbrace x \rbrace$, so $G$ is generated by the $a_x$, and as in Proof B it is abelian. Let $S = \lbrace p_x : x \in X \rbrace$, in bijection with $X$. Define $\psi \colon G_S \to G$ by $\psi(g) = \prod_x a_x^{g_{p_x}}$, a finite product since only finitely many $g_p$ are non-zero, with exponents read as integers between $0$ and $p_x - 1$; $a_x^{p_x} = e$ makes this compatible with addition modulo $p_x$, and $G$ is abelian, so $\psi$ is a homomorphism. It is onto, since its image contains every $a_x$. If $\psi(g) = e$ with $g \ne 0$, let $T$ be the finite non-empty set of $x$ with $g_{p_x} \ne 0$: then $\prod_{x \in T} a_x^{g_{p_x}}$ is a product of commuting elements of the pairwise coprime prime orders $p_x$, so by [[grp.foundations.commuting-coprime-orders]] its order is $\prod_{x \in T} p_x > 1$, not $1$. So $\psi$ is injective and $G \cong G_S$.
+(b) Follow Proof B of [[grp.order.boolean-subgroup-lattice]] with $\varphi \colon \mathcal{P}(X) \to \operatorname{Sub}(G)$ an order isomorphism, adding the two steps where that proof uses that $G$ is finite. *Atoms.* As in Proof B, $\varphi$ carries the singletons to the atoms of $\operatorname{Sub}(G)$, and an atom $A_x = \varphi(\lbrace x \rbrace)$ is generated by any of its elements $a_x \ne e$. Here $G$ may be infinite, so first $a_x$ has finite order: if it had infinite order, $\langle a_x^2 \rangle$ would be a subgroup with $\lbrace e \rbrace \ne \langle a_x^2 \rangle \subsetneq \langle a_x \rangle$, since $a_x^2 \ne e$ and $a_x \notin \langle a_x^2 \rangle$ (otherwise $a_x = a_x^{2t}$ for some integer $t$, so $a_x^{2t - 1} = e$ with $2t - 1 \ne 0$), against $A_x$ being an atom. So $A_x$ is cyclic of finite order $m > 1$, and, $C_m$ having a subgroup for each divisor of $m$, $m$ is a prime $p_x$. *Two atoms.* For $x \ne y$, as in Proof B, $L = A_x \vee A_y$ has exactly four subgroups. A group with finitely many subgroups is finite ([[grp.order.finitely-many-subgroups]]), so $L$ is finite, and by [[x.grp.order.subgroup-lattice.15]] it is cyclic of order $q^3$ or $qr$ for primes $q \ne r$; as in Proof B it has two subgroups of prime order, so it is cyclic of order $qr$, and $a_x a_y = a_y a_x$ and $p_x \ne p_y$. An order isomorphism carries every supremum to a supremum ([[grp.order.isomorphism-invariants]]), and $X = \bigcup_x \lbrace x \rbrace$, so $G$ is generated by the $a_x$, and as in Proof B it is abelian. Let $S = \lbrace p_x : x \in X \rbrace$, in bijection with $X$ by $x \mapsto p_x$, which is injective because distinct atoms have distinct primes. Define $\psi \colon G_S \to G$ by $\psi(g) = \prod_x a_x^{g_{p_x}}$, a finite product since only finitely many $g_p$ are non-zero, with exponents read as integers between $0$ and $p_x - 1$; $a_x^{p_x} = e$ makes this compatible with addition modulo $p_x$, and $G$ is abelian, so $\psi$ is a homomorphism. It is onto, since its image contains every $a_x$. If $\psi(g) = e$ with $g \ne 0$, let $T$ be the finite non-empty set of $x$ with $g_{p_x} \ne 0$: then $\prod_{x \in T} a_x^{g_{p_x}}$ is a product of commuting elements of the pairwise coprime prime orders $p_x$, so by [[grp.foundations.commuting-coprime-orders]] its order is $\prod_{x \in T} p_x > 1$, not $1$. So $\psi$ is injective and $G \cong G_S$.
 
 (c) Take $S$ the set of all primes. By (a), $\operatorname{Sub}(G_S) \cong \mathcal{P}(S)$, but $G_S$ is not cyclic: it is infinite, and every element has finite order (the product of the primes at which it is non-zero), while an infinite cyclic group is $\mathbb{Z}$. So the theorem fails for infinite groups. For finite $S = \lbrace p_1, \dots, p_k \rbrace$, $G_S = \mathbb{Z}/p_1 \times \cdots \times \mathbb{Z}/p_k$ is cyclic of order $p_1 \cdots p_k$ ([[grp.products.crt]]), and (b) gives back the finite theorem. The script checks the finite case $S = \lbrace 2, 3, 5, 7 \rbrace$ only.
 
@@ -928,10 +930,19 @@ Equivalently, the core is the kernel of the action on the $n$ cosets ([[grp.acti
 
 ## Connections
 
-The three theorems are about shape. [[grp.order.one-maximal-subgroup]] is the finite case of [[grp.order.subgroups-form-a-chain]] joined to [[x.grp.order.poset.11]] and [[x.grp.order.zorn.09]]: for finite groups, one maximal subgroup, a greatest proper subgroup, a chain of subgroups and a cyclic group of prime power order all coincide; for infinite groups they separate, and [[grp.order.false-one-maximal-subgroup-infinite]] shows how. [[grp.order.boolean-subgroup-lattice]] uses [[grp.order.ore-locally-cyclic]] in Proof A; Proof B uses only the list of groups with four subgroups and extends to all groups in Exercise 21. [[grp.order.false-complemented-means-squarefree-cyclic]] separates the two halves of being a lattice of subsets. [[grp.order.finite-index-sublattice]] collects [[grp.cosets.poincare]], which closes the family under meets of two, and [[grp.actions.n-factorial]], which bounds the index of the core by $n!$; it contrasts with [[grp.order.false-finite-index-intersections]], since the family is not closed under infinite meets. The relation of Exercises 1 to 4 is the order by which families of subgroups are compared "up to containment"; "every proper subgroup lies in a maximal subgroup" and "every $p$-subgroup lies in a Sylow subgroup" are statements that two families dominate each other. Connections to the lesson on modular and distributive lattices go only through the anchors cited ([[grp.order.ore-locally-cyclic]], [[grp.order.distributive-lattice]], [[grp.order.m3-n5-criterion]]); that lesson was being written at the same time, and no further link was looked for.
+The three theorems are about shape. [[grp.order.one-maximal-subgroup]] is the finite case of [[grp.order.subgroups-form-a-chain]] joined to [[x.grp.order.poset.11]] and [[x.grp.order.zorn.09]]: for finite groups, one maximal subgroup, a greatest proper subgroup, a chain of subgroups and a cyclic group of prime power order all coincide; for infinite groups they separate, and [[grp.order.false-one-maximal-subgroup-infinite]] shows how. [[grp.order.boolean-subgroup-lattice]] uses [[grp.order.ore-locally-cyclic]] in Proof A; Proof B uses only the list of groups with four subgroups and, with two steps added where it uses finiteness, extends to all groups in Exercise 21. [[grp.order.false-complemented-means-squarefree-cyclic]] separates the two halves of being a lattice of subsets. [[grp.order.finite-index-sublattice]] collects [[grp.cosets.poincare]], which closes the family under meets of two, and [[grp.actions.n-factorial]], which bounds the index of the core by $n!$; it contrasts with [[grp.order.false-finite-index-intersections]], since the family is not closed under infinite meets. The relation of Exercises 1 to 4 is the order by which families of subgroups are compared "up to containment"; "every proper subgroup lies in a maximal subgroup" and "every $p$-subgroup lies in a Sylow subgroup" are statements that two families dominate each other. Connections to the lesson on modular and distributive lattices go only through the anchors cited ([[grp.order.ore-locally-cyclic]], [[grp.order.distributive-lattice]], [[grp.order.m3-n5-criterion]]); that lesson was being written at the same time, and no further link was looked for.
 
 ## Check record
 
-**Script.** `checks/mixed_sheet.py` asserts the concrete claims of the units marked `script`, with each unit id printed beside its checks. It builds the groups as permutation groups (twenty-five groups of order at most $24$ and the cyclic groups of order up to $40$, and $60$), finds all their subgroups, and checks: the shapes in the pair and in the example on $C_8$, $C_{12}$, $C_{30}$; the four conditions of [[grp.order.one-maximal-subgroup]] on $63$ groups and the count $\omega(n)$ of maximal subgroups of $C_n$ for $n \le 40$; [[grp.order.boolean-subgroup-lattice]] for $C_n$, $n \le 40$ and $n = 60$, and its failure for every non-cyclic group of the list, by testing whether the map from sets of atoms to their joins is an order isomorphism; statement 4 of [[grp.order.finite-index-sublattice]] for every subgroup of seven groups, with the core equal to the kernel of the coset action; the witnesses of the false statements on complements and on normal subgroups of the same index; and the concrete claims of Exercises 1 to 12 and 16 to 20, including the counts of compatible equivalence relations through all partitions of $S_3$, $D_4$ and $Q_8$, the covering criterion of Exercise 9 on all twenty-five groups, and the subgroup counts of Exercise 17. Exercise 21 is checked only in the finite case $S = \lbrace 2, 3, 5, 7 \rbrace$. Statements about infinite groups are not checked by the script. The script runs in about ten seconds.
+**Script.** `checks/mixed_sheet.py` asserts the concrete claims of the units marked `script`, with each unit id printed beside its checks. It builds the groups as permutation groups (twenty-five groups of order at most $24$ and the cyclic groups of order up to $40$, and $60$), finds all their subgroups, and checks: the shapes in the pair and in the example on $C_8$, $C_{12}$, $C_{30}$; the four conditions of [[grp.order.one-maximal-subgroup]] on $63$ groups and the count $\omega(n)$ of maximal subgroups of $C_n$ for $n \le 40$; [[grp.order.boolean-subgroup-lattice]] for $C_n$, $n \le 40$ and $n = 60$, and its failure for every non-cyclic group of the list, by testing whether the map from sets of atoms to their joins is an order isomorphism; statement 4 of [[grp.order.finite-index-sublattice]] for every subgroup of seven groups, with the core equal to the kernel of the coset action; the witnesses of the false statements on complements and on normal subgroups of the same index; and the concrete claims of Exercises 1 to 12 and 16 to 20, including the counts of compatible equivalence relations through all partitions of $S_3$, $D_4$ and $Q_8$, the covering criterion of Exercise 9 on all twenty-five groups, the subgroup counts of Exercise 17 (with $D_1 = C_2$ and $D_2 = V_4$), the verdicts of Exercise 3 on the empty set and on a chain of six elements, and which rows of Exercise 19 attain the bound $n!$. Exercise 21 is checked only in the finite case $S = \lbrace 2, 3, 5, 7 \rbrace$. Statements about infinite groups are not checked by the script. The script runs in about ten seconds.
 
-**Attack.** No attack has happened yet: no second agent has read this lesson, and no unit is marked `attacked`.
+**Attack, round 1.** On 5 December 2026 one attacker, given only this file, read the whole lesson. It examined every unit, so every unit is marked `attacked`, and those whose concrete claims the script asserts keep `script`. It confirmed the pair; all four implications of [[grp.order.one-maximal-subgroup]]; Proof A and, for finite groups, Proof B of [[grp.order.boolean-subgroup-lattice]]; [[grp.order.finite-index-sublattice]] and both its proofs; the table for $C_8$, $C_{12}$ and $C_{30}$; every cell of the table of infinite groups, including $\mathbb{Q} \times C_2$ and $D_\infty$; the cores in $S_3$ and $D_4$; the witnesses of every false statement; Exercises 1, 2, 4 to 16, 18, 20 and 21(a), (c); and the counts of Exercise 17, checking the subgroups of $D_n$ by brute force for $n \le 12$ and that $n = 315$ is the least odd $n$ that works. It raised 6 objections: 1 error, 1 gap, 2 unclear, 2 nits. The writer re-derived each before acting on it and accepted all 6. None is open and no unit is disputed.
+
+1. **[[x.grp.order.mixed-sheet.03]]** (error). The exercise asks whether "$B$ finite and $P$ a chain" is enough, and the solution said yes only after quietly adding "and non-empty". The convention that chains are non-empty applies to $P$, not to $B$, and $A = B = \varnothing$ gives $A \sqsubseteq B$ with no $b \in B$. The rule-marked answer said only "False." and did not record the answers to the two sub-questions. Checked and confirmed. *Fixed:* the **Answer** line now records exactly what is accepted: false; the condition is that $B$ has a greatest element; "$B$ finite and $P$ a chain" is not enough as stated, because of $B = \varnothing$, and is enough when $B$ is also non-empty; "$B$ finite and $P$ a lattice" is not enough, even with $B$ non-empty. The paragraph on chains now gives the witness $A = B = \varnothing$ and says that the convention covers $P$ only. The script asserts the empty witness, the conclusion for every non-empty $B$ in a chain of six elements, and the lattice witness.
+2. **[[x.grp.order.mixed-sheet.21]]** (b), and the comparison paragraph of [[grp.order.boolean-subgroup-lattice.proof-atoms-have-distinct-prime-orders]] (gap). Part (b) is about any group, possibly infinite, but reused the atom argument of Proof B, which takes an atom to be cyclic of some finite order; a priori an atom $\langle a \rangle$ could be infinite cyclic. Applying [[x.grp.order.subgroup-lattice.15]] to the join $L$ of two atoms was said to need $L$ finite. And the comparison's claim that Proof B "never uses the finiteness of $X$ except to call the product of the $a_x$ an element" is inaccurate: Proof B uses that $G$ is finite to make $X$ finite and to bound $|G| \le \prod_x p_x$, and also in the atom step. Checked: the atom step and the comparison are as the attacker says. On $L$, [[x.grp.order.subgroup-lattice.15]] is stated for every group and proves finiteness itself through [[grp.order.finitely-many-subgroups]], so the citation was valid; the step is now written out anyway. *Fixed:* 21(b) now shows that an atom $\langle a_x \rangle$ is finite, since if $a_x$ had infinite order then $\lbrace e \rbrace \ne \langle a_x^2 \rangle \subsetneq \langle a_x \rangle$ (with the reason that $a_x \notin \langle a_x^2 \rangle$), hence cyclic of prime order; says that $L$, having four subgroups, is finite by [[grp.order.finitely-many-subgroups]]; and says why $x \mapsto p_x$ is injective. The comparison paragraph now names the three places where Proof B uses that $G$ is finite and how each is replaced. The atom step of Proof B itself now says that the order is finite because $G$ is. The `assumes` reason for [[grp.order.finitely-many-subgroups]] names the new uses, and the Connections section says that the extension needs two added steps.
+3. **[[grp.order.pair-c8-and-c30]]** (unclear). The prompt "Is either shape possible for a group that is not cyclic?" had no hypothesis of finiteness, and the answer covered only finite groups; among infinite groups both shapes occur, with $C_{p^\infty}$ (a chain) and $G_S$ for an infinite set $S$ of primes (a lattice of subsets, Exercise 21). Checked and confirmed: both are infinite with every element of finite order, so neither is cyclic. *Fixed:* the prompt now asks about "a finite group that is not cyclic", and the answer adds a paragraph naming both infinite examples, by citation. Those infinite claims rest on [[grp.order.subgroups-form-a-chain]] and Exercise 21, not on the script.
+4. **[[x.grp.order.mixed-sheet.19]]** (nit). The solution said that the bound $n!$ is attained for the Sylow $2$-subgroup and the point stabiliser; it is attained also for $A_4$ in $S_4$, whose core has index $2 = 2!$. Checked and confirmed; in the table it is attained for exactly these three. *Fixed:* the sentence now names all three, with their values, and says that no other subgroup of the table attains it; the script asserts exactly which rows attain the bound.
+5. **[[x.grp.order.mixed-sheet.17]]** (nit). The list of $n$ with more subgroups than elements counts $D_2 = V_4$, so on the same footing the list of equalities should include $n = 1$: $D_1 = C_2$ has $d(1) + \sigma(1) = 2 = 2 \cdot 1$ subgroups. The set of equalities for $n \le 60$ is $\lbrace 1, 3, 14, 52 \rbrace$. Checked and confirmed. *Fixed:* the equality list is now $n = 1, 3, 14, 52$, with $n = 1$ explained, and the solution says that the count $d(n) + \sigma(n)$ holds also for $D_1 = C_2$ and $D_2 = V_4$. The script asserts the two small counts on $C_2$ and $V_4$ and the equality and strict lists over $1 \le n \le 60$.
+6. **[[grp.order.boolean-subgroup-lattice]]**, the remark after the statement, and [[x.grp.order.mixed-sheet.21]] (c) (unclear). The remark said that "the method of Proof B survives" without finiteness, which is true only once the steps of objection 2 are added. Checked and confirmed. *Fixed* with objection 2: the remark now says that Proof B, with two steps added where it uses that $G$ is finite (an atom is finite, and the join of two atoms is finite), describes every group whose subgroup lattice is a lattice of subsets. Part (c) relies on (b), which is now complete, and its text is unchanged.
+
+**Units whose text changed after round 1.** For the error, the gap and the unclear points (objections 1 to 3 and 6): [[x.grp.order.mixed-sheet.03]], [[x.grp.order.mixed-sheet.21]], [[grp.order.boolean-subgroup-lattice.proof-atoms-have-distinct-prime-orders]] (the atom step and the comparison paragraph), [[grp.order.pair-c8-and-c30]], [[grp.order.boolean-subgroup-lattice]]. For the nits (objections 4 and 5): [[x.grp.order.mixed-sheet.19]], [[x.grp.order.mixed-sheet.17]]. Also the front matter (the `assumes` reason for [[grp.order.finitely-many-subgroups]] and `checks`), one sentence of the Connections section, and this record. The script gained the checks named above. These changes have not yet been attacked again.

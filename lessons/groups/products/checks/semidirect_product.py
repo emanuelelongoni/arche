@@ -377,6 +377,13 @@ C3 = Group([0, 1, 2], lambda x, y: (x + y) % 3, 0)
 cinv = A4.inv(c)
 # conjugation by c permutes the three involutions cyclically: (12)(34) -> (14)(23) -> (13)(24) -> (12)(34)
 assert A4.conj(c, V[1]) == V[3] and A4.conj(c, V[3]) == V[2] and A4.conj(c, V[2]) == V[1]
+# c has order 3, so gamma^j -> c^j is well defined; conjugation by c^j maps V onto V for every j
+assert A4.order(c) == 3
+for j in range(3):
+    assert {A4.conj(A4.power(c, j), v) for v in V} == set(V)
+    if j:
+        assert all(A4.conj(A4.power(c, j), v) == A4.conj(c, A4.conj(A4.power(c, j - 1), v)) for v in V)
+assert all(A4.power(c, j) not in V for j in (1, 2))
 G = semidirect(V4, C3, lambda j: (lambda v: A4.conj(A4.power(c, j), v)))
 f = {(v, j): compose(v, A4.power(c, j)) for (v, j) in G.elements}
 assert isomorphic_by_map(G, A4, f)
@@ -415,7 +422,39 @@ done("grp.products.false-semidirect-symmetric")
 G = mult_action(3, 2, 2)
 assert G.centre() == {(0, 0)}
 assert len(cyclic(3).centre()) * len(cyclic(2).centre()) == 6
+# (n, e) with n central in N need not be central: (1, 0) here
+assert (1, 0) not in G.centre()
+# for h != e, n need not be central in N: S_3 x| C_2 with c acting as conjugation by (1 2)
+G = semidirect(S3, cyclic(2), lambda h: (lambda x: S3.conj(t12, x) if h else x))
+assert S3.centre() == {e3} and (t12, 1) in G.centre()
+assert S3.conj(t12, t12) == t12 and S3.inv(t12) == t12
+# for (n, e), n central in N is necessary (instances, including non-abelian N)
+for G in [G, mult_action(7, 3, 2), mult_action(4, 4, 3), mult_action(8, 2, 5)]:
+    assert all(n in G.N.centre() for (n, h) in G.centre() if h == G.H.e)
 done("grp.products.false-semidirect-centre-is-product")
+
+# --- Connections: an inner action that does not factor through H -> N ---------------
+QM = {('1', '1'): (1, '1'), ('1', 'i'): (1, 'i'), ('1', 'j'): (1, 'j'), ('1', 'k'): (1, 'k'),
+      ('i', '1'): (1, 'i'), ('i', 'i'): (-1, '1'), ('i', 'j'): (1, 'k'), ('i', 'k'): (-1, 'j'),
+      ('j', '1'): (1, 'j'), ('j', 'i'): (-1, 'k'), ('j', 'j'): (-1, '1'), ('j', 'k'): (1, 'i'),
+      ('k', '1'): (1, 'k'), ('k', 'i'): (1, 'j'), ('k', 'j'): (-1, 'i'), ('k', 'k'): (-1, '1')}
+
+
+def qmul(a, b):
+    sgn, letter = QM[(a[1], b[1])]
+    return (a[0] * b[0] * sgn, letter)
+
+
+Q8 = Group([(sg, l) for sg in (1, -1) for l in '1ijk'], qmul, (1, '1'))
+qi = (1, 'i')
+G = semidirect(Q8, cyclic(2), lambda h: (lambda x: Q8.conj(qi, x) if h else x))
+assert G.is_group() and any(Q8.conj(qi, x) != x for x in Q8.elements)
+# the elements inducing conjugation by i are +i and -i, both of order 4
+inducers = [g for g in Q8.elements if all(Q8.conj(g, x) == Q8.conj(qi, x) for x in Q8.elements)]
+assert sorted(inducers) == [(-1, 'i'), (1, 'i')] and all(Q8.order(g) == 4 for g in inducers)
+assert G.order_counts() == {1: 1, 2: 7, 4: 8}
+assert direct(Q8, cyclic(2)).order_counts() == {1: 1, 2: 3, 4: 12}
+done("Connections: Q_8 x| C_2 by conjugation by i is not Q_8 x C_2")
 # a map C_3 -> Aut(C_3) that is not a homomorphism: 0 -> id, 1 -> inversion, 2 -> id
 C3 = cyclic(3)
 bad = {0: (lambda x: x), 1: (lambda x: (-x) % 3), 2: (lambda x: x)}

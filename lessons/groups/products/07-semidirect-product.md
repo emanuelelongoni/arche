@@ -29,11 +29,11 @@ assumes:
   - id: grp.homs.homs-from-cyclic
     reason: The statement on cyclic factors and the solutions of Exercises 6 and 11 use that a homomorphism from C_m is fixed by the image of a generator, which may be any element whose order divides m.
   - id: grp.homs.conjugation-automorphism
-    reason: The universal property, the example of A_4 and the solution of Exercise 10 use that conjugation by an element is an automorphism and that g -> (conjugation by g) is a homomorphism.
+    reason: Proof B of the theorem on moving powers, the example of A_4 and the solution of Exercise 10 use that conjugation by an element is an automorphism and that g -> (conjugation by g) is a homomorphism.
   - id: grp.homs.kernel-normal
     reason: The proof of the structure theorem shows that N x 1 is normal by exhibiting it as a kernel.
   - id: grp.homs.first-isomorphism
-    reason: The proof of the structure theorem identifies the quotient by N x 1 with H.
+    reason: The proof of the structure theorem identifies the quotient by N x 1 with H; the example on when only the trivial action exists and the solution of Exercise 12 use that the image of a homomorphism from H has order dividing |H|.
   - id: grp.homs.aut-of-v4
     reason: The solution of Exercise 6(d) uses that Aut(V_4) is isomorphic to S_3.
   - id: grp.products.aut-of-elementary-abelian
@@ -69,13 +69,13 @@ assumes:
   - id: grp.cosets.lagrange
     reason: The example on when only the trivial action exists and the solutions of Exercises 11 and 12 bound the order of an image by Lagrange's theorem.
   - id: grp.cosets.prime-order-cyclic
-    reason: The solutions of Exercises 11 and 15 use that a group of prime order is cyclic.
+    reason: The solutions of Exercises 11 and 15 use that a group of prime order is cyclic, and the solution of Exercise 16 that every non-identity element of a group of prime order generates it.
   - id: grp.pgroups.order-p-squared
     reason: The solution of Exercise 15 uses that a group of order 4 is abelian.
   - id: grp.solvable.abelian-quotient-criterion
     reason: The solution of Exercise 15 uses that a normal subgroup with abelian quotient contains the derived subgroup.
   - id: grp.homs.units-mod-p-cyclic
-    reason: The solution of Exercise 11 uses that the units modulo a prime p form a cyclic group of order p - 1.
+    reason: The solution of Exercise 11 uses that the units modulo a prime p form a cyclic group of order p - 1, and the solution of Exercise 16 that they are therefore all p - 1 non-zero residues, so that a non-zero residue can be cancelled.
   - id: grp.permutations.a5-simple
     reason: The example on when only the trivial action exists uses that A_5 is simple to show that a common factor of the orders is not enough.
   - id: grp.zoo.smallest-nonabelian-group
@@ -95,7 +95,7 @@ connections:
   - from: grp.products.inner-action-gives-direct-product
     rel: contrasts-with
     to: grp.products.semidirect-direct-iff-trivial-action
-    reason: The copy 1 x H makes the product direct only if the action is trivial, yet an action by inner automorphisms gives a group isomorphic to a direct product through a different complement, as Exercise 10(b) shows for S_3 x| C_2.
+    reason: The copy 1 x H makes the product direct only if the action is trivial, yet an action by inner automorphisms that factors through a homomorphism psi from H to N (phi_h = conjugation by psi(h)) gives a group isomorphic to N x H through a different complement, as Exercise 10(b) shows for S_3 x| C_2. Without such a psi this fails, since Q_8 x| C_2 with C_2 acting as conjugation by i is not isomorphic to Q_8 x C_2.
   - from: grp.products.semidirect-universal-property
     rel: generalises
     to: grp.products.homs-out-of-product
@@ -118,7 +118,7 @@ connections:
     reason: Proof B places N x| H inside Sym(N) x H through the maps x -> n phi_h(x); for H = Aut(N) these maps form the normaliser of the left translations.
 checks:
   scripts: [checks/semidirect_product.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 9, open: 0, note: "one round so far: round 1 read the whole lesson; second round pending"}
 ---
 
 # The external semidirect product
@@ -127,7 +127,7 @@ Throughout, $N$ and $H$ are groups, each written multiplicatively with identity 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.products.pair-triangle-and-affine-maps check=script -->
+<!-- unit: kind=pair id=grp.products.pair-triangle-and-affine-maps check=attacked,script -->
 **Two groups of pairs in which one coordinate steers the other.**
 
 *Case 1: the symmetries of a triangle.* Label the corners of an equilateral triangle $1, 2, 3$. Let $r = (1\,2\,3)$, the rotation by a third of a turn, and $s = (2\,3)$, the reflection fixing corner $1$. Permutations compose right to left. Every one of the six symmetries is $r^i s^j$ for exactly one pair $(i, j)$ with $i \in \mathbb{Z}/3$ and $j \in \mathbb{Z}/2$: the three with $j = 0$ are the rotations $e, r, r^2$ and the three with $j = 1$ are the reflections $s, rs, r^2 s$. A direct computation gives $s r s^{-1} = (1\,3\,2) = r^{-1}$, so $s r^k = r^{-k} s$ for every $k$, and therefore
@@ -163,7 +163,7 @@ Each twist is an automorphism of the first group: $k \mapsto -k$ is an automorph
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.products.semidirect-product check=none -->
+<!-- unit: kind=definition id=grp.products.semidirect-product check=attacked -->
 **Definition (external semidirect product).** Let $N$ and $H$ be groups and let $\varphi : H \to \operatorname{Aut}(N)$ be a homomorphism; write $\varphi_h$ for the automorphism $\varphi(h)$ of $N$. So each $\varphi_h$ is a bijective homomorphism $N \to N$, and $\varphi_{h k} = \varphi_h \circ \varphi_k$ for all $h, k \in H$, with $\varphi_e = \mathrm{id}_N$. The *semidirect product* $N \rtimes_\varphi H$ is the set $N \times H$ of ordered pairs $(n, h)$, $n \in N$, $h \in H$, with the multiplication
 
 $$(n_1, h_1)(n_2, h_2) = \bigl(n_1\, \varphi_{h_1}(n_2),\ h_1 h_2\bigr) .$$
@@ -172,26 +172,26 @@ We say that $H$ *acts on $N$ through $\varphi$*, and that the action is *trivial
 
 *Cyclic factors.* For integers $n, m \ge 1$ and $t$ with $\gcd(t, n) = 1$ and $t^m \equiv 1 \pmod n$, write $C_n \rtimes_t C_m$ for $\mathbb{Z}/n \rtimes_\varphi \mathbb{Z}/m$ with $\varphi_j(x) = t^j x$. This $\varphi$ is a homomorphism: multiplication by $t$ is an automorphism of $\mathbb{Z}/n$ because $t$ is a unit modulo $n$ ([[grp.homs.aut-of-cyclic]]), its order divides $m$ because $t^m \equiv 1$, and a homomorphism from the cyclic group $\mathbb{Z}/m$ may send the generator $1$ to any element whose order divides $m$ ([[grp.homs.homs-from-cyclic]]). Here $t^j$ is computed with any integer representing $j$; the result modulo $n$ does not depend on the choice because $t^m \equiv 1$. Its product is $(x, j)(y, k) = (x + t^j y,\ j + k)$. Case 1 above is $C_3 \rtimes_{-1} C_2$, and Case 2 is $C_5 \rtimes_2 C_4$ with the pair $(b, j)$ recorded as $(b, 2^j)$, since the powers of $2$ are all the units modulo $5$.
 
-<!-- unit: kind=theorem id=grp.products.semidirect-product-is-a-group check=none -->
+<!-- unit: kind=theorem id=grp.products.semidirect-product-is-a-group check=attacked -->
 **Theorem (the semidirect product is a group).** With $N$, $H$ and $\varphi$ as in the definition, $N \rtimes_\varphi H$ is a group. Its identity is $(e, e)$ and the inverse of $(n, h)$ is
 
 $$(n, h)^{-1} = \bigl(\varphi_{h^{-1}}(n^{-1}),\ h^{-1}\bigr) .$$
 
 If $N$ and $H$ are finite then $|N \rtimes_\varphi H| = |N|\,|H|$.
 
-<!-- unit: kind=theorem id=grp.products.semidirect-inverse-and-powers check=none -->
+<!-- unit: kind=theorem id=grp.products.semidirect-inverse-and-powers check=attacked -->
 **Theorem (powers).** In $N \rtimes_\varphi H$, for every $(n, h)$ and every integer $k \ge 1$,
 
 $$(n, h)^k = \bigl(n\, \varphi_h(n)\, \varphi_{h^2}(n) \cdots \varphi_{h^{k-1}}(n),\ h^k\bigr) .$$
 
 Negative powers are the powers of the inverse, given in [[grp.products.semidirect-product-is-a-group]]. In particular $(n, h)^{-1} = (n^{-1}, h^{-1})$ exactly when $\varphi_h(n) = n$, and $(n, h)^k$ need not be $(n^k, h^k)$.
 
-<!-- unit: kind=theorem id=grp.products.semidirect-structure check=none -->
+<!-- unit: kind=theorem id=grp.products.semidirect-structure check=attacked -->
 **Theorem (the two factors inside the product).** Let $G = N \rtimes_\varphi H$.
 
 1. The map $\iota_N : n \mapsto (n, e)$ is an injective homomorphism $N \to G$ with image $\widehat{N}$, and $\widehat{N}$ is normal in $G$.
 2. The map $\iota_H : h \mapsto (e, h)$ is an injective homomorphism $H \to G$ with image $\widehat{H}$, a subgroup of $G$.
-3. $\widehat{N} \cap \widehat{H} = \lbrace (e, e) \rbrace$, and every element of $G$ is $(n, e)(e, h)$ for exactly one pair $(n, h)$, namely $(n, h) = (n, e)(e, h)$.
+3. $\widehat{N} \cap \widehat{H} = \lbrace (e, e) \rbrace$, and every $g \in G$ is $(n, e)(e, h)$ for exactly one pair $(n, h) \in N \times H$, namely the pair of coordinates of $g$: if $g = (n, h)$ then $g = (n, e)(e, h)$.
 4. The projection $\pi : (n, h) \mapsto h$ is a surjective homomorphism $G \to H$ with kernel $\widehat{N}$, so $G / \widehat{N} \cong H$.
 5. Conjugation by $(e, h)$ acts on $\widehat{N}$ as $\varphi_h$ acts on $N$:
 
@@ -199,7 +199,7 @@ $$(e, h)\,(n, e)\,(e, h)^{-1} = \bigl(\varphi_h(n), e\bigr) .$$
 
 So inside $G$ the twist becomes conjugation: the homomorphism $\varphi$ is recovered from $G$ and its two subgroups $\widehat{N}$, $\widehat{H}$.
 
-<!-- unit: kind=definition id=grp.products.commutation-rule check=none -->
+<!-- unit: kind=definition id=grp.products.commutation-rule check=attacked -->
 **Definition (commutation rule).** Let $a$ and $b$ be elements of a group and $t$ an integer. We say that $b$ *passes $a$ with exponent $t$*, or that $a$ and $b$ satisfy the *commutation rule* $b a = a^t b$, when
 
 $$b\, a\, b^{-1} = a^t, \quad\text{equivalently}\quad b\, a = a^t\, b .$$
@@ -208,21 +208,21 @@ The two forms are equivalent: multiply the first on the right by $b$, or the sec
 
 *Where it comes from.* Let $N = \langle a \rangle$ be cyclic of order $n$ and $H = \langle b \rangle$ cyclic of order $m$, and let $\varphi : H \to \operatorname{Aut}(N)$ send $b$ to the automorphism $x \mapsto x^t$, which exists exactly when $\gcd(t, n) = 1$ and $t^m \equiv 1 \pmod n$, as in the definition of $C_n \rtimes_t C_m$. In $G = N \rtimes_\varphi H$ put $\hat a = (a, e)$ and $\hat b = (e, b)$. By part 5 of [[grp.products.semidirect-structure]], $\hat b\, \hat a\, \hat b^{-1} = (a^t, e) = \hat a^t$: the elements $\hat a$ and $\hat b$ satisfy the commutation rule with exponent $t$. By part 3, every element of $G$ is $\hat a^i \hat b^j$ for exactly one pair $(i, j)$ with $0 \le i < n$ and $0 \le j < m$, since $(a^i, b^j) = (a^i, e)(e, b^j)$. The next two theorems show that the one rule $\hat b \hat a = \hat a^t \hat b$ determines how any two such elements multiply. Which groups have exactly this shape is the subject of [[grp.products.metacyclic-construction]].
 
-<!-- unit: kind=theorem id=grp.products.commutation-rule-powers check=none -->
+<!-- unit: kind=theorem id=grp.products.commutation-rule-powers check=attacked -->
 **Theorem (moving a power past a power).** Let $a, b$ be elements of a group with $b a b^{-1} = a^t$. Then for every integer $j \ge 0$ and every integer $k$,
 
 $$b^j\, a^k\, b^{-j} = a^{k t^j}, \quad\text{equivalently}\quad b^j\, a^k = a^{k t^j}\, b^j .$$
 
 The hypothesis says nothing about $b^{-1} a b$, so $j$ must not be negative here. For instance, among the bijections of the rationals take $a : x \mapsto x + 1$ and $b : x \mapsto 2x$; then $b a b^{-1}$ is $x \mapsto 2(x/2 + 1) = x + 2$, which is $a^2$, but $b^{-1} a b$ is $x \mapsto (2x + 1)/2 = x + \tfrac12$, which is no power of $a$. If $b$ has finite order $m$, a negative $j$ may be replaced by its remainder modulo $m$, which is not negative.
 
-<!-- unit: kind=theorem id=grp.products.commutation-rule-product check=none -->
+<!-- unit: kind=theorem id=grp.products.commutation-rule-product check=attacked -->
 **Theorem (multiplying in the form $a^i b^j$).** Let $a, b$ be elements of a group with $b a b^{-1} = a^t$. Then for all integers $i, k, l$ and every integer $j \ge 0$,
 
 $$(a^i b^j)(a^k b^l) = a^{\,i + k t^j}\, b^{\,j + l} .$$
 
 So in a group where every element is $a^i b^j$, the product of two elements in that form is again in that form, and the exponents are found by the rule $(i, j)(k, l) = (i + k t^j,\ j + l)$, the same rule as the multiplication of $C_n \rtimes_t C_m$.
 
-<!-- unit: kind=theorem id=grp.products.semidirect-direct-iff-trivial-action check=none -->
+<!-- unit: kind=theorem id=grp.products.semidirect-direct-iff-trivial-action check=attacked -->
 **Theorem (when the product is direct).** For $G = N \rtimes_\varphi H$ the following are equivalent.
 
 1. The action is trivial: $\varphi_h = \mathrm{id}_N$ for every $h \in H$.
@@ -232,10 +232,10 @@ So in a group where every element is $a^i b^j$, the product of two elements in t
 
 When they hold, $N \rtimes_\varphi H$ is the direct product $N \times H$: the same set with the same multiplication.
 
-<!-- unit: kind=theorem id=grp.products.semidirect-abelian-iff check=none -->
+<!-- unit: kind=theorem id=grp.products.semidirect-abelian-iff check=attacked -->
 **Theorem (abelian semidirect products).** $N \rtimes_\varphi H$ is abelian if and only if $N$ and $H$ are abelian and the action is trivial.
 
-<!-- unit: kind=theorem id=grp.products.semidirect-centre check=none -->
+<!-- unit: kind=theorem id=grp.products.semidirect-centre check=attacked -->
 **Theorem (the centre).** An element $(n, h)$ of $N \rtimes_\varphi H$ is central if and only if all three of the following hold:
 
 1. $h \in Z(H)$;
@@ -244,7 +244,7 @@ When they hold, $N \rtimes_\varphi H$ is the direct product $N \times H$: the sa
 
 If $N$ is abelian, condition 3 says $\varphi_h = \mathrm{id}_N$.
 
-<!-- unit: kind=theorem id=grp.products.semidirect-universal-property check=none -->
+<!-- unit: kind=theorem id=grp.products.semidirect-universal-property check=attacked -->
 **Theorem (homomorphisms out of a semidirect product).** Let $K$ be a group. For every pair of homomorphisms $\alpha : N \to K$ and $\beta : H \to K$ such that
 
 $$\alpha\bigl(\varphi_h(n)\bigr) = \beta(h)\, \alpha(n)\, \beta(h)^{-1} \qquad \text{for all } n \in N,\ h \in H, \qquad (\ast)$$
@@ -253,7 +253,7 @@ there is exactly one homomorphism $\theta : N \rtimes_\varphi H \to K$ with $\th
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.products.semidirect-product-is-a-group.proof-check-the-axioms of=grp.products.semidirect-product-is-a-group check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-product-is-a-group.proof-check-the-axioms of=grp.products.semidirect-product-is-a-group check=attacked -->
 **Proof A that $N \rtimes_\varphi H$ is a group: check the axioms.**
 
 *Idea.* Associativity needs two facts: each $\varphi_h$ respects products in $N$, and $\varphi$ turns products in $H$ into composites. The identity and the inverse are found by solving equations coordinate by coordinate.
@@ -281,7 +281,7 @@ using once more that $\varphi_{h^{-1}}$ is a homomorphism.
 *Uses.* [[grp.products.semidirect-product]], [[grp.homs.homomorphism]], [[grp.homs.automorphism-group]].
 *Packaging.* Direct: each axiom is checked.
 
-<!-- unit: kind=proof id=grp.products.semidirect-product-is-a-group.proof-realise-as-permutations of=grp.products.semidirect-product-is-a-group check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-product-is-a-group.proof-realise-as-permutations of=grp.products.semidirect-product-is-a-group check=attacked -->
 **Proof B: realise the pairs as permutations of $N$ with a label.**
 
 *Idea.* Read the pair $(n, h)$ as the bijection $x \mapsto n\, \varphi_h(x)$ of $N$, labelled by $h$. Composing two such labelled bijections gives the labelled bijection of the twisted product, so the twisted product is composition of maps in disguise, and composition is associative.
@@ -307,7 +307,7 @@ where the middle step uses that $\varphi_{h_1}$ is a homomorphism of $N$ and tha
 
 **Comparing the two proofs.** Both rest on the same two facts: each $\varphi_h$ is a homomorphism of $N$, and $\varphi$ is a homomorphism of $H$. Proof B does not avoid them: it needs both to show that $S$ is closed under products and inverses. What it gets for free is associativity, which composition of maps always has, so the one long computation of Proof A becomes a short one about maps. Proof B also shows more. When $\varphi$ is injective, the first coordinate alone is enough to recover $(n, h)$: $\rho_{n,h}(e) = n$ gives $n$, and then $\rho_{n,h}$ gives $\varphi_h$ and so $h$. So $(n, h) \mapsto \rho_{n,h}$ embeds $N \rtimes_\varphi H$ in $\operatorname{Sym}(N)$. For $N = \mathbb{Z}/5$ and $H$ the units acting by multiplication this embedding is Case 2 of the pair: the maps $x \mapsto ax + b$. With $H = \operatorname{Aut}(N)$ the same maps give the holomorph ([[grp.products.holomorph-as-normaliser]]). Proof A generalises in another direction: the same check, with a correction term from $H \times H$ to $N$ added to the first coordinate of each product, is how a group is built from a factor set ([[grp.extensions.group-from-cocycle]]).
 
-<!-- unit: kind=proof id=grp.products.semidirect-structure.proof-projection-and-inclusions of=grp.products.semidirect-structure check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-structure.proof-projection-and-inclusions of=grp.products.semidirect-structure check=attacked -->
 **Proof of the structure theorem.**
 
 *Idea.* The second coordinate multiplies on its own, so projecting onto it is a homomorphism, and its kernel is $\widehat{N}$. The rest is the product formula with one coordinate equal to $e$.
@@ -325,7 +325,7 @@ $$(e, h)(n, e)(e, h^{-1}) = \bigl(\varphi_h(n),\ h\bigr)(e, h^{-1}) = \bigl(\var
 *Uses.* [[grp.products.semidirect-product-is-a-group]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct. Exercise 9 proves that $\widehat{N}$ is normal by conjugating directly instead.
 
-<!-- unit: kind=proof id=grp.products.semidirect-inverse-and-powers.proof-induct-on-the-exponent of=grp.products.semidirect-inverse-and-powers check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-inverse-and-powers.proof-induct-on-the-exponent of=grp.products.semidirect-inverse-and-powers check=attacked -->
 **Proof of the power formula.**
 
 *Idea.* Multiply one more factor $(n, h)$ on the right: the new first coordinate gains a factor $n$ twisted by the second coordinate reached so far, which is $h^k$.
@@ -341,7 +341,7 @@ For the remark on inverses: by [[grp.products.semidirect-product-is-a-group]], $
 *Uses.* [[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].
 *Packaging.* Induction on $k$.
 
-<!-- unit: kind=proof id=grp.products.commutation-rule-powers.proof-conjugate-repeatedly of=grp.products.commutation-rule-powers check=none -->
+<!-- unit: kind=proof id=grp.products.commutation-rule-powers.proof-conjugate-repeatedly of=grp.products.commutation-rule-powers check=attacked -->
 **Proof A of the theorem on moving powers: conjugate repeatedly.**
 
 *Idea.* Conjugating by $b$ once raises $a$ to the power $t$; conjugating $j$ times raises it to the power $t$ a total of $j$ times, that is, to the power $t^j$. A power $a^k$ then follows because conjugation respects powers.
@@ -357,7 +357,7 @@ The third equality is $g x^s g^{-1} = (g x g^{-1})^s$ for an integer $s$ ([[grp.
 *Uses.* [[grp.foundations.conjugate-power]], [[grp.foundations.laws-of-exponents]].
 *Packaging.* Induction on $j$, then a direct step.
 
-<!-- unit: kind=proof id=grp.products.commutation-rule-powers.proof-compose-power-maps of=grp.products.commutation-rule-powers check=none -->
+<!-- unit: kind=proof id=grp.products.commutation-rule-powers.proof-compose-power-maps of=grp.products.commutation-rule-powers check=attacked -->
 **Proof B: conjugation by $b$ is a power map on $\langle a \rangle$.**
 
 *Idea.* Conjugation by $b$ maps $\langle a \rangle$ to itself by $x \mapsto x^t$, and composing power maps multiplies their exponents.
@@ -369,7 +369,7 @@ Let $\gamma$ be conjugation by $b$, $\gamma(x) = b x b^{-1}$, an automorphism of
 
 **Comparing the two proofs.** They are one idea, repeated conjugation, in two forms. Proof A works with elements; Proof B names the map and shows where the exponent $t^j$ comes from: power maps compose by multiplying exponents. Proof B generalises better. When $a$ has finite order $n$, the power maps of $\langle a \rangle$ are indexed by residues modulo $n$, so $j \mapsto t^j \bmod n$ records the homomorphism $\langle b \rangle \to \operatorname{Aut}(\langle a \rangle)$, and if $b$ has order $m$ this forces $t^m \equiv 1 \pmod n$ (Exercise 19 and [[grp.classification.twist-congruence]]).
 
-<!-- unit: kind=proof id=grp.products.commutation-rule-product.proof-move-b-to-the-right of=grp.products.commutation-rule-product check=none -->
+<!-- unit: kind=proof id=grp.products.commutation-rule-product.proof-move-b-to-the-right of=grp.products.commutation-rule-product check=attacked -->
 **Proof of the product formula under a commutation rule.**
 
 *Idea.* In $a^i b^j a^k b^l$ only the middle pair $b^j a^k$ is out of order; move $b^j$ to the right of $a^k$.
@@ -385,7 +385,7 @@ In $C_n \rtimes_t C_m$ with $\hat a = (1, 0)$ and $\hat b = (0, 1)$, the element
 *Uses.* [[grp.products.commutation-rule-powers]], [[grp.foundations.laws-of-exponents]].
 *Packaging.* Direct: one rewriting step.
 
-<!-- unit: kind=proof id=grp.products.semidirect-direct-iff-trivial-action.proof-normal-complement-commutes of=grp.products.semidirect-direct-iff-trivial-action check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-direct-iff-trivial-action.proof-normal-complement-commutes of=grp.products.semidirect-direct-iff-trivial-action check=attacked -->
 **Proof A of the theorem on direct products: a normal complement commutes.**
 
 *Idea.* If $\widehat{H}$ is normal, then $\widehat{N}$ and $\widehat{H}$ are two normal subgroups meeting only in the identity, so they commute; and inside $G$ the action of $h$ is conjugation by $(e, h)$, which is then the identity.
@@ -405,7 +405,7 @@ The last sentence of the theorem is (2): with the trivial action the two multipl
 *Uses.* [[grp.products.semidirect-structure]], [[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]].
 *Packaging.* A cycle of implications, with (1) ⇔ (2) separately.
 
-<!-- unit: kind=proof id=grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement of=grp.products.semidirect-direct-iff-trivial-action check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement of=grp.products.semidirect-direct-iff-trivial-action check=attacked -->
 **Proof B of (3) ⇒ (1): conjugate the complement directly.**
 
 *Idea.* Conjugate an element of $\widehat{H}$ by an element of $\widehat{N}$ and see when the result stays in $\widehat{H}$.
@@ -421,7 +421,7 @@ This lies in $\widehat{H}$ exactly when its first coordinate is $e$, that is, wh
 
 **Comparing the two proofs of (3) ⇒ (1).** Proof A quotes a general lemma: the commutator of an element of one normal subgroup with an element of another lies in both, so it is the identity when the two meet only in the identity. Proof B does, in this group, the one computation that the lemma hides. It shows more: it measures exactly how far $\widehat{H}$ is from normal, since the conjugate of $(e, h)$ by $(n, e)$ is $(n\, \varphi_h(n)^{-1}, e)\,(e, h)$, which equals $(e, h)$ only for the $n$ fixed by $\varphi_h$. Proof A generalises: it applies to any group with two normal subgroups that meet only in the identity, with no coordinates in sight ([[grp.products.internal-direct-product]]).
 
-<!-- unit: kind=proof id=grp.products.semidirect-abelian-iff.proof-reduce-to-direct-product of=grp.products.semidirect-abelian-iff check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-abelian-iff.proof-reduce-to-direct-product of=grp.products.semidirect-abelian-iff check=attacked -->
 **Proof A of the theorem on abelian semidirect products: reduce to a direct product.**
 
 *Idea.* An abelian group makes condition (4) of the theorem on direct products hold, so it is a direct product, of abelian groups.
@@ -431,7 +431,7 @@ Suppose $G = N \rtimes_\varphi H$ is abelian. Then $N \cong \widehat{N}$ and $H 
 *Uses.* [[grp.products.semidirect-structure]], [[grp.products.semidirect-direct-iff-trivial-action]], [[grp.products.product-abelian-iff]].
 *Packaging.* Direct, both directions.
 
-<!-- unit: kind=proof id=grp.products.semidirect-abelian-iff.proof-from-the-centre of=grp.products.semidirect-abelian-iff check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-abelian-iff.proof-from-the-centre of=grp.products.semidirect-abelian-iff check=attacked -->
 **Proof B: every element is central.**
 
 *Idea.* A group is abelian when its centre is everything; read off what the three conditions of the theorem on the centre say when they hold for every pair $(n, h)$.
@@ -445,7 +445,7 @@ If these hold for all pairs, then (1) says $H$ is abelian, (2) says the action i
 
 **Comparing the two proofs.** Proof A goes through the theorem on direct products and the corresponding fact for direct products, so it rests on commuting subgroups. Proof B goes through the centre and needs nothing else; it shows each hypothesis being used by one of the three conditions. Neither generalises much further. Proof B adapts to the question "when is $(n, h)$ central?", which Proof A cannot answer.
 
-<!-- unit: kind=proof id=grp.products.semidirect-centre.proof-test-on-two-kinds-of-generator of=grp.products.semidirect-centre check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-centre.proof-test-on-two-kinds-of-generator of=grp.products.semidirect-centre check=attacked -->
 **Proof of the theorem on the centre: test against two kinds of generator.**
 
 *Idea.* An element is central once it commutes with a generating set. The elements $(m, e)$ and $(e, k)$ generate $G$; commuting with the first kind gives condition 3, with the second kind conditions 1 and 2.
@@ -461,7 +461,7 @@ If $N$ is abelian then $n^{-1} m n = m$ for all $m$, so condition 3 reads $\varp
 *Uses.* [[grp.foundations.check-on-generators]], [[grp.products.semidirect-structure]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.semidirect-universal-property.proof-define-on-the-two-factors of=grp.products.semidirect-universal-property check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-universal-property.proof-define-on-the-two-factors of=grp.products.semidirect-universal-property check=attacked -->
 **Proof of the universal property.**
 
 *Idea.* Every element is $(n, e)(e, h)$, so a homomorphism is fixed by what it does on the two factors; and the only relation between the factors is that conjugation by $(e, h)$ acts on $\widehat{N}$ as $\varphi_h$, which is condition $(\ast)$.
@@ -482,7 +482,7 @@ using that $\alpha$ and $\beta$ are homomorphisms in the first line and $(\ast)$
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.products.eg-dihedral check=none -->
+<!-- unit: kind=example id=grp.products.eg-dihedral check=attacked -->
 **Example (dihedral groups).** Inversion $x \mapsto -x$ is an automorphism of $\mathbb{Z}/n$ whose square is the identity, so $C_n \rtimes_{-1} C_2$ is defined for every $n \ge 1$, with $(i, j)(k, l) = (i + (-1)^j k,\ j + l)$.
 
 - For $n = 3$ this is Case 1 of the pair: $(i, j) \mapsto r^i s^j$ is a bijection onto the six symmetries of the triangle, and the pair showed that it turns this multiplication into composition. So $C_3 \rtimes_{-1} C_2 \cong S_3$ ([[grp.zoo.s3]]).
@@ -490,7 +490,7 @@ using that $\alpha$ and $\beta$ are homomorphisms in the first line and $(\ast)$
 - For $n = 1, 2$ inversion is the identity of $\mathbb{Z}/n$, so the action is trivial and the product is $C_n \times C_2$.
 - The same rule on $\mathbb{Z} \times \mathbb{Z}/2$ gives $\mathbb{Z} \rtimes_{-1} C_2$. The pair $(k, j)$ corresponds to the map $x \mapsto (-1)^j x + k$ of $\mathbb{Z}$, and composing two such maps multiplies their pairs by the twisted rule, since $(-1)^j\bigl((-1)^l x + m\bigr) + k = (-1)^{j+l} x + \bigl(k + (-1)^j m\bigr)$. This is the infinite dihedral group, [[grp.zoo.infinite-dihedral]].
 
-<!-- unit: kind=example id=grp.products.eg-order-21 check=script -->
+<!-- unit: kind=example id=grp.products.eg-order-21 check=attacked,script -->
 **Example (a non-abelian group of order 21).** Since $2^3 = 8 \equiv 1 \pmod 7$, multiplication by $2$ is an automorphism of $\mathbb{Z}/7$ of order $3$, and $C_7 \rtimes_2 C_3$ is defined, with
 
 $$(x, j)(y, k) = (x + 2^j y,\ j + k), \qquad x, y \in \mathbb{Z}/7,\ j, k \in \mathbb{Z}/3 .$$
@@ -501,21 +501,21 @@ $$(1, 1)(1, 0) = (1 + 2, 1) = (3, 1), \qquad (1, 0)(1, 1) = (1 + 1, 1) = (2, 1),
 
 The first two show that the group is not abelian. By the power formula [[grp.products.semidirect-inverse-and-powers]], $(1, 1)^3 = (1 + 2 + 4,\ 3) = (0, 0)$, while $(1, 0)$ has order $7$. This group is [[grp.zoo.c7-c3]]; that it is the only non-abelian group of order $21$ is [[grp.products.nonabelian-group-of-order-pq]].
 
-<!-- unit: kind=example id=grp.products.eg-order-20-affine check=script -->
+<!-- unit: kind=example id=grp.products.eg-order-20-affine check=attacked,script -->
 **Example (the affine maps of $\mathbb{Z}/5$).** The powers $2^0, 2^1, 2^2, 2^3$ are $1, 2, 4, 3$ modulo $5$: all four units. So in $C_5 \rtimes_2 C_4$ the map $(b, j) \mapsto f_{b, 2^j}$, where $f_{b, a}(x) = ax + b$, is a bijection onto the $20$ affine maps of Case 2, and Case 2 showed that composition of affine maps is the twisted product. So $C_5 \rtimes_2 C_4$ is isomorphic to the group of affine maps of $\mathbb{Z}/5$, of order $20$. Here $\varphi$ is injective with image all of $\operatorname{Aut}(\mathbb{Z}/5)$, so this group is the holomorph of $C_5$ ([[grp.products.holomorph-of-cyclic]], [[grp.zoo.f20]]).
 
-<!-- unit: kind=example id=grp.products.eg-a4 check=script -->
-**Example ($A_4 = V_4 \rtimes C_3$).** In $A_4$ let $V = \lbrace e, u, v, w \rbrace$ with $u = (1\,2)(3\,4)$, $v = (1\,3)(2\,4)$, $w = (1\,4)(2\,3)$, and let $c = (1\,2\,3)$. Conjugating by $c$ relabels each point $i$ as $c(i)$, so $c u c^{-1} = (2\,3)(1\,4) = w$, $c w c^{-1} = (2\,4)(3\,1) = v$ and $c v c^{-1} = (2\,1)(3\,4) = u$: conjugation by $c$ permutes $u \to w \to v \to u$ and maps $V$ to itself. Let $C_3 = \langle \gamma \rangle$ and let $\varphi_{\gamma^j}$ be conjugation by $c^j$ restricted to $V$. This is a homomorphism $C_3 \to \operatorname{Aut}(V)$, because $g \mapsto (\text{conjugation by } g)$ is one ([[grp.homs.conjugation-automorphism]]).
+<!-- unit: kind=example id=grp.products.eg-a4 check=attacked,script -->
+**Example ($A_4 = V_4 \rtimes C_3$).** In $A_4$ let $V = \lbrace e, u, v, w \rbrace$ with $u = (1\,2)(3\,4)$, $v = (1\,3)(2\,4)$, $w = (1\,4)(2\,3)$, and let $c = (1\,2\,3)$. Conjugating by $c$ relabels each point $i$ as $c(i)$, so $c u c^{-1} = (2\,3)(1\,4) = w$, $c w c^{-1} = (2\,4)(3\,1) = v$ and $c v c^{-1} = (2\,1)(3\,4) = u$: conjugation by $c$ permutes $u \to w \to v \to u$ and maps $V$ to itself. Let $C_3 = \langle \gamma \rangle$. Since $c$ has order $3$, $\beta : \gamma^j \mapsto c^j$ is a well-defined homomorphism $C_3 \to A_4$ ([[grp.homs.homs-from-cyclic]]): the value does not depend on the integer $j$ chosen to represent $\gamma^j$, because $c^3 = e$. Conjugation by $c^j$ is an automorphism of $A_4$, and it maps $V$ onto itself: for $j = 1$ this was just checked, and for every $j$ it is the $j$-th power of conjugation by $c$, because $g \mapsto (\text{conjugation by } g)$ is a homomorphism ([[grp.homs.conjugation-automorphism]]). So its restriction $\varphi_{\gamma^j}$ to $V$ is an automorphism of $V$, and $\varphi : C_3 \to \operatorname{Aut}(V)$ is a homomorphism, being the composite of $\beta$, the homomorphism $g \mapsto (\text{conjugation by } g)$, and restriction to the invariant subgroup $V$, which respects composition.
 
-Take $\alpha : V \to A_4$ the inclusion and $\beta : C_3 \to A_4$, $\gamma^j \mapsto c^j$. Condition $(\ast)$ of [[grp.products.semidirect-universal-property]] holds by the choice of $\varphi$, so $\theta(x, \gamma^j) = x\, c^j$ is a homomorphism $V \rtimes_\varphi C_3 \to A_4$. It is injective: if $x c^j = e$ then $c^j = x^{-1} \in V$, and $c, c^2$ are $3$-cycles, not in $V$, so $j = 0$ and $x = e$. Both groups have $12$ elements, so $\theta$ is an isomorphism and $A_4 \cong V_4 \rtimes C_3$ ([[grp.zoo.a4]]).
+Take $\alpha : V \to A_4$ the inclusion and $\beta$ as above. Condition $(\ast)$ of [[grp.products.semidirect-universal-property]] holds by the choice of $\varphi$, so $\theta(x, \gamma^j) = x\, c^j$ is a homomorphism $V \rtimes_\varphi C_3 \to A_4$. It is injective: if $x c^j = e$ then $c^j = x^{-1} \in V$, and $c, c^2$ are $3$-cycles, not in $V$, so $j = 0$ and $x = e$. Both groups have $12$ elements, so $\theta$ is an isomorphism and $A_4 \cong V_4 \rtimes C_3$ ([[grp.zoo.a4]]).
 
-<!-- unit: kind=example id=grp.products.eg-only-the-trivial-action check=none -->
-**Example (when only the trivial action exists).** If $H$ and $\operatorname{Aut}(N)$ are finite of coprime orders, the only homomorphism $H \to \operatorname{Aut}(N)$ is the trivial one: the order of its image divides $|H|$ by the first isomorphism theorem and divides $|\operatorname{Aut}(N)|$ by Lagrange's theorem, so it is $1$. Then every $N \rtimes H$ is $N \times H$. So $C_5 \rtimes C_3$, $C_3 \rtimes C_5$, $C_7 \rtimes C_5$ and $C_2 \rtimes H$ for any $H$ are all direct, because $\operatorname{Aut}(C_5)$, $\operatorname{Aut}(C_3)$, $\operatorname{Aut}(C_7)$, $\operatorname{Aut}(C_2)$ have orders $4, 2, 6, 1$. A common factor of $|H|$ and $|\operatorname{Aut}(N)|$ is necessary for a non-trivial action, but not sufficient: $|A_5| = 60$ and $|\operatorname{Aut}(C_7)| = 6$ share the factor $6$, yet a non-trivial homomorphism from the simple group $A_5$ would be injective ([[grp.permutations.a5-simple]]), which a group of order $6$ cannot receive.
+<!-- unit: kind=example id=grp.products.eg-only-the-trivial-action check=attacked -->
+**Example (when only the trivial action exists).** If $H$ and $\operatorname{Aut}(N)$ are finite of coprime orders, the only homomorphism $H \to \operatorname{Aut}(N)$ is the trivial one: the order of its image divides $|H|$ by the first isomorphism theorem and divides $|\operatorname{Aut}(N)|$ by Lagrange's theorem, so it is $1$. Then every $N \rtimes H$ is $N \times H$. So $C_5 \rtimes C_3$, $C_3 \rtimes C_5$ and $C_7 \rtimes C_5$ are all direct, because $\operatorname{Aut}(C_5)$, $\operatorname{Aut}(C_3)$, $\operatorname{Aut}(C_7)$ have orders $4, 2, 6$. Separately, $C_2 \rtimes H$ is direct for every group $H$, finite or not, for a simpler reason: $\operatorname{Aut}(C_2)$ is trivial, since an automorphism fixes the identity and so also the only other element, and the only map into a trivial group is the trivial homomorphism. A common factor of $|H|$ and $|\operatorname{Aut}(N)|$ is necessary for a non-trivial action, but not sufficient: $|A_5| = 60$ and $|\operatorname{Aut}(C_7)| = 6$ share the factor $6$, yet a non-trivial homomorphism from the simple group $A_5$ would be injective ([[grp.permutations.a5-simple]]), which a group of order $6$ cannot receive.
 
-<!-- unit: kind=example id=grp.products.eg-c4-by-c4 check=script -->
+<!-- unit: kind=example id=grp.products.eg-c4-by-c4 check=attacked,script -->
 **Example ($C_4 \rtimes_{-1} C_4$).** Let the generator of $C_4$ act on $\mathbb{Z}/4$ by inversion, so $\varphi_j(x) = (-1)^j x$; this is $C_4 \rtimes_3 C_4$ in the notation of the definition. The group has order $16$ and is not abelian, since $(0, 1)(1, 0) = (-1, 1) = (3, 1)$ but $(1, 0)(0, 1) = (1, 1)$. Squares are $(x, j)^2 = (x + (-1)^j x,\ 2j)$: for $j$ even this is $(2x, 2j)$, for $j$ odd it is $(0, 2j) = (0, 2)$. So every element outside the subgroup of pairs $(x, j)$ with $x, j \in \lbrace 0, 2 \rbrace$ has a square different from $(0, 0)$ whose square is $(0, 0)$, and so has order $4$. The involutions are exactly $(2, 0)$, $(0, 2)$, $(2, 2)$. The group has one element of order $1$, three of order $2$ and twelve of order $4$.
 
-<!-- unit: kind=false-statement id=grp.products.false-semidirect-of-abelian-is-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-semidirect-of-abelian-is-abelian check=attacked,script -->
 **False: "a semidirect product of two abelian groups is abelian."**
 
 *Why it is tempting.* A direct product of abelian groups is abelian ([[grp.products.product-abelian-iff]]), and both coordinates are multiplied in abelian groups.
@@ -524,7 +524,7 @@ Take $\alpha : V \to A_4$ the inclusion and $\beta : C_3 \to A_4$, $\gamma^j \ma
 
 *Where the argument fails.* The first coordinate of a product is $n_1 \varphi_{h_1}(n_2)$, not $n_1 n_2$. Swapping the factors gives $n_2 \varphi_{h_2}(n_1)$, and commutativity of $N$ does not make these equal. [[grp.products.semidirect-abelian-iff]] says exactly what is missing: the action must be trivial.
 
-<!-- unit: kind=false-statement id=grp.products.false-semidirect-powers-coordinatewise check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-semidirect-powers-coordinatewise check=attacked,script -->
 **False: "$(n, h)^k = (n^k, h^k)$, so the order of $(n, h)$ is the least common multiple of $|n|$ and $|h|$."**
 
 *Why it is tempting.* Both statements hold in a direct product ([[grp.products.order-in-product]]).
@@ -533,7 +533,7 @@ Take $\alpha : V \to A_4$ the inclusion and $\beta : C_3 \to A_4$, $\gamma^j \ma
 
 *Where the argument fails.* $(n, h) = (n, e)(e, h)$, and the order of a product is the least common multiple of the orders only when the factors commute. Here $(e, h)$ and $(n, e)$ commute only if $\varphi_h(n) = n$. The correct power is given by [[grp.products.semidirect-inverse-and-powers]].
 
-<!-- unit: kind=false-statement id=grp.products.false-semidirect-symmetric check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-semidirect-symmetric check=attacked,script -->
 **False: "$N$ and $H$ play symmetric roles: if a non-direct $N \rtimes H$ exists, so does a non-direct $H \rtimes N$."**
 
 *Why it is tempting.* For the direct product $N \times H \cong H \times N$, and the two semidirect products have the same order.
@@ -542,16 +542,16 @@ Take $\alpha : V \to A_4$ the inclusion and $\beta : C_3 \to A_4$, $\gamma^j \ma
 
 *Where the argument fails.* The definition is not symmetric: $N$ is the factor that becomes normal, and the action is a homomorphism from $H$ into $\operatorname{Aut}(N)$. Exchanging the roles asks for a homomorphism from $N$ into $\operatorname{Aut}(H)$, an unrelated group.
 
-<!-- unit: kind=false-statement id=grp.products.false-semidirect-centre-is-product check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-semidirect-centre-is-product check=attacked,script -->
 **False: "$Z(N \rtimes H) = Z(N) \times Z(H)$."**
 
 *Why it is tempting.* It holds for the direct product ([[grp.products.centre-of-product]]).
 
 *Witness.* $S_3 \cong C_3 \rtimes_{-1} C_2$ has trivial centre, while $Z(C_3) \times Z(C_2) = C_3 \times C_2$ has $6$ elements. By [[grp.products.semidirect-centre]] with $N$ abelian, $(x, j)$ is central only if $\varphi_j = \mathrm{id}$, so $j = 0$, and $-x = x$, so $x = 0$.
 
-*Where the argument fails.* Being central in $N$ is neither necessary nor sufficient for $(n, e)$: it must also be fixed by every $\varphi_k$, and $(e, h)$ with $h$ central in $H$ is central only if $\varphi_h$ is the identity. The theorem on the centre gives the correct conditions.
+*Where the argument fails.* The argument for direct products tests the two coordinates separately, and here they interact. For an element $(n, e)$, being central in $N$ is necessary but not sufficient: condition 3 of [[grp.products.semidirect-centre]] with $h = e$ says that $\mathrm{id}_N$ is conjugation by $n^{-1}$, so $n \in Z(N)$, but condition 2 also asks that $n$ be fixed by every $\varphi_k$. For an element $(n, h)$ with $h \ne e$, $n$ need not be central in $N$ at all: in $S_3 \rtimes C_2$, with the generator $c$ of $C_2$ acting as conjugation by $\tau = (1\,2)$, the element $(\tau, c)$ satisfies all three conditions (conjugation by $\tau$ fixes $\tau$, and $\varphi_c$ is conjugation by $\tau = \tau^{-1}$), so it is central, although $Z(S_3)$ is trivial. And $(e, h)$ with $h$ central in $H$ is central only if $\varphi_h$ is the identity. The theorem on the centre gives the correct conditions.
 
-<!-- unit: kind=false-statement id=grp.products.false-semidirect-needs-only-a-map check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-semidirect-needs-only-a-map check=attacked,script -->
 **False: "any map $\varphi$ from $H$ to $\operatorname{Aut}(N)$ gives a group" (the hypothesis that $\varphi$ is a homomorphism, dropped).**
 
 *Why it is tempting.* The product formula only uses the automorphisms $\varphi_h$ one at a time, and each is a perfectly good automorphism.
@@ -560,7 +560,7 @@ Take $\alpha : V \to A_4$ the inclusion and $\beta : C_3 \to A_4$, $\gamma^j \ma
 
 *Where the argument fails.* At the step of Proof A of [[grp.products.semidirect-product-is-a-group]] that replaces $\varphi_{h_1}(\varphi_{h_2}(n_3))$ by $\varphi_{h_1 h_2}(n_3)$: here $h_1 = 1$, $h_2 = 2$, and $\varphi_1 \circ \varphi_2$ is inversion while $\varphi_{1+2} = \varphi_0$ is the identity.
 
-<!-- unit: kind=false-statement id=grp.products.false-semidirect-twist-by-bijections check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-semidirect-twist-by-bijections check=attacked,script -->
 **False: "it is enough that $\varphi$ be a homomorphism from $H$ to $\operatorname{Sym}(N)$" (the hypothesis that each $\varphi_h$ is an automorphism, dropped).**
 
 *Why it is tempting.* Proof B of [[grp.products.semidirect-product-is-a-group]] works with permutations of $N$, and a homomorphism into $\operatorname{Sym}(N)$ composes correctly.
@@ -571,7 +571,7 @@ Take $\alpha : V \to A_4$ the inclusion and $\beta : C_3 \to A_4$, $\gamma^j \ma
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** (a) In $C_7 \rtimes_2 C_3$, whose product is $(x, j)(y, k) = (x + 2^j y,\ j + k)$ with $x, y \in \mathbb{Z}/7$ and $j, k \in \mathbb{Z}/3$, compute $(3, 1)(5, 2)$, $(5, 2)(3, 1)$ and $(3, 1)^{-1}$, and find the orders of $(3, 1)$ and $(3, 0)$.
 
 (b) In $C_4 \rtimes_{-1} C_2$, compute $(1, 1)(1, 0)$ and $(1, 0)(1, 1)$, and find the inverses of $(1, 0)$ and $(1, 1)$.
@@ -591,7 +591,7 @@ Take $\alpha : V \to A_4$ the inclusion and $\beta : C_3 \to A_4$, $\gamma^j \ma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.02 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.02 form=compute marking=rule level=1 check=attacked -->
 **Exercise 2.** Let $a$ and $b$ be elements of a group with $a\, b\, a^{-1} = b^k$ for an integer $k$.
 
 (a) For integers $i, u, j$ and an integer $v \ge 0$, write $(b^i a^v)(b^u a^j)$ in the form $b^x a^y$, with $x$ and $y$ given in terms of $i, u, j, v, k$.
@@ -619,7 +619,7 @@ Such a group exists, so the computation is not empty: in $C_7 \rtimes_2 C_3$ tak
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.03 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.03 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 3.** Let $N$, $H$ be groups and $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism, and let $G = N \rtimes_\varphi H$. True or false? Give a proof or a witness for each.
 
 (a) If $N$ and $H$ are abelian, so is $G$.
@@ -646,7 +646,7 @@ Such a group exists, so the computation is not empty: in $C_7 \rtimes_2 C_3$ tak
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.04 form=find-flaw marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.04 form=find-flaw marking=rule level=1 check=attacked,script -->
 **Exercise 4.** Here is a "proof" that $C_3 \rtimes_{-1} C_2$ is cyclic. Exactly one step is wrong. Which, and why?
 
 1. The element $x = (1, 1)$ has first coordinate $1$, of order $3$ in $\mathbb{Z}/3$, and second coordinate $1$, of order $2$ in $\mathbb{Z}/2$.
@@ -668,7 +668,7 @@ Powers are computed coordinate by coordinate in a direct product, not in a semid
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** On pairs of real numbers define $(a, b)(c, d) = (ac,\ ad + b)$. True or false? Give a proof or a witness for each.
 
 (a) This multiplication makes $\mathbb{R} \times \mathbb{R}$ a group.
@@ -700,7 +700,7 @@ The key observation: the pair $(a, b)$ records the map $f_{a,b} : x \mapsto ax +
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** How many homomorphisms are there
 
 (a) from $C_2$ to $\operatorname{Aut}(C_8)$;
@@ -732,7 +732,7 @@ A homomorphism from $C_m = \langle g \rangle$ to a group $A$ is fixed by the ima
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** For each of the groups $C_5 \rtimes_2 C_4$ and $C_9 \rtimes_4 C_3$, find how many elements it has of each order.
 
 <details>
@@ -754,7 +754,7 @@ $$(x, j)^k = \bigl(x\,(1 + u + u^2 + \cdots + u^{k-1}),\ jk\bigr) .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.08 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.08 form=compute marking=rule level=2 check=attacked -->
 **Exercise 8.** Find the centre of
 
 (a) $C_n \rtimes_{-1} C_2$, for every $n \ge 1$;
@@ -780,7 +780,7 @@ In each case $N$ and $H$ are abelian, so by [[grp.products.semidirect-centre]] t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, put in the right order, prove without the projection onto $H$ that $\widehat{N}$ is normal in $G = N \rtimes_\varphi H$. Two lines do not belong to the proof. Give the order of the lines that belong, and say why each of the other two does not.
 
 - (a) Since $N$ is abelian, $m\, \varphi_k(n)\, m^{-1} = \varphi_k(n)$, so the result is $(\varphi_k(n), e)$.
@@ -796,7 +796,7 @@ In each case $N$ and $H$ are abelian, so by [[grp.products.semidirect-centre]] t
 
 **Answer.** (c), (g), (b), (d), (f). Lines (a) and (e) do not belong.
 
-Line (c) sets up what is to be shown. Line (g) computes $gx$, the "this" that line (b) multiplies by $g^{-1}$, using the inverse formula of [[grp.products.semidirect-product-is-a-group]]. Line (d) simplifies the expression that line (b) reached, and line (f) concludes from the form that line (d) reached. Each line works on the result of the one before, so no other order is a proof.
+Line (c) sets up what is to be shown. Line (g) computes $gx$ by the product rule. Line (b) multiplies this $gx$ on the right by $g^{-1}$, which it writes out by the inverse formula of [[grp.products.semidirect-product-is-a-group]]. Line (d) simplifies the expression that line (b) reached, and line (f) concludes from the form that line (d) reached. Each line works on the result of the one before, so no other order is a proof.
 
 Line (a) uses a hypothesis that is not available: $N$ need not be abelian, and the conclusion does not need it, since $m\, \varphi_k(n)\, m^{-1}$ is in $N$ whatever $N$ is. Line (e) is false: a homomorphism turns a product into a product, but $\varphi_{k^{-1}}(m^{-1})$ is not a product, and the right side mixes two different automorphisms.
 
@@ -806,7 +806,7 @@ Line (a) uses a hypothesis that is not available: $N$ need not be abelian, and t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** This exercise makes precise the sense in which the semidirect product generalises the direct product.
 
 (a) Fix $N$, $H$ and $\varphi$. For which pairs of elements $x, y$ of the set $N \times H$ is the product of $x$ and $y$ in $N \times H$ equal to their product in $N \rtimes_\varphi H$? Deduce for which $\varphi$ the identity map of the set $N \times H$ is an isomorphism from $N \times H$ to $N \rtimes_\varphi H$.
@@ -834,13 +834,13 @@ So $\theta(n, h) = \alpha(n)\beta(h) = (n\, \psi(h),\ h)$ is a homomorphism $N \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.11 form=example-hunt marking=rule level=2 check=script -->
-**Exercise 11.** Construct a non-abelian group of order $55$, one of order $39$ and one of order $57$. Then show that no semidirect product $N \rtimes H$ of order $15$ with $N$ and $H$ both non-trivial is non-abelian.
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.11 form=example-hunt marking=rule level=2 check=attacked,script -->
+**Exercise 11.** Construct a non-abelian group of order $55$, one of order $39$ and one of order $57$. Then find a non-abelian semidirect product $N \rtimes H$ of order $15$ with $N$ and $H$ both non-trivial, or show that none exists.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $C_{11} \rtimes_3 C_5$, $C_{13} \rtimes_3 C_3$ and $C_{19} \rtimes_7 C_3$. For order $15$, every such product is $C_5 \times C_3$ or $C_3 \times C_5$, which is abelian.
+**Answer.** $C_{11} \rtimes_3 C_5$, $C_{13} \rtimes_3 C_3$ and $C_{19} \rtimes_7 C_3$. For order $15$, none exists: every such product is $C_5 \times C_3$ or $C_3 \times C_5$, which is abelian. The rule marks the three groups and the verdict "none"; the reason for the verdict is given below.
 
 For a prime $p$ and a prime $q$, $C_p \rtimes_t C_q$ is defined when $t$ is a unit modulo $p$ with $t^q \equiv 1$, and it is non-abelian when moreover $t \not\equiv 1$, because the action is then not trivial ([[grp.products.semidirect-abelian-iff]]). Such a $t$ is an element of order $q$ in the unit group modulo $p$, which is cyclic of order $p - 1$ ([[grp.homs.units-mod-p-cyclic]]); it exists exactly when $q$ divides $p - 1$.
 
@@ -856,7 +856,7 @@ For a prime $p$ and a prime $q$, $C_p \rtimes_t C_q$ is defined when $t$ is a un
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.12 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.12 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 12.** Let $G = C_7 \rtimes_2 C_3$. Construct a homomorphism from $G$ onto $C_3$, and show that there is no homomorphism from $G$ onto $C_7$.
 
 <details>
@@ -872,7 +872,7 @@ For a prime $p$ and a prime $q$, $C_p \rtimes_t C_q$ is defined when $t$ is a un
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** Find the conjugacy classes of $C_7 \rtimes_2 C_3$ and of $C_5 \rtimes_2 C_4$, and write down the class equation of each.
 
 <details>
@@ -902,7 +902,7 @@ Each class size divides the order of the group, as it must, being the index of a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $N$ be abelian and let $\varphi : H \to \operatorname{Aut}(N)$ be injective. Prove that in $G = N \rtimes_\varphi H$ the centraliser of $\widehat{N}$ is $\widehat{N}$ itself. Then show by examples that neither hypothesis can be dropped.
 
 <details>
@@ -920,7 +920,7 @@ Since $N$ is abelian, so is $\widehat{N} \cong N$, so $\widehat{N} \subseteq C_G
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $G = N \rtimes_\varphi H$ and let $H'$ be the derived subgroup of $H$.
 
 (a) Prove that the derived subgroup $G'$ lies in $\lbrace (n, h) : n \in N,\ h \in H' \rbrace$. In particular, if $H$ is abelian then $G' \subseteq \widehat{N}$.
@@ -950,19 +950,19 @@ As $x$ varies this gives all of $\widehat{N}$, so $G' = \widehat{N}$, of order $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $p$ and $q$ be primes with $q$ dividing $p - 1$, and let $t$ be an integer whose order modulo $p$ is $q$. Prove that $C_p \rtimes_t C_q$ has exactly one element of order $1$, $p - 1$ elements of order $p$ and $p(q - 1)$ elements of order $q$.
 
 <details>
 <summary>Solution</summary>
 
-The group is defined because $t$ is a unit modulo $p$ with $t^q \equiv 1$. Elements $(x, 0)$ form $\widehat{N} \cong \mathbb{Z}/p$: the identity and $p - 1$ elements of order $p$, since every non-zero element of a group of prime order generates it.
+The group is defined because $t$ is a unit modulo $p$ with $t^q \equiv 1$. Elements $(x, 0)$ form $\widehat{N} \cong \mathbb{Z}/p$: the identity and $p - 1$ elements of order $p$, since every non-identity element of a group of prime order generates it ([[grp.cosets.prime-order-cyclic]]).
 
 Let $j \ne 0$ in $\mathbb{Z}/q$ and put $u = t^j$. Since $t$ has prime order $q$ modulo $p$ and $q$ does not divide $j$, $u \not\equiv 1 \pmod p$. By the power formula [[grp.products.semidirect-inverse-and-powers]],
 
 $$(x, j)^q = \bigl(x\,(1 + u + \cdots + u^{q-1}),\ qj\bigr) = \bigl(x\,(1 + u + \cdots + u^{q-1}),\ 0\bigr) .$$
 
-In the field $\mathbb{Z}/p$, $(u - 1)(1 + u + \cdots + u^{q-1}) = u^q - 1 = t^{jq} - 1 = 0$, and $u - 1 \ne 0$, so $1 + u + \cdots + u^{q-1} = 0$. Hence $(x, j)^q = (0, 0)$. Since $(x, j) \ne (0, 0)$ and $q$ is prime, the order of $(x, j)$ is $q$. There are $p(q - 1)$ such elements, and $1 + (p - 1) + p(q - 1) = pq$ accounts for the whole group. $\blacksquare$
+Modulo $p$, $(u - 1)(1 + u + \cdots + u^{q-1}) = u^q - 1 = t^{jq} - 1 = 0$. The residue $u - 1$ is not $0$, and the units modulo the prime $p$ are $p - 1$ in number ([[grp.homs.units-mod-p-cyclic]]), so they are all the non-zero residues; so $u - 1$ has an inverse modulo $p$, and multiplying by it gives $1 + u + \cdots + u^{q-1} = 0$. Hence $(x, j)^q = (0, 0)$. Since $(x, j) \ne (0, 0)$ and $q$ is prime, the order of $(x, j)$ is $q$. There are $p(q - 1)$ such elements, and $1 + (p - 1) + p(q - 1) = pq$ accounts for the whole group. $\blacksquare$
 
 *Packaging.* Direct: a power is computed with a geometric sum.
 
@@ -972,7 +972,7 @@ In the field $\mathbb{Z}/p$, $(u - 1)(1 + u + \cdots + u^{q-1}) = u^q - 1 = t^{j
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.17 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.17 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 17.** (a) For $n \ge 3$, find an injective homomorphism from $C_n \rtimes_{-1} C_2$ to $S_n$. (b) For a prime $p$ and a generator $g$ of the units modulo $p$, find an injective homomorphism from $C_p \rtimes_g C_{p-1}$ to $S_p$.
 
 <details>
@@ -990,7 +990,7 @@ Number the points $0, 1, \dots, n - 1$, read as elements of $\mathbb{Z}/n$, so t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.18 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.18 form=explore marking=judged level=4 check=attacked -->
 **Exercise 18.** For $n \ge 3$ and $t$ with $t^2 \equiv 1 \pmod n$, the group $C_n \rtimes_t C_2$ is defined; $t = -1$ gives $D_n$ and $t = 1$ gives $C_n \times C_2$.
 
 (a) Show that if $t \not\equiv \pm 1 \pmod n$, then $C_n \rtimes_t C_2$ is non-abelian and is not isomorphic to $D_n$.
@@ -1006,7 +1006,9 @@ Number the points $0, 1, \dots, n - 1$, read as elements of $\mathbb{Z}/n$, so t
 
 *$n = 12$.* The solutions of $t^2 \equiv 1$ are $1, 5, 7, 11$. Split $\mathbb{Z}/12$ as $\mathbb{Z}/3 \times \mathbb{Z}/4$ by $x \mapsto (x \bmod 3, x \bmod 4)$ ([[grp.products.crt]]). Now $5 \equiv -1 \pmod 3$ and $5 \equiv 1 \pmod 4$, so the map $(x, j) \mapsto \bigl((x \bmod 3, j), x \bmod 4\bigr)$ from $C_{12} \rtimes_5 C_2$ to $(C_3 \rtimes_{-1} C_2) \times C_4$ respects products: modulo $3$ the twist $5^j$ is $(-1)^j$, and modulo $4$ it is $1$. It is a bijection (an element is determined by $x \bmod 3$, $x \bmod 4$ and $j$, and both sides have $24$ elements), so $C_{12} \rtimes_5 C_2 \cong S_3 \times C_4$. In the same way, $7 \equiv 1 \pmod 3$ and $7 \equiv -1 \pmod 4$ give $C_{12} \rtimes_7 C_2 \cong C_3 \times D_4$, by $(x, j) \mapsto \bigl(x \bmod 3, (x \bmod 4, j)\bigr)$.
 
-*$n = 15$.* The solutions are $1, 4, 11, 14$. As before, $4 \equiv 1 \pmod 3$ and $4 \equiv -1 \pmod 5$ give $C_{15} \rtimes_4 C_2 \cong C_3 \times D_5$; $11 \equiv -1 \pmod 3$ and $11 \equiv 1 \pmod 5$ give $C_{15} \rtimes_{11} C_2 \cong S_3 \times C_5$.
+These two are not isomorphic, and they differ from $C_{12} \times C_2$ ($t = 1$) and $D_{12}$ ($t = 11$), because the four centres have different orders. The centre of a direct product is the product of the centres ([[grp.products.centre-of-product]]), and by Exercise 8(a) $Z(D_n)$ is trivial for odd $n \ge 3$ and has order $2$ for even $n \ge 4$, with $D_3 = S_3$. So $Z(S_3 \times C_4) = 1 \times C_4$ has order $4$ and $Z(C_3 \times D_4) \cong C_3 \times C_2$ has order $6$, while $Z(D_{12})$ has order $2$ and the abelian group $C_{12} \times C_2$ is its own centre, of order $24$.
+
+*$n = 15$.* The solutions are $1, 4, 11, 14$. As before, $4 \equiv 1 \pmod 3$ and $4 \equiv -1 \pmod 5$ give $C_{15} \rtimes_4 C_2 \cong C_3 \times D_5$; $11 \equiv -1 \pmod 3$ and $11 \equiv 1 \pmod 5$ give $C_{15} \rtimes_{11} C_2 \cong S_3 \times C_5$. Their centres $Z(C_3 \times D_5) = C_3 \times 1$ and $Z(S_3 \times C_5) = 1 \times C_5$ have orders $3$ and $5$, and those of $C_{15} \times C_2$ and $D_{15}$ have orders $30$ and $1$; so the four groups are pairwise non-isomorphic.
 
 (c) *A table.* Listing the solutions of $t^2 \equiv 1$ for $n$ from $3$ to $30$, a solution other than $\pm 1$ exists exactly for $n = 8, 12, 15, 16, 20, 21, 24, 28, 30$. These are the multiples of $8$, the multiples of $4$ with an odd prime factor, and the numbers with two different odd prime factors. Every other $n$ in the range is missing: for instance $4$, and $9$, $18$, $25$ and $27$, which have only one odd prime factor and at most one factor $2$.
 
@@ -1020,7 +1022,7 @@ Number the points $0, 1, \dots, n - 1$, read as elements of $\mathbb{Z}/n$, so t
 
 So the number of solutions modulo $n$ is $2^r$ times $1$, $2$ or at least $4$ according as $e \le 1$, $e = 2$ or $e \ge 3$. For $n \ge 3$ the solutions $1$ and $-1$ are distinct, so a third solution exists exactly when this number exceeds $2$: when $r \ge 2$, or $r \ge 1$ and $e \ge 2$, or $e \ge 3$. That is the conjecture. $\blacksquare$
 
-*What else a reader might find.* The count of solutions is $2^{r + c}$ with $c = 0, 1, 2$ for $e \le 1$, $e = 2$, $e \ge 3$, because modulo $2^e$ with $e \ge 3$ there are exactly four (one of $t - 1$, $t + 1$ is $2$ times an odd number, so the other is divisible by $2^{e-1}$). Different $t$ need not give non-isomorphic groups: when is $C_n \rtimes_t C_2 \cong C_n \rtimes_{t'} C_2$? For $n = 12$ and $15$ the four groups are told apart by their centres, but the general answer belongs to [[grp.products.semidirect-isomorphism-criterion]].
+*What else a reader might find.* The count of solutions is $2^{r + c}$ with $c = 0, 1, 2$ for $e \le 1$, $e = 2$, $e \ge 3$, because modulo $2^e$ with $e \ge 3$ there are exactly four (one of $t - 1$, $t + 1$ is $2$ times an odd number, so the other is divisible by $2^{e-1}$). Different $t$ need not give non-isomorphic groups: when is $C_n \rtimes_t C_2 \cong C_n \rtimes_{t'} C_2$? For $n = 8$, $12$ and $15$ the groups were told apart above, by involutions and by centres, but the general answer belongs to [[grp.products.semidirect-isomorphism-criterion]].
 
 **Techniques.** [[tech.distinguish-by-an-invariant]], in (a) (an element of order greater than $2$ outside the cyclic subgroup of index $2$) and for $n = 8$ (the number of involutions); [[tech.tabulate-and-guess]], for (c).
 
@@ -1028,7 +1030,7 @@ So the number of solutions modulo $n$ is $2^r$ times $1$, $2$ or at least $4$ ac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.19 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.19 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 19.** Let $a$ be an element of order $n$ and $b$ an element of order $m$ in a group, with $b a b^{-1} = a^t$. Here is a proof that $t^m \equiv 1 \pmod n$, with one step missing. Supply it.
 
 1. Since $b^m = e$, we have $b^m a\, b^{-m} = a$.
@@ -1049,7 +1051,7 @@ This is [[grp.products.commutation-rule-powers]] with $j = m \ge 0$ and $k = 1$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-product.20 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-product.20 form=prove marking=judged level=3 check=attacked -->
 **Exercise 20.** Let $D_\infty = \mathbb{Z} \rtimes_{-1} C_2$, with product $(k, j)(l, m) = (k + (-1)^j l,\ j + m)$.
 
 (a) Show that $(0, 1)$ and $(1, 1)$ have order $2$ and generate $D_\infty$.
@@ -1109,14 +1111,12 @@ Exercises 1, 3, 4, 8, 9, 12, 13, 15, 19 and 20 use no technique from the registr
 ## Connections
 
 - **What it generalises.** The direct product ([[grp.products.direct-product]]) is the semidirect product with the trivial action, and [[grp.products.semidirect-direct-iff-trivial-action]] says exactly when a semidirect product is direct in this sense. The theorems on the centre and on homomorphisms out of the product reduce, for the trivial action, to [[grp.products.centre-of-product]] and [[grp.products.homs-out-of-product]].
-- **What it is easily confused with.** "Isomorphic to a direct product" is weaker than "direct with respect to the given factors": an action by inner automorphisms gives a group isomorphic to $N \times H$ through a different complement ([[grp.products.inner-action-gives-direct-product]], Exercise 10). The false statements above record four more confusions: abelian factors, coordinatewise powers, the symmetry of the two roles, and the centre.
+- **What it is easily confused with.** "Isomorphic to a direct product" is weaker than "direct with respect to the given factors": an action by inner automorphisms that factors through a homomorphism $\psi : H \to N$, so that $\varphi_h$ is conjugation by $\psi(h)$, gives a group isomorphic to $N \times H$ through a different complement ([[grp.products.inner-action-gives-direct-product]], Exercise 10). Inner automorphisms alone are not enough: with $C_2$ acting on $Q_8$ as conjugation by $i$, no such $\psi$ exists, since both elements $\pm i$ that induce this conjugation have order $4$, and $Q_8 \rtimes C_2$ has seven involutions while $Q_8 \times C_2$ has three, so the two are not isomorphic. The false statements above record four more confusions: abelian factors, coordinatewise powers, the symmetry of the two roles, and the centre.
 - **What uses it.** Recognising a semidirect product inside a group ([[grp.products.internal-semidirect-product]]) is the converse of [[grp.products.semidirect-structure]]: a normal subgroup and a complement meeting it only in the identity rebuild the group as $N \rtimes H$ with $H$ acting by conjugation. The families of the later lessons are built here: dihedral and affine groups ([[grp.products.dihedral-as-semidirect]], [[grp.products.affine-group]]), the holomorph ([[grp.products.holomorph]]), the groups of order $pq$ and the cyclic-by-cyclic groups ([[grp.products.nonabelian-group-of-order-pq]], [[grp.products.metacyclic-construction]]) and the wreath product ([[grp.products.wreath-product]]). When two semidirect products are isomorphic is [[grp.products.semidirect-isomorphism-criterion]].
 - **The commutation rule.** [[grp.products.commutation-rule-powers]] is the computation behind [[grp.classification.twist-congruence]] (Exercise 19), and the rule $b a = a^t b$ with the product formula [[grp.products.commutation-rule-product]] is how every group of the form $C_n \rtimes_t C_m$ is multiplied in practice.
 - **What it is the same idea as.** Proof B of [[grp.products.semidirect-product-is-a-group]] realises $N \rtimes H$ as maps $x \mapsto n \varphi_h(x)$ of $N$; with $H = \operatorname{Aut}(N)$ these maps form the normaliser of the left translations of $N$ in $\operatorname{Sym}(N)$ ([[grp.products.holomorph-as-normaliser]]). Proof A is the case with zero correction term of the construction of a group from a factor set ([[grp.extensions.group-from-cocycle]]), and a semidirect product is the same as a split extension ([[grp.products.complement]]).
 
 ## Check record
-
-No attacker has yet read this lesson: no unit has been re-derived independently, and none is marked `attacked`.
 
 **Script.** `checks/semidirect_product.py` builds each finite semidirect product named in the lesson from its definition and asserts:
 
@@ -1124,5 +1124,17 @@ No attacker has yet read this lesson: no unit has been re-derived independently,
 - every concrete claim of the examples [[grp.products.eg-order-21]], [[grp.products.eg-order-20-affine]], [[grp.products.eg-a4]] (including an explicit isomorphism onto $A_4$) and [[grp.products.eg-c4-by-c4]], and of the six false statements, with their witnesses;
 - the answers to Exercises 1, 4, 5 (symbolically, with sympy, for all real values), 6 (automorphism groups found by brute force), 7, 11, 12 (all homomorphisms to $C_7$ and $C_3$ found by brute force) and 13.
 
-It also checks instances only, which do not earn the mark `script`: the group axioms, the inverse and power formulas, the structure theorem, the theorems on directness, abelianness and the centre, and Proof B's embedding, in ten groups $C_n \rtimes_t C_m$ and one $S_3 \rtimes C_2$; the two theorems on commutation rules in eight groups; the isomorphisms $C_n \rtimes_{-1} C_2 \cong D_n$ for $3 \le n \le 10$ and the composition rule of the infinite dihedral group on samples ([[grp.products.eg-dihedral]]); the coprime cases of [[grp.products.eg-only-the-trivial-action]]; Exercise 2 in $C_7 \rtimes_2 C_3$; Exercise 3's witnesses; Exercise 8 for $1 \le n \le 30$; the falsity of line (e) of Exercise 9 in one group; Exercise 10 for $S_3 \rtimes C_2$; Exercises 14 to 17 in several groups; Exercise 18's isomorphisms, involution counts and centres for $n = 8, 12, 15$, its table, and its criterion for $3 \le n \le 300$; Exercise 19 in five groups; and Exercise 20 on samples. The theorems themselves, and Exercises 2, 3, 8, 9, 10, 14 to 20, are marked `none`.
+It also checks instances only, which do not earn the mark `script`: the group axioms, the inverse and power formulas, the structure theorem, the theorems on directness, abelianness and the centre, and Proof B's embedding, in ten groups $C_n \rtimes_t C_m$ and one $S_3 \rtimes C_2$; the two theorems on commutation rules in eight groups; the isomorphisms $C_n \rtimes_{-1} C_2 \cong D_n$ for $3 \le n \le 10$ and the composition rule of the infinite dihedral group on samples ([[grp.products.eg-dihedral]]); the coprime cases of [[grp.products.eg-only-the-trivial-action]]; Exercise 2 in $C_7 \rtimes_2 C_3$; Exercise 3's witnesses; Exercise 8 for $1 \le n \le 30$; the falsity of line (e) of Exercise 9 in one group; Exercise 10 for $S_3 \rtimes C_2$; Exercises 14 to 17 in several groups; Exercise 18's isomorphisms, involution counts and centres for $n = 8, 12, 15$, its table, and its criterion for $3 \le n \le 300$; Exercise 19 in five groups; and Exercise 20 on samples. Since round 1 it also asserts the new concrete claims of [[grp.products.eg-a4]] (that $c$ has order $3$ and that conjugation by each $c^j$ maps $V$ onto itself) and of [[grp.products.false-semidirect-centre-is-product]] (that $(1, 0)$ is not central in $C_3 \rtimes_{-1} C_2$, and that $(\tau, c)$ is central in $S_3 \rtimes C_2$ with $c$ acting as conjugation by $\tau = (1\,2)$, while $Z(S_3)$ is trivial; and, on four groups, that a central $(n, e)$ has $n \in Z(N)$), and the claims about $Q_8 \rtimes C_2$ in the Connections section (only $\pm i$ induce conjugation by $i$, both of order $4$; seven involutions against three in $Q_8 \times C_2$). The theorems themselves, and Exercises 2, 3, 8, 9, 10, 14 to 20, carry no `script` mark.
+
+**Attack, round 1 (2026-12-05).** A second agent, given only this file, read the whole lesson, re-derived every proof and solution, and recomputed with its own script the orders, centres and conjugacy classes, Exercise 1, Exercise 6(e) (by brute force), both order tables of Exercise 7, the table, involution counts and centres of Exercise 18, and $Q_8 \rtimes C_2$ against $Q_8 \times C_2$; all the concrete claims it recomputed were correct. So every unit is marked `attacked`. It raised 9 objections (2 errors, 2 unclear, 5 nits). All were accepted and fixed; none is open, and no unit is disputed.
+
+1. [[grp.products.false-semidirect-centre-is-product]], "Where the argument fails"; error. It said that being central in $N$ is neither necessary nor sufficient for $(n, e)$ to be central. It is necessary: condition 3 of [[grp.products.semidirect-centre]] with $h = e$ says that $\mathrm{id}_N$ is conjugation by $n^{-1}$. It is not necessary for $(n, h)$ with $h \ne e$. Fixed: the paragraph now says necessary but not sufficient for $(n, e)$, with the reason, and gives the witness $(\tau, c)$ in $S_3 \rtimes C_2$ (with $c$ acting as conjugation by $\tau = (1\,2)$) of a central element whose first coordinate is not central in $N$; the script asserts the new claims.
+2. Front matter, the `connections` entry from [[grp.products.inner-action-gives-direct-product]], and the Connections bullet "What it is easily confused with"; error. Both said without qualification that an action by inner automorphisms gives a group isomorphic to $N \times H$. That needs the action to factor through a homomorphism $\psi : H \to N$; with $C_2$ acting on $Q_8$ as conjugation by $i$, no such $\psi$ exists and $Q_8 \rtimes C_2$ (seven involutions) is not isomorphic to $Q_8 \times C_2$ (three). Fixed: both now state the hypothesis on $\psi$, as Exercise 10 and the blueprint statement do, and give the $Q_8$ witness; the script asserts it.
+3. [[grp.products.eg-a4]]; nit. It did not say why $\gamma^j \mapsto c^j$ is well defined, nor that conjugation by $c^2$ maps $V$ to itself. Fixed: the example now says that $c$ has order $3$, so the map is well defined ([[grp.homs.homs-from-cyclic]]); that conjugation by $c^j$ is the $j$-th power of conjugation by $c$, so it maps $V$ onto itself; and that $\varphi$ is the composite of $\beta$, conjugation and restriction to $V$.
+4. [[grp.products.eg-only-the-trivial-action]]; nit. "$C_2 \rtimes H$ for any $H$" was presented as a case of the coprime-orders argument, which assumes $H$ finite. Fixed: it is now a separate sentence, for every $H$, finite or not, with the reason that $\operatorname{Aut}(C_2)$ is trivial.
+5. [[x.grp.products.semidirect-product.09]], solution; unclear. It read as if line (g) used the inverse formula. Fixed: line (g) computes $gx$ by the product rule, and line (b), which multiplies it by $g^{-1}$, is the line that writes out $g^{-1}$ by the inverse formula.
+6. [[x.grp.products.semidirect-product.11]]; nit. Its second half asked for a proof, which a rule cannot mark, in an exercise marked `marking=rule`. Fixed: the second half now asks to find such a non-abelian product of order $15$ or show that none exists, the wording of the `example-hunt` form; the answer gives the verdict "none", which the rule marks, and the solution gives the reason.
+7. [[x.grp.products.semidirect-product.18]], part (b); unclear. For $n = 12$ and $15$ the solution identified the groups but never showed in (b) that they differ; "What else a reader might find" only said that their centres tell them apart. Fixed: (b) now computes the centres from [[grp.products.centre-of-product]] and Exercise 8(a): orders $24, 4, 6, 2$ for $t = 1, 5, 7, 11$ when $n = 12$, and $30, 3, 5, 1$ for $t = 1, 4, 11, 14$ when $n = 15$, so the four groups for each $n$ are pairwise non-isomorphic; the script already asserted these centres.
+8. Front matter, `assumes`; nit. Some reasons were incomplete or inaccurate. Fixed: the reason for `grp.homs.first-isomorphism` now names [[grp.products.eg-only-the-trivial-action]] and Exercise 12; that for `grp.homs.conjugation-automorphism` names Proof B of [[grp.products.commutation-rule-powers]] in place of the universal property, which does not use it; that for `grp.cosets.prime-order-cyclic` names Exercise 16, whose solution now cites it. The cancellation of $u - 1$ in Exercise 16 no longer appeals to $\mathbb{Z}/p$ being a field: the solution says that $u - 1$ is a non-zero residue and so a unit, because the $p - 1$ units modulo $p$ ([[grp.homs.units-mod-p-cyclic]]) are all the non-zero residues, and the reason for that entry names Exercise 16.
+9. [[grp.products.semidirect-structure]], part 3; nit. "For exactly one pair $(n, h)$, namely $(n, h) = (n, e)(e, h)$" used the same symbols for the element and the pair. Fixed: part 3 now says that every $g \in G$ is $(n, e)(e, h)$ for exactly one pair, namely the pair of coordinates of $g$.
 

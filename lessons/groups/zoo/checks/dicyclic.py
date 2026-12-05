@@ -473,6 +473,13 @@ assert G.closure([P(2, 1)]) == frozenset([P(0), P(2, 1), P(3), P(5, 1)])
 normal = {h for h in subs if G.is_normal(h)}
 assert len(normal) == 5 and all(len(h) != 4 for h in normal)
 assert G.conj(a, b) == P(2, 1) and G.conj(a, P(2, 1)) == P(4, 1)
+# the concrete steps of the proof of the data sheet
+assert all(G.order(P(k)) == 6 // gcd(6, k) for k in range(6))
+assert G.mul(G.conj(b, a), G.inv(a)) == P(-2) == P(4)                      # b a b^-1 a^-1 = a^-2
+assert G.power(b, 2) == P(3) and P(3) not in G.closure([P(2)])             # b^2 = a^3, not in <a^2>
+assert G.conj(a, P(1, 1)) == P(3, 1) and P(3, 1) not in G.closure([P(1, 1)])
+assert P(2, 1) not in G.closure([b]) and P(4, 1) not in G.closure([P(2, 1)])
+assert G.closure([P(4, 1)]) == G.closure([P(1, 1)])                        # <a^4 b> = <ab>
 fours = [h for h in subs if len(h) == 4]
 assert all(any(frozenset(G.conj(g, x) for x in fours[0]) == h for g in G.els) for h in fours)
 assert G.centre() == frozenset([P(0), P(3)])
@@ -498,6 +505,7 @@ assert A4.order_counts() == {1: 1, 2: 3, 3: 8}
 assert sorted(len(c) for c in D6.classes()) == [1, 1, 2, 2, 3, 3] == sorted(len(c) for c in cls)
 assert not dicyclic_pairs(D6, 3) and not dicyclic_pairs(A4, 3)
 done("grp.zoo.dic3-data-sheet")
+done("grp.zoo.dic3-data-sheet.proof-read-off-the-normal-form (its concrete lists)")
 
 # power formula, in both forms
 c = G.power(a, 2)
@@ -705,6 +713,24 @@ for n in NS:
         assert len(set(img.values())) == 8 * n
         assert all(img[K.mul(u, v)] == K.mul(img[u], img[v]) for u in K.els for v in K.els)
         assert img[an] == K.mul(an, b2) and img[K.mul(an, b2)] == an
+        # it sends c = a-bar to a^(n+1) in K/<a^n b^2>, which is a^2 only for n = 1
+        assert ofz[ab2] == Qz.power(ofz[a], n + 1) and (ofz[ab2] == Qz.power(ofz[a], 2)) == (n == 1)
+        # the automorphism a -> a^(2-n) b^2, b -> b exchanges a^n and a^n b^2 and induces c -> a^2, b -> b
+        assert gcd(2 - n, 2 * n) == 1 and (n * n) % (2 * n) == n % (2 * n)
+        x = K.mul(K.power(a, (2 - n) % (2 * n)), b2)
+        assert K.order(x) == 2 * n and K.conj(b, x) == K.inv(x) and len(K.closure([x]) & K.closure([b])) == 1
+        img = {(i, j): K.mul(K.power(x, i), K.power(b, j)) for (i, j) in K.els}
+        assert len(set(img.values())) == 8 * n
+        assert all(img[K.mul(u, v)] == K.mul(img[u], img[v]) for u in K.els for v in K.els)
+        assert img[an] == K.power(x, n) == K.mul(an, b2) and img[K.mul(an, b2)] == an
+        induced = {}
+        for g in K.els:
+            induced.setdefault(ofa[g], set()).add(ofz[img[g]])
+        assert all(len(v) == 1 for v in induced.values())          # well defined on K/<a^n>
+        induced = {k: v.pop() for k, v in induced.items()}
+        assert len(set(induced.values())) == 4 * n                  # a bijection onto K/<a^n b^2>
+        assert all(induced[Qa.mul(u, v)] == Qz.mul(induced[u], induced[v]) for u in Qa.els for v in Qa.els)
+        assert induced[ofa[a]] == Qz.power(ofz[a], 2) and induced[ofa[b]] == ofz[b]
     if n >= 3:
         Qc, ofc = K.quotient(K.centre())
         assert (ofc[a], ofc[b]) in dihedral_pairs(Qc, n)

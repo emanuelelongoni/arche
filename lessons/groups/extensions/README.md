@@ -4,12 +4,27 @@ Status: in progress
 
 ## Route
 
+1. `01-extension-problem`: extensions of N by Q, equivalence, the outer action, and the extension problem.
+2. `02-split-extensions`: split extensions, sections, complements and retractions.
+3. `03-factor-sets`: factor sets and H^2 for an abelian kernel.
+4. `04-central-extensions`: central extensions, the commutator pairing, and the groups of order p^3.
+5. `05-derivations-and-schur-zassenhaus`: complements up to conjugacy, H^1, and Schur–Zassenhaus for an abelian kernel by averaging.
+6. `06-transfer`: the transfer homomorphism.
+7. `07-schur-centre-finite-index`: centre of finite index gives a finite derived subgroup.
+8. `08-burnside-normal-complement`: Burnside's normal p-complement theorem.
+9. `09-all-sylow-cyclic`: groups all of whose Sylow subgroups are cyclic.
+10. `10-representations-and-maschke`: linear representations, Maschke's theorem and Schur's lemma.
+11. `11-characters`: characters, orthogonality, and what Burnside's p^a q^b theorem needs.
+12. `12-mixed-sheet`: mixed sheet on the whole cluster.
+
+
 The route is written in `plan.yaml`. No blueprint for this cluster existed in the repository when the session started (17:42 UTC, 4 December 2026), so a planning agent wrote the route from the cluster's scope and anchors in `lessons/blueprint/clusters.yaml`. If a blueprint appears later it is followed for lessons not yet started; ids already pushed are kept.
 
 ## Status
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
+| 02 split-extensions | 13 | 16 (two rounds) | 0 | none |
 
 ## Departures from the blueprint
 

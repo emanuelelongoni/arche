@@ -645,6 +645,11 @@ for (p, q, t) in [(11, 5, 3), (13, 3, 3), (19, 3, 7)]:
     assert pow(t, q, p) == 1 and t % p != 1
     G = mult_action(p, q, t)
     assert len(G) == p * q and not G.is_abelian()
+# the admissible t listed in the Answer: exactly the elements of order q modulo p
+for (p, q, ts) in [(11, 5, {3, 4, 5, 9}), (13, 3, {3, 9}), (19, 3, {7, 11})]:
+    assert {u for u in range(2, p) if pow(u, q, p) == 1} == ts
+    for t in ts:
+        assert not mult_action(p, q, t).is_abelian()
 assert (5 - 1) % 3 != 0 and (3 - 1) % 5 != 0
 assert sum(1 for u in range(1, 5) if pow(u, 3, 5) == 1) == 1
 assert sum(1 for u in range(1, 3) if pow(u, 5, 3) == 1) == 1

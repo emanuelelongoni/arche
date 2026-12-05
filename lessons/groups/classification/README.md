@@ -25,13 +25,13 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 |---|---|---|---|---|
 | 01-what-classifying-means | 16 | 17 | 0 | 0 |
 | 02-orders-up-to-7 | 14 | 21 (two rounds) | 0 | 0 |
-| 03-order-8 | 13 | not yet attacked | | |
+| 03-order-8 | 13 | 36 (two rounds) | 0 | 0 |
 | 04-orders-2p-pq-and-p-squared | 16 | 16 | 0 | 0 |
-| 05-five-groups-of-order-12 | not yet written | | | |
+| 05-five-groups-of-order-12 | 15 | 27 (two rounds) | 0 | 0 |
 | 06-order-12-completeness | 16 | 14 (two rounds) | 0 | 0 |
 | 07-list-up-to-15 | 16 | 23 (two rounds) | 0 | 0 |
-| 08-orders-4p-and-p-squared-q | not yet written | | | |
-| 09-order-30 | not yet written | | | |
+| 08-orders-4p-and-p-squared-q | 17 | not yet attacked | | |
+| 09-order-30 | 15 | not yet attacked | | |
 | 10-orders-16-to-31-and-counting | not yet written | | | |
 | 11-simple-groups-up-to-200 | not yet written | | | |
 | 12-mixed-sheet | not yet written | | | |
@@ -48,3 +48,5 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 - Every subagent of this run (writers, attackers, fixers) runs on one model, the one named for the run; there is no separate stronger writer for `hard` lessons.
 - Order of work: the attack of `07-list-up-to-15` runs alongside the writing of `03-order-8`; then the unwritten lessons in route order (05, 08, 09, 10, 11, 12), two at a time; second rounds on `02` and `06` once the unattacked lesson is under way.
 - `coverage.yaml` records, for each must-cover item, the units that cover it, and is updated with every lesson.
+- Lesson 05: the plan's pair of maps between the two presentations of Dic_3 (x = a^2, y = b; a = x y^2, b = y) are not inverse to each other (the round trip sends a to a^5); the lesson uses a = x^2 y^2 instead. The plan's second distinctness proof by "abelian, largest abelian quotient" became Exercise 14; the lesson's second proof asks three questions in turn (abelian? element of order 4? subgroup of order 6?).
+- Lesson 05 assumes `grp.solvable.derived-subgroup` for the solution of Exercise 14 only; no proof on the default route uses it.

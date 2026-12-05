@@ -265,7 +265,7 @@ print("ok problem 3")
 # =========================================================================================
 # Worked instances
 D = {}
-for n in (3, 4, 5, 6):
+for n in range(3, 13):
     r, s = perm(n, tuple(range(1, n + 1))), perm(n, *[(i, n + 2 - i) for i in range(2, n // 2 + 2) if i < n + 2 - i])
     D[n] = pgroup(n, r, s)
     assert len(D[n][0]) == 2 * n
@@ -277,6 +277,9 @@ for name, (G, k, ab) in counts.items():
     assert len(subs) == k, name
     assert len(G[0]) // len(derived(G)) == ab, name
 assert index_two_subgroups(G3) == [SL3] and derived(G3) == set(SL3)
+# SL_2(F_3) is not perfect, and is still the derived subgroup of GL_2(F_3)
+SL3G = (set(SL3), G3[1], G3[2])
+assert derived(SL3G) != set(SL3) and len(derived(SL3G)) == 8
 # D_6: the three subgroups are <r>, <r^2, s>, <r^2, rs>
 r6, s6 = perm(6, (1, 2, 3, 4, 5, 6)), perm(6, (2, 6), (3, 5))
 want = {frozenset(closure([r6], pmul, D[6][2])), frozenset(closure([pmul(r6, r6), s6], pmul, D[6][2])),
@@ -285,7 +288,37 @@ assert set(index_two_subgroups(D[6])) == want
 i8, j8 = I, J
 k8 = Q8m(I, J)
 assert set(index_two_subgroups(Q8)) == {frozenset(closure([x], Q8m, (1, 0, 0, 1))) for x in (i8, j8, k8)}
-done("tech.abelianise.eg-subgroups-of-index-two")
+# D_5: the one subgroup of index 2 is the rotations <r>
+r5 = perm(5, (1, 2, 3, 4, 5))
+assert index_two_subgroups(D[5]) == [frozenset(closure([r5], pmul, D[5][2]))]
+# the pattern for D_n (instances n = 3..12): one subgroup of index 2 for n odd, three for n even;
+# for n odd it is the rotations
+for n in range(3, 13):
+    subs = index_two_subgroups(D[n])
+    assert len(subs) == (1 if n % 2 else 3), n
+    rot = frozenset(closure([perm(n, tuple(range(1, n + 1)))], pmul, D[n][2]))
+    assert rot in subs
+# the count 2^d - 1 for products of cyclic groups (instances): surjections onto C_2 = subgroups of index 2
+for ms in ((2,), (3,), (4,), (2, 2), (2, 4), (2, 2, 2), (6, 4), (3, 5), (2, 4, 6), (9, 4, 3)):
+    G = cyclic(ms[0])
+    for m in ms[1:]:
+        G = direct(G, cyclic(m))
+    k = len(ms)
+    gens = [tuple(1 if i == j else 0 for i in range(k)) for j in range(k)]
+    if k == 1:
+        gens = [1]
+    else:   # nested pairs ((x, y), z) as built by direct()
+        def nest(v):
+            out = v[0]
+            for x in v[1:]:
+                out = (out, x)
+            return out
+        gens = [nest(g) for g in gens]
+    dd = sum(1 for m in ms if m % 2 == 0)
+    assert count_homs(G, gens, cyclic(2), onto=True) == 2 ** dd - 1, ms
+    if len(G[0]) <= 16:
+        assert len(index_two_subgroups(G)) == 2 ** dd - 1, ms
+print("ok tech.abelianise.eg-subgroups-of-index-two (instances only)")
 
 # free groups: homomorphisms F_n -> C_2 are the 2^n maps on a basis (instances only)
 for n in range(1, 5):
@@ -352,7 +385,9 @@ def power(g, k, mul, e):
 
 H3 = ({(x, y, z) for x in range(3) for y in range(3) for z in range(3)},
       (lambda u, v: ((u[0] + v[0]) % 3, (u[1] + v[1]) % 3, (u[2] + v[2] + u[0] * v[1]) % 3)), (0, 0, 0))
-for G, n, exp in ((Q8, 4, 2), (D[4], 4, 2), (S3, 6, 3), (H3, 9, 3), (D[6], 6, 3)):
+C4S3, Q8C3 = direct(cyclic(4), S3), direct(Q8, cyclic(3))
+for G, n, exp, img in ((Q8, 4, 2, 1), (D[4], 4, 2, 1), (S3, 6, 3, 1), (H3, 9, 3, 1), (D[6], 6, 3, 1),
+                       (C4S3, 6, 3, 2), (Q8C3, 4, 2, 3)):
     els, mul, e = G
     Z = centre(G)
     assert len(els) // len(Z) == n
@@ -361,6 +396,15 @@ for G, n, exp in ((Q8, 4, 2), (D[4], 4, 2), (S3, 6, 3), (H3, 9, 3), (D[6], 6, 3)
     assert all(f[mul(g, h)] == mul(f[g], f[h]) for g in els for h in els)
     Dg = derived(G)
     assert all(f[x] == e for x in Dg) and max(order(x, mul, e) for x in Dg) == exp
+    assert len(set(f.values())) == img        # 1: g -> g^n is trivial; else its image has img elements
+# the two non-degenerate instances, as described in the text
+assert centre(C4S3) == {(c, S3[2]) for c in range(4)}
+assert all(power(g, 6, C4S3[1], C4S3[2]) == ((2 * g[0]) % 4, S3[2]) for g in C4S3[0])
+assert derived(C4S3) == {(0, p) for p in derived(S3)}
+minus1 = Q8m(I, I)
+assert centre(Q8C3) == {(z, c) for z in ((1, 0, 0, 1), minus1) for c in range(3)}
+assert all(power(g, 4, Q8C3[1], Q8C3[2]) == ((1, 0, 0, 1), g[1]) for g in Q8C3[0])
+assert derived(Q8C3) == {((1, 0, 0, 1), 0), (minus1, 0)}
 print("ok tech.abelianise.eg-commutators-under-central-index (instances only)")
 
 # =========================================================================================
@@ -378,6 +422,17 @@ r3 = perm(3, (1, 2, 3))
 assert derived(S3) == {S3[2], r3, pmul(r3, r3)}
 assert {frozenset([S3[2]])} <= set(classes(S3)) and len(classes(A5)) == 5
 assert len(classes(S3)) == 3
+# in S_3 the odd permutations, the three transpositions, form a single class
+odd3 = frozenset(p for p in S3[0] if sign(p) == -1)
+assert odd3 == frozenset(perm(3, t) for t in ((1, 2), (1, 3), (2, 3))) and odd3 in set(classes(S3))
+# trefoil: (xy) x (xy)^-1 y^-1 is, as a reduced word in the free group, the relator x y x y^-1 x^-1 y^-1,
+# so y = (xy) x (xy)^-1 in G
+Ft, xt, yt = free_group("x y")
+assert (xt * yt) * xt * (xt * yt)**-1 * yt**-1 == xt * yt * xt * yt**-1 * xt**-1 * yt**-1
+# and the same identity in the image x -> (1 2), y -> (2 3) in S_3
+Xt, Yt = perm(3, (1, 2)), perm(3, (2, 3))
+XY = pmul(Xt, Yt)
+assert pmul(pmul(XY, Xt), pinv(XY)) == Yt
 done("tech.abelianise.false-same-image-means-conjugate")
 
 idx3 = [frozenset(closure([t], pmul, S3[2])) for t in (perm(3, (1, 2)), perm(3, (1, 3)), perm(3, (2, 3)))]
@@ -388,6 +443,12 @@ assert is_normal(V4, S4) and len(S4[0]) // len(V4) == 6
 assert any(frozenset(pmul(pmul(x, y), v) for v in V4) != frozenset(pmul(pmul(y, x), v) for v in V4)
            for x in S4[0] for y in S4[0])
 assert len(S4[0]) // len(derived(S4)) == 2
+# S_4 / V_4 is isomorphic to S_3: the action on the three ways of splitting {1,2,3,4} into pairs
+splits = [frozenset({frozenset({0, 1}), frozenset({2, 3})}), frozenset({frozenset({0, 2}), frozenset({1, 3})}),
+          frozenset({frozenset({0, 3}), frozenset({1, 2})})]
+act = lambda g: tuple(splits.index(frozenset(frozenset(g[i] for i in pr) for pr in sp)) for sp in splits)
+assert all(act(pmul(g, h)) == pmul(act(g), act(h)) for g in S4[0] for h in S4[0])
+assert {act(g) for g in S4[0]} == S3[0] and {g for g in S4[0] if act(g) == S3[2]} == V4
 done("tech.abelianise.false-subgroups-of-every-index")
 
 # =========================================================================================
@@ -396,6 +457,7 @@ t12, t13 = perm(4, (1, 2)), perm(4, (1, 3))
 assert all(pmul(t12, v) != pmul(t13, w) for v in V4 for w in V4)
 assert all(sign(pmul(t12, v)) == sign(pmul(t13, w)) == -1 for v in V4 for w in V4)
 assert derived(A4) == V4 and len(index_two_subgroups(A4)) == 0
+assert len(derived(S4)) == 12                  # S_4' has 12 elements, not 24
 assert count_homs(A4, [perm(4, (1, 2, 3)), perm(4, (1, 2), (3, 4))], cyclic(3)) == 3
 assert is_normal({g for g in G5[0] if det(g, 5) in (1, 4)}, G5)
 QC = direct(Q8, cyclic(2))
@@ -431,6 +493,10 @@ done("x.tech.abelianise.04")
 
 assert index_two_subgroups(G5) == [frozenset(g for g in G5[0] if det(g, 5) in (1, 4))]
 assert derived(G5) == {g for g in G5[0] if det(g, 5) == 1}
+# the products of squares form exactly the subgroup of index 2
+assert sq_closure == {g for g in G5[0] if det(g, 5) in (1, 4)}
+assert all(G5[1](G5[1](g, h), inverse(g, G5[1], G5[2])) in squares for g in G5[0] for h in squares)
+assert det(G5[1]((2, 0, 0, 1), (2, 0, 0, 1)), 5) == 4
 done("x.tech.abelianise.05")
 
 s4gens = [perm(4, (1, 2)), perm(4, (1, 2, 3, 4))]
@@ -566,4 +632,9 @@ x7, y7 = perm(7, (1, 4), (2, 7)), perm(7, (1, 2, 3), (4, 5, 6))
 assert order(x7, pmul, S7e) == 2 and order(y7, pmul, S7e) == 3
 assert pmul(x7, y7) == perm(7, (1, 7, 2, 3, 4, 5, 6))
 assert len(closure([x7, y7], pmul, S7e)) == 168
+for (l, m, n), deg, xs, ys, size in (((2, 5, 7), 7, [(1, 7), (2, 5)], [(3, 7, 4, 5, 6)], 2520),
+                                    ((3, 4, 5), 6, [(1, 3, 2), (4, 5, 6)], [(1, 4), (2, 3, 5, 6)], 360)):
+    xp, yp, ep = perm(deg, *xs), perm(deg, *ys), perm(deg)
+    assert (order(xp, pmul, ep), order(yp, pmul, ep), order(pmul(xp, yp), pmul, ep)) == (l, m, n)
+    assert len(closure([xp, yp], pmul, ep)) == size
 print("ok x.tech.abelianise.15 (instances only)")

@@ -422,6 +422,23 @@ for n in (15, 30, 210):
 assert {d: frozenset(p for p in (3, 5) if d % p == 0) for d in (1, 3, 5, 15)} == {
     1: frozenset(), 3: frozenset([3]), 5: frozenset([5]), 15: frozenset([3, 5])}
 assert len(divisors(12)) == 6 and 6 not in {2 ** k for k in range(10)}
+# not squarefree: compare atoms and sizes (round-1 objection 1)
+for n in range(1, 201):
+    fn, Dn = factor(n), divisors(n)
+    k = len(fn)
+    assert atoms(Dn, divides) == set(fn)                       # the atoms of D(n) are its primes
+    prod_ = 1
+    for a in fn.values():
+        prod_ *= a + 1
+    assert len(Dn) == prod_
+    assert (len(Dn) == 2 ** k) == all(a == 1 for a in fn.values())
+for n in (8, 24, 27, 40, 54, 56):
+    Dn = divisors(n)
+    m = len(Dn).bit_length() - 1
+    assert len(Dn) == 2 ** m and any(a > 1 for a in factor(n).values())
+    Pm = [frozenset(c) for j in range(m + 1) for c in combinations(range(m), j)]
+    assert len(atoms(Dn, divides)) < m == len(atoms(Pm, sub))
+    assert not isomorphic(Dn, divides, Pm, sub)
 done("grp.order.eg-subsets-as-squarefree-divisors")
 
 
@@ -560,6 +577,68 @@ for m in (3, 4):
 done("grp.order.false-monotone-bijection-is-isomorphism")
 
 
+# --- grp.order.isomorphism-invariants, the anti-isomorphism forms (instances only) ---
+# For every poset P on at most 4 points and an anti-isomorphism f: P -> Q (Q the dual of
+# P relabelled by a permutation), each of statements 1'-6' (the anti-isomorphism list).
+def check_anti(n, leqP, perm):
+    P = range(n)
+    f = lambda x: perm[x]
+    finv = {perm[x]: x for x in P}
+    leqQ = lambda w, v: leqP(finv[v], finv[w])
+    assert is_partial_order(P, leqQ) and reversing(P, leqP, leqQ, f)
+    assert all(leqP(x, y) == leqQ(f(y), f(x)) for x in P for y in P)
+    ltP, ltQ = (lambda x, y: lt(leqP, x, y)), (lambda x, y: lt(leqQ, x, y))
+    for x in P:  # statement 2'
+        maxP, minP = not any(ltP(x, z) for z in P), not any(ltP(z, x) for z in P)
+        maxQ, minQ = not any(ltQ(f(x), w) for w in P), not any(ltQ(w, f(x)) for w in P)
+        grP, lsP = all(leqP(z, x) for z in P), all(leqP(x, z) for z in P)
+        grQ, lsQ = all(leqQ(w, f(x)) for w in P), all(leqQ(f(x), w) for w in P)
+        assert (maxP, minP, grP, lsP) == (minQ, maxQ, lsQ, grQ)
+        # statement 5': down-set to up-set and back
+        assert {f(z) for z in P if leqP(z, x)} == {w for w in P if leqQ(f(x), w)}
+        assert {f(z) for z in P if leqP(x, z)} == {w for w in P if leqQ(w, f(x))}
+    cP, cQ = covers(P, leqP), covers(P, leqQ)
+    for x in P:
+        for y in P:
+            assert ((x, y) in cP) == ((f(y), f(x)) in cQ)  # statement 3'
+            I = [z for z in P if leqP(x, z) and leqP(z, y)]
+            assert {f(z) for z in I} == {w for w in P if leqQ(f(y), w) and leqQ(w, f(x))}
+            assert reversing(I, leqP, leqQ, f) and all(leqP(a, b) == leqQ(f(b), f(a)) for a in I for b in I)
+    for k in range(n + 1):  # statements 1' and 4'
+        for S in combinations(P, k):
+            fS = [f(s) for s in S]
+            for u in P:
+                assert all(leqP(s, u) for s in S) == all(leqQ(f(u), w) for w in fS)
+                assert all(leqP(u, s) for s in S) == all(leqQ(w, f(u)) for w in fS)
+            ubP = [u for u in P if all(leqP(s, u) for s in S)]
+            supP = [u for u in ubP if all(leqP(u, v) for v in ubP)]
+            lbQ = [w for w in P if all(leqQ(w, v) for v in fS)]
+            infQ = [w for w in lbQ if all(leqQ(v, w) for v in lbQ)]
+            assert [f(u) for u in supP] == infQ
+            chainP = all(leqP(a, b) or leqP(b, a) for a in S for b in S)
+            antiP = all(a == b or not (leqP(a, b) or leqP(b, a)) for a in S for b in S)
+            assert chainP == all(leqQ(a, b) or leqQ(b, a) for a in fS for b in fS)
+            assert antiP == all(a == b or not (leqQ(a, b) or leqQ(b, a)) for a in fS for b in fS)
+    # statement 6': counts
+    count = lambda pred: sum(1 for x in P if pred(x))
+    assert sum(ltP(x, y) for x in P for y in P) == sum(ltQ(w, v) for w in P for v in P)
+    assert len(cP) == len(cQ)
+    assert count(lambda x: not any(ltP(x, z) for z in P)) == count(lambda w: not any(ltQ(z, w) for z in P))
+    assert count(lambda x: not any(ltP(z, x) for z in P)) == count(lambda w: not any(ltQ(w, z) for z in P))
+    assert any(all(leqP(z, x) for z in P) for x in P) == any(all(leqQ(w, z) for z in P) for w in P)
+
+
+for n in range(1, 5):
+    for leqP in all_posets(n):
+        for perm in ([*range(n)], [*range(n)][::-1]):
+            check_anti(n, leqP, perm)
+# the witness of round-2 objection 9: on {0 < 1}, the swap restricted to the down-set of 1
+# (all of P) is an anti-isomorphism, not an order isomorphism
+two = lambda x, y: x <= y
+assert not embedding(range(2), two, two, lambda x: 1 - x) and reversing(range(2), two, two, lambda x: 1 - x)
+print("ok grp.order.isomorphism-invariants (anti-isomorphism forms; instances only, posets on at most 4 points)")
+
+
 # --- grp.order.false-monotone-self-bijection-infinite --------------------------------
 Wz = range(-12, 13)
 prec = lambda m, n: m == n or 0 <= m <= n
@@ -648,6 +727,10 @@ assert verdict == {"conj": (True, False, True), "cap": (True, False, False), "ti
 assert all(maps["cap"](H) == E3 and maps["times"](H) == ALL3 and maps["core"](H) == E3
            and maps["ncl"](H) == ALL3 and maps["cent"](H) == H for H in (H12, H13, H23))
 assert len({maps["cent"](H) for H in S3s}) == 6
+assert all(maps["norm"](H) == ALL3 for H in (E3, A3, ALL3))                  # (e): three subgroups share a value
+assert all(maps["norm"](H) == H for H in (H12, H13, H23))
+# "Where else": H -> H & <ab> in V_4 is the preimage map of the inclusion of <ab>
+assert Ga & Gab == Gb & Gab == frozenset([V4["e"]]) and join(V4, Ga, Gb) & Gab == Gab
 for k in ("conj", "cap", "times", "core", "ncl"):
     f = maps[k]
     assert f(E3) < f(ALL3)
@@ -742,6 +825,10 @@ IV = interval_above(S4, VS4)
 assert len(subgroups(S4)) == 30 and len(IV) == 6 and sorted(len(H) for H in IV) == [4, 8, 8, 8, 12, 24]
 QS, _ = quotient(S4, VS4)
 assert not abelian(QS) and QS["n"] == 6 and sub_isomorphic(QS, S3)
+# (c) as an instance of the second isomorphism theorem: H the stabiliser of 4 (point 3 here)
+HS4 = frozenset(i for p, i in S4["idx"].items() if p[3] == 3)
+assert len(HS4) == 6 and HS4 & VS4 == frozenset([S4["e"]])
+assert len({mul(S4, h, v) for h in HS4 for v in VS4}) == 24
 assert isomorphic(IV, sub, subgroups(S3), sub) and middle_antichain(S3) == 4
 minus1 = Q8["idx"][(2, 0)]
 Zq = frozenset([Q8["e"], minus1])

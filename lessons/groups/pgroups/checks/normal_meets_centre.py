@@ -398,6 +398,11 @@ assert len(S3.centre()) == 1
 assert S3C2.centre() == frozenset({(S3.e, 0), (S3.e, 1)})
 assert S3C2.is_normal(N) and N & S3C2.centre() == frozenset({S3C2.e})
 assert sorted(len(c) for c in S3C2.classes() if c <= N) == [1, 2]
+# the sum 3 = |N cap Z| + 2: the class size 2 is not divisible by 3, and modulo 3 or 2 the sum gives only 1
+zn = len(N & S3C2.centre())
+assert len(N) == 3 == zn + 2 and 2 % 3 != 0 and zn % 3 == 1 and zn % 2 == 1
+# Proof B: G/<(e, t)> is S_3, where the image A_3 meets the trivial centre only in the identity
+assert S3.is_normal(A3) and A3 & S3.centre() == frozenset({S3.e})
 assert len(D(5).centre()) == 1 and not D(5).is_abelian(D(5).els) and len(S3.centre()) == 1
 done("grp.pgroups.false-normal-meets-centre-in-general")
 
@@ -649,6 +654,10 @@ assert table == {(3, 1): {1}, (3, 3): {3}, (3, 9): {5}, (3, 27): {11},
                  (5, 1): {1}, (5, 5): {5}, (5, 25): {9}, (5, 125): {29}}
 d4 = sorted((len(N), k_in(D4, N)) for N in D4.normal_subgroups())
 assert d4 == [(1, 1), (2, 2), (4, 3), (4, 3), (4, 3), (8, 5)]
+Z = D4.centre()
+for N in D4.normal_subgroups():  # (c): the bound is attained in D_4 too
+    zn = len(N & Z)
+    assert k_in(D4, N) == zn + (len(N) - zn) // 2
 for G in (D8, Q16, C2D4):
     Z = G.centre()
     for N in G.normal_subgroups():

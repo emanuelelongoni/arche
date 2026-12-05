@@ -645,8 +645,12 @@ for m, n, r in triples(60):
         assert n % 2 == 0
 assert not S3.is_normal(S3.sylow(2))
 assert not any(len(H) == 2 and S3.is_normal(H) for H in S3.all_subgroups())
-Zd = Dic5.centre()
-assert Dic5.is_normal(Zd) and not any(len(K) == 10 and not (K & Zd - {Dic5.e}) for K in Dic5.all_subgroups())
+# (e): C4 and its subgroup of order 2; the dicyclic group of order 12 and its centre
+assert C4.sylow_all_cyclic() and sum(1 for H in C4.all_subgroups() if len(H) == 2) == 1
+Dic3 = meta(3, 4, 2)
+Zd = Dic3.centre()
+assert len(Zd) == 2 and sum(1 for x in range(12) if Dic3.order(x) == 2) == 1
+assert not any(len(K) == 6 and K & Zd == frozenset([Dic3.e]) for K in Dic3.all_subgroups())
 done("x.grp.extensions.all-sylow-cyclic.05")
 
 # 06: no Z-group has a normal, non-central Sylow p-subgroup with p not dividing |G'| (instances)
@@ -663,6 +667,7 @@ done("x.grp.extensions.all-sylow-cyclic.06 (instances mn <= 60)")
 odd_nonabelian = [N for N in range(1, 22, 2) for (m, n, H) in classes(N) if m > 1]
 assert odd_nonabelian == [21]
 assert len(C7C3.centre()) == 1 and C7C3.sylow_all_cyclic()
+assert isomorphic_to_meta(7, 3, 2, C7C3)
 done("x.grp.extensions.all-sylow-cyclic.07")
 
 # 08: the centre of G(m, n, r) is <b^k>, k the order of r mod m; Z cap G' = 1; G/Z = G(m, k, r)

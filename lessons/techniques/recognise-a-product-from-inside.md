@@ -12,7 +12,7 @@ near:
   - tech.argue-one-prime-at-a-time
 checks:
   scripts: [checks/recognise-a-product-from-inside.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 16, open: 0}
 ---
 
 # Recognise a product from inside
@@ -89,7 +89,7 @@ So $B$ is the internal semidirect product of $U$ by $T$.
 <details>
 <summary>Answer</summary>
 
-In each, the group was cut into two pieces that are visible inside it: a normal subgroup $N$ ($V$; the Sylow subgroups; $U$) and a second subgroup $H$ ($H$; the other Sylow subgroup; $T$). Three things were checked: $N$ is normal, $N \cap H = \lbrace e \rbrace$, and $NH$ is the whole group. When the group was finite, the third check was a count, $|N| \cdot |H| = |G|$, and when the orders were coprime the second came free from Lagrange's theorem. Then one further question decided the shape: is $H$ normal as well? In Problem 2 it was, the product was direct and the group was abelian. In Problems 1 and 3 it was not, and the group was a semidirect product whose action was read off by conjugating an element of $N$ by an element of $H$.
+In each, the group was cut into two pieces that are visible inside it: a normal subgroup $N$ ($V$; the Sylow subgroups; $U$) and a second subgroup $H$ ($H$; the other Sylow subgroup; $T$). Three things were checked: $N$ is normal, $N \cap H = \lbrace e \rbrace$, and $NH$ is the whole group. When the group was finite, the third check was a count, $|N| \cdot |H| = |G|$, and when the orders were coprime the second came free from Lagrange's theorem. Then one further question decided the shape: is $H$ normal as well? In Problem 2 it was, so the group was the internal direct product of the two pieces, and it was abelian. In Problems 1 and 3 it was not, and the group was a semidirect product whose action was read off by conjugating an element of $N$ by an element of $H$.
 
 No multiplication table was written down in any of the three. Once the two pieces and the action were known, the group was known.
 
@@ -102,7 +102,7 @@ Let $G$ be a group, $N \trianglelefteq G$ and $H \le G$, and check:
 1. $N \cap H = \lbrace e \rbrace$;
 2. $NH = G$.
 
-Then every element of $G$ is $nh$ for exactly one pair $(n, h) \in N \times H$, and $(n, h) \mapsto nh$ is an isomorphism from $N \rtimes H$, with $H$ acting on $N$ by conjugation, onto $G$ ([[grp.products.internal-semidirect-product]]). Moreover $H \cong G/N$, by the second isomorphism theorem: $H/(H \cap N) \cong HN/N$. The product is **direct**, $G \cong N \times H$, exactly when $H$ is normal as well; that happens exactly when every element of $H$ commutes with every element of $N$, that is, when the action is trivial ([[grp.products.internal-direct-product]], [[grp.products.semidirect-direct-iff-trivial-action]]).
+Then every element of $G$ is $nh$ for exactly one pair $(n, h) \in N \times H$, and $(n, h) \mapsto nh$ is an isomorphism from $N \rtimes H$, with $H$ acting on $N$ by conjugation, onto $G$ ([[grp.products.internal-semidirect-product]]). Moreover $H \cong G/N$, by the second isomorphism theorem: $H/(H \cap N) \cong HN/N$. The product is **direct**, that is, $G$ is the internal direct product of $N$ and $H$ and $(n, h) \mapsto nh$ is an isomorphism from $N \times H$ onto $G$, exactly when $H$ is normal as well; that happens exactly when every element of $H$ commutes with every element of $N$, that is, when the action is trivial ([[grp.products.internal-direct-product]], [[grp.products.semidirect-direct-iff-trivial-action]]). This is a statement about the pair $N, H$ and the map $(n, h) \mapsto nh$, not about the isomorphism type of $G$: in $G = S_3 \times S_3$, with $N = S_3 \times \lbrace e \rbrace$ and $H = \lbrace (x, x) : x \in S_3 \rbrace$ the diagonal, $N$ is normal, $N \cap H = \lbrace e \rbrace$ and $NH = G$, and $H$ is not normal, yet $G$ is isomorphic to $N \times H$ by another map, since both are copies of $S_3$. To show that a group is *not* isomorphic to a direct product, an invariant is needed, as in Problems 1 and 3.
 
 Two shortcuts carry most of the work in finite groups.
 
@@ -123,8 +123,8 @@ The two conditions have one reading that works for all groups, finite or not. Le
 
 Reach for the move when a group shows **two subgroups of coprime or complementary orders, at least one of them normal**. The normal one often arrives under another name:
 
-- the kernel of a map that is already there (a determinant, the diagonal of a triangular matrix, the linear part of an isometry, the sign of a permutation);
-- the only subgroup of its order (a Sylow subgroup forced by counting, the elements of order dividing $m$ in an abelian group);
+- the kernel of a map that is already there (a determinant, the diagonal of a triangular matrix, the linear part of an isometry, the sign of a permutation, or $a \mapsto a^m$ in an abelian group, whose kernel is the set of elements of order dividing $m$);
+- the only subgroup of its order (a Sylow subgroup forced by counting);
 - a subgroup of index $2$, or any subgroup of an abelian group.
 
 And the second one arrives as a stabiliser of a point, the other Sylow subgroup, the diagonal or orthogonal matrices, or a cyclic subgroup generated by one well-chosen element.
@@ -141,7 +141,7 @@ What looks like the cue and is not:
 
 The six instances are in order of increasing disguise. In the first the two subgroups are in plain view. In the last the group is infinite, nothing can be counted, and the normal subgroup appears as a kernel.
 
-<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-hexagon check=script -->
+<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-hexagon check=attacked,script -->
 **One group, three splittings.** *Serves* [[grp.products.dihedral-as-semidirect]] and [[grp.products.internal-direct-product]].
 
 The group $D_6$ of the $12$ symmetries of a regular hexagon can be cut in three ways.
@@ -152,7 +152,7 @@ The group $D_6$ of the $12$ symmetries of a regular hexagon can be cut in three 
 
 The move does not say which normal subgroup to choose, and whether the result is direct is a property of the pair, not of the group: the same group is a direct product in one splitting and only semidirect in the other two.
 
-<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-order-pq check=none -->
+<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-order-pq check=attacked -->
 **Groups of order $pq$.** *Serves* [[grp.sylow.order-pq]].
 
 Let $p < q$ be primes and $|G| = pq$. The number of subgroups of order $q$ divides $p$ and is congruent to $1$ modulo $q$ ([[grp.sylow.counting]]); since $p < q$ the only such number is $1$, so the subgroup $Q$ of order $q$ is normal. A subgroup $P$ of order $p$ exists ([[grp.sylow.existence]]). The orders are coprime, so $P \cap Q = \lbrace e \rbrace$, and $|P| \cdot |Q| = pq$, so $QP = G$. Hence
@@ -161,9 +161,9 @@ $$G \cong C_q \rtimes C_p .$$
 
 The product is direct exactly when $P$ is normal, and then $G \cong C_q \times C_p \cong C_{pq}$ ([[grp.products.crt]]). Otherwise the action $C_p \to \operatorname{Aut}(C_q)$ is not trivial; since $\operatorname{Aut}(C_q)$ has order $q - 1$ ([[grp.homs.aut-of-cyclic]]), its image has order $p$, and $p$ divides $q - 1$.
 
-What was hidden: a statement about every group of order $pq$, with no group given, was turned by the move into a question about homomorphisms $C_p \to C_{q-1}$. Answering that question is a different step ([[tech.classify-actions-up-to-equivalence]]), and it is where [[grp.sylow.order-pq]] finishes.
+What was hidden: a statement about every group of order $pq$, with no group given, was turned by the move into a question about homomorphisms from $C_p$ to $\operatorname{Aut}(C_q)$, a group of order $q - 1$. Answering that question is a different step ([[tech.classify-actions-up-to-equivalence]]), and it is where [[grp.sylow.order-pq]] finishes.
 
-<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-order-twelve check=script -->
+<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-order-twelve check=attacked,script -->
 **Groups of order $12$: which piece is normal depends on the group.** *Serves* [[grp.classification.order-12]].
 
 Let $|G| = 12$. A Sylow $3$-subgroup has order $3$ and a Sylow $2$-subgroup order $4$; whichever two are chosen, their orders are coprime and multiply to $12$, so they meet only in $e$ and fill $G$. The move therefore needs only one of them to be normal, and [[grp.classification.order-12-normal-sylow]] supplies one: either the subgroup of order $3$ is unique, hence normal, or the Sylow $2$-subgroup is unique, hence normal, and isomorphic to $V_4$. So every group of order $12$ is
@@ -184,7 +184,7 @@ Here $\mathrm{Dic}_3 = \langle a, b \mid a^6,\ b^2 = a^3,\ b a b^{-1} = a^{-1} \
 
 What was hidden: the move is available for every group of order $12$, but the normal piece is the Sylow $3$-subgroup for four of the five groups and the Sylow $2$-subgroup for $A_4$. Knowing that *one* of the two is always normal is the theorem that makes the move possible; after it, the list of actions finishes the classification ([[grp.classification.split-data-determine-group]]).
 
-<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-all-sylows-normal check=none -->
+<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-all-sylows-normal check=attacked -->
 **A finite group whose Sylow subgroups are all normal.** *Serves* [[grp.nilpotent.finite-characterisation]], through [[grp.nilpotent.direct-product-of-sylows]] and [[grp.products.internal-product-of-many]].
 
 Let $|G| = p_1^{a_1} \cdots p_m^{a_m}$ with distinct primes $p_i$, and suppose that for each $i$ the Sylow $p_i$-subgroup $P_i$ is normal. *Then $G \cong P_1 \times \dots \times P_m$.*
@@ -195,7 +195,7 @@ What was hidden: with more than two factors, the condition to check is that each
 
 When only some Sylow subgroups are normal, the move still runs one level. In $SL_2(\mathbb{F}_3)$, of order $24$, the Sylow $2$-subgroup $Q$ is normal and isomorphic to $Q_8$, while there are four Sylow $3$-subgroups; any one of them, $C$, meets $Q$ only in $e$, and $8 \cdot 3 = 24$. So $SL_2(\mathbb{F}_3) \cong Q_8 \rtimes C_3$, and it is not a direct product of its Sylow subgroups because $C$ is not normal.
 
-<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-coprime-exponents check=none -->
+<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-coprime-exponents check=attacked -->
 **Splitting an abelian group by exponents.** *Serves* [[grp.abelian.primary-decomposition]], through [[grp.abelian.coprime-splitting]].
 
 Let $A$ be an abelian group, written multiplicatively, and let $m, n$ be coprime positive integers with $a^{mn} = e$ for every $a \in A$. Write $1 = um + vn$ with integers $u, v$. Let $A[m] = \lbrace a : a^m = e \rbrace$ and $A[n] = \lbrace a : a^n = e \rbrace$. *Then $A = A[m] \times A[n]$.*
@@ -210,7 +210,7 @@ By [[grp.products.internal-direct-product]], $A = A[m] \times A[n]$, and the two
 
 What was hidden: the two subgroups are given by equations, not by generators, and their orders were not known in advance, so nothing could be counted. The product was shown element by element, by Bézout's identity ([[tech.bezout-on-exponents]]). Splitting off one prime power at a time gives the primary decomposition. Commutativity was used twice, for "subgroup" and for "normal": in $S_3$ the elements with $x^2 = e$ are the identity and the three transpositions, four elements, which do not form a subgroup ([[grp.abelian.false-primary-parts-nonabelian]]).
 
-<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-plane-isometries check=none -->
+<!-- unit: kind=example id=tech.recognise-a-product-from-inside.eg-plane-isometries check=attacked -->
 **The isometries of the plane.** *Serves* [[grp.zoo.euclidean-plane]] and [[grp.linear.translations-normal-in-euclidean-group]].
 
 Let $E_2$ be the group of isometries of the plane $\mathbb{R}^2$, let $t_a$ be the translation $x \mapsto x + a$, let $\mathrm{Trans}_2$ be the group of translations and $O_2$ the isometries that fix the origin, which are linear ([[grp.linear.euclidean-group-decomposition]]).
@@ -227,10 +227,10 @@ What was hidden: the group is infinite, so no count is available, and the step $
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement check=script -->
+<!-- unit: kind=false-statement id=tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement check=attacked,script -->
 **False: "if $N \trianglelefteq G$, then $G \cong N \rtimes G/N$."**
 
-*The claim.* Every normal subgroup $N$ of a group $G$ has a complement: a subgroup $H$ with $N \cap H = \lbrace e \rbrace$ and $NH = G$. So $G$ is a semidirect product of $N$ by a copy of $G/N$.
+*The claim.* Every normal subgroup $N$ of a group $G$ has a complement: a subgroup $H$ with $N \cap H = \lbrace e \rbrace$ and $NH = G$. So $G$ is a semidirect product of $N$ by a copy of $G/N$. A weaker reading asks only that $G$ be isomorphic to some semidirect product $N \rtimes G/N$, by an isomorphism that need not carry $N$ onto $N$; the witnesses below refute that reading too.
 
 *Why it is tempting.* The quotient $G/N$ is a group of the right size, and in the first examples ($D_n$ and its rotations, $S_n$ and $A_n$, any group of order $pq$) a complement is there. It is also the pattern of the move: normal subgroup first, the rest second.
 
@@ -238,12 +238,14 @@ What was hidden: the group is infinite, so no count is available, and the step $
 
 A sharper witness is $Q_8$. Every subgroup of $Q_8$ is normal, there are subgroups of each order $1, 2, 4, 8$, and still no proper non-trivial subgroup has a complement: every subgroup other than $\lbrace 1 \rbrace$ contains $-1$, because it contains some $x \ne 1$, and either $x = -1$ or $x$ is one of $\pm i, \pm j, \pm k$, whose square is $-1$. For $N = \langle i \rangle$ a subgroup of the complementary order $2$ exists, namely $\lbrace \pm 1 \rbrace$, and it lies inside $N$.
 
+*The weaker reading.* Neither witness is isomorphic to any semidirect product of $N$ by $G/N$. For $C_4$: the only automorphism of $C_2$ is the identity, so the only semidirect product $C_2 \rtimes C_2$ is $C_2 \times C_2$, in which every element has order at most $2$, while $C_4$ has an element of order $4$. For $Q_8$ and $N = \langle i \rangle$ (and likewise $\langle j \rangle$, $\langle k \rangle$): $G/N$ has order $2$, and $\operatorname{Aut}(C_4)$ consists of the identity and inversion ([[grp.homs.aut-of-cyclic]]), so $C_4 \rtimes C_2$ is $C_4 \times C_2$, which is abelian, or $D_4$, which has five elements of order $2$; $Q_8$ is not abelian and has only one element of order $2$. For $N = \langle -1 \rangle$: $G/N$ has order $4$ and the square of every element of $Q_8$ lies in $N$, so $G/N \cong V_4$; as $\operatorname{Aut}(C_2)$ is trivial, $C_2 \rtimes V_4 = C_2 \times V_4$, which is abelian.
+
 *The step that breaks.* The move needs a *subgroup* $H$ that maps isomorphically onto $G/N$. The quotient is a group of cosets, and nothing guarantees a subgroup that meets each coset once. In $C_4$, both elements of the non-trivial coset $c N = \lbrace c, c^3 \rbrace$ have order $4$, so any subgroup containing one of them contains $N$. What survives: if $|N|$ and $|G/N|$ are coprime, a complement does exist ([[grp.solvable.schur-zassenhaus]]); this is why the instances of order $pq$ and $12$ never met the difficulty. When the orders are not coprime, whether a complement exists is the question of whether the extension splits ([[grp.products.complement]], [[grp.products.false-cyclic-quotient-splits]]).
 
-<!-- unit: kind=false-statement id=tech.recognise-a-product-from-inside.false-one-factor-must-be-normal check=script -->
-**False: "if $H \cap K = \lbrace e \rbrace$ and $HK = G$, then $G$ is a semidirect product of one of them by the other."**
+<!-- unit: kind=false-statement id=tech.recognise-a-product-from-inside.false-one-factor-must-be-normal check=attacked,script -->
+**False: "if $H \cap K = \lbrace e \rbrace$ and $HK = G$, then $H$ or $K$ is normal in $G$."**
 
-*The claim.* If two subgroups $H$ and $K$ of a group $G$ meet only in $e$ and every element of $G$ is a product $hk$, then $H$ or $K$ is normal in $G$, so that $G \cong H \rtimes K$ or $G \cong K \rtimes H$.
+*The claim.* If two subgroups $H$ and $K$ of a group $G$ meet only in $e$ and every element of $G$ is a product $hk$, then $H$ or $K$ is normal in $G$, so that $G$ is the internal semidirect product of one of them by the other.
 
 *Why it is tempting.* The condition looks like the move with the word "normal" left implicit, and in every group of order less than $16$ it holds. In a finite group, a pair of subgroups of coprime orders whose orders multiply to $|G|$ always meets only in $e$ and fills $G$, so it is easy to stop checking there.
 
@@ -255,13 +257,15 @@ Both are subgroups isomorphic to $V_4$: their elements have order at most $2$, a
 
 $$(e, r)(e, s)(e, r)^{-1} = (e, r^2 s) \notin H, \qquad (e, r)(e, rs)(e, r)^{-1} = (e, r^3 s) \notin K .$$
 
+*A stronger reading needs another witness.* Read as a claim about isomorphism type, "$G \cong H \rtimes K$ or $G \cong K \rtimes H$ for some action", the claim is not refuted by $C_2 \times D_4$. There $N = \lbrace (e, e),\ (e, r^2),\ (e, s),\ (e, r^2 s) \rbrace = \lbrace e \rbrace \times \langle r^2, s \rangle$ is normal, because $\langle r^2, s \rangle$ has index $2$ in $D_4$; it is isomorphic to $V_4$, as its elements have order at most $2$; and it meets $K$ only in $(e, e)$, because the elements of $K$ with first coordinate $e$ are $(e, e)$ and $(e, rs)$, and $rs \notin \langle r^2, s \rangle$. So $|NK| = 16$, $C_2 \times D_4 = N \rtimes K$, and transporting the action along an isomorphism $N \cong H$ makes $C_2 \times D_4$ isomorphic to a semidirect product $H \rtimes K$. The witness in $S_4$ below refutes the stronger reading as well. The minimality argument that follows concerns the claim as stated, that $H$ or $K$ is normal.
+
 *Why no smaller group is a witness.* Neither $H$ nor $K$ may be $\lbrace e \rbrace$ or have index $2$, since such a subgroup is normal; so $|H|, |K| \ge 3$ and $|G| = |H| \cdot |K| \ge 9$. Below $16$ that leaves the orders $9 = 3 \cdot 3$, $12 = 3 \cdot 4$ and $15 = 3 \cdot 5$. Groups of order $9$ and $15$ are abelian ([[grp.pgroups.order-p-squared]], [[grp.sylow.order-pq]]), so every subgroup is normal. In a group of order $12$ the two subgroups have orders $3$ and $4$, and by [[grp.classification.order-12-normal-sylow]] either the subgroup of order $3$ is the only one of its order or the subgroup of order $4$ is; in either case one of $H$ and $K$ is normal.
 
-A witness in which $G$ is not a semidirect product of groups of those types at all: in $S_4$ let $H$ be the stabiliser of $4$, isomorphic to $S_3$, and $K = \langle (1\,2\,3\,4) \rangle \cong C_4$. Every non-identity power of $(1\,2\,3\,4)$ moves $4$, so $H \cap K = \lbrace e \rbrace$, and $6 \cdot 4 = 24$. But the normal subgroups of $S_4$ have orders $1, 4, 12$ and $24$, and the one of order $4$ is $V$, which is not cyclic; so $S_4$ has no normal subgroup isomorphic to $S_3$ or to $C_4$.
+A witness for the stronger reading, in which $G$ is not isomorphic to any semidirect product of a group of one of the two types by a group of the other: in $S_4$ let $H$ be the stabiliser of $4$, isomorphic to $S_3$, and $K = \langle (1\,2\,3\,4) \rangle \cong C_4$. Every non-identity power of $(1\,2\,3\,4)$ moves $4$, so $H \cap K = \lbrace e \rbrace$, and $6 \cdot 4 = 24$. But the normal subgroups of $S_4$ have orders $1, 4, 12$ and $24$, and the one of order $4$ is $V$, which is not cyclic; so $S_4$ has no normal subgroup isomorphic to $S_3$ or to $C_4$.
 
 *The step that breaks.* Without a normal factor, the product of $hk$ and $h'k'$ cannot be rewritten as $(h \cdot k h' k^{-1}) (k k')$ with the middle term in $H$, so the multiplication of $G$ is not determined by $H$, $K$ and an action. A group that is $HK$ with $H \cap K = \lbrace e \rbrace$ is said to have an *exact factorisation*; it is a weaker structure than a semidirect product.
 
-<!-- unit: kind=false-statement id=tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement check=none -->
+<!-- unit: kind=false-statement id=tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement check=attacked -->
 **False: "if $N \trianglelefteq G$ and $H \le G$ meets $N$ only in $e$ and is isomorphic to $G/N$, then $NH = G$."**
 
 *The claim.* To find a complement it is enough to find a subgroup that meets $N$ only in $e$ and is isomorphic to the quotient.
@@ -290,7 +294,7 @@ A witness in which $G$ is not a semidirect product of groups of those types at a
 
 Fifteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** The units modulo $20$ form a group $U$ of order $8$ under multiplication. Write $U$ as a direct product of cyclic groups, and decide whether $U$ is cyclic.
 
 <details>
@@ -310,7 +314,7 @@ It is not cyclic: in $C_4 \times C_2$ the order of an element is the least commo
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false?
 
 (a) $S_4$ is the internal direct product of $A_4$ and some subgroup of order $2$.
@@ -328,13 +332,13 @@ It is not cyclic: in $C_4 \times C_2$ the order of an element is the least commo
 
 (b) If $\theta \colon A_4 \times C_2 \to S_4$ were an isomorphism, then $\theta(\lbrace e \rbrace \times C_2)$ would be a normal subgroup of order $2$ of $S_4$ ([[grp.products.internal-direct-product]], part 2), which (a) has excluded. Equivalently: $A_4 \times C_2$ has a non-trivial centre, containing $\lbrace e \rbrace \times C_2$, and $S_4$ does not.
 
-**Techniques.** [[tech.recognise-a-product-from-inside]] for (a); for (b), [[tech.distinguish-by-an-invariant]] (the centre).
+**Techniques.** For (a), [[tech.recognise-a-product-from-inside]] only frames the question: it supplies the complement and says that the product is direct exactly when the complement is normal. What decides both parts is the centre: a normal subgroup of order $2$ is central, and the centre of $S_4$ is trivial. For (b) that is [[tech.distinguish-by-an-invariant]].
 
 **Where else.** [[grp.products.false-sn-is-an-times-c2]]; [[grp.products.sn-indecomposable]]; [[grp.linear.false-tetrahedron-symmetry-is-a4-times-c2]], where the full symmetry group of a regular tetrahedron is $S_4$ and not $A_4 \times C_2$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.03 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.03 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 3.** Show that every group of order $99$ is abelian, and that there are exactly two groups of order $99$ up to isomorphism.
 
 <details>
@@ -352,7 +356,7 @@ There are two groups of order $9$, $C_9$ and $C_3 \times C_3$ ([[grp.classificat
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? A group of order $8$ that has exactly one element of order $2$ is a semidirect product $N \rtimes H$ of two of its subgroups $N$ and $H$, neither of them $\lbrace e \rbrace$.
 
 <details>
@@ -370,7 +374,7 @@ Let $z$ be the only element of order $2$. Let $K$ be any subgroup other than $\l
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.05 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.05 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Find a subgroup of $S_5$ of order $20$, or show that there is none.
 
 <details>
@@ -390,7 +394,7 @@ Afterwards the move identifies the group: inside $C \langle h \rangle$, $C$ is n
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.06 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.06 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 6.** Let $B$ be the group of invertible upper triangular $2 \times 2$ matrices over the field $\mathbb{F}_5$, and let $F_{20}$ be the group of maps $x \mapsto px + t$ of $\mathbb{F}_5$ with $p \ne 0$. Show that $B \cong C_4 \times F_{20}$.
 
 <details>
@@ -414,7 +418,7 @@ The group $B$ consists of the matrices $\begin{pmatrix} p & t \\ 0 & q \end{pmat
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.07 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.07 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 7.** How many groups of order $63$ are there, up to isomorphism?
 
 <details>
@@ -422,9 +426,9 @@ The group $B$ consists of the matrices $\begin{pmatrix} p & t \\ 0 & q \end{pmat
 
 *How the choice could be made.* The first step is to write every group of order $63$ as a product of known pieces, which the move does once Sylow counting supplies a normal subgroup. But the question is "how many", and the move alone cannot count: the decisive step is to list the actions of the complement and to decide which give the same group.
 
-**Answer.** Four: $C_{63}$, $C_3 \times C_{21}$, $C_7 \rtimes C_9$ and $C_3 \times (C_7 \rtimes C_3)$, where in each semidirect product a generator of the acting group acts on $C_7$ as $x \mapsto x^2$.
+**Answer.** Four: $C_{63}$, $C_3 \times C_{21}$, $C_7 \rtimes C_9$ and $C_3 \times (C_7 \rtimes C_3)$, where in each semidirect product a generator of the acting group acts on $C_7$, written additively as $\mathbb{Z}/7$ throughout this solution, as $x \mapsto 2x$.
 
-*Splitting.* Let $|G| = 63 = 3^2 \cdot 7$. The number $n_7$ divides $9$ and is $\equiv 1 \pmod 7$; of $1, 3, 9$ only $1$ qualifies. So the Sylow $7$-subgroup $N \cong C_7$ is normal. A Sylow $3$-subgroup $P$ has order $9$, meets $N$ only in $e$ and $7 \cdot 9 = 63$, so $G \cong C_7 \rtimes P$, with $P \cong C_9$ or $C_3 \times C_3$ ([[grp.classification.eg-order-9]]), acting through a homomorphism $\varphi \colon P \to \operatorname{Aut}(C_7)$. Here $\operatorname{Aut}(C_7) \cong (\mathbb{Z}/7)^\ast$ is cyclic of order $6$ ([[grp.homs.aut-of-cyclic]]), and its elements of order dividing $3$ are the multiplications by $1, 2, 4$.
+*Splitting.* Let $|G| = 63 = 3^2 \cdot 7$. The number $n_7$ divides $9$ and is $\equiv 1 \pmod 7$; of $1, 3, 9$ only $1$ qualifies. So the Sylow $7$-subgroup $N \cong C_7$ is normal. A Sylow $3$-subgroup $P$ has order $9$, meets $N$ only in $e$ and $7 \cdot 9 = 63$, so $G \cong C_7 \rtimes P$, with $P \cong C_9$ or $C_3 \times C_3$ ([[grp.classification.eg-order-9]]), acting through a homomorphism $\varphi \colon P \to \operatorname{Aut}(C_7)$. Here $\operatorname{Aut}(C_7) \cong (\mathbb{Z}/7)^\ast$ has order $6$ ([[grp.homs.aut-of-cyclic]]), and its elements of order dividing $3$ are the multiplications by $1, 2, 4$.
 
 *$P = C_9 = \langle b \rangle$.* $\varphi(b)$ has order dividing $9$ and $6$, so dividing $3$: it is multiplication by $1$, $2$ or $4$. Multiplication by $1$ gives $C_7 \times C_9 \cong C_{63}$. The other two give isomorphic groups: if $b$ acts by $x \mapsto 4x$, then $b^2$, another generator of $C_9$, acts by $x \mapsto 16x = 2x$. So with $P$ cyclic there are two groups.
 
@@ -444,7 +448,7 @@ So $G \cong L \times (N \rtimes \langle b \rangle) \cong C_3 \times (C_7 \rtimes
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** Let $G$ be a group with derived subgroup $G'$, and let $N$ be a normal subgroup of $G$ with $N \cap G' = \lbrace e \rbrace$. Show that $N$ lies in the centre of $G$.
 
 <details>
@@ -460,21 +464,23 @@ Let $n \in N$ and $g \in G$, and put $c = n g n^{-1} g^{-1}$. Bracketed as $n \c
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.09 form=compute marking=rule level=2 check=script -->
-**Exercise 9.** Find, up to isomorphism, every group $G$ that has normal subgroups $M$ and $N$ with $M \cap N = \lbrace e \rbrace$ and $G/M \cong G/N \cong C_2$.
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.09 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 9.** Find, up to isomorphism, every group $G$ that has normal subgroups $M$ and $N$ with $M \cap N = \lbrace e \rbrace$ and $G/M \cong G/N \cong C_4$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* Two normal subgroups meeting only in $e$ look like the cue for the move, but nothing says that $MN = G$, and in fact $M = N$ is not excluded. The information given is about quotients, so map $G$ into the product of the two quotients.
+*How the choice could be made.* Two normal subgroups meeting only in $e$ look like the cue for the move, but the data are about the two quotients, not about $MN$. The move can be made to serve after a case split. By the second isomorphism theorem $MN/M \cong N/(M \cap N) = N$, a subgroup of $G/M \cong C_4$, and $|G| = 4|M| = 4|N|$; so $|N|$ is $1$, $2$ or $4$. If $|N| = 1$ then $G \cong G/N \cong C_4$. If $|N| = 4$ then $|MN| = 16 = |G|$, so $MN = G$, and the move gives $G \cong M \times N \cong C_4 \times C_4$, since $M \cong MN/N = G/N$. If $|N| = 2$, the move does not apply, and another argument is needed: a normal subgroup of order $2$ is central, so $M$ and $N$ are two different central subgroups of order $2$, $|Z(G)| \ge 4$, $G/Z(G)$ has order at most $2$ and is cyclic, so $G$ is abelian of order $8$; it has a quotient $C_4$, so it is not $C_2 \times C_2 \times C_2$, and two subgroups of order $2$, so it is not $C_8$; hence $G \cong C_4 \times C_2$. A map into the product of the two quotients uses exactly what is given, needs nothing to fill the group, and gives at once, with no cases, that $G$ is abelian and that $|G|$ divides $16$; that is the reason to prefer it.
 
-**Answer.** $C_2$ and $C_2 \times C_2$.
+**Answer.** $C_4$, $C_4 \times C_2$ and $C_4 \times C_4$.
 
-The map $g \mapsto (gM, gN)$ from $G$ to $G/M \times G/N \cong C_2 \times C_2$ is a homomorphism, since each component is a quotient map, and its kernel is $M \cap N = \lbrace e \rbrace$. So $G$ is isomorphic to a subgroup of $C_2 \times C_2$. Since $G/M \cong C_2$, $G$ has at least $2$ elements, so $G$ is isomorphic to $C_2$ or to $C_2 \times C_2$.
+*An embedding.* The map $\theta \colon g \mapsto (gM, gN)$ from $G$ to $G/M \times G/N \cong C_4 \times C_4$ is a homomorphism, since each component is a quotient map, and its kernel is $M \cap N = \lbrace e \rbrace$. So $G$ is isomorphic to its image, a subgroup of $C_4 \times C_4$. Hence $G$ is abelian, $|G|$ divides $16$, and every element of $G$ has order dividing $4$.
 
-Both occur. For $G = C_2$, take $M = N = \lbrace e \rbrace$. For $G = C_2 \times C_2$, take for $M$ and $N$ two different subgroups of order $2$; each quotient has order $2$.
+*The possible groups.* Let $g \in G$ map to a generator of $G/M$. The order of $gM$ divides the order of $g$, so $g$ has order $4$, and $|G| \ge 4$. If $|G| = 4$, then $G = \langle g \rangle \cong C_4$. If $|G| = 16$, then $\theta$ is onto and $G \cong C_4 \times C_4$. If $|G| = 8$: an abelian group of order $8$ is $C_8$, $C_4 \times C_2$ or $C_2 \times C_2 \times C_2$ ([[grp.abelian.finite-structure]]); the first has an element of order $8$ and the last has none of order $4$, so $G \cong C_4 \times C_2$.
 
-In the first case $MN \ne G$, so the move could not have been applied.
+*All three occur.* For $G = C_4$ take $M = N = \lbrace e \rbrace$. For $G = C_4 \times C_4$ take $M = C_4 \times \lbrace 0 \rbrace$ and $N = \lbrace 0 \rbrace \times C_4$, written additively. For $G = C_4 \times C_2$, written additively, take $M = \langle (0, 1) \rangle$ and $N = \langle (2, 1) \rangle$. They meet only in $(0, 0)$. Each quotient has order $4$, and $(1, 0)$ has order $4$ in each, because $2 \cdot (1, 0) = (2, 0)$ lies in neither $M$ nor $N$; so both quotients are cyclic of order $4$.
+
+*Where the move stands.* In $C_4 \times C_4$ the two subgroups fill the group and the move applies. In $C_4 \times C_2$ the hypotheses hold but $M + N = \lbrace (0, 0), (0, 1), (2, 1), (2, 0) \rbrace$ has order $4$, not $8$, so the move does not apply. The move settles one of the three cases of the case split above; the map by components covers every case at once.
 
 **Techniques.** [[tech.map-into-a-product-by-components]].
 
@@ -482,7 +488,7 @@ In the first case $MN \ne G$, so the move could not have been applied.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.10 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.10 form=prove marking=judged level=3 check=attacked -->
 **Exercise 10.** Let $A$ be a finite abelian group which, for every prime $p$, has at most one subgroup of order $p$. Show that $A$ is cyclic.
 
 <details>
@@ -496,13 +502,13 @@ In the first case $MN \ne G$, so the move could not have been applied.
 
 *Reassembling.* A direct product of cyclic groups of pairwise coprime orders is cyclic ([[grp.products.crt]], applied one factor at a time). So $A$ is cyclic.
 
-**Techniques.** [[tech.argue-one-prime-at-a-time]]; the splitting is [[tech.recognise-a-product-from-inside]], already packaged in the primary decomposition.
+**Techniques.** [[tech.argue-one-prime-at-a-time]]. The splitting into primary parts is quoted from [[grp.abelian.primary-decomposition]], whose proof makes the move of this lesson ([[tech.recognise-a-product-from-inside.eg-coprime-exponents]]); this solution does not make it.
 
 **Where else.** [[grp.abelian.finite-subgroup-of-field-cyclic]], where this exercise shows that a finite subgroup of the multiplicative group of a field is cyclic, since $x^p = 1$ has at most $p$ solutions in a field; [[grp.pgroups.unique-subgroup-of-order-p]], the non-abelian case; [[grp.abelian.converse-of-lagrange]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.11 form=find-flaw marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.11 form=find-flaw marking=rule level=1 check=attacked,script -->
 **Exercise 11.** The following argument claims that $A_4$ is isomorphic to $V_4 \times C_3$. Exactly one step is wrong. Which one, and why?
 
 1. $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ is a normal subgroup of $A_4$.
@@ -526,7 +532,7 @@ Steps 1 to 4 give $A_4 = V \rtimes H$, a semidirect product. It is direct only i
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.12 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.12 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 12.** The following proof, with one step missing, shows that a finite group $G$ all of whose Sylow subgroups are normal is the direct product of them. Supply the missing step, with its reason.
 
 1. Let $|G| = p_1^{a_1} \cdots p_m^{a_m}$ with distinct primes $p_i$ and all $a_i \ge 1$, and let $P_i$ be the Sylow $p_i$-subgroup, which is normal by hypothesis.
@@ -550,15 +556,17 @@ Reason. For any subgroups $X, Y$ of a finite group, $|X| \cdot |Y| = |XY| \cdot 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be the group of isometries $f$ of the plane with $f(\mathbb{Z}^2) = \mathbb{Z}^2$, the symmetries of the square lattice. Show that every element of $G$ is $x \mapsto Ax + v$ with $v \in \mathbb{Z}^2$ and $A$ one of eight matrices, and decide whether $G$ is isomorphic to $\mathbb{Z}^2 \times D_4$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The group is a group of isometries, and in the full group of isometries the translations form a normal subgroup with the isometries fixing the origin as a complement. The question is whether that splitting survives the restriction to the lattice, and then whether the product could be direct.
+*How the choice could be made.* The group is a group of isometries, and in the full group of isometries the translations form a normal subgroup with the isometries fixing the origin as a complement. The question is whether that splitting survives the restriction to the lattice, and then, since an abstract isomorphism is asked about, an invariant that tells $\mathbb{Z}^2 \rtimes D_4$ from $\mathbb{Z}^2 \times D_4$.
 
 **Answer.** $G = T \rtimes D$, where $T$ is the group of translations by vectors of $\mathbb{Z}^2$ and $D$ is the group of the eight symmetries of a square centred at the origin; $G$ is not isomorphic to $\mathbb{Z}^2 \times D_4$, because its centre is trivial.
+
+*Notation.* For $v \in \mathbb{R}^2$ write $t_v$ for the translation $x \mapsto x + v$; write $e_1 = (1, 0)$ and $e_2 = (0, 1)$ for the standard basis vectors; and write a $2 \times 2$ matrix $A$ also for the linear map $x \mapsto Ax$.
 
 *The elements.* Let $f \in G$. By [[grp.linear.euclidean-group-decomposition]], $f(x) = Ax + v$ with $A$ orthogonal and $v = f(0)$; since $0 \in \mathbb{Z}^2$, $v \in \mathbb{Z}^2$. Then $x \mapsto Ax = f(x) - v$ also maps $\mathbb{Z}^2$ onto itself, so the columns $A e_1$ and $A e_2$ are vectors of $\mathbb{Z}^2$ of length $1$, that is, among $\pm e_1, \pm e_2$; and they are orthogonal. That gives $4 \cdot 2 = 8$ matrices, the signed permutation matrices, which are the symmetries of the square with vertices $(\pm 1, \pm 1)$; they form a group $D \cong D_4$. Conversely every $x \mapsto Ax + v$ with $A \in D$ and $v \in \mathbb{Z}^2$ maps $\mathbb{Z}^2$ onto itself, so lies in $G$.
 
@@ -572,7 +580,7 @@ Reason. For any subgroups $X, Y$ of a finite group, $|X| \cdot |Y| = |XY| \cdot 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.14 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.14 form=explore marking=judged level=3 check=attacked -->
 **Exercise 14.** For which $n \ge 3$ is $D_n$ the internal direct product of two subgroups, neither of them trivial? For which $n$ is it a semidirect product of two such subgroups? Experiment with small $n$, state a conjecture and prove it.
 
 <details>
@@ -592,7 +600,7 @@ Reason. For any subgroups $X, Y$ of a finite group, $|X| \cdot |Y| = |XY| \cdot 
 
 Conversely let $n = 2m$ with $m$ odd. $A = \langle r^m \rangle$ is central, hence normal; $B = \langle r^2, s \rangle$ has index $2$, hence is normal, and it is the dihedral group of the $m$-gon formed by alternate vertices, so $B \cong D_m$ (for $m \ge 3$). The rotations in $B$ are the even powers of $r$, and $r^m$ with $m$ odd is not one of them, so $A \cap B = \lbrace e \rbrace$; $2 \cdot 2m = 4m = |D_n|$. So $D_n = A \times B \cong C_2 \times D_m$.
 
-*What else a reader might find.* The obstruction for $n \equiv 0 \pmod 4$ is the centre: every normal subgroup of index $2$ contains $r^{n/2}$, and $r^{n/2}$ is the only candidate for a direct factor of order $2$. A reader may also find many semidirect splittings besides $\langle r \rangle \rtimes \langle s \rangle$: whenever $n = de$ with $\gcd(d, e) = 1$ and $e \ge 3$, the normal subgroup $\langle r^e \rangle$ of order $d$ and the subgroup $\langle r^d, s \rangle \cong D_e$ of order $2e$ have coprime orders multiplying to $2n$, so $D_n \cong C_d \rtimes D_e$; for instance $D_{15} = \langle r^3 \rangle \rtimes \langle r^5, s \rangle \cong C_5 \rtimes D_3$.
+*What else a reader might find.* The obstruction for $n \equiv 0 \pmod 4$ is the centre: every normal subgroup of index $2$ contains $r^{n/2}$, and $r^{n/2}$ is the only candidate for a direct factor of order $2$. A reader may also find many semidirect splittings besides $\langle r \rangle \rtimes \langle s \rangle$: whenever $n = de$ with $d \ge 2$, $e \ge 3$ and $\gcd(d, e) = 1$, take the normal subgroup $N = \langle r^e \rangle$, of order $d$, and $H = \langle r^d, s \rangle \cong D_e$, of order $2e$. Their orders need not be coprime (both are even when $d$ is even), so the intersection is argued directly. $N$ consists of rotations, and the rotations in $H$ are the powers of $r^d$; so an element of $N \cap H$ lies in $\langle r^e \rangle \cap \langle r^d \rangle$, whose order divides both $d$ and $e$ by Lagrange's theorem, and is therefore $1$. Then $|NH| = d \cdot 2e = 2n$, so $D_n = N \rtimes H \cong C_d \rtimes D_e$. For instance $D_{15} = \langle r^3 \rangle \rtimes \langle r^5, s \rangle \cong C_5 \rtimes D_3$, and $D_{12} = \langle r^3 \rangle \rtimes \langle r^4, s \rangle \cong C_4 \rtimes D_3$, where the orders $4$ and $6$ are not coprime.
 
 **Techniques.** [[tech.recognise-a-product-from-inside]], applied to each pair from a list of the normal subgroups.
 
@@ -600,7 +608,7 @@ Conversely let $n = 2m$ with $m$ odd. $A = \langle r^m \rangle$ is central, henc
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.recognise-a-product-from-inside.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.** (a) Let $f \colon G \to \mathbb{Z}$ be a surjective homomorphism, and $K$ its kernel. Show that $G \cong K \rtimes \mathbb{Z}$.
 
 (b) Is it true that whenever $f \colon G \to C_2$ is a surjective homomorphism with kernel $K$, $G \cong K \rtimes C_2$?
@@ -612,7 +620,7 @@ Conversely let $n = 2m$ with $m$ odd. $A = \langle r^m \rangle$ is central, henc
 
 (a) Choose $g \in G$ with $f(g) = 1$, and let $\sigma \colon \mathbb{Z} \to G$, $\sigma(k) = g^k$, a homomorphism with $f \sigma(k) = k$. Its image $H = \langle g \rangle$ satisfies: $H \cap K = \lbrace e \rbrace$, since $f(g^k) = k$ is $0$ only for $k = 0$; and $KH = G$, since every $x \in G$ is $(x g^{-f(x)}) \cdot g^{f(x)}$ with $f(x g^{-f(x)}) = 0$. $K$ is normal as a kernel, and $\sigma$ is an isomorphism $\mathbb{Z} \to H$. So $G = K \rtimes H \cong K \rtimes \mathbb{Z}$.
 
-(b) No. Take $G = C_4 = \langle c \rangle$ and $f(c^k) = k \bmod 2$, with kernel $K = \langle c^2 \rangle$. A complement would be a subgroup of order $2$ other than $K$, but $c^2$ is the only element of order $2$. In the language of sections: the elements mapping to the generator of $C_2$ are $c$ and $c^3$, both of order $4$, so neither satisfies the relation $x^2 = e$ of $C_2$.
+(b) No. Take $G = C_4 = \langle c \rangle$ and $f(c^k) = k \bmod 2$, with kernel $K = \langle c^2 \rangle$. A complement would be a subgroup of order $2$ other than $K$, but $c^2$ is the only element of order $2$. In the language of sections: the elements mapping to the generator of $C_2$ are $c$ and $c^3$, both of order $4$, so neither satisfies the relation $x^2 = e$ of $C_2$. Nor is $C_4$ isomorphic to $K \rtimes C_2$ by some other map: $K \cong C_2$, whose only automorphism is the identity, so the only semidirect product $C_2 \rtimes C_2$ is $C_2 \times C_2$, in which every element has order at most $2$; it is not cyclic.
 
 **Techniques.** [[tech.split-with-a-section]]: lift the generator; in (a) nothing has to be checked, in (b) the relation cannot be satisfied. The last step of (a) is [[tech.recognise-a-product-from-inside]].
 
@@ -630,16 +638,38 @@ The move is [[tech.recognise-a-product-from-inside]] in the registry. Places whe
 - **Abelian and nilpotent groups.** [[grp.abelian.coprime-splitting]] and [[grp.abelian.primary-decomposition]]; [[grp.nilpotent.direct-product-of-sylows]] and [[grp.nilpotent.finite-characterisation]].
 - **Geometry.** [[grp.zoo.euclidean-plane]], [[grp.linear.translations-normal-in-euclidean-group]] and [[grp.products.euclidean-group]]: the translations by the isometries fixing a point.
 - **Where it is refused.** [[grp.products.q8-is-no-product]], [[grp.products.sn-indecomposable]], [[grp.products.false-one-normal-suffices]], [[grp.linear.false-euclidean-group-is-a-direct-product]].
-- **In this lesson.** Problems 1 to 3; the six worked instances; Exercises 1, 2, 3, 6, 11, 12, 13 and 14 turn on it, and Exercises 5, 7, 10 and 15 use it for one step after another technique has done the main work.
+- **In this lesson.** Problems 1 to 3; the six worked instances; Exercises 1, 3, 6, 11, 12, 13 and 14 turn on it; Exercises 5, 7 and 15 use it for one step after another technique has done the main work; in Exercise 2 it only frames part (a); Exercise 10 quotes a theorem whose proof makes it; Exercise 9 is a case where its hypotheses look present but it covers only one of the three cases.
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not been attacked: no second agent has re-derived its arguments, and the front matter records no objections for that reason. No unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson has been written, scripted and attacked twice. In round 1 the attacker examined every unit; in round 2 a second attacker examined the units changed in round 1 and the units that had an error or a gap. Every objection of both rounds is resolved (fixed or answered); none is open and no unit is disputed. Every unit is marked `attacked`, including [[x.tech.recognise-a-product-from-inside.09]], whose round-1 replacement the second attacker examined. Units whose concrete claims are all asserted by the script are marked `script` as well. The round-2 fixes have not been attacked again. Nothing here has been read by a mathematician.
 
-**Script.** `checks/recognise-a-product-from-inside.py` runs in a few seconds and prints one line for each unit it checks. It builds each finite group concretely (permutations, pairs with a twisted multiplication, matrices over $\mathbb{F}_3$, $\mathbb{F}_5$ and $\mathbb{F}_7$, residues), and finds subgroups, normality, intersections, product sets, centres and element orders by brute force.
+**Attack, round 1 (2026-12-05).** A second agent, given only the lesson file, examined every unit. It read the lesson before solving, so its attempt at the problems and exercises was not fully blind, but it re-derived every argument line by line and checked its computations with its own brute-force scripts. It found sound: Problems 1 to 3; [[tech.recognise-a-product-from-inside.eg-hexagon]], [[tech.recognise-a-product-from-inside.eg-order-twelve]], [[tech.recognise-a-product-from-inside.eg-all-sylows-normal]], [[tech.recognise-a-product-from-inside.eg-order-pq]], [[tech.recognise-a-product-from-inside.eg-coprime-exponents]] and [[tech.recognise-a-product-from-inside.eg-plane-isometries]]; [[tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement]] and the witness in $S_4$; all six comparisons under "Near techniques"; Exercises 1, 3 to 8 and 11 to 13, the main theorem of Exercise 14 and part (a) of Exercise 15; and every citation resolved. It raised eleven objections.
 
-**Units marked `script`.** Every concrete claim in the unit is asserted: [[tech.recognise-a-product-from-inside.eg-hexagon]] (the three splittings of $D_6$, which are direct and which not); [[tech.recognise-a-product-from-inside.eg-order-twelve]] (for each of the five groups of order $12$, the numbers $n_3$ and $n_2$, the complement named in the table and whether it is normal); [[tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement]] (no complement in $C_4$; in $Q_8$ every non-trivial subgroup contains $-1$ and no proper non-trivial subgroup has a complement); [[tech.recognise-a-product-from-inside.false-one-factor-must-be-normal]] (the subgroups $H$ and $K$ of $C_2 \times D_4$, the pair in $S_4$ and the orders of the normal subgroups of $S_4$, and that none of the five groups of order $12$ has a pair of non-normal subgroups meeting only in the identity and filling the group); Exercises 1, 2, 3, 4, 5, 6, 7, 9 and 11. For Exercise 3 the script asserts the Sylow arithmetic and that the two groups named are not isomorphic. For Exercise 4 it checks all five groups of order $8$. For Exercise 7 it builds the semidirect products $C_7 \rtimes C_9$ and $C_7 \rtimes (C_3 \times C_3)$ for every action, finds by brute force an isomorphism between any two built from non-trivial actions of the same group, and asserts the invariants that separate the four answers. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims for finite groups are asserted as well (Problem 1, the Sylow arithmetic of Problem 2, the subgroup of order $8$ of $S_4$, the two actions of $C_4$ on $C_3$, the subgroups of $C_2^3$), and the matrix identities of Problem 3 are checked over $\mathbb{F}_5$ and $\mathbb{F}_7$.
+1. *error*, the cue (not a unit). The bullet "the only subgroup of its order (..., the elements of order dividing $m$ in an abelian group)" is false: in $C_2 \times C_4$ the elements with $a^2 = e$ form a subgroup of order $4$, and there are three subgroups of order $4$. **Fixed** as proposed: the elements of order dividing $m$ now appear under the kernel bullet, as the kernel of $a \mapsto a^m$. The script asserts the counterexample.
+2. *error*, [[x.tech.recognise-a-product-from-inside.14]], "What else a reader might find". The conclusion $D_n \cong C_d \rtimes D_e$ was right but the reason was wrong: $\langle r^e \rangle$ and $\langle r^d, s \rangle$ have orders $d$ and $2e$, which are not coprime when $d$ is even ($D_{12}$, $d = 4$, $e = 3$: orders $4$ and $6$). **Fixed**: the paragraph now argues the intersection directly (an element of both is a rotation, so lies in $\langle r^e \rangle \cap \langle r^d \rangle$, whose order divides the coprime numbers $d$ and $e$), then counts $2n$, requires $d \ge 2$, and gives $D_{12}$ as an instance with orders not coprime. The script now checks every such splitting for $n \le 16$ and asserts the $D_{12}$ case by name.
+3. *unclear, close to error*, the move (not a unit). "The product is direct, $G \cong N \times H$, exactly when $H$ is normal as well" is false if $\cong$ is read as abstract isomorphism: in $S_3 \times S_3$ with $N = S_3 \times \lbrace e \rbrace$ and $H$ the diagonal, $H$ is not normal and yet $G \cong N \times H$. **Fixed**: the sentence now says that $G$ is the internal direct product, that is, $(n, h) \mapsto nh$ is an isomorphism $N \times H \to G$, exactly when $H$ is normal; it gives the $S_3 \times S_3$ example and says that ruling out an abstract isomorphism needs an invariant. The answer to the opening prompt now says "internal direct product" too. The script asserts the example.
+4. *unclear*, [[tech.recognise-a-product-from-inside.false-one-factor-must-be-normal]]. The title ("$G$ is a semidirect product of one of them by the other") and the clause "$G \cong H \rtimes K$ or $G \cong K \rtimes H$" read as claims about isomorphism type, and on that reading $C_2 \times D_4$ is not a witness: $N = \lbrace e \rbrace \times \langle r^2, s \rangle$ is normal, $K$ is a complement of it, so $G \cong V_4 \rtimes V_4 \cong H \rtimes K$. "The smallest order is $16$" holds only for the internal claim. **Fixed** as proposed: the title and the claim now say "$H$ or $K$ is normal in $G$"; a new paragraph shows that $C_2 \times D_4 = N \rtimes K$ is abstractly a semidirect product $H \rtimes K$, says that the witness in $S_4$ is what refutes the stronger reading, and says that the minimality argument concerns the claim as stated. The script asserts that $N$ is normal, isomorphic to $V_4$, and a complement of $K$.
+5. *gap*, [[tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement]]. The title claims $G \cong N \rtimes G/N$, an isomorphism type, while the witnesses show only that no internal complement exists. **Fixed** as proposed: the claim now names both readings, and a new paragraph refutes the weaker one for each witness: $C_2 \rtimes C_2 = C_2 \times C_2$ has no element of order $4$; for $Q_8$ and $N = \langle i \rangle$, $C_4 \rtimes C_2$ is $C_4 \times C_2$ (abelian) or $D_4$ (five elements of order $2$); for $N = \langle -1 \rangle$, $G/N \cong V_4$ and $C_2 \rtimes V_4 = C_2 \times V_4$ is abelian. The script asserts each of these.
+6. *gap*, [[x.tech.recognise-a-product-from-inside.15]] (b). The question asks whether $G \cong K \rtimes C_2$; the solution showed only that $K$ has no complement in $C_4$. **Fixed**: the solution adds that $\operatorname{Aut}(C_2)$ is trivial, so $C_2 \rtimes C_2 = C_2 \times C_2$, which is not cyclic. The script asserts it under the id of Exercise 15.
+7. *unclear*, [[x.tech.recognise-a-product-from-inside.09]]. The choice paragraph said that nothing gives $MN = G$, and the solution ended "in the first case $MN \ne G$, so the move could not have been applied"; but with quotients $C_2$ the move solves the exercise after a one-line case split ($M = N$ forces $G \cong C_2$; otherwise $MN$ properly contains $M$, of index $2$, so $MN = G$), so the exercise did not separate the two techniques. **Fixed** by the second remedy proposed: the quotients are now $C_4$. The answer is $C_4$, $C_4 \times C_2$ and $C_4 \times C_4$; in $C_4 \times C_2$ with $M = \langle (0, 1) \rangle$ and $N = \langle (2, 1) \rangle$ the hypotheses hold and $|MN| = 4 \ne 8$, so the move really fails, and the solution says so. The script enumerates the subgroups of $C_4 \times C_4$ that project onto both factors, finds exactly the three groups, and asserts the three witnesses and $|MN|$. This solution is new and has not been attacked.
+8. *nit*, this record (not a unit). (a) It said the script checks the conversion formula of [[tech.recognise-a-product-from-inside.eg-plane-isometries]] for the eight lattice symmetries; the script uses five orthogonal matrices there. (b) It said Exercise 12 was checked on the groups of the instance above, but no assertion named the exercise and no line was printed. (c) For [[tech.recognise-a-product-from-inside.false-one-factor-must-be-normal]], marked `script`, "no witness below order $16$" was asserted only for orders $6$, $8$ and $12$. (d) In Exercise 7 only "$L$ is central" was asserted of the second splitting. **Fixed**: (a) the description below is corrected; (b) the script now has a block for Exercise 12 that prints its own line; (c) the script now runs the search on all $28$ groups of order $1$ to $15$, and this record says that the completeness of that list is cited, not checked; (d) for each of the eight non-trivial actions and each $b \in P$ outside the kernel $L$, the script asserts that $L$ is central of order $3$, that $N \langle b \rangle$ has order $21$, is normal, meets $L$ only in $e$ and together with $L$ fills $G$, that $P \cap N \langle b \rangle = \langle b \rangle$, and that $b$ acts by $x \mapsto 2x$ or $x \mapsto 4x$.
+9. *nit*, [[x.tech.recognise-a-product-from-inside.10]] and [[x.tech.recognise-a-product-from-inside.02]] (a). Exercise 10 tagged this lesson's technique although its solution only cites [[grp.abelian.primary-decomposition]], and "Where it lives" counted it; in Exercise 2(a) the decisive fact is that the centre of $S_4$ is trivial, and the move only frames the question. **Fixed**: Exercise 10 now tags only [[tech.argue-one-prime-at-a-time]] and says the splitting is quoted, not made; Exercise 2 says that the move frames (a) and the centre decides both parts; the list "In this lesson" under "Where it lives" now says the same of both, and no longer counts Exercise 9.
+10. *nit*, [[x.tech.recognise-a-product-from-inside.13]]. The unit used $t_v$, $t_a$, $e_1$, $e_2$ without defining them. **Fixed**: a *Notation* paragraph at the start of the solution defines them, and says that a matrix also stands for its linear map.
+11. *nit*, [[x.tech.recognise-a-product-from-inside.07]]. It cited [[grp.homs.aut-of-cyclic]] for "cyclic of order $6$", but that entry gives only $\operatorname{Aut}(C_n) \cong (\mathbb{Z}/n)^\ast$, and the argument never uses cyclicity. **Fixed**: the word is dropped. For the same reason, [[tech.recognise-a-product-from-inside.eg-order-pq]] now speaks of homomorphisms from $C_p$ to $\operatorname{Aut}(C_q)$, a group of order $q - 1$, instead of to $C_{q-1}$.
 
-**Units marked `none` for which the script checks instances only.** Each of these makes a claim for all primes, all $n$, all abelian groups or an infinite group. [[tech.recognise-a-product-from-inside.eg-order-pq]]: the pairs $(p, q) = (2, 3), (2, 5), (3, 5), (3, 7), (5, 11)$. [[tech.recognise-a-product-from-inside.eg-all-sylows-normal]]: $Q_8 \times C_3$ and $D_4 \times C_3$, and the statements about $SL_2(\mathbb{F}_3)$. [[tech.recognise-a-product-from-inside.eg-coprime-exponents]]: the example in $\mathbb{Z}/12$, all splittings of $\mathbb{Z}/N$ for $N \le 60$, and the four elements of $S_3$. [[tech.recognise-a-product-from-inside.eg-plane-isometries]]: the conjugation formula for the eight lattice symmetries and a sample of vectors, and the quarter turn. [[tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement]]: the claims on a finite window of $\mathbb{Z}^2$. Exercise 12: the groups of the instance above. Exercise 13: that the integer orthogonal $2 \times 2$ matrices are the eight signed permutation matrices, the conjugation formula on a sample, and that no non-identity element of a finite window of the group is central. Exercise 14: $n = 3, \dots, 16$, by listing all pairs of normal subgroups. Exercise 15(b): $C_4$.
+**Attack, round 2 (2026-12-05).** A second attacker examined the units changed in round 1 and the units that had an error or a gap in round 1. It found no error and no gap, and confirmed that all eleven objections of round 1 are resolved. It read the whole lesson in one pass, so it saw the solution of Exercise 9 before solving it; it re-derived that solution independently and checked it by brute force with its own script. It raised five objections.
 
-**Not checked by the script.** Exercise 8 and Exercise 10, which are general arguments with no instance worth asserting, and Exercise 15(a).
+1. *unclear*, [[x.tech.recognise-a-product-from-inside.09]]. The choice paragraph argued against the move because nothing in the data gives $MN = G$; but a case split on $|N|$ solves the exercise about as quickly: $MN/M \cong N$ is a subgroup of $G/M \cong C_4$ and $|G| = 4|M| = 4|N|$; $|N| = 1$ gives $C_4$; $|N| = 4$ gives $MN = G$ and, by the move, $C_4 \times C_4$; $|N| = 2$ makes $M$ and $N$ two central subgroups of order $2$, so $G/Z(G)$ is cyclic and $G$ is abelian of order $8$, hence $C_4 \times C_2$. So the exercise separates the two techniques only partly. **Fixed** by the first remedy proposed: the choice paragraph now gives the case split in full, says that the move settles the case $|N| = 4$ and does not apply when $|N| = 2$, and gives the reason to prefer the map by components (commutativity and $|G|$ dividing $16$ at once, with no cases); the closing paragraph of the solution says the same. The script now asserts, for every subgroup of $C_4 \times C_4$ projecting onto both factors, that $|M| = |N| = |G|/4$, that $|N|$ is $1$, $2$ or $4$ and that $MN = G$ exactly when $|N| = 4$; and, among the five groups of order $8$, that only $C_4 \times C_2$ has such a pair, in which $M$ and $N$ are distinct central subgroups of order $2$ and $|Z(G)| \ge 4$.
+2. *nit*, "Where it lives". The list said that Exercise 9 is a case where the hypotheses of the move look present and it does not apply, while the solution says that in $C_4 \times C_4$ the move applies. **Fixed**: the list now says that the move covers only one of the three cases.
+3. *nit*, [[x.tech.recognise-a-product-from-inside.13]]. The choice paragraph ended "and then whether the product could be direct", but the question is about abstract isomorphism, which needs an invariant. **Fixed** as proposed: it now ends with an invariant that tells $\mathbb{Z}^2 \rtimes D_4$ from $\mathbb{Z}^2 \times D_4$.
+4. *nit*, [[x.tech.recognise-a-product-from-inside.07]]. The Answer wrote the action multiplicatively ($x \mapsto x^2$) and the solution additively ($x \mapsto 2x$, multiplication by $1, 2, 4$). **Fixed**: the Answer now says $C_7$ is written additively, as $\mathbb{Z}/7$, throughout the solution, and gives $x \mapsto 2x$.
+5. *nit*, [[tech.recognise-a-product-from-inside.false-one-factor-must-be-normal]], "A stronger reading". The reason "$rs \notin \langle r^2, s \rangle$" covered only the element $(e, rs)$ of $K$. **Fixed** as proposed: the elements of $K$ with first coordinate $e$ are $(e, e)$ and $(e, rs)$, and $rs \notin \langle r^2, s \rangle$. The script already asserted that $N$ meets $K$ only in the identity.
+
+**Script.** `checks/recognise-a-product-from-inside.py` runs in under a second and prints one line for each unit it checks. It builds each finite group concretely (permutations, pairs with a twisted multiplication, matrices over $\mathbb{F}_3$, $\mathbb{F}_5$ and $\mathbb{F}_7$, residues), and finds subgroups, normality, intersections, product sets, quotients, centres and element orders by brute force.
+
+**Units marked `attacked,script`, or `script`.** Every concrete claim in the unit is asserted: [[tech.recognise-a-product-from-inside.eg-hexagon]] (the three splittings of $D_6$, which are direct and which not); [[tech.recognise-a-product-from-inside.eg-order-twelve]] (for each of the five groups of order $12$, the numbers $n_3$ and $n_2$, the complement named in the table and whether it is normal); [[tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement]] (no complement in $C_4$; in $Q_8$ every non-trivial subgroup contains $-1$ and no proper non-trivial subgroup has a complement; and, since round 1, the semidirect products of the weaker reading); [[tech.recognise-a-product-from-inside.false-one-factor-must-be-normal]] (the subgroups $H$ and $K$ of $C_2 \times D_4$; since round 1, the normal subgroup $N$ with complement $K$; the pair in $S_4$ and the orders of the normal subgroups of $S_4$; and that none of the $28$ groups of order below $16$ has two non-normal subgroups meeting only in the identity whose orders multiply to the order of the group, where the list of those $28$ groups, one for each isomorphism type, is taken from the classification of small groups and not checked); Exercises 1, 2, 3, 4, 5, 6, 7, 9 and 11. For Exercise 3 the script asserts the Sylow arithmetic and that the two groups named are not isomorphic. For Exercise 4 it checks all five groups of order $8$. For Exercise 7 it builds the semidirect products $C_7 \rtimes C_9$ and $C_7 \rtimes (C_3 \times C_3)$ for every action, finds by brute force an isomorphism between any two built from non-trivial actions of the same group, asserts every step of the second splitting (objection 8 (d)), and asserts the invariants that separate the four answers. For Exercise 9 it finds all subgroups of $C_4 \times C_4$ that project onto both factors; the classification of abelian groups of order $8$ is cited, and the script asserts only the orders of elements that separate the three. Since round 2 it also asserts the facts of the case split in the choice paragraph (objection 1 of round 2), on those subgroups and on the five groups of order $8$, whose list is cited as above. The three opening problems, the cue, the move and the comparisons under "Near techniques" are not units; their concrete claims for finite groups are asserted as well (Problem 1, the Sylow arithmetic of Problem 2, the counterexample of objection 1, the example in $S_3 \times S_3$, the subgroup of order $8$ of $S_4$, the two actions of $C_4$ on $C_3$, the subgroups of $C_2^3$), and the matrix identities of Problem 3 are checked over $\mathbb{F}_5$ and $\mathbb{F}_7$.
+
+**Units marked `attacked` only, for which the script checks instances only.** Each of these makes a claim for all primes, all $n$, all abelian groups or an infinite group. [[tech.recognise-a-product-from-inside.eg-order-pq]]: the pairs $(p, q) = (2, 3), (2, 5), (3, 5), (3, 7), (5, 11)$. [[tech.recognise-a-product-from-inside.eg-all-sylows-normal]]: $Q_8 \times C_3$ and $D_4 \times C_3$, and the statements about $SL_2(\mathbb{F}_3)$. [[tech.recognise-a-product-from-inside.eg-coprime-exponents]]: the example in $\mathbb{Z}/12$, all splittings of $\mathbb{Z}/N$ for $N \le 60$, and the four elements of $S_3$. [[tech.recognise-a-product-from-inside.eg-plane-isometries]]: the conjugation formula $s t_a s^{-1} = t_{s(a)}$ for five orthogonal matrices (the identity, the quarter turn, the reflection in the first axis, and a rotation and a reflection with entries $\pm 3/5$, $\pm 4/5$), on two vectors $a$ and three points $x$, in exact arithmetic, and that the quarter turn sends $e_1$ to $e_2$. [[tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement]]: the claims on a finite window of $\mathbb{Z}^2$. Exercise 12: since round 1, that the missing step and the orders of step 4 hold in $Q_8 \times C_3$, $D_4 \times C_3$, $Q_8 \times C_3 \times C_5$ and $C_{60}$. Exercise 13: that the integer orthogonal $2 \times 2$ matrices are the eight signed permutation matrices, the conjugation formula for those eight matrices on two lattice vectors, and that no non-identity element of a finite window of the group is central. Exercise 14: $n = 3, \dots, 16$, by listing all pairs of normal subgroups, and every splitting $C_d \rtimes D_e$ with $\gcd(d, e) = 1$ for those $n$. Exercise 15(b): $C_4$, and that $C_2 \times C_2$ is not cyclic.
+
+**Not checked by the script.** Exercise 8 and Exercise 10, which are general arguments with no instance worth asserting, and Exercise 15(a). The statements cited from other clusters are taken from the units named, some of them planned and not yet written.

@@ -243,12 +243,22 @@ done("grp.nilpotent.pair-d4-and-s3")
 
 # --- grp.nilpotent.eg-series-of-small-p-groups --------------------------------
 assert Q8.n == 8 and Q8.comm(qi, qj) == qm                         # [i, j] = -1
+assert Q8.comm(qj, qk) == qm and Q8.comm(qk, qi) == qm               # [j, k] = [k, i] = -1
+assert Q8.m(qi, qi) == qm and Q8.m(qj, qj) == qm and Q8.m(qi, qj) == qk  # -1 = i^2 = j^2, k = ij
+assert all(Q8.comm(Q8.m(qm, x), y) == Q8.comm(x, y) for x in Q8.G for y in Q8.G)   # [-x, y] = [x, y]
 assert Q8.centre() == frozenset({Q8.e, qm}) and all(Q8.m(x, x) in (Q8.e, qm) for x in Q8.G)
 Zq = frozenset({Q8.e, qm})
 assert Q8.upper() == [Q8.one, Zq, Q8.G, Q8.G] and Q8.lower() == [Q8.G, Zq, Q8.one, Q8.one]
 D8 = dihedral(8)
 assert D8.n == 16
 assert D8.comm(D(D8, 1), D(D8, 0, 1)) == D(D8, -2)                  # [r, s] = r^-2
+for k in range(8):
+    for j in range(8):
+        assert D8.comm(D(D8, k), D(D8, j)) == D8.e                    # [r^k, r^j] = e
+        assert D8.comm(D(D8, k), D(D8, j, 1)) == D(D8, -2 * k)        # [r^k, r^j s] = r^-2k
+assert [k for k in range(8) if D(D8, k) in D8.centre()] == [0, 4]   # r^k central exactly for k in {0, 4}
+assert all(D8.comm(D(D8, j, 1), D(D8, 1)) == D(D8, 2) for j in range(8))   # [r^j s, r] = r^2
+assert D8.centre() == rot(D8, 4)
 assert D8.upper() == [D8.one, rot(D8, 4), rot(D8, 2), D8.G, D8.G]
 assert D8.lower() == [D8.G, rot(D8, 2), rot(D8, 4), D8.one, D8.one]
 assert all(D8.m(x, x) in rot(D8, 2) for x in D8.G) and len(rot(D8, 2)) == 4      # D_8/<r^2>: order 4, exponent 2

@@ -35,7 +35,7 @@ Test lessons of the cluster `grp.pgroups`, written to the blueprint `lessons/blu
 | 06 elementary-abelian | 19 | 15 (two rounds) | 0 | 0 |
 | 07 frattini-and-burnside-basis | 16 | 15 (two rounds) | 0 | 0 |
 | 08 counting-subgroups | 18 | 15 (two rounds) | 0 | 0 |
-| 09 class-two-and-order-p-cubed | 17 | 11 (round 1) | 0 | 0 |
+| 09 class-two-and-order-p-cubed | 17 | 14 (two rounds) | 0 | 0 |
 | 10 order-p-cubed | 18 | not yet attacked | | |
 | 11 cyclic-maximal-subgroup | not written | | | |
 | 12 unique-subgroup-of-order-p | not written | | | |

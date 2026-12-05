@@ -680,13 +680,21 @@ assert len(QZ) == 4, U
 check(U, "distractor F: in C_2 x D_4, r and s generate G modulo Z but not G")
 
 U = "x.grp.pgroups.class-two-and-order-p-cubed.11"
+# part (b): both groups have order p^3 and are non-abelian, so part (a) applies:
+# [x, y] = (0, 0, 1) in H_p, and y x y^-1 = x^(1+p) != x in C_(p^2) x| C_p
+for G, p in ((H3, 3), (H5, 5)):
+    assert len(G) == p ** 3 and G.comm((1, 0, 0), (0, 1, 0)) == (0, 0, 1) != G.e, U
+for G, p in ((M27, 3), (M125, 5)):
+    xg, yg = (1, 0), (0, 1)
+    assert len(G) == p ** 3 and G.m(yg, xg, G.inv(yg)) == G.power(xg, 1 + p) != xg, U
 for G, p in ((H3, 3), (H5, 5), (M27, 3), (M125, 5)):
     om = {x for x in G.elements if G.power(x, p) == G.e}
     assert is_subgroup(G, om) and len(om) == (p ** 3 if G in (H3, H5) else p ** 2), U
     if G in (M27, M125):
         assert om == {(a, b) for (a, b) in G.elements if a % p == 0}, U
         assert G.order((1, 0)) == p * p, U
-check(U, "Omega_1 is a subgroup of order p^3 in He(3), He(5) and p^2 in C_9 x| C_3, C_25 x| C_5")
+check(U, "He(3), He(5), C_9 x| C_3, C_25 x| C_5 have order p^3 and are non-abelian; "
+         "Omega_1 is a subgroup of order p^3 in He(3), He(5) and p^2 in C_9 x| C_3, C_25 x| C_5")
 
 U = "x.grp.pgroups.class-two-and-order-p-cubed.12"
 assert len(D4oD4) == 32 and len(D4oD4.centre()) == 2 and len(D4oD4.derived()) == 2, U
@@ -734,10 +742,21 @@ for name in ("C_8 x C_2", "SD_16", "M_16", "D_8"):
     assert G.order((0, 1)) == 2 and (0, 1) not in A, U
     assert all(G.m(g, a, G.inv(g)) in A for g in G.elements for a in A), U
 assert len([x for x in built["Q_16"].elements if built["Q_16"].order(x) == 2]) == 1, U
+# the opening paragraph: in D_8, SD_16 and Q_16 some commutator is not central and the two conventions
+# differ at some pair; at every pair x^-1 y^-1 x y = (yx)^-1 [x, y] (yx)
+for name in ("D_8", "SD_16", "Q_16"):
+    G = built[name]
+    assert not central_commutators(G), U
+    assert any(G.comm(x, y) != comm_other(G, x, y) for x in G.elements for y in G.elements), U
+    for x in G.elements:
+        for y in G.elements:
+            yx = G.mul(y, x)
+            assert comm_other(G, x, y) == G.m(G.inv(yx), G.comm(x, y), yx), U
 C8C2 = built["C_8 x C_2"]
 assert sorted(M16.order(x) for x in M16.elements) == sorted(C8C2.order(x) for x in C8C2.elements), U
 check(U, "the five groups of order 16 built from a^8 = e: G' = <a^(r-1)>, central iff r = 1 mod 4; "
-         "power endomorphisms of M_16 for n in {0, 1, 4, 5}; of D_8, SD_16, Q_16 only n = 0, 1 mod 8")
+         "power endomorphisms of M_16 for n in {0, 1, 4, 5}; of D_8, SD_16, Q_16 only n = 0, 1 mod 8; "
+         "opening: in D_8, SD_16, Q_16 the two conventions differ at some pair")
 
 U = "x.grp.pgroups.class-two-and-order-p-cubed.15"
 M16Z = M16.centre()

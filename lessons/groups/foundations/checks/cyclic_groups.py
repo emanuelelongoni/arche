@@ -216,8 +216,8 @@ for n in range(1, 13):
     assert all(C.mul(C.mul(x, y), z) == C.mul(x, C.mul(y, z)) for x in E for y in E for z in E)
     assert all(C.mul(C.e, x) == x == C.mul(x, C.e) for x in E)
     assert all(C.mul(x, C.inv(x)) == C.e == C.mul(C.inv(x), x) for x in E)
-    for k in range(-60, 61):
-        assert C.power(("a", 1), k) == ("a", k % n)
+    for k in range(-60, 61):  # a^1 is the symbol a^(1 mod n), which is a^0 for n = 1
+        assert C.power(("a", 1 % n), k) == ("a", k % n)
     for j in range(-20, 21):
         for k in range(-20, 21):
             assert C.mul(("a", j % n), ("a", k % n)) == ("a", (j + k) % n)

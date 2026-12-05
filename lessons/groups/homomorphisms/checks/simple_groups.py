@@ -499,7 +499,34 @@ def check_ex13():
     assert not any(A4.is_normal(M) for M in mx)
     g = cyc(4, (1, 2, 3))
     assert A4.conj(g, a) == ab and A4.conj(g, ab) == b and A4.conj(g, b) == a
-    print("x.grp.homs.simple-groups.13: A_4, with V_4 its only maximal normal subgroup, and three in V_4")
+    # the second answer: the dicyclic group of order 12, as pairs (i, j), i mod 3, j mod 4
+    Dic = Group([(i, j) for i in range(3) for j in range(4)],
+                lambda x, y: ((x[0] + (-1) ** x[1] * y[0]) % 3, (x[1] + y[1]) % 4), (0, 0))
+    assert Dic.order() == 12 and not Dic.is_abelian()
+    six = frozenset((i, j) for i in range(3) for j in (0, 2))
+    assert Dic.normal_subgroups() == {frozenset({(0, 0)}), frozenset({(0, 0), (0, 2)}),
+                                      frozenset((i, 0) for i in range(3)), six, frozenset(Dic.elems)}
+    assert max_normal(Dic) == {six}
+    assert Dic.gen([(1, 2)]) == six and Dic.elt_order((1, 2)) == 6
+    Sg = Group(sorted(six), Dic.op, (0, 0))
+    assert sorted(len(K) for K in max_normal(Sg)) == [2, 3]
+
+    # instances of "no smaller group works": the groups below are the usual list of the groups of
+    # order 2 to 11 up to isomorphism, and each fails; that the list is complete is not checked
+    def works(H):
+        mx = max_normal(H)
+        if len(mx) != 1:
+            return False
+        (Mx,) = mx
+        return len(max_normal(Group(sorted(Mx, key=repr), H.op, H.e))) >= 2
+    small = [cyclic(n) for n in range(2, 12)]
+    small += [direct(cyclic(2), cyclic(2)), symmetric(3), direct(cyclic(4), cyclic(2)),
+              direct(direct(cyclic(2), cyclic(2)), cyclic(2)), dihedral(4), quaternion(),
+              direct(cyclic(3), cyclic(3)), dihedral(5)]
+    assert not any(works(H) for H in small)
+    assert works(A4) and works(Dic)
+    print("x.grp.homs.simple-groups.13: A_4, with V_4 its only maximal normal subgroup, and three in V_4; "
+          "the dicyclic group of order 12; small groups of order < 12 fail (instances only)")
 
 
 def check_ex14():

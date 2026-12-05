@@ -720,9 +720,10 @@ done("x.grp.products.goursat.19 (orders and normality, for all pairs of sections
 
 # --- x.grp.products.goursat.20 -----------------------------------------------------------
 assert fs((0, 0), (0, 1)) in set(subs22)  # 1 x C2 in C2 x C2: isomorphic to C2, not a graph
+assert {g for g, _ in fs((0, 0), (0, 1))} != set(C2.elements)  # its first projection is not C2
 V4 = direct(C2, C2)
 PV = direct(V4, C2)
 Lv = frozenset((g, c) for g in [(0, 0), (1, 0)] for c in (0, 1))
 assert is_subgroup(PV, Lv) and len(Lv) == 4 and all(PV.mul(x, x) == PV.e for x in Lv)
-assert {g for g, _ in Lv} != set(V4.elements) and any(c == 1 for _, c in Lv)
+assert {g for g, _ in Lv} == {(0, 0), (1, 0)} != set(V4.elements) and any(c == 1 for _, c in Lv)  # first projection C2 x 0
 done("x.grp.products.goursat.20")

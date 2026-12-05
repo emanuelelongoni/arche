@@ -74,6 +74,8 @@ assumes:
     reason: The examples on the bound 5/8 and the false statement on centraliser orders.
   - id: grp.zoo.infinite-dihedral
     reason: The false statement that drops finiteness from the theorem on the complement of an index-2 subgroup.
+  - id: x.grp.actions.class-equation.07
+    reason: The example on the rotations of D_n, Exercise 5 (a) and Exercise 18 (a) take from it the classes of D_n, in particular that for n even the reflections form the two classes {r^{2i} s} and {r^{2i+1} s}.
   - id: x.grp.actions.class-equation.08
     reason: Exercise 16 uses that a group of order p^2 is abelian.
 techniques: [tech.act-by-conjugation-on-elements, tech.frattini-argument, tech.restrict-the-action-to-a-subgroup, tech.compare-sizes-to-force-equality, tech.pair-off-with-an-involution, tech.rule-out-cyclic-central-quotient, tech.identify-by-a-faithful-action-and-order, tech.build-normal-subgroups-from-classes, tech.strengthen-the-statement-to-induct, tech.choose-an-extremal-object, tech.search-the-small-groups-first, tech.test-against-infinite-groups, tech.build-a-semidirect-product, tech.fibres-are-cosets, tech.count-orbits-by-averaging, tech.act-on-normal-subgroup-by-automorphisms]
@@ -116,7 +118,7 @@ connections:
     reason: Under the hypothesis C_G(h) ⊆ H, part (b) of the prime-index theorem applies to every h ≠ e in H, so every class of G inside H other than {e} splits into two classes of H, while the elements outside H form one class.
 checks:
   scripts: [checks/classes_and_subgroups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 12, open: 0, note: "one round so far: round 1 read the whole lesson (1 error, 3 gaps, 3 unclear, 5 nits); all 12 accepted and fixed; the error was in a remark after the proof of Exercise 17 (the bound k^(2^(k-1)) printed as 1, 2, 9 instead of 1, 4, 81), no statement, proof or answer was wrong; the gaps were two cited units missing from assumes (x.grp.actions.class-equation.07 added; the class equation of A_4 now cited from the pair) and the converse step of Exercise 13. Units changed in round 1, not yet re-examined by an attacker: grp.actions.few-classes.proof-unit-fractions and grp.actions.few-classes.proof-element-orders, grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes, the Packaging lines of grp.actions.commuting-probability-bound.proof-centre-has-index-at-least-four and grp.actions.complement-of-index-two-is-one-class.proof-bound-the-centraliser, Exercises 13, 14, 16 and 17, and the check marks of Exercises 2, 6, 11 and 18 (now attacked only); also assumes, the Techniques section, the Check record and the script"}
 ---
 
 # Conjugacy classes and subgroups: splitting, centralisers and groups with few classes
@@ -125,7 +127,7 @@ Throughout, $G$ is a group with identity $e$. For a subgroup $H \le G$ and $x \i
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-a4-in-s4-and-v4-in-a4 check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-a4-in-s4-and-v4-in-a4 check=attacked,script -->
 **Two normal subgroups of prime index, and what happens to a class of the big group inside each.**
 
 *Case 1: $A_4$ inside $S_4$, index $2$.* By cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), the classes of $S_4$ that lie in $A_4$ are $\lbrace e \rbrace$, the three double transpositions and the eight $3$-cycles. Now allow only even permutations to conjugate. Conjugating by $\sigma$ relabels: $\sigma (a\,b)(c\,d) \sigma^{-1} = (\sigma(a)\,\sigma(b))(\sigma(c)\,\sigma(d))$. So $(1\,2\,3)$ carries $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, and $(1\,3\,2)$ carries it to $(3\,1)(2\,4)$: the three double transpositions are still one class of $A_4$. For the $3$-cycle $y = (1\,2\,3)$, conjugating by the four elements $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ of $A_4$ gives
@@ -153,13 +155,13 @@ A class either stays whole or breaks into exactly $p$ pieces of equal size, and 
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.actions.class-in-normal-subgroup-of-prime-index check=none -->
+<!-- unit: kind=theorem id=grp.actions.class-in-normal-subgroup-of-prime-index check=attacked -->
 **Theorem (a class inside a normal subgroup of prime index).** Let $H \trianglelefteq G$ with $[G:H] = p$ a prime; $G$ may be infinite. Let $x \in H$. Since $C_H(x) = C_G(x) \cap H$, the subgroup $C_H(x)$ is a proper subgroup of $C_G(x)$ exactly when some element of $G$ outside $H$ commutes with $x$. Exactly one of the following holds.
 
 - **(a)** Some element of $G \setminus H$ commutes with $x$. Then $G = H\, C_G(x)$ and $[C_G(x) : C_H(x)] = p$, so $|C_G(x)| = p\, |C_H(x)|$ when $C_G(x)$ is finite. And $\mathrm{cl}_G(x) = \mathrm{cl}_H(x)$: every element of $H$ that is conjugate to $x$ in $G$ is already conjugate to $x$ by an element of $H$.
 - **(b)** $C_G(x) \subseteq H$. Then $C_G(x) = C_H(x)$, and $\mathrm{cl}_G(x)$ is the union of exactly $p$ classes of $H$, all of the same size. If $G$ is finite, each has $|\mathrm{cl}_G(x)|/p$ elements.
 
-<!-- unit: kind=theorem id=grp.actions.class-splitting-in-normal-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.actions.class-splitting-in-normal-subgroup check=attacked -->
 **Theorem (how a class of $G$ breaks up in a normal subgroup).** Let $N \trianglelefteq G$ and $x \in N$; $G$ may be infinite.
 
 1. $\mathrm{cl}_G(x) \subseteq N$, and $\mathrm{cl}_G(x)$ is a union of classes of $N$.
@@ -167,7 +169,7 @@ A class either stays whole or breaks into exactly $p$ pieces of equal size, and 
 3. $N\, C_G(x)$ is a subgroup of $G$, it is the stabiliser of $\mathrm{cl}_N(x)$ in this action, and the number of classes of $N$ in $\mathrm{cl}_G(x)$ is $|\Pi| = [G : N\, C_G(x)]$. When $[G:N]$ is finite, this number divides $[G:N]$.
 4. If $G$ is finite, $|\mathrm{cl}_N(x)| = |\mathrm{cl}_G(x)| \,/\, [G : N\, C_G(x)]$.
 
-<!-- unit: kind=theorem id=grp.actions.complement-of-index-two-is-one-class check=none -->
+<!-- unit: kind=theorem id=grp.actions.complement-of-index-two-is-one-class check=attacked -->
 **Theorem (when the elements outside a subgroup of index $2$ form one class).** Let $H \le G$ with $[G:H] = 2$.
 
 1. For any $G$, finite or not: $H$ is normal, and no element of $G \setminus H$ is conjugate to an element of $H$. This uses only the index.
@@ -176,7 +178,7 @@ A class either stays whole or breaks into exactly $p$ pieces of equal size, and 
    - (ii) $G \setminus H$ is a single conjugacy class of $G$.
 3. When (i) and (ii) hold, $C_G(a) = \lbrace e, a \rbrace$ for every $a \in G \setminus H$, so every element outside $H$ has order $2$.
 
-<!-- unit: kind=theorem id=grp.actions.self-inverse-classes check=none -->
+<!-- unit: kind=theorem id=grp.actions.self-inverse-classes check=attacked -->
 **Theorem (classes closed under inverses).** Call a conjugacy class $K$ *self-inverse* if $K^{-1} = K$, where $K^{-1} = \lbrace z^{-1} : z \in K \rbrace$. Since $K^{-1}$ is the class of $x^{-1}$ for any $x \in K$ ([[grp.actions.inverse-of-class-is-class]]), and two classes are equal or disjoint, $K$ is self-inverse exactly when some (equivalently every) $x \in K$ is conjugate to $x^{-1}$. Let $G$ be finite.
 
 1. If $|G|$ is odd, the only self-inverse class is $\lbrace e \rbrace$: no element other than $e$ is conjugate to its inverse.
@@ -184,7 +186,7 @@ A class either stays whole or breaks into exactly $p$ pieces of equal size, and 
 
 Statement 1 holds, by Proof B below, in every group, finite or not, in which every element has finite odd order.
 
-<!-- unit: kind=theorem id=grp.actions.few-classes check=none -->
+<!-- unit: kind=theorem id=grp.actions.few-classes check=attacked -->
 **Theorem (groups with few classes).** Let $G$ be a finite group.
 
 1. $G$ has exactly one conjugacy class if and only if $G = \lbrace e \rbrace$.
@@ -192,17 +194,17 @@ Statement 1 holds, by Proof B below, in every group, finite or not, in which eve
 3. $G$ has exactly three conjugacy classes if and only if $G$ is cyclic of order $3$ or isomorphic to $S_3$.
 4. If $|G| \ge 3$, then $G$ has at least three conjugacy classes.
 
-<!-- unit: kind=theorem id=grp.actions.unit-fraction-equation-finite check=none -->
+<!-- unit: kind=theorem id=grp.actions.unit-fraction-equation-finite check=attacked -->
 **Lemma (the unit-fraction equation has finitely many solutions).** For every positive rational number $q$ and every integer $k \ge 1$, the equation
 
 $$q = \frac{1}{m_1} + \frac{1}{m_2} + \cdots + \frac{1}{m_k}$$
 
 has only finitely many solutions $(m_1, \dots, m_k)$ in positive integers. In particular, for each $k$ there is a largest integer $M_k$ that occurs as an entry of a solution with $q = 1$.
 
-<!-- unit: kind=theorem id=grp.actions.finitely-many-groups-with-k-classes check=none -->
+<!-- unit: kind=theorem id=grp.actions.finitely-many-groups-with-k-classes check=attacked -->
 **Theorem (finitely many groups with $k$ classes).** For each integer $k \ge 1$, only finitely many finite groups, up to isomorphism, have exactly $k$ conjugacy classes. More precisely, every finite group with exactly $k$ classes has order at most $M_k$, the number of the lemma.
 
-<!-- unit: kind=theorem id=grp.actions.commuting-probability-bound check=none -->
+<!-- unit: kind=theorem id=grp.actions.commuting-probability-bound check=attacked -->
 **Theorem (a non-abelian group has at most $5/8$ as many classes as elements).** Let $G$ be a finite non-abelian group with $k$ conjugacy classes. Then
 
 $$k \le \frac{|G| + |Z(G)|}{2} \le \frac{5}{8}\, |G| ,$$
@@ -211,7 +213,7 @@ and $k = \frac{5}{8}|G|$ if and only if $[G : Z(G)] = 4$. By [[grp.actions.commu
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.actions.class-splitting-in-normal-subgroup.proof-act-on-the-pieces of=grp.actions.class-splitting-in-normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.actions.class-splitting-in-normal-subgroup.proof-act-on-the-pieces of=grp.actions.class-splitting-in-normal-subgroup check=attacked -->
 **Proof of the general splitting theorem: let $G$ act on the pieces.**
 
 *Idea.* Conjugating by an element of $G$ carries classes of $N$ to classes of $N$, because $N$ is normal. So $G$ permutes the pieces into which $\mathrm{cl}_G(x)$ breaks, transitively, and orbit–stabiliser counts them.
@@ -235,7 +237,7 @@ The first equivalence holds because $g \cdot \mathrm{cl}_N(x) = \mathrm{cl}_N(gx
 *Uses.* [[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
 *Packaging.* Direct. The third equivalence of item 3 corrects $g$ by an element of $N$ so that it fixes $x$, which is the move of [[tech.frattini-argument]].
 
-<!-- unit: kind=proof id=grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything of=grp.actions.class-in-normal-subgroup-of-prime-index check=none -->
+<!-- unit: kind=proof id=grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything of=grp.actions.class-in-normal-subgroup-of-prime-index check=attacked -->
 **Proof A of the prime-index theorem: $H\,C_G(x)$ is $H$ or $G$.**
 
 *Idea.* The subgroup $H\, C_G(x)$ sits between $H$ and $G$, and $H$ has prime index, so it is one of the two. If it is $G$, every conjugation by an element of $G$ can be done by an element of $H$.
@@ -255,7 +257,7 @@ So $\mathrm{cl}_G(x) \subseteq \mathrm{cl}_H(x)$, and the reverse inclusion hold
 
 Part (a) is also an instance of [[grp.actions.transitive-subgroup-factorisation]]: $G$ acts transitively on $\mathrm{cl}_G(x)$ by conjugation with stabiliser $C_G(x)$ at $x$, so $H$ is transitive on it, that is $\mathrm{cl}_H(x) = \mathrm{cl}_G(x)$, if and only if $G = H\, C_G(x)$.
 
-<!-- unit: kind=proof id=grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes of=grp.actions.class-in-normal-subgroup-of-prime-index check=none -->
+<!-- unit: kind=proof id=grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes of=grp.actions.class-in-normal-subgroup-of-prime-index check=attacked -->
 **Proof B of the prime-index theorem, for finite $G$: compare the two class sizes.**
 
 *Idea.* $|\mathrm{cl}_G(x)| = |G|/|C_G(x)|$ and $|\mathrm{cl}_H(x)| = |H|/|C_H(x)|$, and $|G| = p|H|$. So the whole question is whether $|C_G(x)|$ is $p\,|C_H(x)|$ or $|C_H(x)|$.
@@ -271,9 +273,9 @@ $$|\mathrm{cl}_G(x)| = \frac{|G|}{|C|} = \frac{p\,|H|}{|C|}, \qquad |\mathrm{cl}
 *Uses.* [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].
 *Packaging.* Direct, in two cases; in (a) an inclusion between finite sets of equal size ([[tech.compare-sizes-to-force-equality]]).
 
-**Comparing the two proofs.** Proof A factorises $G$ as $H\,C_G(x)$ and shows directly that every conjugating element can be replaced by one in $H$; it needs no finiteness, and it explains *why* the class does not split. Proof B only counts: it learns that the two classes have the same size and concludes that they are equal, so it needs $G$ finite, and in case (b) it borrows the equal-size statement for orbits of a normal subgroup where Proof A uses the general splitting theorem. Both use that $HC_G(x)$ is a subgroup squeezed between $H$ and $G$; Proof B reaches $|HC_G(x)| = p|H|$ by divisibility, Proof A by the index. What generalises is Proof A's route through [[grp.actions.class-splitting-in-normal-subgroup]]: for a normal subgroup of any index the number of pieces is $[G : N\,C_G(x)]$, which can be any divisor of $[G:N]$ that the subgroups between $N$ and $G$ allow ([[grp.actions.false-splitting-is-all-or-nothing]]).
+**Comparing the two proofs.** Proof A factorises $G$ as $H\,C_G(x)$ and shows directly that every conjugating element can be replaced by one in $H$; it needs no finiteness, and it explains *why* the class does not split. Proof B only counts: it learns that the two classes have the same size and concludes that they are equal, so it needs $G$ finite, and in case (b) it borrows the equal-size statement for orbits of a normal subgroup where Proof A uses the general splitting theorem. Proof A, in both cases, and Proof B, in case (a), use that $HC_G(x)$ is a subgroup squeezed between $H$ and $G$; Proof B reaches $|HC_G(x)| = p|H|$ by divisibility, Proof A by the index. What generalises is Proof A's route through [[grp.actions.class-splitting-in-normal-subgroup]]: for a normal subgroup $N$ of any finite index the number of pieces is $[G : N\,C_G(x)]$. This is a divisor of $[G:N]$, being the index in $G$ of the subgroup $N\,C_G(x)$, which contains $N$; when $[G:N]$ is composite it need not be $1$ or $[G:N]$ ([[grp.actions.false-splitting-is-all-or-nothing]]).
 
-<!-- unit: kind=proof id=grp.actions.complement-of-index-two-is-one-class.proof-count-distinct-conjugates of=grp.actions.complement-of-index-two-is-one-class check=none -->
+<!-- unit: kind=proof id=grp.actions.complement-of-index-two-is-one-class.proof-count-distinct-conjugates of=grp.actions.complement-of-index-two-is-one-class check=attacked -->
 **Proof A of the theorem on the complement of an index-2 subgroup: count the conjugates by $H$.**
 
 *Idea.* An element $a$ outside $H$ commutes with no element of $H$ other than $e$. So its $|H|$ conjugates by elements of $H$ are all different, and they fill the $|H|$ places outside $H$.
@@ -293,7 +295,7 @@ Step 3: by Part 1 these $|H|$ elements lie in $G \setminus H$, which has $|G| - 
 *Uses.* [[grp.cosets.index-two-normal]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].
 *Packaging.* Direct. Step 3 is an inclusion between finite sets of equal size ([[tech.compare-sizes-to-force-equality]]).
 
-<!-- unit: kind=proof id=grp.actions.complement-of-index-two-is-one-class.proof-bound-the-centraliser of=grp.actions.complement-of-index-two-is-one-class check=none -->
+<!-- unit: kind=proof id=grp.actions.complement-of-index-two-is-one-class.proof-bound-the-centraliser of=grp.actions.complement-of-index-two-is-one-class check=attacked -->
 **Proof B that (i) implies (ii): bound the centraliser of an outside element.**
 
 *Idea.* The centraliser of $a$ meets $H$ only in $e$, so it cannot be bigger than the index of $H$, which is $2$. Then the class of $a$ is at least half the group.
@@ -301,11 +303,11 @@ Step 3: by Part 1 these $|H|$ elements lie in $G \setminus H$, which has $|G| - 
 Let $G$ be finite, assume (i), fix $a \notin H$ and put $C = C_G(a)$. Step 1 of Proof A gives $C \cap H = \lbrace e \rbrace$. The product formula ([[grp.cosets.product-formula]]) gives $|CH| = |C|\,|H|/|C \cap H| = |C|\,|H|$, and $CH \subseteq G$, so $|C|\,|H| \le |G| = 2|H|$ and $|C| \le 2$. Hence $|\mathrm{cl}_G(a)| = |G|/|C| \ge |G|/2 = |G \setminus H|$. By Part 1, $\mathrm{cl}_G(a) \subseteq G \setminus H$; a subset at least as large as the finite set containing it is that set. So $\mathrm{cl}_G(a) = G \setminus H$. $\blacksquare$
 
 *Uses.* [[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step 1 and Part 1 of Proof A.
-*Packaging.* Direct.
+*Packaging.* Direct; the end is an inclusion between finite sets, the smaller at least as large as the larger ([[tech.compare-sizes-to-force-equality]]).
 
 **Comparing the two proofs.** Both rest on the same fact, Step 1: an element outside $H$ commutes with nothing in $H$ but $e$. They differ only in which orbit they count. Proof A lets $H$ conjugate $a$ and sees $|H|$ distinct results; Proof B lets $G$ conjugate $a$ and bounds the stabiliser. By the standard of this library that is one idea in two packagings. Proof A shows a little more: the conjugates by $H$ alone already give the whole class, so $H$ acts simply transitively on $G \setminus H$ by conjugation. Neither survives for infinite groups ([[grp.actions.false-complement-one-class-for-infinite-groups]]): an injection from $H$ into $G \setminus H$ need not be onto.
 
-<!-- unit: kind=proof id=grp.actions.self-inverse-classes.proof-pair-off-inside-the-class of=grp.actions.self-inverse-classes check=none -->
+<!-- unit: kind=proof id=grp.actions.self-inverse-classes.proof-pair-off-inside-the-class of=grp.actions.self-inverse-classes check=attacked -->
 **Proof A of the theorem on self-inverse classes: pair each element with its inverse.**
 
 *Idea.* Inversion is a map that undoes itself. On a self-inverse class it has no fixed point when $|G|$ is odd, so the class has even size; on the whole group it must have a fixed point other than $e$ when $|G|$ is even.
@@ -317,7 +319,7 @@ Let $G$ be finite, assume (i), fix $a \notin H$ and put $C = C_G(a)$. Step 1 of 
 *Uses.* [[grp.actions.inverse-of-class-is-class]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].
 *Packaging.* Statement 2 direct; Statement 1 by contradiction. Both pair off with an involution ([[tech.pair-off-with-an-involution]]).
 
-<!-- unit: kind=proof id=grp.actions.self-inverse-classes.proof-square-of-the-conjugating-element of=grp.actions.self-inverse-classes check=none -->
+<!-- unit: kind=proof id=grp.actions.self-inverse-classes.proof-square-of-the-conjugating-element of=grp.actions.self-inverse-classes check=attacked -->
 **Proof B of Statement 1: the square of the conjugating element.**
 
 *Idea.* If $g$ turns $x$ into $x^{-1}$, then $g^2$ turns it back into $x$. When $g$ has odd order, $g$ is a power of $g^2$, so $g$ itself must leave $x$ alone.
@@ -333,7 +335,7 @@ so $g^2 \in C_G(x)$. Let $m = 2j + 1$ be the order of $g$. Then $(g^2)^{j+1} = g
 
 **Comparing the two proofs.** Proof A is a parity count over a whole class; it needs $G$ finite and the fact that class sizes divide $|G|$, and the same pairing gives Statement 2. Proof B looks at one conjugating element and needs only that this element has odd order, so it proves Statement 1 for every group whose elements all have finite odd order, finite or not, and it shows more: an element that conjugates $x$ to $x^{-1}$ must commute with $x$. It says nothing about Statement 2. The two ideas are different.
 
-<!-- unit: kind=proof id=grp.actions.few-classes.proof-unit-fractions of=grp.actions.few-classes check=none -->
+<!-- unit: kind=proof id=grp.actions.few-classes.proof-unit-fractions of=grp.actions.few-classes check=attacked -->
 **Proof A of the theorem on few classes: solve the class equation divided by $|G|$.**
 
 *Idea.* The class sizes are $|G|$ divided by the orders of centralisers, and they add up to $|G|$. Dividing by $|G|$ writes $1$ as a sum of $k$ unit fractions, one of which is $1/|G|$. For $k \le 3$ the solutions can be listed, and each candidate is then identified or ruled out.
@@ -357,10 +359,10 @@ For $i \ge 2$, $C_G(x_i)$ contains $e$ and $x_i \ne e$, so $c_i \ge 2$.
 *Statement 4.* If $|G| \ge 3$, then $k \ne 1$ by Statement 1 and $k \ne 2$ by Statement 2, so $k \ge 3$. $\blacksquare$
 
 *Uses.* [[grp.actions.class-size-is-centraliser-index]], [[grp.actions.class-equation]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.actions.permutation-representation]], [[grp.actions.normal-subgroup-is-union-of-classes]], [[grp.cosets.lagrange]].
-*Packaging.* Direct: a finite case analysis on the arithmetic, then on the groups.
+*Packaging.* Direct: a finite case analysis on the arithmetic, then on the groups. The case $n = 4$ rules out a cyclic quotient by the centre ([[tech.rule-out-cyclic-central-quotient]]); the case $n = 6$ finds the kernel $M$ among the unions of classes ([[tech.build-normal-subgroups-from-classes]]) and then identifies $G$ by its faithful action on $K$ and its order ([[tech.identify-by-a-faithful-action-and-order]]).
 
-<!-- unit: kind=proof id=grp.actions.few-classes.proof-element-orders of=grp.actions.few-classes check=none -->
-**Proof B of Statement 2 (and so of Statement 4): all non-identity elements would have one prime order.**
+<!-- unit: kind=proof id=grp.actions.few-classes.proof-element-orders of=grp.actions.few-classes check=attacked -->
+**Proof B of the forward direction of Statement 2 (with Statement 1, this gives Statement 4): all non-identity elements would have one prime order.**
 
 *Idea.* If all elements other than $e$ are conjugate, they all have the same order, which must be a prime $p$. For $p = 2$ the group is abelian; for odd $p$ every element would be conjugate to its inverse in a group of odd order.
 
@@ -368,14 +370,16 @@ Let $G$ be finite with exactly two classes, so $|G| \ge 2$ and all elements othe
 
 If $p = 2$, then $g^2 = e$ for every $g$, so $G$ is abelian ([[grp.foundations.exponent-two-abelian]]); every class of an abelian group has one element, and two classes means $|G| = 2$.
 
-If $p$ is odd, $|G|$ is a power of $p$ and so odd. Take $x \ne e$. Then $x^{-1} \ne e$, and $x^{-1} \ne x$ because $x^2 \ne e$ (the order $p$ of $x$ is odd). So $x^{-1}$ lies in the one class other than $\lbrace e \rbrace$, which is the class of $x$: $x$ is conjugate to $x^{-1}$. This contradicts Statement 1 of [[grp.actions.self-inverse-classes]]. So $p = 2$ and $|G| = 2$. $\blacksquare$
+If $p$ is odd, $|G|$ is a power of $p$ and so odd. Take $x \ne e$. Then $x^{-1} \ne e$, and $x^{-1} \ne x$ because $x^2 \ne e$ (the order $p$ of $x$ is odd). So $x^{-1}$ lies in the one class other than $\lbrace e \rbrace$, which is the class of $x$: $x$ is conjugate to $x^{-1}$. This contradicts Statement 1 of [[grp.actions.self-inverse-classes]]. So $p = 2$ and $|G| = 2$.
+
+The converse is the one line of Proof A: a group of order $2$ is abelian, so each of its two elements is a class. And Statement 4 follows as at the end of Proof A, from Statement 1 and Statement 2: a group of order at least $3$ has neither one class nor two. $\blacksquare$
 
 *Uses.* [[grp.actions.conjugacy-class]], [[grp.actions.cauchy]], [[grp.foundations.exponent-two-abelian]], [[grp.actions.self-inverse-classes]].
 *Packaging.* Direct, with the case of odd $p$ by contradiction.
 
 **Comparing the two proofs.** Proof A uses nothing but the sizes of the classes: it is arithmetic followed by identification, and the same arithmetic extends to any number of classes, which is the next theorem. Proof B uses the orders of the elements, Cauchy's theorem and the theorem on self-inverse classes; it sees nothing about three classes, but it explains *which* obstruction rules out large groups with two classes: the inverse of an element would have to be conjugate to it. The ideas are different.
 
-<!-- unit: kind=proof id=grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator of=grp.actions.unit-fraction-equation-finite check=none -->
+<!-- unit: kind=proof id=grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator of=grp.actions.unit-fraction-equation-finite check=attacked -->
 **Proof A of the lemma: bound the smallest denominator, and induct on $k$ for all $q$ at once.**
 
 *Idea.* The largest of $k$ terms is at least the average, so the smallest denominator is at most $k/q$. Fixing it leaves an equation with one term fewer, but with a different left side; so the statement is proved for every positive rational $q$, not only for $1$.
@@ -393,7 +397,7 @@ whose left side is a rational number, positive because it is a sum of $k - 1 \ge
 *Uses.* Nothing beyond arithmetic.
 *Packaging.* Induction on $k$, with the statement strengthened from $q = 1$ to every positive rational $q$ ([[tech.strengthen-the-statement-to-induct]]), and an extreme term chosen ([[tech.choose-an-extremal-object]]).
 
-<!-- unit: kind=proof id=grp.actions.unit-fraction-equation-finite.proof-pass-to-a-subsequence of=grp.actions.unit-fraction-equation-finite check=none -->
+<!-- unit: kind=proof id=grp.actions.unit-fraction-equation-finite.proof-pass-to-a-subsequence of=grp.actions.unit-fraction-equation-finite check=attacked -->
 **Proof B of the lemma: an infinite family of solutions would have a part that shrinks to nothing.**
 
 *Idea.* From infinitely many solutions extract a sequence in which each entry is either constant or grows without bound. The growing entries contribute a sum that tends to $0$, but it always equals the same positive number.
@@ -411,7 +415,7 @@ The right side is positive, so $c > 0$. A strictly increasing sequence of positi
 
 **Comparing the two proofs.** Proof A is constructive: it bounds the smallest denominator and so, unwound, bounds every denominator in terms of $k$ and $q$ (Exercise 17 makes the bound explicit). It needs the stronger statement for every $q$, because removing a term changes the left side. Proof B works with $q = 1$ directly and needs no strengthening, but it gives no bound at all: it shows only that an infinite family is impossible. The ideas are different, a greedy bound against a limiting argument.
 
-<!-- unit: kind=proof id=grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators of=grp.actions.finitely-many-groups-with-k-classes check=none -->
+<!-- unit: kind=proof id=grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators of=grp.actions.finitely-many-groups-with-k-classes check=attacked -->
 **Proof of the finiteness theorem: the order is one of the denominators.**
 
 *Idea.* Dividing the class equation by $|G|$ gives a solution of $1 = \sum 1/m_i$ with $k$ terms in which $|G|$ itself is a denominator. There are finitely many solutions, so $|G|$ is bounded, and there are finitely many groups of each order.
@@ -425,7 +429,7 @@ It remains to see that there are finitely many groups of each order $n$, up to i
 
 No proof of this theorem by a different idea is known to the writer of this lesson. The bound $M_k$ is far from the truth for $k \ge 4$: $M_4 = 42$ ([[grp.actions.eg-unit-fraction-solutions]]), but the largest group with four classes has order $12$ (Exercise 16).
 
-<!-- unit: kind=proof id=grp.actions.commuting-probability-bound.proof-centre-has-index-at-least-four of=grp.actions.commuting-probability-bound check=none -->
+<!-- unit: kind=proof id=grp.actions.commuting-probability-bound.proof-centre-has-index-at-least-four of=grp.actions.commuting-probability-bound check=attacked -->
 **Proof of the bound $5/8$: count classes of size $1$ and classes of size at least $2$.**
 
 *Idea.* The central elements are the classes of size $1$; every other class has at least $2$ elements. And the centre of a non-abelian group has index at least $4$.
@@ -441,13 +445,13 @@ The group $G/Z$ is not cyclic, since otherwise $G$ would be abelian ([[grp.coset
 $$k = |Z| + \frac{|G| - |Z|}{2} = \frac{|G|}{4} + \frac{3|G|}{8} = \frac{5}{8}|G| . \qquad \blacksquare$$
 
 *Uses.* [[grp.actions.conjugacy-class]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.index-multiplicative]], [[grp.actions.class-size-is-centraliser-index]].
-*Packaging.* Direct.
+*Packaging.* Direct; the bound $[G:Z] \ge 4$ rules out a cyclic quotient by the centre ([[tech.rule-out-cyclic-central-quotient]]).
 
 The same bound comes from the formula $k = \frac{1}{|G|}\sum_{x \in G} |C_G(x)|$ of [[grp.actions.commuting-pairs]]: the term is $|G|$ for $x \in Z$ and at most $|G|/2$ otherwise, since $C_G(x)$ is then a proper subgroup. That is the same idea read through orbit–stabiliser (a class of size at least $2$ is a centraliser of index at least $2$), not a second one.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-splitting-in-dihedral check=none -->
+<!-- unit: kind=example id=grp.actions.eg-splitting-in-dihedral check=attacked -->
 **Example (the rotations of $D_n$).** Let $n \ge 3$ and $D_n = \lbrace r^i, r^i s : 0 \le i < n \rbrace$ with $r^n = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). Let $R = \langle r \rangle$, of index $2$. For $1 \le j \le n - 1$, the class of $r^j$ in $D_n$ is $\lbrace r^j, r^{-j} \rbrace$, and a reflection conjugates $r^j$ to its inverse: $(r^i s)\, r^j\, (r^i s)^{-1} = r^i (s r^j s^{-1}) r^{-i} = r^{-j}$. So the reflection $r^i s$ commutes with $r^j$ exactly when $r^{2j} = e$, that is when $n$ divides $2j$.
 
 - If $r^j \ne r^{-j}$, nothing outside $R$ commutes with $r^j$, and by part (b) of [[grp.actions.class-in-normal-subgroup-of-prime-index]] the class splits into two classes of $R$: here $\lbrace r^j \rbrace$ and $\lbrace r^{-j} \rbrace$, as it must since $R$ is abelian.
@@ -455,7 +459,7 @@ The same bound comes from the formula $k = \frac{1}{|G|}\sum_{x \in G} |C_G(x)|$
 
 For $n$ odd, $C_{D_n}(r^j) = R$ for every $j$ from $1$ to $n - 1$, so condition (i) of [[grp.actions.complement-of-index-two-is-one-class]] holds and the $n$ reflections form one class. For $n$ even, $r^{n/2}$ is central and condition (i) fails; indeed the reflections then form two classes, $\lbrace r^{2i} s \rbrace$ and $\lbrace r^{2i+1} s \rbrace$ ([[x.grp.actions.class-equation.07]]).
 
-<!-- unit: kind=example id=grp.actions.eg-unit-fraction-solutions check=script -->
+<!-- unit: kind=example id=grp.actions.eg-unit-fraction-solutions check=attacked,script -->
 **Example (the unit-fraction equation for small $k$).** Write the solutions of $1 = 1/m_1 + \cdots + 1/m_k$ with $m_1 \le \cdots \le m_k$.
 
 | $k$ | number of solutions | largest entry $M_k$ |
@@ -472,10 +476,10 @@ $$\begin{aligned} &(2,3,7,42),\ (2,3,8,24),\ (2,3,9,18),\ (2,3,10,15),\ (2,3,12,
 
 Exercise 16 decides which of them come from groups. The values of $M_k$ in the table satisfy $M_{k+1} = M_k(M_k + 1)$ for $k = 1, 2, 3, 4$; the table is computed, and whether the pattern continues is not settled here.
 
-<!-- unit: kind=example id=grp.actions.eg-commuting-probability-examples check=script -->
+<!-- unit: kind=example id=grp.actions.eg-commuting-probability-examples check=attacked,script -->
 **Example (the bound $5/8$ in small groups).** $S_3$ has $|Z| = 1$ and $k = 3$: the bound $(|G| + |Z|)/2 = 7/2$ is not reached, and the commuting probability is $3/6 = 1/2$. $D_4$ and $Q_8$ ([[grp.zoo.q8]]) have centres of order $2$, so index $4$, and $k = 5 = \frac{5}{8} \cdot 8$: they attain the bound. $D_5$ has trivial centre and $k = 4$, a probability of $2/5$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-conjugate-in-group-conjugate-in-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-conjugate-in-group-conjugate-in-subgroup check=attacked,script -->
 **False: "if two elements of a subgroup $H$ are conjugate in $G$, they are conjugate in $H$", even for $H$ normal of index $2$.**
 
 *Why it is tempting.* Conjugacy looks like a property of the two elements, not of the group doing the conjugating; and the double transpositions in the pair behave this way.
@@ -484,7 +488,7 @@ Exercise 16 decides which of them come from groups. The values of $M_k$ in the t
 
 *Where the argument fails.* Conjugation by $g = hc$ with $c \in C_G(x)$ can be replaced by conjugation by $h$, but only when the coset of $g$ contains an element of $C_G(x)$. Here $C_{S_3}((1\,2\,3)) = A_3$ meets no coset but $A_3$ itself, which is case (b) of [[grp.actions.class-in-normal-subgroup-of-prime-index]].
 
-<!-- unit: kind=false-statement id=grp.actions.false-splitting-is-all-or-nothing check=none -->
+<!-- unit: kind=false-statement id=grp.actions.false-splitting-is-all-or-nothing check=attacked -->
 **False: "for $N$ normal of index $m$, a class of $G$ inside $N$ either stays one class of $N$ or splits into $m$ classes."**
 
 *Why it is tempting.* It is the prime-index theorem with "prime" dropped, and for $m = 2$ and $m = 3$ it is true.
@@ -495,7 +499,7 @@ Exercise 16 decides which of them come from groups. The values of $M_k$ in the t
 
 *Where the argument fails.* The proof of the prime-index theorem uses that $N\,C_G(x)$, a subgroup between $N$ and $G$, must be $N$ or $G$. For composite index there is room in between, and the number of pieces is the index of that intermediate subgroup.
 
-<!-- unit: kind=false-statement id=grp.actions.false-conjugate-to-inverse-forces-order-two check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-conjugate-to-inverse-forces-order-two check=attacked,script -->
 **False: "if $x$ is conjugate to $x^{-1}$, then $x^2 = e$."**
 
 *Why it is tempting.* It is true in every group of odd order, by [[grp.actions.self-inverse-classes]], and true in every abelian group.
@@ -504,7 +508,7 @@ Exercise 16 decides which of them come from groups. The values of $M_k$ in the t
 
 *Where the argument fails.* In Proof B of [[grp.actions.self-inverse-classes]], $g^2 \in C_G(x)$ still holds: here $g = (1\,2)$ and $g^2 = e$. The next step, that $g$ is a power of $g^2$, needs $g$ to have odd order, and $(1\,2)$ has order $2$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-subgroup-has-no-more-classes check=none -->
+<!-- unit: kind=false-statement id=grp.actions.false-subgroup-has-no-more-classes check=attacked -->
 **False: "a subgroup has at most as many conjugacy classes as the group."**
 
 *Why it is tempting.* A subgroup is smaller, and for abelian groups the number of classes is the order.
@@ -515,7 +519,7 @@ Exercise 16 decides which of them come from groups. The values of $M_k$ in the t
 
 *Where the argument fails.* Each class of $G$ meets $H$ in a union of classes of $H$, and one class of $G$ can contain several classes of $H$: here $\lbrace r, r^4 \rbrace$ and $\lbrace r^2, r^3 \rbrace$ each split in two. Meanwhile classes of $G$ that miss $H$ (the reflections) count for $G$ only.
 
-<!-- unit: kind=false-statement id=grp.actions.false-any-sum-of-divisors-is-a-class-equation check=none -->
+<!-- unit: kind=false-statement id=grp.actions.false-any-sum-of-divisors-is-a-class-equation check=attacked -->
 **False: "every way of writing $n$ as a sum of divisors of $n$, at least one of them $1$, is the class equation of some group of order $n$."**
 
 *Why it is tempting.* A class equation is such a sum, by [[grp.actions.class-equation]], and the conditions look like the only ones.
@@ -524,7 +528,7 @@ Exercise 16 decides which of them come from groups. The values of $M_k$ in the t
 
 *Where the argument fails.* A class equation carries more structure than divisibility. The number of $1$s is $|Z(G)|$, which is a subgroup of every centraliser, so it divides every $|C_G(x)|$; every class size divides $[G : Z(G)]$; and $[G:Z(G)]$ is never prime.
 
-<!-- unit: kind=false-statement id=grp.actions.false-every-group-has-non-trivial-centre check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-every-group-has-non-trivial-centre check=attacked,script -->
 **False: "the class equation shows that every finite group with more than one element has a non-trivial centre."**
 
 *Why it is tempting.* For a group of prime power order the class equation does show it ([[grp.actions.eg-centre-of-a-p-group]]), and the argument seems to use nothing special.
@@ -533,7 +537,7 @@ Exercise 16 decides which of them come from groups. The values of $M_k$ in the t
 
 *Where the argument fails.* The argument needs one prime $p$ dividing $|G|$ and every class size greater than $1$; then $p$ divides $|Z(G)|$. In $S_3$ the sizes $2$ and $3$ have no common prime factor.
 
-<!-- unit: kind=false-statement id=grp.actions.false-equal-centraliser-orders-conjugate check=none -->
+<!-- unit: kind=false-statement id=grp.actions.false-equal-centraliser-orders-conjugate check=attacked -->
 **False: "two elements whose centralisers have the same order are conjugate."**
 
 *Why it is tempting.* Conjugate elements have conjugate centralisers, of the same order, and the class size is determined by the centraliser order; it looks as though the order should determine the class.
@@ -544,7 +548,7 @@ Exercise 16 decides which of them come from groups. The values of $M_k$ in the t
 
 *Where the argument fails.* The centraliser order fixes the size of the class, not the class: several classes can have the same size.
 
-<!-- unit: kind=false-statement id=grp.actions.false-complement-one-class-for-infinite-groups check=none -->
+<!-- unit: kind=false-statement id=grp.actions.false-complement-one-class-for-infinite-groups check=attacked -->
 **False: "Part 2 of the theorem on the complement of an index-2 subgroup holds for infinite groups" (finiteness dropped).**
 
 *Why it is tempting.* Part 1 holds for every group, and condition (i) makes sense for every group.
@@ -559,7 +563,7 @@ so conjugation never changes the parity of $k$: the elements outside $H$ form tw
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$, with $r^4 = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$, the conjugacy classes are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$ and $\lbrace rs, r^3 s \rbrace$. Let $R = \langle r \rangle$ and $K = \lbrace e, r^2, s, r^2 s \rbrace$, both of index $2$. For each of $R$ and $K$, list the classes of $D_4$ contained in it, and say which of them are single classes of the subgroup and which split. How many classes do $R$ and $K$ have?
 
 <details>
@@ -575,7 +579,7 @@ A class of $D_4$ lies in $R$ or $K$ or misses it, because $R$ and $K$ are normal
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.02 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 2.** Two elements of a finite group $G$ are chosen independently and uniformly at random. True or false?
 
 (a) For some finite group, the probability that they commute is $3/4$.
@@ -598,7 +602,7 @@ The probability is $k(G)/|G|$ by [[grp.actions.commuting-pairs]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** Let $x = (1\,2)(3\,4)$ in $S_4$ and $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a normal subgroup of index $6$.
 
 (a) Find $|C_{S_4}(x)|$, the subgroup $V_4\, C_{S_4}(x)$, and the number of classes of $V_4$ into which the class of $x$ in $S_4$ breaks.
@@ -619,7 +623,7 @@ The probability is $k(G)/|G|$ by [[grp.actions.commuting-pairs]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** The classes of $S_5$ that consist of even permutations are those of $e$ ($1$ element), of $(1\,2)(3\,4)$ ($15$), of $(1\,2\,3)$ ($20$) and of $(1\,2\,3\,4\,5)$ ($24$).
 
 (a) Find the sizes of the conjugacy classes of $A_5$.
@@ -640,7 +644,7 @@ The probability is $k(G)/|G|$ by [[grp.actions.commuting-pairs]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.05 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.05 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 5.** Let $G$ be a finite group. True or false?
 
 (a) A union of conjugacy classes of $G$ that contains $e$, and whose number of elements divides $|G|$, is a subgroup of $G$.
@@ -661,7 +665,7 @@ The probability is $k(G)/|G|$ by [[grp.actions.commuting-pairs]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.06 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 6.** True or false?
 
 (a) Let $G$ be finite, $H \trianglelefteq G$ of index $2$, and $x \in H$ with $|C_G(x)|$ odd. Then the class of $x$ in $G$ is the union of two classes of $H$.
@@ -682,7 +686,7 @@ The probability is $k(G)/|G|$ by [[grp.actions.commuting-pairs]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** Let $H \trianglelefteq G$ with $[G:H] = p$ prime, let $x \in H$, and suppose some $c \in G \setminus H$ commutes with $x$. The lines below, in the right order, prove that $\mathrm{cl}_G(x) = \mathrm{cl}_H(x)$. Two lines do not belong. Give the order, and name the two lines that do not belong.
 
 - **A.** So $K$ is a subgroup with $H \le K \le G$, and $[G:H] = [G:K]\,[K:H]$.
@@ -709,7 +713,7 @@ Line G is false in general: $ch$ commutes with $x$ only when $h$ does. In $S_4$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.08 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.08 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 8.** Supply the missing step (2) in this proof.
 
 > Let $N \trianglelefteq G$, let $x \in N$, let $g \in G$ and let $y = gxg^{-1}$.
@@ -731,7 +735,7 @@ The step must say both that $\varphi$ carries each element of $\mathrm{cl}_N(x)$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.09 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 9.** The following argument claims to show that there are finitely many finite groups with exactly $k$ conjugacy classes. Exactly one step is wrong. Which, and why? Give a group showing that the conclusion of step (4) is false.
 
 > Let $G$ be finite with exactly $k$ classes, with representatives $x_1 = e, x_2, \dots, x_k$, and let $c_i = |C_G(x_i)|$.
@@ -754,7 +758,7 @@ Steps (1), (2) and (5) are correct. The repair is [[grp.actions.unit-fraction-eq
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find a finite group $G$, a normal subgroup $N$ of index $5$, and an element $x \in N$ whose class in $G$ is the union of five classes of $N$.
 
 <details>
@@ -772,7 +776,7 @@ Conjugating: $(a,b)(1,1)(a,b)^{-1} = (a, a + b)(a^{-1}, -a^{-1}b) = (1, a)$. So 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.11 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** (a) Prove that a group of odd order has an odd number of conjugacy classes.
 (b) Does a group with an odd number of conjugacy classes have odd order?
 
@@ -789,7 +793,7 @@ Conjugating: $(a,b)(1,1)(a,b)^{-1} = (a, a + b)(a^{-1}, -a^{-1}b) = (1, a)$. So 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $G$ be a finite group and $N \trianglelefteq G$. Prove that $k(G) \ge k(G/N)$, and that $k(G) \ge k(G/N) + 1$ when $N \ne \lbrace e \rbrace$.
 
 <details>
@@ -805,7 +809,7 @@ Now let $N \ne \lbrace e \rbrace$. The class $\lbrace \bar e \rbrace$ of $G/N$ i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be finite and $H \le G$ of index $2$ such that $C_G(h) \subseteq H$ for every $h \in H$ other than $e$.
 
 (a) Prove that every element $a \notin H$ has order $2$ and satisfies $a h a^{-1} = h^{-1}$ for every $h \in H$.
@@ -821,7 +825,11 @@ Now let $N \ne \lbrace e \rbrace$. The class $\lbrace \bar e \rbrace$ of $G/N$ i
 
 (c) Inversion is an automorphism of $A$ because $A$ is abelian, and it has order $2$ unless $A = \lbrace e \rbrace$ (when $G \setminus A = \lbrace t \rbrace$ is one class, since $t$ is central), so the semidirect product exists ([[grp.products.semidirect-product]]); $A$ has index $2$. Its elements are $b$ and $bt$ with $b \in A$, and $t b t^{-1} = b^{-1}$. Let $h \in A$, $h \ne e$. Elements of $A$ commute with $h$. For $b \in A$, $(bt) h (bt)^{-1} = b (t h t^{-1}) b^{-1} = b h^{-1} b^{-1} = h^{-1}$. If $h^{-1} = h$ then $h^2 = e$, so the order of $h$ divides $2$ and the odd number $|A|$, hence $h = e$, which is excluded. So no element outside $A$ commutes with $h$: $C_G(h) = A$. By Part 2 of [[grp.actions.complement-of-index-two-is-one-class]], $G \setminus A$ is one class. $\blacksquare$
 
-So the groups of the theorem are exactly these "generalised dihedral" groups of an abelian group of odd order; $D_n$ with $n$ odd is the case $A = C_n$.
+*The two directions together.* Under the hypothesis of (a) and (b), fix $a \notin H$. Since $H$ has index $2$ and $a \notin H$, $G = H \cup Ha$ with the two cosets disjoint, so every element of $G$ is $h a^{\epsilon}$ for exactly one $h \in H$ and one $\epsilon \in \lbrace 0, 1 \rbrace$. By (a), $a^2 = e$ and $a h' a^{-1} = h'^{-1}$, so $a^{\epsilon} h' = h'^{(-1)^{\epsilon}} a^{\epsilon}$ and
+
+$$(h a^{\epsilon})(h' a^{\delta}) = h\, h'^{(-1)^{\epsilon}}\, a^{\epsilon + \delta} ,$$
+
+with $a^{\epsilon + \delta}$ read using $a^2 = e$. In $H \rtimes \langle t \rangle$, with $t$ acting by inversion, the product of $(h, t^{\epsilon})$ and $(h', t^{\delta})$ is $(h\, h'^{(-1)^{\epsilon}},\ t^{\epsilon + \delta})$ by the same rule. So $(h, t^{\epsilon}) \mapsto h a^{\epsilon}$ is a bijective homomorphism $H \rtimes \langle t \rangle \to G$, and $G$ is the group of (c) with $A = H$, which (b) shows is abelian of odd order. So the groups of the theorem are exactly these "generalised dihedral" groups of an abelian group of odd order; $D_n$ with $n$ odd is the case $A = C_n$.
 
 **Techniques.** [[tech.build-a-semidirect-product]] for the converse (c).
 
@@ -829,7 +837,7 @@ So the groups of the theorem are exactly these "generalised dihedral" groups of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.14 form=example-hunt marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.14 form=example-hunt marking=rule level=3 check=attacked -->
 **Exercise 14.** Find a finite group $G$ of the smallest possible order with a subgroup $H$ of index $2$ such that $G \setminus H$ is a single conjugacy class and $H$ is not cyclic. Say why no smaller group will do.
 
 <details>
@@ -843,11 +851,11 @@ So the groups of the theorem are exactly these "generalised dihedral" groups of 
 
 **Techniques.** [[tech.build-a-semidirect-product]].
 
-**Where else.** The smallest instance with $H$ cyclic is $S_3 = D_3$; the family is studied in [[grp.zoo.dn]] for $H$ cyclic.
+**Where else.** The smallest instance with $H$ cyclic and non-trivial is $S_3 = D_3$ (with $H = \lbrace e \rbrace$, $G = C_2$ already qualifies); the family is studied in [[grp.zoo.dn]] for $H$ cyclic.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $G$ be a finite group and $H$ a subgroup of index $2$. Prove that
 
 $$\tfrac{1}{2}\, k(H) \le k(G) \le 2\, k(H) .$$
@@ -877,7 +885,7 @@ The right bound is reached by $H = \lbrace e \rbrace$ in $C_2$. The left one is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.16 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.16 form=explore marking=judged level=4 check=attacked -->
 **Exercise 16.** Which finite groups have exactly four conjugacy classes?
 
 (a) List the solutions of $1 = 1/m_1 + 1/m_2 + 1/m_3 + 1/m_4$ in positive integers with $m_1 \le m_2 \le m_3 \le m_4$, and keep those in which every $m_i$ divides $m_4$.
@@ -891,7 +899,7 @@ The right bound is reached by $H = \lbrace e \rbrace$ in $C_2$. The left one is 
 
 (a) The fourteen solutions are listed in [[grp.actions.eg-unit-fraction-solutions]]. Twelve survive the divisibility test; $(2, 3, 10, 15)$ and $(3, 4, 4, 6)$ fail it.
 
-(b) The abelian groups of order $4$ have four one-element classes, centraliser orders $(4,4,4,4)$. $D_5$ has the classes $\lbrace e \rbrace$, $\lbrace r, r^4 \rbrace$, $\lbrace r^2, r^3 \rbrace$ and the five reflections, so $(2, 5, 5, 10)$. $A_4$ has class equation $12 = 1 + 3 + 4 + 4$ ([[grp.actions.eg-class-equation-of-a4]]), so $(3, 3, 4, 12)$. Conjecture: these four are all.
+(b) The abelian groups of order $4$ have four one-element classes, centraliser orders $(4,4,4,4)$. $D_5$ has the classes $\lbrace e \rbrace$, $\lbrace r, r^4 \rbrace$, $\lbrace r^2, r^3 \rbrace$ and the five reflections, so $(2, 5, 5, 10)$. $A_4$ has class equation $12 = 1 + 3 + 4 + 4$, so $(3, 3, 4, 12)$: Case 1 of [[grp.actions.pair-a4-in-s4-and-v4-in-a4]] finds its classes $\lbrace e \rbrace$, the three double transpositions, and two classes of four $3$-cycles. Conjecture: these four are all.
 
 (c) Let $G$ have four classes and $n = |G|$. Its centraliser orders, sorted, form a surviving solution with $m_4 = n$, as in Proof A of [[grp.actions.few-classes]]. Let $z$ be the number of entries equal to $n$; these are the central classes, so $z = |Z(G)|$. Two tests use the centre.
 
@@ -907,11 +915,11 @@ The other seven candidates have $z = 1$. Two more facts: an element $x$ lies in 
 - $(2,4,6,12)$, class sizes $6, 3, 2$. By Cauchy's theorem ([[grp.actions.cauchy]]) there is $y$ of order $3$; $3$ divides $|C_G(y)|$, which is not $12$ because the centre is trivial, so $y$ has centraliser order $6$. Again by Cauchy, $C_G(y)$ contains some $u$ of order $2$. Then $u$ commutes with $y \notin \lbrace e, u \rbrace$, so its centraliser order is not $2$; it is not $6$, because that class consists of conjugates of $y$, of order $3$; it is not $12$; so it is $4$. But $y \in C_G(u)$ has order $3$, which does not divide $4$. Impossible.
 - $(2,4,5,20)$ and $(2,3,7,42)$. Let $p = 5$ or $7$ respectively and let $x$ have centraliser order $p$. The elements of $C_G(x)$ other than $e$ have order $p$, so they lie in classes whose centraliser order is divisible by $p$, which is only the class of $x$. Comparing sizes ($1 + 4 = 5$, $1 + 6 = 7$), $P = C_G(x) = \lbrace e \rbrace \cup \mathrm{cl}(x)$: a subgroup of order $p$ that is a union of classes, hence normal ([[grp.actions.normal-subgroup-is-union-of-classes]]). $P$ is abelian and contains $x$, so $P \subseteq C_G(P) \subseteq C_G(x) = P$. Conjugation gives a homomorphism $G \to \mathrm{Aut}(P)$ with kernel $C_G(P) = P$ ([[grp.homs.n-over-c]]), so $G/P$ is isomorphic to a subgroup of $\mathrm{Aut}(P)$, which is isomorphic to the multiplicative group of $\mathbb{Z}/p$ ([[grp.homs.aut-of-cyclic]]) and so abelian. Hence $G/P$ is abelian of order $4$ or $6$, with that many classes, and by Exercise 12, $k(G) \ge 5$ or $k(G) \ge 7$. Impossible.
 - $(2,5,5,10)$, class sizes $5, 2, 2$. Let $x$ have centraliser order $5$; $x$ has order $5$, so $P = \langle x \rangle = C_G(x)$ has index $2$ and is normal. Let $t$ have centraliser order $2$; $t$ has order $2$, and $t \notin P$. Then $t x t^{-1} = x^j$ for some $j$, and $x = t^2 x t^{-2} = x^{j^2}$, so $j^2 \equiv 1 \pmod 5$ and $j \equiv \pm 1$. If $j \equiv 1$, then $t \in C_G(x) = P$, which is false. So $t x t^{-1} = x^{-1}$. The elements of $G$ are $x^i$ and $x^i t$ for $0 \le i < 5$, and they multiply by the rules $x^5 = e$, $t^2 = e$, $t x t^{-1} = x^{-1}$, which are the rules of $D_5$; so $x^i t^\epsilon \mapsto r^i s^\epsilon$ is an isomorphism $G \cong D_5$.
-- $(3,3,4,12)$, class sizes $4, 4, 3$. The elements of the two classes of size $4$ have centraliser order $3$, so they have order $3$: there are $8$ elements of order $3$, lying in $4$ subgroups of order $3$ (each holds two of them, and two different ones meet only in $e$). Let $\Omega$ be the set of these four subgroups, and let $G$ act on $\Omega$ by conjugation, with kernel $M$. $M$ is normal, so it is a union of classes containing $e$ whose size divides $12$: the possible sizes are $1$, $1 + 3 = 4$ and $12$ (the sums $5$, $8$, $9$ do not divide $12$). If some $Q \in \Omega$ is normal in $G$, then the class of an element of order $3$ in $Q$ lies in $Q$ and has at most $2$ elements, not $4$. If $M = G$, every $Q$ is normal. If $|M| = 4$, then $M$ normalises $Q$, so $MQ$ is a subgroup of order $|M||Q|/|M \cap Q| = 12$ ([[grp.cosets.product-formula]]), that is $MQ = G$, and $G$ normalises $Q$. Both are impossible, so $M = \lbrace e \rbrace$ and $G$ is isomorphic to a subgroup $L$ of $\mathrm{Sym}(\Omega) \cong S_4$ of order $12$ ([[grp.actions.permutation-representation]]). $L$ has index $2$, so it is normal and $S_4/L$ has order $2$; hence $\sigma^2 \in L$ for every $\sigma \in S_4$. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, so $L$ contains the eight $3$-cycles and $e$. Then $L \cap A_4$ is a subgroup of $A_4$ ([[grp.permutations.alternating-group]]) with at least $9$ elements, so it is $A_4$, and $L = A_4$.
+- $(3,3,4,12)$, class sizes $4, 4, 3$. The elements of the two classes of size $4$ have centraliser order $3$, so they have order $3$: there are $8$ elements of order $3$, lying in $4$ subgroups of order $3$ (each holds two of them, and two different ones meet only in $e$). Let $\Omega$ be the set of these four subgroups, and let $G$ act on $\Omega$ by conjugation, with kernel $M$. $M$ is normal, so it is a union of classes containing $e$ whose size divides $12$: the possible sizes are $1$, $1 + 3 = 4$ and $12$ (the sums $5$, $8$, $9$ do not divide $12$). If some $Q \in \Omega$ is normal in $G$, then the class of an element of order $3$ in $Q$ lies in $Q$ and has at most $2$ elements, not $4$. If $M = G$, every $Q$ is normal. If $|M| = 4$, take any $Q \in \Omega$. Since $M$ is normal, $MQ = QM$ is a subgroup ([[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]]); $M \cap Q$ is a subgroup of both, so its order divides $4$ and $3$ and it is $\lbrace e \rbrace$; so $|MQ| = |M||Q|/|M \cap Q| = 12$ ([[grp.cosets.product-formula]]), that is $MQ = G$. As $M$ is the kernel it normalises $Q$, and so does $Q$; hence $G = MQ$ normalises $Q$. Both are impossible, so $M = \lbrace e \rbrace$ and $G$ is isomorphic to a subgroup $L$ of $\mathrm{Sym}(\Omega) \cong S_4$ of order $12$ ([[grp.actions.permutation-representation]]). $L$ has index $2$, so it is normal and $S_4/L$ has order $2$; hence $\sigma^2 \in L$ for every $\sigma \in S_4$. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, so $L$ contains the eight $3$-cycles and $e$. Then $L \cap A_4$ is a subgroup of $A_4$ ([[grp.permutations.alternating-group]]) with at least $9$ elements, so it is $A_4$, and $L = A_4$.
 
 So the groups with exactly four classes are $C_4$, $V_4$, $D_5$ and $A_4$.
 
-*What else a reader might find.* The same method, with $147$ solutions for five classes, decides the groups with five classes; the tests T1 and T2 and the arguments with a normal subgroup of prime order carry over. The five candidates with trivial centre that were ruled out above show that the arithmetic alone is far from deciding: each passes the divisibility test and both tests on the centre, and each needed an argument about elements.
+*What else a reader might find.* For five classes the same first steps apply: the $147$ solutions of the equation with five terms, the divisibility test and the tests T1 and T2 on the centre. Identifying the survivors takes more work than above, and is not done here; the candidates include $(3, 4, 4, 8, 24)$ and $(3, 4, 5, 5, 60)$, which are the centraliser orders of $S_4$ and of $A_5$, and recognising those two groups from their class sizes needs arguments well beyond the ones used for four classes. The five candidates with trivial centre that were ruled out above show that the arithmetic alone is far from deciding: each passes the divisibility test and both tests on the centre, and each needed an argument about elements.
 
 **Techniques.** [[tech.rule-out-cyclic-central-quotient]] (test T1); [[tech.build-normal-subgroups-from-classes]] (the subgroups $P$ and $M$); [[tech.act-on-normal-subgroup-by-automorphisms]] (the candidates of orders $20$ and $42$); [[tech.identify-by-a-faithful-action-and-order]] (order $12$).
 
@@ -919,7 +927,7 @@ So the groups with exactly four classes are $C_4$, $V_4$, $D_5$ and $A_4$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.17 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.17 form=prove marking=judged level=4 check=attacked -->
 **Exercise 17.** Prove that a finite group with exactly $k$ conjugacy classes has order at most $k^{2^{k-1}}$.
 
 <details>
@@ -943,7 +951,7 @@ This proves the claim.
 
 *The groups.* If $G$ has exactly $k$ classes, the centraliser orders of representatives form a solution of $1 = 1/m_1 + \cdots + 1/m_k$ that contains $|G|$, as in the proof of [[grp.actions.finitely-many-groups-with-k-classes]]. Apply the claim with $a = b = 1$: $|G| \le k^{2^{k-1}}$. $\blacksquare$
 
-For $k = 1, 2, 3$ the bound is $1$, $2$, $9$ against the true largest orders $1$, $2$, $6$; for $k = 4$ it is $65536$ against $12$.
+For $k = 1, 2, 3$ the bound is $1^1 = 1$, $2^2 = 4$ and $3^4 = 81$, against the true largest orders $1$, $2$, $6$ ([[grp.actions.few-classes]]); for $k = 4$ it is $4^8 = 65536$, against $12$ (Exercise 16). The bound is far from sharp.
 
 **Techniques.** [[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational with a named denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]: the least denominator is bounded first.
 
@@ -951,7 +959,7 @@ For $k = 1, 2, 3$ the bound is $1$, $2$, $9$ against the true largest orders $1$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.18 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.18 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 18.** For each of the following sums, find a group whose class equation it is, or show that there is none. The order of the group would be the total.
 
 (a) $1 + 1 + 2 + 2 + 2$; (b) $1 + 2 + 2 + 5$; (c) $1 + 1 + 2$; (d) $1 + 1 + 1 + 3$; (e) $1 + 1 + 1 + 1 + 2 + 2$; (f) $1 + 3 + 6 + 6 + 8$.
@@ -973,7 +981,7 @@ In a class equation the number of terms equal to $1$ is $|Z(G)|$, the number of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.19 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.19 form=prove marking=judged level=2 check=attacked -->
 **Exercise 19.** Let $G$ and $H$ be finite groups. Prove that the conjugacy classes of $G \times H$ are the sets $K \times L$ with $K$ a class of $G$ and $L$ a class of $H$, and deduce that $k(G \times H) = k(G)\, k(H)$. Deduce also that the probability that two elements, chosen independently and uniformly, commute is the product of the same probabilities for $G$ and for $H$.
 
 <details>
@@ -995,7 +1003,7 @@ For example $k(S_3 \times C_3) = 3 \cdot 3 = 9$, and $D_4 \times C_2$ has $5 \cd
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.20 form=find-flaw marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.classes-and-subgroups.20 form=find-flaw marking=rule level=1 check=attacked,script -->
 **Exercise 20.** The following argument claims to show that $S_3$ has a non-trivial centre. Exactly one step is wrong. Which, and why?
 
 > (1) The class equation of $S_3$ reads $6 = |Z(S_3)| + s$, where $s$ is the sum of the sizes of the classes with more than one element.
@@ -1021,9 +1029,9 @@ Steps (1) and (2) are true, and (4) and (5) follow correctly from what comes bef
 
 **[[tech.act-by-conjugation-on-elements]]: orbits are classes, stabilisers are centralisers.** Every statement of the lesson is read through this action, of $G$ or of a subgroup: in the pair, in both splitting theorems, in the theorem on the complement of an index-2 subgroup and in the class-size arithmetic of [[grp.actions.few-classes]]. Where else: [[grp.actions.class-equation]]; [[grp.actions.commuting-pairs]]; [[grp.actions.eg-centre-of-a-p-group]].
 
-**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act, and watch each orbit break up.** The whole of the first half of the lesson: the classes of a normal subgroup inside a class of $G$ (both splitting theorems, the pair, Exercises 1, 3 and 4) and Exercise 15. Where else: [[grp.actions.normal-subgroup-orbits-equal-size]]; [[grp.actions.orbits-on-cosets-are-double-cosets]]; [[grp.permutations.class-splitting-in-an]].
+**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act, and watch each orbit break up.** The whole of the first half of the lesson: the classes of a normal subgroup inside a class of $G$ (both splitting theorems and the pair) and Exercise 15. Exercises 1, 3 and 4 apply the splitting theorems that this move proves, without making the move again, so their solutions do not tag it. Where else: [[grp.actions.normal-subgroup-orbits-equal-size]]; [[grp.actions.orbits-on-cosets-are-double-cosets]]; [[grp.permutations.class-splitting-in-an]].
 
-**[[tech.frattini-argument]]: correct an element of $G$ by one of $N$ so that it fixes the point.** Used in item 3 of the proof of [[grp.actions.class-splitting-in-normal-subgroup]], where the stabiliser of a piece is found to be $N\,C_G(x)$; Proof A of the prime-index theorem and Exercise 7 run it backwards, from $G = H\,C_G(x)$ to transitivity. Where else: [[grp.actions.transitive-subgroup-factorisation]]; [[grp.sylow.frattini-argument]].
+**[[tech.frattini-argument]]: correct an element of $G$ by one of $N$ so that it fixes the point.** Used in item 3 of the proof of [[grp.actions.class-splitting-in-normal-subgroup]], where the stabiliser of a piece is found to be $N\,C_G(x)$; Proof A of the prime-index theorem runs it backwards, from $G = H\,C_G(x)$ to transitivity. (Exercise 7 puts the lines of that proof in order; its solution reads the lines and tags no technique.) Where else: [[grp.actions.transitive-subgroup-factorisation]]; [[grp.sylow.frattini-argument]].
 
 **[[tech.compare-sizes-to-force-equality]]: prove one inclusion and let the count give the rest.** Proof B of the prime-index theorem; Step 3 of Proof A and the end of Proof B of the theorem on the complement. Where else: [[grp.actions.regular-criteria]]; [[x.grp.actions.orbit-stabiliser.03]].
 
@@ -1033,7 +1041,7 @@ Steps (1) and (2) are true, and (4) and (5) follow correctly from what comes bef
 
 **[[tech.identify-by-a-faithful-action-and-order]]: embed by a faithful action and compare orders.** The case $n = 6$ of Proof A of [[grp.actions.few-classes]] (on the class of size $3$) and the case of order $12$ in Exercise 16 (on the four subgroups of order $3$). Where else: [[grp.actions.n-factorial]]; [[grp.actions.simple-group-embeds-in-an]].
 
-**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes containing $\lbrace e \rbrace$, of order dividing $|G|$.** The kernel in the case $n = 6$ of Proof A of [[grp.actions.few-classes]]; the subgroups $P$ and $M$ of Exercise 16; part (b) of Exercise 5. Where else: [[x.grp.actions.class-equation.06]]; [[x.grp.actions.class-equation.12]].
+**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes containing $\lbrace e \rbrace$, of order dividing $|G|$.** The kernel in the case $n = 6$ of Proof A of [[grp.actions.few-classes]]; the subgroups $P$ and $M$ of Exercise 16. (Part (b) of Exercise 5 proves the fact behind the move, that a subgroup which is a union of classes is normal, and its solution names the move only under "Where else".) Where else: [[x.grp.actions.class-equation.06]]; [[x.grp.actions.class-equation.12]].
 
 **[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation maps $G$ to $\mathrm{Aut}(N)$ with kernel $C_G(N)$.** The candidates of orders $20$ and $42$ in Exercise 16. Where else: [[grp.actions.normal-of-smallest-prime-order-is-central]]; [[grp.homs.n-over-c]].
 
@@ -1062,8 +1070,25 @@ One move that recurs here is not in the registry: write $1$ (or a class equation
 
 ## Check record
 
-**Attack.** None yet. No unit has been examined by a second agent, and no unit is marked `attacked`.
+**Attack, round 1.** On 5 December 2026 one attacker, given only this file and not the script, read the whole lesson and examined every unit. It re-derived by hand every proof, the classification of the groups with three and four classes, the case analysis of Proof A of [[grp.actions.few-classes]], every witness and every argument that no smaller group will do. By its own throwaway script it recomputed the counts $1, 1, 3, 14, 147$ of solutions of the unit-fraction equation and the largest entries $1, 2, 6, 42, 1806$, the fourteen solutions for $k = 4$ and the twelve that survive the divisibility test, the class sizes $1, 2, 2, 2, 2, 9$ of the group of order $18$, and $k^{2^{k-1}}$ for $k \le 5$. It raised 12 objections: 1 error, 3 gaps, 3 unclear, 5 nits. The writer checked each one, recomputing in a scratch script where it made a concrete claim. All 12 were accepted and fixed; none is open and no unit is disputed. Every unit is now marked `attacked`.
 
-**Script.** `checks/classes_and_subgroups.py` asserts every concrete claim of the units marked `script`: the pair (the classes of $S_4$ in $A_4$ and of $A_4$ in $V_4$, the class of $(1\,2\,3)$ in $A_4$ as listed, the centralisers); the example on $D_n$ for $n = 3$ to $10$; the counts, largest entries and lists of solutions of the unit-fraction equation for $k \le 5$; the class counts and centres in the example on the bound $5/8$; the witnesses to the false statements on conjugacy in $A_3$, on inverses in $S_3$ and on the centre of $S_3$; and the answers to Exercises 1 to 4, 6, 9, 10, 11, 18 and 20.
+**The objections, and what was done about each.**
 
-It also asserts instances only, which do not earn the mark `script`: the example on $D_n$, for $n = 3$ to $10$ only; the general splitting theorem for $89$ choices of $(G, N, x)$ with $G$ among $S_4$, $A_4$, $D_6$ and $S_5$; the prime-index theorem for seven pairs, including the group of order $55$; the theorem on the complement for $S_3$, $D_5$, $D_7$ and the group of order $18$, and its failure for $D_4$, $D_6$ and $C_4$; the theorem on self-inverse classes for groups of orders $3$, $5$, $9$, $21$ and several of even order; the bound $5/8$ and its equality case for nine non-abelian groups; the least-denominator bound of Proof A of the lemma for $k \le 5$; Exercises 12 and 15 for a few pairs of groups; the bound of Exercise 17 against the true values for $k \le 5$, and the recursion behind it; the formula of Exercise 19 for $S_3 \times C_3$ and $D_4 \times C_2$; and, for the false statement on sums of divisors, that $C_4$, $V_4$, $C_6$ and $S_3$ do not have the class equations $1 + 1 + 2$ and $1 + 1 + 2 + 2$ (that no group has them is argued, not checked). Where a unit claims that no smaller group will do, or claims a classification, the script asserts the witnesses and the arithmetic but not the argument over all groups, and the unit is marked `none`: the false statements on $D_6$, $D_5$ and $D_4$, and Exercises 5 (the witnesses $C_4$ and $D_6$ are asserted), 14 (the group of order $18$, its class equation and that $G \setminus H$ is one class are asserted) and 16 (asserted: the twelve survivors of the divisibility test, the eight survivors of tests T1 and T2, the centraliser orders of $C_4$, $V_4$, $D_5$ and $A_4$, the class sizes behind each remaining candidate, and the class counts $5$ and $7$ of the affine groups of orders $20$ and $42$, which the solution does not use); for the infinite dihedral group it asserts the two conjugation identities only in finite dihedral groups $D_n$ with $n$ even.
+1. [[x.grp.actions.classes-and-subgroups.17]], error. The remark after the proof gave the bound $k^{2^{k-1}}$ as $1, 2, 9$ for $k = 1, 2, 3$; it is $1, 4, 81$. The old script asserted the bound against the true largest denominators, but not the numbers printed in the remark, so it did not catch them. Accepted and fixed: the remark now reads $1^1 = 1$, $2^2 = 4$, $3^4 = 81$ against $1, 2, 6$, and $4^8 = 65536$ against $12$, and says the bound is far from sharp. No other unit used these numbers. The script now asserts $1, 4, 81, 65536$, and that groups of orders $1, 2, 6, 12$ with $1, 2, 3, 4$ classes exist; that these orders are the largest rests on [[grp.actions.few-classes]] and Exercise 16 and is not checked.
+2. [[grp.actions.eg-splitting-in-dihedral]], [[x.grp.actions.classes-and-subgroups.05]], [[x.grp.actions.classes-and-subgroups.18]], gap. All three take the classes of $D_n$ (for $n$ even, the two classes of reflections; in $D_6$, the class $\lbrace s, r^2 s, r^4 s \rbrace$; the classes of $D_4$) from [[x.grp.actions.class-equation.07]], which was not in `assumes`. Accepted and fixed: it is now in `assumes`, with a reason naming the three units. It is an exercise of the earlier lesson 06 of this cluster, solved there for both parities of $n$. The text of the three units is unchanged.
+3. [[x.grp.actions.classes-and-subgroups.16]], gap. Part (b) took the class equation $12 = 1 + 3 + 4 + 4$ of $A_4$ from [[grp.actions.eg-class-equation-of-a4]], not in `assumes`. Accepted and fixed by citing this lesson's own pair instead: Case 1 of [[grp.actions.pair-a4-in-s4-and-v4-in-a4]] finds the classes of $A_4$, namely $\lbrace e \rbrace$, the three double transpositions and two classes of four $3$-cycles. So no new entry in `assumes` is needed.
+4. [[x.grp.actions.classes-and-subgroups.13]], gap. The sentence "so the groups of the theorem are exactly these generalised dihedral groups" needed the step from parts (a) and (b) to an isomorphism with $H \rtimes \langle t \rangle$; as written, part (c) proved only the converse. Accepted and fixed: a paragraph "The two directions together" now shows that every element of $G$ is $h a^{\epsilon}$ for exactly one pair $(h, \epsilon)$, since $G = H \cup Ha$ with the cosets disjoint; it computes $(h a^{\epsilon})(h' a^{\delta}) = h\,h'^{(-1)^{\epsilon}} a^{\epsilon + \delta}$ from $a^2 = e$ and $a h' a^{-1} = h'^{-1}$; and it concludes that $(h, t^{\epsilon}) \mapsto h a^{\epsilon}$ is an isomorphism. The connection "How the halves meet", which rests on this sentence, is now covered. The script checks the isomorphism for $D_3$, $D_5$ and $D_7$ (instances only).
+5. [[x.grp.actions.classes-and-subgroups.16]], nit. In the candidate $(3, 3, 4, 12)$ with $|M| = 4$, the product formula was applied without saying that $M \cap Q = \lbrace e \rbrace$ or that $MQ$ is a subgroup. Accepted and fixed: the solution now says that $MQ$ is a subgroup because $M$ is normal ([[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]]), and that $M \cap Q$ has order dividing both $4$ and $3$, so it is $\lbrace e \rbrace$. The script asserts in $A_4$ that each of the four subgroups of order $3$ meets $V_4$ only in $e$ and that the action on the four is faithful (instances only).
+6. [[x.grp.actions.classes-and-subgroups.16]], unclear. The remark claimed that the same method "decides" the groups with five classes and that the tests "carry over", which is not shown; those groups include $S_4$ and $A_5$, and recognising them takes far more. Accepted and fixed: the remark now says only that the first steps apply (the $147$ solutions, the divisibility test, T1 and T2), that identifying the survivors takes more work and is not done here, and that the candidates include $(3, 4, 4, 8, 24)$ and $(3, 4, 5, 5, 60)$, the centraliser orders of $S_4$ and $A_5$. No list of the groups with five classes is given, since nothing here proves one. The script asserts the $147$, the two centraliser tuples, and that both are solutions passing the divisibility test.
+7. [[grp.actions.few-classes.proof-element-orders]], nit. The title claimed Statement 2 and Statement 4, while the proof showed only that two classes force order $2$. Accepted and fixed: the title now names the forward direction of Statement 2, and the proof ends with the converse in one line and with Statement 4 from Statements 1 and 2, as in Proof A.
+8. [[grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes]] (the paragraph comparing the two proofs), unclear. "Any divisor of $[G:N]$ that the subgroups between $N$ and $G$ allow" read as if every intermediate subgroup gave a splitting, and "both use that $HC_G(x)$ is a subgroup" was true of Proof B only in case (a). Accepted and fixed: the paragraph now says that Proof A in both cases, and Proof B in case (a), use the subgroup $HC_G(x)$, and that the number of pieces $[G : N\,C_G(x)]$ is a divisor of $[G:N]$, being the index of the subgroup $N\,C_G(x)$ that contains $N$, and need not be $1$ or $[G:N]$ when the index is composite.
+9. [[x.grp.actions.classes-and-subgroups.02]], [[x.grp.actions.classes-and-subgroups.06]], [[x.grp.actions.classes-and-subgroups.11]], unclear. They were marked `script`, but parts 2(a), 6(a) and 11(a) are claims about every finite group, which a script can test only on instances. Accepted: the three are now marked `attacked` only, and the Script paragraph below says what is asserted for them (the witnesses $D_4 \times C_2$ to 2(b), $C_4$ to 6(b) and $S_3$ to 11(b), and 11(a) on instances). By the same rule the writer also removed the mark `script` from [[x.grp.actions.classes-and-subgroups.18]], whose answers "none" to (c), (d) and (e) are claims about every group of orders $4$, $6$ and $8$; the attacker did not raise this.
+10. The section "Techniques in this lesson", nit. It listed [[tech.restrict-the-action-to-a-subgroup]] for Exercises 1, 3 and 4, [[tech.frattini-argument]] for Exercise 7 and [[tech.build-normal-subgroups-from-classes]] for Exercise 5 (b), while those solutions tag none of them; and it listed [[tech.identify-by-a-faithful-action-and-order]] and [[tech.build-normal-subgroups-from-classes]] for Proof A of [[grp.actions.few-classes]], whose Packaging line named neither. Accepted and fixed, by making the section follow the units: the section now says that Exercises 1, 3 and 4 apply the splitting theorems without making the move again, that Exercise 7 only orders the lines of Proof A of the prime-index theorem, and that Exercise 5 (b) proves the fact behind the move without making it. The Packaging line of Proof A of [[grp.actions.few-classes]] now names the three moves it makes (a cyclic quotient by the centre ruled out for $n = 4$; the kernel found among unions of classes and the group identified by a faithful action for $n = 6$). For the same agreement the Packaging lines of the proof of the bound $5/8$ and of Proof B of the theorem on the complement now name [[tech.rule-out-cyclic-central-quotient]] and [[tech.compare-sizes-to-force-equality]], which the section already listed for them.
+11. The Check record, nit. Its first Script paragraph listed the example on $D_n$ among the claims of units marked `script`, while that unit was marked `none` and the second paragraph called the same check instances only. Accepted and fixed: the Script paragraph below has been rewritten to agree with the marks.
+12. [[x.grp.actions.classes-and-subgroups.14]], nit. "The smallest instance with $H$ cyclic is $S_3 = D_3$" is false as worded: $G = C_2$ with $H = \lbrace e \rbrace$ satisfies the hypothesis. Accepted and fixed: it now reads "with $H$ cyclic and non-trivial", and notes that $C_2$ with $H = \lbrace e \rbrace$ already qualifies. The script asserts both.
+
+**Changed after round 1.** The text of these units changed: [[grp.actions.few-classes.proof-unit-fractions]] (its Packaging line), [[grp.actions.few-classes.proof-element-orders]] (the title and the last paragraph), [[grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes]] (the comparison paragraph), [[grp.actions.commuting-probability-bound.proof-centre-has-index-at-least-four]] and [[grp.actions.complement-of-index-two-is-one-class.proof-bound-the-centraliser]] (their Packaging lines), and Exercises 13, 14, 16 and 17. Exercises 2, 6, 11 and 18 changed only their check marks. So did the front matter (`assumes`), the section "Techniques in this lesson", this record and the script. None of this has been re-examined by a second attacker.
+
+**Script.** `checks/classes_and_subgroups.py` builds the groups as permutation groups or from explicit multiplication rules and computes classes, centralisers and centres by brute force. It asserts every concrete claim of the units marked `script`: the pair (the classes of $S_4$ in $A_4$ and of $A_4$ in $V_4$, the class of $(1\,2\,3)$ in $A_4$ as listed, the centralisers); the counts, largest entries and lists of solutions of the unit-fraction equation for $k \le 5$; the class counts and centres in the example on the bound $5/8$; the witnesses to the false statements on conjugacy in $A_3$, on inverses in $S_3$ and on the centre of $S_3$; and the answers to Exercises 1, 3, 4, 9, 10 and 20. The remark in the example on the unit-fraction equation that no group gives $(2, 4, 4)$ is taken from Proof A of [[grp.actions.few-classes]]; the script asserts only that $C_4$ and $V_4$ do not give it.
+
+It also asserts instances only, which do not earn the mark `script`: the example on $D_n$, for $n = 3$ to $10$; the general splitting theorem for $89$ choices of $(G, N, x)$ with $G$ among $S_4$, $A_4$, $D_6$ and $S_5$; the prime-index theorem for seven pairs, including the group of order $55$; the theorem on the complement for $S_3$, $D_5$, $D_7$ and the group of order $18$, and its failure for $D_4$, $D_6$ and $C_4$; the theorem on self-inverse classes for groups of orders $3$, $5$, $9$, $21$ and several of even order; the bound $5/8$ and its equality case for nine non-abelian groups; the least-denominator bound of Proof A of the lemma for $k \le 5$; Exercise 2 (the witness $D_4 \times C_2$ to (b); (a) is argued); Exercise 6 (the witness $C_4$ to (b); (a) is argued); Exercise 11 (the witness $S_3$ to (b), and (a) for four groups of odd order); Exercises 12 and 15 for a few pairs of groups; Exercise 13, the isomorphism of "The two directions together" for $D_3$, $D_5$ and $D_7$; Exercise 17, the bound against the true largest denominators for $k \le 5$, the recursion behind it, and the numbers of the remark; Exercise 18 (the witnesses to (a), (b) and (f), and for (c), (d) and (e) only that the centre would have index $2$); the formula of Exercise 19 for $S_3 \times C_3$ and $D_4 \times C_2$; and, for the false statement on sums of divisors, that $C_4$, $V_4$, $C_6$ and $S_3$ do not have the class equations $1 + 1 + 2$ and $1 + 1 + 2 + 2$ (that no group has them is argued, not checked). Where a unit claims that no smaller group will do, or claims a classification, the script asserts the witnesses and the arithmetic but not the argument over all groups, and the unit is not marked `script`: the false statements on $D_6$, $D_5$ and $D_4$, and Exercises 5 (the witnesses $C_4$ and $D_6$ are asserted), 14 (the group of order $18$, its class equation, that $G \setminus H$ is one class, and the remark that $C_2$ with $H = \lbrace e \rbrace$ and $S_3$ with $H = A_3$ qualify) and 16 (asserted: the twelve survivors of the divisibility test, the eight survivors of tests T1 and T2, the centraliser orders of $C_4$, $V_4$, $D_5$ and $A_4$, the class sizes behind each remaining candidate, the class counts $5$ and $7$ of the affine groups of orders $20$ and $42$, which the solution does not use, the four subgroups of order $3$ of $A_4$ with the faithful action on them, and the numbers in the remark on five classes); for the infinite dihedral group it asserts the two conjugation identities only in finite dihedral groups $D_n$ with $n$ even. The script runs in about ten seconds.

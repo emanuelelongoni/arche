@@ -448,7 +448,7 @@ done("x.grp.actions.classes-and-subgroups.04")
 
 # --- Exercise 2 ------------------------------------------------------------------------
 assert len(D4C2.centre()) == 4 and commuting_ratio(D4C2) == Fraction(5, 8)
-done("x.grp.actions.classes-and-subgroups.02")
+done("x.grp.actions.classes-and-subgroups.02", "the witness D4 x C2 to (b) only; (a) is argued, not checked")
 
 # --- Exercise 5 ------------------------------------------------------------------------
 C4 = cyclic(4)
@@ -473,7 +473,7 @@ done("x.grp.actions.classes-and-subgroups.05")
 # --- Exercise 6 ------------------------------------------------------------------------
 assert C4.cl(1) == frozenset({1}) and C4.inv(1) == 3
 assert self_inverse_classes(C4) == [frozenset({0}), frozenset({2})]
-done("x.grp.actions.classes-and-subgroups.06")
+done("x.grp.actions.classes-and-subgroups.06", "the witness C4 to (b) only; (a) is argued, not checked")
 
 # --- Exercise 9 ------------------------------------------------------------------------
 assert S3.k() == 3 and centraliser_tuple(S3) == (2, 3, 6) and len(S3) == 6 > 3
@@ -496,7 +496,21 @@ outside = [g for g in C3C3.elts if g[1] == 1]
 assert C3C3.cl(outside[0]) == frozenset(outside) and len(outside) == 9
 assert all(C3C3.order(h) in (1, 3) for h in H18)         # no element of order 9: not cyclic
 assert C3C3.k() == 6 and C3C3.class_sizes() == [1, 2, 2, 2, 2, 9]
-done("x.grp.actions.classes-and-subgroups.14")
+# "Where else": C_2 with H = {e} already qualifies; S_3 with H = A_3 is the smallest with H cyclic and non-trivial
+assert check_complement(cyclic(2), [0]) and check_complement(S3, A3)
+done("x.grp.actions.classes-and-subgroups.14", "the example and the remark; that no smaller group will do is argued")
+
+# --- Exercise 13 (instances of the isomorphism in "The two directions together") --------
+# for D_n (n odd) with H the rotations and a = s: (h, t^eps) -> h a^eps from (C_n x| <t>) onto D_n
+for n in (3, 5, 7):
+    Dn, r, s = dihedral(n)
+    H = [power(Dn, r, j) for j in range(n)]
+    assert check_complement(Dn, H)
+    SD = inverting(n, 1)
+    phi = {g: Dn.mul(power(Dn, r, g[0][0]), s if g[1] else Dn.e) for g in SD.elts}
+    assert len(set(phi.values())) == 2 * n                                   # bijective
+    assert all(phi[SD.mul(g, h)] == Dn.mul(phi[g], phi[h]) for g in SD.elts for h in SD.elts)
+done("x.grp.actions.classes-and-subgroups.13", "instances only: the isomorphism for D3, D5, D7")
 
 # --- Exercise 11 -----------------------------------------------------------------------
 for G in (cyclic(3), cyclic(9), affine(7, [1, 2, 4]), affine(13, [1, 3, 9]), inverting(3, 1)):
@@ -504,7 +518,7 @@ for G in (cyclic(3), cyclic(9), affine(7, [1, 2, 4]), affine(13, [1, 3, 9]), inv
         assert G.k() % 2 == 1
 assert affine(7, [1, 2, 4]).k() == 5 and affine(13, [1, 3, 9]).k() == 7
 assert S3.k() == 3
-done("x.grp.actions.classes-and-subgroups.11", "the witness S3; (a) on instances only")
+done("x.grp.actions.classes-and-subgroups.11", "the witness S3 to (b); (a) on instances only")
 
 # --- Exercise 12 -----------------------------------------------------------------------
 # k(G) >= k(G/N) + 1 for N non-trivial normal: instances by counting the classes of G that meet each coset
@@ -568,7 +582,18 @@ for s, sz in (((2, 3, 7, 42), [1, 6, 14, 21]), ((2, 3, 8, 24), [1, 3, 8, 12]), (
     assert sorted(s[-1] // m for m in s) == sz
 # the affine groups of orders 20 and 42 have 5 and 7 classes
 assert affine(5, [1, 2, 3, 4]).k() == 5 and affine(7, [1, 2, 3, 4, 5, 6]).k() == 7
-done("x.grp.actions.classes-and-subgroups.16")
+# order 12, in A_4: four subgroups of order 3, each meeting V_4 in e, and the action on them faithful
+A4G = perm_group([P([[1, 2, 3]], 4), P([[1, 2], [3, 4]], 4)], 4)
+threes = {frozenset([A4G.e, g, A4G.mul(g, g)]) for g in A4G.elts if A4G.order(g) == 3}
+assert len(threes) == 4 and all(Q & set(V4) == {A4G.e} for Q in threes)
+assert [g for g in A4G.elts if all(frozenset(A4G.conj(g, z) for z in Q) == Q for Q in threes)] == [A4G.e]
+# the remark on five classes: 147 solutions; S_4 and A_5 give two of the candidates
+sols5 = unit_fraction_solutions(Fraction(1), 5)
+A5G = perm_group(list(AlternatingGroup(5).generators), 5)
+assert len(sols5) == 147 and S4.k() == 5 and A5G.k() == 5
+assert centraliser_tuple(S4) == (3, 4, 4, 8, 24) and centraliser_tuple(A5G) == (3, 4, 5, 5, 60)
+assert all(t in sols5 and all(t[-1] % m == 0 for m in t) for t in ((3, 4, 4, 8, 24), (3, 4, 5, 5, 60)))
+done("x.grp.actions.classes-and-subgroups.16", "the arithmetic and the instances; the classification is argued")
 
 # --- Exercise 17 -----------------------------------------------------------------------
 for kk in range(1, 6):
@@ -580,7 +605,10 @@ for kk in range(1, 6):
     for bb in range(1, 6):
         assert D(kk, bb) <= (kk * bb) ** (2 ** (kk - 1))
 assert [D(kk, 1) for kk in range(1, 5)] == [1, 2, 18, 4608]
-done("x.grp.actions.classes-and-subgroups.17", "the bound against the largest denominators for k = 1..5")
+# the remark: the bound is 1, 4, 81, 65536 for k = 1..4; groups of orders 1, 2, 6, 12 with k classes exist
+assert [kk ** (2 ** (kk - 1)) for kk in range(1, 5)] == [1, 4, 81, 65536]
+assert [(len(G), G.k()) for G in (cyclic(1), cyclic(2), S3, A4G)] == [(1, 1), (2, 2), (6, 3), (12, 4)]
+done("x.grp.actions.classes-and-subgroups.17", "the bound against the largest denominators for k = 1..5, and the numbers of the remark")
 
 # --- Exercise 18 -----------------------------------------------------------------------
 assert D4.class_sizes() == [1, 1, 2, 2, 2] and Q8.class_sizes() == [1, 1, 2, 2, 2]
@@ -588,7 +616,7 @@ assert D5.class_sizes() == [1, 2, 2, 5] and S4.class_sizes() == [1, 3, 6, 6, 8]
 for sizes in ([1, 1, 2], [1, 1, 1, 3], [1, 1, 1, 1, 2, 2]):
     n, z = sum(sizes), sizes.count(1)
     assert all(n % d == 0 for d in sizes) and (n // z) == 2
-done("x.grp.actions.classes-and-subgroups.18")
+done("x.grp.actions.classes-and-subgroups.18", "the witnesses to (a), (b), (f) and the arithmetic of (c) to (e)")
 
 # --- Exercise 19 (instances) -----------------------------------------------------------
 assert direct(S3, cyclic(3)).k() == 9 == S3.k() * 3

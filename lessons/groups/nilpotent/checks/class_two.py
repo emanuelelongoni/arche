@@ -252,6 +252,26 @@ H3 = heisenberg(3)
 M27 = affine(9, [4])
 assert D4.order == 8 and Q8.order == 8 and H3.order == 27 and M27.order == 27 and D8.order == 16
 
+
+def is_abelian(G):
+    return all(G.mul(a, b) == G.mul(b, a) for a in G.gens for b in G.gens)
+
+
+# --- preamble: the model M_{p^3} ------------------------------------------------------------
+# for odd p: order p^3, not abelian, the translation z -> z + 1 has order p^2
+for p_ in (3, 5, 7):
+    Mp = affine(p_ * p_, [1 + p_])
+    assert Mp.order == p_ ** 3 and not is_abelian(Mp) and Mp.order_of((1, 1)) == p_ * p_
+# for p = 2: M_8 is D_4 (five elements of order 2, z -> z + 1 of order 4, z -> -z of order 2),
+# and Q_8 is also non-abelian of order 8 with elements of order 4
+M8 = affine(4, [3])
+assert M8.order == 8 and not is_abelian(M8)
+assert len([g for g in M8.elts if M8.order_of(g) == 2]) == 5 == len([g for g in D4.elts if D4.order_of(g) == 2])
+assert M8.order_of((1, 1)) == 4 and M8.order_of((3, 0)) == 2
+assert M8.conj((1, 1), (3, 0)) == M8.inv((1, 1))
+assert not is_abelian(Q8) and Q8.order_of(QI) == 4
+done("preamble: the model M_{p^3}")
+
 # --- grp.nilpotent.pair-d4-and-order-27 ------------------------------------------------
 # D_4: x = r, y = s; c = [s, r] = r^2; the discrepancies (x^n y^n)^-1 (xy)^n for n = 1..4
 c4 = D4.comm(s, r)
@@ -272,6 +292,15 @@ disc = [M27.mul(M27.inv(M27.mul(M27.pw(x27, n), M27.pw(y27, n))), M27.pw(M27.mul
         for n in range(1, 7)]
 assert disc == [M27.e, c27, M27.e, M27.e, c27, M27.e]
 assert M27.order_of(x27) == 9 and M27.order_of(y27) == 3
+assert M27.pw(M27.mul(x27, y27), 3) != M27.e
+assert D4.pw(D4.mul(r, s), 4) == D4.e == D4.mul(D4.pw(r, 4), D4.pw(s, 4))
+# both groups have class 2: not abelian, and G' <= Z(G)
+for G in (D4, M27):
+    assert not is_abelian(G) and G.derived() <= G.centre()
+# the correction factor at n is c^(n(n-1)/2), for n = 1..12
+for n in range(1, 13):
+    for G, xx_, yy_, cc in ((D4, r, s, c4), (M27, x27, y27, c27)):
+        assert G.mul(G.inv(G.mul(G.pw(xx_, n), G.pw(yy_, n))), G.pw(G.mul(xx_, yy_), n)) == G.pw(cc, n * (n - 1) // 2)
 done("grp.nilpotent.pair-d4-and-order-27")
 
 # --- grp.nilpotent.alternating-pairing ---------------------------------------------------
@@ -424,6 +453,31 @@ assert len([x for x in Q8.elts if Q8.pw(x, 2) == Q8.e]) == 2
 assert {H3.pw(x, 3) for x in H3.elts} == {H3.e}
 assert {M27.pw(x, 3) for x in M27.elts} == set(M27.centre())
 assert len([x for x in M27.elts if M27.pw(x, 3) == M27.e]) == 9
+for G, p_ in ((D4, 2), (Q8, 2), (H3, 3), (M27, 3)):
+    Z = G.centre()
+    # G/Z is C_p x C_p: abelian of order p^2 and exponent p; G' has exponent p
+    assert G.order // len(Z) == p_ * p_ and G.quotient_exponent(Z) == p_ and G.exponent_of(G.derived()) == p_
+    assert G.derived() <= Z
+    # the values of the pairing are the powers of one commutator
+    vals = G.commutators()
+    assert any(frozenset(G.pw(c_, k) for k in range(p_)) == vals for c_ in vals)
+# D_4: Z = G' = {e, r^2}, [r, s] = r^2; squaring not an endomorphism; squares e and r^2;
+# the six solutions of x^2 = e do not form a subgroup
+assert D4.centre() == D4.derived() == frozenset({D4.e, D4.pw(r, 2)}) and D4.comm(r, s) == D4.pw(r, 2)
+assert not all(D4.pw(D4.mul(x, y), 2) == D4.mul(D4.pw(x, 2), D4.pw(y, 2)) for x in D4.elts for y in D4.elts)
+assert {D4.pw(x, 2) for x in D4.elts} == {D4.e, D4.pw(r, 2)}
+inv_d4 = {x for x in D4.elts if D4.pw(x, 2) == D4.e}
+assert D4.closure(inv_d4) != frozenset(inv_d4)
+# Q_8: Z = G' = {1, -1}, [i, j] = -1, (ij)^2 = -1, i^2 j^2 = 1; solutions of x^2 = e: {1, -1}, a subgroup
+assert Q8.centre() == Q8.derived() == frozenset({Q1, QM}) and Q8.comm(QI, QJ) == QM
+assert Q8.pw(Q8.mul(QI, QJ), 2) == QM and Q8.mul(Q8.pw(QI, 2), Q8.pw(QJ, 2)) == Q1
+assert {x for x in Q8.elts if Q8.pw(x, 2) == Q8.e} == {Q1, QM}
+# H(F_3): Z = G' = {(0, 0, c)}; cubing is an endomorphism (it is trivial)
+assert H3.centre() == H3.derived() == frozenset(((0, 0), (t,)) for t in range(3))
+# M_27: Z = G' = translations by 0, 3, 6; cubing is an endomorphism, image Z
+assert M27.centre() == M27.derived() == frozenset({(1, 0), (1, 3), (1, 6)})
+for G in (H3, M27):
+    assert all(G.pw(G.mul(x, y), 3) == G.mul(G.pw(x, 3), G.pw(y, 3)) for x in G.elts for y in G.elts)
 done("grp.nilpotent.eg-pairing-in-small-groups")
 
 # --- grp.nilpotent.eg-heisenberg-over-rings ---------------------------------------------
@@ -504,6 +558,11 @@ assert M16.centre() == M16.closure([(2, 0)]) and len(M16.centre()) == 4
 assert M16.derived() == frozenset({(0, 0), (4, 0)})
 for G in (C4C4, M16):
     assert G.order // len(G.centre()) == 4 and quotient_is_b_times_b(G, G.centre())
+    assert G.derived() < G.centre() and G.quotient_exponent(G.centre()) == 2  # G/Z = C_2 x C_2
+assert (2, 0) in C4C4.centre() and (0, 2) in C4C4.centre()  # a^2 and b^2 central
+assert C4C4.conj((2, 0), b) == (2, 0) and C4C4.conj(a, C4C4.pw(b, 2)) == a
+assert M16.mul(M16.mul(b, (2, 0)), b) == (2, 0) and (4, 0) in M16.centre()  # b a^2 b = a^2; a^4 central
+assert M16.order_of(a) == 8
 done("grp.nilpotent.eg-centre-larger-than-derived")
 
 # --- grp.nilpotent.eg-d8-not-bilinear ----------------------------------------------------
@@ -514,10 +573,13 @@ assert D8.mul(D8.comm(r8, s8), D8.comm(s8, s8)) == D8.pw(r8, -2) != D8.pw(r8, 2)
 assert D8.pw(rs8, 2) == D8.e
 assert D8.mul(D8.mul(D8.pw(r8, 2), D8.pw(s8, 2)), D8.comm(s8, r8)) == D8.pw(r8, 4) != D8.e
 assert D8.upper_central_length() == 3 and D8.comm(r8, s8) not in D8.centre()
+assert D8.mul(D8.comm(r8, s8), s8) != D8.mul(s8, D8.comm(r8, s8)) and D8.pw(r8, 4) != D8.e
+assert D8.order == 16
 done("grp.nilpotent.eg-d8-not-bilinear")
 
 # --- grp.nilpotent.false-power-of-product-in-class-two ------------------------------------
 assert D4.pw(D4.mul(r, s), 2) == D4.e != D4.mul(D4.pw(r, 2), D4.pw(s, 2))
+assert D4.mul(D4.pw(r, 2), D4.pw(s, 2)) == D4.pw(r, 2) and D4.comm(s, r) == D4.pw(r, 2) in D4.centre()
 done("grp.nilpotent.false-power-of-product-in-class-two")
 
 # --- grp.nilpotent.false-elements-of-order-p-form-subgroup --------------------------------
@@ -612,6 +674,7 @@ assert Q8.comm(QI, QJ) == QM and Q8.comm(QI3, QJ) == QM
 assert Q8.pw(Q8.mul(QI, QJ), 2) == QM and Q8.mul(Q8.pw(QI, 2), Q8.pw(QJ, 2)) == Q1
 good = [n for n in range(1, 9) if Q8.pw(Q8.mul(QI, QJ), n) == Q8.mul(Q8.pw(QI, n), Q8.pw(QJ, n))]
 assert good == [1, 4, 5, 8]
+assert Q8.commutators() <= {Q1, QM} == set(Q8.centre())  # class 2
 done("x.grp.nilpotent.class-two.01")
 
 # --- x.grp.nilpotent.class-two.02 --------------------------------------------------------
@@ -684,6 +747,43 @@ assert (2 * 1) // 2 == 1 and all((p * (p - 1) // 2) % p == 0 for p in (3, 5, 7, 
 assert D4.pw(D4.mul(s, rs), 2) != D4.mul(D4.pw(s, 2), D4.pw(rs, 2))
 done("x.grp.nilpotent.class-two.08")
 
+# --- x.grp.nilpotent.class-two.09 --------------------------------------------------------
+# in the free group on x, y, w: exactly one expression u^w v, with u and v commutators of two of
+# the letters, equals [xw, y], namely [x, y]^w [w, y]
+
+
+def fred(word):
+    out = []
+    for letter in word:
+        if out and out[-1] == (letter[0], -letter[1]):
+            out.pop()
+        else:
+            out.append(letter)
+    return tuple(out)
+
+
+def finv(word):
+    return tuple((a_, -e_) for a_, e_ in reversed(word))
+
+
+def fmul(*words):
+    return fred(sum(words, ()))
+
+
+def fcomm(u, v):
+    return fmul(finv(u), finv(v), u, v)
+
+
+FL = {c_: ((c_, 1),) for c_ in "xyw"}
+target9 = fcomm(fmul(FL["x"], FL["w"]), FL["y"])
+cands = {(a_, b_): fcomm(FL[a_], FL[b_]) for a_ in "xyw" for b_ in "xyw" if a_ != b_}
+fits = [(ku, kv) for ku, u in cands.items() for kv, v in cands.items()
+        if fmul(finv(FL["w"]), u, FL["w"], v) == target9]
+assert fits == [(("x", "y"), ("w", "y"))]
+# the equality after it fails in D_8, where [r, s]^s != [r, s]
+assert D8.conj(D8.comm(r8, s8), s8) == D8.pw(r8, 2) != D8.comm(r8, s8)
+done("x.grp.nilpotent.class-two.09")
+
 # --- x.grp.nilpotent.class-two.10 --------------------------------------------------------
 for G, p in ((D4, 2), (Q8, 2), (H3, 3), (M27, 3), (C2D4, 2), (C4C4, 2), (M16, 2), (H2, 2)):
     Z = G.centre()
@@ -734,6 +834,15 @@ Cx = QC4.closure([xx])
 assert Cx == frozenset({(Q1, 0), (QI, 1), (QM, 2), (Q8.pw(QI, 3), 3)})
 assert QC4.conj(xx, (QJ, 0)) == (Q8.pw(QI, 3), 1) and (Q8.pw(QI, 3), 1) not in Cx
 assert QC3.mul(QC3.pw((QI, 1), 7), (Q1, 0)) == (Q8.pw(QI, 3), 1)
+assert QC2.pw((QI, 1), 3) == (Q8.pw(QI, 3), 1)  # m = 3 in Q_8 x C_2
+# Q_8 x Z (second coordinate an integer): (i, 1)^m = (i^m, m), and (j, 0) conjugates (i, 1) to (-i, 1)
+for m_ in range(-12, 13):
+    g_, k_ = Q1, 0
+    for _ in range(abs(m_)):
+        g_ = Q8.mul(g_, QI if m_ > 0 else Q8.inv(QI))
+        k_ += 1 if m_ > 0 else -1
+    assert (g_, k_) == (Q8.pw(QI, m_), m_)
+assert Q8.conj(QI, QJ) == Q8.pw(QI, 3) != QI
 done("x.grp.nilpotent.class-two.13")
 
 # --- x.grp.nilpotent.class-two.14 --------------------------------------------------------
@@ -746,6 +855,17 @@ assert table["H(Z/3)"] == [0, 1, 3, 4, 6, 7, 9]
 assert table["affine maps of Z/9"] == [0, 1, 3, 4, 6, 7, 9]
 assert [n for n in range(0, 7) if all(D3.pw(D3.mul(x, y), n) == D3.mul(D3.pw(x, n), D3.pw(y, n))
                                        for x in D3.elts for y in D3.elts)] == [0, 1, 6]
+# instances of "what else": with m = exp(G'), the good n are periodic modulo 2m (m if m is odd)
+# and closed under n -> 1 - n
+for G in class_two_list:
+    m_ = G.exponent_of(G.derived())
+    period = m_ if m_ % 2 else 2 * m_
+
+    def good_n(n, G=G):
+        return all(G.pw(G.mul(x, y), n) == G.mul(G.pw(x, n), G.pw(y, n)) for x in G.elts for y in G.elts)
+    goods = {n: good_n(n) for n in range(-period, 2 * period + 1)}
+    for n in range(-period, period + 1):
+        assert goods[n] == goods[n + period] == goods[1 - n], (G.name, n)
 done("x.grp.nilpotent.class-two.14")
 
 # --- x.grp.nilpotent.class-two.15 --------------------------------------------------------

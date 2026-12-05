@@ -409,6 +409,8 @@ P5 = closure([x5])
 assert len([H for H in SUBS_A5 if len(H) == 5]) == 6
 assert len(normaliser(P5, A5)) == 10 and 60 // 10 == 6
 assert [k for k in range(1, 5) if 4 % k == 0 and k % 5 == 1] == [1]
+other5 = frozenset(conj(g, x2) for g in A5)
+assert all(mul(y, y) in cx for y in other5)
 done("grp.zoo.a5-missing-subgroup-orders.proof-element-orders-and-normalisers")
 
 assert by_order(SUBS_A5) == {1: 1, 2: 15, 3: 10, 4: 5, 5: 6, 6: 10, 10: 6, 12: 5, 60: 1}
@@ -434,6 +436,7 @@ ten = [H for H in SUBS_A5 if len(H) == 10]
 assert len(ten) == 6 and all(order_stats(H) == {1: 1, 2: 5, 5: 4} for H in ten)
 assert {normaliser(H, A5) for H in SUBS_A5 if len(H) == 5} == set(ten)
 assert all(sum(1 for h in H if h in cx) == 2 for H in SUBS_A5 if len(H) == 5)
+assert conj(P("(2 5)(3 4)"), x5) == inv(x5) and normaliser(P5, A5) == closure([x5, P("(2 5)(3 4)")])
 # order 12: the point stabilisers
 twelve = [H for H in SUBS_A5 if len(H) == 12]
 assert set(twelve) == {stab(i, A5) for i in range(1, 6)}
@@ -697,6 +700,15 @@ for M in G:
 stabF0 = {M for M in G if act_frame(M, F0) == F0}
 assert stabF0 == Tgrp and sorted(morder(M) for M in stabF0) == [1] + [2] * 3 + [3] * 8
 assert act_frame(R, F0) != F0
+diag_dirs = [vec(a_, b_, c_) for a_, b_, c_ in product((1, -1), repeat=3)]
+for M in Tgrp:
+    if morder(M) == 3:
+        assert sum(fixes(M, d) for d in diag_dirs) == 2
+assert all(scale(PHI * PHI / 3, d) in cents for d in diag_dirs)
+assert scale(Q5(Fraction(1, 3)), add(add(v0, vec(1, PHI, 0)), vec(PHI, 0, 1))) == scale((1 + PHI) / 3, vec(1, 1, 1))
+assert dist2(v0, vec(0, 1, -PHI)) == 4 * PHI * PHI and dist2(v0, neg(v0)) == 4 + 4 * PHI * PHI
+assert dist2(v0, vec(1, -PHI, 0)) == 4 * PHI + 4 and dist2(v0, vec(PHI, 0, -1)) == 4 * PHI + 4
+assert dist2(vec(1, PHI, 0), vec(-PHI, 0, 1)) == 4 * PHI + 4
 assert len({act_frame(M, F0) for M in mclosure([R])}) == 5
 # the kinds of rotation and the permutations they make of the five cubes
 for M in G:
@@ -788,6 +800,8 @@ assert closure([P("(1 2 3)"), P("(3 4 5)")]) == A5set
 for u in types["3"]:
     for v in types["5"]:
         assert closure([u, v]) == A5set
+assert len(closure([x5, P("(2 5)(3 4)")])) == 10
+assert closure([P("(1 2 3)"), P("(2 3 4)")]) == stab(5, A5)
 done("grp.zoo.eg-a5-generated-by-orders-three-and-five")
 
 assert sorted(len(H) for H in SUBS_A5 if is_normal(H, A5)) == [1, 60]
@@ -799,11 +813,16 @@ done("grp.zoo.eg-s5-series")
 # False statements
 
 assert 60 % 2 == 0 and 60 % 3 == 0
+assert sorted({len(H) for H in SUBS_A5} - {1, 60}) == [2, 3, 4, 5, 6, 10, 12]
+assert not any(is_normal(H, A5) for H in SUBS_A5 if len(H) not in (1, 60))
 done("grp.zoo.false-simple-groups-have-prime-order")
 ca, cb = P("(2 3)(4 5)"), P("(1 2)(4 5)")
 assert mul(cb, ca) == P("(1 3 2)") or mul(ca, cb) == P("(1 3 2)")
 assert mul(ca, cb) == P("(1 3 2)") and comm(ca, cb) == P("(1 2 3)")
 assert derived(A5) == A5set
+S3 = [tuple(p) for p in permutations(range(1, 4))]
+assert derived(S3, 3) == frozenset(p for p in S3 if sign(p) == 1)
+assert derived(A4, 4) == V4in4 and derived(S4, 4) == frozenset(A4)
 done("grp.zoo.false-derived-subgroup-is-always-proper")
 assert x2 not in cx and len(cx) == 12 and order(x2) == 5
 done("grp.zoo.false-five-cycles-form-one-class-in-a5")
@@ -813,6 +832,9 @@ assert all(solvable(H, 5) for H in SUBS_A5 if len(H) < 60) and not solvable(A5, 
 done("grp.zoo.false-all-proper-subgroups-solvable-means-solvable")
 assert conj(t12, x5) == P("(1 3 4 5 2)") and P("(1 3 4 5 2)") not in cx
 assert conj_set(t12, cx) == frozenset(conj(g, x2) for g in A5)
+c123 = P("(1 2 3)", 4)
+cl123 = frozenset(conj(g, c123) for g in A4)
+assert len(cl123) == 4 and conj(P("(1 2)", 4), c123) == P("(1 3 2)", 4) and P("(1 3 2)", 4) not in cl123
 done("grp.zoo.false-automorphisms-fix-each-class")
 
 # ---------------------------------------------------------------------------
@@ -826,6 +848,9 @@ done("x.grp.zoo.a5-and-s5.01")
 assert len(centraliser(P("(1 2 3)(4 5)"), S5)) == 6 and len(types["32"]) == 20
 assert len(centraliser(P("(1 2 3 4)"), S5)) == 4 and len(types["4"]) == 30
 assert centraliser(P("(1 2 3)(4 5)"), S5) == frozenset(power(P("(1 2 3)(4 5)"), k) for k in range(6))
+sols = {k: sum(1 for g in S5 if power(g, k) == E) for k in (2, 3, 4, 6)}
+assert sols == {2: 26, 3: 21, 4: 56, 6: 66}
+assert all(sols[k] % __import__("math").gcd(k, 120) == 0 for k in sols)
 done("x.grp.zoo.a5-and-s5.02")
 
 assert 6 not in order_stats(A5) and 6 in order_stats(S5) and 4 not in order_stats(A5)
@@ -912,4 +937,8 @@ assert len([s for s in S5 if act[s][0] == 1]) == 20
 assert cycle_type(act[P("(1 2)")]) == (2, 2, 2) and sign(act[P("(1 2)")]) == -1
 assert {act[s] for s in A5} <= {p for p in permutations(range(1, 7)) if sign(tuple(p)) == 1}
 assert cycle_type(act[x5]) == (5, 1)
+assert {act[s][0] for s in A5} == set(range(1, 7))
+NP = normaliser(P5, S5)
+assert all(type_name(h) == "22" for h in NP if order(h) == 2) and sum(1 for h in NP if order(h) == 2) == 5
+assert all(type_name(h) != "2" for Q in fives for h in normaliser(Q, S5))
 done("x.grp.zoo.a5-and-s5.16")

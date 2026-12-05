@@ -64,6 +64,10 @@ assumes:
     reason: The example on series and the false statement on proper subgroups use the definition of a solvable group.
   - id: grp.sylow.no-simple-below-60
     reason: The data sheet of A_5 quotes that no non-abelian simple group has order below 60.
+  - id: grp.sylow.simple-of-order-60
+    reason: The data sheet of A_5 quotes that every simple group of order 60 is isomorphic to A_5.
+  - id: grp.linear.psl2-f5-is-a5
+    reason: The data sheet of A_5 quotes the model PSL_2(F_5); the solution of Exercise 16 mentions the same model acting on six points.
   - id: grp.zoo.a4
     reason: The pair starts from the class sizes of A_4; the subgroups of order 12 of A_5 are copies of A_4.
   - id: grp.zoo.a4-normal-subgroups
@@ -76,7 +80,9 @@ assumes:
     reason: The subgroups of order 6 of A_5 are identified with S_3.
   - id: grp.zoo.v4
     reason: The subgroups of order 4 of A_5 are Klein four-groups.
-techniques: [tech.count-by-successive-choices, tech.act-by-conjugation-on-elements, tech.conjugate-by-relabelling, tech.build-normal-subgroups-from-classes, tech.commutate-to-shrink-support, tech.catch-one-generator-and-conjugate, tech.reach-a-known-generating-set, tech.act-on-cosets, tech.compare-the-order-with-n-factorial, tech.narrow-the-sylow-count, tech.count-elements-by-order, tech.orbit-sizes-divide-the-order, tech.compute-order-by-orbit-and-stabiliser, tech.build-a-set-to-act-on, tech.identify-by-a-faithful-action-and-order, tech.act-by-conjugation-on-subgroups, tech.list-the-possible-kernels, tech.pin-down-a-map-by-generator-images]
+  - id: grp.foundations.exponent-two-abelian
+    reason: The proof of the list of subgroups uses that a group in which every element squares to the identity is abelian, for a subgroup of order 4.
+techniques: [tech.count-by-successive-choices, tech.act-by-conjugation-on-elements, tech.conjugate-by-relabelling, tech.build-normal-subgroups-from-classes, tech.commutate-to-shrink-support, tech.catch-one-generator-and-conjugate, tech.reach-a-known-generating-set, tech.act-on-cosets, tech.compare-the-order-with-n-factorial, tech.narrow-the-sylow-count, tech.count-elements-by-order, tech.orbit-sizes-divide-the-order, tech.compute-order-by-orbit-and-stabiliser, tech.build-a-set-to-act-on, tech.identify-by-a-faithful-action-and-order, tech.act-by-conjugation-on-subgroups, tech.list-the-possible-kernels, tech.transport-structure-along-an-isomorphism]
 connections:
   - from: grp.zoo.a5-normal-subgroups
     rel: equivalent-to
@@ -424,3 +430,525 @@ By [[grp.cosets.lagrange]] the order of a subgroup is a divisor of $60$: $1, 2, 
 *Uses.* [[grp.cosets.lagrange]], [[grp.zoo.a5-missing-subgroup-orders]], [[grp.zoo.a5-classes]], [[grp.foundations.exponent-two-abelian]], [[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.normaliser]], [[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.permutations.a4-no-subgroup-of-order-6]].
 *Packaging.* Direct: a case split over the divisors of $60$.
 
+<!-- unit: kind=proof id=grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes of=grp.zoo.a5-icosahedron check=script -->
+**Proof of the theorem on the icosahedron: count the rotations, then act on five cubes.**
+
+*Idea.* Count $G$ from the orbit and the stabiliser of a vertex, and sort its elements by their axes. Then find five objects that $G$ permutes, the five triples of perpendicular edge axes, and show that only the identity fixes all five. A faithful action of a group of order $60$ on five objects lands in $A_5$, because $A_5$ has no subgroup of order $30$.
+
+*Facts of geometry taken as known.* (G1) The rotations of space about axes through $O$, with the identity, are exactly the linear maps given by orthogonal $3 \times 3$ matrices of determinant $1$; they preserve lengths and angles. (G2) A rotation other than the identity fixes exactly the points of its axis. (G3) The composite of two such rotations, and the inverse of one, is again one or the identity; the inverse of a rotation is the rotation about the same axis through the opposite angle.
+
+Write $\mathcal{V}$ for the set of twelve points, and call two of them *neighbours* when their distance is $2$. Throughout, $\varphi^2 = \varphi + 1$ is used to simplify.
+
+*Step 1: $G$ is a group, and it is transitive on $\mathcal{V}$.* By (G3), composites and inverses of elements of $G$ are rotations or the identity, and they carry $\mathcal{V}$ to itself; so $G$ is a group. The matrices of $C : (x, y, z) \mapsto (z, x, y)$ and of $D_1 = \mathrm{diag}(1, -1, -1)$, $D_2 = \mathrm{diag}(-1, 1, -1)$, $D_3 = \mathrm{diag}(-1, -1, 1)$ are orthogonal of determinant $1$, so these maps are rotations by (G1). Each $D_i$ changes two signs, so it carries each of the three families $(0, \pm 1, \pm \varphi)$, $(\pm 1, \pm \varphi, 0)$, $(\pm \varphi, 0, \pm 1)$ to itself; $C$ carries the first family to the third, the third to the second and the second to the first. So all four lie in $G$. Starting from $v_0 = (0, 1, \varphi)$, the maps $D_1, D_2, D_3$ reach the four points $(0, \pm 1, \pm \varphi)$, and $C$ and $C^2$ carry these to the other two families. So the orbit of $v_0$ is $\mathcal{V}$.
+
+*Step 2: the stabiliser of $v_0$ has $5$ elements.* The squared distance from $v_0$ to $(0, -1, \varphi)$ is $4$; to $(\pm 1, \varphi, 0)$ it is $1 + (\varphi - 1)^2 + \varphi^2 = 2\varphi^2 - 2\varphi + 2 = 4$; to $(\pm \varphi, 0, 1)$ it is $\varphi^2 + 1 + (\varphi - 1)^2 = 4$; to each of the six other points it is $4\varphi^2$, $4 + 4\varphi^2$ (the opposite point $-v_0$) or $2\varphi^2 + 2\varphi + 2 = 4\varphi + 4$, none of which is $4$. So $v_0$ has exactly five neighbours,
+
+$$w_1 = (1, \varphi, 0),\quad w_2 = (-1, \varphi, 0),\quad w_3 = (-\varphi, 0, 1),\quad w_4 = (0, -1, \varphi),\quad w_5 = (\varphi, 0, 1).$$
+
+An element of $G_{v_0}$ preserves distances, so it permutes these five. If $g, h \in G_{v_0}$ have $g(w_1) = h(w_1)$, then $h^{-1}g$ fixes $v_0$ and $w_1$, which do not lie on one line through $O$, so $h^{-1}g = e$ by (G2). Hence $g \mapsto g(w_1)$ is injective on $G_{v_0}$ and $|G_{v_0}| \le 5$. Now let
+
+$$R = \frac{1}{2} \begin{pmatrix} \varphi - 1 & -\varphi & 1 \\ \varphi & 1 & \varphi - 1 \\ -1 & \varphi - 1 & \varphi \end{pmatrix} .$$
+
+Its columns have length $1$ and are pairwise perpendicular (for instance the first has squared length $\tfrac14((\varphi - 1)^2 + \varphi^2 + 1) = \tfrac14 (2\varphi^2 - 2\varphi + 2) = 1$), and its determinant is $1$, so it is a rotation. It fixes $v_0$: the first entry of $R v_0$ is $\tfrac12(-\varphi + \varphi) = 0$, the second $\tfrac12(1 + \varphi^2 - \varphi) = 1$, the third $\tfrac12(\varphi - 1 + \varphi^2) = \varphi$. It sends $w_1 \mapsto w_2 \mapsto w_3 \mapsto w_4 \mapsto w_5 \mapsto w_1$; for instance $R w_1 = \tfrac12(\varphi - 1 - \varphi^2,\ \varphi + \varphi,\ -1 + \varphi^2 - \varphi) = (-1, \varphi, 0) = w_2$. Being linear, it fixes $-v_0$ and sends $-w_k \mapsto -w_{k+1}$. These are all twelve points, so $R \in G_{v_0}$, and $R$ moves $w_1$ round a cycle of length $5$, so $R, R^2, \dots, R^5 = e$ are five different elements of $G_{v_0}$. So $G_{v_0} = \langle R \rangle$ has order $5$.
+
+*Step 3: $|G| = 60$.* By [[grp.actions.orbit-stabiliser]], $|G| = |G \cdot v_0| \cdot |G_{v_0}| = 12 \times 5$.
+
+*Step 4: faces and edges.* Since $G$ is transitive on $\mathcal{V}$ and preserves distances, every point has exactly five neighbours. Call a pair of neighbours an *edge* and a set of three pairwise neighbours a *face*. There are $12 \times 5 / 2 = 30$ edges. Among the neighbours of $v_0$, $w_k$ and $w_{k+1}$ are neighbours (indices modulo $5$; for instance $w_1$ and $w_2$ are at distance $2$, and $R$ carries each such pair to the next), and $w_k$, $w_{k+2}$ are not ($w_1$ and $w_3$ are at squared distance $(1 + \varphi)^2 + \varphi^2 + 1 = 4\varphi + 4$); so there are $5$ faces at $v_0$, hence at every point, and $12 \times 5 / 3 = 20$ faces. Let $f$ be a face with corner $u$, and $\varepsilon$ an edge with end $u$. The stabiliser $G_u$ is generated by a rotation that moves the five neighbours of $u$ round a $5$-cycle (Step 2, carried to $u$ by an element of $G$), so no element of $G_u$ other than $e$ carries the face $f$ or the edge $\varepsilon$ to itself. So $g \mapsto g(u)$ is injective on $G_f$ (if $g(u) = h(u)$ with $g, h \in G_f$ then $h^{-1}g \in G_f \cap G_u = \lbrace e \rbrace$), with values among the $3$ corners of $f$; likewise on $G_\varepsilon$, with values among the $2$ ends. So $|G_f| \le 3$ and $|G_\varepsilon| \le 2$, and by [[grp.actions.orbit-stabiliser]] the orbit of $f$ has at least $20$ faces and that of $\varepsilon$ at least $30$ edges. So $G$ is transitive on faces and on edges, with $|G_f| = 3$ and $|G_\varepsilon| = 2$.
+
+*Step 5: the census.* The map $x \mapsto -x$ carries $\mathcal{V}$ to itself and preserves distances, so it carries faces to faces and edges to edges. The non-identity elements of $G_v$ (four of them, of order $5$) fix $v$, so they are rotations about the line through $v$ and $-v$, and $G_v = G_{-v}$ by linearity. The non-identity elements of $G_f$ (two, of order $3$) fix the centre of $f$, the average of its corners, so they are rotations about the line through the centres of $f$ and $-f$. The non-identity element of $G_\varepsilon$ (one, of order $2$) fixes the midpoint of $\varepsilon$ and is the half turn about the line through the midpoints of $\varepsilon$ and $-\varepsilon$. There are $6$ vertex axes, $10$ face axes and $15$ edge axes. Rotations about different axes are different by (G2), and rotations of different orders are different, so these give $6 \times 4 + 10 \times 2 + 15 \times 1 = 59$ different elements of $G$. With $e$ that is $60 = |G|$: every element of $G$ is one of them. This proves part 1. In particular every element of order $2$ in $G$ is the half turn about an edge axis, and every element of order $3$ is a rotation about a face axis.
+
+*Step 6: five triples of perpendicular edge axes.* The edge with ends $(0, \pm 1, \varphi)$ has midpoint $(0, 0, \varphi)$, so the $z$-axis is an edge axis; likewise the $x$-axis (through $(\varphi, 0, 0)$, the midpoint of the edge with ends $(\varphi, 0, \pm 1)$) and the $y$-axis (through $(0, \varphi, 0)$). An edge axis is perpendicular to the $z$-axis exactly when the midpoint of its edge has $z$-coordinate $0$, that is, when the two ends of the edge have opposite $z$-coordinates. The $z$-coordinates of the points of $\mathcal{V}$ are $0$, $\pm 1$ and $\pm \varphi$. Two points with $z = 0$ are neighbours only as $(\pm 1, \varphi, 0)$ or as $(\pm 1, -\varphi, 0)$, giving the $y$-axis; a point with $z = 1$ and one with $z = -1$ are neighbours only as $(\varphi, 0, \pm 1)$ or $(-\varphi, 0, \pm 1)$, giving the $x$-axis; a point with $z = \varphi$ and one with $z = -\varphi$ are never neighbours (their squared distance is $4\varphi^2$ or $4 + 4\varphi^2$). So exactly two edge axes are perpendicular to the $z$-axis, the $x$-axis and the $y$-axis, and they are perpendicular to each other. Every edge axis is $g(z\text{-axis})$ for some $g \in G$, by Step 4, and $g$ preserves angles and permutes the edge axes; so every edge axis is perpendicular to exactly two others, which are perpendicular to each other. Hence "equal or perpendicular" is an equivalence relation on the $15$ edge axes (if $\ell \perp m$ and $m \perp n$ with $\ell \ne n$, then $\ell$ and $n$ are the two axes perpendicular to $m$, so $\ell \perp n$), and each class is a triple of mutually perpendicular axes. There are $15 / 3 = 5$ triples. Call them $\mathcal{T}_1, \dots, \mathcal{T}_5$, with $\mathcal{T}_1$ the three coordinate axes.
+
+The centre of the face with corners $v_0, w_1, w_5$ is $\tfrac13(1 + \varphi)(1, 1, 1)$; applying $D_1, D_2, D_3$ and $x \mapsto -x$ shows that the eight points $\tfrac13 \varphi^2 (\pm 1, \pm 1, \pm 1)$ are face centres. They are the corners of a cube whose face axes are the coordinate axes, $\mathcal{T}_1$. An element $g \in G$ carries this cube to a cube with corners at face centres and face axes $g(\mathcal{T}_1)$; so each triple is the set of face axes of an inscribed cube, as the theorem says. The rest of the proof uses only the triples.
+
+*Step 7: $G$ is transitive on the triples, and the stabiliser of $\mathcal{T}_1$ is $T = \langle C, D_1 \rangle$.* Every $g \in G$ permutes the edge axes and preserves perpendicularity, so it permutes the five triples; this is an action of $G$ on $\lbrace \mathcal{T}_1, \dots, \mathcal{T}_5 \rbrace$, recorded by a homomorphism $\rho : G \to S_5$. The twelve elements of $T$, namely $e$, the half turns $D_1, D_2, D_3$ and the eight rotations $C^{\pm 1} D_i$ and $C^{\pm 1}$ by a third of a turn about the lines through $(\pm 1, \pm 1, \pm 1)$, permute the coordinate axes, so they fix $\mathcal{T}_1$. The rotation $R$ does not: the third column of $R$ shows $R(0, 0, 1) = \tfrac12 (1, \varphi - 1, \varphi)$, which is on no coordinate axis. The orbit of $\mathcal{T}_1$ under $\langle R \rangle$, a group of order $5$, has size dividing $5$ and greater than $1$, so it is all five triples. By [[grp.actions.orbit-stabiliser]] the stabiliser of $\mathcal{T}_1$ has $60/5 = 12$ elements, so it is $T$. Note that $T$ has no element of order $5$.
+
+*Step 8: the action is faithful.* The kernel $K$ of $\rho$ is a normal subgroup of $G$ contained in $T$, so $|K| \le 12$ and $K$ has no element of order $5$. Suppose $K \ne \lbrace e \rbrace$, and take $k \in K$ with $k \ne e$; replacing $k$ by a power, $k$ has order $2$ or $3$. If $k$ has order $2$, it is the half turn about an edge axis $\ell$ (Step 5). For any edge axis $m$ choose $g \in G$ with $g(\ell) = m$; then $g k g^{-1}$ has order $2$ and fixes every point of $m$, so it is the half turn about $m$, and it lies in $K$ because $K$ is normal. So $K$ contains all $15$ half turns and $e$, and $|K| \ge 16 > 12$. If $k$ has order $3$, the same argument with the $10$ face axes, on which $G$ is transitive, puts in $K$ a rotation of order $3$ about every face axis, and with each its inverse, a different rotation about the same axis: $20$ elements of order $3$ and $e$, so $|K| \ge 21 > 12$. Both are impossible, so $K = \lbrace e \rbrace$ and $\rho$ is injective.
+
+*Step 9: the image is $A_5$.* The image $\rho(G)$ is a subgroup of $S_5$ of order $60$. The elements of $\rho(G) \cap A_5$ form the kernel of the sign restricted to $\rho(G)$, a subgroup of index $1$ or $2$ in $\rho(G)$, so of order $60$ or $30$. $A_5$ has no subgroup of order $30$ ([[grp.zoo.a5-missing-subgroup-orders]]), so $\rho(G) \cap A_5 = \rho(G)$, that is $\rho(G) \le A_5$, and the orders are equal. So $\rho : G \to A_5$ is an isomorphism. $\blacksquare$
+
+*Uses.* [[grp.actions.orbit-stabiliser]], [[grp.zoo.a5-missing-subgroup-orders]], [[grp.homs.injective-iff-trivial-kernel]], and the facts of geometry (G1) to (G3).
+*Packaging.* Direct: a count by orbit and stabiliser, a sorting by axes, and a faithful action whose image is identified by its order.
+
+One proof only is given. A second proof, through the classes of $G$ (rotations through the same angle about axes of the same kind form a class) and the class-size test of [[grp.zoo.a5-normal-subgroups]], shows first that $G$ is simple; it is planned for the dodecahedron in [[grp.actions.dodecahedron-is-a5]], whose rotations are the same as these.
+
+<!-- unit: kind=proof id=grp.zoo.a5-automorphisms.proof-act-on-the-point-stabilisers of=grp.zoo.a5-automorphisms check=script -->
+**Proof of the theorem on automorphisms: follow the point stabilisers.**
+
+*Idea.* An automorphism of $A_5$ permutes the subgroups of order $12$, and these are the five point stabilisers. So it gives a permutation $\pi$ of the five points, and the automorphism must be conjugation by $\pi$.
+
+Write $H_i = (A_5)_i$ for the stabiliser of the point $i$ in $A_5$. For $s \in S_5$ and every $i$,
+
+$$s H_i s^{-1} = H_{s(i)} , \qquad (\ast)$$
+
+because $s (S_5)_i s^{-1} = (S_5)_{s(i)}$ ([[grp.actions.stabilisers-conjugate]]) and conjugation by $s$ carries $A_5$ to itself. The five subgroups $H_i$ are different: $i$ is the only point fixed by every element of $H_i$, since $H_i$ contains a $3$-cycle moving any given point other than $i$.
+
+*$s \mapsto c_s$ is a homomorphism into $\mathrm{Aut}(A_5)$.* $c_s$ is the restriction to the normal subgroup $A_5$ of the automorphism $g \mapsto s g s^{-1}$ of $S_5$ ([[grp.homs.conjugation-automorphism]]), so it is an automorphism of $A_5$, and $c_{st} = c_s c_t$.
+
+*It is injective.* If $c_s$ is the identity, then $s H_i s^{-1} = H_i$ for every $i$, so $H_{s(i)} = H_i$ by $(\ast)$, so $s(i) = i$ for every $i$, and $s = e$.
+
+*It is surjective.* Let $\alpha$ be an automorphism of $A_5$. It carries subgroups of order $12$ to subgroups of order $12$, and these are exactly $H_1, \dots, H_5$ ([[grp.zoo.a5-subgroups]]). So there is a permutation $\pi$ of the points with $\alpha(H_i) = H_{\pi(i)}$ for each $i$. Let $g \in A_5$. Apply $\alpha$ to $(\ast)$ with $s = g$:
+
+$$\alpha(g)\, H_{\pi(i)}\, \alpha(g)^{-1} = \alpha(g H_i g^{-1}) = \alpha(H_{g(i)}) = H_{\pi(g(i))} .$$
+
+By $(\ast)$ with $s = \alpha(g)$, the left side is $H_{\alpha(g)(\pi(i))}$. The $H_j$ are different, so $\alpha(g)(\pi(i)) = \pi(g(i))$ for every $i$; that is, $\alpha(g)\pi = \pi g$, or $\alpha(g) = \pi g \pi^{-1} = c_\pi(g)$. So $\alpha = c_\pi$.
+
+*The inner automorphisms.* They are the $c_s$ with $s \in A_5$, the image of a subgroup of index $2$. If conjugation by $(1\,2)$ were inner, $c_{(1\,2)} = c_h$ for some $h \in A_5$, and injectivity would give $(1\,2) = h$, which is odd. $\blacksquare$
+
+*Uses.* [[grp.actions.stabilisers-conjugate]], [[grp.homs.conjugation-automorphism]], [[grp.zoo.a5-subgroups]].
+*Packaging.* Direct: the automorphism is identified by its action on a family of subgroups that it must permute.
+
+One proof only is given. The same argument with the five Sylow $2$-subgroups $V_i$ (the four-groups, also attached to the points) in place of the $H_i$ works as well; with the six subgroups of order $5$ it gives a map from $\mathrm{Aut}(A_5)$ to $S_6$ instead, which is Exercise 16.
+
+<!-- unit: kind=proof id=grp.zoo.s5-normal-subgroups-and-subgroups.proof-intersect-with-a5 of=grp.zoo.s5-normal-subgroups-and-subgroups check=script -->
+**Proof of the theorem on $S_5$: intersect with $A_5$.**
+
+*Idea.* A normal subgroup of $S_5$ meets $A_5$ in a normal subgroup of $A_5$, which is $1$ or $A_5$. In the first case the sign is injective on it, so it has at most two elements, and an element of order $2$ in it would be central.
+
+*Part 1.* Let $N$ be a normal subgroup of $S_5$. Then $N \cap A_5$ is normal in $A_5$, so it is $\lbrace e \rbrace$ or $A_5$ ([[grp.zoo.a5-normal-subgroups]]). If $N \cap A_5 = A_5$, then $A_5 \le N$, so $|N|$ is a multiple of $60$ dividing $120$, and $N$ is $A_5$ or $S_5$. If $N \cap A_5 = \lbrace e \rbrace$, the sign restricted to $N$ is a homomorphism $N \to \lbrace 1, -1 \rbrace$ with kernel $N \cap A_5 = \lbrace e \rbrace$, so it is injective ([[grp.homs.injective-iff-trivial-kernel]]) and $|N| \le 2$. If $N = \lbrace e, t \rbrace$ with $t \ne e$, then for each $g \in S_5$ the conjugate $g t g^{-1}$ lies in $N$ and is not $e$, so it is $t$; then $t$ is central, but the centre of $S_5$ is trivial ([[grp.zoo.s5-classes]]). So $N = \lbrace e \rbrace$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]) of order $60$, so it is $A_5$.
+
+*Part 2.* $S_5 / A_5$ has order $2$, so it is abelian, and the derived subgroup $S_5'$ is contained in $A_5$ ([[grp.solvable.derived-subgroup]]). It is normal in $S_5$, and it is not $\lbrace e \rbrace$, because $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$ differ. By part 1, $S_5' = A_5$.
+
+*Part 3.* Let $P = \langle x \rangle$ with $x = (1\,2\,3\,4\,5)$. The six subgroups of order $5$ are the $\langle y \rangle$ with $y$ a $5$-cycle (each contains four of the $24$ five-cycles, and two of them share only $e$). All $5$-cycles are conjugate in $S_5$ ([[grp.zoo.s5-classes]]), and $y = s x s^{-1}$ gives $\langle y \rangle = s P s^{-1}$, so $S_5$ permutes the six subgroups transitively by conjugation. The stabiliser of $P$ under this action is $N_{S_5}(P)$, so by [[grp.actions.orbit-stabiliser]] $|N_{S_5}(P)| = 120/6 = 20$. The same holds for each of the six subgroups of order $5$.
+
+Conversely let $H \le S_5$ have order $20$. By [[grp.sylow.counting]] the number of subgroups of order $5$ in $H$ divides $4$ and is $1$ modulo $5$, so $H$ has exactly one, $Q$, and it is normal in $H$. Then $H \le N_{S_5}(Q)$, and both have order $20$, so $H = N_{S_5}(Q)$. In particular $N_{S_5}(Q)$ contains only one subgroup of order $5$, namely $Q$, so the six normalisers are different: there are exactly six subgroups of order $20$. Each contains a $5$-cycle, whose powers carry $1$ to every point, so each is transitive.
+
+For $P$: relabelling gives $(1\,2\,4\,3)\, x\, (1\,2\,4\,3)^{-1} = (2\,4\,1\,3\,5) = (1\,3\,5\,2\,4) = x^2$, so $(1\,2\,4\,3) \in N_{S_5}(P)$. The subgroup generated by $x$ and $(1\,2\,4\,3)$ has elements of orders $5$ and $4$, so its order is a multiple of $20$; it lies in $N_{S_5}(P)$, so it is $N_{S_5}(P)$. With the points labelled by residues modulo $5$ ($5$ standing for $0$), $x$ is $i \mapsto i + 1$ and $(1\,2\,4\,3)$ is $i \mapsto 2i$ (it sends $1 \mapsto 2 \mapsto 4 \mapsto 8 = 3 \mapsto 6 = 1$ and fixes $0$). The twenty maps $i \mapsto ai + b$ with $a \in \lbrace 1, 2, 3, 4 \rbrace$ and $b$ a residue are different permutations, they contain both generators, and composites and inverses of such maps are again such maps; so they form a subgroup of order $20$ containing $\langle x, (1\,2\,4\,3) \rangle$, and it is $N_{S_5}(P)$. $\blacksquare$
+
+*Uses.* [[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]], [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].
+*Packaging.* Direct; part 1 is a case split on $N \cap A_5$.
+
+One proof only is given. The class-size test of the pair does not settle part 1 on its own: it passes the sum $1 + 15 + 24 = 40$, which is not the order of a subgroup ([[grp.permutations.false-class-arithmetic-proves-s5]], and Exercise 7).
+
+## Examples and false neighbours
+
+<!-- unit: kind=example id=grp.zoo.eg-a5-generated-by-orders-three-and-five check=script -->
+**Example (any element of order $3$ and any element of order $5$ generate $A_5$).** Let $u, v \in A_5$ have orders $3$ and $5$, and let $H = \langle u, v \rangle$. By [[grp.cosets.lagrange]], $3$ and $5$ divide $|H|$, so $15$ does, and $|H|$ is $15$, $30$ or $60$. There is no subgroup of order $15$ or $30$ ([[grp.zoo.a5-missing-subgroup-orders]]), so $H = A_5$. For instance $(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$, so $(1\,2\,3)$ and $(3\,4\,5)$ already generate $A_5$: the subgroup they generate contains elements of orders $3$ and $5$. The argument fails for other pairs of orders: $(1\,2\,3\,4\,5)$ and $(2\,5)(3\,4)$ generate only the subgroup $D_5$ of order $10$, and two elements of order $3$ may generate a subgroup $A_4$, such as $(1\,2\,3)$ and $(2\,3\,4)$, which both fix $5$.
+
+<!-- unit: kind=example id=grp.zoo.eg-s5-series check=script -->
+**Example (series of $S_5$, and why neither group is solvable).** By [[grp.zoo.s5-normal-subgroups-and-subgroups]] and [[grp.zoo.a5-normal-subgroups]], the only chain of subgroups of $S_5$, each normal in the next, with simple factors, is $S_5 > A_5 > \lbrace e \rbrace$, with factors $C_2$ and $A_5$. The derived series is $S_5 > A_5 = A_5' = A_5'' = \cdots$: it stops at $A_5$ and never reaches $\lbrace e \rbrace$, so neither $S_5$ nor $A_5$ is solvable ([[grp.solvable.solvable-group]]). Compare $S_4 > A_4 > V > \lbrace e \rbrace$, whose factors are all abelian ([[grp.zoo.eg-s4-series]]). This is why the general equation of degree $5$ has no formula in radicals: the symmetric group on its five roots is not solvable.
+
+<!-- unit: kind=example id=grp.zoo.eg-icosahedron-classes-by-angle check=script -->
+**Example (the two classes of $5$-cycles seen on the icosahedron).** The isomorphism $\rho : G \to A_5$ of [[grp.zoo.a5-icosahedron]] carries conjugacy classes to conjugacy classes, and elements of order $k$ to elements of order $k$. So the $15$ half turns form one class of $G$, matching the double transpositions; the $20$ rotations by a third of a turn form one class, matching the $3$-cycles; and the $24$ rotations of order $5$ split into two classes of $12$. Geometry says which: if $r$ is the rotation by an angle $\theta$ about the axis through a vertex $v$, measured anticlockwise as seen from $v$, then $g r g^{-1}$ is the rotation by $\theta$ about the axis through $g(v)$, measured the same way, because $g$ is a rotation and preserves orientation. The rotation by $\theta$ seen from $v$ is the rotation by $-\theta$ seen from $-v$. So the $12$ rotations by a fifth of a turn, either way, about the six vertex axes form a set closed under conjugation, and so do the $12$ rotations by two fifths of a turn. Each set has $12$ elements and the classes of order-$5$ elements have $12$, so these are the two classes. The rotation $R$ of the proof (a fifth of a turn about the axis through $v_0$) and $R^{-1} = R^4$ lie in one class and $R^2$ in the other, just as $x$ and $x^{-1}$ are conjugate in $A_5$ and $x$ and $x^2$ are not.
+
+<!-- unit: kind=false-statement id=grp.zoo.false-simple-groups-have-prime-order check=script -->
+**False: "a finite simple group has prime order."**
+
+*Why it is tempting.* A finite abelian group is simple exactly when its order is prime ([[grp.homs.simple-abelian]]), and every group met before this lesson that is simple is cyclic of prime order. All groups of order less than $60$ that are simple have prime order.
+
+*Witness.* $A_5$ is simple ([[grp.zoo.a5-normal-subgroups]]) and has order $60 = 2^2 \cdot 3 \cdot 5$.
+
+*Where the argument fails.* The statement is true for abelian groups because in an abelian group every subgroup is normal, so a subgroup of each prime order dividing $|G|$ (Cauchy's theorem) is a normal subgroup. In a non-abelian group a subgroup need not be normal: $A_5$ has subgroups of orders $2, 3, 4, 5, 6, 10, 12$, and none is normal. By [[grp.sylow.no-simple-below-60]], $60$ is the least order of a non-abelian simple group.
+
+<!-- unit: kind=false-statement id=grp.zoo.false-derived-subgroup-is-always-proper check=script -->
+**False: "the derived subgroup of a non-trivial finite group is a proper subgroup."**
+
+*Why it is tempting.* In every group met so far it is: $S_3' = A_3$, $A_4' = V$, $S_4' = A_4$, and the derived subgroup of an abelian group is trivial. And for solvable groups it is always so, since the derived series must reach $\lbrace e \rbrace$.
+
+*Witness.* $A_5' = A_5$ ([[grp.zoo.a5-normal-subgroups]]). Indeed every $3$-cycle is a commutator in $A_5$: with $a = (2\,3)(4\,5)$ and $b = (1\,2)(4\,5)$, both of order $2$, one finds $ab = (1\,3\,2)$ and $a b a^{-1} b^{-1} = (ab)^2 = (1\,2\,3)$; and the $3$-cycles generate $A_5$.
+
+*Where the argument fails.* $G/G'$ is the largest abelian quotient of $G$. A non-trivial finite group has a non-trivial abelian quotient only if it has a proper normal subgroup with abelian quotient; a non-abelian simple group has no proper normal subgroup other than $\lbrace e \rbrace$, and $G/\lbrace e \rbrace = G$ is not abelian. So $G' = G$.
+
+<!-- unit: kind=false-statement id=grp.zoo.false-five-cycles-form-one-class-in-a5 check=script -->
+**False: "the $24$ five-cycles form one conjugacy class of $A_5$."**
+
+*Why it is tempting.* They form one class of $S_5$, and the double transpositions and the $3$-cycles, which also form single classes of $S_5$, stay single classes in $A_5$.
+
+*Witness.* $x = (1\,2\,3\,4\,5)$ and $x^2 = (1\,3\,5\,2\,4)$ are not conjugate in $A_5$: every permutation carrying $x$ to $x^2$ is odd, for instance $(2\,3\,5\,4)$ ([[grp.zoo.a5-classes]]). Each class of $5$-cycles in $A_5$ has $12$ elements.
+
+*Where the argument fails.* An $S_5$-class of elements of $A_5$ stays whole in $A_5$ only if the conjugating permutations can be taken even. For the double transpositions and the $3$-cycles an odd permutation commutes with the element, so an odd conjugator can be corrected to an even one by multiplying by it; the centraliser of a $5$-cycle in $S_5$ is the cyclic group it generates, which has no odd element, so no correction is possible.
+
+<!-- unit: kind=false-statement id=grp.zoo.false-all-proper-subgroups-solvable-means-solvable check=script -->
+**False: "a finite group whose proper subgroups are all solvable is solvable."**
+
+*Why it is tempting.* Solvability passes to subgroups and quotients, and is built up from a normal subgroup and its quotient; a minimal counterexample to a statement about solvable groups usually yields to induction on the order.
+
+*Witness.* $A_5$. Its maximal subgroups are copies of $A_4$, $D_5$ and $S_3$ ([[grp.zoo.a5-subgroups]]), all solvable ($A_4 > V > \lbrace e \rbrace$, $D_5 > C_5 > \lbrace e \rbrace$, $S_3 > A_3 > \lbrace e \rbrace$, each with abelian factors), so every proper subgroup is solvable. But $A_5$ is not ([[grp.zoo.eg-s5-series]]).
+
+*Where the argument fails.* Induction on the order needs a proper non-trivial normal subgroup $N$ to split $G$ into $N$ and $G/N$. A simple group has none, and its proper subgroups, however well behaved, do not assemble into the whole group. A non-solvable group all of whose proper subgroups are solvable is called minimal simple when it is simple; $A_5$ is the smallest, since no non-abelian simple group has order below $60$ ([[grp.sylow.no-simple-below-60]]).
+
+<!-- unit: kind=false-statement id=grp.zoo.false-automorphisms-fix-each-class check=script -->
+**False: "an automorphism of a group carries each conjugacy class to itself."**
+
+*Why it is tempting.* Inner automorphisms do, by the definition of a class; and an automorphism preserves element orders and class sizes, so it can only exchange classes of the same size and order, which are rare in the small groups.
+
+*Witness.* Conjugation by $(1\,2)$ is an automorphism of $A_5$ ([[grp.zoo.a5-automorphisms]]). It carries $x = (1\,2\,3\,4\,5)$ to $(2\,1\,3\,4\,5) = (1\,3\,4\,5\,2)$, which lies in the class of $x^2$, not in the class of $x$. So it exchanges the two classes of $5$-cycles.
+
+*Where the argument fails.* An automorphism carries classes to classes of the same size made of elements of the same order. $A_5$ has two classes with these data equal (size $12$, order $5$), and an automorphism that is not inner is free to swap them. (In $A_4$ the outer automorphisms likewise swap the two classes of $3$-cycles.)
+
+## Exercises
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.01 form=compute marking=rule level=1 check=script -->
+**Exercise 1.** List the elements of $S_5$ that commute with $(1\,2)(3\,4)$. Which of them lie in $A_5$?
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** In $S_5$: $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$, $(1\,2)$, $(3\,4)$, $(1\,3\,2\,4)$, $(1\,4\,2\,3)$. In $A_5$: the first four.
+
+A permutation $\sigma$ commutes with $c = (1\,2)(3\,4)$ exactly when $\sigma c \sigma^{-1} = c$. By the relabelling rule, $\sigma c \sigma^{-1} = (\sigma(1)\,\sigma(2))(\sigma(3)\,\sigma(4))$, and this equals $c$ exactly when $\sigma$ carries the pairs $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$ to the same two pairs, possibly swapped. Then $\sigma$ also fixes $5$. Choose $\sigma(1)$ among $1, 2, 3, 4$ ($4$ ways); $\sigma(2)$ is the partner of $\sigma(1)$; $\sigma(3)$ is one of the other two ($2$ ways); $\sigma(4)$ is its partner. That gives $8$ permutations, the ones listed. The two transpositions and the two $4$-cycles are odd; the other four are even.
+
+**Techniques.** [[tech.conjugate-by-relabelling]].
+
+**Where else.** Part 4 of [[grp.zoo.s5-classes]]; the same eight permutations, fixing $5$, are the centraliser of $(1\,2)(3\,4)$ in $S_4$ ([[grp.zoo.s4-cycle-types]]), a dihedral group of order $8$.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.02 form=compute marking=rule level=1 check=script -->
+**Exercise 2.** How many elements $\sigma$ of $S_5$, the identity included, satisfy $\sigma^2 = e$? How many satisfy $\sigma^3 = e$, $\sigma^4 = e$, $\sigma^6 = e$?
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** $26$, $21$, $56$ and $66$.
+
+$\sigma^k = e$ exactly when the order of $\sigma$ divides $k$. From [[grp.zoo.s5-classes]] the numbers of elements of orders $1, 2, 3, 4, 5, 6$ are $1, 25, 20, 30, 24, 20$. So:
+
+- $\sigma^2 = e$: orders $1, 2$: $1 + 25 = 26$;
+- $\sigma^3 = e$: orders $1, 3$: $1 + 20 = 21$;
+- $\sigma^4 = e$: orders $1, 2, 4$: $1 + 25 + 30 = 56$;
+- $\sigma^6 = e$: orders $1, 2, 3, 6$: $1 + 25 + 20 + 20 = 66$.
+
+**Techniques.** [[tech.count-elements-by-order]].
+
+**Where else.** The same counts for $S_4$ come from [[grp.zoo.s4-cycle-types]]. The number of solutions of $\sigma^k = e$ in a finite group is always a multiple of $\gcd(k, |G|)$ (Frobenius); here $26$, $21$, $56$, $66$ are multiples of $2$, $3$, $4$, $6$.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.03 form=true-false marking=rule level=1 check=script -->
+**Exercise 3.** True or false? Give a reason or a witness for each.
+
+(a) $A_5$ has an element of order $6$.
+(b) $S_5$ has an element of order $6$.
+(c) $A_5$ has an element of order $4$.
+(d) Every element of order $2$ in $A_5$ fixes exactly one of the five points.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) False. (b) True. (c) False. (d) True.
+
+The order of a permutation is the least common multiple of its cycle lengths, and the cycle lengths of a permutation of five points add up to $5$.
+
+(a) and (b) Order $6$ needs a cycle of length $6$, impossible, or cycles of lengths $2$ and $3$, which use all five points: the type $3 + 2$. That type is odd, as the product of an even $3$-cycle and an odd transposition. So $(1\,2\,3)(4\,5)$ has order $6$ in $S_5$, and no element of $A_5$ has order $6$.
+
+(c) Order $4$ needs a cycle of length $4$, and the only such type is $4 + 1$, a $4$-cycle, which is odd.
+
+(d) Order $2$ needs cycles of length $1$ and $2$ only, and at least one of length $2$: the types $2 + 1 + 1 + 1$ (odd) and $2 + 2 + 1$ (even). So the elements of order $2$ in $A_5$ are the double transpositions, and each fixes exactly one point.
+
+**Techniques.** None from the registry. Each part reads the order and the sign off the possible cycle types.
+
+**Where else.** [[grp.zoo.s5-classes]]; the same bound on cycle types decides the orders in $S_4$ ([[grp.zoo.s4-cycle-types]]); [[grp.permutations.false-order-at-most-n]], whose witness is the element of order $6$ in (b).
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.04 form=compute marking=rule level=2 check=script -->
+**Exercise 4.** Let $x = (1\,2\,3\,4\,5)$. Which of the following are conjugate to $x$ in $A_5$?
+
+(a) $(1\,3\,2\,5\,4)$ (b) $(1\,2\,3\,5\,4)$ (c) $(2\,4\,1\,5\,3)$ (d) $(1\,2\,4\,3\,5)$
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) and (c) are; (b) and (d) are not.
+
+For a $5$-cycle $y = (y_1\,y_2\,y_3\,y_4\,y_5)$, the permutation $\sigma$ with $\sigma(i) = y_i$ satisfies $\sigma x \sigma^{-1} = y$, by relabelling. Every permutation carrying $x$ to $y$ lies in the coset $\sigma\, C_{S_5}(x) = \sigma \langle x \rangle$, and every element of $\langle x \rangle$ is even, so all of them have the sign of $\sigma$. Hence $y$ is conjugate to $x$ in $A_5$ exactly when $\sigma$ is even. (Writing $y$ starting from a different entry multiplies $\sigma$ by a power of $x$, which does not change the sign.)
+
+(a) $\sigma$ sends $1, 2, 3, 4, 5$ to $1, 3, 2, 5, 4$: $\sigma = (2\,3)(4\,5)$, even. Conjugate.
+(b) $\sigma = (4\,5)$, odd. Not conjugate.
+(c) $\sigma$ sends $1, 2, 3, 4, 5$ to $2, 4, 1, 5, 3$: $\sigma = (1\,2\,4\,5\,3)$, even. Conjugate.
+(d) $\sigma = (3\,4)$, odd. Not conjugate.
+
+**Techniques.** [[tech.conjugate-by-relabelling]].
+
+**Where else.** Part 3 of [[grp.zoo.a5-classes]]; [[grp.zoo.false-five-cycles-form-one-class-in-a5]]; the general rule for which elements of $A_n$ are conjugate to their inverses, [[grp.permutations.conjugate-to-inverse-in-an]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.05 form=true-false marking=rule level=2 check=script -->
+**Exercise 5.** True or false?
+
+(a) Every element of $A_5$ is the square of some element of $A_5$.
+(b) Every element of $A_5$ is the square of some element of $S_5$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) False. (b) True.
+
+An element $g$ of odd order $m$ is a square of one of its own powers: $g = (g^{(m+1)/2})^2$. So the identity, the $3$-cycles and the $5$-cycles are squares of elements of $A_5$. The double transpositions are the question.
+
+(a) If $y^2 = (1\,2)(3\,4)$ then $y^2$ has order $2$, so $y$ has order $4$ (if $y$ had odd order or order $2$, $y^2$ would have odd order or be $e$; if $y$ has order $m$ then $y^2$ has order $m / \gcd(m, 2)$, which is $2$ only for $m = 4$). $A_5$ has no element of order $4$ ([[grp.zoo.a5-classes]]). So $(1\,2)(3\,4)$ is not a square in $A_5$.
+
+(b) $(1\,3\,2\,4)^2 = (1\,2)(3\,4)$: the square of a $4$-cycle $(a\,b\,c\,d)$ is $(a\,c)(b\,d)$. Every double transposition $(a\,c)(b\,d)$ is the square of the $4$-cycle $(a\,b\,c\,d)$. With the odd-order elements above, every element of $A_5$ is a square in $S_5$.
+
+**Techniques.** None from the registry. The solution uses the order of a power and the census of element orders.
+
+**Where else.** Every square lies in $A_5$, since a subgroup of index $2$ contains every square ([[grp.zoo.index-two-subgroup-contains-squares]]); (b) says that in $S_5$ the squares are exactly the elements of $A_5$. Which permutations are squares in $S_n$ is [[grp.permutations.squares-in-sn]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.06 form=example-hunt marking=rule level=2 check=script -->
+**Exercise 6.** Find a subgroup of $S_5$ isomorphic to $S_3$ that fixes none of the five points. Is it conjugate in $S_5$ to the subgroup of all permutations of $\lbrace 1, 2, 3 \rbrace$ (fixing $4$ and $5$)?
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** $H = \langle (1\,2\,3), (1\,2)(4\,5) \rangle = \lbrace e, (1\,2\,3), (1\,3\,2), (1\,2)(4\,5), (1\,3)(4\,5), (2\,3)(4\,5) \rbrace$. It is not conjugate to $K = \mathrm{Sym}(\lbrace 1, 2, 3 \rbrace)$.
+
+Let $c = (1\,2\,3)$ and $t = (1\,2)(4\,5)$. By relabelling $t c t^{-1} = (2\,1\,3) = c^{-1}$, so the six listed elements are closed under multiplication ($t c^k = c^{-k} t$, and the list is the set of $c^k$ and $c^k t$); restricting each to $\lbrace 1, 2, 3 \rbrace$ gives the six permutations of that set, injectively, so $H \cong S_3$. The points $1, 2, 3$ are moved by $c$, and $4, 5$ by $t$, so $H$ fixes no point.
+
+Conjugation preserves cycle type. $K$ contains three transpositions, $(1\,2)$, $(1\,3)$, $(2\,3)$; $H$ contains none. So no conjugate of $K$ is $H$.
+
+**Techniques.** None from the registry. The subgroup is built by hand, and conjugacy is ruled out by counting transpositions.
+
+**Where else.** $H$ is one of the ten subgroups of order $6$ of $A_5$ ([[grp.zoo.a5-subgroups]]); [[grp.zoo.false-isomorphic-subgroups-are-conjugate]], where the witness is in $S_4$; the two kinds of subgroup isomorphic to $S_3$ in $S_5$ are the first case of the general distinction between intransitive and twisted embeddings in [[grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.07 form=find-flaw marking=rule level=2 check=script -->
+**Exercise 7.** The following argument claims that $S_5$ has a normal subgroup of order $40$. Find the step that fails and say why. Is the conclusion true?
+
+1. A normal subgroup of $S_5$ is a union of conjugacy classes containing $\lbrace e \rbrace$, and its order divides $120$.
+2. The classes of $S_5$ have sizes $1, 10, 15, 20, 20, 30, 24$.
+3. $1 + 15 + 24 = 40$, and $40$ divides $120$.
+4. So the set $N$ consisting of $e$, the $15$ double transpositions and the $24$ five-cycles is a normal subgroup of order $40$.
+5. Then $S_5 / N$ has order $3$, so $S_5$ maps onto a cyclic group of order $3$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** Step 4 fails. The conclusion is false.
+
+Steps 1 to 3 are correct, but step 1 is a necessary condition, not a sufficient one: a union of classes containing $e$ whose size divides $120$ need not be closed under multiplication. Here $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$ lie in $N$, and their product is
+
+$$(1\,2)(3\,4)(1\,2)(3\,5) = (3\,4)(3\,5) = (3\,5\,4),$$
+
+a $3$-cycle, which is not in $N$. So $N$ is not a subgroup. The normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$ and $S_5$ ([[grp.zoo.s5-normal-subgroups-and-subgroups]]), and $S_5$ has no subgroup of order $40$ at all (Exercise 12).
+
+**Techniques.** None from the registry. One product of two elements of the set is computed.
+
+**Where else.** [[grp.permutations.false-class-arithmetic-proves-s5]] and [[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]]; the pair [[grp.zoo.pair-class-sums-in-a4-and-a5]], where the same test is conclusive because it leaves nothing.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.08 form=order-lines marking=rule level=2 check=script -->
+**Exercise 8.** The lines below, put in the right order, prove that the derived subgroup $A_5'$ (the subgroup generated by all $g h g^{-1} h^{-1}$ with $g, h \in A_5$) is $A_5$. Two lines do not belong. Give the order and name the two.
+
+- A. $A_5$ is not abelian: $(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$, but $(3\,4\,5)(1\,2\,3) = (1\,2\,4\,5\,3)$.
+- B. Moreover $A_5'$ is normal in $A_5$, because a conjugate of a commutator is a commutator: $k (g h g^{-1} h^{-1}) k^{-1} = (k g k^{-1})(k h k^{-1})(k g k^{-1})^{-1}(k h k^{-1})^{-1}$.
+- C. A normal subgroup of $A_5$ other than $\lbrace e \rbrace$ is $A_5$ itself; so $A_5' = A_5$.
+- D. Hence some commutator $g h g^{-1} h^{-1}$ is not $e$, and $A_5' \ne \lbrace e \rbrace$.
+- E. $A_5 / A_5'$ has order $2$, since $A_5$ has index $2$ in $S_5$.
+- F. Every element of $A_5$ is a square, so every element of $A_5$ is a commutator.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** A, D, B, C. The lines E and F do not belong.
+
+A gives two elements that do not commute, which D turns into a non-trivial commutator; "hence" ties D to A. B adds the second property needed ("moreover" places it after a first one), and C combines the two with the simplicity of $A_5$ ([[grp.zoo.a5-normal-subgroups]]).
+
+E is false: the index of $A_5$ in $S_5$ says nothing about $A_5 / A_5'$, which is trivial. F is false in its premise, since the double transpositions are not squares in $A_5$ (Exercise 5), and the step from squares to commutators would not follow anyway.
+
+**Techniques.** None from the registry. The proof applies the definition of a simple group to one normal subgroup.
+
+**Where else.** [[grp.zoo.false-derived-subgroup-is-always-proper]]; the same argument shows that every non-abelian simple group equals its derived subgroup; [[grp.permutations.commutators-in-sn]] for $S_n$.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.09 form=fill-step marking=rule level=2 check=script -->
+**Exercise 9.** The following proof that a subgroup $H$ of order $12$ in $A_5$ fixes one of the five points has a step missing, marked $[\ \ast\ ]$. Supply it.
+
+*$H$ acts on the five points. Each orbit has size dividing $12$, the orbits partition the five points, and so their sizes are among $1, 2, 3, 4$ and add up to $5$. If no orbit has size $1$, the sizes are $2$ and $3$; say $H$ maps $\lbrace a, b \rbrace$ to itself and $\lbrace p, q, r \rbrace$ to itself. $[\ \ast\ ]$ So $|H| \le 6$, which is false. Hence some orbit has size $1$, and its point is fixed by $H$.*
+
+<details>
+<summary>Solution</summary>
+
+**The missing step.** A permutation mapping $\lbrace a, b \rbrace$ and $\lbrace p, q, r \rbrace$ to themselves is a product of a permutation of $\lbrace a, b \rbrace$ ($2$ choices) and one of $\lbrace p, q, r \rbrace$ ($6$ choices): there are $12$ such permutations. Multiplying by $(a\,b)$ maps this set of $12$ to itself and changes the sign, so it is a bijection between its even and its odd elements; so exactly $6$ are even. $H$ consists of even permutations of this kind, so it has at most $6$ elements.
+
+**Techniques.** None from the registry. The step counts the even permutations in a set closed under multiplication by an odd element.
+
+**Where else.** The proof of [[grp.zoo.a5-subgroups]], order $12$; [[grp.permutations.subgroup-half-even]], which says the same of any subgroup of $S_n$ not inside $A_n$; Proof B of [[grp.zoo.s4-subgroups-of-order-6]], which also forces a fixed point from orbit sizes.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.10 form=prove marking=judged level=2 check=script -->
+**Exercise 10.** Show that the $15$ double transpositions generate $A_5$, without using the list of subgroups of $A_5$ or its simplicity.
+
+<details>
+<summary>Solution</summary>
+
+Let $H$ be the subgroup generated by the double transpositions. They are even, so $H \le A_5$.
+
+For distinct points $a, b, c, d, e$,
+
+$$(a\,b)(c\,d) \cdot (a\,b)(c\,e) = (c\,d)(a\,b)(a\,b)(c\,e) = (c\,d)(c\,e) = (c\,e\,d),$$
+
+using that the disjoint $(a\,b)$ and $(c\,d)$ commute; for the last step follow the points, applying $(c\,e)$ first: $c \mapsto e$, $e \mapsto c \mapsto d$, $d \mapsto c$. So $H$ contains $(c\,e\,d)$. Every $3$-cycle arises this way: given a $3$-cycle $(p\,q\,r)$, let $a, b$ be the other two points and take $c = p$, $e = q$, $d = r$. So $H$ contains every $3$-cycle, and the $3$-cycles generate $A_5$ ([[grp.permutations.an-generated-by-3-cycles]]). Hence $H = A_5$. $\blacksquare$
+
+**Techniques.** [[tech.reach-a-known-generating-set]].
+
+**Where else.** [[grp.permutations.smaller-generating-sets-of-an]], which states this for every $n \ge 5$; [[grp.permutations.false-double-transpositions-generate-a4]], which shows that it fails for $n = 4$, where the double transpositions generate only $V$; Proof B of [[grp.zoo.a5-normal-subgroups]], which reaches the $3$-cycles from one element instead of from all.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.11 form=prove marking=judged level=2 check=script -->
+**Exercise 11.** Show that whenever $A_5$ acts on a set with at most four elements, every element of $A_5$ fixes every point. Deduce that $A_5$ has no subgroup of index $2$, $3$ or $4$.
+
+<details>
+<summary>Solution</summary>
+
+An action of $A_5$ on a set $X$ with $k \le 4$ elements is a homomorphism $\theta : A_5 \to \mathrm{Sym}(X)$, a group of order $k! \le 24 < 60$. So $\theta$ is not injective, and its kernel, a normal subgroup other than $\lbrace e \rbrace$, is $A_5$ ([[grp.zoo.a5-normal-subgroups]]). So every element acts as the identity.
+
+If $H$ were a subgroup of index $k \in \lbrace 2, 3, 4 \rbrace$, then $A_5$ would act on the $k$ left cosets of $H$ by $g \cdot aH = gaH$. An element $g \notin H$ carries the coset $H$ to $gH \ne H$, so not every element fixes every point, contradicting the first part. $\blacksquare$
+
+**Techniques.** [[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].
+
+**Where else.** Proof A of [[grp.zoo.a5-missing-subgroup-orders]], the same argument for indices $4$, $3$, $2$; [[grp.actions.n-factorial]]; [[grp.permutations.homomorphic-images-of-sn]], for every $n \ge 5$.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.12 form=compute marking=rule level=3 check=script -->
+**Exercise 12.** Which divisors of $120$ are orders of subgroups of $S_5$? Give a subgroup for each order that occurs and a proof for each that does not.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** Every divisor of $120$ except $15$, $30$ and $40$: the orders $1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 24, 60, 120$ occur.
+
+*Subgroups.* $\lbrace e \rbrace$; $\langle (1\,2) \rangle$; $\langle (1\,2\,3) \rangle$; $\langle (1\,2\,3\,4) \rangle$; $\langle (1\,2\,3\,4\,5) \rangle$; $\langle (1\,2\,3)(4\,5) \rangle$, cyclic of order $6$; a subgroup of order $8$ of the copy of $S_4$ fixing $5$, such as the symmetry group of a square with corners $1, 3, 2, 4$ ([[grp.zoo.s4-sylow-subgroups]]); a subgroup $D_5$ of order $10$ ([[grp.zoo.a5-subgroups]]); $A_4$ fixing $5$, of order $12$; a subgroup of order $20$ ([[grp.zoo.s5-normal-subgroups-and-subgroups]]); $S_4$ fixing $5$; $A_5$; $S_5$.
+
+*No order $15$.* A group of order $15$ is cyclic ([[grp.sylow.order-pq]]), so it would contain an element of order $15$. The element orders in $S_5$ are at most $6$.
+
+*No order $30$.* Let $|H| = 30$. The sign restricted to $H$ has kernel $H \cap A_5$, of index $1$ or $2$ in $H$, so $H \cap A_5$ is a subgroup of $A_5$ of order $30$ or $15$. $A_5$ has neither ([[grp.zoo.a5-missing-subgroup-orders]]).
+
+*No order $40$.* Let $|H| = 40$, of index $3$. $S_5$ acts on the three left cosets of $H$, giving a homomorphism $S_5 \to S_3$ whose kernel $K$ is contained in $H$. Its image has order at most $6$, so $|K| \ge 20$. $K$ is normal in $S_5$, so it is $A_5$ or $S_5$ ([[grp.zoo.s5-normal-subgroups-and-subgroups]]). Either way $K$ has at least $60$ elements and cannot lie in $H$, which has $40$.
+
+**Techniques.** [[tech.compare-the-order-with-n-factorial]], [[tech.list-the-possible-kernels]].
+
+**Where else.** [[grp.permutations.false-sn-has-subgroups-of-every-order]], of which $S_5$ is the smallest witness; [[grp.zoo.a5-missing-subgroup-orders]]; [[grp.zoo.false-subgroup-of-every-divisor-order]], with the witness $A_4$.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.13 form=compute marking=rule level=3 check=script -->
+**Exercise 13.** How many homomorphisms are there from $A_5$ to $S_5$? How many from $S_5$ to $A_5$?
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** $121$ and $16$.
+
+*From $A_5$ to $S_5$.* The kernel is a normal subgroup of $A_5$, so it is $A_5$ or $\lbrace e \rbrace$ ([[grp.zoo.a5-normal-subgroups]]). Kernel $A_5$: the trivial homomorphism, one. Kernel $\lbrace e \rbrace$: the image is a subgroup of $S_5$ of order $60$, which has index $2$, so it is $A_5$ ([[grp.zoo.s5-normal-subgroups-and-subgroups]]). Such a homomorphism is an automorphism of $A_5$ followed by the inclusion $A_5 \le S_5$, and different automorphisms give different homomorphisms. There are $|\mathrm{Aut}(A_5)| = |S_5| = 120$ automorphisms ([[grp.zoo.a5-automorphisms]]). Total $121$.
+
+*From $S_5$ to $A_5$.* The kernel $K$ is $\lbrace e \rbrace$, $A_5$ or $S_5$. Not $\lbrace e \rbrace$, because $120 > 60$. Kernel $S_5$: the trivial homomorphism. Kernel $A_5$: the image has order $2$, generated by an element $t$ of order $2$ in $A_5$, and the homomorphism sends even permutations to $e$ and odd ones to $t$; conversely, for each of the $15$ elements $t$ of order $2$ in $A_5$ this rule is a homomorphism, the sign followed by the isomorphism $\lbrace 1, -1 \rbrace \to \lbrace e, t \rbrace$. Total $1 + 15 = 16$.
+
+**Techniques.** [[tech.list-the-possible-kernels]].
+
+**Where else.** The homomorphisms from $S_4$ to $S_3$ ([[x.grp.zoo.symmetric-group-s4.12]]), where the kernel list is longer; [[grp.homs.homs-from-simple]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.14 form=prove marking=judged level=3 check=script -->
+**Exercise 14.** Show that $S_5$ has exactly five subgroups of order $24$, namely the five point stabilisers, and that each is isomorphic to $S_4$.
+
+<details>
+<summary>Solution</summary>
+
+Each point stabiliser $(S_5)_i$ consists of the permutations of the other four points, so it has order $24$ and restricting to those four points is an isomorphism onto their symmetric group, a copy of $S_4$. The five are different, since $(S_5)_i$ moves every point except $i$.
+
+Let $H \le S_5$ have order $24$. Since $24$ does not divide $60$, $H \not\le A_5$, so the sign restricted to $H$ is onto $\lbrace 1, -1 \rbrace$ and its kernel $H \cap A_5$ has order $12$. By [[grp.zoo.a5-subgroups]], $H \cap A_5 = (A_5)_i$ for some point $i$. It has index $2$ in $H$, so it is normal in $H$, and $H$ lies in the normaliser $N_{S_5}((A_5)_i)$.
+
+For $s \in S_5$, $s (A_5)_i s^{-1} = (A_5)_{s(i)}$ (conjugating the stabiliser of $i$ gives the stabiliser of $s(i)$, and conjugation by $s$ maps $A_5$ to itself), and the five subgroups $(A_5)_j$ are different. So $s$ normalises $(A_5)_i$ exactly when $s(i) = i$: $N_{S_5}((A_5)_i) = (S_5)_i$, of order $24$. Hence $H \le (S_5)_i$, and the orders are equal, so $H = (S_5)_i$. $\blacksquare$
+
+**Techniques.** [[tech.act-by-conjugation-on-subgroups]].
+
+**Where else.** The same argument one size down gives the subgroups of order $6$ of $S_4$ ([[grp.zoo.s4-subgroups-of-order-6]]); the proof of [[grp.zoo.a5-automorphisms]] uses the same identity $s (A_5)_i s^{-1} = (A_5)_{s(i)}$; [[grp.permutations.false-index-n-subgroup-fixes-a-point]], which shows that the analogous statement for $S_6$ fails.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.15 form=compute marking=rule level=2 check=script -->
+**Exercise 15.** Let $G$ be the rotation group of the icosahedron, acting on the five triples of perpendicular edge axes as in [[grp.zoo.a5-icosahedron]]. For each kind of rotation other than the identity (a half turn about an edge axis; a third of a turn about a face axis; a fifth or two fifths of a turn about a vertex axis), give the cycle type of the permutation it makes of the five triples, and the number of triples it fixes.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** Half turn: a double transposition, fixing $1$ triple. Third of a turn: a $3$-cycle, fixing $2$. Rotation of order $5$: a $5$-cycle, fixing none.
+
+The action is an isomorphism $\rho : G \to A_5$ ([[grp.zoo.a5-icosahedron]]), so $\rho(g)$ has the same order as $g$. In $A_5$ the elements of order $2$ are the double transpositions, those of order $3$ the $3$-cycles, and those of order $5$ the $5$-cycles ([[grp.zoo.a5-classes]]), which fix $1$, $2$ and $0$ points.
+
+A check by hand: the half turn $D_3 = \mathrm{diag}(-1, -1, 1)$ about the $z$-axis carries each coordinate axis to itself, so it fixes the triple $\mathcal{T}_1$, as a double transposition must fix one triple.
+
+**Techniques.** [[tech.transport-structure-along-an-isomorphism]].
+
+**Where else.** The kinds of rotation of the cube and the cycle types of $S_4$ ([[grp.zoo.s4-cube]]); the rotations of the tetrahedron and $A_4$ ([[grp.zoo.a4-tetrahedron]]); [[grp.zoo.eg-icosahedron-classes-by-angle]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.zoo.a5-and-s5.16 form=explore marking=judged level=4 check=script -->
+**Exercise 16.** $S_5$ acts by conjugation on the set of its six subgroups of order $5$. Explore this action. Is it transitive? Is it faithful? What is the stabiliser of one of the six? The action gives a subgroup of $S_6$ isomorphic to $S_5$: does it fix any of the six points, and how does it compare with the subgroup of $S_6$ fixing a point? What does a transposition of $S_5$ become?
+
+<details>
+<summary>Solution</summary>
+
+*One line of development.*
+
+*Transitive, with stabiliser of order $20$.* All $5$-cycles are conjugate in $S_5$, so all six subgroups of order $5$ are conjugate; the stabiliser of $P = \langle (1\,2\,3\,4\,5) \rangle$ is $N_{S_5}(P)$, of order $120/6 = 20$, the group of maps $i \mapsto ai + b$ modulo $5$ ([[grp.zoo.s5-normal-subgroups-and-subgroups]]).
+
+*Faithful.* The kernel $K$ is a normal subgroup of $S_5$ contained in the stabiliser of $P$, of order $20$. The normal subgroups are $\lbrace e \rbrace$, $A_5$ and $S_5$, and only $\lbrace e \rbrace$ has at most $20$ elements. So $K = \lbrace e \rbrace$, and the action embeds $S_5$ in $S_6$ as a subgroup $\Sigma$ of order $120$.
+
+*No fixed point.* $\Sigma$ is transitive on the six points, so it fixes none. The stabiliser of a point in $S_6$ is also a copy of $S_5$, of order $120$, but it fixes a point; conjugation in $S_6$ carries a subgroup fixing a point to a subgroup fixing a point. So $\Sigma$ is a subgroup of index $6$ in $S_6$, isomorphic to $S_5$, and not conjugate to a point stabiliser.
+
+*A transposition.* $(1\,2)$ fixes the subgroup $Q$ exactly when $(1\,2) \in N_{S_5}(Q)$. The elements of order $2$ in $N_{S_5}(P)$ are the five maps $i \mapsto -i + b$, each fixing one residue ($b/2$) and swapping the other four in two pairs: double transpositions. The same holds for every $N_{S_5}(Q)$, which is a conjugate of $N_{S_5}(P)$. So no stabiliser contains a transposition, and $(1\,2)$ fixes none of the six subgroups. Its image is a permutation of order $2$ of six points with no fixed point: a product of three disjoint transpositions, which is odd. So $\Sigma \not\le A_6$, while the image of $A_5$ lies in $A_6$ and is a transitive copy of $A_5$ in $A_6$. A $5$-cycle, by contrast, fixes its own subgroup and permutes the other five in a $5$-cycle.
+
+*What else a reader might find.* Transpositions of $S_5$ go to triple transpositions of $S_6$, and $S_6$ has subgroups $S_5$ of two kinds. Both are shadows of the outer automorphism of $S_6$, which exchanges the two kinds of subgroup and the transpositions with the triple transpositions ([[grp.permutations.aut-of-sn]]); [[grp.permutations.false-index-n-subgroup-fixes-a-point]] records the subgroup $\Sigma$. The same construction for $A_5$ alone gives $A_5 \cong \mathrm{PSL}_2(\mathbb{F}_5)$ acting on the six points of the projective line over $\mathbb{F}_5$ ([[grp.linear.psl2-f5-is-a5]]).
+
+**Techniques.** [[tech.act-by-conjugation-on-subgroups]], [[tech.list-the-possible-kernels]].
+
+**Where else.** [[grp.zoo.a5-automorphisms]], where an action on a family of subgroups identifies automorphisms; [[grp.sylow.counting]], where the action on the Sylow subgroups is the basic tool; [[grp.zoo.s4-quotient-by-v4]], another action on a small family of subsets with a different kernel.
+
+</details>
+
+## Techniques in this lesson
+
+**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes, with total size dividing the order.** Used in the pair and in Proof A of [[grp.zoo.a5-normal-subgroups]]. Where else: [[grp.zoo.s4-normal-series]], [[grp.zoo.a4-normal-subgroups]], [[grp.zoo.psl2-f7-classes-and-simplicity]]. It fails as a sufficient condition in $S_5$ (Exercise 7).
+
+**[[tech.commutate-to-shrink-support]] and [[tech.catch-one-generator-and-conjugate]]: from any element of a normal subgroup to a $3$-cycle, then to all of them.** Used in Proof B of [[grp.zoo.a5-normal-subgroups]], where $g c g^{-1} c^{-1}$ (or $c \cdot g c g^{-1}$) is a $3$-cycle for a well-chosen $3$-cycle $g$, and normality then catches the whole class of $3$-cycles. Where else: [[grp.permutations.an-simple]] and [[grp.permutations.normal-subgroup-containing-a-3-cycle]]; [[grp.linear.psl-simple]], where transvections play the part of the $3$-cycles.
+
+**[[tech.reach-a-known-generating-set]]: build a known generating set from the given one.** Used in Exercise 10, where products of two double transpositions give every $3$-cycle. Where else: [[grp.permutations.smaller-generating-sets-of-an]]; [[grp.permutations.an-generated-by-3-cycles]].
+
+**[[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]]: a subgroup of small index gives a map to a small symmetric group, which cannot be injective.** Used in Proof A of [[grp.zoo.a5-missing-subgroup-orders]] (both) and in Exercises 11 and 12 (the second). Where else: [[grp.actions.n-factorial]]; [[grp.sylow.simple-of-order-60]], where a group of order $60$ with a subgroup of index $5$ is mapped to $S_5$.
+
+**[[tech.list-the-possible-kernels]]: the kernel of a homomorphism is one of the few normal subgroups.** Used in Exercises 11, 12, 13 and 16. Where else: [[grp.homs.homs-from-simple]]; [[x.grp.zoo.symmetric-group-s4.12]]; [[grp.zoo.s3]].
+
+**[[tech.narrow-the-sylow-count]]: the number of subgroups of order $5$ in a group of order $20$ divides $4$ and is $1$ modulo $5$.** Used in Proof B of [[grp.zoo.a5-missing-subgroup-orders]] and in part 3 of [[grp.zoo.s5-normal-subgroups-and-subgroups]]. Where else: [[grp.sylow.counting]]; [[grp.sylow.no-simple-below-60]].
+
+**[[tech.act-by-conjugation-on-subgroups]]: a subgroup has $[G : N_G(H)]$ conjugates.** Used to find the normalisers of the subgroups of orders $3$ and $5$ (Proof B of [[grp.zoo.a5-missing-subgroup-orders]], the proof of [[grp.zoo.a5-subgroups]], part 3 of [[grp.zoo.s5-normal-subgroups-and-subgroups]]), in the proof of [[grp.zoo.a5-automorphisms]] (an automorphism permutes the point stabilisers, which conjugation by $s$ moves as $s$ moves the points), and in Exercises 14 and 16. Where else: [[grp.sylow.counting]]; [[grp.zoo.a4-automorphisms]].
+
+**[[tech.act-by-conjugation-on-elements]] and [[tech.conjugate-by-relabelling]]: classes are orbits, centralisers are stabilisers, and a conjugate of a cycle is the relabelled cycle.** Used in both proofs of [[grp.zoo.s5-classes]], in Proof A of [[grp.zoo.a5-classes]], in Proof B of [[grp.zoo.a5-normal-subgroups]], and in Exercises 1 and 4 (the second). Where else: [[grp.zoo.s4-cycle-types]]; [[grp.zoo.a4-elements-and-classes]]; [[grp.actions.class-equation]].
+
+**[[tech.count-by-successive-choices]] and [[tech.count-elements-by-order]]: count the elements of each cycle type, then of each order.** Used in Proof A of [[grp.zoo.s5-classes]], in the proof of [[grp.zoo.a5-subgroups]] (subgroups of prime order counted from elements), and in Exercise 2 (the second). Where else: [[grp.zoo.s4-cycle-types]]; [[grp.permutations.count-by-cycle-type]].
+
+**[[tech.orbit-sizes-divide-the-order]]: the orbit sizes of a subgroup of order $12$ on five points.** Used in the proof of [[grp.zoo.a5-subgroups]] for order $12$, and in Exercise 9, whose missing step finishes that argument. Where else: Proof B of [[grp.zoo.s4-subgroups-of-order-6]]; [[grp.actions.fixed-point-congruence]].
+
+**[[tech.compute-order-by-orbit-and-stabiliser]], [[tech.build-a-set-to-act-on]] and [[tech.identify-by-a-faithful-action-and-order]]: count a rotation group, find five objects it permutes, and name it by the order of the image.** Used in the proof of [[grp.zoo.a5-icosahedron]]. Where else: [[grp.zoo.s4-cube]] (four diagonals); [[grp.zoo.a4-tetrahedron]] (four vertices); [[grp.actions.dodecahedron-is-a5]].
+
+**[[tech.transport-structure-along-an-isomorphism]]: read a property off the other side of an isomorphism.** Used in Exercise 15 and in [[grp.zoo.eg-icosahedron-classes-by-angle]] in words. Where else: [[grp.zoo.s4-cube]]; [[grp.zoo.a4-tetrahedron]].
+
+Exercises 3, 5, 6, 7, 8 and 9 use none of these techniques. Each says so in its solution, with what it uses in their place.
+
+## Connections
+
+- **What the lesson uses.** The classes of $S_5$ come from cycle types ([[grp.permutations.conjugacy-is-cycle-type]]) and the classes of $A_5$ from centralisers in $S_5$ ([[grp.permutations.splitting-by-centraliser]]). Simplicity is proved from these, and everything else in the lesson leans on simplicity: the missing orders (Proof A), the faithful action of the icosahedral group, the automorphisms (through the subgroups of order $12$), and the normal subgroups of $S_5$.
+- **What it specialises.** The theorem on the classes of $A_5$ is a case of [[grp.permutations.class-splitting-in-an]]; the simplicity of $A_5$ is [[grp.permutations.a5-simple]], the first case of [[grp.permutations.an-simple]]; the normal subgroups of $S_5$ are the case $n = 5$ of [[grp.permutations.normal-subgroups-of-sn]]; the icosahedral group is one of the finite rotation groups of space ([[grp.linear.finite-subgroups-of-so3]]).
+- **What it is the same idea as.** The automorphisms of $A_5$ are found as those of $A_4$ were ([[grp.zoo.a4-automorphisms]]): by following the point stabilisers. Proof B of the missing order $30$ is the argument that $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). The proof of the icosahedron theorem is the proof planned for the dodecahedron ([[grp.actions.dodecahedron-is-a5]]), whose rotations are the same.
+- **What it contrasts with.** The same class-size test leaves the normal subgroup $V$ in $A_4$ ([[grp.zoo.a4-normal-subgroups]]) and nothing in $A_5$; it leaves a false candidate in $S_5$ (Exercise 7). $S_4$ is solvable ([[grp.zoo.eg-s4-series]]) and $S_5$ is not ([[grp.zoo.eg-s5-series]]).
+- **What uses it.** $A_5$ is the smallest non-abelian simple group ([[grp.sylow.no-simple-below-60]]) and the only simple group of order $60$ ([[grp.sylow.simple-of-order-60]]); among the simple groups $\mathrm{PSL}_n(F)$ of [[grp.linear.psl-simple]] it is the smallest, in the form $\mathrm{PSL}_2(\mathbb{F}_5)$ ([[grp.linear.psl2-f5-is-a5]]). The group of order $168$ ([[grp.zoo.psl2-f7]]) is proved simple by the same class-size test.
+
+## Check record
+
+**Attack.** None yet. No second agent has read this lesson, and no objections have been raised. No unit is marked `attacked`.
+
+**Script.** `checks/a5_s5.py` (plain Python, no sympy; about 25 seconds) builds $S_5$ and $A_5$ as tuples with the lesson's right-to-left product, finds every subgroup of each by closure, and asserts: the pair (the class sizes of $A_4$ and $A_5$, every sum of class sizes containing $1$, which of them divide the order, and that $V$ is a normal subgroup); both data sheets (generators, element-order counts, exponents, centres, the $59$ subgroups of $A_5$ in $9$ conjugacy classes, the $156$ subgroups of $S_5$ in $19$ classes with the counts by order, the normal subgroups, the derived subgroups, the maximal subgroups of both groups with their orders and, for $S_5$, their description, and the numbers of subgroups of orders $3$, $4$, $5$ and $8$); the seven cycle types of $S_5$ with counts, orders, signs and centralisers as printed; the five classes of $A_5$, the three centralisers, the conjugators $(2\,3\,5\,4)$ and $(2\,5)(3\,4)$ and that every conjugator from $x$ to $x^2$ is odd; that no union of classes of $A_5$ other than $\lbrace e \rbrace$ and $A_5$ has size dividing $60$, also with the $5$-cycles taken as one class; the two computations of Proof B for every double transposition and every $5$-cycle; the facts used in both proofs of the missing orders; the list of subgroups of $A_5$ with each description (the four-groups, the three involutions inverting $(1\,2\,3)$, the normalisers of orders $6$ and $10$, the point stabilisers, the count $(S_2 \times S_3) \cap A_5$ of order $6$, maximality); the icosahedron, computed exactly in $\mathbb{Q}(\sqrt 5)$ (the twelve points, neighbours, the $30$ edges and $20$ faces, the matrices $R$, $C$, $D_1$, $D_2$, $D_3$ and the images printed, the closure of order $60$, that every rotation carrying the twelve points to themselves is in it, the stabilisers of a vertex, a face and an edge, the census by order and axis, the squared distances in Step 2, the $15$ edge axes and the two perpendicular to the $z$-axis, the five triples, the face centres $\tfrac13\varphi^2(\pm 1, \pm 1, \pm 1)$, the five cubes of eight face centres, the stabiliser $T$ of $\mathcal{T}_1$, that $\rho$ is a homomorphism onto $A_5$ with trivial kernel, the cycle type of the image of each rotation, and the classes of the rotation group with $R$, $R^4$ in one and $R^2$ in another); the automorphisms (by brute force: exactly $120$ assignments of images to $(1\,2\,3)$ and $(1\,2\,3\,4\,5)$ extend to automorphisms, each is conjugation by exactly one element of $S_5$, the identity $s H_i s^{-1} = H_{s(i)}$, and that conjugation by $(1\,2)$ is not inner); the normal subgroups and derived subgroup of $S_5$, the six subgroups of order $20$ as normalisers, transitive, with the generators and the affine description; the examples; the witnesses of all five false statements, including the commutator for $(1\,2\,3)$ and the derived subgroups of $S_3$, $A_4$, $S_4$; and the answers of all sixteen exercises (homomorphisms counted by brute force over images of generators, and the action of $S_5$ on its six subgroups of order $5$ computed in full).
+
+**Not asserted by the script.** The facts of geometry (G1) to (G3) used for the icosahedron; that the twelve points form a regular icosahedron, beyond the distances, edges and faces that the script counts; the claims quoted from other units with their ids, among them that $A_5$ is the smallest non-abelian simple group and the only simple group of order $60$ ([[grp.sylow.no-simple-below-60]], [[grp.sylow.simple-of-order-60]]), that $A_5 \cong \mathrm{PSL}_2(\mathbb{F}_5)$, and that every automorphism of $S_5$ is inner; the remark on equations of degree $5$ in [[grp.zoo.eg-s5-series]]; and the order of the lines in Exercise 8, which is a judgement about the proof. The rows of the data sheet of $S_5$ giving all $156$ subgroups, the maximal subgroups and the Sylow $2$-subgroups are counts by the script and are not proved in the lesson; they are labelled so in the table.

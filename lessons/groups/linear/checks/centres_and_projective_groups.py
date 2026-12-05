@@ -330,6 +330,22 @@ assert sorted(roots_of_one(4, F[3])) == [1, 2]
 done("grp.linear.eg-centres-of-small-special-linear-groups")
 
 
+# --- grp.linear.psl-inside-pgl, statement 1 (instances) -------------------------------------
+# Z(SL_n(F_q)) = Z, i.e. every a in F_q^* has a^n = 1, exactly when q - 1 divides n
+for q, f in F.items():
+    for n in range(1, 7):
+        assert (len(roots_of_one(n, f)) == q - 1) == (n % (q - 1) == 0)
+# the cosets s Z(SL_n) and s Z, for s in SL_2(F_q): equal for q = 2, 3; for q = 5 every coset of Z leaves SL_2
+for q in (2, 3, 5):
+    f = F[q]
+    for s in sl(2, f):
+        small = {mmul(s, scalar(a, 2), f) for a in roots_of_one(2, f)}
+        big = {mmul(s, scalar(a, 2), f) for a in f.units()}
+        assert small <= big and (small == big) == (q in (2, 3))
+        assert (q == 5) == any(det(g, f) != 1 for g in big)
+print("instances only: grp.linear.psl-inside-pgl")
+
+
 # --- grp.linear.eg-orders-of-small-projective-groups -----------------------------------------
 psl2 = {2: 6, 3: 12, 4: 60, 5: 60, 7: 168, 8: 504, 9: 360, 11: 660}
 for q, size in psl2.items():

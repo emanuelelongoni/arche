@@ -22,8 +22,21 @@ No blueprint for this cluster (`lessons/blueprint/grp.sylow.yaml`) was present w
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
+| 01-sylow-subgroups | 19 | 16 (two rounds) | 0 | 0 |
+| 03-conjugacy-and-counting | 19 | 0 (not yet attacked) | 0 | 0 |
+| 06-order-pq | 17 | 6 (one round) | 0 | 0 |
+| 07-forcing-a-normal-sylow | 16 | 0 (not yet attacked) | 0 | 0 |
 
 ## Departures from a blueprint
 
 - The route was planned here, not by the orchestrating session (see above).
-- Lessons refer to sibling lessons not yet written in words, not by id, because the gate resolves only written units, anchors and blueprint ids.
+- In the first run, lessons referred to sibling lessons not yet written in words, not by id, because the gate then resolved only written units, anchors and blueprint ids. From the second run the cluster's own `plan.yaml` ids also resolve, so new lessons cite planned ids.
+
+## Coverage
+
+[`coverage.yaml`](coverage.yaml) maps each item of the private must-cover list given to this cluster to the unit ids that cover it (`[]` for an item not yet covered). It is updated in the same commit as every lesson.
+
+## Decisions in the second run (5 December 2026)
+
+- Order of work: two lessons in the loop at once. First the attack, fix and second attack of 03 and 07, which the first run pushed unattacked; then the second round on 06 (its seven changed units); then the unwritten lessons in route order: 02, 04, 05, 08, 09, 10, 11.
+- Every attacker is given only the lesson file and writes its objections to a scratch file; the fixer records each objection and its answer in the lesson's Check record. Every lesson gets a second round on its changed units and its `error` and `gap` units, followed by a fixer that records that round.

@@ -290,18 +290,24 @@ for n in range(2, 7):
 done("x.grp.products.infinite-products-and-direct-sums.20")
 
 
-# --- grp.products.false-map-out-of-product-determined-by-factors (paragraph on dropping (N)) --
-# Instance only (the unit is not marked script): in S_3 with H = A_3 (normal) and
-# L = <(1 2)>, the order-free reduced expressions are not unique. For h in A_3 and l = (1 2),
+# --- grp.products.eg-dropping-hypotheses-of-internal-sum ------------------------------------
+# In S_3 with H = A_3 (normal) and L = <(1 2)> (not normal), every element is h k in exactly
+# one way with h in A_3 and k in L, in that fixed order; but the order-free reduced expressions
+# are not unique. For h in A_3 and l = (1 2),
 # both non-identity, h l = l (l^-1 h l) with l^-1 h l a different non-identity element of A_3.
 A3 = [e3, cycle(3, 1, 2, 3), cycle(3, 1, 3, 2)]
+fixed_order = [mul(h, k) for h in A3 for k in (e3, t12)]
+assert len(set(fixed_order)) == 6 == len(set(permutations(range(3))))
+assert set(fixed_order) == set(permutations(range(3)))
+# <(1 2)> is not normal: (1 2 3)(1 2)(1 2 3)^-1 is not in it.
+assert mul(mul(cycle(3, 1, 2, 3), t12), inv(cycle(3, 1, 2, 3))) not in (e3, t12)
 for h in A3[1:]:
     conj = mul(mul(inv(t12), h), t12)
     assert conj in A3 and conj != e3 and conj != h
     assert mul(h, t12) == mul(t12, conj)
 # The instance in the text: (1 3) = (1 2 3)(1 2) = (1 2)(1 3 2).
 assert mul(cycle(3, 1, 2, 3), t12) == cycle(3, 1, 3) == mul(t12, cycle(3, 1, 3, 2))
-print("ok (instance) grp.products.false-map-out-of-product-determined-by-factors")
+done("grp.products.eg-dropping-hypotheses-of-internal-sum")
 
 
 # --- x.grp.products.infinite-products-and-direct-sums.16, part (b) ---------------------------

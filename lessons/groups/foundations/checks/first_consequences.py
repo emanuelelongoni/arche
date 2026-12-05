@@ -263,6 +263,27 @@ t_m2 = table_of(M2, lambda s, r: s * r % 2)
 assert is_associative(M2, t_m2) and two_sided_identities(M2, t_m2) == [1] and left_identities(M2, t_m2) == [1]
 assert {t_m2[(1, s)] for s in M2} == set(M2) == {t_m2[(s, 1)] for s in M2}
 assert all(t_m2[(0, y)] != 1 for y in M2)
+
+
+def is_group(elts, t):
+    ids = two_sided_identities(elts, t)
+    return is_associative(elts, t) and bool(ids) and all(
+        any(t[(x, y)] == ids[0] == t[(y, x)] for y in elts) for x in elts)
+
+
+def zeros(elts, t):
+    return [z for z in elts if all(t[(z, x)] == z and t[(x, z)] == z for x in elts)]
+
+
+# "Where else": on one element the only semigroup is a group; on two elements the semigroups that
+# are not groups and have no zero element are exactly x*y = x and x*y = y.
+assert is_group([0], {(0, 0): 0})
+found = []
+for vals in product(P, repeat=4):
+    t = dict(zip([(s, r) for s in P for r in P], vals))
+    if is_associative(P, t) and not is_group(P, t) and not zeros(P, t):
+        found.append(t)
+assert sorted(map(lambda t: sorted(t.items()), found)) == sorted(sorted(t.items()) for t in (left_zero, right_zero))
 done("x.grp.foundations.first-consequences.13")
 
 # --- grp.foundations.false-inverse-of-product-keeps-the-order and false-square-of-product --
@@ -302,21 +323,44 @@ done("grp.foundations.eg-relation-forces-a-fifth-power (instances in S_5; D_5 at
 # Exercise 12: m = 1, n = 2 in S_3, attained with |b| = 3.
 a3, b3 = cyc("(1 2)", 3), cyc("(1 2 3)", 3)
 assert mul(a3, b3, a3) == power(b3, 2) and power(b3, 3) == E3 and b3 != E3
-# The general claim b^(n^2 - m^2) = e, tested on every pair in S_4 for 1 <= m, n <= 6.
+# The general claim b^(n^2 - m^2) = e, tested on every pair in S_4 for -6 <= m, n <= 6 (instances),
+# and the remark that for m = 0 the relation gives b^n = e directly.
 S4 = all_perms(4)
 for a in S4:
     if mul(a, a) != ident(4):
         continue
     for b in S4:
-        for m in range(1, 7):
-            for n in range(1, 7):
+        for m in range(-6, 7):
+            for n in range(-6, 7):
                 if mul(a, power(b, m), a) == power(b, n):
                     assert power(b, n * n - m * m) == ident(4)
-# Part (d): in D_n the reflection a and the rotation b satisfy a b a = b^-1, for every n.
-for nn in range(3, 9):
-    bn = cyc("(" + " ".join(str(i) for i in range(1, nn + 1)) + ")", nn)
-    an = tuple(((2 - i) % nn) or nn for i in range(1, nn + 1))
-    assert mul(an, an) == ident(nn) and mul(an, bn, an) == inv(bn)
+                    if m == 0:
+                        assert power(b, n) == ident(4)
+# Part (d): on the residues mod k (1 <= k <= 12), a(x) = -x and b(x) = x + 1, composed right to
+# left, satisfy a^2 = e and a b a = b^-1, hence a b^m a = b^-m for every m; and b has order exactly k.
+for k in range(1, 13):
+    # as permutations of 1..k, the residue x standing for the point x + 1
+    bk = tuple(((x + 1) % k) + 1 for x in range(k))
+    ak = tuple(((-x) % k) + 1 for x in range(k))
+    assert mul(ak, ak) == ident(k) and mul(ak, bk, ak) == inv(bk)
+    for m in range(-5, 6):
+        assert mul(ak, power(bk, m), ak) == power(bk, -m)
+    assert [j for j in range(1, k + 1) if power(bk, j) == ident(k)] == [k]
+# The same formulas on the integers (instances on a window): a b a (x) = x - 1, and b^j(0) = j.
+def a_z(x):
+    return -x
+
+
+def b_z(x):
+    return x + 1
+
+
+for x in range(-50, 51):
+    assert a_z(a_z(x)) == x and a_z(b_z(a_z(x))) == x - 1 and b_z(x - 1) == x
+y = 0
+for j in range(1, 51):
+    y = b_z(y)
+    assert y == j != 0
 done("x.grp.foundations.first-consequences.12")
 
 # --- Exercise 1: solve a x b = c in S_3 ------------------------------------------------------
@@ -330,6 +374,7 @@ done("x.grp.foundations.first-consequences.01")
 
 # --- Exercise 2(b): a monoid with an idempotent other than the identity ----------------------
 assert 0 * 0 == 0 and 0 != 1
+assert 0 * 1 == 0 * 2 and 1 != 2  # 0 cannot be cancelled
 # Finite witnesses: the residues mod 2 and mod 4 under multiplication, identity 1.
 for n, idem in ((2, [0, 1]), (4, [0, 1])):
     t = table_of(range(n), lambda s, r: s * r % n)

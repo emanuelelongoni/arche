@@ -11,7 +11,7 @@ near:
   - tech.define-the-smallest-such-object
 checks:
   scripts: [checks/check-on-generators.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 19, open: 0}
 ---
 
 # Check on generators only
@@ -91,9 +91,11 @@ $D_4$ with $a = r$ and $b = s$, $Q_8$ with $a = i$ and $b = j$, and the group of
 
 Each wanted a statement about every element of a group given by generators: every element conjugates $\langle x \rangle$ into itself; every element of $\langle A, B \rangle$ avoids two matrices; every element commutes with $c$, and every element of $G/N$ commutes with every other. None of them took a general element and wrote it as a word in the generators.
 
-Instead, each collected the elements for which the statement holds into one set (the elements conjugating $H$ into itself, the matrices with given residues, a centraliser, a centre), showed that this set is a subgroup, and then checked the statement on the generators alone. A subgroup that contains the generators contains everything they generate.
+Instead, each found a subgroup on whose elements the statement holds, and checked that it contains the generators. A subgroup that contains the generators contains everything they generate.
 
-The work was in the first step. In Problem 2 it was a short computation with residues; in Problems 1 and 3 it was a known fact (normalisers and centralisers are subgroups), with one twist in Problem 1: the set was only visibly closed under products, and finiteness supplied the inverses.
+In Problems 1 and 3 that subgroup was the set of all elements for which the statement holds: the elements conjugating $H$ into itself, a centraliser, a centre. In Problem 2 it could not be. The matrices other than $E_{12}(1)$ and $-I$ do not form a subgroup: $E_{12}(2)$ and $E_{12}(-1)$ are among them, and their product $E_{12}(1)$ is not. So the solution used a stronger property, the residue conditions, which implies the statement and was chosen because its matrices form a subgroup that contains $A$ and $B$ and leaves out both matrices. Every use of the move to show that an element is not in $\langle S \rangle$ takes this extra step: the property "is not $x$" never gives a subgroup, and a stronger one has to be found that does.
+
+The work was in the first step. In Problem 2 it was choosing the residue conditions, then a short computation showing that they give a subgroup. In Problem 3 it was a known fact: centralisers and centres are subgroups. In Problem 1 it was a one-line check that the set of $g$ with $g H g^{-1} \subseteq H$ is closed under products, with finiteness supplying the inverses; that set is not given as a known subgroup, and in an infinite group it need not be one.
 
 </details>
 
@@ -101,9 +103,9 @@ The work was in the first step. In Problem 2 it was a short computation with res
 
 Let $S$ be a subset of a group $G$, and let $P$ be a property that an element of $G$ may or may not have. To prove that every element of $\langle S \rangle$ has $P$:
 
-1. Let $M$ be the set of elements of $G$ with property $P$. Show that $M$ is a subgroup: it contains $e$ and is closed under products and inverses.
-2. Show that every element of $S$ has $P$.
-3. Conclude that $\langle S \rangle \subseteq M$, because $\langle S \rangle$ is the smallest subgroup containing $S$ ([[grp.foundations.check-on-generators]]).
+1. Let $M$ be the set of elements of $G$ with property $P$, or, when that set is not a subgroup, the set of elements with a stronger property that implies $P$ and does give a subgroup. Show that $M$ is a subgroup: it contains $e$ and is closed under products and inverses.
+2. Show that every element of $S$ lies in $M$.
+3. Conclude that $\langle S \rangle \subseteq M$, because $\langle S \rangle$ is the smallest subgroup containing $S$ ([[grp.foundations.check-on-generators]]); so every element of $\langle S \rangle$ has $P$.
 
 **What you need.** A property of one element at a time, with everything else held fixed, whose set of solutions is a subgroup. The common ones are already known to be subgroups: the centraliser $C_G(x)$ (commuting with $x$), the normaliser $N_G(H)$ (normalising $H$), the set where two homomorphisms agree ([[grp.homs.determined-on-generators]]), the preimage of a subgroup under a homomorphism (for instance, matrices with given residues), the stabiliser of a point, of a set or of a partition in an action. If the group is finite, closure under products is enough, since a non-empty subset of a finite group closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]).
 
@@ -140,7 +142,7 @@ What looks like the cue and is not:
 
 The five instances are in order of increasing disguise. In the first the subgroup is a centraliser and the move is the whole argument; in the last there is no group at all.
 
-<!-- unit: kind=example id=tech.check-on-generators.eg-centre-of-a-dihedral-group check=none -->
+<!-- unit: kind=example id=tech.check-on-generators.eg-centre-of-a-dihedral-group check=attacked -->
 **The centre of a dihedral group.** *Serves* [[grp.zoo.dn-centre]].
 
 Let $n \ge 3$. Since $r$ and $s$ generate $D_n$, an element $z$ is central exactly when it commutes with $r$ and with $s$: if it does, its centraliser is a subgroup containing $r$ and $s$, so it is $D_n$; the converse is the definition of the centre. So the centre is found by testing the $2n$ elements $r^k$ and $r^k s$ ($0 \le k < n$) against two elements only.
@@ -150,7 +152,7 @@ Let $n \ge 3$. Since $r$ and $s$ generate $D_n$, an element $z$ is central exact
 
 So $Z(D_n) = \lbrace e \rbrace$ when $n$ is odd and $Z(D_n) = \lbrace e, r^{n/2} \rbrace$ when $n$ is even. Without the move, showing that $r^{n/2}$ is central would mean testing it against all $2n$ elements.
 
-<!-- unit: kind=example id=tech.check-on-generators.eg-homomorphisms-of-sn-to-a-sign check=none -->
+<!-- unit: kind=example id=tech.check-on-generators.eg-homomorphisms-of-sn-to-a-sign check=attacked -->
 **The sign is the only non-trivial homomorphism to $\lbrace 1, -1 \rbrace$.** *Serves* [[grp.permutations.sign-is-unique]].
 
 Let $n \ge 2$ and let $f \colon S_n \to \lbrace 1, -1 \rbrace$ be a homomorphism, the target a group under multiplication. Any two transpositions are conjugate in $S_n$ ([[grp.permutations.conjugacy-is-cycle-type]]), and $f(g \tau g^{-1}) = f(g) f(\tau) f(g)^{-1} = f(\tau)$ because the target is abelian. So $f$ takes one value $\varepsilon$ on all transpositions.
@@ -159,7 +161,7 @@ If $\varepsilon = -1$, then $f$ agrees with the sign homomorphism on every trans
 
 Here the property is "$f$ and $\operatorname{sgn}$ agree at $g$", and the subgroup is the set where two homomorphisms agree.
 
-<!-- unit: kind=example id=tech.check-on-generators.eg-a-normal-subgroup-of-s4 check=script -->
+<!-- unit: kind=example id=tech.check-on-generators.eg-a-normal-subgroup-of-s4 check=attacked,script -->
 **A normal subgroup of $S_4$, by four conjugations.** *Serves* [[grp.cosets.normality-on-generators]].
 
 Let $V = \langle v_1, v_2 \rangle$ with $v_1 = (1\,2)(3\,4)$ and $v_2 = (1\,3)(2\,4)$; it has the four elements $e$, $v_1$, $v_2$ and $v_1 v_2 = (1\,4)(2\,3)$. $S_4$ is generated by $t = (1\,2)$ and $c = (1\,2\,3\,4)$ ([[grp.permutations.generators-of-sn]]). The definition of normality asks for $24 \times 4$ conjugates. The move asks for four, applied in two layers.
@@ -174,7 +176,7 @@ $$t v_1 t^{-1} = (2\,1)(3\,4) = v_1, \quad t v_2 t^{-1} = (2\,3)(1\,4) = v_1 v_2
 
 All four lie in $V$, so $V$ is normal in $S_4$. The same four computations show that $\langle v_1 \rangle$ is not normal: $c v_1 c^{-1} = (1\,4)(2\,3)$ is not in it. (A second route to the normality of $V$ is that $V$ consists of $e$ and the whole conjugacy class of the products of two disjoint transpositions; that route needs the classes of $S_4$, and the move does not.)
 
-<!-- unit: kind=example id=tech.check-on-generators.eg-derived-subgroup-from-generators check=none -->
+<!-- unit: kind=example id=tech.check-on-generators.eg-derived-subgroup-from-generators check=attacked -->
 **The derived subgroup from the generators.** *Serves* [[grp.solvable.derived-subgroup]].
 
 *Claim.* If $S$ generates $G$, then $G'$ is the normal closure $N$ of the set $C$ of commutators $[s, t]$ with $s, t \in S$: the smallest normal subgroup of $G$ containing $C$ ([[grp.cosets.normal-closure]]).
@@ -187,7 +189,7 @@ All four lie in $V$, so $V$ is normal in $S_4$. The same four computations show 
 
 The normal closure cannot be replaced by the subgroup generated by $C$: in $A_4$ that subgroup has order $2$. See the third false statement below.
 
-<!-- unit: kind=example id=tech.check-on-generators.eg-associativity-on-generators check=none -->
+<!-- unit: kind=example id=tech.check-on-generators.eg-associativity-on-generators check=attacked -->
 **Associativity checked on generators, in a set with no group in sight.** *Serves* [[grp.free.associativity-on-generators]].
 
 Let $\ast$ be an operation on a set $M$, and let $S \subseteq M$ generate $M$ under $\ast$: the only subset of $M$ that contains $S$ and is closed under $\ast$ is $M$ itself. Suppose that $(x \ast s) \ast y = x \ast (s \ast y)$ for all $x, y \in M$ and all $s \in S$. Then $\ast$ is associative.
@@ -212,31 +214,33 @@ It is generated by $w$, since $w \ast w = v$ and $w \ast v = u$, and $(w \ast w)
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.check-on-generators.false-closed-under-products-is-enough check=script -->
+<!-- unit: kind=false-statement id=tech.check-on-generators.false-closed-under-products-is-enough check=attacked -->
 **False: "each generator carries the set into itself, so every element does."**
 
 *The claim.* Let a group $G$ generated by $S$ act on a set $X$, and let $A \subseteq X$ satisfy $s \cdot A \subseteq A$ for every $s \in S$. Then $g \cdot A \subseteq A$ for every $g \in G$. In the form used for normality: if $G = \langle S \rangle$, $H \le G$ and $s H s^{-1} \subseteq H$ for every $s \in S$, then $H$ is normal.
 
 *Why it is tempting.* The set of $g$ with $g \cdot A \subseteq A$ contains $e$ and is closed under products, since $(gh) \cdot A = g \cdot (h \cdot A) \subseteq g \cdot A \subseteq A$. In a finite group that makes it a subgroup, and the argument of Problem 1 goes through.
 
-*A witness.* $G = \mathbb{Z}$ under addition, generated by $S = \lbrace 1 \rbrace$, acting on $X = \mathbb{Z}$ by translation, and $A = \lbrace 0, 1, 2, \dots \rbrace$. Then $1 + A \subseteq A$, but $-1 + A$ contains $-1$, which is not in $A$. The group must be infinite and so must $A$ (see the step that breaks), so an infinite cyclic group with one generator is as small as a witness can be.
+*A witness.* $G = \mathbb{Z}$ under addition, generated by $S = \lbrace 1 \rbrace$, acting on $X = \mathbb{Z}$ by translation, and $A = \lbrace 0, 1, 2, \dots \rbrace$. Then $1 + A \subseteq A$, but $-1 + A$ contains $-1$, which is not in $A$.
+
+In every witness some generator has infinite order. For suppose each $s \in S$ has finite order $m_s$. Then $s^{-1} = s^{m_s - 1}$ is a product of copies of $s$, so the set of $g$ with $g \cdot A \subseteq A$, which contains $e$ and is closed under products, contains every product of elements of $S$ and their inverses; that is, it contains $\langle S \rangle = G$, and the claim holds. So the group of a witness has an infinite cyclic subgroup, and this witness, an infinite cyclic group with one generator, is as small as a witness can be.
 
 The witness for normality is the one at the end of Problem 1: in the group of maps of $\mathbb{Q}$ generated by $x \colon q \mapsto q + 1$ and $y \colon q \mapsto 2q$, with $H = \langle x \rangle$, both $x H x^{-1}$ and $y H y^{-1}$ lie in $H$, yet $y^{-1} x y$ is $q \mapsto q + \tfrac12$, so $H$ is not normal ([[grp.cosets.false-conjugate-into-is-equal]]).
 
-*The step that breaks.* The set of $g$ with $g \cdot A \subseteq A$ is not closed under inverses, so it is not a subgroup; it contains every product of elements of $S$, but $\langle S \rangle$ also needs the inverses ([[grp.foundations.false-generated-by-products-only]]). The repairs are: check $s^{-1}$ as well as $s$ (this is why [[grp.cosets.normality-on-generators]] asks for $t s t^{-1}$ and $t^{-1} s t$); or check $s \cdot A = A$; or use that $G$ is finite, or that $A$ is finite, since a permutation that carries a finite set into itself carries it onto itself.
+*The step that breaks.* The set of $g$ with $g \cdot A \subseteq A$ is not closed under inverses, so it is not a subgroup; it contains every product of elements of $S$, but $\langle S \rangle$ also needs the inverses ([[grp.foundations.false-generated-by-products-only]]). The repairs are: check $s^{-1}$ as well as $s$ (this is why [[grp.cosets.normality-on-generators]] asks for $t s t^{-1}$ and $t^{-1} s t$); or check $s \cdot A = A$; or use that $G$ is finite, or more generally that every element of $S$ has finite order, by the argument under the witness.
 
-<!-- unit: kind=false-statement id=tech.check-on-generators.false-a-property-of-each-generator check=script -->
+<!-- unit: kind=false-statement id=tech.check-on-generators.false-a-property-of-each-generator check=attacked,script -->
 **False: "every generator has order at most $2$, so every element does."**
 
 *The claim.* If a group $G$ is generated by a set $S$ of elements with $s^2 = e$, then $g^2 = e$ for every $g \in G$. In the version with no bound: if every element of $S$ has finite order, every element of $G$ has finite order.
 
 *Why it is tempting.* The property is checked on the generators, which is the move; and in an abelian group the elements with $g^2 = e$ do form a subgroup, so the conclusion holds there.
 
-*A witness.* $S_3$, generated by $(1\,2)$ and $(2\,3)$, both of order $2$; their product $(1\,2)(2\,3) = (1\,2\,3)$ has order $3$. This is the smallest witness: a group of order less than $6$ generated by elements of order $2$ is $C_2$ or $V_4$ (the cyclic groups of order $4$ and $5$ and the group of order $3$ are not generated by such elements), and in both every square is $e$. For finite order, the witness is the infinite dihedral group ([[grp.zoo.infinite-dihedral]]): the maps $x \mapsto -x$ and $x \mapsto 1 - x$ of $\mathbb{Z}$ have order $2$, and their composite $x \mapsto -(1 - x) = x - 1$ has infinite order ([[grp.foundations.false-torsion-elements-form-subgroup]]).
+*A witness.* $S_3$, generated by $(1\,2)$ and $(2\,3)$, both of order $2$; their product $(1\,2)(2\,3) = (1\,2\,3)$ has order $3$. This is the smallest witness: a group of order less than $6$ generated by elements with $s^2 = e$ is trivial, $C_2$ or $V_4$ (the cyclic groups of order $4$ and $5$ and the group of order $3$ are not generated by such elements), and in each of these every square is $e$. For finite order, the witness is the infinite dihedral group ([[grp.zoo.infinite-dihedral]]): the maps $x \mapsto -x$ and $x \mapsto 1 - x$ of $\mathbb{Z}$ have order $2$, and their composite $x \mapsto -(1 - x) = x - 1$ has infinite order ([[grp.foundations.false-torsion-elements-form-subgroup]]).
 
 *The step that breaks.* The set $\lbrace g : g^2 = e \rbrace$ is not closed under products: for $g$ and $h$ of order dividing $2$, $(gh)^2 = e$ exactly when $gh = h^{-1} g^{-1} = hg$. Step 1 of the move fails, and step 2 alone proves nothing.
 
-<!-- unit: kind=false-statement id=tech.check-on-generators.false-commutators-of-generators check=script -->
+<!-- unit: kind=false-statement id=tech.check-on-generators.false-commutators-of-generators check=attacked,script -->
 **False: "the commutators of the generators lie in $K$, so the derived subgroup lies in $K$."**
 
 *The claim.* Let $G = \langle S \rangle$ and let $K$ be a subgroup of $G$ with $[s, t] \in K$ for all $s, t \in S$. Then $G' \le K$.
@@ -263,7 +267,7 @@ The witness for normality is the one at the end of Problem 1: in the group of ma
 
 Sixteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $S_4$ let $c = (1\,2\,3\,4)$, $t = (1\,3)$ and $H = \langle c, t \rangle$. Find the centre of $H$.
 
 <details>
@@ -273,7 +277,7 @@ Sixteen exercises. Some are solved by the move of this lesson and some are not; 
 
 **Answer.** $Z(H) = \lbrace e, (1\,3)(2\,4) \rbrace$.
 
-First list $H$. Conjugating by $t$ relabels the entries of $c$: $t c t^{-1} = (3\,2\,1\,4) = (1\,4\,3\,2) = c^{-1}$, so $t c = c^{-1} t$. The eight elements $c^k$ and $c^k t$ ($0 \le k \le 3$) form a set containing $e$ and closed under multiplication on the right by $c$ and by $t$ ($c^k t \cdot c = c^k c^{-1} t = c^{k-1} t$, and $c^k t \cdot t = c^k$). In a finite group every element of $\langle c, t \rangle$ is a product of the letters $c$ and $t$ (their inverses are positive powers), so $H$ is exactly these eight elements.
+First list $H$. Conjugating by $t$ relabels the entries of $c$: $t c t^{-1} = (3\,2\,1\,4) = (1\,4\,3\,2) = c^{-1}$, so $t c = c^{-1} t$. The eight elements $c^k$ and $c^k t$ ($0 \le k \le 3$) form a set containing $e$ and closed under multiplication on the right by $c$ and by $t$ ($c^k t \cdot c = c^k c^{-1} t = c^{k-1} t$, and $c^k t \cdot t = c^k$). In a finite group every element of $\langle c, t \rangle$ is a product of the letters $c$ and $t$ (their inverses are positive powers), so every element of $H$ is one of these eight. They are distinct. The powers $c^0, \dots, c^3$ are distinct because $c$ has order $4$, and so are the $c^k t$, since $c^k t = c^j t$ gives $c^k = c^j$. No $c^k t$ equals a power $c^j$, since that would put $t = c^{j-k}$ in $\langle c \rangle = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2) \rbrace$, which does not contain $t = (1\,3)$. So $H$ has exactly eight elements.
 
 An element $z \in H$ is central in $H$ exactly when it commutes with $c$ and with $t$, because then $C_H(z)$ is a subgroup containing the generators. Test the eight:
 
@@ -288,7 +292,7 @@ So $Z(H) = \lbrace e, c^2 \rbrace$ with $c^2 = (1\,3)(2\,4)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.02 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.02 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 2.** Let $a$ and $b$ be elements of a group. True or false?
 
 (a) If $a$ commutes with $b^2$ and with $b^3$, then $a$ commutes with $b$.
@@ -314,7 +318,7 @@ The general rule: $a$ commutes with $b$ as soon as it commutes with $b^k$ and $b
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? If a group is generated by elements of order $3$, then every element other than $e$ has order $3$.
 
 <details>
@@ -336,7 +340,7 @@ No group of order less than $12$ is a witness. A group generated by elements of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** How many homomorphisms are there from $S_3$ to the cyclic group $C_6$?
 
 <details>
@@ -356,7 +360,7 @@ Both occur: the trivial one, and the sign $S_3 \to \lbrace 1, -1 \rbrace$ follow
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $H$ be the subgroup of $SL_2(\mathbb{Z})$ generated by $E_{12}(1)$ and $E_{21}(2)$. Which of the following matrices lie in $H$?
 
 $$P = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad Q = \begin{pmatrix} 1 & 3 \\ 2 & 7 \end{pmatrix}, \qquad R = E_{21}(1) = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}.$$
@@ -380,7 +384,7 @@ $$E_{21}(2)\, E_{12}(3) = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} \begin{pm
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.06 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.06 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 6.** Let $F$ be the free group on two letters $a$ and $b$. True or false? The element $a b^2 a^{-1}$ lies in the subgroup $\langle a^2, b^2 \rangle$.
 
 <details>
@@ -402,30 +406,38 @@ A second route is by reduced words: every element of $\langle a^2, b^2 \rangle$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.07 form=find-flaw marking=rule level=2 check=script -->
-**Exercise 7.** The following argument claims to prove: *if a group $G$ is generated by elements $x$ and $y$, and $y x y^{-1} \in \langle x \rangle$, then $\langle x \rangle$ is normal in $G$.* Exactly one step is wrong. Which one, and why?
+<!-- unit: kind=exercise id=x.tech.check-on-generators.07 form=find-flaw marking=rule level=2 check=attacked,script -->
+**Exercise 7.** The following argument claims to prove: *if a group $G$ is generated by a set $S$, and $H$ is a subgroup of $G$ with $s H s^{-1} \subseteq H$ for every $s \in S$, then $H$ is normal in $G$.* Exactly one step is wrong. Which one, and why?
 
-1. Put $H = \langle x \rangle$ and let $M$ be the set of $g \in G$ with $g H g^{-1} \subseteq H$.
-2. $e \in M$, and $M$ is closed under products: if $g, h \in M$ then $(gh) H (gh)^{-1} = g (h H h^{-1}) g^{-1} \subseteq g H g^{-1} \subseteq H$.
-3. $x \in M$, because $x x^k x^{-1} = x^k$ for every integer $k$.
-4. $y \in M$, because $y x^k y^{-1} = (y x y^{-1})^k$ for every integer $k$, and this lies in $H$.
-5. A subset of $G$ that contains $e$ and is closed under products is a subgroup. So $M$ is a subgroup containing $x$ and $y$, and $M = G$.
-6. So $g H g^{-1} \subseteq H$ for every $g \in G$; applied to $g^{-1}$ this gives $H \subseteq g H g^{-1}$, so $H$ is normal.
+1. Fix $s \in S$. The map $h \mapsto s h s^{-1}$ from $H$ to $G$ is injective: if $s h s^{-1} = s h' s^{-1}$, multiplying by $s^{-1}$ on the left and by $s$ on the right gives $h = h'$.
+2. So $s H s^{-1}$, the image of this map, is in bijection with $H$.
+3. $s H s^{-1}$ is contained in $H$ and is in bijection with $H$, so $s H s^{-1} = H$.
+4. So every $s \in S$ lies in the normaliser $N_G(H) = \lbrace g \in G : g H g^{-1} = H \rbrace$.
+5. $N_G(H)$ is a subgroup of $G$. It contains $S$, so it contains $\langle S \rangle = G$.
+6. So $g H g^{-1} = H$ for every $g \in G$: $H$ is normal.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The argument is the move; what has to be checked is that its first step, "the set is a subgroup", is really proved. Closure under inverses is the part most easily skipped, and the statement makes no assumption of finiteness.
+*How the choice could be made.* Steps 5 and 6 are sound: the normaliser is a subgroup, so it is enough to put the generators in it. What has to be checked is how they were put there. Step 3 passes from "contained in and in bijection with" to "equal", which is a fact about finite sets, and nothing in the statement makes $H$ finite. So test the statement on an infinite group.
 
-**Answer.** Step 5. A subset containing $e$ and closed under products need not be closed under inverses when $G$ is infinite ($\lbrace 0, 1, 2, \dots \rbrace$ in $\mathbb{Z}$), and for this $M$ it is not. The statement itself is false: in the group of maps of $\mathbb{Q}$ generated by $x \colon q \mapsto q + 1$ and $y \colon q \mapsto 2q$, $y x y^{-1}$ is $q \mapsto q + 2$, which is $x^2$, while $y^{-1} x y$ is $q \mapsto q + \tfrac12$, which is not in $\langle x \rangle$. Steps 2, 3, 4 and 6 are correct. Step 5 is correct when $G$ is finite ([[grp.foundations.finite-subgroup-test]]), and the argument then proves Problem 1.
+**Answer.** Step 3. An infinite set can be in bijection with a proper subset of itself, as $\mathbb{Z}$ is with $3\mathbb{Z}$ by $t \mapsto 3t$.
 
-**Techniques.** [[tech.test-against-infinite-groups]]: the step that fails is one that counting justifies in finite groups.
+The statement is false. In $GL_2(\mathbb{Q})$, write $E_{12}(t)$ for the upper unitriangular matrix with corner entry $t$, now for rational $t$, and let
+
+$$X = E_{12}(1), \qquad Y = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}, \qquad G = \langle X, Y \rangle, \qquad S = \lbrace X, Y \rbrace, \qquad H = \langle X \rangle.$$
+
+Since $E_{12}(u) E_{12}(t) = E_{12}(u + t)$, $H$ is the set of $E_{12}(t)$ with $t \in \mathbb{Z}$. Then $X H X^{-1} = H$ because $X \in H$, and $Y E_{12}(t) Y^{-1} = E_{12}(3t)$, so $Y H Y^{-1}$ is the set of $E_{12}(3t)$ with $t \in \mathbb{Z}$: contained in $H$, in bijection with $H$, and not equal to it. But $Y^{-1} X Y = E_{12}(\tfrac13)$, which is not in $H$, so $H$ is not normal in $G$.
+
+Steps 1, 2, 5 and 6 are correct, and step 4 follows from step 3. Step 3 is correct when $H$ is finite, and the argument then proves the statement for every finite $H$.
+
+**Techniques.** [[tech.test-against-infinite-groups]]: the step that fails is one that counting justifies for finite sets.
 
 **Where else.** [[grp.cosets.false-conjugate-into-is-equal]] is the same phenomenon for one element; [[grp.cosets.normality-on-generators]] states the correct test, with $t^{-1} s t$ as well as $t s t^{-1}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** Let $G$ be a finite group generated by a set $T$, and let $N = \langle S \rangle$ be a subgroup with $t s t^{-1} \in N$ for all $s \in S$ and $t \in T$. The lines below, in the wrong order, prove that $N$ is normal in $G$. Two of them do not belong. Put the others in order.
 
 - **A.** So $g N g^{-1} = N$ for every $g \in G$: the subgroup $N$ is normal.
@@ -445,7 +457,7 @@ A second route is by reduced words: every element of $\langle a^2, b^2 \rangle$ 
 
 B sets up the subgroup of $N$ for a fixed $t$; E checks it on the generators $S$ and gets $t N t^{-1} \subseteq N$; F turns the inclusion into an equality using finiteness, so that $t$ normalises $N$; D applies the move again, to the normaliser and the generators $T$; A is the conclusion.
 
-Line C is false: the hypothesis puts $t s t^{-1}$ in $N$, not in $S$, and nothing makes the set in C contain $T$. Line G asks for more than is true or needed: $t s t^{-1}$ need only lie in $N$, not equal $s$ (in $S_4$, conjugating $(1\,3)(2\,4)$ by $(1\,2)$ gives $(1\,4)(2\,3)$, a different element of the same normal subgroup). Also, the elements of $N$ are products of elements of $S$ and their inverses, not of $S$ alone, unless $N$ is finite.
+Line C is false: the hypothesis puts $t s t^{-1}$ in $N$, not in $S$, and nothing makes the set in C contain $T$. Line G asks for more than is true or needed: $t s t^{-1}$ need only lie in $N$, not equal $s$ (in $S_4$, conjugating $(1\,3)(2\,4)$ by $(1\,2)$ gives $(1\,4)(2\,3)$, a different element of the same normal subgroup). The first half of G, that every element of $N$ is a product of elements of $S$, is true here, since $N$ is finite and inverses are positive powers; it is not true in general.
 
 **Techniques.** [[tech.check-on-generators]], twice.
 
@@ -453,7 +465,7 @@ Line C is false: the hypothesis puts $t s t^{-1}$ in $N$, not in $S$, and nothin
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** A group $G$ generated by a set $S$ acts on a set $X$, and $A$ is a finite subset of $X$ with $s \cdot A \subseteq A$ for every $s \in S$. Show that $g \cdot A = A$ for every $g \in G$.
 
 <details>
@@ -469,12 +481,12 @@ Without finiteness the conclusion fails: $\mathbb{Z}$, generated by $1$, acting 
 
 **Techniques.** [[tech.check-on-generators]].
 
-**Where else.** Exercise 14 below, where the stabiliser of a partition contains both generators; the first false statement of this lesson, which is this exercise with the finiteness of $A$ dropped; [[grp.actions.stabiliser]] for the fact that stabilisers are subgroups.
+**Where else.** [[x.tech.check-on-generators.14]], where the stabiliser of a partition contains both generators; [[tech.check-on-generators.false-closed-under-products-is-enough]], which shows that without the finiteness of $A$ even $g \cdot A \subseteq A$ can fail; [[x.tech.check-on-generators.07]], where the passage from "into" to "onto" is made wrongly for an infinite set.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.10 form=compute marking=rule level=2 check=none -->
-**Exercise 10.** Let $a$ and $b$ be elements of a group, and suppose that $c = [a, b]$ commutes with $a$ and with $b$. Find the integer $k$ such that $(ab)^3 = a^3 b^3 c^k$.
+<!-- unit: kind=exercise id=x.tech.check-on-generators.10 form=compute marking=rule level=2 check=attacked -->
+**Exercise 10.** Let $a$ and $b$ be elements of a group, and suppose that $c = [a, b]$ commutes with $a$ and with $b$. Find an integer $k$ for which $(ab)^3 = a^3 b^3 c^k$ holds in every group and for every such $a$ and $b$.
 
 <details>
 <summary>Solution</summary>
@@ -489,7 +501,7 @@ From $c = a b a^{-1} b^{-1}$ we get $ab = c\, ba$, so $ba = c^{-1} ab$. Since $c
 - $b^2 a = b (ba) = b c^{-1} a b = c^{-1} (ba) b = c^{-1} c^{-1} a b b = c^{-2} a b^2$.
 - $(ab)^3 = (ab)^2 (ab) = c^{-1} a^2 (b^2 a) b = c^{-1} a^2 c^{-2} a b^2 b = c^{-3} a^3 b^3 = a^3 b^3 c^{-3}$.
 
-In the group of upper unitriangular $3 \times 3$ integer matrices, with $a$ and $b$ the elementary matrices with a $1$ just above the diagonal in the first and second rows, $c$ has a $1$ in the corner, and $(ab)^3$ has corner entry $6$ while $a^3 b^3$ has corner entry $9$: they differ by $c^{-3}$.
+In the group of upper unitriangular $3 \times 3$ integer matrices, with $a$ and $b$ the elementary matrices with a $1$ just above the diagonal in the first and second rows, $c$ has a $1$ in the corner, and $(ab)^3$ has corner entry $6$ while $a^3 b^3$ has corner entry $9$: they differ by $c^{-3}$. There $c^k$ has corner entry $k$, so $a^3 b^3 c^k$ has corner entry $9 + k$, and the identity holds only for $k = -3$. So $-3$ is the only integer that works in every group. (In a particular group there may be others: if $c$ has finite order $m$, any $k \equiv -3 \pmod m$ works.)
 
 **Techniques.** [[tech.compute-with-central-commutators]].
 
@@ -497,7 +509,7 @@ In the group of upper unitriangular $3 \times 3$ integer matrices, with $a$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** A group $G$ is generated by two elements $a$ and $b$ with $a^2 = e$ and $b^3 = e$. Show that every element of $G$ is the value of a word in which the letters alternate between $a$ and one of $b$, $b^{-1}$ (the empty word, with value $e$, included).
 
 <details>
@@ -515,7 +527,7 @@ The packaging is a shortest word, which is an induction on length: a word that d
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.12 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.12 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Let $G$ be generated by a set $S$, and let $\alpha$ be an automorphism of $G$ with $\alpha(s) = s^{-1}$ for every $s \in S$. True or false? Then $\alpha(g) = g^{-1}$ for every $g \in G$.
 
 <details>
@@ -529,13 +541,13 @@ In $S_3$ take $S = \lbrace (1\,2), (2\,3) \rbrace$ and $\alpha$ the identity aut
 
 If $G$ is abelian the statement is true: then $g \mapsto g^{-1}$ is a homomorphism, it agrees with $\alpha$ on $S$, and two homomorphisms that agree on a generating set are equal. So $S_3$, the smallest non-abelian group, is the smallest witness.
 
-**Techniques.** None from the registry for the verdict: the solution tests whether the set in question is closed under products, finds that it is not, and gives a witness in the smallest non-abelian group. The remark on abelian groups uses [[tech.check-on-generators]].
+**Techniques.** [[tech.search-the-small-groups-first]] for the verdict: the solution tests whether the set in question is closed under products, finds that it is not, and looks for a witness in the smallest non-abelian group. The remark on abelian groups uses [[tech.check-on-generators]].
 
-**Where else.** [[grp.homs.determined-on-generators]] is the correct statement, for two homomorphisms; in [[grp.zoo.dn]], conjugation by $s$ sends $r$ to $r^{-1}$ and $s$ to $s = s^{-1}$, but sends $rs$ to $r^{-1} s$, which is not $(rs)^{-1} = rs$ when $n \ge 3$: a second witness.
+**Where else.** [[grp.homs.determined-on-generators]] is the correct statement, for two homomorphisms; in $D_4$ ([[grp.zoo.dn]]), conjugation by $s$ sends $r$ to $r^{-1}$ and $s$ to $s = s^{-1}$, but sends $rs$ to $r^{-1} s$, which is not $(rs)^{-1} = rs$ because $r^2 \ne e$: a second witness.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.13 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.13 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 13.** Find a finite group $G$, a generating set $S$ of $G$, and a map $f \colon G \to G$ with $f(e) = e$ and $f(st) = f(s) f(t)$ for all $s, t \in S$, such that $f$ is not a homomorphism; or show that none exists.
 
 <details>
@@ -551,13 +563,13 @@ No group of order at most $3$ gives a witness: in $C_2$ every map with $f(e) = e
 
 What would work is the one-variable version: if $f(e) = e$ and $f(s x) = f(s) f(x)$ for all $s \in S$ and all $x \in G$, then the set of $g$ with $f(gx) = f(g) f(x)$ for all $x$ is closed under products, so in a finite group it is a subgroup containing $S$, and $f$ is a homomorphism. The same shape appears in the worked instance on associativity.
 
-**Techniques.** [[tech.search-the-small-groups-first]].
+**Techniques.** [[tech.search-the-small-groups-first]] for the witness; the remark on the one-variable version uses [[tech.check-on-generators]].
 
-**Where else.** [[grp.free.associativity-on-generators]] needs the one-variable form for the same reason; the lesson in which [[grp.homs.determined-on-generators]] is proved has a false neighbour in which the maps agreeing on generators are not homomorphisms.
+**Where else.** [[grp.free.associativity-on-generators]] needs the one-variable form for the same reason; [[grp.homs.false-maps-agreeing-on-generators]] is a false neighbour of [[grp.homs.determined-on-generators]] in which two maps agree on a generating set and differ, because one of them is not a homomorphism.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.14 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.14 form=explore marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $n \ge 3$, let $c = (1\,2\,\dots\,n)$ in $S_n$ and, for $2 \le k \le n$, let $G_k = \langle c, (1\,k) \rangle$. For which $k$ is $G_k = S_n$? Work out the cases $n = 4$ and $n = 6$, state a conjecture for all $n$, and prove it.
 
 <details>
@@ -565,7 +577,7 @@ What would work is the one-variable version: if $f(e) = e$ and $f(s x) = f(s) f(
 
 *How the choice could be made.* Each instance is a question of generation, and the two answers need two different moves: "yes" needs known generators built from $c$ and $(1\,k)$, while "no" needs a subgroup containing both and not all of $S_n$. Both generators shift the residues of the points in a regular way, which suggests a partition they both preserve.
 
-*Cases.* For $n = 4$: $G_2 = G_4 = S_4$ and $G_3$ has $8$ elements. For $n = 6$: $G_2 = G_6 = S_6$, while $G_3$ and $G_4$ are proper subgroups. (A computer search, or the argument below, gives these.)
+*Cases.* For $n = 4$: $G_2 = G_4 = S_4$, and $G_3 = \langle (1\,2\,3\,4), (1\,3) \rangle$ is the group $H$ of Exercise 1, which has $8$ elements. For $n = 6$: $G_2 = G_6 = S_6$, while $G_3$, $G_4$ and $G_5$ are proper, of orders $72$, $24$ and $72$. (A computer search gives these orders; the argument below gives which $G_k$ are proper.)
 
 **Conjecture.** $G_k = S_n$ exactly when $\gcd(k - 1, n) = 1$.
 
@@ -573,15 +585,15 @@ What would work is the one-variable version: if $f(e) = e$ and $f(s x) = f(s) f(
 
 *Proof when $\gcd(k - 1, n) = 1$.* Put $m = k - 1$. Then $c^m$ sends $i$ to $i + m$ modulo $n$, and since $m$ is coprime to $n$ it is a single $n$-cycle, $(1\ \ 1 + m\ \ 1 + 2m\ \ \dots)$, whose first two entries are $1$ and $k$. Let $\sigma$ be the permutation sending the $j$-th entry of this cycle to $j$. Then $\sigma c^m \sigma^{-1} = (1\,2\,\dots\,n)$ and $\sigma (1\,k) \sigma^{-1} = (1\,2)$, obtained by relabelling the entries. These two generate $S_n$ ([[grp.permutations.generators-of-sn]]), so $c^m$ and $(1\,k)$ generate $\sigma^{-1} S_n \sigma = S_n$. Since $c^m \in G_k$, $G_k = S_n$.
 
-*What else a reader might find.* When $d > 1$, $G_k$ lies in the stabiliser of the partition, which has $((n/d)!)^d \, d!$ elements; for $n = 4$, $k = 3$ this is $8$, and $G_3$ is all of it.
+*What else a reader might find.* When $d > 1$, $G_k$ lies in the stabiliser of the partition, which has $((n/d)!)^d \, d!$ elements; for $n = 4$, $k = 3$ this is $8$, and $G_3$ is all of it, by Exercise 1. For $n = 6$ the bound is $72$ when $k = 3$ or $5$ ($d = 2$), attained, and $48$ when $k = 4$ ($d = 3$), where $G_4$ has index $2$ in the stabiliser.
 
 **Techniques.** [[tech.check-on-generators]] for the cases with $d > 1$; [[tech.reach-a-known-generating-set]] and [[tech.conjugate-by-relabelling]] for the cases with $d = 1$.
 
-**Where else.** [[grp.permutations.generators-of-sn]] is the case $k = 2$; [[grp.permutations.false-two-involutions-generate-sn]] is another claim of generation refuted by an invariant.
+**Where else.** [[grp.permutations.generators-of-sn]] is the case $k = 2$; [[grp.permutations.false-transitive-with-a-transposition-is-sn]] has as its witness the group $G_3$ for $n = 4$, which is transitive and contains the transposition $(1\,3)$ but is not $S_4$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $G$ be generated by two elements $a$ and $b$. Show that the normal closure of $\lbrace a \rbrace$ in $G$ is the subgroup $K$ generated by the elements $b^k a b^{-k}$, $k \in \mathbb{Z}$.
 
 <details>
@@ -608,7 +620,7 @@ Both signs of $k$ are needed in general. If only $k \ge 0$ were allowed, conjuga
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-on-generators.16 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-on-generators.16 form=prove marking=judged level=2 check=attacked -->
 **Exercise 16.** Let $H$ be a subgroup of a group $G$. Show that among the normal subgroups of $G$ contained in $H$ there is a largest one.
 
 <details>
@@ -632,23 +644,52 @@ The two routes give the same subgroup, the core of $H$ ([[grp.cosets.core]]).
 
 The move is [[tech.check-on-generators]] in the registry. Places where it is used, or where the plan of the library calls for it:
 
-- **Its statement.** [[grp.foundations.check-on-generators]] and [[grp.foundations.generated-subgroup]]; [[grp.foundations.generated-by-commuting]] applies it twice to show that pairwise commuting generators give an abelian group.
+- **Its statement.** [[grp.foundations.check-on-generators]] and [[grp.foundations.generated-subgroup]]; that pairwise commuting generators give an abelian group, the first half of [[grp.foundations.generated-by-commuting]], follows by applying the move twice (centralisers, then the centre), though the proof planned for that unit sorts words.
 - **Centres and centralisers.** [[grp.cosets.centraliser]] and [[grp.cosets.centre]]; [[grp.zoo.dn-centre]]; [[grp.products.centre-of-product.proof-intersect-centralisers]]; [[grp.linear.centre-of-gl]] and [[grp.linear.centraliser-of-elementary-matrices]], where commuting with the elementary matrices is commuting with all of $SL_n(F)$.
 - **Normality.** [[grp.cosets.normality-on-generators]], [[grp.cosets.normaliser]], [[grp.cosets.normal-closure]]; [[grp.zoo.dn-normal-subgroups.proof-test-the-list-on-generators]].
 - **Homomorphisms that agree.** [[grp.homs.determined-on-generators]] and [[grp.homs.determined-on-generators.proof-equaliser-subgroup]]; [[grp.permutations.sign-is-unique]]; [[grp.zoo.a4-tetrahedron.proof-determinant-is-the-sign]]; [[grp.classification.split-data-determine-group.proof-forced-multiplication]].
 - **Commutators.** [[grp.solvable.derived-subgroup]], [[grp.solvable.commutator-subgroup-criteria.proof-check-on-generators]], [[grp.nilpotent.lower-factors-from-generators]] and [[grp.nilpotent.three-subgroups-lemma]].
 - **Presentations and generation.** [[grp.free.presentation]] (a homomorphism kills the normal closure of the relators as soon as it kills the relators), [[grp.free.associativity-on-generators]], [[grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order]], [[grp.zoo.dicn-existence.proof-quotient-of-a-semidirect-product]].
 - **Exercises in other lessons.** [[x.grp.homs.homomorphisms.11]], [[x.grp.homs.maps-from-cyclic.09]], [[x.grp.permutations.generators-of-sn.08]], [[x.grp.solvable.derived-subgroup.13]], [[x.grp.zoo.dihedral-subgroups-and-centre.02]], [[x.grp.nilpotent.commutator-calculus.07]].
-- **In this lesson.** Problems 1 to 3; the five worked instances; Exercises 1, 2(a), 5, 6, 8, 9, 15 and 16, the cases $d > 1$ of Exercise 14, and the uniqueness step of Exercise 4.
+- **In this lesson.** Problems 1 to 3; the five worked instances; Exercises 1, 2(a), 5, 6, 8, 9, 15 and 16, the cases $d > 1$ of Exercise 14, the uniqueness step of Exercise 4, the remark on abelian groups in Exercise 12, and the remark on the one-variable version in Exercise 13.
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not been attacked: no second agent has re-derived its arguments, the front matter records no objections for that reason, and no unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson has been written, scripted and attacked twice. On 5 December 2026 a separate agent, given only this file, re-derived every argument and examined every unit of the lesson. It raised 12 objections: 1 error, 3 gaps, 2 unclear, 6 nits. All 12 were accepted and fixed. The same day a second attacker examined the changed text and raised 7 more: 1 unclear, 6 nits. All 7 were accepted and fixed. Of the 19 objections none is open and no unit is disputed. Every unit is marked `attacked`. Nothing here has been read by a mathematician.
 
-**Script.** `checks/check-on-generators.py` runs in under a minute and prints one line for each unit it checks. It builds each finite group concretely (permutations, matrices over $\mathbb{Z}$ and modulo $m$, affine maps of $\mathbb{Q}$ with exact fractions) and computes subgroups, centres, derived subgroups and normal closures by closing sets under multiplication; homomorphisms are built element by element from the images of generators and rejected if two routes to one element disagree.
+**First attack: the objections, and what was done about each.**
 
-**Units marked `script`.** Every concrete claim in the unit is asserted: [[tech.check-on-generators.eg-a-normal-subgroup-of-s4]]; the three false statements, including the minimality claims, which the script checks on $C_1, \dots, C_5$, $V_4$ (for the second) and on every generating set and every subgroup of $S_3$, $D_4$, $Q_8$ and $D_5$ (for the third), taking as known the list of groups of small order; and Exercises 1, 3, 4, 5, 6, 7, 12 and 13. For Exercise 3 the minimality claim is checked on $C_3$, $C_6$, $S_3$, $C_9$ and $C_3 \times C_3$; for Exercise 13 every map on $C_1$, $C_2$ and $C_3$ fixing $e$, with every generating set, is tested. For Exercise 5 and Problem 2 the script confirms that every word of length at most $8$ in the generators and their inverses satisfies the congruences, and that the sets of residues used form subgroups modulo $2$ and modulo $4$. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well, with Problem 1 and Problem 3 on instances.
+1. [[x.tech.check-on-generators.14]], error. The cases for $n = 6$ named $G_3$ and $G_4$ as the proper subgroups and left out $G_5$, which is also proper since $\gcd(4, 6) = 2$. Fixed: the cases now say that $G_3$, $G_4$ and $G_5$ are proper, of orders $72$, $24$ and $72$ (recomputed by the fixer), and "What else" compares these with the bounds $72$, $48$ and $72$ from the stabiliser of the partition. The script now asserts the five orders for $n = 6$ and the two bounds.
+2. [[x.tech.check-on-generators.10]], gap. "Find the integer $k$" assumed a unique $k$; in a given group $k$ is fixed only modulo the order of $c$, and any $k$ works when $c = e$. Fixed: the exercise now asks for an integer $k$ for which the identity holds in every group and for every such $a$ and $b$, and the solution shows that $-3$ is the only one, from the unitriangular integer matrices, where $c$ has infinite order, and notes the freedom modulo a finite order. The script asserts that over $\mathbb{Z}$ only $k = -3$ works among $|k| \le 50$, and that modulo $5$ exactly the $k \equiv 2 \pmod 5$ in $0 \le k < 10$ work.
+3. [[tech.check-on-generators.false-closed-under-products-is-enough]], gap. (a) The minimality sentence argued from "the group must be infinite", but an infinite group need not contain an infinite cyclic subgroup. Fixed: the unit now proves that some generator of every witness has infinite order (if each $s$ has finite order $m_s$ then $s^{-1} = s^{m_s - 1}$, and the set closed under products contains every word), so the group of every witness has an infinite cyclic subgroup; the repairs now include "every element of $S$ has finite order". (b) The unit was marked `script`, but the script's assertions for it were tautologies on a finite window and the minimality claim was not asserted. Fixed: the unit is now marked `attacked` only, since its minimality claim is about every group. The script now makes real assertions for it on instances (the conjugates of $x^k$ by $x$ and $y$ in the affine group of $\mathbb{Q}$ for $|k| \le 20$, that $y^{-1} x y$ is not a translation by an integer, that $s^{-1} = s^{m_s - 1}$ for generators of three subgroups of $S_5$, and the conclusion for every subset of $\lbrace 1, \dots, 5 \rbrace$ under those subgroups), and says on its output line that the unit is not marked `script`.
+4. The answer to "What did the three solutions share?", unclear. It called Problem 1's set a normaliser and the step a known fact; the set of $g$ with $g H g^{-1} \subseteq H$ is not the normaliser, and its closure under products was checked by hand. Fixed: the answer now says that Problem 3 used a known fact (centralisers and centres are subgroups), and Problem 1 a one-line check of closure under products with finiteness supplying the inverses.
+5. [[x.tech.check-on-generators.01]], gap. The solution did not show that the eight elements $c^k$ and $c^k t$ are distinct. Fixed: it now lists $\langle c \rangle$, notes that $t = (1\,3)$ is not in it, and derives distinctness. The script asserts the list of $\langle c \rangle$, that $t \notin \langle c \rangle$, and that the eight products are distinct and form $H$.
+6. [[x.tech.check-on-generators.07]] and [[x.tech.check-on-generators.09]], unclear. Both answers were given in the lesson before the exercises: Exercise 7 was Problem 1's argument with finiteness dropped, refuted by the same affine maps, and the result and proof idea of Exercise 9 were stated as a repair in the first false statement. Fixed: Exercise 7 is now a different argument, which puts the generators in the normaliser by a counting step ("contained in and in bijection with, so equal"), with a different witness ($E_{12}(1)$ and $\operatorname{diag}(3, 1)$ in $GL_2(\mathbb{Q})$); the script asserts the matrix identities of its solution. The repair "or that $A$ is finite" and the remark that $A$ must be infinite are removed from the first false statement, so Exercise 9 is no longer answered before it is set. Exercise 9 itself is unchanged except for its "Where else", which now points to Exercise 7.
+7. [[x.tech.check-on-generators.12]], nit. The verdict was reached by testing closure and then a witness in the smallest non-abelian group, the move tagged [[tech.search-the-small-groups-first]] in Exercises 2(b), 3 and 13, yet it was tagged "None from the registry". Fixed: it is now tagged [[tech.search-the-small-groups-first]] for the verdict.
+8. [[x.tech.check-on-generators.08]], nit. The objection to line G ended with "unless $N$ is finite", beside the point in an exercise where $N$ is finite. Fixed: the solution now says that the first half of G is true here, because $N$ is finite, and not true in general.
+9. [[tech.check-on-generators.false-a-property-of-each-generator]], nit. The minimality sentence left out the trivial group, which the condition $s^2 = e$ allows. Fixed: "is trivial, $C_2$ or $V_4$". The script already checked $C_1$.
+10. [[x.tech.check-on-generators.13]], nit. The "Where else" pointed vaguely to "the lesson in which [[grp.homs.determined-on-generators]] is proved". Fixed: it now cites [[grp.homs.false-maps-agreeing-on-generators]] directly.
+11. [[x.tech.check-on-generators.14]], nit. "$G_3$ has $8$ elements" for $n = 4$ was asserted, while the argument gives only $|G_3| \le 8$. Fixed: the solution now notes that this $G_3$ is the group $H$ of Exercise 1 and cites it for the order, in the cases and in "What else". The script asserts that the two groups are equal.
+12. "Where it lives", nit. "In this lesson" left out Exercise 12, whose remark on abelian groups uses the move and is tagged with it. Fixed: it is now listed.
 
-**Units marked `none` for which the script checks instances only.** Each makes a claim for all $n$, for all groups, or for a family, which a script cannot assert in full. [[tech.check-on-generators.eg-centre-of-a-dihedral-group]]: $n = 3, \dots, 8$. [[tech.check-on-generators.eg-homomorphisms-of-sn-to-a-sign]]: $n = 3, 4, 5$. [[tech.check-on-generators.eg-derived-subgroup-from-generators]]: $A_4$; $D_n$ for $n = 3, \dots, 8$; every generating pair of $S_4$, $A_4$, $D_4$ and $Q_8$. [[tech.check-on-generators.eg-associativity-on-generators]]: every operation on a set of $3$ elements, and the table in the unit. Exercise 2: part (b) in full, part (a) on every pair of elements of $S_4$, $D_4$ and $Q_8$. Exercise 8: the instance $V$ in $S_4$. Exercise 9: two generating sets of subgroups of $S_5$ and every subset of $\lbrace 1, \dots, 5 \rbrace$. Exercise 10: the identity in the unitriangular groups over $\mathbb{F}_5$, $\mathbb{F}_7$ and $\mathbb{Z}$. Exercise 11: one pair $a$, $b$ generating $S_4$. Exercise 14: $n = 3, \dots, 8$ and every $k$, including that the residue classes are permuted. Exercise 15: three groups ($S_4$, $A_4$, $D_5$). Exercise 16: every subgroup of $S_3$ and of $S_4$, by both routes.
+**Changed after the first attack.** The text of these units changed: [[tech.check-on-generators.false-closed-under-products-is-enough]], [[tech.check-on-generators.false-a-property-of-each-generator]], and Exercises 1, 7, 8, 9 (its "Where else" only), 10, 12, 13, 14; so did the answer to the opening prompt and the list "In this lesson". The second attack examined this changed text.
+
+**Second attack.** On 5 December 2026 a different attacker, given only this file, examined the text changed after the first attack: the answer to "What did the three solutions share?", [[tech.check-on-generators.false-closed-under-products-is-enough]], [[tech.check-on-generators.false-a-property-of-each-generator]], Exercises 1, 7, 8, 9, 10, 12, 13 and 14, and "Where it lives". It confirmed that each of the 12 fixes above is in the text and recomputed Exercises 1, 7, 10, 12, 13 and 14 independently. It found no errors and no gaps. It raised 7 objections: 1 unclear, 6 nits. Each was checked here, and all 7 were accepted and fixed.
+
+1. The answer to "What did the three solutions share?", unclear. It said that each solution collected the elements for which the statement holds into one set and showed that this set is a subgroup. That is false for Problem 2: the matrices other than $E_{12}(1)$ and $-I$ do not form a subgroup, since $E_{12}(2) E_{12}(-1) = E_{12}(1)$ (checked here). The solution used a stronger property, the residue conditions, chosen because it gives a subgroup that leaves out both matrices, and this strengthening is the real step whenever the move shows that an element is not in $\langle S \rangle$. Fixed: the answer now says that each solution found a subgroup on whose elements the statement holds and that contains the generators; that in Problems 1 and 3 this was the set of all elements with the property, and in Problem 2 a smaller set with a stronger property; and that every use of the move to show that an element is not in $\langle S \rangle$ takes this step. Step 1 of "The move" now allows a stronger property that implies $P$ and gives a subgroup, and step 2 asks that the generators lie in $M$.
+2. [[x.tech.check-on-generators.13]] and "Where it lives", nit. The remark on the one-variable version makes the move (a set closed under products, which in a finite group is a subgroup containing $S$), yet the exercise was tagged only [[tech.search-the-small-groups-first]] and was missing from "In this lesson". Fixed: its Techniques line now says that the remark uses [[tech.check-on-generators]], and "In this lesson" lists the remark.
+3. "Where it lives", nit. It said that [[grp.foundations.generated-by-commuting]] applies the move twice, but the blueprint plans that unit's only proof as a sorting of words. Fixed: the line now says that the first half of that statement, that pairwise commuting generators give an abelian group, follows by applying the move twice (centralisers, then the centre), though the proof planned for that unit sorts words.
+4. [[x.tech.check-on-generators.09]], nit. Its "Where else" named three places in words, not by id, and called the first false statement "this exercise with the finiteness of $A$ dropped", though that statement concludes $g \cdot A \subseteq A$, not $g \cdot A = A$. Fixed: it now cites [[x.tech.check-on-generators.14]], [[tech.check-on-generators.false-closed-under-products-is-enough]] (without finiteness even $g \cdot A \subseteq A$ can fail) and [[x.tech.check-on-generators.07]] (the passage from "into" to "onto" made wrongly for an infinite set).
+5. [[x.tech.check-on-generators.14]], nit. Its "Where else" called [[grp.permutations.false-two-involutions-generate-sn]] a claim of generation refuted by an invariant, but that unit is refuted by bounding the order of the dihedral group that two involutions generate. Fixed: it now cites [[grp.permutations.false-transitive-with-a-transposition-is-sn]], whose planned witness $\langle (1\,2\,3\,4), (1\,3) \rangle$ is this exercise's $G_3$ for $n = 4$.
+6. [[x.tech.check-on-generators.07]], nit, against the mark `script`. The identities $Y E_{12}(t) Y^{-1} = E_{12}(3t)$, $X E_{12}(t) X^{-1} = E_{12}(t)$ and $E_{12}(u) E_{12}(t) = E_{12}(u + t)$ hold for all $t$ and $u$ but were checked only for integers of absolute value at most $30$, and one assertion was a tautology on that finite window. Fixed in the script: the three identities are asserted with $t$ and $u$ as `sympy` symbols, $Y^{-1} X Y = E_{12}(\tfrac13)$ is asserted exactly, and the tautology is replaced by the assertion that $3t = 1$ has the single solution $t = \tfrac13$, which is not an integer. The text of the exercise is unchanged.
+7. [[x.tech.check-on-generators.12]] and [[tech.check-on-generators.false-a-property-of-each-generator]], nit, against the mark `script`. Each made a claim for a family that the script checked on instances only: Exercise 12's second witness for every $n \ge 3$, checked for $n = 3, \dots, 8$; the infinite dihedral composite on $-20 \le z < 20$ and for $100$ iterates. Fixed: Exercise 12's second witness is now stated for $D_4$ alone, with the reason $r^2 \ne e$, and the script asserts it there. For the false statement the script now asserts with `sympy`, for a symbol $z$, that both reflections have order $2$, that their composite is $z \mapsto z - 1$, and the inductive step showing that its $k$-th power is $z \mapsto z - k$, so that it has infinite order.
+
+**Changed after the second attack.** The text of these units changed: Exercises 9, 12, 13 and 14 (each in its "Techniques" or "Where else" line only); so did the answer to the opening prompt, steps 1 to 3 of "The move", and two lines of "Where it lives". The script changed for Exercise 7, Exercise 12 and the second false statement. No third attack has examined the changed text.
+
+**Script.** `checks/check-on-generators.py` runs in under a minute and prints one line for each unit it checks. It builds each finite group concretely (permutations, matrices over $\mathbb{Z}$ and modulo $m$, matrices and affine maps over $\mathbb{Q}$ with exact fractions) and computes subgroups, centres, derived subgroups and normal closures by closing sets under multiplication; homomorphisms are built element by element from the images of generators and rejected if two routes to one element disagree. Identities that hold for every value of a variable are asserted with `sympy` symbols.
+
+**Units marked `script`.** Every concrete claim in the unit is asserted: [[tech.check-on-generators.eg-a-normal-subgroup-of-s4]]; the second and third false statements, including the minimality claims, which the script checks on $C_1, \dots, C_5$, $V_4$ (for the second) and on every generating set and every subgroup of $S_3$, $D_4$, $Q_8$ and $D_5$ (for the third), taking as known the list of groups of small order; and Exercises 1, 3, 4, 5, 6, 7, 12 and 13. For Exercise 3 the minimality claim is checked on $C_3$, $C_6$, $S_3$, $C_9$ and $C_3 \times C_3$; for Exercise 13 every map on $C_1$, $C_2$ and $C_3$ fixing $e$, with every generating set, is tested. For Exercise 5 and Problem 2 the script confirms that every word of length at most $8$ in the generators and their inverses satisfies the congruences, and that the sets of residues used form subgroups modulo $2$ and modulo $4$. For Exercise 7 the identities in $t$ and $u$ are asserted symbolically. For the second false statement the infinite dihedral witness is asserted symbolically, including the inductive step for the powers of the composite; for Exercise 12 the second witness is asserted in $D_4$, as stated. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well, with Problem 1 and Problem 3 on instances.
+
+**Units not marked `script` for which the script checks instances only.** Each makes a claim for all $n$, for all groups, or for a family, which a script cannot assert in full. [[tech.check-on-generators.eg-centre-of-a-dihedral-group]]: $n = 3, \dots, 8$. [[tech.check-on-generators.eg-homomorphisms-of-sn-to-a-sign]]: $n = 3, 4, 5$. [[tech.check-on-generators.eg-derived-subgroup-from-generators]]: $A_4$; $D_n$ for $n = 3, \dots, 8$; every generating pair of $S_4$, $A_4$, $D_4$ and $Q_8$. [[tech.check-on-generators.eg-associativity-on-generators]]: every operation on a set of $3$ elements, and the table in the unit. [[tech.check-on-generators.false-closed-under-products-is-enough]]: the affine witness and three subgroups of $S_5$, as in objection 3. Exercise 2: part (b) in full, part (a) on every pair of elements of $S_4$, $D_4$ and $Q_8$. Exercise 8: the instance $V$ in $S_4$. Exercise 9: two generating sets of subgroups of $S_5$ and every subset of $\lbrace 1, \dots, 5 \rbrace$. Exercise 10: the identity in the unitriangular groups over $\mathbb{F}_5$, $\mathbb{F}_7$ and $\mathbb{Z}$, and the values of $k$ over $\mathbb{Z}$ and modulo $5$. Exercise 11: one pair $a$, $b$ generating $S_4$. Exercise 14: $n = 3, \dots, 8$ and every $k$, including that the residue classes are permuted, and the orders for $n = 4$ and $n = 6$. Exercise 15: three groups ($S_4$, $A_4$, $D_5$). Exercise 16: every subgroup of $S_3$ and of $S_4$, by both routes.
 
 **Not checked by the script.** The ping-pong sketch under "Near techniques" is checked only on integer vectors with entries at most $15$ and on reduced words of length at most $8$. The strictness claim at the end of Exercise 15 rests on [[grp.free.conjugates-free-of-infinite-rank]], which is planned and not yet written.

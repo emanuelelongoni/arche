@@ -7,7 +7,7 @@ The icosahedron is computed exactly, with numbers a + b sqrt(5) for rational a, 
 """
 from fractions import Fraction
 from itertools import combinations, permutations, product
-from math import factorial
+from math import factorial, lcm
 
 
 # ---------------------------------------------------------------------------
@@ -260,7 +260,7 @@ assert len(A5) == 60 and len(S5) == 120
 assert closure([P("(1 2 3)"), x5]) == A5set
 assert closure([P("(1 2)"), x5]) == S5set
 assert order_stats(A5) == {1: 1, 2: 15, 3: 20, 5: 24}
-assert max(order(p) for p in A5) == 5 and 30 == 2 * 3 * 5
+assert lcm(*{order(p) for p in A5}) == 30
 assert len(SUBS_A5) == 59 and len(subgroup_classes(SUBS_A5, A5)) == 9
 assert sorted(len(H) for H in SUBS_A5 if is_normal(H, A5)) == [1, 60]
 assert derived(A5) == A5set
@@ -271,7 +271,7 @@ assert all(centraliser(g, A5) != A5set for g in A5 if g != E)
 done("grp.zoo.a5")
 
 assert order_stats(S5) == {1: 1, 2: 25, 3: 20, 4: 30, 5: 24, 6: 20}
-assert max(order(p) for p in S5) == 6
+assert max(order(p) for p in S5) == 6 and lcm(*{order(p) for p in S5}) == 60
 assert len(SUBS_S5) == 156 and len(subgroup_classes(SUBS_S5, S5)) == 19
 assert by_order(SUBS_S5) == {1: 1, 2: 25, 3: 10, 4: 35, 5: 6, 6: 30, 8: 15, 10: 6, 12: 15, 20: 6, 24: 5,
                              60: 1, 120: 1}
@@ -397,7 +397,6 @@ done("grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle")
 # Missing orders, and all subgroups of A_5
 
 assert not any(len(H) in (15, 20, 30) for H in SUBS_A5)
-assert {60 // 15, 60 // 20, 60 // 30} == {4, 3, 2}
 assert all(factorial(k) < 60 for k in (4, 3, 2))
 done("grp.zoo.a5-missing-subgroup-orders")
 done("grp.zoo.a5-missing-subgroup-orders.proof-act-on-the-cosets")
@@ -657,6 +656,7 @@ for M in G:
         assert sum(fixes(M, m) for m in mids) == 2
 assert all(neg(m) in mids for m in mids) and all(neg(c) in cents for c in cents)
 assert len(mids) == 30 and len(cents) == 20
+assert len({dot(c, c) for c in cents}) == 1 and len({dot(m, m) for m in mids}) == 1 and {dot(v, v) for v in VERTS} == {1 + PHI * PHI}
 
 
 def line(v):
@@ -668,6 +668,7 @@ def line(v):
 
 
 AXES = sorted({line(m) for m in mids}, key=repr)
+assert len({line(v) for v in VERTS}) == 6 and len({line(c) for c in cents}) == 10 and len({line(m) for m in mids}) == 15
 assert len(AXES) == 15
 ez, ex, ey = line(vec(0, 0, 1)), line(vec(1, 0, 0)), line(vec(0, 1, 0))
 assert ez in AXES and ex in AXES and ey in AXES
@@ -812,7 +813,7 @@ done("grp.zoo.eg-s5-series")
 # ---------------------------------------------------------------------------
 # False statements
 
-assert 60 % 2 == 0 and 60 % 3 == 0
+assert 60 not in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59) and 60 == 4 * 15
 assert sorted({len(H) for H in SUBS_A5} - {1, 60}) == [2, 3, 4, 5, 6, 10, 12]
 assert not any(is_normal(H, A5) for H in SUBS_A5 if len(H) not in (1, 60))
 done("grp.zoo.false-simple-groups-have-prime-order")

@@ -1,13 +1,55 @@
-# Proposals from the grp.products cluster to the orchestrating session.
 techniques:
-  - id: tech.bezout-idempotents
-    name: Build idempotents from Bezout coefficients
-    move: "For coprime moduli or coprime orders, find for each one an integer that is 1 modulo it and 0 modulo the others (from um + vn = 1, or as (M/m_i)^phi(m_i)), then combine these linearly to hit any prescribed tuple of residues, or to pull one component out of an element."
-    instances: [grp.products.crt.proof-bezout-idempotents, grp.products.crt-congruences.proof-euler-idempotents, grp.products.eg-solve-by-idempotents, x.grp.products.crt.01, x.grp.products.crt.12, grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic]
-    near: [tech.bezout-on-exponents, tech.map-into-a-product-by-components]
-    note: "The blueprint of grp.products names this technique; it is not in the registry, so lesson 03 tags tech.bezout-on-exponents in its place until it is added."
+- id: tech.bezout-idempotents
+  name: Build idempotents from Bezout coefficients
+  move: For coprime moduli or coprime orders, find for each one an integer that is 1 modulo it and 0 modulo the others (from um + vn = 1, or as (M/m_i)^phi(m_i)), then combine these linearly to hit any
+    prescribed tuple of residues, or to pull one component out of an element.
+  instances:
+  - grp.products.crt.proof-bezout-idempotents
+  - grp.products.crt-congruences.proof-euler-idempotents
+  - grp.products.eg-solve-by-idempotents
+  - x.grp.products.crt.01
+  - x.grp.products.crt.12
+  - grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic
+  near:
+  - tech.bezout-on-exponents
+  - tech.map-into-a-product-by-components
+  note: The blueprint of grp.products names this technique; it is not in the registry, so lesson 03 tags tech.bezout-on-exponents in its place until it is added.
+- id: tech.count-homomorphisms-from-test-groups
+  name: Count homomorphisms from test groups
+  move: Compare or cancel finite groups by counting the homomorphisms into them from every finite test group, sorted by kernel or by image.
+  instances:
+  - grp.products.hom-counts-determine-group
+  - grp.products.cancellation.proof-divide-the-hom-counts
+  - x.grp.products.homs-and-automorphisms-of-products.17
+  - x.grp.products.homs-and-automorphisms-of-products.18
+  - x.grp.products.homs-and-automorphisms-of-products.20
+  near:
+  - tech.count-two-ways
+  note: The plan of grp.series lists the same id.
+- id: tech.write-maps-between-sums-as-matrices
+  name: Write maps between products as matrices
+  move: Write a homomorphism between finite products of abelian groups as a matrix whose entries are homomorphisms between the factors; composition is matrix multiplication.
+  instances:
+  - grp.products.endomorphisms-as-matrices
+  - grp.products.eg-aut-of-c4-times-c2
+  - x.grp.products.homs-and-automorphisms-of-products.11
+  - x.grp.products.homs-and-automorphisms-of-products.12
+  - x.grp.products.homs-and-automorphisms-of-products.15
+  near:
+  - tech.map-into-a-product-by-components
+- id: tech.work-coordinatewise
+  name: Work coordinatewise
+  move: The blueprint of grp.products names this technique but it is not in the registry; lessons do not tag it until it is added.
+  instances: []
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
-requests: []
-notes: []
+requests:
+- The gate's banned-word check fires on ids inside [[...]] that contain 'trivially' (for example grp.products.normal-subgroup-meeting-factors-trivially, grp.cosets.coprime-orders-meet-trivially), so lessons
+  avoid citing those units. Please make the word check skip [[...]] references.
+- grp.series.remak-centreless-uniqueness and grp.series.eg-cancellation-fails-for-infinite-groups exist only in lessons/groups/series/plan.yaml, which the gate ignores because grp.series has a blueprint;
+  lesson 04 cites the blueprint ids grp.series.unique-decomposition-without-central-automorphisms and grp.series.false-cancellation-in-all-groups instead.
+- 'Duplicate planned proofs: grp.series lesson 09 plans grp.products.cancellation.proof-krull-remak-schmidt and .proof-counting-homomorphisms; grp.products lesson 04 writes grp.products.cancellation.proof-unique-indecomposable-factors
+  and .proof-divide-the-hom-counts. Please keep one set.'
+notes:
+- Lesson 04 states and proves cancellation only for finite A, B, G, H; whether it holds with only G finite (Hirshon) is left unsettled in the lesson.

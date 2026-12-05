@@ -426,6 +426,9 @@ for nx in range(4):
             if lis and ris:
                 assert len(lis) == 1 and all(compose(f, gg) == {y: y for y in range(ny)} for gg in lis)
                 assert all(gg == h for gg in lis for h in ris)
+            # uniqueness in line G needs only surjectivity: a surjective map has at most one left inverse
+            if set(f.values()) == set(range(ny)):
+                assert len(lis) <= 1
 print("instances checked: x.grp.order.sets-families-multisets.14")
 
 # --- x.grp.order.sets-families-multisets.15 ------------------------------------------

@@ -2,7 +2,35 @@
 
 Status: in progress
 
-Cluster `grp.nilpotent`. The default route and the status table are filled in as lessons are written.
+Cluster `grp.nilpotent`.
+
+## Default route
+
+1. `01-central-series.md`: the upper and lower central series, central series in general, and why the two series have the same length.
+2. `02-nilpotent-groups.md`: nilpotent groups and their class; subgroups, quotients and products; normal subgroups meet the centre; nilpotent implies solvable.
+3. `03-p-groups-nilpotent.md`: finite p-groups are nilpotent, the unitriangular groups, and bounds on the class.
+4. `04-commutator-calculus.md`: the Hall-Witt identity, the three subgroups lemma and the commutator relations between series terms.
+5. `05-normaliser-condition.md`: normalisers grow, every subgroup is subnormal, maximal subgroups are normal.
+6. `06-finite-characterisation.md`: the equivalent descriptions of a finite nilpotent group.
+7. `07-class-two.md`: groups of class two, their identities and the commutator pairing.
+8. `08-stability-groups.md`: automorphisms that stabilise a series.
+9. `09-frattini-subgroup.md`: the Frattini subgroup and non-generators.
+10. `10-frattini-nilpotent.md`: Frattini's theorem, and nilpotency modulo the Frattini subgroup.
+11. `11-fitting-subgroup.md`: Fitting's theorem and the Fitting subgroup.
+12. `12-fitting-self-centralising.md`: in a solvable group the Fitting subgroup contains its centraliser.
+13. `13-infinite-nilpotent.md`: infinite nilpotent groups in outline.
+14. `14-mixed-sheet.md`: the mixed sheet.
+
+Lessons 05 to 14 are planned and are written in the second run; this list is updated as they are.
+
+## Status
+
+| Lesson | Exercises | Objections raised | Objections open | Disputed units |
+|---|---|---|---|---|
+| 01 central-series | 17 | not yet attacked | | |
+| 02 nilpotent-groups | 16 | not yet attacked | | |
+| 03 p-groups-nilpotent | 16 | not yet attacked | | |
+| 04 commutator-calculus | 18 | not yet attacked | | |
 
 ## Decisions
 
@@ -10,3 +38,4 @@ Cluster `grp.nilpotent`. The default route and the status table are filled in as
 - Several technique ids in the blueprint are not in the registry. Four are taken as the registry's existing moves: `tech.induct-on-order` as `tech.induct-on-the-order`; `tech.smallest-witness-search` and `tech.compute-in-a-small-group` as `tech.search-the-small-groups-first`; `tech.embed-in-a-known-group` as `tech.realise-inside-a-concrete-group`. The other seven are proposed in `proposals.yaml`.
 - There is no must-cover list for this cluster; `coverage.yaml` is an empty mapping.
 - 4 December 2026, about 18:20 UTC: the stronger model named for hard writers and for every attacker hit its usage limit, which resets after this session's deadline. From then on, hard lessons were written and every attack was run on the session's own model, each attacker still a fresh subagent given only the lesson file. Lesson Check records name the attacks as they were run.
+- 5 December 2026, second run: every subagent (writers, attackers, fixers) runs on the one model named for the run. Two lessons are kept in the loop at once: the attacks of lessons 01 to 04, which were written but not attacked in the first run, run alongside the new lessons 05 onward in route order. The check scripts `checks/normaliser_condition.py` and `checks/finite_characterisation.py` were pushed in the first run without their lessons; the writers of lessons 05 and 06 complete them.

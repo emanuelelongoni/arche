@@ -539,6 +539,15 @@ assert check_order_kills(range(4), lambda x, y: (x + y) % 4, 0, act=lambda x, a:
 assert check_order_kills(range(3), lambda x, y: (x + y) % 3, 0, act=lambda x, a: a, **z(3)) > 0
 done("grp.extensions.order-kills-cohomology (instances)")
 
+# The remark after order-kills-cohomology: C2 acting on Q/Z by sign. Multiplication by 2 is onto and not one to one,
+# A^Q = {a : -a = a} = {0, 1/2} and N(a) = a + t.a = 0, so A^Q / N(A) has order 2 (H^2 by h2-of-cyclic; the
+# infinite group is sampled on all fractions with denominator at most 24).
+sample = sorted({Fraction(k, m) for m in range(1, 25) for k in range(m)})
+assert [q for q in sample if modone(-q) == q] == [Fraction(0), half]
+assert all(modone(q + modone(-q)) == 0 for q in sample)  # N = 0
+assert all(modone(2 * (q / 2)) == q for q in sample) and modone(2 * half) == 0
+done("grp.extensions.order-kills-cohomology (the remark: Q/Z with the sign action of C_2, the finite part)")
+
 
 # central-coprime-is-direct, instance: S3 x C5 with centre C5; Proof B's complement {g : g^6 = e} is S3 x 0.
 S3xC5 = Grp([(g, k) for g in range(S3.n) for k in range(5)], lambda u, v: (S3.mul[u[0]][v[0]], (u[1] + v[1]) % 5))
@@ -765,6 +774,21 @@ W54 = frozenset(G54.i((v, S3p.e)) for v in W)
 assert G54.n == 54
 nc, ncl, (z1, b1) = check_complements_vs_h1(G54, W54, "W x| S3")
 assert (nc, ncl, z1, b1) == (9, 3, 9, 3)
+# the complements by hand: the graphs of d^w(x) = x.w - w for w in F_3^3; w, w' give the same graph exactly when
+# w - w' lies in L, and conjugate graphs exactly when w and w' have the same coordinate sum
+comps54 = complements(G54, W54)
+dw = lambda w: tuple(sub33(pact(x, w), w) for x in range(6))
+assert all(v in W for w in F33 for v in dw(w))
+assert all(dw(w)[S3p.mul[x][y]] == add33(dw(w)[x], pact(x, dw(w)[y])) for w in F33 for x in range(6) for y in range(6))
+graph54 = {w: frozenset(G54.i((dw(w)[x], x)) for x in range(6)) for w in F33}
+assert set(graph54.values()) == set(comps54) and len(comps54) == 9
+assert all((graph54[w] == graph54[w2]) == (sub33(w, w2) in L) for w in F33 for w2 in F33)
+cls54 = classes_of(G54, comps54)
+cl_index = {K: j for j, cl in enumerate(cls54) for K in cl}
+assert sorted(len(cl) for cl in cls54) == [3, 3, 3]
+assert all((cl_index[graph54[w]] == cl_index[graph54[w2]]) == (sum(w) % 3 == sum(w2) % 3) for w in F33 for w2 in F33)
+# d^v is principal in W exactly when v lies in W
+assert all((dw(v) in principalW) == (v in W) for v in F33)
 # the pairing in step 3: for each lift u of tau of order 2, an odd number of lifts g of rho have u g u^-1 = g^-1
 lifts_rho = [G54.i((v, rho)) for v in W]
 lifts_tau2 = [G54.i((v, tau)) for v in W if G54.order(G54.i((v, tau))) == 2]

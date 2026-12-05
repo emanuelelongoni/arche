@@ -712,7 +712,7 @@ With $a = 1$ this is Exercise 15. The kernel $G_1$ does not contain $x$, so $P G
 
 **[[tech.rewrite-along-a-transversal]]: the elements $t_{g(i)}^{-1}\, g\, t_i$.** The factors of the transfer are the elements by which a transversal rewrites $g$; for $g$ running over generators of $G$ the same elements generate $H$, which is Schreier's lemma. Used here only in the definition. Where else: [[grp.free.schreier-lemma]], [[grp.free.nielsen-schreier]].
 
-**[[tech.pair-off-with-an-involution]]** in Exercise 15, **[[tech.count-fixed-points-mod-p]]** in Exercise 17, **[[tech.check-on-generators]]** in Exercise 16 and **[[tech.recognise-a-product-from-inside]]** in Exercise 14 each appear once. Where else, in order: [[grp.actions.cauchy]]; [[grp.actions.fixed-point-congruence]]; [[grp.solvable.commutator-subgroup-criteria]]; [[grp.products.internal-direct-product]].
+**[[tech.pair-off-with-an-involution]]** in Exercise 15, **[[tech.count-fixed-points-mod-p]]** in Exercise 17, **[[tech.check-on-generators]]** in Exercise 16 and **[[tech.recognise-a-product-from-inside]]** in Exercise 14 each appear once. Where else, in order: [[grp.actions.eg-p-equals-two-by-inverses]], the case $p = 2$ of [[grp.actions.cauchy]]; [[grp.actions.fixed-point-congruence]]; [[grp.solvable.commutator-subgroup-criteria]]; [[grp.products.internal-direct-product]].
 
 Exercises 1, 2, 3, 5, 7, 8, 11 and 12 use none of these techniques. Each says so in its solution, with what it uses in their place.
 

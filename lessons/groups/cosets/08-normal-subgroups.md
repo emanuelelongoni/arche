@@ -5,52 +5,68 @@ cluster: grp.cosets
 state: draft
 assumes:
   - id: grp.foundations.subgroup
-    reason: "The proof that the elements normalising a subgroup form a subgroup checks the conditions of a subgroup; the solutions of Exercises 10, 14 and 21 do the same."
+    reason: "The solution of Exercise 17 checks that a kernel is a subgroup; the false statement on the test without inverses and Exercise 14 check that the permutations of Z fixing every negative integer form a subgroup."
   - id: grp.foundations.generated-subgroup
-    reason: "The test on generators is stated for N = ⟨S⟩ and G = ⟨T⟩; Proof B of it writes each element of G as a product of elements of T and their inverses."
+    reason: "The test on generators is stated for N = ⟨S⟩ and G = ⟨T⟩; Proof A (finite-order case) and Proof B write elements of a generated subgroup as products of generators and their inverses."
   - id: grp.foundations.subgroups-of-cyclic
-    reason: "The solution of Exercise 18 lists the subgroups of the rotation group ⟨r⟩ of D_n as the subgroups ⟨r^d⟩ with d dividing n."
+    reason: "The solutions of Exercises 13(a) and 18 use that the subgroups of the rotation group ⟨r⟩ of D_n are the subgroups ⟨r^d⟩."
   - id: grp.foundations.general-linear-group
     reason: "The examples of SL_n and of the upper triangular matrices, and Exercise 9, work in GL_n over a field."
   - id: grp.cosets.set-product
-    reason: "Condition 7 of the definition and the pair multiply cosets as subsets; the example in S_3 and Exercise 16 compute such products."
+    reason: "Condition 7 of the definition, the pair, the example in S_3 and Exercise 16 multiply cosets as subsets."
   - id: grp.cosets.set-product-laws
-    reason: "The proof of the equivalences regroups products such as a(Hb)H and uses HH = H for a subgroup H."
+    reason: "The steps 1 ⇒ 3 and 3 ⇒ 7 of the proof of the equivalences, and line B of Exercise 5, regroup set products and use HH = H."
   - id: grp.cosets.coset
-    reason: "The proof that condition 4 gives condition 3 uses that two right cosets with a common element are equal; Exercise 11 uses the same for left and right cosets."
+    reason: "The step 4 ⇒ 3 of the proof of the equivalences, and Exercise 11(a), use that two right cosets with a common element are equal."
   - id: grp.cosets.coset-equality
-    reason: "Exercise 11 and the proof of the equivalences rewrite Hk = Hg as the statement that g lies in Hk."
+    reason: "The step 4 ⇒ 3 and Exercise 5 decide Hk = Hg by whether g lies in Hk; Exercise 17(b) rewrites gxN = xN as x^{-1} g x ∈ N."
   - id: grp.cosets.lagrange
-    reason: "The theorem on classes says that the order of a normal subgroup of a finite group divides the order of the group; the solutions of Exercises 12 and 20 use Lagrange's theorem in a subgroup."
+    reason: "Part 3 of the theorem on classes says that the order of a normal subgroup of a finite group divides the order of the group; the solutions of Exercises 12 and 20 use Lagrange's theorem in a subgroup."
   - id: grp.cosets.index-multiplicative
-    reason: "The test on generators, in the case where N has finite index, compares [G : t N t^{-1}] with [G:N] by the tower law; the solution of Exercise 20 uses the tower law."
+    reason: "Proof A of the test on generators, in the case where N has finite index, and the solution of Exercise 20 use the tower law."
   - id: grp.cosets.prime-index-maximal
     reason: "The solution of Exercise 18 uses that a subgroup of index 2 in D_n is maximal."
   - id: grp.cosets.product-formula
     reason: "The solutions of Exercises 12, 16 and 20 count a product set HK as |H||K|/|H ∩ K|."
   - id: grp.cosets.product-is-subgroup
-    reason: "The solution of Exercise 20 uses that HK is a subgroup when HK = KH."
+    reason: "The solution of Exercise 20 uses that NK is a subgroup when NK = KN."
   - id: grp.cosets.conjugate
-    reason: "Condition 5 of the definition, the theorem on classes and the examples of S_4 and D_6 are about conjugacy classes."
+    reason: "Condition 5 of the definition, the theorem on classes, the example of S_4 and the witness in D_6 are about conjugacy classes."
+  - id: grp.cosets.conjugate-subset
+    reason: "The conjugate g S g^{-1} of a subset is used throughout, starting with condition 1 of the definition."
   - id: grp.cosets.conjugation-preserves-structure
-    reason: "The proofs use that x ↦ g x g^{-1} preserves products, inverses, orders and inclusions of subsets, and that conjugating by g and then by h is conjugating by hg."
+    reason: "The proofs and Exercises 4 and 10 use that x ↦ g x g^{-1} preserves products, inverses, powers and orders, and that conjugating by g and then by h is conjugating by hg."
+  - id: grp.cosets.conjugate-of-coset
+    reason: "The answer to the pair writes the left coset rH as the right coset (r H r^{-1}) r."
   - id: grp.cosets.conjugate-subgroup
-    reason: "The theorem on a subgroup that is the only one of its order or index uses that g H g^{-1} is a subgroup of the same order and index as H."
+    reason: "The theorem on subgroups without rivals, Proof A of the test on generators (finite N or finite index), the remark after the proof of the equivalences and Exercise 14(b) use that g H g^{-1} is a subgroup of the same order and index as H."
   - id: grp.cosets.conjugation-respects-meets-and-joins
     reason: "Proof A of the test on generators and the solution of Exercise 10 use g⟨S⟩g^{-1} = ⟨g S g^{-1}⟩."
   - id: grp.cosets.class-of-central-element
-    reason: "The proof that subgroups of central elements are normal uses that a central element is alone in its class."
+    reason: "The proof that subgroups of central elements are normal, and the solution of Exercise 19, use that an element is alone in its class exactly when it is central."
   - id: grp.cosets.eg-classes-of-small-groups
-    reason: "The solutions of Exercises 2, 3 and 7 read off the conjugacy classes of D_4, Q_8 and A_4 from this example."
+    reason: "The solutions of Exercises 1 and 2 and the false statement on Q_8 read off the conjugacy classes of S_3, D_4 and Q_8 from this example."
   - id: grp.cosets.eg-classes-of-dn
-    reason: "The solution of Exercise 18 uses the rules for conjugating rotations and reflections of D_n."
+    reason: "The solution of Exercise 18 and the witness in D_6 use the rules for conjugating rotations and reflections of D_n."
+  - id: grp.cosets.eg-conjugate-subgroups-s3-d4
+    reason: "The example of a point stabiliser in S_4 that is not normal uses that conjugation by σ carries the stabiliser of i to the stabiliser of σ(i)."
   - id: grp.cosets.eg-affine-group-of-q
-    reason: "The false statements on one-sided containment and on the test on generators, and Exercise 15, use the maps q ↦ 2q and q ↦ q + 1 of this example."
+    reason: "The example of the translations, the false statements on one-sided containment and on the test without inverses, and Exercise 15 use the maps q ↦ 2q and q ↦ q + 1 of this example."
+  - id: grp.cosets.prime-order-cyclic
+    reason: "The claim that no group of order less than 6 witnesses the false statement on non-normal subgroups uses that groups of prime order are cyclic."
+  - id: grp.classification.order-up-to-7
+    reason: "The minimality claims of the false statements on non-normal subgroups and on Q_8 use the list of groups of order at most 7."
+  - id: x.grp.cosets.conjugation.15
+    reason: "The solution of Exercise 19 uses that the size of a conjugacy class of a finite group divides the order of the group."
+  - id: grp.actions.action
+    reason: "The solution of Exercise 17(b) uses that an action of G on a set is a homomorphism from G to the permutations of that set."
+  - id: grp.actions.kernel-of-action
+    reason: "The solution of Exercise 17(b) identifies the elements fixing every coset with the kernel of the action."
   - id: grp.permutations.conjugacy-is-cycle-type
-    reason: "The example of the normal subgroups of S_4 and Exercise 6 use that the conjugacy classes of S_4 are its cycle types."
+    reason: "The examples of V_4 and of the normal subgroups of S_4, and Exercise 6, use that the conjugacy classes of S_4 are its cycle types."
   - id: grp.permutations.sign
     reason: "The example of A_n in S_n uses that the sign is multiplicative."
-techniques: [tech.check-on-generators, tech.show-normal-by-uniqueness, tech.build-normal-subgroups-from-classes, tech.transport-structure-along-an-isomorphism, tech.turn-coset-equality-into-membership, tech.compare-sizes-to-force-equality, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.use-the-smallest-prime-divisor, tech.squeeze-by-coprime-divisibility, tech.act-on-cosets, tech.show-normal-as-a-kernel]
+techniques: [tech.check-on-generators, tech.show-normal-by-uniqueness, tech.build-normal-subgroups-from-classes, tech.transport-structure-along-an-isomorphism, tech.turn-coset-equality-into-membership, tech.compare-sizes-to-force-equality, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.use-the-smallest-prime-divisor, tech.multiply-by-a-normal-subgroup, tech.squeeze-by-coprime-divisibility, tech.act-on-cosets, tech.show-normal-as-a-kernel, tech.tabulate-and-guess]
 connections:
   - from: grp.cosets.normal-subgroup
     rel: uses
@@ -91,7 +107,7 @@ checks:
 
 # Normal subgroups and their equivalent descriptions
 
-Throughout, $G$ is a group with identity $e$. For $g \in G$ and a subset $S$ of $G$, the conjugate of $S$ by $g$ is $g S g^{-1} = \lbrace g s g^{-1} : s \in S \rbrace$ ([[grp.cosets.conjugate-subset]]), and **$g$ normalises $H$** means $g H g^{-1} = H$. Products of subsets are set products: $AB = \lbrace ab : a \in A,\ b \in B \rbrace$ ([[grp.cosets.set-product]]). Permutations compose right to left, $(\sigma\tau)(i) = \sigma(\tau(i))$, and $D_n$ is the group of symmetries of a regular $n$-gon, of order $2n$, with a rotation $r$ of order $n$ and a reflection $s$ such that $s r s^{-1} = r^{-1}$. An element is **central** if it commutes with every element of $G$.
+Throughout, $G$ is a group with identity $e$. For $g \in G$ and a subset $S$ of $G$, the conjugate of $S$ by $g$ is $g S g^{-1} = \lbrace g s g^{-1} : s \in S \rbrace$ ([[grp.cosets.conjugate-subset]]), and **$g$ normalises $H$** means $g H g^{-1} = H$. Products of subsets are set products: $AB = \lbrace ab : a \in A,\ b \in B \rbrace$ ([[grp.cosets.set-product]]). Permutations compose right to left, $(\sigma\tau)(i) = \sigma(\tau(i))$, and $D_n$ is the group of symmetries of a regular $n$-gon, of order $2n$, with a rotation $r$ of order $n$ and a reflection $s$ such that $s r s^{-1} = r^{-1}$. An element is **central** if it commutes with every element of $G$. Conjugation by $g$ preserves inclusions: if $A \subseteq B$ then $g A g^{-1} \subseteq g B g^{-1}$, since each $g a g^{-1}$ with $a \in A$ has $a \in B$.
 
 ## Two cases first
 
@@ -122,7 +138,7 @@ a set of four elements, which is not a left coset of $H$ (those have two). Final
 <details>
 <summary>What the two cases share</summary>
 
-For $R$ all three facts hold; for $H$ all three fail. They are three faces of one property. If $g R g^{-1} = R$, multiplying on the right by $g$ gives $gR = Rg$: each left coset is the right coset with the same representative. And then $(aR)(bR) = a(Rb)R = a(bR)R = abR$, so cosets multiply like their representatives. For $H$ the conjugate $r H r^{-1}$ is a different subgroup, and the same two calculations break: $rH = (r H r^{-1})\, r$ is a right coset of $r H r^{-1}$, not of $H$, and $(rH)(rH) = r (H r) H$ cannot be simplified to $r^2 H$.
+For $R$ all three facts hold; for $H$ all three fail. They are three faces of one property. If $g R g^{-1} = R$, multiplying on the right by $g$ gives $gR = Rg$: each left coset is the right coset with the same representative. And then $(aR)(bR) = a(Rb)R = a(bR)R = abR$, so cosets multiply like their representatives. For $H$ the conjugate $r H r^{-1}$ is a different subgroup, and the same two calculations break: $rH = (r H r^{-1})\, r$ is a right coset of $r H r^{-1}$, not of $H$ ([[grp.cosets.conjugate-of-coset]]), and $(rH)(rH) = r (H r) H$ cannot be simplified to $r^2 H$.
 
 A subgroup with these properties is called *normal*. The rest of the lesson proves that the three facts, and four more, are equivalent for every subgroup of every group.
 
@@ -175,7 +191,7 @@ Without one of the three hypotheses of part 2, the condition on $t^{-1} s t$ can
 **Theorem (a subgroup without rivals is normal).** Let $H \le G$.
 
 1. If no subgroup of $G$ other than $H$ has the same order as $H$, then $H \trianglelefteq G$. The order may be infinite: "the same order" means a bijection between the two subgroups.
-2. If $[G:H]$ is finite and no subgroup of $G$ other than $H$ has index $[G:H]$, then $H \trianglelefteq G$.
+2. If no subgroup of $G$ other than $H$ has the same index as $H$, then $H \trianglelefteq G$. The index may be infinite.
 3. If no subgroup of $G$ other than $H$ is isomorphic to $H$, then $H \trianglelefteq G$.
 
 <!-- unit: kind=theorem id=grp.cosets.normal-union-of-classes check=none -->
@@ -198,7 +214,7 @@ Let $H \le G$. The proof shows $1 \Rightarrow 2 \Rightarrow 1$, then $1 \Rightar
 
 *$1 \Rightarrow 2$.* Equality implies inclusion.
 
-*$2 \Rightarrow 1$.* Let $g \in G$. Condition 2 for $g$ gives $g H g^{-1} \subseteq H$. Condition 2 for the element $g^{-1}$ gives $g^{-1} H g \subseteq H$. Conjugating a subset by $g$ preserves inclusions, and conjugating by $g^{-1}$ and then by $g$ is conjugating by $g g^{-1} = e$ ([[grp.cosets.conjugation-preserves-structure]], parts 6 and 7). So conjugating $g^{-1} H g \subseteq H$ by $g$ gives $H \subseteq g H g^{-1}$. With the first inclusion, $g H g^{-1} = H$.
+*$2 \Rightarrow 1$.* Let $g \in G$. Condition 2 for $g$ gives $g H g^{-1} \subseteq H$. Condition 2 for the element $g^{-1}$ gives $g^{-1} H g \subseteq H$. Conjugating a subset by $g$ preserves inclusions (see the opening paragraph), and conjugating by $g^{-1}$ and then by $g$ is conjugating by $g g^{-1} = e$ ([[grp.cosets.conjugation-preserves-structure]], part 7). So conjugating $g^{-1} H g \subseteq H$ by $g$ gives $H \subseteq g H g^{-1}$. With the first inclusion, $g H g^{-1} = H$.
 
 *$1 \Rightarrow 3$.* Multiply both sides of $g H g^{-1} = H$ on the right by $g$, as set products: $(g H g^{-1}) g = g H (g^{-1} g) = gH$ by associativity of set products ([[grp.cosets.set-product-laws]]), and the right side becomes $Hg$. So $gH = Hg$.
 
@@ -262,7 +278,7 @@ $M$ is a subgroup of $G$. It contains $e$. If $g, h \in M$ then $(gh) N (gh)^{-1
 
 Now let $t \in T$. By [[grp.cosets.conjugation-respects-meets-and-joins]], $t N t^{-1} = t \langle S \rangle t^{-1} = \langle t S t^{-1} \rangle$. By hypothesis $t S t^{-1} \subseteq N$, and $N$ is a subgroup, so $\langle t S t^{-1} \rangle \subseteq N$: that is, $t N t^{-1} \subseteq N$. In the same way, from $t^{-1} S t \subseteq N$, we get $t^{-1} N t \subseteq N$, and conjugating this by $t$ gives $N \subseteq t N t^{-1}$. So $t N t^{-1} = N$ and $t \in M$. Thus $T \subseteq M$; since $M$ is a subgroup, $G = \langle T \rangle \subseteq M$, and $N$ satisfies condition 1.
 
-*Part 2.* Assume only $t S t^{-1} \subseteq N$ for all $t \in T$. As above, $t N t^{-1} \subseteq N$ for each $t \in T$. Each of the three hypotheses turns this into $t \in M$, after which part 1's last step applies.
+*Part 2.* Assume only $t S t^{-1} \subseteq N$ for all $t \in T$. As above, $t N t^{-1} \subseteq N$ for each $t \in T$. Each of the three hypotheses leads from here to normality: in the first two cases by showing $t N t^{-1} = N$, so that $t \in M$ and the last step of part 1 applies; in the third by a variant of that step.
 
 - If $N$ is finite, $t N t^{-1}$ has $|N|$ elements ([[grp.cosets.conjugate-subgroup]]), and a subset of the finite set $N$ with $|N|$ elements is $N$.
 - If $[G:N]$ is finite, then $[G : t N t^{-1}] = [G:N]$ ([[grp.cosets.conjugate-subgroup]], part 3), and the tower law for $t N t^{-1} \le N \le G$ gives $[G:N] = [G:N]\,[N : t N t^{-1}]$ ([[grp.cosets.index-multiplicative]]). Dividing by the finite number $[G:N]$ gives $[N : t N t^{-1}] = 1$, so $t N t^{-1} = N$.
@@ -492,7 +508,7 @@ The classes of $S_3$ are $\lbrace e \rbrace$, the three transpositions and the t
 
 **Answer.** Taking $x = g^{-1}$ gives $g^{-1} H (g^{-1})^{-1} = g^{-1} H g \subseteq H$.
 
-The hypothesis is used twice, once for $g$ and once for $g^{-1}$. The equality $H = g (g^{-1} H g) g^{-1}$ in the next sentence holds because conjugating by $g^{-1}$ and then by $g$ is conjugating by $g g^{-1} = e$, and the inclusion after it because conjugation by $g$ preserves inclusions ([[grp.cosets.conjugation-preserves-structure]], parts 6 and 7).
+The hypothesis is used twice, once for $g$ and once for $g^{-1}$. The equality $H = g (g^{-1} H g) g^{-1}$ in the next sentence holds because conjugating by $g^{-1}$ and then by $g$ is conjugating by $g g^{-1} = e$ ([[grp.cosets.conjugation-preserves-structure]], part 7), and the inclusion after it because conjugation by $g$ preserves inclusions: if $A \subseteq B$ then each $g a g^{-1}$ with $a \in A$ lies in $g B g^{-1}$.
 
 **Techniques.** None from the registry. The step applies the hypothesis to the inverse of the element at hand, which is available because the hypothesis is about every element of a group.
 
@@ -526,7 +542,7 @@ Line F is false: equal cosets can have different representatives, and here only 
 </details>
 
 <!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.06 form=prove marking=judged level=1 check=script -->
-**Exercise 6.** Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a subgroup of $S_4$. Show that $V \trianglelefteq S_4$ in two ways: once from the conjugacy classes of $S_4$, and once by conjugating generators only.
+**Exercise 6.** Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a subgroup of $S_4$. Show that $V \trianglelefteq S_4$.
 
 <details>
 <summary>Solution</summary>
@@ -672,14 +688,14 @@ Let $H \le G$ with $|H| = p$, and suppose $K \le G$ also has order $p$ and $K \n
 <!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.13 form=prove marking=judged level=2 check=none -->
 **Exercise 13.** (a) Let $n \ge 3$. Show that every subgroup of the rotation group $\langle r \rangle$ of $D_n$ is normal in $D_n$.
 
-(b) Let $A$ be the group of maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$ with $\alpha \ne 0$. Show that the translations $q \mapsto q + \beta$ form a normal subgroup of $A$, using the generating set of $A$ that consists of all translations and all maps $q \mapsto \alpha q$.
+(b) Let $A$ be the group of maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$ with $\alpha \ne 0$, and $N$ its subgroup of translations $q \mapsto q + \beta$. The set $T$ of all translations and all maps $q \mapsto \alpha q$ ($\alpha \ne 0$) generates $A$. Someone checks that $t n t^{-1} \in N$ for every $n \in N$ and every $t \in T$, and concludes that $N \trianglelefteq A$. The group $A$ is infinite and $q \mapsto 2q$ has infinite order. Is the conclusion justified? Give the reason.
 
 <details>
 <summary>Solution</summary>
 
 (a) Let $K \le \langle r \rangle$. A subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]), so $K = \langle r^d \rangle$ for some $d$. Take $S = \lbrace r^d \rbrace$ and the generating set $T = \lbrace r, s \rbrace$ of $D_n$. Then $r\, r^d r^{-1} = r^d$ and $s\, r^d s^{-1} = (s r s^{-1})^d = r^{-d}$, both in $K$. Since $D_n$ is finite, part 2 of [[grp.cosets.normality-on-generators]] gives $K \trianglelefteq D_n$.
 
-(b) Write $t_\beta$ for $q \mapsto q + \beta$ and $m_\alpha$ for $q \mapsto \alpha q$. Every element of $A$ is $q \mapsto \alpha q + \beta$, which is $t_\beta \circ m_\alpha$; so $T = \lbrace t_\beta \rbrace \cup \lbrace m_\alpha \rbrace$ generates $A$. Let $N$ be the set of translations, a subgroup, generated by $S = N$. The checks are $t_\beta t_b t_\beta^{-1} = t_b$, since translations commute, and $m_\alpha t_b m_\alpha^{-1} = t_{\alpha b}$, since $q \mapsto \alpha(\alpha^{-1} q + b) = q + \alpha b$. Here $A$ is infinite and $m_2$ has infinite order, so part 1 of the theorem needs the conjugates by inverses as well. But $T$ is closed under inverses ($t_\beta^{-1} = t_{-\beta}$ and $m_\alpha^{-1} = m_{\alpha^{-1}}$), so every condition $t^{-1} s t \in N$ is among the conditions already checked. So $N \trianglelefteq A$.
+(b) Yes. Write $t_\beta$ for $q \mapsto q + \beta$ and $m_\alpha$ for $q \mapsto \alpha q$. Every element of $A$ is $q \mapsto \alpha q + \beta$, which is $t_\beta \circ m_\alpha$, so $T$ generates $A$; and $N$ is generated by $S = N$. The checks made are $t_\beta t_b t_\beta^{-1} = t_b$, since translations commute, and $m_\alpha t_b m_\alpha^{-1} = t_{\alpha b}$, since $q \mapsto \alpha(\alpha^{-1} q + b) = q + \alpha b$. None of the hypotheses of part 2 of [[grp.cosets.normality-on-generators]] holds ($N$ is infinite, of infinite index since the cosets of $N$ correspond to the values of $\alpha$, and $m_2$ has infinite order), so part 1 needs the conditions $t^{-1} n t \in N$ as well. But $T$ is closed under inverses ($t_\beta^{-1} = t_{-\beta}$ and $m_\alpha^{-1} = m_{\alpha^{-1}}$), so every condition $t^{-1} s t \in N$ is among the conditions already checked. So $N \trianglelefteq A$.
 
 **Techniques.** [[tech.check-on-generators]].
 
@@ -710,7 +726,7 @@ ends at $H$ because $g^k = e$, and so gives $H \subsetneq H$, which is absurd. $
 </details>
 
 <!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.15 form=find-flaw marking=rule level=3 check=script -->
-**Exercise 15.** The following argument claims: *if $G = \langle T \rangle$, $N = \langle S \rangle \le G$ and $t s t^{-1} \in N$ for all $s \in S$ and $t \in T$, then $N \trianglelefteq G$.* Exactly one step is wrong. Which, and why? For which groups is the claim nevertheless true?
+**Exercise 15.** The following argument claims: *if $G = \langle T \rangle$, $N = \langle S \rangle \le G$ and $t s t^{-1} \in N$ for all $s \in S$ and $t \in T$, then $N \trianglelefteq G$.* Exactly one step is wrong. Which, and why? Give a hypothesis on $G$ under which the claim is nevertheless true.
 
 > (1) For $t \in T$: $t N t^{-1} = \langle t S t^{-1} \rangle \subseteq N$, since $t S t^{-1} \subseteq N$ and $N$ is a subgroup.
 > (2) Let $M' = \lbrace g \in G : g N g^{-1} \subseteq N \rbrace$. It contains $e$, and it is closed under products: if $g, h \in M'$ then $(gh) N (gh)^{-1} = g (h N h^{-1}) g^{-1} \subseteq g N g^{-1} \subseteq N$.
@@ -721,7 +737,7 @@ ends at $H$ because $g^k = e$, and so gives $H \subsetneq H$, which is absurd. $
 <details>
 <summary>Solution</summary>
 
-**Answer.** Step (3). From $N \subseteq g^{-1} N g$ it reverses the inclusion: what follows is that $g^{-1} N g$ *contains* $N$, not that it lies inside $N$.
+**Answer.** Step (3); the claim is true, for instance, when $G$ is finite. Step (3) reverses an inclusion: from $N \subseteq g^{-1} N g$ it concludes $g^{-1} N g \subseteq N$, but what follows is that $g^{-1} N g$ *contains* $N$, not that it lies inside $N$.
 
 The claim is false in general: in $G = \langle a, t \rangle$ with $a : q \mapsto 2q$ and $t : q \mapsto q + 1$, and $N = \langle t \rangle$, the hypotheses hold ($a t a^{-1} = t^2$, $t t t^{-1} = t$) but $a^{-1} t a$ is $q \mapsto q + \tfrac12$, which is not in $N$ ([[grp.cosets.false-generator-test-without-inverses]]). Steps (1), (2), (4) and (5) are correct as stated.
 
@@ -780,7 +796,7 @@ The claim is true when every element of $T$ has finite order (in particular when
 **Exercise 18.** Let $n \ge 3$.
 
 (a) List the normal subgroups of $D_n$ for $n = 3, 4, 5, 6$.
-(b) Guess a formula for the number of normal subgroups of $D_n$, in terms of the number $d(n)$ of positive divisors of $n$. Does it depend on the parity of $n$?
+(b) Guess a formula for the number of normal subgroups of $D_n$ in terms of $n$.
 (c) Prove your formula.
 
 <details>
@@ -788,7 +804,7 @@ The claim is true when every element of $T$ has finite order (in particular when
 
 (a) $D_3$: $\lbrace e \rbrace$, $\langle r \rangle$, $D_3$. $D_4$: $\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_4$ (Exercise 2). $D_5$: $\lbrace e \rbrace$, $\langle r \rangle$, $D_5$. $D_6$: $\lbrace e \rbrace$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_6$.
 
-(b) The counts $3, 6, 3, 7$ against $d(n) = 2, 3, 2, 4$ suggest: $d(n) + 1$ normal subgroups when $n$ is odd, and $d(n) + 3$ when $n$ is even.
+(b) Every subgroup of the rotations appears in each list, so compare the counts $3, 6, 3, 7$ with the number $d(n)$ of positive divisors of $n$, which is $2, 3, 2, 4$. They suggest: $d(n) + 1$ normal subgroups when $n$ is odd, and $d(n) + 3$ when $n$ is even.
 
 (c) Every subgroup of $R = \langle r \rangle$ is normal (Exercise 13(a)), and these are the $d(n)$ subgroups $\langle r^m \rangle$, one for each divisor $m$ of $n$ ([[grp.foundations.subgroups-of-cyclic]]). It remains to find the normal subgroups $N$ that contain a reflection $r^k s$. By [[grp.cosets.eg-classes-of-dn]], $r^j (r^k s) r^{-j} = r^{k + 2j} s$, so $N$ contains $r^{k + 2j} s$ for every $j$.
 
@@ -892,7 +908,13 @@ So such an $N$ is a subgroup without rivals in the sense of [[grp.cosets.unique-
 
 **[[tech.act-on-cosets]]: let $G$ act on the left cosets of a subgroup.** Used in Exercise 17(b) and (c). Where else: [[grp.actions.n-factorial]]; [[grp.cosets.core]].
 
-**[[tech.use-the-smallest-prime-divisor]]**, used in Exercise 19; where else [[grp.actions.smallest-prime-index]]. **[[tech.multiply-by-a-normal-subgroup]]** and **[[tech.squeeze-by-coprime-divisibility]]**, used in Exercise 20; where else [[grp.cosets.subgroup-times-normal]] and [[grp.cosets.coprime-indices]]. **[[tech.tabulate-and-guess]]**, used in Exercise 18; where else [[x.grp.cosets.conjugation.02]].
+**[[tech.use-the-smallest-prime-divisor]]: no prime factor of $|G|$ is smaller than $p$, so no divisor of $|G|$ other than $1$ is smaller than $p$.** Used in Exercise 19, to force a class of size less than $p$ to have size $1$. Where else: [[grp.actions.smallest-prime-index]].
+
+**[[tech.multiply-by-a-normal-subgroup]]: form $HN$ with $N$ normal, which is a subgroup of order $|H||N|/|H \cap N|$.** Used in Exercise 20, where $NK$ is built from a rival $K$. Where else: [[grp.cosets.subgroup-times-normal]].
+
+**[[tech.squeeze-by-coprime-divisibility]]: a number dividing two coprime numbers is $1$.** Used in Exercise 20, where $[NK : N]$ divides both $|N|$ and $[G:N]$. Where else: [[grp.cosets.coprime-indices]].
+
+**[[tech.tabulate-and-guess]]: compute small cases, tabulate, and guess.** Used in Exercise 18, on the normal subgroups of $D_n$ for $n = 3, 4, 5, 6$. Where else: [[x.grp.cosets.conjugation.02]], on the number of classes of $D_n$.
 
 Exercises 4 and 16 use no registered technique; each says so in its solution, with what it uses instead.
 

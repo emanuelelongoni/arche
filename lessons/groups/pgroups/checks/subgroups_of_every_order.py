@@ -316,6 +316,9 @@ assert A4.subgroup_orders() == {1, 2, 3, 4, 12}
 assert chain_d4[1] == D4.centre() and chain_q8[1] == Q8.centre()
 assert len(D4) // len(chain_d4[1]) == 4 and all(D4.m(x, x) in chain_d4[1] for x in D4.elements)
 assert len(chain_d4[2]) // len(chain_d4[1]) == 2
+# the quotient D_4 / <r^2> is abelian (every commutator lies in <r^2>) with four cosets, each squaring to the identity: V_4
+assert all(D4.m(D4.inv(x), D4.inv(y), x, y) in chain_d4[1] for x in D4.elements for y in D4.elements)
+assert len({frozenset(D4.m(x, z) for z in chain_d4[1]) for x in D4.elements}) == 4
 done("grp.pgroups.pair-d4-q8-and-a4")
 
 
@@ -506,15 +509,18 @@ assert count_by_order(H27.normal_subgroups())[3] == 1 and [K for K in H27.normal
 assert H27.is_normal(B27) and Z27 <= B27 and len(B27) == 9
 done("x.grp.pgroups.subgroups-of-every-order.02", "(p = 3, 5)")
 
-# Exercise 4
-# (c) an instance: S_4 x C_2 has order 48, a subgroup of order 16 (D_4 x C_2), and one of order 8 inside it
+# Exercise 4: the witnesses for the false parts (a), (d), (e); (b) and (c) are general statements
+assert count_by_order(V4.normal_subgroups())[2] == 3            # (a) V_4: three normal subgroups of order 2
+assert len(A4) == 12 and 6 not in A4.subgroup_orders()          # (d) A_4: order 12, no subgroup of order 6
+C6 = cyclic(6)
+assert count_by_order(C6.normal_subgroups()) == {1: 1, 2: 1, 3: 1, 6: 1}   # (e) C_6: one normal subgroup of each order
+done("x.grp.pgroups.subgroups-of-every-order.04", "(witnesses V_4, A_4 and C_6 for (a), (d), (e))")
+# (c) an instance only: S_4 x C_2 has order 48, a subgroup of order 16 (D_4 x C_2), and one of order 8 inside it
 S4C2 = direct(S4, C2, "S_4 x C_2")
 H16 = S4C2.gen([(cyc(4, [0, 1, 2, 3]), 0), (cyc(4, [0, 2]), 0), (S4.e, 1)])
 H8 = S4C2.gen([(cyc(4, [0, 1, 2, 3]), 0), (cyc(4, [0, 2]), 0)])
 assert len(S4C2) == 48 and len(H16) == 16 and len(H8) == 8 and H8 <= H16
-C6 = cyclic(6)
-assert count_by_order(C6.normal_subgroups()) == {1: 1, 2: 1, 3: 1, 6: 1}
-done("x.grp.pgroups.subgroups-of-every-order.04", "(witnesses V_4, A_4 and C_6; (c) on S_4 x C_2)")
+print("instances", "x.grp.pgroups.subgroups-of-every-order.04", "((c) on S_4 x C_2)")
 
 # Exercise 5: which groups have a subgroup of every order dividing their order
 def every_divisor(G):
@@ -549,7 +555,7 @@ for name, (G, want) in sixteen.items():
     assert len(G) == 16
     got = sum(1 for H in G.normal_subgroups() if len(H) == 2)
     assert got == want, (name, got)
-    # each equals the number of subgroups of order 2 of the centre, 2^r - 1
+    # each equals the number of subgroups of order 2 of the centre, 2^d - 1
     Z = G.centre()
     inv = [z for z in Z if z != G.e and G.mul(z, z) == G.e]
     assert got == len(inv) and got + 1 in (2, 4, 8, 16)

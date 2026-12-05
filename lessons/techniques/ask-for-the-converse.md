@@ -9,7 +9,7 @@ near:
   - tech.search-the-small-groups-first
 checks:
   scripts: [checks/ask-for-the-converse.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 20, open: 0}
 ---
 
 # Ask for the converse
@@ -35,7 +35,7 @@ No. The smallest group that shows it is $Q_8$, of order $8$.
 
 In $Q_8$, the only element of order $2$ is $-1$, and the six elements other than $\pm 1$ have order $4$. So the subgroups are $\lbrace 1 \rbrace$; $\lbrace \pm 1 \rbrace$, the only subgroup of order $2$; the subgroups of order $4$, each of which is cyclic (a non-cyclic group of order $4$ has three elements of order $2$) and so is one of $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$, $\langle j \rangle$, $\langle k \rangle$; and $Q_8$. The subgroup $\lbrace \pm 1 \rbrace$ is normal because $-1$ commutes with everything; the subgroups of order $4$ have index $2$ and so are normal ([[grp.cosets.index-two-normal]]). Every subgroup of $Q_8$ is normal, and $Q_8$ is not abelian, since $ij = k$ and $ji = -k$.
 
-*An extra hypothesis.* The classification of the non-abelian groups in which every subgroup is normal, stated without proof in [[grp.cosets.dedekind-group]], says that each of them is $Q_8 \times A \times B$ with $A$ an elementary abelian $2$-group and $B$ abelian of odd order. So the converse becomes true once one adds "and $G$ has no subgroup isomorphic to $Q_8$", or "and $G$ has odd order". That step is cited, not proved here; Exercise 12 proves a weaker extra hypothesis from scratch.
+*An extra hypothesis.* The classification of the non-abelian groups in which every subgroup is normal, stated without proof in [[grp.cosets.dedekind-group]], says that each of them is $Q_8 \times A \times B$ with $A$ an elementary abelian $2$-group and $B$ an abelian group every element of which has odd order. Each such group contains a copy of $Q_8$, and so an element of order $4$. So the converse becomes true once one adds "and $G$ has no subgroup isomorphic to $Q_8$", or "and $G$ has no element of order $4$", or "and $G$ is finite of odd order". That step is cited, not proved here. Exercise 12 proves, from scratch, a weaker result, in which the extra hypothesis is that every element other than $e$ has prime order.
 
 </details>
 
@@ -78,7 +78,7 @@ When is there such an $h$? Count fixed points as cycles of length $1$.
 
 So the $S_n$-class of $x$ does not split in $A_n$ whenever its cycle type, fixed points included, has an even part or a repeated part. For $(1\,2\,3)$ in $A_4$ the parts are $3$ and $1$, distinct and odd, and the class does split. In $A_5$ the parts of $(1\,2\,3)$ are $3, 1, 1$, with $1$ repeated: it commutes with the odd permutation $(4\,5)$, and all twenty $3$-cycles are conjugate in $A_5$.
 
-The converse of this last statement also holds: if the parts are distinct and odd, the class splits into two classes of equal size ([[grp.permutations.class-splitting-in-an]]). That needs a count of the centraliser and is not proved here.
+The converse of this last statement also holds for $n \ge 2$: if the parts are distinct and odd, the class splits into two classes of equal size ([[grp.permutations.class-splitting-in-an]]). That needs a count of the centraliser and is not proved here.
 
 </details>
 
@@ -128,7 +128,7 @@ What looks like the cue and is not:
 
 The five instances are in order of increasing disguise. In the first the converse is the textbook question about the theorem; in the last the converse has to be stated with the right quantifier before it can be asked at all.
 
-<!-- unit: kind=example id=tech.ask-for-the-converse.eg-converse-of-lagrange check=script -->
+<!-- unit: kind=example id=tech.ask-for-the-converse.eg-converse-of-lagrange check=attacked,script -->
 **The converse of Lagrange's theorem.** *Serves* [[grp.abelian.converse-of-lagrange]] and [[grp.permutations.a4-no-subgroup-of-order-6]].
 
 *Theorem.* If $H$ is a subgroup of a finite group $G$, then $|H|$ divides $|G|$ ([[grp.cosets.lagrange]]). *Converse.* If $d$ divides $|G|$, then $G$ has a subgroup of order $d$.
@@ -139,7 +139,7 @@ The five instances are in order of increasing disguise. In the first the convers
 
 *Extra hypotheses.* The converse holds for finite abelian groups ([[grp.abelian.converse-of-lagrange]]) and for groups of prime power order ([[grp.pgroups.subgroups-of-every-order]]). It is not inherited by subgroups: $S_4$ satisfies it (subgroups of orders $1, 2, 3, 4, 6, 8, 12, 24$; see [[grp.abelian.eg-s4-is-clt]]) while its subgroup $A_4$ does not. Guessing the extra hypothesis too generously is the third false statement below.
 
-<!-- unit: kind=example id=tech.ask-for-the-converse.eg-coprime-product-cyclic check=none -->
+<!-- unit: kind=example id=tech.ask-for-the-converse.eg-coprime-product-cyclic check=attacked -->
 **A product of two cyclic groups.** *Serves* [[grp.products.crt]].
 
 *Theorem.* If $\gcd(m, n) = 1$ then $C_m \times C_n$ is cyclic. With generators $a$ of $C_m$ and $b$ of $C_n$, the elements $(a, e)$ and $(e, b)$ commute and have coprime orders $m$ and $n$, so their product $(a, b)$ has order $mn$ ([[grp.foundations.commuting-coprime-orders]]). *Converse.* If $C_m \times C_n$ is cyclic, then $\gcd(m, n) = 1$.
@@ -150,7 +150,7 @@ The five instances are in order of increasing disguise. In the first the convers
 
 The proof of the converse uses an idea the theorem did not: a bound on the orders of *all* elements (the exponent), where the theorem exhibited *one* element of large order. This is common. A converse turns a construction into a constraint, or the reverse, and needs the other kind of argument.
 
-<!-- unit: kind=example id=tech.ask-for-the-converse.eg-two-converses check=none -->
+<!-- unit: kind=example id=tech.ask-for-the-converse.eg-two-converses check=attacked -->
 **A theorem with two hypotheses has two converses.** *Serves* [[grp.foundations.commuting-coprime-orders]].
 
 *Theorem.* If $ab = ba$ (hypothesis 1) and $\gcd(|a|, |b|) = 1$ (hypothesis 2), then $|ab| = |a|\,|b|$ (conclusion). There are two converses that keep one hypothesis.
@@ -165,7 +165,7 @@ Then $|a| = 2$ and $|b| = 3$. Composing right to left, $ab = (1\,2\,3)(4\,6)$, o
 
 *The converse that moves both hypotheses*, "if $|ab| = |a|\,|b|$ then $ab = ba$ and the orders are coprime", is refuted by the same pair. The disguise in this instance is that "the converse" is not one statement: one of the two natural converses is true and one is false, and only asking both shows that commuting is what the theorem's conclusion fails to detect.
 
-<!-- unit: kind=example id=tech.ask-for-the-converse.eg-converse-of-fermat check=none -->
+<!-- unit: kind=example id=tech.ask-for-the-converse.eg-converse-of-fermat check=attacked -->
 **Fermat's test.** *Serves* [[grp.cosets.fermat-euler]] and [[grp.cosets.false-converse-of-fermat]].
 
 *Theorem.* If $n$ is prime, then $a^{n-1} \equiv 1 \pmod n$ for every $a$ coprime to $n$. The proof is Lagrange's theorem in the group $(\mathbb{Z}/n)^\times$ of units modulo $n$, which has $\varphi(n)$ elements, and $\varphi(n) = n - 1$ when $n$ is prime. *Converse.* If $a^{n-1} \equiv 1 \pmod n$ for every $a$ coprime to $n$, then $n$ is prime.
@@ -178,7 +178,7 @@ To check that $a$ has order $n - 1$ one need not compute all its powers: it is e
 
 The disguise here is that the theorem is about integers. The converse, its witness and its repair all live in the group $(\mathbb{Z}/n)^\times$.
 
-<!-- unit: kind=example id=tech.ask-for-the-converse.eg-hall-converse check=script -->
+<!-- unit: kind=example id=tech.ask-for-the-converse.eg-hall-converse check=attacked,script -->
 **Hall subgroups and solvability.** *Serves* [[grp.solvable.hall-converse]] and [[grp.solvable.hall-existence]].
 
 For a set $\pi$ of primes, a Hall $\pi$-subgroup of a finite group $G$ is a subgroup whose order is a product of primes in $\pi$ and whose index is divisible by no prime in $\pi$. A *$p$-complement* is a Hall subgroup for the set of all primes other than $p$: a subgroup of index the largest power of $p$ dividing $|G|$.
@@ -191,7 +191,7 @@ For a set $\pi$ of primes, a Hall $\pi$-subgroup of a finite group $G$ is a subg
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.ask-for-the-converse.false-aut-abelian-means-cyclic check=none -->
+<!-- unit: kind=false-statement id=tech.ask-for-the-converse.false-aut-abelian-means-cyclic check=attacked -->
 **False: "a group whose automorphism group is abelian is cyclic."**
 
 *The claim.* If $\operatorname{Aut}(G)$ is abelian, then $G$ is cyclic.
@@ -204,7 +204,7 @@ Finite witnesses also exist: a non-abelian group of order $64$ with abelian auto
 
 *The step that breaks.* The step from "no witness among the small groups" to "no witness". The search is a biased sample here. If $\operatorname{Aut}(G)$ is abelian, so is its subgroup of inner automorphisms, which is isomorphic to $G / Z(G)$ ([[grp.homs.inner-automorphisms]]); so a non-abelian witness needs $G/Z(G)$ abelian, a strong condition that few small groups meet, and a witness must also have every automorphism commute with every other. The search should have gone on to an infinite group, which is [[tech.test-against-infinite-groups]].
 
-<!-- unit: kind=false-statement id=tech.ask-for-the-converse.false-one-hall-subgroup-is-enough check=script -->
+<!-- unit: kind=false-statement id=tech.ask-for-the-converse.false-one-hall-subgroup-is-enough check=attacked,script -->
 **False: "a finite group with a Hall $\pi$-subgroup is solvable", for a fixed set $\pi$ that contains at least two primes dividing $|G|$ and leaves out at least one.**
 
 *The claim.* Let $\pi$ be a set of primes containing at least two primes that divide $|G|$ and missing at least one. If $G$ has a Hall $\pi$-subgroup, then $G$ is solvable.
@@ -213,9 +213,9 @@ Finite witnesses also exist: a non-abelian group of order $64$ with abelian auto
 
 *A witness.* $A_5$ with $\pi = \lbrace 2, 3 \rbrace$. The five copies of $A_4$ in $A_5$ have order $12 = 2^2 \cdot 3$ and index $5$, so they are Hall $\lbrace 2, 3 \rbrace$-subgroups. But $A_5$ is not solvable: it is non-abelian and has no normal subgroups other than $\lbrace e \rbrace$ and itself. It is a smallest witness, since every group of order less than $60$ is solvable (see [[tech.ask-for-the-converse.eg-hall-converse]]).
 
-*The step that breaks.* Forming the converse. The theorem's conclusion is "a Hall $\pi$-subgroup for **every** $\pi$", and its converse must assume all of them, as in [[tech.ask-for-the-converse.eg-hall-converse]]. Moving a single $\pi$ across the arrow gives a statement that is not the converse of anything proved. For $A_5$ the sets $\lbrace 2, 5 \rbrace$ and $\lbrace 3, 5 \rbrace$ fail, and that is what the true converse uses.
+*The step that breaks.* Forming the converse. The theorem's conclusion is "a Hall $\pi$-subgroup for **every** $\pi$", and its converse must assume all of them, as in [[tech.ask-for-the-converse.eg-hall-converse]]. Moving a single $\pi$ across the arrow gives the converse of a weaker theorem, Hall's theorem for that one $\pi$. That converse has a weaker hypothesis than the converse of the full theorem, and it is false. When a theorem's conclusion is a conjunction over all $\pi$, ask the converse of the strongest form of the theorem. For $A_5$ the sets $\lbrace 2, 5 \rbrace$ and $\lbrace 3, 5 \rbrace$ fail, and that is what the true converse uses.
 
-<!-- unit: kind=false-statement id=tech.ask-for-the-converse.false-solvable-groups-are-clt check=script -->
+<!-- unit: kind=false-statement id=tech.ask-for-the-converse.false-solvable-groups-are-clt check=attacked,script -->
 **False: "every finite solvable group has a subgroup of every order dividing its order."**
 
 *The claim.* The extra hypothesis that repairs the converse of Lagrange's theorem is solvability: a finite solvable group is CLT.
@@ -224,21 +224,21 @@ Finite witnesses also exist: a non-abelian group of order $64$ with abelian auto
 
 *A witness.* $A_4$. It is solvable: its derived subgroup is $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which is abelian, so the derived series $A_4 > V > \lbrace e \rbrace$ reaches the identity. It has no subgroup of order $6$ ([[tech.ask-for-the-converse.eg-converse-of-lagrange]]). It is a smallest witness, because every group of order less than $12$ is CLT.
 
-*The step that breaks.* The proof for abelian groups needs, for a prime $p$ dividing $d$, a normal subgroup of order $p$. For $d = 6$ in $A_4$ it needs a normal subgroup of order $2$ or $3$, and the normal subgroups of $A_4$ have orders $1$, $4$ and $12$. Solvability supplies a normal subgroup with abelian quotient, not one of prime order. The hypothesis under which the proof runs at every stage is that $G$ has a series of normal subgroups with factors of prime order, which is supersolvability ([[grp.solvable.supersolvable-group]]); that supersolvable groups are CLT is fact (i) cited in [[grp.abelian.clt-groups]]. The converse of "CLT implies solvable" is exactly the claim above, and it is false.
+*The step that breaks.* The proof for abelian groups needs, for a prime $p$ dividing $d$, a normal subgroup of order $p$. For $d = 6$ in $A_4$ it needs a normal subgroup of order $2$ or $3$, and the normal subgroups of $A_4$ have orders $1$, $4$ and $12$. Solvability supplies a normal subgroup with abelian quotient, not one of prime order. Even a series of normal subgroups with factors of prime order, which is supersolvability ([[grp.solvable.supersolvable-group]]), is not enough for the proof as it stands: it gives a normal subgroup of some prime order, but not necessarily of a prime dividing $d$. $S_3$ is supersolvable, through $\lbrace e \rbrace < A_3 < S_3$ with $A_3$ normal and factors of orders $3$ and $2$, and for $d = 2$ the proof would need a normal subgroup of order $2$, which $S_3$ lacks: its three subgroups of order $2$ are conjugate to one another. Supersolvable groups are nonetheless CLT (fact (i), cited in [[grp.abelian.clt-groups]], not proved here), by an argument with a further case. The converse of "CLT implies solvable" is exactly the claim above, and it is false.
 
 ## Near techniques
 
 **[[tech.drop-a-hypothesis]].** Take the theorem "a finite abelian group is CLT" ([[grp.abelian.converse-of-lagrange]]). Dropping the hypothesis "abelian" asks: is every finite group CLT? The smallest witness is $A_4$, of order $12$. Asking for the converse asks: is every CLT group abelian? The smallest witness is $S_3$, of order $6$, which has subgroups of orders $1, 2, 3, 6$. The same pair of moves on the theorem "in an abelian group every subgroup is normal" gives $S_3$ when "abelian" is dropped (the subgroup $\lbrace e, (1\,2) \rbrace$) and $Q_8$ for the converse (Problem 1). Dropping a hypothesis asks whether the theorem's hypothesis was needed for its conclusion; the converse asks whether the conclusion forces the hypothesis. They are different questions with different witnesses, and a theorem deserves both.
 
-**[[tech.dualise-the-statement]].** Take the theorem "every subgroup of a cyclic group is cyclic". Its dual, exchanging subgroups for quotients, is "every quotient of a cyclic group is cyclic", which is true by a one-line proof: the image of a generator generates the quotient. Its converse is "a group all of whose proper subgroups are cyclic is cyclic", which is false: in $V_4$ the proper subgroups have orders $1$ and $2$ and are cyclic. The converse of the dual, "a group all of whose quotients by non-trivial normal subgroups are cyclic is cyclic", is also false, again by $V_4$ (each such quotient has order $1$ or $2$) and by $S_3$. Dualising keeps the direction of the implication and mirrors the objects; the converse keeps the objects and reverses the direction. Here the two true statements are the theorem and its dual, and both converses fail.
+**[[tech.dualise-the-statement]].** Take the theorem "every subgroup of a cyclic group is cyclic". Its dual, exchanging subgroups for quotients, is "every quotient of a cyclic group is cyclic", which is true by a one-line proof: the image of a generator generates the quotient. Its literal converse, "a group all of whose subgroups are cyclic is cyclic", is true for a trivial reason: $G$ is one of its own subgroups. The literal converse of the dual is true for the same reason, since $G \cong G / \lbrace e \rbrace$. So the converses worth asking leave out $G$ itself. "A group all of whose proper subgroups are cyclic is cyclic" is false: in $V_4$ the proper subgroups have orders $1$ and $2$ and are cyclic. "A group all of whose quotients by non-trivial normal subgroups are cyclic is cyclic" is also false, again by $V_4$ (each such quotient has order $1$ or $2$) and by $S_3$ (its normal subgroups other than $\lbrace e \rbrace$ are $A_3$ and $S_3$, with quotients of orders $2$ and $1$). Dualising keeps the direction of the implication and mirrors the objects; the converse keeps the objects and reverses the direction. Here the theorem and its dual are true, the literal converses are true and empty, and the informative converses fail. Stating the converse exactly is what showed that the literal ones say nothing.
 
-**[[tech.search-the-small-groups-first]].** The search is the middle step of the move, and it can stand alone. The statement "in every group the elements $x$ with $x^2 = e$ form a subgroup" is the converse of nothing that has been proved; the search settles it at once ($S_3$, where the four solutions do not form a subgroup, since $4$ does not divide $6$). The move adds two things the search lacks. Before the search, it produces the statement to test. After a search that finds nothing, it demands a proof: in Problem 2 no search could have shown that every finite group with few solutions of $x^d = e$ is cyclic. And after a search that finds a witness, it asks for the extra hypothesis, as in Problem 3 and the instance on Fermat's test.
+**[[tech.search-the-small-groups-first]].** The search is the middle step of the move, and it can stand alone. The guess "a group of order $n$ has at most $n$ subgroups", read off the first few groups one writes down ($C_1$, $C_2$, $C_3$ and $C_4$ have $1$, $2$, $2$ and $3$), is the converse of nothing that has been proved. The four groups it was read off are all cyclic, and for cyclic groups it is true: $C_n$ has exactly one subgroup for each divisor of $n$ ([[grp.foundations.subgroups-of-cyclic]]), so at most $n$. So the guess can also be read as that fact with "cyclic" dropped, which is [[tech.drop-a-hypothesis]]; the search settles it whichever way it is read. $V_4$, of order $4$, has five subgroups, namely $\lbrace e \rbrace$, its three subgroups of order $2$, and $V_4$. What matters for the comparison is that no converse was formed. The move adds three things the search lacks. Before the search, it produces the statement to test. After a search that finds nothing, it demands a proof: in Problem 2 no search could have shown that every finite group with few solutions of $x^d = e$ is cyclic. And after a search that finds a witness, it asks for the extra hypothesis, as in Problem 3 and the instance on Fermat's test.
 
 ## Choose the technique
 
 Fifteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.01 form=example-hunt marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.01 form=example-hunt marking=rule level=1 check=attacked -->
 **Exercise 1.** Find all groups $G$, finite or infinite, whose only subgroups are $\lbrace e \rbrace$ and $G$.
 
 <details>
@@ -260,25 +260,25 @@ The converse of "prime order implies only two subgroups" therefore holds with th
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.02 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.02 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 2.** Let $H$ be a subgroup of $G$, and suppose that every left coset of $H$ is equal to some right coset of $H$ (not necessarily $gH = Hg$; possibly $gH = Hk$ with $k \ne g$). True or false: $H$ is normal in $G$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* A normal subgroup satisfies $gH = Hg$ for every $g$, so every left coset is a right coset ([[grp.cosets.normal-subgroup]]). The statement is the converse, with a hypothesis that looks weaker. Test first on the smallest non-normal subgroup, $H = \lbrace e, (1\,2) \rbrace$ in $S_3$: the left coset $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ is not a right coset, since the right cosets other than $H$ are $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$ and $H(2\,3) = \lbrace (2\,3), (1\,2\,3) \rbrace$. No witness there; try to prove it.
+*How the choice could be made.* A normal subgroup satisfies $gH = Hg$ for every $g$, so every left coset is a right coset ([[grp.cosets.normal-subgroup]]). The statement is its converse, with a hypothesis that looks weaker. But the weaker hypothesis gives the stronger one at once, because two right cosets that have an element in common are equal ([[grp.cosets.coset]]). So, as in Exercises 3 and 13, the converse is one line from a known fact: recognising that settles it, and there is nothing to search for and nothing to repair.
 
 **Answer.** True.
 
 Let $g \in G$ and suppose $gH = Hk$. Then $g = ge \in gH = Hk$, and also $g \in Hg$. Two right cosets of $H$ that have an element in common are equal ([[grp.cosets.coset]]), so $Hk = Hg$. Hence $gH = Hg$ for every $g \in G$, and $H$ is normal.
 
-**Techniques.** [[tech.ask-for-the-converse]]: the converse is true, and a short proof follows the failed search.
+**Techniques.** None from the registry. The solution reads off the fact that two right cosets with an element in common are equal.
 
 **Where else.** [[grp.cosets.false-left-coset-is-right-coset]], where the hypothesis fails; [[grp.cosets.normal-subgroup]], whose equivalent descriptions include this one.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.03 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.03 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 3.** True or false: if a finite group $G$ contains an element of prime order $p$, then $p$ divides $|G|$.
 
 <details>
@@ -294,29 +294,31 @@ Let $g \in G$ and suppose $gH = Hk$. Then $g = ge \in gH = Hk$, and also $g \in 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.04 form=true-false marking=rule level=1 check=none -->
-**Exercise 4.** Let $M$ and $N$ be normal subgroups of a group $G$. True or false: the set $MN = \lbrace mn : m \in M,\ n \in N \rbrace$ is a normal subgroup of $G$.
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.04 form=true-false marking=rule level=1 check=attacked -->
+**Exercise 4.** Let $M$ and $N$ be normal subgroups of a group $G$. Their intersection $M \cap N$, the largest subgroup of $G$ contained in both, is normal: for $g \in G$ and $x \in M \cap N$, the element $g x g^{-1}$ lies in $M$ because $M$ is normal, and in $N$ because $N$ is normal. Is the corresponding statement for the smallest subgroup of $G$ that contains both $M$ and $N$ true? If it is, describe the elements of that subgroup.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The fact usually proved first is that $M \cap N$ is normal. This question exchanges the intersection, the largest subgroup inside both, for the smallest subgroup containing both: the mirror image in the lattice of subgroups. The direction of the statement is unchanged, so it is not a converse.
+*How the choice could be made.* The fact given is about the meet of $M$ and $N$ in the lattice of subgroups. The question asks for the same statement with the meet exchanged for the join, the smallest subgroup containing both: "if $M$ and $N$ are normal, the subgroup generated by $M \cup N$ is normal". That mirrors the objects and keeps the direction, so it is not a converse: "$M$ and $N$ normal" stays the hypothesis. The proof for the intersection does not mirror, because an element of the join need not lie in $M$ or in $N$; so the join needs a description first.
 
-**Answer.** True.
+**Answer.** True. The smallest subgroup containing $M$ and $N$ is $MN = \lbrace mn : m \in M,\ n \in N \rbrace$, and it is normal.
 
-*A subgroup.* For $m, m' \in M$ and $n, n' \in N$, $(mn)(m'n') = (mm') \bigl(m'^{-1} n m'\bigr) n'$, and $m'^{-1} n m' \in N$ because $N$ is normal; so the product lies in $MN$. Also $(mn)^{-1} = n^{-1} m^{-1} = m^{-1} \bigl(m n^{-1} m^{-1}\bigr) \in MN$, and $e = ee \in MN$.
+*$MN$ is a subgroup.* For $m, m' \in M$ and $n, n' \in N$, $(mn)(m'n') = (mm') \bigl(m'^{-1} n m'\bigr) n'$, and $m'^{-1} n m' \in N$ because $N$ is normal; so the product lies in $MN$. Also $(mn)^{-1} = n^{-1} m^{-1} = m^{-1} \bigl(m n^{-1} m^{-1}\bigr) \in MN$, and $e = ee \in MN$.
+
+*It is the smallest.* $MN$ contains $M = Me$ and $N = eN$, and every subgroup containing $M$ and $N$ contains each product $mn$. So $MN$ is the join of $M$ and $N$.
 
 *Normal.* For $g \in G$, $g (mn) g^{-1} = (g m g^{-1})(g n g^{-1}) \in MN$.
 
-Since every subgroup containing $M$ and $N$ contains $MN$, the subgroup $MN$ is the join of $M$ and $N$; so the normal subgroups are closed under both meet and join.
+So the normal subgroups of $G$ are closed under both meet and join, and the mirrored statement holds.
 
-**Techniques.** [[tech.dualise-the-statement]]: intersections exchanged for joins.
+**Techniques.** [[tech.dualise-the-statement]]: the intersection is exchanged for the join, and the mirrored statement is asked and proved.
 
 **Where else.** [[grp.order.modular-lattice]], where the normal subgroups form a lattice; [[grp.cosets.product-is-subgroup]], which needs only one of the two factors normal for $MN$ to be a subgroup.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** True or false: in a finite group, every subgroup whose index is a prime number is normal.
 
 <details>
@@ -332,7 +334,7 @@ Since every subgroup containing $M$ and $N$ contains $MN$, the subgroup $MN$ is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.06 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.06 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 6.** Let $G$ be a group in which $(xy)^3 = x^3 y^3$ for all $x, y \in G$. True or false: $G$ is abelian.
 
 <details>
@@ -354,7 +356,7 @@ Since every subgroup containing $M$ and $N$ contains $MN$, the subgroup $MN$ is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Find the sizes of the conjugacy classes of $A_5$. Are $(1\,2\,3\,4\,5)$ and its inverse conjugate in $A_5$? Are $(1\,2\,3\,4\,5)$ and its square?
 
 <details>
@@ -364,7 +366,7 @@ Since every subgroup containing $M$ and $N$ contains $MN$, the subgroup $MN$ is 
 
 **Answer.** $1, 15, 20, 12, 12$. The element $(1\,2\,3\,4\,5)$ is conjugate to its inverse in $A_5$ and not to its square.
 
-The even permutations of $5$ points have cycle types $1^5$, $(2, 2, 1)$, $(3, 1, 1)$ and $(5)$, with $1$, $15$, $20$ and $24$ elements: $15$ because a pair of disjoint transpositions is fixed by its fixed point ($5$ choices) and a pairing of the other four points ($3$ choices); $20 = 5 \cdot 4 \cdot 3 / 3$; $24 = 4!$.
+The even permutations of $5$ points have cycle types $1^5$, $(2, 2, 1)$, $(3, 1, 1)$ and $(5)$, with $1$, $15$, $20$ and $24$ elements: $15$ because a pair of disjoint transpositions is determined by its fixed point ($5$ choices) and a pairing of the other four points ($3$ choices); $20 = 5 \cdot 4 \cdot 3 / 3$; $24 = 4!$.
 
 - $(1\,2)(3\,4)$ commutes with the odd permutation $(1\,2)$, and $(1\,2\,3)$ with the odd permutation $(4\,5)$; by Problem 3 these two classes do not split, and have $15$ and $20$ elements in $A_5$.
 - $x = (1\,2\,3\,4\,5)$ has $24$ conjugates in $S_5$, so its centraliser in $S_5$ has $120 / 24 = 5$ elements ([[grp.actions.orbit-stabiliser]]); it contains the five powers of $x$, so it is $\langle x \rangle$, all of whose elements are even. The centraliser of $x$ in $A_5$ is therefore also $\langle x \rangle$, and the class of $x$ in $A_5$ has $60/5 = 12$ elements. So the $24$ five-cycles form two classes of $12$.
@@ -379,7 +381,7 @@ The sizes add up: $1 + 15 + 20 + 12 + 12 = 60$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.08 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.08 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 8.** Find two groups of the same order that are not isomorphic but have the same number of elements of each order, or show that there are none. Is there such a pair of abelian groups?
 
 <details>
@@ -399,13 +401,13 @@ The sizes add up: $1 + 15 + 20 + 12 + 12 = 60$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.09 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.09 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Let $G$ be a finite group which, for every prime $p$ dividing $|G|$, has exactly one subgroup of order $p$. True or false: $G$ is cyclic.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* A cyclic group has exactly one subgroup of each order dividing its order, and the converse of that is true (Exercise 10). But the hypothesis here asks only about prime orders, so it is weaker than the hypothesis of that converse, and nothing proved so far covers it. It is a plausible statement to be settled by searching the small groups.
+*How the choice could be made.* A cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]); in particular, for every prime $p$ dividing $|G|$, it has exactly one subgroup of order $p$. The statement is the converse of that prime-order case. The converse of the full theorem is true (Exercise 10), but its hypothesis asks about every divisor, and the hypothesis here asks only about primes, so it is weaker and Exercise 10 does not settle it. So test it on the small groups, and if a witness appears, look for the extra hypothesis.
 
 **Answer.** False. $Q_8$ has exactly one subgroup of order $2$, namely $\lbrace \pm 1 \rbrace$, because $-1$ is its only element of order $2$; and $2$ is the only prime dividing $8$. But $Q_8$ is not cyclic: it has no element of order $8$.
 
@@ -413,13 +415,13 @@ It is a smallest witness. The non-cyclic groups of order less than $8$ are $V_4$
 
 With the extra hypothesis that $G$ is abelian, the statement is true: each $p$-part of $G$ then has a unique subgroup of order $p$, so it is cyclic ([[grp.abelian.unique-subgroup-of-order-p-cyclic]]), and a product of cyclic groups of coprime orders is cyclic ([[grp.products.crt]]).
 
-**Techniques.** [[tech.search-the-small-groups-first]].
+**Techniques.** [[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle step: the converse of the prime-order case is stated, the search finds the smallest witness $Q_8$, and the extra hypothesis "abelian" repairs it.
 
 **Where else.** [[grp.pgroups.unique-subgroup-of-order-p]], which finds all $p$-groups with this property; [[grp.actions.false-unique-subgroup-of-order-p]]; [[grp.zoo.q8]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.10 form=fill-step marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.10 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 10.** The following proof, that a finite group with at most one subgroup of each order is cyclic, has one step missing. Supply it.
 
 1. Let $G$ be a finite group with at most one subgroup of each order. By [[grp.foundations.cyclic-by-counting]] it is enough to show that for every $d \ge 1$ the equation $x^d = e$ has at most $d$ solutions in $G$.
@@ -434,13 +436,15 @@ With the extra hypothesis that $G$ is abelian, the statement is true: each $p$-p
 
 **The missing step.** For each divisor $k$ of $d$, all solutions of order $k$ generate cyclic subgroups of order $k$, and there is at most one subgroup of order $k$; so they all lie in one cyclic subgroup of order $k$ and are among its generators, of which there are $\varphi(k)$ ([[grp.foundations.order-of-power]]). Every solution has order dividing $d$, so the number of solutions is at most $\sum_{k \mid d} \varphi(k)$.
 
+*Marking.* An answer is right if it contains both points: the solutions of order $k$ lie in the one subgroup of order $k$, as generators of it, so there are at most $\varphi(k)$ of them; and every solution has order dividing $d$, so the total is at most the sum of $\varphi(k)$ over the divisors $k$ of $d$.
+
 **Techniques.** [[tech.count-elements-by-order]].
 
 **Where else.** [[grp.foundations.cyclic-iff-unique-subgroups]], which states this result; [[grp.foundations.totient-sum]]; [[grp.abelian.finite-subgroup-of-field-cyclic]], where the same count makes a group of units cyclic.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.11 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.11 form=explore marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $p < q$ be primes. If $q \not\equiv 1 \pmod p$, every group of order $pq$ is cyclic ([[grp.sylow.order-pq]]).
 
 (a) For $(p, q) = (2, 3), (2, 5), (3, 5), (3, 7), (5, 7), (5, 11)$, decide whether every group of order $pq$ is abelian.
@@ -462,7 +466,7 @@ $$(x, y)(x', y') = (x + t^y x',\ y + y'),$$
 
 a group of order $pq$. It is not abelian: $(0, 1)(1, 0) = (t, 1)$ and $(1, 0)(0, 1) = (1, 1)$, and $t \not\equiv 1 \pmod q$ because $t$ has order $p > 1$. For $(3, 7)$ take $t = 2$, since $2^3 = 8 \equiv 1 \pmod 7$; for $(5, 11)$ take $t = 3$, since $3^5 = 243 = 22 \cdot 11 + 1$.
 
-*What else a reader might find.* For $p = 2$ the condition always holds, and the group built is the dihedral group $D_q$. The group $(\mathbb{Z}/q)^\times$ has $p - 1$ elements of order $p$, and different choices of $t$ give isomorphic groups ([[grp.products.semidirect-isomorphism-criterion]]), so there are exactly two groups of order $pq$ when $p$ divides $q - 1$ (this remark is cited, not checked).
+*What else a reader might find.* For $p = 2$ the condition always holds, and the group built is the dihedral group $D_q$. The group $(\mathbb{Z}/q)^\times$ has $p - 1$ elements of order $p$, and different choices of $t$ give isomorphic groups ([[grp.products.semidirect-isomorphism-criterion]]). Every non-abelian group of order $pq$ is one of these semidirect products: by Sylow's theorems its Sylow $q$-subgroup is normal, since the number of them divides $p$, is $1$ modulo $q$ and $p < q$, and a Sylow $p$-subgroup is a complement to it. So there are exactly two groups of order $pq$ when $p$ divides $q - 1$ (this remark is cited, not checked).
 
 **Techniques.** [[tech.ask-for-the-converse]] to see what is being asked, and [[tech.build-a-semidirect-product]] to prove the converse.
 
@@ -470,7 +474,7 @@ a group of order $pq$. It is not abelian: $(0, 1)(1, 0) = (t, 1)$ and $(1, 0)(0,
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.12 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.12 form=find-flaw marking=judged level=2 check=attacked -->
 **Exercise 12.** The following argument claims to show that a group in which every subgroup is normal is abelian. Exactly one step is wrong. Which one, and why? What does the argument prove if that step is replaced by a hypothesis?
 
 1. Let $x, y \in G$, and put $c = x y x^{-1} y^{-1}$.
@@ -489,13 +493,15 @@ a group of order $pq$. It is not abelian: $(0, 1)(1, 0) = (t, 1)$ and $(1, 0)(0,
 
 *What the argument proves.* Steps 1 to 4 and 6 show: if every subgroup is normal, then $x$ and $y$ commute whenever $\langle x \rangle \cap \langle y \rangle = \lbrace e \rbrace$. If $\langle x \rangle \cap \langle y \rangle = \langle x \rangle$ then $x$ is a power of $y$ and they commute anyway. So the argument proves the converse under an extra hypothesis that makes these the only cases: **if every subgroup of $G$ is normal and every element other than $e$ has prime order, then $G$ is abelian.** For then $\langle x \rangle \cap \langle y \rangle$ is a subgroup of $\langle x \rangle$, of prime order, so it is $\lbrace e \rbrace$ or $\langle x \rangle$. $Q_8$ violates the extra hypothesis, as it must: its elements $\pm i$, $\pm j$, $\pm k$ have order $4$.
 
+*Marking.* The step and its reason can be marked by a rule. The last question asks for a statement and its proof, which needs a reader, so the exercise as a whole is marked as judged.
+
 **Techniques.** [[tech.trap-a-commutator-in-two-normal-subgroups]], which is steps 1 to 4; [[tech.ask-for-the-converse]] for the repair.
 
 **Where else.** [[grp.products.internal-direct-product]], where the intersection is trivial by hypothesis and the argument is sound; [[grp.zoo.false-all-subgroups-normal-implies-abelian]]; [[grp.cosets.dedekind-group]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.13 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.13 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 13.** Put some of the following lines in order to prove: *if a Sylow $p$-subgroup $P$ of a finite group $G$ is normal, then $P$ is the only Sylow $p$-subgroup of $G$.* Two lines do not belong.
 
 - (A) Let $Q$ be any Sylow $p$-subgroup of $G$.
@@ -518,7 +524,7 @@ a group of order $pq$. It is not abelian: $(0, 1)(1, 0) = (t, 1)$ and $(1, 0)(0,
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.14 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.14 form=explore marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a finite group in which every proper subgroup $H$ is properly contained in its normaliser $N_G(H)$.
 
 (a) Which of $S_3$, $A_4$ and $D_4$ have this property?
@@ -544,7 +550,7 @@ Every Sylow subgroup of $G$ is therefore normal, and a finite group whose Sylow 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.15 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.tech.ask-for-the-converse.15 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 15.** If every subgroup of $G$ is normal, then $HK$ is a subgroup for any two subgroups $H$ and $K$ ([[grp.cosets.product-is-subgroup]]). Investigate the groups in which $HK$ is a subgroup for every pair of subgroups $H$, $K$. Are they the same as the groups in which every subgroup is normal? Find the smallest group that settles the question.
 
 <details>
@@ -581,16 +587,46 @@ The move is [[tech.ask-for-the-converse]] in the registry. Places where it is us
 - **Number theory through the unit group.** [[grp.cosets.fermat-euler]] and [[grp.cosets.false-converse-of-fermat]].
 - **Structure theorems.** [[grp.solvable.hall-converse]], [[grp.nilpotent.normaliser-condition]], [[grp.sylow.order-pq]] (an exact criterion, Exercise 11), [[grp.classification.order-statistics-complete-up-to-15]].
 - **The catalogue of witnesses.** [[grp.zoo.counterexamples]], where many smallest witnesses of failed converses are kept.
-- **In this lesson.** Problems 1 to 3; the five worked instances; the three false statements; Exercises 1, 2, 6, 8, 11, 12, 14 and 15.
+- **In this lesson.** Problems 1 to 3; the five worked instances; the three false statements; Exercises 1, 6, 8, 9, 11, 12, 14 and 15.
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not been attacked: no second agent has re-derived its arguments, and the front matter records no objections for that reason. No unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson has been written, scripted and attacked twice (rounds 1 and 2, both 5 December 2026). In round 1 a second agent, given the text, re-derived every unit and the three opening problems and raised fifteen objections. In round 2 another agent examined every unit changed in round 1, among them the recast Exercise 4 (its new statement, its paragraph on how the choice could be made, and its solution), re-derived or spot-checked the others except [[tech.ask-for-the-converse.eg-coprime-product-cyclic]] and [[tech.ask-for-the-converse.false-aut-abelian-means-cyclic]], unchanged since round 1, which it only read, and raised five more objections; it raised none against Exercise 4. All twenty are listed below with what was done. Every unit was examined by an attacker in at least one round and is marked `attacked`; none is disputed. Nothing here has been read by a mathematician.
 
 **Script.** `checks/ask-for-the-converse.py` runs in a few seconds and prints one line for each unit or problem it checks. It builds each finite group concretely (permutations, residues, pairs, matrices over $\mathbb{F}_3$) with its multiplication table, lists all subgroups by joining cyclic subgroups until nothing new appears, and decides normality, centralisers, conjugacy classes and automorphisms by direct computation. Claims about "every group of order at most $15$" are checked over the $28$ groups of the list in [[grp.classification.order-up-to-15]]; that the list is complete is taken from that lesson and not checked.
 
-**Units marked `script`.** Every concrete claim in the unit is asserted. [[tech.ask-for-the-converse.eg-converse-of-lagrange]]: the groups of order less than $12$ in the list are CLT, the subgroup orders of $A_4$, $A_4$ is the only group in the list that is not CLT, $S_4$ is CLT. [[tech.ask-for-the-converse.eg-hall-converse]]: the $59$ subgroups of $A_5$ and their orders, the five subgroups of order $12$, $A_5$ not solvable, $S_4$ solvable with subgroups of orders $3$ and $8$. [[tech.ask-for-the-converse.false-one-hall-subgroup-is-enough]]: $A_5$ has no normal subgroup other than the trivial ones. [[tech.ask-for-the-converse.false-solvable-groups-are-clt]]: $A_4$ solvable, the orders of its normal subgroups, all groups in the list solvable. Exercises 5, 7, 9 and 15; for Exercise 9 the script finds exactly two non-cyclic groups in the list with the property ($Q_8$ and the dicyclic group of order $12$), and for Exercise 15 it checks the two properties on all $28$ groups and on $M_{16}$, lists the $11$ subgroups of $M_{16}$ and its two non-normal ones, and checks that the subgroup lattices of $S_3$, $Q_8$ and $M_{16}$ are modular. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted too, including the bound on solutions of $x^d = e$ against cyclicity on all $28$ groups, and, for Problem 3, that for $n \le 7$ an $S_n$-class of even permutations splits in $A_n$ exactly when its parts are distinct and odd.
+**Units marked `script`.** Every concrete claim in the unit is asserted; the general arguments in them are proofs, checked by the attacker and on instances by the script. [[tech.ask-for-the-converse.eg-hall-converse]] and [[tech.ask-for-the-converse.false-one-hall-subgroup-is-enough]] also rest on the general theorem that every group of order less than $60$ is solvable; that is cited, not asserted (the script checks it only for the $28$ groups of order at most $15$). [[tech.ask-for-the-converse.eg-converse-of-lagrange]]: the orders below $12$ are $1$, prime powers, $6$ and $10$; the groups of order less than $12$ in the list are CLT; each $3$-cycle $x$ of $A_4$ equals $(x^2)^2$, and $A_4$ has nine squares; the subgroup orders of $A_4$; $A_4$ is the only group in the list that is not CLT; the subgroup orders of $S_4$. [[tech.ask-for-the-converse.eg-hall-converse]]: the $59$ subgroups of $A_5$ and their orders; the five subgroups of order $12$ are the point stabilisers, each with the element orders and class sizes of $A_4$; $A_5$ not solvable, $S_4$ solvable; $\langle (1\,2\,3) \rangle$ has order $3$ and $\langle (1\,2\,3\,4), (1\,3) \rangle$ is the group of the eight permutations preserving the edges of the square $1, 2, 3, 4$. [[tech.ask-for-the-converse.false-one-hall-subgroup-is-enough]]: the subgroups of order $12$ have index $5$; $A_5$ has no normal subgroup other than the trivial ones, is not abelian and not solvable; it has no subgroup of order $15$ or $20$. [[tech.ask-for-the-converse.false-solvable-groups-are-clt]]: $A_4$ solvable with derived subgroup $V$, the orders of its normal subgroups; all groups in the list solvable; in $S_3$, $A_3$ is normal, and the three subgroups of order $2$ are conjugate and not normal. Exercise 5: the witness in $S_3$, the conjugation of $(1\,2)$ by $(1\,3)$, the groups of order less than $6$ abelian, and the normal subgroup of order $2$ and index $3$ in $C_6$. Exercise 7: the class sizes, the centralisers, the counts of each cycle type, the two conjugators and their signs. Exercise 9: the two witnesses $Q_8$ and the dicyclic group of order $12$ and no others in the list; the non-cyclic groups of order less than $8$ and of order $8$; three subgroups of order $2$ in $V_4$ and in $S_3$; $3$, $7$, $5$ and $1$ elements of order $2$ in $C_2 \times C_4$, $C_2^3$, $D_4$ and $Q_8$; the abelian groups of the list. Exercise 15: the list of non-abelian groups of order at most $15$; in $D_n$ for $3 \le n \le 7$ the product $\lbrace e, s \rbrace \lbrace e, rs \rbrace = \lbrace e, s, rs, r^{-1} \rbrace$, without $r^{-2}$ and not a subgroup; the product of size $9$ in $A_4$; in the dicyclic group of order $12$, the three cyclic subgroups of order $4$ meeting pairwise in the subgroup of order $2$ with products of size $8$; the two properties on all $28$ groups; in $M_{16}$, that $a^4$ is central, $(a^i b)^2 = a^{6i}$, every commutator lies in $\langle a^4 \rangle$, every subgroup containing $a^4$ is normal, the subgroups not containing $a^4$ are $\lbrace e \rbrace$, $\langle b \rangle$ and $\langle a^4 b \rangle$, the $11$ subgroups and the two non-normal ones, and every product of two subgroups is a subgroup; the subgroup lattices of $S_3$, $Q_8$ and $M_{16}$ are modular; in $S_3$ the four proper non-trivial subgroups meet pairwise in $\lbrace e \rbrace$ and join pairwise to $S_3$, and a product of two subgroups of order $2$ is not a subgroup. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted too, including the bound on solutions of $x^d = e$ against cyclicity on all $28$ groups; for Problem 3, that for $2 \le n \le 7$ an $S_n$-class of even permutations splits in $A_n$ exactly when its parts are distinct and odd; the numbers of subgroups of $C_1$ to $C_4$ and of $V_4$, and that $C_n$ has one subgroup for each divisor of $n$, so at most $n$, for $n \le 15$.
 
-**Units marked `none` for which the script checks instances only.** Each makes a claim for all groups, all $n$ or a family of parameters. [[tech.ask-for-the-converse.eg-coprime-product-cyclic]]: all $m, n \le 12$. [[tech.ask-for-the-converse.eg-two-converses]]: converse (i) on all commuting pairs in $S_5$ and in the $28$ groups; converse (ii): no witness in $S_5$ or in the $28$ groups, and the witness in $S_6$ with the order $18$ of the subgroup it generates. [[tech.ask-for-the-converse.eg-converse-of-fermat]]: $341$ and $561$ as the least witnesses, $\varphi(561) = 320$, the largest order $80$, and the repaired test for all $n < 1500$. [[tech.ask-for-the-converse.false-aut-abelian-means-cyclic]]: the automorphism groups of all $28$ groups are computed, abelian exactly for the cyclic ones, with the orders quoted; the argument about $\mathbb{Q}$ is not checked, and the finite witness of order $64$ is cited and not checked. Exercise 1: the $28$ groups. Exercise 2: every subgroup of the $28$ groups and of $S_4$. Exercises 3 and 4: the $28$ groups, with $S_4$ and $A_5$. Exercise 6: the group of order $27$ is non-abelian of exponent $3$, the identity holds for $n = 3, 4$ and fails for $n = 2, 5$; no non-abelian group in the list, nor $S_4$, satisfies the identity for $n = 2$, for $n = 3$, or for three consecutive $n$ below $30$. Exercise 8: the counts for $C_4 \times C_4$ and $C_2 \times Q_8$, and that the numbers $p^{s_j}$ separate the abelian $p$-groups for $p = 2$ up to order $2^6$, $p = 3$ up to $3^4$ and $p = 5$ up to $5^3$. Exercise 10: the $28$ groups and $S_4$. Exercise 11: that $(\mathbb{Z}/q)^\times$ has $p - 1$ elements of order $p$ exactly when $p$ divides $q - 1$, for all primes $p < q < 60$, and the groups of order $6, 10, 21, 55, 39$ built as in (b). Exercise 12: the computation in $Q_8$, and the repaired statement on the $28$ groups. Exercise 13: that a Sylow subgroup is normal exactly when it is the only one, in the $28$ groups and $S_4$. Exercise 14: the normaliser condition holds exactly for the groups whose Sylow subgroups are all normal, in the $28$ groups, $S_4$ and $A_5$; the self-normalising subgroups named in (a); and $N_G(N_G(P)) = N_G(P)$ in six groups.
+**Units not marked `script`, for which the script checks instances only.** Each makes a claim for all groups, all $n$ or a family of parameters. [[tech.ask-for-the-converse.eg-coprime-product-cyclic]]: all $m, n \le 12$. [[tech.ask-for-the-converse.eg-two-converses]]: converse (i) on all commuting pairs in $S_5$ and in the $28$ groups; converse (ii): no witness in $S_5$ or in the $28$ groups, and the witness in $S_6$ with the order $18$ of the subgroup it generates. [[tech.ask-for-the-converse.eg-converse-of-fermat]]: $341$ and $561$ as the least witnesses, $\varphi(561) = 320$, the largest order $80$, and the repaired test for all $n < 1500$. [[tech.ask-for-the-converse.false-aut-abelian-means-cyclic]]: the automorphism groups of all $28$ groups are computed, abelian exactly for the cyclic ones, with the orders quoted; the argument about $\mathbb{Q}$ is not checked, and the finite witness of order $64$ is cited and not checked. Exercise 1: the $28$ groups. Exercise 2: every subgroup of the $28$ groups and of $S_4$. Exercise 3: the $28$ groups, with $S_4$ and $A_5$. Exercise 4: in the $28$ groups and $S_4$, for every pair of normal subgroups, $MN$ is a normal subgroup equal to the subgroup generated by $M \cup N$, and $M \cap N$ is normal. Exercise 6: the group of order $27$ is non-abelian of exponent $3$, the identity holds for $n = 3, 4$ and fails for $n = 2, 5$; no non-abelian group in the list, nor $S_4$, satisfies the identity for $n = 2$, for $n = 3$, or for three consecutive $n$ below $30$. Exercise 8: the counts for $C_4 \times C_4$ and $C_2 \times Q_8$, and that the numbers $p^{s_j}$ separate the abelian $p$-groups for $p = 2$ up to order $2^6$, $p = 3$ up to $3^4$ and $p = 5$ up to $5^3$. Exercise 10: the $28$ groups and $S_4$. Exercise 11: that $(\mathbb{Z}/q)^\times$ has $p - 1$ elements of order $p$ exactly when $p$ divides $q - 1$, for all primes $p < q < 60$, and the groups of order $6, 10, 21, 55, 39$ built as in (b). Exercise 12: the computation in $Q_8$, and the repaired statement on the $28$ groups. Exercise 13: that a Sylow subgroup is normal exactly when it is the only one, in the $28$ groups and $S_4$. Exercise 14: the normaliser condition holds exactly for the groups whose Sylow subgroups are all normal, in the $28$ groups, $S_4$ and $A_5$; the self-normalising subgroups named in (a); and $N_G(N_G(P)) = N_G(P)$ in six groups.
 
-**Not checked by the script.** The cited theorems: the classification of the non-abelian groups with every subgroup normal (Problem 1), Hall's converse and Burnside's theorem, the facts on CLT groups cited from [[grp.abelian.clt-groups]], the converse half of the criterion for classes to split in $A_n$ beyond $n = 7$, the remark in Exercise 11 that different choices of $t$ give isomorphic groups, and the general remark in Exercise 15 that a group whose subgroups all permute has a modular lattice of subgroups.
+**Not checked by the script.** The cited theorems: that every group of order less than $60$ is solvable ([[grp.sylow.no-simple-below-60]]), the classification of the non-abelian groups with every subgroup normal (Problem 1), Hall's converse and Burnside's theorem, the facts on CLT groups cited from [[grp.abelian.clt-groups]] (among them that supersolvable groups are CLT), the converse half of the criterion for classes to split in $A_n$ beyond $n = 7$, the remark in Exercise 11 that there are exactly two groups of order $pq$ when $p$ divides $q - 1$, and the general remark in Exercise 15 that a group whose subgroups all permute has a modular lattice of subgroups.
+
+### Round 1 (attack of 5 December 2026): 15 objections, all resolved
+
+Each claim was re-derived or recomputed by the fixer before acting on it.
+
+1. **[[tech.ask-for-the-converse.false-solvable-groups-are-clt]], error.** Raised: "The step that breaks" said that supersolvability is the hypothesis under which the abelian proof runs at every stage; but that proof needs a normal subgroup of order $p$ for a prime $p$ dividing $d$, and the supersolvable group $S_3$ has no normal subgroup of order $2$ (case $d = 2$). Verified: correct; the script now asserts that $A_3$ is normal in $S_3$ and that the three subgroups of order $2$ are conjugate and not normal. Fixed: the paragraph now says that supersolvability gives a normal subgroup of some prime order but not of every prime dividing $d$, gives the $S_3$ example, and says that supersolvable groups are nonetheless CLT by a cited argument with a further case. The point that solvability does not even give a normal subgroup of prime order ($A_4$) is kept.
+2. **Near techniques, the paragraph on [[tech.dualise-the-statement]], error.** Raised: the literal converses of "subgroups of a cyclic group are cyclic" and of its dual are trivially true ($G \le G$ and $G \cong G/\lbrace e \rbrace$); the paragraph silently weakened them and said "both converses fail". Verified: correct. Fixed: the paragraph now says that the literal converses hold for a trivial reason, that the converses worth asking leave out $G$ itself, and that those fail ($V_4$, and $S_3$ for the second, with its normal subgroups named); the script asserts the quotient orders.
+3. **[[tech.ask-for-the-converse.false-one-hall-subgroup-is-enough]], error.** Raised: "a statement that is not the converse of anything proved" is false, since for fixed $\pi$ "a solvable group has a Hall $\pi$-subgroup" is a proved theorem, and the claim is its converse. Verified: correct; the unit's own "Why it is tempting" says so. Fixed: the step that breaks now says that a single $\pi$ gives the converse of a weaker theorem, whose hypothesis is weaker than that of the full converse and which is false, and that one should ask the converse of the strongest form of the theorem.
+4. **Exercise 9, error.** Raised: the statement is the converse of the prime-order case of [[grp.foundations.subgroups-of-cyclic]], and the solution states it, searches, finds $Q_8$ and repairs with "abelian"; yet it was tagged only [[tech.search-the-small-groups-first]], contradicting the cue section and "Where it lives". Verified: correct. Fixed: "How the choice could be made" now says that this is the converse of the prime-order case and why Exercise 10 does not settle it; the tag is [[tech.ask-for-the-converse]] with the search as its middle step; Exercise 9 is added to "In this lesson" under "Where it lives".
+5. **Exercise 4, gap.** Raised: the tag [[tech.dualise-the-statement]] was not earned, since the solution verified "$MN$ is normal" directly and never mirrored anything. Verified: correct under the rule of section 5 of the format. Fixed by recasting the exercise as the attacker proposed: the statement gives "$M \cap N$ is normal" with its proof and asks whether the corresponding statement for the smallest subgroup containing $M$ and $N$ holds; the solution states the mirrored statement, notes that the proof does not mirror, shows that the join is $MN$, and proves it normal. The script now also asserts that $MN$ is the join.
+6. **Exercise 2, against Exercises 3 and 13, unclear.** Raised: Exercises 3 and 13 are converses with one-line proofs from known facts and are tagged "None from the registry", while Exercise 2, also two lines from the coset lemma, was tagged with the move after a token test. Verified: correct; the converse in Exercise 2 is one line from [[grp.cosets.coset]], and is listed among the equivalent descriptions in [[grp.cosets.normal-subgroup]]. Fixed: Exercise 2 is now tagged "None from the registry", its solution says, as Exercises 3 and 13 do, that the converse is one line from a known fact and needs no search and no repair, and the test on $S_3$ is removed. Exercise 2 is removed from "In this lesson" under "Where it lives". Eight of the fifteen exercises (1, 6, 8, 9, 11, 12, 14, 15) are now solved by the move.
+7. **Check record, units x.15, x.09, eg-hall-converse, eg-converse-of-lagrange, gap.** Raised: these units were marked `script` but several concrete claims in them were not asserted (listed by the attacker; the attacker checked them and found them true). Verified: correct; each was recomputed. Fixed: the script now asserts every listed claim (for Exercise 15 the $D_n$ products for $3 \le n \le 7$, the products in $A_4$ and in the dicyclic group, the centrality of $a^4$, $(a^i b)^2 = a^{6i}$ and the subgroups of $M_{16}$ not containing $a^4$; for Exercise 9 the counts $3$, $3$, $3$, $7$, $5$; that the five subgroups of order $12$ of $A_5$ are copies of $A_4$ and that the subgroup of order $8$ of $S_4$ is the group of the square; that each $3$-cycle is a square), and the paragraph on units marked `script` lists what is asserted.
+8. **Problem 1, "An extra hypothesis", unclear.** Raised: "proves a weaker extra hypothesis" is a category slip, and the hypothesis of Exercise 12 is stronger, not weaker. Verified: correct. Fixed: "Exercise 12 proves, from scratch, a weaker result, in which the extra hypothesis is that every element other than $e$ has prime order."
+9. **Near techniques, the paragraph on [[tech.search-the-small-groups-first]], unclear.** Raised: the example "the solutions of $x^2 = e$ form a subgroup" is the abelian fact with "abelian" dropped, so it illustrates [[tech.drop-a-hypothesis]], not a bare search. Verified: correct. Fixed: the example is now the guess "a group of order $n$ has at most $n$ subgroups", read off $C_1$ to $C_4$ and refuted at once by the five subgroups of $V_4$; the script asserts the counts. No plausible statement is free of every motivation; this one is not the converse of a theorem of the library and does not come from one by dropping a hypothesis.
+10. **Problem 1, "An extra hypothesis", nit.** Raised: the classification was quoted in its finite form ("$B$ abelian of odd order") for a question about all groups, and "and $G$ has odd order" makes no sense for an infinite group. Verified: correct; the blueprint entry [[grp.cosets.dedekind-group]] itself says "an abelian group all of whose elements have odd order". Fixed: $B$ is now an abelian group every element of which has odd order, and the repairs are "no subgroup isomorphic to $Q_8$", "no element of order $4$" (every Hamiltonian group contains $Q_8$) and "finite of odd order".
+11. **Problem 3, last paragraph, nit.** Raised: the converse fails for $n = 1$, where $A_1 = S_1$ and the class of the identity, with the single part $1$, does not split. Verified: correct. Fixed: "for $n \ge 2$" added; a comment in the script says why the computation starts at $n = 2$. The same omission in the blueprint gist of [[grp.permutations.class-splitting-in-an]] is outside this lesson and was not edited.
+12. **Exercise 11, "What else a reader might find", nit.** Raised: "so there are exactly two groups" needs also that every non-abelian group of order $pq$ is such a semidirect product. Verified: correct. Fixed: the missing step is added, with its reason from Sylow's theorems; the remark stays marked as cited.
+13. **Exercise 10, nit.** Raised: the form `fill-step` is rule-marked by the format, but the unit said `marking=judged`. Verified: correct. Fixed: `marking=rule`, with a marking key in the solution (the two points an answer must contain).
+14. **Exercise 12, nit.** Raised: marked `find-flaw` with `marking=rule`, but its last question is open and needs a reader. Verified: correct. Fixed: the unit is now `marking=judged`, and the solution says that the step and its reason are rule-marked while the last question needs a reader.
+15. **Exercise 7, nit.** Raised: "fixed by its fixed point" reads as "left unchanged by". Verified: correct. Fixed: "determined by its fixed point".
+
+### Round 2 (attack of 5 December 2026): 5 objections, all resolved
+
+The round-2 attacker found every round-1 answer right and re-derived the units changed in round 1, including the recast Exercise 4, without further objection to them. Each claim below was re-derived by the fixer before acting on it.
+
+16. **Near techniques, the paragraph on [[tech.search-the-small-groups-first]], unclear.** Raised: the guess "a group of order $n$ has at most $n$ subgroups" is read off $C_1$ to $C_4$, all cyclic, and for cyclic groups it is a theorem ([[grp.foundations.subgroups-of-cyclic]] gives $C_n$ one subgroup per divisor, so at most $n$); the clause "it does not come from a theorem by dropping a hypothesis" is therefore false. Verified: correct; the script now asserts that $C_n$ has exactly as many subgroups as $n$ has divisors, at most $n$, for $n \le 15$. Fixed as the attacker's second option: the clause is deleted; the paragraph now says that the guess is the converse of nothing proved, that it can also be read as the cyclic fact with "cyclic" dropped, that the search settles it either way, and that what matters for the comparison is that no converse was formed.
+17. **[[tech.ask-for-the-converse.false-solvable-groups-are-clt]], nit.** Raised: "but not of a prime dividing $d$" reads as "never of a prime dividing $d$", which is false ($A_3 \trianglelefteq S_3$ has order $3$, dividing $d = 3$ and $d = 6$). Verified: correct. Fixed: "but not necessarily of a prime dividing $d$".
+18. **Check record, State paragraph; Exercise 4, nit.** Raised: the paragraph said the recast Exercise 4 had not been attacked again while the unit is marked `attacked`; round 2 examined it and found it sound. Verified: the round-2 report lists Exercise 4, recast, among the units found sound, with its subgroup, join and normality arguments re-derived. Fixed: the State paragraph now says that the recast Exercise 4 was examined in round 2 and no objection was raised.
+19. **[[tech.ask-for-the-converse.eg-hall-converse]], [[tech.ask-for-the-converse.false-one-hall-subgroup-is-enough]]; Check record, nit.** Raised: both units, marked `script`, rest on "every group of order less than $60$ is solvable", which the script asserts only up to order $15$, and the list of what the script does not check left it out. Verified: correct. Fixed: the theorem, with [[grp.sylow.no-simple-below-60]], is added to "Not checked by the script", and the paragraph on units marked `script` says that for these two units it is cited, not asserted. The `script` marks stand, since the format asks the script to assert concrete claims (orders, counts, lists), and this is a cited general theorem.
+20. **Near techniques, the paragraph on [[tech.search-the-small-groups-first]], nit.** Raised: "The move adds two things the search lacks" is followed by three. Verified: correct. Fixed: "three things".

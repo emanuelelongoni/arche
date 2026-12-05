@@ -1,6 +1,18 @@
 # Proposals from the grp.sylow cluster to the orchestrating session.
-techniques: []
-cross_cluster_proofs: []
+techniques:
+  - id: tech.compare-coefficients-mod-p
+    name: Compare one coefficient of two equal polynomials over F_p
+    seen_in: [grp.sylow.binomial-congruence.proof-freshman-power, x.grp.sylow.existence.05]
+    note: (1+x)^(p^n m) = (1+x^(p^n))^m over F_p; reading off the coefficient of x^(p^n) gives a binomial congruence.
+  - id: tech.pair-factors-with-equal-p-power
+    name: Pair factors carrying the same power of p
+    seen_in: [x.grp.sylow.existence.17]
+    note: in a product (N - i)/i over 1 <= i < p^k with p^k dividing N, each N - i carries the same power of p as i, so the quotient is prime to p.
+cross_cluster_proofs:
+  - id: grp.classification.order-2p.proof-only-inversion-has-order-two
+    of: grp.classification.order-2p
+    in: lessons/groups/sylow/06-order-pq.md
+    note: the case p = 2 of the classification of groups of order pq, written as a proof of the classification cluster's statement, as this cluster's plan says.
 cross_links: []
 disputed: []
 requests:
@@ -10,4 +22,9 @@ requests:
       resolves references only to written units, anchors and blueprint ids, so lessons refer
       to sibling lessons not yet written in words rather than by id. If a blueprint is
       merged later, the ids already pushed here are kept.
+  - what: >
+      The gate's check for banned words also fires on the id grp.sylow.false-sylow-subgroups-meet-trivially
+      (planned in plan.yaml and used as a unit id in 08-counting-elements.md) whenever it is cited as [[id]]
+      in prose, because the id contains "trivially". The id is kept stable; lessons name that unit in words.
+      Either exempt ids inside [[...]] from the banned-word check, or say that such ids should be avoided.
 notes: []

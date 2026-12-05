@@ -578,3 +578,107 @@ for n in range(1, 6):
             conjugate = any(frozenset(conj(g, h) for h in H1) == H2 for g in G)
             assert conjugate == (subs[H1] == subs[H2])
 done("x.grp.permutations.conjugacy.19 (n <= 5)")
+
+
+# --- added after attack round 1 (2026-12-05) -------------------------------------------------
+# Objection 1, beside grp.permutations.centre-of-sn.proof-classes-of-size-one: the strict bound
+# needs n >= 3; in S_2 the centraliser of (1 2) has order 2 = 2!.
+assert len(centraliser(perm([(1, 2)], 2), S[2])) == factorial(2)
+for n in range(3, 8):
+    assert all(z(lam) < factorial(n) for lam in partitions(n) if lam != (1,) * n)
+done("grp.permutations.centre-of-sn.proof-classes-of-size-one (strict bound for n = 3, ..., 7; equality for (1 2) in S_2)")
+
+# Objection 6, beside grp.permutations.conjugate-to-coprime-powers.proof-same-cycle-type and
+# x.grp.permutations.conjugacy.18: the reversal a_i -> a_(k+1-i) and the map s: a_i -> a_(-i) differ.
+c4 = perm([(1, 2, 3, 4)], 4)
+rev = perm([(1, 4), (2, 3)], 4)
+s_ = perm([(2, 4)], 4)
+assert conj(rev, c4) == inverse(c4) == conj(s_, c4) and compose(rev, rev) == identity(4) and rev != s_
+assert conj(perm([(1, 2)], 2), perm([(1, 2)], 2)) == perm([(1, 2)], 2)  # for a 2-cycle s = e also works
+done("grp.permutations.conjugate-to-coprime-powers.proof-same-cycle-type (the reversal (1 4)(2 3) and s = (2 4) for (1 2 3 4))")
+
+
+def phi(k):
+    return sum(1 for a in range(1, k + 1) if gcd(a, k) == 1)
+
+
+# Exercise 20: the normaliser of <(1 2 ... k)> in S_n, every 1 <= k <= n <= 6, with the description.
+for n in range(1, 7):
+    G = S[n]
+    for k in range(1, n + 1):
+        c = perm([tuple(range(1, k + 1))], n)
+        H = generated([c], n)
+        N = normaliser(H, G)
+        assert len(N) == (factorial(n) if k == 1 else phi(k) * k * factorial(n - k))
+        if k >= 2:
+            assert len(centraliser(c, G)) == k * factorial(n - k)
+            affine = {g for g in G if set(g[:k]) == set(range(1, k + 1))
+                      and any(all((g[i - 1] - (a * i + b)) % k == 0 for i in range(1, k + 1))
+                              for a in range(1, k + 1) if gcd(a, k) == 1 for b in range(k))}
+            assert N == affine
+        if k == 2:
+            assert N == set(centraliser(c, G))
+assert phi(4) * 4 == 8 and phi(5) * 5 == 20
+# (b): n = 7, k = 5, by the coset count and by counting 5-cycles.
+c5 = perm([(1, 2, 3, 4, 5)], 7)
+assert len(centraliser(c5, S[7])) == 5 * factorial(2)
+assert sum(1 for g in S[7] if any(conj(g, c5) == power(c5, a) for a in (1, 2, 3, 4))) == 40 == phi(5) * 5 * factorial(2)
+assert sum(1 for t in S[7] if ctype(t) == (5, 1, 1)) == 504 and 504 // 4 == 126 == 5040 // 40
+done("x.grp.permutations.conjugacy.20 (the formula and the description for n <= 6; 40 and 126 in S_7)")
+
+# Exercise 21: the explicit construction on every element of S_4, ..., S_7; the witnesses in S_2, S_3.
+def is_involution(g):
+    return g != identity(len(g)) and compose(g, g) == identity(len(g))
+
+
+for n in range(4, 8):
+    for sg in S[n]:
+        cyc = cycles_of(sg, keep_fixed=True)
+        if any(len(c) >= 3 for c in cyc):
+            Sx, Tx = list(range(1, n + 1)), list(range(1, n + 1))
+            for c in cyc:
+                k = len(c)
+                for i in range(k):
+                    Sx[c[i] - 1] = c[(-i) % k]
+                    Tx[c[i] - 1] = c[(1 - i) % k]
+            al, be = tuple(Tx), tuple(Sx)
+        elif sg == identity(n):
+            al = be = perm([(1, 2)], n)
+        else:
+            tr = cycles_of(sg)
+            if len(tr) >= 2:
+                al, be = perm(tr[:1], n), perm(tr[1:], n)
+            else:
+                (a_, b_), = tr
+                c_, d_ = [i for i in range(1, n + 1) if i not in (a_, b_)][:2]
+                al, be = perm([(a_, b_), (c_, d_)], n), perm([(c_, d_)], n)
+        assert is_involution(al) and is_involution(be) and compose(al, be) == sg
+for n in (2, 3):
+    invs = [g for g in S[n] if is_involution(g)]
+    prods = {compose(a, b) for a in invs for b in invs}
+    assert perm([(1, 2)], n) not in prods
+assert {compose(perm([(1, 2)], 3), perm([(1, 3)], 3))} == {perm([(1, 3, 2)], 3)}
+for n in range(4, 8):
+    invs = [g for g in S[n] if is_involution(g)]
+    t3 = perm([(1, 2, 3)], n)
+    assert all(not (compose(a, b) == compose(b, a) and compose(a, b) == t3) for a in invs for b in invs)
+done("x.grp.permutations.conjugacy.21 ((a) by the construction on all of S_4, ..., S_7; (b) and (c) witnesses)")
+
+# Exercise 22.
+def from_row(row):
+    return tuple(row)
+
+
+s_a = from_row((6, 4, 3, 2, 8, 1, 7, 5))
+s_b = from_row((5, 6, 1, 7, 8, 4, 2, 3))
+assert s_a == perm([(1, 6), (2, 4), (5, 8)], 8) and ctype(s_a) == (2, 2, 2, 1, 1)
+assert s_b == perm([(1, 5, 8, 3), (2, 6, 4, 7)], 8) and ctype(s_b) == (4, 4)
+assert factorial(8) // z(ctype(s_a)) == 40320 // 96 == 420
+assert factorial(8) // z(ctype(s_b)) == 40320 // 32 == 1260
+s_c = perm([(1, 5, 9, 2), (3, 7, 4), (6, 8)], 9)
+assert ctype(s_c) == (4, 3, 2) and factorial(9) // z((4, 3, 2)) == 362880 // 24 == 15120
+# brute-force class sizes for types (2,2,2,1,1) and (4,4) in S_8, by counting permutations of the type
+from itertools import permutations as _perms
+cnt8 = Counter(ctype(tuple(p)) for p in _perms(range(1, 9)))
+assert cnt8[(2, 2, 2, 1, 1)] == 420 and cnt8[(4, 4)] == 1260
+done("x.grp.permutations.conjugacy.22")

@@ -34,7 +34,7 @@ Test lessons for the cluster `grp.products`, written by one cluster session from
 | 05 goursat | 20 | 25 (two rounds) | 0 | none |
 | 06 infinite-products-and-direct-sums | 20 | 19 (two rounds) | 0 | none |
 | 07 semidirect-product | 20 | 15 (two rounds) | 0 | none |
-| 08 internal-semidirect-product | 21 | not yet attacked | | |
+| 08 internal-semidirect-product | 21 | 27 (two rounds) | 0 | none |
 | 09 complements-and-splitting | not written | | | |
 | 10 semidirect-families | not written | | | |
 | 11 holomorph | not written | | | |

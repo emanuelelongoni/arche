@@ -251,6 +251,8 @@ for C, x in ((Cr, r), (Cs, s)):
         assert len({D4.conj(g, x) for g in co}) == 1
 # the elements commuting with both are e, r^2, and they commute with everything
 assert Cr & Cs == {e4, r2} == D4.Z()
+# case 2 checks r^2 s directly: s (r^2 s) = r^2 = (r^2 s) s
+assert mul(s, r2s) == r2 == mul(r2s, s)
 assert D4.C([r2]) == set(D4.elts) and D4.cl(r2) == {r2}
 done("grp.cosets.pair-d4-commuting-with-r-and-with-s")
 
@@ -378,6 +380,13 @@ V2 = frozenset({e4, r2, rs, r3s})
 subsD4 = abelian_subgroups(D4)
 maxD4 = {A for A in subsD4 if not any(A < B for B in subsD4)}
 assert maxD4 == {R, V1, V2}
+# why V1, V2 are abelian: e, r^2 central; s (r^2 s) = r^2 = (r^2 s) s; (rs)(r^3 s) = r^2 = (r^3 s)(rs)
+assert D4.Z() == {e4, r2}
+assert mul(s, r2s) == r2 == mul(r2s, s) and mul(rs, r3s) == r2 == mul(r3s, rs)
+assert all(D4.abelian(A) for A in (R, V1, V2))
+# the squeeze A <= C(A) <= C(a) = A with a = r, s, rs
+for A, a in ((R, r), (V1, s), (V2, rs)):
+    assert A <= D4.C(A) <= D4.C([a]) == A
 for A in maxD4:
     assert D4.C(A) == A
 assert R | V1 | V2 == set(D4.elts)
@@ -410,6 +419,10 @@ assert len(S4.cl(x)) == 3
 c1324 = P("(1 3 2 4)", 4)
 assert mul(a, P("(3 4)", 4)) == x and mul(P("(3 4)", 4), a) == x
 assert S4.abelian(V) and x in V and P("(1 3)(2 4)", 4) in V and P("(1 4)(2 3)", 4) in V
+for u in V - {e4}:
+    assert S4.order(u) == 2
+    for w in V - {e4, u}:
+        assert mul(u, w) == mul(w, u) and mul(u, w) in V - {e4, u, w}
 assert mul(c1324, c1324) == x and inv(c1324) == P("(1 4 2 3)", 4)
 assert all(mul(g, x) == mul(x, g) for g in listed)
 # the centraliser is a copy of D_4: it has a cyclic subgroup of order 4 and 5 elements of order 2
@@ -419,6 +432,7 @@ done("grp.cosets.false-centraliser-is-abelian")
 # --- grp.cosets.false-normal-abelian-is-central ---------------------------------------
 A3 = {S3.e, P("(1 2 3)", 3), P("(1 3 2)", 3)}
 assert S3.is_normal(A3) and S3.abelian(A3) and not A3 <= S3.Z()
+assert len(S3.elts) // len(A3) == 2 and all(sign(g) == 1 for g in A3)
 assert mul(t12, P("(1 2 3)", 3)) == t23 and mul(P("(1 2 3)", 3), t12) == t13
 done("grp.cosets.false-normal-abelian-is-central")
 
@@ -506,6 +520,14 @@ for xc in threecycles:
 assert A4.conj(P("(1 2 3)", 4), x1234) == P("(1 4)(2 3)", 4)
 assert A4.conj(P("(1 3 2)", 4), x1234) == P("(1 3)(2 4)", 4)
 assert A4.cl(x1234) == V - {A4.e}
+# the two classes of 3-cycles, as listed, and the conjugates of (1 2 3) by V
+K1 = {P(t, 4) for t in ["(1 2 3)", "(1 3 4)", "(1 4 2)", "(2 4 3)"]}
+K2 = {P(t, 4) for t in ["(1 3 2)", "(1 4 3)", "(1 2 4)", "(2 3 4)"]}
+assert A4.cl(P("(1 2 3)", 4)) == K1 and A4.cl(P("(1 3 2)", 4)) == K2 and K1 | K2 == set(threecycles)
+assert {inv(g) for g in K1} == K2
+assert A4.conj(P("(1 2)(3 4)", 4), P("(1 2 3)", 4)) == P("(1 4 2)", 4)
+assert A4.conj(P("(1 3)(2 4)", 4), P("(1 2 3)", 4)) == P("(1 3 4)", 4)
+assert A4.conj(P("(1 4)(2 3)", 4), P("(1 2 3)", 4)) == P("(2 4 3)", 4)
 for x in A4.elts:
     C = A4.C([x])
     if x == A4.e:

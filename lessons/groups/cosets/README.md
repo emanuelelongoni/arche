@@ -35,7 +35,7 @@ The route follows `lessons/blueprint/grp.cosets.yaml` (written "as far as writte
 | `09-normal-calculus.md` | 21 | 17 | 0 | none |
 | `10-index-two.md` | 22 | 24 | 0 | none |
 | `11-quotient-group.md` | 24 | 28 | 0 | none |
-| `12-centre-and-centralisers.md` | 22 | 0 | 0 | none (not yet attacked) |
+| `12-centre-and-centralisers.md` | 22 | 23 | 0 | none |
 
 ## Second run (5 December 2026)
 

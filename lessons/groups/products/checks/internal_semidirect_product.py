@@ -221,6 +221,7 @@ y = {1: P(4, (1, 4), (2, 3)), 2: P(4, (1, 3), (2, 4)), 3: P(4, (1, 2), (3, 4))} 
 Pt = frozenset(g for g in S4.elts if g[3] == 3)  # stabiliser of 4
 A4 = frozenset(g for g in S4.elts if g in closure([P(4, (1, 2, 3)), P(4, (1, 2), (3, 4))], pmul, e4))
 assert len(A4) == 12 and len(Pt) == 6
+stabs = {frozenset(g for g in S4.elts if g[k] == k) for k in range(4)}
 
 # --- grp.products.eg-s4-over-klein ----------------------------------------------------
 assert S4.is_normal(V) and V & Pt == {e4} and S4.product_set(V, Pt) == frozenset(S4.elts)
@@ -231,6 +232,7 @@ c4 = P(4, (1, 2, 3))
 C3 = S4.gen(c4)
 assert S4.is_normal(V) and V & C3 == {e4} and S4.product_set(V, C3) == A4
 assert [S4.conj(c4, y[j]) for j in (1, 2, 3)] == [y[2], y[3], y[1]]
+assert A4 & Pt == C3
 # the action of Pt on V is faithful: only e fixes all three y_j
 assert [s for s in Pt if all(S4.conj(s, y[j]) == y[j] for j in (1, 2, 3))] == [e4]
 done("grp.products.eg-s4-over-klein")
@@ -258,6 +260,7 @@ assert D4.conj(s, y[3]) == y[1] and D4.conj(s, y[1]) == y[3] and D4.conj(s, y[2]
 # rs = (1 2)(3 4), r^2 s = (1 3), r^3 s = (1 4)(2 3)
 assert pmul(r, s) == P(4, (1, 2), (3, 4)) and pmul(pmul(r, r), s) == P(4, (1, 3))
 assert pmul(pmul(pmul(r, r), r), s) == P(4, (1, 4), (2, 3))
+assert pmul(r, r) == P(4, (1, 3), (2, 4))
 assert not is_iso_type(D4, V, "cyclic") and is_iso_type(D4, R, "cyclic")
 done("grp.products.eg-d4-two-ways")
 
@@ -301,17 +304,21 @@ done("grp.products.false-trivial-intersection-not-needed")
 assert len(C4.normal_subgroups()) == 3 and C4.decompositions() == []
 assert len(Q8.normal_subgroups()) == 6 and Q8.decompositions() == []
 assert len(S3.decompositions()) == 3 and len(D4.decompositions()) == 8
-done("grp.products.false-nonsimple-groups-split")
+print("concrete witnesses only (unit marked none): grp.products.false-nonsimple-groups-split")
 
 # --- grp.products.false-subgroups-of-semidirect-split ----------------------------------
 K = S3.gen(P(3, (1, 3)))
 assert K & N == {e3} and K & H == {e3} and len(K) == 2
+assert pmul(c, t) == P(3, (1, 3))
 done("grp.products.false-subgroups-of-semidirect-split")
 
 # --- grp.products.false-exact-factorisation-is-semidirect ------------------------------
 Cyc = S4.gen(r)
 assert Cyc & Pt == {e4} and S4.product_set(Cyc, Pt) == frozenset(S4.elts)
 assert not S4.is_normal(Cyc) and not S4.is_normal(Pt)
+assert sorted(g[3] + 1 for g in Cyc if g != e4) == [1, 2, 3]
+assert S4.conj(P(4, (1, 2)), r) == P(4, (2, 1, 3, 4)) and P(4, (2, 1, 3, 4)) not in Cyc
+assert {frozenset(S4.conj(g, x) for x in Pt) for g in S4.elts} == stabs
 assert sorted(len(Nn) for Nn in S4.normal_subgroups()) == [1, 4, 12, 24]
 assert is_iso_type(S4, V, "klein")
 done("grp.products.false-exact-factorisation-is-semidirect")
@@ -337,13 +344,13 @@ assert table["D4"] == {4: 8}
 assert table["Q8"] == Counter()
 assert table["A4"] == {4: 4}
 assert table["S4"] == {4: 4, 12: 6}
+assert sorted(g for g in D4.elts if D4.order(g) == 2) == sorted([pmul(r, r), s, pmul(r, s), pmul(pmul(r, r), s), pmul(pmul(pmul(r, r), r), s)])
 # D4: <r> has 4 complements (the reflections), V and the other Klein group have 2 each
 d4 = Counter()
 for Nn, Hh in D4.decompositions():
     d4[Nn] += 1
 assert d4[R] == 4 and d4[V] == 2 and d4[frozenset([e4, pmul(r, r), s, pmul(pmul(r, r), s)])] == 2
 # S4: the complements of V are the four point stabilisers; of A_4, the six transposition subgroups
-stabs = {frozenset(g for g in S4.elts if g[k] == k) for k in range(4)}
 assert set(S4.complements(V)) == stabs
 assert {next(iter(Hh - {e4})) for Hh in S4.complements(A4)} == {P(4, (a, b)) for a in range(1, 5) for b in range(a + 1, 5)}
 assert sum(sum(v.values()) for v in table.values()) == 3 + 8 + 0 + 4 + 10
@@ -386,6 +393,11 @@ compU = B.complements(U)
 assert len(compU) == 5 and not any(B.is_normal(Hh) for Hh in compU)
 assert len(B.conj_classes_of_subgroups(compU)) == 1 and T in compU
 assert all(B.order(g) in (1, 2, 4) for g in T)
+assert all(m5(g, h) == m5(h, g) for g in T for h in T) and sum(1 for g in T if B.order(g) <= 2) == 4
+for a in range(1, p):
+    for d in range(1, p):
+        for b in range(p):
+            assert B.conj(((1, b), (0, 1)), ((a, 0), (0, d))) == ((a, b * (d - a) % p), (0, d))
 done("x.grp.products.internal-semidirect-product.10")
 
 # --- x.grp.products.internal-semidirect-product.12 (subgroups between) -------------------
@@ -399,6 +411,8 @@ for Kk in between:
     assert S4.product_set(V, L) == Kk and V & L == {e4}
     assert S4.is_normal(Kk) == (Group(list(Pt), pmul, e4).is_normal(L))
 assert {len(Kk) for Kk in between if S4.is_normal(Kk)} == {4, 12, 24}
+assert S4.product_set(V, frozenset([e4, P(4, (1, 2))])) == frozenset([e4, P(4, (1, 2)), P(4, (3, 4)), P(4, (1, 2), (3, 4)),
+    P(4, (1, 3), (2, 4)), P(4, (1, 4), (2, 3)), P(4, (1, 3, 2, 4)), P(4, (1, 4, 2, 3))])
 # the three subgroups of order 8 meet Pt in the three transposition subgroups of Pt
 assert {next(iter((Kk & Pt) - {e4})) for Kk in between if len(Kk) == 8} == {P(4, (1, 2)), P(4, (1, 3)), P(4, (2, 3))}
 done("x.grp.products.internal-semidirect-product.12")
@@ -410,6 +424,7 @@ assert len(C4C2.complements(N1)) == 2 and C4C2.complements(N2b) == []
 assert frozenset((k, 0) for k in range(4)) in C4C2.complements(N1)
 assert sorted(C4C2.order(g) for g in C4C2.elts if C4C2.order(g) == 2) == [2, 2, 2]
 assert all(Kk >= N2b for Kk in C4C2.subgroups() if len(Kk) == 4)
+assert len([Kk for Kk in C4C2.subgroups() if len(Kk) == 4]) == 3
 
 
 def mul442(a, b):
@@ -425,6 +440,7 @@ done("x.grp.products.internal-semidirect-product.13")
 
 # --- x.grp.products.internal-semidirect-product.14 (Q_8 flaw) ---------------------------
 assert m3(qj, qj) == minus and minus in Ni and len(Ni & Hj) == 2
+assert [g for g in Q8.elts if Q8.order(g) == 2] == [minus] and len(Hj) == 4
 done("x.grp.products.internal-semidirect-product.14")
 
 # --- x.grp.products.internal-semidirect-product.15 (D_4 witness) -----------------------
@@ -475,6 +491,11 @@ for a in W:
 assert len(words) == 24 and set(words.values()) == {1}
 assert rep[P(4, (1, 2, 3, 4))] == (P(4, (1, 2), (3, 4)), P(4, (1, 3), (2, 4)), c4, P(4, (1, 2)))
 assert rep[P(4, (1, 3))] == (e4, e4, c4, P(4, (1, 2)))
+assert pmul(P(4, (1, 2, 3, 4)), P(4, (1, 2))) == P(4, (1, 3, 4))
+assert pmul(P(4, (1, 3, 4)), P(4, (1, 3, 2))) == P(4, (1, 4), (2, 3))
+assert pmul(P(4, (1, 4), (2, 3)), P(4, (1, 3), (2, 4))) == P(4, (1, 2), (3, 4))
+assert pmul(P(4, (1, 3)), P(4, (1, 2))) == P(4, (1, 2, 3))
+assert S4.conj(P(4, (1, 3)), P(4, (1, 2), (3, 4))) == P(4, (1, 4), (2, 3))
 done("x.grp.products.internal-semidirect-product.18")
 
 # --- x.grp.products.internal-semidirect-product.19 (order 12) ---------------------------
@@ -511,6 +532,13 @@ assert answer["C12"][5] == {"cyclic", ("kernel", 4)} and answer["C6xC2"][5] == {
 assert len(twelve["D6"].complements([Kk for Kk in twelve["D6"].subgroups() if len(Kk) == 3][0])) == 3
 assert len(twelve["Dic3"].complements([Kk for Kk in twelve["Dic3"].subgroups() if len(Kk) == 3][0])) == 3
 assert len(A4G.complements(V)) == 4
+D6 = twelve["D6"]
+assert {Kk for Kk in D6.subgroups() if len(Kk) == 4} == {frozenset([(0, 0), (3, 0), (i, 1), (i + 3, 1)]) for i in range(3)}
+assert frozenset([(0, 0), (3, 0), (0, 1), (3, 1)]) in D6.complements(D6.gen((2, 0)))
+Dic = twelve["Dic3"]
+xx, yy = (1, 0), (0, 1)
+assert Dic.order(yy) == 4 and Dic.conj(xx, yy) == Dic.mul(Dic.mul(xx, xx), yy)
+assert {Kk for Kk in Dic.subgroups() if len(Kk) == 4} == {Dic.gen(yy), Dic.gen(Dic.mul(xx, yy)), Dic.gen(Dic.mul(Dic.mul(xx, xx), yy))}
 done("x.grp.products.internal-semidirect-product.19")
 
 # --- x.grp.products.internal-semidirect-product.20 (SL_2(F_3)) --------------------------
@@ -519,6 +547,7 @@ assert len(SL) == 24 and all(det2(g, 3) == 1 for g in SL.elts)
 assert [g for g in SL.elts if SL.order(g) == 2] == [minus]
 Qs = frozenset(g for g in SL.elts if SL.order(g) in (1, 2, 4))
 assert Qs == frozenset(Q8.elts) and SL.is_normal(Qs)
+assert m3(qj, qi) == m3(minus, qk) and det2(((0, 1), (2, 2)), 3) == 1
 x = ((0, 1), (2, 2))   # rows (0, 1) and (-1, -1)
 X = SL.gen(x)
 assert SL.order(x) == 3 and X & Qs == {I2} and SL.product_set(Qs, X) == frozenset(SL.elts)

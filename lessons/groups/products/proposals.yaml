@@ -81,6 +81,14 @@ techniques:
   - x.grp.products.infinite-products-and-direct-sums.17
   near:
   - tech.reduce-to-finitely-many
+- id: tech.average-over-the-group
+  name: Average over a finite group
+  move: Multiply (or add) an identity over every element of a finite group, then divide out the exponent |H|, which coprimality allows.
+  instances:
+  - x.grp.products.internal-semidirect-product.21
+  - grp.solvable.schur-zassenhaus
+  - grp.extensions.maschke
+  note: Only one instance in grp.products so far; recorded for the other clusters that use it.
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
@@ -95,3 +103,5 @@ notes:
 - Lesson 04 states and proves cancellation only for finite A, B, G, H; whether it holds with only G finite (Hirshon) is left unsettled in the lesson.
 - Lesson 06 writes the cross-link between grp.products.coproduct-of-abelian-groups and grp.abelian.free-abelian-group in the direction 'free-abelian-group uses coproduct-of-abelian-groups', the reverse
   of the blueprint, because the blueprint's own reason says the free abelian group's universal property is the coproduct property.
+- 'Lesson 08: the blueprint theme ''O(n) = SO(n) x| <reflection>, direct iff n odd'' is false as written (for n >= 2 the reflection subgroup is never normal); the lesson says instead that SO(n) has the
+  normal complement {+-I} exactly when n is odd.'

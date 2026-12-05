@@ -144,7 +144,7 @@ for p, n in ((2, 2), (3, 2), (5, 2), (7, 2), (2, 3), (3, 3)):
     for d in range(1, p):
         D = tuple(tuple((d if i == 0 else 1) if i == j else 0 for j in range(n)) for i in range(n))
         assert det_mod(D, p) == d
-done("grp.cosets.eg-familiar-indices")
+done("grp.cosets.eg-familiar-indices (instances; the unit is not marked script)")
 
 # --- grp.cosets.eg-lattice-index --------------------------------------------------
 # L spanned by (2, 1) and (1, 3): (x, y) in L iff y = 3x mod 5; transversal (i, 0), 0 <= i < 4
@@ -152,6 +152,8 @@ L = {(2 * a + b, a + 3 * b) for a in range(-40, 41) for b in range(-40, 41)}
 small = [(x, y) for x in range(-12, 13) for y in range(-12, 13)]
 assert all(((x, y) in L) == ((y - 3 * x) % 5 == 0) for x, y in small)
 assert sorted((-3 * i) % 5 for i in range(5)) == [0, 1, 2, 3, 4]
+assert [(0 - 3 * i) % 5 for i in range(5)] == [0, 2, 4, 1, 3]   # residues of y - 3x on (i, 0)
+assert (1 - 3 * 2) % 5 == 0 and (3 - 3 * 1) % 5 == 0            # both spanning vectors satisfy y = 3x mod 5
 assert abs(2 * 3 - 1 * 1) == 5
 done("grp.cosets.eg-lattice-index")
 
@@ -232,6 +234,8 @@ S3 = elements(SymmetricGroup(3))
 H12, H13 = gen([perm([[1, 2]], 3)], 3), gen([perm([[1, 3]], 3)], 3)
 assert len(left_cosets(S3, H13)) == 3
 assert len(left_cosets(S3, H12)) * len(left_cosets(H12, H12 & H13)) == 3 * 2
+assert H12 & H13 == {e3} and len(left_cosets(S3, H12 & H13)) == 6     # [G : H meet K] = 6
+assert len(left_cosets(H13, H12 & H13)) == 2                          # [K : H meet K] = 2, the factor lost
 done("grp.cosets.false-tower-without-containment")
 
 # --- grp.cosets.false-index-power-lands ---------------------------------------------
@@ -279,6 +283,16 @@ C4 = gen([c1234], 4)
 D4b = gen([c1234, perm([[1, 3]], 4)], 4)
 assert len(D4b) == 8 and C4 < D4b < S4
 assert sorted(len(S4) // len(M) for M in maximal_subgroups(S4, subsS4)) == [2, 3, 3, 3, 4, 4, 4, 4]
+# the left coset sigma S is the set of permutations sending 4 where sigma does; four cosets
+for sg in S4:
+    assert coset(sg, stab4) == frozenset(g for g in S4 if g(3) == sg(3))
+assert len(left_cosets(S4, stab4)) == 4
+# for j != 4 and i in {1, 2, 3}, tau = (j i) (or e) lies in S and tau sigma sends 4 to i
+for sg in S4 - stab4:
+    j = sg(3)
+    for i in range(3):
+        tau = e4 if i == j else Permutation([[i, j]], size=4)
+        assert tau in stab4 and after(tau, sg)(3) == i
 done("x.grp.cosets.index.08")
 
 # Exercise 9: D_6 on the vertices of a hexagon, r = (1 2 3 4 5 6), s = (2 6)(3 5)
@@ -341,6 +355,28 @@ for S_try in product(*[sorted(c, key=lambda p: p.array_form) for c in left_coset
     assert (len(set(hs)) == 6) == right
 done("x.grp.cosets.index.15")
 
+
+# Exercise 16 (instances only): R = R_X u R_X^-1 and <R_X> = H
+def schreier_sets(X, T, Hset):
+    def bar(g):
+        return next(t for t in T if after(t ** -1, g) in Hset)
+    RX = {after(bar(after(x, t)) ** -1, x, t) for x in X for t in T}
+    Y = list(X) + [x ** -1 for x in X]
+    R_ = {after(bar(after(y, t)) ** -1, y, t) for y in Y for t in T}
+    return RX, R_
+
+
+X16 = [perm([[1, 2]], 4), c1234]
+T16 = [e4] + [next(g for g in S4 if g(3) == j) for j in range(3)]
+RX16, R16 = schreier_sets(X16, T16, stab4)
+assert R16 == RX16 | {x ** -1 for x in RX16} and gen(RX16, 4) == stab4 == gen(R16, 4)
+assert len(RX16) <= len(T16) * len(X16)
+# G = Z, X = {1}, H = 2Z, T = {0, 1}, additively
+bar_z = lambda g: g % 2
+RX_z = {-bar_z(1 + t) + 1 + t for t in (0, 1)}
+R_z = {-bar_z(y + t) + y + t for y in (1, -1) for t in (0, 1)}
+assert R_z == {-2, 0, 2} and RX_z == {0, 2}
+done("x.grp.cosets.index.16 (instances only)")
 
 # Exercise 17: subgroups of index 2 in (Z/2)^n number 2^n - 1; index p in (Z/p)^n: (p^n - 1)/(p - 1)
 def count_index_subgroups(p, n):

@@ -18,6 +18,30 @@ assumes:
     reason: "The witness for several subgroups in S_3 × S_3 and Exercise 2 compute the sizes of product sets HK of finite subgroups as |H||K| / |H ∩ K|."
   - id: grp.cosets.lagrange
     reason: "Exercise 4(b) and the witness in S_3 × S_3 turn indices in a finite group into quotients of orders, and the witness uses that a set of 24 elements is not a subgroup of a group of order 36."
+  - id: grp.foundations.lattice-of-z
+    reason: "The example on lcm and gcd in Z, the pair at the start and Exercises 1, 9 and 13(c) use mZ ∩ nZ = lcm(m, n)Z and mZ + nZ = gcd(m, n)Z."
+  - id: grp.products.direct-product
+    reason: "The witness to the false statement on pairwise products lives in S_3 × S_3, with entrywise multiplication."
+  - id: grp.cosets.product-is-subgroup
+    reason: "Exercise 12(b) only: if AB = BA then AB is a subgroup."
+  - id: grp.cosets.normal-subgroup
+    reason: "Exercises 10(b), 12(b), 14 and 16(b) only, from a later lesson of this cluster: they use or prove that a subgroup N satisfies xNx^{-1} = N for every x. The statements and proofs of this lesson do not use normal subgroups."
+  - id: grp.cosets.subgroup-times-normal
+    reason: "Exercise 12(b) only, from a later lesson of this cluster: the product of a subgroup with a normal subgroup is a subgroup."
+  - id: grp.cosets.index-two-normal
+    reason: "Exercise 10(b) only, from a later lesson of this cluster: a subgroup of index 2 is normal."
+  - id: grp.cosets.index-two-contains-squares
+    reason: "Exercise 10(b) only, from a later lesson of this cluster: a subgroup of index 2 contains the square of every element."
+  - id: grp.cosets.quotient-group
+    reason: "Exercise 10(b) only, from a later lesson of this cluster: the cosets of a normal subgroup form a group."
+  - id: grp.cosets.conjugate-subgroup
+    reason: "Exercises 14 and 16(b) only, from a later lesson of this cluster: a conjugate of a subgroup is a subgroup of the same index."
+  - id: grp.cosets.conjugation-preserves-structure
+    reason: "Exercise 14 only, from a later lesson of this cluster: conjugation by x is a bijection of G that respects products."
+  - id: grp.cosets.power-lands-in-finite-index
+    reason: "Exercise 15 only: some multiple ky with 1 ≤ k ≤ n lies in a subgroup of index n."
+  - id: grp.actions.coset-action
+    reason: "Exercise 16(a) only, from another cluster: left multiplication permutes the left cosets of a subgroup."
 techniques: [tech.bound-the-index-of-an-intersection, tech.turn-coset-equality-into-membership, tech.check-well-definedness, tech.compare-sizes-to-force-equality, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.combine-all-conjugates, tech.act-on-cosets, tech.pin-down-a-map-by-generator-images]
 connections:
   - from: grp.cosets.poincare
@@ -46,7 +70,7 @@ connections:
     reason: "Divisibility holds when HK is a subgroup and fails for two subgroups of order 2 in S_3, whose product set has 4 elements."
 checks:
   scripts: [checks/poincare.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 19, open: 0, note: "two rounds. Round 1 examined every unit: 15 objections (3 gap, 3 unclear, 9 nit), all fixed. A second attack ran on the units changed in round 1 and those with gap objections: 4 objections (1 gap, 2 unclear, 1 nit), all fixed; no error of mathematics found in either round"}
 ---
 
 # Intersections of subgroups of finite index
@@ -55,7 +79,7 @@ Throughout, $G$ is a group with identity $e$, and $H$ and $K$ are subgroups of $
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.cosets.pair-4z-6z-and-3z-4z check=script -->
+<!-- unit: kind=pair id=grp.cosets.pair-4z-6z-and-3z-4z check=attacked,script -->
 **Two pairs of subgroups of $\mathbb{Z}$.**
 
 *Case 1: $H = 4\mathbb{Z}$ and $K = 6\mathbb{Z}$.* An integer lies in both exactly when it is a multiple of $12$, so $H \cap K = 12\mathbb{Z}$, with $12$ cosets. Send the coset $r + 12\mathbb{Z}$ to the pair of cosets $(r + 4\mathbb{Z},\ r + 6\mathbb{Z})$; write the pair as (remainder mod $4$, remainder mod $6$).
@@ -87,7 +111,7 @@ Which pairs are hit is a question about two cosets meeting. The pair $(a + H,\ b
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.cosets.intersection-of-cosets check=none -->
+<!-- unit: kind=theorem id=grp.cosets.intersection-of-cosets check=attacked -->
 **Proposition (intersections of cosets).** Let $a, b \in G$.
 
 1. $a(H \cap K) = aH \cap aK$.
@@ -96,35 +120,35 @@ Which pairs are hit is a question about two cosets meeting. The pair $(a + H,\ b
 
 Part 2 says that a congruence modulo $H$ and a congruence modulo $K$ together amount to one congruence modulo $H \cap K$. Part 3 says that a pair of such congruences, $x \in aH$ and $x \in bK$, has either no solution or a whole coset of $H \cap K$ of solutions.
 
-<!-- unit: kind=theorem id=grp.cosets.index-of-intersection check=none -->
+<!-- unit: kind=theorem id=grp.cosets.index-of-intersection check=attacked -->
 **Theorem (the index of $H \cap K$ in $H$).** The rule $h(H \cap K) \mapsto hK$, for $h \in H$, is a well-defined injective map from $H/(H \cap K)$ to $G/K$. Its image is the set of left cosets of $K$ contained in the product set $HK$. Consequently:
 
 1. $[H : H \cap K] \le [G : K]$, in the sense that there is an injection from the first set of cosets into the second. No finiteness is needed.
 2. If $[G:K]$ is finite, then $[H : H \cap K]$ is finite, and $[H : H \cap K] = [G:K]$ if and only if $HK = G$.
 
-<!-- unit: kind=theorem id=grp.cosets.poincare check=none -->
+<!-- unit: kind=theorem id=grp.cosets.poincare check=attacked -->
 **Theorem (Poincaré's inequality).** If $[G:H]$ and $[G:K]$ are finite, then
 
 $$[G : H \cap K] \le [G:H]\,[G:K] .$$
 
 In particular $H \cap K$ has finite index, and the intersection of finitely many subgroups of finite index has finite index.
 
-<!-- unit: kind=theorem id=grp.cosets.index-of-intersection-equality check=none -->
+<!-- unit: kind=theorem id=grp.cosets.index-of-intersection-equality check=attacked -->
 **Theorem (when the bound is attained).** Let $[G:H]$ and $[G:K]$ be finite. Then
 
 $$[G : H \cap K] = [G:H]\,[G:K] \iff HK = G \iff KH = G .$$
 
-<!-- unit: kind=theorem id=grp.cosets.index-of-intersection-divides check=none -->
+<!-- unit: kind=theorem id=grp.cosets.index-of-intersection-divides check=attacked -->
 **Theorem (divisibility when $HK$ is a subgroup).** Let $[G:H]$ and $[G:K]$ be finite, and suppose that the product set $HK$ is a subgroup of $G$. Then $[G : HK]$ is finite and
 
 $$[G:H]\,[G:K] = [G : H \cap K]\,[G : HK] .$$
 
 In particular $[G : H \cap K]$ divides $[G:H][G:K]$. In $\mathbb{Z}$, with $H = m\mathbb{Z}$ and $K = n\mathbb{Z}$, this is the identity $mn = \mathrm{lcm}(m, n) \cdot \gcd(m, n)$ (see [[grp.cosets.eg-lcm-and-gcd-in-z]]).
 
-<!-- unit: kind=theorem id=grp.cosets.coprime-indices check=none -->
+<!-- unit: kind=theorem id=grp.cosets.coprime-indices check=attacked -->
 **Theorem (coprime indices).** If $[G:H] = m$ and $[G:K] = n$ are finite and $\gcd(m, n) = 1$, then $[G : H \cap K] = mn$ and $G = HK = KH$.
 
-<!-- unit: kind=theorem id=grp.cosets.poincare-several-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.cosets.poincare-several-subgroups check=attacked -->
 **Theorem (several subgroups).** Let $H_1, \dots, H_r$ be subgroups of finite index in $G$, and let $D = H_1 \cap \dots \cap H_r$. The rule
 
 $$gD \mapsto (gH_1, \dots, gH_r)$$
@@ -137,7 +161,7 @@ with equality if and only if the map is onto, that is, if and only if for every 
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.cosets.intersection-of-cosets.proof-translate-a-common-point of=grp.cosets.intersection-of-cosets check=none -->
+<!-- unit: kind=proof id=grp.cosets.intersection-of-cosets.proof-translate-a-common-point of=grp.cosets.intersection-of-cosets check=attacked -->
 **Proof of the proposition on intersections of cosets.**
 
 *Idea.* Membership of a coset is membership of the subgroup after translating back; and two cosets with a common point can both be renamed by that point.
@@ -151,7 +175,7 @@ with equality if and only if the map is onto, that is, if and only if for every 
 *Uses.* [[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.foundations.intersection-of-subgroups]].
 *Packaging.* Direct; chains of equivalences.
 
-<!-- unit: kind=proof id=grp.cosets.index-of-intersection.proof-inject-cosets of=grp.cosets.index-of-intersection check=none -->
+<!-- unit: kind=proof id=grp.cosets.index-of-intersection.proof-inject-cosets of=grp.cosets.index-of-intersection check=attacked -->
 **Proof of the theorem on $[H : H \cap K]$.**
 
 *Idea.* For two elements of $H$, being congruent modulo $K$ is the same as being congruent modulo $H \cap K$, because the element that measures the difference already lies in $H$.
@@ -171,7 +195,7 @@ The middle step holds because $h^{-1} h'$ lies in $H$ in any case, so it lies in
 *Uses.* [[grp.cosets.coset-equality]].
 *Packaging.* Direct: an explicit injection, then a count.
 
-<!-- unit: kind=proof id=grp.cosets.poincare.proof-tower-then-inject of=grp.cosets.poincare check=none -->
+<!-- unit: kind=proof id=grp.cosets.poincare.proof-tower-then-inject of=grp.cosets.poincare check=attacked -->
 **Proof A of Poincaré's inequality: the tower law, then the cosets inside $H$.**
 
 *Idea.* Pass from $G$ down to $H$ and then from $H$ down to $H \cap K$. The first step costs $[G:H]$; the second costs the number of cosets of $H \cap K$ inside $H$, which is at most the number of cosets of $K$ in $G$.
@@ -185,7 +209,7 @@ So $[G : H \cap K]$ is finite. For finitely many subgroups $H_1, \dots, H_r$ of 
 *Uses.* [[grp.cosets.index-of-intersection]], [[grp.cosets.index-multiplicative]].
 *Packaging.* Direct; the last sentence is an induction on the number of subgroups.
 
-<!-- unit: kind=proof id=grp.cosets.poincare.proof-inject-into-pairs-of-cosets of=grp.cosets.poincare check=none -->
+<!-- unit: kind=proof id=grp.cosets.poincare.proof-inject-into-pairs-of-cosets of=grp.cosets.poincare check=attacked -->
 **Proof B of Poincaré's inequality: a coset of $H \cap K$ is fixed by a pair of cosets.**
 
 *Idea.* Send each coset of $H \cap K$ to the coset of $H$ and the coset of $K$ that contain it. Different cosets go to different pairs, so there are at most as many cosets of $H \cap K$ as pairs.
@@ -200,7 +224,7 @@ Define $\psi$ from $G/(H \cap K)$ to the set of pairs $G/H \times G/K$ by $\psi(
 - Proof A needs the tower law. In return it says exactly how much is lost: $[G:H][G:K] - [G : H \cap K] = [G:H]\,([G:K] - [H : H \cap K])$, which is $[G:H]$ times the number of cosets of $K$ not contained in $HK$. The equality criterion and the divisibility theorem fall out of it (Proof A of [[grp.cosets.index-of-intersection-equality]], and [[grp.cosets.index-of-intersection-divides.proof-two-towers]]).
 - Proof B needs nothing beyond the description of cosets of $H \cap K$. It treats $H$ and $K$ alike, it gives an injection with no finiteness assumed at all, and it carries over at once to any finite number of subgroups. Its image is the set of pairs of congruences that have a common solution, which is what the equality criterion is about (Proof B of [[grp.cosets.index-of-intersection-equality]]). It is the move recorded as [[tech.bound-the-index-of-an-intersection]].
 
-<!-- unit: kind=proof id=grp.cosets.index-of-intersection-equality.proof-tower of=grp.cosets.index-of-intersection-equality check=none -->
+<!-- unit: kind=proof id=grp.cosets.index-of-intersection-equality.proof-tower of=grp.cosets.index-of-intersection-equality check=attacked -->
 **Proof A of the equality criterion: compare the second factor of the tower.**
 
 *Idea.* In Proof A of Poincaré's inequality the only loss is in the second factor, and that factor is compared with $[G:K]$ by a theorem that also says when the two are equal.
@@ -212,7 +236,7 @@ For the second equivalence: the set of inverses of the elements of $HK$ is $KH$,
 *Uses.* [[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].
 *Packaging.* Direct; a chain of equivalences.
 
-<!-- unit: kind=proof id=grp.cosets.index-of-intersection-equality.proof-onto-pairs of=grp.cosets.index-of-intersection-equality check=none -->
+<!-- unit: kind=proof id=grp.cosets.index-of-intersection-equality.proof-onto-pairs of=grp.cosets.index-of-intersection-equality check=attacked -->
 **Proof B of the equality criterion: every pair of congruences has a solution.**
 
 *Idea.* The injection $\psi$ of Proof B of Poincaré's inequality is a bijection exactly when every coset of $H$ meets every coset of $K$; and when two cosets meet is known.
@@ -224,9 +248,9 @@ The pair $(aH, bK)$ is in the image if and only if some $g$ has $gH = aH$ and $g
 *Uses.* [[grp.cosets.poincare]] (Proof B), [[grp.cosets.intersection-of-cosets]].
 *Packaging.* Direct.
 
-**Comparing the two proofs of the equality criterion.** Proof A finds the condition inside $H$: the cosets of $K$ that $H$ reaches must be all of them. Proof B finds it in the pairs: every congruence modulo $H$ must be compatible with every congruence modulo $K$. Proof A extends to a divisibility statement when the bound is not attained; Proof B extends to any number of subgroups, where it gives the criterion of [[grp.cosets.poincare-several-subgroups]] and so is the source of the conditions in Exercises 11 and 13. In $\mathbb{Z}$, Proof B is the familiar statement that two congruences $x \equiv a \pmod m$ and $x \equiv b \pmod n$ can always be solved together exactly when $\gcd(m, n) = 1$.
+**Comparing the two proofs of the equality criterion.** Proof A finds the condition inside $H$: the cosets of $K$ that $H$ reaches must be all of them. Proof B finds it in the pairs: every congruence modulo $H$ must be compatible with every congruence modulo $K$. Proof A extends, when $HK$ is a subgroup, to the divisibility theorem [[grp.cosets.index-of-intersection-divides]], which says by how much the bound fails; when $HK$ is not a subgroup there is no such divisibility ([[grp.cosets.false-index-of-intersection-divides-product]]). Proof B extends to any number of subgroups, where it becomes the tuple map of Proof A of [[grp.cosets.poincare-several-subgroups]] and so is the source of the symmetric condition in Exercise 13(a); the ordered condition of Exercise 11 comes from the route of Proof A of the equality criterion, applied twice, which is the induction proof (Proof B) of [[grp.cosets.poincare-several-subgroups]] followed through for equality. The labels A and B are local to each theorem: the tuple-map proof is Proof B here and Proof A there. In $\mathbb{Z}$, Proof B is the familiar statement that two congruences $x \equiv a \pmod m$ and $x \equiv b \pmod n$ can always be solved together exactly when $\gcd(m, n) = 1$.
 
-<!-- unit: kind=proof id=grp.cosets.index-of-intersection-divides.proof-two-towers of=grp.cosets.index-of-intersection-divides check=none -->
+<!-- unit: kind=proof id=grp.cosets.index-of-intersection-divides.proof-two-towers of=grp.cosets.index-of-intersection-divides check=attacked -->
 **Proof of the divisibility theorem: two towers through $HK$.**
 
 *Idea.* When $HK$ is a subgroup, the number of cosets of $K$ inside $HK$ is an index, $[HK : K]$, and it appears in a tower from $K$ up to $G$ as well as in the tower from $H \cap K$ up to $G$.
@@ -248,7 +272,7 @@ So $[G : H \cap K]$ divides $[G:H][G:K]$, with quotient $[G : HK]$. $\blacksquar
 
 The hypothesis that $HK$ is a subgroup is used once, to give the number of cosets of $K$ inside $HK$ a place in a tower. Without it the number $[G:H][G:K] / [G : H \cap K] = [G:K] / [H : H \cap K]$ need not be a whole number: see [[grp.cosets.false-index-of-intersection-divides-product]].
 
-<!-- unit: kind=proof id=grp.cosets.coprime-indices.proof-both-indices-divide of=grp.cosets.coprime-indices check=none -->
+<!-- unit: kind=proof id=grp.cosets.coprime-indices.proof-both-indices-divide of=grp.cosets.coprime-indices check=attacked -->
 **Proof of the theorem on coprime indices.**
 
 *Idea.* The index of $H \cap K$ is a multiple of $m$ and of $n$, so of $mn$, and it is at most $mn$.
@@ -258,9 +282,9 @@ By Poincaré's inequality ([[grp.cosets.poincare]]), $N = [G : H \cap K]$ is fin
 *Uses.* [[grp.cosets.poincare]], [[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection-equality]].
 *Packaging.* Direct: a number squeezed between a divisibility from below and a bound from above.
 
-A variant counts inside $H$ instead: with $t = [H : H \cap K]$, the number $mt$ is a multiple of $n$, so $n$ divides $t$, while $t \le n$ by [[grp.cosets.index-of-intersection]]; so $t = n$ and $HK = G$. It is the same idea in a different order, not a second idea. No proof by a different idea is known to the writer of this lesson.
+A variant counts inside $H$ instead: with $t = [H : H \cap K]$, the number $mt$ is a multiple of $n$, since $mt = [G : H \cap K] = n\,[K : H \cap K]$ by the two towers, so $n$ divides $t$, while $t \le n$ by [[grp.cosets.index-of-intersection]]; so $t = n$ and $HK = G$. It is the same idea in a different order, not a second idea. No proof by a different idea is known to the writer of this lesson.
 
-<!-- unit: kind=proof id=grp.cosets.poincare-several-subgroups.proof-inject-into-tuples of=grp.cosets.poincare-several-subgroups check=none -->
+<!-- unit: kind=proof id=grp.cosets.poincare-several-subgroups.proof-inject-into-tuples of=grp.cosets.poincare-several-subgroups check=attacked -->
 **Proof A of the theorem on several subgroups: tuples of cosets.**
 
 *Idea.* Proof B of Poincaré's inequality, with $r$ subgroups in place of two.
@@ -270,7 +294,7 @@ Let $g, g' \in G$. By [[grp.cosets.coset-equality]], $gD = g'D$ if and only if $
 *Uses.* [[grp.cosets.coset-equality]].
 *Packaging.* Direct: an explicit injection.
 
-<!-- unit: kind=proof id=grp.cosets.poincare-several-subgroups.proof-induct-on-the-number of=grp.cosets.poincare-several-subgroups check=none -->
+<!-- unit: kind=proof id=grp.cosets.poincare-several-subgroups.proof-induct-on-the-number of=grp.cosets.poincare-several-subgroups check=attacked -->
 **Proof B of the bound for several subgroups: induction on $r$.**
 
 *Idea.* Add one subgroup at a time and use the case of two subgroups at each step.
@@ -284,14 +308,14 @@ The case $r = 1$ is an equality. For $r \ge 2$ put $D' = H_1 \cap \dots \cap H_{
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.cosets.eg-lcm-and-gcd-in-z check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-lcm-and-gcd-in-z check=attacked,script -->
 **Example (subgroups of $\mathbb{Z}$).** For positive integers $m$ and $n$, $m\mathbb{Z} \cap n\mathbb{Z} = \mathrm{lcm}(m, n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]). So
 
 $$[\mathbb{Z} : m\mathbb{Z} \cap n\mathbb{Z}] = \mathrm{lcm}(m, n) \le mn ,$$
 
 with equality exactly when $\gcd(m, n) = 1$, that is, exactly when $m\mathbb{Z} + n\mathbb{Z} = \mathbb{Z}$, as [[grp.cosets.index-of-intersection-equality]] predicts. In an abelian group every product set of two subgroups is a subgroup, so [[grp.cosets.index-of-intersection-divides]] applies to every pair and reads $mn = \mathrm{lcm}(m, n) \cdot \gcd(m, n)$. For $m = 4$ and $n = 6$: $24 = 12 \times 2$.
 
-<!-- unit: kind=example id=grp.cosets.eg-s4-dihedral-meets-others check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-s4-dihedral-meets-others check=attacked,script -->
 **Example (a dihedral subgroup of $S_4$ and two others).** Let $D$ be the subgroup of $S_4$ generated by $(1\,2\,3\,4)$ and $(1\,3)$: the eight symmetries of a square with corners $1, 2, 3, 4$ in order,
 
 $$D = \lbrace e,\ (1\,2\,3\,4),\ (1\,3)(2\,4),\ (1\,4\,3\,2),\ (1\,3),\ (2\,4),\ (1\,2)(3\,4),\ (1\,4)(2\,3) \rbrace ,$$
@@ -303,10 +327,10 @@ of index $3$.
 
 In both cases the indices are coprime and the bound is attained, as [[grp.cosets.coprime-indices]] says it must be, and so $S_4 = D A_4 = D T$.
 
-<!-- unit: kind=example id=grp.cosets.eg-simultaneous-congruences check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-simultaneous-congruences check=attacked,script -->
 **Example (simultaneous congruences).** The integers $x$ with $x \equiv 1 \pmod 4$ and $x \equiv 3 \pmod 6$ form the set $(1 + 4\mathbb{Z}) \cap (3 + 6\mathbb{Z})$. By Part 3 of [[grp.cosets.intersection-of-cosets]] it is non-empty, since $3 - 1 = 2 \in 4\mathbb{Z} + 6\mathbb{Z} = 2\mathbb{Z}$, and it is a single coset of $4\mathbb{Z} \cap 6\mathbb{Z} = 12\mathbb{Z}$. The number $9$ lies in it ($9 = 1 + 8 = 3 + 6$), so the solutions are exactly $9 + 12\mathbb{Z}$. By contrast, $x \equiv 1 \pmod 4$ and $x \equiv 2 \pmod 6$ have no common solution, since $2 - 1 = 1 \notin 2\mathbb{Z}$: the first forces $x$ odd and the second forces $x$ even.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-index-of-intersection-is-product check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-index-of-intersection-is-product check=attacked,script -->
 **False: "$[G : H \cap K] = [G:H][G:K]$ for any two subgroups of finite index."**
 
 *Why it is tempting.* It holds whenever the indices are coprime, and the first examples one meets in $\mathbb{Z}$ often have coprime indices.
@@ -315,8 +339,8 @@ In both cases the indices are coprime and the bound is attained, as [[grp.cosets
 
 *Where the argument fails.* The argument behind it counts pairs of cosets, and the map $\psi$ of Proof B of [[grp.cosets.poincare]] is injective but need not be onto. By [[grp.cosets.index-of-intersection-equality]] it is onto exactly when $HK = G$; here $H + K = H \ne \mathbb{Z}$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-index-of-intersection-is-lcm check=script -->
-**False: "$[G : H \cap K] = \mathrm{lcm}([G:H], [G:K])$."**
+<!-- unit: kind=false-statement id=grp.cosets.false-index-of-intersection-is-lcm check=attacked,script -->
+**False: "$[G : H \cap K] = \mathrm{lcm}([G:H], [G:K])$ for any two subgroups of finite index."**
 
 *Why it is tempting.* It is exactly right in $\mathbb{Z}$ ([[grp.cosets.eg-lcm-and-gcd-in-z]]), and the left side is always a multiple of the right side, because both $[G:H]$ and $[G:K]$ divide $[G : H \cap K]$ by the tower law.
 
@@ -324,8 +348,8 @@ In both cases the indices are coprime and the bound is attained, as [[grp.cosets
 
 *Where the argument fails.* In $\mathbb{Z}$ the least common multiple comes out of the divisibility theorem [[grp.cosets.index-of-intersection-divides]]: $[\mathbb{Z} : m\mathbb{Z} \cap n\mathbb{Z}] = mn / [\mathbb{Z} : m\mathbb{Z} + n\mathbb{Z}]$, and $[\mathbb{Z} : m\mathbb{Z} + n\mathbb{Z}] = \gcd(m, n)$. That theorem needs $HK$ to be a subgroup, and here $HK = \lbrace e, (1\,2), (1\,3), (1\,2)(1\,3) \rbrace$ has four elements, so it is not a subgroup of a group of order $6$. Even where $HK$ is a subgroup, $[G : HK]$ need not be $\gcd([G:H], [G:K])$: in $V_4$ with two different subgroups of order $2$, $HK = V_4$ and $[V_4 : H \cap K] = 4 \ne \mathrm{lcm}(2, 2)$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-index-of-intersection-divides-product check=script -->
-**False: "$[G : H \cap K]$ divides $[G:H][G:K]$."**
+<!-- unit: kind=false-statement id=grp.cosets.false-index-of-intersection-divides-product check=attacked,script -->
+**False: "$[G : H \cap K]$ divides $[G:H][G:K]$ for any two subgroups of finite index."**
 
 *Why it is tempting.* It holds in every abelian group, and whenever $HK$ is a subgroup ([[grp.cosets.index-of-intersection-divides]]); and indices of subgroups usually divide things.
 
@@ -333,16 +357,16 @@ In both cases the indices are coprime and the bound is attained, as [[grp.cosets
 
 *Where the argument fails.* The proof of [[grp.cosets.index-of-intersection-divides]] turns $[H : H \cap K]$, the number of cosets of $K$ inside $HK$, into the index $[HK : K]$ of a subgroup, and divides $[G:K]$ by it. Here $HK$ is a set of $4$ elements made of $2$ cosets of $K$, and $2$ does not divide $[S_3 : K] = 3$. Exercise 7 is this argument, with the wrong step to be found.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-infinite-intersection-finite-index check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-infinite-intersection-finite-index check=attacked,script -->
 **False: "the intersection of any family of subgroups of finite index has finite index."**
 
 *Why it is tempting.* It holds for every finite family, by [[grp.cosets.poincare]], and the proof seems to have nothing to do with the number of subgroups.
 
 *Witness.* In $\mathbb{Z}$, every $n\mathbb{Z}$ with $n \ge 1$ has finite index $n$, and the only integer divisible by every $n \ge 1$ is $0$ (a non-zero $x$ is not divisible by $|x| + 1$). So the intersection is $\lbrace 0 \rbrace$, of infinite index.
 
-*Where the argument fails.* The induction of Proof A reaches every finite number of subgroups and no further. In Proof B the bound is a product of indices, and a product of infinitely many indices greater than $1$ is not finite.
+*Where the argument fails.* The induction at the end of Proof A of [[grp.cosets.poincare]] (and Proof B of [[grp.cosets.poincare-several-subgroups]]) reaches every finite number of subgroups and no further. In the tuple map of Proof A of [[grp.cosets.poincare-several-subgroups]] the target becomes a product of infinitely many sets of cosets, infinitely many of which have more than one element; that product is an infinite set, so the injection into it bounds nothing.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-equality-criterion-infinite-index check=none -->
+<!-- unit: kind=false-statement id=grp.cosets.false-equality-criterion-infinite-index check=attacked -->
 **False: "if $[G : H \cap K] = [G:H][G:K]$ as cardinals, then $HK = G$" (the hypothesis that the indices are finite, dropped).**
 
 *Why it is tempting.* The equality criterion mentions no finiteness in its conclusion, and Proof B of Poincaré's inequality gives an injection with no finiteness at all.
@@ -351,7 +375,7 @@ In both cases the indices are coprime and the bound is attained, as [[grp.cosets
 
 *Where the argument fails.* Both proofs of [[grp.cosets.index-of-intersection-equality]] use that an injective map between two finite sets of the same size is onto. For infinite sets this fails: here $\psi$ is the map $n \mapsto (n, n)$ from $\mathbb{Z}$ to $\mathbb{Z} \times \mathbb{Z}$, injective, between sets of the same cardinality, and not onto.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-converse-of-coprime-indices check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-converse-of-coprime-indices check=attacked,script -->
 **False: "if $G = HK$ with $[G:H]$ and $[G:K]$ finite, then $[G:H]$ and $[G:K]$ are coprime."**
 
 *Why it is tempting.* It is the converse of [[grp.cosets.coprime-indices]], and in $\mathbb{Z}$ it is true: $m\mathbb{Z} + n\mathbb{Z} = \mathbb{Z}$ exactly when $\gcd(m, n) = 1$.
@@ -360,7 +384,7 @@ In both cases the indices are coprime and the bound is attained, as [[grp.cosets
 
 *Where the argument fails.* Coprimality was used only to force $[G : H \cap K]$ up to $[G:H][G:K]$. The equality can hold for other reasons, here because $H \cap K$ is trivial and $|H||K| = |G|$. In $\mathbb{Z}$ the converse holds because $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$, a fact about $\mathbb{Z}$ and not about indices.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-pairwise-products-give-three-subgroup-divisibility check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-pairwise-products-give-three-subgroup-divisibility check=attacked,script -->
 **False: "if $A$, $B$, $C$ have finite index and the three product sets $AB$, $BC$, $CA$ are subgroups, then $[G : A \cap B \cap C]$ divides $[G:A][G:B][G:C]$."**
 
 *Why it is tempting.* For two subgroups, $HK$ being a subgroup is exactly what gives divisibility, so it is natural to ask the same of each pair.
@@ -375,7 +399,7 @@ of orders $12$, $6$, $12$ and indices $3$, $6$, $3$. Then $A \cap B = \lbrace (e
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** (a) Find $[\mathbb{Z} : 6\mathbb{Z} \cap 10\mathbb{Z}]$ and $[\mathbb{Z} : 6\mathbb{Z} \cap 35\mathbb{Z}]$, compare each with the product of the two indices, and find $6\mathbb{Z} + 10\mathbb{Z}$ and $6\mathbb{Z} + 35\mathbb{Z}$.
 
 (b) A group $G$ of order $30$ has a subgroup $H$ of order $10$ and a subgroup $K$ of order $6$. Find $|H \cap K|$ and the number of elements of the product set $HK$.
@@ -395,7 +419,7 @@ of orders $12$, $6$, $12$ and indices $3$, $6$, $3$. Then $A \cap B = \lbrace (e
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** In $S_4$ let $T$ be the stabiliser of the point $4$ (the six permutations of $1, 2, 3$), $R$ the subgroup generated by $(1\,2\,3\,4)$, $D$ the subgroup generated by $(1\,2\,3\,4)$ and $(1\,3)$, and $D'$ the subgroup generated by $(1\,2\,4\,3)$ and $(1\,4)$. For each of the pairs
 
 (a) $A_4$ and $T$, (b) $R$ and $T$, (c) $D$ and $D'$, (d) $R$ and $A_4$,
@@ -432,7 +456,7 @@ In (a), (b) and (d) the bound is attained, so the product set is $S_4$ by [[grp.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** In $G = \mathbb{Z} \times \mathbb{Z}$ under addition let
 
 $$H = \lbrace (x, y) : x \text{ even} \rbrace, \qquad K = \lbrace (x, y) : y \text{ even} \rbrace, \qquad L = \lbrace (x, y) : x + y \text{ even} \rbrace .$$
@@ -446,7 +470,7 @@ $$H = \lbrace (x, y) : x \text{ even} \rbrace, \qquad K = \lbrace (x, y) : y \te
 
 **Answer.** (a) $2$, $2$, $2$; $4$, $4$, $4$; and $4$. (b) For each of the three intersections of two subgroups, and not for the intersection of all three ($4 < 8$). (c) $L$.
 
-(a) Each of $H$, $K$, $L$ is defined by the parity of one integer-valued expression that respects addition, so it has two cosets: the elements where the expression is even and those where it is odd. Let $E = \lbrace (x, y) : x, y \text{ both even} \rbrace$. Then $H \cap K = E$ by definition; $H \cap L = E$, because if $x$ and $x + y$ are even then so is $y$; and $K \cap L = E$ in the same way. The cosets of $E$ are determined by the parities of $x$ and $y$, so there are four: $E$, $(1, 0) + E$, $(0, 1) + E$, $(1, 1) + E$. Finally $H \cap K \cap L = E \cap L = E$, since $E \subseteq L$; its index is $4$.
+(a) Each of $H$, $K$, $L$ is defined by the parity of one integer-valued expression ($x$, $y$, $x + y$) that respects addition and takes an odd value somewhere (at $(1, 0)$, $(0, 1)$, $(1, 0)$ respectively), so it has two cosets: the elements where the expression is even and those where it is odd. Let $E = \lbrace (x, y) : x, y \text{ both even} \rbrace$. Then $H \cap K = E$ by definition; $H \cap L = E$, because if $x$ and $x + y$ are even then so is $y$; and $K \cap L = E$ in the same way. The cosets of $E$ are determined by the parities of $x$ and $y$, so there are four: $E$, $(1, 0) + E$, $(0, 1) + E$, $(1, 1) + E$. Finally $H \cap K \cap L = E \cap L = E$, since $E \subseteq L$; its index is $4$.
 
 (b) Each pairwise intersection has index $4 = 2 \times 2$; the triple intersection has index $4 < 2 \times 2 \times 2$.
 
@@ -460,7 +484,7 @@ By the equality criterion, each pairwise sum is all of $G$; for example $(1, 0) 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** True or false? Throughout, $H$ and $K$ are subgroups of $G$. Give a proof or a witness for each.
 
 (a) If $[G:H]$ and $[G:K]$ are finite, then $[G : H \cap K]$ is a multiple of $\mathrm{lcm}([G:H], [G:K])$.
@@ -483,11 +507,11 @@ By the equality criterion, each pairwise sum is all of $G$; for example $(1, 0) 
 
 **Techniques.** [[tech.bound-the-index-of-an-intersection]], in (d), together with the lower bound from (a).
 
-**Where else.** Statement (c) is used in Exercise 15; statement (b) is [[grp.cosets.intersection-lower-bound]]; the squeeze in (d) is the proof of [[grp.cosets.coprime-indices]].
+**Where else.** The argument of (c), through [[grp.cosets.index-of-intersection]], reappears in Exercise 15; statement (b) is [[grp.cosets.intersection-lower-bound]]; the squeeze in (d) is the proof of [[grp.cosets.coprime-indices]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.05 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.05 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 5.** For each line, find a group $G$ and subgroups $H$ and $K$ with the stated indices, or show that none exist.
 
 | | $[G:H]$ | $[G:K]$ | $[G : H \cap K]$ |
@@ -524,26 +548,26 @@ So the index of the intersection of two subgroups of index $3$ can be $3$, $6$ o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** Put the lines in order to prove: *if $[G:H] = m$ and $[G:K] = n$ are finite and coprime, then $G = HK$.* Two lines do not belong.
 
-- **A.** By the tower law for $H \cap K \le H \le G$, $[G : H \cap K] = m\,[H : H \cap K]$, so $m$ divides $[G : H \cap K]$.
+- **A.** By Poincaré's inequality $[G : H \cap K]$ is finite, and by the tower law for $H \cap K \le H \le G$ it equals $m\,[H : H \cap K]$; so $m$ divides $[G : H \cap K]$.
 - **B.** In the same way, from the chain through $K$ in place of $H$, $n$ divides $[G : H \cap K]$.
 - **C.** Let $H$ and $K$ be subgroups of $G$ with $[G:H] = m$ and $[G:K] = n$ finite and $\gcd(m, n) = 1$.
 - **D.** Since $m$ and $n$ are coprime and both divide $[G : H \cap K]$, so does $mn$.
 - **E.** By Poincaré's inequality $[G : H \cap K] \le mn$, so the positive multiple $[G : H \cap K]$ of $mn$ equals $mn$.
 - **F.** By the equality criterion, $[G : H \cap K] = [G:H][G:K]$ gives $G = HK$.
 - **X.** Since $m$ and $n$ are coprime, $H \cap K = \lbrace e \rbrace$.
-- **Y.** By Lagrange's theorem, $|G| = m|H|$, so $mn$ divides $|G|$.
+- **Y.** By Lagrange's theorem $m$ and $n$ divide $|G|$, so $mn$ divides $|G|$.
 
 <details>
 <summary>Solution</summary>
 
 **Answer.** C, A, B, D, E, F. Lines X and Y do not belong.
 
-C introduces the objects. A and B give the two divisibilities; B refers back to A, so it comes after it. D combines them, which needs both. E needs the divisibility from D and the bound. F applies the equality criterion to the equality from E.
+C introduces the objects. A and B give the two divisibilities; A first makes sure that $[G : H \cap K]$ is a finite number, so that dividing it has a meaning, and B refers back to A, so it comes after it. D combines them, which needs both. E needs the divisibility from D and the bound. F applies the equality criterion to the equality from E.
 
-X is false: in $S_4$, the subgroups $D$ of order $8$ and $A_4$ of order $12$ have coprime indices $3$ and $2$ and meet in $V_4$ ([[grp.cosets.eg-s4-dihedral-meets-others]]). Y assumes $G$ finite, which the statement does not, and the proof has no use for $|G|$.
+X is false: in $S_4$, the subgroups $D$ of order $8$ and $A_4$ of order $12$ have coprime indices $3$ and $2$ and meet in $V_4$ ([[grp.cosets.eg-s4-dihedral-meets-others]]). Y is a correct deduction when $G$ is finite, but it assumes $G$ finite, which the statement does not, and the proof has no use for $|G|$.
 
 **Techniques.** [[tech.bound-the-index-of-an-intersection]]: the bound of line E, with equality from coprime indices.
 
@@ -551,19 +575,19 @@ X is false: in $S_4$, the subgroups $D$ of order $8$ and $A_4$ of order $12$ hav
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.07 form=find-flaw marking=rule level=2 check=script -->
-**Exercise 7.** Here is a "proof" that $[G : H \cap K]$ divides $[G:H][G:K]$ whenever both indices are finite. Exactly one step is wrong. Which, and why?
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.07 form=find-flaw marking=rule level=2 check=attacked,script -->
+**Exercise 7.** Here is a "proof" that $[G : H \cap K]$ divides $[G:H][G:K]$ whenever both indices are finite. Exactly one step is unjustified: it makes a claim that does not follow from the hypotheses, from known results and from the steps before it, and that claim is false in general. Every other step is a valid deduction from what comes before it. Which step is unjustified, and why?
 
 1. By the tower law for $H \cap K \le H \le G$, $[G : H \cap K] = [G:H]\,[H : H \cap K]$.
 2. The rule $h(H \cap K) \mapsto hK$ is a bijection from $H/(H \cap K)$ onto the set of left cosets of $K$ contained in $HK$, so $[H : H \cap K]$ is the number of those cosets.
-3. The left cosets of $K$ contained in $HK$ are the left cosets of $K$ in the subgroup $HK$, so their number is $[HK : K]$.
-4. By the tower law for $K \le HK \le G$, $[G:K] = [G : HK]\,[HK : K]$, so $[HK : K]$ divides $[G:K]$.
+3. The product set $HK$ is a subgroup of $G$ containing $K$, and the left cosets of $K$ contained in $HK$ are the left cosets of $K$ in that subgroup, so their number is $[HK : K]$.
+4. By step 3, $K \le HK \le G$ is a chain of subgroups, and by the tower law for it, $[G:K] = [G : HK]\,[HK : K]$, so $[HK : K]$ divides $[G:K]$.
 5. By steps 1 to 4, $[G : H \cap K] = [G:H]\,[HK:K]$, which divides $[G:H][G:K]$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** Step 3. The product set $HK$ need not be a subgroup, so "the subgroup $HK$" and the index $[HK : K]$ have no meaning in general, and step 4 then applies the tower law to a chain that is not a chain of subgroups.
+**Answer.** Step 3. Its claim that the product set $HK$ is a subgroup follows from nothing before it and is false in general, so the index $[HK : K]$ has no meaning in general. Step 4 is a valid deduction from step 3, and step 5 from steps 1 to 4. In the witness below their claims are false too, but only because they rest on step 3: they are not where the argument goes wrong.
 
 Step 2 is [[grp.cosets.index-of-intersection]], and step 1 is the tower law, so both are right. The conclusion is false: in $S_3$, with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$, $[S_3 : H \cap K] = 6$ does not divide $9$. Here $HK$ has $4$ elements, two cosets of $K$, and $4$ does not divide $6$, so $HK$ is not a subgroup by Lagrange's theorem. When $HK$ is a subgroup, steps 3 to 5 are correct, and the argument is the proof of [[grp.cosets.index-of-intersection-divides]].
 
@@ -573,7 +597,7 @@ Step 2 is [[grp.cosets.index-of-intersection]], and step 1 is the tower law, so 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.08 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.08 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 8.** The following proves: *if $G = HK$, then every left coset of $H$ meets every left coset of $K$.* One line is missing. Supply it.
 
 1. Let $a, b \in G$. Since $G = HK$, the element $a^{-1} b$ can be written as $hk$ with $h \in H$ and $k \in K$.
@@ -599,7 +623,7 @@ Together with Proof B of [[grp.cosets.index-of-intersection-equality]], the stat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** (a) Find all integers $x$ with $x \equiv 2 \pmod 9$ and $x \equiv 5 \pmod{12}$.
 (b) Find all integers $x$ with $x \equiv 1 \pmod 9$ and $x \equiv 5 \pmod{12}$.
 (c) For how many of the twelve residues $b$ modulo $12$ do the congruences $x \equiv 2 \pmod 9$ and $x \equiv b \pmod{12}$ have a common solution?
@@ -623,7 +647,7 @@ The solutions of a pair of congruences form $(a + 9\mathbb{Z}) \cap (b + 12\math
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $H$ and $K$ be two different subgroups of index $2$ in a group $G$, which may be infinite.
 
 (a) Show that $HK = G$ and $[G : H \cap K] = 4$.
@@ -644,10 +668,10 @@ So the quotient is a group of order $4$ in which every element other than the id
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $A$, $B$, $C$ be subgroups of finite index in $G$.
 
-(a) Using only results about two subgroups at a time, show that $[G : A \cap B \cap C] \le [G:A]\,[G:B]\,[G:C]$.
+(a) Show that $[G : A \cap B \cap C] \le [G:A]\,[G:B]\,[G:C]$.
 (b) Show that equality holds if and only if $AB = G$ and $(A \cap B)C = G$.
 
 <details>
@@ -655,7 +679,7 @@ So the quotient is a group of order $4$ in which every element other than the id
 
 Put $D = A \cap B$. By [[grp.cosets.poincare]], $[G:D]$ is finite and $[G:D] \le [G:A][G:B]$. Note $A \cap B \cap C = D \cap C$.
 
-(a) By [[grp.cosets.index-of-intersection]], applied to $D$ and $C$, $[D : D \cap C] \le [G:C]$. By the tower law for $D \cap C \le D \le G$,
+(a) The bound is a case of [[grp.cosets.poincare-several-subgroups]]; here is a proof that uses only results about two subgroups at a time, because it is the one that leads to (b). By [[grp.cosets.index-of-intersection]], applied to $D$ and $C$, $[D : D \cap C] \le [G:C]$. By the tower law for $D \cap C \le D \le G$,
 
 $$[G : D \cap C] = [G:D]\,[D : D \cap C] \le [G:A]\,[G:B]\,[G:C] .$$
 
@@ -671,7 +695,7 @@ The condition in (b) mentions $A$, $B$ and $C$ unequally, although the equality 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $A$, $B$, $C$ be subgroups of finite index in $G$.
 
 (a) Suppose that the product sets $AB$ and $(A \cap B)C$ are subgroups. Show that
@@ -701,25 +725,25 @@ The hypothesis on $(A \cap B)C$ cannot be replaced by one on the three pairwise 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.13 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.13 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Let $A$, $B$, $C$ be subgroups of finite index in $G$. By Exercise 11, $[G : A \cap B \cap C] = [G:A][G:B][G:C]$ if and only if $AB = G$ and $(A \cap B)C = G$.
 
 (a) The equality does not change if $A$, $B$, $C$ are permuted, but the condition seems to. Explain why the condition is unchanged all the same. Find a condition for the equality that treats $A$, $B$, $C$ alike.
-(b) Is it enough that $AB$, $BC$ and $CA$ are all equal to $G$? Test small groups.
+(b) Is it enough that $AB$, $BC$ and $CA$ are all equal to $G$?
 (c) Now let $G = \mathbb{Z}$ and $A = a\mathbb{Z}$, $B = b\mathbb{Z}$, $C = c\mathbb{Z}$ with $a, b, c$ positive. What does the condition say about $a$, $b$, $c$, and does the answer to (b) change?
 
 <details>
 <summary>Solution</summary>
 
-(a) By [[grp.cosets.poincare-several-subgroups]], equality holds if and only if the map $g(A \cap B \cap C) \mapsto (gA, gB, gC)$ is onto, that is, if and only if *every three cosets $xA$, $yB$, $zC$ have a common element*. This condition treats $A$, $B$, $C$ alike. Since "$AB = G$ and $(A \cap B)C = G$" is equivalent to it, so is each of the conditions obtained by permuting the letters, for instance "$AC = G$ and $(A \cap C)B = G$". The asymmetric form comes from Proof B of that theorem, which adds the subgroups one at a time, and the order of adding was a free choice.
+(a) By [[grp.cosets.poincare-several-subgroups]], equality holds if and only if the map $g(A \cap B \cap C) \mapsto (gA, gB, gC)$ is onto, that is, if and only if *every three cosets $xA$, $yB$, $zC$ have a common element*. This condition treats $A$, $B$, $C$ alike. Since "$AB = G$ and $(A \cap B)C = G$" is equivalent to it, so is each of the conditions obtained by permuting the letters, for instance "$AC = G$ and $(A \cap C)B = G$". The asymmetric form comes from the induction proof of [[grp.cosets.poincare-several-subgroups]] (its Proof B, induction on $r$), which adds the subgroups one at a time and, followed through for equality, uses at each step the route of Proof A of [[grp.cosets.index-of-intersection-equality]] (the tower law and statement 2 of [[grp.cosets.index-of-intersection]]); the order of adding was a free choice. The symmetric form comes from the tuple map of Proof A of [[grp.cosets.poincare-several-subgroups]], which is Proof B of the equality criterion with three subgroups in place of two.
 
-The equivalence can also be seen directly. Suppose $AB = G$ and $(A \cap B)C = G$, and let $x, y, z \in G$. By Exercise 8 there is $g \in xA \cap yB$, and by Part 1 of [[grp.cosets.intersection-of-cosets]], $xA \cap yB = gA \cap gB = g(A \cap B)$. By Part 3 of the same proposition, $g(A \cap B) \cap zC$ is non-empty because $g^{-1} z \in G = (A \cap B)C$. An element of it lies in all three cosets.
+The equivalence can also be seen directly. Suppose $AB = G$ and $(A \cap B)C = G$, and let $x, y, z \in G$. By Exercise 8 there is $g \in xA \cap yB$. Since $g$ lies in $xA$ and in $yB$, [[grp.cosets.coset]] gives $xA = gA$ and $yB = gB$, and then Part 1 of [[grp.cosets.intersection-of-cosets]] gives $xA \cap yB = gA \cap gB = g(A \cap B)$. By Part 3 of the same proposition, $g(A \cap B) \cap zC$ is non-empty because $g^{-1} z \in G = (A \cap B)C$. An element of it lies in all three cosets. Conversely, suppose every three cosets $xA$, $yB$, $zC$ have a common element. For any $z \in G$, the cosets $A$, $B$, $zC$ have one, so $(A \cap B) \cap zC$ is non-empty, and Part 3 (with $a = e$, $b = z$ and the subgroups $A \cap B$ and $C$) gives $z \in (A \cap B)C$; so $(A \cap B)C = G$. For any $y \in G$, the cosets $A$, $yB$, $C$ have one, so $A \cap yB$ is non-empty, and Part 3 (with $a = e$, $b = y$) gives $y \in AB$; so $AB = G$.
 
 (b) No. In $V_4 = \lbrace e, a, b, ab \rbrace$ take the three subgroups of order $2$: $A = \lbrace e, a \rbrace$, $B = \lbrace e, b \rbrace$, $C = \lbrace e, ab \rbrace$. Each pairwise product set has $2 \cdot 2 / 1 = 4$ elements, so it is $V_4$. But $A \cap B \cap C = \lbrace e \rbrace$ has index $4$, not $2 \cdot 2 \cdot 2 = 8$. The condition of (a) fails for the cosets $A$, $B$ and $aC = \lbrace a, b \rbrace$, which have no common element ($A \cap B = \lbrace e \rbrace$ and $e \notin aC$). Indeed $(A \cap B)C = C \ne V_4$. The quaternion group gives another instance: its three subgroups of order $4$, generated by $i$, $j$ and $k$, each of index $2$, have pairwise product sets of $4 \cdot 4 / 2 = 8$ elements, all of $Q_8$, and their intersection $\lbrace 1, -1 \rbrace$ has index $4 < 2 \cdot 2 \cdot 2$. Exercise 3 is the same phenomenon in $\mathbb{Z} \times \mathbb{Z}$.
 
-(c) The pairwise conditions say $\gcd(a, b) = \gcd(b, c) = \gcd(c, a) = 1$. Then $A \cap B = \mathrm{lcm}(a, b)\mathbb{Z} = ab\mathbb{Z}$, and $(A \cap B) + C = \gcd(ab, c)\mathbb{Z} = \mathbb{Z}$, because a prime dividing $ab$ and $c$ would divide $a$ and $c$ or $b$ and $c$. So in $\mathbb{Z}$ the pairwise conditions are enough: three pairwise coprime moduli allow every three congruences to be solved together. The difference from (b): in $\mathbb{Z}$, $(A \cap B) + C$ is the intersection of $A + C$ and $B + C$, because $\gcd(\mathrm{lcm}(a, b), c) = \mathrm{lcm}(\gcd(a, c), \gcd(b, c))$, so the pairwise conditions control it. In $V_4$ they do not: $(A \cap B)C = C$, while $AC \cap BC = V_4$. This is the failure of distributivity in the lattice of subgroups of $V_4$.
+(c) The pairwise conditions say $\gcd(a, b) = \gcd(b, c) = \gcd(c, a) = 1$. Then $A \cap B = \mathrm{lcm}(a, b)\mathbb{Z} = ab\mathbb{Z}$, and $(A \cap B) + C = \gcd(ab, c)\mathbb{Z} = \mathbb{Z}$, because a prime dividing $ab$ and $c$ would divide $a$ and $c$ or $b$ and $c$. Conversely, if the condition holds then by (a) it holds for every order of $A$, $B$, $C$, so $A + B$, $B + C$ and $C + A$ are all $\mathbb{Z}$; directly, $\gcd(\mathrm{lcm}(a, b), c) = 1$ forces $\gcd(a, c) = \gcd(b, c) = 1$, since $a$ and $b$ divide $\mathrm{lcm}(a, b)$, and $A + B = \mathbb{Z}$ is $\gcd(a, b) = 1$. So the condition holds if and only if $a$, $b$, $c$ are pairwise coprime, and in $\mathbb{Z}$ the pairwise conditions are enough: three pairwise coprime moduli allow every three congruences to be solved together. The difference from (b): in $\mathbb{Z}$, $(A \cap B) + C$ is the intersection of $A + C$ and $B + C$, because $\gcd(\mathrm{lcm}(a, b), c) = \mathrm{lcm}(\gcd(a, c), \gcd(b, c))$, so the pairwise conditions control it. In $V_4$ they do not: $(A \cap B)C = C$, while $AC \cap BC = V_4$. This is the failure of distributivity in the lattice of subgroups of $V_4$.
 
-*What else a reader might find.* For $r$ subgroups the same argument shows that equality holds if and only if $(H_1 \cap \dots \cap H_{i-1}) H_i = G$ for $i = 2, \dots, r$, in any order of the $H_i$. A reader might also ask for the smallest group with three subgroups whose pairwise products are all $G$ and for which the bound is not attained: $V_4$ is one, and no group of order less than $4$ has three different proper subgroups (a group of order $2$ or $3$ has prime order, so its only proper subgroup is the trivial one).
+*What else a reader might find.* For $r$ subgroups the same argument shows that equality holds if and only if $(H_1 \cap \dots \cap H_{i-1}) H_i = G$ for $i = 2, \dots, r$, in any order of the $H_i$. A reader might also ask for the smallest group with three subgroups whose pairwise products are all $G$ and for which the bound is not attained: $V_4$ is one. A witness needs three different proper subgroups. If one of the three is $G$, say $A = G$, the equality to be attained reads $[G : B \cap C] = [G:B][G:C]$, which $BC = G$ gives by [[grp.cosets.index-of-intersection-equality]]; the other cases are the same with the letters exchanged. If two are equal, say $A = B$, then $AB = A$, so $AB = G$ forces $A = G$, the case just treated. And no group of order less than $4$ has three different proper subgroups: a group of order $1$ has none, and a group of order $2$ or $3$ has prime order, so its only proper subgroup is the trivial one.
 
 **Techniques.** [[tech.search-the-small-groups-first]], in (b).
 
@@ -727,7 +751,7 @@ The equivalence can also be seen directly. Suppose $AB = G$ and $(A \cap B)C = G
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $H$ be a subgroup of finite index $n$ in $G$, and let $N$ be the intersection of all the subgroups $gHg^{-1}$, for $g \in G$. Show that $N$ is a normal subgroup of $G$, contained in $H$, of index at most $n^n$.
 
 <details>
@@ -747,7 +771,7 @@ The equivalence can also be seen directly. Suppose $AB = G$ and $(A \cap B)C = G
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** For a group $G$, let $R(G)$ be the intersection of all subgroups of finite index in $G$. Find $R(\mathbb{Z})$, $R(\mathbb{Q})$ and $R(\mathbb{Z} \times \mathbb{Q})$, all under addition.
 
 <details>
@@ -761,7 +785,7 @@ The equivalence can also be seen directly. Suppose $AB = G$ and $(A \cap B)C = G
 
 *$\mathbb{Z} \times \mathbb{Q}$.* Let $H$ have finite index in $G = \mathbb{Z} \times \mathbb{Q}$, and let $Q_0 = \lbrace 0 \rbrace \times \mathbb{Q}$. By [[grp.cosets.index-of-intersection]], $[Q_0 : Q_0 \cap H] \le [G:H]$, which is finite. The bijection $(0, q) \mapsto q$ from $Q_0$ to $\mathbb{Q}$ respects addition, so it carries $Q_0 \cap H$ to a subgroup of $\mathbb{Q}$ of the same finite index, which is all of $\mathbb{Q}$ by the previous paragraph. So $Q_0 \subseteq H$ for every such $H$, and $Q_0 \subseteq R(G)$. Conversely, the subgroups $n\mathbb{Z} \times \mathbb{Q}$ have index $n$, and their intersection is $Q_0$. So $R(G) = Q_0$.
 
-*What else a reader might find.* A group with $R(G)$ trivial is called residually finite: its elements are told apart by its finite quotients (once normal subgroups are available, Exercise 14 shows that the subgroups of finite index may be taken normal). $\mathbb{Z}$ and every finite group are residually finite, and $\mathbb{Q}$ is as far from it as possible. By Poincaré's inequality every finite set of subgroups of finite index meets in a subgroup of finite index, but $R(G)$ itself need not have finite index ([[grp.cosets.false-infinite-intersection-finite-index]]). A reader might also look for a description of $R(G)$ for other abelian groups, such as $\mathbb{Z} \times \mathbb{Q}/\mathbb{Z}$.
+*What else a reader might find.* A group with $R(G)$ trivial is called residually finite: its elements are told apart by its finite quotients (by Exercise 14, every subgroup of finite index contains a normal subgroup of finite index, so the subgroups of finite index may be taken normal). $\mathbb{Z}$ and every finite group are residually finite, and $\mathbb{Q}$ is as far from it as possible. By Poincaré's inequality every finite set of subgroups of finite index meets in a subgroup of finite index, but $R(G)$ itself need not have finite index ([[grp.cosets.false-infinite-intersection-finite-index]]). A reader might also look for a description of $R(G)$ for other abelian groups, such as $\mathbb{Z} \times \mathbb{Q}/\mathbb{Z}$.
 
 **Techniques.** [[tech.test-against-infinite-groups]]: the three groups are standard infinite test cases.
 
@@ -769,7 +793,7 @@ The equivalence can also be seen directly. Suppose $AB = G$ and $(A \cap B)C = G
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.poincare.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.poincare.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $G$ be generated by finitely many elements $g_1, \dots, g_r$, and let $n \ge 1$.
 
 (a) Show that $G$ has at most $(n!)^r$ subgroups of index $n$.
@@ -789,7 +813,7 @@ Now send $H$ to the $r$-tuple $(\rho_H(g_1), \dots, \rho_H(g_r))$ of elements of
 
 (b) By (a) there are finitely many subgroups of each index $k \le n$, so finitely many of index at most $n$; each has finite index, so their intersection $M_n$ has finite index, at most the product of their indices, by [[grp.cosets.poincare-several-subgroups]]. For $x \in G$, conjugation by $x$ carries a subgroup of index $k$ to a subgroup of index $k$ ([[grp.cosets.conjugate-subgroup]]), and is a bijection on subgroups (its inverse is conjugation by $x^{-1}$); so it permutes the finitely many subgroups of index at most $n$, and, being a bijection of $G$, carries their intersection to itself: $x M_n x^{-1} = M_n$. $\blacksquare$
 
-The hypothesis that $G$ is finitely generated is needed. The group of all sequences of elements of $\mathbb{Z}/2$, added entry by entry, has infinitely many subgroups of index $2$, for instance the sequences whose $i$-th entry is $0$, one for each $i$.
+The hypothesis that $G$ is finitely generated is needed. The group of all sequences of elements of $\mathbb{Z}/2$, added entry by entry, has infinitely many subgroups of index $2$, for instance the sequences whose $i$-th entry is $0$, one for each $i$; so (a) fails. The intersection of those subgroups is the trivial subgroup, since a sequence in all of them has every entry $0$; so $M_2$ is trivial, of infinite index in an infinite group, and (b) fails as well.
 
 **Techniques.** [[tech.act-on-cosets]], to turn a subgroup of index $n$ into a homomorphism to $S_n$; [[tech.pin-down-a-map-by-generator-images]], to bound the number of such homomorphisms; [[tech.bound-the-index-of-an-intersection]], in (b); [[tech.combine-all-conjugates]], in (b), where the family is closed under conjugation.
 
@@ -801,7 +825,7 @@ The hypothesis that $G$ is finitely generated is needed. The group of all sequen
 
 **[[tech.bound-the-index-of-an-intersection]]: send a coset of an intersection to the tuple of cosets containing it.** The map is injective, so the index of the intersection is at most the product of the indices, with equality when every tuple of cosets has a common element, in particular when two indices are coprime. Used here in Proof B of [[grp.cosets.poincare]], in [[grp.cosets.poincare-several-subgroups]], in the proof of [[grp.cosets.coprime-indices]], and in Exercises 1, 4, 5, 6, 11, 14 and 16. Where else: [[grp.cosets.core]], whose index is bounded in this way; [[grp.solvable.hall-existence]] and [[grp.solvable.hall-converse]], where Hall subgroups of coprime index are intersected.
 
-**[[tech.turn-coset-equality-into-membership]]: rewrite $aH = bH$ as $a^{-1} b \in H$.** Every proof in this lesson starts this way: the proposition on intersections of cosets, the injectivity of $h(H \cap K) \mapsto hK$, the tuple map for several subgroups; and Exercise 8, where two cosets meeting becomes the membership $a^{-1} b \in HK$. Where else: [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.actions.coset-action]].
+**[[tech.turn-coset-equality-into-membership]]: rewrite $aH = bH$ as $a^{-1} b \in H$.** The proofs that start this way are those of the proposition on intersections of cosets, of the injectivity of $h(H \cap K) \mapsto hK$ and of the tuple map for several subgroups (Proof A); also Exercise 8, where two cosets meeting becomes the membership $a^{-1} b \in HK$. Where else: [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.actions.coset-action]].
 
 **[[tech.check-well-definedness]]: a map defined by naming a coset must not depend on the name.** Used for the maps $h(H \cap K) \mapsto hK$ and $g(H \cap K) \mapsto (gH, gK)$, where the same chain of equivalences gives well-definedness one way and injectivity the other, and in Exercise 14, where $gHg^{-1}$ depends only on $gH$. Where else: the product of cosets in [[grp.cosets.quotient-group]]; the bijection from cosets to an orbit in [[grp.actions.orbit-stabiliser]].
 
@@ -828,8 +852,35 @@ Exercises 2, 3, 7, 9 and 12 use none of these techniques. Each says so in its so
 
 ## Check record
 
-**Attack.** None yet. No second agent has read this lesson; every unit is marked `check=none` or `check=script`, and none `attacked`.
+**Attack, round 1 (2026-12-04).** A second agent, given only the text of the lesson, examined every unit, recomputed every element list, intersection, index and product-set size in $S_4$, $S_3 \times S_3$ and $\mathbb{Z}$, and searched every triple of subgroups of fifteen small groups (up to order $24$, and $S_3 \times S_3$) for witnesses and counter-examples. It found no error of mathematics, and raised fifteen objections: three gaps, three unclear passages and nine nits. All fifteen are fixed; none is open. Every unit is now marked `attacked`.
 
-**Script.** `checks/poincare.py` asserts the concrete claims of: the pair (both tables, the twelve pairs hit in Case 1 and the parity rule, all twelve in Case 2); the examples in $\mathbb{Z}$ (the identities for $m, n \le 30$), in $S_4$ (the listed elements of $D$, the intersections with $A_4$ and with the stabiliser of $4$, and both factorisations) and of the congruences; the witnesses to the false statements about $\mathbb{Z}$ (the intersection of the $n\mathbb{Z}$ is checked on a finite range only), $S_3$, $V_4$ and $S_3 \times S_3$ (every order, intersection and product set quoted); and the answers to Exercises 1 to 5, 7, 9 and 13 (the instances in $V_4$ and $Q_8$). Indices in $\mathbb{Z} \times \mathbb{Z}$ are computed in the finite quotient by a subgroup $m\mathbb{Z} \times n\mathbb{Z}$ contained in all the subgroups concerned. The script also tests, without earning the mark `script` for any unit, the theorems of the Statements section, the criterion of Exercise 11 and the identity of Exercise 12 on every pair and every triple of subgroups of $S_3$, $D_4$, $Q_8$, $A_4$, $S_4$, $D_6$ and $(\mathbb{Z}/2)^3$; and the count of Exercise 16 for $\mathbb{Z} \times \mathbb{Z}$ and $n \le 4$.
+1. *gap*, x.grp.cosets.poincare.06. In the intended order, line A says that $m$ divides $[G : H \cap K]$ before anything has shown that this index is finite; the finiteness came only in line E. **fixed:** line A now begins "By Poincaré's inequality $[G : H \cap K]$ is finite", so the divisibility has a meaning where it is stated; the answer C, A, B, D, E, F is unchanged and the solution says why A needs the finiteness.
+2. *unclear*, x.grp.cosets.poincare.07. Step 4 applied the tower law to "$K \le HK \le G$" on its own authority, so it could be read as a second wrong step, and "exactly one step is wrong" was then false. **fixed:** step 3 now asserts outright that $HK$ is a subgroup containing $K$, step 4 says "by step 3" and is a valid deduction from it, and the statement of the exercise says that exactly one step asserts something false and every other step follows from those before it. The answer is still step 3.
+3. *gap*, x.grp.cosets.poincare.13. Part (c) showed only that pairwise coprime moduli give the condition, not the converse. **fixed:** the solution now proves the converse ($\gcd(\mathrm{lcm}(a, b), c) = 1$ forces $\gcd(a, c) = \gcd(b, c) = 1$) and states the equivalence; the script asserts it, and the equivalence with $[\mathbb{Z} : A \cap B \cap C] = abc$, for $a, b, c \le 30$.
+4. *gap*, x.grp.cosets.poincare.13. The minimality of $V_4$ used that no group of order less than $4$ has three different proper subgroups, without reducing to different proper subgroups. **fixed:** the solution now shows that if one subgroup is $G$ the bound is attained by the equality criterion, and that if two are equal the product condition forces them to be $G$; the script asserts the count of proper subgroups for orders $1$, $2$, $3$.
+5. *unclear*, lesson-level (Exercise 15, Exercises 10, 12, 14, 16; `assumes`). Exercise 15 said "once normal subgroups are available" while other exercises use normal subgroups and quotient groups; and `assumes` missed [[grp.foundations.lattice-of-z]], [[grp.products.direct-product]] and the results the exercises cite. **fixed:** the decision is that the statements, proofs and examples of this lesson do not use normal subgroups, while Exercises 10(b), 12(b), 14 and 16(b) deliberately draw on later lessons of this cluster, as cross-lesson exercises. `assumes` now lists lattice-of-z and direct-product for the body, and every result the exercises cite, each reason naming the exercise and saying when it comes from a later lesson. The parenthesis in Exercise 15 now reads "by Exercise 14, every subgroup of finite index contains a normal subgroup of finite index".
+6. *unclear*, grp.cosets.false-infinite-intersection-finite-index. "Proof A" and "Proof B" did not say of which theorem, and "a product of infinitely many indices greater than $1$" overlooked $1\mathbb{Z} = \mathbb{Z}$. **fixed:** the proofs are named with their theorems, and the failure is stated as an injection into an infinite product of sets of cosets, infinitely many with more than one element, which bounds nothing.
+7. *unclear*, the comparison after the proofs of grp.cosets.index-of-intersection-equality (inside the unit grp.cosets.index-of-intersection-equality.proof-onto-pairs). It credited Proof B with the conditions of both Exercises 11 and 13. **fixed:** Proof B is now credited with the symmetric condition of Exercise 13(a), and the ordered condition of Exercise 11 with the route of Proof A applied twice.
+8. *nit*, x.grp.cosets.poincare.11 and x.grp.cosets.poincare.13. "Test small groups" and "using only results about two subgroups at a time" prescribed the method in the statement. **fixed:** both phrases are removed from the statements; the solution of 11(a) says that the bound is a case of the theorem on several subgroups and why it gives the two-subgroup route instead.
+9. *nit*, grp.cosets.false-index-of-intersection-is-lcm and grp.cosets.false-index-of-intersection-divides-product. The false statements omitted "of finite index". **fixed:** both now read "for any two subgroups of finite index".
+10. *nit*, Techniques section, [[tech.turn-coset-equality-into-membership]]. "Every proof in this lesson starts this way" was false. **fixed:** the entry now lists the proofs that do.
+11. *nit*, x.grp.cosets.poincare.03. "Two cosets" needs each defining expression to take an odd value somewhere. **fixed:** the solution names the expressions and the points $(1, 0)$, $(0, 1)$, $(1, 0)$ where they are odd; the script asserts it.
+12. *nit*, grp.cosets.coprime-indices.proof-both-indices-divide (variant paragraph). "$mt$ is a multiple of $n$" was not justified in place. **fixed:** the paragraph now gives $mt = [G : H \cap K] = n\,[K : H \cap K]$ by the two towers.
+13. *nit*, x.grp.cosets.poincare.06. Distractor Y read as a non sequitur. **fixed:** Y now reads "By Lagrange's theorem $m$ and $n$ divide $|G|$, so $mn$ divides $|G|$", and the solution says it is a correct deduction for finite $G$ that does not belong because the statement does not assume $G$ finite.
+14. *nit*, x.grp.cosets.poincare.04. "Statement (c) is used in Exercise 15" was inexact. **fixed:** "The argument of (c), through [[grp.cosets.index-of-intersection]], reappears in Exercise 15".
+15. *nit*, x.grp.cosets.poincare.16. The closing witness showed only that (a) fails without finite generation. **fixed:** the solution now adds that the intersection of the coordinate subgroups of index $2$ is trivial, so $M_2$ is trivial, of infinite index, and (b) fails too.
+
+Units changed in substance in round 1, for a second attack: x.grp.cosets.poincare.06, .07, .11, .13, .16; grp.cosets.false-infinite-intersection-finite-index; grp.cosets.index-of-intersection-equality.proof-onto-pairs (the comparison paragraph). Changed in wording only: x.grp.cosets.poincare.03, .04, .15; grp.cosets.coprime-indices.proof-both-indices-divide; grp.cosets.false-index-of-intersection-is-lcm; grp.cosets.false-index-of-intersection-divides-product; the front matter `assumes`; the Techniques section.
+
+**Attack, round 2 (2026-12-04).** A second attack, again given only the text, examined the units changed in substance in round 1 and those with gap objections: x.grp.cosets.poincare.06, .07, .11, .13, .16, grp.cosets.false-infinite-intersection-finite-index, and the comparison paragraph inside grp.cosets.index-of-intersection-equality.proof-onto-pairs. It recomputed the identities of Exercise 13(c) for $a, b, c \le 30$ and the instances in $Q_8$ and $V_4$, and found them as stated. It found the fixes of round 1 entries 1, 3 and 4 right, and Exercises 6, 11, 13(b), 13(c), 16 and the false statement sound. It raised four objections; all four are fixed and none is open.
+
+16. *unclear*, x.grp.cosets.poincare.07. "Exactly one step asserts something false" is false read literally: in the $S_3$ witness, steps 4 and 5 also assert false things, as valid deductions from the false step 3. **fixed:** the statement now says that exactly one step is unjustified (its claim follows from nothing before it and is false in general) and that every other step is a valid deduction from what comes before it, and asks which step is unjustified. The first paragraph of the solution now says that steps 4 and 5 are false in the witness only because they rest on step 3. The answer, step 3, is unchanged.
+17. *gap*, x.grp.cosets.poincare.13 (a). The direct argument gave only one direction of the equivalence, and cited Part 1 of [[grp.cosets.intersection-of-cosets]] for $xA \cap yB = g(A \cap B)$, which also needs $xA = gA$ and $yB = gB$. **fixed:** the solution now cites [[grp.cosets.coset]] for $xA = gA$ and $yB = gB$ before Part 1, and adds the converse: the cosets $A$, $B$, $zC$ meeting gives $z \in (A \cap B)C$, and $A$, $yB$, $C$ meeting gives $y \in AB$, both by Part 3. The script already asserts, on every triple of subgroups of the seven small groups, that the tuple map is onto exactly when $AB = G$ and $(A \cap B)C = G$.
+18. *unclear*, grp.cosets.index-of-intersection-equality.proof-onto-pairs (comparison paragraph). "Proof A extends to a divisibility statement when the bound is not attained" read as if divisibility held whenever the bound fails, which two subgroups of order $2$ in $S_3$ refute. **fixed:** the sentence now says that Proof A extends, when $HK$ is a subgroup, to [[grp.cosets.index-of-intersection-divides]], which says by how much the bound fails, and that without that hypothesis there is no divisibility ([[grp.cosets.false-index-of-intersection-divides-product]]).
+19. *nit*, the same comparison paragraph and x.grp.cosets.poincare.13 (a). The labels "Proof A" and "Proof B" belong to different theorems in the two places, so the two passages seemed to credit the ordered condition to opposite proofs. **fixed:** 13(a) now names "the induction proof of [[grp.cosets.poincare-several-subgroups]] (its Proof B, induction on $r$)" for the ordered form, saying it uses the route of Proof A of the equality criterion at each step, and "the tuple map of Proof A of [[grp.cosets.poincare-several-subgroups]]" for the symmetric form; the comparison paragraph matches and says that the labels are local to each theorem.
+
+Units changed in substance in round 2: x.grp.cosets.poincare.07 (statement and the first paragraph of the solution), x.grp.cosets.poincare.13 (part (a)), grp.cosets.index-of-intersection-equality.proof-onto-pairs (the comparison paragraph). This was the last round of fixes; no unit is disputed.
+
+**Script.** `checks/poincare.py` asserts the concrete claims of: the pair (both tables, the twelve pairs hit in Case 1 and the parity rule, all twelve in Case 2); the examples in $\mathbb{Z}$ (the identities for $m, n \le 30$), in $S_4$ (the listed elements of $D$, the intersections with $A_4$ and with the stabiliser of $4$, and both factorisations) and of the congruences; the witnesses to the false statements about $\mathbb{Z}$ (the intersection of the $n\mathbb{Z}$ is checked on a finite range only), $S_3$, $V_4$ and $S_3 \times S_3$ (every order, intersection and product set quoted); and the answers to Exercises 1 to 5, 7, 9 and 13 (the instances in $V_4$ and $Q_8$). Indices in $\mathbb{Z} \times \mathbb{Z}$ are computed in the finite quotient by a subgroup $m\mathbb{Z} \times n\mathbb{Z}$ contained in all the subgroups concerned. The script also tests, without earning the mark `script` for any unit, the theorems of the Statements section, the criterion of Exercise 11, its equivalence with the tuple map being onto (Exercise 13(a)), and the identity of Exercise 12 on every pair and every triple of subgroups of $S_3$, $D_4$, $Q_8$, $A_4$, $S_4$, $D_6$ and $(\mathbb{Z}/2)^3$; and the count of Exercise 16 for $\mathbb{Z} \times \mathbb{Z}$ and $n \le 4$.
 
 **Not checked by script.** The proofs, the witness for infinite indices ([[grp.cosets.false-equality-criterion-infinite-index]], a statement about countable sets), Exercises 6, 8, 10, 11, 12, 14, 15 and 16, which have no concrete claim beyond what is listed above.

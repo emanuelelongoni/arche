@@ -357,6 +357,9 @@ assert prodset(Ez, Lz, add2) == Lz and (1, 0) not in Lz
 for X, Y in ((Hz, Kz), (Hz, Lz), (Kz, Lz)):
     assert prodset(X, Y, add2) == Z2
 assert (1 + 0, 1 - 1) == (1, 0) and (1 + 1) % 2 == 0 and 0 % 2 == 0  # (1, 0) = (1, 1) + (0, -1), with (1, 1) in L and (0, -1) in H
+# the three expressions x, y, x + y take odd values at (1, 0), (0, 1), (1, 0) respectively
+assert 1 % 2 == 1 and (0, 1)[1] % 2 == 1 and (1 + 0) % 2 == 1
+assert (1, 0) not in Hz and (0, 1) not in Kz and (1, 0) not in Lz
 # the same subgroups upstairs, tested on a box of Z^2
 box = list(product(range(-6, 7), repeat=2))
 inH = lambda v: v[0] % 2 == 0
@@ -435,6 +438,16 @@ for p_ in range(1, 31):
             assert gcd(lcm(p_, q_), r_) == lcm(gcd(p_, r_), gcd(q_, r_))
             if gcd(p_, q_) == gcd(q_, r_) == gcd(p_, r_) == 1:
                 assert gcd(p_ * q_, r_) == 1 and lcm(p_, q_) == p_ * q_
+            pairwise = gcd(p_, q_) == gcd(q_, r_) == gcd(p_, r_) == 1
+            # 13(c): the condition (A + B = Z and (A cap B) + C = Z) holds iff a, b, c are pairwise coprime
+            assert (gcd(p_, q_) == 1 and gcd(lcm(p_, q_), r_) == 1) == pairwise
+            # and it is equivalent to the equality [Z : A cap B cap C] = abc
+            assert (lcm(lcm(p_, q_), r_) == p_ * q_ * r_) == pairwise
+# 13, "what else": a group of order 1, 2 or 3 (cyclic, of prime order or trivial) has fewer than three proper subgroups
+for n_ in (1, 2, 3):
+    Zn = frozenset(range(n_))
+    proper = [X for X in subgroups(Zn, lambda u, v, n_=n_: (u + v) % n_, 0) if X != Zn]
+    assert len(proper) < 3
 done("x.grp.cosets.poincare.13 (V_4, Q_8, and the identities for a, b, c <= 30)")
 
 # --- x.grp.cosets.poincare.16 (instance: Z^2, n <= 4) -----------------------------------------

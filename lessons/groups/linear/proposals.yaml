@@ -1,9 +1,23 @@
 # Proposals from the grp.linear cluster to the orchestrating session.
 techniques: []
 cross_cluster_proofs: []
-cross_links: []
+cross_links:
+  - from: grp.linear.aut-of-elementary-abelian
+    rel: equivalent-to
+    to: grp.pgroups.elementary-abelian-automorphisms
+    reason: Both state that Aut(C_p^n) is GL_n(F_p). Lesson 02-order-of-gl proves it under the grp.linear id; the orchestrating session may choose one owner and make the other cite it.
+  - from: x.grp.linear.order-of-gl.16
+    rel: illuminates
+    to: grp.sylow.sylow-of-gl
+    reason: The exercise proves, for F_q, that U_n(F_q) is a Sylow p-subgroup of GL_n(F_q), which is the statement of that unit; it could be cited there as a worked instance.
 disputed: []
 requests:
+  - what: >
+      Lesson 02-order-of-gl found four technique ids named in lessons/blueprint/grp.linear.yaml
+      that are not in lessons/techniques/registry.yaml (tech.count-ordered-bases,
+      tech.orbit-stabiliser-count, tech.split-a-surjection, tech.identify-by-a-faithful-action)
+      and used the nearest registered ids instead. Either add them to the registry or map
+      them to registered ids in the blueprint.
   - what: >
       The gate resolves [[...]] references against clusters.yaml, lessons/blueprint/*.yaml,
       the registry and written units, but not against a cluster's own plan. No

@@ -64,7 +64,7 @@ connections:
     reason: "When N is normal, H cap N = {e} and HN = G, the group G is the internal semidirect product of N by H, and the statement identifies the quotient G/N with the complement H."
 checks:
   scripts: [checks/second_isomorphism.py]
-  attack: {date: null, objections: 0, open: 0}
+  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
 ---
 
 # The second isomorphism theorem: the diamond

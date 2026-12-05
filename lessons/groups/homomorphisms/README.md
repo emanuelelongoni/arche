@@ -31,3 +31,11 @@ The cluster blueprint `lessons/blueprint/grp.homs.yaml` was not on the orchestra
 
 ## Decisions
 - 18:16 UTC: the stronger model named for hard lessons and for every attacker reached its usage limit (resets after this session's working window). From then on, attackers and the writers of hard lessons run on the session's own model. Each Check record says which attack rounds were made; no lesson claims an attack by the stronger model.
+
+## Second run (5 December 2026)
+
+- The cluster blueprint `lessons/blueprint/grp.homs.yaml` is still absent; the route stays `plan.yaml`, and every id pushed in the first run is kept.
+- Every subagent (writers, attackers, fixers, checkers) runs on the one model named for this run. Two lessons are in the loop at a time: first the attacks of 05, 06 and 09, which the first run wrote but did not attack, alongside the unwritten lessons 07, 08, 10, 11, 12 and 13 in route order.
+- The scripts `checks/aut_of_cyclic.py` and `checks/characteristic_subgroups.py` survive from the first run without their lessons (which were not pushed); the writers of lessons 10 and 11 reuse or replace them.
+- The `attack` records of lessons 01 to 04 gained a `note` saying what each of their two rounds examined, as the second-run rules ask; the records themselves are unchanged.
+- Lesson 05 held a proof of another cluster's statement (`grp.foundations.cyclic-classification.proof-kernel-of-the-power-map`). The second-run rules allow units only in this cluster's namespace, so the fixer of lesson 05 moves that argument into a unit with a `grp.homs` id, and the proof itself stays offered in `proposals.yaml` under `cross_cluster_proofs`.

@@ -439,6 +439,10 @@ U = "grp.permutations.eg-sign-quarter-turn"
 q = cyc(20, (1, 2, 3, 4), (9, 10, 11, 12))     # corners 1..8, edges 9..20
 assert sgn(cyc(8, (1, 2, 3, 4))) == -1 and sgn(cyc(12, (1, 2, 3, 4))) == -1 and sgn(q) == 1
 assert sgn(tr(20, 1, 2)) == -1
+q_inv = inverse(q)                              # the quarter turn the other way
+assert sgn(cyc(8, (4, 3, 2, 1))) == -1 and sgn(cyc(12, (4, 3, 2, 1))) == -1 and sgn(q_inv) == 1
+half8, half12 = mul(8, cyc(8, (1, 2, 3, 4)), cyc(8, (1, 2, 3, 4))), mul(12, cyc(12, (1, 2, 3, 4)), cyc(12, (1, 2, 3, 4)))
+assert sgn(half8) == 1 and sgn(half12) == 1     # a half turn multiplies both signs by +1
 done(U)
 
 U = "grp.permutations.eg-sign-permutation-matrices"
@@ -507,6 +511,17 @@ C3 = {ident(3), cyc(3, (1, 2, 3)), cyc(3, (1, 3, 2))}
 assert all(compose(p, q) in C3 for p in C3 for q in C3)
 # with the single generator (1 2 3): (1 2 3) = (1 2 3)^4 and e = (1 2 3)^3
 assert mul(3, *[cyc(3, (1, 2, 3))] * 4) == cyc(3, (1, 2, 3))
+# with the single generator the length is determined modulo 3: (1 2 3)^k depends on k mod 3 only, distinct values
+pw = [mul(3, *[cyc(3, (1, 2, 3))] * k) if k else ident(3) for k in range(9)]
+assert all((pw[k] == pw[j]) == (k % 3 == j % 3) for k in range(9) for j in range(9))
+# (1 2) and (1 2 3) generate S_3, and e = (1 2 3)^3 is a product of three of them as well as the empty product
+gen_s3 = {ident(3)}
+while True:
+    grown = gen_s3 | {compose(g_, h_) for g_ in gen_s3 for h_ in (tr(3, 1, 2), cyc(3, (1, 2, 3)))}
+    if grown == gen_s3:
+        break
+    gen_s3 = grown
+assert gen_s3 == set(perms(3)) and pw[3] == ident(3)
 done(U)
 
 U = "grp.permutations.false-every-hom-from-sn-factors-through-the-sign"
@@ -525,6 +540,7 @@ by_first = {}
 for i, j in inv_pairs:
     by_first[i] = by_first.get(i, 0) + 1
 assert by_first == {1: 4, 2: 1, 3: 5, 5: 1, 6: 2}
+assert sum(1 for c_ in cycles(s1) if len(c_) % 2 == 0) == 1                  # (b): one cycle of even length
 done(U)
 
 U = "x.grp.permutations.sign.02"
@@ -637,6 +653,7 @@ assert pow(2, 8, 51) == 1 and all(pow(2, k, 51) != 1 for k in range(1, 8))
 assert (2 * 17) % 51 == 34 and (2 * 34) % 51 == 17
 assert sum(1 for r in range(1, 51) if r % 3 and r % 17) == 32
 assert sum(1 for r in range(1, 51) if r % 3 == 0 and r % 17) == 16
+assert [r for r in range(1, 51) if r % 3 == 0 and r % 17] == [3 * k for k in range(1, 17)]
 done(U)
 
 U = "x.grp.permutations.sign.11"

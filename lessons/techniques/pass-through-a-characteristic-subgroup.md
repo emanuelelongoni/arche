@@ -9,7 +9,7 @@ near:
   - tech.take-a-minimal-normal-subgroup
 checks:
   scripts: [checks/pass-through-a-characteristic-subgroup.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 26, open: 0, note: "two rounds on 2026-12-05: 16 objections, then 10 from a second attacker"}
 ---
 
 # Pass normality through a characteristic subgroup
@@ -20,7 +20,7 @@ Notation used throughout. A subgroup $K$ of a group $N$ is *characteristic* in $
 
 Try each problem before opening its solution.
 
-**Problem 1** (from [[grp.foundations.subgroups-of-cyclic]]). Let $N$ be a cyclic normal subgroup of a group $G$. Show that every subgroup of $N$ is normal in $G$.
+**Problem 1** (from [[grp.cosets.subgroup-of-normal-cyclic]]). Let $N$ be a cyclic normal subgroup of a group $G$. Show that every subgroup of $N$ is normal in $G$.
 
 <details>
 <summary>Solution</summary>
@@ -117,14 +117,14 @@ What looks like the cue and is not:
 
 The six instances are in order of increasing disguise. In the first the normal subgroup and the characteristic subgroup are both in plain view. In the last, the group in which the move is made is not the group of the statement.
 
-<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4 check=script -->
+<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4 check=attacked,script -->
 **The Klein four-group in $S_4$.** *Serves* [[grp.zoo.s4]].
 
 *$V_4$ is normal in $S_4$.* The alternating group $A_4$ has index $2$ in $S_4$, so it is normal ([[grp.cosets.index-two-normal]]). Its $12$ elements are $e$, the $3$ products of two disjoint transpositions and the $8$ three-cycles. A subgroup of $A_4$ of order $4$ contains no element of order $3$, since the order of an element divides the order of the subgroup ([[grp.cosets.lagrange]]); so it consists of $e$ and the three products of two transpositions, and it is $V_4$. Thus $V_4$ is the only subgroup of $A_4$ of order $4$. An automorphism of $A_4$ maps $V_4$ to a subgroup of order $4$, so to $V_4$: it is characteristic in $A_4$, and so normal in $S_4$.
 
-The same subgroup is also $A_4'$, the derived subgroup of $A_4$ ([[grp.zoo.a4-derived-subgroup-and-quotient]]), which is a second way of seeing that it is characteristic in $A_4$. And here a direct check is also short: conjugation in $S_4$ preserves cycle type, and $V_4$ consists of $e$ and all elements of $S_4$ of type $(2,2)$. What the move does not use is any computation in $S_4$ outside $A_4$, and uniqueness in $S_4$ is not available: $S_4$ has $7$ subgroups of order $4$, of which $3$ are cyclic and $4$ are isomorphic to $V_4$.
+The same subgroup is also $A_4'$, the derived subgroup of $A_4$ ([[grp.zoo.a4-derived-subgroup-and-quotient]]), which is a second way of seeing that it is characteristic in $A_4$. And here a direct check is also short: conjugation in $S_4$ preserves cycle type, and $V_4$ consists of $e$ and all elements of $S_4$ of type $(2,2)$. What the move does not use is any computation in $S_4$ outside $A_4$, and uniqueness of its order in $S_4$ is not available: $S_4$ has $7$ subgroups of order $4$, of which $3$ are cyclic and $4$ are isomorphic to $V_4$. (Other properties do single $V_4$ out in $S_4$, such as consisting of $e$ and all elements of type $(2,2)$, which is the direct check just given.)
 
-<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3 check=script -->
+<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3 check=attacked,script -->
 **A quaternion subgroup of $GL_2(\mathbb{F}_3)$.** *Serves* [[grp.zoo.gl2-f3]].
 
 $GL_2(\mathbb{F}_3)$ has $(9 - 1)(9 - 3) = 48$ elements: $8$ choices of a non-zero first column, and $6$ choices of a second column outside the line spanned by the first ([[grp.linear.order-of-gl]]). The determinant is a homomorphism onto $\lbrace 1, -1 \rbrace = \mathbb{F}_3^{\times}$, so its kernel $SL_2(\mathbb{F}_3)$ is a normal subgroup of order $24$.
@@ -132,16 +132,16 @@ $GL_2(\mathbb{F}_3)$ has $(9 - 1)(9 - 3) = 48$ elements: $8$ choices of a non-ze
 *The elements of $SL_2(\mathbb{F}_3)$ whose order is a power of $2$.* Let $A \in SL_2(\mathbb{F}_3)$ and $t = \operatorname{tr} A$. Since $\det A = 1$, the Cayley–Hamilton theorem gives $A^2 = tA - I$.
 
 - If $A^2 = I$ then $tA = 2I = -I$. If $t = 0$ this says $0 = -I$, impossible; so $t = \pm 1$ and $A = -t^{-1} I$, a scalar matrix, which is $I$ or $-I$. So $I$ and $-I$ are the only elements with $A^2 = I$.
-- If $A$ has order $4$ then $A^2$ has order $2$, so $A^2 = -I$, and then $tA = A^2 + I = 0$, so $t = 0$. Conversely, $t = 0$ gives $A^2 = -I$ and order $4$. The matrices $\begin{pmatrix} a & b \\ c & -a \end{pmatrix}$ with $-a^2 - bc = 1$ number $6$: $a = 0$ and $bc = -1$ gives $2$, and $a = \pm 1$ and $bc = 1$ gives $2$ each.
+- If $A$ has order $4$ then $A^2$ has order $2$, so $A^2 = -I$, and then $tA = A^2 + I = 0$, so $t = 0$. Conversely, $t = 0$ gives $A^2 = -I$ and order $4$. The matrices with first row $(a, b)$, second row $(c, -a)$ and determinant $-a^2 - bc = 1$ number $6$: $a = 0$ and $bc = -1$ gives $2$, and $a = \pm 1$ and $bc = 1$ gives $2$ each.
 - No element has order $8$: then $B = A^2$ would have order $4$, so $\operatorname{tr} B = 0$; but $B = tA - I$ has trace $t^2 - 2$, and $t^2 = 2$ has no solution in $\mathbb{F}_3$, whose squares are $0$ and $1$.
 
-So exactly $8$ elements of $SL_2(\mathbb{F}_3)$ have order a power of $2$. A Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ has $8$ elements, all of order a power of $2$, so it consists of exactly these $8$ elements. Hence $SL_2(\mathbb{F}_3)$ has exactly one subgroup $Q$ of order $8$. It is isomorphic to $Q_8$: it has one element of order $2$, six of order $4$ and none of order $8$, and among the five groups of order $8$ only $Q_8$ has a single element of order $2$ and no element of order $8$ ([[grp.classification.order-8]]).
+No element has order $16$ or a higher power of $2$, since the order of an element divides $|SL_2(\mathbb{F}_3)| = 24$ ([[grp.cosets.lagrange]]). So exactly $8$ elements of $SL_2(\mathbb{F}_3)$ have order a power of $2$. A Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ has $8$ elements, all of order a power of $2$, so it consists of exactly these $8$ elements. Hence $SL_2(\mathbb{F}_3)$ has exactly one subgroup $Q$ of order $8$. It is isomorphic to $Q_8$: it has one element of order $2$, six of order $4$ and none of order $8$, and among the five groups of order $8$ only $Q_8$ has a single element of order $2$ and no element of order $8$ ([[grp.classification.order-8]]).
 
 *$Q$ is normal in $GL_2(\mathbb{F}_3)$.* An automorphism of $SL_2(\mathbb{F}_3)$ maps $Q$ to a subgroup of order $8$, which is $Q$; so $Q$ is characteristic in the normal subgroup $SL_2(\mathbb{F}_3)$, and normal in $GL_2(\mathbb{F}_3)$.
 
-The disguise is mild but real. $Q$ is not the only subgroup of order $8$ in $GL_2(\mathbb{F}_3)$, which has $7$ of them, and it is not a Sylow subgroup there, since the Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$ have order $16$. Uniqueness holds one level down, and the move carries the conclusion up.
+The disguise is mild but real. $Q$ is not the only subgroup of order $8$ in $GL_2(\mathbb{F}_3)$, which has $7$ of them, and it is not a Sylow subgroup there, since the Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$ have order $16$. Uniqueness of its order holds one level down, and the move carries the conclusion up. Other properties do single $Q$ out in $GL_2(\mathbb{F}_3)$ itself: the $6$ elements of order $4$ of $GL_2(\mathbb{F}_3)$ all lie in $SL_2(\mathbb{F}_3)$, so $Q$ is the subgroup generated by all elements of order $4$; and of the $7$ subgroups of order $8$, $3$ are cyclic, $3$ are dihedral and only $Q$ is quaternion. Each of these needs a computation in the whole of $GL_2(\mathbb{F}_3)$, which the move avoids.
 
-<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian check=none -->
+<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian check=attacked -->
 **A minimal normal subgroup of a solvable group.** *Serves* [[grp.solvable.minimal-normal-elementary-abelian]].
 
 Let $G$ be a finite solvable group and $M$ a minimal normal subgroup: $M \ne \lbrace e \rbrace$ is normal in $G$, and no normal subgroup of $G$ lies strictly between $\lbrace e \rbrace$ and $M$. *Then $M$ is elementary abelian: abelian, with every element other than $e$ of the same prime order $p$.* The move is made twice, and each time minimality turns "normal in $G$" into "all or nothing".
@@ -150,20 +150,20 @@ Let $G$ be a finite solvable group and $M$ a minimal normal subgroup: $M \ne \lb
 
 *$M$ has prime exponent.* Let $p$ be a prime dividing $|M|$ and let $\Omega = \lbrace x \in M : x^p = e \rbrace$. Because $M$ is abelian, $(xy)^p = x^p y^p$, so $\Omega$ is a subgroup; it contains an element of order $p$ by [[grp.actions.cauchy]], so $\Omega \ne \lbrace e \rbrace$. An automorphism $\alpha$ of $M$ satisfies $\alpha(x)^p = \alpha(x^p)$, so it maps $\Omega$ into $\Omega$: $\Omega$ is characteristic in $M$, hence normal in $G$. By minimality $\Omega = M$.
 
-In $A_4$ and in $S_4$ the only minimal normal subgroup is $V_4$; in $GL_2(\mathbb{F}_3)$ it is $\lbrace I, -I \rbrace$. Solvability was used once, to rule out $M' = M$; in $A_5$, which is its own minimal normal subgroup, that is what happens.
+In $A_4$ and in $S_4$ the only minimal normal subgroup is $V_4$; in $GL_2(\mathbb{F}_3)$ it is $\lbrace I, -I \rbrace$. Solvability was used once, to rule out $M' = M$, and only through $M$: the argument proves that a minimal normal subgroup $M$ of any finite group is elementary abelian provided $M$ itself is solvable. In $A_5$, which is its own minimal normal subgroup and is not solvable, $M' = M$ is what happens.
 
-<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup check=none -->
+<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup check=attacked -->
 **The Fitting subgroup.** *Serves* [[grp.nilpotent.fitting-subgroup]] and [[grp.nilpotent.fitting-as-product-of-p-cores]].
 
-Let $G$ be finite. For each prime $p$ the product of two normal $p$-subgroups $P_1, P_2$ of $G$ is a normal subgroup of order $|P_1||P_2|/|P_1 \cap P_2|$ ([[grp.cosets.product-formula]]), again a power of $p$; so $G$ has a largest normal $p$-subgroup $O_p(G)$. Put $F = \prod_p O_p(G)$, over the primes dividing $|G|$. *Then $F$ is a nilpotent normal subgroup of $G$ that contains every nilpotent normal subgroup of $G$.*
+Let $G$ be finite. For each prime $p$ the product of two normal $p$-subgroups $P_1, P_2$ of $G$ is a normal subgroup of order $|P_1||P_2|/|P_1 \cap P_2|$ ([[grp.cosets.product-formula]]), again a power of $p$; so $G$ has a largest normal $p$-subgroup $O_p(G)$. Put $F = F(G) = \prod_p O_p(G)$, over the primes dividing $|G|$. *Then $F$ is a nilpotent normal subgroup of $G$ that contains every nilpotent normal subgroup of $G$.*
 
-$F$ is normal, as a product of normal subgroups. For different primes $p \ne q$ the subgroups $O_p(G)$ and $O_q(G)$ meet trivially, their orders being coprime, and both are normal, so for $x \in O_p(G)$ and $y \in O_q(G)$ the element $x y x^{-1} y^{-1}$ lies in both and is $e$. Each $O_p(G)$ meets the product of the others trivially, again by orders. So $F$ is the internal direct product of the $O_p(G)$, a direct product of groups of prime power order, and it is nilpotent ([[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.finite-characterisation]]).
+$F$ is normal, as a product of normal subgroups. For different primes $p \ne q$ the subgroups $O_p(G)$ and $O_q(G)$ meet only in $e$, their orders being coprime, and both are normal, so for $x \in O_p(G)$ and $y \in O_q(G)$ the element $x y x^{-1} y^{-1}$ lies in both and is $e$. Fix $p$ and let $M_p$ be the product of the $O_q(G)$ with $q \ne p$. It is a normal subgroup, and its order divides the product of their orders: adding one normal factor $B$ to a product $A$ gives order $|A||B|/|A \cap B|$ by [[grp.cosets.product-formula]], which divides $|A||B|$; induct on the number of factors. So $|M_p|$ is prime to $p$, and $O_p(G)$ meets $M_p$ only in $e$, since the order of the intersection divides both $|O_p(G)|$ and $|M_p|$. So $F$ is the internal direct product of the $O_p(G)$, a direct product of groups of prime power order, and it is nilpotent ([[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.finite-characterisation]]).
 
 Now let $N$ be any nilpotent normal subgroup of $G$. Because $N$ is nilpotent, for each prime $p$ it has exactly one Sylow $p$-subgroup $N_p$, and $N$ is the product of these ([[grp.nilpotent.finite-characterisation]]). The subgroup $N_p$ is the only subgroup of $N$ of its order, so it is characteristic in $N$, and therefore normal in $G$. Being a normal $p$-subgroup of $G$, it lies in $O_p(G)$. So $N = \prod_p N_p \le F$.
 
 The disguise: the subgroup passed through is "the Sylow $p$-subgroup of $N$", which in a general group is a choice. It is free of choices here only because $N$ is nilpotent, and that is where the hypothesis on $N$ is spent. For example $F(S_4) = V_4$ and $F(GL_2(\mathbb{F}_3)) = Q$, the subgroup of the previous instance.
 
-<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-order-pqr check=none -->
+<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-order-pqr check=attacked -->
 **Groups of order $pqr$.** *Serves* [[grp.sylow.order-pqr]].
 
 Let $p < q < r$ be primes and $|G| = pqr$. *Then the Sylow $r$-subgroup of $G$ is normal.*
@@ -176,9 +176,9 @@ elements, more than $pqr$ because $q, r \ge 2$. So some Sylow subgroup $S$ is no
 
 *The Sylow $r$-subgroup is normal.* If $S$ is the Sylow $r$-subgroup we are done. Otherwise $|S| = s$ with $s \in \lbrace p, q \rbrace$, and $G/S$ has order $\ell r$ with $\ell$ the third prime, $\ell < r$. In $G/S$ the number of Sylow $r$-subgroups divides $\ell$ and is $1$ modulo $r$, so it is $1$, and that subgroup is normal in $G/S$. Its preimage $H$ in $G$ is normal ([[grp.homs.correspondence]]) and has order $sr$. In $H$ the number of Sylow $r$-subgroups divides $s < r$ and is $1$ modulo $r$, so $H$ has exactly one subgroup $R$ of order $r$. Then $R$ is characteristic in $H$, and $H$ is normal in $G$, so $R$ is normal in $G$.
 
-The disguise: the normal subgroup $N$ that the move needs is not in the statement. It has to be manufactured, from the normal subgroup $S$ found by counting and the quotient $G/S$. The subgroup $R$ is unique in $H$ but not known to be unique in $G$ until the end.
+The disguise: the normal subgroup $N$ that the move needs is not in the statement. It has to be manufactured, from the normal subgroup $S$ found by counting and the quotient $G/S$. The subgroup $R$ is unique in $H$, but it is not shown unique in $G$ by counting. Once $H$ is in hand, uniqueness in $G$ also follows: for any Sylow $r$-subgroup $R_1$ of $G$, the subgroup $R_1 H / H$ of $G/H$ has order dividing both $r$ and $[G:H] = \ell \ne r$, so $R_1 \le H$ and $R_1 = R$. That route, [[tech.show-normal-by-uniqueness]] with [[tech.squeeze-by-coprime-divisibility]], needs the same manufactured $H$.
 
-<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-normaliser-of-a-sylow-normaliser check=none -->
+<!-- unit: kind=example id=tech.pass-through-a-characteristic-subgroup.eg-normaliser-of-a-sylow-normaliser check=attacked -->
 **The normaliser of the normaliser of a Sylow subgroup.** *Serves* [[grp.sylow.normaliser-self-normalising]].
 
 Let $P$ be a Sylow $p$-subgroup of a finite group $G$ and $M = N_G(P)$. *Then $N_G(M) = M$.*
@@ -191,7 +191,7 @@ The disguise: nothing in sight is normal in $G$, and $P$ is not normal in $G$. T
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do check=script -->
+<!-- unit: kind=false-statement id=tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do check=attacked,script -->
 **False: "a normal subgroup of the normal subgroup will do."**
 
 *The claim.* If $K$ is normal in $N$ and $N$ is normal in $G$, then $K$ is normal in $G$.
@@ -200,11 +200,11 @@ The disguise: nothing in sight is normal in $G$, and $P$ is not normal in $G$. T
 
 *A witness.* In $D_4$, the subgroup $N = \lbrace e, r^2, s, r^2 s \rbrace$ has index $2$, so it is normal; it is abelian, so $K = \lbrace e, s \rbrace$ is normal in $N$. But $r s r^{-1} = r \cdot r s = r^2 s$, because $s r^{-1} = r s$; so $K$ is not normal in $D_4$ ([[grp.zoo.d4-normality-not-transitive]]). This is the smallest witness. A witness has to be non-abelian, and the only non-abelian group of order less than $8$ is $S_3$ ([[grp.classification.order-up-to-7]]), whose normal subgroups are $\lbrace e \rbrace$, $A_3$ and $S_3$, and the only subgroups of $A_3$ are $\lbrace e \rbrace$ and $A_3$.
 
-Strengthening the outer link does not help. In $A_4$, the subgroup $V_4$ is characteristic (worked instance above, inside $A_4$), and $\langle (1\,2)(3\,4) \rangle$ is normal in the abelian group $V_4$; it is not normal in $A_4$ (Problem 1). So "normal in characteristic is normal" is false as well ([[grp.homs.false-normal-in-characteristic]]). For this weaker claim $A_4$, of order $12$, is the smallest witness. In $D_4$ the two subgroups $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$ are exchanged by the automorphism with $r \mapsto r$, $s \mapsto rs$, so neither is characteristic; and the other non-abelian groups of order at most $11$, namely $S_3$, $Q_8$ and $D_5$, have no witness even to the first claim.
+Strengthening the outer link does not help. In $A_4$, the subgroup $V_4$ is characteristic (worked instance above, inside $A_4$), and $\langle (1\,2)(3\,4) \rangle$ is normal in the abelian group $V_4$; it is not normal in $A_4$ (Problem 1). So "normal in characteristic is normal" is false as well ([[grp.homs.false-normal-in-characteristic]]). For this weaker claim $A_4$, of order $12$, is the smallest witness. In $D_4$ the two subgroups $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$ are exchanged by the automorphism with $r \mapsto r$, $s \mapsto rs$, so neither is characteristic; the remaining characteristic subgroups of $D_4$ are $\lbrace e \rbrace$, $Z(D_4) = \langle r^2 \rangle$, $\langle r \rangle$ and $D_4$ itself. The first three are cyclic and normal, so every subgroup of each is normal in $D_4$ by Problem 1; and with $D_4$ itself as the middle group, $K$ is normal in $D_4$ by hypothesis. So $D_4$ has no witness. The other non-abelian groups of order at most $11$, namely $S_3$, $Q_8$ and $D_5$, have no witness even to the first claim.
 
 *The step that breaks.* For $g \in G$, $c_g$ restricts to an automorphism of $N$, and normality of $K$ in $N$ controls only the automorphisms $c_n$ with $n \in N$. In $D_4$, conjugation by $r$ restricts to the automorphism of $N$ that fixes $e, r^2$ and exchanges $s$ and $r^2 s$; it is not a conjugation of $N$, since $N$ is abelian and all its conjugations are the identity. It is the inner link, $K$ in $N$, that must be strong.
 
-<!-- unit: kind=false-statement id=tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do check=script -->
+<!-- unit: kind=false-statement id=tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do check=attacked,script -->
 **False: "a Sylow subgroup of the normal subgroup will do."**
 
 *The claim.* If $N$ is a normal subgroup of a finite group $G$ and $P$ is a Sylow $p$-subgroup of $N$, then $P$ is normal in $G$.
@@ -215,7 +215,7 @@ Strengthening the outer link does not help. In $A_4$, the subgroup $V_4$ is char
 
 *The step that breaks.* Characteristic means that each automorphism maps $P$ to $P$ itself, not merely to a subgroup of the same kind. An automorphism of $N$ permutes the Sylow $p$-subgroups of $N$, and conjugation by $r$ moves $P$ to the Sylow $2$-subgroup $\lbrace e, r^2 s \rbrace$. The definition "a Sylow $p$-subgroup" contains a choice. What survives is a statement about the whole family: $G$ permutes the Sylow $p$-subgroups of $N$, and that is the Frattini argument ([[grp.sylow.frattini-argument]]); or one takes the subgroup that involves no choice, the intersection $O_p(N)$ of all of them.
 
-<!-- unit: kind=false-statement id=tech.pass-through-a-characteristic-subgroup.false-the-middle-group-need-not-be-normal check=script -->
+<!-- unit: kind=false-statement id=tech.pass-through-a-characteristic-subgroup.false-the-middle-group-need-not-be-normal check=attacked,script -->
 **False: "the middle group need not be normal."**
 
 *The claim.* If $K$ is characteristic in a subgroup $H$ of $G$, then $K$ is normal in $G$. A version that occurs in practice: a Sylow $p$-subgroup $P$ is characteristic in its normaliser $N_G(P)$, so $P$ is normal in $G$.
@@ -228,17 +228,17 @@ Strengthening the outer link does not help. In $A_4$, the subgroup $V_4$ is char
 
 ## Near techniques
 
-**[[tech.show-normal-by-uniqueness]].** Both are at work in the instance on $GL_2(\mathbb{F}_3)$. Uniqueness in the whole group is not available: $GL_2(\mathbb{F}_3)$ has $7$ subgroups of order $8$. Uniqueness in $SL_2(\mathbb{F}_3)$ is available, and it shows that $Q$ is characteristic there; the present move then carries normality up to $GL_2(\mathbb{F}_3)$. The two often work as a pair in this way: uniqueness supplies the characteristic subgroup, and this move moves it up one level. They separate in both directions. In a group of order $45$ the count $n_5 = 1$ makes the Sylow $5$-subgroup normal at once, with no middle group (Exercise 2). And in Problem 3 the subgroup passed through is characteristic for a reason that is not uniqueness: with $N = S_4$, the last non-trivial term of the derived series is $V_4$, one of $7$ subgroups of order $4$ of $S_4$.
+**[[tech.show-normal-by-uniqueness]].** Both are at work in the instance on $GL_2(\mathbb{F}_3)$. Uniqueness of its order in the whole group is not available: $GL_2(\mathbb{F}_3)$ has $7$ subgroups of order $8$. Uniqueness of its order in $SL_2(\mathbb{F}_3)$ is available, and it shows that $Q$ is characteristic there; the present move then carries normality up to $GL_2(\mathbb{F}_3)$. (Uniqueness for another property is available in $GL_2(\mathbb{F}_3)$, as that instance says at its end, but finding it means computing in the whole group.) The two often work as a pair in this way: uniqueness supplies the characteristic subgroup, and this move moves it up one level. Neither replaces the other in general. In a group of order $45$ the count $n_5 = 1$ makes the Sylow $5$-subgroup normal at once, with no middle group (Exercise 2). In the other direction no example can separate them completely, since a characteristic subgroup is always the only subgroup with some property that automorphisms preserve, if only "being this term of the derived series". But the subgroup passed through can be characteristic for a reason other than uniqueness of its order, of its isomorphism type, or among the normal subgroups of its order. Take $N = S_3 \times C_3$ in Problem 3. Its derived subgroup is $A_3 \times \lbrace e \rbrace$, and that is abelian, so it is the last non-trivial term of the derived series. Yet $N$ has four subgroups of order $3$, all cyclic, and two of them, $A_3 \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times C_3$, are normal in $N$: uniqueness by order, by isomorphism type and by normality all fail.
 
-**[[tech.combine-all-conjugates]].** Both solve: *let $N$ be normal in a finite group $G$ and let $P$ be a Sylow $p$-subgroup of $N$; find a normal subgroup of $G$ contained in $P$, as large as possible.* Combining conjugates gives the core $\bigcap_{g \in G} g P g^{-1}$. Passing through gives $O_p(N)$, the intersection of the Sylow $p$-subgroups of $N$, which is characteristic in $N$ because automorphisms of $N$ permute those subgroups, and so is normal in $G$. They are the same subgroup. Each $g P g^{-1}$ lies in $g N g^{-1} = N$ and has the order of $P$, so it is a Sylow $p$-subgroup of $N$, and the core contains $O_p(N)$; conversely every Sylow $p$-subgroup of $N$ is $n P n^{-1}$ for some $n \in N$, so $O_p(N)$ is the intersection over $g \in N$ only and contains the core. For example, with $G = S_4 \times C_2$, $N = S_4 \times \lbrace e \rbrace$ and $P$ a Sylow $2$-subgroup of $N$, both give $V_4 \times \lbrace e \rbrace$. The techniques part company when there is no normal subgroup to pass through: to get a normal subgroup inside a subgroup of small index, as in Exercise 5, only the conjugates are available.
+**[[tech.combine-all-conjugates]].** Both solve: *let $N$ be normal in a finite group $G$ and let $P$ be a Sylow $p$-subgroup of $N$; find a normal subgroup of $G$ contained in $P$, as large as possible.* Combining conjugates gives the core $\bigcap_{g \in G} g P g^{-1}$. Passing through gives $O_p(N)$, the intersection of the Sylow $p$-subgroups of $N$, which is characteristic in $N$ because automorphisms of $N$ permute those subgroups, and so is normal in $G$. They are the same subgroup. Each $g P g^{-1}$ lies in $g N g^{-1} = N$ and has the order of $P$, so it is a Sylow $p$-subgroup of $N$, and the core contains $O_p(N)$; conversely every Sylow $p$-subgroup of $N$ is $n P n^{-1}$ for some $n \in N$, so $O_p(N)$ is the intersection over $g \in N$ only and contains the core. For example, with $G = S_4 \times C_2$, $N = S_4 \times \lbrace e \rbrace$ and $P$ a Sylow $2$-subgroup of $N$, both give $V_4 \times \lbrace e \rbrace$. The techniques part company when there is no normal subgroup to pass through. If all that is known is a subgroup $H$ of finite index $n$ in $G$, nothing characteristic is in sight, and the intersection of the conjugates of $H$ is still a normal subgroup of $G$ inside $H$, of index dividing $n!$ ([[grp.cosets.core]], [[grp.actions.n-factorial]]). In Exercise 5 both are available: $V_4$ is characteristic in the normal subgroup $A_4$, and the conjugates of $P$ can be intersected. There the conjugates are the shorter route to showing that $V_4$ is the largest normal subgroup inside $P$; the solution of Exercise 5 also gives a route without them.
 
-**[[tech.take-a-minimal-normal-subgroup]].** Both solve Problem 3 when $G$ is finite. The route given there passes the derived series of $N$ through $N$. The other route takes a normal subgroup $M$ of $G$ with $\lbrace e \rbrace \ne M \le N$ of least possible order; it is a minimal normal subgroup of $G$, it is solvable because it lies in $N$, and so it is elementary abelian by the third worked instance. That instance is itself two applications of the present move, so the second route uses the move too, hidden inside a theorem. The comparison: the derived series route works in any group, finite or not, and names the subgroup; the minimal normal route needs finiteness but gives more, an elementary abelian subgroup on which $G$ acts. Where the minimal normal subgroup is the whole idea, as in the proofs of [[grp.solvable.hall-existence]] and [[grp.solvable.schur-zassenhaus]], it is taken in order to pass to $G/M$ and use induction; the present move does nothing of that kind.
+**[[tech.take-a-minimal-normal-subgroup]].** Both solve Problem 3 when $G$ is finite. The route given there passes the derived series of $N$ through $N$. The other route takes a normal subgroup $M$ of $G$ with $\lbrace e \rbrace \ne M \le N$ of least possible order; it is a minimal normal subgroup of $G$, and it is solvable because it lies in $N$ ([[grp.solvable.closure-properties]]). The third worked instance is stated for a solvable $G$, but its proof uses only that $M$ is solvable, as it says at its end; so $M$ is elementary abelian. That instance is itself two applications of the present move, so the second route uses the move too, hidden inside a theorem. The comparison: the derived series route works in any group, finite or not, and names the subgroup; the minimal normal route needs finiteness but gives more, an elementary abelian subgroup on which $G$ acts. Where the minimal normal subgroup is the whole idea, as in the proofs of [[grp.solvable.hall-existence]] and [[grp.solvable.schur-zassenhaus]], it is taken in order to pass to $G/M$ and use induction; the present move does nothing of that kind.
 
 ## Choose the technique
 
 Fifteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $D_{12}$ be the dihedral group of order $24$, with $r$ a rotation of order $12$ and $s$ a reflection.
 
 (a) How many subgroups of $\langle r \rangle$ are normal in $D_{12}$?
@@ -248,7 +248,7 @@ Fifteen exercises. Some are solved by the move of this lesson and some are not; 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* In (a) a normal subgroup is in hand, $\langle r \rangle$, which has index $2$, and the question is about its subgroups; it is cyclic, so each of its subgroups is described by its order alone. In (b) the subgroups of order $2$ generated by reflections lie in no cyclic normal subgroup, and they are best tested by one conjugation.
+*How the choice could be made.* In (a) a normal subgroup is in hand, $\langle r \rangle$, which has index $2$, and the question is about its subgroups; it is cyclic, so each of its subgroups is described by its order alone. A direct check is as short here: the subgroups of $\langle r \rangle$ are the $\langle r^d \rangle$, and $\langle r^d \rangle$ is normalised by $r$, which commutes with $r^d$, and by $s$, since $s r^d s^{-1} = r^{-d}$; as $r$ and $s$ generate $D_{12}$, that settles every subgroup at once. The move is the route that needs no relation of $D_{12}$ at all. In (b) the subgroups of order $2$ generated by reflections lie in no cyclic normal subgroup, and they are best tested by one conjugation.
 
 **Answer.** (a) $6$. (b) $13$, of which $12$ are not normal.
 
@@ -262,7 +262,7 @@ Fifteen exercises. Some are solved by the move of this lesson and some are not; 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? Every group of order $45$ has a normal subgroup of order $5$.
 
 <details>
@@ -276,18 +276,18 @@ Let $|G| = 45 = 3^2 \cdot 5$. The number $n_5$ of Sylow $5$-subgroups divides $9
 
 **Techniques.** [[tech.narrow-the-sylow-count]] and [[tech.show-normal-by-uniqueness]].
 
-**Where else.** [[grp.sylow.order-pq]]; [[grp.sylow.normal-iff-unique]]; Exercise 8, where uniqueness in $G$ is not available and the move of this lesson is needed.
+**Where else.** [[grp.sylow.order-pq]]; [[grp.sylow.normal-iff-unique]]; Exercise 8, where counting in $G$ does not give uniqueness and the move of this lesson is used.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.03 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.03 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 3.** The following argument claims to show that in the dihedral group $D_4$ of order $8$ the subgroup $\lbrace e, s \rbrace$ is normal. Exactly one step is wrong. Which one, and why?
 
 1. $K = \lbrace e, r^2, s, r^2 s \rbrace$ is a subgroup of $D_4$ of index $2$, so $K$ is normal in $D_4$.
 2. $K$ is abelian, since $r^2$ commutes with every element of $D_4$ and every element of $K$ is a product of $r^2$ and $s$.
 3. Every subgroup of an abelian group is normal in it, so $\lbrace e, s \rbrace$ is normal in $K$.
 4. Every subgroup of an abelian group is characteristic in it, because every automorphism of a group is a conjugation, and the conjugations of an abelian group are all the identity map.
-5. A characteristic subgroup of a normal subgroup is normal; by steps 1 and 4, $\lbrace e, s \rbrace$ is normal in $D_4$.
+5. For $g \in D_4$, conjugation by $g$ maps $K$ onto $K$ by step 1, so it restricts to an automorphism of $K$, and by step 4 that automorphism maps $\lbrace e, s \rbrace$ to itself. So $\lbrace e, s \rbrace$ is normal in $D_4$.
 
 <details>
 <summary>Solution</summary>
@@ -296,9 +296,9 @@ Let $|G| = 45 = 3^2 \cdot 5$. The number $n_5$ of Sylow $5$-subgroups divides $9
 
 **Answer.** Step 4.
 
-Not every automorphism is a conjugation. $K$ is a copy of $V_4$: each of $r^2$, $s$, $r^2 s$ has order $2$ and the product of any two of them is the third. So every permutation of these three elements that fixes $e$ is an automorphism of $K$, and the one that exchanges $s$ and $r^2 s$ moves $\lbrace e, s \rbrace$ to $\lbrace e, r^2 s \rbrace$. That automorphism even comes from $D_4$: it is the restriction of $c_r$, since $r s r^{-1} = r^2 s$ and $r$ commutes with $r^2$. So the conclusion is false as well as unproved: $\lbrace e, s \rbrace$ is not normal in $D_4$.
+Not every automorphism is a conjugation. $K$ is a copy of $V_4$: each of $r^2$, $s$, $r^2 s$ has order $2$ and the product of any two of them is the third. So every permutation of these three elements, with $e$ fixed, is an automorphism of $K$, and the one that exchanges $s$ and $r^2 s$ moves $\lbrace e, s \rbrace$ to $\lbrace e, r^2 s \rbrace$. That automorphism even comes from $D_4$: it is the restriction of $c_r$, since $r s r^{-1} = r^2 s$ and $r$ commutes with $r^2$. So the conclusion is false as well as unproved: $\lbrace e, s \rbrace$ is not normal in $D_4$.
 
-Steps 1, 2, 3 and 5 are true. Step 5 is the move; it fails here only because its hypothesis, supplied by step 4, fails.
+Steps 1, 2 and 3 are true, and step 5 is a valid inference from steps 1 and 4. Step 5 is the move; it fails here only because its hypothesis, supplied by step 4, fails.
 
 **Techniques.** None from the registry. The solution exhibits an automorphism of $K$ that moves the subgroup, and confirms with one conjugation that the conclusion is false.
 
@@ -306,7 +306,7 @@ Steps 1, 2, 3 and 5 are true. Step 5 is the move; it fails here only because its
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.04 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.04 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 4.** Find a finite group $G$, a normal subgroup $N$ of $G$ and a Sylow subgroup $P$ of $N$ such that $P$ is normal in $N$ but not normal in $G$, or show that no such example exists.
 
 <details>
@@ -326,7 +326,7 @@ Compare [[tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-wi
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $P$ be a Sylow $2$-subgroup of $S_4$. Find the largest subgroup of $P$ that is normal in $S_4$.
 
 <details>
@@ -336,15 +336,17 @@ Compare [[tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-wi
 
 **Answer.** $V_4$.
 
-The Sylow $2$-subgroups of $S_4$ have order $8$ and are the conjugates of $P$ ([[grp.sylow.conjugacy]]). Their number divides $3$ and is odd and greater than $1$, since $P$ is not normal (for instance the Sylow $2$-subgroup $\langle (1\,2\,3\,4), (1\,3) \rangle$ is carried by $c_{(1\,2)}$ to $\langle (1\,3\,4\,2), (2\,3) \rangle$, which contains the transposition $(2\,3)$ that the first does not). So there are $3$, and the largest normal subgroup of $S_4$ inside $P$ is their intersection $C$ ([[grp.cosets.core]]). $V_4$ is a normal $2$-subgroup of $S_4$, so it lies in every Sylow $2$-subgroup ([[grp.sylow.p-core]]), and $V_4 \le C$. Two different subgroups of order $8$ meet in a subgroup of order at most $4$, so $|C| \le 4$. Hence $C = V_4$.
+The Sylow $2$-subgroups of $S_4$ have order $8$ and are the conjugates of $P$ ([[grp.sylow.conjugacy]]). Their number divides $3$, and it is greater than $1$, since $c_{(1\,2)}$ carries the Sylow $2$-subgroup $\langle (1\,2\,3\,4), (1\,3) \rangle$ to a different one, $\langle (1\,3\,4\,2), (2\,3) \rangle$, which contains the transposition $(2\,3)$ that the first does not. So there are $3$, and the largest normal subgroup of $S_4$ inside $P$ is their intersection $C$ ([[grp.cosets.core]]). $V_4$ is a normal $2$-subgroup of $S_4$, so it lies in every Sylow $2$-subgroup ([[grp.sylow.p-core]]), and $V_4 \le C$. Two different subgroups of order $8$ meet in a subgroup of order at most $4$, so $|C| \le 4$. Hence $C = V_4$.
 
-**Techniques.** [[tech.combine-all-conjugates]].
+*A route without conjugates of $P$.* Let $K \le P$ be normal in $S_4$, so $|K|$ divides $8$. A normal subgroup contains the whole conjugacy class of each of its elements, and in $S_4$ conjugacy classes are cycle types. If $K$ contained a transposition it would contain all $6$, which generate $S_4$; if it contained a $4$-cycle it would contain all $6$ of them and their squares, the $3$ elements of $V_4$ other than $e$, so at least $10$ elements. Both are impossible, so $K$ has no odd permutation and $K \le P \cap A_4$. Now $P \not\le A_4$, since $8$ does not divide $12$, so $|P \cap A_4|$ is a proper divisor of $8$; and $|P A_4| = 8 \cdot 12 / |P \cap A_4|$ is at most $24$ ([[grp.cosets.product-formula]]), so $|P \cap A_4| = 4$. By the first worked instance $V_4$ is the only subgroup of $A_4$ of order $4$, so $P \cap A_4 = V_4$ and $K \le V_4$. Here the conjugates are the shorter route.
+
+**Techniques.** [[tech.combine-all-conjugates]]; the second route uses none from the registry, only conjugacy classes and orders.
 
 **Where else.** [[grp.cosets.core]]; [[grp.actions.coset-action]], where the core is the kernel of the action on cosets; [[grp.sylow.p-core]], where this intersection is $O_2(S_4)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** For a finite group $X$, let $F(X)$ be the largest nilpotent normal subgroup of $X$ ([[grp.nilpotent.fitting-subgroup]]). Let $N$ be a normal subgroup of a finite group $G$. Show that $F(N) = F(G) \cap N$.
 
 <details>
@@ -364,7 +366,7 @@ The Sylow $2$-subgroups of $S_4$ have order $8$ and are the conjugates of $P$ ([
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $N$ be a normal subgroup of a finite group $G$ and let $P$ be a Sylow $p$-subgroup of $N$. Show that $G = N \cdot N_G(P)$.
 
 <details>
@@ -380,38 +382,40 @@ Let $g \in G$. Because $N$ is normal, $g P g^{-1} \le g N g^{-1} = N$, and it ha
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.08 form=order-lines marking=rule level=2 check=script -->
-**Exercise 8.** The lines below, put in the right order and with the lines that do not belong removed, prove: *in a group $G$ of order $30$ the Sylow $3$-subgroup and the Sylow $5$-subgroup are both normal.* Write $P_3$ and $P_5$ for a Sylow $3$-subgroup and a Sylow $5$-subgroup. Give the order of the lines, and say which lines do not belong.
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.08 form=order-lines marking=rule level=2 check=attacked,script -->
+**Exercise 8.** The lines below, put in the right order and with the lines that do not belong removed, prove: *in a group $G$ of order $30$ the Sylow $3$-subgroup and the Sylow $5$-subgroup are both normal.* Write $P_3$ and $P_5$ for a Sylow $3$-subgroup and a Sylow $5$-subgroup. Give the order of the lines by their numbers, and say which lines do not belong.
 
-- **A.** In the cyclic group $H$ there is exactly one subgroup of order $5$, namely $P_5$, so every automorphism of $H$ maps $P_5$ to itself.
-- **B.** The number of Sylow $5$-subgroups is $1$ or $6$, and the number of Sylow $3$-subgroups is $1$ or $10$. If both were greater than $1$, $G$ would have $6 \times 4 = 24$ elements of order $5$ and $10 \times 2 = 20$ of order $3$, more than $30$ in all. So $P_3$ or $P_5$ is normal in $G$.
-- **C.** Since $P_5$ is normal in $H$ and $H$ is normal in $G$, $P_5$ is normal in $G$.
-- **D.** Because one of $P_3$, $P_5$ is normal, $H = P_3 P_5$ is a subgroup of $G$, of order $3 \cdot 5 = 15$ and index $2$.
-- **E.** By A and F, $P_5$ is characteristic in a normal subgroup of $G$, so $P_5$ is normal in $G$.
-- **F.** $H$ has index $2$, so it is normal in $G$; and a group of order $15$ is cyclic, because $3$ does not divide $5 - 1$.
-- **G.** In the same way $P_3$ is the only subgroup of order $3$ of $H$, and so it is normal in $G$.
-- **H.** The number of Sylow $5$-subgroups divides $30$ and is $1$ modulo $5$, and $6$ does not divide $6$; so it is $1$.
+- **(1)** In the cyclic group $H$ there is exactly one subgroup of order $5$, namely $P_5$, so every automorphism of $H$ maps $P_5$ to itself.
+- **(2)** The number of Sylow $5$-subgroups is $1$ or $6$, and the number of Sylow $3$-subgroups is $1$ or $10$. If both were greater than $1$, $G$ would have $6 \times 4 = 24$ elements of order $5$ and $10 \times 2 = 20$ of order $3$, more than $30$ in all. So $P_3$ or $P_5$ is normal in $G$.
+- **(3)** Since $P_5$ is normal in $H$ and $H$ is normal in $G$, $P_5$ is normal in $G$.
+- **(4)** Because one of $P_3$, $P_5$ is normal, $H = P_3 P_5$ is a subgroup of $G$, of order $3 \cdot 5 = 15$ and index $2$.
+- **(5)** By (6), conjugation by any $g \in G$ maps $H$ onto $H$, so it restricts to an automorphism of $H$; by (1) that automorphism maps $P_5$ to itself. So $P_5$ is normal in $G$.
+- **(6)** $H$ has index $2$, so it is normal in $G$; and a group of order $15$ is cyclic, because $3$ does not divide $5 - 1$.
+- **(7)** In the same way $P_3$ is the only subgroup of order $3$ of $H$, and so it is normal in $G$.
+- **(8)** The number of Sylow $5$-subgroups divides $6$ and is $1$ modulo $5$, so it is $1$.
 
 <details>
 <summary>Solution</summary>
 
 *How the choice could be made.* Counting alone gives only "one of the two is normal". The other must come from a normal subgroup that contains it, and the subgroup of order $15$ is normal because it has index $2$. So the skeleton is: count, build $H$, show $H$ normal and cyclic, pass each Sylow subgroup of $H$ through $H$.
 
-**Answer.** B, D, F, A, E, G. Lines C and H do not belong.
+**Answer.** 2, 4, 6, 1, 5, 7. Lines 3 and 8 do not belong.
 
-*Why this order.* B gives the normal Sylow subgroup that D needs to form the subgroup $P_3 P_5$ ([[grp.cosets.product-formula]]). F needs $H$ from D. A needs $H$ cyclic, from F. E cites A and F. G repeats A and E for $P_3$, so it comes after them.
+*Why this order.* Line 2 gives the normal Sylow subgroup that line 4 needs to form the subgroup $P_3 P_5$ ([[grp.cosets.product-formula]]). Line 6 needs $H$ from line 4. Line 1 needs $H$ cyclic, from line 6. Line 5 cites lines 6 and 1. Line 7 repeats lines 1 and 5 for $P_3$, so it comes after them.
 
-*Why C does not belong.* Normality is not transitive, so "normal in normal" proves nothing ([[tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do]]). Its conclusion is true, but the reason given is not a reason.
+*Why line 3 does not belong.* Normality is not transitive, so "normal in normal" proves nothing ([[tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do]]). Its conclusion is true, but the reason given is not a reason.
 
-*Why H does not belong.* It is false: $6$ does divide $6$, the index of $P_5$, and $6$ is $1$ modulo $5$, so the Sylow theorems alone allow $n_5 = 6$. It is the count of elements in line B that rules out $n_5 = 6$ and $n_3 = 10$ together, and it rules out only the two together.
+*Why line 8 does not belong.* Its conclusion is true, as the proof shows, but its inference is invalid: $6$, the index of $P_5$, has two divisors that are $1$ modulo $5$, namely $1$ and $6$ itself, so the Sylow theorems alone allow $n_5 = 6$. It is the count of elements in line 2 that rules out $n_5 = 6$ and $n_3 = 10$ together, and it rules out only the two together.
 
-**Techniques.** [[tech.count-elements-until-no-room]] in line B, and [[tech.pass-through-a-characteristic-subgroup]] in lines A, E and G.
+*Another route after line 6.* Once $H$ is known to be normal of index $2$, uniqueness in $G$ follows without automorphisms: an element $x$ of odd order has $xH$ of order dividing both $2$ and $|x|$ in $G/H$, so $x \in H$. So every Sylow $5$-subgroup and every Sylow $3$-subgroup of $G$ lies in $H$, and $H$, being cyclic, has only one of each. Both routes need the subgroup $H$; neither can be had from counting in $G$ alone.
 
-**Where else.** [[grp.sylow.order-30]]; [[tech.pass-through-a-characteristic-subgroup.eg-order-pqr]], the general case; [[grp.classification.order-30]].
+**Techniques.** [[tech.count-elements-until-no-room]] in line 2, and [[tech.pass-through-a-characteristic-subgroup]] in lines 1, 5 and 7; the other route is [[tech.squeeze-by-coprime-divisibility]] with [[tech.show-normal-by-uniqueness]].
+
+**Where else.** [[grp.sylow.order-30]]; [[tech.pass-through-a-characteristic-subgroup.eg-order-pqr]], the general case for $P_5$, the Sylow subgroup for the largest prime; [[grp.classification.order-30]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.09 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.09 form=true-false marking=rule level=3 check=attacked -->
 **Exercise 9.** Let $G$ be a group with a normal subgroup $N$ isomorphic to $D_4$. True or false? Give a proof for each.
 
 (a) $G$ has a normal cyclic subgroup of order $4$.
@@ -441,7 +445,7 @@ The move does not apply because the two Klein four-subgroups of $N$, $\lbrace e,
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.10 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.10 form=prove marking=judged level=3 check=attacked -->
 **Exercise 10.** Let $G$ be a group with a normal subgroup $N$ isomorphic to $S_3$. Show that $G$ is the internal direct product of $N$ and the centraliser $C_G(N)$.
 
 <details>
@@ -463,27 +467,27 @@ $N$ and $C$ are normal, $NC = G$ and $N \cap C = \lbrace e \rbrace$, so $G$ is t
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.11 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.11 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 11.** True or false? If $M$ is a minimal normal subgroup of a finite group $G$ and $L$ is a minimal normal subgroup of $M$, then $L$ is a minimal normal subgroup of $G$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* It looks like a case of the move: $M$ is normal in $G$ and $L$ is a distinguished subgroup of $M$. But "a minimal normal subgroup of $M$" is a choice whenever $M$ has several, and a minimal normal subgroup $M$ has no characteristic subgroups other than $\lbrace e \rbrace$ and $M$, since by the move each would be normal in $G$. So unless $L = M$ the move cannot apply, and a small group should decide.
+*How the choice could be made.* It looks like a case of the move: $M$ is normal in $G$ and $L$ is a distinguished subgroup of $M$. But "a minimal normal subgroup of $M$" is a choice whenever $M$ has several, and a minimal normal subgroup $M$ has no characteristic subgroups other than $\lbrace e \rbrace$ and $M$, since by the move each would be normal in $G$. So unless $L = M$ the move cannot apply. In fact minimality decides the matter without the move. If $L \ne M$, then $L$ is a normal subgroup of $M$ with $\lbrace e \rbrace \ne L < M$, so by the minimality of $M$ it is not normal in $G$ at all. The statement therefore fails for every $L \ne M$; and $L = M$ is a minimal normal subgroup of $M$ exactly when $M$ is simple. What remains is to find a minimal normal subgroup that is not simple, and the small groups supply one.
 
 **Answer.** False.
 
 Take $G = A_4$ and $M = V_4$. The normal subgroups of $A_4$ are $\lbrace e \rbrace$, $V_4$ and $A_4$: a normal subgroup is a union of conjugacy classes of $A_4$, which have sizes $1$, $3$, $4$, $4$, and a union containing $e$ whose size divides $12$ has size $1$, $4$ or $12$; the only class of size $3$ is that of the products of two transpositions. So $V_4$ is a minimal normal subgroup of $A_4$. The subgroup $L = \langle (1\,2)(3\,4) \rangle$ has order $2$, so it is a minimal normal subgroup of the abelian group $V_4$. It is not normal in $A_4$ (Problem 1), so it is not a minimal normal subgroup of $A_4$.
 
-The statement is true when $L = M$, that is, when $M$ is simple.
+For a given $M$, the statement holds for every minimal normal subgroup $L$ of $M$ exactly when $M$ is simple: if $M$ is simple its only minimal normal subgroup is $M$ itself, and if $M$ is not simple it has a minimal normal subgroup $L \ne M$, which by the argument above is not normal in $G$. So every minimal normal subgroup that is not simple refutes the statement, as $V_4$ in $A_4$ does.
 
 **Techniques.** [[tech.search-the-small-groups-first]].
 
-**Where else.** [[grp.series.minimal-normal-is-characteristically-simple]], which is the reason given above that the move cannot apply; [[grp.series.minimal-normal-subgroup]]; [[grp.series.false-minimal-normal-subgroup-is-simple]], with the same witness.
+**Where else.** [[grp.series.characteristically-simple-group]], where a minimal normal subgroup is shown to have no characteristic subgroups other than $\lbrace e \rbrace$ and itself, the reason given above that the move cannot apply; [[grp.series.false-minimal-normal-subgroup-is-simple]], with the same witness; and the series cluster's lesson on minimal normal subgroups, which plans this exact statement, with this witness, as one of its false statements.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.12 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.12 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 12.** The following is a proof, with one step missing, that a minimal normal subgroup $M$ of a group $G$ is either abelian or equal to its own derived subgroup with trivial centre. Supply the missing step.
 
 1. The derived subgroup $M'$ and the centre $Z(M)$ are subgroups of $M$.
@@ -501,11 +505,11 @@ The statement is true when $L = M$, that is, when $M$ is simple.
 
 **Techniques.** [[tech.pass-through-a-characteristic-subgroup]].
 
-**Where else.** [[grp.series.abelian-or-centreless-minimal-normal]]; [[tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian]]; [[grp.series.minimal-normal-is-characteristically-simple]].
+**Where else.** [[grp.series.characteristically-simple-group]], where every characteristic subgroup of a minimal normal subgroup is passed up in the same way; [[tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian]]; [[grp.solvable.abelian-minimal-normal-prime-exponent]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be a finite group of order $2m$ with $m$ odd. Show that $G$ has a normal subgroup of index $2$.
 
 <details>
@@ -521,7 +525,7 @@ By [[grp.actions.cauchy]] there is $t \in G$ of order $2$. Let $\lambda \colon G
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.14 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.14 form=prove marking=judged level=4 check=attacked -->
 **Exercise 14.** Let $G$ be a finite group of order $4m$ with $m$ odd, and suppose that $G$ has an element of order $4$. Show that $G$ has a normal subgroup of order $m$.
 
 <details>
@@ -541,11 +545,11 @@ The last two steps can be replaced by a description of $K$ from $G$ directly: $K
 
 **Techniques.** [[tech.act-on-itself-by-translation]] twice, then [[tech.pass-through-a-characteristic-subgroup]], with [[tech.squeeze-by-coprime-divisibility]] to show that $K$ is characteristic in $H$.
 
-**Where else.** [[grp.homs.normal-hall-characteristic]]; [[grp.extensions.burnside-normal-complement]], which in any finite group gives a normal complement to a cyclic Sylow subgroup for the smallest prime dividing the order; [[grp.series.subnormal-coprime-is-normal]], where a normal subgroup of coprime order and index is passed up a whole series in the same way.
+**Where else.** [[grp.homs.normal-hall-characteristic]]; [[grp.extensions.cyclic-sylow-smallest-prime]], which in any finite group gives a normal complement to a cyclic Sylow subgroup for the smallest prime dividing the order, as a corollary of [[grp.extensions.burnside-normal-complement]]; [[grp.series.subnormal-coprime-index-normal]], where a normal subgroup of coprime order and index is passed up a whole series in the same way.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.pass-through-a-characteristic-subgroup.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $N$ be a normal subgroup of a finite group $G$. For each of the following subgroups of $N$, decide whether it is always normal in $G$, with a proof or a witness. Then state and prove a rule that covers the cases where the answer is yes, and explain what the other cases have in common.
 
 (a) the centre $Z(N)$; (b) a Sylow $p$-subgroup of $N$; (c) the intersection of all the Sylow $p$-subgroups of $N$; (d) a maximal subgroup of $N$; (e) the intersection of all the maximal subgroups of $N$; (f) the subgroup generated by the elements of order $2$ in $N$; (g) the centraliser $C_N(x)$ of an element $x$ of $N$; (h) the normaliser $N_N(H)$ in $N$ of a subgroup $H$ of $N$.
@@ -557,7 +561,7 @@ The last two steps can be replaced by a description of $K$ from $G$ directly: $K
 
 **Answers.** Always normal: (a), (c), (e), (f). Not always: (b), (d), (g), (h).
 
-*Witnesses.* All four in $G = S_4$ with $N = A_4$, and none of the four subgroups below is normal in $S_4$, since conjugation by $(3\,4)$ sends $(1\,2\,3)$ to $(1\,2\,4)$. (b) $\langle (1\,2\,3) \rangle$ is a Sylow $3$-subgroup of $A_4$. (d) $\langle (1\,2\,3) \rangle$ is a maximal subgroup of $A_4$: a subgroup containing it properly has order divisible by $3$ and greater than $3$, so of order $6$ or $12$, and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). A second witness for (d): $N = V_4$ in $G = A_4$, whose maximal subgroups are its three subgroups of order $2$, none of them normal in $A_4$ (Problem 1). (g) $C_{A_4}((1\,2\,3)) = \langle (1\,2\,3) \rangle$: the class of $(1\,2\,3)$ in $A_4$ has $4$ elements, so its centraliser has $12/4 = 3$. (h) With $H = \langle (1\,2\,3) \rangle$, $N_{A_4}(H) = H$: there are $4$ subgroups of order $3$ in $A_4$, all conjugate, so the normaliser has index $4$ and order $3$.
+*Witnesses.* All four in $G = S_4$ with $N = A_4$, and none of the four subgroups below is normal in $S_4$, since conjugation by $(3\,4)$ sends $(1\,2\,3)$ to $(1\,2\,4)$. (b) $\langle (1\,2\,3) \rangle$ is a Sylow $3$-subgroup of $A_4$. (d) $\langle (1\,2\,3) \rangle$ is a maximal subgroup of $A_4$: a subgroup containing it properly has order divisible by $3$ and greater than $3$, so of order $6$ or $12$, and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). A second witness for (d): $N = V_4$ in $G = A_4$, whose maximal subgroups are its three subgroups of order $2$, none of them normal in $A_4$: Problem 1 shows that conjugation by $(1\,2\,3)$ moves $\langle (1\,2)(3\,4) \rangle$, and in the same way it permutes the three subgroups of order $2$ of $V_4$ cyclically. (g) $C_{A_4}((1\,2\,3)) = \langle (1\,2\,3) \rangle$: the class of $(1\,2\,3)$ in $A_4$ has $4$ elements, so its centraliser has $12/4 = 3$. (h) With $H = \langle (1\,2\,3) \rangle$, $N_{A_4}(H) = H$: there are $4$ subgroups of order $3$ in $A_4$, all conjugate, so the normaliser has index $4$ and order $3$.
 
 *The rule.* Suppose a subgroup $\Sigma(X)$ is assigned to every group $X$, in such a way that an isomorphism $\varphi \colon X \to Y$ always carries $\Sigma(X)$ onto $\Sigma(Y)$. Then $\Sigma(N)$ is characteristic in $N$, since an automorphism of $N$ is an isomorphism from $N$ to $N$; so it is normal in $G$. Items (a), (c), (e) and (f) are of this kind: an isomorphism carries central elements to central elements, Sylow $p$-subgroups to Sylow $p$-subgroups (so the intersection of all of them to the intersection of all of them), maximal subgroups to maximal subgroups, and elements of order $2$ to elements of order $2$.
 
@@ -577,21 +581,57 @@ The move is [[tech.pass-through-a-characteristic-subgroup]] in the registry. Pla
 
 - **Its theorem.** [[grp.homs.characteristic-subgroup]] defines characteristic subgroups and [[grp.homs.characteristic-in-normal]] states the move; [[grp.homs.characteristic-transitive]] is the version with characteristic in place of normal at the top; [[grp.homs.centre-characteristic]] and [[grp.homs.normal-hall-characteristic]] supply characteristic subgroups for it to use.
 - **Derived and central series.** [[grp.solvable.derived-series]] and [[grp.solvable.derived-series-functorial]] (its proof [[grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic]] is the move with characteristic at every level); [[grp.nilpotent.series-terms-characteristic]].
-- **Minimal normal subgroups.** [[grp.solvable.minimal-normal-elementary-abelian]] and [[grp.solvable.abelian-minimal-normal-prime-exponent]], as in the third worked instance; [[grp.series.minimal-normal-subgroup]], through [[grp.series.minimal-normal-is-characteristically-simple.proof-characteristic-in-normal-is-normal]]; [[grp.series.abelian-or-centreless-minimal-normal.proof-elements-of-order-p-form-a-characteristic-subgroup]].
+- **Minimal normal subgroups.** [[grp.solvable.minimal-normal-elementary-abelian]] and [[grp.solvable.abelian-minimal-normal-prime-exponent]], as in the third worked instance; [[grp.series.minimal-normal-subgroup]], through [[grp.series.characteristically-simple-group]], where a minimal normal subgroup is shown to be characteristically simple by the move.
 - **Largest subgroups of a kind.** [[grp.nilpotent.fitting-subgroup]] and [[grp.nilpotent.fitting-as-product-of-p-cores]], as in the fourth worked instance; [[grp.nilpotent.frattini-of-normal-subgroup]], where $\Phi(N)$ is passed through $N$.
 - **Sylow theory.** [[grp.sylow.normal-sylow-of-normal-subgroup]]; [[grp.sylow.order-pqr]] and [[grp.sylow.order-30]], where a normal subgroup is manufactured first; [[grp.sylow.normaliser-self-normalising]], in the form $N_G(H) \le N_G(K)$.
-- **Subnormal subgroups.** [[grp.series.subnormal-coprime-is-normal.proof-characteristic-in-the-next-term]] makes the move once at each step of a subnormal series.
+- **Subnormal subgroups.** [[grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order]] makes the move once at each step of a subnormal series.
 - **The standard groups.** [[grp.zoo.s4]] and [[grp.zoo.gl2-f3]], as in the first two worked instances.
 - **In this lesson.** Problems 1 to 3; the six worked instances; Exercises 1(a), 4, 6, 8, 9(a), 12, 14 and 15. It is tempting and fails in Exercises 3, 7, 9(b) and 11.
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not yet been attacked: no second agent has re-derived its arguments, and the front matter records no objections for that reason. No unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** Written and scripted, then attacked twice on 5 December 2026. A first attacker examined every unit and raised the sixteen objections of the first part below; twelve were accepted and fixed, two were rejected and two were answered by a rewording without conceding an error. A second, independent attacker then examined the units changed in answer and raised the ten objections of the second part; all ten were re-derived by the writer, with Python where it helped, and accepted and fixed. Of the twenty-six objections none is left open, and no unit is disputed. Every unit is marked `attacked`. Nothing here has been read by a mathematician.
+
+**First attack: objections and answers.** Items 12 and 13 were reworded in answer to the second attack (its objections 8 and 10).
+
+1. [[tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4]], error (reference): `grp.zoo.a4-derived-subgroup-and-quotient` was said to be planned nowhere. *Rejected.* It is a written theorem unit of the zoo cluster's lesson on $A_4$, stating that the derived subgroup of $A_4$ is $V_4$ with quotient $C_3$, so the reference resolves to the exact fact used. Kept.
+2. Where it lives, error (reference): `grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic` was said to be planned nowhere. *Rejected.* It is a written proof unit of the solvable cluster's lesson on the derived series, and it is the argument described ("characteristic in characteristic is characteristic", induction down the series). Kept.
+3. Near techniques, the [[tech.combine-all-conjugates]] paragraph, error: it said that in Exercise 5 only the conjugates are available. *Accepted and fixed.* A normal subgroup of $S_4$ inside a Sylow $2$-subgroup $P$ contains no odd permutation (a class of $6$ transpositions generates $S_4$; the $6$ four-cycles and their squares give $10$ elements), so it lies in $P \cap A_4 = V_4$, with no conjugates of $P$. The paragraph now illustrates the split with a subgroup of finite index and its core ([[grp.cosets.core]], [[grp.actions.n-factorial]]), says that in Exercise 5 both routes exist and the conjugates are the shorter one, and Exercise 5's solution gives the route without conjugates. Script extended.
+4. Near techniques, the [[tech.take-a-minimal-normal-subgroup]] paragraph, gap: the third worked instance was applied to a minimal normal subgroup of an arbitrary finite group although it is stated for a solvable group. *Accepted and fixed.* The instance [[tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian]] now ends by saying that its proof uses only the solvability of $M$, and the paragraph cites that and the solvability of $M \le N$ ([[grp.solvable.closure-properties]]).
+5. [[x.tech.pass-through-a-characteristic-subgroup.02]], Where else, error (overclaim): Exercise 8 does not need the move, since elements of odd order lie in the subgroup of index $2$. *Accepted and fixed.* "Is needed" became "is used"; Exercise 8's solution now gives that second route and says both need the subgroup $H$; [[tech.pass-through-a-characteristic-subgroup.eg-order-pqr]] now says that $R$ is not shown unique in $G$ by counting, and gives the squeeze $R_1 H/H$ that shows it unique once $H$ is built. Script extended for Exercise 8.
+6. [[tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do]], gap: the case of $D_4$ dealt only with the two Klein four-subgroups. *Accepted and fixed.* One sentence now lists the other characteristic subgroups $\lbrace e \rbrace$, $Z(D_4)$, $\langle r \rangle$, $D_4$ and says why none gives a witness. Script asserts that list.
+7. [[tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3]], nit: orders $16$ and higher were not excluded. *Accepted and fixed*, by Lagrange with $|SL_2(\mathbb{F}_3)| = 24$. Script asserts it.
+8. [[tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup]], nit and gap: "meets the product of the others, by orders" needed the order of that product, and "meet trivially" used a banned word. *Accepted and fixed.* The order of the product of the others is shown to divide the product of their orders, by the product formula one factor at a time, so it is prime to $p$; "trivially" became "only in $e$".
+9. [[x.tech.pass-through-a-characteristic-subgroup.15]], nit: Problem 1 treats only $\langle (1\,2)(3\,4) \rangle$. *Accepted and fixed:* the solution now says that conjugation by $(1\,2\,3)$ permutes the three subgroups of order $2$ of $V_4$ cyclically. Script asserts it.
+10. [[x.tech.pass-through-a-characteristic-subgroup.14]], Where else, unclear: the cited theorem is the "central in its normaliser" form, not the cyclic-Sylow corollary described. *Accepted and fixed:* it now cites [[grp.extensions.cyclic-sylow-smallest-prime]], the corollary planned by the extensions cluster, as a corollary of [[grp.extensions.burnside-normal-complement]].
+11. [[x.tech.pass-through-a-characteristic-subgroup.11]] and Where it lives, unclear (series ids): blueprint ids were cited where the series cluster's plan uses others. *Accepted and fixed.* The lesson now cites the plan's ids: [[grp.series.subnormal-coprime-index-normal]] and its written proof [[grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order]] (also in Exercise 14), and [[grp.series.characteristically-simple-group]] in place of the blueprint's separate theorem that a minimal normal subgroup is characteristically simple; the citation of the blueprint's `abelian-or-centreless` proof was dropped in favour of [[grp.solvable.abelian-minimal-normal-prime-exponent]], already cited, which the series plan defers to. Exercise 11's Where else now names the series lesson's planned false statement `grp.series.false-minimal-normal-of-normal-is-normal`, which is that exercise's statement with the same witness; it is named in words, not linked, because the gate resolves only written units, blueprint ids and techniques, and this id and the plan's `grp.series.false-minimal-normal-is-simple` are in the plan only. For the latter the blueprint id [[grp.series.false-minimal-normal-subgroup-is-simple]] is kept, since it resolves; the series cluster may rename it when it writes the lesson. Exercise 12's Where else was changed in the same way.
+12. Three problems first, unclear: Problem 1 was labelled from the foundations cluster, which does not treat normal subgroups. *Accepted and fixed:* it is now labelled from [[grp.cosets.subgroup-of-normal-cyclic]], a blueprint id of the cosets cluster, not in its current plan, for the theorem that every subgroup of a cyclic normal subgroup is normal, which is exactly Problem 1. The three problems now come from the cosets, zoo and solvable clusters.
+13. [[x.tech.pass-through-a-characteristic-subgroup.03]] step 5 and [[x.tech.pass-through-a-characteristic-subgroup.08]] line (5) (then labelled E), nit: the statements quoted the move's lemma. *Answered by rewording.* A find-flaw or order-lines proof that uses the move has to contain it, so this is inherent to the form, and no statement names the technique. Still, both lines now argue from conjugation restricting to an automorphism of the middle group instead of quoting the general lemma.
+14. [[x.tech.pass-through-a-characteristic-subgroup.08]], nit: a line labelled G collided with the group $G$. *Accepted and fixed:* the lines are now numbered (1) to (8); the answer is 2, 4, 6, 1, 5, 7, with lines 3 and 8 not belonging.
+15. [[x.tech.pass-through-a-characteristic-subgroup.01]], nit: in (a) one conjugation by $s$ settles every subgroup of $\langle r \rangle$ as fast. *Answered by an added sentence:* the solution now gives that direct check beside the move, and says that the move is the route that needs no relation of $D_{12}$. Script asserts $s r^d s^{-1} = r^{-d}$.
+16. [[tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3]], nit (rendering): a `pmatrix` with a double backslash in inline mathematics. *Accepted and fixed:* the matrix is now described in words (first row $(a, b)$, second row $(c, -a)$).
+
+**Units whose text changed in answer to the first attack.** [[tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3]], [[tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian]], [[tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup]], [[tech.pass-through-a-characteristic-subgroup.eg-order-pqr]], [[tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do]], Exercises 1, 2, 3, 5, 8, 11, 12, 14 and 15; also Problem 1's label, the Near techniques section and Where it lives, which are not units.
+
+**Second attack (2026-12-05): objections and answers.**
+
+1. [[tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3]] and Near techniques, the [[tech.show-normal-by-uniqueness]] paragraph, error (overclaim): "uniqueness in the whole group is not available" and "uniqueness holds one level down" are true only of uniqueness of order; the registry's move allows any property that automorphisms preserve, and $Q$ is the only quaternion subgroup of $GL_2(\mathbb{F}_3)$ and is generated by all its elements of order $4$. *Accepted and fixed.* Both places now say "uniqueness of its order". The instance now adds that the $6$ elements of order $4$ of $GL_2(\mathbb{F}_3)$ lie in $SL_2(\mathbb{F}_3)$ and generate $Q$, and that the $7$ subgroups of order $8$ are $3$ cyclic, $3$ dihedral and $Q$, and says that each fact needs a computation in the whole group, which the move avoids. The same overclaim was found in [[tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4]] ("uniqueness in $S_4$ is not available") and narrowed there too, with a note that $V_4$ is singled out in $S_4$ by cycle type. Script asserts the new counts.
+2. Near techniques, the [[tech.show-normal-by-uniqueness]] paragraph, unclear: the example $N = S_4$ in Problem 3 does not separate the techniques, since $V_4$ is the only normal subgroup of $S_4$ of order $4$; and no example separates them strictly. *Accepted and fixed.* The paragraph now says that no example separates them completely, because a characteristic subgroup is always the only subgroup with some automorphism-invariant property, and replaces $S_4$ by $N = S_3 \times C_3$: its last non-trivial derived term $A_3 \times \lbrace e \rbrace$ is one of four subgroups of order $3$, all cyclic, two of them normal, so uniqueness by order, by isomorphism type and by normality all fail. "They separate in both directions" became "Neither replaces the other in general". Script asserts the derived series $18, 3, 1$, the four subgroups of order $3$ and the two normal ones.
+3. [[x.tech.pass-through-a-characteristic-subgroup.08]], line (8), nit: the distractor refuted itself and did not match the rebuttal. *Accepted and fixed.* Line (8) now reads "The number of Sylow $5$-subgroups divides $6$ and is $1$ modulo $5$, so it is $1$." Its conclusion is true in every group of order $30$, so the rebuttal now says that the inference is invalid, since $1$ and $6$ both divide $6$ and are $1$ modulo $5$, not that the line is false. The answer (2, 4, 6, 1, 5, 7; lines 3 and 8 do not belong) is unchanged.
+4. [[x.tech.pass-through-a-characteristic-subgroup.08]], Where else, nit: [[tech.pass-through-a-characteristic-subgroup.eg-order-pqr]] is the general case only for $P_5$; at order $42$ the group $C_7 \rtimes C_6$ has $7$ Sylow $3$-subgroups. *Accepted and fixed:* "the general case for $P_5$, the Sylow subgroup for the largest prime". The order-$42$ example is asserted by the script, not added to the lesson.
+5. [[x.tech.pass-through-a-characteristic-subgroup.11]], solution, unclear: minimality alone shows the statement fails for every $L \ne M$, so it holds for a given $M$ exactly when $M$ is simple, and small groups only supply a non-simple minimal normal subgroup. *Accepted and fixed.* The choice paragraph now gives that one-line argument and says the small groups are needed only to find a non-simple minimal normal subgroup; the closing paragraph says "exactly when $M$ is simple" with both directions. The technique tag [[tech.search-the-small-groups-first]] stays, for finding $V_4$ in $A_4$. Script asserts, in $A_4$ and $S_4$ with $M = V_4$, that no subgroup of order $2$ of $M$ is normal in $G$, and that $A_5$ is its own only minimal normal subgroup.
+6. [[x.tech.pass-through-a-characteristic-subgroup.05]], solution, nit: "since $P$ is not normal (for instance …)" used a particular Sylow subgroup for the arbitrary $P$. *Accepted and fixed:* the number is greater than $1$ "since $c_{(1\,2)}$ carries the Sylow $2$-subgroup $\langle (1\,2\,3\,4), (1\,3) \rangle$ to a different one", with the reason they differ kept.
+7. [[x.tech.pass-through-a-characteristic-subgroup.03]], solution, nit: $e$ is not one of the three elements permuted. *Accepted and fixed:* "every permutation of these three elements, with $e$ fixed, is an automorphism of $K$".
+8. Three problems first, Problem 1's label, and first-attack item 12, nit: [[grp.cosets.subgroup-of-normal-cyclic]] is a blueprint id of the cosets cluster and is not in that cluster's current plan. *Accepted and fixed:* item 12 now says so. The label is kept, since it resolves and its gist is Problem 1.
+9. [[tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup]], nit: $F(S_4)$ and $F(GL_2(\mathbb{F}_3))$ were written but only $F$ was defined. *Accepted and fixed:* the definition now reads $F = F(G) = \prod_p O_p(G)$.
+10. First-attack item 13, nit: it said "line E" after item 14 had renumbered the lines. *Accepted and fixed:* it now says "line (5) (then labelled E)".
+
+**Units whose text changed in answer to the second attack.** [[tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4]], [[tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3]], [[tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup]], Exercises 3, 5, 8 and 11; also the Near techniques section and this record, which are not units.
 
 **Script.** `checks/pass-through-a-characteristic-subgroup.py` runs in a few seconds and prints one line for each unit it checks. It builds each finite group concretely (permutations, $2 \times 2$ matrices over $\mathbb{F}_3$, pairs in a semidirect product), lists all subgroups by closing up joins of cyclic subgroups, and finds all automorphisms of a subgroup by trying every assignment of images to a generating set and building the map element by element. "Normal" and "characteristic" are decided from these lists directly, so the script does not use the move it is checking.
 
-**Units marked `script`.** Every concrete claim in the unit is asserted. [[tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4]]: the subgroups of order $4$ of $A_4$ and of $S_4$, and that $V_4 = A_4'$. [[tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3]]: the orders $48$ and $24$, the counts $2$, $6$ and $0$ of elements of order $2$, $4$ and $8$ in $SL_2(\mathbb{F}_3)$, the trace condition, the uniqueness of $Q$ in $SL_2(\mathbb{F}_3)$, its normality in $GL_2(\mathbb{F}_3)$, and the $7$ subgroups of order $8$ and Sylow $2$-subgroups of order $16$ in $GL_2(\mathbb{F}_3)$. The three false statements: each witness, and each claim of smallness, checked over the non-abelian groups of the orders concerned ($S_3$, $D_4$, $Q_8$, $D_5$, and for the second, $D_6$); that these are all the non-abelian groups of order below $12$ is taken from [[grp.classification.order-up-to-15]], not checked. Exercises 1, 2, 3, 5, 8 and 11: every number, every list of subgroups and the witness in each; for Exercise 2 the script checks the arithmetic and the two groups of order $45$; for Exercise 8 the arithmetic of lines B and H and the four groups of order $30$ ($C_{30}$, $D_{15}$, $C_5 \times S_3$, $C_3 \times D_5$). The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well (the conjugate in $A_4$, $Z(A_4) = 1$, the derived series of $SL_2(\mathbb{F}_3)$, the subgroups of $D_n$ for $n \le 12$, the two cores in $S_4 \times C_2$, and the subgroups of order $4$ of $S_4$).
+**Units marked `script`.** All units are also marked `attacked`. Every concrete claim in the unit is asserted. [[tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4]]: the subgroups of order $4$ of $A_4$ and of $S_4$, and that $V_4 = A_4'$. [[tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3]]: the orders $48$ and $24$, the counts $2$, $6$ and $0$ of elements of order $2$, $4$ and $8$ in $SL_2(\mathbb{F}_3)$, that every element order divides $24$, the trace condition, the uniqueness of $Q$ in $SL_2(\mathbb{F}_3)$, its normality in $GL_2(\mathbb{F}_3)$, and the $7$ subgroups of order $8$ ($3$ cyclic, $3$ dihedral and $Q$) and Sylow $2$-subgroups of order $16$ in $GL_2(\mathbb{F}_3)$, and that its $6$ elements of order $4$ lie in $SL_2(\mathbb{F}_3)$ and generate $Q$. The three false statements: each witness, the list of characteristic subgroups of $D_4$, and each claim of smallness, checked over the non-abelian groups of the orders concerned ($S_3$, $D_4$, $Q_8$, $D_5$, and for the second, $D_6$); that these are all the non-abelian groups of order below $12$ is taken from [[grp.classification.order-up-to-15]], not checked. Exercises 1, 2, 3, 5, 8 and 11: every number, every list of subgroups and the witness in each (for Exercise 11 also, in $A_4$ and $S_4$, that no subgroup of order $2$ of $V_4$ is normal), including the relation $s r^d s^{-1} = r^{-d}$ in Exercise 1, the route without conjugates in Exercise 5 (class sizes, $P \cap A_4 = V_4$ for each Sylow $2$-subgroup $P$) and the other route in Exercise 8 (the elements of odd order lie in $H$); for Exercise 2 the script checks the arithmetic and the two groups of order $45$; for Exercise 8 the arithmetic of lines 2 and 8 and the four groups of order $30$ ($C_{30}$, $D_{15}$, $C_5 \times S_3$, $C_3 \times D_5$). The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well (the conjugate in $A_4$, $Z(A_4) = 1$, the derived series of $SL_2(\mathbb{F}_3)$, the subgroups of $D_n$ for $n \le 12$, the two cores in $S_4 \times C_2$, the subgroups of order $4$ of $S_4$, and the derived series and subgroups of order $3$ of $S_3 \times C_3$).
 
-**Units marked `none` for which the script checks instances only.** Each makes a claim about every group of some kind, which a script cannot assert in full. [[tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian]]: the minimal normal subgroups of $A_4$, $S_4$, $GL_2(\mathbb{F}_3)$ and $A_5$. [[tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup]]: the largest nilpotent normal subgroup found by search equals the product of the $O_p$ in $S_4$, $A_4$, $D_6$, $GL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$. [[tech.pass-through-a-characteristic-subgroup.eg-order-pqr]]: the inequality for all primes $p < q < r < 60$, and the normal Sylow $r$-subgroup in the four groups of order $30$ and in groups of order $42$, $66$, $70$ and $105$ built as products and semidirect products. [[tech.pass-through-a-characteristic-subgroup.eg-normaliser-of-a-sylow-normaliser]]: every Sylow subgroup of $S_4$, $A_4$, $D_6$ and $SL_2(\mathbb{F}_3)$. Exercise 4: every normal subgroup and Sylow subgroup of $S_4$, $A_4$, $D_6$ and $GL_2(\mathbb{F}_3)$. Exercise 6: $N \in \lbrace A_4, V_4 \rbrace$ in $S_4$ and $N = SL_2(\mathbb{F}_3)$ in $GL_2(\mathbb{F}_3)$. Exercise 7: every normal subgroup and Sylow subgroup of $S_4$ and of $D_6$. Exercise 9: part (a) in $D_8$ and in $D_4 \times C_2$, and the whole of the witness in (b). Exercise 10: $D_6$, $S_3 \times C_3$ and $S_3 \times S_3$. Exercise 12: the minimal normal subgroups of $S_4$, $A_4$ and $A_5$. Exercises 13 and 14: every group of order $2m$ and $4m$ built in the script, for $m \le 7$, including the sign of the translation by an element of order $2$ or $4$. Exercise 15: the four witnesses, and the four "yes" items in $S_4$ with $N = A_4$ and in $GL_2(\mathbb{F}_3)$ with $N = SL_2(\mathbb{F}_3)$.
+**Units marked `attacked` only, for which the script checks instances.** Each makes a claim about every group of some kind, which a script cannot assert in full. [[tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian]]: the minimal normal subgroups of $A_4$, $S_4$, $GL_2(\mathbb{F}_3)$ and $A_5$. [[tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup]]: the largest nilpotent normal subgroup found by search equals the product of the $O_p$ in $S_4$, $A_4$, $D_6$, $GL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$. [[tech.pass-through-a-characteristic-subgroup.eg-order-pqr]]: the inequality for all primes $p < q < r < 60$, and the normal Sylow $r$-subgroup in the four groups of order $30$ and in groups of order $42$, $66$, $70$ and $105$ built as products and semidirect products. [[tech.pass-through-a-characteristic-subgroup.eg-normaliser-of-a-sylow-normaliser]]: every Sylow subgroup of $S_4$, $A_4$, $D_6$ and $SL_2(\mathbb{F}_3)$. Exercise 4: every normal subgroup and Sylow subgroup of $S_4$, $A_4$, $D_6$ and $GL_2(\mathbb{F}_3)$. Exercise 6: $N \in \lbrace A_4, V_4 \rbrace$ in $S_4$ and $N = SL_2(\mathbb{F}_3)$ in $GL_2(\mathbb{F}_3)$. Exercise 7: every normal subgroup and Sylow subgroup of $S_4$ and of $D_6$. Exercise 9: part (a) in $D_8$ and in $D_4 \times C_2$, and the whole of the witness in (b). Exercise 10: $D_6$, $S_3 \times C_3$ and $S_3 \times S_3$. Exercise 12: the minimal normal subgroups of $S_4$, $A_4$ and $A_5$. Exercises 13 and 14: every group of order $2m$ and $4m$ built in the script, for $m \le 7$, including the sign of the translation by an element of order $2$ or $4$. Exercise 15: the four witnesses, the cyclic permutation of the subgroups of order $2$ of $V_4$ by $(1\,2\,3)$, and the four "yes" items in $S_4$ with $N = A_4$ and in $GL_2(\mathbb{F}_3)$ with $N = SL_2(\mathbb{F}_3)$.
 
 **Not checked by the script.** The arguments themselves; that the lists of small groups cited from the classification are complete.

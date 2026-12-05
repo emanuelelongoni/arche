@@ -365,6 +365,16 @@ done("grp.series.false-induced-series-has-the-same-length")
 A4g = Group(sorted(A4), S4.mul, "A4")
 normals = [N for N in A4g.subgroups() if A4g.is_normal(N, A4g.all)]
 assert sorted(len(N) for N in normals) == [1, 4, 12]
+# the reason given: classes of sizes 1, 3, 4, 4; unions containing {e} of size dividing 12
+classes = {frozenset(A4g.conj(g, x) for g in A4g.elements) for x in A4g.elements}
+assert sorted(len(c) for c in classes) == [1, 3, 4, 4]
+eclass = frozenset([A4g.e])
+others = [c for c in classes if c != eclass]
+union_sizes = sorted({1 + sum(len(c) for c, b in zip(others, bits) if b) for bits in product([0, 1], repeat=3)})
+assert union_sizes == [1, 4, 5, 8, 9, 12]
+assert [k for k in union_sizes if 12 % k == 0] == [1, 4, 12]
+assert eclass | next(c for c in others if len(c) == 3) == V4
+assert all(len(c) == 4 for c in others if not c <= V4)   # the two classes of 3-cycles
 normal_series = [s for s in series_without_repetition(A4g) if is_normal_series(A4g, s)]
 assert sorted(tuple(len(A) for A in s) for s in normal_series) == [(12, 1), (12, 4, 1)]
 assert all(any(not f.startswith("C") for f in factors(A4g, s)) for s in normal_series)
@@ -386,6 +396,13 @@ assert name_of(Group(sorted(A3), S3.mul, "A3")) == "C3"
 done("grp.series.false-series-class-passes-to-subgroups-without-subgroup-closure")
 
 # --- x.grp.series.series-and-refinements.01 ----------------------------------------
+# the ten subgroups of D4 listed in the solution
+subsD4 = D4.subgroups()
+assert sorted(len(A) for A in subsD4) == [1, 2, 2, 2, 2, 2, 4, 4, 4, 8]
+rp = lambda k: power(D4, r, k)
+assert {A for A in subsD4 if len(A) == 2} == {D4.gen([rp(2)])} | {D4.gen([D4.mul(rp(k), s)]) for k in range(4)}
+assert {A for A in subsD4 if len(A) == 4} == {R, K, D4.gen([D4.mul(r, s), r2])}
+assert [A for A in subsD4 if len(A) == 2 and D4.is_normal(A, D4.all)] == [Z]
 for G, total, normal in [(V, 4, 4), (S3, 2, 2), (D4, 12, 8)]:
     ss = series_without_repetition(G)
     assert len(ss) == total, (G.name, len(ss))
@@ -459,6 +476,17 @@ for nm, (G, ser) in cands.items():
     assert factors(G, ser) == ["C2", "C3", "C5"], nm
     centres[nm] = len(G.centre())
 assert centres == {"C30": 30, "D15": 1, "S3xC5": 5, "D5xC3": 3}
+# Z(D_n) = 1 for odd n >= 3, with the two steps of the argument; S3 is D3
+for n in (3, 5, 7, 9, 15):
+    Dn, rn, sn = dihedral(n)
+    assert len(Dn.centre()) == 1
+    assert all(Dn.conj(rn, Dn.mul(power(Dn, rn, j), sn)) == Dn.mul(power(Dn, rn, j + 2), sn) for j in range(n))
+    assert all((Dn.mul(power(Dn, rn, k), sn) == Dn.mul(sn, power(Dn, rn, k))) == (k == 0) for k in range(n))
+    assert Dn.conj(sn, rn) == Dn.inv(rn)
+assert len(S3.centre()) == 1 and name_of(dihedral(3)[0]) == "S3"
+# Z(A x B) = Z(A) x Z(B) in the two products used
+assert S3xC5.centre() == frozenset((a, b) for a in S3.centre() for b in range(5))
+assert D5xC3.centre() == frozenset((a, b) for a in D5.centre() for b in range(3))
 done("x.grp.series.series-and-refinements.04")
 
 # --- x.grp.series.series-and-refinements.05 ----------------------------------------
@@ -478,6 +506,15 @@ for nm, G in order8.items():
             top_c2.add(nm)
 assert top_c4 == {"C8", "C4xC2"}
 assert top_c2 == {"C8", "C4xC2", "D4", "Q8"}
+# (a) for D4 and Q8: the only normal subgroup of order 2 is the centre, and every
+# element squares into it, so every element of the quotient has order at most 2
+for nm in ("D4", "Q8"):
+    G = order8[nm]
+    Zc = G.centre()
+    assert [N for N in G.subgroups() if len(N) == 2 and G.is_normal(N, G.all)] == [Zc]
+    assert all(G.mul(g, g) in Zc for g in G.elements)
+rD4 = cyc(4, (1, 2, 3, 4))
+assert D4.centre() == D4.gen([D4.mul(rD4, rD4)])
 # D4 and Q8 by their quotients by the centre
 for nm in ("D4", "Q8"):
     G = order8[nm]

@@ -11,8 +11,9 @@ Conventions.
   are stored exactly: ('d', x, y) is the diagonal matrix with entries zeta^x, zeta^y and
   ('o', x, y) has zeta^x top right and zeta^y bottom left, exponents modulo 2n. The exact
   arithmetic is compared with floating-point matrix products in `matrix_model`.
-* Statements about every n are asserted for n = 1, ..., 12 only. That is a check of instances,
-  and the lesson does not mark those units `script`.
+* Statements about every n are asserted for n = 1, ..., 12 (or the range printed) only. That is a
+  check of instances: the lesson's `script` mark covers concrete claims (numbers, lists, witnesses,
+  finite tables), never a claim about every n, and the general theorems are not marked `script`.
 * Exercise numbers below are those of the lesson file.
 """
 import cmath
@@ -339,6 +340,8 @@ for n in NS:
     # determinant 1: a diagonal matrix has x + y = 0, an antidiagonal one has -zeta^(x+y) = 1
     assert all((x + y) % (2 * n) == (0 if s == 'd' else n) for (s, x, y) in M.els)
     assert sum(1 for x in M.els if x[0] == 'd') == 2 * n
+    # the comparison of the two existence proofs: the only matrix of order 2 in the group is -I
+    assert involutions(M) == [('d', n, n)]
 done("grp.zoo.dicn-matrix-model (n = 1..12)")
 
 # --------------------------------------------------------------------------- element orders, centre, classes
@@ -427,14 +430,17 @@ for n in NS:
         assert G.conj(b, c) == G.inv(c)
         assert is_iso_by_normal_form(semi(n), G, c, b)
         # conversely a = c b^2 recovers a generator of order 2n in C_n semidirect C_4
+        # conversely d = c^((n+1)/2) and a = d b^2 give a standard pair with a^2 = c, in C_n semidirect C_4
         S = semi(n)
-        cc, bb = (1, 0), (0, 1)
-        aa = S.mul(cc, S.power(bb, 2))
+        cc, bb = (1 % n, 0), (0, 1)
+        dd = S.power(cc, (n + 1) // 2)
+        assert S.mul(dd, dd) == cc and S.order(dd) == n and S.conj(bb, dd) == S.inv(dd)
+        aa = S.mul(dd, S.power(bb, 2))
         assert S.order(aa) == 2 * n and S.conj(bb, aa) == S.inv(aa) and (aa, bb) in dicyclic_pairs(S, n)
-    else:
-        # no normal N and subgroup H, both of even order, with N cap H trivial
-        assert not any(G.is_normal(N) and len(N) % 2 == 0 and len(H) % 2 == 0 and len(N & H) == 1
-                       for N in subs for H in subs)
+        assert S.mul(aa, aa) == cc
+    # part 4, for every n: no two subgroups N and H (normal or not), both of even order, with N cap H trivial
+    assert not any(len(N) % 2 == 0 and len(H) % 2 == 0 and len(N & H) == 1 for N in subs for H in subs)
+    if n % 2 == 0:
         assert len(C & Bb) == 2
         assert not dicyclic_pairs(semi(n), n)
         assert len(involutions(semi(n))) == 3
@@ -496,6 +502,8 @@ done("grp.zoo.dic3-data-sheet")
 # power formula, in both forms
 c = G.power(a, 2)
 assert G.order(c) == 3 and G.mul(b, c) == G.mul(G.power(c, 2), b)
+# the dictionary of grp.zoo.dic3 and of part 3 with n = 3: c = a^2 and a = c^2 b^2 = c^-1 b^2
+assert G.mul(G.power(c, 2), G.power(b, 2)) == a == G.mul(G.inv(c), G.power(b, 2))
 forms = {G.mul(G.power(c, i), G.power(b, j)) for i in range(3) for j in range(4)}
 assert len(forms) == 12
 for i in range(3):
@@ -570,12 +578,30 @@ done("grp.zoo.eg-three-quotients-of-a-group-of-order-16")
 G = dic(3)
 assert len(G.closure([(1, 0)])) == 6 and G.conj((0, 1), (1, 0)) == G.inv((1, 0))
 assert len(involutions(G)) == 1 and len(involutions(dih(6))) == 7 and not dihedral_pairs(G, 6)
+# where the argument fails: if |x| = 2n, <x> has index 2 and y outside it inverts x, then y^2 is e or x^n;
+# if |x| is odd, y^2 = e. Instances: every such pair in Dic_n and D_2n for n = 1..8, and in D_m for odd m.
+for n in range(1, 9):
+    for H in (dic(n), dih(2 * n)):
+        for x in H.els:
+            if H.order(x) == 2 * n:
+                cx = H.closure([x])
+                for y in H.els:
+                    if y not in cx and H.conj(y, x) == H.inv(x):
+                        assert H.mul(y, y) in (H.e, H.power(x, n))
+for m in (1, 3, 5, 7, 9):
+    H = dih(m)
+    for x in H.els:
+        if H.order(x) == m:
+            cx = H.closure([x])
+            assert all(H.mul(y, y) == H.e for y in H.els if y not in cx and H.conj(y, x) == H.inv(x))
 done("grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral")
-for n in range(2, 13):
+K1 = semi(2)
+assert K1.is_abelian() and K1.order_counts() == {1: 1, 2: 3, 4: 4} and len(K1.els) == 8       # C_2 x C_4
+for n in range(1, 13):
     K = semi(2 * n)
     assert len(K.els) == 8 * n != 4 * n and K.order((1, 0)) == 2 * n and K.order((0, 1)) == 4
     assert K.conj((0, 1), (1, 0)) == K.inv((1, 0)) and K.power((1, 0), n) != K.power((0, 1), 2)
-done("grp.zoo.false-dropping-a-relation-keeps-the-order (n = 2..12)")
+done("grp.zoo.false-dropping-a-relation-keeps-the-order (n = 1..12)")
 G = dic(2)
 subs = G.subgroups()
 assert not any(G.is_normal(N) and len(N) == 2 and len(H) == 4 and len(N & H) == 1 for N in subs for H in subs)
@@ -584,6 +610,20 @@ done("grp.zoo.false-dicyclic-is-always-cn-by-c4")
 G = dic(3)
 assert len(involutions(G)) == 1 and not G.is_cyclic() and len(G.els) == 12
 assert all(len(involutions(dic(n))) == 1 and not dic(n).is_abelian() for n in range(2, 13))
+for n in (3, 5, 6, 7, 9, 10, 11, 12):                 # n >= 2 not a power of 2: 4n is not a power of 2
+    order = 4 * n
+    assert order & (order - 1) != 0
+    G = dic(n)
+    assert involutions(G)[0] in G.centre()            # the unique involution is central
+for n in (2, 4, 8):                                   # powers of 2: Dic_n is a 2-group, not a witness
+    assert (4 * n) & (4 * n - 1) == 0
+# Sylow 2-subgroups: <b> cyclic of order 4 in Dic_3, <a^3, b> = Q_8 in Dic_6
+G = dic(3)
+P = G.closure([(0, 1)])
+assert len(P) == 4 and G.sub(P).is_cyclic()
+G = dic(6)
+P = G.closure([(3, 0), (0, 1)])
+assert len(P) == 8 and dicyclic_pairs(G.sub(P), 2)
 done("grp.zoo.false-unique-involution-means-cyclic-or-two-group")
 assert sorted(len(c) for c in dic(3).classes()) == sorted(len(c) for c in dih(6).classes()) == [1, 1, 2, 2, 3, 3]
 assert sorted(len(c) for c in dic(2).classes()) == sorted(len(c) for c in dih(4).classes()) == [1, 1, 2, 2, 2]
@@ -591,6 +631,22 @@ for n in range(2, 13):
     assert sorted(len(c) for c in dic(n).classes()) == sorted(len(c) for c in dih(2 * n).classes())
     assert dic(n).order_counts() != dih(2 * n).order_counts()
 done("grp.zoo.false-same-class-sizes-means-isomorphic")
+# the Connections section: for n >= 2, D_2n and Dic_n have central quotient D_n (D_2 = V_4); for n = 1 both
+# are abelian of order 4 (C_4 and V_4); for every n the numbers of involutions are 2n + 1 and 1
+for n in range(1, 13):
+    G, D = dic(n), dih(2 * n)
+    assert len(involutions(D)) == 2 * n + 1 and len(involutions(G)) == 1
+    if n == 1:
+        assert G.is_cyclic() and D.is_abelian() and not D.is_cyclic()
+        continue
+    for H in (G, D):
+        Q, of = H.quotient(H.centre())
+        assert len(H.centre()) == 2 and len(Q.els) == 2 * n
+        if n >= 3:
+            assert (of[(1, 0)], of[(0, 1)]) in dihedral_pairs(Q, n)
+        else:
+            assert Q.order_counts() == {1: 1, 2: 3}
+done("Connections: Dic_n against D_2n (n = 1..12)")
 
 # --------------------------------------------------------------------------- exercises
 G = dic(3)

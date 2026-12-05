@@ -33,7 +33,7 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 | 08-orders-4p-and-p-squared-q | 17 | 38 (two rounds) | 0 | 0 |
 | 09-order-30 | 15 | 24 (two rounds) | 0 | 0 |
 | 10-orders-16-to-31-and-counting | not yet written | | | |
-| 11-simple-groups-up-to-200 | not yet written | | | |
+| 11-simple-groups-up-to-200 | 12 | not yet attacked | | |
 | 12-mixed-sheet | not yet written | | | |
 
 ## Decisions and departures

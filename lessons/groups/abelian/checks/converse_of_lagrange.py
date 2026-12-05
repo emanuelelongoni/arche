@@ -333,6 +333,34 @@ for (n, ns), (G, subs) in ABELIAN.items():
             assert p in orders
 done("grp.abelian.cauchy-abelian (all abelian groups of order at most 32)")
 
+# grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time, the comparison after it ("Which
+# generalises"): the two examples about the p-th power map on non-abelian groups of prime power order.
+# The unit is a proof and stays marked `attacked` only; these are its only concrete claims.
+# Q_8 as the quaternion units (a, b, c, d) = a + bi + cj + dk: (ij)^2 = k^2 = -1, while i^2 j^2 = 1.
+def qmul(p, q):
+    a1, b1, c1, d1 = p
+    a2, b2, c2, d2 = q
+    return (a1 * a2 - b1 * b2 - c1 * c2 - d1 * d2, a1 * b2 + b1 * a2 + c1 * d2 - d1 * c2,
+            a1 * c2 - b1 * d2 + c1 * a2 + d1 * b2, a1 * d2 + b1 * c2 - c1 * b2 + d1 * a2)
+
+
+Q8 = Group([tuple(s if t == u else 0 for t in range(4)) for u in range(4) for s in (1, -1)], qmul, "Q8")
+Q8.check_group_axioms()
+q1, qm1 = Q8.i((1, 0, 0, 0)), Q8.i((-1, 0, 0, 0))
+qi, qj, qk = Q8.i((0, 1, 0, 0)), Q8.i((0, 0, 1, 0)), Q8.i((0, 0, 0, 1))
+assert Q8.n == 8 and not Q8.is_abelian() and Q8.mul(qi, qj) == qk
+assert Q8.power(Q8.mul(qi, qj), 2) == Q8.power(qk, 2) == qm1
+assert Q8.power(qi, 2) == Q8.power(qj, 2) == qm1 and Q8.mul(qm1, qm1) == q1 == Q8.e
+# the upper unitriangular 3 x 3 matrices over F_3 (entries above the diagonal (x, y, z), as in
+# [[1, x, y], [0, 1, z], [0, 0, 1]]): a non-abelian group of order 27 in which every x^3 = e,
+# so that x -> x^3 is the trivial homomorphism.
+U3 = Group(list(product(range(3), repeat=3)),
+           lambda u, v: ((u[0] + v[0]) % 3, (u[1] + v[1] + u[0] * v[2]) % 3, (u[2] + v[2]) % 3), "UT3(F3)")
+U3.check_group_axioms()
+assert U3.n == 27 and not U3.is_abelian()
+assert all(U3.power(x, 3) == U3.e for x in range(U3.n))
+done("grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time (the two examples in the comparison)")
+
 # ---------------------------------------------------------------------------
 # grp.abelian.eg-chain-in-c4xc6
 

@@ -27,10 +27,10 @@ Test lessons for the cluster `grp.products`, written by one cluster session from
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01 direct-product | not written | | | |
-| 02 internal-direct-product | not written | | | |
-| 03 crt | not written | | | |
-| 04 homs-and-automorphisms-of-products | not written | | | |
+| 01 direct-product | 18 | 38 (two rounds) | 0 | none |
+| 02 internal-direct-product | 20 | 21 (two rounds) | 0 | none |
+| 03 crt | 20 | 22 (two rounds) | 0 | none |
+| 04 homs-and-automorphisms-of-products | 21 | not yet attacked | | |
 | 05 goursat | not written | | | |
 | 06 infinite-products-and-direct-sums | not written | | | |
 | 07 semidirect-product | not written | | | |
@@ -48,5 +48,12 @@ Test lessons for the cluster `grp.products`, written by one cluster session from
 
 - The blueprint was not in this session's checkout when it started. A route of the session's own was drafted and then discarded unused when the blueprint arrived, before any lesson was written; every lesson follows the blueprint.
 
-- Lesson 13 (`order-pq-and-metacyclic`) was written early, alongside lessons 01 to 04, because it carries many of the cluster's must-cover items.
-- The session was told to give hard lessons and every attack to a stronger model. That model's allowance ran out at 18:15 UTC, before any lesson was finished, and does not return before the session ends. Every writer, attacker and fixer of this cluster therefore ran on the session's own model. An attacker is still a fresh agent that sees only the lesson file.
+- First run: lesson 13 (`order-pq-and-metacyclic`) was started early, alongside lessons 01 to 04, because it carries many of the cluster's must-cover items. Only lessons 01 and 02 were pushed before the run was cut off; the rest was lost and is rewritten in the second run.
+- First run: the session was told to give hard lessons and every attack to a stronger model. That model's allowance ran out at 18:15 UTC, before any lesson was finished, and does not return before the session ends. Every writer, attacker and fixer of this cluster therefore ran on the session's own model. An attacker is still a fresh agent that sees only the lesson file.
+
+## Second run (from 5 December 2026)
+
+- Every subagent (writers, attackers, fixers, second attackers) runs on Opus. An attacker is a fresh agent given only the lesson file; a second attacker is given the lesson and the list of changed and `error`/`gap` units.
+- Order of work: lessons 01 and 02, pushed unattacked in the first run, are attacked, fixed and attacked again first; new lessons follow in route order, two lessons in the loop at a time.
+- A lesson that does not yet pass the gate is committed under `drafts/` with its script, and moved back when it passes.
+- `coverage.yaml` maps each item of the session's private must-cover list to the units that cover it, by number and id only.

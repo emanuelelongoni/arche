@@ -6,6 +6,8 @@ Needs sympy. Points are numbered from 0 here, from 1 in the lesson.
 from itertools import combinations, product
 from math import comb, factorial
 
+from sympy import factorint
+
 from sympy.combinatorics import Permutation, PermutationGroup
 
 
@@ -172,7 +174,7 @@ for p in [2, 3, 5, 7]:
     for a in range(0, 8):
         for b in range(0, a + 1):
             assert (comb(p * a, p * b) - comb(a, b)) % p == 0
-# brute force for p = 3, a = 3, b = 1: the fixed 3-subsets of {1,2,3} x Z/3 are the 3 rows
+# brute force for p = 3, a = 3, b = 1: the fixed 3-subsets of {1,2,3} x Z/3 are the 3 columns {i} x Z/3
 S = [(i, c) for i in range(3) for c in range(3)]
 subs = [frozenset(x) for x in combinations(S, 3)]
 rot = lambda t, A: frozenset((i, (c + t) % 3) for i, c in A)
@@ -336,16 +338,84 @@ assert all(len({b for _, b in S}) == 1 for S in fx)
 assert (495 - 3) % 2 == 0
 print("instances", "x.grp.actions.fixed-point-congruence.13")
 
-# --- x.grp.actions.fixed-point-congruence.14 (one witness) ---------------------------
-# S_3 is not a 2-group; on the cosets of a subgroup of order 2 it has 3 points and no fixed point
+# --- x.grp.actions.fixed-point-congruence.14 -------------------------------------------
+# The proof: G acts by left multiplication on its subsets of size p^a (|G| = p^a m, p not dividing m).
+# Instances: the number of such subsets is m mod p, and no subset is fixed when m > 1.
+from sympy.combinatorics.named_groups import (AbelianGroup, AlternatingGroup, CyclicGroup,  # noqa: E402
+                                              DihedralGroup, SymmetricGroup)
+
+
+def subsets_argument(G_elts, p):
+    n = len(G_elts)
+    a = 0
+    while n % p ** (a + 1) == 0:
+        a += 1
+    m = n // p ** a
+    idx = {g: i for i, g in enumerate(G_elts)}
+    X = [frozenset(A) for A in combinations(range(n), p ** a)]
+    fx = [A for A in X if all(frozenset(idx[after(g, G_elts[i])] for i in A) == A for g in G_elts)]
+    return m, len(X), fx
+
+
+for G in [SymmetricGroup(3), CyclicGroup(6), DihedralGroup(6), AlternatingGroup(4), CyclicGroup(2)]:
+    E = list(G.generate())
+    for p in [2, 3, 5]:
+        m, nX, fx = subsets_argument(E, p)
+        assert (nX - m) % p == 0 and m % p != 0
+        assert (fx == []) == (m > 1)
+# Small witnesses. A failure needs an orbit of size > 1 prime to p; the orbits of transitive actions are
+# the coset spaces, so it is enough to look at the indices [G : H] of subgroups H.
+# The groups of order at most 6 up to isomorphism are taken as known, not derived here.
+groups_up_to_6 = {"C1": [Permutation([0])], "C2": list(CyclicGroup(2).generate()), "C3": list(CyclicGroup(3).generate()),
+                  "C4": list(CyclicGroup(4).generate()), "V4": list(AbelianGroup(2, 2).generate()),
+                  "C5": list(CyclicGroup(5).generate()), "C6": list(CyclicGroup(6).generate()), "S3": S3}
+
+
+def all_subgroups(E):
+    out = set()
+    for k in range(1, len(E) + 1):
+        if len(E) % k:
+            continue
+        for S in combinations(E, k):
+            Ss = set(S)
+            if all(x * y in Ss for x in Ss for y in Ss):
+                out.add(frozenset(S))
+    return out
+
+
+failures = []  # (|G|, number of points, group, p) for a transitive action with no fixed point and size prime to p
+for name, E in groups_up_to_6.items():
+    for H in all_subgroups(E):
+        idx = len(E) // len(H)
+        for p in [2, 3, 5, 7]:
+            if idx > 1 and idx % p:
+                failures.append((len(E), idx, name, p))
+# a set of 0 or 1 points never fails; the fewest points is 2, and the smallest group is C_2 with p odd
+assert min(f[1] for f in failures) == 2 and min(f[0] for f in failures) == 2
+assert all(f[2] == "C2" and f[3] % 2 == 1 for f in failures if f[0] == 2)
+assert {f[2] for f in failures if f[1] == 2} == {"C2", "C4", "V4", "C6", "S3"}  # many groups give 2 points
+assert {(f[2], f[3]) for f in failures if f[0] == 2} == {("C2", 3), ("C2", 5), ("C2", 7)}
+# with p dividing |G|: orders 1 to 5 are prime powers, so the smallest such groups have order 6
+assert all(len(factorint(k)) <= 1 for k in range(1, 6))
+with_p = [f for f in failures if f[0] % f[3] == 0]
+assert min(f[0] for f in with_p) == 6
+assert {(f[2], f[3], f[1]) for f in with_p} == {("C6", 3, 2), ("S3", 3, 2), ("C6", 2, 3), ("S3", 2, 3)}
+# the S_3 witness with p = 2, written out: three cosets of a subgroup of order 2, none fixed
 H2 = elements([perm([[0, 1]], 3)])
 cos = {frozenset(after(g, h) for h in H2) for g in S3}
 assert len(cos) == 3
 assert [c for c in cos if all(frozenset(after(g, x) for x in c) == c for g in S3)] == []
-print("instances", "x.grp.actions.fixed-point-congruence.14")
+done("x.grp.actions.fixed-point-congruence.14")
 
 
 # --- x.grp.actions.fixed-point-congruence.15 -------------------------------------------
+def elt_order(x, mul, e):
+    k, y = 1, x
+    while y != e:
+        y, k = mul(y, x), k + 1
+    return k
+
+
 def count_subgroups_of_order_p(G, p, mul, e):
     """Number of subgroups of order p: elements of order p, divided by p - 1."""
     def order(x):
@@ -399,7 +469,58 @@ for name, (G, mul, e), p, expected in table:
     n = count_subgroups_of_order_p(G, p, mul, e)
     assert n == expected, (name, n)
     assert n % p == 1
+    # the bound (|G| - 1)/(p - 1) is attained exactly when every element other than e has order p
+    exponent_p = all(x == e or elt_order(x, mul, e) == p for x in G)
+    assert (n == (len(G) - 1) // (p - 1)) == exponent_p, name
+    assert n <= (len(G) - 1) // (p - 1)
 # C9:C3 is non-abelian, Heis3 is non-abelian
 assert semi[1]((1, 0), (0, 1)) != semi[1]((0, 1), (1, 0))
 assert heis[1]((1, 0, 0), (0, 1, 0)) != heis[1]((0, 1, 0), (1, 0, 0))
+# the unitriangular group of order 27 attains the bound: 13 = (27 - 1)/2
+assert 13 == (27 - 1) // 2
 done("x.grp.actions.fixed-point-congruence.15")
+
+
+# --- x.grp.actions.fixed-point-congruence.05 (any group of order 27) ---------------------
+def closure(gens, mul, e):
+    S = {e}
+    frontier = [e]
+    while frontier:
+        x = frontier.pop()
+        for g in gens:
+            y = mul(x, g)
+            if y not in S:
+                S.add(y)
+                frontier.append(y)
+    return frozenset(S)
+
+
+def coset_fixed_count(G, L, mul):
+    """Left cosets of L in G, and the number fixed by every element of G under left multiplication."""
+    cosets = {frozenset(mul(g, l) for l in L) for g in G}
+    fixed_c = [c for c in cosets if all(frozenset(mul(h, x) for x in c) == c for h in G)]
+    return len(cosets), len(fixed_c)
+
+
+order27 = {
+    "C27": cyclic(27), "C9xC3": product_group(cyclic(9), cyclic(3)),
+    "C3^3": product_group(cyclic(3), cyclic(3), cyclic(3)), "Heis3": heis, "C9:C3": semi,
+}
+for name, (G, mul, e) in order27.items():
+    assert len(G) == 27
+    centre = [z for z in G if all(mul(z, g) == mul(g, z) for g in G)]
+    K = next(closure([z], mul, e) for z in centre if z != e and elt_order(z, mul, e) == 3)
+    big = [x for x in G if elt_order(x, mul, e) in (9, 27)]
+    if big:
+        x = big[0]
+        M = closure([x if elt_order(x, mul, e) == 9 else mul(mul(x, x), x)], mul, e)
+    else:
+        g = next(x for x in G if x not in K)
+        M = closure([g] + list(K), mul, e)
+        assert len({mul(gi, w) for gi in closure([g], mul, e) for w in K}) == 9
+    assert len(K) == 3 and len(M) == 9
+    (nK, fK), (nM, fM) = coset_fixed_count(G, K, mul), coset_fixed_count(G, M, mul)
+    assert (nK, fK) == (9, 0) and (nM, fM) == (3, 0)
+    # disjoint unions with 10 points: 9 cosets + 1, 3 cosets + 7, two copies of 3 cosets + 4, 10 fixed points
+    assert [(nK + 1, fK + 1), (nM + 7, fM + 7), (2 * nM + 4, 2 * fM + 4), (10, 10)] == [(10, 1), (10, 7), (10, 4), (10, 10)]
+done("x.grp.actions.fixed-point-congruence.05 (the five groups of order 27)")

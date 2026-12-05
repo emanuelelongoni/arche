@@ -148,6 +148,17 @@ for n in range(1, 8):
     if n <= 6:
         for i in N(n):
             assert sum(1 for p in all_perms(N(n)) if p[n] == i) == factorial(n - 1)
+    # Proof B: every left coset sigma H of H = Stab(n) is T_{sigma(n)}, so there are exactly n of them
+    if n <= 5:
+        Gn = list(all_perms(N(n)))
+        H = [p for p in Gn if p[n] == n]
+        key = lambda p: tuple(sorted(p.items()))
+        cosets = set()
+        for sg_ in Gn:
+            left = frozenset(key(compose(sg_, h)) for h in H)
+            assert left == frozenset(key(p) for p in Gn if p[n] == sg_[n])
+            cosets.add(left)
+        assert len(cosets) == n
 done("grp.permutations.order-of-sn")
 
 # S_X abelian iff |X| <= 2; the witness (x y)(x z) vs (x z)(x y)
@@ -246,11 +257,11 @@ done("grp.permutations.eg-cycles-s3-and-s4-by-shape")
 p = compose(perm("(1 2 3)", N(4)), perm("(2 3 4)", N(4)))
 assert cycles(p) == "(1 2)(3 4)"
 assert cycles(compose(perm("(2 3 4)", N(4)), perm("(1 2 3)", N(4)))) == "(1 3)(2 4)"
-sig = compose(perm("(1 4 2)", N(6)), perm("(4 5 3)", N(6)))
-assert sig[4] == 5 and sig[3] == 2 and sig[1] == 4 and sig[5] == 3 and sig[2] == 1 and sig[6] == 6
-assert cycles(sig) == "(1 4 5 3 2)"
-two_line = {1: 6, 2: 5, 3: 2, 4: 4, 5: 3, 6: 1}
-assert cycles(two_line) == "(1 6)(2 5 3)"
+sig = compose(perm("(1 5 3)", N(6)), perm("(5 2 6)", N(6)))
+assert sig[5] == 2 and sig[6] == 3 and sig[1] == 5 and sig[2] == 6 and sig[3] == 1 and sig[4] == 4
+assert cycles(sig) == "(1 5 2 6 3)"
+two_line = {1: 5, 2: 4, 3: 3, 4: 2, 5: 6, 6: 1}
+assert cycles(two_line) == "(1 5 6)(2 4)" and two_line[3] == 3
 w1 = [perm(c, N(5)) for c in ("(1 2 3)", "(1 2 4)", "(4 2 5)")]
 w2 = [perm(c, N(5)) for c in ("(3 5 1)", "(3 5 4)", "(4 5 2)")]
 assert cycles(compose(*w1)) == "(1 3)(2 5)" == cycles(compose(*w2))
@@ -330,7 +341,9 @@ s1 = {1: 4, 2: 6, 3: 1, 4: 3, 5: 7, 6: 2, 7: 5}
 assert cycles(s1) == "(1 4 3)(2 6)(5 7)"
 t1 = perm("(1 5 2)(3 7)", N(7))
 assert [t1[i] for i in N(7)] == [5, 1, 7, 4, 2, 6, 3]
-assert cycles({1: 3, 2: 1, 3: 2}) == "(1 3 2)" and cycles(perm("(3 1 2)", N(3))) == "(1 2 3)"
+word = {1: 2, 2: 4, 3: 1, 4: 3}  # one-line word 2 4 1 3
+assert cycles(word) == "(1 2 4 3)" and cycles(perm("(2 4 1 3)", N(4))) == "(1 3 2 4)"
+assert word != perm("(2 4 1 3)", N(4)) and word[1] == 2 and perm("(2 4 1 3)", N(4))[1] == 3
 done("x.grp.permutations.cycles.01")
 
 # 02: products and inverses
@@ -340,7 +353,7 @@ assert cycles(compose(A, B)) == "(1 2)(3 4 5)"
 assert cycles(compose(B, A)) == "(1 4)(2 3 5)"
 assert cycles(compose_left_to_right(A, B)) == "(1 4)(2 3 5)"
 assert cycles(compose(perm("(1 2)", N(4)), perm("(1 3)", N(4)), perm("(1 4)", N(4)))) == "(1 4 3 2)"
-assert cycles(inverse(perm("(1 3 5)(2 4)", N(5)))) == "(1 5 3)(2 4)"
+assert cycles(inverse(perm("(1 4 2)(3 5)", N(5)))) == "(1 2 4)(3 5)"
 assert cycles(inverse(compose(A, B))) == "(1 2)(3 5 4)"
 assert inverse(compose(A, B)) == compose(inverse(B), inverse(A))
 assert cycles(compose(inverse(A), inverse(B))) == "(1 4)(2 5 3)"
@@ -348,11 +361,14 @@ done("x.grp.permutations.cycles.02")
 
 # 03: the flawed computation; the true product
 q = compose(perm("(1 2)", N(3)), perm("(2 3)", N(3)))
-assert q == {1: 2, 2: 3, 3: 1}
+assert q == {1: 2, 2: 3, 3: 1} and cycles(q) == "(1 2 3)"
+# step (1) reads the other convention: (1 2) first gives 1 -> 3; steps (2), (3) are right
+assert compose_left_to_right(perm("(1 2)", N(3)), perm("(2 3)", N(3)))[1] == 3
+assert q[2] == 3 and q[3] == 1 and q[1] != 3
 done("x.grp.permutations.cycles.03")
 
 # 04: spellings
-assert perm("(1 2 3 4)", N(4)) == perm("(2 3 4 1)", N(4))
+assert perm("(1 3 2 4)", N(4)) == perm("(2 4 1 3)", N(4))
 assert perm("(1)", N(3)) == perm("(2)", N(3)) == identity(N(3))
 assert perm("(1 2)", N(2)) == perm("(2 1)", N(2))
 done("x.grp.permutations.cycles.04")
@@ -471,6 +487,13 @@ assert cycles(compose(r, s_)) == "(1 2)(3 4)" and cycles(compose(s_, r)) == "(1 
 tri_edges = {frozenset(e) for e in [(1, 2), (2, 3), (3, 1)]}
 assert all({frozenset((p[a], p[b])) for a, b in map(tuple, tri_edges)} == tri_edges for p in S3)
 assert 24 // 8 == 3
+# P is closed under inverses, and every element is determined by p(1) and p(2)
+assert all(inverse(p) in D4 for p in D4)
+assert len({(p[1], p[2]) for p in D4}) == len(D4) == 8
+assert perm("(1 2)", N(4)) not in D4
+# (a): rotations and reflections of the triangle; the reflection through corner i fixes i
+assert sorted(cycles(p) for p in S3) == sorted(["e", "(1 2 3)", "(1 3 2)", "(2 3)", "(1 3)", "(1 2)"])
+assert perm("(2 3)", N(3))[1] == 1 and perm("(1 3)", N(3))[2] == 2 and perm("(1 2)", N(3))[3] == 3
 done("x.grp.permutations.cycles.16")
 
 # 17: left multiplication on S_4 (instances)
@@ -522,9 +545,34 @@ for n in range(1, 7):
     assert len(prods) == factorial(n)
 print("ok x.grp.permutations.cycles.21 (the two worked cycles; all of S_n for n <= 6)")
 
+# 10: the witness to candidate (iv): in (1 2)(2 3), the factor (2 3) moves 2
+assert 2 in support(perm("(2 3)", N(3))) and 2 in support(perm("(1 2)", N(3)))
+print("ok x.grp.permutations.cycles.10 (the witness to candidate (iv) only)")
+
 # 22: orders of symmetric groups of small sets
 assert [factorial(n) for n in range(0, 6)] == [1, 1, 2, 6, 24, 120]
 assert all(factorial(n + 1) > factorial(n) for n in range(1, 20))
 done("x.grp.permutations.cycles.22")
+
+# 23: decompositions, powers and products
+e23a = dict(zip(N(8), [6, 4, 3, 2, 8, 1, 7, 5]))
+assert is_bijection(e23a) and cycles(e23a) == "(1 6)(2 4)(5 8)" and e23a[3] == 3 and e23a[7] == 7
+e23b = dict(zip(N(8), [5, 6, 1, 7, 8, 4, 2, 3]))
+assert is_bijection(e23b) and cycles(e23b) == "(1 5 8 3)(2 6 4 7)"
+s23 = {1: 4, 2: 1, 3: 5, 4: 2, 5: 3}
+t23 = {1: 3, 2: 1, 3: 4, 4: 5, 5: 2}
+assert cycles(s23) == "(1 4 2)(3 5)" and cycles(t23) == "(1 3 4 5 2)"
+assert cycles(compose(s23, s23)) == "(1 2 4)" and cycles(compose(s23, s23, s23)) == "(3 5)"
+st23, ts23 = compose(s23, t23), compose(t23, s23)
+assert cycles(st23) == "(1 5)(2 4 3)" and cycles(ts23) == "(1 5 4)(2 3)"
+assert st23[5] == 1 and ts23[5] == 4 and shape(st23) == shape(ts23)
+assert ts23 == compose(inverse(s23), st23, s23)
+done("x.grp.permutations.cycles.23")
+
+# order of S_n, Proof B comparison: S_{k-1} (fixing k) has index k in S_k, for k <= 6
+for k in range(2, 7):
+    Gk = list(all_perms(N(k)))
+    assert len(Gk) // sum(1 for p in Gk if p[k] == k) == k
+print("ok index of S_(k-1) in S_k is k, for k <= 6 (instances only)")
 
 print("all checks of 01-cycles.md passed")

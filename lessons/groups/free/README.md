@@ -28,7 +28,7 @@ The cluster session for `grp.free` writes these lessons. Its plan is `lessons/bl
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
 | 01-words-and-relations | not written | | | |
-| 02-finitely-generated-groups | not written | | | |
+| 02-finitely-generated-groups | 16 | 22 | 0 | 0 |
 | 03-reduced-words | not written | | | |
 | 04-free-group | not written | | | |
 | 05-cyclic-reduction | not written | | | |

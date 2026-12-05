@@ -63,11 +63,11 @@ connections:
   - from: grp.sylow.binomial-congruence
     rel: specialises
     to: grp.actions.lucas-congruence
-    reason: Applying C(pa, pb) ≡ C(a, b) modulo p n times, with a = p^(n-1) m, ..., m and b = p^(n-1), ..., 1, gives C(p^n m, p^n) ≡ C(m, 1) = m, which is part 1 of the binomial congruence; part 2, modulo p^(n-k+1), is not a case of it.
+    reason: Applying C(pa, pb) ≡ C(a, b) modulo p n times, with a = p^(n-1) m, ..., m and b = p^(n-1), ..., 1, gives C(p^n m, p^n) ≡ C(m, 1) = m modulo p, which is the case k = n of the binomial congruence; the general congruence modulo p^(n-k+1), for k < n, is not a case of it.
   - from: grp.sylow.existence.proof-wielandt-subsets
     rel: uses
     to: grp.sylow.binomial-congruence
-    reason: The proof needs only that p does not divide the number of subsets of size p^n, which is part 1 of the congruence when p does not divide m.
+    reason: The proof needs only that p does not divide the number of subsets of size p^n, which is the case k = n of the congruence, modulo p, when p does not divide m.
   - from: grp.sylow.existence.proof-embed-in-gl
     rel: uses
     to: grp.sylow.sylow-descends-to-subgroup
@@ -98,7 +98,7 @@ connections:
     reason: The exercise proves that the number of subgroups of order p^k is 1 modulo p in every finite group of order divisible by p^k, by Wielandt's count compared with a cyclic group; the p-group case is the theorem of the p-groups cluster, proved there by another idea.
 checks:
   scripts: [checks/existence.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 7, open: 0, note: "one round so far: round 1 read the whole lesson; a second round on the 4 changed units is to follow"}
 ---
 
 # A subgroup of the full p-power order exists
@@ -109,7 +109,7 @@ The definition of a Sylow $p$-subgroup ([[grp.sylow.sylow-subgroup]]) has two fo
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.sylow.pair-subsets-of-s3-and-c6 check=script -->
+<!-- unit: kind=pair id=grp.sylow.pair-subsets-of-s3-and-c6 check=attacked,script -->
 **Two groups of order $6$ moving their subsets around.**
 
 A group $G$ moves its subsets by left multiplication: $g$ sends a subset $S$ to $gS$, which has as many elements as $S$ because $s \mapsto gs$ is injective. The *stabiliser* of $S$ is the set of $g$ with $gS = S$.
@@ -138,7 +138,7 @@ Nothing about $S_3$ or $C_6$ was used beyond their order. Any group of order $p^
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.sylow.stabiliser-of-a-subset check=none -->
+<!-- unit: kind=theorem id=grp.sylow.stabiliser-of-a-subset check=attacked -->
 **Lemma (the stabiliser of a subset under translation).** Let $G$ be a group acting on its own subsets by $g \cdot S = gS$, let $S$ be a finite non-empty subset of $G$, and let $H = \lbrace g \in G : gS = S \rbrace$ be its stabiliser.
 
 1. $H$ is a subgroup of $G$.
@@ -147,7 +147,7 @@ Nothing about $S_3$ or $C_6$ was used beyond their order. Any group of order $p^
 
 Part 2 does not say that $H \subseteq S$; that is false in general ([[grp.sylow.false-stabilised-subset-is-a-subgroup]]).
 
-<!-- unit: kind=theorem id=grp.sylow.binomial-congruence check=none -->
+<!-- unit: kind=theorem id=grp.sylow.binomial-congruence check=attacked -->
 **Theorem (the binomial congruence).** Let $p$ be a prime, $n \ge 0$ and $m \ge 1$ whole numbers, and $0 \le k \le n$. Then
 
 $$\binom{p^n m}{p^k} \equiv p^{n-k} m \pmod{p^{n-k+1}} .$$
@@ -160,12 +160,12 @@ If $p \nmid m$, then $p^{n-k}$ is the exact power of $p$ dividing $\binom{p^n m}
 
 The congruence holds whether or not $p$ divides $m$; only the last sentence needs $p \nmid m$. It needs $p$ prime ([[grp.sylow.false-binomial-congruence-for-any-modulus]]).
 
-<!-- unit: kind=theorem id=grp.sylow.existence check=none -->
+<!-- unit: kind=theorem id=grp.sylow.existence check=attacked -->
 **Theorem (existence).** Let $G$ be a finite group and $p$ a prime, and write $|G| = p^n m$ with $p \nmid m$. Then $G$ has a subgroup of order $p^n$.
 
 By part (c) of [[grp.sylow.first-facts]] such a subgroup is a Sylow $p$-subgroup of $G$ in formulation (A): no larger $p$-subgroup contains it. The theorem gives a subgroup, not an element: $G$ need not have an element of order $p^n$ ([[grp.sylow.false-element-of-full-p-power-order]]). For $n = 0$ the subgroup is $\lbrace e \rbrace$. That every maximal $p$-subgroup has order $p^n$ is a further theorem, [[grp.sylow.maximal-has-full-order]].
 
-<!-- unit: kind=theorem id=grp.sylow.sylow-descends-to-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.sylow.sylow-descends-to-subgroup check=attacked -->
 **Theorem (descent to a subgroup).** Let $G$ be a finite group of order $p^n m$ with $p \nmid m$, let $P$ be a subgroup of $G$ of order $p^n$, and let $H$ be any subgroup of $G$, with $|H| = p^a b$ and $p \nmid b$. Then for some $g \in G$,
 
 $$|H \cap gPg^{-1}| = p^a .$$
@@ -174,7 +174,7 @@ So $H \cap gPg^{-1}$ is a subgroup of $H$ of the full $p$-power order of $H$, an
 
 The conjugate cannot always be dropped: $P \cap H$ itself need not have the full $p$-power order of $H$ ([[grp.sylow.false-intersection-with-subgroup-is-sylow]]; in $S_3$, the subgroups $\langle (1\,2) \rangle$ and $\langle (1\,3) \rangle$ meet in $\lbrace e \rbrace$). The hypothesis is that one subgroup $P$ of order $p^n$ is given. Proof C of existence applies the theorem with $GL_N(\mathbb{F}_p)$ in the place of $G$, where such a $P$ can be written down.
 
-<!-- unit: kind=theorem id=grp.sylow.prime-power-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.sylow.prime-power-subgroups check=attacked -->
 **Theorem (subgroups of every prime power order).** Let $G$ be a finite group and $p^k$ a power of a prime $p$ that divides $|G|$. Then $G$ has a subgroup of order $p^k$. Moreover, every subgroup of $G$ of order $p^n$, the full power of $p$, contains a subgroup of order $p^k$ for each $k \le n$.
 
 For $k = 1$ this gives an element of order $p$: Cauchy's theorem ([[grp.actions.cauchy]]). A divisor of $|G|$ that is not a prime power need not be the order of a subgroup ([[grp.cosets.false-converse-of-lagrange]]), and a subgroup of order $p^k$ need not be normal ([[grp.sylow.false-normal-subgroup-of-each-p-power-order]]).
@@ -183,7 +183,7 @@ For $k = 1$ this gives an element of order $p$: Cauchy's theorem ([[grp.actions.
 
 The proofs come in this order: the lemma; the binomial congruence; Wielandt's proof of existence; the inductive proof; the descent theorem; the embedding proof, which uses the descent; the subgroups of prime power order. No proof here uses the existence theorem before it is proved, and no proof uses anything from the lesson on conjugacy and counting.
 
-<!-- unit: kind=proof id=grp.sylow.stabiliser-of-a-subset.proof-free-on-the-subset of=grp.sylow.stabiliser-of-a-subset check=none -->
+<!-- unit: kind=proof id=grp.sylow.stabiliser-of-a-subset.proof-free-on-the-subset of=grp.sylow.stabiliser-of-a-subset check=attacked -->
 **Proof of the lemma.**
 
 *Idea.* The stabiliser $H$ moves each element of $S$ around inside $S$, and it moves different elements of $S$ in blocks of exactly $|H|$: the right cosets of $H$.
@@ -199,7 +199,7 @@ Now let $S = Hs$ and $K = s^{-1} H s$, a subgroup. Then $sK = s s^{-1} H s = Hs 
 *Uses.* [[grp.actions.stabiliser]], [[grp.cosets.coset]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group of=grp.sylow.binomial-congruence check=none -->
+<!-- unit: kind=proof id=grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group of=grp.sylow.binomial-congruence check=attacked -->
 **Proof A of the binomial congruence: count the subsets in a cyclic group.**
 
 *Idea.* $\binom{p^n m}{p^k}$ is the number of subsets of size $p^k$ of any group of order $p^n m$. Choose the group whose subgroups are known, a cyclic one, let it translate the subsets, and add up the orbits.
@@ -219,7 +219,7 @@ For $k = n$ this reads $\binom{p^n m}{p^n} \equiv m \pmod p$. If $p \nmid m$, th
 *Uses.* [[grp.sylow.stabiliser-of-a-subset]], [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]].
 *Packaging.* Direct: one set counted twice, once by the binomial coefficient and once orbit by orbit.
 
-<!-- unit: kind=proof id=grp.sylow.binomial-congruence.proof-freshman-power of=grp.sylow.binomial-congruence check=none -->
+<!-- unit: kind=proof id=grp.sylow.binomial-congruence.proof-freshman-power of=grp.sylow.binomial-congruence check=attacked -->
 **Proof B of the case $k = n$: compare coefficients of a power of $1 + x$ modulo $p$.**
 
 *Idea.* Modulo $p$, raising to the power $p$ is additive on polynomials, so $(1 + x)^{p^n m}$ and $(1 + x^{p^n})^m$ are the same polynomial; read off the coefficient of $x^{p^n}$ on each side.
@@ -243,7 +243,7 @@ The coefficient of $x^{p^n}$ on the left is $\binom{p^n m}{p^n}$, reduced modulo
 
 **Comparing the two proofs of the congruence.** They have different ideas. Proof A is a count of orbits and needs a group with a known subgroup structure; Proof B is arithmetic in a ring of characteristic $p$. Proof B is shorter and gives only the case $k = n$: for $k < n$ the coefficient of $x^{p^k}$ in $(1 + x^{p^k})^{p^{n-k} m}$ is $p^{n-k} m \equiv 0$, which says only that $p$ divides $\binom{p^n m}{p^k}$. Proof A gives the congruence modulo the higher power $p^{n-k+1}$ for every $k$, and with it the exact power of $p$, which is what the subgroups of order $p^k$ need below. A third proof, by cancelling the factors of $\binom{p^n m}{p^n}$ in pairs with the same power of $p$, is Exercise 17. The congruence for $k = n$ is also the result of applying $\binom{pa}{pb} \equiv \binom{a}{b} \pmod p$ ([[grp.actions.lucas-congruence]]) $n$ times.
 
-<!-- unit: kind=proof id=grp.sylow.existence.proof-wielandt-subsets of=grp.sylow.existence check=none -->
+<!-- unit: kind=proof id=grp.sylow.existence.proof-wielandt-subsets of=grp.sylow.existence check=attacked -->
 **Proof A of existence: the stabiliser of a subset of size $p^n$ (Wielandt).**
 
 *Idea.* Let $G$ translate its subsets of size $p^n$. Their number is not divisible by $p$, so some orbit has size prime to $p$; the stabiliser of a subset in that orbit has order divisible by $p^n$, and the lemma bounds it by $p^n$.
@@ -257,7 +257,7 @@ By part 3 of the lemma, $S$ is a right coset $Hs$, and the orbit of $S$ is the s
 *Uses.* [[grp.sylow.binomial-congruence]], [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]]. Not Cauchy's theorem, not the class equation, not any quotient group.
 *Packaging.* Direct: a count modulo $p$ forces an orbit of size prime to $p$.
 
-<!-- unit: kind=proof id=grp.sylow.existence.proof-class-equation-induction of=grp.sylow.existence check=none -->
+<!-- unit: kind=proof id=grp.sylow.existence.proof-class-equation-induction of=grp.sylow.existence check=attacked -->
 **Proof B of existence: induction on $|G|$ through the class equation.**
 
 *Idea.* The class equation writes $|G|$ as $|Z(G)|$ plus the indices of the centralisers of non-central elements. Either one of those indices is prime to $p$, and the centraliser is a smaller group with the same $p^n$; or $p$ divides them all, hence divides $|Z(G)|$, and a central subgroup of order $p$ can be divided out and the answer lifted back.
@@ -276,12 +276,12 @@ and each $[G : C_G(x_i)]$ is the size of a class with more than one element, so 
 
 In both cases $G$ has a subgroup of order $p^n$. $\blacksquare$
 
-If $G$ is abelian, then $r = 0$, $Z(G) = G$ and Case 2 applies. If $G$ is a $p$-group, then every index $[G : C_G(x_i)]$ is a power of $p$ greater than $1$, so Case 2 applies, and the proof becomes the proof that a $p$-group has subgroups of every order ([[grp.pgroups.subgroups-of-every-order]]).
+If $G$ is abelian, then $r = 0$, $Z(G) = G$ and Case 2 applies. If $G$ is a $p$-group, then every index $[G : C_G(x_i)]$ is a power of $p$ greater than $1$, so Case 2 always applies. The proof then returns $G$ itself, since the subgroup of $G/Z$ of order $p^{n-1}$ is all of $G/Z$; but Case 2, run with $p^k$ in place of $p^n$ in the statement being proved, is the inductive step of the proof that a $p$-group has subgroups of every order ([[grp.pgroups.subgroups-of-every-order]]).
 
 *Uses.* [[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy's theorem for abelian groups only, not [[grp.actions.cauchy]].
 *Packaging.* Strong induction on $|G|$, with two cases.
 
-<!-- unit: kind=proof id=grp.sylow.sylow-descends-to-subgroup.proof-orbits-on-cosets of=grp.sylow.sylow-descends-to-subgroup check=none -->
+<!-- unit: kind=proof id=grp.sylow.sylow-descends-to-subgroup.proof-orbits-on-cosets of=grp.sylow.sylow-descends-to-subgroup check=attacked -->
 **Proof of the descent theorem: $H$ acting on the cosets of $P$.**
 
 *Idea.* $H$ permutes the $m$ left cosets of $P$. Since $p \nmid m$, some orbit has size prime to $p$, and the stabiliser of a coset $gP$ in $H$ is $H \cap gPg^{-1}$, which is then forced to carry all of the power of $p$ in $|H|$.
@@ -299,7 +299,7 @@ If $H$ is a $p$-subgroup, then $b = 1$ and $|H \cap gPg^{-1}| = |H|$, so $H = H 
 *Uses.* [[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.existence.proof-embed-in-gl of=grp.sylow.existence check=none -->
+<!-- unit: kind=proof id=grp.sylow.existence.proof-embed-in-gl of=grp.sylow.existence check=attacked -->
 **Proof C of existence: embed $G$ in $GL_N(\mathbb{F}_p)$ and descend.**
 
 *Idea.* Some large group visibly has a subgroup of its full $p$-power order: the upper unitriangular matrices in $GL_N(\mathbb{F}_p)$. Every finite group sits inside such a matrix group, by permutation matrices, and the descent theorem carries a subgroup of the full order down to any subgroup.
@@ -330,7 +330,7 @@ The prime in $\mathbb{F}_p$ must be the prime $p$ of the theorem. Over a field w
 - *Which give conjugacy for free.* The descent in Proof C does. Run with $H$ a $p$-subgroup of $G$ and $P$ any subgroup of $G$ of order $p^n$, it puts $H$ inside a conjugate of $P$; with $H$ of order $p^n$ it gives $H = gPg^{-1}$ (Exercise 15). That is Proof B of conjugacy in the lesson on conjugacy and counting ([[grp.sylow.conjugacy.proof-fixed-coset]]). The fourth proof is built from step 4 of Proof A of conjugacy there, so it comes with conjugacy and with the congruence $n_p \equiv 1 \pmod p$. Proof A gives the congruence, not conjugacy: carried one step further, its count shows that the number of subgroups of order $p^n$ is congruent to $1$ modulo $p$ (Exercise 18). Proof B gives neither.
 - *Which generalise.* Proof A extends at once to subgroups of order $p^k$ for $k < n$ (Proof A of the next theorem) and to the count of those subgroups modulo $p$ (Exercise 19). Proof C works in any group in which $G$ can be placed and a subgroup of the full $p$-power order can be seen; the symmetric group $S_N$, whose Sylow subgroups are built by hand in [[grp.sylow.sylow-of-sn]], would do as well as $GL_N(\mathbb{F}_p)$. Proof B is the shape of many inductions on finite groups: a smaller subgroup, or a quotient by a central subgroup.
 
-<!-- unit: kind=proof id=grp.sylow.prime-power-subgroups.proof-translate-subsets-of-size-p-power of=grp.sylow.prime-power-subgroups check=none -->
+<!-- unit: kind=proof id=grp.sylow.prime-power-subgroups.proof-translate-subsets-of-size-p-power of=grp.sylow.prime-power-subgroups check=attacked -->
 **Proof A of the subgroups of prime power order: translate the subsets of size $p^k$.**
 
 *Idea.* Wielandt's argument with $p^k$ in place of $p^n$. Now the number of subsets is divisible by $p$ when $k < n$, but by exactly $p^{n-k}$, and the orbits whose stabiliser is smaller than $p^k$ all have sizes divisible by $p^{n-k+1}$.
@@ -342,7 +342,7 @@ For $S \in \Omega_k$, the stabiliser of $S$ has order $p^j$ with $j \le k$ by pa
 *Uses.* [[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its Proof A), [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]].
 *Packaging.* Contradiction, on the sum of the orbit sizes; the case $k = n$ is Proof A of existence.
 
-<!-- unit: kind=proof id=grp.sylow.prime-power-subgroups.proof-inside-a-full-p-power-subgroup of=grp.sylow.prime-power-subgroups check=none -->
+<!-- unit: kind=proof id=grp.sylow.prime-power-subgroups.proof-inside-a-full-p-power-subgroup of=grp.sylow.prime-power-subgroups check=attacked -->
 **Proof B of the subgroups of prime power order: look inside a subgroup of order $p^n$.**
 
 *Idea.* A group of prime power order has subgroups of every order dividing its order.
@@ -356,23 +356,23 @@ Let $P$ be a subgroup of $G$ of order $p^n$; one exists by [[grp.sylow.existence
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.sylow.eg-subsets-of-s4 check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-subsets-of-s4 check=attacked,script -->
 **Example (Wielandt's count in $S_4$ for $p = 3$).** $|S_4| = 24 = 3 \cdot 8$, so $p^n = 3$ and $m = 8$. The group has $\binom{24}{3} = 2024$ subsets of size $3$, and $2024 = 3 \cdot 674 + 2$ leaves remainder $2$ on division by $3$, as does $m = 8$, in line with [[grp.sylow.binomial-congruence]].
 
-By part 2 of [[grp.sylow.stabiliser-of-a-subset]] the stabiliser of a subset of size $3$ has order $1$ or $3$. By part 3, it has order $3$ exactly when the subset is a right coset of a subgroup of order $3$. The group $S_4$ has four subgroups of order $3$, $\langle (1\,2\,3) \rangle$, $\langle (1\,2\,4) \rangle$, $\langle (1\,3\,4) \rangle$ and $\langle (2\,3\,4) \rangle$, one for each pair of mutually inverse $3$-cycles, and each has $8$ cosets. These $32$ subsets fall into four orbits of size $8$: by part 3 again, each orbit is the set of left cosets of one subgroup $K$ of order $3$, and $K$ is the only member of its orbit that contains $e$. The other $2024 - 32 = 1992$ subsets have trivial stabiliser and fall into $1992 / 24 = 83$ orbits of size $24$. So
+By part 2 of [[grp.sylow.stabiliser-of-a-subset]] the stabiliser of a subset of size $3$ has order $1$ or $3$. By part 3, it has order $3$ exactly when the subset is a right coset of a subgroup of order $3$. The group $S_4$ has four subgroups of order $3$, $\langle (1\,2\,3) \rangle$, $\langle (1\,2\,4) \rangle$, $\langle (1\,3\,4) \rangle$ and $\langle (2\,3\,4) \rangle$, one for each pair of mutually inverse $3$-cycles, and each has $8$ right cosets. These $32$ subsets are also the $32$ left cosets of the four subgroups, since $Hg = g(g^{-1}Hg)$ and $gH = (gHg^{-1})g$. They fall into four orbits of size $8$: by part 3 again, each orbit is the set of left cosets of one subgroup $K$ of order $3$, and $K$ is the only member of its orbit that contains $e$. The $8$ right cosets of one subgroup $H$ do not make up one orbit: the right coset $Hs$ lies in the orbit of left cosets of $s^{-1}Hs$, and in $S_4$ each of the four orbits contains exactly two right cosets of $H$. The other $2024 - 32 = 1992$ subsets have trivial stabiliser and fall into $1992 / 24 = 83$ orbits of size $24$. So
 
 $$2024 = 4 \cdot 8 + 83 \cdot 24 .$$
 
 Exactly four orbits have size prime to $3$, and four is the number of subgroups of order $3$. That the two numbers agree in every finite group is Exercise 18; the false statement [[grp.sylow.false-one-orbit-of-size-prime-to-p]] says what goes wrong if one expects a single such orbit.
 
-<!-- unit: kind=example id=grp.sylow.eg-class-equation-steps check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-class-equation-steps check=attacked,script -->
 **Example (the two cases of the inductive proof).**
 
 *Case 1 in $A_4$.* The classes of $A_4$ have sizes $1, 3, 4, 4$: the identity, the three products of two disjoint transpositions, and two classes of four $3$-cycles. So the class equation is $12 = 1 + 3 + 4 + 4$. For $p = 2$, with $p^n = 4$ and $m = 3$: the class of $(1\,2)(3\,4)$ has $3$ elements, an odd number, so Case 1 applies with $C = C_{A_4}((1\,2)(3\,4))$, of order $12 / 3 = 4$. It is $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a subgroup of order $4$ already. For $p = 3$, with $p^n = 3$ and $m = 4$: the class of $(1\,2\,3)$ has $4$ elements, prime to $3$, so Case 1 applies with $C = C_{A_4}((1\,2\,3)) = \langle (1\,2\,3) \rangle$, of order $12 / 4 = 3$.
 
 *Case 2 in $D_4 \times C_3$.* Let $D_4$ be the symmetries of a square, generated by $r = (1\,2\,3\,4)$ and $s = (1\,3)$, and let $C_3$ be generated by $c = (5\,6\,7)$. The group $G = D_4 \times C_3$ of order $24 = 8 \cdot 3$ is the group of permutations of the seven points generated by $r$, $s$ and $c$. Its centre is $\langle r^2 \rangle \times \langle c \rangle$, of order $6$, and its other $9$ classes all have $2$ elements; so the class equation is $24 = 6 + 9 \cdot 2$. For $p = 2$ every index of a centraliser of a non-central element is $2$, so Case 2 applies: $p = 2$ divides $|Z(G)| = 6$, and $z = r^2 = (1\,3)(2\,4)$ is a central element of order $2$. The quotient $G / \langle z \rangle$ has order $12$, and is abelian; its elements of order dividing $4$ are the four cosets of $\langle z \rangle$ that lie in $D_4$, and they form a subgroup of order $4$. Its preimage in $G$ is $D_4$ itself, of order $8$.
 
-<!-- unit: kind=example id=grp.sylow.eg-descent-in-s4 check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-descent-in-s4 check=attacked,script -->
 **Example (descent in $S_4$, where $P$ itself does not work).** Let $P$ be the group of symmetries of a square with corners $1, 2, 3, 4$ in order round it:
 
 $$P = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2), (1\,3), (2\,4), (1\,2)(3\,4), (1\,4)(2\,3) \rbrace ,$$
@@ -385,7 +385,7 @@ $$(2\,3) P (2\,3) = \langle (1\,3\,2\,4), (1\,2) \rangle ,$$
 
 the symmetries of a square with corners $1, 3, 2, 4$ in order, which contains $(1\,2)$, $(3\,4)$ and so all of $H$. For either coset in the orbit of size $2$, the intersection of $H$ with the corresponding conjugate of $P$ has order $2$, as for $P$ itself.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-element-of-full-p-power-order check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-element-of-full-p-power-order check=attacked,script -->
 **False: "if $|G| = p^n m$ with $p \nmid m$, then $G$ has an element of order $p^n$."**
 
 *Why it is tempting.* For $n = 1$ it is Cauchy's theorem. The existence theorem gives a subgroup of order $p^n$, and in the first examples ($C_{p^n}$, the rotations of a polygon) that subgroup is cyclic.
@@ -394,7 +394,7 @@ the symmetries of a square with corners $1, 3, 2, 4$ in order, which contains $(
 
 *Where the argument fails.* Every proof of existence produces a subgroup and says nothing about whether it is cyclic. In the inductive proof, the subgroup is a preimage of a subgroup of a quotient, and a group with a central subgroup of order $p$ and a cyclic quotient by it need not be cyclic: $V_4$ is such a group, with quotient of order $2$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-stabilised-subset-is-a-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-stabilised-subset-is-a-subgroup check=attacked,script -->
 **False: "if a subset $S$ of size $p^n$, with $n \ge 1$, has a stabiliser $H$ of order $p^n$ under left translation, then $S = H$."**
 
 *Why it is tempting.* Wielandt's proof finds a subgroup of order $p^n$ as the stabiliser of such a set, and a set of the right size which the subgroup maps to itself looks as though it should be that subgroup.
@@ -403,7 +403,7 @@ the symmetries of a square with corners $1, 3, 2, 4$ in order, which contains $(
 
 *Where the argument fails.* $hS = S$ says that $h$ carries the elements of $S$ into $S$, not that $h$ is an element of $S$. What the lemma proves is $Hs \subseteq S$ for each $s \in S$, so $S$ is a right coset $Hs$; it is $H$ only when $s \in H$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-one-orbit-of-size-prime-to-p check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-one-orbit-of-size-prime-to-p check=attacked,script -->
 **False: "when $G$ translates its subsets of size $p^n$, exactly one orbit has size prime to $p$."**
 
 *Why it is tempting.* In both cases of the pair there is exactly one, and Wielandt's proof needs only one.
@@ -412,7 +412,7 @@ the symmetries of a square with corners $1, 3, 2, 4$ in order, which contains $(
 
 *Where the argument fails.* The count shows only that the number of subgroups of order $p^n$, which is the number of such orbits, is congruent to $1$ modulo $p$ (Exercise 18). In $S_3$ that number is $3$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-normal-subgroup-of-each-p-power-order check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-normal-subgroup-of-each-p-power-order check=attacked,script -->
 **False: "if $p^k$ divides $|G|$, then $G$ has a normal subgroup of order $p^k$."**
 
 *Why it is tempting.* For a $p$-group it is true ([[grp.pgroups.subgroups-of-every-order]]), and Proof B of [[grp.sylow.prime-power-subgroups]] finds subgroups of order $p^k$ that are normal in a subgroup of order $p^n$.
@@ -421,18 +421,24 @@ the symmetries of a square with corners $1, 3, 2, 4$ in order, which contains $(
 
 *Where the argument fails.* Normality is relative: a subgroup normal in $P$ need not be normal in $G$. Normality in $G$ of a subgroup of order $p^n$ is exactly the condition $n_p = 1$ ([[grp.sylow.normal-iff-unique]]).
 
-<!-- unit: kind=false-statement id=grp.sylow.false-binomial-congruence-for-any-modulus check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-binomial-congruence-for-any-modulus check=attacked,script -->
 **False: "for every integer $d \ge 2$, $\binom{d^n m}{d^n} \equiv m \pmod d$" (the hypothesis that $p$ is prime, dropped).**
 
 *Why it is tempting.* The statement of [[grp.sylow.binomial-congruence]] mentions the prime only as a modulus, and Proof A never seems to divide by anything but the order of an orbit.
 
-*Witness.* $d = 6$, $n = 1$, $m = 2$: $\binom{12}{6} = 924 = 6 \cdot 154$, so the left side is $0$ modulo $6$ and the right side is $2$. No case with $d$ not prime and $d^n m < 12$ is a witness: those cases are $m = 1$, where both sides are $1$, and $d = 4$, $n = 1$, $m = 2$, where $\binom{8}{4} = 70 \equiv 2 \pmod 4$. In group terms, $A_4$ has order $12 = 6 \cdot 2$ and no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]), so no argument of Wielandt's kind could have worked for $d = 6$; [[grp.sylow.false-prime-power-in-place-of-prime]] collects such failures for the other Sylow theorems.
+*Witness.* $d = 6$, $n = 1$, $m = 2$: $\binom{12}{6} = 924 = 6 \cdot 154$, so the left side is $0$ modulo $6$ and the right side is $2$. No case with $d$ not prime and $d^n m < 12$ is a witness: those cases are $n = 0$, where both sides are $m$; $m = 1$, where both sides are $1$; and $d = 4$, $n = 1$, $m = 2$, where $\binom{8}{4} = 70 \equiv 2 \pmod 4$. In group terms, $A_4$ has order $12 = 6 \cdot 2$ and no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]), so no argument of Wielandt's kind could have worked for $d = 6$; [[grp.sylow.false-prime-power-in-place-of-prime]] collects such failures for the other Sylow theorems.
 
-*Where the argument fails.* In Proof A, at the step "every other orbit has size divisible by $p^{n-k+1}$". In a cyclic group of order $12$ the stabilisers of subsets of size $6$ have order $1$, $2$, $3$ or $6$, so the orbits have $12$, $6$, $4$ or $2$ elements, and $4$ and $2$ are not multiples of $6$. For a prime $p$ the divisors of $p^n$ smaller than $p^n$ are $p^j$ with $j < n$, and each leaves a factor $p$ in the orbit size; for $d = 6$ the divisor $3$ leaves the factor $4$. In Proof B, at the first line: $\binom{6}{2} = 15$ is not divisible by $6$, so $(1 + x)^6 \ne 1 + x^6$ modulo $6$. For $d = 4$ Proof B fails in the same way, since $\binom{4}{2} = 6$ is not divisible by $4$; the congruence for $d = 4$ is nevertheless true for every $m < 200$, as the script finds, and neither proof here explains that.
+*Where the argument fails.* In Proof A, at the step "every other orbit has size divisible by $p^{n-k+1}$". In a cyclic group of order $12$ the stabilisers of subsets of size $6$ have order $1$, $2$, $3$ or $6$, so the orbits have $12$, $6$, $4$ or $2$ elements, and $4$ and $2$ are not multiples of $6$. For a prime $p$ the divisors of $p^n$ smaller than $p^n$ are $p^j$ with $j < n$, and each leaves a factor $p$ in the orbit size; for $d = 6$ the divisor $3$ leaves the factor $4$. In Proof B, at the first line: $\binom{6}{2} = 15$ is not divisible by $6$, so $(1 + x)^6 \ne 1 + x^6$ modulo $6$. For $d = 4$ Proof B fails in the same way, since $\binom{4}{2} = 6$ is not divisible by $4$.
+
+The congruence for $d = 4$ is nevertheless true for every $n \ge 0$ and $m \ge 1$, by an argument that neither proof here gives. Let $a \ge 1$. Over the integers $(1 + x)^2 = (1 + x^2) + 2x$, so by the binomial theorem
+
+$$(1 + x)^{2a} = (1 + x^2)^a + 2ax\,(1 + x^2)^{a-1} + \sum_{j=2}^{a} \binom{a}{j} (2x)^j (1 + x^2)^{a-j} .$$
+
+Every term of the last sum has the factor $2^j$ with $j \ge 2$, so all its coefficients are divisible by $4$. The middle term has only odd powers of $x$, because $1 + x^2$ has only even ones. So the coefficient of $x^{2b}$ on the two sides gives $\binom{2a}{2b} \equiv \binom{a}{b} \pmod 4$ for $0 \le b \le a$. Applied with $(a, b) = (2^{i-1} m, 2^{i-1})$ for $i = t, t - 1, \dots, 1$, it gives $\binom{2^t m}{2^t} \equiv \binom{m}{1} = m \pmod 4$ for every $t \ge 0$, and $t = 2n$ is the case $d = 4$. So $d = 4$ is not a witness for any $n$ and $m$. The modulus $8$ does give one: for $d = 8$, $n = 1$, $m = 2$, $\binom{16}{8} = 12870 \equiv 6 \pmod 8$.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Find the remainder of each number on division by the prime given, without multiplying out more than you need.
 
 (a) $\binom{12}{4}$, by $2$. (b) $\binom{18}{9}$, by $3$. (c) $\binom{20}{5}$, by $5$. (d) $\binom{24}{8}$, by $2$. (e) $\binom{12}{2}$, by $2$.
@@ -452,7 +458,7 @@ Each number is $\binom{p^n m}{p^n}$ for the prime $p$ given: (a) $12 = 2^2 \cdot
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** $S_3$ acts on its $15$ subsets of size $2$ by left translation. Find the sizes of the orbits, the order of the stabiliser of a subset in each orbit, and the number of orbits of odd size.
 
 <details>
@@ -468,7 +474,7 @@ By part 2 of [[grp.sylow.stabiliser-of-a-subset]] a stabiliser has order dividin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** Let $G$ be a finite group, $P$ a subgroup of order $p^n$, the full power of the prime $p$ in $|G|$, and $H$ a subgroup of $G$. True or false? Give a proof or a witness.
 
 (a) $H \cap P$ has order the full power of $p$ in $|H|$.
@@ -491,7 +497,7 @@ By part 2 of [[grp.sylow.stabiliser-of-a-subset]] a stabiliser has order dividin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.04 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.04 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 4.** Let $360 = 2^3 \cdot 3^2 \cdot 5$.
 
 (a) For which prime powers $d > 1$ does every group of order $360$ have a subgroup of order $d$?
@@ -512,7 +518,7 @@ By part 2 of [[grp.sylow.stabiliser-of-a-subset]] a stabiliser has order dividin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.05 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.05 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 5.** Supply the missing step (4).
 
 > Work with polynomials in $x$ whose coefficients are integers modulo the prime $p$.
@@ -533,7 +539,7 @@ By part 2 of [[grp.sylow.stabiliser-of-a-subset]] a stabiliser has order dividin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** $A_4$ acts on its $\binom{12}{4} = 495$ subsets of size $4$ by left translation. How many orbits are there of each size?
 
 <details>
@@ -559,7 +565,7 @@ The number of orbits of odd size is $1$, the number of subgroups of order $4$; a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims to prove the existence theorem by induction on $|G|$. Exactly one step is wrong. Which, and why?
 
 > Let $|G| = p^n m$ with $p \nmid m$.
@@ -575,7 +581,7 @@ The number of orbits of odd size is $1$, the number of subgroups of order $4$; a
 
 **Answer.** Step (3).
 
-The cosets of a subgroup form a group under $(aX)(bX) = abX$ only when the subgroup is normal ([[grp.cosets.quotient-group]]), and $X$ need not be. In $S_3$ with $p = 2$ and $X = \lbrace e, (1\,2) \rbrace$, the coset $(1\,3) X$ is $\lbrace (1\,3), (1\,2\,3) \rbrace$. Multiplying representatives, $(1\,3)(1\,3) = e \in X$ but $(1\,2\,3)(1\,3) = (2\,3) \notin X$, so the "product" of $(1\,3)X$ with itself depends on the representatives chosen. Steps (5) and (6) also need $X$ normal, but they are correct once (3) is; the error is made at (3). The theorem is true; only the proof is broken.
+The cosets of a subgroup form a group under $(aX)(bX) = abX$ only when the subgroup is normal ([[grp.cosets.quotient-group]]), and $X$ need not be. In $S_3$ with $p = 2$ and $X = \lbrace e, (1\,2) \rbrace$, the coset $(1\,3) X$ is $\lbrace (1\,3), (1\,2\,3) \rbrace$. Multiplying representatives, $(1\,3)(1\,3) = e \in X$ but $(1\,2\,3)(1\,3) = (2\,3) \notin X$, so the "product" of $(1\,3)X$ with itself depends on the representatives chosen. Step (5) also needs $X$ normal, but it is correct once (3) is; step (6) is Lagrange's theorem for $X \le Q$, counting the cosets of $X$ in $Q$, and needs nothing more. The error is made at (3). The theorem is true; only the proof is broken.
 
 The repair is the one made in [[grp.sylow.existence.proof-class-equation-induction]]: take $x$ in the centre, so that $\langle x \rangle$ is normal, and when the centre has order prime to $p$ use a centraliser instead.
 
@@ -585,7 +591,7 @@ The repair is the one made in [[grp.sylow.existence.proof-class-equation-inducti
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.08 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.08 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 8.** In the inductive proof of existence, supply the missing step.
 
 > Let $|G| = p^n m$ with $p \nmid m$ and $n \ge 1$. Let $x$ be an element of $G$ not in $Z(G)$, let $C = C_G(x)$, and suppose that $p \nmid [G : C]$.
@@ -603,7 +609,7 @@ The repair is the one made in [[grp.sylow.existence.proof-class-equation-inducti
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $|G| = p^n m$ with $p \nmid m$, let $P \le G$ have order $p^n$, and let $H \le G$ have order $p^a b$ with $p \nmid b$. Put the lines below in order to prove that $|H \cap gPg^{-1}| = p^a$ for some $g \in G$. Two lines do not belong.
 
 - **A.** The second factor of this product is the order of a subgroup of $gPg^{-1}$, a group of order $p^n$, so it is a power of $p$.
@@ -631,7 +637,7 @@ Line C is false in general ($P$ need not be normal; see Exercise 3 (a)) and is n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $S_3$ act on $\mathbb{F}_2^3$ by permuting coordinates: $\sigma$ gives the matrix $M_\sigma$ with $M_\sigma e_i = e_{\sigma(i)}$, and $\sigma \mapsto M_\sigma$ is an injective homomorphism into $GL_3(\mathbb{F}_2)$. Let $U$ be the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_2$.
 
 (a) Find $|GL_3(\mathbb{F}_2)|$ and $|U|$.
@@ -661,7 +667,7 @@ The set of $\sigma$ with $M_\sigma \in gUg^{-1}$ is a subgroup of $S_3$, since i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.11 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.11 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 11.** True or false, for every group $G$ of order $200$? Give a proof or a witness.
 
 (a) $G$ has a subgroup of order $8$.
@@ -688,7 +694,7 @@ The set of $\sigma$ with $M_\sigma \in gUg^{-1}$ is a subgroup of $S_3$, since i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.12 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.12 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find an example, or show that none exists.
 
 (a) A group of order $12$ whose subgroups of order $4$ are neither cyclic nor normal.
@@ -709,7 +715,7 @@ The set of $\sigma$ with $M_\sigma \in gUg^{-1}$ is a subgroup of $S_3$, since i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.13 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.13 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 13.** Exactly one step of this argument is wrong. Which, and why?
 
 > Let $|G| = p^n m$ with $p \nmid m$, and let $G$ act by left translation on the set $\Omega$ of its subsets of size $p^n$.
@@ -732,7 +738,7 @@ From $hS = S$ it follows only that $h$ carries each element of $S$ to an element
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $G$ be a finite group and $p$ a prime dividing $|G|$.
 
 (a) Assuming only that $G$ has a subgroup whose order is the full power of $p$ in $|G|$, prove that $G$ has an element of order $p$.
@@ -757,7 +763,7 @@ From $hS = S$ it follows only that $h$ carries each element of $S$ to an element
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.** Let $|G| = p^n m$ with $p \nmid m$, let $P$ be a subgroup of order $p^n$, and let $T$ be a $p$-subgroup of $G$. Prove that $T \le gPg^{-1}$ for some $g \in G$. Deduce that any two subgroups of $G$ of order $p^n$ are conjugate.
 
 <details>
@@ -779,7 +785,7 @@ The same conclusion is the last sentence of [[grp.sylow.sylow-descends-to-subgro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.16 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.16 form=prove marking=judged level=2 check=attacked -->
 **Exercise 16.** Let $|G| = p^n m$ with $p \nmid m$, let $P$ be a subgroup of $G$ of order $p^n$, and let $H$ be a subgroup of $G$. Prove that $H$ contains a conjugate of $P$ if and only if $p$ does not divide $[G : H]$.
 
 <details>
@@ -797,7 +803,7 @@ The existence theorem applied to $H$ alone would give a subgroup of $H$ of order
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $p$ be a prime, $p \nmid m$, and $0 \le k \le n$. Write $N = p^n m$ and, for a non-zero integer $x$, let $v(x)$ be the exponent of the largest power of $p$ dividing $x$.
 
 (a) Show that $\binom{N}{p^k} = p^{n-k} m \cdot \displaystyle\prod_{i=1}^{p^k - 1} \frac{N - i}{i}$.
@@ -823,7 +829,7 @@ This is a third proof of the case $k = n$ of [[grp.sylow.binomial-congruence]] w
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.18 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.18 form=explore marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $|G| = p^n m$ with $p \nmid m$, and let $G$ translate its subsets of size $p^n$.
 
 (a) Count the orbits of size prime to $p$ for: $S_3$ with $p = 2$ and with $p = 3$; $C_6$ with $p = 2$ and with $p = 3$; $A_4$ with $p = 2$ and with $p = 3$; $S_4$ with $p = 3$.
@@ -850,7 +856,7 @@ This is a third proof of the case $k = n$ of [[grp.sylow.binomial-congruence]] w
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.19 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.19 form=prove marking=judged level=4 check=attacked -->
 **Exercise 19.** Let $G$ be a finite group, $p$ a prime and $p^k$ a power of $p$ that divides $|G|$. Prove that the number of subgroups of $G$ of order $p^k$ is congruent to $1$ modulo $p$.
 
 <details>
@@ -878,7 +884,7 @@ $$|\Omega_k| \equiv s_k \, p^{n-k} m \pmod{p^{n-k+1}} .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.existence.20 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.existence.20 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 20.** Find a group with each property, or show that none exists.
 
 (a) Exactly seven subgroups of order $4$.
@@ -941,7 +947,7 @@ Exercises 1, 2, 4, 5, 6, 7, 8, 13, 14 and 17 use no technique from the registry;
 
 ## Connections
 
-- **What the results use.** Proof A of existence uses only the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]), the lemma on stabilisers of subsets and the binomial congruence. Proof B uses the class equation ([[grp.actions.class-equation]]), Cauchy's theorem for abelian groups ([[grp.abelian.cauchy-abelian]]), quotient groups and the correspondence theorem ([[grp.homs.correspondence]]). Proof C uses Cayley's theorem ([[grp.permutations.cayley]]), the order of $GL_N(\mathbb{F}_p)$ ([[grp.linear.order-of-gl]]) and the descent theorem, which uses the action on cosets ([[grp.actions.coset-action]]). The binomial congruence is the case $k = n$ of a statement modulo $p^{n-k+1}$; for $k = n$ it is also an iterate of $\binom{pa}{pb} \equiv \binom{a}{b} \pmod p$ ([[grp.actions.lucas-congruence]]).
+- **What the results use.** Proof A of existence uses only the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]), the lemma on stabilisers of subsets and the binomial congruence. Proof B uses the class equation ([[grp.actions.class-equation]]), Cauchy's theorem for abelian groups ([[grp.abelian.cauchy-abelian]]), quotient groups and the correspondence theorem ([[grp.homs.correspondence]]). Proof C uses Cayley's theorem ([[grp.permutations.cayley]]), the order of $GL_N(\mathbb{F}_p)$ ([[grp.linear.order-of-gl]]) and the descent theorem, which uses the action on cosets ([[grp.actions.coset-action]]). The binomial congruence is a statement modulo $p^{n-k+1}$ for every $k \le n$; its case $k = n$, modulo $p$, is also an iterate of $\binom{pa}{pb} \equiv \binom{a}{b} \pmod p$ ([[grp.actions.lucas-congruence]]).
 - **What uses them.** Every later lesson of the cluster takes a Sylow subgroup of order $p^n$ from [[grp.sylow.existence]]. In the lesson on conjugacy and counting, Proof B of conjugacy and Proof B of the full order use it; the other proofs there do not, and that lesson proves existence a fourth time ([[grp.sylow.existence.proof-maximal-subgroup-index]]). The descent theorem is the first half of [[grp.sylow.sylow-of-subgroup]].
 - **Same idea elsewhere.** The descent proof and Proof B of conjugacy ([[grp.sylow.conjugacy.proof-fixed-coset]]) are one argument: a subgroup acting on the cosets of a subgroup of order $p^n$ has an orbit of size prime to $p$; for a $p$-subgroup that orbit is a single coset. Case 2 of Proof B of existence is the step of the proof that a $p$-group has subgroups of every order ([[grp.pgroups.subgroups-of-every-order]]).
 - **What generalises them.** Wielandt's count gives subgroups of every order $p^k$ ([[grp.sylow.prime-power-subgroups]]) and, refined, the congruence modulo $p$ for the number of them (Exercise 19), which contains both $n_p \equiv 1 \pmod p$ ([[grp.sylow.counting]]) and the count of subgroups of a $p$-group ([[grp.pgroups.counting-subgroups]]). The case $k = 1$ is Cauchy's theorem ([[grp.actions.cauchy]]).
@@ -950,15 +956,27 @@ Exercises 1, 2, 4, 5, 6, 7, 8, 13, 14 and 17 use no technique from the registry;
 
 ## Check record
 
-**Attack.** This lesson has not been attacked: no second agent has re-derived its proofs or solutions. No unit is marked `attacked`, and no objection has been raised or answered.
+**Attack, round 1 (5 December 2026).** A second agent, given only this lesson file, read the whole lesson unit by unit. By hand it re-derived the lemma on stabilisers of subsets, both proofs of the binomial congruence, the three proofs of existence, the descent theorem, both proofs of the subgroups of prime power order and the solutions of Exercises 1 to 20, and it looked for circularity in particular, finding none: the embedding proof uses no Sylow theorem and no form of Cauchy's theorem, and the inductive proof uses Cauchy's theorem only in the abelian group $Z(G)$. With its own permutation product it recomputed the binomial congruences, every orbit count on subsets, the subgroup counts, the class sizes and centres, the descent example, every product of permutations, the element orders, all of $GL_3(\mathbb{F}_2)$ for Exercise 10 and the subgroup of $D_{100}$ in Exercise 11, and found every number, witness and answer correct. Every unit was examined, so every unit is marked `attacked`.
+
+Objections: 7 (error 0, gap 0, unclear 2, nit 5). All seven were verified independently and accepted; none is open and none is disputed.
+
+1. *Unclear,* [[grp.sylow.existence.proof-class-equation-induction]]. The remark that for a $p$-group "the proof becomes the proof that a $p$-group has subgroups of every order" was wrong as written: for a $p$-group the theorem asks for a subgroup of order $|G|$, and the proof returns $G$. *Changed:* the remark now says that the proof returns $G$ itself, and that Case 2, run with $p^k$ in place of $p^n$ in the statement being proved, is the inductive step of [[grp.pgroups.subgroups-of-every-order]].
+2. *Unclear,* [[grp.sylow.false-binomial-congruence-for-any-modulus]]. The sentence that the congruence for $d = 4$ holds "for every $m < 200$, as the script finds" did not say for which $n$, and the attacker pointed out that it holds for all $n$ and $m$. *Changed:* the unit now proves $\binom{2a}{2b} \equiv \binom{a}{b} \pmod 4$ by expanding $\bigl((1 + x^2) + 2x\bigr)^a$, iterates it to $\binom{2^t m}{2^t} \equiv m \pmod 4$ for every $t \ge 0$, and so shows that $d = 4$ is never a witness; it adds that $d = 8$ is one ($\binom{16}{8} = 12870 \equiv 6 \pmod 8$). The remark that neither Proof A nor Proof B gives this case stays.
+3. *Nit,* the same unit. The list of non-witnesses with $d^n m < 12$ left out $n = 0$. *Changed:* the list now starts with $n = 0$, where both sides are $m$; the script now includes $n = 0$.
+4. *Nit,* front matter. The reasons of two connections spoke of "part 1" and "part 2" of the binomial congruence, which has no numbered parts. *Changed:* they now say "the case $k = n$" and "the general congruence modulo $p^{n-k+1}$".
+5. *Nit,* the Connections section. "The binomial congruence is the case $k = n$ of a statement modulo $p^{n-k+1}$" said the reverse of the theorem. *Changed:* it now says the congruence is a statement modulo $p^{n-k+1}$ for every $k \le n$, whose case $k = n$ is also an iterate of the congruence of [[grp.actions.lucas-congruence]].
+6. *Nit,* [[x.grp.sylow.existence.07]]. The solution said that steps (5) and (6) need $X$ normal; step (6) is Lagrange's theorem for $X \le Q$ and needs no normality. *Changed:* only step (5) is now said to need it.
+7. *Nit,* [[grp.sylow.eg-subsets-of-s4]]. "Each has $8$ cosets. These $32$ subsets fall into four orbits" could be read as saying that the right cosets of one subgroup make up one orbit, which is false. *Changed:* the example now says that the $32$ right cosets are also the $32$ left cosets of the four subgroups, and that the right coset $Hs$ lies in the orbit of left cosets of $s^{-1}Hs$, so that each orbit contains exactly two right cosets of a given $H$; the script asserts both.
+
+**Units whose text changed after round 1:** [[grp.sylow.existence.proof-class-equation-induction]], [[grp.sylow.false-binomial-congruence-for-any-modulus]], [[x.grp.sylow.existence.07]], [[grp.sylow.eg-subsets-of-s4]]. The front matter and the Connections section also changed, and are not units. These changes have not yet been re-examined by an attacker; a second round on the changed units is to follow.
 
 **Script.** `checks/existence.py` builds its groups as sets of permutations with its own product (apply the right-hand factor first, as in the lesson), finds subgroups by joining cyclic subgroups, and lets groups translate their subsets by brute force. It asserts:
 
 - the pair: the orbits of $S_3$ on its $20$ subsets of size $3$ and of $C_6$ on its $15$ subsets of size $2$, with their stabilisers, the orbits of size $2$ and $3$ named in the text, and the two remainders;
-- the worked examples: the $2024 = 4 \cdot 8 + 83 \cdot 24$ subsets of $S_4$ and the four subgroups of order $3$; the class sizes and centralisers in $A_4$; the centre, the class sizes and the quotient of $D_4 \times C_3$, with the preimage $D_4$; the descent in $S_4$, with $H \cap P$, the orbit sizes $1$ and $2$, the coset $(2\,3)P$ and its conjugate subgroup;
-- the five false statements: each witness, the minimality arithmetic, and, by listing every group table of order at most $5$, that every group of order less than $6$ is abelian;
+- the worked examples: the $2024 = 4 \cdot 8 + 83 \cdot 24$ subsets of $S_4$ and the four subgroups of order $3$, with their $32$ right cosets equal to their $32$ left cosets and two right cosets of each subgroup in each orbit; the class sizes and centralisers in $A_4$; the centre, the class sizes and the quotient of $D_4 \times C_3$, with the preimage $D_4$; the descent in $S_4$, with $H \cap P$, the orbit sizes $1$ and $2$, the coset $(2\,3)P$ and its conjugate subgroup;
+- the five false statements: each witness, the minimality arithmetic (for the composite modulus, every case with $d^n m \le 12$, $n = 0$ included, and the witness $\binom{16}{8} \equiv 6 \pmod 8$ for $d = 8$), and, by listing every group table of order at most $5$, that every group of order less than $6$ is abelian;
 - the answers to Exercises 1, 2, 3, 4, 6, 7, 10 (all of $GL_3(\mathbb{F}_2)$, the matrix $g$, and the orbit sizes of the remark), 11 (including $D_{100}$), 12, 13 and 20.
 
-It also checks instances only, which do not earn the mark `script`: the lemma on stabilisers of subsets for every subset of size at most $4$ of $S_3$, $A_4$ and $C_6$; the binomial congruence for $p \le 7$, $n \le 3$, $m < 16$ and every $k \le n$, and its Proof A in six cyclic groups; the polynomial identity of Proof B for small $p$, $n$, $m$; the factor-by-factor claims of Exercise 17 for $p \le 7$, $n \le 3$, $m < 12$; the table and the bijection of Exercise 18; and the congruence of Exercise 19 in seven groups up to order $24$. The script finishes in under a second.
+It also checks instances only, which do not earn the mark `script`: the lemma on stabilisers of subsets for every subset of size at most $4$ of $S_3$, $A_4$ and $C_6$; the binomial congruence for $p \le 7$, $n \le 3$, $m < 16$ and every $k \le n$, and its Proof A in six cyclic groups; the congruence $\binom{2a}{2b} \equiv \binom{a}{b} \pmod 4$ for $a < 200$, its iterate $\binom{2^t m}{2^t} \equiv m \pmod 4$ for $t \le 6$ and $m < 40$, and the polynomial identity behind it for $a < 30$; the polynomial identity of Proof B for small $p$, $n$, $m$; the factor-by-factor claims of Exercise 17 for $p \le 7$, $n \le 3$, $m < 12$; the table and the bijection of Exercise 18; and the congruence of Exercise 19 in seven groups up to order $24$. The script finishes in under a second.
 
-**What nothing checks.** The theorems and proofs, as general statements; the solutions of Exercises 5, 8, 9, 14, 15, 16, 17, 18 and 19 as arguments; the comparisons between proofs; the claim in [[grp.sylow.false-binomial-congruence-for-any-modulus]] that neither proof here explains the case $d = 4$; and the bookkeeping of what each proof uses, which no script can check and which an attacker should read against the lessons it cites.
+**What nothing checks.** The theorems and proofs, as general statements; the solutions of Exercises 5, 8, 9, 14, 15, 16, 17, 18 and 19 as arguments; the comparisons between proofs; the proof in [[grp.sylow.false-binomial-congruence-for-any-modulus]] that the case $d = 4$ holds for all $n$ and $m$, and the claim there that neither Proof A nor Proof B gives it; and the bookkeeping of what each proof uses, which no script can check and which an attacker should read against the lessons it cites.

@@ -282,6 +282,21 @@ for o in good:
     assert len(inside) == 1 and inside[0] in subs3 and o == left_cosets(S4, inside[0]), u
 assert {[T for T in o if ident(4) in T][0] for o in good} == set(subs3), u
 assert 4 * 8 + 83 * 24 == 2024, u
+# each subgroup of order 3 has 8 right cosets; the 32 right cosets are the 32 left cosets of the four
+def right_cosets(G, K):
+    return {frozenset(mul(k, g) for k in K) for g in G}
+allright = set().union(*(right_cosets(S4, K) for K in subs3))
+assert all(len(right_cosets(S4, K)) == 8 for K in subs3) and len(allright) == 32, u
+assert allright == set().union(*(left_cosets(S4, K) for K in subs3)), u
+# the right coset Hs lies in the orbit of left cosets of s^-1 H s; two right cosets of H per orbit
+for Hh in subs3:
+    for s_ in S4:
+        Hs = frozenset(mul(h, s_) for h in Hh)
+        K = conj(inv(s_), Hh)                                   # s^-1 H s
+        assert Hs == frozenset(mul(s_, k) for k in K) and Hs in left_cosets(S4, K), u
+        assert [o for o in good if Hs in o] == [o for o in good if K in o], u
+    rc = right_cosets(S4, Hh)
+    assert sorted(len(rc & o) for o in good) == [2, 2, 2, 2], u
 done(u)
 
 u = "grp.sylow.eg-class-equation-steps"
@@ -393,14 +408,43 @@ done(u)
 u = "grp.sylow.false-binomial-congruence-for-any-modulus"
 assert comb(12, 6) == 924 and 924 % 6 == 0 and 2 % 6 == 2, u
 # every case with d not prime, n >= 1, m >= 1 and d^n m < 12 satisfies the congruence
-cases = [(d, n, m) for d in range(2, 12) for n in range(1, 4) for m in range(1, 12)
+# (n = 0 included: both sides are m)
+cases = [(d, n, m) for d in range(2, 12) for n in range(0, 4) for m in range(1, 12)
          if not is_prime(d) and d ** n * m < 12]
-assert cases == [(4, 1, 1), (4, 1, 2), (6, 1, 1), (8, 1, 1), (9, 1, 1), (10, 1, 1)], u
+assert [c for c in cases if c[1] >= 1] == [(4, 1, 1), (4, 1, 2), (6, 1, 1), (8, 1, 1), (9, 1, 1), (10, 1, 1)], u
+assert all(m == comb(m, 1) for d, n, m in cases if n == 0), u
 assert all((comb(d ** n * m, d ** n) - m) % d == 0 for d, n, m in cases), u
+assert [(d, n, m) for d in range(2, 13) for n in range(0, 4) for m in range(1, 13)
+        if not is_prime(d) and d ** n * m <= 12 and (comb(d ** n * m, d ** n) - m) % d] == [(6, 1, 2)], u
 assert comb(8, 4) == 70 and 70 % 4 == 2, u
 assert comb(6, 2) == 15 and 15 % 6 == 3, u
 assert comb(4, 2) == 6 and 6 % 4 == 2, u
-assert all((comb(4 * m, 4) - m) % 4 == 0 for m in range(1, 200)), u        # instances for d = 4
+# d = 4: the congruence C(2a, 2b) = C(a, b) mod 4 and its iterate, as instances
+assert all((comb(2 * a, 2 * b) - comb(a, b)) % 4 == 0 for a in range(0, 200) for b in range(0, a + 1)), u
+assert all((comb(2 ** j * m, 2 ** j) - m) % 4 == 0 for j in range(0, 7) for m in range(1, 40)), u
+assert all((comb(4 ** n * m, 4 ** n) - m) % 4 == 0 for n in range(0, 4) for m in range(1, 40)), u
+# the polynomial identity: (1+x)^(2a) - (1+x^2)^a - 2a x (1+x^2)^(a-1) has coefficients divisible by 4,
+# and the middle term has only odd powers of x
+def poly_mul(f, g):
+    out = [0] * (len(f) + len(g) - 1)
+    for i, x in enumerate(f):
+        for j, y in enumerate(g):
+            out[i + j] += x * y
+    return out
+def poly_pow(f, e):
+    out = [1]
+    for _ in range(e):
+        out = poly_mul(out, f)
+    return out
+for a in range(1, 30):
+    left = poly_pow([1, 1], 2 * a)
+    main = poly_pow([1, 0, 1], a)
+    mid = [0] + [2 * a * c for c in poly_pow([1, 0, 1], a - 1)]
+    assert all(c == 0 for i, c in enumerate(mid) if i % 2 == 0), u
+    main += [0] * (len(left) - len(main))
+    mid += [0] * (len(left) - len(mid))
+    assert all((l - x - y) % 4 == 0 for l, x, y in zip(left, main, mid)), u
+assert comb(16, 8) == 12870 and 12870 % 8 == 6 and (12870 - 2) % 8 != 0, u
 assert not [Hh for Hh in subgroups(A4, 4) if len(Hh) == 6], u
 assert sorted(12 // dv for dv in (1, 2, 3, 6)) == [2, 4, 6, 12], u
 done(u)

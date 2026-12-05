@@ -24,6 +24,17 @@ The route follows `lessons/blueprint/grp.cosets.yaml` (written "as far as writte
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
+| `01-cosets.md` | 20 | 0 | 0 | none (not yet attacked) |
+| `02-lagrange.md` | 18 | 15 | 0 | none |
+| `03-index.md` | 18 | 13 | 0 | none |
+| `04-product-of-subgroups.md` | 19 | 15 | 0 | none |
+| `05-poincare.md` | 16 | 19 | 0 | none |
+| `06-dedekind-law.md` | 14 | 0 | 0 | none (not yet attacked) |
+| `07-conjugation.md` | 19 | 0 | 0 | none (not yet attacked) |
+
+## Second run (5 December 2026)
+
+The first run was cut off on 4 December. In the second run every subagent (writers, attackers, fixers, checkers) runs on the one model named for the run. Lessons 01, 06 and 07, pushed before their attack, are attacked, fixed and attacked again; lesson 03, attacked once, gets a second round on its changed units and those with `error` or `gap` objections. The lessons not yet written follow the blueprint in route order, two lessons in the loop at a time. `coverage.yaml` maps each item number of the session's private must-cover list to the units covering it.
 
 ## Departures from the blueprint
 

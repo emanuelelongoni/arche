@@ -291,9 +291,13 @@ HK = {pmul(h, k) for h in H for k in Kk}
 assert len(HK) == 4 and pmul(perm(3, (1, 2)), perm(3, (1, 3))) == perm(3, (1, 3, 2))
 assert pmul(perm(3, (1, 3)), perm(3, (1, 2))) not in HK
 assert S3.gen(list(H | Kk)) == frozenset(S3.elements)
-# dropping "commute" from generated-by-commuting: the products a^i b^j of a = (1 2), b = (2 3)
-prods = {pmul(x, y) for x in S3.gen([a3]) for y in S3.gen([b3])}
-assert len(prods) == 4 and ba not in prods and aba not in prods
+# dropping "commute" from generated-by-commuting: the products of part 2 for S = {a, b},
+# a = (1 2), b = (2 3): s_1^k_1 s_2^k_2 with s_1, s_2 distinct, in either order (or fewer factors)
+powers_a, powers_b = S3.gen([a3]), S3.gen([b3])
+assert powers_a == {perm(3), a3} and powers_b == {perm(3), b3}
+prods = {pmul(x, y) for x in powers_a for y in powers_b} | {pmul(y, x) for x in powers_a for y in powers_b}
+assert prods == {perm(3), a3, b3, ab, ba} and len(prods) == 5
+assert aba == perm(3, (1, 3)) and aba not in prods and aba in S3.gen([a3, b3])
 done("grp.foundations.false-join-is-product-set")
 
 # grp.foundations.false-two-involutions-small: S3 part; the reflections of the line on a window
@@ -416,6 +420,15 @@ assert d_of(E8) == 3
 assert all(len(E8.gen(X)) <= 4 for X in combinations(E8.elements, 2))
 assert max(D4.order(x) for x in D4.elements) == 4 and max(Q8.order(x) for x in Q8.elements) == 4
 done("x.grp.foundations.generated-subgroup.05")
+
+# x.grp.foundations.generated-subgroup.07: the valid orders of the lines (D left out)
+from itertools import permutations as _perms
+_ok = [p for p in _perms("BGCEHAF") if p[0] == "B" and p[-1] == "F"
+       and p.index("G") < p.index("E") and p.index("C") < p.index("E") and p.index("H") < p.index("A")]
+assert len(_ok) == 20 and sum(p.index("A") == p.index("H") + 1 for p in _ok) == 8
+for _q in ["BGCEHAF", "BCGEHAF", "BHAGCEF", "BGHACEF"]:
+    assert tuple(_q) in _ok
+instance("x.grp.foundations.generated-subgroup.07")
 
 # x.grp.foundations.generated-subgroup.13 (instances): <a_i/N + Z> = <d/N + Z>, of order N/d
 for N in range(1, 25):

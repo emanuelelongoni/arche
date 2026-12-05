@@ -14,6 +14,16 @@ assumes:
     reason: The outer action is well defined only modulo Inn(N), which is normal in Aut(N); the proof uses f c_m f^{-1} = c_{f(m)}.
   - id: grp.homs.outer-automorphism-group
     reason: Out(N) = Aut(N)/Inn(N) is the target of the outer action.
+  - id: grp.homs.injective-iff-trivial-kernel
+    reason: Both proofs of the five lemma show injectivity by showing that the kernel of θ is trivial.
+  - id: grp.classification.order-up-to-7
+    reason: The example of the extensions of C2 by C2 uses that a group of order 4 is abelian, and the least-order arguments of the false statements use the list of groups of order at most 7.
+  - id: grp.pgroups.order-p-squared
+    reason: The example on C9 lists all extensions of C3 by C3 using that a group of order 9 is C9 or C3 x C3.
+  - id: grp.homs.aut-of-cyclic
+    reason: The example on C9 uses that the automorphisms of Z/9 are the maps x -> ux with u prime to 3.
+  - id: grp.homs.automorphisms-permute-classes
+    reason: The example of S4 over A4 shows that conjugation by (1 2) is not inner on A4 because it moves a 3-cycle out of its A4-class.
   - id: grp.cosets.lagrange
     reason: Proof B of the five lemma uses |G| = |ι(N)| [G:ι(N)] = |N| |Q| for finite groups.
   - id: grp.series.composition-series
@@ -23,9 +33,9 @@ assumes:
 techniques: [tech.check-well-definedness, tech.act-on-normal-subgroup-by-automorphisms, tech.transport-structure-along-an-isomorphism, tech.compare-sizes-to-force-equality, tech.distinguish-by-an-invariant, tech.search-the-small-groups-first, tech.drop-a-hypothesis, tech.choose-a-section-and-measure-its-failure, tech.pin-down-a-map-by-generator-images, tech.look-at-the-smallest-case, tech.lift-from-a-quotient, tech.assemble-from-normal-subgroup-and-quotient, tech.tabulate-and-guess, tech.recognise-a-product-from-inside, tech.realise-inside-a-concrete-group]
 connections:
   - from: grp.extensions.equivalence-is-isomorphism
-    rel: same-idea-as
-    to: grp.homs.first-isomorphism
-    reason: Both proofs of injectivity read off a kernel; the five lemma pushes an element of the kernel of θ into the kernel of π and then into ι(N), where ι' detects it.
+    rel: uses
+    to: grp.homs.injective-iff-trivial-kernel
+    reason: The injectivity half of both proofs shows that the kernel of θ is trivial, pushing an element of it into the kernel of π, then into ι(N), where ι' detects it.
   - from: grp.extensions.outer-action
     rel: uses
     to: grp.homs.inner-automorphisms
@@ -89,12 +99,16 @@ In Case 2 the action is the same (trivial) in both groups, and the difference is
 **Definition (extension, morphism, equivalence).** Let $N$ and $Q$ be groups.
 
 1. An *extension of $N$ by $Q$* is a triple $E = (G, \iota, \pi)$ in which $G$ is a group, $\iota \colon N \to G$ is an injective homomorphism, $\pi \colon G \to Q$ is a surjective homomorphism, and $\iota(N) = \ker \pi$. It is written
-$$1 \longrightarrow N \xrightarrow{\ \iota\ } G \xrightarrow{\ \pi\ } Q \longrightarrow 1 .$$
-$N$ is the *kernel*, $Q$ the *quotient* and $G$ the *middle group* of the extension. Some books say "an extension of $Q$ by $N$" for the same thing; this library always says "kernel $N$, quotient $Q$".
+
+   $$1 \longrightarrow N \xrightarrow{\ \iota\ } G \xrightarrow{\ \pi\ } Q \longrightarrow 1 .$$
+
+   $N$ is the *kernel*, $Q$ the *quotient* and $G$ the *middle group* of the extension. Some books say "an extension of $Q$ by $N$" for the same thing; this library always says "kernel $N$, quotient $Q$".
 2. Since $\iota(N)$ is the kernel of $\pi$, it is a normal subgroup of $G$, and by [[grp.homs.first-isomorphism]] $\pi$ induces an isomorphism $G/\iota(N) \to Q$. Conversely, for every normal subgroup $K$ of a group $G$, the inclusion $K \to G$ and the quotient map $G \to G/K$ make $G$ an extension of $K$ by $G/K$.
 3. A *morphism* from an extension $(G, \iota, \pi)$ of $N$ by $Q$ to another extension $(G', \iota', \pi')$ of the same $N$ by the same $Q$ is a homomorphism $\theta \colon G \to G'$ with
-$$\theta \circ \iota = \iota' \qquad\text{and}\qquad \pi' \circ \theta = \pi :$$
-on $N$ it is "the identity" and on $Q$ it induces "the identity".
+
+   $$\theta \circ \iota = \iota' \qquad\text{and}\qquad \pi' \circ \theta = \pi :$$
+
+   on $N$ it is "the identity" and on $Q$ it induces "the identity".
 4. Two extensions of $N$ by $Q$ are *equivalent* if there is a morphism from the first to the second. A morphism from an extension to itself is a *self-equivalence*.
 
 Equivalence asks much more than an isomorphism of middle groups. [[grp.extensions.equivalence-is-isomorphism]] shows that it is an equivalence relation.
@@ -106,6 +120,7 @@ Nothing is assumed finite. Both hypotheses on $\theta$ are needed: see [[grp.ext
 
 <!-- unit: kind=theorem id=grp.extensions.outer-action check=none -->
 **Theorem (the outer action of an extension).** Let $E = (G, \iota, \pi)$ be an extension of $N$ by $Q$. For $g \in G$ define $\kappa_g \colon N \to N$ by
+
 $$\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1} .$$
 
 1. $\kappa_g$ is an automorphism of $N$, and $g \mapsto \kappa_g$ is a homomorphism $G \to \operatorname{Aut}(N)$ with $\kappa_{\iota(m)} = c_m$ for $m \in N$.
@@ -116,6 +131,7 @@ $$\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1} .$$
 
 <!-- unit: kind=theorem id=grp.extensions.twisted-classes check=none -->
 **Theorem (isomorphisms of pairs are equivalences up to twisting).** For an extension $E = (G, \iota, \pi)$ of $N$ by $Q$ and automorphisms $\alpha \in \operatorname{Aut}(N)$, $\beta \in \operatorname{Aut}(Q)$, the *twist* of $E$ by $(\alpha, \beta)$ is
+
 $$E^{(\alpha, \beta)} = (G,\ \iota \circ \alpha^{-1},\ \beta \circ \pi) .$$
 
 1. $E^{(\alpha, \beta)}$ is an extension of $N$ by $Q$ with the same middle group and the same image of $N$. Twisting $E^{(\alpha,\beta)}$ by $(\alpha', \beta')$ gives $E^{(\alpha'\alpha,\ \beta'\beta)}$, and twists of equivalent extensions by the same pair are equivalent. So $\operatorname{Aut}(N) \times \operatorname{Aut}(Q)$ acts on the set of equivalence classes.
@@ -126,6 +142,7 @@ So the pairs (group, normal subgroup) with kernel $\cong N$ and quotient $\cong 
 
 <!-- unit: kind=theorem id=grp.extensions.count-classes-on-a-middle-group check=none -->
 **Theorem (how many classes live on one middle group).** Let $G$ be a group with a normal subgroup $K$, and let $N \cong K$ and $Q \cong G/K$. Let $\operatorname{Aut}(G)_K$ be the group of automorphisms $\varphi$ of $G$ with $\varphi(K) = K$; each restricts to an automorphism $\varphi|_K$ of $K$ and induces an automorphism $\bar\varphi(gK) = \varphi(g) K$ of $G/K$. Put
+
 $$\rho \colon \operatorname{Aut}(G)_K \to \operatorname{Aut}(K) \times \operatorname{Aut}(G/K), \qquad \rho(\varphi) = (\varphi|_K, \bar\varphi) .$$
 
 1. The extensions of $N$ by $Q$ with middle group $G$ and $\iota(N) = K$ fall into exactly $[\operatorname{Aut}(K) \times \operatorname{Aut}(G/K) : \rho(\operatorname{Aut}(G)_K)]$ equivalence classes. For finite $G$ this is $|\operatorname{Aut}(N)|\,|\operatorname{Aut}(Q)| \,/\, |\rho(\operatorname{Aut}(G)_K)|$.
@@ -154,8 +171,11 @@ Let $\theta \colon G \to G'$ satisfy $\theta \circ \iota = \iota'$ and $\pi' \ci
 *$\theta$ is injective.* Let $g \in G$ with $\theta(g) = e$. Then $\pi(g) = \pi'(\theta(g)) = \pi'(e) = e$, so $g \in \ker \pi = \iota(N)$; write $g = \iota(n)$ with $n \in N$. Then $\iota'(n) = \theta(\iota(n)) = \theta(g) = e$, and $\iota'$ is injective, so $n = e$ and $g = \iota(e) = e$. A homomorphism with trivial kernel is injective.
 
 *$\theta$ is surjective.* Let $g' \in G'$. Since $\pi$ is surjective there is $g \in G$ with $\pi(g) = \pi'(g')$. Then
+
 $$\pi'\big(\theta(g)^{-1} g'\big) = \pi'(\theta(g))^{-1}\, \pi'(g') = \pi(g)^{-1}\, \pi'(g') = e ,$$
+
 so $\theta(g)^{-1} g' \in \ker \pi' = \iota'(N)$; write $\theta(g)^{-1} g' = \iota'(m)$ with $m \in N$. Then
+
 $$g' = \theta(g)\, \iota'(m) = \theta(g)\, \theta(\iota(m)) = \theta\big(g\, \iota(m)\big) .$$
 
 *The inverse is a morphism.* The inverse of a bijective homomorphism is a homomorphism. From $\theta \circ \iota = \iota'$ we get $\theta^{-1} \circ \iota' = \theta^{-1} \circ \theta \circ \iota = \iota$, and from $\pi' \circ \theta = \pi$ we get $\pi \circ \theta^{-1} = \pi' \circ \theta \circ \theta^{-1} = \pi'$.
@@ -171,7 +191,9 @@ $$g' = \theta(g)\, \iota'(m) = \theta(g)\, \theta(\iota(m)) = \theta\big(g\, \io
 *Idea.* Both middle groups have order $|N|\,|Q|$, so an injective map between them is bijective, and only injectivity needs an argument.
 
 Assume $G$ and $G'$ are finite. The injectivity of $\theta$ is proved exactly as in Proof A. Since $\iota$ is injective, $|\iota(N)| = |N|$, and $G/\iota(N) \cong Q$ by [[grp.homs.first-isomorphism]], so Lagrange's theorem ([[grp.cosets.lagrange]]) gives
+
 $$|G| = |\iota(N)|\, [G : \iota(N)] = |N|\, |Q| ,$$
+
 and in the same way $|G'| = |N|\,|Q|$. An injective map from a finite set to a set of the same size is surjective, so $\theta$ is a bijection. The inverse is a morphism, and equivalence is an equivalence relation, by the last two paragraphs of Proof A. $\blacksquare$
 
 *Uses.* [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of Proof A.
@@ -179,7 +201,7 @@ and in the same way $|G'| = |N|\,|Q|$. An injective map from a finite set to a s
 
 This proof does not extend to infinite groups. Injective homomorphisms from a group to an isomorphic group need not be surjective ($x \mapsto 2x$ on $\mathbb{Z}$), so something must be said about the image, and that is the surjectivity chase of Proof A.
 
-**Comparing the two proofs.** The injectivity half is the same in both; they differ in how surjectivity is obtained, and these are two different ideas. Proof A builds a preimage: it uses that $\pi$ is surjective and that $\ker \pi' = \iota'(N)$, and it works for all groups. Proof B counts: it uses finiteness and Lagrange's theorem, and it shows that for finite groups the content of the theorem is the injectivity alone. The chase is the one that generalises: the same steps, read in a category of modules, prove the five lemma of homological algebra, where no count is available. The count is the one to reach for in a finite setting where a preimage would be hard to write down; [[grp.extensions.count-classes-on-a-middle-group]] uses the theorem only for automorphisms of one finite group, where either proof will do.
+**Comparing the two proofs.** The injectivity half is the same in both; they differ in how surjectivity is obtained, and these are two different ideas. Proof A builds a preimage: it uses that $\pi$ is surjective and that $\ker \pi' = \iota'(N)$, and it works for all groups. Proof B counts: it uses finiteness and Lagrange's theorem, and it shows that for finite groups the content of the theorem is the injectivity alone. The chase is the one that generalises: the same steps, read in a category of modules, prove the five lemma of homological algebra, where no count is available. The count is the one to reach for in a finite setting where a preimage would be hard to write down; [[grp.extensions.count-classes-on-a-middle-group]] uses the theorem for morphisms from $G$ to itself, and when $G$ is finite either proof will do there.
 
 <!-- unit: kind=proof id=grp.extensions.outer-action.proof-conjugate-and-pull-back of=grp.extensions.outer-action check=none -->
 **Proof of the outer action.**
@@ -187,20 +209,27 @@ This proof does not extend to infinite groups. Injective homomorphisms from a gr
 *Idea.* Conjugation by $g$ preserves the normal subgroup $\iota(N)$, and $\iota$ carries it back to $N$. Two lifts of the same element of $Q$ differ by an element of $\iota(N)$, which acts by an inner automorphism.
 
 *Part 1.* $\iota(N)$ is the kernel of $\pi$, so it is normal in $G$ ([[grp.cosets.normal-subgroup]]), and $g\, \iota(n)\, g^{-1} \in \iota(N)$. As $\iota$ is injective, there is exactly one element $\kappa_g(n)$ of $N$ with $\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1}$, so $\kappa_g$ is a well-defined map $N \to N$. For $n, n' \in N$,
+
 $$\iota(\kappa_g(n n')) = g\, \iota(n)\, \iota(n')\, g^{-1} = \big(g\, \iota(n)\, g^{-1}\big)\big(g\, \iota(n')\, g^{-1}\big) = \iota\big(\kappa_g(n)\, \kappa_g(n')\big),$$
+
 and injectivity of $\iota$ gives $\kappa_g(nn') = \kappa_g(n)\kappa_g(n')$. For $g, h \in G$,
+
 $$\iota(\kappa_{gh}(n)) = g\, h\, \iota(n)\, h^{-1} g^{-1} = g\, \iota(\kappa_h(n))\, g^{-1} = \iota\big(\kappa_g(\kappa_h(n))\big),$$
+
 so $\kappa_{gh} = \kappa_g \kappa_h$; also $\kappa_e$ is the identity. Hence $\kappa_g \kappa_{g^{-1}} = \kappa_{g^{-1}} \kappa_g = \kappa_e$, so $\kappa_g$ is a bijective homomorphism, an automorphism of $N$, and $g \mapsto \kappa_g$ is a homomorphism $G \to \operatorname{Aut}(N)$. Finally $\iota(\kappa_{\iota(m)}(n)) = \iota(m)\, \iota(n)\, \iota(m)^{-1} = \iota(m n m^{-1})$, so $\kappa_{\iota(m)} = c_m$.
 
 *Part 2.* If $\pi(g) = \pi(h)$ then $\pi(g^{-1} h) = e$, so $g^{-1} h \in \ker \pi = \iota(N)$, say $g^{-1} h = \iota(m)$. By Part 1, $\kappa_h = \kappa_{g \iota(m)} = \kappa_g\, \kappa_{\iota(m)} = \kappa_g\, c_m$. Since $c_m \in \operatorname{Inn}(N)$, the cosets $\kappa_h \operatorname{Inn}(N)$ and $\kappa_g \operatorname{Inn}(N)$ are equal.
 
 *Part 3.* Every $q \in Q$ is $\pi(g)$ for some $g$, because $\pi$ is surjective, and by Part 2 the coset $\kappa_g \operatorname{Inn}(N)$ does not depend on the choice of $g$; so $\psi_E$ is well defined. $\operatorname{Inn}(N)$ is normal in $\operatorname{Aut}(N)$ ([[grp.homs.inner-automorphisms]]), so $\operatorname{Out}(N)$ is a group ([[grp.homs.outer-automorphism-group]]) and
+
 $$\psi_E(\pi(g)\pi(h)) = \psi_E(\pi(gh)) = \kappa_{gh} \operatorname{Inn}(N) = \kappa_g \kappa_h \operatorname{Inn}(N) = \big(\kappa_g \operatorname{Inn}(N)\big)\big(\kappa_h \operatorname{Inn}(N)\big) .$$
 
 *Part 4.* If $N$ is abelian then $c_m$ is the identity for every $m$, so $\operatorname{Inn}(N)$ is trivial and Part 2 gives $\kappa_h = \kappa_g$ whenever $\pi(g) = \pi(h)$. So $q \cdot n = \kappa_g(n)$, for any $g$ with $\pi(g) = q$, is well defined. Taking $g = e$ for $q = e$ gives $e \cdot n = n$; taking lifts $g$ of $q$ and $h$ of $q'$, the product $gh$ lifts $qq'$, and $(qq') \cdot n = \kappa_{gh}(n) = \kappa_g(\kappa_h(n)) = q \cdot (q' \cdot n)$. Each map $n \mapsto q \cdot n$ is the automorphism $\kappa_g$.
 
 *Part 5.* Let $\theta$ be a morphism from $E = (G, \iota, \pi)$ to $E' = (G', \iota', \pi')$ and write $\kappa'$ for the automorphisms defined by $E'$. For $g \in G$ the element $\theta(g)$ lifts $\pi'(\theta(g)) = \pi(g)$, and
+
 $$\iota'\big(\kappa'_{\theta(g)}(n)\big) = \theta(g)\, \iota'(n)\, \theta(g)^{-1} = \theta(g)\, \theta(\iota(n))\, \theta(g)^{-1} = \theta\big(g\, \iota(n)\, g^{-1}\big) = \theta\big(\iota(\kappa_g(n))\big) = \iota'(\kappa_g(n)) .$$
+
 So $\kappa'_{\theta(g)} = \kappa_g$, and $\psi_{E'}(\pi(g)) = \psi_E(\pi(g))$ for every $g$. $\blacksquare$
 
 *Uses.* [[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.outer-automorphism-group]].
@@ -267,7 +296,9 @@ Let $E = (G, \iota, \pi)$ be an extension. By Lagrange's theorem $|G| = |N|\,|Q|
 
 <!-- unit: kind=example id=grp.extensions.eg-c9-two-ways check=script -->
 **Example (two inequivalent extensions on $C_9$).** Write $C_9 = \mathbb{Z}/9$ and $C_3 = \mathbb{Z}/3$, additively. Let $\iota(n) = 3n$, and let
+
 $$\pi_1(x) = x \bmod 3, \qquad \pi_2(x) = -x \bmod 3 .$$
+
 Both $\pi_1$ and $\pi_2$ are surjective with kernel $\lbrace 0, 3, 6 \rbrace = \iota(C_3)$, so $E_1 = (C_9, \iota, \pi_1)$ and $E_2 = (C_9, \iota, \pi_2)$ are extensions of $C_3$ by $C_3$ with the same middle group and even the same $\iota$.
 
 *They are not equivalent.* A morphism $E_1 \to E_2$ would be an automorphism of $\mathbb{Z}/9$, so $x \mapsto ux$ with $u \in \lbrace 1, 2, 4, 5, 7, 8 \rbrace$ ([[grp.homs.aut-of-cyclic]]). The condition $\theta \iota = \iota$ says $3un \equiv 3n \pmod 9$ for all $n$, that is $u \equiv 1 \pmod 3$. The condition $\pi_2 \theta = \pi_1$ says $-ux \equiv x \pmod 3$ for all $x$, that is $u \equiv -1 \pmod 3$. No $u$ satisfies both.
@@ -351,7 +382,9 @@ The same witness appears as [[grp.homs.false-iso-subgroups-iso-quotients]] and [
 **Exercise 1.** In each case $N$ is a normal subgroup of index $2$ in $G$. Find the automorphism of $N$ by which the non-identity element of $G/N$ acts in the extension $N \to G \to G/N$.
 
 (a) $G = D_4 = \langle r, s \rangle$ with $r$ of order $4$, $s$ of order $2$, $s r s^{-1} = r^{-1}$, and $N = \langle r \rangle$.
+
 (b) $G = Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ and $N = \langle i \rangle$.
+
 (c) $G = C_4 \times C_2$ and $N = C_4 \times \lbrace 0 \rbrace$.
 
 <details>
@@ -379,7 +412,9 @@ The extensions in (a) and (b) have the same kernel, the same quotient and the sa
 **Exercise 2.** Supply the missing step in this argument, about an extension $(G, \iota, \pi)$ of $N$ by $Q$ and the automorphisms $\kappa_g$ defined by $\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1}$.
 
 > Let $g, h \in G$ with $\pi(g) = \pi(h)$. Then $\pi(g^{-1} h) = e$, so $g^{-1} h \in \iota(N)$; write $h = g\, \iota(m)$ with $m \in N$. For every $n \in N$,
+>
 > $$\iota(\kappa_h(n)) = g\, \iota(m)\, \iota(n)\, \iota(m)^{-1}\, g^{-1} = \underline{\qquad\qquad} .$$
+>
 > Hence $\kappa_h = \kappa_g \circ c_m$, and $\kappa_h$ and $\kappa_g$ have the same image in $\operatorname{Out}(N)$.
 
 <details>
@@ -645,7 +680,9 @@ The same seven classes come out of the factor sets of [[grp.extensions.factor-se
 **Exercise 14.** Let $p$ be a prime.
 
 (a) For $p = 2, 3, 5$, find the number of equivalence classes of extensions of $C_p$ by $C_p$, and the number of their middle groups up to isomorphism.
+
 (b) State a conjecture for general $p$ and prove it.
+
 (c) How many self-equivalences does each extension have?
 
 <details>
@@ -690,17 +727,25 @@ A reader might go on to ask the same for kernel $C_p$ and quotient $C_q$ with $p
 *$D$ is a group.* Each $a \mapsto x \cdot a$ is an automorphism of $N$, so if $d, d' \in D$ then $(d + d')(xy) = d(x) + x\cdot d(y) + d'(x) + x \cdot d'(y) = (d + d')(x) + x \cdot (d + d')(y)$, using that $N$ is abelian; likewise for $-d$ and for the zero function. So $D$ is a subgroup of the abelian group of all functions $Q \to N$.
 
 *From a self-equivalence to an element of $D$.* Let $\theta$ be a self-equivalence. For $g \in G$, $\pi(\theta(g)\, g^{-1}) = \pi(g)\, \pi(g)^{-1} = e$, so $\theta(g)\, g^{-1} \in \iota(N)$; define $\delta(g) \in N$ by $\iota(\delta(g)) = \theta(g)\, g^{-1}$. If $\pi(h) = \pi(g)$ then $h = \iota(a)\, g$ for some $a \in N$, and
+
 $$\theta(h)\, h^{-1} = \theta(\iota(a))\, \theta(g)\, g^{-1}\, \iota(a)^{-1} = \iota(a)\, \big(\theta(g) g^{-1}\big)\, \iota(a)^{-1} = \theta(g)\, g^{-1},$$
+
 using $\theta \iota = \iota$ and that $\iota(N)$ is abelian. So $\delta(g)$ depends only on $\pi(g)$: there is a function $d \colon Q \to N$ with
+
 $$\theta(g) = \iota\big(d(\pi(g))\big)\, g \qquad \text{for all } g \in G .$$
+
 For $x, y \in Q$ choose lifts $g, h$; then $gh$ lifts $xy$, and
+
 $$\theta(g)\theta(h) = \iota(d(x))\, g\, \iota(d(y))\, h = \iota(d(x))\, \big(g\, \iota(d(y))\, g^{-1}\big)\, gh = \iota\big(d(x) + x \cdot d(y)\big)\, gh .$$
+
 Since $\theta(gh) = \iota(d(xy))\, gh$ and $\theta(gh) = \theta(g)\theta(h)$, injectivity of $\iota$ gives $d(xy) = d(x) + x \cdot d(y)$: $d \in D$.
 
 *From an element of $D$ to a self-equivalence.* Given $d \in D$, put $\theta_d(g) = \iota(d(\pi(g)))\, g$. The computation above, read backwards, shows $\theta_d(gh) = \theta_d(g)\theta_d(h)$. From $d(e) = d(e) + e \cdot d(e) = 2 d(e)$ we get $d(e) = 0$, so $\theta_d(\iota(a)) = \iota(a)$; and $\pi(\theta_d(g)) = \pi(g)$ because $\iota(N) = \ker \pi$. So $\theta_d$ is a morphism from the extension to itself, an automorphism of $G$ by [[grp.extensions.equivalence-is-isomorphism]].
 
 *The two constructions are inverse, and respect the operations.* The first paragraph shows $\theta = \theta_d$ for the $d$ it produces, and the $d$ produced from $\theta_d$ is $d$, by injectivity of $\iota$. Finally, since $\theta_{d'}$ does not change $\pi(g)$,
+
 $$\theta_d\big(\theta_{d'}(g)\big) = \iota\big(d(\pi(g))\big)\, \iota\big(d'(\pi(g))\big)\, g = \iota\big((d + d')(\pi(g))\big)\, g = \theta_{d + d'}(g) .$$
+
 So $d \mapsto \theta_d$ is an isomorphism from $(D, +)$ onto the group of self-equivalences under composition. $\blacksquare$
 
 In particular the self-equivalences commute with one another, even when $G$ is not abelian. For the trivial action, $D$ is the group of homomorphisms $Q \to N$, which explains the coincidence in Exercise 4.
@@ -724,7 +769,9 @@ Let $K = \iota(N)$ and let $C = C_G(K)$, the set of elements of $G$ commuting wi
 *$C \cap K = \lbrace e \rbrace$.* An element of $C \cap K$ is $\iota(z)$ with $\iota(z)$ commuting with all of $\iota(N)$, so $z \in Z(N) = \lbrace e \rbrace$.
 
 *$G = KC$.* Let $g \in G$. The automorphism $\kappa_g$ of $N$, $\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1}$, is inner by hypothesis: $\kappa_g = c_m$ for some $m \in N$. Then for every $n$,
+
 $$\big(\iota(m)^{-1} g\big)\, \iota(n)\, \big(\iota(m)^{-1} g\big)^{-1} = \iota(m)^{-1}\, \iota(m n m^{-1})\, \iota(m) = \iota(n),$$
+
 so $\iota(m)^{-1} g \in C$ and $g = \iota(m) \cdot \iota(m)^{-1} g \in KC$.
 
 So $K$ and $C$ are normal subgroups with $KC = G$ and $K \cap C = \lbrace e \rbrace$, and $G$ is their internal direct product ([[grp.products.internal-direct-product]]): $(k, c) \mapsto kc$ is an isomorphism $K \times C \to G$, and elements of $K$ commute with elements of $C$.
@@ -750,7 +797,9 @@ Examples of such $N$: $S_3$ ([[grp.homs.aut-of-s3]]), and $S_n$ for $n \ge 3$, $
 By [[grp.extensions.outer-action]] part 5 the map is well defined on classes. Write $\mathrm{pr} \colon \operatorname{Aut}(N) \to \operatorname{Out}(N)$ for the quotient map.
 
 *A model for each $\psi$.* Given a homomorphism $\psi \colon Q \to \operatorname{Out}(N)$, let
+
 $$P_\psi = \lbrace (\alpha, q) \in \operatorname{Aut}(N) \times Q : \mathrm{pr}(\alpha) = \psi(q) \rbrace .$$
+
 It contains $(\mathrm{id}, e)$, and it is closed under products and inverses because $\mathrm{pr}$ and $\psi$ are homomorphisms; so it is a subgroup of $\operatorname{Aut}(N) \times Q$. Let $j \colon N \to P_\psi$, $j(n) = (c_n, e)$, and $p \colon P_\psi \to Q$, $p(\alpha, q) = q$. Then $j$ is a homomorphism, injective because $c_n = \mathrm{id}$ only for $n \in Z(N) = \lbrace e \rbrace$. The kernel of $p$ is the set of $(\alpha, e)$ with $\alpha$ inner, which is $j(N)$. And $p$ is onto, because the coset $\psi(q)$ is not empty. So $E_\psi = (P_\psi, j, p)$ is an extension of $N$ by $Q$. Its outer action is $\psi$: the element $(\alpha, q)$ conjugates $(c_n, e)$ to $(\alpha c_n \alpha^{-1}, e) = (c_{\alpha(n)}, e) = j(\alpha(n))$, so $\kappa_{(\alpha, q)} = \alpha$, whose class is $\psi(q)$. So the map is onto.
 
 *Every extension is equivalent to its model.* Let $E = (G, \iota, \pi)$ have outer action $\psi$, and define $\Theta \colon G \to P_\psi$ by $\Theta(g) = (\kappa_g, \pi(g))$. It lands in $P_\psi$ because $\mathrm{pr}(\kappa_g) = \psi(\pi(g))$ by the definition of $\psi$, and it is a homomorphism because $g \mapsto \kappa_g$ and $\pi$ are. Also $\Theta(\iota(n)) = (\kappa_{\iota(n)}, e) = (c_n, e) = j(n)$ and $p \circ \Theta = \pi$. So $\Theta$ is a morphism from $E$ to $E_\psi$.
@@ -801,7 +850,7 @@ Exercise 16 is the case $\operatorname{Out}(N) = 1$: only the trivial homomorphi
 - **What uses it.** Every later lesson of the cluster works up to equivalence. [[lesson.grp.extensions.split-extensions]] picks out the extensions equivalent to a semidirect product; [[grp.extensions.factor-set]] turns the classes with abelian kernel and a fixed action into the group $H^2(Q, N)$, and its count must agree with [[grp.extensions.count-classes-on-a-middle-group]] (it does on every case computed here: Exercises 13 and 14); [[grp.extensions.derivation]] gives the self-equivalences of Exercise 15 their name.
 - **What it is the same idea as.** The count of classes on one middle group is an orbit count ([[grp.actions.orbit-stabiliser]]): $\operatorname{Aut}(K) \times \operatorname{Aut}(G/K)$ acts simply transitively on the extensions on $(G, K)$, and the classes are the orbits of the image of $\operatorname{Aut}(G)_K$. The injectivity half of the five lemma is the argument of [[grp.homs.injective-iff-trivial-kernel]] carried through two kernels in turn.
 - **What it generalises.** A semidirect product ([[grp.products.semidirect-product]]) and a direct product ([[grp.products.direct-product]]) are extensions, with the inclusion and the projection; the classification of semidirect products up to isomorphism by actions up to automorphisms ([[grp.products.semidirect-isomorphism-criterion]]) is the split case of [[grp.extensions.twisted-classes]].
-- **What it is easily confused with.** Equivalence of extensions and isomorphism of middle groups: [[grp.extensions.false-isomorphic-middle-groups-equivalent]]. A morphism of extensions and a homomorphism that merely respects $N$: [[grp.extensions.false-five-lemma-kernel-into-kernel]]. The action of $Q$ on $N$, which exists for abelian $N$, and the outer action, which is all there is in general: [[grp.extensions.false-lifts-give-an-action]].
+- **What it is easily confused with.** Equivalence of extensions and isomorphism of middle groups: [[grp.extensions.false-isomorphic-middle-groups-equivalent]]. Isomorphic kernels and isomorphic quotients inside one group: [[grp.extensions.false-isomorphic-kernels-isomorphic-quotients]] is the same statement, with the same witness, as [[grp.homs.false-iso-subgroups-iso-quotients]], met there among quotients and here among extensions. A morphism of extensions and a homomorphism that merely respects $N$: [[grp.extensions.false-five-lemma-kernel-into-kernel]]. The action of $Q$ on $N$, which exists for abelian $N$, and the outer action, which is all there is in general: [[grp.extensions.false-lifts-give-an-action]].
 - **Outside group theory.** The five lemma and the notion of equivalent extensions are the same for modules over a ring, where the classes with fixed ends form a group $\operatorname{Ext}^1$. No further connection was looked for.
 
 ## Check record

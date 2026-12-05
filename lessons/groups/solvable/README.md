@@ -30,7 +30,7 @@ What the route reduces or leaves out is listed under `cut:` in `plan.yaml`.
 | 03-derived-series | 15 | 14 (two rounds) | 0 | 0 |
 | 04-closure-properties | 15 | 16 (two rounds) | 0 | 0 |
 | 05-orders-and-symmetric-groups | 18 | 20 (two rounds) | 0 | 0 |
-| 06-minimal-normal-and-maximal-subgroups | 18 | 7 (round 1; round 2 pending) | 0 | 0 |
+| 06-minimal-normal-and-maximal-subgroups | 18 | 8 (two rounds) | 0 | 0 |
 
 ## Departures from the blueprint
 

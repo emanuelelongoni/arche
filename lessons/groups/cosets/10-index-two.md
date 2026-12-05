@@ -13,7 +13,7 @@ assumes:
   - id: grp.cosets.index
     reason: "The definition is stated with the index. Proof A of the normality theorem uses that a subgroup has as many right cosets as left cosets; the theorem on a subgroup meeting H uses that [K : L] = 1 only when L = K."
   - id: grp.cosets.lagrange
-    reason: "The theorem on the largest proper subgroups, the finite form of the theorem on a subgroup meeting H, and Exercises 2, 11 and 12 turn an index into a quotient of orders."
+    reason: "The theorem on the largest proper subgroups, the finite form of the theorem on a subgroup meeting H, and the solutions of Exercises 2, 5, 13(b), 17 and 21(c) pass between an index and a quotient of orders."
   - id: grp.cosets.index-multiplicative
     reason: "The theorem on two subgroups of index 2 and the solutions of Exercises 5, 6 and 7 use the tower law [G:K] = [G:H][H:K]."
   - id: grp.cosets.index-of-intersection
@@ -35,7 +35,7 @@ assumes:
   - id: grp.actions.kernel-of-action
     reason: "Proof C of the normality theorem uses that the kernel of an action is a normal subgroup; Exercise 21 uses it for index p."
   - id: grp.permutations.sign
-    reason: "The example of A_n, Exercises 11, 12 and 16 use that the sign is a homomorphism from S_n onto the group with elements 1 and -1, with kernel A_n."
+    reason: "The example of A_n and Exercises 1 and 16 use that the sign is a homomorphism from S_n onto the group with elements 1 and -1, with kernel A_n, and Exercise 1 reads off the sign of 3-cycles, 4-cycles and transpositions."
   - id: grp.permutations.alternating-group
     reason: "The example of A_n and Exercises 1, 11 and 12 use that A_n is the set of even permutations, of index 2 in S_n for n ≥ 2."
   - id: grp.permutations.an-generated-by-3-cycles
@@ -65,7 +65,7 @@ connections:
     to: grp.cosets.index-two-normal
     reason: "For a finite group of even order, 2 is the smallest prime dividing the order, so a subgroup of index 2 is normal by that theorem. The theorem here needs no finiteness, and Exercise 21 shows which of its proofs extends to index p."
   - from: grp.cosets.index-two-parity
-    rel: generalises
+    rel: illuminates
     to: grp.permutations.sign
     reason: "Applied to A_n in S_n, the parity map of the theorem is the sign: a permutation is even exactly when it lies in A_n, and the rule 'even times odd is odd' is the parity rule."
   - from: grp.cosets.index-two-meets-subgroup
@@ -241,7 +241,7 @@ So $H = N$, which is normal. $\blacksquare$
 *Uses.* [[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].
 *Packaging.* Direct: two inclusions.
 
-**Comparing the three proofs.** Proof A works with the cosets as sets and needs both sides; it shows the strongest form of part 1, that the two partitions are literally the same. Proof B never mentions right cosets: it uses only that $gH = G \setminus H$ for $g \notin H$, and it is the shortest route to condition 2. Proof C says more than the other two. It exhibits $H$ as the kernel of a homomorphism from $G$ to the group of permutations of a two-point set, which has two elements, and that homomorphism is the parity map $\varepsilon_H$ of [[grp.cosets.index-two-parity]] in disguise. It is also the only one of the three that survives for larger index: for a subgroup of index $p$, where $p$ is the smallest prime dividing $|G|$, the kernel of the action on the $p$ cosets is still the right object, though the last step needs a count instead of "a permutation of two points that fixes one fixes both" ([[grp.actions.smallest-prime-index]]; Exercise 21). Proofs A and B both turn on the same fact, that the second left coset is the complement, and in that sense they are one idea in two packagings; Proof C is a second idea.
+**Comparing the three proofs.** Proof A works with the cosets as sets and needs both sides; it shows the strongest form of part 1, that the two partitions are literally the same. Proof B never mentions right cosets: it uses only that $gH = G \setminus H$ for $g \notin H$, and it is the shortest route to condition 2. Proof C says more than the other two. It exhibits $H$ as the kernel of a homomorphism from $G$ to the group of permutations of a two-point set, which has two elements, and that homomorphism is the parity map $\varepsilon_H$ of [[grp.cosets.index-two-parity]] in disguise. It is also the only one of the three that survives for larger index: for a subgroup of index $p$, where $p$ is the smallest prime dividing $|G|$, the kernel of the action on the $p$ cosets is still the right object, though the last step needs a count instead of "a permutation of two points that fixes one fixes both" ([[grp.actions.smallest-prime-index]]; Exercise 21). Proofs A and B both turn on the same fact, that the second left coset is the complement, and in that sense they are one idea in two packagings; Proof C is a second idea. Proof A was met first as observation 3 in the solution of [[x.grp.cosets.cosets.15]], and Proof B, together with the step from it to part 1, in the closing remark of [[x.grp.cosets.conjugation.06]]; this lesson states the result and gives both proofs their place.
 
 <!-- unit: kind=proof id=grp.cosets.index-two-parity.proof-only-two-cosets of=grp.cosets.index-two-parity check=none -->
 **Proof of the parity rule: there are only two cosets.**
@@ -352,7 +352,7 @@ Suppose $K \not\subseteq H$ and choose $k \in K \setminus H$. As in Proof A, $KH
 *Uses.* [[grp.cosets.index-two-normal]] (that $kH = G \setminus H$), [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].
 *Packaging.* Direct.
 
-**Comparing the three proofs.** Proof A counts cosets and needs no finiteness of anything; it is the bound $[K : K \cap H] \le [G : H]$, which holds for every index. Proof B uses the special feature of index $2$, the parity map, and so shows at once that $K \cap H$ is a kernel in $K$, hence normal there. Proof C counts elements, so it needs $G$ finite (or at least $H$ and $K$ finite); in exchange it makes the "exactly half" visible as a ratio. Proofs A and C are close: the product formula is itself proved by the injection of cosets used in A ([[grp.cosets.product-formula]], part 1). Exercise 11 gives a fourth proof of the finite form by a bijection between $K \cap H$ and $K \setminus H$.
+**Comparing the three proofs.** Proof A counts cosets and needs no finiteness of anything; it is the bound $[K : K \cap H] \le [G : H]$, which holds for every index. Proof B uses the special feature of index $2$, the parity map, and so shows at once that $K \cap H$ is a kernel in $K$, hence normal there. Proof C counts elements, so it needs $G$ finite; in exchange it makes the "exactly half" visible as a ratio. Proofs A and C are close: the product formula is itself proved by the injection of cosets used in A ([[grp.cosets.product-formula]], part 1). Exercise 11 gives a fourth proof of the finite form by a bijection between $K \cap H$ and $K \setminus H$.
 
 <!-- unit: kind=proof id=grp.cosets.two-subgroups-of-index-two.proof-parity-in-each of=grp.cosets.two-subgroups-of-index-two check=none -->
 **Proof of the theorem on two subgroups of index 2: record the parity in each.**
@@ -483,7 +483,7 @@ In every case the answer is "inside" or "exactly half", as [[grp.cosets.index-tw
 
 **Techniques.** None from the registry. Each intersection is read off from the sign of each element.
 
-**Where else.** The same split for $A_5$ in $S_5$ decides which subgroups of $S_5$ lie in $A_5$ ([[grp.permutations.subgroups-of-a5]]); Exercise 11 proves the dichotomy again by a bijection.
+**Where else.** Exercise 11 proves the dichotomy again by a bijection, and deduces that a subgroup of $S_n$ of odd order lies in $A_n$; [[grp.permutations.alternating-group]] is the source of the subgroup $A_n$ of index $2$.
 
 </details>
 
@@ -621,7 +621,7 @@ So among groups of order $24$, $S_4$ and $A_4 \times C_2$ each have exactly one 
 
 **Techniques.** None from the registry. Parts (a)–(c) combine the theorem on squares with the tower law; part (d) produces subgroups of index $2$ as kernels of explicit homomorphisms onto $\lbrace 1, -1 \rbrace$.
 
-**Where else.** [[grp.cosets.eg-every-element-a-square]] is part (c) for $\mathbb{C}^\times$; [[x.grp.cosets.index.12]] treats $\mathbb{Q}$ under addition. Exercise 20 shows that a finite group cannot have infinitely many.
+**Where else.** [[grp.cosets.eg-every-element-a-square]] is part (c) for $\mathbb{C}^\times$; [[x.grp.cosets.index.10]] treats $\mathbb{Q}$ under addition. Exercise 20 shows that a finite group cannot have infinitely many.
 
 </details>
 
@@ -749,7 +749,7 @@ So $|S \setminus H| = |S \cap H|$. Since $S$ is the disjoint union of $S \cap H$
 
 **Techniques.** None from the registry. Part (a) applies the theorem on squares, and (b) and (c) compute squares in each group.
 
-**Where else.** [[grp.cosets.eg-every-element-a-square]] is (a) for $\mathbb{C}^\times$, and [[x.grp.cosets.index.12]] for $\mathbb{Q}$. The exact condition is in Exercise 20: a finite group has a subgroup of index $2$ exactly when its squares do not generate it. That the squares need not form a subgroup is [[grp.foundations.false-squares-form-subgroup]].
+**Where else.** [[grp.cosets.eg-every-element-a-square]] is (a) for $\mathbb{C}^\times$, and [[x.grp.cosets.index.10]] for $\mathbb{Q}$. The exact condition is in Exercise 20: a finite group has a subgroup of index $2$ exactly when its squares do not generate it. That the squares need not form a subgroup is [[grp.foundations.false-squares-form-subgroup]].
 
 </details>
 
@@ -955,7 +955,7 @@ The finiteness of $G$ is used only to make $V$ finite. For an infinite group the
 
 (b) Exactly for $n = 1$ and $n = 2$. For $n = 1$ the subgroup is $G$, and $n = 2$ is the theorem. For $n \ge 3$, the stabiliser $S$ of $n$ in $S_n$ has $(n-1)!$ elements, so index $n$, and it is not normal: conjugating by the transposition $(1\,n)$ carries it to the stabiliser of $1$, which is a different subgroup because $(2\,n)$ fixes $1$ and moves $n$.
 
-(c) Proof C. The action on the $p$ cosets gives a homomorphism from $G$ to $S_p$ whose kernel $N$ is normal and lies in $K$. The step "a permutation of two points fixing one fixes both" has to be replaced by a count: $G/N$ is isomorphic to a subgroup of $S_p$, so $[G:N] = p\,[K:N]$ divides $p!$, and $[K:N]$ divides $(p-1)!$ as well as $|G|$; every prime factor of $(p-1)!$ is smaller than $p$, so none divides $|G|$, and $[K:N] = 1$. That argument is the proof of [[grp.actions.smallest-prime-index]]. Proofs A and B rely on the complement being one coset, which happens only for index $2$.
+(c) Proof C. The action on the $p$ cosets gives a homomorphism from $G$ to $S_p$ whose kernel $N$ is normal and lies in $K$. The step "a permutation of two points fixing one fixes both" has to be replaced by a count: two elements $g, g'$ act in the same way exactly when $g^{-1} g' \in N$, so $[G:N]$ is the number of permutations in the image of $G$, a subgroup of $S_p$; hence $[G:N] = p\,[K:N]$ divides $p!$ by Lagrange's theorem, and $[K:N]$ divides $(p-1)!$ as well as $|G|$; every prime factor of $(p-1)!$ is smaller than $p$, so none divides $|G|$, and $[K:N] = 1$. That argument is the proof of [[grp.actions.smallest-prime-index]]. Proofs A and B rely on the complement being one coset, which happens only for index $2$.
 
 **Techniques.** [[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof is rerun, and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]], in (c): no prime factor of $|G|$ is smaller than $p$, which forces $[K:N] = 1$.
 
@@ -1028,4 +1028,4 @@ Two moves recur throughout this lesson and are not in the registry: "for $a \not
 
 **Attack.** None yet. No second agent has read this lesson; every unit is marked `none` or `script`, and nothing has been checked by a person.
 
-**Script.** `checks/index_two.py` builds the $24$ groups of order at most $12$ from the list [[grp.classification.order-up-to-15]] (checking that they are pairwise non-isomorphic by their orders, their element orders and commutativity), and for each of them finds the subgroups of index $2$ twice: by a search through all subgroups, and as the kernels of the homomorphisms onto $\lbrace 1, -1 \rbrace$, found by trying every assignment of signs to generators. It recomputes every product of permutations quoted in the lesson, composing right to left. It asserts the concrete claims of the pair (the eight symmetries, both coset partitions, the sign table for all $64$ and $36$ products, the squares); of the example of $V_4$, $D_4$ and $Q_8$; of the six false statements, with their minimality claims; and the answers to Exercises 1, 6, 9, 14, 15, 17, 18, 19 and 21. It also checks instances only, which do not earn the mark `script`: Exercise 5 for $3 \le n \le 12$, Exercise 12 for $A_5$ and for $S_n$ with $2 \le n \le 5$, the claim about $A_4$ in Exercise 13, Exercise 16 for eight groups of order $2m$ with $m$ odd, and the count of Exercise 20 for the small groups and four more. The general theorems and their proofs are not checked by the script.
+**Script.** `checks/index_two.py` builds the $24$ groups of order at most $12$ from the list [[grp.classification.order-up-to-15]] (checking that they are pairwise non-isomorphic by their orders, their element orders and commutativity), and for each of them finds the subgroups of index $2$ twice: by a search through all subgroups, and as the kernels of the homomorphisms onto $\lbrace 1, -1 \rbrace$, found by trying every assignment of signs to generators. It recomputes every product of permutations quoted in the lesson, composing right to left. It asserts the concrete claims of the pair (the eight symmetries, both coset partitions, the sign table for all $64$ and $36$ products, the squares); of the example of $V_4$, $D_4$ and $Q_8$; of the six false statements, with their minimality claims; and the answers to Exercises 1, 6, 9, 14, 18 and 19, together with the witnesses of Exercise 15 ((a) and (d)), the four cases of Exercise 17(c) and the computations in $S_3$ of Exercise 21(a). It also checks instances only, which do not earn the mark `script` and are not part of the units' claims that it asserts: the general statements (b) and (c) of Exercise 15 on the $24$ small groups, the dichotomy of Exercise 17(a) and (b) for every element of $A_4$ in $S_4$ and of $A_5$ in $S_5$, Exercise 21(b) for $n = 3, 4, 5$, Exercise 5 for $3 \le n \le 12$, Exercise 12 for $A_5$ and for $S_n$ with $2 \le n \le 5$, the claim about $A_4$ in Exercise 13, Exercise 16 for eight groups of order $2m$ with $m$ odd, and the count of Exercise 20 for the small groups and four more. The general theorems and their proofs are not checked by the script.

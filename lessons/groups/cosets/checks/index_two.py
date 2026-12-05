@@ -293,6 +293,7 @@ for a in S3.el:
         assert (pmul(a, b) in A3) == ((a in A3) == (b in A3))
 assert pmul(P([[1, 2, 3]], 3), P([[1, 2, 3]], 3)) == P([[1, 3, 2]], 3)
 assert S3.squares() == A3
+assert pmul(P([[1, 3, 2]], 3), P([[1, 3, 2]], 3)) == P([[1, 2, 3]], 3)
 assert S3.is_normal(A3) and D4p.is_normal(R)
 done("grp.cosets.pair-rotations-in-d4-and-even-permutations-in-s3")
 

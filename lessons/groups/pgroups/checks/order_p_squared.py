@@ -398,7 +398,7 @@ def homs_by_generators(G, gens, H):
 
 
 C2, C3 = cyclic(2), cyclic(3)
-# p = 2, by brute force over all maps
+# p = 2, by brute force over all maps; the targets are C2, V4, C4, C4 (C2 replaces C3 in (a))
 assert len(homs(V4, C2)) == 4 and len(homs(C4, V4)) == 4 and len(homs(V4, C4)) == 4 and len(homs(C4, C4)) == 4
 assert all(len(set(h)) < 4 for h in homs(C4, V4)) and all(len(set(h)) < 4 for h in homs(V4, C4))
 # p = 3: Hom(C3xC3, C3) by brute force; the others by generator images
@@ -583,7 +583,32 @@ def c5c5_by_c3():
 
 G75 = c5c5_by_c3()
 assert len(G75) == 75 and not G75.is_abelian()
-done("x.grp.pgroups.order-p-squared.16 (the list, the witnesses, and the group of order 75)")
+# the matrix: A^2 + A + I = 0 and A^3 = I over F_5, A != I
+def matmul5(X, Y):
+    return tuple(tuple(sum(X[i][k] * Y[k][j] for k in range(2)) % 5 for j in range(2)) for i in range(2))
+A, I2 = ((0, 4), (1, 4)), ((1, 0), (0, 1))
+A2 = matmul5(A, A)
+assert all((A2[i][j] + A[i][j] + I2[i][j]) % 5 == 0 for i in range(2) for j in range(2))
+assert matmul5(A2, A) == I2 and A != I2
+# 3 divides 5^2 - 1 = 24 but not 5 - 1; Aut(C5) and Aut(C25) have orders 4 and 20, prime to 3
+assert 24 % 3 == 0 and 4 % 3 != 0
+assert sum(1 for k in range(5) if gcd(k, 5) == 1) == 4 and sum(1 for k in range(25) if gcd(k, 25) == 1) == 20
+# C7 x| C3: 2^3 = 8 is 1 modulo 7
+assert pow(2, 3, 7) == 1
+# n = 45: Sylow counts. n_5 divides 9 and is 1 mod 5; n_3 divides 5 and is 1 mod 3
+assert [d for d in range(1, 10) if 9 % d == 0 and d % 5 == 1] == [1]
+assert [d for d in range(1, 6) if 5 % d == 0 and d % 3 == 1] == [1]
+assert naive(45) and criterion(45)
+# the corrected rule, read as worded in the lesson: cube-free, and no primes p, q dividing n with
+# either q | p - 1, or p^2 | n and q | p^2 - 1. It agrees with criterion() (q does not divide p^a - 1).
+def worded_rule(n):
+    f = factor(n)
+    if any(a >= 3 for a in f.values()):
+        return False
+    return not any((p - 1) % q == 0 or (n % (p * p) == 0 and (p * p - 1) % q == 0) for p in f for q in f)
+assert all(worded_rule(n) == criterion(n) for n in range(1, 2000))
+assert [n for n in range(1, 31) if worded_rule(n)] == all_abelian and worded_rule(45) and not worded_rule(75)
+done("x.grp.pgroups.order-p-squared.16 (the list, the witnesses, the rules, n = 45 and the group of order 75)")
 
 # --- x.grp.pgroups.order-p-squared.17 (instances only) ---------------------------
 for G, p in ((D4, 2), (Q8, 2), (H3, 3), (M27, 3), (heisenberg(5), 5)):

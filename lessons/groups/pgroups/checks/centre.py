@@ -184,6 +184,13 @@ assert D4.class_sizes() == [1, 1, 2, 2, 2] and D4.centre() == {e4, r2}
 assert H3.class_sizes() == [1, 1, 1] + [3] * 8
 assert H3.centre() == {(0, 0, c) for c in range(3)}
 assert pmul(pmul(s, r), s) == r3          # s r s^-1 = r^-1 (s is its own inverse)
+rp = [e4, r, r2, r3]
+for i in range(4):                        # the four conjugation rules of Case 1
+    assert D4.conj(r, rp[i]) == rp[i] and D4.conj(s, rp[i]) == rp[(-i) % 4]
+    assert D4.conj(r, pmul(rp[i], s)) == pmul(rp[(i + 2) % 4], s)
+    assert D4.conj(s, pmul(rp[i], s)) == pmul(rp[(-i) % 4], s)
+assert all(H3.mul(x, y) == ((x[0] + y[0]) % 3, (x[1] + y[1]) % 3, (x[2] + y[2] + x[0] * y[1]) % 3)
+           for x in H3.elts for y in H3.elts) and H3.elts == set(product(range(3), repeat=3))
 done("grp.pgroups.pair-dihedral-and-heisenberg")
 
 # --- grp.pgroups.eg-heisenberg-class-equation --------------------------------------
@@ -266,6 +273,10 @@ expected = [{pw[0]}, {pw[4]}, {pw[1], pw[7]}, {pw[2], pw[6]}, {pw[3], pw[5]},
             {pmul(pw[i], s8) for i in (0, 2, 4, 6)}, {pmul(pw[i], s8) for i in (1, 3, 5, 7)}]
 assert sorted(map(sorted, expected)) == sorted(map(sorted, D8.classes()))
 assert all(D8.conj(pw[j], s8) == pmul(pw[(2 * j) % 8], s8) for j in range(8))
+for i in range(8):                        # the four rules of (b): conjugation by r and by s
+    assert D8.conj(r8, pw[i]) == pw[i] and D8.conj(s8, pw[i]) == pw[(-i) % 8]
+    assert D8.conj(r8, pmul(pw[i], s8)) == pmul(pw[(i + 2) % 8], s8)
+    assert D8.conj(s8, pmul(pw[i], s8)) == pmul(pw[(-i) % 8], s8)
 done("x.grp.pgroups.centre.01")
 
 # --- x.grp.pgroups.centre.02 -------------------------------------------------------
@@ -279,6 +290,32 @@ assert 9 % 2 != 0                                            # (a): a class of s
 assert 8 > 16 // 4                                           # (b): 8 exceeds p^(n-2) = 4
 assert 9 > 27 // 9                                           # (c): 9 exceeds p^(n-2) = 3
 assert 5 > 25 // 25                                          # (e): no non-central class at all when n = 2
+
+
+def passes_general_tests(order, sizes):
+    """The tests in the 'Where else' for groups that are not p-groups."""
+    z = sizes.count(1)
+    return (sum(sizes) == order and order % z == 0 and all(order % c == 0 for c in sizes)
+            and all((order // z) % c == 0 for c in sizes)
+            and not (order // z > 1 and all((order // z) % q for q in range(2, order // z))))
+
+
+# the two lists of order 6 that pass "each size divides |G|" fail the centraliser test
+for sizes in ([1, 1, 2, 2], [1, 1, 1, 3]):
+    assert sum(sizes) == 6 and all(6 % c == 0 for c in sizes) and not passes_general_tests(6, sizes)
+assert cyclic(6).class_sizes() == [1] * 6 and S3.class_sizes() == [1, 2, 3]
+# 12 = 1 + 1 + 2 + 2 + 2 + 2 + 2 passes every general test and is the class equation of none of the five
+# groups of order 12 (that these are all the groups of order 12 is cited, not checked here)
+twelve = [1, 1, 2, 2, 2, 2, 2]
+assert passes_general_tests(12, twelve)
+order12 = [cyclic(12), direct_product(cyclic(2), cyclic(6)), A4, dihedral(6), metacyclic(3, 4, 2)]
+assert all(len(G) == 12 for G in order12)
+assert sorted(G.class_sizes() for G in order12) == sorted([[1] * 12, [1] * 12, [1, 3, 4, 4],
+                                                          [1, 1, 2, 2, 3, 3], [1, 1, 2, 2, 3, 3]])
+assert all(G.class_sizes() != twelve for G in order12)
+# the last two are told apart by orders: Dic3 has an element of order 4 and D6 has none
+assert any(order12[4].order(x) == 4 for x in order12[4].elts)
+assert not any(order12[3].order(x) == 4 for x in order12[3].elts)
 done("x.grp.pgroups.centre.02")
 
 # --- x.grp.pgroups.centre.03 -------------------------------------------------------

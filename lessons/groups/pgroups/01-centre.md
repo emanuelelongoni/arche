@@ -13,20 +13,26 @@ assumes:
   - id: grp.actions.class-equation
     reason: Proof A of the centre theorem, Proof B of the criterion and the proof of the class-number theorem write |G| as |Z(G)| plus the sizes of the non-central classes.
   - id: grp.actions.fixed-point-congruence
-    reason: Proof B of the centre theorem applies it to conjugation; Exercises 7, 8, 9 and 11 use it.
+    reason: Proof B of the centre theorem applies it to conjugation; Exercises 7, 8, 9, 11 and 15(b) use it.
   - id: grp.cosets.centre
-    reason: Every statement here is about Z(G); the proofs use that it is a subgroup, and Exercise 6 that it is normal.
+    reason: Every statement here is about Z(G); the proofs use that it is a subgroup, and Proof A of the index theorem and Exercise 6 that it is normal.
   - id: grp.cosets.centraliser
     reason: The bound on class sizes and Proof B of the index theorem use that C_G(x) is a subgroup containing Z(G) and x.
   - id: grp.cosets.quotient-by-centre-cyclic
     reason: Proof A of the index theorem uses that G/Z(G) cyclic forces G abelian.
   - id: grp.homs.first-isomorphism
     reason: Proof B of the criterion counts the image of a homomorphism from a product of cyclic groups onto an abelian group.
+  - id: grp.cosets.normal-subgroup
+    reason: Proof A of the index theorem forms G/Z(G), which needs Z(G) normal; Exercise 5 and Exercise 9(c) start from a normal subgroup.
   - id: grp.cosets.quotient-group
-    reason: Exercises 4 and 5 and the false statement about G/Z(G) work in quotient groups.
+    reason: Proof A of the index theorem works in G/Z(G); Exercise 5 and the false statement about G/Z(G) work in quotient groups, and Exercise 8 in the quotient V/L of an abelian group.
   - id: grp.homs.simple-group
     reason: Exercise 6 uses the definition of a simple group.
-techniques: [tech.class-equation, tech.act-by-conjugation-on-elements, tech.count-fixed-points-mod-p, tech.rule-out-cyclic-central-quotient, tech.take-a-minimal-counterexample, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.assemble-from-normal-subgroup-and-quotient, tech.act-on-normal-subgroup-by-automorphisms, tech.stabilise-a-flag, tech.build-a-semidirect-product, tech.build-a-set-to-act-on, tech.orbit-sizes-divide-the-order, tech.count-two-ways, tech.tabulate-and-guess]
+  - id: grp.products.semidirect-product
+    reason: Exercise 13 and the false statement on infinite p-groups build their groups as semidirect products.
+  - id: grp.actions.stabilisers-conjugate
+    reason: Exercise 16(b) uses that the stabilisers of points in one orbit are conjugate, hence equal in an abelian group.
+techniques: [tech.class-equation, tech.act-by-conjugation-on-elements, tech.count-fixed-points-mod-p, tech.rule-out-cyclic-central-quotient, tech.take-a-minimal-counterexample, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.assemble-from-normal-subgroup-and-quotient, tech.act-on-normal-subgroup-by-automorphisms, tech.stabilise-a-flag, tech.build-a-semidirect-product, tech.expand-one-plus-nilpotent-binomially, tech.compare-the-order-with-n-factorial, tech.build-a-set-to-act-on, tech.orbit-sizes-divide-the-order, tech.count-two-ways, tech.tabulate-and-guess]
 connections:
   - from: grp.pgroups.centre-nontrivial
     rel: uses
@@ -62,7 +68,7 @@ connections:
     reason: The element-wise definition of a p-group makes sense for infinite groups, but the theorem needs finiteness; the restricted wreath product is an infinite p-group of exponent p^2 with trivial centre.
 checks:
   scripts: [checks/centre.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 11, open: 0}
 ---
 
 # The centre of a p-group is not trivial
@@ -71,16 +77,16 @@ Throughout, $p$ is a prime, $G$ is a group with identity $e$, and $Z(G) = \lbrac
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.pgroups.pair-dihedral-and-heisenberg check=script -->
+<!-- unit: kind=pair id=grp.pgroups.pair-dihedral-and-heisenberg check=attacked,script -->
 **Two class equations.**
 
-*Case 1: the symmetries of a square.* Let $D_4$ be the group of the eight symmetries of a square, with corners labelled $1, 2, 3, 4$ anticlockwise; $r = (1\,2\,3\,4)$ is the quarter turn and $s = (2\,4)$ is the reflection in the diagonal through corners $1$ and $3$. Then $r^4 = s^2 = e$ and $s r s^{-1} = r^{-1}$, and the elements are $r^i$ and $r^i s$ for $0 \le i \le 3$. Conjugating by $s$ sends $r^i$ to $r^{-i}$; conjugating by $r$ sends $r^i s$ to $r \cdot r^i s \cdot r^{-1} = r^{i+1} \cdot s r^{-1} = r^{i+1} \cdot r s = r^{i+2} s$. From these two rules the classes are
+*Case 1: the symmetries of a square.* Let $D_4$ be the group of the eight symmetries of a square, with corners labelled $1, 2, 3, 4$ anticlockwise; $r = (1\,2\,3\,4)$ is the quarter turn and $s = (2\,4)$ is the reflection in the diagonal through corners $1$ and $3$. Then $r^4 = s^2 = e$ and $s r s^{-1} = r^{-1}$, and the elements are $r^i$ and $r^i s$ for $0 \le i \le 3$. Every element is a product of $r$ and $s$, so a set closed under conjugation by $r$ and by $s$ is closed under conjugation by every element. Conjugating by $r$ fixes each $r^i$, and sends $r^i s$ to $r \cdot r^i s \cdot r^{-1} = r^{i+1} \cdot s r^{-1} = r^{i+1} \cdot r s = r^{i+2} s$. Conjugating by $s$ sends $r^i$ to $r^{-i}$, and sends $r^i s$ to $s \cdot r^i s \cdot s^{-1} = s r^i = r^{-i} s$. From these four rules the classes are
 
 $$\lbrace e \rbrace, \quad \lbrace r^2 \rbrace, \quad \lbrace r, r^3 \rbrace, \quad \lbrace s, r^2 s \rbrace, \quad \lbrace rs, r^3 s \rbrace ,$$
 
 and the class equation is $8 = 1 + 1 + 2 + 2 + 2$. The centre is $\lbrace e, r^2 \rbrace$.
 
-*Case 2: a group of order $27$.* Let $H$ be the group of $3 \times 3$ upper triangular matrices over the field $\mathbb{F}_3$ with $1$ on the diagonal ([[grp.zoo.heisenberg-p]]). Write $(a, b, c)$ for the matrix with rows $(1, a, c)$, $(0, 1, b)$, $(0, 0, 1)$. Multiplying matrices gives $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + a b')$, so there are $27$ elements, the inverse of $(x, y, z)$ is $(-x, -y, -z + xy)$, and a short computation gives
+*Case 2: a group of order $27$.* Let $H$ be the group of $3 \times 3$ upper triangular matrices over the field $\mathbb{F}_3$ with $1$ on the diagonal ([[grp.zoo.heisenberg-p]]). Write $(a, b, c)$ for the matrix with rows $(1, a, c)$, $(0, 1, b)$, $(0, 0, 1)$. There are $27$ elements, one for each triple $(a, b, c) \in \mathbb{F}_3^3$ of entries above the diagonal. Multiplying matrices gives $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + a b')$, so the inverse of $(x, y, z)$ is $(-x, -y, -z + xy)$, and a short computation gives
 
 $$(x, y, z)\,(a, b, c)\,(x, y, z)^{-1} = (a,\ b,\ c + xb - ay) .$$
 
@@ -99,7 +105,7 @@ The classes of size $1$ are exactly the central elements, and there are $2$ of t
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.pgroups.p-group check=none -->
+<!-- unit: kind=definition id=grp.pgroups.p-group check=attacked -->
 **Definition ($p$-element, $p$-group, $p$-subgroup).** Let $p$ be a prime.
 
 1. A *$p$-element* of a group is an element of finite order $p^k$ with $k \ge 1$. The identity, of order $p^0 = 1$, is not a $p$-element.
@@ -109,17 +115,17 @@ The classes of size $1$ are exactly the central elements, and there are $2$ of t
 
 A *finite $p$-group* is a finite group that is a $p$-group. The trivial group is a $p$-group for every prime $p$. A non-trivial $p$-group is a $p$-group for one prime only, because an element of order $p^k$ with $k \ge 1$ does not also have order $q^j$ for a prime $q \ne p$.
 
-<!-- unit: kind=theorem id=grp.pgroups.p-group-iff-prime-power-order check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.p-group-iff-prime-power-order check=attacked -->
 **Theorem (the two formulations agree for finite groups).** Let $G$ be a finite group and $p$ a prime. Every element of $G$ has order a power of $p$ if and only if $|G|$ is a power of $p$.
 
-The direction from the order to the elements uses only Lagrange's theorem. The other direction is the substantial one: it needs a way to produce, from a prime $q \ne p$ dividing $|G|$, an element whose order is not a power of $p$.
+The direction from the order to the elements uses only Lagrange's theorem. The other direction is the substantial one: from a prime $q \ne p$ dividing $|G|$ one must reach a contradiction, either by producing an element of order $q$ (Proof A) or by counting with the class equation (Proof B).
 
-<!-- unit: kind=theorem id=grp.pgroups.centre-nontrivial check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.centre-nontrivial check=attacked -->
 **Theorem (the centre of a $p$-group is not trivial).** Let $G$ be a finite $p$-group with $G \ne \lbrace e \rbrace$. Then $p$ divides $|Z(G)|$. In particular $|Z(G)| \ge p$, so $Z(G)$ contains at least $p - 1$ elements other than $e$.
 
 All three hypotheses are needed: $G$ finite, $G$ a $p$-group, $G$ non-trivial. The section "Examples and false neighbours" drops each in turn.
 
-<!-- unit: kind=theorem id=grp.pgroups.class-sizes-powers-of-p check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.class-sizes-powers-of-p check=attacked -->
 **Theorem (class sizes in a group of order $p^n$).** Let $G$ be a group of order $p^n$ with $n \ge 0$.
 
 1. Every conjugacy class of $G$ has size $p^k$ for some $k$ with $0 \le k \le n$, and the class of $x$ has size $1$ exactly when $x \in Z(G)$.
@@ -128,12 +134,12 @@ All three hypotheses are needed: $G$ finite, $G$ a $p$-group, $G$ non-trivial. T
 
 So a non-central class can exist only when $n \ge 3$, and then no class has size $p^{n-1}$ or $p^n$.
 
-<!-- unit: kind=theorem id=grp.pgroups.centre-index-at-least-p-squared check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.centre-index-at-least-p-squared check=attacked -->
 **Theorem (the centre has index at least $p^2$).** Let $G$ be a finite $p$-group that is not abelian. Then $[G : Z(G)] \ge p^2$. Consequently, for $n \ge 1$, no group of order $p^n$ has a centre of order $p^{n-1}$.
 
 The proof of the first statement shows more: in any group whatever, the index of the centre is never a prime.
 
-<!-- unit: kind=theorem id=grp.pgroups.class-number-congruence check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.class-number-congruence check=attacked -->
 **Theorem (the number of classes).** Let $G$ be a group of order $p^n$, and let $k(G)$ be the number of its conjugacy classes.
 
 1. $k(G) \equiv 1 \pmod{p - 1}$. (For $p = 2$ this says nothing; for $p = 3$ it says that $k(G)$ is odd.)
@@ -143,7 +149,7 @@ with equality if and only if $[G : Z(G)] = p^2$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.pgroups.p-group-iff-prime-power-order.proof-lagrange-and-cauchy of=grp.pgroups.p-group-iff-prime-power-order check=none -->
+<!-- unit: kind=proof id=grp.pgroups.p-group-iff-prime-power-order.proof-lagrange-and-cauchy of=grp.pgroups.p-group-iff-prime-power-order check=attacked -->
 **Proof A of the criterion: Lagrange one way, Cauchy the other.**
 
 *Idea.* An element's order divides the group's order; and a prime dividing the group's order is the order of some element.
@@ -155,7 +161,7 @@ with equality if and only if $[G : Z(G)] = p^2$.
 *Uses.* [[grp.cosets.lagrange]], [[grp.actions.cauchy]].
 *Packaging.* Direct for the first direction; contradiction for the second.
 
-<!-- unit: kind=proof id=grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample of=grp.pgroups.p-group-iff-prime-power-order check=none -->
+<!-- unit: kind=proof id=grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample of=grp.pgroups.p-group-iff-prime-power-order check=attacked -->
 **Proof B of the harder direction: a smallest counterexample and the class equation.**
 
 *Idea.* An abelian group whose elements have $p$-power order is the image of a product of cyclic $p$-groups, so its order divides a power of $p$. A non-abelian counterexample of least order would have every proper subgroup a $p$-group, so every non-central class would have size divisible by a forbidden prime $q$, and the class equation would push $q$ into $|Z(G)|$.
@@ -175,9 +181,9 @@ where $x_1, x_2, \dots$ are representatives of the classes with more than one el
 *Uses.* [[grp.cosets.lagrange]], [[grp.homs.first-isomorphism]], [[grp.actions.class-equation]]; not [[grp.actions.cauchy]].
 *Packaging.* Minimal counterexample (induction on $|G|$), with the abelian case done first and directly.
 
-**Comparing the two proofs.** Proof A is short because Cauchy's theorem does the work: the whole difficulty of the harder direction is to find an element whose order is divisible by $q$, and Cauchy's theorem supplies one of order exactly $q$. Proof B never names such an element; it shows instead that the prime $q$ cannot be spread over the class equation. Read closely, Proof B is one of the standard proofs of Cauchy's theorem with the conclusion turned round, so the two proofs are less independent than they look: Proof B proves the case of Cauchy's theorem that it needs. What Proof B shows that Proof A hides is where finiteness and the class equation enter, and that the abelian case needs no counting at all. Both generalise word for word from one prime $p$ to a set of primes $\pi$: a finite group all of whose element orders have only prime factors in $\pi$ has order with only prime factors in $\pi$. Proof A needs Cauchy's theorem for that, once for each prime outside $\pi$; Proof B needs nothing new.
+**Comparing the two proofs.** Proof A is short because Cauchy's theorem does the work: the whole difficulty of the harder direction is to find an element whose order is divisible by $q$, and Cauchy's theorem supplies one of order exactly $q$. Proof B never names such an element; it shows instead that the prime $q$ cannot be spread over the class equation. Read closely, Proof B is one of the standard proofs of Cauchy's theorem with the conclusion turned round, so the two proofs are less independent than they look: Proof B proves the case of Cauchy's theorem that it needs. What Proof B shows that Proof A hides is where finiteness and the class equation enter, and that the abelian case needs no counting at all. Both generalise word for word from one prime $p$ to a set of primes $\pi$: a finite group all of whose element orders have only prime factors in $\pi$ has order with only prime factors in $\pi$. Proof A needs Cauchy's theorem, applied to one prime outside $\pi$ that divides $|G|$; Proof B needs nothing new.
 
-<!-- unit: kind=proof id=grp.pgroups.centre-nontrivial.proof-class-equation of=grp.pgroups.centre-nontrivial check=none -->
+<!-- unit: kind=proof id=grp.pgroups.centre-nontrivial.proof-class-equation of=grp.pgroups.centre-nontrivial check=attacked -->
 **Proof A of the centre theorem: reduce the class equation modulo $p$.**
 
 *Idea.* Every class of more than one element has size a positive power of $p$, so modulo $p$ only the central elements are counted.
@@ -191,19 +197,19 @@ Here $p$ divides $p^n$ (since $n \ge 1$) and every $p^{k_i}$, so it divides $|Z(
 *Uses.* [[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.actions.class-equation]].
 *Packaging.* Direct: a count reduced modulo $p$.
 
-<!-- unit: kind=proof id=grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation of=grp.pgroups.centre-nontrivial check=none -->
+<!-- unit: kind=proof id=grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation of=grp.pgroups.centre-nontrivial check=attacked -->
 **Proof B of the centre theorem: the fixed points of conjugation.**
 
-*Idea.* The central elements are the fixed points of $G$ acting on itself by conjugation, and a $p$-group has as many fixed points as points, modulo $p$.
+*Idea.* The central elements are the fixed points of $G$ acting on itself by conjugation, and a finite $p$-group acting on a finite set has as many fixed points as points, modulo $p$.
 
 Let $|G| = p^n$ with $n \ge 1$. The group $G$ acts on the finite set $G$ by $g \cdot x = g x g^{-1}$: $e x e^{-1} = x$, and $(gh) x (gh)^{-1} = g (h x h^{-1}) g^{-1}$. An element $x$ is a fixed point of this action when $g x g^{-1} = x$ for every $g \in G$, that is, when $x \in Z(G)$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), the number of fixed points of an action of a finite $p$-group on a finite set $X$ is congruent to $|X|$ modulo $p$. Here that reads $|Z(G)| \equiv |G| = p^n \equiv 0 \pmod p$. As in Proof A, $|Z(G)| \ge 1$ because $e$ is central, so $|Z(G)| \ge p$. $\blacksquare$
 
-*Uses.* [[grp.actions.fixed-point-congruence]].
+*Uses.* [[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.fixed-point-congruence]].
 *Packaging.* Direct: an application of a general congruence to one action.
 
 **Comparing the two proofs.** These are one idea in two packagings, not two ideas. The fixed-point congruence is itself proved by splitting the set into orbits, each of size $1$ or a multiple of $p$; for the conjugation action the orbits are the classes, and that is exactly Proof A. Proof A keeps the count in view, and so gives more for free: it shows which classes have size $1$ and that the others have sizes that are positive powers of $p$, which the bound on class sizes and the count of classes below both use. Proof B shows that the theorem is one case of a statement about any action of a $p$-group, and that is the form that generalises: Exercise 9 lets a $p$-group act by automorphisms on another $p$-group, and gets a fixed element other than $e$ by the same congruence. A proof that does not count the elements of $G$ modulo $p$ in some form is not given in this lesson.
 
-<!-- unit: kind=proof id=grp.pgroups.class-sizes-powers-of-p.proof-centraliser-index of=grp.pgroups.class-sizes-powers-of-p check=none -->
+<!-- unit: kind=proof id=grp.pgroups.class-sizes-powers-of-p.proof-centraliser-index of=grp.pgroups.class-sizes-powers-of-p check=attacked -->
 **Proof of the theorem on class sizes.**
 
 *Idea.* A class has the size of the index of a centraliser. A non-central centraliser sits strictly between the centre and $G$, and the centre already has at least $p$ elements, so the centraliser has at least $p^2$ elements.
@@ -219,7 +225,7 @@ Let $|G| = p^n$ with $n \ge 1$. The group $G$ acts on the finite set $G$ by $g \
 
 **A remark on $n = 2$.** For $n \le 2$ statement 3 asks for $1 \le k \le n - 2 \le 0$, which no $k$ satisfies. So a group of order $p^2$ has no non-central class: it is abelian. That is the theorem of [[grp.pgroups.order-p-squared]], reached here as a by-product.
 
-<!-- unit: kind=proof id=grp.pgroups.centre-index-at-least-p-squared.proof-cyclic-quotient-by-centre of=grp.pgroups.centre-index-at-least-p-squared check=none -->
+<!-- unit: kind=proof id=grp.pgroups.centre-index-at-least-p-squared.proof-cyclic-quotient-by-centre of=grp.pgroups.centre-index-at-least-p-squared check=attacked -->
 **Proof A of the index theorem: a quotient of prime order is cyclic.**
 
 *Idea.* If $G/Z(G)$ had prime order it would be cyclic, and a group whose quotient by its centre is cyclic is abelian.
@@ -233,7 +239,7 @@ For the consequence, let $|G| = p^n$ with $n \ge 1$. If $G$ is abelian then $|Z(
 *Uses.* [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Contradiction, then a case split.
 
-<!-- unit: kind=proof id=grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element of=grp.pgroups.centre-index-at-least-p-squared check=none -->
+<!-- unit: kind=proof id=grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element of=grp.pgroups.centre-index-at-least-p-squared check=attacked -->
 **Proof B of the index theorem: a centraliser strictly between.**
 
 *Idea.* Any element outside the centre has a centraliser strictly between $Z(G)$ and $G$, so the index of the centre is a product of two indices, each greater than $1$.
@@ -249,7 +255,7 @@ a product of two powers of $p$, each greater than $1$. So $[G : Z(G)] \ge p \cdo
 
 **Comparing the two proofs.** Proof A works in the quotient $G/Z(G)$ and uses the lemma that a cyclic central quotient forces commutativity; it proves that the index of the centre is never prime, in every group, finite or not. Proof B stays inside $G$, uses nothing but centralisers and Lagrange's theorem, and gives a finer fact: every element outside the centre has a centraliser strictly between $Z(G)$ and $G$. For finite groups Proof B also shows the index is never prime (it is a product of two integers greater than $1$), so for finite groups they prove the same thing by different ideas. Proof B is the one that feeds the bound on class sizes and the count of classes. Proof A says more about the quotient: in any group, $G/Z(G)$ is never a non-trivial cyclic group, which rules out far more than prime order.
 
-<!-- unit: kind=proof id=grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1 of=grp.pgroups.class-number-congruence check=none -->
+<!-- unit: kind=proof id=grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1 of=grp.pgroups.class-number-congruence check=attacked -->
 **Proof of the theorem on the number of classes.**
 
 *Idea.* Every power of $p$ is $1$ modulo $p - 1$, so the class equation read modulo $p - 1$ counts the classes. For the bound, count at most $|Z(G)|$ classes of size $1$ and give every other class at least $p$ elements.
@@ -264,12 +270,12 @@ The right side increases with $z$, and $z \le p^{n-2}$ by [[grp.pgroups.centre-i
 
 *Equality.* If $k(G)$ equals the bound, both inequalities used are equalities, so $z = p^{n-2}$, that is $[G : Z(G)] = p^2$. Conversely, suppose $[G : Z(G)] = p^2$. For $x \notin Z(G)$, Proof B of the index theorem gives $Z(G) \subsetneq C_G(x) \subsetneq G$ with orders powers of $p$, so $|C_G(x)| = p^{n-1}$ and the class of $x$ has exactly $p$ elements. Then $k(G) = p^{n-2} + (p^n - p^{n-2})/p$, which is the bound. $\blacksquare$
 
-*Uses.* [[grp.pgroups.class-sizes-powers-of-p]], [[grp.pgroups.centre-index-at-least-p-squared]].
+*Uses.* [[grp.actions.class-equation]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.pgroups.centre-index-at-least-p-squared]].
 *Packaging.* Direct: the class equation read modulo $p - 1$, then a bound.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.pgroups.eg-heisenberg-class-equation check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-heisenberg-class-equation check=attacked,script -->
 **Example (the Heisenberg group of order $p^3$).** Case 2 of the pair works for every prime $p$. Let $H_p$ be the group of $3 \times 3$ upper triangular matrices over $\mathbb{F}_p$ with $1$ on the diagonal, written $(a, b, c)$ as there, with $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$. It has $p^3$ elements and the inverse of $(x, y, z)$ is $(-x, -y, -z + xy)$. Multiplying out,
 
 $$(x, y, z)(a, b, c)(x, y, z)^{-1} = (a,\ b,\ c + xb - ay).$$
@@ -280,14 +286,14 @@ $$p^3 = \underbrace{1 + \dots + 1}_{p} + \underbrace{p + \dots + p}_{p^2 - 1},$$
 
 and $k(H_p) = p + p^2 - 1$. Here $[H_p : Z(H_p)] = p^2$, and the bound of [[grp.pgroups.class-number-congruence]] with $n = 3$, namely $p^2 + p - 1$, is attained.
 
-<!-- unit: kind=example id=grp.pgroups.eg-c2-times-d4 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-c2-times-d4 check=attacked,script -->
 **Example (a group of order $16$ with a centre of order $4$).** Let $G = C_2 \times D_4$, with $C_2 = \lbrace 1, t \rbrace$ and $D_4$ as in the pair. Conjugation acts on each factor separately: $(a, x)(b, y)(a, x)^{-1} = (b, xyx^{-1})$, because $C_2$ is abelian. So the class of $(b, y)$ is $\lbrace b \rbrace$ times the class of $y$ in $D_4$. The centre is $C_2 \times \lbrace e, r^2 \rbrace$, of order $4$, and every element of it has order at most $2$, so it is not cyclic. The class equation is
 
 $$16 = 1 + 1 + 1 + 1 + 2 + 2 + 2 + 2 + 2 + 2 ,$$
 
 with $k(G) = 10$. Here $[G : Z(G)] = 4 = p^2$ and the bound $p^{n-1} + p^{n-2} - p^{n-3} = 8 + 4 - 2 = 10$ is attained.
 
-<!-- unit: kind=example id=grp.pgroups.eg-unitriangular-centre check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-unitriangular-centre check=attacked,script -->
 **Example (the centre of the unitriangular group).** Let $n \ge 2$ and let $U$ be the group of $n \times n$ upper triangular matrices over $\mathbb{F}_p$ with $1$ on the diagonal. It has order $p^{n(n-1)/2}$, one free entry above the diagonal in each of $n(n-1)/2$ places. Let $E_{ij}$ be the matrix with $1$ in place $(i, j)$ and $0$ elsewhere. Then
 
 $$Z(U) = \lbrace I + a E_{1n} : a \in \mathbb{F}_p \rbrace ,$$
@@ -298,13 +304,13 @@ of order $p$, whatever $n$ is.
 
 For $n = 3$ this is the centre of $H_p$ found above. The group $U$ has order $p^{n(n-1)/2}$ and centre of order $p$ whatever $n$ is, so the theorem's lower bound $|Z| \ge p$ is attained in groups of every order $p^{n(n-1)/2}$.
 
-<!-- unit: kind=example id=grp.pgroups.eg-two-primes-centreless check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-two-primes-centreless check=attacked,script -->
 **Non-example (two primes, trivial centre).** $S_3$ has class equation $6 = 1 + 2 + 3$ and $A_4$ has class equation $12 = 1 + 3 + 4 + 4$. In each, the identity is the only central element. Their orders involve two primes, and the class sizes are not all divisible by one prime, so nothing forces a second class of size $1$.
 
-<!-- unit: kind=example id=grp.pgroups.eg-infinite-p-groups check=none -->
+<!-- unit: kind=example id=grp.pgroups.eg-infinite-p-groups check=attacked -->
 **Example (infinite $p$-groups).** The element-wise definition allows infinite $p$-groups. Let $C_{p^\infty}$ be the group of complex numbers $\omega$ with $\omega^{p^k} = 1$ for some $k \ge 0$, under multiplication ([[grp.zoo.q-and-q-mod-z]]). Every element has order a power of $p$, the group is infinite, and it is abelian, so its centre is everything. Another is the group of all sequences $(a_1, a_2, \dots)$ of elements of $\mathbb{F}_p$ with only finitely many $a_i \ne 0$, under addition: every element other than $0$ has order $p$. Neither has an order that is a power of $p$, so for infinite groups the formulation by order is not available. The false statement below shows that an infinite $p$-group may have trivial centre.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-infinite-p-group-has-centre check=none -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-infinite-p-group-has-centre check=attacked -->
 **False: "a $p$-group, finite or infinite, has non-trivial centre when it is not trivial"** (the hypothesis that $G$ is finite, dropped).
 
 *Why it is tempting.* The element-wise definition says nothing about finiteness, and the theorem's statement mentions only $Z(G)$ and $p$.
@@ -325,7 +331,7 @@ so $b \cdot f = f$ for every $b$. If $f(x) \ne 0$ for some $x$, then $f(x - b) =
 
 *Where the argument fails.* Proof A writes $|G| = |Z(G)| + \sum p^{k_i}$ and reduces modulo $p$. In $W$ there is no such equation: $W$ is infinite, and so are some of its classes; conjugating $(\delta, 0)$ by $(0, b)$ gives $(b \cdot \delta, 0)$, a different element for each of the infinitely many $b$. The step that fails is "every class has size a power of $p$", which needs the index of a centraliser to divide a power of $p$; Proof B fails at the same place, because the fixed-point congruence is a statement about finite sets. Bounded exponent does not rescue the theorem either: every element of $W$ has order at most $p^2$. With $A$ finite the same construction has a non-trivial centre, the constant functions; the script checks this for two finite $A$, as an illustration only.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-prime-power-class-sizes check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-prime-power-class-sizes check=attacked,script -->
 **False: "a finite group all of whose class sizes are prime powers has non-trivial centre"** (the hypothesis that one prime does for all, dropped).
 
 *Why it is tempting.* The proof seems to need only that each non-central class size is a power of a prime greater than $1$.
@@ -334,7 +340,7 @@ so $b \cdot f = f$ for every $b$. If $f(x) \ne 0$ for some $x$, then $f(x - b) =
 
 *Where the argument fails.* Reducing $6 = |Z(G)| + 3 + 2$ modulo $2$ leaves the $3$, and modulo $3$ leaves the $2$: there is no prime dividing every non-central class size, so no modulus removes them all. What is true: if a prime $p$ divides $|G|$ and divides every non-central class size, then $p$ divides $|Z(G)|$, with the same proof.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-centre-of-order-p check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-centre-of-order-p check=attacked,script -->
 **False: "the centre of a non-abelian $p$-group has order exactly $p$."**
 
 *Why it is tempting.* It holds in every first example: $D_4$, $Q_8$, $H_p$ and every non-abelian group of order $p^3$ (Exercise 14).
@@ -343,7 +349,7 @@ so $b \cdot f = f$ for every $b$. If $f(x) \ne 0$ for some $x$, then $f(x - b) =
 
 *Where the argument fails.* The theorems give $p \le |Z(G)| \le p^{n-2}$ for a non-abelian group of order $p^n$. For $n = 3$ the two bounds coincide and force $|Z(G)| = p$; that is the whole source of the pattern. For $n \ge 4$ there is room, and the witnesses use it. So no witness has order $p^3$, and order $16$ is the least for $p = 2$.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-central-quotient-centreless check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-central-quotient-centreless check=attacked,script -->
 **False: "$G / Z(G)$ has trivial centre."**
 
 *Why it is tempting.* Dividing out by the centre seems to remove every element that commutes with everything.
@@ -356,7 +362,7 @@ so $b \cdot f = f$ for every $b$. If $f(x) \ne 0$ for some $x$, then $f(x - b) =
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Find the class equation and the centre of each group.
 
 (a) The quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, with $i^2 = j^2 = k^2 = ijk = -1$.
@@ -369,15 +375,15 @@ so $b \cdot f = f$ for every $b$. If $f(x) \ne 0$ for some $x$, then $f(x - b) =
 
 (a) The elements $1$ and $-1$ are real quaternions, and real quaternions commute with every quaternion, so both are central. In the quaternions $ij = k = -ji$, $jk = i = -kj$ and $ki = j = -ik$, and $j^{-1} = -j$ because $j^2 = -1$. So $j i j^{-1} = -(ji)j = kj = -i$, and the class of $i$ contains $i$ and $-i$. The centraliser of $i$ contains the four elements $\pm 1, \pm i$ and does not contain $j$, since $ij = k \ne -k = ji$; its order divides $8$ by Lagrange's theorem, is at least $4$ and is less than $8$, so it is $4$. The class of $i$ therefore has $8/4 = 2$ elements, $i$ and $-i$. The same argument with the letters permuted cyclically gives the classes of $j$ and $k$. So the classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$.
 
-(b) Conjugating by $s$ sends $r^i$ to $r^{-i}$, and conjugating by $r^j$ sends $s$ to $r^j s r^{-j} = r^{2j} s$ (since $s r^{-j} = r^{j} s$). So the classes of rotations are $\lbrace e \rbrace$, $\lbrace r^4 \rbrace$ (as $r^{-4} = r^4$), $\lbrace r, r^7 \rbrace$, $\lbrace r^2, r^6 \rbrace$, $\lbrace r^3, r^5 \rbrace$; the class of $s$ is $\lbrace s, r^2 s, r^4 s, r^6 s \rbrace$ and that of $rs$ is $\lbrace rs, r^3 s, r^5 s, r^7 s \rbrace$. No conjugate of a rotation is a reflection, since the rotations form a subgroup of index $2$, which is normal. The two singletons are the centre. The classes of size $4 = 2^{4-2}$ show that the bound of [[grp.pgroups.class-sizes-powers-of-p]] is attained.
+(b) Every element is a product of $r$ and $s$, so a set closed under conjugation by $r$ and by $s$ is closed under conjugation by every element. Conjugating by $r$ fixes each rotation $r^i$, and sends $r^i s$ to $r \cdot r^i s \cdot r^{-1} = r^{i+1} \cdot s r^{-1} = r^{i+1} \cdot r s = r^{i+2} s$, since $s r^{-1} = r s$. Conjugating by $s$ sends $r^i$ to $r^{-i}$, and sends $r^i s$ to $s \cdot r^i s \cdot s^{-1} = s r^i = r^{-i} s$. The sets below are closed under these four rules, and within each set the rules carry any element to any other, so they are exactly the classes. The classes of rotations are $\lbrace e \rbrace$, $\lbrace r^4 \rbrace$ (as $r^{-4} = r^4$), $\lbrace r, r^7 \rbrace$, $\lbrace r^2, r^6 \rbrace$, $\lbrace r^3, r^5 \rbrace$; the class of $s$ is $\lbrace s, r^2 s, r^4 s, r^6 s \rbrace$ and that of $rs$ is $\lbrace rs, r^3 s, r^5 s, r^7 s \rbrace$. No conjugate of a rotation is a reflection, since the rotations form a subgroup of index $2$, which is normal. The two singletons are the centre. The classes of size $4 = 2^{4-2}$ show that the bound of [[grp.pgroups.class-sizes-powers-of-p]] is attained.
 
-**Techniques.** None from the registry. The conjugates are computed from the defining relations, and each class size is checked against the index of a centraliser.
+**Techniques.** None from the registry. The conjugates are computed from the defining relations; in (a) the class size is also checked against the index of a centraliser.
 
 **Where else.** The data sheets [[grp.zoo.q8]] and [[grp.zoo.dn]]. The rotations of $D_8$ form a cyclic subgroup of index $2$; the $p$-groups with a cyclic subgroup of index $p$ are taken up in [[grp.pgroups.cyclic-maximal-subgroup]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** Which of these lists can be the list of class sizes of some group, written as a class equation? Give a group for each that can, and a reason for each that cannot.
 
 (a) $9 = 1 + 2 + 3 + 3$
@@ -402,11 +408,11 @@ In each list the number of $1$s is the order of the centre and the other numbers
 
 **Techniques.** [[tech.class-equation]].
 
-**Where else.** The same bounds decide which orders the centre can have, in [[x.grp.pgroups.centre.13]] and [[grp.pgroups.order-p-cubed]]. For groups that are not $p$-groups, the divisibility test of (a) is the only general one, and a list can pass it and still not occur.
+**Where else.** The same bounds decide which orders the centre can have, in [[x.grp.pgroups.centre.13]] and [[grp.pgroups.order-p-cubed]]. For groups that are not $p$-groups the general tests are weaker: each class size and the number of $1$s, which is $|Z(G)|$, divide $|G|$; each class size divides $|G|/|Z(G)|$, because $Z(G) \le C_G(x)$; and $|G|/|Z(G)|$ is not a prime ([[grp.pgroups.centre-index-at-least-p-squared]]). A list can pass all of these and still not occur: $12 = 1 + 1 + 2 + 2 + 2 + 2 + 2$ passes them, but none of the five groups of order $12$ ([[grp.classification.order-12]]) has that class equation.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness.
 
 (a) The centre of a finite $p$-group is cyclic.
@@ -430,7 +436,7 @@ In each list the number of $1$s is the order of the centre and the other numbers
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $f : G \to H$ be a homomorphism of groups, not necessarily finite.
 
 (a) Suppose $G$ is a $p$-group. Must $H$ be a $p$-group? Must $f(G)$ be one?
@@ -451,7 +457,7 @@ Use the element-wise definition [[grp.pgroups.p-group]] throughout, so that noth
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $N$ be a normal subgroup of a group $G$.
 
 (a) Show that $G$ is a $p$-group if and only if $N$ and $G/N$ are both $p$-groups. Do not assume that $G$ is finite.
@@ -473,7 +479,7 @@ Use the element-wise definition [[grp.pgroups.p-group]] throughout, so that noth
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** (a) Show that a group of order $p^n$ with $n \ge 2$ is not simple.
 (b) Find all finite simple groups whose order is a power of a prime.
 (c) Show that the order of a finite non-abelian simple group is divisible by at least two distinct primes.
@@ -495,7 +501,7 @@ A group is simple when it is not trivial and its only normal subgroups are $\lbr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.07 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.07 form=prove marking=judged level=1 check=attacked -->
 **Exercise 7.** A group of order $p^n$ acts on a finite set $X$ whose number of elements is not divisible by $p$. Prove that some point of $X$ is fixed by every element of the group. Then show that the hypothesis on $|X|$ cannot be dropped.
 
 <details>
@@ -511,7 +517,7 @@ The hypothesis is needed: $C_p$ acting on itself by left multiplication has $p$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.08 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.08 form=prove marking=judged level=3 check=attacked -->
 **Exercise 8.** Let $V$ be a vector space of dimension $d \ge 1$ over $\mathbb{F}_p$, and let $P$ be a finite $p$-group of invertible linear maps of $V$, under composition.
 
 (a) Show that some non-zero vector of $V$ is fixed by every element of $P$.
@@ -534,11 +540,11 @@ For the deduction, let $P \le GL_d(\mathbb{F}_p)$ be a $p$-subgroup, acting on c
 
 **Techniques.** [[tech.count-fixed-points-mod-p]], [[tech.stabilise-a-flag]].
 
-**Where else.** The group of upper unitriangular matrices has order $p^{d(d-1)/2}$, the largest power of $p$ dividing $|GL_d(\mathbb{F}_p)|$, so (b) says it is a Sylow $p$-subgroup and every $p$-subgroup lies in a conjugate of it ([[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]]). A finite $p$-group acting on a finite $p$-group by automorphisms is [[x.grp.pgroups.centre.09]].
+**Where else.** The group of upper unitriangular matrices has order $p^{d(d-1)/2}$, the largest power of $p$ dividing $|GL_d(\mathbb{F}_p)|$, so it is a Sylow $p$-subgroup, and (b) says every $p$-subgroup lies in a conjugate of it ([[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]]). A finite $p$-group acting on a finite $p$-group by automorphisms is [[x.grp.pgroups.centre.09]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $P$ be a finite $p$-group and let $N$ be a non-trivial finite $p$-group. Suppose $P$ acts on $N$ so that each element of $P$ acts as an automorphism of $N$.
 
 (a) Show that some element of $N$ other than $e$ is fixed by every element of $P$.
@@ -560,7 +566,7 @@ For the deduction, let $P \le GL_d(\mathbb{F}_p)$ be a $p$-subgroup, acting on c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.10 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.10 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 10.** The following argument claims that every non-trivial finite group has non-trivial centre. Exactly one step is wrong. Which, and why?
 
 > Let $G$ be a finite group with $|G| > 1$, and let $x_1, \dots, x_m$ be representatives of the conjugacy classes with more than one element.
@@ -586,7 +592,7 @@ When $|G|$ is a power of $p$, every divisor of $|G|$ greater than $1$ is divisib
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.11 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.11 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 11.** Let $G$ be a group of order $p^n$ with $n \ge 1$. The lines below, in the right order, prove that $|Z(G)| \ge p$. Two lines do not belong. Give the order, and name the two lines.
 
 - **A.** Those fixed points are the elements $x$ with $g x g^{-1} = x$ for every $g \in G$, that is, the elements of $Z(G)$.
@@ -610,7 +616,7 @@ C sets up the action. E needs an action to speak of and introduces "the fixed po
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.12 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.12 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 12.** Supply the missing step in this proof that a non-central class of a group of order $p^n$ has at most $p^{n-2}$ elements.
 
 > Let $x \notin Z(G)$. The centraliser $C_G(x)$ is a subgroup containing $Z(G)$, and $\underline{\qquad\qquad}$. Both orders are powers of $p$ and $|Z(G)|$ divides $|C_G(x)|$, so $|C_G(x)| \ge p\,|Z(G)| \ge p^2$, using $|Z(G)| \ge p$. Hence the class of $x$ has $p^n / |C_G(x)| \le p^{n-2}$ elements.
@@ -628,7 +634,7 @@ Without this step the inequality $|C_G(x)| \ge p\,|Z(G)|$ has no warrant: a subg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.13 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.13 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 13.** For which $m$ with $0 \le m \le 4$ is there a group of order $p^4$ whose centre has order $p^m$? For each such $m$ give a group, for $p = 2$ and for odd $p$; for each other $m$ show that there is none.
 
 <details>
@@ -648,13 +654,13 @@ Without this step the inequality $|C_G(x)| \ge p\,|Z(G)|$ has no warrant: a subg
 
 For $p = 2$ this construction fails: $J^2 = I + N^2 \ne I$, so $J$ has order $4$ and the group has order $32$. That is one of the places where $p = 2$ behaves differently.
 
-**Techniques.** [[tech.build-a-semidirect-product]].
+**Techniques.** [[tech.build-a-semidirect-product]], [[tech.expand-one-plus-nilpotent-binomially]].
 
-**Where else.** For order $16$ all fourteen groups, with their centres, are listed in [[lesson.grp.pgroups.order-16-outline]]; $D_8$ reappears among the groups with a cyclic subgroup of index $p$ in [[grp.pgroups.cyclic-maximal-subgroup]]. Raising $I + N$ to the power $p$ by the binomial theorem is [[tech.expand-one-plus-nilpotent-binomially]].
+**Where else.** For order $16$ all fourteen groups, with their centres, are listed in [[lesson.grp.pgroups.order-16-outline]]; $D_8$ reappears among the groups with a cyclic subgroup of index $p$ in [[grp.pgroups.cyclic-maximal-subgroup]]. Raising $I + N$ to a power by the binomial theorem also finds the orders of unitriangular matrices in [[grp.sylow.sylow-of-gl]] and of units congruent to $1$ in [[grp.homs.aut-of-cyclic]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.14 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.14 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Let $G$ be a non-abelian group of order $p^3$. Find the order of $Z(G)$, the sizes of the non-central classes, and the number of conjugacy classes. Check your answer against $D_4$ and $Q_8$, and check that it satisfies the congruence for the number of classes.
 
 <details>
@@ -662,7 +668,7 @@ For $p = 2$ this construction fails: $J^2 = I + N^2 \ne I$, so $J$ has order $4$
 
 **Answer.** $|Z(G)| = p$; every non-central class has $p$ elements; there are $p^2 + p - 1$ classes.
 
-$|Z(G)|$ is a power of $p$; it is not $1$ by [[grp.pgroups.centre-nontrivial]], not $p^3$ since $G$ is not abelian, and not $p^2$ by [[grp.pgroups.centre-index-at-least-p-squared]]. So it is $p$. A non-central class has size $p^k$ with $1 \le k \le 3 - 2 = 1$ by [[grp.pgroups.class-sizes-powers-of-p]], so every non-central class has $p$ elements. There are $p$ central classes and $(p^3 - p)/p = p^2 - 1$ others, so $p^2 + p - 1$ in all.
+$|Z(G)|$ is a power of $p$; it is not $1$ by [[grp.pgroups.centre-nontrivial]], not $p^3$ since $G$ is not abelian, and not $p^2$: then $G/Z(G)$ would have order $p$, so it would be cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So it is $p$. A non-central class has size $p^k$ with $1 \le k \le 3 - 2 = 1$ by [[grp.pgroups.class-sizes-powers-of-p]], so every non-central class has $p$ elements. There are $p$ central classes and $(p^3 - p)/p = p^2 - 1$ others, so $p^2 + p - 1$ in all.
 
 For $p = 2$ this gives centre of order $2$ and $5$ classes, as for $D_4$ (the pair) and $Q_8$ (Exercise 1). Modulo $p - 1$, $p^2 + p - 1 \equiv 1 + 1 - 1 = 1$, as [[grp.pgroups.class-number-congruence]] requires. The script checks the answer on the two non-abelian groups of order $27$ and of order $125$ as well.
 
@@ -672,7 +678,7 @@ For $p = 2$ this gives centre of order $2$ and $5$ classes, as for $D_4$ (the pa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.15 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.15 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 15.** True or false? Give a proof or a witness.
 
 (a) In a group of order $p^n$ with $n \ge 1$, the number of central elements of order $p$ is congruent to $-1$ modulo $p$.
@@ -695,7 +701,7 @@ Part (a) is not a case of (b): (a) counts only the central elements of order $p$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.16 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.16 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 16.** An action of a group on a set is *faithful* if only the identity fixes every point.
 
 (a) Show that a non-trivial finite $p$-group has no faithful action on a set with fewer than $p$ elements.
@@ -714,13 +720,13 @@ Part (a) is not a case of (b): (a) counts only the central elements of order $p$
 
 For $p = 2$ the two bounds of (b), $2p$ and $p^2$, are both $4$.
 
-**Techniques.** [[tech.orbit-sizes-divide-the-order]].
+**Techniques.** [[tech.orbit-sizes-divide-the-order]], [[tech.compare-the-order-with-n-factorial]].
 
-**Where else.** The cyclic group $C_{p^2}$ needs $p^2$ points, more than $2p$ when $p \ge 3$: a permutation of order $p^2$ has a cycle of length $p^2$, because its order is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). Comparing a group order with a factorial, as in the second proof of (b), is the habit recorded in [[tech.compare-the-order-with-n-factorial]].
+**Where else.** The cyclic group $C_{p^2}$ needs $p^2$ points, more than $2p$ when $p \ge 3$: a permutation of order $p^2$ has a cycle of length $p^2$, because its order is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). Comparing a group order with a factorial, as in the second proof of (b), is how [[grp.actions.n-factorial]] and [[grp.sylow.no-simple-below-60]] find non-trivial kernels.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.centre.17 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.centre.17 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 17.** For a finite group $G$, let $\mathrm{cp}(G)$ be the proportion of ordered pairs $(x, y) \in G \times G$ with $xy = yx$.
 
 (a) Compute $\mathrm{cp}(G)$ for $D_4$, $Q_8$, $D_8$, $C_2 \times D_4$, $H_3$ and $S_3$.
@@ -753,11 +759,11 @@ $$\mathrm{cp}(G) = \frac{k(G)}{|G|} .$$
 
 ## Techniques in this lesson
 
-**[[tech.class-equation]]: write $|G|$ as $|Z(G)|$ plus the non-central class sizes, and use what is known about those sizes.** It is proposed in this cluster's `proposals.yaml`, since the registry has no entry for it. Used here in Proof A of the centre theorem (reduction modulo $p$), in Proof B of the criterion (a prime $q$ dividing every non-central class size), in the theorem on the number of classes (reduction modulo $p - 1$, and a bound), and in Exercises 2, 10, 14 and 17. Where else: [[grp.pgroups.normal-meets-centre]], where the equation is restricted to a normal subgroup; [[grp.actions.cauchy]], one of whose proofs is Proof B here.
+**[[tech.class-equation]]: write $|G|$ as $|Z(G)|$ plus the non-central class sizes, and use what is known about those sizes.** It is proposed in this cluster's `proposals.yaml`, since the registry has no entry for it. Used here in Proof A of the centre theorem (reduction modulo $p$), in Proof B of the criterion (a prime $q$ dividing every non-central class size), in the theorem on the number of classes (reduction modulo $p - 1$, and a bound), and in Exercises 2, 10, 14 and 17. Where else: [[grp.pgroups.normal-meets-centre]], where the equation is restricted to a normal subgroup; [[grp.actions.cauchy]], one of whose standard proofs runs along the same lines as Proof B of the criterion.
 
 **[[tech.act-by-conjugation-on-elements]]: let the group act on itself by conjugation.** The orbits are the classes, the stabilisers are the centralisers, the fixed points are the central elements. Used here in both proofs of the centre theorem and in Exercise 11. Where else: [[grp.actions.class-equation]]; [[grp.pgroups.centraliser-sandwich]].
 
-**[[tech.count-fixed-points-mod-p]]: a $p$-group has as many fixed points as points, modulo $p$.** Used here in Proof B of the centre theorem and in Exercises 7, 8, 9, 11 and 15. Where else: [[grp.sylow.counting]]; [[grp.pgroups.normalisers-grow]]; [[grp.pgroups.counting-subgroups]].
+**[[tech.count-fixed-points-mod-p]]: a finite $p$-group acting on a finite set has as many fixed points as points, modulo $p$.** Used here in Proof B of the centre theorem and in Exercises 7, 8, 9, 11 and 15. Where else: [[grp.sylow.counting]]; [[grp.pgroups.normalisers-grow]]; [[grp.pgroups.counting-subgroups]].
 
 **[[tech.rule-out-cyclic-central-quotient]]: a central quotient that is cyclic forces commutativity.** Used here in Proof A of the index theorem and in Exercise 14. Where else: [[grp.pgroups.order-p-squared]]; [[grp.pgroups.non-abelian-order-p-cubed-shape]].
 
@@ -773,7 +779,11 @@ $$\mathrm{cp}(G) = \frac{k(G)}{|G|} .$$
 
 **[[tech.stabilise-a-flag]].** Used in Exercise 8(b): the basis built there is a chain of subspaces fixed by $P$, with $P$ acting as the identity on each quotient. Where else: [[grp.sylow.sylow-of-gl]].
 
-**[[tech.build-a-semidirect-product]].** Used in Exercise 13 to build a group of order $p^4$ with centre of order $p$ for odd $p$. Where else: [[grp.pgroups.order-p-cubed]].
+**[[tech.build-a-semidirect-product]].** Used in Exercise 13 to build a group of order $p^4$ with centre of order $p$ for odd $p$, and in the false statement on infinite $p$-groups. Where else: [[grp.pgroups.order-p-cubed]].
+
+**[[tech.expand-one-plus-nilpotent-binomially]].** Used in Exercise 13: $J = I + N$ with $N^3 = 0$ has $J^p = I + pN + \binom{p}{2} N^2$, which is $I$ for odd $p$ and not for $p = 2$. Where else: [[grp.sylow.sylow-of-gl]]; [[grp.homs.aut-of-cyclic]].
+
+**[[tech.compare-the-order-with-n-factorial]].** Used in the second proof of Exercise 16(b): a faithful action on $m$ points embeds the group in $S_m$, so $p^2$ must divide $m!$. Where else: [[grp.actions.n-factorial]]; [[grp.sylow.no-simple-below-60]].
 
 **[[tech.build-a-set-to-act-on]].** Used in Exercise 15(b): the $p$-tuples with product $e$. Where else: [[grp.actions.cauchy]].
 
@@ -793,6 +803,18 @@ Exercises 1, 4, 6 and 12 use none of these techniques; each says so in its solut
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs or solutions. No unit is marked `attacked`, and no objection has been raised or answered.
+**Attack, round 1 (2026-12-04).** A second agent re-derived every unit of the lesson, with its own computer checks of the groups, centres, class equations and constructions, and found no false theorem, proof or answer. Every unit is marked `attacked`. It raised 11 objections; all are fixed, none is open or disputed.
 
-**Script.** `checks/centre.py` builds the groups as sets closed under a multiplication rule and asserts the concrete claims of the units marked `script`: the classes and centre of $D_4$ and the class equation of $H_3$ in the pair; the conjugation formula, the classes and the class number $p^2 + p - 1$ of $H_p$ for $p = 3, 5$; the class equation and centre of $C_2 \times D_4$; the centre of the unitriangular group for $(n, p) = (3, 2), (3, 3), (4, 2), (4, 3), (5, 2)$; the centres and class sizes of $S_3$ and $A_4$; the witnesses to the false statements about prime power class sizes, the order of the centre and the central quotient of $D_4$; and the answers to Exercises 1, 2, 3, 10, 13, 14, 15, 16 and 17. For Exercise 13 it checks the group built from $J$ for $p = 3, 5$, and that for $p = 2$ the same construction has order $32$. For Exercise 14 it checks $D_4$, $Q_8$ and the two non-abelian groups of order $27$ and of order $125$. It also asserts instances that do not earn the mark `script`: the bound and congruence for the number of classes on seven groups, and, for the infinite wreath product, the same construction with $A$ finite (where the centre is the constant functions) and the two products computed in the false statement.
+1. `x.grp.pgroups.centre.02`, error: the "Where else" called the divisibility test the only general test for groups that are not $p$-groups; $|Z(G)|$ divides $|G|$ and each class size divides $|G|/|Z(G)|$ as well, and $6 = 1 + 1 + 2 + 2$ and $6 = 1 + 1 + 1 + 3$ pass the first and fail the second. Fixed: the general tests are now listed (with the index of the centre never prime), and the claim that a list can pass them and not occur has a witness, $12 = 1 + 1 + 2 + 2 + 2 + 2 + 2$; the script asserts both order-6 lists fail, that the order-12 list passes, and that none of the five groups of order $12$ has it.
+2. `grp.pgroups.p-group-iff-prime-power-order`, unclear: the remark said the harder direction needs an element whose order is not a power of $p$, which Proof B does not produce. Fixed: the remark now names both routes, an element of order $q$ (Proof A) or counting (Proof B).
+3. `x.grp.pgroups.centre.01`, gap: in (b) the classes of reflections were found only by conjugating with powers of $r$, and the Techniques line claimed a centraliser check in (b). Fixed: all four conjugation rules (by $r$ and by $s$, on rotations and on reflections) are given, with why closure under the generators suffices; the Techniques line now says the centraliser check is in (a); the script asserts the four rules.
+4. `grp.pgroups.pair-dihedral-and-heisenberg`, nit: Case 1 used two of the four conjugation rules to claim whole classes, and Case 2 derived the count $27$ from the multiplication rule. Fixed: Case 1 gives all four rules and the generator argument; Case 2 counts the free entries; the script asserts the rules and the multiplication on all of $H_3$.
+5. `grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample` (comparison), nit: the generalised Proof A uses Cauchy's theorem for one prime, not for each prime outside $\pi$. Fixed.
+6. Techniques section, `tech.class-equation`, unclear: Proof B of the criterion is not a proof of Cauchy's theorem. Fixed: it now says a standard proof of Cauchy's theorem runs along the same lines.
+7. `grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation` (Idea) and the Techniques entry `tech.count-fixed-points-mod-p`, nit: finiteness dropped from the congruence. Fixed in both places.
+8. `x.grp.pgroups.centre.08` ("Where else"), nit: the Sylow property follows from the order count, not from (b). Fixed.
+9. `x.grp.pgroups.centre.13`, `.16`, `.14` (technique tags), nit: Exercise 13 makes the move `tech.expand-one-plus-nilpotent-binomially` and Exercise 16 the move `tech.compare-the-order-with-n-factorial` without tagging them; Exercise 14 was tagged `tech.rule-out-cyclic-central-quotient` but only cited the index theorem. Fixed: the two tags are added, to the front matter and to the Techniques section with other places; Exercise 14 now makes the move itself ($|Z(G)| = p^2$ would make $G/Z(G)$ cyclic of order $p$).
+10. Front matter `assumes` and *Uses.* lines, nit: several omissions and misattributions. Fixed: Proof B of the centre theorem now uses the criterion; the class-number proof uses the class equation; `grp.cosets.normal-subgroup`, `grp.products.semidirect-product` and `grp.actions.stabilisers-conjugate` are added to `assumes`; the reasons for the fixed-point congruence (now with Exercise 15(b)), for the centre (Proof A of the index theorem needs it normal) and for quotient groups (Proof A of the index theorem and Exercise 8, not Exercise 4) are corrected.
+11. Front matter against Check record, nit: `attack` recorded a finished attack with no objections while the record said none had been made. Fixed by this round: `attack` now records 11 objections, 0 open.
+
+**Script.** `checks/centre.py` builds the groups as sets closed under a multiplication rule and asserts the concrete claims of the units marked `script`: the classes and centre of $D_4$ and the class equation of $H_3$ in the pair; the conjugation formula, the classes and the class number $p^2 + p - 1$ of $H_p$ for $p = 3, 5$; the class equation and centre of $C_2 \times D_4$; the centre of the unitriangular group for $(n, p) = (3, 2), (3, 3), (4, 2), (4, 3), (5, 2)$; the centres and class sizes of $S_3$ and $A_4$; the witnesses to the false statements about prime power class sizes, the order of the centre and the central quotient of $D_4$; the conjugation rules of $D_4$ and $D_8$ and the multiplication of $H_3$; and the answers to Exercises 1, 2, 3, 10, 13, 14, 15, 16 and 17, including for Exercise 2 the general tests on the order-6 lists and the order-12 witness, checked against the class equations of $C_{12}$, $C_2 \times C_6$, $A_4$, $D_6$ and the dicyclic group of order $12$ (that these are all the groups of order $12$ is cited, not checked). For Exercise 13 it checks the group built from $J$ for $p = 3, 5$, and that for $p = 2$ the same construction has order $32$. For Exercise 14 it checks $D_4$, $Q_8$ and the two non-abelian groups of order $27$ and of order $125$. It also asserts instances that do not earn the mark `script`: the bound and congruence for the number of classes on seven groups, and, for the infinite wreath product, the same construction with $A$ finite (where the centre is the constant functions) and the two products computed in the false statement.

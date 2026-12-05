@@ -579,7 +579,7 @@ done("grp.order.false-monotone-bijection-is-isomorphism")
 
 # --- grp.order.isomorphism-invariants, the anti-isomorphism forms (instances only) ---
 # For every poset P on at most 4 points and an anti-isomorphism f: P -> Q (Q the dual of
-# P relabelled by a permutation), each of statements 1-6 in the form the lesson states.
+# P relabelled by a permutation), each of statements 1'-6' (the anti-isomorphism list).
 def check_anti(n, leqP, perm):
     P = range(n)
     f = lambda x: perm[x]
@@ -588,23 +588,23 @@ def check_anti(n, leqP, perm):
     assert is_partial_order(P, leqQ) and reversing(P, leqP, leqQ, f)
     assert all(leqP(x, y) == leqQ(f(y), f(x)) for x in P for y in P)
     ltP, ltQ = (lambda x, y: lt(leqP, x, y)), (lambda x, y: lt(leqQ, x, y))
-    for x in P:  # statement 2
+    for x in P:  # statement 2'
         maxP, minP = not any(ltP(x, z) for z in P), not any(ltP(z, x) for z in P)
         maxQ, minQ = not any(ltQ(f(x), w) for w in P), not any(ltQ(w, f(x)) for w in P)
         grP, lsP = all(leqP(z, x) for z in P), all(leqP(x, z) for z in P)
         grQ, lsQ = all(leqQ(w, f(x)) for w in P), all(leqQ(f(x), w) for w in P)
         assert (maxP, minP, grP, lsP) == (minQ, maxQ, lsQ, grQ)
-        # statement 5: down-set to up-set and back
+        # statement 5': down-set to up-set and back
         assert {f(z) for z in P if leqP(z, x)} == {w for w in P if leqQ(f(x), w)}
         assert {f(z) for z in P if leqP(x, z)} == {w for w in P if leqQ(w, f(x))}
     cP, cQ = covers(P, leqP), covers(P, leqQ)
     for x in P:
         for y in P:
-            assert ((x, y) in cP) == ((f(y), f(x)) in cQ)  # statement 3
+            assert ((x, y) in cP) == ((f(y), f(x)) in cQ)  # statement 3'
             I = [z for z in P if leqP(x, z) and leqP(z, y)]
             assert {f(z) for z in I} == {w for w in P if leqQ(f(y), w) and leqQ(w, f(x))}
             assert reversing(I, leqP, leqQ, f) and all(leqP(a, b) == leqQ(f(b), f(a)) for a in I for b in I)
-    for k in range(n + 1):  # statements 1 and 4
+    for k in range(n + 1):  # statements 1' and 4'
         for S in combinations(P, k):
             fS = [f(s) for s in S]
             for u in P:
@@ -619,7 +619,7 @@ def check_anti(n, leqP, perm):
             antiP = all(a == b or not (leqP(a, b) or leqP(b, a)) for a in S for b in S)
             assert chainP == all(leqQ(a, b) or leqQ(b, a) for a in fS for b in fS)
             assert antiP == all(a == b or not (leqQ(a, b) or leqQ(b, a)) for a in fS for b in fS)
-    # statement 6: counts
+    # statement 6': counts
     count = lambda pred: sum(1 for x in P if pred(x))
     assert sum(ltP(x, y) for x in P for y in P) == sum(ltQ(w, v) for w in P for v in P)
     assert len(cP) == len(cQ)
@@ -825,6 +825,10 @@ IV = interval_above(S4, VS4)
 assert len(subgroups(S4)) == 30 and len(IV) == 6 and sorted(len(H) for H in IV) == [4, 8, 8, 8, 12, 24]
 QS, _ = quotient(S4, VS4)
 assert not abelian(QS) and QS["n"] == 6 and sub_isomorphic(QS, S3)
+# (c) as an instance of the second isomorphism theorem: H the stabiliser of 4 (point 3 here)
+HS4 = frozenset(i for p, i in S4["idx"].items() if p[3] == 3)
+assert len(HS4) == 6 and HS4 & VS4 == frozenset([S4["e"]])
+assert len({mul(S4, h, v) for h in HS4 for v in VS4}) == 24
 assert isomorphic(IV, sub, subgroups(S3), sub) and middle_antichain(S3) == 4
 minus1 = Q8["idx"][(2, 0)]
 Zq = frozenset([Q8["e"], minus1])

@@ -28,7 +28,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 02-equivalence-and-partition.md | 19 | 21 | 0 | 0 | two rounds, all answered |
 | 03-well-defined-map.md | 20 | 22 | 0 | 0 | two rounds, all answered |
 | 04-poset.md | 17 | 37 | 0 | 0 | three rounds, all answered |
-| 05-order-isomorphism.md | 17 | 14 | 0 | 0 | two rounds, all answered |
+| 05-order-isomorphism.md | 17 | 16 | 0 | 0 | three rounds, all answered |
 | 06-chains-and-antichains.md | 18 | 14 | 0 | 0 | two rounds, all answered |
 | 07-zorn.md | 16 | 0 | 0 | 0 | written; first attack running |
 | 08-zorn-equivalents.md | not written | | | | |

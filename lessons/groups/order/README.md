@@ -26,7 +26,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 |---|---|---|---|---|---|
 | 01-sets-families-multisets.md | 21 | 32 | 0 | 0 | two rounds, all answered |
 | 02-equivalence-and-partition.md | 19 | 21 | 0 | 0 | two rounds, all answered |
-| 03-well-defined-map.md | 20 | 17 | 0 | 0 | first attack answered; second attack running |
+| 03-well-defined-map.md | 20 | 22 | 0 | 0 | two rounds, all answered |
 | 04-poset.md | 17 | 26 | 0 | 0 | first attack answered; second attack running |
 | 05-order-isomorphism.md | not written | | | | |
 | 06-chains-and-antichains.md | not written | | | | |

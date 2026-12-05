@@ -141,7 +141,7 @@ In both cases the conjugators form a coset $\sigma C$, where $C$ is the centrali
 - $x$ *commutes with an odd permutation* if $t x = x t$ for some odd $t \in S_n$; that is, $C_{S_n}(x) \not\le A_n$.
 - Let $K$ be a conjugacy class of $S_n$. Its elements all have the same sign, because $\operatorname{sgn}(g x g^{-1}) = \operatorname{sgn}(g)\operatorname{sgn}(x)\operatorname{sgn}(g)^{-1} = \operatorname{sgn}(x)$ ([[grp.permutations.sign]]). So either $K \subseteq A_n$ or $K$ contains no even permutation; $K \subseteq A_n$ as soon as $K$ contains one even permutation. If $K \subseteq A_n$, the $A_n$-class of each $x \in K$ lies inside $K$, since an element of $A_n$ is an element of $S_n$; so $K$ is a disjoint union of $A_n$-classes. $K$ *splits in $A_n$* if it is the union of more than one $A_n$-class.
 
-<!-- unit: kind=theorem id=grp.permutations.conjugators-of-one-parity check=script -->
+<!-- unit: kind=theorem id=grp.permutations.conjugators-of-one-parity check=none -->
 **Theorem (the parities of the conjugators).** Let $n \ge 2$ and $x \in S_n$.
 
 1. Being conjugate by an even permutation is an equivalence relation on $S_n$. On $A_n$ its classes are the $A_n$-classes.
@@ -149,10 +149,10 @@ In both cases the conjugators form a coset $\sigma C$, where $C$ is the centrali
 3. Let $y = \sigma x \sigma^{-1}$ with $\sigma \in S_n$. If some odd permutation commutes with $x$, then $y$ is conjugate to $x$ both by an even and by an odd permutation. If no odd permutation commutes with $x$, then every permutation carrying $x$ to $y$ has the sign of $\sigma$.
 4. $x$ is conjugate to itself by an odd permutation exactly when $x$ commutes with an odd permutation. So the relation "conjugate by an odd permutation" is symmetric, but in general neither reflexive nor transitive: in $S_3$, $(1\,2\,3)$ is carried to $(1\,3\,2)$ by the odd $(2\,3)$ and back by the same $(2\,3)$, but no odd permutation carries $(1\,2\,3)$ to itself.
 
-<!-- unit: kind=theorem id=grp.permutations.at-most-two-classes check=script -->
+<!-- unit: kind=theorem id=grp.permutations.at-most-two-classes check=none -->
 **Theorem (at most two pieces).** Let $n \ge 1$ and let $K$ be a conjugacy class of $S_n$ contained in $A_n$. Then $K$ is the union of at most two $A_n$-classes.
 
-<!-- unit: kind=theorem id=grp.permutations.splitting-by-centraliser check=script -->
+<!-- unit: kind=theorem id=grp.permutations.splitting-by-centraliser check=none -->
 **Theorem (the splitting criterion).** Let $n \ge 2$, let $x \in A_n$, and let $K$ be the $S_n$-class of $x$, so that $K \subseteq A_n$.
 
 1. If some odd permutation commutes with $x$, then $K$ is a single $A_n$-class: the $A_n$-class of $x$ is its $S_n$-class.
@@ -162,7 +162,7 @@ In both cases the conjugators form a coset $\sigma C$, where $C$ is the centrali
 
 The hypothesis $n \ge 2$ is used only to have an odd permutation; for $n = 1$, $A_1 = S_1$ and nothing splits.
 
-<!-- unit: kind=theorem id=grp.permutations.class-splitting-in-an check=script -->
+<!-- unit: kind=theorem id=grp.permutations.class-splitting-in-an check=none -->
 **Theorem (splitting is read off the cycle type).** Let $n \ge 2$ and $x \in A_n$. List the cycle type of $x$ with fixed points as parts equal to $1$, so that the parts add up to $n$. The $S_n$-class of $x$ splits into two $A_n$-classes if and only if the parts are all odd and pairwise distinct. In that case, with parts $k_1, \dots, k_m$, each of the two $A_n$-classes has $n! / (2 k_1 k_2 \cdots k_m)$ elements.
 
 When the class does not split, an odd permutation commuting with $x$ can be written down:
@@ -187,12 +187,12 @@ Let $x = (1\,2\,3\,4\,5)$. Then $x$ is conjugate in $A_5$ to $x^{-1} = x^4$, and
 - $A_6$: type $1^6$: $1$; $2,2,1,1$: $45$; $3,1,1,1$: $40$; $3,3$: $40$; $4,2$: $90$; $5,1$: $72 + 72$. Seven classes: $360 = 1 + 45 + 40 + 40 + 90 + 72 + 72$.
 - $A_7$: type $1^7$: $1$; $2,2,1,1,1$: $105$; $3,1^4$: $70$; $3,2,2$: $210$; $3,3,1$: $280$; $4,2,1$: $630$; $5,1,1$: $504$; $7$: $360 + 360$. Nine classes: $2520 = 1 + 105 + 70 + 210 + 280 + 630 + 504 + 360 + 360$.
 
-<!-- unit: kind=theorem id=grp.permutations.number-of-classes-of-an check=script -->
+<!-- unit: kind=theorem id=grp.permutations.number-of-classes-of-an check=none -->
 **Theorem (the number of classes of $A_n$).** Let $n \ge 2$. Let $e(n)$ be the number of partitions of $n$ with an even number of even parts, and $d(n)$ the number of partitions of $n$ into odd parts that are pairwise distinct. Then $A_n$ has exactly $e(n) + d(n)$ conjugacy classes. For $n = 2, 3, \dots, 8$:
 
 $$e(n) = 1, 2, 3, 4, 6, 8, 12; \qquad d(n) = 0, 1, 1, 1, 1, 1, 2; \qquad e(n) + d(n) = 1, 3, 4, 5, 7, 9, 14 .$$
 
-<!-- unit: kind=theorem id=grp.permutations.conjugate-to-inverse-in-an check=script -->
+<!-- unit: kind=theorem id=grp.permutations.conjugate-to-inverse-in-an check=none -->
 **Theorem (conjugate to the inverse in $A_n$).** Let $n \ge 2$ and $x \in A_n$.
 
 1. If the parts of the cycle type of $x$, fixed points included, are not all odd and pairwise distinct, then $x$ is conjugate to $x^{-1}$ in $A_n$.
@@ -243,7 +243,7 @@ $$(g t g^{-1})(g x g^{-1}) = g\,t x\,g^{-1} = g\,x t\,g^{-1} = (g x g^{-1})(g t 
 
 - *$K = [x] \cup [x']$.* Let $y = \sigma x \sigma^{-1} \in K$. If $\sigma$ is even, $y \in [x]$. If $\sigma$ is odd, $\sigma t^{-1}$ is even and $(\sigma t^{-1}) x' (\sigma t^{-1})^{-1} = \sigma t^{-1} t x t^{-1} t \sigma^{-1} = y$, so $y \in [x']$.
 - *$[x] \ne [x']$.* If $x' = g x g^{-1}$ with $g$ even, then $t x t^{-1} = g x g^{-1}$ gives $(g^{-1} t) x (g^{-1} t)^{-1} = x$, so $g^{-1} t$ commutes with $x$; it is odd, a contradiction. Distinct classes are disjoint, so $K$ is the union of exactly two $A_n$-classes.
-- *Conjugation by $t$ exchanges them.* If $y = g x g^{-1}$ with $g$ even, then $t y t^{-1} = (t g t^{-1}) x' (t g t^{-1})^{-1}$ with $t g t^{-1}$ even, so conjugation by $t$ carries $[x]$ into $[x']$. In the same way it carries $[x']$ into $[t x' t^{-1}] = [t^2 x t^{-2}] = [x]$, the last because $t^2$ is even. The map $y \mapsto t y t^{-1}$ is injective, so $|[x]| \le |[x']| \le |[x]|$; the two classes have the same size, which is therefore $|K|/2$, and each is carried onto the other.
+- *Conjugation by $t$ exchanges them.* If $y = g x g^{-1}$ with $g$ even, then $t y t^{-1} = (t g t^{-1}) x' (t g t^{-1})^{-1}$ with $t g t^{-1}$ even, so conjugation by $t$ carries $[x]$ into $[x']$. The same argument with the odd permutation $t^{-1}$ in place of $t$ and $x'$ in place of $x$ shows that conjugation by $t^{-1}$ carries $[x']$ into $[t^{-1} x' t] = [x]$. The two maps are inverse to each other, so conjugation by $t$ is a bijection from $[x]$ onto $[x']$. The two classes therefore have the same size, which is $|K|/2$ since they partition $K$. Conjugation by $t$ also carries $[x']$ onto $[x]$: its inverse, conjugation by $t^{-1}$, carries $[x]$ onto $[x']$ by the argument just given with $t^{-1}$ in place of $t$.
 
 *Part 4.* By [[grp.cosets.class-size-is-index]] and [[grp.cosets.lagrange]], $|K| = n!/|C_{S_n}(x)|$ and $|[x]| = (n!/2)/|C_{A_n}(x)|$. In case 1, $|[x]| = |K|$ gives $|C_{A_n}(x)| = |C_{S_n}(x)|/2$. In case 2, $|[x]| = |K|/2$ gives $|C_{A_n}(x)| = |C_{S_n}(x)|$, and as $C_{A_n}(x) = C_{S_n}(x) \cap A_n$ is contained in $C_{S_n}(x)$, the two are equal. $\blacksquare$
 
@@ -270,7 +270,7 @@ For the last sentence of part 2: for an odd $t$, conjugation by $t$ carries each
 *Uses.* [[grp.permutations.subgroup-half-even]], [[grp.permutations.alternating-group]], [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].
 *Packaging.* Direct: a count, then an inclusion between sets of the same size.
 
-**Comparing the two proofs.** Proof A works with elements: it repairs a conjugator of the wrong parity by multiplying it by an odd element of the centraliser, and when no such element exists it builds one from a supposed even conjugator, which is impossible. It never counts, so it would work for infinite groups with a homomorphism onto a group of order $2$, and it gives the exchange by $t$ directly. Proof B works with sizes: the conjugation action of $S_n$ on $K$ is restricted to $A_n$, and the orbit of $x$ shrinks by the factor $[C : C \cap A_n]$, which is $1$ or $2$. It is shorter, it gives the sizes and the centraliser orders at once, but for the exchange by an odd $t$ it borrows Proof A's step. The two proofs have different ideas. Proof B generalises: for a normal subgroup $H$ of any finite index, the same comparison shows that a class of $G$ inside $H$ breaks into $[G : H\,C_G(x)]$ classes of $H$ of equal size (Exercise 17). The proof of [[grp.permutations.at-most-two-classes]] is a third, shorter argument for the bound alone, with the idea of part 2 of the theorem on parities.
+**Comparing the two proofs.** Proof A works with elements: it repairs a conjugator of the wrong parity by multiplying it by an odd element of the centraliser, and when no such element exists it builds one from a supposed even conjugator, which is impossible. Apart from part 4, which turns sizes into centraliser orders, it never counts, so parts 1 to 3 would go through for any group with a subgroup of index $2$ in place of $A_n$ (Exercise 14), and it gives the exchange by $t$ directly. Proof B works with sizes: the conjugation action of $S_n$ on $K$ is restricted to $A_n$, and the orbit of $x$ shrinks by the factor $[C : C \cap A_n]$, which is $1$ or $2$. It is shorter, it gives the sizes and the centraliser orders at once, but for the exchange by an odd $t$ it borrows Proof A's step. The two proofs have different ideas. Proof B generalises: for a normal subgroup $H$ of any finite index, the same comparison shows that a class of $G$ inside $H$ breaks into $[G : H\,C_G(x)]$ classes of $H$ of equal size (Exercise 17). The proof of [[grp.permutations.at-most-two-classes]] is a third, shorter argument for the bound alone, with the idea of part 2 of the theorem on parities.
 
 <!-- unit: kind=proof id=grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count of=grp.permutations.class-splitting-in-an check=none -->
 **Proof of the cycle-type criterion.**
@@ -583,7 +583,7 @@ By [[grp.permutations.number-of-classes-of-an]] the number is $e(n) + d(n)$. For
 
 (d) The type $3, 5$ has distinct odd parts, so the centraliser $\langle (1\,2\,3) \rangle \times \langle (4\,5\,6\,7\,8) \rangle$ of order $15$ is even. One conjugator to the inverse reverses each cycle: it fixes $1$ and $4$ and swaps $2 \leftrightarrow 3$, $5 \leftrightarrow 8$, $6 \leftrightarrow 7$, giving $(2\,3)(5\,8)(6\,7)$, which is odd. So every conjugator is odd.
 
-**Techniques.** [[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]].
+**Techniques.** [[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]], [[tech.work-cycle-by-cycle]].
 
 **Where else.** The crosswise alignment of (c) is the swap of equal cycles in [[grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count]]; part (d) is an instance of [[grp.permutations.conjugate-to-inverse-in-an]].
 
@@ -634,7 +634,7 @@ By [[grp.permutations.conjugate-to-inverse-in-an]], an element of $A_n$ fails to
 
 Directly for $x = (1\,2\,3\,4\,5\,6\,7)$: the permutation reversing the cycle fixes $1$ and swaps $2 \leftrightarrow 7$, $3 \leftrightarrow 6$, $4 \leftrightarrow 5$, so it is $(2\,7)(3\,6)(4\,5)$, odd, and it carries $x$ to $(1\,7\,6\,5\,4\,3\,2) = x^{-1}$. The centraliser of $x$ in $S_7$ is $\langle x \rangle$, all even, so every permutation carrying $x$ to $x^{-1}$ is odd.
 
-**Techniques.** [[tech.work-cycle-by-cycle]].
+**Techniques.** None from the registry. The criterion of the theorem on inverses is applied to the few types with distinct odd parts, and one conjugator is written down.
 
 **Where else.** An element conjugate to its inverse is one on which every character of the group takes a real value; that belongs to representation theory and is not in this library. For $A_4$ the answer is already yes, with the $3$-cycles ([[grp.permutations.eg-class-splitting-a4]]).
 
@@ -654,7 +654,7 @@ Directly for $x = (1\,2\,3\,4\,5\,6\,7)$: the permutation reversing the cycle fi
 
 **Answer.** Step 2 is wrong. The description of the centraliser as the products of powers of the cycles needs the cycle lengths, fixed points included, to be pairwise distinct ([[grp.permutations.centraliser-distinct-cycle-lengths]]); oddness is not enough. Here the length $1$ occurs twice, and the transposition $(4\,5)$ commutes with $x$ without being a product of powers of $(1\,2\,3)$, $(4)$ and $(5)$. The claim is false: the $3$-cycles form one class of $A_5$, of twenty ([[grp.permutations.classes-of-a5]]).
 
-Steps 1, 3 and 5 are correct, and step 4 follows correctly from step 3 by [[grp.permutations.splitting-by-centraliser]]. With step 2 corrected the centraliser of $x$ in $S_5$ has order $3 \cdot 1^2 \cdot 2! = 6$ and contains $(4\,5)$, so step 3 fails and with it the conclusion.
+Step 1 is true. Steps 3, 4 and 5 are valid inferences from what comes before them: step 3 from step 2 and [[grp.permutations.sign-of-a-cycle]], step 4 from step 3 by [[grp.permutations.splitting-by-centraliser]], step 5 from step 4 and the count of $3$-cycles. Step 2 is the only false assertion. Once it is corrected, the centraliser of $x$ in $S_5$ has order $3 \cdot 1^2 \cdot 2! = 6$ and contains $(4\,5)$, so the conclusion of step 3 is false, and so is the claim.
 
 **Techniques.** None from the registry. The flaw is found by checking the hypothesis of the centraliser formula against the cycle type with its fixed points.
 
@@ -729,7 +729,7 @@ So two elements with the same centraliser in $A_6$ need not be conjugate in $A_6
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.13 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.13 form=true-false marking=rule level=2 check=none -->
 **Exercise 13.** Let $n \ge 2$ and $x \in A_n$. True or false? Give a proof or a witness for each.
 
 (a) If the class of $x$ in $S_n$ splits in $A_n$, then $x$ is not conjugate to $x^{-1}$ in $A_n$.
@@ -775,17 +775,17 @@ A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), and the quo
 
 (b) Let $t$ be outside with $t x = x t$, and let $y = \sigma x \sigma^{-1}$ with $\sigma \in G$. If $\sigma$ is inside, $y$ is in the $H$-class of $x$. If $\sigma$ is outside, $\sigma t$ is inside, and $(\sigma t) x (\sigma t)^{-1} = \sigma t x t^{-1} \sigma^{-1} = \sigma x \sigma^{-1} = y$. So every $y$ in the $G$-class is in the $H$-class of $x$.
 
-(c) Suppose no outside element commutes with $x$. Fix an outside $t$ and put $x' = t x t^{-1}$. If $y = \sigma x \sigma^{-1}$ with $\sigma$ outside, then $\sigma t^{-1}$ is inside and carries $x'$ to $y$; so the $G$-class is the union of the $H$-classes of $x$ and of $x'$. They are different: if $x' = g x g^{-1}$ with $g$ inside, then $g^{-1} t$ is outside and commutes with $x$. Conjugation by $t$ carries the $H$-class of $x$ into that of $x'$, because $t g t^{-1} \in H$ for $g \in H$, and it carries the $H$-class of $x'$ into that of $t^2 x t^{-2}$, which is the $H$-class of $x$ because $t^2$ is inside. It is injective, so the two classes have the same size and each is carried onto the other. Any other outside $t'$ does the same, since $t'$ carries the class of $x$ to a class different from it by the argument just given with $t'$ in place of $t$. $\blacksquare$
+(c) Suppose no outside element commutes with $x$. Fix an outside $t$ and put $x' = t x t^{-1}$. If $y = \sigma x \sigma^{-1}$ with $\sigma$ outside, then $\sigma t^{-1}$ is inside and carries $x'$ to $y$; so the $G$-class is the union of the $H$-classes of $x$ and of $x'$. They are different: if $x' = g x g^{-1}$ with $g$ inside, then $g^{-1} t$ is outside and commutes with $x$. Conjugation by $t$ carries the $H$-class of $x$ into that of $x'$: if $y = g x g^{-1}$ with $g$ inside, then $t y t^{-1} = (t g t^{-1}) x' (t g t^{-1})^{-1}$ and $t g t^{-1}$ is inside, by normality. In the same way conjugation by $t^{-1}$, also outside, carries the $H$-class of $x'$ into that of $t^{-1} x' t = x$. The two maps are inverse to each other, so conjugation by $t$ is a bijection from the $H$-class of $x$ onto that of $x'$; this needs no finiteness. Conjugation by $t$ also carries the class of $x'$ onto the class of $t x' t^{-1} = t^2 x t^{-2}$, which is the class of $x$ because $t^2$ is inside; and $t$ was any outside element. $\blacksquare$
 
 *Packaging.* Direct, by cases on whether a conjugator is inside or outside $H$.
 
-**Techniques.** [[tech.restrict-the-action-to-a-subgroup]].
+**Techniques.** None from the registry. A conjugator lying outside $H$ is corrected by an element outside $H$ that commutes with $x$; that move is described in the section below.
 
 **Where else.** The case $G = S_n$, $H = A_n$ is [[grp.permutations.splitting-by-centraliser]]; for a normal subgroup of larger index see Exercise 17. Exercise 15 applies the statement to two other groups.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.15 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.15 form=compute marking=rule level=2 check=none -->
 **Exercise 15.** (a) Let $n \ge 3$ and let $D_n = \langle r, s \rangle$ be the dihedral group of order $2n$, with $r$ a rotation of order $n$ and $s$ a reflection, and let $R = \langle r \rangle$. For which $k$ does the class of $r^k$ in $D_n$ split into more than one class of $R$, and into which?
 (b) In the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, let $H = \langle i \rangle$. Which classes of $Q_8$ lie in $H$, and which of them split into more than one class of $H$?
 
@@ -854,7 +854,7 @@ By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]), $|\mathcal
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.18 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.18 form=explore marking=judged level=4 check=none -->
 **Exercise 18.** Let $p$ be an odd prime. Number the points $0, 1, \dots, p - 1$, read modulo $p$, and let $x$ be the $p$-cycle $i \mapsto i + 1$.
 
 (a) For $1 \le k \le p - 1$, find all permutations carrying $x$ to $x^k$.
@@ -886,7 +886,7 @@ By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]), $|\mathcal
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.19 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.19 form=explore marking=judged level=3 check=none -->
 **Exercise 19.** The *transpose* of a partition is obtained by reading its diagram by columns instead of rows: the transpose of $\lambda_1 \ge \lambda_2 \ge \dots$ has as its $j$-th part the number of $i$ with $\lambda_i \ge j$. A partition is *self-transposed* if it equals its transpose.
 
 (a) Tabulate, for $n = 1, \dots, 10$, the number $d(n)$ of partitions of $n$ into odd, pairwise distinct parts and the number $s(n)$ of self-transposed partitions of $n$.
@@ -914,11 +914,11 @@ Conversely, given distinct odd parts $h_1 > h_2 > \dots > h_q$, nest the hooks: 
 
 **Techniques.** [[tech.tabulate-and-guess]].
 
-**Where else.** Tabulating and then guessing a bijection is how the class counts of $S_n$ were matched with partitions in [[grp.permutations.number-of-classes-of-sn]]; the Landau function table [[grp.permutations.eg-order-landau-table]] is another table read for a pattern.
+**Where else.** The class sizes of $S_n$ are tabulated and read for a pattern in [[x.grp.permutations.conjugacy.17]]; the table of the Landau function, [[grp.permutations.eg-order-landau-table]], is another table read for a pattern.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.20 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.class-splitting.20 form=prove marking=judged level=2 check=none -->
 **Exercise 20.** Let $x, y \in A_n$ be conjugate in $S_n$. Regard them as permutations of $1, \dots, n + 2$ that fix $n + 1$ and $n + 2$.
 
 (a) Prove that $x$ and $y$ are conjugate in $A_{n+2}$.
@@ -943,7 +943,7 @@ Conversely, given distinct odd parts $h_1 > h_2 > \dots > h_q$, nest the hooks: 
 
 **[[tech.fibres-are-cosets]]: the elements with a given effect form a coset.** The permutations carrying $x$ to $y$ form a left coset of $C_{S_n}(x)$; that is the whole content of the theorem on parities of conjugators, and it is used in the pair, in Exercises 2, 6, 7 and 18. Where else: [[grp.actions.transporter-is-coset]]; part 3 of [[grp.permutations.conjugacy-is-cycle-type]]; [[grp.homs.first-isomorphism]].
 
-**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act, and watch an orbit break up.** Proof B of the splitting criterion restricts the conjugation action of $S_n$ to $A_n$, with stabiliser $C_{S_n}(x) \cap A_n$; Exercises 14, 15 and 17 do the same for a subgroup of index $2$ and for a normal subgroup. Where else: [[grp.sylow.conjugacy]]; Exercise 5 of [[lesson.grp.actions.orbit-stabiliser]], [[x.grp.actions.orbit-stabiliser.05]].
+**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act, and watch an orbit break up.** Proof B of the splitting criterion restricts the conjugation action of $S_n$ to $A_n$, with stabiliser $C_{S_n}(x) \cap A_n$; Exercises 15 and 17 do the same for a subgroup of index $2$ and for a normal subgroup. Where else: [[grp.sylow.conjugacy]]; Exercise 5 of [[lesson.grp.actions.orbit-stabiliser]], [[x.grp.actions.orbit-stabiliser.05]].
 
 **[[tech.act-by-conjugation-on-elements]]: orbits are classes, stabilisers are centralisers.** Proof B of the splitting criterion and Exercise 4 read class sizes off centraliser orders. Where else: [[grp.actions.class-equation]], [[grp.permutations.centraliser-of-permutation.proof-divide-by-the-class-size]].
 
@@ -951,7 +951,7 @@ Conversely, given distinct odd parts $h_1 > h_2 > \dots > h_q$, nest the hooks: 
 
 **[[tech.conjugate-by-relabelling]]: compute a conjugate by renaming entries; find a conjugator by aligning cycles.** The proof of the cycle-type criterion (the swap of two equal cycles), the proofs on $A_5$ and on inverses, the example of which $5$-cycles share a class, and Exercises 2, 6 and 7. In Exercise 6(c) a different alignment of the same cycles changes the parity of the conjugator. Where else: [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.three-cycles-conjugate-in-an]].
 
-**[[tech.work-cycle-by-cycle]]: answer the question on each cycle and assemble.** The proof on inverses reverses each cycle separately and multiplies the signs; Exercise 8 does the same for a $7$-cycle. Where else: [[grp.permutations.sign-formulas]], [[grp.permutations.order-from-cycle-type]].
+**[[tech.work-cycle-by-cycle]]: answer the question on each cycle and assemble.** The proof on inverses reverses each cycle separately and multiplies the signs; Exercise 6(d) does the same for a $3$-cycle and a disjoint $5$-cycle. Where else: [[grp.permutations.sign-formulas]], [[grp.permutations.order-from-cycle-type]].
 
 **[[tech.let-the-group-act]]: choose a set for the group to act on.** Exercise 17 lets $G$ act on the set of classes of $H$ inside one class of $G$. Where else: [[grp.actions.orbit-stabiliser]], [[grp.sylow.frattini-argument]].
 
@@ -959,18 +959,18 @@ Conversely, given distinct odd parts $h_1 > h_2 > \dots > h_q$, nest the hooks: 
 
 **[[tech.model-a-cycle-as-z-mod-k]]: number the points of a cycle modulo its length.** Exercise 18, where the conjugators become the affine maps $i \mapsto ki + c$. Where else: [[grp.permutations.centraliser-of-n-cycle]], [[grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k]].
 
-**[[tech.tabulate-and-guess]]: tabulate small cases and guess.** Exercise 19. Where else: [[grp.permutations.eg-order-landau-table]], [[grp.permutations.number-of-classes-of-sn]].
+**[[tech.tabulate-and-guess]]: tabulate small cases and guess.** Exercise 19. Where else: [[x.grp.permutations.conjugacy.17]], [[grp.permutations.eg-order-landau-table]].
 
-**A move not in the registry: repair a conjugator with a centralising element.** When a conjugator has the wrong property (here the wrong parity; in Exercise 14, lying outside $H$), multiply it on the right by an element of the centraliser of the element being conjugated that has the opposite property: the conjugate does not change. It is used in Proof A of the splitting criterion, in the proof of the cycle-type criterion (through it), in Exercises 6(b), 14 and 20, and in [[grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition]]. It is proposed for the registry in the report of this lesson, not tagged here.
+**A move not in the registry: repair a conjugator with a centralising element.** When a conjugator has the wrong property (here the wrong parity; in Exercise 14, lying outside $H$), multiply it on the right by an element of the centraliser of the element being conjugated that has the opposite property: the conjugate does not change. It is used in Proof A of the splitting criterion, in Exercises 6(b), 14 and 20, and in [[grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition]]. It is not in the registry, so it is not tagged.
 
-Exercises 1, 3, 5, 9, 10, 11, 12, 13 and 20 use none of the registered techniques; each says so in its solution, with what it does instead.
+Exercises 1, 3, 5, 8, 9, 10, 11, 12, 13, 14 and 20 use none of the registered techniques; each says so in its solution, with what it does instead.
 
 ## Connections
 
 - **What the lesson uses.** The relabelling formula and the fact that the conjugators form a coset of the centraliser ([[grp.permutations.conjugacy-is-cycle-type]]); the centraliser of a permutation, in the general form and for distinct cycle lengths ([[grp.permutations.centraliser-of-permutation]], [[grp.permutations.centraliser-distinct-cycle-lengths]]); the sign and its values on cycles ([[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]); and from the general theory, that the size of a class is the index of a centraliser ([[grp.cosets.class-size-is-index]]).
 - **What it generalises.** The theorem that $3$-cycles are conjugate in $A_n$ for $n \ge 5$ ([[grp.permutations.three-cycles-conjugate-in-an]]) is the case of the splitting criterion where the odd centralising element is a transposition of two fixed points. The splitting criterion is itself the case $G = S_n$, $H = A_n$ of the statement for a subgroup of index $2$ (Exercise 14), which is the case of index $2$ of the count $[G : H\,C_G(x)]$ for a normal subgroup (Exercise 17).
 - **What it contrasts with.** In $S_n$ the cycle type decides conjugacy and every element is conjugate to its inverse ([[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugate-to-coprime-powers]]). In $A_n$ the first fails for the types with odd, distinct parts, and the second fails for those among them with an odd number of parts congruent to $3$ modulo $4$.
-- **What uses it.** The simplicity of $A_5$ by class sizes (Exercise 16, [[grp.permutations.a5-simple]]); the data sheets of $A_4$ and $A_5$ ([[grp.zoo.a4]], [[grp.zoo.a5-classes]]); the automorphisms of $A_n$, which must permute its classes and so either preserve or exchange the two halves of a split class ([[grp.permutations.aut-of-an]]).
+- **What uses it.** The simplicity of $A_5$ by class sizes (Exercise 16, [[grp.permutations.a5-simple]]); the data sheets of $A_4$ and $A_5$ ([[grp.zoo.a4]], [[grp.zoo.a5-classes]]); the automorphisms of $A_n$: conjugation by an odd permutation is an automorphism of $A_n$ that exchanges the two halves of each split class, so it is not conjugation by any element of $A_n$ ([[grp.permutations.aut-of-an]]).
 - **What it is easily confused with.** Splitting with "every cycle odd" (the fixed points must be counted, [[grp.permutations.false-splits-iff-all-cycles-odd]]); an odd conjugator with non-conjugacy ([[grp.permutations.false-odd-conjugator-means-not-conjugate-in-an]]); splitting with "not conjugate to the inverse" ([[grp.permutations.false-split-means-not-conjugate-to-inverse]]).
 
 ## Check record
@@ -979,4 +979,8 @@ Exercises 1, 3, 5, 9, 10, 11, 12, 13 and 20 use none of the registered technique
 
 **Attack.** Not yet attacked: no second agent has re-derived the proofs and solutions. Every unit is marked `script` or `none` accordingly.
 
-**Script.** `checks/class_splitting.py` computes with permutations as tuples, composing right to left as the lesson does, and first checks its composition rule on a product computed by hand. It asserts the concrete claims of the units marked `script`: the pair (the three conjugators in $S_4$ and the six in $S_5$, with their signs, the centralisers, and the $A_4$-class of $(1\,2\,3)$); the theorem on parities of conjugators, checked for every pair of conjugate elements of $S_4$ and $S_5$, with the $S_3$ example of part 4; the bound of two pieces, the splitting criterion with all four parts, and the cycle-type criterion, each checked by computing every class of $A_n$ for $2 \le n \le 7$; the classes of $A_5$, the powers of $x$ in each half, and the normaliser orders; the class sizes of $A_3$, $A_4$, $A_6$ and $A_7$; the counts $e(n)$, $d(n)$ and $e(n) + d(n)$ for $2 \le n \le 8$, by brute force for $n \le 7$ and from the partitions for $n = 8$; the theorem on inverses, checked for every element of $A_n$ with $n \le 7$ and, by the sign of the reversing permutation, for every type with distinct odd parts and $n \le 12$; the examples (the classes of $A_3$ and $A_4$, the table of types for $n \le 10$, the $5$-cycles by even rearrangements, the two classes that stay whole); the witnesses of the six false statements; and the answers of Exercises 1 to 9, 12, 13, 15, 16, 18 (parts (a) to (c) for $p = 5, 7$, and part (d) for every odd prime $p \le 23$), 19 (the table and the bijection for $n \le 14$) and 20 (part (a) for every pair in $A_n$, $n \le 5$, and the witness of (b)). Exercises 16, 18, 19 and 20 are general statements whose concrete claims and instances are asserted; their general proofs are not machine-checked.
+**Script.** `checks/class_splitting.py` computes with permutations as tuples, composing right to left as the lesson does, and first checks its composition rule on a product computed by hand in the pair.
+
+*What earns the mark `script`.* The script asserts every concrete claim of these units: the pair (the three conjugators in $S_4$ and the six in $S_5$, with their signs, the two centralisers, and the $A_4$-class of $(1\,2\,3)$ with its fixed points); the classes of $A_5$, the powers of $x$ in each half, the two conjugators named in the proof, and the normaliser orders $20$ and $10$ of the remark; the class sizes of $A_3$, $A_4$, $A_6$ and $A_7$ by type, found by computing every class; the five examples (the classes of $A_3$ and $A_4$, the table of types for $n \le 10$, the twenty-four $5$-cycles sorted by even rearrangements, the classes that stay whole in $A_5$, $A_6$, $A_7$); the witnesses of the six false statements; and the answers of Exercises 1 to 9, 12 and 16. In Exercise 3, part (e) is a statement about every odd $n$ and is checked only for odd $n < 40$; it is one line about a type with a single part.
+
+*Instances that do not earn the mark.* The general theorems are marked `none`, and the script checks them on instances only: the theorem on parities of conjugators for every pair of conjugate elements of $S_4$ and $S_5$, with the $S_3$ example of part 4; the bound of two pieces, all four parts of the splitting criterion, the cycle-type criterion and its explicit odd centralising elements, by computing every class of $A_n$ for $2 \le n \le 7$; the count of classes for $n \le 7$ by brute force and the values $e(n)$, $d(n)$ for $n \le 8$ from the partitions; the theorem on inverses for every element of $A_n$ with $n \le 7$, and the sign of the reversing permutation for every type with distinct odd parts and $n \le 12$. Among the exercises: Exercise 13 for every class of $A_n$, $n \le 7$, with its two witnesses; Exercise 15(a) for $3 \le n \le 10$ and 15(b) in full; Exercise 18, parts (a) to (c) for $p = 3, 5, 7$ and the rule of part (d) for every odd prime $p \le 23$, with every cycle of $m_k$ listed in part (b); Exercise 19, the table and the hook bijection for $n \le 14$, with the partitions listed for $8$ and $9$; Exercise 20, part (a) for every pair of conjugate elements of $A_n$ with $n \le 5$, and the witness of part (b). Exercises 10, 11, 14 and 17 are not checked by the script.

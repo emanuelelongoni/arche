@@ -11,15 +11,21 @@ assumes:
   - id: grp.extensions.two-cocycle
     reason: Q-modules, normalised cochains C^1, cocycles Z^2, coboundaries B^2, the coboundary map d and H^2 are taken from there; the definition of a derivation is compared with dc = 0, and the theorem that |Q| kills cohomology has an H^2 half.
   - id: grp.extensions.section
-    reason: The theorem on complements describes every section as x ↦ ι(c(x)) σ(x) and uses that sections correspond to transversals; Proof B of the Schur–Zassenhaus theorem works with transversals.
+    reason: The theorem on complements describes every section as x ↦ ι(c(x)) σ(x); Proof B of the Schur–Zassenhaus theorem works with transversals, the images of sections, and item 3 of Proof A uses that a complement meets each coset once.
   - id: grp.extensions.split-extension
-    reason: The theorem on complements is stated for a split extension with a chosen homomorphic section, and uses that a homomorphic section is normalised.
+    reason: The theorem on complements is stated for a split extension with a chosen homomorphic section σ, and its item 2 starts from the complement σ(Q).
   - id: grp.extensions.split-iff-complement
     reason: The proof of the theorem on complements passes from homomorphic sections to complements through the bijection s ↦ s(Q); Proof A of the Schur–Zassenhaus theorem turns its homomorphic section into a complement in the same way.
   - id: grp.extensions.factor-set
     reason: Proof A of the Schur–Zassenhaus theorem takes the factor set of a normalised section (item 1) and corrects the section by a cochain, which adds its coboundary (item 2).
   - id: grp.extensions.h2-of-cyclic
-    reason: The theorem on H^1 of a cyclic group uses the norm N defined there; the solution of Exercise 11 computes H^2 with it.
+    reason: The theorem on H^1 of a cyclic group uses the norm N defined there; the solution of Exercise 11 computes H^2 with it, and the remark after the theorem that |Q| kills cohomology uses H^2 = A^Q / N(A) for C_2 acting trivially on Z.
+  - id: grp.extensions.group-from-cocycle
+    reason: The solution of Exercise 11 uses that every normalised 2-cocycle is the factor set of an extension with the given action, to reduce H^2 = 0 to the splitting of every extension.
+  - id: grp.extensions.split-iff-class-zero
+    reason: The solution of Exercise 11 uses that a split extension has class 0 in H^2, for Q = Z and for S_3 acting on the sum-zero vectors of F_3^3.
+  - id: grp.extensions.free-quotient-splits
+    reason: The solution of Exercise 11 uses that every extension with quotient Z splits, so that H^2(Z, Z/2) = 0.
   - id: grp.extensions.central-extension
     reason: The theorem on central extensions of coprime orders is about central extensions, whose action is trivial (item 1 there); the solution of Exercise 12 uses item 3, that a group is a central extension of its centre.
   - id: grp.extensions.retraction-gives-direct-product
@@ -37,7 +43,7 @@ assumes:
   - id: grp.actions.orbit-stabiliser
     reason: The solution of Exercise 10 counts the conjugates of a complement as the index of its normaliser.
   - id: grp.actions.stabilisers-conjugate
-    reason: Proof B of the Schur–Zassenhaus theorem uses that stabilisers of two points of one orbit are conjugate, by the element carrying one point to the other.
+    reason: Proof B of the Schur–Zassenhaus theorem uses that stabilisers of two points of one orbit are conjugate, by the element carrying one point to the other; the solution of Exercise 4 uses it to show that the four point stabilisers of S_4 are conjugate.
   - id: grp.homs.first-isomorphism
     reason: The definition of a derivation identifies B^1 with A / A^Q, and the theorem on cyclic groups identifies H^1 with ker N / (1 − t)A, each as the image of a homomorphism.
   - id: grp.homs.aut-of-cyclic
@@ -76,7 +82,7 @@ assumes:
     reason: The solution of Exercise 13 names the faithful semidirect product C_5 ⋊ C_4 as the Frobenius group of order 20.
   - id: grp.sylow.normal-iff-unique
     reason: The solution of Exercise 5 uses that a normal Sylow 3-subgroup is the only subgroup of order 3.
-techniques: [tech.average-over-the-group, tech.choose-a-section-and-measure-its-failure, tech.split-with-a-section, tech.build-a-set-to-act-on, tech.let-the-group-act, tech.bezout-on-exponents, tech.squeeze-by-coprime-divisibility, tech.act-on-normal-subgroup-by-automorphisms, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.tabulate-and-guess]
+techniques: [tech.average-over-the-group, tech.choose-a-section-and-measure-its-failure, tech.split-with-a-section, tech.build-a-set-to-act-on, tech.let-the-group-act, tech.bezout-on-exponents, tech.squeeze-by-coprime-divisibility, tech.act-on-normal-subgroup-by-automorphisms, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.tabulate-and-guess, tech.pair-off-with-an-involution]
 connections:
   - from: grp.extensions.schur-zassenhaus-abelian-kernel
     rel: specialises
@@ -195,7 +201,7 @@ For the trivial action, $N(a) = na$ and $(1 - t)A = 0$, so $H^1(C_n, A) \cong \l
 3. If multiplication by $n$, $a \mapsto na$, is a bijection of $A$, then $H^1(Q, A) = 0$ and $H^2(Q, A) = 0$. Explicitly, $d = d_{a'}$ where $n a' = \sum_y d(y)$, and $f = dc'$ where $n\, c'(x) = \sum_z f(x, z)$.
 4. Multiplication by $n$ is a bijection of $A$ whenever $A$ is finite of order prime to $n$.
 
-Item 3 needs both halves of "bijection": onto, to divide by $n$, and one to one, to cancel $n$ ([[grp.extensions.false-divisible-kernel-kills-h1]]).
+Item 3 needs both halves of "bijection": onto, to divide by $n$, and one to one, to cancel $n$. Without one to one it fails by [[grp.extensions.false-divisible-kernel-kills-h1]], where multiplication by $2$ is onto. Without onto it fails by Exercise 11, where $C_2$ acts on $\mathbb{Z}$ by sign, multiplication by $2$ is one to one, and $H^1 \cong \mathbb{Z}/2$; and for $H^2$, by $C_2$ acting trivially on $\mathbb{Z}$, where $H^2 \cong A^Q / N(A) = \mathbb{Z}/2\mathbb{Z}$ ([[grp.extensions.h2-of-cyclic]]).
 
 <!-- unit: kind=theorem id=grp.extensions.schur-zassenhaus-abelian-kernel check=none -->
 **Theorem (Schur–Zassenhaus, abelian kernel).** Let $G$ be a finite group and $A$ an abelian normal subgroup of $G$ whose order is prime to its index: $\gcd(|A|, [G : A]) = 1$, that is, $A$ is an abelian normal Hall subgroup ([[grp.solvable.hall-subgroup]]).
@@ -322,7 +328,7 @@ For $H^2$: let $f$ be a normalised $2$-cocycle, $c$ as in item 2, and $c' = \mu^
 
 Let $n = [G : A]$ and $m = |A|$, let $Q = G/A$ with quotient map $\pi$, and let $\iota$ be the inclusion of $A$; then $E = (G, \iota, \pi)$ is an extension of $A$ by $Q$ ([[grp.extensions.extension]]). The group $A$ is written additively in formulas about the module and multiplicatively in $G$; $\iota$ marks the change. Since $A$ is abelian, $A$ is a $Q$-module by $\iota(x \cdot a) = g\, \iota(a)\, g^{-1}$ for any $g$ with $\pi(g) = x$ (item 4 of [[grp.extensions.outer-action]]).
 
-*The line where coprimality is used.* Since $\gcd(m, n) = 1$, multiplication by $n$ is a bijection of $A$ (item 4 of [[grp.extensions.order-kills-cohomology]]). Both halves of the proof use this, and nothing else uses coprimality.
+*The line where coprimality is used.* Since $\gcd(m, n) = 1$, multiplication by $n$ is a bijection of $A$ (item 4 of [[grp.extensions.order-kills-cohomology]]). Existence and conjugacy both use this, and nothing else in them uses coprimality. Item 3 uses coprimality separately, through Lagrange's theorem; without it a subgroup of order $[G : A]$ need not be a complement: in $V_4$, a subgroup $A$ of order $2$ has order $[V_4 : A]$ and is not a complement of itself.
 
 *Existence.* Choose a normalised section $s$: an element of each coset of $A$, with $s(e) = e$. Its factor set $f = f_s$ is a normalised $2$-cocycle (item 1 of [[grp.extensions.factor-set]]). By items 2 and 3 of [[grp.extensions.order-kills-cohomology]], the normalised cochain $c'$ with $n\, c'(x) = \sum_{z \in Q} f(x, z)$ satisfies $f = dc'$. Put $s'(x) = \iota(-c'(x))\, s(x)$. By item 2 of [[grp.extensions.factor-set]], $s'$ is a normalised section with factor set $f + d(-c') = f - dc' = 0$, so $s'(x)\, s'(y) = s'(xy)$ for all $x, y$: $s'$ is a homomorphic section. By [[grp.extensions.split-iff-complement]], $K = s'(Q)$ is a complement of $A$.
 
@@ -373,7 +379,7 @@ $$K' = G_{[K']} = G_{a[K]} = a\, G_{[K]}\, a^{-1} = a K a^{-1} .$$
 
 **Comparing the two proofs.** They are one computation in two packagings, so by the standard of this library one idea. Fix a normalised section $s$ with transversal $R = s(Q)$. For $x \in Q$, the translate $s(x) R$ consists of the elements $s(x) s(y) = \iota(f(x, y))\, s(xy)$, so in additive notation $\delta(R, s(x)R) = \sum_y f(x, y) = c(x)$: Proof B's difference of a transversal and its translate is Proof A's cochain $c$. Every transversal is $\lbrace \iota(b(x))\, s(x) : x \in Q \rbrace$ for some function $b : Q \to A$, and its difference from $R$ is $\sum_x b(x)$, so a class in $\Omega$ is "a section up to the sum of its corrections". The cocycle identity, summed, is hidden in Proof B as the rule $\delta(gR, gS) = g\, \delta(R, S)\, g^{-1}$, and the division by $n$ appears in both at the line marked.
 
-What each shows that the other hides. Proof A writes the complement and the conjugating element down, and splits the work into two general statements, $n H^2 = 0$ and $n H^1 = 0$, each of which holds for any finite $Q$ and any module, and which are reused for Maschke's theorem ([[grp.extensions.maschke]]) and in the cohomology of finite groups generally. Proof B needs no cocycles at all, only a set to act on, so it can be given before cohomology (as the cluster on solvable groups plans); it gets existence and conjugacy from one regular action, and it generalises at once to Gaschütz's theorem (Exercise 15), where the set of transversals is cut down to those built from a complement in an intermediate subgroup. Neither proof uses that $A$ is finite beyond the bijectivity of $a \mapsto a^n$: both go through for an infinite abelian $A$ with $Q$ finite and that map bijective. Both use that $A$ is abelian at the same point: the sum $\sum_z f(x, z)$, or the product $\prod_X s_X r_X^{-1}$, of elements of a non-abelian kernel would depend on the order of the factors, and conjugation by lifts would not even be an action.
+What each shows that the other hides. Proof A writes the complement and the conjugating element down, and splits the work into two general statements, $n H^2 = 0$ and $n H^1 = 0$, each of which holds for any finite $Q$ and any module, and which are reused for Maschke's theorem ([[grp.extensions.maschke]]) and in the cohomology of finite groups generally. Proof B needs no cocycles at all, only a set to act on, so it can be given before cohomology (as the cluster on solvable groups plans); it gets existence and conjugacy from one regular action, and it generalises at once to Gaschütz's theorem (Exercise 15), where the set of transversals is cut down to those built from a complement in an intermediate subgroup. Neither proof of existence or conjugacy uses that $A$ is finite beyond the bijectivity of $a \mapsto a^n$: both go through for an infinite abelian $A$ with $Q$ finite and that map bijective. Both use that $A$ is abelian at the same point: the sum $\sum_z f(x, z)$, or the product $\prod_X s_X r_X^{-1}$, of elements of a non-abelian kernel would depend on the order of the factors, and conjugation by lifts would not even be an action.
 
 <!-- unit: kind=proof id=grp.extensions.central-coprime-is-direct.proof-split-and-the-complement-is-normal of=grp.extensions.central-coprime-is-direct check=none -->
 **Proof A of the theorem on central extensions: split, and the complement is normal.**
@@ -404,7 +410,7 @@ Let $n = |Q| = [G : \iota(A)]$. Since $\iota(A) \le Z(G)$, [[grp.extensions.tran
 ## Examples and false neighbours
 
 <!-- unit: kind=example id=grp.extensions.eg-averaging-in-a4 check=script -->
-**Example (averaging in $A_4$).** Let $G = A_4$ and let $A = V$ be its Klein four-subgroup, of $e$ and the three products of two disjoint transpositions. Its order $4$ and index $3$ are coprime. The quotient $Q = G/V$ is cyclic of order $3$, generated by $t = (1\,2\,3) V$, and its cosets are
+**Example (averaging in $A_4$).** Permutations compose right to left, as everywhere in this library: $\sigma\tau$ means apply $\tau$ first. Every product below depends on this; composed the other way, the same formulas give a different factor set and a different complement (the stabiliser of $2$). Let $G = A_4$ and let $A = V$ be its Klein four-subgroup, of $e$ and the three products of two disjoint transpositions. Its order $4$ and index $3$ are coprime. The quotient $Q = G/V$ is cyclic of order $3$, generated by $t = (1\,2\,3) V$, and its cosets are
 
 $$V,\qquad (1\,2\,3)V = \lbrace (1\,2\,3), (1\,3\,4), (2\,4\,3), (1\,4\,2) \rbrace, \qquad (1\,3\,2)V = \lbrace (1\,3\,2), (2\,3\,4), (1\,4\,3), (1\,2\,4) \rbrace .$$
 
@@ -487,7 +493,7 @@ and $\lbrace e, (2\,4\,3), (2\,3\,4) \rbrace$ is a subgroup: the stabiliser of t
 
 By [[grp.extensions.h1-of-cyclic]] with $n = 2$: $N(a) = a + t \cdot a = a - a = 0$ for every $a$, so $\ker N = A$ and $Z^1 \cong A$ has $m$ elements, one for each value $d(t) \in A$. The image $(1 - t)A = \lbrace a - (-a) \rbrace = 2A$ is the subgroup generated by $2$ in $\mathbb{Z}/m$, of order $m / \gcd(2, m)$. So $|H^1| = m / (m / \gcd(2, m)) = \gcd(2, m)$.
 
-In $D_m$ the rotations $R \cong \mathbb{Z}/m$ form a normal subgroup of index $2$, and a reflection $s$ acts on it by inversion, so $D_m \cong \mathbb{Z}/m \rtimes C_2$ with this action ([[grp.zoo.dn]]). Every element outside $R$ is a reflection, of order $2$, so the complements of $R$ are exactly the subgroups generated by one reflection. By [[grp.extensions.complements-and-h1]] there are $|Z^1| = m$ of them, in $|H^1|$ classes. For $m$ even the two classes are $\langle r^i s \rangle$ with $i$ even and with $i$ odd; for the regular $m$-gon with $s$ the reflection in a line through a vertex, these are the reflections in lines through two opposite vertices and in lines through the midpoints of two opposite sides.
+In $D_m$ the rotations $R \cong \mathbb{Z}/m$ form a normal subgroup of index $2$, and a reflection $s$ acts on it by inversion, so $D_m \cong \mathbb{Z}/m \rtimes C_2$ with this action ([[grp.zoo.dn]]). Every element outside $R$ is a reflection, of order $2$, so the complements of $R$ are exactly the subgroups generated by one reflection. By [[grp.extensions.complements-and-h1]] there are $|Z^1| = m$ of them, in $|H^1|$ classes. For $m$ even the two classes are $\langle r^i s \rangle$ with $i$ even and with $i$ odd; for the regular $m$-gon with $s$ the reflection in a line through a vertex, these are, for $m \ge 3$, the reflections in lines through two opposite vertices and in lines through the midpoints of two opposite sides.
 
 **Techniques.** None from the registry. The solution applies [[grp.extensions.h1-of-cyclic]] and [[grp.extensions.complements-and-h1]] to a module given in the statement.
 
@@ -547,7 +553,7 @@ The statement is true when $x^{-1}$ fixes $d(x)$, in particular for the trivial 
 
 *In $S_4$.* A complement $K$ has order $6$, and $K \cong S_4 / V \cong S_3$ by [[grp.extensions.split-iff-complement]], so $K$ has three elements of order $2$. The elements of order $2$ in $S_4$ are the six transpositions and the three elements of $V$; since $K \cap V = \lbrace e \rbrace$, the three involutions of $K$ are transpositions. Two transpositions with no common point multiply to an element of $V$, which $K$ cannot contain; so the three transpositions of $K$ pairwise share a point. Three transpositions pairwise sharing a point either all contain one point $i$, or are the three transpositions on a three-element set. In the first case, say $(1\,2), (1\,3), (1\,4)$, they generate all of $S_4$, more than six elements. So they are the transpositions on $\lbrace a, b, c \rbrace$, which generate the stabiliser of the fourth point, a group of order $6$; hence $K$ is that stabiliser. Conversely each point stabiliser has order $6$ and meets $V$ only in $e$, because no element of $V$ other than $e$ fixes a point; so $|VK| = 24$. The four stabilisers are conjugate, since $S_4$ is transitive on the points ([[grp.actions.stabilisers-conjugate]]).
 
-Here $|V| = 4$ and $[S_4 : V] = 6$ are not coprime, but the complements still form one class: $|Z^1| = 4$ complements and $|B^1| = [V : V^{S_3}] = 4$, since no element of $V$ other than $e$ commutes with all of $S_3$, so $H^1(S_3, V) = 0$.
+Here $|V| = 4$ and $[S_4 : V] = 6$ are not coprime, but the complements still form one class: $|Z^1| = 4$ complements and $|B^1| = [V : V^{S_3}] = 4$, since no element of $V$ other than $e$ commutes with every element of a point stabiliser (for instance $(1\,2)(3\,4)$ does not commute with $(1\,3)$, which fixes $4$), so $V^{S_3} = \lbrace e \rbrace$ for the action of $S_3 \cong S_4 / V$, and $H^1(S_3, V) = 0$.
 
 **Techniques.** [[tech.squeeze-by-coprime-divisibility]], in the case of $A_4$: the order of $V \cap K$ divides $3$ and $4$.
 
@@ -657,7 +663,7 @@ X is false in general: $\iota(a)$ commutes with $\iota(A)$, but conjugating $\si
 
 **Techniques.** None from the registry. The lines are the proof of item 4 of [[grp.extensions.complements-and-h1]], (a) ⇒ (c), and ordering them follows which line introduces what.
 
-**Where else.** Reducing conjugation by any element to conjugation by a kernel element, because the rest of the element lies in the subgroup being conjugated, is used again in Proof B of [[grp.extensions.schur-zassenhaus-abelian-kernel]] and in [[grp.sylow.frattini-argument]].
+**Where else.** Reducing conjugation by any element to conjugation by a kernel element, because the rest of the element lies in the subgroup being conjugated, is used again in Proof A of [[grp.extensions.central-coprime-is-direct]], in Exercise 10(a) ([[x.grp.extensions.derivations-and-schur-zassenhaus.10]]) and in [[grp.sylow.frattini-argument]].
 
 </details>
 
@@ -701,9 +707,22 @@ In the terms of the lesson, $C_A(K) = A^Q$, and (b) is item 5 of [[grp.extension
 
 *Complements.* $A \rtimes Q$ has product $(a, x)(b, y) = (a + x \cdot b, xy)$; it acts on $\mathbb{Z}$ by $(a, e) : z \mapsto z + a$ and $(a, t) : z \mapsto a - z$, faithfully, as the group of all maps $z \mapsto \pm z + a$: the infinite dihedral group ([[grp.zoo.infinite-dihedral]]). By [[grp.extensions.complements-and-h1]], the complements are the graphs $K_d$ of the derivations $d$, and $d \mapsto d(t) = k$ identifies $Z^1$ with $\mathbb{Z}$; so the complements are $K_k = \lbrace (0, e), (k, t) \rbrace$, and indeed $(k, t)^2 = (k - k, e) = (0, e)$. Two are conjugate exactly when their labels differ by an element of $(1 - t)\mathbb{Z} = 2\mathbb{Z}$. Geometrically, $(k, t)$ is the reflection of the integer line in the point $k/2$: the two classes are the reflections in integer points and in the midpoints between them.
 
-Why no smaller example: if $Q$ is finite cyclic and $A$ is finite, then $|H^1(Q, A)| = |H^2(Q, A)|$, by [[x.grp.extensions.factor-sets.13]] combined with item 3 of [[grp.extensions.h1-of-cyclic]]; so with a cyclic $Q$ the module must be infinite.
+*Why the answer uses an infinite module.* If $Q$ is finite cyclic and $A$ is finite, then $|H^1(Q, A)| = |H^2(Q, A)|$, by [[x.grp.extensions.factor-sets.13]] combined with item 3 of [[grp.extensions.h1-of-cyclic]]; so with a cyclic $Q$, $H^2 = 0$ forces $H^1 = 0$, and the module must be infinite. This says nothing about a $Q$ that is infinite or not cyclic, and there finite modules do occur. For $Q = \mathbb{Z}$ acting trivially on $A = \mathbb{Z}/2$, $H^1 = \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}/2)$ has order $2$ (item 4 of [[grp.extensions.derivation]]), and $H^2 = 0$: every normalised $2$-cocycle is the factor set of an extension with the given action ([[grp.extensions.group-from-cocycle]]), every extension with quotient $\mathbb{Z}$ splits ([[grp.extensions.free-quotient-splits]]), and a split extension has class $0$ ([[grp.extensions.split-iff-class-zero]]). Its two complements are those of [[grp.extensions.false-coprime-without-finiteness]]. An example with $A$ and $Q$ both finite follows.
 
-**Techniques.** [[tech.test-against-infinite-groups]]: the search leaves finite modules, where a cyclic $Q$ cannot work, and tries $\mathbb{Z}$ with the sign action.
+*A finite example.* Let $Q = S_3$ act on $\mathbb{F}_3^3$ by permuting coordinates: $x \cdot v$ is the vector whose coordinate at place $x(i)$ is $v_i$. Permuting coordinates keeps the sum of the coordinates, so $W = \lbrace v \in \mathbb{F}_3^3 : v_1 + v_2 + v_3 = 0 \rbrace$, of order $9$, is a $Q$-module. It contains the line $L = \lbrace (a, a, a) \rbrace$, since $3a = 0$, and every permutation fixes each vector of $L$. Write $\rho = (1\,2\,3)$ and $\tau = (1\,2)$.
+
+$H^1(S_3, W) \ne 0$. Let $w_0 = (1, 0, 0)$ and $d(x) = x \cdot w_0 - w_0$. The coordinates of $d(x)$ sum to $1 - 1 = 0$, so $d$ takes values in $W$, and $d$ is a derivation, being the principal derivation of $-w_0$ in the module $\mathbb{F}_3^3$ (item 2 of [[grp.extensions.derivation]]). Suppose $d = d_b$ with $b \in W$. Then $x \cdot w_0 - w_0 = b - x \cdot b$, that is, $x \cdot (w_0 + b) = w_0 + b$, for every $x$; a vector fixed by every permutation of its coordinates is some $(c, c, c)$, whose coordinates sum to $3c = 0$, while those of $w_0 + b$ sum to $1 + 0 = 1$. So $d$ is not principal, and $[d] \ne 0$.
+
+$H^2(S_3, W) = 0$. By [[grp.extensions.group-from-cocycle]] and [[grp.extensions.split-iff-class-zero]], as above, it is enough that every extension $1 \to W \xrightarrow{\iota} G \xrightarrow{\pi} S_3 \to 1$ with this action splits.
+
+1. *Every lift of $\rho$ has order $3$.* Fix $g_0$ with $\pi(g_0) = \rho$; every lift of $\rho$ is $g = \iota(w)\, g_0$ with $w \in W$. By $(\dagger)$ applied twice, $g^3 = \iota(w + \rho \cdot w + \rho^2 \cdot w)\, g_0^3$, and each coordinate of $w + \rho \cdot w + \rho^2 \cdot w$ is $w_1 + w_2 + w_3 = 0$. So every lift of $\rho$ has the same cube $z = g_0^3$, which lies in $\iota(W)$ since $\rho^3 = e$, and which commutes with $g_0$; so $z = \iota(z_0)$ with $\rho \cdot z_0 = z_0$, and $z_0 \in L$, since a vector fixed by the cyclic shift has equal coordinates. The same computation with $\rho^2$, also a cyclic shift, shows that every lift of $\rho^{-1} = \rho^2$ has one common cube $z'$. Now $g_0^{-1}$ lifts $\rho^{-1}$, so $z' = z^{-1}$. And for a lift $u$ of $\tau$, $u g_0 u^{-1}$ lifts $\tau \rho \tau^{-1} = \rho^{-1}$, so $z' = u z u^{-1} = \iota(\tau \cdot z_0) = z$, since $\tau$ fixes $L$. Hence $z = z^{-1}$, so $z^2 = e$, and $z = e$ because $W$ has odd order. No lift of $\rho$ lies in $\iota(W)$, so each has order $3$.
+2. *A lift of $\tau$ of order $2$.* The preimage $\pi^{-1}(\langle \tau \rangle)$ has order $18$, and $\iota(W)$ is an abelian normal subgroup of it of order $9$ and index $2$. By [[grp.extensions.schur-zassenhaus-abelian-kernel]] it has a complement $\lbrace e, u \rbrace$, and $\pi(u) = \tau$.
+3. *A lift of $\rho$ inverted by $u$.* For a lift $g$ of $\rho$ put $\varphi(g) = u g^{-1} u^{-1}$, a lift of $\tau \rho^{-1} \tau = \rho$. Since $u^2 = e$, $\varphi(\varphi(g)) = u u g u^{-1} u^{-1} = g$. So $\varphi$ pairs off the $9$ lifts of $\rho$, and since $9$ is odd, some lift $g$ is paired with itself: $u g u^{-1} = g^{-1}$.
+4. *The complement.* Let $K = \langle g, u \rangle$. From $u g = g^{-1} u$, $g^3 = e$ and $u^2 = e$, every element of $K$ is $g^i u^j$ with $0 \le i \le 2$ and $0 \le j \le 1$, so $|K| \le 6$. And $\pi(K)$ contains $\rho$ and $\tau$, which generate $S_3$, so $|K| = 6$ and $\pi$ maps $K$ bijectively onto $S_3$. Hence $K \cap \iota(W) = \lbrace e \rbrace$ and $\iota(W) K = G$: $K$ is a complement, and the extension splits.
+
+The script counts the complements of $W$ in $W \rtimes S_3$, a group of order $54$: there are $9$, in $3$ classes, so $|H^1(S_3, W)| = 3$ and $|B^1| = [W : W^{S_3}] = 9 / 3$, as $W^{S_3} = L$. It also confirms $H^2 = 0$ by solving the cocycle identity as linear equations over $\mathbb{F}_3$.
+
+**Techniques.** [[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work, so the search tries $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the finite example: $g \mapsto u g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired with itself is inverted by $u$.
 
 **Where else.** [[grp.extensions.false-divisible-kernel-kills-h1]] and [[grp.extensions.false-coprime-without-finiteness]] are other infinite modules where a finite pattern breaks. Every extension whose quotient is $\mathbb{Z}$ splits ([[grp.extensions.free-quotient-splits]]); here the quotient is $C_2$, and splitting comes from $A^Q = 0$ instead.
 
@@ -830,6 +849,8 @@ The proof needs coprimality only for $m = [G : H]$ because the difference is tak
 **[[tech.search-the-small-groups-first]]: run through the small groups in turn.** Used in the least-order claims of [[grp.extensions.false-complements-are-conjugate]] and [[grp.extensions.false-conjugate-complements-need-coprime]]. Where else: [[grp.zoo.counterexamples]].
 
 **[[tech.tabulate-and-guess]]: compute small cases and look for the pattern.** Used in Exercise 14. Where else: [[grp.classification.order-up-to-15]].
+
+**[[tech.pair-off-with-an-involution]]: pair the elements of a finite set by a map that is its own inverse; if the set is odd, some element is paired with itself.** Used in the finite example of Exercise 11, where $g \mapsto u g^{-1} u^{-1}$ pairs off the nine lifts of a $3$-cycle and a lift paired with itself is inverted by $u$. Where else: [[grp.actions.cauchy]]; [[grp.foundations.order-of-element]].
 
 Exercises 1, 2, 6, 8, 9 and 12 use none of these techniques; each says so in its solution, with what it uses in their place.
 

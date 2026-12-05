@@ -22,8 +22,32 @@ cross_links:
     rel: uses
     to: grp.homs.butterfly
     note: "lesson.grp.homs.butterfly states the lemma with explicit maps (x K -> x L_0, x L_0 -> x R_0 for x in A cap B) and separates out grp.homs.butterfly-normality (each inserted term is a subgroup, normal in the next) and grp.homs.butterfly-body-meets-wings; the series lesson on Schreier's theorem can cite these units for the normality checks its plan asks for. Exercise x.grp.homs.butterfly.13 does the grid for two series of length 2, and x.grp.homs.butterfly.16 proves the lemma under the weaker hypothesis that A cap B normalises A_0 and B_0."
+  - from: grp.homs.aut-of-cyclic
+    rel: equivalent-to
+    to: grp.zoo.cn-automorphisms
+    note: "lesson.grp.homs.aut-of-cyclic proves Aut(C_n) = (Z/n)^x for an abstract C_n with power maps (two proofs); the zoo proves the same for Z/n with multiplication maps. One should cite the other. The zoo's grp.zoo.false-aut-of-cyclic-is-cyclic and the lesson's grp.homs.false-aut-of-cyclic-is-cyclic have the same witness (n = 8); the lesson adds the smallest odd witness, 15."
+  - from: grp.homs.units-mod-n-decomposition
+    rel: generalises
+    to: grp.zoo.units-mod-n-product-decomposition
+    note: "The zoo plans the two-factor case (and grp.products.crt-units plans it too); lesson.grp.homs.aut-of-cyclic proves the r-factor case with two proofs of surjectivity, as its plan asked. The zoo and products may cite it."
+  - from: grp.homs.units-mod-odd-prime-power
+    rel: equivalent-to
+    to: grp.zoo.units-mod-odd-prime-power
+    note: "Overlap the plan of grp.homs foresaw: the zoo plans the same theorem as a data-sheet entry. The grp.homs version also proves the lifting criterion (g^(p-1) not 1 mod p^2) and the construction h(1 + p)."
+  - from: grp.homs.units-mod-power-of-two
+    rel: equivalent-to
+    to: grp.zoo.units-mod-power-of-two
+    note: "Same statement (units mod 2^e = <-1> x <5> for e >= 3), with two proofs in lesson.grp.homs.aut-of-cyclic."
+  - from: grp.homs.cyclic-unit-groups
+    rel: equivalent-to
+    to: grp.zoo.units-mod-n-cyclic-criterion
+    note: "Same criterion (n = 1, 2, 4, p^e, 2p^e), with two proofs in lesson.grp.homs.aut-of-cyclic; the zoo may cite it."
 disputed: []
 requests: []
 notes:
   - from: lesson.grp.homs.correspondence
     note: "The plan makes grp.homs.subgroups-above a definition whose gist includes closure under intersections and joins, and the lesson proves that closure in grp.homs.subgroups-above.proof-intersect-and-generate, a proof unit whose of= is a definition. FORMAT section 1 calls a proof 'one proof of one statement'. Should a definition unit be allowed to carry a proposition with its own proof unit, or should such propositions be split into a theorem unit (which would need a new statement id for the existing proof)? Raised as objection 17 of round 1 of the attack on lesson 07."
+  - from: lesson.grp.homs.aut-of-cyclic
+    note: "The plan gave this lesson the statement id grp.homs.units-mod-p-cyclic (the units modulo a prime are cyclic). The lesson does not define it, because another cluster owns the result: grp.abelian.finite-subgroup-of-field-cyclic is written (with two proofs) and grp.foundations.primitive-root-mod-p is planned. The lesson cites both and takes the fact as known. If the orchestrator wants the id kept, it should be an alias of one of those."
+  - from: lesson.grp.homs.aut-of-cyclic
+    note: "The gate did not resolve ids that appear only in lessons/groups/foundations/plan.yaml (grp.foundations.generators-of-finite-cyclic, grp.foundations.totient-formula, grp.foundations.units-mod-p-cyclic), although the writer rules say plan ids may be cited. The lesson uses the blueprint ids grp.foundations.generators-of-cyclic, grp.foundations.totient-multiplicative and grp.foundations.primitive-root-mod-p instead; when foundations writes those lessons, the two sets of ids should be reconciled."

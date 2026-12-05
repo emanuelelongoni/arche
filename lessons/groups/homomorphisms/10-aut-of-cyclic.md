@@ -248,13 +248,13 @@ So $\rho$ is an isomorphism, and comparing orders gives $\varphi(n) = \varphi(m_
 
 *Idea.* Build, for each $i$, an integer that is $1$ modulo $m_i$ and $0$ modulo every other $m_j$; then any list of residues is a combination of these.
 
-Well-definedness, the homomorphism property and injectivity are as in Proof A. Let $M_i = n / m_i$, the product of the $m_j$ with $j \ne i$. By fact (ii) of Proof A applied to the pairwise coprime numbers $m_j$, $j \ne i$, with product $M_i$: $m_i$ shares no prime with any $m_j$, $j \ne i$, so $\gcd(M_i, m_i) = 1$. By Bezout choose integers $t_i, s_i$ with $t_i M_i + s_i m_i = 1$, and put $E_i = t_i M_i$. Then $E_i \equiv 1 \pmod{m_i}$, and $E_i \equiv 0 \pmod{m_j}$ for $j \ne i$, because $m_j$ divides $M_i$. Given units $[u_1], \dots, [u_r]$, put
+Well-definedness, the homomorphism property and injectivity are as in Proof A. Let $M_i = n / m_i$, the product of the $m_j$ with $j \ne i$. A prime dividing $M_i$ divides some $m_j$ with $j \ne i$, and $m_j$ is coprime to $m_i$; so $\gcd(M_i, m_i) = 1$. By Bezout choose integers $t_i, s_i$ with $t_i M_i + s_i m_i = 1$, and put $E_i = t_i M_i$. Then $E_i \equiv 1 \pmod{m_i}$, and $E_i \equiv 0 \pmod{m_j}$ for $j \ne i$, because $m_j$ divides $M_i$. Given units $[u_1], \dots, [u_r]$, put
 
 $$x = u_1 E_1 + u_2 E_2 + \dots + u_r E_r .$$
 
 Modulo $m_j$ every term with $i \ne j$ vanishes and $u_j E_j \equiv u_j$, so $x \equiv u_j \pmod{m_j}$ for each $j$. As in Proof A, $x$ is then coprime to $n$ and $\rho([x]_n) = ([u_1], \dots, [u_r])$. $\blacksquare$
 
-*Uses.* Fact (ii) of [[grp.homs.units-mod-n-decomposition.proof-injective-then-count]], Bezout's identity.
+*Uses.* Facts (i) and (ii) of [[grp.homs.units-mod-n-decomposition.proof-injective-then-count]], Bezout's identity.
 *Packaging.* Direct: an explicit preimage.
 
 **Comparing the two proofs.** The two proofs differ only in surjectivity: Proof A counts (an injective map between finite sets of the same size is onto) and Proof B constructs. Proof A is shorter and shows why $n = m_1 \cdots m_r$ is the right size; Proof B gives an algorithm, and its idempotents $E_i$ (each satisfies $E_i^2 \equiv E_i$ modulo $n$) generalise to any commutative ring with pairwise comaximal ideals, where counting is not available. Exercise 17 gives a third route, inside group theory: restrict automorphisms of $C_{mn}$ to its subgroups of orders $m$ and $n$.
@@ -547,7 +547,7 @@ $C_n$ is abelian, so inversion $\iota \colon x \mapsto x^{-1}$ is an automorphis
 
 **Techniques.** None from the registry. The solution exhibits one element of order $2$ and applies Lagrange's theorem.
 
-**Where else.** Pairing each unit $u$ modulo $n$ with $-u$, which is different from $u$ when $n \ge 3$, gives the same parity count; that move is used in [[grp.abelian.product-of-all-elements]]. The evenness of $\varphi(q)$ is what drives Proof B of [[grp.homs.cyclic-unit-groups]].
+**Where else.** Pairing each unit $u$ modulo $n$ with $-u$, which is different from $u$ when $n \ge 3$, gives the same parity count without Lagrange's theorem; [[grp.abelian.product-of-all-elements]] pairs elements with their inverses in the same way. The evenness of $\varphi(q)$ is what drives Proof B of [[grp.homs.cyclic-unit-groups]].
 
 </details>
 

@@ -1,0 +1,861 @@
+# FALLBACK ROUTE, superseded by lessons/blueprint/grp.cosets.yaml wherever that file plans a lesson. Kept for lessons the blueprint has not yet planned.
+# Route of the grp.cosets cluster: "Cosets, index and normal subgroups".
+#
+# Numbers under `must_cover` refer to the cluster session's private must-cover list
+# (121 items). The list itself is not in the repository and must not be copied here.
+# Every number from 1 to 121 appears under exactly one lesson.
+
+cluster: grp.cosets
+written: 2026-12-04
+note: route written by the cluster session because the orchestrator's blueprint was not yet available
+
+conventions:
+  index: >-
+    Write [G:H] for the index of a subgroup H of G: the number of left cosets, which
+    may be infinite. Use this one symbol throughout. G/H is the set of left cosets
+    (a group when H is normal), H\G the set of right cosets, H\G/K the set of double
+    cosets. For a subset X of G that is a union of left cosets of H (for example the
+    product set X = KH), X/H is the set of left cosets of H contained in X and |X/H|
+    their number; the bracket [X:H] is kept for the case in which X is a subgroup.
+  conjugation: >-
+    The conjugate of a by x is x a x^{-1}, always written out in full; the conjugate
+    of a subset S by x is x S x^{-1}. Do not use exponent notation for conjugation.
+    With this convention, conjugating by x and then by y is conjugating by yx, and
+    "x normalises H" means x H x^{-1} = H. Where the must-cover list writes a
+    conjugate as an exponent it means this same element x a x^{-1}. If a lesson
+    cannot avoid a short form, it uses a left superscript and says so at first use.
+  commutator: >-
+    [x, y] = x y x^{-1} y^{-1}, matching tech.trap-a-commutator-in-two-normal-subgroups
+    in the registry. Commutators are needed only in lesson 13 and the mixed sheet;
+    the lesson defines the symbol where it first uses it.
+  normal_subgroup_symbol: >-
+    One symbol only, N normal in G written with the FORMAT.md symbol. No second
+    symbol for a proper normal subgroup: say "proper" in words. Lesson 7 mentions
+    once that some authors use a strict symbol.
+  dihedral: "D_n has order 2n, with a rotation r of order n and a reflection s satisfying s r s^{-1} = r^{-1}."
+  permutations: >-
+    Permutations compose right to left, so (1 2)(1 3) = (1 3 2). Every product of
+    permutations in a lesson is recomputed by its check script.
+  orders_and_words: >-
+    |g| is the order of an element, {e} the trivial subgroup. "H and K permute"
+    means HK = KH as sets, not that their elements commute. "Periodic" means that
+    every element has finite order (grp.foundations says "torsion"; give both words
+    once). Z, Z/n and matrix groups under addition are written additively, with
+    cosets a + H.
+  finiteness: >-
+    State each result with the weakest finiteness hypothesis under which the proof
+    works (finite index, or one finite subgroup) and say so, even where the
+    must-cover item assumes that G is finite. Test every counting statement against
+    an infinite group before fixing its hypotheses.
+  ids: >-
+    Exercises are x.grp.cosets.<lesson-slug>.<nn>. Ids listed under `owns` and
+    `false_statements` are fixed by this plan; a writer may add further ids inside
+    grp.cosets but may not rename these.
+
+# Moves that this cluster needs and that are not in lessons/techniques/registry.yaml.
+# They go into proposals.yaml under `techniques`; lessons may cite them from there.
+proposed_techniques:
+  - id: tech.apply-to-the-inverse
+    name: Apply the statement to the inverse as well
+    move: "A statement proved for every element a also holds for a^{-1}; apply it there and carry the result back, to turn an inclusion into an equality or a one-sided condition into a two-sided one."
+    instances: [grp.cosets.normal-subgroup, grp.cosets.product-is-subgroup, grp.cosets.left-right-bijection, grp.cosets.false-normality-on-generators-one-sided]
+    near: [tech.check-on-generators]
+  - id: tech.move-past-a-normal-subgroup
+    name: Move an element past a normal subgroup
+    move: "For N normal in G, rewrite a n as n' a and n a as a n'' with n', n'' in N, so that the elements of N in a product can all be collected on one side."
+    instances: [grp.cosets.normal-weak-commutativity, grp.cosets.quotient-group, grp.cosets.product-with-normal, grp.cosets.join-of-normal-subgroups]
+    near: [tech.multiply-by-a-normal-subgroup, tech.work-in-a-quotient]
+  - id: tech.count-cosets-in-a-product
+    name: Count the cosets inside a product set
+    move: "The left cosets of K contained in HK correspond to the left cosets of H cap K in H, by h(H cap K) -> hK; no normality and no finiteness is needed, and HK need not be a subgroup."
+    instances: [grp.cosets.cosets-in-product, grp.cosets.product-formula, grp.cosets.poincare, grp.cosets.index-two-half-or-all, grp.cosets.double-coset-size]
+    near: [tech.slide-across-the-diamond, tech.fibres-are-cosets, tech.bound-the-index-of-an-intersection]
+  - id: tech.derive-a-necessary-condition-and-test-it
+    name: Derive a necessary condition, then test whether it suffices
+    move: "Assume that the construction works, specialise the choices (take one representative to be e, one factor to be trivial) to extract a condition that must hold, and then try to prove the construction from that condition alone."
+    instances: [grp.cosets.product-is-subgroup, grp.cosets.coset-product-well-defined, grp.cosets.compatible-partition-is-normal-cosets]
+    near: [tech.ask-for-the-converse, tech.ask-what-the-proof-used]
+  - id: tech.split-as-product-of-outside-elements
+    name: Write an inside element as a product of two outside elements
+    move: "If H is a proper subgroup and y lies outside it, every h in H is (h y) y^{-1} with both factors outside H; so what is known about the elements outside a proper subgroup can be carried to the elements inside."
+    instances: [grp.cosets.periodic-outside-centre, lesson.grp.cosets.dedekind-and-permutable, lesson.grp.cosets.mixed-sheet]
+    near: [tech.check-on-generators]
+
+# Must-cover items that state the same mathematics. Each number is still assigned to
+# exactly one lesson; where both members of a group fall in one lesson, cover them as
+# one statement with its proof plus one exercise in a different form (compute,
+# find-flaw, order-lines, example-hunt), not as two copies.
+near_duplicates:
+  - [22, 71]
+  - [11, 12]
+  - [26, 57]
+  - [32, 86]
+  - [50, 64]
+  - [30, 60]
+  - [39, 46]
+  - [70, 80]
+  - [33, 36, 100]
+  - [35, 98]
+  - [21, 5, 52]
+  - [19, 112]
+  - [48, 77, 7]
+  - [43, 49]
+  - [45, 118, 120]
+  - [47, 67]
+  - [54, 62, 116, 121]
+  - [83, 107]
+  - [92, 97]
+
+# Places where this cluster leans on another cluster. Each goes into proposals.yaml.
+cross_cluster:
+  - {lesson: 1, uses: grp.order.equivalence-and-partition, for: "the cosets as the classes of an equivalence relation"}
+  - {lesson: 1, uses: grp.order.well-defined-map, for: "rules on representatives that do or do not define maps on cosets"}
+  - {lesson: 2, uses: grp.foundations.order-of-element, for: "the order of an element is the order of the cyclic subgroup it generates"}
+  - {lesson: 2, uses: grp.zoo.units-mod-n, for: "the unit group of Z/n, in which Euler's theorem is Lagrange's theorem; the lesson proves that the units form a group if the zoo lesson is not yet written"}
+  - {lesson: 2, uses: grp.permutations.a4-no-subgroup-of-order-6, for: "the witness to the false converse of Lagrange; this cluster gives its own proof by cosets"}
+  - {lesson: 6, uses: grp.actions.class-equation, for: "conjugacy classes are defined here only as far as items 67 and 74 need; the full treatment belongs to grp.actions"}
+  - {lesson: 6, uses: grp.permutations.conjugacy-is-cycle-type, for: "conjugating a permutation relabels its cycles; used for computation, proved in grp.permutations"}
+  - {lesson: 7, uses: grp.permutations.alternating-group, for: "A_n has index 2 in S_n"}
+  - {lesson: 9, uses: grp.foundations.cyclic-classification, for: "item 115 needs the notion of isomorphism and the cyclic group of order n"}
+  - {lesson: 9, uses: grp.homs.quotient-universal-property, for: "the projection G -> G/N is named but homomorphisms are left to grp.homs"}
+  - {lesson: 10, uses: grp.order.modular-lattice, for: "the normal subgroups form a modular lattice: connection only, with the modular identity as an exercise"}
+  - {lesson: 11, uses: grp.actions.coset-action, for: "the core as the kernel of the action on cosets: connection only; the lesson proves everything directly"}
+  - {lesson: 12, uses: grp.actions.orbit, for: "double cosets as orbits of H on G/K: connection only"}
+  - {lesson: 13, uses: grp.zoo.q8, for: "the subgroups of Q_8"}
+  - {lesson: 14, uses: grp.homs.second-isomorphism, for: "item 102"}
+  - {lesson: 14, uses: grp.homs.third-isomorphism, for: "item 102"}
+  - {lesson: 14, uses: grp.actions.coset-action, for: "item 102: the core of a subgroup of finite index has finite index, without Poincare's theorem"}
+
+lessons:
+
+  - n: 1
+    slug: cosets
+    file: 01-cosets.md
+    id: lesson.grp.cosets.cosets
+    title: Cosets of a subgroup
+    hard: false
+    owns:
+      - {id: grp.cosets.set-product, kind: definition, gist: "the product ST of two subsets of a group, the translates aS and Sa, longer products; the product is associative and {e} is neutral for it"}
+      - {id: grp.cosets.set-product-laws, kind: theorem, gist: "the set product distributes over unions on both sides; over intersections only an inclusion holds; aS = aT forces S = T"}
+      - {id: grp.cosets.coset, kind: definition, gist: "left coset aH and right coset Ha of a subgroup H, representatives, the sets G/H and H\\G"}
+      - {id: grp.cosets.coset-equality, kind: theorem, gist: "aH = bH iff b lies in aH iff a^{-1}b lies in H; the mirror statement for right cosets; every element of a coset represents it"}
+      - {id: grp.cosets.cosets-partition, kind: theorem, gist: "the left cosets of H are the classes of an equivalence relation, so they partition G, and each is in bijection with H; likewise on the right"}
+      - {id: grp.cosets.left-right-bijection, kind: theorem, gist: "aH -> Ha^{-1} is a well-defined bijection from left cosets to right cosets"}
+      - {id: grp.cosets.index, kind: definition, gist: "the index [G:H]: the number of left cosets, equal to the number of right cosets, possibly infinite; and the count of cosets of H inside a subset that is a union of them"}
+      - {id: grp.cosets.eg-cosets-of-a-line, kind: example, gist: "the cosets of a line through the origin in the plane are the parallel lines"}
+      - {id: grp.cosets.eg-left-and-right-cosets-in-s3, kind: example, gist: "all left and right cosets of the subgroup generated by (1 2) in S_3, and of A_3"}
+    false_statements:
+      - {id: grp.cosets.false-coset-is-subgroup, gist: "a coset aH is a subgroup; it is one only when a lies in H"}
+      - {id: grp.cosets.false-left-coset-is-right-coset, gist: "aH = Ha for every subgroup; witness in S_3"}
+      - {id: grp.cosets.false-ah-to-ha-well-defined, gist: "aH -> Ha is a map from left cosets to right cosets; two representatives of one left coset give different right cosets in S_3"}
+      - {id: grp.cosets.false-rule-on-representatives-defines-map, gist: "any formula in a representative defines a map on cosets; squaring on the cosets of the even integers does not"}
+      - {id: grp.cosets.false-set-of-squares-is-product-set, gist: "the set of k-th powers of the elements of S is the k-fold product set of S"}
+      - {id: grp.cosets.false-set-product-distributes-over-intersection, gist: "S(T cap U) = ST cap SU; only one inclusion holds"}
+    pair: >-
+      Case 1: the subgroup 3Z of Z, whose cosets are the three residue classes.
+      Case 2: the subgroup generated by (1 2) in S_3, with its three left cosets
+      listed (and, beside them, its three right cosets, which are different sets).
+      Shared: the cosets are disjoint, cover the group, all have as many elements as
+      the subgroup, and each is fixed by naming any one of its elements.
+    techniques: [tech.turn-coset-equality-into-membership, tech.partition-and-compare-sizes, tech.check-well-definedness, tech.search-the-small-groups-first, tech.realise-inside-a-concrete-group]
+    must_cover: [11, 12, 16, 22, 29, 53, 56, 71, 73, 88]
+    notes: >-
+      Order: set product first (16, 88, the warning of 56), since a coset is a set
+      product; then cosets (12), the equality criterion and the partition (22, 71),
+      the left-right bijection (29), and only then the index (11), because the index
+      needs 29 to be independent of the side. Give the partition two proofs with
+      different ideas: (A) check that "a^{-1}b in H" is an equivalence relation and
+      identify its classes (this is 71); (B) show directly that two cosets with a
+      common element are equal. Items 22 and 71 are one piece of mathematics:
+      theorem plus an exercise in another form. Item 11's second half (counting the
+      cosets of H inside a subset such as KH) is defined here because lessons 3, 5
+      and 12 use it; follow `conventions.index`. Lagrange's formula is NOT in this
+      lesson: say that the equal sizes give it and point to grp.cosets.lagrange.
+      The exemplar in grp.actions cites grp.cosets.coset both for the equality
+      criterion and for "distinct cosets are disjoint and of equal size", so the
+      definition unit must point to coset-equality and cosets-partition by id.
+      Item 29 is the first well-definedness check of the cluster; set it beside the
+      rule aH -> Ha, which fails, and beside item 53. For 88, give witnesses for
+      both strict inclusions. Exercises from outside the lesson: cosets of the
+      matrices of determinant 1 in GL_n, cosets of the unit circle in the non-zero
+      complex numbers, cosets of a subgroup of a cyclic group (grp.foundations).
+
+  - n: 2
+    slug: lagrange
+    file: 02-lagrange.md
+    id: lesson.grp.cosets.lagrange
+    title: Lagrange's theorem and the index in a tower
+    hard: false
+    owns:
+      - {id: grp.cosets.lagrange, kind: theorem, gist: "for a subgroup H of a finite group G, |G| = [G:H] |H|; so |H| divides |G|"}
+      - {id: grp.cosets.order-of-element-divides, kind: theorem, gist: "in a finite group the order of every element divides |G|, and g^{|G|} = e"}
+      - {id: grp.cosets.prime-order-cyclic, kind: theorem, gist: "a group of prime order is cyclic, generated by any element other than e, and has no subgroups but {e} and itself"}
+      - {id: grp.cosets.tower, kind: definition, gist: "a tower of subgroups: a chain K <= H <= G"}
+      - {id: grp.cosets.transversal, kind: definition, gist: "a left transversal of H in G: a set with exactly one element from each left coset"}
+      - {id: grp.cosets.index-multiplicative, kind: theorem, gist: "for K <= H <= G, [G:K] is finite iff [G:H] and [H:K] are, and then [G:K] = [G:H][H:K]; the products of two transversals form a transversal"}
+      - {id: grp.cosets.euler-function, kind: definition, gist: "phi(n): the number of integers from 1 to n coprime to n, which is the order of the unit group of Z/n"}
+      - {id: grp.cosets.euler-theorem, kind: theorem, gist: "if gcd(a, n) = 1 then a^{phi(n)} is congruent to 1 modulo n"}
+      - {id: grp.cosets.fermat-little, kind: theorem, gist: "if p is prime and does not divide a then a^{p-1} is congruent to 1 modulo p"}
+      - {id: grp.cosets.eg-infinite-subgroup-of-infinite-index, kind: example, gist: "an infinite group with an infinite subgroup of infinite index"}
+    false_statements:
+      - {id: grp.cosets.false-converse-of-lagrange, gist: "a finite group has a subgroup of every order dividing its order; A_4 has none of order 6"}
+      - {id: grp.cosets.false-element-of-every-divisor-order, gist: "a finite group has an element of every order dividing its order; V_4 has none of order 4"}
+      - {id: grp.cosets.false-fermat-converse, gist: "if a^{n-1} is 1 modulo n for some a > 1 then n is prime; witness n = 341, a = 2, to be checked by script"}
+      - {id: grp.cosets.false-euler-without-coprimality, gist: "a^{phi(n)} is 1 modulo n for every a; fails when a and n share a factor"}
+      - {id: grp.cosets.false-lagrange-for-subsets-closed-under-product, gist: "Lagrange's conclusion for a submonoid of a finite monoid; a witness shows that inverses are used"}
+    pair: >-
+      Case 1: S_3, with every subgroup listed (orders 1, 2, 2, 2, 3, 6) and the order
+      of every element. Case 2: the unit group of Z/7, with the powers of each
+      element and the subgroups they generate (orders 1, 2, 3, 6). Shared: every
+      order of a subgroup and of an element divides 6, and the subgroup's cosets
+      tile the group.
+    techniques: [tech.partition-and-compare-sizes, tech.realise-inside-a-concrete-group, tech.squeeze-by-coprime-divisibility, tech.test-against-infinite-groups, tech.ask-for-the-converse, tech.pigeonhole-on-powers, tech.count-two-ways]
+    must_cover: [6, 10, 14, 24, 25, 38, 40, 89, 114]
+    notes: >-
+      Lagrange (38) has in effect one idea, the partition into cosets of equal size;
+      say so honestly, and note that the orbit-stabiliser route in grp.actions is
+      the same idea. The corollaries offer real second proofs: for Euler (24) give
+      (A) Lagrange in the unit group and (B) multiplying all the units by a and
+      comparing the two products, which works in any finite abelian group; for
+      Fermat (25) give a third idea (induction on a with binomial coefficients, or
+      counting necklaces) and compare. Item 40 is stated for finite G: prove the
+      general form given under grp.cosets.index-multiplicative, by showing that the
+      products of a transversal of H in G with a transversal of K in H form a
+      transversal of K in G, and observe that Lagrange is the case K = {e}. Use the
+      letters of the anchor (K <= H <= G). Item 14 fixes the representative of H
+      itself to be e: decide whether the definition requires that and say so. Item
+      10: phi is also used by grp.foundations.totient-sum, so record in
+      proposals.yaml that the definition may need to move there; if the zoo lesson
+      on unit groups is not written, prove in a line or two that the units of Z/n
+      form a group. The false converse of Lagrange is owned here (FORMAT.md cites
+      the id): prove that A_4 has no subgroup of order 6 by cosets alone (a
+      subgroup of index 2 would have to contain every 3-cycle g, since two of H,
+      gH, g^2 H coincide), and point to the second proof by squares in lesson 7 and
+      to grp.permutations.a4-no-subgroup-of-order-6. Standard exercises to include:
+      subgroups of coprime orders meet trivially; a group of order p^2 or pq and
+      the orders its elements can have; a group of even order has an element of
+      order 2 (pairing g with its inverse); groups of order 4 are abelian; the
+      index of nZ in Z and of mZ in nZ.
+
+  - n: 3
+    slug: product-of-subgroups
+    file: 03-product-of-subgroups.md
+    id: lesson.grp.cosets.product-of-subgroups
+    title: The product set HK and its size
+    hard: false
+    owns:
+      - {id: grp.cosets.trivial-intersection, kind: definition, gist: "subgroups H, K that meet trivially: H cap K = {e}"}
+      - {id: grp.cosets.product-formula, kind: theorem, gist: "for finite subgroups H, K of a group, |HK| = |H||K| / |H cap K|, whether or not HK is a subgroup"}
+      - {id: grp.cosets.cosets-in-product, kind: theorem, gist: "h(H cap K) -> hK is a bijection from H/(H cap K) onto the left cosets of K contained in HK; no finiteness is assumed"}
+      - {id: grp.cosets.unique-factorisation-in-product, kind: theorem, gist: "each element of HK is hk for exactly as many pairs as H cap K has elements; the expression is unique iff H cap K = {e}, which for finite H, K says |HK| = |H||K|"}
+      - {id: grp.cosets.eg-two-transpositions-in-s3, kind: example, gist: "in S_3 the product of two subgroups of order 2 has four elements and is not a subgroup"}
+      - {id: grp.cosets.eg-product-in-z12, kind: example, gist: "in Z/12 the subgroups generated by 2 and by 3: every sum arises twice"}
+    false_statements:
+      - {id: grp.cosets.false-size-of-product-is-product, gist: "|HK| = |H||K| always; fails whenever the intersection is not trivial"}
+      - {id: grp.cosets.false-product-size-divides-order, gist: "|HK| divides |G|; in S_3 it can be 4"}
+      - {id: grp.cosets.false-product-formula-three-subgroups, gist: "|HKL| = |H||K||L| / |H cap K cap L|; the three subgroups of order 2 in V_4 refute it"}
+      - {id: grp.cosets.false-large-subgroups-can-miss, gist: "two subgroups whose orders multiply to more than |G| can meet trivially; the formula forbids it"}
+    pair: >-
+      Case 1: S_3 with H generated by (1 2) and K by (1 3): the four products hk are
+      four different elements. Case 2: D_4 with H = {e, s, r^2, r^2 s} and
+      K = {e, rs, r^2, r^3 s}: the sixteen products give each of the eight elements
+      of D_4 exactly twice, and H cap K has two elements. Shared: every element of
+      HK arises from the same number of pairs, and that number is |H cap K|.
+    techniques: [tech.fibres-are-cosets, tech.count-two-ways, tech.partition-and-compare-sizes, tech.compare-sizes-to-force-equality, tech.squeeze-by-coprime-divisibility, tech.count-cosets-in-a-product, tech.drop-a-hypothesis]
+    must_cover: [17, 26, 32, 50, 57, 86, 87]
+    notes: >-
+      Two proofs of the product formula with different ideas: (A) the multiplication
+      map from H x K onto HK has fibres all of size |H cap K| (this is item 57;
+      write the fibre over hk out exactly); (B) HK is a union of left cosets of K,
+      and grp.cosets.cosets-in-product counts them. Compare: (A) counts pairs, (B)
+      survives when the groups are infinite and is what lessons 5, 7 and 12 reuse.
+      A third proof through an action of H x K is recorded in the grp.actions
+      exemplar: mention it under Connections only. Items 32 and 86 are the same
+      statement: one theorem (in the general bijective form) and one exercise in a
+      different form. Item 50: recompute the product of the two transpositions
+      right to left before writing it down, and assert it in the check script. Item
+      17 also introduces a dot notation for a product with trivial intersection:
+      mention it once and do not use it. Whether HK is a subgroup is the subject of
+      lesson 4; here only observe that 4 does not divide 6. Standard consequences
+      for the exercises: two subgroups of order p meet trivially or coincide;
+      subgroups of orders 5 and 5 in a group of order 20; a group of order pq with
+      p > q has at most one subgroup of order p; if |H| and |K| exceed the square
+      root of |G| the intersection is not trivial; |HK| when one order is prime.
+
+  - n: 4
+    slug: product-is-subgroup
+    file: 04-product-is-subgroup.md
+    id: lesson.grp.cosets.product-is-subgroup
+    title: When HK is a subgroup, and Dedekind's modular law
+    hard: false
+    owns:
+      - {id: grp.cosets.product-is-subgroup, kind: theorem, gist: "for subgroups H, K: HK is a subgroup iff KH is contained in HK iff HK is contained in KH iff HK = KH iff KH is a subgroup; then HK is the join of H and K"}
+      - {id: grp.cosets.join-of-permuting-family, kind: theorem, gist: "for subgroups that permute in pairs, the product H_1 ... H_n is a subgroup and is their join; for an infinite family the join is the union of such products over finite subfamilies"}
+      - {id: grp.cosets.dedekind-law, kind: theorem, gist: "if H <= L then H(K cap L) = HK cap L, as sets, for any subgroup K"}
+      - {id: grp.cosets.modular-cancellation, kind: theorem, gist: "if A <= B, A cap C = B cap C and AC = BC, then A = B"}
+      - {id: grp.cosets.order-of-product-element, kind: theorem, gist: "if H, K are finite and HK is a subgroup, the order of hk divides |H||K|"}
+      - {id: grp.cosets.eg-permuting-without-commuting, kind: example, gist: "in D_6 a reflection subgroup and the rotations of order 3 permute as sets although their elements do not commute"}
+    false_statements:
+      - {id: grp.cosets.false-product-always-subgroup, gist: "the product of two subgroups is a subgroup"}
+      - {id: grp.cosets.false-distributive-law-for-subgroups, gist: "A(B cap C) = AB cap AC for all subgroups; V_4 refutes it, and the modular law is what survives"}
+      - {id: grp.cosets.false-three-factor-product-forces-permuting, gist: "if G = HKL then H, K, L permute in pairs"}
+      - {id: grp.cosets.false-order-of-product-divides, gist: "the order of hk divides |h||k| for any two elements of finite order"}
+      - {id: grp.cosets.false-permuting-is-transitive, gist: "if H permutes with K and K with L then H permutes with L"}
+    pair: >-
+      Case 1: S_3 with H generated by (1 2) and K by (1 3): HK and KH are different
+      four-element sets and neither is closed under the product. Case 2: D_6 with H
+      generated by a reflection s and K by r^2 (order 3): hk and kh differ for most
+      pairs, yet HK and KH are the same six-element set, and it is a subgroup.
+      Shared: whether HK is a subgroup is decided by comparing the sets HK and KH,
+      not by whether elements commute.
+    techniques: [tech.apply-dedekind-modular-law, tech.apply-to-the-inverse, tech.derive-a-necessary-condition-and-test-it, tech.search-the-small-groups-first, tech.drop-a-hypothesis, tech.squeeze-by-coprime-divisibility, tech.ask-for-the-converse]
+    must_cover: [30, 39, 60, 64, 85, 90, 105, 108]
+    notes: >-
+      Item 60 is the route by which 30 is found: write the proof of
+      grp.cosets.product-is-subgroup so that the necessary condition is derived
+      first and then shown to suffice, and make the discovery itself an `explore`
+      exercise or the Idea of the proof. The five conditions give in effect one
+      proof idea (inverses reverse products); say so. Item 108 uses other letters:
+      state it with the anchor's letters (H <= L) and note that K may be any subset
+      for one inclusion. Item 85 follows from the modular law in one line. Item 39:
+      state exactly, as in the gist; the proof inducts on the number of members and
+      needs that H_1 ... H_{n-1} permutes with H_n. Say precisely what "factors
+      from distinct members" means and that the order of the members can be fixed in
+      advance. The normal case (item 46) is drawn as a corollary in lesson 10.
+      [check-truth] 90: settle with a witness or a proof. A candidate witness to
+      test first: in S_3 take two different subgroups of order 2 and L = A_3 (or
+      simply L = G). 105: believed true, because |HK| divides |H||K| by the product
+      formula and hk lies in the subgroup HK; prove it, and set beside it the false
+      neighbour without the subgroup hypothesis. 64 overlaps item 50 of lesson 3:
+      make it an example-hunt in a group other than S_3 (D_4 or A_4). Normal
+      subgroups are not yet defined: the fact that a normal subgroup permutes with
+      every subgroup belongs to lesson 10 (grp.cosets.product-with-normal) and the
+      word "permutable" to lesson 13; here say "H and K permute".
+
+  - n: 5
+    slug: poincare
+    file: 05-poincare.md
+    id: lesson.grp.cosets.poincare
+    title: The index of an intersection (Poincaré's theorem)
+    hard: true
+    owns:
+      - {id: grp.cosets.intersection-of-cosets, kind: theorem, gist: "a(H cap K) = aH cap aK; so two elements lie in one coset of H cap K iff they lie in one coset of H and in one coset of K"}
+      - {id: grp.cosets.poincare, kind: theorem, gist: "if H, K have finite index in G then [G : H cap K] <= [G:H][G:K]; a finite intersection of subgroups of finite index has finite index"}
+      - {id: grp.cosets.index-of-intersection-equality, kind: theorem, gist: "for H, K of finite index, [G : H cap K] = [G:H][G:K] iff HK = G"}
+      - {id: grp.cosets.index-of-intersection-divides, kind: theorem, gist: "if moreover HK is a subgroup then [G : H cap K] = [G:H][HK:K], which divides [G:H][G:K]"}
+      - {id: grp.cosets.coprime-indices, kind: theorem, gist: "if [G:H] and [G:K] are finite and coprime then G = HK and [G : H cap K] = [G:H][G:K]"}
+      - {id: grp.cosets.poincare-several-subgroups, kind: theorem, gist: "[G : A cap B cap C] <= [G:A][G:B][G:C], with the exact conditions for equality and for divisibility; and the bound for n subgroups"}
+    false_statements:
+      - {id: grp.cosets.false-index-of-intersection-is-product, gist: "[G : H cap K] = [G:H][G:K] always; take H = K"}
+      - {id: grp.cosets.false-index-of-intersection-divides-product, gist: "[G : H cap K] divides [G:H][G:K] for all H, K; two subgroups of order 2 in S_3 give 6 and 9"}
+      - {id: grp.cosets.false-infinite-intersection-finite-index, gist: "an intersection of infinitely many subgroups of finite index has finite index; the subgroups nZ of Z"}
+      - {id: grp.cosets.false-coprime-orders-give-product, gist: "the mirror of the coprime-index theorem with orders in place of indices: subgroups of coprime orders need not have HK = G"}
+    pair: >-
+      Case 1: Z with H = 4Z and K = 6Z: the intersection is 12Z, of index 12, less
+      than 24, and H + K = 2Z is not Z. Case 2: S_4 with H the dihedral subgroup of
+      order 8 (index 3) and K the stabiliser of the point 4 (index 4): H cap K has
+      order 2, so index 12 = 3 x 4, and HK = S_4. Shared: the index of the
+      intersection is at most the product of the indices, with equality exactly
+      when the product set is the whole group.
+    techniques: [tech.bound-the-index-of-an-intersection, tech.count-cosets-in-a-product, tech.squeeze-by-coprime-divisibility, tech.partition-and-compare-sizes, tech.test-against-infinite-groups, tech.dualise-the-statement, tech.strengthen-the-statement-to-induct]
+    must_cover: [23, 37, 42, 63, 81, 82, 113, 117]
+    notes: >-
+      Hard: G may be infinite throughout; only the indices are finite, so no proof
+      may divide orders. Two proofs of Poincare's inequality with different ideas:
+      (A) the tower G >= H >= H cap K, with [H : H cap K] equal to the number of
+      cosets of K inside HK (lesson 3), which is at most [G:K]; (B) the injective
+      map from G/(H cap K) to G/H x G/K, whose injectivity is item 82. Compare: (A)
+      gives the equality and divisibility cases at once (23, 37), (B) generalises
+      to any number of subgroups and is the registry's
+      tech.bound-the-index-of-an-intersection. Item 23 is stated for finite G:
+      prove it under finite indices and check that the proof never uses |G|. Item
+      81: the index of the intersection is a multiple of both indices by
+      grp.cosets.index-multiplicative, hence of their product, and is at most the
+      product; then the equality case gives G = HK. Items 63, 113, 117 are one
+      development: apply the two-subgroup results to A cap B and C. The equality
+      condition in 113 looks unsymmetric in A, B, C: have the writer prove it as
+      stated and then ask, in an `explore` exercise, why it is symmetric after all.
+      Do not treat the core here (lesson 11). Exercises from outside: subgroups of
+      Z and gcd/lcm (grp.foundations), the product formula of lesson 3 on finite
+      examples, checked by script.
+
+  - n: 6
+    slug: conjugation
+    file: 06-conjugation.md
+    id: lesson.grp.cosets.conjugation
+    title: Conjugation of elements, subsets and subgroups
+    hard: false
+    owns:
+      - {id: grp.cosets.conjugate, kind: definition, gist: "the conjugate x a x^{-1} of a by x; conjugation by x as a bijection of G"}
+      - {id: grp.cosets.conjugation-rules, kind: theorem, gist: "conjugation by x respects products, inverses and integer powers and preserves orders; conjugating by x and then by y is conjugating by yx"}
+      - {id: grp.cosets.conjugacy-relation, kind: theorem, gist: "being conjugate is an equivalence relation; its classes are the conjugacy classes (introduced lightly; grp.actions treats them in full)"}
+      - {id: grp.cosets.conjugate-subset, kind: definition, gist: "the conjugate x S x^{-1} of a subset; the set of all conjugates of elements of S by elements of T, as distinct from the family of conjugate subsets"}
+      - {id: grp.cosets.conjugate-subgroup, kind: theorem, gist: "a conjugate of a subgroup is a subgroup of the same order, and two conjugates x H x^{-1}, y H y^{-1} are equal iff y^{-1} x normalises H"}
+      - {id: grp.cosets.conjugation-preserves-lattice, kind: theorem, gist: "the conjugate of an intersection, or of a join, of any family of subgroups is the intersection, or join, of the conjugates"}
+      - {id: grp.cosets.index-of-conjugate, kind: theorem, gist: "conjugating by x carries the cosets of H to the cosets of x H x^{-1}, so the two subgroups have the same index"}
+      - {id: grp.cosets.conjugation-to-a-power, kind: theorem, gist: "if a x a^{-1} = x^t then a^k x a^{-k} = x^{t^k} for every integer k >= 0"}
+      - {id: grp.cosets.eg-similar-matrices, kind: example, gist: "similar matrices are conjugates in the general linear group: one linear map in two bases"}
+    false_statements:
+      - {id: grp.cosets.false-conjugate-in-group-means-conjugate-in-subgroup, gist: "two elements of H that are conjugate in G are conjugate in H; the two 3-cycles of A_3 inside S_3"}
+      - {id: grp.cosets.false-conjugation-to-a-power-for-negative-k, gist: "if a x a^{-1} is a power of x then so is a^{-1} x a; false for an element of infinite order"}
+      - {id: grp.cosets.false-conjugate-into-itself-means-equal, gist: "if x H x^{-1} is contained in H then it equals H; false in an infinite group, true when H is finite or of finite index"}
+      - {id: grp.cosets.false-same-order-means-conjugate, gist: "elements of the same order are conjugate"}
+      - {id: grp.cosets.false-conjugate-of-product-reverses, gist: "x(ab)x^{-1} = (x b x^{-1})(x a x^{-1}); a slip to set as a find-flaw"}
+    pair: >-
+      Case 1: in S_3, conjugating (1 2) by each of the six elements gives the three
+      transpositions, each twice: the conjugate by x is the transposition of the
+      relabelled points. Case 2: in D_4 acting on a square, r s r^{-1} is the
+      reflection in the axis of s turned by r. Shared: a conjugate of a is the same
+      kind of element as a, seen after the relabelling x; it has the same order and
+      does the same thing to the relabelled figure.
+    techniques: [tech.transport-structure-along-an-isomorphism, tech.conjugate-by-relabelling, tech.realise-inside-a-concrete-group, tech.test-against-infinite-groups, tech.turn-coset-equality-into-membership, tech.search-the-small-groups-first]
+    must_cover: [8, 9, 69, 70, 72, 74, 75, 80, 91, 110]
+    notes: >-
+      Follow `conventions.conjugation` exactly; items 8, 9 and 75 use an exponent
+      notation, which is to be translated, with the composition rule rechecked in
+      the translated form. Item 9 distinguishes the set of conjugates of the
+      elements of S by the elements of T from the family of conjugate subsets: keep
+      that distinction in words. Items 70 and 80 are one theorem (for a family)
+      plus an exercise (for two subgroups, in a concrete group). False as written:
+      item 110 says "all integers k". Prove it for k >= 0 by induction and settle
+      the negative case with a witness: test the affine maps a(x) = 2x and
+      b(x) = x + 1 of the rationals, where a b a^{-1} = b^2; and state what is true
+      when x has finite order n (then t is invertible modulo n and the exponent is
+      read modulo n). The same witness shows a conjugate of a subgroup properly
+      inside it, which lesson 10 needs for item 41; own both false statements here
+      and let lesson 10 cite them. Item 74: the class in H is contained in the
+      class in G met with H, and the inclusion can be strict. Conjugacy classes are
+      grp.actions' territory: define them only as far as items 67 and 74 need and
+      record the overlap in proposals.yaml. Item 91 is used by lessons 11 and 12.
+      Computations with permutations may use the relabelling rule, cited from
+      grp.permutations; every one is asserted by script.
+
+  - n: 7
+    slug: normal-subgroups
+    file: 07-normal-subgroups.md
+    id: lesson.grp.cosets.normal-subgroups
+    title: Normal subgroups and subgroups of index 2
+    hard: false
+    owns:
+      - {id: grp.cosets.normal-subgroup, kind: definition, gist: "N is normal in G: a N a^{-1} is contained in N for all a; equivalently a N a^{-1} = N for all a; equivalently aN = Na for all a"}
+      - {id: grp.cosets.normal-iff-cosets-agree, kind: theorem, gist: "a subgroup is normal iff every left coset is a right coset iff every right coset is a left coset iff (ab in H iff ba in H) for all a, b"}
+      - {id: grp.cosets.normal-weak-commutativity, kind: theorem, gist: "if N is normal then a n = n' a and n a = a n'' for suitable n', n'' in N: elements pass N at the cost of changing the element of N"}
+      - {id: grp.cosets.index-two-normal, kind: theorem, gist: "a subgroup H of index 2 is normal, and G is the disjoint union of H and aH for any a outside H"}
+      - {id: grp.cosets.index-two-squares, kind: theorem, gist: "if [G:H] = 2 then g^2 lies in H for every g"}
+      - {id: grp.cosets.index-two-half-or-all, kind: theorem, gist: "if [G:M] = 2 then every subgroup S lies in M or meets it in a subgroup of index 2 in S"}
+      - {id: grp.cosets.eg-alternating-and-rotations, kind: example, gist: "A_n in S_n and the rotations in D_n are normal because they have index 2"}
+      - {id: grp.cosets.eg-first-normal-subgroups, kind: example, gist: "{e} and G; every subgroup of an abelian group; a non-normal subgroup of S_3 beside them"}
+    false_statements:
+      - {id: grp.cosets.false-index-three-normal, gist: "a subgroup of index 3 is normal"}
+      - {id: grp.cosets.false-normal-means-elementwise-commuting, gist: "if N is normal then an = na for all a in G and n in N"}
+      - {id: grp.cosets.false-abelian-subgroup-is-normal, gist: "an abelian subgroup is normal"}
+      - {id: grp.cosets.false-unique-subgroup-of-index-two, gist: "a group has at most one subgroup of index 2; V_4 has three"}
+      - {id: grp.cosets.false-half-or-all-for-index-three, gist: "the index-2 dichotomy with 3 in place of 2: S cap M has index 1 or 3 in S"}
+      - {id: grp.cosets.false-all-squares-in-subgroup-means-index-two, gist: "a proper subgroup containing every square has index 2"}
+    pair: >-
+      Case 1: A_3 in S_3: list the left and the right cosets and see that they are
+      the same two sets, although (1 2) does not commute with (1 2 3). Case 2: the
+      subgroup {e, r^2} of D_4: its four left cosets are its four right cosets.
+      (The second case has index 4, so the phenomenon is not only about index 2.)
+      Shared: aN = Na as sets for every a, without a commuting with the elements
+      of N.
+    techniques: [tech.turn-coset-equality-into-membership, tech.apply-to-the-inverse, tech.partition-and-compare-sizes, tech.count-cosets-in-a-product, tech.move-past-a-normal-subgroup, tech.search-the-small-groups-first, tech.drop-a-hypothesis]
+    must_cover: [5, 13, 21, 27, 33, 35, 52, 55, 58, 98, 100]
+    notes: >-
+      Item 58 is the step that turns the inclusion into the equality: put it in the
+      proof that the formulations agree, name the move, and note the second route
+      for finite groups (a conjugate has as many elements as H). The one-sided
+      inclusion for a single element does not give equality in an infinite group:
+      cite grp.cosets.false-conjugate-into-itself-means-equal from lesson 6. Item
+      13 mentions a second symbol for a proper normal subgroup: follow
+      `conventions.normal_subgroup_symbol`. Items 33 and 100 are one statement:
+      prove it here by cosets (if g is outside H then g^2 H is not gH); the proof
+      through the quotient of order 2 (item 36) is a second proof placed in lesson
+      9 with id grp.cosets.index-two-squares.proof-quotient-of-order-two. Items 35
+      and 98 are one statement: prove it for arbitrary G in the form of the gist
+      (SM = G as a set when S is not inside M, then grp.cosets.cosets-in-product),
+      and make the finite count an exercise in another form. Item 5 is the
+      definition that 21 is about; it needs no unit of its own. Use
+      index-two-squares to give the second proof that A_4 has no subgroup of order
+      6 (the first is in lesson 2). The centre is defined in lesson 8 and quotients
+      in lesson 9: do not use them in proofs here. Products and intersections of
+      normal subgroups, and the failure of transitivity, are lesson 10.
+
+  - n: 8
+    slug: centre-centraliser-normaliser
+    file: 08-centre-centraliser-normaliser.md
+    id: lesson.grp.cosets.centre-centraliser-normaliser
+    title: Centre, centralisers and normalisers
+    hard: false
+    owns:
+      - {id: grp.cosets.centraliser, kind: definition, gist: "C_G(a), the elements commuting with a, and C_G(S) for a subset or subgroup S, the intersection of the C_G(s); both are subgroups"}
+      - {id: grp.cosets.centre, kind: definition, gist: "Z(G), the elements commuting with everything; a subgroup; G is centreless when Z(G) = {e}"}
+      - {id: grp.cosets.centre-is-normal, kind: theorem, gist: "Z(G) is normal in G, and so is every subgroup of Z(G)"}
+      - {id: grp.cosets.centre-on-generators, kind: theorem, gist: "if S generates G then Z(G) is the intersection of the C_G(s), s in S: commuting with the generators is enough"}
+      - {id: grp.cosets.normaliser, kind: definition, gist: "an element a normalises H when a H a^{-1} = H; N_G(H) is the set of such elements"}
+      - {id: grp.cosets.normaliser-largest, kind: theorem, gist: "N_G(H) is a subgroup containing H as a normal subgroup, and for H <= K <= G, H is normal in K iff K <= N_G(H)"}
+      - {id: grp.cosets.centraliser-normal-in-normaliser, kind: theorem, gist: "C_G(H) is a normal subgroup of N_G(H)"}
+      - {id: grp.cosets.self-normalising, kind: definition, gist: "H is self-normalising when N_G(H) = H"}
+      - {id: grp.cosets.centre-proper-in-centralisers, kind: theorem, gist: "in a non-abelian group Z(G) is a proper subgroup of C_G(g) for every g"}
+      - {id: grp.cosets.eg-normalisers-in-s3, kind: example, gist: "the normalisers of the subgroups of order 3 and of order 2 in S_3"}
+    false_statements:
+      - {id: grp.cosets.false-centraliser-is-normal, gist: "C_G(a) is normal in G"}
+      - {id: grp.cosets.false-normaliser-is-normal, gist: "N_G(H) is normal in G"}
+      - {id: grp.cosets.false-centre-of-subgroup-in-centre, gist: "Z(H) is contained in Z(G) for H <= G; the true inclusion is Z(G) cap H in Z(H)"}
+      - {id: grp.cosets.false-centraliser-is-abelian, gist: "the centraliser of an element is abelian"}
+      - {id: grp.cosets.false-commuting-is-transitive, gist: "if a commutes with b and b with c then a commutes with c"}
+      - {id: grp.cosets.false-normaliser-defined-by-inclusion, gist: "the elements a with a H a^{-1} contained in H form a subgroup; in an infinite group they need not"}
+    pair: >-
+      Case 1: S_3: the elements commuting with (1 2) are e and (1 2); those
+      commuting with (1 2 3) are the three elements of A_3. Case 2: D_4: the
+      elements commuting with s are e, s, r^2, r^2 s; those commuting with r are the
+      four rotations. Shared: the elements commuting with a always form a subgroup,
+      it contains every power of a and the centre, and its size varies with a.
+    techniques: [tech.measure-the-failure-with-a-subgroup, tech.check-on-generators, tech.define-the-smallest-such-object, tech.transport-structure-along-an-isomorphism, tech.search-the-small-groups-first, tech.test-against-infinite-groups]
+    must_cover: [4, 7, 18, 19, 43, 48, 49, 59, 68, 76, 77, 94, 95, 112]
+    notes: >-
+      Many small items; several coincide (19 with 112, 48 with 77 and 7, 43 with the
+      last part of 49): one statement each, with the twin as an exercise in another
+      form (order-lines or fill-step for the subgroup tests). The first two parts of
+      item 49 (abelian groups, {e} and G) already appear as examples in lesson 7;
+      this lesson proves the part about the centre and covers the item. Item 59 is
+      tech.check-on-generators: C_G(a) is a subgroup, so if it contains a
+      generating set it is G; use it to compute the centres of D_n (both parities),
+      Q_8, S_n for n >= 3 and GL_2 of a field, asserting each by script where
+      finite. Item 68: believed true (g lies in its own centraliser; treat g
+      central and g not central separately); prove it. Normaliser: define it with
+      equality, and own the false statement about defining it by inclusion, using
+      the witness of lesson 6. Items 94, 95: compute by hand and by script. Worth
+      including: C_G(x a x^{-1}) = x C_G(a) x^{-1} and the same for normalisers;
+      the number of conjugates of H equals [G : N_G(H)], proved by a bijection of
+      cosets (grp.actions proves it again by orbit-stabiliser); a subgroup of prime
+      index is normal or self-normalising. The embedding of N_G(H)/C_G(H) in the
+      automorphism group belongs to grp.homs: Connections only.
+
+  - n: 9
+    slug: quotient-groups
+    file: 09-quotient-groups.md
+    id: lesson.grp.cosets.quotient-groups
+    title: Quotient groups
+    hard: true
+    owns:
+      - {id: grp.cosets.compatible-partition, kind: definition, gist: "a partition of a set with a product for which multiplying blocks through chosen representatives is well defined; associativity then passes to the blocks"}
+      - {id: grp.cosets.coset-product-well-defined, kind: theorem, gist: "for H <= G the rule (aH)(bH) = abH is independent of the representatives iff H is normal"}
+      - {id: grp.cosets.quotient-group, kind: theorem, gist: "for N normal in G the cosets form a group G/N under (aN)(bN) = abN, which is also the set product; identity N, inverse a^{-1}N; of order [G:N]"}
+      - {id: grp.cosets.compatible-partition-is-normal-cosets, kind: theorem, gist: "in a group, the compatible partitions are exactly the partitions into cosets of a normal subgroup, namely the block of e"}
+      - {id: grp.cosets.rule-on-cosets, kind: theorem, gist: "a rule given on representatives defines a map on G/H iff it gives equal values on a and ah for all h in H"}
+      - {id: grp.cosets.quotient-by-centre-cyclic, kind: theorem, gist: "if N <= Z(G) and G/N is cyclic then G is abelian; in particular if G/Z(G) is cyclic then G is abelian"}
+      - {id: grp.cosets.index-of-centre-not-prime, kind: theorem, gist: "the index of the centre is never a prime; in particular no group has a centre of index 2"}
+      - {id: grp.cosets.index-two-squares.proof-quotient-of-order-two, kind: proof, gist: "second proof that squares lie in a subgroup of index 2: the quotient has order 2"}
+      - {id: grp.cosets.centreless-extension, kind: theorem, gist: "if N is normal in G and both N and G/N have trivial centre then G has trivial centre"}
+      - {id: grp.cosets.eg-integers-mod-n, kind: example, gist: "the quotient of Z by nZ is cyclic of order n, generated by the coset of 1"}
+      - {id: grp.cosets.eg-integer-matrices-mod-even, kind: example, gist: "2 x 2 integer matrices under addition modulo those with even entries: sixteen cosets, represented by the 0-1 matrices, every non-zero one of order 2"}
+      - {id: grp.cosets.eg-d4-mod-centre, kind: example, gist: "D_4 modulo its centre: four cosets with the multiplication table of V_4"}
+    false_statements:
+      - {id: grp.cosets.false-coset-product-for-any-subgroup, gist: "cosets of any subgroup can be multiplied through representatives; fails for a subgroup of order 2 in S_3"}
+      - {id: grp.cosets.false-partition-product-on-a-monoid, gist: "any partition into intervals of the integers under multiplication is compatible; a three-block witness"}
+      - {id: grp.cosets.false-abelian-quotient-means-abelian, gist: "if N and G/N are abelian then G is abelian"}
+      - {id: grp.cosets.false-abelian-central-quotient-means-abelian, gist: "if G/Z(G) is abelian then G is abelian; cyclic cannot be weakened to abelian"}
+      - {id: grp.cosets.false-quotient-by-centre-is-centreless, gist: "G/Z(G) has trivial centre"}
+      - {id: grp.cosets.false-quotient-is-a-subgroup, gist: "G/N is isomorphic to a subgroup of G; Q_8 modulo its centre"}
+      - {id: grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients, gist: "isomorphic normal subgroups have isomorphic quotients; two subgroups of order 2 in C_4 x C_2"}
+    pair: >-
+      Case 1: Z modulo 5Z: adding two residue classes through any representatives
+      gives the same class. Case 2: D_4 modulo {e, r^2}: the four cosets, with the
+      product of two cosets worked out from every choice of representatives, always
+      landing in one coset. Shared: the product of two cosets does not depend on the
+      representatives chosen, and the reason in both cases is that the subgroup is
+      normal.
+    techniques: [tech.check-well-definedness, tech.work-in-a-quotient, tech.turn-coset-equality-into-membership, tech.move-past-a-normal-subgroup, tech.derive-a-necessary-condition-and-test-it, tech.rule-out-cyclic-central-quotient, tech.distinguish-by-an-invariant, tech.search-the-small-groups-first]
+    must_cover: [15, 28, 34, 36, 51, 61, 79, 83, 107, 115]
+    notes: >-
+      Hard: the whole lesson turns on well-definedness, in both directions. Order
+      of the proofs: 28 first (sufficiency by moving an element past N; necessity
+      by specialising the representatives, as the item indicates), then 34, then
+      the converse theorem for partitions (15). Give the group structure two
+      proofs with different ideas: (A) representatives, checking the axioms; (B)
+      the set product, (aN)(bN) = a(Nb)N = abN, where associativity is that of
+      grp.cosets.set-product; compare them. Item 15's counterexample lives in a
+      monoid, not a group: say so, and keep it as a false statement. Homomorphisms
+      are grp.homs: name the projection a -> aN but prove nothing about kernels;
+      identify quotients by an explicit bijection that respects products, or by
+      order together with a generator. Item 115 needs "isomorphic" and the cyclic
+      group of order n from grp.foundations: flag the dependence. Item 36 is the
+      second proof of a lesson 7 statement: write it as a proof unit with the id
+      given. Item 107 describes a situation that cannot occur (a centre of index 2
+      would make G/Z(G) cyclic, hence G abelian, hence Z(G) = G): have the reader
+      carry out the steps the item asks for and then show that no such group
+      exists, as an example-hunt whose answer is "none", and state the general
+      fact grp.cosets.index-of-centre-not-prime. [check-truth] 79: believed true (a
+      central element of G maps to a central element of G/N, so lies in N, so is
+      central in N); prove it or find a witness. Item 61 is the working rule of
+      the lesson: state it as grp.cosets.rule-on-cosets and use item 53 of lesson 1
+      as its standing non-example. Quotients to compute in the exercises, each by
+      script: Z/12 by the subgroup generated by 4, D_n by its rotations, Q_8 by its
+      centre, S_4 by V_4 (order 6, not abelian), the non-zero complex numbers by
+      the unit circle, R by Z; and the facts that the order of aN divides the order
+      of a, and that G/N is abelian iff every x y x^{-1} y^{-1} lies in N.
+
+  - n: 10
+    slug: normal-subgroup-lattice
+    file: 10-normal-subgroup-lattice.md
+    id: lesson.grp.cosets.normal-subgroup-lattice
+    title: "Intersections, products and generators of normal subgroups; normality is not transitive"
+    hard: true
+    owns:
+      - {id: grp.cosets.product-with-normal, kind: theorem, gist: "if N is normal in G and H <= G then HN = NH is a subgroup and H cap N is normal in H; if H is normal too then HN is normal"}
+      - {id: grp.cosets.intersection-of-normal, kind: theorem, gist: "the intersection of any family of normal subgroups is normal"}
+      - {id: grp.cosets.join-of-normal-subgroups, kind: theorem, gist: "the join of a family of normal subgroups is normal and consists of the finite products of elements taken from distinct members"}
+      - {id: grp.cosets.normal-subgroup-lattice, kind: theorem, gist: "the normal subgroups of G form a complete lattice under inclusion, with intersection as meet and product as join, closed inside the lattice of all subgroups"}
+      - {id: grp.cosets.normality-on-generators, kind: theorem, gist: "if S generates G and T generates H, then H is normal in G iff s t s^{-1} and s^{-1} t s lie in H for all s in S, t in T; the second family may be dropped when G is finite"}
+      - {id: grp.cosets.order-of-product-of-normal-subgroups, kind: theorem, gist: "for normal subgroups N_1, ..., N_m of a finite group, |N_1 ... N_m| divides |N_1| ... |N_m|"}
+      - {id: grp.cosets.eg-klein-four-in-s4, kind: example, gist: "V_4 = {e, (1 2)(3 4), (1 3)(2 4), (1 4)(2 3)} is normal in S_4"}
+      - {id: grp.cosets.eg-s4-as-product-of-non-normal, kind: example, gist: "S_4 is the product of a dihedral subgroup of order 8 and a copy of S_3, neither of them normal"}
+    false_statements:
+      - {id: grp.cosets.false-normality-transitive, gist: "if H is normal in K and K is normal in G then H is normal in G; a subgroup of order 2 of V_4 inside S_4"}
+      - {id: grp.cosets.false-normality-on-generators-one-sided, gist: "conjugating the generators of H by the generators of G, without their inverses, is enough in every group"}
+      - {id: grp.cosets.false-product-normal-means-factor-normal, gist: "if HK is normal then H or K is normal"}
+      - {id: grp.cosets.false-normal-subgroups-commute-elementwise, gist: "elements of two normal subgroups commute; true when the two meet trivially"}
+      - {id: grp.cosets.false-intersection-with-subgroup-normal-in-group, gist: "if N is normal in G then H cap N is normal in G"}
+      - {id: grp.cosets.false-union-of-normal-subgroups, gist: "the union of two normal subgroups is a normal subgroup"}
+    pair: >-
+      Case 1: S_4 with V_4 and K = {e, (1 2)(3 4)}: K is normal in V_4 and V_4 is
+      normal in S_4, but conjugating by (1 3) moves K to another subgroup of V_4.
+      Case 2: D_4 with H = {e, s} inside {e, s, r^2, r^2 s}: each is normal in the
+      next, but r s r^{-1} = r^2 s. Shared: each step is normal and the composite is
+      not; the elements of the big group move the small subgroup about inside the
+      middle one.
+    techniques: [tech.check-on-generators, tech.apply-to-the-inverse, tech.move-past-a-normal-subgroup, tech.multiply-by-a-normal-subgroup, tech.trap-a-commutator-in-two-normal-subgroups, tech.test-against-infinite-groups, tech.realise-inside-a-concrete-group, tech.conjugate-by-relabelling, tech.apply-dedekind-modular-law, tech.search-the-small-groups-first]
+    must_cover: [31, 41, 45, 46, 54, 62, 84, 96, 116, 118, 120, 121]
+    notes: >-
+      Hard, because of item 41. FALSE AS WRITTEN for infinite groups: item 41
+      conjugates the generators of H by the generators of G only. The elements a
+      with a H a^{-1} contained in H are closed under products but not, in an
+      infinite group, under inverses, so the test must also use the inverses of
+      the generators of G (or assume G finite, or H finite, or that the generators
+      of G have finite order). The writer settles this with a witness and a
+      proof: test the affine maps a(x) = 2x, b(x) = x + 1 of the rationals with
+      G generated by a and b and H by b (lesson 6 owns the two false statements
+      this rests on); prove the corrected statement through N_G(H) being a
+      subgroup (lesson 8) and tech.check-on-generators; and prove the finite case
+      separately. State the theorem for arbitrary generating sets, not only finite
+      ones. Items 45 and 118 are one statement and 46 and 120 another: theorem
+      plus an exercise in a different form each. For 46, cite
+      grp.cosets.join-of-permuting-family (lesson 4, item 39) and add normality by
+      grp.cosets.conjugation-preserves-lattice; state the infinite case exactly.
+      Item 31: the proof that HN is normal when both are conjugates the product
+      factor by factor; its last clause is the false statement that item 96
+      witnesses. Item 96: check by script that the intersection of the two
+      subgroups has order 2, so that the product has 24 elements, and that neither
+      is normal. Items 54, 62, 116, 121 are the pair and one false statement; prove
+      that V_4 is normal in S_4 twice, by the relabelling rule (cited from
+      grp.permutations) and by this lesson's own test on generators. Item 84:
+      induction on m with the product formula. The lattice being modular is owned
+      by grp.order.modular-lattice: prove the modular identity for normal
+      subgroups as an exercise from grp.cosets.dedekind-law and record the link.
+
+  - n: 11
+    slug: core-and-normal-closure
+    file: 11-core-and-normal-closure.md
+    id: lesson.grp.cosets.core-and-normal-closure
+    title: The core and the normal closure
+    hard: true
+    owns:
+      - {id: grp.cosets.core, kind: theorem, gist: "the intersection of all conjugates of H is normal in G, lies in H, and contains every normal subgroup of G that lies in H: the core of H"}
+      - {id: grp.cosets.core-finite-index, kind: theorem, gist: "a subgroup of finite index n has at most n conjugates, so its core has finite index: every subgroup of finite index contains a normal subgroup of finite index"}
+      - {id: grp.cosets.normal-closure, kind: theorem, gist: "the normal closure of a subset X: the intersection of the normal subgroups containing X, which is the subgroup generated by all conjugates of elements of X"}
+      - {id: grp.cosets.class-generates-normal, kind: theorem, gist: "the subgroup generated by a conjugacy class is normal"}
+      - {id: grp.cosets.intersection-of-finite-index-subgroups, kind: theorem, gist: "the intersection of all subgroups of finite index of G is normal in G"}
+      - {id: grp.cosets.eg-core-and-closure-in-s4, kind: example, gist: "a dihedral subgroup of order 8 in S_4: three conjugates, core V_4, normal closure S_4"}
+    false_statements:
+      - {id: grp.cosets.false-set-of-conjugates-is-normal-closure, gist: "the conjugates of the elements of X already form the normal closure, without generating"}
+      - {id: grp.cosets.false-finite-index-contains-nontrivial-normal, gist: "the core of a proper non-trivial subgroup is non-trivial"}
+      - {id: grp.cosets.false-normal-closure-of-intersection, gist: "the normal closure of H cap K is the intersection of the normal closures; the matching statement for cores is true"}
+      - {id: grp.cosets.false-normal-closure-is-whole-group, gist: "the normal closure of a non-normal subgroup is G; a reflection in D_4"}
+      - {id: grp.cosets.false-conjugates-cover-the-group, gist: "the conjugates of a proper subgroup of a finite group can cover it; they cannot, and the count is an exercise"}
+    pair: >-
+      Case 1: S_4 with H a dihedral subgroup of order 8: its three conjugates meet
+      in V_4 and together generate S_4. Case 2: D_4 with H = {e, s}: its two
+      conjugates meet in {e} and generate {e, s, r^2, r^2 s}. Shared: a subgroup
+      that is not normal sits between two normal subgroups built from its
+      conjugates, the largest normal subgroup inside it and the smallest one
+      containing it.
+    techniques: [tech.combine-all-conjugates, tech.define-the-smallest-such-object, tech.measure-the-failure-with-a-subgroup, tech.bound-the-index-of-an-intersection, tech.check-on-generators, tech.transport-structure-along-an-isomorphism, tech.test-against-infinite-groups, tech.dualise-the-statement]
+    must_cover: [20, 44, 47, 67, 119]
+    notes: >-
+      Hard, and few must-cover items, so the depth comes from proofs and
+      exercises. Normal closure: prove existence from above (closed under
+      intersection, lesson 10) and the description from inside (47), and compare
+      the two as tech.define-the-smallest-such-object asks. Items 47 and 67 are
+      one statement and a special case. Core: give the same two views, from inside
+      (intersection of conjugates) and from above (join of the normal subgroups
+      inside H). grp.cosets.core-finite-index uses grp.cosets.index-of-conjugate
+      (lesson 6), the count of conjugates by coset representatives, and
+      grp.cosets.poincare (lesson 5); the bound it gives is weak, and the sharp one
+      (index dividing n!) belongs to grp.actions.n-factorial: Connections only.
+      Item 102, which reaches the same finiteness without Poincare, is in the
+      mixed sheet. Item 119: conjugation permutes the subgroups of finite index
+      (item 91) and commutes with intersection (item 70). Exercises: cores and
+      closures in S_3, D_n, A_4, S_4 by script; the core of H cap K; the closure
+      of a transposition in S_n and of a 3-cycle in A_4; a finite group is not the
+      union of the conjugates of a proper subgroup, via [G : N_G(H)] from lesson 8
+      (level 3); the same statement tested in an infinite group (level 4,
+      [check-truth]: the writer must settle whether it survives, with a witness
+      or a proof, before setting it); a quotient by a normal closure.
+
+  - n: 12
+    slug: double-cosets
+    file: 12-double-cosets.md
+    id: lesson.grp.cosets.double-cosets
+    title: Double cosets
+    hard: false
+    owns:
+      - {id: grp.cosets.double-coset, kind: definition, gist: "for subgroups H, K and x in G, the double coset HxK; the set H\\G/K of double cosets"}
+      - {id: grp.cosets.double-cosets-partition, kind: theorem, gist: "the double cosets HxK partition G; each is a union of left cosets of K and a union of right cosets of H"}
+      - {id: grp.cosets.double-coset-size, kind: theorem, gist: "HxK contains exactly [H : H cap x K x^{-1}] left cosets of K; for finite H, K, |HxK| = |H||K| / |H cap x K x^{-1}|"}
+      - {id: grp.cosets.double-coset-counting-formula, kind: theorem, gist: "summing over representatives x of the double cosets: [G:K] is the sum of the [H : H cap x K x^{-1}], and for finite G, |G| is the sum of the |H||K| / |H cap x K x^{-1}|"}
+      - {id: grp.cosets.double-coset-and-normaliser, kind: theorem, gist: "HxH is a single left coset of H iff x H x^{-1} contains H; for finite H iff x normalises H"}
+      - {id: grp.cosets.eg-double-cosets-in-s3, kind: example, gist: "the double cosets of a subgroup of order 2 in S_3: one of size 2 and one of size 4"}
+    false_statements:
+      - {id: grp.cosets.false-double-cosets-same-size, gist: "all double cosets HxK have the same number of elements"}
+      - {id: grp.cosets.false-double-coset-size-divides-order, gist: "the size of a double coset divides |G|"}
+      - {id: grp.cosets.false-double-coset-symmetric, gist: "HxK = KxH"}
+      - {id: grp.cosets.false-double-coset-is-coset-of-product, gist: "HxK is a coset of the set HK; true when K is normal"}
+    pair: >-
+      Case 1: S_3 with H = K generated by (1 2): the two double cosets are H itself
+      and the other four elements. Case 2: D_4 with H = K = {e, s}: three double
+      cosets, {e, s}, {r^2, r^2 s} and the remaining four elements. Shared: the
+      double cosets partition the group and each is made of whole left cosets of K
+      and whole right cosets of H, but, unlike cosets, they differ in size.
+    techniques: [tech.partition-and-compare-sizes, tech.count-cosets-in-a-product, tech.fibres-are-cosets, tech.count-two-ways, tech.transport-structure-along-an-isomorphism, tech.restrict-the-action-to-a-subgroup, tech.tabulate-and-guess, tech.search-the-small-groups-first]
+    must_cover: []
+    notes: >-
+      No must-cover item mentions double cosets; they are in the cluster's scope
+      in clusters.yaml, and this lesson is their place. Proof of the size formula:
+      HxK = (H . x K x^{-1}) x, a right translate of a product of two subgroups, so
+      lessons 3 and 6 give the count; a second proof counts the fibres of
+      (h, k) -> h x k. State the first part without finiteness. Note that HK is
+      the double coset of e, so lesson 3 is the case x = e. The view of double
+      cosets as the orbits of H on G/K belongs to grp.actions
+      (tech.restrict-the-action-to-a-subgroup): Connections and "where else" only;
+      no proof here may use an action. grp.cosets.double-coset-and-normaliser:
+      state the finite and the infinite case separately and settle the infinite
+      one with the witness of lesson 6. Exercises: all double cosets for several
+      pairs of subgroups of S_3, D_4, A_4, S_4 by script; when K is normal the
+      double cosets are the cosets of the subgroup HK (lesson 10); the number of
+      double cosets of H = K of size |H| is [N_G(H) : H] for finite H; an `explore`
+      exercise tabulating the number and sizes of the double cosets of a point
+      stabiliser in S_n; the product of two double cosets is a union of double
+      cosets.
+
+  - n: 13
+    slug: dedekind-and-permutable
+    file: 13-dedekind-and-permutable.md
+    id: lesson.grp.cosets.dedekind-and-permutable
+    title: Dedekind groups, permutable subgroups and periodic groups
+    hard: true
+    owns:
+      - {id: grp.cosets.dedekind-group, kind: definition, gist: "a Dedekind group: every subgroup is normal; Hamiltonian: Dedekind and not abelian; with the statement, unproved, of the classification of Hamiltonian groups"}
+      - {id: grp.cosets.dedekind-iff-cyclic-subgroups-normal, kind: theorem, gist: "every subgroup of G is normal iff every cyclic subgroup is"}
+      - {id: grp.cosets.q8-is-hamiltonian, kind: theorem, gist: "every subgroup of Q_8 is normal, and Q_8 is not abelian"}
+      - {id: grp.cosets.permutable-subgroups, kind: definition, gist: "subgroups H, K permute when HK = KH; H is permutable in G when it permutes with every subgroup; a normal subgroup is permutable"}
+      - {id: grp.cosets.maximal-permutable-is-normal, kind: theorem, gist: "a maximal subgroup that is permutable is normal"}
+      - {id: grp.cosets.inherited-property, kind: definition, gist: "a property of groups inherited by subgroups, and one inherited by quotients; the Dedekind property is both"}
+      - {id: grp.cosets.periodic-group, kind: definition, gist: "a periodic group: every element has finite order"}
+      - {id: grp.cosets.periodic-extension, kind: theorem, gist: "if N is normal in G and both N and G/N are periodic then G is periodic"}
+      - {id: grp.cosets.periodic-outside-centre, kind: theorem, gist: "if Z(G) is a proper subgroup and every element outside it has finite order, then G is periodic"}
+    false_statements:
+      - {id: grp.cosets.false-dedekind-is-abelian, gist: "a group all of whose subgroups are normal is abelian"}
+      - {id: grp.cosets.false-permutable-is-normal, gist: "a permutable subgroup is normal; a candidate witness of order 16 is to be confirmed by script"}
+      - {id: grp.cosets.false-product-of-dedekind-is-dedekind, gist: "a direct product of Dedekind groups is Dedekind; Q_8 x C_4 is to be tested"}
+      - {id: grp.cosets.false-inherited-by-quotients-means-by-subgroups, gist: "a property inherited by quotients is inherited by subgroups"}
+      - {id: grp.cosets.false-inherited-by-subgroups-means-by-quotients, gist: "a property inherited by subgroups is inherited by quotients"}
+      - {id: grp.cosets.false-hamiltonian-is-finite, gist: "a non-abelian group with every cyclic subgroup normal must be finite; periodic is all that follows"}
+    pair: >-
+      Case 1: Q_8: its subgroups are {e}, the centre, three cyclic subgroups of
+      order 4 and Q_8, and all are normal although ij and ji differ. Case 2:
+      Q_8 x C_3, of order 24: again not abelian, again every subgroup normal
+      (verified by script, and by hand through the coprime orders). Shared: both
+      are non-abelian with every subgroup normal, both contain Q_8, and every
+      element has finite order; the lesson asks which of these is forced. (D_4, of
+      the same order as Q_8 and with non-normal subgroups, stands beside them as
+      the contrasting example.)
+    techniques: [tech.search-the-small-groups-first, tech.test-against-infinite-groups, tech.check-on-generators, tech.assemble-from-normal-subgroup-and-quotient, tech.trap-a-commutator-in-two-normal-subgroups, tech.compute-with-central-commutators, tech.split-as-product-of-outside-elements, tech.supplement-a-maximal-subgroup, tech.multiply-by-a-normal-subgroup, tech.work-in-a-quotient, tech.ask-what-the-proof-used]
+    must_cover: [1, 2, 3, 65, 66, 78, 92, 93, 97, 103, 109]
+    notes: >-
+      Hard. Items 1, 3, 109 with the two anchors form the first half. The
+      classification of Hamiltonian groups is stated and NOT proved (the anchor
+      asks for the statement only): put it inside the definition unit, say plainly
+      that no proof is given, and record that in proposals.yaml; do not create a
+      theorem unit without a proof. [check-truth] 109: believed true; a route to
+      test is that H . g H g^{-1} is a subgroup containing the maximal subgroup H,
+      and that it cannot be G because writing g^{-1} as a product in it forces g
+      into H; the writer proves it or finds a witness. Lesson 4 uses "permute" for
+      a pair; this lesson owns the definition and the word "permutable", and cites
+      grp.cosets.product-with-normal (lesson 10) for normal implies permutable.
+      The witness for false-permutable-is-normal: test the group of order 16
+      generated by a of order 8 and b of order 2 with b a b^{-1} = a^5, and the
+      subgroup generated by b; assert permutability against every subgroup by
+      script, and do not call the witness smallest unless the script has searched
+      the smaller orders. The periodic programme (103, 93, 97, 92) stays together
+      as ONE level 4 `prove` exercise in parts, in this order: 103 (a commutator of
+      x and y lies in both cyclic subgroups, so is a power of each and commutes
+      with both), 93 (hence a non-central element has finite order), 97 (the
+      general lemma, owned as grp.cosets.periodic-outside-centre), 92 (the central
+      elements, as a special case of 97), conclusion. Follow
+      `conventions.commutator`. In 93 the writer must derive the exponents and
+      treat the case in which an exponent is zero; do not take the item's
+      exponents on trust. Do not also state the conclusion as a theorem unit with
+      a proof in the Proofs section: the exercise is its home, and the statement
+      of the classification is checked against it (Hamiltonian groups are
+      periodic). Items 2, 65, 66: the witnesses are the writer's choice and must
+      be verified; for 65 there are witnesses among finitely generated infinite
+      groups and also among finite groups (a bound on the number of generators),
+      for 66 among torsion-free groups. Item 78 uses lesson 9 and is
+      tech.assemble-from-normal-subgroup-and-quotient. Quotients of Dedekind
+      groups: prove directly from preimages, and note that the general
+      correspondence is grp.homs.correspondence.
+
+  - n: 14
+    slug: mixed-sheet
+    file: 14-mixed-sheet.md
+    id: lesson.grp.cosets.mixed-sheet
+    title: "Mixed sheet: cosets, index and normal subgroups"
+    hard: true
+    owns: []
+    false_statements: []
+    pair: >-
+      None: a mixed sheet draws on the whole cluster and has no single phenomenon
+      to show in two cases; the lesson says so in one sentence in place of the pair.
+    techniques: [tech.turn-coset-equality-into-membership, tech.partition-and-compare-sizes, tech.count-cosets-in-a-product, tech.squeeze-by-coprime-divisibility, tech.pigeonhole-on-powers, tech.bound-the-index-of-an-intersection, tech.combine-all-conjugates, tech.check-on-generators, tech.work-in-a-quotient, tech.slide-across-the-diamond, tech.act-on-cosets, tech.apply-dedekind-modular-law, tech.split-as-product-of-outside-elements, tech.search-the-small-groups-first, tech.test-against-infinite-groups, tech.drop-a-hypothesis]
+    must_cover: [99, 101, 102, 104, 106, 111]
+    notes: >-
+      At least 20 exercises, at least five forms, every level from 1 to 4, in an
+      order that does not follow the route; every lesson of the cluster is drawn
+      on at least once, and grp.foundations several times; no statement names its
+      method. The Statements and Proofs sections say in a sentence that the sheet
+      states nothing new. Placed here: 101 (count the translates: a subset and the
+      inverse-translate of another, too large to be disjoint); 111 (pigeonhole on
+      the cosets g^i H); 106 (cosets in a product plus multiplicativity; show by a
+      witness that the subgroup hypothesis is needed); 99; 104; 102. [check-truth]
+      99: believed true; a route to test is that a left coset equal to a right
+      coset forces its representative into N_G(H), after which the prime index
+      leaves N_G(H) no room; then drop "prime" and find a witness. [check-truth]
+      104: settle it; a route to test is that the subgroup HK has order prime to
+      |N| and so meets N trivially, which seems to need neither that N is normal
+      nor that HN is a subgroup; then drop the hypothesis that HK is a subgroup and
+      look for a witness in S_3. Present both as true-false with the dropped
+      hypothesis as a second part. CROSS-CLUSTER, item 102: it must avoid
+      Poincare's theorem, so the finite index of the core comes from the action on
+      cosets (grp.actions.coset-action), and the rest from
+      grp.homs.second-isomorphism and grp.homs.third-isomorphism applied to the
+      two cores; set it at level 4, name the outside statements by id in the
+      solution only, and list it in proposals.yaml. Further material in the
+      cluster's own words: a group that is the union of two proper subgroups (none
+      exists) and of three; subgroups of index 2 in S_n and D_n; the number of
+      subgroups of index 2 in an elementary abelian 2-group; groups with exactly
+      two, three or four subgroups; an order-lines exercise on the modular law; a
+      find-flaw on a rule on cosets; double cosets met without the word; a
+      quotient to identify; an explore exercise on which indices [G : Z(G)] occur.
+
+unplaced: []

@@ -1,0 +1,59 @@
+# Proposals from the grp.foundations cluster to the orchestrating session.
+techniques:
+- id: tech.expand-and-cancel
+  name: Expand a product and cancel
+  move: Write a group law as an equation between two words, expand both sides and cancel equal factors
+    from the outside in until a commutation relation or a smaller law is left.
+  instances:
+  - grp.foundations.square-law-abelian
+  - grp.foundations.shifted-power-law
+  - grp.foundations.three-consecutive-powers
+  - grp.foundations.cube-law
+  near:
+  - tech.evaluate-a-product-two-ways
+  note: The blueprint of grp.foundations names this technique; it is in neither the registry nor any proposals
+    file. Lesson 05 does not tag it until it is registered.
+cross_cluster_proofs: []
+cross_links: []
+disputed: []
+requests:
+- what: The blueprint lessons/blueprint/grp.foundations.yaml now exists, so references to its ids resolve.
+    Lessons 1 to 4 of this cluster were written before it, from plan.yaml, and write some forward references
+    in backticks; they can become bracketed references.
+- what: 'Widen the move of tech.act-on-itself-by-translation so that it also covers monoids: left multiplication
+    turns each element of a monoid into a map of the monoid to itself, the product into composition, and
+    the element is recovered as the value at the neutral element; only in a group are these maps permutations
+    and the action free.
+
+    '
+  from: lesson.grp.foundations.binary-operations
+  used_in:
+  - grp.foundations.generalised-associativity.proof-compose-left-translations
+- what: 'Several blueprint ids of grp.foundations are covered by first-run units under other ids, and
+    are not written under the blueprint id. Other clusters citing them should cite the written ids: binary-operation
+    -> grp.foundations.operation; semigroup-monoid -> grp.foundations.semigroup, grp.foundations.monoid;
+    identity-unique -> grp.foundations.neutral-element-unique; inverse-in-monoid-unique -> grp.foundations.inverse-in-a-monoid-unique;
+    inverse-unique -> grp.foundations.identity-and-inverse-unique; latin-square, equations-solvable ->
+    grp.foundations.cayley-table, grp.foundations.translations-are-bijections; even-order-involution ->
+    grp.foundations.even-order-has-involution; units-of-monoid -> grp.foundations.units-of-a-monoid; units-mod-n
+    -> grp.foundations.units-mod-n-form-a-group; integers-mod-n -> grp.foundations.eg-residues-under-addition;
+    symmetric-group-of-set -> grp.foundations.eg-bijections-of-a-set; general-linear-group -> grp.foundations.eg-invertible-matrices;
+    left-axioms-suffice -> grp.foundations.one-sided-axioms; division-axioms -> grp.foundations.division-characterisation;
+    finite-cancellative-semigroup -> grp.foundations.finite-cancellative-monoid; finite-group-finite-orders
+    -> grp.foundations.finite-group-is-torsion; order-invariants -> grp.foundations.order-of-conjugate;
+    false-infinite-group-infinite-order -> grp.foundations.false-torsion-group-is-finite (its contrapositive);
+    conjugate-power -> grp.foundations.order-of-conjugate (statement 1); false-power-of-product -> grp.foundations.false-square-of-product
+    and grp.foundations.false-inverse-of-product-keeps-the-order. Either the blueprint could record these
+    as aliases, or the gate could accept an alias list.'
+notes:
+- The blueprint names tech.replace-exponent-by-gcd for lesson order-of-power; it is not in the registry,
+  so lesson 06 does not tag it. Proof B of grp.foundations.roots-of-identity-among-powers makes that move;
+  if it is registered, lessons 04, 06 and 12 can tag it.
+- The blueprint names tech.pick-outside-and-multiply and tech.sit-inside-a-known-group for lesson subgroups;
+  neither is in the registry, so lesson 07 does not tag them. The first is the move of grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference;
+  the second is the habit of proving a set is a group by showing it is a subgroup of a group already known.
+- The blueprint names tech.draw-the-lattice for lesson subgroup-lattice (and tech.pick-outside-and-multiply
+  again); neither is in the registry, so lesson 09 does not tag them.
+- The blueprint names tech.exponent-map for lesson cyclic-groups; it is not in the registry, so lesson
+  10 does not tag it. Its move (send k to g^k and read off the structure of <g> from the integers) is
+  the proof grp.foundations.cyclic-classification.proof-exponent-map.

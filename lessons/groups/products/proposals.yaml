@@ -1,0 +1,97 @@
+techniques:
+- id: tech.bezout-idempotents
+  name: Build idempotents from Bezout coefficients
+  move: For coprime moduli or coprime orders, find for each one an integer that is 1 modulo it and 0 modulo the others (from um + vn = 1, or as (M/m_i)^phi(m_i)), then combine these linearly to hit any
+    prescribed tuple of residues, or to pull one component out of an element.
+  instances:
+  - grp.products.crt.proof-bezout-idempotents
+  - grp.products.crt-congruences.proof-euler-idempotents
+  - grp.products.eg-solve-by-idempotents
+  - x.grp.products.crt.01
+  - x.grp.products.crt.12
+  - grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic
+  near:
+  - tech.bezout-on-exponents
+  - tech.map-into-a-product-by-components
+  note: The blueprint of grp.products names this technique; it is not in the registry, so lesson 03 tags tech.bezout-on-exponents in its place until it is added.
+- id: tech.count-homomorphisms-from-test-groups
+  name: Count homomorphisms from test groups
+  move: Compare or cancel finite groups by counting the homomorphisms into them from every finite test group, sorted by kernel or by image.
+  instances:
+  - grp.products.hom-counts-determine-group
+  - grp.products.cancellation.proof-divide-the-hom-counts
+  - x.grp.products.homs-and-automorphisms-of-products.17
+  - x.grp.products.homs-and-automorphisms-of-products.18
+  - x.grp.products.homs-and-automorphisms-of-products.20
+  near:
+  - tech.count-two-ways
+  note: The plan of grp.series lists the same id.
+- id: tech.write-maps-between-sums-as-matrices
+  name: Write maps between products as matrices
+  move: Write a homomorphism between finite products of abelian groups as a matrix whose entries are homomorphisms between the factors; composition is matrix multiplication.
+  instances:
+  - grp.products.endomorphisms-as-matrices
+  - grp.products.eg-aut-of-c4-times-c2
+  - x.grp.products.homs-and-automorphisms-of-products.11
+  - x.grp.products.homs-and-automorphisms-of-products.12
+  - x.grp.products.homs-and-automorphisms-of-products.15
+  near:
+  - tech.map-into-a-product-by-components
+- id: tech.work-coordinatewise
+  name: Work coordinatewise
+  move: 'Check an identity in a product, finite or infinite, place by place: two elements of a product are equal exactly when all their coordinates are.'
+  instances:
+  - grp.products.infinite-direct-product.proof-componentwise-axioms
+  - x.grp.products.infinite-products-and-direct-sums.01
+  - x.grp.products.infinite-products-and-direct-sums.04
+  - x.grp.products.infinite-products-and-direct-sums.13
+  - x.grp.products.infinite-products-and-direct-sums.14
+  note: Named in the blueprint of grp.products; not in the registry, so lessons do not tag it until it is added.
+- id: tech.graph-of-a-homomorphism
+  name: Read a subgroup of a product as a graph
+  move: A subgroup L of G x H is the graph of a homomorphism G -> H exactly when the first projection restricts to a bijection L -> G; in general L/(A_0 x B_0) is the graph of an isomorphism A/A_0 -> B/B_0.
+  instances:
+  - grp.products.eg-graph-of-a-homomorphism
+  - x.grp.products.goursat.03
+  - x.grp.products.goursat.20
+  - grp.products.diagonal-subgroup.proof-goursat-data-of-an-overgroup
+  - grp.products.subgroups-of-cp-squared.proof-graphs-and-one-vertical-line
+  near:
+  - tech.project-onto-a-factor
+  note: Lesson 05 describes the move without an id until it is added.
+- id: tech.reduce-to-finitely-many
+  name: Reduce to finitely many coordinates or members
+  move: Any single identity in a direct sum or in a generated subgroup involves only finitely many coordinates or members, so settle it inside that finite piece, where results about finite families apply.
+  instances:
+  - grp.products.independence-is-finitary.proof-words-are-finite
+  - grp.products.internal-direct-sum.proof-reduce-to-finitely-many
+  - x.grp.products.infinite-products-and-direct-sums.06
+  - x.grp.products.infinite-products-and-direct-sums.11
+  - x.grp.products.infinite-products-and-direct-sums.17
+  near:
+  - tech.work-coordinatewise
+- id: tech.compare-cardinalities
+  name: Compare cardinalities
+  move: Show that two groups are not isomorphic, or that a group is not finitely generated, by showing that one is countable and the other is not.
+  instances:
+  - grp.products.cardinality-of-products
+  - grp.products.false-sum-equals-product
+  - x.grp.products.infinite-products-and-direct-sums.05
+  - x.grp.products.infinite-products-and-direct-sums.16
+  - x.grp.products.infinite-products-and-direct-sums.17
+  near:
+  - tech.reduce-to-finitely-many
+cross_cluster_proofs: []
+cross_links: []
+disputed: []
+requests:
+- The gate's banned-word check fires on ids inside [[...]] that contain 'trivially' (for example grp.products.normal-subgroup-meeting-factors-trivially, grp.cosets.coprime-orders-meet-trivially), so lessons
+  avoid citing those units. Please make the word check skip [[...]] references.
+- grp.series.remak-centreless-uniqueness and grp.series.eg-cancellation-fails-for-infinite-groups exist only in lessons/groups/series/plan.yaml, which the gate ignores because grp.series has a blueprint;
+  lesson 04 cites the blueprint ids grp.series.unique-decomposition-without-central-automorphisms and grp.series.false-cancellation-in-all-groups instead.
+- 'Duplicate planned proofs: grp.series lesson 09 plans grp.products.cancellation.proof-krull-remak-schmidt and .proof-counting-homomorphisms; grp.products lesson 04 writes grp.products.cancellation.proof-unique-indecomposable-factors
+  and .proof-divide-the-hom-counts. Please keep one set.'
+notes:
+- Lesson 04 states and proves cancellation only for finite A, B, G, H; whether it holds with only G finite (Hirshon) is left unsettled in the lesson.
+- Lesson 06 writes the cross-link between grp.products.coproduct-of-abelian-groups and grp.abelian.free-abelian-group in the direction 'free-abelian-group uses coproduct-of-abelian-groups', the reverse
+  of the blueprint, because the blueprint's own reason says the free abelian group's universal property is the coproduct property.

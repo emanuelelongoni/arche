@@ -1,0 +1,110 @@
+techniques:
+- id: tech.count-extensions-through-automorphisms
+  name: Count extensions on a middle group
+  move: Fix a middle group G and a normal subgroup K; the equivalence classes of extensions with that
+    middle group are the cosets of the image of Aut(G)_K in Aut(K) x Aut(G/K), and the self-equivalences
+    form the kernel of that map.
+  instances:
+  - grp.extensions.false-isomorphic-middle-groups-equivalent
+  - grp.extensions.eg-c9-two-ways
+  - x.grp.extensions.extension-problem.12
+  - x.grp.extensions.extension-problem.13
+  - x.grp.extensions.extension-problem.14
+  near:
+  - tech.classify-actions-up-to-equivalence
+  - tech.count-orbits-by-averaging
+- id: tech.evaluate-a-word-on-lifts
+  name: Evaluate a relation of the quotient on lifts
+  move: If a word in the quotient equals the identity, the same word evaluated on lifts lies in the kernel;
+    how it changes when the lifts change gives an invariant of the extension.
+  instances:
+  - grp.extensions.h2-of-cyclic
+  - grp.extensions.false-any-function-is-a-factor-set
+  - x.grp.extensions.factor-sets.06
+  - x.grp.extensions.factor-sets.12
+  - x.grp.extensions.factor-sets.14
+  - grp.extensions.commutator-pairing
+  - grp.extensions.central-extensions-of-c2-by-v4
+  - x.grp.extensions.central-extensions.11
+  - x.grp.extensions.central-extensions.15
+  - grp.extensions.commutators-depend-on-cosets
+  near:
+  - tech.take-an-outside-element-and-find-its-relations
+  - tech.choose-a-section-and-measure-its-failure
+  - tech.distinguish-by-an-invariant
+- id: tech.reindex-a-product-along-a-bijection
+  name: Reindex a product along a bijection
+  move: In an abelian group the product of x_sigma(i) over i equals the product of the x_i for any permutation
+    sigma (in particular for y -> xy on a group), so a product that seems to depend on a choice is unchanged.
+  instances:
+  - grp.extensions.transfer.proof-change-the-transversal-and-reindex
+  - x.grp.extensions.transfer.08
+  - grp.extensions.order-kills-cohomology
+  - grp.extensions.maschke
+  near:
+  - tech.average-over-the-group
+  - tech.check-well-definedness
+cross_cluster_proofs: []
+cross_links:
+- from: grp.extensions.split-iff-complement
+  rel: equivalent-to
+  to: grp.products.split-iff-section
+  reason: the same criterion, stated for an extension here and for a normal subgroup there; grp.products
+    should link back
+- from: grp.extensions.retraction-gives-direct-product
+  rel: equivalent-to
+  to: grp.products.retraction-gives-direct-factor
+  reason: the same statement in the two clusters; grp.products should link back
+- from: grp.extensions.free-quotient-splits
+  rel: generalises
+  to: grp.products.infinite-cyclic-quotient-splits
+  reason: an infinite cyclic group is free of rank one
+- from: grp.extensions.false-complement-passes-down
+  rel: contrasts-with
+  to: grp.products.complements-in-intermediate-and-quotient
+  reason: complements pass to intermediate subgroups and quotients in the stated sense, but not in the
+    tempting one refuted here
+- from: grp.extensions.commutator-pairing
+  rel: generalises
+  to: grp.pgroups.class-two-commutator-pairing
+  reason: the pairing is defined for any central extension, not only for p-groups of class two
+- from: grp.extensions.commutator-pairing
+  rel: generalises
+  to: grp.nilpotent.class-two-commutator-pairing
+  reason: a group of class two is a central extension of an abelian group by its centre
+- from: grp.extensions.central-extensions-of-cyclic
+  rel: generalises
+  to: grp.cosets.quotient-by-centre-cyclic
+  reason: a central extension with cyclic quotient is abelian; G/Z(G) cyclic is the case of the extension
+    of Z(G) by G/Z(G)
+- from: grp.extensions.schur-zassenhaus-abelian-kernel
+  rel: equivalent-to
+  to: grp.solvable.schur-zassenhaus-abelian-case
+  reason: the same statement planned in two clusters
+disputed:
+- what: grp.extensions.schur-zassenhaus-abelian-kernel (lesson 05) and grp.solvable.schur-zassenhaus-abelian-case
+    (grp.solvable plan) are the same statement with the same two planned proofs. One id should be retired
+    or made an alias; until then they are linked as equivalent-to.
+requests:
+- what: 'Extend depends_on of grp.extensions in clusters.yaml: plan.yaml assumes anchors of grp.series,
+    grp.free, grp.order, grp.classification and grp.permutations, which are not listed there (exercise
+    ideas also draw on grp.zoo, grp.nilpotent and grp.linear).
+
+    '
+- what: Register x.grp.extensions.split-extensions.10 as an instance of tech.supplement-a-maximal-subgroup
+    and x.grp.extensions.split-extensions.12 as an instance of tech.tabulate-and-guess in lessons/techniques/registry.yaml.
+- what: Register grp.extensions.factor-set and x.grp.extensions.factor-sets.14 as instances of tech.take-an-outside-element-and-find-its-relations
+    in lessons/techniques/registry.yaml.
+- what: In lessons/techniques/registry.yaml, tech.pair-off-with-an-involution cites grp.actions.cauchy
+    as an instance, but the proofs of Cauchy in grp.actions act by C_p on p-tuples, by the class equation
+    and on subsets; the pairing by inverses is grp.actions.eg-p-equals-two-by-inverses. Cite that example
+    instead.
+notes:
+- 'Resolved in the second run: the gate now reads a cluster''s plan.yaml, so the earlier request to copy
+  plan.yaml into lessons/blueprint/ is withdrawn and lessons cite planned ids in [[...]].'
+- grp.extensions.false-isomorphic-kernels-isomorphic-quotients repeats grp.homs.false-iso-subgroups-iso-quotients
+  and grp.homs.false-iso-quotients-iso-kernels with the same witness; lesson 01 keeps it as the planned
+  id and cross-refers to both.
+- Lesson 05 proves grp.extensions.schur-zassenhaus-abelian-kernel twice (proof-average-the-factor-set,
+  proof-act-on-classes-of-transversals); both are also proofs of grp.solvable.schur-zassenhaus-abelian-case.
+  They keep the grp.extensions ids because a proof id extends the id of the statement it proves.

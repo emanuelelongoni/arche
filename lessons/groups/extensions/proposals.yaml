@@ -23,9 +23,14 @@ techniques:
   - x.grp.extensions.factor-sets.06
   - x.grp.extensions.factor-sets.12
   - x.grp.extensions.factor-sets.14
+  - grp.extensions.commutator-pairing
+  - grp.extensions.central-extensions-of-c2-by-v4
+  - x.grp.extensions.central-extensions.11
+  - x.grp.extensions.central-extensions.15
   near:
   - tech.take-an-outside-element-and-find-its-relations
   - tech.choose-a-section-and-measure-its-failure
+  - tech.distinguish-by-an-invariant
 cross_cluster_proofs: []
 cross_links:
 - from: grp.extensions.split-iff-complement
@@ -46,6 +51,19 @@ cross_links:
   to: grp.products.complements-in-intermediate-and-quotient
   reason: complements pass to intermediate subgroups and quotients in the stated sense, but not in the
     tempting one refuted here
+- from: grp.extensions.commutator-pairing
+  rel: generalises
+  to: grp.pgroups.class-two-commutator-pairing
+  reason: the pairing is defined for any central extension, not only for p-groups of class two
+- from: grp.extensions.commutator-pairing
+  rel: generalises
+  to: grp.nilpotent.class-two-commutator-pairing
+  reason: a group of class two is a central extension of an abelian group by its centre
+- from: grp.extensions.central-extensions-of-cyclic
+  rel: generalises
+  to: grp.cosets.quotient-by-centre-cyclic
+  reason: a central extension with cyclic quotient is abelian; G/Z(G) cyclic is the case of the extension
+    of Z(G) by G/Z(G)
 disputed: []
 requests:
 - what: 'Extend depends_on of grp.extensions in clusters.yaml: plan.yaml assumes anchors of grp.series,

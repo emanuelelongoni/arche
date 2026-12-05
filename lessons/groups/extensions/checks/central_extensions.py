@@ -313,6 +313,8 @@ for m, n in [(3, 3), (6, 4), (2, 4)]:
         f = {(i, j): (a if i + j >= n else 0) for i in Qn for j in Qn}
         G = group_of(f, Qn, addn, zn, m)
         assert G.power((0, 1), n) == (a, 0)
+        ord_a = next(k for k in range(1, m + 1) if (k * a) % m == 0)
+        assert G.order((0, 1)) == n * ord_a                          # u has order n * |k|
 done(u)
 
 # ================= the theorem on kernel C2, quotient V4 =================
@@ -404,6 +406,13 @@ for b in bilinear:
     diag.setdefault(key({x: b[x, x] for x in V4}), []).append(key(b))
 assert len(diag) == 8 and all(len(v) == 2 for v in diag.values())
 assert {key(b) for b in bilinear if all(b[x, x] == 0 for x in V4)} == {key(dict(b)) for b in B2}
+# the comparison: kernel C2, quotient C4 has two classes, and both bilinear maps are coboundaries
+Q4_, add4_, z4_ = cyclic(4)
+Z42, B42, reps42 = classes(Q4_, add4_, z4_, 2)
+assert len(reps42) == 2
+for mm in range(2):
+    bil = {(i, j): (mm * i * j) % 2 for i in Q4_ for j in Q4_}
+    assert key(bil) in {key(f) for f in Z42} and key(bil) in {key(dict(b)) for b in B42}
 done(u)
 
 # ================= the pairing on concrete groups =================
@@ -462,6 +471,14 @@ for f in reps:
     assert additive == G.is_abelian()
 done(u)
 
+u = "grp.extensions.false-commutator-of-lifts-without-centrality"
+assert D4.comm(S, R) == r2 and D4.comm(S, D4.e) == D4.e and r2 != D4.e
+C2xS3_ = Group([(a, p) for a in range(2) for p in S3.elements],
+               lambda x, y: ((x[0] + y[0]) % 2, compose(x[1], y[1])), (0, S3.e))
+cm = C2xS3_.comm((0, (1, 0, 2)), (0, (2, 1, 0)))
+assert cm[0] == 0 and S3.order(cm[1]) == 3
+done(u)
+
 # ================= exercises =================
 u = "x.grp.extensions.central-extensions.02"
 Z, B, reps32 = classes(Q2, add_2, z2, 3)                          # kernel C3, quotient C2
@@ -472,6 +489,18 @@ Zc = [(0, S3.e), (1, S3.e)]
 assert frozenset(Zc) <= C2xS3.centre() and not C2xS3.is_abelian()
 assert any(len(k) == 6 for k in C2xS3.complements(Zc))
 done(u)
+
+# Exercise 8, the contrast without centrality: S3 x C2 over A3 x 0
+A3 = [p for p in S3.elements if S3.order(p) in (1, 3)]
+N8 = [(0, p) for p in A3]
+assert not frozenset(N8) <= C2xS3.centre()
+g8, h8 = (0, (1, 0, 2)), (1, S3.e)
+assert C2xS3.power(g8, 2) == C2xS3.e and C2xS3.power(h8, 2) == C2xS3.e
+assert C2xS3.power(C2xS3.mul(g8, h8), 2) == C2xS3.e
+cos = lambda g: (S3.order(g[1]) == 2, g[0])                    # the quotient by A3 x 0, as F_2^2
+assert {cos(x) for x in C2xS3.elements} == {(False, 0), (True, 0), (False, 1), (True, 1)}
+assert cos(g8) == (True, 0) and cos(h8) == (False, 1)
+print("ok x.grp.extensions.central-extensions.08 (the contrast only)")
 
 u = "x.grp.extensions.central-extensions.03"
 for p in (2, 3, 5):
@@ -649,6 +678,20 @@ for k, f in rep_of.items():
     types[t] = types.get(t, 0) + 1
 assert types == {(True, 3): 1, (True, 9): 8, (False, 3): 2, (False, 9): 16}
 assert 1 + (p * p - 1) + (p - 1) + (p - 1) * (p * p - 1) == p ** 3
+# part (d), remark: GL_2(F_3) x F_3^* acting on the invariants (c12, P(e1), P(e2)) has 4 orbits
+GL = [M for M in product(range(p), repeat=4) if (M[0] * M[3] - M[1] * M[2]) % p]
+def move(M, lam, k):
+    c12, P1, P2 = k
+    a, b, cc, d = M                       # columns: e1 -> (a, cc), e2 -> (b, d); pull back along M
+    det = (a * d - b * cc) % p
+    return ((lam * det * c12) % p, (lam * (a * P1 + cc * P2)) % p, (lam * (b * P1 + d * P2)) % p)
+orbits, left = [], set(count)
+while left:
+    k0 = left.pop()
+    orb = {move(M, lam, k0) for M in GL for lam in (1, 2)}
+    left -= orb
+    orbits.append(orb)
+assert sorted(len(o) for o in orbits) == [1, 2, 8, 16]
 done(u)
 
 # instances only (these exercises are proofs; the script checks examples of their claims)

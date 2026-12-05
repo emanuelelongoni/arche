@@ -56,10 +56,10 @@ assumes:
     reason: Taken forward from lesson.grp.free.coset-enumeration, and used only in the solution of Exercise 18(c).
 techniques: [tech.induct-on-word-length, tech.choose-an-extremal-object, tech.abelianise, tech.distinguish-by-an-invariant, tech.check-on-generators, tech.realise-inside-a-concrete-group, tech.count-by-successive-choices]
 connections:
-  - from: grp.free.commuting-elements
+  - from: grp.free.centralisers-cyclic
     rel: generalises
     to: grp.free.free-group-small-rank
-    reason: Statement 3 of that theorem says the elements commuting with a symbol x are the powers of x; here the same holds for any element g other than e, with the root of g in place of x (grp.free.centralisers-cyclic).
+    reason: Statement 3 of that theorem says the elements commuting with a symbol x are the powers of x; here the same holds for any element g other than e, with the root of g in place of x.
   - from: grp.free.free-groups-torsion-free
     rel: uses
     to: grp.free.cyclically-reduced-word
@@ -86,7 +86,7 @@ connections:
     reason: Both use that if g c g^-1 = d then left multiplication by g carries the axis of c onto the axis of d; for commuting elements d = c, so g preserves the axis of c.
 checks:
   scripts: [checks/cyclic_reduction.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 12, open: 0, note: "round 1 read the whole lesson; second attack pending"}
 ---
 
 # Computing in a free group: cyclic reduction, conjugacy, roots and commuting elements
@@ -97,7 +97,7 @@ Lesson [[lesson.grp.free.free-group]] built the free group as the set of reduced
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.free.pair-commuting-pairs-in-z2-and-f2 check=script -->
+<!-- unit: kind=pair id=grp.free.pair-commuting-pairs-in-z2-and-f2 check=attacked,script -->
 **Commuting pairs in $\mathbb{Z} \times \mathbb{Z}$ and in $F(a, b)$.**
 
 *Case 1: $\mathbb{Z} \times \mathbb{Z}$, written additively.* Every two elements commute. Take $(2, 0)$ and $(0, 3)$. Are they multiples of one element $(x, y)$? If $(2, 0) = k(x, y)$ and $(0, 3) = m(x, y)$ with integers $k, m$, then $k \ne 0$ and $ky = 0$, so $y = 0$; and $m \ne 0$ and $mx = 0$, so $x = 0$. Then $(0, 3) = m(0, 0) = (0, 0)$, which is false. So these two commute, and they are not multiples of any one element.
@@ -122,7 +122,7 @@ The third pair shows what must be understood. The word $b a^2 b^{-1}$ is not its
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.free.cyclically-reduced-word check=none -->
+<!-- unit: kind=definition id=grp.free.cyclically-reduced-word check=attacked -->
 **Definition and proposition (cyclically reduced words, rotations, cyclic reduction).** Let $w = y_1 y_2 \cdots y_n$ be a reduced word.
 
 - $w$ is *cyclically reduced* if $w = \epsilon$ or its last letter is not the formal inverse of its first: $y_n \ne y_1^{-1}$. A word of length $1$ is cyclically reduced, since no letter is its own formal inverse.
@@ -136,14 +136,14 @@ Then:
 
 The cyclic reduction is found by deleting the first and the last letter, again and again, for as long as the last letter is the formal inverse of the first.
 
-<!-- unit: kind=theorem id=grp.free.rotations-of-a-word check=none -->
+<!-- unit: kind=theorem id=grp.free.rotations-of-a-word check=attacked -->
 **Lemma (periods of a word).** Let $c = y_1 \cdots y_N$ be a non-empty word over any alphabet, and define its rotations $\mathrm{rot}_k(c)$ as above.
 
 1. $\mathrm{rot}_0(c) = c$ and $\mathrm{rot}_j(\mathrm{rot}_k(c)) = \mathrm{rot}_{j+k}(c)$. The set $P(c) = \lbrace k \in \mathbb{Z} : \mathrm{rot}_k(c) = c \rbrace$ is a subgroup of $\mathbb{Z}$ containing $N$, so $P(c) = d\mathbb{Z}$ for some $d \ge 1$ dividing $N$. Then $c = z^{N/d}$ as words, where $z$ is the prefix of $c$ of length $d$, and $c$ has exactly $d$ different rotations.
 2. For a word $t$ and $m \ge 1$: $c = t^m$ as words if and only if $t = z^i$ for some $i \ge 1$ with $im = N/d$. So $z$ is the shortest word of which $c$ is a power, and $z$ is not $t^m$ for any word $t$ and $m \ge 2$. We call $z$ the *primitive root of the word* $c$.
-3. If $x$ and $y$ are words with $xy = yx$ as words, then $x = t^i$ and $y = t^j$ as words for some word $t$ and some $i, j \ge 0$.
+3. If $w$ and $w'$ are words with $w w' = w' w$ as words, then $w = t^i$ and $w' = t^j$ as words for some word $t$ and some $i, j \ge 0$.
 
-<!-- unit: kind=theorem id=grp.free.free-groups-torsion-free check=none -->
+<!-- unit: kind=theorem id=grp.free.free-groups-torsion-free check=attacked -->
 **Theorem (free groups are torsion-free; lengths of powers).** Let $g \in F$ with $g \ne e$, and let $c$ be its cyclic reduction and $u$ its conjugating part, so that $g = u c u^{-1}$ reduced as written and $c \ne \epsilon$. For every integer $n \ne 0$,
 
 $$g^n = u\, c^n\, u^{-1} \quad \text{reduced as written}, \qquad \ell(g^n) = 2\ell(u) + |n|\, \ell(c) \ \ge\ |n|,$$
@@ -152,7 +152,7 @@ where for $n \ge 1$ the word $c^n$ is the concatenation of $n$ copies of $c$, an
 
 The same holds for any group that is free on some set, since an isomorphism preserves orders.
 
-<!-- unit: kind=theorem id=grp.free.conjugacy-in-free-groups check=none -->
+<!-- unit: kind=theorem id=grp.free.conjugacy-in-free-groups check=attacked -->
 **Theorem (conjugacy in a free group).**
 
 1. Let $c$ and $d$ be non-empty cyclically reduced words and $g \in F$. Then $g c g^{-1} = d$ if and only if there are words $p, q$ and an integer $k$ with
@@ -160,12 +160,12 @@ The same holds for any group that is free on some set, since an isomorphism pres
    In particular $c$ and $d$ are conjugate in $F$ exactly when $c$ is a rotation of $d$, and then $\ell(c) = \ell(d)$. The empty word is conjugate only to itself.
 2. Two elements of $F$ are conjugate if and only if the cyclic reduction of one is a rotation of the cyclic reduction of the other.
 3. In each conjugacy class of $F$ the elements of least length are exactly the cyclically reduced ones, and they are the rotations of any one of them.
-4. Conjugacy in $F$ can be decided: given two words, compute their reduced forms, then their cyclic reductions, and compare one with each of the at most $\ell$ rotations of the other, $\ell$ being its length.
+4. Conjugacy in $F$ can be decided: given two words, compute their reduced forms, then their cyclic reductions, and and compare one with each rotation of the other. A non-empty word of length $\ell$ has at most $\ell$ rotations; the empty word is conjugate only to itself.
 
-<!-- unit: kind=theorem id=grp.free.commuting-elements check=none -->
+<!-- unit: kind=theorem id=grp.free.commuting-elements check=attacked -->
 **Theorem (commuting elements).** Let $u, v \in F$. Then $uv = vu$ if and only if there are $t \in F$ and integers $i, j$ with $u = t^i$ and $v = t^j$.
 
-<!-- unit: kind=theorem id=grp.free.roots-in-free-groups check=none -->
+<!-- unit: kind=theorem id=grp.free.roots-in-free-groups check=attacked -->
 **Theorem (roots).** An element $g$ of a group is a *proper power* if $g = h^k$ for some element $h$ and some $k \ge 2$. (So $e = e^2$ is a proper power.)
 
 1. Every $g \in F$ with $g \ne e$ can be written as $g = r^k$ with $k \ge 1$ and $r$ not a proper power, and the pair $(r, k)$ is unique. We call $r$ the *root* of $g$ and $k$ its *exponent*.
@@ -173,7 +173,7 @@ The same holds for any group that is free on some set, since an isomorphism pres
 3. Let $g \ne e$ have root $r$ and exponent $k$, and let $n \ge 1$. Then $g = h^n$ for some $h \in F$ if and only if $n$ divides $k$, and then $h = r^{k/n}$ is the only such $h$.
 4. If $u, v \in F$ and $u^n = v^n$ for some integer $n \ne 0$, then $u = v$.
 
-<!-- unit: kind=theorem id=grp.free.centralisers-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.free.centralisers-cyclic check=attacked -->
 **Theorem (centralisers are cyclic).** Let $g \in F$ with $g \ne e$, and let $r$ be its root. Then the centraliser of $g$ ([[grp.cosets.centraliser]]) is
 
 $$C_F(g) = \langle r \rangle = \lbrace r^i : i \in \mathbb{Z} \rbrace,$$
@@ -187,14 +187,14 @@ an infinite cyclic group. Consequently:
 
 Let $T$ be the tree of reduced words ([[grp.free.tree-of-reduced-words]]). Its vertices are the reduced words, that is, the elements of $F$. By statement 2 of that theorem, the neighbour of a vertex $r$ along the edge that reads the letter $y$ is $\rho(ry)$, which is the product $ry$ in $F$. Every edge at $r$ is of this kind: the edge to $ry$ when $ry$ is reduced reads $y$ from $r$, and the edge to $r'$ when $r = r' y'$ reads $y'^{-1}$ from $r$. The neighbours $ry$ for different letters $y$ are different, since $ry = ry'$ in $F$ gives $y = y'$. A *walk* $r_0, r_1, \dots, r_k$ in $T$ therefore *reads* a word $y_1 \cdots y_k$, with $r_i = r_{i-1} y_i$ in $F$. It *backtracks* at step $i$ ($0 < i < k$) if $r_{i+1} = r_{i-1}$. The *distance* $\operatorname{dist}(r, s)$ is the least number of steps of a walk from $r$ to $s$.
 
-<!-- unit: kind=theorem id=grp.free.paths-in-the-tree check=none -->
+<!-- unit: kind=theorem id=grp.free.paths-in-the-tree check=attacked -->
 **Lemma (paths in the tree of reduced words).**
 
 1. For $h \in F$, the map $r \mapsto hr$ is a bijection of the vertices of $T$ that carries the edge from $r$ reading $y$ to the edge from $hr$ reading $y$. So it is an automorphism of $T$ that preserves the letters read, and $h \cdot r = hr$ is an action of $F$ on the vertices of $T$ ([[grp.actions.action]]).
 2. A walk from $r_0$ reading $y_1 \cdots y_k$ ends at the product $r_0 y_1 \cdots y_k$ in $F$. It does not backtrack if and only if the word $y_1 \cdots y_k$ is reduced.
 3. For vertices $r$ and $s$ there is exactly one walk from $r$ to $s$ that does not backtrack. It reads the reduced word $r^{-1} s$, and $\operatorname{dist}(r, s) = \ell(r^{-1} s)$. In particular $\operatorname{dist}(hr, hs) = \operatorname{dist}(r, s)$ for all $h \in F$, and a walk that does not backtrack has as many steps as the distance between its ends.
 
-<!-- unit: kind=theorem id=grp.free.axis-of-a-cyclically-reduced-word check=none -->
+<!-- unit: kind=theorem id=grp.free.axis-of-a-cyclically-reduced-word check=attacked -->
 **Lemma (the axis of a cyclically reduced word).** Let $c = y_1 \cdots y_n$ be a cyclically reduced word with $n \ge 1$. For an integer $i$ write $i = kn + j$ with $0 \le j < n$, and let $a_i = c^k\, y_1 \cdots y_j$ (a product in $F$). The *axis* of $c$ is $\mathcal{A}(c) = \lbrace a_i : i \in \mathbb{Z} \rbrace$.
 
 1. $a_0 = e$, $a_{i+1} = a_i\, y_{j+1}$ for $i = kn + j$, and $c\, a_i = a_{i+n}$. The $a_i$ are all different and $\operatorname{dist}(a_i, a_{i'}) = |i - i'|$: the axis is a line in $T$, along which one reads $c$ over and over.
@@ -205,7 +205,7 @@ Let $T$ be the tree of reduced words ([[grp.free.tree-of-reduced-words]]). Its v
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.free.cyclically-reduced-word.proof-strip-matching-ends of=grp.free.cyclically-reduced-word check=none -->
+<!-- unit: kind=proof id=grp.free.cyclically-reduced-word.proof-strip-matching-ends of=grp.free.cyclically-reduced-word check=attacked -->
 **Proof of the proposition on cyclically reduced words.**
 
 *Idea.* A reduced word fails to be cyclically reduced only because of its two end letters; strip them while they match and what is left is the cyclic reduction. Uniqueness holds because a longer conjugating part would leave matching ends on the middle.
@@ -223,7 +223,7 @@ Now assume (i). For $1 \le j \le n - 1$, the rotation $y_{j+1} \cdots y_n\, y_1 
 *Uses.* [[grp.free.word-monoid]], [[grp.free.reduced-words-form-a-group]], [[grp.free.reduced-product-length]].
 *Packaging.* Direct; existence by induction on length; uniqueness by contradiction.
 
-<!-- unit: kind=proof id=grp.free.rotations-of-a-word.proof-rotations-form-a-subgroup of=grp.free.rotations-of-a-word check=none -->
+<!-- unit: kind=proof id=grp.free.rotations-of-a-word.proof-rotations-form-a-subgroup of=grp.free.rotations-of-a-word check=attacked -->
 **Proof of the lemma on periods of a word.**
 
 *Idea.* The rotations that fix $c$ form a subgroup of $\mathbb{Z}$; its generator $d$ is the shortest period, and every way of writing $c$ as a power is read off from it.
@@ -232,12 +232,12 @@ Now assume (i). For $1 \le j \le n - 1$, the rotation $y_{j+1} \cdots y_n\, y_1 
 
 *Statement 2.* Suppose $c = t^m$ as words with $m \ge 1$, and let $s = \ell(t)$, so $sm = N$. Rotating $t^m$ by $s$ moves the first copy of $t$ to the end and gives $t^m$ again, so $s \in P(c)$ and $s = di$ for some $i \ge 1$. Then $t$ is the prefix of $c = z^{N/d}$ of length $di$, which is $z^i$, and $im = N/d$. Conversely, if $t = z^i$ with $im = N/d$ then $t^m = z^{N/d} = c$. Every such $t$ has length $di \ge d$, so $z$ is the shortest. If $z = t^m$ with $m \ge 2$, then $c = t^{mN/d}$ and $t$ would be shorter than $z$; so that is impossible.
 
-*Statement 3.* If $x = \epsilon$ take $t = y$, $i = 0$, $j = 1$; similarly if $y = \epsilon$. Otherwise let $c = xy$, of length $N = \ell(x) + \ell(y)$. Then $\mathrm{rot}_{\ell(x)}(c) = yx = xy = c$, so $\ell(x) \in P(c) = d\mathbb{Z}$, and $\ell(y) = N - \ell(x)$ is a multiple of $d$ too. With $z$ as in statement 1, $x$ is the prefix of $z^{N/d}$ of length $\ell(x)$, which is $z^{\ell(x)/d}$, and $y$ is the suffix of length $\ell(y)$, which is $z^{\ell(y)/d}$. Take $t = z$. $\blacksquare$
+*Statement 3.* If $w = \epsilon$ take $t = w'$, $i = 0$, $j = 1$; similarly if $w' = \epsilon$. Otherwise let $c = w w'$, of length $N = \ell(w) + \ell(w')$. Then $\mathrm{rot}_{\ell(w)}(c) = w' w = w w' = c$, so $\ell(w) \in P(c) = d\mathbb{Z}$, and $\ell(w') = N - \ell(w)$ is a multiple of $d$ too. With $z$ as in statement 1, $w$ is the prefix of $z^{N/d}$ of length $\ell(w)$, which is $z^{\ell(w)/d}$, and $w'$ is the suffix of length $\ell(w')$, which is $z^{\ell(w')/d}$. Take $t = z$. $\blacksquare$
 
 *Uses.* [[grp.zoo.z-subgroups]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word of=grp.free.free-groups-torsion-free check=none -->
+<!-- unit: kind=proof id=grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word of=grp.free.free-groups-torsion-free check=attacked -->
 **Proof A of the torsion theorem: powers of a cyclically reduced word do not cancel.**
 
 *Idea.* Conjugate $g$ to its cyclic reduction $c$. The powers of $c$ are concatenations with nothing to cancel, so they are long words, and conjugating back by $u$ adds the same $u$ and $u^{-1}$ at the ends without cancelling either.
@@ -251,7 +251,7 @@ Since $c \ne \epsilon$, $\ell(c) \ge 1$ and $\ell(g^n) \ge |n| \ge 1$ for $n \ne
 *Uses.* [[grp.free.cyclically-reduced-word]], [[grp.free.reduced-words-form-a-group]], [[grp.free.word-monoid]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator of=grp.free.conjugacy-in-free-groups check=none -->
+<!-- unit: kind=proof id=grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator of=grp.free.conjugacy-in-free-groups check=attacked -->
 **Proof A of the conjugacy theorem: peel the conjugator one letter at a time.**
 
 *Idea.* If $g c g^{-1}$ is to be cyclically reduced, something must cancel at one end of $g c g^{-1}$. Then the last letter of $g$ either undoes the first letter of $c$ or repeats its last letter, and removing it from $g$ replaces $c$ by a rotation of $c$. Induct on the length of $g$.
@@ -280,14 +280,14 @@ This completes the induction. The rotations of $d$ are exactly the words $qp$ wi
 
 *Statement 2.* Write $g = u c u^{-1}$ and $h = v d v^{-1}$ with $c, d$ the cyclic reductions. Then $g$ is conjugate to $c$ and $h$ to $d$, and conjugacy is an equivalence relation ([[grp.cosets.conjugate]]). So $g$ and $h$ are conjugate exactly when $c$ and $d$ are, which by statement 1 (and its remark on the empty word) is exactly when $d$ is a rotation of $c$.
 
-*Statement 3.* Let $K$ be a conjugacy class and $c$ the cyclic reduction of one of its elements. By statement 2 every element $g \in K$ has a cyclic reduction that is a rotation of $c$, of length $\ell(c)$, so $\ell(g) = 2\ell(u_g) + \ell(c) \ge \ell(c)$, where $u_g$ is the conjugating part of $g$, with equality exactly when $u_g = \epsilon$, that is when $g$ is cyclically reduced. A cyclically reduced element is its own cyclic reduction, so the cyclically reduced elements of $K$ are rotations of $c$, and every rotation of $c$ lies in $K$ by statement 1.
+*Statement 3.* Let $K$ be a conjugacy class and $c$ the cyclic reduction of one of its elements. By statement 2 every element $g \in K$ has a cyclic reduction that is a rotation of $c$, of length $\ell(c)$, so $\ell(g) = 2\ell(u_g) + \ell(c) \ge \ell(c)$, where $u_g$ is the conjugating part of $g$, with equality exactly when $u_g = \epsilon$, that is when $g$ is cyclically reduced. A cyclically reduced element is its own cyclic reduction, so the cyclically reduced elements of $K$ are rotations of $c$, and every rotation of $c$ lies in $K$ by statement 1. They are the rotations of any one of them: if $c \ne \epsilon$ and $c' = \mathrm{rot}_k(c)$, then $\mathrm{rot}_j(c') = \mathrm{rot}_{j+k}(c)$ by statement 1 of [[grp.free.rotations-of-a-word]], so as $j$ runs through $\mathbb{Z}$ the rotations of $c'$ run through all the rotations of $c$; if $c = \epsilon$ the class is $\lbrace e \rbrace$.
 
 *Statement 4.* Reducing a word, stripping matching first and last letters, and listing the rotations of a word are finite procedures, and by statement 2 they decide conjugacy. $\blacksquare$
 
-*Uses.* [[grp.free.cyclically-reduced-word]], [[grp.cosets.conjugate]].
+*Uses.* [[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]], [[grp.cosets.conjugate]].
 *Packaging.* Induction on the length of the conjugator, with a case split on which end cancels; statements 2 to 4 are direct consequences.
 
-<!-- unit: kind=proof id=grp.free.commuting-elements.proof-a-conjugator-of-c-to-itself of=grp.free.commuting-elements check=none -->
+<!-- unit: kind=proof id=grp.free.commuting-elements.proof-a-conjugator-of-c-to-itself of=grp.free.commuting-elements check=attacked -->
 **Proof A of the theorem on commuting elements: an element commuting with $c$ conjugates $c$ to itself.**
 
 *Idea.* After conjugating, $u$ is a cyclically reduced word $c$, and $v$ commutes with $c$ exactly when $v c v^{-1} = c$. The conjugacy theorem then says $v = c^k p$ with $c = pq = qp$ as words, and two words that commute as words are powers of one word.
@@ -303,7 +303,7 @@ If $p = \epsilon$ then $v' = c^k$; if $q = \epsilon$ then $p = c$ and $v' = c^{k
 *Uses.* [[grp.free.cyclically-reduced-word]], [[grp.free.conjugacy-in-free-groups]], [[grp.free.rotations-of-a-word]], [[grp.free.reduced-words-form-a-group]].
 *Packaging.* Direct, after reducing to the case where $u$ is cyclically reduced.
 
-<!-- unit: kind=proof id=grp.free.roots-in-free-groups.proof-compare-periodic-words of=grp.free.roots-in-free-groups check=none -->
+<!-- unit: kind=proof id=grp.free.roots-in-free-groups.proof-compare-periodic-words of=grp.free.roots-in-free-groups check=attacked -->
 **Proof of the theorem on roots: compare periodic words.**
 
 *Idea.* An element $g \ne e$ is a $k$-th power only for $k \le \ell(g)$, because powers are long. After cyclic reduction, an equation $r^k = g$ becomes an equality of words $c = r'\, r' \cdots r'$, and the ways of writing a word as a power of a word are known exactly.
@@ -323,7 +323,7 @@ If $p = \epsilon$ then $v' = c^k$; if $q = \epsilon$ then $p = c$ and $v' = c^{k
 *Uses.* [[grp.free.free-groups-torsion-free]], [[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]].
 *Packaging.* Existence by an extremal choice (the largest exponent); uniqueness direct.
 
-<!-- unit: kind=proof id=grp.free.centralisers-cyclic.proof-everything-commuting-with-w-shares-its-root of=grp.free.centralisers-cyclic check=none -->
+<!-- unit: kind=proof id=grp.free.centralisers-cyclic.proof-everything-commuting-with-w-shares-its-root of=grp.free.centralisers-cyclic check=attacked -->
 **Proof that centralisers are cyclic: everything commuting with $g$ shares its root.**
 
 *Idea.* An element commuting with $g$ is, together with $g$, a power of one element $t$; the root of $t$ is then a root of $g$, so it is $r$ or $r^{-1}$.
@@ -337,7 +337,7 @@ Let $g = r^k$ with $r$ the root and $k \ge 1$. Every power of $r$ commutes with 
 *Uses.* [[grp.free.commuting-elements]], [[grp.free.roots-in-free-groups]], [[grp.free.free-groups-torsion-free]], [[grp.foundations.cyclic-classification]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.paths-in-the-tree.proof-backtracking-is-an-inverse-pair of=grp.free.paths-in-the-tree check=none -->
+<!-- unit: kind=proof id=grp.free.paths-in-the-tree.proof-backtracking-is-an-inverse-pair of=grp.free.paths-in-the-tree check=attacked -->
 **Proof of the lemma on paths in the tree.**
 
 *Idea.* A walk backtracks exactly where the word it reads has an inverse pair, and the end of a walk is the product of what it reads; so the walks without backtracking are the reduced words, and a reduced word is determined by the element it represents.
@@ -353,7 +353,7 @@ Let $w$ be the reduced word $r^{-1} s$. The walk from $r$ reading $w$ ends at $r
 *Uses.* [[grp.free.tree-of-reduced-words]], [[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.reduced-words-form-a-group]], [[grp.actions.action]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.axis-of-a-cyclically-reduced-word.proof-nearest-point-of-the-axis of=grp.free.axis-of-a-cyclically-reduced-word check=none -->
+<!-- unit: kind=proof id=grp.free.axis-of-a-cyclically-reduced-word.proof-nearest-point-of-the-axis of=grp.free.axis-of-a-cyclically-reduced-word check=attacked -->
 **Proof of the lemma on the axis: look from the nearest point of the axis.**
 
 *Idea.* From a vertex $r$, walk to the nearest point $s$ of the axis. Seen from $s$, the element $c$ is a rotation of $c$, and the walk from $s$ to $r$ leaves the axis at once, so nothing cancels when $r^{-1} c r$ is written out.
@@ -377,7 +377,7 @@ For $h, h' \in S(c)$, $(h h') a_i = h\, a_{i + \tau(h')} = a_{i + \tau(h') + \ta
 *Uses.* [[grp.free.paths-in-the-tree]], [[grp.free.cyclically-reduced-word]], [[grp.zoo.z-subgroups]].
 *Packaging.* Statement 2: an extremal choice (the nearest point of the axis), then direct. Statement 3: direct, with a contradiction to exclude reflections.
 
-<!-- unit: kind=proof id=grp.free.conjugacy-in-free-groups.proof-axis-in-the-tree of=grp.free.conjugacy-in-free-groups check=none -->
+<!-- unit: kind=proof id=grp.free.conjugacy-in-free-groups.proof-axis-in-the-tree of=grp.free.conjugacy-in-free-groups check=attacked -->
 **Proof B of statement 1 of the conjugacy theorem: conjugation moves the axis.**
 
 *Idea.* A cyclically reduced word $c$ is recognised in the tree by the line along which it moves vertices the least. If $g c g^{-1} = d$, then $g$ carries that line for $c$ onto the line for $d$; in particular $g$, the image of $e$, lies on the axis of $d$, and that pins $g$ down.
@@ -397,9 +397,9 @@ and the word $qp$ is reduced, being a rotation of the cyclically reduced word $d
 *Uses.* [[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].
 *Packaging.* Direct.
 
-**Comparing the two proofs of the conjugacy theorem.** Both prove the same precise form, $g = d^k p$ with $d = pq$ and $c = qp$, so both find every conjugator, and both rest on the same fact about words, that $c$ is cyclically reduced. They differ in how they find $g$. Proof A works from the conjugator inwards, one letter at a time, and is an algorithm as it stands: it says which letter to strip and what the new $c$ is. Proof B never looks at the letters of $g$. It locates $g$ by geometry: $g$ is the image of $e$, and $e$ lies on the axis of $c$, so $g$ lies on the axis of $d$. Proof B needs the lemma on the axis, whose own proof does the cancellation bookkeeping once, at the nearest point of the axis, instead of at every step. What Proof B shows that Proof A hides is why conjugation preserves the cyclic word: conjugating only moves the axis, and the word read along an axis is unchanged by moving it. That idea generalises to any group acting on a tree without fixing a vertex or reversing an edge, which is the setting of [[grp.free.free-action-implies-free]]; Proof A generalises instead to normal forms in free products ([[grp.free.free-product-normal-form]]).
+**Comparing the two proofs of the conjugacy theorem.** Both prove the same precise form, $g = d^k p$ with $d = pq$ and $c = qp$, so both find every conjugator, and both rest on the same fact about words, that $c$ is cyclically reduced. They differ in how they find $g$. Proof A works from the conjugator inwards, one letter at a time, and is an algorithm as it stands: it says which letter to strip and what the new $c$ is. Proof B never looks at the letters of $g$. It locates $g$ by geometry: $g$ is the image of $e$, and $e$ lies on the axis of $c$, so $g$ lies on the axis of $d$. Proof B needs the lemma on the axis, whose own proof does the cancellation bookkeeping once, at the nearest point of the axis, instead of at every step. What Proof B shows that Proof A hides is why conjugation preserves the cyclic word: conjugating only moves the axis, and the word read along an axis is unchanged by moving it. The idea that a conjugator carries the axis of $c$ onto the axis of $d$ makes sense for any group acting on a tree without fixing a vertex or reversing an edge, the setting of [[grp.free.free-action-implies-free]], but only once one knows that every element other than $e$ of such a group has an axis, a line along which it moves vertices the least; here the axis was built from the letters of $c$, and that general fact is not proved in this library. The conclusion $g = d^k p$ itself is about words and has no meaning on another tree. Proof A generalises instead to normal forms in free products ([[grp.free.free-product-normal-form]]).
 
-<!-- unit: kind=proof id=grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree of=grp.free.free-groups-torsion-free check=none -->
+<!-- unit: kind=proof id=grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree of=grp.free.free-groups-torsion-free check=attacked -->
 **Proof B that free groups are torsion-free: a finite group acting on a tree fixes a vertex or an edge.**
 
 *Idea.* The elements of a finite subgroup $H$ permute the finite set $H$ of vertices of $T$, so they preserve the set of vertices from which that set looks smallest; that set is one vertex or one edge. But left multiplication by an element other than $e$ fixes no vertex and turns no edge round.
@@ -422,40 +422,40 @@ So $E(z) \le m - 1$, contradicting the choice of $m$. Hence the vertices of $M$ 
 
 **Comparing the two proofs of torsion-freeness.** Proof A computes: it gives the length of every power, which is what the theorem on roots needs, and it uses nothing but the cancellation of reduced words. Proof B computes nothing about $g$; it uses only that $F$ acts on a tree so that no element other than $e$ fixes a vertex or turns an edge round. Step 1 holds for any finite group acting on any tree (the proof used only that walks without backtracking are shortest), so Proof B shows that every group acting on a tree with no element other than $e$ fixing a vertex or turning an edge round is torsion-free. That is a consequence of [[grp.free.free-action-implies-free]] which can be seen directly. The two ideas are different: one is an estimate of length, the other a fixed point.
 
-<!-- unit: kind=proof id=grp.free.commuting-elements.proof-common-axis-in-the-tree of=grp.free.commuting-elements check=none -->
+<!-- unit: kind=proof id=grp.free.commuting-elements.proof-common-axis-in-the-tree of=grp.free.commuting-elements check=attacked -->
 **Proof B of the theorem on commuting elements: commuting elements share an axis.**
 
 *Idea.* If $v$ commutes with a cyclically reduced $c$, then $v$ carries the axis of $c$ to the axis of $v c v^{-1} = c$, so it slides the axis along itself. Every element that slides one line along itself moves it by a whole number of steps, and the number determines the element; so all of them form a copy of a subgroup of $\mathbb{Z}$.
 
 Powers of one element commute. Let $uv = vu$. If $u = e$ take $t = v$. Otherwise write $u = a c a^{-1}$ with $c \ne \epsilon$ the cyclic reduction, and $v' = a^{-1} v a$; as in Proof A, $v' c v'^{-1} = c$. Exactly as in Proof B of the conjugacy theorem, with $g = v'$ and $d = c$: for every vertex $r$, $\operatorname{dist}(v' r, c\, v' r) = \operatorname{dist}(r, cr)$, so $v'$ maps the set of vertices that $c$ moves least onto itself, and by statement 2 of [[grp.free.axis-of-a-cyclically-reduced-word]] that set is $\mathcal{A}(c)$. So $v' \mathcal{A}(c) = \mathcal{A}(c)$, that is $v' \in S(c)$. Also $c \in S(c)$. By statement 3 of that lemma $S(c)$ is cyclic, generated by some $t_0$, so $c = t_0^i$ and $v' = t_0^j$. Conjugating back, $u$ and $v$ are powers of $a t_0 a^{-1}$. $\blacksquare$
 
-The proof shows more: every element commuting with $c$ lies in $S(c)$, and $S(c)$ is abelian and contains $c$, so $C_F(c) = S(c)$. That is the theorem on centralisers for cyclically reduced $c$, reached without the theorem on roots.
+The proof shows more: every element commuting with $c$ lies in $S(c)$, and $S(c)$ is abelian and contains $c$, so $C_F(c) = S(c)$, an infinite cyclic group. That much of the theorem on centralisers, for cyclically reduced $c$, is reached here without the theorem on roots. To say that a generator $t_0$ of $S(c)$ is the root of $c$ or its inverse needs two more steps. First, $t_0$ is not a proper power: if $t_0 = x^l$ with $l \ge 2$, then $x$ commutes with $t_0$ and so with its power $c = t_0^i$, so $x \in S(c)$ and $x = t_0^s$ for some $s$; then $t_0^{sl - 1} = e$ with $sl \ne 1$, which [[grp.free.free-groups-torsion-free]] excludes. Second, $c = t_0^i$ with $i \ne 0$, so the uniqueness of roots in [[grp.free.roots-in-free-groups]] gives $t_0 = r$ if $i > 0$ and $t_0^{-1} = r$ if $i < 0$, $r$ being the root of $c$.
 
 *Uses.* [[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].
 *Packaging.* Direct.
 
-**Comparing the two proofs on commuting elements.** Proof A goes through the conjugacy theorem and then through combinatorics of words: $v' = c^k p$ with $pq = qp$, and two words that commute as words are powers of one word. Proof B replaces the combinatorics of words by the fact that a group of translations of a line, acting with no fixed point, is a subgroup of $\mathbb{Z}$; it finds the common element as a generator of $S(c)$ without saying what it is, while Proof A names it as a word. Proof A is the one to use by hand; Proof B is the one that generalises, to any group acting on a tree so that no element other than $e$ fixes a vertex or turns an edge round, and its pattern (the centraliser of a hyperbolic element preserves its axis) recurs wherever groups act on trees. Both reduce first to cyclically reduced $u$, and in both the work is to describe all $v$ with $v c v^{-1} = c$.
+**Comparing the two proofs on commuting elements.** Proof A goes through the conjugacy theorem and then through combinatorics of words: $v' = c^k p$ with $pq = qp$, and two words that commute as words are powers of one word. Proof B replaces the combinatorics of words by the fact that a group of translations of a line, acting with no fixed point, is a subgroup of $\mathbb{Z}$; it finds the common element as a generator of $S(c)$ without saying what it is, while Proof A names it as a word. Proof A is the one to use by hand. Proof B is the one whose pattern (the centraliser of an element preserves its axis) recurs wherever groups act on trees; but to carry it to any group acting on a tree so that no element other than $e$ fixes a vertex or turns an edge round, one needs that every element other than $e$ of such a group has an axis on which it moves vertices the least. Here the axis was built from a cyclically reduced word in this particular tree, and the general fact is not proved in this library. Both reduce first to cyclically reduced $u$, and in both the work is to describe all $v$ with $v c v^{-1} = c$.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.free.eg-cyclic-reduction check=script -->
+<!-- unit: kind=example id=grp.free.eg-cyclic-reduction check=attacked,script -->
 **Example (cyclic reduction).**
 
 - $w = a\, b\, a\, b^{-1} a^{-1}$. It begins with $a$ and ends with $a^{-1}$: strip them, leaving $b\, a\, b^{-1}$, which begins with $b$ and ends with $b^{-1}$: strip them, leaving $a$, which is cyclically reduced. So $u = ab$ and $c = a$, and indeed $(ab)\, a\, (ab)^{-1} = a b a b^{-1} a^{-1}$. By [[grp.free.free-groups-torsion-free]], $w^n = a b\, a^n\, b^{-1} a^{-1}$, of length $n + 4$ for $n \ge 1$.
 - $w = a^{-1} b\, a\, b\, a$. It begins with $a^{-1}$ and ends with $a$: strip them, leaving $b a b$, which begins and ends with $b$, so it is cyclically reduced. So $u = a^{-1}$ and $c = bab$: $w = a^{-1} (bab)\, a$.
 - $w = a b a^{-1} b^{-1}$ begins with $a$ and ends with $b^{-1}$, so it is cyclically reduced: $u = \epsilon$, $c = w$.
 
-<!-- unit: kind=example id=grp.free.eg-deciding-conjugacy check=script -->
+<!-- unit: kind=example id=grp.free.eg-deciding-conjugacy check=attacked,script -->
 **Example (deciding conjugacy).** By [[grp.free.conjugacy-in-free-groups]].
 
 - $a b a^{-1} b$ and $b^2$. Both are cyclically reduced ($a b a^{-1} b$ begins with $a$ and ends with $b$), of lengths $4$ and $2$. Rotations have equal lengths, so they are not conjugate. Note that the exponent sums agree: $a$ occurs with total exponent $0$ in both and $b$ with total exponent $2$ in both. So the homomorphisms to $\mathbb{Z}$ given by exponent sums do not separate them.
 - $a^2 b$ and $a b a$. Both are cyclically reduced, and the rotations of $aab$ are $aab$, $aba$ and $baa$. So they are conjugate. The conjugator from statement 1, with $d = aba = pq$ and $c = aab = qp$, has $p = ab$, $q = a$: $(ab)(aab)(ab)^{-1} = a b a a b b^{-1} a^{-1} = a b a$.
 - $ab$ and $a b^{-1}$. The rotations of $ab$ are $ab$ and $ba$, so they are not conjugate.
 
-<!-- unit: kind=example id=grp.free.eg-centralisers check=script -->
+<!-- unit: kind=example id=grp.free.eg-centralisers check=attacked,script -->
 **Example (centralisers).** The word $abab$ is cyclically reduced and equals $(ab)^2$ as a word; $ab$ is not a repeated block, so it is the primitive root of the word. By [[grp.free.roots-in-free-groups]] the root of $abab$ is $ab$, with exponent $2$, and by [[grp.free.centralisers-cyclic]] $C_F(abab) = \langle ab \rangle$. The element $b a^6 b^{-1}$ has conjugating part $b$ and cyclic reduction $a^6$, whose primitive root is $a$; so its root is $b a b^{-1}$, its exponent $6$, and $C_F(b a^6 b^{-1}) = \langle b a b^{-1} \rangle = \lbrace b a^i b^{-1} : i \in \mathbb{Z} \rbrace$.
 
-<!-- unit: kind=example id=grp.free.eg-solving-equations check=script -->
+<!-- unit: kind=example id=grp.free.eg-solving-equations check=attacked,script -->
 **Example (solving equations in $F(a, b)$).**
 
 - $x^2 = abab$. The root of $abab$ is $ab$ with exponent $2$, and $2 \mid 2$, so by statement 3 of [[grp.free.roots-in-free-groups]] the only solution is $x = ab$.
@@ -463,7 +463,7 @@ The proof shows more: every element commuting with $c$ lies in $S(c)$, and $S(c)
 - $x a = a x$. The solutions are the elements of $C_F(a) = \langle a \rangle$: $x = a^i$, $i \in \mathbb{Z}$.
 - $x a x^{-1} = b$. No solution: $a$ and $b$ are cyclically reduced and $b$ is not a rotation of $a$. Exponent sums give a second reason. By [[grp.free.universal-property]] there is a homomorphism $\sigma_a \colon F(a, b) \to \mathbb{Z}$ with $a \mapsto 1$ and $b \mapsto 0$, and $\sigma_a(x a x^{-1}) = \sigma_a(x) + 1 - \sigma_a(x) = 1 \ne 0 = \sigma_a(b)$.
 
-<!-- unit: kind=example id=grp.free.eg-axes-in-the-tree check=script -->
+<!-- unit: kind=example id=grp.free.eg-axes-in-the-tree check=attacked,script -->
 **Example (axes in the tree).** The axis of $ab$ ([[grp.free.axis-of-a-cyclically-reduced-word]]) passes through
 
 $$\dots,\ b^{-1} a^{-1} b^{-1},\ b^{-1} a^{-1},\ b^{-1},\ e,\ a,\ ab,\ aba,\ abab,\ \dots$$
@@ -472,7 +472,7 @@ and reading along it from left to right gives $\cdots a\, b\, a\, b \cdots$. Lef
 
 The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a distance $3$, and moves exactly the vertices $b a^i$ ($i \in \mathbb{Z}$) a distance $1$, since $(b a^i)^{-1} (b a b^{-1}) (b a^i) = a$. Those vertices form the line $b \mathcal{A}(a)$: conjugating $a$ by $b$ moved the axis of $a$ by $b$.
 
-<!-- unit: kind=example id=grp.free.eg-z2-and-klein-bottle-group check=script -->
+<!-- unit: kind=example id=grp.free.eg-z2-and-klein-bottle-group check=attacked,script -->
 **Example (two torsion-free groups in which the theorems fail).**
 
 - *$\mathbb{Z} \times \mathbb{Z}$.* It has no element of finite order other than $(0, 0)$, and by the pair, $(2, 0)$ and $(0, 3)$ commute without being multiples of one element.
@@ -480,7 +480,7 @@ The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a di
 
   $K$ is torsion-free. The maps $(x, y) \mapsto (x + m, s y + n)$ with $m, n \in \mathbb{Z}$ and $s = (-1)^m$ form a group: the composite of the maps with data $(m, s, n)$ and $(m', s', n')$ has data $(m + m', s s', s n' + n)$, and the inverse has data $(-m, s, -s n)$. This group contains $\alpha$ and $\beta$, so it contains $K$. Such a map with $m \ne 0$ has $N$-th power with first entry $Nm \ne 0$; with $m = 0$ it is the translation by $(0, n)$, whose $N$-th power is the translation by $(0, Nn)$. So only the identity has finite order. By [[grp.free.centralisers-cyclic]], $K$ is not free, and it is not even isomorphic to a subgroup of a free group.
 
-<!-- unit: kind=false-statement id=grp.free.false-cyclically-reduced-conjugates-are-equal check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-cyclically-reduced-conjugates-are-equal check=attacked,script -->
 **False: "two cyclically reduced words that are conjugate in $F(X)$ are equal."**
 
 *Why it is tempting.* Cyclic reduction removes everything that conjugation by a word can add at the ends, so it looks like a normal form for conjugacy classes.
@@ -489,7 +489,7 @@ The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a di
 
 *Where the argument fails.* Conjugating by a letter can also *rotate* a cyclically reduced word, moving its first letter to the end, without making it longer. [[grp.free.conjugacy-in-free-groups]] says rotation is the only freedom left: the normal form for a conjugacy class is a cyclic word, a cyclically reduced word up to rotation. Exercise 9 asks for the wrong step in an argument for this false statement.
 
-<!-- unit: kind=false-statement id=grp.free.false-conjugates-have-equal-length check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-conjugates-have-equal-length check=attacked,script -->
 **False: "conjugate elements of a free group have reduced words of the same length."**
 
 *Why it is tempting.* Conjugate elements share every property defined by the group structure, and in [[grp.free.conjugacy-in-free-groups]] conjugate cyclically reduced words do have the same length.
@@ -498,7 +498,7 @@ The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a di
 
 *Where the argument fails.* Length is not defined by the group structure; it depends on the basis. What conjugacy preserves is the length of the cyclic reduction, which is the least length in the class (statement 3 of the theorem).
 
-<!-- unit: kind=false-statement id=grp.free.false-torsion-free-two-generator-is-free check=none -->
+<!-- unit: kind=false-statement id=grp.free.false-torsion-free-two-generator-is-free check=attacked -->
 **False: "a non-abelian group generated by two elements, with no element of finite order other than $e$, is free."**
 
 *Why it is tempting.* Torsion-freeness and non-commutativity are the first two properties of $F(a, b)$ one checks, and they rule out every finite group and every abelian group.
@@ -507,7 +507,7 @@ The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a di
 
 *Where the argument fails.* Torsion-freeness says that powers of $g \ne e$ are never $e$; freeness says much more, that powers grow in length. The length formula of [[grp.free.free-groups-torsion-free]] is the stronger statement, and it is the one that fails in $G$.
 
-<!-- unit: kind=false-statement id=grp.free.false-proper-power-seen-in-the-reduced-word check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-proper-power-seen-in-the-reduced-word check=attacked,script -->
 **False: "an element of $F(X)$ other than $e$ is a proper power if and only if its reduced word is a repeated block $t^m$, $m \ge 2$."**
 
 *Why it is tempting.* If $c$ is cyclically reduced, its powers are repeated blocks, so the reduced words of proper powers often look like this.
@@ -516,7 +516,7 @@ The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a di
 
 *Where the argument fails.* The powers of $u c u^{-1}$ are $u c^n u^{-1}$, not repeated blocks. The test is correct after cyclic reduction (statement 2 of [[grp.free.roots-in-free-groups]]): the cyclic reduction of $a b b a^{-1}$ is $bb = b^2$. The "if" direction of the false statement is true.
 
-<!-- unit: kind=false-statement id=grp.free.false-free-times-z-is-free check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-free-times-z-is-free check=attacked,script -->
 **False: "the direct product $F(a, b) \times \mathbb{Z}$ is free."**
 
 *Why it is tempting.* It is generated by three elements, it has no element of finite order other than the identity, and it contains $F(a, b)$, which is free.
@@ -525,7 +525,7 @@ The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a di
 
 *Where the argument fails.* Being free is not inherited by direct products, even with $\mathbb{Z}$: the factor $\mathbb{Z}$ is central, and a free group of rank at least $2$ has trivial centre.
 
-<!-- unit: kind=false-statement id=grp.free.false-roots-unique-in-torsion-free-groups check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-roots-unique-in-torsion-free-groups check=attacked,script -->
 **False: "in a group with no element of finite order other than $e$, $u^2 = v^2$ implies $u = v$."**
 
 *Why it is tempting.* In an abelian group it holds: $u^2 = v^2$ gives $(u v^{-1})^2 = e$, so $u v^{-1} = e$. And statement 4 of [[grp.free.roots-in-free-groups]] says it holds in a free group.
@@ -536,7 +536,7 @@ The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a di
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Find the cyclic reduction $c$ and the conjugating part $u$ of each word.
 
 (a) $a b^{-1} a b a^{-1}$. (b) $b a^2 b a^{-1} b^{-1}$. (c) $a b a^{-1} b^{-1}$. (d) $a b b^{-1} a b a^{-1} a^{-1}$.
@@ -560,7 +560,7 @@ The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a di
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Decide whether the two elements of $F(a, b)$ are conjugate. When they are, find some $g$ with $g x g^{-1} = y$, where $x$ is the first element and $y$ the second.
 
 (a) $x = b^{-1} a^2$, $y = a^2 b^{-1}$. (b) $x = b a b^{-1} a^{-1}$, $y = a b a^{-1} b^{-1}$. (c) $x = a^2 b^2$, $y = b^{-1} a b^2 a b$. (d) $x = b^2$, $y = a b a^{-1} b$.
@@ -584,7 +584,7 @@ The element $b a b^{-1}$ is not cyclically reduced. It moves the vertex $e$ a di
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** In $F(a, b)$, how many cyclically reduced words of length $2$ are there, and how many conjugacy classes do they fill? Answer the same questions for length $3$.
 
 <details>
@@ -602,7 +602,7 @@ There are $4$ letters. *Length 2.* A word $y_1 y_2$ is reduced when $y_2 \ne y_1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false, in a free group $F(X)$ (for (b), in $F(a, b)$)? Give a proof or a witness.
 
 (a) Conjugate elements have reduced words of the same length.
@@ -629,7 +629,7 @@ There are $4$ letters. *Length 2.* A word $y_1 y_2$ is reduced when $y_2 \ne y_1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** For each element of $F(a, b)$ find its root, its exponent and its centraliser.
 
 (a) $a b a^{-1} b^{-1} a b a^{-1} b^{-1}$. (b) $a^{-1} b a b a b a^2$. (c) $b a^2 b a^2 b^{-1}$.
@@ -653,7 +653,7 @@ By [[grp.free.roots-in-free-groups]], statement 2, the root is $u z u^{-1}$ wher
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find all solutions $x \in F(a, b)$ of each equation or system.
 
 (a) $x^2 = a b^2 a b^2$. (b) $x^2 = a b a^{-1} b^{-1}$. (c) $x^4 = b a^8 b^{-1}$. (d) $x b^2 = b^2 x$ and $x\, ab = ab\, x$.
@@ -677,7 +677,7 @@ By [[grp.free.roots-in-free-groups]], statement 2, the root is $u z u^{-1}$ wher
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Find every $g \in F(a, b)$ with $g\, a^2 b\, g^{-1} = a b a$. Which of them is shortest, and how many have length at most $6$?
 
 <details>
@@ -697,7 +697,7 @@ The answer is a right coset of $C_F(aba) = \langle aba \rangle$ ([[grp.free.cent
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.08 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.08 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 8.** Let $g \ne e$ in $F$, with cyclic reduction $c$ and conjugating part $u$. The argument below shows that $g^{-1} = u\, c^{-1} u^{-1}$ reduced as written, so that $c^{-1}$ is the cyclic reduction of $g^{-1}$. Supply the missing step.
 
 > In $F$, $g^{-1} = (u^{-1})^{-1} c^{-1} u^{-1} = u\, c^{-1} u^{-1}$, and the words $u$, $c^{-1}$, $u^{-1}$ are reduced. If $u = \epsilon$ there are no junctions to check. Otherwise let $z$ be the last letter of $u$, and $\alpha$, $\omega$ the first and last letters of $c$. Because $u\, c\, u^{-1}$ is reduced, $z \ne \alpha^{-1}$ and $z \ne \omega$. The two junctions of $u\, c^{-1} u^{-1}$ are $z$ followed by $\omega^{-1}$, and $\alpha^{-1}$ followed by $z^{-1}$.
@@ -717,7 +717,7 @@ The line before the gap uses that the junctions of $u\, c\, u^{-1}$ are $z\, \al
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.09 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.09 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 9.** The following argument claims that two cyclically reduced words $c, d$ that are conjugate in $F$ are equal. The claim is false ([[grp.free.false-cyclically-reduced-conjugates-are-equal]]). Exactly one step is wrong. Which, and why?
 
 > Assume $c, d \ne \epsilon$, and among all $g$ with $g c g^{-1} = d$ choose one of least length.
@@ -741,12 +741,12 @@ Step (5) concludes $c' = c$ from "$c'$ is conjugate to $c$". That is the stateme
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.10 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.10 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 10.** The lines below, put in the right order, prove that if $u, v \in F$ and $u^n = v^n$ for some $n \ge 1$, then $u = v$. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Then $c^n = v'^n = d^n$ as words. Comparing lengths, $\ell(c) = \ell(d)$, so $c$ and $d$ are both the prefix of length $\ell(c)$ of one word, and $c = d$.
 - **B.** Write $u = a c a^{-1}$ with $c$ the cyclic reduction of $u$; then $u^n = a\, c^n a^{-1}$ reduced as written, and $c^n$ is a non-empty cyclically reduced word.
-- **C.** Since $u$ and $v$ have the same $n$-th power, they commute, so they are powers of one element $t$.
+- **C.** Then $(u v^{-1})^n = u^n v^{-n} = e$, so $u v^{-1} = e$, because a free group has no element of finite order other than $e$.
 - **D.** If $u^n = e$ then $u = e$, because a free group has no element of finite order other than $e$; likewise $v = e$. So assume $u \ne e$.
 - **E.** Hence $v' = c$, and $v = a v' a^{-1} = a c a^{-1} = u$.
 - **F.** Put $v' = a^{-1} v a$. Then $v'^n = a^{-1} v^n a = a^{-1} u^n a = c^n$; in particular $v' \ne e$.
@@ -758,7 +758,7 @@ Step (5) concludes $c' = c$ from "$c'$ is conjugate to $c$". That is the stateme
 
 **Answer.** D, B, F, H, A, E. Lines C and G do not belong.
 
-D disposes of $u = e$, which B needs ($c$ non-empty). B introduces $a$ and $c$, which F uses; F introduces $v'$, which H uses; H introduces $d$ and shows $v' = d$, which A uses; A gives $c = d$ and E concludes. Line C is not justified at that point: that equal powers force commuting is Exercise 12(a), whose proof uses the result being proved. Line G is wrong: a rotation of $d$ need not be $d$, and the argument has the stronger information that $c^n$ and $d^n$ are equal as words.
+D disposes of $u = e$, which B needs ($c$ non-empty). B introduces $a$ and $c$, which F uses; F introduces $v'$, which H uses; H introduces $d$ and shows $v' = d$, which A uses; A gives $c = d$ and E concludes. Line C makes an unjustified step: $(u v^{-1})^n = u^n v^{-n}$ holds when $u$ and $v$ commute, which is not known; for $n = 2$, $(u v^{-1})^2 = u v^{-1} u v^{-1}$, and in $F(a, b)$ with $u = a$, $v = b$ this is $a b^{-1} a b^{-1}$, not $a^2 b^{-2}$. It is the argument that works in abelian groups and fails in [[grp.free.false-roots-unique-in-torsion-free-groups]]. Line G is wrong: a rotation of $d$ need not be $d$, and the argument has the stronger information that $c^n$ and $d^n$ are equal as words.
 
 **Techniques.** None from the registry. The proof conjugates $u$ to its cyclic reduction and compares words, as in [[grp.free.roots-in-free-groups.proof-compare-periodic-words]].
 
@@ -766,7 +766,7 @@ D disposes of $u = e$, which B needs ($c$ non-empty). B introduces $a$ and $c$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.11 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.11 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 11.** For each $k \in \lbrace 1, 2, 3, 4, 6 \rbrace$, find a cyclically reduced $g \in F(a, b)$ of length $6$ whose conjugacy class contains exactly $k$ cyclically reduced elements, or show that none exists.
 
 <details>
@@ -782,7 +782,7 @@ By statement 3 of [[grp.free.conjugacy-in-free-groups]], the cyclically reduced 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $u, v \in F$ and let $m, n$ be non-zero integers.
 
 (a) Prove that if $u^m = v^n$ then $uv = vu$.
@@ -804,11 +804,13 @@ By statement 3 of [[grp.free.conjugacy-in-free-groups]], the cyclically reduced 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.13 form=prove marking=judged level=2 check=none -->
-**Exercise 13.** Let $X$ have at least two symbols. Give two proofs that the centre of $F(X)$ is trivial, different from each other and from the comparison of first letters in [[grp.free.free-group-small-rank]]: one that looks at the elements commuting with two different symbols, and one that conjugates a cyclically reduced element by a single letter.
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.13 form=prove marking=judged level=2 check=attacked -->
+**Exercise 13.** Let $X$ have at least two symbols. Give two proofs that the centre of $F(X)$ is trivial, different from each other and from the comparison of first letters in [[grp.free.free-group-small-rank]].
 
 <details>
 <summary>Solution</summary>
+
+Two routes that differ from the comparison of first letters: look at what commutes with two different symbols at once, or make a central element longer by conjugating it with one well-chosen letter.
 
 *First proof.* Let $x \ne y$ be symbols and $w$ central ([[grp.cosets.centre]]). A symbol $x$ is a cyclically reduced word of length $1$, its own primitive root, so by [[grp.free.centralisers-cyclic]] $C_F(x) = \langle x \rangle$ and likewise $C_F(y) = \langle y \rangle$. So $w = x^i = y^j$. If $w \ne e$ then $i, j \ne 0$, and the reduced words $x^i$ and $y^j$ have different first letters. So $w = e$.
 
@@ -820,7 +822,7 @@ By statement 3 of [[grp.free.conjugacy-in-free-groups]], the cyclically reduced 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $F$ be a free group. Prove that $F$ is not isomorphic to a direct product $A \times B$ of two non-trivial groups.
 
 <details>
@@ -834,13 +836,13 @@ so $(x^j, e) = (e, y^i)$ by injectivity, which gives $x^j = e$ and $y^i = e$. He
 
 The same proof works for any group in which commuting elements are powers of one element and there is no element of finite order other than $e$. It does not need $F$ to have rank at least $2$; for rank $1$ it says that $\mathbb{Z}$ is not a direct product of two non-trivial groups.
 
-**Techniques.** [[tech.distinguish-by-an-invariant]]: the property "commuting elements are powers of one element" is preserved by isomorphisms, holds in $F$, and fails in every direct product of two non-trivial torsion-free groups.
+**Techniques.** [[tech.distinguish-by-an-invariant]]: the property "commuting elements are powers of one element, and no element other than $e$ has finite order" is preserved by isomorphisms, holds in $F$, and fails in every direct product of two non-trivial groups (if both factors are torsion-free, the first half fails: the computation above, made in $A \times B$ itself, gives $x^j = e$ with $j \ne 0$).
 
 **Where else.** [[grp.free.free-group-directly-indecomposable]]; [[grp.free.false-free-times-z-is-free]]; [[grp.free.false-z-squared-is-free]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Prove that a free group has no subgroup isomorphic to (a) the additive group $\mathbb{Q}$; (b) $\mathbb{Z} \times \mathbb{Z}$; (c) the Klein bottle group $K$ of [[grp.free.eg-z2-and-klein-bottle-group]].
 
 <details>
@@ -854,7 +856,7 @@ In each case let $\varphi$ be an injective homomorphism from the group into a fr
 
 (c) In $K$, $\beta^2$ commutes with $\alpha$ and with $\beta$, while $\alpha$ and $\beta$ do not commute, and none of the three is the identity. Their images under $\varphi$ are elements of $F$ other than $e$ with $\varphi(\alpha)$ and $\varphi(\beta)$ both commuting with $\varphi(\beta^2)$ and not with each other. That contradicts consequence 2 of [[grp.free.centralisers-cyclic]]. $\blacksquare$
 
-All three follow also from the fact that every abelian subgroup of a free group is cyclic ([[grp.free.abelian-subgroups-cyclic]]) for (a) and (b), since $\mathbb{Q}$ and $\mathbb{Z} \times \mathbb{Z}$ are abelian and not cyclic; (c) needs the transitivity of commuting, since $K$ is not abelian.
+Part (c) also follows from (b). The translations $\alpha \colon (x, y) \mapsto (x, y + 1)$ and $\beta^2 \colon (x, y) \mapsto (x + 2, y)$ commute, and $(m, n) \mapsto \beta^{2m} \alpha^n$, the translation by $(2m, n)$, is an injective homomorphism $\mathbb{Z} \times \mathbb{Z} \to K$; so $K$ contains a copy of $\mathbb{Z} \times \mathbb{Z}$, and a subgroup of $F$ isomorphic to $K$ would contain one too. All three parts also follow from the fact that every abelian subgroup of a free group is cyclic ([[grp.free.abelian-subgroups-cyclic]]): $\mathbb{Q}$ and $\mathbb{Z} \times \mathbb{Z}$ are abelian and not cyclic, and $K$ contains $\mathbb{Z} \times \mathbb{Z}$. The proof of (c) given above uses instead the transitivity of commuting, and does not need to find an abelian subgroup.
 
 **Techniques.** [[tech.distinguish-by-an-invariant]]: each part finds a property that a free group has and that passes to subgroups (bounded roots, commuting elements sharing a root, transitivity of commuting) and shows that the given group lacks it.
 
@@ -862,7 +864,7 @@ All three follow also from the fact that every abelian subgroup of a free group 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.16 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.16 form=prove marking=judged level=2 check=attacked -->
 **Exercise 16.** Let $x, y, z$ be words over an alphabet, with $x$ non-empty and $xz = zy$ as words. Prove that there are words $p, q$ and an integer $k \ge 0$ with $x = pq$, $y = qp$ and $z = (pq)^k p$. Deduce that $y$ is a rotation of $x$.
 
 <details>
@@ -872,17 +874,17 @@ Comparing lengths in $xz = zy$ gives $\ell(x) = \ell(y)$. We argue by induction 
 
 *If $\ell(z) \le \ell(x)$.* The first $\ell(z)$ letters of $xz$ are the first $\ell(z)$ letters of $x$, and the first $\ell(z)$ letters of $zy$ are $z$. So $x = z q$ for some word $q$. Then $z q z = x z = z y$, and cancelling $z$ on the left ([[grp.free.word-monoid]], statement 4) gives $y = q z$. Take $p = z$ and $k = 0$.
 
-*If $\ell(z) > \ell(x)$.* The first $\ell(x)$ letters of $zy$ are the first $\ell(x)$ letters of $z$, and those of $xz$ are $x$; so $z = x z_1$ for a word $z_1$ shorter than $z$. Then $x\, x z_1 = x z_1\, y$, and cancelling $x$ on the left gives $x z_1 = z_1 y$. By induction $x = pq$, $y = qp$ and $z_1 = (pq)^k p$, so $z = x z_1 = (pq)^{k+1} p$. $\blacksquare$
+*If $\ell(z) > \ell(x)$.* The first $\ell(x)$ letters of $zy$ are the first $\ell(x)$ letters of $z$, and those of $xz$ are $x$; so $z = x z_1$ for a word $z_1$, shorter than $z$ because $x$ is non-empty. Then $x\, x z_1 = x z_1\, y$, and cancelling $x$ on the left gives $x z_1 = z_1 y$. By induction $x = pq$, $y = qp$ and $z_1 = (pq)^k p$, so $z = x z_1 = (pq)^{k+1} p$. $\blacksquare$
 
 Since $x = pq$ and $y = qp$, $y$ is the rotation of $x$ by $\ell(p)$ places.
 
 **Techniques.** [[tech.induct-on-word-length]]: induction on the length of $z$, removing one copy of $x$ from its front at each step.
 
-**Where else.** This is the version of statement 1 of [[grp.free.conjugacy-in-free-groups]] for the monoid of words, where nothing cancels, and the condition $g = d^k p$ there corresponds to $z = (pq)^k p$ here; statement 3 of [[grp.free.rotations-of-a-word]] is the case $x = y$; [[grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator]] removes letters from a conjugator in the same way.
+**Where else.** This is the version of statement 1 of [[grp.free.conjugacy-in-free-groups]] for the monoid of words, where nothing cancels, and the condition $g = d^k p$ there corresponds to $z = (pq)^k p$ here; the case $x = y$ is about two words $x$ and $z$ that commute, and gives $x = pq = qp$ and $z = x^k p$; statement 3 of [[grp.free.rotations-of-a-word]], applied to $p$ and $q$, then gives a common word of which $x$ and $z$ are powers; [[grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator]] removes letters from a conjugator in the same way.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** (a) Prove that if $g \in F$ is conjugate to $g^k$ for some integer $k$ with $|k| \ge 2$, then $g = e$.
 (b) Prove that if $g \in F$ is conjugate to $g^{-1}$, then $g = e$.
 (c) In the group $G$ of maps of $\mathbb{Q}$ generated by $f \colon x \mapsto x + 1$ and $h \colon x \mapsto 2x$, find an element other than the identity that is conjugate to its square. What does this show about $G$?
@@ -906,7 +908,7 @@ In the Klein bottle group of [[grp.free.eg-z2-and-klein-bottle-group]], $\beta \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.18 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.cyclic-reduction.18 form=explore marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $u, v \in F$. Say that $u$ and $v$ *satisfy* a reduced word $R$ in two new symbols $s$ and $t$ if $R \ne \epsilon$ and substituting $u$ for $s$ and $v$ for $t$ in $R$ gives $e$.
 
 (a) Show that if $u$ and $v$ commute, they satisfy a word of length $4$.
@@ -928,7 +930,7 @@ In the Klein bottle group of [[grp.free.eg-z2-and-klein-bottle-group]], $\beta \
 
 *Both symbols.* Let $R$ contain $i$ letters $s^{\pm 1}$ and $j$ letters $t^{\pm 1}$, with $i \ge j \ge 1$ after exchanging $s$ and $t$.
 - $(i, j) = (1, 1)$: $R = s t$ up to the substitutions; then $v = u^{-1}$.
-- $(2, 1)$ and $(3, 1)$: the letters $s^{\pm 1}$ are cyclically adjacent to each other, so, $R$ being cyclically reduced, they are equal: $R = s^i t$ up to the substitutions. Then $v = u^{-i}$.
+- $(2, 1)$ and $(3, 1)$: the letters $s^{\pm 1}$ occupy consecutive places around the cycle, so, $R$ being cyclically reduced, each is equal to the next, and they are all equal: $R = s^i t$ up to the substitutions. Then $v = u^{-i}$.
 - $(2, 2)$ with the two $s$-letters adjacent around the cycle: $R = s^2 t^2$ up to the substitutions, so $u^2 = v^{-2}$, and $u = v^{-1}$ by statement 4 of [[grp.free.roots-in-free-groups]].
 - $(2, 2)$ alternating: $R = s\, t\, s^{\varepsilon} t^{\delta}$ with $\varepsilon, \delta = \pm 1$, after the substitutions. If $\varepsilon = \delta = 1$, $(uv)^2 = e$, so $uv = e$. If $\varepsilon = \delta = -1$, $u v u^{-1} v^{-1} = e$, so $u, v$ commute. If $\varepsilon = 1$, $\delta = -1$, then $u v u v^{-1} = e$ gives $v u v^{-1} = u^{-1}$, so $u = e$ by Exercise 17(b). If $\varepsilon = -1$, $\delta = 1$, then $u v u^{-1} v = e$ gives $u v u^{-1} = v^{-1}$, so $v = e$.
 
@@ -971,14 +973,29 @@ Three moves that carry this lesson are not yet in the registry, and are named he
 - **What the lesson uses.** Only the free group as reduced words ([[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]]), the rule that cancellation happens at the junction ([[grp.free.reduced-product-length]]), and, for the second proofs, the tree of reduced words ([[grp.free.tree-of-reduced-words]]) with $F$ acting on it by left multiplication. The lemma on periods of a word ([[grp.free.rotations-of-a-word]]) is about words over any alphabet and uses only that subgroups of $\mathbb{Z}$ are cyclic.
 - **What it generalises.** Statement 3 of [[grp.free.free-group-small-rank]], that the elements commuting with a symbol are its powers, is the case of [[grp.free.centralisers-cyclic]] for an element whose root is a symbol.
 - **What uses it.** Every abelian subgroup of a free group is cyclic ([[grp.free.abelian-subgroups-cyclic]]): an abelian subgroup containing $g \ne e$ lies in $C_F(g)$. A free group is not a direct product of two non-trivial groups ([[grp.free.free-group-directly-indecomposable]], Exercise 14). The conjugacy problem for free groups, in the sense of [[grp.free.word-problem]], is solved by statement 4 of [[grp.free.conjugacy-in-free-groups]].
-- **What generalises it.** In a free product, cyclically reduced sequences play the part of cyclically reduced words, and elements of finite order are conjugate into a factor ([[grp.free.torsion-in-free-products]]); a free group is the free product of copies of $\mathbb{Z}$, which have no elements of finite order other than $0$. The tree proofs work for every group acting on a tree with no element other than $e$ fixing a vertex or turning an edge round, and such groups are exactly the free groups ([[grp.free.free-action-implies-free]]).
+- **What generalises it.** In a free product, cyclically reduced sequences play the part of cyclically reduced words, and elements of finite order are conjugate into a factor ([[grp.free.torsion-in-free-products]]); a free group is the free product of copies of $\mathbb{Z}$, which have no elements of finite order other than $0$. Proof B of torsion-freeness works as it stands for every group acting on a tree with no element other than $e$ fixing a vertex or turning an edge round, and such groups are exactly the free groups ([[grp.free.free-action-implies-free]]). The other tree proofs (of the conjugacy theorem and of the theorem on commuting elements) build the axis from the letters of a cyclically reduced word; to carry them to such a group one needs in addition that each of its elements other than $e$ has an axis, which is not proved in this library.
 - **What it is easily confused with.** Torsion-free groups that are not free: $\mathbb{Z} \times \mathbb{Z}$, the Klein bottle group, and the group of maps $x \mapsto 2^k x + q$, each of which breaks one of the theorems here. Reduced words that are not cyclically reduced: lengths of conjugates, repeated blocks and lengths of powers can all be misread from them, as the false statements show.
 - **A connection outside group theory.** The lemma on periods and Exercise 16 are standard facts of the combinatorics of words; the number of rotations of a word is the size of its orbit under the cyclic group, and counting words up to rotation is counting necklaces. No other connection outside group theory was looked for.
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs or solutions. Every unit is marked `none` or `script`.
+**Attack, round 1 (2026-12-05).** A second agent, given only the text, examined every unit: the pair, the definition and lemma units, every theorem, every proof (both proofs of torsion-freeness, of the conjugacy theorem and of the theorem on commuting elements, with the three comparisons), the paragraph on the tree, every example and false statement, Exercises 1 to 18, the Techniques and Connections sections and the connections in the front matter. It recomputed without objection Exercise 3 ($12$ words in $8$ classes; $28$ in $12$), the possible numbers of rotations of a word of length $6$ in Exercise 11, the solutions and their lengths in Exercise 7, Exercise 2(c) and Exercise 5(b); and it re-derived without objection the four cases of Proof A of the conjugacy theorem, statements 2 and 3 of the lemma on the axis, and Step 1 of Proof B of torsion-freeness. It raised 12 objections: two errors, two gaps and eight nits. Each was checked before anything was changed; all 12 were found correct and fixed, and none is open. No unit is disputed.
+
+1. *[[x.grp.free.cyclic-reduction.15]]*, closing remark. Error. It said that (c) needs the transitivity of commuting because $K$ is not abelian; but $\alpha$ and $\beta^2$ commute and generate the translations by $(2m, n)$, a copy of $\mathbb{Z} \times \mathbb{Z}$ in $K$, so (c) follows from (b) and from abelian subgroups being cyclic. Fixed: the remark now shows that $(m, n) \mapsto \beta^{2m} \alpha^n$ is an injective homomorphism $\mathbb{Z} \times \mathbb{Z} \to K$, derives (c) from (b) and from [[grp.free.abelian-subgroups-cyclic]], and keeps the transitivity proof as a second route.
+2. *[[x.grp.free.cyclic-reduction.10]]*. Error in a stated reason. The solution rejected line C ("equal $n$-th powers commute, so they are powers of one element") as circular, citing Exercise 12(a); but Exercise 12(a) rests on [[grp.free.centralisers-cyclic]], which uses statement 1 of the theorem on roots and not statement 4, so line C was true and could start another valid proof. Fixed by replacing line C with a line that is plainly unjustified: "$(u v^{-1})^n = u^n v^{-n} = e$, so $u v^{-1} = e$", the abelian argument; the solution shows that $(a b^{-1})^2 \ne a^2 b^{-2}$ and points to [[grp.free.false-roots-unique-in-torsion-free-groups]]. The answer (D, B, F, H, A, E; C and G do not belong) is unchanged.
+3. *[[grp.free.commuting-elements.proof-common-axis-in-the-tree]]*, remark after the proof. Gap. It called $C_F(c) = S(c)$ "the theorem on centralisers for cyclically reduced $c$", but identifying a generator of $S(c)$ with the root needs more. Fixed: the remark now claims only that $C_F(c)$ is infinite cyclic without the theorem on roots, and adds the two steps that identify a generator $t_0$ with $r^{\pm 1}$ (it is not a proper power, by torsion-freeness, and then uniqueness of roots).
+4. *Connections*, "What generalises it", and the comparisons after [[grp.free.commuting-elements.proof-common-axis-in-the-tree]] and [[grp.free.conjugacy-in-free-groups.proof-axis-in-the-tree]]. Gap (unsupported claim). They said the tree proofs work for every group acting on a tree with no element other than $e$ fixing a vertex or turning an edge round; only Proof B of torsion-freeness is shown to do so, while the other tree proofs build the axis from a cyclically reduced word. Fixed: Connections now says Proof B of torsion-freeness carries over as it stands, and the other tree proofs need in addition that every element other than $e$ has an axis, which is not proved here; both comparisons say the same, and the comparison for conjugacy adds that $g = d^k p$ is a statement about words.
+5. *[[grp.free.conjugacy-in-free-groups]]*, statement 4. Nit. "At most $\ell$ rotations" fails for $\ell = 0$. Fixed: the bound is stated for non-empty words, and the empty word is treated separately.
+6. *[[grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator]]*, statement 3. Nit (small gap). The proof showed only that the shortest elements are the rotations of $c$, not of any one of them. Fixed: a sentence derives it from $\mathrm{rot}_j(\mathrm{rot}_k(c)) = \mathrm{rot}_{j+k}(c)$, and [[grp.free.rotations-of-a-word]] is added to *Uses*.
+7. *[[x.grp.free.cyclic-reduction.13]]*. Nit. The statement named the two methods to use, close to naming the technique. Fixed: the statement now asks only for two proofs different from each other and from the comparison of first letters; the two routes are described at the start of the solution.
+8. *[[x.grp.free.cyclic-reduction.14]]*, *Techniques*. Nit. The tag named the invariant "commuting elements are powers of one element" failing in direct products of torsion-free groups, while the proof uses torsion-freeness of $F$. Fixed: the invariant is now the conjunction with torsion-freeness, which fails in every direct product of two non-trivial groups, in line with the remark after the proof.
+9. *[[x.grp.free.cyclic-reduction.16]]*. Nits. (i) "$z_1$ shorter than $z$" now gives the reason, that $x$ is non-empty. (ii) *Where else* said statement 3 of [[grp.free.rotations-of-a-word]] is the case $x = y$; it now says that the case $x = y$ gives $x = pq = qp$ and $z = x^k p$, and that statement 3, applied to $p$ and $q$, then gives a common root.
+10. *Front matter, connections* (not a unit). Nit. The connection "generalises [[grp.free.free-group-small-rank]]" described centralisers, so its source should be [[grp.free.centralisers-cyclic]], not [[grp.free.commuting-elements]]. Fixed: `from` is now `grp.free.centralisers-cyclic`.
+11. *[[x.grp.free.cyclic-reduction.18]]*(b), case $(3, 1)$. Nit. "The letters $s^{\pm 1}$ are cyclically adjacent to each other" is false for the first and third of three. Fixed: they occupy consecutive places around the cycle, so each equals the next.
+12. *[[grp.free.rotations-of-a-word]]*, statement 3, and its proof. Nit. The words were called $x$ and $y$, while the unit uses $y_i$ for letters, so "take $t = y$" read like a letter. Fixed: they are now $w$ and $w'$.
+
+The marks after the fix: every unit is `attacked`; the units that were `script` are `attacked,script`. None of the changed units is marked `script`, and no concrete claim asserted by the script changed. A second attack is pending.
 
 **Script.** `checks/cyclic_reduction.py` asserts the concrete claims of the pair (the commuting pairs and their common roots in $F(a, b)$, and that $(2, 0)$ and $(0, 3)$ are not multiples of one element, by a search over small integers); of the examples of cyclic reduction, deciding conjugacy, centralisers (by comparing all elements of length at most $5$ or $6$ that commute with the given element with the powers of the root), solving equations (searching all $x$ of length at most $5$ or $6$), axes in the tree, and the Klein bottle group (its relations, the commuting and non-commuting pairs, and the form $(m, (-1)^m, n)$ of its elements on all elements reached by products of at most five generators); of the witnesses to the false statements about cyclically reduced conjugates, lengths of conjugates, proper powers, $F(a, b) \times \mathbb{Z}$ and roots in torsion-free groups; and the answers to Exercises 1 to 7 and 11. For Exercises 6 and 7 the searches cover elements of length at most $5$ or $6$; that the answers found are all the answers rests on the theorems.
 
-It also checks instances only, which do not earn the mark `script`: the uniqueness of the cyclic reduction for all reduced words of length at most $6$ in $a, b$; the lemma on periods for all reduced words of length at most $6$ and all words of length at most $8$ in two letters; the length formula for powers for all elements of length at most $5$ and $|n| \le 4$; statement 1 of the conjugacy theorem for all pairs of cyclically reduced words of length at most $3$ and all conjugators of length at most $5$; that the cyclically reduced elements are the shortest in their class, for classes of elements of length at most $4$; the root of every element of length at most $6$, against a list of all proper powers of length at most $6$; centralisers of elements of length at most $4$, compared on elements of length at most $6$; the distance formula of the lemma on the axis for cyclically reduced words of length at most $3$ and vertices of length at most $4$; the witness of the false statement on torsion-free two-generator groups for $k \le 7$ and its torsion-freeness for some elements; part (c) of Exercise 17; and Exercise 18(b) for all pairs of non-commuting elements with lengths at most $3$ and $2$. For this reason [[grp.free.false-torsion-free-two-generator-is-free]] is marked `none`.
+It also checks instances only, which do not earn the mark `script`: the uniqueness of the cyclic reduction for all reduced words of length at most $6$ in $a, b$; the lemma on periods for all reduced words of length at most $6$ and all words of length at most $8$ in two letters; the length formula for powers for all elements of length at most $5$ and $|n| \le 4$; statement 1 of the conjugacy theorem for all pairs of cyclically reduced words of length at most $3$ and all conjugators of length at most $5$; that the cyclically reduced elements are the shortest in their class, for classes of elements of length at most $4$; the root of every element of length at most $6$, against a list of all proper powers of length at most $6$; centralisers of elements of length at most $4$, compared on elements of length at most $6$; the distance formula of the lemma on the axis for cyclically reduced words of length at most $3$ and vertices of length at most $4$; the witness of the false statement on torsion-free two-generator groups for $k \le 7$ and its torsion-freeness for some elements; part (c) of Exercise 17; and Exercise 18(b) for all pairs of non-commuting elements with lengths at most $3$ and $2$. For this reason [[grp.free.false-torsion-free-two-generator-is-free]] is marked `attacked` without `script`.

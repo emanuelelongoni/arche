@@ -1,8 +1,43 @@
 # Proposals from the grp.actions cluster to the orchestrating session.
 # The techniques the exemplar uses are in lessons/techniques/registry.yaml.
-techniques: []
+techniques:
+  - id: tech.compare-stabilisers
+    name: Compare the stabilisers
+    move: To decide whether two transitive actions of a group are isomorphic, compare the conjugacy classes of their point stabilisers; the actions are isomorphic exactly when the stabilisers are conjugate.
+    instances: [grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers, x.grp.actions.actions-on-cosets.09, grp.actions.false-isomorphic-stabilisers-isomorphic-actions]
+    near: [tech.fibres-are-cosets]
+  - id: tech.cyclic-shift-on-tuples
+    name: Rotate the tuples
+    move: Let a cyclic group of order n rotate the n-tuples of a set (those with product e, or colourings); the fixed tuples are the constant ones, so counting fixed points modulo n counts solutions or colourings.
+    instances: [grp.actions.cauchy.proof-rotate-tuples-with-product-e, grp.actions.lucas-congruence.proof-rotate-the-columns, x.grp.actions.fixed-point-congruence.06, x.grp.actions.cauchy.23]
+    near: [tech.build-a-set-to-act-on]
+  - id: tech.sum-over-classes
+    name: Sum over conjugacy classes
+    move: When the terms of a sum over a finite group are constant on conjugacy classes, sum one representative per class weighted by the size of its class.
+    instances: [grp.actions.fixed-points-constant-on-classes, grp.actions.eg-graphs-on-four-vertices, x.grp.actions.orbit-counting.10, grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class]
+    near: [tech.count-orbits-by-averaging, tech.act-by-conjugation-on-elements]
+  - id: tech.sum-over-orbits
+    name: Sum orbit by orbit
+    move: Split a sum over the set acted on into its orbits and evaluate each orbit's share by orbit-stabiliser.
+    instances: [grp.actions.orbit-counting.proof-count-pairs-two-ways, grp.actions.weighted-orbit-counting.proof-count-pairs-with-weights, grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class, grp.actions.orbit-equation.proof-sum-over-orbits]
+    near: [tech.count-two-ways, tech.orbit-sizes-divide-the-order]
+  - id: tech.combine-moments-with-a-sign
+    name: Combine moments into a sum of known sign
+    move: Combine the sums of f and of f squared into a sum of terms of known sign, such as (f - 1)(f - n) or a variance, to bound how often f takes a value.
+    instances: [x.grp.actions.orbit-counting.16, grp.actions.false-orbits-on-pairs-is-a-square, x.grp.actions.orbit-counting.13]
+    near: [tech.count-orbits-by-averaging]
 cross_cluster_proofs: []
-cross_links: []
+cross_links:
+  - {from: grp.actions.derangement-exists, rel: equivalent-to, to: grp.actions.union-of-conjugates, reason: "an element fixing no coset of H is one outside every conjugate of H; the orbit-counting proof also bounds how many such elements there are"}
+  - {from: x.grp.actions.orbit-counting.09, rel: illuminates, to: grp.cosets.double-coset-size, reason: "double cosets counted as orbits of H on G/K by averaging the fixed cosets"}
+  - {from: x.grp.actions.cauchy.18, rel: illuminates, to: grp.homs.simple-group, reason: "a group of order 2m with m odd has a normal subgroup of index 2, so it is not simple when m > 1"}
+  - {from: x.grp.actions.cauchy.19, rel: specialises, to: grp.sylow.order-pq, reason: "a group of order 15 is cyclic, proved without Sylow's theorems"}
+  - {from: grp.actions.orbits-on-cosets-are-double-cosets, rel: equivalent-to, to: grp.cosets.double-coset-size, reason: "the orbits of H on G/K are the double cosets HgK, and orbit-stabiliser gives their size; the cosets cluster could mirror this link"}
+  - {from: grp.actions.transitive-subgroup-factorisation, rel: generalises, to: grp.sylow.frattini-argument, reason: "the Frattini argument is the case of a normal subgroup acting transitively on the Sylow subgroups by conjugation"}
 disputed: []
-requests: []
-notes: []
+requests:
+  - "Please add grp.actions.commuting-probability-bound (the proportion of commuting pairs in a non-abelian finite group is at most 5/8) to the grp.actions blueprint, so that lessons can cite it; the gate does not resolve ids that are only in this cluster's plan.yaml. Lesson 10 mentions the bound in words."
+  - "grp.actions.commuting-pairs, planned by the blueprint in class-equation, is written in 10-orbit-counting.md, because 06-class-equation.md was written in the first run without it."
+  - "grp.zoo depends on grp.actions in clusters.yaml, yet several lessons of this cluster (01, 03, 04, 05, 06, 07) list grp.zoo ids (s3, dn, v4, q8, s4) in assumes for the small groups they use as examples, as the blueprint's exercise themes also do ('uses grp.zoo.q8'). We read these as citations of facts about named groups used in examples, not as a dependency of the theory; please confirm, or say whether such facts should be restated in the lesson instead."
+notes:
+  - "Blueprint coset-action: finite-index-contains-normal-finite-index and simple-group-index-bound are covered by 05-n-factorial.md (its Exercises 11 and 13 and grp.actions.simple-group-embeds-in-an) and are not restated in 04-actions-on-cosets.md."

@@ -310,6 +310,7 @@ assert len(subgroups(QD)) == 5
 assert {image(D4, H, N) for H in aboveN} == subgroups(QD)
 R = frozenset(rp(i) for i in range(4))
 assert quotient(QD, image(D4, R, N)).order() == 2 and quotient(D4, R).order() == 2
+assert is_abelian(QD) and is_normal(QD, image(D4, R, N))   # <r>/N is normal in the abelian D_4/N
 assert image(D4, frozenset({e4, rp(0, 1)}), N) == image(D4, frozenset({e4, rp(2, 1)}), N) \
     == image(D4, frozenset({e4, rp(2), rp(0, 1), rp(2, 1)}), N)
 done("grp.homs.pair-integers-mod-12-and-d4-mod-half-turn")
@@ -362,6 +363,10 @@ assert len(Ma) == len(Mb) == 2
 Qa, Qb = quotient(C42, Ma), quotient(C42, Mb)
 assert all(Qa.op(x, x) == Qa.e for x in Qa.elems) and not is_cyclic(Qa)
 assert is_cyclic(Qb)
+# both quotients have order 4; in G/<a^2> every element squares to the identity; in G/<b> the class of a has order 4
+assert Qa.order() == Qb.order() == 4
+assert Qb.elt_order(coset(C42, a, Mb)) == 4
+assert [k for k in range(1, 13) if (k % 4, 0) in Mb] == [4, 8, 12]   # a^k in <b> only when 4 divides k
 # the common factor may be any normal subgroup inside M: checked for S_4 and D_4
 for G in (S4, D4):
     norms = [H for H in subgroups(G) if is_normal(G, H)]
@@ -379,6 +384,31 @@ assert not any(len(H) == 6 for H in subsA4)
 assert A4.conj(P("(1 2 3)", 4), P("(1 2)(3 4)", 4)) == P("(1 4)(2 3)", 4)
 x = A4.conj(P("(1 2)(3 4)", 4), P("(1 2 3)", 4))
 assert x == P("(1 4 2)", 4) and x not in generate(A4, [P("(1 2 3)", 4)])
+# conjugation by (1 2 3) permutes the three products of two disjoint transpositions cyclically
+c123 = P("(1 2 3)", 4)
+assert A4.conj(c123, P("(1 4)(2 3)", 4)) == P("(1 3)(2 4)", 4)
+assert A4.conj(c123, P("(1 3)(2 4)", 4)) == P("(1 2)(3 4)", 4)
+for t in V4S - {S4.e}:
+    assert A4.conj(c123, t) != t
+# a subgroup of order 3 is <x> for a 3-cycle x; its elements fix the point x fixes; the element of V_4
+# with (i j) as a factor sends i to j, and conjugating moves the fixed point to g(i)
+fixed = lambda p: [i for i in range(4) if p[i] == i]
+for H in subsA4:
+    if len(H) == 3:
+        pts = {tuple(fixed(h)) for h in H if h != S4.e}
+        assert len(pts) == 1 and len(next(iter(pts))) == 1
+for i in range(4):
+    for j in range(4):
+        if i != j:
+            g = [t for t in V4S if t[i] == j]
+            assert len(g) == 1 and g[0] in A4S
+for x in A4.elems:
+    if A4.elt_order(x) == 3:
+        (i,) = fixed(x)
+        for g in V4S - {S4.e}:
+            y = A4.conj(g, x)
+            assert fixed(y) == [g[i]] and y not in generate(A4, [x])
+assert fixed(P("(1 4 2)", 4)) == [2]
 for G in (C42, product(cyclic(2), product(cyclic(2), cyclic(2))), product(cyclic(6), cyclic(2)), cyclic(12)):
     orders = {len(H) for H in subgroups(G)}
     assert orders == {d for d in range(1, G.order() + 1) if G.order() % d == 0}
@@ -452,6 +482,42 @@ pre = lambda B: frozenset(x for x in R4 if x in B)   # preimage under the inclus
 assert pre(R4) == pre(frozenset(D4.elems)) == R4
 done("grp.homs.false-correspondence-without-surjectivity")
 
+# --- all groups of order at most 5, as multiplication tables with identity 0 -------------
+
+def group_tables(n):
+    """Every associative Latin square on 0..n-1 with 0 as identity (every group structure)."""
+    out = []
+    T = [[None] * n for _ in range(n)]
+    for i in range(n):
+        T[0][i] = T[i][0] = i
+    cells = [(i, j) for i in range(1, n) for j in range(1, n)]
+
+    def fill(k):
+        if k == len(cells):
+            if all(T[T[a][b]][c] == T[a][T[b][c]] for a in range(n) for b in range(n) for c in range(n)):
+                out.append([row[:] for row in T])
+            return
+        i, j = cells[k]
+        for v in range(n):
+            if v not in T[i][:j] and all(T[x][j] != v for x in range(i)):
+                T[i][j] = v
+                fill(k + 1)
+        T[i][j] = None
+
+    fill(0)
+    return out
+
+
+tables = {n: group_tables(n) for n in range(1, 6)}
+assert all(tables[n] for n in tables)
+for n, ts in tables.items():
+    for T in ts:
+        G = Group(range(n), lambda a, b, T=T: T[a][b], 0)
+        assert is_abelian(G)                      # every group of order less than 6 is abelian
+        if n < 4:
+            assert is_cyclic(G)                   # every group of order less than 4 is cyclic
+done("groups of order at most 5: abelian, and cyclic below order 4 (used in false statements and Exercise 4)")
+
 # --- exercises ----------------------------------------------------------------------
 Z36 = cyclic(36)
 N36 = generate(Z36, [12])
@@ -462,6 +528,15 @@ assert above36 == [generate(Z36, [d]) for d in (1, 2, 3, 4, 6, 12)]
 assert [len(image(Z36, H, N36)) for H in above36] == [12, 6, 4, 3, 2, 1]
 assert is_cyclic(quotient(Z36, N36)) and len(subgroups(quotient(Z36, N36))) == 6
 done("x.grp.homs.correspondence.01")
+
+HN3 = frozenset(D4.op(h, n) for h in frozenset({e4, rp(0, 1)}) for n in N)
+assert HN3 == sN == frozenset(D4.op(k, n) for k in sN for n in N)
+assert frozenset({e4, rp(0, 1)}) < sN and image(D4, frozenset({e4, rp(0, 1)}), N) == image(D4, sN, N)
+assert image(D4, sN, N) == frozenset({N, coset(D4, rp(0, 1), N)})
+assert rp(2) in sN and rp(2) not in frozenset({e4, rp(0, 1)}) and coset(D4, rp(2), N) == N == coset(D4, e4, N)
+assert not N <= frozenset({e4, rp(0, 1)})
+assert image(C2, frozenset({0}), full2) == image(C2, full2, full2) == frozenset({full2})
+done("x.grp.homs.correspondence.03")
 
 Z48 = cyclic(48)
 H48, K48 = generate(Z48, [16]), generate(Z48, [4])
@@ -500,6 +575,7 @@ assert pmul(P("(1 2)", 4), P("(1 3)", 4)) == P("(1 3 2)", 4) and pmul(P("(1 3)",
 x = pmul(S4.inv[P("(1 3 2)", 4)], P("(1 2 3)", 4))
 assert x == P("(1 3 2)", 4) and x not in V4S
 assert len(subgroups(S3)) == 6
+assert H3 & V4S == frozenset({S4.e}) and image(S4, H3, V4S) == frozenset(QV.elems)
 done("x.grp.homs.correspondence.05")
 
 assert C6.op(0, 3) == 3 and 3 in N6 and 3 not in M6
@@ -543,6 +619,7 @@ assert four == {generate(C42, [a]), generate(C42, [(1, 1)]), generate(C42, [(2, 
 assert generate(C42, [(1, 1)]) == frozenset({(0, 0), (1, 1), (2, 0), (3, 1)})
 assert {H for H in four if Nb <= H} == {generate(C42, [(2, 0), b])}
 assert len([H for H in subgroups(V4) if len(H) == 2]) == 3
+assert is_abelian(C42) and all(is_normal(C42, H) for H in subgroups(C42))
 done("x.grp.homs.correspondence.11")
 
 C8 = cyclic(8)
@@ -556,6 +633,12 @@ for G in (S4, D4, A4, C42):
         sQ = len(subgroups(quotient(G, Nx)))
         comparable = all(H <= Nx or Nx <= H for H in subgroups(G))
         assert sG >= sN + sQ - 1 and (sG == sN + sQ - 1) == comparable
+S5 = sym(5)
+A5 = Group([p for p in S5.elems if sign(p) == 1], pmul, S5.e)
+assert A5.order() == 60
+for x in A5.elems:
+    if x != A5.e:
+        assert len(generate(A5, {A5.conj(g, x) for g in A5.elems})) == 60
 done("x.grp.homs.correspondence.13")
 
 C82 = product(cyclic(8), cyclic(2))
@@ -573,9 +656,14 @@ assert P("(1 4 2)", 4) not in (P("(1 2 3)", 4), P("(1 3 2)", 4))
 for t in V4S - {S4.e}:
     assert not is_normal(A4, frozenset({S4.e, t}))
 assert not any(len(H) == 6 for H in subsA4)
+assert {len(H) for H in subsA4} == {1, 2, 3, 4, 12}
+assert generate(A4, [P("(1 2)(3 4)", 4)]) in subsA4 and generate(A4, [P("(1 2 3)", 4)]) in subsA4
+assert V4S in subsA4 and A4S in subsA4
+assert [d for d in range(1, 13) if 12 % d == 0 and d not in {len(H) for H in subsA4}] == [6]
+assert len([x for x in A4.elems if A4.elt_order(x) == 3]) == 8
 done("x.grp.homs.correspondence.16")
 
-# Exercise 19: instances only (the mark is check=none)
+# Exercise 19
 def tau(k):
     return sum(1 for d in range(1, k + 1) if k % d == 0)
 
@@ -601,4 +689,59 @@ for n in range(1, 13):
         table.setdefault(k, set()).add(count)
     assert len(subsDn) == tau(n) + sigma(n)
 assert {k: table[k] for k in range(1, 7)} == {1: {2}, 2: {5}, 3: {6}, 4: {10}, 5: {8}, 6: {16}}
-print("instances", "x.grp.homs.correspondence.19 (n <= 12)")
+# (c): D_1, D_2, D_3, D_4 have 2, 5, 6, 10 subgroups; D_2 is a copy of V_4 and D_3 of S_3
+assert [len(subgroups(dihedral(n))) for n in (1, 2, 3, 4)] == [2, 5, 6, 10]
+assert [tau(n) + sigma(n) for n in (1, 2, 3, 4)] == [2, 5, 6, 10]
+D2, D3 = dihedral(2), dihedral(3)
+assert all(D2.op(x, x) == D2.e for x in D2.elems) and not is_cyclic(D2)
+assert D3.order() == 6 and not is_abelian(D3)
+for n in range(1, 13):
+    Dn = dihedral(n)
+    subsDn = subgroups(Dn)
+    rot = frozenset((i, 0) for i in range(n))
+    for k in [k for k in range(1, n + 1) if n % k == 0]:
+        Nk = generate(Dn, [(k % n, 0)])
+        assert len(Nk) == n // k
+        Qk = quotient(Dn, Nk)
+        rb, sb = coset(Dn, (1, 0), Nk), coset(Dn, (0, 1), Nk)
+        Rb = generate(Qk, [rb])
+        assert sb not in Rb
+        # the 2k elements rb^i sb^eps; sb rb^i sb^-1 = rb^-i; (rb^i sb)^2 = e
+        pw = lambda x, i: Qk.mul(*([x] * i)) if i else Qk.e
+        listed = {pw(rb, i) for i in range(k)} | {Qk.op(pw(rb, i), sb) for i in range(k)}
+        assert listed == set(Qk.elems)
+        for i in range(k):
+            assert Qk.conj(sb, pw(rb, i)) == pw(rb, (-i) % k)
+            assert Qk.op(Qk.op(pw(rb, i), sb), Qk.op(pw(rb, i), sb)) == Qk.e
+        # copy of D_k for k >= 3, of V_4 for k = 2, order 2 for k = 1
+        if k >= 3:
+            f = {Qk.op(pw(rb, i), pw(sb, eps)): (i, eps) for i in range(k) for eps in (0, 1)}
+            assert is_hom_bijection(Qk, dihedral(k), f)
+        elif k == 2:
+            assert Qk.order() == 4 and all(Qk.op(x, x) == Qk.e for x in Qk.elems)
+        else:
+            assert Qk.order() == 2
+        # the subgroups of Qk: tau(k) inside <rb>, and d of the form <rb^d, rb^i sb> for each divisor d
+        subsQ = subgroups(Qk)
+        inside = [S for S in subsQ if S <= Rb]
+        assert len(inside) == tau(k)
+        for d in [d for d in range(1, k + 1) if k % d == 0]:
+            withs = {generate(Qk, [pw(rb, d), Qk.op(pw(rb, i), sb)]) for i in range(d)}
+            assert len(withs) == d and withs <= subsQ
+            for i in range(d):
+                Sd = generate(Qk, [pw(rb, d), Qk.op(pw(rb, i), sb)])
+                assert union(Sd) == generate(Dn, [(d % n, 0), (i % n, 1)])
+        # even k: <rb^2, sb> and <rb^2, rb sb> have index 2
+        if k % 2 == 0:
+            for t in (sb, Qk.op(rb, sb)):
+                S = generate(Qk, [pw(rb, 2), t])
+                assert Qk.order() // len(S) == 2
+    # a subgroup of D_n contains <r^k> exactly when its rotation part <r^d> has d dividing k
+    for H in subsDn:
+        d = min(i for i in range(1, n + 1) if (i % n, 0) in H)
+        assert H & rot == generate(Dn, [(d % n, 0)])
+        for k in [k for k in range(1, n + 1) if n % k == 0]:
+            assert (generate(Dn, [(k % n, 0)]) <= H) == (k % d == 0)
+    # the cyclic group of order 2n has tau(2n) subgroups
+    assert len(subgroups(cyclic(2 * n))) == tau(2 * n)
+done("x.grp.homs.correspondence.19")

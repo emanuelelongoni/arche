@@ -8,12 +8,18 @@ assumes:
     reason: Proofs A and B of the main theorem use that a non-trivial finite p-group, and so every non-trivial quotient of one, has non-trivial centre.
   - id: grp.pgroups.order-p-squared
     reason: Exercise 5 uses that a group of order p^2 is abelian, to show that a central quotient of order p^2 forces class 2.
+  - id: grp.pgroups.p-group
+    reason: The Statements take from it the definition of a p-group by element orders, which the false statement on infinite p-groups and Exercise 11 use, and its agreement with the definition by the order for finite groups.
+  - id: grp.nilpotent.upper-central-series
+    reason: Proof B of the main theorem, the first proof of the class bound, the theorem on maximal class and Proof B of the dihedral theorem climb the upper central series, Z_(i+1)/Z_i = Z(G/Z_i).
+  - id: grp.nilpotent.lower-central-series
+    reason: The second proof of the class bound, the first proof of the unitriangular theorem and the second proof of the theorem on chief factors descend the lower central series, gamma_(i+1) = [gamma_i, G].
   - id: grp.nilpotent.nilpotent-group
     reason: The definitions of a nilpotent group and of its class, which is the length of the upper and of the lower central series.
   - id: grp.nilpotent.central-quotient-criterion
     reason: Proof A and the second proof of the unitriangular theorem lift nilpotency from a quotient by a central subgroup, with the class going up by at most one.
   - id: grp.nilpotent.central-series
-    reason: The theorem on maximal class compares the two series through the inclusion of gamma_(i+1) in Z_(c-i), and several solutions use that G/Z(G) has class c - 1.
+    reason: The preamble takes from it that the upper and the lower series have the same length; Statements 2 and 3 of the theorem on maximal class and Exercise 15 use the inclusion of gamma_(c+1-k) in Z_k.
   - id: grp.cosets.quotient-by-centre-cyclic
     reason: The first proof of the class bound uses that a group whose quotient by the centre is cyclic is abelian.
   - id: grp.sylow.sylow-of-gl
@@ -27,7 +33,7 @@ assumes:
   - id: grp.actions.fixed-point-congruence
     reason: Exercise 16 replaces the Sylow theorems in Proof C by a fixed vector found with this congruence.
   - id: grp.nilpotent.closure-properties
-    reason: Proof C, the second proof of the unitriangular theorem and Exercise 4 use that subgroups and finite direct products of nilpotent groups are nilpotent.
+    reason: Proof C and Exercise 4 use that subgroups of nilpotent groups are nilpotent; the second proof of the unitriangular theorem uses subgroups and finite direct products; the first proof of the theorem on chief factors uses quotients.
   - id: grp.nilpotent.normal-meets-centre
     reason: The first proof of the theorem on chief factors uses that a non-trivial normal subgroup of a nilpotent group contains a non-trivial central element.
   - id: grp.pgroups.normal-meets-centre
@@ -36,6 +42,40 @@ assumes:
     reason: The induction in the theorem on maximal class uses that gamma_i(G/N) = gamma_i(G)N/N.
   - id: grp.series.chief-series
     reason: The theorem on chief factors is stated for chief series, which every finite group has.
+  - id: grp.pgroups.cyclic-iff-one-maximal
+    reason: The second proof of the class bound uses that a finite p-group whose abelianisation is cyclic is itself cyclic.
+  - id: grp.pgroups.centre-index-at-least-p-squared
+    reason: Exercise 10(a) uses that the centre of a non-abelian finite p-group does not have index p.
+  - id: grp.pgroups.class-two-identities
+    reason: Exercise 14 uses that in a group of class 2 the commutator is bilinear and [x^m, y] = [x, y]^m.
+  - id: grp.pgroups.maximal-subgroups
+    reason: Exercise 13(a) uses that a subgroup of index p in a finite p-group is normal.
+  - id: grp.pgroups.order-p-cubed
+    reason: Exercise 1(b) and the example on groups of order p^3 take the list of the five groups of order p^3.
+  - id: grp.pgroups.order-16-list
+    reason: The example of the fourteen groups of order 16 takes the list of those groups as known.
+  - id: grp.pgroups.dihedral-quaternion-semidihedral
+    reason: Consequence 2 of the dihedral theorem and the example of maximal class of order 16 take the dihedral, semidihedral and generalised quaternion groups and their relations from there.
+  - id: grp.zoo.dn
+    reason: Proof B of the dihedral theorem and Exercise 4 recognise a dihedral group from an element of order m inverted by an involution outside the subgroup it generates.
+  - id: grp.zoo.heisenberg-p
+    reason: The example on groups of order p^3 takes from it that U_3(F_p) has exponent p for odd p.
+  - id: grp.solvable.derived-subgroup
+    reason: Proof A of the dihedral theorem uses that G' lies in every normal subgroup with abelian quotient.
+  - id: grp.solvable.commutator
+    reason: The second proof of the theorem on chief factors uses the identity [xk, g] = [x, g]^k [k, g].
+  - id: grp.nilpotent.series-of-products
+    reason: Exercise 2 uses that the centre, the derived subgroup and the class of a direct product come from those of the factors.
+  - id: grp.actions.class-equation
+    reason: Exercise 10 counts conjugacy classes by their sizes, each the index of a centraliser.
+  - id: grp.foundations.order-of-power
+    reason: Proof A of the dihedral theorem, Exercise 4 and the claim on prime order in the theorem on chief factors use the order of a power of an element.
+  - id: grp.homs.correspondence
+    reason: Statement 4 of the theorem on maximal class, the first proof of the theorem on chief factors and Exercise 12 pass between normal subgroups of G containing N and normal subgroups of G/N.
+  - id: grp.sylow.sylow-of-sn
+    reason: Exercise 13(b) takes the shape of a Sylow p-subgroup of the symmetric group of degree p^2.
+  - id: grp.products.wreath-product
+    reason: Exercise 11 builds its witness as a restricted wreath product.
 techniques: [tech.pass-to-quotient-by-centre, tech.induct-on-the-order, tech.rule-out-cyclic-central-quotient, tech.realise-inside-a-concrete-group, tech.count-fixed-points-mod-p, tech.filter-by-superdiagonals, tech.subdirect-embedding, tech.commute-down-a-normal-subgroup, tech.commutator-map-is-a-homomorphism, tech.compute-with-central-commutators, tech.take-a-minimal-normal-subgroup, tech.lift-from-a-quotient, tech.search-the-small-groups-first, tech.do-linear-algebra-over-fp]
 connections:
   - from: grp.nilpotent.p-groups-nilpotent
@@ -72,16 +112,16 @@ connections:
     reason: Taking N = G in the exercise gives a normal subgroup of G of every order p^j with j at most n.
 checks:
   scripts: [checks/p_groups_nilpotent.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 24, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 17 changed units and those with an error or gap"}
 ---
 
 # Finite p-groups are nilpotent, and how long the series can be
 
-Throughout, $p$ is a prime. The commutator is $[x, y] = x^{-1} y^{-1} x y$, and $x^y = y^{-1} x y$. The lower central series is $\gamma_1 = G$, $\gamma_{i+1} = [\gamma_i, G]$; the upper central series is $Z_0 = 1$, $Z_{i+1}/Z_i = Z(G/Z_i)$, so that $x \in Z_{i+1}$ exactly when $[x, g] \in Z_i$ for every $g \in G$. A group is nilpotent of class $c$ when $Z_c = G$ and $Z_{c-1} \neq G$, equivalently $\gamma_{c+1} = 1$ and $\gamma_c \neq 1$ ([[grp.nilpotent.central-series]], [[grp.nilpotent.nilpotent-group]]). $D_n$ is the dihedral group of order $2n$, with a rotation $r$ of order $n$ and a reflection $s$, and $s^{-1} r s = r^{-1}$. The semidihedral group $SD_{2^n}$ and the generalised quaternion group $Q_{2^n}$ are named by their **order** $2^n$, unlike $D_n$ ([[grp.pgroups.dihedral-quaternion-semidihedral]]).
+Throughout, $p$ is a prime. The commutator is $[x, y] = x^{-1} y^{-1} x y$, and $x^y = y^{-1} x y$. The lower central series is $\gamma_1 = G$, $\gamma_{i+1} = [\gamma_i, G]$; the upper central series is $Z_0 = 1$, $Z_{i+1}/Z_i = Z(G/Z_i)$, so that $x \in Z_{i+1}$ exactly when $[x, g] \in Z_i$ for every $g \in G$. A group is nilpotent of class $c \ge 1$ when $Z_c = G$ and $Z_{c-1} \neq G$, equivalently $\gamma_{c+1} = 1$ and $\gamma_c \neq 1$ ([[grp.nilpotent.central-series]], [[grp.nilpotent.nilpotent-group]]); the trivial group, and only it, has class $0$. $D_n$ is the dihedral group of order $2n$, with a rotation $r$ of order $n$ and a reflection $s$, and $s^{-1} r s = r^{-1}$. The semidihedral group $SD_{2^n}$ and the generalised quaternion group $Q_{2^n}$ are named by their **order** $2^n$, unlike $D_n$ ([[grp.pgroups.dihedral-quaternion-semidihedral]]).
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.nilpotent.pair-d8-and-c2-x-d4 check=script -->
+<!-- unit: kind=pair id=grp.nilpotent.pair-d8-and-c2-x-d4 check=attacked,script -->
 **Two non-abelian groups of order 16, climbed to the top.**
 
 *Case 1: $D_8$, of order $16$.* Here $r$ has order $8$ and $s^{-1} r s = r^{-1}$, so $[r, s] = r^{-1} (s^{-1} r s) = r^{-2}$. A rotation $r^j$ commutes with $s$ only when $r^{-j} = r^j$, that is $j \in \lbrace 0, 4 \rbrace$, and no reflection commutes with $r$; so $Z_1 = Z(D_8) = \langle r^4 \rangle$, of order $2$. The quotient $D_8 / \langle r^4 \rangle$ is $D_4$, whose centre is generated by the image of $r^2$; so $Z_2 = \langle r^2 \rangle$, of order $4$. The quotient $D_8 / \langle r^2 \rangle$ has order $4$ and so is abelian; so $Z_3 = D_8$. The upper series climbs
@@ -97,9 +137,9 @@ The lower series falls $D_8 > \langle r^2 \rangle > \langle r^4 \rangle > 1$, wi
 <details>
 <summary>What the two cases share</summary>
 
-In both, every step of the upper series multiplies the order by a power of $2$ greater than $1$: the series never stalls, because every quotient $G/Z_i$ with $Z_i \neq G$ is again a non-trivial $2$-group and so has a non-trivial centre. That is why both groups are nilpotent, and it is the first theorem below.
+In both, every step of the upper series multiplies the order by a power of $2$ greater than $1$: the series never stalls, because every quotient $G/Z_i$ with $Z_i \neq G$ is again a non-trivial $2$-group and so has a non-trivial centre. That is why both groups are nilpotent, and it is the first theorem below, [[grp.nilpotent.p-groups-nilpotent]].
 
-In both, the **last** step multiplies the order by $4$, not by $2$. That is no accident: if $G/Z_{c-1}$ had order $2$, then $G/Z_{c-2}$ would be a group whose quotient by its centre is cyclic, hence abelian, and the series would have stopped one step earlier. So a group of order $2^4$ climbs $4 = 2^2$ at the top, has at most $2$ further steps of $2$ below, and has class at most $3$; class $4$ is impossible. $D_8$ uses all the room ($2, 2, 4$), and $C_2 \times D_4$ does not ($4, 4$). Groups that use all the room are said to have *maximal class*.
+In both, the **last** step multiplies the order by $4$, not by $2$. That is no accident. If the class $c$ is at least $2$ and $G/Z_{c-1}$ had order $2$, then $G/Z_{c-2}$ would be a group whose quotient by its centre is cyclic, hence abelian, and the series would have stopped one step earlier; and if $c = 1$, the only step multiplies the order by $16$. So in a group of order $2^4$ the top step multiplies the order by at least $4 = 2^2$; that leaves a factor of at most $2^2$ for the steps below it, so at most $2$ further steps, each multiplying by at least $2$, and the class is at most $3$; class $4$ is impossible. Both conclusions are the case $p = 2$, $n = 4$ of the class bound, [[grp.nilpotent.class-bound-for-p-groups]], proved below. $D_8$ uses all the room ($2, 2, 4$), and $C_2 \times D_4$ does not ($4, 4$). Groups that use all the room are said to have *maximal class*.
 
 </details>
 
@@ -107,15 +147,17 @@ In both, the **last** step multiplies the order by $4$, not by $2$. That is no a
 
 A finite group is a *$p$-group* when its order is a power of $p$; for a group that may be infinite, a $p$-group is one in which every element has order a power of $p$, and for finite groups the two agree by Cauchy's theorem ([[grp.pgroups.p-group]]). The first two theorems are about **finite** $p$-groups, and their proofs say where finiteness is used.
 
-<!-- unit: kind=theorem id=grp.nilpotent.p-groups-nilpotent check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.p-groups-nilpotent check=attacked -->
 **Theorem (finite $p$-groups are nilpotent).** Let $G$ be a group of order $p^n$, with $n \ge 0$. Then $G$ is nilpotent, of class at most $n$. More precisely, $Z_{i+1} \neq Z_i$ whenever $Z_i \neq G$, so $\lvert Z_i \rvert \ge p^i$ for every $i$ up to the class.
 
-<!-- unit: kind=theorem id=grp.nilpotent.class-bound-for-p-groups check=none -->
+Three proofs follow, and they prove different parts. Proof B proves all three claims. Proof A proves that $G$ is nilpotent of class at most $n$. Proof C proves only that $G$ is nilpotent, with the weaker bound $p^n - 1$ on the class. The last claim, that the upper series strictly increases, is proved by Proof B alone.
+
+<!-- unit: kind=theorem id=grp.nilpotent.class-bound-for-p-groups check=attacked -->
 **Theorem (the class bound).** Let $G$ be a group of order $p^n$ with $n \ge 2$, and let $c$ be its class. Then $[G : Z_{c-1}] \ge p^2$: the last factor of the upper series has order at least $p^2$. Consequently $c \le n - 1$.
 
 For $n = 1$ the group is cyclic of order $p$, of class $1 = n$, and for $n = 0$ it is trivial, of class $0$; so the bound $c \le n - 1$ really needs $n \ge 2$.
 
-<!-- unit: kind=theorem id=grp.nilpotent.unitriangular-nilpotent check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.unitriangular-nilpotent check=attacked -->
 **Theorem (unitriangular matrices).** Let $R$ be a commutative ring with $1 \neq 0$ and $n \ge 1$. Let $U = U_n(R)$ be the group of $n \times n$ upper unitriangular matrices over $R$: upper triangular, with every diagonal entry $1$. For $k \ge 1$ let
 
 $$U^{(k)} = \lbrace 1 + a \in U : a_{ij} = 0 \text{ whenever } j - i < k \rbrace ,$$
@@ -127,14 +169,14 @@ the unitriangular matrices whose first $k - 1$ superdiagonals vanish. Then:
 3. $\gamma_k(U) = U^{(k)}$ for every $k \ge 1$;
 4. $U$ is nilpotent of class exactly $n - 1$.
 
-The upper central series is $Z_k(U) = U^{(n-k)}$; that is Exercise 15.
+The upper central series is $Z_k(U) = U^{(n-k)}$ for $0 \le k \le n - 1$; that is Exercise 15.
 
-<!-- unit: kind=definition id=grp.nilpotent.maximal-class check=none -->
+<!-- unit: kind=definition id=grp.nilpotent.maximal-class check=attacked -->
 **Definition (maximal class).** A group of order $p^n$ with $n \ge 3$ has *maximal class* if its class is $n - 1$, the largest the class bound allows.
 
 Groups of order $p^2$ have class $1 = n - 1$ as well, but they are abelian, and by convention they are not called groups of maximal class. The theorem below is stated for $n \ge 2$ all the same, because its proof passes through groups of order $p^2$.
 
-<!-- unit: kind=theorem id=grp.nilpotent.maximal-class-series check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.maximal-class-series check=attacked -->
 **Theorem (the series of a group of maximal class).** Let $G$ have order $p^n$ with $n \ge 2$ and class $n - 1$. Then:
 
 1. $\lvert Z_i \rvert = p^i$ for $0 \le i \le n - 2$, and $Z_{n-1} = G$; in particular $\lvert Z(G) \rvert = p$ when $n \ge 3$;
@@ -142,7 +184,7 @@ Groups of order $p^2$ have class $1 = n - 1$ as well, but they are abelian, and 
 3. $\gamma_i = Z_{n-i}$ for $2 \le i \le n$: below $G$, the two series are the same chain read in opposite directions;
 4. every normal subgroup $N$ of $G$ with $[G : N] \ge p^2$ is one of the $\gamma_i$ with $i \ge 2$. So $G$ has exactly one normal subgroup of each order $p^k$ with $k \le n - 2$.
 
-<!-- unit: kind=theorem id=grp.nilpotent.dihedral-nilpotent check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.dihedral-nilpotent check=attacked -->
 **Theorem (dihedral, semidihedral and quaternion groups).** Let $G$ be a finite group with a cyclic normal subgroup $A = \langle r \rangle$ of index $2$, and let $s \in G \setminus A$ with $s^{-1} r s = r^u$. Then
 
 $$\gamma_i(G) = \langle r^{(u-1)^{i-1}} \rangle \quad \text{for every } i \ge 2 .$$
@@ -152,7 +194,7 @@ Consequently:
 1. $\gamma_i(D_n) = \langle r^{2^{i-1}} \rangle$ for $n \ge 1$ and $i \ge 2$; $D_n$ is nilpotent if and only if $n$ is a power of $2$; and $D_{2^k}$ has class $k$ for $k \ge 1$, so it has maximal class for $k \ge 2$. ($D_1$, of order $2$, is abelian of class $1$.)
 2. If $\lvert G \rvert = 2^n$ with $n \ge 3$ and $u \equiv 3 \pmod 4$, then $\gamma_i(G) = \langle r^{2^{i-1}} \rangle$ for $i \ge 2$ and $G$ has maximal class. This covers $D_{2^{n-1}}$ and $Q_{2^n}$ for $n \ge 3$ (with $u = -1$) and $SD_{2^n}$ for $n \ge 4$ (with $u = 2^{n-2} - 1$).
 
-<!-- unit: kind=theorem id=grp.nilpotent.chief-factors-central check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.chief-factors-central check=attacked -->
 **Theorem (chief factors).** Let $G$ be a finite group. A chief factor $H/K$ of $G$ (so $K < H$ are normal subgroups of $G$ with no normal subgroup of $G$ strictly between them, [[grp.series.chief-series]]) is *central* if $H/K \le Z(G/K)$, that is $[H, G] \le K$. The following are equivalent:
 
 1. $G$ is nilpotent;
@@ -165,18 +207,22 @@ Finiteness is used only to know that chief series exist and that a non-trivial f
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre of=grp.nilpotent.p-groups-nilpotent check=none -->
-**Proof A that finite $p$-groups are nilpotent: induct on the order through the centre.**
+<!-- unit: kind=proof id=grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre of=grp.nilpotent.p-groups-nilpotent check=attacked -->
+**Proof A that finite $p$-groups are nilpotent, of class at most $n$: induct on the order through the centre.**
+
+*What it proves.* That $G$ is nilpotent of class at most $n$: the first two claims of the theorem. The last claim, that the upper series strictly increases, is proved by Proof B.
 
 *Idea.* A non-trivial finite $p$-group has a non-trivial centre, so the quotient by the centre is a smaller $p$-group; it is nilpotent by induction, and nilpotency climbs back through a central subgroup with the class going up by at most one.
 
-We prove, by strong induction on $n \ge 0$, that every group of order $p^n$ is nilpotent of class at most $n$. If $n = 0$ the group is trivial, of class $0$. Let $n \ge 1$, let $G$ have order $p^n$, and assume the claim for all orders $p^m$ with $m < n$. Since $G$ is a non-trivial finite $p$-group, its centre is non-trivial by [[grp.pgroups.centre-nontrivial]]; this is the place where finiteness is used. By Lagrange's theorem $\lvert Z(G) \rvert = p^k$ for some $k$ with $1 \le k \le n$. The quotient $G/Z(G)$ has order $p^{n-k}$ with $n - k < n$, so by the induction hypothesis it is nilpotent of class at most $n - k$. Since $Z(G)$ is central, [[grp.nilpotent.central-quotient-criterion]] (applied with $N = Z(G)$) shows that $G$ is nilpotent of class at most $n - k + 1 \le n$. $\blacksquare$
+We prove, by strong induction on $n \ge 0$, that every group of order $p^n$ is nilpotent of class at most $n$. If $n = 0$ the group is trivial, of class $0$. Let $n \ge 1$, let $G$ have order $p^n$, and assume the claim for all orders $p^m$ with $m < n$. Since $G$ is a non-trivial finite $p$-group, its centre is non-trivial by [[grp.pgroups.centre-nontrivial]]. Finiteness is used here, and in the induction on the order itself. By Lagrange's theorem $\lvert Z(G) \rvert = p^k$ for some $k$ with $1 \le k \le n$. The quotient $G/Z(G)$ has order $p^{n-k}$ with $n - k < n$, so by the induction hypothesis it is nilpotent of class at most $n - k$. Since $Z(G)$ is central, [[grp.nilpotent.central-quotient-criterion]] (applied with $N = Z(G)$) shows that $G$ is nilpotent of class at most $n - k + 1 \le n$. $\blacksquare$
 
 *Uses.* [[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.central-quotient-criterion]], [[grp.cosets.lagrange]].
 *Packaging.* Strong induction on the exponent $n$ of the order. Technique: [[tech.pass-to-quotient-by-centre]], an instance of [[tech.induct-on-the-order]].
 
-<!-- unit: kind=proof id=grp.nilpotent.p-groups-nilpotent.proof-upper-series-cannot-stall of=grp.nilpotent.p-groups-nilpotent check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.p-groups-nilpotent.proof-upper-series-cannot-stall of=grp.nilpotent.p-groups-nilpotent check=attacked -->
 **Proof B: the upper central series cannot stall.**
+
+*What it proves.* All three claims of the theorem.
 
 *Idea.* Each step of the upper series is the centre of a quotient. While the series has not reached $G$, that quotient is a non-trivial finite $p$-group, so its centre is not trivial and the series strictly increases. A strictly increasing chain of subgroups of a finite group must end.
 
@@ -191,8 +237,10 @@ Since $\lvert Z_m \rvert \le p^n$, this cannot hold with $m > n$. So $Z_i = G$ f
 *Uses.* [[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.upper-central-series]], [[grp.cosets.lagrange]].
 *Packaging.* Direct: an iteration along the upper series, with a count of orders.
 
-<!-- unit: kind=proof id=grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices of=grp.nilpotent.p-groups-nilpotent check=none -->
-**Proof C: embed the group in unitriangular matrices over $\mathbb{F}_p$.**
+<!-- unit: kind=proof id=grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices of=grp.nilpotent.p-groups-nilpotent check=attacked -->
+**Proof C that finite $p$-groups are nilpotent, with class at most $p^n - 1$: embed the group in unitriangular matrices over $\mathbb{F}_p$.**
+
+*What it proves.* Only that $G$ is nilpotent, with class at most $p^n - 1$. The bound $n$ on the class is proved by Proofs A and B, and the strict increase of the upper series by Proof B alone.
 
 *Idea.* Let $G$ permute a basis of a vector space over $\mathbb{F}_p$ by left multiplication. This makes $G$ a $p$-subgroup of $GL_N(\mathbb{F}_p)$, which can be conjugated into the Sylow subgroup of unitriangular matrices; that group is nilpotent, and so is every subgroup of it.
 
@@ -207,7 +255,7 @@ The group $U_N(\mathbb{F}_p)$ of upper unitriangular matrices is a Sylow $p$-sub
 
 Proof C is a different idea. It never mentions the centre of $G$; instead it places $G$ inside one standard nilpotent group, and every finite $p$-group appears that way. It pays twice. Its class bound, $p^n - 1$, is far weaker than the bound $n$ of A and B and the bound $n - 1$ proved next. And it leans on the Sylow theorems; the containment theorem is proved by letting a $p$-group act on cosets and counting fixed points modulo $p$ ([[grp.actions.fixed-point-congruence]]), the same count that proves the centre non-trivial. So underneath, all three rest on counting fixed points modulo $p$. Exercise 16 makes that visible by removing the Sylow theorems from Proof C.
 
-<!-- unit: kind=proof id=grp.nilpotent.class-bound-for-p-groups.proof-top-factor-is-not-cyclic of=grp.nilpotent.class-bound-for-p-groups check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.class-bound-for-p-groups.proof-top-factor-is-not-cyclic of=grp.nilpotent.class-bound-for-p-groups check=attacked -->
 **First proof of the class bound: the top factor is not cyclic.**
 
 *Idea.* The last factor $G/Z_{c-1}$ is the quotient of the non-abelian group $G/Z_{c-2}$ by its centre. Such a quotient is never cyclic, so it has order at least $p^2$; the steps below it each have order at least $p$.
@@ -227,8 +275,10 @@ and $c \le n - 1$. $\blacksquare$
 *Uses.* [[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of Proof B), [[grp.cosets.quotient-by-centre-cyclic]], [[grp.homs.third-isomorphism]].
 *Packaging.* Direct, with a case split on $c$. Technique: [[tech.rule-out-cyclic-central-quotient]].
 
-<!-- unit: kind=proof id=grp.nilpotent.class-bound-for-p-groups.proof-abelianisation-is-not-cyclic of=grp.nilpotent.class-bound-for-p-groups check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.class-bound-for-p-groups.proof-abelianisation-is-not-cyclic of=grp.nilpotent.class-bound-for-p-groups check=attacked -->
 **Second proof of $c \le n - 1$: the abelianisation is not cyclic.**
+
+*What it proves.* Only the consequence $c \le n - 1$ of the theorem. The main claim, $[G : Z_{c-1}] \ge p^2$, is proved by the first proof alone.
 
 *Idea.* Count down the lower series instead of up the upper one. Every step has index at least $p$, and the first step, $G/G'$, has index at least $p^2$ when $G$ is not abelian.
 
@@ -243,7 +293,7 @@ and $c \le n - 1$. $\blacksquare$
 
 **Comparing the two proofs of the class bound.** They are different ideas. The first looks at the top of the upper series and needs only the elementary fact about cyclic central quotients; it also yields the statement about $G/Z_{c-1}$, which the theorem on maximal class uses. The second looks at the top of the lower series; its key fact, that $G/G'$ is not cyclic, comes from the Frattini subgroup of a $p$-group and is deeper. In return it says something about $G/G'$, which the first proof does not. Both facts survive for every finite nilpotent group in a suitable form: a non-trivial central quotient $G/Z(G)$ is never cyclic, in any group, and a nilpotent group with cyclic abelianisation is cyclic.
 
-<!-- unit: kind=proof id=grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal of=grp.nilpotent.unitriangular-nilpotent check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal of=grp.nilpotent.unitriangular-nilpotent check=attacked -->
 **First proof of the unitriangular theorem: powers of the strictly upper triangular matrices.**
 
 *Idea.* Write each element as $1 + a$ with $a$ strictly upper triangular, and sort the $a$ by the first superdiagonal on which they can be non-zero. Products of such matrices move up at least as far as the sum of the indices, so a commutator of elements from levels $i$ and $j$ lands at level $i + j$. Elementary matrices show that nothing smaller suffices.
@@ -281,7 +331,7 @@ It remains to see that these elements generate $U^{(k)}$; we show it by downward
 *Uses.* Matrix multiplication over a commutative ring; [[grp.nilpotent.lower-central-series]].
 *Packaging.* Direct, with an induction for each half of Statement 3. Technique: [[tech.filter-by-superdiagonals]].
 
-<!-- unit: kind=proof id=grp.nilpotent.unitriangular-nilpotent.proof-delete-a-corner-and-induct of=grp.nilpotent.unitriangular-nilpotent check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.unitriangular-nilpotent.proof-delete-a-corner-and-induct of=grp.nilpotent.unitriangular-nilpotent check=attacked -->
 **Second proof of Statement 4: delete a corner and induct.**
 
 *Idea.* Deleting the last row and column, or the first row and column, of a unitriangular matrix gives two homomorphisms onto $U_{n-1}(R)$. Only the corner entry $(1, n)$ is lost by both, and the matrices that differ from $1$ only there are central. So $U_n(R)$ modulo a central subgroup sits inside $U_{n-1}(R) \times U_{n-1}(R)$, and induction on $n$ gives the class.
@@ -297,7 +347,7 @@ For the reverse inequality one commutator suffices. With the identity $[x_{ij}(s
 
 **Comparing the two proofs.** The first computes inside the ring of matrices: the filtration by superdiagonals behaves like the powers of an ideal, and every term of the lower series comes out. The same computation shows that $1 + I$ is a nilpotent group for any nilpotent ideal $I$ of any ring, with $[1 + I^i, 1 + I^j] \le 1 + I^{i+j}$. The second sees only the group: two projections, a central kernel, and induction. It gives the class without computing any $\gamma_k$, and it needs one commutator from the first proof for the lower bound. Its pattern, a central subgroup modulo which the group embeds in a product of smaller groups of the same kind, recurs whenever a family of groups is built from smaller members of itself.
 
-<!-- unit: kind=proof id=grp.nilpotent.maximal-class-series.proof-count-both-series-then-induct of=grp.nilpotent.maximal-class-series check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.maximal-class-series.proof-count-both-series-then-induct of=grp.nilpotent.maximal-class-series check=attacked -->
 **Proof of the theorem on maximal class: count both series, then induct through the centre.**
 
 *Idea.* The upper series has $n - 1$ strict steps whose orders multiply to $p^n$, and the top step alone takes $p^2$; so every other step is exactly $p$. The lower series is squeezed inside the upper one, which fixes its orders too. For normal subgroups, a non-trivial one contains the centre, of order $p$, and the quotient by the centre again has maximal class.
@@ -319,7 +369,7 @@ Finally, by Statement 2 the $\gamma_i$ with $2 \le i \le n$ have the distinct or
 
 No proof by a different idea is given here. Statements 1 to 3 are forced by counting once the class bound is known, and the counting is the content.
 
-<!-- unit: kind=proof id=grp.nilpotent.dihedral-nilpotent.proof-commutators-with-the-cyclic-subgroup of=grp.nilpotent.dihedral-nilpotent check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.dihedral-nilpotent.proof-commutators-with-the-cyclic-subgroup of=grp.nilpotent.dihedral-nilpotent check=attacked -->
 **Proof A of the dihedral theorem: commutators with the cyclic subgroup.**
 
 *Idea.* Every commutator of $G$ involves the cyclic subgroup $A$, and commuting $r^m$ with an element outside $A$ multiplies the exponent $m$ by $u - 1$. So each term of the lower series is the previous one with exponents multiplied by $u - 1$.
@@ -341,8 +391,10 @@ If $b \in B_i$ then $m$ can be taken to be a multiple of $(u-1)^{i-1}$, and $r^{
 *Uses.* [[grp.solvable.derived-subgroup]], [[grp.foundations.order-of-power]], [[grp.pgroups.dihedral-quaternion-semidihedral]] for the three families.
 *Packaging.* Direct computation, with an induction on $i$. Technique: [[tech.commute-down-a-normal-subgroup]], with $A$ written additively so that commuting with $s$ is multiplication by $u - 1$.
 
-<!-- unit: kind=proof id=grp.nilpotent.dihedral-nilpotent.proof-peel-off-the-centre of=grp.nilpotent.dihedral-nilpotent check=none -->
-**Proof B of Consequence 1: peel off the centre.**
+<!-- unit: kind=proof id=grp.nilpotent.dihedral-nilpotent.proof-peel-off-the-centre of=grp.nilpotent.dihedral-nilpotent check=attacked -->
+**Proof B of the nilpotency criterion and the class in Consequence 1: peel off the centre.**
+
+*What it proves.* That $D_n$ is nilpotent if and only if $n$ is a power of $2$, and that $D_{2^k}$ has class $k$, which is maximal for $k \ge 2$. The formula for $\gamma_i(D_n)$ in Consequence 1, the general formula for $\gamma_i(G)$ and Consequence 2 are proved by Proof A alone.
 
 *Idea.* The centre of $D_n$ is trivial when $n$ is odd and is $\langle r^{n/2} \rangle$ when $n$ is even, and the quotient by it is $D_{n/2}$. So climbing the upper series of $D_n$ halves $n$ at each step, until $n$ becomes $2$ (nilpotent) or odd (stuck).
 
@@ -350,14 +402,14 @@ If $b \in B_i$ then $m$ can be taken to be a multiple of $(u-1)^{i-1}$, and $r^{
 
 *The quotient.* Let $n \ge 4$ be even and $\bar G = D_n/\langle r^{n/2} \rangle$, of order $n$. The image $\bar r$ has order $n/2$, since $r^k \in \langle r^{n/2} \rangle$ exactly when $n/2$ divides $k$; the image $\bar s$ satisfies $\bar s^2 = e$ and $\bar s^{-1} \bar r \bar s = \bar r^{-1}$, and $\bar s \notin \langle \bar r \rangle$ because $s \notin \langle r \rangle$. A group of order $2m$ generated by an element of order $m$ and an element outside the cyclic subgroup it generates, of order $2$, inverting it, is $D_m$ ([[grp.zoo.dn]]); so $\bar G \cong D_{n/2}$.
 
-*The induction.* For a non-trivial group $G$, $Z_i(G/Z(G)) = Z_{i+1}(G)/Z(G)$, so $G$ is nilpotent exactly when $G/Z(G)$ is, and then its class is one more than the class of $G/Z(G)$ ([[grp.nilpotent.central-quotient-criterion]]). We prove the statement about $D_n$ by induction on $n$. $D_1$ (order $2$) and $D_2$ (order $4$) are abelian, of class $1$. For $n \ge 3$ odd, $Z(D_n) = 1$, so $Z_i = 1$ for every $i$ and $D_n$ is not nilpotent. For $n \ge 4$ even, $D_n$ is nilpotent exactly when $D_{n/2}$ is, with class one more. Writing $n = 2^a b$ with $b$ odd and halving: if $b = 1$, the halvings run from $D_{2^k}$ down to $D_2$ in $k - 1$ steps, giving class $(k - 1) + 1 = k$; if $b \ge 3$, every intermediate $2^j b$ with $j \ge 1$ is even and at least $6$, and after $a$ halvings we reach $D_b$, which is not nilpotent. $\blacksquare$
+*The induction.* For a non-trivial group $G$, $Z_i(G/Z(G)) = Z_{i+1}(G)/Z(G)$, so $G$ is nilpotent exactly when $G/Z(G)$ is, and then its class is one more than the class of $G/Z(G)$ ([[grp.nilpotent.central-quotient-criterion]]). We prove the statement about $D_n$ by induction on $n$. $D_1$ (order $2$) and $D_2$ (order $4$) are abelian, of class $1$. For $n \ge 3$ odd, $Z(D_n) = 1$, so $Z_i = 1$ for every $i$ and $D_n$ is not nilpotent. For $n \ge 4$ even, $D_n$ is nilpotent exactly when $D_{n/2}$ is, with class one more. Writing $n = 2^a b$ with $b$ odd and halving: if $b = 1$, the halvings run from $D_{2^k}$ down to $D_2$ in $k - 1$ steps, giving class $(k - 1) + 1 = k$, and since $D_{2^k}$ has order $2^{k+1}$, this class is maximal for $k \ge 2$; if $b \ge 3$, every intermediate $2^j b$ with $j \ge 1$ is even and at least $6$, and after $a$ halvings we reach $D_b$, which is not nilpotent. $\blacksquare$
 
 *Uses.* [[grp.nilpotent.central-quotient-criterion]], [[grp.zoo.dn]].
 *Packaging.* Induction on $n$, along the upper series. Technique: [[tech.pass-to-quotient-by-centre]].
 
 **Comparing the two proofs.** Proof A computes the lower series of every group with a cyclic subgroup of index $2$ at once, and so covers the semidihedral and quaternion groups and shows where the modular group differs ($u \equiv 1 \pmod 4$ gives class $2$). Proof B computes the upper series and uses only centres and the self-similarity $D_n / Z(D_n) \cong D_{n/2}$; it says nothing about the other families unless their central quotients are identified too (they are dihedral: $SD_{2^n}/Z \cong Q_{2^n}/Z \cong D_{2^{n-2}}$). A third way, through a subgroup isomorphic to $D_b$ with $b$ odd, is Exercise 4.
 
-<!-- unit: kind=proof id=grp.nilpotent.chief-factors-central.proof-minimal-normal-meets-centre of=grp.nilpotent.chief-factors-central check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.chief-factors-central.proof-minimal-normal-meets-centre of=grp.nilpotent.chief-factors-central check=attacked -->
 **First proof of the theorem on chief factors: a minimal normal subgroup meets the centre.**
 
 *Idea.* A chief factor $H/K$ is a minimal normal subgroup of $G/K$. In a nilpotent group a non-trivial normal subgroup meets the centre, and by minimality it must then lie inside the centre.
@@ -373,7 +425,7 @@ If $b \in B_i$ then $m$ can be taken to be a multiple of $(u-1)^{i-1}$, and $r^{
 *Uses.* [[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]], [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].
 *Packaging.* A cycle of implications, each direct.
 
-<!-- unit: kind=proof id=grp.nilpotent.chief-factors-central.proof-commute-the-factor-down of=grp.nilpotent.chief-factors-central check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.chief-factors-central.proof-commute-the-factor-down of=grp.nilpotent.chief-factors-central check=attacked -->
 **Second proof that (1) implies (2): commute the factor down.**
 
 *Idea.* The subgroup $[H, G]K$ lies between $K$ and $H$ and is normal, so it is $K$ or $H$. If it were $H$, commuting with $G$ again and again would never leave $H$ modulo $K$, yet in a nilpotent group repeated commutators reach $1$.
@@ -389,17 +441,17 @@ Suppose $M = H$. For normal subgroups $X$ and $K$, every commutator $[xk, g]$ wi
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.nilpotent.eg-two-groups-of-maximal-class check=script -->
+<!-- unit: kind=example id=grp.nilpotent.eg-two-groups-of-maximal-class check=attacked,script -->
 **Example (the $2$-groups of maximal class of order 16).** Each of $D_8$, $SD_{16}$ and $Q_{16}$ has a cyclic subgroup $\langle r \rangle$ of order $8$ and an element $s$ outside it with $s^{-1} r s = r^u$, where $u = -1, 3, -1$ respectively; in $D_8$ and $SD_{16}$, $s^2 = e$, and in $Q_{16}$, $s^2 = r^4$. The commutator $[r, s] = r^{u-1}$ is $r^{-2}$, $r^{2}$ and $r^{-2}$. By [[grp.nilpotent.dihedral-nilpotent]], in all three
 
 $$\gamma_2 = \langle r^2 \rangle,\quad \gamma_3 = \langle r^4 \rangle,\quad \gamma_4 = 1, \qquad Z_1 = \langle r^4 \rangle,\quad Z_2 = \langle r^2 \rangle,\quad Z_3 = G,$$
 
 with orders $4, 2, 1$ and $2, 4, 16$. So $\gamma_i = Z_{4-i}$, $[G : G'] = 4$ and $\lvert Z(G) \rvert = 2$, as [[grp.nilpotent.maximal-class-series]] predicts. In $D_8$ the normal subgroups are $1$, $\langle r^4 \rangle$, $\langle r^2 \rangle$, the three subgroups of index $2$ (namely $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$) and $D_8$; those of index at least $4$ are exactly $\gamma_2, \gamma_3, \gamma_4$. One size up, $D_{16}$, $SD_{32}$ and $Q_{32}$, of order $32$, have class $4$, with the same pattern one step longer.
 
-<!-- unit: kind=example id=grp.nilpotent.eg-order-p-cubed check=script -->
+<!-- unit: kind=example id=grp.nilpotent.eg-order-p-cubed check=attacked,script -->
 **Example (the groups of order $p^3$ have class 1 or 2).** There are five groups of order $p^3$ ([[grp.pgroups.order-p-cubed]]). The three abelian ones have class $1$. A non-abelian one has class at least $2$, and at most $3 - 1 = 2$ by the class bound; so it has class exactly $2$, with $\lvert Z(G) \rvert = p$ and $G' = Z(G)$ by [[grp.nilpotent.maximal-class-series]] (a non-abelian group of order $p^3$ is of maximal class). For $p = 2$ these are $D_4$ and $Q_8$. For odd $p$ they are the Heisenberg group $U_3(\mathbb{F}_p)$, of exponent $p$ ([[grp.zoo.heisenberg-p]]), and the group of maps $x \mapsto (1 + kp)x + b$ of $\mathbb{Z}/p^2$ with $k \in \mathbb{Z}/p$ and $b \in \mathbb{Z}/p^2$, which is $C_{p^2} \rtimes C_p$ and has an element of order $p^2$ (the translation $x \mapsto x + 1$).
 
-<!-- unit: kind=example id=grp.nilpotent.eg-order-sixteen-by-class check=script -->
+<!-- unit: kind=example id=grp.nilpotent.eg-order-sixteen-by-class check=attacked,script -->
 **Example (the fourteen groups of order 16, by class).** Granting the list of [[grp.pgroups.order-16-list]], the groups of order $16$ sort as follows; the class is at most $3$ by the class bound.
 
 - *Class 1 (five).* $C_{16}$, $C_8 \times C_2$, $C_4 \times C_4$, $C_4 \times C_2 \times C_2$, $C_2^4$.
@@ -408,14 +460,14 @@ with orders $4, 2, 1$ and $2, 4, 16$. So $\gamma_i = Z_{4-i}$, $[G : G'] = 4$ an
 
 On this list, class $3$ happens exactly when the centre has order $2$ and exactly when $G'$ has order $4$; every non-abelian group of class $2$ here has centre of order $4$ and $G'$ of order $2$. Exercise 14 explains the first of these without the list.
 
-<!-- unit: kind=example id=grp.nilpotent.eg-unitriangular-small check=script -->
+<!-- unit: kind=example id=grp.nilpotent.eg-unitriangular-small check=attacked,script -->
 **Example (unitriangular groups of degree 3 and 4).** In $U_3(\mathbb{F}_p)$, of order $p^3$, the filtration has two steps: $\gamma_2 = U^{(2)} = \lbrace x_{13}(t) \rbrace$, of order $p$, is both the derived subgroup and the centre, and the class is $2$. In $U_4(\mathbb{F}_p)$, of order $p^6$,
 
 $$\gamma_2 = U^{(2)} = \left\lbrace \begin{pmatrix} 1 & 0 & \ast & \ast \\ 0 & 1 & 0 & \ast \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} \right\rbrace,\qquad \gamma_3 = U^{(3)} = \left\lbrace \begin{pmatrix} 1 & 0 & 0 & \ast \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} \right\rbrace,$$
 
 of orders $p^3$ and $p$, and $\gamma_4 = 1$. The upper series is the same chain reversed: $Z_1 = U^{(3)}$, $Z_2 = U^{(2)}$, $Z_3 = U$. The class is $3$, well short of the maximal class $5$ for a group of order $p^6$: the steps of the series have orders $p^3, p^2, p$, not $p^2, p, p, p, p$.
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-infinite-p-groups-nilpotent check=none -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-infinite-p-groups-nilpotent check=attacked -->
 **False: "every $p$-group is nilpotent, finite or not."** Here a $p$-group is a group in which every element has order a power of $p$.
 
 *Why it is tempting.* Every finitely generated subgroup of the witness below is a finite $2$-group, hence nilpotent; the group looks nilpotent wherever one looks at finitely many elements.
@@ -427,9 +479,9 @@ of orders $p^3$ and $p$, and $\gamma_4 = 1$. The upper series is the same chain 
 - *It is not nilpotent.* Conjugation by $s$ sends $(a, 0)$ to $(-a, 0)$, so $[(a, 0), s] = (-a, 0)(-a, 0) = (-2a, 0)$. Since $G/A$ has order $2$, $\gamma_2 \le A$; and every $b \in A$ is $-2a$ for $a = -b/2 \in A$, so $\gamma_2 = A$. In the same way $[A, G] \supseteq \lbrace -2a : a \in A \rbrace = A$, so $\gamma_i = A$ for every $i \ge 2$, and the lower series never reaches $1$.
 - *Its centre is not trivial.* $(a, 0)$ is central exactly when $-a = a$, that is $a \in A_1$; no $(a, 1)$ commutes with $(\tfrac14, 0)$. So $Z(G) = A_1$, of order $2$. In the same way $Z_i = A_i$ for every $i$: if $Z_i = A_i$, then $(a, 0) \in Z_{i+1}$ exactly when $[(a, 0), s] = (-2a, 0) \in A_i$, that is $a \in A_{i+1}$, while $[(a, 1), (b, 0)] = (2b, 0)$ lies outside $A_i$ for $b = 1/2^{i+2}$. So the upper series strictly increases for ever, and its union $A$ is not $G$.
 
-*Where the argument fails.* Proof A inducts on the order, which is not available. Proof B shows that the upper series strictly increases, and that is still true here; what fails is the last step, that a strictly increasing chain of subgroups must reach the whole group. That step used that $G$ is finite. Exercise 11 asks whether an infinite $p$-group must at least have a non-trivial centre.
+*Where the argument fails.* Proof A inducts on the order, which is not available. Proof B uses finiteness twice. Its first step applies [[grp.pgroups.centre-nontrivial]], a theorem about finite groups, to $G/Z_i$, so it does not apply here; its conclusion, that the upper series strictly increases, happens still to be true for this $G$, as computed above; whether even its first step, a non-trivial centre, holds in every infinite $p$-group is the question of Exercise 11. What fails for this $G$ is the second use of finiteness: a strictly increasing chain of subgroups need not reach the whole group.
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-non-abelian-p-group-has-maximal-class check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-non-abelian-p-group-has-maximal-class check=attacked,script -->
 **False: "a non-abelian group of order $p^n$ has class $n - 1$."**
 
 *Why it is tempting.* It holds for $n = 3$, where class at least $2$ and at most $n - 1 = 2$ leave no choice, and $D_8$, $SD_{16}$, $Q_{16}$ suggest it for $n = 4$.
@@ -438,16 +490,16 @@ of orders $p^3$ and $p$, and $\gamma_4 = 1$. The upper series is the same chain 
 
 *Where the argument fails.* The class bound only says that the top step of the upper series has order at least $p^2$. Maximal class needs every other step to have order exactly $p$, and nothing forces that: in $C_2 \times D_4$ the first step, $Z(G)$, already has order $p^2$.
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-upper-terms-have-order-p-to-the-i check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-upper-terms-have-order-p-to-the-i check=attacked,script -->
 **False: "in a group of order $p^n$, the term $Z_i$ of the upper series has order $p^i$."**
 
 *Why it is tempting.* Proof B shows that each step multiplies the order by at least $p$, and in $D_8$ each step below the top is exactly $p$.
 
 *Witness.* $Q_8$: $Z_1 = \lbrace \pm 1 \rbrace$ has order $2$, but $Z_2 = Q_8$ has order $8$, not $4$. More simply, an abelian group of order $p^2$ has $Z_1$ of order $p^2$.
 
-*Where the argument fails.* "At least $p$" was turned into "exactly $p$". The true statement is $\lvert Z_i \rvert \ge p^i$ up to the class, and the top step is always at least $p^2$ when $n \ge 2$; equality $\lvert Z_i \rvert = p^i$ for all $i \le n - 2$ characterises maximal class.
+*Where the argument fails.* "At least $p$" was turned into "exactly $p$". The true statement is $\lvert Z_i \rvert \ge p^i$ up to the class ([[grp.nilpotent.p-groups-nilpotent]]), and the top step is always at least $p^2$ when $n \ge 2$ ([[grp.nilpotent.class-bound-for-p-groups]]). For $n \ge 3$, equality $\lvert Z_i \rvert = p^i$ for all $i \le n - 2$ characterises maximal class: a group of maximal class has it by Statement 1 of [[grp.nilpotent.maximal-class-series]]; conversely, if $\lvert Z_{n-2} \rvert = p^{n-2} < p^n$ then $Z_{n-2} \neq G$, so the class is at least $n - 1$, and the class bound gives at most $n - 1$.
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-prime-power-element-orders check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-prime-power-element-orders check=attacked,script -->
 **False: "a finite group in which every element has prime power order is nilpotent."**
 
 *Why it is tempting.* Each element then lies in a $q$-subgroup for some prime $q$, and those subgroups are nilpotent; it drops only the requirement that one prime serve for all elements.
@@ -456,7 +508,7 @@ of orders $p^3$ and $p$, and $\gamma_4 = 1$. The upper series is the same chain 
 
 *Where the argument fails.* Nilpotency is not decided element by element: it needs one central series for the whole group. Proofs A and B use that the order of every quotient is a power of a single prime, so that its centre is non-trivial; with two primes, the quotient $S_3$ of itself has trivial centre.
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-all-dihedral-nilpotent check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-all-dihedral-nilpotent check=attacked,script -->
 **False: "every dihedral group is nilpotent."**
 
 *Why it is tempting.* $D_2$, $D_4$ and $D_8$ are, and every $D_n$ has an abelian subgroup of index $2$.
@@ -467,7 +519,7 @@ of orders $p^3$ and $p$, and $\gamma_4 = 1$. The upper series is the same chain 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** (a) For each of the five groups of order $8$, namely $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$ and $Q_8$, give the order of the centre, the orders of the terms of the upper central series, and the class. (b) Let $p$ be an odd prime. Which classes occur among the five groups of order $p^3$, and how many of the five have each class?
 
 <details>
@@ -485,7 +537,7 @@ of orders $p^3$ and $p$, and $\gamma_4 = 1$. The upper series is the same chain 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** For each group of order $16$ below, give the order of its centre, the order of its derived subgroup, and its class.
 
 1. $M_{16}$: the maps $x \mapsto ux + b$ of $\mathbb{Z}/8$ with $u \in \lbrace 1, 5 \rbrace$ and $b \in \mathbb{Z}/8$.
@@ -512,7 +564,7 @@ of orders $p^3$ and $p$, and $\gamma_4 = 1$. The upper series is the same chain 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** True or false? (a) Every group of order $32$ has class at most $4$. (b) Every group of order $32$ whose centre has order $2$ has class $4$.
 
 <details>
@@ -528,7 +580,7 @@ of orders $p^3$ and $p$, and $\gamma_4 = 1$. The upper series is the same chain 
 
 *Class.* $[X \otimes I, Z \otimes I] = (XZXZ) \otimes I = -I$, so $E' \ne 1$. Modulo $\lbrace \pm I \rbrace$ all generators commute, so $E' = \lbrace \pm I \rbrace \le Z(E)$, and $E$ has class $2$, not $4$.
 
-The group $E$ is the central product $D_4 \circ D_4$, an extraspecial group ([[grp.pgroups.extraspecial-group]]). Its quotient by the centre has order $16$, and Exercise 14 shows why that even exponent matters: at order $16$, a centre of order $2$ does force maximal class.
+The group $E$ is the central product $D_4 \circ D_4$, an extraspecial group ([[grp.pgroups.extraspecial-group]]). Here $E/Z(E)$ has order $2^4$, an even power of $2$. In a group of order $16$ with centre of order $2$, the quotient by the centre has order $2^3$, an odd power, and Exercise 14 shows that this forces maximal class.
 
 **Techniques.** [[tech.realise-inside-a-concrete-group]]: the witness is built from $2 \times 2$ matrices so that the centre and the commutators can be computed.
 
@@ -536,7 +588,7 @@ The group $E$ is the central product $D_4 \circ D_4$, an extraspecial group ([[g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $n$ be a positive integer that is not a power of $2$. Show that $D_n$ has a subgroup isomorphic to $D_b$ for some odd $b \ge 3$, and deduce that $D_n$ is not nilpotent, without computing either central series of $D_n$.
 
 <details>
@@ -554,7 +606,7 @@ A fourth way, through Sylow subgroups, uses a later lesson: a finite nilpotent g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.05 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.05 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 5.** Let $G$ be a finite $p$-group. (a) Show that if $[G : Z(G)] = p^2$ then $G$ has class $2$. (b) Show that if $[G : Z(G)] = p^3$ then $G$ has class $2$ or $3$, and give an example of each with $p = 2$.
 
 <details>
@@ -584,8 +636,8 @@ If $x \neq 0$ this is non-zero for a suitable basis vector $x'$ (take $x' = e_2$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.06 form=find-flaw marking=rule level=2 check=script -->
-**Exercise 6.** The argument below claims to prove that every finite $p$-group is nilpotent. Exactly one step is wrong. Which, and why?
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.06 form=find-flaw marking=rule level=2 check=attacked,script -->
+**Exercise 6.** The argument below claims to prove that every finite $p$-group is nilpotent. Exactly one step is wrong. Name the step, and give a group that shows the principle used in that step to be false.
 
 > Induct on $\lvert G \rvert$.
 > (1) If $\lvert G \rvert = 1$, then $G$ is nilpotent, of class $0$.
@@ -598,7 +650,7 @@ If $x \neq 0$ this is non-zero for a suitable basis vector $x'$ (take $x' = e_2$
 <details>
 <summary>Solution</summary>
 
-**Answer.** Step (5).
+**Answer.** Step (5), with a group that is not nilpotent and has a non-trivial central subgroup; for example $C_2 \times S_3$. A marker accepts step (5) with any group that has these two properties.
 
 The principle in step (5) is false. In $C_2 \times S_3$, of order $12$, the centre is $C_2 \times 1$: an element $(z, \sigma)$ is central exactly when $\sigma$ is central in $S_3$, and $Z(S_3) = 1$. So $C_2 \times 1$ is a non-trivial nilpotent central subgroup. But $(C_2 \times S_3)/(C_2 \times 1) \cong S_3$ has trivial centre, so $Z_2 = Z_1$, the upper series stops at a subgroup of order $2$, and $C_2 \times S_3$ is not nilpotent.
 
@@ -610,13 +662,13 @@ Step (4) is true but useless: $Z(G)$ is abelian, so it is nilpotent without any 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** Put the lines below in order to prove that a group of order $p^n$ with $n \ge 1$ has class at most $n$. Two lines do not belong; name them.
 
 - **A.** Let $n \ge 1$, let $G$ have order $p^n$, and assume the statement for every group of order $p^m$ with $1 \le m < n$.
 - **B.** The centre $Z(G)$ is non-trivial, since $G$ is a non-trivial finite $p$-group; write $\lvert Z(G) \rvert = p^k$, so that $1 \le k \le n$.
 - **C.** If $k = n$, then $G = Z(G)$ is abelian, of class at most $1$, which is at most $n$.
-- **D.** If $k < n$, the quotient $G/Z(G)$ has order $p^{n-k}$ with $1 \le n - k < n$, so by the assumption its class is at most $n - k$.
+- **D.** Otherwise $k < n$, and the quotient $G/Z(G)$ has order $p^{n-k}$ with $1 \le n - k < n$, so by the assumption its class is at most $n - k$.
 - **E.** Since $Z(G)$ is central in $G$, the class of $G$ is at most one more than that of $G/Z(G)$, so at most $n - k + 1$, which is at most $n$ because $k \ge 1$.
 - **F.** The subgroup $Z(G)$ has order $p^k < p^n$, so by the assumption $Z(G)$ has class at most $k$.
 - **G.** Since $G$ is nilpotent, every subgroup of index $p$ in $G$ is normal.
@@ -626,7 +678,7 @@ Step (4) is true but useless: $Z(G)$ is abelian, so it is nilpotent without any 
 
 **Answer.** A, B, C, D, E. Lines F and G do not belong.
 
-A sets up a strong induction on $n$; no separate base case is needed, because for $n = 1$ line B gives $k = 1 = n$ and line C finishes. B introduces $k$, which C and D split on. D needs $k < n$, so it follows C. E uses the bound of D. Line F is true when $k < n$ but useless, since $Z(G)$ is abelian; it is the wrong quotient-or-subgroup choice of Exercise 6. Line G assumes that $G$ is nilpotent, which is what is being proved, and nothing uses it.
+A sets up a strong induction on $n$; no separate base case is needed, because for $n = 1$ line B gives $k = 1 = n$ and line C finishes. B introduces $k$, which C and D split on. D opens with "Otherwise", which refers to the case $k = n$ of C, so D comes directly after C; the order A, B, D, E, C is not accepted, because there "Otherwise" would follow B, which states no case. E uses the bound of D, so it comes last. The answer is therefore unique. Line F is true when $k < n$ but useless, since $Z(G)$ is abelian; it is the wrong quotient-or-subgroup choice of Exercise 6. Line G assumes that $G$ is nilpotent, which is what is being proved, and nothing uses it.
 
 **Techniques.** [[tech.pass-to-quotient-by-centre]], within [[tech.induct-on-the-order]].
 
@@ -634,7 +686,7 @@ A sets up a strong induction on $n$; no separate base case is needed, because fo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.08 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.08 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 8.** Supply the missing step.
 
 > Let $G$ be a finite $p$-group of class $c \ge 2$, and let $H = G/Z_{c-2}$. Then $Z(H) = Z_{c-1}/Z_{c-2}$, and $H/Z(H) \cong G/Z_{c-1}$. Suppose that $[G : Z_{c-1}] = p$. Then $\underline{\qquad\qquad}$. Hence $Z(H) = H$, that is $Z_{c-1} = G$, which contradicts the assumption that the class is $c$.
@@ -652,15 +704,17 @@ The step turns "the top factor has order $p$" into "$H$ is abelian", which the n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.09 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.09 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 9.** In $U_3(\mathbb{F}_2)$, find an element $x$ of order $4$ and an element $y$ of order $2$ with $y x y = x^{-1}$ that together generate $U_3(\mathbb{F}_2)$. Does $U_3(\mathbb{F}_2)$ contain a subgroup isomorphic to $Q_8$? One isomorphic to $C_8$?
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $x = \left(\begin{smallmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{smallmatrix}\right)$ and $y = \left(\begin{smallmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{smallmatrix}\right)$. There is no subgroup isomorphic to $Q_8$ or to $C_8$.
+**Answer.** Any pair $(x, y)$ with the stated properties is accepted; there are $8$ of them. One is $x = \left(\begin{smallmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{smallmatrix}\right)$ and $y = \left(\begin{smallmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{smallmatrix}\right)$. There is no subgroup isomorphic to $Q_8$ or to $C_8$.
 
 Write $x = 1 + e_{12} + e_{23}$ and $y = 1 + e_{12}$, with $e_{ij}$ the matrix units. Over $\mathbb{F}_2$, $(1 + a)^2 = 1 + a^2$, so $x^2 = 1 + e_{13}$ and $x^4 = 1$: $x$ has order $4$, and $y^2 = 1$. Using $e_{12} e_{23} = e_{13}$ and that the other products of these units vanish, $y x = 1 + e_{23} + e_{13}$ and $y x y = 1 + e_{12} + e_{23} + e_{13}$, while $x^{-1} = 1 - a + a^2 = 1 + e_{12} + e_{23} + e_{13}$ for $a = e_{12} + e_{23}$. So $y x y = x^{-1}$. The powers of $x$ are $1$, $x$, $1 + e_{13}$ and $x^{-1}$, and $y$ is none of them, so $\langle x, y \rangle$ has order $8 = \lvert U_3(\mathbb{F}_2) \rvert$; it is $U_3(\mathbb{F}_2)$, and the relations show it is $D_4$.
+
+Why there are $8$ pairs: in $D_4 = \langle x \rangle \cup \langle x \rangle y$ the elements of order $4$ are $x$ and $x^{-1}$, and the involutions other than the central one, $x^2$, are the four elements $x^j y$. Each $x^j y$ inverts $x$ and $x^{-1}$ and lies outside $\langle x \rangle$, so it generates the group with either of them; the central involution $x^2$ commutes with $x$, so it does not invert it. That gives $2 \cdot 4 = 8$ pairs.
 
 A subgroup isomorphic to $Q_8$ would have order $8$, so it would be the whole group $D_4$; but $D_4$ has five elements of order $2$ ($x^2$, $y$, $xy$, $x^2 y$, $x^3 y$) and $Q_8$ has one. For $C_8$: every element is $1 + a$ with $a^3 = 0$, and $(1 + a)^4 = 1 + a^4 = 1$, so no element has order $8$. (Every group of order $8$ does embed in some unitriangular group over $\mathbb{F}_2$, by Proof C, in $U_8(\mathbb{F}_2)$.)
 
@@ -670,7 +724,7 @@ A subgroup isomorphic to $Q_8$ would have order $8$, so it would be the whole gr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.10 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.10 form=compute marking=rule level=3 check=attacked -->
 **Exercise 10.** (a) How many conjugacy classes has a non-abelian group of order $p^3$? (b) How many has a group of order $p^4$ of maximal class? Give each answer as a polynomial in $p$.
 
 <details>
@@ -696,7 +750,7 @@ In all $p + (p^2 - 1) + (p^2 - p) = 2p^2 - 1$. For $p = 2$ this is $7$, the numb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.11 form=true-false marking=rule level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.11 form=true-false marking=rule level=4 check=attacked -->
 **Exercise 11.** True or false: if every element of an infinite group $G$ has order a power of $p$, then the centre of $G$ is non-trivial.
 
 <details>
@@ -718,7 +772,7 @@ The finite analogue behaves differently: in $C_p \wr C_{p^k}$ every function is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $G$ be a finite $p$-group and $N$ a normal subgroup of $G$ of order $p^k$. Show that for every $j$ with $0 \le j \le k$ there is a normal subgroup of $G$ of order $p^j$ contained in $N$.
 
 <details>
@@ -736,7 +790,7 @@ With $N = G$ this is the theorem that a group of order $p^n$ has a normal subgro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.13 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.13 form=explore marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be a finite $p$-group with an abelian subgroup $A$ of index $p$, and let $x \in G \setminus A$. Write $A$ additively, and for $a \in A$ write $a^x = x^{-1} a x$.
 
 (a) Describe every term $\gamma_i(G)$ with $i \ge 2$ in terms of the map $\varphi(a) = a^x - a$ on $A$, and deduce the class of $G$ from $\varphi$.
@@ -752,7 +806,7 @@ A subgroup of index $p$ in a $p$-group is normal ([[grp.pgroups.maximal-subgroup
 
 Let $M \le A$ with $M^x = M$. For $m \in M$ and $g = b x^j$, using $[m, b x^j] = [m, x^j] [m, b]^{x^j}$ and $[m, b] = 0$, we get $[m, g] = m^{x^j} - m = \varphi_j(m)$, where $\varphi_j(m) = m^{x^j} - m$. Writing conjugation by $x$ as an operator $\xi$, $\varphi = \xi - 1$ and $\varphi_j = \xi^j - 1 = (\xi^{j-1} + \dots + 1)\varphi$, and $\varphi(M)$ is $\xi$-invariant; so $[m, g] \in \varphi(M)$. Conversely $\varphi(m) = [m, x]$. So $[M, G] = \varphi(M)$. For $i = 2$: $\varphi(A)$ is normal (it is $\xi$-invariant and $A$ is abelian), and modulo $\varphi(A)$ the element $x$ commutes with $A$, so $G/\varphi(A)$ is abelian and $G' \le \varphi(A) = [A, x] \le G'$. Then by induction $\gamma_{i+1} = [\varphi^{i-1}(A), G] = \varphi^i(A)$. The class is the least $c$ with $\gamma_{c+1} = 0$, that is $\varphi^c(A) = 0$.
 
-(b) $\lvert S_{p^2} \rvert$ has $p$-part $p^{p+1}$, and a Sylow $p$-subgroup is $P = \langle a, t \rangle$ with $a = (1\,2\,\cdots\,p)$ and $t$ the permutation sending block $\lbrace kp+1, \dots, kp+p \rbrace$ to the next block cyclically ([[grp.sylow.sylow-of-sn]]). The base $A$, generated by $a$ and its conjugates by powers of $t$ (one $p$-cycle on each block), is $\mathbb{F}_p^p$, abelian of index $p$, and conjugation by $t$ permutes its coordinates cyclically. As a module over $\mathbb{F}_p[\xi]$ it is generated by one coordinate vector, whose $p$ translates form a basis, so $A \cong \mathbb{F}_p[\xi]/(\xi^p - 1)$. In characteristic $p$, $\xi^p - 1 = (\xi - 1)^p$, so with $y = \xi - 1$, $A \cong \mathbb{F}_p[y]/(y^p)$ and $\varphi$ is multiplication by $y$. Then $\varphi^i(A) = y^i A$ has dimension $p - i$, non-zero for $i < p$ and zero for $i = p$. **The class is $p$**; since $\lvert P \rvert = p^{p+1}$, $P = C_p \wr C_p$ has maximal class. For $p = 2$ it is $D_4$; for $p = 3$, of order $81$, the class is $3$.
+(b) $\lvert S_{p^2} \rvert$ has $p$-part $p^{p+1}$, and a Sylow $p$-subgroup is $P = \langle a, t \rangle$ with $a = (1\,2\,\cdots\,p)$ and $t$ the permutation with $t(kp + j) = ((k + 1) \bmod p)\,p + j$ for $0 \le k \le p - 1$ and $1 \le j \le p$, which moves the block $\lbrace kp+1, \dots, kp+p \rbrace$ onto the next block, keeping the position inside the block ([[grp.sylow.sylow-of-sn]]). Then $t^p = e$. The base $A$, generated by $a$ and its conjugates by powers of $t$ (one $p$-cycle on each block), is $\mathbb{F}_p^p$, abelian of index $p$, and conjugation by $t$ permutes its coordinates cyclically. As a module over $\mathbb{F}_p[\xi]$ it is generated by one coordinate vector, whose $p$ translates form a basis, so $A \cong \mathbb{F}_p[\xi]/(\xi^p - 1)$. In characteristic $p$, $\xi^p - 1 = (\xi - 1)^p$, so with $y = \xi - 1$, $A \cong \mathbb{F}_p[y]/(y^p)$ and $\varphi$ is multiplication by $y$. Then $\varphi^i(A) = y^i A$ has dimension $p - i$, non-zero for $i < p$ and zero for $i = p$. **The class is $p$**; since $\lvert P \rvert = p^{p+1}$, $P = C_p \wr C_p$ has maximal class. For $p = 2$ it is $D_4$; for $p = 3$, of order $81$, the class is $3$.
 
 (c) **Answer.** $n - 1$, for every $n \ge 2$; it cannot be more, by the class bound. Proved below for $p = 2$ and $p = 3$ and every $n$, and for every $p$ when $n \le p + 1$.
 
@@ -760,7 +814,7 @@ Let $M \le A$ with $M^x = M$. For $m \in M$ and $g = b x^j$, using $[m, b x^j] =
 
 *An obstruction.* If $A$ has exponent $p$, then $\varphi^p = (\xi - 1)^p = \xi^p - 1$ in characteristic $p$, and $\xi^p$ is conjugation by $x^p \in A$, which is trivial on the abelian group $A$; so $\varphi^p = 0$ and the class is at most $p$. To pass order $p^{p+1}$ the subgroup $A$ must have larger exponent.
 
-*$p = 3$, every $n$.* Let $\mathcal{O} = \lbrace u + v\omega : u, v \in \mathbb{Z} \rbrace$ with $\omega^2 = -1 - \omega$, a commutative ring without zero divisors (a subring of $\mathbb{C}$), and $\pi = \omega - 1$. Multiplication by $\pi$ has matrix $\left(\begin{smallmatrix} -1 & -1 \\ 1 & -2 \end{smallmatrix}\right)$ in the basis $1, \omega$, of determinant $3$, so $\lvert \mathcal{O}/\pi\mathcal{O} \rvert = 3$; and since multiplication by $\pi^j$ is injective, $\lvert \pi^j \mathcal{O}/\pi^{j+1}\mathcal{O} \rvert = 3$ for every $j$. For $k \ge 1$ let $A_k = \mathcal{O}/\pi^k \mathcal{O}$, of order $3^k$, and $G_k = A_k \rtimes \langle x \rangle$ with $x$ of order $3$ acting by multiplication by $\omega$ (an automorphism of order $3$ preserving $\pi^k\mathcal{O}$). Here $\varphi$ is multiplication by $\omega^{-1} - 1 = -\omega^2 \pi$, a unit times $\pi$, so $\varphi^i(A_k) = \pi^i \mathcal{O}/\pi^k \mathcal{O}$, of order $3^{k-i}$. By part (a) $G_k$, of order $3^{k+1}$, has class $k$. With $n = k + 1$ this is class $n - 1$ for every $n \ge 2$.
+*$p = 3$, every $n$.* Let $\mathcal{O} = \lbrace u + v\omega : u, v \in \mathbb{Z} \rbrace$ with $\omega^2 = -1 - \omega$, a commutative ring without zero divisors (a subring of $\mathbb{C}$), and $\pi = \omega - 1$. Multiplication by $\pi$ has matrix $\left(\begin{smallmatrix} -1 & -1 \\ 1 & -2 \end{smallmatrix}\right)$ in the basis $1, \omega$, of determinant $3$, so $\lvert \mathcal{O}/\pi\mathcal{O} \rvert = 3$; and since multiplication by $\pi^j$ is injective, $\lvert \pi^j \mathcal{O}/\pi^{j+1}\mathcal{O} \rvert = 3$ for every $j$. For $k \ge 1$ let $A_k = \mathcal{O}/\pi^k \mathcal{O}$, of order $3^k$, and $G_k = A_k \rtimes \langle x \rangle$ with $x$ of order $3$ acting by multiplication by $\omega$. This map preserves $\pi^k\mathcal{O}$, and its cube is the identity since $\omega^3 = 1$; it has order $3$ when $k \ge 2$, because $\omega - 1 = \pi$ does not lie in $\pi^2\mathcal{O}$, and it is the identity when $k = 1$, so that $G_1 = C_3 \times C_3$. Here $\varphi$ is multiplication by $\omega^{-1} - 1 = -\omega^2 \pi$, a unit times $\pi$, so $\varphi^i(A_k) = \pi^i \mathcal{O}/\pi^k \mathcal{O}$, of order $3^{k-i}$. By part (a) $G_k$, of order $3^{k+1}$, has class $k$. With $n = k + 1$ this is class $n - 1$ for every $n \ge 2$.
 
 *What else a reader might find.* For any odd $p$ the same construction with $\mathbb{Z}[\zeta_p]$ in place of $\mathcal{O}$ and $\pi = \zeta_p - 1$ gives class $n - 1$ for every $n$; it needs that the cyclotomic polynomial $\Phi_p$ is irreducible and that $\Phi_p(1) = p$, which gives $\lvert \mathbb{Z}[\zeta_p]/\pi \rvert = p$. That step is not proved here. A reader might also notice that in all these examples $\gamma_2 = \varphi(A)$ has index exactly $p$ in $A$, which part (a) and the maximal class theorem together force.
 
@@ -770,13 +824,13 @@ Let $M \le A$ with $M^x = M$. For $m \in M$ and $g = b x^j$, using $[m, b x^j] =
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.14 form=example-hunt marking=rule level=3 check=none -->
-**Exercise 14.** Find a group of order $p^4$ whose centre has order $p$ and whose class is $2$, or show that none exists.
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.14 form=example-hunt marking=rule level=3 check=attacked -->
+**Exercise 14.** Is there a group of order $p^4$ whose centre has order $p$ and whose class is $2$? Answer with such a group, or with "none". The answer is marked; the reason is in the solution.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** None exists. A group of order $p^4$ with centre of order $p$ has maximal class $3$.
+**Answer.** None. The reason, below, is that a group of order $p^4$ with centre of order $p$ has maximal class $3$.
 
 Suppose $G$ has order $p^4$, $\lvert Z(G) \rvert = p$ and class $2$. Then $1 \neq G' \le Z(G)$, so $G' = Z(G)$, of order $p$. Since every commutator is central, $[xy, z] = [x, z][y, z]$, $[x, yz] = [x, y][x, z]$ and $[x^m, y] = [x, y]^m$ ([[grp.pgroups.class-two-identities]]). In particular $[x^p, y] = [x, y]^p = 1$ for all $y$, so $x^p \in Z(G)$. So $V = G/Z(G)$ is abelian (as $G' \le Z(G)$) of exponent $p$ and order $p^3$: a vector space of dimension $3$ over $\mathbb{F}_p$.
 
@@ -796,7 +850,7 @@ At order $p^5$ the obstruction disappears: $V$ can have dimension $4$, and Exerc
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $R$ be a commutative ring with $1 \neq 0$, $n \ge 2$, and $U = U_n(R)$, with $U^{(k)}$ as in [[grp.nilpotent.unitriangular-nilpotent]]. Show that $Z_k(U) = U^{(n-k)}$ for $0 \le k \le n - 1$.
 
 <details>
@@ -820,7 +874,7 @@ So the upper series is the lower series read backwards: $Z_k = \gamma_{n-k}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.p-groups-nilpotent.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $P$ be a finite $p$-group and $\rho : P \to GL(V)$ a homomorphism, where $V$ is a vector space of dimension $N \ge 1$ over $\mathbb{F}_p$. (a) Show that some non-zero vector of $V$ is fixed by every $\rho(g)$. (b) Deduce that $V$ has a basis in which every $\rho(g)$ is upper unitriangular. (c) What does this do to Proof C?
 
 <details>
@@ -882,19 +936,48 @@ Two moves recur here that the registry does not record, and they are proposed se
 
 ## Check record
 
-**Attack.** No attack has happened yet. No second agent has re-derived any proof or solution in this lesson, so no unit is marked `attacked`, and there are no objections to report.
+**Attack, round 1 (5 December 2026).** A second agent, given only this lesson, read the whole of it: all 45 units, the front matter, the preamble, the comparison paragraphs and the last three sections. It re-derived every proof and solution by hand and recomputed the concrete claims by brute force with its own code. It raised 19 objections: 1 error, 2 gaps, 4 unclear, 12 nits. All 19 were fixed; none is open, and no unit is disputed. Every unit is now marked `attacked`. A second round followed; it is recorded below.
+
+1. [[grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre]], [[grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices]], and more mildly [[grp.nilpotent.class-bound-for-p-groups.proof-abelianisation-is-not-cyclic]] (gap). Proofs A and C are marked as proofs of the whole main theorem, but A does not prove the strict increase of the upper series and C proves only nilpotency, with class at most $p^n - 1$; the second proof of the class bound does not prove $[G : Z_{c-1}] \ge p^2$. *Fixed:* Proofs A and C are retitled by what they prove, and each of the three proofs now opens with a line *What it proves*, saying which parts it proves and which proof proves the rest; a paragraph under the main theorem says the same. No id changed.
+2. [[grp.nilpotent.dihedral-nilpotent.proof-peel-off-the-centre]] (gap). Titled "Proof B of Consequence 1", it does not prove the formula for $\gamma_i(D_n)$ in Consequence 1, nor mention maximal class. *Fixed:* retitled "Proof B of the nilpotency criterion and the class in Consequence 1", with a line saying that the formula for $\gamma_i$ and Consequence 2 are proved by Proof A alone; the induction now also notes that class $k$ is maximal for $D_{2^k}$, of order $2^{k+1}$, when $k \ge 2$.
+3. [[x.grp.nilpotent.p-groups-nilpotent.07]] (error). The order A, B, D, E, C was an equally valid proof, so the rule-marked answer was not unique, and the stated reason "D needs $k < n$, so it follows C" was false. *Fixed:* line D now opens "Otherwise $k < n$", referring to the case of line C, so it must come directly after C; the solution says why A, B, D, E, C is not accepted and that the answer is unique.
+4. [[grp.nilpotent.false-infinite-p-groups-nilpotent]] (unclear). The unit said that Proof B's strict increase "is still true here", but Proof B's argument for it applies a theorem about finite groups, so it does not apply to the infinite witness. *Fixed:* the paragraph now says that Proof B's first step does not apply, that its conclusion happens still to hold for this group (as computed in the unit) and can fail for others (Exercise 11), and that what fails for this group is the second use of finiteness.
+5. [[grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre]] (nit). "This is the place where finiteness is used" contradicted the false-statement unit, since the induction on the order also uses finiteness. *Fixed:* "Finiteness is used here, and in the induction on the order itself."
+6. [[x.grp.nilpotent.p-groups-nilpotent.09]] (unclear). Rule-marked, but there are 8 valid pairs $(x, y)$. *Fixed:* the answer says that any pair with the properties is accepted, that there are $8$, and why; the script now counts the pairs.
+7. [[x.grp.nilpotent.p-groups-nilpotent.14]] (unclear). Rule-marked, but it asked to "show that none exists", which is a proof. *Fixed:* the exercise now asks whether such a group exists, to be answered with a group or "none"; the verdict is what is marked, and the proof stays in the solution.
+8. [[x.grp.nilpotent.p-groups-nilpotent.06]] (nit). Rule-marked, but "why?" invited a free-form reason. *Fixed:* the exercise asks for the step and a group refuting the principle it uses; the solution says a marker accepts step (5) with any group that is not nilpotent and has a non-trivial central subgroup.
+9. [[grp.nilpotent.false-upper-terms-have-order-p-to-the-i]] (nit). For $n = 2$ the condition "$\lvert Z_i \rvert = p^i$ for $i \le n - 2$" is vacuous, so it does not characterise maximal class there. *Fixed:* "for $n \ge 3$" added.
+10. [[grp.nilpotent.pair-d8-and-c2-x-d4]] (nit). "Climbs $4 = 2^2$ at the top" should be "at least $4$". *Fixed:* the sentence now says the top step multiplies the order by at least $4$ and counts the room left below.
+11. [[grp.nilpotent.unitriangular-nilpotent]] (nit). $Z_k(U) = U^{(n-k)}$ was given with no range of $k$. *Fixed:* "for $0 \le k \le n - 1$", as in Exercise 15.
+12. Preamble (nit). The definition of class $c$ uses $Z_{c-1}$ and $\gamma_c$, undefined for $c = 0$. *Fixed:* the definition is for $c \ge 1$, and the trivial group, and only it, has class $0$.
+13. Front matter, `assumes` entry [[grp.nilpotent.closure-properties]] (nit). The reason omitted quotients, used in the first proof of the theorem on chief factors. *Fixed:* the reason now says which unit uses subgroups, which uses direct products and which uses quotients.
+14. Front matter, `assumes` entry [[grp.nilpotent.central-series]] (nit). The reason cited a use that no unit makes (that $G/Z(G)$ has class $c - 1$) and omitted Exercise 15. *Fixed:* the reason now names the preamble, Statements 2 and 3 of the theorem on maximal class and Exercise 15, and the inclusion $\gamma_{c+1-k} \le Z_k$.
+15. Front matter, `assumes` (nit). Several prerequisites cited and used substantively were missing. *Fixed:* the eight named by the attacker were added, each with the unit that uses it, and so were nine more found on a second pass ([[grp.pgroups.order-p-cubed]], [[grp.pgroups.order-16-list]], [[grp.pgroups.dihedral-quaternion-semidihedral]], [[grp.zoo.dn]], [[grp.zoo.heisenberg-p]], [[grp.solvable.derived-subgroup]], [[grp.actions.class-equation]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]]). Lagrange's theorem and the isomorphism theorems are still left out as basic.
+16. Check record, the bullet for [[grp.nilpotent.eg-two-groups-of-maximal-class]] (nit). It said "all four groups of order 16 and 32 tested" without naming them, while naming six. *Fixed:* the script now enumerates the normal subgroups of all six groups ($D_8$, $SD_{16}$, $Q_{16}$, $D_{16}$, $SD_{32}$, $Q_{32}$), and the bullet says so.
+17. Check record, Exercises 10 and 13 (unclear). They were marked `script` although their formulas were checked only on instances, while the dihedral theorem, checked the same way, was not. *Fixed:* both lose `script` and move to the paragraph on instance checks. The rule now applied throughout is stated below the list of units marked `script`.
+18. [[x.grp.nilpotent.p-groups-nilpotent.13]], part (b) (nit). "Sending each block to the next block cyclically" did not fix $t$, and with arbitrary bijections between blocks $t^p$ need not be $e$. *Fixed:* $t(kp + j) = ((k + 1) \bmod p)\,p + j$, and $t^p = e$ is stated; this is the permutation the script builds.
+19. [[x.grp.nilpotent.p-groups-nilpotent.03]], the closing remark (nit). The sentence switched between $\lvert E/Z(E) \rvert$ and $\lvert G \rvert$. *Fixed:* it now compares $E/Z(E)$, of order $2^4$, with $G/Z(G)$ of order $2^3$ for a group of order $16$ with centre of order $2$; the script asserts $\lvert E/Z(E) \rvert = 2^4$.
+
+**Attack, round 2 (5 December 2026).** A second agent read the whole lesson and the list of changes made after round 1, and attacked the 17 units changed in that fix, which include every unit that had an objection of severity error or gap: the pair, the main theorem, the unitriangular theorem, Proofs A, B and C of the main theorem, the second proof of the class bound, Proof B of the dihedral theorem, the false statements on infinite $p$-groups and on $\lvert Z_i \rvert = p^i$, and Exercises 3, 6, 7, 9, 10, 13 and 14. It re-derived each proof and solution by hand and recomputed the concrete claims by brute force with its own code, and it found each of the round-1 objections on these units really fixed. It raised 5 objections, all nits. All 5 were fixed; none is open, and no unit is disputed. The rest of the lesson was read for context only in this round.
+
+- R2.1. [[grp.nilpotent.false-infinite-p-groups-nilpotent]] (nit). The sentence "Exercise 11 shows that it can fail for other infinite $p$-groups" gave away the verdict of Exercise 11, a rule-marked true/false exercise, and the next sentence pointed to Exercise 11 a second time. *Fixed:* the clause now says that whether even the first step of the strict increase, a non-trivial centre, holds in every infinite $p$-group is the question of Exercise 11, and the second pointer was dropped.
+- R2.2. [[x.grp.nilpotent.p-groups-nilpotent.13]], part (c) (nit). Multiplication by $\omega$ was called an automorphism of order $3$ of $A_k$ for every $k \ge 1$, but on $A_1 = \mathcal{O}/\pi\mathcal{O}$ it is the identity, since $\omega \equiv 1$ modulo $\pi$. *Fixed:* the text now says that its cube is the identity, that it has order $3$ when $k \ge 2$ because $\pi \notin \pi^2\mathcal{O}$, and that it is the identity when $k = 1$, so $G_1 = C_3 \times C_3$, of class $1 = k$ as part (a) gives. The script now asserts that multiplication by $\omega$ is the identity modulo $\pi$ and has order $3$ on $\mathcal{O}/3\mathcal{O}$ and $\mathcal{O}/9\mathcal{O}$ (that is, $k = 2$ and $k = 4$).
+- R2.3. [[grp.nilpotent.pair-d8-and-c2-x-d4]] (nit). The pair is marked `script`, but its answer derives two general claims itself (in every group of order $16$ the top step of the upper series multiplies the order by at least $4$, so no group of order $16$ has class $4$) without citing a theorem, against the rule stated below; the case $c = 1$ of the top-step argument was also not covered. *Fixed, keeping `script`:* the answer now says that both claims are the case $p = 2$, $n = 4$ of [[grp.nilpotent.class-bound-for-p-groups]], and cites [[grp.nilpotent.p-groups-nilpotent]] for the claim that the series never stalls, so every general claim of the pair is read off a cited theorem; the case $c = 1$ (the only step is the whole factor $16$) is stated; and the pair is added to the list of such units in the rule below. The script still asserts every claim about $D_8$ and $C_2 \times D_4$.
+- R2.4. [[grp.nilpotent.false-upper-terms-have-order-p-to-the-i]] (nit). "For $n \ge 3$, equality $\lvert Z_i \rvert = p^i$ for all $i \le n - 2$ characterises maximal class" was asserted without a reference or argument, in a unit marked `script`. *Fixed, keeping `script`:* one direction is now cited as Statement 1 of [[grp.nilpotent.maximal-class-series]], and the converse is given in one line from the class bound ($\lvert Z_{n-2} \rvert < p^n$ forces class at least $n - 1$); the two other general claims of the paragraph now cite the main theorem and the class bound. The unit is added to the list in the rule below.
+- R2.5. Front matter, `assumes` (nit). [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]] and [[grp.pgroups.p-group]] are cited and used substantively but were absent from `assumes`, against the standard adopted in round-1 objection 15. *Fixed:* all three were added, each with the units that use it.
 
 **Script.** `checks/p_groups_nilpotent.py` builds every group it uses concretely: as permutations (composed right to left), as matrices over $\mathbb{Z}/p$ or over $\mathbb{Z}[i]$, as affine maps of $\mathbb{Z}/m$, or by an explicit product whose associativity it first asserts over all triples. It computes both central series of each group, from their definitions, and asserts that they have the same length. Units marked `script`, with what is asserted:
 
 - the pair: both series of $D_8$ and of $C_2 \times D_4$, term by term, the commutator $[r, s] = r^{-2}$ and the orders of the successive steps;
-- [[grp.nilpotent.eg-two-groups-of-maximal-class]]: the series of $D_8$, $SD_{16}$, $Q_{16}$ (and $D_{16}$, $SD_{32}$, $Q_{32}$), $\gamma_i = Z_{n-i}$, the commutators $[r, s]$, the centres, the normal subgroups of $D_8$ and that those of index at least $4$ are the $\gamma_i$ in all four groups of order $16$ and $32$ tested;
+- [[grp.nilpotent.eg-two-groups-of-maximal-class]]: the series of $D_8$, $SD_{16}$, $Q_{16}$, $D_{16}$, $SD_{32}$ and $Q_{32}$, $\gamma_i = Z_{n-i}$, the commutators $[r, s]$, the centres, the seven normal subgroups of $D_8$, and that in each of the six groups the normal subgroups of index at least $4$ are exactly the $\gamma_i$ with $i \ge 2$;
 - [[grp.nilpotent.eg-order-p-cubed]] for $p = 2, 3, 5$, including the exponents for odd $p$;
 - [[grp.nilpotent.eg-order-sixteen-by-class]]: that the fourteen models have order $16$, are pairwise non-isomorphic (by element orders, element orders in the centre, the order of $G'$ and element orders in $G/G'$), and have the classes stated; that the model of $(C_4 \times C_2) \rtimes C_2$ has a normal subgroup of that shape with an involution outside it; and the correlations of class with the centre and $G'$. That there are no other groups of order $16$ is taken from [[grp.pgroups.order-16-list]], not checked;
 - [[grp.nilpotent.eg-unitriangular-small]] for $n = 3, 4$ and $p = 2, 3$: $\gamma_k = U^{(k)}$, $Z_{n-k} = U^{(k)}$, and the identity $[x_{ij}(s), x_{jl}(t)] = x_{il}(st)$;
 - the false statements with finite witnesses: [[grp.nilpotent.false-non-abelian-p-group-has-maximal-class]], [[grp.nilpotent.false-upper-terms-have-order-p-to-the-i]], [[grp.nilpotent.false-prime-power-element-orders]], [[grp.nilpotent.false-all-dihedral-nilpotent]] (each witness satisfies the hypothesis and fails the conclusion);
-- Exercises 1, 2, 3, 5, 6, 9: every stated answer and every example group. For Exercise 1(b) the script checks the classes of the two non-abelian groups of order $p^3$ for $p = 3, 5$; that there are exactly three abelian and two non-abelian groups is taken from [[grp.pgroups.order-p-cubed]];
-- Exercises 10 and 13: the formulas checked on instances only. Exercise 10 for $p = 2$ ($D_4$, $Q_8$, $D_8$, $SD_{16}$, $Q_{16}$) and $p = 3$ (the two non-abelian groups of order $27$, and $C_3 \wr C_3$), including the abelian subgroup of index $p$ and the centraliser orders. Exercise 13 for $D_8$, $D_{16}$, $C_3 \wr C_3$ (whose lower series is checked as the sum-zero and constant triples) and the group of order $3^5$ built from $\mathbb{Z}[\omega]/9$, including the commutator formula.
+- Exercises 1, 2, 3, 5, 6, 9: every stated answer and every example group, including in Exercise 9 that there are exactly $8$ valid pairs. For Exercise 1(b) the script checks the classes of the two non-abelian groups of order $p^3$ for $p = 3, 5$; that there are exactly three abelian and two non-abelian groups is taken from [[grp.pgroups.order-p-cubed]].
 
-**Checked on instances, without earning the mark.** The dihedral theorem for $D_n$, $2 \le n \le 24$ (the lower series, nilpotency and the class); the theorem on maximal class for the six $2$-groups above and $C_3 \wr C_3$; the unitriangular theorem and Exercise 15 for $n = 3, 4$ and $p = 2, 3$; and, for the locally dihedral group, the finite layers $A_k$ with $k \le 7$ in exact rational arithmetic (doubling maps $A_k$ onto $A_{k-1}$, and $A_1$ is the set of elements killed by $2$). Exercise 14 and Exercise 11 are not checked by script.
+*The rule for the mark.* A unit is marked `script` when the script asserts every claim the unit makes about a specific group (an order, a count, a list of subgroups, a class). Some of these units also make general claims, for every prime $p$ or for every group of a given order (the pair, the example on order $p^3$, the unitriangular example, the false statement on $\lvert Z_i \rvert = p^i$, Exercise 1(b), Exercise 3(a)); each such claim is read off directly from a theorem the unit cites, and where the script checks it at all, it checks it only on the instances listed. A unit whose own answer is a formula for every $p$, or a general statement that it derives itself, does not earn the mark from checks on instances: that is why the theorems, Exercise 10 and Exercise 13 are not marked `script`.
 
-**Not checked at all.** Every proof, and the solutions of Exercises 4, 7, 8, 11, 12, 14, 15 and 16, have been written and not checked.
+**Checked on instances, without earning the mark.** The dihedral theorem for $D_n$, $2 \le n \le 24$ (the lower series, nilpotency and the class); the theorem on maximal class for the six $2$-groups above and $C_3 \wr C_3$; the unitriangular theorem and Exercise 15 for $n = 3, 4$ and $p = 2, 3$; for the locally dihedral group, the finite layers $A_k$ with $k \le 7$ in exact rational arithmetic (doubling maps $A_k$ onto $A_{k-1}$, and $A_1$ is the set of elements killed by $2$); Exercise 10 for $p = 2$ ($D_4$, $Q_8$, $D_8$, $SD_{16}$, $Q_{16}$) and $p = 3$ (the two non-abelian groups of order $27$, and $C_3 \wr C_3$), including the abelian subgroup of index $p$ and the centraliser orders; and Exercise 13 for $D_8$, $D_{16}$, $C_3 \wr C_3$ (whose lower series is checked as the sum-zero and constant triples) and the group of order $3^5$ built from $\mathbb{Z}[\omega]/9$, including the commutator formula, and that multiplication by $\omega$ is the identity modulo $\pi$ and has order $3$ modulo $3$ and modulo $9$. Exercises 11 and 14 are not checked by script.
+
+**Not checked by script.** Every proof, and the solutions of Exercises 4, 7, 8, 11, 12, 14, 15 and 16, were checked only by the attack.

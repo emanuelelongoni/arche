@@ -3,7 +3,8 @@
 Run from the repository root:
     python3 lessons/techniques/checks/check-on-generators.py
 
-Plain Python; no library beyond the standard one is needed.
+Plain Python, with sympy for the few identities that hold for every value of a variable
+(Exercise 7 and the infinite dihedral group), which are asserted symbolically.
 
 Conventions. A permutation of 1..n is stored as a tuple p on 0..n-1 with p[i] the image
 of i, and pmul(p, q) is "p after q": the lesson's product pq, composed right to left.
@@ -14,6 +15,8 @@ finite group that already gives the generated subgroup, since inverses are power
 from fractions import Fraction
 from itertools import combinations, product
 from math import factorial, gcd
+
+import sympy as sp
 
 
 def done(unit):
@@ -368,25 +371,48 @@ done("tech.check-on-generators.eg-associativity-on-generators")
 # =========================================================================================
 # Where it fails
 # =========================================================================================
-# translations of Z and the non-negative integers (a finite window of them)
-Nwin = set(range(0, 50))
-assert {k + 1 for k in Nwin} <= set(range(0, 51))
-assert -1 not in Nwin and (0 - 1) == -1
-# the normaliser version in the affine group of Q: done in Problem 1
-done("tech.check-on-generators.false-closed-under-products-is-enough")
+# Unit marked attacked, not script: its minimality claim is about every group. Instances only.
+# The normaliser witness in the affine group of Q: H = <x> is the set of translations by integers.
+def in_H_affine(f):
+    return f[0] == 1 and f[1].denominator == 1
+
+
+for k in range(-20, 21):
+    xk = (Fraction(1), Fraction(k))  # x^k is q -> q + k
+    assert in_H_affine(amul(amul(ax, xk), ainv(ax)))
+    assert amul(amul(ay, xk), ainv(ay)) == (1, 2 * k) and in_H_affine(amul(amul(ay, xk), ainv(ay)))
+assert not in_H_affine(amul(amul(ainv(ay), ax), ay))  # q -> q + 1/2
+# Generators of finite order: s^-1 = s^(m-1), so a set closed under products containing the
+# generators contains the group. Instances: groups of permutations of 1..5 acting on subsets.
+for gens_f in ([perm(5, (1, 2, 3)), perm(5, (4, 5))], [perm(5, (1, 2)), perm(5, (1, 2, 3, 4, 5))],
+               [perm(5, (1, 2), (3, 4)), perm(5, (2, 3, 4))]):
+    for s_ in gens_f:
+        m_ = order(s_, pmul, ident(5))
+        pw = ident(5)
+        for _ in range(m_ - 1):
+            pw = pmul(pw, s_)
+        assert pw == pinv(s_)
+    Gf = pgen(5, *gens_f)
+    for k in range(6):
+        for Aset in combinations(range(5), k):
+            if all(frozenset(g[i] for i in Aset) <= frozenset(Aset) for g in gens_f):
+                assert all(frozenset(g[i] for i in Aset) <= frozenset(Aset) for g in Gf)
+print("ok tech.check-on-generators.false-closed-under-products-is-enough (instances; unit not marked script)")
 
 S3 = pgen(3, perm(3, (1, 2)), perm(3, (2, 3)))
 assert len(S3) == 6
 prod_ = pmul(perm(3, (1, 2)), perm(3, (2, 3)))
 assert prod_ == perm(3, (1, 2, 3)) and order(prod_, pmul, ident(3)) == 3
-# the infinite dihedral group: s(x) = -x, t(x) = 1 - x, st(x) = x - 1
+# the infinite dihedral group: s(x) = -x, t(x) = 1 - x, st(x) = x - 1, asserted for a symbol z
+z_, k_ = sp.symbols("z k")
 s_, t_ = (lambda z: -z), (lambda z: 1 - z)
 st = lambda z: s_(t_(z))
-assert all(st(z) == z - 1 for z in range(-20, 20))
-val = 0
-for k in range(1, 101):
-    val = st(val)
-    assert val == -k != 0
+assert sp.expand(s_(s_(z_)) - z_) == 0 and sp.expand(t_(t_(z_)) - z_) == 0  # both of order 2
+assert s_(z_) != z_ and t_(z_) != z_                                       # neither is the identity
+assert sp.expand(st(z_) - (z_ - 1)) == 0
+# (st)^k is z -> z - k: true for k = 0, and if (st)^k(z) = z - k then (st)^(k+1)(z) = st(z - k) = z - (k + 1);
+# so (st)^k is not the identity for any k >= 1, and st has infinite order
+assert sp.expand(st(z_ - k_) - (z_ - (k_ + 1))) == 0
 # no group of order less than 6 is a witness: C_1, ..., C_5 and V_4
 def cyc_group(m):
     return set(range(m)), (lambda u, v, m=m: (u + v) % m), 0
@@ -488,6 +514,10 @@ t13 = perm(4, (1, 3))
 H = pgen(4, c, t13)
 assert len(H) == 8
 assert conj(t13, c, pmul, pinv) == pinv(c)
+Cyc = pgen(4, c)
+assert Cyc == {ident(4), c, perm(4, (1, 3), (2, 4)), perm(4, (1, 4, 3, 2))} and t13 not in Cyc
+eight = [pmul(rpow(c, k), x_) for k in range(4) for x_ in (ident(4), t13)]
+assert len(set(eight)) == 8 and set(eight) == H
 ZH = {z for z in H if pmul(z, c) == pmul(c, z) and pmul(z, t13) == pmul(t13, z)}
 assert ZH == centre(H, pmul) == {ident(4), perm(4, (1, 3), (2, 4))}
 done("x.tech.check-on-generators.01")
@@ -560,9 +590,24 @@ img = pmul(pmul(fa, pmul(fb, fb)), pinv(fa))
 assert img == perm(4, (1, 4), (2, 3)) and img not in K
 done("x.tech.check-on-generators.06")
 
-# 07: the affine counterexample (as in Problem 1)
-assert amul(amul(ay, ax), ainv(ay)) == (1, 2)
-assert amul(amul(ainv(ay), ax), ay) == (1, Fraction(1, 2))
+# 07: in GL_2(Q), X = E12(1), Y = diag(3, 1), H = <X> = {E12(t) : t in Z}; identities in t and u
+# asserted symbolically
+ts, us = sp.symbols("t u")
+
+
+def E12s(x):
+    return sp.Matrix([[1, x], [0, 1]])
+
+
+Xs = E12s(1)
+Ys = sp.Matrix([[3, 0], [0, 1]])
+assert Ys * Ys.inv() == sp.eye(2)
+assert sp.simplify(E12s(us) * E12s(ts) - E12s(us + ts)) == sp.zeros(2)
+assert sp.simplify(Ys * E12s(ts) * Ys.inv() - E12s(3 * ts)) == sp.zeros(2)
+assert sp.simplify(Xs * E12s(ts) * Xs.inv() - E12s(ts)) == sp.zeros(2)
+assert Ys.inv() * Xs * Ys == E12s(sp.Rational(1, 3)) and not sp.Rational(1, 3).is_integer
+# E12(1) = E12(3t) only for t = 1/3, not an integer: so Y H Y^-1 does not contain E12(1)
+assert sp.solve(sp.Eq(3 * ts, 1), ts) == [sp.Rational(1, 3)]
 done("x.tech.check-on-generators.07")
 
 # 08: an instance of the statement proved: V in S_4 with T = {(1 2), (1 2 3 4)}
@@ -601,6 +646,16 @@ assert mmul(mmul(abZ, abZ), abZ) == ((1, 3, 6), (0, 1, 3), (0, 0, 1))
 assert mmul(mmul(mmul(aZ, aZ), aZ), mmul(mmul(bZ, bZ), bZ)) == ((1, 3, 9), (0, 1, 3), (0, 0, 1))
 # c = E13(1), so c^-3 = E13(-3): (1,3,9) then times E13(-3) gives (1,3,6)
 assert mmul(((1, 3, 9), (0, 1, 3), (0, 0, 1)), ((1, 0, -3), (0, 1, 0), (0, 0, 1))) == ((1, 3, 6), (0, 1, 3), (0, 0, 1))
+# over Z, c^k = E13(k), and -3 is the only k with a^3 b^3 c^k = (ab)^3
+assert [k for k in range(-50, 51)
+        if mmul(((1, 3, 9), (0, 1, 3), (0, 0, 1)), ((1, 0, k), (0, 1, 0), (0, 0, 1))) == ((1, 3, 6), (0, 1, 3), (0, 0, 1))] == [-3]
+# mod 5, c has order 5 and every k = -3 mod 5 works
+a_, b_, Gp, mul, inv = heis(5)
+cc = comm(a_, b_, mul, inv)
+ab = mul(a_, b_)
+lhs = mul(mul(ab, ab), ab)
+a3b3 = mul(mul(mul(a_, a_), a_), mul(mul(b_, b_), b_))
+assert [k for k in range(10) if mul(a3b3, hpow(cc, k, mul, mid(3), 5)) == lhs] == [2, 7]
 done("x.tech.check-on-generators.10")
 
 # 11: in S_4 with a = (1 2), b = (2 3 4) (orders 2 and 3, generating S_4): every element is the
@@ -630,12 +685,13 @@ c123 = perm(3, (1, 2, 3))
 assert c123 != pinv(c123)
 # in an abelian group inversion is an automorphism: Z/6 under addition
 assert all((-(u + v)) % 6 == ((-u) % 6 + (-v) % 6) % 6 for u in range(6) for v in range(6))
-for n in range(3, 9):
-    r, s, Dn = dihedral(n)
-    rs = pmul(r, s)
-    assert conj(s, r, pmul, pinv) == pinv(r) and conj(s, s, pmul, pinv) == s == pinv(s)
-    assert conj(s, rs, pmul, pinv) == pmul(pinv(r), s) != pinv(rs)
-    assert pinv(rs) == rs
+# the second witness, in D_4
+r, s, Dn = dihedral(4)
+rs = pmul(r, s)
+assert pmul(r, r) != ident(4)
+assert conj(s, r, pmul, pinv) == pinv(r) and conj(s, s, pmul, pinv) == s == pinv(s)
+assert conj(s, rs, pmul, pinv) == pmul(pinv(r), s) != pinv(rs)
+assert pinv(rs) == rs
 done("x.tech.check-on-generators.12")
 
 
@@ -679,6 +735,10 @@ for n in range(3, 9):
 cyc4 = perm(4, (1, 2, 3, 4))
 assert len(pgen(4, cyc4, perm(4, (1, 3)))) == 8 == factorial(2) ** 2 * factorial(2)
 assert len(pgen(4, cyc4, perm(4, (1, 2)))) == 24 == len(pgen(4, cyc4, perm(4, (1, 4))))
+assert pgen(4, cyc4, perm(4, (1, 3))) == H  # G_3 for n = 4 is the H of Exercise 1
+cyc6 = perm(6, (1, 2, 3, 4, 5, 6))
+assert [len(pgen(6, cyc6, perm(6, (1, k)))) for k in range(2, 7)] == [720, 72, 24, 72, 720]
+assert factorial(3) ** 2 * factorial(2) == 72 and factorial(2) ** 3 * factorial(3) == 48
 done("x.tech.check-on-generators.14")
 
 # 15: instances: G = S_4 with a = (1 2), b = (1 2 3 4); G = A_4 with a = (1 2)(3 4), b = (1 2 3);

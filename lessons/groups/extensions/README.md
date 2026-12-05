@@ -28,6 +28,7 @@ The route is written in `plan.yaml`. No blueprint for this cluster existed in th
 | 02 split-extensions | 13 | 16 (two rounds) | 0 | none |
 | 03 factor-sets | 15 | 15 (two rounds) | 0 | none |
 | 04 central-extensions | 15 | 11 (two rounds) | 0 | none |
+| 06 transfer | 17 | 11 (two rounds) | 0 | none |
 
 ## Departures from the blueprint
 

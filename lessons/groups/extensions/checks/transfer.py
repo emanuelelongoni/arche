@@ -624,7 +624,8 @@ assert right_factors[1] == tat
 # step (4) is correct: a t^2 = t^2 (t^-2 a t^2), and t^-2 a t^2 = t a t^-1
 assert compose(t2, compose(compose(A4.inv(t2), a), t2)) == compose(a, t2)
 assert A4.inv(t2) == t and t2 == A4.inv(t)
-# step (1): a fixes every left coset of V4
+# step (1): a is in V4 and V4 is normal in A4, so a fixes every left coset of V4
+assert a in VA and A4.is_normal(VA)
 assert all(coset(A4, compose(a, x), VA) == coset(A4, x, VA) for x in T)
 flawed = [a, tat, compose(compose(A4.inv(t2), a), t2)]
 assert compose(compose(A4.inv(t2), a), t2) == compose(compose(t, a), A4.inv(t))

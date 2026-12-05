@@ -17,7 +17,17 @@ assumes:
   - id: grp.homs.first-isomorphism
     reason: Proof A of the theorem on the quotient acting faithfully is the first isomorphism theorem applied to the permutation representation. The solution of Exercise 9 uses it again.
   - id: grp.cosets.lagrange
-    reason: The divisibility by n! in the theorem on the quotient comes from Lagrange's theorem in a symmetric group of order n!.
+    reason: The divisibility by n! in the theorem on the quotient comes from Lagrange's theorem in a symmetric group of order n!. The minimality argument after the false statement about the kernel and a stabiliser, and the solution of Exercise 6, use it to list the possible orders of subgroups.
+  - id: grp.foundations.order-of-element
+    reason: The solution of Exercise 1(b) uses that c^m = c^m' exactly when the order n of c divides m - m'.
+  - id: grp.permutations.order-from-cycle-type
+    reason: The solutions of Exercises 2, 5(c), 8 and 14 find the orders of permutations as the least common multiples of their cycle lengths.
+  - id: grp.cosets.centre
+    reason: The solution of Exercise 3(c) identifies the kernel of the action by conjugation as the centre.
+  - id: grp.zoo.v4
+    reason: Exercise 8 asks for the least degree of a faithful action of the Klein four-group, and its solution writes the group as permutations of four points. The minimality argument after the false statement about the kernel and a stabiliser names the group of order 4 it reaches.
+  - id: grp.zoo.q8
+    reason: Exercise 8 asks for the least degree of a faithful action of the quaternion group, and its solution uses its elements and their squares.
   - id: grp.zoo.dn
     reason: The example of the dihedral group acting on the vertices of a polygon uses its elements written as rotations and reflections.
 techniques: [tech.show-normal-as-a-kernel, tech.measure-the-failure-with-a-subgroup, tech.check-well-definedness, tech.act-on-lines, tech.pin-down-a-map-by-generator-images, tech.list-the-possible-kernels, tech.compare-the-order-with-n-factorial, tech.average-over-the-group, tech.act-on-itself-by-translation, tech.identify-a-quotient-by-a-surjection, tech.identify-by-a-faithful-action-and-order, tech.tabulate-and-guess, tech.transport-structure-along-an-isomorphism]
@@ -48,7 +58,7 @@ connections:
     reason: A single stabiliser is carried to another by conjugation and need not be normal; the intersection of all of them is carried to itself, and that is why the kernel is normal (Proof B).
 checks:
   scripts: [checks/actions.py]
-  attack: {date: null, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 14, open: 0, note: "two rounds, each by a fresh attacker given only this file. Round 1: 2 gaps, 2 unclear, 7 nits, all accepted and answered. Round 2, on the nine units changed in round 1: 1 gap, 2 nits, all accepted and fixed; the two units changed in round 2 are not yet re-examined"}
 ---
 
 # Group actions: the two definitions, kernels and fixed points
@@ -57,7 +67,7 @@ Throughout, $G$ is a group with identity $e$ and $X$ is a set. Permutations comp
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-diagonals-and-turning-the-plane check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-diagonals-and-turning-the-plane check=attacked,script -->
 **Two groups that act, and the elements that do nothing.**
 
 *Case 1: the symmetries of a square, acting on its two diagonals.* Label the corners of a square $1, 2, 3, 4$ anticlockwise, let $r = (1\,2\,3\,4)$ be the quarter turn anticlockwise and $s = (2\,4)$ the reflection in the diagonal through corners $1$ and $3$. Call the diagonals $d$, joining $1$ and $3$, and $d'$, joining $2$ and $4$. A symmetry carries a diagonal to a diagonal, so each of the eight symmetries either keeps both diagonals where they are or swaps them:
@@ -90,7 +100,7 @@ Two elements give the same permutation exactly when they lie in the same coset o
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.actions.action check=none -->
+<!-- unit: kind=definition id=grp.actions.action check=attacked -->
 **Definition (action, in two forms).** For a set $X$, write $\mathrm{Sym}(X)$ for the set of all bijections from $X$ to $X$. Under composition, $(\alpha\beta)(x) = \alpha(\beta(x))$, it is a group, the *symmetric group* on $X$, with identity the identity map $\mathrm{id}_X$. If $X$ has $n$ elements then $\mathrm{Sym}(X)$ has $n!$ elements, and $\mathrm{Sym}(\lbrace 1, \dots, n \rbrace) = S_n$.
 
 *Form 1: a map with two laws.* An *action* of $G$ on $X$ is a map $G \times X \to X$, written $(g, x) \mapsto g \cdot x$, such that for all $g, h \in G$ and $x \in X$:
@@ -103,14 +113,14 @@ The two forms carry the same information: an action in either form gives one in 
 
 These are *left* actions. A *right action* is a map $X \times G \to X$, written $(x, g) \mapsto x \cdot g$, with $x \cdot e = x$ and $x \cdot (gh) = (x \cdot g) \cdot h$; in this library "action" without a qualifier means a left action. The set $X$ may be empty, and then every group acts on it in exactly one way; some authors require $X$ to be non-empty.
 
-<!-- unit: kind=theorem id=grp.actions.two-forms-agree check=none -->
+<!-- unit: kind=theorem id=grp.actions.two-forms-agree check=attacked -->
 **Proposition (the two forms agree).**
 
 1. Let $G$ act on $X$ in form 1. For $g \in G$ let $\rho_g \colon X \to X$ be the map $x \mapsto g \cdot x$. Then $\rho_g$ is a bijection, with inverse $\rho_{g^{-1}}$, and $g \mapsto \rho_g$ is a homomorphism from $G$ to $\mathrm{Sym}(X)$.
 2. Let $\rho \colon G \to \mathrm{Sym}(X)$ be a homomorphism. Then the rule $g \cdot x = \rho(g)(x)$ satisfies (A1) and (A2).
 3. The two passages are inverse to each other: from a map, part 1 and then part 2 give back the same map; from a homomorphism, part 2 and then part 1 give back the same homomorphism.
 
-<!-- unit: kind=definition id=grp.actions.permutation-representation check=none -->
+<!-- unit: kind=definition id=grp.actions.permutation-representation check=attacked -->
 **Definition (permutation representation, kernel, faithful).** Let $G$ act on $X$. The homomorphism
 
 $$\rho \colon G \to \mathrm{Sym}(X), \qquad \rho(g)(x) = g \cdot x,$$
@@ -121,7 +131,7 @@ $$K = \lbrace g \in G : g \cdot x = x \text{ for every } x \in X \rbrace ,$$
 
 is the *kernel of the action*. The action is *faithful* if $\rho$ is injective; since a homomorphism is injective exactly when its kernel is $\lbrace e \rbrace$ ([[grp.homs.homomorphism]]), the action is faithful exactly when the only element of $G$ fixing every point of $X$ is $e$. Two elements $g, h$ act in the same way, $\rho(g) = \rho(h)$, exactly when $h^{-1} g \in K$. The action with $g \cdot x = x$ for all $g$ and $x$ is the *trivial action*; its kernel is $G$.
 
-<!-- unit: kind=definition id=grp.actions.fixed-points check=none -->
+<!-- unit: kind=definition id=grp.actions.fixed-points check=attacked -->
 **Definition (fixed points).** Let $G$ act on $X$, let $g \in G$ and $x \in X$. The element $g$ *fixes* $x$ if $g \cdot x = x$, and *moves* $x$ otherwise. The set of points fixed by $g$ is
 
 $$\mathrm{Fix}(g) = \lbrace x \in X : g \cdot x = x \rbrace .$$
@@ -132,14 +142,14 @@ $$X^G = \lbrace x \in X : g \cdot x = x \text{ for every } g \in G \rbrace = \bi
 
 The words point the two ways one can read the condition $g \cdot x = x$: for one element $g$, collect the points ($\mathrm{Fix}(g)$, a subset of $X$); for one point $x$, collect the elements (the stabiliser $G_x$, a subgroup of $G$, defined in [[grp.actions.stabiliser]]). So $x \in X^G$ exactly when $G_x = G$, and $g$ lies in the kernel exactly when $\mathrm{Fix}(g) = X$.
 
-<!-- unit: kind=theorem id=grp.actions.kernel-is-intersection-of-stabilisers check=none -->
+<!-- unit: kind=theorem id=grp.actions.kernel-is-intersection-of-stabilisers check=attacked -->
 **Proposition (the kernel is the intersection of the stabilisers).** Let $G$ act on $X$ with kernel $K$, and for $x \in X$ let $G_x = \lbrace g \in G : g \cdot x = x \rbrace$. Then
 
 $$K = \bigcap_{x \in X} G_x ,$$
 
 where the intersection over the empty set is read as $G$. The kernel $K$ is a normal subgroup of $G$.
 
-<!-- unit: kind=theorem id=grp.actions.quotient-acts-faithfully check=none -->
+<!-- unit: kind=theorem id=grp.actions.quotient-acts-faithfully check=attacked -->
 **Theorem (the quotient by the kernel acts faithfully).** Let $G$ act on $X$ with kernel $K$, which is normal by [[grp.actions.kernel-is-intersection-of-stabilisers]].
 
 1. The rule $(gK) \cdot x = g \cdot x$ is a well-defined action of the quotient group $G/K$ on $X$, and this action is faithful. Equivalently, $gK \mapsto \rho(g)$ is an injective homomorphism from $G/K$ to $\mathrm{Sym}(X)$, with the same image as the permutation representation $\rho$.
@@ -150,7 +160,7 @@ Part 2 needs no finiteness of $G$: an infinite group can act on a finite set, an
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.actions.two-forms-agree.proof-inverse-element-gives-inverse-map of=grp.actions.two-forms-agree check=none -->
+<!-- unit: kind=proof id=grp.actions.two-forms-agree.proof-inverse-element-gives-inverse-map of=grp.actions.two-forms-agree check=attacked -->
 **Proof that the two forms agree.**
 
 *Idea.* The law (A2) says that $g \mapsto \rho_g$ turns products into composites; then the inverse element $g^{-1}$ gives the inverse map, because $g g^{-1} = e$ acts as the identity by (A1).
@@ -170,7 +180,7 @@ and in the same way, with $g^{-1}$ in place of $g$ and $(g^{-1})^{-1} = g$, we g
 
 Each law has one job here. Law (A2) makes $g \mapsto \rho_g$ compatible with products. Law (A1) is used only to show that $\rho_g$ is invertible, and it cannot be dropped: Exercise 4 gives a map satisfying (A2) alone whose maps $\rho_g$ are not bijections. No proof by a different idea is offered, since there is only one thing to check.
 
-<!-- unit: kind=proof id=grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions of=grp.actions.kernel-is-intersection-of-stabilisers check=none -->
+<!-- unit: kind=proof id=grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions of=grp.actions.kernel-is-intersection-of-stabilisers check=attacked -->
 **Proof A: unwind the definitions, then read the kernel as a kernel.**
 
 *Idea.* "Fixes every point" is "fixes $x$" for each $x$, which is membership of each $G_x$. Normality is then free, because $K$ is the kernel of a homomorphism.
@@ -184,7 +194,7 @@ The first equivalence is the definition of the kernel ([[grp.actions.permutation
 *Uses.* [[grp.actions.permutation-representation]], [[grp.homs.kernel-normal]].
 *Packaging.* Direct; a chain of equivalences.
 
-<!-- unit: kind=proof id=grp.actions.kernel-is-intersection-of-stabilisers.proof-conjugate-directly of=grp.actions.kernel-is-intersection-of-stabilisers check=none -->
+<!-- unit: kind=proof id=grp.actions.kernel-is-intersection-of-stabilisers.proof-conjugate-directly of=grp.actions.kernel-is-intersection-of-stabilisers check=attacked -->
 **Proof B of normality: conjugate and look at one point.**
 
 *Idea.* The element $g k g^{-1}$ first moves $x$ to $g^{-1} \cdot x$, then lets $k$ act there, then moves back. Since $k$ fixes every point, it fixes $g^{-1} \cdot x$ in particular, and the round trip ends at $x$.
@@ -204,7 +214,7 @@ So $g k g^{-1} \in K$. As $k$ and $g$ were arbitrary, $g K g^{-1} \subseteq K$ f
 
 **Comparing the two proofs.** They are two ideas. Proof A borrows normality from the theory of homomorphisms and shows nothing about why it holds. Proof B shows the mechanism: conjugating by $g$ moves the point being tested from $x$ to $g^{-1} \cdot x$, and that is harmless only because $k$ fixes every point. The same computation applied to one stabiliser gives $g G_x g^{-1} = G_{g \cdot x}$ ([[grp.actions.stabilisers-conjugate]]): a single stabiliser is carried to another stabiliser, so it need not be normal, while the intersection of all of them is carried to itself. Proof A generalises without change to anything defined as "sent to the identity by a homomorphism"; Proof B is what one writes when no homomorphism is in view.
 
-<!-- unit: kind=proof id=grp.actions.quotient-acts-faithfully.proof-first-isomorphism of=grp.actions.quotient-acts-faithfully check=none -->
+<!-- unit: kind=proof id=grp.actions.quotient-acts-faithfully.proof-first-isomorphism of=grp.actions.quotient-acts-faithfully check=attacked -->
 **Proof A: the first isomorphism theorem.**
 
 *Idea.* The permutation representation is a homomorphism with kernel $K$; the first isomorphism theorem makes $G/K$ isomorphic to its image, which sits inside $\mathrm{Sym}(X)$.
@@ -218,7 +228,7 @@ So $g k g^{-1} \in K$. As $k$ and $g$ were arbitrary, $g K g^{-1} \subseteq K$ f
 *Uses.* [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]], [[grp.actions.two-forms-agree]], [[grp.cosets.lagrange]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act of=grp.actions.quotient-acts-faithfully check=none -->
+<!-- unit: kind=proof id=grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act of=grp.actions.quotient-acts-faithfully check=attacked -->
 **Proof B: let the quotient act, and check everything by hand.**
 
 *Idea.* Elements in one coset of $K$ act in the same way, so a coset can act; dividing by $K$ removes exactly the elements that do nothing, so the quotient acts faithfully.
@@ -231,21 +241,21 @@ So $g k g^{-1} \in K$. As $k$ and $g$ were arbitrary, $g K g^{-1} \subseteq K$ f
 
 *Divisibility.* If $X$ has $n$ elements, $\bar\rho$ is a bijection from $G/K$ onto its image, a subgroup of $\mathrm{Sym}(X)$, which has $n!$ elements. So $[G:K]$ is finite and divides $n!$ by [[grp.cosets.lagrange]]. Part 3 follows as in Proof A. $\blacksquare$
 
-*Uses.* [[grp.actions.action]], [[grp.cosets.quotient-group]], [[grp.actions.kernel-is-intersection-of-stabilisers]] (for the normality of $K$), [[grp.cosets.lagrange]].
+*Uses.* [[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.cosets.quotient-group]], [[grp.actions.kernel-is-intersection-of-stabilisers]] (for the normality of $K$), [[grp.cosets.lagrange]].
 *Packaging.* Direct.
 
 **Comparing the two proofs.** Proof B is the proof of the first isomorphism theorem carried out for this one homomorphism, so by the standard of this library the two are one idea in two forms. They differ in what they show. Proof A is two lines once the isomorphism theorem is known. Proof B shows where each hypothesis enters: well-definedness uses only that the elements of $K$ fix every point, normality of $K$ is needed only to make $G/K$ a group, and faithfulness is the statement that $K$ was all of the failure. Proof B also produces the action of $G/K$ by a formula, which is the form in which later lessons use it, for instance when $G$ acts on the cosets of a subgroup ([[grp.actions.n-factorial]]). The divisibility by $n!$ is Lagrange's theorem in both.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-dihedral-on-vertices check=script -->
+<!-- unit: kind=example id=grp.actions.eg-dihedral-on-vertices check=attacked,script -->
 **Example (a dihedral group on the vertices of a polygon).** Let $n \ge 3$ and label the vertices of a regular $n$-gon $1, 2, \dots, n$ anticlockwise. Each of the $2n$ symmetries in $D_n$ permutes the vertices, and composing symmetries composes the permutations, so this is an action of $D_n$ on the set of $n$ vertices. Let $r$ be the rotation through $2\pi/n$ anticlockwise and $s$ the reflection in the line through vertex $1$ and the centre. Reading vertex labels modulo $n$ (in the range $1$ to $n$), $r^a$ sends vertex $i$ to $i + a$, and $r^a s$ sends vertex $i$ to $2 - i + a$.
 
 *Faithful.* The $2n$ elements $r^a$ and $r^a s$, for $0 \le a < n$, give $2n$ different permutations. Two rotations $r^a, r^b$ with $a \ne b$ send vertex $1$ to different places, and so do $r^a s$ and $r^b s$. A rotation $r^a$ and a reflection $r^b s$ that agree at vertex $1$ have $b = a$, and then they send vertex $2$ to $2 + a$ and to $a$, which differ because $n \ge 3$. So the permutation representation $D_n \to S_n$ is injective, and by [[grp.actions.quotient-acts-faithfully]] $2n$ divides $n!$. For $n = 3$ the image has $6 = 3!$ elements, so $D_3$ acts as all of $S_3$. For $n \ge 4$, $2n < n!$, and the image is a proper subgroup of $S_n$.
 
-*Fixed points.* A rotation $r^a$ with $0 < a < n$ moves every vertex. The reflection $r^a s$ fixes vertex $i$ exactly when $2 - i + a \equiv i$, that is $2i \equiv a + 2 \pmod n$. If $n$ is odd, $2$ is invertible modulo $n$ and there is exactly one solution: every reflection fixes exactly one vertex. If $n$ is even, there are two solutions when $a$ is even and none when $a$ is odd: half the reflections fix two opposite vertices and half fix none (they pass through midpoints of sides). Since $r$ moves every vertex, $X^G$ is empty. So in this faithful action many elements other than $e$ fix a vertex.
+*Fixed points.* A rotation $r^a$ with $0 < a < n$ moves every vertex. The reflection $r^a s$ fixes vertex $i$ exactly when $2 - i + a \equiv i$, that is $2i \equiv a + 2 \pmod n$. If $n$ is odd, $2$ is invertible modulo $n$ and there is exactly one solution: every reflection fixes exactly one vertex. If $n$ is even, there are two solutions when $a$ is even and none when $a$ is odd: half the reflections fix two opposite vertices and half fix none (they pass through midpoints of sides). Since $r$ moves every vertex, no vertex is fixed by all of $D_n$. So in this faithful action many elements other than $e$ fix a vertex.
 
-<!-- unit: kind=example id=grp.actions.eg-general-linear-on-vectors check=none -->
+<!-- unit: kind=example id=grp.actions.eg-general-linear-on-vectors check=attacked -->
 **Example (invertible matrices on vectors, and on lines).** Let $GL_n(\mathbb{R})$ be the group of invertible $n \times n$ real matrices and let it act on the column vectors $\mathbb{R}^n$ by $A \cdot v = Av$. Law (A1) is $Iv = v$ and law (A2) is $(AB)v = A(Bv)$, the associativity of matrix multiplication. The permutation representation sends $A$ to the bijection $v \mapsto Av$, whose inverse is $v \mapsto A^{-1} v$.
 
 *Kernel.* If $Av = v$ for every $v$, then $A e_i = e_i$ for each standard basis vector $e_i$, so the $i$-th column of $A$ is $e_i$ for each $i$, and $A = I$. The action is faithful.
@@ -254,7 +264,7 @@ So $g k g^{-1} \in K$. As $k$ and $g$ were arbitrary, $g K g^{-1} \subseteq K$ f
 
 *Lines: an action that is not faithful.* The same group acts on the set of lines through the origin, by $A \cdot L = \lbrace Av : v \in L \rbrace$, which is again a line because $A$ is invertible; the two laws follow from those on vectors. A matrix fixes every line exactly when every non-zero vector is an eigenvector of it. Then $A e_i = \lambda_i e_i$ for each $i$, and for $i \ne j$, $A(e_i + e_j) = \mu (e_i + e_j)$ for some $\mu$, while also $A(e_i + e_j) = \lambda_i e_i + \lambda_j e_j$; comparing coefficients, $\lambda_i = \mu = \lambda_j$. So $A$ is a scalar matrix $\lambda I$ with $\lambda \ne 0$, and conversely every such matrix fixes every line. The kernel is the group of non-zero scalar matrices, and by [[grp.actions.quotient-acts-faithfully]] the quotient of $GL_n(\mathbb{R})$ by it acts faithfully on the lines; that quotient is the projective linear group ([[grp.linear.projective-groups]]).
 
-<!-- unit: kind=example id=grp.actions.eg-permuting-variables check=script -->
+<!-- unit: kind=example id=grp.actions.eg-permuting-variables check=attacked,script -->
 **Example (permuting the variables of a polynomial).** Let $S_n$ act on the polynomials in $x_1, \dots, x_n$ with rational coefficients: $\sigma \cdot f$ is the polynomial obtained from $f$ by replacing each $x_i$ by $x_{\sigma(i)}$, all at once. For instance, with $\sigma = (1\,2\,3)$ and $f = x_1^2 x_2$, $\sigma \cdot f = x_2^2 x_3$.
 
 *This is a left action.* Law (A1) holds because $e$ replaces each $x_i$ by itself. For (A2), let $\sigma, \tau \in S_n$. The polynomial $\tau \cdot f$ has $x_{\tau(i)}$ wherever $f$ had $x_i$. Acting by $\sigma$ replaces each $x_j$ by $x_{\sigma(j)}$, so the variable $x_{\tau(i)}$ becomes $x_{\sigma(\tau(i))} = x_{(\sigma\tau)(i)}$. So $\sigma \cdot (\tau \cdot f)$ has $x_{(\sigma\tau)(i)}$ wherever $f$ had $x_i$, which is $(\sigma\tau) \cdot f$.
@@ -263,7 +273,7 @@ So $g k g^{-1} \in K$. As $k$ and $g$ were arbitrary, $g K g^{-1} \subseteq K$ f
 
 *Kernel and fixed points.* Since $\sigma \cdot x_i = x_{\sigma(i)}$, only $e$ fixes every polynomial, so the action is faithful. The polynomials fixed by all of $S_n$ are the symmetric polynomials, such as $x_1 + \dots + x_n$ and $x_1 x_2 \cdots x_n$. The polynomials fixed by a subgroup are the subject of Exercises 6 and 7.
 
-<!-- unit: kind=false-statement id=grp.actions.false-right-multiplication-is-a-left-action check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-right-multiplication-is-a-left-action check=attacked,script -->
 **False: "for every group $G$, the rule $g \cdot x = xg$ is an action of $G$ on $G$."**
 
 *Why it is tempting.* Left multiplication, $g \cdot x = gx$, is an action, and multiplication is associative on either side.
@@ -272,7 +282,7 @@ So $g k g^{-1} \in K$. As $k$ and $g$ were arbitrary, $g K g^{-1} \subseteq K$ f
 
 *Where the argument fails.* At (A2): $(gh) \cdot x = xgh$ but $g \cdot (h \cdot x) = (xh) g = xhg$, so the two elements arrive in the opposite order. The rule is a right action. It is a left action exactly when $G$ is abelian: if $G$ is abelian then $xgh = xhg$; conversely, (A2) at $x = e$ says $gh = hg$ for all $g, h$. The repair is to act by the inverse: $g \cdot x = x g^{-1}$ satisfies $(gh) \cdot x = x h^{-1} g^{-1} = g \cdot (h \cdot x)$ for every group (Exercise 3).
 
-<!-- unit: kind=false-statement id=grp.actions.false-faithful-moves-every-point check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-faithful-moves-every-point check=attacked,script -->
 **False: "in a faithful action, every element other than $e$ moves every point."**
 
 *Why it is tempting.* Faithful means that no element other than $e$ fixes every point, and the quantifiers are easily slid past each other.
@@ -281,18 +291,18 @@ So $g k g^{-1} \in K$. As $k$ and $g$ were arbitrary, $g K g^{-1} \subseteq K$ f
 
 *Where the argument fails.* Faithful says: for each $g \ne e$ there is some point that $g$ moves. The false statement says: for each $g \ne e$, every point is moved. The second is a much stronger property of an action (every stabiliser is trivial), and it is studied in the lesson on transitive, free and regular actions.
 
-<!-- unit: kind=false-statement id=grp.actions.false-kernel-is-some-stabiliser check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-kernel-is-some-stabiliser check=attacked,script -->
 **False: "the kernel of an action on a non-empty set is the stabiliser of some point."**
 
 *Why it is tempting.* The kernel is the intersection of the stabilisers ([[grp.actions.kernel-is-intersection-of-stabilisers]]), and in many first examples one stabiliser is contained in all the others, for instance when some point is fixed only by $e$.
 
 *Witness.* The group $V = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ acting on the set with elements $1, 2, 3, 4$. The stabilisers of $1$ and $2$ are $\lbrace e, (3\,4) \rbrace$, those of $3$ and $4$ are $\lbrace e, (1\,2) \rbrace$, and the kernel, their intersection, is $\lbrace e \rbrace$, which is neither.
 
-No smaller group will do, and this group needs four points. If the stabilisers are nested, so that one of them lies inside all the others, then their intersection is that one; and if some stabiliser is $\lbrace e \rbrace$, it lies inside all the others. A group of order $1$, $2$ or $3$ has at most two subgroups, itself and $\lbrace e \rbrace$, by Lagrange's theorem, and these are nested. In a group of order $4$, a witness therefore needs two different stabilisers of order $2$. The cyclic group of order $4$ has only one subgroup of order $2$, so the group is the Klein four-group. A point whose stabiliser has order $2$ lies in an orbit of $4 / 2 = 2$ points ([[grp.actions.orbit-stabiliser]]), and since the group is abelian all points of one orbit have the same stabiliser ([[grp.actions.stabilisers-conjugate]]). So the two different stabilisers come from two different orbits of $2$ points each, and the set has at least $4$ points.
+No smaller group will do, and this group needs four points (a larger group can need fewer: $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$ is a witness, since its stabilisers are its three subgroups of order $2$, none inside another, and its kernel is $\lbrace e \rbrace$). The kernel is the stabiliser of some point exactly when one stabiliser lies inside all the others: if $G_x \subseteq G_y$ for every $y$, the intersection of the stabilisers is $G_x$; conversely, if the kernel is $G_x$, then $G_x$ lies inside every $G_y$, because the kernel does. So a witness needs stabilisers no one of which lies inside all the others. In particular no stabiliser is $\lbrace e \rbrace$, which lies inside every subgroup, and not every stabiliser is $G$. A group of order $1$, $2$ or $3$ has no subgroups other than itself and $\lbrace e \rbrace$, by Lagrange's theorem ([[grp.cosets.lagrange]]), so it has no witness. In a group of order $4$, every stabiliser of a witness has order $2$ or $4$; if only one subgroup of order $2$ occurred among them, it would lie inside every stabiliser. So a witness needs two different stabilisers of order $2$. The cyclic group of order $4$ has only one subgroup of order $2$, so the group is not cyclic. By Lagrange's theorem the order of each element divides $4$, and no element has order $4$, since the group is not cyclic; so every element other than $e$ has order $2$. Then every element is its own inverse, and the group is abelian: $gh = (gh)^{-1} = h^{-1} g^{-1} = hg$. (It is the Klein four-group, [[grp.zoo.v4]].) Now let a point $x$ have stabiliser $S$ of order $2$, and take $g \notin S$, so that $g \cdot x \ne x$. Since the group is abelian, for every $h$ we have $h \cdot (g \cdot x) = (hg) \cdot x = (gh) \cdot x = g \cdot (h \cdot x)$, and acting by $g^{-1}$ shows that this equals $g \cdot x$ exactly when $h \cdot x = x$. So $g \cdot x$ also has stabiliser $S$. Each of the two different stabilisers of order $2$ therefore belongs to at least two points, the four points are different because a point has only one stabiliser, and the set has at least $4$ points.
 
 *Where the argument fails.* An intersection of subgroups is one of them only when one of them lies inside all the others. Here the two stabilisers $\lbrace e, (3\,4) \rbrace$ and $\lbrace e, (1\,2) \rbrace$ are not nested.
 
-<!-- unit: kind=false-statement id=grp.actions.false-fix-of-product check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-fix-of-product check=attacked,script -->
 **False: "$\mathrm{Fix}(gh) = \mathrm{Fix}(g) \cap \mathrm{Fix}(h)$ for all $g, h \in G$."**
 
 *Why it is tempting.* One inclusion holds: if $g$ and $h$ both fix $x$ then $(gh) \cdot x = g \cdot (h \cdot x) = g \cdot x = x$, so $\mathrm{Fix}(g) \cap \mathrm{Fix}(h) \subseteq \mathrm{Fix}(gh)$.
@@ -301,7 +311,7 @@ No smaller group will do, and this group needs four points. If the stabilisers a
 
 *Where the argument fails.* A point that $h$ moves can be moved back by $g$, so it is fixed by $gh$ without being fixed by $g$ or by $h$. The true statement about intersections concerns the whole group: if $S$ generates $G$ then $X^G = \bigcap_{s \in S} \mathrm{Fix}(s)$, because the elements fixing a given point form a subgroup ([[grp.actions.stabiliser]]), and a subgroup containing $S$ is $G$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-monoid-acts-by-permutations check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-monoid-acts-by-permutations check=attacked,script -->
 **False: "if a monoid acts on a set, each of its elements acts as a bijection" (the hypothesis that $G$ has inverses, dropped).**
 
 *Why it is tempting.* Laws (A1) and (A2) make sense for a monoid, a set with an associative product and an identity, and part 1 of [[grp.actions.two-forms-agree]] seems to use only them.
@@ -312,7 +322,7 @@ No smaller group will do, and this group needs four points. If the stabilisers a
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.01 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.01 form=prove marking=judged level=2 check=attacked -->
 **Exercise 1.** (a) Show that the actions of the additive group $\mathbb{Z}$ on a set $X$ correspond one to one with the elements of $\mathrm{Sym}(X)$.
 (b) Let $C_n = \langle c \rangle$ be cyclic of order $n$. Show that the actions of $C_n$ on $X$ correspond one to one with the permutations $\pi \in \mathrm{Sym}(X)$ such that $\pi^n = \mathrm{id}_X$, and that the action is faithful exactly when $\pi$ has order $n$.
 
@@ -327,13 +337,13 @@ By [[grp.actions.two-forms-agree]], an action is the same as a homomorphism to $
 
 The kernel of $\rho$ is $\lbrace c^m : \pi^m = \mathrm{id}_X \rbrace$. If $\pi$ has order $n$, then $\pi^m = \mathrm{id}_X$ only when $n$ divides $m$, that is when $c^m = e$, so the kernel is trivial. If $\pi$ has order $d < n$ (a divisor of $n$), then $c^d \ne e$ lies in the kernel. So the action is faithful exactly when $\pi$ has order $n$.
 
-**Techniques.** [[tech.pin-down-a-map-by-generator-images]].
+**Techniques.** [[tech.pin-down-a-map-by-generator-images]], [[tech.check-well-definedness]].
 
 **Where else.** A homomorphism out of a cyclic group is fixed by the image of a generator, which must have order dividing the order of the generator; the same count of candidates gives the automorphisms of a cyclic group ([[grp.homs.aut-of-cyclic]]). Part (a) says that $\mathbb{Z}$ is the free group on one generator ([[grp.free.free-group]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** How many actions does $C_6$ have on a set with $5$ elements? How many of them are faithful?
 
 <details>
@@ -359,7 +369,7 @@ For two transpositions: choose the fixed point ($5$ ways), then split the other 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.03 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.03 form=compute marking=rule level=1 check=attacked -->
 **Exercise 3.** Let $G$ be any group. For each of the following rules, show that it is an action of $G$ on the set $G$, and find its kernel.
 
 (a) $g \cdot x = gx$.
@@ -385,7 +395,7 @@ So (a) and (b) are faithful for every group, and (c) is faithful exactly when $Z
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** Let $G$ be a group, $X$ a set, and $(g, x) \mapsto g \cdot x$ a map from $G \times X$ to $X$ such that $(gh) \cdot x = g \cdot (h \cdot x)$ for all $g, h \in G$ and $x \in X$. True or false?
 
 (a) Then $e \cdot x = x$ for every $x \in X$, so the map is an action.
@@ -402,11 +412,11 @@ So (a) and (b) are faithful for every group, and (c) is faithful exactly when $Z
 
 **Techniques.** None from the registry. Part (a) tests the hypothesis on the smallest set where it can fail; part (b) cancels an injective map.
 
-**Where else.** In [[grp.actions.two-forms-agree]] the first law is used only to show that each element acts as a bijection. For a homomorphism of groups the identity is sent to the identity automatically ([[grp.homs.homomorphism]]); the failure in (a) is possible because the maps $x \mapsto g \cdot x$ here form only a monoid, as in [[grp.actions.false-monoid-acts-by-permutations]].
+**Where else.** In [[grp.actions.two-forms-agree]] the first law is used only to show that each element acts as a bijection. For a homomorphism of groups the identity is sent to the identity automatically ([[grp.homs.homomorphism]]). Here, writing $\rho_g$ for the map $x \mapsto g \cdot x$, the second law alone says only that $\rho_{gh} = \rho_g \rho_h$ as maps $X \to X$, so it forces $\rho_e \rho_e = \rho_e$. In $\mathrm{Sym}(X)$ the only map with this property is $\mathrm{id}_X$ (compose both sides with the inverse of $\rho_e$), but among all maps $X \to X$ there are others, such as the constant map of (a). Part (b) says that an injective map with this property is $\mathrm{id}_X$. Compare [[grp.actions.false-monoid-acts-by-permutations]]: there the first law holds and the elements that act have no inverses; here $G$ is a group and the first law fails.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** True or false? Give a proof or a witness for each.
 
 (a) If $G$ acts faithfully on $X$ and $H$ is a subgroup of $G$, then $H$, acting by the same rule, acts faithfully on $X$.
@@ -430,7 +440,7 @@ So (a) and (b) are faithful for every group, and (c) is faithful exactly when $Z
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Let $S_4$ act on polynomials in $x_1, x_2, x_3, x_4$ with rational coefficients by permuting the variables, as in [[grp.actions.eg-permuting-variables]]. Find a polynomial that is unchanged by $(1\,2\,3\,4)$ and by $(1\,3)$ but changed by some permutation in $S_4$. Then find every permutation in $S_4$ that leaves your polynomial unchanged.
 
 <details>
@@ -442,13 +452,15 @@ So (a) and (b) are faithful for every group, and (c) is faithful exactly when $Z
 
 *All permutations fixing $f$.* For $\sigma \in S_4$, $\sigma \cdot f = x_{\sigma(1)} x_{\sigma(3)} + x_{\sigma(2)} x_{\sigma(4)}$. Two sums of two distinct monomials of the form $x_i x_j$ are equal exactly when they have the same two monomials, so $\sigma \cdot f = f$ exactly when $\sigma$ carries the two pairs $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$ to the same two pairs, in either order. To build such a $\sigma$: choose which pair $\lbrace 1, 3 \rbrace$ goes to ($2$ ways), how it goes there ($2$ ways), and how $\lbrace 2, 4 \rbrace$ goes to the other pair ($2$ ways). So exactly $8$ permutations fix $f$. Every element of $H$ fixes $f$, because $a$ and $b$ do and the elements fixing $f$ form a subgroup ([[grp.actions.stabiliser]]). Since $H$ has $8$ elements, the permutations fixing $f$ are exactly the elements of $H$.
 
+*Every valid polynomial gives the same answer.* Let $P$ be any polynomial unchanged by $a$ and by $b$ and changed by some permutation. The permutations fixing $P$ form a subgroup of $S_4$ ([[grp.actions.stabiliser]]) that contains $a$ and $b$, so it contains $H$. Its order is then a multiple of $8$, by Lagrange's theorem applied to $H$ inside it, and divides $24$, by Lagrange's theorem in $S_4$ ([[grp.cosets.lagrange]]); so it is $8$ or $24$. It is not $24$, because some permutation changes $P$. So the subgroup has order $8$ and contains $H$, which also has order $8$: it is $H$. This argument also gives the second part for $f$ without the count above.
+
 **Techniques.** [[tech.average-over-the-group]].
 
 **Where else.** Summing over a group to make something invariant is also how [[grp.extensions.maschke]] builds an invariant complement. The three polynomials $x_1 x_2 + x_3 x_4$, $x_1 x_3 + x_2 x_4$, $x_1 x_4 + x_2 x_3$ are permuted by $S_4$, which is the action of Exercise 9 written with polynomials.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.07 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.07 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 7.** List the permutations $\sigma \in S_4$ such that replacing each $x_i$ by $x_{\sigma(i)}$ leaves $x_1 + x_2 - x_3 - x_4$ unchanged (the coefficients are rational).
 
 <details>
@@ -466,7 +478,7 @@ For example $(1\,3)(2\,4)$ sends $f$ to $-f$, so it is not on the list. Over a f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.08 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.08 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 8.** For each of the groups $C_6$, $V_4$, $D_4$ and $Q_8$, find the smallest $n$ such that the group has a faithful action on a set with $n$ elements.
 
 <details>
@@ -476,19 +488,19 @@ For example $(1\,3)(2\,4)$ sends $f$ to $-f$, so it is not on the list. Over a f
 
 A faithful action on $n$ points is an injective homomorphism into $S_n$, so it exists exactly when $S_n$ has a subgroup isomorphic to the group.
 
-*$C_6$.* It needs an element of order $6$ in $S_n$ (Exercise 1). The orders of elements of $S_4$ are $1, 2, 3, 4$ ([[grp.permutations.order-from-cycle-type]]), so $n \ge 5$, and $(1\,2\,3)(4\,5)$ has order $6$ in $S_5$.
+*$C_6$.* It needs an element of order $6$ in $S_n$ (Exercise 1). The orders of elements of $S_n$ for $n \le 4$ are among $1, 2, 3, 4$ ([[grp.permutations.order-from-cycle-type]]), so $n \ge 5$, and $(1\,2\,3)(4\,5)$ has order $6$ in $S_5$.
 
-*$V_4$ and $D_4$.* A faithful action on $n$ points needs $|G|$ to divide $n!$ ([[grp.actions.quotient-acts-faithfully]]). Neither $4$ nor $8$ divides $3! = 6$, so $n \ge 4$ for both. Four points suffice: $D_4$ acts faithfully on the corners of a square ([[grp.actions.eg-dihedral-on-vertices]]), and $V_4$ is isomorphic to $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ in $S_4$.
+*$V_4$ and $D_4$.* A faithful action on $n$ points needs $|G|$ to divide $n!$ ([[grp.actions.quotient-acts-faithfully]]). Neither $4$ nor $8$ divides $3! = 6$, and so neither divides $0!$, $1!$ or $2!$, which divide $3!$; so $n \ge 4$ for both. Four points suffice: $D_4$ acts faithfully on the corners of a square ([[grp.actions.eg-dihedral-on-vertices]]), and $V_4$ is isomorphic to $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ in $S_4$.
 
 *$Q_8$.* Write $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$. Every element other than $1$ has $-1$ as a power: $-1$ itself, and $(\pm i)^2 = (\pm j)^2 = (\pm k)^2 = -1$. So every subgroup other than $\lbrace 1 \rbrace$ contains $-1$. Suppose $Q_8$ acts faithfully on $X$. The kernel is the intersection of the stabilisers ([[grp.actions.kernel-is-intersection-of-stabilisers]]) and is trivial, so $-1$ is missing from some stabiliser $G_x$; then $G_x = \lbrace 1 \rbrace$. Now the map $g \mapsto g \cdot x$ is injective on $Q_8$: if $g \cdot x = h \cdot x$ then $h^{-1} g$ fixes $x$, so $h^{-1} g = 1$. So $X$ has at least $8$ points. And $Q_8$ acts faithfully on its own $8$ elements by left multiplication (Exercise 3(a)). So the answer is $8$, even though $8$ divides $4!$, $5!$, $6!$ and $7!$.
 
-**Techniques.** [[tech.act-on-itself-by-translation]].
+**Techniques.** [[tech.compare-the-order-with-n-factorial]], [[tech.act-on-itself-by-translation]].
 
 **Where else.** The argument for $Q_8$ works for any group in which all subgroups other than $\lbrace e \rbrace$ share an element other than $e$, such as a cyclic group of prime power order ([[grp.pgroups.unique-subgroup-of-order-p]]); Exercise 14 finds the answer for every cyclic group. Embedding a group in a symmetric group by letting it act on itself is [[grp.permutations.cayley]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** There are three ways to split the set with elements $1, 2, 3, 4$ into two pairs: $P_1 = \lbrace 12, 34 \rbrace$, $P_2 = \lbrace 13, 24 \rbrace$, $P_3 = \lbrace 14, 23 \rbrace$, where $12$ stands for the pair with elements $1, 2$, and so on. A permutation $\sigma \in S_4$ carries a splitting to a splitting by applying $\sigma$ to each element of each pair. Find the kernel and the image of the resulting homomorphism $S_4 \to \mathrm{Sym}(\lbrace P_1, P_2, P_3 \rbrace)$, and name the quotient of $S_4$ by the kernel.
 
 <details>
@@ -510,7 +522,7 @@ A faithful action on $n$ points is an injective homomorphism into $S_n$, so it e
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.10 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.10 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $G$ act on $X$, let $Y$ be a set, and let $F$ be the set of all functions from $X$ to $Y$. Here is a "proof" that $(g \cdot f)(x) = f(g \cdot x)$ defines an action of $G$ on $F$. Find the step that is wrong, say why, and show that the claim itself is false.
 
 > (1) For $f \in F$ and $x \in X$, $(e \cdot f)(x) = f(e \cdot x) = f(x)$, so $e \cdot f = f$.
@@ -536,8 +548,8 @@ The repair is $(g \cdot f)(x) = f(g^{-1} \cdot x)$, which is an action (Exercise
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.11 form=order-lines marking=rule level=2 check=none -->
-**Exercise 11.** Let $G$ be a finite simple group acting on a set with $n$ elements, and suppose that some element of $G$ moves some point. The lines below, put in the right order, prove that $|G|$ divides $n!$. Two lines do not belong. Give the order and name the two lines that do not belong.
+<!-- unit: kind=exercise id=x.grp.actions.actions.11 form=order-lines marking=rule level=2 check=attacked -->
+**Exercise 11.** Let $G$ be a finite simple group acting on a set $X$ with $n$ elements, and suppose that some element of $G$ moves some point. The lines below, put in the right order, prove that $|G|$ divides $n!$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** So, $G$ being simple, $K$ is $\lbrace e \rbrace$ or $G$.
 - **B.** Let $K$ be the kernel of the action.
@@ -563,7 +575,7 @@ Line D is false: the identity of any group has order $1$, which is not prime, an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.12 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.12 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 12.** Let $G$ act on $X$, let $Y$ be a set, and define $(g \cdot f)(x) = f(g^{-1} \cdot x)$ for functions $f \colon X \to Y$. Supply the missing expression, and the reason for the equality after it, in this proof of the second law.
 
 > For $g, h \in G$, a function $f$ and $x \in X$:
@@ -582,7 +594,7 @@ It is the definition of $h \cdot f$, applied at the point $g^{-1} \cdot x$. The 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ act on a finite set $X$ with $n \ge 2$ elements and kernel $K$.
 
 (a) Show that $g \cdot A = \lbrace g \cdot a : a \in A \rbrace$ defines an action of $G$ on the set of subsets of $X$ with $k$ elements, for each $k$ with $0 \le k \le n$.
@@ -608,7 +620,7 @@ Now let $g \in K_k$. For each $A \in \mathcal{A}$, $g \cdot x \in g \cdot A = A$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** For $n \ge 2$ let $\mu(n)$ be the smallest number of points on which the cyclic group $C_n$ acts faithfully.
 
 (a) Find $\mu(n)$ for $2 \le n \le 12$.
@@ -642,11 +654,11 @@ $$k = \sum_j \ell_j \ge \sum_j \sum_{q \in Q_j} q = q_1 + \dots + q_t . \qquad \
 
 **Techniques.** [[tech.tabulate-and-guess]].
 
-**Where else.** The least common multiple of cycle lengths is also the tool for the largest order of an element of $S_n$, and the order of a product of commuting elements is [[tech.compute-order-as-lcm]]. Tabulating small cases before a conjecture is also the method of [[x.grp.actions.orbit-stabiliser.16]], on groups with few conjugacy classes.
+**Where else.** The least common multiple of cycle lengths is also the tool for the largest order of an element of $S_n$, and the order of a product of two commuting elements whose cyclic subgroups meet only in $e$, such as two disjoint cycles or two elements of coprime orders, is the least common multiple of their orders ([[tech.compute-order-as-lcm]]); without that condition it can be smaller, as for $g$ and $g^{-1}$. Tabulating small cases before a conjecture is also the method of [[x.grp.actions.orbit-stabiliser.16]], on groups with few conjugacy classes.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions.15 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions.15 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 15.** Let $G$ act on $X$ and let $g, h \in G$. True or false? Give a proof or a witness for each.
 
 (a) $\mathrm{Fix}(g^{-1}) = \mathrm{Fix}(g)$.
@@ -691,7 +703,7 @@ where the second equivalence acts by $h^{-1}$ in one direction and by $h$ in the
 
 **[[tech.list-the-possible-kernels]]: the kernel is a normal subgroup, so a homomorphism out of a simple group is injective or trivial.** Used in Exercise 5(b), for a group of prime order, and in Exercise 11, for any simple group. Where else: [[grp.homs.simple-group]]; [[grp.sylow.simple-of-order-60]].
 
-**[[tech.compare-the-order-with-n-factorial]]: a non-trivial action on $n$ points of a group whose order does not divide $n!$ has a kernel other than $\lbrace e \rbrace$.** Used in Exercise 5(b). Where else: [[grp.actions.n-factorial]]; [[grp.actions.smallest-prime-index]]; [[grp.sylow.no-simple-below-60]].
+**[[tech.compare-the-order-with-n-factorial]]: a non-trivial action on $n$ points of a group whose order does not divide $n!$ has a kernel other than $\lbrace e \rbrace$.** Used in Exercise 5(b), and in Exercise 8, where it rules out a faithful action of $V_4$ or $D_4$ on fewer than $4$ points. Where else: [[grp.actions.n-factorial]]; [[grp.actions.smallest-prime-index]]; [[grp.sylow.no-simple-below-60]].
 
 **[[tech.average-over-the-group]]: sum over all elements of a finite group to make something invariant; shifting the index shows the invariance.** Used in Exercise 6, to build a polynomial fixed by the symmetries of a square. Where else: [[grp.extensions.maschke]].
 
@@ -709,7 +721,7 @@ Exercises 3, 4, 7, 10, 12 and 13 use none of these techniques. Each says so in i
 
 ## Connections
 
-- **What the lesson uses.** The definition of a group, of a homomorphism and its kernel ([[grp.homs.homomorphism]], [[grp.homs.kernel-normal]]), of a quotient group ([[grp.cosets.quotient-group]]), the first isomorphism theorem ([[grp.homs.first-isomorphism]]) for Proof A of the main theorem, and Lagrange's theorem ([[grp.cosets.lagrange]]) for the divisibility by $n!$. Proof B of normality and Proof B of the main theorem replace the theory of homomorphisms by direct computation with the two laws.
+- **What the lesson uses.** The definition of a group, of a homomorphism and its kernel ([[grp.homs.homomorphism]], [[grp.homs.kernel-normal]]), of a quotient group ([[grp.cosets.quotient-group]]), the first isomorphism theorem ([[grp.homs.first-isomorphism]]) for Proof A of the main theorem, and Lagrange's theorem ([[grp.cosets.lagrange]]) for the divisibility by $n!$. Proof B of normality and Proof B of the main theorem replace the theory of homomorphisms by direct computation with the two laws. The exercises also use the order of an element ([[grp.foundations.order-of-element]]), the order of a permutation read from its cycle type ([[grp.permutations.order-from-cycle-type]]), the centre ([[grp.cosets.centre]]), and the groups $V_4$ and $Q_8$ ([[grp.zoo.v4]], [[grp.zoo.q8]]).
 - **What uses it.** Everything in the cluster is stated for an action. The kernel and the faithful quotient are used in the n! theorem ([[grp.actions.n-factorial]]), which is the main theorem for the action on the cosets of a subgroup, whose kernel is the core ([[grp.cosets.core]], [[grp.actions.coset-action]]). The sets $\mathrm{Fix}(g)$ are counted in [[grp.actions.orbit-counting]] and, for $p$-groups, in [[grp.actions.fixed-point-congruence]].
 - **What it specialises to.** Cayley's theorem ([[grp.permutations.cayley]]) is the faithful case of the main theorem for left translation (Exercise 3(a)). The embedding of $G/Z(G)$ in a symmetric group comes from conjugation (Exercise 3(c)).
 - **What it is the same idea as.** The permutation representation of an action of $G$ on a vector space by linear maps is a linear representation; the two forms of an action correspond to the two forms of a module. No connection of this kind is developed in the library yet.
@@ -717,16 +729,40 @@ Exercises 3, 4, 7, 10, 12 and 13 use none of these techniques. Each says so in i
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs and solutions. No unit is marked `attacked` and no unit is disputed.
+**Attack, round 1.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution by hand and recomputed by its own script the counts of Exercises 2, 6, 9 and 14. The attacker ran on the same model as the writer, because the stronger model meant for attacks was unavailable, so this round is weaker evidence than an attack by a different model. It examined every unit, found no mathematical error in any statement, proof, witness or answer, and raised 11 objections: 2 gaps, 2 unclear, 7 nits. All 11 were accepted. None is open and no unit is disputed.
+
+**The objections, and what was done about each.**
+
+1. [[x.grp.actions.actions.06]], gap. The exercise lets the reader choose the polynomial, but the solution found the permutations fixing its own $f$ only, so a marker could not tell whether another valid polynomial gives another answer. Fixed: a paragraph now proves that every valid polynomial has the same stabiliser, by Lagrange's theorem (a subgroup of $S_4$ containing the group of order $8$ is that group or $S_4$). The script asserts that every subgroup of $S_4$ containing it is it or $S_4$.
+2. [[x.grp.actions.actions.04]], unclear. "Where else" said the failure in (a) is possible because the maps form only a monoid; in the witness they form a one-element group, and the real point is that the identity acts as an idempotent map that need not be $\mathrm{id}_X$. The comparison with the monoid false statement was also off. Fixed: "Where else" now says that the second law forces $\rho_e \rho_e = \rho_e$, that only $\mathrm{id}_X$ has this property in $\mathrm{Sym}(X)$ but not among all maps, and that part (b) is the injective case; and it states how the case differs from [[grp.actions.false-monoid-acts-by-permutations]].
+3. [[x.grp.actions.actions.14]], unclear. "Where else" could be read as saying that the order of any product of commuting elements is the least common multiple of their orders, which fails for $g$ and $g^{-1}$. Fixed: the sentence now gives the condition recorded for [[tech.compute-order-as-lcm]] (the cyclic subgroups meet only in $e$, as for disjoint cycles or coprime orders) and the example $g, g^{-1}$.
+4. [[grp.actions.false-kernel-is-some-stabiliser]], gap. The minimality paragraph went from "the stabilisers are not nested" to "two different stabilisers of order $2$" without the case analysis, and it cited two later units, [[grp.actions.orbit-stabiliser]] and [[grp.actions.stabilisers-conjugate]], that are not assumed. Fixed: the paragraph now proves that the kernel is a stabiliser exactly when one stabiliser lies inside all the others, excludes $\lbrace e \rbrace$ and the case of a single subgroup of order $2$ explicitly, and shows by a direct computation in the abelian group that $g \cdot x$ has the same stabiliser as $x$, so that neither later unit is needed. The script now also checks that $C_4$ has one subgroup of order $2$ and, by exhaustion, every action of $C_4$ on at most $5$ points.
+5. [[grp.actions.false-kernel-is-some-stabiliser]], unclear. "This group needs four points" could be read as saying that every witness needs four points. Fixed: a parenthesis gives $S_3$ on three points as a witness with fewer points; the script asserts its stabilisers and kernel.
+6. [[x.grp.actions.actions.11]], nit. The statement did not name the set that lines F and G call $X$. Fixed: "a set $X$ with $n$ elements".
+7. [[x.grp.actions.actions.08]], nit. The solution compares $|G|$ with $3!$, the move of [[tech.compare-the-order-with-n-factorial]], but did not tag it. Fixed: the tag is added, and the section "Techniques in this lesson" lists Exercise 8 under that technique. While there, the step was completed: $4$ and $8$ do not divide $1!$ or $2!$ either, as these divide $3!$.
+8. [[x.grp.actions.actions.01]], nit. The solution checks well-definedness in (b), and "Techniques in this lesson" says so, but the exercise did not tag [[tech.check-well-definedness]]. Fixed: the tag is added.
+9. [[grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act]], nit. The proof cites [[grp.actions.permutation-representation]] but its *Uses* line left it out. Fixed: added.
+10. [[grp.actions.eg-dihedral-on-vertices]], nit. "$X^G$ is empty" used symbols the example never introduced. Fixed: "no vertex is fixed by all of $D_n$".
+11. Front matter `assumes`, nit. Solutions used the order of an element, the order of a permutation from its cycle type, the centre and the group $Q_8$ without assuming them. Fixed: `assumes` is read as covering the exercises as well, and now lists [[grp.foundations.order-of-element]], [[grp.permutations.order-from-cycle-type]], [[grp.cosets.centre]], [[grp.zoo.q8]] and also [[grp.zoo.v4]], each with the exercise that uses it; the reason for [[grp.cosets.lagrange]] now names its new uses. The section "Connections" says the same.
+
+**Changed after the attack.** The text of nine units changed: [[grp.actions.false-kernel-is-some-stabiliser]], [[grp.actions.eg-dihedral-on-vertices]], [[grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act]] and Exercises 1, 4, 6, 8, 11 and 14; so did the front matter and the sections "Techniques in this lesson" and "Connections". Every unit is now marked `attacked`, but the changed text has not been re-examined by an attacker. A second attack follows, and the orchestrating session will update this line.
+
+**Attack, round 2.** On 4 December 2026 a second fresh attacker, given only this file, re-examined the nine units changed in round 1, re-derived every proof and solution in them by hand, and recomputed by its own script the table of Exercise 14, the dihedral counts, the stabilisers and kernel of $S_3$ on three points, and the order of the element in Exercise 11. It found all 11 fixes of round 1 present and correct, and raised 3 objections: 1 gap, 2 nits. All 3 were accepted. None is open and no unit is disputed.
+
+1. [[grp.actions.false-kernel-is-some-stabiliser]], gap. The minimality paragraph concluded from "not cyclic" that a group of order $4$ is the Klein four-group, which uses an unproved classification, and the next step used that this group is abelian. Fixed: the paragraph now proves what it needs directly: by Lagrange's theorem every element other than $e$ has order $2$, so every element is its own inverse and $gh = (gh)^{-1} = h^{-1} g^{-1} = hg$; the name Klein four-group is kept as a parenthesis citing [[grp.zoo.v4]], whose reason in `assumes` now mentions this use. The script asserts these facts for the witness.
+2. [[grp.actions.false-kernel-is-some-stabiliser]], nit. "A group of order $1$, $2$ or $3$ has only two subgroups" is wrong for order $1$. Fixed: "has no subgroups other than itself and $\lbrace e \rbrace$".
+3. [[x.grp.actions.actions.08]], nit. The definition allows the empty set, so $n = 0$ had to be excluded too, and the step for $C_6$ spoke of $S_4$ only. Fixed: the step for $V_4$ and $D_4$ now names $0!$, and the step for $C_6$ says that the orders of elements of $S_n$ for $n \le 4$ are among $1, 2, 3, 4$. The script now asserts both for every $n$ from $0$ to $4$.
+
+**Changed after round 2.** The text of two units changed: [[grp.actions.false-kernel-is-some-stabiliser]] and [[x.grp.actions.actions.08]]; so did the reason for [[grp.zoo.v4]] in the front matter. They have not been re-examined by an attacker.
 
 **Script.** `checks/actions.py` asserts the concrete claims of the units marked `script`:
 
 - the pair: the eight symmetries of the square as permutations, which keep and which swap the diagonals, that the effect on the diagonals is a homomorphism; for the turnings of the plane, the identity $R_t R_u = R_{t+u}$ (symbolically) and that $R_t$ is the identity at multiples of $2\pi$ and not at a few other values;
 - the dihedral example, for $3 \le n \le 9$: that $D_n$ gives $2n$ distinct permutations of the vertices, the fixed vertices of rotations and reflections in the odd and even cases, that no vertex is fixed by the whole group, and that $D_3$ is all of $S_3$;
 - the example of permuting variables: the worked instance, the second law for every pair of elements of $S_4$ on a test polynomial, and that the rule with $\sigma^{-1}$ fails it;
-- the witnesses of the five false statements (for the monoid, that it is closed under composition, satisfies both laws and contains a map that is not a bijection), and for the kernel and the stabilisers, the minimality claims by exhaustion: every action of $C_2$ and $C_3$ on at most $5$ points, and of $V_4$ on at most $3$ points, has its kernel among the stabilisers;
-- the answers to Exercises 2, 4, 5 (the arithmetic of (b) and the element orders of $S_4$ in (c)), 6, 7, 8 (including a search of $S_7$ showing that it has no subgroup isomorphic to $Q_8$), 9, 10, 14 (the formula for $\mu(n)$ against a search, for $2 \le n \le 40$) and 15 (exhaustively for the symmetric groups on at most four points).
+- the witnesses of the five false statements (for the monoid, that it is closed under composition, satisfies both laws and contains a map that is not a bijection), and for the kernel and the stabilisers, the witness $S_3$ on three points, that $C_4$ has one subgroup of order $2$, and the minimality claims by exhaustion: every action of $C_2$, $C_3$ and $C_4$ on at most $5$ points, and of $V_4$ on at most $3$ points, has its kernel among the stabilisers;
+- the answers to Exercises 2, 4, 5 (the arithmetic of (b) and the element orders of $S_4$ in (c)), 6 (including that every subgroup of $S_4$ containing the symmetries of the square is that group or $S_4$), 7, 8 (including a search of $S_7$ showing that it has no subgroup isomorphic to $Q_8$), 9, 10, 14 (the formula for $\mu(n)$ against a search, for $2 \le n \le 40$) and 15 (exhaustively for the symmetric groups on at most four points).
 
 It also checks instances only, which do not earn the mark `script`: Exercise 1 for $C_4$ acting on three points, and Exercise 13(b) for $S_4$ acting on its subsets of each size.
 
-The units marked `none` (the statements, the proofs, the example of matrices, and Exercises 1, 3, 11, 12 and 13) contain general arguments and no concrete claim that a script could assert, apart from the instances just listed.
+The units marked `attacked` alone (the statements, the proofs, the example of matrices, and Exercises 1, 3, 11, 12 and 13) contain general arguments and no concrete claim that a script could assert, apart from the instances just listed.

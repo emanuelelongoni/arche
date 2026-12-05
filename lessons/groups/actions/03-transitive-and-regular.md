@@ -62,7 +62,7 @@ connections:
     reason: The orbit equation is the partition of the set into orbits, with the size of each orbit written as the index of a stabiliser.
 checks:
   scripts: [checks/transitive_and_regular.py]
-  attack: {date: null, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 13, open: 0}
 ---
 
 # Transitive, free and regular actions, and the orbit equation
@@ -77,7 +77,7 @@ The reflections $s$ and $r^2 s$ are in the two diagonals; $rs$ and $r^3 s$ are i
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-rotations-and-four-group check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-rotations-and-four-group check=attacked,script -->
 **Two groups of order four on the corners of a square.**
 
 *Case 1: the four rotations.* Let $C_4 = \lbrace e, r, r^2, r^3 \rbrace$ act on the corners. The table says which rotation carries the corner of each row to the corner of each column.
@@ -89,7 +89,7 @@ The reflections $s$ and $r^2 s$ are in the two diagonals; $rs$ and $r^3 s$ are i
 | $3$ | $r^2$ | $r^3$ | $e$ | $r$ |
 | $4$ | $r$ | $r^2$ | $r^3$ | $e$ |
 
-*Case 2: the half turn and the two reflections in lines through midpoints of sides.* Let $V = \lbrace e, a, b, c \rbrace$ with $a = rs = (1\,2)(3\,4)$, $b = r^2 = (1\,3)(2\,4)$ and $c = r^3 s = (1\,4)(2\,3)$. These four form a group: each of $a, b, c$ is its own inverse, and the product of any two of them is the third (for instance $ab = (1\,2)(3\,4)(1\,3)(2\,4) = (1\,4)(2\,3) = c$). The same table for $V$:
+*Case 2: the half turn and the two reflections in lines through midpoints of sides.* Let $V = \lbrace e, a, b, c \rbrace$ with $a = rs = (1\,2)(3\,4)$, $b = r^2 = (1\,3)(2\,4)$ and $c = r^3 s = (1\,4)(2\,3)$. These four form a group: each of $a, b, c$ is its own inverse, and the product of any two distinct ones among them is the third (for instance $ab = (1\,2)(3\,4)(1\,3)(2\,4) = (1\,4)(2\,3) = c$). The same table for $V$:
 
 | from \ to | $1$ | $2$ | $3$ | $4$ |
 |---|---|---|---|---|
@@ -113,10 +113,10 @@ The first row is a bijection from the group to the corners: send $g$ to the corn
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.actions.transitive-action check=none -->
+<!-- unit: kind=definition id=grp.actions.transitive-action check=attacked -->
 **Definition (transitive action).** The action of $G$ on $X$ is *transitive* if $X$ is not empty and has a single orbit. Equivalently: $X$ is not empty and for all $x, y \in X$ there is $g \in G$ with $g \cdot x = y$; or again, $G \cdot x = X$ for some point $x$, and then for every point $x$. One also says that $G$ is transitive on $X$. This restates the definition in [[grp.actions.orbit]]; the three forms say the same thing because the orbits are the classes of the relation "$y = g \cdot x$ for some $g$" ([[grp.actions.orbits-partition]]).
 
-<!-- unit: kind=theorem id=grp.actions.transitive-orbit-stabiliser check=none -->
+<!-- unit: kind=theorem id=grp.actions.transitive-orbit-stabiliser check=attacked -->
 **Proposition (what orbit–stabiliser says for a transitive action).** Let $G$ act transitively on $X$.
 
 1. For every $x \in X$, $|X| = [G : G_x]$. If $G$ is finite, then $|X| \cdot |G_x| = |G|$; in particular $X$ is finite and $|X|$ divides $|G|$.
@@ -125,13 +125,13 @@ $$\lbrace G_y : y \in X \rbrace = \lbrace g G_x g^{-1} : g \in G \rbrace .$$
 So they form one conjugacy class of subgroups, and they all have the same order.
 3. If $X$ is finite, the orbit equation below has a single term: for any $x \in X$ it reads $|X| = [G : G_x]$, and there is no fixed point unless $X$ has exactly one point.
 
-<!-- unit: kind=definition id=grp.actions.free-action check=none -->
+<!-- unit: kind=definition id=grp.actions.free-action check=attacked -->
 **Definition (free action).** The action is *free* if every stabiliser is trivial: for all $x \in X$ and $g \in G$, $g \cdot x = x$ implies $g = e$. (A free action is also called *semiregular*.) Part 1 of [[grp.actions.regular-criteria]] gives the equivalent form: distinct elements of $G$ send each point to distinct points.
 
-<!-- unit: kind=definition id=grp.actions.regular-action check=none -->
+<!-- unit: kind=definition id=grp.actions.regular-action check=attacked -->
 **Definition (regular action).** The action is *regular* if it is transitive and free: there is a single orbit and every stabiliser is trivial. (A regular action is also called *simply transitive*, and a group of permutations acting regularly is a *regular permutation group*.)
 
-<!-- unit: kind=theorem id=grp.actions.regular-criteria check=none -->
+<!-- unit: kind=theorem id=grp.actions.regular-criteria check=attacked -->
 **Theorem (criteria for a regular action).** Let $G$ act on $X$. For $x \in X$ write $\omega_x : G \to X$ for the *orbit map* $g \mapsto g \cdot x$.
 
 1. The action is free if and only if, for every $x \in X$, distinct elements send $x$ to distinct points: $g \cdot x = h \cdot x$ implies $g = h$. That is, every orbit map is injective.
@@ -141,21 +141,21 @@ So they form one conjugacy class of subgroups, and they all have the same order.
    (c) the orbit map $\omega_x$ is a bijection from $G$ to $X$.
 3. Suppose $G$ is finite and the action is transitive. Then the action is regular if and only if $|G| = |X|$.
 
-Transitivity is used in 2 and 3: without it, (b) does not give (a), and $|G| = |X|$ does not give regularity ([[grp.actions.false-equal-sizes-means-regular]]). Finiteness is used in 3: Exercise 11 shows the count fails for infinite groups.
+Transitivity is used in 2 and 3. Without it, (b) does not give (a): $C_2 = \lbrace e, (1\,2) \rbrace$ acting on the set with elements $1, 2, 3$ has $G_1 = \lbrace e \rbrace$ but $G_3 = C_2$ (the witness of [[grp.actions.false-abelian-faithful-is-free]]). And $|G| = |X|$ does not give regularity ([[grp.actions.false-equal-sizes-means-regular]]). Finiteness is used in 3: Exercise 11 shows the count fails for infinite groups.
 
-<!-- unit: kind=definition id=grp.actions.orbit-representatives check=none -->
+<!-- unit: kind=definition id=grp.actions.orbit-representatives check=attacked -->
 **Definition (orbit representatives).** A *set of orbit representatives* is a subset $R \subseteq X$ that contains exactly one point of each orbit. A *set of representatives of the non-trivial orbits* is a subset $R' \subseteq X$ that contains exactly one point of each orbit with more than one point, and no other point.
 
 A point $x$ is a *fixed point* of the action when $G_x = G$, which is the same as $G \cdot x = \lbrace x \rbrace$: both say that $g \cdot x = x$ for every $g \in G$. As in [[grp.actions.fixed-points]], $X^G$ is the set of fixed points. Each fixed point is an orbit by itself, so a set of orbit representatives contains every fixed point; and for any $R'$, the set $X^G \cup R'$ is a set of orbit representatives. When there are infinitely many orbits, choosing one point from each may need the axiom of choice; every set of representatives in this lesson is written down explicitly.
 
-<!-- unit: kind=theorem id=grp.actions.orbit-equation check=none -->
+<!-- unit: kind=theorem id=grp.actions.orbit-equation check=attacked -->
 **Theorem (the orbit equation).** Let $G$ act on a finite set $X$ (the group $G$ may be infinite). Let $R$ be a set of orbit representatives and $R'$ a set of representatives of the non-trivial orbits. Then
 
 $$|X| = \sum_{x \in R} [G : G_x] = |X^G| + \sum_{x \in R'} [G : G_x] .$$
 
 Every index in the second sum is at least $2$. If $G$ is finite, every index in either sum divides $|G|$.
 
-<!-- unit: kind=theorem id=grp.actions.decomposition-into-transitive-actions check=none -->
+<!-- unit: kind=theorem id=grp.actions.decomposition-into-transitive-actions check=attacked -->
 **Proposition (every action is a disjoint union of transitive actions).** Let $G$ act on $X$.
 
 1. Each orbit $O$ is carried to itself: $g \cdot O = O$ for every $g \in G$, where $g \cdot O = \lbrace g \cdot y : y \in O \rbrace$.
@@ -165,12 +165,12 @@ Every index in the second sum is at least $2$. If $G$ is finite, every index in 
 
 So transitive actions are the building blocks: questions about an action can be asked orbit by orbit.
 
-<!-- unit: kind=theorem id=grp.actions.abelian-faithful-transitive-is-regular check=none -->
+<!-- unit: kind=theorem id=grp.actions.abelian-faithful-transitive-is-regular check=attacked -->
 **Theorem (a faithful transitive action of an abelian group is regular).** Let an abelian group $G$ act on $X$ transitively and faithfully. Then the action is regular. If $G$ is finite, $|X| = |G|$.
 
 All three hypotheses are needed: see [[grp.actions.false-faithful-transitive-is-regular]] (abelian dropped) and [[grp.actions.false-abelian-faithful-is-free]] (transitive dropped, and faithful dropped).
 
-<!-- unit: kind=theorem id=grp.actions.normal-subgroup-orbits-equal-size check=none -->
+<!-- unit: kind=theorem id=grp.actions.normal-subgroup-orbits-equal-size check=attacked -->
 **Theorem (the orbits of a normal subgroup).** Let $G$ act transitively on $X$, let $N \trianglelefteq G$, and let $N$ act on $X$ by the same rule. Then:
 
 1. For $g \in G$ and $x \in X$, $g \cdot (N \cdot x) = N \cdot (g \cdot x)$. So each $g \in G$ carries orbits of $N$ to orbits of $N$, and this is an action of $G$ on the set of orbits of $N$; it is transitive.
@@ -181,7 +181,7 @@ Normality is needed: [[grp.actions.false-subgroup-orbits-equal-size]]. Equal siz
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.actions.transitive-orbit-stabiliser.proof-one-orbit of=grp.actions.transitive-orbit-stabiliser check=none -->
+<!-- unit: kind=proof id=grp.actions.transitive-orbit-stabiliser.proof-one-orbit of=grp.actions.transitive-orbit-stabiliser check=attacked -->
 **Proof of the proposition on transitive actions.**
 
 *Idea.* A transitive action has one orbit, the whole of $X$, so the orbit–stabiliser theorem and the conjugacy of stabilisers along an orbit say everything at once.
@@ -194,10 +194,10 @@ Fix $x \in X$. By transitivity $G \cdot x = X$.
 
 *Statement 3.* $X$ is the only orbit, so $\lbrace x \rbrace$ is a set of orbit representatives and the first sum in [[grp.actions.orbit-equation]] has the single term $[G : G_x]$. A fixed point $y$ would form an orbit $\lbrace y \rbrace$; the only orbit is $X$, so this happens only when $X = \lbrace y \rbrace$. $\blacksquare$
 
-*Uses.* [[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbit-representatives]].
+*Uses.* [[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbit-representatives]], [[grp.actions.orbit-equation]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.regular-criteria.proof-conjugate-stabilisers of=grp.actions.regular-criteria check=none -->
+<!-- unit: kind=proof id=grp.actions.regular-criteria.proof-conjugate-stabilisers of=grp.actions.regular-criteria check=attacked -->
 **Proof A of the criteria: move the stabiliser round the orbit.**
 
 *Idea.* In a transitive action every stabiliser is a conjugate of $G_x$, so if one is trivial all are; and the count $|X| \cdot |G_x| = |G|$ says that $|G_x| = 1$ exactly when $|X| = |G|$.
@@ -215,7 +215,7 @@ If every stabiliser is trivial, $(\ast)$ turns $g \cdot x = h \cdot x$ into $h^{
 *Uses.* [[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]] and, through it, [[grp.actions.orbit-stabiliser]].
 *Packaging.* Direct; part 2 is a cycle of implications.
 
-<!-- unit: kind=proof id=grp.actions.regular-criteria.proof-orbit-map-is-a-bijection of=grp.actions.regular-criteria check=none -->
+<!-- unit: kind=proof id=grp.actions.regular-criteria.proof-orbit-map-is-a-bijection of=grp.actions.regular-criteria check=attacked -->
 **Proof B of the criteria: everything is in the orbit map.**
 
 *Idea.* The image of $\omega_x$ is the orbit of $x$ and its fibres are the left cosets of $G_x$. So $\omega_x$ is surjective exactly when the action is transitive and injective exactly when $G_x$ is trivial; for finite sets of the same size, surjective already means bijective.
@@ -233,9 +233,9 @@ $$\omega_x \text{ is injective} \iff G_x = \lbrace e \rbrace . \qquad (\dagger)$
 *Uses.* [[grp.actions.transporter-is-coset]] and the definition of an orbit; not [[grp.actions.stabilisers-conjugate]], not the orbit–stabiliser count and not Lagrange's theorem.
 *Packaging.* Direct: properties of one map.
 
-**Comparing the two proofs.** Both rest on the equivalence $g \cdot x = h \cdot x \iff h^{-1} g \in G_x$, so they are not independent, but they organise it round different objects. Proof A works on the acting side: it moves the stabiliser round the orbit by conjugation and compares orders through $|X| \cdot |G_x| = |G|$. It shows which subgroups occur as stabilisers. Proof B works with one map from $G$ to $X$ and never mentions conjugation; for part 3 it only compares sizes. It gives more: when the action is regular, $\omega_x$ is a bijection with $\omega_x(kg) = k \cdot \omega_x(g)$ for all $k, g \in G$, so the action on $X$ is the action of $G$ on itself by left multiplication, transported along $\omega_x$. That is the regular case of [[grp.actions.transitive-is-coset-action]], and it explains the prompt of the opening pair. Parts 1 and 2 of either proof hold for infinite groups; part 3 of either needs $G$ finite.
+**Comparing the two proofs.** Both rest on the equivalence $g \cdot x = h \cdot x \iff h^{-1} g \in G_x$, so they are not independent, but they organise it round different objects. Proof A works on the acting side: it moves the stabiliser round the orbit by conjugation and compares orders through $|X| \cdot |G_x| = |G|$. It uses that the stabilisers are the conjugates of one of them, so that triviality of one spreads to all. Proof B works with one map from $G$ to $X$ and never mentions conjugation; for part 3 it only compares sizes. It gives more: when the action is regular, $\omega_x$ is a bijection with $\omega_x(kg) = k \cdot \omega_x(g)$ for all $k, g \in G$, so the action on $X$ is the action of $G$ on itself by left multiplication, transported along $\omega_x$. That is the regular case of [[grp.actions.transitive-is-coset-action]], and it explains the prompt of the opening pair. Parts 1 and 2 of either proof hold for infinite groups; part 3 of either needs $G$ finite.
 
-<!-- unit: kind=proof id=grp.actions.orbit-equation.proof-sum-over-orbits of=grp.actions.orbit-equation check=none -->
+<!-- unit: kind=proof id=grp.actions.orbit-equation.proof-sum-over-orbits of=grp.actions.orbit-equation check=attacked -->
 **Proof of the orbit equation.**
 
 *Idea.* Add up the sizes of the orbits, naming each orbit by its representative; then put the orbits of size one, the fixed points, in a sum of their own.
@@ -253,7 +253,7 @@ and each index in the last sum is the size of an orbit with at least two points.
 *Uses.* [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].
 *Packaging.* Direct: one finite set, counted orbit by orbit.
 
-<!-- unit: kind=proof id=grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit of=grp.actions.decomposition-into-transitive-actions check=none -->
+<!-- unit: kind=proof id=grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit of=grp.actions.decomposition-into-transitive-actions check=attacked -->
 **Proof that every action is a disjoint union of transitive ones.**
 
 *Idea.* An element of $G$ moves a point only to places the point could already reach, so the action never leaves an orbit; inside an orbit any point reaches any other through the base point.
@@ -264,12 +264,12 @@ and each index in the last sum is the size of an orbit with at least two points.
 
 *Statement 3.* The orbits partition $X$ ([[grp.actions.orbits-partition]]), and by statement 1 each $g$ sends the orbit of $y$ into itself, so $g \cdot y$ is determined by the action on that orbit.
 
-*Statement 4.* Each $y$ in the union lies in exactly one $X_i$, so $g \cdot y$ is well defined, and the two axioms hold at $y$ because they hold for the action on that $X_i$. The orbit of $y$ is contained in its $X_i$, since that action keeps $y$ inside $X_i$, and it is all of $X_i$ because that action is transitive. $\blacksquare$
+*Statement 4.* Each $y$ in the union lies in exactly one $X_i$, so $g \cdot y$ is well defined, and it lies in that $X_i$. The first axiom holds at $y$ because it holds for the action on $X_i$. For the second, $h \cdot y$ lies in $X_i$, so $g \cdot (h \cdot y)$ is also computed by the action on $X_i$, and there it equals $(gh) \cdot y$. The orbit of $y$ is contained in its $X_i$, since that action keeps $y$ inside $X_i$, and it is all of $X_i$ because that action is transitive. $\blacksquare$
 
 *Uses.* [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.orbits-partition]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel of=grp.actions.abelian-faithful-transitive-is-regular check=none -->
+<!-- unit: kind=proof id=grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel of=grp.actions.abelian-faithful-transitive-is-regular check=attacked -->
 **Proof A of the abelian theorem: the stabiliser is the kernel.**
 
 *Idea.* In a transitive action the kernel is the intersection of the conjugates of one stabiliser. In an abelian group every subgroup equals its conjugates, so the kernel is the stabiliser itself, and faithfulness makes it trivial.
@@ -283,7 +283,7 @@ Since $G$ is abelian, $g k g^{-1} = k$ for all $g$ and $k$, so $g G_x g^{-1} = G
 *Uses.* [[grp.actions.kernel-is-intersection-of-stabilisers]], [[grp.actions.transitive-orbit-stabiliser]], [[grp.actions.regular-criteria]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move of=grp.actions.abelian-faithful-transitive-is-regular check=none -->
+<!-- unit: kind=proof id=grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move of=grp.actions.abelian-faithful-transitive-is-regular check=attacked -->
 **Proof B of the abelian theorem: an element fixing one point fixes them all.**
 
 *Idea.* If $g$ fixes $x$, and $h$ carries $x$ to $y$, then $g$ fixes $y$, because $g$ can be moved past $h$.
@@ -299,7 +299,7 @@ using the second axiom, then $gh = hg$, then the second axiom again, then $g \in
 
 **Comparing the two proofs.** They are one idea in two packagings: Proof B is Proof A written out for one element, since $g \cdot (h \cdot x) = h \cdot ((h^{-1} g h) \cdot x)$ is the computation behind $G_{h \cdot x} = h G_x h^{-1}$. The packagings show different generalisations. Proof A uses only that $G_x$ is normal: whenever a stabiliser of a transitive action is a normal subgroup, it is the kernel. So a faithful transitive action of any group in which every subgroup is normal, such as $Q_8$, is regular (Exercise 14; [[grp.cosets.dedekind-group]]). Proof B, as written, uses that $g$ commutes with every $h$, so it reaches only stabilisers inside the centre. The theorem appeared first as part (b) of [[x.grp.actions.orbit-stabiliser.15]], proved there in the manner of Proof A.
 
-<!-- unit: kind=proof id=grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit of=grp.actions.normal-subgroup-orbits-equal-size check=none -->
+<!-- unit: kind=proof id=grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit of=grp.actions.normal-subgroup-orbits-equal-size check=attacked -->
 **Proof A of the theorem on normal subgroups: translate an orbit.**
 
 *Idea.* Moving the whole orbit $N \cdot x$ by $g$ gives the orbit of $g \cdot x$ under $g N g^{-1}$, and that subgroup is $N$ again. A transitive group can move any point to any other, so it can move any orbit of $N$ onto any other.
@@ -317,7 +317,7 @@ So $g$ sends each orbit of $N$ onto an orbit of $N$. The rule $g \cdot (N \cdot 
 *Uses.* [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n of=grp.actions.normal-subgroup-orbits-equal-size check=none -->
+<!-- unit: kind=proof id=grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n of=grp.actions.normal-subgroup-orbits-equal-size check=attacked -->
 **Proof B of statements 2 and 3: compare the stabilisers in $N$.**
 
 *Idea.* Conjugation by $g$ is an automorphism of $N$ that carries the stabiliser in $N$ of $x$ to the stabiliser in $N$ of $g \cdot x$. An automorphism preserves indices, so the orbits of $N$ through $x$ and through $g \cdot x$ have the same size.
@@ -329,11 +329,11 @@ Let $c : N \to N$ be $n \mapsto g n g^{-1}$. It maps $N$ into $N$ by normality, 
 *Uses.* [[grp.actions.stabilisers-conjugate]], [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]].
 *Packaging.* Direct.
 
-**Comparing the two proofs.** Proof A works on the side acted on: it moves a whole orbit of $N$ and sees another orbit. Proof B works on the acting side: it moves a stabiliser in $N$ and sees another stabiliser. Proof A gives more, statement 1: the orbits of $N$ are permuted transitively by $G$, so they form a system of blocks for $G$ ([[grp.permutations.primitive-group]]). Proof B shows instead that the stabilisers in $N$ of the points form a single class under conjugation by $G$, though not under conjugation by $N$ alone. Proof B compares indices, so it needs no finiteness, which is why it uses an automorphism of $N$ and not a count. The two ideas are different: one moves points, the other moves subgroups.
+**Comparing the two proofs.** Proof A works on the side acted on: it moves a whole orbit of $N$ and sees another orbit. Proof B works on the acting side: it moves a stabiliser in $N$ and sees another stabiliser. Proof A gives more, statement 1: the orbits of $N$ are permuted transitively by $G$, so they form a system of blocks for $G$ ([[grp.permutations.primitive-group]]). Proof B shows instead that the stabilisers in $N$ of the points form a single class under conjugation by $G$, though not necessarily under conjugation by $N$ alone: for $D_4$ on the corners and its normal subgroup $N = \lbrace e, r^2, s, r^2 s \rbrace$, the stabilisers in $N$ of corners $1$ and $2$ are $\lbrace e, s \rbrace$ and $\lbrace e, r^2 s \rbrace$, which are not conjugate in $N$ because $N$ is abelian. Proof B compares indices, so it needs no finiteness, which is why it uses an automorphism of $N$ and not a count. The two ideas are different: one moves points, the other moves subgroups.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-six-questions-about-one-action check=script -->
+<!-- unit: kind=example id=grp.actions.eg-six-questions-about-one-action check=attacked,script -->
 **Example (six questions to put to an action).** Faced with an action, ask in turn: (1) what are the orbits; (2) what are the stabilisers, and which points are fixed; (3) what is the kernel; (4) what does orbit–stabiliser give; (5) what is the orbit equation; (6) how are the stabilisers related by conjugation. Usually only some of the answers carry information, and part of the skill is to see which. Keep two sides apart: orbits and fixed points are subsets of $X$, the side acted on; stabilisers and the kernel are subgroups of $G$, the acting side. When $X$ is $G$ itself, or a set built from $G$, the two sides are easily confused.
 
 Here are the six answers for $D_4$ acting on the corners of the square.
@@ -347,20 +347,20 @@ Here are the six answers for $D_4$ acting on the corners of the square.
 
 The answers to (2) and (3) together show that the action is faithful and transitive but not regular: each stabiliser has order $2$. In [[grp.actions.pair-rotations-and-four-group]] the subgroups $C_4$ and $V$ of $D_4$ act regularly on the same corners. Exercise 1 asks the first question for the other subgroups of $D_4$.
 
-<!-- unit: kind=example id=grp.actions.eg-left-regular-action check=script -->
+<!-- unit: kind=example id=grp.actions.eg-left-regular-action check=attacked,script -->
 **Example (a group acting on itself is regular).** Let $G$ act on the set $G$ by left multiplication, $g \cdot x = gx$. It is an action, since $ex = x$ and $(gh)x = g(hx)$. It is transitive: $y x^{-1}$ carries $x$ to $y$. It is free: $gx = x$ gives $g = e$ on multiplying by $x^{-1}$ on the right. So it is regular, and the orbit map at $e$ is the identity map of $G$. By Proof B of [[grp.actions.regular-criteria]], every regular action is this one in disguise. Its permutation representation sends $g$ to the permutation $x \mapsto gx$ of $G$; it is injective because the action is free, and that is Cayley's theorem ([[grp.permutations.cayley]]). For $S_3$ acting on its own six elements, each of the five elements other than $e$ acts as a permutation of the six-element set $S_3$ with no fixed point.
 
 Other regular actions: the $n$ rotations of a regular $n$-gon on its vertices, the two groups of the opening pair, and the translations of $\mathbb{R}^n$ on $\mathbb{R}^n$, where exactly one translation, by $y - x$, carries $x$ to $y$.
 
-<!-- unit: kind=example id=grp.actions.eg-free-not-transitive check=none -->
+<!-- unit: kind=example id=grp.actions.eg-free-not-transitive check=attacked -->
 **Example (a free action that is not transitive, and a set of representatives).** Let $\mathbb{Z}$ act on $\mathbb{R}$ by $n \cdot t = t + n$, as in [[grp.actions.eg-translations-of-the-line]]. If $t + n = t$ then $n = 0$, so the action is free. The orbit of $t$ is $t + \mathbb{Z}$, so $0$ and $\tfrac12$ lie in different orbits and the action is not transitive. The interval $[0, 1)$ is a set of orbit representatives: each real number $t$ is $\lfloor t \rfloor + (t - \lfloor t \rfloor)$ with $t - \lfloor t \rfloor \in [0, 1)$, so its orbit meets $[0, 1)$; and two points of $[0, 1)$ differ by less than $1$, so they differ by an integer only if they are equal. There are no fixed points, so $[0,1)$ is also a set of representatives of the non-trivial orbits. The orbit equation does not apply, since $\mathbb{R}$ is infinite.
 
-<!-- unit: kind=example id=grp.actions.eg-pairs-of-corners check=script -->
+<!-- unit: kind=example id=grp.actions.eg-pairs-of-corners check=attacked,script -->
 **Example (an orbit equation with fixed points).** $D_4$ acts on the six two-element sets of corners, $g$ sending the set with elements $i, j$ to the set with elements $g(i), g(j)$. There are two orbits: the four sides, with representative the set with elements $1, 2$, and the two diagonals, with representative the set with elements $1, 3$. The stabiliser of the side $\lbrace 1, 2 \rbrace$ is $\lbrace e, rs \rbrace$, since $rs = (1\,2)(3\,4)$ swaps $1$ and $2$ and no other non-identity symmetry keeps the pair; its index is $4$. The stabiliser of the diagonal $\lbrace 1, 3 \rbrace$ is $\lbrace e, r^2, s, r^2 s \rbrace$, of index $2$. There are no fixed points, and the orbit equation reads $6 = 0 + 4 + 2$.
 
 Now let only the subgroup $\langle r^2 \rangle = \lbrace e, r^2 \rbrace$ act. The half turn $r^2 = (1\,3)(2\,4)$ keeps each diagonal and swaps opposite sides: $\lbrace 1, 2 \rbrace$ with $\lbrace 3, 4 \rbrace$, and $\lbrace 2, 3 \rbrace$ with $\lbrace 1, 4 \rbrace$. So the two diagonals are fixed points, a set of representatives of the non-trivial orbits is the pair of sides $\lbrace 1, 2 \rbrace$, $\lbrace 2, 3 \rbrace$, each with trivial stabiliser, and the orbit equation reads $6 = 2 + 2 + 2$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-faithful-transitive-is-regular check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-faithful-transitive-is-regular check=attacked,script -->
 **False: "a faithful transitive action is regular."**
 
 *Why it is tempting.* It holds for abelian groups ([[grp.actions.abelian-faithful-transitive-is-regular]]), and every regular action is faithful and transitive, so it looks like a converse.
@@ -369,7 +369,7 @@ Now let only the subgroup $\langle r^2 \rangle = \lbrace e, r^2 \rbrace$ act. Th
 
 *Where the argument fails.* Proof A of the abelian theorem uses $g G_x g^{-1} = G_x$. Here the conjugates of $G_1$ are the three subgroups $\lbrace e, (2\,3) \rbrace$, $\lbrace e, (1\,3) \rbrace$, $\lbrace e, (1\,2) \rbrace$, whose intersection, the kernel, is trivial although each of them has order $2$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-abelian-faithful-is-free check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-abelian-faithful-is-free check=attacked,script -->
 **False: "a faithful action of an abelian group is free" (transitivity dropped).**
 
 *Why it is tempting.* It is the abelian theorem with one hypothesis fewer, and Proof B never seems to use transitivity in its displayed line.
@@ -380,25 +380,25 @@ Now let only the subgroup $\langle r^2 \rangle = \lbrace e, r^2 \rbrace$ act. Th
 
 *Faithfulness dropped.* $C_2$ acting on a set with one point is transitive, and the group is abelian, but the stabiliser of the point is $C_2$. Proof A fails at the last step: the kernel equals the stabiliser, but nothing makes it trivial.
 
-<!-- unit: kind=false-statement id=grp.actions.false-normal-subgroup-of-transitive-is-transitive check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-normal-subgroup-of-transitive-is-transitive check=attacked,script -->
 **False: "a non-trivial normal subgroup of a faithful transitive group is transitive."**
 
 *Why it is tempting.* By [[grp.actions.normal-subgroup-orbits-equal-size]] the orbits of a normal subgroup all have the same size and are permuted transitively, so there seems no room for more than one. And for a set of prime size it is true (Exercise 13).
 
 *Witness.* $C_4 = \langle r \rangle$ acting on the corners of the square, which is regular, hence faithful and transitive. Its subgroup $\langle r^2 \rangle = \lbrace e, (1\,3)(2\,4) \rbrace$ is normal, because $C_4$ is abelian, and it is not trivial. Its orbits are $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$.
 
-*Where the argument fails.* The theorem gives orbits of a common size $k$ with $mk = |X|$, where $m$ is the number of orbits. Nothing forces $m = 1$: here $k = m = 2$. The orbits of $N$ form blocks; in a primitive action the only blocks are single points and the whole set, and only then does the statement hold.
+*Where the argument fails.* The theorem gives orbits of a common size $k$ with $mk = |X|$, where $m$ is the number of orbits. Nothing forces $m = 1$: here $k = m = 2$. The orbits of $N$ form blocks. In a primitive action the only blocks are single points and the whole set, so the statement holds for every primitive action: an orbit of $N$ that is a single point would make every orbit a single point, so that $N$ would lie in the kernel, which is trivial. The statement can also hold for an action that is not primitive. For instance $A_5$ acting on itself by left multiplication is regular, hence faithful and transitive; its only normal subgroup other than $\lbrace e \rbrace$ is $A_5$ itself ([[grp.permutations.a5-simple]]), which is transitive; yet the left cosets $x H$ of a subgroup $H$ of order $2$ form $30$ blocks of size $2$, since $g$ carries $x H$ to $(gx) H$, so the action is not primitive.
 
-<!-- unit: kind=false-statement id=grp.actions.false-equal-sizes-means-regular check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-equal-sizes-means-regular check=attacked,script -->
 **False: "a faithful action of a finite group $G$ on a set $X$ with $|X| = |G|$ is regular."**
 
 *Why it is tempting.* Part 3 of [[grp.actions.regular-criteria]] says $|X| = |G|$ forces regularity, and faithfulness looks like a substitute for its hypothesis.
 
-*Witness.* The subgroup $H = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ of $S_4$, acting on the set with elements $1, 2, 3, 4$. It is faithful because its elements are distinct permutations of these points, and $|H| = 4 = |X|$. Its orbits are $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$, so it is not transitive, and $(3\,4)$ fixes $1$, so it is not free. No smaller group is a witness. A faithful action of a group of order $1$, $2$ or $3$ on a set of the same size makes the group a subgroup of $S_1$, $S_2$ or $S_3$ of that order, and these are $S_1$, $S_2$ and $A_3$, each transitive, so regular by part 3. For order $4$ with $G = C_4$, a generator acts as a permutation of four points of order $4$, which is a $4$-cycle, so again the action is transitive and regular. So a witness has order $4$ and is not cyclic: it is a copy of $V_4$, and the three subgroups of $S_4$ generated by two disjoint transpositions are the only ones.
+*Witness.* The subgroup $H = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ of $S_4$, acting on the set with elements $1, 2, 3, 4$. It is faithful because its elements are distinct permutations of these points, and $|H| = 4 = |X|$. Its orbits are $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$, so it is not transitive, and $(3\,4)$ fixes $1$, so it is not free. No smaller group is a witness. A faithful action of a group of order $1$, $2$ or $3$ on a set of the same size makes the group isomorphic to a subgroup of $S_1$, $S_2$ or $S_3$ of that order, and these are $S_1$, $S_2$ and $A_3$, each transitive, so regular by part 3. For order $4$ with $G = C_4$, a generator acts as a permutation of four points of order $4$, which is a $4$-cycle, so again the action is transitive and regular. So a witness has order $4$ and is not cyclic: it is a copy of $V_4$, and the three subgroups of $S_4$ generated by two disjoint transpositions are the only ones.
 
 *Where the argument fails.* Part 3 needs transitivity: its proof uses that $\omega_x$ is surjective. Here $\omega_1$ has image $\lbrace 1, 2 \rbrace$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-subgroup-orbits-equal-size check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-subgroup-orbits-equal-size check=attacked,script -->
 **False: "if $G$ acts transitively on $X$, the orbits of any subgroup all have the same size" (normality dropped).**
 
 *Why it is tempting.* The theorem on normal subgroups proves it with no visible use of normality in statement 2 beyond "$g$ carries an orbit to an orbit".
@@ -409,7 +409,7 @@ Now let only the subgroup $\langle r^2 \rangle = \lbrace e, r^2 \rbrace$ act. Th
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** $D_4$ acts on the corners of the square, labelled as above. For each subgroup below, list its orbits on the corners and say whether it acts transitively.
 
 (a) $\lbrace e, r^2 \rbrace$, the half turn.
@@ -440,7 +440,7 @@ In (a) to (d) the orbits have sizes dividing $|H|$, and a subgroup of order $1$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.02 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.02 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 2.** Supply the missing expression, and its reason, in this proof that an element of $G$ never carries a point out of its orbit.
 
 > Let $O = G \cdot x$, let $g \in G$ and let $y \in O$, say $y = h \cdot x$ with $h \in G$. Then $g \cdot y = g \cdot (h \cdot x) = \underline{\qquad}$, which lies in $O$. So $g \cdot O \subseteq O$.
@@ -462,7 +462,7 @@ For the reverse inclusion, apply what was proved to $g^{-1}$: for $y \in O$ the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.03 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.03 form=compute marking=rule level=2 check=attacked -->
 **Exercise 3.** The orthogonal group $O_2$ is the group of real $2 \times 2$ matrices $M$ with $M^{\mathsf T} M = I$. It acts on $\mathbb{R}^2$, written as columns, by $M \cdot v = Mv$.
 
 (a) Describe the orbits, and give a set of orbit representatives.
@@ -491,7 +491,7 @@ So the orbits are $\lbrace 0 \rbrace$ and the circles $S_\rho$. Each orbit conta
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.04 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.04 form=compute marking=rule level=2 check=attacked -->
 **Exercise 4.** The group $GL_2(\mathbb{R})$ of invertible real $2 \times 2$ matrices acts on $\mathbb{R}^2$ by $M \cdot v = Mv$.
 
 (a) Show that the action is not transitive, and find its orbits.
@@ -518,7 +518,7 @@ So the orbits are $\lbrace 0 \rbrace$ and the circles $S_\rho$. Each orbit conta
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.05 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.05 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 5.** True or false? Give a proof or a witness for each.
 
 (a) Whenever a group of order $55$ acts on a set with $39$ elements, some point is fixed by the whole group.
@@ -544,7 +544,7 @@ By [[grp.actions.orbit-equation]], the size of the set is the number of fixed po
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** Let $G$ act transitively on $X$. The lines below, put in the right order, prove that the action is regular if and only if, for all distinct $g, h \in G$ and all $x \in X$, $g \cdot x \ne h \cdot x$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** Then $g \cdot x = x = e \cdot x$, so $g$ and $e$ send $x$ to the same point; by hypothesis they are not distinct, that is $g = e$.
@@ -573,7 +573,7 @@ The transitivity of the action is used only in H: the equivalence of "free" with
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims to show that a free action of a finite group $G$ on a finite set $X$ has $|X| = |G|$. Exactly one step is wrong. Which, and why? What is true instead?
 
 > (1) Let $x \in X$.
@@ -599,7 +599,7 @@ From (4), $G \cdot x \subseteq X$ gives only $|X| \ge |G \cdot x|$. Equality nee
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.08 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.08 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Let $G$ be a finite group acting on a set $X$ with $|X| = |G|$. For each of the following, find an example, or show that none exists.
 
 (a) The action is free but not transitive.
@@ -625,7 +625,7 @@ So, when $|X| = |G|$, free, transitive and regular are the same; faithful is wea
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** $D_4$ acts on the $16$ subsets of the set of corners of the square (think of each subset as the corners painted black), $g$ sending a subset $B$ to $g(B) = \lbrace g(b) : b \in B \rbrace$. Find the fixed points, a set of representatives of the non-trivial orbits, the stabiliser of each representative, and the orbit equation.
 
 <details>
@@ -654,7 +654,7 @@ Each orbit size is $8$ divided by the order of the stabiliser, as [[grp.actions.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $H$ be a subgroup of a group $G$, and let $H$ act on the set $G$ by $h \cdot g = hg$.
 
 (a) Show that this is an action and that it is free.
@@ -681,7 +681,7 @@ As a by-product, the right cosets of $H$ partition $G$ and each has $|H|$ elemen
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.11 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.11 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 11.** True or false? Give a proof or a witness for each.
 
 (a) If a group $G$ acts transitively on a set $X$ and there is a bijection between $G$ and $X$, then the action is regular.
@@ -705,31 +705,31 @@ As a by-product, the right cosets of $H$ partition $G$ and each has $|H|$ elemen
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.12 form=compute marking=rule level=2 check=script -->
-**Exercise 12.** Let $G$ be the group of $24$ rotations of a cube ([[grp.actions.eg-cube-rotations]]). A *flag* is a pair $(v, E)$ with $v$ a vertex of the cube and $E$ an edge of the cube with $v$ as one of its ends. $G$ acts on the flags by $g \cdot (v, E) = (g(v), g(E))$. How many flags are there? Is the action transitive? Is it regular?
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.12 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 12.** Let $G$ be the group of $24$ rotations of a cube ([[grp.actions.eg-cube-rotations]]). A *vertex–edge pair* is a pair $(v, E)$ with $v$ a vertex of the cube and $E$ an edge of the cube with $v$ as one of its ends. $G$ acts on the vertex–edge pairs by $g \cdot (v, E) = (g(v), g(E))$. How many vertex–edge pairs are there? Is the action transitive? Is it regular?
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** There are $24$ flags, and the action is regular, so transitive.
+**Answer.** There are $24$ vertex–edge pairs, and the action is regular, so transitive.
 
-*Count.* Each of the $8$ vertices is an end of $3$ edges, so there are $8 \times 3 = 24$ flags.
+*Count.* Each of the $8$ vertices is an end of $3$ edges, so there are $8 \times 3 = 24$ vertex–edge pairs.
 
-*It is an action on flags.* A rotation in $G$ sends vertices to vertices and edges to edges, and if $v$ is an end of $E$ then $g(v)$ is an end of $g(E)$; so $g \cdot (v, E)$ is a flag. The two axioms hold in each coordinate.
+*It is an action on vertex–edge pairs.* A rotation in $G$ sends vertices to vertices and edges to edges, and if $v$ is an end of $E$ then $g(v)$ is an end of $g(E)$; so $g \cdot (v, E)$ is a vertex–edge pair. The two axioms hold in each coordinate.
 
-*Stabilisers.* Let $(v, E)$ be a flag, and let $g$ fix it. Then $g$ fixes $v$. By the cube example, the stabiliser of $v$ has three elements: the identity and the two rotations by a third of a turn about the long diagonal through $v$. Those two rotations permute the three edges at $v$ cyclically, each edge moving to another, because the three edges are spaced a third of a turn apart round that diagonal. So only the identity fixes $E$ as well, and the stabiliser of $(v, E)$ is trivial. The action is free.
+*Stabilisers.* Let $(v, E)$ be a vertex–edge pair, and let $g$ fix it. Then $g$ fixes $v$. By the cube example, the stabiliser of $v$ has three elements: the identity and the two rotations by a third of a turn about the long diagonal through $v$. Those two rotations permute the three edges at $v$ cyclically, each edge moving to another, because the three edges are spaced a third of a turn apart round that diagonal. So only the identity fixes $E$ as well, and the stabiliser of $(v, E)$ is trivial. The action is free.
 
-*Transitive.* By [[grp.actions.orbit-stabiliser]] the orbit of any flag has $24 / 1 = 24$ points, which is all the flags. So the action is transitive, and being free it is regular. Equivalently, $|G| = 24$ is the number of flags, and part 3 of [[grp.actions.regular-criteria]] applies once transitivity is known; here transitivity itself came from the count.
+*Transitive.* By [[grp.actions.orbit-stabiliser]] the orbit of any vertex–edge pair has $24 / 1 = 24$ points, which is all the vertex–edge pairs. So the action is transitive, and being free it is regular. Equivalently, $|G| = 24$ is the number of vertex–edge pairs, and part 3 of [[grp.actions.regular-criteria]] applies once transitivity is known; here transitivity itself came from the count.
 
-So a rotation of the cube is determined by where it sends one flag, and any flag can be sent to any other.
+So a rotation of the cube is determined by where it sends one vertex–edge pair, and any vertex–edge pair can be sent to any other.
 
 **Techniques.** [[tech.compare-sizes-to-force-equality]].
 
-**Where else.** The same squeeze proves that the rotations act transitively on vertices and on edges in [[grp.actions.eg-cube-rotations]]. Acting regularly on flags is the property that makes a solid regular; for the other Platonic solids, see the lesson on them in this cluster and [[grp.linear.finite-subgroups-of-so3]].
+**Where else.** The same squeeze proves that the rotations act transitively on vertices and on edges in [[grp.actions.eg-cube-rotations]]. The rotation group of each Platonic solid acts regularly on its vertex–edge pairs; for the other Platonic solids, see the lesson on them in this cluster and [[grp.linear.finite-subgroups-of-so3]]. With faces added, the full group of symmetries, reflections included, acts regularly on the triples (vertex, edge, face) with the vertex on the edge and the edge on the face; such a triple is what is usually called a *flag*. A polyhedron is usually called regular when its symmetry group is transitive on flags; the action on flags is then free automatically, since a symmetry that fixes a flag fixes a vertex, the midpoint of an edge, the centre of a face and the centre of the solid, four points not in one plane, and so is the identity.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Let $G$ act transitively on a set $X$ with $p$ elements, $p$ prime. Let $N \trianglelefteq G$, and suppose that some element of $N$ moves some point of $X$. Prove that $N$ acts transitively on $X$. Deduce that $p$ divides $|N|$ if $N$ is finite.
 
 <details>
@@ -747,7 +747,7 @@ So in a faithful transitive action on a set of prime size, every normal subgroup
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.14 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.14 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 14.** The quaternion group $Q_8$ has the eight elements $\pm 1, \pm i, \pm j, \pm k$, where $-1$ commutes with every element, $(-1)^2 = 1$, $i^2 = j^2 = k^2 = -1$, and $ij = k$, $ji = -k$.
 
 (a) Show that every subgroup of $Q_8$ other than $\lbrace 1 \rbrace$ contains $-1$.
@@ -763,7 +763,7 @@ So in a faithful transitive action on a set of prime size, every normal subgroup
 
 (c) Let $Q_8$ act faithfully on $X$. If every stabiliser were different from $\lbrace 1 \rbrace$, each would contain $-1$ by (a), and $-1$ would fix every point, against faithfulness. So some point $x$ has $G_x = \lbrace 1 \rbrace$, and by [[grp.actions.orbit-stabiliser]] its orbit has $8$ points. Hence $|X| \ge 8$. $\blacksquare$
 
-So although $Q_8$ is a subgroup of $S_8$ (by its action on itself), it is not isomorphic to a subgroup of $S_n$ for any $n < 8$.
+So although $Q_8$ is isomorphic to a subgroup of $S_8$ (by its action on itself), it is not isomorphic to a subgroup of $S_n$ for any $n < 8$.
 
 **Techniques.** None from the registry. The solution finds one element that lies in every non-trivial subgroup, so in every non-trivial stabiliser, and that element is in the kernel.
 
@@ -771,7 +771,7 @@ So although $Q_8$ is a subgroup of $S_8$ (by its action on itself), it is not is
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $G$ act on a set $X$ with at least two elements, and let $X^{(2)}$ be the set of ordered pairs $(y, z)$ of distinct points of $X$. Define $g \cdot (y, z) = (g \cdot y, g \cdot z)$.
 
 (a) Show that this is an action of $G$ on $X^{(2)}$.
@@ -808,7 +808,7 @@ using $c \in G_x$ and $b^{-1} \cdot x = y_2$. So $G$ is transitive on $X^{(2)}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.16 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.16 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Let $G$ act transitively on $X$, let $N$ be a subgroup of $G$ that acts regularly on $X$ by the same rule, and let $x \in X$.
 
 (a) Show that every $g \in G$ can be written in exactly one way as $g = nh$ with $n \in N$ and $h \in G_x$.
@@ -830,11 +830,11 @@ using $c \in G_x$ and $b^{-1} \cdot x = y_2$. So $G$ is transitive on $X^{(2)}$.
 
 **Techniques.** [[tech.restrict-the-action-to-a-subgroup]].
 
-**Where else.** Parts (a) and (b) say that $G$ is the internal semidirect product of $N$ by $G_x$ ([[grp.products.internal-semidirect-product]]); for $S_4$ this is $S_4 = V_4 \rtimes S_3$. Part (a) without normality is the factorisation through a transitive subgroup studied in the lesson on actions on cosets, after [[grp.actions.transitive-is-coset-action]]. Part (b) identifies $G$ with a subgroup of the holomorph of $N$ ([[grp.products.holomorph]]).
+**Where else.** Parts (a) and (b) say that $G$ is the internal semidirect product of $N$ by $G_x$ ([[grp.products.internal-semidirect-product]]); for $S_4$ this is $S_4 = V_4 \rtimes S_3$. Part (a) without normality is the factorisation through a transitive subgroup studied in the lesson on actions on cosets, after [[grp.actions.transitive-is-coset-action]]. If the action of $G$ is faithful, part (b) identifies $G$ with a subgroup of the holomorph of $N$ ([[grp.products.holomorph]]), through $nh \mapsto (n, \text{conjugation by } h)$. Faithfulness enters at one step: if $h \in G_x$ commutes with every element of $N$, then by (b) $h \cdot (n \cdot x) = n \cdot x$ for every $n$, so $h$ fixes every point and lies in the kernel; faithfulness gives $h = e$, so $G_x$ embeds in the automorphism group of $N$. In general it does so only for the image of $G$ in the group of permutations of $X$. Without faithfulness the identification of $G$ itself fails: $G = C_2 \times C_2$ acting on two points through its first factor, with $N = C_2 \times \lbrace e \rbrace$, satisfies the hypotheses, but $G$ has order $4$ and the holomorph of $C_2$ has order $2$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.17 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.transitive-and-regular.17 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Let $p < q$ be primes and let $G$ be a group of order $pq$.
 
 (a) For which positive whole numbers $n$ does $G$ have an action on a set of $n$ points with no fixed point?
@@ -874,7 +874,7 @@ So the answer is $n = pq - p - q$: by (a), every action of a group of order $pq$
 
 **[[tech.use-orbits-of-a-normal-subgroup-as-blocks]]: the orbits of a normal subgroup are permuted.** For a transitive group, the orbits of a normal subgroup are carried to one another, so they all have one size and form blocks. Used here in Proof A of [[grp.actions.normal-subgroup-orbits-equal-size]] and in Exercise 13 (a set of prime size has no blocks but points and the whole set). Where else: [[grp.permutations.primitive-group]]; [[grp.linear.iwasawa]]; [[grp.products.wreath-product]].
 
-**[[tech.compare-sizes-to-force-equality]]: prove half and let the count give the rest.** Used here in Proof B of [[grp.actions.regular-criteria]] (a surjection between finite sets of equal size is a bijection), in Exercise 8 (an orbit of $|G|$ points in a set of $|G|$ points), in Exercise 11(c) (a size that divides $p$ and is at least $2$) and in Exercise 12 (an orbit of $24$ flags among $24$). Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]]; [[x.grp.actions.orbit-stabiliser.03]].
+**[[tech.compare-sizes-to-force-equality]]: prove half and let the count give the rest.** Used here in Proof B of [[grp.actions.regular-criteria]] (a surjection between finite sets of equal size is a bijection), in Exercise 8 (an orbit of $|G|$ points in a set of $|G|$ points), in Exercise 11(c) (a size that divides $p$ and is at least $2$) and in Exercise 12 (an orbit of $24$ vertex–edge pairs among $24$). Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]]; [[x.grp.actions.orbit-stabiliser.03]].
 
 **[[tech.act-on-itself-by-translation]]: let the group, or a subgroup, act on its own elements by left multiplication.** The action is free and the orbits of a subgroup are its right cosets. Used here in [[grp.actions.eg-left-regular-action]] and Exercise 10. Where else: [[grp.permutations.cayley]]; [[grp.cosets.lagrange]]; [[grp.sylow.existence]].
 
@@ -897,7 +897,30 @@ No connection was looked for outside group theory.
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs or solutions. No unit is marked `attacked`, and no unit is disputed.
+**Attack, round 1.** On 4 December 2026 one attacker, running on the same model as the writer because the stronger attacker model was unavailable, worked from this file and the mathematics only. It re-derived every proof and every solution, and recomputed the concrete claims by hand and with sympy: the tables of the opening pair, the stabilisers and conjugations of the worked example, both orbit equations on pairs of corners, the transitive subgroups of $D_4$, the orbit equation on the $16$ subsets, the ordered pairs for $A_4$ and $D_4$, and the non-representable numbers of Exercise 17. It examined every unit. It raised 10 objections: 2 errors, 1 gap, 2 unclear, 5 nits. It found every statement, every proof and every stated answer correct; both errors were in commentary. All 10 were accepted and fixed. None is open and no unit is disputed.
+
+**The objections, and what was done about each.**
+
+1. [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]], error. "Where the argument fails" said that the statement holds only for primitive actions; primitivity is sufficient, not necessary. Fixed: the paragraph now proves that the statement holds for every primitive action, and gives an action that is not primitive for which it also holds, $A_5$ acting on itself by left multiplication, with $30$ blocks of size $2$. The script asserts that action, the simplicity of $A_5$ by normal closures, and the blocks.
+2. [[x.grp.actions.transitive-and-regular.16]], error. "Where else" said that part (b) identifies $G$ with a subgroup of the holomorph of $N$, which needs the action to be faithful. Fixed: the sentence now assumes faithfulness, says that in general only the image of $G$ in the group of permutations of $X$ is so identified, and gives the witness $C_2 \times C_2$ acting on two points through its first factor. The script asserts the witness.
+3. [[grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n]], unclear. The comparison of the two proofs said that the stabilisers in $N$ are not one class under conjugation by $N$, which read as "never". Fixed: "not necessarily", with the witness $N = \lbrace e, r^2, s, r^2 s \rbrace$ in $D_4$ on the corners; the script asserts it as an instance.
+4. [[x.grp.actions.transitive-and-regular.12]], unclear. The exercise called a pair (vertex, edge) a *flag*, while a flag of a polyhedron is usually a triple (vertex, edge, face), and "Where else" mixed the two. Fixed: the pairs are now called vertex–edge pairs throughout the exercise and in "Techniques in this lesson", and "Where else" says that the rotation group of each Platonic solid acts regularly on its vertex–edge pairs and that the full symmetry group acts regularly on flags, the usual definition of a regular polyhedron. The answer and the script are unchanged.
+5. [[grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit]], gap. Statement 4 did not say why the second axiom at $y$ is computed inside one $X_i$. Fixed: the proof now notes that $h \cdot y$ lies in $X_i$, so $g \cdot (h \cdot y)$ is computed by the action on $X_i$.
+6. [[grp.actions.regular-criteria]], nit. The remark after the statement cited one witness for two claims, and it covers only the second. Fixed: the remark now gives a witness for the first, $C_2 = \lbrace e, (1\,2) \rbrace$ on three points, with $G_1$ trivial and $G_3 = C_2$; the script asserts it as an instance.
+7. [[grp.actions.pair-rotations-and-four-group]], nit. "The product of any two of them is the third" fails for an element times itself. Fixed: "any two distinct ones".
+8. [[grp.actions.transitive-orbit-stabiliser.proof-one-orbit]], nit. Statement 3 cites the orbit equation and the *Uses* line omitted it. Fixed: added.
+9. [[grp.actions.regular-criteria.proof-orbit-map-is-a-bijection]] (the comparison of the two proofs), nit. "Proof A shows which subgroups occur as stabilisers" overstated what Proof A does. Fixed: it now says that Proof A uses that the stabilisers are the conjugates of one of them, so that triviality of one spreads to all.
+10. [[x.grp.actions.transitive-and-regular.14]], nit. "$Q_8$ is a subgroup of $S_8$" should be "isomorphic to a subgroup". Fixed, and the same wording was corrected in [[grp.actions.false-equal-sizes-means-regular]].
+
+**Changed after the attack.** The text of eleven units changed: [[grp.actions.pair-rotations-and-four-group]], [[grp.actions.regular-criteria]], [[grp.actions.transitive-orbit-stabiliser.proof-one-orbit]], [[grp.actions.regular-criteria.proof-orbit-map-is-a-bijection]], [[grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit]], [[grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n]], [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]], [[grp.actions.false-equal-sizes-means-regular]] and Exercises 12, 14 and 16; so did the section "Techniques in this lesson". The changed text was re-examined in round 2.
+
+**Attack, round 2.** On 4 December 2026 a second attacker, a fresh agent given this file, the round-1 objections and the list of changed units, worked from the mathematics only. It re-derived every changed unit and recomputed their concrete claims, by hand and with a script: the permutations $rs$, $r^2 s$, $r^3 s$; the normality of $\lbrace e, r^2, s, r^2 s \rbrace$ in $D_4$ and its stabilisers at corners $1$ and $2$; the blocks of $A_5$; the witness $C_2 \times C_2$; the counts of vertex–edge pairs and of flags; the labelling and conjugation of Exercise 16(c). It confirmed that all ten round-1 fixes do what this record says. It raised 3 objections, all nits. All 3 were accepted and fixed. None is open and no unit is disputed.
+
+1. The record of round 1 ("Changed after the attack"), nit. It said "ten units" and listed eleven. Fixed: "eleven".
+2. [[x.grp.actions.transitive-and-regular.12]], nit. "Where else" made regularity of the action on flags the definition of a regular polyhedron; the usual definition asks only for transitivity on flags, and freeness follows. Fixed: the sentence now states the definition with transitivity and gives the reason the action is then free (a symmetry fixing a flag fixes four points not in one plane).
+3. [[x.grp.actions.transitive-and-regular.16]], nit. "Where else" did not show where faithfulness is used in embedding $G$ in the holomorph of $N$. Fixed: it now names the map and shows that an element of $G_x$ centralising $N$ fixes every point by (b), so faithfulness makes it $e$. The script is unchanged; the new step is argued in the text.
+
+**Changed in round 2.** The text of two units changed: Exercises 12 and 16 (both in "Where else"), and this record. The script did not change.
 
 **Script.** `checks/transitive_and_regular.py` asserts the concrete claims of every unit marked `script`:
 
@@ -905,7 +928,7 @@ No connection was looked for outside group theory.
 - the worked example on $D_4$ and the corners (orbit, stabilisers of all four corners, kernel, the count, the conjugation $r G_1 r^{-1} = G_2$);
 - the example of $S_3$ acting on itself (regular; no non-identity element has a fixed point);
 - the example on pairs of corners (both orbit equations, with the stabilisers);
-- the witnesses of the five false statements, and the claims of minimality: every faithful transitive action of a group of order less than $6$ is regular (checked over all transitive subgroups of $S_n$ of order less than $6$, $n \le 5$), and the subgroups of $S_n$ of order $n$ that are not regular, for $n \le 4$, are exactly the three generated by two disjoint transpositions;
-- the answers to Exercises 1, 5, 7, 8 (the witness of part (c)), 9, 12 (the cube in coordinates), 14, 15(d), 16(c) and 17 (for all pairs of primes $p < q$ below $30$, and the remark on $A_4$).
+- the witnesses of the five false statements, and the claims of minimality: every faithful transitive action of a group of order less than $6$ is regular (checked over all transitive subgroups of $S_n$ of order less than $6$, $n \le 5$), and the subgroups of $S_n$ of order $n$ that are not regular, for $n \le 4$, are exactly the three generated by two disjoint transpositions; and, for the false statement on normal subgroups, that $A_5$ acting on itself is regular, that the normal closure of each of its elements other than $e$ is all of $A_5$, and that the left cosets of a subgroup of order $2$ form $30$ blocks of size $2$;
+- the answers to Exercises 1, 5, 7, 8 (the witness of part (c)), 9, 12 (the cube in coordinates), 14, 15(d), 16 (part (c), and the witness $C_2 \times C_2$ in "Where else") and 17 (for all pairs of primes $p < q$ below $30$, and the remark on $A_4$).
 
-It also asserts instances only, which do not earn the mark `script`: for Exercises 3 and 4, the symbolic identities that the matrices given are orthogonal or invertible, send $e_1$ (or $\rho e_1$) to the given vector, multiply like complex numbers, and have the stated stabilisers; for Exercise 8(a) and (b), that every subgroup of $S_n$ of order $n$, $n \le 4$, is free exactly when it is transitive; for Exercise 10, the orbits of $\lbrace e, (1\,2) \rbrace$ acting on $S_3$; for Exercise 11, the witness of (b), the bijections of (a) on a finite range, and (c) for the subgroups of order $p$ of $S_p$, $p = 2, 3, 5$; for Exercise 13, the case of $D_5$ on five points. The infinite parts of Exercises 3, 4 and 11(a) are argued in the text only.
+It also asserts instances only, which do not earn the mark `script`: for Exercises 3 and 4, the symbolic identities that the matrices given are orthogonal or invertible, send $e_1$ (or $\rho e_1$) to the given vector, multiply like complex numbers, and have the stated stabilisers; for Exercise 8(a) and (b), that every subgroup of $S_n$ of order $n$, $n \le 4$, is free exactly when it is transitive; for Exercise 10, the orbits of $\lbrace e, (1\,2) \rbrace$ acting on $S_3$; for Exercise 11, the witness of (b), the bijections of (a) on a finite range, and (c) for the subgroups of order $p$ of $S_p$, $p = 2, 3, 5$; for Exercise 13, the case of $D_5$ on five points; for the remark after [[grp.actions.regular-criteria]], its witness on three points; for the comparison after Proof B of [[grp.actions.normal-subgroup-orbits-equal-size]], the witness in $D_4$. The infinite parts of Exercises 3, 4 and 11(a) are argued in the text only.

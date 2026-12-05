@@ -184,8 +184,19 @@ def kernel_is_a_stabiliser(images, k):
     return ker in stab
 
 
-# every action of C_2 and of C_3 on 1..5 points, and of V_4 on 1..3 points, has its kernel among the stabilisers
-for m in (2, 3):
+# a larger group with fewer points: S_3 on three points; its stabilisers are its three subgroups of order 2
+S3stabs = [frozenset(g for g in S3 if g[i] == i) for i in range(3)]
+assert len(set(S3stabs)) == 3 and all(len(st) == 2 for st in S3stabs)
+assert not any(a < b for a in S3stabs for b in S3stabs)
+assert frozenset.intersection(*S3stabs) == frozenset({ident(3)}) and not kernel_is_a_stabiliser(sorted(S3), 3)
+# C_4 has exactly one subgroup of order 2
+C4p = generate([cyc(4, (0, 1, 2, 3))])
+assert len([q for q in C4p if order(q) == 2]) == 1
+# the witness V is not cyclic: every element other than e has order 2, and it is abelian
+assert all(order(g) == 2 for g in V if g != e4)
+assert all(compose(g, h) == compose(h, g) for g in V for h in V)
+# every action of C_2, C_3 and C_4 on 1..5 points, and of V_4 on 1..3 points, has its kernel among the stabilisers
+for m in (2, 3, 4):
     for k in range(1, 6):
         for p in permutations(range(k)):
             if m % order(p) == 0:
@@ -267,6 +278,8 @@ orbit6 = {act_poly(p, f6) for p in S4}
 assert orbit6 == {sympy.expand(x[0] * x[1] + x[2] * x[3]), f6, sympy.expand(x[0] * x[3] + x[1] * x[2])}
 # the sum of the images of x1 x3 over the eight elements is four times f6
 assert sympy.expand(sum(act_poly(p, x[0] * x[2]) for p in H6) - 4 * f6) == 0
+# every subgroup of S_4 containing H6 is H6 or S_4, so every valid polynomial has stabiliser H6
+assert all(len(generate(list(H6) + [p])) == 24 for p in S4 - H6)
 done("x.grp.actions.actions.06")
 
 # --- x.grp.actions.actions.07 -------------------------------------------------------
@@ -278,10 +291,10 @@ done("x.grp.actions.actions.07")
 
 # --- x.grp.actions.actions.08 -------------------------------------------------------
 S7 = list(permutations(range(7)))
-orders_in = {k: {order(p) for p in permutations(range(k))} for k in range(1, 7)}
-assert 6 not in orders_in[4] and 6 in orders_in[5]
+orders_in = {k: {order(p) for p in permutations(range(k))} for k in range(0, 7)}
+assert all(orders_in[k] <= {1, 2, 3, 4} for k in range(0, 5)) and 6 in orders_in[5]
 assert order(cyc(5, (0, 1, 2), (3, 4))) == 6
-assert factorial(3) % 4 != 0 and factorial(3) % 8 != 0
+assert all(factorial(k) % 4 != 0 and factorial(k) % 8 != 0 for k in range(0, 4))
 assert len(generate([cyc(4, (0, 1)), cyc(4, (2, 3))])) == 4      # V_4 on four points
 # Q_8 has no faithful action on seven points: no a, b in S_7 with a of order 4, a^2 = b^2, b a b^-1 = a^-1, b not in <a>
 order4 = [p for p in S7 if order(p) == 4]

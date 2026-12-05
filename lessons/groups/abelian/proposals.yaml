@@ -10,8 +10,16 @@ techniques:
     move: In an abelian group, x -> x^n is a homomorphism; look at its kernel A[n] and its image A^n, whose sizes multiply to the order of the group.
     instances: [grp.abelian.power-and-torsion-subgroups.proof-power-map, grp.abelian.coprime-splitting.proof-count-kernel-and-image]
     near: []
+  - id: tech.translate-the-sum
+    name: Translate a sum over the group
+    move: Multiply a sum over a finite group (or over its dual) by one value of a character; this permutes the terms, so a sum unchanged by a factor other than 1 is 0.
+    instances: [grp.abelian.orthogonality-relations.proof-translate-the-sum, x.grp.abelian.characters.03, x.grp.abelian.characters.15]
+    near: [tech.fibres-are-cosets]
 cross_cluster_proofs: []
 cross_links:
+  - from: grp.abelian.character-extension
+    to: grp.abelian.homomorphisms-into-divisible-extend
+    reason: "Proof A of character extension is the finite case with target the non-zero complex numbers; lesson 11 can cite it and the lemma grp.abelian.roots-of-roots-of-unity."
   - from: grp.abelian.subgroup-and-quotient-types
     to: grp.abelian.subgroups-and-quotients-match
     reason: "Exercise x.grp.abelian.finite-structure.13 derives the matching of subgroups and quotients from the types, without characters; lesson 08 can cite it as a second proof by a different idea." 
@@ -23,3 +31,4 @@ notes:
   - "Lesson 06 (finite-structure) adds instances of tech.study-the-nth-power-map: grp.abelian.size-of-killed-subgroup.proof-count-in-each-factor, grp.abelian.type-of-p-group-unique.proof-count-killed-elements, grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers, grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers, x.grp.abelian.finite-structure.10, x.grp.abelian.finite-structure.11, x.grp.abelian.finite-structure.12."
   - "Lesson 07 (invariant-factors) adds instances of tech.study-the-nth-power-map: grp.abelian.invariant-factors.proof-split-off-the-exponent, grp.abelian.generators-and-invariant-factors.proof-through-the-p-torsion, grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors."
   - "grp.abelian.lift-cosets-mod-exponent-element (lesson 07) generalises part 2 of grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order (lesson 05) to all finite abelian groups; x.grp.abelian.p-groups.14 and grp.abelian.invariant-factors.proof-split-off-the-exponent reach the same splitting by different routes."
+  - "Lesson 08 (characters) adds instances of tech.study-the-nth-power-map: grp.abelian.dual-group.proof-count-killed-characters, x.grp.abelian.characters.08, x.grp.abelian.characters.14, x.grp.abelian.characters.15."

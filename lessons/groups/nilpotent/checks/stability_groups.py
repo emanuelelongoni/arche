@@ -438,7 +438,7 @@ for p in (2, 3):
     cent, homs, inn = check_central(Cp2, auts)
     assert len(cent) == len(auts) == gl_order(2, p) and len(homs) == p ** 4
 cent, homs, inn = check_central(S3, AUT_S3)
-assert cent == [identity(6)]
+assert cent == [identity(6)] and len(AUT_S3) == 6 and set(AUT_S3) == inn
 done("grp.nilpotent.central-automorphisms (instances Q_8, D_4, C_2 x C_2, C_3 x C_3, S_3 only)")
 done("grp.nilpotent.eg-central-automorphisms-of-small-groups")
 
@@ -463,6 +463,9 @@ assert len(moved) == 3  # tau permutes the three non-trivial cosets in a 3-cycle
 # kernel of Aut(Q_8) -> Aut(Q_8 / Phi) is Inn(Q_8), of order 4; the image is all of GL_2(F_2), of order 6
 ker = [a for a in AUT_Q8 if all(frozenset(a[g] for g in c) == c for c in cosets_q8)]
 assert set(ker) == {inner(Q8, g) for g in range(8)} and len(ker) == 4 and len(AUT_Q8) // len(ker) == 6
+swap = next(a for a in AUT_Q8 if a[I] == J and a[J] == I)
+moved = [c for c in cosets_q8 if frozenset(swap[g] for g in c) != c]
+assert len(moved) == 2  # the swap of i and j acts on the three non-trivial cosets as a transposition
 done("grp.nilpotent.eg-q8-on-its-frattini-quotient")
 done("grp.nilpotent.false-trivial-on-centre-coprime")
 
@@ -502,6 +505,9 @@ assert len(auts) == 168
 line = frozenset([0, E3.i((1, 0, 0))])
 pres = [a for a in auts if frozenset(a[x] for x in line) == line]
 assert len(pres) == 24 and map_group_class(E3, pres) is None
+quot = {frozenset(E3.m(g, z) for z in line) for g in range(8)}
+images = {tuple(sorted((min(c), min(frozenset(a[g] for g in c))) for c in quot)) for a in pres}
+assert len(images) == 6  # the action on C_2^3 / <e_1> gives all of GL_2(F_2)
 done("grp.nilpotent.false-series-preserving-is-nilpotent")
 
 # --- grp.nilpotent.false-stability-group-abelian ---------------------------------------------------------

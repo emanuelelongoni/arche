@@ -260,6 +260,8 @@ assert mmul(mmul(minv(Pu), A), Pu) == M(1, 0, 0, 2)
 for Pm in [Pu, M(0, 1, 1, 0), M(2, 1, 5, 3), M(1, 2, 3, 4)]:
     B = mconj(Pm, A)
     assert det(B) == det(A) and B[0][0] + B[1][1] == A[0][0] + A[1][1]
+# an upper triangular matrix conjugate to a lower triangular one (as in Exercise 17(b))
+assert mconj(M(0, 1, 1, 0), M(1, 1, 0, 1)) == M(1, 0, 1, 1)
 done("grp.cosets.eg-similar-matrices")
 
 # --- grp.cosets.eg-conjugate-subgroups-s3-d4 --------------------------------------
@@ -434,6 +436,12 @@ for n in (5, 6):
 for G, H in idx2:
     assert 2 * len(H) == len(G)
     gout = next(g for g in G if g not in H)
+    # left and right cosets are H and G \ H, and every conjugate of H is H
+    assert all(conj_set(g, H) == H for g in G)
+    for g in G:
+        gH = frozenset(mul(g, k) for k in H)
+        Hg = frozenset(mul(k, g) for k in H)
+        assert gH == Hg == (H if g in H else G - H)
     for hh in H:
         C = frozenset(g for g in G if mul(g, hh) == mul(hh, g))
         HC = frozenset(mul(k, cc) for k in H for cc in C)

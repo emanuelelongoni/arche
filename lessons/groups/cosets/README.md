@@ -30,7 +30,7 @@ The route follows `lessons/blueprint/grp.cosets.yaml` (written "as far as writte
 | `04-product-of-subgroups.md` | 19 | 15 | 0 | none |
 | `05-poincare.md` | 16 | 19 | 0 | none |
 | `06-dedekind-law.md` | 14 | 25 | 0 | none |
-| `07-conjugation.md` | 19 | 0 | 0 | none (not yet attacked) |
+| `07-conjugation.md` | 19 | 37 | 0 | none |
 | `08-normal-subgroups.md` | 21 | 21 | 0 | none |
 
 ## Second run (5 December 2026)

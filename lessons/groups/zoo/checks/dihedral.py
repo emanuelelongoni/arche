@@ -177,6 +177,25 @@ for n in (5, 6):
         assert mul(aff(n, -1, c), mul(rot(n), aff(n, -1, c))) == rot(n, -1)
         # x fixed iff 2x = c
         assert [x for x in range(n) if aff(n, -1, c)[x] == x] == [x for x in range(n) if (2 * x - c) % n == 0]
+# the axis of x -> c - x passes through the centre and the point at clockwise angle pi c / n
+for n in (5, 6):
+    V = [(sin(2 * pi * k / n), cos(2 * pi * k / n)) for k in range(n)]
+    for c in range(n):
+        ax = (sin(pi * c / n), cos(pi * c / n))
+        for x in range(n):
+            dot = V[x][0] * ax[0] + V[x][1] * ax[1]
+            img = (2 * dot * ax[0] - V[x][0], 2 * dot * ax[1] - V[x][1])   # reflection in the line R ax
+            y = (c - x) % n
+            assert abs(img[0] - V[y][0]) < 1e-9 and abs(img[1] - V[y][1]) < 1e-9
+        for c2 in range(n):   # composite of the reflections in axes at angles pi c / n, pi c' / n turns v_x to v_{x + c - c'}
+            ax2 = (sin(pi * c2 / n), cos(pi * c2 / n))
+            for x in range(n):
+                d1 = V[x][0] * ax2[0] + V[x][1] * ax2[1]
+                p1 = (2 * d1 * ax2[0] - V[x][0], 2 * d1 * ax2[1] - V[x][1])
+                d2 = p1[0] * ax[0] + p1[1] * ax[1]
+                p2 = (2 * d2 * ax[0] - p1[0], 2 * d2 * ax[1] - p1[1])
+                y = (x + c - c2) % n
+                assert abs(p2[0] - V[y][0]) < 1e-9 and abs(p2[1] - V[y][1]) < 1e-9
 done("grp.zoo.pair-pentagon-and-hexagon")
 
 # --- grp.zoo.dn-order, grp.zoo.dn-vertex-labelling (instances, n = 3..12) -------------
@@ -214,6 +233,10 @@ for n in range(3, 13):
     assert transp[-1] == ((n // 2, n // 2 + 2) if n % 2 == 0 else ((n + 1) // 2, (n + 3) // 2))
     assert cyc(transp, n, base=1) == refl(n)
     assert len(transp) == (n // 2 - 1 if n % 2 == 0 else (n - 1) // 2)
+    assert transp == [(j, n + 2 - j) for j in range(2, n + 1) if 2 * j < n + 2]   # 2 <= j < n/2 + 1
+    small = {3: [(2, 3)], 4: [(2, 4)], 5: [(2, 5), (3, 4)], 6: [(2, 6), (3, 5)]}
+    if n in small:
+        assert transp == small[n] and cyc(small[n], n, base=1) == refl(n)
     fixed = [x + 1 for x in range(n) if refl(n)[x] == x]
     assert fixed == ([1, n // 2 + 1] if n % 2 == 0 else [1])
     # homomorphism property of the labelling formulas
@@ -264,7 +287,44 @@ for n, R in ((1, I2), (2, ((-1, 0), (0, -1))), (4, ((0, 1), (-1, 0)))):
     if n == 2:
         assert set(M) == {I2, R, S, mmul(S, R)} and all(mmul(x, x) == I2 for x in M)
         assert all(mmul(x, y) == mmul(y, x) for x in M for y in M)
-done("grp.zoo.dn-normal-form (instances n = 3..12; matrices for n = 1, 2, 4)")
+    assert all(x[0][1] == x[1][0] for x in M[n:])               # S R^k symmetric (exact)
+# part 5 in floating point, n = 1..12: S R^k is the displayed symmetric matrix of determinant -1,
+# the reflection in the line through 0 and u_k; u_k points at the fixed vertex or exchanged edge midpoint
+def fclose(A, B):
+    return all(abs(A[i][j] - B[i][j]) < 1e-9 for i in range(2) for j in range(2))
+
+
+def fapply(A, v):
+    return (A[0][0] * v[0] + A[0][1] * v[1], A[1][0] * v[0] + A[1][1] * v[1])
+
+
+for n in range(1, 13):
+    c, s_ = cos(2 * pi / n), sin(2 * pi / n)
+    Rf = ((c, s_), (-s_, c))
+    Rk = I2
+    for k in range(n):
+        th = 2 * pi * k / n
+        assert fclose(Rk, ((cos(th), sin(th)), (-sin(th), cos(th))))
+        M_ = mmul(S, Rk)
+        assert fclose(M_, ((-cos(th), -sin(th)), (-sin(th), cos(th))))
+        assert abs(M_[0][1] - M_[1][0]) < 1e-12 and abs(det(M_) + 1) < 1e-9 and abs(det(Rk) - 1) < 1e-9
+        u, w = (-sin(th / 2), cos(th / 2)), (cos(th / 2), sin(th / 2))
+        Mu, Mw = fapply(M_, u), fapply(M_, w)
+        assert abs(Mu[0] - u[0]) < 1e-9 and abs(Mu[1] - u[1]) < 1e-9
+        assert abs(Mw[0] + w[0]) < 1e-9 and abs(Mw[1] + w[1]) < 1e-9
+        if n >= 3:
+            V = [(sin(2 * pi * j / n), cos(2 * pi * j / n)) for j in range(n)]
+            pts = [V[x] for x in range(n) if (2 * x + k) % n == 0]
+            pts += [((V[x][0] + V[(x + 1) % n][0]) / 2, (V[x][1] + V[(x + 1) % n][1]) / 2)
+                    for x in range(n) if (2 * x + k + 1) % n == 0]
+            assert pts and all(abs(u[0] * q[1] - u[1] * q[0]) < 1e-9 for q in pts)   # on the axis
+        Rk = mmul(Rk, Rf)
+    for i in range(n):   # axes of sigma rho^i, sigma rho^j meet at pi (j - i)/n; product turns through 2 pi (j - i)/n
+        for j in range(n):
+            ui, uj = (-sin(pi * i / n), cos(pi * i / n)), (-sin(pi * j / n), cos(pi * j / n))
+            cosang = ui[0] * uj[0] + ui[1] * uj[1]
+            assert abs(abs(cosang) - abs(cos(pi * (j - i) / n))) < 1e-9
+done("grp.zoo.dn-normal-form (instances n = 3..12; matrices exact for n = 1, 2, 4 and in floating point for n = 1..12)")
 done("grp.zoo.eg-d1-and-d2 (the matrix groups only)")
 assert len({aff(2, e_, b) for e_ in (1, -1) for b in range(2)}) == 2
 assert len({aff(1, e_, b) for e_ in (1, -1) for b in range(1)}) == 1
@@ -290,8 +350,8 @@ for n in range(1, 9):
             assert nf == G                                                 # part 1
             iii = ORD5[r] == n and s not in cyc_r
             assert (len(G) == 2 * n) == iii                                # part 3
-            if n >= 3 and ORD5[r] == n and s != E5:
-                assert iii                                                 # part 4
+            if n >= 3 and ORD5[r] == n:
+                assert iii and s != E5                                     # part 4 (s != e follows)
             # the map sigma^a rho^k -> s^a r^k respects the multiplication rule
             for a, b in product((0, 1), repeat=2):
                 for k, l in product(range(n), repeat=2):
@@ -391,6 +451,9 @@ for n in range(3, 13):
     R = ((cos(2 * th), sin(2 * th)), (-sin(2 * th), cos(2 * th)))
     lhs, rhs = mmul(Tinv, mmul(S, T)), mmul(S, R)
     assert all(abs(lhs[i][j] - rhs[i][j]) < 1e-9 for i in range(2) for j in range(2))
+    assert fclose(mmul(T, T), R) and fclose(mmul(S, mmul(T, S)), Tinv)
+    Rinv = ((cos(2 * th), -sin(2 * th)), (sin(2 * th), cos(2 * th)))
+    assert fclose(mmul(T, mmul(S, Tinv)), mmul(S, Rinv))      # conjugation by theta gives sigma rho^-1
 done("grp.zoo.dn-axis-convention (n = 3..12)")
 
 # --- examples ----------------------------------------------------------------------------
@@ -401,7 +464,7 @@ listed = [ident(5), rho5, cyc([(1, 3, 5, 2, 4)], 5, 1), cyc([(1, 4, 2, 5, 3)], 5
           cyc([(1, 2), (3, 5)], 5, 1)]
 assert listed == [power(rho5, k) for k in range(5)] + [mul(sig5, power(rho5, k)) for k in range(5)]
 assert [[x + 1 for x in range(5) if p[x] == x] for p in listed[5:]] == [[1], [3], [5], [2], [4]]
-assert mul(sig5, rho5)[0] == 4 and mul(sig5, mul(rho5, sig5)) == power(rho5, 4)
+assert mul(sig5, rho5)[0] == 4 and mul(sig5, mul(rho5, sig5)) == power(rho5, 4) == cyc([(1, 5, 4, 3, 2)], 5, 1)
 assert len(generate([rho5, sig5], 5)) == 10 and factorial(5) == 120
 done("grp.zoo.eg-pentagon-as-permutations")
 
@@ -418,6 +481,10 @@ assert generate([refl(6, 0), refl(6, 3)], 6) == {rot(6, 0), rot(6, 3), refl(6, 0
 pairs = [(i, j) for i in range(6) for j in range(i + 1, 6)]
 gen_pairs = [(i, j) for i, j in pairs if len(generate([refl(6, i), refl(6, j)], 6)) == 12]
 assert len(pairs) == 15 and len(gen_pairs) == 6 and all((j - i) % 6 in (1, 5) for i, j in gen_pairs)
+u6 = [(-sin(pi * k / 6), cos(pi * k / 6)) for k in range(6)]   # axis directions u_k of sigma rho^k, n = 6
+assert abs(u6[0][0] * u6[1][0] + u6[0][1] * u6[1][1] - cos(pi / 6)) < 1e-12        # 30 degrees apart
+assert abs(u6[0][0] * u6[3][0] + u6[0][1] * u6[3][1]) < 1e-12                       # perpendicular
+assert order(rot(6, 3)) == 2
 done("grp.zoo.eg-hexagon-two-reflections")
 
 # --- false statements ---------------------------------------------------------------------
@@ -548,6 +615,11 @@ for m_ in range(2, 7):
     assert al[0] == 0 and al[m_] == m_ and be[0] == 1 and be[1] == 0 and be[m_] == (m_ + 1) % n and be[(m_ + 1) % n] == m_
     assert be == mul(r, al) and al == mul(inv(r), be)
     assert generate([r, al], n) == generate([r, be], n) == set(dn(n))
+    V = [(sin(2 * pi * k / n), cos(2 * pi * k / n)) for k in range(n)]
+    mids = [((V[x][0] + V[(x + 1) % n][0]) / 2, (V[x][1] + V[(x + 1) % n][1]) / 2) for x in range(n)]
+    assert all(abs(mids[x][0] - mids[y][0]) + abs(mids[x][1] - mids[y][1]) > 1e-6 for x in range(n) for y in range(x))
+    assert all(abs(q[0]) + abs(q[1]) > 1e-6 for q in mids)  # no edge is a diameter
+    assert [x for x in range(n) if al[x] == x] == [0, m_] and (be[0], be[1]) == (1, 0)
     assert mul(al, mul(r, al)) == inv(r) and mul(be, mul(r, be)) == inv(r)
 done("x.grp.zoo.dihedral-groups.06 (instances m = 2..6)")
 

@@ -170,6 +170,22 @@ assert all(len({x % 3 for x in c}) == 1 for c in mod3)          # each class is 
 assert {0, 3, -3} <= next(c for c in mod3 if 0 in c)
 S3_classes = conj_classes(S3)
 assert S3_classes == {frozenset([e3]), frozenset([t12, t13, t23]), frozenset([c123, c132])}
+conj3 = lambda g, x: compose(compose(g, x), S3.inv[g])
+assert all(conj3(g, e3) == e3 for g in S3.elements)
+# the conjugates of (1 2) and of (1 2 3), g by g, as listed in the pair
+assert {g for g in S3.elements if conj3(g, t12) == t12} == {e3, t12}
+assert {g for g in S3.elements if conj3(g, t12) == t23} == {t13, c123}
+assert {g for g in S3.elements if conj3(g, t12) == t13} == {t23, c132}
+assert {g for g in S3.elements if conj3(g, c123) == c123} == {e3, c123, c132}
+assert {g for g in S3.elements if conj3(g, c123) == c132} == {t12, t13, t23}
+assert conj3(t12, c123) == c132
+# the same two sets for (1 3), (2 3) and (1 3 2)
+assert {conj3(g, t13) for g in S3.elements} == {conj3(g, t23) for g in S3.elements} == {t12, t13, t23}
+assert {conj3(g, c132) for g in S3.elements} == {c123, c132}
+# the relabelling rule, observed: g x g^-1 is x with g applied to the entries of its cycle
+for g in S3.elements:
+    for c in ([1, 2], [1, 3], [2, 3], [1, 2, 3], [1, 3, 2]):
+        assert conj3(g, cyc(3, c)) == cyc(3, [g[i - 1] for i in c])
 
 
 def cycle_type(p):
@@ -462,7 +478,13 @@ assert compose(r3, s) == cyc(4, [1, 4], [2, 3])
 Q8_classes = conj_classes(Q8)
 assert Q8_classes == {frozenset([ONE]), frozenset([neg(ONE)]), frozenset([I, neg(I)]), frozenset([J, neg(J)]),
                       frozenset([K, neg(K)])}
-order_classes = lambda G: classes_of(G.elements, lambda x, y: G.order_of(x) == G.order_of(y))
+# the products of Q_8 that the solution of (a) uses, from its multiplication table (grp.zoo.q8)
+assert qmul(I, I) == qmul(J, J) == qmul(K, K) == qmul(qmul(I, J), K) == neg(ONE)
+assert qmul(J, I) == neg(K) and qmul(K, J) == neg(I) and qmul(K, I) == J and qmul(I, J) == K
+assert Q8.inv[J] == neg(J) and all(qmul(neg(ONE), x) == qmul(x, neg(ONE)) for x in Q8.elements)
+assert qmul(qmul(J, I), Q8.inv[J]) == neg(I)
+assert all(qmul(qmul(g, I), Q8.inv[g]) == (I if g in (ONE, neg(ONE), I, neg(I)) else neg(I)) for g in Q8.elements)
+order_classes =lambda G: classes_of(G.elements, lambda x, y: G.order_of(x) == G.order_of(y))
 assert order_classes(D4) == {frozenset([D4.e]), frozenset([r, r3]),
                              frozenset([r2, s, compose(r, s), compose(r2, s), compose(r3, s)])}
 assert order_classes(Q8) == {frozenset([ONE]), frozenset([neg(ONE)]), frozenset([I, neg(I), J, neg(J), K, neg(K)])}

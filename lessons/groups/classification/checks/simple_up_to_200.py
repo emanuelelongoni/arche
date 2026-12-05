@@ -7,7 +7,7 @@ Sympy composes permutations left to right; nothing below depends on the order of
 since only sets of conjugates, orders of elements and orders of subgroups are compared.
 Each block names the unit whose claims it asserts and prints one line when it passes.
 """
-from math import factorial
+from math import factorial, gcd
 from itertools import combinations
 
 from sympy import divisors, factorint
@@ -146,6 +146,18 @@ M = mobius(lambda x: INF if x == INF else (2 * x) % 7)
 W = mobius(lambda x: 0 if x == INF else (INF if x == 0 else (-inv7(x)) % 7))
 PSL27 = PermutationGroup([T, M, W])
 
+
+def mobius_of_matrix(a, b, c, d):
+    """The permutation x -> (ax + b)/(cx + d) of the projective line over F_7 (7 stands for infinity)."""
+    def f(x):
+        if x == INF:
+            return INF if c % 7 == 0 else (a * inv7(c)) % 7
+        den = (c * x + d) % 7
+        if den == 0:
+            return INF
+        return ((a * x + b) * inv7(den)) % 7
+    return mobius(f)
+
 # F_8 = F_2[x]/(x^3 + x + 1), elements 0..7 as bit patterns.
 def f8_mul(a, b):
     r = 0
@@ -184,9 +196,6 @@ def check_pair():
     kernel = [g for g in E if all(frozenset(g ** -1 * h * g for h in P) == P for P in S3)]
     assert len(kernel) == 3, unit
     assert all(g.array_form[:4] == [0, 1, 2, 3] for g in kernel), unit  # it acts only on the C_3 points
-    # A group of order 84 with its Sylow 7-subgroup: C_7 x A_4 has n_7 = 1.
-    H = direct_product_on_disjoint_points(CyclicGroup(7), AlternatingGroup(4))
-    assert H.order() == 84 and len(sylows(H, 7)) == 1, unit
     done(unit)
 
 
@@ -196,7 +205,10 @@ def check_filters_arithmetic():
     unit = "grp.classification.simple-order-filters"
     # Part 4 with k <= 4: k!/2 is 1, 3, 12.
     assert [factorial(k) // 2 for k in (2, 3, 4)] == [1, 3, 12], unit
-    done(unit, "(instances only: the values k!/2 used in the proofs)")
+    # Without "non-abelian": C_5 has one Sylow 5-subgroup and 1!/2 is not an integer; A_2 is trivial.
+    assert len(sylows(CyclicGroup(5), 5)) == 1 and factorial(1) % 2 == 1, unit
+    assert AlternatingGroup(2).order() == 1 and CyclicGroup(2).order() == 2, unit
+    done(unit, "(instances only: the values k!/2 used in the proofs; the witnesses C_5 and C_2)")
 
 
 def check_sieve_table():
@@ -299,7 +311,19 @@ def check_168_example():
     assert allowed(168, 3) == [1, 4, 7, 28] and survivors_t4(168, 3) == [7, 28], unit
     assert allowed(168, 2) == [1, 3, 7, 21] and survivors_t4(168, 2) == [7, 21], unit
     assert 8 * 6 == 48, unit
+    # The realisation: SL_2(F_7) acts on the projective line with kernel {I, -I}, the three maps come from
+    # matrices of determinant 1, and they generate the whole image, of order 168.
+    SL = [(a, b, c, d) for a in range(7) for b in range(7) for c in range(7) for d in range(7)
+          if (a * d - b * c) % 7 == 1]
+    assert len(SL) == 336, unit
+    image = {mobius_of_matrix(*m) for m in SL}
+    kernel = [m for m in SL if mobius_of_matrix(*m).is_Identity]
+    assert sorted(kernel) == [(1, 0, 0, 1), (6, 0, 0, 6)], unit
+    assert len(image) == 168, unit
+    for m, g in (((1, 1, 0, 1), T), ((4, 0, 0, 2), M), ((0, 6, 1, 0), W)):
+        assert (m[0] * m[3] - m[1] * m[2]) % 7 == 1 and mobius_of_matrix(*m) == g, unit
     E = elements(PSL27)
+    assert set(E) == image, unit
     assert len(sylows(PSL27, 7, E)) == 8, unit
     assert len(sylows(PSL27, 3, E)) == 28, unit
     assert len(sylows(PSL27, 2, E)) == 21, unit
@@ -412,6 +436,10 @@ def check_exercises():
         counts[ct] = counts.get(ct, 0) + 1
     assert counts[(5,)] == 24 and counts[(3,)] == 20 and counts[(2, 2)] == 15, unit
     assert [len(sylows(A5, p, EA)) for p in (5, 3, 2)] == [6, 10, 5], unit
+    # the Sylow 2-subgroups of A_5 are exactly the five V_i: e and the double transpositions fixing i
+    V = [frozenset(g for g in EA if g.is_Identity or (g.order() == 2 and g(i) == i)) for i in range(5)]
+    assert all(len(Vi) == 4 for Vi in V) and len(set(V)) == 5, unit
+    assert sylows(A5, 2, EA) == set(V), unit
     # the image of G acting on its six Sylow 5-subgroups: 60 even permutations, index 6 in A_6
     S5l = list(S5)
     image = set()
@@ -493,6 +521,13 @@ def check_exercises():
     assert 36 * 6 == 216 and 252 - 216 == 36 and 7 * 8 > 35, unit
     assert [d for d in divisors(252) if d % 9 == 0 and d >= 27] == [36, 63, 126, 252], unit
     assert all((factorial(252 // d) // 2) % 252 != 0 for d in (63, 126)), unit
+    # 240: eight generators of a cyclic group of order 15; the bare count of elements of prime order
+    assert sum(1 for j in range(1, 16) if gcd(j, 15) == 1) == 8 and 16 * 8 == 128, unit
+    assert 40 * 2 + 16 * 4 == 144 < 240, unit
+    # 252: the bare count leaves room for a Sylow 3-subgroup and a Sylow 2-subgroup
+    assert 252 - 36 * 6 == 36 and 9 + 4 - 1 == 12 <= 36, unit
+    # beyond 260: the orders from 261 to 360 that pass, among them 280 (Exercise 6) and 360 (A_6)
+    assert [n for n in range(261, 361) if passes(n)] == [264, 280, 288, 315, 336, 351, 360], unit
     done(unit, "(instances: the survivors from 201 to 260 and the arithmetic of both arguments)")
 
 

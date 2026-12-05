@@ -15,7 +15,7 @@ assumes:
   - id: grp.sylow.counting
     reason: Every list of possible numbers of Sylow subgroups (the values allowed for n_p) comes from it, in the definition of the four tests and in every proof and solution that counts Sylow subgroups.
   - id: grp.sylow.conjugacy
-    reason: Part 5 of the theorem on filters uses that conjugation is transitive on the Sylow p-subgroups; so do the pair (order 72), Exercise 10 (all subgroups of order 3 are conjugate) and Exercise 12 (order 240).
+    reason: Part 5 of the theorem on filters uses that conjugation is transitive on the Sylow p-subgroups; so do the pair (order 72), Exercise 7 (every Sylow 2-subgroup of A_5 is conjugate to the one fixing 5), Exercise 10 (all subgroups of order 3 are conjugate) and Exercise 12 (order 240).
   - id: grp.sylow.normal-iff-unique
     reason: Part 3 of the theorem on filters, the pair (order 84) and every solution that ends with a single Sylow subgroup use that it is normal.
   - id: grp.sylow.containment
@@ -34,6 +34,8 @@ assumes:
     reason: Part 4 of the theorem on filters, both proofs on order 120 and Exercise 5 let a group act on the left cosets of a subgroup.
   - id: grp.actions.n-factorial
     reason: Part 4 of the theorem on filters is its case of a simple group, sharpened to A_k.
+  - id: grp.actions.transitive-is-coset-action
+    reason: The remark after the proof of the theorem on filters uses it to say that the action on the Sylow p-subgroups is the action on the cosets of a normaliser, so that part 5 and the argument of the pair are one idea.
   - id: grp.actions.orbit-stabiliser
     reason: Part 5 of the theorem on filters reads n_p as the index of a normaliser; the example of order 144 uses the sizes of orbits of P on the Sylow 3-subgroups; Exercise 10 uses the stabilisers in N_G(P).
   - id: grp.actions.fixed-point-congruence
@@ -73,7 +75,7 @@ assumes:
   - id: grp.classification.order-30
     reason: Exercise 9 uses that a group of order 30 has a normal cyclic subgroup of order 15.
   - id: grp.classification.order-12-normal-sylow
-    reason: Exercise 9 uses that a group of order 12 has a normal Sylow subgroup, the only one of its order.
+    reason: Exercise 9 uses that a group of order 12 has a normal Sylow subgroup, the only one of its order; the witness of the false statement that unforced orders carry simple groups cites it for the fact that no group of order 12 is simple.
   - id: grp.sylow.eg-order-56-both-ways
     reason: The false statement on the filters cites it for the fact that no group of order 56 is simple.
 techniques:
@@ -120,16 +122,16 @@ connections:
     reason: The four tests look at one prime at a time and pass order 56; the count of elements plays two primes against each other and removes it.
 checks:
   scripts: [checks/simple_up_to_200.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 20, open: 0, note: "one round: round 1 read the whole lesson, 20 objections (1 error, 1 gap, 3 unclear, 15 nits), all resolved; the changes made in round 1 were not attacked again"}
 ---
 
 # The simple groups of order at most 200
 
-Throughout, a group is *simple* when it is not $\lbrace e \rbrace$ and its only normal subgroups are $\lbrace e \rbrace$ and itself ([[grp.homs.simple-group]]). An abelian simple group has prime order, since in an abelian group every subgroup is normal and a group of composite order $n$ has a subgroup of order a prime $p \mid n$ with $p < n$ ([[grp.actions.cauchy]]); and the cyclic groups $C_p$ are simple by Lagrange's theorem. So the question is about non-abelian simple groups. For a prime $p$ dividing $|G|$, $n_p$ or $n_p(G)$ is the number of Sylow $p$-subgroups of $G$ and $\mathrm{Syl}_p(G)$ is the set of them. If $|G| = n = p^a m$ with $p \nmid m$, the Sylow theorems ([[grp.sylow.counting]]) say that $n_p$ divides $m$ and $n_p \equiv 1 \pmod p$; a divisor $d$ of $m$ with $d \equiv 1 \pmod p$ is called a value *allowed for $n_p$*. The earlier lessons of this cluster built groups; this one shows that groups of most orders cannot be simple, and finds the orders up to $200$ that can.
+All groups in this lesson are finite. A group is *simple* when it is not $\lbrace e \rbrace$ and its only normal subgroups are $\lbrace e \rbrace$ and itself ([[grp.homs.simple-group]]). An abelian simple group has prime order, since in an abelian group every subgroup is normal and a group of composite order $n$ has a subgroup of order a prime $p \mid n$ with $p < n$ ([[grp.actions.cauchy]]); and the cyclic groups $C_p$ are simple by Lagrange's theorem. So the question is about non-abelian simple groups. For a prime $p$ dividing $|G|$, $n_p$ or $n_p(G)$ is the number of Sylow $p$-subgroups of $G$ and $\mathrm{Syl}_p(G)$ is the set of them. If $|G| = n = p^a m$ with $p \nmid m$, the Sylow theorems ([[grp.sylow.counting]]) say that $n_p$ divides $m$ and $n_p \equiv 1 \pmod p$; a divisor $d$ of $m$ with $d \equiv 1 \pmod p$ is called a value *allowed for $n_p$*. The earlier lessons of this cluster built groups; this one shows that groups of most orders cannot be simple, and finds the orders up to $200$ that can.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.classification.pair-order-84-and-order-72 check=none -->
+<!-- unit: kind=pair id=grp.classification.pair-order-84-and-order-72 check=attacked -->
 **Two orders, two normal subgroups.**
 
 *Case 1: order 84.* Let $G$ have order $84 = 2^2 \cdot 3 \cdot 7$. The number $n_7$ divides $12$ and is $1$ modulo $7$. The divisors of $12$ are $1, 2, 3, 4, 6, 12$, which are $1, 2, 3, 4, 6, 5$ modulo $7$; only $1$ qualifies. So $G$ has exactly one Sylow $7$-subgroup $P$. Every conjugate $g P g^{-1}$ is again a subgroup of order $7$, hence a Sylow $7$-subgroup, hence $P$. So $P$ is normal, and it has order $7$: it is neither $\lbrace e \rbrace$ nor $G$.
@@ -143,13 +145,13 @@ Throughout, a group is *simple* when it is not $\lbrace e \rbrace$ and its only 
 
 In both cases $G$ acts by conjugation on its Sylow $p$-subgroups, for $p = 7$ and for $p = 3$. If there is only one, the action is on a single point and tells nothing, but the one Sylow subgroup is itself normal. If there are $k > 1$, the action is a non-trivial homomorphism to the symmetric group on $k$ points, and its kernel is a normal subgroup other than $G$; it is not $\lbrace e \rbrace$ as soon as $|G|$ does not divide $k!$.
 
-So a simple group of order $n$ must have $n_p > 1$ for every prime $p$ dividing $n$, and $n$ must divide $n_p!$ for every such $p$. The lesson sharpens $n_p!$ to $n_p!/2$, adds two more tests, and runs all of them over every order up to $200$. Only seven orders from $60$ to $200$ survive, and five of them fall to further arguments.
+So a non-abelian simple group of order $n$ must have $n_p > 1$ for every prime $p$ dividing $n$, and $n$ must divide $n_p!$ for every such $p$. (For an abelian simple group $C_p$ both fail: $n_p = 1$, and $p$ does not divide $1!$.) The lesson sharpens $n_p!$ to $n_p!/2$, adds two more tests, and runs all of them over every order up to $200$. Only seven orders from $60$ to $200$ survive, and five of them fall to further arguments.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.classification.order-sieve check=none -->
+<!-- unit: kind=definition id=grp.classification.order-sieve check=attacked -->
 **Definition (the four tests).** Let $n > 1$ be an integer. Say that $n$
 
 - *fails T1* if $n$ is a power of a prime;
@@ -159,7 +161,7 @@ So a simple group of order $n$ must have $n_p > 1$ for every prime $p$ dividing 
 
 Say that $n$ *passes the sieve* if it fails none of the four. Each test depends only on the integer $n$, so all four can be run by machine over a range of orders; `checks/simple_up_to_200.py` does this.
 
-<!-- unit: kind=theorem id=grp.classification.simple-order-filters check=none -->
+<!-- unit: kind=theorem id=grp.classification.simple-order-filters check=attacked -->
 **Theorem (what the order of a non-abelian simple group must satisfy).** Let $G$ be a non-abelian simple group of order $n$.
 
 1. $n$ is not a power of a prime.
@@ -170,15 +172,15 @@ Say that $n$ *passes the sieve* if it fails none of the four. Each test depends 
 
 So $n$ passes the sieve: parts 1, 2, 3 and 5 are the tests T1 to T4, since $n_p(G)$ is itself an allowed value, greater than $1$ by part 3.
 
-The hypothesis that $G$ is not abelian is used in parts 1 and 2, and in part 4 to know that $n > 2$. Without it parts 1 and 2 fail: $C_5$ has prime-power order and $C_2$ has order twice $1$ ([[grp.classification.false-simple-order-not-prime-power]]). The converse fails: an order that passes the sieve need not be the order of a simple group ([[grp.classification.false-filters-suffice]]).
+The hypothesis that $G$ is not abelian is used in parts 1 and 2; in part 3, whose proof uses part 1; in part 4, to know that $n > 2$; and so in part 5, which rests on parts 3 and 4. Without it every part fails for some group. $C_5$ has prime-power order, and $C_2$ has order twice $1$ ([[grp.classification.false-simple-order-not-prime-power]]). In $C_5$ there is one Sylow $5$-subgroup, so part 3 fails; and part 5 would ask $5$ to divide $1!/2$, which is not even an integer. In $C_2$ the subgroup $H = \lbrace e \rbrace$ has index $k = 2$, but $A_2$ has one element and cannot contain a copy of $C_2$, so part 4 fails. The converse fails: an order that passes the sieve need not be the order of a simple group ([[grp.classification.false-filters-suffice]]).
 
-<!-- unit: kind=theorem id=grp.classification.no-simple-of-order-120 check=none -->
+<!-- unit: kind=theorem id=grp.classification.no-simple-of-order-120 check=attacked -->
 **Theorem (order 120).** No group of order $120$ is simple.
 
-<!-- unit: kind=theorem id=grp.classification.no-simple-of-order-180 check=none -->
+<!-- unit: kind=theorem id=grp.classification.no-simple-of-order-180 check=attacked -->
 **Theorem (order 180).** No group of order $180$ is simple.
 
-<!-- unit: kind=theorem id=grp.classification.simple-up-to-200 check=none -->
+<!-- unit: kind=theorem id=grp.classification.simple-up-to-200 check=attacked -->
 **Theorem (the simple groups of order at most 200).** Let $G$ be a non-abelian simple group of order at most $200$. Then $|G| = 60$ or $|G| = 168$. Both orders occur: $A_5$ has order $60$ and $\mathrm{PSL}_2(\mathbb{F}_7)$ has order $168$, and both are simple.
 
 Two further facts complete the picture; this lesson quotes them and does not prove them. A simple group of order $60$ is isomorphic to $A_5$ ([[grp.sylow.simple-of-order-60]]). A simple group of order $168$ is isomorphic to $\mathrm{PSL}_2(\mathbb{F}_7)$; that is a known theorem which this library does not prove. With both, the simple groups of order at most $200$ are, up to isomorphism, the $46$ groups $C_p$ for the primes $p \le 199$, $A_5$ and $\mathrm{PSL}_2(\mathbb{F}_7)$.
@@ -187,7 +189,7 @@ The simplicity of $\mathrm{PSL}_2(\mathbb{F}_7)$ is quoted from [[grp.linear.psl
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.classification.simple-order-filters.proof-from-earlier-results of=grp.classification.simple-order-filters check=none -->
+<!-- unit: kind=proof id=grp.classification.simple-order-filters.proof-from-earlier-results of=grp.classification.simple-order-filters check=attacked -->
 **Proof of the theorem on filters.**
 
 *Idea.* Each part names a normal subgroup that a group failing it would have: the centre, a subgroup of index $2$, a Sylow subgroup that is alone, or the kernel of an action on few points.
@@ -198,7 +200,7 @@ The simplicity of $\mathrm{PSL}_2(\mathbb{F}_7)$ is quoted from [[grp.linear.psl
 
 *Part 3.* Let $p$ divide $n$ and suppose $n_p(G) = 1$, with $P$ the one Sylow $p$-subgroup. Then $P$ is normal ([[grp.sylow.normal-iff-unique]]). Its order $p^a$ is greater than $1$ because $p$ divides $n$, and less than $n$ because $n$ is not a power of $p$, by part 1. That contradicts simplicity.
 
-*Part 4.* The group $G$ acts on the set of the $k$ left cosets of $H$ by $g \cdot xH = gxH$ ([[grp.actions.coset-action]]). Numbering the cosets gives a homomorphism $\varphi$ from $G$ to $S_k$. Its kernel is a normal subgroup of $G$. It is not $G$: since $k > 1$ there is a coset $xH \ne H$, and $x \cdot H = xH \ne H$, so $x$ is not in the kernel. As $G$ is simple, the kernel is $\lbrace e \rbrace$ and $\varphi$ is injective. Now compose with the sign $\mathrm{sgn} : S_k \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]). The kernel $L$ of $\mathrm{sgn} \circ \varphi$ is normal in $G$, and $G/L$ is isomorphic to a subgroup of $\lbrace 1, -1 \rbrace$ ([[grp.homs.first-isomorphism]]), so $[G : L]$ is $1$ or $2$. If it were $2$, then $L$ would be a normal subgroup with $L \ne G$ and $|L| = n/2 > 1$, since $n > 2$ ($G$ is not abelian, and groups of order $1$ and $2$ are). So $L = G$, that is, every $\varphi(g)$ is even and $\varphi(G) \le A_k$. Thus $G \cong \varphi(G) \le A_k$, and by Lagrange's theorem $n$ divides $|A_k| = k!/2$ ([[grp.permutations.alternating-group]]).
+*Part 4.* The group $G$ acts on the set of the $k$ left cosets of $H$ by $g \cdot xH = gxH$ ([[grp.actions.coset-action]]). Numbering the cosets gives a homomorphism $\rho$ from $G$ to $S_k$. Its kernel is a normal subgroup of $G$. It is not $G$: since $k > 1$ there is a coset $xH \ne H$, and $x \cdot H = xH \ne H$, so $x$ is not in the kernel. As $G$ is simple, the kernel is $\lbrace e \rbrace$ and $\rho$ is injective. Now compose with the sign $\mathrm{sgn} : S_k \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]). The kernel $L$ of $\mathrm{sgn} \circ \rho$ is normal in $G$, and $G/L$ is isomorphic to a subgroup of $\lbrace 1, -1 \rbrace$ ([[grp.homs.first-isomorphism]]), so $[G : L]$ is $1$ or $2$. If it were $2$, then $L$ would be a normal subgroup with $L \ne G$ and $|L| = n/2 > 1$, since $n > 2$ ($G$ is not abelian, and groups of order $1$ and $2$ are). So $L = G$, that is, every $\rho(g)$ is even and $\rho(G) \le A_k$. Thus $G \cong \rho(G) \le A_k$, and by Lagrange's theorem $n$ divides $|A_k| = k!/2$ ([[grp.permutations.alternating-group]]).
 
 *Part 5.* Let $P$ be a Sylow $p$-subgroup. The group $G$ acts on $\mathrm{Syl}_p(G)$ by conjugation, transitively by [[grp.sylow.conjugacy]], and the stabiliser of $P$ is its normaliser $N_G(P)$. By [[grp.actions.orbit-stabiliser]], $n_p(G) = [G : N_G(P)]$. This is greater than $1$ by part 3, so part 4 applies with $H = N_G(P)$ and $k = n_p(G)$. $\blacksquare$
 
@@ -207,7 +209,7 @@ The simplicity of $\mathrm{PSL}_2(\mathbb{F}_7)$ is quoted from [[grp.linear.psl
 
 Part 5 can also be proved by running the argument of part 4 on the action of $G$ on $\mathrm{Syl}_p(G)$ itself, which is the argument of the pair. That action is equivalent to the action on the cosets of $N_G(P)$ ([[grp.actions.transitive-is-coset-action]]), so this is the same idea in other packaging, and only one idea is given for the theorem. Part 4 is the case of a simple group of [[grp.actions.n-factorial]], with $S_k$ sharpened to $A_k$.
 
-<!-- unit: kind=proof id=grp.classification.no-simple-of-order-120.proof-index-three-in-a6 of=grp.classification.no-simple-of-order-120 check=none -->
+<!-- unit: kind=proof id=grp.classification.no-simple-of-order-120.proof-index-three-in-a6 of=grp.classification.no-simple-of-order-120 check=attacked -->
 **Proof A for order 120: a subgroup of index 3 in $A_6$.**
 
 *Idea.* Six Sylow $5$-subgroups place $G$ inside $A_6$ as a subgroup of index $3$; then $A_6$ acting on three cosets has a kernel, which a simple $A_6$ cannot have.
@@ -216,10 +218,10 @@ Suppose $G$ is simple of order $120 = 2^3 \cdot 3 \cdot 5$. Since $120$ is not p
 
 Let $A_6$ act on the three left cosets of $G'$ ([[grp.actions.coset-action]]). This gives a homomorphism $\theta : A_6 \to S_3$. Its kernel is normal in $A_6$. It is not $A_6$, because an element outside $G'$ moves the coset $G'$. It is not $\lbrace e \rbrace$, because $|A_6| = 360 > 6 = |S_3|$, so $\theta$ is not injective. This contradicts the simplicity of $A_6$ ([[grp.permutations.an-simple]]). $\blacksquare$
 
-*Uses.* [[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.actions.coset-action]], [[grp.permutations.an-simple]].
+*Uses.* [[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].
 *Packaging.* Contradiction.
 
-<!-- unit: kind=proof id=grp.classification.no-simple-of-order-120.proof-too-many-five-cycles of=grp.classification.no-simple-of-order-120 check=none -->
+<!-- unit: kind=proof id=grp.classification.no-simple-of-order-120.proof-too-many-five-cycles of=grp.classification.no-simple-of-order-120 check=attacked -->
 **Proof B for order 120: a subgroup of index 3 holds every element of order 5.**
 
 *Idea.* An element of order $5$ cannot move three points, so it fixes every coset of a subgroup of index $3$ and lies in that subgroup; but $A_6$ has more elements of order $5$ than $120$.
@@ -228,19 +230,19 @@ As in Proof A, a simple group of order $120$ gives a subgroup $G'$ of $A_6$ of i
 
 A permutation of six points has order $5$ exactly when it is a $5$-cycle, since the lengths of its cycles must have least common multiple $5$ and add up to $6$. There are $6 \cdot 4! = 144$ of them: $6$ choices of the fixed point and $4! = 24$ cyclic orders of the other five. A $5$-cycle is a product of four transpositions, so it is even ([[grp.permutations.sign]]), and all $144$ lie in $A_6$. But $|G'| = 120 < 144$. $\blacksquare$
 
-*Uses.* [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.actions.coset-action]], [[grp.permutations.sign]].
+*Uses.* [[grp.sylow.counting]], [[grp.classification.simple-order-filters]] (parts 3 to 5), [[grp.permutations.alternating-group]], [[grp.actions.coset-action]], [[grp.permutations.sign]].
 *Packaging.* Contradiction.
 
 **Comparing the two proofs.** Both start in the same way, by placing $G$ in $A_6$ with index $3$, and they differ in how they exclude a subgroup of index $3$ of $A_6$. Proof A uses the simplicity of $A_6$, a theorem with a proof of its own; given that theorem it is two lines, and it is part 4 of the theorem on filters applied to $A_6$, which cannot have a subgroup of index $k$ unless $360$ divides $k!/2$. Proof B uses only a count of $5$-cycles and the fact that an element whose order has no prime factor at most $k$ fixes each of $k$ points it permutes. It is self-contained, and it generalises in a different direction: a subgroup of index $k$ contains every element whose order has only prime factors greater than $k$. The same count shows that $A_6$ has no subgroup of index $4$ either ($90 < 144$), while for index $2$ it needs the elements of order $3$ as well, as in the proof for order $180$. The two proofs share their first step, so they are two ideas only from the embedding on.
 
-<!-- unit: kind=proof id=grp.classification.no-simple-of-order-180.proof-sylow-3-intersection of=grp.classification.no-simple-of-order-180 check=none -->
+<!-- unit: kind=proof id=grp.classification.no-simple-of-order-180.proof-sylow-3-intersection of=grp.classification.no-simple-of-order-180 check=attacked -->
 **Proof for order 180.**
 
 *Idea.* With six Sylow $5$-subgroups, $G$ sits in $A_6$ with index $2$. With thirty-six, the elements of order $5$ leave too little room for ten Sylow $3$-subgroups unless two of them meet in a subgroup of order $3$, and the normaliser of that subgroup is then too large.
 
 Suppose $G$ is simple of order $180 = 2^2 \cdot 3^2 \cdot 5$; it is not abelian, since $180$ is not prime. The values allowed for $n_5$ are the divisors of $36$ that are $1$ modulo $5$: $1$, $6$ and $36$. By part 3 of [[grp.classification.simple-order-filters]], $n_5 \ne 1$.
 
-*Case $n_5 = 6$.* By parts 4 and 5, $G$ is isomorphic to a subgroup $G'$ of $A_6$, of index $360/180 = 2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), and $1 < 180 < 360$, so $A_6$ is not simple, against [[grp.permutations.an-simple]]. (Without that theorem: a subgroup of index $2$ contains the square of every element, hence every element of odd order, and $A_6$ has $1 + 40 + 40 + 144 = 225$ of these, the identity, the $3$-cycles, the products of two disjoint $3$-cycles and the $5$-cycles; $225 > 180$.)
+*Case $n_5 = 6$.* By parts 4 and 5, $G$ is isomorphic to a subgroup $G'$ of $A_6$, of index $360/180 = 2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), and $1 < 180 < 360$, so $A_6$ is not simple, against [[grp.permutations.an-simple]]. (Without that theorem: a subgroup $H$ of index $2$ is normal and $A_6/H$ has order $2$, so $(gH)^2 = H$ and $g^2 \in H$ for every $g$; an element $g$ of odd order $2j + 1$ is the square $(g^{j+1})^2 = g^{2j+2}$, so $H$ contains every element of odd order, and $A_6$ has $1 + 40 + 40 + 144 = 225$ of these, the identity, the $3$-cycles, the products of two disjoint $3$-cycles and the $5$-cycles; $225 > 180$.)
 
 *Case $n_5 = 36$.* Two distinct subgroups of order $5$ meet only in $e$ ([[grp.sylow.elements-of-order-p]]), so $G$ has $36 \cdot 4 = 144$ elements of order $5$. The values allowed for $n_3$ are the divisors of $20$ that are $1$ modulo $3$: $1$, $4$ and $10$. Part 3 excludes $1$, and part 5 excludes $4$ because $180$ does not divide $4!/2 = 12$; so $n_3 = 10$, and each Sylow $3$-subgroup has order $9$. If any two distinct Sylow $3$-subgroups met only in $e$, they would hold $10 \cdot 8 = 80$ elements other than $e$, each of order $3$ or $9$, and with the $144$ elements of order $5$ and the identity that makes $225 > 180$. So there are Sylow $3$-subgroups $P \ne Q$ with $D = P \cap Q \ne \lbrace e \rbrace$. As $D$ is a proper subgroup of $P$, $|D| = 3$.
 
@@ -251,7 +253,7 @@ Groups of order $9$ are abelian ([[grp.pgroups.order-p-squared]]), so every subg
 
 Only one idea is given for each case. The second case is the move of [[grp.classification.eg-order-144]] with a different reason for the two Sylow $3$-subgroups to meet: there a congruence, here a count.
 
-<!-- unit: kind=proof id=grp.classification.simple-up-to-200.proof-sieve-then-hand-cases of=grp.classification.simple-up-to-200 check=none -->
+<!-- unit: kind=proof id=grp.classification.simple-up-to-200.proof-sieve-then-hand-cases of=grp.classification.simple-up-to-200 check=attacked -->
 **Proof of the theorem on simple groups up to 200.**
 
 *Idea.* Run the four tests over every order; they leave seven orders from $60$ to $200$, and each of the five that are not $60$ or $168$ falls to a count or to an argument of its own.
@@ -266,14 +268,14 @@ Let $G$ be a non-abelian simple group of order $n \le 200$. By [[grp.sylow.no-si
 
 So $n = 60$ or $n = 168$. Both occur. $A_5$ is simple ([[grp.permutations.a5-simple]]) and has order $5!/2 = 60$. The group $\mathrm{SL}_2(\mathbb{F}_7)$ has order $(7^2 - 1)(7^2 - 7)/(7 - 1) = 336$, its centre is $\lbrace I, -I \rbrace$, and $\mathrm{PSL}_2(\mathbb{F}_7)$ is the quotient, of order $168$; it is simple by [[grp.linear.psl-simple]], quoted. $\blacksquare$
 
-*Uses.* [[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]], [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]], [[grp.classification.no-simple-of-order-180]], [[grp.permutations.a5-simple]], [[grp.zoo.psl2-f7]].
+*Uses.* [[grp.sylow.no-simple-below-60]], [[grp.classification.simple-order-filters]], [[grp.classification.eg-sieve-table]], [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]], [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]], [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).
 *Packaging.* Direct: a sieve, then the survivors one by one.
 
 Only one idea is given for the theorem as a whole. Another arrangement sorts the orders into families first (orders $pq$, $p^2 q$, $pqr$, twice an odd number, $p^a m$ with $m < p$) and treats the rest by hand; it uses the same arguments in a different order.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.classification.eg-sieve-table check=script -->
+<!-- unit: kind=example id=grp.classification.eg-sieve-table check=attacked,script -->
 **Example (the sieve run up to 200).** Up to $200$ there are $139$ orders that are neither $1$, nor a prime ($46$ of them), nor a power of a prime other than a prime ($4, 8, 16, 32, 64, 128, 9, 27, 81, 25, 125, 49, 121, 169$, fourteen in all). The table sorts them by the first of the tests T2, T3, T4 that each one fails, applying the tests in that order.
 
 | First test failed | Number | Orders |
@@ -297,7 +299,7 @@ Of the four tests, T3 removes the most orders. For each survivor from $60$ on, t
 
 For $A_5$ the actual values are $n_2 = 5$, $n_3 = 10$, $n_5 = 6$, one from each row of order $60$. The one survivor below $60$, order $56$, is removed by a count of elements in the Sylow cluster ([[grp.sylow.eg-order-56-both-ways]]).
 
-<!-- unit: kind=example id=grp.classification.eg-order-144 check=none -->
+<!-- unit: kind=example id=grp.classification.eg-order-144 check=attacked -->
 **Example (order 144 in full).** No group of order $144 = 2^4 \cdot 3^2$ is simple.
 
 Suppose $G$ is simple of order $144$; it is not abelian. The values allowed for $n_3$ are the divisors of $16$ that are $1$ modulo $3$: $1, 4, 16$. Part 3 of [[grp.classification.simple-order-filters]] excludes $1$, and part 5 excludes $4$, since $144$ does not divide $4!/2 = 12$. So $n_3 = 16$, and each Sylow $3$-subgroup has order $9$.
@@ -308,25 +310,25 @@ Suppose $G$ is simple of order $144$; it is not abelian. The values allowed for 
 
 The first step can be done by counting instead of by a congruence; that is [[x.grp.classification.simple-groups-up-to-200.03]].
 
-<!-- unit: kind=example id=grp.classification.eg-order-168-sylow-numbers check=none -->
+<!-- unit: kind=example id=grp.classification.eg-order-168-sylow-numbers check=attacked -->
 **Example (what simplicity forces at order 168).** Let $G$ be simple of order $168 = 2^3 \cdot 3 \cdot 7$; it is not abelian.
 
 - The values allowed for $n_7$ are the divisors of $24$ that are $1$ modulo $7$: $1$ and $8$. So $n_7 = 8$. Distinct subgroups of order $7$ meet only in $e$, so $G$ has $8 \cdot 6 = 48$ elements of order $7$, and the normaliser of a Sylow $7$-subgroup has index $8$ and order $21$.
 - The values allowed for $n_3$ are the divisors of $56$ that are $1$ modulo $3$: $1, 4, 7, 28$. Part 3 of [[grp.classification.simple-order-filters]] excludes $1$ and part 5 excludes $4$ ($168$ does not divide $12$). So $n_3$ is $7$ or $28$.
 - The values allowed for $n_2$ are the divisors of $21$, all odd: $1, 3, 7, 21$. Part 3 excludes $1$ and part 5 excludes $3$ ($168$ does not divide $3$). So $n_2$ is $7$ or $21$.
 
-In $\mathrm{PSL}_2(\mathbb{F}_7)$, realised as the group of permutations of the eight points $0, 1, \dots, 6, \infty$ of the projective line over $\mathbb{F}_7$ generated by $x \mapsto x + 1$, $x \mapsto 2x$ and $x \mapsto -1/x$, the script finds $n_7 = 8$, $n_3 = 28$ and $n_2 = 21$, and elements of orders $1, 2, 3, 4, 7$ in numbers $1, 21, 56, 42, 48$. The tests leave two values at the primes $3$ and $2$; [[x.grp.classification.simple-groups-up-to-200.10]] shows that $n_3 = 28$ in every simple group of order $168$. That $n_2 = 21$ in every such group is not proved here.
+To compute in $\mathrm{PSL}_2(\mathbb{F}_7)$, let a matrix $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ of $\mathrm{SL}_2(\mathbb{F}_7)$ act on the eight points $0, 1, \dots, 6, \infty$ of the projective line over $\mathbb{F}_7$ by $x \mapsto (ax + b)/(cx + d)$. A matrix that fixes $\infty$, $0$ and $1$ has $c = 0$, $b = 0$ and $a = d$, so it is scalar, and the scalar matrices of determinant $1$ are $\pm I$ since $a^2 = 1$ forces $a = \pm 1$ in $\mathbb{F}_7$; so the kernel of the action is the centre $\lbrace I, -I \rbrace$, and $\mathrm{PSL}_2(\mathbb{F}_7)$ is isomorphic to the group of permutations it induces. The maps $x \mapsto x + 1$, $x \mapsto 2x$ and $x \mapsto -1/x$ come from $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $\begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$ and $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, each of determinant $1$ modulo $7$, and the script finds that they generate $168$ permutations, so they generate the whole image. In this group the script finds $n_7 = 8$, $n_3 = 28$ and $n_2 = 21$, and elements of orders $1, 2, 3, 4, 7$ in numbers $1, 21, 56, 42, 48$. The tests leave two values at the primes $3$ and $2$; [[x.grp.classification.simple-groups-up-to-200.10]] shows that $n_3 = 28$ in every simple group of order $168$. That $n_2 = 21$ in every such group is not proved here.
 
-<!-- unit: kind=false-statement id=grp.classification.false-unforced-means-simple check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-unforced-means-simple check=attacked,script -->
 **False: "if the Sylow theorems allow $n_p > 1$ for every prime $p$ dividing $n$, there is a simple group of order $n$."**
 
 *Why it is tempting.* A forced Sylow subgroup is the commonest reason for a group not to be simple, and the pair shows it at order $84$.
 
 *Witness.* $n = 12$. The values allowed for $n_2$ are $1$ and $3$, and for $n_3$ are $1$ and $4$, so neither prime is forced. But no group of order $12$ is simple: each has a normal Sylow subgroup ([[grp.classification.order-12-normal-sylow]]). It is the smallest witness: every $n < 12$ is a prime power or is forced at some prime.
 
-*Where the argument fails.* An allowed value is only a necessary condition. The action on the Sylow subgroups must also fit: three Sylow $2$-subgroups would give a homomorphism from a group of order $12$ to $S_3$ whose kernel is not $\lbrace e \rbrace$, since $12 > 6$. That is test T4.
+*Where the argument fails.* An allowed value is only a necessary condition. The action on the Sylow subgroups must also fit, which is test T4: by part 5 of [[grp.classification.simple-order-filters]], a non-abelian simple group of order $12$ with three Sylow $2$-subgroups would need $12$ to divide $3!/2 = 3$.
 
-<!-- unit: kind=false-statement id=grp.classification.false-filters-suffice check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-filters-suffice check=attacked,script -->
 **False: "every order that passes the sieve is the order of a simple group."**
 
 *Why it is tempting.* The four tests use every general reason met so far for a group not to be simple, and up to $200$ the sieve leaves only eight orders, two of which do carry simple groups.
@@ -335,7 +337,7 @@ In $\mathrm{PSL}_2(\mathbb{F}_7)$, realised as the group of permutations of the 
 
 *Where the argument fails.* Each test looks at one prime at a time. The arguments that finish orders $56$, $105$ and $132$ count the elements that the Sylow subgroups for two primes would need and find too few elements, which no test about a single prime can see.
 
-<!-- unit: kind=false-statement id=grp.classification.false-simple-order-divisible-by-5 check=none -->
+<!-- unit: kind=false-statement id=grp.classification.false-simple-order-divisible-by-5 check=attacked -->
 **False: "the order of a non-abelian simple group is divisible by 5."**
 
 *Why it is tempting.* The first example, $A_5$, has order $60$, and every alternating group $A_k$ with $k \ge 5$ is simple and has order divisible by $5$.
@@ -344,7 +346,7 @@ In $\mathrm{PSL}_2(\mathbb{F}_7)$, realised as the group of permutations of the 
 
 *Where the argument fails.* The alternating groups have order divisible by $5$ because they contain $5$-cycles; nothing makes a simple group an alternating group. Among the orders from $60$ to $200$ that pass the sieve, $132$, $144$ and $168$ are not divisible by $5$; the sieve itself does not single out the prime $5$.
 
-<!-- unit: kind=false-statement id=grp.classification.false-simple-order-not-prime-power check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-simple-order-not-prime-power check=attacked,script -->
 **False: "the order of a simple group is never a power of a prime, nor twice an odd number" (the hypothesis "non-abelian" dropped from parts 1 and 2 of the theorem on filters).**
 
 *Why it is tempting.* Parts 1 and 2 of [[grp.classification.simple-order-filters]] say exactly this for non-abelian simple groups, and the hypothesis is easy to forget.
@@ -355,7 +357,7 @@ In $\mathrm{PSL}_2(\mathbb{F}_7)$, realised as the group of permutations of the 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the orders $88$, $126$, $140$, $156$, $175$ and $200$, list every prime $p$ dividing the order at which the only value allowed for $n_p$ is $1$.
 
 <details>
@@ -372,7 +374,7 @@ For each prime $p$, write $n = p^a m$ with $p \nmid m$ and list the divisors of 
 - $175 = 5^2 \cdot 7$. For $p = 5$: the divisors of $7$ are $1$ and $7$, and $7 \equiv 2$; only $1$. For $p = 7$: the divisors of $25$ are $1, 5, 25$, congruent to $1, 5, 4$ modulo $7$; only $1$.
 - $200 = 2^3 \cdot 5^2$. For $p = 2$: $1, 5, 25$. For $p = 5$: the divisors of $8$ are $1, 2, 4, 8$, congruent to $1, 2, 4, 3$ modulo $5$; only $1$.
 
-At each listed prime the Sylow subgroup of any group of that order is normal, so no group of these orders is simple.
+At each listed prime any group of that order has only one Sylow subgroup, which is normal ([[grp.sylow.normal-iff-unique]]); so, by part 3 of [[grp.classification.simple-order-filters]], no group of these orders is simple.
 
 **Techniques.** [[tech.narrow-the-sylow-count]].
 
@@ -380,7 +382,7 @@ At each listed prime the Sylow subgroup of any group of that order is normal, so
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.02 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.02 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 2.** Here is a proof that no group of order $56$ is simple. Exactly one step is wrong. Which, and why? Then repair the proof.
 
 1. Let $G$ be simple of order $56 = 2^3 \cdot 7$.
@@ -402,11 +404,11 @@ Distinct subgroups of *prime* order meet only in $e$, because a common element o
 
 **Techniques.** [[tech.count-elements-until-no-room]].
 
-**Where else.** The same count removes order $105$ and order $132$ in [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]] and drives [[grp.sylow.order-p2q.proof-count-elements]], and the case $n_5 = 36$ of [[grp.classification.no-simple-of-order-180.proof-sylow-3-intersection]], where the Sylow $3$-subgroups, of order $9$, are not assumed to meet only in $e$.
+**Where else.** The same count removes order $105$ and order $132$ in [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]] and drives [[grp.sylow.order-p2q.proof-count-elements]], and the case $n_5 = 36$ of [[grp.classification.no-simple-of-order-180.proof-sylow-3-intersection]], where the count is used to show that two Sylow $3$-subgroups, of order $9$, must meet in more than $e$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Supply the missing step.
 
 Let $G$ be simple of order $144 = 2^4 \cdot 3^2$. The four tests leave $n_3 = 16$ and $n_2 = 9$.
@@ -422,7 +424,7 @@ Let $G$ be simple of order $144 = 2^4 \cdot 3^2$. The four tests leave $n_3 = 16
 
 **Step 3.** The remaining $144 - 128 = 16$ elements include the identity and every element whose order is a power of $2$, since such an element has order neither $3$ nor $9$. A Sylow $2$-subgroup has $16$ elements, all of order a power of $2$ by Lagrange's theorem, so it lies inside this set of $16$ and, having the same size, equals it. So every Sylow $2$-subgroup is this one set.
 
-This is a second proof of the first step of [[grp.classification.eg-order-144]], which used a congruence modulo $9$ instead. The count needs the value of $n_2$ as well; the congruence does not.
+This is a second proof of the first step of [[grp.classification.eg-order-144]], which used a congruence modulo $9$ instead. The count needs that $n_2 > 1$, which holds in every simple group of this order by part 3 of [[grp.classification.simple-order-filters]]; the congruence needs nothing about $n_2$.
 
 **Techniques.** [[tech.count-elements-until-no-room]].
 
@@ -430,7 +432,7 @@ This is a second proof of the first step of [[grp.classification.eg-order-144]],
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.04 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.04 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 4.** True or false? Give a proof or a witness.
 
 (a) A simple group that has a subgroup of index $5$ is isomorphic to $A_5$.
@@ -454,7 +456,7 @@ This is a second proof of the first step of [[grp.classification.eg-order-144]],
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $G$ be a non-abelian simple group. Prove that $G$ has no subgroup of index $2$, $3$ or $4$, and that if $G$ has a subgroup of index $5$ then $G \cong A_5$.
 
 <details>
@@ -474,7 +476,7 @@ The hypothesis that $G$ is not abelian is needed: $C_5$ has a subgroup of index 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** The lines below, put in the right order, prove that no group of order $280$ is simple. Two of the lines do not belong: they are false. Give the order of the seven lines that belong, and say why each of the other two is false.
 
 - **A.** Two distinct subgroups of prime order meet only in $e$, so these give $8 \cdot 6 = 48$ elements of order $7$ and $56 \cdot 4 = 224$ elements of order $5$.
@@ -502,7 +504,7 @@ B is false: every divisor of $35$ is odd, so $5$, $7$ and $35$ are all congruent
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $G = A_5 \times C_3$, of order $180$.
 
 (a) Find $n_2(G)$, $n_3(G)$ and $n_5(G)$.
@@ -513,7 +515,7 @@ B is false: every divisor of $35$ is odd, so $5$, $7$ and $35$ are all congruent
 
 **Answer.** (a) $n_2 = 5$, $n_3 = 10$, $n_5 = 6$. (b) $3$.
 
-First, $A_5$ itself. Its elements of order $5$ are the $5!/5 = 24$ five-cycles, and each subgroup of order $5$ holds four of them, so $n_5(A_5) = 6$. Its elements of order $3$ are the $\binom{5}{3} \cdot 2 = 20$ three-cycles, two in each subgroup of order $3$, so $n_3(A_5) = 10$. A Sylow $2$-subgroup has order $4$; the products of two disjoint transpositions that fix a given point, together with $e$, form a subgroup of order $4$, one for each of the $5$ points, and these hold all $15$ such products; so $n_2(A_5) = 5$. Write $C_3 = \langle c \rangle$.
+First, $A_5$ itself. Its elements of order $5$ are the $5!/5 = 24$ five-cycles, and each subgroup of order $5$ holds four of them, so $n_5(A_5) = 6$. Its elements of order $3$ are the $\binom{5}{3} \cdot 2 = 20$ three-cycles, two in each subgroup of order $3$, so $n_3(A_5) = 10$. A Sylow $2$-subgroup has order $4$. For each point $i$ of $\lbrace 1, \dots, 5 \rbrace$, the three products of two disjoint transpositions that fix $i$, together with $e$, form a subgroup $V_i$ of order $4$; these five subgroups are different, as $V_i$ moves every point but $i$. Every Sylow $2$-subgroup is conjugate to $V_5$ ([[grp.sylow.conjugacy]]), and $g V_5 g^{-1}$ consists of permutations fixing $g(5)$, so it is $V_{g(5)}$. So the Sylow $2$-subgroups are exactly $V_1, \dots, V_5$, and $n_2(A_5) = 5$. Write $C_3 = \langle c \rangle$.
 
 (a) If $(a, c^i)$ has order $5$ or a power of $2$, then the order of $c^i$ divides both that order and $3$, so $c^i = e$. So the Sylow $5$-subgroups of $G$ are the subgroups $P \times \lbrace e \rbrace$ with $P \in \mathrm{Syl}_5(A_5)$, and $n_5(G) = 6$; likewise $n_2(G) = 5$. For $p = 3$, a Sylow $3$-subgroup $S$ of $G$ has order $9$. The subgroup $Z = \lbrace e \rbrace \times C_3$ is central, so $SZ$ is a subgroup of order $|S||Z|/|S \cap Z|$, a power of $3$ containing $S$; by maximality $SZ = S$, so $Z \le S$. The projection of $G$ onto $C_3$ maps $S$ onto $C_3$, since already $Z \le S$ maps onto it; its kernel on $S$ is $S \cap (A_5 \times \lbrace e \rbrace)$, which therefore has order $9/3 = 3$. So $S \cap (A_5 \times \lbrace e \rbrace) = P \times \lbrace e \rbrace$ with $P$ of order $3$ in $A_5$, and $S = (P \times \lbrace e \rbrace) Z = P \times C_3$, both sides having $9$ elements. Different $P$ give different $S$, so $n_3(G) = n_3(A_5) = 10$.
 
@@ -527,7 +529,7 @@ So the step "$G$ embeds in $A_6$" in the proof for order $180$ fails for this gr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.08 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.08 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 8.** True or false? Every group of order $105$ has a normal Sylow $7$-subgroup. Give a proof or a witness.
 
 <details>
@@ -539,7 +541,7 @@ Let $|G| = 105 = 3 \cdot 5 \cdot 7$. The values allowed for $n_7$ are $1$ and $1
 
 If $n_7 = 1$ we are done. Suppose $n_5 = 1$, and let $P_5$ be the normal Sylow $5$-subgroup. The quotient $G/P_5$ has order $21$, and $21$ is forced at $7$ (the divisors of $3$ are $1$ and $3$, and $3 \not\equiv 1 \pmod 7$), so $G/P_5$ has a normal subgroup of order $7$. Its preimage $H$ in $G$ is a normal subgroup of order $35$ ([[grp.homs.correspondence]]). A group of order $35$ is cyclic, since $5$ does not divide $7 - 1$ ([[grp.sylow.order-pq]]). A cyclic group has exactly one subgroup of each order dividing its own, so $H$ has exactly one subgroup $P_7$ of order $7$; it is characteristic in $H$, hence normal in $G$ ([[grp.homs.characteristic-subgroup]]). It is a Sylow $7$-subgroup of $G$. So in either case the Sylow $7$-subgroup is normal.
 
-Two groups of order $105$ show it: $C_{105}$, and $C_5 \times (C_7 \rtimes C_3)$, where the subgroup of order $7$ of $C_7 \rtimes C_3$ is normal.
+For example, $C_{105}$ and $C_5 \times (C_7 \rtimes C_3)$, with $C_3$ acting faithfully on $C_7$ (as the maps $x \mapsto 2^j x$ act on the translations $x \mapsto x + b$ of $\mathbb{F}_7$), both have a normal Sylow $7$-subgroup, as they must.
 
 **Techniques.** [[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].
 
@@ -547,7 +549,7 @@ Two groups of order $105$ show it: $C_{105}$, and $C_5 \times (C_7 \rtimes C_3)$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.09 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.09 form=true-false marking=rule level=3 check=attacked -->
 **Exercise 9.** True or false? A group of order $60$ with more than one Sylow $5$-subgroup is simple. Give a proof or a witness.
 
 <details>
@@ -569,7 +571,7 @@ So $G$ has no such $N$ and is simple. This gives another proof that $A_5$, which
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.10 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.10 form=prove marking=judged level=3 check=attacked -->
 **Exercise 10.** Let $G$ be a simple group of order $168$. Prove that $G$ has exactly $28$ subgroups of order $3$.
 
 <details>
@@ -593,21 +595,21 @@ In $\mathrm{PSL}_2(\mathbb{F}_7)$ the script finds $28$ subgroups of order $3$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.11 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.11 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 11.** (a) Find a group of order $168$ that is not simple but has eight Sylow $7$-subgroups. (b) Find one that, in addition, has $28$ Sylow $3$-subgroups.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $F \times C_3$, where $F$ is the group of maps $x \mapsto ax + b$ of $\mathbb{F}_8$ with $a \ne 0$. (b) The group $\Gamma$ of maps $x \mapsto a\,\phi^i(x) + b$ of $\mathbb{F}_8$, with $a \ne 0$, $b \in \mathbb{F}_8$, $i \in \lbrace 0, 1, 2 \rbrace$ and $\phi(x) = x^2$.
+**Answer.** (a) $F \times C_3$, where $F$ is the group of maps $x \mapsto ax + b$ of $\mathbb{F}_8$ with $a \ne 0$. (b) The group $\Gamma$ of maps $x \mapsto a\,\sigma^i(x) + b$ of $\mathbb{F}_8$, with $a \ne 0$, $b \in \mathbb{F}_8$, $i \in \lbrace 0, 1, 2 \rbrace$ and $\sigma(x) = x^2$.
 
 (a) The maps $x \mapsto ax + b$ of the field $\mathbb{F}_8$ with $a \ne 0$ form a group $F$ under composition, of order $7 \cdot 8 = 56$. For each $c \in \mathbb{F}_8$, the maps $x \mapsto a(x - c) + c$ form a subgroup isomorphic to the multiplicative group $\mathbb{F}_8^{\times}$, which has order $7$. A map in it with $a \ne 1$ fixes only $c$, since $a(x - c) + c = x$ means $(a - 1)(x - c) = 0$. So these are eight different subgroups of order $7$, and as $n_7(F)$ divides $8$, $n_7(F) = 8$. The translations $x \mapsto x + b$ form the kernel of the homomorphism sending $x \mapsto ax + b$ to $a$, so they are a normal subgroup of order $8$. In $F \times C_3$ an element of order $7$ has trivial second component, so the Sylow $7$-subgroups are the eight subgroups $P \times \lbrace e \rbrace$, and the translations times $\lbrace e \rbrace$ form a normal subgroup of order $8$. So $F \times C_3$ has order $168$, eight Sylow $7$-subgroups, and is not simple.
 
-(b) The map $\phi(x) = x^2$ is an automorphism of the field $\mathbb{F}_8$, of order $3$: $\phi^3(x) = x^8 = x$, and $\phi$ is not the identity since $x^2 \ne x$ for $x \notin \lbrace 0, 1 \rbrace$. Because $\phi$ respects sums and products, the composite of two maps of the form $x \mapsto a\,\phi^i(x) + b$ is again of that form, and so is the inverse; so $\Gamma$ is a group. Its elements are all different: a map $g$ in $\Gamma$ gives back $b = g(0)$, then $a = g(1) - b$, then $\phi^i(x) = (g(x) - b)/a$. So $|\Gamma| = 7 \cdot 8 \cdot 3 = 168$.
+(b) The map $\sigma(x) = x^2$ is an automorphism of the field $\mathbb{F}_8$, of order $3$: $\sigma^3(x) = x^8 = x$, and $\sigma$ is not the identity since $x^2 \ne x$ for $x \notin \lbrace 0, 1 \rbrace$. Because $\sigma$ respects sums and products, the composite of two maps of the form $x \mapsto a\,\sigma^i(x) + b$ is again of that form, and so is the inverse; so $\Gamma$ is a group. Its elements are all different: a map $g$ in $\Gamma$ gives back $b = g(0)$, then $a = g(1) - b$, then $\sigma^i(x) = (g(x) - b)/a$. So $|\Gamma| = 7 \cdot 8 \cdot 3 = 168$.
 
-The translations are still normal: conjugating $x \mapsto x + c$ by $g(x) = a\,\phi^i(x) + b$ gives $x \mapsto x + a\,\phi^i(c)$. So $\Gamma$ is not simple. The eight subgroups of order $7$ found in (a) lie in $\Gamma$, and $n_7(\Gamma)$ divides $24$ and is $1$ modulo $7$, so it is $8$.
+The translations are still normal: conjugating $x \mapsto x + c$ by $g(x) = a\,\sigma^i(x) + b$ gives $x \mapsto x + a\,\sigma^i(c)$. So $\Gamma$ is not simple. The eight subgroups of order $7$ found in (a) lie in $\Gamma$, and $n_7(\Gamma)$ divides $24$ and is $1$ modulo $7$, so it is $8$.
 
-For $n_3$: a Sylow $3$-subgroup has order $3$, and $\langle \phi \rangle$ is one. An element $g(x) = a\,\phi^i(x) + b$ commutes with $\phi$ exactly when $a\,\phi^{i+1}(x) + b = a^2 \phi^{i+1}(x) + b^2$ for all $x$; putting $x = 0$ gives $b = b^2$, and then $x = 1$ gives $a = a^2$. So $a = 1$ and $b \in \lbrace 0, 1 \rbrace$, and the centraliser of $\langle \phi \rangle$ has $2 \cdot 3 = 6$ elements. The quotient $N_\Gamma(\langle \phi \rangle) / C_\Gamma(\langle \phi \rangle)$ embeds in the automorphism group of a group of order $3$, of order $2$ ([[grp.homs.n-over-c]]). If some $g$ conjugated $\phi$ to $\phi^2$, then $g \circ \phi = \phi^2 \circ g$, that is $a\,\phi^{i+1}(x) + b = a^4 \phi^{i+2}(x) + b^4$ for all $x$; putting $x = 0$ and then $x = 1$ gives $b = b^4$ and $a = a^4$, so $a^3 = 1$ and $a = 1$, as the order of $a$ divides $7$; then $\phi^{i+1} = \phi^{i+2}$, so $\phi$ would be the identity. So the normaliser of $\langle \phi \rangle$ is its centraliser, of order $6$, and $n_3(\Gamma) = 168/6 = 28$.
+For $n_3$: a Sylow $3$-subgroup has order $3$, and $\langle \sigma \rangle$ is one. An element $g(x) = a\,\sigma^i(x) + b$ commutes with $\sigma$ exactly when $a\,\sigma^{i+1}(x) + b = a^2 \sigma^{i+1}(x) + b^2$ for all $x$; putting $x = 0$ gives $b = b^2$, and then $x = 1$ gives $a = a^2$. So $a = 1$ and $b \in \lbrace 0, 1 \rbrace$, and the centraliser of $\langle \sigma \rangle$ has $2 \cdot 3 = 6$ elements. The quotient $N_\Gamma(\langle \sigma \rangle) / C_\Gamma(\langle \sigma \rangle)$ embeds in the automorphism group of a group of order $3$, of order $2$ ([[grp.homs.n-over-c]]). If some $g$ conjugated $\sigma$ to $\sigma^2$, then $g \circ \sigma = \sigma^2 \circ g$, that is $a\,\sigma^{i+1}(x) + b = a^4 \sigma^{i+2}(x) + b^4$ for all $x$; putting $x = 0$ and then $x = 1$ gives $b = b^4$ and $a = a^4$, so $a^3 = 1$ and $a = 1$, as the order of $a$ divides $7$; then $\sigma^{i+1} = \sigma^{i+2}$, so $\sigma$ would be the identity. So the normaliser of $\langle \sigma \rangle$ is its centraliser, of order $6$, and $n_3(\Gamma) = 168/6 = 28$.
 
 So $\Gamma$ has the same numbers of Sylow $7$- and Sylow $3$-subgroups as $\mathrm{PSL}_2(\mathbb{F}_7)$, and is not simple: it has $n_2 = 1$, against $21$. The Sylow numbers at two primes do not decide simplicity. In (a) the group $F \times C_3$ has $n_3 = 1$, since its subgroup $\lbrace e \rbrace \times C_3$ is central of order $3$ and so lies in every Sylow $3$-subgroup.
 
@@ -617,23 +619,23 @@ So $\Gamma$ has the same numbers of Sylow $7$- and Sylow $3$-subgroups as $\math
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.12 form=explore marking=judged level=4 check=none -->
-**Exercise 12.** (a) Run the four tests on every order from $201$ to $260$ and list the orders that pass the sieve. (b) For each order that passes, decide whether a simple group of that order exists, or say what would be needed to decide.
+<!-- unit: kind=exercise id=x.grp.classification.simple-groups-up-to-200.12 form=explore marking=judged level=4 check=attacked -->
+**Exercise 12.** Is there a non-abelian simple group whose order lies between $201$ and $260$? (a) For most orders in this range a few lines of arithmetic show that no group of that order is simple. Find the orders that resist such quick arguments, and say which arguments you used. (b) For each order left, decide whether a simple group of that order exists, or say what would be needed to decide.
 
 <details>
 <summary>Solution</summary>
 
-**(a)** Only $240$ and $252$ pass. (The script runs the tests; by hand, most orders fail T2 or T3 at once.) For $240 = 2^4 \cdot 3 \cdot 5$ the values left are $15$ for $n_2$; $10, 16, 40$ for $n_3$; $16$ for $n_5$. For $252 = 2^2 \cdot 3^2 \cdot 7$ they are $7, 9, 21, 63$ for $n_2$; $7, 28$ for $n_3$; $36$ for $n_7$.
+**(a)** With sixty orders to try, the efficient course is to run cheap general tests over all of them and keep the hard arguments for what survives. The natural tests are the four of [[grp.classification.order-sieve]], which [[grp.classification.simple-order-filters]] shows every order of a non-abelian simple group passes. Only $240$ and $252$ pass them. A reader who used fewer tests has more orders left, each removable by one of the four. Counting the elements of order $p$ in the Sylow $p$-subgroups of prime order removes neither survivor: at $240$ the elements of orders $3$ and $5$ number at most $40 \cdot 2 + 16 \cdot 4 = 144$, and at $252$ the $36 \cdot 6 = 216$ elements of order $7$ leave $36$ others, room for a Sylow $3$-subgroup and a Sylow $2$-subgroup, which together have at most $9 + 4 - 1 = 12$ elements. (The script runs the tests; by hand, most orders fail T2 or T3 at once.) For $240 = 2^4 \cdot 3 \cdot 5$ the values left are $15$ for $n_2$; $10, 16, 40$ for $n_3$; $16$ for $n_5$. For $252 = 2^2 \cdot 3^2 \cdot 7$ they are $7, 9, 21, 63$ for $n_2$; $7, 28$ for $n_3$; $36$ for $n_7$.
 
 **(b)** Neither order carries a simple group. Suppose $G$ is simple of the order in question.
 
-*Order 240.* Here $n_5 = 16$, so $N_G(P)$ has order $240/16 = 15$ for each Sylow $5$-subgroup $P$, and a group of order $15$ is cyclic ([[grp.sylow.order-pq]]). An element $g$ of order $15$ generates a cyclic group with exactly one subgroup $P$ of order $5$; $\langle g \rangle$ centralises $P$, so $\langle g \rangle \le N_G(P)$, and by orders $\langle g \rangle = N_G(P)$. So the cyclic subgroups of order $15$ are exactly the sixteen normalisers, and $G$ has $16 \cdot \varphi(15) = 16 \cdot 8 = 128$ elements of order $15$, besides $16 \cdot 4 = 64$ of order $5$.
+*Order 240.* Here $n_5 = 16$, so $N_G(P)$ has order $240/16 = 15$ for each Sylow $5$-subgroup $P$, and a group of order $15$ is cyclic ([[grp.sylow.order-pq]]). An element $g$ of order $15$ generates a cyclic group with exactly one subgroup $P$ of order $5$; $\langle g \rangle$ centralises $P$, so $\langle g \rangle \le N_G(P)$, and by orders $\langle g \rangle = N_G(P)$. So the cyclic subgroups of order $15$ are exactly the normalisers of the Sylow $5$-subgroups. These sixteen normalisers are different: each is cyclic of order $15$ and so has exactly one subgroup of order $5$, which is the $P$ it normalises. A cyclic group of order $15$ has $8$ generators, the powers $g^j$ with $j$ prime to $15$, and two different cyclic subgroups share no generator; so $G$ has $16 \cdot 8 = 128$ elements of order $15$, besides $16 \cdot 4 = 64$ of order $5$.
 
 Now count the pairs $(X, P)$ with $X$ of order $3$, $P$ a Sylow $5$-subgroup and $X \le N_G(P)$. Each cyclic $N_G(P)$ has one subgroup of order $3$, so there are $16$ pairs. The subgroups of order $3$ are the Sylow $3$-subgroups, all conjugate, and conjugating by $g$ carries the pairs containing $X$ to the pairs containing $gXg^{-1}$; so each lies in the same number $f$ of pairs, and $n_3 \cdot f = 16$. Of $10, 16, 40$ only $16$ divides $16$, so $n_3 = 16$ and $G$ has $32$ elements of order $3$. Then $64 + 128 + 32 = 224$ elements have order $3$, $5$ or $15$, and the other $16$ include every element of every Sylow $2$-subgroup, which has $16$ elements. So there is one Sylow $2$-subgroup, which is normal: a contradiction.
 
 *Order 252.* Here $n_7 = 36$, so $G$ has $36 \cdot 6 = 216$ elements of order $7$, and the set $Y$ of elements of other orders has $36$ elements, the identity included. Each Sylow $3$-subgroup has order $9$ and $n_3 \ge 7$. If any two met only in $e$, they would hold at least $7 \cdot 8 = 56$ elements other than $e$, all in $Y$, which has only $35$. So two of them, $P \ne Q$, meet in $D$ of order $3$. As at order $144$, $P$ and $Q$ are abelian and normalise $D$, so $N = N_G(D)$ has at least $27$ elements and order a multiple of $9$ dividing $252$: $36$, $63$, $126$ or $252$. It is not $252$, since $D$ is not normal. Indices $4$ and $2$ are excluded because $252$ divides neither $12$ nor $1$. So $|N| = 36$. Then $7$ does not divide $|N|$, so $N$ has no element of order $7$ and $N \subseteq Y$; both have $36$ elements, so $N = Y$. But $Y$ is a union of conjugacy classes, since conjugation preserves orders; so $N$ is a normal subgroup of order $36$, a contradiction.
 
-*What else a reader might find.* The two arguments are the two moves of the lesson: at $240$ a count of elements, made possible by counting pairs; at $252$ the normaliser of a Sylow intersection, finished by a count of elements. Running the tests further, $360$ passes and carries the simple group $A_6$. It is a known fact, not proved here, that the orders of non-abelian simple groups below $1000$ are $60$, $168$, $360$, $504$ and $660$.
+*What else a reader might find.* The two arguments are the two moves of the lesson: at $240$ a count of elements, made possible by counting pairs; at $252$ the normaliser of a Sylow intersection, finished by a count of elements. Running the tests further, the orders from $261$ to $360$ that pass are $264$, $280$, $288$, $315$, $336$, $351$ and $360$. Among them, $280$ is the order of [[x.grp.classification.simple-groups-up-to-200.06]], removed there by a count of elements, and $360$ carries the simple group $A_6$. It is a known fact, not proved here, that the orders of non-abelian simple groups below $1000$ are $60$, $168$, $360$, $504$ and $660$.
 
 **Techniques.** [[tech.sieve-the-orders]], [[tech.count-two-ways]], [[tech.count-elements-until-no-room]], [[tech.normalise-a-sylow-intersection]].
 
@@ -687,16 +689,37 @@ Exercise 4(b) uses none of these: it reads off the cycle types of $A_5$. Proof B
 
 ## Check record
 
-**Not yet attacked.** No second agent has read this lesson. Every unit is marked `none` or `script`; none is marked `attacked`.
+**Attack, round 1 (2026-12-05).** A second agent examined the whole lesson: the front matter, the opening paragraph, the pair, the definition of the four tests, the five theorems and their five proofs with the comparison of the proofs on order $120$, the three examples, the four false statements, Exercises 1 to 12, and the sections on techniques, connections and this record. It recomputed the whole sieve up to $200$ (the $139$ orders, the $49$, $71$ and $11$ orders removed first by T2, T3 and T4, the eight survivors and every row of values left), the survivors $240$ and $252$ from $201$ to $260$ with their values, the order $12$ as the smallest unforced order that is not a prime power, $\mathrm{PSL}_2(\mathbb{F}_7)$ from its three generators (order $168$, element orders, $n_7 = 8$, $n_3 = 28$, $n_2 = 21$, simplicity, and the $28$ subgroups of order $3$ each normalising two Sylow $7$-subgroups), $D_{28}$, $A_5$, $A_5 \times C_3$, $S_4 \times C_3$, the elements of odd order of $A_6$, and the groups $F$, $F \times C_3$ and $\Gamma$ of Exercise 11; it re-derived every proof and solution and checked the forms of the exercises, and found every concrete claim right and no proof that fails. It raised 20 objections: 1 error, 1 gap, 3 unclear points and 15 nits. Each was checked before it was answered, by re-deriving the mathematics and, where a number or a group was in question, by the script or by sympy (the survivors from $261$ to $360$, the Sylow $2$-subgroups of $A_5$, the action of $\mathrm{SL}_2(\mathbb{F}_7)$ on the projective line). Nineteen were accepted and resolved by a change; objection 20 asked for none. None is open, and no unit is disputed. Every unit is now marked `attacked`. The changes made in this round, including the reworded statement of Exercise 12 and the new sentences in the example on order $168$ and in Exercise 7, were not attacked again; the script was rerun on them and asserts their new concrete claims.
 
-**The rule for `script`.** A unit keeps `script` only when the script asserts every concrete claim it makes about named finite groups or particular integers; general facts it merely cites do not take the mark away. A unit whose own statement is general (about every group of an order, or every order), or which proves a general claim by an argument of its own, is `none`, even where the script checks instances of it. By this rule the theorems, their proofs, the pair (its claims are about every group of order $84$ or $72$), the examples of orders $144$ and $168$, the false statement on the prime $5$, and Exercises 2, 3, 4, 5, 6, 8, 9, 10 and 12 are `none`. Exercise 4 is `none` because part (c) is a general claim about every simple group of order $168$.
+1. [[grp.classification.pair-order-84-and-order-72]], *error.* The answer to the prompt said that a simple group of order $n$ must have $n_p > 1$ for every prime $p$ dividing $n$, which is false for $C_p$. *Fixed:* it now says "a non-abelian simple group", and adds in a parenthesis that both conditions fail for $C_p$.
+2. [[x.grp.classification.simple-groups-up-to-200.07]], *gap.* The solution showed that the $15$ products of two disjoint transpositions lie in five subgroups of order $4$, then concluded $n_2(A_5) = 5$ without showing that every subgroup of order $4$ is one of the five. *Fixed:* the solution now names the five subgroups $V_1, \dots, V_5$, shows they are different, and uses that every Sylow $2$-subgroup is conjugate to $V_5$ ([[grp.sylow.conjugacy]]) and that $g V_5 g^{-1} = V_{g(5)}$. The reason for [[grp.sylow.conjugacy]] in `assumes` names Exercise 7. The script asserts that the Sylow $2$-subgroups of $A_5$ are exactly the five $V_i$.
+3. [[grp.classification.simple-order-filters]], paragraph after the statement, *unclear.* It said the hypothesis "non-abelian" is used in parts 1, 2 and 4, omitting part 3 (whose proof uses part 1) and part 5 (which rests on parts 3 and 4), and said only parts 1 and 2 fail without it, while $C_5$ breaks parts 3 and 5 and $C_2$ with $H = \lbrace e \rbrace$ breaks part 4. *Fixed:* the paragraph now says where each part uses the hypothesis and gives a witness for the failure of every part: $C_5$ for parts 1, 3 and 5, and $C_2$ for parts 2 and 4 ($A_2$ has one element). The script asserts these instances.
+4. [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]], *Uses*, *nit.* The proof quotes [[grp.linear.psl-simple]] and uses the Sylow congruences at orders $105$ and $132$, but *Uses* listed neither. *Fixed:* *Uses* now lists [[grp.sylow.counting]] and [[grp.linear.psl-simple]] (quoted), beside [[grp.zoo.psl2-f7]], which the proof uses for the order of the group.
+5. [[grp.classification.no-simple-of-order-120.proof-too-many-five-cycles]], *Uses*, *nit.* It lacked [[grp.sylow.counting]] (the values of $n_5$, taken from Proof A) and a citation for the order $360$ of $A_6$. *Fixed:* *Uses* now lists [[grp.sylow.counting]] and [[grp.permutations.alternating-group]]; Proof A, which also uses $|A_6| = 360$, now lists [[grp.permutations.alternating-group]] too.
+6. [[grp.classification.no-simple-of-order-180.proof-sylow-3-intersection]], case $n_5 = 6$, *nit.* The parenthesis said that a subgroup of index $2$ contains the square of every element, hence every element of odd order, without a reason. *Fixed:* it now gives both reasons: $(gH)^2 = H$ in the quotient of order $2$, and an element $g$ of odd order $2j + 1$ is $(g^{j+1})^2$.
+7. Opening paragraph (not a unit), *nit.* "An abelian simple group has prime order" was argued only for finite groups, and the lesson never said its groups are finite. *Fixed:* the paragraph now opens by saying that all groups in the lesson are finite.
+8. [[grp.classification.eg-order-168-sylow-numbers]], *nit.* It identified $\mathrm{PSL}_2(\mathbb{F}_7)$ with the permutation group generated by $x \mapsto x + 1$, $x \mapsto 2x$ and $x \mapsto -1/x$ without a reason. *Fixed:* the example now lets $\mathrm{SL}_2(\mathbb{F}_7)$ act on the projective line by $x \mapsto (ax + b)/(cx + d)$, shows that the kernel is $\lbrace I, -I \rbrace$ (a matrix fixing $\infty$, $0$ and $1$ is scalar), names matrices of determinant $1$ giving the three maps, and says the script finds that they generate all $168$ permutations of the image. The script asserts the kernel, the three matrices, and that the image of $\mathrm{SL}_2(\mathbb{F}_7)$ is exactly the group generated, of order $168$.
+9. [[x.grp.classification.simple-groups-up-to-200.03]], closing remark, *nit.* "The count needs the value of $n_2$ as well" overstated: it needs only $n_2 > 1$. *Fixed:* the remark now says that the count needs $n_2 > 1$, which part 3 of the theorem on filters gives, and that the congruence needs nothing about $n_2$.
+10. [[x.grp.classification.simple-groups-up-to-200.02]], *Where else*, *unclear.* It described the case $n_5 = 36$ at order $180$ as one where the Sylow $3$-subgroups "are not assumed to meet only in $e$", while that proof assumes it for a contradiction. *Fixed:* it now says that there the count is used to show that two Sylow $3$-subgroups must meet in more than $e$.
+11. [[x.grp.classification.simple-groups-up-to-200.08]], last paragraph, *nit.* "Two groups of order $105$ show it" is wrong for a universal statement, and $C_7 \rtimes C_3$ left the action unnamed. *Fixed:* the paragraph now says "For example", names the action of $C_3$ (the maps $x \mapsto 2^j x$ on the translations of $\mathbb{F}_7$, the model the script builds) and says that both groups have a normal Sylow $7$-subgroup, as they must.
+12. [[x.grp.classification.simple-groups-up-to-200.12]], *What else*, *nit.* "Running the tests further, $360$ passes" hid that $264$, $280$, $288$, $315$, $336$ and $351$ pass first, and that $280$, the order of Exercise 6, is a survivor removed by a count. Recomputed: the orders from $261$ to $360$ that pass are exactly these and $360$. *Fixed:* the paragraph lists them, points to Exercise 6 for $280$, and keeps $A_6$ for $360$. The script asserts the list.
+13. [[x.grp.classification.simple-groups-up-to-200.12]], order $240$, *nit.* "The cyclic subgroups of order $15$ are exactly the sixteen normalisers" used without saying it that different Sylow $5$-subgroups have different normalisers. *Fixed:* the solution now says that each normaliser is cyclic of order $15$ with one subgroup of order $5$, the $P$ it normalises, so the sixteen are different; it also says why the sixteen cyclic groups give $16 \cdot 8$ elements of order $15$ (eight generators each, none shared).
+14. [[x.grp.classification.simple-groups-up-to-200.12]], statement, *nit.* "Run the four tests" named the move [[tech.sieve-the-orders]] in the statement. *Fixed:* the statement now asks whether there is a non-abelian simple group of an order from $201$ to $260$, and in part (a) for the orders that resist quick arguments, with the arguments used. The solution of (a) now starts by saying how the move could be chosen, then runs the four tests, and says what a reader who used fewer tests, or a count of elements of prime order, would find; the script asserts that arithmetic. The form, level and id are unchanged.
+15. Notation, *nit.* $\varphi$ was the coset homomorphism in part 4 of the proof of the theorem on filters and Euler's function in Exercise 12, and $\phi$ was the Frobenius map in Exercise 11. *Fixed:* the coset homomorphism is now $\rho$, the Frobenius map is $\sigma$, and Exercise 12 counts the eight generators of a cyclic group of order $15$ in words.
+16. Remark after [[grp.classification.simple-order-filters.proof-from-earlier-results]], *nit.* It cited [[grp.actions.transitive-is-coset-action]] as a warrant, but the id was not in `assumes`. *Fixed:* it is added to `assumes`, with the remark named as its use.
+17. Front matter, `assumes` entry [[grp.classification.order-12-normal-sylow]], *nit.* Its reason named only Exercise 9, but [[grp.classification.false-unforced-means-simple]] also cites it. *Fixed:* the reason now names both.
+18. This record, *nit.* It said the script asserts "$n_7 = 1$ in $C_7 \times A_4$" for the pair, a group the text never mentions. *Fixed:* that assertion is removed from the script and from this record.
+19. [[grp.classification.false-unforced-means-simple]] and [[x.grp.classification.simple-groups-up-to-200.01]], *unclear.* Both carried `script` while each had a sentence arguing a general claim by its own reasoning: the false statement about every group of order $12$ with three Sylow $2$-subgroups, and Exercise 1 that no group of the listed orders is simple. *Fixed* by turning both sentences into citations, so that `script` stays true under the rule below: the false statement now cites part 5 of [[grp.classification.simple-order-filters]] (test T4) and the arithmetic $3!/2 = 3$, which the script asserts; Exercise 1 now cites [[grp.sylow.normal-iff-unique]] and part 3 of the same theorem.
+20. Whole lesson, *nit (observation).* The route (a sieve; order $120$ by a subgroup of index $3$ in $A_6$; orders $144$ and $180$ by the normaliser of a Sylow $3$-intersection) is the standard one, but the wording is not a close paraphrase of any source, and no banned word occurs. *Not changed:* the attacker asked for no fix; the new text of this round was written in the same way, and none of the words that section 9 of the format bans occurs in it.
 
-**Units marked `script`.** [[grp.classification.eg-sieve-table]], [[grp.classification.false-unforced-means-simple]], [[grp.classification.false-filters-suffice]], [[grp.classification.false-simple-order-not-prime-power]], and Exercises 1, 7 and 11. The minimality claims in the two false statements on orders $12$ and $56$ are about integers (no smaller order has the property), which the script checks over every smaller integer; the statement that no group of order $12$ or $56$ is simple is cited from other units. [[grp.classification.false-simple-order-divisible-by-5]] is `none`: its claim that $168$ is the smallest witness rests on the main theorem, which is general; the script still checks the simplicity of $\mathrm{PSL}_2(\mathbb{F}_7)$ and which survivors of the sieve are not multiples of $5$.
+**The rule for `script`.** A unit keeps `script` only when the script asserts every concrete claim it makes about named finite groups or particular integers; general facts it merely cites do not take the mark away. A unit whose own statement is general (about every group of an order, or every order), or which proves a general claim by an argument of its own, does not carry `script`, even where the script checks instances of it. By this rule the theorems, their proofs, the pair (its claims are about every group of order $84$ or $72$), the examples of orders $144$ and $168$, the false statement on the prime $5$, and Exercises 2, 3, 4, 5, 6, 8, 9, 10 and 12 carry `attacked` without `script`. Exercise 4 lacks `script` because part (c) is a general claim about every simple group of order $168$.
+
+**Units marked `script`.** [[grp.classification.eg-sieve-table]], [[grp.classification.false-unforced-means-simple]], [[grp.classification.false-filters-suffice]], [[grp.classification.false-simple-order-not-prime-power]], and Exercises 1, 7 and 11. The minimality claims in the two false statements on orders $12$ and $56$ are about integers (no smaller order has the property), which the script checks over every smaller integer; the statement that no group of order $12$ or $56$ is simple is cited from other units, and the reason why three Sylow $2$-subgroups do not fit at order $12$ is cited from part 5 of the theorem on filters, with the arithmetic $3!/2 = 3$ asserted. In Exercise 1 the closing sentence, that no group of the listed orders is simple, is likewise cited. [[grp.classification.false-simple-order-divisible-by-5]] lacks `script`: its claim that $168$ is the smallest witness rests on the main theorem, which is general; the script still checks the simplicity of $\mathrm{PSL}_2(\mathbb{F}_7)$ and which survivors of the sieve are not multiples of $5$.
 
 **What the script asserts.** `checks/simple_up_to_200.py` asserts:
 
 - the four tests over every order up to $200$: the $139$ composite orders that are not prime powers, the $49$, $71$ and $11$ orders removed first by T2, T3 and T4, the eight survivors, the values left at each prime for the survivors from $60$ on, and the Sylow numbers $5$, $10$, $6$ of $A_5$ (the sieve table);
-- that $12$ is the smallest order, not a prime power, at which no prime is forced; that $56$ is the only order below $60$ that passes the sieve, with $8!/2 = 20160$ and $7!/2 = 2520$ both multiples of $56$; that $C_5$ and $C_2$ are simple; that $\mathrm{PSL}_2(\mathbb{F}_7)$, built on the projective line, has order $168$ and is simple; that $132$, $144$, $168$ are the survivors from $60$ to $200$ not divisible by $5$ (the four false statements);
-- the answers of Exercise 1 and every list of allowed values in its solution; the counts $24$, $20$, $15$ of five-cycles, three-cycles and products of two disjoint transpositions in $A_5$, its Sylow numbers $6$, $10$, $5$, the Sylow numbers $5$, $10$, $6$ of $A_5 \times C_3$, the kernel of order $3$, and the image of index $6$ in $A_6$ (Exercise 7); for $F$, $F \times C_3$ and $\Gamma$, their orders, $n_7(F) = n_7(F \times C_3) = n_7(\Gamma) = 8$, $n_3(F \times C_3) = 1$, $n_3(\Gamma) = 28$, $n_2(\Gamma) = 1$, the normal subgroup of order $8$ in each, the centraliser of order $6$ of $\phi$, and that neither is simple (Exercise 11).
+- that $12$ is the smallest order, not a prime power, at which no prime is forced; that $56$ is the only order below $60$ that passes the sieve, with $8!/2 = 20160$ and $7!/2 = 2520$ both multiples of $56$; that $C_5$ and $C_2$ are simple; that $\mathrm{PSL}_2(\mathbb{F}_7)$, built on the projective line, has order $168$ and is simple; that $3!/2 = 3$ is not a multiple of $12$; that $132$, $144$, $168$ are the survivors from $60$ to $200$ not divisible by $5$ (the four false statements);
+- the answers of Exercise 1 and every list of allowed values in its solution; the counts $24$, $20$, $15$ of five-cycles, three-cycles and products of two disjoint transpositions in $A_5$, its Sylow numbers $6$, $10$, $5$, that its Sylow $2$-subgroups are exactly the five subgroups $V_i$, the Sylow numbers $5$, $10$, $6$ of $A_5 \times C_3$, the kernel of order $3$, and the image of index $6$ in $A_6$ (Exercise 7); for $F$, $F \times C_3$ and $\Gamma$, their orders, $n_7(F) = n_7(F \times C_3) = n_7(\Gamma) = 8$, $n_3(F \times C_3) = 1$, $n_3(\Gamma) = 28$, $n_2(\Gamma) = 1$, the normal subgroup of order $8$ in each, the centraliser of order $6$ of $\sigma$, and that neither is simple (Exercise 11).
 
-It also asserts instances only, which do not earn the mark: for the pair, the arithmetic, the four Sylow $3$-subgroups of $S_4 \times C_3$ and the kernel of order $3$, and $n_7 = 1$ in $C_7 \times A_4$; the values $k!/2$ used in the theorem on filters; the counts at orders $105$ and $132$; the simplicity of $A_5$; for order $120$, that $|A_6| = 360$, that $A_6$ has $144$ elements of order $5$ and is simple, and that $S_3$ has no element of order $5$; for orders $144$ and $180$, the arithmetic of the arguments and the $225$ elements of odd order of $A_6$; for order $168$, the allowed values and, in $\mathrm{PSL}_2(\mathbb{F}_7)$, $n_7 = 8$, $n_3 = 28$, $n_2 = 21$, the numbers of elements of each order, normalisers of order $21$, and that each subgroup of order $3$ normalises exactly two Sylow $7$-subgroups (Exercise 10); for Exercise 2, that the seven Sylow $2$-subgroups of $D_{28}$ meet pairwise in the rotations of order dividing $4$; the arithmetic of Exercises 3, 5, 6, 9 and 12, including that $240$ and $252$ are the only orders from $201$ to $260$ that pass the sieve; the element orders of $A_5$ and the values $k!/2$ against $168$ in Exercise 4; and $n_7 = 1$ in $C_{105}$ and in $C_5 \times (C_7 \rtimes C_3)$ in Exercise 8.
+It also asserts instances only, which do not earn the mark: for the pair, the arithmetic, the four Sylow $3$-subgroups of $S_4 \times C_3$ and the kernel of order $3$; the values $k!/2$ used in the theorem on filters, and its witnesses without the hypothesis "non-abelian" ($C_5$ has one Sylow $5$-subgroup, $1!/2$ is not an integer, $A_2$ has one element); the counts at orders $105$ and $132$; the simplicity of $A_5$; for order $120$, that $|A_6| = 360$, that $A_6$ has $144$ elements of order $5$ and is simple, and that $S_3$ has no element of order $5$; for orders $144$ and $180$, the arithmetic of the arguments and the $225$ elements of odd order of $A_6$; for order $168$, the allowed values, the realisation of $\mathrm{PSL}_2(\mathbb{F}_7)$ (the $336$ matrices of $\mathrm{SL}_2(\mathbb{F}_7)$ act on the projective line with kernel $\lbrace I, -I \rbrace$, the three generators come from the matrices named, of determinant $1$, and the image is exactly the group they generate, of order $168$) and, in $\mathrm{PSL}_2(\mathbb{F}_7)$, $n_7 = 8$, $n_3 = 28$, $n_2 = 21$, the numbers of elements of each order, normalisers of order $21$, and that each subgroup of order $3$ normalises exactly two Sylow $7$-subgroups (Exercise 10); for Exercise 2, that the seven Sylow $2$-subgroups of $D_{28}$ meet pairwise in the rotations of order dividing $4$; the arithmetic of Exercises 3, 5, 6, 9 and 12, including that $240$ and $252$ are the only orders from $201$ to $260$ that pass the sieve, that $264$, $280$, $288$, $315$, $336$, $351$ and $360$ are those from $261$ to $360$, the eight generators of a cyclic group of order $15$, and the bare counts $144 < 240$ and $36 \ge 12$ at $252$; the element orders of $A_5$ and the values $k!/2$ against $168$ in Exercise 4; and $n_7 = 1$ in $C_{105}$ and in $C_5 \times (C_7 \rtimes C_3)$ in Exercise 8.

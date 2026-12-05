@@ -24,10 +24,10 @@ This cluster is background for the rest of the group-theory library: every lesso
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units | Attacks |
 |---|---|---|---|---|---|
-| 01-sets-families-multisets.md | 21 | 0 | 0 | 0 | none yet |
-| 02-equivalence-and-partition.md | 19 | 0 | 0 | 0 | none yet |
-| 03-well-defined-map.md | 20 | 0 | 0 | 0 | none yet |
-| 04-poset.md | 17 | 0 | 0 | 0 | none yet |
+| 01-sets-families-multisets.md | 21 | 24 | 0 | 0 | first attack answered; second attack running |
+| 02-equivalence-and-partition.md | 19 | 17 | 0 | 0 | first attack answered; second attack running |
+| 03-well-defined-map.md | 20 | 17 | 0 | 0 | first attack answered; second attack running |
+| 04-poset.md | 17 | 26 | 0 | 0 | first attack answered; second attack running |
 | 05-order-isomorphism.md | not written | | | | |
 | 06-chains-and-antichains.md | not written | | | | |
 | 07-zorn.md | not written | | | | |

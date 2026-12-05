@@ -5,13 +5,27 @@ cluster: grp.order
 state: draft
 assumes:
   - id: grp.foundations.group
-    reason: No statement of this lesson needs a group. The examples of left translation and of element orders, and the solutions of Exercises 11 and 21, use the group axioms.
+    reason: One statement uses a group, the theorem on multisets as tuples up to reordering, which is stated as an action of S_n on X^n and whose proofs use inverses in S_n. The examples of left translation and of element orders, and the solutions of Exercises 11 and 21, use the group axioms.
+  - id: grp.actions.action
+    reason: The theorem on multisets as tuples up to reordering is stated for the action of S_n on X^n by moving entries between positions, and checks that this rule is a left action.
+  - id: grp.actions.orbit
+    reason: Statements 1 and 2 of the theorem on multisets as tuples up to reordering are about the orbits of S_n on X^n, and Proof B picks one tuple in each orbit.
+  - id: grp.foundations.subgroups-of-cyclic
+    reason: Case 2 of the pair uses that C_12 has exactly one subgroup of each order dividing 12, to list the chains of subgroups of prime index.
+  - id: grp.zoo.q-and-q-mod-z
+    reason: The witness of the false statement about injective self-maps uses the Prüfer p-group and its description by fractions a / p^k modulo 1.
+  - id: grp.cosets.coset
+    reason: The solution of Exercise 5 writes f^{-1}(f(H)) as the union of the cosets h ker f over h in H.
+  - id: grp.cosets.quotient-group
+    reason: The remark after the solution of Exercise 21 uses the quotient groups G/M, G/N and G/(M ∩ N) by normal subgroups M and N.
+  - id: grp.homs.first-isomorphism
+    reason: The remark after the solution of Exercise 21 deduces that G/(M ∩ N) is isomorphic to a subgroup of G/M x G/N from the kernel of the map by components.
   - id: grp.foundations.order-of-element
     reason: The example of element orders in C_4 and V_4, and Exercise 20, record the order of each element of a group.
   - id: grp.permutations.cycle-decomposition
     reason: The pair, the example of cycle types in S_4, the false statement about sets of cycle lengths and Exercises 7, 12 and 13 write a permutation as a product of disjoint cycles, fixed points included as cycles of length 1.
   - id: grp.permutations.sign
-    reason: The example of images and preimages under the sign map S_3 -> {1, -1}, the example of a preimage of an image, and Exercise 1 use the sign homomorphism.
+    reason: The example of images and preimages under the sign map S_3 -> {1, -1}, the example of a preimage of an image, and Exercise 1 use the sign homomorphism. The false statement about sets of cycle lengths uses that conjugate permutations have the same sign, since the sign is a homomorphism to an abelian group.
   - id: grp.homs.homomorphism
     reason: The example of a preimage of an image, and the solutions of Exercises 5, 11(b) and 21(b), use homomorphisms and their kernels.
   - id: grp.permutations.conjugacy-is-cycle-type
@@ -52,7 +66,7 @@ connections:
     reason: The Jordan–Hölder theorem says that the composition factors of a finite group form a well-defined multiset of isomorphism types; the pair of this lesson shows the multiset of their orders for C_12.
 checks:
   scripts: [checks/sets_families_multisets.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 24, open: 0, note: "one attack, 24 objections (3 errors, 4 gaps, 6 unclear, 11 nits); 23 accepted in full, 1 accepted in part and answered in part; 20 units changed after it, not re-attacked"}
 ---
 
 # Sets, maps, families, multisets and relations
@@ -61,7 +75,7 @@ This lesson fixes the language of sets that the rest of group theory speaks: map
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.order.pair-cycle-type-and-composition-factors check=script -->
+<!-- unit: kind=pair id=grp.order.pair-cycle-type-and-composition-factors check=attacked,script -->
 **Two lists in which order does not matter and repetition does.**
 
 *Case 1: the cycle lengths of a permutation.* In $S_5$ let $\tau = (1\,2)(3\,4)$. Written as a product of disjoint cycles with its fixed point shown, it is $(1\,2)(3\,4)(5)$, and its cycle lengths are $2, 2, 1$. The same permutation can be written $(3\,4)(5)(1\,2)$, with lengths listed as $2, 1, 2$: disjoint cycles commute, so the order of listing carries no information. Now compare $\tau$ with $\sigma = (1\,2)$, written $(1\,2)(3)(4)(5)$, with lengths $2, 1, 1, 1$. Both have the lengths $1$ and $2$ and no others, and both have order $2$. But $\tau$ has two cycles of length $2$ and $\sigma$ has one.
@@ -85,35 +99,37 @@ Replacing the list by its set of entries loses the repetitions, and with them re
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.order.family check=none -->
+<!-- unit: kind=definition id=grp.order.family check=attacked -->
 **Definition (indexed family).** Let $I$ and $X$ be sets. A *family of elements of $X$ indexed by $I$* is a map $x \colon I \to X$. Its value at $i$ is written $x_i$, and the family is written $(x_i)_{i \in I}$. The set $I$ is the *index set*, and the *members* of the family are its values, the elements of the set $\lbrace x_i : i \in I \rbrace$. When $I = [n]$ a family is a *finite sequence* or *$n$-tuple* $(x_1, \dots, x_n)$; when $I$ is the set of positive whole numbers it is a *sequence*.
 
 A *family of sets* $(X_i)_{i \in I}$ is a family whose members are sets; a *family of subsets* of $X$ is a family $(A_i)_{i \in I}$ with every $A_i \subseteq X$, that is, a map from $I$ to the power set of $X$.
 
-A family is not the set of its members. Two families are equal when they have the same index set and the same value at every index, so the order of the indices matters and repetitions are allowed: $A_i = A_j$ with $i \ne j$ is possible. Forgetting the indices but keeping the repetitions turns a family with finitely many indices into the multiset of its members ([[grp.order.multiset]]): the multiplicity of $A$ is the number of indices $i$ with $A_i = A$. Forgetting the repetitions as well leaves the set of members.
+A family is not the set of its members. Two families are equal when they have the same index set and the same value at every index; families, and so the elements of the products below, are compared by their values alone, and the set $X$ named as their codomain plays no part. So the order of the indices matters and repetitions are allowed: $A_i = A_j$ with $i \ne j$ is possible. Forgetting the indices but keeping the repetitions turns a family with finitely many indices into the multiset of its members ([[grp.order.multiset]]): the multiplicity of $A$ is the number of indices $i$ with $A_i = A$. Forgetting the repetitions as well leaves the set of members.
 
-<!-- unit: kind=definition id=grp.order.cartesian-product check=none -->
+<!-- unit: kind=definition id=grp.order.cartesian-product check=attacked -->
 **Definition (Cartesian product).** Let $(X_i)_{i \in I}$ be a family of sets. Its *Cartesian product* is the set of families $(x_i)_{i \in I}$ with $x_i \in X_i$ for every $i$:
 
 $$\prod_{i \in I} X_i = \Bigl\lbrace\, x \colon I \to \bigcup_{i \in I} X_i \ :\ x_i \in X_i \text{ for every } i \in I \,\Bigr\rbrace .$$
 
 An element of the product picks one element from each $X_i$, and is also called a *choice function* for the family. For each $j \in I$ the *projection* $\pi_j \colon \prod_{i} X_i \to X_j$ sends $x$ to $x_j$.
 
-Special cases. For $I = [n]$ the product is written $X_1 \times \dots \times X_n$ and its elements are the $n$-tuples $(x_1, \dots, x_n)$ with $x_i \in X_i$; an ordered pair $(s_1, s_2)$ is the map $1 \mapsto s_1$, $2 \mapsto s_2$. When every $X_i$ is the same set $X$, the product is the set $X^I$ of all maps $I \to X$, and $X^n$ means $X^{[n]}$. For $I$ the set of positive whole numbers the product is the set of sequences whose $i$-th term lies in $X_i$.
+Ordered pairs are taken as known, with $(s_1, s_2) = (t_1, t_2)$ exactly when $s_1 = t_1$ and $s_2 = t_2$, and $X_1 \times X_2$ is the set of pairs $(s_1, s_2)$ with $s_1 \in X_1$ and $s_2 \in X_2$. Relations and maps (below) are built from pairs, so pairs cannot be defined as maps without going in a circle. Sending $(s_1, s_2)$ to the family $1 \mapsto s_1$, $2 \mapsto s_2$ is a bijection from $X_1 \times X_2$ to $\prod_{i \in [2]} X_i$, and the two are identified through it.
 
-<!-- unit: kind=theorem id=grp.order.product-empty-cases check=none -->
+Special cases. For $I = [n]$ the product is written $X_1 \times \dots \times X_n$ and its elements are the $n$-tuples $(x_1, \dots, x_n)$ with $x_i \in X_i$. When every $X_i$ is the same set $X$, the product is the set $X^I$ of all maps $I \to X$ (the families are compared by their values, so the codomain $\bigcup_i X_i$ of the definition and the codomain $X$ give the same set, and when $I$ is empty both consist of the empty family alone), and $X^n$ means $X^{[n]}$. For $I$ the set of positive whole numbers the product is the set of sequences whose $i$-th term lies in $X_i$.
+
+<!-- unit: kind=theorem id=grp.order.product-empty-cases check=attacked -->
 **Proposition (empty and finite products).** Let $(X_i)_{i \in I}$ be a family of sets.
 
 1. If $I$ is empty, the product has exactly one element, the empty family.
 2. If some $X_j$ is empty, the product is empty.
 3. If $I$ is finite and every $X_i$ is finite, the product has $\prod_{i \in I} |X_i|$ elements. In particular $|Y^X| = |Y|^{|X|}$ for finite sets $X$ and $Y$.
 
-That a product of non-empty sets over an infinite index set is non-empty is not provable from the other axioms of set theory; it is one form of the axiom of choice ([[grp.order.axiom-of-choice]], [[grp.order.choice-formulations]]).
+The general statement that every product of non-empty sets is non-empty is not provable in Zermelo–Fraenkel set theory without the axiom of choice (ZF), if ZF is consistent; it is one form of the axiom of choice ([[grp.order.axiom-of-choice]], [[grp.order.choice-formulations]]).
 
-<!-- unit: kind=definition id=grp.order.multiset check=none -->
+<!-- unit: kind=definition id=grp.order.multiset check=attacked -->
 **Definition (multiset).** A *multiset* on a set $X$ is a map $m \colon X \to \mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, its *multiplicity function*; $m(x)$ is the number of times $x$ occurs. Its *support* is the set of $x$ with $m(x) > 0$. If the support is finite, the multiset is *finite* and its *size* is $\sum_{x \in X} m(x)$.
 
-Equivalent formulation: a multiset is a set of pairs $(s, m_s)$ in which the first entries are distinct and each $m_s$ is a positive whole number, the multiplicity of $s$. The pairs are the points of the graph of $m$ over its support. Either way, two multisets are equal exactly when they have the same support and the same multiplicity at each point of it: $\lbrace\!\lbrace 2, 2, 3 \rbrace\!\rbrace$ and $\lbrace\!\lbrace 2, 3 \rbrace\!\rbrace$ are different multisets with the same support.
+Equivalent formulation: a multiset on $X$ is a set of pairs $(s, m_s)$ with $s \in X$, in which the first entries are distinct and each $m_s$ is a positive whole number, the multiplicity of $s$. The pairs are the points of the graph of $m$ over its support. Either way, two multisets are equal exactly when they have the same support and the same multiplicity at each point of it: $\lbrace\!\lbrace 2, 2, 3 \rbrace\!\rbrace$ and $\lbrace\!\lbrace 2, 3 \rbrace\!\rbrace$ are different multisets with the same support.
 
 Notation. $\lbrace\!\lbrace a_1, \dots, a_n \rbrace\!\rbrace$ is the multiset of an $n$-tuple $a = (a_1, \dots, a_n)$ of elements of $X$, with multiplicity function
 
@@ -121,7 +137,7 @@ $$\mu_a(x) = \bigl|\lbrace i \in [n] : a_i = x \rbrace\bigr| .$$
 
 It is a finite multiset of size $n$. For multisets $m, m'$ on $X$: the *sum* $m + m'$ adds multiplicities, the *union* $m \vee m'$ takes the larger, $x \mapsto \max(m(x), m'(x))$, and the *intersection* $m \wedge m'$ takes the smaller. A set $A \subseteq X$ is the multiset with multiplicity $1$ on $A$ and $0$ elsewhere.
 
-<!-- unit: kind=theorem id=grp.order.multiset-as-orbit check=none -->
+<!-- unit: kind=theorem id=grp.order.multiset-as-orbit check=attacked -->
 **Theorem (multisets are tuples up to reordering).** Let $X$ be a set and $n \ge 0$. The group $S_n$ acts on $X^n$ by moving entries between positions:
 
 $$\sigma \cdot (a_1, \dots, a_n) = (a_{\sigma^{-1}(1)}, \dots, a_{\sigma^{-1}(n)}) ,$$
@@ -134,7 +150,7 @@ so that the entry in position $i$ moves to position $\sigma(i)$.
 
 The rule is a left action: $(\sigma \cdot (\rho \cdot a))_i = (\rho \cdot a)_{\sigma^{-1}(i)} = a_{\rho^{-1}\sigma^{-1}(i)} = ((\sigma\rho) \cdot a)_i$.
 
-<!-- unit: kind=definition id=grp.order.binary-relation check=none -->
+<!-- unit: kind=definition id=grp.order.binary-relation check=attacked -->
 **Definition (relation).** A *relation from $X$ to $Y$* is a subset $R \subseteq X \times Y$; write $x \mathrel{R} y$ for $(x, y) \in R$. A relation *on* $S$ is a relation from $S$ to $S$.
 
 - The *converse* of $R$ is $R^{-1} = \lbrace (y, x) : (x, y) \in R \rbrace$, a relation from $Y$ to $X$.
@@ -149,10 +165,10 @@ A relation $R$ on $S$ is
 
 A relation $R$ from $X$ to $Y$ is *total* if every $x \in X$ has at least one $y$ with $x \mathrel{R} y$, and *single-valued* if it has at most one. A map $f \colon X \to Y$ is a total, single-valued relation from $X$ to $Y$, called its *graph*, together with the codomain $Y$; $f(x)$ is the one $y$ with $x \mathrel{f} y$. For maps, the composite of graphs is the graph of the composite.
 
-<!-- unit: kind=theorem id=grp.order.image-and-preimage check=none -->
+<!-- unit: kind=theorem id=grp.order.image-and-preimage check=attacked -->
 **Theorem (images and preimages).** Let $f \colon X \to Y$ be a map. For $A \subseteq X$ the *image* is $f(A) = \lbrace f(a) : a \in A \rbrace$, and for $B \subseteq Y$ the *preimage* is $f^{-1}(B) = \lbrace x \in X : f(x) \in B \rbrace$. The preimage is defined for every map, invertible or not. Let $(B_i)_{i \in I}$ be a family of subsets of $Y$ and $(A_i)_{i \in I}$ a family of subsets of $X$, with $I$ not empty.
 
-1. Preimage commutes with every Boolean operation:
+1. Preimage commutes with every Boolean operation: for every $B \subseteq Y$,
 
 $$f^{-1}\Bigl(\bigcup_{i} B_i\Bigr) = \bigcup_{i} f^{-1}(B_i), \qquad f^{-1}\Bigl(\bigcap_{i} B_i\Bigr) = \bigcap_{i} f^{-1}(B_i), \qquad f^{-1}(Y \setminus B) = X \setminus f^{-1}(B) .$$
 
@@ -162,7 +178,7 @@ $$f\Bigl(\bigcup_{i} A_i\Bigr) = \bigcup_{i} f(A_i), \qquad f\Bigl(\bigcap_{i} A
 
 3. $f(A \cap A') = f(A) \cap f(A')$ for all $A, A' \subseteq X$ if and only if $f$ is injective.
 
-<!-- unit: kind=theorem id=grp.order.one-sided-inverses check=none -->
+<!-- unit: kind=theorem id=grp.order.one-sided-inverses check=attacked -->
 **Theorem (one-sided inverses).** Let $f \colon X \to Y$ be a map.
 
 1. If $X$ is not empty, $f$ has a *left inverse*, a map $g \colon Y \to X$ with $g \circ f = \mathrm{id}_X$, if and only if $f$ is injective.
@@ -171,14 +187,14 @@ $$f\Bigl(\bigcup_{i} A_i\Bigr) = \bigcup_{i} f(A_i), \qquad f\Bigl(\bigcap_{i} A
 
 The hypothesis that $X$ is not empty is used only in statement 1, and only for "injective implies a left inverse exists" ([[grp.order.false-injective-has-left-inverse]]).
 
-<!-- unit: kind=theorem id=grp.order.finite-injective-iff-surjective check=none -->
+<!-- unit: kind=theorem id=grp.order.finite-injective-iff-surjective check=attacked -->
 **Theorem (injective and surjective agree on finite sets of one size).** Let $X$ and $Y$ be finite sets with the same number of elements, and let $f \colon X \to Y$. Then $f$ is injective if and only if it is surjective, and so if and only if it is bijective.
 
 Both hypotheses are needed: see [[grp.order.false-injective-self-map-is-onto]] for infinite sets, and the inclusion of a one-element set in a two-element set for sets of different sizes.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.order.product-empty-cases.proof-count-the-choice-functions of=grp.order.product-empty-cases check=none -->
+<!-- unit: kind=proof id=grp.order.product-empty-cases.proof-count-the-choice-functions of=grp.order.product-empty-cases check=attacked -->
 **Proof of the proposition on empty and finite products.**
 
 *Idea.* An element of the product is a map out of $I$ with a constraint at each index; count such maps.
@@ -187,12 +203,12 @@ Both hypotheses are needed: see [[grp.order.false-injective-self-map-is-onto]] f
 
 *Statement 2.* An element $x$ of the product would have $x_j \in X_j = \varnothing$, which is impossible.
 
-*Statement 3.* By induction on the number $n$ of indices. For $n = 0$ statement 1 gives one element, and the empty product of numbers is $1$. Let $n \ge 1$, pick $j \in I$ and put $J = I \setminus \lbrace j \rbrace$. Sending $x$ to the pair (restriction of $x$ to $J$, $x_j$) is a bijection from $\prod_{i \in I} X_i$ to $\bigl(\prod_{i \in J} X_i\bigr) \times X_j$: its inverse rebuilds $x$ from the two parts. For finite sets $|P \times Q| = |P| \cdot |Q|$, since $P \times Q$ is the disjoint union of the sets $P \times \lbrace q \rbrace$ over $q \in Q$, each of size $|P|$. With the induction hypothesis for $J$ this gives $\prod_{i \in I} |X_i|$. For $Y^X$ take every factor equal to $Y$ and $I = X$. $\blacksquare$
+*Statement 3.* By induction on the number $n$ of indices. For $n = 0$ statement 1 gives one element, and the empty product of numbers is $1$. Let $n \ge 1$, pick $j \in I$ and put $J = I \setminus \lbrace j \rbrace$. Sending $x$ to the pair (restriction of $x$ to $J$, $x_j$) is a bijection from $\prod_{i \in I} X_i$ to $\bigl(\prod_{i \in J} X_i\bigr) \times X_j$: the restriction is a family indexed by $J$ with $x_i \in X_i$ for every $i \in J$, so it is an element of $\prod_{i \in J} X_i$, families being compared by their values alone ([[grp.order.family]]); and the inverse rebuilds $x$ from the two parts. For finite sets $|P \times Q| = |P| \cdot |Q|$, since $P \times Q$ is the disjoint union of the sets $P \times \lbrace q \rbrace$ over $q \in Q$, each of size $|P|$. With the induction hypothesis for $J$ this gives $\prod_{i \in I} |X_i|$. For $Y^X$ take every factor equal to $Y$ and $I = X$. $\blacksquare$
 
 *Uses.* [[grp.order.family]], [[grp.order.cartesian-product]], [[grp.order.binary-relation]].
 *Packaging.* Statements 1 and 2 direct; statement 3 by induction on the number of indices.
 
-<!-- unit: kind=proof id=grp.order.multiset-as-orbit.proof-match-the-fibres of=grp.order.multiset-as-orbit check=none -->
+<!-- unit: kind=proof id=grp.order.multiset-as-orbit.proof-match-the-fibres of=grp.order.multiset-as-orbit check=attacked -->
 **Proof A of the theorem on multisets: match the fibres.**
 
 *Idea.* $\mu_a(x)$ is the size of the set of positions at which $a$ has the entry $x$. Two tuples with equal multiplicities have position sets of equal sizes over each value, and a bijection chosen value by value is the reordering.
@@ -203,34 +219,36 @@ For $a \in X^n$ and $x \in X$ put $F_x(a) = \lbrace i \in [n] : a_i = x \rbrace$
 
 *Same multiset implies same orbit.* Suppose $\mu_a = \mu_b$. For each $x$ that occurs in $a$, the fibres $F_x(a)$ and $F_x(b)$ have the same finite size, so there is a bijection $\beta_x \colon F_x(a) \to F_x(b)$. Only finitely many $x$ occur, and the fibres of $a$ over them partition $[n]$, as do the fibres of $b$, because $b$ takes exactly the same values. Define $\sigma \colon [n] \to [n]$ by $\sigma(i) = \beta_{a_i}(i)$. It is a bijection, because it carries each block of the first partition bijectively onto the matching block of the second. For $i \in F_x(a)$ we have $b_{\sigma(i)} = x = a_i$, that is, $b_j = a_{\sigma^{-1}(j)}$ for every $j$, which says $b = \sigma \cdot a$.
 
-*Statement 2.* By statement 1 the rule (orbit of $a$) $\mapsto \mu_a$ is well defined and injective. It is onto the multisets of size $n$: given $m$ with finite support $\lbrace x_1, \dots, x_k \rbrace$ and $\sum m(x_j) = n$, the tuple that lists $x_1$ exactly $m(x_1)$ times, then $x_2$ exactly $m(x_2)$ times, and so on, has $\mu = m$.
+*Statement 2.* By statement 1 the rule (orbit of $a$) $\mapsto \mu_a$ is well defined and injective. It is onto the multisets of size $n$: given $m$ with finite support $\lbrace x_1, \dots, x_r \rbrace$ and $\sum_{j=1}^{r} m(x_j) = n$, the tuple that lists $x_1$ exactly $m(x_1)$ times, then $x_2$ exactly $m(x_2)$ times, and so on up to $x_r$, has $n$ entries and $\mu = m$.
 
 *Statement 3.* Write $X = \lbrace x_1, \dots, x_k \rbrace$. A multiset of size $n$ is a $k$-tuple $(m_1, \dots, m_k)$ of whole numbers $m_j \ge 0$ with $m_1 + \dots + m_k = n$. Send it to the row of $n + k - 1$ symbols consisting of $m_1$ stars, a bar, $m_2$ stars, a bar, and so on, ending with $m_k$ stars: $n$ stars and $k - 1$ bars. The tuple is read back from the row by counting the stars between consecutive bars, so this is a bijection onto the rows of $n$ stars and $k - 1$ bars, and a row is fixed by choosing which $n$ of its $n + k - 1$ places hold stars. That gives $\binom{n+k-1}{n}$. $\blacksquare$
 
 *Uses.* [[grp.order.multiset]], [[grp.order.family]]; the count of $n$-element subsets of a finite set.
 *Packaging.* Direct; an explicit permutation, then an explicit bijection for the count.
 
-<!-- unit: kind=proof id=grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form of=grp.order.multiset-as-orbit check=none -->
+<!-- unit: kind=proof id=grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form of=grp.order.multiset-as-orbit check=attacked -->
 **Proof B of the theorem on multisets: sort to a canonical form.**
 
-*Idea.* Order the values. Each orbit contains exactly one tuple whose entries are in increasing order, and that sorted tuple is written down from the multiplicities alone.
+*Idea.* Order the values. Each orbit contains exactly one tuple whose entries never decrease, and that sorted tuple is written down from the multiplicities alone.
 
-Let $a, b \in X^n$. The values occurring in $a$ or $b$ form a finite set $V$; list it as $v_1, \dots, v_r$ and say $v_s < v_t$ when $s < t$. Call a tuple with entries in $V$ *sorted* if its entries never decrease from left to right.
+Throughout, $V$ is a finite set listed as $v_1, \dots, v_r$, with $v_s < v_t$ when $s < t$. Call a tuple in $V^n$ *sorted* if its entries never decrease from left to right. Which finite set $V$ is used, and which order on it, is said at each statement below; the first two paragraphs hold for any choice.
 
 *Each orbit meets the sorted tuples.* Given $c \in V^n$, choose the positions holding $v_1$, in increasing order, then those holding $v_2$, and so on; this lists $[n]$ in a new order $i_1, \dots, i_n$. The permutation $\sigma$ with $\sigma(i_j) = j$ moves the entry in position $i_j$ to position $j$, so $\sigma \cdot c$ is sorted. Call it $\operatorname{sort}(c)$.
 
 *A sorted tuple is fixed by its multiplicities.* A sorted tuple $d$ consists of $\mu_d(v_1)$ copies of $v_1$, then $\mu_d(v_2)$ copies of $v_2$, and so on, because the entries equal to $v_1$ come first, then those equal to $v_2$, and so on. Moving entries between positions does not change how many entries equal $v_s$, so $\mu_{\operatorname{sort}(c)} = \mu_c$. Hence $\operatorname{sort}(c)$ is the tuple with $\mu_c(v_1)$ copies of $v_1$, then $\mu_c(v_2)$ copies of $v_2$, and so on.
 
-*Statement 1.* If $\mu_a = \mu_b$ then $\operatorname{sort}(a) = \operatorname{sort}(b)$, by the last paragraph, and $a$, $\operatorname{sort}(a) = \operatorname{sort}(b)$ and $b$ lie in one orbit. Conversely, if $b = \rho \cdot a$, then $\mu_b = \mu_a$ because moving entries between positions does not change how many entries equal each value. So each orbit contains exactly one sorted tuple, and statement 2 follows: orbits, sorted tuples and multisets of size $n$ correspond one to one.
+*Statement 1.* Let $a, b \in X^n$, and take for $V$ the finite set of values occurring in $a$ or $b$, in any order; then $a, b \in V^n$. If $\mu_a = \mu_b$ then $\operatorname{sort}(a) = \operatorname{sort}(b)$, by the last paragraph, and $a$, $\operatorname{sort}(a) = \operatorname{sort}(b)$ and $b$ lie in one orbit. Conversely, if $b = \rho \cdot a$, then $\mu_b = \mu_a$ because moving entries between positions does not change how many entries equal each value.
 
-*Statement 3.* Let $X = \lbrace x_1, \dots, x_k \rbrace$, ordered by index. By the above, multisets of size $n$ correspond to sorted tuples, which are the sequences $1 \le c_1 \le c_2 \le \dots \le c_n \le k$ of indices. Put $d_j = c_j + j - 1$. Then $1 \le d_1 < d_2 < \dots < d_n \le n + k - 1$, since $d_{j+1} - d_j = c_{j+1} - c_j + 1 \ge 1$, and $c_j = d_j - j + 1$ recovers the $c$'s from any strictly increasing sequence in $[n + k - 1]$, with $1 \le c_1$ and $c_n \le k$. So sorted tuples correspond to $n$-element subsets of $[n+k-1]$, and there are $\binom{n+k-1}{n}$ of them. $\blacksquare$
+*Statement 2.* By statement 1 the rule (orbit of $a$) $\mapsto \mu_a$ is well defined and injective. It is onto the multisets of size $n$: given such a multiset $m$, take for $V$ its support, which is finite, in any order, and let $d$ be the tuple with $m(v_1)$ copies of $v_1$, then $m(v_2)$ copies of $v_2$, and so on. It has $n$ entries, it is sorted, and $\mu_d = m$. One more consequence, for any finite ordered $V$: each orbit of $S_n$ on $V^n$ contains exactly one sorted tuple, since it contains $\operatorname{sort}(c)$ for each of its members $c$, and two sorted tuples in one orbit have the same multiplicities by statement 1 and so are equal by the paragraph before it.
+
+*Statement 3.* Let $X = \lbrace x_1, \dots, x_k \rbrace$, and take $V = X$, ordered by index. By statement 2 and its consequence, multisets of size $n$ correspond to orbits of $S_n$ on $X^n$, and orbits to sorted tuples, which are the sequences $1 \le c_1 \le c_2 \le \dots \le c_n \le k$ of indices. Put $d_j = c_j + j - 1$. Then $1 \le d_1 < d_2 < \dots < d_n \le n + k - 1$, since $d_{j+1} - d_j = c_{j+1} - c_j + 1 \ge 1$, and $c_j = d_j - j + 1$ recovers the $c$'s from any strictly increasing sequence in $[n + k - 1]$, with $1 \le c_1$ and $c_n \le k$. So sorted tuples correspond to $n$-element subsets of $[n+k-1]$, and there are $\binom{n+k-1}{n}$ of them. $\blacksquare$
 
 *Uses.* [[grp.order.multiset]]; the count of $n$-element subsets of a finite set.
 *Packaging.* Direct; a normal form for each orbit, then a shift bijection for the count.
 
-**Comparing the two proofs.** The easy half (reordering keeps the multiplicities) is the same in both. For the other half they differ in idea. Proof A builds the reordering directly, value by value, and needs no order on $X$; its count goes through multiplicity functions, by stars and bars. Proof B never builds a permutation from $a$ to $b$: it carries both to one representative, and so needs an order on the values; its count goes through sorted tuples, by a shift. Proof B gives more: an algorithm (sort both and compare) and a canonical name for each orbit. That is how cycle types are named, as the cycle lengths in decreasing order, a partition of $n$. Proof A generalises further: for any sets $I$ and $X$, two maps $I \to X$ lie in one orbit of the group of bijections of $I$ exactly when their fibres over each value have the same cardinality, with no order on $X$ needed.
+**Comparing the two proofs.** The easy half (reordering keeps the multiplicities) is the same in both. For the other half they differ in idea. Proof A builds the reordering directly, value by value, and needs no order on $X$; its count goes through multiplicity functions, by stars and bars. Proof B never builds a permutation from $a$ to $b$: it carries both to one representative, and so needs an order on the values; its count goes through sorted tuples, by a shift. Proof B gives more: an algorithm (sort both and compare) and a canonical name for each orbit. That is how cycle types are named: the cycle lengths written in decreasing order, which is the sorted form for the reverse of the usual order on whole numbers, a partition of $n$. Proof A generalises further: for any sets $I$ and $X$, two maps $I \to X$ lie in one orbit of the group of bijections of $I$ exactly when their fibres over each value have the same cardinality, with no order on $X$ needed.
 
-<!-- unit: kind=proof id=grp.order.image-and-preimage.proof-chase-one-element of=grp.order.image-and-preimage check=none -->
+<!-- unit: kind=proof id=grp.order.image-and-preimage.proof-chase-one-element of=grp.order.image-and-preimage check=attacked -->
 **Proof A of the theorem on images and preimages: chase one element.**
 
 *Idea.* $x \in f^{-1}(B)$ says exactly $f(x) \in B$, so a Boolean statement about subsets of $Y$, evaluated at $f(x)$, becomes the same statement about their preimages, evaluated at $x$. For images there is an existential quantifier, "$y = f(a)$ for some $a$", which commutes with "or" and not with "and".
@@ -248,16 +266,16 @@ Replacing "for some $i$" by "for every $i$" throughout gives the law for interse
 *Uses.* [[grp.order.binary-relation]] only for the notion of map.
 *Packaging.* Direct: chains of equivalences, and a witness for the converse in statement 3.
 
-<!-- unit: kind=proof id=grp.order.image-and-preimage.proof-indicators-and-adjunction of=grp.order.image-and-preimage check=none -->
+<!-- unit: kind=proof id=grp.order.image-and-preimage.proof-indicators-and-adjunction of=grp.order.image-and-preimage check=attacked -->
 **Proof B: preimage as composition, image as its partner.**
 
-*Idea.* A subset $B$ of $Y$ is the same thing as its indicator map $\chi_B \colon Y \to \lbrace 0, 1 \rbrace$, and the preimage is composition: $\chi_{f^{-1}(B)} = \chi_B \circ f$. Union, intersection and complement are computed one point at a time, and composing with $f$ only changes the point. For images use one equivalence, $f(A) \subseteq C \iff A \subseteq f^{-1}(C)$, and read every image law off the preimage laws.
+*Idea.* A subset $B$ of $Y$ is the same thing as its indicator map $\chi_B \colon Y \to \lbrace 0, 1 \rbrace$, and the preimage is composition: $\chi_{f^{-1}(B)} = \chi_B \circ f$. Union, intersection and complement are computed one point at a time, and composing with $f$ only changes the point. For images use one equivalence, $f(A) \subseteq C \iff A \subseteq f^{-1}(C)$, and read the image laws off it.
 
 *Statement 1.* For $B \subseteq Y$ let $\chi_B(y) = 1$ if $y \in B$ and $0$ otherwise; a subset is determined by its indicator. For each $x$, $\chi_B(f(x)) = 1$ iff $f(x) \in B$ iff $x \in f^{-1}(B)$, so $\chi_{f^{-1}(B)} = \chi_B \circ f$. The indicator of a union is the pointwise supremum, $\chi_{\bigcup B_i}(y) = \sup_i \chi_{B_i}(y)$; of an intersection the pointwise infimum; of a complement $1 - \chi_B$. Composing with $f$ commutes with any operation done one point at a time: $(\sup_i \chi_{B_i}) \circ f$ and $\sup_i (\chi_{B_i} \circ f)$ both take the value $\sup_i \chi_{B_i}(f(x))$ at $x$; the same for infimum and for $1 - \chi$. Translating back from indicators gives the three laws.
 
 *The equivalence.* $f(A) \subseteq C$ says that $f(a) \in C$ for every $a \in A$, which says that every $a \in A$ lies in $f^{-1}(C)$. So $f(A) \subseteq C \iff A \subseteq f^{-1}(C)$. Two consequences: taking $C = f(A)$ gives $A \subseteq f^{-1}(f(A))$; and $A \subseteq A'$ implies $f(A) \subseteq f(A')$.
 
-*Statement 2.* For any $C \subseteq Y$, using the equivalence, statement 1, and the equivalence again:
+*Statement 2.* For any $C \subseteq Y$, using in turn the equivalence, the fact that a union is contained in a set exactly when each of its members is (the definition of union), the equivalence for each $A_i$, and the same fact about unions again:
 
 $$f\Bigl(\bigcup_i A_i\Bigr) \subseteq C \iff \bigcup_i A_i \subseteq f^{-1}(C) \iff A_i \subseteq f^{-1}(C) \text{ for all } i \iff f(A_i) \subseteq C \text{ for all } i \iff \bigcup_i f(A_i) \subseteq C .$$
 
@@ -270,7 +288,7 @@ Two subsets of $Y$ contained in exactly the same sets $C$ are equal (take $C$ to
 
 **Comparing the two proofs.** Proof A works one element at a time and makes visible where the image laws break: an existential quantifier commutes with "or" and with "there exists", not with "and". Proof B uses elements only to set up two facts, $\chi_{f^{-1}(B)} = \chi_B \circ f$ and $f(A) \subseteq C \iff A \subseteq f^{-1}(C)$, and then argues with inclusions alone. Proof B generalises: any pair of order-preserving maps related by such an equivalence has one map preserving all unions (more generally, all suprema) and the other all intersections, which is the theory of Galois connections ([[grp.order.galois-connection]]); the same equivalence, for a homomorphism and subgroups, is behind [[grp.order.maps-induced-on-subgroups]]. For statement 3 both proofs need the same witness, two points with one image.
 
-<!-- unit: kind=proof id=grp.order.one-sided-inverses.proof-send-each-value-back of=grp.order.one-sided-inverses check=none -->
+<!-- unit: kind=proof id=grp.order.one-sided-inverses.proof-send-each-value-back of=grp.order.one-sided-inverses check=attacked -->
 **Proof of the theorem on one-sided inverses: send each value back.**
 
 *Idea.* A left inverse must send $f(x)$ back to $x$, which is possible exactly when no value comes from two points; values not hit can go anywhere, so somewhere must exist. A right inverse must pick, for each $y$, a point that $f$ sends to $y$, which is possible exactly when every fibre is non-empty.
@@ -290,7 +308,7 @@ So a map with a left and a right inverse has a two-sided one, and any two two-si
 
 No proof of this theorem by a different idea is known to the writer of this lesson. What changes from one presentation to another is only how the choice in statement 2 is justified.
 
-<!-- unit: kind=proof id=grp.order.finite-injective-iff-surjective.proof-add-up-the-fibres of=grp.order.finite-injective-iff-surjective check=none -->
+<!-- unit: kind=proof id=grp.order.finite-injective-iff-surjective.proof-add-up-the-fibres of=grp.order.finite-injective-iff-surjective check=attacked -->
 **Proof A of the theorem on finite sets: add up the fibres.**
 
 *Idea.* The fibres of $f$ over the $n$ points of $Y$ partition $X$, so $n$ whole numbers add up to $n$. They are all at most $1$ exactly when they are all equal to $1$, exactly when none is $0$.
@@ -306,7 +324,7 @@ If every $k_y \le 1$ and some $k_{y_0} = 0$, the sum is at most $n - 1$, a contr
 *Uses.* That a finite set is the disjoint union of the fibres of a map out of it, so its size is the sum of theirs.
 *Packaging.* Direct count; each direction by contradiction on one term of the sum.
 
-<!-- unit: kind=proof id=grp.order.finite-injective-iff-surjective.proof-induct-on-the-size of=grp.order.finite-injective-iff-surjective check=none -->
+<!-- unit: kind=proof id=grp.order.finite-injective-iff-surjective.proof-induct-on-the-size of=grp.order.finite-injective-iff-surjective check=attacked -->
 **Proof B: induct on the size, then pass to a right inverse.**
 
 *Idea.* For injective maps, remove one point and its image and use the induction hypothesis on what remains. For surjective maps, take a right inverse: it is injective, so by the first part it is a bijection, and then so is $f$.
@@ -322,11 +340,11 @@ If every $k_y \le 1$ and some $k_{y_0} = 0$, the sum is at most $n - 1$, a contr
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.order.eg-family-against-set check=script -->
+<!-- unit: kind=example id=grp.order.eg-family-against-set check=attacked,script -->
 **Example (a family against the set of its members).** In $S_3$ let $g = (1\,2)$. The family $(g, g)$, indexed by $[2]$, has two entries and one member: as a set, $\lbrace g, g \rbrace = \lbrace g \rbrace$. Both generate the subgroup $\lbrace e, g \rbrace$ of order $2$. A group is often said to be generated by a family $(g_1, \dots, g_k)$, and the family may repeat an element or list it in any order; a statement such as "$G$ needs $k$ generators" counts the entries of the shortest generating family, and that count must not be confused with the number of distinct members of some longer family. At the other extreme, the family indexed by the empty set has no entries, and the product of the empty family of sets has exactly one element, the empty family ([[grp.order.product-empty-cases]]). This is why the empty product of numbers is $1$ and why the direct product of no groups is the trivial group.
 
-<!-- unit: kind=example id=grp.order.eg-cycle-types-of-s4 check=script -->
-**Example (cycle types are multisets).** The *cycle type* of a permutation in $S_n$ is the multiset of the lengths of its cycles, fixed points counted as cycles of length $1$. Its size is $n$, so a cycle type is a multiset of positive whole numbers adding up to $n$: a *partition* of $n$. Written in decreasing order it has the sorted form of [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]]. In $S_4$ there are five, one for each partition of $4$, and the number of permutations of each type ([[grp.permutations.count-by-cycle-type]]) is:
+<!-- unit: kind=example id=grp.order.eg-cycle-types-of-s4 check=attacked,script -->
+**Example (cycle types are multisets).** The *cycle type* of a permutation in $S_n$ is the multiset of the lengths of its cycles, fixed points counted as cycles of length $1$. Its entries, counted with multiplicity, add up to $n$, because the cycles partition $[n]$; its size is the number of cycles. So a cycle type is a finite multiset of positive whole numbers whose entries add up to $n$: a *partition* of $n$. Written in decreasing order it is in the sorted form of [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]] for the reverse of the usual order on whole numbers. In $S_4$ there are five, one for each partition of $4$, and the number of permutations of each type ([[grp.permutations.count-by-cycle-type]]) is:
 
 - $\lbrace\!\lbrace 1, 1, 1, 1 \rbrace\!\rbrace$: the identity, $1$ permutation;
 - $\lbrace\!\lbrace 2, 1, 1 \rbrace\!\rbrace$: the transpositions, $6$;
@@ -336,10 +354,10 @@ If every $k_y \le 1$ and some $k_{y_0} = 0$, the sum is at most $n - 1$, a contr
 
 The counts add up to $24 = |S_4|$, because every permutation has exactly one cycle type.
 
-<!-- unit: kind=example id=grp.order.eg-element-orders-c4-v4 check=script -->
+<!-- unit: kind=example id=grp.order.eg-element-orders-c4-v4 check=attacked,script -->
 **Example (the multiset of element orders).** For a finite group, record the order of each element and keep the repetitions. In $C_4 = \langle r \rangle$ the orders of $e, r, r^2, r^3$ are $1, 4, 2, 4$, giving $\lbrace\!\lbrace 1, 2, 4, 4 \rbrace\!\rbrace$. In $V_4$ every element other than $e$ has order $2$, giving $\lbrace\!\lbrace 1, 2, 2, 2 \rbrace\!\rbrace$. An isomorphism preserves the order of each element, so it preserves this multiset; the two multisets differ, so $C_4$ and $V_4$ are not isomorphic. Here the sets of orders differ too, but in Exercise 20 the sets agree and only the multiplicities tell groups apart, and there are non-isomorphic groups whose multisets agree as well.
 
-<!-- unit: kind=example id=grp.order.eg-images-under-squaring-and-sign check=script -->
+<!-- unit: kind=example id=grp.order.eg-images-under-squaring-and-sign check=attacked,script -->
 **Example (images and preimages under two maps).**
 
 *Squaring in $\mathbb{Z}/12$.* Let $s \colon \mathbb{Z}/12 \to \mathbb{Z}/12$ be $s(x) = x^2$, with multiplication of residues. The values at $0, 1, \dots, 11$ are $0, 1, 4, 9, 4, 1, 0, 1, 4, 9, 4, 1$. So the image is $\lbrace 0, 1, 4, 9 \rbrace$ and the fibres are
@@ -350,30 +368,30 @@ The fibre over $1$ is the set of residues prime to $12$, the group of units of $
 
 *The sign map.* Let $\operatorname{sgn} \colon S_3 \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]). The preimage of $\lbrace 1 \rbrace$ is the subgroup $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, and the preimage of $\lbrace -1 \rbrace$ is the set of the three transpositions, a coset of $A_3$ and not a subgroup. The image of the set $\lbrace (1\,2), (1\,2\,3) \rbrace$, which is not a subgroup, is $\lbrace 1, -1 \rbrace$, which is.
 
-<!-- unit: kind=example id=grp.order.eg-preimage-of-image-for-sign check=script -->
+<!-- unit: kind=example id=grp.order.eg-preimage-of-image-for-sign check=attacked,script -->
 **Example (preimage of an image is not the identity).** Take $f = \operatorname{sgn} \colon S_3 \to \lbrace 1, -1 \rbrace$ and $H = \lbrace e, (1\,2) \rbrace$. Then $f(H) = \lbrace 1, -1 \rbrace$ and $f^{-1}(f(H)) = S_3$, much larger than $H$. In fact $S_3 = H A_3$, the set of products $hk$ with $h \in H$ and $k$ in the kernel $A_3$. For $H = A_3$ itself, $f^{-1}(f(A_3)) = f^{-1}(\lbrace 1 \rbrace) = A_3$. Exercise 5 shows that $f^{-1}(f(H)) = H \ker f$ for every homomorphism $f$ and subgroup $H$, so the preimage of the image returns $H$ exactly when $H$ contains the kernel.
 
-<!-- unit: kind=example id=grp.order.eg-left-translation check=script -->
+<!-- unit: kind=example id=grp.order.eg-left-translation check=attacked,script -->
 **Example (left translation).** Let $G$ be a group and $a \in G$, and let $\lambda_a \colon G \to G$ be $\lambda_a(x) = ax$. Then $\lambda_{a^{-1}} \circ \lambda_a = \mathrm{id}_G = \lambda_a \circ \lambda_{a^{-1}}$, since $a^{-1}(ax) = x = a(a^{-1}x)$ by associativity. So $\lambda_a$ is a bijection with two-sided inverse $\lambda_{a^{-1}}$ ([[grp.order.one-sided-inverses]]). It is a homomorphism only for $a = e$: a homomorphism sends $e$ to $e$, and $\lambda_a(e) = a$. In $S_3$ this was checked for all six translations.
 
-<!-- unit: kind=example id=grp.order.eg-conjugacy-on-s3-not-a-map check=script -->
+<!-- unit: kind=example id=grp.order.eg-conjugacy-on-s3-not-a-map check=attacked,script -->
 **Non-example (a relation that is not a map).** On $S_3$ let $x \mathrel{R} y$ mean that $y = gxg^{-1}$ for some $g \in S_3$. This relation is total, since $x = exe^{-1}$, but not single-valued: $(1\,2)$ is related to $(1\,2)$, $(1\,3)$ and $(2\,3)$. So $R$ is not the graph of a map from $S_3$ to $S_3$. It is reflexive, symmetric and transitive: an equivalence relation, whose classes are the conjugacy classes ([[grp.order.equivalence-relation]]).
 
-<!-- unit: kind=example id=grp.order.eg-relation-monoid check=script -->
+<!-- unit: kind=example id=grp.order.eg-relation-monoid check=attacked,script -->
 **Example (the monoid of relations).** Let $X$ be a set and $\mathrm{Rel}(X)$ the set of relations on $X$. Composition of relations is associative: $(P \circ Q) \circ R$ and $P \circ (Q \circ R)$ both consist of the pairs $(x, w)$ for which there are $y, z$ with $x \mathrel{R} y$, $y \mathrel{Q} z$ and $z \mathrel{P} w$. The identity relation $\Delta_X$ satisfies $\Delta_X \circ R = R = R \circ \Delta_X$. So $\mathrm{Rel}(X)$ is a monoid. Its invertible elements are exactly the graphs of the bijections of $X$, so its group of units is the symmetric group on $X$.
 
 Why. The graph of a bijection $f$ has inverse the graph of $f^{-1}$, which is the converse relation. Conversely suppose $Q \circ R = \Delta_X = R \circ Q$. For each $x$, $(x, x) \in Q \circ R$ gives some $y$ with $x \mathrel{R} y$, so $R$ is total. Now let $x \mathrel{R} y$ and $x \mathrel{R} y'$. From $(y, y) \in R \circ Q$ there is $z$ with $y \mathrel{Q} z$ and $z \mathrel{R} y$. Then $x \mathrel{R} y$ and $y \mathrel{Q} z$ put $(x, z)$ in $Q \circ R = \Delta_X$, so $z = x$ and $y \mathrel{Q} x$. Then $y \mathrel{Q} x$ and $x \mathrel{R} y'$ put $(y, y')$ in $R \circ Q = \Delta_X$, so $y = y'$. So $R$ is single-valued, the graph of a map $f$. The same argument with $R$ and $Q$ exchanged makes $Q$ the graph of a map $g$, and then $g \circ f = \mathrm{id}_X = f \circ g$, so $f$ is a bijection. On a set of two elements there are $2^4 = 16$ relations and $2$ of them are invertible; on a set of three elements, $512$ and $6$.
 
-<!-- unit: kind=false-statement id=grp.order.false-image-of-intersection check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-image-of-intersection check=attacked,script -->
 **False: "$f(A \cap A') = f(A) \cap f(A')$ for every map $f$ and all subsets $A, A'$."**
 
 *Why it is tempting.* The preimage commutes with intersections, and the image commutes with unions, so the remaining law looks as though it should hold too.
 
-*Witness.* The constant map $f \colon \lbrace 1, 2 \rbrace \to \lbrace 0 \rbrace$ with $A = \lbrace 1 \rbrace$ and $A' = \lbrace 2 \rbrace$: $f(A \cap A') = f(\varnothing) = \varnothing$ while $f(A) \cap f(A') = \lbrace 0 \rbrace$. No smaller witness exists: on a domain with one point every map is injective.
+*Witness.* The constant map $f \colon \lbrace 1, 2 \rbrace \to \lbrace 0 \rbrace$ with $A = \lbrace 1 \rbrace$ and $A' = \lbrace 2 \rbrace$: $f(A \cap A') = f(\varnothing) = \varnothing$ while $f(A) \cap f(A') = \lbrace 0 \rbrace$. No witness has a smaller domain or a smaller codomain. The law fails only for a map that is not injective ([[grp.order.image-and-preimage]], statement 3), a map whose domain has at most one point (the empty domain included) is injective, and a map from a non-empty domain needs a non-empty codomain.
 
 *Where the argument fails.* From $y \in f(A)$ and $y \in f(A')$ one gets $y = f(a)$ and $y = f(a')$ with two possibly different points $a \in A$ and $a' \in A'$. To conclude $y \in f(A \cap A')$ one needs $a = a'$, which is injectivity ([[grp.order.image-and-preimage]], statement 3).
 
-<!-- unit: kind=false-statement id=grp.order.false-injective-self-map-is-onto check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-injective-self-map-is-onto check=attacked -->
 **False: "an injective map from a set to itself is surjective, and a surjective one is injective."**
 
 *Why it is tempting.* It is true for finite sets ([[grp.order.finite-injective-iff-surjective]]), and both proofs of that theorem look as if they use only that the domain and codomain are "the same size".
@@ -382,7 +400,7 @@ Why. The graph of a bijection $f$ has inverse the graph of $f^{-1}$, which is th
 
 *Where the argument fails.* In Proof A of the finite theorem, at the sum $\sum_y |f^{-1}(\lbrace y \rbrace)| = |X|$: with infinitely many terms, "at most one in each term and the total equals the number of terms" forces nothing. In Proof B, at the induction on the size, which has no starting point for an infinite set. Dropping the other hypothesis, equal sizes, also breaks the theorem: the inclusion of $\lbrace 1 \rbrace$ in $\lbrace 1, 2 \rbrace$ is injective and not surjective.
 
-<!-- unit: kind=false-statement id=grp.order.false-injective-has-left-inverse check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-injective-has-left-inverse check=attacked -->
 **False: "every injective map has a left inverse" (the hypothesis that the domain is non-empty, dropped).**
 
 *Why it is tempting.* The proof of [[grp.order.one-sided-inverses]] seems to use only injectivity.
@@ -391,16 +409,16 @@ Why. The graph of a bijection $f$ has inverse the graph of $f^{-1}$, which is th
 
 *Where the argument fails.* At the choice of a point $x_0 \in X$ to which the values outside the image are sent. Here there is a value outside the image and nowhere to send it.
 
-<!-- unit: kind=false-statement id=grp.order.false-left-inverse-unique check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-left-inverse-unique check=attacked,script -->
 **False: "a left inverse of an injective map is unique."**
 
 *Why it is tempting.* A two-sided inverse is unique, and the proof of that ([[grp.order.one-sided-inverses]], statement 3) looks as if it used only one side.
 
-*Witness.* The inclusion $f \colon \lbrace 1, 2 \rbrace \to \lbrace 1, 2, 3 \rbrace$. A left inverse $g$ must send $1 \mapsto 1$ and $2 \mapsto 2$, and may send $3$ to $1$ or to $2$: two left inverses. This is the smallest witness: if the domain has one point there is only one map into it, and if the codomain has two points then an injective map from a two-point set is a bijection and its left inverse is its inverse. In general an injective map from a set of $m \ge 1$ elements to a set of $n$ elements has exactly $m^{n-m}$ left inverses (Exercise 8).
+*Witness.* The inclusion $f \colon \lbrace 1, 2 \rbrace \to \lbrace 1, 2, 3 \rbrace$. A left inverse $g$ must send $1 \mapsto 1$ and $2 \mapsto 2$, and may send $3$ to $1$ or to $2$: two left inverses. No witness has a smaller domain or a smaller codomain. If the domain is empty, a map into it exists only from the empty set, so there is at most one. If the domain has one point, there is only one map into it. If the domain has at least two points, an injective map needs at least as many points in the codomain; with exactly as many, the map is a bijection ([[grp.order.finite-injective-iff-surjective]]) and its only left inverse is its inverse, since $g = g \circ (f \circ f^{-1}) = (g \circ f) \circ f^{-1} = f^{-1}$. In general an injective map from a set of $m \ge 1$ elements to a set of $n$ elements has exactly $m^{n-m}$ left inverses (Exercise 8).
 
 *Where the argument fails.* The proof that $g = h$ uses both $g \circ f = \mathrm{id}$ and $f \circ h = \mathrm{id}$. Two left inverses $g, g'$ satisfy only $g \circ f = g' \circ f$, which says they agree on the image of $f$ and nothing about the points outside it.
 
-<!-- unit: kind=false-statement id=grp.order.false-set-of-cycle-lengths check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-set-of-cycle-lengths check=attacked,script -->
 **False: "two permutations in $S_n$ with the same set of cycle lengths are conjugate."**
 
 *Why it is tempting.* Conjugacy in $S_n$ is decided by the cycle lengths ([[grp.permutations.conjugacy-is-cycle-type]]), and in $S_3$ and $S_4$ the set of cycle lengths does decide it.
@@ -409,7 +427,7 @@ Why. The graph of a bijection $f$ has inverse the graph of $f^{-1}$, which is th
 
 *Where the argument fails.* The conjugating permutation is built by matching the cycles of one with the cycles of the other, one to one and of equal lengths. That needs the same number of cycles of each length, which is the multiset, not the set (Exercise 13).
 
-<!-- unit: kind=false-statement id=grp.order.false-union-of-products check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-union-of-products check=attacked,script -->
 **False: "$(A \times B) \cup (C \times D) = (A \cup C) \times (B \cup D)$."**
 
 *Why it is tempting.* The analogous law with intersections holds: $(A \times B) \cap (C \times D) = (A \cap C) \times (B \cap D)$, because a pair lies in both products iff each coordinate lies in both sets.
@@ -418,7 +436,7 @@ Why. The graph of a bijection $f$ has inverse the graph of $f^{-1}$, which is th
 
 *Where the argument fails.* A pair in the right side has its first coordinate in $A$ or in $C$, and its second in $B$ or in $D$, and the two "or"s may be answered differently: the pair $(1, 2)$ has its first coordinate from the first product and its second from the second. The inclusion $\subseteq$ does hold.
 
-<!-- unit: kind=false-statement id=grp.order.false-composite-bijective check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-composite-bijective check=attacked,script -->
 **False: "if $g \circ f$ is bijective, then $f$ and $g$ are bijective."**
 
 *Why it is tempting.* A composite of bijections is a bijection, and the converse sounds like the same fact read backwards.
@@ -429,7 +447,7 @@ Why. The graph of a bijection $f$ has inverse the graph of $f^{-1}$, which is th
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $t \colon \mathbb{Z}/12 \to \mathbb{Z}/12$ be $t(x) = 3x$ (addition modulo $12$).
 
 (a) Find $t(\mathbb{Z}/12)$, $t^{-1}(\lbrace 0 \rbrace)$, $t^{-1}(\lbrace 3 \rbrace)$ and $t^{-1}(\lbrace 1 \rbrace)$.
@@ -453,7 +471,7 @@ Why. The graph of a bijection $f$ has inverse the graph of $f^{-1}$, which is th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $s(x) = x^2$ on $\mathbb{Z}/12$ (multiplication of residues). Compute
 
 (a) $s^{-1}(s(\lbrace 2 \rbrace))$ and $s^{-1}(s(\lbrace 1, 2, 3 \rbrace))$;
@@ -478,7 +496,7 @@ In each case $A \subseteq s^{-1}(s(A))$ and $s(s^{-1}(B)) \subseteq B$, with equ
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Supply the missing condition, with its reason, in this proof that preimage commutes with complement, for $f \colon X \to Y$ and $B \subseteq Y$.
 
 > For $x \in X$: $x \in f^{-1}(Y \setminus B) \iff f(x) \in Y \setminus B \iff \underline{\qquad} \iff x \notin f^{-1}(B) \iff x \in X \setminus f^{-1}(B)$.
@@ -498,7 +516,7 @@ Note that the argument needs $f(x)$ to be defined for every $x$, and to be one e
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $f \colon X \to Y$.
 
 (a) Show that $A \subseteq f^{-1}(f(A))$ for every $A \subseteq X$, with equality for every $A$ if and only if $f$ is injective.
@@ -522,7 +540,7 @@ Conversely suppose the law holds for every $A$. With $A = \varnothing$ it reads 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $f \colon G \to K$ be a homomorphism of groups and $H$ a subgroup of $G$.
 
 (a) Show that $f^{-1}(f(H)) = H \ker f$, the set of products $hk$ with $h \in H$ and $k \in \ker f$.
@@ -544,7 +562,7 @@ Conversely suppose the law holds for every $A$. With $A = \varnothing$ it reads 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Let $X$ have $3$ elements and $Y$ have $4$.
 
 (a) How many maps $X \to Y$ are there, how many are injective, and how many are bijective?
@@ -564,11 +582,11 @@ Conversely suppose the law holds for every $A$. With $A = \varnothing$ it reads 
 
 **Techniques.** [[tech.count-by-successive-choices]].
 
-**Where else.** The count of injections is the count of ordered $k$-tuples of distinct points used for $|S_n|$ ([[grp.permutations.order-of-sn]]), and the same successive choices give [[grp.linear.order-of-gl]]. Counting the equivalence relations, which are not a product of independent choices, needs [[grp.order.equivalence-and-partition]].
+**Where else.** The count of injections from a set of $k$ points to a set of $n$ points, $n(n-1)\cdots(n-k+1)$, is the count of ordered $k$-tuples of distinct points, and its case $k = n$ gives $|S_n| = n!$ ([[grp.permutations.order-of-sn]]), and the same successive choices give [[grp.linear.order-of-gl]]. Counting the equivalence relations, which are not a product of independent choices, needs [[grp.order.equivalence-and-partition]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.07 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.07 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 7.** (a) List the multisets of size $3$ on a set with two elements $a, b$.
 (b) How many multisets of size $4$ are there on a set with three elements?
 (c) List the cycle types of the elements of $S_5$, as multisets, with the number of permutations of each type.
@@ -586,11 +604,11 @@ Conversely suppose the law holds for every $A$. With $A = \varnothing$ it reads 
 
 **Techniques.** [[tech.count-by-successive-choices]], for the counts in (c).
 
-**Where else.** The class sizes in (c) are the conjugacy classes of $S_5$ ([[grp.permutations.conjugacy-is-cycle-type]]), and adding them as here is the class equation of $S_5$ ([[grp.actions.class-equation]]). Listing the multisets in (a) by a decreasing multiplicity is the sorted form of [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]].
+**Where else.** The class sizes in (c) are the conjugacy classes of $S_5$ ([[grp.permutations.conjugacy-is-cycle-type]]), and adding them as here is the class equation of $S_5$ ([[grp.actions.class-equation]]). Each multiset in (a), written with all its $a$'s before all its $b$'s, is in the sorted form of [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]] for the order $a < b$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** (a) Let $f \colon \lbrace 1, 2 \rbrace \to \lbrace a, b, c \rbrace$ send $1 \mapsto a$, $2 \mapsto b$. List its left inverses and its right inverses.
 (b) Let $g \colon \lbrace 1, 2, 3, 4 \rbrace \to \lbrace a, b \rbrace$ send $1, 2, 3 \mapsto a$ and $4 \mapsto b$. List its left inverses and its right inverses.
 (c) In general, how many left inverses has an injective map from a set of $m \ge 1$ elements to a set of $n$ elements? How many right inverses has a surjective map between finite sets?
@@ -612,7 +630,7 @@ Conversely suppose the law holds for every $A$. With $A = \varnothing$ it reads 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $f \colon X \to Y$.
 
 (a) Show that $f$ is injective if and only if, for every set $W$ and all maps $u, v \colon W \to X$, $f \circ u = f \circ v$ implies $u = v$.
@@ -633,7 +651,7 @@ The test objects are as small as possible: a one-point set in (a), a two-point s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.10 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.10 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 10.** Let $f \colon X \to Y$ and $g \colon Y \to Z$. True or false? Give a proof or a witness.
 
 (a) If $g \circ f$ is injective then $f$ is injective.
@@ -654,16 +672,18 @@ The test objects are as small as possible: a one-point set in (a), a two-point s
 
 So: the first map of an injective composite is injective, and the last map of a surjective composite is surjective; nothing more follows.
 
-**Techniques.** None from the registry. (a) and (c) apply the definitions to one element; (b) and (d) need a witness in which $Y$ is larger than $X$ and $Z$.
+For finite sets, a witness to (b) needs $|Y| > |X|$ and a witness to (d) needs $|Y| > |Z|$, so one witness for both needs both. For (b): $f$ is injective by (a), so $|X| \le |Y|$; if $|X| = |Y|$ then $f$ is a bijection ([[grp.order.finite-injective-iff-surjective]]) and $g = (g \circ f) \circ f^{-1}$ is injective. For (d): $g$ is surjective by (c), so $|Y| \ge |Z|$; if $|Y| = |Z|$ then $g$ is a bijection and $f = g^{-1} \circ (g \circ f)$ is surjective. For infinite sets no size condition is needed: on the set $\mathbb{N}$ of whole numbers $n \ge 0$, let $f(n) = n + 1$, and let $g(0) = 0$ and $g(n) = n - 1$ for $n \ge 1$. Then $g(f(n)) = n$ for every $n$, so $g \circ f$ is the identity, while $0$ is not a value of $f$ and $g(0) = g(1)$.
+
+**Techniques.** None from the registry. (a) and (c) apply the definitions to one element; (b) and (d) are settled by a witness.
 
 **Where else.** This is [[grp.order.false-composite-bijective]] taken apart. For homomorphisms: if $\psi \circ \varphi$ is an isomorphism of groups, then $\varphi$ is injective and $\psi$ is surjective, and the image of $\varphi$ is a complement to the normal subgroup $\ker \psi$, which is the subject of [[grp.products.split-iff-section]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** (a) Let $S$ be a finite non-empty set with an associative operation such that $ab = ac$ implies $b = c$ and $ba = ca$ implies $b = c$, for all $a, b, c \in S$. Prove that $S$ is a group.
 (b) Prove that an injective homomorphism from a finite group to itself is an automorphism.
-(c) Show by an infinite example that each statement fails without finiteness, and say at which step of your proof the example breaks it.
+(c) Does each statement still hold when the word "finite" is removed? Justify your answer, and if a statement fails, say at which step of your proof it fails.
 
 <details>
 <summary>Solution</summary>
@@ -676,7 +696,7 @@ So: the first map of an injective composite is injective, and the last map of a 
 
 (b) Let $f \colon G \to G$ be an injective homomorphism of a finite group. By [[grp.order.finite-injective-iff-surjective]] it is a bijection. Its inverse is a homomorphism: for $x, y \in G$, $f(f^{-1}(x) f^{-1}(y)) = x y = f(f^{-1}(xy))$, and $f$ is injective, so $f^{-1}(x) f^{-1}(y) = f^{-1}(xy)$. So $f$ is an automorphism.
 
-(c) For (a): the positive whole numbers under addition satisfy both cancellation laws and have no identity. The map $\lambda_1(x) = 1 + x$ is injective and misses $1$, so the step "$\lambda_a$ is injective, hence onto" fails, and with it the existence of $e$ with $1 + e = 1$. For (b): $n \mapsto 2n$ on $\mathbb{Z}$ is an injective homomorphism and not onto; the step "injective, hence a bijection" fails. In both examples the only step that uses finiteness is the passage from injective to surjective, and it is exactly the step that breaks.
+(c) Neither statement holds without finiteness. For (a): the positive whole numbers under addition satisfy both cancellation laws and have no identity. The map $\lambda_1(x) = 1 + x$ is injective and misses $1$, so the step "$\lambda_a$ is injective, hence onto" fails, and with it the existence of $e$ with $1 + e = 1$. For (b): $n \mapsto 2n$ on $\mathbb{Z}$ is an injective homomorphism and not onto; the step "injective, hence a bijection" fails. In both examples the only step that uses finiteness is the passage from injective to surjective, and it is exactly the step that breaks.
 
 **Techniques.** [[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]].
 
@@ -684,19 +704,19 @@ So: the first map of an injective composite is injective, and the last map of a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.12 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.12 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find the least $n$ for which $S_n$ contains two permutations that have the same set of cycle lengths but are not conjugate, and give such a pair. Show that no smaller $n$ works.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $n = 5$, with $(1\,2)$ and $(1\,2)(3\,4)$.
+**Answer.** $n = 5$. A pair is correct exactly when one permutation has cycle type $\lbrace\!\lbrace 2, 1, 1, 1 \rbrace\!\rbrace$ and the other $\lbrace\!\lbrace 2, 2, 1 \rbrace\!\rbrace$, for instance $(1\,2)$ and $(1\,2)(3\,4)$: these are the only two cycle types in $S_5$ with the same set of parts.
 
 Two permutations of $S_n$ are conjugate exactly when they have the same cycle type, the multiset of their cycle lengths ([[grp.permutations.conjugacy-is-cycle-type]]). So the question asks for the least $n$ with two different partitions of $n$ that use the same set of parts.
 
 *No $n \le 4$.* List the partitions with their sets of parts. $n = 1$: $1$ ($\lbrace 1 \rbrace$). $n = 2$: $2$; $1 + 1$. $n = 3$: $3$; $2 + 1$; $1 + 1 + 1$. $n = 4$: $4$; $3 + 1$; $2 + 2$; $2 + 1 + 1$; $1 + 1 + 1 + 1$, with sets $\lbrace 4 \rbrace$, $\lbrace 1, 3 \rbrace$, $\lbrace 2 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 1 \rbrace$. In each case the sets are pairwise different.
 
-*$n = 5$.* The partitions $2 + 1 + 1 + 1$ and $2 + 2 + 1$ both have parts $\lbrace 1, 2 \rbrace$. The permutations $(1\,2)$ and $(1\,2)(3\,4)$ have these cycle types, so they are not conjugate.
+*$n = 5$.* The seven partitions $5$; $4 + 1$; $3 + 2$; $3 + 1 + 1$; $2 + 2 + 1$; $2 + 1 + 1 + 1$; $1 + 1 + 1 + 1 + 1$ have the sets of parts $\lbrace 5 \rbrace$, $\lbrace 1, 4 \rbrace$, $\lbrace 2, 3 \rbrace$, $\lbrace 1, 3 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 1 \rbrace$. Only $2 + 2 + 1$ and $2 + 1 + 1 + 1$ share their set, $\lbrace 1, 2 \rbrace$. Any permutation of the one type and any of the other have the same set of cycle lengths and different cycle types, so they are not conjugate; $(1\,2)$ and $(1\,2)(3\,4)$ are one such pair.
 
 **Techniques.** None from the registry. The search is a direct listing of partitions, after the question has been translated by the theorem on conjugacy in $S_n$.
 
@@ -704,7 +724,7 @@ Two permutations of $S_n$ are conjugate exactly when they have the same cycle ty
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.13 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.13 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 13.** The following argument claims that two permutations $\sigma, \tau \in S_n$ with the same set of cycle lengths are conjugate. Exactly one step is wrong. Which, and why?
 
 > (1) Write $\sigma$ and $\tau$ as products of disjoint cycles, fixed points included as cycles of length $1$; the cycles of each partition $[n]$.
@@ -729,8 +749,8 @@ The other steps are sound. With "same set" replaced by "same multiset" in (3), t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.14 form=order-lines marking=rule level=2 check=none -->
-**Exercise 14.** Let $f \colon X \to Y$ have a left inverse $g$ and a right inverse $h$. The lines below, put in the right order, prove that $g = h$. Two lines do not belong. Give the order and name the lines that do not belong.
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.14 form=order-lines marking=rule level=2 check=attacked -->
+**Exercise 14.** Let $f \colon X \to Y$ have a left inverse $g$ and a right inverse $h$. Some of the lines below, put in the right order, form one chain of equalities from $g$ to $h$ proving $g = h$, in which each line starts with the expression that the line before it ends with. Two lines do not belong. Give the order and name the lines that do not belong.
 
 - **A.** $(g \circ f) \circ h = \mathrm{id}_X \circ h$, since $g$ is a left inverse of $f$.
 - **B.** $g = g \circ \mathrm{id}_Y$, since composing with an identity map changes nothing.
@@ -747,26 +767,26 @@ The other steps are sound. With "same set" replaced by "same multiset" in (3), t
 
 The chain is $g = g \circ \mathrm{id}_Y = g \circ (f \circ h) = (g \circ f) \circ h = \mathrm{id}_X \circ h = h$. B starts from $g$; each of F, C, A and E starts from the expression the line before it ends with, so the order is forced.
 
-Line D is false in general: a left inverse satisfies $g \circ f = \mathrm{id}_X$, not $f \circ g = \mathrm{id}_Y$ (for the inclusion of $\lbrace 1, 2 \rbrace$ in $\lbrace 1, 2, 3 \rbrace$, no map $g$ makes $f \circ g$ the identity, since $f \circ g$ never takes the value $3$). Line G is false too: left inverses of an injective map need not be unique ([[grp.order.false-left-inverse-unique]]). The proof needs neither; it uses one hypothesis on each side of $f$.
+Lines D and G do not belong because their stated reasons do not justify them. D's reason, that $g$ is a left inverse, gives $g \circ f = \mathrm{id}_X$ and not $f \circ g = \mathrm{id}_Y$: for the inclusion $f$ of $\lbrace 1, 2 \rbrace$ in $\lbrace 1, 2, 3 \rbrace$, which has left inverses and no right inverse, no map $g$ makes $f \circ g$ the identity, since $f \circ g$ never takes the value $3$. G's reason, that $f$ is injective, does not make a left inverse unique ([[grp.order.false-left-inverse-unique]]). Under this exercise's hypotheses both conclusions are in fact true, but only as consequences of $g = h$: then $f \circ g = f \circ h = \mathrm{id}_Y$, and any left inverse equals $h$. Using either line would assume what is being proved. The chain needs neither; it uses one hypothesis on each side of $f$.
 
 **Techniques.** [[tech.evaluate-a-product-two-ways]].
 
-**Where else.** The same chain, with group elements in place of maps, shows that a left inverse and a right inverse of an element of a monoid are equal, and hence that inverses in a group are unique ([[grp.foundations.inverse-in-monoid-unique]]). It also proves that an identity element is unique ([[grp.foundations.identity-unique]]).
+**Where else.** The same chain, with group elements in place of maps, shows that a left inverse and a right inverse of an element of a monoid are equal, and hence that inverses in a group are unique ([[grp.foundations.inverse-in-monoid-unique]]). A shorter chain of the same kind, $e = e e' = e'$ for identities $e$ and $e'$, proves that an identity element is unique ([[grp.foundations.identity-unique]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.15 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.15 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 15.** Let $R$ and $Q$ be relations on a set $S$.
 
-(a) Prove that $(Q \circ R)^{-1} = R^{-1} \circ Q^{-1}$.
+(a) Is $(Q \circ R)^{-1} = R^{-1} \circ Q^{-1}$ for all relations $R, Q$ on every set $S$? Is $(Q \circ R)^{-1} = Q^{-1} \circ R^{-1}$?
 (b) For each of the properties reflexive, symmetric, antisymmetric and transitive, decide whether it passes, whenever $R$ and $Q$ have it, to $R^{-1}$, to $R \cap Q$, to $R \cup Q$ and to $Q \circ R$. Give a proof for each "yes" and a witness for each "no".
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (b) Converse and intersection: all four pass. Union: reflexive and symmetric pass, antisymmetric and transitive do not. Composite: reflexive passes, symmetric, antisymmetric and transitive do not.
+**Answer.** (a) The first always holds; the second does not. (b) Converse and intersection: all four pass. Union: reflexive and symmetric pass, antisymmetric and transitive do not. Composite: reflexive passes, symmetric, antisymmetric and transitive do not.
 
-(a) $(z, x) \in (Q \circ R)^{-1}$ iff $(x, z) \in Q \circ R$ iff there is $y$ with $x \mathrel{R} y$ and $y \mathrel{Q} z$ iff there is $y$ with $z \mathrel{Q^{-1}} y$ and $y \mathrel{R^{-1}} x$ iff $(z, x) \in R^{-1} \circ Q^{-1}$.
+(a) $(z, x) \in (Q \circ R)^{-1}$ iff $(x, z) \in Q \circ R$ iff there is $y$ with $x \mathrel{R} y$ and $y \mathrel{Q} z$ iff there is $y$ with $z \mathrel{Q^{-1}} y$ and $y \mathrel{R^{-1}} x$ iff $(z, x) \in R^{-1} \circ Q^{-1}$. The second equation fails: on $S = \lbrace 1, 2, 3 \rbrace$ let $R = \lbrace (1, 2) \rbrace$ and $Q = \lbrace (2, 3) \rbrace$. Then $Q \circ R = \lbrace (1, 3) \rbrace$ and $(Q \circ R)^{-1} = \lbrace (3, 1) \rbrace$, while $Q^{-1} \circ R^{-1}$, which applies $R^{-1} = \lbrace (2, 1) \rbrace$ first and then $Q^{-1} = \lbrace (3, 2) \rbrace$, is empty, because no pair of $Q^{-1}$ starts at $1$.
 
 (b) *Converse.* Each property is a condition that reads the same when every pair is reversed: reflexivity concerns the pairs $(a, a)$, which reversal fixes; "$a \mathrel{R} b$ implies $b \mathrel{R} a$" and "both imply $a = b$" are unchanged by exchanging the roles of $a$ and $b$; and $c \mathrel{R^{-1}} b$, $b \mathrel{R^{-1}} a$ means $a \mathrel{R} b \mathrel{R} c$, which gives $a \mathrel{R} c$, that is $c \mathrel{R^{-1}} a$.
 
@@ -778,11 +798,11 @@ Line D is false in general: a left inverse satisfies $g \circ f = \mathrm{id}_X$
 
 **Techniques.** None from the registry. Each "yes" is checked on one or two pairs at a time; each "no" is a witness with at most five points.
 
-**Where else.** Because transitivity does not pass to unions, the equivalence relation generated by a relation is built from below by chains, not by a union ([[grp.order.generated-equivalence]]). That intersections keep all four properties is why the equivalence relations containing a given relation have a least member, their intersection, as in [[grp.order.intersection-structure]]. For subgroups $H, K$ of a group, the composite of the relations "$x^{-1}y \in H$" and "$x^{-1}y \in K$" is "$x^{-1}y \in HK$", which is an equivalence relation exactly when $HK$ is a subgroup.
+**Where else.** Because transitivity does not pass to unions, the equivalence relation generated by a relation is built from below by chains, not by a union ([[grp.order.generated-equivalence]]). The argument for intersections works unchanged for the intersection of any non-empty family of relations, and that is why the equivalence relations containing a given relation (a non-empty family, as $S \times S$ is one of them) have a least member, their intersection, as in [[grp.order.intersection-structure]]. For subgroups $H, K$ of a group, the composite of the relations "$x^{-1}y \in H$" and "$x^{-1}y \in K$" is "$x^{-1}y \in HK$", which is an equivalence relation exactly when $HK$ is a subgroup.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $R$ be a relation from $X$ to $Y$. Prove that $R$ is the graph of a map $X \to Y$ if and only if $\Delta_X \subseteq R^{-1} \circ R$ and $R \circ R^{-1} \subseteq \Delta_Y$.
 
 <details>
@@ -804,7 +824,7 @@ The two conditions read: "$R$ followed by its converse gets back at least to whe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.17 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.17 form=prove marking=judged level=2 check=attacked -->
 **Exercise 17.** Let $X$ be a set and $\mathcal{P}(X)$ its power set. For $A, B \subseteq X$ let $A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)$.
 
 (a) If $X$ has $n$ elements, show that $\mathcal{P}(X)$ has $2^n$.
@@ -828,16 +848,16 @@ Part (c) holds for every set, finite or not; for finite $X$ it also follows from
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.18 form=compute marking=rule level=2 check=script -->
-**Exercise 18.** (a) Prove that $|A \cup B| = |A| + |B| - |A \cap B|$ and $|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|$ for finite sets.
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.18 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 18.** (a) For finite sets $A$, $B$ and $C$, express $|A \cup B|$ and $|A \cup B \cup C|$ through the sizes of the sets and of their intersections.
 (b) In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. Find $|H \cup K|$ and the number of elements of $HK = \lbrace hk : h \in H, k \in K \rbrace$.
-(c) Use (a) to show that $V_4$ is the union of its three subgroups of order $2$.
+(c) Compute, from (a), the number of elements of the union of the three subgroups of order $2$ of $V_4$. What does the number show?
 (d) In $S_4$ let $H$ be the stabiliser of the point $4$ and $K = \langle (1\,2\,3\,4) \rangle$. Find $|H \cup K|$ and $|HK|$, and deduce that every element of $S_4$ is a product $hk$ with $h \in H$, $k \in K$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (b) $3$ and $4$. (d) $9$ and $24$.
+**Answer.** (a) $|A \cup B| = |A| + |B| - |A \cap B|$ and $|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|$. (b) $3$ and $4$. (c) $4$, so $V_4$ is the union of its three subgroups of order $2$. (d) $9$ and $24$.
 
 (a) Count, for each point $x$ of the union, how much it contributes to the right side. If $x$ lies in exactly $j$ of the sets, it is counted $j$ times in the single terms, $\binom{j}{2}$ times in the pairwise intersections and $\binom{j}{3}$ times in the triple one. For $j = 1, 2, 3$ the contribution $j - \binom{j}{2} + \binom{j}{3}$ is $1$, $2 - 1 = 1$ and $3 - 3 + 1 = 1$. So the right side counts each point of the union once. The formula for two sets is the same count with $j \le 2$.
 
@@ -853,7 +873,7 @@ Part (c) holds for every set, finite or not; for finite $X$ it also follows from
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.19 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.19 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 19.** Write a positive whole number as the multiset of its prime factors, so that $360$ is $\lbrace\!\lbrace 2, 2, 2, 3, 3, 5 \rbrace\!\rbrace$.
 
 (a) Write $84$ in this way. Compute the sum, the union and the intersection of the multisets of $360$ and $84$ (as defined in [[grp.order.multiset]]), and say which numbers they belong to.
@@ -874,7 +894,7 @@ Part (c) holds for every set, finite or not; for finite $X$ it also follows from
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.20 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.20 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 20.** For a finite group $G$, let $\omega(G)$ be the multiset of the orders of its elements.
 
 (a) Compute $\omega(G)$ for $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$.
@@ -905,7 +925,7 @@ Part (c) holds for every set, finite or not; for finite $X$ it also follows from
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.21 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.sets-families-multisets.21 form=prove marking=judged level=2 check=attacked -->
 **Exercise 21.** Let $(X_i)_{i \in I}$ be a family of sets, $P = \prod_{i \in I} X_i$ with projections $\pi_i$, and $Z$ a set.
 
 (a) Show that $\varphi \mapsto (\pi_i \circ \varphi)_{i \in I}$ is a bijection from the set of maps $Z \to P$ to the set of families $(\varphi_i)_{i \in I}$ of maps $\varphi_i \colon Z \to X_i$.
@@ -932,7 +952,7 @@ Five moves in this lesson are planned for the cluster and are not yet in the reg
 
 - *Chase one element* (proposed `tech.chase-one-element`). To prove two sets equal, or a law about images and preimages, follow one element through the definitions, step by step, and write the chain of equivalences. Used here in [[grp.order.image-and-preimage.proof-chase-one-element]] and in Exercises 3, 4, 9, 15(a) and 16. Where else: every equality of subgroups proved by double inclusion, such as [[grp.cosets.coset]].
 - *Count by fibres* (proposed `tech.count-by-fibres`). The size of the domain of a map between finite sets is the sum of the sizes of its fibres. Used in [[grp.order.finite-injective-iff-surjective.proof-add-up-the-fibres]], in the count of surjections in Exercise 6 and in the count of right inverses in Exercise 8. Where else: [[grp.order.counting-by-classes]], and when the fibres are cosets, [[tech.fibres-are-cosets]].
-- *Injective iff surjective on finite sets* (proposed `tech.injective-iff-surjective-on-finite-sets`). Between finite sets of the same size, prove only one of injective and surjective. Used in Exercise 11 and in [[grp.order.false-composite-bijective]]. This move is the registered [[tech.compare-sizes-to-force-equality]], restricted to maps, and the proposal is to record it there rather than as a new technique.
+- *Injective iff surjective on finite sets* (proposed `tech.injective-iff-surjective-on-finite-sets`). Between finite sets of the same size, prove only one of injective and surjective. Used in Exercise 11, in the remark on sizes after the solution of Exercise 10, and in [[grp.order.false-composite-bijective]]. This move is the registered [[tech.compare-sizes-to-force-equality]], restricted to maps, and the proposal is to record it there rather than as a new technique.
 - *Sort to a canonical form* (proposed `tech.sort-to-a-canonical-form`). Decide whether two objects are equivalent by bringing each to a unique representative and comparing. Used in [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]], for cycle types in [[grp.order.eg-cycle-types-of-s4]], and in Exercise 7(a). Where else: [[grp.permutations.cycle-type]]; reduced words in a free group ([[grp.free.reduced-words]]).
 - *Keep the multiplicities* (proposed `tech.keep-the-multiplicities`). When a list is attached to an object up to reordering, record the multiset, not the set. Used in the pair, in [[grp.order.false-set-of-cycle-lengths]], and in Exercises 12, 13, 19 and 20. Where else: [[grp.series.jordan-holder]], [[grp.permutations.conjugacy-is-cycle-type]].
 
@@ -958,7 +978,7 @@ Exercises 1, 2, 3, 4, 9, 10, 12, 13, 15, 16 and 19 use none of the registered te
 
 ## Connections
 
-- **What this lesson's results use.** Nothing from group theory: the statements are about sets and maps, and the group-theoretic material appears only in examples and exercises. The right-inverse half of [[grp.order.one-sided-inverses]], and with it the statement that a product of non-empty sets is non-empty, uses the axiom of choice when infinitely many choices are made ([[grp.order.axiom-of-choice]], [[grp.order.choice-formulations]]).
+- **What this lesson's results use.** One statement uses group theory: [[grp.order.multiset-as-orbit]] is stated for the action of $S_n$ on $X^n$ and is about its orbits ([[grp.actions.action]], [[grp.actions.orbit]]). The other statements are about sets and maps, and the rest of the group-theoretic material appears only in examples and exercises. The right-inverse half of [[grp.order.one-sided-inverses]] uses the axiom of choice when infinitely many choices are made ([[grp.order.axiom-of-choice]]); the remark after [[grp.order.product-empty-cases]] records that the non-emptiness of every product of non-empty sets is one form of that axiom ([[grp.order.choice-formulations]]).
 - **What uses them.** Images and preimages under a homomorphism, and the equivalence $f(A) \subseteq B \iff A \subseteq f^{-1}(B)$ of Proof B, give the maps between subgroup lattices of [[grp.order.maps-induced-on-subgroups]] and the correspondence theorem ([[grp.homs.correspondence]]). Relations lead to equivalence relations and partitions ([[grp.order.equivalence-relation]], [[grp.order.equivalence-and-partition]]) and to partial orders ([[grp.order.poset]]). The finite theorem on injective and surjective maps gives [[grp.foundations.finite-cancellative-semigroup]] (Exercise 11). Products of families are the underlying sets of direct products ([[grp.products.infinite-direct-product]]).
 - **What is the same idea.** [[grp.order.multiset-as-orbit]] and [[grp.permutations.conjugacy-is-cycle-type]] both decide membership of an orbit of a symmetric group by a multiset, and both build the required permutation piece by piece, fibre by fibre or cycle by cycle (Exercise 13 shows the slip of using the set instead).
 - **What specialises what.** Equivalence relations and partial orders are relations with extra properties, so [[grp.order.equivalence-relation]] specialises [[grp.order.binary-relation]]. A map is a relation that is total and single-valued (Exercise 16).
@@ -967,6 +987,37 @@ Exercises 1, 2, 3, 4, 9, 10, 12, 13, 15, 16 and 19 use none of the registered te
 
 ## Check record
 
-**Attack.** No attacker has run on this lesson. Every unit is marked `none` or `script`; none is marked `attacked`.
+**Attack.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution and recomputed every concrete claim with its own scripts. Every number and list in the lesson agreed with them. It examined every unit: those named in the objections below, and all the others, which it listed as examined and found sound. It raised 24 objections: 3 errors, 4 gaps, 6 unclear, 11 nits. All three errors were in commentary or in statements about the lesson itself (a size, the front matter, a techniques line); no stated answer was wrong. Twenty-three objections were accepted in full and one (11) in part, with the rest of it answered. None is open and no unit is disputed.
 
-**Script.** `checks/sets_families_multisets.py` asserts every concrete claim of the units marked `script`: the pair (cycle types of $(1\,2)(3\,4)$ and $(1\,2)$ in $S_5$, the three chains of prime index in $C_{12}$ and their index multisets, and the two chains of $C_6$); the examples of families, cycle types in $S_4$ with class sizes, element orders of $C_4$ and $V_4$, images and preimages under squaring on $\mathbb{Z}/12$ and under the sign map, the preimage of an image for the sign map, left translation in $S_3$, conjugacy on $S_3$, and the monoid of relations (associativity on a $2$-set by brute force, and the units on $2$- and $3$-sets); the witnesses of all false statements except the one about the empty map (Prüfer groups modelled by fractions with denominator $p^k$ for $p = 2, 3, 5$ and $k \le 3$; the map $n \mapsto 2n$ on a window of $\mathbb{Z}$); and the answers to Exercises 1, 2, 6, 7, 8, 10, 12, 15 (the "yes" verdicts by brute force over all relations on a $3$-set, and each witness), 18, 19 and 20 (the five groups of order $8$; $C_4 \times C_4$ against $C_2 \times Q_8$; $C_8 \times C_2$ against the modular group of order $16$; the centre of $C_2 \times Q_8$). It also checks instances only, which do not earn the mark `script` for the units concerned: the proposition on empty and finite products, the theorem on multisets for $n \le 4$ and $k \le 4$ (orbits, one multiplicity function and exactly one sorted tuple per orbit, and the count $\binom{n+k-1}{n}$), the criterion of Exercise 16 for all relations from a $2$-set to a $2$- or $3$-set, and the group of Exercise 17 for $n \le 3$. The statements and proofs, and the remark in Exercise 20(d) about abelian groups, are not checked by the script.
+**The objections, and what was done about each.**
+
+1. [[grp.order.eg-cycle-types-of-s4]], error. "Its size is $n$" contradicts the lesson's own definition of size, which counts entries with multiplicity: $\lbrace\!\lbrace 4 \rbrace\!\rbrace$ has size $1$. Accepted. The unit now says that the entries, counted with multiplicity, add up to $n$ because the cycles partition $[n]$, and that the size is the number of cycles. The script asserts both for $S_4$.
+2. Front matter (the `assumes` entry for [[grp.foundations.group]]) and Connections, error. Both said no statement of the lesson needs a group, but [[grp.order.multiset-as-orbit]] is stated for the action of $S_n$ on $X^n$. Accepted. The reason now names that theorem; [[grp.actions.action]] and [[grp.actions.orbit]] are added to `assumes`, each with its reason; Connections says which statement uses group theory.
+3. [[x.grp.order.sets-families-multisets.10]], error. The techniques line said (b) and (d) need a witness in which $Y$ is larger than $X$ and $Z$, which is false for infinite sets and too strong for each part alone. Accepted. The solution now proves that for finite sets a witness to (b) needs $|Y| > |X|$ and one to (d) needs $|Y| > |Z|$, and gives the shift on $\mathbb{N}$, with $g(0) = 0$ and $g(n) = n - 1$ otherwise, as a witness to both with no size condition. The script asserts the finite conditions for all sets of at most three points and the shift on a window; both are instances, so the unit is now marked `attacked` and not `script`.
+4. [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]], gap. Surjectivity onto the multisets of size $n$ was not shown, and the order on the values changed silently between statements. Accepted. The proof now fixes at each statement which finite set $V$ is ordered (the values of $a$ and $b$ for statement 1, the support of the given multiset for statement 2, $X$ for statement 3), proves surjectivity by listing each point of the support $m(x)$ times, and derives "each orbit in $V^n$ has exactly one sorted tuple" as a separate consequence.
+5. [[grp.order.image-and-preimage.proof-indicators-and-adjunction]], gap. The chain for statement 2 was labelled "the equivalence, statement 1, and the equivalence again", but its middle and last steps are the defining property of a union. Accepted. The steps are now labelled one by one, and the Idea says the image laws are read off the equivalence, not off the preimage laws.
+6. Front matter, `assumes`, gap. Five things were used that no entry supplied. Accepted. Added [[grp.foundations.subgroups-of-cyclic]] (Case 2 of the pair), [[grp.zoo.q-and-q-mod-z]] (the Prüfer witness), [[grp.cosets.coset]] (Exercise 5), [[grp.cosets.quotient-group]] and [[grp.homs.first-isomorphism]] (the remark after Exercise 21), each with its reason; the reason for [[grp.permutations.sign]] now names the false statement about sets of cycle lengths, which uses that conjugate permutations have the same sign.
+7. [[grp.order.cartesian-product]], gap. Defining an ordered pair as a map on $[2]$ is circular, since maps are defined as sets of pairs. Accepted. Ordered pairs are now taken as known, $X_1 \times X_2$ is the set of pairs, and it is identified with $\prod_{i \in [2]} X_i$ through the bijection $(s_1, s_2) \mapsto (1 \mapsto s_1, 2 \mapsto s_2)$; the unit says why the other way round would be circular.
+8. [[x.grp.order.sets-families-multisets.14]], unclear. The solution called lines D and G false, but under the exercise's hypotheses both conclusions are true. Accepted. The solution now says that D and G do not belong because their stated reasons do not justify them, that their conclusions hold here only as consequences of $g = h$, and that using them would assume what is being proved. The counterexample for D is now said to lie outside the hypotheses.
+9. [[x.grp.order.sets-families-multisets.14]], unclear. Every line is an equation, so other orders also give valid proofs. Accepted. The statement now asks for one chain of equalities from $g$ to $h$ in which each line starts with the expression the line before it ends with; under that reading B, F, C, A, E is the only order.
+10. [[x.grp.order.sets-families-multisets.12]], unclear. The rule read as if one pair were the only correct answer. Accepted. The answer now accepts any permutation of type $\lbrace\!\lbrace 2, 1, 1, 1 \rbrace\!\rbrace$ with any of type $\lbrace\!\lbrace 2, 2, 1 \rbrace\!\rbrace$, and the solution lists the seven partitions of $5$ with their sets of parts to show these are the only two types that share a set. The script asserts this, and that every element of the first type is conjugate to $(1\,2)$ and none of the second is.
+11. Marks `script` on [[grp.order.false-injective-self-map-is-onto]], [[grp.order.eg-relation-monoid]] and [[grp.order.eg-left-translation]], unclear. The script checks finite windows and instances of claims about infinite sets and about every set or group. Accepted for the false statement: its decisive claims (that $x \mapsto px$ is onto the whole Prüfer group, that $1$ is not a value of $n \mapsto 2n$ on $\mathbb{Z}$) are about infinite sets, and the script checks only finite shadows, so the unit is now marked `attacked` and not `script`; the same standard was applied to Exercise 10 (objection 3). Answered for the two examples, which keep `script`: section 8 of the format asks the script to assert every concrete claim, an order, a count or a list, and every such claim in them is asserted (the counts $16$ and $2$, $512$ and $6$, and the six translations of $S_3$). Their general halves, associativity of composition of relations and the units of $\mathrm{Rel}(X)$ for every $X$, and $\lambda_a$ for every group, are proved in the units, the attacker re-derived them and found them sound, and the paragraph below now says that the script checks them on instances only.
+12. [[grp.order.eg-cycle-types-of-s4]], the comparison after [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]], and [[x.grp.order.sets-families-multisets.07]], unclear. Proof B's sorted tuples never decrease, so "decreasing order" is not its sorted form, and Exercise 7 confused the order of a list of multisets with the sorted form of each. Accepted. The first two now say that decreasing order is the sorted form for the reverse of the usual order on whole numbers; Exercise 7 now says that each multiset in (a), written with its $a$'s before its $b$'s, is sorted for the order $a < b$.
+13. [[grp.order.family]], [[grp.order.cartesian-product]] and [[grp.order.product-empty-cases.proof-count-the-choice-functions]], unclear. A map carries its codomain, yet families were compared by values, $X^I$ was identified with a product whose elements have codomain $\bigcup_i X_i$, and a restriction was placed in a product with another codomain. Accepted. The definition of a family now says that families, and so elements of products, are compared by their values alone; the definition of the product says why $X^I$ is the same set either way, the empty index set included; the proof says that the restriction is compared with the elements of $\prod_{i \in J} X_i$ by its values.
+14. [[x.grp.order.sets-families-multisets.11]], nit. "Show by an infinite example" told the reader the method. Accepted. Part (c) now asks whether each statement still holds when "finite" is removed, and the solution opens with the verdict.
+15. [[x.grp.order.sets-families-multisets.15]] and [[x.grp.order.sets-families-multisets.18]], nit. Both are rule-marked and contained parts that asked for a proof. Accepted. Exercise 15(a) now asks whether $(Q \circ R)^{-1}$ equals $R^{-1} \circ Q^{-1}$ and whether it equals $Q^{-1} \circ R^{-1}$, a verdict with a proof for the first and a witness against the second; the script asserts the witness. Exercise 18(a) now asks for the formulas, and (c) for the size of the union and what it shows; the solutions keep their proofs. The script now proves the formulas of 18(a) by checking them as identities in the sizes of the Venn regions, with sympy.
+16. [[grp.order.multiset-as-orbit.proof-match-the-fibres]], nit. Statement 2 used $k$ for the size of the support while the theorem uses $k = |X|$. Accepted: the support is now $\lbrace x_1, \dots, x_r \rbrace$.
+17. [[grp.order.multiset]], nit. The pairs of the equivalent formulation did not say where $s$ lies. Accepted: "with $s \in X$".
+18. [[grp.order.image-and-preimage]], nit. $B$ was not introduced in statement 1. Accepted: "for every $B \subseteq Y$".
+19. [[grp.order.product-empty-cases]], nit. "Not provable from the other axioms of set theory" was imprecise. Accepted: the remark now says that the general statement is not provable in ZF, if ZF is consistent.
+20. [[grp.order.false-left-inverse-unique]] and [[grp.order.false-image-of-intersection]], nit. The minimality arguments skipped the empty domain and did not say in what sense the witness is smallest. Accepted. Each now says that no witness has a smaller domain or a smaller codomain, and covers the empty domain. The script asserts instances of both arguments.
+21. [[x.grp.order.sets-families-multisets.15]], "Where else", nit. The least equivalence relation containing a relation needs intersections of arbitrary families. Accepted: the remark now says the argument works for any non-empty family, and why the family in question is non-empty.
+22. [[x.grp.order.sets-families-multisets.06]], "Where else", nit. $k$ was undefined. Accepted: the count of injections from $k$ points to $n$ points is now written out, with the case $k = n$ giving $|S_n|$.
+23. [[x.grp.order.sets-families-multisets.14]], "Where else", nit. Uniqueness of an identity is a shorter chain, not the same one. Accepted: the chain $e = ee' = e'$ is now written out.
+24. Connections, nit. No result of the lesson asserts that a product of non-empty sets is non-empty. Accepted: Connections now says that the remark after [[grp.order.product-empty-cases]] records this as a form of the axiom of choice.
+
+**Changed after the attack.** The text of twenty units changed: [[grp.order.family]], [[grp.order.cartesian-product]], [[grp.order.product-empty-cases]], [[grp.order.multiset]], [[grp.order.image-and-preimage]], [[grp.order.product-empty-cases.proof-count-the-choice-functions]], [[grp.order.multiset-as-orbit.proof-match-the-fibres]], [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]] (with the comparison after it), [[grp.order.image-and-preimage.proof-indicators-and-adjunction]], [[grp.order.eg-cycle-types-of-s4]], [[grp.order.false-image-of-intersection]], [[grp.order.false-left-inverse-unique]], and Exercises 6, 7, 10, 11, 12, 14, 15 and 18. The marker of [[grp.order.false-injective-self-map-is-onto]] changed from `script` to `attacked`, and its text did not. So did the front matter, the section Connections and this record. These changes have not been examined by a second attacker.
+
+**Marks.** Every unit was examined by the attacker and is marked `attacked`; the units whose every concrete claim the script asserts are also marked `script`.
+
+**Script.** `checks/sets_families_multisets.py` asserts every concrete claim of the units marked `script`: the pair (cycle types of $(1\,2)(3\,4)$ and $(1\,2)$ in $S_5$, the three chains of prime index in $C_{12}$ and their index multisets, and the two chains of $C_6$); the examples of families, cycle types in $S_4$ (class sizes, sums of entries, sizes as numbers of cycles), element orders of $C_4$ and $V_4$, images and preimages under squaring on $\mathbb{Z}/12$ and under the sign map, the preimage of an image for the sign map, left translation in $S_3$, conjugacy on $S_3$, and the monoid of relations (the units on $2$- and $3$-sets); the witnesses of the false statements about images of intersections, left inverses, sets of cycle lengths, unions of products and composites; and the answers to Exercises 1, 2, 6, 7, 8, 12 (including that only two cycle types of $S_5$ share a set of parts), 15 (the "yes" verdicts by brute force over all relations on a $3$-set, and each witness, including the new one in (a)), 18 (the formulas of (a) as identities in the sizes of the Venn regions, and the numbers of (b) to (d)), 19 and 20 (the five groups of order $8$; $C_4 \times C_4$ against $C_2 \times Q_8$; $C_8 \times C_2$ against the modular group of order $16$; the centre of $C_2 \times Q_8$). It also checks instances only, which do not earn the mark `script` for the units concerned: the proposition on empty and finite products; the theorem on multisets for $n \le 4$ and $k \le 4$ (orbits, one multiplicity function and exactly one sorted tuple per orbit, and the count $\binom{n+k-1}{n}$); the general halves of the examples of left translation (all of $S_3$) and of the monoid of relations (associativity on a $2$-set by brute force); the minimality of the witnesses about images of intersections and about left inverses, for small sets; the Prüfer groups modelled by fractions with denominator $p^k$ for $p = 2, 3, 5$ and $k \le 3$, and $n \mapsto 2n$ on a window of $\mathbb{Z}$; the size conditions of Exercise 10 for sets of at most three points and its shift on a window of $\mathbb{N}$; the criterion of Exercise 16 for all relations from a $2$-set to a $2$- or $3$-set; and the group of Exercise 17 for $n \le 3$. The statements and proofs, the witness to the false statement about the empty map, and the remark in Exercise 20(d) about abelian groups are not checked by the script.

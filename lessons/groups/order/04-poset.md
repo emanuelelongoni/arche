@@ -25,7 +25,7 @@ assumes:
   - id: grp.foundations.subgroups-of-cyclic
     reason: The pair, the example on the subgroups of Z and the solutions of Exercises 3, 11 and 13 use that a cyclic group of order n has exactly one subgroup of each order dividing n, that these are cyclic, and that the subgroups of Z are the nZ.
   - id: grp.foundations.order-of-power
-    reason: The solutions of Exercises 11 and 12 use that an element of order n has a power of order d for each divisor d of n.
+    reason: The solutions of Exercises 12 and 13 use that an element of order n has a power of order d for each divisor d of n.
   - id: grp.cosets.lagrange
     reason: The solutions of Exercises 5, 11, 12 and 17 use that the order of a subgroup of a finite group divides the order of the group.
   - id: grp.cosets.normal-subgroup
@@ -36,12 +36,20 @@ assumes:
     reason: The example of intervals compares the interval above the centre of D_4 with the subgroups of the quotient, and the witness to the false statement on a unique maximal element uses that a maximal subgroup has a quotient with no proper non-trivial subgroup.
   - id: grp.actions.cauchy
     reason: The solution of Exercise 13 uses that a finite group whose order is divisible by a prime p has an element of order p.
+  - id: grp.zoo.s3
+    reason: The false statement that being a normal subgroup is a partial order uses the list of normal subgroups of S_3, and the example of minimal subgroups and Exercise 14 use the list of its subgroups.
+  - id: grp.zoo.d4
+    reason: The solutions of Exercises 3 and 14 use the list of the ten subgroups of D_4.
+  - id: grp.zoo.q8
+    reason: The solutions of Exercises 3 and 14 use the list of the six subgroups of Q_8.
+  - id: grp.zoo.a4
+    reason: The solutions of Exercises 3 and 14 use the list of the subgroups of A_4, and that it has none of order 6.
 techniques: [tech.dualise-the-statement, tech.iterate-until-the-chain-stabilises, tech.choose-an-extremal-object, tech.check-well-definedness, tech.define-the-smallest-such-object, tech.search-the-small-groups-first, tech.drop-a-hypothesis]
 connections:
   - from: grp.order.acc-iff-maximal-condition
     rel: generalises
     to: grp.order.finite-poset-has-maximal
-    reason: Proof A of the finite statement uses finiteness only to stop the climb, so the same climb gives a maximal element above every element in any poset with no infinite strictly ascending sequence, and a finite poset has none.
+    reason: Proof A of the finite statement uses finiteness only to stop the climb, so the same climb, with the axiom of dependent choice to make its choices, gives a maximal element above every element in any poset with no infinite strictly ascending sequence, and a finite poset has none.
   - from: grp.order.zorn
     rel: generalises
     to: grp.order.finite-poset-has-maximal
@@ -72,7 +80,7 @@ connections:
     reason: In every poset a greatest element is the only maximal one, but a single maximal element is greatest only under a hypothesis such as finiteness; the false statement on Q x C_2 shows the hypothesis is needed even among subgroup posets.
 checks:
   scripts: [checks/poset.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 26, open: 0, note: "one attacker, given only this file; 3 errors, 3 gaps, 8 unclear, 12 nits; all accepted and fixed; the changed units have not been attacked again"}
 ---
 
 # Partially ordered sets, maximal against greatest, bounds
@@ -83,7 +91,7 @@ Throughout, $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, and $a \mid b$ means 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.order.pair-divisors-of-12-and-subgroups-of-c8 check=script -->
+<!-- unit: kind=pair id=grp.order.pair-divisors-of-12-and-subgroups-of-c8 check=attacked,script -->
 **Nothing above against everything below.**
 
 *Case 1: the proper divisors of $12$.* The positive divisors of $12$ other than $12$ are $1, 2, 3, 4, 6$. Order them by divisibility. The divisibilities between distinct elements are
@@ -107,7 +115,7 @@ Nothing proper lies strictly above $\langle b^2 \rangle$, and $\langle b^2 \rang
 
 In both cases the elements with nothing strictly above them are found by looking at the top of the picture: $4$ and $6$ in Case 1, $\langle b^2 \rangle$ in Case 2. In Case 2 this element also lies above every element; in Case 1 neither $4$ nor $6$ does, because each fails to lie above the other.
 
-The difference is comparability. In Case 2 any two proper subgroups are comparable: one lies inside the other. Then an element with nothing strictly above it must lie above each other element $x$, since $x$ is either above it (and then equal to it) or below it. In Case 1, $4$ and $6$ are incomparable, and that is the only obstacle: for $4$ to lie above everything, $6$ would have to divide $4$.
+The difference is comparability. In Case 2 any two proper subgroups are comparable: one lies inside the other. Then an element with nothing strictly above it must lie above each other element $x$, since $x$ is either above it (and then equal to it) or below it. In Case 1, $4$ and $6$ are incomparable, and that is what blocks $4$: for $4$ to lie above everything, $3$ and $6$ would both have to divide $4$, and the second would give the first, by transitivity, since $3 \mid 6$.
 
 So "nothing strictly above" and "above everything" are two different conditions. They are called *maximal* and *greatest*, and this lesson is about when they agree.
 
@@ -115,7 +123,7 @@ So "nothing strictly above" and "above everything" are two different conditions.
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.order.poset check=none -->
+<!-- unit: kind=definition id=grp.order.poset check=attacked -->
 **Definition (partial order, poset).** A *partial order* on a set $P$ is a relation $\le$ on $P$ that is
 
 - *reflexive*: $x \le x$ for every $x \in P$;
@@ -135,7 +143,7 @@ Some words that go with a partial order on $P$:
 - If $Q \subseteq P$, the *induced order* on $Q$ is the restriction of $\le$ to pairs of elements of $Q$. It is again a partial order, because each axiom is a statement about one, two or three elements of $Q$, all of which are elements of $P$. With it $Q$ is a *subposet* of $P$.
 - The *dual* of $P$ is the same set with the order reversed: $x \le^{\mathrm{op}} y$ means $y \le x$. It is a partial order because each axiom, with its variables renamed, is its own reverse.
 
-<!-- unit: kind=definition id=grp.order.extremal-elements check=none -->
+<!-- unit: kind=definition id=grp.order.extremal-elements check=attacked -->
 **Definition (maximal, minimal, greatest, least).** Let $P$ be a poset and $m \in P$.
 
 - $m$ is *maximal* if no element of $P$ is strictly above it: there is no $x \in P$ with $m < x$. Equivalently, $m \le x$ implies $m = x$.
@@ -144,7 +152,7 @@ Some words that go with a partial order on $P$:
 
 The words apply to a subset $S$ of $P$ by giving $S$ the induced order: a maximal element of $S$ is an element of $S$ with no element of $S$ strictly above it.
 
-<!-- unit: kind=theorem id=grp.order.maximal-and-greatest check=none -->
+<!-- unit: kind=theorem id=grp.order.maximal-and-greatest check=attacked -->
 **Proposition (greatest against maximal).** Let $P$ be a poset.
 
 1. $P$ has at most one greatest element.
@@ -154,7 +162,7 @@ The words apply to a subset $S$ of $P$ by giving $S$ the induced order: a maxima
 
 Neither converse of statement 2 holds in general. A maximal element need not be greatest ([[grp.order.false-maximal-is-greatest]]), and a poset with exactly one maximal element need not have a greatest element ([[grp.order.false-unique-maximal-is-greatest]]).
 
-<!-- unit: kind=theorem id=grp.order.finite-poset-has-maximal check=none -->
+<!-- unit: kind=theorem id=grp.order.finite-poset-has-maximal check=attacked -->
 **Theorem (finite posets have maximal elements).** Let $P$ be a finite poset and $x \in P$. Then there is a maximal element $m$ of $P$ with $x \le m$. Consequently:
 
 1. A finite non-empty poset has a maximal element, and, applying this to the dual, a minimal element.
@@ -162,7 +170,7 @@ Neither converse of statement 2 holds in general. A maximal element need not be 
 
 Finiteness is used: without it the theorem and both consequences fail ([[grp.order.false-unique-maximal-is-greatest]], and the integers in their usual order, which have no maximal element).
 
-<!-- unit: kind=definition id=grp.order.supremum check=none -->
+<!-- unit: kind=definition id=grp.order.supremum check=attacked -->
 **Definition and proposition (bounds, supremum, infimum).** Let $P$ be a poset and $S \subseteq P$.
 
 - An *upper bound* of $S$ is an element $u \in P$ with $s \le u$ for every $s \in S$. A *lower bound* is an element $l \in P$ with $l \le s$ for every $s \in S$.
@@ -171,23 +179,23 @@ Finiteness is used: without it the theorem and both consequences fail ([[grp.ord
 
 A subset has at most one supremum and at most one infimum. Either may fail to exist. Both depend on the poset in which $S$ sits, not only on $S$ and the order between its elements ([[grp.order.false-supremum-independent-of-ambient]]).
 
-<!-- unit: kind=theorem id=grp.order.covering-and-hasse check=none -->
+<!-- unit: kind=theorem id=grp.order.covering-and-hasse check=attacked -->
 **Theorem (covers determine a finite order).** Let $P$ be a poset. Say that $y$ *covers* $x$, written $x \lessdot y$, if $x < y$ and there is no $z \in P$ with $x < z < y$.
 
 If $P$ is finite, then for $x, y \in P$: $x \le y$ if and only if there are elements $z_0, z_1, \dots, z_k$ of $P$, with $k \ge 0$, such that
 
 $$x = z_0 \lessdot z_1 \lessdot \cdots \lessdot z_k = y .$$
 
-Consequently two partial orders on one finite set with the same covering pairs are equal. The *Hasse diagram* of a finite poset draws each element as a point, with $y$ higher on the page than $x$ and joined to it by a line whenever $y$ covers $x$; by the theorem, $x < y$ exactly when an upward path of lines leads from $x$ to $y$, so the diagram determines the order. The theorem holds, with the same proofs, whenever the interval of elements between $x$ and $y$ is finite.
+Consequently two partial orders on one finite set with the same covering pairs are equal. The *Hasse diagram* of a finite poset draws each element as a point, with $y$ higher on the page than $x$ and joined to it by a line whenever $y$ covers $x$; by the theorem, $x < y$ exactly when an upward path of lines leads from $x$ to $y$, so the diagram determines the order. The theorem holds, with the same proofs, whenever the interval of elements between $x$ and $y$ is finite: both proofs bound what they need by the number of elements of that interval, not of $P$.
 
-<!-- unit: kind=theorem id=grp.order.preorder-quotient check=none -->
+<!-- unit: kind=theorem id=grp.order.preorder-quotient check=attacked -->
 **Theorem (a preorder becomes a partial order on its classes).** A *preorder* on a set $X$ is a reflexive and transitive relation $\preccurlyeq$ on $X$. Given one, define $x \approx y$ to mean $x \preccurlyeq y$ and $y \preccurlyeq x$. Then:
 
 1. $\approx$ is an equivalence relation on $X$.
 2. The rule $[x] \le [y]$ if and only if $x \preccurlyeq y$, on the set $X/{\approx}$ of classes, does not depend on the representatives $x$ and $y$ chosen.
 3. It is a partial order on $X/{\approx}$, and $x \preccurlyeq y$ if and only if $[x] \le [y]$.
 
-<!-- unit: kind=definition id=grp.order.interval-and-down-set check=none -->
+<!-- unit: kind=definition id=grp.order.interval-and-down-set check=attacked -->
 **Definition (intervals, down-sets, up-sets).** Let $P$ be a poset.
 
 - For $a, b \in P$ the *interval* $[a, b]$ is $\lbrace x \in P : a \le x \le b \rbrace$, with the induced order. It is empty unless $a \le b$.
@@ -198,7 +206,7 @@ Among the subgroups of a group $G$ ordered by inclusion, ${\downarrow} H$ is the
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.order.maximal-and-greatest.proof-antisymmetry-twice of=grp.order.maximal-and-greatest check=none -->
+<!-- unit: kind=proof id=grp.order.maximal-and-greatest.proof-antisymmetry-twice of=grp.order.maximal-and-greatest check=attacked -->
 **Proof of the proposition on greatest and maximal elements.**
 
 *Idea.* Two elements that lie below each other are equal. Apply this to two greatest elements, and to a greatest element and anything above it.
@@ -216,7 +224,7 @@ Among the subgroups of a group $G$ ordered by inclusion, ${\downarrow} H$ is the
 
 No proof of this proposition by a different idea is offered: each statement unfolds the definitions and applies antisymmetry once.
 
-<!-- unit: kind=proof id=grp.order.finite-poset-has-maximal.proof-climb-until-stuck of=grp.order.finite-poset-has-maximal check=none -->
+<!-- unit: kind=proof id=grp.order.finite-poset-has-maximal.proof-climb-until-stuck of=grp.order.finite-poset-has-maximal check=attacked -->
 **Proof A of the theorem on finite posets: climb until stuck.**
 
 *Idea.* Start at $x$ and keep stepping to a strictly larger element. The elements visited are all different, so in a finite set the climb must stop, and it stops only at a maximal element.
@@ -234,7 +242,7 @@ Distinct elements of a set with $n$ elements number at most $n$, so the process 
 *Uses.* [[grp.order.poset]], [[grp.order.extremal-elements]].
 *Packaging.* Direct: a construction that is shown to terminate. It makes at most $n - 1$ choices, so no choice principle is needed.
 
-<!-- unit: kind=proof id=grp.order.finite-poset-has-maximal.proof-induct-on-size of=grp.order.finite-poset-has-maximal check=none -->
+<!-- unit: kind=proof id=grp.order.finite-poset-has-maximal.proof-induct-on-size of=grp.order.finite-poset-has-maximal check=attacked -->
 **Proof B of the theorem on finite posets: remove one element.**
 
 *Idea.* Take away one element $z$ other than $x$, find a maximal element above $x$ in what is left, and then decide whether $z$ spoils it.
@@ -252,9 +260,9 @@ In both cases there is a maximal element of $P$ above $x$. The consequences foll
 *Uses.* [[grp.order.poset]], [[grp.order.extremal-elements]].
 *Packaging.* Induction on the number of elements, with a case split in the step.
 
-**Comparing the two proofs.** These are two ideas, not one. Proof A builds an increasing sequence and uses finiteness only to stop it: the same climb works in any poset with no infinite strictly increasing sequence, which is the route to [[grp.order.acc-iff-maximal-condition]], and when the climb can go on for ever the step "while possible, move up" becomes the chains of [[grp.order.zorn]]. Proof B never climbs; it shrinks the poset and repairs the answer, and it needs a finite number of elements to have something to induct on. Proof B shows something Proof A hides: when one element is added to a poset, a maximal element either survives or is replaced by the new element itself. Proof A shows something Proof B hides: a maximal element above $x$ can be reached from $x$ by a chain of strict steps, at most $n - 1$ of them. Proof A generalises; Proof B does not.
+**Comparing the two proofs.** These are two ideas, not one. Proof A builds an increasing sequence and uses finiteness only to stop it: the same climb works in any poset with no infinite strictly increasing sequence, given the axiom of dependent choice to make its possibly infinitely many choices, which is the route to [[grp.order.acc-iff-maximal-condition]], and when the climb can go on for ever the step "while possible, move up" becomes the chains of [[grp.order.zorn]]. Proof B never climbs; it shrinks the poset and repairs the answer, and it needs a finite number of elements to have something to induct on. Proof B shows something Proof A hides: when one element is added to a poset, a maximal element either survives or is replaced by the new element itself. Proof A shows something Proof B hides: a maximal element above $x$ can be reached from $x$ by a chain of strict steps, at most $n - 1$ of them. Proof A generalises; Proof B does not.
 
-<!-- unit: kind=proof id=grp.order.supremum.proof-two-least-upper-bounds-agree of=grp.order.supremum check=none -->
+<!-- unit: kind=proof id=grp.order.supremum.proof-two-least-upper-bounds-agree of=grp.order.supremum check=attacked -->
 **Proof that a supremum is unique.**
 
 *Idea.* Each of two least upper bounds is an upper bound, so each lies below the other.
@@ -266,27 +274,27 @@ Let $u$ and $u'$ both be suprema of $S$. Then $u'$ is an upper bound of $S$ and 
 
 The same argument is statement 1 of [[grp.order.maximal-and-greatest]], in its form for least elements, applied to the subposet of upper bounds of $S$: a supremum is a least element of that subposet. So it is one idea, said twice.
 
-<!-- unit: kind=proof id=grp.order.covering-and-hasse.proof-longest-chain-is-saturated of=grp.order.covering-and-hasse check=none -->
+<!-- unit: kind=proof id=grp.order.covering-and-hasse.proof-longest-chain-is-saturated of=grp.order.covering-and-hasse check=attacked -->
 **Proof A of the theorem on covers: take the longest chain.**
 
-*Idea.* Among all strictly increasing chains from $x$ to $y$ take one with as many steps as possible. If one of its steps were not a cover, an element could be slipped in, giving a longer chain.
+*Idea.* Among all strictly increasing sequences from $x$ to $y$ take one with as many steps as possible. If one of its steps were not a cover, an element could be slipped in, giving a longer sequence.
 
 If a chain of covers leads from $x$ to $y$, then $x \le y$ by transitivity, applied $k - 1$ times (and if $k = 0$ then $x = y$). Conversely let $x \le y$. If $x = y$, take $k = 0$. Otherwise $x < y$.
 
-Call a *chain from $x$ to $y$* a sequence $x = z_0 < z_1 < \cdots < z_k = y$ with $k \ge 1$. There is at least one, with $k = 1$. In any one the elements $z_0, \dots, z_k$ are distinct, by the argument of Proof A of [[grp.order.finite-poset-has-maximal]], so $k + 1$ is at most the number of elements of $P$. So the possible values of $k$ are bounded, and we may choose a chain from $x$ to $y$ with the largest $k$.
+Call a *strict sequence from $x$ to $y$* a sequence $x = z_0 < z_1 < \cdots < z_k = y$ with $k \ge 1$; its set of terms is a chain in the sense of [[grp.order.poset]]. There is at least one, with $k = 1$. In any one the elements $z_0, \dots, z_k$ are distinct, by the argument of Proof A of [[grp.order.finite-poset-has-maximal]], and each lies in the interval $[x, y]$, since $x \le z_i \le y$ by transitivity. So $k + 1$ is at most the number of elements of $[x, y]$, which is finite because $P$ is. So the possible values of $k$ are bounded, and we may choose a strict sequence from $x$ to $y$ with the largest $k$.
 
 Every step of this chain is a cover. Suppose $z_i < z_{i+1}$ were not a cover. Then some $w \in P$ has $z_i < w < z_{i+1}$, and
 
 $$x = z_0 < \cdots < z_i < w < z_{i+1} < \cdots < z_k = y$$
 
-is a chain from $x$ to $y$ with $k + 1$ steps, against the choice of $k$. So $z_i \lessdot z_{i+1}$ for every $i$.
+is a strict sequence from $x$ to $y$ with $k + 1$ steps, against the choice of $k$. So $z_i \lessdot z_{i+1}$ for every $i$.
 
 For the consequence: if two partial orders on a finite set have the same covering pairs, then by the theorem each says $x \le y$ exactly when a chain of those covering pairs leads from $x$ to $y$, so they are the same relation. $\blacksquare$
 
 *Uses.* [[grp.order.poset]], and the distinctness argument from [[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]].
 *Packaging.* An extremal choice followed by a contradiction.
 
-<!-- unit: kind=proof id=grp.order.covering-and-hasse.proof-split-the-interval of=grp.order.covering-and-hasse check=none -->
+<!-- unit: kind=proof id=grp.order.covering-and-hasse.proof-split-the-interval of=grp.order.covering-and-hasse check=attacked -->
 **Proof B of the theorem on covers: split the interval.**
 
 *Idea.* If $x < y$ is not a cover, an element $z$ strictly between them splits the interval $[x, y]$ into two smaller intervals, $[x, z]$ and $[z, y]$; join a chain of covers across each.
@@ -298,9 +306,9 @@ If $x = y$, take $k = 0$. If $x \lessdot y$, take $k = 1$. Otherwise $x < y$ and
 *Uses.* [[grp.order.poset]], [[grp.order.interval-and-down-set]].
 *Packaging.* Strong induction on the size of the interval.
 
-**Comparing the two proofs.** Proof A chooses an extreme object, a longest chain, and shows it has the property; Proof B divides the problem in two and recurses. They use the same fact, that an element strictly between two others makes a longer chain or a smaller interval, so they are close; but the packaging differs in what it gives. Proof A shows that every chain from $x$ to $y$ of greatest length is a chain of covers. Proof B gives a procedure: insert elements until no gap is left. Both use only that $[x, y]$ is finite, so both prove the theorem for every poset whose intervals are finite, such as the integers in their usual order. Neither survives in the rationals ([[grp.order.eg-rationals-no-covers]]), where no element covers another.
+**Comparing the two proofs.** Proof A chooses an extreme object, a longest chain, and shows it has the property; Proof B divides the problem in two and recurses. They use the same fact, that an element strictly between two others makes a longer chain or a smaller interval, so they are close; but the packaging differs in what it gives. Proof A shows that every strict sequence from $x$ to $y$ of greatest length is a chain of covers. Proof B gives a procedure: insert elements until no gap is left. Both use only that $[x, y]$ is finite, so both prove the theorem for every poset whose intervals are finite, such as the integers in their usual order. Neither survives in the rationals ([[grp.order.eg-rationals-no-covers]]), where no element covers another.
 
-<!-- unit: kind=proof id=grp.order.preorder-quotient.proof-descend-to-classes of=grp.order.preorder-quotient check=none -->
+<!-- unit: kind=proof id=grp.order.preorder-quotient.proof-descend-to-classes of=grp.order.preorder-quotient check=attacked -->
 **Proof A of the theorem on preorders: check each axiom on the classes.**
 
 *Idea.* Transitivity makes the relation blind to which representative is chosen, and antisymmetry on the classes is exactly the definition of $\approx$.
@@ -314,7 +322,7 @@ If $x = y$, take $k = 0$. If $x \lessdot y$, take $k = 1$. Otherwise $x < y$ and
 *Uses.* [[grp.order.equivalence-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]].
 *Packaging.* Direct, axiom by axiom.
 
-<!-- unit: kind=proof id=grp.order.preorder-quotient.proof-principal-down-sets of=grp.order.preorder-quotient check=none -->
+<!-- unit: kind=proof id=grp.order.preorder-quotient.proof-principal-down-sets of=grp.order.preorder-quotient check=attacked -->
 **Proof B of the theorem on preorders: compare what lies below.**
 
 *Idea.* Replace each element by the set of elements below it. Then $\preccurlyeq$ becomes inclusion of sets, which is already a partial order, and two elements become equal exactly when they are equivalent.
@@ -332,28 +340,28 @@ By [[grp.order.canonical-factorisation]], the rule $[x] \mapsto D(x)$ is a well-
 *Uses.* [[grp.order.kernel-of-a-map]], [[grp.order.canonical-factorisation]], [[grp.order.interval-and-down-set]] (the sets $D(x)$ are the principal down-sets of the preorder).
 *Packaging.* Direct: an explicit map into a poset that is already known.
 
-**Comparing the two proofs.** Proof A checks three axioms on the quotient and so stays inside the quotient; it uses only transitivity, and it shows where the representatives might have mattered. Proof B never checks antisymmetry at all: it maps $X$ into a power set, where antisymmetry is double inclusion of sets, and reads the equivalence relation off as a kernel. Proof B shows something Proof A hides: every preorder, and in particular every partial order, is inclusion between subsets in disguise, which is [[grp.order.down-set-embedding]]. Proof A generalises in a different direction: any relation on $X$ that is unchanged when an element is replaced by an equivalent one descends to the classes, which is the move of [[tech.check-well-definedness]].
+**Comparing the two proofs.** Proof A checks three axioms on the quotient and so stays inside the quotient; it uses only the two axioms of a preorder, and only transitivity for the independence of representatives, and it shows where the representatives might have mattered. Proof B never checks antisymmetry at all: it maps $X$ into a power set, where antisymmetry is double inclusion of sets, and reads the equivalence relation off as a kernel. Proof B shows something Proof A hides: every preorder, and in particular every partial order, is inclusion between subsets in disguise, which is [[grp.order.down-set-embedding]]. Proof A generalises in a different direction: any relation on $X$ that is unchanged when an element is replaced by an equivalent one descends to the classes, which is the move of [[tech.check-well-definedness]].
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.order.eg-number-orders check=none -->
+<!-- unit: kind=example id=grp.order.eg-number-orders check=attacked -->
 **Example (orders on numbers).** The sets $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$ and $\mathbb{R}$ with their usual order are totally ordered: of two numbers, one is at most the other.
 
-Divisibility is a partial order on $\mathbb{N}$. It is reflexive, since $a = a \cdot 1$, and transitive, since $b = ak$ and $c = bl$ give $c = a(kl)$. For antisymmetry let $a \mid b$ and $b \mid a$ with $a, b \in \mathbb{N}$. If $a = 0$ then $b = 0 \cdot k = 0$. Otherwise $b \ne 0$, since $b = 0$ would make $a = 0 \cdot l = 0$; then $b = ak$ and $a = bl$ give $a = akl$, so $kl = 1$ with $k, l \ge 0$, and $k = l = 1$. Divisibility on $\mathbb{N}$ is not total: $2 \nmid 3$ and $3 \nmid 2$. Its least element is $1$, which divides everything, and its greatest element is $0$, since every $n$ divides $0 = n \cdot 0$. That matches the subgroups of $\mathbb{Z}$: $n \mapsto n\mathbb{Z}$ reverses the order, and $0\mathbb{Z} = \lbrace 0 \rbrace$ is the smallest subgroup ([[grp.order.subgroups-of-cyclic-as-divisors]]).
+Divisibility is a partial order on $\mathbb{N}$. It is reflexive, since $a = a \cdot 1$, and transitive, since $b = ak$ and $c = bl$ give $c = a(kl)$. For antisymmetry let $a \mid b$ and $b \mid a$ with $a, b \in \mathbb{N}$. If $a = 0$ then $b = 0 \cdot k = 0$. Otherwise $b \ne 0$, since $b = 0$ would make $a = 0 \cdot l = 0$; then $b = ak$ and $a = bl$ give $a = akl$, so $kl = 1$. Since $a$ and $b$ are positive, $k = b/a$ and $l = a/b$ are positive integers, and a product of two positive integers is $1$ only when both are $1$; so $k = l = 1$ and $a = b$. Divisibility on $\mathbb{N}$ is not total: $2 \nmid 3$ and $3 \nmid 2$. Its least element is $1$, which divides everything, and its greatest element is $0$, since every $n$ divides $0 = n \cdot 0$. That matches the subgroups of $\mathbb{Z}$: $n \mapsto n\mathbb{Z}$ reverses the order, and $0\mathbb{Z} = \lbrace 0 \rbrace$ is the smallest subgroup ([[grp.order.subgroups-of-cyclic-as-divisors]]).
 
-In $(\mathbb{N}, \mid)$ the supremum of $a$ and $b$ is their least common multiple and the infimum is their greatest common divisor, because the common multiples of $a$ and $b$ are the multiples of the least one, and the common divisors are the divisors of the greatest one.
+In $(\mathbb{N}, \mid)$ the supremum of $a$ and $b$ is their least common multiple and the infimum is their greatest common divisor, both taken in the divisibility order. For $a, b$ positive these are the usual ones: the common multiples of $a$ and $b$ are the multiples of the least positive common multiple, and the common divisors are the divisors of the greatest common divisor. If $a = 0$ the only common multiple is $0$, so $a \vee b = 0$, and the common divisors are the divisors of $b$, so $a \wedge b = b$; in particular $0 \wedge 0 = 0$, since every number divides $0$.
 
-<!-- unit: kind=example id=grp.order.eg-power-set check=script -->
+<!-- unit: kind=example id=grp.order.eg-power-set check=attacked,script -->
 **Example (subsets).** The set of all subsets of a set $S$, ordered by inclusion, is a poset. If $S$ has two distinct elements $p$ and $q$, the subsets $\lbrace p \rbrace$ and $\lbrace q \rbrace$ are incomparable, so the order is not total. The supremum of two subsets is their union and the infimum their intersection.
 
 Among the subsets of $\lbrace 1, 2, 3, 5 \rbrace$, the family $\lbrace 1 \rbrace \subseteq \lbrace 1, 2 \rbrace \subseteq \lbrace 1, 2, 3 \rbrace$ is a chain. Adding $\lbrace 1, 2, 5 \rbrace$ gives a family that is not a chain: $\lbrace 1, 2, 3 \rbrace$ and $\lbrace 1, 2, 5 \rbrace$ are incomparable.
 
 The subsets of $\lbrace 1, 2, 3 \rbrace$ with at most two elements, ordered by inclusion, have no greatest element: a greatest element would contain all three of $1, 2, 3$. Each of the three two-element subsets is maximal, since the only subset strictly containing it has three elements and is not in the family. The empty set is the least element.
 
-<!-- unit: kind=example id=grp.order.eg-two-divisor-sets check=script -->
+<!-- unit: kind=example id=grp.order.eg-two-divisor-sets check=attacked,script -->
 **Example (greatest, or only maximal).** In $\lbrace 1, 2, 3, 4, 12 \rbrace$ ordered by divisibility, each element divides $12$, so $12$ is greatest. In $\lbrace 1, 2, 3, 4, 9 \rbrace$ nothing is a proper multiple of $4$ and nothing is a proper multiple of $9$, so both are maximal; by statement 2 of [[grp.order.maximal-and-greatest]] there is then no greatest element.
 
-<!-- unit: kind=example id=grp.order.eg-hasse-diagrams check=script -->
+<!-- unit: kind=example id=grp.order.eg-hasse-diagrams check=attacked,script -->
 **Example (Hasse diagrams).** Each diagram is given by its covering pairs, listed level by level from the bottom; by [[grp.order.covering-and-hasse]] that determines the order.
 
 *The divisors of $12$.* Covers: $1 \lessdot 2$, $1 \lessdot 3$, $2 \lessdot 4$, $2 \lessdot 6$, $3 \lessdot 6$, $4 \lessdot 12$, $6 \lessdot 12$. The divisibility $2 \mid 12$ is not a cover, because $4$ lies strictly between. Drawn:
@@ -376,33 +384,33 @@ The subsets of $\lbrace 1, 2, 3 \rbrace$ with at most two elements, ordered by i
 
 *The subgroups of $S_3$.* The trivial subgroup at the bottom, covered by each of $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$ and $A_3 = \langle (1\,2\,3) \rangle$, each covered by $S_3$. Eight covers. As a shape this is $V_4$'s diagram with four middle points in place of three.
 
-*A set of divisors of $72$.* Let $P = \lbrace 1, 2, 3, 4, 6, 8, 9, 27, 72 \rbrace$ under divisibility. Its covers are
+*A set of positive integers.* Let $P = \lbrace 1, 2, 3, 4, 6, 8, 9, 27, 72 \rbrace$ under divisibility; all its elements but $27$ divide $72$. Its covers are
 
 $$1 \lessdot 2,\ 1 \lessdot 3,\ 2 \lessdot 4,\ 2 \lessdot 6,\ 3 \lessdot 6,\ 3 \lessdot 9,\ 4 \lessdot 8,\ 9 \lessdot 27,\ 6 \lessdot 72,\ 8 \lessdot 72,\ 9 \lessdot 72 .$$
 
 For instance $6 \lessdot 72$ because no element of $P$ is a multiple of $6$ and a proper divisor of $72$ other than $6$ itself: $12$, $18$, $24$ and $36$ are not in $P$. Reading upward paths: $2$ divides $4$, $6$, $8$ and $72$, and no path leads from $2$ to $9$, so $2 \nmid 9$. The maximal elements are $27$ and $72$; the least element is $1$. The set $\lbrace 2, 27 \rbrace$ has no upper bound in $P$: no upward path from $2$ reaches $27$, and none from $27$ goes anywhere. Arithmetic agrees: an upper bound would be a multiple of $54$, and $27 \nmid 72$.
 
-<!-- unit: kind=example id=grp.order.eg-maximal-subgroups-of-z check=none -->
+<!-- unit: kind=example id=grp.order.eg-maximal-subgroups-of-z check=attacked -->
 **Example (the maximal subgroups of $\mathbb{Z}$, and the greatest proper subgroup of $C_8$).** The subgroups of $\mathbb{Z}$ are the sets $n\mathbb{Z}$ with $n \in \mathbb{N}$, and $m\mathbb{Z} \subseteq n\mathbb{Z}$ exactly when $n \mid m$ ([[grp.foundations.subgroups-of-cyclic]]). So $n\mathbb{Z}$ is proper exactly when $n \ne 1$, and it is maximal among proper subgroups exactly when the only $d \in \mathbb{N}$ with $d \mid n$ are $1$ and $n$, and $n \ne 1$; that is, when $n$ is prime. ($0\mathbb{Z} = \lbrace 0 \rbrace$ is not maximal, since it lies strictly inside $2\mathbb{Z}$.) The maximal subgroups are the $p\mathbb{Z}$ for $p$ prime. There are infinitely many, any two are incomparable, and so there is no greatest proper subgroup. Every proper subgroup lies in a maximal one: $n\mathbb{Z} \subseteq p\mathbb{Z}$ for any prime $p$ dividing $n$ (for $n = 0$, any prime).
 
 Against this, $C_8 = \langle b \rangle$ has a greatest proper subgroup, $\langle b^2 \rangle$, as in the pair: its proper subgroups form a chain, and by statement 3 of [[grp.order.maximal-and-greatest]] the maximal one is greatest. Exercise 11 finds every group with a greatest proper subgroup.
 
-<!-- unit: kind=example id=grp.order.eg-minimal-subgroups-of-s3 check=script -->
+<!-- unit: kind=example id=grp.order.eg-minimal-subgroups-of-s3 check=attacked,script -->
 **Example (minimal elements without a least one).** Order the non-trivial subgroups of $S_3$ by inclusion: $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$, $A_3$ and $S_3$. The first four have prime order, $2$ or $3$, so each has no subgroup other than itself and $\lbrace e \rbrace$, by Lagrange's theorem; so each is minimal in this poset. The fifth, $S_3$, contains the others and is not minimal. So there are four minimal elements and, by statement 4 of [[grp.order.maximal-and-greatest]], no least element.
 
-<!-- unit: kind=example id=grp.order.eg-preorders-on-groups check=none -->
+<!-- unit: kind=example id=grp.order.eg-preorders-on-groups check=attacked -->
 **Example (preorders from groups).** Two preorders that are not partial orders, and their quotients.
 
 *Divisibility on $\mathbb{Z}$.* It is reflexive and transitive, by the arguments used for $\mathbb{N}$, but $1 \mid -1$ and $-1 \mid 1$ with $1 \ne -1$. By [[grp.order.preorder-quotient]], $m \approx n$ when each divides the other, which happens exactly when $n = \pm m$: the classes are $\lbrace 0 \rbrace$ and the pairs $\lbrace n, -n \rbrace$ for $n \ge 1$. Picking the representative in $\mathbb{N}$ identifies the quotient with $(\mathbb{N}, \mid)$. Since $m \mid n$ exactly when $n\mathbb{Z} \subseteq m\mathbb{Z}$, the quotient is also the poset of subgroups of $\mathbb{Z}$ with the order reversed, and $\lbrace n, -n \rbrace$ is the set of generators of the subgroup $n\mathbb{Z}$.
 
 *"Generates a subgroup inside" on a group.* On any group $G$ let $x \preccurlyeq y$ mean $\langle x \rangle \subseteq \langle y \rangle$, that is, $x$ is a power of $y$. This is a preorder because inclusion is reflexive and transitive. Its classes are the sets of elements that generate the same cyclic subgroup, and the quotient is the poset of cyclic subgroups of $G$ under inclusion. In $C_{12} = \langle a \rangle$, the class of an element of order $d$ is the set of the $\varphi(d)$ generators of the subgroup of order $d$, where $\varphi$ is Euler's function: the classes have sizes $\varphi(1), \varphi(2), \varphi(3), \varphi(4), \varphi(6), \varphi(12) = 1, 1, 2, 2, 2, 4$, adding up to $12$, and the quotient is the divisors of $12$ once more.
 
-<!-- unit: kind=example id=grp.order.eg-element-orders-not-antisymmetric check=script -->
+<!-- unit: kind=example id=grp.order.eg-element-orders-not-antisymmetric check=attacked,script -->
 **Non-example (comparing orders of elements).** On a group $G$ let $x \preccurlyeq y$ mean $|x| \le |y|$, where $|x|$ is the order of $x$. This is reflexive and transitive, so it is a preorder, but it is not antisymmetric: in $C_3 = \langle a \rangle$ the distinct elements $a$ and $a^2$ both have order $3$. Its classes are the sets of elements of one order, and its quotient is the set of orders of elements, in the usual order of numbers.
 
 The strict relation "$|x| < |y|$" is irreflexive and transitive, so it is a strict order in the sense of Exercise 9. The partial order that Exercise 9 attaches to it is "$x = y$ or $|x| < |y|$", which is not the preorder above: in $C_3$ it does not relate $a$ to $a^2$.
 
-<!-- unit: kind=example id=grp.order.eg-intervals check=script -->
+<!-- unit: kind=example id=grp.order.eg-intervals check=attacked,script -->
 **Example (intervals).** In the divisors of $12$, the interval $[2, 12]$ is $\lbrace 2, 4, 6, 12 \rbrace$, with $2 \lessdot 4 \lessdot 12$ and $2 \lessdot 6 \lessdot 12$, and $4 \parallel 6$. Dividing by $2$ matches it with the divisors $\lbrace 1, 2, 3, 6 \rbrace$ of $6$, preserving divisibility in both directions; Exercise 16 proves the general form.
 
 In the subgroups of $D_4 = \langle r, s \rangle$, the dihedral group of order $8$ with $r$ of order $4$, $s$ of order $2$ and $s r s = r^{-1}$, the centre is $Z(D_4) = \lbrace e, r^2 \rbrace$. The interval $[Z(D_4), D_4]$ consists of the subgroups containing $r^2$:
@@ -411,10 +419,10 @@ $$\lbrace e, r^2 \rbrace,\quad \langle r \rangle,\quad \lbrace e, r^2, s, r^2 s 
 
 The three of order $4$ are pairwise incomparable, so the interval has the shape of the subgroups of $V_4$. This is the correspondence theorem at work ([[grp.homs.correspondence]]): $D_4 / Z(D_4)$ has order $4$ and every element of it squares to the identity, because $g^2 \in \lbrace e, r^2 \rbrace$ for every $g \in D_4$, so it is a copy of $V_4$, and the subgroups between $Z(D_4)$ and $D_4$ match the subgroups of $V_4$.
 
-<!-- unit: kind=example id=grp.order.eg-rationals-no-covers check=none -->
+<!-- unit: kind=example id=grp.order.eg-rationals-no-covers check=attacked -->
 **Example (no covers at all).** In $\mathbb{Q}$ with its usual order no element covers another: if $x < y$ then $x < (x + y)/2 < y$. So the Hasse diagram of $\mathbb{Q}$ has no lines, though the order is total. The proofs of [[grp.order.covering-and-hasse]] fail at the start: the interval $[x, y]$ is infinite, a chain from $x$ to $y$ of greatest length does not exist, and the strong induction on the size of the interval has nothing to induct on. In $\mathbb{Z}$, by contrast, every interval is finite, $n \lessdot n + 1$ for every $n$, and these covers do determine the order.
 
-<!-- unit: kind=false-statement id=grp.order.false-maximal-is-greatest check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-maximal-is-greatest check=attacked,script -->
 **False: "a maximal element is a greatest element."**
 
 *Why it is tempting.* In a total order it is true (statement 3 of [[grp.order.maximal-and-greatest]]), and the orders met first, on numbers, are total. The two words also sound alike.
@@ -423,7 +431,7 @@ The three of order $4$ are pairwise incomparable, so the interval has the shape 
 
 *Where the argument fails.* The tempting argument says: "let $m$ be maximal and $x$ any element; $m < x$ is impossible, so $x \le m$." The last step assumes that $x$ and $m$ are comparable. That holds in a total order and fails for $m = \langle a \rangle$ and $x = \langle b \rangle$.
 
-<!-- unit: kind=false-statement id=grp.order.false-unique-maximal-is-greatest check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-unique-maximal-is-greatest check=attacked -->
 **False: "a poset with exactly one maximal element has a greatest element."**
 
 *Why it is tempting.* It is true for finite posets ([[grp.order.finite-poset-has-maximal]]), and every example drawn on paper is finite.
@@ -438,25 +446,25 @@ Among groups: let $G = \mathbb{Q} \times C_2$, with $\mathbb{Q}$ under addition 
 
 *Where the argument fails.* The proof for finite posets finds, above any $x$, a maximal element, and that element must be the only one. Here, above $x = \lbrace 0 \rbrace \times C_2$, the proper subgroups are the sets $A \times C_2$ with $A$ a proper subgroup of $\mathbb{Q}$, and $\mathbb{Q}$ has no maximal subgroup ([[grp.order.abelian-maximal-subgroup-criterion]]), so the climb of Proof A never stops. The group $G$ is not finitely generated, so [[grp.order.maximal-subgroup-exists]] does not apply either.
 
-<!-- unit: kind=false-statement id=grp.order.false-supremum-independent-of-ambient check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-supremum-independent-of-ambient check=attacked,script -->
 **False: "the supremum of a set does not change when the ambient poset is enlarged or shrunk."**
 
 *Why it is tempting.* The supremum seems to be made from the elements of the set alone, as the union of two subsets is.
 
-*Witness.* In $V_4 = \lbrace e, a, b, ab \rbrace$ take $H = \lbrace e, a \rbrace$ and $K = \lbrace e, b \rbrace$. In the poset of all subsets of $V_4$, the supremum of $H$ and $K$ is $H \cup K = \lbrace e, a, b \rbrace$, with three elements. In the poset of subgroups of $V_4$, a subposet, $H \cup K$ is not available: it is not a subgroup, because $ab \notin H \cup K$, and in any case its three elements do not divide $4$. The only subgroup containing both $H$ and $K$ is $V_4$, so the supremum there is $V_4$.
+*Witness.* In $V_4 = \lbrace e, a, b, ab \rbrace$ take $H = \lbrace e, a \rbrace$ and $K = \lbrace e, b \rbrace$. In the poset of all subsets of $V_4$, the supremum of $H$ and $K$ is $H \cup K = \lbrace e, a, b \rbrace$, with three elements. In the poset of subgroups of $V_4$, a subposet, $H \cup K$ is not available: it is not a subgroup, because $ab \notin H \cup K$; and in any case $3 \nmid 4$, so by Lagrange's theorem no subgroup of $V_4$ has three elements. The only subgroup containing both $H$ and $K$ is $V_4$, so the supremum there is $V_4$.
 
 *Where the argument fails.* The supremum is the least element of the set of upper bounds, and shrinking the ambient poset removes upper bounds. Here the least upper bound $\lbrace e, a, b \rbrace$ was removed, and the least of those that remain is larger. What is true: if $Q \subseteq P$ contains $S$ and $\sup_P S$ exists and lies in $Q$, then it is also $\sup_Q S$, since it is an upper bound in $Q$ and lies below every upper bound in $Q$, these being upper bounds in $P$.
 
-<!-- unit: kind=false-statement id=grp.order.false-divisibility-on-integers check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-divisibility-on-integers check=attacked -->
 **False: "divisibility is a partial order on $\mathbb{Z}$."**
 
 *Why it is tempting.* It is one on $\mathbb{N}$ ([[grp.order.eg-number-orders]]), and the proofs of reflexivity and transitivity do not mention signs.
 
 *Witness.* $1 \mid -1$ and $-1 \mid 1$, with $1 \ne -1$.
 
-*Where the argument fails.* In the proof of antisymmetry on $\mathbb{N}$, $kl = 1$ forced $k = l = 1$ because $k, l \ge 0$. In $\mathbb{Z}$ also $k = l = -1$ is possible. Divisibility on $\mathbb{Z}$ is a preorder, and its quotient is described in [[grp.order.eg-preorders-on-groups]]: the classes are the pairs $\lbrace n, -n \rbrace$ and $\lbrace 0 \rbrace$, and the quotient is containment of the subgroups $n\mathbb{Z}$, read backwards.
+*Where the argument fails.* In the proof of antisymmetry on $\mathbb{N}$, $kl = 1$ forced $k = l = 1$ because $k = b/a$ and $l = a/b$ are positive, as quotients of positive numbers. In $\mathbb{Z}$ also $k = l = -1$ is possible. Divisibility on $\mathbb{Z}$ is a preorder, and its quotient is described in [[grp.order.eg-preorders-on-groups]]: the classes are the pairs $\lbrace n, -n \rbrace$ and $\lbrace 0 \rbrace$, and the quotient is containment of the subgroups $n\mathbb{Z}$, read backwards.
 
-<!-- unit: kind=false-statement id=grp.order.false-normal-in-is-an-order check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-normal-in-is-an-order check=attacked,script -->
 **False: "'is a normal subgroup of' is a partial order on the subgroups of a group."**
 
 *Why it is tempting.* It is reflexive, since every group is normal in itself, and antisymmetric, since $H \trianglelefteq K$ includes $H \subseteq K$. In an abelian group it is inclusion, which is a partial order.
@@ -467,18 +475,18 @@ No group of order less than $8$ has such a pair. In an abelian group every subgr
 
 *Where the argument fails.* Transitivity would need: if $g K g^{-1} = K$ and $k H k^{-1} = H$ for every $k \in K$, then $g H g^{-1} = H$ for every $g \in G$. Conjugation by $g$ maps $K$ to itself, but it may move $H$ to another subgroup of $K$, and the hypothesis says nothing about conjugation by elements outside $K$. Here conjugation by $r$ moves $\lbrace e, s \rbrace$ to $\lbrace e, r^2 s \rbrace$, another subgroup of $K$.
 
-<!-- unit: kind=false-statement id=grp.order.false-bounded-pairs-have-suprema check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-bounded-pairs-have-suprema check=attacked,script -->
 **False: "two elements with a common upper bound have a least upper bound."**
 
 *Why it is tempting.* In subgroup posets, in power sets and in $(\mathbb{N}, \mid)$, every two elements have a supremum, so the existence of upper bounds never seems to be the issue.
 
 *Witness.* Let $P = \lbrace a, b, c, d \rbrace$, with $a \le c$, $a \le d$, $b \le c$, $b \le d$ and no other relations between distinct elements. Then $c$ and $d$ are upper bounds of $\lbrace a, b \rbrace$, and they are the only ones. They are incomparable, so neither lies below the other, and $\lbrace a, b \rbrace$ has no supremum. No poset with fewer than four elements will do. Let $x$ and $y$ have a common upper bound. If they are comparable, the larger of the two is their supremum. If not, a common upper bound is a third element, distinct from both, and with three elements in all there is only one, which is then the least.
 
-*Where the argument fails.* An upper bound exists; a least one needs the upper bounds to have a least element, and the set of upper bounds may have two minimal elements and no least one, as here. Statement 2 of [[grp.order.maximal-and-greatest]], in its form for least and minimal elements, is exactly what fails to give one.
+*Where the argument fails.* An upper bound exists; a least one needs the upper bounds to have a least element, and the set of upper bounds may have two minimal elements and no least one, as here. By statement 2 of [[grp.order.maximal-and-greatest]], in its form for least and minimal elements, a set of upper bounds with two minimal elements has no least element. The tempting argument needs the converse, that a minimal upper bound is least, and that converse is false.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.order.poset.01 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.01 form=compute marking=rule level=1 check=attacked -->
 **Exercise 1.** For each relation, say which of reflexive, antisymmetric and transitive it is, and whether it is a partial order. Where an axiom fails, give elements at which it fails.
 
 (a) Divisibility on $\mathbb{N}$.
@@ -517,7 +525,7 @@ No group of order less than $8$ has such a pair. In an abelian group every subgr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.poset.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $P$ be the set of positive divisors of $36$, ordered by divisibility.
 
 (a) List the covering pairs of $P$. How many are there?
@@ -530,7 +538,7 @@ No group of order less than $8$ has such a pair. In an abelian group every subgr
 
 **Answer.** (a) Twelve: $1 \lessdot 2$, $1 \lessdot 3$, $2 \lessdot 4$, $2 \lessdot 6$, $3 \lessdot 6$, $3 \lessdot 9$, $4 \lessdot 12$, $6 \lessdot 12$, $6 \lessdot 18$, $9 \lessdot 18$, $12 \lessdot 36$, $18 \lessdot 36$. (b) $\lbrace 4, 6 \rbrace$: upper bounds $12, 36$; lower bounds $1, 2$; supremum $12$; infimum $2$. $\lbrace 4, 9 \rbrace$: upper bound $36$; lower bound $1$; supremum $36$; infimum $1$. $\lbrace 2, 3, 4 \rbrace$: upper bounds $12, 36$; lower bound $1$; supremum $12$; infimum $1$. (c) $36$. (d) Twelve; the subsets of $\lbrace 1, 2, 3 \rbrace$.
 
-(a) Write a divisor of $36 = 2^2 3^2$ as $2^i 3^j$ with $0 \le i, j \le 2$. Then $2^i 3^j \mid 2^k 3^l$ exactly when $i \le k$ and $j \le l$, so $2^i 3^j$ is covered exactly by $2^{i+1} 3^j$ (if $i < 2$) and $2^i 3^{j+1}$ (if $j < 2$): any element strictly above it raises one exponent, and raising one exponent by $1$ leaves nothing in between. That gives $3 \times 2$ covers raising the power of $2$ and $3 \times 2$ raising the power of $3$.
+(a) Write a divisor of $36 = 2^2 3^2$ as $2^i 3^j$ with $0 \le i, j \le 2$. Then $2^i 3^j \mid 2^k 3^l$ exactly when $i \le k$ and $j \le l$, so $2^i 3^j$ is covered exactly by $2^{i+1} 3^j$ (if $i < 2$) and $2^i 3^{j+1}$ (if $j < 2$). Raising one exponent by $1$ leaves nothing in between, since an element in between would have its exponents between those of the two ends, which differ in one place by $1$. Any element $y$ strictly above $2^i 3^j$ raises at least one exponent, so $y$ lies above $2^{i+1} 3^j$ or above $2^i 3^{j+1}$; if $y$ is neither of these two, one of them lies strictly between $2^i 3^j$ and $y$, and $y$ does not cover $2^i 3^j$. That gives $3 \times 2$ covers raising the power of $2$ and $3 \times 2$ raising the power of $3$.
 
 (b) The upper bounds of a set of divisors are the common multiples in $P$, that is the multiples in $P$ of the least common multiple; the lower bounds are the divisors of the greatest common divisor. For $\lbrace 4, 6 \rbrace$: $\operatorname{lcm} = 12$ and $\gcd = 2$. For $\lbrace 4, 9 \rbrace$: $36$ and $1$. For $\lbrace 2, 3, 4 \rbrace$: $12$ and $1$.
 
@@ -544,7 +552,7 @@ No group of order less than $8$ has such a pair. In an abelian group every subgr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.03 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.03 form=compute marking=rule level=2 check=attacked -->
 **Exercise 3.** For each group, list the maximal subgroups (maximal among proper subgroups) and the minimal non-trivial subgroups (minimal among subgroups other than $\lbrace e \rbrace$), and say whether it has a greatest proper subgroup and whether it has a least non-trivial subgroup.
 
 (a) $C_n = \langle a \rangle$ for $n \ge 2$.
@@ -560,7 +568,7 @@ No group of order less than $8$ has such a pair. In an abelian group every subgr
 (c) Maximal: $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$. Minimal non-trivial: $\lbrace \pm 1 \rbrace$ only, which is the least non-trivial subgroup. No greatest proper subgroup.
 (d) Maximal: $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and the four subgroups of order $3$. Minimal non-trivial: the three subgroups of order $2$ and the four of order $3$. Neither greatest nor least.
 
-(a) The subgroups of $C_n$ are the $\langle a^{n/d} \rangle$ of order $d$, for $d \mid n$, and inclusion matches divisibility of orders ([[grp.foundations.subgroups-of-cyclic]]). The maximal proper ones have order a maximal proper divisor of $n$, which is $n/p$ for a prime $p$; the minimal non-trivial ones have order a minimal divisor greater than $1$, which is a prime $p$. There is one of each kind for each prime divisor, so a greatest or a least exists exactly when $n$ has one prime divisor, by statement 2 of [[grp.order.maximal-and-greatest]].
+(a) The subgroups of $C_n$ are the $\langle a^{n/d} \rangle$ of order $d$, for $d \mid n$, and inclusion matches divisibility of orders ([[grp.foundations.subgroups-of-cyclic]]). The maximal proper ones have order a maximal proper divisor of $n$, which is $n/p$ for a prime $p$; the minimal non-trivial ones have order a minimal divisor greater than $1$, which is a prime $p$. There is one of each kind for each prime divisor. If $n$ has two or more prime divisors, there are at least two maximal and at least two minimal non-trivial subgroups, so by statement 2 of [[grp.order.maximal-and-greatest]], and its form for least and minimal, there is neither a greatest proper nor a least non-trivial subgroup. If $n = p^k$ with $k \ge 1$, the subgroups have orders $1, p, \dots, p^k$ and form a chain, so the proper ones and the non-trivial ones are chains too; by statement 3 the one maximal proper subgroup is greatest and the one minimal non-trivial subgroup is least.
 
 (b) The ten subgroups of $D_4$ are $\lbrace e \rbrace$, the five of order $2$, the three of order $4$ listed and $D_4$ ([[grp.zoo.d4]]). A subgroup of order $4$ has index $2$, so nothing lies strictly between it and $D_4$; a subgroup of order $2$ contains only itself and $\lbrace e \rbrace$. Each subgroup of order $2$ lies in a subgroup of order $4$: $\langle r^2 \rangle$ in all three, $\langle s \rangle$ and $\langle r^2 s \rangle$ in the second, $\langle rs \rangle$ and $\langle r^3 s \rangle$ in the third. So the maximal subgroups are the three of order $4$ and the minimal non-trivial ones are the five of order $2$. With three maximal and five minimal, neither a greatest nor a least exists.
 
@@ -568,13 +576,13 @@ No group of order less than $8$ has such a pair. In an abelian group every subgr
 
 (d) The subgroups of $A_4$ are $\lbrace e \rbrace$, three of order $2$ (each generated by a product of two disjoint transpositions), four of order $3$ (each generated by a $3$-cycle), $V$ of order $4$, and $A_4$ ([[grp.zoo.a4]]); there is none of order $6$. A subgroup of order $3$ is contained only in itself and $A_4$, since no subgroup has order $6$ and $3 \nmid 4$; so it is both maximal and minimal non-trivial. A subgroup strictly containing $V$ has order divisible by $4$, greater than $4$ and dividing $12$, so it is $A_4$; so $V$ is maximal. The subgroups of order $2$ lie in $V$, so they are not maximal, and they are minimal non-trivial since $2$ is prime.
 
-**Techniques.** [[tech.search-the-small-groups-first]].
+**Techniques.** None from the registry. The groups are given, and the solution lists their subgroups and reads the maximal and minimal ones off the inclusions.
 
-**Where else.** Exercise 11 finds all groups with a greatest proper subgroup, and Exercise 13 all finite groups with a least non-trivial one. The maximal subgroups of a finite $p$-group all have index $p$ ([[grp.pgroups.maximal-subgroups]]), as in (a), (b) and (c).
+**Where else.** Exercise 11 finds all groups with a greatest proper subgroup, and Exercise 13 all finite groups with a least non-trivial one. The maximal subgroups of a finite $p$-group all have index $p$ ([[grp.pgroups.maximal-subgroups]]), as in (a) for $n = p^k$, (b) and (c).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.04 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.04 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 4.** True or false? Give a proof or a witness for each.
 
 (a) Any two distinct maximal elements of a poset are incomparable.
@@ -607,7 +615,7 @@ No group of order less than $8$ has such a pair. In an abelian group every subgr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.05 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.05 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 5.** (a) Find a group of the smallest possible order whose proper non-trivial subgroups form an antichain with more than one element, and show that no smaller group will do.
 (b) Find a non-empty poset in which every element is both maximal and minimal. Describe all such posets.
 (c) Find a group of order $6$ with the property of (a). Show that no cyclic group whose order is a power of a prime has it.
@@ -615,7 +623,7 @@ No group of order less than $8$ has such a pair. In an abelian group every subgr
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $V_4$, of order $4$. (b) The proper non-trivial subgroups of $V_4$, for instance; the posets in which every element is both maximal and minimal are exactly the antichains. (c) $C_6$ (or $S_3$).
+**Answer.** (a) $V_4$, of order $4$. (b) Any non-empty antichain is accepted, for instance the proper non-trivial subgroups of $V_4$; the posets in which every element is both maximal and minimal are exactly the antichains. (c) $C_6$ or $S_3$, either accepted.
 
 (a) In $V_4 = \lbrace e, a, b, ab \rbrace$ the proper non-trivial subgroups are $\langle a \rangle$, $\langle b \rangle$, $\langle ab \rangle$, three distinct subgroups of order $2$, none inside another. Groups of order $1$, $2$ or $3$ have no proper non-trivial subgroup, by Lagrange's theorem ([[grp.cosets.lagrange]]): a subgroup's order divides $1$, $2$ or $3$, which leaves only the trivial subgroup and the group. The other group of order $4$ is $C_4$, which has exactly one proper non-trivial subgroup.
 
@@ -629,7 +637,7 @@ No group of order less than $8$ has such a pair. In an abelian group every subgr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.06 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.06 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 6.** Here is a proof of a false claim. Exactly one step is wrong. Which, and why?
 
 *Claim.* If a poset $P$ has exactly one maximal element $m$, then $m$ is the greatest element of $P$.
@@ -656,7 +664,7 @@ In $P = \mathbb{Z} \cup \lbrace \omega \rbrace$ of [[grp.order.false-unique-maxi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** The lines below, put in the right order, prove that no group is the union of two proper subgroups. Two of them do not belong. Give the order.
 
 A. Suppose, for a contradiction, that $G = H \cup K$ with $H$ and $K$ proper subgroups of $G$.
@@ -665,7 +673,7 @@ C. So we may choose $h \in H$ with $h \notin K$, and $k \in K$ with $k \notin H$
 D. Then $hk \in G = H \cup K$, so $hk \in H$ or $hk \in K$.
 E. If $hk \in H$, then $k = h^{-1}(hk) \in H$, because $H$ is closed under inverses and products; this contradicts the choice of $k$.
 F. In the remaining case $hk \in K$, and then $h = (hk)k^{-1} \in K$; this contradicts the choice of $h$.
-G. The union $H \cup K$ is the supremum of $H$ and $K$ among subgroups, so it is a subgroup.
+G. For any two subgroups of a group, their union is their supremum among subgroups, and so it is a subgroup.
 H. Since $H$ and $K$ are proper, neither contains the identity.
 
 <details>
@@ -675,7 +683,7 @@ H. Since $H$ and $K$ are proper, neither contains the identity.
 
 A sets up the contradiction. B is needed before C: the choice of $h$ outside $K$ and $k$ outside $H$ is possible only once neither subgroup contains the other. D places $hk$ in one of the two, and E and F rule out each case in turn, F beginning with the case E left over. Every case gives a contradiction, so no such $H$ and $K$ exist.
 
-Line G is false: the supremum of two subgroups among subgroups is the subgroup they generate, which is $H \cup K$ only when one contains the other ([[grp.order.false-supremum-independent-of-ambient]]). Line H is false: every subgroup contains the identity.
+Line G is false: the supremum of two subgroups among subgroups is the subgroup they generate, which is their union only when one contains the other; in $V_4$ the union of two subgroups of order $2$ is not a subgroup ([[grp.order.false-supremum-independent-of-ambient]]). Under the supposition of A the union $H \cup K$ happens to be $G$, a subgroup, but line G claims more than that, for every pair of subgroups, and the proof never needs it. Line H is false: every subgroup contains the identity.
 
 **Techniques.** None from the registry. The proof takes one element from outside each subgroup and asks where their product lies.
 
@@ -683,7 +691,7 @@ Line G is false: the supremum of two subgroups among subgroups is the subgroup t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.08 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.08 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 8.** Let $H$ and $K$ be subgroups of a group $G$, and order the subgroups of $G$ by inclusion. Fill the missing step (2).
 
 *Claim.* The supremum of $H$ and $K$ is $\langle H \cup K \rangle$, the subgroup generated by $H \cup K$.
@@ -701,7 +709,7 @@ Then show, without any missing step, that the infimum of $H$ and $K$ is $H \cap 
 
 The step uses the description of a generated subgroup as the smallest subgroup containing the set, which exists because an intersection of subgroups is a subgroup ([[grp.foundations.generated-subgroup]]).
 
-*Infimum.* $H \cap K$ is a subgroup, since it contains $e$ and is closed under products and inverses because $H$ and $K$ are; it lies in $H$ and in $K$, so it is a lower bound. A subgroup $L$ with $L \subseteq H$ and $L \subseteq K$ lies in $H \cap K$. So $H \cap K$ is the greatest lower bound. Here the infimum among subgroups equals the infimum among all subsets; for suprema the two differ.
+*Infimum.* $H \cap K$ is a subgroup, since it contains $e$ and is closed under products and inverses because $H$ and $K$ are; it lies in $H$ and in $K$, so it is a lower bound. A subgroup $L$ with $L \subseteq H$ and $L \subseteq K$ lies in $H \cap K$. So $H \cap K$ is the greatest lower bound. Here the infimum among subgroups equals the infimum among all subsets; for suprema the two can differ, and they do unless one of $H$, $K$ contains the other (Exercise 7).
 
 **Techniques.** [[tech.define-the-smallest-such-object]].
 
@@ -709,7 +717,7 @@ The step uses the description of a generated subgroup as the smallest subgroup c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** A *strict order* on a set $P$ is a relation $<$ that is irreflexive (no $x$ has $x < x$) and transitive.
 
 (a) Given a partial order $\le$ on $P$, show that "$x \le y$ and $x \ne y$" is a strict order.
@@ -731,7 +739,7 @@ The step uses the description of a generated subgroup as the smallest subgroup c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.10 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.poset.10 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 10.** (a) How many partial orders are there on a set with two elements, and on a set with three elements?
 (b) How many posets with three elements are there up to isomorphism, and how many with four? Two posets are *isomorphic* if some bijection $f$ between them satisfies $x \le y \iff f(x) \le f(y)$.
 
@@ -750,7 +758,7 @@ The step uses the description of a generated subgroup as the smallest subgroup c
 - longest chain of three, $x < y < z$, and a fourth element $w$ comparable to something but forming no chain of four. Then $w$ is above $x$ only; or below $z$ only; or above $x$ and below $z$ (the diamond); or above $y$ and so above $x$; or below $y$ and so below $z$ ($5$);
 - longest chain of two: every element is minimal or maximal, and the diagram is a connected bipartite graph between the minimal and the maximal elements: one below three, three below one, or two below two with three lines (the zigzag $N$) or four (the bowtie) ($4$).
 
-So $1 + 1 + 4 + 1 + 5 + 4 = 16$. The shapes listed are pairwise non-isomorphic, because they differ in the number of pieces, the longest chain, the number of minimal and maximal elements, or, inside the second list, in which element of the chain $w$ is joined to.
+So $1 + 1 + 4 + 1 + 5 + 4 = 16$. The shapes listed are pairwise non-isomorphic, because an isomorphism preserves the number of pieces, the number of elements in a longest chain, the numbers of minimal and of maximal elements, and the number of comparable pairs $x < y$, and no two shapes agree in all five. Shapes in different lines above differ in pieces or longest chain. With two pieces, the chain and a point has a chain of three; $V$ and a point has $2$ minimal and $3$ maximal elements, $\Lambda$ and a point $3$ and $2$, two two-element chains $2$ and $2$. With one piece and longest chain three, the triples (minimal, maximal, comparable pairs) are: $w$ above $x$ only $(1, 2, 4)$; below $z$ only $(2, 1, 4)$; the diamond $(1, 1, 5)$; above $y$ $(1, 2, 5)$; below $y$ $(2, 1, 5)$. With longest chain two: one below three $(1, 3, 3)$; three below one $(3, 1, 3)$; the zigzag $N$ $(2, 2, 3)$; the bowtie $(2, 2, 4)$.
 
 **Techniques.** None from the registry. The count sorts posets by a feature that an isomorphism preserves and counts each sort.
 
@@ -758,7 +766,7 @@ So $1 + 1 + 4 + 1 + 5 + 4 = 16$. The shapes listed are pairwise non-isomorphic, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Prove that a group has a greatest proper subgroup if and only if it is cyclic of order $p^k$ for a prime $p$ and some $k \ge 1$.
 
 <details>
@@ -774,7 +782,7 @@ So $1 + 1 + 4 + 1 + 5 + 4 = 16$. The shapes listed are pairwise non-isomorphic, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Order the non-trivial subgroups of a group $G$ by inclusion.
 
 (a) Show that a minimal element of this poset is a cyclic group of prime order.
@@ -802,8 +810,8 @@ So $1 + 1 + 4 + 1 + 5 + 4 = 16$. The shapes listed are pairwise non-isomorphic, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.13 form=explore marking=judged level=4 check=none -->
-**Exercise 13.** Which finite groups have a least non-trivial subgroup, that is, a non-trivial subgroup contained in every non-trivial subgroup? Test $C_n$, $V_4$, $S_3$, $D_4$ and $Q_8$, state a conjecture in terms of subgroups of prime order, and prove it. Then say what is known about the groups it describes.
+<!-- unit: kind=exercise id=x.grp.order.poset.13 form=explore marking=judged level=4 check=attacked -->
+**Exercise 13.** Which finite groups have a least non-trivial subgroup, that is, a non-trivial subgroup contained in every non-trivial subgroup? Find the answer, state it as a conjecture, and prove it. Then say what is known about the groups it describes.
 
 <details>
 <summary>Solution</summary>
@@ -816,7 +824,7 @@ So $1 + 1 + 4 + 1 + 5 + 4 = 16$. The shapes listed are pairwise non-isomorphic, 
 
 Conversely let $G$ be a non-trivial $p$-group with exactly one subgroup $L$ of order $p$. Let $H$ be a non-trivial subgroup. Its order is a power of $p$ greater than $1$ by Lagrange's theorem, so it has an element $h$ of order $p^j$ with $j \ge 1$, and $h^{p^{j-1}}$ has order $p$ ([[grp.foundations.order-of-power]]). The subgroup it generates has order $p$, so it is $L$, and $L \subseteq H$. So $L$ is least. $\blacksquare$
 
-*What is known.* The finite $p$-groups with exactly one subgroup of order $p$ are the cyclic $p$-groups and, for $p = 2$, the generalised quaternion groups, of which $Q_8$ is the smallest ([[grp.pgroups.unique-subgroup-of-order-p]]). A reader might also notice that in all these groups the least non-trivial subgroup is central, and that the statement fails for infinite groups in both directions: $\mathbb{Z}$ has no minimal non-trivial subgroup at all, and the Prüfer $2$-group has a least non-trivial subgroup without being finite.
+*What is known.* The finite $p$-groups with exactly one subgroup of order $p$ are the cyclic $p$-groups and, for $p = 2$, the generalised quaternion groups, of which $Q_8$ is the smallest ([[grp.pgroups.unique-subgroup-of-order-p]]). A reader might also notice that in all these groups the least non-trivial subgroup is central, and ask about infinite groups. There the conclusion "finite $p$-group" fails: the Prüfer $2$-group has a least non-trivial subgroup, of order $2$, and is infinite. Read with "$p$-group" meaning a group in which every element has order a power of $p$, the equivalence holds for every group, but the proof must avoid Cauchy's theorem. If $L$ is least, it has prime order $p$ by Exercise 12(a), and $L \subseteq \langle g \rangle$ for every $g \ne e$. So every $g \ne e$ has finite order, since otherwise $\langle g \rangle$ would be infinite cyclic, with no finite subgroup other than $\lbrace e \rbrace$, and could not contain $L$; and no prime $q \ne p$ divides $|g|$, since otherwise $\langle g \rangle$ would have a subgroup of order $q$, which cannot contain $L$ of order $p$. The converse is the second half of the proof above, unchanged. $\mathbb{Z}$, which has no minimal non-trivial subgroup, satisfies neither side.
 
 **Techniques.** [[tech.search-the-small-groups-first]].
 
@@ -824,7 +832,7 @@ Conversely let $G$ be a non-trivial $p$-group with exactly one subgroup $L$ of o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.14 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.poset.14 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 14.** A poset is *self-dual* if it is isomorphic to its dual, in the sense of Exercise 10.
 
 (a) Find a poset with as few elements as possible that is not self-dual, and show that every smaller poset is self-dual.
@@ -834,13 +842,13 @@ Conversely let $G$ be a non-trivial $p$-group with exactly one subgroup $L$ of o
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) The shape $V$: three elements, one below the other two. (b) By $d \mapsto n/d$ and by complement. (c) $C_{12}$, $V_4$ and $S_3$ are self-dual; $D_4$, $Q_8$ and $A_4$ are not.
+**Answer.** (a) The shape $V$, three elements with one below the other two, or its dual $\Lambda$; either is accepted. (b) By $d \mapsto n/d$ and by complement. (c) $C_{12}$, $V_4$ and $S_3$ are self-dual; $D_4$, $Q_8$ and $A_4$ are not.
 
-(a) The posets with one or two elements are a point, a two-element antichain and a two-element chain; the dual of each has the same comparable pairs reversed, which gives a poset of the same shape. Among the five three-element posets of Exercise 10, the dual of the antichain, of the pair and point and of the chain is again of the same shape, while the dual of $V$ is $\Lambda$. $V$ has a least element and $\Lambda$ does not, and an isomorphism carries a least element to a least element, so $V$ is not isomorphic to $\Lambda$, its dual.
+(a) The empty poset is its own dual. The posets with one or two elements are a point, a two-element antichain and a two-element chain; the dual of each has the same comparable pairs reversed, which gives a poset of the same shape. Among the five three-element posets of Exercise 10, the dual of the antichain, of the pair and point and of the chain is again of the same shape, while the dual of $V$ is $\Lambda$. $V$ has a least element and $\Lambda$ does not, and an isomorphism carries a least element to a least element, so $V$ is not isomorphic to $\Lambda$, its dual.
 
 (b) The map $d \mapsto n/d$ is a bijection from the divisors of $n$ to themselves, equal to its own inverse, and $d \mid d'$ if and only if $(n/d') \mid (n/d)$, because $d' = dk$ is the same as $n/d = (n/d') k$. So it is an isomorphism from the poset to its dual. For subsets of $X$, the map $A \mapsto X \setminus A$ is its own inverse, and $A \subseteq B$ if and only if $X \setminus B \subseteq X \setminus A$.
 
-(c) $C_{12}$: its subgroup poset is the divisors of $12$ (Exercise 3), self-dual by (b). $V_4$ and $S_3$: a least element, a greatest element and three or four elements between, pairwise incomparable; swapping the least and the greatest element and fixing the others is an isomorphism to the dual. $D_4$: an isomorphism to the dual would send elements covering the least element to elements covered by the greatest element. $D_4$ has five subgroups covering $\lbrace e \rbrace$ and three covered by $D_4$ (Exercise 3), so there is none. $Q_8$: one subgroup covers $\lbrace 1 \rbrace$ and three are covered by $Q_8$. $A_4$: seven subgroups cover $\lbrace e \rbrace$ (three of order $2$ and four of order $3$) and five are covered by $A_4$ ($V$ and the four of order $3$).
+(c) $C_{12}$: its subgroup poset has the shape of the divisors of $12$ ([[grp.foundations.subgroups-of-cyclic]], [[grp.order.eg-hasse-diagrams]]), self-dual by (b). $V_4$ and $S_3$: a least element, a greatest element and three or four elements between, pairwise incomparable; swapping the least and the greatest element and fixing the others is an isomorphism to the dual. $D_4$: an isomorphism to the dual would send elements covering the least element to elements covered by the greatest element. $D_4$ has five subgroups covering $\lbrace e \rbrace$ and three covered by $D_4$ (Exercise 3), so there is none. $Q_8$: one subgroup covers $\lbrace 1 \rbrace$ and three are covered by $Q_8$. $A_4$: seven subgroups cover $\lbrace e \rbrace$ (three of order $2$ and four of order $3$) and five are covered by $A_4$ ($V$ and the four of order $3$).
 
 **Techniques.** [[tech.dualise-the-statement]].
 
@@ -848,7 +856,7 @@ Conversely let $G$ be a non-trivial $p$-group with exactly one subgroup $L$ of o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.15 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.poset.15 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 15.** (a) Prove that the elements of a finite poset $P$ with $n$ elements can be listed as $x_1, x_2, \dots, x_n$ so that $x_i < x_j$ implies $i < j$. Such a listing is a *linear extension* of $P$.
 (b) How many linear extensions do the positive divisors of $12$ have?
 
@@ -861,11 +869,11 @@ Conversely let $G$ be a non-trivial $p$-group with exactly one subgroup $L$ of o
 
 **Techniques.** [[tech.dualise-the-statement]].
 
-**Where else.** In computing, a linear extension is called a topological sort. A listing of the subgroups of a finite group by increasing order is a linear extension of its subgroup poset, by Lagrange's theorem; Exercise 10 counts posets, and this exercise counts the listings of one of them.
+**Where else.** In computing, a linear extension is called a topological sort. A listing of the subgroups of a finite group by increasing order is a linear extension of its subgroup poset, since a subgroup strictly inside another has fewer elements; Exercise 10 counts posets, and this exercise counts the listings of one of them.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.16 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.16 form=compute marking=rule level=2 check=attacked -->
 **Exercise 16.** (a) How many down-sets does a chain with $n$ elements have, and an antichain with $n$ elements? Count the empty set.
 (b) How many down-sets do the positive divisors of $12$ have?
 (c) Let $d \mid n$ be positive integers. Show that $x \mapsto x/d$ is a bijection from the interval $[d, n]$ of the divisors of $n$ onto the divisors of $n/d$, with $x \mid y$ if and only if $x/d \mid y/d$.
@@ -887,7 +895,7 @@ Conversely let $G$ be a non-trivial $p$-group with exactly one subgroup $L$ of o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.poset.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.poset.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $G$ be a finite group. On the set of subgroups of $G$ let $H \preccurlyeq K$ mean that $gHg^{-1} \subseteq K$ for some $g \in G$.
 
 (a) Show that $\preccurlyeq$ is a preorder and that $H \approx K$ (each $\preccurlyeq$ the other) holds exactly when $H$ and $K$ are conjugate. Say where finiteness is used.
@@ -922,11 +930,11 @@ In an infinite group this step fails. In the group of all permutations of $\math
 
 **[[tech.define-the-smallest-such-object]]: the supremum of subgroups is the smallest subgroup containing them.** Used in Exercise 8. Where else: [[grp.foundations.generated-subgroup]]; [[grp.order.intersection-structure]].
 
-**[[tech.search-the-small-groups-first]]: test on $C_n$, $V_4$, $S_3$, $D_4$, $Q_8$, $A_4$.** Used in Exercises 3, 5 and 13, and to show minimality of the witnesses $V_4$ and $D_4$ in the false statements. Where else: [[grp.zoo.counterexamples]].
+**[[tech.search-the-small-groups-first]]: test on $C_n$, $V_4$, $S_3$, $D_4$, $Q_8$, $A_4$.** Used in Exercises 5 and 13, and to show minimality of the witnesses $V_4$ and $D_4$ in the false statements. Where else: [[grp.zoo.counterexamples]].
 
 **[[tech.drop-a-hypothesis]]: remove finiteness and look for a witness.** Used in Exercise 6, and in the false statement on a unique maximal element, which drops the hypothesis of finiteness from consequence 2. Where else: [[grp.order.false-every-group-has-maximal-subgroup]].
 
-Exercises 1, 2, 7, 9, 10, 11, 16 and 17 use none of these techniques; each says so in its solution, with what it uses in their place. Two moves of this lesson have no entry in the registry: reading covers and bounds off a Hasse diagram (Exercises 2 and 14, and the example of the divisors of $72$), and proving two things equal by showing each lies below the other (Proofs of uniqueness, Proof B on preorders, Exercise 1(f)).
+Exercises 1, 2, 3, 7, 9, 10, 11, 16 and 17 use none of these techniques; each says so in its solution, with what it uses in their place. Two moves of this lesson have no entry in the registry: reading covers and bounds off a Hasse diagram (Exercises 2 and 14, and the last diagram of [[grp.order.eg-hasse-diagrams]]), and proving two things equal by showing each lies below the other (Proofs of uniqueness, Proof B on preorders, Exercise 1(f)).
 
 ## Connections
 
@@ -938,8 +946,39 @@ Exercises 1, 2, 7, 9, 10, 11, 16 and 17 use none of these techniques; each says 
 
 ## Check record
 
-**Attack.** No attacker has run on this lesson. Every unit is marked `none` or `script`, and the front matter records no objections.
+**Attack.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution and recomputed by its own script the covers, bounds and maximal elements of the set $P$ of [[grp.order.eg-hasse-diagrams]], the covers of the divisors of $36$ and $30$, the linear extensions and down-sets of the divisors of $12$, the numbers of partial orders on $2$, $3$ and $4$ points ($3$, $19$, $219$) and of their isomorphism types ($2$, $5$, $16$), and the non-self-dual types on three points. All agreed with the text. It examined every unit of the lesson and found every stated answer correct. It raised 26 objections: 3 errors, 3 gaps, 8 unclear, 12 nits. All 26 were checked here and accepted; none is open and no unit is disputed.
 
-**Script.** `checks/poset.py` asserts, by brute force over finite sets and over groups built as permutation groups, every concrete claim of the units marked `script`: the pair (the proper divisors of $12$ and their maximal elements; the subgroups of $C_8$ and of $C_{12}$); the examples of subsets, of the two divisor sets, of the Hasse diagrams (the covers of the divisors of $12$, of the subsets of a three-element set, and of the subgroups of $C_{12}$, $V_4$ and $S_3$; the covers, bounds and maximal elements of the divisors of $72$ listed), of the minimal subgroups of $S_3$, of element orders in $C_3$, and of the intervals in the divisors of $12$ and the subgroups of $D_4$; the witnesses to the false statements on $V_4$ (and that no group of order less than $4$ is one), on suprema in $V_4$, on normality in $D_4$ (and that none of $C_1, \dots, C_7$, $V_4$, $S_3$, which by the classification of small groups are all the groups of order less than $8$, has such a pair), and on the four-element poset (and that no poset with at most three elements is one); and the answers to Exercises 2, 10 (by listing every partial order on at most four points, and sorting the sixteen four-element shapes by pieces and longest chain), 14 (including that among posets with at most three elements exactly $V$ and $\Lambda$ are not self-dual) and 15(b).
+**The objections, and what was done about each.**
 
-It also asserts instances only, which do not earn the mark `script`, so those units are marked `none`: the classes of divisibility on the integers from $-30$ to $30$ and the classes of "generates a subgroup inside" on $C_{12}$ ([[grp.order.eg-preorders-on-groups]]); Exercise 3 in full for $D_4$, $Q_8$ and $A_4$ and part (a) for $2 \le n \le 12$; Exercise 5 for the groups of order at most $4$, for $C_6$ and $S_3$, and for $C_4$, $C_8$, $C_9$; Exercise 16, parts (a) for $n \le 5$, (b) in full and (c) for $n \le 100$. Units about infinite sets ($\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{Q} \times C_2$, the permutations of $\mathbb{N}$), the general statements and all proofs are not checked.
+1. [[grp.order.eg-hasse-diagrams]], error. The heading "A set of divisors of $72$" was false, since $27 \in P$ and $27 \nmid 72$. The heading is now "A set of positive integers", and the text says that all elements but $27$ divide $72$.
+2. [[x.grp.order.poset.13]], error. "What is known" said the statement fails for infinite groups in both directions and offered $\mathbb{Z}$, which satisfies neither side. Checked: with "$p$-group" read as "every element has $p$-power order", the equivalence holds for every group, and only the conclusion "finite" fails, witnessed by the Prüfer $2$-group. The paragraph now says so and gives the argument for the forward direction without Cauchy's theorem; $\mathbb{Z}$ is named as satisfying neither side.
+3. The comparison of the two proofs of [[grp.order.preorder-quotient]] (the paragraph after Proof B, inside [[grp.order.preorder-quotient.proof-principal-down-sets]]), error. It said Proof A uses only transitivity, but Proof A uses reflexivity for statement 1 and for the reflexivity of the order on classes. Now: it uses only the two axioms of a preorder, and only transitivity for the independence of representatives.
+4. [[x.grp.order.poset.03]], gap. Part (a) cited statement 2 of [[grp.order.maximal-and-greatest]] for both directions, but it gives only "two maximal elements, so no greatest". The solution now treats $n$ with two prime divisors by statement 2 and $n = p^k$ by the chain of subgroups and statement 3.
+5. [[grp.order.eg-number-orders]], gap. The antisymmetry proof said $k, l \ge 0$ without reason, though $k$ was only an integer. It now says that $k = b/a$ and $l = a/b$ are positive integers, so $kl = 1$ forces $k = l = 1$. "Where the argument fails" in [[grp.order.false-divisibility-on-integers]] was reworded to point at this step.
+6. [[x.grp.order.poset.10]], gap. The invariants given did not separate the zigzag $N$ from the bowtie, and "which element of the chain $w$ is joined to" is not an isomorphism invariant. Checked: adding the number of comparable pairs separates all sixteen shapes. The solution now gives the five invariants and their values for every shape that the first two do not separate; the script asserts that the five invariants take sixteen distinct values and each value listed.
+7. [[x.grp.order.poset.07]], unclear. Under the supposition of line A, $H \cup K = G$ is a subgroup, so the conclusion of line G was true in context and a solver could defend including it. Line G now makes the general claim, for any two subgroups of a group, which is false whatever A supposes; the solution says why it is false, that under A the union happens to be a subgroup, and that the proof never needs it. The answer is unchanged.
+8. [[x.grp.order.poset.14]], unclear. The answer to (a) named only $V$, but $\Lambda$ is equally a smallest non-self-dual poset. The answer now accepts either.
+9. [[x.grp.order.poset.05]], unclear. Parts (b) and (c) have more than one right answer but the answer line did not state the marking rule. It now says: (b) any non-empty antichain is accepted; (c) $C_6$ or $S_3$, either accepted.
+10. [[x.grp.order.poset.13]], unclear. The statement listed the groups to test and the form of the conjecture, which hands over the move the solution is tagged with and the shape of the answer. The statement now asks only for the answer, a conjecture and a proof; the tests stay in the solution.
+11. [[x.grp.order.poset.03]], unclear. The tag [[tech.search-the-small-groups-first]] did not fit: the groups are given, and nothing is searched for. The tag is replaced by "None from the registry" with what the solution does instead, and "Techniques in this lesson" now lists Exercise 3 among those using no registered technique.
+12. [[grp.order.false-bounded-pairs-have-suprema]], unclear. "Statement 2 ... is exactly what fails to give one" was muddled: statement 2 does not fail. It now says that statement 2 shows a set of upper bounds with two minimal elements has no least element, and that the tempting argument needs the false converse.
+13. [[grp.order.eg-number-orders]], unclear. "The common multiples are the multiples of the least one" is wrong for the usual order when $0$ is allowed, and $\gcd(0, 0)$ was not covered. The paragraph now takes both in the divisibility order, treats positive $a, b$ as usual and gives the cases with $0$, including $0 \wedge 0 = 0$.
+14. The check marks, unclear. Units marked `script` contain general claims that a script tests only on instances: the first paragraph of [[grp.order.eg-power-set]], Exercise 14(b) and Exercise 15(a); and "no smaller group will do" in [[grp.order.false-maximal-is-greatest]] covers $C_4$ and so the classification of groups of order $4$, which the record did not mention. Accepted. The paragraph on the script below now says that the mark `script` covers the concrete claims of a unit (numbers, lists, covers and verdicts about named finite objects), and that general statements and proofs inside such units rest on the attack; it now names $C_4$ and the classification of groups of order $4$.
+15. [[grp.order.pair-divisors-of-12-and-subgroups-of-c8]], nit. "That is the only obstacle" ignored that $4$ is also incomparable with $3$. The reveal now says that $3$ and $6$ would both have to divide $4$, and the second gives the first. The script asserts $3 \nmid 4$, $6 \nmid 4$ and $3 \mid 6$.
+16. [[grp.order.false-supremum-independent-of-ambient]], nit. "Its three elements do not divide $4$" read badly. Now: $3 \nmid 4$, so by Lagrange's theorem no subgroup of $V_4$ has three elements. The script asserts both.
+17. [[grp.order.covering-and-hasse]], nit. The closing sentence said the theorem holds with the same proofs when the interval $[x, y]$ is finite, but Proof A bounded $k + 1$ by the number of elements of $P$. Proof A now bounds it by the number of elements of $[x, y]$, noting that every $z_i$ lies there, and the closing sentence says that both proofs bound by the interval.
+18. [[grp.order.covering-and-hasse.proof-longest-chain-is-saturated]], nit. "Chain from $x$ to $y$", a sequence, overloaded "chain", a subset. Proof A now says "strict sequence from $x$ to $y$" and notes that its set of terms is a chain; the comparison after Proof B ([[grp.order.covering-and-hasse.proof-split-the-interval]]) uses the same words.
+19. The front matter connection from [[grp.order.acc-iff-maximal-condition]] and the comparison of the two proofs of [[grp.order.finite-poset-has-maximal]] (inside [[grp.order.finite-poset-has-maximal.proof-induct-on-size]]), nit. Turning a climb that need not stop into a sequence uses the axiom of dependent choice. Both now say so.
+20. Front matter, `assumes` entry for [[grp.foundations.order-of-power]], nit. It cited Exercises 11 and 12; Exercise 11 does not use it and Exercise 13 does. Now Exercises 12 and 13.
+21. Front matter, `assumes`, nit. The subgroup lists of $S_3$, $D_4$, $Q_8$ and $A_4$ and the normal subgroups of $S_3$ were used without an assumed unit. Added [[grp.zoo.s3]], [[grp.zoo.d4]], [[grp.zoo.q8]] and [[grp.zoo.a4]], each with its reason.
+22. [[x.grp.order.poset.02]], nit. "Any element strictly above it raises one exponent" should say at least one, and other covers were not ruled out. The solution now says why nothing lies between an element and the two candidates, and why any other element above it is not a cover.
+23. [[x.grp.order.poset.08]], nit. "For suprema the two differ" is now "can differ, and do unless one of $H$, $K$ contains the other", with a pointer to Exercise 7.
+24. [[x.grp.order.poset.15]], nit. "Where else" cited Lagrange's theorem where counting suffices. Now: a subgroup strictly inside another has fewer elements.
+25. [[x.grp.order.poset.14]], nit. Part (a) did not mention the empty poset, and (c) cited Exercise 3 for the subgroup poset of $C_{12}$. The empty poset is now named as its own dual, and (c) cites [[grp.foundations.subgroups-of-cyclic]] and [[grp.order.eg-hasse-diagrams]].
+26. [[x.grp.order.poset.03]], nit. "Where else" said "as in (a), (b) and (c)", but (a) is a $p$-group only when $n$ is a prime power. Now "as in (a) for $n = p^k$, (b) and (c)".
+
+**Changed after the attack.** The text of twenty units changed: [[grp.order.pair-divisors-of-12-and-subgroups-of-c8]], [[grp.order.covering-and-hasse]], [[grp.order.finite-poset-has-maximal.proof-induct-on-size]] (its comparison paragraph), [[grp.order.covering-and-hasse.proof-longest-chain-is-saturated]], [[grp.order.covering-and-hasse.proof-split-the-interval]] (its comparison paragraph), [[grp.order.preorder-quotient.proof-principal-down-sets]] (its comparison paragraph), [[grp.order.eg-number-orders]], [[grp.order.eg-hasse-diagrams]], [[grp.order.false-supremum-independent-of-ambient]], [[grp.order.false-divisibility-on-integers]], [[grp.order.false-bounded-pairs-have-suprema]], and Exercises 2, 3, 5, 7, 8, 10, 13, 14 and 15. So did the front matter, the section "Techniques in this lesson" and this record, and the script gained assertions for Exercise 10, the pair and the false statement on suprema. These changes have not been attacked a second time.
+
+**Script.** `checks/poset.py` asserts, by brute force over finite sets and over groups built as permutation groups, every concrete claim of the units marked `script`: the pair (the proper divisors of $12$, their maximal elements and the divisibilities named in the reveal; the subgroups of $C_8$ and of $C_{12}$); the examples of subsets, of the two divisor sets, of the Hasse diagrams (the covers of the divisors of $12$, of the subsets of a three-element set, and of the subgroups of $C_{12}$, $V_4$ and $S_3$; the covers, bounds and maximal elements of the set $P$ of positive integers), of the minimal subgroups of $S_3$, of element orders in $C_3$, and of the intervals in the divisors of $12$ and the subgroups of $D_4$; the witnesses to the false statements on $V_4$ (and that none of $C_1$, $C_2$, $C_3$, $C_4$ is one, which by the classification of groups of order at most $4$ covers every smaller group and the other group of order $4$), on suprema in $V_4$, on normality in $D_4$ (and that none of $C_1, \dots, C_7$, $V_4$, $S_3$, which by the classification of small groups are all the groups of order less than $8$, has such a pair), and on the four-element poset (and that no poset with at most three elements is one); and the answers to Exercises 2, 10 (by listing every partial order on at most four points, sorting the sixteen four-element shapes by pieces and longest chain, and checking that the five invariants of the solution take sixteen distinct values, with the values stated), 14 (including that among posets with at most three elements exactly $V$ and $\Lambda$ are not self-dual) and 15(b). The mark `script` covers the concrete claims of a unit: numbers, lists, covers and verdicts about named finite objects. General statements and proofs inside units so marked (the first paragraph of [[grp.order.eg-power-set]], Exercise 14(b), Exercise 15(a)) are not concrete claims; they rest on the attack.
+
+It also asserts instances only, which do not earn the mark `script`, so those units are marked `attacked` alone: the classes of divisibility on the integers from $-30$ to $30$ and the classes of "generates a subgroup inside" on $C_{12}$ ([[grp.order.eg-preorders-on-groups]]); Exercise 3 in full for $D_4$, $Q_8$ and $A_4$ and part (a) for $2 \le n \le 12$; Exercise 5 for the groups of order at most $4$, for $C_6$ and $S_3$, and for $C_4$, $C_8$, $C_9$; Exercise 16, parts (a) for $n \le 5$, (b) in full and (c) for $n \le 100$. Units about infinite sets ($\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{Q} \times C_2$, the permutations of $\mathbb{N}$), the general statements and all proofs are not checked by script.

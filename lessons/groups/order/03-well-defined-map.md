@@ -62,7 +62,7 @@ connections:
     reason: Both say that the cosets of a subgroup that is not normal cannot be multiplied by representatives; this lesson gives the witness (1 3)H = (1 2 3)H in S_3.
 checks:
   scripts: [checks/well_defined_map.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 17, open: 0, note: "one attack; 1 error, 3 gaps, 7 unclear, 6 nits; all 17 fixed, none rejected"}
 ---
 
 # Maps on classes, well-definedness and the quotient set
@@ -71,7 +71,7 @@ Throughout, $\sim$ is an equivalence relation on a set $X$, and $[x]$ is the cla
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.order.pair-residues-and-transposition-cosets check=script -->
+<!-- unit: kind=pair id=grp.order.pair-residues-and-transposition-cosets check=attacked,script -->
 **Two ways of adding classes, one of which fails.**
 
 *Case 1: adding residues modulo $6$.* The class $[2]_6$ can be named by $2$ or by $8$, and $[5]_6$ by $5$ or by $-1$. Add the names: $2 + 5 = 7$ and $8 + (-1) = 7$. Here the sums happen to be equal, but they need not be: $8 + 5 = 13$ is a different integer. What does not change is the class of the sum: $7$ and $13$ both lie in $[1]_6$. The reason is that changing a name means adding a multiple of $6$. If $x' = x + 6a$ and $y' = y + 6b$ then $x' + y' = (x + y) + 6(a + b)$, and that lies in the class of $x + y$. So "the class of a sum of names" depends only on the two classes, and the rule $[x]_6 + [y]_6 = [x + y]_6$ is an addition on $\mathbb{Z}/6$.
@@ -97,14 +97,14 @@ In both, a rule is written in terms of representatives, and it defines something
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.order.quotient-set check=none -->
+<!-- unit: kind=definition id=grp.order.quotient-set check=attacked -->
 **Definition (quotient set, projection, representative).** The *quotient set* of $X$ by $\sim$ is the set of classes,
 
 $$X/{\sim} = \lbrace [x] : x \in X \rbrace ,$$
 
 and the *projection* is the map $\pi : X \to X/{\sim}$, $\pi(x) = [x]$. An element $x$ of a class $C$ is a *representative* of $C$. The projection is surjective, because every class is the class of one of its elements, and $\pi(x) = \pi(y)$ exactly when $x \sim y$, by [[grp.order.classes-equal-or-disjoint]]; so the kernel of $\pi$ ([[grp.order.kernel-of-a-map]]) is $\sim$ itself. Examples: $\mathbb{Z}/n$ is the quotient set of $\mathbb{Z}$ by congruence modulo $n$; for a subgroup $H$ of a group $G$, the set of left cosets of $H$ is the quotient set of $G$ by "$x^{-1} y \in H$", written $G/H$.
 
-<!-- unit: kind=theorem id=grp.order.well-defined-map check=none -->
+<!-- unit: kind=theorem id=grp.order.well-defined-map check=attacked -->
 **Theorem (maps on classes).** Let $f : X \to Y$ be a map and $\pi : X \to X/{\sim}$ the projection.
 
 1. There is a map $\bar f : X/{\sim} \to Y$ with $\bar f([x]) = f(x)$ for every $x \in X$, that is with $\bar f \circ \pi = f$, if and only if $f$ is *constant on classes*: $x \sim y$ implies $f(x) = f(y)$.
@@ -113,7 +113,7 @@ and the *projection* is the map $\pi : X \to X/{\sim}$, $\pi(x) = [x]$. An eleme
 
 When statement 1 applies one says that the rule $[x] \mapsto f(x)$ is *well defined*, and that $f$ *induces* or *factors through* $\bar f$.
 
-<!-- unit: kind=theorem id=grp.order.canonical-factorisation check=none -->
+<!-- unit: kind=theorem id=grp.order.canonical-factorisation check=attacked -->
 **Theorem (canonical factorisation).** Let $f : X \to Y$ be a map, let $\equiv_f$ be its kernel ($x \equiv_f y$ when $f(x) = f(y)$) and let $\pi : X \to X/{\equiv_f}$ be the projection. Then
 
 $$f = \iota \circ \beta \circ \pi ,$$
@@ -122,18 +122,18 @@ where $\beta : X/{\equiv_f} \to f(X)$, $\beta([x]) = f(x)$, is a bijection and $
 
 $$|X| = \sum_{y \in f(X)} \left| f^{-1}(y) \right| .$$
 
-<!-- unit: kind=theorem id=grp.order.well-defined-operation check=none -->
+<!-- unit: kind=theorem id=grp.order.well-defined-operation check=attacked -->
 **Theorem (operations on classes).** Let $X$ carry a binary operation, written $(x, y) \mapsto xy$. The following are equivalent.
 
 - (a) There is a binary operation on $X/{\sim}$ with $[x][y] = [xy]$ for all $x, y \in X$.
 - (b) $\sim$ is *compatible* with the operation: $x \sim x'$ and $y \sim y'$ imply $xy \sim x'y'$.
 - (c) $\sim$ is compatible on each side separately: $x \sim x'$ implies $zx \sim zx'$ and $xz \sim x'z$ for every $z \in X$.
 
-When they hold the operation in (a) is unique and $\pi(xy) = \pi(x)\pi(y)$. If the operation on $X$ is associative, has an identity $e$, has inverses, or is commutative, then so is the operation on $X/{\sim}$, with identity $[e]$ and $[x]^{-1} = [x^{-1}]$. In particular, if $X$ is a group then $X/{\sim}$ is a group and $\pi$ is a surjective homomorphism. An equivalence relation satisfying (b) is called a *congruence*.
+When they hold the operation in (a) is unique and $\pi(xy) = \pi(x)\pi(y)$. If the operation on $X$ is associative, or commutative, then so is the operation on $X/{\sim}$. If it has an identity $e$, then $[e]$ is an identity of $X/{\sim}$; and if, given that identity, $x$ has an inverse $x^{-1}$, then $[x]^{-1} = [x^{-1}]$. In particular, if $X$ is a group then $X/{\sim}$ is a group and $\pi$ is a surjective homomorphism. An equivalence relation satisfying (b) is called a *congruence*.
 
 The step from (b) to (c) uses that $\sim$ is reflexive, and the step from (c) to (b) uses that it is transitive.
 
-<!-- unit: kind=theorem id=grp.order.congruence-on-group check=none -->
+<!-- unit: kind=theorem id=grp.order.congruence-on-group check=attacked -->
 **Theorem (congruences on a group).** Let $G$ be a group.
 
 1. If $\sim$ is a congruence on $G$, then the class $N = [e]$ of the identity is a normal subgroup of $G$, and $x \sim y$ if and only if $x^{-1} y \in N$. The classes are the cosets $xN = Nx$.
@@ -141,12 +141,12 @@ The step from (b) to (c) uses that $\sim$ is reflexive, and the step from (c) to
 
 So $N \mapsto {\sim_N}$ is a bijection from the normal subgroups of $G$ to the congruences on $G$, with inverse ${\sim} \mapsto [e]$, and the group $G/{\sim_N}$ given by the theorem on operations is the quotient group $G/N$ ([[grp.cosets.quotient-group]]).
 
-<!-- unit: kind=theorem id=grp.order.map-between-quotients check=none -->
+<!-- unit: kind=theorem id=grp.order.map-between-quotients check=attacked -->
 **Theorem (maps between quotients).** Let $\sim$ be an equivalence relation on $X$, $\approx$ one on $Y$, and $f : X \to Y$ a map. There is a map $\tilde f : X/{\sim} \to Y/{\approx}$ with $\tilde f([x]) = [f(x)]$ for all $x$ if and only if $x \sim x'$ implies $f(x) \approx f(x')$; it is then unique.
 
 For groups: let $f : G \to K$ be a homomorphism, $N \le G$ and $M \le K$. The rule $gN \mapsto f(g)M$ is a well-defined map from the left cosets of $N$ to the left cosets of $M$ if and only if $f(N) \subseteq M$. If moreover $N \trianglelefteq G$ and $M \trianglelefteq K$, this map is a homomorphism $G/N \to K/M$. Normality is not needed for the map to exist, only for the two coset spaces to be groups.
 
-<!-- unit: kind=definition id=grp.order.transversal check=none -->
+<!-- unit: kind=definition id=grp.order.transversal check=attacked -->
 **Definition and proposition (transversal).** A *transversal* of $\sim$ is a subset $T \subseteq X$ that meets each class in exactly one element. Two formulations are equivalent:
 
 - (i) $T$ meets every class of $\sim$ in exactly one element;
@@ -156,7 +156,7 @@ The right inverse in (ii) is then determined by $T$, and $\pi$ restricted to $T$
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.order.well-defined-map.proof-graph-is-single-valued of=grp.order.well-defined-map check=none -->
+<!-- unit: kind=proof id=grp.order.well-defined-map.proof-graph-is-single-valued of=grp.order.well-defined-map check=attacked -->
 **Proof A of the theorem on maps on classes: the graph is single-valued.**
 
 *Idea.* Whatever $\bar f$ is, its graph must be the set of pairs $([x], f(x))$. That set is always total, and it is single-valued exactly when $f$ is constant on classes. No representative is ever chosen.
@@ -180,7 +180,7 @@ For statement 3, $\bar f([x]) = \bar f([y])$ says $f(x) = f(y)$, and $[x] = [y]$
 *Uses.* [[grp.order.binary-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.quotient-set]], [[grp.order.kernel-of-a-map]].
 *Packaging.* Direct: the map is built as a set of pairs, and its existence is a property of that set.
 
-<!-- unit: kind=proof id=grp.order.well-defined-map.proof-compose-with-a-section of=grp.order.well-defined-map check=none -->
+<!-- unit: kind=proof id=grp.order.well-defined-map.proof-compose-with-a-section of=grp.order.well-defined-map check=attacked -->
 **Proof B of the theorem on maps on classes: go through a transversal.**
 
 *Idea.* Choose one representative of each class, define $\bar f$ as $f$ of the chosen representative, and then show that the answer does not depend on the choice. This is the way the induced map is computed in practice, and it costs a choice that Proof A avoids.
@@ -198,9 +198,9 @@ The image and the criterion for injectivity are read off from $\bar f([x]) = f(x
 *Uses.* [[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]], and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).
 *Packaging.* Direct: a construction, then a check that it does not depend on the choices made.
 
-**Comparing the two proofs.** They rest on different ideas. Proof A never names a representative: the map is the set of pairs $([x], f(x))$, and well-definedness is the statement that this set is single-valued. Proof B names one representative of each class, which needs a choice function for the classes; for $\mathbb{Z}/n$ there is a canonical one (the least non-negative representative), but for the cosets of a subgroup of an arbitrary group there is not. What Proof B shows that Proof A hides is how $\bar f$ is evaluated: by picking any representative, since the answer does not depend on which. What Proof A shows that Proof B hides is that the choice is never needed. Proof A also generalises where Proof B does not: if $X$ and $Y$ are groups and $\sim$ is "same coset of a normal subgroup", the projection $\mathbb{Z} \to \mathbb{Z}/2$ has no right inverse that is a homomorphism, so building a homomorphism through a section needs a further check, while Proof A and the theorem on operations give the homomorphism at once.
+**Comparing the two proofs.** They rest on different ideas. Proof A never names a representative: the map is the set of pairs $([x], f(x))$, and well-definedness is the statement that this set is single-valued. Proof B names one representative of each class, which needs a choice function for the classes; for $\mathbb{Z}/n$ there is a canonical one (the least non-negative representative), but for the cosets of a subgroup of an arbitrary group there is not. What Proof B shows that Proof A hides is how $\bar f$ is evaluated: by picking any representative, since the answer does not depend on which. What Proof A shows that Proof B hides is that the choice is never needed. For groups the two proofs give the same thing: $f \circ s$ is the induced map $\bar f$ whatever section $s$ is used, so when $X$ and $Y$ are groups, $\sim$ is "same coset of a normal subgroup" and $f$ is a homomorphism, the one line $\bar f([x][y]) = \bar f([xy]) = f(xy) = f(x)f(y) = \bar f([x])\bar f([y])$ shows that $\bar f$ is a homomorphism, however it was built. The section itself usually cannot be chosen to be a homomorphism (the projection $\mathbb{Z} \to \mathbb{Z}/2$ has no right inverse that is one, since $\mathbb{Z}$ has no element of order $2$), but $\bar f$ does not need it to be.
 
-<!-- unit: kind=proof id=grp.order.canonical-factorisation.proof-quotient-by-the-kernel of=grp.order.canonical-factorisation check=none -->
+<!-- unit: kind=proof id=grp.order.canonical-factorisation.proof-quotient-by-the-kernel of=grp.order.canonical-factorisation check=attacked -->
 **Proof A of the canonical factorisation: divide by the kernel.**
 
 *Idea.* Apply the theorem on maps on classes with $\sim$ equal to the kernel of $f$. Then $f$ is constant on classes by definition, and the induced map is injective because the relation is exactly the kernel.
@@ -212,7 +212,7 @@ The class of $x$ is $\lbrace y : f(y) = f(x) \rbrace = f^{-1}(f(x))$, and every 
 *Uses.* [[grp.order.kernel-of-a-map]], [[grp.order.well-defined-map]], [[grp.order.equivalence-and-partition]], [[grp.order.counting-by-classes]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre of=grp.order.canonical-factorisation check=none -->
+<!-- unit: kind=proof id=grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre of=grp.order.canonical-factorisation check=attacked -->
 **Proof B of the canonical factorisation: define the inverse first.**
 
 *Idea.* The map from the image to the fibres, $y \mapsto f^{-1}(y)$, is defined on elements of $Y$, not on classes, so it needs no check of well-definedness. Show it is a bijection; its inverse is $\beta$.
@@ -224,7 +224,7 @@ Define $\gamma : f(X) \to X/{\equiv_f}$ by $\gamma(y) = f^{-1}(y)$. For $y = f(x
 
 **Comparing the two proofs.** Proof A is an application of the theorem on maps on classes and so shows the factorisation as a special case of the universal property; it generalises to any relation contained in the kernel, giving a surjection in place of a bijection. Proof B avoids the quotient as a source altogether. It defines the map out of the image, where there is nothing to check, and inverts it. This is the move of defining a map in the direction in which it needs no choice and no check, and it is often the shorter route when an inverse is wanted anyway.
 
-<!-- unit: kind=proof id=grp.order.well-defined-operation.proof-change-one-argument-at-a-time of=grp.order.well-defined-operation check=none -->
+<!-- unit: kind=proof id=grp.order.well-defined-operation.proof-change-one-argument-at-a-time of=grp.order.well-defined-operation check=attacked -->
 **Proof A of the theorem on operations: change one argument at a time.**
 
 *Idea.* To pass from $xy$ to $x'y'$, go through $x'y$: change the left factor first, then the right one, using compatibility on one side at each step and transitivity to join the steps.
@@ -242,7 +242,7 @@ Define $\gamma : f(X) \to X/{\equiv_f}$ by $\gamma(y) = f^{-1}(y)$. For $y = f(x
 *Uses.* [[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]] (only the description of a map as a total single-valued relation), [[grp.foundations.group]].
 *Packaging.* Direct; a cycle of implications.
 
-<!-- unit: kind=proof id=grp.order.well-defined-operation.proof-product-relation of=grp.order.well-defined-operation check=none -->
+<!-- unit: kind=proof id=grp.order.well-defined-operation.proof-product-relation of=grp.order.well-defined-operation check=attacked -->
 **Proof B that (a) and (b) are equivalent: an operation is a map on a quotient of $X \times X$.**
 
 *Idea.* A binary operation on $X/{\sim}$ is a map out of the set of pairs of classes, and the pairs of classes are the classes of a relation on $X \times X$. So the theorem on maps on classes, applied once to $X \times X$, gives the equivalence of (a) and (b).
@@ -258,7 +258,7 @@ On $X \times X$ let $(x, y) \approx (x', y')$ when $x \sim x'$ and $y \sim y'$. 
 
 **Comparing the two proofs.** Proof A works element by element and gives more: the equivalence with one-sided compatibility (c), which is how compatibility is checked in practice, and the passage of the laws to the quotient. Proof B gives only (a) if and only if (b), but it explains why there is nothing new to learn: an operation on classes is a map on classes of pairs, and every fact about well-defined maps applies to it. Proof B generalises at once to operations with any number of arguments, and to a map $X \times Y \to Z$ defined on two different quotients; Proof A would need one step for each argument changed.
 
-<!-- unit: kind=proof id=grp.order.congruence-on-group.proof-class-of-the-identity of=grp.order.congruence-on-group check=none -->
+<!-- unit: kind=proof id=grp.order.congruence-on-group.proof-class-of-the-identity of=grp.order.congruence-on-group check=attacked -->
 **Proof A of the theorem on congruences: everything is decided by the class of $e$.**
 
 *Idea.* Multiplying $x \sim y$ on the left by $x^{-1}$ moves the question to the identity: $x \sim y$ exactly when $x^{-1} y \sim e$. Compatibility on both sides then makes the class of $e$ closed under products, inverses and conjugation.
@@ -280,7 +280,7 @@ On $X \times X$ let $(x, y) \approx (x', y')$ when $x \sim x'$ and $y \sim y'$. 
 *Uses.* [[grp.order.well-defined-operation]], [[grp.order.equivalence-from-subset]], [[grp.cosets.normal-subgroup]], [[grp.foundations.group]].
 *Packaging.* Direct, in two halves, each element by element.
 
-<!-- unit: kind=proof id=grp.order.congruence-on-group.proof-set-product-of-cosets of=grp.order.congruence-on-group check=none -->
+<!-- unit: kind=proof id=grp.order.congruence-on-group.proof-set-product-of-cosets of=grp.order.congruence-on-group check=attacked -->
 **Proof B of the theorem on congruences: multiply the classes as sets.**
 
 *Idea.* For subsets $A, B$ of $G$ write $AB = \lbrace ab : a \in A, b \in B \rbrace$. Compatibility of $\sim$ says exactly that the set product of two classes lies inside a single class. For a normal subgroup $N$ the set product of two cosets is a coset, $(xN)(yN) = xyN$, so cosets multiply without any representative being chosen.
@@ -297,14 +297,16 @@ $N$ is a subgroup: $e \in N$; $NN \subseteq N$; and for $n \in N$, the class $[n
 
 $$(xN)(yN) = x(Ny)N = x(yN)N = xy(NN) = xyN ,$$
 
-using that set products are associative, that $Ny = yN$ by normality, and that $NN = N$ because $N$ is a subgroup ($NN \subseteq N$ by closure and $N = eN \subseteq NN$). So the set product of two classes is a class, and $\sim_N$ is compatible by the first paragraph. $\blacksquare$
+using that set products are associative, that $Ny = yN$ by normality, and that $NN = N$ because $N$ is a subgroup ($NN \subseteq N$ by closure and $N = eN \subseteq NN$). So the set product of two classes is a class, and $\sim_N$ is compatible by the first paragraph. Its class of $e$ is $eN = N$.
 
-*Uses.* [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.foundations.group]].
+*The bijection.* Part 1 shows that a congruence $\sim$ is $\sim_N$ for $N = [e]$, and part 2 that $\sim_N$ has class of $e$ equal to $N$; so $N \mapsto {\sim_N}$ and ${\sim} \mapsto [e]$ are inverse to each other. The operation that the theorem on operations puts on the classes of $\sim_N$ is $[x][y] = [xy]$, that is $(xN)(yN) = xyN$, which by the computation above is the set product of the two cosets; this is the quotient group $G/N$ ([[grp.cosets.quotient-group]]). $\blacksquare$
+
+*Uses.* [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.foundations.group]].
 *Packaging.* Direct, in two halves, each by computing with subsets.
 
 **Comparing the two proofs.** Proof A translates every statement to the identity by multiplying by $x^{-1}$; it is short, and it is the proof that one adapts to other algebraic structures. Proof B works with whole classes and shows more than Proof A: in a group the set product of two congruence classes is exactly a class, not merely a subset of one. That is special to groups. In the monoid $(\mathbb{N}, +)$, with $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, the relation with the two classes $\lbrace 0 \rbrace$ and $\lbrace 1, 2, 3, \dots \rbrace$ is a congruence (Exercise 19), and the sum of the second class with itself is $\lbrace 2, 3, \dots \rbrace$, a proper subset of a class. In the same monoid the class of the identity $0$ is $\lbrace 0 \rbrace$ both for this congruence and for equality, so the class of the identity does not determine a congruence on a monoid. Both proofs fail at the same place there: each multiplies by the inverse $x^{-1}$.
 
-<!-- unit: kind=proof id=grp.order.map-between-quotients.proof-compose-then-factor of=grp.order.map-between-quotients check=none -->
+<!-- unit: kind=proof id=grp.order.map-between-quotients.proof-compose-then-factor of=grp.order.map-between-quotients check=attacked -->
 **Proof of the theorem on maps between quotients: compose, then factor.**
 
 *Idea.* A map $X/{\sim} \to Y/{\approx}$ with $[x] \mapsto [f(x)]$ is a map induced by the composite $\pi_Y \circ f : X \to Y/{\approx}$, so the theorem on maps on classes applies to that composite.
@@ -318,7 +320,7 @@ If $N$ and $M$ are normal, then $\tilde f(gN \cdot g'N) = \tilde f(gg'N) = f(gg'
 *Uses.* [[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.homs.homomorphism]].
 *Packaging.* Direct: a reduction to the theorem on maps on classes. No proof by a different idea is offered: every proof known to the writer checks the same condition on representatives.
 
-<!-- unit: kind=proof id=grp.order.transversal.proof-section-and-its-image of=grp.order.transversal check=none -->
+<!-- unit: kind=proof id=grp.order.transversal.proof-section-and-its-image of=grp.order.transversal check=attacked -->
 **Proof that the two formulations of a transversal agree.**
 
 *Idea.* A transversal and a right inverse of the projection carry the same information: the element of $T$ in the class $C$ is $s(C)$.
@@ -332,37 +334,37 @@ If $N$ and $M$ are normal, then $\tilde f(gN \cdot g'N) = \tilde f(gg'N) = f(gg'
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.order.eg-residues-between-moduli check=script -->
+<!-- unit: kind=example id=grp.order.eg-residues-between-moduli check=attacked,script -->
 **Example (reducing residues to a smaller modulus, and the other way).** The rule $[x]_6 \mapsto [x]_3$ is a map $\mathbb{Z}/6 \to \mathbb{Z}/3$: if $x \equiv x' \pmod 6$ then $6$ divides $x - x'$, so $3$ does. The induced map is surjective and not injective ($[0]_6$ and $[3]_6$ both go to $[0]_3$). The rule $[x]_3 \mapsto [x]_6$ is not a map $\mathbb{Z}/3 \to \mathbb{Z}/6$: $[0]_3 = [3]_3$, but $[0]_6 \ne [3]_6$. The rule $[x]_3 \mapsto [2x]_6$ is a map: if $x' = x + 3a$ then $2x' = 2x + 6a$. It is injective, with image $\lbrace [0]_6, [2]_6, [4]_6 \rbrace$, and it is a homomorphism of additive groups, because it is induced by the homomorphism $x \mapsto 2x$ of $\mathbb{Z}$. Exercise 6 settles every rule $[x]_m \mapsto [kx]_n$.
 
-<!-- unit: kind=example id=grp.order.eg-fractions-sum check=script -->
+<!-- unit: kind=example id=grp.order.eg-fractions-sum check=attacked,script -->
 **Non-example outside groups (adding the numerator and the denominator).** A fraction is a class of pairs $(a, b)$ of integers with $b \ne 0$, under $(a, b) \sim (c, d)$ when $ad = bc$. The rule $a/b \mapsto a + b$ is not a map from fractions to integers: $1/2 = 2/4$, but $1 + 2 = 3$ and $2 + 4 = 6$. On one class the rule happens to be constant: the pairs representing $-1$ are the pairs $(-k, k)$, and each gives $0$. Being constant on one class is not enough; the rule must be constant on every class.
 
-<!-- unit: kind=example id=grp.order.eg-class-functions check=script -->
+<!-- unit: kind=example id=grp.order.eg-class-functions check=attacked,script -->
 **Example (functions on cosets and on conjugacy classes).**
 
 *The determinant on the cosets of $SL_n$.* Let $F$ be a field, $G = GL_n(F)$ and $N = SL_n(F)$, the matrices of determinant $1$. If $A$ and $B$ lie in one left coset of $N$ then $B = AC$ with $\det C = 1$, so $\det B = \det A$. So $AN \mapsto \det A$ is a well-defined map from $G/N$ to the non-zero elements of $F$; it is injective, since $\det A = \det B$ gives $\det(A^{-1} B) = 1$, and surjective, since the diagonal matrix with entries $\lambda, 1, \dots, 1$ has determinant $\lambda$. It is the bijection of the canonical factorisation of $\det$. For $n = 2$ and $F$ the field with $3$ elements, $GL_2$ has $48$ elements, $SL_2$ has $24$, and the two cosets carry the determinants $1$ and $2$.
 
-*Cycle type and fixed points on conjugacy classes of $S_n$.* Conjugating a permutation relabels the points in its cycles: $\sigma (a_1\, a_2\, \dots\, a_k) \sigma^{-1} = (\sigma(a_1)\, \sigma(a_2)\, \dots\, \sigma(a_k))$, as can be read off by applying both sides to $\sigma(a_i)$. So the cycle type, and with it the number of fixed points (the number of cycles of length $1$), is constant on each conjugacy class, and each defines a map on the set of conjugacy classes. In $S_4$ there are five classes and five cycle types, so the map "cycle type" on the classes of $S_4$ is injective; that it is injective in every $S_n$ is [[grp.permutations.conjugacy-is-cycle-type]].
+*Cycle type and fixed points on conjugacy classes of $S_n$.* Conjugating a permutation relabels the points in its cycles: $\sigma (a_1\, a_2\, \dots\, a_k) \sigma^{-1} = (\sigma(a_1)\, \sigma(a_2)\, \dots\, \sigma(a_k))$, as can be read off by applying both sides to $\sigma(a_i)$, and noting that both sides fix every other point. So the cycle type, and with it the number of fixed points (the number of cycles of length $1$), is constant on each conjugacy class, and each defines a map on the set of conjugacy classes. In $S_4$ there are five classes and five cycle types, so the map "cycle type" on the classes of $S_4$ is injective; that it is injective in every $S_n$ is [[grp.permutations.conjugacy-is-cycle-type]].
 
-<!-- unit: kind=example id=grp.order.eg-order-in-quotient check=script -->
+<!-- unit: kind=example id=grp.order.eg-order-in-quotient check=attacked,script -->
 **Example (the order of a coset is defined; the order of "a representative" is not).** Let $N \trianglelefteq G$. The order of $gN$ in the group $G/N$ is a property of the coset, defined with no choice: it is the least $k \ge 1$ with $(gN)^k = N$, that is with $g^k \in N$ ([[grp.cosets.order-in-quotient]]). The order of a representative is not a function of the coset. In $G = \mathbb{Z}$ with $N = 4\mathbb{Z}$, the coset $1 + 4\mathbb{Z}$ has order $4$ in $\mathbb{Z}/4\mathbb{Z}$, while every element of it is a non-zero integer and so has infinite order; the coset $4\mathbb{Z}$ has order $1$ and contains $0$, of order $1$, and $4$, of infinite order. In $G = \mathbb{Z}/8$ with $N = \lbrace 0, 4 \rbrace$, the coset $N$ has order $1$ and contains elements of orders $1$ and $2$; the coset $2 + N = \lbrace 2, 6 \rbrace$ has order $2$, and both its elements have order $4$.
 
-<!-- unit: kind=example id=grp.order.eg-squares-mod-7-and-sign check=script -->
+<!-- unit: kind=example id=grp.order.eg-squares-mod-7-and-sign check=attacked,script -->
 **Example (canonical factorisation of squaring modulo $7$ and of the sign).** Let $U = \lbrace 1, 2, 3, 4, 5, 6 \rbrace$ be the group of units modulo $7$ and $f(x) = x^2$. The squares are $1^2 = 1$, $2^2 = 4$, $3^2 = 9 \equiv 2$, $4^2 = 16 \equiv 2$, $5^2 = 25 \equiv 4$, $6^2 = 36 \equiv 1$. So the image is $\lbrace 1, 2, 4 \rbrace$, the classes of the kernel are the fibres $\lbrace 1, 6 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 2, 5 \rbrace$, and $\beta$ sends them to $1$, $2$, $4$. Here $x^2 = y^2$ exactly when $y = x$ or $y = 7 - x$, so the kernel relation is "$y = \pm x$". Squaring is a homomorphism of $U$, with kernel the subgroup $\lbrace 1, 6 \rbrace$, and each fibre is a coset of it: $\lbrace 3, 4 \rbrace = 3 \cdot \lbrace 1, 6 \rbrace$. The count reads $6 = 2 + 2 + 2$.
 
 The sign map $S_3 \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]) has image $\lbrace 1, -1 \rbrace$ and two fibres: $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ over $1$ and the three transpositions over $-1$. The canonical factorisation is the bijection $S_3/A_3 \to \lbrace 1, -1 \rbrace$, followed by the inclusion, which here is the identity because the sign is surjective.
 
-<!-- unit: kind=example id=grp.order.eg-transversals-in-s3 check=script -->
+<!-- unit: kind=example id=grp.order.eg-transversals-in-s3 check=attacked,script -->
 **Example (the left transversals of $\lbrace e, (1\,2) \rbrace$ in $S_3$).** With $H = \lbrace e, (1\,2) \rbrace$ the left cosets are $H$, $\lbrace (1\,3), (1\,2\,3) \rbrace$ and $\lbrace (2\,3), (1\,3\,2) \rbrace$, as in the pair. A left transversal takes one element from each, so there are $2 \times 2 \times 2 = 8$ of them. One of them is $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, and it is the only one that is a subgroup: a subgroup of $S_3$ with three elements has order $3$, and $A_3$ is the only subgroup of order $3$. A transversal that is a subgroup turns the quotient set into a copy of a group sitting inside $G$; whether one exists is the question of complements ([[grp.products.complement]]).
 
-<!-- unit: kind=example id=grp.order.eg-roots-of-unity check=none -->
+<!-- unit: kind=example id=grp.order.eg-roots-of-unity check=attacked -->
 **Example (residues as roots of unity; the line wrapped round the circle).** Let $n \ge 1$. The rule $[k]_n \mapsto e^{2\pi i k/n}$ is a map from $\mathbb{Z}/n$ to the complex numbers: if $k' = k + na$ then $e^{2\pi i k'/n} = e^{2\pi i k/n} (e^{2\pi i})^a = e^{2\pi i k/n}$. It is injective, because $e^{2\pi i k/n} = e^{2\pi i k'/n}$ forces $(k - k')/n$ to be an integer, and its image is the set of $n$-th roots of unity. It turns addition into multiplication, so it is an isomorphism from $\mathbb{Z}/n$ to the group of $n$-th roots of unity. In the same way $t + \mathbb{Z} \mapsto e^{2\pi i t}$ is well defined on $\mathbb{R}/\mathbb{Z}$, injective, and onto the circle of complex numbers of absolute value $1$ ([[grp.zoo.circle]]). In both cases the canonical factorisation of the exponential map produces the isomorphism.
 
-<!-- unit: kind=example id=grp.order.eg-powers-of-two-mod-3 check=script -->
-**Non-example (exponents do not reduce with the base).** The rule $[x]_3 \mapsto [2^x]_3$ is not a map: $[1]_3 = [4]_3$, but $2^1 = 2$ and $2^4 = 16 \equiv 1 \pmod 3$. The exponent $x$ may be changed only by a multiple of the order of $2$ modulo the target modulus, which is $2$ here, not $3$. Exercise 1 asks when such a rule is a map.
+<!-- unit: kind=example id=grp.order.eg-powers-of-two-mod-3 check=attacked,script -->
+**Non-example (exponents do not reduce with the base).** The rule $[x]_3 \mapsto [2^x]_3$ is not a map: $[1]_3 = [4]_3$, but $2^1 = 2$ and $2^4 = 16 \equiv 1 \pmod 3$. (For negative $x$, read $2^x$ as a power of $2$ modulo $3$: $2$ is a unit modulo $3$, since $2 \cdot 2 = 4 \equiv 1$, so $2^x$ is defined modulo $3$ for every integer $x$.) The exponent $x$ may be changed only by a multiple of the order of $2$ modulo the target modulus, which is $2$ here, not $3$. Exercise 1(g) tests three more rules of this kind.
 
-<!-- unit: kind=false-statement id=grp.order.false-coset-product-any-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-coset-product-any-subgroup check=attacked,script -->
 **False: "for any subgroup $H$ of $G$, $(xH)(yH) = xyH$ defines an operation on the left cosets of $H$."**
 
 *Why it is tempting.* It works for every subgroup of an abelian group, and in particular in every group of order less than $6$, and the rule looks like the one that defines $\mathbb{Z}/n$.
@@ -371,7 +373,7 @@ The sign map $S_3 \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]) has ima
 
 *Where the argument fails.* "Same left coset of $H$" is compatible with multiplication on the left, always, but compatibility on the right requires $z^{-1} H z \subseteq H$ for every $z$, which is normality. The step "(c) implies (b)" of [[grp.order.well-defined-operation]] has only one of its two hypotheses.
 
-<!-- unit: kind=false-statement id=grp.order.false-left-coset-to-right-coset check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-left-coset-to-right-coset check=attacked,script -->
 **False: "$gH \mapsto Hg$ is a well-defined map from left cosets to right cosets."**
 
 *Why it is tempting.* Left and right cosets of $H$ are equal in number, and $g$ lies in both $gH$ and $Hg$, so pairing the coset $gH$ with the coset $Hg$ looks natural.
@@ -380,7 +382,7 @@ The sign map $S_3 \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]) has ima
 
 *Where the argument fails.* Replacing $g$ by $gh$ with $h \in H$ replaces $Hg$ by $Hgh$, and $Hgh = Hg$ requires $g h g^{-1} \in H$. That holds for all $g$ and $h$ exactly when $H$ is normal. The rule that works for every $H$ is $gH \mapsto Hg^{-1}$: the set of inverses of the elements of $gH$ is $Hg^{-1}$, so the rule is defined from the set and not from a name, and it is a bijection ([[grp.cosets.left-right-bijection]]).
 
-<!-- unit: kind=false-statement id=grp.order.false-residues-any-moduli check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-residues-any-moduli check=attacked,script -->
 **False: "$[x]_m \mapsto [x]_n$ defines a map $\mathbb{Z}/m \to \mathbb{Z}/n$ for all $m$ and $n$."**
 
 *Why it is tempting.* The rule does nothing to $x$.
@@ -389,7 +391,7 @@ The sign map $S_3 \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]) has ima
 
 *Where the argument fails.* The rule is a map exactly when $m \mid x - x'$ implies $n \mid x - x'$, that is when $n$ divides $m$ (take $x = m$, $x' = 0$ for one direction). Doing nothing to the representative does not make the rule constant on classes.
 
-<!-- unit: kind=false-statement id=grp.order.false-well-defined-so-injective check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-well-defined-so-injective check=attacked,script -->
 **False: "a rule on classes that is well defined gives an injective map."**
 
 *Why it is tempting.* Both conditions compare $[x] = [y]$ with $f(x) = f(y)$, and it is easy to check the wrong direction and believe both have been checked.
@@ -398,16 +400,16 @@ The sign map $S_3 \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]) has ima
 
 *Where the argument fails.* Well-definedness is the implication from $x \sim y$ to $f(x) = f(y)$. Injectivity of the induced map is the converse implication, from $f(x) = f(y)$ to $x \sim y$ (statement 3 of [[grp.order.well-defined-map]]).
 
-<!-- unit: kind=false-statement id=grp.order.false-order-of-a-coset check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-order-of-a-coset check=attacked,script -->
 **False: "$gH \mapsto |g|$ is a function on the cosets of $H$."**
 
 *Why it is tempting.* For normal $H$ the coset $gH$ has an order in $G/H$, and that order is a function of the coset.
 
 *Witness.* $G = H = C_2$: the single coset $H$ contains the identity, of order $1$, and the other element, of order $2$. A witness in which the coset is a proper one: in $\mathbb{Z}/4$, the coset $\lbrace 0, 2 \rbrace$ of the subgroup $\lbrace 0, 2 \rbrace$ contains elements of orders $1$ and $2$.
 
-*Where the argument fails.* Nothing makes $|g| = |gh|$ for $h \in H$. What is defined is the least $k \ge 1$ with $g^k \in H$, and for normal $H$ that is the order of $gH$ in $G/H$ (see the example on orders in quotients).
+*Where the argument fails.* Nothing makes $|g| = |gh|$ for $h \in H$. For normal $H$, what is defined is the least $k \ge 1$ with $g^k \in H$, which is the order of $gH$ in $G/H$ (see the example on orders in quotients). For $H$ not normal even this depends on the representative: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, the coset $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ gives $k = 2$ for $(1\,3)$, since $(1\,3)^2 = e$, and $k = 3$ for $(1\,2\,3)$, since $(1\,2\,3)$ and $(1\,2\,3)^2 = (1\,3\,2)$ lie outside $H$ and $(1\,2\,3)^3 = e$.
 
-<!-- unit: kind=false-statement id=grp.order.false-one-sided-compatibility check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-one-sided-compatibility check=attacked,script -->
 **False: "an equivalence relation on a group compatible with multiplication on the left is compatible on the right."** (The hypothesis of compatibility on both sides in [[grp.order.well-defined-operation]] (c), with one side dropped.)
 
 *Why it is tempting.* In abelian groups the two coincide, and the classes of a relation compatible on the left are cosets of a subgroup, which look symmetric.
@@ -418,7 +420,7 @@ The sign map $S_3 \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]) has ima
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each rule, decide whether it defines a map. Where it does not, give two representatives of one class with different images.
 
 (a) $[x]_4 \mapsto [3x]_{12}$, from $\mathbb{Z}/4$ to $\mathbb{Z}/12$.
@@ -444,13 +446,15 @@ In each case write a second representative of $[x]_m$ as $x' = x + ma$ with $a$ 
 (f) $4x' - 4x = 32a$, a multiple of $6$ only when $a$ is a multiple of $3$.
 (g) $2$ is a unit modulo $7$ and modulo $5$, so $2^x$ makes sense modulo those numbers for every integer $x$, negative ones included, and $2^{x'} = 2^x \cdot (2^m)^a$. The image does not change for every $a$ exactly when $2^m \equiv 1$ modulo the target. Now $2^3 = 8 \equiv 1 \pmod 7$ and $2^4 = 16 \equiv 1 \pmod 5$, but $2^3 = 8 \equiv 3 \pmod 5$.
 
+**Marking.** The yes/no verdicts are fixed. For a "no", any two representatives of one class with different images are accepted; the pairs above are one choice among many.
+
 **Techniques.** [[tech.check-well-definedness]].
 
-**Where else.** The same check, for the rule $[x]_m \mapsto [kx]_n$ in general, is Exercise 6. Part (g) is the question of when $g^x$ depends only on $x$ modulo $m$, which is when the order of $g$ divides $m$ ([[grp.foundations.order-of-element]]); the same check shows that the sign of a permutation is well defined ([[grp.permutations.sign]]).
+**Where else.** The same check, for the rule $[x]_m \mapsto [kx]_n$ in general, is Exercise 6. Part (g) is the question of when $g^x$ depends only on $x$ modulo $m$, which is when the order of $g$ divides $m$ ([[grp.foundations.order-of-element]]). In the same way $(-1)^m$ depends only on $m$ modulo $2$, the order of $-1$; that the parity of $m$ is the same for every factorisation of a permutation into $m$ transpositions is a separate check, made in [[grp.permutations.sign]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.02 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.02 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 2.** Fractions are classes of pairs $(a, b)$ of integers with $b \ne 0$, where $(a, b) \sim (c, d)$ when $ad = bc$, and $a/b$ is the class of $(a, b)$. True or false: each rule defines a map? Give a proof or two names of one fraction with different images.
 
 (a) $a/b \mapsto a$, to the integers.
@@ -478,13 +482,15 @@ Throughout, suppose $(a, b) \sim (c, d)$, that is $ad = bc$.
 
 So the rule in (c), adding $1$, and the rule in (e), squaring, respect the relation, while (a) and (d) read off something from the name that the relation does not see.
 
+**Marking.** The true/false verdicts are fixed. For a "false", any two names of one fraction with different images are accepted.
+
 **Techniques.** [[tech.check-well-definedness]].
 
 **Where else.** Fractions are the quotient set by which the rational numbers are built from the integers; the same check makes addition and multiplication of fractions well defined, as in [[grp.order.well-defined-operation]]. The non-example [[grp.order.eg-fractions-sum]] is part (a) in another form.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** Write $\mathbb{Z}/8$ as the set with elements $0, 1, \dots, 7$, with addition and multiplication modulo $8$.
 
 (a) For $f(x) = x^2$ on $\mathbb{Z}/8$, find the image, the classes of the kernel of $f$, and the bijection $\beta$ of the canonical factorisation.
@@ -508,8 +514,8 @@ So the rule in (c), adding $1$, and the rule in (e), squaring, respect the relat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.04 form=fill-step marking=rule level=1 check=none -->
-**Exercise 4.** Supply the missing expression in this proof that compatibility on each side gives compatibility.
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.04 form=fill-step marking=rule level=1 check=attacked -->
+**Exercise 4.** Fill in the two blanks in this proof that compatibility on each side gives compatibility.
 
 > Let $\sim$ be compatible with the operation on the left and on the right, and let $x \sim x'$ and $y \sim y'$. Multiplying $x \sim x'$ on the right by $y$ gives $xy \sim \underline{\qquad}$. Multiplying $y \sim y'$ on the left by $x'$ gives $\underline{\qquad} \sim x'y'$. By transitivity, $xy \sim x'y'$.
 
@@ -522,11 +528,11 @@ The first step multiplies the two sides of $x \sim x'$ on the right by the same 
 
 **Techniques.** None from the registry. The step changes one factor of a product at a time and joins the two steps by transitivity, a move proposed for the registry in the section on techniques below.
 
-**Where else.** The same middle term appears in [[grp.order.well-defined-operation.proof-change-one-argument-at-a-time]], in the proof that a product of two normal subgroups is normal, and in the proof that the product of two convergent sequences converges, where $x_n y_n - xy$ is split through $x y_n$.
+**Where else.** The same middle term appears in [[grp.order.well-defined-operation.proof-change-one-argument-at-a-time]], in the proof that congruence modulo $n$ respects addition, where $a + b \equiv a' + b'$ is reached through $a' + b$, and in the proof that the product of two convergent sequences converges, where $x_n y_n - xy$ is split through $x y_n$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.05 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.05 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 5.** True or false: each function is constant on the conjugacy classes of the group named, and so defines a map on its set of conjugacy classes? Give a reason or a witness.
 
 (a) The order $|x|$, on any group.
@@ -553,13 +559,15 @@ The first step multiplies the two sides of $x \sim x'$ on the right by the same 
 
 (f) Let $A$ be the diagonal matrix with entries $1, 2$ and $P$ the matrix that swaps the two coordinates, with rows $(0, 1)$ and $(1, 0)$. Then $P^{-1} = P$, and $P A P^{-1}$ is the diagonal matrix with entries $2, 1$. The top-left entries are $1$ and $2$.
 
+**Marking.** The true/false verdicts are fixed. For (f), any conjugate pair with different top-left entries is accepted.
+
 **Techniques.** [[tech.check-well-definedness]].
 
 **Where else.** Part (b) is half of [[grp.permutations.conjugacy-is-cycle-type]]; the other half says the induced map on the classes of $S_n$ is injective. Functions constant on conjugacy classes are the class functions of representation theory, of which the trace of a representation, (d), is the first example. Part (f) is the usual way a coordinate-dependent quantity fails to be an invariant.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $m, n \ge 1$ and let $k$ be an integer.
 
 (a) Prove that $[x]_m \mapsto [kx]_n$ is a map $\mathbb{Z}/m \to \mathbb{Z}/n$ if and only if $n$ divides $km$.
@@ -583,7 +591,7 @@ Conversely, each map of (a) is a homomorphism, because it is induced by the homo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.07 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.07 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 7.** Let $H$ and $K$ be subgroups of a group $G$, and let $x \in G$. Each rule below is given on the left cosets of $H$. True or false: the rule is well defined for every choice of $G$, $H$, $K$ and $x$? Where it is not, give the exact condition under which it is.
 
 (a) $gH \mapsto Hg$, to the right cosets of $H$.
@@ -621,7 +629,7 @@ The names of the coset $gH$ are the elements $gh$ with $h \in H$. So a rule $gH 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.08 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 8.** The following argument claims that $[x]_3 \mapsto [x]_6$ is a homomorphism of additive groups $\mathbb{Z}/3 \to \mathbb{Z}/6$. Exactly one step is wrong. Which, and why?
 
 > Let $f([x]_3) = [x]_6$ for every integer $x$.
@@ -644,7 +652,7 @@ Step (1) shows that the rule is total: it gives at least one value at every clas
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.09 form=find-flaw marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.09 form=find-flaw marking=rule level=3 check=attacked -->
 **Exercise 9.** Let $N \trianglelefteq G$ and let $\varphi : G \to K$ be a homomorphism. The following argument claims that there is always a homomorphism $\psi : G/N \to K$ with $\psi(gN) = \varphi(c)$ for some $c \in gN$. Exactly one step is wrong. Which, and why? Give an example in which the conclusion fails.
 
 > (1) For each coset $C$ of $N$ choose an element $c_C \in C$.
@@ -661,7 +669,7 @@ Step (1) shows that the rule is total: it gives at least one value at every clas
 
 By (2), $\psi(CD)$ is $\varphi$ of the element chosen in $CD$, which is $c_{CD}$. Step (4) shows that $c_C c_D$ lies in $CD$, but it need not be the chosen element, and $\varphi(c_{CD}) = \varphi(c_C c_D)$ holds only if $\varphi$ takes the same value at any two elements of $CD$. That is the condition $N \subseteq \ker \varphi$, which was never assumed. Steps (1) to (3) are correct: a choice of one element in each coset does make $\psi$ a map; the trouble is that the argument then never returns to the choice.
 
-*Example.* $G = K = \mathbb{Z}$, $N = 2\mathbb{Z}$, $\varphi$ the identity, and the chosen elements $0 \in 2\mathbb{Z}$ and $1 \in 1 + 2\mathbb{Z}$. Then $\psi((1 + 2\mathbb{Z}) + (1 + 2\mathbb{Z})) = \psi(2\mathbb{Z}) = 0$, while $\psi(1 + 2\mathbb{Z}) + \psi(1 + 2\mathbb{Z}) = 2$. (No homomorphism $\mathbb{Z}/2 \to \mathbb{Z}$ other than the zero map exists at all, because $\mathbb{Z}$ has no element of order $2$.)
+*Example.* $G = K = \mathbb{Z}$, $N = 2\mathbb{Z}$, $\varphi$ the identity, and the chosen elements $0 \in 2\mathbb{Z}$ and $1 \in 1 + 2\mathbb{Z}$. Then $\psi((1 + 2\mathbb{Z}) + (1 + 2\mathbb{Z})) = \psi(2\mathbb{Z}) = 0$, while $\psi(1 + 2\mathbb{Z}) + \psi(1 + 2\mathbb{Z}) = 2$. This shows that the constructed $\psi$ fails; no other $\psi$ does better. A homomorphism $\mathbb{Z}/2 \to \mathbb{Z}$ sends $1 + 2\mathbb{Z}$ to an element $u$ with $u + u = 0$, so $u = 0$, because $\mathbb{Z}$ has no element of order $2$; the zero map is the only one. It sends $1 + 2\mathbb{Z}$ to $0$, which is not $\varphi(c) = c$ for any odd $c$. So no $\psi$ as claimed exists.
 
 When $N \subseteq \ker \varphi$ the map $\psi$ does not depend on the choice, and the argument becomes correct: step (5) then holds because $\varphi$ is constant on $CD$.
 
@@ -671,13 +679,13 @@ When $N \subseteq \ker \varphi$ the map $\psi$ does not depend on the choice, an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.10 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.10 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 10.** Let $N \trianglelefteq G$. The lines below, put in the right order, prove that $(xN)(yN) = xyN$ defines a product of left cosets of $N$. Two lines do not belong: one assumes what is to be proved, and one is false. Give the order and name the two lines.
 
 - **A.** Suppose $xN = x'N$ and $yN = y'N$.
 - **B.** Since the product of the cosets $xN$ and $yN$ is $xyN$, and that of $x'N$ and $y'N$ is $x'y'N$, the two products are equal.
 - **C.** So $x'y' = xnym = xy(y^{-1}ny)m$.
-- **D.** Since $N$ is normal, $y^{-1}ny \in N$, and so $(y^{-1}ny)m \in N$.
+- **D.** The factor $y^{-1}ny$ in this product lies in $N$, because $N$ is normal, and so $(y^{-1}ny)m \in N$.
 - **E.** Then $x' = xn$ and $y' = ym$ for some $n, m \in N$.
 - **F.** Since $N$ is normal, $ny = yn$.
 - **G.** Hence $x'y' \in xyN$, and so $x'y'N = xyN$.
@@ -687,7 +695,7 @@ When $N \subseteq \ker \varphi$ the map $\psi$ does not depend on the choice, an
 
 **Answer.** A, E, C, D, G. Line B assumes the conclusion; line F is false.
 
-A states the hypothesis. E rewrites it as memberships ([[grp.cosets.coset]]), and introduces $n$ and $m$, which C uses. C inserts $yy^{-1}$ to move $n$ past $y$; D says why the new factor lies in $N$, and needs the element $y^{-1}ny$ that C produced. G concludes, using that two left cosets sharing an element are equal.
+A states the hypothesis. E rewrites it as memberships ([[grp.cosets.coset]]), and introduces $n$ and $m$, which C uses. C inserts $yy^{-1}$ to move $n$ past $y$; D refers to "this product", the product that C wrote down, so it must come directly after C, and it says why the new factor lies in $N$. G concludes, using the product of C and the membership of D, and that two left cosets sharing an element are equal. A must come first, E needs A, C needs $n$ and $m$ from E, D needs C, and G needs C and D; so the order is forced.
 
 Line B uses the product of cosets as though it were already defined, which is what is being proved: it is circular. Line F is false in general: normality says $yN = Ny$ as sets, not that each element of $N$ commutes with $y$. In $S_3$ with $N = A_3$, $n = (1\,2\,3)$ and $y = (1\,2)$: $ny = (1\,3)$ and $yn = (2\,3)$.
 
@@ -697,7 +705,7 @@ Line B uses the product of cosets as though it were already defined, which is wh
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** In $D_4$, the symmetries of a square with corners $1, 2, 3, 4$ in order round it, let $r = (1\,2\,3\,4)$ and $s = (2\,4)$, and let $H = \lbrace e, s \rbrace$.
 
 (a) List the left cosets and the right cosets of $H$.
@@ -718,7 +726,7 @@ Line B uses the product of cosets as though it were already defined, which is wh
 
 (d) $\lbrace e, rs, r^2, r^3 \rbrace$ takes one element from each left coset, but it contains both elements $r^3$ and $rs$ of the right coset $\lbrace r^3, rs \rbrace$.
 
-A subgroup $T$ that is a left transversal is also a right transversal: the right cosets $Ht$, $t \in T$, are distinct because $t' t^{-1} \in H \cap T = \lbrace e \rbrace$ forces $t = t'$, and there are as many of them as there are right cosets. Both answers to (c) are therefore right transversals too.
+A subgroup $T$ that is a left transversal is also a right transversal, whatever the index. Every element of $G$ lies in some $tH$ with $t \in T$, so $G = TH$; taking inverses, $G = G^{-1} = H^{-1}T^{-1} = HT$, so every right coset is $Ht$ for some $t \in T$. And $T$ meets $H$ only in $e$, so $Ht = Ht'$, that is $t' t^{-1} \in H \cap T$, forces $t = t'$. So $T$ meets every right coset in exactly one element. Both answers to (c) are therefore right transversals too.
 
 **Techniques.** [[tech.count-by-successive-choices]].
 
@@ -726,7 +734,7 @@ A subgroup $T$ that is a left transversal is also a right transversal: the right
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.12 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.12 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 12.** (a) Find a group $G$, a normal subgroup $N$ and a well-defined map $G/N \to G/N$, given by a rule on representatives, that is not a homomorphism.
 (b) Find a group $G$ and subgroups $H$, $K$ for which $gH \mapsto gK$ is well defined and not injective. Then show that, whenever it is well defined, it is injective exactly when $H = K$.
 
@@ -743,15 +751,15 @@ In general (Exercise 7(c)) the rule is well defined exactly when $H \subseteq K$
 
 **Techniques.** [[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].
 
-**Where else.** The map $G/H \to G/K$ for $H \subseteq K$ has fibres of size $[K : H]$, which is [[grp.cosets.index-multiplicative]] seen as a canonical factorisation. Part (a) is a well-defined map that fails to be a homomorphism, the opposite of [[grp.order.false-well-defined-so-injective]], where well-definedness was mistaken for injectivity.
+**Where else.** The map $G/H \to G/K$ for $H \subseteq K$ has fibres of size $[K : H]$, which is [[grp.cosets.index-multiplicative]] seen as a canonical factorisation. Part (a) is a well-defined map that fails to be a homomorphism, a companion to [[grp.order.false-well-defined-so-injective]], where well-definedness was mistaken for injectivity.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Let $G$ be a group. Call an equivalence relation $\sim$ on $G$ *left compatible* if $x \sim y$ implies $zx \sim zy$ for every $z \in G$.
 
 (a) Show that for every subgroup $H$ of $G$, the relation "$x^{-1}y \in H$" is left compatible.
-(b) Show that every left compatible equivalence relation is of this form, for exactly one subgroup $H$, namely the class of $e$.
+(b) Show that every left compatible equivalence relation is of this form, for exactly one subgroup $H$.
 (c) Deduce that a left compatible relation is also compatible on the right exactly when that subgroup is normal.
 
 <details>
@@ -771,17 +779,19 @@ So the left compatible equivalence relations on $G$ are in bijection with the su
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $H$ and $K$ be subgroups of a group $G$.
 
-(a) Show that $g(H \cap K) \mapsto (gH, gK)$ is a well-defined injective map from the left cosets of $H \cap K$ to the product of the set of left cosets of $H$ and the set of left cosets of $K$. Deduce that if $[G : H]$ and $[G : K]$ are finite then $[G : H \cap K] \le [G : H][G : K]$.
+(a) Show that if $[G : H]$ and $[G : K]$ are finite then $[G : H \cap K]$ is finite and $[G : H \cap K] \le [G : H][G : K]$.
 (b) Show that if moreover $[G : H]$ and $[G : K]$ are coprime, then $[G : H \cap K] = [G : H][G : K]$.
 (c) Let $N \le M$ be normal subgroups of $G$. Show that $gN \mapsto gM$ is a surjective homomorphism $G/N \to G/M$, and find its kernel.
 
 <details>
 <summary>Solution</summary>
 
-(a) *Well defined.* By [[grp.order.map-between-quotients]], applied twice to the identity map of $G$: $g(H \cap K) \mapsto gH$ is well defined because $H \cap K \subseteq H$, and $g(H \cap K) \mapsto gK$ because $H \cap K \subseteq K$. So the pair is well defined.
+(a) Send the left coset $g(H \cap K)$ to the pair $(gH, gK)$, an element of the product of the set of left cosets of $H$ and the set of left cosets of $K$. We show that this rule is a well-defined injective map.
+
+*Well defined.* By [[grp.order.map-between-quotients]], applied twice to the identity map of $G$: $g(H \cap K) \mapsto gH$ is well defined because $H \cap K \subseteq H$, and $g(H \cap K) \mapsto gK$ because $H \cap K \subseteq K$. So the pair is well defined.
 
 *Injective.* If $gH = g'H$ and $gK = g'K$ then $g^{-1}g' \in H$ and $g^{-1}g' \in K$, so $g^{-1}g' \in H \cap K$ and $g(H \cap K) = g'(H \cap K)$.
 
@@ -799,7 +809,7 @@ By the first isomorphism theorem, (c) gives $(G/N)/(M/N) \cong G/M$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $\sim$ be an equivalence relation on $X$ with projection $\pi$. Say that a map $q : X \to Q$ that is constant on classes has the *universal property* if for every set $Y$ and every map $f : X \to Y$ constant on classes there is exactly one map $g : Q \to Y$ with $g \circ q = f$.
 
 (a) Show that a surjection $q : X \to Q$ whose kernel is exactly $\sim$ has the universal property, and that there is exactly one bijection $\varphi : X/{\sim} \to Q$ with $\varphi \circ \pi = q$.
@@ -822,7 +832,7 @@ So the quotient set is determined, up to one bijection compatible with the proje
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.16 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.16 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 16.** True or false? Give a proof or a witness.
 
 (a) Let $\sim$, $\approx$, $\equiv$ be equivalence relations on $X$, $Y$, $Z$, and let $f : X \to Y$ and $g : Y \to Z$ be maps that induce maps $\tilde f : X/{\sim} \to Y/{\approx}$ and $\tilde g : Y/{\approx} \to Z/{\equiv}$. Then $g \circ f$ induces a map $X/{\sim} \to Z/{\equiv}$, and it equals $\tilde g \circ \tilde f$.
@@ -846,7 +856,7 @@ So the quotient set is determined, up to one bijection compatible with the proje
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.17 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.17 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Let $k$ be an integer.
 
 (a) Let $N \trianglelefteq G$. Is $gN \mapsto g^k N$ always a well-defined map on $G/N$?
@@ -880,7 +890,7 @@ In each row the two cosets differ.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.18 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.18 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 18.** Let $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, and give $\mathbb{N}/4$ the classes of congruence modulo $4$. True or false: each operation on $\mathbb{N}$ defines an operation on $\mathbb{N}/4$ by the rule on representatives?
 
 (a) $(x, y) \mapsto xy$.
@@ -904,13 +914,15 @@ In each row the two cosets differ.
 
 (e) The exponent cannot be changed: $0 \equiv 4$, but $2^0 = 1$ and $2^4 = 16 \equiv 0$. So the rule is compatible in the first argument and not in the second.
 
+**Marking.** Only the true/false verdicts are asked for and marked; the witnesses above are one choice among many.
+
 **Techniques.** [[tech.check-well-definedness]].
 
 **Where else.** The same checks make $\mathbb{Z}/n$ a ring ([[grp.foundations.integers-mod-n]]); part (e) is [[grp.order.eg-powers-of-two-mod-3]] with another modulus, and Exercise 1(g) finds when the exponent can be reduced.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.19 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.19 form=explore marking=judged level=4 check=attacked -->
 **Exercise 19.** Let $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$ under addition, a monoid that is not a group. A *congruence* on it is an equivalence relation $\sim$ with $x \sim y$ implying $x + a \sim y + a$ for every $a \in \mathbb{N}$.
 
 (a) For $i \ge 0$ and $p \ge 1$ let $x \sim_{i,p} y$ when $x = y$, or when $x \ge i$, $y \ge i$ and $x \equiv y \pmod p$. Show that $\sim_{i,p}$ is a congruence with $i + p$ classes.
@@ -933,7 +945,9 @@ In each row the two cosets differ.
 
 Steps 2 and 3 say that $\sim$ is $\sim_{i,p}$.
 
-(c) Two classes: $i + p = 2$, so $(i, p) = (0, 2)$, giving the even and the odd numbers, or $(1, 1)$, giving $\lbrace 0 \rbrace$ and the positive numbers. Three classes: $(0, 3)$, the residues modulo $3$; $(1, 2)$, giving $\lbrace 0 \rbrace$, the positive odd numbers and the positive even numbers; and $(2, 1)$, giving $\lbrace 0 \rbrace$, $\lbrace 1 \rbrace$ and the numbers from $2$ on.
+*Different pairs give different congruences.* The pair $(i, p)$ can be read off from the relation $\sim_{i,p}$: in it each number below $i$ is related only to itself and $i \sim_{i,p} i + p$, so $i$ is the least number related to another; and $i \sim_{i,p} i + q$ exactly when $p \mid q$, so $p$ is the least $q \ge 1$ with $i \sim_{i,p} i + q$. So $(i, p) \ne (i', p')$ gives $\sim_{i,p} \ne \sim_{i',p'}$. Equality is none of them, since in each $\sim_{i,p}$ the number $i$ is related to $i + p$; and equality has infinitely many classes.
+
+(c) By (a) and (b), and since different pairs give different congruences, the congruences with finitely many classes are the $\sim_{i,p}$, one for each pair, with $i + p$ classes. Two classes: $i + p = 2$, so $(i, p) = (0, 2)$, giving the even and the odd numbers, or $(1, 1)$, giving $\lbrace 0 \rbrace$ and the positive numbers. Three classes: $(0, 3)$, the residues modulo $3$; $(1, 2)$, giving $\lbrace 0 \rbrace$, the positive odd numbers and the positive even numbers; and $(2, 1)$, giving $\lbrace 0 \rbrace$, $\lbrace 1 \rbrace$ and the numbers from $2$ on.
 
 (d) On a group a congruence is determined by the class of the identity ([[grp.order.congruence-on-group]]), and its classes all have the same size. On $\mathbb{N}$ neither holds: $\sim_{1,1}$, $\sim_{1,2}$ and equality all have class of $0$ equal to $\lbrace 0 \rbrace$, and $\sim_{1,1}$ has one class of size $1$ and one infinite class. The proof for groups multiplies by $x^{-1}$; here Step 3 has to reach $i$ from $x$ by adding, which is why it goes round by $x + a$.
 
@@ -945,7 +959,7 @@ Steps 2 and 3 say that $\sim$ is $\sim_{i,p}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.well-defined-map.20 form=explore marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.well-defined-map.20 form=explore marking=judged level=2 check=attacked -->
 **Exercise 20.** Each of the following definitions makes a choice. For each, say what is chosen, say what must be shown to be independent of the choice, and say whether the quantity can be defined without making the choice at all.
 
 (a) The dimension of a finite-dimensional vector space, as the number of vectors in a basis.
@@ -992,7 +1006,7 @@ In each case the definition is a function $q$ on a set $C$ of admissible choices
 
 **Two moves not in the registry**, both planned for this lesson and proposed for the registry (they are named here in plain text, since they have no registered id yet).
 
-- *Change one argument at a time* (proposed id `tech.change-one-argument-at-a-time`): to show that a function of several arguments respects a relation, change one argument and keep the others fixed, then join the steps by transitivity. Used in [[grp.order.well-defined-operation.proof-change-one-argument-at-a-time]] and in Exercise 4, and implicitly in Exercise 17(a), where $x^k \sim x'^k$ is reached one factor at a time. Where else: the proof that a product of two normal subgroups is normal; the proof that the limit of a product is the product of the limits.
+- *Change one argument at a time* (proposed id `tech.change-one-argument-at-a-time`): to show that a function of several arguments respects a relation, change one argument and keep the others fixed, then join the steps by transitivity. Used in [[grp.order.well-defined-operation.proof-change-one-argument-at-a-time]] and in Exercise 4, and implicitly in Exercise 17(a), where $x^k \sim x'^k$ is reached one factor at a time. Where else: the proof that congruence modulo $n$ respects addition, through $a' + b$; the proof that the limit of a product is the product of the limits, through $x y_n$.
 - *Define without choosing* (proposed id `tech.define-without-choosing`): define an object from the class itself, or define the map in the direction in which its input is a single element, so that no representative is chosen and nothing has to be checked. Used in [[grp.order.well-defined-map.proof-graph-is-single-valued]], in [[grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre]], in [[grp.order.congruence-on-group.proof-set-product-of-cosets]], in the corrected rule $gH \mapsto Hg^{-1}$ of [[grp.order.false-left-coset-to-right-coset]], and in Exercise 20. Where else: the sign of a permutation through inversions ([[grp.permutations.sign]]); the rank of a free abelian group through $A/2A$ ([[grp.abelian.rank-well-defined]]).
 
 Exercises 4 and 16 use no registered technique; each says so in its solution, with what it uses in its place.
@@ -1008,10 +1022,32 @@ Exercises 4 and 16 use no registered technique; each says so in its solution, wi
 
 ## Check record
 
-**Attack.** No attack has run. No unit is marked `attacked`, and none is disputed.
+**Attack.** One attack, on 4 December 2026, by a second agent given only the text. It re-derived the proofs and solutions, recomputed the concrete claims with its own script, and raised 17 objections: 1 error, 3 gaps, 7 unclear, 6 nits. Every unit of the lesson was examined: the units named below, and all the others, which the attacker listed as examined and found sound. So every unit is marked `attacked`. The writer checked each objection's mathematics before acting on it, and accepted all 17. None is open and no unit is disputed.
 
-**Script.** `checks/well_defined_map.py` (plain Python, about six seconds) asserts every concrete claim of the units marked `script`: the pair (adding residues modulo $6$ for all representatives in a range, and the cosets and products in $S_3$); the examples on residues between moduli, on fractions, on the determinant on $GL_2(\mathbb{F}_3)/SL_2(\mathbb{F}_3)$ and cycle types on $S_4$, on orders in quotients, on squares modulo $7$ and the sign on $S_3$, on the transversals of $\lbrace e, (1\,2) \rbrace$ in $S_3$, and on powers of $2$ modulo $3$; the witnesses of all six false statements, including a search of all group tables of orders $1$ to $5$, which are all commutative, and the bijection $gH \mapsto Hg^{-1}$ for every subgroup of $S_3$, $D_4$ and $S_4$; and the answers to Exercises 1, 3, 8, 9, 10, 11, 12 and 17 (for 17, every $k$ from $-6$ to $12$ in $S_3$, the table, the homomorphism witnesses, and $S_3 \times C_5$ for $k$ from $0$ to $30$).
+1. **[[grp.order.false-order-of-a-coset]]** (error). "Where the argument fails" said that the least $k \ge 1$ with $g^k \in H$ is defined for every $H$. It is not a function of the coset when $H$ is not normal: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, $(1\,3)$ gives $2$ and $(1\,2\,3)$ gives $3$, and the two lie in one coset. Checked and confirmed. *Fixed:* the sentence now says the number is defined for normal $H$, and gives this witness for $H$ not normal. The script asserts the witness.
+2. **[[x.grp.order.well-defined-map.09]]** (gap). The example showed that the constructed $\psi$ fails, not that no $\psi$ exists. *Fixed:* the solution now shows that the zero map is the only homomorphism $\mathbb{Z}/2 \to \mathbb{Z}$ and that it sends $1 + 2\mathbb{Z}$ to $0$, which is $\varphi(c)$ for no odd $c$.
+3. **[[grp.order.congruence-on-group.proof-set-product-of-cosets]]** (gap). Part 2 did not show that the class of $e$ is $N$, and the proof did not prove the bijection or the identification with $G/N$. *Fixed:* part 2 now ends with the class of $e$, and a closing paragraph proves the bijection and identifies the operation with the set product of cosets, the product of $G/N$.
+4. **[[x.grp.order.well-defined-map.19]]** (gap). Counting congruences by pairs $(i, p)$ in (c) needs different pairs to give different relations. *Fixed:* (b) now shows how $(i, p)$ is read off from $\sim_{i,p}$, and that equality is none of them; (c) cites this. The script now asserts, on its truncation, that the sixteen relations with $i \le 3$, $p \le 4$ are distinct.
+5. **[[x.grp.order.well-defined-map.10]]** (unclear). The order A, E, D, C, G was also valid, because line D did not depend on line C. Checked and confirmed: D introduced $y^{-1}ny$ for itself. *Fixed:* D now begins "The factor $y^{-1}ny$ in this product", which refers to the product of C, so D must follow C and the order A, E, C, D, G is forced. The solution now gives the dependencies that force it.
+6. **[[grp.order.well-defined-map.proof-compose-with-a-section]]**, comparison paragraph (unclear). It said that Proof A generalises where Proof B does not, because a section need not be a homomorphism. That is misleading: $f \circ s$ is $\bar f$ for every section, and the one-line check that $\bar f$ is a homomorphism is the same for both proofs. *Fixed:* the sentence is replaced by that check, with the remark that the section need not be a homomorphism and $\bar f$ does not need it to be.
+7. **[[x.grp.order.well-defined-map.04]]**, Where else, and the proposed technique "change one argument at a time" in the section on techniques (unclear). The proof that a product of two normal subgroups is normal distributes conjugation and has no middle term. *Fixed:* in both places that instance is replaced by congruence modulo $n$ respecting addition, through $a' + b$. The instance in `proposals.yaml` is not affected (it does not list that proof).
+8. **[[x.grp.order.well-defined-map.01]]**, Where else (unclear). Reducing an exponent modulo an order is not the check that makes the sign well defined. *Fixed:* the clause now says that $(-1)^m$ depends only on $m$ modulo $2$, and that the independence of the parity from the factorisation is a separate check, in [[grp.permutations.sign]].
+9. **[[grp.order.eg-powers-of-two-mod-3]]** (unclear). $2^x$ for negative $x$ was not explained, and "Exercise 1 asks when such a rule is a map" overstated. *Fixed:* a parenthesis says that $2$ is a unit modulo $3$, so $2^x$ is read modulo $3$; the last sentence now says that Exercise 1(g) tests three more rules of this kind. The script asserts $2 \cdot 2 \equiv 1 \pmod 3$.
+10. **[[x.grp.order.well-defined-map.14]]** and **[[x.grp.order.well-defined-map.13]]** (unclear). The statements cued the method: 14(a) gave the map $g(H \cap K) \mapsto (gH, gK)$, and 13(b) gave the answer "namely the class of $e$". *Fixed:* 14(a) now asks only for the bound on the index, and the map is introduced in the solution; 13(b) no longer names the subgroup.
+11. **Check record** (unclear). It said the script asserts the answers to Exercises 8, 9 and 10, whose rule-marked answers are a step and an order, which no script asserts; objection 5 shows the order was in fact not unique. *Fixed:* the script paragraph below now says that for Exercises 8, 9 and 10 the script checks the witnesses only. Those three exercises no longer carry the mark `script`, and the script prints "witnesses only" for them.
+12. **[[x.grp.order.well-defined-map.11]]** (nit). The closing argument that a subgroup left transversal is a right transversal counted cosets, which works only for finite index. *Fixed:* the argument now shows $G = TH = HT$ and that $T$ meets each right coset once, for any index.
+13. **[[x.grp.order.well-defined-map.12]]**, Where else (nit). Part (a) is a parallel confusion to [[grp.order.false-well-defined-so-injective]], not its opposite. *Fixed:* "a companion to".
+14. **[[x.grp.order.well-defined-map.04]]** (nit). "Supply the missing expression" for two blanks. *Fixed:* "Fill in the two blanks".
+15. **[[grp.order.eg-class-functions]]** (nit). The check of the conjugation formula left out the points not of the form $\sigma(a_i)$. *Fixed:* the sentence now says both sides fix every other point.
+16. **[[grp.order.well-defined-operation]]** (nit). "has inverses" was listed as though it did not presuppose an identity. *Fixed:* the sentence now treats associativity and commutativity, then the identity, then inverses given that identity.
+17. **[[x.grp.order.well-defined-map.01]]**, **[[x.grp.order.well-defined-map.02]]**, **[[x.grp.order.well-defined-map.05]]**, **[[x.grp.order.well-defined-map.18]]** (nit). The witnesses asked for are not unique, so a rule cannot mark them as given. *Fixed:* each solution now has a line **Marking.** saying that the verdicts are fixed and any valid witness is accepted; Exercise 18 asks only for the verdicts, and its line says so.
 
-It also asserts instances only, which do not earn the mark `script`: the theorem on congruences on a group for $S_3$ and $D_4$ (the script lists all $203$ and all $4140$ equivalence relations, and finds that the left compatible ones are exactly the six and ten relations "same left coset of $H$", and those compatible on both sides exactly the ones with $H$ normal; this is also Exercise 13 for those groups); the example on roots of unity for $n = 6$; Exercise 2 on fractions with small numerators and denominators; Exercise 5 on $S_4$ and the one matrix witness; Exercise 6 for $m, n \le 15$, and the count of homomorphisms for $m, n \le 6$ by brute force; Exercise 7 for every subgroup and every element of $S_3$, $D_4$ and $S_4$; Exercise 14 for every pair of subgroups of $S_4$; Exercise 18 on representatives up to $23$; and Exercise 19 for $i \le 3$ and $p \le 4$ on the numbers below $40$, which confirms the listed congruences but not that the list is complete.
+**Units whose text changed after this attack:** [[grp.order.well-defined-operation]], [[grp.order.well-defined-map.proof-compose-with-a-section]] (comparison paragraph), [[grp.order.congruence-on-group.proof-set-product-of-cosets]], [[grp.order.eg-class-functions]], [[grp.order.eg-powers-of-two-mod-3]], [[grp.order.false-order-of-a-coset]], [[x.grp.order.well-defined-map.01]], [[x.grp.order.well-defined-map.02]], [[x.grp.order.well-defined-map.04]], [[x.grp.order.well-defined-map.05]], [[x.grp.order.well-defined-map.09]], [[x.grp.order.well-defined-map.10]], [[x.grp.order.well-defined-map.11]], [[x.grp.order.well-defined-map.12]], [[x.grp.order.well-defined-map.13]], [[x.grp.order.well-defined-map.14]], [[x.grp.order.well-defined-map.18]], [[x.grp.order.well-defined-map.19]]; also the section on techniques and this record. The changed text has not been attacked again.
 
-The proofs, and the units marked `none`, have been checked by no one but their writer.
+**Script.** `checks/well_defined_map.py` (plain Python, about six seconds) asserts every concrete claim of the units marked `script`: the pair (adding residues modulo $6$ for all representatives in a range, and the cosets and products in $S_3$); the examples on residues between moduli, on fractions, on the determinant on $GL_2(\mathbb{F}_3)/SL_2(\mathbb{F}_3)$ and cycle types on $S_4$, on orders in quotients, on squares modulo $7$ and the sign on $S_3$, on the transversals of $\lbrace e, (1\,2) \rbrace$ in $S_3$, and on powers of $2$ modulo $3$; the witnesses of all six false statements, including a search of all group tables of orders $1$ to $5$, which are all commutative, the bijection $gH \mapsto Hg^{-1}$ for every subgroup of $S_3$, $D_4$ and $S_4$, and the least exponents $2$ and $3$ in one coset of $\lbrace e, (1\,2) \rbrace$; and the answers to Exercises 1, 3, 11, 12 and 17 (for 17, every $k$ from $-6$ to $12$ in $S_3$, the table, the homomorphism witnesses, and $S_3 \times C_5$ for $k$ from $0$ to $30$).
+
+For Exercises 8, 9 and 10 the script checks the witnesses and computations only: $[0]_3 = [3]_3$ with $[0]_6 \ne [3]_6$; the choice $\lbrace 0, 1 \rbrace$ in $\mathbb{Z}/2$ and its failure, and that $0$ is the only $u$ in a range with $u + u = 0$; and the products in $S_3$ that show line F false, with $y^{-1}ny \in A_3$. Which step is flawed, and the order of the lines, are not script-checked; the attacker re-derived them.
+
+It also asserts instances only, which do not earn the mark `script`: the theorem on congruences on a group for $S_3$ and $D_4$ (the script lists all $203$ and all $4140$ equivalence relations, and finds that the left compatible ones are exactly the six and ten relations "same left coset of $H$", and those compatible on both sides exactly the ones with $H$ normal; this is also Exercise 13 for those groups); the example on roots of unity for $n = 6$; Exercise 2 on fractions with small numerators and denominators; Exercise 5 on $S_4$ and the one matrix witness; Exercise 6 for $m, n \le 15$, and the count of homomorphisms for $m, n \le 6$ by brute force; Exercise 7 for every subgroup and every element of $S_3$, $D_4$ and $S_4$; Exercise 14 for every pair of subgroups of $S_4$; Exercise 18 on representatives up to $23$; and Exercise 19 for $i \le 3$ and $p \le 4$ on the numbers below $40$, which confirms the listed congruences and that the sixteen relations are distinct, but not that the list is complete.
+
+No unit has been read by a mathematician.

@@ -11,7 +11,7 @@ assumes:
   - id: grp.solvable.solvable-simple-is-prime-order
     reason: The reduction lemma and the equivalence of the forms of the odd order theorem use that a non-abelian simple group is not solvable and that an abelian simple group has prime order.
   - id: grp.solvable.nonsolvable-section-criterion
-    reason: Proof B for S_n applies part (a) to the section A_n/1; Exercise 9 and Exercise 16 use part (b), that a non-solvable finite group has a non-abelian composition factor.
+    reason: Proof B for S_n applies part (a) to the section A_n/1; Exercises 9, 15 and 16 use part (b), that a non-solvable finite group has a non-abelian composition factor.
   - id: grp.solvable.abelian-quotient-criterion
     reason: The proof that A_n is perfect gets S_n' inside A_n because S_n/A_n is abelian, and Proof C for S_n uses that H' lies in N whenever H/N is abelian.
   - id: grp.solvable.derived-subgroup-functorial
@@ -21,7 +21,7 @@ assumes:
   - id: grp.homs.simple-group
     reason: The reduction lemma, the theorem on the smallest non-solvable group and the forms of the odd order theorem are statements about simple groups.
   - id: grp.pgroups.centre-nontrivial
-    reason: Proof A for p-groups takes the centre as a non-trivial abelian normal subgroup; Exercise 18 takes a non-identity central element of a Sylow subgroup.
+    reason: Proof A for p-groups takes the centre as a non-trivial abelian normal subgroup, and both proofs for p-groups use it to see that every composition factor of a p-group has order p; Exercise 18 takes a non-identity central element of a Sylow subgroup.
   - id: grp.pgroups.subgroups-of-every-order
     reason: Proof B for p-groups uses that a group of order p^m with m >= 1 has a normal subgroup of order p^(m-1).
   - id: grp.pgroups.order-p-squared
@@ -84,7 +84,7 @@ connections:
     reason: A_5 is the smallest non-solvable group in order, but not a subgroup of every non-solvable group; GL_3(F_2), of order 168, is not solvable and has no subgroup of order 60.
 checks:
   scripts: [checks/orders_and_symmetric_groups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 10, open: 0, note: "one round so far. Round 1 (5 December), a fresh attacker given only this file, read the whole lesson, every unit, re-derived every proof and solution and recomputed the concrete claims in its own Python; it found every statement, proof and stated answer correct and raised 10 objections on framing and side remarks: 1 error, 0 gaps, 3 unclear, 6 nits, all accepted and fixed, none rejected, none disputed. The seven units changed in round 1 (they include the one unit with an error) have not yet been re-examined; a second attack will examine them, with the front matter and the section on techniques"}
 ---
 
 # Which finite groups are solvable. Special orders and the symmetric groups
@@ -97,7 +97,7 @@ This lesson asks which finite groups are solvable. Two kinds of answer are given
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.solvable.pair-groups-of-order-20-and-42 check=script -->
+<!-- unit: kind=pair id=grp.solvable.pair-groups-of-order-20-and-42 check=attacked,script -->
 **Every group of order 20 and every group of order 42.**
 
 *Case 1: order $20 = 2^2 \cdot 5$.* Let $G$ be any group of order $20$. The number $n_5$ of Sylow $5$-subgroups divides the index $4$ and is $1$ modulo $5$ ([[grp.sylow.counting]]). The divisors of $4$ are $1, 2, 4$, and of these only $1$ is congruent to $1$ modulo $5$. So $n_5 = 1$, and the one Sylow $5$-subgroup $P$ is normal in $G$ ([[grp.sylow.normal-iff-unique]]). $P$ has prime order, so it is cyclic and abelian. The quotient $G/P$ has order $4 = 2^2$, so it is abelian ([[grp.pgroups.order-p-squared]]). Hence
@@ -127,7 +127,7 @@ Both arguments have three steps.
 2. *The quotient has smaller order, of a kind already understood.* Order $4$ is a prime power; order $6$ is a product of two primes and the same count works inside it.
 3. *Assemble.* A solvable normal subgroup with a solvable quotient gives a solvable group ([[grp.solvable.closure-properties]], part 3).
 
-This is the pattern of the theorem on orders $pq$, $p^2q$ and $pqr$ below, and the reduction lemma turns it into a principle: whenever the order guarantees a proper non-trivial normal subgroup in every group of that order and of every divisor of it, all those groups are solvable.
+This is the pattern of the theorem on orders $pq$, $p^2q$ and $pqr$ below, and the reduction lemma turns it into a principle: whenever every group whose order is that order or a divisor of it, other than $1$ and a prime, has a proper non-trivial normal subgroup, all those groups are solvable. Orders $1$ and $p$ must be left out of the hypothesis, since a group of prime order has no proper non-trivial normal subgroup; they do no harm, because such groups are abelian.
 
 For order $60$ step 1 fails: $n_5$ divides $12$ and is $1$ modulo $5$, which allows $n_5 = 1$ and $n_5 = 6$. The second value occurs, in $A_5$, and $A_5$ is not solvable ([[grp.solvable.sn-not-solvable]]).
 
@@ -135,15 +135,15 @@ For order $60$ step 1 fails: $n_5$ divides $12$ and is $1$ modulo $5$, which all
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.solvable.p-groups-solvable check=none -->
+<!-- unit: kind=theorem id=grp.solvable.p-groups-solvable check=attacked -->
 **Theorem (finite $p$-groups are solvable).** Let $p$ be a prime and $G$ a group of order $p^n$. Then $G$ is solvable. More precisely, $G$ has a series $G = G_0 > G_1 > \dots > G_n = 1$ in which each $G_{i+1}$ is normal in $G_i$ of index $p$; so every composition factor of $G$ has order $p$.
 
-Finiteness is used: both proofs below induct on the order. Without it the statement fails ([[grp.solvable.false-infinite-p-group-is-solvable]]).
+Finiteness is used: Proof A inducts on the order, and Proof B builds its chain in $n$ steps from a fact about finite $p$-groups. Without it the statement fails ([[grp.solvable.false-infinite-p-group-is-solvable]]).
 
-<!-- unit: kind=theorem id=grp.solvable.orders-pq-p2q-pqr-solvable check=none -->
+<!-- unit: kind=theorem id=grp.solvable.orders-pq-p2q-pqr-solvable check=attacked -->
 **Theorem (orders $pq$, $p^2q$ and $pqr$).** Let $p$, $q$ and $r$ be primes, not necessarily distinct. Every group of order $pq$, of order $p^2q$ or of order $pqr$ is solvable.
 
-<!-- unit: kind=theorem id=grp.solvable.solvable-orders-reduce-to-simple check=none -->
+<!-- unit: kind=theorem id=grp.solvable.solvable-orders-reduce-to-simple check=attacked -->
 **Theorem (the reduction to simple groups).** Let $S$ be a set of positive integers that contains every positive divisor of each of its members. Then the following are equivalent:
 
 1. every group whose order lies in $S$ is solvable;
@@ -151,10 +151,10 @@ Finiteness is used: both proofs below induct on the order. Without it the statem
 
 The hypothesis on $S$ is used, and the lemma fails without it ([[grp.solvable.false-reduction-without-divisor-closure]]). Examples of such sets: $\lbrace 1, 2, \dots, m \rbrace$ for any $m$; the divisors of one integer $N$; the integers $p^cq^d$ with $c, d \ge 0$ for two primes $p, q$; the odd positive integers.
 
-<!-- unit: kind=theorem id=grp.solvable.order-below-60-solvable check=none -->
+<!-- unit: kind=theorem id=grp.solvable.order-below-60-solvable check=attacked -->
 **Theorem (orders below 60).** Every group of order less than $60$ is solvable.
 
-<!-- unit: kind=theorem id=grp.solvable.an-perfect check=script -->
+<!-- unit: kind=theorem id=grp.solvable.an-perfect check=attacked,script -->
 **Theorem (the 3-cycle identity; $A_n$ is perfect).** Let $n \ge 5$ and let $a, b, c, d, e$ be five distinct points of $\lbrace 1, \dots, n \rbrace$. Then
 
 $$(a\,b\,c) = \big[(a\,b\,d),\ (a\,c\,e)\big].$$
@@ -163,13 +163,13 @@ Hence every $3$-cycle of $S_n$ is a commutator of two $3$-cycles, $A_n' = A_n$ (
 
 The five points must be distinct; with four points the identity has no room and the conclusion is false ([[grp.solvable.false-three-cycle-argument-with-four-points]]).
 
-<!-- unit: kind=theorem id=grp.solvable.sn-not-solvable check=script -->
+<!-- unit: kind=theorem id=grp.solvable.sn-not-solvable check=attacked,script -->
 **Theorem ($S_n$ and $A_n$).** For $n \ge 5$ neither $S_n$ nor $A_n$ is solvable. For $n \le 4$ the group $S_n$ is solvable, of derived length $0, 1, 2, 3$ for $n = 1, 2, 3, 4$, and so is every subgroup of it, $A_n$ among them.
 
-<!-- unit: kind=theorem id=grp.solvable.smallest-nonsolvable-group check=script -->
+<!-- unit: kind=theorem id=grp.solvable.smallest-nonsolvable-group check=attacked,script -->
 **Theorem (the smallest non-solvable group).** A non-solvable group of order at most $60$ has order exactly $60$ and is isomorphic to $A_5$. So, up to isomorphism, $A_5$ is the only non-solvable group of order at most $60$.
 
-<!-- unit: kind=theorem id=grp.solvable.burnside-paqb check=none -->
+<!-- unit: kind=theorem id=grp.solvable.burnside-paqb check=attacked -->
 **Theorem (Burnside's $p^aq^b$ theorem). Stated, not proved.** Let $p$ and $q$ be primes and $a, b \ge 0$. Every group of order $p^aq^b$ is solvable.
 
 *What is proved in this lesson.* The theorem is equivalent to the statement that *no non-abelian simple group has order $p^aq^b$*. This is the reduction lemma, [[grp.solvable.solvable-orders-reduce-to-simple]], applied to the set $S$ of all integers $p^cq^d$ with $c, d \ge 0$: a positive divisor of $p^cq^d$ is again of that form, by unique factorisation, so $S$ satisfies the hypothesis of the lemma. The cases $b = 0$ (a $p$-group), $p^1q^1$ and $p^2q^1$ are proved in this lesson by other means.
@@ -178,7 +178,7 @@ The five points must be distinct; with four points the identity has no room and 
 
 *Where it stops.* The theorem is about two primes. With three primes it is false: $A_5$ has order $2^2 \cdot 3 \cdot 5$ ([[grp.solvable.false-three-primes-always-solvable]]).
 
-<!-- unit: kind=theorem id=grp.solvable.feit-thompson check=none -->
+<!-- unit: kind=theorem id=grp.solvable.feit-thompson check=attacked -->
 **Theorem (the odd order theorem of Feit and Thompson). Stated, not proved.** Every finite group of odd order is solvable.
 
 *The form for simple groups.* Equivalently: **every non-abelian finite simple group has even order**, and so, by Cauchy's theorem ([[grp.actions.cauchy]]), contains an element of order $2$. That the forms are equivalent is proved below as [[grp.solvable.odd-order-equivalent-forms]]; the proof uses neither form.
@@ -187,7 +187,7 @@ The five points must be distinct; with four points the identity has no room and 
 
 *What the proof needs.* Walter Feit and John Thompson published the proof in 1963; it fills a whole issue of a journal, about 255 pages. It studies the maximal subgroups of a minimal counterexample, which are solvable by minimality, in great detail, and combines that analysis with the character theory of finite groups. A complete machine-checked version of the proof was finished in 2012. This lesson does not sketch the argument.
 
-<!-- unit: kind=theorem id=grp.solvable.odd-order-equivalent-forms check=none -->
+<!-- unit: kind=theorem id=grp.solvable.odd-order-equivalent-forms check=attacked -->
 **Theorem (forms of the odd order theorem).** The following three statements are equivalent, and the proof of their equivalence assumes none of them.
 
 1. Every finite group of odd order is solvable.
@@ -198,31 +198,31 @@ Since statement 1 is the theorem of Feit and Thompson ([[grp.solvable.feit-thomp
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.solvable.p-groups-solvable.proof-induct-through-the-centre of=grp.solvable.p-groups-solvable check=none -->
+<!-- unit: kind=proof id=grp.solvable.p-groups-solvable.proof-induct-through-the-centre of=grp.solvable.p-groups-solvable check=attacked -->
 **Proof A for $p$-groups: induct through the centre.**
 
 *Idea.* The centre of a non-trivial $p$-group is a non-trivial abelian normal subgroup. Divide by it, apply induction to the smaller quotient, and assemble.
 
 *Proof.* By strong induction on $n$, where $|G| = p^n$. If $n = 0$ then $G = 1$, which is solvable. Let $n \ge 1$ and suppose every group of order $p^m$ with $m < n$ is solvable. The centre $Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]), so $|G/Z(G)| = p^m$ with $m < n$, and $G/Z(G)$ is solvable by the induction hypothesis. The centre is abelian, hence solvable, and it is normal in $G$ because $gzg^{-1} = z$ for every $z \in Z(G)$. So $G$ is solvable by part 3 of [[grp.solvable.closure-properties]].
 
-For the more precise statement: an abelian series of a finite group refines to one whose factors have prime order (Proof B of [[grp.solvable.solvable-equivalent-definitions]]), and here every factor has order a power of $p$, so each factor of the refined series has order $p$; its length is then $n$, because the orders of the factors multiply to $p^n$. $\blacksquare$
+For the more precise statement: an abelian series of a finite group refines to one whose factors have prime order (Proof B of [[grp.solvable.solvable-equivalent-definitions]]), and here every factor has order a power of $p$, so each factor of the refined series has order $p$; its length is then $n$, because the orders of the factors multiply to $p^n$. Finally, any composition factor $H/K$ of $G$, from any composition series, is a simple group whose order divides $p^n$ by Lagrange's theorem; its centre is a non-trivial normal subgroup ([[grp.pgroups.centre-nontrivial]]), so it is the whole factor, which is therefore abelian, and an abelian simple group has prime order, here $p$. $\blacksquare$
 
-*Uses.* [[grp.pgroups.centre-nontrivial]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-equivalent-definitions]].
+*Uses.* [[grp.pgroups.centre-nontrivial]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-equivalent-definitions]], [[grp.cosets.lagrange]], [[grp.solvable.solvable-simple-is-prime-order]].
 *Packaging.* Strong induction on $n$.
 
-<!-- unit: kind=proof id=grp.solvable.p-groups-solvable.proof-chain-of-normal-subgroups-of-every-order of=grp.solvable.p-groups-solvable check=none -->
+<!-- unit: kind=proof id=grp.solvable.p-groups-solvable.proof-chain-of-normal-subgroups-of-every-order of=grp.solvable.p-groups-solvable check=attacked -->
 **Proof B for $p$-groups: a chain of subgroups of index $p$.**
 
 *Idea.* A group of order $p^m$ with $m \ge 1$ has a normal subgroup of index $p$. Take one, then one inside it, and so on: the chain has factors of order $p$, which are cyclic.
 
-*Proof.* Put $G_0 = G$. Suppose $G_i$ has been chosen, of order $p^{n-i}$ with $i < n$. By [[grp.pgroups.subgroups-of-every-order]], applied to the group $G_i$, there is a subgroup $G_{i+1}$ normal in $G_i$ of order $p^{n-i-1}$. After $n$ steps $G_n$ has order $1$. Each factor $G_i/G_{i+1}$ has order $p$, so it is cyclic ([[grp.cosets.lagrange]]: a group of prime order is generated by any non-identity element) and in particular abelian. So $G = G_0 > G_1 > \dots > G_n = 1$ is an abelian series with factors of order $p$, which gives both statements of the theorem. $\blacksquare$
+*Proof.* Put $G_0 = G$. Suppose $G_i$ has been chosen, of order $p^{n-i}$ with $i < n$. By [[grp.pgroups.subgroups-of-every-order]], applied to the group $G_i$, there is a subgroup $G_{i+1}$ normal in $G_i$ of order $p^{n-i-1}$. After $n$ steps $G_n$ has order $1$. Each factor $G_i/G_{i+1}$ has order $p$, so it is cyclic ([[grp.cosets.lagrange]]: a group of prime order is generated by any non-identity element) and in particular abelian. So $G = G_0 > G_1 > \dots > G_n = 1$ is an abelian series with factors of order $p$, which gives the solvability of $G$ and the series of the theorem. For the last clause: any composition factor of $G$, from any composition series, is a simple group of order dividing $p^n$, so a simple $p$-group; it is abelian because its centre is non-trivial ([[grp.pgroups.centre-nontrivial]]) and normal, and an abelian simple group has prime order, here $p$. $\blacksquare$
 
-*Uses.* [[grp.pgroups.subgroups-of-every-order]], [[grp.cosets.lagrange]], definition (b) of [[grp.solvable.solvable-group]].
+*Uses.* [[grp.pgroups.subgroups-of-every-order]], [[grp.cosets.lagrange]], [[grp.pgroups.centre-nontrivial]], [[grp.solvable.solvable-simple-is-prime-order]], definition (b) of [[grp.solvable.solvable-group]].
 *Packaging.* Direct; a construction in $n$ steps.
 
 **Comparing the two proofs.** Proof A uses the centre and the closure of solvable groups under extensions; it is the template of this whole lesson (find a solvable normal subgroup, induct on the quotient). Proof B does not need the closure theorem at all: it writes down an abelian series. But it borrows a stronger fact about $p$-groups, whose usual proof is itself an induction through the centre, so the two proofs are closer than they look: the work done by the centre is in Proof A in plain view and in Proof B inside a citation. Each idea leads further. Repeating Proof A's step (divide by the centre) without stopping gives the upper central series, and that it reaches $G$ is the statement that finite $p$-groups are nilpotent ([[grp.nilpotent.p-groups-nilpotent]]). Proof B's chain can even be chosen with every term normal in $G$ (take a subgroup $Z$ of order $p$ inside the centre, which is normal in $G$, choose such a chain for $G/Z$ by induction, and lift it through the correspondence theorem), which is the statement that finite $p$-groups are supersolvable ([[grp.solvable.supersolvable-group]]).
 
-<!-- unit: kind=proof id=grp.solvable.orders-pq-p2q-pqr-solvable.proof-normal-sylow-and-small-quotient of=grp.solvable.orders-pq-p2q-pqr-solvable check=none -->
+<!-- unit: kind=proof id=grp.solvable.orders-pq-p2q-pqr-solvable.proof-normal-sylow-and-small-quotient of=grp.solvable.orders-pq-p2q-pqr-solvable check=attacked -->
 **Proof of the theorem on orders $pq$, $p^2q$ and $pqr$: a normal Sylow subgroup and a smaller quotient.**
 
 *Idea.* In each case the Sylow theory gives a normal Sylow subgroup. It is a $p$-group, and the quotient has an order of a shape already handled.
@@ -240,7 +240,7 @@ For the more precise statement: an abelian series of a finite group refines to o
 
 A second packaging of the same idea: the set of integers of the forms $p^n$ ($n \ge 0$), $pq$, $p^2q$ and $pqr$ (primes arbitrary) contains every divisor of each of its members, and no group with such an order is simple unless it has prime order: a $p$-group of order at least $p^2$ has a non-trivial centre, proper unless the group is abelian, and then a proper non-trivial subgroup; the other orders give a proper normal Sylow subgroup by the Sylow results cited above. The reduction lemma then gives the theorem in one line. The two packagings use the same facts; the second only moves the induction into the lemma.
 
-<!-- unit: kind=proof id=grp.solvable.solvable-orders-reduce-to-simple.proof-induct-on-the-order of=grp.solvable.solvable-orders-reduce-to-simple check=none -->
+<!-- unit: kind=proof id=grp.solvable.solvable-orders-reduce-to-simple.proof-induct-on-the-order of=grp.solvable.solvable-orders-reduce-to-simple check=attacked -->
 **Proof of the reduction lemma: induct on the order.**
 
 *Idea.* A group that is not simple splits into a normal subgroup and a quotient, both of smaller order dividing the original; a set closed under divisors contains their orders. So the only groups that can block solvability are simple ones.
@@ -252,7 +252,7 @@ A second packaging of the same idea: the set of integers of the forms $p^n$ ($n 
 *Uses.* [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
 *Packaging.* The first implication by contraposition; the second by strong induction on the order. The same induction is often written as a minimal counterexample (a non-solvable group of least order in $S$ must be simple); that is the same idea in other packaging.
 
-<!-- unit: kind=proof id=grp.solvable.order-below-60-solvable.proof-composition-factors-have-smaller-order of=grp.solvable.order-below-60-solvable check=none -->
+<!-- unit: kind=proof id=grp.solvable.order-below-60-solvable.proof-composition-factors-have-smaller-order of=grp.solvable.order-below-60-solvable check=attacked -->
 **Proof A for orders below 60: look at all composition factors at once.**
 
 *Idea.* A composition factor of $G$ is a simple group whose order divides $|G|$. Below $60$ the only simple groups are the groups of prime order.
@@ -262,7 +262,7 @@ A second packaging of the same idea: the set of integers of the forms $p^n$ ($n 
 *Uses.* [[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]], [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple of=grp.solvable.order-below-60-solvable check=none -->
+<!-- unit: kind=proof id=grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple of=grp.solvable.order-below-60-solvable check=attacked -->
 **Proof B for orders below 60: a smallest counterexample would be simple.**
 
 *Idea.* Take a non-solvable group of least order below $60$. Splitting it along a normal subgroup would give two smaller solvable pieces, so it cannot be split: it is simple, which the Sylow cluster rules out.
@@ -272,9 +272,9 @@ A second packaging of the same idea: the set of integers of the forms $p^n$ ($n 
 *Uses.* [[grp.solvable.closure-properties]], [[grp.sylow.no-simple-below-60]].
 *Packaging.* Minimal counterexample. It is the reduction lemma for $S = \lbrace 1, \dots, 59 \rbrace$, with the induction written as a least counterexample.
 
-**Comparing the two proofs.** All the depth is in one input, the absence of non-abelian simple groups below $60$, and both proofs use it once. Proof B asks only about one group, the hypothetical counterexample, and needs nothing about series beyond part 3 of the closure theorem. Proof A asks about every composition factor at once and needs neither induction nor the closure theorem; instead it needs the existence of composition series and the equivalence of definition (c). Proof A shows more: in a group of order below $60$ the composition factors are cyclic of prime order, and with the Jordan–Hölder theorem ([[grp.series.jordan-holder]]) they are determined by the order. Proof B is the one that generalises without change to any set of orders closed under divisors, which is how the reduction lemma, Burnside's theorem and the odd order theorem are organised.
+**Comparing the two proofs.** All the depth is in one input, the absence of non-abelian simple groups below $60$, and both proofs use it once. Proof B asks only about one group, the hypothetical counterexample, and needs nothing about series beyond part 3 of the closure theorem. Proof A asks about every composition factor at once and needs neither induction nor the closure theorem; instead it needs the existence of composition series and the equivalence of definition (c). Proof A shows more: in a group of order below $60$ every composition series has factors cyclic of prime order, and since their orders multiply to $|G|$, they are determined by the order: one $C_p$ for each prime factor $p$ of $|G|$, counted with multiplicity. Both proofs generalise without change to any set $S$ of orders closed under divisors in which no non-abelian simple group has its order: in Proof A every composition factor has order dividing $|G|$, so in $S$, hence is abelian simple and of prime order. Proof B's form, a least counterexample, is the one in which the reduction lemma, Burnside's theorem and the odd order theorem are usually organised.
 
-<!-- unit: kind=proof id=grp.solvable.an-perfect.proof-three-cycle-identity of=grp.solvable.an-perfect check=script -->
+<!-- unit: kind=proof id=grp.solvable.an-perfect.proof-three-cycle-identity of=grp.solvable.an-perfect check=attacked,script -->
 **Proof that $A_n$ is perfect: compute one commutator and spread it.**
 
 *Idea.* Check the identity point by point. It expresses each generator of $A_n$ as a commutator of two elements of $A_n$, so $A_n'$ contains a generating set of $A_n$.
@@ -298,7 +298,7 @@ Every other point is fixed by $x$ and $y$. So $[x,y] = (a\,b\,c)$. Each "fixes" 
 *Uses.* [[grp.permutations.an-generated-by-3-cycles]], [[grp.permutations.sign]], [[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-subgroup-functorial]]; for the second route [[grp.permutations.conjugacy-is-cycle-type]] and [[grp.homs.characteristic-subgroup]].
 *Packaging.* Direct computation.
 
-<!-- unit: kind=proof id=grp.solvable.sn-not-solvable.proof-derived-series-stalls-at-an of=grp.solvable.sn-not-solvable check=script -->
+<!-- unit: kind=proof id=grp.solvable.sn-not-solvable.proof-derived-series-stalls-at-an of=grp.solvable.sn-not-solvable check=attacked,script -->
 **Proof A for $S_n$: the derived series stops at $A_n$.**
 
 *Idea.* Compute the derived series. For $n \ge 5$ it reaches $A_n$ in one step and then stays there.
@@ -310,7 +310,7 @@ For $n \le 4$: $S_1$ is trivial, of derived length $0$. $S_2$ has order $2$, abe
 *Uses.* [[grp.solvable.an-perfect]], [[grp.solvable.eg-derived-series-of-s4]], [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]], [[grp.solvable.closure-properties]].
 *Packaging.* Direct computation; induction on $k$.
 
-<!-- unit: kind=proof id=grp.solvable.sn-not-solvable.proof-an-is-a-simple-composition-factor of=grp.solvable.sn-not-solvable check=script -->
+<!-- unit: kind=proof id=grp.solvable.sn-not-solvable.proof-an-is-a-simple-composition-factor of=grp.solvable.sn-not-solvable check=attacked,script -->
 **Proof B for $S_n$: $A_n$ is a non-abelian simple subgroup.**
 
 *Idea.* A solvable group has no non-abelian simple subgroup, and $A_n$ is one. No commutator is computed.
@@ -320,7 +320,7 @@ For $n \le 4$: $S_1$ is trivial, of derived length $0$. $S_2$ has order $2$, abe
 *Uses.* [[grp.permutations.an-simple]], [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]], [[grp.solvable.nonsolvable-section-criterion]].
 *Packaging.* Contrapositive of part 1 of the closure theorem.
 
-<!-- unit: kind=proof id=grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients of=grp.solvable.sn-not-solvable check=none -->
+<!-- unit: kind=proof id=grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients of=grp.solvable.sn-not-solvable check=attacked -->
 **Proof C for $S_n$: no abelian quotient can kill a 3-cycle.**
 
 *Idea.* If a group $H$ of permutations contains every $3$-cycle and $H/N$ is abelian, then $N$ contains every commutator of $H$, and by the identity every $3$-cycle is one. So the $3$-cycles pass down any abelian series and it never reaches $1$.
@@ -332,9 +332,9 @@ Now let $H = H_0 \ge H_1 \ge \dots \ge H_k$ be any abelian series of a subgroup 
 *Uses.* [[grp.solvable.an-perfect]] (the identity only), [[grp.solvable.abelian-quotient-criterion]], definition (b) of [[grp.solvable.solvable-group]].
 *Packaging.* Induction along an arbitrary abelian series.
 
-**Comparing the three proofs.** Proofs A and C rest on the same identity, so they count as one idea in two packagings. A computes the derived series exactly, and for that it needs that the $3$-cycles generate $A_n$. C never computes anything: it runs down an arbitrary abelian series and needs only that the $3$-cycles are present. So C proves more, that every subgroup of $S_n$ containing all $3$-cycles is non-solvable, without knowing what those subgroups are; this is the form used in the theory of equations, where one must show that no chain of abelian steps leads from $S_5$ to $1$. Proof B is a different idea. It knows nothing about commutators and uses a much harder theorem, the simplicity of $A_n$. In return it shows exactly what blocks solvability: the composition factors of $S_n$ are $C_2$ and $A_n$, and the second is a non-abelian simple group. Each idea generalises in its own direction: writing generators as commutators proves other groups perfect (the special linear groups, through transvections, [[grp.linear.transvections-generate]]); finding a non-abelian simple section proves any group containing one non-solvable, for instance every group with a subgroup isomorphic to $A_5$.
+**Comparing the three proofs.** Proofs A and C rest on the same identity, so they count as one idea in two packagings. A computes the derived series exactly, and for that it needs that the $3$-cycles generate $A_n$. C needs less: it never computes a derived subgroup and does not use that the $3$-cycles generate $A_n$; it runs down an arbitrary abelian series and shows directly that every term keeps all the $3$-cycles. Its conclusion is no stronger than A's: a subgroup of $S_n$ containing every $3$-cycle contains $A_n$, which they generate, and $A_n$ has index $2$, so the subgroup is $A_n$ or $S_n$, the two groups A already handles. C's form, a chain of abelian steps that never loses the $3$-cycles, is the one met in the theory of equations, where one must show that no chain of abelian steps leads from $S_5$ to $1$. Proof B is a different idea. It knows nothing about commutators and uses a much harder theorem, the simplicity of $A_n$. In return it shows exactly what blocks solvability: the composition factors of $S_n$ are $C_2$ and $A_n$, and the second is a non-abelian simple group. Each idea generalises in its own direction: writing generators as commutators proves other groups perfect (the special linear groups, through transvections, [[grp.linear.transvections-generate]]); finding a non-abelian simple section proves any group containing one non-solvable, for instance every group with a subgroup isomorphic to $A_5$.
 
-<!-- unit: kind=proof id=grp.solvable.smallest-nonsolvable-group.proof-reduce-to-a-simple-group-of-order-60 of=grp.solvable.smallest-nonsolvable-group check=none -->
+<!-- unit: kind=proof id=grp.solvable.smallest-nonsolvable-group.proof-reduce-to-a-simple-group-of-order-60 of=grp.solvable.smallest-nonsolvable-group check=attacked -->
 **Proof of the theorem on the smallest non-solvable group: a proper normal subgroup would split it.**
 
 *Idea.* A non-solvable group of order $60$ cannot have a proper non-trivial normal subgroup, since both pieces would have order below $60$. So it is simple, and the simple groups of order $60$ are known.
@@ -344,7 +344,7 @@ Now let $H = H_0 \ge H_1 \ge \dots \ge H_k$ be any abelian series of a subgroup 
 *Uses.* [[grp.solvable.order-below-60-solvable]], [[grp.solvable.closure-properties]], [[grp.sylow.simple-of-order-60]], [[grp.solvable.sn-not-solvable]].
 *Packaging.* Contradiction for the simplicity; then a citation. Exercise 9 gives a second route through a composition series.
 
-<!-- unit: kind=proof id=grp.solvable.odd-order-equivalent-forms.proof-apply-the-reduction of=grp.solvable.odd-order-equivalent-forms check=none -->
+<!-- unit: kind=proof id=grp.solvable.odd-order-equivalent-forms.proof-apply-the-reduction of=grp.solvable.odd-order-equivalent-forms check=attacked -->
 **Proof of the equivalence of the forms: the reduction lemma on the odd integers.**
 
 *Idea.* The odd positive integers are closed under taking divisors, so the reduction lemma applies to them. Cauchy's theorem and Lagrange's theorem turn "even order" into "has an element of order $2$" and back.
@@ -362,7 +362,7 @@ Now let $H = H_0 \ge H_1 \ge \dots \ge H_k$ be any abelian series of a subgroup 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.solvable.eg-derived-series-of-s5 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-derived-series-of-s5 check=attacked,script -->
 **Example: the derived series of $S_5$.**
 
 $S_5$ has order $120$. Its derived subgroup is $A_5$, of order $60$: every commutator is even, since the sign of $[x,y]$ is $\operatorname{sgn}(x)\operatorname{sgn}(y)\operatorname{sgn}(x)^{-1}\operatorname{sgn}(y)^{-1} = 1$, and every $3$-cycle is a commutator, so $S_5'$ contains the subgroup generated by the $3$-cycles, which is $A_5$.
@@ -375,7 +375,7 @@ with orders $120, 60, 60, \dots$, and it never reaches $1$. In the language of [
 
 Compare $S_4 > A_4 > V_4 > 1$ ([[grp.solvable.eg-derived-series-of-s4]]). The difference lies at the second step: in $A_4$ there is no room for the identity, and $A_4' = V_4$ is smaller than $A_4$ ([[grp.solvable.false-three-cycle-argument-with-four-points]]).
 
-<!-- unit: kind=example id=grp.solvable.eg-orders-below-60-by-shape check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-orders-below-60-by-shape check=attacked,script -->
 **Example: the orders below 60, sorted by the rule that settles them.**
 
 Sort the integers $1, \dots, 59$ by the shape of their factorisation into primes ($p, q, r$ distinct).
@@ -391,16 +391,16 @@ The shapes $pq$, $p^2q$ and $pqr$ are settled by [[grp.solvable.orders-pq-p2q-pq
 
 The same table, sorted instead by the argument that excludes a simple group of each order, is [[grp.sylow.eg-table-below-60]].
 
-<!-- unit: kind=false-statement id=grp.solvable.false-three-primes-always-solvable check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-three-primes-always-solvable check=attacked,script -->
 **False: "a finite group whose order has at most three prime factors is solvable."**
 
 *Why it is tempting.* Groups of order $p^aq^b$ are solvable (Burnside), and so are groups of order $pqr$. A third prime seems a small step from two, and order $pqr$ already has three.
 
 *Witness.* $A_5$, of order $60 = 2^2 \cdot 3 \cdot 5$, is not solvable ([[grp.solvable.sn-not-solvable]]).
 
-*Where the tempting argument fails.* The proof for $pqr$ counts Sylow subgroups, and the count only forces a normal one when the order is square-free and small enough; at $60$ the count allows $n_5 = 6$, and $A_5$ realises it. Burnside's argument needs a conjugacy class whose size is a power of a single prime, larger than $1$ (Exercise 18). With two primes, a central element of a Sylow subgroup for one prime has class size a power of the other. With three primes no such class need exist: the classes of $A_5$ have sizes $1, 12, 12, 15, 20$ ([[grp.zoo.a5-classes]]), and none of $12 = 2^2 \cdot 3$, $15 = 3 \cdot 5$, $20 = 2^2 \cdot 5$ is a prime power.
+*Where the tempting argument fails.* The proof for $pqr$ counts Sylow subgroups and uses that the order is a product of three distinct primes, with no bound on their size. $60 = 2^2 \cdot 3 \cdot 5$ is not of that form, since $2$ occurs twice, and at $60$ the count allows $n_5 = 6$, which $A_5$ realises. Burnside's argument needs a conjugacy class whose size is a power of a single prime, larger than $1$ (Exercise 18). With two primes, a central element of a Sylow subgroup for one prime has class size a power of the other. With three primes no such class need exist: the classes of $A_5$ have sizes $1, 12, 12, 15, 20$ ([[grp.zoo.a5-classes]]), and none of $12 = 2^2 \cdot 3$, $15 = 3 \cdot 5$, $20 = 2^2 \cdot 5$ is a prime power.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-three-cycle-argument-with-four-points check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-three-cycle-argument-with-four-points check=attacked,script -->
 **False: "the commutator argument for $A_n$ also works for $n = 4$, so $A_4$ is perfect."**
 
 *Why it is tempting.* $A_4$ is generated by its $3$-cycles, just as $A_n$ is, and the argument for $A_n$ only seems to need a supply of $3$-cycles to write each $3$-cycle as a commutator.
@@ -409,7 +409,7 @@ The same table, sorted instead by the argument that excludes a simple group of e
 
 *Where the argument fails.* The identity $(a\,b\,c) = [(a\,b\,d), (a\,c\,e)]$ needs five distinct points. With four, the only choice is $e = d$, and then, for example, $[(1\,2\,4), (1\,3\,4)] = (1\,4)(2\,3)$. In the point-by-point check of the identity, the line for $c$ used that $y = (a\,c\,e)$ fixes $d$; with $e = d$ the cycle $y$ moves $d$, and $c$ is sent to $b$ instead of $a$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-solvable-proper-subgroups-imply-solvable check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-solvable-proper-subgroups-imply-solvable check=attacked,script -->
 **False: "a finite group all of whose proper subgroups are solvable is solvable."**
 
 *Why it is tempting.* Solvability is assembled from smaller pieces, and an induction on the order seems to supply every smaller piece as solvable.
@@ -418,7 +418,7 @@ The same table, sorted instead by the argument that excludes a simple group of e
 
 *Where the argument fails.* The closure theorem assembles a group from a *normal* subgroup and its quotient, not from arbitrary subgroups. A simple group has no proper non-trivial normal subgroup, so knowing its subgroups gives no handle on it. What is true is Exercise 13: such a group, if not solvable, is perfect, and its quotient by its largest solvable normal subgroup is non-abelian simple.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-nonsolvable-contains-a5 check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-nonsolvable-contains-a5 check=attacked,script -->
 **False: "every non-solvable finite group has a subgroup isomorphic to $A_5$."**
 
 *Why it is tempting.* $A_5$ is the smallest non-solvable group, and every non-solvable group met so far ($S_n$ and $A_n$ for $n \ge 5$, $A_5 \times C_k$) contains a copy of it.
@@ -427,7 +427,7 @@ The same table, sorted instead by the argument that excludes a simple group of e
 
 *Where the argument fails.* "Smallest" refers to order, not to containment. What every non-solvable finite group does have is a non-abelian simple *section* $H/K$ ([[grp.solvable.nonsolvable-section-criterion]]), and that section may be a group other than $A_5$, and need not be a subgroup.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-reduction-without-divisor-closure check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-reduction-without-divisor-closure check=attacked,script -->
 **False: "if no non-abelian simple group has its order in a set $S$, then every group with order in $S$ is solvable" (for an arbitrary set $S$).**
 
 *Why it is tempting.* It is the reduction lemma with one hypothesis left out, and the hypothesis that $S$ contains the divisors of its members looks like a technicality.
@@ -436,7 +436,7 @@ The same table, sorted instead by the argument that excludes a simple group of e
 
 *Where the argument fails.* In the induction step, $G = A_5 \times C_{13}$ splits along $N = 1 \times C_{13}$, and the quotient $G/N \cong A_5$ has order $60$, which is not in $S$. The hypothesis says nothing about order $60$, and order $60$ is where the obstruction lives.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-every-simple-group-has-even-order check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-every-simple-group-has-even-order check=attacked,script -->
 **False: "every finite simple group has even order."**
 
 *Why it is tempting.* It is the form of the odd order theorem for simple groups with one word missing, and it is the way the theorem is sometimes repeated.
@@ -445,7 +445,7 @@ The same table, sorted instead by the argument that excludes a simple group of e
 
 *Where it fails.* The abelian simple groups are exactly the groups of prime order ([[grp.solvable.solvable-simple-is-prime-order]]), and they are solvable; the odd order theorem says nothing against them. The correct form is "every *non-abelian* finite simple group has even order". The converse confusion fails too: a group of even order can be solvable, $C_2$ being the smallest example.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-infinite-p-group-is-solvable check=none -->
+<!-- unit: kind=false-statement id=grp.solvable.false-infinite-p-group-is-solvable check=attacked -->
 **False: "a group in which every element has order a power of $p$ is solvable."**
 
 *Why it is tempting.* For finite groups this is the definition of a $p$-group, up to Cauchy's theorem, and finite $p$-groups are solvable.
@@ -456,7 +456,7 @@ The same table, sorted instead by the argument that excludes a simple group of e
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For $n = 1, 2, \dots, 6$, list the orders of the terms of the derived series of $S_n$ until the series becomes constant, and give the derived length of $S_n$ when it is solvable.
 
 <details>
@@ -481,7 +481,7 @@ For every $n \ge 2$, $S_n' = A_n$, of order $n!/2$ ([[grp.solvable.eg-derived-su
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.02 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.02 form=prove marking=judged level=1 check=attacked -->
 **Exercise 2.** Prove that a solvable group $G$ with $G' = G$ is trivial. Deduce that a non-trivial perfect group is not solvable, and use this to give a two-line proof that $A_5$ is not solvable.
 
 <details>
@@ -497,7 +497,7 @@ The contrapositive: a non-trivial group with $G' = G$, that is a non-trivial per
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false?
 
 (a) Every group of order $100$ is solvable.
@@ -524,7 +524,7 @@ The contrapositive: a non-trivial group with $G' = G$, that is a non-trivial per
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** In $A_5$, find elements $x, y$ with $[x, y] = (1\,2)(3\,4)$, and elements $u, v$ with $[u, v] = (1\,2\,3\,4\,5)$. Verify each answer point by point.
 
 <details>
@@ -546,7 +546,7 @@ A computer search shows more: every element of $A_5$ is a commutator of two elem
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.05 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.05 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Find the wrong step in this argument, and give a group that shows the step is wrong.
 
 > *Claim.* Let $p \ne q$ be primes and $a, b \ge 1$. Every group of order $p^aq^b$ is solvable.
@@ -569,7 +569,7 @@ A computer search shows more: every element of $A_5$ is a commutator of two elem
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.06 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.06 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 6.** Without using that there is no non-abelian simple group of order below $60$, prove that every group of order $40$, of order $54$ and of order $56$ is solvable.
 
 <details>
@@ -589,7 +589,7 @@ In each case we find a normal Sylow subgroup $P$; then $P$ and $G/P$ have prime 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.07 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.07 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 7.** Without using that there is no non-abelian simple group of order below $60$, prove that every group of order $24$, of order $36$ and of order $48$ is solvable. Check your argument on $S_4$.
 
 <details>
@@ -613,7 +613,7 @@ Note that we never needed $K \ne 1$; the argument works whether or not $|G|$ div
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.08 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.08 form=order-lines marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The lines below, in the right order, prove that a group of order $p^2q^2$, for primes $p < q$ with $(p, q) \ne (2, 3)$, is solvable. Two lines do not belong. Give the order of the others.
 
 > A. Let $G$ have order $p^2q^2$ with $p < q$ primes and $(p, q) \ne (2, 3)$.
@@ -640,7 +640,7 @@ X is false: for $p = 2$ every odd $q$ is $1$ modulo $2$, and in a group of order
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.09 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.09 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 9.** Supply the missing step in this proof that a non-solvable group of order at most $60$ is isomorphic to $A_5$.
 
 > (1) Let $G$ be non-solvable with $|G| \le 60$. Every group of order less than $60$ is solvable, so $|G| = 60$.
@@ -664,7 +664,7 @@ This is a second proof of [[grp.solvable.smallest-nonsolvable-group]]. The proof
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find a non-solvable group of order $120$ that is not isomorphic to $S_5$, and prove that it is not.
 
 <details>
@@ -684,7 +684,7 @@ A third non-solvable group of order $120$ is $SL_2(\mathbb{F}_5)$ (Exercise 13).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.11 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.11 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 11.** Let $G$ be a group of order $2m$ with $m$ odd.
 
 (a) Prove that $G$ has a normal subgroup of index $2$.
@@ -706,7 +706,7 @@ A third non-solvable group of order $120$ is $SL_2(\mathbb{F}_5)$ (Exercise 13).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.12 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.12 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 12.** True or false?
 
 (a) Every proper subgroup of $A_5$ is solvable.
@@ -733,7 +733,7 @@ A third non-solvable group of order $120$ is $SL_2(\mathbb{F}_5)$ (Exercise 13).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Let $G$ be a finite group that is not solvable but all of whose proper subgroups are solvable.
 
 (a) Prove that $G' = G$.
@@ -755,7 +755,7 @@ A third non-solvable group of order $120$ is $SL_2(\mathbb{F}_5)$ (Exercise 13).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Assume the odd order theorem. Prove:
 
 (a) every composition factor of odd order, of any finite group, is cyclic of prime order;
@@ -777,7 +777,7 @@ A third non-solvable group of order $120$ is $SL_2(\mathbb{F}_5)$ (Exercise 13).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** For which $n < 200$ is there a non-solvable group of order $n$? You may use that a non-abelian simple group of order at most $200$ has order $60$ or $168$, and that simple groups of both orders exist. Find the answer, prove it, and say what general principle it illustrates.
 
 <details>
@@ -799,7 +799,7 @@ A third non-solvable group of order $120$ is $SL_2(\mathbb{F}_5)$ (Exercise 13).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.16 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.16 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 16.** Prove that there is no simple group of order $120$. Deduce that every non-solvable group of order $120$ has a composition factor isomorphic to $A_5$.
 
 <details>
@@ -819,7 +819,7 @@ Now let $A_6$ act on the three left cosets of $\varphi(G)$. This gives a homomor
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.17 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.17 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 17.** For each of the orders $63$, $66$, $88$, $96$, $150$, $156$, $165$ and $168$, decide whether every group of that order is solvable, and name an argument that settles it.
 
 <details>
@@ -842,7 +842,7 @@ Now let $A_6$ act on the three left cosets of $\varphi(G)$. This gives a homomor
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.18 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.orders-and-symmetric-groups.18 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 18.** Let $p \ne q$ be primes and let $G$ have order $p^aq^b$ with $b \ge 1$.
 
 (a) Prove that $G$ has an element $z \ne e$ whose conjugacy class has size a power of $p$ (possibly $p^0 = 1$).
@@ -868,7 +868,7 @@ The remaining step of Burnside's theorem, that a class of size $p^k > 1$ makes t
 
 ## Techniques in this lesson
 
-**[[tech.assemble-from-normal-subgroup-and-quotient]]: prove solvability for a normal subgroup and its quotient, and carry it to the group.** The move of the whole lesson. Used in the pair, in Proof A for $p$-groups, in the proof for orders $pq$, $p^2q$, $pqr$, in the reduction lemma and in both proofs about order $60$, and in Exercises 3, 6, 7, 8, 11 and 17. Where else: [[grp.solvable.closure-properties]], which makes the move possible; [[grp.solvable.hall-existence]].
+**[[tech.assemble-from-normal-subgroup-and-quotient]]: prove solvability for a normal subgroup and its quotient, and carry it to the group.** The move of the whole lesson. Used in the pair, in Proof A for $p$-groups, in the proof for orders $pq$, $p^2q$, $pqr$, in the reduction lemma, in Proof B on orders below $60$ and in the proof of the theorem on the smallest non-solvable group, and in Exercises 3, 6, 7, 8, 11 and 17. Where else: [[grp.solvable.closure-properties]], which makes the move possible; [[grp.solvable.hall-existence]].
 
 **[[tech.narrow-the-sylow-count]]: list the divisors of the index that are $1$ modulo $p$.** Used in the pair, the case $pq$, the false statement on divisor closure, and Exercises 3, 5, 6, 7, 8, 16 and 17. Where else: [[grp.sylow.counting]]; [[grp.sylow.order-pqr]].
 
@@ -892,7 +892,7 @@ The remaining step of Burnside's theorem, that a class of size $p^k > 1$ makes t
 
 **[[tech.ask-what-the-proof-used]]: reread a proof and mark each use of a hypothesis.** The false statement on four points (the identity needs five distinct points, and the line for $c$ shows where); the false statement on divisor closure (the induction needs the orders of $N$ and $G/N$ in $S$); the comparison of the three proofs for $S_n$ (Proof C needs only that the $3$-cycles are present). Where else: [[grp.solvable.false-derived-length-is-additive]].
 
-**[[tech.drop-a-hypothesis]] and [[tech.test-against-infinite-groups]].** Every false statement drops one hypothesis: "non-abelian" from the even-order form, divisor closure from the reduction lemma, two primes from Burnside's theorem, five points from the identity, finiteness from the theorem on $p$-groups. Where else: [[grp.solvable.false-infinite-product-of-solvable-is-solvable]]; [[grp.solvable.false-extension-of-abelian-is-abelian]].
+**[[tech.drop-a-hypothesis]] and [[tech.test-against-infinite-groups]].** Five of the seven false statements each drop one hypothesis: "non-abelian" from the even-order form, divisor closure from the reduction lemma, two primes from Burnside's theorem, five points from the identity, finiteness from the theorem on $p$-groups. The other two are confusions rather than dropped hypotheses: [[grp.solvable.false-solvable-proper-subgroups-imply-solvable]] puts subgroups where the closure theorem needs normal subgroups, and [[grp.solvable.false-nonsolvable-contains-a5]] reads "smallest" as "contained in every". Where else: [[grp.solvable.false-infinite-product-of-solvable-is-solvable]]; [[grp.solvable.false-extension-of-abelian-is-abelian]].
 
 **Also used.** [[tech.distinguish-by-an-invariant]] (centres and involution counts): Exercise 10; elsewhere [[grp.zoo.sl2-f3-not-s4]]. [[tech.lift-from-a-quotient]] (normal subgroups of $G/R$ come from $G$): Exercise 13; elsewhere [[grp.homs.correspondence]]. [[tech.search-the-small-groups-first]] and [[tech.ask-for-the-converse]]: Exercise 15; elsewhere [[grp.solvable.false-solvable-proper-subgroups-imply-solvable]].
 
@@ -909,7 +909,22 @@ Exercises 1, 2, 4, 9 and 14 use none of these techniques; each says so in its so
 
 ## Check record
 
-**Attack.** None yet. No second agent has read this lesson. Every unit is marked `check=none` or `check=script`, and none `attacked`.
+**Attack, round 1.** On 5 December 2026 a fresh attacker, given only this file, examined the whole lesson, every unit: the front matter, the pair, all theorems, all proofs and comparison paragraphs, the examples, the false statements, Exercises 1 to 18 with their solutions, the techniques, the connections and this record. It re-derived every proof and every solution by hand, and recomputed in its own Python (right-to-left composition, $[x,y] = xyx^{-1}y^{-1}$) the identity $(a\,b\,c) = [(a\,b\,d), (a\,c\,e)]$ for every ordered choice of five distinct points of $\lbrace 1, \dots, 6 \rbrace$, the point-by-point traces in the proof and in Exercise 4, the commutators and products of $3$-cycles quoted, the $64$ commutators of $3$-cycles in $A_4$, the sorting of $1, \dots, 59$ by shape, the allowed Sylow counts for every order discussed, the order and class sizes of $GL_3(\mathbb{F}_2)$, and the order and single involution of $SL_2(\mathbb{F}_5)$. It found every statement, every proof and every stated answer correct. It raised 10 objections, on framing and side remarks: 1 error, 0 gaps, 3 unclear, 6 nits. All 10 were accepted and fixed; none was rejected, none is open and no unit is disputed. Every unit is now marked `attacked`; those whose concrete claims the script asserts keep `script`.
+
+**The round-1 objections, and what was done about each.**
+
+1. [[grp.solvable.pair-groups-of-order-20-and-42]] (the answer to the prompt), unclear. The principle "whenever the order guarantees a proper non-trivial normal subgroup in every group of that order and of every divisor of it" was vacuous, since a group of prime order (and the trivial group) has no proper non-trivial normal subgroup. Now the hypothesis is asked only of the orders other than $1$ and primes, with a sentence saying why those are left out and why they do no harm.
+2. [[grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients]] (the paragraph "Comparing the three proofs", which belongs to the unit of Proof C), error. "C proves more, that every subgroup of $S_n$ containing all $3$-cycles is non-solvable" claimed a stronger conclusion that is not one: such a subgroup contains $A_n$, which the $3$-cycles generate, and $A_n$ has index $2$, so it is $A_n$ or $S_n$, the groups Proof A handles. The paragraph now says that C needs less (no derived subgroup is computed, and it does not use that the $3$-cycles generate $A_n$) and that its conclusion is no stronger, with that reason.
+3. [[grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple]] (the paragraph "Comparing the two proofs"), unclear. It suggested that only Proof B generalises to any divisor-closed set of orders. Proof A does too: a composition factor has order dividing $|G|$, so in the set, hence it is abelian simple and of prime order. The paragraph now says both generalise, and that Proof B's form (a least counterexample) is the one in which the reduction lemma, Burnside's theorem and the odd order theorem are usually organised.
+4. The same paragraph, nit. The Jordan–Hölder theorem is not needed to see that the composition factors are determined by the order: every composition series has factors of prime order, their orders multiply to $|G|$, and unique factorisation gives one $C_p$ for each prime factor $p$ of $|G|$ with multiplicity. The reference to Jordan–Hölder was replaced by this reason.
+5. [[grp.solvable.p-groups-solvable]] (the sentence after the statement), nit. "Both proofs below induct on the order" was wrong for Proof B, a construction in $n$ steps. Now: Proof A inducts on the order, and Proof B builds its chain in $n$ steps from a fact about finite $p$-groups.
+6. [[grp.solvable.p-groups-solvable]], [[grp.solvable.p-groups-solvable.proof-induct-through-the-centre]] and [[grp.solvable.p-groups-solvable.proof-chain-of-normal-subgroups-of-every-order]], nit. The statement "every composition factor of $G$ has order $p$" covers every composition series, and the proofs exhibited only one. Each proof now ends with the reason: a composition factor of a $p$-group is a simple $p$-group, abelian because its centre is non-trivial and normal, so of order $p$. The citation of [[grp.pgroups.centre-nontrivial]] was added to Proof B's Uses, Lagrange's theorem and [[grp.solvable.solvable-simple-is-prime-order]] to the Uses of both proofs where missing, and the `assumes` reason for [[grp.pgroups.centre-nontrivial]] was extended.
+7. [[grp.solvable.false-three-primes-always-solvable]] ("Where the tempting argument fails"), unclear. "Square-free and small enough" suggested a bound that does not exist: the proof for $pqr$ works for every product of three distinct primes. Now: the proof uses that the order is a product of three distinct primes, with no bound on their size; $60$ is not of that form because $2$ occurs twice, and at $60$ the count allows $n_5 = 6$, which $A_5$ realises.
+8. The section "Techniques in this lesson", the entry for [[tech.assemble-from-normal-subgroup-and-quotient]], nit. "In both proofs about order $60$" was ambiguous, and read as the two proofs on orders below $60$ it contradicted the comparison, since Proof A uses neither induction nor the closure theorem. Now: in Proof B on orders below $60$ and in the proof of the theorem on the smallest non-solvable group.
+9. The same section, the entry for [[tech.drop-a-hypothesis]], nit. "Every false statement drops one hypothesis" was followed by five examples for seven false statements. Now: five of the seven drop one hypothesis; the other two are named as confusions (subgroups for normal subgroups; "smallest" for "contained in every").
+10. Front matter, the `assumes` reason for [[grp.solvable.nonsolvable-section-criterion]], nit. The solution of Exercise 15 also uses part (b). The reason now lists Exercises 9, 15 and 16.
+
+**Changed in round 1.** The text of seven units changed: [[grp.solvable.pair-groups-of-order-20-and-42]], [[grp.solvable.p-groups-solvable]], [[grp.solvable.p-groups-solvable.proof-induct-through-the-centre]], [[grp.solvable.p-groups-solvable.proof-chain-of-normal-subgroups-of-every-order]], [[grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple]], [[grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients]] and [[grp.solvable.false-three-primes-always-solvable]]; so did the front matter (two `assumes` reasons and `checks`), the section "Techniques in this lesson" and this record. The only unit with an error in round 1 is among the seven; no unit had a gap. This changed text has not yet been re-examined: a second attack will examine these seven units, with the front matter and the section on techniques. No concrete claim changed, so the script is unchanged.
 
 **Script.** `checks/orders_and_symmetric_groups.py` (plain Python with sympy, permutations composed right to left, $[x,y] = xyx^{-1}y^{-1}$) asserts the concrete claims of the units marked `script`: for the pair, the allowed values of $n_5$ in order $20$ and of $n_7$ in order $42$ (and of $n_5$ in order $60$), the order of the affine groups of $\mathbb{F}_5$ and $\mathbb{F}_7$, that their elements of prime order $5$, resp. $7$, are exactly the non-identity translations, the fixed point and order of each non-translation, normality of the translations, the homomorphism to $\mathbb{F}_p^\times$ and its cyclic image; for the theorem that $A_n$ is perfect, the identity $(a\,b\,c) = [(a\,b\,d), (a\,c\,e)]$ for every ordered choice of five distinct points of $\lbrace 1, \dots, 7 \rbrace$, $A_5' = A_5$, $S_5' = A_5$, the twenty $3$-cycles as one class of $S_5$ and of $A_5$, and $S_n'$ of index $2$ with $A_n'$ equal to it for $n = 6, 7$; for the theorem on $S_n$ and its Proofs A and B, the derived series of $S_1, \dots, S_7$ (orders), the two products of $3$-cycles quoted, and that $n!/2$ is not prime for $4 \le n \le 11$; for the smallest non-solvable group, that $A_5$ has order $60$ and is not solvable; for the examples, the derived series of $S_5$ and the sorting of $1, \dots, 59$ by shape, with the six left-over orders, their factorisations and the orders with three prime divisors up to $60$; for the false statements, the class sizes and centre of $A_5$, all $64$ commutators of $3$-cycles in $A_4$ and $A_4' = V_4$, the two commutators quoted, the $59$ subgroups of $A_5$ and their orders and solvability, the order of $GL_3(\mathbb{F}_2)$, that it is perfect and simple (normal closures), its class sizes and $5 \nmid 168$, the count of $n_{13}$ in order $780$, and the simplicity of $C_3$; for the exercises, the answers of Exercises 1, 3, 4 (both commutators, and that every element of $A_5$ is a commutator), 5 ($n_2 = 3$, $n_3 = 4$ in $S_4$ from its $30$ subgroups), 6, 7 (the counts, the kernel $V_4$ in $S_4$ and the kernel of order $3$ in $C_3 \times A_4$), 8 (for all primes $p < q$ with $p < 60$, $q < 200$, the count forces $n_q = 1$ in order $p^2q^2$ except for $(2, 3)$; and the count in order $100$), 10 (order, non-solvability, centre and $31$ involutions of $A_5 \times C_2$, trivial centre of $S_5$), 11 (the arithmetic, and that left multiplication by an involution is odd in groups of order $10$, $30$ and $42$), 12 (the $156$ subgroups of $S_5$, which of them contain $A_5$, the largest solvable order $24$, and the solvable subgroup of order $48$ in $S_6$), 13 (order, centre, perfection, solvability of all proper subgroups, normal subgroups and the single involution of $SL_2(\mathbb{F}_5)$), 15, 16, 17 (factorisations and counts) and 18 (class sizes in $S_4$, $A_4$ and $A_5$, the centrality of the two elements quoted).
 

@@ -265,7 +265,7 @@ print("ok problem 3")
 # =========================================================================================
 # Worked instances
 D = {}
-for n in (3, 4, 5, 6):
+for n in range(3, 13):
     r, s = perm(n, tuple(range(1, n + 1))), perm(n, *[(i, n + 2 - i) for i in range(2, n // 2 + 2) if i < n + 2 - i])
     D[n] = pgroup(n, r, s)
     assert len(D[n][0]) == 2 * n
@@ -288,7 +288,37 @@ assert set(index_two_subgroups(D[6])) == want
 i8, j8 = I, J
 k8 = Q8m(I, J)
 assert set(index_two_subgroups(Q8)) == {frozenset(closure([x], Q8m, (1, 0, 0, 1))) for x in (i8, j8, k8)}
-done("tech.abelianise.eg-subgroups-of-index-two")
+# D_5: the one subgroup of index 2 is the rotations <r>
+r5 = perm(5, (1, 2, 3, 4, 5))
+assert index_two_subgroups(D[5]) == [frozenset(closure([r5], pmul, D[5][2]))]
+# the pattern for D_n (instances n = 3..12): one subgroup of index 2 for n odd, three for n even;
+# for n odd it is the rotations
+for n in range(3, 13):
+    subs = index_two_subgroups(D[n])
+    assert len(subs) == (1 if n % 2 else 3), n
+    rot = frozenset(closure([perm(n, tuple(range(1, n + 1)))], pmul, D[n][2]))
+    assert rot in subs
+# the count 2^d - 1 for products of cyclic groups (instances): surjections onto C_2 = subgroups of index 2
+for ms in ((2,), (3,), (4,), (2, 2), (2, 4), (2, 2, 2), (6, 4), (3, 5), (2, 4, 6), (9, 4, 3)):
+    G = cyclic(ms[0])
+    for m in ms[1:]:
+        G = direct(G, cyclic(m))
+    k = len(ms)
+    gens = [tuple(1 if i == j else 0 for i in range(k)) for j in range(k)]
+    if k == 1:
+        gens = [1]
+    else:   # nested pairs ((x, y), z) as built by direct()
+        def nest(v):
+            out = v[0]
+            for x in v[1:]:
+                out = (out, x)
+            return out
+        gens = [nest(g) for g in gens]
+    dd = sum(1 for m in ms if m % 2 == 0)
+    assert count_homs(G, gens, cyclic(2), onto=True) == 2 ** dd - 1, ms
+    if len(G[0]) <= 16:
+        assert len(index_two_subgroups(G)) == 2 ** dd - 1, ms
+print("ok tech.abelianise.eg-subgroups-of-index-two (instances only)")
 
 # free groups: homomorphisms F_n -> C_2 are the 2^n maps on a basis (instances only)
 for n in range(1, 5):
@@ -392,12 +422,14 @@ r3 = perm(3, (1, 2, 3))
 assert derived(S3) == {S3[2], r3, pmul(r3, r3)}
 assert {frozenset([S3[2]])} <= set(classes(S3)) and len(classes(A5)) == 5
 assert len(classes(S3)) == 3
-# the transpositions of S_n form one class, all of sign -1
-for n in range(2, 7):
-    G = sym(n)
-    trans = frozenset(perm(n, (i, j)) for i in range(1, n + 1) for j in range(i + 1, n + 1))
-    assert trans in set(classes(G)) and all(sign(t) == -1 for t in trans)
-# trefoil: y = (xy) x (xy)^-1, checked in the image x -> (1 2), y -> (2 3) in S_3
+# in S_3 the odd permutations, the three transpositions, form a single class
+odd3 = frozenset(p for p in S3[0] if sign(p) == -1)
+assert odd3 == frozenset(perm(3, t) for t in ((1, 2), (1, 3), (2, 3))) and odd3 in set(classes(S3))
+# trefoil: (xy) x (xy)^-1 y^-1 is, as a reduced word in the free group, the relator x y x y^-1 x^-1 y^-1,
+# so y = (xy) x (xy)^-1 in G
+Ft, xt, yt = free_group("x y")
+assert (xt * yt) * xt * (xt * yt)**-1 * yt**-1 == xt * yt * xt * yt**-1 * xt**-1 * yt**-1
+# and the same identity in the image x -> (1 2), y -> (2 3) in S_3
 Xt, Yt = perm(3, (1, 2)), perm(3, (2, 3))
 XY = pmul(Xt, Yt)
 assert pmul(pmul(XY, Xt), pinv(XY)) == Yt

@@ -293,6 +293,9 @@ H = D4.gen([D4.ix[(0, 1)]])
 assert not D4.normal(H)
 assert len(Q8.subgroups()) == 6  # 1, {+-1}, <i>, <j>, <k>, Q8
 assert sorted(g.name for g in LIST if all_normal(g) and not g.abelian()) == ["Q8"]
+assert Q8.stats() == {1: 1, 2: 1, 4: 6}  # -1 is the only element of order 2
+p13 = perm(3, (1, 3))
+assert pmul(pmul(p13, perm(3, (1, 2))), pinv(p13)) == perm(3, (2, 3))  # (1 3) carries (1 2) to (2 3)
 done("problem-1")
 
 # Problem 2: x^d = e has at most d solutions for all d  iff  cyclic, for every group in the list.
@@ -334,6 +337,9 @@ assert sorted(len(k) for k in A4.classes()) == [1, 3, 4, 4]
 c123 = perm(4, (1, 2, 3))
 assert sorted(g for g in S4.el if pmul(g, c123) == pmul(c123, g)) == sorted(pclosure([c123]))
 assert sum(1 for g in S4.el if cycle_type(g) == (3, 1)) == 8
+# For n = 1, A_1 = S_1 and no class splits; the criterion "centraliser inside A_n" is only
+# meaningful when A_n != S_n, which is why the lesson says n >= 2.
+assert len(list(permutations(range(1)))) == 1
 for n in range(2, 8):
     split = an_split_types(n)
     for ct, s in split.items():
@@ -357,6 +363,19 @@ for g in LIST:
 assert A4.orders_of_subgroups() == [1, 2, 3, 4, 12]
 assert sorted(g.name for g in LIST if not g.clt()) == ["A4"]
 assert S4.clt()
+assert S4.orders_of_subgroups() == [1, 2, 3, 4, 6, 8, 12, 24]
+three_cycles = [x for x in A4.el if cycle_type(x) == (3, 1)]
+assert len(three_cycles) == 8
+assert all(pmul(pmul(x, x), pmul(x, x)) == x for x in three_cycles)  # x = (x^2)^2
+squares = {A4.t[g][g] for g in range(A4.n)}
+assert len(squares) == 9  # e and the eight 3-cycles: more than 6
+# orders below 12: 1, a prime power, or twice an odd prime
+def prime_power(n):
+    ps = [p for p in range(2, n + 1) if n % p == 0 and all(p % q for q in range(2, p))]
+    return len(ps) == 1
+assert [n for n in range(2, 12) if prime_power(n)] == [2, 3, 4, 5, 7, 8, 9, 11]
+assert [n for n in range(2, 12) if not prime_power(n)] == [6, 10]
+assert len(LIST) == 28
 done("tech.ask-for-the-converse.eg-converse-of-lagrange")
 
 # eg-coprime-product-cyclic
@@ -443,6 +462,19 @@ assert not A5.solvable() and S4.solvable() and A4.solvable()
 assert 8 in S4.orders_of_subgroups() and 3 in S4.orders_of_subgroups()
 assert 15 not in A5.orders_of_subgroups() and 20 not in A5.orders_of_subgroups()
 assert sum(1 for H in A5.subgroups() if len(H) == 12) == 5
+# the five subgroups of order 12 are the point stabilisers, each the even permutations of the
+# other four points, a copy of A4
+stabs = {frozenset(i for i in range(60) if A5.el[i][pt] == pt) for pt in range(5)}
+assert {H for H in A5.subgroups() if len(H) == 12} == stabs
+for H in stabs:
+    sub = G("stab", [A5.el[i] for i in H], pmul)
+    assert sorted(sub.ord) == sorted(A4.ord) and not sub.abelian()
+    assert sorted(len(k) for k in sub.classes()) == [1, 3, 4, 4]
+# in S4: <(1 2 3)> has order 3, and <(1 2 3 4), (1 3)> is the symmetry group of the square
+assert len(pclosure([perm(4, (1, 2, 3))])) == 3
+sq = pclosure([perm(4, (1, 2, 3, 4)), perm(4, (1, 3))])
+edges = {frozenset(e) for e in ((0, 1), (1, 2), (2, 3), (3, 0))}
+assert sq == {g for g in S4.el if {frozenset(g[v] for v in e) for e in edges} == edges} and len(sq) == 8
 done("tech.ask-for-the-converse.eg-hall-converse")
 
 # =========================================================================================
@@ -461,7 +493,9 @@ done("tech.ask-for-the-converse.false-aut-abelian-means-cyclic")
 
 # false-one-hall-subgroup-is-enough
 assert all(not A5.normal(H) for H in A5.subgroups() if 1 < len(H) < 60)  # A5 is simple
-assert not A5.abelian()
+assert not A5.abelian() and not A5.solvable()
+assert all(60 // len(H) == 5 for H in A5.subgroups() if len(H) == 12)  # Hall {2, 3}-subgroups
+assert 20 not in A5.orders_of_subgroups() and 15 not in A5.orders_of_subgroups()  # {2,5}, {3,5} fail
 done("tech.ask-for-the-converse.false-one-hall-subgroup-is-enough")
 
 # false-solvable-groups-are-clt
@@ -471,6 +505,13 @@ assert A4.gen([A4.t[A4.t[x][y]][A4.inv[A4.t[y][x]]] for x in range(12) for y in 
 assert not any(A4.normal(H) for H in A4.subgroups() if len(H) in (2, 3))
 assert sorted(len(H) for H in A4.subgroups() if A4.normal(H)) == [1, 4, 12]
 assert all(g.solvable() for g in LIST)
+# S3 is supersolvable but has no normal subgroup of order 2: the abelian proof stops for d = 2
+A3s = S3.gen([S3.ix[(1, 0)]])
+assert len(A3s) == 3 and S3.normal(A3s)
+twos = [H for H in S3.subgroups() if len(H) == 2]
+assert len(twos) == 3 and not any(S3.normal(H) for H in twos)
+H0 = twos[0]
+assert all(any(frozenset(S3.conj(g, h) for h in H0) == H for g in range(6)) for H in twos)
 done("tech.ask-for-the-converse.false-solvable-groups-are-clt")
 
 # Near techniques: drop a hypothesis / converse for "finite abelian => CLT"; dualise for cyclic.
@@ -487,6 +528,10 @@ for g in (V4, S3):
     for H in g.subgroups():
         if len(H) < g.n:
             assert any(len(H) == g.ord[h] for h in H)
+assert sorted(len(H) for H in S3.subgroups() if S3.normal(H) and len(H) > 1) == [3, 6]
+# the converse worth asking for the search paragraph: at most n subgroups
+assert [len(cyclic(n).subgroups()) for n in range(1, 5)] == [1, 2, 2, 3]
+assert len(V4.subgroups()) == 5 and sum(1 for H in V4.subgroups() if len(H) == 2) == 3
 done("near-techniques")
 
 # =========================================================================================
@@ -520,6 +565,8 @@ for g in LIST + [S4]:
         for N in nor:
             MN = g.product_set(M, N)
             assert MN in g.subgroups() and g.normal(MN)
+            assert MN == g.gen(list(M | N))  # MN is the join
+            assert g.normal(M & N)
 done("x.tech.ask-for-the-converse.04")
 
 # Exercise 5: a subgroup of prime index need not be normal; S3 is the smallest witness.
@@ -528,6 +575,10 @@ assert S3.n // len(H) == 3 and not S3.normal(H)
 for g in LIST:
     if g.n < 6:
         assert g.abelian()
+assert pmul(pmul(p13, perm(3, (1, 2))), pinv(p13)) == perm(3, (2, 3))
+C6 = by_name("C6")
+H6 = C6.gen([3])
+assert len(H6) == 2 and C6.n // len(H6) == 3 and C6.normal(H6)  # normal, index 3, not the smallest prime
 done("x.tech.ask-for-the-converse.05")
 
 
@@ -614,6 +665,11 @@ for g in LIST:
     if g.n < 8 or g.abelian():
         assert unique_prime_subgroups(g) == g.cyclic(), g.name
 assert sorted(g.name for g in LIST if unique_prime_subgroups(g) and not g.cyclic()) == ["Dic3", "Q8"]
+assert sorted(g.name for g in LIST if g.n < 8 and not g.cyclic()) == ["C2xC2", "D3"]
+for g in (V4, S3):
+    assert sum(1 for H in g.subgroups() if len(H) == 2) == 3
+assert [by_name(nm).stats().get(2, 0) for nm in ("C2xC4", "C2xC2xC2", "D4", "Q8")] == [3, 7, 5, 1]
+assert sorted(g.name for g in LIST if g.n == 8 and not g.cyclic()) == ["C2xC2xC2", "C2xC4", "D4", "Q8"]
 done("x.tech.ask-for-the-converse.09")
 
 # Exercise 10: at most one subgroup of each order  iff  cyclic.
@@ -737,6 +793,34 @@ for g in LIST:
     if all_permute(g):
         assert all_normal(g), g.name
 assert all_permute(Q8) and not all_permute(D4) and not all_permute(S3)
+assert sorted(g.name for g in LIST if not g.abelian()) == sorted(
+    ["D3", "D4", "Q8", "D5", "A4", "D6", "Dic3", "D7"])
+for n in range(3, 8):  # in D_n, {e, s}{e, rs} = {e, s, rs, r^-1}, not a subgroup
+    Dn = dihedral(n)
+    P = Dn.product_set(Dn.gen([Dn.ix[(0, 1)]]), Dn.gen([Dn.ix[(1, 1)]]))
+    assert P == frozenset(Dn.ix[x] for x in [(0, 0), (0, 1), (1, 1), (n - 1, 0)])
+    assert Dn.ix[(n - 2, 0)] not in P and P not in Dn.subgroups()
+P = A4.product_set(A4.gen([A4.ix[perm(4, (1, 2, 3))]]), A4.gen([A4.ix[perm(4, (1, 2, 4))]]))
+assert len(P) == 9
+Dic3 = by_name("Dic3")
+c4 = [H for H in Dic3.subgroups() if len(H) == 4]
+assert len(c4) == 3 and all(any(Dic3.ord[h] == 4 for h in H) for H in c4)
+two = [H for H in Dic3.subgroups() if len(H) == 2]
+assert len(two) == 1
+for H in c4:
+    for K in c4:
+        if H != K:
+            assert H & K == two[0] and len(Dic3.product_set(H, K)) == 8
+a4m = M16.ix[(4, 0)]
+assert all(M16.t[a4m][g] == M16.t[g][a4m] for g in range(16))  # a^4 is central
+for i in range(8):  # (a^i b)^2 = a^(6i)
+    x = M16.ix[(i, 1)]
+    assert M16.t[x][x] == M16.ix[(6 * i % 8, 0)]
+    assert (M16.t[x][x] == M16.e) == (i in (0, 4))
+comms = {M16.t[M16.t[g][h]][M16.inv[M16.t[h][g]]] for g in range(16) for h in range(16)}
+assert comms <= {M16.e, a4m}
+assert all(M16.normal(H) for H in M16.subgroups() if a4m in H)
+assert {H for H in M16.subgroups() if a4m not in H} == {frozenset([M16.e]), Hb, M16.gen([M16.ix[(4, 1)]])}
 
 
 def join(g, H, K):
@@ -749,4 +833,12 @@ def modular(g):
 
 
 assert modular(S3) and modular(M16) and modular(Q8)
+# S3: its four proper non-trivial subgroups meet pairwise in e and join pairwise to S3
+mid = [H for H in S3.subgroups() if 1 < len(H) < 6]
+assert len(mid) == 4
+for H in mid:
+    for K in mid:
+        if H != K:
+            assert H & K == frozenset([S3.e]) and join(S3, H, K) == frozenset(range(6))
+assert S3.product_set(twos[0], twos[1]) not in S3.subgroups()
 done("x.tech.ask-for-the-converse.15")

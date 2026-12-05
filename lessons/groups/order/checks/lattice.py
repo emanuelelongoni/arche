@@ -446,6 +446,10 @@ done("grp.order.false-meets-suffice")
 # --- grp.order.false-lattice-complement-is-group-complement ----------------------------
 assert T1 & T2 == E3 and join(T1, T2, 3) == S3 and len(product_set(T1, T2)) == 4
 assert product_set(T1, T2) != product_set(T2, T1)
+# (1 2)(1 3) = (1 3 2) lies in T12 T13; T13 T12 is {e, (1 2), (1 3), (1 2 3)} (points from 0 here)
+assert mul(cyc(3, (0, 1)), cyc(3, (0, 2))) == cyc(3, (0, 2, 1)) and cyc(3, (0, 2, 1)) in product_set(T1, T2)
+assert set(product_set(T2, T1)) == {identity(3), cyc(3, (0, 1)), cyc(3, (0, 2)), cyc(3, (0, 1, 2))}
+assert mul(cyc(3, (0, 2)), cyc(3, (0, 1))) == cyc(3, (0, 1, 2))
 done("grp.order.false-lattice-complement-is-group-complement")
 
 

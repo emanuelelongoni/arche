@@ -422,6 +422,23 @@ for n in (15, 30, 210):
 assert {d: frozenset(p for p in (3, 5) if d % p == 0) for d in (1, 3, 5, 15)} == {
     1: frozenset(), 3: frozenset([3]), 5: frozenset([5]), 15: frozenset([3, 5])}
 assert len(divisors(12)) == 6 and 6 not in {2 ** k for k in range(10)}
+# not squarefree: compare atoms and sizes (round-1 objection 1)
+for n in range(1, 201):
+    fn, Dn = factor(n), divisors(n)
+    k = len(fn)
+    assert atoms(Dn, divides) == set(fn)                       # the atoms of D(n) are its primes
+    prod_ = 1
+    for a in fn.values():
+        prod_ *= a + 1
+    assert len(Dn) == prod_
+    assert (len(Dn) == 2 ** k) == all(a == 1 for a in fn.values())
+for n in (8, 24, 27, 40, 54, 56):
+    Dn = divisors(n)
+    m = len(Dn).bit_length() - 1
+    assert len(Dn) == 2 ** m and any(a > 1 for a in factor(n).values())
+    Pm = [frozenset(c) for j in range(m + 1) for c in combinations(range(m), j)]
+    assert len(atoms(Dn, divides)) < m == len(atoms(Pm, sub))
+    assert not isomorphic(Dn, divides, Pm, sub)
 done("grp.order.eg-subsets-as-squarefree-divisors")
 
 
@@ -648,6 +665,10 @@ assert verdict == {"conj": (True, False, True), "cap": (True, False, False), "ti
 assert all(maps["cap"](H) == E3 and maps["times"](H) == ALL3 and maps["core"](H) == E3
            and maps["ncl"](H) == ALL3 and maps["cent"](H) == H for H in (H12, H13, H23))
 assert len({maps["cent"](H) for H in S3s}) == 6
+assert all(maps["norm"](H) == ALL3 for H in (E3, A3, ALL3))                  # (e): three subgroups share a value
+assert all(maps["norm"](H) == H for H in (H12, H13, H23))
+# "Where else": H -> H & <ab> in V_4 is the preimage map of the inclusion of <ab>
+assert Ga & Gab == Gb & Gab == frozenset([V4["e"]]) and join(V4, Ga, Gb) & Gab == Gab
 for k in ("conj", "cap", "times", "core", "ncl"):
     f = maps[k]
     assert f(E3) < f(ALL3)

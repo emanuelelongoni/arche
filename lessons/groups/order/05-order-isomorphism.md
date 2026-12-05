@@ -65,11 +65,11 @@ assumes:
   - id: grp.homs.correspondence
     reason: Proof B of the theorem on cyclic groups, the example on D_4 and Exercise 9 use the correspondence between subgroups of G/N and subgroups of G containing N.
   - id: grp.homs.aut-of-cyclic
-    reason: The solution of Exercise 14(a) uses that Aut(C_6) has order 2.
+    reason: The C_6 case of the solution of Exercise 14 uses that Aut(C_6) has order 2.
   - id: grp.homs.aut-of-v4
-    reason: The solution of Exercise 14(b) uses that every permutation of the three involutions of V_4 extends to an automorphism.
+    reason: The V_4 case of the solution of Exercise 14 uses that every permutation of the three involutions of V_4 extends to an automorphism.
   - id: grp.homs.aut-of-s3
-    reason: The solution of Exercise 14(c) uses that every automorphism of S_3 is conjugation by a unique element.
+    reason: The S_3 case of the solution of Exercise 14 uses that every automorphism of S_3 is conjugation by a unique element.
   - id: grp.products.direct-product
     reason: The examples and Exercises 10, 11 and 17 use the direct products C_3 × C_3, C_4 × C_2, C_2 × C_2 × C_2, C_6 × C_2 and C_8 × C_2.
   - id: grp.classification.order-8
@@ -124,7 +124,7 @@ connections:
     reason: Proof A needs the list of subgroups of a cyclic group, one of each order dividing the order of the group.
 checks:
   scripts: [checks/order_isomorphism.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 8, open: 0, note: "one round so far: round 1 (2026-12-05), by an attacker given only this file, read the whole lesson and raised 8 (1 error, 1 gap, 1 unclear, 5 nits), all accepted and fixed; the units changed after round 1 (the example on squarefree divisors, the theorem on invariants and its proof, Proof A on cyclic groups, Exercises 2, 3 and 5, the front matter and the section on techniques) have not yet been attacked again"}
 ---
 
 # Order-preserving maps and order isomorphisms
@@ -135,7 +135,7 @@ Throughout, $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, and $a \mid b$ means 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.order.pair-c12-and-two-subsets check=script -->
+<!-- unit: kind=pair id=grp.order.pair-c12-and-two-subsets check=attacked,script -->
 **Two matchings that keep the order.**
 
 *Case 1: the subgroups of $C_{12}$ and the divisors of $12$.* Let $C_{12} = \langle a \rangle$. It has exactly one subgroup of each order $d$ dividing $12$, namely $\langle a^{12/d} \rangle$ ([[grp.foundations.subgroups-of-cyclic]]):
@@ -169,7 +169,7 @@ One direction is not enough. The bijection $\varnothing \mapsto 1$, $\lbrace a \
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.order.order-preserving-map check=none -->
+<!-- unit: kind=definition id=grp.order.order-preserving-map check=attacked -->
 **Definition (order-preserving and order-reversing maps, order embeddings).** Let $P$ and $Q$ be posets, both orders written $\le$, and let $f \colon P \to Q$ be a map.
 
 - $f$ is *order-preserving* (or *monotone*) if $x \le y$ implies $f(x) \le f(y)$, for all $x, y \in P$.
@@ -179,7 +179,7 @@ One direction is not enough. The bijection $\varnothing \mapsto 1$, $\lbrace a \
 
 The identity map of a poset is an order embedding. If $f \colon P \to Q$ and $g \colon Q \to R$ are order-preserving, so is $g \circ f$: $x \le y$ gives $f(x) \le f(y)$, which gives $g(f(x)) \le g(f(y))$. The composite of two order-reversing maps is order-preserving, by the same two steps with the inequality turned over twice, and the composite of an order-preserving and an order-reversing map, in either order, is order-reversing. The restriction of an order-preserving map to a subposet is order-preserving, and the inclusion of a subposet with the induced order is an order embedding, by the definition of the induced order.
 
-<!-- unit: kind=theorem id=grp.order.order-isomorphism check=none -->
+<!-- unit: kind=theorem id=grp.order.order-isomorphism check=attacked -->
 **Definition and theorem (order isomorphism).** An *order isomorphism* from $P$ to $Q$ is a bijection $f \colon P \to Q$ such that $x \le y \iff f(x) \le f(y)$ for all $x, y \in P$. If one exists, $P$ and $Q$ are *isomorphic*, written $P \cong Q$. An order isomorphism from $P$ to itself is an *automorphism* of $P$. An order isomorphism from $P$ to $Q^{\mathrm{op}}$, that is, a bijection with $x \le y \iff f(y) \le f(x)$, is an *anti-isomorphism* from $P$ to $Q$.
 
 For a map $f \colon P \to Q$ the following are equivalent:
@@ -195,7 +195,7 @@ Moreover:
 
 A bijection that is only order-preserving need not be an order isomorphism ([[grp.order.false-monotone-bijection-is-isomorphism]]); in (c) the inverse must be assumed order-preserving.
 
-<!-- unit: kind=definition id=grp.order.product-order check=none -->
+<!-- unit: kind=definition id=grp.order.product-order check=attacked -->
 **Definition (product order).** Let $(P_i)_{i \in I}$ be a family of posets ([[grp.order.family]]). On the Cartesian product $\prod_{i \in I} P_i$ ([[grp.order.cartesian-product]]) put
 
 $$x \le y \iff x_i \le y_i \text{ for every } i \in I .$$
@@ -204,7 +204,7 @@ This is a partial order, checked one coordinate at a time. It is reflexive becau
 
 For $I = [n]$ the rule reads $(x_1, \dots, x_n) \le (y_1, \dots, y_n)$ iff $x_i \le y_i$ for each $i$. Two cases recur: $\lbrace 0, 1 \rbrace^n$, with $0 < 1$ in each factor; and products of finite chains $\lbrace 0, 1, \dots, a_1 \rbrace \times \dots \times \lbrace 0, 1, \dots, a_k \rbrace$ with the usual order in each factor. The product order is not total once two factors each have two distinct comparable elements: in $\lbrace 0, 1 \rbrace^2$ the elements $(1, 0)$ and $(0, 1)$ are incomparable. It is not the lexicographic order, which compares first coordinates first and is total when every factor is.
 
-<!-- unit: kind=theorem id=grp.order.isomorphism-invariants check=none -->
+<!-- unit: kind=theorem id=grp.order.isomorphism-invariants check=attacked -->
 **Theorem (what an order isomorphism carries across).** Let $f \colon P \to Q$ be an order isomorphism, let $S \subseteq P$, and let $x, y, u \in P$.
 
 1. $u$ is an upper bound of $S$ if and only if $f(u)$ is an upper bound of $f(S)$, and $u = \sup S$ if and only if $f(u) = \sup f(S)$. So $S$ has a supremum in $P$ if and only if $f(S)$ has one in $Q$, and then $f(\sup S) = \sup f(S)$. The same holds for lower bounds and infima.
@@ -214,19 +214,19 @@ For $I = [n]$ the rule reads $(x_1, \dots, x_n) \le (y_1, \dots, y_n)$ iff $x_i 
 5. $f({\downarrow} x) = {\downarrow} f(x)$, $f({\uparrow} x) = {\uparrow} f(x)$ and $f([x, y]) = [f(x), f(y)]$, and the restrictions of $f$ to these subposets are order isomorphisms onto them.
 6. Consequently isomorphic posets have the same number of elements, of pairs $x < y$, of covering pairs, of maximal and of minimal elements; one has a greatest (or least) element if and only if the other does; and the largest number of elements in a chain, and in an antichain, is the same for both, when it exists.
 
-If $f$ is an anti-isomorphism instead, statements 1 to 5 hold with upper and lower, supremum and infimum, maximal and minimal, greatest and least, ${\downarrow}$ and ${\uparrow}$ exchanged, with "$f(y)$ covers $f(x)$" replaced by "$f(x)$ covers $f(y)$", and with $f([x, y]) = [f(y), f(x)]$; statement 6 holds with the numbers of maximal and minimal elements exchanged. For finite posets, statement 3 says that the Hasse diagram of $Q$ is that of $P$ with its labels changed, and turned upside down when $f$ is an anti-isomorphism.
+If $f$ is an anti-isomorphism instead, statements 1 to 5 hold with upper and lower, supremum and infimum, maximal and minimal, greatest and least, ${\downarrow}$ and ${\uparrow}$ exchanged, with "$f(y)$ covers $f(x)$" replaced by "$f(x)$ covers $f(y)$", and with $f([x, y]) = [f(y), f(x)]$; statement 6 holds with the numbers of maximal and minimal elements exchanged, and with greatest and least exchanged: $P$ has a greatest element if and only if $Q$ has a least one, and the other way round. For finite posets, statement 3 says that the Hasse diagram of $Q$ is that of $P$ with its labels changed, and turned upside down when $f$ is an anti-isomorphism.
 
-<!-- unit: kind=theorem id=grp.order.finite-monotone-bijection check=none -->
+<!-- unit: kind=theorem id=grp.order.finite-monotone-bijection check=attacked -->
 **Theorem (order-preserving bijections of a finite poset).** Let $P$ be a finite poset and $f \colon P \to P$ an order-preserving bijection. Then $f$ is an automorphism of $P$.
 
 More generally, if $P$ and $Q$ are finite posets with the same number of pairs $(x, y)$ satisfying $x \le y$, then every order-preserving bijection from $P$ to $Q$ is an order isomorphism.
 
 Both hypotheses are used. Without finiteness the theorem fails ([[grp.order.false-monotone-self-bijection-infinite]]); with two different posets of the same size it fails ([[grp.order.false-monotone-bijection-is-isomorphism]]).
 
-<!-- unit: kind=theorem id=grp.order.down-set-embedding check=none -->
+<!-- unit: kind=theorem id=grp.order.down-set-embedding check=attacked -->
 **Theorem (every poset is a family of sets).** Let $P$ be a poset. The map $P \to \mathcal{P}(P)$, $x \mapsto {\downarrow} x$, sending each element to its principal down-set ([[grp.order.interval-and-down-set]]), is an order embedding. Hence $P$ is isomorphic to the family $\lbrace {\downarrow} x : x \in P \rbrace$ of subsets of $P$, ordered by inclusion.
 
-<!-- unit: kind=theorem id=grp.order.subgroups-of-cyclic-as-divisors check=none -->
+<!-- unit: kind=theorem id=grp.order.subgroups-of-cyclic-as-divisors check=attacked -->
 **Theorem (subgroups of cyclic groups as divisors).**
 
 1. Let $G$ be cyclic of order $n \ge 1$. The map sending $d \in D(n)$ to the unique subgroup of $G$ of order $d$ is an order isomorphism from $D(n)$ to $\operatorname{Sub}(G)$. If $G = \langle g \rangle$, the subgroup of order $d$ is $\langle g^{n/d} \rangle$.
@@ -234,7 +234,7 @@ Both hypotheses are used. Without finiteness the theorem fails ([[grp.order.fals
 
 So $\operatorname{Sub}(C_m) \cong \operatorname{Sub}(C_n)$ whenever $D(m) \cong D(n)$; Exercise 12 says exactly when that happens.
 
-<!-- unit: kind=theorem id=grp.order.maps-induced-on-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.order.maps-induced-on-subgroups check=attacked -->
 **Theorem (maps induced on subgroup posets).** Let $f \colon G \to H$ be a homomorphism. The image of a subgroup of $G$ is a subgroup of $H$, and the preimage of a subgroup of $H$ is a subgroup of $G$ ([[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]]), so there are maps
 
 $$f_\ast \colon \operatorname{Sub}(G) \to \operatorname{Sub}(H),\ A \mapsto f(A), \qquad f^\ast \colon \operatorname{Sub}(H) \to \operatorname{Sub}(G),\ B \mapsto f^{-1}(B) .$$
@@ -248,7 +248,7 @@ The converse of statement 3 is false ([[grp.order.false-subgroup-poset-determine
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.order.order-isomorphism.proof-embedding-is-injective of=grp.order.order-isomorphism check=none -->
+<!-- unit: kind=proof id=grp.order.order-isomorphism.proof-embedding-is-injective of=grp.order.order-isomorphism check=attacked -->
 **Proof of the theorem on order isomorphisms.**
 
 *Idea.* An order embedding is injective because antisymmetry turns $f(x) = f(y)$ into $x = y$. Its inverse on the image preserves the order because the embedding reflects it.
@@ -268,7 +268,7 @@ The converse of statement 3 is false ([[grp.order.false-subgroup-poset-determine
 *Uses.* [[grp.order.poset]], [[grp.order.one-sided-inverses]], [[grp.foundations.symmetric-group-of-set]].
 *Packaging.* Direct; a cycle of implications.
 
-<!-- unit: kind=proof id=grp.order.isomorphism-invariants.proof-transport-the-defining-property of=grp.order.isomorphism-invariants check=none -->
+<!-- unit: kind=proof id=grp.order.isomorphism-invariants.proof-transport-the-defining-property of=grp.order.isomorphism-invariants check=attacked -->
 **Proof of the theorem on what an isomorphism carries across.**
 
 *Idea.* Each notion is defined from the order alone. Apply $f$ to the definition to get one direction, and use that $f$ is onto and reflects the order to get the other.
@@ -287,12 +287,12 @@ Two facts are used throughout. Every element of $Q$ is $f(v)$ for exactly one $v
 
 *Statement 6.* The rule $(x, y) \mapsto (f(x), f(y))$ is a bijection from $P \times P$ to $Q \times Q$, and by the facts above and statement 3 it maps the pairs with $x < y$ onto the pairs with $f(x) < f(y)$, and covering pairs onto covering pairs. By statement 2, $f$ maps the maximal (minimal) elements onto the maximal (minimal) elements. By statement 4, it maps chains onto chains and antichains onto antichains, keeping their sizes because it is injective.
 
-*Anti-isomorphisms.* An anti-isomorphism $P \to Q$ is an order isomorphism $P \to Q^{\mathrm{op}}$. Apply statements 1 to 6 to it, and translate each notion in $Q^{\mathrm{op}}$ back to $Q$: an upper bound in $Q^{\mathrm{op}}$ is a lower bound in $Q$, a maximal element of $Q^{\mathrm{op}}$ is a minimal element of $Q$, "$w$ covers $v$ in $Q^{\mathrm{op}}$" means "$v$ covers $w$ in $Q$", and a chain or antichain of $Q^{\mathrm{op}}$ is one of $Q$. $\blacksquare$
+*Anti-isomorphisms.* An anti-isomorphism $P \to Q$ is an order isomorphism $P \to Q^{\mathrm{op}}$. Apply statements 1 to 6 to it, and translate each notion in $Q^{\mathrm{op}}$ back to $Q$: an upper bound in $Q^{\mathrm{op}}$ is a lower bound in $Q$, a maximal element of $Q^{\mathrm{op}}$ is a minimal element of $Q$, a greatest element of $Q^{\mathrm{op}}$ is a least element of $Q$, "$w$ covers $v$ in $Q^{\mathrm{op}}$" means "$v$ covers $w$ in $Q$", and a chain or antichain of $Q^{\mathrm{op}}$ is one of $Q$. $\blacksquare$
 
 *Uses.* [[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]], [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].
 *Packaging.* Direct; each statement is a chain of equivalences.
 
-<!-- unit: kind=proof id=grp.order.finite-monotone-bijection.proof-inverse-is-a-power of=grp.order.finite-monotone-bijection check=none -->
+<!-- unit: kind=proof id=grp.order.finite-monotone-bijection.proof-inverse-is-a-power of=grp.order.finite-monotone-bijection check=attacked -->
 **Proof A: the inverse is a power of $f$.**
 
 *Idea.* A permutation of a finite set has finite order $k$, so its inverse is its $(k-1)$-th power, and a composite of order-preserving maps is order-preserving.
@@ -304,7 +304,7 @@ The group can be avoided: the maps $f, f^2, f^3, \dots$ all lie in the finite se
 *Uses.* [[grp.foundations.symmetric-group-of-set]], [[grp.foundations.finite-group-finite-orders]], [[grp.order.order-preserving-map]], [[grp.order.order-isomorphism]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.order.finite-monotone-bijection.proof-count-comparable-pairs of=grp.order.finite-monotone-bijection check=none -->
+<!-- unit: kind=proof id=grp.order.finite-monotone-bijection.proof-count-comparable-pairs of=grp.order.finite-monotone-bijection check=attacked -->
 **Proof B: count the comparable pairs.**
 
 *Idea.* $f$ sends the finite set of comparable pairs of $P$ injectively into that of $Q$. When the two sets have the same size the map is onto, so every comparable pair of values comes from a comparable pair.
@@ -318,7 +318,7 @@ Now let $f(x) \le f(y)$. Then $(f(x), f(y)) \in R_Q = F(R_P)$, so $(f(x), f(y)) 
 
 **Comparing the two proofs.** Proof A uses that $f$ maps $P$ to itself, so that it can be composed with itself; it never looks at the order beyond the fact that composites of order-preserving maps are order-preserving, so it works for any finite structure whose structure-preserving maps compose. Proof B never composes $f$ with itself; it compares numbers of comparable pairs, and so it covers bijections between two different posets, where Proof A has nothing to iterate. Proof B also shows what goes wrong for two different finite posets: $f$ is an isomorphism exactly when $Q$ has no more comparable pairs than $P$. Both fail for infinite posets, at the place where finiteness enters: in Proof A the permutation may have infinite order, and in Proof B an injective map of an infinite set into itself may miss something ([[grp.order.false-monotone-self-bijection-infinite]]). The same two ideas prove that a non-empty finite subset of a group closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]): the inverse of an element is a positive power of it, or left multiplication by an element maps the finite subset injectively into itself and so onto it.
 
-<!-- unit: kind=proof id=grp.order.down-set-embedding.proof-membership-is-the-order of=grp.order.down-set-embedding check=none -->
+<!-- unit: kind=proof id=grp.order.down-set-embedding.proof-membership-is-the-order of=grp.order.down-set-embedding check=attacked -->
 **Proof of the down-set embedding.**
 
 *Idea.* $x \le y$ says that $x$ lies in ${\downarrow} y$, and by transitivity and reflexivity that is the same as ${\downarrow} x \subseteq {\downarrow} y$.
@@ -330,19 +330,19 @@ Suppose $x \le y$. If $z \in {\downarrow} x$ then $z \le x \le y$, so $z \le y$ 
 
 The theorem is to posets what Cayley's theorem ([[grp.permutations.cayley]]) is to groups: an abstract structure is realised concretely by letting it act on itself. The ground set $P$ is often larger than needed; Exercise 16 represents the six divisors of $12$ by subsets of a three-element set.
 
-<!-- unit: kind=proof id=grp.order.subgroups-of-cyclic-as-divisors.proof-one-subgroup-of-each-order of=grp.order.subgroups-of-cyclic-as-divisors check=none -->
+<!-- unit: kind=proof id=grp.order.subgroups-of-cyclic-as-divisors.proof-one-subgroup-of-each-order of=grp.order.subgroups-of-cyclic-as-divisors check=attacked -->
 **Proof A: one subgroup of each order.**
 
 *Idea.* $C_n$ has exactly one subgroup of each order $d$ dividing $n$, and the subgroup of order $d$ lies inside the subgroup of order $d'$ exactly when $d \mid d'$: one way by writing a generator as a power, the other by Lagrange's theorem.
 
 *Statement 1.* Let $G = \langle g \rangle$ have order $n$. For each $d \mid n$, $H_d = \langle g^{n/d} \rangle$ is the only subgroup of order $d$, and every subgroup of $G$ is one of these ([[grp.foundations.subgroups-of-cyclic]]). So $d \mapsto H_d$ is a bijection from $D(n)$ to $\operatorname{Sub}(G)$. If $d \mid d'$, write $d' = dk$; then $n/d = (n/d') k$, so $g^{n/d} = (g^{n/d'})^k$ lies in $H_{d'}$, and therefore $H_d \le H_{d'}$. Conversely, if $H_d \le H_{d'}$ then $H_d$ is a subgroup of the finite group $H_{d'}$, so $d$ divides $d'$ by Lagrange's theorem ([[grp.cosets.lagrange]]). So $d \mid d' \iff H_d \le H_{d'}$.
 
-*Statement 2.* If $m \mid m'$ then $m' \in m\mathbb{Z}$, and $m\mathbb{Z}$ is a subgroup, so it contains every multiple of $m'$: $m'\mathbb{Z} \subseteq m\mathbb{Z}$. If $m'\mathbb{Z} \subseteq m\mathbb{Z}$ then $m' \in m\mathbb{Z}$, which says $m \mid m'$. Every subgroup of $\mathbb{Z}$ is $m\mathbb{Z}$ for some $m \in \mathbb{N}$ ([[grp.foundations.subgroups-of-z]]), so the map is surjective. It is injective: if $m\mathbb{Z} = m'\mathbb{Z}$ then $m \mid m'$ and $m' \mid m$, and divisibility is antisymmetric on $\mathbb{N}$ (if $m' = mk$ and $m = m'l$ with $m \ne 0$ then $kl = 1$, so $k = l = 1$ as $k, l \ge 0$; and if $m = 0$ then $m' = 0$). So it is a bijection that reverses and reflects the order, an anti-isomorphism. $\blacksquare$
+*Statement 2.* If $m \mid m'$ then $m' \in m\mathbb{Z}$, and $m\mathbb{Z}$ is a subgroup, so it contains every multiple of $m'$: $m'\mathbb{Z} \subseteq m\mathbb{Z}$. If $m'\mathbb{Z} \subseteq m\mathbb{Z}$ then $m' \in m\mathbb{Z}$, which says $m \mid m'$. Every subgroup of $\mathbb{Z}$ is $m\mathbb{Z}$ for some $m \in \mathbb{N}$ ([[grp.foundations.subgroups-of-z]]), so the map is surjective. It is injective: if $m\mathbb{Z} = m'\mathbb{Z}$ then $m \mid m'$ and $m' \mid m$, and divisibility is antisymmetric on $\mathbb{N}$ (let $m' = mk$ and $m = m'l$ with integers $k, l$; if $m \ne 0$ then $m = mkl$, so $kl = 1$, and $k \ge 0$ because $m > 0$ and $m' = mk \ge 0$, so $k = 1$ and $m' = m$; if $m = 0$ then $m' = mk = 0$). So it is a bijection that reverses and reflects the order, an anti-isomorphism. $\blacksquare$
 
 *Uses.* [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.foundations.subgroups-of-z]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.order.subgroups-of-cyclic-as-divisors.proof-pull-back-from-the-integers of=grp.order.subgroups-of-cyclic-as-divisors check=none -->
+<!-- unit: kind=proof id=grp.order.subgroups-of-cyclic-as-divisors.proof-pull-back-from-the-integers of=grp.order.subgroups-of-cyclic-as-divisors check=attacked -->
 **Proof B of statement 1: pull back from the integers.**
 
 *Idea.* Do not look inside $C_n$ at all. The subgroups of $\mathbb{Z}/n\mathbb{Z}$ are the subgroups $m\mathbb{Z}$ of $\mathbb{Z}$ that contain $n\mathbb{Z}$, and there containment is divisibility, turned over. Turning over a second time, by $d \mapsto n/d$, gives the theorem.
@@ -358,7 +358,7 @@ where the last step holds because $(n/d)/(n/d') = d'/d$, which is a whole number
 
 **Comparing the two proofs.** Proof A works inside $C_n$ and needs Lagrange's theorem for the reverse implication. Proof B never computes inside $C_n$: it moves the question to $\mathbb{Z}$, where containment of subgroups is divisibility by definition, and the correspondence theorem carries the answer down. It also explains why divisibility appears with the order turned over twice: once from $m \mapsto m\mathbb{Z}$ and once from $d \mapsto n/d$. Proof B generalises to any quotient: $\operatorname{Sub}(G/N)$ is the interval above $N$ in $\operatorname{Sub}(G)$. Proof A generalises to any finite group with at most one subgroup of each order, but such groups are cyclic ([[grp.foundations.cyclic-iff-unique-subgroups]]), so nothing new is gained.
 
-<!-- unit: kind=proof id=grp.order.maps-induced-on-subgroups.proof-image-below-iff-below-preimage of=grp.order.maps-induced-on-subgroups check=none -->
+<!-- unit: kind=proof id=grp.order.maps-induced-on-subgroups.proof-image-below-iff-below-preimage of=grp.order.maps-induced-on-subgroups check=attacked -->
 **Proof of the theorem on induced maps.**
 
 *Idea.* $f(A)$ lies in $B$ iff every element of $A$ lands in $B$ iff $A$ lies in $f^{-1}(B)$. Monotonicity of both maps is read off from this one equivalence.
@@ -378,47 +378,47 @@ Statement 1 makes the pair $(f_\ast, f^\ast)$ a Galois connection in its order-p
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.order.eg-subsets-as-squarefree-divisors check=script -->
+<!-- unit: kind=example id=grp.order.eg-subsets-as-squarefree-divisors check=attacked,script -->
 **Example (squarefree divisors are subsets).** Let $n = p_1 p_2 \cdots p_k$ be a product of $k$ distinct primes. Send $d \in D(n)$ to the set $\lbrace p_i : p_i \mid d \rbrace$. By unique factorisation, $d$ is the product of the primes in its set, so the map is a bijection from $D(n)$ onto $\mathcal{P}(\lbrace p_1, \dots, p_k \rbrace)$ with inverse $S \mapsto \prod_{p \in S} p$; and $d \mid d'$ iff every prime dividing $d$ divides $d'$, iff the set of $d$ lies in the set of $d'$. So $D(n) \cong \mathcal{P}(\lbrace p_1, \dots, p_k \rbrace)$, and with Exercise 3, $D(n) \cong \lbrace 0, 1 \rbrace^k$.
 
-For $n = 15$ and the labels $a = 3$, $b = 5$ this is the matching of Case 2 of the pair: $\varnothing \mapsto 1$, $\lbrace a \rbrace \mapsto 3$, $\lbrace b \rbrace \mapsto 5$, $\lbrace a, b \rbrace \mapsto 15$. The script checks all sixteen pairs. For $n$ not squarefree no such isomorphism exists: $D(12)$ has $6$ elements, and $\mathcal{P}(X)$ has $2^{|X|}$. Combined with [[grp.order.subgroups-of-cyclic-as-divisors]], the subgroup poset of $C_n$ has the shape of all subsets of a set when $n$ is squarefree; [[grp.order.boolean-subgroup-lattice]] shows that no other finite group has a subgroup poset of that shape.
+For $n = 15$ and the labels $a = 3$, $b = 5$ this is the matching of Case 2 of the pair: $\varnothing \mapsto 1$, $\lbrace a \rbrace \mapsto 3$, $\lbrace b \rbrace \mapsto 5$, $\lbrace a, b \rbrace \mapsto 15$. The script checks all sixteen pairs. For $n$ not squarefree no such isomorphism exists. An order isomorphism sends the least element to the least element and the elements covering it, the *atoms*, to the atoms (statements 2 and 3 of [[grp.order.isomorphism-invariants]]), so it keeps the number of atoms as well as the number of elements. $\mathcal{P}(X)$ has $|X|$ atoms, the singletons, and $2^{|X|}$ elements. If $n = p_1^{a_1} \cdots p_k^{a_k}$ with distinct primes $p_i$ and each $a_i \ge 1$, then $D(n)$ has $k$ atoms, the primes $p_i$, and $(a_1 + 1) \cdots (a_k + 1)$ elements, one for each choice of exponents ([[grp.order.eg-divisors-as-exponent-vectors]]). So $D(n) \cong \mathcal{P}(X)$ forces $|X| = k$ and $(a_1 + 1) \cdots (a_k + 1) = 2^k$; as each of the $k$ factors is at least $2$, this happens only when every $a_i = 1$. The number of elements alone would not settle it: $D(8)$, a chain of four, has as many elements as the square $\mathcal{P}(\lbrace a, b \rbrace)$, and $D(24)$ as many as the subsets of a three-element set. Combined with [[grp.order.subgroups-of-cyclic-as-divisors]], the subgroup poset of $C_n$ has the shape of all subsets of a set when $n$ is squarefree; [[grp.order.boolean-subgroup-lattice]] shows that no other finite group has a subgroup poset of that shape.
 
-<!-- unit: kind=example id=grp.order.eg-divisors-as-exponent-vectors check=script -->
+<!-- unit: kind=example id=grp.order.eg-divisors-as-exponent-vectors check=attacked,script -->
 **Example (divisors as exponent vectors).** Let $n = p_1^{a_1} \cdots p_k^{a_k}$ with distinct primes $p_i$ and $a_i \ge 1$. By unique factorisation each divisor of $n$ is $p_1^{e_1} \cdots p_k^{e_k}$ for exactly one vector $(e_1, \dots, e_k)$ with $0 \le e_i \le a_i$, and one divisor divides another iff each exponent of the first is at most the corresponding exponent of the second. So $d \mapsto (e_1, \dots, e_k)$ is an order isomorphism from $D(n)$ to the product $\lbrace 0, \dots, a_1 \rbrace \times \dots \times \lbrace 0, \dots, a_k \rbrace$ of chains with the product order ([[grp.order.product-order]]). For $12 = 2^2 \cdot 3$: $1, 2, 4, 3, 6, 12 \mapsto (0,0), (1,0), (2,0), (0,1), (1,1), (2,1)$ in $\lbrace 0, 1, 2 \rbrace \times \lbrace 0, 1 \rbrace$. The shape of $D(n)$ therefore depends only on the exponents $a_i$, not on the primes: Exercise 12 shows it depends exactly on the multiset of exponents.
 
-<!-- unit: kind=example id=grp.order.eg-subgroups-of-c12-c18-c30 check=script -->
+<!-- unit: kind=example id=grp.order.eg-subgroups-of-c12-c18-c30 check=attacked,script -->
 **Example (which cyclic groups share a subgroup poset).** $12 = 2^2 \cdot 3$ and $18 = 2 \cdot 3^2$ have the same exponents, $2$ and $1$, attached to different primes. The map $2^i 3^j \mapsto 3^i 2^j$ sends $1, 2, 4, 3, 6, 12$ to $1, 3, 9, 2, 6, 18$ and is an order isomorphism $D(12) \to D(18)$ by the previous example. With [[grp.order.subgroups-of-cyclic-as-divisors]], $\operatorname{Sub}(C_{12}) \cong \operatorname{Sub}(C_{18})$, although $C_{12} \not\cong C_{18}$. By contrast $D(30)$ has $8$ elements, so $\operatorname{Sub}(C_{30})$ has $8$ elements and $\operatorname{Sub}(C_{12})$ has $6$; they are not isomorphic, by statement 6 of [[grp.order.isomorphism-invariants]].
 
-<!-- unit: kind=example id=grp.order.eg-order-reversing-bijections check=script -->
+<!-- unit: kind=example id=grp.order.eg-order-reversing-bijections check=attacked,script -->
 **Example (order-reversing bijections).** On $D(n)$ the map $d \mapsto n/d$ is a bijection equal to its own inverse, and $d \mid d'$ iff $(n/d') \mid (n/d)$, because $d' = dk$ is the same as $n/d = (n/d')k$. So it is an anti-automorphism of $D(n)$: it exchanges $1$ and $n$, and for $n = 12$ it sends the two elements $4, 6$ covered by $12$ to the two elements $3, 2$ covering $1$. On $\mathcal{P}(X)$ the complement $A \mapsto X \setminus A$ is its own inverse and $A \subseteq B$ iff $X \setminus B \subseteq X \setminus A$; it exchanges unions and intersections, which are the suprema and infima of $\mathcal{P}(X)$, as the version of [[grp.order.isomorphism-invariants]] for anti-isomorphisms says it must. A poset with an anti-automorphism is *self-dual*; Exercise 14 of [[lesson.grp.order.poset]] settles which small subgroup posets are.
 
-<!-- unit: kind=example id=grp.order.eg-s3-and-c3xc3 check=script -->
+<!-- unit: kind=example id=grp.order.eg-s3-and-c3xc3 check=attacked,script -->
 **Example ($S_3$ and $C_3 \times C_3$ side by side).** $S_3$ has six subgroups: $\lbrace e \rbrace$; the three subgroups $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$ of order $2$; $A_3$ of order $3$; and $S_3$. $C_3 \times C_3$ has six subgroups: the trivial one, the four subgroups of order $3$ generated by $(1, 0)$, $(0, 1)$, $(1, 1)$, $(1, 2)$, and the whole group. In both, the four middle subgroups have prime order, so any two of them meet in the trivial subgroup and neither contains the other. Both posets are therefore a least element, a greatest element and four pairwise incomparable elements between. Any bijection that matches least with least and greatest with greatest is an order isomorphism, so there are $4! = 24$ isomorphisms $\operatorname{Sub}(S_3) \to \operatorname{Sub}(C_3 \times C_3)$, although one group is abelian and the other is not.
 
-<!-- unit: kind=example id=grp.order.eg-conjugation-in-s3 check=script -->
+<!-- unit: kind=example id=grp.order.eg-conjugation-in-s3 check=attacked,script -->
 **Example (conjugation moves subgroups around).** Let $\sigma = (1\,2\,3) \in S_3$. Conjugation by $\sigma$ sends a transposition $(i\,j)$ to $(\sigma(i)\,\sigma(j))$, so
 
 $$\langle (1\,2) \rangle \mapsto \langle (2\,3) \rangle \mapsto \langle (1\,3) \rangle \mapsto \langle (1\,2) \rangle ,$$
 
 and it fixes $\lbrace e \rbrace$, $A_3$ and $S_3$. By statement 4 of [[grp.order.maps-induced-on-subgroups]] this is an automorphism of $\operatorname{Sub}(S_3)$; it cycles the three subgroups of order $2$. Conjugation by $(1\,2)$ fixes $\langle (1\,2) \rangle$ and exchanges the other two. The six conjugations give all six permutations of the three subgroups of order $2$, and none of them moves $A_3$, which is normal. Exercise 14 compares these with all the automorphisms of $\operatorname{Sub}(S_3)$.
 
-<!-- unit: kind=example id=grp.order.eg-correspondence-in-d4 check=script -->
+<!-- unit: kind=example id=grp.order.eg-correspondence-in-d4 check=attacked,script -->
 **Example (the correspondence theorem as an order isomorphism).** Let $D_4 = \langle r, s \rangle$ with $r^4 = s^2 = e$ and $s r s^{-1} = r^{-1}$, and $Z = Z(D_4) = \lbrace e, r^2 \rbrace$. The subgroups of $D_4$ containing $Z$ are five:
 
 $$Z,\quad \langle r \rangle,\quad \lbrace e, r^2, s, r^2 s \rbrace,\quad \lbrace e, r^2, rs, r^3 s \rbrace,\quad D_4 .$$
 
 The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity element of order $2$ ($r^2$, $s^2$ and $(rs)^2$ lie in $Z$), so it is a four-group, with five subgroups: the trivial one, $\lbrace Z, rZ \rbrace$, $\lbrace Z, sZ \rbrace$, $\lbrace Z, rsZ \rbrace$ and the whole quotient. The map $H \mapsto H/Z$ matches the five subgroups above with these five, in the order listed, and keeps inclusion both ways: it is an order isomorphism from the interval $[Z, D_4]$ of $\operatorname{Sub}(D_4)$ onto $\operatorname{Sub}(D_4/Z)$, as [[grp.homs.correspondence]] says it must be. Both are a least element, a greatest element and three pairwise incomparable elements between.
 
-<!-- unit: kind=example id=grp.order.eg-doubling-is-an-embedding check=none -->
+<!-- unit: kind=example id=grp.order.eg-doubling-is-an-embedding check=attacked -->
 **Example and non-example (doubling).** On $(\mathbb{N}, \le)$ the map $n \mapsto 2n$ is an order embedding, since $m \le n \iff 2m \le 2n$. It is not an order isomorphism of $\mathbb{N}$ onto itself, since $1$ is not a value. By statement 1 of [[grp.order.order-isomorphism]] it is an order isomorphism from $\mathbb{N}$ onto the even numbers: an infinite poset can be isomorphic to a proper subposet of itself, which a finite one cannot, having more elements. On $(\mathbb{N}, \mid)$ the same map is again an order embedding, since $2m \mid 2n \iff m \mid n$ (cancel the factor $2$ from $2mk = 2n$), and again not onto.
 
-<!-- unit: kind=example id=grp.order.eg-centraliser-reverses-order check=script -->
+<!-- unit: kind=example id=grp.order.eg-centraliser-reverses-order check=attacked,script -->
 **Example (the centraliser reverses order).** For subgroups $H \le K$ of $G$, an element that commutes with every element of $K$ commutes with every element of $H$, so $C_G(K) \le C_G(H)$: the map $H \mapsto C_G(H)$ is order-reversing on $\operatorname{Sub}(G)$. In $S_3$ it sends $\lbrace e \rbrace \mapsto S_3$, each subgroup of order $2$ to itself, $A_3 \mapsto A_3$ and $S_3 \mapsto \lbrace e \rbrace$, a bijection and an anti-automorphism of $\operatorname{Sub}(S_3)$. In an abelian group such as $V_4$ it sends every subgroup to the whole group, so it is far from injective. That $H \mapsto C_G(H)$ is order-reversing is the first step towards the identity $C_G(C_G(C_G(H))) = C_G(H)$ ([[grp.order.galois-connection]]); the guess $C_G(C_G(H)) = H$ is false ([[grp.order.false-double-centraliser]]).
 
-<!-- unit: kind=example id=grp.order.eg-translations-of-z check=none -->
+<!-- unit: kind=example id=grp.order.eg-translations-of-z check=attacked -->
 **Example (the automorphisms of the integers are the translations).** Let $f$ be an automorphism of $(\mathbb{Z}, \le)$. In $\mathbb{Z}$ the only element covering $m$ is $m + 1$, so by statement 3 of [[grp.order.isomorphism-invariants]], $f(m + 1)$ covers $f(m)$, that is $f(m + 1) = f(m) + 1$, for every $m$. Put $c = f(0)$. Induction upwards from $0$ gives $f(m) = m + c$ for $m \ge 0$, and induction downwards, using $f(m) = f(m + 1) - 1$, gives it for $m < 0$. Conversely every translation $m \mapsto m + c$ is an automorphism, with inverse $m \mapsto m - c$. Translation by $c$ followed by translation by $c'$ is translation by $c + c'$, so $c \mapsto (m \mapsto m + c)$ is an isomorphism of groups from $(\mathbb{Z}, +)$ onto $\operatorname{Aut}(\mathbb{Z}, \le)$. Here an order-preserving bijection of $\mathbb{Z}$ is automatically an automorphism, because $\mathbb{Z}$ is a chain; see the false statement that follows.
 
-<!-- unit: kind=false-statement id=grp.order.false-monotone-bijection-is-isomorphism check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-monotone-bijection-is-isomorphism check=attacked,script -->
 **False: "an order-preserving bijection is an order isomorphism."**
 
 *Why it is tempting.* For groups it is true: a bijective homomorphism has a homomorphism as its inverse ([[grp.homs.inverse-of-isomorphism]]). And in the first examples (subsets, divisors) the natural bijections carry the order both ways.
@@ -427,7 +427,7 @@ The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity ele
 
 *Where the argument fails.* For groups, the product of two elements of $H$ is the image of a product in $G$, because every element of $H$ is an image. For orders, the relations of $Q$ need not be images of relations of $P$: $Q$ may have more comparable pairs. For finite posets this is exactly what goes wrong, by Proof B of [[grp.order.finite-monotone-bijection]]: an order-preserving bijection is an isomorphism iff the two posets have equally many comparable pairs. Dropping the hypothesis that the codomain is the domain itself loses this count. The failure cannot happen when $P$ is a chain: if $f$ is order-preserving and injective, $P$ is total and $f(x) \le f(y)$, then $x \le y$, for otherwise $y < x$ would give $f(y) \le f(x)$, hence $f(x) = f(y)$ and $x = y$, a contradiction.
 
-<!-- unit: kind=false-statement id=grp.order.false-monotone-self-bijection-infinite check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-monotone-self-bijection-infinite check=attacked -->
 **False: "an order-preserving bijection from a poset onto itself is an automorphism."**
 
 *Why it is tempting.* It is true for finite posets ([[grp.order.finite-monotone-bijection]]), and the witness of the previous false statement needs two different posets.
@@ -436,7 +436,7 @@ The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity ele
 
 *Where the argument fails.* Proof A of [[grp.order.finite-monotone-bijection]] needs $f$ to have finite order, and here $f^k(0) = k \ne 0$ for every $k \ge 1$. Proof B needs the map $(x, y) \mapsto (f(x), f(y))$ on comparable pairs to be onto, and here it misses $(0, 1)$, whose only preimage pair $(-1, 0)$ is not comparable. This is [[tech.drop-a-hypothesis]] applied to finiteness.
 
-<!-- unit: kind=false-statement id=grp.order.false-subgroup-poset-determines-group check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-subgroup-poset-determines-group check=attacked,script -->
 **False: "groups with isomorphic subgroup posets are isomorphic."**
 
 *Why it is tempting.* By statement 3 of [[grp.order.maps-induced-on-subgroups]], isomorphic groups have isomorphic subgroup posets, and the subgroup poset carries a great deal: by [[grp.order.subgroups-of-cyclic-as-divisors]] it records the divisor structure of a cyclic group.
@@ -445,7 +445,7 @@ The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity ele
 
 *Where the argument fails.* The poset records which subgroups contain which, and nothing about the elements: not the orders of the subgroups, nor how elements multiply. Statement 3 transports along a group isomorphism, and nothing transports back along an isomorphism of posets.
 
-<!-- unit: kind=false-statement id=grp.order.false-lattice-isomorphism-keeps-normality check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-lattice-isomorphism-keeps-normality check=attacked,script -->
 **False: "an order isomorphism between subgroup posets carries normal subgroups to normal subgroups and keeps the orders of subgroups."**
 
 *Why it is tempting.* A group isomorphism does both, and the order isomorphisms of [[grp.order.subgroups-of-cyclic-as-divisors]] keep orders.
@@ -454,7 +454,7 @@ The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity ele
 
 *Where the argument fails.* Normality is defined by conjugation by elements, and orders by counting elements; neither is defined from inclusion alone, so [[grp.order.isomorphism-invariants]] says nothing about them.
 
-<!-- unit: kind=false-statement id=grp.order.false-image-preserves-intersections check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-image-preserves-intersections check=attacked,script -->
 **False: "the image map on subgroups preserves intersections, and the preimage map preserves joins."**
 
 *Why it is tempting.* Both maps are order-preserving ([[grp.order.maps-induced-on-subgroups]]), and preimage preserves intersections while image preserves joins (Exercise 15), so the other two laws look like the same kind of fact.
@@ -465,7 +465,7 @@ The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity ele
 
 *Where the argument fails.* For the image: an element of $f(A) \cap f(A')$ is $f(a) = f(a')$ with $a \in A$ and $a' \in A'$, and nothing puts $a$ or $a'$ in $A \cap A'$ unless $f$ is injective. For the preimage: an element of $f^{-1}(B \vee B')$ maps to a product of elements of $B$ and $B'$, and those elements need not be values of $f$; when $f$ is surjective they are, and the law holds (Exercise 15(e)).
 
-<!-- unit: kind=false-statement id=grp.order.false-normaliser-is-monotone check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-normaliser-is-monotone check=attacked,script -->
 **False: "$H \mapsto N_G(H)$ is order-preserving on subgroups."**
 
 *Why it is tempting.* $H \le N_G(H)$ always, and the neighbouring maps $H \mapsto HN$, $H \mapsto$ (core of $H$) and $H \mapsto$ (normal closure of $H$) are all order-preserving (Exercise 2).
@@ -476,7 +476,7 @@ The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity ele
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each map, say whether it is order-preserving, order-reversing, an order embedding, and an order isomorphism of the given poset onto itself.
 
 (a) $n \mapsto n + 1$ on $(\mathbb{N}, \le)$. (b) $n \mapsto n + 1$ on $(\mathbb{N}, \mid)$. (c) $n \mapsto 2n$ on $(\mathbb{N}, \le)$. (d) $n \mapsto 2n$ on $(\mathbb{N}, \mid)$. (e) $d \mapsto 12/d$ on $D(12)$. (f) $A \mapsto X \setminus A$ on $\mathcal{P}(X)$, $X = \lbrace 1, 2, 3 \rbrace$. (g) $n \mapsto n^2$ on $(\mathbb{N}, \mid)$.
@@ -506,7 +506,7 @@ The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity ele
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** Let $G$ be a group. For each rule on $\operatorname{Sub}(G)$, decide whether it is order-preserving for every group $G$, order-reversing for every group $G$, or neither; and, for $G = S_3$, whether it is an order embedding.
 
 (a) $H \mapsto g H g^{-1}$, for a fixed $g \in G$. (b) $H \mapsto H \cap K$, for a fixed subgroup $K$ (for $S_3$ take $K = A_3$). (c) $H \mapsto HN$, for a fixed normal subgroup $N$ (for $S_3$ take $N = A_3$). (d) $H \mapsto C_G(H)$. (e) $H \mapsto N_G(H)$. (f) $H \mapsto \operatorname{core}_G(H) = \bigcap_{g \in G} g H g^{-1}$. (g) $H \mapsto$ the normal closure of $H$, the smallest normal subgroup containing $H$.
@@ -514,7 +514,7 @@ The quotient $D_4/Z = \lbrace Z, rZ, sZ, rsZ \rbrace$ has every non-identity ele
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) Order-preserving; an automorphism of $\operatorname{Sub}(G)$, so an embedding. (b) Order-preserving; not an embedding. (c) Order-preserving; not an embedding. (d) Order-reversing; not an embedding (on $S_3$ it is an anti-automorphism). (e) Neither. (f) Order-preserving; not an embedding. (g) Order-preserving; not an embedding.
+**Answer.** (a) Order-preserving; an automorphism of $\operatorname{Sub}(G)$, so an embedding. (b) Order-preserving; not an embedding. (c) Order-preserving; not an embedding. (d) Order-reversing; not an embedding (on $S_3$ it is an anti-automorphism). (e) Neither; not an embedding on $S_3$, as it is not order-preserving there, and $\lbrace e \rbrace$, $A_3$ and $S_3$ all go to $S_3$. (f) Order-preserving; not an embedding. (g) Order-preserving; not an embedding.
 
 For "not order-reversing for every group" in (a), (b), (c), (f), (g): each of these maps sends $\lbrace e \rbrace$ and $G$ in $S_3$ to two different subgroups, the first inside the second, so it does not reverse $\lbrace e \rbrace \le S_3$. For (d), $C_{S_3}$ does not preserve $\lbrace e \rbrace \le S_3$.
 
@@ -526,7 +526,7 @@ For "not order-reversing for every group" in (a), (b), (c), (f), (g): each of th
 
 (d) Order-reversing by [[grp.order.eg-centraliser-reverses-order]]. On $S_3$ its values are $S_3$, the three subgroups of order $2$ (each its own centraliser), $A_3$ and $\lbrace e \rbrace$ for $\lbrace e \rbrace$, the subgroups of order $2$, $A_3$ and $S_3$: a bijection reversing the order both ways. It is not order-preserving, so not an embedding.
 
-(e) Neither, by [[grp.order.false-normaliser-is-monotone]].
+(e) Neither, by [[grp.order.false-normaliser-is-monotone]]. On $S_3$ the normaliser of $\lbrace e \rbrace$, of $A_3$ (which is normal) and of $S_3$ is $S_3$, so three subgroups share a value and the map is not injective, besides not being order-preserving.
 
 (f) If $H \le H'$ then $g H g^{-1} \le g H' g^{-1}$ for each $g$, and intersecting over all $g$ keeps the inclusion. In $S_3$ the three conjugates of $\langle (1\,2) \rangle$ meet in $\lbrace e \rbrace$, so all three subgroups of order $2$ have core $\lbrace e \rbrace$, the same as $\lbrace e \rbrace$.
 
@@ -534,11 +534,11 @@ For "not order-reversing for every group" in (a), (b), (c), (f), (g): each of th
 
 **Techniques.** None from the registry. Each part either follows an inclusion through the construction or exhibits two subgroups with one value.
 
-**Where else.** The maps (f) and (g) are the largest normal subgroup below and the smallest normal subgroup above, a pair of the kind studied in [[grp.order.closure-operator]]. The failure of injectivity in (b) is the reason the image map does not preserve intersections ([[grp.order.false-image-preserves-intersections]]).
+**Where else.** The maps (f) and (g) are the largest normal subgroup below and the smallest normal subgroup above, a pair of the kind studied in [[grp.order.closure-operator]]. Map (b), read as a map into $\operatorname{Sub}(K)$, is the preimage map $i^\ast$ of the inclusion $i \colon K \to G$, since $i^{-1}(H) = H \cap K$; with $G = V_4$ and $K = \langle ab \rangle$ it is the witness in [[grp.order.false-image-preserves-intersections]] that preimages need not preserve joins: $\langle a \rangle \cap K$ and $\langle b \rangle \cap K$ are trivial, while $(\langle a \rangle \vee \langle b \rangle) \cap K = K$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.03 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.03 form=prove marking=judged level=1 check=attacked -->
 **Exercise 3.** Let $X = \lbrace 1, \dots, n \rbrace$, and give $\lbrace 0, 1 \rbrace^n$ the product order with $0 < 1$ in each coordinate. For $E \subseteq X$ let $\chi_E = (e_1, \dots, e_n)$, where $e_i = 1$ if $i \in E$ and $e_i = 0$ otherwise.
 
 (a) Prove that $E \mapsto \chi_E$ is an order isomorphism from $\mathcal{P}(X)$ to $\lbrace 0, 1 \rbrace^n$.
@@ -556,7 +556,7 @@ $$E \subseteq F \iff \text{for every } i,\ (i \in E \Rightarrow i \in F) \iff \t
 
 the last step being the definition of the product order ([[grp.order.product-order]]). A bijection that preserves and reflects the order is an order isomorphism. $\blacksquare$
 
-(b) By statement 6 of [[grp.order.isomorphism-invariants]] the number is the number of pairs $u \le v$ in $\lbrace 0, 1 \rbrace^n$. Such a pair is chosen coordinate by coordinate, with $(u_i, v_i)$ one of $(0, 0)$, $(0, 1)$, $(1, 1)$, independently for each $i$. So there are $3^n$.
+(b) By (a), $E \mapsto \chi_E$ is a bijection that preserves and reflects the order, so $(E, F) \mapsto (\chi_E, \chi_F)$ is a bijection from the pairs $(E, F)$ with $E \subseteq F$ onto the pairs $(u, v)$ of elements of $\lbrace 0, 1 \rbrace^n$ with $u \le v$, as in the proof of statement 6 of [[grp.order.isomorphism-invariants]]. So the number asked for is the number of pairs $u \le v$ in $\lbrace 0, 1 \rbrace^n$. Such a pair is chosen coordinate by coordinate, with $(u_i, v_i)$ one of $(0, 0)$, $(0, 1)$, $(1, 1)$, independently for each $i$. So there are $3^n$.
 
 **Techniques.** None from the registry. Part (a) reads both orders off the definitions one coordinate at a time; part (b) counts in the product, where the count splits into coordinates.
 
@@ -564,7 +564,7 @@ the last step being the definition of the product order ([[grp.order.product-ord
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $\mathbf{k}$ denote a chain with $k$ elements.
 
 (a) How many order-preserving maps are there from $\mathbf{3}$ to $\mathbf{4}$? (b) How many of them are order embeddings? (c) Give both numbers for maps from $\mathbf{k}$ to $\mathbf{m}$. (d) How many order-preserving maps are there from a three-element antichain to $\mathbf{4}$?
@@ -586,7 +586,7 @@ An order-preserving map from a chain is an order embedding iff it is injective (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.05 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.05 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 5.** The following argument claims that every order-preserving bijection $f$ from a poset $P$ onto itself is an automorphism. Exactly one step is wrong. Which, and why?
 
 > Let $R$ be the set of pairs $(x, y) \in P \times P$ with $x \le y$.
@@ -604,13 +604,13 @@ An order-preserving map from a chain is an order embedding iff it is injective (
 
 An injective map from a set to itself is surjective when the set is finite ([[grp.order.finite-injective-iff-surjective]]), and not in general: $n \mapsto n + 1$ on $\mathbb{N}$ is injective and misses $0$ ([[grp.order.false-injective-self-map-is-onto]]). The conclusion is false for infinite posets: in the poset of [[grp.order.false-monotone-self-bijection-infinite]], with $f(n) = n + 1$, the pair $(0, 1)$ lies in $R$ and is not $F$ of any pair in $R$. Every other step is valid for any poset, and with $P$ finite the argument is Proof B of [[grp.order.finite-monotone-bijection]].
 
-**Techniques.** None from the registry. The solution tests each step's warrant; the faulty step is the move [[tech.compare-sizes-to-force-equality]] made without its hypothesis that the sets are finite.
+**Techniques.** None from the registry. The solution tests each step's warrant. The faulty step is the move [[tech.compare-sizes-to-force-equality]] made without its hypothesis that the sets are finite; the solution finds that misuse and does not itself make the move.
 
 **Where else.** The same unwarranted step, "injective from a set to itself, so onto", is the flaw in any proof that an injective endomorphism of a group is an automorphism; $n \mapsto 2n$ on $\mathbb{Z}$ is the witness ([[grp.homs.false-injective-endo-onto]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.06 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.06 form=order-lines marking=rule level=2 check=attacked,script -->
 **Exercise 6.** The lines below, put in the right order, prove that an order isomorphism carries covers to covers. One line does not belong to the proof. Give the order, and name the line that does not belong.
 
 - **A.** Since $x < y$, also $f(x) < f(y)$: $f$ preserves the order, and $f(x) \ne f(y)$ because $f$ is injective.
@@ -634,7 +634,7 @@ G introduces $f$, $x$ and $y$, so it comes first. A uses the hypothesis $x < y$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.07 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.07 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 7.** Supply the missing expression, and its reason, in this proof that a composite of order embeddings is an order embedding.
 
 > Let $f \colon P \to Q$ and $g \colon Q \to R$ be order embeddings, and let $x, y \in P$. Then
@@ -656,7 +656,7 @@ The composite of two anti-isomorphisms $f \colon P \to Q$ and $g \colon Q \to R$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let $a, b \in \mathbb{N}$.
 
 (a) Prove that in $\operatorname{Sub}(\mathbb{Z})$ the supremum of $a\mathbb{Z}$ and $b\mathbb{Z}$ is $a\mathbb{Z} + b\mathbb{Z} = \lbrace ax + by : x, y \in \mathbb{Z} \rbrace$ and their infimum is $a\mathbb{Z} \cap b\mathbb{Z}$.
@@ -682,7 +682,7 @@ For $a = 12$, $b = 18$: $d = 6$ and $m = 36$. Indeed $12\mathbb{Z} + 18\mathbb{Z
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** For each group $G$ and normal subgroup $N$, find the number of subgroups of $G$ that contain $N$, and the shape of the poset they form.
 
 (a) $G = D_4$, $N = Z(D_4)$. (b) $G = \mathbb{Z}$, $N = 12\mathbb{Z}$. (c) $G = S_4$, $N = V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. (d) $G = Q_8$, $N = \lbrace \pm 1 \rbrace$.
@@ -708,7 +708,7 @@ By the correspondence theorem ([[grp.homs.correspondence]]), $H \mapsto H/N$ is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** For each of the five groups of order $8$, namely $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$, find the number of subgroups, the number of atoms of the subgroup poset (subgroups covering $\lbrace e \rbrace$) and the number of coatoms (subgroups covered by the whole group). Deduce that no two of the five groups are isomorphic.
 
 <details>
@@ -732,7 +732,7 @@ The numbers of subgroups, $4, 8, 16, 10, 6$, are already all different, so no tw
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.11 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.11 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 11.** Find two groups of the same order that are not isomorphic but have isomorphic subgroup posets, with the order as small as possible. Prove that no smaller order will do.
 
 <details>
@@ -771,7 +771,7 @@ That is $11$ subgroups in each. The covers are the same in both: each subgroup o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** For $n \ge 1$ with prime factorisation $n = p_1^{a_1} \cdots p_k^{a_k}$ (distinct primes, each $a_i \ge 1$), let $E(n)$ be the multiset $\lbrace\!\lbrace a_1, \dots, a_k \rbrace\!\rbrace$, empty for $n = 1$. Prove that $\operatorname{Sub}(C_m) \cong \operatorname{Sub}(C_n)$ if and only if $E(m) = E(n)$. Which of $C_{12}$, $C_{18}$, $C_{20}$, $C_{30}$, $C_{36}$, $C_{8}$ have isomorphic subgroup posets?
 
 <details>
@@ -791,7 +791,7 @@ By [[grp.order.subgroups-of-cyclic-as-divisors]], $\operatorname{Sub}(C_n) \cong
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** (a) Prove that a finite chain has no automorphism other than the identity. (b) Let $X$ be a finite set. For a permutation $\sigma$ of $X$, let $\sigma_\ast(A) = \sigma(A)$ for $A \subseteq X$. Prove that $\sigma \mapsto \sigma_\ast$ is an isomorphism of groups from the group of permutations of $X$ onto $\operatorname{Aut}(\mathcal{P}(X))$. (c) How many automorphisms do $D(30)$ and $D(12)$ have?
 
 <details>
@@ -819,7 +819,7 @@ So $f = \sigma_\ast$. $\blacksquare$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.14 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.14 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 14.** By statement 4 of the theorem on induced maps, $\alpha \mapsto \alpha_\ast$ is a homomorphism $\operatorname{Aut}(G) \to \operatorname{Aut}(\operatorname{Sub}(G))$. For $G = C_6$, $V_4$ and $S_3$, find the order of $\operatorname{Aut}(\operatorname{Sub}(G))$, and the kernel and the order of the image of this homomorphism.
 
 <details>
@@ -841,7 +841,7 @@ So $f = \sigma_\ast$. $\blacksquare$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.15 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.15 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 15.** Let $f \colon G \to H$ be a homomorphism, $A, A' \le G$ and $B, B' \le H$, and write $\vee$ for the subgroup generated by two subgroups. True or false?
 
 (a) $f(A \vee A') = f(A) \vee f(A')$. (b) $f^{-1}(B \cap B') = f^{-1}(B) \cap f^{-1}(B')$. (c) $f(A \cap A') = f(A) \cap f(A')$. (d) $f^{-1}(B \vee B') = f^{-1}(B) \vee f^{-1}(B')$. (e) Statement (d) when $f$ is surjective.
@@ -865,7 +865,7 @@ So $f = \sigma_\ast$. $\blacksquare$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.16 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.16 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 16.** (a) Let $P = \lbrace a, b, c, d \rbrace$ with $a < c$, $b < c$, $b < d$ and no other relations between distinct elements. Write down ${\downarrow} x$ for each $x$, and check that $x \mapsto {\downarrow} x$ is an order embedding into $\mathcal{P}(P)$. (b) Find a family of subsets of a three-element set that, ordered by inclusion, is isomorphic to $D(12)$; show that no family of subsets of a two-element set is. (c) Write down an order embedding of $D(12)$ into a product of two chains.
 
 <details>
@@ -885,7 +885,7 @@ So $f = \sigma_\ast$. $\blacksquare$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.17 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.order-isomorphism.17 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 17.** Which finite groups $G$ have a subgroup poset made of a least element, a different greatest element, and $n \ge 0$ elements strictly between them that are pairwise incomparable?
 
 (a) Find such groups for $n = 0, 1, 2, 3, 4$. (b) Show that in such a group every proper non-trivial subgroup has prime order. (c) Find all the values of $n$ that occur, and for each the groups. (d) Can $n$ be $5$ or $7$?
@@ -927,7 +927,7 @@ So $n \in \lbrace 0, 1, 2 \rbrace$ or $n = p + 1$ for a prime $p$. Conversely th
 
 **[[tech.distinguish-by-an-invariant]]: compute something every isomorphism keeps, and find a difference.** Used in [[grp.order.eg-subgroups-of-c12-c18-c30]], Exercise 10 (numbers of subgroups, atoms and coatoms), Exercise 11 (numbers of subgroups and atoms) and Exercise 12 (the sizes of the sets $T_q$). Where else: [[grp.classification.order-8]]; [[grp.abelian.finite-structure]].
 
-**[[tech.compare-sizes-to-force-equality]]: injective into a finite set of the same size, hence onto.** Used in Proof B of [[grp.order.finite-monotone-bijection]], and named as the faulty step of Exercise 5, where it is made without finiteness. Where else: [[grp.foundations.finite-subgroup-test]]; [[grp.order.finite-injective-iff-surjective]].
+**[[tech.compare-sizes-to-force-equality]]: injective into a finite set of the same size, hence onto.** Used in Proof B of [[grp.order.finite-monotone-bijection]]. Exercise 5 shows the move made without finiteness, as the step to be found wrong; its solution does not make the move, so it is not counted as a use. Where else: [[grp.foundations.finite-subgroup-test]]; [[grp.order.finite-injective-iff-surjective]].
 
 **[[tech.lift-from-a-quotient]]: the subgroups above $N$ are the subgroups of $G/N$.** Used in Exercise 9 and in [[grp.order.eg-correspondence-in-d4]]. Where else: [[grp.homs.correspondence]]; [[grp.order.correspondence-lattice-isomorphism]].
 
@@ -945,7 +945,7 @@ So $n \in \lbrace 0, 1, 2 \rbrace$ or $n = p + 1$ for a prime $p$. Conversely th
 
 **[[tech.read-the-hasse-diagram]]: read covers off the diagram.** Used in Exercise 11 (the covers of the two posets of order $16$) and Exercise 16(a). Where else: [[grp.order.eg-hasse-diagrams]].
 
-Exercises 1, 2, 3, 4, 5, 7 and 14 use none of these techniques; each says so in its solution, with what it uses instead. One move of this lesson has no entry in the registry or in this cluster's proposals: *the inverse of an element of finite order is a positive power of it*, which makes the inverse inherit whatever is closed under composition. It is Proof A of [[grp.order.finite-monotone-bijection]], and it is the idea of [[grp.foundations.finite-subgroup-test.proof-inverse-is-a-power]].
+Exercises 1, 2, 3, 4, 5, 7 and 14 use none of these techniques; each says so in its solution, with what it uses instead. Exercise 5 names [[tech.compare-sizes-to-force-equality]] only as the misused step it asks the reader to find. One move of this lesson has no entry in the registry or in this cluster's proposals: *the inverse of an element of finite order is a positive power of it*, which makes the inverse inherit whatever is closed under composition. It is Proof A of [[grp.order.finite-monotone-bijection]], and it is the idea of [[grp.foundations.finite-subgroup-test.proof-inverse-is-a-power]].
 
 ## Connections
 
@@ -957,6 +957,19 @@ Exercises 1, 2, 3, 4, 5, 7 and 14 use none of these techniques; each says so in 
 
 ## Check record
 
-**Attack.** No attack has happened yet. No second agent has re-derived any proof or solution in this file, so no unit is marked `attacked`, and nothing here has been read by a mathematician.
+**Attack, round 1.** On 5 December 2026 one attacker, given only this file, read the whole lesson, re-derived every proof and solution, and tried to break each. It examined every unit, so every unit is marked `attacked`. It found no error in any main proof, witness or exercise answer. By brute force it confirmed the numbers of subgroups, atoms and coatoms of every group of order below $16$ used in Exercises 10 and 11; the witness of order $16$ (eleven subgroups and sixteen covers in each group, four isomorphisms between the two posets, and $a b a^{-1} = a^4 b$ in $M_{16}$); that $\operatorname{Aut}(\operatorname{Sub}(G))$ has order $2$, $6$ and $24$ for $C_6$, $V_4$ and $S_3$; that $D(12)$ has one automorphism and $D(30)$ six, that $D(12) \cong D(18) \cong D(20)$ by a unique isomorphism in each case, and that $D(12)$ is self-dual; Exercise 4 ($20$ and $4$); Exercise 9 ($S_4$ above $V$, $Q_8$ above $-1$); and the values in Exercise 17. It checked every other example, witness, claim about an infinite poset and exercise by hand. It raised 8 objections: 1 error, 1 gap, 1 unclear, 5 nits. Each was checked here and accepted. None is open and no unit is disputed. Nothing here has been read by a mathematician.
 
-**Script.** `checks/order_isomorphism.py` builds every group it needs from a multiplication table and asserts, by brute force, the concrete claims of the units marked `script`: the pair (the subgroups of $C_{12}$, the covers of both posets in Case 1, the sixteen pairs of Case 2, the two automorphisms of $\mathcal{P}(\lbrace a, b \rbrace)$, the single automorphism of $D(12)$, and the one-directional map onto $D(8)$); the examples of squarefree divisors ($n = 15$, $30$, $210$, and the size of $D(12)$), exponent vectors ($n = 12$, and every $n \le 200$), $C_{12}$, $C_{18}$ and $C_{30}$, order-reversing bijections ($D(12)$, $D(30)$, $D(36)$ and $\mathcal{P}$ of a three-element set), $S_3$ against $C_3 \times C_3$ (including the $24$ isomorphisms), conjugation in $S_3$, the correspondence in $D_4$, centralisers (the values in $S_3$ and $V_4$, and that the map reverses order on the subgroups of $S_3$, $D_4$, $Q_8$, $A_4$, $V_4$); the witnesses to the false statements on finite posets and groups: the isomorphism of the subgroup posets of $C_8 \times C_2$ and $M_{16}$ by generators of the same name, the non-normal $\langle b \rangle$ in $M_{16}$, and the two witnesses in $V_4$; and the answers to Exercise 1 (verdicts (b), (e), (f) fully; for (a), (c), (d), (g), the witness pairs and the embeddings on a window of $\mathbb{N}$, which is instances only), Exercise 2 (on $S_3$, with the general verdicts also tested on the subgroups of $D_4$, $Q_8$, $A_4$, $V_4$ and $C_4 \times C_2$), 4, 6, 8 (for all $a, b \le 40$), 9, 10 (with the self-duality of the subgroup posets of all groups of order at most $8$: all are self-dual except those of $D_4$ and $Q_8$), 11 (the groups it builds of each order $4$, $6$, $8$, $9$, $10$, $12$, $14$, pairwise non-isomorphic as groups and as subgroup posets, with their numbers of subgroups and of atoms; and for both groups of order $16$ the orders of the elements $a^k b$, their squares, the eleven subgroups and the sixteen covers), 12 (the six numbers, the sets $T_q$ for $n = 12, 30, 36, 60$, and the criterion for all $m \le n \le 120$), 13 (the automorphisms of $\mathcal{P}$ of sets with at most four elements, each induced by a permutation; of chains with at most six elements; of $D(12)$ and $D(30)$), 14, 15 (the five statements tested on every projection onto a quotient and every inclusion of a subgroup, for $V_4$, $S_3$, $D_4$, $Q_8$ and $C_4 \times C_2$; (c) and (d) fail somewhere among them, and (e) holds for every projection), 16 and 17 (the value of $n$, or its absence, for every group the script builds of order at most $15$, for $C_5 \times C_5$ and for the non-abelian group of order $21$). For Exercise 11 the completeness of the list of groups of order at most $15$ is taken from [[grp.classification.order-up-to-15]]; the script checks only that the groups it builds at each order are pairwise non-isomorphic. Three units with infinite posets are not marked `script`, because the script checks them on finite windows only: [[grp.order.eg-doubling-is-an-embedding]], [[grp.order.eg-translations-of-z]] and [[grp.order.false-monotone-self-bijection-infinite]] (on $\lbrace -12, \dots, 12 \rbrace$, with the pair $(0, 1)$ that is missed); nor is Exercise 5, whose witness is that poset. Where a unit states a general fact (the general parts of Exercises 4, 8, 12, 13, 15 and 17, the chain argument in the first false statement, which is checked for chains of three elements mapped into every poset on three or four points, and the general paragraphs of the examples), the script checks instances only, and the mark `script` covers the concrete claims of the unit, not its general proofs. Exercise 3 is not marked `script`; the script checks its count $3^n$ for $n \le 6$ and the isomorphism for $n \le 4$, instances only.
+**The objections of round 1, and what was done about each.**
+
+1. [[grp.order.eg-subsets-as-squarefree-divisors]], gap. The reason given for "for $n$ not squarefree no such isomorphism exists" was that $D(12)$ has $6$ elements and $\mathcal{P}(X)$ has $2^{|X|}$. That settles $n = 12$, but for $n = 8, 24, 27, 54, \dots$ the number of divisors is a power of $2$, and the size alone settles nothing. Accepted. The example now compares atoms as well as sizes: $\mathcal{P}(X)$ has $|X|$ atoms and $2^{|X|}$ elements, $D(n)$ has $k$ atoms and $(a_1 + 1) \cdots (a_k + 1)$ elements, and $(a_1 + 1) \cdots (a_k + 1) = 2^k$ with every $a_i \ge 1$ forces every $a_i = 1$. It names $D(8)$ and $D(24)$ as cases the size alone does not settle. The script now asserts, for every $n \le 200$, that $D(n)$ has $2^k$ elements, $k$ being its number of atoms, exactly when $n$ is squarefree, and that $D(8)$, $D(24)$, $D(27)$, $D(40)$, $D(54)$ and $D(56)$ are not isomorphic to the subsets of a set of their size.
+2. [[grp.order.isomorphism-invariants]], the paragraph on anti-isomorphisms, error. It said that statement 6 holds for an anti-isomorphism with the numbers of maximal and minimal elements exchanged; but statement 6 also says that one poset has a greatest (or least) element if and only if the other does, and for an anti-isomorphism greatest and least are exchanged too. Witness: $P = \lbrace a, b, c \rbrace$ with $a < c$ and $b < c$, and $Q = P^{\mathrm{op}}$; the identity is an anti-isomorphism, $P$ has a greatest element and $Q$ has none. Accepted. The paragraph now says that statement 6 holds with greatest and least exchanged as well, and the paragraph on anti-isomorphisms in [[grp.order.isomorphism-invariants.proof-transport-the-defining-property]] now translates a greatest element of $Q^{\mathrm{op}}$ into a least element of $Q$.
+3. [[x.grp.order.order-isomorphism.02]], part (e), nit. The exercise asks, for $G = S_3$, whether each map is an order embedding, and the answer to (e) said only "Neither". Accepted. The answer now says that $H \mapsto N_{S_3}(H)$ is not an embedding, being not order-preserving, and that $\lbrace e \rbrace$, $A_3$ and $S_3$ all go to $S_3$; the solution of (e) gives the reason. The script asserts these values.
+4. [[x.grp.order.order-isomorphism.02]], "Where else", unclear. "The failure of injectivity in (b) is the reason the image map does not preserve intersections" was not true: that $H \mapsto H \cap K$ is not injective on $\operatorname{Sub}(S_3)$ has nothing to do with $f(A \cap A') \ne f(A) \cap f(A')$, which comes from the homomorphism $f$ not being injective. Accepted. The sentence is replaced by a true link: map (b), read as a map into $\operatorname{Sub}(K)$, is the preimage map of the inclusion $K \to G$, and for $V_4$ with $K = \langle ab \rangle$ it is the witness in [[grp.order.false-image-preserves-intersections]] that preimages need not preserve joins. The script asserts the three intersections named.
+5. [[x.grp.order.order-isomorphism.03]], part (b), nit. The solution cited statement 6 of [[grp.order.isomorphism-invariants]] for the number of pairs $u \le v$, but statement 6 counts the pairs $x < y$. Accepted. The solution now uses the bijection $(E, F) \mapsto (\chi_E, \chi_F)$ directly, which carries the pairs with $E \subseteq F$ onto the pairs with $u \le v$ because the map of (a) preserves and reflects the order.
+6. [[grp.order.subgroups-of-cyclic-as-divisors.proof-one-subgroup-of-each-order]], statement 2, nit. "So $k = l = 1$ as $k, l \ge 0$" did not justify $k, l \ge 0$, since divisibility allows any integer multiplier. Accepted. The proof now says that $k \ge 0$ because $m > 0$ and $m' = mk \ge 0$, so $kl = 1$ gives $k = 1$ and $m' = m$.
+7. Front matter, `assumes`, nit. The entries for [[grp.homs.aut-of-cyclic]], [[grp.homs.aut-of-v4]] and [[grp.homs.aut-of-s3]] cited Exercise 14(a), (b) and (c), but Exercise 14 has no lettered parts. Accepted. They now cite the $C_6$, $V_4$ and $S_3$ cases of the solution of Exercise 14.
+8. [[x.grp.order.order-isomorphism.05]] and the section "Techniques in this lesson", nit. The solution of Exercise 5 said "None from the registry" and named [[tech.compare-sizes-to-force-equality]]; the section on techniques listed Exercise 5 under that technique, and its closing paragraph listed Exercise 5 among the exercises that use none. Accepted. The three now agree: the solution makes no move from the registry; it finds the misuse of that technique, which the faulty step makes without finiteness. The entry for the technique says that Exercise 5 shows the move misused and is not counted as a use, and the closing paragraph says that Exercise 5 names the technique only as the misused step.
+
+**Changed after round 1.** For objections 1, 2 and 4 (the gap, the error and the unclear point), the text of [[grp.order.eg-subsets-as-squarefree-divisors]], [[grp.order.isomorphism-invariants]], [[grp.order.isomorphism-invariants.proof-transport-the-defining-property]] and [[x.grp.order.order-isomorphism.02]] changed. For the nits, the text of [[x.grp.order.order-isomorphism.02]] (again), [[x.grp.order.order-isomorphism.03]], [[grp.order.subgroups-of-cyclic-as-divisors.proof-one-subgroup-of-each-order]] and [[x.grp.order.order-isomorphism.05]] changed, as did the front matter (`assumes` and `checks`), the section "Techniques in this lesson" and this record. The script gained assertions for the example on squarefree divisors and for Exercise 2. These changes have not yet been attacked again.
+
+**Script.** `checks/order_isomorphism.py` builds every group it needs from a multiplication table and asserts, by brute force, the concrete claims of the units marked `script`: the pair (the subgroups of $C_{12}$, the covers of both posets in Case 1, the sixteen pairs of Case 2, the two automorphisms of $\mathcal{P}(\lbrace a, b \rbrace)$, the single automorphism of $D(12)$, and the one-directional map onto $D(8)$); the examples of squarefree divisors ($n = 15$, $30$, $210$; for every $n \le 200$, that $D(n)$ has $2^k$ elements, $k$ its number of atoms, exactly when $n$ is squarefree; and that $D(8)$, $D(24)$, $D(27)$, $D(40)$, $D(54)$, $D(56)$ are not isomorphic to the subsets of a set of their size), exponent vectors ($n = 12$, and every $n \le 200$), $C_{12}$, $C_{18}$ and $C_{30}$, order-reversing bijections ($D(12)$, $D(30)$, $D(36)$ and $\mathcal{P}$ of a three-element set), $S_3$ against $C_3 \times C_3$ (including the $24$ isomorphisms), conjugation in $S_3$, the correspondence in $D_4$, centralisers (the values in $S_3$ and $V_4$, and that the map reverses order on the subgroups of $S_3$, $D_4$, $Q_8$, $A_4$, $V_4$); the witnesses to the false statements on finite posets and groups: the isomorphism of the subgroup posets of $C_8 \times C_2$ and $M_{16}$ by generators of the same name, the non-normal $\langle b \rangle$ in $M_{16}$, and the two witnesses in $V_4$; and the answers to Exercise 1 (verdicts (b), (e), (f) fully; for (a), (c), (d), (g), the witness pairs and the embeddings on a window of $\mathbb{N}$, which is instances only), Exercise 2 (on $S_3$, including the values of the normaliser map, and the three intersections with $\langle ab \rangle$ in $V_4$ named in its "Where else"; with the general verdicts also tested on the subgroups of $D_4$, $Q_8$, $A_4$, $V_4$ and $C_4 \times C_2$), 4, 6, 8 (for all $a, b \le 40$), 9, 10 (with the self-duality of the subgroup posets of all groups of order at most $8$: all are self-dual except those of $D_4$ and $Q_8$), 11 (the groups it builds of each order $4$, $6$, $8$, $9$, $10$, $12$, $14$, pairwise non-isomorphic as groups and as subgroup posets, with their numbers of subgroups and of atoms; and for both groups of order $16$ the orders of the elements $a^k b$, their squares, the eleven subgroups and the sixteen covers), 12 (the six numbers, the sets $T_q$ for $n = 12, 30, 36, 60$, and the criterion for all $m \le n \le 120$), 13 (the automorphisms of $\mathcal{P}$ of sets with at most four elements, each induced by a permutation; of chains with at most six elements; of $D(12)$ and $D(30)$), 14, 15 (the five statements tested on every projection onto a quotient and every inclusion of a subgroup, for $V_4$, $S_3$, $D_4$, $Q_8$ and $C_4 \times C_2$; (c) and (d) fail somewhere among them, and (e) holds for every projection), 16 and 17 (the value of $n$, or its absence, for every group the script builds of order at most $15$, for $C_5 \times C_5$ and for the non-abelian group of order $21$). For Exercise 11 the completeness of the list of groups of order at most $15$ is taken from [[grp.classification.order-up-to-15]]; the script checks only that the groups it builds at each order are pairwise non-isomorphic. Three units with infinite posets are not marked `script`, because the script checks them on finite windows only: [[grp.order.eg-doubling-is-an-embedding]], [[grp.order.eg-translations-of-z]] and [[grp.order.false-monotone-self-bijection-infinite]] (on $\lbrace -12, \dots, 12 \rbrace$, with the pair $(0, 1)$ that is missed); nor is Exercise 5, whose witness is that poset. Where a unit states a general fact (the general parts of Exercises 4, 8, 12, 13, 15 and 17, the chain argument in the first false statement, which is checked for chains of three elements mapped into every poset on three or four points, and the general paragraphs of the examples), the script checks instances only, and the mark `script` covers the concrete claims of the unit, not its general proofs. Exercise 3 is not marked `script`; the script checks its count $3^n$ for $n \le 6$ and the isomorphism for $n \le 4$, instances only.

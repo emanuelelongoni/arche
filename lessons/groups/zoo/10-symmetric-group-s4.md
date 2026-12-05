@@ -11,11 +11,15 @@ assumes:
   - id: grp.permutations.conjugacy-is-cycle-type
     reason: Proof A of the theorem on cycle types identifies the conjugacy classes with the five cycle types; both proofs use the relabelling rule for a conjugate of a cycle.
   - id: grp.permutations.sign
-    reason: The data sheet and the theorem on normal subgroups describe A_4 as the kernel of the sign, and sort the cycle types into even and odd.
+    reason: Proof A of the theorem on cycle types finds the sign of each cycle type, using that the sign is a homomorphism taking the value -1 on every transposition; the data sheet and the theorem on normal subgroups describe A_4 as its kernel.
+  - id: grp.permutations.cycle-as-transpositions
+    reason: Proof A of the theorem on cycle types writes an r-cycle as a product of r - 1 transpositions to find its sign; Exercise 5(e) does the same for a 4-cycle.
   - id: grp.permutations.an-generated-by-3-cycles
     reason: The solution of Exercise 14 identifies a subgroup containing all 3-cycles with A_4.
   - id: grp.permutations.aut-of-sn
-    reason: The data sheet quotes that every automorphism of S_4 is inner, so that Aut(S_4) is isomorphic to S_4.
+    reason: The data sheet quotes that every automorphism of S_4 is inner, so that Aut(S_4) is isomorphic to S_4; the false statement on isomorphic subgroups uses it to show that no automorphism of S_4 carries V to another copy of V_4.
+  - id: grp.permutations.normal-subgroups-of-sn
+    reason: The solution of Exercise 15(a) uses that for n at least 5 the only normal subgroups of S_n are 1, A_n and S_n; the false statement on normal subgroups of S_n quotes it as the true statement it is confused with.
   - id: grp.permutations.generators-of-sn
     reason: The data sheet quotes that a transposition and a 4-cycle such as (1 2) and (1 2 3 4) generate S_4.
   - id: grp.cosets.lagrange
@@ -25,25 +29,27 @@ assumes:
   - id: grp.cosets.product-formula
     reason: Proof B on the quotient by V_4 computes the order of the product of a point stabiliser and V_4; the proof on subgroups of order 8 computes the order of PV.
   - id: grp.homs.first-isomorphism
-    reason: Proof A on the quotient by V_4 identifies S_4 / V_4 with the image of the action on the three splittings into pairs.
+    reason: Proof A on the quotient by V_4 gets the order of the kernel of the action on the three splittings from the order of its image, and identifies S_4 / V_4 with that image.
   - id: grp.homs.correspondence
     reason: The proof on subgroups of order 8 matches subgroups of S_4 containing V_4 with subgroups of S_4 / V_4.
   - id: grp.actions.orbit-stabiliser
-    reason: Proof B of the theorem on cycle types gets class sizes as indices of centralisers; Proof B on subgroups of order 6 uses that orbit sizes divide the group order; the proof on subgroups of order 8 counts a stabiliser of a splitting.
+    reason: Proof B of the theorem on cycle types gets class sizes as indices of centralisers; Proof B on subgroups of order 6 uses that orbit sizes divide the group order; the proof on the cube counts the rotations a second time from the orbit and stabiliser of a face centre; Exercise 9 counts conjugates of a subgroup as the index of its normaliser.
   - id: grp.actions.stabilisers-conjugate
-    reason: The subgroup theorem shows the four point stabilisers are conjugate by moving the point.
+    reason: Proof A on subgroups of order 6 shows that the four point stabilisers are conjugate, by conjugating with a permutation that moves one point to the other.
   - id: grp.actions.cauchy
     reason: Both proofs on subgroups of order 6, and the solution of Exercise 6, start from an element of order 3 in a group of order 6.
   - id: grp.products.internal-semidirect-product
     reason: Proof B on the quotient by V_4 recognises S_4 as V_4 extended by a point stabiliser.
   - id: grp.sylow.sylow-of-sn
-    reason: The subgroups of order 8 are the Sylow 2-subgroups of S_4, the case n = 4 of the general description there; the subgroup theorem uses that they are conjugate.
+    reason: Named, not used as a warrant. The subgroups of order 8 are the Sylow 2-subgroups of S_4, the case n = 4 of the general description there; the lesson finds them and shows they are conjugate directly, in the theorem on subgroups of order 8 and the subgroup theorem.
   - id: grp.sylow.counting
     reason: The solution of Exercise 11 uses the two conditions on the number of Sylow 2-subgroups.
   - id: grp.solvable.derived-subgroup
-    reason: The theorem on normal subgroups identifies the derived subgroup using that it is the smallest normal subgroup with abelian quotient.
+    reason: The theorem on normal subgroups and the example on the derived series bound S_4' and A_4' using that the derived subgroup is the smallest normal subgroup with abelian quotient.
   - id: grp.zoo.s3
     reason: Point stabilisers and S_4 / V_4 are identified with S_3; Exercise 12 uses that S_3 has six automorphisms and three subgroups of order 2.
+  - id: grp.zoo.v4
+    reason: The data sheet identifies V with the Klein four-group; the example on S_4 as V extended by its automorphisms uses that the automorphisms of V_4 are the six permutations of its three involutions.
   - id: grp.zoo.d4
     reason: The subgroups of order 8 are identified with the symmetry group of a square, the dihedral group of order 8.
   - id: grp.foundations.exponent-two-abelian
@@ -92,7 +98,7 @@ $$v_1 = (1\,4)(2\,3), \qquad v_2 = (2\,4)(1\,3), \qquad v_3 = (3\,4)(1\,2), \qqu
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.zoo.pair-diagonals-and-pairings check=script -->
+<!-- unit: kind=pair id=grp.zoo.pair-diagonals-and-pairings check=attacked,script -->
 **Two actions of groups of order $24$ on a few objects.**
 
 *Case 1: the rotations of a cube acting on its four long diagonals.* Take the cube with corners $(\pm 1, \pm 1, \pm 1)$. Its rotations are the $3 \times 3$ matrices that permute the coordinate axes with signs (each row and each column has one entry $\pm 1$ and the rest $0$) and have determinant $1$; this description of the rotations is taken from geometry. There are $24$: the first column is one of the $6$ vectors $\pm e_i$, the second one of the $4$ vectors $\pm e_j$ with $j \ne i$, and the third column is then $\pm e_k$ for the remaining $k$, with the sign forced by the determinant. A rotation sends a corner to a corner and the opposite corner to the opposite corner, so it permutes the four long diagonals
@@ -136,8 +142,8 @@ They differ in the kernel. In Case 1 it is trivial, so the rotation group of the
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.zoo.s4 check=script -->
-**Data sheet ($S_4$).** $S_4$ is the group of the $24$ permutations of $\lbrace 1, 2, 3, 4 \rbrace$ under composition. It is generated by $(1\,2)$ and $(1\,2\,3\,4)$ ([[grp.permutations.generators-of-sn]]). $A_4$ is the kernel of the sign homomorphism $S_4 \to \lbrace \pm 1 \rbrace$: the $12$ even permutations, namely $e$, the three double transpositions and the eight $3$-cycles ([[grp.zoo.a4]]).
+<!-- unit: kind=definition id=grp.zoo.s4 check=attacked,script -->
+**Data sheet ($S_4$).** $S_4$ is the group of the $24$ permutations of $\lbrace 1, 2, 3, 4 \rbrace$ under composition. It is generated by $(1\,2)$ and $(1\,2\,3\,4)$ ([[grp.permutations.generators-of-sn]]). $A_4$ is the kernel of the sign homomorphism $S_4 \to \lbrace \pm 1 \rbrace$: the $12$ even permutations, namely $e$, the three double transpositions and the eight $3$-cycles (by the column of signs in [[grp.zoo.s4-cycle-types]]).
 
 | Invariant | Value | Where |
 |---|---|---|
@@ -157,7 +163,7 @@ They differ in the kernel. In Case 1 it is trivial, so the rotation group of the
 
 The double transpositions multiply like the non-identity elements of $V_4$: $v_1 v_2 = v_3$, $v_2 v_3 = v_1$, $v_3 v_1 = v_2$, and each squares to $e$. For instance $v_1 v_2 = (1\,4)(2\,3)(2\,4)(1\,3)$ sends $1 \mapsto 3 \mapsto 2$, $2 \mapsto 4 \mapsto 1$, $3 \mapsto 1 \mapsto 4$, $4 \mapsto 2 \mapsto 3$, which is $(1\,2)(3\,4) = v_3$. So $V$ is a subgroup isomorphic to $V_4$ ([[grp.zoo.v4]]).
 
-<!-- unit: kind=theorem id=grp.zoo.s4-cycle-types check=script -->
+<!-- unit: kind=theorem id=grp.zoo.s4-cycle-types check=attacked,script -->
 **Theorem (cycle types, orders, classes, centre).**
 
 1. Every element of $S_4$ other than $e$ is a $2$-cycle, a $3$-cycle, a $4$-cycle, or a product of two disjoint $2$-cycles. The numbers of elements of the five cycle types are:
@@ -178,27 +184,27 @@ $$\begin{aligned} C_{S_4}((1\,2)) &= \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rb
 
 5. The centre $Z(S_4)$ is trivial.
 
-<!-- unit: kind=theorem id=grp.zoo.s4-subgroups-of-order-6 check=script -->
+<!-- unit: kind=theorem id=grp.zoo.s4-subgroups-of-order-6 check=attacked,script -->
 **Theorem (subgroups of order $6$).** $S_4$ has exactly four subgroups of order $6$: the point stabilisers $G_1, G_2, G_3, G_4$. Each $G_x$ is isomorphic to $S_3$, by restricting its permutations to the three points other than $x$. The four are conjugate to one another, and none of them is cyclic.
 
-<!-- unit: kind=theorem id=grp.zoo.s4-normal-series check=script -->
+<!-- unit: kind=theorem id=grp.zoo.s4-normal-series check=attacked,script -->
 **Theorem (normal subgroups).** The normal subgroups of $S_4$ are exactly $1$, $V$, $A_4$ and $S_4$. They form a chain
 
 $$1 < V < A_4 < S_4$$
 
 with quotients $V / 1 \cong V_4$, $A_4 / V \cong C_3$ and $S_4 / A_4 \cong C_2$. The derived subgroup of $S_4$ is $A_4$.
 
-<!-- unit: kind=theorem id=grp.zoo.s4-quotient-by-v4 check=script -->
+<!-- unit: kind=theorem id=grp.zoo.s4-quotient-by-v4 check=attacked,script -->
 **Theorem (the quotient by $V$).**
 
 1. Let $S_4$ act on the set $\Pi = \lbrace \Pi_1, \Pi_2, \Pi_3 \rbrace$ of splittings into two pairs, and let $\varphi : S_4 \to \mathrm{Sym}(\Pi)$ record the action. Then $\varphi$ is surjective with kernel $V$, so $S_4 / V \cong \mathrm{Sym}(\Pi) \cong S_3$.
 2. For each point $x$, $G_x \cap V = 1$ and $G_x V = S_4$. So $S_4$ is the internal semidirect product of the normal subgroup $V$ by $G_x \cong S_3$, and $\sigma \mapsto \sigma V$ is an isomorphism $G_x \to S_4 / V$.
 3. For $\sigma \in G_4$, $\varphi(\sigma)$ sends $\Pi_k$ to $\Pi_{\sigma(k)}$, and conjugation by $\sigma$ sends $v_k$ to $v_{\sigma(k)}$. So $\varphi$ restricted to $G_4$ is "the same permutation, written on the splittings", and $G_4$ permutes the three non-identity elements of $V$ in all six ways.
 
-<!-- unit: kind=theorem id=grp.zoo.s4-cube check=script -->
+<!-- unit: kind=theorem id=grp.zoo.s4-cube check=attacked,script -->
 **Theorem (the cube).** Let $R$ be the group of the $24$ rotations of the cube with corners $(\pm 1, \pm 1, \pm 1)$, described in [[grp.zoo.pair-diagonals-and-pairings]]. Recording each rotation by the permutation it makes of the four long diagonals is an isomorphism $R \to S_4$.
 
-<!-- unit: kind=theorem id=grp.zoo.s4-sylow-subgroups check=script -->
+<!-- unit: kind=theorem id=grp.zoo.s4-sylow-subgroups check=attacked,script -->
 **Theorem (subgroups of order $8$ and $3$).**
 
 1. $S_4$ has exactly three subgroups of order $8$. They are the stabilisers of the three splittings: $P_k = \lbrace \sigma \in S_4 : \sigma(\Pi_k) = \Pi_k \rbrace$, which is also the centraliser of $v_k$. Each contains $V$, any two of them meet in $V$, and each is isomorphic to $D_4$. For example
@@ -208,7 +214,7 @@ $$P_3 = V \cup (1\,2)V = \lbrace e, v_1, v_2, v_3, (1\,2), (3\,4), (1\,3\,2\,4),
 is the symmetry group of a square whose corners are labelled $1, 3, 2, 4$ in order round it, so that $1, 2$ are opposite and $3, 4$ are opposite.
 2. $S_4$ has exactly four subgroups of order $3$, the subgroups $\langle (a\,b\,c) \rangle$; the one generated by a $3$-cycle fixing $x$ lies in $G_x$.
 
-<!-- unit: kind=theorem id=grp.zoo.s4-subgroups check=script -->
+<!-- unit: kind=theorem id=grp.zoo.s4-subgroups check=attacked,script -->
 **Theorem (all subgroups).** $S_4$ has exactly $30$ subgroups. By order:
 
 | Order | $1$ | $2$ | $3$ | $4$ | $6$ | $8$ | $12$ | $24$ |
@@ -235,27 +241,29 @@ In particular $S_4$ has a subgroup of every order dividing $24$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.zoo.s4-cycle-types.proof-count-by-choosing-cycles of=grp.zoo.s4-cycle-types check=script -->
+<!-- unit: kind=proof id=grp.zoo.s4-cycle-types.proof-count-by-choosing-cycles of=grp.zoo.s4-cycle-types check=attacked,script -->
 **Proof A of the theorem on cycle types: count by choosing the cycles.**
 
 *Idea.* The cycle type of a permutation of four points is a way of writing $4$ as a sum of cycle lengths, and there are five. Count the permutations of each type by choosing their cycles; conjugacy classes are cycle types by the general theorem.
 
 1. By [[grp.permutations.cycle-decomposition]] every $\sigma \in S_4$ is a product of disjoint cycles, uniquely up to order, and the lengths of the cycles, counting fixed points as cycles of length $1$, add up to $4$. The ways of writing $4$ as a sum of positive integers, ignoring order, are $1+1+1+1$, $2+1+1$, $2+2$, $3+1$ and $4$. They give the identity, the transpositions, the double transpositions, the $3$-cycles and the $4$-cycles. Every non-identity element is of one of the last four types, which is the first sentence of part 1.
 
-*Counts.* A transposition is fixed by the set of its two points: $\binom{4}{2} = 6$. A double transposition is fixed by a splitting of the four points into two pairs: $3$, since the partner of $4$ can be chosen in $3$ ways. A $3$-cycle is fixed by its fixed point ($4$ ways) and a cyclic order on the other three points: $(a\,b\,c)$ and $(a\,c\,b)$ are the two, since a $3$-cycle can be written to start with $a$, and then the next entry is $b$ or $c$. That gives $4 \cdot 2 = 8$. A $4$-cycle can be written to start with $1$, as $(1\,a\,b\,c)$, and then $a, b, c$ are $2, 3, 4$ in one of $3! = 6$ orders, each giving a different $4$-cycle. So $6$. Check: $1 + 6 + 3 + 8 + 6 = 24 = 4!$.
+*Counts.* A transposition is determined by the set of its two points: $\binom{4}{2} = 6$. A double transposition is determined by a splitting of the four points into two pairs: $3$, since the partner of $4$ can be chosen in $3$ ways. A $3$-cycle is determined by its fixed point ($4$ ways) and a cyclic order on the other three points: $(a\,b\,c)$ and $(a\,c\,b)$ are the two, since a $3$-cycle can be written to start with $a$, and then the next entry is $b$ or $c$. That gives $4 \cdot 2 = 8$. A $4$-cycle can be written to start with $1$, as $(1\,a\,b\,c)$, and then $a, b, c$ are $2, 3, 4$ in one of $3! = 6$ orders, each giving a different $4$-cycle. So $6$. Check: $1 + 6 + 3 + 8 + 6 = 24 = 4!$.
+
+*Signs.* An $r$-cycle is a product of $r - 1$ transpositions, $(a_1\,a_2\,\dots\,a_r) = (a_1\,a_r) \cdots (a_1\,a_3)(a_1\,a_2)$ ([[grp.permutations.cycle-as-transpositions]]); for instance $(1\,2\,3) = (1\,3)(1\,2)$. The sign is a homomorphism to $\lbrace \pm 1 \rbrace$ that sends every transposition to $-1$ ([[grp.permutations.sign]]), so an $r$-cycle has sign $(-1)^{r-1}$, and a product of disjoint cycles has the product of their signs. So the identity is even, a transposition odd ($-1$), a double transposition even ($(-1)^2$), a $3$-cycle even ($(-1)^2$) and a $4$-cycle odd ($(-1)^3$), which is the last column of the table.
 
 2. By [[grp.permutations.order-from-cycle-type]] the order of a permutation is the least common multiple of its cycle lengths: $1, 2, \mathrm{lcm}(2,2) = 2, 3, 4$ for the five types. So the orders $1, 2, 3, 4$ occur $1$, $6 + 3 = 9$, $8$ and $6$ times. The exponent is the least common multiple of the element orders, $\mathrm{lcm}(1, 2, 3, 4) = 12$.
 
 3. By [[grp.permutations.conjugacy-is-cycle-type]] two permutations are conjugate in $S_4$ exactly when they have the same cycle type. So the classes are the five types, of sizes $1, 6, 3, 8, 6$.
 
-4. Conjugating a cycle by $\sigma$ applies $\sigma$ to its entries, so $\sigma$ commutes with $c$ exactly when relabelling $c$ by $\sigma$ gives $c$ back. For $(1\,2)$ this says $\sigma$ maps $\lbrace 1, 2 \rbrace$ to itself, hence also $\lbrace 3, 4 \rbrace$ to itself: $2 \cdot 2 = 4$ permutations, the ones listed. For $(1\,2)(3\,4)$ it says $\sigma$ maps the splitting $12/34$ to itself: $\sigma(1)$ is any of $4$ points, $\sigma(2)$ is then its partner, $\sigma(3)$ is one of the $2$ remaining points and $\sigma(4)$ its partner, giving $8$, the ones listed. For $(1\,2\,3)$ it says $(\sigma(1)\,\sigma(2)\,\sigma(3)) = (1\,2\,3)$, so $\sigma$ fixes $4$ and $(\sigma(1), \sigma(2), \sigma(3))$ is $(1,2,3)$, $(2,3,1)$ or $(3,1,2)$: these are the powers of $(1\,2\,3)$. For $(1\,2\,3\,4)$, $(\sigma(1), \dots, \sigma(4))$ must be one of the four rotations of $(1,2,3,4)$: the powers of $(1\,2\,3\,4)$.
+4. Conjugating a cycle by $\sigma$ applies $\sigma$ to its entries, so $\sigma$ commutes with $c$ exactly when relabelling $c$ by $\sigma$ gives $c$ back. For $(1\,2)$ this says $\sigma$ maps $\lbrace 1, 2 \rbrace$ to itself, hence also $\lbrace 3, 4 \rbrace$ to itself: $2 \cdot 2 = 4$ permutations, the ones listed. For $(1\,2)(3\,4)$ it says $\sigma$ maps the splitting $12/34$ to itself: $\sigma(1)$ is any of $4$ points, $\sigma(2)$ is then its partner, $\sigma(3)$ is one of the $2$ remaining points and $\sigma(4)$ its partner, giving $8$, the ones listed. For $(1\,2\,3)$ it says $(\sigma(1)\,\sigma(2)\,\sigma(3)) = (1\,2\,3)$. The left side fixes $\sigma(4)$ and the right side fixes only $4$, so $\sigma(4) = 4$, and $(\sigma(1), \sigma(2), \sigma(3))$ is $(1,2,3)$, $(2,3,1)$ or $(3,1,2)$: these are the powers of $(1\,2\,3)$. For $(1\,2\,3\,4)$, $(\sigma(1), \dots, \sigma(4))$ must be one of the four rotations of $(1,2,3,4)$: the powers of $(1\,2\,3\,4)$.
 
 5. An element is central exactly when its class has one element. Only the class of $e$ does. $\blacksquare$
 
-*Uses.* [[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]].
+*Uses.* [[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.cycle-as-transpositions]], [[grp.permutations.sign]].
 *Packaging.* Direct: a case split on the five cycle types, each counted by successive choices.
 
-<!-- unit: kind=proof id=grp.zoo.s4-cycle-types.proof-classes-from-centralisers of=grp.zoo.s4-cycle-types check=script -->
+<!-- unit: kind=proof id=grp.zoo.s4-cycle-types.proof-classes-from-centralisers of=grp.zoo.s4-cycle-types check=attacked,script -->
 **Proof B of parts 1 (counts) and 3: classes from centralisers.**
 
 *Idea.* Let $S_4$ act on itself by conjugation. The class of $x$ is its orbit and has $24 / |C_{S_4}(x)|$ elements. Compute four centralisers; the four classes found, with $\lbrace e \rbrace$, already fill $24$ elements, which both counts each cycle type and shows each type is a single class.
@@ -265,9 +273,9 @@ Conjugation preserves cycle type, since $\sigma (a_1\, \dots\, a_r) \sigma^{-1} 
 *Uses.* [[grp.actions.orbit-stabiliser]]; the relabelling rule for conjugates and the list of five types from step 1 of Proof A.
 *Packaging.* Direct: four stabiliser computations and a count that leaves no room.
 
-**Comparing the two proofs.** Proof A counts the elements and quotes that cycle type determines the class; Proof B computes stabilisers and lets the arithmetic $1 + 6 + 3 + 8 + 6 = 24$ prove, for $S_4$ alone, the half of [[grp.permutations.conjugacy-is-cycle-type]] that says two permutations of the same type are conjugate. Proof B also yields the centralisers, which the rest of the lesson uses: the centraliser of $v_3 = (1\,2)(3\,4)$ is the subgroup $P_3$ of order $8$, and the centraliser of a $3$-cycle is as small as it can be. Proof A generalises to $S_n$ without change; Proof B needs a different arithmetic for each $n$.
+**Comparing the two proofs.** Proof A counts the elements and quotes that cycle type determines the class; Proof B computes stabilisers and lets the arithmetic $1 + 6 + 3 + 8 + 6 = 24$ prove, for $S_4$ alone, the half of [[grp.permutations.conjugacy-is-cycle-type]] that says two permutations of the same type are conjugate. Proof B does not compute the centralisers itself: it takes them from part 4 of Proof A, which the rest of the lesson also uses (the centraliser of $v_3 = (1\,2)(3\,4)$ is the subgroup $P_3$ of order $8$, and the centraliser of a $3$-cycle is as small as it can be). Proof A generalises to $S_n$ without change; Proof B needs a different arithmetic for each $n$.
 
-<!-- unit: kind=proof id=grp.zoo.s4-subgroups-of-order-6.proof-normal-three-cycle-subgroup-fixes-a-point of=grp.zoo.s4-subgroups-of-order-6 check=none -->
+<!-- unit: kind=proof id=grp.zoo.s4-subgroups-of-order-6.proof-normal-three-cycle-subgroup-fixes-a-point of=grp.zoo.s4-subgroups-of-order-6 check=attacked -->
 **Proof A of the theorem on subgroups of order $6$: the normal subgroup of order $3$ fixes a point.**
 
 *Idea.* A subgroup $H$ of order $6$ contains a $3$-cycle $c$, and $\langle c \rangle$ has index $2$ in $H$, so $H$ normalises it. Conjugating $c$ moves its fixed point; since $H$ maps $\langle c \rangle$ to itself, $H$ must fix that point.
@@ -281,7 +289,7 @@ The four are conjugate: for any $\tau$ with $\tau(x) = y$, $\tau G_x \tau^{-1} =
 *Uses.* [[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-cycle-types]], [[grp.actions.stabilisers-conjugate]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.s4-subgroups-of-order-6.proof-orbit-sizes-divide-six of=grp.zoo.s4-subgroups-of-order-6 check=none -->
+<!-- unit: kind=proof id=grp.zoo.s4-subgroups-of-order-6.proof-orbit-sizes-divide-six of=grp.zoo.s4-subgroups-of-order-6 check=attacked -->
 **Proof B: the orbits of $H$ on the four points.**
 
 *Idea.* Let $H$ act on $\lbrace 1, 2, 3, 4 \rbrace$. Orbit sizes divide $6$, so no orbit has size $4$; a $3$-cycle in $H$ makes an orbit of size $3$, and the leftover point is fixed by all of $H$.
@@ -289,11 +297,11 @@ The four are conjugate: for any $\tau$ with $\tau(x) = y$, $\tau G_x \tau^{-1} =
 Let $H \le S_4$ with $|H| = 6$, acting on $\lbrace 1, 2, 3, 4 \rbrace$ by restricting the natural action. By [[grp.actions.orbit-stabiliser]] each orbit has size $[H : H_y]$, which divides $6$; an orbit has at most $4$ points, so its size is $1$, $2$ or $3$. By Cauchy's theorem $H$ contains an element of order $3$, a $3$-cycle $(a\,b\,c)$, and it carries $a$ to $b$ and $b$ to $c$, so $a, b, c$ lie in one orbit. That orbit has at least $3$ points and at most $3$, so it is $\lbrace a, b, c \rbrace$. The orbits partition the four points, so the fourth point $x$ forms an orbit by itself: $h(x) = x$ for every $h \in H$. So $H \le G_x$, and $H = G_x$ since both have six elements. The rest is as in Proof A. $\blacksquare$
 
 *Uses.* [[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]].
-*Packaging.* Direct: arithmetic on orbit sizes forces a fixed point.
+*Packaging.* Direct: the $3$-cycle gives an orbit of size $3$, divisibility rules out an orbit of size $4$, and the point left over is fixed.
 
-**Comparing the two proofs.** Both find a $3$-cycle with Cauchy's theorem. Proof A then uses the group structure of $H$ (the index-$2$ subgroup is normal), Proof B only the action of $H$ on four points and divisibility ([[tech.orbit-sizes-divide-the-order]]). Proof B is shorter and is the one that generalises: whenever the orbit sizes that $|H|$ allows cannot cover all $n$ points without an orbit of size $1$, the subgroup $H$ of $S_n$ fixes a point. Proof A shows what Proof B hides: why $A_4$, which also contains $3$-cycles, has no subgroup of order $6$ at all. Inside $A_4$ the same argument puts $H$ inside $G_x \cap A_4 = \langle c \rangle$, which has only three elements ([[grp.permutations.a4-no-subgroup-of-order-6]]). Exercise 6 runs Proof A element by element.
+**Comparing the two proofs.** Both find a $3$-cycle with Cauchy's theorem. Proof A then uses the group structure of $H$ (the index-$2$ subgroup is normal). Proof B uses the action of $H$ on the four points: the $3$-cycle puts three points in one orbit, and divisibility ([[tech.orbit-sizes-divide-the-order]]) stops that orbit from growing to all four. Divisibility alone would not force a fixed point, since orbit sizes $2 + 2$ also cover four points; the orbit of size $3$ is what does it. Proof B is shorter, and its pattern generalises: if $H \le S_n$ contains an element with a cycle of length $n - 1$, and $n$ does not divide $|H|$, then $H$ fixes the point that cycle misses, because the orbit containing the cycle has $n - 1$ or $n$ points and cannot have $n$. Proof A shows what Proof B hides: why $A_4$, which also contains $3$-cycles, has no subgroup of order $6$ at all. Inside $A_4$ the same argument puts $H$ inside $G_x \cap A_4 = \langle c \rangle$, which has only three elements ([[grp.permutations.a4-no-subgroup-of-order-6]]). Exercise 6 runs Proof A element by element.
 
-<!-- unit: kind=proof id=grp.zoo.s4-normal-series.proof-unions-of-classes of=grp.zoo.s4-normal-series check=script -->
+<!-- unit: kind=proof id=grp.zoo.s4-normal-series.proof-unions-of-classes of=grp.zoo.s4-normal-series check=attacked,script -->
 **Proof of the theorem on normal subgroups: unions of classes.**
 
 *Idea.* A normal subgroup is a union of conjugacy classes containing $\lbrace e \rbrace$, and its order divides $24$. Only four unions of the classes of sizes $1, 6, 3, 8, 6$ pass that test.
@@ -306,34 +314,34 @@ and only $1$, $4 = 1 + 3$, $12 = 1 + 3 + 8$ and $24$ divide $24$. (Some sums ari
 
 *Quotients.* $V / 1 \cong V \cong V_4$. $A_4 / V$ has order $12/4 = 3$, a prime, so it is cyclic. $S_4 / A_4$ has order $2$, so it is cyclic.
 
-*Derived subgroup.* $S_4 / A_4$ is abelian, so the derived subgroup $S_4'$ lies in $A_4$, the smallest normal subgroup with abelian quotient containing it ([[grp.solvable.derived-subgroup]]). The commutator of $(1\,2)$ and $(1\,3)$ is
+*Derived subgroup.* The derived subgroup $S_4'$ is the smallest normal subgroup of $S_4$ with abelian quotient ([[grp.solvable.derived-subgroup]]), and $S_4 / A_4$ is abelian, so $S_4' \le A_4$. The commutator of $(1\,2)$ and $(1\,3)$ is
 
 $$(1\,2)(1\,3)(1\,2)^{-1}(1\,3)^{-1} = \big((1\,2)(1\,3)\big)^2 = (1\,3\,2)^2 = (1\,2\,3),$$
 
 using that a transposition is its own inverse; and $(1\,2)(1\,3)$ sends $1 \mapsto 3$, $3 \mapsto 1 \mapsto 2$, $2 \mapsto 1$, so it is $(1\,3\,2)$. So $S_4'$ contains a $3$-cycle. $S_4'$ is normal, so it is one of $1, V, A_4, S_4$; it lies in $A_4$ and is not inside $V$, so $S_4' = A_4$. $\blacksquare$
 
-*Uses.* [[grp.zoo.s4-cycle-types]], [[grp.cosets.lagrange]], [[grp.permutations.sign]], [[grp.solvable.derived-subgroup]].
+*Uses.* [[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.lagrange]], [[grp.permutations.sign]], [[grp.solvable.derived-subgroup]].
 *Packaging.* Direct: an exhaustive check of the twelve possible sums.
 
-<!-- unit: kind=proof id=grp.zoo.s4-quotient-by-v4.proof-act-on-the-three-pairings of=grp.zoo.s4-quotient-by-v4 check=script -->
+<!-- unit: kind=proof id=grp.zoo.s4-quotient-by-v4.proof-act-on-the-three-pairings of=grp.zoo.s4-quotient-by-v4 check=attacked,script -->
 **Proof A of the theorem on the quotient: act on the three splittings.**
 
-*Idea.* Build a set of three things that $S_4$ permutes, the splittings into pairs. The action is a homomorphism to a group of order $6$; its kernel is a normal subgroup, so it is on the short list of [[grp.zoo.s4-normal-series]], and two elements settle which.
+*Idea.* Build a set of three things that $S_4$ permutes, the splittings into pairs. The action is a homomorphism to a group of order $6$. Two elements show it is onto, so its kernel has $24/6 = 4$ elements; the kernel contains $V$, so it is $V$, and $V$ is normal because it is a kernel.
 
 *A homomorphism.* For $\sigma \in S_4$ and a splitting $ab/cd$, the image $\sigma(a)\sigma(b)/\sigma(c)\sigma(d)$ is again a splitting, and $(\sigma\tau)$ acts as $\sigma$ after $\tau$. So $\sigma \mapsto \varphi(\sigma)$ is a homomorphism $S_4 \to \mathrm{Sym}(\Pi)$.
 
 *The kernel contains $V$.* Let $v = (a\,b)(c\,d)$ be a double transposition. It maps the splitting $ab/cd$ to $ba/dc$, the same splitting. It maps $ac/bd$ to $bd/ac$ and $ad/bc$ to $bc/ad$, the same splittings again. These are all three splittings, so $v \in \ker \varphi$.
 
-*The kernel is $V$.* $\ker \varphi$ is a normal subgroup containing $V$, so by [[grp.zoo.s4-normal-series]] it is $V$, $A_4$ or $S_4$. The $3$-cycle $(1\,2\,3) \in A_4$ sends $\Pi_3 = 34/12$ to $14/23 = \Pi_1$, so it is not in the kernel, and the kernel is neither $A_4$ nor $S_4$. So $\ker \varphi = V$.
+*Surjective.* The transposition $(1\,2)$ sends $\Pi_1 = 14/23$ to $24/13 = \Pi_2$, $\Pi_2$ to $14/23 = \Pi_1$, and $\Pi_3 = 34/12$ to $34/21 = \Pi_3$, so $\varphi((1\,2))$ is a transposition of $\Pi$, of order $2$. The $3$-cycle $(1\,2\,3)$ sends $\Pi_3 \mapsto \Pi_1 \mapsto \Pi_2 \mapsto \Pi_3$ (computed in the pair [[grp.zoo.pair-diagonals-and-pairings]]), so $\varphi((1\,2\,3))$ has order $3$. The image of $\varphi$ is a subgroup of $\mathrm{Sym}(\Pi)$ containing elements of orders $2$ and $3$, so by [[grp.cosets.lagrange]] its order is divisible by $6$; as $|\mathrm{Sym}(\Pi)| = 3! = 6$, the image is all of $\mathrm{Sym}(\Pi)$.
 
-*Surjective.* The image has $|S_4| / |\ker \varphi| = 24/4 = 6$ elements, by [[grp.homs.first-isomorphism]], and $\mathrm{Sym}(\Pi)$ has $6$. So $\varphi$ is onto, and $S_4 / V \cong \mathrm{Sym}(\Pi) \cong S_3$.
+*The kernel is $V$.* By [[grp.homs.first-isomorphism]], $S_4 / \ker \varphi \cong \mathrm{Sym}(\Pi)$, so $|\ker \varphi| = 24/6 = 4$. The kernel contains the four elements of $V$, so $\ker \varphi = V$. In particular $V$ is a normal subgroup of $S_4$, being a kernel, and $S_4 / V \cong \mathrm{Sym}(\Pi) \cong S_3$.
 
 *Part 3.* If $\sigma(4) = 4$, then $\sigma$ sends $\Pi_k$, the splitting pairing $4$ with $k$, to the splitting pairing $\sigma(4) = 4$ with $\sigma(k)$, which is $\Pi_{\sigma(k)}$. Similarly $v_k = (k\,4)(i\,j)$ with $\lbrace i, j, k \rbrace = \lbrace 1, 2, 3 \rbrace$, and relabelling gives $\sigma v_k \sigma^{-1} = (\sigma(k)\,4)(\sigma(i)\,\sigma(j)) = v_{\sigma(k)}$. As $\sigma$ runs over $G_4$, $k \mapsto \sigma(k)$ runs over all six permutations of $\lbrace 1, 2, 3 \rbrace$. $\blacksquare$
 
-*Uses.* [[grp.zoo.s4-normal-series]], [[grp.homs.first-isomorphism]], [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).
-*Packaging.* Direct: a homomorphism, its kernel found from a list, and a count.
+*Uses.* [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.zoo.pair-diagonals-and-pairings]] (the action of $(1\,2\,3)$), [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).
+*Packaging.* Direct: a homomorphism, shown onto by two elements, and its kernel found by a count.
 
-<!-- unit: kind=proof id=grp.zoo.s4-quotient-by-v4.proof-point-stabiliser-is-a-complement of=grp.zoo.s4-quotient-by-v4 check=script -->
+<!-- unit: kind=proof id=grp.zoo.s4-quotient-by-v4.proof-point-stabiliser-is-a-complement of=grp.zoo.s4-quotient-by-v4 check=attacked,script -->
 **Proof B of parts 1 and 2: a point stabiliser is a complement.**
 
 *Idea.* The non-identity elements of $V$ move every point, so $V$ meets $G_4$ only in $e$; the product of their orders is $24$. Then $G_4$ maps isomorphically onto $S_4 / V$, with no action and no list of normal subgroups needed.
@@ -345,9 +353,9 @@ Let $\psi : G_x \to S_4 / V$, $\psi(\sigma) = \sigma V$; it is the inclusion fol
 *Uses.* [[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]].
 *Packaging.* Direct: an injective homomorphism and a count.
 
-**Comparing the two proofs.** Proof A needs the list of normal subgroups and gives a concrete meaning to the quotient: a coset of $V$ is the set of four permutations that move the three splittings in the same way. Proof B needs only that $V$ is normal and fixed-point-free, and gives a concrete complement. Each shows what the other hides: Proof A explains why $V$ is normal (it is a kernel), Proof B why the extension splits. Proof A generalises to any group acting on a small set built from it (it is the method of [[grp.zoo.s4-cube]] and of the action of $A_5$ on inscribed cubes, [[grp.zoo.a5]]); Proof B generalises to any normal subgroup that has a subgroup of the complementary order meeting it only in $e$. Part 3 joins them: on the complement $G_4$, the action of Proof A is the identity map of $S_3$ in disguise.
+**Comparing the two proofs.** Proof A needs no list of normal subgroups: it shows the action onto, counts the kernel and so finds $V$ normal along the way. It gives a concrete meaning to the quotient: a coset of $V$ is the set of four permutations that move the three splittings in the same way. Proof B needs that $V$ is normal, which it gets from the conjugacy classes, and that $V$ is fixed-point-free, and gives a concrete complement. Each shows what the other hides: Proof A explains why $V$ is normal (it is the kernel of an action), Proof B why the extension splits. Proof A generalises to any group acting on a small set built from it (it is the method of [[grp.zoo.s4-cube]] and of the action of $A_5$ on inscribed cubes, [[grp.zoo.a5]]); Proof B generalises to any normal subgroup that has a subgroup of the complementary order meeting it only in $e$. Part 3 joins them: on the complement $G_4$, the action of Proof A is the identity map of $S_3$ in disguise.
 
-<!-- unit: kind=proof id=grp.zoo.s4-cube.proof-act-on-the-four-diagonals of=grp.zoo.s4-cube check=script -->
+<!-- unit: kind=proof id=grp.zoo.s4-cube.proof-act-on-the-four-diagonals of=grp.zoo.s4-cube check=attacked,script -->
 **Proof of the theorem on the cube: act on the four diagonals.**
 
 *Idea.* The action on the diagonals is a homomorphism $R \to S_4$. A rotation fixing every diagonal sends each corner to itself or to its opposite, and linearity forces the same choice at all four, hence $\pm I$, and $-I$ is not a rotation. An injective map between two sets of $24$ elements is onto.
@@ -369,7 +377,7 @@ The vectors $u_2, u_3, u_4$ are linearly independent (the matrix with these rows
 
 The pair [[grp.zoo.pair-diagonals-and-pairings]] shows more than the theorem: rotations of each geometric kind go to one cycle type, so the five kinds are the five conjugacy classes of $R$.
 
-<!-- unit: kind=proof id=grp.zoo.s4-sylow-subgroups.proof-stabilisers-of-the-splittings of=grp.zoo.s4-sylow-subgroups check=script -->
+<!-- unit: kind=proof id=grp.zoo.s4-sylow-subgroups.proof-stabilisers-of-the-splittings of=grp.zoo.s4-sylow-subgroups check=attacked,script -->
 **Proof of the theorem on subgroups of order $8$ and $3$: every subgroup of order $8$ contains $V$, so it comes from the quotient.**
 
 *Idea.* $V$ is normal, so $PV$ is a subgroup for any $P$; its order is forced to be $8$, so $V \le P$. Subgroups containing $V$ match subgroups of $S_4 / V \cong S_3$, which has three subgroups of order $2$.
@@ -387,7 +395,7 @@ The pair [[grp.zoo.pair-diagonals-and-pairings]] shows more than the theorem: ro
 
 The count of subgroups of order $8$ also follows from Sylow's theorems: the number is odd and divides $3$, so it is $1$ or $3$, and it is not $1$ since $P_3$ is not normal (it is not on the list of [[grp.zoo.s4-normal-series]]). The proof above does not use Sylow's theorems and shows in addition that every subgroup of order $8$ contains $V$.
 
-<!-- unit: kind=proof id=grp.zoo.s4-subgroups.proof-sort-by-order of=grp.zoo.s4-subgroups check=script -->
+<!-- unit: kind=proof id=grp.zoo.s4-subgroups.proof-sort-by-order of=grp.zoo.s4-subgroups check=attacked,script -->
 **Proof of the theorem on all subgroups: sort by order.**
 
 *Idea.* Lagrange's theorem leaves eight possible orders. Orders $2$ and $3$ are counted through elements; order $4$ through what an involution commutes with; orders $6$, $8$ and $12$ come from the theorems already proved.
@@ -415,17 +423,19 @@ The total is $1 + 9 + 4 + 7 + 4 + 3 + 1 + 1 = 30$, and the classes are the eleve
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.zoo.eg-s4-series check=script -->
-**Example (derived series and composition series).** The derived series of $S_4$ is $S_4 > A_4 > V > 1$: $S_4' = A_4$ ([[grp.zoo.s4-normal-series]]), $A_4' = V$ ([[grp.zoo.a4]]), and $V' = 1$ since $V$ is abelian. So $S_4$ is solvable, with abelian factors $C_2$, $C_3$, $V_4$. Refining at $V$ gives a composition series
+<!-- unit: kind=example id=grp.zoo.eg-s4-series check=attacked,script -->
+**Example (derived series and composition series).** The derived series of $S_4$ is $S_4 > A_4 > V > 1$: $S_4' = A_4$ ([[grp.zoo.s4-normal-series]]), $A_4' = V$ (shown next), and $V' = 1$ since $V$ is abelian.
+
+*Why $A_4' = V$.* The quotient $A_4 / V$ has order $3$, so it is abelian, and $A_4' \le V$ because $A_4'$ is the smallest normal subgroup of $A_4$ with abelian quotient ([[grp.solvable.derived-subgroup]]). The commutator of $x = (1\,2\,3)$ and $y = (1\,2\,4)$ is $x y x^{-1} y^{-1}$; applying $y^{-1} = (1\,4\,2)$, then $x^{-1} = (1\,3\,2)$, then $y$, then $x$ sends $1 \mapsto 4 \mapsto 4 \mapsto 1 \mapsto 2$, $2 \mapsto 1 \mapsto 3 \mapsto 3 \mapsto 1$, $3 \mapsto 3 \mapsto 2 \mapsto 4 \mapsto 4$ and $4 \mapsto 2 \mapsto 1 \mapsto 2 \mapsto 3$, so it is $(1\,2)(3\,4) = v_3$, and $A_4' \ne 1$. Finally $A_4'$ is normal in $S_4$: for $\sigma \in S_4$, conjugation by $\sigma$ maps $A_4$ onto itself (it is normal), so it maps each commutator $[a, b]$ of elements of $A_4$ to $[\sigma a \sigma^{-1}, \sigma b \sigma^{-1}]$, again a commutator of elements of $A_4$, and so maps the subgroup they generate to itself. The normal subgroups of $S_4$ inside $V$ are $1$ and $V$ ([[grp.zoo.s4-normal-series]]), so $A_4' = V$. So $S_4$ is solvable, with abelian factors $C_2$, $C_3$, $V_4$. Refining at $V$ gives a composition series
 
 $$1 < \langle v_1 \rangle < V < A_4 < S_4$$
 
 with factors $C_2, C_2, C_3, C_2$, each step normal in the next. The group $\langle v_1 \rangle$ is normal in $V$ (which is abelian) but not in $S_4$, since its conjugates are $\langle v_1 \rangle$, $\langle v_2 \rangle$, $\langle v_3 \rangle$. So the series $1 < V < A_4 < S_4$ of normal subgroups of $S_4$ cannot be refined by normal subgroups of $S_4$: $V$ is a minimal normal subgroup that is not simple.
 
-<!-- unit: kind=example id=grp.zoo.eg-s4-semidirect check=script -->
+<!-- unit: kind=example id=grp.zoo.eg-s4-semidirect check=attacked,script -->
 **Example ($S_4$ as $V$ extended by its automorphisms).** By part 3 of [[grp.zoo.s4-quotient-by-v4]], conjugation by $G_4$ permutes $v_1, v_2, v_3$ in all six ways. Every automorphism of $V_4$ fixes $e$ and permutes the three involutions, and every permutation of them is an automorphism ([[grp.zoo.v4]]), so $\mathrm{Aut}(V_4) \cong S_3$ and conjugation gives an isomorphism $G_4 \to \mathrm{Aut}(V)$. So $S_4 \cong V_4 \rtimes \mathrm{Aut}(V_4)$, the holomorph of $V_4$ ([[grp.products.holomorph]]). In matrix terms: $V_4 \cong \mathbb{F}_2^2$ and $\mathrm{Aut}(V_4) \cong GL_2(\mathbb{F}_2)$, so $S_4$ is the group of affine maps $w \mapsto Aw + b$ of the plane $\mathbb{F}_2^2$, acting on its four points.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-permutations-of-equal-order-are-conjugate check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-permutations-of-equal-order-are-conjugate check=attacked,script -->
 **False: "two permutations in $S_n$ with the same order are conjugate."**
 
 *Why it is tempting.* Conjugacy in $S_n$ is decided by a numerical invariant, the cycle type; conjugate elements always have the same order; and in $S_3$ the order does determine the class.
@@ -434,7 +444,7 @@ with factors $C_2, C_2, C_3, C_2$, each step normal in the next. The group $\lan
 
 *Where the argument fails.* The order of a permutation is the least common multiple of the cycle lengths, which forgets the cycle type: $\mathrm{lcm}(2) = \mathrm{lcm}(2, 2)$. The class remembers the type.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-isomorphic-subgroups-are-conjugate check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-isomorphic-subgroups-are-conjugate check=attacked,script -->
 **False: "two isomorphic subgroups of a group are conjugate."**
 
 *Why it is tempting.* Conjugate subgroups are isomorphic, and in many small cases (subgroups of prime order in $S_3$, Sylow subgroups) the converse holds.
@@ -443,16 +453,16 @@ with factors $C_2, C_2, C_3, C_2$, each step normal in the next. The group $\lan
 
 *Where the argument fails.* An isomorphism $V \to K$ exists, but it is not the restriction of any inner automorphism of $S_4$; and since every automorphism of $S_4$ is inner ([[grp.permutations.aut-of-sn]]), no automorphism of $S_4$ at all carries $V$ to $K$. Being normal is preserved by automorphisms; $V$ has it and $K$ does not.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-normal-subgroups-of-sn-have-index-at-most-two check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-normal-subgroups-of-sn-have-index-at-most-two check=attacked,script -->
 **False: "a non-trivial proper normal subgroup of $S_n$ is $A_n$."**
 
 *Why it is tempting.* It is true for $n = 3$ ([[grp.zoo.s3]]) and for every $n \ge 5$ ([[grp.permutations.normal-subgroups-of-sn]]); the sign is the only obvious homomorphism out of $S_n$.
 
-*Witness.* $V \trianglelefteq S_4$, of order $4$ and index $6$ ([[grp.zoo.s4-normal-series]]). The quotient $S_4 / V \cong S_3$ is the second homomorphism out of $S_4$, the action on the three splittings ([[grp.zoo.s4-quotient-by-v4]]).
+*Witness.* $V \trianglelefteq S_4$, of order $4$ and index $6$ ([[grp.zoo.s4-normal-series]]). The action on the three splittings, $S_4 \to \mathrm{Sym}(\Pi) \cong S_3$, is a homomorphism out of $S_4$ whose kernel, $V$, is none of $1$, $A_4$, $S_4$ ([[grp.zoo.s4-quotient-by-v4]]).
 
-*Where the argument fails.* The proof for $n \ge 5$ shows that a normal subgroup $N \neq 1$ meets $A_n$ in a normal subgroup of $A_n$, and then uses that $A_n$ is simple. $A_4$ is not simple: $V$ is normal in it.
+*Where the argument fails.* The proof for $n \ge 5$ has two steps. Let $N \ne 1$ be normal in $S_n$. First, $N \cap A_n \ne 1$: otherwise $N$ maps injectively to $S_n / A_n$ (the kernel of that map is $N \cap A_n$), so $|N| \le 2$; then the non-identity element of $N$ is alone in its conjugacy class, so it is central; but $Z(S_n) = 1$ for $n \ge 3$, since if $\sigma(i) = j \ne i$ and $k \notin \lbrace i, j \rbrace$, conjugating $\sigma$ by $(j\,k)$ gives a permutation sending $i$ to $k$ rather than $j$. Second, $N \cap A_n$ is a non-trivial normal subgroup of $A_n$, hence equal to $A_n$ because $A_n$ is simple; so $A_n \le N$, and $N$ is $A_n$ or $S_n$. For $n = 4$ the first step still works, and the second fails: $A_4$ is not simple, $V$ is normal in it, and $N = V$ meets $A_4$ in $V \ne A_4$.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-involutions-in-sn-are-transpositions check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-involutions-in-sn-are-transpositions check=attacked,script -->
 **False: "every element of order $2$ in $S_n$ is a transposition."**
 
 *Why it is tempting.* It is true in $S_2$ and $S_3$, and transpositions are the involutions that come to mind.
@@ -461,10 +471,10 @@ with factors $C_2, C_2, C_3, C_2$, each step normal in the next. The group $\lan
 
 *Where the argument fails.* Order $2$ says the least common multiple of the cycle lengths is $2$: every cycle has length $1$ or $2$, and there is at least one $2$-cycle. Nothing limits the number of $2$-cycles to one; that needs $n < 4$.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-subgroups-of-every-order-means-nilpotent check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-subgroups-of-every-order-means-nilpotent check=attacked,script -->
 **False: "a finite group with a subgroup of every order dividing its order is nilpotent."**
 
-*Why it is tempting.* The finite groups first shown to have this property are abelian groups ([[grp.abelian.converse-of-lagrange]]) and $p$-groups ([[grp.pgroups.subgroups-of-every-order]]), and the smallest failure of the converse of Lagrange's theorem, $A_4$, is not nilpotent.
+*Why it is tempting.* The familiar families with this property are abelian groups ([[grp.abelian.converse-of-lagrange]]) and $p$-groups ([[grp.pgroups.subgroups-of-every-order]]), and the smallest failure of the converse of Lagrange's theorem, $A_4$, is not nilpotent.
 
 *Witness.* $S_4$ has subgroups of orders $1, 2, 3, 4, 6, 8, 12, 24$ ([[grp.zoo.s4-subgroups]]) and trivial centre ([[grp.zoo.s4-cycle-types]]). A non-trivial nilpotent group has non-trivial centre, so $S_4$ is not nilpotent.
 
@@ -472,7 +482,7 @@ with factors $C_2, C_2, C_3, C_2$, each step normal in the next. The group $\lan
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** List all elements of order $3$ in $S_4$. How many are there?
 
 <details>
@@ -488,7 +498,7 @@ Write $\sigma \ne e$ as a product of disjoint cycles. Its order is the least com
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** List all elements $\sigma \in S_4$ with $\sigma^2 = e$ and $\sigma \ne e$.
 
 <details>
@@ -496,7 +506,7 @@ Write $\sigma \ne e$ as a product of disjoint cycles. Its order is the least com
 
 **Answer.** Nine: the six transpositions $(1\,2)$, $(1\,3)$, $(1\,4)$, $(2\,3)$, $(2\,4)$, $(3\,4)$ and the three double transpositions $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$.
 
-$\sigma^2 = e$ with $\sigma \ne e$ means $\sigma$ has order $2$, so every cycle of $\sigma$ has length $1$ or $2$ and at least one has length $2$. On four points that is one $2$-cycle (and two fixed points) or two disjoint $2$-cycles. A transposition is fixed by its two points, $\binom{4}{2} = 6$ ways. Two disjoint transpositions are fixed by the splitting of the four points into two pairs, and the partner of $1$ can be chosen in $3$ ways. Each listed element does square to $e$, because disjoint cycles commute and each $2$-cycle squares to $e$.
+$\sigma^2 = e$ with $\sigma \ne e$ means $\sigma$ has order $2$, so every cycle of $\sigma$ has length $1$ or $2$ and at least one has length $2$. On four points that is one $2$-cycle (and two fixed points) or two disjoint $2$-cycles. A transposition is determined by its two points, $\binom{4}{2} = 6$ ways. Two disjoint transpositions are determined by the splitting of the four points into two pairs, and the partner of $1$ can be chosen in $3$ ways. Each listed element does square to $e$, because disjoint cycles commute and each $2$-cycle squares to $e$.
 
 **Techniques.** [[tech.count-by-successive-choices]].
 
@@ -504,7 +514,7 @@ $\sigma^2 = e$ with $\sigma \ne e$ means $\sigma$ has order $2$, so every cycle 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.03 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.03 form=prove marking=judged level=1 check=attacked -->
 **Exercise 3.** Show that every element of $S_4$ other than the identity is either a cycle or a product of two disjoint transpositions.
 
 <details>
@@ -520,7 +530,7 @@ If there is one cycle, $\sigma$ is a cycle (of length $2$, $3$ or $4$). If there
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.04 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.04 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 4.** The following proof that $S_4 / V \cong S_3$ has a step missing, marked $[\ \ast\ ]$. Supply it.
 
 *(a)* $V$ is a normal subgroup of $S_4$ of order $4$, and $G_4$, the stabiliser of the point $4$, is a subgroup of order $6$ isomorphic to $S_3$.
@@ -542,7 +552,7 @@ Without *(b)* step *(c)* has no value for $|G_4 \cap V|$ and step *(d)* has no r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** True or false? Give a proof or a witness for each.
 
 *(a)* $S_4$ has an element of order $6$.
@@ -558,7 +568,7 @@ Without *(b)* step *(c)* has no value for $|G_4 \cap V|$ and step *(d)* has no r
 
 *(a)* Element orders in $S_4$ are $1, 2, 3, 4$ ([[grp.zoo.s4-cycle-types]]): order $6$ would need cycle lengths with least common multiple $6$, such as $3 + 2$ or $6$, which need at least five points.
 
-*(b)* $\langle (1\,2\,3\,4) \rangle = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2) \rbrace$ is not normal: conjugating $(1\,2\,3\,4)$ by $(1\,2)$ gives $(2\,1\,3\,4) = (1\,3\,4\,2)$, which is not in the subgroup. So is $\langle (1\,2), (3\,4) \rangle$: conjugating $(1\,2)$ by $(2\,3)$ gives $(1\,3)$. Only $V$ is normal.
+*(b)* $\langle (1\,2\,3\,4) \rangle = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2) \rbrace$ is not normal: conjugating $(1\,2\,3\,4)$ by $(1\,2)$ gives $(2\,1\,3\,4) = (1\,3\,4\,2)$, which is not in the subgroup. $\langle (1\,2), (3\,4) \rangle$ is not normal either: conjugating $(1\,2)$ by $(2\,3)$ gives $(1\,3)$. Only $V$ is normal.
 
 *(c)* A subgroup of order $12$ has index $2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). (There is exactly one, $A_4$.)
 
@@ -572,8 +582,8 @@ Without *(b)* step *(c)* has no value for $|G_4 \cap V|$ and step *(d)* has no r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.06 form=compute marking=rule level=3 check=script -->
-**Exercise 6.** Find all subgroups of order $6$ of $S_4$. (A good first question: can such a subgroup contain a product of two disjoint transpositions?)
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.06 form=prove marking=judged level=3 check=attacked,script -->
+**Exercise 6.** Without quoting the theorem on subgroups of order $6$ stated above, find all subgroups of order $6$ of $S_4$ and prove that your list is complete. (A good first question: can such a subgroup contain a product of two disjoint transpositions?) The argument is marked, not only the list.
 
 <details>
 <summary>Solution</summary>
@@ -584,7 +594,7 @@ Let $H \le S_4$ with $|H| = 6$.
 
 *Step 1: the elements of $H$.* Element orders divide $6$ (Lagrange's theorem applied to cyclic subgroups), and $S_4$ has elements of orders $1, 2, 3, 4$ only, so elements of $H$ have order $1$, $2$ or $3$. By Cauchy's theorem $H$ has an element $c$ of order $3$, a $3$-cycle; let $x$ be its fixed point. $N = \langle c \rangle = \lbrace e, c, c^{-1} \rbrace$ has index $2$ in $H$, so it is normal in $H$, and $H/N$ has order $2$. An element $h$ of order $3$ maps to an element of $H/N$ whose order divides both $3$ and $2$, so $h \in N$. So $c$ and $c^{-1}$ are the only elements of order $3$ in $H$, and the other three non-identity elements are involutions.
 
-*Step 2: no double transposition.* Suppose $d = (a\,b)(c'\,d') \in H$, a double transposition. Then $d c d^{-1} \in N$ and has order $3$, so it is $c$ or $c^{-1}$, which both fix only $x$. But $d c d^{-1}$ fixes $d(x)$, and $d(x) \ne x$ since a double transposition moves every point. Contradiction.
+*Step 2: no double transposition.* Suppose $s = (p\,q)(r\,w) \in H$, a double transposition. Then $s c s^{-1} \in N$ and has order $3$, so it is $c$ or $c^{-1}$, which both fix only $x$. But $s c s^{-1}$ fixes $s(x)$, and $s(x) \ne x$ since a double transposition moves every point. Contradiction.
 
 *Step 3: which transpositions.* So the three involutions of $H$ are transpositions. Let $t = (y\,z) \in H$. If $t$ moved $x$, say $y = x$, then $t c t^{-1}$ would be a $3$-cycle fixing $t(x) = z \ne x$, and again not in $N$. So each transposition in $H$ fixes $x$. There are exactly three transpositions fixing $x$, so all three are in $H$, and
 
@@ -598,25 +608,25 @@ $$H = \lbrace e, c, c^{-1} \rbrace \cup \lbrace \text{the three transpositions f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.07 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.07 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Find subgroups $K \le H \le S_4$ such that $K$ is normal in $H$ and $H$ is normal in $S_4$, but $K$ is not normal in $S_4$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $K = \langle (1\,2)(3\,4) \rangle = \lbrace e, v_3 \rbrace$ and $H = V$.
+**Answer.** $H = V$ and $K = \langle v_k \rangle = \lbrace e, v_k \rbrace$ for $k = 1$, $2$ or $3$. These three pairs are the only answers, and each is accepted.
 
-$V$ is normal in $S_4$ ([[grp.zoo.s4-normal-series]]). $V$ is abelian, since its three involutions multiply as $v_1 v_2 = v_3 = v_2 v_1$ and so on, so every subgroup of $V$ is normal in $V$; in particular $K \trianglelefteq V$. But $(1\,3) v_3 (1\,3)^{-1} = (3\,2)(1\,4) = v_1 \notin K$, by relabelling the entries of $v_3 = (1\,2)(3\,4)$ with $1 \leftrightarrow 3$. So $K$ is not normal in $S_4$.
+*Why $(V, \langle v_3 \rangle)$ works.* $V$ is normal in $S_4$ ([[grp.zoo.s4-normal-series]]). $V$ is abelian, since its three involutions multiply as $v_1 v_2 = v_3 = v_2 v_1$ and so on, so every subgroup of $V$ is normal in $V$; in particular $K \trianglelefteq V$. But $(1\,3) v_3 (1\,3)^{-1} = (3\,2)(1\,4) = v_1 \notin K$, by relabelling the entries of $v_3 = (1\,2)(3\,4)$ with $1 \leftrightarrow 3$. So $K$ is not normal in $S_4$. Relabelling gives the same for $\langle v_1 \rangle$ and $\langle v_2 \rangle$, which are the conjugates of $\langle v_3 \rangle$.
 
-With the same $K$, the choice $H = A_4$ does not work: $K$ is not normal in $A_4$, since conjugating $v_3$ by $(1\,2\,3)$ gives $(2\,3)(1\,4) = v_1$.
+*Why there are no others.* $H$ is normal in $S_4$, so it is $1$, $V$, $A_4$ or $S_4$ ([[grp.zoo.s4-normal-series]]). If $H = 1$, then $K = 1$, which is normal. If $H = S_4$, then $K$ normal in $H$ means normal in $S_4$. Suppose $H = A_4$. By the table of [[grp.zoo.s4-subgroups]], the subgroups of $S_4$ inside $A_4$ (those containing no transposition and no $4$-cycle) are $1$, the three $\langle v_k \rangle$, the four subgroups of order $3$, $V$ and $A_4$. A subgroup $\langle v_k \rangle$ is not normal in $A_4$: conjugating $v_3$ by $(1\,2\,3)$ gives $(2\,3)(1\,4) = v_1$, and relabelling does the same for $v_1$ and $v_2$. A subgroup $\langle c \rangle$ of order $3$ is not normal in $A_4$: if $c$ fixes $x$, then for a double transposition $v$, $v c v^{-1}$ is a $3$-cycle fixing $v(x) \ne x$, so it is not in $\langle c \rangle$. So the normal subgroups of $A_4$ are $1$, $V$ and $A_4$, all normal in $S_4$, and $H = A_4$ gives nothing. So $H = V$, and $K$ is a subgroup of $V$ that is not normal in $S_4$: not $1$ or $V$, so of order $2$, one of the three $\langle v_k \rangle$.
 
 **Techniques.** [[tech.conjugate-by-relabelling]].
 
-**Where else.** The smallest example, inside $D_4$ ([[grp.zoo.d4]]); [[grp.cosets.normal-subgroup]]; [[grp.homs.characteristic-subgroup]], which says what extra hypothesis on $K$ would make it normal in $S_4$.
+**Where else.** The smallest example, inside $D_4$ ([[grp.zoo.d4]]); [[grp.cosets.normal-subgroup]]; the normal subgroups of $A_4$ ([[grp.zoo.a4-normal-subgroups]]); [[grp.homs.characteristic-subgroup]], which says what extra hypothesis on $K$ would make it normal in $S_4$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** With the cube and the labelling of the diagonals of [[grp.zoo.pair-diagonals-and-pairings]], find a rotation of the cube that swaps $d_1$ and $d_2$ and fixes $d_3$ and $d_4$. Describe its axis and give its matrix. Then find all rotations that act on the diagonals as $(1\,2)(3\,4)$.
 
 <details>
@@ -634,7 +644,7 @@ With the same $K$, the choice $H = A_4$ does not work: $K$ is not normal in $A_4
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Find the normaliser in $S_4$ of $\langle (1\,2\,3) \rangle$ and of $\langle (1\,2\,3\,4) \rangle$. How many conjugates does each subgroup have?
 
 <details>
@@ -652,8 +662,8 @@ With the same $K$, the choice $H = A_4$ does not work: $K$ is not normal in $A_4
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.10 form=order-lines marking=rule level=2 check=script -->
-**Exercise 10.** The lines below, put in the right order, prove that the derived subgroup $S_4'$ is $A_4$. Two of the lines do not belong to the proof. Give the order and name the two.
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.10 form=order-lines marking=rule level=2 check=attacked,script -->
+**Exercise 10.** The lines below, put in a right order, prove that the derived subgroup $S_4'$ is $A_4$. Two of the lines do not belong to the proof. Give an order and name the two. (More than one order is right; give any one.)
 
 *(A)* $S_4 / A_4$ has order $2$, so it is abelian, and therefore $S_4' \le A_4$.
 *(B)* $S_4'$ is normal in $S_4$, so it is one of $1$, $V$, $A_4$, $S_4$.
@@ -666,17 +676,17 @@ With the same $K$, the choice $H = A_4$ does not work: $K$ is not normal in $A_4
 <details>
 <summary>Solution</summary>
 
-**Answer.** B, A, C, D, E (A and B may be swapped). Lines F and G do not belong.
+**Answer.** Lines F and G do not belong. An order of A, B, C, D, E is right exactly when C comes before D and E comes last; A and B may stand anywhere before E. There are $12$ such orders, for instance B, A, C, D, E and A, C, D, B, E. The marking rule is: F and G named, E last, C before D.
 
-B and A between them leave $S_4' \in \lbrace 1, V, A_4 \rbrace$; C and D exclude $1$ and $V$; E concludes. F is false: a commutator $x y x^{-1} y^{-1}$ has sign $\mathrm{sgn}(x)\mathrm{sgn}(y)\mathrm{sgn}(x)^{-1}\mathrm{sgn}(y)^{-1} = +1$, so it is even, and transpositions are odd. G does not follow from what it cites: a set of generators of $A_4$ that are commutators shows only that $A_4 \le S_4'$, not that each element of $A_4$ is a single commutator. (Each element of $A_4$ is in fact a commutator in $S_4$, but that needs a separate check.)
+Each line uses only what the lines before it established. C computes a commutator from nothing; D draws its conclusion from C (it needs the $3$-cycle); A and B each stand alone; E needs A and B (which between them leave $S_4' \in \lbrace 1, V, A_4 \rbrace$) and D (which excludes $1$ and $V$). No other line needs a line before it, so these are the only constraints. F is false: a commutator $x y x^{-1} y^{-1}$ has sign $\mathrm{sgn}(x)\mathrm{sgn}(y)\mathrm{sgn}(x)^{-1}\mathrm{sgn}(y)^{-1} = +1$, so it is even, and transpositions are odd. G does not follow from what it cites: a set of generators of $A_4$ that are commutators shows only that $A_4 \le S_4'$, not that each element of $A_4$ is a single commutator. (Each element of $A_4$ is in fact a commutator in $S_4$, but that needs a separate check.)
 
-**Techniques.** [[tech.build-normal-subgroups-from-classes]]: line B rests on the list of normal subgroups.
+**Techniques.** [[tech.build-normal-subgroups-from-classes]]: line B rests on the list of normal subgroups, which was found by that move.
 
 **Where else.** [[grp.zoo.s4-normal-series]]; [[grp.zoo.s3]], where $S_3' = A_3$ is found the same way; [[grp.solvable.derived-subgroup]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.11 form=find-flaw marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.11 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 11.** The following argument claims that $S_4$ has a normal subgroup of order $8$. Find the step that fails and say why. Is the conclusion true?
 
 *(1)* $|S_4| = 24 = 2^3 \cdot 3$.
@@ -699,7 +709,7 @@ Steps *(1)*, *(2)*, *(3)*, *(5)* are correct: *(2)* is Sylow's theorems, and *(5
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.12 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.12 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 12.** How many homomorphisms are there from $S_4$ to $S_3$? How many of them are surjective?
 
 <details>
@@ -725,7 +735,7 @@ Total $6 + 3 + 1 = 10$, of which the $6$ with kernel $V$ are surjective.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Let $SL_2(\mathbb{F}_3)$ be the group of $2 \times 2$ matrices of determinant $1$ over the field with three elements; it has order $24$. Show that it is not isomorphic to $S_4$.
 
 <details>
@@ -743,7 +753,7 @@ The two groups have the same order and the same number of elements of order $3$,
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Show, without using the list of normal subgroups of $S_4$, that $A_4$ is the only subgroup of index $2$ in $S_4$.
 
 <details>
@@ -757,7 +767,7 @@ Let $H \le S_4$ with $[S_4 : H] = 2$. Then $H$ is normal ([[grp.cosets.index-two
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.15 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.symmetric-group-s4.15 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 15.** $S_4$ acts on a set of $3$ objects with a kernel of order $4$. Explore which symmetric groups $S_n$ can act on fewer than $n$ objects in an interesting way.
 
 *(a)* Show that for $n \ge 5$, any action of $S_n$ on a set with fewer than $n$ elements has a kernel containing $A_n$, so its image has at most two elements.
@@ -795,15 +805,15 @@ Let $H \le S_4$ with $[S_4 : H] = 2$. Then $H$ is normal ([[grp.cosets.index-two
 
 **[[tech.build-a-set-to-act-on]]: choose a set whose behaviour under the group answers the question.** Used in Proof A of [[grp.zoo.s4-quotient-by-v4]] (the three splittings), in the pair, and in Exercise 15. Where else: [[grp.permutations.sign]]; [[grp.linear.exceptional-isomorphisms]].
 
-**[[tech.list-the-possible-kernels]]: the kernel of a homomorphism out of $G$ is on the list of normal subgroups of $G$.** Used in Proof A of [[grp.zoo.s4-quotient-by-v4]] and Exercises 12 and 15. Where else: [[grp.homs.simple-group]]; [[grp.permutations.aut-of-sn]].
+**[[tech.list-the-possible-kernels]]: the kernel of a homomorphism out of $G$ is on the list of normal subgroups of $G$.** Used in Exercises 12 and 15. Where else: [[grp.homs.simple-group]]; [[grp.permutations.aut-of-sn]].
 
 **[[tech.identify-a-quotient-by-a-surjection]]: find a quotient as the image of a surjection with the right kernel.** Used in Proof A of [[grp.zoo.s4-quotient-by-v4]] and Exercise 12. Where else: [[grp.homs.first-isomorphism]]; [[grp.permutations.alternating-group]].
 
 **[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup meeting it only in $e$ with the right product of orders.** Used in Proof B of [[grp.zoo.s4-quotient-by-v4]], the example [[grp.zoo.eg-s4-semidirect]], and Exercise 4. Where else: [[grp.products.internal-semidirect-product]]; [[grp.zoo.f20]].
 
-**[[tech.compare-sizes-to-force-equality]]: prove an inclusion or injectivity and let the count finish.** Used in both proofs of [[grp.zoo.s4-subgroups-of-order-6]] ($H \le G_x$), Proof B of [[grp.zoo.s4-quotient-by-v4]], the proof of [[grp.zoo.s4-cube]], and Exercise 14. Where else: [[grp.zoo.s3]]; [[grp.cosets.product-formula]].
+**[[tech.compare-sizes-to-force-equality]]: prove an inclusion or injectivity and let the count finish.** Used in both proofs of [[grp.zoo.s4-subgroups-of-order-6]] ($H \le G_x$), both proofs of [[grp.zoo.s4-quotient-by-v4]] ($V \le \ker \varphi$ in Proof A, an injection in Proof B), the proof of [[grp.zoo.s4-cube]], and Exercise 14. Where else: [[grp.zoo.s3]]; [[grp.cosets.product-formula]].
 
-**[[tech.orbit-sizes-divide-the-order]]: orbit sizes divide the group order, so arithmetic forces an orbit of a given size.** Used in Proof B of [[grp.zoo.s4-subgroups-of-order-6]]. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.pgroups.centre-nontrivial]].
+**[[tech.orbit-sizes-divide-the-order]]: orbit sizes divide the group order, which limits the sizes an orbit can have.** Used in Proof B of [[grp.zoo.s4-subgroups-of-order-6]], where it stops the orbit of a $3$-cycle from growing to all four points. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.pgroups.centre-nontrivial]].
 
 **[[tech.identify-by-a-faithful-action-and-order]]: a faithful action on four objects and a group of order $24$.** Used in the proof of [[grp.zoo.s4-cube]] and in the pair. Where else: [[grp.zoo.a4]] (the tetrahedron); [[grp.zoo.a5]] (the icosahedron); [[grp.zoo.gl2-f3]].
 
@@ -823,7 +833,7 @@ Exercises 3, 8 and parts of 5 use none of the registered techniques; each says s
 - **What it specialises.** The subgroups of order $8$ are the Sylow $2$-subgroups of $S_4$, the case $n = 4$ of [[grp.sylow.sylow-of-sn]]. The rotation group of the cube is the octahedral group of [[grp.linear.finite-subgroups-of-so3]]. The quoted fact $\mathrm{Aut}(S_4) \cong S_4$ is a case of [[grp.permutations.aut-of-sn]].
 - **What it contrasts with.** For $n \ge 5$ the normal subgroups of $S_n$ are $1$, $A_n$, $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]); $S_4$ has $V$ as well, and so a surjection onto $S_3$, the only one of its kind among symmetric groups (Exercise 15). $S_4$ has subgroups of order $6$, while its subgroup $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]); Proof A on subgroups of order $6$ explains both. $SL_2(\mathbb{F}_3)$ has the same order and the same number of elements of order $3$ but a single involution (Exercise 13, [[grp.zoo.sl2-f3]]).
 - **What it illuminates.** $S_4$ is $V_4$ extended by all of its automorphisms, the holomorph of $V_4$, and the affine group of the plane over $\mathbb{F}_2$ ([[grp.zoo.eg-s4-semidirect]], [[grp.products.holomorph]]). It is the standard witness for several false statements: same order without being conjugate, isomorphic without being conjugate, an involution that is not a transposition, a subgroup of every order without nilpotence.
-- **What uses it.** The automorphism group of $A_4$ is $S_4$, acting by conjugation ([[grp.zoo.a4]]). Its subgroups $\langle v_3 \rangle \trianglelefteq V \trianglelefteq S_4$ show that normality is not transitive (Exercise 7), and $S_4$ reappears in the mixed sheet of the cluster ([[grp.zoo.counterexamples]]).
+- **What uses it, and what it meets.** The lesson on $A_4$, earlier in the route, finds that the automorphism group of $A_4$ is $S_4$, acting by conjugation ([[grp.zoo.a4]]); it uses $S_4$ only as the group of permutations of four points, not the results of this lesson, and this lesson in turn proves what it needs about $A_4$ in place. The subgroups $\langle v_3 \rangle \trianglelefteq V \trianglelefteq S_4$ show that normality is not transitive (Exercise 7), and $S_4$ reappears in the mixed sheet of the cluster ([[grp.zoo.counterexamples]]).
 
 ## Check record
 

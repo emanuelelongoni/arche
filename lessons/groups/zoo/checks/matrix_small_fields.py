@@ -2,6 +2,8 @@
 
 Run from the cluster directory: python3 checks/matrix_small_fields.py
 
+Needs sympy (pip install sympy), for one coset enumeration.
+
 Conventions. A matrix is a tuple of rows with entries reduced modulo p. Matrices act on column
 vectors. An element of PSL_2(F_7) is stored as the lexicographically smaller of A and -A.
 Permutations of {0, ..., n-1} are tuples with p[i] the image of i (the lesson numbers lines and
@@ -12,6 +14,9 @@ are fast.
 from collections import Counter
 from functools import reduce
 from itertools import combinations, permutations, product
+
+from sympy.combinatorics.fp_groups import FpGroup
+from sympy.combinatorics.free_groups import free_group
 from math import factorial, gcd
 
 
@@ -607,6 +612,10 @@ for j in (1, 2):
 words = [(i, j, None) for i in range(7) for j in range(3)] + [(i, j, k) for i in range(7) for j in range(3) for k in range(7)]
 val = lambda wd: Pm(Ppow(t, wd[0]), Ppow(m, wd[1])) if wd[2] is None else Pm(Ppow(t, wd[0]), Ppow(m, wd[1]), w, Ppow(t, wd[2]))
 assert len(words) == 168 and len({val(wd) for wd in words}) == 168
+# the upper bound |P| <= 168 from the relations alone, by coset enumeration (sympy)
+Fr, xg, yg, zg = free_group("x y z")
+Ppres = FpGroup(Fr, [xg ** 7, yg ** 3, yg * xg * yg ** -1 * xg ** -2, zg ** 2, (zg * yg) ** 2, (xg * zg) ** 3])
+assert Ppres.order() == 168
 done("grp.zoo.psl2-f7-presentation")
 done("grp.zoo.psl2-f7-presentation.proof-normal-form-and-count")
 

@@ -153,6 +153,18 @@ def q8():
     return G, i, j
 
 
+def unions_with_dividing_size(G):
+    """Unions of classes that contain e and whose size divides |G|."""
+    others = [c for c in G.classes() if G.e not in c]
+    out = []
+    for kk in range(len(others) + 1):
+        for pick in combinations(others, kk):
+            u = frozenset([G.e]).union(*pick)
+            if len(G) % len(u) == 0:
+                out.append(u)
+    return out
+
+
 def unit_fraction_solutions(q, k, lo=1):
     """All non-decreasing (m_1, ..., m_k) with every m_i >= lo and 1/m_1 + ... + 1/m_k = q."""
     if k == 1:
@@ -182,6 +194,9 @@ Q8, qi, qj = q8()
 assert len(A4) == 12 and S4.is_normal(A4) and S4.is_normal(V4)
 x, y = P([[1, 2], [3, 4]], 4), P([[1, 2, 3]], 4)
 assert S4.cl(x) == frozenset(V4[1:]) and len(S4.cl(y)) == 8
+assert S4.conj(P([[1, 2, 3]], 4), x) == P([[2, 3], [1, 4]], 4)
+assert S4.conj(P([[1, 3, 2]], 4), x) == P([[3, 1], [2, 4]], 4)
+assert [S4.conj(g, y) for g in V4] == [y, P([[2, 1, 4]], 4), P([[3, 4, 1]], 4), P([[4, 3, 2]], 4)]
 assert S4.cl(x, A4) == S4.cl(x)                                     # stays one class of A_4
 assert sorted(len(c) for c in S4.pieces(y, A4)) == [4, 4]          # splits into two of four
 assert S4.cl(y, A4) == frozenset({y, P([[1, 4, 2]], 4), P([[1, 3, 4]], 4), P([[2, 4, 3]], 4)})
@@ -302,6 +317,7 @@ counts = {k: len(unit_fraction_solutions(Fraction(1), k)) for k in range(1, 6)}
 assert counts == {1: 1, 2: 1, 3: 3, 4: 14, 5: 147}
 largest = {k: max(max(s) for s in unit_fraction_solutions(Fraction(1), k)) for k in range(1, 6)}
 assert largest == {1: 1, 2: 2, 3: 6, 4: 42, 5: 1806}
+assert all(largest[k + 1] == largest[k] * (largest[k] + 1) for k in range(1, 5))
 sols4 = unit_fraction_solutions(Fraction(1), 4)
 assert sols4 == [(2, 3, 7, 42), (2, 3, 8, 24), (2, 3, 9, 18), (2, 3, 10, 15), (2, 3, 12, 12), (2, 4, 5, 20),
                  (2, 4, 6, 12), (2, 4, 8, 8), (2, 5, 5, 10), (2, 6, 6, 6), (3, 3, 4, 12), (3, 3, 6, 6),
@@ -379,6 +395,7 @@ done("grp.actions.false-subgroup-has-no-more-classes")
 assert cyclic(4).class_sizes() != [1, 1, 2] and klein().class_sizes() != [1, 1, 2]
 for G in (cyclic(6), S3):
     assert G.class_sizes() != [1, 1, 2, 2]
+assert all(d in (1, 2, 4) for d in (1, 1, 2)) and all(d in (1, 2, 3, 6) for d in (1, 1, 2, 2))
 done("grp.actions.false-any-sum-of-divisors-is-a-class-equation")
 
 # --- grp.actions.false-every-group-has-non-trivial-centre ------------------------------
@@ -414,7 +431,7 @@ assert set(D4.centraliser(r4)) == set(R4) and set(D4.centraliser(s4)) == set(K4)
 assert D4.k(R4) == 4 and D4.k(K4) == 4
 done("x.grp.actions.classes-and-subgroups.01")
 
-# --- Exercise 2 ------------------------------------------------------------------------
+# --- Exercise 4 ------------------------------------------------------------------------
 reps = {"(1 2)(3 4)": P([[1, 2], [3, 4]], 5), "(1 2 3)": P([[1, 2, 3]], 5), "(1 2 3 4 5)": P([[1, 2, 3, 4, 5]], 5)}
 sizes = {k: len(S5.cl(v)) for k, v in reps.items()}
 assert sizes == {"(1 2)(3 4)": 15, "(1 2 3)": 20, "(1 2 3 4 5)": 24}
@@ -425,13 +442,20 @@ assert sorted(len(c) for c in S5.pieces(reps["(1 2 3 4 5)"], A5)) == [12, 12]
 assert S5.class_sizes(A5) == [1, 12, 12, 15, 20]
 assert S5.cl(P([[1, 3, 5, 2, 4]], 5), A5) != S5.cl(reps["(1 2 3 4 5)"], A5)
 assert P([[1, 3, 5, 2, 4]], 5) == S5.mul(reps["(1 2 3 4 5)"], reps["(1 2 3 4 5)"])
+assert S5.conj(P([[2, 3, 5, 4]], 5), reps["(1 2 3 4 5)"]) == P([[1, 3, 5, 2, 4]], 5)
+assert not P([[2, 3, 5, 4]], 5).is_even
+done("x.grp.actions.classes-and-subgroups.04")
+
+# --- Exercise 2 ------------------------------------------------------------------------
+assert len(D4C2.centre()) == 4 and commuting_ratio(D4C2) == Fraction(5, 8)
 done("x.grp.actions.classes-and-subgroups.02")
 
-# --- Exercise 3 ------------------------------------------------------------------------
-assert commuting_ratio(D4C2) == Fraction(5, 8)
-done("x.grp.actions.classes-and-subgroups.03")
-
-# --- Exercise 4 ------------------------------------------------------------------------
+# --- Exercise 5 ------------------------------------------------------------------------
+C4 = cyclic(4)
+assert C4.cl(1) == frozenset({1}) and not C4.is_subgroup({0, 1}) and 4 % 2 == 0
+for n in (1, 2, 3):
+    G = cyclic(n)
+    assert all(G.is_subgroup(u) for u in unions_with_dividing_size(G)) if n > 1 else True
 refl = [D6.mul(power(D6, r6, k), s6) for k in (0, 2, 4)]
 U = frozenset([D6.e] + refl)
 assert D6.cl(s6) == frozenset(refl) and len(U) == 4 and 12 % 4 == 0 and not D6.is_subgroup(U)
@@ -444,30 +468,35 @@ for G in (S4, D4, D6):
             u = frozenset().union(*pick) if pick else frozenset()
             if u and G.is_subgroup(u):
                 assert G.is_normal(u)
-done("x.grp.actions.classes-and-subgroups.04")
-
-# --- Exercise 5 ------------------------------------------------------------------------
-C4 = cyclic(4)
-assert C4.cl(1) == frozenset({1}) and C4.inv(1) == 3
-assert len(self_inverse_classes(C4)) == 2       # (b) is false, but the theorem's conclusion holds
 done("x.grp.actions.classes-and-subgroups.05")
 
+# --- Exercise 6 ------------------------------------------------------------------------
+assert C4.cl(1) == frozenset({1}) and C4.inv(1) == 3
+assert self_inverse_classes(C4) == [frozenset({0}), frozenset({2})]
+done("x.grp.actions.classes-and-subgroups.06")
+
 # --- Exercise 9 ------------------------------------------------------------------------
+assert S3.k() == 3 and centraliser_tuple(S3) == (2, 3, 6) and len(S3) == 6 > 3
+done("x.grp.actions.classes-and-subgroups.09")
+
+# --- Exercise 10 -----------------------------------------------------------------------
 assert len(F55) == 55 and sorted({pow(a, 5, 11) for a in (1, 3, 9, 5, 4)}) == [1]
 T = [(1, b) for b in range(11)]
 assert F55.is_normal(T)
 x = (1, 1)
 assert len(F55.cl(x)) == 5 and len(F55.pieces(x, T)) == 5
 assert F55.cl(x) == frozenset({(1, 1), (1, 3), (1, 9), (1, 5), (1, 4)})
-done("x.grp.actions.classes-and-subgroups.09")
+assert all(F55.conj(g, x) == (1, g[0]) for g in F55.elts)
+assert [g for g in F55.elts if F55.mul(g, x) == F55.mul(x, g)] == [g for g in F55.elts if g[0] == 1]
+done("x.grp.actions.classes-and-subgroups.10")
 
-# --- Exercise 10 -----------------------------------------------------------------------
+# --- Exercise 14 -----------------------------------------------------------------------
 H18 = [g for g in C3C3.elts if g[1] == 0]
 outside = [g for g in C3C3.elts if g[1] == 1]
 assert C3C3.cl(outside[0]) == frozenset(outside) and len(outside) == 9
 assert all(C3C3.order(h) in (1, 3) for h in H18)         # no element of order 9: not cyclic
 assert C3C3.k() == 6 and C3C3.class_sizes() == [1, 2, 2, 2, 2, 9]
-done("x.grp.actions.classes-and-subgroups.10")
+done("x.grp.actions.classes-and-subgroups.14")
 
 # --- Exercise 11 -----------------------------------------------------------------------
 for G in (cyclic(3), cyclic(9), affine(7, [1, 2, 4]), affine(13, [1, 3, 9]), inverting(3, 1)):
@@ -475,7 +504,7 @@ for G in (cyclic(3), cyclic(9), affine(7, [1, 2, 4]), affine(13, [1, 3, 9]), inv
         assert G.k() % 2 == 1
 assert affine(7, [1, 2, 4]).k() == 5 and affine(13, [1, 3, 9]).k() == 7
 assert S3.k() == 3
-done("x.grp.actions.classes-and-subgroups.11", "instances only, and the witness S3")
+done("x.grp.actions.classes-and-subgroups.11", "the witness S3; (a) on instances only")
 
 # --- Exercise 12 -----------------------------------------------------------------------
 # k(G) >= k(G/N) + 1 for N non-trivial normal: instances by counting the classes of G that meet each coset
@@ -495,20 +524,22 @@ for G, N in ((S4, A4), (S4, V4), (D4, [D4.e, power(D4, r4, 2)]), (D6, [power(D6,
     assert G.k() >= quotient_classes(G, N) + 1
 done("x.grp.actions.classes-and-subgroups.12", "instances only")
 
-# --- Exercise 14 -----------------------------------------------------------------------
+# --- Exercise 15 -----------------------------------------------------------------------
 for G, H in ((S4, A4), (D4, R4), (D5, C5), (Q8, [power(Q8, qi, k) for k in range(4)]), (S5, A5),
              (D6, [power(D6, r6, k) for k in range(6)]), (C3C3, H18)):
     assert Fraction(G.k(H), 2) <= G.k() <= 2 * G.k(H)
-done("x.grp.actions.classes-and-subgroups.14", "instances only")
+assert cyclic(2).k() == 2 * 1
+done("x.grp.actions.classes-and-subgroups.15", "instances only")
 
-# --- Exercise 15 -----------------------------------------------------------------------
+# --- Exercise 3 ------------------------------------------------------------------------
 x = P([[1, 2], [3, 4]], 4)
 CS = S4.centraliser(x)
 assert len(CS) == 8 and set(V4) <= set(CS) and len(S4.product_set(V4, CS)) == 8
 assert len(S4.pieces(x, V4)) == 3 and len(S4.cl(x)) == 3
 y = P([[1, 2, 3]], 4)
 assert len(S4.pieces(y, A4)) == 2 and len(S4.product_set(A4, S4.centraliser(y))) == 12
-done("x.grp.actions.classes-and-subgroups.15")
+assert set(S4.centraliser(y)) <= set(A4) and len(S4.centraliser(y)) == 3
+done("x.grp.actions.classes-and-subgroups.03")
 
 # --- Exercise 16 -----------------------------------------------------------------------
 cands = [s for s in sols4 if all(s[-1] % m == 0 for m in s)]
@@ -550,3 +581,22 @@ for kk in range(1, 6):
         assert D(kk, bb) <= (kk * bb) ** (2 ** (kk - 1))
 assert [D(kk, 1) for kk in range(1, 5)] == [1, 2, 18, 4608]
 done("x.grp.actions.classes-and-subgroups.17", "the bound against the largest denominators for k = 1..5")
+
+# --- Exercise 18 -----------------------------------------------------------------------
+assert D4.class_sizes() == [1, 1, 2, 2, 2] and Q8.class_sizes() == [1, 1, 2, 2, 2]
+assert D5.class_sizes() == [1, 2, 2, 5] and S4.class_sizes() == [1, 3, 6, 6, 8]
+for sizes in ([1, 1, 2], [1, 1, 1, 3], [1, 1, 1, 1, 2, 2]):
+    n, z = sum(sizes), sizes.count(1)
+    assert all(n % d == 0 for d in sizes) and (n // z) == 2
+done("x.grp.actions.classes-and-subgroups.18")
+
+# --- Exercise 19 (instances) -----------------------------------------------------------
+assert direct(S3, cyclic(3)).k() == 9 == S3.k() * 3
+assert D4C2.k() == 10 == D4.k() * 2
+assert C3C3.k() == 6 and inverting(3, 2).k() != 9 * 2
+done("x.grp.actions.classes-and-subgroups.19", "instances only")
+
+# --- Exercise 20 -----------------------------------------------------------------------
+transp = [P([[1, 2]], 3), P([[1, 3]], 3), P([[2, 3]], 3)]
+assert S3.cl(transp[0]) == frozenset(transp) and S3.class_sizes() == [1, 2, 3] and len(S3.centre()) == 1
+done("x.grp.actions.classes-and-subgroups.20")

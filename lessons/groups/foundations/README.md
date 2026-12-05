@@ -32,8 +32,8 @@ The table is regenerated from the lesson files.
 | `02-group-axioms.md` | 42 | 16 | 19 | 0 | none |
 | `03-first-consequences.md` | 50 | 15 | 23 | 0 | none |
 | `04-order-of-element.md` | 46 | 16 | 27 | 0 | none |
-| `05-exponents.md` | 46 | 20 | not yet attacked | 0 | none |
-| `06-order-of-power.md` | 49 | 20 | not yet attacked | 0 | none |
+| `05-exponents.md` | 46 | 20 | 14 | 0 | none |
+| `06-order-of-power.md` | 49 | 20 | 11 | 0 | none |
 
 ## Departures from the blueprint
 

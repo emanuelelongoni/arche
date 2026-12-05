@@ -216,7 +216,11 @@ assert compose(compose(c, a), S4.inv(c)) == cyc("(3 4)", 4)
 assert S4.centre() == [e4] and b not in S4.centre()
 done("grp.foundations.false-commuting-is-transitive")
 
-# a power commuting with b does not make a commute with b: D_4 with r = (1 2 3 4), s = (2 4)
+# a power commuting with b does not make a commute with b
+# the cheapest witness: m = 0 in S_3 with a = (1 2), b = (1 3)
+a0, b0 = cyc("(1 2)", 3), cyc("(1 3)", 3)
+assert S3.pow(a0, 0) == e3 and S3.commute(S3.pow(a0, 0), b0) and not S3.commute(a0, b0)
+# the witness with m = 2: D_4 with r = (1 2 3 4), s = (2 4)
 r, s = cyc("(1 2 3 4)", 4), cyc("(2 4)", 4)
 assert S4.pow(r, 2) == cyc("(1 3)(2 4)", 4)
 assert D4.commute(S4.pow(r, 2), s) and not D4.commute(r, s)

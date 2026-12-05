@@ -65,7 +65,7 @@ connections:
   - from: grp.actions.small-primes-missing-from-h
     rel: generalises
     to: grp.actions.smallest-prime-index
-    reason: When G is finite and the index is the smallest prime p dividing |G|, every prime dividing |H| is at least p, so the hypothesis on |H| holds.
+    reason: When the index is the smallest prime p dividing the order of the finite group G, every prime dividing |H| is at least p, so the hypothesis on |H| holds; G is finite in both theorems.
   - from: grp.actions.index-three
     rel: uses
     to: grp.actions.n-factorial
@@ -80,7 +80,7 @@ connections:
     reason: A group with a proper subgroup of index n whose order does not divide n! has a normal subgroup other than the identity and itself; with a Sylow subgroup of small index this rules out many orders.
 checks:
   scripts: [checks/n_factorial.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 10, open: 0, note: "one round so far: round 1 read the whole lesson; one attacker given only this file raised 2 errors, 2 unclear, 6 nits; all 10 accepted and fixed; the units changed in round 1 are not yet re-examined"}
 ---
 
 # The n! theorem and subgroups of smallest prime index
@@ -93,7 +93,7 @@ and it is the largest normal subgroup of $G$ contained in $H$ ([[grp.cosets.core
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-twelve-elements-on-three-cosets check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-twelve-elements-on-three-cosets check=attacked,script -->
 **Two groups of order twelve, each permuting three cosets.**
 
 *Case 1: $A_4$ and the cosets of $V_4$.* Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a subgroup of $A_4$ with four elements, and let $c = (1\,2\,3)$. The subgroup $V$ has three left cosets in $A_4$: $V$, $cV$ and $c^2V$. Multiplying on the left by $c$ carries $V$ to $cV$, $cV$ to $c^2V$, and $c^2V$ to $c^3V = V$. Now take $v \in V$. Conjugation in $S_4$ keeps the cycle type of a permutation, and $V$ contains every permutation of $A_4$ that is a product of two disjoint transpositions, so $a^{-1}va \in V$ for every $a \in A_4$. Hence $v \cdot aV = vaV = a(a^{-1}va)V = aV$: each of the four elements of $V$ leaves every coset where it is. Every element of $A_4$ is $c^iv$ with $i \in \lbrace 0, 1, 2 \rbrace$ and $v \in V$, and it moves the cosets exactly as $c^i$ does. So the twelve elements of $A_4$ produce only three permutations of the three cosets, each produced by four elements.
@@ -130,7 +130,7 @@ The numbers of permutations that arise are $12/4 = 3$ and $12/2 = 6$. Both are m
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.actions.n-factorial check=none -->
+<!-- unit: kind=theorem id=grp.actions.n-factorial check=attacked -->
 **Theorem (the $n!$ theorem).** Let $H$ be a subgroup of a group $G$, and let $N = \operatorname{core}_G(H)$ be the intersection of all the conjugates of $H$ in $G$.
 
 1. $N$ is the kernel of the action of $G$ on the set $G/H$ of left cosets of $H$. It is a normal subgroup of $G$ contained in $H$, and the quotient group $G/N$ is isomorphic to a subgroup of $\mathrm{Sym}(G/H)$, namely to the group of permutations of the cosets that the elements of $G$ produce. That group of permutations is transitive on $G/H$.
@@ -142,43 +142,42 @@ Suppose now that the index $[G : H] = n$ is finite. Then:
 
 Part 1 needs no finiteness at all. Parts 2 and 3 need only that the index of $H$ is finite; $G$ itself may be infinite. Since $[G : N] = n\,[H : N]$, the divisibility in part 3 and the divisibility "$[G:N]$ divides $n!$" in part 2 say the same thing.
 
-<!-- unit: kind=theorem id=grp.actions.core-nontrivial-criterion check=none -->
+<!-- unit: kind=theorem id=grp.actions.core-nontrivial-criterion check=attacked -->
 **Theorem (when the core cannot be trivial).** Let $H$ be a proper subgroup of finite index $n$ in a group $G$, and let $N = \operatorname{core}_G(H)$. Suppose that $G$ is not isomorphic to a subgroup of $S_n$. This holds in particular in each of the following cases:
 
-- $G$ is finite and $|G|$ does not divide $n!$;
-- $G$ is finite and $|G| > n!$;
+- $G$ is finite and $|G|$ does not divide $n!$ (for instance, when $|G| > n!$, since a divisor of $n!$ is at most $n!$);
 - $G$ is infinite.
 
 Then $N$ is a normal subgroup of $G$ with $N \ne \lbrace e \rbrace$ and $N \ne G$. In particular $G$ is not simple.
 
 The hypothesis that $H$ is proper gives $N \ne G$; the hypothesis on $G$ gives $N \ne \lbrace e \rbrace$.
 
-<!-- unit: kind=theorem id=grp.actions.smallest-prime-index check=none -->
+<!-- unit: kind=theorem id=grp.actions.smallest-prime-index check=attacked -->
 **Theorem (a subgroup of smallest prime index is normal).** Let $G$ be a finite group with more than one element, and let $p$ be the smallest prime that divides $|G|$. If $H$ is a subgroup of $G$ with $[G : H] = p$, then $H$ is normal in $G$.
 
 The theorem does not say that a subgroup of index $p$ exists. For $p = 2$ it says that a subgroup of index $2$ in a finite group is normal, which is [[grp.cosets.index-two-normal]] for finite groups.
 
-<!-- unit: kind=theorem id=grp.actions.simple-group-embeds-in-an check=none -->
+<!-- unit: kind=theorem id=grp.actions.simple-group-embeds-in-an check=attacked -->
 **Theorem (a simple group with a subgroup of index $n$ lies in $A_n$).** Let $G$ be a simple group with more than two elements, and suppose that $G$ has a subgroup $H$ of finite index $n > 1$. Then $G$ is isomorphic to a subgroup of the alternating group $A_n$. In particular $G$ is finite and $|G|$ divides $n!/2$.
 
 Each hypothesis is used: that $G$ is simple, twice; that $n > 1$, to make the core a proper subgroup; that $|G| > 2$, to rule out an injective homomorphism from $G$ to a group of order $2$.
 
-<!-- unit: kind=theorem id=grp.actions.small-primes-missing-from-h check=none -->
+<!-- unit: kind=theorem id=grp.actions.small-primes-missing-from-h check=attacked -->
 **Theorem (no small primes in the order of $H$).** Let $H$ be a finite subgroup of finite index $n \ge 2$ in a group $G$, and suppose that no prime smaller than $n$ divides $|H|$. Then $H$ is normal in $G$.
 
-$G$ need not be finite. When $G$ is finite and $n = p$ is the smallest prime dividing $|G|$, every prime dividing $|H|$ divides $|G|$ and so is at least $p$; so [[grp.actions.smallest-prime-index]] is a special case.
+$G$ is then finite, of order $[G : H]\,|H| = n\,|H|$, since it is the union of $n$ cosets of $H$, each with $|H|$ elements. The point of the theorem is that $n$ need not be the smallest prime dividing $|G|$, or a prime at all. When $n = p$ is the smallest prime dividing $|G|$, every prime dividing $|H|$ divides $|G|$ and so is at least $p$; so [[grp.actions.smallest-prime-index]] is a special case.
 
-<!-- unit: kind=theorem id=grp.actions.index-three check=none -->
+<!-- unit: kind=theorem id=grp.actions.index-three check=attacked -->
 **Theorem (index three).** Let $H$ be a subgroup of index $3$ in a group $G$, and suppose that $H$ is not normal. Then $G/\operatorname{core}_G(H)$ is isomorphic to $S_3$, and $G$ has a normal subgroup of index $2$.
 
 $G$ need not be finite.
 
-<!-- unit: kind=theorem id=grp.actions.power-lands-in-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.actions.power-lands-in-subgroup check=attacked -->
 **Theorem (a power lands in the subgroup).** Let $H$ be a subgroup of finite index $n$ in a group $G$. For every $g \in G$ there is an integer $k$ with $1 \le k \le n$ and $g^k \in H$; and $g^{n!}$ lies in the core of $H$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.actions.n-factorial.proof-act-on-cosets of=grp.actions.n-factorial check=none -->
+<!-- unit: kind=proof id=grp.actions.n-factorial.proof-act-on-cosets of=grp.actions.n-factorial check=attacked -->
 **Proof of the $n!$ theorem.**
 
 *Idea.* The action of $G$ on the cosets of $H$ is a homomorphism from $G$ to a symmetric group, and its kernel is the core. The first isomorphism theorem places $G/N$ inside the symmetric group, and Lagrange's theorem in $S_n$ gives the divisibility.
@@ -200,7 +199,7 @@ so $n$ divides $[G : N]$.
 *Uses.* [[grp.actions.coset-action]], [[grp.actions.action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets of=grp.actions.n-factorial check=none -->
+<!-- unit: kind=proof id=grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets of=grp.actions.n-factorial check=attacked -->
 **A second proof of part 3, given part 1: let $H$ act on the other cosets.**
 
 *Idea.* $H$ fixes the coset $H$, so it permutes the other $n - 1$ cosets among themselves. An element of $H$ that fixes all of those fixes every coset, so the kernel of this smaller action is again $N$, and $H/N$ sits inside $S_{n-1}$.
@@ -212,21 +211,21 @@ If $n = 1$ then $H = G = N$ and there is nothing to prove; let $n \ge 2$. Let $Y
 
 **Comparing the two proofs of part 3.** The first divides the statement about $G$ by $n$; it needs the multiplicativity of the index. The second never divides: it shows the stronger fact that $H/N$ is isomorphic to a subgroup of $S_{n-1}$, which says something about the structure of $H/N$ and not only about its order. For $n = 4$, for instance, the first proof allows $[H : N] = 6$, and the second adds that $H/N$ is then isomorphic to $S_3$ and so is not cyclic, since $S_3$ has no element of order $6$. Both rest on the one action of $G$ on the cosets of $H$, so they are one idea looked at from $G$ and from $H$. The second is the one that leads to Proof B below, where $H$ is again made to act on the cosets other than itself.
 
-<!-- unit: kind=proof id=grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility of=grp.actions.core-nontrivial-criterion check=none -->
+<!-- unit: kind=proof id=grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility of=grp.actions.core-nontrivial-criterion check=attacked -->
 **Proof of the theorem on when the core cannot be trivial.**
 
 *Idea.* If the core were trivial, $G$ itself would be the group $G/N$ that the $n!$ theorem places inside $S_n$.
 
 By part 1 of [[grp.actions.n-factorial]], $N$ is a normal subgroup of $G$ and $N \le H$. Since $H \ne G$, also $N \ne G$. Suppose $N = \lbrace e \rbrace$. The map $g \mapsto g\lbrace e \rbrace$ is an isomorphism from $G$ to $G/\lbrace e \rbrace = G/N$, and by part 2 the group $G/N$ is isomorphic to a subgroup of $S_n$. So $G$ is isomorphic to a subgroup of $S_n$, against the hypothesis. Hence $N \ne \lbrace e \rbrace$.
 
-For the three cases: a group isomorphic to a subgroup of $S_n$ is finite, and by Lagrange's theorem ([[grp.cosets.lagrange]]) its order divides $n!$, so its order is at most $n!$. So an infinite group, a finite group of order greater than $n!$, and a finite group whose order does not divide $n!$ are each not isomorphic to a subgroup of $S_n$.
+For the two cases: a group isomorphic to a subgroup of $S_n$ is finite, and by Lagrange's theorem ([[grp.cosets.lagrange]]) its order divides $n!$. So an infinite group, and a finite group whose order does not divide $n!$, are not isomorphic to a subgroup of $S_n$. A finite group of order greater than $n!$ is a case of the second, because a positive divisor of $n!$ is at most $n!$.
 
 Last, a simple group has no normal subgroups other than $\lbrace e \rbrace$ and itself ([[grp.homs.simple-group]]), and $N$ is a normal subgroup that is neither. So $G$ is not simple. $\blacksquare$
 
 *Uses.* Parts 1 and 2 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
 *Packaging.* Contradiction, for the claim $N \ne \lbrace e \rbrace$; the rest is direct.
 
-<!-- unit: kind=proof id=grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial of=grp.actions.smallest-prime-index check=none -->
+<!-- unit: kind=proof id=grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial of=grp.actions.smallest-prime-index check=attacked -->
 **Proof A that a subgroup of smallest prime index is normal: squeeze the index of the core.**
 
 *Idea.* The number $[H : N]$ divides $(p-1)!$, whose prime factors are all smaller than $p$, and it divides $|G|$, whose prime factors are all at least $p$. A number with both properties is $1$.
@@ -238,7 +237,7 @@ Suppose $m > 1$, and let $q$ be a prime dividing $m$. Then $q$ divides $(p-1)! =
 *Uses.* Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
 *Packaging.* Direct, with a contradiction inside to show $m = 1$. The techniques are [[tech.squeeze-by-coprime-divisibility]] (the number $m$ divides two numbers with no common prime factor), [[tech.use-the-smallest-prime-divisor]] and [[tech.show-normal-as-a-kernel]] ($H$ is shown to equal the kernel of the action).
 
-<!-- unit: kind=proof id=grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points of=grp.actions.smallest-prime-index check=none -->
+<!-- unit: kind=proof id=grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points of=grp.actions.smallest-prime-index check=attacked -->
 **Proof B that a subgroup of smallest prime index is normal: the orbits of $H$ on the cosets are single points.**
 
 *Idea.* Let only $H$ act on the $p$ cosets. It fixes the coset $H$. The other $p - 1$ cosets fall into orbits of $H$, each of size less than $p$ and each of size dividing $|H|$. No divisor of $|G|$ lies strictly between $1$ and $p$, so every orbit is a single coset: $H$ fixes every coset, and that says $H$ is normal.
@@ -252,13 +251,13 @@ That is: $haH = aH$ for all $h \in H$ and all $a \in G$. Now $haH = aH$ means $a
 *Uses.* [[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]]. Not [[grp.actions.n-factorial]], no symmetric group and no factorial.
 *Packaging.* Direct, with a contradiction inside to show each orbit has one element. The techniques are [[tech.restrict-the-action-to-a-subgroup]] and [[tech.use-the-smallest-prime-divisor]].
 
-**Comparing the two proofs.** Both start from the action on the cosets of $H$, and both end with the same piece of arithmetic: a number greater than $1$ that divides $|G|$ is at least $p$. They differ in what that number is. In Proof A it is the order of a group of permutations, $[H : N]$, and the bound on it comes from the order of a symmetric group. In Proof B it is the size of an orbit, and the bound on it comes from counting the cosets that are left. So Proof A needs the homomorphism to $S_p$, the first isomorphism theorem and Lagrange's theorem in $S_p$; Proof B needs only the orbit–stabiliser theorem.
+**Comparing the two proofs.** Both start from the action on the cosets of $H$, and both end with the same piece of arithmetic: a number greater than $1$ that divides $|G|$ is at least $p$. They differ in what that number is. In Proof A it is the order of a group of permutations, $[H : N]$, and the bound on it comes from the order of a symmetric group. In Proof B it is the size of an orbit, and the bound on it comes from counting the cosets that are left. So Proof A needs the homomorphism to $S_p$, the first isomorphism theorem and Lagrange's theorem in $S_p$; Proof B needs only that the orbits partition the cosets, the orbit–stabiliser theorem and Lagrange's theorem for $H \le G$, with no homomorphism and no symmetric group.
 
-What each shows that the other hides. Proof A passes through a statement that is true without any hypothesis on primes, namely that $[H : N]$ divides $\gcd(|H|, (p-1)!)$. That statement still gives information when the squeeze does not reach $1$ (Exercises 7 and 8), and it is the form used for the other theorems of this lesson. Proof B shows what normality means for the action: $H$ is normal exactly when $H$ fixes every coset of $H$. For a finite subgroup $H$, the cosets fixed by $H$ are the cosets $aH$ with $a$ in the normaliser of $H$, since $a^{-1}Ha \subseteq H$ forces $a^{-1}Ha = H$ when $H$ is finite. Counting those fixed cosets is how the lesson on the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) shows that normalisers grow in a group of prime power order.
+What each shows that the other hides. Proof A passes through a statement that is true without any hypothesis on primes: for any finite subgroup $H$ of finite index $n$, $[H : N]$ divides $\gcd(|H|, (n-1)!)$. That statement still gives information when the squeeze does not reach $1$ (Exercises 7 and 8), and it is the form used for the other theorems of this lesson. Proof B shows what normality means for the action: $H$ is normal exactly when $H$ fixes every coset of $H$. For a finite subgroup $H$, the cosets fixed by $H$ are the cosets $aH$ with $a$ in the normaliser of $H$, since $a^{-1}Ha \subseteq H$ forces $a^{-1}Ha = H$ when $H$ is finite. Counting those fixed cosets is how the lesson on the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) shows that normalisers grow in a group of prime power order.
 
-Which generalises. Each proof yields, with no change, the statement that a finite subgroup $H$ of index $n$ is normal as soon as no prime smaller than $n$ divides $|H|$; that is [[grp.actions.small-primes-missing-from-h]], proved below in both ways. Proof A works from an intermediate statement that holds for infinite $G$ as well. Proof B is the first instance of a method that returns in the proofs of the Sylow theorems, where a subgroup other than $H$ is made to act on the cosets of $H$ ([[grp.sylow.conjugacy]]). The two proofs meet in the second proof of part 3 above: $H$ acts on the $p - 1$ cosets other than itself; Proof A looks at the group of permutations this gives, and Proof B at its orbits. So they share their set-up and differ in what they measure, the order of the image or the sizes of the orbits; that difference is why Proof B needs no symmetric group, and it is the reason for counting them as two ideas.
+Which generalises. Each proof yields, with only $p$ replaced by $n$ and $|G|$ by $|H|$, the statement that a finite subgroup $H$ of index $n$ is normal as soon as no prime smaller than $n$ divides $|H|$; that is [[grp.actions.small-primes-missing-from-h]], proved below in both ways. In that statement $G$ is finite too, of order $n\,|H|$; what is gained is that $n$ need not be the smallest prime dividing $|G|$, or a prime. Part 3 of [[grp.actions.n-factorial]], on which Proof A rests, holds for infinite $G$ as well, but the squeeze that follows it needs $|H|$ to be finite. Proof B is the first instance of a method that returns in the proofs of the Sylow theorems, where a subgroup other than $H$ is made to act on the cosets of $H$ ([[grp.sylow.conjugacy]]). If part 3 is taken from its second proof, the two proofs meet: there $H$ acts on the $p - 1$ cosets other than itself; Proof A looks at the group of permutations this gives, and Proof B at its orbits. So they share their set-up and differ in what they measure, the order of the image or the sizes of the orbits; that difference is why Proof B needs no symmetric group, and it is the reason for counting them as two ideas.
 
-<!-- unit: kind=proof id=grp.actions.simple-group-embeds-in-an.proof-intersect-with-the-even-permutations of=grp.actions.simple-group-embeds-in-an check=none -->
+<!-- unit: kind=proof id=grp.actions.simple-group-embeds-in-an.proof-intersect-with-the-even-permutations of=grp.actions.simple-group-embeds-in-an check=attacked -->
 **Proof that a simple group with a subgroup of index $n$ lies in $A_n$.**
 
 *Idea.* A homomorphism out of a simple group is injective or sends everything to the identity. Apply this twice: to the action on the cosets, and to the action followed by the sign.
@@ -272,7 +271,7 @@ Since $n > 1$, $|A_n| = n!/2$, and by Lagrange's theorem $|G| = |\psi(G)|$ divid
 *Uses.* [[grp.actions.n-factorial]], [[grp.homs.simple-group]], [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]].
 *Packaging.* Direct. The technique is [[tech.list-the-possible-kernels]], used twice. The slug of this proof describes the second use in other words: $\psi(G) \cap A_n$ is a normal subgroup of $\psi(G)$ of index $1$ or $2$, and index $2$ is impossible in a simple group with more than two elements.
 
-<!-- unit: kind=proof id=grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-again of=grp.actions.small-primes-missing-from-h check=none -->
+<!-- unit: kind=proof id=grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-again of=grp.actions.small-primes-missing-from-h check=attacked -->
 **Proof that a subgroup with no small primes in its order is normal: orbits on the cosets.**
 
 *Idea.* Proof B of [[grp.actions.smallest-prime-index]] again, with $n$ in place of $p$: the orbits of $H$ on the cosets other than $H$ are too small to have a size other than $1$.
@@ -282,7 +281,7 @@ Let $H$ act on the $n$ left cosets of $H$ by left multiplication, the action of 
 *Uses.* [[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct, with a contradiction inside. The technique is [[tech.restrict-the-action-to-a-subgroup]].
 
-<!-- unit: kind=proof id=grp.actions.small-primes-missing-from-h.proof-squeeze-the-index-of-the-core of=grp.actions.small-primes-missing-from-h check=none -->
+<!-- unit: kind=proof id=grp.actions.small-primes-missing-from-h.proof-squeeze-the-index-of-the-core of=grp.actions.small-primes-missing-from-h check=attacked -->
 **Second proof: squeeze the index of the core.**
 
 *Idea.* Proof A of [[grp.actions.smallest-prime-index]] with $n$ in place of $p$: $[H : N]$ divides both $(n-1)!$ and $|H|$, which have no common prime factor.
@@ -294,7 +293,7 @@ Let $N$ be the core of $H$. By part 3 of [[grp.actions.n-factorial]], $[H : N]$ 
 
 The two proofs differ as Proofs A and B of [[grp.actions.smallest-prime-index]] differ, and the comparison made there applies unchanged.
 
-<!-- unit: kind=proof id=grp.actions.index-three.proof-transitive-subgroups-of-s3 of=grp.actions.index-three check=none -->
+<!-- unit: kind=proof id=grp.actions.index-three.proof-transitive-subgroups-of-s3 of=grp.actions.index-three check=attacked -->
 **Proof of the theorem on index three.**
 
 *Idea.* The image of $G$ in $S_3$ has order $3$ or $6$, and order $3$ would make $H$ normal; so the image is $S_3$, whose even permutations pull back to a subgroup of index $2$.
@@ -302,9 +301,9 @@ The two proofs differ as Proofs A and B of [[grp.actions.smallest-prime-index]] 
 Let $N$ be the core of $H$. By part 2 of [[grp.actions.n-factorial]] there is a homomorphism $\psi \colon G \to S_3$ (the action on the three cosets followed by a numbering of them) with kernel $N$, and $[G : N] = |\psi(G)|$ is a multiple of $3$ that divides $6$. If it were $3$, then $[H : N] = [G : N]/[G : H] = 1$ ([[grp.cosets.index-multiplicative]]), so $H = N$ would be normal, against the hypothesis. So $|\psi(G)| = 6$, $\psi(G) = S_3$, and $G/N \cong S_3$ by [[grp.homs.first-isomorphism]]. Now $\mathrm{sgn} \circ \psi$ is a homomorphism from $G$ to $\lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), onto because $\psi(G)$ contains a transposition. Its kernel is a normal subgroup of $G$, of index $2$ by the first isomorphism theorem. $\blacksquare$
 
 *Uses.* [[grp.actions.n-factorial]], [[grp.cosets.index-multiplicative]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]].
-*Packaging.* Direct, after ruling out one of two cases. The techniques are [[tech.act-on-cosets]] and [[tech.show-normal-as-a-kernel]].
+*Packaging.* Direct, after ruling out one of two cases. The techniques are [[tech.act-on-cosets]], [[tech.show-normal-as-a-kernel]] and [[tech.lift-from-a-quotient]] (the subgroup $A_3$ of the image $S_3 \cong G/N$ is pulled back to $G$).
 
-<!-- unit: kind=proof id=grp.actions.power-lands-in-subgroup.proof-pigeonhole-on-cosets of=grp.actions.power-lands-in-subgroup check=none -->
+<!-- unit: kind=proof id=grp.actions.power-lands-in-subgroup.proof-pigeonhole-on-cosets of=grp.actions.power-lands-in-subgroup check=attacked -->
 **Proof that a power lands in the subgroup.**
 
 *Idea.* Among the $n + 1$ cosets $H, gH, \dots, g^nH$ two coincide. For the second claim, the image of $g$ in $G/N$ has order dividing $n!$.
@@ -320,7 +319,7 @@ The first part does not need the core and gives a smaller exponent, but one that
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-s4-on-cosets-of-d4 check=script -->
+<!-- unit: kind=example id=grp.actions.eg-s4-on-cosets-of-d4 check=attacked,script -->
 **Example ($S_4$ acting on the cosets of a subgroup of order $8$).** Let $G = S_4$ and let $H$ be the subgroup generated by $(1\,2\,3\,4)$ and $(1\,3)$, a copy of $D_4$:
 
 $$H = \lbrace e,\ (1\,2\,3\,4),\ (1\,3)(2\,4),\ (1\,4\,3\,2),\ (1\,3),\ (2\,4),\ (1\,2)(3\,4),\ (1\,4)(2\,3) \rbrace .$$
@@ -329,7 +328,7 @@ Its index is $24/8 = 3$. Let $N$ be its core. The theorems give the order of $N$
 
 Which subgroup is $N$? The subgroup $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ is normal in $S_4$, because conjugation keeps cycle type, and it lies in $H$. The core is the largest normal subgroup of $G$ inside $H$ ([[grp.cosets.core]]), so $V \le N$, and both have four elements. So $N = V$, and the example has shown that $S_4 / V_4$ is isomorphic to $S_3$.
 
-<!-- unit: kind=example id=grp.actions.eg-normal-by-core-arithmetic check=script -->
+<!-- unit: kind=example id=grp.actions.eg-normal-by-core-arithmetic check=attacked,script -->
 **Example (a method: to show that a subgroup is normal, show that it equals its core).** Proof A of [[grp.actions.smallest-prime-index]] is one use of a method that works more widely. To prove that a subgroup $H$ of finite index $n$ is normal:
 
 1. let $N$ be the core of $H$, so that $H$ is normal exactly when $[H : N] = 1$;
@@ -343,7 +342,7 @@ Which subgroup is $N$? The subgroup $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), 
 
 When the arithmetic does not reach $1$ it still bounds $[H : N]$, and so bounds the order of a normal subgroup inside $H$ from below (Exercise 7).
 
-<!-- unit: kind=example id=grp.actions.eg-bounds-and-hypotheses check=script -->
+<!-- unit: kind=example id=grp.actions.eg-bounds-and-hypotheses check=attacked,script -->
 **Example (the bounds are attained, and each hypothesis is needed).**
 
 *The upper bounds $n!$ and $(n-1)!$ are attained.* Let $G = S_n$ with $n \ge 2$, acting on the points $1, \dots, n$, and let $H$ be the stabiliser of the point $n$, a copy of $S_{n-1}$. The action is transitive, so $[G : H] = n$ by [[grp.actions.orbit-stabiliser]], and the conjugates of $H$ are the stabilisers of the $n$ points by [[grp.actions.stabilisers-conjugate]]. A permutation lying in all of them fixes every point, so the core is $\lbrace e \rbrace$. Here $[G : N] = n!$ and $[H : N] = (n-1)!$: neither factorial in [[grp.actions.n-factorial]] can be replaced by a smaller number that works for every group.
@@ -356,7 +355,7 @@ When the arithmetic does not reach $1$ it still bounds $[H : N]$, and so bounds 
 
 *"Simple" cannot be dropped from it either.* In $S_3$ the subgroup generated by $(1\,2)$ has index $3$ and trivial core, so $S_3$ acts faithfully on its three cosets. But the image is all of $S_3$ and contains odd permutations, and $S_3$, of order $6$, is not isomorphic to a subgroup of $A_3$, of order $3$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-prime-index-is-normal check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-prime-index-is-normal check=attacked,script -->
 **False: "a subgroup of prime index in a finite group is normal."**
 
 *Why it is tempting.* It is the theorem with the word "smallest" left out, and for index $2$ it is true in every group.
@@ -367,7 +366,7 @@ When the arithmetic does not reach $1$ it still bounds $[H : N]$, and so bounds 
 
 The same subgroup refutes a second misreading, with "order" in place of "index": $H$ has order $2$, the smallest prime dividing $|S_3|$, and is not normal. The true statement about order has normality as a hypothesis, not as a conclusion: a normal subgroup whose order is the smallest prime dividing the order of the group lies in the centre. It is proved in the lesson on the class equation ([[grp.actions.class-equation]]).
 
-<!-- unit: kind=false-statement id=grp.actions.false-smallest-prime-index-exists check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-smallest-prime-index-exists check=attacked,script -->
 **False: "a finite group always has a subgroup whose index is the smallest prime dividing its order."**
 
 *Why it is tempting.* The theorem speaks of such a subgroup as though one were always at hand, and there is one in every finite abelian group and in every group of prime power order.
@@ -376,7 +375,7 @@ The same subgroup refutes a second misreading, with "order" in place of "index":
 
 *Where the argument fails.* The theorem is conditional: if a subgroup of index $p$ exists, it is normal. It gives no subgroup. Lagrange's theorem has no converse, and this witness is the smallest example of that.
 
-<!-- unit: kind=false-statement id=grp.actions.false-non-normal-index-n-gives-all-of-sn check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-non-normal-index-n-gives-all-of-sn check=attacked,script -->
 **False: "if a subgroup $H$ of index $n$ is not normal, then $G/\operatorname{core}_G(H)$ is isomorphic to $S_n$."**
 
 *Why it is tempting.* It is true for $n = 3$. There $[G : N]$ is a multiple of $3$ dividing $6$, so it is $3$ or $6$; it is $3$ exactly when $H = N$ is normal; so a subgroup of index $3$ that is not normal has $[G : N] = 6$ and $G/N \cong S_3$. Both the second case of the opening pair and the example of $S_4$ above are of this kind.
@@ -385,7 +384,7 @@ The same subgroup refutes a second misreading, with "order" in place of "index":
 
 *Where the argument fails.* Part 2 of [[grp.actions.n-factorial]] gives a transitive subgroup of $S_n$ and nothing more. In $S_3$ the only subgroups whose order is a multiple of $3$ are $A_3$ and $S_3$, which is why $n = 3$ leaves no room. In $S_4$ there are subgroups of orders $4$, $8$, $12$ and $24$ that are transitive, and each order occurs as $[G : N]$ (Exercise 10).
 
-<!-- unit: kind=false-statement id=grp.actions.false-index-three-is-normal-in-an-infinite-group check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-index-three-is-normal-in-an-infinite-group check=attacked,script -->
 **False: "a subgroup of index $3$ in an infinite group is normal" (the hypothesis that $G$ is finite, dropped).**
 
 *Why it is tempting.* A subgroup of index $2$ is normal in every group, finite or infinite. For an infinite group there is no order for the prime $2$ to divide, so it can seem that nothing stands in the way of the next prime.
@@ -394,11 +393,11 @@ The same subgroup refutes a second misreading, with "order" in place of "index":
 
 $$H = \lbrace x \mapsto \varepsilon x + k \ :\ 3 \text{ divides } k \rbrace ,$$
 
-the subgroup generated by $a^3$ and $b$. Two elements of $G$ lie in the same left coset of $H$ exactly when they send $0$ to integers that are congruent modulo $3$, so $H$ has index $3$. But $aba^{-1}$ is the map $x \mapsto -(x - 1) + 1 = -x + 2$, which is not in $H$ although $b$ is. So $H$ is not normal. Its core is the set of translations $x \mapsto x + k$ with $3$ dividing $k$, and $G/N$ has six elements and is isomorphic to $S_3$.
+the subgroup generated by $a^3$ and $b$. Two elements of $G$ lie in the same left coset of $H$ exactly when they send $0$ to integers that are congruent modulo $3$, so $H$ has index $3$. But $aba^{-1}$ is the map $x \mapsto -(x - 1) + 1 = -x + 2$, which is not in $H$ although $b$ is. So $H$ is not normal. The cosets of $H$ are the three classes of $k$ modulo $3$, and $g = (x \mapsto \varepsilon x + k)$ carries the coset of the class $j$ to the coset of the class of $g(j) = \varepsilon j + k$. So $g$ fixes every coset exactly when $\varepsilon j + k \equiv j$ modulo $3$ for $j = 0, 1, 2$: the case $j = 0$ gives $3 \mid k$, and then $j = 1$ gives $\varepsilon = 1$. The core $N$ is therefore the set of translations $x \mapsto x + k$ with $3$ dividing $k$. By part 2 of [[grp.actions.n-factorial]], $G/N$ is isomorphic to a subgroup of $S_3$ of order $[G : N]$; that order is $6$. Indeed, for $g = (x \mapsto \varepsilon x + k)$ and $g' = (x \mapsto \varepsilon' x + k')$ the composite $g^{-1} g'$ is $x \mapsto \varepsilon\varepsilon' x + \varepsilon(k' - k)$, which lies in $N$ exactly when $\varepsilon' = \varepsilon$ and $k' \equiv k$ modulo $3$; so the cosets of $N$ correspond to the six pairs ($\varepsilon$, $k$ modulo $3$), and every pair occurs. So $G/N \cong S_3$, non-abelian of order $6$, as [[grp.actions.index-three]] also says.
 
 *Where the argument fails.* Part 3 of [[grp.actions.n-factorial]] holds for this $G$: $[H : N]$ divides $2$. For a finite group the squeeze to $1$ came from the order of $G$ having no factor $2$. An infinite group has no order to consult, and what has to take its place is a condition on subgroups: a group with no subgroup of index $2$ has every subgroup of index $3$ normal ([[grp.actions.index-three]]). The infinite dihedral group has a subgroup of index $2$, the translations. Forbidding elements of order $2$ is not enough (Exercise 16).
 
-<!-- unit: kind=false-statement id=grp.actions.false-largest-prime-index-is-normal check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-largest-prime-index-is-normal check=attacked,script -->
 **False: "a subgroup whose index is the largest prime dividing $|G|$ is normal."**
 
 *Why it is tempting.* If the smallest prime works, the other extreme looks as if it should too, for a reason of the same kind.
@@ -407,7 +406,7 @@ the subgroup generated by $a^3$ and $b$. Two elements of $G$ lie in the same lef
 
 *Where the argument fails.* In Proof B of [[grp.actions.smallest-prime-index]] the four cosets other than $H$ split into orbits of $H$ of size dividing $2$, and $2$ is now smaller than the index; here they form two orbits of size $2$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-normal-only-if-smallest-prime check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-normal-only-if-smallest-prime check=attacked,script -->
 **False: "a normal subgroup of prime index has, as its index, the smallest prime dividing $|G|$."**
 
 *Why it is tempting.* It is the converse of [[grp.actions.smallest-prime-index]].
@@ -416,7 +415,7 @@ the subgroup generated by $a^3$ and $b$. Two elements of $G$ lie in the same lef
 
 *Where the argument fails.* The theorem gives a sufficient condition for normality only; nothing was ever argued in the other direction. Every subgroup of an abelian group is normal, whatever its index, which gives more witnesses: $C_6$ has a normal subgroup of index $3$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-index-of-core-is-n-factorial check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-index-of-core-is-n-factorial check=attacked,script -->
 **False: "if $[G : H] = n$, then the core of $H$ has index $n!$."**
 
 *Why it is tempting.* The index of the core divides $n!$, and $n!$ is attained by the stabiliser of a point in $S_n$ ([[grp.actions.eg-bounds-and-hypotheses]]).
@@ -427,7 +426,7 @@ the subgroup generated by $a^3$ and $b$. Two elements of $G$ lie in the same lef
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In each case find the index $n$ of $H$ in $G$, the order of the core $N$ of $H$, and the number of different permutations of the cosets of $H$ that the elements of $G$ produce.
 
 (a) $G = S_4$ and $H$ is the set of permutations fixing the point $4$.
@@ -456,7 +455,7 @@ In every case the number of permutations produced is the order of the image of $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.02 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.02 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 2.** Supply the missing expression, with the reason for the equality it completes, and say how the last sentence follows.
 
 > Let $H$ be a subgroup of index $n$ in $G$ and let $N$ be the core of $H$. The quotient $G/N$ is isomorphic to a subgroup of $S_n$, so $[G : N]$ divides $n!$. Since $N \le H \le G$, we have $[G : N] = \underline{\qquad\qquad}$. Hence $[H : N]$ divides $(n-1)!$.
@@ -474,7 +473,7 @@ The equality $[G : N] = [G : H]\,[H : N]$ is the multiplicativity of the index f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 (a) In every group of order $21$, every subgroup of index $3$ is normal.
@@ -500,7 +499,7 @@ The method of [[grp.actions.eg-normal-by-core-arithmetic]] shows why nothing for
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.04 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.04 form=prove marking=judged level=1 check=attacked -->
 **Exercise 4.** Let $p$ be a prime and let $G$ be a group of order $p^k$ with $k \ge 1$. Show that every subgroup of $G$ of index $p$ is normal.
 
 <details>
@@ -516,7 +515,7 @@ The method of [[grp.actions.eg-normal-by-core-arithmetic]] shows why nothing for
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $G$ be a finite simple group that has a subgroup $H$ of prime index $p$. Prove that $p^2$ does not divide $|G|$, and that $p$ is the largest prime dividing $|G|$.
 
 <details>
@@ -536,7 +535,7 @@ The statement includes the groups $C_p$, with $H$ trivial. For $A_5$, which has 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $G$ be a finite group of order $p^a m$, with $p$ a prime, $a \ge 1$ and $1 \le m < p$. Prove that a subgroup of $G$ of order $p^a$ is normal, and that $G$ has at most one subgroup of that order.
 
 <details>
@@ -552,7 +551,7 @@ Now let $K$ be any subgroup of order $p^a$. Since $H$ is normal, $HK = KH$ and s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** A group $G$ of order $108$ has a subgroup $H$ of order $27$. List the values that the order of the core of $H$ can take, and for each value give a group $G$ and a subgroup $H$ for which it occurs.
 
 <details>
@@ -574,7 +573,7 @@ So every group of order $108$ that has a subgroup of order $27$ has a normal sub
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims to show that in a group $G$ of order $12$ every subgroup $H$ of index $3$ is normal. Exactly one step is wrong. Which, and why? What do the correct steps prove?
 
 > Let $N$ be the core of $H$.
@@ -602,7 +601,7 @@ The claim itself is false. In $D_6$ the subgroup $K = \lbrace e, r^3, s, r^3s \r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $p < q$ be primes, and let $G$ be a group of order $pq$ that has a subgroup $H$ of order $q$. The lines below, put in the right order, prove that $H$ is normal in $G$ and that $H$ is the only subgroup of $G$ of order $q$. Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
 
 - **A.** If that order were $1$, the set $HK$ would have $|H|\,|K| / |H \cap K| = q^2$ elements, which is more than $pq = |G|$.
@@ -629,7 +628,7 @@ Line H is false: in $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has the prime
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $H$ be a subgroup of index $4$ in a finite group $G$, and let $N$ be the core of $H$.
 
 (a) List the values that $[G : N]$ can take.
@@ -659,7 +658,7 @@ Line H is false: in $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has the prime
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.**
 
 (a) Let $G$ be an infinite group that has a subgroup $H \ne G$ of finite index. Prove that $G$ is not simple, and that $G$ has a normal subgroup of finite index other than $G$ itself.
@@ -680,7 +679,7 @@ So part (a) has nothing to say about $\mathbb{Q}$: the hypothesis "a proper subg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.**
 
 (a) Prove that $A_5$ has no subgroup of index $2$, $3$ or $4$.
@@ -705,7 +704,7 @@ So part (a) has nothing to say about $\mathbb{Q}$: the hypothesis "a proper subg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Let $G$ be a finite group of order $2m$ with $m$ odd. For $g \in G$ let $\lambda_g$ be the permutation $x \mapsto gx$ of the set $G$.
 
 (a) Prove that $G$ has an element of order $2$.
@@ -722,7 +721,14 @@ So part (a) has nothing to say about $\mathbb{Q}$: the hypothesis "a proper subg
 
 (c) Let $\varepsilon(g)$ be the sign of $\lambda_g$. Then $\varepsilon$ is a homomorphism from $G$ to the group $\lbrace 1, -1 \rbrace$, being the homomorphism $\lambda$ followed by the sign homomorphism. By (b), $\varepsilon(t) = -1$, so $\varepsilon$ is onto. Its kernel, the set of $g$ with $\lambda_g$ even, is a normal subgroup, and by the first isomorphism theorem its index is $2$. If $m > 1$, this kernel has $m$ elements with $1 < m < 2m$, so it is a normal subgroup other than $\lbrace e \rbrace$ and $G$, and $G$ is not simple.
 
-(d) Nothing. For $|G| = 12$ the permutation $\lambda_t$ is a product of $6$ transpositions and is even. In $A_4$ every $\lambda_g$ is even: for $g$ of order $3$ it is a product of four disjoint $3$-cycles, and for $g$ of order $2$ a product of six transpositions. So $\varepsilon$ sends everything to $1$; and $A_4$ has no subgroup of index $2$ ([[grp.actions.false-smallest-prime-index-exists]]), so no argument could have produced one.
+(d) The argument needs some $g$ with $\lambda_g$ odd, and for $|G| = 12$ that depends on the group.
+
+First the sign of $\lambda_g$ in general. Let $g$ have order $k$ in a finite group $G$. The cycle of $\lambda_g$ through $x$ is $x, gx, g^2x, \dots$, and $g^ix = x$ exactly when $g^i = e$, so every cycle has exactly $k$ elements; the cycles are the $|G|/k$ right cosets $\langle g \rangle x$. A cycle of length $k$ has sign $(-1)^{k-1}$, so $\lambda_g$ has sign $(-1)^{(k-1)|G|/k}$.
+
+For $|G| = 12$ the possible orders are $1, 2, 3, 4, 6, 12$, and $(k - 1) \cdot 12/k$ is $0, 6, 8, 9, 10, 11$. So $\lambda_g$ is odd exactly when the order of $g$ is $4$ or $12$, that is, divisible by $4$. In particular an element $t$ of order $2$ gives six transpositions, an even permutation, and the argument as written in (b) and (c) gives nothing.
+
+- If $G$ has an element of order divisible by $4$, then $\varepsilon$ is onto and its kernel, the $g$ with $\lambda_g$ even, is a normal subgroup of index $2$. This happens in $C_{12}$ and in the dicyclic group $C_3 \rtimes C_4$ ([[grp.zoo.dic3]]), which has elements of order $4$.
+- If every element has order $1$, $2$, $3$ or $6$, then $\varepsilon$ sends everything to $1$ and the argument gives nothing. This happens in $A_4$, $D_6$ and $C_2 \times C_6$. In $D_6$ a subgroup of index $2$ exists all the same, the rotations, so the argument can give nothing where the conclusion is true. In $A_4$ there is no subgroup of index $2$ at all ([[grp.actions.false-smallest-prime-index-exists]]), so no argument could have produced one.
 
 The link with this lesson: $\lambda$ is the action of $G$ on the cosets of the trivial subgroup. By [[grp.actions.simple-group-embeds-in-an]], a simple group of order greater than $2$ acts there by even permutations only; (b) shows that this fails when $|G| = 2m$ with $m$ odd, so such a group is simple only when $|G| = 2$.
 
@@ -732,7 +738,7 @@ The link with this lesson: $\lambda$ is the action of $G$ on the cosets of the t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.14 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.14 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 14.** For each $n \in \lbrace 2, 3, 4, 5 \rbrace$, find, up to isomorphism, every simple group that has a subgroup of index $n$.
 
 <details>
@@ -758,7 +764,7 @@ A remark that the computation does not need: $A_5$ also has a subgroup of order 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.**
 
 (a) Let $G$ be a group, finite or infinite, in which every element is a square: for each $g \in G$ there is $x \in G$ with $x^2 = g$. Prove that every subgroup of $G$ of index $3$ is normal. Show that every group of odd order satisfies the hypothesis.
@@ -781,7 +787,7 @@ Part (a) rests on [[grp.actions.index-three]], which used a property of $S_3$: t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.16 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.16 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 16.** Find a group in which no element other than $e$ has finite order and which has a subgroup of index $3$ that is not normal, or show that none exists.
 
 <details>
@@ -815,7 +821,7 @@ As [[grp.actions.index-three]] requires, $G$ has a subgroup of index $2$: the $f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.17 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.17 form=explore marking=judged level=4 check=attacked -->
 **Exercise 17.** For $n \ge 3$ and a point $i$, the permutations in $S_n$ fixing $i$ form a subgroup $(S_n)_i$ of index $n$. Is every subgroup of $S_n$ of index $n$ of this form?
 
 (a) Settle the question for $n = 3$ and $n = 4$.
@@ -844,7 +850,7 @@ A reader might go on to the same question for $A_n$, or to the question of how t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.n-factorial.18 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.n-factorial.18 form=prove marking=judged level=4 check=attacked -->
 **Exercise 18.**
 
 (a) Let $G$ be a group generated by $d$ elements, and let $n \ge 1$. Prove that $G$ has at most $(n!)^d$ subgroups of index $n$.
@@ -880,7 +886,7 @@ For a check of (a) on small cases: the group $C_2 \times C_2 \times C_2$ is gene
 
 **[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by finding a homomorphism with that kernel.** The core is normal because it is the kernel of the action (part 1 of [[grp.actions.n-factorial]]); the subgroup of smallest prime index is normal because it equals the core (Proof A); the subgroup of index $2$ in [[grp.actions.index-three]] is the kernel of a sign; and in Exercises 3(c), 4 and 13(c). Where else: [[grp.homs.kernel-normal]]; [[grp.permutations.alternating-group]], the kernel of the sign.
 
-**[[tech.combine-all-conjugates]]: intersect all the conjugates to get a normal subgroup.** The core is this intersection, and part 1 of [[grp.actions.n-factorial]] identifies it with a kernel; Exercises 1, 7 and 10 compute it as an intersection; Exercise 18(b) intersects a family closed under conjugation. Where else: [[grp.cosets.core]]; [[grp.cosets.normal-closure]].
+**[[tech.combine-all-conjugates]]: intersect all the conjugates to get a normal subgroup.** The core is this intersection, and part 1 of [[grp.actions.n-factorial]] identifies it with a kernel; Exercise 18(b) intersects a family closed under conjugation. Exercises 1, 7 and 10 compute particular cores from the definition; that is a computation and not the move, so they are not tagged with it. Where else: [[grp.cosets.core]]; [[grp.cosets.normal-closure]].
 
 **[[tech.list-the-possible-kernels]]: a homomorphism out of a simple group is injective or trivial.** Used twice in the proof of [[grp.actions.simple-group-embeds-in-an]], and in Exercises 5, 12, 14 and 17. Where else: [[grp.permutations.an-simple]]; [[grp.sylow.simple-of-order-60]].
 
@@ -908,7 +914,7 @@ Exercises 1, 2 and 8 (for finding the flaw) use none of these techniques; each s
 
 ## Connections
 
-- **What the theorems use.** The $n!$ theorem is the action of $G$ on the cosets of $H$ ([[grp.actions.coset-action]]), read as a homomorphism to a symmetric group, followed by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) and Lagrange's theorem in $S_n$ ([[grp.cosets.lagrange]]). The theorem on smallest prime index uses the $n!$ theorem in Proof A, and only the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) in Proof B. The theorem on simple groups adds the sign homomorphism ([[grp.permutations.sign]]).
+- **What the theorems use.** The $n!$ theorem is the action of $G$ on the cosets of $H$ ([[grp.actions.coset-action]]), read as a homomorphism to a symmetric group, followed by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) and Lagrange's theorem in $S_n$ ([[grp.cosets.lagrange]]). The theorem on smallest prime index uses the $n!$ theorem in Proof A; Proof B uses only that orbits partition a set, the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) and Lagrange's theorem for $H \le G$. The theorem on simple groups adds the sign homomorphism ([[grp.permutations.sign]]).
 - **What it generalises.** For $H = \lbrace e \rbrace$ the $n!$ theorem is Cayley's theorem ([[grp.permutations.cayley]]): $G$ is isomorphic to a group of permutations of the set $G$. For $n = 2$ part 3 gives that a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), in any group; and the theorem on smallest prime index extends this to $p$ for finite groups, with $p$ the smallest prime dividing the order.
 - **What sharpens what.** Poincaré's theorem ([[grp.cosets.poincare]]) bounds the index of the core by $n^n$, since there are at most $n$ conjugates of $H$; the $n!$ theorem gives that the index divides $n!$, and adds that it is a multiple of $n$.
 - **What uses it.** A subgroup of index $p$ in a group of order a power of $p$ is normal (Exercise 4), half of [[grp.pgroups.maximal-subgroups]]. The criterion [[grp.actions.core-nontrivial-criterion]], applied to a Sylow subgroup of small index, rules out simple groups of many orders ([[grp.sylow.no-simple-below-60]], [[grp.classification.simple-up-to-200]]).
@@ -918,7 +924,22 @@ Exercises 1, 2 and 8 (for finding the flaw) use none of these techniques; each s
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs or solutions. No unit is marked `attacked`, and no unit is disputed.
+**Attack.** On 5 December 2026 one attacker, given only this file, read every unit, re-derived the proofs and solutions, and recomputed the concrete claims with its own scripts: the table of the opening pair, $A_4$ on the cosets of $V_4$, the copy of $D_4$ in $S_4$, the answers to Exercise 1, the witnesses of Exercise 10, and the signs of left translations in the groups of order $12$. It raised 10 objections: 2 errors, 2 unclear, 6 nits. Both errors were real, one in a remark under a statement and one in the answer to an exercise; no proof was found wrong. All 10 were accepted and fixed. None is open and no unit is disputed.
+
+**The objections, and what was done about each.**
+
+1. [[grp.actions.small-primes-missing-from-h]], error. The remark "$G$ need not be finite" was false: $H$ finite and $[G:H] = n$ finite make $G$ the union of $n$ finite cosets, so $|G| = n\,|H|$. The sentence "Proof A works from an intermediate statement that holds for infinite $G$ as well", after Proof B of [[grp.actions.smallest-prime-index]], invited the same misreading. Fixed: the remark now says that $G$ is finite, of order $n\,|H|$, and that what the theorem gains is that $n$ need not be the smallest prime dividing $|G|$, or a prime. The sentence after Proof B now says that part 3 of [[grp.actions.n-factorial]] holds for infinite $G$ but the squeeze after it needs $|H|$ finite, and that $G$ is finite in the generalisation. The statement itself, its two proofs and the units that cite it (Exercise 6 and the front matter) needed no change; the reason of the front-matter connection to [[grp.actions.smallest-prime-index]] was reworded to say that $G$ is finite in both theorems.
+2. [[x.grp.actions.n-factorial.13]], part (d), error. The answer "Nothing" was false for some groups of order $12$. Rechecked: for $g$ of order $k$, $\lambda_g$ has $|G|/k$ cycles of length $k$ and sign $(-1)^{(k-1)|G|/k}$; for $|G| = 12$ this is $-1$ exactly when $4$ divides $k$. So in $C_{12}$ and in the dicyclic group $C_3 \rtimes C_4$ the argument does give a normal subgroup of index $2$. Fixed: the solution of (d) now derives the sign of $\lambda_g$, states that $\lambda_g$ is odd exactly when the order of $g$ is divisible by $4$, and treats the two cases: an element of order divisible by $4$ ($C_{12}$, $C_3 \rtimes C_4$) gives a normal subgroup of index $2$; otherwise ($A_4$, $D_6$, $C_2 \times C_6$) the argument gives nothing, though $D_6$ has such a subgroup and $A_4$ has none. The question is unchanged. The script now asserts the sign formula for every element of the five groups of order $12$, which elements give odd translations, the kernel of index $2$ in $C_{12}$ and $C_3 \rtimes C_4$, the subgroup of rotations in $D_6$ and the absence of a subgroup of order $6$ in $A_4$; the unit is now marked `script`.
+3. [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]], paragraph "Which generalises", unclear. "The two proofs meet in the second proof of part 3" is true only if Proof A takes part 3 from that second proof; from the first proof, part 3 comes by dividing by $n$ with no action of $H$. Fixed: "If part 3 is taken from its second proof, the two proofs meet".
+4. The same paragraph, nit. "Each proof yields, with no change" was not so: the generalisation uses $|H|$ and $n$ where the proofs use $|G|$ and $p$. Fixed: "with only $p$ replaced by $n$ and $|G|$ by $|H|$".
+5. The same unit, paragraph "Comparing the two proofs", nit. "Proof B needs only the orbit–stabiliser theorem" left out Lagrange's theorem and the partition into orbits, both in Proof B's own *Uses*. Fixed there and in the matching sentence of Connections.
+6. The same unit, paragraph "What each shows", nit. The statement "$[H:N]$ divides $\gcd(|H|, (p-1)!)$" was written with $p$ but cited for Exercise 7, where the index is $4$. Fixed: it is now stated for any finite subgroup $H$ of finite index $n$, with $(n-1)!$.
+7. [[grp.actions.core-nontrivial-criterion]], nit. The bullet "$|G| > n!$" is a special case of "$|G|$ does not divide $n!$". Fixed: merged into the first bullet as "for instance", with the reason; the paragraph of its proof that treats the cases was changed to match.
+8. [[grp.actions.false-index-three-is-normal-in-an-infinite-group]], nit. The core and the isomorphism $G/N \cong S_3$ were stated without derivation. The attacker found them correct. Fixed: the unit now finds the core from the condition $\varepsilon j + k \equiv j$ modulo $3$ for $j = 0, 1, 2$, shows that the cosets of $N$ correspond to the six pairs ($\varepsilon$, $k$ modulo $3$), and concludes $G/N \cong S_3$ by part 2 of [[grp.actions.n-factorial]], in agreement with [[grp.actions.index-three]]. The script asserts the formula for $g^{-1}g'$ and the description of the cosets of $N$ on its window of elements.
+9. Section "Techniques in this lesson", with [[x.grp.actions.n-factorial.01]] and [[grp.actions.index-three.proof-transitive-subgroups-of-s3]], nit. The entry for [[tech.combine-all-conjugates]] credited Exercises 1, 7 and 10, whose solutions do not tag it; the entry for [[tech.lift-from-a-quotient]] credited the proof on index three, whose *Packaging* did not list it. Each was tested against the move recorded in the registry. Exercises 1, 7 and 10 compute particular cores from the definition and do not turn a subgroup into a normal one, so the section no longer credits them and says why. The proof on index three does pull the subgroup $A_3$ of $G/N \cong S_3$ back to $G$, so its *Packaging* now lists [[tech.lift-from-a-quotient]].
+10. This record, unclear. It said the script asserts "every stated answer, witness and computation" of Exercises 1, 3, 7, 8, 10, 14 and 16, but some answers are universal claims that no script over finitely many groups can assert. Fixed: the paragraph below now separates what the script asserts from what rests on the written proofs.
+
+**Changed after the attack.** The text of seven units changed: [[grp.actions.core-nontrivial-criterion]], [[grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility]], [[grp.actions.small-primes-missing-from-h]], [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]] (the three paragraphs after it), [[grp.actions.index-three.proof-transitive-subgroups-of-s3]], [[grp.actions.false-index-three-is-normal-in-an-infinite-group]] and [[x.grp.actions.n-factorial.13]]; so did the front matter and the sections "Techniques in this lesson" and "Connections". These changes have not been re-examined by a second attacker. Every unit was examined by the first attacker and is marked `attacked`.
 
 **Script.** `checks/n_factorial.py` builds every group it uses as a group of permutations and asserts the concrete claims of the units marked `script`:
 
@@ -927,6 +948,7 @@ Exercises 1, 2 and 8 (for finding the flaw) use none of these techniques; each s
 - [[grp.actions.eg-normal-by-core-arithmetic]]: the arithmetic for orders $140$ and $6$, and the subgroup of order $35$ of $D_{70}$, which is normal.
 - [[grp.actions.eg-bounds-and-hypotheses]]: the cases $C_5$, $C_2$ and $S_3$; the family $S_n$ with the stabiliser of a point is asserted for $n = 3, 4, 5$ only.
 - The seven false statements: each witness. For the infinite dihedral group the group law, the cosets of $H$, the conjugate $aba^{-1}$, the core and the image $S_3$ are asserted on the elements $x \mapsto \pm x + k$ with $-9 \le k \le 9$.
-- Exercises 1, 3, 7, 8, 10, 14 and 16: every stated answer, witness and computation. For Exercise 16 the group law (including associativity), the absence of elements of finite order up to the twelfth power, the cosets, the conjugate $f_{2,1}$, the core and the relation $w u w^{-1} = u^{-1}$ are asserted on the elements with $-4 \le k \le 4$ and $-3 \le m \le 3$.
+- [[x.grp.actions.n-factorial.13]], part (d): the sign of $\lambda_g$ for every element of $C_{12}$, $C_3 \rtimes C_4$, $C_2 \times C_6$, $D_6$ and $A_4$, the subgroups of index $2$ it gives, the rotations of $D_6$, and that $A_4$ has no subgroup of order $6$. Parts (a) to (c) are proofs; the script asserts them for six groups of order $2m$ with $m$ odd.
+- Exercises 1, 3, 7, 8, 10, 14 and 16: every witness and every finite computation, and, for Exercise 1, every answer. The universal parts of the answers rest on the written proofs and not on the script: 3(a) and 3(c) (about every group of order $21$ and every infinite group), that $9$ and $27$ are the only values in Exercise 7, the list of possible values in 10(a), "what the correct steps prove" in Exercise 8, and the completeness of the lists in Exercise 14, of which the script checks the reduction to subgroups of $A_n$ and the subgroups found there. For Exercise 16 the group law (including associativity), the absence of elements of finite order up to the twelfth power, the cosets, the conjugate $f_{2,1}$, the core and the relation $w u w^{-1} = u^{-1}$ are asserted on the elements with $-4 \le k \le 4$ and $-3 \le m \le 3$.
 
-It also asserts instances, which do not earn the mark `script`: the statements of [[grp.actions.n-factorial]] and [[grp.actions.smallest-prime-index]] (and the second proof of part 3) for every subgroup of twelve groups of order at most $120$; the order-lines proof of Exercise 9 for orders $6$, $10$ and $21$; Exercise 12 for $A_5$, $S_5$ and $n = 4$; Exercise 13 for six groups of order $2m$ with $m$ odd, and $A_4$; Exercise 15 for $A_5$ and, in part (a), for the groups of the library; [[grp.actions.index-three]], [[grp.actions.power-lands-in-subgroup]] and [[grp.actions.small-primes-missing-from-h]] for every subgroup of the library; Exercise 17 for $n = 3, 4, 5$, and the count of $120$ for $n = 6$; Exercise 18 for small elementary abelian groups, $D_4$ and $S_3$.
+It also asserts instances, which do not earn the mark `script`: the statements of [[grp.actions.n-factorial]] and [[grp.actions.smallest-prime-index]] (and the second proof of part 3) for every subgroup of twelve groups of order at most $120$; the order-lines proof of Exercise 9 for orders $6$, $10$ and $21$; Exercise 12 for $A_5$, $S_5$ and $n = 4$; Exercise 15 for $A_5$ and, in part (a), for the groups of the library; [[grp.actions.index-three]], [[grp.actions.power-lands-in-subgroup]] and [[grp.actions.small-primes-missing-from-h]] for every subgroup of the library; Exercise 17 for $n = 3, 4, 5$, and the count of $120$ for $n = 6$; Exercise 18 for small elementary abelian groups, $D_4$ and $S_3$.

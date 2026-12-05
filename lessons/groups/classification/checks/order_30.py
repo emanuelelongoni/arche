@@ -272,6 +272,13 @@ assert C5xS3.conj(b, a) == C5xS3.el((x5, S3.inv(rho)))
 assert C5xS3.twist(b, a, 15) == 11 and 11 % 5 == 1 and 11 % 3 == 2
 assert C5xS3.closure([a]) | {C5xS3.mul(y, b) for y in C5xS3.closure([a])} == frozenset(range(30))
 assert roots_of_one(15) == [1, 4, 11, 14]
+assert D15.order(D15.power(r, 5)) == 3 and D15.order(D15.power(r, 3)) == 5
+assert C5xS3.order(C5xS3.power(a, 5)) == 3 and C5xS3.order(C5xS3.power(a, 3)) == 5
+assert 196 == 13 * 15 + 1 and 121 == 8 * 15 + 1
+# the other two residues: t = 4 in C_3 x D_5 and t = 1 in C_30
+for G, t in ((C3xD5, 4), (C30, 1)):
+    a_ = element_of_order(G, 15)
+    assert all(G.twist(x, a_, 15) == t for x in G.involutions())
 done(unit)
 
 # --------------------------------------------------------------------------- statements, instances only
@@ -351,6 +358,17 @@ for G in FOUR:
     assert len(G.centre()) == z and len(G.involutions()) == i and G.stats() == st and len(G.classes()) == k
     # the centre is the subgroup of <a> fixed by the twist
     assert set(G.centre()) == ({x for x in G.closure([a]) if G.power(x, t) == x} if t != 1 else set(range(30)))
+# D_15: the identity, seven classes of two rotations r^(+-i), one class of the fifteen reflections
+sizes = sorted(len(c) for c in D15.classes())
+assert sizes == [1] + [2] * 7 + [15]
+assert all(c == {D15.el((i, 0)), D15.el(((-i) % 15, 0))} for c in D15.classes() for i in range(1, 15) if D15.el((i, 0)) in c)
+# classes of a direct product are products of classes; S_3 has 3, D_5 has 4, C_5 has 5, C_3 has 3
+assert len(S3.classes()) == 3 and sorted(len(c) for c in S3.classes()) == [1, 2, 3]
+assert len(dihedral(5).classes()) == 4 and sorted(len(c) for c in dihedral(5).classes()) == [1, 2, 2, 5]
+assert len(cyclic(5).classes()) == 5 and len(cyclic(3).classes()) == 3
+for G, (A, B) in ((C5xS3, (cyclic(5), S3)), (C3xD5, (cyclic(3), dihedral(5)))):
+    prods = {frozenset(G.el((x, y)) for x in c for y in d) for c in A.classes() for d in B.classes()}
+    assert prods == {frozenset(c) for c in G.classes()}
 done(unit)
 
 unit = "grp.classification.eg-orders-66-and-70"
@@ -433,6 +451,8 @@ done(unit)
 unit = "grp.classification.false-nonabelian-order-30-centreless"
 assert len(C5xS3.centre()) == 5 and len(C3xD5.centre()) == 3 and len(D15.centre()) == 1
 assert len(dihedral(3).centre()) == 1 and len(dihedral(5).centre()) == 1 and len(metacyclic(7, 3, 2).centre()) == 1
+assert len(dihedral(7).centre()) == 1                                     # order 14
+assert [gcd(t - 1, 15) for t in (14, 11, 4)] == [1, 5, 3]
 done(unit)
 
 # --------------------------------------------------------------------------- exercises
@@ -450,6 +470,17 @@ for t, bb in bs.items():
     T = twisted(15, t)
     assert iso_on_generators(T, [T.el((1, 0)), T.el((0, 1))], G, [G.el(a8), G.el(bb)])
 assert compose(compose(bs[14], a8), inv(bs[14])) == cyc(8, (1, 3, 2), (4, 8, 7, 6, 5))
+u8, v8 = cyc(8, (1, 2, 3)), cyc(8, (4, 5, 6, 7, 8))
+A8 = perm_group([a8], 8)
+assert A8.power(A8.el(a8), 10) == A8.el(u8) and A8.power(A8.el(a8), 6) == A8.el(v8)
+for bb, first, second, k in ((bs[11], [v8], [u8, cyc(8, (2, 3))], 6), (bs[4], [u8], [v8, cyc(8, (5, 8), (6, 7))], 10)):
+    G = perm_group([a8, bb], 8)
+    F1, F2 = perm_group(first, 8), perm_group(second, 8)
+    assert len(F2) == k and not F2.is_abelian()
+    assert all(compose(x, y) == compose(y, x) for x in F1.elements for y in F2.elements)
+    assert set(F1.elements) & set(F2.elements) == {tuple(range(8))}
+    assert {compose(x, y) for x in F1.elements for y in F2.elements} == set(G.elements)
+assert compose(compose(cyc(8, (5, 8), (6, 7)), v8), cyc(8, (5, 8), (6, 7))) == inv(v8)
 # no element of order 30 in S_8: cycle lengths with lcm 30 need 2 + 3 + 5 = 10 points
 
 
@@ -471,6 +502,7 @@ def lcm_list(xs):
 
 
 assert 30 not in {lcm_list(p) for p in partitions(8)} and 30 in {lcm_list(p) for p in partitions(10)}
+assert all(p * q >= p + q for p, q in ((2, 3), (2, 5), (3, 5))) and 2 * 3 + 5 > 8 and 2 * 5 + 3 > 8 and 3 * 5 + 2 > 8
 # the centraliser of a in S_8 is <a>, of order 15: no involution of S_8 commutes with a
 from itertools import permutations
 cent = [p for p in permutations(range(8)) if compose(p, a8) == compose(a8, p)]
@@ -478,15 +510,33 @@ assert len(cent) == 15 and set(cent) == set(perm_group([a8], 8).elements)
 done(unit)
 
 unit = "x.grp.classification.order-30.02"
-for G in FOUR:
-    assert G.stats()[15] == 8
-assert 6 not in D15.stats() and 10 not in D15.stats()
+# (a) C_5 x C_10 has order 50 and no element of order 25; its odd part C_5 x C_5 is not cyclic
+X50 = direct(cyclic(5), cyclic(10))
+assert len(X50) == 50 and 25 not in X50.stats() and max(X50.stats()) == 10
+m, K = half_data(X50)
+assert len(K) == 25 and max(X50.order(x) for x in K) == 5
+# (b) no involution commutes with an element of order 5 in D_15 or C_3 x D_5; some does in C_30 and C_5 x S_3
+def inv_commutes_with_5(G):
+    return any(G.mul(b, f) == G.mul(f, b) for b in G.involutions() for f in range(len(G)) if G.order(f) == 5)
+assert [inv_commutes_with_5(G) for G in FOUR] == [True, False, True, False]
+assert all(D15.conj(x, y) == D15.inv(y) for x in D15.involutions() for y in D15.closure([r]))
+# second route of (b): an involution commutes with an element of order 5 iff there is an element of order 10
+assert [inv_commutes_with_5(G) for G in FOUR] == [G.stats().get(10, 0) > 0 for G in FOUR]
+assert [G.stats().get(10, 0) for G in FOUR] == [4, 0, 12, 0]
+# (c) every group of order 70 checked here (the four with cyclic half) has 24 elements of order 35; phi(35) = 24
+assert sylow_options(35, 7) == [1] and sylow_options(35, 5) == [1] and (7 - 1) % 5 != 0
+assert sum(1 for i in range(35) if gcd(i, 35) == 1) == 24 == 4 * 6
+assert all(twisted(35, t).stats()[35] == 24 for t in roots_of_one(35))
 done(unit)
 
 unit = "x.grp.classification.order-30.03"
 for G in TWICE_ODD:
     m, K = half_data(G)
-    assert all(x in K for x in range(len(G)) if G.order(x) == 3)
+    out = [x for x in range(len(G)) if x not in K]
+    assert all(G.mul(x, y) in K for x in out for y in out)                  # (a)
+    for d in range(1, m + 1, 2):                                              # (d)
+        if m % d == 0 and len(G) <= 30:
+            assert all(H <= K for H in G.subgroups_of_order(d))
     assert G.subgroups_of_order(m) == {K} or m == 1
 for G in (C2xC7C3, F42):
     m, K = half_data(G)
@@ -544,15 +594,23 @@ for m, t, m1, m2 in ((45, 19, 9, 5), (45, 26, 5, 9), (63, 8, 7, 9), (63, 55, 9, 
     G, D = twisted(m, t), dihedral(m2)
     M = direct(cyclic(m1), D)
     assert iso_on_generators(G, [G.el((1, 0)), G.el((0, 1))], M, [M.el((1, D.el((1, 0)))), M.el((0, D.el((0, 1))))])
+assert 90 in twisted(45, 1).stats() and 126 in twisted(63, 1).stats()           # C_90 and C_126
+for m in (45, 63):
+    assert len(twisted(m, m - 1).centre()) == 1 and len(twisted(m, m - 1).involutions()) == m  # D_m
 X = direct(cyclic(3), cyclic(30))
 assert len(X) == 90 and 45 not in X.stats() and max(X.stats()) == 30
 done(unit)
 
 unit = "x.grp.classification.order-30.08"
-assert len(C5xS3.centre()) == 5 and len(D15.centre()) == 1
-assert len(C3xD5.centre()) == 3 and len(C5xS3.invariants()) == 4 and C3xD5.invariants() != C5xS3.invariants()
+C9xD5, C3xD15, S3xD5 = direct(cyclic(9), dihedral(5)), direct(cyclic(3), D15), direct(S3, dihedral(5))
+assert len(C9xD5) == len(C3xD15) == 90 and len(S3xD5) == 60
+assert len(C9xD5.centre()) == 9 and len(C3xD15.centre()) == 3                       # (a)
+assert 45 in C9xD5.stats() and all(30 % k == 0 and (15 % k == 0 or 6 % k == 0) for k in C3xD15.stats())
+assert len(S3xD5.centre()) == 1                                                     # (b)
+for n in (3, 5, 7, 9, 15):
+    assert len(dihedral(n).centre()) == 1
 D30, C2xD15 = dihedral(30), direct(cyclic(2), D15)
-assert C2xD15.invariants() == D30.invariants()
+assert C2xD15.invariants() == D30.invariants() and len(C2xD15.centre()) == 2
 r30, s30 = D30.el((1, 0)), D30.el((0, 1))
 z = D30.power(r30, 15)
 assert z in D30.centre()
@@ -563,6 +621,7 @@ assert iso_on_generators(C2xD15, [C2xD15.el((1, D15.e)), C2xD15.el((0, D15.el((1
 done(unit)
 
 unit = "x.grp.classification.order-30.09"
+# line A, with right-to-left composition (compose(s, t) is s after t): (1 4)(1 3)(1 2) = (1 2 3 4)
 cyc4 = cyc(4, (1, 2, 3, 4))
 assert compose(compose(cyc(4, (1, 4)), cyc(4, (1, 3))), cyc(4, (1, 2))) == cyc4 and sign(cyc4) == -1
 for G in (cyclic(12), metacyclic(3, 4, 2), cyclic(20), metacyclic(5, 4, 2), metacyclic(5, 4, 4), cyclic(28)):
@@ -581,6 +640,7 @@ for G in (cyclic(12), metacyclic(3, 4, 2), cyclic(20), metacyclic(5, 4, 2), meta
     assert lengths == [4] * m and sign(lam) == -1
     assert len({u for u in range(len(G)) if regular_sign(G, u) == 1}) == len(G) // 2
 assert not any(A4.order(u) == 4 for u in range(12))
+assert all((4 * m) % 8 != 0 for m in range(1, 50, 2)) and len(cyclic(8).subgroups_of_order(4)) == 1
 # D_6 has no element of order 4: every lambda_g is even there, although D_6 has subgroups of index 2
 assert len({u for u in range(12) if regular_sign(dihedral(6), u) == 1}) == 12 and dihedral(6).subgroups_of_order(6)
 done(unit)
@@ -672,6 +732,11 @@ assert iso_on_generators(F5, [F5.el((1, 0)), F5.el((0, 1))], F3, [F3.el((1, 0)),
 rho, sig = S3.el(cyc(3, (1, 2, 3))), S3.el(cyc(3, (1, 2)))
 comm = S3.mul(S3.mul(sig, rho), S3.mul(S3.inv(sig), S3.inv(rho)))
 assert S3.order(comm) == 3
+# the affine groups x -> ux + v of F_p: order p(p - 1); trivial centre for p = 3, 5, 7; order 2 when p = 2
+for p_ in (2, 3, 5, 7):
+    affp = [(u_, v_) for u_ in range(1, p_) for v_ in range(p_)]
+    AF = Group(affp, lambda x, y, p_=p_: ((x[0] * y[0]) % p_, (x[0] * y[1] + x[1]) % p_), (1, 0))
+    assert len(AF) == p_ * (p_ - 1) and len(AF.centre()) == (2 if p_ == 2 else 1)
 # the count: four groups with cyclic half, two with non-abelian half
 assert len(FORTY_TWO) == 6 and len({G.invariants() for G in FORTY_TWO}) == 6
 done(unit)

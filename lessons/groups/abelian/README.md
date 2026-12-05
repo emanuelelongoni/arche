@@ -31,8 +31,9 @@ The lessons of the `grp.abelian` cluster: finite abelian groups first, then free
 | 05-p-groups | 17 | 16 | 0 | none |
 | 06-finite-structure | 15 | 22 | 0 | none |
 | 07-invariant-factors | 17 | 13 | 0 | none |
+| 08-characters | 17 | 23 | 0 | none |
 
-State of each lesson: 01, 02, 03 and 04 attacked twice and fixed twice (done; the second rounds of 02 and 03 ran in the second run). 05 written, attacked twice and fixed twice (done). 06 written, attacked twice and fixed twice (done). 07 written, attacked twice and fixed twice (done). 08 written, attacked once, being fixed.
+State of each lesson: 01, 02, 03 and 04 attacked twice and fixed twice (done; the second rounds of 02 and 03 ran in the second run). 05 written, attacked twice and fixed twice (done). 06 written, attacked twice and fixed twice (done). 07 written, attacked twice and fixed twice (done). 08 written, attacked twice and fixed twice (done). 09 and 10 being written.
 
 ## Second run (from 5 December 2026)
 

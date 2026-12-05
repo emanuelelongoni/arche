@@ -323,6 +323,15 @@ two = p_subgroups(S4, 2)
 assert sorted({len(H) for H in two if perm(4, (1, 2)) in H}) == [2, 4, 8] and max(len(H) for H in two) == 8
 max2 = [H for H in two if not any(H < K for K in two)]
 assert P in max2 and len(max2) == 3 and all(V <= H for H in max2)
+# The move, "What it gives": with T = <(1 2)> the family has exactly one extreme member, P;
+# each subgroup of order 8 holds exactly two of the six transpositions.
+transp = [x for x in S4.elements if sum(1 for i in range(4) if x[i] != i) == 2]
+assert len(transp) == 6 and all(len([t for t in transp if t in H]) == 2 for H in max2)
+fam12 = [H for H in two if perm(4, (1, 2)) in H]
+assert [H for H in fam12 if not any(H < K for K in fam12)] == [P]
+assert [H for H in max2 if perm(4, (1, 2)) in H] == [P]
+pairs = sorted(sorted(sorted(i + 1 for i in range(4) if t[i] != i) for t in transp if t in H) for H in max2)
+assert pairs == [[[1, 2], [3, 4]], [[1, 3], [2, 4]], [[1, 4], [2, 3]]]  # The move: the pairs of transpositions
 for G in (S4, A4, D4, D6, S3, Q8):
     for p in (2, 3):
         ps = p_subgroups(G, p)
@@ -331,7 +340,7 @@ for G in (S4, A4, D4, D6, S3, Q8):
         for T in ps:
             for N in normal_ps:
                 assert any(T <= H and N <= H for H in mx)
-done("Problem 3 (S_4, p = 2; and every T, N in six groups)")
+done("Problem 3 (S_4, p = 2; and every T, N in six groups); The move: one extreme member over <(1 2)>, three over {e}")
 
 
 # --- Worked instances ----------------------------------------------------------------------
@@ -408,13 +417,27 @@ mx2 = [X for X in meet2 if not any(X < Y for Y in meet2)]
 assert sorted(mx2, key=sorted) == sorted([A42.gen([(0, 1)]), A42.gen([(2, 1)])], key=sorted)
 assert all(len(A42.product_set(U2, X)) == 4 for X in mx2)
 assert not any(A42.product_set(U2, X) == A42.set for X in meet2)
-done("tech.choose-an-extremal-object.eg-complement-of-a-largest-cyclic")
+for mods in ((4, 2), (8, 2), (4, 4), (9, 3), (4, 2, 2), (8, 4)):
+    B = abelian(*mods)
+    m = max(B.order(x) for x in B.elements)
+    subsB = B.subgroups()
+    for uu in [x for x in B.elements if B.order(x) == m]:
+        Uu = B.gen([uu])
+        meetB = [X for X in subsB if X & Uu == {B.e}]
+        top = max(len(X) for X in meetB)
+        for X in meetB:
+            if len(X) == top:
+                assert B.product_set(Uu, X) == B.set, mods
+            # the image of u in B/X has the order of u: u^k in X only for u^k = e
+            assert all((B.pow(uu, k) in X) == (B.pow(uu, k) == B.e) for k in range(m))
+done("tech.choose-an-extremal-object.eg-complement-of-a-largest-cyclic (and in six abelian p-groups)")
 
 r, s = r4, s4
 r2 = pmul(r, r)
 M1 = D4.gen([r])
 M2 = frozenset([D4.e, s, r2, pmul(r2, s)])
 M3 = frozenset([D4.e, pmul(r, s), r2, pmul(pmul(r2, r), s)])
+rs = pmul(r, s)
 assert sorted(D4.maximal_subgroups(), key=sorted) == sorted([M1, M2, M3], key=sorted)
 assert M2 in D4.subgroups() and M3 in D4.subgroups()
 assert D4.frattini() == D4.gen([r2]) and len(D4.frattini()) == 2
@@ -448,10 +471,55 @@ for name, p in (("D4", 2), ("Q8", 2), ("C8", 2), ("C4xC2", 2), ("C2^3", 2)):
         assert d == 2 and len(G) // len(G.frattini()) == 4
         mgs = G.minimal_generating_sets()
         assert frozenset([r, s]) in mgs and frozenset([s, rs]) in mgs
+    # Spanning: if <S> Phi(G) = G then <S> = G, for every subset S
+    phiG = G.frattini()
+    for k in range(len(G) + 1):
+        for S in combinations(G.elements, k):
+            if G.product_set(G.gen(S), phiG) == G.set:
+                assert G.gen(S) == G.set, name
 done("tech.choose-an-extremal-object.eg-minimal-generating-sets-of-a-p-group")
 
 
 # --- False statements ------------------------------------------------------------------------
+def all_group_tables(n):
+    """Every group structure on 0..n-1 with identity 0: rows are filled one at a time as
+    permutations starting with their own label (Latin rows and columns), then associativity
+    is tested on the complete table."""
+    from itertools import permutations
+    out = []
+    rows = [tuple(range(n))]
+
+    def fill(i):
+        if i == n:
+            T = rows
+            if all(T[T[x][y]][z] == T[x][T[y][z]] for x in range(n) for y in range(n) for z in range(n)):
+                out.append([list(row) for row in T])
+            return
+        for rest in permutations([j for j in range(n) if j != i]):
+            row = (i,) + rest
+            if all(row[c] != rows[k][c] for k in range(i) for c in range(n)):
+                rows.append(row)
+                fill(i + 1)
+                rows.pop()
+
+    fill(1)
+    return out
+
+
+# tech.choose-an-extremal-object.false-largest-order-is-exponent and
+# tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest: every group of order <= 5
+small_tables = {n: all_group_tables(n) for n in range(1, 6)}
+assert all(len(small_tables[n]) >= 1 for n in range(1, 6))
+for n, tables in small_tables.items():
+    for T in tables:
+        G = Group(range(n), lambda x, y, T=T: T[x][y], 0)
+        assert G.is_abelian(), n  # a group of order less than 6 is abelian
+        cyclic = any(G.order(x) == n for x in G.elements)
+        assert cyclic or (n == 4 and all(G.op(x, x) == 0 for x in G.elements))  # C_n or V_4
+        m = max(G.order(x) for x in G.elements)
+        assert all(m % G.order(x) == 0 for x in G.elements)
+        # no group of order at most 5 has minimal generating sets of two different sizes
+        assert len({len(S) for S in G.minimal_generating_sets()}) == 1, n
 assert orders(S3) == [1, 2, 3] and orders(A4) == [1, 2, 3] and orders(S4) == [1, 2, 3, 4]
 assert pmul(perm(3, (1, 2, 3)), perm(3, (1, 2))) == perm(3, (1, 3))
 assert S3.order(perm(3, (1, 3))) == 2
@@ -460,7 +528,7 @@ for name in ("C1", "C2", "C3", "C4", "C5", "V4"):
     G = SMALL[name]
     m = max(G.order(x) for x in G.elements)
     assert all(m % G.order(x) == 0 for x in G.elements)
-done("tech.choose-an-extremal-object.false-largest-order-is-exponent")
+done("tech.choose-an-extremal-object.false-largest-order-is-exponent (every group table of order <= 5 is abelian)")
 
 g = (1,)
 g2, g3 = C6.pow(g, 2), C6.pow(g, 3)
@@ -475,7 +543,7 @@ for name in ("C1", "C2", "C3", "C4", "C5"):
     assert sizes == ({0} if name == "C1" else {1}), (name, sizes)
 assert {len(S) for S in V4.minimal_generating_sets()} == {2}
 assert not any(V4.gen([x]) == V4.set for x in V4.elements)
-done("tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest")
+done("tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest (every group of order <= 5 is C_n or V_4)")
 
 fact = 1
 for bb in range(1, 9):
@@ -495,6 +563,23 @@ assert img[0] == {(i,) for i in range(0, 12, 2)} and img[1] == img[2] == {(0,), 
 assert ker[1] & img[1] == {(0,)} and Z12.product_set(ker[1], img[1]) == Z12.set
 syl2 = [H for H in S4.subgroups() if len(H) == 8]
 assert len(syl2) == 3 and all(H & K == V for H, K in combinations(syl2, 2))
+for H, K in combinations(syl2, 2):  # near: normalise-a-sylow-intersection, without Problem 3
+    D = H & K
+    assert len(D) == 4 and len(H) * len(K) // len(D) <= 24
+    assert all(S4.conj(x, d) in D for x in H | K for d in D)
+    assert S4.gen(H | K) == S4.set and S4.normaliser(D) == S4.set
+# near: split-off-an-element-of-maximal-order, Z/8 x Z/4 x Z/2 from u = (1, 1, 1)
+A842 = abelian(8, 4, 2)
+u842 = (1, 1, 1)
+Uu842 = A842.gen([u842])
+assert A842.order(u842) == 8 == max(A842.order(x) for x in A842.elements)
+X842 = frozenset(x for x in A842.elements if x[0] == 0)
+assert len(X842) == 8 and Uu842 & X842 == {(0, 0, 0)} and A842.product_set(Uu842, X842) == A842.set
+assert all(A842.pow(u842, k)[0] != 0 for k in range(1, 8))
+assert A842.order((0, 1, 0)) == 4 == max(A842.order(x) for x in X842)
+Y842 = A842.gen([(0, 0, 1)])
+assert A842.gen([(0, 1, 0)]) & Y842 == {(0, 0, 0)} and A842.product_set(A842.gen([(0, 1, 0)]), Y842) == X842
+assert A842.product_set(A842.product_set(Uu842, A842.gen([(0, 1, 0)])), Y842) == A842.set
 assert S4.normaliser(V) == S4.set
 ab_norm = [H for H in D4.normal_subgroups() if D4.is_abelian(H)]
 mx_ab = [H for H in ab_norm if not any(H < K for K in ab_norm)]
@@ -543,6 +628,11 @@ for k in range(-12, 13):
     assert keeps(gk, {1, 3, 5}) == (k % 2 == 0)
     assert keeps(gk, {1, 4}) == (k % 3 == 0)
     assert keeps(gk, {1, 2}) == (k % 6 == 0)
+img = lambda k, S: {ppow(S6g, k)[x - 1] + 1 for x in S}
+assert img(1, {1, 3, 5}) == {2, 4, 6} and img(2, {1, 3, 5}) == {3, 5, 1}
+assert [img(k, {1, 4}) for k in (1, 2, 3)] == [{2, 5}, {3, 6}, {4, 1}]
+assert [img(k, {1, 2}) for k in range(1, 6)] == [{2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 1}]
+assert [min(k for k in range(1, 7) if keeps(ppow(S6g, k), Sx)) for Sx in ({1, 3, 5}, {1, 4}, {1, 2})] == [2, 3, 6]
 done("x.tech.choose-an-extremal-object.01")
 
 P3 = S4.gen([perm(4, (1, 2, 3))])
@@ -681,8 +771,9 @@ def coprime_commute(G):
 assert coprime_commute(D4) and coprime_commute(Q8) and not coprime_commute(D6)
 r62 = D6.pow(r6, 2)
 assert D6.order(r62) == 3 and pmul(pmul(s6, r62), s6) == D6.pow(r6, 4) and D6.pow(r6, 4) != r62
-for name in ("S3", "D5", "A4", "DIC3"):
+for name in ("S3", "D5", "A4", "DIC3", "S4"):
     assert not coprime_commute(SMALL[name])
+assert [n for n in range(2, 12) if not is_prime_power(n)] == [6, 10]
 done("x.tech.choose-an-extremal-object.13")
 
 sup = [H for H in S4.subgroups() if S4.product_set(V, H) == S4.set]

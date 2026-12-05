@@ -16,6 +16,20 @@ assumes:
     reason: The criterion for a transposition and an n-cycle uses that the d-th power of an n-cycle is again an n-cycle when gcd(d, n) = 1.
   - id: grp.cosets.coset
     reason: Proof D of the generating theorem uses that the left cosets of the stabiliser of n are the sets of permutations sending n to a given point, and that a subgroup containing one element of a coset of one of its subgroups contains the whole coset.
+  - id: grp.permutations.disjoint-permutations-commute
+    reason: The proof that a transposition merges or splits cycles splits sigma into the cycles through a and b and the commuting product of the others; Exercise 5(a) uses it for s_i s_j = s_j s_i when |i - j| >= 2, and Exercise 9 (m = 3 and m = 6) and the example of a 6-cycle with (1 4) use that disjoint cycles or transpositions commute.
+  - id: grp.cosets.lagrange
+    reason: The example of a 6-cycle with (1 3), and Exercises 6(b), 6(f) and 15, find the order of a generated subgroup as a multiple of the order of a subgroup it contains that divides the order of a group containing it.
+  - id: grp.cosets.product-is-subgroup
+    reason: The example of a 6-cycle with (1 4) and Exercise 15(c) use that K<rho> is a subgroup when rho normalises K, so that it is the subgroup the two generators generate.
+  - id: grp.cosets.product-formula
+    reason: The same two places compute |K<rho>| as |K| |<rho>| / |K meet <rho>|.
+  - id: grp.permutations.sn-nonabelian
+    reason: Exercise 3 uses that S_n is not abelian for n >= 3 to show that no single element generates it.
+  - id: grp.homs.homomorphism
+    reason: Exercise 14 uses that a homomorphism respects products and inverses, so that it sends a conjugate to a conjugate and is fixed by its values on a generating set.
+  - id: grp.permutations.order-from-cycle-type
+    reason: Exercises 9 and 16 and the false statement that two involutions generate S_n find the order of a permutation as the least common multiple of its cycle lengths, to bound the orders of elements of S_n.
 techniques: [tech.reach-a-known-generating-set, tech.reduce-to-the-identity-by-generators, tech.conjugate-by-relabelling, tech.check-on-generators, tech.transport-structure-along-an-isomorphism, tech.pin-down-a-map-by-generator-images, tech.count-by-successive-choices, tech.compare-sizes-to-force-equality, tech.count-two-ways, tech.multiply-by-a-normal-subgroup]
 connections:
   - from: grp.permutations.generators-of-sn
@@ -56,7 +70,7 @@ connections:
     reason: A group containing a transposition and moving points transitively need not be S_n, because transitivity moves points, while the graph criterion needs the transpositions present to link every pair of points.
 checks:
   scripts: [checks/generators.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 15, open: 0, note: "one round so far: round 1 read the whole lesson"}
 ---
 
 # Generating sets of S_n
@@ -67,7 +81,7 @@ The question of the lesson is how few and how simple the permutations can be fro
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.permutations.pair-generators-sorting-and-splitting check=script -->
+<!-- unit: kind=pair id=grp.permutations.pair-generators-sorting-and-splitting check=attacked,script -->
 **Sorting by neighbour swaps, and splitting a cycle.**
 
 *Case 1: sorting a row.* Let $\sigma \in S_4$ have row $3\ 1\ 4\ 2$, so $\sigma(1) = 3$, $\sigma(2) = 1$, $\sigma(3) = 4$, $\sigma(4) = 2$; in cycle notation $\sigma = (1\,3\,4\,2)$. Multiplying on the right by $s_i$ swaps the entries in positions $i$ and $i+1$ of the row, because $(\sigma s_i)(i) = \sigma(i+1)$, $(\sigma s_i)(i+1) = \sigma(i)$ and $(\sigma s_i)(j) = \sigma(j)$ otherwise. Sort the row by swapping neighbours that are in the wrong order, recording each swap:
@@ -101,14 +115,14 @@ Every count found is odd: $3$, $3$, $3$ and $5$. The number of factors is not fi
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.permutations.cycle-as-transpositions check=none -->
+<!-- unit: kind=theorem id=grp.permutations.cycle-as-transpositions check=attacked -->
 **Theorem (a cycle as a product of transpositions).** Let $a_1, \dots, a_k$ be $k \ge 2$ distinct points of $\lbrace 1, \dots, n \rbrace$. Then
 
 $$(a_1\,a_2\,\cdots\,a_k) = (a_1\,a_k)(a_1\,a_{k-1})\cdots(a_1\,a_3)(a_1\,a_2) = (a_1\,a_2)(a_2\,a_3)\cdots(a_{k-1}\,a_k),$$
 
-each a product of $k - 1$ transpositions. Consequently, for $n \ge 2$, every element of $S_n$ is a product of transpositions: the identity is $(1\,2)(1\,2)$, and a permutation whose cycles of length at least $2$ have lengths $k_1, \dots, k_r$ is a product of $(k_1 - 1) + \dots + (k_r - 1) = n - c(\sigma)$ transpositions. A factorisation is far from unique ([[grp.permutations.eg-generators-not-unique]]).
+each a product of $k - 1$ transpositions. Consequently, for $n \ge 2$, every element of $S_n$ is a product of transpositions: the identity is the empty product, of $0 = n - c(e)$ transpositions, and also $(1\,2)(1\,2)$; and a permutation whose cycles of length at least $2$ have lengths $k_1, \dots, k_r$ is a product of $(k_1 - 1) + \dots + (k_r - 1) = n - c(\sigma)$ transpositions. A factorisation is far from unique ([[grp.permutations.eg-generators-not-unique]]).
 
-<!-- unit: kind=theorem id=grp.permutations.generators-of-sn check=none -->
+<!-- unit: kind=theorem id=grp.permutations.generators-of-sn check=attacked -->
 **Theorem (generating sets of $S_n$).** Let $n \ge 2$. Each of the following sets generates $S_n$.
 
 - (i) All the transpositions.
@@ -119,20 +133,20 @@ each a product of $k - 1$ transpositions. Consequently, for $n \ge 2$, every ele
 
 In particular $S_n$ is generated by two elements. Proofs A, B and D below prove parts (i) to (iii) by three different ideas; parts (iv) and (v) are reduced to (iii) and (ii) by Proof C.
 
-<!-- unit: kind=theorem id=grp.permutations.transposition-graph check=none -->
+<!-- unit: kind=theorem id=grp.permutations.transposition-graph check=attacked -->
 **Theorem (which sets of transpositions generate).** Let $n \ge 2$ and let $T$ be a set of transpositions in $S_n$. Let $\Gamma(T)$ be the graph with vertices $1, \dots, n$ and an edge joining $a$ and $b$ for each $(a\,b) \in T$.
 
 1. The subgroup $\langle T \rangle$ is the set of permutations that map each connected component of $\Gamma(T)$ onto itself. Its order is the product of $|C|!$ over the components $C$.
 2. $\langle T \rangle = S_n$ if and only if $\Gamma(T)$ is connected.
 3. A set of transpositions that generates $S_n$ has at least $n - 1$ elements.
 
-<!-- unit: kind=theorem id=grp.permutations.transposition-and-n-cycle check=none -->
+<!-- unit: kind=theorem id=grp.permutations.transposition-and-n-cycle check=attacked -->
 **Theorem (a transposition and an $n$-cycle).** Let $n \ge 2$ and $1 \le a < b \le n$.
 
 1. $\langle (a\,b), \rho \rangle = S_n$ if and only if $\gcd(b - a, n) = 1$.
 2. If $p$ is prime, any transposition and any $p$-cycle in $S_p$ generate $S_p$.
 
-<!-- unit: kind=theorem id=grp.permutations.transposition-merges-or-splits check=none -->
+<!-- unit: kind=theorem id=grp.permutations.transposition-merges-or-splits check=attacked -->
 **Theorem (a transposition merges or splits cycles).** Let $\sigma \in S_n$ and $a \ne b$. If $a$ and $b$ lie in the same cycle of $\sigma$, then $\sigma\,(a\,b)$ and $(a\,b)\,\sigma$ each have exactly one cycle more than $\sigma$. If they lie in different cycles, each has exactly one cycle fewer. Explicitly, with $r, s \ge 0$ and all the points named distinct,
 
 $$(a\,x_1\,\cdots\,x_r\,b\,y_1\,\cdots\,y_s)\,(a\,b) = (a\,y_1\,\cdots\,y_s)\,(b\,x_1\,\cdots\,x_r),$$
@@ -141,15 +155,15 @@ $$(a\,x_1\,\cdots\,x_r)\,(b\,y_1\,\cdots\,y_s)\,(a\,b) = (a\,y_1\,\cdots\,y_s\,b
 
 where a cycle with one entry, such as $(a)$ when $s = 0$, stands for a fixed point.
 
-<!-- unit: kind=theorem id=grp.permutations.minimal-transposition-length check=none -->
+<!-- unit: kind=theorem id=grp.permutations.minimal-transposition-length check=attacked -->
 **Theorem (the least number of transpositions).** Let $n \ge 1$ and $\sigma \in S_n$. The least $m$ such that $\sigma$ is a product of $m$ transpositions is $n - c(\sigma)$, where the identity counts as the product of $0$ transpositions. In particular the permutations that need $n - 1$ transpositions, the most, are exactly the $n$-cycles.
 
-<!-- unit: kind=theorem id=grp.permutations.adjacent-length-is-inversions check=none -->
+<!-- unit: kind=theorem id=grp.permutations.adjacent-length-is-inversions check=attacked -->
 **Theorem (the least number of adjacent transpositions).** Let $\sigma \in S_n$, and call a pair of positions $i < j$ an **inversion** of $\sigma$ if $\sigma(i) > \sigma(j)$; let $\mathrm{inv}(\sigma)$ be the number of inversions. (The next lesson records this as [[grp.permutations.inversions]].) The least $m$ such that $\sigma$ is a product of $m$ adjacent transpositions is $\mathrm{inv}(\sigma)$. The largest value, $n(n-1)/2$, is taken only by the permutation with row $n\ \,n{-}1\ \cdots\ 1$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.permutations.cycle-as-transpositions.proof-follow-each-point of=grp.permutations.cycle-as-transpositions check=none -->
+<!-- unit: kind=proof id=grp.permutations.cycle-as-transpositions.proof-follow-each-point of=grp.permutations.cycle-as-transpositions check=attacked -->
 **Proof that a cycle is a product of transpositions: follow each point.**
 
 *Idea.* Two permutations are equal when they agree at every point, and in a product of transpositions a point can be followed through the factors from right to left.
@@ -158,12 +172,12 @@ where a cycle with one entry, such as $(a)$ when $s = 0$, stands for a fixed poi
 
 *The second formula.* Let $\pi' = (a_1\,a_2)(a_2\,a_3)\cdots(a_{k-1}\,a_k)$; the factor $(a_{k-1}\,a_k)$ acts first. For $1 \le i \le k-1$, the factors to the right of $(a_i\,a_{i+1})$ do not involve $a_i$, that factor sends $a_i$ to $a_{i+1}$, and the factors to its left do not involve $a_{i+1}$; so $\pi'(a_i) = a_{i+1}$. The point $a_k$ is moved by $(a_{k-1}\,a_k)$ to $a_{k-1}$, then by $(a_{k-2}\,a_{k-1})$ to $a_{k-2}$, and so on down to $a_1$; so $\pi'(a_k) = a_1$. Other points are fixed by every factor.
 
-*The consequence.* Let $n \ge 2$ and $\sigma \in S_n$. If $\sigma = e$, then $\sigma = (1\,2)(1\,2)$. Otherwise write $\sigma$ as the product of its disjoint cycles of length at least $2$ ([[grp.permutations.cycle-decomposition]]), with lengths $k_1, \dots, k_r$, and replace each cycle by $k_j - 1$ transpositions as above. Every point of $\lbrace 1, \dots, n \rbrace$ lies in exactly one cycle of $\sigma$, fixed points included, so the lengths of all $c(\sigma)$ cycles add up to $n$, and $\sum_j (k_j - 1)$, a sum to which each fixed point would contribute $1 - 1 = 0$, equals $n - c(\sigma)$. $\blacksquare$
+*The consequence.* Let $n \ge 2$ and $\sigma \in S_n$. If $\sigma = e$, then $\sigma$ is the empty product, of $0$ transpositions, and $0 = n - n = n - c(e)$; it is also $(1\,2)(1\,2)$. Otherwise write $\sigma$ as the product of its disjoint cycles of length at least $2$ ([[grp.permutations.cycle-decomposition]]), with lengths $k_1, \dots, k_r$, and replace each cycle by $k_j - 1$ transpositions as above. Every point of $\lbrace 1, \dots, n \rbrace$ lies in exactly one cycle of $\sigma$, fixed points included, so the lengths of all $c(\sigma)$ cycles add up to $n$, and $\sum_j (k_j - 1)$, a sum to which each fixed point would contribute $1 - 1 = 0$, equals $n - c(\sigma)$. $\blacksquare$
 
 *Uses.* [[grp.permutations.cycle]], [[grp.permutations.cycle-decomposition]].
 *Packaging.* Direct: a check at every point.
 
-<!-- unit: kind=proof id=grp.permutations.cycle-as-transpositions.proof-peel-off-the-last-point of=grp.permutations.cycle-as-transpositions check=none -->
+<!-- unit: kind=proof id=grp.permutations.cycle-as-transpositions.proof-peel-off-the-last-point of=grp.permutations.cycle-as-transpositions check=attacked -->
 **Proof of the first formula by peeling off one point.**
 
 *Idea.* A $k$-cycle is a $(k-1)$-cycle followed by one transposition that inserts the missing point.
@@ -177,18 +191,18 @@ Now induct on $k$. For $k = 2$ the formula reads $(a_1\,a_2) = (a_1\,a_2)$. If i
 
 The two proofs share one idea, following points through a product; the second only packages the check as an induction, and its one-step identity is the form in which the formula is used when a cycle has to be lengthened or shortened by one point.
 
-<!-- unit: kind=proof id=grp.permutations.generators-of-sn.proof-split-each-cycle of=grp.permutations.generators-of-sn check=none -->
+<!-- unit: kind=proof id=grp.permutations.generators-of-sn.proof-split-each-cycle of=grp.permutations.generators-of-sn check=attacked -->
 **Proof A of parts (i) to (iii): split each cycle, then trade transpositions for others by conjugation.**
 
 *Idea.* Every permutation is a product of cycles and every cycle is a product of transpositions. A smaller set then generates as soon as every transposition can be built from it, and conjugation builds new transpositions out of old ones.
 
 *Part (i).* By [[grp.permutations.cycle-as-transpositions]], every element of $S_n$ is a product of transpositions, so it lies in the subgroup they generate ([[grp.foundations.generated-subgroup]]).
 
-*Part (ii).* Let $H = \langle (1\,2), (1\,3), \dots, (1\,n) \rangle$. Take a transposition $(a\,b)$. If $1 \in \lbrace a, b \rbrace$ it is one of the generators. Otherwise $a$, $b$ and $1$ are distinct, and since $(1\,a)$ is its own inverse, [[grp.permutations.conjugation-relabels]] gives
+*Part (ii).* Let $H = \langle (1\,2), (1\,3), \dots, (1\,n) \rangle$. Take a transposition $(a\,b)$. If $1 \in \lbrace a, b \rbrace$ it is one of the generators. Otherwise $a$, $b$ and $1$ are distinct. Let $g = (1\,a)$. Since $g$ is its own inverse, [[grp.permutations.conjugation-relabels]] gives
 
-$$(1\,a)(1\,b)(1\,a) = \big((1\,a)(1)\;\ (1\,a)(b)\big) = (a\,b),$$
+$$(1\,a)(1\,b)(1\,a) = g\,(1\,b)\,g^{-1} = \big(g(1)\;\ g(b)\big) = (a\,b),$$
 
-because $(1\,a)$ sends $1$ to $a$ and fixes $b$. This is a product of elements of $H$, so $(a\,b) \in H$. Thus $H$ contains every transposition, and by part (i), $H = S_n$.
+because $g$ sends $1$ to $a$ and fixes $b$. This is a product of elements of $H$, so $(a\,b) \in H$. Thus $H$ contains every transposition, and by part (i), $H = S_n$.
 
 *Part (iii).* Let $K = \langle s_1, \dots, s_{n-1} \rangle$. We show $(1\,k) \in K$ for $2 \le k \le n$ by induction on $k$. For $k = 2$, $(1\,2) = s_1$. If $(1\,k) \in K$ and $k \le n - 1$, then $s_k = (k\;\,k{+}1)$ fixes $1$, because $k \ge 2$, and sends $k$ to $k+1$, so relabelling gives
 
@@ -199,14 +213,14 @@ a product of elements of $K$. So $K$ contains the whole set (ii), hence the subg
 *Uses.* [[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]), [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].
 *Packaging.* Direct for (i) and (ii); induction on $k$ for (iii). Each part reaches the set before it.
 
-<!-- unit: kind=proof id=grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps of=grp.permutations.generators-of-sn check=none -->
+<!-- unit: kind=proof id=grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps of=grp.permutations.generators-of-sn check=attacked -->
 **Proof B of parts (i) to (iii): sort the row.**
 
 *Idea.* Multiplying on the right by $s_i$ swaps two neighbouring entries of the row. Swaps that carry the largest entry to the last place leave a permutation of the first $n - 1$ points, and induction finishes the sorting.
 
 Right multiplication by $s_i$ swaps the entries in positions $i$ and $i+1$ of the row of $\pi$: $(\pi s_i)(i) = \pi(i+1)$, $(\pi s_i)(i+1) = \pi(i)$, and $(\pi s_i)(j) = \pi(j)$ for every other $j$.
 
-*Part (iii).* We prove by induction on $n \ge 1$ that for every $\sigma \in S_n$ there are adjacent transpositions $t_1, \dots, t_m$ (with $m = 0$ allowed) such that $\sigma t_1 t_2 \cdots t_m = e$. For $n = 1$ the only permutation is $e$; take $m = 0$. Let $n \ge 2$ and $\sigma \in S_n$, and let $p$ be the position of the entry $n$ in the row of $\sigma$, that is $\sigma(p) = n$. If $p < n$, multiply on the right by $s_p, s_{p+1}, \dots, s_{n-1}$ in turn: each swap moves the entry $n$ one place to the right, so $\tau = \sigma s_p s_{p+1} \cdots s_{n-1}$ has $\tau(n) = n$. If $p = n$, let $\tau = \sigma$. Now $\tau$ fixes $n$, so it maps $\lbrace 1, \dots, n-1 \rbrace$ onto itself, and its restriction there is a permutation of $n - 1$ points. By the induction hypothesis that restriction is sorted by adjacent transpositions of $S_{n-1}$; the matching elements $s_1, \dots, s_{n-2}$ of $S_n$ fix $n$ and act on the first $n - 1$ points in the same way, so the same sequence of them sends $\tau$ to $e$. Putting the two stages together, $\sigma t_1 \cdots t_m = e$ for adjacent transpositions $t_1, \dots, t_m$. Since each $t_j$ is its own inverse, multiplying on the right by $t_m, \dots, t_1$ in turn gives $\sigma = t_m t_{m-1} \cdots t_1$, a product of adjacent transpositions. So $s_1, \dots, s_{n-1}$ generate $S_n$.
+*Part (iii).* We prove by induction on $n \ge 1$ that for every $\sigma \in S_n$ there are adjacent transpositions $t_1, \dots, t_m$ (with $m = 0$ allowed) such that $\sigma t_1 t_2 \cdots t_m = e$. For $n = 1$ the only permutation is $e$; take $m = 0$. Let $n \ge 2$ and $\sigma \in S_n$, and let $p$ be the position of the entry $n$ in the row of $\sigma$, that is $\sigma(p) = n$. If $p < n$, multiply on the right by $s_p, s_{p+1}, \dots, s_{n-1}$ in turn: each swap moves the entry $n$ one place to the right, so $\tau = \sigma s_p s_{p+1} \cdots s_{n-1}$ has $\tau(n) = n$. If $p = n$, let $\tau = \sigma$. Now $\tau$ fixes $n$, so it maps $\lbrace 1, \dots, n-1 \rbrace$ onto itself, and its restriction there is a permutation of $n - 1$ points. By the induction hypothesis that restriction is sorted by adjacent transpositions of $S_{n-1}$; the matching elements $s_1, \dots, s_{n-2}$ of $S_n$ fix $n$ and act on the first $n - 1$ points in the same way, so after the same sequence of right multiplications by them the result agrees with $e$ on $\lbrace 1, \dots, n-1 \rbrace$ and fixes $n$, that is, it is $e$. Putting the two stages together, $\sigma t_1 \cdots t_m = e$ for adjacent transpositions $t_1, \dots, t_m$. Since each $t_j$ is its own inverse, multiplying on the right by $t_m, \dots, t_1$ in turn gives $\sigma = t_m t_{m-1} \cdots t_1$, a product of adjacent transpositions. So $s_1, \dots, s_{n-1}$ generate $S_n$.
 
 *Part (i).* The set of all transpositions contains the adjacent ones, so the subgroup it generates contains $\langle s_1, \dots, s_{n-1} \rangle = S_n$.
 
@@ -215,12 +229,12 @@ Right multiplication by $s_i$ swaps the entries in positions $i$ and $i+1$ of th
 *Uses.* [[grp.foundations.generated-subgroup]]; for part (ii) also [[grp.permutations.conjugation-relabels]]. Not the cycle decomposition.
 *Packaging.* Induction on $n$, by an explicit procedure.
 
-<!-- unit: kind=proof id=grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser of=grp.permutations.generators-of-sn check=none -->
+<!-- unit: kind=proof id=grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser of=grp.permutations.generators-of-sn check=attacked -->
 **Proof D of parts (i) to (iii): the stabiliser of a point and one element in each coset.**
 
 *Idea.* A subgroup that contains all the permutations fixing $n$, and also, for each point $j$, one permutation sending $n$ to $j$, contains every left coset of the stabiliser of $n$, so it is everything. The stabiliser is handled by induction on $n$.
 
-*Part (ii).* Induct on $n \ge 2$. For $n = 2$, $S_2 = \lbrace e, (1\,2) \rbrace$ and $(1\,2)$ generates it. Let $n \ge 3$, let $H = \langle (1\,2), \dots, (1\,n) \rangle$ and let $K = \lbrace \tau \in S_n : \tau(n) = n \rbrace$, a subgroup of $S_n$. Restricting an element of $K$ to $\lbrace 1, \dots, n-1 \rbrace$ gives a bijection from $K$ onto the permutations of $n - 1$ points that respects products, and it sends $(1\,i)$, for $i \le n-1$, to the transposition $(1\,i)$ of $S_{n-1}$. By the induction hypothesis these generate $S_{n-1}$, so $(1\,2), \dots, (1\;\,n{-}1)$ generate $K$, and $K \subseteq H$.
+*Part (ii).* Induct on $n \ge 2$. For $n = 2$, $S_2 = \lbrace e, (1\,2) \rbrace$ and $(1\,2)$ generates it. Let $n \ge 3$, let $H = \langle (1\,2), \dots, (1\,n) \rangle$ and let $K = \lbrace \tau \in S_n : \tau(n) = n \rbrace$, a subgroup of $S_n$. Restricting an element of $K$ to $\lbrace 1, \dots, n-1 \rbrace$ gives a bijection from $K$ onto the permutations of $n - 1$ points that respects products, and it sends $(1\,i)$, for $i \le n-1$, to the transposition $(1\,i)$ of $S_{n-1}$. By the induction hypothesis these generate $S_{n-1}$. So for $\tau \in K$ the restriction of $\tau$ is a product of transpositions $(1\,i)$ of $S_{n-1}$, with $i \le n - 1$. The same product of the transpositions $(1\,i)$ of $S_n$ agrees with $\tau$ on $\lbrace 1, \dots, n-1 \rbrace$, because each factor maps that set onto itself and acts there as its namesake in $S_{n-1}$, and it fixes $n$, as $\tau$ does; so it equals $\tau$. Hence $(1\,2), \dots, (1\;\,n{-}1)$ generate $K$, and $K \subseteq H$.
 
 For $\sigma \in S_n$, the left coset $\sigma K$ is the set of permutations $\tau$ with $\tau(n) = \sigma(n)$: indeed $\tau \in \sigma K$ if and only if $\sigma^{-1}\tau \in K$, if and only if $\sigma^{-1}(\tau(n)) = n$, if and only if $\tau(n) = \sigma(n)$. For each point $j$, $H$ contains an element $h_j$ with $h_j(n) = j$: take $h_n = e$, $h_1 = (1\,n)$ and $h_j = (1\,j)(1\,n)$ for $2 \le j \le n - 1$, which sends $n$ to $1$ and then $1$ to $j$. Now let $\sigma \in S_n$ and $j = \sigma(n)$. Then $h_j \in \sigma K$, so $\sigma K = h_j K$, since two left cosets with a common element are equal ([[grp.cosets.coset]]). Every element of $h_j K$ is a product of $h_j \in H$ and an element of $K \subseteq H$, so $h_j K \subseteq H$. Hence $\sigma = \sigma e \in \sigma K \subseteq H$. So $H = S_n$.
 
@@ -229,7 +243,7 @@ For $\sigma \in S_n$, the left coset $\sigma K$ is the set of permutations $\tau
 *Uses.* [[grp.cosets.coset]], [[grp.foundations.generated-subgroup]]; for part (iii) also [[grp.permutations.conjugation-relabels]].
 *Packaging.* Induction on $n$, through the stabiliser of the point $n$.
 
-<!-- unit: kind=proof id=grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators of=grp.permutations.generators-of-sn check=none -->
+<!-- unit: kind=proof id=grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators of=grp.permutations.generators-of-sn check=attacked -->
 **Proof C of parts (iv) and (v): conjugate one transposition around a cycle.**
 
 *Idea.* Conjugating a transposition by a power of a cycle moves both of its points along the cycle. Going once round the cycle produces a whole known generating set.
@@ -245,9 +259,9 @@ These lie in $H$. So $H$ contains $s_1, \dots, s_{n-1}$, and by part (iii), $H =
 *Uses.* [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts (ii) and (iii), by any of Proofs A, B and D.
 *Packaging.* Direct; reach a set already known to generate.
 
-**Comparing the proofs.** Proof A is the shortest and the most reusable: it needs the cycle decomposition, and after that only the relabelling rule, applied once per part. Its pattern, "build each member of a known generating set from the new set", is the one used again for $A_n$ and the $3$-cycles ([[grp.permutations.an-generated-by-3-cycles]]). Proof B does not use cycles at all. It is an algorithm, and it gives more: it writes $\sigma$ as a product of exactly $\mathrm{inv}(\sigma)$ adjacent transpositions if each swap is chosen to fix a pair that is out of order, which is how [[grp.permutations.adjacent-length-is-inversions]] is proved. Row reduction of matrices is the same idea for $GL_n$. Proof D shows something the others hide: a subgroup of $S_n$ that contains the full stabiliser of a point and moves that point everywhere is $S_n$. It uses cosets in place of cycles, and its pattern recurs in the study of $k$-transitive groups ([[grp.permutations.k-transitive-by-stabilisers]]). Parts (iv) and (v) have no proof that avoids conjugation here. With only two generators, products of the generators and their inverses are all there is, and the conjugates of one generator by powers of the other are the products that are easiest to control.
+**Comparing the proofs.** Proof A is the shortest and the most reusable: it needs the cycle decomposition, and after that only the relabelling rule, applied once in each of parts (ii) and (iii). Its pattern, "build each member of a known generating set from the new set", is the one used again for $A_n$ and the $3$-cycles ([[grp.permutations.an-generated-by-3-cycles]]). Proof B does not use cycles at all. It is an algorithm, and it gives more: it writes $\sigma$ as a product of exactly $\mathrm{inv}(\sigma)$ adjacent transpositions if each swap is chosen to fix a pair that is out of order, which is how [[grp.permutations.adjacent-length-is-inversions]] is proved. Row reduction of matrices is the same idea for $GL_n$. Proof D shows something the others hide: a subgroup of $S_n$ that contains the full stabiliser of a point and moves that point everywhere is $S_n$. It uses cosets in place of cycles, and its pattern recurs in the study of $k$-transitive groups ([[grp.permutations.k-transitive-by-stabilisers]]). Parts (iv) and (v) have no proof that avoids conjugation here. With only two generators, products of the generators and their inverses are all there is, and the conjugates of one generator by powers of the other are the products that are easiest to control.
 
-<!-- unit: kind=proof id=grp.permutations.transposition-graph.proof-conjugate-along-a-path of=grp.permutations.transposition-graph check=none -->
+<!-- unit: kind=proof id=grp.permutations.transposition-graph.proof-conjugate-along-a-path of=grp.permutations.transposition-graph check=attacked -->
 **Proof of the criterion for sets of transpositions: conjugate along a path.**
 
 *Idea.* $(b\,c)(a\,b)(b\,c) = (a\,c)$, so two edges with a common end produce the transposition of their far ends, and a path produces the transposition of its two ends. Conversely, every generator, and hence every element of $\langle T \rangle$, maps each component of the graph onto itself.
@@ -271,7 +285,7 @@ An element of $P$ is given by choosing, independently for each component $C$, a 
 *Uses.* [[grp.foundations.generated-subgroup]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-as-transpositions]], [[grp.permutations.cycle-decomposition]].
 *Packaging.* Two inclusions; induction along a path; for part 2 a witness; for part 3 a count of components.
 
-<!-- unit: kind=proof id=grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks of=grp.permutations.transposition-and-n-cycle check=none -->
+<!-- unit: kind=proof id=grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks of=grp.permutations.transposition-and-n-cycle check=attacked -->
 **Proof of the criterion for a transposition and an $n$-cycle: relabel, or find blocks.**
 
 *Idea.* If $\gcd(b - a, n) = 1$, the $(b-a)$-th power of $\rho$ is an $n$-cycle in which $b$ follows $a$; renaming the points along that cycle turns the pair into $(1\,2)$ and $(1\,2\,\cdots\,n)$. If $d = \gcd(b - a, n) > 1$, both generators permute the residue classes modulo $d$, and a subgroup that does so is not all of $S_n$.
@@ -295,7 +309,7 @@ But $(1\,2) \notin Q$. Since $d < n$, the point $1 + d$ lies in $\lbrace 1, \dot
 *Uses.* [[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.generators-of-sn]] part (iv), [[grp.foundations.generated-subgroup]].
 *Packaging.* Two cases on $d$. When $d = 1$: transport a known result along a relabelling. When $d > 1$: an invariant structure that every generator preserves.
 
-<!-- unit: kind=proof id=grp.permutations.transposition-merges-or-splits.proof-cut-or-join-the-cycles of=grp.permutations.transposition-merges-or-splits check=none -->
+<!-- unit: kind=proof id=grp.permutations.transposition-merges-or-splits.proof-cut-or-join-the-cycles of=grp.permutations.transposition-merges-or-splits check=attacked -->
 **Proof that a transposition merges or splits cycles: multiply out.**
 
 *Idea.* Only the cycles through $a$ and $b$ can change. Writing them so that they start at $a$ and at $b$, the product can be read off.
@@ -311,7 +325,7 @@ If they lie in different cycles, write $\gamma = (a\,x_1\,\cdots\,x_r)(b\,y_1\,\
 *Uses.* [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]].
 *Packaging.* Direct; two cases.
 
-<!-- unit: kind=proof id=grp.permutations.minimal-transposition-length.proof-count-cycles-step-by-step of=grp.permutations.minimal-transposition-length check=none -->
+<!-- unit: kind=proof id=grp.permutations.minimal-transposition-length.proof-count-cycles-step-by-step of=grp.permutations.minimal-transposition-length check=attacked -->
 **Proof of the least number of transpositions: count cycles one step at a time.**
 
 *Idea.* The identity has $n$ cycles, and each transposition changes the number of cycles by exactly one. So reaching $c(\sigma)$ cycles takes at least $n - c(\sigma)$ steps, and splitting the cycles of $\sigma$ shows that this many suffice.
@@ -325,7 +339,7 @@ If they lie in different cycles, write $\gamma = (a\,x_1\,\cdots\,x_r)(b\,y_1\,\
 *Uses.* [[grp.permutations.cycle-as-transpositions]], [[grp.permutations.transposition-merges-or-splits]].
 *Packaging.* A lower bound by an invariant that moves by one at each step, matched by a construction.
 
-<!-- unit: kind=proof id=grp.permutations.adjacent-length-is-inversions.proof-each-adjacent-swap-moves-the-inversion-count-by-one of=grp.permutations.adjacent-length-is-inversions check=none -->
+<!-- unit: kind=proof id=grp.permutations.adjacent-length-is-inversions.proof-each-adjacent-swap-moves-the-inversion-count-by-one of=grp.permutations.adjacent-length-is-inversions check=attacked -->
 **Proof of the least number of adjacent transpositions: each swap moves the inversion count by one.**
 
 *Idea.* An adjacent swap changes whether the two swapped entries are in order, and no other pair. A permutation other than $e$ has two neighbouring entries out of order, and swapping them removes one inversion.
@@ -345,7 +359,7 @@ The two length theorems have the same shape: a quantity ($c(\sigma)$ or $\mathrm
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.permutations.eg-generators-splitting-cycles check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-generators-splitting-cycles check=attacked,script -->
 **Splitting cycles into transpositions.**
 
 In $S_7$, the first formula of [[grp.permutations.cycle-as-transpositions]] gives $(1\,5\,3\,6) = (1\,6)(1\,3)(1\,5)$: following $1$ from the right, $(1\,5)$ sends it to $5$ and the other two factors fix $5$; $5$ goes to $1$ and then to $3$; $3$ goes to $1$ and then to $6$; $6$ is fixed until $(1\,6)$ sends it to $1$. The points $2, 4, 7$ are fixed throughout.
@@ -356,12 +370,12 @@ $$\rho = (1\,5)(1\,4)(1\,3)(1\,2) = (1\,2)(2\,3)(3\,4)(4\,5) = (2\,3)(1\,3)(3\,5
 
 The first two are the two formulas of the theorem for the list $1, 2, 3, 4, 5$. The third is the first formula for the same cycle written starting at $3$, as $(3\,4\,5\,1\,2)$, with $(3\,2)$ and $(3\,1)$ written $(2\,3)$ and $(1\,3)$. Four is the least possible, by [[grp.permutations.minimal-transposition-length]]: $5 - c(\rho) = 5 - 1$. The identity of $S_5$ is the product of no transpositions, or of the two transpositions $(1\,2)(1\,2)$.
 
-<!-- unit: kind=example id=grp.permutations.eg-generators-not-unique check=none -->
+<!-- unit: kind=example id=grp.permutations.eg-generators-not-unique check=attacked -->
 **Factorisations are not unique, and their factors do not commute.**
 
 For distinct points $a, b, c$, conjugating $(a\,b)$ by $(b\,c)$ relabels $b$ as $c$: $(b\,c)(a\,b)(b\,c) = (a\,c)$. So the transposition $(a\,c)$ is also a product of three transpositions, none of them equal to it; for instance $(1\,3) = (2\,3)(1\,2)(2\,3)$. Inserting $\tau\tau = e$ for any transposition $\tau$ lengthens any factorisation by two, so every permutation of $S_n$, $n \ge 2$, has infinitely many factorisations into transpositions. The order of the factors matters: $(1\,2)(1\,3) = (1\,3\,2)$ but $(1\,3)(1\,2) = (1\,2\,3)$. Two transpositions commute exactly when they are equal or disjoint, so the factors of a factorisation cannot in general be rearranged.
 
-<!-- unit: kind=example id=grp.permutations.eg-generators-square check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-generators-square check=attacked,script -->
 **$(1\,3)$ and $(1\,2\,3\,4)$ generate the symmetries of a square.**
 
 Place $1, 2, 3, 4$ in order round a square, so the edges join $1$–$2$, $2$–$3$, $3$–$4$ and $4$–$1$. The set of permutations that send edges to edges is a subgroup of $S_4$, because a product of two of them, and the inverse of one, again sends edges to edges. It has at most $8$ elements: the image of $1$ can be chosen in $4$ ways, the image of $2$ must then be one of the $2$ neighbours of the image of $1$, and then the images of $4$ (the other neighbour) and $3$ are forced. Both $\rho = (1\,2\,3\,4)$ (a quarter turn) and $(1\,3)$ (the reflection in the diagonal through $2$ and $4$) send edges to edges, so the group $H$ they generate lies inside this subgroup. In fact $H$ is all of it:
@@ -370,28 +384,28 @@ $$H = \lbrace e,\ \rho,\ \rho^2 = (1\,3)(2\,4),\ \rho^3 = (1\,4\,3\,2),\ (1\,3),
 
 where $(2\,4) = \rho(1\,3)\rho^{-1}$. These $8$ elements are distinct, so $|H| = 8$ and $H \ne S_4$. Here $b - a = 2$ and $\gcd(2, 4) = 2$, as [[grp.permutations.transposition-and-n-cycle]] predicts. The blocks of its proof are $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$, the two diagonals of the square, and every symmetry of the square permutes the diagonals.
 
-<!-- unit: kind=example id=grp.permutations.eg-generators-transposition-and-shorter-cycle check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-generators-transposition-and-shorter-cycle check=attacked,script -->
 **$(1\,2)$ and $(2\,3\,4\,5)$ generate $S_5$.**
 
 Let $\delta = (2\,3\,4\,5)$. It fixes $1$, so conjugating $(1\,2)$ by its powers moves only the second point: $\delta(1\,2)\delta^{-1} = (1\,3)$, $\delta^2(1\,2)\delta^{-2} = (1\,4)$ and $\delta^3(1\,2)\delta^{-3} = (1\,5)$. So $\langle (1\,2), \delta \rangle$ contains $(1\,2), (1\,3), (1\,4), (1\,5)$, which generate $S_5$ by part (ii) of [[grp.permutations.generators-of-sn]]. This is part (v) with $n = 5$ and $k = 2$.
 
-<!-- unit: kind=example id=grp.permutations.eg-generators-six-cycle check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-generators-six-cycle check=attacked,script -->
 **One $6$-cycle with three transpositions.**
 
 Let $\rho = (1\,2\,3\,4\,5\,6)$ in $S_6$.
 
 - With $(1\,2)$: $\langle (1\,2), \rho \rangle = S_6$, of order $720$, by part (iv) of [[grp.permutations.generators-of-sn]].
 - With $(1\,3)$: $\gcd(2, 6) = 2$, and the group $H$ generated preserves the partition into odd points and even points. Conjugating $(1\,3)$ by $\rho^2$ and by $\rho^4$ gives $(3\,5)$ and $(5\,1)$, and conjugating these three by $\rho$ gives $(2\,4)$, $(4\,6)$ and $(6\,2)$. So $H$ contains every permutation of the odd points combined with any permutation of the even points: $3! \cdot 3! = 36$ elements, forming a subgroup $B$ that does not contain $\rho$. The permutations that preserve the partition form a subgroup of order $3! \cdot 3! \cdot 2 = 72$: choose whether to keep the two sets or swap them, then a bijection on each side. $H$ lies between $B$ and that subgroup and is larger than $B$, so by Lagrange's theorem ([[grp.cosets.lagrange]]) its order is a multiple of $36$ that divides $72$ and exceeds $36$: $|H| = 72$.
-- With $(1\,4)$: $\gcd(3, 6) = 3$, and the blocks are $\lbrace 1, 4 \rbrace$, $\lbrace 2, 5 \rbrace$, $\lbrace 3, 6 \rbrace$. Conjugation by $\rho$ cycles $(1\,4) \mapsto (2\,5) \mapsto (3\,6) \mapsto (1\,4)$, so these three disjoint transpositions generate a subgroup $K$ of order $8$ that $\rho$ normalises. Then $K\langle\rho\rangle$ is a subgroup ([[grp.cosets.product-is-subgroup]]) containing both generators and contained in $H$, so it is $H$. Since $\rho^3 = (1\,4)(2\,5)(3\,6) \in K$ and no smaller power of $\rho$ lies in $K$, the intersection $K \cap \langle\rho\rangle$ has order $2$, and $|H| = 8 \cdot 6 / 2 = 24$ ([[grp.cosets.product-formula]]).
+- With $(1\,4)$: $\gcd(3, 6) = 3$, and the blocks are $\lbrace 1, 4 \rbrace$, $\lbrace 2, 5 \rbrace$, $\lbrace 3, 6 \rbrace$. Conjugation by $\rho$ cycles $(1\,4) \mapsto (2\,5) \mapsto (3\,6) \mapsto (1\,4)$, so these three disjoint transpositions generate a subgroup $K$ that $\rho$ normalises. They commute and have order $2$, so $K$ consists of the products of the $2^3$ subsets of them, which are distinct because the supports are disjoint: $|K| = 8$, and every element of $K$ has order at most $2$. Then $K\langle\rho\rangle$ is a subgroup ([[grp.cosets.product-is-subgroup]]) containing both generators and contained in $H$, so it is $H$. The powers of $\rho$ of order at most $2$ are $e$ and $\rho^3 = (1\,4)(2\,5)(3\,6)$, since $\rho$ has order $6$, and $\rho^3 \in K$; so the intersection $K \cap \langle\rho\rangle$ is $\lbrace e, \rho^3 \rbrace$, of order $2$, and $|H| = 8 \cdot 6 / 2 = 24$ ([[grp.cosets.product-formula]]).
 
 The three orders are $720$, $72$ and $24$. Exercise 15 continues the example.
 
-<!-- unit: kind=example id=grp.permutations.eg-generators-redundant-set check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-generators-redundant-set check=attacked,script -->
 **Non-example: a generating set with more than it needs, and minimal generating sets of different sizes.**
 
 The three transpositions of $S_3$ generate $S_3$, but they are not a minimal generating set: any two of them already generate, since the graph with two of the three possible edges on three points is connected ([[grp.permutations.transposition-graph]]). In $S_4$ the set $\lbrace s_1, s_2, s_3 \rbrace$ generates, and no element can be dropped: removing $s_i$ leaves a graph without the edge $i$–$(i{+}1)$, which is disconnected. But $\lbrace (1\,2), (1\,2\,3\,4) \rbrace$ also generates $S_4$ and has only two elements. So a generating set from which nothing can be removed need not have the least possible size. Bases of vector spaces behave differently, since all of them have the same size; there is no such invariant for generating sets of $S_n$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-any-transposition-with-an-n-cycle check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-any-transposition-with-an-n-cycle check=attacked,script -->
 **False: "any transposition together with any $n$-cycle generates $S_n$."**
 
 *Why it is tempting.* $(1\,2)$ and $(1\,2\,\cdots\,n)$ generate, and relabelling the points seems to turn any transposition and any $n$-cycle into that pair.
@@ -400,7 +414,7 @@ The three transpositions of $S_3$ generate $S_3$, but they are not a minimal gen
 
 *Where the argument fails.* A relabelling $f$ that turns the $n$-cycle into $(1\,2\,\cdots\,n)$ is forced up to a rotation, and it keeps the number of steps from $a$ to $b$ along the cycle. In $(1\,2\,3\,4)$ the points $1$ and $3$ are two steps apart, and no relabelling makes them neighbours while keeping the cycle. Only when that number of steps is coprime to $n$ can one pass to a power of the cycle in which they are neighbours.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-any-n-minus-one-transpositions check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-any-n-minus-one-transpositions check=attacked,script -->
 **False: "any $n - 1$ distinct transpositions generate $S_n$."**
 
 *Why it is tempting.* $n - 1$ is the least possible number ([[grp.permutations.transposition-graph]], part 3), and all the standard sets of transpositions, (ii) and (iii), have exactly $n - 1$ elements.
@@ -409,7 +423,7 @@ The three transpositions of $S_3$ generate $S_3$, but they are not a minimal gen
 
 *Where the argument fails.* Generating depends on the graph being connected, not on the number of edges. $n - 1$ edges are needed for connectedness, but they suffice only when they form no cycle; here three edges close a triangle and leave the point $4$ alone.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-number-of-transpositions-is-determined check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-number-of-transpositions-is-determined check=attacked,script -->
 **False: "the number of transpositions in a factorisation of $\sigma$ is determined by $\sigma$."**
 
 *Why it is tempting.* The cycle decomposition is unique, and splitting each cycle gives a definite count, $n - c(\sigma)$.
@@ -418,12 +432,12 @@ The three transpositions of $S_3$ generate $S_3$, but they are not a minimal gen
 
 *Where the argument fails.* The count $n - c(\sigma)$ is the least number of factors ([[grp.permutations.minimal-transposition-length]]), not the only one. Factorisations can be lengthened, for example by inserting $\tau\tau = e$. Only the parity of the number of factors is determined. That is the theorem of the next lesson ([[grp.permutations.sign]]), and it needs an argument this lesson does not give.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-two-involutions-generate-sn check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-two-involutions-generate-sn check=attacked,script -->
 **False: "$S_n$ is generated by two elements of order $2$."**
 
 *Why it is tempting.* $S_n$ is generated by two elements (part (iv)), and by elements of order $2$ (part (i)); and $S_3$ is generated by $(1\,2)$ and $(2\,3)$.
 
-*Witness.* $S_4$. Two elements $x, y$ of order $2$ generate a group in which $r = xy$ has index at most $2$: $x r x^{-1} = y x = r^{-1}$, so every element is $r^i$ or $r^i x$. Its order is therefore at most $2|r| \le 2 \cdot 4 = 8$, since elements of $S_4$ have order at most $4$, and $8 < 24$. The script confirms that the largest group two involutions of $S_4$ generate has order $8$. $S_3$ is generated by two transpositions, so $n = 4$ is the smallest case. Exercise 16 settles every $n \ge 4$.
+*Witness.* $S_4$. Two elements $x, y$ of order $2$ generate a group in which, with $r = xy$, the subgroup $\langle r \rangle$ has index at most $2$: $x r x^{-1} = y x = r^{-1}$, so every element is $r^i$ or $r^i x$. Its order is therefore at most $2|r| \le 2 \cdot 4 = 8$, since elements of $S_4$ have order at most $4$ (the order is the least common multiple of the cycle lengths, [[grp.permutations.order-from-cycle-type]], and the cycle types of $S_4$ give $1$, $2$, $3$ or $4$), and $8 < 24$. The script confirms that the largest group two involutions of $S_4$ generate has order $8$. $S_3$ is generated by two transpositions, so $n = 4$ is the smallest case. Exercise 16 settles every $n \ge 4$.
 
 *Where the argument fails.* Two generators suffice, but not two of order $2$: two involutions generate a dihedral group ([[grp.zoo.dn]]), and $S_n$ is not dihedral once $n \ge 4$.
 
@@ -431,7 +445,7 @@ For the false statement that a transitive group containing a transposition must 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $\sigma = (1\,4\,2\,6)(3\,5) \in S_6$.
 
 (a) Write $\sigma$ as a product of transpositions.
@@ -455,7 +469,7 @@ $$\sigma = (1\,6)(1\,2)(1\,4)(1\,3)(1\,5)(1\,3).$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.02 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.02 form=compute marking=rule level=1 check=attacked -->
 **Exercise 2.** Let $n \ge 3$ and $2 \le k \le n$. Compute the product $(2\,3\,\cdots\,n)\,(1\,k)\,(n\;\,n{-}1\;\cdots\;2)$ in $S_n$, as a product of disjoint cycles. Check your answer for $n = 4$, $k = 4$ by following each point.
 
 <details>
@@ -471,7 +485,7 @@ Check with $n = 4$, $k = 4$: the product is $(2\,3\,4)(1\,4)(4\,3\,2)$. Applying
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.03 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.03 form=compute marking=rule level=1 check=attacked -->
 **Exercise 3.** For each $n \ge 1$, find the least number of elements in a set that generates $S_n$.
 
 <details>
@@ -487,7 +501,7 @@ $S_1$ is the trivial group, which the empty set generates. $S_2 = \lbrace e, (1\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $\sigma \in S_5$ have row $4\ 3\ 1\ 5\ 2$.
 
 (a) List the inversions of $\sigma$, as pairs of entries.
@@ -516,10 +530,10 @@ So $\sigma s_1 s_2 s_1 s_4 s_3 s_2 = e$, and reversing the order, $\sigma = s_2\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.05 form=prove marking=judged level=2 check=none -->
-**Exercise 5.** In $S_n$, with $s_i = (i\;\,i{+}1)$:
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.05 form=prove marking=judged level=2 check=attacked -->
+**Exercise 5.** In $S_n$, with $s_i = (i\;\,i{+}1)$ for $1 \le i \le n - 1$:
 
-(a) Prove that $s_i^2 = e$, that $s_i s_j = s_j s_i$ when $|i - j| \ge 2$, and that $s_i s_{i+1} s_i = s_{i+1} s_i s_{i+1}$. What is the order of $s_i s_{i+1}$?
+(a) Prove that $s_i^2 = e$ for $1 \le i \le n - 1$, that $s_i s_j = s_j s_i$ for $1 \le i, j \le n - 1$ with $|i - j| \ge 2$, and that $s_i s_{i+1} s_i = s_{i+1} s_i s_{i+1}$ for $1 \le i \le n - 2$. What is the order of $s_i s_{i+1}$, for $1 \le i \le n - 2$?
 (b) For $1 \le i < j \le n$, prove that $(i\,j) = s_i s_{i+1} \cdots s_{j-2}\, s_{j-1}\, s_{j-2} \cdots s_{i+1} s_i$, a product of $2(j - i) - 1$ adjacent transpositions, and that no product of fewer adjacent transpositions equals $(i\,j)$.
 
 <details>
@@ -537,7 +551,7 @@ So $\sigma s_1 s_2 s_1 s_4 s_3 s_2 = e$, and reversing the order, $\sigma = s_2\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find the order of the subgroup generated by each pair.
 
 (a) $(1\,2\,3\,4)$ and $(1\,2)$ in $S_4$.
@@ -554,7 +568,7 @@ So $\sigma s_1 s_2 s_1 s_4 s_3 s_2 = e$, and reversing the order, $\sigma = s_2\
 
 (a) This is $(1\,2)$ with $(1\,2\,3\,4)$, which generate $S_4$ by part (iv) of [[grp.permutations.generators-of-sn]].
 
-(b) Place $1, 2, 3, 4$ round a square. As in [[grp.permutations.eg-generators-square]], the permutations sending edges to edges form a subgroup of order at most $8$. The quarter turn $(1\,2\,3\,4)$ sends edges to edges, and so does $(1\,2)(3\,4)$: it sends the edges $1$–$2$, $2$–$3$, $3$–$4$, $4$–$1$ to $2$–$1$, $1$–$4$, $4$–$3$, $3$–$2$. So the group generated has order at most $8$. It contains the four powers of $(1\,2\,3\,4)$ and also $(1\,2)(3\,4)$, which is not a power; so its order exceeds $4$ and, by Lagrange's theorem inside the group of order $8$, equals $8$.
+(b) Place $1, 2, 3, 4$ round a square. As in [[grp.permutations.eg-generators-square]], the permutations sending edges to edges form a subgroup of order at most $8$. The quarter turn $(1\,2\,3\,4)$ sends edges to edges, and so does $(1\,2)(3\,4)$: it sends the edges $1$–$2$, $2$–$3$, $3$–$4$, $4$–$1$ to $2$–$1$, $1$–$4$, $4$–$3$, $3$–$2$. So the group generated has order at most $8$. It contains the four powers of $(1\,2\,3\,4)$ and also $(1\,2)(3\,4)$, which is not a power; so its order exceeds $4$. It contains the subgroup of order $4$ generated by $(1\,2\,3\,4)$, so by Lagrange's theorem ([[grp.cosets.lagrange]]) its order is a multiple of $4$; a multiple of $4$ that exceeds $4$ and is at most $8$ is $8$.
 
 (c) Conjugating $(1\,4)$ by $(1\,2\,3)$ and by its square gives $(2\,4)$ and $(3\,4)$. The graph with edges $1$–$4$, $2$–$4$, $3$–$4$ is connected, so these three transpositions generate $S_4$ ([[grp.permutations.transposition-graph]]).
 
@@ -570,7 +584,7 @@ So $\sigma s_1 s_2 s_1 s_4 s_3 s_2 = e$, and reversing the order, $\sigma = s_2\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** How many sets of $n - 1$ transpositions generate $S_n$, for $n = 3$ and for $n = 4$?
 
 <details>
@@ -582,7 +596,7 @@ By [[grp.permutations.transposition-graph]], a set of transpositions generates e
 
 For $n = 3$ there are $3$ transpositions, and $3$ ways to choose $2$ of them. Any two share a point, so the graph is a path through all three points; all $3$ sets generate.
 
-For $n = 4$ there are $6$ transpositions and $\binom{6}{3} = 20$ sets of $3$. Count the ones whose graph is disconnected. If the graph is disconnected, its components split the $4$ points into at least two parts, and every edge lies inside one part. Parts of sizes $2, 2$ allow at most $2$ edges, and parts of sizes $2, 1, 1$ at most $1$; only sizes $3, 1$ allow $3$ edges, and then the three edges are all three pairs from the part of size $3$, a triangle. There are $4$ such sets, one for each choice of the isolated point. So $20 - 4 = 16$ sets generate.
+For $n = 4$ there are $6$ transpositions and $\binom{6}{3} = 20$ sets of $3$. Count the ones whose graph is disconnected. If the graph is disconnected, its components split the $4$ points into at least two parts, and every edge lies inside one part. Parts of sizes $2, 2$ allow at most $2$ edges, parts of sizes $2, 1, 1$ at most $1$, and parts of sizes $1, 1, 1, 1$ none; only sizes $3, 1$ allow $3$ edges, and then the three edges are all three pairs from the part of size $3$, a triangle. There are $4$ such sets, one for each choice of the isolated point. So $20 - 4 = 16$ sets generate.
 
 **Techniques.** None from the registry. The count subtracts the bad cases from all cases, after the graph criterion has turned the group question into a question about graphs.
 
@@ -590,7 +604,7 @@ For $n = 4$ there are $6$ transpositions and $\binom{6}{3} = 20$ sets of $3$. Co
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.08 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.08 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 8.** True or false? Give a reason or a witness for each.
 
 (a) $(1\,2\,3)$ and $(1\,2)$ generate $S_3$.
@@ -620,7 +634,7 @@ For $n = 4$ there are $6$ transpositions and $\binom{6}{3} = 20$ sets of $3$. Co
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.09 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.09 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 9.** For each $m \in \lbrace 1, 2, 3, 4, 5, 6 \rbrace$, find an element $\sigma \in S_5$ of order $m$ such that $(1\,2)$ and $\sigma$ generate $S_5$, or show that none exists.
 
 <details>
@@ -630,7 +644,7 @@ For $n = 4$ there are $6$ transpositions and $\binom{6}{3} = 20$ sets of $3$. Co
 
 $m = 1$: then $\sigma = e$, and $(1\,2)$ alone generates a group of order $2$.
 
-$m = 2$: let $x = (1\,2)$ and $y = \sigma$, both of order $2$, and $r = xy$. Then $x r x^{-1} = x x y x = y x = r^{-1}$, so every product of $x$ and $y$ can be rewritten as $r^i$ or $r^i x$, and the group they generate has at most $2|r|$ elements. The order of an element of $S_5$ is the least common multiple of its cycle lengths, and the cycle types of $S_5$ give at most $6$ (for type $3, 2$). So the group has at most $12$ elements, fewer than $120$.
+$m = 2$: let $x = (1\,2)$ and $y = \sigma$, both of order $2$, and $r = xy$. Then $x r x^{-1} = x x y x = y x = r^{-1}$, so every product of $x$ and $y$ can be rewritten as $r^i$ or $r^i x$, and the group they generate has at most $2|r|$ elements. The order of an element of $S_5$ is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]), and the cycle types of $S_5$ give at most $6$ (for type $3, 2$). So the group has at most $12$ elements, fewer than $120$.
 
 $m = 3$: an element of order $3$ in $S_5$ has all cycle lengths dividing $3$ and at least one equal to $3$; two $3$-cycles would need $6$ points, so $\sigma$ is a single $3$-cycle. If $\sigma$ moves neither $1$ nor $2$, it commutes with $(1\,2)$, and the group they generate is abelian, so it is not $S_5$. Otherwise the two supports together contain at most $2 + 3 - 1 = 4$ points, so some point is fixed by both generators and therefore by every element of the group they generate; again not $S_5$.
 
@@ -646,13 +660,13 @@ $m = 6$: let $\sigma = (1\,3)(2\,4\,5)$. Its powers include $\sigma^3 = (1\,3)$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.10 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.10 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 10.** The lines below, put in the right order, prove that $(1\,2)$ and $\rho = (1\,2\,\cdots\,n)$ generate $S_n$ for $n \ge 2$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** Let $H$ be the subgroup generated by $(1\,2)$ and $\rho$.
-- **B.** For $0 \le j \le n - 2$, the power $\rho^j$ sends $1$ to $1 + j$ and $2$ to $2 + j$.
+- **B.** $H$ contains every power $\rho^j$, and for $0 \le j \le n - 2$ the power $\rho^j$ sends $1$ to $1 + j$ and $2$ to $2 + j$.
 - **C.** So, for those $j$, $\rho^j (1\,2) \rho^{-j} = (1{+}j\;\;2{+}j)$.
-- **D.** Each element $\rho^j (1\,2) \rho^{-j}$ is a product of generators of $H$ and their inverses, so it lies in $H$.
+- **D.** The transpositions $(1{+}j\;\;2{+}j)$ just found are products of the elements $\rho^j$, $(1\,2)$ and $\rho^{-j}$ of $H$, so they lie in $H$.
 - **E.** Hence $H$ contains $s_1, s_2, \dots, s_{n-1}$.
 - **F.** The adjacent transpositions generate $S_n$, so $S_n \subseteq H$, and $H = S_n$.
 - **X.** Since $\rho$ has order $n$ and $(1\,2)$ has order $2$, $H$ has order $2n$.
@@ -663,9 +677,9 @@ $m = 6$: let $\sigma = (1\,3)(2\,4\,5)$. Its powers include $\sigma^3 = (1\,3)$ 
 
 **Answer.** A, B, C, D, E, F. Lines X and Y do not belong.
 
-A introduces $H$. C uses the values computed in B, by the relabelling rule [[grp.permutations.conjugation-relabels]], so B comes before C. D says that the elements found in C lie in $H$, and E collects them; they are exactly $s_1, \dots, s_{n-1}$. F applies part (iii) of [[grp.permutations.generators-of-sn]].
+The order is forced. A introduces $H$, and B speaks of $H$, so A comes first. C uses the values computed in B, by the relabelling rule [[grp.permutations.conjugation-relabels]], so B comes before C. D refers to the transpositions found in C and uses that $H$ contains $\rho^j$, so it comes after C. E collects what D puts in $H$; the transpositions $(1{+}j\;\;2{+}j)$ for $0 \le j \le n - 2$ are exactly $s_1, \dots, s_{n-1}$. F applies part (iii) of [[grp.permutations.generators-of-sn]] to E.
 
-X does not follow: the orders of two generators do not determine the order of the group they generate, and here the group has order $n!$, which exceeds $2n$ for $n \ge 4$. Y is false for $n \ge 3$: $\rho(1\,2)$ sends $1$ to $\rho(2) = 3$, while $(1\,2)\rho$ sends $1$ to $(1\,2)(2) = 1$, so the two products differ. Neither line is needed.
+X does not follow: the orders of two generators do not determine the order of the group they generate, and here the group has order $n!$, which exceeds $2n$ for $n \ge 4$. Y is false for $n \ge 3$: $\rho(1\,2)$ sends $1$ to $\rho(2) = 3$, while $(1\,2)\rho$ sends $1$ first to $\rho(1) = 2$ and then, by $(1\,2)$, to $1$, so the two products differ. Neither line is needed.
 
 **Techniques.** [[tech.conjugate-by-relabelling]], [[tech.reach-a-known-generating-set]].
 
@@ -673,7 +687,7 @@ X does not follow: the orders of two generators do not determine the order of th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.11 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.11 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 11.** The following argument claims that $(1\,3)$ and $(1\,2\,3\,4)$ generate $S_4$. Exactly one step is wrong. Which, and why?
 
 > Let $H = \langle (1\,3), (1\,2\,3\,4) \rangle$ and $f = (2\,3)$.
@@ -696,14 +710,14 @@ $f (1\,2\,3\,4) f^{-1} = (f(1)\,f(2)\,f(3)\,f(4)) = (1\,3\,2\,4)$, a $4$-cycle, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.12 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.12 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 12.** Supply the missing step, with its reason, in this proof that $(a\,b)$ and $\rho = (1\,2\,\cdots\,n)$ do not generate $S_n$ when $1 \le a < b \le n$ and $d = \gcd(b - a, n) > 1$.
 
 > Let $Q$ be the set of permutations that map each residue class modulo $d$ (within $\lbrace 1, \dots, n \rbrace$) onto a residue class; $Q$ is a subgroup.
 > (1) $\rho \in Q$, because $\rho$ adds $1$ modulo $n$, hence modulo $d$, as $d$ divides $n$.
 > (2) $\underline{\qquad\qquad}$
 > (3) So $\langle (a\,b), \rho \rangle \subseteq Q$.
-> (4) $(1\,2) \notin Q$, because it maps the class of $1$, which also contains $1 + d$, to a set containing $2$ and $1 + d$, which lie in different classes.
+> (4) $(1\,2) \notin Q$, because it maps the class of $1$, which also contains $1 + d$ (a point, since $1 + d \le n$, as $d \le b - a < n$), to a set containing $2$ and $1 + d$, which lie in different classes.
 > So $\langle (a\,b), \rho \rangle \ne S_n$.
 
 <details>
@@ -711,7 +725,7 @@ $f (1\,2\,3\,4) f^{-1} = (f(1)\,f(2)\,f(3)\,f(4)) = (1\,3\,2\,4)$, a $4$-cycle, 
 
 **Answer.** (2) $(a\,b) \in Q$: since $d$ divides $b - a$, the points $a$ and $b$ lie in the same residue class modulo $d$; $(a\,b)$ maps that class onto itself and fixes every point of every other class.
 
-Without (2), step (3) would not follow, since the subgroup generated by two elements lies in $Q$ only when both of them do. The hypothesis $d \mid b - a$ is used here and nowhere else.
+Without (2), step (3) would not follow, since the subgroup generated by two elements lies in $Q$ only when both of them do. The hypothesis $d \mid b - a$ is used here, and once more in step (4), through $d \le b - a < n$, which makes $1 + d$ a point; the hypothesis $d \mid n$ is used in step (1).
 
 **Techniques.** [[tech.check-on-generators]].
 
@@ -719,7 +733,7 @@ Without (2), step (3) would not follow, since the subgroup generated by two elem
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.13 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.13 form=prove marking=judged level=1 check=attacked -->
 **Exercise 13.** Let $n \ge 3$ and $\delta = (2\,3\,\cdots\,n)$. Prove that every permutation in $S_n$ is a product of factors each equal to $(1\,2)$, $\delta$ or $\delta^{-1}$, and that the factor $\delta^{-1}$ can be avoided.
 
 <details>
@@ -735,7 +749,7 @@ $\delta$ is an $(n-1)$-cycle, so it has order $n - 1$, and $\delta^{n-1} = e$ gi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $n \ge 2$, let $A$ be an abelian group and let $\varphi : S_n \to A$ be a homomorphism. Prove that $\varphi$ takes the same value $u$ on every transposition, that $u^2 = e$, and that the image of $\varphi$ is $\lbrace e, u \rbrace$. Conclude that $\varphi$ is determined by $\varphi((1\,2))$.
 
 <details>
@@ -755,7 +769,7 @@ This does not say which choice of $u$ gives a homomorphism, nor that $\varphi(\s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.15 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.15 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 15.** Let $\rho = (1\,2\,3\,4\,5\,6)$ in $S_6$.
 
 (a) Find the orders of $\langle (1\,5), \rho \rangle$ and $\langle (1\,6), \rho \rangle$.
@@ -781,7 +795,7 @@ For $(1\,5)$: $\gcd(4, 8) = 4$, with classes $\lbrace 1, 5 \rbrace, \lbrace 2, 6
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.16 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.16 form=true-false marking=rule level=3 check=attacked -->
 **Exercise 16.** True or false: for every $n \ge 3$, $S_n$ is generated by two elements of order $2$.
 
 <details>
@@ -793,7 +807,7 @@ For $n = 3$, the transpositions $(1\,2)$ and $(2\,3)$ have order $2$ and generat
 
 Let $n \ge 4$, and let $x, y \in S_n$ have order $2$. Put $r = xy$. Then $x r x^{-1} = x\,x\,y\,x = y x = r^{-1}$, so $x r^i = r^{-i} x$ for every $i$, and $y = x r$. Every product of $x$'s and $y$'s can therefore be rewritten as $r^i$ or $r^i x$, so $|\langle x, y \rangle| \le 2|r|$: the group is dihedral or smaller ([[grp.zoo.dn]]).
 
-Now bound $|r|$. The order of a permutation is the least common multiple of its cycle lengths $k_1, \dots, k_c$ (fixed points included), which is at most their product. If $r$ is an $n$-cycle, $|r| = n \le (n-1)!$, because $n \ge 4$. Otherwise $c \ge 2$, and
+Now bound $|r|$. The order of a permutation is the least common multiple of its cycle lengths $k_1, \dots, k_c$ (fixed points included; [[grp.permutations.order-from-cycle-type]]), which is at most their product. If $r$ is an $n$-cycle, $|r| = n \le (n-1)!$, because $n \ge 4$. Otherwise $c \ge 2$, and
 
 $$k_1 k_2 \cdots k_c \le k_1!\,k_2! \cdots k_c! \le k_1!\,(n - k_1)! = \frac{n!}{\binom{n}{k_1}} \le \frac{n!}{n} = (n-1)!,$$
 
@@ -807,7 +821,7 @@ The argument fails for $n = 3$ only at the step $n \le (n-1)!$: a $3$-cycle has 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** For $k \ge 3$ let $\psi_k$ be the product of the transpositions $(i\;\,k{-}i)$ over all integers $i$ with $1 \le i < k/2$; so $\psi_3 = (1\,2)$, $\psi_4 = (1\,3)$, $\psi_5 = (1\,4)(2\,3)$, $\psi_6 = (1\,5)(2\,4)$. Let $n \ge 3$. Prove that $\psi_3, \psi_4, \dots, \psi_n$ generate $S_{n-1}$.
 
 <details>
@@ -827,7 +841,7 @@ The first proof is shorter and uses a known two-element generating set; the seco
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.18 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.18 form=prove marking=judged level=3 check=attacked -->
 **Exercise 18.** For $2 \le k \le n$ let $T_k = \lbrace e, (1\,k), (2\,k), \dots, (k{-}1\;\,k) \rbrace$, a set of $k$ elements of $S_n$. Prove that every $\sigma \in S_n$ can be written as $\sigma = t_2 t_3 \cdots t_n$ with $t_k \in T_k$ for each $k$, in exactly one way. What does this say about the number of elements of $S_n$?
 
 <details>
@@ -845,11 +859,11 @@ Induct on $n$. For $n = 1$ the product is empty and $S_1 = \lbrace e \rbrace$. L
 
 **Techniques.** [[tech.count-by-successive-choices]]; [[tech.compare-sizes-to-force-equality]] (for the converse remark).
 
-**Where else.** The forced last factor is the coset argument of [[grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser]]: $T_n$ is a set of representatives of the left cosets of the stabiliser of $n$. Normal forms built from coset representatives are the subject of [[tech.rewrite-along-a-transversal]] and [[grp.free.schreier-lemma]].
+**Where else.** The forced last factor is a coset argument, with right cosets: if $K$ is the stabiliser of $n$, then $\sigma \in K t_n$, and the right coset $K t$ consists of the permutations $\tau$ with $\tau^{-1}(n) = t^{-1}(n)$, so $T_n$ is a set of representatives of the right cosets of $K$. Its elements are their own inverses, so it also represents the left cosets $\sigma K$, the permutations $\tau$ with $\tau(n) = \sigma(n)$, which [[grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser]] uses. Normal forms built from coset representatives are the subject of [[tech.rewrite-along-a-transversal]] and [[grp.free.schreier-lemma]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.19 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.19 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 19.** A $2 \times 2$ board has cells numbered $1$ (top left), $2$ (top right), $3$ (bottom right) and $4$ (bottom left), so that each cell is next to the cells before and after it in the cyclic order $1, 2, 3, 4$. Three tiles $A$, $B$, $C$ start in cells $1$, $2$, $3$, and cell $4$ is empty. A move slides a tile into the empty cell from a cell next to it.
 
 (a) There are $24$ ways to place the three tiles and the gap in the four cells. How many of them can be reached?
@@ -874,30 +888,56 @@ Induct on $n$. For $n = 1$ the product is empty and $S_1 = \lbrace e \rbrace$. L
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.20 form=prove marking=judged level=4 check=none -->
-**Exercise 20.** Call a sequence $(\tau_1, \dots, \tau_{n-1})$ of transpositions of $S_n$ a *shortest factorisation* of $\sigma$ if $\tau_1 \tau_2 \cdots \tau_{n-1} = \sigma$.
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.20 form=prove marking=judged level=4 check=attacked -->
+**Exercise 20.** For $\sigma \in S_n$, call a sequence $(\tau_1, \dots, \tau_{n-1})$ of $n - 1$ transpositions of $S_n$ a *factorisation of $\sigma$ of length $n - 1$* if $\tau_1 \tau_2 \cdots \tau_{n-1} = \sigma$. When $\sigma$ is an $n$-cycle these are its shortest factorisations into transpositions, since an $n$-cycle is not a product of fewer than $n - 1$ transpositions ([[grp.permutations.minimal-transposition-length]]).
 
-(a) List the shortest factorisations of $(1\,2\,3)$.
-(b) Prove that every $n$-cycle has exactly $n^{n-2}$ shortest factorisations. You may use that there are $n^{n-2}$ trees with vertex set $\lbrace 1, \dots, n \rbrace$, where a tree is a connected graph with $n - 1$ edges.
+(a) List the factorisations of $(1\,2\,3)$ of length $2$.
+(b) Prove that every $n$-cycle has exactly $n^{n-2}$ factorisations of length $n - 1$. You may use that there are $n^{n-2}$ trees with vertex set $\lbrace 1, \dots, n \rbrace$, where a tree is a connected graph with $n - 1$ edges.
 
 <details>
 <summary>Solution</summary>
 
 (a) $(1\,2\,3) = (1\,3)(1\,2) = (1\,2)(2\,3) = (2\,3)(1\,3)$. These are $3 = 3^{1}$ sequences, and no other pair of transpositions works: there are $9$ ordered pairs, three of the form $(\tau, \tau)$ with product $e$, and the other six have products $(1\,2\,3)$ or $(1\,3\,2)$, three each.
 
-(b) *Step 1: the product of $n - 1$ transpositions is an $n$-cycle exactly when they are distinct and their graph is a tree.* Suppose first that the transpositions $\tau_1, \dots, \tau_{n-1}$ are the edges of a tree. Build the graph by adding the edges $\tau_1, \tau_2, \dots$ in turn. Each edge must join two different components, because $n - 1$ edges reduce $n$ components to $1$ and no edge can lower the count by more than one ([[grp.permutations.transposition-graph]], part 3). Let $\pi_j = \tau_1 \cdots \tau_j$. By induction on $j$, the cycles of $\pi_j$ have as their point sets exactly the components of the graph of $\tau_1, \dots, \tau_j$. This holds for $j = 0$, where every point is its own component and its own cycle. If it holds for $j$, the edge $\tau_{j+1} = (a\,b)$ joins two different components, so $a$ and $b$ lie in different cycles of $\pi_j$, and $\pi_{j+1} = \pi_j (a\,b)$ merges those two cycles into one whose points are the union of the two components ([[grp.permutations.transposition-merges-or-splits]]). At $j = n - 1$ the graph is connected, so $\tau_1 \cdots \tau_{n-1}$ is a single $n$-cycle.
+(b) *Step 1: the product of $n - 1$ transpositions is an $n$-cycle exactly when they are distinct and their graph is a tree.* Suppose first that the transpositions $\tau_1, \dots, \tau_{n-1}$ are the edges of a tree. Build the graph by adding the edges $\tau_1, \tau_2, \dots$ in turn. Each edge must join two different components, because $n - 1$ edges reduce $n$ components to $1$ and no edge can lower the count by more than one (the count of components in part 3 of [[grp.permutations.transposition-graph.proof-conjugate-along-a-path]]). Let $\pi_j = \tau_1 \cdots \tau_j$. By induction on $j$, the cycles of $\pi_j$ have as their point sets exactly the components of the graph of $\tau_1, \dots, \tau_j$. This holds for $j = 0$, where every point is its own component and its own cycle. If it holds for $j$, the edge $\tau_{j+1} = (a\,b)$ joins two different components, so $a$ and $b$ lie in different cycles of $\pi_j$, and $\pi_{j+1} = \pi_j (a\,b)$ merges those two cycles into one whose points are the union of the two components ([[grp.permutations.transposition-merges-or-splits]]). At $j = n - 1$ the graph is connected, so $\tau_1 \cdots \tau_{n-1}$ is a single $n$-cycle.
 
 Conversely, suppose the product is an $n$-cycle $\sigma$. The group generated by the $\tau_j$ maps each component of their graph onto itself ([[grp.permutations.transposition-graph]], part 1), so $\sigma$ does too; an $n$-cycle maps no set onto itself except the empty set and the whole set, so the graph is connected. A connected graph on $n$ points needs at least $n - 1$ distinct edges, so the $\tau_j$ are distinct and form a tree.
 
 *Step 2: count two ways.* By Step 1, the sequences of $n - 1$ transpositions whose product is an $n$-cycle correspond exactly to a choice of a tree together with an order of its $n - 1$ edges. There are $n^{n-2}\,(n-1)!$ of these.
 
-*Step 3: all $n$-cycles have the same number.* If $\sigma' = f \sigma f^{-1}$, then $(\tau_j) \mapsto (f \tau_j f^{-1})$ sends shortest factorisations of $\sigma$ to shortest factorisations of $\sigma'$, since conjugation by $f$ respects products and sends transpositions to transpositions ([[grp.permutations.conjugation-relabels]]). Conjugation by $f^{-1}$ undoes it, so it is a bijection. Any two $n$-cycles are conjugate: if $\sigma = (a_1\,\cdots\,a_n)$ and $\sigma' = (b_1\,\cdots\,b_n)$, take $f(a_i) = b_i$. So all $n$-cycles have the same number $N$ of shortest factorisations.
+*Step 3: all $n$-cycles have the same number.* If $\sigma' = f \sigma f^{-1}$, then $(\tau_j) \mapsto (f \tau_j f^{-1})$ sends factorisations of $\sigma$ of length $n - 1$ to factorisations of $\sigma'$ of length $n - 1$, since conjugation by $f$ respects products and sends transpositions to transpositions ([[grp.permutations.conjugation-relabels]]). Conjugation by $f^{-1}$ undoes it, so it is a bijection. Any two $n$-cycles are conjugate: if $\sigma = (a_1\,\cdots\,a_n)$ and $\sigma' = (b_1\,\cdots\,b_n)$, take $f(a_i) = b_i$. So all $n$-cycles have the same number $N$ of factorisations of length $n - 1$.
 
 There are $n!/n = (n-1)!$ $n$-cycles, since each is written in $n$ ways, starting at any of its points. So $(n-1)!\,N = n^{n-2}\,(n-1)!$, and $N = n^{n-2}$. For $n = 3$ this is the $3$ of part (a); for $n = 4$ it is $16$, from $16$ trees, $3! = 6$ orders and $6$ four-cycles.
 
 **Techniques.** [[tech.count-two-ways]]; [[tech.transport-structure-along-an-isomorphism]] in Step 3; [[tech.conjugate-by-relabelling]].
 
 **Where else.** Counting a set of pairs two ways and dividing by the size of a set on which a group acts with equal fibres is the argument of [[grp.actions.orbit-stabiliser]] and of [[grp.permutations.count-by-cycle-type]]; the merging of cycles along a growing forest also proves [[grp.permutations.minimal-transposition-length]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.generators-of-sn.21 form=compute marking=rule level=1 check=script -->
+**Exercise 21.** Let $\alpha, \beta \in S_8$ have rows $6\ 4\ 3\ 2\ 8\ 1\ 7\ 5$ and $5\ 6\ 1\ 7\ 8\ 4\ 2\ 3$.
+
+(a) Write $\alpha$ and $\beta$ as products of transpositions.
+(b) For each of $\alpha$ and $\beta$, find the least number of transpositions whose product it is.
+(c) For each of $\alpha$ and $\beta$, find the least number of adjacent transpositions whose product it is.
+
+<details>
+<summary>Solution</summary>
+
+**Answers.** (a) $\alpha = (1\,6)(2\,4)(5\,8)$ and $\beta = (1\,3)(1\,8)(1\,5)(2\,7)(2\,4)(2\,6)$. (b) $3$ for $\alpha$, $6$ for $\beta$. (c) $15$ for $\alpha$, $16$ for $\beta$.
+
+(a) First find the cycles by following points. For $\alpha$: $1 \mapsto 6 \mapsto 1$, $2 \mapsto 4 \mapsto 2$, $3 \mapsto 3$, $5 \mapsto 8 \mapsto 5$, $7 \mapsto 7$. So $\alpha = (1\,6)(2\,4)(5\,8)$, which is already a product of three transpositions. For $\beta$: $1 \mapsto 5 \mapsto 8 \mapsto 3 \mapsto 1$ and $2 \mapsto 6 \mapsto 4 \mapsto 7 \mapsto 2$, so $\beta = (1\,5\,8\,3)(2\,6\,4\,7)$. By the first formula of [[grp.permutations.cycle-as-transpositions]], $(1\,5\,8\,3) = (1\,3)(1\,8)(1\,5)$ and $(2\,6\,4\,7) = (2\,7)(2\,4)(2\,6)$. To check the first, follow each point through the factors from the right: $(1\,5)$ sends $1$ to $5$, which the other two factors fix; $5 \mapsto 1 \mapsto 8$; $8 \mapsto 1 \mapsto 3$, the last step by $(1\,3)$; and $3$ is fixed until $(1\,3)$ sends it to $1$. The second is the same check with $2, 6, 4, 7$ in place of $1, 5, 8, 3$. So $\beta = (1\,3)(1\,8)(1\,5)(2\,7)(2\,4)(2\,6)$.
+
+(b) By [[grp.permutations.minimal-transposition-length]] the least number is $8 - c$, where $c$ counts the cycles with fixed points included. $\alpha$ has three cycles of length $2$ and two fixed points, so $c(\alpha) = 5$ and the least number is $3$, which the product in (a) attains. $\beta$ has two cycles of length $4$ and no fixed point, so $c(\beta) = 2$ and the least number is $6$, which the product in (a) attains.
+
+(c) By [[grp.permutations.adjacent-length-is-inversions]] the least number is the number of inversions. For each entry of the row, count the smaller entries to its right. For $\alpha$, row $6\ 4\ 3\ 2\ 8\ 1\ 7\ 5$: $6$ has $4, 3, 2, 1, 5$; $4$ has $3, 2, 1$; $3$ has $2, 1$; $2$ has $1$; $8$ has $1, 7, 5$; $1$ has none; $7$ has $5$. The total is $5 + 3 + 2 + 1 + 3 + 0 + 1 = 15$. For $\beta$, row $5\ 6\ 1\ 7\ 8\ 4\ 2\ 3$: $5$ has $1, 4, 2, 3$; $6$ has $1, 4, 2, 3$; $1$ has none; $7$ has $4, 2, 3$; $8$ has $4, 2, 3$; $4$ has $2, 3$; $2$ has none. The total is $4 + 4 + 0 + 3 + 3 + 2 + 0 = 16$.
+
+So $\alpha$ needs fewer transpositions than $\beta$ ($3$ against $6$) but almost as many adjacent ones ($15$ against $16$): the two lengths measure different things, one the number of cycles, the other how far the row is from sorted.
+
+**Techniques.** None from the registry. The solution finds the cycles by following points, splits each cycle by a formula of the lesson, and reads the two least lengths off the cycle count and the inversion count.
+
+**Where else.** The cycles of $\alpha$ and $\beta$ are found the same way in [[x.grp.permutations.cycles.23]]; the same contrast between the two lengths appears in Exercise 4 ([[x.grp.permutations.generators-of-sn.04]]), where a $5$-cycle needs $4$ transpositions and $6$ adjacent ones.
 
 </details>
 
@@ -917,7 +957,7 @@ There are $n!/n = (n-1)!$ $n$-cycles, since each is written in $n$ ways, startin
 
 **Counting.** [[tech.count-by-successive-choices]] gives the order $\prod |C|!$ in [[grp.permutations.transposition-graph]] and the normal form of Exercise 18. [[tech.compare-sizes-to-force-equality]] closes Exercise 15 (a subgroup strictly between a subgroup and an overgroup of twice its order) and the remark on uniqueness in Exercise 18. [[tech.count-two-ways]] counts the pairs (tree, order of edges) in Exercise 20. [[tech.multiply-by-a-normal-subgroup]] gives the order of $K\langle\rho\rangle$ in [[grp.permutations.eg-generators-six-cycle]] and Exercise 15. Where else: [[grp.permutations.order-of-sn]], [[grp.permutations.count-by-cycle-type]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]].
 
-Two moves of this lesson have no entry in the registry. One is "find a quantity that each generator changes by exactly one, or preserves": the number of cycles, the number of inversions, the cyclic order of the tiles in Exercise 19. The parity version is [[tech.track-a-parity-invariant]], which the next lesson uses; the version that counts steps is used here in [[grp.permutations.minimal-transposition-length]] and [[grp.permutations.adjacent-length-is-inversions]]. The other is "induct on $n$ through the stabiliser of a point", used in Proofs B and D and in Exercise 18. Exercises 3, 7, 11, 16 and 19 use no registry technique and say so in their solutions.
+Two moves of this lesson have no entry in the registry. One is "find a quantity that each generator changes by exactly one, or preserves": the number of cycles, the number of inversions, the cyclic order of the tiles in Exercise 19. The parity version is [[tech.track-a-parity-invariant]], which the next lesson uses; the version that counts steps is used here in [[grp.permutations.minimal-transposition-length]] and [[grp.permutations.adjacent-length-is-inversions]]. The other is "induct on $n$ through the stabiliser of a point", used in Proofs B and D and in Exercise 18. Exercises 3, 7, 11, 16, 19 and 21 use no registry technique and say so in their solutions.
 
 ## Connections
 
@@ -930,9 +970,9 @@ Two moves of this lesson have no entry in the registry. One is "find a quantity 
 
 ## Check record
 
-Written by one agent on 4 December 2026. **Not yet attacked**: no second agent has re-derived any proof or solution, and no unit is marked `attacked`.
+Written by one agent on 4 December 2026, attacked once on 5 December 2026 and revised the same day.
 
-**Script.** `checks/generators.py` defines its own permutations, composed right to left, and first asserts the convention against the hand-computed product $(1\,2)(1\,3) = (1\,3\,2)$. It asserts every concrete claim of the units marked `script`: the pair, the examples [[grp.permutations.eg-generators-splitting-cycles]], [[grp.permutations.eg-generators-square]], [[grp.permutations.eg-generators-transposition-and-shorter-cycle]], [[grp.permutations.eg-generators-six-cycle]] and [[grp.permutations.eg-generators-redundant-set]], the four false statements, and Exercises 1, 4, 6, 7, 8, 9, 11, 15 and 19.
+**Script.** `checks/generators.py` defines its own permutations, composed right to left, and first asserts the convention against the hand-computed product $(1\,2)(1\,3) = (1\,3\,2)$. It asserts every concrete claim of the units marked `script`: the pair, the examples [[grp.permutations.eg-generators-splitting-cycles]], [[grp.permutations.eg-generators-square]], [[grp.permutations.eg-generators-transposition-and-shorter-cycle]], [[grp.permutations.eg-generators-six-cycle]] and [[grp.permutations.eg-generators-redundant-set]], the four false statements, and Exercises 1, 4, 6, 7, 8, 9, 11, 15, 19 and 21. After round 1 it also asserts the claims added in answer to it: the identity as the empty product; that the $(1\,i)$ with $i \le n - 1$ generate the stabiliser of $n$ and that its left cosets are the sets $\lbrace \tau : \tau(n) = j \rbrace$, for $n \le 7$ and $n \le 5$; that in the example of a $6$-cycle with $(1\,4)$ the group $K$ is the $8$ products of subsets of its three generators, all of order at most $2$, and that $e$ and $\rho^3$ are the only powers of $\rho$ of order at most $2$; that $\langle xy \rangle$ has index at most $2$ in $\langle x, y \rangle$ for every two involutions of $S_4$; the subgroup of order $4$ in Exercise 6(b); the largest number of edges for each split of $4$ points into components in Exercise 7; $1 + d \le n$ in Exercise 12; and, for $n \le 6$, that $T_n$ represents both the right and the left cosets of the stabiliser of $n$ and that $\sigma \in K t_n$ (Exercise 18).
 
 It also asserts instances of the general statements, which do not earn the mark `script`:
 - [[grp.permutations.cycle-as-transpositions]], both formulas and the peeling identity, for $n \le 7$;
@@ -944,4 +984,24 @@ It also asserts instances of the general statements, which do not earn the mark 
 - the identities of [[grp.permutations.eg-generators-not-unique]], with $n = 4$;
 - Exercises 2 and 13 for $n \le 8$ and $n \le 7$; Exercise 3 for $n \le 6$; Exercise 5 for $n \le 7$; Exercises 10 and 12 for $n \le 7$ and $n \le 8$; Exercise 14 (that every transposition is a conjugate of $(1\,2)$) for $n \le 6$; Exercise 16 for $n = 4, 5, 6$; Exercise 17 for $n \le 9$ (generation for $n \le 8$); Exercise 18 for $n \le 6$; Exercise 20 for $n \le 5$, including the equivalence of Step 1.
 
-The general proofs, and the solutions of the `prove`, `explore` and general `true-false` exercises, are checked by no one.
+**Attack, round 1 (2026-12-05).** A second agent, given only the text, read the whole lesson, re-derived every proof and solution, and recomputed the concrete claims with its own scripts (right to left). It found every number and identity correct, no circular proof and no false theorem; its fifteen objections concern how exercises are posed and how the text is written. Every unit was examined, and every unit then in the lesson is now marked `attacked`; those changed were changed only as the objections asked. [[x.grp.permutations.generators-of-sn.21]] was added after the attack, in answer to no objection, and has not been attacked.
+
+1. *error*, [[x.grp.permutations.generators-of-sn.10]]. The order of the lines was not unique: A was needed only by D, so B, A, C, D, E, F and B, C, A, D, E, F were also correct. **Fixed:** B now says that $H$ contains every power $\rho^j$, so it needs A; D now refers to the transpositions found in C, so it needs C. The solution says why each line must follow the one before, and the order A, B, C, D, E, F is forced.
+2. *error*, [[x.grp.permutations.generators-of-sn.12]]. "The hypothesis $d \mid b - a$ is used here and nowhere else" was false: step (4) needs $1 + d \le n$, which comes from $d \le b - a < n$, and step (4) did not say why. **Fixed:** step (4) now gives that reason in brackets, and the sentence says that the hypothesis is used again in step (4) through $d \le b - a < n$.
+3. *gap*, front matter. Units cited [[grp.permutations.disjoint-permutations-commute]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.permutations.sn-nonabelian]] and [[grp.homs.homomorphism]], which were missing from `assumes`. **Fixed:** all six are in `assumes`, each with the units that use it; every id resolves, in the blueprint and in a written lesson. [[grp.permutations.order-from-cycle-type]], used without citation in Exercises 9 and 16 and in the false statement on two involutions, was added too.
+4. *unclear*, [[x.grp.permutations.generators-of-sn.18]], Where else. The forced last factor is a right-coset argument ($\sigma \in K t_n$, and $t_n$ is fixed by $\sigma^{-1}(n)$), while Proof D uses left cosets. **Fixed:** Where else now says that $T_n$ represents the right cosets $K t$, by $\tau^{-1}(n)$, and, since its elements are their own inverses, also the left cosets that Proof D uses.
+5. *unclear*, [[x.grp.permutations.generators-of-sn.20]]. "Shortest factorisation of $\sigma$" was defined for every $\sigma$ as any factorisation into $n - 1$ transpositions, which is not shortest unless $\sigma$ is an $n$-cycle. **Fixed:** the term is now "factorisation of $\sigma$ of length $n - 1$", with a remark, citing [[grp.permutations.minimal-transposition-length]], that for an $n$-cycle these are its shortest factorisations; parts (a), (b) and Step 3 use the new term.
+6. *nit*, [[x.grp.permutations.generators-of-sn.20]], Step 1. It cited part 3 of [[grp.permutations.transposition-graph]] for "no edge lowers the number of components by more than one", which is in the proof, not the statement. **Fixed:** it cites the count of components in part 3 of [[grp.permutations.transposition-graph.proof-conjugate-along-a-path]].
+7. *unclear*, [[grp.permutations.generators-of-sn.proof-split-each-cycle]], part (ii). The display wrote $(1\,a)(1)$ for the image of $1$, which reads like a product with a $1$-cycle. **Fixed:** it puts $g = (1\,a)$ and writes $g\,(1\,b)\,g^{-1} = (g(1)\ g(b)) = (a\,b)$.
+8. *nit*, [[grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser]] and the restriction step of [[grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps]]. "Generates" was moved along the restriction to $\lbrace 1, \dots, n-1 \rbrace$ without a reason. **Fixed:** Proof D now says that the same product of the $(1\,i)$, read in $S_n$, agrees with $\tau$ on the first $n - 1$ points and fixes $n$, so equals $\tau$; Proof B now says that the result agrees with $e$ on the first $n - 1$ points and fixes $n$, so is $e$.
+9. *nit*, [[grp.permutations.eg-generators-six-cycle]], case $(1\,4)$. "No smaller power of $\rho$ lies in $K$" did not rule out $\rho^4$ and $\rho^5$. **Fixed:** the example now shows that $K$ is the $8$ products of subsets of three commuting disjoint transpositions, so its elements have order at most $2$, and that the only powers of $\rho$ of order at most $2$ are $e$ and $\rho^3$; so $K \cap \langle\rho\rangle = \lbrace e, \rho^3 \rbrace$.
+10. *nit*, [[x.grp.permutations.generators-of-sn.06]](b). The solution showed "order at most $8$" and then used "Lagrange's theorem inside the group of order $8$". **Fixed:** the group contains the subgroup of order $4$ generated by $(1\,2\,3\,4)$, so its order is a multiple of $4$, larger than $4$ and at most $8$: it is $8$.
+11. *nit*, [[x.grp.permutations.generators-of-sn.07]]. The split of a disconnected graph omitted the parts $1, 1, 1, 1$. **Fixed:** added, with no edges.
+12. *nit*, [[grp.permutations.false-two-involutions-generate-sn]]. "$r = xy$ has index at most $2$" should have said the subgroup. **Fixed:** "the subgroup $\langle r \rangle$ has index at most $2$".
+13. *nit*, [[grp.permutations.cycle-as-transpositions]], statement and proof. The count gives the identity $0$ transpositions, but the proof treated $e$ only as $(1\,2)(1\,2)$, and [[grp.permutations.minimal-transposition-length]] cites the theorem for "none when $\sigma = e$". **Fixed:** the statement and the proof both give the identity as the empty product of $0 = n - c(e)$ transpositions, and also as $(1\,2)(1\,2)$.
+14. *nit*, [[x.grp.permutations.generators-of-sn.05]]. The ranges of $i$ and $j$ were not stated. **Fixed:** $1 \le i, j \le n - 1$ throughout, and $1 \le i \le n - 2$ for the braid relation and for the order of $s_i s_{i+1}$.
+15. *nit*, the comparison of the proofs of [[grp.permutations.generators-of-sn]]. It said Proof A applies the relabelling rule "once per part", but part (i) uses none. **Fixed:** "once in each of parts (ii) and (iii)".
+
+**Added after round 1.** [[x.grp.permutations.generators-of-sn.21]] writes the two permutations of $S_8$ of [[x.grp.permutations.cycles.23]] as products of transpositions and finds both least lengths for each; the script asserts its answers, the least adjacent lengths by a breadth-first search of $S_8$. It is marked `script` only. Two fixes add argument rather than wording and deserve a second look in round 2: the re-posed lines B and D of [[x.grp.permutations.generators-of-sn.10]], and the case $(1\,4)$ of [[grp.permutations.eg-generators-six-cycle]]. Also in answer to objection 3, [[grp.permutations.order-from-cycle-type]] is now cited where it is used, and the line Y of Exercise 10 no longer writes $(1\,2)(2)$ for an image.
+
+The general proofs, and the solutions of the `prove`, `explore` and general `true-false` exercises, were checked by the round-1 attacker only, by reading; no script and no person has checked them.

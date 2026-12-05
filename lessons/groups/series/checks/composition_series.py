@@ -409,6 +409,21 @@ assert all(len(D6) // len(M) == 2 and closure([power(r6, 2)], 6) <= M for M in m
 assert set(mn6) == {R6, closure([power(r6, 2), s6], 6), closure([power(r6, 2), mul(r6, s6)], 6)}
 reflections6 = [g for g in D6 if g not in R6]
 assert len(reflections6) == 6 and all(mul(g, g) == ident(6) for g in reflections6) and 6 + 1 > 12 // 3
+# D4: the squares are e and r^2; an index-2 subgroup is <r^2> together with one of its three other cosets
+assert {mul(g, g) for g in D4} == {e4, r2_4}
+cosets4 = {frozenset([g, mul(g, r2_4)]) for g in D4} - {frozenset([e4, r2_4])}
+assert len(cosets4) == 3 and {frozenset([e4, r2_4]) | c for c in cosets4} == set(mn)
+assert sorted(sum(1 for g in M if g != e4 and mul(g, g) == e4) for M in mn) == [1, 3, 3]
+# Q8: -1 is the only element of order 2 (asserted above), the elements of order 4 are six (+-i, +-j, +-k),
+# and the subgroups of order 4 are the three cyclic groups they generate
+e8 = ident(8)
+ord4 = [g for g in Q8 if mul(g, g) != e8]
+assert len(ord4) == 6 and {closure([g], 8) for g in ord4} == set(mnq)
+assert {M for M in all_subgroups(Q8) if len(M) == 4} == set(mnq)
+# D6: <r^2, s> and <r^2, rs> have order 6 and are not abelian (s r^2 s^-1 = r^4 != r^2)
+for M in (closure([power(r6, 2), s6], 6), closure([power(r6, 2), mul(r6, s6)], 6)):
+    assert len(M) == 6 and any(mul(a, b) != mul(b, a) for a in M for b in M)
+assert mul(mul(s6, power(r6, 2)), inv(s6)) == power(r6, 4) != power(r6, 2)
 done("x.grp.series.composition-series.02")
 
 # --- x.grp.series.composition-series.03 ----------------------------------------------

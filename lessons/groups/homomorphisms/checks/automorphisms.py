@@ -305,7 +305,17 @@ for Gr in (S3(), D4, QQ, cyclic(5), V, C4xC2(), heisenberg3()):
     assert is_hom(Gr, Gr, sq) == Gr.is_abelian()
 done("grp.homs.inversion-automorphism (instances)")
 
-# Aut(V4): every permutation of the three non-identity elements, and the GL_2(F_2) count 3 * 2
+# Aut(V4): every permutation of the three non-identity elements is an automorphism, each automorphism
+# comes from exactly one, restriction is a homomorphism onto Sym{a,b,c}; Aut(V4) non-abelian of order 6;
+# Inn(V4) trivial; and the GL_2(F_2) count 3 * 2 of ordered bases
+restrV = {t: tuple(tomap(V, t)[x] for x in nonid) for t in AV}
+assert len(set(restrV.values())) == 6 == len(AV)
+assert set(restrV.values()) == set(permutations(nonid))
+for s1 in AV:
+    for s2 in AV:
+        m1 = dict(zip(nonid, restrV[s1]))
+        assert restrV[comp(V, s1, s2)] == tuple(m1[y] for y in restrV[s2])
+assert not aut_group(V, AV).is_abelian() and inner(V) == {ident_map(V)}
 bases = [(x, y) for x in nonid for y in nonid if x != y]
 assert len(bases) == 6
 done("grp.homs.aut-of-v4")
@@ -373,6 +383,10 @@ for t in AD4:
     f = tomap(D4, t)
     assert f[r] in (rs(1), rs(3)) and f[s][1] == 1
 assert len(AD4) // len(inner(D4)) == 2
+# tau^2 sends r -> r, s -> r^2 s, and equals c_r
+tau2 = {x: tau[tau[x]] for x in D4.el}
+assert tau2[s] == rs(2, 1) and tau2[r] == r
+assert as_map(D4, tau2) == tuple(D4.conj(r, x) for x in D4.el)
 done("grp.homs.eg-aut-of-d4")
 
 # table of Aut, Inn, Out
@@ -390,6 +404,13 @@ table = {
 }
 for name, (A, Gr, (a, i, o)) in table.items():
     assert len(A) == a and len(inner(Gr)) == i and a // i == o and a % i == 0, name
+# cyclic rows: |Aut(C_n)| is the number of elements of order n, namely g^k for the k listed
+for n, ks in ((2, [1]), (3, [1, 2]), (4, [1, 3]), (5, [1, 2, 3, 4]), (6, [1, 5])):
+    Cn = cyclic(n)
+    assert sorted(x for x in Cn.el if Cn.order_of(x) == n) == ks
+    assert {as_map(Cn, {x: (k * x) % n for x in Cn.el}) for k in ks} == automorphisms(Cn, [1])
+# Out trivial exactly for C2 and S3 in the table
+assert sorted(nm for nm, (_, _, (a, i, o)) in table.items() if o == 1) == ["C2", "S3"]
 # Out(V4), Out(Q8) are not abelian; Aut(V4) is not abelian
 assert not aut_group(V, AV).is_abelian()
 assert not quotient_is_abelian(QQ, AQ8, inner(QQ))
@@ -447,6 +468,8 @@ done("grp.homs.false-centreless-means-complete")
 A3 = automorphisms(C3, [1])
 assert len(A3) == 2
 assert len(AD4) // len(inner(D4)) == 2
+assert G.centre() == [G.e] and len(AS3) == 6 == len(G.el)   # Aut(S3) has the order of S3/Z(S3)
+assert all(len(C3.el) % m == 0 for m in (1, 3)) and len(C3.el) % 2 != 0   # 2 does not divide |C3|
 done("grp.homs.false-aut-not-cyclic")
 
 # --- exercises -------------------------------------------------------------------------------
@@ -470,7 +493,9 @@ assert len(automorphisms(C3, [1])) == 2
 assert len(inner(D4)) == 4
 cg = {x: G.conj(t12, x) for x in G.el}
 assert cg[t12] == t12 and cg[t13] == t23
-done("x.grp.homs.automorphisms.02")
+assert {t for t in AS3 if tomap(G, t)[t12] == t12} == {ident_map(G), as_map(G, cg)}   # (d)
+assert len(inner(QQ)) == 4 and not D4.is_abelian() and not QQ.is_abelian()               # (c) attained
+done("x.grp.homs.automorphisms.02 (concrete parts: witnesses in (b), (c), (d); (a) on C_1 to C_7 only)")
 
 # 04: Aut(C4 x C2)
 H = C4xC2()
@@ -490,18 +515,40 @@ assert alpha[beta[(1, 0)]] == (1, 1) and beta[alpha[(1, 0)]] == (3, 1)
 AHg = aut_group(H, AH)
 assert not AHg.is_abelian()
 assert sorted(AHg.order_of(x) for x in AHg.el) == sorted(D4.order_of(x) for x in D4.el)
+fixed_by_all = sorted(x for x in H.el if all(tomap(H, t)[x] == x for t in AH))
+assert fixed_by_all == [(0, 0), (2, 0)]
+times3 = {x: ((3 * x[0]) % 4, x[1]) for x in H.el}
+assert as_map(H, times3) in AH
+for x in H.el:
+    if x not in fixed_by_all:
+        assert any(m[x] != x for m in (alpha, beta, times3))
 done("x.grp.homs.automorphisms.04")
 
-# 05: the flawed count for D4
-assert len([x for x in D4.el if D4.order_of(x) == 2]) == 5
-f_bad = extend(D4, [r, s], [r, rs(2)], D4)
-assert f_bad is None or not (len(set(f_bad.values())) == 8 and is_hom(D4, D4, f_bad))
-assert len(AD4) == 8
-done("x.grp.homs.automorphisms.05")
+# 05: D5 -- the concrete parts (the wrong step is a find-flaw answer, not asserted)
+D5e = D5.e
+r5, s5 = (1, 0), (0, 1)
+assert D5.centre() == [D5e] and len(inner(D5)) == 10                     # step 1
+assert sorted(x for x in D5.el if D5.order_of(x) == 2) == [(a, 1) for a in range(5)]   # step 3
+assert sorted(x for x in D5.el if D5.order_of(x) == 5) == [(a, 0) for a in range(1, 5)]
+clsD5 = D5.classes()
+cls_r = next(c for c in clsD5 if r5 in c)
+assert cls_r == frozenset([(1, 0), (4, 0)])
+assert frozenset([(2, 0), (3, 0)]) in clsD5
+w5 = {(a, e): ((2 * a) % 5, e) for (a, e) in D5.el}                       # r^a s^e -> r^2a s^e
+assert is_hom(D5, D5, w5) and as_map(D5, w5) in AD5 and w5[r5] not in cls_r
+assert len(AD5) == 20 == 4 * 5
+done("x.grp.homs.automorphisms.05 (concrete parts: steps 1 and 3, the classes, the witness, the count 20)")
 
-# 06: tau not inner (asserted in the example); its square is the identity? tau^2: s -> r^2 s
-tau2 = {x: tau[tau[x]] for x in D4.el}
-assert tau2[s] == rs(2, 1) and tau2[r] == r and as_map(D4, tau2) in inner(D4)
+# 06: rho on Q8: i -> j -> k -> i with signs kept; an automorphism of order 3, not inner
+rho = {}
+for x, y in ((ONE, ONE), (I, J), (J, K), (K, I)):
+    rho[x], rho[neg(x)] = y, neg(y)
+assert as_map(QQ, rho) in AQ8 and is_hom(QQ, QQ, rho)
+assert any(rho[x] != x for x in QQ.el) and all(rho[rho[rho[x]]] == x for x in QQ.el)
+assert as_map(QQ, rho) not in inner(QQ)
+assert all(tomap(QQ, t)[I] in (I, neg(I)) for t in inner(QQ))
+assert frozenset([I, neg(I)]) in QQ.classes() and rho[I] == J
+assert not QQ.is_abelian()
 done("x.grp.homs.automorphisms.06")
 
 # 07: Aut(Q) -- not checked by script (infinite group)
@@ -524,7 +571,7 @@ for Gr in (D4, QQ):
     assert len(Inn) == 4 and all(aut_group(Gr, Inn).order_of(x) <= 2 for x in Inn)
 assert len([x for x in D4.el if D4.order_of(x) == 2]) == 5
 assert len([x for x in QQ.el if QQ.order_of(x) == 2]) == 1
-done("x.grp.homs.automorphisms.10")
+done("x.grp.homs.automorphisms.10 (part (a); (b) is a proof)")
 
 # 11: Aut(Q8)
 o4 = [x for x in QQ.el if QQ.order_of(x) == 4]
@@ -539,6 +586,9 @@ assert len(AQ8) == 24
 subs = [frozenset([ONE, m1, I, mI]), frozenset([ONE, m1, J, mJ]), frozenset([ONE, m1, K, mK])]
 kernel = [t for t in AQ8 if all(frozenset(tomap(QQ, t)[x] for x in S) == S for S in subs)]
 assert set(kernel) == inner(QQ)
+# the action on the three subgroups of order 4 realises all 3! = 6 permutations, so Out(Q8) ~ S3
+acts = {tuple(subs.index(frozenset(tomap(QQ, t)[x] for x in S)) for S in subs) for t in AQ8}
+assert len(acts) == 6 and len(AQ8) // len(inner(QQ)) == 6
 done("x.grp.homs.automorphisms.11")
 
 # 12: |Aut(D_n)| = n phi(n) for 3 <= n <= 8; Out order phi(n)/2 (n odd), phi(n) (n even)
@@ -550,13 +600,18 @@ for n in range(3, 9):
     assert z == (1 if n % 2 else 2)
     out = len(A) // len(inner(Dn))
     assert out == (phi(n) // 2 if n % 2 else phi(n))
+    maps = set()
     for k in range(n):
         for j in range(n):
             fm = {(a, e): ((k * a + j * e) % n, e) for (a, e) in Dn.el}
             ok = gcd(k, n) == 1
             assert (as_map(Dn, fm) in A) == ok
+            if ok:
+                maps.add(as_map(Dn, fm))
+    assert len(maps) == n * phi(n) and maps == A                 # the f_{k,j} are all different
+assert [n * phi(n) for n in range(3, 9)] == [6, 8, 20, 12, 42, 32]
 assert len(automorphisms(dihedral(2), [(1, 0), (0, 1)])) == 6
-done("x.grp.homs.automorphisms.12")
+done("x.grp.homs.automorphisms.12 (the table and n = 2; the formulas on n = 3..8 only)")
 
 # 13: identity of D4 inverts exactly 6 of 8 elements; c_i inverts 6 of 8 in Q8
 assert len([x for x in D4.el if D4.inv[x] == x]) == 6
@@ -567,7 +622,7 @@ for Gr, A in ((G, AS3), (D4, AD4), (QQ, AQ8), (D5, AD5)):
         f = tomap(Gr, t)
         n_inv = len([x for x in Gr.el if f[x] == Gr.inv[x]])
         assert 4 * n_inv <= 3 * len(Gr.el)
-done("x.grp.homs.automorphisms.13")
+done("x.grp.homs.automorphisms.13 (the sharpness witness; the theorem on instances only)")
 
 # 14
 assert len(automorphisms(cyclic(4), [1])) == 2
@@ -586,4 +641,6 @@ Hs = heisenberg3()
 assert all(Hs.pw(x, 3) == Hs.e for x in Hs.el) and not Hs.is_abelian()
 assert Hs.pw((1, 1, 1), 2) == (2, 2, 0)   # (a,b,c)^2 = (2a, 2b, 2c + ab)
 assert all(V.inv[x] == x for x in V.el)
-done("x.grp.homs.automorphisms.15")
+C2 = cyclic(2)
+assert all(C2.inv[x] == x for x in C2.el)
+done("x.grp.homs.automorphisms.15 (witnesses in (b) and (c); (a) on C_n, n < 16, only)")

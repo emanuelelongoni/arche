@@ -13,6 +13,24 @@ techniques:
   near:
   - tech.classify-actions-up-to-equivalence
   - tech.count-orbits-by-averaging
+- id: tech.evaluate-a-word-on-lifts
+  name: Evaluate a relation of the quotient on lifts
+  move: If a word in the quotient equals the identity, the same word evaluated on lifts lies in the kernel;
+    how it changes when the lifts change gives an invariant of the extension.
+  instances:
+  - grp.extensions.h2-of-cyclic
+  - grp.extensions.false-any-function-is-a-factor-set
+  - x.grp.extensions.factor-sets.06
+  - x.grp.extensions.factor-sets.12
+  - x.grp.extensions.factor-sets.14
+  - grp.extensions.commutator-pairing
+  - grp.extensions.central-extensions-of-c2-by-v4
+  - x.grp.extensions.central-extensions.11
+  - x.grp.extensions.central-extensions.15
+  near:
+  - tech.take-an-outside-element-and-find-its-relations
+  - tech.choose-a-section-and-measure-its-failure
+  - tech.distinguish-by-an-invariant
 cross_cluster_proofs: []
 cross_links:
 - from: grp.extensions.split-iff-complement
@@ -33,6 +51,19 @@ cross_links:
   to: grp.products.complements-in-intermediate-and-quotient
   reason: complements pass to intermediate subgroups and quotients in the stated sense, but not in the
     tempting one refuted here
+- from: grp.extensions.commutator-pairing
+  rel: generalises
+  to: grp.pgroups.class-two-commutator-pairing
+  reason: the pairing is defined for any central extension, not only for p-groups of class two
+- from: grp.extensions.commutator-pairing
+  rel: generalises
+  to: grp.nilpotent.class-two-commutator-pairing
+  reason: a group of class two is a central extension of an abelian group by its centre
+- from: grp.extensions.central-extensions-of-cyclic
+  rel: generalises
+  to: grp.cosets.quotient-by-centre-cyclic
+  reason: a central extension with cyclic quotient is abelian; G/Z(G) cyclic is the case of the extension
+    of Z(G) by G/Z(G)
 disputed: []
 requests:
 - what: 'Extend depends_on of grp.extensions in clusters.yaml: plan.yaml assumes anchors of grp.series,
@@ -42,6 +73,8 @@ requests:
     '
 - what: Register x.grp.extensions.split-extensions.10 as an instance of tech.supplement-a-maximal-subgroup
     and x.grp.extensions.split-extensions.12 as an instance of tech.tabulate-and-guess in lessons/techniques/registry.yaml.
+- what: Register grp.extensions.factor-set and x.grp.extensions.factor-sets.14 as instances of tech.take-an-outside-element-and-find-its-relations
+    in lessons/techniques/registry.yaml.
 notes:
 - 'Resolved in the second run: the gate now reads a cluster''s plan.yaml, so the earlier request to copy
   plan.yaml into lessons/blueprint/ is withdrawn and lessons cite planned ids in [[...]].'

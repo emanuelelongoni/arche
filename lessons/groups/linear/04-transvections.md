@@ -13,9 +13,9 @@ assumes:
   - id: grp.linear.regular-action-on-bases
     reason: The proof that transvections are conjugate, and the proof of their basic properties, use that the matrix whose columns are a basis is invertible and carries e_k to the k-th basis vector.
   - id: grp.linear.order-of-gl
-    reason: Exercises 3, 9 and 15 divide orders of GL_n(F_q) and SL_n(F_q) taken from there.
+    reason: Exercise 14 uses |GL_3(F_2)| = 168, which is also |SL_3(F_2)| because over F_2 the determinant takes only the value 1; the orders of SL_2(F_q) used elsewhere come through grp.linear.order-of-sl, which divides this formula by q - 1.
   - id: grp.linear.order-of-sl
-    reason: The order of SL_2(F_q) is used in Exercises 3, 9 and 15.
+    reason: The order q(q^2 - 1) of SL_2(F_q) is used in Exercises 3, 9 and 15.
   - id: grp.linear.kernel-on-lines
     reason: Exercise 17 uses that a matrix for which every non-zero vector is an eigenvector is scalar.
   - id: grp.solvable.commutator
@@ -37,7 +37,9 @@ assumes:
   - id: grp.homs.correspondence
     reason: Exercise 11 counts the subgroups between SL_n(F_q) and GL_n(F_q) through the quotient.
   - id: grp.foundations.subgroups-of-cyclic
-    reason: Exercise 11 counts the subgroups of the cyclic group F_q^*.
+    reason: Exercise 11 counts the subgroups of F_q^*, which is cyclic by grp.abelian.finite-subgroup-of-field-cyclic, one for each divisor of q - 1.
+  - id: grp.abelian.finite-subgroup-of-field-cyclic
+    reason: Exercise 11 uses that F_q^* is cyclic of order q - 1, so that GL_n(F_q)/SL_n(F_q), which the determinant identifies with F_q^*, is cyclic; the count of homomorphisms to C_m and the count of intermediate subgroups both need this.
   - id: grp.sylow.conjugacy
     reason: Exercise 15 counts the Sylow p-subgroups of SL_2(F_q) as the conjugates of one of them.
   - id: grp.sylow.sylow-subgroup
@@ -50,7 +52,7 @@ assumes:
     reason: Part 2 of the proof of the theorem on SL_2(Z) chooses an integer by the Chinese remainder theorem for the primes dividing m.
   - id: grp.sylow.containment
     reason: Exercise 15(c) places every element of order p in a Sylow p-subgroup.
-techniques: [tech.reduce-to-the-identity-by-generators, tech.reach-a-known-generating-set, tech.write-generators-as-commutators, tech.transport-structure-along-an-isomorphism, tech.catch-one-generator-and-conjugate, tech.check-on-generators, tech.let-the-group-act, tech.abelianise, tech.expand-one-plus-nilpotent-binomially, tech.compute-order-by-orbit-and-stabiliser, tech.drop-a-hypothesis, tech.tabulate-and-guess]
+techniques: [tech.reduce-to-the-identity-by-generators, tech.reach-a-known-generating-set, tech.write-generators-as-commutators, tech.transport-structure-along-an-isomorphism, tech.catch-one-generator-and-conjugate, tech.check-on-generators, tech.let-the-group-act, tech.abelianise, tech.factor-through-the-quotient, tech.expand-one-plus-nilpotent-binomially, tech.compute-order-by-orbit-and-stabiliser, tech.drop-a-hypothesis, tech.tabulate-and-guess]
 connections:
   - from: grp.linear.transvections-generate
     rel: same-idea-as
@@ -64,7 +66,7 @@ connections:
     rel: same-idea-as
     to: grp.solvable.an-perfect
     reason: Both write each member of a generating set as a commutator, elementary transvections here and 3-cycles there, and both have small exceptions where there is no room to do so.
-  - from: grp.linear.transvections-generate
+  - from: grp.linear.sl2-over-the-integers
     rel: same-idea-as
     to: grp.free.psl2z-is-free-product
     reason: Generation of SL_2(Z) by two elementary matrices is the Euclidean algorithm on a column, the integer case of row reduction by transvections.
@@ -79,10 +81,10 @@ connections:
   - from: grp.linear.psl-simple
     rel: uses
     to: grp.linear.transvections-generate
-    reason: A normal subgroup containing one transvection contains its conjugates, all transvections, and these generate SL_n(F).
+    reason: "In the route through grp.linear.iwasawa, the transvections with a given direction u, together with I, form an abelian normal subgroup of the stabiliser of the point <u>; since SL_n(F) is transitive on non-zero vectors, the conjugates of that subgroup contain every transvection, and that the transvections generate SL_n(F) is this theorem. (The conjugates of a single transvection are all the transvections only for n >= 3; for n = 2 there may be several classes, and Exercise 13(c) reaches every E_12(b) over a finite field by a separate argument.)"
 checks:
   scripts: [checks/transvections.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 21, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # Transvections and why they generate SL_n
@@ -91,7 +93,7 @@ Throughout, $F$ is a field, $F^\ast$ its group of non-zero elements under multip
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.linear.pair-diagonal-over-f5-and-euclid-over-z check=script -->
+<!-- unit: kind=pair id=grp.linear.pair-diagonal-over-f5-and-euclid-over-z check=attacked,script -->
 **Reducing to the identity with row additions only.** In both cases the only move allowed is "add a multiple of one row to another", that is, multiplication on the left (or, at the very end, on the right) by an elementary transvection. No row may be swapped and no row may be scaled.
 
 *Case 1: $\mathrm{diag}(2, 3)$ in $SL_2(\mathbb{F}_5)$.* In $\mathbb{F}_5$, $2 \cdot 3 = 6 = 1$, so the matrix $A$ with rows $(2, 0)$ and $(0, 3)$ has determinant $1$. The entry in the corner is $2$, and it cannot be divided by $2$ without scaling a row. So first make the entry below it non-zero, then use it.
@@ -117,13 +119,13 @@ a word in the two matrices $E_{12}(1)$ and $E_{21}(1)$ alone.
 <details>
 <summary>What the two cases share</summary>
 
-Both drive the first column to $(1, 0)$, after which the matrix is $E_{12}(b)$ for some $b$: the second column is $(b, d)$ and the determinant, which row additions never change, forces $d = 1$. Over the field $\mathbb{F}_5$ one division does it, once a non-zero entry has been put below the corner: add $\frac{1 - a_{11}}{a_{21}}$ times row $2$ to row $1$. Over $\mathbb{Z}$ the division is repeated, with remainders, which is the Euclidean algorithm on the column; it ends at $1$ because the two entries of a column of a matrix of determinant $1$ have no common factor. No scaling is needed because the determinant was $1$ from the start and every step keeps it. With determinant $2$ the reduction over $\mathbb{F}_5$ would end at $\mathrm{diag}(1, 2)$, not at $I$: row additions cannot change the determinant, so a matrix of determinant other than $1$ is never a product of them. The theorem of this lesson is that over every field the first case is typical: every matrix of determinant $1$ is a product of elementary transvections ([[grp.linear.transvections-generate]]). The second case is the theorem on $SL_2(\mathbb{Z})$ ([[grp.linear.sl2-over-the-integers]]).
+Both drive the first column to $(1, 0)$, after which the matrix is $E_{12}(b)$ for some $b$: the second column is $(b, d)$ and the determinant, which row additions never change, forces $d = 1$. Over the field $\mathbb{F}_5$ one division does it, once a non-zero entry has been put below the corner: add $\frac{1 - a_{11}}{a_{21}}$ times row $2$ to row $1$. Over $\mathbb{Z}$ the division is repeated, with remainders, which is the Euclidean algorithm on the column; it ends at $\pm 1$ (here at $1$) because the two entries of a column of a matrix of determinant $1$ have no common factor other than $\pm 1$. No scaling is needed because the determinant was $1$ from the start and every step keeps it. With determinant $2$ the reduction over $\mathbb{F}_5$ would end at $\mathrm{diag}(1, 2)$, not at $I$: row additions cannot change the determinant, so a matrix of determinant other than $1$ is never a product of them. The theorem of this lesson is that over every field the first case is typical: every matrix of determinant $1$ is a product of elementary transvections ([[grp.linear.transvections-generate]]). The second case is the theorem on $SL_2(\mathbb{Z})$ ([[grp.linear.sl2-over-the-integers]]).
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.linear.transvection check=none -->
+<!-- unit: kind=definition id=grp.linear.transvection check=attacked -->
 **Definition (transvection).** Let $n \ge 2$. A *transvection* of $F^n$ is a linear map of the form
 
 $$t_{u,f}(v) = v + f(v)\, u, \qquad\text{that is,}\qquad t_{u,f} = I + uf,$$
@@ -132,21 +134,21 @@ where $u \in F^n$ is a non-zero vector and $f$ is a non-zero linear form with $f
 
 For $i \ne j$ and $c \ne 0$ the elementary transvection $E_{ij}(c)$ is a transvection: $E_{ij}(c) v = v + c v_j\, e_i$, so $E_{ij}(c) = t_{e_i,\, c e_j^\ast}$, and $c e_j^\ast(e_i) = 0$ because $i \ne j$. A transvection has determinant $1$, and has order $p$ when $F$ has characteristic $p$ and infinite order when $F$ has characteristic $0$ (parts 3 and 4 of [[grp.linear.transvection-properties]]). In dimension $1$ there are no transvections: a non-zero form on $F^1$ vanishes only at $0$, so $f(u) = 0$ forces $u = 0$.
 
-<!-- unit: kind=theorem id=grp.linear.transvection-properties check=none -->
+<!-- unit: kind=theorem id=grp.linear.transvection-properties check=attacked -->
 **Theorem (basic properties of transvections).** Let $n \ge 2$ and $g \in GL_n(F)$.
 
 1. The following are equivalent: (a) $g$ is a transvection; (b) $g \ne I$, and there is a hyperplane $H$ with $gh = h$ for every $h \in H$ and $gv - v \in H$ for every $v \in F^n$; (c) $g \ne I$, the matrix $N = g - I$ has rank $1$, and $N^2 = 0$. When $g = t_{u,f}$, the hyperplane in (b) is $\ker f$.
 2. $t_{u,f} = t_{u',f'}$ if and only if $u' = cu$ and $f' = c^{-1} f$ for some $c \in F^\ast$.
 3. $\det t_{u,f} = 1$; so every transvection lies in $SL_n(F)$.
-4. For a fixed $u$ and forms $f, f'$ vanishing at $u$, $(I + uf)(I + uf') = I + u(f + f')$. Hence $t_{u,f}^{-1} = t_{u,-f}$ is a transvection, and $t_{u,f}^{\,k} = t_{u,kf}$ for every integer $k \ge 1$. So a transvection has order $p$ when $F$ has characteristic $p$, and infinite order when $F$ has characteristic $0$.
+4. For a fixed $u$ and forms $f, f'$ vanishing at $u$, $(I + uf)(I + uf') = I + u(f + f')$. Hence $t_{u,f}^{-1} = t_{u,-f}$ is a transvection, and $t_{u,f}^{\,k} = I + u(kf)$ for every integer $k \ge 1$, where $kf$ is $f$ added to itself $k$ times (a transvection $t_{u,kf}$ when $kf \ne 0$). So a transvection has order $p$ when $F$ has characteristic $p$, and infinite order when $F$ has characteristic $0$.
 
-<!-- unit: kind=theorem id=grp.linear.conjugacy-of-transvections check=none -->
+<!-- unit: kind=theorem id=grp.linear.conjugacy-of-transvections check=attacked -->
 **Lemma (conjugating a transvection).** Let $n \ge 2$.
 
 1. For $g \in GL_n(F)$, $\ g\, t_{u,f}\, g^{-1} = t_{gu,\ f \circ g^{-1}}$. In words: conjugation by $g$ carries the direction $u$ to $gu$ and the fixed hyperplane $\ker f$ to $g(\ker f)$.
 2. For $c, c' \in F^\ast$, the matrices $E_{12}(c)$ and $E_{12}(c')$ of $SL_2(F)$ are conjugate in $SL_2(F)$ if and only if $c'/c \in (F^\ast)^2$.
 
-<!-- unit: kind=theorem id=grp.linear.elementary-matrix-relations check=none -->
+<!-- unit: kind=theorem id=grp.linear.elementary-matrix-relations check=attacked -->
 **Theorem (relations among elementary transvections).** Let $n \ge 2$, let $i, j, k, l$ be indices with $i \ne j$ and $k \ne l$, and let $a, b \in F$.
 
 1. $E_{ij}(a) E_{ij}(b) = E_{ij}(a + b)$. In particular $E_{ij}(a)^{-1} = E_{ij}(-a)$ and $E_{ij}(a)^m = E_{ij}(ma)$ for every integer $m$.
@@ -154,7 +156,7 @@ For $i \ne j$ and $c \ne 0$ the elementary transvection $E_{ij}(c)$ is a transve
 3. If $j \ne k$ and $i \ne l$, then $E_{ij}(a)$ and $E_{kl}(b)$ commute.
 4. For an invertible diagonal matrix $D = \mathrm{diag}(d_1, \dots, d_n)$, $D E_{ij}(a) D^{-1} = E_{ij}(d_i d_j^{-1} a)$, and so $[D, E_{ij}(a)] = E_{ij}\big((d_i d_j^{-1} - 1)a\big)$.
 
-<!-- unit: kind=theorem id=grp.linear.transvections-generate check=none -->
+<!-- unit: kind=theorem id=grp.linear.transvections-generate check=attacked -->
 **Theorem (transvections generate $SL_n$).** Let $F$ be a field and $n \ge 1$.
 
 1. $SL_n(F)$ is generated by the elementary transvections $E_{ij}(c)$, $1 \le i, j \le n$, $i \ne j$, $c \in F$.
@@ -162,17 +164,17 @@ For $i \ne j$ and $c \ne 0$ the elementary transvection $E_{ij}(c)$ is a transve
 
 For $n = 1$ both sets are empty and $SL_1(F) = \lbrace 1 \rbrace$ is the subgroup they generate. Proof A below proves part 1 in a stronger form: for every $A \in GL_n(F)$ there are products $P$ and $Q$ of elementary transvections with $PAQ = \mathrm{diag}(1, \dots, 1, \det A)$. Proof B proves part 2 directly and then deduces part 1.
 
-<!-- unit: kind=theorem id=grp.linear.row-reduction-in-gl check=none -->
+<!-- unit: kind=theorem id=grp.linear.row-reduction-in-gl check=attacked -->
 **Corollary (row reduction in $GL_n$).** Let $n \ge 1$. Every $A \in GL_n(F)$ can be written $A = X \cdot \mathrm{diag}(1, \dots, 1, \det A)$ with $X$ a product of elementary transvections. So $GL_n(F)$ is generated by the elementary transvections together with the matrices $\mathrm{diag}(1, \dots, 1, d)$, $d \in F^\ast$.
 
-<!-- unit: kind=theorem id=grp.linear.transvections-conjugate check=none -->
+<!-- unit: kind=theorem id=grp.linear.transvections-conjugate check=attacked -->
 **Theorem (conjugacy of transvections).** Let $n \ge 2$.
 
 1. Every transvection is conjugate in $GL_n(F)$ to $E_{12}(1)$; so all transvections are conjugate in $GL_n(F)$.
 2. If $n \ge 3$, all transvections are conjugate in $SL_n(F)$.
 3. If $n = 2$, every transvection is conjugate in $SL_2(F)$ to $E_{12}(c)$ for some $c \in F^\ast$, and the rule "the class of $E_{12}(c)$ goes to the coset $c(F^\ast)^2$" is a bijection from the set of $SL_2(F)$-conjugacy classes of transvections to $F^\ast/(F^\ast)^2$. Over $\mathbb{F}_q$ there is one class when $q$ is even, and two classes of $(q^2 - 1)/2$ transvections each when $q$ is odd.
 
-<!-- unit: kind=theorem id=grp.linear.sl-perfect check=none -->
+<!-- unit: kind=theorem id=grp.linear.sl-perfect check=attacked -->
 **Theorem (derived subgroups of $SL_n$ and $GL_n$).** Let $n \ge 2$.
 
 1. $SL_n(F)$ is perfect, unless $n = 2$ and $F$ has $2$ or $3$ elements.
@@ -180,7 +182,7 @@ For $n = 1$ both sets are empty and $SL_1(F) = \lbrace 1 \rbrace$ is the subgrou
 
 The exceptions are genuine: $SL_2(\mathbb{F}_2)'$ has index $2$ and $SL_2(\mathbb{F}_3)'$ has index $3$ in their groups ([[grp.linear.false-sl2-always-perfect]]), and $GL_2(\mathbb{F}_2)' \ne SL_2(\mathbb{F}_2)$ ([[grp.linear.false-derived-subgroup-of-gl2-f2]]). For $n = 1$, $GL_1(F) = F^\ast$ is abelian and both statements hold with $SL_1(F) = \lbrace 1 \rbrace$.
 
-<!-- unit: kind=theorem id=grp.linear.sl2-over-the-integers check=none -->
+<!-- unit: kind=theorem id=grp.linear.sl2-over-the-integers check=attacked -->
 **Theorem ($SL_2$ over the integers).** Let $SL_2(\mathbb{Z})$ be the group of $2 \times 2$ integer matrices of determinant $1$ (the inverse of such a matrix, with rows $(d, -b)$ and $(-c, a)$, has integer entries).
 
 1. $SL_2(\mathbb{Z})$ is generated by the two matrices $E_{12}(1)$ and $E_{21}(1)$.
@@ -188,7 +190,7 @@ The exceptions are genuine: $SL_2(\mathbb{F}_2)'$ has index $2$ and $SL_2(\mathb
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.linear.transvection-properties.proof-adapted-basis of=grp.linear.transvection-properties check=none -->
+<!-- unit: kind=proof id=grp.linear.transvection-properties.proof-adapted-basis of=grp.linear.transvection-properties check=attacked -->
 **Proof of the basic properties: look at $g - I$, then choose a basis adapted to it.**
 
 *Idea.* Everything about $t_{u,f}$ is visible in $N = t_{u,f} - I$, the map $v \mapsto f(v)u$: its image is the line $\langle u \rangle$ and its kernel the hyperplane $\ker f$, and $f(u) = 0$ says the image lies in the kernel. In a basis that starts in $\ker f$ and ends outside it, $t_{u,f}$ is unitriangular.
@@ -204,7 +206,7 @@ The exceptions are genuine: $SL_2(\mathbb{F}_2)'$ has index $2$ and $SL_2(\mathb
 *Uses.* [[grp.linear.regular-action-on-bases]]; rank and nullity; the determinant of a triangular matrix.
 *Packaging.* Direct; part 4 by induction on $k$.
 
-<!-- unit: kind=proof id=grp.linear.conjugacy-of-transvections.proof-carry-the-vector-and-the-form of=grp.linear.conjugacy-of-transvections check=none -->
+<!-- unit: kind=proof id=grp.linear.conjugacy-of-transvections.proof-carry-the-vector-and-the-form of=grp.linear.conjugacy-of-transvections check=attacked -->
 **Proof of the lemma on conjugation: carry the vector and the form.**
 
 *Idea.* A transvection is described by a vector and a form; conjugating by $g$ transports both. In $SL_2$ a conjugating matrix must keep the line $\langle e_1 \rangle$, and the triangular matrices of determinant $1$ can rescale $E_{12}(c)$ only by squares.
@@ -216,7 +218,7 @@ The exceptions are genuine: $SL_2(\mathbb{F}_2)'$ has index $2$ and $SL_2(\mathb
 *Uses.* [[grp.linear.transvection-properties]], part 2.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.elementary-matrix-relations.proof-multiply-matrix-units of=grp.linear.elementary-matrix-relations check=none -->
+<!-- unit: kind=proof id=grp.linear.elementary-matrix-relations.proof-multiply-matrix-units of=grp.linear.elementary-matrix-relations check=attacked -->
 **Proof of the relations: multiply out with the rule for matrix units.**
 
 *Idea.* Every product expands into $I$ plus multiples of matrix units, and the rule $e_{ij} e_{kl} = e_{il}$ if $j = k$, $0$ otherwise, kills almost every cross term.
@@ -232,7 +234,7 @@ The exceptions are genuine: $SL_2(\mathbb{F}_2)'$ has index $2$ and $SL_2(\mathb
 *Uses.* Matrix multiplication only.
 *Packaging.* Direct computation.
 
-<!-- unit: kind=proof id=grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings of=grp.linear.transvections-generate check=none -->
+<!-- unit: kind=proof id=grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings of=grp.linear.transvections-generate check=attacked -->
 **Proof A that transvections generate: row reduction without swaps or scalings.**
 
 *Idea.* Row reduction usually swaps rows and divides a row by its pivot. Neither is needed: adding a suitable multiple of a lower row to the top row turns the corner entry into $1$, after which additions clear the first row and column, and induction on $n$ finishes. The determinant never changes, so what is left at the end is $\mathrm{diag}(1, \dots, 1, \det A)$.
@@ -258,7 +260,7 @@ If $\det A = 1$ this says $PAQ = I$, so $A = P^{-1} Q^{-1}$. The inverse of a pr
 *Uses.* [[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]] (part 3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal matrix.
 *Packaging.* Induction on $n$; inside each step a direct construction.
 
-<!-- unit: kind=proof id=grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension of=grp.linear.transvections-generate check=none -->
+<!-- unit: kind=proof id=grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension of=grp.linear.transvections-generate check=attacked -->
 **Proof B that transvections generate: move a vector, then induct on the dimension.**
 
 *Idea.* The transvections move any non-zero vector to any other in at most two steps. So any $g \in SL_n(F)$ can be corrected by transvections until it fixes $e_1$; what remains is a matrix of determinant $1$ in the stabiliser of $e_1$, which is handled by the case $n - 1$. This proves part 2. To reach the elementary transvections, a conjugation moves the direction of any transvection to $e_1$, where it becomes a product of $E_{1l}(c)$.
@@ -288,9 +290,9 @@ because $e_{1l} e_{1m} = 0$ for $l, m \ge 2$, so the product has no cross terms.
 *Uses.* [[grp.linear.transvection-properties]] (parts 1 and 3), [[grp.linear.conjugacy-of-transvections]] (part 1), [[grp.foundations.generated-subgroup]]; that a linear form may be prescribed on a basis.
 *Packaging.* Induction on $n$; Step 4 is a direct reduction.
 
-**Comparing the two proofs.** They differ in idea. Proof A is an algorithm on entries: it never looks at vectors or subspaces, it uses division only by an entry already known to be non-zero, and it proves more than generation, namely the normal form $PAQ = \mathrm{diag}(1, \dots, 1, \det A)$, which is the whole of [[grp.linear.row-reduction-in-gl]]. It is the proof that adapts to the integers ([[grp.linear.sl2-over-the-integers]]), where the corner entry is reduced by repeated division with remainder instead of one division. Proof B is geometric: it uses that the group generated is transitive on non-zero vectors and that the stabiliser of a vector, modulo the transvections with that direction, is the same kind of group one dimension down. It proves generation by all transvections, and needs a conjugation (Step 4) to reach the elementary ones. Proof B is the one that generalises to groups that preserve a form, such as symplectic groups, where there are no elementary matrices to row-reduce with but there are still transvections preserving the form and the same induction on a stabiliser works. Both are the move "multiply an arbitrary element by generators until it is the identity" ([[tech.reduce-to-the-identity-by-generators]]); the sorting proof of [[grp.permutations.generators-of-sn]] is Proof A's counterpart for $S_n$.
+**Comparing the two proofs.** They differ in idea. Proof A is an algorithm on entries: it never looks at vectors or subspaces, it uses division only by an entry already known to be non-zero, and it proves more than generation, namely the normal form $PAQ = \mathrm{diag}(1, \dots, 1, \det A)$, which is the whole of [[grp.linear.row-reduction-in-gl]]. It is the proof that adapts to the integers ([[grp.linear.sl2-over-the-integers]]), where the corner entry is reduced by repeated division with remainder instead of one division. Proof B is geometric: it uses that the group generated is transitive on non-zero vectors and that the stabiliser of a vector, modulo the transvections with that direction, is the same kind of group one dimension down. It proves generation by all transvections, and needs a conjugation (Step 4) to reach the elementary ones. Proof B is the one that generalises to groups that preserve a form, such as symplectic groups: there most $E_{ij}(c)$ do not preserve the form, so row reduction by them leaves the group, but there are still transvections that preserve the form, and the same induction on a stabiliser works. Both are the move "multiply an arbitrary element by generators until it is the identity" ([[tech.reduce-to-the-identity-by-generators]]); the sorting proof of [[grp.permutations.generators-of-sn]] is Proof A's counterpart for $S_n$.
 
-<!-- unit: kind=proof id=grp.linear.row-reduction-in-gl.proof-divide-by-the-determinant-matrix of=grp.linear.row-reduction-in-gl check=none -->
+<!-- unit: kind=proof id=grp.linear.row-reduction-in-gl.proof-divide-by-the-determinant-matrix of=grp.linear.row-reduction-in-gl check=attacked -->
 **Proof of the corollary: divide by the diagonal matrix.**
 
 *Idea.* $A$ and $\mathrm{diag}(1, \dots, 1, \det A)$ have the same determinant, so their quotient lies in $SL_n(F)$.
@@ -300,7 +302,7 @@ Let $A \in GL_n(F)$ and $\Delta = \mathrm{diag}(1, \dots, 1, \det A)$, which is 
 *Uses.* [[grp.linear.transvections-generate]]; multiplicativity of the determinant.
 *Packaging.* Direct. Proof A of [[grp.linear.transvections-generate]] gives the same factorisation by another route ($A = P^{-1} \Delta Q^{-1}$, and $\Delta Q^{-1} \Delta^{-1}$ is again a product of elementary transvections by part 4 of [[grp.linear.elementary-matrix-relations]]); that is not a new idea, so it is not written out as a second proof.
 
-<!-- unit: kind=proof id=grp.linear.transvections-conjugate.proof-adapt-a-basis-to-the-transvection of=grp.linear.transvections-conjugate check=none -->
+<!-- unit: kind=proof id=grp.linear.transvections-conjugate.proof-adapt-a-basis-to-the-transvection of=grp.linear.transvections-conjugate check=attacked -->
 **Proof of the conjugacy theorem: adapt a basis to the transvection.**
 
 *Idea.* In a basis that starts with the direction $u$, then a vector on which $f$ is $1$, then vectors of $\ker f$, the transvection $t_{u,f}$ has the matrix $E_{12}(1)$. The basis can be changed to give the change-of-basis matrix determinant $1$ by rescaling a vector of $\ker f$ other than $u$; when $n = 2$ there is no such vector, and rescaling $u$ instead changes the entry $1$.
@@ -320,7 +322,7 @@ Let $t = t_{u,f}$ with $n \ge 2$.
 
 **On a second proof.** Part 1 could also be read off the rational canonical form: $t - I$ is a non-zero matrix with square $0$, of rank $1$, and two such matrices are similar. But proving that two rank-one matrices of square zero are similar is exactly the choice of basis made above, so this is the same idea, and the theorem is given one proof.
 
-<!-- unit: kind=proof id=grp.linear.sl-perfect.proof-a-transvection-is-a-commutator of=grp.linear.sl-perfect check=none -->
+<!-- unit: kind=proof id=grp.linear.sl-perfect.proof-a-transvection-is-a-commutator of=grp.linear.sl-perfect check=attacked -->
 **Proof of the theorem on derived subgroups: every elementary transvection is a commutator.**
 
 *Idea.* Since the elementary transvections generate $SL_n(F)$, it is enough to write each of them as a commutator of elements of the group. When $n \ge 3$ a third index makes room: $E_{ij}(c) = [E_{ik}(c), E_{kj}(1)]$. When $n = 2$ a diagonal matrix $\mathrm{diag}(a, a^{-1})$ rescales $E_{12}(c)$ by $a^2$, and the commutator is $E_{12}((a^2 - 1)c)$, which is useful once some $a$ has $a^2 \ne 1$.
@@ -338,12 +340,12 @@ In any group $G$ the derived subgroup lies in $G$, so to show $SL_n(F)' = SL_n(F
 
 The proof uses $n \ge 3$ or $\lvert F \rvert > 3$ exactly once, to find room for a commutator, and its failure in the remaining cases is not a weakness of the proof: [[grp.linear.false-sl2-always-perfect]] shows that both $SL_2(\mathbb{F}_2)$ and $SL_2(\mathbb{F}_3)$ have abelian quotients of order $2$ and $3$. Only one proof is given. Over a finite field one could instead count, but the identity above is shorter and works over every field.
 
-<!-- unit: kind=proof id=grp.linear.sl2-over-the-integers.proof-euclidean-algorithm-on-a-column of=grp.linear.sl2-over-the-integers check=none -->
+<!-- unit: kind=proof id=grp.linear.sl2-over-the-integers.proof-euclidean-algorithm-on-a-column of=grp.linear.sl2-over-the-integers check=attacked -->
 **Proof of the theorem on $SL_2(\mathbb{Z})$: the Euclidean algorithm on the first column.**
 
 *Idea.* Multiplying on the left by a power of $E_{12}(1)$ or of $E_{21}(1)$ subtracts a multiple of one row from the other, which on the first column is one step of division with remainder. The entries shrink until one is $0$; the determinant forces the other to be $\pm 1$, and $-I$ is itself a word in the generators. Modulo $m$ the same reduction works once one step has made the corner entry a unit.
 
-*Part 1.* Let $H$ be the subgroup generated by $x = E_{12}(1)$ and $y = E_{21}(1)$. By part 1 of [[grp.linear.elementary-matrix-relations]], $x^k = E_{12}(k)$ and $y^k = E_{21}(k)$ for every integer $k$, so $H$ contains every $E_{12}(k)$ and $E_{21}(k)$ with $k \in \mathbb{Z}$. It also contains $-I$: the matrix $w = E_{12}(1) E_{21}(-1) E_{12}(1)$ has rows $(0, 1)$ and $(-1, 0)$ ([[grp.linear.eg-quarter-turn-as-three-transvections]]), and $w^2 = -I$.
+*Part 1.* Let $H$ be the subgroup generated by $x = E_{12}(1)$ and $y = E_{21}(1)$. By part 1 of [[grp.linear.elementary-matrix-relations]], $x^k = E_{12}(k)$ and $y^k = E_{21}(k)$ for every integer $k$, so $H$ contains every $E_{12}(k)$ and $E_{21}(k)$ with $k \in \mathbb{Z}$. It also contains $-I$: the matrix $\Omega = E_{12}(1) E_{21}(-1) E_{12}(1)$ has rows $(0, 1)$ and $(-1, 0)$ ([[grp.linear.eg-quarter-turn-as-three-transvections]]), and $\Omega^2 = -I$.
 
 Let $A \in SL_2(\mathbb{Z})$ with first column $(a, c)$. Since $ad - bc = 1$, any common divisor of $a$ and $c$ divides $1$. While both $a$ and $c$ are non-zero, do the following. If $\lvert a \rvert \ge \lvert c \rvert$, write $a = sc + r$ with $s \in \mathbb{Z}$ and $0 \le r < \lvert c \rvert$, and replace $A$ by $E_{12}(-s)A$, whose first column is $(r, c)$. If $\lvert c \rvert > \lvert a \rvert$, write $c = sa + r$ with $0 \le r < \lvert a \rvert$ and replace $A$ by $E_{21}(-s)A$, whose first column is $(a, r)$. In both cases the larger of the two absolute values is replaced by a smaller non-negative integer, so the non-negative integer $\lvert a \rvert + \lvert c \rvert$ decreases strictly, and the process stops: one entry of the column becomes $0$. Each step multiplied by an element of $H$ and kept the determinant equal to $1$, so the entries of the first column still have no common divisor except $\pm 1$, and the non-zero one is $\pm 1$.
 
@@ -356,21 +358,21 @@ If the column is $(0, \varepsilon)$ with $\varepsilon = \pm 1$, multiply by $E_{
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.linear.eg-quarter-turn-as-three-transvections check=script -->
+<!-- unit: kind=example id=grp.linear.eg-quarter-turn-as-three-transvections check=attacked,script -->
 **Example (the quarter turn as three transvections).** Over every field, and over $\mathbb{Z}$,
 
-$$E_{12}(1)\, E_{21}(-1)\, E_{12}(1) = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = w.$$
+$$E_{12}(1)\, E_{21}(-1)\, E_{12}(1) = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = \Omega.$$
 
-Over $\mathbb{R}$, $w$ is the rotation through $-\pi/2$. It is a "swap with a sign": it exchanges the two rows and changes the sign of one. Its square is $-I$, so $-I$ is a product of six elementary transvections. With a general $a \in F^\ast$, the same multiplication gives $E_{12}(a) E_{21}(-a^{-1}) E_{12}(a)$ with rows $(0, a)$ and $(-a^{-1}, 0)$. Over $\mathbb{F}_2$, where $-1 = 1$, $w$ is the swap with rows $(0, 1)$ and $(1, 0)$ itself.
+Over $\mathbb{R}$, $\Omega$ is the rotation through $-\pi/2$. It is a "swap with a sign": it exchanges the two rows and changes the sign of one. Its square is $-I$, so $-I$ is a product of six elementary transvections. With a general $a \in F^\ast$, the same multiplication gives $E_{12}(a) E_{21}(-a^{-1}) E_{12}(a)$ with rows $(0, a)$ and $(-a^{-1}, 0)$. Over $\mathbb{F}_2$, where $-1 = 1$, $\Omega$ is the swap with rows $(0, 1)$ and $(1, 0)$ itself. (The letter $\Omega$ is used because $w$ names the generator of $\mathbb{F}_4$.)
 
-<!-- unit: kind=example id=grp.linear.eg-diagonal-matrix-as-transvections check=script -->
+<!-- unit: kind=example id=grp.linear.eg-diagonal-matrix-as-transvections check=attacked,script -->
 **Example ($\mathrm{diag}(a, a^{-1})$ as four elementary transvections).** Let $a \in F^\ast$. Running Proof A on $A = \mathrm{diag}(a, a^{-1})$ with $a \ne 1$: the first column has zero below the corner, so Step 1 adds row $1$ to row $2$, giving rows $(a, 0)$ and $(a, a^{-1})$; Step 2 adds $(1 - a)/a$ times row $2$ to row $1$, giving rows $(1, (1 - a)a^{-2})$ and $(a, a^{-1})$; Step 3 subtracts $a$ times row $1$ from row $2$, giving rows $(1, (1 - a)a^{-2})$ and $(0, 1)$, since $a^{-1} - (1 - a)a^{-1} = 1$; and this is $E_{12}((1 - a)a^{-2})$. So $E_{21}(-a) E_{12}((1 - a)a^{-1}) E_{21}(1)\, A = E_{12}(a^{-2} - a^{-1})$, and
 
 $$\mathrm{diag}(a, a^{-1}) = E_{21}(-1)\; E_{12}(1 - a^{-1})\; E_{21}(a)\; E_{12}(a^{-2} - a^{-1}).$$
 
 The identity holds for $a = 1$ too (the right side is $E_{21}(-1) E_{21}(1) = I$), and in every characteristic. With $a = 2$ in $\mathbb{F}_5$ ($a^{-1} = 3$, $a^{-2} = 4$) it is the factorisation $E_{21}(4) E_{12}(3) E_{21}(2) E_{12}(1)$ of the pair. A diagonal matrix other than $I$ cannot be written with fewer than four elementary transvections (Exercise 17).
 
-<!-- unit: kind=example id=grp.linear.eg-reduce-a-matrix-in-sl3-f2 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-reduce-a-matrix-in-sl3-f2 check=attacked,script -->
 **Example (a matrix of $SL_3(\mathbb{F}_2)$ reduced step by step).** Let $A$ have rows $(0, 1, 1)$, $(1, 1, 0)$, $(1, 0, 0)$ over $\mathbb{F}_2$. Expanding along the first row, $\det A = 0 - 1 \cdot (0 - 0) + 1 \cdot (0 - 1) = -1 = 1$. Over $\mathbb{F}_2$ every elementary transvection is $E_{ij}(1)$ or $I$, and $E_{ij}(1)^{-1} = E_{ij}(1)$.
 
 - Step 2 (the corner is $0$, and $a_{21} = 1$): $E_{12}(1)$ adds row $2$ to row $1$; rows $(1, 0, 1)$, $(1, 1, 0)$, $(1, 0, 0)$.
@@ -380,35 +382,35 @@ The identity holds for $a = 1$ too (the right side is $E_{21}(-1) E_{21}(1) = I$
 
 So $E_{31}(1) E_{21}(1) E_{12}(1)\, A\, E_{13}(1) E_{23}(1) = I$, and $A = E_{12}(1) E_{21}(1) E_{31}(1)\, E_{23}(1) E_{13}(1)$.
 
-<!-- unit: kind=example id=grp.linear.eg-counting-transvections check=script -->
+<!-- unit: kind=example id=grp.linear.eg-counting-transvections check=attacked -->
 **Example (how many transvections).** Over $\mathbb{F}_q$, with $n \ge 2$, choose the pair $(u, f)$: there are $q^n - 1$ non-zero vectors $u$, and for each, the forms vanishing at $u$ form a space of dimension $n - 1$, of which $q^{n-1} - 1$ are non-zero. By part 2 of [[grp.linear.transvection-properties]] each transvection comes from exactly $q - 1$ pairs, namely $(cu, c^{-1}f)$ for $c \in \mathbb{F}_q^\ast$. So $SL_n(\mathbb{F}_q)$ contains
 
 $$\frac{(q^n - 1)(q^{n-1} - 1)}{q - 1}$$
 
-transvections: $q^2 - 1$ when $n = 2$, which is $3$, $8$, $15$, $24$ for $q = 2, 3, 4, 5$; and $21$ in $SL_3(\mathbb{F}_2)$, $104$ in $SL_3(\mathbb{F}_3)$. In $SL_2(\mathbb{F}_2)$ the three transvections are the three elements of order $2$; in $SL_3(\mathbb{F}_2)$ the $21$ transvections are again exactly the elements of order $2$, since an element $g$ of order $2$ in characteristic $2$ has $(g - I)^2 = g^2 - I = 0$, so $g - I$ has rank $1$ (rank $2$ would need an image of dimension $2$ inside a kernel of dimension $1$).
+transvections: $q^2 - 1$ when $n = 2$, which is $3$, $8$, $15$, $24$ for $q = 2, 3, 4, 5$; and $21$ in $SL_3(\mathbb{F}_2)$, $104$ in $SL_3(\mathbb{F}_3)$. In $SL_2(\mathbb{F}_2)$ the three transvections are the three elements of order $2$; in $SL_3(\mathbb{F}_2)$ the $21$ transvections are again exactly the elements of order $2$, since an element $g$ of order $2$ in characteristic $2$ has $(g - I)^2 = g^2 - I = 0$, so the image of $g - I$ lies in its kernel; the two dimensions add up to $3$, so the rank of $g - I$ is at most $1$, and it is not $0$ because $g \ne I$. By part 1 of [[grp.linear.transvection-properties]], $g$ is a transvection.
 
-<!-- unit: kind=example id=grp.linear.eg-euclid-on-a-matrix-of-sl2-z check=script -->
+<!-- unit: kind=example id=grp.linear.eg-euclid-on-a-matrix-of-sl2-z check=attacked,script -->
 **Example (the Euclidean algorithm on a matrix of $SL_2(\mathbb{Z})$).** Let $A$ have rows $(7, 5)$ and $(4, 3)$; $\det A = 21 - 20 = 1$. Following Part 1 of the proof of [[grp.linear.sl2-over-the-integers]]: $7 = 1 \cdot 4 + 3$, so $E_{12}(-1)$ gives rows $(3, 2)$, $(4, 3)$; $4 = 1 \cdot 3 + 1$, so $E_{21}(-1)$ gives $(3, 2)$, $(1, 1)$; $3 = 3 \cdot 1 + 0$, so $E_{12}(-3)$ gives $(0, -1)$, $(1, 1)$. The column is $(0, 1)$: $E_{12}(1)$ gives $(1, 0)$, $(1, 1)$, and $E_{21}(-1)$ gives $I$. So $E_{21}(-1) E_{12}(1) E_{12}(-3) E_{21}(-1) E_{12}(-1) A = I$; merging $E_{12}(1) E_{12}(-3) = E_{12}(-2)$ and inverting,
 
 $$\begin{pmatrix} 7 & 5 \\ 4 & 3 \end{pmatrix} = E_{12}(1)\, E_{21}(1)\, E_{12}(2)\, E_{21}(1).$$
 
-For $-A$ the same steps end at $-I$, and $-A = w^2 A$ with $w$ the quarter turn: this is where $-I$ enters the proof.
+Multiplying $-A$ on the left by the same five matrices gives $-I$, and $-A = \Omega^2 A$ with $\Omega$ the quarter turn: this is where $-I$ enters the proof. (Part 1 run on $-A$ itself takes other steps, because its remainders are non-negative: $-7 = 2 \cdot (-4) + 1$, so its first step is $E_{12}(-2)$.)
 
-<!-- unit: kind=example id=grp.linear.eg-row-swap-not-a-product-of-transvections check=none -->
-**Non-example (a swap and a sign change are not products of transvections).** Let $F$ have characteristic other than $2$, so that $-1 \ne 1$. The matrices $\mathrm{diag}(-1, 1)$ and $s$, with rows $(0, 1)$ and $(1, 0)$, have determinant $-1$. Every transvection has determinant $1$ ([[grp.linear.transvection-properties]]), so every product of transvections has determinant $1$, and neither matrix is such a product. What row reduction inside $SL_n$ uses in place of a swap is the quarter turn $w$, a swap with one sign changed. In characteristic $2$, $\mathrm{diag}(-1, 1) = I$ and $s = w$ is a product of three elementary transvections.
+<!-- unit: kind=example id=grp.linear.eg-row-swap-not-a-product-of-transvections check=attacked -->
+**Non-example (a swap and a sign change are not products of transvections).** Let $F$ have characteristic other than $2$, so that $-1 \ne 1$. The matrices $\mathrm{diag}(-1, 1)$ and $s$, with rows $(0, 1)$ and $(1, 0)$, have determinant $-1$. Every transvection has determinant $1$ ([[grp.linear.transvection-properties]]), so every product of transvections has determinant $1$, and neither matrix is such a product. What row reduction inside $SL_n$ uses in place of a swap is the quarter turn $\Omega$, a swap with one sign changed. In characteristic $2$, $\mathrm{diag}(-1, 1) = I$ and $s = \Omega$ is a product of three elementary transvections.
 
-<!-- unit: kind=false-statement id=grp.linear.false-sl2-always-perfect check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-sl2-always-perfect check=attacked,script -->
 **False: "$SL_2(F)$ is perfect for every field $F$."**
 
 *Why it is tempting.* For $n \ge 3$ the proof of [[grp.linear.sl-perfect]] works over every field, and for $n = 2$ the identity $[\mathrm{diag}(a, a^{-1}), E_{12}(x)] = E_{12}((a^2 - 1)x)$ looks as though it always produces every $E_{12}(c)$.
 
 *Witness 1: $SL_2(\mathbb{F}_2)$, of order $6$.* Let $x = E_{12}(1)$, $y = E_{21}(1)$ and $r = xy$, with rows $(0, 1)$ and $(1, 1)$ (since $2 = 0$). Then $r^2$ has rows $(1, 1)$ and $(1, 0)$ and $r^3 = I$, so $R = \lbrace I, r, r^2 \rbrace$ is a subgroup of order $3$, of index $2$, hence normal ([[grp.cosets.index-two-normal]]), with quotient of order $2$, which is abelian. So $SL_2(\mathbb{F}_2)' \le R$. Since $x = x^{-1}$ and $y = y^{-1}$, $[x, y] = xyxy = r^2$, which generates $R$; so $SL_2(\mathbb{F}_2)' = R$, of index $2$.
 
-*Witness 2: $SL_2(\mathbb{F}_3)$, of order $24$.* Let $i$ have rows $(0, -1)$, $(1, 0)$ and $j$ rows $(1, 1)$, $(1, -1)$, both of determinant $1$. Multiplying out, $i^2 = j^2 = -I$ and $ji = -ij$, where $ij$ has rows $(-1, 1)$, $(1, 1)$. Let $Q = \lbrace \pm I, \pm i, \pm j, \pm ij \rbrace$. Every element of $Q$ is $\pm i^{\alpha} j^{\beta}$ with $\alpha, \beta \in \lbrace 0, 1 \rbrace$, and using $ji = -ij$, $i^2 = j^2 = -I$, a product of two such elements is again of that form; so $Q$ is a subgroup of order $8$. It is normal: by Cayley–Hamilton, $g \in SL_2(\mathbb{F}_3)$ satisfies $g^2 = (\operatorname{tr} g) g - I$, so $g^2 = -I$ exactly when $\operatorname{tr} g = 0$; there are exactly six matrices of determinant $1$ and trace $0$ over $\mathbb{F}_3$ (rows $(a, b)$, $(c, -a)$ with $bc = -1 - a^2$: two with $a = 0$, two with $a = 1$, two with $a = -1$), and $\pm i, \pm j, \pm ij$ are six of them. So $Q$ consists of $\pm I$ and the elements of trace $0$, a description that conjugation preserves, as $-I$ is central and conjugate matrices have the same trace. $SL_2(\mathbb{F}_3)/Q$ has order $3$, so it is cyclic, hence abelian, and $SL_2(\mathbb{F}_3)' \le Q$. Conversely, $[E_{12}(1), E_{21}(1)]$ has rows $(0, -1)$ and $(1, 0)$, which is $i$; and $E_{12}(1)\, i\, E_{12}(1)^{-1} = j$. So $SL_2(\mathbb{F}_3)'$, being normal, contains $i$, $j$ and the group $Q$ they generate. Hence $SL_2(\mathbb{F}_3)' = Q$, of index $3$. This $Q$ is the quaternion group, and the structure of $SL_2(\mathbb{F}_3)$ is taken further in [[grp.linear.sl2-f3-structure]].
+*Witness 2: $SL_2(\mathbb{F}_3)$, of order $24$.* Write bold letters for the three matrices, so that $i$ and $j$ stay free for indices. Let $\mathbf{i}$ have rows $(0, -1)$, $(1, 0)$ and $\mathbf{j}$ rows $(1, 1)$, $(1, -1)$, both of determinant $1$. Multiplying out, $\mathbf{i}^2 = \mathbf{j}^2 = -I$ and $\mathbf{j}\mathbf{i} = -\mathbf{i}\mathbf{j}$, where $\mathbf{k} = \mathbf{i}\mathbf{j}$ has rows $(-1, 1)$, $(1, 1)$. Let $Q = \lbrace \pm I, \pm \mathbf{i}, \pm \mathbf{j}, \pm \mathbf{k} \rbrace$. Every element of $Q$ is $\pm \mathbf{i}^{\alpha} \mathbf{j}^{\beta}$ with $\alpha, \beta \in \lbrace 0, 1 \rbrace$, and using $\mathbf{j}\mathbf{i} = -\mathbf{i}\mathbf{j}$, $\mathbf{i}^2 = \mathbf{j}^2 = -I$, a product of two such elements is again of that form; so $Q$ is a subgroup of order $8$. It is normal: by Cayley–Hamilton, $g \in SL_2(\mathbb{F}_3)$ satisfies $g^2 = (\operatorname{tr} g) g - I$, so $g^2 = -I$ exactly when $\operatorname{tr} g = 0$; there are exactly six matrices of determinant $1$ and trace $0$ over $\mathbb{F}_3$ (rows $(a, b)$, $(c, -a)$ with $bc = -1 - a^2$: two with $a = 0$, two with $a = 1$, two with $a = -1$), and $\pm \mathbf{i}, \pm \mathbf{j}, \pm \mathbf{k}$ are six of them. So $Q$ consists of $\pm I$ and the elements of trace $0$, a description that conjugation preserves, as $-I$ is central and conjugate matrices have the same trace. $SL_2(\mathbb{F}_3)/Q$ has order $3$, so it is cyclic, hence abelian, and $SL_2(\mathbb{F}_3)' \le Q$. Conversely, $[E_{12}(1), E_{21}(1)]$ has rows $(0, -1)$ and $(1, 0)$, which is $\mathbf{i}$; and $E_{12}(1)\, \mathbf{i}\, E_{12}(1)^{-1} = \mathbf{j}$. So $SL_2(\mathbb{F}_3)'$, being normal, contains $\mathbf{i}$, $\mathbf{j}$ and the group $Q$ they generate. Hence $SL_2(\mathbb{F}_3)' = Q$, of index $3$. This $Q$ is the quaternion group, and the structure of $SL_2(\mathbb{F}_3)$ is taken further in [[grp.linear.sl2-f3-structure]].
 
 *Where the argument fails.* The step "choose $a \in F^\ast$ with $a^2 \ne 1$" has no witness: in $\mathbb{F}_2$ and $\mathbb{F}_3$ every non-zero $a$ has $a^2 = 1$, so the commutator $[\mathrm{diag}(a, a^{-1}), E_{12}(x)]$ is always $I$. With $n = 2$ there is no third index for the other identity.
 
-<!-- unit: kind=false-statement id=grp.linear.false-transvections-conjugate-in-sl2 check=none -->
+<!-- unit: kind=false-statement id=grp.linear.false-transvections-conjugate-in-sl2 check=attacked -->
 **False: "any two transvections are conjugate in $SL_2(F)$."**
 
 *Why it is tempting.* All transvections are conjugate in $GL_2(F)$, and in $SL_n(F)$ for every $n \ge 3$ ([[grp.linear.transvections-conjugate]]); and over $\mathbb{F}_2$, $\mathbb{F}_4$ and $\mathbb{C}$ it is true for $SL_2$ as well.
@@ -417,7 +419,7 @@ For $-A$ the same steps end at $-I$, and $-A = w^2 A$ with $w$ the quarter turn:
 
 *Where the argument fails.* The proof for $n \ge 3$ rescales a vector of $\ker f$ other than the direction $u$ to make the change of basis have determinant $1$. When $n = 2$, $\ker f = \langle u \rangle$; rescaling $u$ by $\delta^{-1}$ changes the matrix from $E_{12}(1)$ to $E_{12}(\delta)$, and the class of $\delta$ modulo squares cannot be removed.
 
-<!-- unit: kind=false-statement id=grp.linear.false-product-of-transvections-is-a-transvection check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-product-of-transvections-is-a-transvection check=attacked,script -->
 **False: "the product of two transvections is a transvection or the identity."**
 
 *Why it is tempting.* Two transvections with the same direction, or with the same fixed hyperplane, multiply to a transvection or $I$ (part 4 of [[grp.linear.transvection-properties]], and Exercise 6), and the transvections are the "smallest" elements of $SL_n(F)$.
@@ -426,25 +428,27 @@ For $-A$ the same steps end at $-I$, and $-A = w^2 A$ with $w$ the quarter turn:
 
 *Where the argument fails.* A product of two transvections fixes the vectors of the intersection of their two hyperplanes, which has dimension $n - 2$ when the hyperplanes differ; nothing forces it to fix a whole hyperplane. For $n = 2$ and distinct hyperplanes the intersection is only $\lbrace 0 \rbrace$, and the product above fixes no non-zero vector over $\mathbb{Q}$, where its eigenvalues are $(3 \pm \sqrt 5)/2$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-unipotent-is-a-transvection check=script -->
-**False: "every matrix whose only eigenvalue is $1$ is a transvection or the identity."**
+<!-- unit: kind=false-statement id=grp.linear.false-unipotent-is-a-transvection check=attacked,script -->
+**False: "every unipotent matrix is a transvection or the identity."**
 
-*Why it is tempting.* A transvection $I + N$ has $N^2 = 0$ and so only the eigenvalue $1$, and for $2 \times 2$ matrices the converse holds (Exercise 4).
+Here $g \in GL_n(F)$ is *unipotent* if $g - I$ is nilpotent, that is, $(g - I)^m = 0$ for some $m \ge 1$ ([[grp.linear.unipotent-matrix]]). By linear algebra this holds exactly when the characteristic polynomial of $g$ is $(x - 1)^n$, that is, when $1$ is the only eigenvalue of $g$ in an algebraically closed field containing $F$.
 
-*Witness.* The $3 \times 3$ matrix $J = I + e_{12} + e_{23}$ over $\mathbb{F}_2$, with rows $(1, 1, 0)$, $(0, 1, 1)$, $(0, 0, 1)$. It is triangular with diagonal entries $1$, so $1$ is its only eigenvalue. Its fixed vectors satisfy $v_2 = v_3 = 0$: they form a line, not a hyperplane. Also $(J - I)^2 = e_{13} \ne 0$. Over $\mathbb{F}_2$, $J^2 = I + e_{13} \ne I$ and $J^4 = I$, so $J$ has order $4$, while transvections there have order $2$.
+*Why it is tempting.* A transvection $I + N$ has $N^2 = 0$, so it is unipotent. For $2 \times 2$ matrices the converse holds: a unipotent $g \in GL_2(F)$ other than $I$ has characteristic polynomial $(x - 1)^2$, so $\det g = 1$ and $\operatorname{tr} g = 2$, and Exercise 4 makes it a transvection.
 
-*Where the argument fails.* "Only the eigenvalue $1$" says that $N = J - I$ is nilpotent, $N^n = 0$; a transvection needs $N^2 = 0$ and rank $1$, which for $n \ge 3$ is much more.
+*Witness.* The $3 \times 3$ matrix $J = I + e_{12} + e_{23}$ over $\mathbb{F}_2$, with rows $(1, 1, 0)$, $(0, 1, 1)$, $(0, 0, 1)$. Here $N = J - I = e_{12} + e_{23}$ has $N^2 = e_{13}$ and $N^3 = 0$, so $J$ is unipotent; but $N^2 \ne 0$, so $J$ is not a transvection, and $J \ne I$. Its fixed vectors satisfy $v_2 = v_3 = 0$: they form a line, not a hyperplane. Over $\mathbb{F}_2$, $J^2 = I + e_{13} \ne I$ and $J^4 = I$, so $J$ has order $4$, while transvections there have order $2$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-two-transvections-generate-sl2 check=script -->
+*Where the argument fails.* Unipotence says that $N = g - I$ is nilpotent, so $N^n = 0$; a transvection needs $N^2 = 0$ and rank $1$, which for $n \ge 3$ is much more. The definition has to be read through the characteristic polynomial, not through the eigenvalues that lie in $F$: over $\mathbb{F}_2$ the matrix $g$ with rows $(1, 0, 0)$, $(0, 0, 1)$, $(0, 1, 1)$ fixes $e_1$, so $1$ is an eigenvalue, and $\det g = 1$, so $0$ is not, and $1$ is its only eigenvalue in $\mathbb{F}_2$. But $g$ is not unipotent: its lower right block is the matrix $r$ of [[grp.linear.false-sl2-always-perfect]], with characteristic polynomial $x^2 + x + 1$, so $g$ has characteristic polynomial $(x - 1)(x^2 + x + 1)$; the block of $g - I$ has rows $(1, 1)$, $(1, 0)$ and determinant $1$, so it is invertible and no power of $g - I$ is $0$. And $g$ has order $3$.
+
+<!-- unit: kind=false-statement id=grp.linear.false-two-transvections-generate-sl2 check=attacked,script -->
 **False: "$E_{12}(1)$ and $E_{21}(1)$ generate $SL_2(F)$ for every field $F$."**
 
 *Why it is tempting.* They generate $SL_2(\mathbb{Z})$ ([[grp.linear.sl2-over-the-integers]]) and $SL_2(\mathbb{F}_p)$ for every prime $p$ (Exercise 9).
 
 *Witness.* $F = \mathbb{F}_4$. Both matrices have entries $0$ and $1$, and the matrices with entries in the subfield $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$ and determinant $1$ form a subgroup of $SL_2(\mathbb{F}_4)$ (closed under products, and under inverses because the inverse has rows $(d, -b)$, $(-c, a)$). So the two matrices generate a subgroup of $SL_2(\mathbb{F}_2)$, of order $6$, inside $SL_2(\mathbb{F}_4)$, of order $60$.
 
-*Where the argument fails.* Powers of $E_{12}(1)$ give $E_{12}(k)$ for integers $k$ only, that is, $E_{12}(c)$ for $c$ in the prime field. Generation needs $E_{12}(c)$ for every $c \in F$.
+*Where the argument fails.* Over $\mathbb{Z}$ and over $\mathbb{F}_p$ every $E_{12}(c)$ that is needed is a power of $E_{12}(1)$, and powers give $E_{12}(c)$ only for $c$ in the prime field. Over $\mathbb{F}_4$ nothing else makes up for this: every product of the two generators and their inverses has entries in the prime field $\mathbb{F}_2$, so no $E_{12}(c)$ with $c \notin \mathbb{F}_2$, such as $E_{12}(w)$, is reached. Generation needs $E_{12}(c)$ for every $c \in F$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-derived-subgroup-of-gl2-f2 check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-derived-subgroup-of-gl2-f2 check=attacked,script -->
 **False: "the derived subgroup of $GL_n(F)$ is always $SL_n(F)$."**
 
 *Why it is tempting.* $GL_n(F)' \le SL_n(F)$ always, and equality holds in every other case ([[grp.linear.sl-perfect]]), including $GL_2(\mathbb{F}_3)$, where $SL_2(\mathbb{F}_3)$ itself is not perfect.
@@ -453,7 +457,7 @@ For $-A$ the same steps end at $-I$, and $-A = w^2 A$ with $w$ the quarter turn:
 
 *Where the argument fails.* The commutator $[\mathrm{diag}(a, 1), E_{12}(x)] = E_{12}((a - 1)x)$ needs $a \in F^\ast$ with $a \ne 1$, and $\mathbb{F}_2^\ast = \lbrace 1 \rbrace$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-transvections-generate-gl check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-transvections-generate-gl check=attacked,script -->
 **False: "$GL_n(F)$ is generated by its transvections."**
 
 *Why it is tempting.* Row reduction is usually said to show that "elementary matrices" generate $GL_n(F)$; but that phrase includes swaps and scalings.
@@ -464,7 +468,7 @@ For $-A$ the same steps end at $-I$, and $-A = w^2 A$ with $w$ the quarter turn:
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Write each matrix as a product of elementary transvections.
 
 (a) The matrix with rows $(3, 2)$ and $(5, 6)$ in $SL_2(\mathbb{F}_7)$.
@@ -490,7 +494,7 @@ Check: $E_{21}(5) E_{12}(1)$ has rows $(1, 1)$, $(5, 6)$; then adding $6$ times 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.02 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.02 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 2.** True or false? Give a proof or a witness.
 
 (a) If $g \in SL_2(F)$, $g \ne I$ and $(g - I)^2 = 0$, then $g$ is a transvection.
@@ -510,7 +514,7 @@ Check: $E_{21}(5) E_{12}(1)$ has rows $(1, 1)$, $(5, 6)$; then adding $6$ times 
 
 (c) **False.** The witness is $-I$. A single transvection has trace $2$, and $\operatorname{tr}(-I) = -2 = 1 \ne 2$ in $\mathbb{F}_3$. If $-I = t_1 t_2$ with transvections $t_1, t_2$, then $t_2 = -t_1^{-1}$; but $t_1^{-1} = I + N$ with $N^2 = 0$, so $-t_1^{-1} = -I - N$ has $(-t_1^{-1} + I)^2 = N^2 = 0$, that is, its only eigenvalue is $-1$; a transvection has $1$ as an eigenvalue (it fixes a non-zero vector), and $-1 \ne 1$. So $-I$ is not a product of at most two transvections ($I$ is the product of none). Exercise 17 shows that three suffice.
 
-(d) **True.** $t_{u,f}^{\,k} = t_{u,kf}$ is not $I$ for $k \ge 1$, since $kf \ne 0$ in characteristic $0$ ([[grp.linear.transvection-properties]], part 4).
+(d) **True.** $t_{u,f}^{\,k} = I + u(kf)$ ([[grp.linear.transvection-properties]], part 4), and this is not $I$ for $k \ge 1$, since $u \ne 0$ and $kf \ne 0$ in characteristic $0$.
 
 **Techniques.** [[tech.expand-one-plus-nilpotent-binomially]] in (d), where the power of $I + N$ with $N^2 = 0$ is $I + kN$. Parts (a) to (c) use none from the registry; they read off the characterisation of transvections and compare traces.
 
@@ -518,7 +522,7 @@ Check: $E_{21}(5) E_{12}(1)$ has rows $(1, 1)$, $(5, 6)$; then adding $6$ times 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.03 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.03 form=compute marking=rule level=2 check=attacked -->
 **Exercise 3.** (a) How many transvections are there in $SL_2(\mathbb{F}_4)$, $SL_2(\mathbb{F}_5)$, $SL_3(\mathbb{F}_3)$ and $SL_4(\mathbb{F}_2)$?
 
 (b) Find the centraliser of $E_{12}(1)$ in $SL_2(\mathbb{F}_q)$ and its order.
@@ -540,7 +544,7 @@ Check: $E_{21}(5) E_{12}(1)$ has rows $(1, 1)$, $(5, 6)$; then adding $6$ times 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.04 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.04 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 4.** Let $F$ be a field and $g \in SL_2(F)$ with $g \ne I$. The lines below, put in the right order, prove that $g$ is a transvection if and only if $\operatorname{tr} g = 2$. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Write $N = g - I$. Since $\det g = 1$, the Cayley–Hamilton identity gives $g^2 = (\operatorname{tr} g)\, g - I$.
@@ -562,12 +566,12 @@ B uses the equation of A, and C uses the equation of B. D needs $N^2 = 0$, which
 
 **Techniques.** None from the registry. The proof combines the Cayley–Hamilton identity with the characterisation of transvections.
 
-**Where else.** The witness of [[grp.linear.false-unipotent-is-a-transvection]] shows that for $3 \times 3$ matrices the eigenvalue condition is weaker than $N^2 = 0$; [[grp.linear.fixed-points-of-mobius-maps]] uses the trace to sort the elements of $PGL_2(F)$; [[x.grp.linear.transvections.02]].
+**Where else.** The witness of [[grp.linear.false-unipotent-is-a-transvection]] shows that for $3 \times 3$ matrices unipotence (characteristic polynomial $(x - 1)^3$) is weaker than $N^2 = 0$; [[grp.linear.fixed-points-of-mobius-maps]] sorts the elements of $PGL_2(F)$ by their fixed points on the projective line, the eigenlines of a representing matrix, and by this exercise the elements other than the identity with exactly one fixed point are the images of transvections (if $g \ne \lambda I$ has the repeated eigenvalue $\lambda \in F$, then $\lambda^{-1} g$ has determinant $1$ and trace $2$); [[x.grp.linear.transvections.02]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.05 form=find-flaw marking=rule level=2 check=none -->
-**Exercise 5.** The following argument claims to prove that every matrix of $SL_2(F)$ is a product of elementary transvections. Exactly one step is wrong. Which, and why? Can the argument be repaired?
+<!-- unit: kind=exercise id=x.grp.linear.transvections.05 form=find-flaw marking=rule level=2 check=attacked -->
+**Exercise 5.** Let $F$ be a field of characteristic other than $2$. The following argument claims to prove that every matrix of $SL_2(F)$ is a product of elementary transvections. Exactly one numbered step is wrong: it is false, and does not follow from the steps before it. Which, and why? Can the argument be repaired?
 
 1. Let $A \in SL_2(F)$ have rows $(a, b)$ and $(c, d)$.
 2. If $a = 0$, then $-bc = \det A = 1$, so $c \ne 0$.
@@ -580,9 +584,9 @@ B uses the equation of A, and C uses the equation of B. D needs $N^2 = 0$, which
 <details>
 <summary>Solution</summary>
 
-**Answer.** Step 3. The product $E_{12}(1) E_{21}(-1) E_{12}(1)$ is the quarter turn $w$ with rows $(0, 1)$ and $(-1, 0)$ ([[grp.linear.eg-quarter-turn-as-three-transvections]]), not the swap $s$. In characteristic other than $2$ the swap has determinant $-1$, so it is not in $SL_2(F)$ and is not a product of transvections at all ([[grp.linear.eg-row-swap-not-a-product-of-transvections]]); and if $A \in SL_2(F)$ then $sA$ has determinant $-1$, so step 4's "its determinant is still $1$" would be false too.
+**Answer.** Step 3. The product $E_{12}(1) E_{21}(-1) E_{12}(1)$ is the quarter turn $\Omega$ with rows $(0, 1)$ and $(-1, 0)$ ([[grp.linear.eg-quarter-turn-as-three-transvections]]), not the swap $s$. As the characteristic is not $2$, the swap has determinant $-1$, so it is not in $SL_2(F)$ and is not a product of transvections at all ([[grp.linear.eg-row-swap-not-a-product-of-transvections]]). Step 3 is false, and nothing before it implies it. Once step 3 is accepted, $sA$ has determinant $-1$, so step 4's "its determinant is still $1$" is false as well; but it follows from step 3, which asserted that $s$ is a product of transvections, so by the definition in the question it is not the wrong step. Steps 1 and 2 are true.
 
-**Repair.** Use $w$ in place of $s$: $wA$ has rows $(c, d)$ and $(-a, -b)$, its corner is $c \ne 0$, and it lies in $SL_2(F)$. The rest of the argument then works. Steps 4 to 6 are correct: in step 4, $d - (c/a) b = (ad - bc)/a = a^{-1}$; in step 5 the entry $(1, 2)$ becomes $b - (b/a) a = 0$ and the entry $(2, 2)$ stays $a^{-1}$, because the entry $(2, 1)$ is $0$. In characteristic $2$ the original step 3 is correct as written, since then $w = s$.
+**Repair.** Use $\Omega$ in place of $s$: $\Omega A$ has rows $(c, d)$ and $(-a, -b)$, its corner is $c \ne 0$, and it lies in $SL_2(F)$. The rest of the argument then works. Steps 4 to 6 are then correct: in step 4, $d - (c/a) b = (ad - bc)/a = a^{-1}$; in step 5 the entry $(1, 2)$ becomes $b - (b/a) a = 0$ and the entry $(2, 2)$ stays $a^{-1}$, because the entry $(2, 1)$ is $0$. The hypothesis on the characteristic is there because in characteristic $2$ the original step 3 is correct as written ($\Omega = s$, since $-1 = 1$), and no step would be wrong.
 
 **Techniques.** None from the registry. The solution checks a determinant and multiplies out one product.
 
@@ -590,14 +594,14 @@ B uses the equation of A, and C uses the equation of B. D needs $N^2 = 0$, which
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $n \ge 2$.
 
 (a) Fix a hyperplane $H$ of $F^n$. Show that the transvections whose fixed hyperplane is $H$, together with $I$, form a subgroup of $SL_n(F)$ isomorphic to the additive group $F^{n-1}$.
 
 (b) Fix a non-zero vector $u$. Show that the transvections with direction $\langle u \rangle$, together with $I$, form a subgroup isomorphic to $F^{n-1}$.
 
-(c) Show that the transvections with fixed hyperplane $H$ and direction $\langle u \rangle$, for a fixed $u \in H$, together with $I$, form a subgroup isomorphic to the additive group of $F$. What happens when $n = 2$?
+(c) Show that the transvections with fixed hyperplane $H$ and direction $\langle u \rangle$, for a fixed non-zero $u \in H$, together with $I$, form a subgroup isomorphic to the additive group of $F$. What happens when $n = 2$?
 
 <details>
 <summary>Solution</summary>
@@ -606,7 +610,7 @@ B uses the equation of A, and C uses the equation of B. D needs $N^2 = 0$, which
 
 (b) By part 2 of [[grp.linear.transvection-properties]], every transvection with direction $\langle u \rangle$ can be written $I + uf$ with $f(u) = 0$, $f \ne 0$, and $f$ is then unique. The forms vanishing at $u$ form a space $U$ of dimension $n - 1$. The map $f \mapsto I + uf$ from $U$ is a homomorphism by part 4 of the same theorem, and injective, so the set is a subgroup isomorphic to $U \cong F^{n-1}$.
 
-(c) These are the $I + c\, u f_0$ with $c \in F^\ast$, plus $I$ for $c = 0$; the map $c \mapsto I + c\, u f_0$ is an injective homomorphism from $(F, +)$, by (a) applied to $cu, c'u \in H$. For $n = 2$ we have $H = \langle u \rangle$, so (a), (b) and (c) describe the same group: for $H = \langle e_1 \rangle$ it is $\lbrace E_{12}(c) : c \in F \rbrace$, the group $U_2(F)$.
+(c) These are the $I + c\, u f_0$ with $c \in F^\ast$, plus $I$ for $c = 0$; the map $c \mapsto I + c\, u f_0$ is an injective homomorphism from $(F, +)$, by (a) applied to $cu, c'u \in H$. For $n = 2$ we have $H = \langle u \rangle$, so (a), (b) and (c) describe the same group: for $H = \langle e_1 \rangle$ it is $\lbrace E_{12}(c) : c \in F \rbrace$, the group $U_2(F)$ of upper unitriangular matrices (upper triangular with both diagonal entries $1$).
 
 **Techniques.** None from the registry. Each part writes the set as the image of an injective homomorphism from a vector space, using the formula for products.
 
@@ -614,7 +618,7 @@ B uses the equation of A, and C uses the equation of B. D needs $N^2 = 0$, which
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.07 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.07 form=compute marking=rule level=2 check=attacked -->
 **Exercise 7.** For each field $F$ below, find the number of conjugacy classes of $SL_2(F)$ that consist of transvections, and say whether $E_{12}(1)$ and $E_{12}(-1)$ are conjugate in $SL_2(F)$: $F = \mathbb{F}_7$, $\mathbb{F}_8$, $\mathbb{F}_{13}$, $\mathbb{R}$, $\mathbb{C}$, $\mathbb{Q}$.
 
 <details>
@@ -635,8 +639,8 @@ By [[grp.linear.transvections-conjugate]], part 3, the classes correspond to $F^
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.08 form=prove marking=judged level=2 check=none -->
-**Exercise 8.** Let $n \ge 2$. Show that $SL_n(F)$ is generated by the matrices $E_{i,i+1}(a)$ and $E_{i+1,i}(a)$ with $1 \le i < n$ and $a \in F$. Deduce that $SL_n(F)$ is generated by $U_n(F)$ and the group of lower unitriangular matrices.
+<!-- unit: kind=exercise id=x.grp.linear.transvections.08 form=prove marking=judged level=2 check=attacked -->
+**Exercise 8.** Let $n \ge 2$. Show that $SL_n(F)$ is generated by the matrices $E_{i,i+1}(a)$ and $E_{i+1,i}(a)$ with $1 \le i < n$ and $a \in F$. Deduce that $SL_n(F)$ is generated by $U_n(F)$, the group of upper unitriangular matrices (upper triangular with every diagonal entry $1$), and the group of lower unitriangular matrices.
 
 <details>
 <summary>Solution</summary>
@@ -651,7 +655,7 @@ Every $E_{ij}(a)$ with $i < j$ lies in $U_n(F)$, and every $E_{ij}(a)$ with $i >
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.09 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.09 form=compute marking=rule level=2 check=attacked -->
 **Exercise 9.** Find the subgroup generated by $E_{12}(1)$ and $E_{21}(1)$, and its order or index, inside (a) $SL_2(\mathbb{F}_p)$ for a prime $p$; (b) $SL_2(\mathbb{F}_4)$ and $SL_2(\mathbb{F}_9)$; (c) $SL_2(\mathbb{Q})$.
 
 <details>
@@ -669,7 +673,7 @@ Every $E_{ij}(a)$ with $i < j$ lies in $U_n(F)$, and every $E_{ij}(a)$ with $i >
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.10 form=fill-step marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.10 form=fill-step marking=judged level=2 check=attacked -->
 **Exercise 10.** Here is a proof that $SL_2(F)$ is perfect when $F$ has more than three elements, with one step missing. Supply the missing step, and say exactly where it uses the size of $F$.
 
 1. The derived subgroup lies in $SL_2(F)$, and the elementary transvections generate $SL_2(F)$; so it is enough to show that every $E_{12}(c)$ and every $E_{21}(c)$ is a commutator.
@@ -690,7 +694,7 @@ The size of $F$ is used only here. Step 4 then needs $a^2 - 1 \ne 0$ and $a^{-2}
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** (a) Find the number of homomorphisms from $GL_2(\mathbb{F}_7)$ to $C_4$, from $GL_2(\mathbb{F}_4)$ to $C_6$, from $GL_2(\mathbb{F}_3)$ to $C_6$, and from $GL_2(\mathbb{F}_2)$ to $C_4$.
 
 (b) Find the number of subgroups $H$ with $SL_2(\mathbb{F}_7) \le H \le GL_2(\mathbb{F}_7)$, and the number with $SL_3(\mathbb{F}_2) \le H \le GL_3(\mathbb{F}_2)$.
@@ -700,9 +704,9 @@ The size of $F$ is used only here. Step 4 then needs $a^2 - 1 \ne 0$ and $a^{-2}
 
 **Answer.** (a) $2$, $3$, $2$, $2$. (b) $4$ and $1$.
 
-(a) A homomorphism $\varphi$ from a group $G$ to an abelian group sends each commutator to $\varphi(x)\varphi(y)\varphi(x)^{-1}\varphi(y)^{-1} = 1$, so it is trivial on $G'$ and is the composite of $G \to G/G'$ with a homomorphism from $G/G'$; conversely every homomorphism from $G/G'$ gives one from $G$. So the number of homomorphisms from $G$ to $C_m$ is the number from $G/G'$. For $G = GL_n(\mathbb{F}_q)$ other than $GL_2(\mathbb{F}_2)$, $G' = SL_n(\mathbb{F}_q)$ ([[grp.linear.sl-perfect]]), and $G/G' \cong \mathbb{F}_q^\ast$ by the determinant ([[grp.homs.first-isomorphism]]), a cyclic group $C_{q-1}$. A homomorphism $C_{q-1} \to C_m$ is fixed by the image $y$ of a generator, which can be any $y$ with $y^{q-1} = 1$. If $z$ generates $C_m$, then $(z^k)^{q-1} = 1$ exactly when $m \mid k(q - 1)$, that is when $m/\gcd(m, q - 1)$ divides $k$, which happens for $\gcd(m, q - 1)$ values of $k$ in $0, \dots, m - 1$. So the count is $\gcd(m, q - 1)$: $\gcd(4, 6) = 2$, $\gcd(6, 3) = 3$, $\gcd(6, 2) = 2$. For $GL_2(\mathbb{F}_2)$ the formula would give $\gcd(4, 1) = 1$, which is wrong: $GL_2(\mathbb{F}_2)'$ has order $3$ ([[grp.linear.false-derived-subgroup-of-gl2-f2]]), the quotient has order $2$, and there are $\gcd(4, 2) = 2$ homomorphisms, the trivial one and the one with kernel of order $3$.
+(a) A homomorphism $\varphi$ from a group $G$ to an abelian group sends each commutator to $\varphi(x)\varphi(y)\varphi(x)^{-1}\varphi(y)^{-1} = 1$, so it is trivial on $G'$ and is the composite of $G \to G/G'$ with a homomorphism from $G/G'$; conversely every homomorphism from $G/G'$ gives one from $G$. So the number of homomorphisms from $G$ to $C_m$ is the number from $G/G'$. For $G = GL_n(\mathbb{F}_q)$ other than $GL_2(\mathbb{F}_2)$, $G' = SL_n(\mathbb{F}_q)$ ([[grp.linear.sl-perfect]]), and $G/G' \cong \mathbb{F}_q^\ast$ by the determinant ([[grp.homs.first-isomorphism]]). This is a cyclic group $C_{q-1}$, because a finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]); in the three cases, $3$ generates $\mathbb{F}_7^\ast$ (its powers are $3, 2, 6, 4, 5, 1$), $w$ generates $\mathbb{F}_4^\ast = \lbrace 1, w, w^2 \rbrace$, and $\mathbb{F}_3^\ast$ has order $2$. A homomorphism $C_{q-1} \to C_m$ is fixed by the image $y$ of a generator, which can be any $y$ with $y^{q-1} = 1$. If $z$ generates $C_m$, then $(z^k)^{q-1} = 1$ exactly when $m \mid k(q - 1)$, that is when $m/\gcd(m, q - 1)$ divides $k$, which happens for $\gcd(m, q - 1)$ values of $k$ in $0, \dots, m - 1$. So the count is $\gcd(m, q - 1)$: $\gcd(4, 6) = 2$, $\gcd(6, 3) = 3$, $\gcd(6, 2) = 2$. For $GL_2(\mathbb{F}_2)$ the formula would give $\gcd(4, 1) = 1$, which is wrong: $GL_2(\mathbb{F}_2)'$ has order $3$ ([[grp.linear.false-derived-subgroup-of-gl2-f2]]), the quotient has order $2$, and there are $\gcd(4, 2) = 2$ homomorphisms, the trivial one and the one with kernel of order $3$.
 
-(b) By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups between $SL_n(\mathbb{F}_q)$ and $GL_n(\mathbb{F}_q)$ correspond to the subgroups of $GL_n(\mathbb{F}_q)/SL_n(\mathbb{F}_q) \cong C_{q-1}$, and a cyclic group of order $q - 1$ has exactly one subgroup for each divisor of $q - 1$ ([[grp.foundations.subgroups-of-cyclic]]). For $q = 7$ the divisors of $6$ are $1, 2, 3, 6$: four subgroups. For $q = 2$, $GL_3(\mathbb{F}_2) = SL_3(\mathbb{F}_2)$: one.
+(b) By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups between $SL_n(\mathbb{F}_q)$ and $GL_n(\mathbb{F}_q)$ correspond to the subgroups of $GL_n(\mathbb{F}_q)/SL_n(\mathbb{F}_q) \cong \mathbb{F}_q^\ast \cong C_{q-1}$ (cyclic, as in (a)), and a cyclic group of order $q - 1$ has exactly one subgroup for each divisor of $q - 1$ ([[grp.foundations.subgroups-of-cyclic]]). For $q = 7$ the divisors of $6$ are $1, 2, 3, 6$: four subgroups. For $q = 2$, $GL_3(\mathbb{F}_2) = SL_3(\mathbb{F}_2)$: one.
 
 **Techniques.** [[tech.abelianise]]: homomorphisms to an abelian group are counted on $G/G'$.
 
@@ -710,7 +714,7 @@ The size of $F$ is used only here. Step 4 then needs $a^2 - 1 \ne 0$ and $a^{-2}
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $n \ge 1$ and let $F$ be a field, with $(n, F) \ne (2, \mathbb{F}_2)$. Prove that every homomorphism $\varphi$ from $GL_n(F)$ to an abelian group $A$ is $\psi \circ \det$ for exactly one homomorphism $\psi : F^\ast \to A$. Show that the conclusion fails for $GL_2(\mathbb{F}_2)$.
 
 <details>
@@ -726,7 +730,7 @@ For $GL_2(\mathbb{F}_2)$, $\det$ is trivial (its only value is $1$), so every $\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $n \ge 2$.
 
 (a) Show that a normal subgroup of $GL_n(F)$ that contains one transvection contains $SL_n(F)$.
@@ -742,7 +746,7 @@ For $GL_2(\mathbb{F}_2)$, $\det$ is trivial (its only value is $1$), so every $\
 
 (b) The same, with part 2 of [[grp.linear.transvections-conjugate]]: the conjugating elements can be taken in $SL_n(F)$. So $N \ge SL_n(F)$, and $N \le SL_n(F)$.
 
-(c) Let $N \trianglelefteq SL_2(\mathbb{F}_q)$ contain a transvection. By part 3 of [[grp.linear.transvections-conjugate]] it contains some $E_{12}(c_0)$, $c_0 \ne 0$. For $a \in \mathbb{F}_q^\ast$, conjugating by $\mathrm{diag}(a, a^{-1})$ gives $E_{12}(a^2 c_0) \in N$ ([[grp.linear.elementary-matrix-relations]], part 4), and so its inverse $E_{12}(-a^2 c_0)$. If $q$ is even every element of $\mathbb{F}_q$ is a square (the proof of [[grp.linear.transvections-conjugate]] shows that squaring is onto $\mathbb{F}_q^\ast$), so $N$ contains $E_{12}(b)$ for every $b$: take $a^2 = b/c_0$. If $q$ is odd, every $x \in \mathbb{F}_q$ is a difference of two squares, $x = \big(\tfrac{x + 1}{2}\big)^2 - \big(\tfrac{x - 1}{2}\big)^2$; so $E_{12}(c_0 x)$ is a product of an element $E_{12}(\alpha^2 c_0)$ and an element $E_{12}(-\beta^2 c_0)$ of $N$ (either factor being $I$ if $\alpha$ or $\beta$ is $0$), and as $x$ runs over $\mathbb{F}_q$ so does $c_0 x$. In both cases $N$ contains every $E_{12}(b)$. Conjugating by the quarter turn $w$, which lies in $SL_2(\mathbb{F}_q)$, gives $w E_{12}(b) w^{-1} = E_{21}(-b)$ (by part 1 of [[grp.linear.conjugacy-of-transvections]]: $w e_1 = -e_2$ and $b e_2^\ast \circ w^{-1} = b e_1^\ast$, so the result is $t_{-e_2,\, b e_1^\ast} = E_{21}(-b)$). So $N$ contains every elementary transvection and $N = SL_2(\mathbb{F}_q)$.
+(c) Let $N \trianglelefteq SL_2(\mathbb{F}_q)$ contain a transvection. By part 3 of [[grp.linear.transvections-conjugate]] it contains some $E_{12}(c_0)$, $c_0 \ne 0$. For $a \in \mathbb{F}_q^\ast$, conjugating by $\mathrm{diag}(a, a^{-1})$ gives $E_{12}(a^2 c_0) \in N$ ([[grp.linear.elementary-matrix-relations]], part 4), and so its inverse $E_{12}(-a^2 c_0)$. If $q$ is even every element of $\mathbb{F}_q$ is a square (the proof of [[grp.linear.transvections-conjugate]] shows that squaring is onto $\mathbb{F}_q^\ast$), so $N$ contains $E_{12}(b)$ for every $b$: take $a^2 = b/c_0$. If $q$ is odd, every $x \in \mathbb{F}_q$ is a difference of two squares, $x = \big(\tfrac{x + 1}{2}\big)^2 - \big(\tfrac{x - 1}{2}\big)^2$; so $E_{12}(c_0 x)$ is a product of an element $E_{12}(\alpha^2 c_0)$ and an element $E_{12}(-\beta^2 c_0)$ of $N$ (either factor being $I$ if $\alpha$ or $\beta$ is $0$), and as $x$ runs over $\mathbb{F}_q$ so does $c_0 x$. In both cases $N$ contains every $E_{12}(b)$. Conjugating by the quarter turn $\Omega$ of [[grp.linear.eg-quarter-turn-as-three-transvections]], which lies in $SL_2(\mathbb{F}_q)$, gives $\Omega E_{12}(b) \Omega^{-1} = E_{21}(-b)$ (by part 1 of [[grp.linear.conjugacy-of-transvections]]: $\Omega e_1 = -e_2$ and $b e_2^\ast \circ \Omega^{-1} = b e_1^\ast$, so the result is $t_{-e_2,\, b e_1^\ast} = E_{21}(-b)$). So $N$ contains every elementary transvection and $N = SL_2(\mathbb{F}_q)$.
 
 **Techniques.** [[tech.catch-one-generator-and-conjugate]]: a normal subgroup containing one member of a generating class contains the class and so the group.
 
@@ -750,7 +754,7 @@ For $GL_2(\mathbb{F}_2)$, $\det$ is trivial (its only value is $1$), so every $\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.14 form=example-hunt marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.14 form=example-hunt marking=judged level=3 check=attacked,script -->
 **Exercise 14.** (a) Find two elements that generate $SL_3(\mathbb{F}_2)$, a group of order $168$, and prove that they do.
 
 (b) Show that no two elements of order $2$ generate $SL_3(\mathbb{F}_2)$, although it is generated by its elements of order $2$.
@@ -770,7 +774,7 @@ For $GL_2(\mathbb{F}_2)$, $\det$ is trivial (its only value is $1$), so every $\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.15 form=compute marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.15 form=compute marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $q = p^k$. (a) Find the number of Sylow $p$-subgroups of $SL_2(\mathbb{F}_q)$. (b) How many transvections lie in each? Check that the totals agree with the number of transvections. (c) Deduce that every element of order $p$ in $SL_2(\mathbb{F}_q)$ is a transvection.
 
 <details>
@@ -792,7 +796,7 @@ For $GL_2(\mathbb{F}_2)$, $\det$ is trivial (its only value is $1$), so every $\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.16 form=compute marking=judged level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.16 form=compute marking=judged level=1 check=attacked,script -->
 **Exercise 16.** (a) Find a matrix of $SL_2(\mathbb{Z})$ whose reduction modulo $5$ is $\mathrm{diag}(2, 3)$.
 
 (b) Show that reduction modulo $5$ does not map $GL_2(\mathbb{Z})$, the integer matrices with an integer inverse, onto $GL_2(\mathbb{Z}/5)$.
@@ -812,7 +816,7 @@ For $GL_2(\mathbb{F}_2)$, $\det$ is trivial (its only value is $1$), so every $\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.transvections.17 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.transvections.17 form=explore marking=judged level=4 check=attacked -->
 **Exercise 17.** For $g \in SL_2(F)$, let $\ell(g)$ be the least number of transvections whose product is $g$ (with $\ell(I) = 0$), and $\ell_e(g)$ the least number of elementary transvections.
 
 (a) Compute how many elements of $SL_2(\mathbb{F}_3)$ and of $SL_2(\mathbb{F}_5)$ have each value of $\ell$.
@@ -832,11 +836,19 @@ For $GL_2(\mathbb{F}_2)$, $\det$ is trivial (its only value is $1$), so every $\
 
 The scalars in $SL_2(F)$ are $\pm I$. If the characteristic is not $2$, $-I \ne I$; it is not a transvection (its trace is $-2 \ne 2$), and Exercise 2(c), whose argument works over any field of characteristic other than $2$, shows it is not a product of two. But for any transvection $t$, the matrix $-t^{-1}$ is non-scalar and not a transvection (trace $-2 \ne 2$), so it is a product of two transvections, and $-I = t \cdot (-t^{-1})$ is a product of three. In characteristic $2$, $-I = I$ and $\ell$ takes only the values $0, 1, 2$.
 
-(c) **Conjecture and proof.** $\ell_e(I) = 0$; $\ell_e(g) = 1$ for $g = E_{12}(b)$ or $E_{21}(b)$ with $b \ne 0$; $\ell_e(g) = 4$ for a diagonal $g \ne I$; and $\ell_e(g) \in \lbrace 2, 3 \rbrace$ otherwise. If $g$ has rows $(a, b)$, $(c, d)$ with $c \ne 0$, multiplying out shows
+(c) **Conjecture.** Let $g \in SL_2(F)$ have rows $(a, b)$, $(c, d)$. Then $\ell_e(g) = 0$ if $g = I$; $\ell_e(g) = 1$ if $g$ is $E_{12}(b)$ with $b \ne 0$ or $E_{21}(c)$ with $c \ne 0$ (that is, $a = d = 1$ and exactly one of $b, c$ is non-zero); $\ell_e(g) = 2$ if $b \ne 0$, $c \ne 0$, and $a = 1$ or $d = 1$; $\ell_e(g) = 4$ if $g$ is diagonal and $g \ne I$; and $\ell_e(g) = 3$ for every other $g$. Over $\mathbb{F}_q$ the numbers of elements with $\ell_e = 0, 1, 2, 4$ are $1$, $2(q - 1)$, $2(q - 1)^2$ and $q - 2$, and the rest have $\ell_e = 3$.
+
+*Proof.* First, the products of at most two elementary transvections. Merging neighbouring factors of the same kind (part 1 of [[grp.linear.elementary-matrix-relations]]) and deleting factors equal to $I$ turns such a product into one of $I$, $E_{12}(x)$, $E_{21}(y)$, $E_{12}(x) E_{21}(y)$, $E_{21}(y) E_{12}(x)$, with $x, y \ne 0$. Multiplying out, $E_{12}(x) E_{21}(y)$ has rows $(1 + xy, x)$, $(y, 1)$, and $E_{21}(y) E_{12}(x)$ has rows $(1, x)$, $(y, 1 + xy)$. Conversely, if $b, c \ne 0$ and $d = 1$, then $ad - bc = 1$ forces $a = 1 + bc$, so $g = E_{12}(b) E_{21}(c)$; and if $b, c \ne 0$ and $a = 1$, then $d = 1 + bc$ and $g = E_{21}(c) E_{12}(b)$. So $\ell_e(g) \le 2$ exactly when $g$ is $I$, an elementary transvection, or has $b, c \ne 0$ and $1 \in \lbrace a, d \rbrace$. These three kinds do not overlap (an elementary transvection other than $I$ has exactly one non-zero off-diagonal entry), which gives the values $0$, $1$ and $2$. (Both $a = 1$ and $d = 1$ cannot hold with $b, c \ne 0$, since then $bc = ad - 1 = 0$.)
+
+Next, every non-diagonal $g$ has $\ell_e(g) \le 3$. If $c \ne 0$, multiplying out shows
 
 $$g = E_{12}\Big(\frac{a - 1}{c}\Big)\, E_{21}(c)\, E_{12}\Big(\frac{d - 1}{c}\Big),$$
 
-using $ad - bc = 1$ for the entry $(1, 2)$; if $b \ne 0$, the transposed formula $g = E_{21}\big(\frac{d - 1}{b}\big) E_{12}(b) E_{21}\big(\frac{a - 1}{b}\big)$ holds. So $\ell_e \le 3$ unless $b = c = 0$. A diagonal $g \ne I$ has $\ell_e \le 4$ by [[grp.linear.eg-diagonal-matrix-as-transvections]]. And $\ell_e \ge 4$ for it: merging neighbouring factors of the same kind (part 1 of [[grp.linear.elementary-matrix-relations]]) and deleting factors equal to $I$, a product of at most three elementary transvections becomes an alternating product of at most three with non-zero entries; such a product $E_{12}(x) E_{21}(y) E_{12}(z)$ has entry $(2, 1)$ equal to $y \ne 0$, $E_{12}(x) E_{21}(y)$ has entry $(1, 2)$ equal to $x \ne 0$, a single factor $E_{12}(x)$ or $E_{21}(x)$ has a non-zero off-diagonal entry, and the transposed shapes likewise have one; so none is diagonal. In $SL_2(\mathbb{F}_3)$ the counts of $\ell_e = 0, 1, 2, 3, 4$ are $1, 4, 8, 10, 1$, and in $SL_2(\mathbb{F}_5)$ they are $1, 8, 32, 76, 3$; the elements with $\ell_e = 4$ are $-I$, and $\mathrm{diag}(2, 3)$, $\mathrm{diag}(3, 2)$, $-I$ respectively. A reader might go on to ask which elements have $\ell_e = 2$ (the products $E_{12}(x) E_{21}(y)$ and $E_{21}(y) E_{12}(x)$ with $x, y \ne 0$), or how $\ell$ behaves in $SL_3(\mathbb{F}_2)$.
+using $ad - bc = 1$ for the entry $(1, 2)$; if $b \ne 0$, the transposed formula $g = E_{21}\big(\frac{d - 1}{b}\big) E_{12}(b) E_{21}\big(\frac{a - 1}{b}\big)$ holds. So a non-diagonal $g$ that is not of the first three kinds has $\ell_e(g) = 3$.
+
+Last, a diagonal $g \ne I$ has $\ell_e(g) \le 4$ by [[grp.linear.eg-diagonal-matrix-as-transvections]]. And $\ell_e(g) \ge 4$: by the same merging, a product of at most three elementary transvections becomes an alternating product of at most three with non-zero entries. Those of length at most $2$ are not diagonal unless they are $I$, by the first paragraph. $E_{12}(x) E_{21}(y) E_{12}(z)$ has entry $(2, 1)$ equal to $y \ne 0$, since left multiplication by $E_{12}(x)$ changes only row $1$ of $E_{21}(y) E_{12}(z)$, whose row $2$ is $(y, 1 + yz)$; and $E_{21}(x) E_{12}(y) E_{21}(z)$ has entry $(1, 2)$ equal to $y \ne 0$ in the same way. So none is a diagonal matrix other than $I$.
+
+The counts over $\mathbb{F}_q$: $2(q - 1)$ elementary transvections other than $I$; for $\ell_e = 2$, $(q - 1)^2$ choices of $b, c$ with $a = 1$ and as many with $d = 1$, the two sets being disjoint; and $q - 2$ diagonal matrices $\mathrm{diag}(a, a^{-1})$ with $a \ne 1$. In $SL_2(\mathbb{F}_3)$ the counts of $\ell_e = 0, 1, 2, 3, 4$ are $1, 4, 8, 10, 1$, and in $SL_2(\mathbb{F}_5)$ they are $1, 8, 32, 76, 3$; the elements with $\ell_e = 4$ are $-I$, and $\mathrm{diag}(2, 3)$, $\mathrm{diag}(3, 2)$, $-I$ respectively. A reader might go on to ask how $\ell$ behaves in $SL_3(\mathbb{F}_2)$.
 
 **Techniques.** [[tech.tabulate-and-guess]] for (a) and the conjectures; [[tech.reduce-to-the-identity-by-generators]] in the proof of (b), where one transvection makes $g$ fix a vector.
 
@@ -860,6 +872,8 @@ using $ad - bc = 1$ for the entry $(1, 2)$; if $b \ne 0$, the transposed formula
 
 **[[tech.abelianise]]: push the question into the abelian quotient.** Used in Exercises 11 and 12, where homomorphisms to abelian groups factor through $GL_n(F)/SL_n(F) \cong F^\ast$, and in the witnesses of [[grp.linear.false-sl2-always-perfect]], where an abelian quotient of order $2$ or $3$ bounds the derived subgroup. Where else: [[grp.linear.psl-inside-pgl]]; [[grp.permutations.sign]].
 
+**[[tech.factor-through-the-quotient]]: define a map on $G/N$ by defining one on $G$ that kills $N$.** Used in Exercise 12, where a homomorphism $\varphi$ from $GL_n(F)$ to an abelian group kills $SL_n(F)$ and so factors through $GL_n(F)/SL_n(F) \cong F^\ast$. Where else: [[grp.homs.quotient-universal-property]]; [[grp.solvable.abelianisation]].
+
 **[[tech.let-the-group-act]].** Used in Proof B of [[grp.linear.transvections-generate]] (transitivity on non-zero vectors and the stabiliser of $e_1$) and in Exercise 15 (Sylow subgroups labelled by lines). Where else: [[grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors]]; [[grp.linear.sl-two-transitive-on-points]].
 
 **[[tech.expand-one-plus-nilpotent-binomially]].** Used in part 4 of [[grp.linear.transvection-properties]] (powers of $I + uf$) and Exercise 2(d). Where else: [[x.grp.linear.gl-and-sl.15]]; [[grp.linear.heisenberg-over-prime-fields]].
@@ -876,31 +890,57 @@ The blueprint named five moves that are not in the registry: row reduction, find
 
 *What the results use.* Everything rests on two computations: the conjugation formula $g\, t_{u,f}\, g^{-1} = t_{gu,\, f \circ g^{-1}}$ ([[grp.linear.conjugacy-of-transvections]]) and the relations among the $E_{ij}(c)$ ([[grp.linear.elementary-matrix-relations]]). Generation ([[grp.linear.transvections-generate]]) uses the relations and, in Proof B, the conjugation formula and the action on non-zero vectors that also gives the order of $GL_n(\mathbb{F}_q)$ ([[grp.linear.order-of-gl]]). The theorem on derived subgroups ([[grp.linear.sl-perfect]]) uses generation and the commutator relations, and the definition of the derived subgroup ([[grp.solvable.derived-subgroup]]).
 
-*What uses them.* The simplicity of $PSL_n(F)$ ([[grp.linear.psl-simple]]) uses all three main theorems: a non-central normal subgroup contains a transvection, hence all of them (Exercise 13 is a first version), and perfectness is a hypothesis of [[grp.linear.iwasawa]]. The classes of $GL_2(\mathbb{F}_q)$ ([[grp.linear.conjugacy-classes-of-gl2]]) count the transvections as one class. The Bruhat decomposition ([[grp.linear.bruhat]]) refines the row reduction by keeping track of which swaps would have been needed. Lesson 1 described the normality of $SL_n(F)$ through generation by conjugates of elementary transvections, which is proved here.
+*What uses them.* The simplicity of $PSL_n(F)$ ([[grp.linear.psl-simple]]) uses all three main theorems. In the route through [[grp.linear.iwasawa]], the transvections with a given direction $u$, together with $I$, form an abelian normal subgroup of the stabiliser of the point $\langle u \rangle$; its conjugates contain every transvection, because $SL_n(F)$ is transitive on non-zero vectors, and they generate $SL_n(F)$ by [[grp.linear.transvections-generate]]; and perfectness is a hypothesis of that criterion. A normal subgroup of $SL_n(F)$ that contains one transvection contains all of them when $n \ge 3$, by [[grp.linear.transvections-conjugate]]; when $n = 2$ the transvections may fall into several classes, and Exercise 13(c) shows over a finite field, by a separate argument (every element is a square when $q$ is even, and a difference of two squares when $q$ is odd), that such a normal subgroup of $SL_2(\mathbb{F}_q)$ is still everything. The classes of $GL_2(\mathbb{F}_q)$ ([[grp.linear.conjugacy-classes-of-gl2]]) count the transvections as one class. The Bruhat decomposition ([[grp.linear.bruhat]]) refines the row reduction by keeping track of which swaps would have been needed. Lesson 1 described the normality of $SL_n(F)$ through generation by conjugates of elementary transvections, which is proved here.
 
-*Same idea.* Row reduction is sorting: [[grp.permutations.generators-of-sn]] reduces a permutation to the identity by transpositions just as Proof A reduces a matrix by row additions. The commutator identities that make $SL_n(F)$ perfect play the part of the $3$-cycles in [[grp.solvable.an-perfect]], and in both cases the smallest cases ($SL_2(\mathbb{F}_2) \cong S_3$, $SL_2(\mathbb{F}_3)$, and $A_4$) are the exceptions. Conjugating a transvection moves its vector and its form, as conjugating a permutation relabels its cycles ([[grp.permutations.conjugacy-is-cycle-type]]). The generation of $SL_2(\mathbb{Z})$ by two elementary matrices is the starting point of [[grp.free.psl2z-is-free-product]].
+*Same idea.* Row reduction is sorting: [[grp.permutations.generators-of-sn]] reduces a permutation to the identity by transpositions just as Proof A reduces a matrix by row additions. The commutator identities that make $SL_n(F)$ perfect play the part of the $3$-cycles in [[grp.solvable.an-perfect]], and in both cases the smallest cases ($SL_2(\mathbb{F}_2) \cong S_3$ and $SL_2(\mathbb{F}_3)$ there, $A_3$ and $A_4$ here) are the exceptions. Conjugating a transvection moves its vector and its form, as conjugating a permutation relabels its cycles ([[grp.permutations.conjugacy-is-cycle-type]]). The generation of $SL_2(\mathbb{Z})$ by two elementary matrices is the starting point of [[grp.free.psl2z-is-free-product]].
 
-*Dropping the hypothesis "field".* The proofs of [[grp.linear.transvections-generate]] divide by non-zero elements. Over $\mathbb{Z}$, division with remainder is enough for $n = 2$ ([[grp.linear.sl2-over-the-integers]]), and over $\mathbb{Z}/m$ one step that makes a unit appear is enough. Over a general commutative ring the theorem can fail: P. M. Cohn showed in 1966 that over a polynomial ring $F[x, y]$ in two variables the matrix with rows $(1 + xy, x^2)$ and $(-y^2, 1 - xy)$, which has determinant $1$, is not a product of elementary matrices. That is not proved here.
+*Dropping the hypothesis "field".* The proofs of [[grp.linear.transvections-generate]] divide by non-zero elements. Over $\mathbb{Z}$, division with remainder is enough for $n = 2$ ([[grp.linear.sl2-over-the-integers]]), and over $\mathbb{Z}/m$ one step that makes a unit appear is enough. Over a general commutative ring the theorem can fail for $n = 2$: P. M. Cohn showed in 1966 that over a polynomial ring $F[x, y]$ in two variables the matrix with rows $(1 + xy, x^2)$ and $(-y^2, 1 - xy)$, which has determinant $1$, is not a product of elementary matrices. For $n \ge 3$ and a polynomial ring in any number of variables over a field the theorem holds again, by a theorem of A. A. Suslin (1977). Neither result is proved here.
 
-*Easily confused.* "Elementary matrices generate $GL_n(F)$" includes swaps and scalings; the transvections alone generate only $SL_n(F)$ ([[grp.linear.false-transvections-generate-gl]]). Conjugacy in $GL_n$ and in $SL_n$ agree for transvections when $n \ge 3$ and differ when $n = 2$ ([[grp.linear.false-transvections-conjugate-in-sl2]]). "Unipotent" (only the eigenvalue $1$) is weaker than "transvection" once $n \ge 3$ ([[grp.linear.false-unipotent-is-a-transvection]]).
+*Easily confused.* "Elementary matrices generate $GL_n(F)$" includes swaps and scalings; the transvections alone generate only $SL_n(F)$ ([[grp.linear.false-transvections-generate-gl]]). Conjugacy in $GL_n$ and in $SL_n$ agree for transvections when $n \ge 3$ and differ when $n = 2$ ([[grp.linear.false-transvections-conjugate-in-sl2]]). "Unipotent" ($g - I$ nilpotent, equivalently characteristic polynomial $(x - 1)^n$; [[grp.linear.unipotent-matrix]]) is weaker than "transvection" once $n \ge 3$, and "$1$ is the only eigenvalue in $F$" is weaker than unipotent ([[grp.linear.false-unipotent-is-a-transvection]]).
 
 ## Check record
 
-**Attack.** No attack has yet been made: no second agent has read this lesson. Every unit is marked `none` or `script`, never `attacked`.
+**Attack.** On 5 December 2026 one attacker, given only this file, read the whole lesson: it re-derived every proof and every solution, recomputed every concrete claim with its own scripts, and read the front matter, the section "Techniques in this lesson" and Connections. It raised 21 objections: 1 error, 2 gaps, 6 unclear, 12 nits. It confirmed every theorem and proof, every product and count it recomputed, and the solutions of Exercises 1 to 4, 6 to 10 and 12 to 16, apart from the points raised below; the error was in the reading of "unipotent" in a false statement and in Connections. Twenty objections were accepted and fixed as raised or in a narrower form; one (objection 7) was accepted in part and answered in part. None is open and no unit is disputed. There was one round.
 
-**Script.** `checks/transvections.py` asserts, with exact arithmetic over $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_4, \mathbb{F}_5, \mathbb{F}_7, \mathbb{F}_8, \mathbb{F}_9$ (built as in the cluster's conventions), over $\mathbb{Z}$ and $\mathbb{Z}/m$, and symbolically with sympy:
+**The objections, and what was done about each.**
+
+1. [[grp.linear.false-unipotent-is-a-transvection]] and Connections, error. "Where the argument fails" said that "only the eigenvalue $1$" makes $J - I$ nilpotent, and Connections defined "unipotent" that way; with eigenvalues taken in $F$ this is false for $n \ge 3$ (over $\mathbb{F}_2$, a matrix with rows $(1, 0, 0)$, $(0, 0, 1)$, $(0, 1, 1)$ has $1$ as its only eigenvalue in $\mathbb{F}_2$ and order $3$). Accepted. "Unipotent" is now defined as "$g - I$ is nilpotent", equivalently "characteristic polynomial $(x - 1)^n$", citing [[grp.linear.unipotent-matrix]]; the false statement is restated with it, the witness is shown unipotent by $(J - I)^3 = 0$ instead of by its eigenvalues, "Why it is tempting" and "Where the argument fails" use the definition, and the attacker's matrix is added there to show that "only the eigenvalue $1$ in $F$" is weaker still. Connections ("Easily confused") and the "Where else" of Exercise 4 were changed to match. The script asserts $(J - I)^3 = 0$ and every claim about the new matrix.
+2. Front matter, the connection from [[grp.linear.psl-simple]] to [[grp.linear.transvections-generate]], gap. The reason said that the conjugates of one transvection are all transvections, which fails for $n = 2$. Accepted, in a narrower form than proposed: Exercise 13(c) is proved only over finite fields, so it cannot carry the case $n = 2$ for every field. The reason now goes through [[grp.linear.iwasawa]]: the transvections with a given direction, with $I$, form an abelian normal subgroup of a point stabiliser, whose conjugates contain every transvection, and generation is this theorem; it says that one class suffices only for $n \ge 3$. The same inference in Connections ("What uses them") was corrected in the same way.
+3. [[x.grp.linear.transvections.11]], gap. The solution used that $\mathbb{F}_q^\ast$ is cyclic with no warrant. Accepted. [[grp.abelian.finite-subgroup-of-field-cyclic]] is added to `assumes` with its reason, cited where the fact is used in (a) and (b), and the three cases are also checked directly ($3$ generates $\mathbb{F}_7^\ast$, $w$ generates $\mathbb{F}_4^\ast$, $\mathbb{F}_3^\ast$ has order $2$); the `assumes` reason for [[grp.foundations.subgroups-of-cyclic]] now points to it. The script asserts the three direct checks.
+4. [[x.grp.linear.transvections.05]], unclear. "Exactly one step is wrong" did not single out step 3, since step 4's determinant claim is false once step 3 is accepted, and in characteristic $2$ no step is wrong. Accepted. The exercise now assumes characteristic other than $2$ and defines "wrong" as "false, and does not follow from the steps before it", as in [[x.grp.linear.gl-and-sl.12]]; the solution says why step 4 is then not the answer, and gives characteristic $2$ as the reason for the hypothesis.
+5. Connections, "Dropping the hypothesis 'field'", unclear. Cohn's example is for $n = 2$, while the theorem is stated for every $n$. Accepted. The sentence now says the theorem can fail for $n = 2$, and adds that for $n \ge 3$ over polynomial rings over a field it holds, by a theorem of Suslin (1977); neither is proved here. Neither attribution could be checked against a source by the writer or the attacker (no access to the literature in this session); the determinant $1$ of the matrix is asserted by the script.
+6. [[grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension]], the paragraph comparing the two proofs, unclear. It said symplectic groups have "no elementary matrices to row-reduce with". Accepted: it now says that most $E_{ij}(c)$ do not preserve the form, so row reduction by them leaves the group, while transvections preserving the form remain.
+7. The marks on [[x.grp.linear.transvections.17]], [[grp.linear.eg-counting-transvections]] and [[x.grp.linear.transvections.16]], unclear. These units carried `script` although parts of them are general. Accepted for two, answered for one. One rule was applied to every unit: a unit whose stated result is a general statement, checked by the script only in instances, does not earn `script`. So [[grp.linear.eg-counting-transvections]] (a formula for every $(n, q)$) and [[x.grp.linear.transvections.17]] (conjectures for every field in (b) and (c)) are now `attacked` only, and the script prints them as instances. Exercises 11, 14 and 16 keep `script`: each stated answer is a specific finite fact (the numbers in Exercise 11; a generating pair and the bound for $SL_3(\mathbb{F}_2)$ in Exercise 14, checked by brute force over all pairs of involutions; in Exercise 16 two matrices and the witness $\mathrm{diag}(2, 1)$, whose determinant $2$ is neither $1$ nor $4$ modulo $5$), and each is asserted. The general steps of their solutions (for instance that an integer matrix with an integer inverse has determinant $\pm 1$) are arguments, which the attack re-derived, not concrete claims.
+8. [[x.grp.linear.transvections.17]], part (c), unclear. The conjecture for $\ell_e$ left the values $2$ and $3$ undecided. Accepted. Part (c) now states the sharp conjecture ($\ell_e = 2$ exactly when $b, c \ne 0$ and $1 \in \lbrace a, d \rbrace$, $\ell_e = 3$ for every other non-diagonal non-elementary $g$) with a proof, and the counts $1$, $2(q - 1)$, $2(q - 1)^2$, $q - 2$ over $\mathbb{F}_q$. The script compares the characterisation with a breadth-first computation of $\ell_e$ on all of $SL_2(\mathbb{F}_q)$ for $q = 3, 4, 5, 7$.
+9. [[grp.linear.false-two-transvections-generate-sl2]], "Where the argument fails", unclear. It did not explain why the subgroup misses $E_{12}(w)$. Accepted: it now says that every product of the generators and their inverses has entries in the prime field, which is what the script asserts.
+10. [[grp.linear.transvection-properties]], part 4, nit. "$t_{u,f}^{\,k} = t_{u,kf}$" names a transvection when $kf = 0$. Accepted: now $t_{u,f}^{\,k} = I + u(kf)$, a transvection when $kf \ne 0$; Exercise 2(d), which quoted the formula, was changed to match.
+11. [[grp.linear.pair-diagonal-over-f5-and-euclid-over-z]], nit. The Euclidean algorithm ends at $\pm 1$ in general, not at $1$. Accepted.
+12. [[grp.linear.eg-euclid-on-a-matrix-of-sl2-z]], nit. "The same steps" for $-A$ is true only of the same five matrices. Accepted: the sentence now says so, and notes that Part 1 run on $-A$ begins with $E_{12}(-2)$. The script asserts both.
+13. [[grp.linear.eg-counting-transvections]], nit. The argument that an involution of $SL_3(\mathbb{F}_2)$ is a transvection excluded rank $2$ but not rank $3$. Accepted: it now bounds the rank by $1$ from "image inside kernel, dimensions adding to $3$".
+14. [[x.grp.linear.transvections.06]] and [[x.grp.linear.transvections.08]], nit. "A fixed $u \in H$" needed "non-zero", and $U_2(F)$, $U_n(F)$ were not defined. Accepted: "non-zero" added, and both are defined where they appear.
+15. [[x.grp.linear.transvections.12]] and "Techniques in this lesson", nit. [[tech.factor-through-the-quotient]] was tagged but not listed. Accepted: it is added to the front matter and to the section, with its use and two other places.
+16. Front matter, `assumes` [[grp.linear.order-of-gl]], nit. The reason named a use that does not occur. Accepted: the reason now names Exercise 14's $|GL_3(\mathbb{F}_2)| = 168$ and the route to $|SL_2(\mathbb{F}_q)|$ through [[grp.linear.order-of-sl]].
+17. Front matter, the connection to [[grp.free.psl2z-is-free-product]], nit. It started from the wrong unit. Accepted: `from` is now [[grp.linear.sl2-over-the-integers]].
+18. [[x.grp.linear.transvections.04]], "Where else", nit. The trace is not defined on $PGL_2(F)$. Accepted, with a different fix from the one proposed, since the target unit is not written and its planned content is about fixed points and eigenlines: the sentence now says that unit sorts $PGL_2(F)$ by fixed points on the projective line, and that by this exercise the non-identity elements with exactly one fixed point are the images of transvections, with the reason.
+19. Connections, "Same idea", nit. For $A_n$ the non-perfect cases are $A_3$ and $A_4$. Accepted.
+20. This record, nit. The models of $\mathbb{F}_8$ and $\mathbb{F}_9$ were not named. Accepted: they are named below.
+21. Notation, nit. $w$ named both the generator of $\mathbb{F}_4$ and the quarter turn, and $i$, $j$ were both indices and matrices. Accepted: the quarter turn is now $\Omega$ throughout (the generator of $\mathbb{F}_4$ is fixed by the cluster's conventions), and the quaternion matrices in [[grp.linear.false-sl2-always-perfect]] are $\mathbf{i}$, $\mathbf{j}$, $\mathbf{k} = \mathbf{i}\mathbf{j}$.
+
+**Changed after the attack.** The text of nineteen units changed: [[grp.linear.pair-diagonal-over-f5-and-euclid-over-z]], [[grp.linear.transvection-properties]], [[grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension]] (the comparison paragraph), [[grp.linear.sl2-over-the-integers.proof-euclidean-algorithm-on-a-column]], [[grp.linear.eg-quarter-turn-as-three-transvections]], [[grp.linear.eg-counting-transvections]], [[grp.linear.eg-euclid-on-a-matrix-of-sl2-z]], [[grp.linear.eg-row-swap-not-a-product-of-transvections]], [[grp.linear.false-sl2-always-perfect]], [[grp.linear.false-unipotent-is-a-transvection]], [[grp.linear.false-two-transvections-generate-sl2]], and Exercises 2, 4, 5, 6, 8, 11, 13 and 17; so did the front matter and the sections "Techniques in this lesson" and "Connections".
+
+**Script.** `checks/transvections.py` asserts, with exact arithmetic over $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_4, \mathbb{F}_5, \mathbb{F}_7, \mathbb{F}_8, \mathbb{F}_9$ (with $\mathbb{F}_4 = \mathbb{F}_2[w]/(w^2 + w + 1)$, $\mathbb{F}_8 = \mathbb{F}_2[t]/(t^3 + t + 1)$ and $\mathbb{F}_9 = \mathbb{F}_3[i]/(i^2 + 1)$, as in the cluster's conventions), over $\mathbb{Z}$ and $\mathbb{Z}/m$, and symbolically with sympy:
 
 - [[grp.linear.pair-diagonal-over-f5-and-euclid-over-z]]: every intermediate matrix of both reductions, the determinants, and both factorisations.
-- [[grp.linear.eg-quarter-turn-as-three-transvections]]: the product and $w^2 = -I$ over $\mathbb{Z}$, the rotation matrix at $-\pi/2$, the general formula with $a$ symbolically, and $w = s$ over $\mathbb{F}_2$.
+- [[grp.linear.eg-quarter-turn-as-three-transvections]]: the product and $\Omega^2 = -I$ over $\mathbb{Z}$, the rotation matrix at $-\pi/2$, the general formula with $a$ symbolically, and $\Omega = s$ over $\mathbb{F}_2$.
 - [[grp.linear.eg-diagonal-matrix-as-transvections]]: each step and the four-factor identity symbolically in $a$, at $a = 1$, and for every $a$ in $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_4, \mathbb{F}_5, \mathbb{F}_7$; the instance $a = 2$ in $\mathbb{F}_5$.
 - [[grp.linear.eg-reduce-a-matrix-in-sl3-f2]]: the determinant, each step and the final factorisation.
-- [[grp.linear.eg-counting-transvections]]: the formula against a brute-force count of the matrices $g \ne I$ with $g - I$ of rank $1$ and square $0$ (and against the count of pairs $(u, f)$ divided by $q - 1$) for $(n, q) = (2, 2), (2, 3), (2, 4), (2, 5), (3, 2), (3, 3)$, and that the transvections of $SL_2(\mathbb{F}_2)$ and $SL_3(\mathbb{F}_2)$ are exactly their elements of order $2$.
-- [[grp.linear.eg-euclid-on-a-matrix-of-sl2-z]]: each step, the factorisation, and the behaviour for $-A$.
-- [[grp.linear.false-sl2-always-perfect]]: the elements $r$, $r^2$, $[x, y] = r^2$, the derived subgroup of $SL_2(\mathbb{F}_2)$; the matrices $i$, $j$, $ij$, their relations, the closure of $Q$, the six trace-zero matrices, the normality of $Q$, $[E_{12}(1), E_{21}(1)] = i$, $E_{12}(1) i E_{12}(1)^{-1} = j$, and that the derived subgroup of $SL_2(\mathbb{F}_3)$ is $Q$.
+- [[grp.linear.eg-euclid-on-a-matrix-of-sl2-z]]: each step, the factorisation, the same five matrices applied to $-A$, and the first step $E_{12}(-2)$ of Part 1 run on $-A$.
+- [[grp.linear.false-sl2-always-perfect]]: the elements $r$, $r^2$, $[x, y] = r^2$, the derived subgroup of $SL_2(\mathbb{F}_2)$; the matrices $\mathbf{i}$, $\mathbf{j}$, $\mathbf{k}$, their relations, the closure of $Q$, the six trace-zero matrices, the normality of $Q$, $[E_{12}(1), E_{21}(1)] = \mathbf{i}$, $E_{12}(1) \mathbf{i} E_{12}(1)^{-1} = \mathbf{j}$, and that the derived subgroup of $SL_2(\mathbb{F}_3)$ is $Q$.
 - [[grp.linear.false-product-of-transvections-is-a-transvection]]: the product, its order $3$ over $\mathbb{F}_2$, and its trace.
-- [[grp.linear.false-unipotent-is-a-transvection]]: the fixed space, $(J - I)^2$, $J^2$ and the order $4$.
-- [[grp.linear.false-two-transvections-generate-sl2]]: the subgroup generated in $SL_2(\mathbb{F}_4)$ has order $6$, and $\lvert SL_2(\mathbb{F}_4) \rvert = 60$.
+- [[grp.linear.false-unipotent-is-a-transvection]]: for $J$, the fixed space, $(J - I)^2$, $(J - I)^3 = 0$, $J^2$ and the order $4$; for the second matrix, that it fixes $e_1$ and has determinant $1$, that its block is $r$, the block of $g - I$ and its determinant, that no power of $g - I$ up to the sixth is $0$, its characteristic polynomial modulo $2$, and its order $3$.
+- [[grp.linear.false-two-transvections-generate-sl2]]: the subgroup generated in $SL_2(\mathbb{F}_4)$ has order $6$ and entries in $\lbrace 0, 1 \rbrace$, and $\lvert SL_2(\mathbb{F}_4) \rvert = 60$.
 - [[grp.linear.false-derived-subgroup-of-gl2-f2]] and [[grp.linear.false-transvections-generate-gl]]: the derived subgroup of $GL_2(\mathbb{F}_2)$ has order $3$; the group generated by the transvections of $GL_2(\mathbb{F}_3)$ is $SL_2(\mathbb{F}_3)$, which does not contain $\mathrm{diag}(2, 1)$.
-- Exercises 1, 11, 14, 16 and 17: every answer. In Exercise 11 the derived subgroups of $GL_2(\mathbb{F}_2)$, $GL_2(\mathbb{F}_3)$, $GL_2(\mathbb{F}_4)$ (by brute force) and of $GL_2(\mathbb{F}_7)$ (as the normal closure of the commutators of a generating set), that $3$ generates $\mathbb{F}_7^\ast$, the four counts, $GL_3(\mathbb{F}_2) = SL_3(\mathbb{F}_2)$, and the four subgroups of $\mathbb{F}_7^\ast$ by brute force. In Exercise 14 the conjugates and commutators of (a), the order $168$ of the generated group, the set $\lbrace 1, 2, 3, 4, 7 \rbrace$ of element orders, and that each of the $21 \cdot 21$ pairs of elements of order $2$ generates at most $14$ elements. In Exercise 17 the four distributions of $\ell$ and $\ell_e$, which elements need $3$ and $4$, and the three-factor formulas on every element of $SL_2(\mathbb{F}_5)$ and $SL_2(\mathbb{F}_7)$.
+- Exercises 1, 11, 14 and 16: every answer. In Exercise 11 the derived subgroups of $GL_2(\mathbb{F}_2)$, $GL_2(\mathbb{F}_3)$, $GL_2(\mathbb{F}_4)$ (by brute force) and of $GL_2(\mathbb{F}_7)$ (as the normal closure of the commutators of a generating set), the powers $3, 2, 6, 4, 5, 1$ of $3$ in $\mathbb{F}_7^\ast$, that $w$ generates $\mathbb{F}_4^\ast$ and $\mathbb{F}_3^\ast$ has order $2$, the four counts, $GL_3(\mathbb{F}_2) = SL_3(\mathbb{F}_2)$, and the four subgroups of $\mathbb{F}_7^\ast$ by brute force. In Exercise 14 the conjugates and commutators of (a), the order $168$ of the generated group, the set $\lbrace 1, 2, 3, 4, 7 \rbrace$ of element orders, and that each of the $21 \cdot 21$ pairs of elements of order $2$ generates at most $14$ elements.
+- Connections, "Dropping the hypothesis 'field'": the matrix over $F[x, y]$ has determinant $1$, symbolically.
 
-The script also asserts instances of general statements, which do not earn the mark `script`: [[grp.linear.transvection-properties]] (the three characterisations agree, $\det = 1$, and the orders, for $n = 2, 3$ over $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_4$); [[grp.linear.elementary-matrix-relations]] (symbolically for $n = 3$ and $n = 4$ and all index patterns); [[grp.linear.conjugacy-of-transvections]] (part 1 for every $g \in GL_2(\mathbb{F}_3)$ and four pairs $(u, f)$, part 2 for $\mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7, \mathbb{F}_9$); [[grp.linear.transvections-generate]] (the elementary transvections generate $SL_2(\mathbb{F}_q)$ for $q \le 9$, $SL_3(\mathbb{F}_2)$ and $SL_3(\mathbb{F}_3)$, and the reduction of Proof A run on every matrix of $GL_2(\mathbb{F}_5)$ and $GL_3(\mathbb{F}_2)$); [[grp.linear.transvections-conjugate]] (the number and sizes of the classes of transvections in $SL_2(\mathbb{F}_q)$ for $q \le 9$, and a single class in $SL_3(\mathbb{F}_2)$ and $SL_3(\mathbb{F}_3)$); [[grp.linear.sl-perfect]] (the derived subgroups of $SL_2(\mathbb{F}_q)$ for $q \le 7$, $SL_3(\mathbb{F}_2)$, $GL_2(\mathbb{F}_q)$ for $q \le 5$); [[grp.linear.sl2-over-the-integers]] (the reduction of Part 1 on all matrices of $SL_2(\mathbb{Z})$ with entries of absolute value at most $12$, and surjectivity onto $SL_2(\mathbb{Z}/m)$ for $2 \le m \le 12$ by generating the image of the two matrices); [[grp.linear.false-transvections-conjugate-in-sl2]] (the centraliser of order $6$, the class of size $4$, and that $E_{12}(1)$ and $E_{12}(2)$ are not conjugate in $SL_2(\mathbb{F}_3)$; the sentence on $SL_2(\mathbb{R})$ is not checked, so the unit is marked `none`); Exercise 3 for $q \le 9$; Exercise 9 (the subgroups for $p = 2, 3, 5, 7$, inside $SL_2(\mathbb{F}_4)$ and $SL_2(\mathbb{F}_9)$, the index formula for $p = 2, 3$, and for the part over $\mathbb{Q}$ only the arithmetic of the coset argument for $k, l \le 20$, so the unit is marked `none`); Exercise 13 for the normal closure of a transvection in $SL_2(\mathbb{F}_q)$, $q \le 7$; Exercise 15 for $q = 2, 3, 4, 5, 7$.
+The script also asserts instances of general statements, which do not earn the mark `script`: [[grp.linear.transvection-properties]] (the three characterisations agree, $\det = 1$, and the orders, for $n = 2, 3$ over $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_4$); [[grp.linear.elementary-matrix-relations]] (symbolically for $n = 3$ and $n = 4$ and all index patterns); [[grp.linear.conjugacy-of-transvections]] (part 1 for every $g \in GL_2(\mathbb{F}_3)$ and four pairs $(u, f)$, part 2 for $\mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7, \mathbb{F}_9$); [[grp.linear.transvections-generate]] (the elementary transvections generate $SL_2(\mathbb{F}_q)$ for $q \le 9$, $SL_3(\mathbb{F}_2)$ and $SL_3(\mathbb{F}_3)$, and the reduction of Proof A run on every matrix of $GL_2(\mathbb{F}_3)$, $GL_2(\mathbb{F}_5)$ and $GL_3(\mathbb{F}_2)$); [[grp.linear.transvections-conjugate]] (the number and sizes of the classes of transvections in $SL_2(\mathbb{F}_q)$ for $q \le 9$, and a single class in $SL_3(\mathbb{F}_2)$ and $SL_3(\mathbb{F}_3)$); [[grp.linear.sl-perfect]] (the derived subgroups of $SL_2(\mathbb{F}_q)$ for $q \le 7$, $SL_3(\mathbb{F}_2)$, $GL_2(\mathbb{F}_q)$ for $q \le 5$); [[grp.linear.sl2-over-the-integers]] (the reduction of Part 1 on all matrices of $SL_2(\mathbb{Z})$ with entries of absolute value at most $12$, and surjectivity onto $SL_2(\mathbb{Z}/m)$ for $2 \le m \le 12$ by generating the image of the two matrices); [[grp.linear.eg-counting-transvections]] (the formula against a brute-force count of the matrices $g \ne I$ with $g - I$ of rank $1$ and square $0$, or against the count of pairs $(u, f)$ divided by $q - 1$, for $(n, q) = (2, 2), (2, 3), (2, 4), (2, 5), (3, 2), (3, 3)$, and that the transvections of $SL_2(\mathbb{F}_2)$ and $SL_3(\mathbb{F}_2)$ are exactly their elements of order $2$); [[grp.linear.false-transvections-conjugate-in-sl2]] (the centraliser of order $6$, the class of size $4$, and that $E_{12}(1)$ and $E_{12}(2)$ are not conjugate in $SL_2(\mathbb{F}_3)$; the sentence on $SL_2(\mathbb{R})$ is not checked, so the unit is marked `attacked` and not `script`); Exercise 3 for $q \le 9$; Exercise 9 (the subgroups for $p = 2, 3, 5, 7$, inside $SL_2(\mathbb{F}_4)$ and $SL_2(\mathbb{F}_9)$, the index formula for $p = 2, 3$, and for the part over $\mathbb{Q}$ only the arithmetic of the coset argument for $k, l \le 20$, so the unit is marked `attacked` and not `script`); Exercise 13 for the normal closure of a transvection in $SL_2(\mathbb{F}_q)$, $q \le 7$; Exercise 15 for $q = 2, 3, 4, 5, 7$; Exercise 17 (the distributions of $\ell$ and $\ell_e$ over $\mathbb{F}_3$ and $\mathbb{F}_5$, which elements need $3$ and $4$ factors, the three-factor formulas on every element of $SL_2(\mathbb{F}_5)$ and $SL_2(\mathbb{F}_7)$, the two shapes of length $2$ multiplied out, and the characterisation of $\ell_e$ in part (c), with its counts, against a breadth-first computation on all of $SL_2(\mathbb{F}_q)$ for $q = 3, 4, 5, 7$).

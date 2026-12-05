@@ -479,3 +479,48 @@ assert heis[1]((1, 0, 0), (0, 1, 0)) != heis[1]((0, 1, 0), (1, 0, 0))
 # the unitriangular group of order 27 attains the bound: 13 = (27 - 1)/2
 assert 13 == (27 - 1) // 2
 done("x.grp.actions.fixed-point-congruence.15")
+
+
+# --- x.grp.actions.fixed-point-congruence.05 (any group of order 27) ---------------------
+def closure(gens, mul, e):
+    S = {e}
+    frontier = [e]
+    while frontier:
+        x = frontier.pop()
+        for g in gens:
+            y = mul(x, g)
+            if y not in S:
+                S.add(y)
+                frontier.append(y)
+    return frozenset(S)
+
+
+def coset_fixed_count(G, L, mul):
+    """Left cosets of L in G, and the number fixed by every element of G under left multiplication."""
+    cosets = {frozenset(mul(g, l) for l in L) for g in G}
+    fixed_c = [c for c in cosets if all(frozenset(mul(h, x) for x in c) == c for h in G)]
+    return len(cosets), len(fixed_c)
+
+
+order27 = {
+    "C27": cyclic(27), "C9xC3": product_group(cyclic(9), cyclic(3)),
+    "C3^3": product_group(cyclic(3), cyclic(3), cyclic(3)), "Heis3": heis, "C9:C3": semi,
+}
+for name, (G, mul, e) in order27.items():
+    assert len(G) == 27
+    centre = [z for z in G if all(mul(z, g) == mul(g, z) for g in G)]
+    K = next(closure([z], mul, e) for z in centre if z != e and elt_order(z, mul, e) == 3)
+    big = [x for x in G if elt_order(x, mul, e) in (9, 27)]
+    if big:
+        x = big[0]
+        M = closure([x if elt_order(x, mul, e) == 9 else mul(mul(x, x), x)], mul, e)
+    else:
+        g = next(x for x in G if x not in K)
+        M = closure([g] + list(K), mul, e)
+        assert len({mul(gi, w) for gi in closure([g], mul, e) for w in K}) == 9
+    assert len(K) == 3 and len(M) == 9
+    (nK, fK), (nM, fM) = coset_fixed_count(G, K, mul), coset_fixed_count(G, M, mul)
+    assert (nK, fK) == (9, 0) and (nM, fM) == (3, 0)
+    # disjoint unions with 10 points: 9 cosets + 1, 3 cosets + 7, two copies of 3 cosets + 4, 10 fixed points
+    assert [(nK + 1, fK + 1), (nM + 7, fM + 7), (2 * nM + 4, 2 * fM + 4), (10, 10)] == [(10, 1), (10, 7), (10, 4), (10, 10)]
+done("x.grp.actions.fixed-point-congruence.05 (the five groups of order 27)")

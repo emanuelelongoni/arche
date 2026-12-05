@@ -398,6 +398,10 @@ for p in ODD_PRIMES:
     if first:
         break
 assert first == (3, 8), U
+# least modulus: the smaller positive primitive roots 2 and 5 modulo 3 are primitive roots modulo 9
+assert [g for g in range(1, 8) if is_prim_root(g, 3)] == [2, 5] and is_prim_root(2, 9) and is_prim_root(5, 9), U
+assert [pow(2, i, 9) for i in range(1, 7)] == [2, 4, 8, 7, 5, 1], U
+assert [pow(5, i, 9) for i in range(1, 7)] == [5, 7, 8, 4, 2, 1], U
 assert is_prim_root(7, 5) and mord(7, 25) == 4, U
 # with 1 < g < p, the smallest prime with a witness is 29, witness 14
 found = [(p, g) for p in ODD_PRIMES for g in range(2, p) if is_prim_root(g, p) and pow(g, p - 1, p * p) == 1]
@@ -474,6 +478,9 @@ done(U, "instances only")
 U = "x.grp.homs.aut-of-cyclic.07"
 assert 360 == 8 * 9 * 5 and phi(360) == 96 == 4 * 6 * 4, U
 assert unit_order_profile(360) == cyclic_order_profile([2, 2, 6, 4]), U
+# (a) as asked since round 1: cyclic factors of prime-power order, C_2 x C_2 x C_2 x C_3 x C_4,
+# the same group as C_2 x C_2 x C_6 x C_4 and C_2 x C_2 x C_2 x C_12
+assert unit_order_profile(360) == cyclic_order_profile([2, 2, 2, 3, 4]) == cyclic_order_profile([2, 2, 2, 12]), U
 assert len(sqrt_one(360)) == 16, U
 assert max(mord(u, 360) for u in units(360)) == 12 and not is_cyclic_units(360), U
 done(U)

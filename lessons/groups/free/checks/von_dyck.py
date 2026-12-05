@@ -353,6 +353,11 @@ for (i, j) in P:
 c_ = SymP.mul(alpha, beta)
 assert SymP.pow(c_, 2) == SymP.pow(alpha, 2) == SymP.pow(beta, 2)
 assert SymP.mul(SymP.mul(alpha, beta), c_) == SymP.pow(c_, 2)
+# the bijection alpha^i beta^j -> A^i B^j carries products to products (a ~> A, b ~> B)
+iso = {SymP.value("a" * i + "b" * j, asgP): Q8.value("a" * i + "b" * j, asgQ) for (i, j) in P}
+assert len(iso) == 8 and len(set(iso.values())) == 8
+assert all(iso[SymP.mul(g, h)] == Q8.mul(iso[g], iso[h]) for g in iso for h in iso)
+assert iso[alpha] == A and iso[beta] == B
 done("grp.free.quaternion-presentation.proof-act-on-the-normal-forms")
 
 
@@ -416,6 +421,18 @@ for p, n, u in ((7, 3, 2), (5, 4, 2)):
     assert len(Aff) == p * n and not Aff.abelian()
     assert all(Aff.value(w, {"a": affine(p, 1, 1), "b": affine(p, u, 0)}) == Aff.e
                for w in ["a" * p, "b" * n, "baB" + "A" * u])
+    assert Aff.mul(Aff.mul(affine(p, u, 0), affine(p, 1, 1)), Aff.inv(affine(p, u, 0))) == affine(p, 1, 2)
+assert [pow(2, k, 5) for k in range(1, 5)] == [2, 4, 3, 1]      # 2 has order 4 mod 5
+assert len(Group([affine(5, 1, 1), affine(5, 2, 0)], compose, tuple(range(5)))) == 20
+# t = 4: in G(7, 3, 4) replace b by b^2; b^2 a b^-2 = a^16 = a^2, and b = (b^2)^2
+assert pow(4, 2, 7) == 2 and 16 % 7 == 2 and pow(2, 2, 3) == 1
+assert order("ab", ["a" * 7, "bbb", "bbaBBAA", "baBAAAA"]) == 21   # adding b^2 a b^-2 = a^2 changes nothing
+Aff7 = Group([affine(7, 1, 1), affine(7, 4, 0)], compose, tuple(range(7)))
+b4 = affine(7, 4, 0)
+assert Aff7.mul(b4, b4) == affine(7, 2, 0)
+assert all(Aff7.value(w, {"a": affine(7, 1, 1), "b": Aff7.mul(b4, b4)}) == Aff7.e
+           for w in ["a" * 7, "bbb", "baBAA"])
+assert Aff7.generates([affine(7, 1, 1), Aff7.mul(b4, b4)]) and len(Aff7) == 21
 assert [pow(t, 3, 7) for t in range(7)] == [0, 1, 1, 6, 1, 6, 6]
 assert [G(7, 3, t) for t in range(7)] == [3, 21, 21, 3, 21, 3, 3]
 C21 = cyclic(21)                                    # t = 1: C_7 x C_3 is cyclic
@@ -569,6 +586,7 @@ done("x.grp.free.von-dyck.10")
 # --- x.grp.free.von-dyck.11 ------------------------------------------------------------------
 assert len([p for p in Q8.solutions("ab", Q8_REL) if Q8.generates(list(p))]) == 24
 D5, r5, s5 = dihedral(5)
+assert all(D5.order(D5.pow(r5, k)) == 5 for k in range(1, 5))
 assert len([p for p in D5.solutions("rs", ["r" * 5, "ss", "srsr"]) if D5.generates(list(p))]) == 20
 done("x.grp.free.von-dyck.11")
 

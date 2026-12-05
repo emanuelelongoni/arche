@@ -382,6 +382,15 @@ assert S4.comm(perm_from_cycles([[0, 1]], 4), perm_from_cycles([[0, 2]], 4)) == 
 three_cycles = {g for g in S4.elts if sum(g[i] != i for i in range(4)) == 3}
 assert len(three_cycles) == 8 and S4.normal_closure([perm_from_cycles([[0, 1, 2]], 4)], S4.elts) >= frozenset(three_cycles)
 assert S4.gen(list(three_cycles)) == S4p
+# the subgroup of order 12 contains every square, and each 3-cycle is the square of its inverse
+K12 = [K for K in subs_S4 if len(K) == 12][0]
+assert K12 == S4p and all(S4.mul(g, g) in K12 for g in S4.elts)
+assert all(S4.mul(S4.inv(t), S4.inv(t)) == t for t in three_cycles)
+# conjugation by (3 4) sends the stabiliser of 4 to the stabiliser of 3, which contains (1 4) and T does not
+t34 = perm_from_cycles([[2, 3]], 4)
+stab_of_3 = frozenset(g for g in S4.elts if g[2] == 2)
+assert frozenset(S4.conj(h, t34) for h in stab3) == stab_of_3 != stab3
+assert perm_from_cycles([[0, 3]], 4) in stab_of_3 and perm_from_cycles([[0, 3]], 4) not in stab3
 done("grp.nilpotent.eg-s4-maximal-subgroup-of-index-four")
 
 # --- grp.nilpotent.false-subgroups-of-nilpotent-normal ------------------------------

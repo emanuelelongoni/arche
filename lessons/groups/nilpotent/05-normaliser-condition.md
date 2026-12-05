@@ -11,7 +11,7 @@ assumes:
   - id: grp.nilpotent.lower-central-series
     reason: Proof B of the normaliser condition, Proof B of subnormality and Proof A of the theorem on supplements of G' use gamma_{i+1} = [gamma_i, G], that each gamma_i is normal, and that gamma_i is central modulo gamma_{i+1}.
   - id: grp.nilpotent.central-series
-    reason: Z_c = G and gamma_{c+1} = 1 for a group of class c, which ends every chain built here.
+    reason: Z_c = G and gamma_{c+1} = 1 for a group of class c, which ends every chain built here; the comparison after Proof B of subnormality uses gamma_{c+1-k} <= Z_k to set the chain H gamma_{c+1-k} inside the chain H Z_k.
   - id: grp.nilpotent.central-quotient-criterion
     reason: Proof C of the normaliser condition inducts on the class through G/Z(G), which has class c - 1.
   - id: grp.nilpotent.central-modulo-n
@@ -23,7 +23,7 @@ assumes:
   - id: grp.nilpotent.p-groups-nilpotent
     reason: Part 3 of the theorem on abelian normal subgroups, Exercise 4 and Exercise 10 apply the theorems of this lesson to finite p-groups.
   - id: grp.nilpotent.dihedral-nilpotent
-    reason: The pair and Exercise 14 use that D_{2^k} has class k.
+    reason: The pair and Exercise 14 use that D_{2^k} has class k; Exercise 2 uses that D_8 has class 3, and Exercise 7(a) uses that D_8' = gamma_2(D_8) = <r^2>.
   - id: grp.nilpotent.unitriangular-nilpotent
     reason: Exercises 7 and 16 use that the lower central series of the unitriangular group of degree 4 over F_2 is read off its superdiagonals.
   - id: grp.cosets.normaliser
@@ -33,7 +33,7 @@ assumes:
   - id: grp.cosets.index-multiplicative
     reason: The proof of the theorem on powers multiplies the indices along a subnormal chain; Exercise 4 uses it to show that a subgroup of prime index is maximal.
   - id: grp.cosets.lagrange
-    reason: The proof of the theorem on powers uses that the order of an element of a finite group divides the order of the group.
+    reason: The proof of the theorem on powers, and Step 1 of part 3 of the proof on maximal abelian normal subgroups, use that the order of an element of a finite group divides the order of the group.
   - id: grp.series.subnormal-subgroup
     reason: The theorem on subnormality is stated with subnormal chains and the defect.
   - id: grp.series.normal-closure-series
@@ -110,7 +110,7 @@ connections:
     reason: The direction from nilpotent to G' <= Phi(G) is the statement that every maximal subgroup contains G'.
 checks:
   scripts: [checks/normaliser_condition.py]
-  attack: {date: 2026-12-05, objections: 16, open: 0, note: "round 1 read the whole lesson; round 2 pending"}
+  attack: {date: 2026-12-05, objections: 22, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 14 changed units and those with an error or gap"}
 ---
 
 # Normalisers grow, subgroups are subnormal, maximal subgroups are normal
@@ -413,7 +413,16 @@ In all three the maximal subgroups are the preimages of the maximal subgroups of
 **Non-example (self-normalising Sylow subgroups).** In $S_3$ the Sylow $2$-subgroup $\langle (1\,2) \rangle$ is its own normaliser (the pair). In $A_4$ the Sylow $3$-subgroup $P = \langle (1\,2\,3) \rangle$ is its own normaliser: there are four Sylow $3$-subgroups, so $[A_4 : N_{A_4}(P)] = 4$ and $|N_{A_4}(P)| = 3$. Neither group is nilpotent. In $A_4$ the Sylow $2$-subgroup $V_4$ is normal, so the failure is at the prime $3$ alone. The lesson [[lesson.grp.nilpotent.finite-characterisation]] shows that a finite group is nilpotent exactly when every Sylow subgroup is normal, that is, when every Sylow subgroup has the whole group as its normaliser.
 
 <!-- unit: kind=example id=grp.nilpotent.eg-s4-maximal-subgroup-of-index-four check=attacked,script -->
-**Non-example (a maximal subgroup of index 4).** In $S_4$ the stabiliser of the point $4$ is a copy of $S_3$, of order $6$ and index $4$. It is maximal: a subgroup strictly containing it would have order $12$ or $24$, and the only subgroup of order $12$ is $A_4$, which does not contain the transposition $(1\,2)$. It is not normal, it is its own normaliser, its index is not prime, and it does not contain $S_4'$. Indeed $S_4' = A_4$: every commutator is an even permutation, and $S_4'$ is normal and contains $[(1\,2), (1\,3)] = (1\,2\,3)$, hence every conjugate of it, that is all eight $3$-cycles, which generate $A_4$. $A_4$ has order $12 > 6$. $S_4$ is not nilpotent. So all three conclusions of [[grp.nilpotent.maximal-subgroups-normal]] fail once nilpotency is dropped. (In $S_3$ the maximal subgroup $\langle (1\,2) \rangle$ has prime index $3$ and is still not normal: prime index alone does not give normality.)
+**Non-example (a maximal subgroup of index 4).** In $S_4$ the stabiliser of the point $4$ is a copy of $S_3$, of order $6$ and index $4$. Call it $T$.
+
+- *The only subgroup of order $12$ is $A_4$.* A subgroup $K$ of order $12$ has index $2$, so it is normal and $S_4/K$ has order $2$; hence $g^2 \in K$ for every $g \in S_4$. Each $3$-cycle $t$ is the square of $t^{-1}$, so $K$ contains all eight $3$-cycles. The subgroup they generate has at least $9$ elements (the eight and $e$), lies in $A_4$ (a $3$-cycle is even) and has order dividing $12$ (Lagrange's theorem), so it is $A_4$. Hence the $3$-cycles generate $A_4$, and $A_4 \le K$ with $|K| = |A_4|$, so $K = A_4$.
+- *$T$ is maximal.* A subgroup strictly containing $T$ has order $12$ or $24$, and the only subgroup of order $12$ is $A_4$, which does not contain the transposition $(1\,2)$.
+- *$T$ is not normal.* Conjugation by $(3\,4)$ sends the stabiliser of $4$ to the stabiliser of $3$, which is a different subgroup: it contains $(1\,4)$, and $T$ does not.
+- *$T$ is its own normaliser.* $N_{S_4}(T)$ lies between $T$ and $S_4$ and is not $S_4$, because $T$ is not normal; so it is $T$, by maximality.
+- *Its index $4$ is not prime.*
+- *$T$ does not contain $S_4'$.* Indeed $S_4' = A_4$: every commutator is an even permutation, so $S_4' \le A_4$; and $S_4'$ is normal and contains $[(1\,2), (1\,3)] = (1\,2\,3)$, hence every conjugate of it, that is all eight $3$-cycles, which generate $A_4$ (first point). $A_4$ has order $12 > 6$.
+
+$S_4$ is not nilpotent. So all three conclusions of [[grp.nilpotent.maximal-subgroups-normal]] fail once nilpotency is dropped. (In $S_3$ the maximal subgroup $\langle (1\,2) \rangle$ has prime index $3$ and is still not normal: prime index alone does not give normality.)
 
 <!-- unit: kind=false-statement id=grp.nilpotent.false-subgroups-of-nilpotent-normal check=attacked,script -->
 **False: "every subgroup of a nilpotent group is normal."**
@@ -654,7 +663,7 @@ Steps (1), (4) and (5) are correct, and (3) follows from (2). The proof is corre
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) Sort the elements of $D_8$ into four classes: the rotations $r^{2m}$, the rotations $r^{2m+1}$, the reflections $r^{2m} s$, the reflections $r^{2m+1} s$. Two elements generate $D_8$ exactly when they lie in two different classes, neither of them the first. (b) Three; for instance $1 + E_{12}$, $1 + E_{23}$, $1 + E_{34}$, where $E_{ij}$ is the matrix with $1$ in place $(i, j)$ and $0$ elsewhere. *What a marker accepts in (b):* the number three, and any three matrices of $U$ whose first superdiagonals $(a_{12}, a_{23}, a_{34})$ are linearly independent in $\mathbb{F}_2^3$; exactly these triples generate $U$, by the argument below.
+**Answer.** (a) Sort the elements of $D_8$ into four classes: the rotations $r^{2m}$, the rotations $r^{2m+1}$, the reflections $r^{2m} s$, the reflections $r^{2m+1} s$. Two elements generate $D_8$ exactly when they lie in two different classes, neither of them the first. (b) Three; for instance $1 + E_{12}$, $1 + E_{23}$, $1 + E_{34}$, where $E_{ij}$ is the matrix with $1$ in place $(i, j)$ and $0$ elsewhere. *What a marker accepts in (a):* any rule, however worded, that picks out exactly the same pairs (for instance "an odd rotation and any reflection, or two reflections $r^i s$ and $r^j s$ with $i - j$ odd"); the marker checks it against the four cosets of $\langle r^2 \rangle$ listed above. *What a marker accepts in (b):* the number three, and any three matrices of $U$ whose first superdiagonals $(a_{12}, a_{23}, a_{34})$ are linearly independent in $\mathbb{F}_2^3$; exactly these triples generate $U$, by the argument below.
 
 (a) $D_8' = \langle r^2 \rangle$ ([[grp.nilpotent.dihedral-nilpotent]]), of index $4$, and the four classes are its cosets; $D_8/D_8'$ has four elements, each of order at most $2$, so it is $C_2 \times C_2$. By [[grp.nilpotent.generators-modulo-derived]], $x$ and $y$ generate $D_8$ exactly when their cosets generate $C_2 \times C_2$, that is, when the two cosets are distinct and neither is the identity coset $\langle r^2 \rangle$.
 
@@ -709,16 +718,16 @@ Steps (1), (4) and (5) are correct, and (3) follows from (2). The proof is corre
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.normaliser-condition.10 form=compute marking=rule level=2 check=attacked -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.normaliser-condition.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** (a) Prove that every group of order $p^6$ has an abelian normal subgroup of order at least $p^3$.
 (b) What lower bound on the order of an abelian normal subgroup does the same argument give for groups of order $p^{10}$, and for groups of order $p^{11}$?
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) The bound is $p^3$: the least $a$ with $a(a+1)/2 \ge 6$ is $3$. (b) $p^4$ for order $p^{10}$; $p^5$ for order $p^{11}$.
+**Answer to (b).** $p^4$ for order $p^{10}$; $p^5$ for order $p^{11}$. (Part (a) is a proof; the bound it proves is $p^3$, because the least $a$ with $a(a+1)/2 \ge 6$ is $3$.)
 
-Let $A$ be an abelian normal subgroup of a group of order $p^n$, maximal among such; it exists because the group is finite and $1$ is abelian and normal. The group is nilpotent ([[grp.nilpotent.p-groups-nilpotent]]), so if $|A| = p^a$ then $n \le a(a+1)/2$ by [[grp.nilpotent.abelian-normal-self-centralising]]. So $a$ is at least the least whole number with $a(a+1)/2 \ge n$.
+Let $A$ be an abelian normal subgroup of a group of order $p^n$, maximal among such; it exists because the group is finite and $1$ is abelian and normal. The group is nilpotent ([[grp.nilpotent.p-groups-nilpotent]]), so if $|A| = p^a$ then $n \le a(a+1)/2$ by [[grp.nilpotent.abelian-normal-self-centralising]]. Since $a(a+1)/2$ increases with $a$, $a$ is at least the least whole number with $a(a+1)/2 \ge n$.
 
 (a) $n = 6$: $a = 2$ gives $3 < 6$, and $a = 3$ gives $6$. So $a \ge 3$.
 
@@ -770,7 +779,7 @@ So $D_\infty$ is not nilpotent, since a nilpotent group would satisfy both; this
 
 **Techniques.** [[tech.test-against-infinite-groups]].
 
-**Where else.** $D_\infty$ is [[grp.zoo.infinite-dihedral]]; it is also the witness in [[grp.nilpotent.false-residually-nilpotent-is-nilpotent]]. Its finite quotients $D_{2^k}$ are nilpotent and satisfy both properties; its quotient $D_3 = S_3$ fails both, through the same subgroups.
+**Where else.** $D_\infty$ is [[grp.zoo.infinite-dihedral]]; it is also the witness in [[grp.nilpotent.false-residually-nilpotent-is-nilpotent]]. Its finite quotients of the form $D_{2^k}$ (by the normal subgroups $\langle r^{2^k} \rangle$) are nilpotent and satisfy both properties; its quotient $D_3 = S_3$, by $\langle r^3 \rangle$, fails both, through the images of the same subgroups.
 
 </details>
 
@@ -841,7 +850,7 @@ Let $P$ be a Sylow $p$-subgroup of $G$ and suppose $N_G(P) \ne G$. Since $G$ is 
 <details>
 <summary>Solution</summary>
 
-(a) $U$ has class $3$ ([[grp.nilpotent.unitriangular-nilpotent]]), so every subgroup has defect at most $3$ and its tower reaches $U$ in at most $3$ steps. The upper and lower series coincide here: $Z_1 = \gamma_3 = \langle 1 + E_{14} \rangle$ and $Z_2 = \gamma_2$, the $8$ matrices with zero first superdiagonal. A subgroup $C \le Z_j$ has defect at most $j$: for $i < j - 1$, $C Z_i \trianglelefteq C Z_{i+1}$ as in Proof A, and $C Z_{j-1} \trianglelefteq U$ because $c^g = c [c, g]$ with $[c, g] \in Z_{j-1}$. So subgroups inside $Z_2$ have defect at most $2$, and a cyclic subgroup of defect $3$ must have a generator with non-zero first superdiagonal.
+(a) $U$ has class $3$ ([[grp.nilpotent.unitriangular-nilpotent]]), so every subgroup has defect at most $3$ and its tower reaches $U$ in at most $3$ steps. The upper and lower series coincide here: $Z_1 = \gamma_3 = \langle 1 + E_{14} \rangle$ and $Z_2 = \gamma_2$, the $8$ matrices with zero first superdiagonal. For $j \ge 1$, a subgroup $C \le Z_j$ has defect at most $j$: for $i < j - 1$, $C Z_i \trianglelefteq C Z_{i+1}$ as in Proof A, and $C Z_{j-1} \trianglelefteq U$ because $c^g = c [c, g]$ with $[c, g] \in Z_{j-1}$. So subgroups inside $Z_2$ have defect at most $2$, and a cyclic subgroup of defect $3$ must have a generator with non-zero first superdiagonal.
 
 (b) Let $x = 1 + N$ with $N = E_{12} + E_{23}$. Then $N^2 = E_{13}$ and $N^3 = 0$, so $x^2 = 1 + E_{13}$, $x$ has order $4$, and $x^{-1} = 1 + N + E_{13}$. For an elementary matrix $g = 1 + E$ with $E = E_{ab}$, $a < b$, we have $g^{-1} = g$ and $x^g = 1 + N + EN + NE + ENE$. This gives $x^{1 + E_{12}} = x^{1 + E_{23}} = x^{-1}$ and $x^{1 + E_{34}} = 1 + E_{12} + E_{23} + E_{24}$, so the normal closure $K_1$ of $\langle x \rangle$ contains $y = x^{-1} x^{1 + E_{34}} = 1 + E_{14} + E_{24}$, and also $y^{1 + E_{12}} = 1 + E_{24}$ and $y (1 + E_{24}) = 1 + E_{14}$. So $K_1$ contains $x$ and all of $Z_2$; and $K_1 \le \langle x \rangle Z_2$ because $x^g = x[x, g]$ with $[x, g] \in \gamma_2 = Z_2$. So $K_1 = \langle x \rangle Z_2$, of order $16$. Inside $K_1$, conjugation by an element of $Z_2$ multiplies $x$ by an element of $[x, Z_2] \le Z_1$, and $x^{1 + E_{24}} = x (1 + E_{14})$; so the normal closure of $\langle x \rangle$ in $K_1$ is $K_2 = \langle x, 1 + E_{14} \rangle$, of order $8$, which is abelian. So the normal closure series is $U > K_1 > K_2 > \langle x \rangle$, and by [[grp.series.normal-closure-series]] the defect of $\langle x \rangle$ is exactly $3$.
 
@@ -950,7 +959,7 @@ Exercises 1, 2 and 13 use none of these techniques; each says so in its solution
 
 ## Check record
 
-**Attack, round 1 (5 December 2026).** A second agent, given only the lesson, read the whole of it: all 51 units, the front matter, the preamble, the Techniques and Connections sections and this record. It re-derived every proof and solution and recomputed every finite claim by brute force in its own scripts. It raised 16 objections: 1 error, 3 gaps, 4 unclear, 8 nits. All 16 were fixed; none is open, and no unit is disputed. A second round is pending.
+**Attack, round 1 (5 December 2026).** A second agent, given only the lesson, read the whole of it: all 51 units, the front matter, the preamble, the Techniques and Connections sections and this record. It re-derived every proof and solution and recomputed every finite claim by brute force in its own scripts. It raised 16 objections: 1 error, 3 gaps, 4 unclear, 8 nits. All 16 were fixed; none is open, and no unit is disputed.
 
 1. `grp.nilpotent.abelian-normal-self-centralising.proof-central-element-of-the-quotient`, unclear. The remark after the proof said that the map $Ag \mapsto (x_1^g, \dots, x_a^g)$ is a "restriction" of the embedding of part 2 to the automorphisms that "stabilise the chain", and that at most $p^{a(a-1)/2}$ automorphisms do so; under the natural reading (each $A_j$ mapped to itself) the bound is false, for instance for $C_3 \times C_3$. *Fixed:* the remark now defines the set $S$ of automorphisms that map each $A_j$ to itself and induce the identity on each factor $A_j/A_{j-1}$, proves $|S| \le p^{a(a-1)/2}$, shows that the conjugation map, injective because $C_G(A) = A$, sends $G/A$ into $S$, and gives the $C_3 \times C_3$ example (12 automorphisms) to show that both conditions are needed.
 2. `x.grp.nilpotent.normaliser-condition.12`, error. The solution wrote $\gamma_i = \langle r^{2^{i-1}} \rangle$ for every $i$, which is wrong for $i = 1$. *Fixed:* $\gamma_1 = D_\infty$ and $\gamma_i = \langle r^{2^{i-1}} \rangle$ for $i \ge 2$.
@@ -969,12 +978,21 @@ Exercises 1, 2 and 13 use none of these techniques; each says so in its solution
 15. `grp.nilpotent.abelian-normal-self-centralising`, nit. With $x^g = g^{-1} x g$, the map $g \mapsto (x \mapsto x^g)$ reverses products, and part 2 did not say which map it meant. *Fixed:* part 2 and its proof now name the map $g \mapsto (y \mapsto g y g^{-1})$ and say why the other one is not a homomorphism.
 16. Notation, nit. Several units wrote $N(H)$ without the group. *Fixed:* the preamble now says that $N(H)$ means $N_G(H)$ when $G$ is clear.
 
+**Attack, round 2 (5 December 2026).** A second agent, given the lesson and the list of units changed after round 1, examined the front matter, the preamble, the Check record and the 14 units changed in the fix: `grp.nilpotent.maximal-subgroups-normal`, `grp.nilpotent.abelian-normal-self-centralising`, its proof `grp.nilpotent.abelian-normal-self-centralising.proof-central-element-of-the-quotient`, `grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-lower-series` with the comparison paragraph after it, `grp.nilpotent.eg-s4-maximal-subgroup-of-index-four`, `grp.nilpotent.false-maximal-abelian-subgroup-normal`, `grp.nilpotent.false-supplement-of-derived-without-nilpotent`, and Exercises 7, 9, 10, 12, 14 and 16. These include every unit that had an error or a gap in round 1. It re-derived the changed arguments and recomputed their finite claims by brute force in its own scripts; it found the four round-1 errors and gaps fixed. It raised 6 objections: 1 gap, 1 unclear, 4 nits. All 6 were fixed; none is open, and no unit is disputed.
+
+- R2.1. `grp.nilpotent.eg-s4-maximal-subgroup-of-index-four`, gap. Three claims were stated without reason: that the stabiliser of $4$ is not normal, that $A_4$ is the only subgroup of order $12$ (on which maximality rests), and that the eight $3$-cycles generate $A_4$. *Fixed:* the unit is now a list with a reason for each claim. A subgroup of order $12$ has index $2$, so it contains every square, hence the eight $3$-cycles; these generate a subgroup of $A_4$ with at least $9$ elements, which is $A_4$ by Lagrange's theorem; this gives both the uniqueness and the generation. Conjugation by $(3\,4)$ sends the subgroup to the stabiliser of $3$, so it is not normal, and maximality then makes it its own normaliser. The script now asserts the squares, the conjugate and the transposition $(1\,4)$ that tells the two stabilisers apart.
+- R2.2. `x.grp.nilpotent.normaliser-condition.10`, unclear. The exercise was marked `form=compute marking=rule`, but part (a) asks for a proof, which no rule can mark, and the answer line for (a) only restated the claim. *Fixed:* the unit is now `form=prove marking=judged`. Part (a) stays a proof, and the solution gives it in full, now with the remark that $a(a+1)/2$ increases with $a$. The answer line gives only part (b), whose values are unique. The lesson still has exercises in all eight forms, six of which are rule-marked forms.
+- R2.3. `x.grp.nilpotent.normaliser-condition.07`, nit. Part (a) is rule-marked, and its answer can be worded in many ways, but the solution did not say what a marker accepts. *Fixed:* the answer now says that any rule picking out exactly the same pairs is accepted, gives an example of another wording, and says that the marker checks it against the four cosets of $\langle r^2 \rangle$. The script already checks the rule over all $256$ pairs.
+- R2.4. `x.grp.nilpotent.normaliser-condition.12`, nit. In "Where else", "its finite quotients $D_{2^k}$" read as if every finite quotient of $D_\infty$ were a $D_{2^k}$, and the same sentence named the quotient $D_3$. *Fixed:* it now says "its finite quotients of the form $D_{2^k}$" and names the normal subgroups that give $D_{2^k}$ and $D_3$.
+- R2.5. `x.grp.nilpotent.normaliser-condition.16`, nit. In (a), "a subgroup $C \le Z_j$ has defect at most $j$" is false for $j = 0$: $C = 1$ has defect $1$, as the table in (d) records, and the argument needs $j \ge 1$. *Fixed:* the claim now begins "For $j \ge 1$".
+- R2.6. Front matter, nit. Three `assumes` reasons left out uses made by changed units. Step 1 of part 3 of the proof on maximal abelian normal subgroups cites Lagrange's theorem. The comparison after Proof B of subnormality cites $\gamma_{c+1-k} \le Z_k$ from `grp.nilpotent.central-series`. Exercise 7(a) takes $D_8' = \langle r^2 \rangle$, and Exercise 2 the class of $D_8$, from `grp.nilpotent.dihedral-nilpotent`. *Fixed:* the three reasons are extended. (Exercise 9 names the class of $D_8$ only in its "Where else" and does not cite the unit for it, so it is not added to the reason.)
+
 **Script.** `checks/normaliser_condition.py` builds every group concretely, as permutations ($S_3$, $A_4$, $S_4$, $A_5$, the dihedral groups, $C_4 \times C_2$, $C_2^3$, $C_8$) or as matrices over $\mathbb{F}_2$, $\mathbb{F}_3$ or $\mathbb{F}_5$ ($Q_8$ and $SL_2(\mathbb{F}_3)$ inside $GL_2(\mathbb{F}_3)$, the unitriangular groups), with the lesson's conventions for commutators and conjugates, and computes normalisers, towers, normal closure series (hence defects), centralisers and series by brute force. It asserts:
 
 - for the pair: the three normalisers in $D_8$ and their orders, the conjugates of $s$, the upper central series of $D_8$ and the equalities $N_1 = H Z_1$, $N_2 = H Z_2$, the commutator $[s, r^2] = r^4$, and the self-normalising subgroup of $S_3$;
 - for the examples on $D_4$, on the groups of order $8$, on $D_4$ and $Q_8$, on $S_3$ and $A_4$, and on $S_4$: every subgroup, normaliser, tower, defect, maximal subgroup and centraliser named, and the five groups of order $8$ are checked to be pairwise non-isomorphic;
 - for the false statements on $D_4$, $S_3$, $D_8$, $A_5$ and $SL_2(\mathbb{F}_3)$: that each witness meets the hypotheses and fails the conclusion, with every element and subgroup named; that no group of order $8$ is a witness to the false statements on towers and on maximal abelian subgroups;
-- for the non-example in $S_4$: also that $S_4' = A_4$ is not inside the subgroup of order $6$; for the false statement on supplements in $S_3$: also that $\gamma_2 = \gamma_3 = A_3$, that the normal closure of $\langle (1\,2) \rangle$ is $S_3$, and that the proper normal subgroups $1$ and $A_3$ contain no transposition;
+- for the non-example in $S_4$: also that $S_4' = A_4$ is not inside the subgroup of order $6$, that the eight $3$-cycles generate $A_4$, that the subgroup of order $12$ contains every square and each $3$-cycle is the square of its inverse, and that conjugation by $(3\,4)$ sends the stabiliser of $4$ to the stabiliser of $3$, which contains $(1\,4)$ while the stabiliser of $4$ does not; for the false statement on supplements in $S_3$: also that $\gamma_2 = \gamma_3 = A_3$, that the normal closure of $\langle (1\,2) \rangle$ is $S_3$, and that the proper normal subgroups $1$ and $A_3$ contain no transposition;
 - the answers of Exercises 1, 2, 6, 7, 9 and 16, including for Exercise 7 the rule for generating pairs of $D_8$, checked over all $256$ pairs, and the rule for generating triples of $U$, checked over all $64^3$ triples; for Exercise 9 that exactly $D_4$ and $Q_8$, among the five groups of order $8$, have more than one abelian subgroup of the largest order; and for Exercise 16 every matrix computed in the solution, the formulas for $x^g$ and $w^g$ for all $64$ elements $g$, the normalisers in both towers, and the table of the $46$ cyclic subgroups.
 
 It also asserts instances only, which do not earn the mark `script` for the units concerned: the Heisenberg example for $p = 2, 3, 5$; Exercise 3(c) for every subgroup of index $4$ in $D_4$, $Q_8$, $C_4 \times C_2$ and $D_8$, and parts (a), (b), (d); the arithmetic of Exercise 10; Exercise 14 for $k = 1, 2, 3, 4, 5$; the theorem on powers and Exercises 17(a) and 17(b) for every subgroup of $D_8$ and of the five groups of order $8$; Exercise 17(c) for $S_3$; for the false statement on the locally dihedral $2$-group, the computation of its finite pieces inside $D_{32}$; and the count of $12$ automorphisms of $C_3 \times C_3$ in the remark after the proof on maximal abelian normal subgroups.

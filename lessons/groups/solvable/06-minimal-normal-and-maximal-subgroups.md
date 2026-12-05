@@ -365,7 +365,7 @@ If $N$ contains an element of order $3$, it is a $3$-cycle, say fixing the point
 
 *Those not containing $T$.* $T$ is an abelian minimal normal subgroup, so a maximal subgroup $M$ with $T \not\le M$ is a complement of $T$ ([[grp.solvable.maximal-subgroup-complements-minimal-normal]]): $|M| = 42/7 = 6$, and $M \cong G/T$ is cyclic. Let $g : x \mapsto ax + b$ generate $M$. Its image $a$ generates $\mathbb{F}_7^\times$, so $a \ne 1$, and $g$ fixes the point $c = b(1-a)^{-1}$: $ac + b = c$ is equivalent to $c(1 - a) = b$. So $M = \langle g \rangle \le G_c$, and as both have order $6$, $M = G_c$. Conversely each $G_c$ has prime index $7$, so it is maximal.
 
-All indices are primes here; $G$ is supersolvable, as [[grp.solvable.supersolvable-maximal-subgroups-prime-index]] predicts.
+All indices are primes here. That fits lesson 9: $G$ is supersolvable, having the normal series $G > G_{21} > T > 1$ (with $G_{21}$ the subgroup of order $21$) whose factors are cyclic, and in a finite supersolvable group every maximal subgroup has prime index ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]).
 
 <!-- unit: kind=example id=grp.solvable.eg-maximal-subgroups-of-a5 check=script -->
 **Example: the maximal subgroups of $A_5$.** $A_5$ has $59$ subgroups and $21$ maximal ones, in three conjugacy classes:
@@ -390,7 +390,7 @@ The indices $6 = 2 \cdot 3$ and $10 = 2 \cdot 5$ are not prime powers. This is c
 
 *Why it is tempting.* Drop "solvable" from the anchor. In every group of order below $60$ the minimal normal subgroups are abelian, because every such group is solvable ([[grp.solvable.order-below-60-solvable]]).
 
-*Witness.* $S_5$ and $N = A_5$. The normal subgroups of $S_5$ are $1$, $A_5$ and $S_5$ (a normal subgroup meets $A_5$ in a normal subgroup of the simple group $A_5$ ([[grp.permutations.an-simple]]), and a normal subgroup of order $2$ would be central, while $Z(S_5) = 1$). So $A_5$ is a minimal normal subgroup, and it is not abelian. The group $A_5$ itself, with $N = A_5$, is a witness of order $60$, and that is the least order: a non-abelian minimal normal subgroup is a product of non-abelian simple groups ([[grp.series.minimal-normal-subgroup]]), and a non-abelian simple group has order at least $60$ ([[grp.solvable.smallest-nonsolvable-group]]).
+*Witness.* $S_5$ and $N = A_5$. The normal subgroups of $S_5$ are $1$, $A_5$ and $S_5$ (a normal subgroup $N$ meets $A_5$ in a normal subgroup of the simple group $A_5$ ([[grp.permutations.an-simple]]); if $N \cap A_5 = A_5$ then $N$ is $A_5$ or $S_5$; if $N \cap A_5 = 1$ then $|N| \le 2$, and a normal subgroup of order $2$ would be central, while $Z(S_5) = 1$). So $A_5$ is a minimal normal subgroup, and it is not abelian. The group $A_5$ itself, with $N = A_5$, is a witness of order $60$, and that is the least order: a non-abelian minimal normal subgroup is a product of non-abelian simple groups ([[grp.series.minimal-normal-subgroup]]), and a non-abelian simple group has order at least $60$ ([[grp.solvable.smallest-nonsolvable-group]]).
 
 *Where the argument fails.* Proof A of the anchor needs $N' \ne N$, which comes from the solvability of $N$. Here $A_5' = A_5$ ([[grp.solvable.an-perfect]]), so the characteristic subgroup $N'$ is all of $N$ and minimality says nothing.
 
@@ -565,7 +565,7 @@ So $|G/C_G(N)|$ divides both $|G|$ and $p - 1$. Every prime factor of $|G|$ is a
 
 *The hypothesis is needed.* In $S_3$ the subgroup $A_3$ has order $3$ and is normal, but $Z(S_3) = 1$. Here $3$ is not the smallest prime dividing $6$, and $S_3/C_{S_3}(A_3) = S_3/A_3$ has order $2$, which divides $3 - 1$.
 
-*Remark.* For a minimal normal subgroup of order $p$ of a solvable group, this says: when $p$ is the smallest prime dividing $|G|$, the group acts trivially on the line $N$.
+*Remark.* For a minimal normal subgroup of order $p$ of a solvable group, this says: when $p$ is the smallest prime dividing $|G|$, every element of the group acts on the line $N$ as the identity.
 
 **Techniques.** [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.use-the-smallest-prime-divisor]].
 
@@ -804,7 +804,7 @@ So the set $M_1 M_2$ is all of $G$. Solvability is not used. In $S_4$: $A_4 \cdo
 
 *Not containing $T$.* By [[grp.solvable.maximal-subgroup-complements-minimal-normal]] such an $M$ is a complement of $T$, so $M \cong G_p/T$ is cyclic of order $p - 1$. A generator $g : x \mapsto ax + b$ of $M$ has $a$ of order $p - 1 > 1$, so $a \ne 1$, and $g$ fixes $c = b(1 - a)^{-1}$; so $M \le G_c$, and $M = G_c$ since both have order $p - 1$. Conversely each $G_c$ has prime index $p$ and is maximal. The $G_c$ are distinct: a map fixing two points $c \ne d$ has $a(c - d) = c - d$, so $a = 1$ and then $b = 0$; so $G_c \cap G_d = 1$, while $|G_c| = p - 1 \ge 2$.
 
-*What else a reader might find.* All the indices are primes, so these groups are supersolvable ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]). The point stabilisers are all conjugate, by translations. For $p = 2$ the conjecture fails as stated: $G_2 = T$ has order $2$, its two point stabilisers coincide (both trivial), and it has one maximal subgroup, not $2 + 0$. The script checks the count for $p = 3, 5, 7, 11, 13$.
+*What else a reader might find.* All the indices are primes. That is consistent with lesson 9: $G_p > T > 1$ is a series of normal subgroups with cyclic factors, so $G_p$ is supersolvable, and maximal subgroups of finite supersolvable groups have prime index ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]). The point stabilisers are all conjugate, by translations. For $p = 2$ the conjecture fails as stated: $G_2 = T$ has order $2$, its two point stabilisers coincide (both trivial), and it has one maximal subgroup, not $2 + 0$. The script checks the count for $p = 3, 5, 7, 11, 13$.
 
 **Techniques.** [[tech.tabulate-and-guess]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].
 

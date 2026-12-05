@@ -389,6 +389,7 @@ assert ZD4 == frozenset(x for x in D4.el if all(D4.mul(x, y) == D4.mul(y, x) for
 assert Zpm == frozenset(x for x in Q8.el if all(qmul(x, y) == qmul(y, x) for y in Q8.el))
 QD = quotient(D4, ZD4)
 assert iso(QD, V4) and iso(QZ, V4)
+assert qmul(I_, I_) == qmul(J_, J_) == qmul(K_, K_) == neg(ONE)
 assert D4.left((1, 0), ZD4) == {(1, 0), (3, 0)} and D4.left((0, 1), ZD4) == {(0, 1), (2, 1)}
 assert D4.left((1, 1), ZD4) == {(1, 1), (3, 1)}
 # r^2 commutes with r and with s: s r^2 s^{-1} = r^{-2} = r^2
@@ -550,6 +551,7 @@ H15 = U15.gen([4])
 assert H15 == {1, 4}
 assert U15.left_cosets(H15) == {frozenset({1, 4}), frozenset({2, 8}), frozenset({7, 13}), frozenset({11, 14})}
 assert all((x * x) % 15 in H15 for x in U15.el)
+assert (2 * 2) % 15 == 4 and (7 * 7) % 15 == 4 and (11 * 11) % 15 == 1
 assert iso(quotient(U15, H15), V4)
 D6 = dihedral(6)
 R3 = D6.gen([(3, 0)])
@@ -604,6 +606,16 @@ done("x.grp.cosets.quotient-group.12")
 Q11 = quotient(C4, N2)
 assert all(C4.order(x) == 2 for x in N2 if x != 0)
 assert all(Q11.order(X) == 2 for X in Q11.el if X != N2) and C4.order(1) == 4
+# the general witness Z/p^2 over <p>, for the first few primes
+for pr in (2, 3, 5, 7):
+    Gp = cyclic(pr * pr)
+    Np = Gp.gen([pr])
+    assert sorted(Np) == [k * pr for k in range(pr)]
+    Qp = quotient(Gp, Np)
+    assert len(Qp.el) == pr
+    assert all(Gp.order(x) == pr for x in Np if x != 0)
+    assert all(Qp.order(X) == pr for X in Qp.el if X != Np)
+    assert Gp.order(1) == pr * pr
 done("x.grp.cosets.quotient-group.11")
 
 # at most one element of order 2: Q_8 has one, Q_8/{1, -1} has three; every subgroup of Q_8 has at most one

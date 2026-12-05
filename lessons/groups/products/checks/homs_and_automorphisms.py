@@ -237,6 +237,13 @@ AutC42 = aut_group(C42)
 assert not AutC42.is_abelian()
 assert order_profile(AutC42) == {1: 1, 2: 5, 4: 2}     # five elements of order 2: D_4, not Q_8
 assert order_profile(D4) == {1: 1, 2: 5, 4: 2} and order_profile(Q8) == {1: 1, 2: 1, 4: 6}
+# the five elements of order 2, as (u, beta(1), gamma(1)) with (s, t) -> (u s + beta(1) t, gamma(1) s + t)
+def aut_from(u, bb, gg):
+    return {(s_, t): ((u * s_ + bb * t) % 4, (gg * s_ + t) % 2) for s_ in range(4) for t in range(2)}
+assert {key(f, C42) for f in A42} == {key(aut_from(u, bb, gg), C42) for u in (1, 3) for bb in (0, 2) for gg in (0, 1)}
+invols = sorted((u, bb, gg) for u in (1, 3) for bb in (0, 2) for gg in (0, 1)
+                if (u, bb, gg) != (1, 0, 0) and all(aut_from(u, bb, gg)[aut_from(u, bb, gg)[z]] == z for z in C42.elements))
+assert invols == [(1, 0, 1), (1, 2, 0), (3, 0, 0), (3, 0, 1), (3, 2, 0)]
 done("grp.products.eg-aut-of-c4-times-c2")
 # Exercise 3: automorphisms fixing C_4 x 1 pointwise
 fix = [f for f in A42 if f[a] == a]
@@ -261,6 +268,8 @@ for m_ in (psi4, chi4, mu4):
     assert is_hom_on_all(C42, C42, m_) and len(set(m_.values())) == 8
 assert psi4 != chi4 and all(psi4[psi4[z]] == z for z in C42.elements) and all(chi4[chi4[z]] == z for z in C42.elements)
 assert psi4[mu4[a]] == (3, 1) and mu4[psi4[a]] == (1, 1)
+# grp.products.eg-aut-of-c4-times-c2 names psi, mu, chi as (1, 2, 0), (1, 0, 1), (3, 0, 0)
+assert aut_from(1, 2, 0) == psi4 and aut_from(1, 0, 1) == mu4 and aut_from(3, 0, 0) == chi4
 assert order_profile(Q8)[2] == 1
 done("x.grp.products.homs-and-automorphisms-of-products.04")
 # Exercise 5: the flawed count gives 12; the 4 extra maps are homomorphisms that are not onto
@@ -284,12 +293,15 @@ AutS = aut_group(S3C2)
 assert not AutS.is_abelian() and len(AutS.centre()) == 2
 assert order_profile(AutS) == order_profile(S3C2) == {1: 1, 2: 7, 3: 2, 6: 2}
 psi = {(g, c): (g, (c + SGN[g]) % 2) for g in S3.elements for c in range(2)}
+# the odd permutations of S_3 are exactly its elements of order 2
+assert {g for g in S3.elements if SGN[g] == 1} == {g for g in S3.elements if S3.order(g) == 2}
 assert is_hom_on_all(S3C2, S3C2, psi) and len(set(psi.values())) == 12
 # psi carries S_3 x 1 onto the graph of the sign, and commutes with every alpha x 1
 graph = {(g, SGN[g]) for g in S3.elements}
 assert {psi[(g, 0)] for g in S3.elements} == graph
 assert graph != {(g, 0) for g in S3.elements}
 for f in auts(S3):
+    assert all(SGN[f[g]] == SGN[g] for g in S3.elements)        # automorphisms of S_3 keep the sign
     ax1 = {(g, c): (f[g], c) for g in S3.elements for c in range(2)}
     assert all(psi[ax1[x]] == ax1[psi[x]] for x in S3C2.elements)
 # exactly two subgroups isomorphic to S_3 (non-abelian of order 6)
@@ -349,6 +361,9 @@ for m, n, k in product(range(1, 7), range(1, 7), range(1, 9)):
         Ck = cyclic(k)
         assert len(homs(prod(Cm, Cn), Ck)) == gcd(m, k) * gcd(n, k)
 assert len(homs(prod(C[4], C[6]), C[8])) == 8
+# into S_3 the count can be smaller than the product (C_2 x C_2: 10 < 16) or equal to it (C_3 x C_3: 9)
+assert len(homs(V4, S3)) == 10 and len(homs(C[2], S3)) ** 2 == 16
+assert len(homs(prod(C[3], C[3]), S3)) == 9 == len(homs(C[3], S3)) ** 2
 done("grp.products.eg-hom-counts-of-cyclic-products (instances m, n <= 6, k <= 8)")
 
 # --- grp.products.eg-permutations-not-automorphisms ----------------------------------------
@@ -516,4 +531,7 @@ done("grp.products.cancellation (product rule for counts, instances)")
 # --- grp.products.aut-of-power: the order |Aut(G)|^n n! for G = S_3, n = 2; the case C_2, n = 2 ----
 assert len(AS3S3) == len(auts(S3)) ** 2 * 2
 assert len(auts(C[2])) ** 2 * 2 == 2 and len(AK) == 6
+# indecomposability cannot be dropped in part 3: G = S_3 x S_3, n = 2
+assert len(AS3S3) ** 2 * 2 == 10368 and len(auts(S3)) ** 4 * 24 == 31104
+assert S3S3.centre() == {S3S3.e}
 done("grp.products.aut-of-power (instances)")

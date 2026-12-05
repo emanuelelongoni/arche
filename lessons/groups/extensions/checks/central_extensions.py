@@ -271,6 +271,12 @@ assert Q8.comm(I, J) == NEG(ONE)
 assert Q8.complements(Kq) == []
 assert [g for g in Q8.elements if Q8.order(g) == 2] == [NEG(ONE)]
 assert Q8.centre() == frozenset(Kq) and C4xC2.is_abelian()
+# doubling a lift depends only on the coset; it separates the coset of (0,1) from the other two only
+dbl = {}
+for g in C4xC2.elements:
+    d = C4xC2.mul(g, g)
+    assert d in Kc and dbl.setdefault(quot_c(g), d) == d
+assert dbl == {(0, 0): (0, 0), (1, 0): (2, 0), (0, 1): (0, 0), (1, 1): (2, 0)}
 done(u)
 
 # ================= examples =================
@@ -465,10 +471,12 @@ done(u)
 u = "grp.extensions.false-squares-of-lifts-additive"
 assert qb[E12] != (qb[E1] + qb[E2]) % 2
 assert qd[E12] != (qd[E1] + qd[E2]) % 2
+assert (qd[E1], qd[E2], qd[E12]) == (1, 0, 0)                     # D4 with r -> e1, s -> e2
 for f in reps:
     G, q, c = q_and_c(f, V4, add2, (0, 0), 2)
+    assert len(G) == 8                                              # every such extension has order 8
     additive = all(q[add2(x, y)] == (q[x] + q[y]) % 2 for x in V4 for y in V4)
-    assert additive == G.is_abelian()
+    assert additive == G.is_abelian()                               # witnesses: the non-abelian ones
 done(u)
 
 u = "grp.extensions.false-commutator-of-lifts-without-centrality"
@@ -477,6 +485,18 @@ C2xS3_ = Group([(a, p) for a in range(2) for p in S3.elements],
                lambda x, y: ((x[0] + y[0]) % 2, compose(x[1], y[1])), (0, S3.e))
 cm = C2xS3_.comm((0, (1, 0, 2)), (0, (2, 1, 0)))
 assert cm[0] == 0 and S3.order(cm[1]) == 3
+# with the central kernel C2 x e, the commutator depends only on the images in S3
+assert all(C2xS3_.comm(g, h) == C2xS3_.comm((0, g[1]), (0, h[1]))
+           for g in C2xS3_.elements for h in C2xS3_.elements)
+# [g, h b] = [g, h] . h (g b g^-1 b^-1) h^-1 for every g, h in D4 and b in the kernel <r>
+Rk = D4.closure([R])
+for g in D4.elements:
+    for h in D4.elements:
+        for b in Rk:
+            extra = D4.mul(D4.mul(h, D4.comm(g, b)), D4.inv(h))
+            assert D4.comm(g, D4.mul(h, b)) == D4.mul(D4.comm(g, h), extra)
+            assert (extra == D4.e) == (D4.mul(g, b) == D4.mul(b, g))
+assert D4.comm(S, R) == r2                                         # the extra factor in the witness
 done(u)
 
 # ================= exercises =================
@@ -692,6 +712,25 @@ while left:
     left -= orb
     orbits.append(orb)
 assert sorted(len(o) for o in orbits) == [1, 2, 8, 16]
+# part (d), p = 2: still 8 = 2 * 4 classes, but q is not additive and determines c; the counts change
+assert len(reps) == 8 == 2 * 4
+pairs2, mids2 = set(), {}
+for f in reps:
+    G, q, c = q_and_c(f, V4, add2, (0, 0), 2)
+    pairs2.add((key(c), key(q)))
+    nz = any(c[x, y] for x in V4 for y in V4)
+    assert nz == (not all(q[add2(x, y)] == (q[x] + q[y]) % 2 for x in V4 for y in V4))
+    assert not (nz and all(q[x] == 0 for x in V4))                   # c != 0 forces q != 0
+    n8 = name_order_8(G)
+    mids2[n8] = mids2.get(n8, 0) + 1
+assert len(pairs2) == 8 and len({k[1] for k in pairs2}) == 8      # the form alone sorts them
+homs2 = {key({x: (a1 * x[0] + a2 * x[1]) % 2 for x in V4}) for a1 in range(2) for a2 in range(2)}
+zero_c = [k for k in pairs2 if not any(v for _, v in k[0])]
+assert len(zero_c) == 4 and {k[1] for k in zero_c} == homs2      # c = 0: the pairs (0, P), P in Hom
+assert all(k[1] not in homs2 for k in pairs2 if k not in zero_c)  # c != 0: q is not a homomorphism
+assert mids2 == {'C2^3': 1, 'C4xC2': 3, 'D4': 3, 'Q8': 1}
+q2 = 2
+assert [1, q2 * q2 - 1, q2 - 1, (q2 - 1) * (q2 * q2 - 1)] == [1, 3, 1, 3]
 done(u)
 
 # instances only (these exercises are proofs; the script checks examples of their claims)

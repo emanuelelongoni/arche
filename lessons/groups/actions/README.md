@@ -31,7 +31,8 @@ Status: in progress
 | 06 class-equation | 16 | 10 | 0 | none |
 | 07 subgroups-and-subsets | 16 | 23 (two rounds) | 0 | none |
 | 08 fixed-point-congruence | 16 | 20 (two rounds) | 0 | none |
-| 09 cauchy | 23 | not yet attacked | – | none |
+| 09 cauchy | 23 | 18 (two rounds) | 0 | none |
+| 10 orbit-counting | 16 | 21 (two rounds) | 0 | none |
 
 ## Departures and decisions
 

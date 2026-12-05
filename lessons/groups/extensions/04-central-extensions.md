@@ -94,7 +94,7 @@ connections:
     reason: SU(2) over SO(3) is a non-split central extension with kernel C_2; Exercise 6 meets the binary tetrahedral group SL_2(F_3) over A_4, one of the finite cases.
 checks:
   scripts: [checks/central_extensions.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 11, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 7 changed units; the round-2 fixes were not re-attacked"}
 ---
 
 # Central extensions
@@ -103,10 +103,10 @@ Throughout, an extension of $A$ by $Q$ is a triple $E = (G, \iota, \pi)$ as in [
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.extensions.pair-q8-and-c4xc2-over-c2 check=script -->
+<!-- unit: kind=pair id=grp.extensions.pair-q8-and-c4xc2-over-c2 check=attacked,script -->
 **Two extensions with kernel $C_2$ and quotient $V_4$.**
 
-*Case 1: $C_4 \times C_2$ over a subgroup of order $2$.* Write $G = C_4 \times C_2$ additively, with elements $(a, b)$, $a$ taken modulo $4$ and $b$ modulo $2$. Let $K = \lbrace (0,0), (2,0) \rbrace$. The quotient $G/K$ has four elements, the cosets of $(0,0)$, $(1,0)$, $(0,1)$ and $(1,1)$, and each has order at most $2$ because $2(a, b) = (2a, 0)$ lies in $K$. So $G/K \cong V_4$. Since $G$ is abelian, $K$ is central and any two lifts of any two elements of $V_4$ commute. Doubling a lift tells the cosets apart: the lifts $(1,0)$, $(3,0)$, $(1,1)$, $(3,1)$ of the cosets of $(1,0)$ and $(1,1)$ double to $(2,0) \ne (0,0)$, and the lifts $(0,1)$, $(2,1)$ of the coset of $(0,1)$ double to $(0,0)$. There is no subgroup $H$ with $H \cap K = \lbrace (0,0) \rbrace$ and $H + K = G$: such an $H$ would have order $4$ and be isomorphic to $G/K \cong V_4$, so it would contain three elements of order $2$ outside $K$, and $G$ has only two, $(0,1)$ and $(2,1)$.
+*Case 1: $C_4 \times C_2$ over a subgroup of order $2$.* Write $G = C_4 \times C_2$ additively, with elements $(a, b)$, $a$ taken modulo $4$ and $b$ modulo $2$. Let $K = \lbrace (0,0), (2,0) \rbrace$. The quotient $G/K$ has four elements, the cosets of $(0,0)$, $(1,0)$, $(0,1)$ and $(1,1)$, and each has order at most $2$ because $2(a, b) = (2a, 0)$ lies in $K$. So $G/K \cong V_4$. Since $G$ is abelian, $K$ is central and any two lifts of any two elements of $V_4$ commute. Doubling a lift gives an element of $K$ that depends only on the coset: the lifts $(1,0)$, $(3,0)$, $(1,1)$, $(3,1)$ of the cosets of $(1,0)$ and $(1,1)$ double to $(2,0) \ne (0,0)$, and the lifts $(0,1)$, $(2,1)$ of the coset of $(0,1)$ double to $(0,0)$. So doubling separates the coset of $(0,1)$ from the other two non-zero cosets, though not those two from each other. There is no subgroup $H$ with $H \cap K = \lbrace (0,0) \rbrace$ and $H + K = G$: such an $H$ would have order $4$ and be isomorphic to $G/K \cong V_4$, so it would contain three elements of order $2$ outside $K$, and $G$ has only two, $(0,1)$ and $(2,1)$.
 
 *Case 2: $Q_8$ over $\lbrace \pm 1 \rbrace$.* In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ we have $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$. The subgroup $\lbrace \pm 1 \rbrace$ is the centre. The quotient has the four cosets $\lbrace \pm 1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$, and each element squares into $\lbrace \pm 1 \rbrace$, so the quotient is $V_4$. Now
 
@@ -125,7 +125,7 @@ Both are central extensions with kernel $C_2$ and quotient $V_4$, and neither sp
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.extensions.central-extension check=none -->
+<!-- unit: kind=definition id=grp.extensions.central-extension check=attacked -->
 **Definition (central extension).** An extension $E = (G, \iota, \pi)$ of $A$ by $Q$ is *central* if $\iota(A) \le Z(G)$.
 
 1. In a central extension $A$ is abelian, since $\iota(A) \cong A$ is a subgroup of the abelian group $Z(G)$, and the action of $E$ on $A$ ([[grp.extensions.outer-action]], item 4) is trivial: $g\, \iota(a)\, g^{-1} = \iota(a)$ for all $g \in G$ and $a \in A$. Conversely, an extension with abelian kernel whose action is trivial is central, because then $g\, \iota(a)\, g^{-1} = \iota(\pi(g) \cdot a) = \iota(a)$ for every $g$. Equivalent extensions have the same action, so an extension equivalent to a central one is central.
@@ -136,7 +136,7 @@ Both are central extensions with kernel $C_2$ and quotient $V_4$, and neither sp
    In this lesson $H^2(Q, A)$ always means $H^2$ for the trivial action.
 3. If $K \le Z(G)$, the inclusion of $K$ and the quotient map $G \to G/K$ make $G$ a central extension of $K$ by $G/K$. In particular every group is a central extension of $Z(G)$ by $G/Z(G)$.
 
-<!-- unit: kind=theorem id=grp.extensions.split-central-is-direct check=none -->
+<!-- unit: kind=theorem id=grp.extensions.split-central-is-direct check=attacked -->
 **Theorem (a split central extension is a direct product).** Let $E = (G, \iota, \pi)$ be a central extension of $A$ by $Q$. The following are equivalent.
 
 - (a) $E$ splits.
@@ -147,7 +147,7 @@ Moreover, every complement $K$ of $\iota(A)$ in $G$ is normal, and $G$ is the in
 
 Centrality is needed: $S_3$ over $A_3$ splits and $S_3$ is not $A_3 \times C_2$ ([[grp.extensions.false-split-means-direct]]).
 
-<!-- unit: kind=theorem id=grp.extensions.central-extensions-of-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.extensions.central-extensions-of-cyclic check=attacked -->
 **Theorem (central extensions of a cyclic group).** Let $Q = \langle t \rangle$ be cyclic of finite order $n$ and $A$ an abelian group. Let $E = (G, \iota, \pi)$ be a central extension of $A$ by $Q$ and $u$ a lift of $t$.
 
 1. $u^n = \iota(a_u)$ for an element $a_u \in A$, and the coset $a_u + nA$ depends only on the equivalence class of $E$. The rule $E \mapsto a_u + nA$ induces a bijection from the equivalence classes of central extensions of $A$ by $Q$ onto $A / nA$.
@@ -157,7 +157,7 @@ Centrality is needed: $S_3$ over $A_3$ splits and $S_3$ is not $A_3 \times C_2$ 
 
 For an infinite cyclic quotient every extension splits ([[grp.extensions.free-quotient-splits]]), so the only central extension of $A$ by $\mathbb{Z}$, up to equivalence, is $A \times \mathbb{Z}$.
 
-<!-- unit: kind=theorem id=grp.extensions.commutator-pairing check=none -->
+<!-- unit: kind=theorem id=grp.extensions.commutator-pairing check=attacked -->
 **Theorem (the commutator pairing).** Let $E = (G, \iota, \pi)$ be a central extension of $A$ by an abelian group $Q$, written multiplicatively. Let $s$ be a normalised section and $f_s$ its factor set.
 
 1. For $g, h \in G$ the commutator $[g, h]$ lies in $\iota(A)$ and depends only on $\pi(g)$ and $\pi(h)$. So there is a function $c_E \colon Q \times Q \to A$, the *commutator pairing* of $E$, with
@@ -172,7 +172,7 @@ For an infinite cyclic quotient every extension splits ([[grp.extensions.free-qu
 
 Both hypotheses are needed for item 1: see [[grp.extensions.false-commutator-of-lifts-without-centrality]].
 
-<!-- unit: kind=theorem id=grp.extensions.central-extensions-of-c2-by-v4 check=script -->
+<!-- unit: kind=theorem id=grp.extensions.central-extensions-of-c2-by-v4 check=attacked,script -->
 **Theorem (the central extensions of $C_2$ by $V_4$).** Write $C_2$ additively as $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$ and identify $V_4$ with $\mathbb{F}_2^2$, written additively, with $e_1 = (1,0)$, $e_2 = (0,1)$ and $x = (x_1, x_2)$. A *quadratic form* on $\mathbb{F}_2^2$ is a function
 
 $$q(x) = \alpha x_1 + \beta x_2 + \gamma x_1 x_2 \qquad (\alpha, \beta, \gamma \in \mathbb{F}_2);$$
@@ -197,7 +197,7 @@ since $x_i^2 = x_i$ in $\mathbb{F}_2$, this is the usual $\alpha x_1^2 + \gamma 
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.extensions.split-central-is-direct.proof-complement-is-normal of=grp.extensions.split-central-is-direct check=none -->
+<!-- unit: kind=proof id=grp.extensions.split-central-is-direct.proof-complement-is-normal of=grp.extensions.split-central-is-direct check=attacked -->
 **Proof A that a split central extension is a direct product: the complement is normal.**
 
 *Idea.* A complement of a central subgroup is normalised by itself and by the central subgroup, and these two generate $G$. A normal complement gives a direct product.
@@ -215,7 +215,7 @@ where the middle step holds because $\iota(a)$ is central and so commutes with $
 *Uses.* [[grp.extensions.split-iff-complement]], [[grp.extensions.retraction-gives-direct-product]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.split-iff-class-zero]].
 *Packaging.* Direct; a cycle of implications.
 
-<!-- unit: kind=proof id=grp.extensions.split-central-is-direct.proof-multiply-in-coordinates of=grp.extensions.split-central-is-direct check=none -->
+<!-- unit: kind=proof id=grp.extensions.split-central-is-direct.proof-multiply-in-coordinates of=grp.extensions.split-central-is-direct check=attacked -->
 **Proof B: multiply in coordinates.**
 
 *Idea.* A homomorphic section gives every element coordinates $(a, x)$, and centrality makes the coordinates multiply as in $A \times Q$.
@@ -233,7 +233,7 @@ The other implications are as in Proof A. $\blacksquare$
 
 **Comparing the two proofs.** Both rest on one fact, that kernel elements commute with everything, but they use it on different sides. Proof A conjugates the complement by kernel elements and then calls on the theorem about normal complements as a black box. Proof B builds the isomorphism by hand; it is the computation of [[grp.extensions.group-from-cocycle]] for the factor set $f_s = 0$, and with a section that is not a homomorphism the same coordinates multiply by the twisted rule $(a, x)(b, y) = (a + b + f_s(x, y), xy)$, which is where the theory of [[lesson.grp.extensions.factor-sets]] starts. A third route goes through (c): if the class is $0$, then $E$ is equivalent to the extension built from the cocycle $0$, whose product $(a, x)(b, y) = (a + b, xy)$ is that of $A \times Q$.
 
-<!-- unit: kind=proof id=grp.extensions.central-extensions-of-cyclic.proof-one-lift-and-its-powers of=grp.extensions.central-extensions-of-cyclic check=none -->
+<!-- unit: kind=proof id=grp.extensions.central-extensions-of-cyclic.proof-one-lift-and-its-powers of=grp.extensions.central-extensions-of-cyclic check=attacked -->
 **Proof of the theorem on cyclic quotients.**
 
 *Idea.* Every element is a kernel element times a power of one lift $u$, and everything about the extension is recorded by $u^n$.
@@ -255,7 +255,7 @@ where the first and last steps move a central element and the middle one uses th
 
 Item 2 has two other proofs that are worth knowing. The centre $Z(G)$ contains $\iota(A)$, so $G/Z(G)$ is a quotient of $G/\iota(A) \cong C_n$ and is cyclic, and [[grp.cosets.quotient-by-centre-cyclic]] says $G$ is abelian. And by the commutator pairing, $c_E(t^i, t^j) = ij\, c_E(t, t) = 0$, because a bilinear alternating map vanishes on any two powers of one element; then $G$ is abelian by item 6 of [[grp.extensions.commutator-pairing]]. The second argument shows where cyclicity enters: with two generators an alternating map need not vanish.
 
-<!-- unit: kind=proof id=grp.extensions.commutator-pairing.proof-change-lifts-by-central-elements of=grp.extensions.commutator-pairing check=none -->
+<!-- unit: kind=proof id=grp.extensions.commutator-pairing.proof-change-lifts-by-central-elements of=grp.extensions.commutator-pairing check=attacked -->
 **Proof A of the commutator pairing: change lifts by central elements.**
 
 *Idea.* Two lifts of one element differ by a central element, which drops out of any commutator. Bilinearity is the product rule for commutators, with the conjugation removed because the commutators are central.
@@ -291,7 +291,7 @@ so $c_{E'} = c_E$. Now let $f$ be any normalised $2$-cocycle. By [[grp.extension
 *Uses.* [[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]] (the definition of $f_s$), [[grp.extensions.group-from-cocycle]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.commutator-pairing.proof-read-off-the-factor-set of=grp.extensions.commutator-pairing check=none -->
+<!-- unit: kind=proof id=grp.extensions.commutator-pairing.proof-read-off-the-factor-set of=grp.extensions.commutator-pairing check=attacked -->
 **Proof B of the commutator pairing: read it off the factor set.**
 
 *Idea.* Define the pairing as $f - f^\tau$ from one factor set. Coboundaries are symmetric when $Q$ is abelian and the action trivial, so the definition does not depend on the section; and the cocycle identity, used three times, makes it bilinear. No commutator identity is needed.
@@ -329,7 +329,7 @@ the last bracket being $0$ because $yz = zy$. Since $c(u, v) = -c(v, u)$ by the 
 
 **Comparing the two proofs.** Proof A works in the group and needs the product rules for commutators; centrality does the work in one line each time. Proof B works with one function and needs only the cocycle identity, and it proves a statement about cocycles that does not mention a group: for an abelian $Q$ and the trivial action, the antisymmetrisation of any $2$-cocycle is bilinear. Proof B still needs the group for item 1, where two lifts of one element must be compared; there it uses centrality directly, exactly as Proof A does. The two generalise in different directions. Proof A's argument for item 1 works for any central extension, abelian quotient or not: $[g, h]$ depends only on $\pi(g)$ and $\pi(h)$, though it need not lie in $\iota(A)$; and with $A = Z(G)$ it is the pairing of a group of class two ([[grp.pgroups.class-two-commutator-pairing]]). Proof B is the first step of the theory that relates $H^2(Q, A)$ to alternating maps on $Q$ (Exercise 14).
 
-<!-- unit: kind=proof id=grp.extensions.central-extensions-of-c2-by-v4.proof-squares-of-lifts-form-a-quadratic-form of=grp.extensions.central-extensions-of-c2-by-v4 check=script -->
+<!-- unit: kind=proof id=grp.extensions.central-extensions-of-c2-by-v4.proof-squares-of-lifts-form-a-quadratic-form of=grp.extensions.central-extensions-of-c2-by-v4 check=attacked,script -->
 **Proof A of the theorem on $C_2$ by $V_4$: squares of lifts form a quadratic form.**
 
 *Idea.* The square of a lift does not depend on the lift, since the kernel is central of exponent $2$. The square of a product is the product of the squares times a commutator, which makes $q_E$ quadratic with polar form $c_E$. A section built from two lifts has a factor set read off from $q_E$, so $q_E$ determines the class, and bilinear cocycles realise every form.
@@ -359,7 +359,7 @@ the second formula being item 1 at $x = e_1$, $y = e_2$. So $f_s$ is determined 
 *Uses.* [[grp.extensions.commutator-pairing]], [[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.classification.order-8]].
 *Packaging.* Direct: an invariant, shown to be complete (injective) and to take every value (surjective).
 
-<!-- unit: kind=proof id=grp.extensions.central-extensions-of-c2-by-v4.proof-enumerate-the-cocycles of=grp.extensions.central-extensions-of-c2-by-v4 check=script -->
+<!-- unit: kind=proof id=grp.extensions.central-extensions-of-c2-by-v4.proof-enumerate-the-cocycles of=grp.extensions.central-extensions-of-c2-by-v4 check=attacked,script -->
 **Proof B: enumerate the cocycles.**
 
 *Idea.* Over $\mathbb{F}_2$ the cocycle identity is a system of linear equations. Two families of its instances already force a cocycle to be bilinear; then divide by the coboundaries, and read the quadratic form off the diagonal.
@@ -378,14 +378,14 @@ Put $\alpha = f(a, a)$, $\beta = f(b, b)$, $p = f(a, b)$, $r = f(b, a)$. Then (I
 *Uses.* [[grp.extensions.two-cocycle]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.extensions.commutator-pairing]].
 *Packaging.* Direct: solve the linear system, then compute a quotient.
 
-**Comparing the two proofs.** Proof A works in the middle group and needs only that the kernel is central of exponent $2$; its invariant, the square of a lift, is visible in any model of the group, and the same idea with $p$-th powers sorts the central extensions of $C_p$ by $C_p \times C_p$ for odd $p$ (Exercise 15), where the $p$-th power turns out additive. Proof B works with cocycles alone and gives more: $H^2$ is a group, $D$ is an isomorphism of groups onto the quadratic forms, and the description of every cocycle as bilinear is specific to this case. For kernel $C_2$ and quotient $C_4$ there are two classes, $C_2 \times C_4$ and $C_8$, but both bilinear maps $C_4 \times C_4 \to C_2$, namely $0$ and $(i, j) \mapsto ij$ modulo $2$, are coboundaries: the class of $C_8$ contains no bilinear cocycle. So Proof B's first step does not survive a change of quotient, while Proof A's kind of invariant, a power of a lift, does ([[grp.extensions.h2-of-cyclic]]). Both proofs end with the same identification of middle groups, which counts elements of order $4$.
+**Comparing the two proofs.** Proof A works in the middle group and needs only that the kernel is central of exponent $2$; its invariant, the square of a lift, is visible in any model of the group, and the same idea with $p$-th powers, together with the commutator pairing, sorts the central extensions of $C_p$ by $C_p \times C_p$ for odd $p$ (Exercise 15). There the $p$-th power turns out additive, so it no longer determines the pairing, and the pair of the two is needed. Proof B works with cocycles alone and gives more: $H^2$ is a group, $D$ is an isomorphism of groups onto the quadratic forms, and the description of every cocycle as bilinear is specific to this case. For kernel $C_2$ and quotient $C_4$ there are two classes, $C_2 \times C_4$ and $C_8$, but both bilinear maps $C_4 \times C_4 \to C_2$, namely $0$ and $(i, j) \mapsto ij$ modulo $2$, are coboundaries: the class of $C_8$ contains no bilinear cocycle. So Proof B's first step does not survive a change of quotient, while Proof A's kind of invariant, a power of a lift, does ([[grp.extensions.h2-of-cyclic]]). Both proofs end with the same identification of middle groups, which counts elements of order $4$.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.extensions.eg-groups-over-their-centres check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-groups-over-their-centres check=attacked,script -->
 **Example (non-abelian groups of order $8$ over their centres).** Let $G$ be a non-abelian group of order $8$. Its centre is non-trivial ([[grp.pgroups.centre-nontrivial]]) and not all of $G$. If $Z(G)$ had order $4$, then $G/Z(G)$ would be cyclic of order $2$ and $G$ abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $Z(G)$ has order $2$, and $G/Z(G)$ has order $4$ and is not cyclic for the same reason: it is $V_4$. So $G$ is a central extension of $C_2$ by $V_4$ with non-zero commutator pairing. In $D_4 = \langle r, s \rangle$ with $r = (1\,2\,3\,4)$ and $s = (2\,4)$, the centre is $\lbrace e, r^2 \rbrace$; in $Q_8$ it is $\lbrace \pm 1 \rbrace$. By contrast $S_3$ has trivial centre, so its only central subgroup is $\lbrace e \rbrace$ and it is a central extension only in the useless way, of $\lbrace e \rbrace$ by $S_3$.
 
-<!-- unit: kind=example id=grp.extensions.eg-cyclic-by-cyclic check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-cyclic-by-cyclic check=attacked,script -->
 **Example (kernel $C_m$, quotient $C_n$).** By [[grp.extensions.central-extensions-of-cyclic]] the classes correspond to $C_m / n C_m$. The subgroup $n C_m$ is generated by $n$ modulo $m$, so it is the subgroup generated by $\gcd(m, n)$, and $C_m / nC_m$ has $\gcd(m, n)$ elements. So there are $\gcd(m, n)$ classes, and all the middle groups are abelian. For the class with $u^n = \iota(k)$, item 3 gives $G \cong \mathbb{Z}^2 / \langle (m, 0), (-k, n) \rangle$, and the lift $u$ has order $n$ times the order of $k$ in $C_m$.
 
 - $m = n = 2$: two classes, $V_4$ ($k = 0$) and $C_4$ ($k = 1$, where $u$ has order $4$).
@@ -393,7 +393,7 @@ Put $\alpha = f(a, a)$, $\beta = f(b, b)$, $p = f(a, b)$, $r = f(b, a)$. Then (I
 - $m = 2$, $n = 4$: two classes, $C_2 \times C_4$ and $C_8$.
 - $m$ and $n$ coprime: one class, $C_m \times C_n \cong C_{mn}$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-central-with-abelian-quotient-is-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-central-with-abelian-quotient-is-abelian check=attacked,script -->
 **False: "a central extension with abelian quotient has an abelian middle group."**
 
 *Why it is tempting.* It is true when the quotient is cyclic ([[grp.extensions.central-extensions-of-cyclic]]), and "abelian up to a central subgroup" sounds like "abelian".
@@ -402,7 +402,7 @@ Put $\alpha = f(a, a)$, $\beta = f(b, b)$, $p = f(a, b)$, $r = f(b, a)$. Then (I
 
 *Where the argument fails.* An abelian quotient says only that every commutator $[g, h]$ lies in $\iota(A)$, not that it is $e$; which element it is, is the commutator pairing. The cyclic case works because an alternating bilinear map on a cyclic group is zero, $c(t^i, t^j) = ij\, c(t, t) = 0$. On a group with two generators it need not be.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-pairing-determines-class check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-pairing-determines-class check=attacked,script -->
 **False: "two central extensions of $A$ by an abelian $Q$ with the same commutator pairing are equivalent."**
 
 *Why it is tempting.* The pairing is an invariant of the class ([[grp.extensions.commutator-pairing]], item 5), and it decides whether the middle group is abelian, the first thing one asks.
@@ -411,7 +411,7 @@ Put $\alpha = f(a, a)$, $\beta = f(b, b)$, $p = f(a, b)$, $r = f(b, a)$. Then (I
 
 *Where the argument fails.* The pairing is a homomorphism from $H^2(Q, A)$ to $\operatorname{Alt}(Q, A)$, and its kernel consists of the classes whose middle group is abelian (item 6). Those classes, and everything that differs by one of them, are invisible to it. For $C_2$ by $V_4$ the kernel has four classes, the four with $\gamma = 0$ in [[grp.extensions.central-extensions-of-c2-by-v4]], and the squares of lifts see what the pairing misses.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-abelian-by-abelian-central-or-split check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-abelian-by-abelian-central-or-split check=attacked,script -->
 **False: "an extension with abelian kernel and abelian quotient is central or splits."**
 
 *Why it is tempting.* When the middle group is abelian the extension is central, and the first non-abelian examples, $S_3$ over $A_3$ and $D_4$ over $\langle r \rangle$, split.
@@ -420,27 +420,27 @@ Put $\alpha = f(a, a)$, $\beta = f(b, b)$, $p = f(a, b)$, $r = f(b, a)$. Then (I
 
 *Where the argument fails.* Abelian kernel and quotient leave room for a non-trivial action and, with it, a non-zero class. Here $C_2 = \langle t \rangle$ acts on $C_4$ by $t \cdot a = -a$, so $A^Q = \lbrace 0, 2 \rbrace$ and $N(a) = a - a = 0$, and [[grp.extensions.h2-of-cyclic]] gives two classes for this action: $D_4$, which splits, and $Q_8$, which neither splits nor is central.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-squares-of-lifts-additive check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-squares-of-lifts-additive check=attacked,script -->
 **False: "for a central extension of $C_2$ by $V_4$, the square of a lift gives a homomorphism $V_4 \to C_2$."**
 
 *Why it is tempting.* When the middle group is abelian, $(gh)^2 = g^2 h^2$, and $x \mapsto q_E(x)$ is then additive. For odd $p$, the $p$-th power of lifts is additive for every central extension of $C_p$ by $C_p \times C_p$ (Exercise 15).
 
-*Witness.* $Q_8$ over $\lbrace \pm 1 \rbrace$ with $\bar\imath \mapsto e_1$, $\bar\jmath \mapsto e_2$: $i^2 = j^2 = k^2 = -1$, so $q(e_1) = q(e_2) = q(e_1 + e_2) = 1$, while $q(e_1) + q(e_2) = 0$. $D_4$ is a witness too: $q(e_1) = 1$, $q(e_2) = 0$ and $q(e_1 + e_2) = 0$. Order $8$ is the least, because the failure of additivity is $c_E$, so the middle group must be non-abelian, and a central extension of $C_2$ by $V_4$ has order $8$.
+*Witness.* $Q_8$ over $\lbrace \pm 1 \rbrace$ with $\bar\imath \mapsto e_1$, $\bar\jmath \mapsto e_2$: $i^2 = j^2 = k^2 = -1$, so $q(e_1) = q(e_2) = q(e_1 + e_2) = 1$, while $q(e_1) + q(e_2) = 0$. $D_4$ over $\lbrace e, r^2 \rbrace$, with $\bar r \mapsto e_1$ and $\bar s \mapsto e_2$, is a witness too: $q(e_1) = 1$, $q(e_2) = 0$ and $q(e_1 + e_2) = 0$. Every central extension of $C_2$ by $V_4$ has order $8$, so the question of a smaller witness does not arise. The witnesses are exactly the extensions with non-abelian middle group, since the failure of additivity is $c_E$, which is $0$ exactly when the middle group is abelian ([[grp.extensions.commutator-pairing]], item 6).
 
 *Where the argument fails.* $(gh)^2 = [h, g]\, g^2 h^2$, not $g^2 h^2$: the commutator term is the polar form. For odd $p$, $(gh)^p = g^p h^p [h, g]^{p(p-1)/2}$, and the exponent $p(p-1)/2$ is a multiple of $p$, which kills the extra term when the kernel has exponent $p$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-commutator-of-lifts-without-centrality check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-commutator-of-lifts-without-centrality check=attacked,script -->
 **False: "in any extension with abelian quotient, the commutator of two lifts depends only on their images" (the hypothesis that the kernel is central, dropped).**
 
 *Why it is tempting.* The commutator does lie in the kernel when the quotient is abelian, so it seems a function on the quotient should result.
 
-*Witness.* $D_4$ with kernel $\langle r \rangle$ and quotient $C_2$. The elements $e$ and $r$ both lift the identity of the quotient, but $[s, e] = e$ while $[s, r] = s r s^{-1} r^{-1} = r^{-1} r^{-1} = r^2$. Dropping instead the hypothesis that the quotient is abelian: in $C_2 \times S_3$ with central kernel $C_2 \times \lbrace e \rbrace$, the commutator of $(0, (1\,2))$ and $(0, (1\,3))$ is $(0, \sigma)$ for a $3$-cycle $\sigma$, which is not in the kernel. That one depends only on the images (Proof A, item 1), but it is not a value in $A$.
+*Witness.* $D_4$ with kernel $\langle r \rangle$ and quotient $C_2$. The elements $e$ and $r$ both lift the identity of the quotient, but $[s, e] = e$ while $[s, r] = s r s^{-1} r^{-1} = r^{-1} r^{-1} = r^2$. Dropping instead the hypothesis that the quotient is abelian: in $C_2 \times S_3$ with central kernel $C_2 \times \lbrace e \rbrace$, the commutator of $(0, (1\,2))$ and $(0, (1\,3))$ is $(0, \sigma)$ for a $3$-cycle $\sigma$, which is not in the kernel. That one depends only on the images, since the second half of item 1 of [[grp.extensions.commutator-pairing.proof-change-lifts-by-central-elements]] (changing lifts by central elements) does not use that $Q$ is abelian; but it is not a value in $A$.
 
-*Where the argument fails.* Changing $h$ to $h\, \iota(b)$ changes $[g, h]$ by a conjugate of $\iota(b)$ times $\iota(b)^{-1}$, which cancels only when $\iota(b)$ commutes with $g$.
+*Where the argument fails.* Expanding the definition, $[g, h\, \iota(b)] = [g, h] \cdot h\, \big(g\, \iota(b)\, g^{-1} \iota(b)^{-1}\big)\, h^{-1}$, and the extra factor is $e$ exactly when $\iota(b)$ commutes with $g$. In the witness, $g = s$, $h = e$ and $\iota(b) = r$, and the extra factor is $s r s^{-1} r^{-1} = r^2$.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.01 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.01 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 1.** Let $g, h$ be elements of a group such that $[h, g]$ commutes with $g$. Supply the missing expression, and the reasons for the two equalities next to it.
 
 > $(gh)^2 = g\, (hg)\, h = \ \underline{\qquad}\ = [h, g]\, g^2 h^2 .$
@@ -458,7 +458,7 @@ The equality before it replaces $hg$ by $[h, g]\, gh$, which is the exchange rul
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? Give a proof or a witness.
 
 (a) There is a central extension with kernel $C_3$ and quotient $C_2$ that does not split.
@@ -482,7 +482,7 @@ The equality before it replaces $hg$ by $[h, g]\, gh$, which is the exchange rul
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $p$ be a prime and let $H$ be the group of matrices
 
 $$M(a, b, c) = \begin{pmatrix} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix}, \qquad a, b, c \in \mathbb{F}_p,$$
@@ -506,7 +506,7 @@ This shows that $g$ is central exactly when $ab' - a'b = 0$ for all $a', b'$, th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $D_4 = \langle r, s \rangle$ with $r = (1\,2\,3\,4)$ and $s = (2\,4)$. Its centre is $Z = \lbrace e, r^2 \rbrace$ and $D_4 / Z \cong V_4$. Each way of identifying $D_4 / Z$ with $\mathbb{F}_2^2$ makes $D_4$ a central extension of $\mathbb{F}_2$ by $\mathbb{F}_2^2$, with a quadratic form $q$ given by the squares of lifts.
 
 (a) Find $q$ for the identification $\bar r \mapsto e_1$, $\bar s \mapsto e_2$.
@@ -530,7 +530,7 @@ This shows that $g$ is central exactly when $ab' - a'b = 0$ for all $a', b'$, th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Find all central extensions with kernel $C_6$ and quotient $C_4$, up to equivalence, and the middle group of each, up to isomorphism.
 
 <details>
@@ -552,7 +552,7 @@ The two middle groups are not isomorphic, so the classes are told apart by their
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** True or false? Give a proof or a witness.
 
 (a) There is a central extension with kernel $C_2$ and quotient $A_4$ that does not split.
@@ -576,7 +576,7 @@ The two middle groups are not isomorphic, so the classes are told apart by their
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.07 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.07 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Find a central extension with kernel $C_2$ and quotient $S_3$ that does not split, or show that none exists.
 
 <details>
@@ -598,7 +598,7 @@ The two middle groups are not isomorphic, so the classes are told apart by their
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.08 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.08 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 8.** Find a central extension $(G, \iota, \pi)$ with quotient $V_4$, any kernel, and non-abelian middle group, together with elements $g, h \in G$ such that $\pi(g)$ and $\pi(h)$ generate $V_4$ and $g^2 = h^2 = (gh)^2 = e$; or show that none exists.
 
 <details>
@@ -616,13 +616,13 @@ Without centrality such elements exist. In $G = S_3 \times C_2$, written with $C
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $E = (G, \iota, \pi)$ be a central extension of $A$ by an abelian group $Q$, with commutator pairing $c$. The lines below, put in the right order, prove that $c(x x', y) = c(x, y) + c(x', y)$. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Let $x, x', y \in Q$, and choose lifts $g$ of $x$, $g'$ of $x'$ and $h$ of $y$.
 - **B.** Then $g g'$ is a lift of $x x'$, so $\iota(c(x x', y)) = [g g', h]$.
-- **C.** By the product rule for commutators, $[g g', h] = \big(g\, [g', h]\, g^{-1}\big)\, [g, h]$.
-- **D.** The commutator $[g', h]$ lies in $\iota(A)$, which is central, so $g\, [g', h]\, g^{-1} = [g', h]$.
+- **C.** Expanding the commutator of line B by the product rule for commutators, $[g g', h] = \big(g\, [g', h]\, g^{-1}\big)\, [g, h]$.
+- **D.** In the first factor of line C, the commutator $[g', h]$ lies in $\iota(A)$, which is central, so $g\, [g', h]\, g^{-1} = [g', h]$.
 - **E.** Hence $\iota(c(xx', y)) = [g', h]\, [g, h] = \iota(c(x', y) + c(x, y))$, and since $\iota$ is injective, $c(xx', y) = c(x, y) + c(x', y)$.
 - **F.** Since $G$ is abelian, $[g, h] = e$.
 - **G.** Since $Q$ is abelian, $x x' = x' x$, and so $g g' = g' g$.
@@ -632,7 +632,7 @@ Without centrality such elements exist. In $G = S_3 \times C_2$, written with $C
 
 **Answer.** A, B, C, D, E. Lines F and G do not belong.
 
-A introduces the elements. B needs $g g'$ from A and produces $[gg', h]$, which C expands. D simplifies the first factor that C produces, and E combines the result with the definition of $c$. Line F is false in general: $G$ need not be abelian, and if it were, the pairing would be $0$ and there would be nothing to prove. Line G is false: lifts of commuting elements need not commute, which is the point of the pairing; in $Q_8$, $ij = -ji$.
+A introduces the elements. B needs $g g'$ from A and produces $[gg', h]$, which C expands, as C says. D simplifies the first factor of C, which it names, so it comes after C. E combines B, C and D with the definition of $c$, so it comes last. The order is forced: B uses the elements of A, C names B, D names C, and E rests on B, C and D, and no other order of A to E puts every line after the lines it uses or names. Line F is false in general: $G$ need not be abelian, and if it were, the pairing would be $0$ and there would be nothing to prove. Line G is false: lifts of commuting elements need not commute, which is the point of the pairing; in $Q_8$, $ij = -ji$.
 
 **Techniques.** [[tech.expand-a-commutator-of-products]], [[tech.compute-with-central-commutators]].
 
@@ -640,7 +640,7 @@ A introduces the elements. B needs $g g'$ from A and produces $[gg', h]$, which 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.10 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.10 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 10.** The following argument claims that if $G / Z(G)$ is abelian then $G$ is abelian. Exactly one step is wrong. Which, and why?
 
 > Let $Z = Z(G)$, let $s$ be a section of $G \to G/Z$, and let $g, h \in G$ with $x = gZ$ and $y = hZ$.
@@ -663,7 +663,7 @@ Since $yx = xy$, the elements $s(x)\, s(y)$ and $s(y)\, s(x)$ both lie in the co
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Prove that there is no group $G$ with $G / Z(G) \cong Q_8$.
 
 <details>
@@ -679,7 +679,7 @@ The element $x^2$ commutes with $x$. It also commutes with $y$: $y$ commutes wit
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $p$ be a prime and $G$ a non-abelian group of order $p^3$. Prove that $Z(G)$ has order $p$, that $G / Z(G) \cong C_p \times C_p$, and that the derived subgroup $G'$ equals $Z(G)$.
 
 <details>
@@ -695,17 +695,17 @@ Since $G / Z(G)$ is abelian, the image of each commutator $[g, h]$ in it is $[gZ
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $p$ be a prime and let $G$ be a group, not necessarily finite, with $G / Z(G) \cong C_p \times C_p$. Prove that $G'$ has order $p$.
 
 <details>
 <summary>Solution</summary>
 
-$G$ is a central extension of $Z(G)$ by $Q = G/Z(G) \cong C_p \times C_p$, which is abelian, so it has a commutator pairing $c$, bilinear and alternating ([[grp.extensions.commutator-pairing]]); write $Z(G)$ multiplicatively here, so that $c(x, y) = [g, h]$ for lifts $g, h$ of $x, y$. Write $Q$ additively as $\mathbb{F}_p^2$ with basis $\bar x, \bar y$, and put $w = c(\bar x, \bar y)$. For $u = a \bar x + b \bar y$ and $v = a' \bar x + b' \bar y$, bilinearity and $c(\bar x, \bar x) = c(\bar y, \bar y) = e$, $c(\bar y, \bar x) = w^{-1}$ give
+$G$ is a central extension of $Z(G)$ by $Q = G/Z(G) \cong C_p \times C_p$, which is abelian, so it has a commutator pairing $c$, bilinear and alternating ([[grp.extensions.commutator-pairing]]); write $Z(G)$ multiplicatively here, so that $c(x, y) = [g, h]$ for lifts $g, h$ of $x, y$. Write $Q$ additively as $\mathbb{F}_p^2$ with basis $\bar x, \bar y$, and put $w = c(\bar x, \bar y)$. Bilinearity gives $w^p = c(p \bar x, \bar y) = c(0, \bar y) = e$, so $|w|$ divides $p$, and $w^k$ depends only on $k$ modulo $p$. Every element of $Q$ is $a \bar x + b \bar y$ with integers $a, b$, unique modulo $p$. For $u = a \bar x + b \bar y$ and $v = a' \bar x + b' \bar y$, bilinearity and $c(\bar x, \bar x) = c(\bar y, \bar y) = e$, $c(\bar y, \bar x) = w^{-1}$ give
 
-$$c(u, v) = w^{a b'}\, w^{-a' b} = w^{a b' - a' b} .$$
+$$c(u, v) = w^{a b'}\, w^{-a' b} = w^{a b' - a' b},$$
 
-So every commutator of $G$ is a power of $w$, and $w$ is itself a commutator; hence $G'$, the subgroup generated by the commutators, is $\langle w \rangle$. Bilinearity also gives $w^p = c(p \bar x, \bar y) = c(0, \bar y) = e$, so $|w|$ divides $p$. If $w = e$, every commutator is $e$, $G$ is abelian, and $G / Z(G)$ is trivial, not $C_p \times C_p$. So $|G'| = |w| = p$.
+which does not depend on the integers chosen, since $w^p = e$. So every commutator of $G$ is a power of $w$, and $w$ is itself a commutator; hence $G'$, the subgroup generated by the commutators, is $\langle w \rangle$. If $w = e$, every commutator is $e$, $G$ is abelian, and $G / Z(G)$ is trivial, not $C_p \times C_p$. So $|G'| = |w| = p$.
 
 **Techniques.** [[tech.do-linear-algebra-over-fp]], [[tech.translate-into-commutator-language]].
 
@@ -713,7 +713,7 @@ So every commutator of $G$ is a power of $w$, and $w$ is itself a commutator; he
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $Q$ be abelian and $A$ abelian, and let $\Phi \colon H^2(Q, A) \to \operatorname{Alt}(Q, A)$ send the class of a central extension to its commutator pairing.
 
 (a) Prove that the classes whose middle group is abelian form a subgroup of $H^2(Q, A)$, namely the kernel of $\Phi$.
@@ -735,7 +735,7 @@ So every commutator of $G$ is a power of $w$, and $w$ is itself a commutator; he
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.15 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.central-extensions.15 form=explore marking=judged level=4 check=attacked -->
 **Exercise 15.** Let $p$ be an odd prime. Sort the central extensions with kernel $C_p$ and quotient $C_p \times C_p$.
 
 (a) For such an extension, show that $u \mapsto (\text{the } p\text{-th power of a lift of } u)$ is a well-defined homomorphism $P \colon C_p \times C_p \to C_p$.
@@ -754,7 +754,7 @@ Write the kernel additively as $\mathbb{F}_p$ and the quotient as $\mathbb{F}_p^
 
 $$f_s(x, y) = x_2 y_1\, \gamma + \kappa(x_1, y_1)\, P(e_1) + \kappa(x_2, y_2)\, P(e_2),$$
 
-where $\kappa(i, j) = 1$ if $i + j \ge p$ and $0$ otherwise (the carry). So the class is determined by $\gamma$, $P(e_1)$ and $P(e_2)$, that is by $(c_E, P)$, since $c_E$ is fixed by $c_E(e_1, e_2) = -\gamma$ and $P$ by its values on a basis. Conversely, for any $\gamma, \alpha, \beta \in \mathbb{F}_p$, the same formula with $P(e_1) = \alpha$, $P(e_2) = \beta$ is a normalised cocycle: $x_2 y_1 \gamma$ is bilinear, and $\kappa(x_1, y_1)$ is the carry cocycle of [[grp.extensions.h2-of-cyclic]] composed with the projection $x \mapsto x_1$, and a cocycle composed with a homomorphism is a cocycle. In its group the invariants are $c = -\gamma$ on $(e_1, e_2)$ and $P(e_1) = \alpha$, $P(e_2) = \beta$, computed from $(0, e_1)^p$ and $(0, e_2)^p$. So every pair occurs, and there are $p \cdot p^2 = p^3$ classes.
+where $\kappa(i, j) = 1$ if $i + j \ge p$ and $0$ otherwise (the carry). So the class is determined by $\gamma$, $P(e_1)$ and $P(e_2)$, that is by $(c_E, P)$, since $c_E$ is fixed by $c_E(e_1, e_2) = -\gamma$ and $P$ by its values on a basis. Conversely, for any $\gamma, \alpha, \beta \in \mathbb{F}_p$, the same formula with $P(e_1) = \alpha$, $P(e_2) = \beta$ is a normalised cocycle: $x_2 y_1 \gamma$ is bilinear, and $\kappa(x_1, y_1)$ is the carry cocycle of [[grp.extensions.h2-of-cyclic]] composed with the projection $x \mapsto x_1$, and a cocycle composed with a homomorphism is a cocycle. In its group the invariants are $c = -\gamma$ on $(e_1, e_2)$ and $P(e_1) = \alpha$, $P(e_2) = \beta$, computed from $(0, e_1)^p$ and $(0, e_2)^p$. So every pair occurs. Both are invariants of the class: $c_E$ by item 5 of [[grp.extensions.commutator-pairing]], and $P$ because a morphism $\theta$ from $E$ to an extension $E' = (G', \iota', \pi')$ carries lifts to lifts ($\pi' \circ \theta = \pi$), $p$-th powers to $p$-th powers (it is a homomorphism), and is the identity on the kernel ($\theta \circ \iota = \iota'$), so $P_{E'} = P_E$. So different pairs belong to different classes, the classes correspond one to one to the pairs, and there are $p \cdot p^2 = p^3$ classes.
 
 (c) The middle group $G$ has order $p^3$. It is abelian exactly when $c_E = 0$ ([[grp.extensions.commutator-pairing]]). Every element outside $\iota(\mathbb{F}_p)$ has $g^p = \iota(P(\pi(g)))$, so $G$ has exponent $p$ exactly when $P = 0$, and otherwise exponent $p^2$ (as $g^{p^2} = \iota(p P(\pi g)) = e$). By [[grp.pgroups.order-p-cubed]]:
 
@@ -767,7 +767,7 @@ where $\kappa(i, j) = 1$ if $i + j \ge p$ and $0$ otherwise (the carry). So the 
 
 The counts add up to $1 + (p^2 - 1) + (p - 1) + (p - 1)(p^2 - 1) = p^3$. For $p = 3$: $1$, $8$, $2$, $16$, out of $27$.
 
-(d) For $p = 2$ the exponent $p(p-1)/2 = 1$ is not a multiple of $2$, and $P$ becomes the quadratic form $q_E$ with polar form $c_E$: it is no longer additive, and it determines $c_E$. Then the classes number $8$, not $2 \cdot 4$, and they are sorted by the form alone ([[grp.extensions.central-extensions-of-c2-by-v4]]). A reader might also find that $\operatorname{GL}_2(\mathbb{F}_p)$ acts on the classes by changing the basis of the quotient, and that the orbits of $\operatorname{GL}_2(\mathbb{F}_p) \times \mathbb{F}_p^\times$ are exactly the four rows of the table, which is the count of [[grp.extensions.twisted-classes]].
+(d) For $p = 2$ the exponent $p(p-1)/2 = 1$ is not a multiple of $2$, and $P$ becomes the quadratic form $q_E$ with polar form $c_E$: it determines $c_E$, and it is additive only when $c_E = 0$. The number of classes is still $8 = p^3$, which is also $|\operatorname{Alt}(\mathbb{F}_2^2, \mathbb{F}_2)| \cdot |\operatorname{Hom}(\mathbb{F}_2^2, \mathbb{F}_2)| = 2 \cdot 4$, but the classes are no longer the pairs $(c_E, P)$ with $P$ a homomorphism. The four classes with $c_E = 0$ are the pairs $(0, P)$ with $P$ one of the four homomorphisms $0$, $x_1$, $x_2$, $x_1 + x_2$; for the four with $c_E \ne 0$, $P = q_E$ is not a homomorphism. All eight are sorted by the form alone ([[grp.extensions.central-extensions-of-c2-by-v4]]). The middle groups change too: $C_2^3$, $C_4 \times C_2$, $D_4$ and $Q_8$, with $1$, $3$, $3$ and $1$ classes, in place of the counts $1$, $p^2 - 1$, $p - 1$, $(p-1)(p^2-1)$ of the table, which would give $1$, $3$, $1$, $3$. A reader might also find that $\operatorname{GL}_2(\mathbb{F}_p)$ acts on the classes by changing the basis of the quotient, and that the orbits of $\operatorname{GL}_2(\mathbb{F}_p) \times \mathbb{F}_p^\times$ are exactly the four rows of the table, which is the count of [[grp.extensions.twisted-classes]].
 
 **Techniques.** [[tech.compute-with-central-commutators]], [[tech.choose-a-section-and-measure-its-failure]], [[tech.do-linear-algebra-over-fp]], [[tech.distinguish-by-an-invariant]].
 
@@ -795,7 +795,7 @@ The counts add up to $1 + (p^2 - 1) + (p - 1) + (p - 1)(p^2 - 1) = p^3$. For $p 
 
 **[[tech.distinguish-by-an-invariant]]: tell groups or extensions apart by something preserved.** Used in Proof A of [[grp.extensions.central-extensions-of-c2-by-v4]] (elements of order $4$ separate $D_4$ from $Q_8$), in [[grp.extensions.false-pairing-determines-class]] (the squares separate classes the pairing does not) and in Exercise 15. Where else: [[grp.extensions.false-isomorphic-middle-groups-equivalent]]; [[grp.classification.order-8]].
 
-**[[tech.search-the-small-groups-first]]: the smallest witnesses are among the standard small groups.** Used for the least orders in four of the five false statements. Where else: [[grp.extensions.false-every-extension-splits]]; [[grp.extensions.false-split-means-direct]].
+**[[tech.search-the-small-groups-first]]: the smallest witnesses are among the standard small groups.** Used for the least orders in three of the five false statements. Where else: [[grp.extensions.false-every-extension-splits]]; [[grp.extensions.false-split-means-direct]].
 
 **[[tech.diagonalise-the-relation-matrix]]**, in Exercise 5; where else [[grp.abelian.smith-normal-form]]. **[[tech.act-on-lines]]**, in Exercise 6(a); where else [[grp.linear.projective-groups]]. **[[tech.build-a-semidirect-product]]**, in Exercise 7; where else [[grp.products.semidirect-product]]. **[[tech.check-on-generators]]**, in Exercise 11; where else [[grp.cosets.centraliser]].
 
@@ -814,8 +814,33 @@ A move used here that is not in the registry: lift elements of the quotient, eva
 
 ## Check record
 
-Written on 5 December 2026. The lesson has not yet been attacked: no second agent has re-derived its proofs or solutions, so no unit is marked `attacked`.
+Written on 5 December 2026 and attacked twice the same day. Round 1 read the whole lesson, so every unit is marked `attacked`; round 2 read the seven units changed after round 1. The units whose every concrete claim the script asserts are also marked `script`. No unit is disputed. The changes made after round 2, in three units, were not attacked again.
 
-**Script.** `checks/central_extensions.py` asserts every concrete claim of the units marked `script`: the pair (the quotients, the commutators and squares of lifts in $C_4 \times C_2$ and $Q_8$, and the absence of complements); the two examples (the centres of $D_4$, $Q_8$ and $S_3$; the number of classes with kernel $C_m$ and quotient $C_n$ for eight pairs $(m, n)$, by brute force over normalised cocycles, and the middle groups for $C_2$ by $C_2$, $C_3$ by $C_3$ and $C_2$ by $C_4$); the theorem on $C_2$ by $V_4$ (16 cocycles, all bilinear; 2 coboundaries; 8 classes; for each class the squares of lifts, the polar identity, the middle group and the counts 1, 3, 3, 1) and its two proofs (the factor set of the section $u_1^{x_1} u_2^{x_2}$, the parametrisation by $(\alpha, \beta, p, r)$, the count of homomorphisms, the diagonal map, the elements of order $4$, and the remark that for kernel $C_2$ and quotient $C_4$ both bilinear maps are coboundaries); the five false statements with their witnesses and the least-order checks in $S_3$ and $D_4$; and the answers of Exercises 2, 3 (for $p = 2, 3, 5$), 4, 5, 6 and 7. It also checks instances only, which do not earn the mark `script`: items 4 and 6 of the commutator pairing on all eight classes of $C_2$ by $V_4$ and every normalised section; Exercise 15 for $p = 3$ (the $3^9$ cocycles found by linear algebra over $\mathbb{F}_3$, the $729$ coboundaries, the $27$ values of $(c_E, P)$, $P$ additive for every cocycle, and the counts $1, 8, 2, 16$ by building the $27$ groups, and the four orbits of $\operatorname{GL}_2(\mathbb{F}_3) \times \mathbb{F}_3^\times$ on the invariants in part (d)); the contrast without centrality in Exercise 8; the conclusions of Exercises 12 and 13 for $D_4$, $Q_8$ and the Heisenberg group of order $27$; and part (b) of Exercise 14.
+**Script.** `checks/central_extensions.py` asserts every concrete claim of the units marked `script`: the pair (the quotients, the commutators and squares of lifts in $C_4 \times C_2$ and $Q_8$, and the absence of complements); the two examples (the centres of $D_4$, $Q_8$ and $S_3$; the number of classes with kernel $C_m$ and quotient $C_n$ for eight pairs $(m, n)$, by brute force over normalised cocycles, and the middle groups for $C_2$ by $C_2$, $C_3$ by $C_3$ and $C_2$ by $C_4$); the theorem on $C_2$ by $V_4$ (16 cocycles, all bilinear; 2 coboundaries; 8 classes; for each class the squares of lifts, the polar identity, the middle group and the counts 1, 3, 3, 1) and its two proofs (the factor set of the section $u_1^{x_1} u_2^{x_2}$, the parametrisation by $(\alpha, \beta, p, r)$, the count of homomorphisms, the diagonal map, the elements of order $4$, and the remark that for kernel $C_2$ and quotient $C_4$ both bilinear maps are coboundaries); the five false statements with their witnesses and the least-order checks in $S_3$ and $D_4$ (and, for the false statement on squares of lifts, that all eight central extensions of $C_2$ by $V_4$ have order $8$ and that $q_E$ is additive exactly when the middle group is abelian; and, for the false statement without centrality, the identity $[g, h\, \iota(b)] = [g, h] \cdot h\, (g\, \iota(b)\, g^{-1} \iota(b)^{-1})\, h^{-1}$ for all $g, h \in D_4$ and $\iota(b) \in \langle r \rangle$, with the extra factor trivial exactly when $\iota(b)$ commutes with $g$, and that in $C_2 \times S_3$ the commutator depends only on the images in $S_3$); and the answers of Exercises 2, 3 (for $p = 2, 3, 5$), 4, 5, 6 and 7. It also checks instances only, which do not earn the mark `script`: items 4 and 6 of the commutator pairing on all eight classes of $C_2$ by $V_4$ and every normalised section; Exercise 15 for $p = 3$ (the $3^9$ cocycles found by linear algebra over $\mathbb{F}_3$, the $729$ coboundaries, the $27$ values of $(c_E, P)$, $P$ additive for every cocycle, and the counts $1, 8, 2, 16$ by building the $27$ groups, and the four orbits of $\operatorname{GL}_2(\mathbb{F}_3) \times \mathbb{F}_3^\times$ on the invariants in part (d); and for $p = 2$ in part (d), the $8 = 2 \cdot 4$ classes, sorted by the form alone, with $q_E$ additive exactly when $c_E = 0$, the four classes with $c_E = 0$ having as $q_E$ exactly the four homomorphisms and the other four having a $q_E$ that is not one, and the counts $1, 3, 3, 1$ against $1, 3, 1, 3$ from the formulas of the table); the contrast without centrality in Exercise 8; the conclusions of Exercises 12 and 13 for $D_4$, $Q_8$ and the Heisenberg group of order $27$; and part (b) of Exercise 14.
 
 Not checked by script: the general theorems and their proofs, and Exercises 1, 8, 9, 10, 11, 12, 13, 14 and 15 as proofs.
+
+### Attack round 1 (5 December 2026)
+
+The attacker read the whole lesson, re-derived every proof and solution by hand, and recomputed in its own scripts the cocycles, coboundaries and classes of $C_2$ by $V_4$, the parametrisation of Proof B, the factor set of the section $u_1^{x_1} u_2^{x_2}$, the remark on $C_2$ by $C_4$, the whole of Exercise 15 for $p = 3$, the Heisenberg group for $p = 2, 3, 5$, $SL_2(\mathbb{F}_3)$, the dicyclic group, $D_4$, Exercise 5, the three cocycle-identity instances of Proof B of the pairing, and the proofs of Exercises 8, 10, 11, 12 and 14. It found one error, in a sentence of Exercise 15(d), and no failing proof. It raised seven objections: one *error*, one *gap*, one *unclear* and four *nits*. All seven were checked and accepted; all are fixed, and none is open.
+
+1. [[x.grp.extensions.central-extensions.15]], error: part (d) said that for $p = 2$ "the classes number $8$, not $2 \cdot 4$", but $2 \cdot 4 = 8$; what changes is not the number of classes but their parametrisation. *Fixed:* part (d) now says the number is still $8 = p^3 = |\operatorname{Alt}| \cdot |\operatorname{Hom}|$, that the classes are no longer the pairs $(c_E, P)$ because $P = q_E$ is not a homomorphism, and that the form alone sorts them; it adds that the counts of middle groups become $1, 3, 3, 1$ where the formulas of the table would give $1, 3, 1, 3$. The script asserts these claims for $p = 2$.
+2. [[x.grp.extensions.central-extensions.09]], gap: lines C and D did not depend on B and C, so other orders (A, D, B, C, E and others) were also correct proofs, and a rule-marked answer could be wrongly failed. *Fixed:* line C now expands "the commutator of line B" and line D works "in the first factor of line C", so A, B, C, D, E is the only order; the solution says why.
+3. [[grp.extensions.pair-q8-and-c4xc2-over-c2]], unclear: "doubling a lift tells the cosets apart" was wrong, since the cosets of $(1,0)$ and $(1,1)$ both double to $(2,0)$. *Fixed:* the sentence now says that doubling gives an element of $K$ depending only on the coset, and that it separates the coset of $(0,1)$ from the other two but not those two from each other. The script asserts the doubling map on cosets.
+4. [[x.grp.extensions.central-extensions.13]], nit: the solution wrote $w^{ab'}$ with $a, b' \in \mathbb{F}_p$ before proving $w^p = e$. *Fixed:* $w^p = e$ is proved first, the coordinates are taken as integers, and the solution notes that $w^{ab' - a'b}$ does not depend on the integers chosen.
+5. [[grp.extensions.false-commutator-of-lifts-without-centrality]], nit: "changes $[g, h]$ by a conjugate of $\iota(b)$ times $\iota(b)^{-1}$" was not exact. *Fixed:* the step now gives $[g, h\, \iota(b)] = [g, h] \cdot h\, (g\, \iota(b)\, g^{-1} \iota(b)^{-1})\, h^{-1}$, says the extra factor is $e$ exactly when $\iota(b)$ commutes with $g$, and evaluates it in the witness ($r^2$). The script asserts the identity on all of $D_4$.
+6. [[grp.extensions.false-squares-of-lifts-additive]], nit: the $D_4$ witness did not say which identification of $D_4 / Z$ with $\mathbb{F}_2^2$ is meant. *Fixed:* it now says $\bar r \mapsto e_1$, $\bar s \mapsto e_2$; the script asserts the three values.
+7. The comparison paragraph after [[grp.extensions.central-extensions-of-c2-by-v4.proof-enumerate-the-cocycles]], nit: it said that $p$-th powers sort the central extensions of $C_p$ by $C_p \times C_p$ for odd $p$, but they need the commutator pairing as well, since $P$ is then additive and does not determine $c_E$. *Fixed:* the sentence now says "together with the commutator pairing" and why the pair is needed.
+
+Changed after round 1, and not yet re-attacked: [[grp.extensions.pair-q8-and-c4xc2-over-c2]], [[grp.extensions.central-extensions-of-c2-by-v4.proof-enumerate-the-cocycles]] (the comparison paragraph), [[grp.extensions.false-squares-of-lifts-additive]], [[grp.extensions.false-commutator-of-lifts-without-centrality]], [[x.grp.extensions.central-extensions.09]], [[x.grp.extensions.central-extensions.13]] and [[x.grp.extensions.central-extensions.15]], with the front matter and this Check record.
+
+### Attack round 2 (5 December 2026)
+
+Round 2 examined the seven units changed after round 1: [[grp.extensions.pair-q8-and-c4xc2-over-c2]], [[grp.extensions.central-extensions-of-c2-by-v4.proof-enumerate-the-cocycles]] with the comparison paragraph after it, [[grp.extensions.false-squares-of-lifts-additive]], [[grp.extensions.false-commutator-of-lifts-without-centrality]], [[x.grp.extensions.central-extensions.09]], [[x.grp.extensions.central-extensions.13]] and [[x.grp.extensions.central-extensions.15]]; it read the statement of [[grp.extensions.central-extensions-of-c2-by-v4]], the statement and Proof A of [[grp.extensions.commutator-pairing]], the definition and this record for reference only. It found all seven round-1 objections resolved, re-derived Proof B of the theorem on $C_2$ by $V_4$ and the solutions of Exercises 9 and 13, and recomputed Exercise 15(b) for $p = 3$ and $p = 5$. It raised four new objections: one *gap*, two *unclear* and one *nit*. All four were checked and accepted; all are fixed, and none is open.
+
+1. [[x.grp.extensions.central-extensions.15]], gap: part (b) counted $p^3$ classes from "the pair determines the class" and "every pair occurs", without showing that equivalent extensions have the same pair; part (a) showed only that $P$ does not depend on the lift inside one extension. *Fixed:* part (b) now says that both are invariants of the class, $c_E$ by item 5 of the commutator pairing and $P$ because a morphism of extensions carries lifts to lifts and $p$-th powers to $p$-th powers and is the identity on the kernel, so that classes and pairs correspond one to one.
+2. [[x.grp.extensions.central-extensions.15]], unclear: part (d) read as saying that $q_E$ is never a homomorphism for $p = 2$, while it is one exactly when $c_E = 0$. *Fixed:* part (d) now says that $q_E$ is additive only when $c_E = 0$, that the four classes with $c_E = 0$ are the pairs $(0, P)$ with $P$ one of the four homomorphisms, and that for the four with $c_E \ne 0$, $q_E$ is not a homomorphism. The script asserts both halves for $p = 2$.
+3. [[grp.extensions.false-commutator-of-lifts-without-centrality]], unclear: "Proof A, item 1" was ambiguous (three proofs in the lesson are called Proof A), and the first half of that item uses that $Q$ is abelian, which fails for $S_3$. *Fixed:* the sentence now cites [[grp.extensions.commutator-pairing.proof-change-lifts-by-central-elements]] by id and says that only its second half, changing lifts by central elements, is used, and that this half does not need $Q$ abelian.
+4. [[grp.extensions.false-squares-of-lifts-additive]], nit: "Order $8$ is the least" was vacuous, since every central extension of $C_2$ by $V_4$ has order $8$, and the reason given did not bear on the order. *Fixed:* the sentence now says that every such extension has order $8$, so no smaller witness can exist, and that the witnesses are exactly those with non-abelian middle group. The script asserts both. The count in the Techniques section changed with it: least orders are now claimed in three of the five false statements.
+
+Changed after round 2, and not attacked again: [[x.grp.extensions.central-extensions.15]] (parts (b) and (d)), [[grp.extensions.false-commutator-of-lifts-without-centrality]] (the witness paragraph), [[grp.extensions.false-squares-of-lifts-additive]] (the last sentence of the witness), with the sentence on least orders in the Techniques section, the front matter and this record.

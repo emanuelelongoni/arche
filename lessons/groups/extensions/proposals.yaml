@@ -44,6 +44,18 @@ techniques:
   near:
   - tech.average-over-the-group
   - tech.check-well-definedness
+- id: tech.control-fusion-in-the-normaliser
+  name: Control fusion in the normaliser
+  move: When two subsets of a Sylow subgroup P are conjugate in G, find two Sylow subgroups inside the
+    normaliser or centraliser of one of them and conjugate one to the other there, so that the conjugating
+    element can be taken in N_G(P).
+  instances:
+  - grp.extensions.burnside-fusion
+  - grp.extensions.burnside-normal-complement.proof-transfer-is-a-power-map-on-p
+  - x.grp.extensions.burnside-normal-complement.16
+  near:
+  - tech.frattini-argument
+  - tech.normalise-a-sylow-intersection
 cross_cluster_proofs: []
 cross_links:
 - from: grp.extensions.split-iff-complement
@@ -81,6 +93,10 @@ cross_links:
   rel: equivalent-to
   to: grp.solvable.schur-zassenhaus-abelian-case
   reason: the same statement planned in two clusters
+- from: grp.extensions.burnside-fusion
+  rel: same-idea-as
+  to: x.grp.sylow.conjugacy-and-counting.15
+  reason: the same fusion argument appears as an exercise in the Sylow cluster
 disputed:
 - what: grp.extensions.schur-zassenhaus-abelian-kernel (lesson 05) and grp.solvable.schur-zassenhaus-abelian-case
     (grp.solvable plan) are the same statement with the same two planned proofs. One id should be retired
@@ -108,3 +124,5 @@ notes:
 - Lesson 05 proves grp.extensions.schur-zassenhaus-abelian-kernel twice (proof-average-the-factor-set,
   proof-act-on-classes-of-transversals); both are also proofs of grp.solvable.schur-zassenhaus-abelian-case.
   They keep the grp.extensions ids because a proof id extends the id of the statement it proves.
+- Lesson 08 proves the cyclic-Sylow-2 normal complement theorem, which extends grp.sylow.twice-odd-order
+  from Sylow 2-subgroups of order 2 to any cyclic Sylow 2-subgroup.

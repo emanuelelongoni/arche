@@ -496,8 +496,8 @@ for g in A4.elements:
     if g in P3:
         assert v == A4.power(g, 4) == g
 # the factor along the 3-cycle: x_j^{-1} x^3 x_j with x_j = (1 2)(3 4)
-xj = P("(1 2)(3 4)", 4)
 assert A4.power(x, 3) == A4.e
+assert [H for H in A4.subgroups() if len(H) == 4] == [V4]
 done(u)
 
 u = "grp.extensions.eg-two-simple-groups-against-the-bound"
@@ -510,6 +510,15 @@ N, C = A5.normaliser(S2), A5.centraliser(S2)
 assert len(N) == 12 and C == S2 and len(N) // len(C) == 3
 assert len(sylow(G168, 2)) == 8 and not G168.is_abelian(sylow(G168, 2))
 assert all(normal_p_complement(G, p) is None for G in (A5, G168) for p in primes(len(G)))
+e5 = P("", 5)
+V4_5 = frozenset([e5, P("(1 2)(3 4)", 5), P("(1 3)(2 4)", 5), P("(1 4)(2 3)", 5)])
+assert V4_5 in sylows(A5, 2)
+assert A5.normaliser(V4_5) == frozenset(g for g in A5.elements if g[4] == 4)
+assert len(A5.normaliser(V4_5)) == 12 and A5.centraliser(V4_5) == V4_5
+c3 = P("(1 2 3)", 5)
+assert [A5.conj(c3, P(t, 5)) for t in ["(1 2)(3 4)", "(1 4)(2 3)", "(1 3)(2 4)"]] == \
+    [P(t, 5) for t in ["(1 4)(2 3)", "(1 3)(2 4)", "(1 2)(3 4)"]]
+assert (4 - 1) * (4 - 2) == 6
 done(u)
 
 
@@ -523,6 +532,11 @@ assert len(sylows(S3, 2)) == 3
 assert S3.normaliser(P3s) == frozenset(S3.elements) and S3.centraliser(P3s) == P3s
 # every group of order below 6 is abelian: orders 1, 2, 3, 5 are prime or 1, and 4 = p^2
 assert all(n == 1 or is_prime(n) or n == 4 for n in range(1, 6))
+x3 = P("(1 2 3)", 3)
+T = [P("", 3), P("(1 2)", 3)]
+perm, hs = transfer_data(S3, A3, T, x3)
+assert perm == [0, 1] and hs == [x3, S3.inv(x3)]
+assert all(transfer_abelian(S3, A3, T, g) == S3.e for g in S3.elements)
 done(u)
 
 u = "grp.extensions.false-smallest-prime-abelian-sylow"
@@ -537,6 +551,7 @@ u = "grp.extensions.false-self-normalising-sylow-suffices"
 D4s = S4.closure([P("(1 2 3 4)", 4), P("(2 4)", 4)])
 assert len(D4s) == 8 and D4s in sylows(S4, 2) and S4.normaliser(D4s) == D4s
 assert not S4.is_abelian(D4s)
+assert S4.mul(P("(2 4)", 4), P("(1 2 3 4)", 4)) != S4.mul(P("(1 2 3 4)", 4), P("(2 4)", 4))
 assert not any(len(K) == 3 and S4.is_normal(K) for K in S4.subgroups())
 assert normal_p_complement(S4, 2) is None
 assert min(8 * m for m in range(3, 50, 2)) == 24 and 27 * 4 > 24
@@ -608,7 +623,8 @@ assert normal_p_complement(D4, 2) == frozenset([D4.e]) and not central_in_normal
 D4C3 = Group([(a, b) for a in D4.elements for b in range(3)],
              lambda x, y: (compose(x[0], y[0]), (x[1] + y[1]) % 3), (D4.e, 0))
 S = sylow(D4C3, 2)
-assert normal_p_complement(D4C3, 2) is not None and not central_in_normaliser(D4C3, S)
+assert normal_p_complement(D4C3, 2) == frozenset((D4.e, k) for k in range(3))
+assert not central_in_normaliser(D4C3, S)
 # (b) instances: P central in N_G(P) passes to every subgroup containing P
 for G, p in [(S3, 2), (A4, 3), (F21, 3), (dihedral(5), 2)]:
     S = sylow(G, p)
@@ -629,6 +645,13 @@ assert S4.derived(D4s) == frozenset([P("", 4), P("(1 3)(2 4)", 4)])
 P3s = S4.closure([P("(1 2 3)", 4)])
 assert focal(S4, P3s) == P3s == P3s & S4.derived()
 assert S4.derived() == frozenset(A4.elements)
+# the image of the transfer S4 -> D4/D4' has order |P/Foc| = 2; for p = 3 it is trivial
+Dd = S4.derived(D4s)
+T = left_transversal(S4, D4s)
+image = {frozenset(S4.mul(prod(S4, transfer_data(S4, D4s, T, g)[1]), d) for d in Dd) for g in S4.elements}
+assert len(image) == 2 and len(D4s) // len(Dd) == 4
+T3 = left_transversal(S4, P3s)
+assert all(transfer_abelian(S4, P3s, T3, g) == S4.e for g in S4.elements)
 done(u)
 
 u = "x.grp.extensions.burnside-normal-complement.05"
@@ -671,7 +694,7 @@ u = "x.grp.extensions.burnside-normal-complement.08"
 for G in (F21,):
     S = sylow(G, 3)
     N, C = G.normaliser(S), G.centraliser(S)
-    assert (len(N) // len(C)) in (1, 2) and len(N) == len(C)
+    assert len(N) == len(C) == 3 and len(sylows(G, 3)) == 7
     assert normal_p_complement(G, 3) is not None
 done(u + " (instance: the group of order 21)")
 
@@ -698,6 +721,7 @@ S = sylow(SL23, 2)
 minus = (2, 0, 0, 2)
 assert Z == frozenset([SL23.e, minus]) and D == S and len(S) == 8
 assert SL23.derived(S) == Z and minus in (Z & D & S)
+assert sorted(SL23.order(q) for q in S) == [1, 2, 4, 4, 4, 4, 4, 4]      # quaternion
 for name, G in test_groups + [("S3xC2", Group([(a, b) for a in S3.elements for b in range(2)],
                                               lambda x, y: (compose(x[0], y[0]), (x[1] + y[1]) % 2),
                                               (S3.e, 0)))]:
@@ -751,6 +775,15 @@ for p, (nN, nC) in facts.items():
     assert len(sylows(A5, p)) == 60 // nN
 S2 = sylow(A5, 2)
 assert A5.is_abelian(S2) and len(S2) == 4
+assert A5.normaliser(V4_5) == frozenset(g for g in A5.elements if g[4] == 4)
+assert A5.centraliser(V4_5) == V4_5
+P3_5 = A5.closure([c3])
+assert A5.normaliser(P3_5) == frozenset([e5, c3, P("(1 3 2)", 5), P("(1 2)(4 5)", 5), P("(1 3)(4 5)", 5),
+                                         P("(2 3)(4 5)", 5)])
+assert A5.conj(P("(1 2)(4 5)", 5), c3) == A5.inv(c3)
+c5 = P("(1 2 3 4 5)", 5)
+assert A5.conj(P("(2 5)(3 4)", 5), c5) == A5.inv(c5)
+assert A5.centraliser(A5.closure([c5])) == A5.closure([c5])
 done(u)
 
 u = "x.grp.extensions.burnside-normal-complement.16"

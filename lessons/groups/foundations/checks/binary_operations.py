@@ -140,6 +140,24 @@ for a in MAPS3:
                 assert power(compose(a, b), n) == compose(power(a, n), power(b, n))
 done("grp.foundations.powers-in-a-monoid (instances)")
 
+# --- grp.foundations.powers-in-a-monoid.proof-count-the-factors (instances) ---------------
+# every replacement of an adjacent b, a by a, b lowers the number of out-of-order pairs
+# (a b at the earlier position, an a at the later one) by exactly one
+
+def out_of_order(seq):
+    return sum(1 for i in range(len(seq)) for j in range(i + 1, len(seq)) if seq[i] == "b" and seq[j] == "a")
+
+
+for length in range(2, 9):
+    for seq in product("ab", repeat=length):
+        for i in range(length - 1):
+            if seq[i] == "b" and seq[i + 1] == "a":
+                swapped = seq[:i] + ("a", "b") + seq[i + 2:]
+                assert out_of_order(swapped) == out_of_order(seq) - 1
+        if out_of_order(seq) > 0:
+            assert any(seq[i] == "b" and seq[i + 1] == "a" for i in range(length - 1))
+done("grp.foundations.powers-in-a-monoid.proof-count-the-factors (instances: a/b sequences of length 2 to 8)")
+
 # --- grp.foundations.eg-integers-as-two-monoids ------------------------------------------
 units_mult = [a for a in range(-20, 21) if any(a * b == 1 for b in range(-20, 21))]
 assert units_mult == [-1, 1]

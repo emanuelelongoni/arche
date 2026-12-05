@@ -167,6 +167,8 @@ assert clx == frozenset(images) and len(A[4]) // len(centraliser(x4, A[4])) == 4
 assert sorted([i for i in range(1, 5) if c[i - 1] == i][0] for c in images) == [1, 2, 3, 4]
 other = frozenset(t for t in S[4] if ctype(t) == (3, 1)) - clx
 assert other == frozenset(inv(c) for c in clx)
+# round 2: the inverses form a class of A_4, disjoint from the class of x
+assert other in CL_A[4] and not (other & clx)
 x5, y5 = cyc(5, (1, 2, 3)), cyc(5, (1, 3, 2))
 C5 = centraliser(x5, S[5])
 assert len(C5) == 6 and cyc(5, (4, 5)) in C5
@@ -224,6 +226,9 @@ for n in range(2, 8):
                 p1 = next(c for c in pieces if c != p0)
                 assert frozenset(conj(tt, y) for y in p0) == p1
                 assert frozenset(conj(tt, y) for y in p1) == p0             # part 2: each onto the other
+        # round 2, the comparison after Proof B: |K|/|[x]| = 2/[C : C n A_n] = [S_n : A_n C]
+        px = next(c for c in pieces if x in c)
+        assert len(K) * len(CS) == 2 * len(px) * len(CA) and len(K) // len(px) == (1 if odd else 2)
         assert (len(pieces) == 2) == distinct_odd(t)                # class-splitting-in-an
         if distinct_odd(t):
             assert len(pieces[0]) == factorial(n) // (2 * prod(t))
@@ -404,6 +409,11 @@ for n in (3, 4):
         assert (all_odd == splits) == (xx != ident(n))
 for n in range(2, 8):
     assert frozenset([ident(n)]) in CL_A[n] and all(k % 2 == 1 for k in ctype(ident(n)))
+# round 2: the odd swaps named in "where the argument fails"
+t45 = cyc(5, (4, 5))
+assert sign(t45) == -1 and mul(t45, x5) == mul(x5, t45)
+y6, w6 = cyc(6, (1, 2, 3), (4, 5, 6)), cyc(6, (1, 4), (2, 5), (3, 6))
+assert sign(w6) == -1 and mul(w6, y6) == mul(y6, w6)
 done("grp.permutations.false-splits-iff-all-cycles-odd")
 
 assert all(sign(g) == -1 for g in conjugators(x, power(x, 2), S[5]))
@@ -644,6 +654,10 @@ def is_prime(m):
 for p in [q for q in range(3, 24) if is_prime(q)]:
     xp = tuple((i + 1) % p for i in range(p))
     squares = {(a * a) % p for a in range(1, p)}
+    # round 2, (c) and (d): (p-1)/2 non-zero squares, so N_{A_p}(<x>) has p(p-1)/2 elements
+    assert len(squares) == (p - 1) // 2
+    affine = {tuple((k * i + c) % p for i in range(p)) for k in range(1, p) for c in range(p)}
+    assert len(affine) == p * (p - 1) and sum(1 for g in affine if psign(g) == 1) == p * (p - 1) // 2
     for k in range(1, p):
         mk = tuple((k * i) % p for i in range(p))
         mk_inv = tuple(pow(k, -1, p) * i % p for i in range(p))

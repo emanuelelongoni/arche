@@ -12,7 +12,7 @@ near:
   - tech.count-fixed-points-mod-p
 checks:
   scripts: [checks/count-two-ways.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 10, open: 0}
 ---
 
 # Count one set in two ways
@@ -124,7 +124,7 @@ What looks like the cue and is not:
 
 The five instances are in order of increasing disguise. In the first the set counted is the group itself and the second count is a sort by an image. In the last the question is about subgroups of a matrix group and the answer comes from counting matrices.
 
-<!-- unit: kind=example id=tech.count-two-ways.eg-orbit-stabiliser check=script -->
+<!-- unit: kind=example id=tech.count-two-ways.eg-orbit-stabiliser check=attacked,script -->
 **The orbit–stabiliser theorem.** *Serves* [[grp.actions.orbit-stabiliser]].
 
 Let a finite group $G$ act on a set $X$ and let $x \in X$. Count the elements of $G$ by where they send $x$. For each $y$ in the orbit $G \cdot x$ choose $g_y$ with $g_y \cdot x = y$. Then $g \cdot x = y$ holds exactly when $g_y^{-1} g \cdot x = x$, that is, when $g \in g_y G_x$. So the elements sending $x$ to $y$ form the coset $g_y G_x$, which has $|G_x|$ elements. Every element of $G$ sends $x$ to some point of the orbit, so
@@ -133,7 +133,7 @@ $$|G| = |G \cdot x| \cdot |G_x|.$$
 
 *Example.* The rotations of a cube act on its $6$ faces. A quarter turn about a vertical axis carries the front face to each of the four side faces in turn, and quarter turns about a horizontal axis carry it to the top and the bottom, so the orbit of the front face has $6$ elements. A rotation that carries the front face to itself also carries the back face to itself, so it is a rotation about the axis through the centres of these two faces, and four such rotations carry the square face to itself. So the rotation group has $6 \times 4 = 24$ elements.
 
-<!-- unit: kind=example id=tech.count-two-ways.eg-orbit-counting check=script -->
+<!-- unit: kind=example id=tech.count-two-ways.eg-orbit-counting check=attacked,script -->
 **Counting orbits.** *Serves* [[grp.actions.orbit-counting]].
 
 Let a finite group $G$ act on a finite set $X$, and let $F$ be the set of pairs $(g, x)$ in $G \times X$ with $g \cdot x = x$. Sorting $F$ by $g$ gives $\sum_{g \in G} |\operatorname{fix}(g)|$. Sorting by $x$ gives $\sum_{x \in X} |G_x|$, and by the previous instance $|G_x| = |G| / |G \cdot x|$. Group the points by orbit: an orbit $O$ has $|O|$ points, each contributing $|G| / |O|$, so each orbit contributes $|G|$ in all. Hence
@@ -144,7 +144,7 @@ Problem 2 is the case of $S_n$ acting on $\lbrace 1, \dots, n \rbrace$, which ha
 
 *Example.* $S_3$ acts on the $9$ ordered pairs $(i, j)$ of elements of $\lbrace 1, 2, 3 \rbrace$ by $\sigma \cdot (i, j) = (\sigma(i), \sigma(j))$. The identity fixes all $9$. A transposition $(a\,b)$ fixes only the pair $(c, c)$, where $c$ is the third point. A three-cycle fixes no pair. The sum is $9 + 3 \times 1 + 2 \times 0 = 12 = 6 \times 2$, so there are two orbits: the pairs with $i = j$ and the pairs with $i \ne j$.
 
-<!-- unit: kind=example id=tech.count-two-ways.eg-totient-sum check=none -->
+<!-- unit: kind=example id=tech.count-two-ways.eg-totient-sum check=attacked -->
 **Euler's function summed over the divisors.** *Serves* [[grp.foundations.totient-sum]].
 
 *For every $n \ge 1$, $\sum_{d \mid n} \varphi(d) = n$.* The statement is about integers, and there is no set in sight. The set to count is a cyclic group $C_n = \langle g \rangle$ of order $n$: once directly, giving $n$, and once sorted by the order of each element.
@@ -153,7 +153,7 @@ The order of every element divides $n$ ([[grp.cosets.order-of-element-divides]])
 
 For $n = 12$: $\varphi(1) + \varphi(2) + \varphi(3) + \varphi(4) + \varphi(6) + \varphi(12) = 1 + 1 + 2 + 2 + 2 + 4 = 12$.
 
-<!-- unit: kind=example id=tech.count-two-ways.eg-commuting-probability check=none -->
+<!-- unit: kind=example id=tech.count-two-ways.eg-commuting-probability check=attacked -->
 **At most five-eighths of the pairs commute.** *Serves* [[grp.actions.commuting-pairs]] and [[grp.cosets.commuting-probability]].
 
 *Let $G$ be a finite group with $k$ conjugacy classes. The number of ordered pairs $(x, y)$ in $G \times G$ with $xy = yx$ is $k|G|$. If $G$ is not abelian, this is at most $\tfrac{5}{8}|G|^2$.*
@@ -168,7 +168,7 @@ and $|P| = k|G| \le \tfrac{5}{8}|G|^2$. Equality holds for $D_4$ and $Q_8$: each
 
 The disguise is that the statement is a probability. The set of commuting pairs is the event, and its second count, by classes, turns a question about pairs into a question about the number of classes, which the class sizes then bound.
 
-<!-- unit: kind=example id=tech.count-two-ways.eg-sylow-count-in-gl2 check=none -->
+<!-- unit: kind=example id=tech.count-two-ways.eg-sylow-count-in-gl2 check=attacked -->
 **How many Sylow $p$-subgroups has $GL_2(\mathbb{F}_p)$?** *Serves* [[grp.sylow.elements-of-order-p]] and [[grp.sylow.sylow-of-gl]].
 
 *For a prime $p$, the group $GL_2(\mathbb{F}_p)$ has exactly $p + 1$ Sylow $p$-subgroups.*
@@ -177,15 +177,15 @@ The order of $GL_2(\mathbb{F}_p)$ is $(p^2 - 1)(p^2 - p) = p(p-1)^2(p+1)$ ([[grp
 
 $$n_p \cdot (p - 1) = \text{the number of elements of order } p.$$
 
-It remains to count the matrices of order $p$, and this is where the work moves. Write $A = I + N$. If $A^p = I$ then $N^p = (A - I)^p = A^p - I = 0$: the binomial expansion applies because $A$ and $I$ commute, the middle binomial coefficients are divisible by $p$, and for $p = 2$ the signs do not matter. A $2 \times 2$ matrix $N$ with $N^p = 0$ has characteristic polynomial $t^2$, so $N^2 = 0$ by the Cayley–Hamilton theorem. Conversely, if $N^2 = 0$ and $N \ne 0$, then $(I + N)^p = I + pN = I$ and $I + N \ne I$, so $I + N$ has order $p$. So the elements of order $p$ correspond to the non-zero $N$ with $N^2 = 0$, which are the non-zero matrices of trace $0$ and determinant $0$. Writing $N$ with rows $(a, b)$ and $(c, -a)$, the condition is $a^2 + bc = 0$. If $b \ne 0$, then $a$ is arbitrary and $c = -a^2/b$: $(p - 1)p$ solutions. If $b = 0$, then $a = 0$ and $c$ is arbitrary: $p$ solutions. That is $p^2$ solutions, and $p^2 - 1$ of them non-zero. So
+It remains to count the matrices of order $p$, and this is where the work moves. Write $A = I + N$. If $A^p = I$ then $N^p = (A - I)^p = A^p - I = 0$: the binomial expansion applies because $A$ and $I$ commute, the middle binomial coefficients are divisible by $p$, and for $p = 2$ the signs do not matter. The minimal polynomial of $N$ divides $t^p$, so it is a power of $t$; it also divides the characteristic polynomial, which has degree $2$ (the Cayley–Hamilton theorem). So it is $t$ or $t^2$, and in either case $N^2 = 0$. Conversely, if $N^2 = 0$ and $N \ne 0$, then $(I + N)^p = I + pN = I$ and $I + N \ne I$, so $I + N$ has order $p$. So the elements of order $p$ correspond to the non-zero $N$ with $N^2 = 0$, which are the non-zero matrices of trace $0$ and determinant $0$. Writing $N$ with rows $(a, b)$ and $(c, -a)$, the condition is $a^2 + bc = 0$. If $b \ne 0$, then $a$ is arbitrary and $c = -a^2/b$: $(p - 1)p$ solutions. If $b = 0$, then $a = 0$ and $c$ is arbitrary: $p$ solutions. That is $p^2$ solutions, and $p^2 - 1$ of them non-zero. So
 
 $$n_p = \frac{p^2 - 1}{p - 1} = p + 1.$$
 
-For $p = 2$ this gives the $3$ subgroups of order $2$ of $GL_2(\mathbb{F}_2) \cong S_3$; for $p = 3$ it gives $4$ subgroups of order $3$ in a group of order $48$. The answer agrees with $n_p \equiv 1 \pmod p$, as [[grp.sylow.counting]] requires, and it says more.
+One of the $p + 1$ is the group of upper unitriangular matrices, with rows $(1, b)$ and $(0, 1)$, which is the Sylow $p$-subgroup that [[grp.sylow.sylow-of-gl]] names for $n = 2$ (it is $I + N$ for the $N$ with $a = c = 0$); the others are its conjugates ([[grp.sylow.conjugacy]]). For $p = 2$ this gives the $3$ subgroups of order $2$ of $GL_2(\mathbb{F}_2) \cong S_3$; for $p = 3$ it gives $4$ subgroups of order $3$ in a group of order $48$. The answer agrees with $n_p \equiv 1 \pmod p$, as [[grp.sylow.counting]] requires, and it says more.
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.count-two-ways.false-double-coset-size check=script -->
+<!-- unit: kind=false-statement id=tech.count-two-ways.false-double-coset-size check=attacked,script -->
 **False: "a double coset $HgK$ has $|H||K| / |H \cap K|$ elements."**
 
 *The claim.* Let $H$ and $K$ be subgroups of a finite group $G$ and let $g \in G$. Then the double coset $HgK = \lbrace hgk : h \in H,\ k \in K \rbrace$ has $|H||K| / |H \cap K|$ elements.
@@ -196,7 +196,7 @@ For $p = 2$ this gives the $3$ subgroups of order $2$ of $GL_2(\mathbb{F}_2) \co
 
 *The step that breaks.* The size of the fibres. If $h'gk' = hgk$ then $h^{-1}h' = g\,(k k'^{-1})\,g^{-1}$, which lies in $H \cap gKg^{-1}$, not in $H \cap K$. Each element of $HgK$ is hit by exactly $|H \cap gKg^{-1}|$ pairs, so $|HgK| = |H||K| / |H \cap gKg^{-1}|$ ([[grp.cosets.double-coset-size]]). In the witness $gKg^{-1} = \langle (2\,3) \rangle$ meets $H$ only in $e$, and the correct count is $4/1 = 4$. The move is only as good as the count of one fibre.
 
-<!-- unit: kind=false-statement id=tech.count-two-ways.false-sylows-share-no-elements check=script -->
+<!-- unit: kind=false-statement id=tech.count-two-ways.false-sylows-share-no-elements check=attacked,script -->
 **False: "the number of elements of order $p$ is $n_p$ times the number in one Sylow $p$-subgroup."**
 
 *The claim.* Let $p$ be a prime dividing $|G|$, let $n_p$ be the number of Sylow $p$-subgroups of $G$ and let $m$ be the number of elements of order $p$ in one of them. Then $G$ has exactly $n_p m$ elements of order $p$.
@@ -207,7 +207,7 @@ For $p = 2$ this gives the $3$ subgroups of order $2$ of $GL_2(\mathbb{F}_2) \co
 
 *The step that breaks.* The count sorted by elements. The pairs $(A, P)$ with $A$ of order $2$ in a Sylow $2$-subgroup $P$ number $3 \times 3 = 9$ when sorted by $P$, but sorted by $A$ they are not one per element: $r^3$ lies in all three Sylow $2$-subgroups and each reflection in one, giving $3 + 6 \times 1 = 9$. Equating $9$ with the number of elements assumed that each element lies in exactly one $P$, which used that $P$ has prime order.
 
-<!-- unit: kind=false-statement id=tech.count-two-ways.false-average-over-classes check=script -->
+<!-- unit: kind=false-statement id=tech.count-two-ways.false-average-over-classes check=attacked,script -->
 **False: "the number of orbits is the average number of fixed points, taking one element from each conjugacy class."**
 
 *The claim.* Let a finite group $G$ act on a finite set $X$, and let $g_1, \dots, g_k$ be representatives of the conjugacy classes of $G$. Then the number of orbits is $\frac{1}{k}\sum_{i=1}^{k} |\operatorname{fix}(g_i)|$.
@@ -222,9 +222,9 @@ For $p = 2$ this gives the $3$ subgroups of order $2$ of $GL_2(\mathbb{F}_2) \co
 
 **[[tech.partition-and-compare-sizes]].** Both prove the product formula $|HK| \, |H \cap K| = |H||K|$. Counting pairs, as in Problem 1: $H \times K$ sorted by products, each fibre of size $|H \cap K|$. Partitioning: $HK$ is the union of the left cosets $hK$ with $h \in H$, and $hK = h'K$ exactly when $h^{-1}h' \in H \cap K$, so $HK$ is a disjoint union of $[H : H \cap K]$ cosets, each of size $|K|$. The partition gives divisibility at once ($|K|$ divides $|HK|$) and survives in infinite groups as a statement about indices. The count of pairs does not need the pieces to be the same size: in the averaging formula the points $x$ contribute $|G_x|$, which differs from orbit to orbit, and no partition into equal pieces is in sight.
 
-**[[tech.count-orbits-by-averaging]].** Problem: in how many ways can the four faces of a regular tetrahedron be coloured with two colours, up to rotation? The averaging formula, quoted: the identity fixes all $16$ colourings, each of the $8$ rotations of order $3$ fixes $4$ (the face crossed by its axis is free, the other three must agree), and each of the $3$ half turns fixes $4$ (it swaps the faces in two pairs). The answer is $(16 + 32 + 12)/12 = 5$. Re-deriving the formula by counting pairs each time would be wasted work: the averaging formula is this lesson's move done once, in general ([[tech.count-two-ways.eg-orbit-counting]]). The reverse case is Problem 3: the subgroups of order $4$ are not the orbits of any group action at hand, there is nothing to average, and the bare move does the work.
+**[[tech.count-orbits-by-averaging]].** Problem: in how many ways can the four faces of a regular tetrahedron be coloured with two colours, up to rotation? The averaging formula, quoted: the identity fixes all $16$ colourings, each of the $8$ rotations of order $3$ fixes $4$ (the face crossed by its axis is free, the other three must agree), and each of the $3$ half turns fixes $4$ (it swaps the faces in two pairs). The answer is $(16 + 32 + 12)/12 = 5$. Re-deriving the formula by counting pairs each time would be wasted work: the averaging formula is this lesson's move done once, in general ([[tech.count-two-ways.eg-orbit-counting]]). In Problem 3 the averaging formula applies but adds nothing. The subgroups of order $4$ are the orbits of $GL_2(\mathbb{F}_2)$, of order $6$, acting on the $42$ generating pairs by change of basis: $(u, v)$ goes to $(v, u)$, $(u, uv)$, $(uv, v)$, $(v, uv)$, $(uv, u)$ or stays. No element other than the identity fixes a pair, so the average number of fixed pairs is $42/6 = 7$, which is the division of Problem 3 again. When an action is free, averaging fixed points collapses to dividing by the order of the group, and the bare move says the same thing with less apparatus.
 
-**[[tech.orbit-sizes-divide-the-order]].** Problem: a group of order $21$ acts on a set of $11$ points; must some point be fixed by the whole group? The orbit sizes divide $21$, so they are $1$, $3$, $7$ or $21$, and $11$ cannot be written as a sum of $3$s and $7$s ($11$, $8$ and $4$ are not multiples of $3$); so some orbit has size $1$. The count of pairs gives the equation $\sum_g |\operatorname{fix}(g)| = 21 \times (\text{number of orbits})$, which holds whatever the action is and does not see that the numbers fit badly. Conversely, orbit sizes alone cannot give the exact number of orbits; the count of pairs can.
+**[[tech.orbit-sizes-divide-the-order]].** Problem: a group of order $21$ acts on a set of $11$ points; must some point be fixed by the whole group? The orbit sizes divide $21$, so they are $1$, $3$, $7$ or $21$. No orbit has size $21$, since $21 > 11$, and $11$ cannot be written as a sum of $3$s and $7$s: with no $7$ or one $7$ the rest is $11$ or $4$, neither a multiple of $3$. So some orbit has size $1$. The count of pairs gives the equation $\sum_g |\operatorname{fix}(g)| = 21 \times (\text{number of orbits})$, which holds whatever the action is and does not see that the numbers fit badly. Conversely, orbit sizes alone cannot give the exact number of orbits; the count of pairs can.
 
 **[[tech.evaluate-a-product-two-ways]].** The names are alike and the moves are not. Problem: an element $a$ of a group has a left inverse $b$ and a right inverse $c$; show $b = c$. Evaluate $bac$ in two bracketings: $(ba)c = c$ and $b(ac) = b$. Nothing is counted, and the group may be infinite. Problem 2 is the reverse: there is no product to rebracket, only a number to compute. One move equates two evaluations of an element, the other two evaluations of a size.
 
@@ -236,7 +236,7 @@ For $p = 2$ this gives the $3$ subgroups of order $2$ of $GL_2(\mathbb{F}_2) \co
 
 Fifteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** How many elements of $S_5$ are products of two disjoint transpositions?
 
 <details>
@@ -255,20 +255,20 @@ An element of $S_5$ that is a product of two disjoint transpositions fixes exact
 </details>
 
 <!-- unit: kind=exercise id=x.tech.count-two-ways.02 form=example-hunt marking=rule level=1 check=script -->
-**Exercise 2.** Find subgroups $H$ and $K$ of $S_4$ with $|H| = 4$ and $|K| = 6$ such that the set $HK = \lbrace hk : h \in H,\ k \in K \rbrace$ is not all of $S_4$, or show that there are none.
+**Exercise 2.** Find two subgroups $H$ and $K$ of $S_5$, both different from $S_5$, such that every element of $S_5$ can be written as $hk$ with $h \in H$ and $k \in K$ in exactly one way, or show that there are none.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The question is about the size of a set of products of two subgroups, with the sizes of the subgroups given: a product on one side, and the overlap to be divided out. The count of $H \times K$ by products says exactly when $HK$ is smaller than $S_4$.
+*How the choice could be made.* "In exactly one way" says that the map $(h, k) \mapsto hk$ from $H \times K$ to $S_5$ is a bijection. Its domain has $|H||K|$ elements, and how many of them land on one element is the size of a fibre. Counting $H \times K$ once directly and once sorted by products turns the condition into a condition on orders.
 
-**Answer.** $H = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ and $K$ the six permutations fixing $4$. Then $HK$ has $12$ elements.
+**Answer.** For example $H$ the $24$ permutations that fix $5$, and $K = \langle (1\,2\,3\,4\,5) \rangle$. Another answer is $H = A_5$ and $K = \langle (1\,2) \rangle$.
 
-Count $H \times K$, with $24$ pairs, by the product $hk$. As in Problem 1, each product is hit by exactly $|H \cap K|$ pairs, so $|HK| = 24 / |H \cap K|$. Hence $HK = S_4$ exactly when $H \cap K = \lbrace e \rbrace$, and $HK$ is smaller exactly when $H$ and $K$ share an element other than $e$; by [[grp.cosets.lagrange]] the order of $H \cap K$ divides $\gcd(4, 6) = 2$, so $|HK|$ is then $12$.
+Count $H \times K$, with $|H||K|$ pairs, by the product $hk$. By the argument of Problem 1, which works in any group, if $h'k' = hk$ then $x = h^{-1}h'$ lies in $H \cap K$ and $(h', k') = (hx, x^{-1}k)$, and each $x \in H \cap K$ gives such a pair; so each element of $HK$ is the product of exactly $|H \cap K|$ pairs, and $|H||K| = |HK| \cdot |H \cap K|$. Every element of $S_5$ is $hk$ in exactly one way exactly when $HK = S_5$ and the fibres have one element, that is, when $H \cap K = \lbrace e \rbrace$ and $|H||K| = 120$.
 
-So look for $H$ of order $4$ that shares a non-identity element with $K$. The $H$ above contains $(1\,2)$, which fixes $4$. The other elements of $H$ other than $e$ move $4$, so $H \cap K = \lbrace e, (1\,2) \rbrace$ and $|HK| = 12$.
+For the first answer, $|H||K| = 24 \times 5 = 120$. The elements of $K$ other than $e$ are the powers $(1\,2\,3\,4\,5)^j$ with $1 \le j \le 4$, each a five-cycle, which moves $5$; so none lies in $H$, and $H \cap K = \lbrace e \rbrace$. For the second, $|H||K| = 60 \times 2 = 120$, and $(1\,2)$ is odd, so it is not in $A_5$.
 
-Not every choice works. The cyclic group $\langle (1\,2\,3\,4) \rangle$ and the normal Klein subgroup $\lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ each meet $K$ only in $e$, and with either of them $HK = S_4$.
+The orders alone do not decide it. With $H = A_5$ and $K = \langle (1\,2)(3\,4) \rangle$ the product of the orders is again $120$, but $(1\,2)(3\,4)$ is even, so $|H \cap K| = 2$ and $HK = A_5$ has only $60$ elements.
 
 **Techniques.** [[tech.count-two-ways]].
 
@@ -276,7 +276,7 @@ Not every choice works. The cyclic group $\langle (1\,2\,3\,4) \rangle$ and the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.03 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.03 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 3.** True or false? In every finite group of even order, the number of elements of order $2$ is odd.
 
 <details>
@@ -294,7 +294,7 @@ Let $G$ have even order. The map $x \mapsto x^{-1}$ is a bijection of $G$ that u
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.04 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.04 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 4.** How many invertible $2 \times 2$ matrices are there over the field $\mathbb{F}_5$ with five elements? How many of them are upper triangular?
 
 <details>
@@ -314,27 +314,31 @@ An upper triangular matrix with diagonal entries $a, d$ and top right entry $b$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** How many elements of $S_6$ have cycle type $(3, 3)$, that is, are products of two disjoint three-cycles? What is the order of the centraliser of $(1\,2\,3)(4\,5\,6)$ in $S_6$?
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* Writing the six points into the pattern $(\,\cdot\,\cdot\,\cdot\,)(\,\cdot\,\cdot\,\cdot\,)$ is easy to count, but each permutation can be written in this pattern in several ways, so the direct list overcounts. Unlike Exercise 1, there is no natural way to choose that avoids the overcount. The overcount has the same size for every permutation, so count the fillings in two ways. The centraliser then comes from the size of the class.
+*How the choice could be made.* The number $40$ can be found by successive choices, normalised as in Exercise 1: write the three-cycle that contains $1$ starting at $1$, and nothing is counted twice. The centraliser is the part that calls for more. The sequences that write one given permutation into the pattern $(\,\cdot\,\cdot\,\cdot\,)(\,\cdot\,\cdot\,\cdot\,)$ are easy to count, and they match the elements of its centraliser one for one. So count all sequences, and again sorted by the permutation they give: the size of one fibre is the order of the centraliser.
 
 **Answer.** $40$; the centraliser has order $18$.
 
-Let $S$ be the set of sequences $(a, b, c, d, e, f)$ listing the six points in some order; $|S| = 6! = 720$. Each sequence gives the permutation $(a\,b\,c)(d\,e\,f)$, which has type $(3, 3)$, and every permutation of that type arises. A given permutation $\pi$ of type $(3, 3)$ arises from exactly $18$ sequences: either of its two three-cycles can be written first ($2$ ways), and each three-cycle can be started at any of its three points ($3 \times 3$ ways); these $18$ sequences are different and no other sequence gives $\pi$. Sorting $S$ by the permutation it gives: $720 = 18 \times (\text{number of permutations of type } (3, 3))$, so there are $40$.
+*The number $40$.* A permutation of type $(3, 3)$ has a three-cycle containing $1$, which can be written in exactly one way as $(1\,b\,c)$: $5$ choices for $b$ and then $4$ for $c$, so $20$ three-cycles. The other three points, say $d < e < f$, then form one of exactly two three-cycles, $(d\,e\,f)$ or $(d\,f\,e)$. Different choices give different permutations, by the uniqueness of the cycle decomposition ([[grp.permutations.cycle-decomposition]]), and every permutation of the type arises. So there are $20 \times 2 = 40$.
 
-The permutations of type $(3, 3)$ form one conjugacy class of $S_6$ ([[grp.permutations.conjugacy-is-cycle-type]]). By [[grp.actions.class-size-is-centraliser-index]] the centraliser of $(1\,2\,3)(4\,5\,6)$ has order $720 / 40 = 18$. It is generated by $(1\,2\,3)$, $(4\,5\,6)$ and $(1\,4)(2\,5)(3\,6)$.
+*The centraliser.* Let $S$ be the set of sequences $(a, b, c, d, e, f)$ listing the six points in some order; $|S| = 6! = 720$. Each sequence $s$ gives the permutation $\pi_s = (a\,b\,c)(d\,e\,f)$. The group $S_6$ acts on $S$ by $\sigma \cdot (a, \dots, f) = (\sigma(a), \dots, \sigma(f))$, and since $\sigma (a\,b\,c) \sigma^{-1} = (\sigma(a)\,\sigma(b)\,\sigma(c))$, the sequence $\sigma \cdot s$ gives the permutation $\sigma \pi_s \sigma^{-1}$. For two sequences there is exactly one $\sigma$ carrying the first to the second: the one sending each entry of the first to the entry in the same place in the second. Put $\pi = (1\,2\,3)(4\,5\,6)$ and $s_0 = (1, 2, 3, 4, 5, 6)$. Every sequence is $\sigma \cdot s_0$ for exactly one $\sigma$, and it gives $\pi$ exactly when $\sigma \pi \sigma^{-1} = \pi$, that is, when $\sigma \in C_{S_6}(\pi)$. So the fibre over $\pi$ has as many elements as the centraliser.
 
-**Techniques.** [[tech.count-two-ways]] for the number $40$; [[tech.count-by-successive-choices]] for $720$ and for the $18$ ways of writing one permutation.
+Now count that fibre directly. A sequence gives $\pi$ exactly when its two halves write the two cycles of $\pi$, again by uniqueness of the cycle decomposition: either cycle can be written first ($2$ ways), and each can be started at any of its three points ($3 \times 3$ ways). These $18$ sequences are different, so $|C_{S_6}(\pi)| = 18$. The centraliser is generated by $(1\,2\,3)$, $(4\,5\,6)$ and $(1\,4)(2\,5)(3\,6)$.
+
+The two parts check each other. Every permutation of type $(3, 3)$ is conjugate to $\pi$ ([[grp.permutations.conjugacy-is-cycle-type]]), so every fibre has $18$ elements, and sorting $S$ by the permutation it gives yields $720 = 40 \times 18$. This is [[grp.actions.class-size-is-centraliser-index]] for this class, and from it either number gives the other.
+
+**Techniques.** [[tech.count-two-ways]] for the centraliser: $S$ is counted directly and sorted by permutation, and one fibre is matched with the centraliser; [[tech.count-by-successive-choices]] for $40$, for $720$ and for the $18$ sequences in one fibre.
 
 **Where else.** [[grp.permutations.count-by-cycle-type]]; [[grp.actions.class-size-is-centraliser-index]]; [[x.grp.permutations.cycles.15]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.06 form=fill-step marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.06 form=fill-step marking=rule level=2 check=attacked,script -->
 **Exercise 6.** The following proof, that a group $G$ of order $12$ whose Sylow $3$-subgroups are not normal has a normal Sylow $2$-subgroup, has one step missing. Supply it.
 
 1. By [[grp.sylow.counting]], $n_3 \equiv 1 \pmod 3$ and $n_3$ divides $4$, so $n_3$ is $1$ or $4$. A Sylow $3$-subgroup is normal exactly when $n_3 = 1$ ([[grp.sylow.normal-iff-unique]]), so here $n_3 = 4$.
@@ -352,13 +356,13 @@ The permutations of type $(3, 3)$ form one conjugacy class of $S_6$ ([[grp.permu
 
 The group $A_4$ shows the situation occurs: its four Sylow $3$-subgroups contain the eight three-cycles, and the other four elements form its normal Klein subgroup.
 
-**Techniques.** [[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 3 to 5.
+**Techniques.** [[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to 5 together, in a variant. The registry's form of that move assumes that no Sylow subgroup is normal and shows that the elements the Sylow subgroups force exceed $|G|$. Here the count of step 2, which is the counting half of that move, leaves exactly $4$ elements, and steps 3 to 5 fit $P$ into them; in the contradiction form, two different Sylow $2$-subgroups would together contain at least $5$ elements whose order is not $3$, and there are only $4$.
 
 **Where else.** [[grp.sylow.elements-of-order-p]]; [[grp.sylow.order-12]]; [[tech.count-two-ways.eg-sylow-count-in-gl2]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $a$ and $b$ be elements of a group such that $a b a^{-1} = b^2$ and $b a b^{-1} = a^2$. Show that $a = b = e$.
 
 <details>
@@ -382,7 +386,7 @@ So $b = a^{-1}$. Put this into the first equation: $a \cdot a^{-1} \cdot a^{-1} 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Let $G$ be a group of order $21$ that is not abelian. How many conjugacy classes has $G$, and what are their sizes?
 
 <details>
@@ -404,7 +408,7 @@ Such a group exists: the maps $x \mapsto ux + v$ of $\mathbb{Z}/7$ with $u \in \
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Let $K$ be the subgroup of $S_4$ of the six permutations that fix $4$. The double cosets $KgK = \lbrace k g k' : k, k' \in K \rbrace$, for $g \in S_4$, partition $S_4$. How many double cosets are there, and what are their sizes?
 
 <details>
@@ -426,7 +430,7 @@ If $g \in K$ then $KgK = K$, with $6$ elements. If $g \notin K$, let $j = g(4) \
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let a finite group $G$ act transitively on a finite set $X$ with at least two elements. Show that some element of $G$ fixes no point of $X$.
 
 <details>
@@ -444,11 +448,11 @@ Both finiteness hypotheses are used: the averaging formula needs a finite group 
 
 **Techniques.** [[tech.count-orbits-by-averaging]].
 
-**Where else.** [[grp.actions.derangement-exists]]; [[grp.actions.orbits-on-pairs]].
+**Where else.** [[grp.actions.orbits-on-pairs]]; [[grp.actions.necklace-count]]; [[grp.actions.class-equation]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.11 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.11 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 11.** The following computation claims that there are $5$ ways to colour the four corners of a square black or white, when two colourings that differ by a symmetry of the square (a rotation or a reflection) count as the same. Exactly one step is wrong. Which one, and why?
 
 1. The colourings up to symmetry are the orbits of $D_4$, of order $8$, on the $16$ colourings, and by [[grp.actions.orbit-counting]] their number is the average number of colourings fixed by an element of $D_4$.
@@ -474,7 +478,7 @@ A reflection in a diagonal fixes the two corners on that diagonal and swaps the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $K \le H \le G$ be groups, where $G$ may be infinite, with $[G : H] = m$ and $[H : K] = n$ finite. Show that $[G : K] = mn$.
 
 <details>
@@ -488,18 +492,18 @@ Each block has $n$ cosets. The map $hK \mapsto g_i hK$, from the left cosets of 
 
 **Techniques.** [[tech.partition-and-compare-sizes]].
 
-**Where else.** [[grp.cosets.index-multiplicative]]; [[grp.cosets.lagrange]]; [[grp.cosets.index-splits-across-a-subgroup]].
+**Where else.** [[grp.cosets.lagrange]]; [[grp.cosets.index-splits-across-a-subgroup]]; [[grp.order.equivalence-and-partition]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.13 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.13 form=explore marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $n \ge 3$.
 
 (a) For $n = 3, 4, 5, 6$, count the ordered pairs $(x, y)$ of elements of $D_n$ with $xy = yx$.
 
 (b) Find a formula for the number of commuting pairs in $D_n$, and prove it.
 
-(c) Deduce the number of conjugacy classes of $D_n$, without listing the classes.
+(c) How many conjugacy classes has $D_n$?
 
 (d) For which $n$ do at least half of the ordered pairs of elements of $D_n$ commute?
 
@@ -535,7 +539,7 @@ $$n \text{ odd:}\quad 2n + (n-1)n + 2n = n(n+3); \qquad n \text{ even:}\quad 2 \
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.count-two-ways.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a finite group of order $n$ such that, for every divisor $d$ of $n$, the equation $x^d = e$ has at most $d$ solutions in $G$. Show that $G$ is cyclic.
 
 <details>
@@ -557,12 +561,12 @@ and equality holds term by term. In particular $\psi(n) = \varphi(n) \ge 1$: $G$
 
 **Techniques.** [[tech.count-two-ways]]: $G$ is counted by orders, and compared with $C_n$ counted the same way.
 
-**Where else.** [[grp.foundations.cyclic-by-counting]]; [[grp.abelian.finite-subgroup-of-field-cyclic]], which is this exercise applied to a field, where $x^d = 1$ has at most $d$ roots.
+**Where else.** [[grp.foundations.totient-sum]], where $C_n$ is counted by orders in the same way; [[grp.abelian.finite-subgroup-of-field-cyclic]], which applies this exercise to a field, where $x^d = 1$ has at most $d$ roots; [[grp.sylow.elements-of-order-p]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.count-two-ways.15 form=prove marking=judged level=3 check=none -->
-**Exercise 15.** Let $p$ be a prime and $n \ge 2$. Show that the group $C_p^n$ has as many subgroups of order $p^{n-1}$ as of order $p$, and find that number.
+<!-- unit: kind=exercise id=x.tech.count-two-ways.15 form=prove marking=judged level=3 check=attacked -->
+**Exercise 15.** Let $p$ be a prime and $n \ge 1$. Show that the group $C_p^n$ has as many subgroups of order $p^{n-1}$ as of order $p$, and find that number.
 
 <details>
 <summary>Solution</summary>
@@ -581,7 +585,7 @@ Hence
 
 $$N_{n-1} = N_1 = \frac{p^n - 1}{p - 1} = 1 + p + \dots + p^{n-1}.$$
 
-For $n = 3$ and $p = 2$ this is $7$, the answer to Problem 3.
+For $n = 1$ both numbers are $1$: the subgroup of order $p^0 = 1$ is $\lbrace 0 \rbrace$, the subgroup of order $p$ is $E$ itself, and the argument above goes through unchanged. For $n = 3$ and $p = 2$ the number is $7$, the answer to Problem 3.
 
 **Techniques.** [[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number of homomorphisms.
 
@@ -605,12 +609,25 @@ The move is [[tech.count-two-ways]] in the registry. Places where it is used, or
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not yet been attacked: no second agent has re-derived its arguments, and the front matter records no objections for that reason. No unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson was attacked on 2026-12-05 by a separate agent, given only the lesson file, which examined every unit, re-derived all the problems and exercises and recomputed the witnesses (all the minimality claims held). It raised $10$ objections (one error, one gap, two unclear, six nits). All $10$ were accepted and fixed; none is open. Every unit is marked `attacked` except Exercise 2, which was replaced by a new exercise in answer to objection 4 and has not itself been attacked; the rewritten solution of Exercise 5 follows the fix the attacker proposed. Nothing here has been read by a mathematician.
+
+**Objections of 5 December 2026.**
+
+1. [[x.tech.count-two-ways.05]], error. The solution said that, unlike Exercise 1, there is no natural way to choose that avoids the overcount. False: writing the three-cycle containing $1$ starting at $1$ gives $5 \times 4 = 20$ choices, and the other three points form $2$ three-cycles, so $40$ by successive choices. *Fixed* (verified by computation): the solution now gets $40$ by successive choices, and uses the count of sequences in two ways for the centraliser, matching the $18$ sequences that give one permutation with the elements of its centraliser through the action of $S_6$ on sequences; $720 = 40 \times 18$ is then a check. The script asserts the successive-choice count and the bijection between the fibre and the centraliser.
+2. [[tech.count-two-ways.eg-sylow-count-in-gl2]], gap. "A $2 \times 2$ matrix $N$ with $N^p = 0$ has characteristic polynomial $t^2$" had no reason. *Fixed*: the minimal polynomial divides $t^p$ and the characteristic polynomial, of degree $2$, so it is $t$ or $t^2$, and $N^2 = 0$.
+3. Near techniques, [[tech.count-orbits-by-averaging]], unclear. The text said the subgroups of order $4$ in Problem 3 are not the orbits of any action at hand. They are the orbits of $GL_2(\mathbb{F}_2)$, of order $6$, acting freely on the $42$ generating pairs by change of basis, and averaging gives $42/6 = 7$. *Fixed* (verified by computation): the paragraph now says so, and that for a free action the averaging formula collapses to the same division and adds nothing. The script asserts that this is an action, that it is free, that it has $7$ orbits and that each orbit generates one subgroup.
+4. [[x.tech.count-two-ways.02]] and [[x.tech.count-two-ways.13]](c), unclear: both cued the move. Exercise 2 was Problem 1 again in the same group with orders $4$ and $6$; part (c) said "without listing the classes". *Fixed*: Exercise 2 is now a different question in $S_5$ (two proper subgroups giving every element as $hk$ in exactly one way), with two answers and a non-example, all asserted by the script; part (c) now asks only how many classes $D_n$ has.
+5. Near techniques, [[tech.orbit-sizes-divide-the-order]], nit. "$11$, $8$ and $4$ are not multiples of $3$": the $8$ was spurious, and the exclusion of orbits of size $21$ was not stated. *Fixed*: the cases are $11 - 7b$ for $b = 0, 1$, giving $11$ and $4$, and orbits of size $21$ are excluded since $21 > 11$.
+6. [[tech.count-two-ways.eg-orbit-stabiliser]], nit. Marked `script`, but the script did not assert that quarter turns about the vertical axis carry the front face to the four side faces, or that turns about a horizontal axis carry it to the top and the bottom. *Fixed*: the script now asserts both, and that the rotations fixing the front face are the four rotations about the front–back axis.
+7. [[x.tech.count-two-ways.06]], Techniques, nit. The registry's [[tech.count-elements-until-no-room]] ends by showing that the count exceeds $|G|$; steps 3 to 5 instead fit $P$ into the $4$ elements left, and the missing step 2 is itself the counting half of that move. *Fixed*: the solution now tags that technique for steps 2 to 5 together and states the variant, with the contradiction form beside it.
+8. [[tech.count-two-ways.eg-sylow-count-in-gl2]], nit. It cited [[grp.sylow.sylow-of-gl]], whose statement (the unitriangular matrices form a Sylow $p$-subgroup) the instance never used. *Fixed*: a sentence now says that the unitriangular group is one of the $p + 1$ and the others are its conjugates; the script asserts both for $p = 2, 3, 5$.
+9. [[x.tech.count-two-ways.15]], nit. The hypothesis $n \ge 2$ was not needed. *Fixed*: the exercise now allows $n \ge 1$, the solution says what happens for $n = 1$, and the script checks $n = 1$ for $p = 2, 3, 5$.
+10. "Where else" in Exercises 10, 12 and 14, nit. Each listed the statement the exercise proves. *Fixed*: each now lists only other places where the move appears.
 
 **Script.** `checks/count-two-ways.py` runs in a few seconds and prints one line for each unit it checks. It builds each finite group concretely, as permutations or as matrices over $\mathbb{F}_p$, and counts by brute force; it does not use the formulas the lesson derives, so it tests their conclusions.
 
-**Units marked `script`.** Every concrete claim in the unit is asserted. [[tech.count-two-ways.eg-orbit-stabiliser]]: the rotation group of the cube, generated by two quarter turns acting on the faces, has order $24$, the orbit of a face has $6$ elements and its stabiliser $4$. [[tech.count-two-ways.eg-orbit-counting]]: the fixed-point counts of $S_3$ on ordered pairs, their sum $12$ and the $2$ orbits. The three false statements: each claim is shown false on its witness, and the correct count holds. For the double coset, the script also confirms that the formula with $H \cap gKg^{-1}$ holds for all subgroups $H, K$ and elements $g$ of $S_3$ and $S_4$, and that the false formula holds in every abelian group of order at most $12$. For the Sylow count, it confirms the witness $D_6$, and that the false claim holds for every prime in a list of all groups of order less than $12$ up to isomorphism. For the classes, it confirms the witness and that $S_3$ is the smallest group that is not abelian. Exercises 1, 2, 4, 5, 6, 8, 9 and 11: Exercise 2 is checked over all pairs of subgroups of orders $4$ and $6$ in $S_4$; Exercise 6 by computing $n_3$, $n_2$ and the number of elements of order $3$ in all five groups of order $12$ (only $A_4$ has $n_3 = 4$); Exercise 8 by the class sizes of the group of maps $x \mapsto ux + v$ of $\mathbb{Z}/7$ and by solving $3a + 7b = 20$. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well (Problem 1 for all subgroups of orders $8$ and $6$ of $S_4$; Problem 2 for $n \le 7$; Problem 3 for $C_2^3$, and the formula $p^2 + p + 1$ for $p = 2, 3$; the tetrahedron count $5$; the arithmetic for a group of order $21$ on $11$ points and of order $8$ on $5$ points).
+**Units marked `script`** (as well as `attacked`, except Exercise 2). Every concrete claim in the unit is asserted. [[tech.count-two-ways.eg-orbit-stabiliser]]: the rotation group of the cube, generated by two quarter turns acting on the faces, has order $24$; quarter turns about the vertical axis carry the front face to the four side faces and quarter turns about a horizontal axis carry it to the top and the bottom; the orbit of a face has $6$ elements, and its stabiliser consists of the $4$ rotations about the front–back axis, which fix the back face. [[tech.count-two-ways.eg-orbit-counting]]: the fixed-point counts of $S_3$ on ordered pairs, their sum $12$ and the $2$ orbits. The three false statements: each claim is shown false on its witness, and the correct count holds. For the double coset, the script also confirms that the formula with $H \cap gKg^{-1}$ holds for all subgroups $H, K$ and elements $g$ of $S_3$ and $S_4$, and that the false formula holds in every abelian group of order at most $12$. For the Sylow count, it confirms the witness $D_6$, and that the false claim holds for every prime in a list of all groups of order less than $12$ up to isomorphism. For the classes, it confirms the witness and that $S_3$ is the smallest group that is not abelian. Exercises 1, 2, 4, 5, 6, 8, 9 and 11: Exercise 2 by checking that both answers give every element of $S_5$ exactly once and that the non-example gives $A_5$, and the fibre count of $H \times K$ for all pairs of subgroups of $S_4$; Exercise 5 by listing the permutations of type $(3, 3)$, building them by successive choices, and checking that the sequences giving $(1\,2\,3)(4\,5\,6)$ are the images of $(1, \dots, 6)$ under its centraliser; Exercise 6 by computing $n_3$, $n_2$ and the number of elements of order $3$ in all five groups of order $12$ (only $A_4$ has $n_3 = 4$); Exercise 8 by the class sizes of the group of maps $x \mapsto ux + v$ of $\mathbb{Z}/7$ and by solving $3a + 7b = 20$. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well (Problem 1 for all subgroups of orders $8$ and $6$ of $S_4$; Problem 2 for $n \le 7$; Problem 3 for $C_2^3$, and the formula $p^2 + p + 1$ for $p = 2, 3$; the tetrahedron count $5$; the arithmetic for a group of order $21$ on $11$ points and of order $8$ on $5$ points; the free action of $GL_2(\mathbb{F}_2)$ on the $42$ generating pairs of $C_2^3$).
 
-**Units marked `none` for which the script checks instances only.** Each of these makes a claim for all $n$, all $p$ or all groups, which a script cannot assert in full. [[tech.count-two-ways.eg-totient-sum]]: $n \le 300$, and the count of elements of $C_n$ by order for $n \le 60$. [[tech.count-two-ways.eg-commuting-probability]]: the count $k|G|$ in eighteen groups of order at most $24$, and the bound $\tfrac58$ in the sixteen of them that are not abelian, with equality exactly for $D_4$ and $Q_8$ among them. [[tech.count-two-ways.eg-sylow-count-in-gl2]]: $p = 2, 3, 5$, checking the number of elements of order $p$, the number of non-zero $N$ with $N^2 = 0$, and $n_p = p + 1$ by listing the subgroups. Exercise 3: the twenty groups of even order in the script's list, each with an odd number of elements of order $2$. Exercise 7: every pair $(a, b)$ in $S_4$, $D_6$, $Q_8$ and $A_5$ satisfying the two equations is $(e, e)$. Exercise 10: every transitive subgroup of $S_n$, for $n \le 5$, has an element without fixed points. Exercise 12: finite instances in $S_4$. Exercise 13: $n = 3, \dots, 12$, including the formulas, the class counts and the proportions; the inequalities in (d) are checked for $n \le 60$. Exercise 14: each of $33$ groups of order at most $24$ (every group of order less than $12$, the five of order $12$, and nine more) satisfies the hypothesis exactly when it is cyclic. Exercise 15: the numbers of subgroups of orders $p$ and $p^{n-1}$ in $C_p^n$ for $(p, n) = (2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (5, 2)$.
+**Units not marked `script`, for which the script checks instances only.** Each of these makes a claim for all $n$, all $p$ or all groups, which a script cannot assert in full. [[tech.count-two-ways.eg-totient-sum]]: $n \le 300$, and the count of elements of $C_n$ by order for $n \le 60$. [[tech.count-two-ways.eg-commuting-probability]]: the count $k|G|$ in eighteen groups of order at most $24$, and the bound $\tfrac58$ in the sixteen of them that are not abelian, with equality exactly for $D_4$ and $Q_8$ among them. [[tech.count-two-ways.eg-sylow-count-in-gl2]]: $p = 2, 3, 5$, checking the number of elements of order $p$, the number of non-zero $N$ with $N^2 = 0$, $n_p = p + 1$ by listing the subgroups, and that the unitriangular group is one of them with the others its conjugates. Exercise 3: the twenty groups of even order in the script's list, each with an odd number of elements of order $2$. Exercise 7: every pair $(a, b)$ in $S_4$, $D_6$, $Q_8$ and $A_5$ satisfying the two equations is $(e, e)$. Exercise 10: every transitive subgroup of $S_n$, for $n \le 5$, has an element without fixed points. Exercise 12: finite instances in $S_4$. Exercise 13: $n = 3, \dots, 12$, including the formulas, the class counts and the proportions; the inequalities in (d) are checked for $n \le 60$. Exercise 14: each of $33$ groups of order at most $24$ (every group of order less than $12$, the five of order $12$, and nine more) satisfies the hypothesis exactly when it is cyclic. Exercise 15: the numbers of subgroups of orders $p$ and $p^{n-1}$ in $C_p^n$ for $(p, n) = (2, 1), (3, 1), (5, 1), (2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (5, 2)$.
 
-**Not checked by the script.** The general arguments: the fibre counts, the bounds and the proofs in the exercises marked `judged`. The description of the rotations of the cube in the first worked instance is checked only through the order of the group the script builds.
+**Not checked by the script.** The general arguments: the fibre counts, the bounds and the proofs in the exercises marked `judged`.

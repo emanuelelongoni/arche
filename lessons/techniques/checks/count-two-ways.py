@@ -284,6 +284,25 @@ stab = [g for g in cube.el if g[0] == 0]
 assert len(orbit) == 6 and len(stab) == 4 and len(orbit) * len(stab) == len(cube)
 # the stabiliser of the front face also fixes the back face, and is cyclic of order 4
 assert all(g[1] == 1 for g in stab) and max(cube.order(g) for g in stab) == 4
+# front face = +x; the vertical axis is z, a horizontal axis is y
+ry = (4, 5, 2, 3, 1, 0)   # +x -> +z -> -x -> -z -> +x, a quarter turn about the y axis
+assert ry in set(cube.el) and cube.order(ry) == 4
+
+
+def powers(g):
+    out, x = [cube.e], g
+    while x != cube.e:
+        out.append(x)
+        x = pmul(x, g)
+    return out
+
+
+# quarter turns about the vertical axis carry the front face to the four side faces in turn
+assert [q[0] for q in powers(rz)] == [0, 2, 1, 3] and {q[0] for q in powers(rz)} == {0, 1, 2, 3}
+# quarter turns about a horizontal axis carry it to the top (+z) and the bottom (-z)
+assert {4, 5} <= {q[0] for q in powers(ry)}
+# the rotations fixing the front face are the four rotations about the front-back axis
+assert set(stab) == set(powers(rx)) and len(powers(rx)) == 4
 done("tech.count-two-ways.eg-orbit-stabiliser")
 
 # --- eg-orbit-counting: S_3 on ordered pairs ------------------------------------------
@@ -363,6 +382,10 @@ for p in (2, 3, 5):
     syl = {G.closure([A]) for A in ordp}
     assert len(syl) == p + 1 and all(len(S) == p for S in syl)
     assert len(syl) % p == 1 % p
+    # the upper unitriangular matrices form one of them, and the others are its conjugates
+    U = frozenset((1, b, 0, 1) for b in range(p))
+    assert U in syl
+    assert {frozenset(G.mul(G.mul(g, u), G.inv(g)) for u in U) for g in G.el} == syl
 done("tech.count-two-ways.eg-sylow-count-in-gl2 (instances p = 2, 3, 5)")
 
 
@@ -449,21 +472,34 @@ assert sum(1 for p in permutations(range(5)) if cycle_type(p) == (2, 2, 1)) == 1
 done("x.tech.count-two-ways.01")
 
 # --- Exercise 2 -----------------------------------------------------------------------
-H = S4.closure([perm(4, (1, 2)), perm(4, (3, 4))])
-K = frozenset(p for p in S4.el if p[3] == 3)
-assert len(H) == 4 and len(K) == 6 and H & K == {S4.e, perm(4, (1, 2))}
-assert len({pmul(h, k) for h in H for k in K}) == 12
-normalV = frozenset({S4.e, perm(4, (1, 2), (3, 4)), perm(4, (1, 3), (2, 4)), perm(4, (1, 4), (2, 3))})
-H4 = [A for A in subs4 if len(A) == 4]
-assert len(H4) == 7 and normalV in H4
-for A in H4:
-    for B in K6:
-        HK = {pmul(a, b) for a in A for b in B}
-        assert (len(HK) < 24) == (len(A & B) == 2)
-        cyclicA = any(S4.order(a) == 4 for a in A)
-        # HK is smaller than S4 exactly for the three Klein subgroups that are not normal
-        assert (len(HK) == 12) == (not cyclicA and A != normalV)
-        assert len(HK) in (12, 24)
+S5 = sym(5)
+
+
+def factor_counts(G, A, B):
+    counts = {}
+    for a in A:
+        for b in B:
+            counts[G.mul(a, b)] = counts.get(G.mul(a, b), 0) + 1
+    return counts
+
+
+H5 = frozenset(p for p in S5.el if p[4] == 4)
+K5 = S5.closure([perm(5, (1, 2, 3, 4, 5))])
+assert len(H5) == 24 and len(K5) == 5 and H5 & K5 == {S5.e}
+assert all(S5.order(k) == 5 and k[4] != 4 for k in K5 if k != S5.e)
+fc = factor_counts(S5, H5, K5)
+assert len(fc) == 120 and set(fc.values()) == {1}
+A5 = frozenset(alt(5).el)
+assert len(A5) == 60 and perm(5, (1, 2)) not in A5
+fc = factor_counts(S5, A5, S5.closure([perm(5, (1, 2))]))
+assert len(fc) == 120 and set(fc.values()) == {1}
+K5b = S5.closure([perm(5, (1, 2), (3, 4))])
+assert len(A5 & K5b) == 2 and set(factor_counts(S5, A5, K5b)) == set(A5)
+# the general identity |A||B| = |AB| |A cap B|, for all pairs of subgroups of S4
+for A in subs4:
+    for B in subs4:
+        fc = factor_counts(S4, A, B)
+        assert set(fc.values()) == {len(A & B)} and len(fc) * len(A & B) == len(A) * len(B)
 done("x.tech.count-two-ways.02")
 
 # --- Exercise 3 -----------------------------------------------------------------------
@@ -490,6 +526,15 @@ cent = {p for p in S6 if pmul(p, sigma) == pmul(sigma, p)}
 assert len(cent) == 18
 gens = [perm(6, (1, 2, 3)), perm(6, (4, 5, 6)), perm(6, (1, 4), (2, 5), (3, 6))]
 assert perm_group(6, gens).el and set(perm_group(6, gens).el) == cent
+# successive choices: (1 b c) in 5 * 4 ways, then two three-cycles on the other points
+built = set()
+for b, c in permutations(range(2, 7), 2):
+    d, e, f = sorted(set(range(2, 7)) - {b, c})
+    built |= {perm(6, (1, b, c), (d, e, f)), perm(6, (1, b, c), (d, f, e))}
+assert len(built) == 40 == 5 * 4 * 2 and built == set(t33)
+# the fibre over sigma is {g . s0 : g in the centraliser}, s0 = (1, ..., 6)
+fibre = [seq for seq in S6 if perm(6, *[tuple(x + 1 for x in seq[:3]), tuple(x + 1 for x in seq[3:])]) == sigma]
+assert len(fibre) == 18 and set(fibre) == {tuple(g[i] for i in range(6)) for g in cent}
 # each permutation of type (3,3) arises from exactly 18 sequences
 counts = {}
 for seq in S6:
@@ -529,6 +574,8 @@ assert [(a, b) for a in range(8) for b in range(4) if 3 * a + 7 * b == 20] == [(
 done("x.tech.count-two-ways.08")
 
 # --- Exercise 9 -----------------------------------------------------------------------
+K = frozenset(p for p in S4.el if p[3] == 3)
+assert len(K) == 6
 dcs = {frozenset(double_coset(S4, K, g, K)) for g in S4.el}
 assert sorted(len(D) for D in dcs) == [6, 18]
 for g in S4.el:
@@ -619,7 +666,7 @@ for G in LIST14:
 done(f"x.tech.count-two-ways.14 (instances: {len(LIST14)} groups)")
 
 # --- Exercise 15 (instances) ----------------------------------------------------------
-for p, n in ((2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (5, 2)):
+for p, n in ((2, 1), (3, 1), (5, 1), (2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (5, 2)):
     E = fp_space(p, n)
     lines = {E.closure([x]) for x in E.el if x != E.e}
     hyper = set()
@@ -637,8 +684,33 @@ fcols = list(product((0, 1), repeat=4))
 fixA = [sum(1 for c in fcols if act(g, c) == c) for g in A4.el]
 assert sorted(fixA) == [4] * 11 + [16] and sum(fixA) == 60
 assert len({frozenset(act(g, c) for g in A4.el) for c in fcols}) == 5
-# a group of order 21 on 11 points: 11 is not a sum of 3s, 7s and 21s
+# a group of order 21 on 11 points: 21 > 11, and 11 - 7b for b = 0, 1 is 11 or 4, not a multiple of 3
+assert [11 - 7 * b for b in range(2)] == [11, 4] and all(x % 3 for x in (11, 4))
 assert not [(a, b) for a in range(4) for b in range(2) if 3 * a + 7 * b == 11]
+# Problem 3 as orbits: GL_2(F_2) acts freely on the 42 generating pairs by change of basis
+E = fp_space(2, 3)
+pairs = [(u, v) for u in E.el for v in E.el if u != E.e and v != E.e and u != v]
+mats = [M for M in product(range(2), repeat=4) if (M[0] * M[3] - M[1] * M[2]) % 2]
+
+
+def rebase(P, M):
+    u, v = P
+    a, b, c, d = M
+    pick = lambda k, x: x if k else E.e
+    return (E.mul(pick(a, u), pick(c, v)), E.mul(pick(b, u), pick(d, v)))
+
+
+assert len(mats) == 6
+I2 = (1, 0, 0, 1)
+assert all(rebase(P, I2) == P for P in pairs)
+assert all(rebase(rebase(P, M), N) == rebase(P, gl2(2).mul(M, N)) for P in pairs for M in mats for N in mats)
+assert all(rebase(P, M) != P for P in pairs for M in mats if M != I2)  # free
+u0, v0 = pairs[0]
+uv = E.mul(u0, v0)
+assert {rebase((u0, v0), M) for M in mats} == {(u0, v0), (v0, u0), (u0, uv), (uv, v0), (v0, uv), (uv, u0)}
+rorbits = {frozenset(rebase(P, M) for M in mats) for P in pairs}
+assert len(rorbits) == 7 == 42 // 6
+assert all(len({E.closure(list(P)) for P in O}) == 1 for O in rorbits)
 # a group of order 8 on 5 points: the number of fixed points is odd, so at least 1
 assert all(f % 2 == 1 for f in range(6) for m in range(3) for q in range(2) if f + 2 * m + 4 * q == 5)
 # left and right inverse: nothing to count; the order of GL_2(F_p)

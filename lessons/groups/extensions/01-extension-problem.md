@@ -30,6 +30,16 @@ assumes:
     reason: The statement of the extension problem and the solution of Exercise 11 use that every finite group has a composition series.
   - id: grp.series.jordan-holder
     reason: The statement of the extension problem explains its place in the classification of finite groups through composition factors, which Jordan–Hölder makes an invariant.
+  - id: grp.classification.order-8
+    reason: The solutions of Exercises 3, 12 and 13 run through the five groups of order 8, C8, C4 x C2, C2^3, D4 and Q8, as the complete list.
+  - id: grp.nilpotent.nilpotent-group
+    reason: The solution of Exercise 6 uses that abelian groups are nilpotent and that a group with trivial centre, whose upper central series never grows, is not.
+  - id: grp.products.internal-direct-product
+    reason: The solution of Exercise 16 concludes that G is the direct product of two normal subgroups that meet in e and together generate G.
+  - id: grp.homs.aut-of-s3
+    reason: The remark after Exercise 16 gives S3 as a group with trivial centre all of whose automorphisms are inner.
+  - id: grp.zoo.a4-automorphisms
+    reason: The example of S4 over A4 notes that Aut(A4) has 24 elements, so that Out(A4) has order 2.
 techniques: [tech.check-well-definedness, tech.act-on-normal-subgroup-by-automorphisms, tech.transport-structure-along-an-isomorphism, tech.compare-sizes-to-force-equality, tech.distinguish-by-an-invariant, tech.search-the-small-groups-first, tech.drop-a-hypothesis, tech.choose-a-section-and-measure-its-failure, tech.pin-down-a-map-by-generator-images, tech.look-at-the-smallest-case, tech.lift-from-a-quotient, tech.assemble-from-normal-subgroup-and-quotient, tech.tabulate-and-guess, tech.recognise-a-product-from-inside, tech.realise-inside-a-concrete-group]
 connections:
   - from: grp.extensions.equivalence-is-isomorphism
@@ -62,7 +72,7 @@ connections:
     reason: A semidirect product N ⋊ Q with the inclusion of N and the projection to Q is an extension of N by Q; the split extensions of lesson.grp.extensions.split-extensions are exactly those equivalent to one of these.
 checks:
   scripts: [checks/extension_problem.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 9, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # The extension problem and when two extensions are the same
@@ -71,7 +81,7 @@ A normal subgroup $N$ of a group $G$ cuts $G$ into two pieces, $N$ and $G/N$. Th
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.extensions.pair-two-ways-to-differ check=script -->
+<!-- unit: kind=pair id=grp.extensions.pair-two-ways-to-differ check=attacked,script -->
 **Two ways for two groups with the same pieces to differ.**
 
 *Case 1: kernel $C_3$, quotient $C_2$.* In $C_6 = \mathbb{Z}/6$ (written additively) the subgroup $\lbrace 0, 2, 4 \rbrace$ has order $3$ and quotient of order $2$. In $S_3$ the subgroup $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ has order $3$ and quotient of order $2$. So both groups contain a normal $C_3$ with quotient $C_2$. Pick an element $t$ outside the normal subgroup and see what conjugation by $t$ does to it. In $C_6$, with $t = 1$, conjugation does nothing: the group is abelian. In $S_3$, with $t = (1\,2)$,
@@ -95,7 +105,7 @@ In Case 2 the action is the same (trivial) in both groups, and the difference is
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.extensions.extension check=none -->
+<!-- unit: kind=definition id=grp.extensions.extension check=attacked -->
 **Definition (extension, morphism, equivalence).** Let $N$ and $Q$ be groups.
 
 1. An *extension of $N$ by $Q$* is a triple $E = (G, \iota, \pi)$ in which $G$ is a group, $\iota \colon N \to G$ is an injective homomorphism, $\pi \colon G \to Q$ is a surjective homomorphism, and $\iota(N) = \ker \pi$. It is written
@@ -113,12 +123,12 @@ In Case 2 the action is the same (trivial) in both groups, and the difference is
 
 Equivalence asks much more than an isomorphism of middle groups. [[grp.extensions.equivalence-is-isomorphism]] shows that it is an equivalence relation.
 
-<!-- unit: kind=theorem id=grp.extensions.equivalence-is-isomorphism check=none -->
+<!-- unit: kind=theorem id=grp.extensions.equivalence-is-isomorphism check=attacked -->
 **Theorem (short five lemma).** Let $\theta$ be a morphism from an extension $(G, \iota, \pi)$ of $N$ by $Q$ to an extension $(G', \iota', \pi')$ of $N$ by $Q$. Then $\theta$ is an isomorphism of groups, and $\theta^{-1}$ is a morphism from the second extension to the first. Consequently equivalence of extensions of $N$ by $Q$ is an equivalence relation, and equivalent extensions have isomorphic middle groups.
 
 Nothing is assumed finite. Both hypotheses on $\theta$ are needed: see [[grp.extensions.false-five-lemma-kernel-into-kernel]] and [[grp.extensions.false-five-lemma-without-quotient]].
 
-<!-- unit: kind=theorem id=grp.extensions.outer-action check=none -->
+<!-- unit: kind=theorem id=grp.extensions.outer-action check=attacked -->
 **Theorem (the outer action of an extension).** Let $E = (G, \iota, \pi)$ be an extension of $N$ by $Q$. For $g \in G$ define $\kappa_g \colon N \to N$ by
 
 $$\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1} .$$
@@ -129,7 +139,7 @@ $$\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1} .$$
 4. If $N$ is abelian, $\operatorname{Inn}(N)$ is trivial, $\kappa_g$ depends only on $\pi(g)$, and $q \cdot n = \kappa_g(n)$ for any $g$ with $\pi(g) = q$ defines an action of $Q$ on $N$ by automorphisms: the *action* of the extension.
 5. Equivalent extensions have the same outer action (for abelian $N$, the same action).
 
-<!-- unit: kind=theorem id=grp.extensions.twisted-classes check=none -->
+<!-- unit: kind=theorem id=grp.extensions.twisted-classes check=attacked -->
 **Theorem (isomorphisms of pairs are equivalences up to twisting).** For an extension $E = (G, \iota, \pi)$ of $N$ by $Q$ and automorphisms $\alpha \in \operatorname{Aut}(N)$, $\beta \in \operatorname{Aut}(Q)$, the *twist* of $E$ by $(\alpha, \beta)$ is
 
 $$E^{(\alpha, \beta)} = (G,\ \iota \circ \alpha^{-1},\ \beta \circ \pi) .$$
@@ -140,7 +150,7 @@ $$E^{(\alpha, \beta)} = (G,\ \iota \circ \alpha^{-1},\ \beta \circ \pi) .$$
 
 So the pairs (group, normal subgroup) with kernel $\cong N$ and quotient $\cong Q$, up to isomorphism of pairs, correspond to the orbits of $\operatorname{Aut}(N) \times \operatorname{Aut}(Q)$ on the equivalence classes.
 
-<!-- unit: kind=theorem id=grp.extensions.count-classes-on-a-middle-group check=none -->
+<!-- unit: kind=theorem id=grp.extensions.count-classes-on-a-middle-group check=attacked -->
 **Theorem (how many classes live on one middle group).** Let $G$ be a group with a normal subgroup $K$, and let $N \cong K$ and $Q \cong G/K$. Let $\operatorname{Aut}(G)_K$ be the group of automorphisms $\varphi$ of $G$ with $\varphi(K) = K$; each restricts to an automorphism $\varphi|_K$ of $K$ and induces an automorphism $\bar\varphi(gK) = \varphi(g) K$ of $G/K$. Put
 
 $$\rho \colon \operatorname{Aut}(G)_K \to \operatorname{Aut}(K) \times \operatorname{Aut}(G/K), \qquad \rho(\varphi) = (\varphi|_K, \bar\varphi) .$$
@@ -149,7 +159,7 @@ $$\rho \colon \operatorname{Aut}(G)_K \to \operatorname{Aut}(K) \times \operator
 2. The self-equivalences of any one of these extensions form the group $\ker \rho$.
 3. An extension of $N$ by $Q$ whose middle group is isomorphic to $G$ by an isomorphism carrying the image of $N$ onto $K$ is equivalent to one of the extensions in 1. Extensions on $G$ with images $K$ and $K'$ of $N$ are equivalent only if some automorphism of $G$ carries $K$ to $K'$. So the number of classes with middle group isomorphic to $G$ is the sum of the indices in 1 over one $K$ from each orbit of $\operatorname{Aut}(G)$ on the normal subgroups $K$ with $K \cong N$ and $G/K \cong Q$.
 
-<!-- unit: kind=definition id=grp.extensions.extension-problem check=none -->
+<!-- unit: kind=definition id=grp.extensions.extension-problem check=attacked -->
 **Definition (the extension problem).** Given groups $N$ and $Q$, the *extension problem* asks for
 
 1. the extensions of $N$ by $Q$ up to equivalence, and
@@ -161,7 +171,7 @@ Part 2 is the one classification needs; part 1 is the one with structure (for ab
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.extensions.equivalence-is-isomorphism.proof-chase-kernel-and-image of=grp.extensions.equivalence-is-isomorphism check=none -->
+<!-- unit: kind=proof id=grp.extensions.equivalence-is-isomorphism.proof-chase-kernel-and-image of=grp.extensions.equivalence-is-isomorphism check=attacked -->
 **Proof A of the short five lemma: chase an element through the kernel and through the image.**
 
 *Idea.* An element killed by $\theta$ is killed by $\pi$, so it comes from $N$, where $\iota'$ sees it. An element of $G'$ agrees with some $\theta(g)$ modulo $\iota'(N)$, and $\iota'(N)$ is already in the image of $\theta$.
@@ -185,7 +195,7 @@ $$g' = \theta(g)\, \iota'(m) = \theta(g)\, \theta(\iota(m)) = \theta\big(g\, \io
 *Uses.* [[grp.extensions.extension]]; that a homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]).
 *Packaging.* Direct: two element chases.
 
-<!-- unit: kind=proof id=grp.extensions.equivalence-is-isomorphism.proof-injective-and-equal-orders of=grp.extensions.equivalence-is-isomorphism check=none -->
+<!-- unit: kind=proof id=grp.extensions.equivalence-is-isomorphism.proof-injective-and-equal-orders of=grp.extensions.equivalence-is-isomorphism check=attacked -->
 **Proof B of the short five lemma, for finite groups only: injective between sets of the same size.**
 
 *Idea.* Both middle groups have order $|N|\,|Q|$, so an injective map between them is bijective, and only injectivity needs an argument.
@@ -201,9 +211,9 @@ and in the same way $|G'| = |N|\,|Q|$. An injective map from a finite set to a s
 
 This proof does not extend to infinite groups. Injective homomorphisms from a group to an isomorphic group need not be surjective ($x \mapsto 2x$ on $\mathbb{Z}$), so something must be said about the image, and that is the surjectivity chase of Proof A.
 
-**Comparing the two proofs.** The injectivity half is the same in both; they differ in how surjectivity is obtained, and these are two different ideas. Proof A builds a preimage: it uses that $\pi$ is surjective and that $\ker \pi' = \iota'(N)$, and it works for all groups. Proof B counts: it uses finiteness and Lagrange's theorem, and it shows that for finite groups the content of the theorem is the injectivity alone. The chase is the one that generalises: the same steps, read in a category of modules, prove the five lemma of homological algebra, where no count is available. The count is the one to reach for in a finite setting where a preimage would be hard to write down; [[grp.extensions.count-classes-on-a-middle-group]] uses the theorem for morphisms from $G$ to itself, and when $G$ is finite either proof will do there.
+**Comparing the two proofs.** The injectivity half is the same in both; they differ in how surjectivity is obtained, and these are two different ideas. Proof A builds a preimage: it uses that $\pi$ is surjective and that $\ker \pi' = \iota'(N)$, and it works for all groups. Proof B counts: it uses finiteness and Lagrange's theorem, and it shows that for finite groups the content of the theorem is the injectivity alone. The chase is the one that generalises: the same steps, read in a category of modules, prove the short five lemma for modules, where no count is available, and a longer chase of the same kind proves the five lemma of homological algebra. The count is the one to reach for in a finite setting where a preimage would be hard to write down; [[grp.extensions.count-classes-on-a-middle-group]] uses the theorem for morphisms from $G$ to itself, and when $G$ is finite either proof will do there.
 
-<!-- unit: kind=proof id=grp.extensions.outer-action.proof-conjugate-and-pull-back of=grp.extensions.outer-action check=none -->
+<!-- unit: kind=proof id=grp.extensions.outer-action.proof-conjugate-and-pull-back of=grp.extensions.outer-action check=attacked -->
 **Proof of the outer action.**
 
 *Idea.* Conjugation by $g$ preserves the normal subgroup $\iota(N)$, and $\iota$ carries it back to $N$. Two lifts of the same element of $Q$ differ by an element of $\iota(N)$, which acts by an inner automorphism.
@@ -235,7 +245,7 @@ So $\kappa'_{\theta(g)} = \kappa_g$, and $\psi_{E'}(\pi(g)) = \psi_E(\pi(g))$ fo
 *Uses.* [[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.outer-automorphism-group]].
 *Packaging.* Direct, part by part.
 
-<!-- unit: kind=proof id=grp.extensions.twisted-classes.proof-read-off-the-twist of=grp.extensions.twisted-classes check=none -->
+<!-- unit: kind=proof id=grp.extensions.twisted-classes.proof-read-off-the-twist of=grp.extensions.twisted-classes check=attacked -->
 **Proof that isomorphisms of pairs are equivalences up to twisting.**
 
 *Idea.* An isomorphism carrying $\iota(N)$ onto $\iota'(N)$ restricts to an automorphism of $N$ and induces an automorphism of $Q$, once both are read through $\iota, \iota'$ and $\pi, \pi'$. Twisting $E$ by these two automorphisms turns the isomorphism into an equivalence.
@@ -255,7 +265,7 @@ Now $\theta \circ (\iota \circ \alpha^{-1}) = \iota' \circ \alpha \circ \alpha^{
 *Uses.* [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.outer-action]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.count-classes-on-a-middle-group.proof-free-action-and-cosets of=grp.extensions.count-classes-on-a-middle-group check=none -->
+<!-- unit: kind=proof id=grp.extensions.count-classes-on-a-middle-group.proof-free-action-and-cosets of=grp.extensions.count-classes-on-a-middle-group check=attacked -->
 **Proof of the count of classes on one middle group.**
 
 *Idea.* The extensions on a fixed $(G, K)$ are the ways of naming $K$ as $N$ and $G/K$ as $Q$. The group $\operatorname{Aut}(K) \times \operatorname{Aut}(G/K)$ moves these names around freely and transitively, and an equivalence is an automorphism of $G$ acting on the names through $\rho$. So classes are orbits of a subgroup of a group acting on itself, that is cosets.
@@ -281,7 +291,7 @@ The parallel with [[grp.actions.orbit-stabiliser]] is close: $P$ acts on $X$ sim
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.extensions.eg-extensions-of-c2-by-c2 check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-extensions-of-c2-by-c2 check=attacked,script -->
 **Example (all extensions of $C_2$ by $C_2$).** Write $N = \lbrace e, z \rbrace$ and $Q = \lbrace e, q \rbrace$, both of order $2$. There are exactly two classes of extensions of $N$ by $Q$: one with middle group $V_4$ and one with middle group $C_4$.
 
 Let $E = (G, \iota, \pi)$ be an extension. By Lagrange's theorem $|G| = |N|\,|Q| = 4$, so $G$ is abelian ([[grp.classification.order-up-to-7]]). Choose $t \in G$ with $\pi(t) = q$. The cosets of $\iota(N)$ are $\iota(N)$ and $t\,\iota(N)$, so $G = \lbrace e, \iota(z), t, t\iota(z) \rbrace$. Since $\pi(t^2) = q^2 = e$, the square $t^2$ lies in $\iota(N)$; let $\sigma(E) \in N$ be the element with $\iota(\sigma(E)) = t^2$.
@@ -294,7 +304,7 @@ Let $E = (G, \iota, \pi)$ be an extension. By Lagrange's theorem $|G| = |N|\,|Q|
 
 *Both values occur.* If $\sigma(E) = e$, every element of $G$ has square $e$ and $G \cong V_4$: the extension $C_2 \times \lbrace 0 \rbrace \to V_4 \to C_2$ of the pair is one. If $\sigma(E) = z$, then $t^2 \ne e$, so $t$ has order $4$ and $G \cong C_4$: the extension $\lbrace 0, 2 \rbrace \to \mathbb{Z}/4 \to \mathbb{Z}/2$ is one.
 
-<!-- unit: kind=example id=grp.extensions.eg-c9-two-ways check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-c9-two-ways check=attacked,script -->
 **Example (two inequivalent extensions on $C_9$).** Write $C_9 = \mathbb{Z}/9$ and $C_3 = \mathbb{Z}/3$, additively. Let $\iota(n) = 3n$, and let
 
 $$\pi_1(x) = x \bmod 3, \qquad \pi_2(x) = -x \bmod 3 .$$
@@ -305,16 +315,16 @@ Both $\pi_1$ and $\pi_2$ are surjective with kernel $\lbrace 0, 3, 6 \rbrace = \
 
 *They differ by a twist.* $E_2 = E_1^{(\mathrm{id}, -1)}$, the twist by the inversion of $Q$; the identity of $C_9$ is an isomorphism of middle groups carrying kernel to kernel, as [[grp.extensions.twisted-classes]] predicts.
 
-*All extensions of $C_3$ by $C_3$.* A group of order $9$ is $C_9$ or $C_3 \times C_3$ ([[grp.pgroups.order-p-squared]]). Apply [[grp.extensions.count-classes-on-a-middle-group]], where $P = \operatorname{Aut}(C_3) \times \operatorname{Aut}(C_3)$ has order $4$. In $C_9$ the only subgroup of order $3$ is $K = \lbrace 0, 3, 6 \rbrace$, and $x \mapsto ux$ acts on $K$ and on $C_9 / K$ both as multiplication by $u \bmod 3$, so $\rho$ has image $\lbrace (1, 1), (-1, -1) \rbrace$ of order $2$: two classes, $E_1$ and $E_2$. In $C_3 \times C_3 = \mathbb{F}_3^2$ the automorphisms are the invertible $2 \times 2$ matrices over $\mathbb{F}_3$; they permute the four lines transitively, and those fixing the line $K$ spanned by $(1, 0)$ are the upper triangular ones, with diagonal entries $(a, d)$ acting on $K$ by $a$ and on the quotient by $d$. Every pair $(a, d)$ occurs, so $\rho$ is onto: one class. In all, three classes on two middle groups.
+*All extensions of $C_3$ by $C_3$.* A group of order $9$ is $C_9$ or $C_3 \times C_3$ ([[grp.pgroups.order-p-squared]]). Apply [[grp.extensions.count-classes-on-a-middle-group]], where $P = \operatorname{Aut}(C_3) \times \operatorname{Aut}(C_3)$ has order $4$. In $C_9$ the only subgroup of order $3$ is $K = \lbrace 0, 3, 6 \rbrace$, and $x \mapsto ux$ acts on $K$ and on $C_9 / K$ both as multiplication by $u \bmod 3$, so $\rho$ has image $\lbrace (1, 1), (-1, -1) \rbrace$ of order $2$: two classes, $E_1$ and $E_2$. In $C_3 \times C_3 = \mathbb{F}_3^2$ the automorphisms are the invertible $2 \times 2$ matrices over $\mathbb{F}_3$, acting on column vectors; they permute the four lines transitively, and those fixing the line $K$ spanned by $(1, 0)$ are the upper triangular ones, with diagonal entries $(a, d)$ acting on $K$ by $a$ and on the quotient by $d$. Every pair $(a, d)$ occurs, so $\rho$ is onto: one class. In all, three classes on two middle groups.
 
-<!-- unit: kind=example id=grp.extensions.eg-outer-action check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-outer-action check=attacked,script -->
 **Example (outer actions that tell extensions apart).**
 
-*Non-abelian kernel: $A_4$ by $C_2$.* Both $S_4$ and $A_4 \times C_2$ contain a normal subgroup isomorphic to $A_4$ with quotient $C_2$. In $A_4 \times C_2$ an element $(a, t)$ conjugates $A_4 \times \lbrace e \rbrace$ by the inner automorphism $c_a$, so the outer action is trivial. In $S_4$ take the lift $(1\,2)$ of the non-identity element of the quotient: it conjugates $(1\,2\,3)$ to $(2\,1\,3) = (1\,3\,2)$. In $A_4$ the $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$ are not conjugate, and an inner automorphism carries every conjugacy class onto itself ([[grp.homs.automorphisms-permute-classes]]), so $\kappa_{(1\,2)}$ is not inner. The outer action of $S_4$ is the non-trivial homomorphism $C_2 \to \operatorname{Out}(A_4)$, and by [[grp.extensions.outer-action]] part 5 no extension with middle group $S_4$ is equivalent to one with middle group $A_4 \times C_2$. (Here $\operatorname{Out}(A_4)$ has order $2$: $\operatorname{Aut}(A_4)$ has $24$ elements and $\operatorname{Inn}(A_4) \cong A_4 / Z(A_4) = A_4$ has $12$.)
+*Non-abelian kernel: $A_4$ by $C_2$.* Both $S_4$ and $A_4 \times C_2$ contain a normal subgroup isomorphic to $A_4$ with quotient $C_2$. In $A_4 \times C_2$ an element $(a, t)$ conjugates $A_4 \times \lbrace e \rbrace$ by the inner automorphism $c_a$, so the outer action is trivial. In $S_4$ take the lift $(1\,2)$ of the non-identity element of the quotient: it conjugates $(1\,2\,3)$ to $(2\,1\,3) = (1\,3\,2)$. In $A_4$ the $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$ are not conjugate, and an inner automorphism carries every conjugacy class onto itself ([[grp.homs.automorphisms-permute-classes]]), so $\kappa_{(1\,2)}$ is not inner. So the outer action of $S_4$ is a non-trivial homomorphism $C_2 \to \operatorname{Out}(A_4)$, while that of $A_4 \times C_2$ is trivial. (In fact $\operatorname{Out}(A_4)$ has order $2$: $\operatorname{Aut}(A_4)$ has $24$ elements ([[grp.zoo.a4-automorphisms]]) and $\operatorname{Inn}(A_4) \cong A_4 / Z(A_4) = A_4$ has $12$.) By [[grp.extensions.outer-action]] part 5 no extension with middle group $S_4$ is equivalent to one with middle group $A_4 \times C_2$. That conclusion is not new here: $S_4$ has an element of order $4$, and $A_4 \times C_2$ has none, since its elements have orders $1$, $2$, $3$ or $6$; so the middle groups are not isomorphic, and [[grp.extensions.equivalence-is-isomorphism]] already separates the two extensions. What this case shows is how an outer action is computed when the kernel is not abelian, so that only a class modulo $\operatorname{Inn}(N)$ is defined. In the next case the middle group and the image of the kernel are the same for two extensions, and only the action tells them apart.
 
-*Abelian kernel: $V_4$ in $D_4$.* Let $D_4 = \langle r, s \rangle$ with $r$ of order $4$, $s$ of order $2$ and $s r s^{-1} = r^{-1}$. The subgroup $K = \lbrace e, r^2, s, r^2 s \rbrace$ is a copy of $V_4$ of index $2$, hence normal. The lift $r$ of the generator of $D_4 / K$ fixes $r^2$ and swaps $s$ with $r s r^{-1} = r^2 s$. So in any extension with middle group $D_4$ and image $K$, the quotient $C_2$ acts on $V_4$ by fixing one non-identity element and swapping the other two; which element is fixed depends on $\iota$ (Exercise 5).
+*Abelian kernel: $V_4$ in $D_4$.* Let $D_4 = \langle r, s \rangle$ with $r$ of order $4$, $s$ of order $2$ and $s r s^{-1} = r^{-1}$. The subgroup $K = \lbrace e, r^2, s, r^2 s \rbrace$ is a copy of $V_4$ of index $2$, hence normal. The lift $r$ of the generator of $D_4 / K$ fixes $r^2$ and swaps $s$ with $r s r^{-1} = r^2 s$. So in any extension with middle group $D_4$ and image $K$, the quotient $C_2$ acts on $V_4$ by fixing one non-identity element and swapping the other two; which element is fixed depends on $\iota$ (Exercise 5). Two such extensions whose actions fix different elements of $V_4$ have the same middle group and the same image $K$, and by [[grp.extensions.outer-action]] part 5 they are not equivalent.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-kernel-and-quotient-determine-group check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-kernel-and-quotient-determine-group check=attacked,script -->
 **False: "a normal subgroup and its quotient determine the group": if $N \trianglelefteq G$ and $N' \trianglelefteq G'$ with $N \cong N'$ and $G/N \cong G'/N'$, then $G \cong G'$.**
 
 *Why it is tempting.* The order $|G| = |N|\,|G/N|$ is determined, and in the first examples met (direct products) $G$ is literally built from the two pieces.
@@ -323,7 +333,7 @@ Both $\pi_1$ and $\pi_2$ are surjective with kernel $\lbrace 0, 3, 6 \rbrace = \
 
 *Where the argument fails.* The multiplication of $G$ is not determined by those of $N$ and $Q$. Two more pieces of data are needed: how the quotient acts on $N$ by conjugation (different for $C_6$ and $S_3$), and in which element of $N$ products of lifts land (the square of a lift, different for $C_4$ and $V_4$).
 
-<!-- unit: kind=false-statement id=grp.extensions.false-isomorphic-middle-groups-equivalent check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-isomorphic-middle-groups-equivalent check=attacked,script -->
 **False: "two extensions of $N$ by $Q$ with isomorphic middle groups are equivalent."**
 
 *Why it is tempting.* In [[grp.extensions.eg-extensions-of-c2-by-c2]], and for all extensions of order less than $8$ (below), the middle group is the only thing that differs between classes.
@@ -332,11 +342,16 @@ Both $\pi_1$ and $\pi_2$ are surjective with kernel $\lbrace 0, 3, 6 \rbrace = \
 
 *Witness of least order.* $N = V_4 = \lbrace e, a, b, c \rbrace$, $Q = C_2$, middle group $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ with $x$ of order $4$ and $y$ of order $2$. The elements of order at most $2$ form $K = \lbrace e, x^2, y, x^2 y \rbrace \cong V_4$, of index $2$, and every element outside $K$ has square $x^2$. For an extension $E = (C_4 \times C_2, \iota, \pi)$ with $\iota(V_4) = K$, let $\sigma(E) \in V_4$ be the element with $\iota(\sigma(E)) = t^2$ for a lift $t$ of the generator of $Q$. It does not depend on $t$, since $(t\, \iota(m))^2 = t^2 \iota(m)^2 = t^2$ in an abelian group whose subgroup $\iota(V_4)$ has exponent $2$, and it is unchanged by equivalence by the argument of [[grp.extensions.eg-extensions-of-c2-by-c2]]. Choosing $\iota$ to send $a$, $b$ or $c$ to $x^2$ gives three extensions with $\sigma = a, b, c$: three pairwise inequivalent extensions on one middle group. All three have trivial action, since $C_4 \times C_2$ is abelian; with the trivial action there are four classes in all, these three and one on $V_4 \times C_2$ ([[x.grp.extensions.extension-problem.13]] finds every class).
 
-*Why order $8$ is least.* If $N$ or $Q$ is trivial there is one class: $\pi$ or $\iota$ is an isomorphism, and $\pi'^{-1}\pi$ or $\iota'\iota^{-1}$ is an equivalence. Otherwise $|N|\,|Q| \le 7$ forces $(|N|, |Q|)$ to be $(2, 2)$, $(2, 3)$ or $(3, 2)$, and all groups involved are cyclic or $S_3$ ([[grp.classification.order-up-to-7]]). For $(2, 2)$ see [[grp.extensions.eg-extensions-of-c2-by-c2]]. For the other two use [[grp.extensions.count-classes-on-a-middle-group]]: $P = \operatorname{Aut}(C_2) \times \operatorname{Aut}(C_3)$ or $\operatorname{Aut}(C_3) \times \operatorname{Aut}(C_2)$ has order $2$, its non-identity element being inversion on $C_3$, and in each middle group of order $6$ the subgroup $K$ is the only subgroup of its order. In $C_6$ the inversion $x \mapsto -x$ inverts both $K$ and $C_6 / K$; in $S_3$ conjugation by a transposition inverts $A_3$. Either way $\rho$ is onto, and each middle group carries one class. With $N$ and $Q$ of prime order, the least witness is the one of order $9$ above, since $8$ is not a product of two primes.
+*Why order $8$ is least.* If $N$ or $Q$ is trivial there is one class: $\pi$ or $\iota$ is an isomorphism, and $\pi'^{-1}\pi$ or $\iota'\iota^{-1}$ is an equivalence. Otherwise $|N|\,|Q| \le 7$ forces $(|N|, |Q|)$ to be $(2, 2)$, $(2, 3)$ or $(3, 2)$, and all groups involved are cyclic or $S_3$ ([[grp.classification.order-up-to-7]]). For $(2, 2)$ see [[grp.extensions.eg-extensions-of-c2-by-c2]]. For the other two use [[grp.extensions.count-classes-on-a-middle-group]], where $P = \operatorname{Aut}(C_2) \times \operatorname{Aut}(C_3)$ or $\operatorname{Aut}(C_3) \times \operatorname{Aut}(C_2)$ has order $2$, its non-identity element being inversion on the factor $C_3$. Write $C_6 = \mathbb{Z}/6$.
+
+- For $(|N|, |Q|) = (2, 3)$ the only middle group is $C_6$: $S_3$ has no normal subgroup of order $2$, since its three subgroups of order $2$ are conjugate to one another. In $C_6$ the subgroup $K = \lbrace 0, 3 \rbrace$ is the only one of order $2$, and the inversion $x \mapsto -x$ of $C_6$ fixes $K$ pointwise and inverts $C_6 / K \cong C_3$. So $\rho$ is onto.
+- For $(|N|, |Q|) = (3, 2)$ the middle groups are $C_6$ and $S_3$, and in each the subgroup $K$ of order $3$ is the only one of its order: $\lbrace 0, 2, 4 \rbrace$ in $C_6$ and $A_3$ in $S_3$. In $C_6$ the inversion inverts $K$ and induces the identity on $C_6 / K \cong C_2$; in $S_3$ conjugation by a transposition inverts $A_3$ and induces the identity on $S_3 / A_3 \cong C_2$. So $\rho$ is onto.
+
+So each middle group of order $6$ carries one class. With $N$ and $Q$ of prime order, the least witness is the one of order $9$ above, since $8$ is not a product of two primes.
 
 *Where the argument fails.* An isomorphism of middle groups need not be the identity on $N$ and on $Q$. In both witnesses one extension is a twist of the other ([[grp.extensions.twisted-classes]]): by inversion of $Q$ on $C_9$, by an automorphism of $V_4$ moving $a$ to $b$ on $C_4 \times C_2$. On a fixed middle group $G$ and image $K$, a witness appears exactly when $\rho$ in [[grp.extensions.count-classes-on-a-middle-group]] is not onto; in $C_4 \times C_2$ every automorphism fixes $x^2$, the only non-identity square, so the image of $\rho$ in $\operatorname{Aut}(K) \cong S_3$ has order at most $2$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-isomorphic-kernels-isomorphic-quotients check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-isomorphic-kernels-isomorphic-quotients check=attacked,script -->
 **False: "if $N$ and $M$ are isomorphic normal subgroups of $G$, then $G/N \cong G/M$."**
 
 *Why it is tempting.* $G/N$ and $G/M$ have the same order, and in a cyclic group the statement holds because there is only one subgroup of each order.
@@ -349,16 +364,16 @@ The same witness appears as [[grp.homs.false-iso-subgroups-iso-quotients]] and [
 
 *Where the argument fails.* The isomorphism type of $N$ does not say how $N$ sits in $G$: here $N$ is the set of doubles $2g$, and $M$ is not contained in it. An automorphism of $G$ carrying $N$ to $M$ would give $G/N \cong G/M$, and there is none.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-five-lemma-kernel-into-kernel check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-five-lemma-kernel-into-kernel check=attacked,script -->
 **False: "a homomorphism of middle groups carrying $\iota(N)$ into $\iota'(N)$ and inducing the identity on $Q$ is an isomorphism."** (The hypothesis $\theta \circ \iota = \iota'$ of [[grp.extensions.equivalence-is-isomorphism]], weakened.)
 
 *Why it is tempting.* A homomorphism with $\pi' \circ \theta = \pi$ automatically carries $\ker \pi$ into $\ker \pi'$, so the weakened hypothesis looks like the natural one.
 
 *Witness.* $V_4 = \lbrace e, n, t, tn \rbrace$, with $\iota$ sending the generator of $C_2$ to $n$ and $\pi \colon V_4 \to C_2$ the surjection with kernel $\lbrace e, n \rbrace$. Let $\theta \colon V_4 \to V_4$ send $e, n \mapsto e$ and $t, tn \mapsto t$: the projection of $\langle n \rangle \times \langle t \rangle$ onto its second factor, a homomorphism. Then $\theta(\iota(C_2)) = \lbrace e \rbrace \subseteq \iota(C_2)$ and $\pi \theta = \pi$, and $\theta$ is not injective.
 
-*Where the argument fails.* In Proof A, $\theta(\iota(n)) = e$ no longer says $\iota'(n) = e$, so $n = e$ cannot be concluded. The true statement keeps an isomorphism on the kernel: if $\theta \circ \iota = \iota' \circ \alpha$ and $\pi' \circ \theta = \beta \circ \pi$ with $\alpha$ and $\beta$ automorphisms, then $\theta$ is an isomorphism, by Part 2 of [[grp.extensions.twisted-classes]].
+*Where the argument fails.* In Proof A, $\theta(\iota(n)) = e$ no longer says $\iota'(n) = e$, so $n = e$ cannot be concluded. The true statement keeps an isomorphism on the kernel: if $\theta \circ \iota = \iota' \circ \alpha$ and $\pi' \circ \theta = \beta \circ \pi$ with $\alpha$ and $\beta$ automorphisms, then $\theta \circ (\iota \circ \alpha^{-1}) = \iota'$ and $\pi' \circ \theta = \beta \circ \pi$, so $\theta$ is a morphism from the twist $E^{(\alpha, \beta)} = (G, \iota \circ \alpha^{-1}, \beta \circ \pi)$, an extension by part 1 of [[grp.extensions.twisted-classes]], to $E' = (G', \iota', \pi')$, and hence an isomorphism by [[grp.extensions.equivalence-is-isomorphism]].
 
-<!-- unit: kind=false-statement id=grp.extensions.false-five-lemma-without-quotient check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-five-lemma-without-quotient check=attacked,script -->
 **False: "a homomorphism of middle groups that is the identity on $N$ is an isomorphism," even for finite groups of the same order.** (The hypothesis $\pi' \circ \theta = \pi$, dropped.)
 
 *Why it is tempting.* Proof B suggests that only injectivity matters, and the identity on $N$ looks like enough to give it.
@@ -367,7 +382,7 @@ The same witness appears as [[grp.homs.false-iso-subgroups-iso-quotients]] and [
 
 *Where the argument fails.* The first step of the injectivity chase, $\pi(g) = \pi'(\theta(g))$, is no longer available: $t$ lies in the kernel of $\theta$ but not in $\iota(N)$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-lifts-give-an-action check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-lifts-give-an-action check=attacked,script -->
 **False: "for any choice of lifts $s(q)$ with $\pi(s(q)) = q$ and $s(e) = e$, the map $q \mapsto \kappa_{s(q)}$ is a homomorphism $Q \to \operatorname{Aut}(N)$."**
 
 *Why it is tempting.* It is true when $N$ is abelian ([[grp.extensions.outer-action]] part 4), and $q \mapsto \kappa_{s(q)} \operatorname{Inn}(N)$ is always a homomorphism into $\operatorname{Out}(N)$.
@@ -378,7 +393,7 @@ The same witness appears as [[grp.homs.false-iso-subgroups-iso-quotients]] and [
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In each case $N$ is a normal subgroup of index $2$ in $G$. Find the automorphism of $N$ by which the non-identity element of $G/N$ acts in the extension $N \to G \to G/N$.
 
 (a) $G = D_4 = \langle r, s \rangle$ with $r$ of order $4$, $s$ of order $2$, $s r s^{-1} = r^{-1}$, and $N = \langle r \rangle$.
@@ -408,7 +423,7 @@ The extensions in (a) and (b) have the same kernel, the same quotient and the sa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.02 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.02 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 2.** Supply the missing step in this argument, about an extension $(G, \iota, \pi)$ of $N$ by $Q$ and the automorphisms $\kappa_g$ defined by $\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1}$.
 
 > Let $g, h \in G$ with $\pi(g) = \pi(h)$. Then $\pi(g^{-1} h) = e$, so $g^{-1} h \in \iota(N)$; write $h = g\, \iota(m)$ with $m \in N$. For every $n \in N$,
@@ -430,7 +445,7 @@ The first equality uses that $\iota$ is a homomorphism, so $\iota(m)\iota(n)\iot
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** For each group $G$ of order $8$, list the pairs $(N, G/N)$, up to isomorphism of each entry, where $N$ runs over the normal subgroups of $G$ other than $\lbrace e \rbrace$ and $G$.
 
 <details>
@@ -462,7 +477,7 @@ Read by columns: the pair $(C_2, V_4)$ occurs in four of the five groups and $(C
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $E = (\mathbb{Z}/9, \iota, \pi)$ with $\iota(n) = 3n$ from $\mathbb{Z}/3$ and $\pi(x) = x \bmod 3$. List the self-equivalences of $E$. How many homomorphisms are there from $\mathbb{Z}/3$ to $\mathbb{Z}/3$?
 
 <details>
@@ -480,7 +495,7 @@ The two counts agree. That is no accident: for an abelian kernel the self-equiva
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** True or false: if $E = (G, \iota, \pi)$ and $E' = (G', \iota', \pi')$ are extensions of an abelian group $N$ by $Q$, and some isomorphism $\theta \colon G \to G'$ carries $\iota(N)$ onto $\iota'(N)$, then $Q$ acts on $N$ in the same way in $E$ and in $E'$.
 
 <details>
@@ -500,7 +515,7 @@ What is true is part 3 of [[grp.extensions.twisted-classes]]: $E'$ is the twist 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find a group $G$ with a normal subgroup $N$ such that $N$ and $G/N$ are both nilpotent and $G$ is not. What is the least possible order of such a $G$?
 
 <details>
@@ -520,7 +535,7 @@ The contrast is with solvability, which passes from $N$ and $G/N$ to $G$ ([[grp.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** Let $\theta \colon G \to G'$ be a homomorphism with $\theta \circ \iota = \iota'$ and $\pi' \circ \theta = \pi$, where $(G, \iota, \pi)$ and $(G', \iota', \pi')$ are extensions of $N$ by $Q$; the groups may be infinite. The lines below, put in order, prove that $\theta$ is injective and then that it is surjective. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Then $\iota'(n) = \theta(\iota(n)) = \theta(g) = e$; as $\iota'$ is injective, $n = e$, so $g = e$ and $\theta$ is injective.
@@ -544,11 +559,11 @@ Line D is false in general (the middle group of an extension need not be abelian
 
 **Techniques.** None from the registry. The proof is an element chase through the two kernels and the two images.
 
-**Where else.** The same chase proves that a homomorphism inducing isomorphisms on a normal subgroup and on the quotient is an isomorphism, in the form used by [[grp.extensions.twisted-classes]]; the kernel half is the argument of [[grp.homs.first-isomorphism]] that a map with trivial kernel is injective.
+**Where else.** The same chase proves that a homomorphism inducing isomorphisms on a normal subgroup and on the quotient is an isomorphism, in the form used by [[grp.extensions.twisted-classes]]; the kernel half is the argument of [[grp.homs.injective-iff-trivial-kernel]] that a map with trivial kernel is injective.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.08 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.08 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 8.** The argument below claims to show that if $\iota(N)$ lies in the centre of $G$, then the extension $(G, \iota, \pi)$ of $N$ by $Q$ has middle group isomorphic to $N \times Q$. Exactly one step is wrong. Which, and why?
 
 > (1) For each $q \in Q$ choose $s(q) \in G$ with $\pi(s(q)) = q$, taking $s(e) = e$; this is possible because $\pi$ is surjective.
@@ -574,7 +589,7 @@ Every other step is correct: (1) to (4) show that $\Phi$ is a bijection for any 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.09 form=compute marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $n \ge 1$. Let $E = (\mathbb{Z}, \iota, \pi)$ with $\iota(m) = nm$ and $\pi(x) = x \bmod n$, an extension of $\mathbb{Z}$ by $\mathbb{Z}/n$, and let $E' = (\mathbb{Z}, \iota, -\pi)$. For which $n$ are $E$ and $E'$ equivalent?
 
 <details>
@@ -592,7 +607,7 @@ For $n \ge 3$ this is an infinite witness to [[grp.extensions.false-isomorphic-m
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find a group $N$, all of whose automorphisms are inner, and an extension of $N$ by $C_2$ whose middle group is not isomorphic to $N \times C_2$. Can $N$ be trivial?
 
 <details>
@@ -610,7 +625,7 @@ $C_2$ has non-trivial centre, and that is essential: when $Z(N)$ is trivial and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $(G, \iota, \pi)$ be an extension of a finite group $N$ by a finite group $Q$. Prove that the composition factors of $G$, counted with multiplicity and up to isomorphism, are those of $N$ together with those of $Q$.
 
 <details>
@@ -632,7 +647,7 @@ In particular the composition length of $G$ is the sum of those of $N$ and $Q$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.12 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.12 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 12.** True or false: any two extensions of $C_2$ by $C_4$ whose middle groups are isomorphic are equivalent.
 
 <details>
@@ -650,7 +665,7 @@ In particular the composition length of $G$ is the sum of those of $N$ and $Q$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.13 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.13 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 13.** Find all extensions of $V_4$ by $C_2$ up to equivalence, and the middle group of each.
 
 <details>
@@ -676,7 +691,7 @@ The same seven classes come out of the factor sets of [[grp.extensions.factor-se
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.14 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.14 form=explore marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $p$ be a prime.
 
 (a) For $p = 2, 3, 5$, find the number of equivalence classes of extensions of $C_p$ by $C_p$, and the number of their middle groups up to isomorphism.
@@ -704,7 +719,7 @@ The rows for $p = 2$ and $p = 3$ are [[grp.extensions.eg-extensions-of-c2-by-c2]
 
 On $C_{p^2} = \mathbb{Z}/p^2$ the only subgroup of order $p$ is $K = p\mathbb{Z}/p^2$. The automorphisms are $x \mapsto ux$ with $u$ prime to $p$ ([[grp.homs.aut-of-cyclic]]). Such a map sends $pk$ to $u \cdot pk$, so it acts on $K \cong \mathbb{Z}/p$ as multiplication by $u \bmod p$, and on $C_{p^2}/K \cong \mathbb{Z}/p$ also as multiplication by $u \bmod p$. So $\rho(u) = (u \bmod p,\ u \bmod p)$, and the image is the diagonal, of order $p - 1$. That gives $(p-1)^2/(p-1) = p - 1$ classes.
 
-On $C_p \times C_p = \mathbb{F}_p^2$ the automorphisms are the invertible matrices, and they permute the $p + 1$ lines transitively, so take $K$ spanned by $(1, 0)$. The matrices fixing $K$ are those with rows $(a, b)$ and $(0, d)$, $ad \ne 0$; such a matrix acts on $K$ by $a$ and on the quotient by $d$. Every pair $(a, d)$ occurs, so $\rho$ is onto: one class. In all, $p$ classes on two middle groups.
+On $C_p \times C_p = \mathbb{F}_p^2$ the automorphisms are the invertible matrices, acting on column vectors, and they permute the $p + 1$ lines transitively, so take $K$ spanned by $(1, 0)$. The matrices fixing $K$ are those with rows $(a, b)$ and $(0, d)$, $ad \ne 0$; such a matrix acts on $K$ by $a$ and on the quotient by $d$. Every pair $(a, d)$ occurs, so $\rho$ is onto: one class. In all, $p$ classes on two middle groups.
 
 A second proof, without the count: $G$ is abelian, and for a lift $t$ of a fixed generator of $Q$, the element $c = \iota^{-1}(t^p)$ of $N$ does not depend on $t$ (another lift is $t\, \iota(m)$, and $(t\iota(m))^p = t^p \iota(m)^p = t^p$) and is unchanged by equivalence. Each value of $c$ occurs: $c = e$ on $C_p \times C_p$, and $c \ne e$ on $\mathbb{Z}/p^2$ with $\iota(k) = pk$ and $\pi(x) = c^{-1} x \bmod p$, writing $N = \mathbb{Z}/p$ additively, where $t = c$ is a lift of $1$ with $pt = \iota(c)$. Two extensions with the same $c$ are equivalent by $\iota(n) t^k \mapsto \iota'(n) t'^k$, as in the case $p = 2$. So the classes correspond to the $p$ elements of $N$.
 
@@ -718,7 +733,7 @@ A reader might go on to ask the same for kernel $C_p$ and quotient $C_q$ with $p
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $(G, \iota, \pi)$ be an extension of an abelian group $N$, written additively, by $Q$, and let $Q$ act on $N$ as in the extension: $\iota(x \cdot a) = g\, \iota(a)\, g^{-1}$ for any $g$ with $\pi(g) = x$. Let $D$ be the set of functions $d \colon Q \to N$ with $d(xy) = d(x) + x \cdot d(y)$ for all $x, y \in Q$. Prove that $D$ is a group under pointwise addition, and that the self-equivalences of the extension form a group isomorphic to $D$.
 
 <details>
@@ -756,7 +771,7 @@ In particular the self-equivalences commute with one another, even when $G$ is n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $N$ be a group with trivial centre, all of whose automorphisms are inner. Prove that every extension $(G, \iota, \pi)$ of $N$ by any group $Q$ is equivalent to the extension $(N \times Q,\ n \mapsto (n, e),\ (n, q) \mapsto q)$.
 
 <details>
@@ -788,7 +803,7 @@ Examples of such $N$: $S_3$ ([[grp.homs.aut-of-s3]]), and $S_n$ for $n \ge 3$, $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.17 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.extension-problem.17 form=prove marking=judged level=4 check=attacked -->
 **Exercise 17.** Let $N$ be a group with trivial centre and $Q$ any group. Prove that sending an extension to its outer action is a bijection from the equivalence classes of extensions of $N$ by $Q$ to the homomorphisms $Q \to \operatorname{Out}(N)$.
 
 <details>
@@ -826,7 +841,7 @@ Exercise 16 is the case $\operatorname{Out}(N) = 1$: only the trivial homomorphi
 
 **[[tech.distinguish-by-an-invariant]]: compute something every equivalence preserves.** The action, the outer action and the square of a lift ($\sigma$) separate classes in [[grp.extensions.eg-extensions-of-c2-by-c2]], [[grp.extensions.eg-outer-action]], [[grp.extensions.false-isomorphic-middle-groups-equivalent]] and Exercises 13 and 14. Where else: [[grp.classification.order-8]]; [[grp.extensions.false-pairing-determines-class]].
 
-**[[tech.search-the-small-groups-first]] and [[tech.look-at-the-smallest-case]]: test on the small groups, and settle the smallest case fully.** Every false statement here has its least witness found among $C_4$, $V_4$, $S_3$, $C_4 \times C_2$ and $D_4$; Exercises 5, 6 and 10 ask for such witnesses, and Exercise 14 starts from $p = 2$. Where else: [[grp.zoo.counterexamples]]; [[grp.pgroups.order-p-squared]].
+**[[tech.search-the-small-groups-first]] and [[tech.look-at-the-smallest-case]]: test on the small groups, and settle the smallest case fully.** The witnesses of the false statements here are all small groups: $C_4$ and $V_4$, of order $4$, the least possible; $C_4 \times C_2$, of order $8$, the least possible for both statements it refutes; $V_4$ again for the two weakened five lemmas; and $S_3 \times C_2$ for lifts that fail to give an action. Exercises 5, 6 and 10 ask for such witnesses ($D_4$, $S_3$ and $C_2$ inside $C_4$; in Exercise 6 the order $6$ is shown to be least), and Exercise 14 starts from $p = 2$. Where else: [[grp.zoo.counterexamples]]; [[grp.pgroups.order-p-squared]].
 
 **[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** The two false versions of the five lemma, [[grp.extensions.false-five-lemma-kernel-into-kernel]] and [[grp.extensions.false-five-lemma-without-quotient]], drop one condition each. Where else: [[grp.cosets.lagrange]]; [[grp.zoo.counterexamples]].
 
@@ -855,10 +870,22 @@ Exercise 16 is the case $\operatorname{Out}(N) = 1$: only the trivial homomorphi
 
 ## Check record
 
-Written on 5 December 2026. The lesson has not yet been attacked: no second agent has read it, and no unit is marked `attacked`.
+Written on 5 December 2026, and attacked once the same day. Every unit is marked `attacked`.
 
-**Script.** `checks/extension_problem.py` builds every group as a multiplication table and computes extensions without using any theorem of the lesson: for groups $N$, $Q$ and each group $G$ of order $|N|\,|Q|$ from the known lists of small groups (orders up to $9$, and $25$, $12$ where needed), it enumerates all pairs $(\iota, \pi)$ and finds the equivalence classes as orbits of $\operatorname{Aut}(G)$. It asserts every concrete claim of the pair; of [[grp.extensions.eg-extensions-of-c2-by-c2]], [[grp.extensions.eg-c9-two-ways]] and [[grp.extensions.eg-outer-action]]; of all six false statements, including each "least order" claim, checked by brute force over the groups of smaller order; and the answers of Exercises 1, 3, 4, 5, 6, 9, 10, 12 and 13. These units are marked `script`.
+**Attack, round 1 (5 December 2026).** A second agent, given only the text, re-derived every proof and exercise solution by hand and recomputed by its own brute-force scripts the classes of extensions for kernel and quotient $C_2$ and $C_2$, $C_3$ and $C_3$, $C_2$ and $C_3$, $C_3$ and $C_2$, $V_4$ and $C_2$, $C_2$ and $C_4$, $C_5$ and $C_5$, $C_2$ and $V_4$, $C_4$ and $C_2$, the table of Exercise 3, $|\operatorname{Aut}(A_4)| = 24$ and the non-conjugacy of $(1\,2\,3)$ and $(1\,3\,2)$ in $A_4$, all in agreement with the text. It found no step of any proof or solution wrong. It raised nine objections, all fixed:
 
-It also checks instances only, which do not earn the mark: the short five lemma for every morphism between extensions of order $4$, $8$ and $9$; the count of [[grp.extensions.count-classes-on-a-middle-group]] for every normal subgroup of every group in eight cases (kernel and quotient $C_2$ and $C_2$, $C_2$ and $C_3$, $C_3$ and $C_2$, $C_3$ and $C_3$, $V_4$ and $C_2$, $C_4$ and $C_2$, $C_2$ and $V_4$, $C_2$ and $C_4$); the twist and the change of action in [[grp.extensions.twisted-classes]] on $D_4$; the table of Exercise 14 for $p = 2, 3, 5$, its invariant $c$ and its counts of self-equivalences; Exercise 15 for seventeen extensions on six middle groups; Exercises 16 and 17 for $N = S_3$, $Q = C_2$. The count for Exercise 13 is also checked a second way, by normalised factor sets for each action of $C_2$ on $V_4$.
+1. Techniques in this lesson (not a unit), the paragraph on searching the small groups; error. "Every false statement here has its least witness found among $C_4$, $V_4$, $S_3$, $C_4 \times C_2$ and $D_4$" was false: the witness for lifts that fail to give an action is $S_3 \times C_2$, the two weakened five lemmas have witnesses of order $2$ once $N$ or $Q$ may be trivial, and $D_4$ witnesses no false statement. Answer: fixed: the paragraph now names the witness of each false statement and claims leastness only where a unit proves it (order $4$, order $8$ twice, and order $6$ in Exercise 6).
+2. Front matter `assumes`; gap. Solutions used the groups of order $8$, nilpotency, the internal direct product and the automorphisms of $S_3$ without listing them, and the example on $A_4$ stated $|\operatorname{Aut}(A_4)| = 24$ without a source. Answer: fixed: [[grp.classification.order-8]], [[grp.nilpotent.nilpotent-group]], [[grp.products.internal-direct-product]], [[grp.homs.aut-of-s3]] and [[grp.zoo.a4-automorphisms]] are added to `assumes` with reasons, and the example cites the last. [[grp.homs.correspondence]] is not added: Exercise 11 proves by hand the part of it that it uses, and cites it only as a cross-reference.
+3. grp.extensions.eg-outer-action; unclear. The conclusion for $A_4$ by $C_2$ followed already from the short five lemma, since $S_4$ and $A_4 \times C_2$ are not isomorphic. Answer: fixed, but not as the attacker proposed: "no isomorphism of pairs exists" is equally empty when the middle groups differ. The example now says that the middle groups already differ, with the reason (orders of elements), that the $A_4$ case shows how an outer action is computed for a non-abelian kernel, and that the $D_4$ case is the one where middle group and image are the same and only the action separates the extensions; it says so in the $D_4$ paragraph. The script asserts the orders of elements.
+4. grp.extensions.false-isomorphic-middle-groups-equivalent ("Why order 8 is least"); unclear. The cases $(|N|, |Q|) = (2, 3)$ and $(3, 2)$ were merged, and "in each middle group of order $6$ the subgroup $K$ is the only subgroup of its order" read wrongly for $S_3$ with $K$ of order $2$. Answer: fixed: the two cases are separate; for $(2, 3)$ the text says that $S_3$ is not a middle group, because its subgroups of order $2$ are conjugate. The script asserts the new claims.
+5. grp.extensions.false-five-lemma-kernel-into-kernel; nit. The true statement was credited to Part 2 of [[grp.extensions.twisted-classes]], which only asserts that some isomorphism exists. Answer: fixed: $\theta$ is shown to be a morphism from the twist $E^{(\alpha,\beta)}$ to $E'$, hence an isomorphism by the short five lemma.
+6. grp.extensions.equivalence-is-isomorphism.proof-injective-and-equal-orders (the comparison paragraph); nit. The same steps prove the short five lemma for modules, not the five lemma. Answer: fixed.
+7. x.grp.extensions.extension-problem.07 (Where else); nit. The kernel argument was credited to [[grp.homs.first-isomorphism]] instead of [[grp.homs.injective-iff-trivial-kernel]]. Answer: fixed.
+8. x.grp.extensions.extension-problem.09 and the Check record; unclear. The exercise answers a question about every $n \ge 1$, which a script can check only for finitely many $n$, so the `script` mark claimed too much. Answer: fixed: the unit is no longer marked `script`, and the script's check of it, for $n \le 60$, is listed below among the instances.
+9. grp.extensions.eg-c9-two-ways and x.grp.extensions.extension-problem.14 (b); nit. "Upper triangular" holds only for matrices acting on column vectors, and the convention was not stated. Answer: fixed: both units now say "acting on column vectors".
 
-**Not checked by any script.** All proofs; the fill-step, order-lines and find-flaw exercises (2, 7, 8); the general statements of Exercises 11, 14, 15, 16 and 17. The lists of groups of small order are taken from [[grp.classification.order-up-to-7]], [[grp.classification.order-8]] and [[grp.pgroups.order-p-squared]], and the script asserts only that the groups in each list are pairwise non-isomorphic.
+**Script.** `checks/extension_problem.py` builds every group as a multiplication table and computes extensions without using any theorem of the lesson: for groups $N$, $Q$ and each group $G$ of order $|N|\,|Q|$ from the known lists of small groups (orders up to $9$, and $25$, $12$ where needed), it enumerates all pairs $(\iota, \pi)$ and finds the equivalence classes as orbits of $\operatorname{Aut}(G)$. It asserts every concrete claim of the pair; of [[grp.extensions.eg-extensions-of-c2-by-c2]], [[grp.extensions.eg-c9-two-ways]] and [[grp.extensions.eg-outer-action]]; of all six false statements, including each "least order" claim, checked by brute force over the groups of smaller order; and the answers of Exercises 1, 3, 4, 5, 6, 10, 12 and 13. These units are marked `script`.
+
+It also checks instances only, which do not earn the mark: the short five lemma for every morphism between extensions of order $4$, $8$ and $9$; the count of [[grp.extensions.count-classes-on-a-middle-group]] for every normal subgroup of every group in eight cases (kernel and quotient $C_2$ and $C_2$, $C_2$ and $C_3$, $C_3$ and $C_2$, $C_3$ and $C_3$, $V_4$ and $C_2$, $C_4$ and $C_2$, $C_2$ and $V_4$, $C_2$ and $C_4$); the twist and the change of action in [[grp.extensions.twisted-classes]] on $D_4$; the answer of Exercise 9 for $n \le 60$; the table of Exercise 14 for $p = 2, 3, 5$, its invariant $c$ and its counts of self-equivalences; Exercise 15 for seventeen extensions on six middle groups; Exercises 16 and 17 for $N = S_3$, $Q = C_2$. The count for Exercise 13 is also checked a second way, by normalised factor sets for each action of $C_2$ on $V_4$.
+
+**Not checked by any script.** All proofs; the fill-step, order-lines and find-flaw exercises (2, 7, 8); the general statements of Exercises 9, 11, 14, 15, 16 and 17. The lists of groups of small order are taken from [[grp.classification.order-up-to-7]], [[grp.classification.order-8]] and [[grp.pgroups.order-p-squared]], and the script asserts only that the groups in each list are pairwise non-isomorphic.

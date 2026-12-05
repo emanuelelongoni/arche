@@ -308,6 +308,12 @@ for g in D6[0]:
     on_diagonals = tuple(g[i] % 3 for i in range(3))
     swaps_triangles = g[0] % 2
     f[g] = (on_diagonals, swaps_triangles)
+# every symmetry is i -> +-i + c (mod 6); it keeps diagonals and keeps or swaps the parity classes by c
+assert sorted(D6[0]) == sorted(tuple((sgn * i + c) % 6 for i in range(6)) for sgn in (1, -1) for c in range(6))
+for g in D6[0]:
+    c = g[0]
+    assert all((g[i + 3] - g[i]) % 6 == 3 for i in range(3))
+    assert all((g[i] - i - c) % 2 == 0 for i in range(6))  # parity moves by c
 assert all(len(set(d)) == 3 for d, _ in f.values())
 assert is_hom(D6, X, f)
 assert len(set(f.values())) == 12
@@ -377,7 +383,8 @@ for a in range(1, 13):  # (d): lcm(i, j) = 4 with i, j dividing 4 forces 4 in {i
     for b in range(1, 13):
         if lcm(a, b) == 4:
             assert 4 in (a, b)
-done("x.grp.products.direct-product.04")
+# (c) and (d) are general claims; the loop above is an instance check, so the unit is not marked script
+print("witnesses (a), (b); instances (d)", "x.grp.products.direct-product.04")
 
 # --- x.grp.products.direct-product.06 ---------------------------------------------------
 D4C2 = direct(D4, C2)

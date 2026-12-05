@@ -55,6 +55,19 @@ techniques:
     move: "Form the semidirect product of G by a group A of its automorphisms, so that g^-1 alpha(g) becomes a commutator and the commutator calculus applies to G and A together."
     instances: [x.grp.nilpotent.commutator-calculus.09, x.grp.nilpotent.commutator-calculus.18, grp.products.holomorph]
     near: [tech.build-a-semidirect-product]
+  - id: tech.first-term-of-a-series-outside
+    name: Take the first term of a central series that leaves a subgroup
+    move: Given a chain of subgroups that starts inside H and ends outside it (the upper or lower central
+      series, any central series), take the last term inside H; the next term commutes with everything modulo
+      a subgroup of H, so it normalises H, or meets it, or centralises it, as the problem needs.
+    instances:
+    - grp.nilpotent.normaliser-condition.proof-first-upper-term-outside-h
+    - grp.nilpotent.normaliser-condition.proof-last-lower-term-outside-h
+    - grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n
+    near:
+    - tech.choose-an-extremal-object
+    - tech.commute-down-a-normal-subgroup
+    - tech.induct-along-a-series
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
@@ -66,4 +79,29 @@ requests:
       lesson cannot refer by id to a unit of a sibling lesson that is still being written.
       Lessons here refer by id only to anchors, techniques and units already on disk, and name
       later units in prose. Consider letting the gate read a cluster's own plan.yaml.
+  - what: 'Blueprint corrections for the normaliser-condition entry of lessons/blueprint/grp.nilpotent.yaml.
+      (1) The technique ids tech.first-term-of-a-series-outside, tech.correspondence-theorem and tech.enlarge-a-maximal-object
+      exist nowhere; the lesson uses tech.choose-an-extremal-object and tech.lift-from-a-quotient instead,
+      and proposes the first one above. (2) grp.cosets.dedekind-law is listed in assumes but no proof or
+      solution needs it; it is dropped from the lesson''s assumes and is not cited in the lesson. tech.induct-on-nilpotency-class
+      (blueprint) is not used: Proof C is tagged in prose with tech.pass-to-quotient-by-centre, whose move
+      is the same. The new corollary grp.nilpotent.generators-modulo-derived overlaps the planned grp.nilpotent.cyclic-abelianisation
+      (mixed sheet), which is its case d = 1; Exercise 8(b) cites it. (3) The exercise theme "every non-normal
+      subgroup has at least p conjugates for some prime p dividing the index of its normaliser" is empty
+      as worded (any index > 1 has a prime divisor); the lesson keeps only its concrete part, the 2^(k-1)
+      conjugates of <s> in D_{2^k} (Exercise 14). (4) The planned proofs proof-first-upper-term-outside-h,
+      proof-last-lower-term-outside-h and proof-induct-through-the-centre are one idea (take the first term
+      of a central series outside H); the lesson says so, and points to grp.pgroups.normalisers-grow.proof-fixed-cosets
+      as the one genuinely different idea, for finite p-groups only.
+  
+      '
+  - what: 'New ids defined in the lesson that the blueprint did not plan: grp.nilpotent.generators-modulo-derived
+      (corollary, with proof proof-apply-to-the-generated-subgroup), grp.nilpotent.maximal-subgroups-normal.proof-normaliser-of-a-maximal-subgroup
+      and .proof-supplement-the-derived-subgroup (the blueprint planned no proof of this theorem), grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-lower-series,
+      grp.nilpotent.false-supplement-of-derived-without-nilpotent, grp.nilpotent.false-powers-without-subnormality,
+      grp.nilpotent.false-maximal-abelian-normal-self-centralising-in-any-group, and the example ids eg-normaliser-towers-in-d4,
+      eg-maximal-subgroups-of-order-eight, eg-maximal-abelian-normal-in-d4-and-q8, eg-maximal-abelian-normal-in-heisenberg,
+      eg-self-normalising-sylow-subgroups, eg-s4-maximal-subgroup-of-index-four, pair-d8-and-s3-normalisers.
+  
+      '
 notes: []

@@ -388,13 +388,13 @@ for H1, H2 in [(C4, C2), (C4, C4), (S3, C4), (D4, C2), (C6, S3)]:
 done("grp.homs.quotient-of-product", "(instances only)")
 
 # ---------------------------------------------------------------------------
-# grp.foundations.cyclic-classification.proof-kernel-of-the-power-map
+# grp.homs.eg-cyclic-groups-as-quotients-of-z (the kernel of k -> x^k is nZ, n the order of x)
 for G in [C6, C12, C8]:
     for x in G.elts:
         n = G.order(x)
         ker = [k for k in range(-3 * n, 3 * n + 1) if G.power(x, k % n if k >= 0 else (k % n)) == G.e]
         assert ker == [k for k in range(-3 * n, 3 * n + 1) if k % n == 0]   # the kernel of k -> x^k is nZ
-done("grp.foundations.cyclic-classification.proof-kernel-of-the-power-map", "(instances only)")
+done("grp.homs.eg-cyclic-groups-as-quotients-of-z", "(instances only)")
 
 # grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n: k -> h^k on Z is constant on the cosets of nZ
 # exactly when h^n = e, and the induced map on Z/nZ is then a homomorphism (instances)

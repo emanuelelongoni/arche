@@ -1,4 +1,4 @@
-"""Checks of the concrete claims in 02-plane-isometries.md.
+"""Checks of the concrete claims in 13-plane-isometries.md.
 
 Run from the cluster directory: python3 checks/plane_isometries.py
 Needs sympy. Everything is exact: symbolic angles, rational points, sqrt.
@@ -93,6 +93,9 @@ assert g(e1) - g(Z) == Matrix([-1, 0]) and g(e2) - g(Z) == Matrix([0, 1])
 assert Ref(pi / 2) == Matrix([[-1, 0], [0, 1]])
 assert apply((Ref(pi / 2), Matrix([2, 0])), X) == g(X)
 assert all(g(Matrix([1, y])) == Matrix([1, y]) for y in (y1, 0, 3))          # the mirror x = 1 is fixed
+# the centre is read off from the translation: (I - Rot(pi/2)) c = (1, 0) has the one solution c = (1/2, 1/2)
+assert (I2 - Rot(pi / 2)) * half == Matrix([1, 0]) and (I2 - Rot(pi / 2)).det() != 0
+assert Matrix([2, 0]) == 2 * Matrix([1, 0])                                     # twice the step from 0 to the mirror
 done("grp.linear.pair-quarter-turn-and-mirror-off-the-origin")
 
 # --- grp.linear.plane-isometry ---------------------------------------------------------
@@ -154,6 +157,17 @@ as_c = lambda v: sp.expand(v[0] + sp.I * v[1])
 assert is_zero(as_c(Rot(t) * Matrix([zx, zy])) - sp.exp(sp.I * t) * z)
 assert is_zero(as_c(Ref(p) * Matrix([zx, zy])) - sp.exp(2 * sp.I * p) * sp.conjugate(z))
 done("grp.linear.rotation-reflection-rules")
+
+# --- grp.linear.rotation-reflection-rules.proof-work-in-the-complex-numbers --------------
+a_, b_ = sp.symbols("a_ b_", real=True)
+E = lambda x: sp.exp(sp.I * x)
+assert is_zero(as_c(Rot(t) * Matrix([zx, zy])) - E(t) * z)                     # Rot(t) is z -> e^{it} z
+assert is_zero(as_c(Ref(p) * Matrix([zx, zy])) - E(2 * p) * sp.conjugate(z))    # Ref(p) is z -> e^{2ip} conj z
+assert sp.simplify(sp.conjugate(E(t)) - E(-t)) == 0
+assert is_zero(E(a_) * E(b_) * z - E(a_ + b_) * z)
+assert is_zero(E(2 * p) * sp.conjugate(E(2 * q) * sp.conjugate(z)) - E(2 * (p - q)) * z)
+assert is_zero(E(2 * p) * sp.conjugate(E(t) * E(2 * p) * sp.conjugate(z)) - E(-t) * z)
+done("grp.linear.rotation-reflection-rules.proof-work-in-the-complex-numbers")
 
 # --- grp.linear.euclidean-group-decomposition ---------------------------------------------
 F = (Matrix([[sp.Symbol("m11"), sp.Symbol("m12")], [sp.Symbol("m21"), sp.Symbol("m22")]]), Matrix([a1, a2]))
@@ -228,12 +242,21 @@ done("grp.linear.eg-symmetries-of-the-square-in-o2")
 # --- grp.linear.eg-glide-reflection ---------------------------------------------------------
 u = Matrix([cos(phi), sin(phi)])
 assert mat_eq(Ref(phi) * u, u) and mat_eq(Ref(phi) * v, -v)
-glide = comp(tr(lam * u), lin(Ref(phi)))
-assert iso_eq(comp(glide, glide), tr(2 * lam * u))
-# fixed points: with x = al u + be v, glide(x) - x = lam u - 2 be v
-al, be = sp.symbols("al be", real=True)
-xx = al * u + be * v
-assert mat_eq(apply(glide, xx) - xx, lam * u - 2 * be * v)
+beta, xi, eta = sp.symbols("beta xi eta", real=True)
+rho_l = comp(tr(beta * v), lin(Ref(phi)), tr(-beta * v))                          # reflection in the line through beta v
+assert iso_eq(rho_l, (Ref(phi), 2 * beta * v))                                   # = t_(2 beta v) Ref(phi)
+w = lam * u
+glide = comp(tr(w), rho_l)                                                       # g = t_w rho
+assert iso_eq(glide, (Ref(phi), lam * u + 2 * beta * v))                         # = t_(lam u + 2 beta v) Ref(phi)
+assert iso_eq(comp(rho_l, tr(w)), glide)                                         # rho t_w = t_w rho
+# conversely t_(lam u + mu v) Ref(phi) is the glide with axis through (mu/2) v
+assert iso_eq(comp(tr(w), comp(tr(mu / 2 * v), lin(Ref(phi)), tr(-mu / 2 * v))), (Ref(phi), lam * u + mu * v))
+xx = xi * u + eta * v
+assert mat_eq(apply(glide, xx), (xi + lam) * u + (2 * beta - eta) * v)
+assert mat_eq(apply(glide, xx) - xx, lam * u + 2 * (beta - eta) * v)
+on_l = xi * u + beta * v
+assert mat_eq(apply(glide, on_l), on_l + w)                                      # the axis slides along itself by w
+assert iso_eq(comp(glide, glide), tr(2 * w))                                     # g^2 = t_(2w)
 g0 = comp(tr([1, 0]), lin(Ref(0)))
 assert apply(g0, X) == Matrix([x1 + 1, -x2]) and comp(g0, g0) == tr([2, 0])
 assert sp.solve(list(apply(g0, X) - X), [x1, x2], dict=True) == []
@@ -316,6 +339,17 @@ assert mat_eq(Rot(alpha) * Rot(theta) * Rot(-alpha), Rot(theta))
 assert mat_eq(Ref(p) * Rot(theta) * Ref(p), Rot(-theta))
 assert mat_eq(Rot(alpha) * Ref(phi) * Rot(-alpha), Ref(phi + alpha))
 assert mat_eq(Ref(p) * Ref(phi) * Ref(p), Ref(2 * p - phi))
+# in D_4 the four reflections fall into the two classes {Ref(0), Ref(pi/2)} and {Ref(pi/4), Ref(3 pi/4)}
+d4 = [Rot(k * pi / 2) for k in range(4)] + [Ref(k * pi / 4) for k in range(4)]
+key8 = lambda M: tuple(M)
+cls = lambda M: frozenset(key8(h * M * h.inv()) for h in d4)
+assert cls(Ref(0)) == frozenset({key8(Ref(0)), key8(Ref(pi / 2))})
+assert cls(Ref(pi / 4)) == frozenset({key8(Ref(pi / 4)), key8(Ref(3 * pi / 4))})
+for k in range(4):
+    for j in range(8):
+        for ph in (0, pi / 4, pi / 2, 3 * pi / 4):
+            assert Rot(k * pi / 2) * Ref(ph) * Rot(-k * pi / 2) == Ref(ph + k * pi / 2)
+            assert Ref(j * pi / 4) * Ref(ph) * Ref(j * pi / 4) == Ref(j * pi / 2 - ph)
 done("x.grp.linear.plane-isometries.08")
 
 # --- x.grp.linear.plane-isometries.09 ------------------------------------------------------------
@@ -335,16 +369,33 @@ assert apply(h, X) == Matrix([-x2, 2 - x1])
 assert sp.solve(list(apply(h, X) - X), [x1, x2], dict=True) == []
 u34 = Matrix([cos(3 * pi / 4), sin(3 * pi / 4)])
 assert sp.simplify((Matrix([0, 2]).T * u34)[0] - sqrt(2)) == 0
+v34 = Matrix([-sin(3 * pi / 4), cos(3 * pi / 4)])
+assert sp.simplify(u34 - Matrix([-1, 1]) / sqrt(2)) == Z and sp.simplify(v34 - Matrix([-1, -1]) / sqrt(2)) == Z
+mu34 = sp.simplify((Matrix([0, 2]).T * v34)[0])
+assert mu34 == -sqrt(2)
+assert sp.simplify(sqrt(2) * u34 + mu34 * v34 - Matrix([0, 2])) == Z
+assert sp.simplify(mu34 / 2 * v34 - half) == Z and sp.simplify(sqrt(2) * u34 - Matrix([-1, 1])) == Z
+assert sum(half) == 1                                                           # (1/2, 1/2) lies on x1 + x2 = 1
 assert comp(h, h) == tr([-2, 2]) and sp.simplify(Matrix([-2, 2]) - 2 * sqrt(2) * u34) == Z
 # the axis x1 + x2 = 1 is carried to itself, each point moved by (-1, 1)
 on_axis = Matrix([x1, 1 - x1])
 assert sp.expand(apply(h, on_axis) - on_axis) == Matrix([-1, 1]) and sp.expand(sum(apply(h, on_axis)) - 1) == 0
+# "Where else": the reflection in the x1-axis and the rotation through theta about C = (c1, c2), in either
+# order, give t_a Ref(-+ theta/2) whose a has component 2 c2 sin(theta/2) along the mirror direction;
+# this is non-zero (a glide reflection) exactly when C is off the mirror and theta is not a multiple of 2 pi
+rot_C = comp(tr(C), lin(Rot(theta)), tr(-C))
+for sgn, gg in ((-1, comp(lin(Ref(0)), rot_C)), (1, comp(rot_C, lin(Ref(0))))):
+    assert mat_eq(gg[0], Ref(sgn * theta / 2))
+    u_s = Matrix([cos(sgn * theta / 2), sin(sgn * theta / 2)])
+    assert is_zero((gg[1].T * u_s)[0] - 2 * c2 * sin(theta / 2))
 done("x.grp.linear.plane-isometries.10")
 
 # --- x.grp.linear.plane-isometries.11 ------------------------------------------------------------
 r_half = (Ref(pi / 2), Matrix([1, 0]))                                         # reflection in x = 1/2
 assert apply(r_half, Matrix([Rational(1, 2), y1])) == Matrix([Rational(1, 2), y1])
 assert comp(r_half, lin(Ref(pi / 2))) == tr([1, 0])
+assert comp(lin(Ref(pi / 2)), r_half) == tr([-1, 0])                           # the other order
+assert 2 * Matrix([Rational(1, 2), 0]) == Matrix([1, 0])                       # twice the vector from m to l
 assert mat_eq(Ref(p) * Ref(q), Rot(2 * (p - q)))
 done("x.grp.linear.plane-isometries.11")
 
@@ -380,6 +431,8 @@ fixed = (I2 - Rot(theta)).inv() * A_vec
 assert mat_eq(apply(comp(tr(A_vec), lin(Rot(theta))), fixed), fixed)
 assert iso_eq(comp(tr(fixed), lin(Rot(theta)), tr(-fixed)), comp(tr(A_vec), lin(Rot(theta))))
 # t_a Ref(phi) with a = lam u + mu v: x = al u + be v is fixed exactly when lam = 0 and be = mu/2
+al, be = sp.symbols("al be", real=True)
+xx = al * u + be * v
 fr = comp(tr(lam * u + mu * v), lin(Ref(phi)))
 assert mat_eq(apply(fr, xx) - xx, lam * u + (mu - 2 * be) * v)
 assert mat_eq(fr[0], Ref(phi))
@@ -414,6 +467,14 @@ for n in range(1, 30):
     for _ in range(n):
         pw = comp(g0, pw)
     assert apply(pw, Z) != Z
+# only the even powers of a glide reflection are translations; the odd ones have linear part Ref(phi)
+assert iso_eq(comp(glide, glide, glide), (Ref(phi), 3 * lam * u + 2 * beta * v))
+# a rotation through 2 pi k / n about c has n-th power the identity (n = 5, k = 2)
+rc5 = comp(tr(C), lin(Rot(2 * pi * 2 / 5)), tr(-C))
+pw = (I2, Z)
+for _ in range(5):
+    pw = comp(rc5, pw)
+assert iso_eq(pw, (I2, Z))
 # two half-turns about 0 and about e_1 compose to a translation by 2 e_1
 assert comp(comp(tr(e1), lin(Rot(pi)), tr(-e1)), lin(Rot(pi))) == tr([2, 0])
 done("x.grp.linear.plane-isometries.16")

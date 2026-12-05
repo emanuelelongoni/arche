@@ -70,7 +70,7 @@ connections:
     reason: Proof A turns f(a)^n = e into the statement that the order of f(a) divides n by the criterion g^k = e iff the order of g divides k.
 checks:
   scripts: [checks/homomorphisms.py]
-  attack: {date: 2026-12-04, objections: 13, open: 0}
+  attack: {date: 2026-12-04, objections: 13, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the units changed in round 1"}
 ---
 
 # Homomorphisms, kernels and images

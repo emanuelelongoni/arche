@@ -17,7 +17,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 9. `09-lattice.md`: Lattices, as orders and as algebras, and complete lattices
 10. `10-closure-operator.md`: Intersection-closed families, closure operators and Galois connections
 11. `11-subgroup-lattice.md`: The lattice of subgroups and the lattice of normal subgroups
-12. `12-modular-lattice.md`: Modular and distributive lattices, Dedekind's law and the normal subgroups (hard) (not yet written)
+12. `12-modular-lattice.md`: Modular and distributive lattices, Dedekind's law and the normal subgroups (hard)
 13. `13-mixed-sheet.md`: Mixed sheet, sets, order and lattices at work in groups
 
 ## Status
@@ -35,7 +35,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 09-lattice.md | 16 | 21 | 0 | 0 | three rounds, all answered |
 | 10-closure-operator.md | 20 | 13 | 0 | 0 | two rounds, all answered |
 | 11-subgroup-lattice.md | 18 | 11 | 0 | 0 | two rounds, all answered |
-| 12-modular-lattice.md | not written | | | | |
+| 12-modular-lattice.md | 18 | 0 | 0 | 0 | written; first attack running |
 | 13-mixed-sheet.md | 21 | 6 | 0 | 0 | first attack answered; second attack running |
 
 ## Departures from the blueprint
@@ -51,3 +51,4 @@ This cluster is background for the rest of the group-theory library: every lesso
 - Lesson 10: generation from below is stated for finitary rules, with operations as a special case; the converse 'closed under unions of chains implies algebraic' and Exercise 15(c) for uncountable groups are stated as true and not proved (they need a transfinite argument). Annihilators and character groups are left to the abelian cluster, and HK as a join to lesson 11.
 - Lesson 11: the theorem on normal subgroups is stated for any set of endomorphisms, so it covers fully invariant subgroups too. The list of all finite groups with exactly 6 subgroups was dropped (its completeness was not verified); Exercise 15 does n <= 5. No general Goursat count for C_m x C_n; C_2 x C_4 and S_3 x C_2 are counted. Material already in lessons 05 and 09 is cited, not repeated; S_4 over V_4 replaces D_4 over its centre.
 - Lesson 13: themes already worked in earlier lessons were not repeated (five groups of order 8, subgroups against normal subgroups mod p, classes of subgroups of S_4, intersections of maximal subgroups, multisets as invariants, self-duality); the Galois connection of D_4 on the square, intervals and isomorphism theorems, and maximal subgroups by three routes were left out for length or overlap with lesson 12. The dihedral explore records that the conjecture 'D_n has more subgroups than elements only for even n' first fails at n = 315.
+- Lesson 12: the planned second proof on chain lengths (refine each chain by the other) is replaced by a proof that pushes a chain above the first cover, by cancellation, with a separate proof of d(x) + d(y) = d(x meet y) + d(x join y). The diamond-isomorphism example uses S_4 over V_4, since the D_4 case has only two-element intervals. Groups of order 16 and 27 and a standalone exercise on Dedekind's law (cosets cluster) were left out; 'Sub(D_n) is modular iff n is prime' and a level-4 exercise on complements in finite modular lattices were added.

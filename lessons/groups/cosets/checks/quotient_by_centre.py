@@ -214,6 +214,19 @@ def g64():
     return Grp([(u, w) for u in vecs for w in vecs], op, ((0, 0, 0), (0, 0, 0)), "G64")
 
 
+def assert_group(G):
+    """Closure, associativity on all triples, and two-sided inverses, by brute force."""
+    S = set(G.elts)
+    for a in G.elts:
+        assert G.op(a, G.e) == a == G.op(G.e, a)
+        assert G.op(a, G.inv(a)) == G.e == G.op(G.inv(a), a)
+        for b in G.elts:
+            ab = G.op(a, b)
+            assert ab in S
+            for c in G.elts:
+                assert G.op(ab, c) == G.op(a, G.op(b, c))
+
+
 def element_orders(G):
     return sorted(G.order(x) for x in G.elts)
 
@@ -286,7 +299,7 @@ for G in (D4, Q8, S3, U3, A4):
                     assert G.comm(x, G.pw(y, k)) == G.pw(c, k)
                 if G.op(c, x) == G.op(x, c):
                     assert G.comm(G.pw(x, k), y) == G.pw(c, k)
-# the S_3 instance in the text: x = (1 2), y = (1 2 3): [x, y] = (1 3 2)... computed below
+# the S_3 instance in the text: x = (1 2), y = (1 2 3), [x, y] = (1 2 3) = y
 x, y = P("(1 2)", 3), P("(1 2 3)", 3)
 c = S3.comm(x, y)
 assert c == P("(1 2 3)", 3)
@@ -372,6 +385,8 @@ assert is_d4_like(heisenberg(2))
 done("grp.cosets.eg-unitriangular (instances p = 2, 3, 5)")
 
 # --- grp.cosets.false-abelian-central-quotient ----------------------------------------------------------
+for G in (dic3(), g64()):
+    assert_group(G)
 smallgroups = [cyclic(n) for n in range(1, 8)] + [direct(cyclic(2), cyclic(2)), S3]
 assert sorted(len(G) for G in smallgroups) == [1, 2, 3, 4, 4, 5, 6, 6, 7]
 for G in smallgroups:
@@ -521,6 +536,7 @@ for G in small + [heisenberg(5), D5, D6]:
 assert heisenberg(3).fraction() == Fraction(11, 27) and heisenberg(5).fraction() == Fraction(29, 125)
 F21 = Grp([(a, b) for a in range(7) for b in range(3)],
           lambda x, y: ((x[0] + pow(2, x[1], 7) * y[0]) % 7, (x[1] + y[1]) % 3), (0, 0), "C7:C3")
+assert_group(F21)
 assert not F21.abelian() and len(F21.Z()) == 1
 assert F21.fraction() <= Fraction(11, 27) and len(F21.classes()) == 5
 assert F21.fraction() == Fraction(5, 21)
@@ -574,6 +590,9 @@ assert all(Q.order(frozenset(D8.op(mul(*([r8] * k), s8), z) for z in Z8)) == 2 f
 assert D8.comm(r8, s8) == mul(r8, r8) and mul(r8, r8) not in Z8
 G = g64()
 assert len(G) == 64
+for (u, w) in G.elts:                                       # the inverse formula (u, w + beta(u, u))
+    beta = (u[0] * u[1], u[0] * u[2], u[1] * u[2])
+    assert G.inv((u, w)) == (u, tuple((a + b) % 2 for a, b in zip(w, beta)))
 ZG = G.Z()
 assert ZG == {((0, 0, 0), w) for w in product(range(2), repeat=3)}
 Q = G.quotient(ZG)

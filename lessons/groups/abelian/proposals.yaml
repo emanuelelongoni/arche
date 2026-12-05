@@ -15,8 +15,16 @@ techniques:
     move: Multiply a sum over a finite group (or over its dual) by one value of a character; this permutes the terms, so a sum unchanged by a factor other than 1 is 0.
     instances: [grp.abelian.orthogonality-relations.proof-translate-the-sum, x.grp.abelian.characters.03, x.grp.abelian.characters.15]
     near: [tech.fibres-are-cosets]
+  - id: tech.find-an-invariant-of-the-moves
+    name: Find an invariant of the moves
+    move: When an object is reduced to a normal form by allowed moves, find a quantity that no move changes and read the normal form off it; this proves the normal form unique.
+    instances: [grp.abelian.smith-normal-form-unique.proof-minors-unchanged, grp.abelian.index-is-determinant.proof-from-the-smith-form, x.grp.abelian.smith-normal-form.20]
+    near: [tech.track-a-parity-invariant, tech.distinguish-by-an-invariant]
 cross_cluster_proofs: []
 cross_links:
+  - from: grp.abelian.false-complement-of-torsion-unique
+    to: grp.abelian.false-complement-unique
+    reason: "Both count complements by homomorphisms into the subgroup: x.grp.abelian.smith-normal-form.14 gives |T|^s, x.grp.abelian.p-groups.16 gives [A:<u>]."
   - from: grp.abelian.rank-of-free-abelian
     to: grp.abelian.baer-specker
     reason: "Fact (ii) of the infinite-rank remark in lesson 09 is the stated fact lesson 12 cites."
@@ -40,3 +48,4 @@ notes:
   - "grp.abelian.lift-cosets-mod-exponent-element (lesson 07) generalises part 2 of grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order (lesson 05) to all finite abelian groups; x.grp.abelian.p-groups.14 and grp.abelian.invariant-factors.proof-split-off-the-exponent reach the same splitting by different routes."
   - "Lesson 08 (characters) adds instances of tech.study-the-nth-power-map: grp.abelian.dual-group.proof-count-killed-characters, x.grp.abelian.characters.08, x.grp.abelian.characters.14, x.grp.abelian.characters.15."
   - "Lesson 09 (free-abelian) adds instances of tech.study-the-nth-power-map: grp.abelian.rank-well-defined.proof-count-f-mod-2f, x.grp.abelian.free-abelian.08, x.grp.abelian.free-abelian.12."
+  - "Lesson 10 (smith-normal-form) adds instances of tech.study-the-nth-power-map: grp.abelian.finitely-generated-invariants-unique.proof-count-layers, x.grp.abelian.smith-normal-form.12, x.grp.abelian.smith-normal-form.18."

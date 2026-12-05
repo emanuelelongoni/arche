@@ -257,6 +257,15 @@ for i in range(4):
 # geometric reading: s, r^2 s fix no corner (mid-line axes); rs, r^3 s fix two corners (diagonals)
 assert all(all(g[i] != i for i in range(4)) for g in (s, r2s))
 assert all(sum(g[i] == i for i in range(4)) == 2 for g in (rs, r3s))
+# centralisers: C(r) = <r>, C(s) = K1, C(rs) = K2, each of order 4
+cent_of = lambda x: frozenset(g for g in D4 if mul(g, x) == mul(x, g))
+assert cent_of(r) == frozenset(ROT)
+assert cent_of(s) == frozenset({E, r2, s, r2s}) and cent_of(rs) == frozenset({E, r2, rs, r3s})
+# proof A (round 1, objection 6): kappa_s fixes r^i s for even i and sends it to r^{i+2} s for odd i
+for i in range(4):
+    assert mul(s, el(i, 1), s) == (el(i, 1) if i % 2 == 0 else el(i + 2, 1))
+# proof A (objection 7): r . rs = r^2 s and rs . r = s, so rs is not central
+assert mul(r, rs) == r2s and mul(rs, r) == s
 done("grp.zoo.d4-elements-and-classes")
 
 # grp.zoo.d4-subgroup-lattice
@@ -394,6 +403,14 @@ assert len(fix_r) == 4
 assert sum(1 for phi in fix_r if phi in inner) == 2
 assert a2 in inner and compose(a2, alpha) not in inner
 done("grp.zoo.d4-automorphisms")
+# proof A: conjugation by any reflection r^j s inverts every rotation r^k
+for j in range(4):
+    for k in range(4):
+        assert mul(el(j, 1), power(r, k), inv(el(j, 1))) == power(r, -k)
+# alpha has order 4, beta order 2; conjugation by r, s, rs is alpha^2, beta, alpha^2 beta
+conj_by = lambda g: {x: mul(g, x, inv(g)) for x in D4}
+assert conj_by(r) == a2 and conj_by(s) == beta and conj_by(rs) == compose(a2, beta)
+done("grp.zoo.d4-automorphisms.proof-count-generator-images")
 done("grp.zoo.false-aut-isomorphic-to-g-means-all-inner")
 
 # proof B: the octagon group D_8 (order 16) acting on 8 vertices, k -> k+1 and k -> -k
@@ -419,6 +436,54 @@ cos = lambda g: frozenset(mul(g, z) for z in Zc)
 assert cos(power(rho, 4)) == cos(tuple(range(8))) and cos(power(rho, 2)) != cos(tuple(range(8)))
 assert cos(mul(sig, rho, sig)) == cos(inv(rho))
 assert cos(sig) not in {cos(power(rho, k)) for k in range(8)}
+
+
+# Comparing the two proofs (round 1, objection 3): for n >= 3, conjugation inside D_{2n} gives
+# 2n automorphisms of D_n = <rho^2, sigma>, namely those with r -> r^{+-1}; |Aut(D_n)| = n phi(n);
+# the two agree exactly for n = 3, 4, 6. For n = 5: 10 of 20.
+def euler_phi(n):
+    return sum(1 for a in range(1, n + 1) if all(a % p or n % p for p in range(2, n + 1)))
+
+
+def dihedral_auts(G, r_, s_, n):
+    """All automorphisms of the dihedral group G = <r_, s_> of order 2n, as dicts, by brute force."""
+    nf = {(i, j): (mul(power(r_, i), s_) if j else power(r_, i)) for i in range(n) for j in (0, 1)}
+    assert len(set(nf.values())) == 2 * n
+    out = []
+    for a_ in G:
+        for b_ in G:
+            phi = {nf[(i, j)]: (mul(power(a_, i), b_) if j else power(a_, i)) for i in range(n) for j in (0, 1)}
+            if len(set(phi.values())) == 2 * n and all(phi[mul(x, y)] == mul(phi[x], phi[y]) for x in G for y in G):
+                out.append(phi)
+    return out
+
+
+agree = []
+for n in range(3, 9):
+    rho_n = tuple((k + 1) % (2 * n) for k in range(2 * n))
+    sig_n = tuple((-k) % (2 * n) for k in range(2 * n))
+    big = generate([rho_n, sig_n])
+    assert len(big) == 4 * n
+    r_n = mul(rho_n, rho_n)
+    H_n = generate([r_n, sig_n])
+    assert len(H_n) == 2 * n and is_normal(H_n, big)
+    auts_n = dihedral_auts(H_n, r_n, sig_n, n)
+    assert len(auts_n) == n * euler_phi(n)
+    conj_n = []
+    for g in big:
+        c = {x: mul(g, x, inv(g)) for x in H_n}
+        if c not in conj_n:
+            conj_n.append(c)
+    assert len(conj_n) == 2 * n
+    kernel = frozenset(g for g in big if all(mul(g, x) == mul(x, g) for x in H_n))
+    assert kernel == frozenset({tuple(range(2 * n)), power(rho_n, n)})
+    with_pm1 = [phi for phi in auts_n if phi[r_n] in (r_n, inv(r_n))]
+    assert len(with_pm1) == 2 * n and all(c in with_pm1 for c in conj_n)
+    if len(conj_n) == len(auts_n):
+        agree.append(n)
+    if n == 5:
+        assert (len(conj_n), len(auts_n)) == (10, 20)
+assert agree == [3, 4, 6] == [n for n in range(3, 9) if euler_phi(n) == 2]
 done("grp.zoo.d4-automorphisms.proof-conjugate-inside-the-octagon-group")
 
 # =========================================================================================
@@ -513,6 +578,8 @@ done("x.grp.zoo.dihedral-group-of-order-8.01")
 assert centre(D4) == Z and UTc == {I3, U(0, 0, 1)}
 assert [x for x in D4 if mul(x, r) == mul(r, x) and mul(x, s) == mul(s, x)] and \
     {x for x in D4 if mul(x, r) == mul(r, x) and mul(x, s) == mul(s, x)} == Z
+# (a), geometric remark: the half turn is the one non-identity element commuting with every reflection
+assert {x for x in D4 if x != E and all(mul(x, t) == mul(t, x) for t in REFL)} == {r2}
 done("x.grp.zoo.dihedral-group-of-order-8.02")
 # 03: (a) not a direct product of proper subgroups; (b) proper subgroups abelian; (c) element counts
 assert not any(is_normal(H, D4) and is_normal(K, D4) and len(H & K) == 1 and len(H) * len(K) == 8
@@ -552,11 +619,25 @@ done("x.grp.zoo.dihedral-group-of-order-8.03")
 assert P == D4 and len(subgroups(P)) == 10
 done("x.grp.zoo.dihedral-group-of-order-8.04")
 # 05: s r^2 s^{-1} = r^{-2} = r^2
-assert mul(s, r2, inv(s)) == power(r, -2) == r2
+srs = mul(s, r, inv(s))
+assert srs == inv(r)
+assert mul(s, r2, inv(s)) == mul(srs, srs) == mul(inv(r), inv(r)) == power(r, -2) == r2
 done("x.grp.zoo.dihedral-group-of-order-8.05")
 # 06: rZ has order 2 in D4/Z
 assert coset_of[mul(r, r)] == coset_of[E]
 done("x.grp.zoo.dihedral-group-of-order-8.06")
+# 07: line A: [r, s] = r r = r^2 != e, since s r^{-1} s^{-1} = r; line E is false since rs != sr;
+# line B: every square lies in Z; the derived subgroup is Z
+assert mul(s, inv(r), inv(s)) == r and mul(r, s, inv(r), inv(s)) == mul(r, r) == r2 != E
+assert mul(r, s) != mul(s, r)
+assert all(mul(g, g) in Z for g in D4) and generate(list(comms)) == Z
+# the order is forced: each line needs the one before it (F names B's quotient, D uses F's
+# D' <= Z, A names D's two cases, C needs A and D); exactly one order of B, C, D, A, F fits
+from itertools import permutations as _perms7
+needs = {"F": {"B"}, "D": {"F"}, "A": {"D"}, "C": {"A", "D"}, "B": set()}
+fits = [o for o in _perms7("ABCDF") if all(o.index(p) < o.index(x) for x in o for p in needs[x])]
+assert fits == [("B", "F", "D", "A", "C")]
+done("x.grp.zoo.dihedral-group-of-order-8.07")
 # 08: automorphisms fixing r: 4, of which 2 inner
 assert len(fix_r) == 4 and sum(1 for phi in fix_r if phi in inner) == 2
 done("x.grp.zoo.dihedral-group-of-order-8.08")
@@ -601,9 +682,51 @@ assert len(image) == 4
 # edges: the action on the four edges is faithful
 edges = [frozenset({0, 1}), frozenset({1, 2}), frozenset({2, 3}), frozenset({3, 0})]
 assert all(any(on_set(g, ed) != ed for ed in edges) for g in D4 if g != E)
+# image elements named in (b): r -> (swap, swap), s -> (swap, fix), rs -> (fix, swap)
+swaps = lambda g: (on_set(g, diags[0]) != diags[0],
+                   frozenset(on_set(g, p) for p in mid_parts[0]) != mid_parts[0])
+assert swaps(r) == (True, True) and swaps(s) == (True, False) and swaps(rs) == (False, True)
+# Where else (round 1, objection 1): a 2-by-1 rectangle with corners in the same order.
+# Its symmetries among the signed permutation matrices are I, -I, diag(-1, 1), diag(1, -1);
+# all fix each mid-line; on the diagonals the kernel is {I, -I}; the combined image has order 2.
+rect = [(2, 1), (-2, 1), (-2, -1), (2, -1)]
+rect_syms = {A for A in MAT if {act(A, v) for v in rect} == set(rect)}
+assert rect_syms == {I2, ((-1, 0), (0, -1)), ((-1, 0), (0, 1)), ((1, 0), (0, -1))}
+rect_perm = {A: tuple(rect.index(act(A, v)) for v in rect) for A in rect_syms}
+assert set(rect_perm.values()) == K1
+assert all(frozenset(on_set(g, p) for p in part) == part for g in K1 for part in mid_parts)
+assert frozenset(g for g in K1 if all(on_set(g, d) == d for d in diags)) == Z
+assert rect_perm[((-1, 0), (0, -1))] == r2
+assert all(on_set(rect_perm[A], diags[0]) == diags[1] for A in rect_syms if A[0][0] != A[1][1])
+assert len({swaps(g) for g in K1}) == 2
 done("x.grp.zoo.dihedral-group-of-order-8.11")
 # 12: <r> is the only cyclic subgroup of order 4; Z the only central subgroup of order 2
 assert [H for H in subs if len(H) == 4 and any(order(x) == 4 for x in H)] == [C4]
+# every automorphism fixes Z and <r>; alpha maps K1 onto K2, alpha^{-1} maps K2 onto K1
+for phi in autos:
+    assert frozenset(phi[x] for x in Z) == Z and frozenset(phi[x] for x in C4) == C4
+    assert frozenset(phi[x] for x in K1) in (K1, K2)
+alpha_inv = compose(a2, alpha)
+assert frozenset(alpha[x] for x in K1) == K2 and frozenset(alpha_inv[x] for x in K2) == K1
+assert alpha[r2s] == r3s
+# Where else (round 1, objection 4): Aut(Q8) has 24 elements and permutes the three cyclic
+# subgroups of order 4 in all 6 ways, so none of them is characteristic
+def qpow(x, k):
+    y = "1"
+    for _ in range(k):
+        y = qmul(x, y)
+    return y
+q_nf = {(i, j): qmul(qpow("i", i), qpow("j", j)) for i in range(4) for j in (0, 1)}
+assert set(q_nf.values()) == set(units)
+q_cyc = [frozenset({"1", "-1", x, "-" + x}) for x in ("i", "j", "k")]
+q_auts, q_perms = 0, set()
+for x in units:
+    for y in units:
+        phi = {q_nf[(i, j)]: qmul(qpow(x, i), qpow(y, j)) for i in range(4) for j in (0, 1)}
+        if len(set(phi.values())) == 8 and all(phi[qmul(u, v)] == qmul(phi[u], phi[v]) for u in units for v in units):
+            q_auts += 1
+            q_perms.add(tuple(q_cyc.index(frozenset(phi[u] for u in H)) for H in q_cyc))
+assert q_auts == 24 and len(q_perms) == 6
 done("x.grp.zoo.dihedral-group-of-order-8.12")
 # 13: groups of order < 8 -- only S3 is non-abelian; normal subgroups of S3 and their subgroups
 nS3 = [H for H in subgroups(S3) if is_normal(H, S3)]

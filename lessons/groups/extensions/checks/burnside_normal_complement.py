@@ -447,13 +447,15 @@ S2 = sylow(C6, 2)
 assert len(C6) == 6 and C6.normaliser(S2) == C6.centraliser(S2) == frozenset(C6.elements) != S2
 done("grp.extensions.burnside-normal-complement (the two substitutes)")
 
-# comparing the proofs: V is the power map on P, not on G (S3, p = 2, P = <(1 2)>, n = 3)
+# comparing the proofs: V is the power map on P but need not be on G (S3, p = 2, P = <(1 2)>, n = 3)
 u = "grp.extensions.burnside-normal-complement.proof-focal-subgroup-is-trivial"
 P2 = frozenset([P("", 3), P("(1 2)", 3)])
 for T in (left_transversal(S3, P2), [P("", 3), P("(1 3)", 3), P("(2 3)", 3)]):
     assert len(T) == 3
     assert transfer_abelian(S3, P2, T, P("(1 3)", 3)) == P("(1 2)", 3)
     assert all(transfer_abelian(S3, P2, T, x) == S3.power(x, 3) for x in P2)
+    # round 2: V can agree with x -> x^3 outside P, e.g. at (1 2 3)
+    assert transfer_abelian(S3, P2, T, P("(1 2 3)", 3)) == P("", 3) == S3.power(P("(1 2 3)", 3), 3)
 assert S3.power(P("(1 3)", 3), 3) == P("(1 3)", 3) and P("(1 3)", 3) not in P2
 done(u + " (comparison paragraph)")
 
@@ -803,6 +805,16 @@ assert A5.conj(P("(1 2)(4 5)", 5), c3) == A5.inv(c3)
 c5 = P("(1 2 3 4 5)", 5)
 assert A5.conj(P("(2 5)(3 4)", 5), c5) == A5.inv(c5)
 assert A5.centraliser(A5.closure([c5])) == A5.closure([c5])
+# (b), after round 2: P abelian in every case, [N:C] = 3, 2, 2, and how N acts on P
+for p, idx in {2: 3, 3: 2, 5: 2}.items():
+    S = sylow(A5, p)
+    assert A5.is_abelian(S)
+    assert len(A5.normaliser(S)) // len(A5.centraliser(S)) == idx
+invs = [P("(1 2)(3 4)", 5), P("(1 3)(2 4)", 5), P("(1 4)(2 3)", 5)]
+img = [A5.conj(c3, t) for t in invs]
+assert sorted(img) == sorted(invs) and all(img[i] != invs[i] for i in range(3))
+for S, gen in ((P3_5, c3), (A5.closure([c5]), c5)):
+    assert all(A5.conj(g, gen) == A5.inv(gen) for g in A5.normaliser(S) - S)
 done(u)
 
 u = "x.grp.extensions.burnside-normal-complement.16"

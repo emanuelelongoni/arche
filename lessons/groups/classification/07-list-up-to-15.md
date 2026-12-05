@@ -41,7 +41,7 @@ assumes:
   - id: grp.sylow.normal-iff-unique
     reason: The example that recognises A_4 from its order statistics, and Exercise 12, use that a Sylow subgroup is normal exactly when it is the only one.
   - id: grp.cosets.index-two-normal
-    reason: The solution of Exercise 13 uses that a subgroup of index 2 is normal and so contains every square.
+    reason: The solutions of Exercises 13 and 15(d) use that a subgroup of index 2 is normal and so contains every square.
   - id: grp.homs.inner-automorphisms
     reason: Exercises 7 and 8 identify Inn(Q_8), Inn(D_6) and Inn(S_3) as quotients by the centre.
   - id: grp.homs.aut-of-cyclic
@@ -58,6 +58,22 @@ assumes:
     reason: The order statistics and class equation of Dic_3 in the table.
   - id: grp.zoo.dn
     reason: The rotations and reflections of D_n, used for D_3 to D_7 in the table and in the examples on presentations.
+  - id: grp.classification.eg-a4-not-d6
+    reason: The lower bound for the presentation of A_4 in the example on presentations, and Exercise 9(c), use that A_4 has no subgroup of order 6.
+  - id: grp.classification.eg-order-9
+    reason: The proof of the full list takes order 9 from it.
+  - id: grp.classification.eg-order-15
+    reason: The proof of the full list takes order 15 from it.
+  - id: grp.classification.false-order-statistics-complete
+    reason: The sharpness of the theorem on order statistics, and the answer of the opening pair, rest on its witness at order 16.
+  - id: grp.abelian.finite-structure
+    reason: The solution of Exercise 2 checks the number of abelian groups of each order against the structure theorem.
+  - id: grp.pgroups.unique-subgroup-of-order-p
+    reason: The answer of the opening pair uses that a 2-group with one element of order 2 is cyclic or generalised quaternion.
+  - id: grp.zoo.dicn
+    reason: The answer of the opening pair names the generalised quaternion group of order 16.
+  - id: grp.homs.correspondence
+    reason: The solution of Exercise 15(d) counts subgroups of index 2 through the subgroups of a quotient.
 techniques:
   - tech.separate-existence-completeness-distinctness
   - tech.distinguish-by-an-invariant
@@ -68,6 +84,7 @@ techniques:
   - tech.build-normal-subgroups-from-classes
   - tech.tabulate-and-guess
   - tech.search-the-small-groups-first
+  - tech.lift-from-a-quotient
 connections:
   - from: grp.classification.order-up-to-15
     rel: uses
@@ -91,7 +108,7 @@ connections:
     reason: At orders 4, 8, 9 and 12 the class equation fails to separate groups that the order statistics separate.
 checks:
   scripts: [checks/list_up_to_15.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0}
+  attack: {date: 2026-12-05, objections: 15, open: 0, note: "one round: round 1 (2026-12-05) read the whole lesson"}
 ---
 
 # The groups of order at most 15, and recognising a group from partial data
@@ -102,7 +119,7 @@ Notation. $D_n$ is the dihedral group of order $2n$, written $\langle r, s \rang
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.classification.pair-two-identifications check=script -->
+<!-- unit: kind=pair id=grp.classification.pair-two-identifications check=attacked -->
 **Two unknown groups, each named from one fact.**
 
 *Case 1.* A group $G$ of order $8$ is not cyclic and has exactly one element of order $2$. The groups of order $8$ are $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$ and $Q_8$ ([[grp.classification.order-8]]). Count the elements of order $2$ in each: $C_8$ has $1$ (the element $4$ of $\mathbb{Z}/8$); $C_4 \times C_2$ has $3$ (the non-identity elements of $\lbrace 0, 2 \rbrace \times \lbrace 0, 1 \rbrace$); $C_2^3$ has $7$; $D_4$ has $5$ ($r^2$ and the four reflections); $Q_8$ has $1$ ($a^2$). Two groups have exactly one, and of those only $Q_8$ is not cyclic. So $G \cong Q_8$.
@@ -116,22 +133,24 @@ Notation. $D_n$ is the dihedral group of order $2n$, written $\langle r, s \rang
 
 Neither identification built anything inside $G$. Each needed two things besides the fact given: a complete list of the groups of that order, and the value of the fact on every group of the list. The fact then rules out all candidates but one, and completeness of the list says that $G$ must be the one left. Without completeness the argument proves nothing: a group missing from the list could share the fact.
 
-The second need is as real as the first. The fact "not cyclic, one element of order $2$" picks out one group of order $8$ only because it happens to separate $Q_8$ from the rest. At order $16$ the groups $C_4 \times C_4$ and $C_2 \times Q_8$ agree on every count of elements by order ([[grp.classification.false-order-statistics-complete]]), so no fact of that kind can tell them apart there. This lesson shows that up to order $15$ the counts of elements by order always suffice.
+The second need is as real as the first. The fact "not cyclic, one element of order $2$" picks out one group of order $8$ only because it happens to separate $Q_8$ from the rest.
+
+At order $16$ the same fact still names a group, but not by this route. A group of order $16$ is a $2$-group, and a $2$-group with only one element of order $2$, that is with only one subgroup of order $2$, is cyclic or generalised quaternion ([[grp.pgroups.unique-subgroup-of-order-p]]). So a non-cyclic group of order $16$ with one element of order $2$ is the generalised quaternion group $Q_{16}$ ([[grp.zoo.dicn]]), whose order statistics are $2{:}1,\ 4{:}10,\ 8{:}4$. That identification comes from a theorem about $p$-groups, not from running through a list. Other facts of the same kind fail at order $16$: "three elements of order $2$ and twelve of order $4$" holds in $C_4 \times C_4$ and in $C_2 \times Q_8$, which are not isomorphic ([[grp.classification.false-order-statistics-complete]]), and in a third group, $C_4 \rtimes C_4$ ([[grp.classification.false-statistics-and-class-equation-complete]]). So counts of elements by order do not always name a group of order $16$. This lesson shows that up to order $15$ they always do.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.classification.order-statistics check=script -->
-**Definition (order statistics).** Let $G$ be a finite group. Its *order statistics* is the function that sends each positive integer $d$ to the number of elements of $G$ of order exactly $d$. We write it as a list of pairs $d{:}c$, meaning $c$ elements of order $d$, leaving out the identity and every $d$ with $c = 0$. For example $D_4$ has order statistics $2{:}5,\ 4{:}2$.
+<!-- unit: kind=definition id=grp.classification.order-statistics check=attacked,script -->
+**Definition (order statistics).** Let $G$ be a finite group. Its *order statistics* are the values of the function that sends each positive integer $d$ to the number of elements of $G$ of order exactly $d$. We write them as a list of pairs $d{:}c$, meaning $c$ elements of order $d$, leaving out the identity and every $d$ with $c = 0$. For example $D_4$ has order statistics $2{:}5,\ 4{:}2$.
 
-For each $d \ge 1$ write $s_d(G)$ for the number of solutions of $x^d = e$ in $G$. Since $x^d = e$ exactly when the order of $x$ divides $d$ ([[grp.foundations.order-of-element]]), $s_d(G)$ is the sum of the counts of the order statistics over the divisors of $d$. So the numbers $s_d(G)$ are determined by the order statistics; conversely the order statistics are recovered from the $s_d(G)$ by Möbius inversion, which this lesson does not need.
+For each $d \ge 1$ write $s_d(G)$ for the number of solutions of $x^d = e$ in $G$. Since $x^d = e$ exactly when the order of $x$ divides $d$ ([[grp.foundations.order-of-element]]), $s_d(G)$ is the sum, over the divisors $k$ of $d$, of the number of elements of order $k$; the divisor $k = 1$ contributes the identity, which the written list leaves out. For example $s_2(D_4) = 1 + 5 = 6$. So the numbers $s_d(G)$ are determined by the order statistics; conversely the order statistics are recovered from the $s_d(G)$ by Möbius inversion, which this lesson does not need.
 
 The number of groups of order $n$, counted up to isomorphism, is written $\operatorname{gnu}(n)$. So $\operatorname{gnu}(4) = 2$ and $\operatorname{gnu}(8) = 5$.
 
-The order statistics is an isomorphism invariant ([[grp.classification.standard-invariants]]).
+The order statistics are an isomorphism invariant ([[grp.classification.standard-invariants]]).
 
-<!-- unit: kind=theorem id=grp.classification.order-up-to-15 check=script -->
+<!-- unit: kind=theorem id=grp.classification.order-up-to-15 check=attacked -->
 **Theorem (the groups of order at most 15).** Up to isomorphism there are exactly $28$ groups of order at most $15$. They are:
 
 | Order | $\operatorname{gnu}$ | Groups |
@@ -147,14 +166,14 @@ The order statistics is an isomorphism invariant ([[grp.classification.standard-
 | $14$ | $2$ | $C_{14}$, $D_7$ |
 | $15$ | $1$ | $C_{15}$ |
 
-Every group of order at most $15$ is isomorphic to one group of the list, and no two groups of the list are isomorphic. Read by order, $\operatorname{gnu}(1), \dots, \operatorname{gnu}(15)$ are $1, 1, 1, 2, 1, 2, 1, 5, 2, 2, 1, 5, 1, 2, 1$. Twenty of the groups are abelian and eight are not: $S_3$, $D_4$, $Q_8$, $D_5$, $A_4$, $D_6$, $\mathrm{Dic}_3$, $D_7$.
+Every group of order at most $15$ is isomorphic to one group of the list, and no two groups of the list are isomorphic. Read by order, $\operatorname{gnu}(1), \dots, \operatorname{gnu}(15)$ are $1, 1, 1, 2, 1, 2, 1, 5, 2, 2, 1, 5, 1, 2, 1$.
 
-<!-- unit: kind=theorem id=grp.classification.solutions-of-x-to-the-d-in-abelian check=script -->
+<!-- unit: kind=theorem id=grp.classification.solutions-of-x-to-the-d-in-abelian check=attacked -->
 **Lemma (solutions of $x^d = e$ in an abelian group).** Let $G$ be a finite abelian group and $d \ge 1$. The solutions of $x^d = e$ form a subgroup of $G$. Consequently $s_d(G)$ divides $|G|$ for every $d$.
 
 The hypothesis that $G$ is abelian is needed: in $S_3$ the solutions of $x^2 = e$ are $e$ and the three transpositions, four elements, and $4$ does not divide $6$.
 
-<!-- unit: kind=theorem id=grp.classification.order-statistics-complete-up-to-15 check=script -->
+<!-- unit: kind=theorem id=grp.classification.order-statistics-complete-up-to-15 check=attacked -->
 **Theorem (the order statistics separate the groups of order at most 15).**
 
 1. Any two different groups of the list in [[grp.classification.order-up-to-15]] that have the same order have different order statistics.
@@ -164,7 +183,7 @@ Part 1 is a statement about $28$ named groups, and it is what the distinctness h
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.classification.order-up-to-15.proof-assemble of=grp.classification.order-up-to-15 check=script -->
+<!-- unit: kind=proof id=grp.classification.order-up-to-15.proof-assemble of=grp.classification.order-up-to-15 check=attacked -->
 **Proof of the full list: assemble the orders.**
 
 *Idea.* A classification is three claims: the groups listed exist, every group is isomorphic to one of them, and no two of them are isomorphic. The first two have been proved order by order in earlier lessons; the third is part 1 of [[grp.classification.order-statistics-complete-up-to-15]].
@@ -191,7 +210,7 @@ Part 1 is a statement about $28$ named groups, and it is what the distinctness h
 
 This proof has one idea, assembly. Its only new content is the distinctness half, which carries two proofs below.
 
-<!-- unit: kind=proof id=grp.classification.solutions-of-x-to-the-d-in-abelian.proof-subgroup-test of=grp.classification.solutions-of-x-to-the-d-in-abelian check=script -->
+<!-- unit: kind=proof id=grp.classification.solutions-of-x-to-the-d-in-abelian.proof-subgroup-test of=grp.classification.solutions-of-x-to-the-d-in-abelian check=attacked -->
 **Proof of the lemma.**
 
 *Idea.* In an abelian group, $d$-th powers respect products, so the solutions of $x^d = e$ are closed under multiplication.
@@ -203,7 +222,7 @@ Put another way, $S$ is the kernel of the homomorphism $x \mapsto x^d$ of the ab
 *Uses.* [[grp.foundations.subgroup]], [[grp.cosets.lagrange]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.classification.order-statistics-complete-up-to-15.proof-compare-rows of=grp.classification.order-statistics-complete-up-to-15 check=script -->
+<!-- unit: kind=proof id=grp.classification.order-statistics-complete-up-to-15.proof-compare-rows of=grp.classification.order-statistics-complete-up-to-15 check=attacked,script -->
 **Proof A of the theorem: compare the rows of the table.**
 
 *Idea.* Compute the order statistics of all $28$ groups once, and for each order with more than one group, point to an entry where the rows differ.
@@ -225,7 +244,7 @@ Read the comparisons again: every one uses only two numbers from a row, the numb
 *Uses.* [[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness, for part 2), [[grp.classification.standard-invariants]].
 *Packaging.* Direct: a finite check, order by order.
 
-<!-- unit: kind=proof id=grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test of=grp.classification.order-statistics-complete-up-to-15 check=script -->
+<!-- unit: kind=proof id=grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test of=grp.classification.order-statistics-complete-up-to-15 check=attacked,script -->
 **Proof B of part 1: separate the abelian groups from the others first.**
 
 *Idea.* In an abelian group every $s_d$ divides the order. Almost every non-abelian group of the list has some $s_d$ that does not, so its order statistics cannot be those of an abelian group. What is left is a comparison of abelian groups with abelian groups and of non-abelian groups with non-abelian groups, and there are few of each.
@@ -257,7 +276,7 @@ Every pair of different groups of one order falls under one of the three heading
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.classification.eg-table-up-to-15 check=script -->
+<!-- unit: kind=example id=grp.classification.eg-table-up-to-15 check=attacked,script -->
 **Example (one table for all 28 groups).** The table gives, for each group of order at most $15$, its order statistics, the order of its centre and its class equation. For an abelian group of order $n$ the centre is the whole group and the class equation is $n = 1 + 1 + \cdots + 1$; the column says "abelian".
 
 | Order | Group | Order statistics | $\lvert Z \rvert$ | Class equation |
@@ -294,7 +313,7 @@ Every pair of different groups of one order falls under one of the three heading
 - *$Q_8$ and $\mathrm{Dic}_3$.* Write $m = 2$ for $Q_8$ and $m = 3$ for $\mathrm{Dic}_3$, so that $a$ has order $2m$ and $b^2 = a^m$. The powers of $a$ form a copy of $C_{2m}$. Each of the $2m$ elements $a^i b$ has $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^i a^{-i} a^m = a^m$, which has order $2$, so $a^i b$ has order $4$.
 - *$A_4$.* Its elements are $e$, three double transpositions of order $2$ and eight $3$-cycles ([[grp.zoo.a4]]).
 
-*How the class equations are computed.* For $D_n$: conjugation by a rotation fixes each rotation, and conjugation by a reflection sends $r^k$ to $r^{-k}$; so the class of $r^k$ is $\lbrace r^k, r^{-k} \rbrace$. For the reflections, $r (r^k s) r^{-1} = r^{k+2} s$ and $s (r^k s) s^{-1} = r^{-k} s$, so $r^k s$ is conjugate to every $r^j s$ with $j - k$ even, and to no other reflection when $n$ is even. Hence for $n$ odd the classes are $\lbrace e \rbrace$, $(n-1)/2$ pairs of rotations, and all $n$ reflections; for $n$ even they are $\lbrace e \rbrace$, $\lbrace r^{n/2} \rbrace$, $(n-2)/2$ pairs of rotations, and two classes of $n/2$ reflections. The same computation, with $a$ in place of $r$ and $b$ in place of $s$, gives the classes of $Q_8$ and $\mathrm{Dic}_3$: $\lbrace e \rbrace$, $\lbrace a^m \rbrace$, the pairs $\lbrace a^i, a^{-i} \rbrace$, and the elements $a^i b$ split by the parity of $i$ into two classes of $m$. For $A_4$ see [[grp.zoo.a4]]. The order of the centre is the number of classes of size $1$ ([[grp.actions.class-equation]]).
+*How the class equations are computed.* For $D_n$: conjugation by a rotation fixes each rotation, and conjugation by a reflection sends $r^k$ to $r^{-k}$; so the class of $r^k$ is $\lbrace r^k, r^{-k} \rbrace$. For the reflections, $r (r^k s) r^{-1} = r^{k+2} s$ and $s (r^k s) s^{-1} = r^{-k} s$, with exponents read modulo $n$. Conjugating by $r$ again and again shows that $r^k s$ is conjugate to $r^j s$ whenever $j \equiv k + 2t \pmod n$ for some integer $t$; conjugating by $s$ replaces $k$ by $-k$. When $n$ is odd every residue $j$ has the form $k + 2t$ modulo $n$ (take $t$ with $2t \equiv j - k$, possible since $2$ is invertible modulo $n$), so all $n$ reflections are conjugate. When $n$ is even, the parity of an exponent does not depend on the representative chosen modulo $n$, and both moves keep it ($k + 2$ and $-k$ have the parity of $k$); every conjugation in $D_n$ is a composite of conjugations by $r$ and by $s$, since $r$ and $s$ generate, so $r^k s$ is conjugate to the $r^j s$ with $j - k$ even and to no other reflection. Hence for $n$ odd the classes are $\lbrace e \rbrace$, $(n-1)/2$ pairs of rotations, and all $n$ reflections; for $n$ even they are $\lbrace e \rbrace$, $\lbrace r^{n/2} \rbrace$, $(n-2)/2$ pairs of rotations, and two classes of $n/2$ reflections. The same computation, with $a$ in place of $r$ and $b$ in place of $s$, gives the classes of $Q_8$ and $\mathrm{Dic}_3$: $\lbrace e \rbrace$, $\lbrace a^m \rbrace$, the pairs $\lbrace a^i, a^{-i} \rbrace$, and the elements $a^i b$ split by the parity of $i$ into two classes of $m$. For $A_4$ see [[grp.zoo.a4]]. The order of the centre is the number of classes of size $1$ ([[grp.actions.class-equation]]).
 
 *Presentations.* Each non-abelian group of the list has a presentation on two generators, and coset enumeration by the check script confirms the order of each:
 
@@ -307,14 +326,14 @@ A_4 &= \langle x, y \mid x^2 = y^3 = (xy)^3 = e \rangle .
 
 The last is proved by hand in [[grp.classification.eg-recognise-from-presentation]].
 
-<!-- unit: kind=example id=grp.classification.eg-recognise-from-order-statistics check=script -->
+<!-- unit: kind=example id=grp.classification.eg-recognise-from-order-statistics check=attacked,script -->
 **Example (a group of order 12 with eight elements of order 3).** Let $G$ have order $12$, three elements of order $2$ and eight of order $3$. With $e$ these account for all $1 + 3 + 8 = 12$ elements.
 
 *Read off the table.* Among the five groups of order $12$ only $A_4$ has eight elements of order $3$; the others have two. So $G \cong A_4$. The datum "three elements of order $2$" was not needed, and alone it would not have been enough: $C_6 \times C_2$ shares it.
 
 *Why eight elements of order $3$ decides it.* Each subgroup of order $3$ holds exactly two elements of order $3$, and two different subgroups of order $3$ share only $e$, since their intersection is a subgroup of each of order less than $3$ and dividing $3$. So eight elements of order $3$ make four subgroups of order $3$. These are the Sylow $3$-subgroups of $G$, since $12 = 3 \cdot 4$, and as there are four of them none is normal ([[grp.sylow.normal-iff-unique]]). In the other four groups of order $12$ the two elements of order $3$ make a single subgroup of order $3$, which is therefore normal. The question "is a subgroup of order $3$ normal?" separates $A_4$ from the rest, and the count of elements of order $3$ answers it.
 
-<!-- unit: kind=example id=grp.classification.eg-recognise-from-class-equation check=script -->
+<!-- unit: kind=example id=grp.classification.eg-recognise-from-class-equation check=attacked,script -->
 **Example (two class equations).**
 
 *$10 = 1 + 2 + 2 + 5$.* A group with this class equation has order $10$ and a centre of order $1$ (one class of size $1$), so it is not abelian. The groups of order $10$ are $C_{10}$ and $D_5$, and only $D_5$ is not abelian. So the group is $D_5$. The class equation of $D_5$ in the table agrees, as it must.
@@ -323,7 +342,7 @@ The last is proved by hand in [[grp.classification.eg-recognise-from-presentatio
 
 The class equation also limits the normal subgroups, since a normal subgroup is a union of classes containing $\lbrace e \rbrace$, with order dividing the order of the group. For $1 + 3 + 4 + 4$ the possible sums containing the $1$ are $1, 4, 5, 8, 9, 12$, and of these only $1, 4, 12$ divide $12$. So a group with that class equation has no normal subgroup of order $6$, hence no subgroup of index $2$; that alone rules out $C_{12}$, $C_6 \times C_2$, $D_6$ and $\mathrm{Dic}_3$, which all have one.
 
-<!-- unit: kind=example id=grp.classification.eg-recognise-from-presentation check=script -->
+<!-- unit: kind=example id=grp.classification.eg-recognise-from-presentation check=attacked,script -->
 **Example (naming a group given by a presentation).** The method has three steps: bound the order of the presented group from above by finding a normal form for its elements, or by finding a normal subgroup and counting; map it onto a known group by choosing images of the generators that satisfy the relations ([[grp.free.von-dyck]]); and compare orders.
 
 *$P = \langle a, b \mid a^2 = b^2 = (ab)^5 = e \rangle$.* Put $c = ab$, so $c^5 = e$. Then
@@ -342,7 +361,7 @@ so the relation $(xy)^3 = e$ says $x v w = e$, that is $w = (xv)^{-1} = v x$. Co
 
 For a lower bound send $x \mapsto (1\,2)(3\,4)$ and $y \mapsto (1\,2\,3)$ in $A_4$. Then $x^2 = e$ and $y^3 = e$ hold, and the product, composed right to left, is $(1\,2)(3\,4)(1\,2\,3) = (2\,4\,3)$, of order $3$. So there is a homomorphism $Q \to A_4$ ([[grp.free.von-dyck]]). Its image contains an element of order $2$ and one of order $3$, so its order is divisible by $6$; $A_4$ has no subgroup of order $6$ ([[grp.classification.eg-a4-not-d6]]), so the image is all of $A_4$. Hence $|Q| \ge 12$, so $|Q| = 12$ and $Q \cong A_4$.
 
-<!-- unit: kind=false-statement id=grp.classification.false-class-equation-complete check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-class-equation-complete check=attacked,script -->
 **False: "two finite groups with the same class equation are isomorphic."**
 
 *Why it is tempting.* The class equation records the centre, the number of conjugacy classes and the size of each, and it named $A_4$ and $D_5$ in the examples above.
@@ -351,7 +370,7 @@ For a lower bound send $x \mapsto (1\,2)(3\,4)$ and $y \mapsto (1\,2\,3)$ in $A_
 
 *Where the argument fails.* The class equation records how many elements each class has, but not the orders of those elements. Two groups can have classes of the same sizes filled with elements of different orders: in $D_6$ the classes of size $3$ are reflections, in $\mathrm{Dic}_3$ they are elements of order $4$.
 
-<!-- unit: kind=false-statement id=grp.classification.false-statistics-and-class-equation-complete check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-statistics-and-class-equation-complete check=attacked,script -->
 **False: "two finite groups with the same order statistics and the same class equation are isomorphic."**
 
 *Why it is tempting.* Each of the two invariants fails alone, but the witnesses to the failure of one are separated by the other: $C_4 \times C_4$ and $C_2 \times Q_8$ have the same order statistics but one is abelian, and $D_4$ and $Q_8$ have the same class equation but different order statistics.
@@ -364,7 +383,7 @@ For a lower bound send $x \mapsto (1\,2)(3\,4)$ and $y \mapsto (1\,2\,3)$ in $A_
 
 *Where the argument fails.* Two invariants that each separate some pairs need not together separate all pairs. Neither records which element a given element squares to.
 
-<!-- unit: kind=false-statement id=grp.classification.false-more-elements-more-groups check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-more-elements-more-groups check=attacked,script -->
 **False: "the number of groups of order $n$ does not decrease as $n$ grows."**
 
 *Why it is tempting.* A larger set seems to leave more room for different multiplications, and the first values $\operatorname{gnu}(1), \dots, \operatorname{gnu}(4) = 1, 1, 1, 2$ do not decrease.
@@ -373,18 +392,18 @@ For a lower bound send $x \mapsto (1\,2)(3\,4)$ and $y \mapsto (1\,2\,3)$ in $A_
 
 *Where the argument fails.* The number of groups depends on how $n$ factorises, not on its size. A prime admits only the cyclic group, whatever its size; a number with a repeated prime factor or with a factor $p$ dividing $q - 1$ for another prime factor $q$ admits more.
 
-<!-- unit: kind=false-statement id=grp.classification.false-relations-hold-so-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.classification.false-relations-hold-so-isomorphic check=attacked -->
 **False: "if a group $H$ is generated by elements that satisfy the relations of a presentation, then $H$ is isomorphic to the group that the presentation defines."**
 
 *Why it is tempting.* In each example above, the candidate group was generated by elements satisfying the relations, and turned out to be the presented group.
 
-*Witness.* $V_4$ is generated by two elements $u, v$ with $u^2 = v^2 = e$. Let $P = \langle a, b \mid a^2 = b^2 = e \rangle$. For every $n \ge 2$, the reflections $s$ and $s r$ of $D_n$ square to $e$, so $a \mapsto s$, $b \mapsto s r$ defines a homomorphism $P \to D_n$ ([[grp.free.von-dyck]]); its image contains $s$ and $s \cdot s r = r$, hence all of $D_n$. So $P$ has at least $2n$ elements for every $n$, and $P$ is infinite. It is not $V_4$.
+*Witness.* $V_4$ is generated by two elements $u, v$ with $u^2 = v^2 = e$. Let $P = \langle a, b \mid a^2 = b^2 = e \rangle$. For every $n \ge 3$, the reflections $s$ and $s r$ of $D_n$ square to $e$, so $a \mapsto s$, $b \mapsto s r$ defines a homomorphism $P \to D_n$ ([[grp.free.von-dyck]]); its image contains $s$ and $s \cdot s r = r$, hence all of $D_n$. So $P$ has at least $2n$ elements for every $n$, and $P$ is infinite. It is not $V_4$.
 
 *Where the argument fails.* Von Dyck's theorem gives a homomorphism from the presented group onto $H$, which is a lower bound on the order of the presented group and nothing more. The step that was done in every example and is missing here is the upper bound: the relations $a^2 = b^2 = e$ say nothing about the order of $ab$, so no normal form with finitely many shapes exists.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Name each group up to isomorphism.
 
 (a) A group of order $10$ with five elements of order $2$.
@@ -410,7 +429,7 @@ In each case the list of groups of that order is complete ([[grp.classification.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Of the $28$ groups of order at most $15$, how many are cyclic, how many are abelian, and how many are not abelian?
 
 <details>
@@ -428,7 +447,7 @@ As a check, the abelian groups of each order agree with the structure theorem ([
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** A group $G$ of order $8$ has elements named $e, a, b, c, d, f, \dots$, different letters naming different elements. A fragment of its multiplication table reads:
 
 | $\cdot$ | $a$ | $b$ | $c$ |
@@ -452,7 +471,7 @@ From the table, $a^2 = c$, $b^2 = c$, $c^2 = e$, $ab = d$ and $ba = f$. Since $c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.04 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.04 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 4.** Fill in the missing step of this argument that $\mathrm{Dic}_3$ and $A_4$ have order statistics different from those of every abelian group of order $12$.
 
 > In an abelian group $H$ of order $12$, the solutions of $x^d = e$ form a subgroup, so their number $s_d(H)$ divides $12$ for every $d$. In $\mathrm{Dic}_3$, ______. In $A_4$ the solutions of $x^3 = e$ are $e$ and the eight $3$-cycles, so $s_3(A_4) = 9$, which does not divide $12$. Since the numbers $s_d$ are determined by the order statistics, neither group has the order statistics of an abelian group.
@@ -464,13 +483,15 @@ From the table, $a^2 = c$, $b^2 = c$, $c^2 = e$, $ab = d$ and $ba = f$. Since $c
 
 The elements of $\mathrm{Dic}_3$ have orders $1$ ($e$), $2$ ($a^3$), $3$ ($a^2, a^4$), $6$ ($a, a^5$) and $4$ (the six $a^i b$, each with square $a^3$). The orders dividing $4$ are $1, 2, 4$, which gives $1 + 1 + 6 = 8$. No smaller $d$ works: $s_2 = 2$ and $s_3 = 3$ both divide $12$.
 
+*Marking.* Accept any $d$ with $4 \mid d$ and $3 \nmid d$ in place of $4$ (for instance $d = 8$), with $s_d(\mathrm{Dic}_3) = 8$. The orders of the elements of $\mathrm{Dic}_3$ are $1, 2, 3, 4, 6$, and those dividing such a $d$ are $1, 2, 4$, so $s_d = 8$ again. No other $d$ fills the step: if $12 \mid d$ then $s_d = 12$, and if $4 \nmid d$ then the orders dividing $d$ are among $1, 2, 3, 6$ and $s_d$ is $1$, $2$, $3$ or $6$, each a divisor of $12$.
+
 **Techniques.** [[tech.count-elements-by-order]]: the step counts the solutions of $x^4 = e$ by sorting the elements by their order.
 
 **Where else.** [[grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test]]; [[grp.foundations.cyclic-by-counting]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Which groups of order at most $15$ have exactly four conjugacy classes? Which have exactly five?
 
 <details>
@@ -488,10 +509,10 @@ So neither the number of classes nor even the order together with it names a gro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Name each group.
 
-(a) $\langle a, b \mid a^4 = e,\ a^2 = b^2,\ b a b^{-1} = a^{-1} \rangle$.
+(a) $\langle x, y \mid x^4 = e,\ x^2 = y^2 = (xy)^2 \rangle$.
 (b) $\langle a, b \mid a^2 = b^2 = (ab)^6 = e \rangle$.
 
 <details>
@@ -499,7 +520,11 @@ So neither the number of classes nor even the order together with it names a gro
 
 **Answer.** (a) $Q_8$. (b) $D_6$.
 
-(a) Call the group $P$. The relation $b a b^{-1} = a^{-1}$ gives $b a = a^{-1} b$, so every $b$ in a word can be moved to the right past powers of $a$. Then $b^2 = a^2$ turns $b^2$ into a power of $a$, and $a^4 = e$. Every element is therefore $a^i b^j$ with $0 \le i < 4$ and $0 \le j < 2$, so $|P| \le 8$. For a lower bound, use the quaternions $\pm 1, \pm i, \pm j, \pm k$ under multiplication, with $i^2 = j^2 = k^2 = ijk = -1$. Send $a \mapsto i$ and $b \mapsto j$: then $i^4 = 1$, $i^2 = -1 = j^2$, and $j i j^{-1} = j i (-j) = (-k)(-j) = kj = -i = i^{-1}$. So the relations hold, and there is a homomorphism $P \to \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ whose image contains $i$, $j$ and so $k = ij$, hence all eight elements. So $|P| = 8$ and $P$ is isomorphic to this group, which is $Q_8$.
+(a) Call the group $P$. First turn the relations into those of the presentation of $Q_8$ in the notation above. The relation $(xy)^2 = x^2$ says $x y x y = x x$; cancelling $x$ on the left gives $y x y = x$, so $y x = x y^{-1}$. Since $y^2 = x^2$, also $y^{-2} = x^{-2}$, and so $y x y^{-1} = x y^{-2} = x x^{-2} = x^{-1}$. So $x^4 = e$, $y^2 = x^2$ and $y x y^{-1} = x^{-1}$ hold in $P$.
+
+Upper bound. The relation $y x y^{-1} = x^{-1}$ gives $y x = x^{-1} y$, so every $y$ in a word can be moved to the right past powers of $x$. Then $y^2 = x^2$ turns $y^2$ into a power of $x$, and $x^4 = e$. Every element is therefore $x^i y^j$ with $0 \le i < 4$ and $0 \le j < 2$, so $|P| \le 8$.
+
+Lower bound. Use the quaternions $\pm 1, \pm i, \pm j, \pm k$ under multiplication, with $i^2 = j^2 = k^2 = ijk = -1$, and send $x \mapsto i$ and $y \mapsto j$. Then $i^4 = 1$ and $i^2 = j^2 = -1$; and $ij = k$, since $ijk = -1$ and $k^{-1} = -k$ give $ij = -k^{-1} = k$, so $(ij)^2 = k^2 = -1$. So the relations hold, and by von Dyck's theorem ([[grp.free.von-dyck]]) there is a homomorphism $P \to \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ whose image contains $i$, $j$ and so $k = ij$, hence all eight elements. So $|P| = 8$ and $P$ is isomorphic to this group, which is $Q_8$.
 
 (b) Call the group $P$ and put $c = ab$, so $c^6 = e$. As in [[grp.classification.eg-recognise-from-presentation]], $a c a^{-1} = b a = (ab)^{-1} = c^{-1}$, and $b = a c$, so $P = \langle a, c \rangle$ and every element is $c^i a^j$ with $0 \le i < 6$, $0 \le j < 2$: $|P| \le 12$. In $D_6$ send $a \mapsto s$ and $b \mapsto s r$. Both are reflections, so the first two relations hold, and $s \cdot s r = r$ has order $6$. The image contains $s$ and $r$, so it is all of $D_6$. Hence $|P| = 12$ and $P \cong D_6$.
 
@@ -509,7 +534,7 @@ So neither the number of classes nor even the order together with it names a gro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Each of the following groups has order at most $15$. Find it on the list.
 
 (a) $\mathrm{Aut}(V_4)$. (b) $\mathrm{Aut}(C_{15})$. (c) $\mathrm{Inn}(Q_8)$. (d) $\mathrm{Inn}(D_6)$.
@@ -533,7 +558,7 @@ So neither the number of classes nor even the order together with it names a gro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.08 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.08 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 8.** Find $\mathrm{Aut}(S_3)$ and $\mathrm{Aut}(D_4)$ on the list.
 
 <details>
@@ -553,12 +578,12 @@ So neither the number of classes nor even the order together with it names a gro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.09 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.09 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 9.** True or false? Give a proof or a witness. Here "the list" is the list of the $28$ groups of order at most $15$.
 
 (a) Every group of odd order at most $15$ is abelian.
 (b) For every non-abelian group $G$ on the list, the index $[G : Z(G)]$ is even.
-(c) Exactly one group on the list has no subgroup of some order that divides its order.
+(c) Exactly one group $G$ on the list has a divisor $d$ of $|G|$ such that $G$ has no subgroup of order $d$.
 (d) A group on the list with exactly one element of order $2$ is cyclic or is $Q_8$.
 
 <details>
@@ -580,7 +605,7 @@ So neither the number of classes nor even the order together with it names a gro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find each group, or show that none exists.
 
 (a) The smallest non-abelian group with trivial centre.
@@ -607,7 +632,7 @@ So neither the number of classes nor even the order together with it names a gro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.11 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.11 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Find the wrong step.
 
 > *Claim.* A group $G$ of order $12$ with exactly three elements of order $2$ is isomorphic to $A_4$.
@@ -631,7 +656,7 @@ So neither the number of classes nor even the order together with it names a gro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.12 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.12 form=order-lines marking=rule level=2 check=attacked,script -->
 **Exercise 12.** The lines below, in the right order, prove: *a group $G$ of order $12$ with eight elements of order $3$ is isomorphic to $A_4$.* Two lines do not belong. Give the order of the others.
 
 - (A) A subgroup of order $3$ consists of $e$ and two elements of order $3$, and every element of order $3$ generates one.
@@ -657,7 +682,7 @@ F is false: by [[grp.sylow.normal-iff-unique]] a normal subgroup of order $3$, b
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** A group $G$ is a *direct product of two non-trivial subgroups* if it has normal subgroups $H, K \ne \lbrace e \rbrace$ with $H \cap K = \lbrace e \rbrace$ and $HK = G$.
 
 (a) Prove that $D_6$ is such a direct product, and that $D_4$ and $Q_8$ are not.
@@ -682,7 +707,7 @@ F is false: by [[grp.sylow.normal-iff-unique]] a normal subgroup of order $3$, b
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.14 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** For which $n \le 15$ is every group of order $n$ abelian? For which is every group of order $n$ cyclic? Give a reason for each $n$ that does not rest on reading the full list.
 
 <details>
@@ -702,8 +727,8 @@ F is false: by [[grp.sylow.normal-iff-unique]] a normal subgroup of order $3$, b
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.15 form=explore marking=judged level=3 check=script -->
-**Exercise 15.** Is the order statistics still a complete invariant at order $16$?
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.15 form=explore marking=judged level=3 check=attacked,script -->
+**Exercise 15.** Are the order statistics still a complete invariant at order $16$?
 
 (a) Compute the order statistics of $C_2 \times G$ for each of the five groups $G$ of order $8$, and of $C_4 \times C_4$.
 (b) Which of these six groups share their order statistics? Show that no two of the six are isomorphic.
@@ -721,17 +746,25 @@ F is false: by [[grp.sylow.normal-iff-unique]] a normal subgroup of order $3$, b
 
 (c) As computed in [[grp.classification.false-statistics-and-class-equation-complete]], $M$ has $2{:}3,\ 4{:}12$. It is not abelian ($b a b^{-1} = a^{-1} \ne a$), so it is not $C_4 \times C_4$.
 
-(d) Count the elements that are squares. In $C_4 \times C_4$ (additively) the doubles are $\lbrace 0, 2 \rbrace \times \lbrace 0, 2 \rbrace$: four. In $C_2 \times Q_8$ every square is $(e, e)$ or $(e, a^2)$: two. In $M$ the squares are $e$, $a^2$, $b^2$ (computed in the false statement), three. So the number of squares separates all three. The number of subgroups of each order does less: the script finds that $C_4 \times C_4$ and $M$ both have $3$ subgroups of order $2$, $7$ of order $4$ and $3$ of order $8$, while $C_2 \times Q_8$ has $3$, $7$ and $7$. So that invariant separates $C_2 \times Q_8$ from the other two but not $M$ from $C_4 \times C_4$.
+(d) Count the elements that are squares. In $C_4 \times C_4$ (additively) the doubles are $\lbrace 0, 2 \rbrace \times \lbrace 0, 2 \rbrace$: four. In $C_2 \times Q_8$ every square is $(e, e)$ or $(e, a^2)$: two. In $M$ the squares are $e$, $a^2$, $b^2$ (computed in the false statement), three. So the number of squares separates all three.
+
+The number of subgroups of each order does less. Count them in each of the three groups $G$. Each has three elements of order $2$: $(2, 0)$, $(0, 2)$, $(2, 2)$ in $C_4 \times C_4$ (additively); $a^2$, $b^2$, $a^2 b^2$ in $M$; $(c, e)$, $(e, a^2)$, $(c, a^2)$ in $C_2 \times Q_8$, where $c$ generates $C_2$. In each group they are central (in $M$ because its centre is $\lbrace a^i b^j : i, j \text{ even} \rbrace$), and the product of any two of them is the third.
+
+- *Order $2$.* One subgroup for each element of order $2$: three.
+- *Order $4$.* A group of order $4$ is $C_4$ or $V_4$. Each of the twelve elements of order $4$ generates a cyclic subgroup of order $4$, which holds exactly two of them, $g$ and $g^{-1}$; so there are $12 / 2 = 6$ cyclic subgroups of order $4$. A subgroup isomorphic to $V_4$ consists of $e$ and three elements of order $2$; there are only three, and with $e$ they form a subgroup, so there is exactly one. In all, seven.
+- *Order $8$.* A subgroup $H$ of order $8$ has index $2$, so it is normal and $G/H$ has order $2$; every square of $G/H$ is its identity, so $H$ contains every square of $G$ ([[grp.cosets.index-two-normal]]), and hence the subgroup $S$ that the squares generate. $S$ is normal, since a conjugate of a square is a square. By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups of index $2$ of $G$ containing $S$ match the subgroups of index $2$ of $G/S$, so the two counts are equal. Every element of $G/S$ squares to the identity, so each is its own inverse, and $G/S$ is abelian, because $uv = (uv)^{-1} = v^{-1} u^{-1} = vu$. In $C_4 \times C_4$ the squares already form the subgroup $S = \lbrace 0, 2 \rbrace \times \lbrace 0, 2 \rbrace$ of order $4$; in $M$ the squares $e$, $a^2$, $b^2$ generate $S = \lbrace e, a^2, b^2, a^2 b^2 \rbrace$, of order $4$; in $C_2 \times Q_8$, $S = \lbrace (e, e), (e, a^2) \rbrace$ has order $2$. In the first two, $G/S$ has order $4$ and is $V_4$, whose subgroups of index $2$ are the three subgroups of order $2$: three. In $C_2 \times Q_8$, $G/S$ has order $8$ with every element of order at most $2$, and its subgroups of index $2$ have order $4$. Each such subgroup is $\lbrace e, u, v, uv \rbrace$ for two different non-identity elements $u$, $v$, and contains three such pairs; there are $7 \cdot 6 / 2 = 21$ pairs, so $21 / 3 = 7$ subgroups.
+
+So $C_4 \times C_4$ and $M$ both have $3$, $7$ and $3$ subgroups of orders $2$, $4$ and $8$, while $C_2 \times Q_8$ has $3$, $7$ and $7$, as the script also confirms. That invariant separates $C_2 \times Q_8$ from the other two but not $M$ from $C_4 \times C_4$.
 
 A reader may go on to ask how many groups of order $16$ share the order statistics $2{:}3,\ 4{:}12$. The three found here are all that occur among the groups built in this exercise; whether there are others among the $14$ groups of order $16$ reported in [[grp.classification.eg-census-of-small-groups]] is left open here and belongs to the lesson on orders $16$ to $31$.
 
-**Techniques.** [[tech.tabulate-and-guess]]: parts (a) and (c) tabulate the order statistics, and the table suggests the question of (d). [[tech.distinguish-by-an-invariant]] in (b) and (d). [[tech.count-elements-by-order]] in (a), through the solutions of $x^d = e$.
+**Techniques.** [[tech.tabulate-and-guess]]: parts (a) and (c) tabulate the order statistics, and the table suggests the question of (d). [[tech.distinguish-by-an-invariant]] in (b) and (d). [[tech.count-elements-by-order]] in (a), through the solutions of $x^d = e$, and in (d) for the subgroups of orders $2$ and $4$. [[tech.lift-from-a-quotient]] in (d), where the subgroups of index $2$ are counted in the quotient by the subgroup generated by the squares.
 
 **Where else.** [[grp.classification.false-order-statistics-complete]]; [[x.grp.classification.what-classifying-means.12]]; [[grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test]], whose comparison paragraph explains why order $16$ is where the failure appears.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.16 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.classification.list-up-to-15.16 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 16.** For which $n \le 15$ do the groups of order $n$ have pairwise different class equations?
 
 <details>
@@ -767,11 +800,13 @@ Where there is one group of order $n$ there is nothing to separate: $n = 1, 2, 3
 
 **[[tech.search-the-small-groups-first]]: test a statement on the standard small groups in turn.** With all $28$ groups of order at most $15$ in hand, a statement about small groups can be tested on every one of them. Used in Exercise 9, where each part is settled group by group, and in Exercise 10(a) to (c), where the smallest witness is found by going up the list. Where else: [[grp.classification.false-order-pq-cyclic]]; [[grp.zoo.counterexamples]].
 
+**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take preimages.** Used in Exercise 15(d), where the subgroups of index $2$ of three groups of order $16$ are counted as the subgroups of index $2$ of the quotient by the subgroup generated by the squares. Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]]; [[grp.abelian.converse-of-lagrange]].
+
 Exercises 2, 5, 13 and 14 use none of these techniques; each says so in its solution, with what it does instead.
 
 ## Connections
 
-- **What the list uses.** Every earlier lesson of this cluster: [[grp.classification.order-up-to-7]], [[grp.classification.order-8]], [[grp.classification.order-2p]] and the examples of orders $9$ and $15$ in the same lesson, and [[grp.classification.order-12]]; behind them Lagrange's theorem, the Sylow theorems and the result that groups of order $p^2$ are abelian ([[grp.pgroups.order-p-squared]]). The lesson adds no new case of completeness; its new content is that one invariant, the order statistics, proves distinctness for all $28$ groups at once.
+- **What the list uses.** Every earlier lesson of this cluster: [[grp.classification.order-up-to-7]], [[grp.classification.order-8]], [[grp.classification.order-2p]] and, from the same lesson, the examples of orders $9$ and $15$ ([[grp.classification.eg-order-9]], [[grp.classification.eg-order-15]]), and [[grp.classification.order-12]]; behind them Lagrange's theorem, the Sylow theorems and the result that groups of order $p^2$ are abelian ([[grp.pgroups.order-p-squared]]). The lesson adds no new case of completeness; its new content is that one invariant, the order statistics, proves distinctness for all $28$ groups at once.
 - **What it is sharp against.** The theorem [[grp.classification.order-statistics-complete-up-to-15]] fails at order $16$, by [[grp.classification.false-order-statistics-complete]]; and order statistics with the class equation together still fail there, by [[grp.classification.false-statistics-and-class-equation-complete]]. The class equation alone fails already at order $4$ ([[grp.classification.false-class-equation-complete]]).
 - **What it is the same idea as.** The lemma [[grp.classification.solutions-of-x-to-the-d-in-abelian]] and the characterisation of cyclic groups by counting ([[grp.foundations.cyclic-by-counting]]) both read the structure of a group from the numbers $s_d$. For abelian groups the order statistics are a complete invariant in every order ([[x.grp.classification.what-classifying-means.13]], through the structure theorem [[grp.abelian.finite-structure]]); this lesson's theorem is the statement that up to order $15$ the non-abelian groups add no collision.
 - **What uses it.** The recognition method of this lesson, a complete list and invariants computed on it, is how the later lessons on orders $4p$ and $30$ and the mixed sheet name the groups they meet. Presentations are named by the method of [[grp.classification.eg-recognise-from-presentation]], which rests on von Dyck's theorem ([[grp.free.von-dyck]]) for the lower bound and on a normal form for the upper bound; [[grp.classification.false-relations-hold-so-isomorphic]] shows what happens without the upper bound.
@@ -779,8 +814,24 @@ Exercises 2, 5, 13 and 14 use none of these techniques; each says so in its solu
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs and solutions. No unit is marked `attacked`, and the front matter records no objections.
+**Attack, round 1 (2026-12-05).** A second agent read the whole lesson: every unit, the front matter and the sections on techniques and connections. It re-derived every proof and solution by hand, rebuilt the $28$ groups and the groups of order $16$ used here as multiplication tables, ran coset enumeration on every presentation, and found every entry of the table, every value of $s_d$ in Proof B, every answer to the exercises, the values of $\operatorname{gnu}$ and the count $28$ correct. It raised fifteen objections: four errors (three in the record, one misleading answer), one gap, two unclear points and eight nits. Each was checked by recomputation before it was answered (the order statistics of $Q_{16}$, the presentation of Exercise 6(a), the values $s_d(\mathrm{Dic}_3)$ and the subgroup counts at order $16$, with sympy and the check script). All fifteen were accepted and are resolved; none is open, and no unit is disputed. Every unit is now marked `attacked`.
 
-**Script.** `checks/list_up_to_15.py` builds all $28$ groups of the list as explicit multiplication tables (cyclic and direct products by addition, $D_n$ and the dicyclic groups by their normal forms, $A_4$ as even permutations), checks the group axioms in full, and asserts: the orders and the counts $\operatorname{gnu}(1), \dots, \operatorname{gnu}(15)$; that no two listed groups of the same order are isomorphic, by a brute-force search for an isomorphism that does not use the order statistics; every entry of the table (order statistics, order of the centre, being abelian, class equation), the formula $\varphi(d)$ for cyclic groups and the dihedral class equations; the order of every presentation in the table, by sympy's coset enumeration; the relation between $s_d$ and the order statistics; the lemma for every abelian group on the list and every $d \le 15$; that the order statistics differ for every pair of the same order; every value of $s_d$ in Proof B, and that $C_2 \times Q_8$ passes the divisibility test; the claims of the pair and of the three recognition examples (including the maps of the presentation example and the identities $x v w = e$, $xv = vx$ in $A_4$); the witnesses to the four false statements (the three groups of order $16$, their order statistics, class equations, centres and numbers of squares, and that they are pairwise non-isomorphic; the drops in $\operatorname{gnu}$; the dihedral images of $\langle a, b \mid a^2 = b^2 = e \rangle$ for $n \le 8$); and the answers to all sixteen exercises, including the automorphism groups of Exercises 7 and 8 computed by brute force and identified on the list, and the subgroup counts at order $16$ in Exercise 15. It also asserts that the two numbers "elements of order $2$" and "largest order of an element" separate all $28$ groups, as remarked after Proof A.
+1. Front matter `checks.attack`, *error (record).* It recorded an attack dated 2026-12-04 with no objections, while this section said the lesson had not been attacked; no attack had taken place. *Fixed:* `checks.attack` now records this round: dated 2026-12-05, fifteen objections, none open.
+2. Check record, paragraph on the script, *error (record).* It said the script asserts that "elements of order $2$" and "largest order of an element" separate all $28$ groups; across orders they do not ($S_3$ and $A_4$ both give $3, 3$; $C_4$ and $Q_8$ both give $1, 4$). *Fixed:* the assertion in the script already keys on the order as well, so it checks the right statement; the record now says "the groups of each order", the script's comment and printed label say the same, and the script also asserts that without the order the two numbers collide.
+3. Units marked `script` whose claims the script cannot check: [[grp.classification.order-up-to-15]], [[grp.classification.order-up-to-15.proof-assemble]], [[grp.classification.order-statistics-complete-up-to-15]] (part 2 rests on completeness), [[grp.classification.solutions-of-x-to-the-d-in-abelian]] and its proof (a statement about every finite abelian group), [[x.grp.classification.list-up-to-15.13]] and [[x.grp.classification.list-up-to-15.14]] (judged proofs), *error (record).* *Fixed:* `script` is removed from all seven. The rule now applied is that `script` stays on a unit when every computation it makes about named groups is asserted, and goes when the unit's own content is a general statement or a proof to be judged. By the same rule `script` is also removed from [[grp.classification.false-relations-hold-so-isomorphic]], whose witness is infinite and whose images onto $D_n$ the script samples only for $n \le 8$ (objection 13). Units that identify a group by citing the completeness of a list proved in an earlier lesson keep `script` where every computation they make is asserted; that completeness is cited, not scripted. The opening pair [[grp.classification.pair-two-identifications]] now also loses `script`, because its answer at order $16$ (objection 4) rests on [[grp.pgroups.unique-subgroup-of-order-p]], which is planned and not yet written; the script asserts its computations.
+4. [[grp.classification.pair-two-identifications]], revealed answer, *error (misleading).* The prompt asked whether the same fact ("not cyclic, exactly one element of order $2$") would name a group of order $16$; the answer discussed a different fact and read as "no", whereas the fact does name $Q_{16}$, through the theorem that a $2$-group with one involution is cyclic or generalised quaternion. *Fixed:* the answer now says yes, names $Q_{16}$ with its order statistics $2{:}1,\ 4{:}10,\ 8{:}4$, says that the identification comes from [[grp.pgroups.unique-subgroup-of-order-p]] and not from a list, and then gives a fact of the same kind that fails ("three of order $2$, twelve of order $4$", shared by $C_4 \times C_4$, $C_2 \times Q_8$ and $C_4 \rtimes C_4$). The script asserts the order statistics of $Q_{16}$ and that it is not cyclic; the unit is no longer marked `script` (objection 3).
+5. [[grp.classification.eg-table-up-to-15]], class equations of $D_n$, *unclear.* "Conjugate to every $r^j s$ with $j - k$ even" did not give one class of reflections for odd $n$ when $j$ and $k$ are read in $0, \dots, n - 1$. *Fixed:* exponents are now read modulo $n$; the text says that $r^k s$ is conjugate to $r^j s$ when $j \equiv k + 2t \pmod n$, that every residue has this form when $n$ is odd, and that for even $n$ both conjugating moves keep the parity of the exponent, so the two classes are exactly the two parities.
+6. [[x.grp.classification.list-up-to-15.15]], part (d), *gap.* The subgroup counts at order $16$ rested only on "the script finds". *Fixed:* the solution now counts by hand: three subgroups of order $2$; six cyclic subgroups of order $4$ from the twelve elements of order $4$ and one Klein four-group from the three central involutions; and the subgroups of order $8$ as the subgroups of index $2$ of the quotient by the subgroup generated by the squares, which is $V_4$, $V_4$ and of order $8$ with every element of order at most $2$, giving $3$, $3$ and $7$. The script asserts each step. [[grp.homs.correspondence]] is added to `assumes`, and [[tech.lift-from-a-quotient]] to the techniques of the lesson and of the exercise.
+7. Front matter `assumes`, *nit.* [[grp.classification.eg-a4-not-d6]], [[grp.classification.eg-order-9]], [[grp.classification.eg-order-15]], [[grp.classification.false-order-statistics-complete]] and [[grp.abelian.finite-structure]] were used but not listed. *Fixed:* all five are added with reasons, and so are [[grp.pgroups.unique-subgroup-of-order-p]], [[grp.zoo.dicn]] and [[grp.homs.correspondence]], which the fixes of objections 4 and 6 introduce; the reason for [[grp.cosets.index-two-normal]] now names Exercise 15(d).
+8. [[grp.classification.order-statistics]], *nit.* The written list leaves out the identity, so "the sum of the counts over the divisors of $d$" read literally gives $s_2(D_4) = 5$, not $6$. *Fixed:* the definition now says that the divisor $1$ contributes the identity and gives $s_2(D_4) = 1 + 5 = 6$.
+9. [[x.grp.classification.list-up-to-15.06]], part (a), *nit.* The presentation to be named was word for word the presentation of $Q_8$ in the notation paragraph. *Fixed:* part (a) is now $\langle x, y \mid x^4 = e,\ x^2 = y^2 = (xy)^2 \rangle$, and the solution first derives $y x y^{-1} = x^{-1}$ from the relations, then bounds the order by a normal form and maps onto the quaternions by von Dyck's theorem. The script asserts the order $8$ by coset enumeration, that adding the relator $y x y^{-1} x$ does not shrink the group, and the relations among the images.
+10. [[x.grp.classification.list-up-to-15.02]], *nit.* The statement of [[grp.classification.order-up-to-15]] already said that twenty of the groups are abelian and eight are not. *Fixed:* that sentence is removed from the theorem; the exercise is unchanged.
+11. [[x.grp.classification.list-up-to-15.04]], *nit (marking).* Other values of $d$ fill the step equally well. *Fixed:* the solution now has a marking note accepting exactly the $d$ with $4 \mid d$ and $3 \nmid d$, each with $s_d(\mathrm{Dic}_3) = 8$, and says why no other $d$ works. The script asserts this for every $d \le 48$.
+12. [[x.grp.classification.list-up-to-15.09]], part (c), *unclear.* "No subgroup of some order that divides its order" could be misread. *Fixed:* it now reads "has a divisor $d$ of $|G|$ such that $G$ has no subgroup of order $d$".
+13. [[grp.classification.false-relations-hold-so-isomorphic]], *nit.* The witness said "for every $n \ge 2$", but whether [[grp.zoo.dn]] defines $D_2$ is not stated, and $n \ge 3$ suffices; and the script checks the dihedral images only for $n \le 8$. *Fixed:* the witness now says $n \ge 3$, the script's loop starts at $3$, and the unit is no longer marked `script` (objection 3): that the presented group is infinite rests on the proof.
+14. Connections, first item, *nit.* "The examples of orders $9$ and $15$ in the same lesson" did not say which lesson. *Fixed:* the item names [[grp.classification.eg-order-9]] and [[grp.classification.eg-order-15]].
+15. Whole lesson, *nit.* "The order statistics is" and "the order statistics are" were both used. *Fixed:* the plural is used throughout, as in [[lesson.grp.classification.what-classifying-means]]; the definition, the remark after it and the statement of Exercise 15 were changed.
 
-The script cannot check completeness: that every group of order at most $15$ is on the list rests on the proofs cited in [[grp.classification.order-up-to-15.proof-assemble]]. The statement in Exercise 14 that the pattern "$n$ and $\varphi(n)$ coprime" holds for every $n$ is reported, not checked; the script checks it for $n \le 15$ only.
+**Script.** `checks/list_up_to_15.py` builds all $28$ groups of the list as explicit multiplication tables (cyclic and direct products by addition, $D_n$ and the dicyclic groups by their normal forms, $A_4$ as even permutations), checks the group axioms in full, and asserts: the orders and the counts $\operatorname{gnu}(1), \dots, \operatorname{gnu}(15)$ of the groups on the list; that no two listed groups of the same order are isomorphic, by a brute-force search for an isomorphism that does not use the order statistics; every entry of the table (order statistics, order of the centre, being abelian, class equation), the formula $\varphi(d)$ for cyclic groups and the dihedral class equations; the order of every presentation in the table, by sympy's coset enumeration; the relation between $s_d$ and the order statistics; the lemma for every abelian group on the list and every $d \le 15$ (instances only); that the order statistics differ for every pair of the same order; every value of $s_d$ in Proof B, and that $C_2 \times Q_8$ passes the divisibility test; the claims of the pair, including the order statistics of $Q_{16}$, and of the three recognition examples (including the maps of the presentation example and the identities $x v w = e$, $xv = vx$ in $A_4$); the witnesses to the four false statements (the three groups of order $16$, their order statistics, class equations, centres and numbers of squares, and that they are pairwise non-isomorphic; the drops in $\operatorname{gnu}$; the dihedral images of $\langle a, b \mid a^2 = b^2 = e \rangle$ for $3 \le n \le 8$); and the answers to all sixteen exercises, including the automorphism groups of Exercises 7 and 8 computed by brute force and identified on the list, the accepted fills of Exercise 4, both presentations of Exercise 6, and the subgroup counts at order $16$ in Exercise 15 with each step of the hand count. It also asserts that the two numbers "elements of order $2$" and "largest order of an element" separate the groups of each order, as remarked after Proof A, and that across different orders they do not.
+
+The script cannot check completeness: that every group of order at most $15$ is on the list rests on the proofs cited in [[grp.classification.order-up-to-15.proof-assemble]]. So [[grp.classification.order-up-to-15]], its proof [[grp.classification.order-up-to-15.proof-assemble]] and the theorem [[grp.classification.order-statistics-complete-up-to-15]] (whose part 2 rests on completeness) are not marked `script`. Nor are the lemma [[grp.classification.solutions-of-x-to-the-d-in-abelian]] and its proof, which are about every finite abelian group; [[grp.classification.false-relations-hold-so-isomorphic]], whose witness is infinite; Exercises 13 and 14, whose content is a proof to be judged; and the opening pair, whose answer at order $16$ rests on a planned theorem. The script asserts the instances of all of these on the groups it builds. The statement in Exercise 14 that the pattern "$n$ and $\varphi(n)$ coprime" holds for every $n$ is reported, not checked; the script checks it for $n \le 15$ only. That $Q_{16}$ is the only non-cyclic group of order $16$ with one element of order $2$ rests on [[grp.pgroups.unique-subgroup-of-order-p]], not on the script.

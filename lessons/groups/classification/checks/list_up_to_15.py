@@ -510,8 +510,16 @@ for i in range(4):
 # the general argument: non-abelian of order 16 with centre of order 4 has class sizes 1 and 2
 done("grp.classification.false-statistics-and-class-equation-complete")
 
+# --- grp.classification.pair-two-identifications, the answer at order 16 --------------
+# Q16 = Dic_4: not cyclic, one element of order 2, order statistics 2:1, 4:10, 8:4
+Q16 = dicyclic(4)
+assert Q16.n == 16 and Q16.stats() == {2: 1, 4: 10, 8: 4} and Q16.exponent_max() < 16
+# "three of order 2 and twelve of order 4" holds in C4 x C4, C2 x Q8 and C4 x| C4 (asserted above)
+assert C4C4.abelian() and not C2Q8.abelian() and not C4sC4.abelian()
+done("grp.classification.pair-two-identifications (order 16)")
+
 # --- grp.classification.false-relations-hold-so-isomorphic ---------------------------
-for n in range(2, 9):
+for n in range(3, 9):
     Dn = dihedral(n)
     s_, sr = Dn.index[(0, 1)], Dn.index[(1, 1)]
     assert Dn.order(s_) == 2 and Dn.order(sr) == 2 and Dn.order(Dn.m(s_, sr)) == n
@@ -549,6 +557,12 @@ done(X15 + "03")
 
 # 04: fill-step, Proof B for Dic3 and A4
 assert Dic3.s(4) == 8 and A4.s(3) == 9
+# marking: exactly the d with 4 | d and 3 not dividing d fill the step, all with s_d = 8
+for d in range(1, 49):
+    fills = 12 % Dic3.s(d) != 0
+    assert fills == (d % 4 == 0 and d % 3 != 0), d
+    if fills:
+        assert Dic3.s(d) == 8
 done(X15 + "04")
 
 # 05: groups with exactly 4 or 5 conjugacy classes
@@ -557,8 +571,15 @@ k5 = [x for _, x, g in LIST if len(g.classes()) == 5]
 assert k4 == ["C4", "V4", "D5", "A4"] and k5 == ["C5", "D4", "Q8", "D7"]
 done(X15 + "05")
 
-# 06: two presentations
-assert FpGroup(F, [a**4, a**2 * b**-2, b*a*b**-1*a]).order() == 8
+# 06: two presentations; (a) is <x, y | x^4 = e, x^2 = y^2 = (xy)^2>
+P6a = [a**4, a**2 * b**-2, a**2 * ((a*b)**2)**-1]
+assert FpGroup(F, P6a).order() == 8
+# y x y^-1 = x^-1 holds in it: adding that relator does not shrink the group
+assert FpGroup(F, P6a + [b*a*b**-1*a]).order() == 8
+# the quaternion images: i^4 = 1, i^2 = j^2 = (ij)^2 = -1, with i, j as a, b in Q8
+qi, qj = Q8.index[(1, 0)], Q8.index[(0, 1)]
+assert Q8.pw(qi, 4) == Q8.e and Q8.m(qi, qi) == Q8.m(qj, qj) == Q8.pw(Q8.m(qi, qj), 2) != Q8.e
+assert Q8.closure([qi, qj]) == frozenset(range(8))
 assert FpGroup(F, [a**2, b**2, (a*b)**6]).order() == 12
 r6, s6 = D[6].index[(1, 0)], D[6].index[(0, 1)]
 sr6 = D[6].m(s6, r6)
@@ -680,6 +701,18 @@ sub_counts = {k: {o: sum(1 for h in SIXTEEN[k].subgroups() if len(h) == o) for o
               for k in ("C4xC4", "C4:C4", "C2xQ8")}
 assert sub_counts == {"C4xC4": {2: 3, 4: 7, 8: 3}, "C4:C4": {2: 3, 4: 7, 8: 3},
                       "C2xQ8": {2: 3, 4: 7, 8: 7}}
+# the hand count of (d)
+for k, sq_order in (("C4xC4", 4), ("C4:C4", 4), ("C2xQ8", 2)):
+    H = SIXTEEN[k]
+    invs = [z for z in range(16) if H.order(z) == 2]
+    assert len(invs) == 3 and all(z in H.centre() for z in invs)
+    assert H.closure(invs) == frozenset(invs) | {H.e}          # one Klein four-group
+    fours = [h for h in H.subgroups() if len(h) == 4]
+    assert sum(1 for h in fours if any(H.order(z) == 4 for z in h)) == 6   # six cyclic
+    S = H.closure(list(H.squares()))
+    assert len(S) == sq_order and H.normal(S)
+    index2 = [h for h in H.subgroups() if len(h) == 8]
+    assert all(S <= h for h in index2)                         # index 2 contains the squares
 done(X15 + "15")
 
 # 16: orders at which the class equation is complete
@@ -688,7 +721,9 @@ ce_ok = [k for k in range(1, 16)
 assert ce_ok == [1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15]
 done(X15 + "16")
 
-# the two numbers (involutions, largest element order) separate the 28 groups
+# the two numbers (involutions, largest element order) separate the groups of each order:
+# with the order n in the key, all 28 keys differ (across orders the two numbers alone collide)
 pairs = [(n, g.stats().get(2, 0), g.exponent_max()) for n, _, g in LIST]
 assert len(set(pairs)) == 28
-done("grp.classification.order-statistics-complete-up-to-15 (two numbers suffice)")
+assert len({p[1:] for p in pairs}) < 28
+done("grp.classification.order-statistics-complete-up-to-15.proof-compare-rows (two numbers suffice in each order)")

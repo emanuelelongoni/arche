@@ -31,7 +31,7 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 | 06-order-12-completeness | 16 | 14 (two rounds) | 0 | 0 |
 | 07-list-up-to-15 | 16 | 23 (two rounds) | 0 | 0 |
 | 08-orders-4p-and-p-squared-q | 17 | 27 (round 1; round 2 pending) | 0 | 0 |
-| 09-order-30 | 15 | not yet attacked | | |
+| 09-order-30 | 15 | 18 (round 1; round 2 pending) | 0 | 0 |
 | 10-orders-16-to-31-and-counting | not yet written | | | |
 | 11-simple-groups-up-to-200 | not yet written | | | |
 | 12-mixed-sheet | not yet written | | | |

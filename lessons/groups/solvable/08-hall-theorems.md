@@ -78,7 +78,7 @@ connections:
     reason: A solvable group need have subgroups only of the orders coprime to their index, as A_4 shows; a supersolvable group has subgroups of every order dividing its order.
 checks:
   scripts: [checks/hall_theorems.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 5, open: 0, note: "one round so far: round 1 read the whole lesson, every unit, and raised 5 objections (error 0, gap 0, unclear 1, nit 4), all accepted and fixed; none rejected or disputed. A second attack will follow on the 5 units changed in round 1."}
 ---
 
 # Hall subgroups and Hall's theorems
@@ -95,7 +95,7 @@ Two facts are used without comment. First, if $M$ is a normal subgroup of $G$, t
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5 check=script -->
+<!-- unit: kind=pair id=grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5 check=attacked,script -->
 **Subgroups whose order is coprime to their index, in two groups of order divisible by three primes.**
 
 *Case 1: $D_{15}$, of order $30 = 2 \cdot 3 \cdot 5$.* Let $r$ be a rotation of order $15$ and $s$ a reflection, so that $D_{15} = \lbrace r^k, r^k s : 0 \le k < 15 \rbrace$ and $srs^{-1} = r^{-1}$. Write $R = \langle r \rangle$. Each $r^k s$ has order $2$, because $(r^k s)^2 = r^k (s r^k s^{-1}) = r^k r^{-k} = e$. The divisors $d$ of $30$ with $d$ coprime to $30/d$ are $1, 2, 3, 5, 6, 10, 15, 30$; look at $6$, $10$ and $15$.
@@ -129,14 +129,14 @@ This is Sylow's theorem with a single prime replaced by a set of primes. It hold
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.solvable.p-complement check=none -->
+<!-- unit: kind=definition id=grp.solvable.p-complement check=attacked -->
 **Definition ($p$-complements; Hall subgroups by their order).** Let $G$ be a finite group of order $n$ and $p$ a prime. A **$p$-complement** of $G$ is a Hall $p'$-subgroup: a subgroup $H$ with $p \nmid |H|$ and $[G:H]$ a power of $p$.
 
 *Order criterion.* For any set of primes $\pi$, a subgroup $H$ of $G$ is a Hall $\pi$-subgroup if and only if $|H| = n_\pi$. Indeed $n = |H| \cdot [G:H]$. If $|H|$ is a $\pi$-number and $[G:H]$ a $\pi'$-number, then by unique factorisation every prime power $p^{a_p}$ exactly dividing $n$ with $p \in \pi$ divides $|H|$, and none with $p \notin \pi$ does, so $|H| = n_\pi$. Conversely, if $|H| = n_\pi$, then $|H|$ is a $\pi$-number and $[G:H] = n_{\pi'}$ is a $\pi'$-number.
 
 So a $p$-complement is a subgroup of order $n / n_p$, whose index is the order of a Sylow $p$-subgroup. A Hall $\lbrace p \rbrace$-subgroup is a Sylow $p$-subgroup; the trivial subgroup is the Hall $\pi$-subgroup when no prime of $\pi$ divides $n$, and $G$ is its own Hall $\pi$-subgroup when every prime dividing $n$ lies in $\pi$. In particular, if $p$ does not divide $n$, the only $p$-complement of $G$ is $G$. Since all primes outside the prime divisors of $n$ play no part, $\pi$ may always be replaced by its intersection with the set of primes dividing $n$.
 
-<!-- unit: kind=theorem id=grp.solvable.hall-existence check=none -->
+<!-- unit: kind=theorem id=grp.solvable.hall-existence check=attacked -->
 **Theorem (Hall's theorem).** Let $G$ be a finite solvable group and $\pi$ a set of primes. Then:
 
 (a) $G$ has a Hall $\pi$-subgroup;
@@ -145,17 +145,17 @@ So a $p$-complement is a subgroup of order $n / n_p$, whose index is the order o
 
 For $\pi = \lbrace p \rbrace$ this is Sylow's existence and conjugacy theorem for solvable groups. Sylow's theorems hold in every finite group; for sets of two or more primes, solvability cannot be dropped from either part ([[grp.solvable.false-hall-subgroups-exist-in-every-group]], [[grp.solvable.false-hall-subgroups-conjugate-in-every-group]]). Both proofs below use solvability in one way only: every non-trivial group they meet (the group itself, its quotients, some of its subgroups) has a minimal normal subgroup of prime power order.
 
-<!-- unit: kind=theorem id=grp.solvable.hall-containment check=none -->
+<!-- unit: kind=theorem id=grp.solvable.hall-containment check=attacked -->
 **Theorem (containment).** Let $G$ be a finite solvable group, $\pi$ a set of primes and $K$ a $\pi$-subgroup of $G$. Then $K$ lies in a Hall $\pi$-subgroup of $G$. Consequently, if $H$ is any Hall $\pi$-subgroup of $G$, then $K \le gHg^{-1}$ for some $g \in G$, and the Hall $\pi$-subgroups of $G$ are exactly the $\pi$-subgroups that are maximal under inclusion among $\pi$-subgroups.
 
 The consequences follow from the first sentence and [[grp.solvable.hall-existence]]: the Hall $\pi$-subgroup containing $K$ is conjugate to $H$; a $\pi$-subgroup maximal under inclusion lies in a Hall $\pi$-subgroup and so equals it; and a Hall $\pi$-subgroup $H$ is contained in no larger $\pi$-subgroup, since a $\pi$-subgroup has order a $\pi$-number dividing $|G|$, so at most $|G|_\pi = |H|$. The theorem fails without solvability ([[grp.solvable.false-pi-subgroup-lies-in-hall-subgroup-in-every-group]]).
 
-<!-- unit: kind=theorem id=grp.solvable.hall-frattini-argument check=none -->
+<!-- unit: kind=theorem id=grp.solvable.hall-frattini-argument check=attacked -->
 **Theorem (the Frattini argument for Hall subgroups).** Let $G$ be a finite group, $N$ a solvable normal subgroup of $G$, $\pi$ a set of primes and $H$ a Hall $\pi$-subgroup of $N$. Then $G = N\, N_G(H)$.
 
 Only $N$ need be solvable, not $G$. Solvability of $N$ is used only to know that the Hall $\pi$-subgroups of $N$ are conjugate in $N$; without it the conclusion can fail ([[grp.solvable.false-hall-frattini-without-solvability]]).
 
-<!-- unit: kind=theorem id=grp.solvable.hall-subgroups-from-p-complements check=none -->
+<!-- unit: kind=theorem id=grp.solvable.hall-subgroups-from-p-complements check=attacked -->
 **Theorem (Hall subgroups from $p$-complements).** Let $G$ be a finite group of order $n$, let $P$ be the set of primes dividing $n$, and suppose that for each $p \in P$ the group $G$ has a $p$-complement $H_p$. Then for every subset $S$ of $P$,
 
 $$\Big[ G : \bigcap_{p \in S} H_p \Big] = \prod_{p \in S} n_p ,$$
@@ -164,10 +164,10 @@ and for every set of primes $\pi$ the intersection $\bigcap_{p \in P \setminus \
 
 No solvability is assumed. For a given $\pi$ the proof uses $H_p$ only for the primes $p \in P \setminus \pi$; so a finite group has a Hall $\pi$-subgroup as soon as it has a $p$-complement for each prime $p$ dividing its order with $p \notin \pi$.
 
-<!-- unit: kind=definition id=grp.solvable.sylow-system check=none -->
+<!-- unit: kind=definition id=grp.solvable.sylow-system check=attacked -->
 **Definition (Sylow system).** Let $G$ be a finite group and $P$ the set of primes dividing $|G|$. A **Sylow system** of $G$ is a family $(S_p)_{p \in P}$ in which $S_p$ is a Sylow $p$-subgroup of $G$ for each $p$, and $S_p S_q = S_q S_p$ for all $p, q \in P$. Two subgroups $A, B$ with $AB = BA$ are said to **permute**; then $AB$ is a subgroup ([[grp.cosets.product-is-subgroup]], [[grp.cosets.permutable-subgroups]]). A **complement family** of $G$ is a family $(H_p)_{p \in P}$ in which $H_p$ is a $p$-complement of $G$ for each $p$. The group $G$ acts on both kinds of family by conjugating every member: $g \cdot (S_p) = (gS_pg^{-1})$, since a conjugate of a Sylow $p$-subgroup or of a $p$-complement is another one of the same order, and conjugation preserves the relation $S_pS_q = S_qS_p$. Two families are **conjugate** if one element $g$ carries the one to the other.
 
-<!-- unit: kind=theorem id=grp.solvable.sylow-systems-exist check=none -->
+<!-- unit: kind=theorem id=grp.solvable.sylow-systems-exist check=attacked -->
 **Theorem (Sylow systems).** Let $G$ be a finite group and $P$ the set of primes dividing $|G|$.
 
 (a) For a complement family $(H_p)_{p \in P}$ put $S_q = \bigcap_{p \in P \setminus \lbrace q \rbrace} H_p$ for $q \in P$. Then $(S_q)$ is a Sylow system, and for every subset $\pi$ of $P$ the product of the $S_q$ with $q \in \pi$, taken in any order, is the Hall $\pi$-subgroup $\bigcap_{p \in P \setminus \pi} H_p$. Conversely, for a Sylow system $(S_q)$ the products $H_p = \prod_{q \in P \setminus \lbrace p \rbrace} S_q$ form a complement family. The two constructions are inverse bijections between complement families and Sylow systems, and they commute with conjugation.
@@ -178,16 +178,16 @@ No solvability is assumed. For a given $\pi$ the proof uses $H_p$ only for the p
 
 Part (a) needs no solvability: a finite group has a Sylow system exactly when it has a $p$-complement for every prime $p$, which by Hall's converse ([[grp.solvable.hall-converse]]) happens exactly when it is solvable.
 
-<!-- unit: kind=theorem id=grp.solvable.hall-converse check=none -->
+<!-- unit: kind=theorem id=grp.solvable.hall-converse check=attacked -->
 **Theorem (Hall's converse).** Let $G$ be a finite group that has a $p$-complement for every prime $p$. Then $G$ is solvable.
 
-*What is proved here.* The proof below is complete except at one step, where it cites Burnside's $p^aq^b$ theorem ([[grp.solvable.burnside-paqb]]), which this library states without proof. So Hall's converse is proved here from Burnside's theorem, and from nothing else that is unproved. Without that citation the same proof shows only this: a group of least order satisfying the hypothesis without being solvable is a non-abelian simple group whose order has exactly two prime divisors. The citation cannot be avoided by a cleverer argument, because Burnside's theorem is itself a case of Hall's converse: a group of order $p^aq^b$ has a $p$-complement and a $q$-complement, namely its Sylow subgroups (Exercise 13). Hall's converse and Burnside's theorem are therefore equivalent, given the elementary part of the proof.
+*What is proved here.* The proof below is complete except at one step, where it cites Burnside's $p^aq^b$ theorem ([[grp.solvable.burnside-paqb]]), which this library states without proof. So Hall's converse is proved here from Burnside's theorem, and from nothing else that is unproved. Without that citation the same proof, together with the fact that a finite $p$-group is solvable ([[grp.solvable.p-groups-solvable]]), which excludes a single prime, shows only this: a group of least order satisfying the hypothesis without being solvable is a non-abelian simple group whose order has exactly two prime divisors. No argument can do without the content of Burnside's theorem, because Burnside's theorem is itself a case of Hall's converse: a group of order $p^aq^b$ has a $p$-complement and a $q$-complement, namely its Sylow subgroups (Exercise 13). So any proof of Hall's converse contains, in effect, a proof of Burnside's theorem; a proof that cites nothing must prove Burnside's theorem along the way, for instance by character theory. Hall's converse and Burnside's theorem are therefore equivalent, given the elementary part of the proof.
 
 Together with [[grp.solvable.hall-existence]] and [[grp.solvable.hall-subgroups-from-p-complements]]: for a finite group $G$ the following are equivalent: $G$ is solvable; $G$ has a Hall $\pi$-subgroup for every $\pi$; $G$ has a $p$-complement for every prime $p$. The hypothesis needs every prime: one $p$-complement is not enough ([[grp.solvable.false-one-p-complement-implies-solvable]]).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus of=grp.solvable.hall-existence check=none -->
+<!-- unit: kind=proof id=grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus of=grp.solvable.hall-existence check=attacked -->
 **Proof A of Hall's theorem: a minimal normal subgroup and the Schur–Zassenhaus theorem.**
 
 *Idea.* Induct on $|G|$ through a minimal normal subgroup $M$, an elementary abelian $p$-group. If $p \in \pi$, then $M$ lies in every Hall $\pi$-subgroup and everything is decided in $G/M$. If $p \notin \pi$, lift a Hall $\pi$-subgroup of $G/M$ to its full preimage $L$. When $L$ is smaller than $G$ the induction applies to $L$; when $L = G$, the subgroup $M$ is an abelian normal Hall subgroup of $G$, the Hall $\pi$-subgroups of $G$ are exactly its complements, and the abelian case of the Schur–Zassenhaus theorem supplies them and conjugates them.
@@ -219,7 +219,7 @@ In every case $G$ has a Hall $\pi$-subgroup and any two are conjugate, which com
 *Uses.* [[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]], [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].
 *Packaging.* Strong induction on $|G|$, with $\pi$ fixed, and a case split on whether the prime of a minimal normal subgroup lies in $\pi$. The only cases that need more than the induction hypothesis are 2b and 2d, and they are the same situation: a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group.
 
-<!-- unit: kind=proof id=grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument of=grp.solvable.hall-existence check=none -->
+<!-- unit: kind=proof id=grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument of=grp.solvable.hall-existence check=attacked -->
 **Proof B of Hall's theorem: a minimal normal subgroup of $G/M$ and the Frattini argument.**
 
 *Idea.* Keep the induction of Proof A, which settles everything except the situation of a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group. There, instead of quoting Schur–Zassenhaus, go one layer up: a minimal normal subgroup $A/M$ of the solvable group $G/M$ is a $q$-group with $q \in \pi$, and a Sylow $q$-subgroup $Q$ of $A$ is a piece of the wanted Hall subgroup. The Frattini argument gives $G = M N_G(Q)$; then either $N_G(Q)$ is smaller than $G$, and induction applies to it, or $Q$ is normal in $G$, and induction applies to $G/Q$.
@@ -245,9 +245,9 @@ In both sub-cases $K_1$ is conjugate to $H_1$, so $K = a^{-1}K_1a$ is conjugate 
 *Uses.* [[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]], [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]], [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].
 *Packaging.* Strong induction on $|G|$, with the same case split as Proof A; in the hard cases a second split, on whether the normaliser of a Sylow subgroup is all of $G$. The induction hypothesis is applied to groups that are neither quotients of $G$ by $M$ nor preimages of subgroups of $G/M$: to $N_G(Q)$ and to $G/Q$.
 
-*Comparing the two proofs.* Proofs A and B share the frame and differ only at the hard case: a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group, where the Hall $\pi$-subgroups of $G$ are exactly the complements of $M$. Proof A quotes the abelian case of the Schur–Zassenhaus theorem, which is proved in lesson 7 from coset representatives of $M$ and uses that $M$ is abelian and that $|M|$ is coprime to $[G:M]$ ([[grp.solvable.schur-zassenhaus-abelian-case]]). Proof B uses only Sylow's theorems, the Frattini argument and the induction hypothesis. Its hard case never uses that $M$ is abelian, nor that it is minimal: only that $M$ is a normal $p$-subgroup and that $G$, and so $G/M$, is solvable, which provides the $q$-group $A/M$. So these are two ideas, not two packagings of one: Proof A obtains the complement from an argument inside the abelian group $M$, Proof B assembles it from Sylow subgroups one prime at a time. The two hypotheses they lean on in the hard case, "$M$ abelian" and "$G/M$ solvable", are the two hypotheses of the conjugacy part of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus-conjugacy]]); the hard case of Proof B is in effect a proof of that theorem for a normal $p$-subgroup of a solvable group. Proof B shows that Hall's theorem is Sylow theory carried along an induction, which is why the same frame also proves the containment theorem below; Proof A shows the one place where coprimality is used, and its hard case needs nothing of $G/M$ beyond its order.
+*Comparing the two proofs.* Proofs A and B share the frame and differ only at the hard case: a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group, where the Hall $\pi$-subgroups of $G$ are exactly the complements of $M$. Proof A quotes the abelian case of the Schur–Zassenhaus theorem, which is proved in lesson 7 from coset representatives of $M$ and uses that $M$ is abelian and that $|M|$ is coprime to $[G:M]$ ([[grp.solvable.schur-zassenhaus-abelian-case]]). Proof B uses only Sylow's theorems, the Frattini argument and the induction hypothesis. Its hard case never uses that $M$ is abelian, nor that it is minimal: only that $M$ is a normal $p$-subgroup and that $G$, and so $G/M$, is solvable, which provides the $q$-group $A/M$. So these are two ideas, not two packagings of one: Proof A obtains the complement from an argument inside the abelian group $M$, Proof B assembles it from Sylow subgroups one prime at a time. The two hypotheses they lean on in the hard case, "$M$ abelian" and "$G/M$ solvable", correspond to the two alternative hypotheses of the conjugacy part of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus-conjugacy]]), either of which suffices there: that the normal Hall subgroup is solvable, of which "$M$ abelian" is a special case, or that the quotient is solvable; the hard case of Proof B is in effect a proof of that theorem for a normal $p$-subgroup of a solvable group. Proof B shows that Hall's theorem is Sylow theory carried along an induction, which is why the same frame also proves the containment theorem below; Proof A shows the one place where coprimality is used, and its hard case needs nothing of $G/M$ beyond its order.
 
-<!-- unit: kind=proof id=grp.solvable.hall-containment.proof-conjugate-inside-km of=grp.solvable.hall-containment check=none -->
+<!-- unit: kind=proof id=grp.solvable.hall-containment.proof-conjugate-inside-km of=grp.solvable.hall-containment check=attacked -->
 **Proof of the containment theorem: induction, and conjugacy inside $KM$.**
 
 *Idea.* Induct on $|G|$ through a minimal normal $p$-subgroup $M$. The image of $K$ in $G/M$ lies in a Hall $\pi$-subgroup $L/M$. If $p \in \pi$, $L$ is the answer. If not, $K$ and a slice of a Hall $\pi$-subgroup of $L$ are both Hall $\pi$-subgroups of the group $KM$, so Hall's theorem conjugates the one into the other.
@@ -265,7 +265,7 @@ The image $KM/M$ has order $|K|/|K \cap M|$, a divisor of $|K|$, so it is a $\pi
 
 *One induction for all three.* If Hall's theorem were not yet known, the same induction would still go through, provided the statement carried from one order to the next is strengthened: "$G$ has a Hall $\pi$-subgroup $H$, and every $\pi$-subgroup of $G$ lies in a conjugate of $H$". This contains existence, conjugacy (a Hall $\pi$-subgroup lying in a conjugate of $H$ equals it, by order) and containment, and the case $p \notin \pi$, $L = G$ is where the Schur–Zassenhaus theorem enters, as in Proof A. Exercise 17 sets out that single induction. Keeping the three statements apart, as here, shows which parts of the argument each one needs: existence needs only the induction and a complement, conjugacy needs conjugacy in a quotient and in a subgroup, and containment needs conjugacy inside the subgroup $KM$.
 
-<!-- unit: kind=proof id=grp.solvable.hall-frattini-argument.proof-conjugacy-in-n of=grp.solvable.hall-frattini-argument check=none -->
+<!-- unit: kind=proof id=grp.solvable.hall-frattini-argument.proof-conjugacy-in-n of=grp.solvable.hall-frattini-argument check=attacked -->
 **Proof of the Frattini argument for Hall subgroups: correct $g$ by an element of $N$.**
 
 *Idea.* Conjugating $H$ by any $g \in G$ gives another Hall $\pi$-subgroup of $N$; Hall's theorem in $N$ undoes the conjugation by an element of $N$, and what is left over normalises $H$.
@@ -275,7 +275,7 @@ The image $KM/M$ has order $|K|/|K \cap M|$, a divisor of $|K|$, so it is a $\pi
 *Uses.* [[grp.solvable.hall-existence]], [[grp.solvable.p-complement]], [[grp.cosets.product-is-subgroup]].
 *Packaging.* Direct. In the language of actions: $N$ acts transitively by conjugation on the set of Hall $\pi$-subgroups of $N$, which $G$ permutes, so $G = N G_H$ with $G_H = N_G(H)$ the stabiliser; this is the same idea, the move recorded as [[tech.frattini-argument]]. The proof used solvability of $N$ only through conjugacy, so the conclusion holds for every normal subgroup $N$ whose Hall $\pi$-subgroups are conjugate in $N$; for $\pi = \lbrace p \rbrace$ that is every $N$, and the statement is the Frattini argument for Sylow subgroups ([[grp.sylow.frattini-argument]]).
 
-<!-- unit: kind=proof id=grp.solvable.hall-subgroups-from-p-complements.proof-coprime-indices-multiply of=grp.solvable.hall-subgroups-from-p-complements check=none -->
+<!-- unit: kind=proof id=grp.solvable.hall-subgroups-from-p-complements.proof-coprime-indices-multiply of=grp.solvable.hall-subgroups-from-p-complements check=attacked -->
 **Proof of the theorem on $p$-complements: coprime indices multiply.**
 
 *Idea.* The indices of the $H_p$ are powers of distinct primes, hence pairwise coprime, and when two subgroups have coprime indices the index of their intersection is the product. So the intersection over a set $S$ of primes cuts out exactly the $S$-part of $|G|$.
@@ -289,7 +289,7 @@ Now let $\pi$ be a set of primes and $S = P \setminus \pi$. Then $[G : D_S] = \p
 
 The theorem on coprime indices is itself short: $[G : X \cap Y]$ is divisible by $[G:X]$ and by $[G:Y]$ (index is multiplicative along $X \cap Y \le X \le G$), hence by their product when they are coprime; and it is at most $[G:X][G:Y]$, since $g(X \cap Y) \mapsto (gX, gY)$ is a well-defined injective map from the cosets of $X \cap Y$ to pairs of cosets ([[grp.cosets.poincare]]). Exercise 5 asks for this step.
 
-<!-- unit: kind=proof id=grp.solvable.sylow-systems-exist.proof-intersect-p-complements of=grp.solvable.sylow-systems-exist check=none -->
+<!-- unit: kind=proof id=grp.solvable.sylow-systems-exist.proof-intersect-p-complements of=grp.solvable.sylow-systems-exist check=attacked -->
 **Proof of the theorem on Sylow systems: intersect $p$-complements, multiply Sylow subgroups, and induct through a minimal normal subgroup.**
 
 *Idea.* Intersecting $p$-complements produces Hall subgroups, by the previous theorem; the Sylow subgroups so produced permute because each product of two of them fills a Hall subgroup of the right order. For conjugacy, induct through a minimal normal $p$-subgroup $N$: all members of a complement family except the $p$-complement contain $N$ and are settled in the quotient, and the $p$-complement is moved into place by an element of $N$, which fixes all the others.
@@ -319,7 +319,7 @@ So conjugation by $u$ carries $(H_q)$ to $(K_q)$, and conjugation by $ug$ carrie
 *Uses.* [[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].
 *Packaging.* Parts (a) and (b) are direct. Part (c) is a strong induction on the order, on a statement about families indexed by a fixed set of primes; it conjugates all members of a family at once, which Hall's theorem, applied to each member separately, does not give.
 
-<!-- unit: kind=proof id=grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside of=grp.solvable.hall-converse check=none -->
+<!-- unit: kind=proof id=grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside of=grp.solvable.hall-converse check=attacked -->
 **Proof of Hall's converse: a minimal counterexample, two $p$-complements, and Burnside's theorem.**
 
 *Idea.* A smallest counterexample $G$ is simple, because $p$-complements pass to normal subgroups and quotients. Burnside's theorem forces at least three primes. A $p_1$-complement $H_1$ inherits $p$-complements from $G$, so it is solvable and has a minimal normal $p_i$-subgroup $N$; a third prime $p_j$ gives a $p_j$-complement $H_j$ that contains $N$ and with $G = H_jH_1$. Then every conjugate of $N$ lies in $H_j$, and the normal subgroup they generate is proper and non-trivial.
@@ -343,7 +343,7 @@ Step 4 is where three primes are needed: the prime $p_j$ must differ from $p_1$,
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.solvable.eg-hall-subgroups-of-affine-group-of-order-42 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-hall-subgroups-of-affine-group-of-order-42 check=attacked,script -->
 **Example: the Hall subgroups of the affine group of $\mathbb{F}_7$.**
 
 Let $G$ be the group of maps $x \mapsto ax + b$ of $\mathbb{F}_7$ with $a \ne 0$, under composition ([[grp.zoo.affine-group-of-fp]]); $|G| = 42 = 2 \cdot 3 \cdot 7$. The map $G \to \mathbb{F}_7^\times$ sending $x \mapsto ax + b$ to $a$ is a homomorphism (composing $x \mapsto cx + d$ and then $x \mapsto ax + b$ gives $x \mapsto acx + (ad + b)$), onto, with kernel the group $T$ of the seven translations. So $T \trianglelefteq G$ and $G/T \cong \mathbb{F}_7^\times$, which is cyclic of order $6$, generated by $3$ (its powers are $3, 2, 6, 4, 5, 1$). A map $x \mapsto ax + b$ with $a \ne 1$ has exactly one fixed point, $c = b(1 - a)^{-1}$, and is conjugate by the translation $x \mapsto x + c$ to $x \mapsto ax$; so its order is the order of $a$ in $\mathbb{F}_7^\times$. The group is solvable ($G > T > 1$ has abelian factors), and its Hall subgroups are as follows.
@@ -367,7 +367,7 @@ Let $G$ be the group of maps $x \mapsto ax + b$ of $\mathbb{F}_7$ with $a \ne 0$
 
 As Hall's theorem predicts, the Hall subgroups of each order form one conjugacy class. The subgroups $P_2 = \langle x \mapsto -x \rangle$, $P_3 = \langle x \mapsto 2x \rangle$ and $P_7 = T$ form a Sylow system: $P_2P_3 = G_0$, $P_2P_7$ is the subgroup of order $14$ and $P_3P_7$ that of order $21$.
 
-<!-- unit: kind=example id=grp.solvable.eg-hall-subgroups-of-a5 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-hall-subgroups-of-a5 check=attacked,script -->
 **Example: $A_5$ has Hall $\lbrace 2, 3 \rbrace$-subgroups but no Hall $\lbrace 3, 5 \rbrace$- or $\lbrace 2, 5 \rbrace$-subgroups.**
 
 $|A_5| = 60 = 2^2 \cdot 3 \cdot 5$. Its elements have orders $1, 2, 3, 5$ only (the cycle types of even permutations of five points are $1^5$, $2^21$, $31^2$ and $5$), with $24$ elements of order $5$ ([[grp.zoo.a5-classes]]).
@@ -379,7 +379,7 @@ $|A_5| = 60 = 2^2 \cdot 3 \cdot 5$. Its elements have orders $1, 2, 3, 5$ only (
 
 So $A_5$ has a $5$-complement (a copy of $A_4$) and no $2$-complement or $3$-complement. All three facts are in [[grp.zoo.a5-missing-subgroup-orders]] and [[grp.zoo.a5-subgroups]]; here they are read as statements about Hall subgroups.
 
-<!-- unit: kind=example id=grp.solvable.eg-sylow-system-of-d15 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-sylow-system-of-d15 check=attacked,script -->
 **Example: a Sylow system of $D_{15}$.**
 
 With $r$, $s$ as in the pair ($r$ of order $15$, $s$ a reflection), take
@@ -392,7 +392,7 @@ $$S_2S_3 = \langle r^5, s \rangle \ (\text{order } 6), \qquad S_2S_5 = \langle r
 
 The corresponding complement family is $H_2 = S_3S_5$, $H_3 = S_2S_5$, $H_5 = S_2S_3$, and intersecting returns the system: $H_3 \cap H_5 = S_2$, $H_2 \cap H_5 = S_3$, $H_2 \cap H_3 = S_5$. Since $S_3$ and $S_5$ are the only subgroups of their orders, a Sylow system of $D_{15}$ is determined by its Sylow $2$-subgroup, one of the fifteen $\langle r^k s \rangle$; so $D_{15}$ has $15$ Sylow systems. They are conjugate, as [[grp.solvable.sylow-systems-exist]] (c) requires: the Sylow $2$-subgroups are conjugate, and conjugating a system carries $S_3$ and $S_5$ to themselves. The stabiliser of the system above is $N(S_2) \cap N(S_3) \cap N(S_5) = N(\langle s \rangle) = \lbrace e, s \rbrace$, of index $15$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-hall-subgroups-exist-in-every-group check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-hall-subgroups-exist-in-every-group check=attacked,script -->
 **False: "every finite group has a Hall $\pi$-subgroup for every set of primes $\pi$."**
 
 *Why it is tempting.* It is true for $\pi = \lbrace p \rbrace$ in every finite group (Sylow), it is true for every $\pi$ in solvable groups ([[grp.solvable.hall-existence]]), and so it is true in every group of order below $60$ ([[grp.solvable.order-below-60-solvable]]).
@@ -401,7 +401,7 @@ The corresponding complement family is $H_2 = S_3S_5$, $H_3 = S_2S_5$, $H_5 = S_
 
 *Where the argument fails.* Both proofs of Hall's theorem begin with a minimal normal subgroup of prime power order. The only minimal normal subgroup of the simple group $A_5$ is $A_5$ itself, of order $60$, and the case split on "the prime of $M$" has nothing to split. The failure is forced, not accidental: by Hall's converse ([[grp.solvable.hall-converse]]), a non-solvable group lacks a $p$-complement for some prime $p$; for $A_5$ it lacks two, for $p = 2$ and $p = 3$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-hall-subgroups-conjugate-in-every-group check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-hall-subgroups-conjugate-in-every-group check=attacked,script -->
 **False: "if a finite group has Hall $\pi$-subgroups, they are all conjugate."**
 
 *Why it is tempting.* It holds for Sylow subgroups in every finite group and for all Hall subgroups in solvable groups; in $A_5$, the smallest non-solvable group, the Hall subgroups that exist are conjugate (the five copies of $A_4$, and the Sylow subgroups).
@@ -413,9 +413,9 @@ The corresponding complement family is $H_2 = S_3S_5$, $H_3 = S_2S_5$, $H_5 = S_
 - *Fourteen distinct subgroups.* $G_v$ is transitive on the six non-zero vectors other than $v$: fix a basis $v, u_0, z_0$; for any non-zero $u \ne v$ the vectors $v, u$ are linearly independent (over $\mathbb{F}_2$ two distinct non-zero vectors are), so they extend to a basis $v, u, z$, and the matrix sending $v, u_0, z_0$ to $v, u, z$ lies in $G_v$ and sends $u_0$ to $u$. So $G_v$ fixes no non-zero vector but $v$, and the seven $G_v$ are distinct. $G_v$ fixes no plane: if it fixed a plane $W$, it would permute among themselves the non-zero vectors of $W$ other than $v$, a set of two or three vectors, whereas it carries any one of the six non-zero vectors other than $v$ to all six. Hence no $G_v$ equals any $G_W$. Finally the seven $G_W$ are distinct: if $G_W = G_{W'}$ with $W \ne W'$, then $G_W$ fixes the line $W \cap W'$ (two distinct planes of $\mathbb{F}_2^3$ meet in a line $\lbrace 0, u \rbrace$), so $G_W \le G_u$, equal orders give $G_W = G_u$, and $G_u$ would fix a plane.
 - *Two conjugacy classes.* $gG_vg^{-1} = G_{gv}$ ([[grp.actions.stabilisers-conjugate]]), so the conjugates of a vector stabiliser are vector stabilisers, never plane stabilisers. So $G$ has at least two conjugacy classes of Hall $\lbrace 2, 3 \rbrace$-subgroups, each of seven subgroups. The script lists all subgroups of $G$ and finds that these fourteen are all the subgroups of order $24$.
 
-*Where the argument fails.* The proof of Sylow's conjugacy theorem lets a Sylow $p$-subgroup $P$ act on the cosets of another, $Q$, and finds a fixed point because the number of cosets is prime to $p$ and every orbit of a $p$-group has $p$-power size. For a set of primes this fails: a $\pi$-group acting on a set of size prime to all of $\pi$ may still have no fixed point. Here $G_v$ acts on the seven cosets of $G_W$, which correspond to the seven planes, and has no fixed point (its orbits have sizes $3$ and $4$: the planes through $v$, and the others). Both proofs of Hall's theorem replace that count by an induction through minimal normal subgroups, which the simple group $GL_3(\mathbb{F}_2)$ does not have.
+*Where the argument fails.* The proof of Sylow's conjugacy theorem lets a Sylow $p$-subgroup $P$ act on the cosets of another, $Q$, and finds a fixed point because the number of cosets is prime to $p$ and every orbit of a $p$-group has $p$-power size. For a set of primes this fails: a $\pi$-group acting on a set of size prime to all of $\pi$ may still have no fixed point. Here $G_v$ acts on the seven cosets of $G_W$, which correspond to the seven planes, and has no fixed point (its orbits have sizes $3$ and $4$: the planes through $v$, and the others). Both proofs of Hall's theorem replace that count by an induction through minimal normal subgroups of prime-power order; the only minimal normal subgroup of the simple group $GL_3(\mathbb{F}_2)$ is the whole group, of order $168$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-pi-subgroup-lies-in-hall-subgroup-in-every-group check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-pi-subgroup-lies-in-hall-subgroup-in-every-group check=attacked,script -->
 **False: "if a finite group has a Hall $\pi$-subgroup, then every $\pi$-subgroup lies in one."**
 
 *Why it is tempting.* It is true for $\pi = \lbrace p \rbrace$ in every finite group ([[grp.sylow.containment]]) and for every $\pi$ in solvable groups ([[grp.solvable.hall-containment]]).
@@ -424,7 +424,7 @@ The corresponding complement family is $H_2 = S_3S_5$, $H_3 = S_2S_5$, $H_5 = S_
 
 *Where the argument fails.* The containment proof passes to $KM$ for a minimal normal $p$-subgroup $M$ and conjugates inside it; $A_5$ has no such $M$. The witness also shows that the Hall $\pi$-subgroups need not be the maximal $\pi$-subgroups when $G$ is not solvable: $K$ is a $\pi$-subgroup contained in no larger one (a $\pi$-subgroup of $A_5$ properly containing $K$ would have order $12$), yet it is not a Hall subgroup.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-solvable-has-subgroup-of-every-order check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-solvable-has-subgroup-of-every-order check=attacked,script -->
 **False: "a finite solvable group has a subgroup of every order dividing its order."**
 
 *Why it is tempting.* It is true for abelian groups ([[grp.abelian.converse-of-lagrange]]) and for $p$-groups ([[grp.pgroups.subgroups-of-every-order]]), and Hall's theorem gives a subgroup of every order $d$ with $d$ coprime to $|G|/d$.
@@ -433,7 +433,7 @@ The corresponding complement family is $H_2 = S_3S_5$, $H_3 = S_2S_5$, $H_5 = S_
 
 *Where the argument fails.* Hall's theorem asks the order to be coprime to the index. For $d = 6$ in a group of order $12$ the index is $2$, which shares the prime $2$ with $6$: a subgroup of order $6$ would take only part of the Sylow $2$-subgroup, and nothing in the induction produces such a part. The groups in which every divisor of the order occurs include the supersolvable groups ([[grp.solvable.supersolvable-subgroups-of-every-order]]).
 
-<!-- unit: kind=false-statement id=grp.solvable.false-one-p-complement-implies-solvable check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-one-p-complement-implies-solvable check=attacked,script -->
 **False: "a finite group that has a $p$-complement for some prime $p$ dividing its order is solvable."**
 
 *Why it is tempting.* Hall's converse ([[grp.solvable.hall-converse]]) derives solvability from $p$-complements, and one might hope that one complement does the work: for instance, a group with a normal $p$-complement is solvable as soon as the complement is.
@@ -442,7 +442,7 @@ The corresponding complement family is $H_2 = S_3S_5$, $H_3 = S_2S_5$, $H_5 = S_
 
 *Where the argument fails.* The proof of Hall's converse uses a $p_1$-complement $H_1$ and then a $p_j$-complement for a third prime $p_j$, chosen after $H_1$ has been examined; and it uses that the hypothesis passes to $H_1$, which needs complements for all primes. With some complements missing, neither the descent to $H_1$ nor the choice of $p_j$ is available.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-intersection-with-subgroup-is-hall check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-intersection-with-subgroup-is-hall check=attacked,script -->
 **False: "if $H$ is a Hall $\pi$-subgroup of $G$ and $K \le G$, then $H \cap K$ is a Hall $\pi$-subgroup of $K$."**
 
 *Why it is tempting.* It holds when $K$ is normal ([[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]]), and the analogous statement for Sylow subgroups is just as tempting, and just as false ([[grp.sylow.false-intersection-with-subgroup-is-sylow]]).
@@ -451,7 +451,7 @@ The corresponding complement family is $H_2 = S_3S_5$, $H_3 = S_2S_5$, $H_5 = S_
 
 *Where the argument fails.* For $K$ normal, $HK$ is a subgroup and $[K : H \cap K] = [HK : H]$ divides $[G:H]$. For $K$ not normal, $HK$ need not be a subgroup ($\langle (1\,2) \rangle \langle (1\,3) \rangle$ has $4$ elements), and the count breaks. What survives in a solvable group is that *some conjugate* of $H$ meets $K$ in a Hall $\pi$-subgroup of $K$ (Exercise 3 (d)).
 
-<!-- unit: kind=false-statement id=grp.solvable.false-hall-frattini-without-solvability check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-hall-frattini-without-solvability check=attacked,script -->
 **False: "if $N$ is a normal subgroup of a finite group $G$ and $H$ is a Hall $\pi$-subgroup of $N$, then $G = N\,N_G(H)$."**
 
 *Why it is tempting.* For $\pi = \lbrace p \rbrace$ this is the Frattini argument, true for every $N$ ([[grp.sylow.frattini-argument]]); for solvable $N$ it is [[grp.solvable.hall-frattini-argument]].
@@ -464,7 +464,7 @@ Write $t = (I, 1)$. Then $t(A, 0)t^{-1} = (\tau(A), 0)$, so $tHt^{-1} = \lbrace 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For every set of primes $\pi$, list the Hall $\pi$-subgroups of $S_4$ and say how many there are. Which of the subgroups of $S_4$ of orders $4$, $6$ and $12$ are Hall subgroups?
 
 <details>
@@ -482,7 +482,7 @@ The same reasoning applies to any finite group whose order has only two prime di
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** For each subset $\pi$ of $\lbrace 2, 3, 5 \rbrace$, give the number of Hall $\pi$-subgroups of $D_{15}$ (order $30$), of $A_4 \times C_5$ (order $60$) and of $A_5$ (order $60$). In the groups where the Hall subgroups of each order are conjugate, check that their number divides their index.
 
 <details>
@@ -515,7 +515,7 @@ The same reasoning applies to any finite group whose order has only two prime di
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $G$ be a finite group and $\pi$, $\sigma$ sets of primes. True or false?
 
 (a) If $H$ is a Hall $\pi$-subgroup of $G$ and $K \le G$, then $H \cap K$ is a Hall $\pi$-subgroup of $K$.
@@ -548,7 +548,7 @@ The same reasoning applies to any finite group whose order has only two prime di
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.04 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.04 form=prove marking=judged level=1 check=attacked -->
 **Exercise 4.** Let $G$ be a finite group and $\pi$ a set of primes.
 
 (a) If $H$ is a Hall $\pi$-subgroup and $K$ a Hall $\pi'$-subgroup of $G$, show that $H \cap K = 1$ and $G = HK = KH$.
@@ -572,7 +572,7 @@ Let $n = |G|$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.05 form=fill-step marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.05 form=fill-step marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $G$ be a finite group of order $n$, let $p \ne q$ be primes dividing $n$, and let $H_p$ be a $p$-complement and $H_q$ a $q$-complement of $G$. The following proof that $H_p \cap H_q$ is a Hall subgroup has one step missing. Supply it.
 
 1. $[G : H_p] = n_p$ and $[G : H_q] = n_q$.
@@ -596,7 +596,7 @@ With step 3 this gives equality. The step uses nothing about $p$-complements; it
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** Let $N$ be a solvable normal subgroup of a finite group $G$, $\pi$ a set of primes and $H$ a Hall $\pi$-subgroup of $N$. The lines below, shuffled, prove that $G = N\,N_G(H)$. Two of them do not belong. Put the others in order.
 
 (A) Then $x^{-1}g$ normalises $H$, that is, $x^{-1}g \in N_G(H)$.
@@ -623,7 +623,7 @@ Line G is wrong twice over: $G$ is not assumed solvable, and Hall subgroups of $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Count the Sylow systems of $S_4$, of $A_4$ and of $D_{15}$. For one Sylow system of each group, find the subgroup of elements that normalise every member of the system, and compare its index with your count.
 
 <details>
@@ -645,7 +645,7 @@ In each case the count equals the index. This is what [[grp.solvable.sylow-syste
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.08 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.08 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 8.** For each $k \in \lbrace 1, 3, 5, 15 \rbrace$, find a group of order $30$ with exactly $k$ subgroups of order $10$, or prove that none exists.
 
 <details>
@@ -667,7 +667,7 @@ The script also finds $1$ for $C_3 \times D_5$ and $3$ for $C_5 \times S_3$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.09 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.09 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 9.** Let $G$ be a group of order $60$ that is not isomorphic to $A_5$. Show that $G$ has an element of order $15$ and a subgroup of order $20$. Show that $A_5$ has neither.
 
 <details>
@@ -685,7 +685,7 @@ $A_5$ has elements of orders $1, 2, 3, 5$ only, so none of order $15$, and it ha
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $G = GL_3(\mathbb{F}_2)$, of order $168 = 2^3 \cdot 3 \cdot 7$, a simple group. For each of $p = 2, 3, 7$, decide whether $G$ has a $p$-complement, and if so how many and in how many conjugacy classes. You may use that $G$ has eight subgroups of order $7$.
 
 <details>
@@ -707,7 +707,7 @@ So $G$ has $p$-complements for two of its three primes, and is not solvable; Hal
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.11 form=find-flaw marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.11 form=find-flaw marking=rule level=3 check=attacked,script -->
 **Exercise 11.** Find the wrong step in this proof, and give the smallest example you can that shows the step is wrong.
 
 *Claim.* In a finite solvable group $G$, any two Hall $\pi$-subgroups are conjugate.
@@ -734,7 +734,7 @@ So $G$ has $p$-complements for two of its three primes, and is not solvable; Hal
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.12 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.12 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find the wrong step in this proof.
 
 *Claim.* A finite group with a $p$-complement for every prime $p$ is solvable.
@@ -758,7 +758,7 @@ The conclusion of step 2, that no non-abelian simple group has order $p^aq^b$, i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Assume Hall's converse: a finite group with a $p$-complement for every prime $p$ is solvable. Deduce that every group of order $p^aq^b$, for primes $p$ and $q$ and integers $a, b \ge 0$, is solvable. What does this say about any proof of Hall's converse?
 
 <details>
@@ -780,7 +780,7 @@ So every proof of Hall's converse contains a proof of Burnside's $p^aq^b$ theore
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $H$ be a Hall subgroup of a finite group $G$ (no solvability is assumed). Show that $N_G(N_G(H)) = N_G(H)$.
 
 <details>
@@ -798,7 +798,7 @@ The middle paragraph is the uniqueness of a normal Hall subgroup ([[grp.solvable
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $G$ be a finite solvable group, $H$ a Hall $\pi$-subgroup of $G$, and $L$ a subgroup with $N_G(H) \le L \le G$. Show that $N_G(L) = L$.
 
 <details>
@@ -814,7 +814,7 @@ The case $L = N_G(H)$ is Exercise 14, which needs no solvability. For other $L$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Let $n \ge 3$ and let $D_n$ be the dihedral group of order $2n$, with rotations $R = \langle r \rangle$ and reflections $r^ks$.
 
 (a) For several odd $n$ with at least two prime divisors (say $n = 15, 21, 45$), count the Hall $\pi$-subgroups of $D_n$ for every set $\pi$ of primes.
@@ -838,7 +838,7 @@ If $2 \in \pi$, then $|H| = (2n)_\pi = 2n_\pi$, since the power of $2$ in $2n$ i
 
 *Normalisers.* All Hall $\pi$-subgroups are conjugate (Hall's theorem; $D_n$ is solvable, with $D_n > R > 1$), so their number is $[D_n : N(H)]$. When $2 \in \pi$ this gives $|N(H)| = 2n/n_{\pi'} = 2n_\pi = |H|$: every Hall $\pi$-subgroup containing reflections is its own normaliser. When $2 \notin \pi$, $H$ is normal.
 
-*What else a reader might find.* When $2 \in \pi$, each Hall $\pi$-subgroup is itself dihedral of order $2n_\pi$ (generated by the rotation $r^m$ of order $n_\pi$ and a reflection), so the Hall subgroups of a dihedral group are dihedral or cyclic. The number $n_{\pi'}$ is odd, and for $\pi = \lbrace 2 \rbrace$ it is the number of Sylow $2$-subgroups, which agrees with $n_2 \equiv 1 \pmod 2$; but for larger $\pi$ the count need not be $1$ modulo any prime of $\pi$ other than $2$ (in $D_{15}$, five Hall $\lbrace 2, 3 \rbrace$-subgroups, and $5 \not\equiv 1 \pmod 3$).
+*What else a reader might find.* When $2 \in \pi$, each Hall $\pi$-subgroup is generated by the rotation $r^m$ of order $n_\pi$ and a reflection. For $n_\pi \ge 3$ it is dihedral of order $2n_\pi$; for $n_\pi = 1$ it is $C_2$, generated by one reflection (for example $\pi = \lbrace 2 \rbrace$ with $n$ odd); for $n_\pi = 2$ it is $V_4 = \lbrace e, r^{n/2}, r^is, r^{i+n/2}s \rbrace$ (for example $\pi = \lbrace 2 \rbrace$ with $n = 6$). So the Hall subgroups of a dihedral group are dihedral, cyclic, or $V_4$. The number $n_{\pi'}$ is odd, and for $\pi = \lbrace 2 \rbrace$ it is the number of Sylow $2$-subgroups, which agrees with $n_2 \equiv 1 \pmod 2$; but for larger $\pi$ the count need not be $1$ modulo any prime of $\pi$ other than $2$ (in $D_{15}$, five Hall $\lbrace 2, 3 \rbrace$-subgroups, and $5 \not\equiv 1 \pmod 3$).
 
 **Techniques.** [[tech.tabulate-and-guess]].
 
@@ -846,7 +846,7 @@ If $2 \in \pi$, then $|H| = (2n)_\pi = 2n_\pi$, since the power of $2$ in $2n$ i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.17 form=order-lines marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.17 form=order-lines marking=rule level=3 check=attacked -->
 **Exercise 17.** Fix a set of primes $\pi$. For a finite solvable group $G$ of order $n$, consider the statement
 
 $$(\star)_G \qquad G \text{ has a Hall } \pi\text{-subgroup } H \text{ such that every } \pi\text{-subgroup of } G \text{ lies in a conjugate of } H.$$
@@ -858,19 +858,19 @@ The lines below, shuffled, form a proof of $(\star)_G$ by strong induction on $n
 (c) Let $K$ be a $\pi$-subgroup of $G$. Its image $KM/M$ is a $\pi$-subgroup of $G/M$, so it lies in some $gLg^{-1}/M$; replacing $K$ by $g^{-1}Kg$, which does not affect the claim, we may assume $KM \le L$.
 (d) If $J \ne G$, the induction hypothesis gives a Hall $\pi$-subgroup $H_J$ of $J$ such that $K$ and $H \cap J$ lie in $J$-conjugates of $H_J$; having the order of $H_J$, they are $J$-conjugates of $H_J$, so $K$ is conjugate to $H \cap J \le H$.
 (e) If $n = 1$, take $H = 1$. Otherwise let $M$ be a minimal normal subgroup of $G$, elementary abelian of order $p^m$.
-(f) If $p \notin \pi$ and $L \ne G$: by the induction hypothesis $L$ has a Hall $\pi$-subgroup $H$ such that every $\pi$-subgroup of $L$ lies in an $L$-conjugate of $H$; $H$ has order $|L|_\pi = n_\pi$, and $K \le L$.
+(f) Otherwise $p \notin \pi$. If moreover $L \ne G$: by the induction hypothesis $L$ has a Hall $\pi$-subgroup $H$ such that every $\pi$-subgroup of $L$ lies in an $L$-conjugate of $H$; $H$ has order $|L|_\pi = n_\pi$, and $K \le L$.
 (g) Since $KM = HM$, we get $K = H$.
 (h) If $p \in \pi$: $|L| = n_\pi$, so $H = L$ is a Hall $\pi$-subgroup of $G$, and $K \le KM \le L$.
 (i) By the induction hypothesis, $G/M$ has a Hall $\pi$-subgroup $L/M$ such that every $\pi$-subgroup of $G/M$ lies in a conjugate of $L/M$.
-(j) If $J = G$, then $K$ and $H$ are complements of $M$ in $G$, and they are conjugate by the Schur–Zassenhaus theorem.
-(k) If $p \notin \pi$ and $L = G$: $M$ is an abelian normal Hall subgroup of $G$; let $H$ be a complement of $M$, of order $n/p^m = n_\pi$.
+(j) Otherwise $J = G$; then $K$ and $H$ are complements of $M$ in $G$, and they are conjugate by the Schur–Zassenhaus theorem.
+(k) Still with $p \notin \pi$, suppose now that $L = G$: $M$ is an abelian normal Hall subgroup of $G$; let $H$ be a complement of $M$, of order $n/p^m = n_\pi$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** e, i, c, h, f, k, a, j, d. Lines b and g do not belong.
+**Answer.** e, i, c, h, f, k, a, d, j. Lines b and g do not belong.
 
-Line e starts the induction, i applies it to $G/M$, and c reduces to $KM \le L$. Then come the three cases: h ($p \in \pi$), f ($p \notin \pi$, $L \ne G$), and k ($p \notin \pi$, $L = G$), with k followed by its argument for $K$: a, then j and d for the two sub-cases. Line b is false: when $p \notin \pi$, a Hall $\pi$-subgroup meets $M$ only in $e$. Line g is false: two complements of $M$ with the same product need not be equal (Exercise 11).
+Line e starts the induction, i applies it to $G/M$, and c reduces to $KM \le L$. Then come the three cases: h ($p \in \pi$), f ($p \notin \pi$, $L \ne G$), and k ($p \notin \pi$, $L = G$), with k followed by its argument for $K$: a, then d and j for the two sub-cases. The order is forced: c needs the $L$ of i; f opens with "Otherwise", which answers the condition of h; k opens with "Still with $p \notin \pi$", so it follows f; a needs the $H$ of k and $MH = G$; d and j need the $J$ of a; and j opens with "Otherwise", which answers the condition of d. Line b is false: when $p \notin \pi$, a Hall $\pi$-subgroup meets $M$ only in $e$. Line g is false: two complements of $M$ with the same product need not be equal (Exercise 11).
 
 *Why $(\star)$ is the right statement.* Existence is part of it. Conjugacy: if $K$ is another Hall $\pi$-subgroup, it lies in a conjugate of $H$ of the same order, so it equals that conjugate. Containment: every $\pi$-subgroup lies in a conjugate of $H$, which is a Hall $\pi$-subgroup. Existence alone could be proved by this induction, but line d needs more than existence for the smaller group $J$: it needs that the two Hall $\pi$-subgroups $K$ and $H \cap J$ of $J$ are conjugate. So the statement carried through the induction must contain conjugacy, and the form $(\star)$ carries conjugacy and containment together. In [[grp.solvable.hall-containment.proof-conjugate-inside-km]] the same step is done by quoting Hall's theorem, proved beforehand.
 
@@ -880,7 +880,7 @@ Line e starts the induction, i applies it to $G/M$, and c reduces to $KM \le L$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.18 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.hall-theorems.18 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 18.** Let $N$ be a solvable normal subgroup of a finite group $G$, and $\pi$ a set of primes. Suppose that $G/N$ has a Hall $\pi$-subgroup. Show that $G$ has a Hall $\pi$-subgroup. Show by an example that "$N$ solvable" cannot be dropped.
 
 <details>
@@ -950,9 +950,17 @@ Exercises 1, 9 and 13 use none of these techniques. Each says so in its solution
 
 ## Check record
 
-**Attack.** This lesson has not been attacked. No second agent has re-derived its proofs or solutions, and no objection has been raised or answered. Every unit is marked `none` or `script`; none is marked `attacked`.
+**Attack, round 1.** A second agent, given only the lesson file, examined the whole lesson, every unit, including the reasons in the front matter, the sections on techniques and connections, and this record. It re-derived both proofs of Hall's theorem case by case, the containment proof, the Frattini argument for Hall subgroups, the theorem on $p$-complements, all three parts of the theorem on Sylow systems, every step of the proof of Hall's converse and every exercise solution. It recomputed the concrete claims by brute force in its own code: the Hall subgroups and their classes for every $\pi$ in $D_{15}$, $A_4 \times C_5$, $A_5$, $S_4$ and the affine group of order $42$; the Sylow systems of $S_4$, $A_4$ and $D_{15}$; the counts of Exercises 8 and 16; the subgroups of $GL_3(\mathbb{F}_2)$; and the witness of order $336$. It found no false statement and no gap in a proof, and raised five objections (error 0, gap 0, unclear 1, nit 4). All five were accepted and fixed; none was rejected and none is disputed.
 
-**Script.** `checks/hall_theorems.py` asserts the concrete claims of the units marked `script`, by brute force over multiplication tables, listing every subgroup of each group by closing under one more generator and finding the Hall $\pi$-subgroups by their order. Permutations are composed right to left. For the pair: the five, three and one subgroups of orders $6$, $10$ and $15$ of $D_{15}$, their explicit form $\langle r^5, r^is \rangle$ and $\langle r^3, r^is \rangle$, the conjugation $r(r^is)r^{-1} = r^{i+2}s$, and that each family is one class; the one, four and one subgroups of orders $12$, $15$ and $20$ of $A_4 \times C_5$, their explicit form, that each family is one class, and that the elements of $\lbrace 2, 3 \rbrace$-order lie in $A_4 \times 1$; that $A_5$ has no subgroup of order $15$ or $20$. For the examples: the full table of Hall subgroups of the affine group of order $42$, that those of order $6$ are the seven point stabilisers, cyclic and self-normalising, that those of orders $14$ and $21$ are the stated normal subgroups, and the counts of elements of orders $2$ and $3$; the table of Hall subgroups of $A_5$, that its subgroups of order $12$ are the five point stabilisers, its element orders, $|N(P_5)| = 10$ and the $24$ elements of order $5$; the Sylow system of $D_{15}$, its products and intersections, the fifteen Sylow systems and the stabiliser of order $2$. For the false statements: the witnesses in $A_5$ and $A_4$; for $GL_3(\mathbb{F}_2)$, that it is not solvable, that its fourteen subgroups of order $24$ are the seven vector and seven plane stabilisers in two classes of seven, that each vector stabiliser is transitive on the other six non-zero vectors and has orbits of sizes $3$ and $4$ on the planes; that $GL_3(\mathbb{F}_2)$ has subgroups of orders $21$ and $24$ and none of order $56$; the witness in $S_3$; and for the group of order $336$, that the inverse transpose is an automorphism (on a sample of pairs), that $N_G(H) = H$, that $N\,N_G(H)$ has order $168$, and that conjugating $H$ by $(I, 1)$ gives a plane stabiliser. For the exercises: Exercises 1, 2, 7, 8 and 10 (every count in their answers), Exercise 3 (the witnesses of (a), (e) and (f), and statement (d) in $S_4$, $D_{15}$ and the affine group of order $42$ for every subgroup and every $\pi$), Exercise 9 (in five solvable groups of order $60$ and in $A_5$), Exercise 11 (its witness in $S_3$, and that in each group of order less than $6$ the Hall subgroups of each order are unique), Exercise 12 (its witness), Exercise 16 (the formula for eighteen values of $n$, odd and even, the tables quoted in (a), and that the Hall subgroups containing reflections are self-normalising of order $2n_\pi$) and Exercise 18 (its example).
+1. *Unclear, [[x.grp.solvable.hall-theorems.17]].* The lines admitted twelve correct orders: the three case blocks after e, i, c could come in any order, and so could the two sub-cases j and d; and the key put j ($J = G$) before d ($J \ne G$), the reverse of Proof A and of Exercise 11. *Accepted.* The lines now force one order: f opens "Otherwise $p \notin \pi$", answering h; k opens "Still with $p \notin \pi$, suppose now that $L = G$", so it follows f; j opens "Otherwise $J = G$", answering d. The key is now e, i, c, h, f, k, a, d, j, in the lesson's order of sub-cases, and the solution says which words force each step.
+2. *Nit, [[grp.solvable.hall-converse]], "What is proved here".* (a) Without Burnside's theorem the proof does not exclude a prime-power order, since Step 2 is what disposes of $r = 1$; that needs the solvability of $p$-groups. (b) "The citation cannot be avoided by a cleverer argument" is too strong, since a proof may prove Burnside's theorem itself, say by character theory. *Accepted.* The text now cites [[grp.solvable.p-groups-solvable]] for the case of one prime, and says that any proof of Hall's converse contains in effect a proof of Burnside's theorem, as Exercise 13 states.
+3. *Nit, [[grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument]], the comparison of the two proofs.* The conjugacy part of the Schur–Zassenhaus theorem has two alternative hypotheses, the normal Hall subgroup solvable or the quotient solvable; it does not need both, and its hypothesis on the subgroup is "solvable", not "abelian". *Accepted.* The paragraph now says the two hypotheses of the proofs correspond to the two alternatives, either of which suffices, with "$M$ abelian" a special case of the first.
+4. *Nit, [[grp.solvable.false-hall-subgroups-conjugate-in-every-group]], "Where the argument fails".* $GL_3(\mathbb{F}_2)$ does have a minimal normal subgroup, itself; what it lacks is one of prime-power order. *Accepted.* The sentence now says that the induction runs through minimal normal subgroups of prime-power order, and that the only minimal normal subgroup of $GL_3(\mathbb{F}_2)$ is the whole group, of order $168$.
+5. *Nit, [[x.grp.solvable.hall-theorems.16]], "What else a reader might find".* "Dihedral of order $2n_\pi$" is wrong for $n_\pi = 1$ (the subgroup is $C_2$) and $n_\pi = 2$ (it is $V_4$), since the lesson's $D_m$ needs $m \ge 3$. *Accepted.* The solution now gives all three cases, with an example of each small case, and the script asserts the generators and the type of every Hall subgroup containing a reflection in the eighteen dihedral groups it checks.
 
-As sanity checks with no unit of their own, the script also verifies Hall's theorem (existence, conjugacy and containment, for every $\pi$) in nine solvable groups; the order criterion in four groups; the theorem on $p$-complements for every complement family of four groups; and, for five solvable groups, that the Sylow systems are in bijection with the complement families by the constructions of [[grp.solvable.sylow-systems-exist]], that they form one orbit under conjugation, and that their products are Hall subgroups. It also tests the statements of Exercises 14 and 15 in examples: the first in $GL_3(\mathbb{F}_2)$, $A_5$, $D_{15}$, $S_4$ and the affine group of order $42$, for every Hall subgroup; the second in four solvable groups, for every $\pi$ and every subgroup containing the normaliser of a Hall $\pi$-subgroup. These checks do not make the general statements `script`: the theorems, proofs and Exercises 14 and 15 are general arguments, marked `none`, as are Exercises 4, 5, 6, 13 and 17, which make no concrete claim beyond what other units check.
+*Units whose text changed in round 1:* [[grp.solvable.hall-converse]], [[grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument]], [[grp.solvable.false-hall-subgroups-conjugate-in-every-group]], [[x.grp.solvable.hall-theorems.16]], [[x.grp.solvable.hall-theorems.17]]. Every unit is marked `attacked`, since round 1 examined them all; but the changes to these five units have not yet been examined. A second round of attack will follow on them.
+
+**Script.** `checks/hall_theorems.py` asserts the concrete claims of the units marked `script`, by brute force over multiplication tables, listing every subgroup of each group by closing under one more generator and finding the Hall $\pi$-subgroups by their order. Permutations are composed right to left. For the pair: the five, three and one subgroups of orders $6$, $10$ and $15$ of $D_{15}$, their explicit form $\langle r^5, r^is \rangle$ and $\langle r^3, r^is \rangle$, the conjugation $r(r^is)r^{-1} = r^{i+2}s$, and that each family is one class; the one, four and one subgroups of orders $12$, $15$ and $20$ of $A_4 \times C_5$, their explicit form, that each family is one class, and that the elements of $\lbrace 2, 3 \rbrace$-order lie in $A_4 \times 1$; that $A_5$ has no subgroup of order $15$ or $20$. For the examples: the full table of Hall subgroups of the affine group of order $42$, that those of order $6$ are the seven point stabilisers, cyclic and self-normalising, that those of orders $14$ and $21$ are the stated normal subgroups, and the counts of elements of orders $2$ and $3$; the table of Hall subgroups of $A_5$, that its subgroups of order $12$ are the five point stabilisers, its element orders, $|N(P_5)| = 10$ and the $24$ elements of order $5$; the Sylow system of $D_{15}$, its products and intersections, the fifteen Sylow systems and the stabiliser of order $2$. For the false statements: the witnesses in $A_5$ and $A_4$; for $GL_3(\mathbb{F}_2)$, that it is not solvable, that its fourteen subgroups of order $24$ are the seven vector and seven plane stabilisers in two classes of seven, that each vector stabiliser is transitive on the other six non-zero vectors and has orbits of sizes $3$ and $4$ on the planes; that $GL_3(\mathbb{F}_2)$ has subgroups of orders $21$ and $24$ and none of order $56$; the witness in $S_3$; and for the group of order $336$, that the inverse transpose is an automorphism (on a sample of pairs), that $N_G(H) = H$, that $N\,N_G(H)$ has order $168$, and that conjugating $H$ by $(I, 1)$ gives a plane stabiliser. For the exercises: Exercises 1, 2, 7, 8 and 10 (every count in their answers), Exercise 3 (the witnesses of (a), (e) and (f), and statement (d) in $S_4$, $D_{15}$ and the affine group of order $42$ for every subgroup and every $\pi$), Exercise 9 (in five solvable groups of order $60$ and in $A_5$), Exercise 11 (its witness in $S_3$, and that in each group of order less than $6$ the Hall subgroups of each order are unique), Exercise 12 (its witness), Exercise 16 (the formula for eighteen values of $n$, odd and even, the tables quoted in (a), and that the Hall subgroups containing reflections are self-normalising of order $2n_\pi$, generated by $r^m$ and a reflection, and are $C_2$, $V_4$ or dihedral as $n_\pi$ is $1$, $2$ or at least $3$) and Exercise 18 (its example).
+
+As sanity checks with no unit of their own, the script also verifies Hall's theorem (existence, conjugacy and containment, for every $\pi$) in nine solvable groups; the order criterion in four groups; the theorem on $p$-complements for every complement family of four groups; and, for five solvable groups, that the Sylow systems are in bijection with the complement families by the constructions of [[grp.solvable.sylow-systems-exist]], that they form one orbit under conjugation, and that their products are Hall subgroups. It also tests the statements of Exercises 14 and 15 in examples: the first in $GL_3(\mathbb{F}_2)$, $A_5$, $D_{15}$, $S_4$ and the affine group of order $42$, for every Hall subgroup; the second in four solvable groups, for every $\pi$ and every subgroup containing the normaliser of a Hall $\pi$-subgroup. These checks do not make the general statements `script`: the theorems, proofs and Exercises 14 and 15 are general arguments, marked `attacked` but not `script`, as are Exercises 4, 5, 6, 13 and 17, which make no concrete claim beyond what other units check.
 

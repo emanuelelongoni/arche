@@ -30,7 +30,7 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 | 05-five-groups-of-order-12 | 15 | 27 (two rounds) | 0 | 0 |
 | 06-order-12-completeness | 16 | 14 (two rounds) | 0 | 0 |
 | 07-list-up-to-15 | 16 | 23 (two rounds) | 0 | 0 |
-| 08-orders-4p-and-p-squared-q | not yet written | | | |
+| 08-orders-4p-and-p-squared-q | 17 | not yet attacked | | |
 | 09-order-30 | not yet written | | | |
 | 10-orders-16-to-31-and-counting | not yet written | | | |
 | 11-simple-groups-up-to-200 | not yet written | | | |

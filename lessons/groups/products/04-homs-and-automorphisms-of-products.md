@@ -7,17 +7,19 @@ assumes:
   - id: grp.products.direct-product
     reason: Every statement is about the direct product G x H, its projections p_1, p_2 and, for abelian groups, the additive notation A ⊕ B.
   - id: grp.products.product-universal-property
-    reason: The proof of the theorem on maps between sums of abelian groups, Proof A of cancellation and the solution of Exercise 18 treat a homomorphism into a product as a tuple of homomorphisms into the factors; Proof A of cancellation uses the n-factor form.
+    reason: The proof of the theorem on maps between sums of abelian groups, Proof A of cancellation and the solution of Exercise 18 treat a homomorphism into a product as a tuple of homomorphisms into the factors.
+  - id: x.grp.products.direct-product.10
+    reason: Proof A of cancellation, fact (ii), and line C of Exercise 18 use the n-factor form of the universal property, which is part (a) of that exercise.
   - id: grp.products.factors-in-product
-    reason: The proof of the theorem on maps out of a product uses that the inclusions are homomorphisms, that G x 1 and 1 x H commute elementwise and that (g, h) = (g, e)(e, h).
+    reason: The proof of the theorem on maps out of a product uses that the inclusions are homomorphisms, that G x 1 and 1 x H commute elementwise and that (g, h) = (g, e)(e, h); the proof of the theorem on factorwise automorphisms uses the inclusions and the subgroups G x 1 and 1 x H; the solution of Exercise 13 uses that G x 1 and 1 x H are normal, commute elementwise and have product G x H.
   - id: grp.products.product-commutative-associative
-    reason: The definition of a cancellable group and the proof that the three forms of cancellation agree use that isomorphic factors give isomorphic products (part 4); Exercise 8 uses the swap (part 1); Proof B of cancellation regroups factors (part 2).
+    reason: The definition of a cancellable group uses that isomorphic factors give isomorphic products (part 4), that A x G is isomorphic to G x A (part 1) and that A x 1 is isomorphic to A (part 3); the proof that the three forms of cancellation agree uses part 4; Exercise 8 uses the swap (part 1); Proof B of cancellation reorders, regroups and replaces factors (parts 1, 2 and 4); the solutions of Exercises 6 and 21, and the remark on the hypotheses of the theorem on automorphisms of a power, regroup factors (parts 1 and 2).
   - id: grp.products.centre-of-product
-    reason: The example of S_3 x C_2, the proof of part 3 of the theorem on automorphisms of a power, and the solutions of Exercises 8 and 14 compute centres, centralisers and derived subgroups of a product factor by factor.
+    reason: The example of S_3 x C_2, the proof of part 3 of the theorem on automorphisms of a power and the remark on its hypotheses, and the solutions of Exercises 8 and 14 compute centres, centralisers and derived subgroups of a product factor by factor.
   - id: grp.products.internal-direct-product
-    reason: The proof that the three forms of cancellation agree passes between internal and external products by both parts of the recognition theorem; so does the solution of Exercise 19.
+    reason: The proof that the three forms of cancellation agree passes between internal and external products by both parts of the recognition theorem; the solution of Exercise 19 uses part 1 to pass from its internal decompositions to external products; the solution of Exercise 8(b) uses that two normal subgroups meeting only in the identity have a product with |M||N| elements.
   - id: grp.products.internal-product-of-many
-    reason: Part 3 of the theorem on automorphisms of a power and Proof B of cancellation treat G^n and products of several indecomposable factors as internal products of n normal subgroups.
+    reason: Parts 2 and 3 of the proof of the theorem on automorphisms of a power (part 2 for the normality of each factor) and Proof B of cancellation treat G^n and products of several indecomposable factors as internal products of n normal subgroups, and Proof B passes from the internal decompositions of A and B to external products.
   - id: grp.products.direct-factor
     reason: The solution of Exercise 19 checks the three conditions of an internal direct product of two subgroups.
   - id: grp.products.direct-factor-quotient
@@ -27,7 +29,9 @@ assumes:
   - id: grp.products.infinite-direct-product
     reason: Part (d) of Exercise 19 repeats the construction in the product of countably many copies of C_2.
   - id: grp.products.crt
-    reason: The solutions of Exercises 6 and 21 split cyclic groups of composite order into products of cyclic groups of coprime orders.
+    reason: The solutions of Exercises 6 and 21 split cyclic groups of composite order into products of cyclic groups of coprime orders; the solution of Exercise 15 uses that C_m x C_n is cyclic when gcd(m, n) = 1.
+  - id: grp.products.product-of-cyclics-cyclic-iff
+    reason: The solution of Exercise 15 uses that a product of cyclic groups of pairwise coprime orders is cyclic.
   - id: grp.homs.homomorphism
     reason: Homomorphisms, kernels and images are used throughout; Hom(G, K) is the set of homomorphisms from G to K.
   - id: grp.homs.kernel-normal
@@ -37,7 +41,7 @@ assumes:
   - id: grp.homs.automorphism-group
     reason: Aut(G) and its group structure under composition are used throughout.
   - id: grp.homs.determined-on-generators
-    reason: Proof B on automorphisms of C_p^n, the proof of the theorem on automorphisms of a power and the solutions of Exercises 2, 3, 4 and 12 fix a homomorphism by the images of generators.
+    reason: Proof B on automorphisms of C_p^n, the proof of the theorem on automorphisms of a power and the solutions of Exercises 2(b), 3, 4, 9 and 12 fix a homomorphism by the images of generators.
   - id: grp.homs.homs-between-cyclic
     reason: The pair, the example on Hom(C_m x C_n, C_k) and the solution of Exercise 2 count homomorphisms between cyclic groups.
   - id: grp.homs.homs-from-cyclic
@@ -47,9 +51,9 @@ assumes:
   - id: grp.homs.aut-of-v4
     reason: The example on permutations that are not automorphisms and the solution of Exercise 17 use that Aut(V_4) is S_3, acting on the three non-identity elements.
   - id: grp.homs.aut-of-s3
-    reason: The example of S_3 x C_2 and the solution of Exercise 8 use that Aut(S_3) has order 6.
+    reason: The example of S_3 x C_2 uses that Aut(S_3) is isomorphic to S_3, of order 6; the solution of Exercise 8 and the remark on the hypotheses of the theorem on automorphisms of a power use the order 6.
   - id: grp.homs.characteristic-subgroup
-    reason: Part 3 of the theorem on factorwise automorphisms and the solution of Exercise 14 show that subgroups are characteristic.
+    reason: Exercise 14 asks which subgroups of a product are characteristic, and the false statement that automorphisms preserve the factors contrasts normal with characteristic; both use the definition.
   - id: grp.homs.centre-characteristic
     reason: The example of S_3 x C_2 and the solution of Exercise 14 use that every automorphism carries the centre onto itself.
   - id: grp.homs.simple-group
@@ -59,19 +63,25 @@ assumes:
   - id: grp.cosets.centre
     reason: The theorem on central automorphisms is built from homomorphisms into Z(G).
   - id: grp.cosets.lagrange
-    reason: Part 3 of the theorem on factorwise automorphisms, Proof B on automorphisms of C_p^n and the solution of Exercise 12 use that the order of an element divides the order of the group.
+    reason: Part 3 of the theorem on factorwise automorphisms and the solution of Exercise 14(c) use that the order of an element divides the order of the group; Step 2 of Proof B on automorphisms of C_p^n and the solutions of Exercises 4, 9(b), 10 and 12(a) use that the order of a subgroup divides the order of the group, in Proof B and Exercises 9(b), 10 and 12(a) in the form that a subgroup of a group of prime order p is trivial or everything.
   - id: grp.pgroups.elementary-abelian
     reason: Proof A on automorphisms of C_p^n identifies C_p^n with the vector space F_p^n; the identification is checked again there.
   - id: grp.linear.order-of-gl
     reason: Proof A on automorphisms of C_p^n ends by quoting the order of GL_n(F_p).
   - id: grp.classification.order-8
     reason: The example of C_4 x C_2 and the solution of Exercise 4 use that D_4 and Q_8 are the only non-abelian groups of order 8.
+  - id: grp.series.indecomposable-group
+    reason: Proof B of cancellation and part 3 of the theorem on automorphisms of a power use the definition of an indecomposable group.
   - id: grp.series.direct-decomposition-exists
     reason: Proof B of cancellation writes each finite group as a product of finitely many indecomposable groups.
   - id: grp.series.krull-remak-schmidt
     reason: Proof B of cancellation compares two decompositions into indecomposable factors.
   - id: grp.series.unique-decomposition-without-central-automorphisms
     reason: Part 3 of the theorem on automorphisms of a power is deduced from it.
+  - id: grp.abelian.primary-decomposition
+    reason: The solution of Exercise 15 writes a finite abelian group as the direct sum of its p-parts.
+  - id: grp.abelian.finite-structure
+    reason: The solution of Exercise 15 uses that a non-cyclic finite abelian p-group has two cyclic direct summands.
 techniques: [tech.pin-down-a-map-by-generator-images, tech.count-by-successive-choices, tech.map-into-a-product-by-components, tech.induct-on-the-order, tech.compare-sizes-to-force-equality, tech.do-linear-algebra-over-fp, tech.show-normal-by-uniqueness, tech.trap-a-commutator-in-two-normal-subgroups, tech.distinguish-by-an-invariant, tech.argue-one-prime-at-a-time, tech.partition-and-compare-sizes, tech.test-against-infinite-groups]
 connections:
   - from: grp.products.homs-out-of-product
@@ -128,7 +138,7 @@ connections:
     reason: Both rest on Z x K being isomorphic to K for the direct sum K of countably many copies of Z, so that a factor is absorbed.
 checks:
   scripts: [checks/homs_and_automorphisms.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 22, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 21 changed units, the units with an error or gap in round 1, and the assumes list"}
 ---
 
 # Homomorphisms of products, automorphisms and cancellation
@@ -137,7 +147,7 @@ Throughout, $G$, $H$, $K$ are groups with identity $e$, and $G \times H$ is thei
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.products.pair-klein-and-c2-c3 check=script -->
+<!-- unit: kind=pair id=grp.products.pair-klein-and-c2-c3 check=attacked,script -->
 **Two automorphism groups, written as arrays.**
 
 *Case 1: $C_2 \times C_2$.* Write the group additively: its elements are the pairs $(x, y)$ with $x, y \in \lbrace 0, 1 \rbrace$, added modulo $2$. Put $e_1 = (1, 0)$ and $e_2 = (0, 1)$. Every element is $x e_1 + y e_2$, so a homomorphism $\varphi$ from the group to itself is fixed by $\varphi(e_1)$ and $\varphi(e_2)$: $\varphi(x, y) = x \varphi(e_1) + y \varphi(e_2)$. Conversely every choice of $\varphi(e_1)$ and $\varphi(e_2)$ gives a homomorphism by this formula, since the group is abelian and every element added to itself gives $0$. Record $\varphi$ as the array whose first column is $\varphi(e_1)$ and whose second column is $\varphi(e_2)$. The map $\varphi$ is bijective exactly when $\varphi(e_1)$ and $\varphi(e_2)$ are non-zero and different: then $\varphi(e_1)$, $\varphi(e_2)$ and $\varphi(e_1) + \varphi(e_2)$ are the three non-zero elements, so $\varphi$ is onto, and a map from a set of four elements onto itself is bijective; if instead one image is $0$ or the two are equal, the image has at most two elements. So there are $3 \times 2 = 6$ automorphisms, with arrays
@@ -167,7 +177,7 @@ The general statements are [[grp.products.endomorphisms-as-matrices]] (every hom
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.products.homs-out-of-product check=none -->
+<!-- unit: kind=theorem id=grp.products.homs-out-of-product check=attacked -->
 **Theorem (maps out of a product).** Let $G$, $H$ and $K$ be groups.
 
 1. If $\varphi : G \times H \to K$ is a homomorphism, then $\alpha = \varphi \circ \iota_1 : G \to K$ and $\beta = \varphi \circ \iota_2 : H \to K$ are homomorphisms whose images commute elementwise, that is, $\alpha(g) \beta(h) = \beta(h) \alpha(g)$ for all $g \in G$ and $h \in H$, and $\varphi(g, h) = \alpha(g) \beta(h)$.
@@ -177,8 +187,8 @@ So $\varphi \mapsto (\varphi \circ \iota_1, \varphi \circ \iota_2)$ is a bijecti
 
 Maps *into* a product correspond to all pairs of maps ([[grp.products.product-universal-property]]); maps *out of* a product need the condition on images, and [[grp.products.false-homs-out-are-pairs]] shows that it cannot be dropped.
 
-<!-- unit: kind=theorem id=grp.products.endomorphisms-as-matrices check=none -->
-**Theorem (maps between sums of abelian groups are matrices).** Let $A$, $B$, $C$, $D$ be abelian groups, written additively. For abelian groups $X$ and $Y$, $\operatorname{Hom}(X, Y)$ is an abelian group under $(f + g)(x) = f(x) + g(x)$.
+<!-- unit: kind=theorem id=grp.products.endomorphisms-as-matrices check=attacked -->
+**Theorem (maps between sums of abelian groups are matrices).** Let $A$, $B$, $C$, $D$ be abelian groups, written additively. For abelian groups $X$ and $Y$, $\operatorname{Hom}(X, Y)$ is an abelian group under $(f + g)(x) = f(x) + g(x)$: the sum is a homomorphism because $Y$ is abelian, $(f + g)(x + x') = f(x) + f(x') + g(x) + g(x') = (f + g)(x) + (f + g)(x')$, and the group laws hold because they hold in $Y$ at each $x$, with the zero map as identity and $x \mapsto -f(x)$ as the inverse of $f$.
 
 1. Given homomorphisms $f_{11} : A \to C$, $f_{12} : B \to C$, $f_{21} : A \to D$ and $f_{22} : B \to D$, the rule
 
@@ -186,7 +196,7 @@ $$\varphi(a, b) = \big( f_{11}(a) + f_{12}(b),\ f_{21}(a) + f_{22}(b) \big)$$
 
 defines a homomorphism $\varphi : A \oplus B \to C \oplus D$. Every homomorphism $A \oplus B \to C \oplus D$ arises in this way from exactly one array, namely $f_{ij} = q_i \circ \varphi \circ \iota_j$, where $\iota_1, \iota_2$ are the inclusions of $A$ and $B$ into $A \oplus B$ and $q_1, q_2$ are the projections of $C \oplus D$. We write $\varphi = \begin{pmatrix} f_{11} & f_{12} \\ f_{21} & f_{22} \end{pmatrix}$.
 
-2. Composition is matrix multiplication. If $\psi : C \oplus D \to E \oplus F$ has array $(g_{ij})$, then $\psi \circ \varphi$ has array with entries
+2. Composition is matrix multiplication. Let $E$ and $F$ also be abelian groups. If $\psi : C \oplus D \to E \oplus F$ has array $(g_{ij})$, then $\psi \circ \varphi$ has array with entries
 
 $$(\psi \circ \varphi)_{ik} = g_{i1} \circ f_{1k} + g_{i2} \circ f_{2k} ,$$
 
@@ -194,16 +204,16 @@ where composition plays the part of multiplication and the sum of homomorphisms 
 
 3. In particular the endomorphisms of $A \oplus B$ are the arrays with $f_{11} \in \operatorname{Hom}(A, A)$, $f_{12} \in \operatorname{Hom}(B, A)$, $f_{21} \in \operatorname{Hom}(A, B)$ and $f_{22} \in \operatorname{Hom}(B, B)$, composed as matrices; the identity is $\begin{pmatrix} \mathrm{id}_A & 0 \\ 0 & \mathrm{id}_B \end{pmatrix}$; and the automorphisms of $A \oplus B$ are the arrays that have an inverse array.
 
-The hypothesis that the groups are abelian is used twice: to add homomorphisms, and to know that the images of $A$ and $B$ commute so that part 1 of [[grp.products.homs-out-of-product]] imposes no condition.
+The hypothesis that the groups are abelian is used twice: to add homomorphisms, and to know that the images of $A$ and $B$ commute so that the hypothesis of part 2 of [[grp.products.homs-out-of-product]], that the images commute elementwise, always holds.
 
-<!-- unit: kind=theorem id=grp.products.aut-of-elementary-abelian check=none -->
+<!-- unit: kind=theorem id=grp.products.aut-of-elementary-abelian check=attacked -->
 **Theorem (automorphisms of $C_p^n$).** Let $p$ be prime and $n \ge 1$. Write $C_p^n$ additively as $V = (\mathbb{Z}/p)^n$, with $e_k$ the element whose $k$-th entry is $1$ and whose other entries are $0$.
 
 1. The homomorphisms $V \to V$ are exactly the $\mathbb{F}_p$-linear maps of the vector space $\mathbb{F}_p^n$, and sending an automorphism to its matrix with respect to $e_1, \dots, e_n$ is an isomorphism $\operatorname{Aut}(C_p^n) \to GL_n(\mathbb{F}_p)$.
 2. $|\operatorname{Aut}(C_p^n)| = (p^n - 1)(p^n - p)(p^n - p^2) \cdots (p^n - p^{n-1})$.
 3. An $n$-tuple $(v_1, \dots, v_n)$ of elements of $V$ is $(\varphi(e_1), \dots, \varphi(e_n))$ for some automorphism $\varphi$ if and only if $v_k \notin \langle v_1, \dots, v_{k-1} \rangle$ for each $k = 1, \dots, n$ (for $k = 1$ the condition is $v_1 \ne 0$); and then $\varphi$ is unique.
 
-<!-- unit: kind=theorem id=grp.products.aut-of-product-factorwise check=none -->
+<!-- unit: kind=theorem id=grp.products.aut-of-product-factorwise check=attacked -->
 **Theorem (automorphisms that keep both factors).** Let $G$ and $H$ be groups.
 
 1. For $\alpha \in \operatorname{Aut}(G)$ and $\beta \in \operatorname{Aut}(H)$, the map $\alpha \times \beta : (g, h) \mapsto (\alpha(g), \beta(h))$ is an automorphism of $G \times H$, and $(\alpha, \beta) \mapsto \alpha \times \beta$ is an injective homomorphism $\operatorname{Aut}(G) \times \operatorname{Aut}(H) \to \operatorname{Aut}(G \times H)$.
@@ -212,27 +222,27 @@ The hypothesis that the groups are abelian is used twice: to add homomorphisms, 
 
 Without the condition in 3 the image in 2 can be a proper subgroup: [[grp.homs.false-aut-of-product]] and [[grp.products.false-automorphisms-preserve-factors]].
 
-<!-- unit: kind=theorem id=grp.products.central-automorphisms-of-product check=none -->
+<!-- unit: kind=theorem id=grp.products.central-automorphisms-of-product check=attacked -->
 **Theorem (central automorphisms of a product).** Let $f : H \to Z(G)$ be a homomorphism into the centre of $G$. Then
 
 $$\varphi_f(g, h) = (g\, f(h),\ h)$$
 
-is an automorphism of $G \times H$. The set $\operatorname{Hom}(H, Z(G))$ is an abelian group under $(f k)(h) = f(h) k(h)$, and $f \mapsto \varphi_f$ is an injective homomorphism $\operatorname{Hom}(H, Z(G)) \to \operatorname{Aut}(G \times H)$. Each $\varphi_f$ is the identity on $G \times 1$ and carries $1 \times H$ onto the graph $\lbrace (f(h), h) : h \in H \rbrace$; so $\varphi_f$ lies in the image of $\operatorname{Aut}(G) \times \operatorname{Aut}(H)$ only when $f$ is trivial. In the same way each homomorphism $k : G \to Z(H)$ gives the automorphism $(g, h) \mapsto (g,\ k(g)\, h)$.
+is an automorphism of $G \times H$. The set $\operatorname{Hom}(H, Z(G))$ is an abelian group under $(f f')(h) = f(h) f'(h)$, and $f \mapsto \varphi_f$ is an injective homomorphism $\operatorname{Hom}(H, Z(G)) \to \operatorname{Aut}(G \times H)$. Each $\varphi_f$ is the identity on $G \times 1$ and carries $1 \times H$ onto the graph $\lbrace (f(h), h) : h \in H \rbrace$; so $\varphi_f$ lies in the image of $\operatorname{Aut}(G) \times \operatorname{Aut}(H)$ only when $f$ is trivial. In the same way each homomorphism $k : G \to Z(H)$ gives the automorphism $(g, h) \mapsto (g,\ k(g)\, h)$.
 
-<!-- unit: kind=theorem id=grp.products.aut-of-power check=none -->
+<!-- unit: kind=theorem id=grp.products.aut-of-power check=attacked -->
 **Theorem (automorphisms of a direct power).** Let $G$ be a group, $n \ge 1$, and $G^n = G \times \dots \times G$ with $n$ factors. Write $G_i$ for the set of tuples whose entries other than the $i$-th are $e$, and $\iota_i : G \to G_i$ for the inclusion into the $i$-th place.
 
 1. For $\alpha_1, \dots, \alpha_n \in \operatorname{Aut}(G)$ and $\sigma \in S_n$ the map
 
 $$\Phi(\alpha; \sigma) : (g_1, \dots, g_n) \mapsto \big( \alpha_1(g_{\sigma^{-1}(1)}),\ \dots,\ \alpha_n(g_{\sigma^{-1}(n)}) \big)$$
 
-is an automorphism of $G^n$ that carries $G_j$ onto $G_{\sigma(j)}$. These automorphisms form a subgroup of $\operatorname{Aut}(G^n)$, with $\Phi(\alpha; \sigma) \circ \Phi(\beta; \tau) = \Phi(\gamma; \sigma\tau)$ where $\gamma_i = \alpha_i \circ \beta_{\sigma^{-1}(i)}$. If $G$ is non-trivial, different data $(\alpha; \sigma)$ give different maps; then the subgroup is a copy of the wreath product of $\operatorname{Aut}(G)$ by $S_n$ ([[grp.products.wreath-product]]), and for finite non-trivial $G$ it has order $|\operatorname{Aut}(G)|^n \, n!$.
+is an automorphism of $G^n$ that carries $G_j$ onto $G_{\sigma(j)}$. These automorphisms form a subgroup of $\operatorname{Aut}(G^n)$, with $\Phi(\alpha; \sigma) \circ \Phi(\beta; \tau) = \Phi(\gamma; \sigma\tau)$ where $\gamma_i = \alpha_i \circ \beta_{\sigma^{-1}(i)}$. If $G$ is non-trivial, different data $(\alpha; \sigma)$ give different maps, and for finite non-trivial $G$ the subgroup has order $|\operatorname{Aut}(G)|^n \, n!$. (The multiplication rule is that of the wreath product of $\operatorname{Aut}(G)$ by $S_n$, defined in [[grp.products.wreath-product]]; no argument in this lesson uses it.)
 2. If $G$ is a non-abelian simple group, every automorphism of $G^n$ is one of these.
 3. More generally, every automorphism of $G^n$ is one of these if $G$ is finite, $Z(G) = 1$, and $G$ is not the internal direct product of two non-trivial normal subgroups. This part is deduced from [[grp.series.unique-decomposition-without-central-automorphisms]] of a later cluster.
 
-The hypotheses of 2 and 3 cannot be dropped: for $G = C_2$ and $n = 2$ the subgroup of part 1 has order $1^2 \cdot 2! = 2$, while $\operatorname{Aut}(C_2 \times C_2)$ has order $6$ (Case 1 of the pair).
+The hypotheses of 2 and 3 cannot be dropped. For $G = C_2$ and $n = 2$ the subgroup of part 1 has order $1^2 \cdot 2! = 2$, while $\operatorname{Aut}(C_2 \times C_2)$ has order $6$ (Case 1 of the pair); $C_2$ is finite and indecomposable but abelian, with $Z(C_2) \ne 1$, so neither "non-abelian" in 2 nor "$Z(G) = 1$" in 3 can be dropped. Nor can indecomposability in 3. Take $G = S_3 \times S_3$, which is finite with trivial centre ([[grp.products.centre-of-product]]) but decomposable, and $n = 2$. By Exercise 8, $|\operatorname{Aut}(G)| = 72$, so the subgroup of part 1 has order $72^2 \cdot 2 = 10368$. But $G^2 \cong S_3^4$ by regrouping factors ([[grp.products.product-commutative-associative]], part 2), and part 3 applies to $S_3$, which is finite, centreless and not a product of two non-trivial normal subgroups (its normal subgroups are $1$, $A_3$ and $S_3$); so $|\operatorname{Aut}(G^2)| = 6^4 \cdot 4! = 31104$, using $|\operatorname{Aut}(S_3)| = 6$ ([[grp.homs.aut-of-s3]]), and part 1 misses most automorphisms of $G^2$.
 
-<!-- unit: kind=definition id=grp.products.cancellable check=none -->
+<!-- unit: kind=definition id=grp.products.cancellable check=attacked -->
 **Definition (cancellable group).** A group $G$ is *cancellable in direct products*, or *cancellable* for short, if for all groups $A$, $B$ and $H$ with $H \cong G$,
 
 $$A \times G \cong B \times H \quad \text{implies} \quad A \cong B .$$
@@ -241,7 +251,7 @@ A finite group $G$ is *cancellable among finite groups* if this implication hold
 
 Since $B \times H \cong B \times G$ whenever $H \cong G$ ([[grp.products.product-commutative-associative]], part 4), $G$ is cancellable exactly when $A \times G \cong B \times G$ always implies $A \cong B$, and whether $G$ is cancellable depends only on the isomorphism class of $G$. Since $A \times G \cong G \times A$ (part 1 of the same theorem), it makes no difference on which side $G$ stands. The trivial group is cancellable, since $A \times 1 \cong A$ (part 3). This lesson proves only the weaker property for finite groups ([[grp.products.cancellation]]) and shows that some infinite groups are not cancellable ([[grp.products.false-cancellation-for-infinite-groups]]).
 
-<!-- unit: kind=theorem id=grp.products.cancellation-forms-equivalent check=none -->
+<!-- unit: kind=theorem id=grp.products.cancellation-forms-equivalent check=attacked -->
 **Theorem (three forms of cancellation).** For a group $G$ the following are equivalent.
 
 - (a) *External form.* $G$ is cancellable: whenever $A \times G \cong B \times H$ and $H \cong G$, then $A \cong B$.
@@ -252,24 +262,24 @@ For a finite group $G$, the same three statements with every group finite (in (a
 
 In (c), if $G_1 = H_1$ as subgroups, then $A \cong W/G_1 = W/H_1 \cong B$ by [[grp.products.direct-factor-quotient]], for every group $W$. So (c) has content only when $G_1$ and $H_1$ are different subgroups of $W$.
 
-<!-- unit: kind=theorem id=grp.products.hom-counts-determine-group check=none -->
+<!-- unit: kind=theorem id=grp.products.hom-counts-determine-group check=attacked -->
 **Theorem (homomorphism counts determine a finite group).** For finite groups $L$ and $T$ write $\hom(L, T)$ for the number of homomorphisms $L \to T$ and $\operatorname{inj}(L, T)$ for the number of injective ones. Let $G$ and $H$ be finite groups such that
 
 $$\hom(L, G) = \hom(L, H) \quad \text{for every finite group } L .$$
 
 Then $G \cong H$. It is enough to know the equality for every $L$ with $|L| \le \max(|G|, |H|)$.
 
-<!-- unit: kind=theorem id=grp.products.cancellation check=none -->
+<!-- unit: kind=theorem id=grp.products.cancellation check=attacked -->
 **Theorem (cancellation and roots for finite groups).** Let $A$, $B$, $G$, $H$ be finite groups.
 
 1. If $A \times G \cong B \times H$ and $G \cong H$, then $A \cong B$. So every finite group is cancellable among finite groups, and by [[grp.products.cancellation-forms-equivalent]] the internal forms (b) and (c) hold whenever all the groups in them are finite.
 2. If $n \ge 1$ and $A^n \cong B^n$, then $A \cong B$.
 
-Finiteness of all the groups is used by both proofs below. The conclusion of part 1 fails when $G$ is infinite ([[grp.products.false-cancellation-for-infinite-groups]]). Whether a finite $G$ is cancellable in the full sense of [[grp.products.cancellable]], with $A$ and $B$ allowed to be infinite, is a different question; neither proof below reaches it, and this lesson does not settle it.
+Proof B below uses that all four groups are finite. Proof A uses less: that $A$ and $B$ are finite, and that $G$ and $H$ receive only finitely many homomorphisms from each finite group, which holds for some infinite groups, such as $\mathbb{Z}$. The conclusion of part 1 can fail when $G$ is infinite: in Exercise 19, $C_2 \times W \cong W \cong 1 \times W$ for an infinite group $W$, with $A = C_2$ and $B = 1$ finite and only $G = H = W$ infinite; and [[grp.products.false-cancellation-for-infinite-groups]] gives a witness with $A$ infinite as well. Whether a finite $G$ is cancellable in the full sense of [[grp.products.cancellable]], with $A$ and $B$ allowed to be infinite, is a different question, which neither proof below reaches. It is not an open question: the answer, yes for every finite $G$, is attributed to R. Hirshon (*On cancellation in groups*, American Mathematical Monthly 76, 1969), by a harder argument that is not given, or checked, here.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.products.homs-out-of-product.proof-restrict-to-factors of=grp.products.homs-out-of-product check=none -->
+<!-- unit: kind=proof id=grp.products.homs-out-of-product.proof-restrict-to-factors of=grp.products.homs-out-of-product check=attacked -->
 **Proof of the theorem on maps out of a product.**
 
 *Idea.* Restrict $\varphi$ to the two factors. The restrictions have commuting images because the factors commute. Conversely, the product $\alpha(g)\beta(h)$ respects multiplication exactly when $\beta(h)$ can be moved past $\alpha(g')$.
@@ -293,7 +303,7 @@ The two agree because $\beta(h) \alpha(g') = \alpha(g') \beta(h)$ by hypothesis.
 *Uses.* [[grp.products.factors-in-product]], [[grp.homs.homomorphism]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.endomorphisms-as-matrices.proof-both-universal-properties of=grp.products.endomorphisms-as-matrices check=none -->
+<!-- unit: kind=proof id=grp.products.endomorphisms-as-matrices.proof-both-universal-properties of=grp.products.endomorphisms-as-matrices check=attacked -->
 **Proof that maps between sums are matrices.**
 
 *Idea.* A homomorphism into $C \oplus D$ is a pair of homomorphisms into $C$ and into $D$ (the universal property of the product). A homomorphism out of $A \oplus B$ into an abelian group is a pair of homomorphisms out of $A$ and out of $B$ (the theorem on maps out of a product, with nothing to check). Doing both at once gives four homomorphisms.
@@ -306,14 +316,14 @@ Conversely, let four homomorphisms $f_{ij}$ be given. Since $C$ is abelian, part
 
 $$g_{11}(c) + g_{12}(d) = g_{11} f_{11}(a) + g_{11} f_{12}(b) + g_{12} f_{21}(a) + g_{12} f_{22}(b) ,$$
 
-because $g_{11}$ and $g_{12}$ are homomorphisms of additive groups. Regrouping, it is $(g_{11} f_{11} + g_{12} f_{21})(a) + (g_{11} f_{12} + g_{12} f_{22})(b)$. By the uniqueness in part 1, the first row of the array of $\psi \circ \varphi$ is $g_{11} f_{11} + g_{12} f_{21}$ and $g_{11} f_{12} + g_{12} f_{22}$. The second row is found in the same way from the second coordinate.
+because $g_{11}$ and $g_{12}$ are homomorphisms of additive groups. Regrouping, it is $(g_{11} f_{11} + g_{12} f_{21})(a) + (g_{11} f_{12} + g_{12} f_{22})(b)$. By the uniqueness in part 1, applied to the homomorphism $\psi \circ \varphi : A \oplus B \to E \oplus F$ (part 1 holds for any four abelian groups in place of $A$, $B$, $C$, $D$), the first row of the array of $\psi \circ \varphi$ is $g_{11} f_{11} + g_{12} f_{21}$ and $g_{11} f_{12} + g_{12} f_{22}$. The second row is found in the same way from the second coordinate.
 
 *Part 3.* Take $C = A$ and $D = B$. The identity map has $q_i \circ \mathrm{id} \circ \iota_j$ equal to the identity of the factor when $i = j$ and to the zero map when $i \ne j$. A homomorphism is an automorphism exactly when it has a two-sided inverse homomorphism, and by part 2 this means that its array has a two-sided inverse array. $\blacksquare$
 
 *Uses.* [[grp.products.product-universal-property]], [[grp.products.homs-out-of-product]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.aut-of-elementary-abelian.proof-additive-maps-are-linear of=grp.products.aut-of-elementary-abelian check=none -->
+<!-- unit: kind=proof id=grp.products.aut-of-elementary-abelian.proof-additive-maps-are-linear of=grp.products.aut-of-elementary-abelian check=attacked -->
 **Proof A of the theorem on $\operatorname{Aut}(C_p^n)$: additive maps are linear.**
 
 *Idea.* In $\mathbb{F}_p^n$, multiplying by a scalar is adding a vector to itself a number of times. A map that respects addition therefore respects scalars, so the group automorphisms are the invertible linear maps, and linear algebra does the rest.
@@ -327,7 +337,7 @@ because $g_{11}$ and $g_{12}$ are homomorphisms of additive groups. Regrouping, 
 *Uses.* [[grp.pgroups.elementary-abelian]], [[grp.linear.order-of-gl]].
 *Packaging.* Direct; a translation into linear algebra.
 
-<!-- unit: kind=proof id=grp.products.aut-of-elementary-abelian.proof-count-ordered-bases of=grp.products.aut-of-elementary-abelian check=none -->
+<!-- unit: kind=proof id=grp.products.aut-of-elementary-abelian.proof-count-ordered-bases of=grp.products.aut-of-elementary-abelian check=attacked -->
 **Proof B of parts 2 and 3: count the images of the generators.**
 
 *Idea.* An automorphism is fixed by the images of $e_1, \dots, e_n$. Choose them one at a time: each new image must avoid the subgroup generated by the ones before, and that subgroup has $p^{k-1}$ elements. No vector space is mentioned.
@@ -351,7 +361,7 @@ If instead $v_k \in W_{k-1}$ for some $k$, then $W_n$ is generated by the $n - 1
 
 **Comparing the two proofs.** Proof A identifies the group with $GL_n(\mathbb{F}_p)$ and then quotes linear algebra for everything else, including the count. Proof B proves the count and the description of generating tuples from scratch, using only that every non-zero element has prime order $p$; its Step 2 is the proof that independent vectors span a subspace of size $p^k$, done with subgroups. The two count the same objects, ordered bases, so for the count they are one idea; Proof A adds the isomorphism with a matrix group, which Proof B does not give. Proof B is the one that generalises to groups that are not vector spaces, such as $C_p \times C_{p^2}$ in Exercise 12, where the images of generators still have to be counted but there is no field of scalars.
 
-<!-- unit: kind=proof id=grp.products.aut-of-product-factorwise.proof-restrict-and-assemble of=grp.products.aut-of-product-factorwise check=none -->
+<!-- unit: kind=proof id=grp.products.aut-of-product-factorwise.proof-restrict-and-assemble of=grp.products.aut-of-product-factorwise check=attacked -->
 **Proof of the theorem on automorphisms that keep both factors.**
 
 *Idea.* An automorphism that keeps both factors restricts to an automorphism of each, and is rebuilt from the two restrictions. For coprime orders the factors are defined by element orders, so every automorphism keeps them.
@@ -369,7 +379,7 @@ $\alpha$ is injective because $\varphi$ is. $\alpha$ is onto: given $g' \in G$, 
 *Uses.* [[grp.products.factors-in-product]], [[grp.homs.automorphism-group]], [[grp.cosets.lagrange]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.central-automorphisms-of-product.proof-check-directly of=grp.products.central-automorphisms-of-product check=none -->
+<!-- unit: kind=proof id=grp.products.central-automorphisms-of-product.proof-check-directly of=grp.products.central-automorphisms-of-product check=attacked -->
 **Proof of the theorem on central automorphisms.**
 
 *Idea.* The correction $f(h)$ is central, so it can be moved past anything; that is all a computation needs.
@@ -380,16 +390,16 @@ $$\varphi_f(g, h)\, \varphi_f(g', h') = (g f(h) g' f(h'),\ h h') = (g g' f(h) f(
 
 where the second step moves $f(h) \in Z(G)$ past $g'$ and the third uses that $f$ is a homomorphism.
 
-*The group $\operatorname{Hom}(H, Z(G))$.* For $f, k \in \operatorname{Hom}(H, Z(G))$ the map $fk : h \mapsto f(h) k(h)$ is a homomorphism: $f(hh') k(hh') = f(h) f(h') k(h) k(h') = f(h) k(h) f(h') k(h')$ since $Z(G)$ is abelian. The product is associative and commutative because it is computed in $Z(G)$; the identity is the trivial homomorphism $1$; and $\bar f : h \mapsto f(h)^{-1}$ is a homomorphism (again since $Z(G)$ is abelian) with $f \bar f = 1$. So $\operatorname{Hom}(H, Z(G))$ is an abelian group.
+*The group $\operatorname{Hom}(H, Z(G))$.* For $f, f' \in \operatorname{Hom}(H, Z(G))$ the map $ff' : h \mapsto f(h) f'(h)$ is a homomorphism: $f(hh') f'(hh') = f(h) f(h') f'(h) f'(h') = f(h) f'(h) f(h') f'(h')$ since $Z(G)$ is abelian. The product is associative and commutative because it is computed in $Z(G)$; the identity is the trivial homomorphism $1$; and $\bar f : h \mapsto f(h)^{-1}$ is a homomorphism (again since $Z(G)$ is abelian) with $f \bar f = 1$. So $\operatorname{Hom}(H, Z(G))$ is an abelian group.
 
-*$f \mapsto \varphi_f$ is an injective homomorphism into $\operatorname{Aut}(G \times H)$.* $\varphi_f(\varphi_k(g, h)) = \varphi_f(g k(h), h) = (g k(h) f(h), h) = \varphi_{fk}(g, h)$, using that $Z(G)$ is abelian; and $\varphi_1$ is the identity. So $\varphi_f \circ \varphi_{\bar f} = \varphi_1 = \varphi_{\bar f} \circ \varphi_f$, which makes $\varphi_f$ bijective, an automorphism, and $f \mapsto \varphi_f$ a homomorphism. If $\varphi_f$ is the identity then $(f(h), h) = \varphi_f(e, h) = (e, h)$ for all $h$, so $f = 1$.
+*$f \mapsto \varphi_f$ is an injective homomorphism into $\operatorname{Aut}(G \times H)$.* $\varphi_f(\varphi_{f'}(g, h)) = \varphi_f(g f'(h), h) = (g f'(h) f(h), h) = \varphi_{ff'}(g, h)$, using that $Z(G)$ is abelian; and $\varphi_1$ is the identity. So $\varphi_f \circ \varphi_{\bar f} = \varphi_1 = \varphi_{\bar f} \circ \varphi_f$, which makes $\varphi_f$ bijective, an automorphism, and $f \mapsto \varphi_f$ a homomorphism. If $\varphi_f$ is the identity then $(f(h), h) = \varphi_f(e, h) = (e, h)$ for all $h$, so $f = 1$.
 
 *The factors.* $\varphi_f(g, e) = (g f(e), e) = (g, e)$, so $\varphi_f$ is the identity on $G \times 1$. And $\varphi_f(e, h) = (f(h), h)$, so $\varphi_f(1 \times H)$ is the graph of $f$, which equals $1 \times H$ only if $f(h) = e$ for all $h$. By part 2 of [[grp.products.aut-of-product-factorwise]], $\varphi_f$ is of the form $\alpha \times \beta$ only when $f$ is trivial. The statement for $k : G \to Z(H)$ is the same computation with the coordinates exchanged. $\blacksquare$
 
 *Uses.* [[grp.cosets.centre]], [[grp.products.aut-of-product-factorwise]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.aut-of-power.proof-permute-minimal-normal-factors of=grp.products.aut-of-power check=none -->
+<!-- unit: kind=proof id=grp.products.aut-of-power.proof-permute-minimal-normal-factors of=grp.products.aut-of-power check=attacked -->
 **Proof of the theorem on automorphisms of a power.**
 
 *Idea.* For a non-abelian simple $G$, the $n$ factors $G_i$ are the minimal normal subgroups of $G^n$, a description that uses no choices. So an automorphism permutes them, and once the permutation is known, what it does on each factor is an automorphism of $G$.
@@ -408,12 +418,12 @@ So the minimal normal subgroups of $G^n$ are exactly $G_1, \dots, G_n$. Each $G_
 
 An automorphism $\varphi$ of $G^n$ carries normal subgroups to normal subgroups and preserves inclusion, and so does $\varphi^{-1}$; so $\varphi$ permutes the minimal normal subgroups. Let $\sigma \in S_n$ be the permutation with $\varphi(G_j) = G_{\sigma(j)}$. Define $\alpha_{\sigma(j)} = p_{\sigma(j)} \circ \varphi \circ \iota_j : G \to G$. It is an injective homomorphism, because $\varphi \circ \iota_j$ is injective with image in $G_{\sigma(j)}$, on which $p_{\sigma(j)}$ is injective; and it is onto, because $\varphi(G_j) = G_{\sigma(j)}$. So $\alpha_{\sigma(j)} \in \operatorname{Aut}(G)$, and $\varphi(\iota_j(g)) = \iota_{\sigma(j)}(\alpha_{\sigma(j)}(g))$. By the formula in part 1, $\varphi$ and $\Phi(\alpha; \sigma)$ agree on every $G_j$. The union of the $G_j$ generates $G^n$, so $\varphi = \Phi(\alpha; \sigma)$ ([[grp.homs.determined-on-generators]]).
 
-*Part 3.* Let $G$ be finite, with $Z(G) = 1$, and not the internal direct product of two non-trivial normal subgroups. Then $G^n$ is the internal direct product of $G_1, \dots, G_n$, each isomorphic to $G$ and so indecomposable, and $Z(G^n) = Z(G)^n = 1$ ([[grp.products.centre-of-product]], applied $n - 1$ times). Let $\varphi$ be an automorphism. Then $G^n$ is also the internal direct product of $\varphi(G_1), \dots, \varphi(G_n)$, again indecomposable factors. A finite group with trivial centre has its indecomposable direct factors unique as subgroups ([[grp.series.unique-decomposition-without-central-automorphisms]]): any two decompositions into indecomposable factors have the same set of factors. So $\lbrace \varphi(G_1), \dots, \varphi(G_n) \rbrace = \lbrace G_1, \dots, G_n \rbrace$, and since $\varphi$ is injective and the $G_j$ are different, $\varphi(G_j) = G_{\sigma(j)}$ for a permutation $\sigma \in S_n$. The end of the proof of part 2 now applies word for word. $\blacksquare$
+*Part 3.* Let $G$ be finite, with $Z(G) = 1$, and not the internal direct product of two non-trivial normal subgroups. If $G$ is trivial, $G^n$ is trivial and its only automorphism is $\Phi(\alpha; \sigma)$ for any data, so there is nothing to prove. Otherwise $G$ is indecomposable ([[grp.series.indecomposable-group]]), and $G^n$ is the internal direct product of $G_1, \dots, G_n$ ([[grp.products.internal-product-of-many]]), each isomorphic to $G$ and so indecomposable, and $Z(G^n) = Z(G)^n = 1$ ([[grp.products.centre-of-product]], applied $n - 1$ times). Let $\varphi$ be an automorphism. Then $G^n$ is also the internal direct product of $\varphi(G_1), \dots, \varphi(G_n)$, again indecomposable factors. A finite group with trivial centre has its indecomposable direct factors unique as subgroups ([[grp.series.unique-decomposition-without-central-automorphisms]]): any two decompositions into indecomposable factors have the same set of factors. So $\lbrace \varphi(G_1), \dots, \varphi(G_n) \rbrace = \lbrace G_1, \dots, G_n \rbrace$, and since $\varphi$ is injective and the $G_j$ are different, $\varphi(G_j) = G_{\sigma(j)}$ for a permutation $\sigma \in S_n$. The end of the proof of part 2 now applies word for word. $\blacksquare$
 
-*Uses.* [[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]]; for part 3 also [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].
+*Uses.* [[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]]; for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.cancellation-forms-equivalent.proof-cycle-of-implications of=grp.products.cancellation-forms-equivalent check=none -->
+<!-- unit: kind=proof id=grp.products.cancellation-forms-equivalent.proof-cycle-of-implications of=grp.products.cancellation-forms-equivalent check=attacked -->
 **Proof that the three forms of cancellation agree.**
 
 *Idea.* An internal decomposition and an external product are the same thing up to isomorphism, by the recognition theorem. So (a) gives (b) by passing to external products; (b) gives (c) by taking $W' = W$; and (c) gives (a) by looking at one isomorphism $A \times G \to B \times H$ as two decompositions of the group $B \times H$.
@@ -433,7 +443,7 @@ with $H_1 \cong G$, and (a) gives $A \cong B$.
 *Uses.* [[grp.products.internal-direct-product]], [[grp.products.product-commutative-associative]].
 *Packaging.* A cycle of three implications.
 
-<!-- unit: kind=proof id=grp.products.hom-counts-determine-group.proof-count-injective-homomorphisms of=grp.products.hom-counts-determine-group check=none -->
+<!-- unit: kind=proof id=grp.products.hom-counts-determine-group.proof-count-injective-homomorphisms of=grp.products.hom-counts-determine-group check=attacked -->
 **Proof that homomorphism counts determine a finite group.**
 
 *Idea.* Sort the homomorphisms from $L$ by their kernels. Those with kernel $N$ are the injective homomorphisms from $L/N$, so the total count is the injective count for $L$ plus injective counts for smaller groups. By induction on $|L|$, $G$ and $H$ then receive equally many *injective* homomorphisms from every $L$. Taking $L = G$ and $L = H$ gives injections both ways.
@@ -455,7 +465,7 @@ Steps 2 and 3 used $\hom(L, G) = \hom(L, H)$ only for groups $L$ of order at mos
 *Uses.* [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].
 *Packaging.* Strong induction on $|L|$, then a comparison of sizes.
 
-<!-- unit: kind=proof id=grp.products.cancellation.proof-divide-the-hom-counts of=grp.products.cancellation check=none -->
+<!-- unit: kind=proof id=grp.products.cancellation.proof-divide-the-hom-counts of=grp.products.cancellation check=attacked -->
 **Proof A of cancellation: divide the homomorphism counts.**
 
 *Idea.* Counting homomorphisms from a test group $L$ turns a direct product into a product of numbers. The number of homomorphisms into $G$ is at least $1$, so it can be divided out, and the counts for $A$ and $B$ agree for every $L$.
@@ -470,58 +480,58 @@ and $\hom(L, G) = \hom(L, H)$ by (i). This number is at least $1$, since the map
 
 *Part 2.* For every finite $L$, (i) and (ii) give $\hom(L, A)^n = \hom(L, A^n) = \hom(L, B^n) = \hom(L, B)^n$. Both counts are positive whole numbers, and $t \mapsto t^n$ is strictly increasing on them, so $\hom(L, A) = \hom(L, B)$, and [[grp.products.hom-counts-determine-group]] gives $A \cong B$.
 
-*Where finiteness is used.* Twice. The counts must be finite numbers for the division in part 1 to mean anything; and [[grp.products.hom-counts-determine-group]] needs $A$ and $B$ finite, since its last step tests with $L = A$ and $L = B$. [[grp.products.false-cancellation-for-infinite-groups]] shows each use failing. $\blacksquare$
+*Where finiteness is used.* Twice. The counts $\hom(L, G)$, $\hom(L, A)$ and $\hom(L, B)$ must be finite numbers for the division in part 1 to mean anything; and [[grp.products.hom-counts-determine-group]] needs $A$ and $B$ finite, since its last step tests with $L = A$ and $L = B$. Finiteness of $G$ and $H$ themselves is not used: the proof goes through word for word when $A$ and $B$ are finite and $G$, $H$ are any groups receiving finitely many homomorphisms from each finite $L$ (for $G = H = \mathbb{Z}$, every count $\hom(L, \mathbb{Z})$ is $1$). Exercise 19 shows the first use failing and [[grp.products.false-cancellation-for-infinite-groups]] the second. $\blacksquare$
 
 *Uses.* [[grp.products.product-universal-property]], [[grp.products.hom-counts-determine-group]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.cancellation.proof-unique-indecomposable-factors of=grp.products.cancellation check=none -->
+<!-- unit: kind=proof id=grp.products.cancellation.proof-unique-indecomposable-factors of=grp.products.cancellation check=attacked -->
 **Proof B of cancellation: compare the indecomposable factors.**
 
 *Idea.* Break every group into indecomposable pieces. The Krull–Remak–Schmidt theorem says the pieces of a finite group are determined up to isomorphism and order. The pieces of $A \times G$ are those of $A$ together with those of $G$; remove the pieces of $G$.
 
 Call a non-trivial group *indecomposable* if it is not the internal direct product of two non-trivial normal subgroups ([[grp.series.indecomposable-group]]). Every non-trivial finite group is an internal direct product of finitely many indecomposable subgroups ([[grp.series.direct-decomposition-exists]]); for finite groups this is an induction on the order, since a group that is not indecomposable is the product of two non-trivial normal subgroups of smaller order. The trivial group is the product of no factors.
 
-*Part 1.* Write $A = A_1 \times \dots \times A_r$, $G = G_1 \times \dots \times G_s$, $B = B_1 \times \dots \times B_t$ and $H = H_1 \times \dots \times H_u$, all internally, with every factor indecomposable. In the external product $A \times G$, the subgroups $A_i \times 1$ and $1 \times G_j$ are normal, isomorphic to $A_i$ and $G_j$, independent and generate it; so $A \times G$ is their internal direct product ([[grp.products.internal-product-of-many]]), a decomposition into indecomposable factors. Do the same for $B \times H$ and carry its decomposition into $A \times G$ by the given isomorphism. The Krull–Remak–Schmidt theorem ([[grp.series.krull-remak-schmidt]]) says that two decompositions of one finite group into indecomposable factors have the same number of factors, isomorphic in pairs after renumbering. So the list $A_1, \dots, A_r, G_1, \dots, G_s$ and the list $B_1, \dots, B_t, H_1, \dots, H_u$ agree up to isomorphism and order. Applied to $G$ and its decomposition carried over from $H \cong G$, the same theorem makes the lists $G_1, \dots, G_s$ and $H_1, \dots, H_u$ agree up to isomorphism and order. Removing these from both sides of the first comparison leaves the lists $A_1, \dots, A_r$ and $B_1, \dots, B_t$ agreeing up to isomorphism and order. Products of factors that are isomorphic in pairs are isomorphic ([[grp.products.product-commutative-associative]], parts 2 and 4), so $A \cong B$.
+*Part 1.* Write $A = A_1 \times \dots \times A_r$, $G = G_1 \times \dots \times G_s$, $B = B_1 \times \dots \times B_t$ and $H = H_1 \times \dots \times H_u$, all internally, with every factor indecomposable. In the external product $A \times G$, the subgroups $A_i \times 1$ and $1 \times G_j$ are normal, isomorphic to $A_i$ and $G_j$, independent and generate it; so $A \times G$ is their internal direct product ([[grp.products.internal-product-of-many]]), a decomposition into indecomposable factors. Do the same for $B \times H$ and carry its decomposition into $A \times G$ by the given isomorphism. The Krull–Remak–Schmidt theorem ([[grp.series.krull-remak-schmidt]]) says that two decompositions of one finite group into indecomposable factors have the same number of factors, isomorphic in pairs after renumbering. So the list $A_1, \dots, A_r, G_1, \dots, G_s$ and the list $B_1, \dots, B_t, H_1, \dots, H_u$ agree up to isomorphism and order. Applied to $G$ and its decomposition carried over from $H \cong G$, the same theorem makes the lists $G_1, \dots, G_s$ and $H_1, \dots, H_u$ agree up to isomorphism and order. Think of each list as a multiset of isomorphism types, each type counted with its multiplicity. The first comparison says the multiset of $A_1, \dots, A_r, G_1, \dots, G_s$ equals that of $B_1, \dots, B_t, H_1, \dots, H_u$, and the second that the multisets of the $G_j$ and of the $H_j$ are equal; subtracting multiplicities, the lists $A_1, \dots, A_r$ and $B_1, \dots, B_t$ agree up to isomorphism and order, so $r = t$ and $A_i \cong B_{\pi(i)}$ for a permutation $\pi$. By [[grp.products.internal-product-of-many]], $A \cong A_1 \times \dots \times A_r$ and $B \cong B_1 \times \dots \times B_t$ as external products. Reordering the factors of the second (part 1 of [[grp.products.product-commutative-associative]], with part 2 to regroup) gives $B \cong B_{\pi(1)} \times \dots \times B_{\pi(r)}$, and replacing each factor by an isomorphic one (part 4) gives $A \cong B$.
 
 *Part 2.* If $A^n \cong B^n$, the list for $A^n$ is the list $A_1, \dots, A_r$ repeated $n$ times, and that for $B^n$ is $B_1, \dots, B_t$ repeated $n$ times. They agree up to isomorphism and order, so each isomorphism type occurs among the $A_i$ exactly $1/n$ as often as in the long list, and the same for the $B_j$; so the lists $A_1, \dots, A_r$ and $B_1, \dots, B_t$ agree, and $A \cong B$. $\blacksquare$
 
-*Uses.* [[grp.series.direct-decomposition-exists]], [[grp.series.krull-remak-schmidt]], [[grp.products.internal-product-of-many]], [[grp.products.product-commutative-associative]].
+*Uses.* [[grp.series.indecomposable-group]], [[grp.series.direct-decomposition-exists]], [[grp.series.krull-remak-schmidt]], [[grp.products.internal-product-of-many]], [[grp.products.product-commutative-associative]].
 *Packaging.* Direct, from a deep theorem.
 
-**Comparing the two proofs.** Proof A uses only the universal property of the product and a count by kernels; it never looks inside the groups. The same counting argument works for finite algebraic structures of other kinds, such as finite rings, with kernels replaced by the corresponding notion for that kind of structure (ideals, for rings), so Proof A is the one that generalises across kinds of structure. Proof B rests on the Krull–Remak–Schmidt theorem, which is much harder, and it gives much more: the factors themselves, not only the conclusion. Proof B is also the one that generalises to some infinite groups: the Krull–Remak–Schmidt theorem holds for groups with the ascending and descending chain conditions on normal subgroups, and so does cancellation ([[grp.series.cancellation-and-roots]]); Proof A says nothing about any infinite group. Neither applies to the groups of [[grp.products.false-cancellation-for-infinite-groups]], and the failures are of different kinds: there the counts cannot be divided or do not determine the group, and the groups have no finite decomposition to compare.
+**Comparing the two proofs.** Proof A uses only the universal property of the product and a count by kernels; it never looks inside the groups. The same counting argument works for finite algebraic structures of other kinds, provided there is always at least one homomorphism into the structure being cancelled, so that its count can be divided out: for instance finite rings without identity, where the zero map is a homomorphism, with kernels replaced by ideals. It does not work as it stands for rings with identity and homomorphisms keeping it, since then there may be no homomorphism at all (none from $\mathbb{Z}/2$ to $\mathbb{Z}/3$), and an equation $x \cdot 0 = y \cdot 0$ cannot be divided. So Proof A is the one that generalises across kinds of structure, within that limit. Proof B rests on the Krull–Remak–Schmidt theorem, which is much harder, and it gives much more: the factors themselves, not only the conclusion. The two reach different infinite groups. Proof B extends to groups, all four of them possibly infinite, with the ascending and descending chain conditions on normal subgroups: the Krull–Remak–Schmidt theorem holds for them, and so does cancellation, which is [[grp.series.cancellation-and-roots]] of a later cluster and is not used by any argument here; this allows infinite $A$ and $B$. Proof A needs $A$ and $B$ finite and the counts $\hom(L, G)$ finite; it covers some infinite $G$, such as $\mathbb{Z}$, which fails the descending chain condition (as $\mathbb{Z} \supset 2\mathbb{Z} \supset 4\mathbb{Z} \supset \cdots$ shows) and so is out of Proof B's reach, but no case in which $A$ or $B$ is infinite. Neither applies to the groups of [[grp.products.false-cancellation-for-infinite-groups]], and the failures are of different kinds: there the counts cannot be divided or do not determine the group, and the groups have no finite decomposition to compare.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.products.eg-aut-of-klein check=script -->
+<!-- unit: kind=example id=grp.products.eg-aut-of-klein check=attacked,script -->
 **Example ($\operatorname{Aut}(C_2 \times C_2) \cong GL_2(\mathbb{F}_2) \cong S_3$).** By [[grp.products.aut-of-elementary-abelian]] with $p = n = 2$, $\operatorname{Aut}(C_2 \times C_2) \cong GL_2(\mathbb{F}_2)$, of order $(4 - 1)(4 - 2) = 6$: the six matrices of Case 1 of the pair. Each automorphism permutes the three non-zero elements $(1, 0)$, $(0, 1)$, $(1, 1)$, and the six automorphisms give the six permutations of these three elements. So $\operatorname{Aut}(C_2 \times C_2) \cong S_3$, which is non-abelian. This is [[grp.homs.aut-of-v4]] seen through matrices.
 
-<!-- unit: kind=example id=grp.products.eg-aut-of-c4-times-c2 check=script -->
+<!-- unit: kind=example id=grp.products.eg-aut-of-c4-times-c2 check=attacked,script -->
 **Example ($\operatorname{Aut}(C_4 \times C_2)$ has order $8$ and is $D_4$).** Write $C_4 \times C_2$ additively as $\mathbb{Z}/4 \oplus \mathbb{Z}/2$. By [[grp.products.endomorphisms-as-matrices]] an endomorphism is an array
 
 $$\begin{pmatrix} u & \beta \\ \gamma & \delta \end{pmatrix}, \qquad u \in \operatorname{Hom}(C_4, C_4),\ \beta \in \operatorname{Hom}(C_2, C_4),\ \gamma \in \operatorname{Hom}(C_4, C_2),\ \delta \in \operatorname{Hom}(C_2, C_2) .$$
 
-Here $u$ is multiplication by some $u \in \mathbb{Z}/4$; $\beta$ sends $1$ to $0$ or $2$; $\gamma$ is zero or reduction modulo $2$; $\delta$ is zero or the identity. So there are $4 \cdot 2 \cdot 2 \cdot 2 = 32$ endomorphisms. With $a = (1, 0)$ and $b = (0, 1)$, the endomorphism sends $a$ to $(u, \gamma(1))$ and $b$ to $(\beta(1), \delta(1))$. It is an automorphism exactly when $u$ is a unit, $1$ or $3$, and $\delta$ is the identity; the other two entries are free. (This is found in Exercise 4 by counting images of generators.) So $|\operatorname{Aut}(C_4 \times C_2)| = 2 \cdot 2 \cdot 2 = 8$. The group is non-abelian, and it has five elements of order $2$; of the two non-abelian groups of order $8$, $D_4$ and $Q_8$ ([[grp.classification.order-8]]), only $D_4$ has more than one element of order $2$. So $\operatorname{Aut}(C_4 \times C_2) \cong D_4$.
+Here $u$ is multiplication by some $u \in \mathbb{Z}/4$; $\beta$ sends $1$ to $0$ or $2$; $\gamma$ is zero or reduction modulo $2$; $\delta$ is zero or the identity. So there are $4 \cdot 2 \cdot 2 \cdot 2 = 32$ endomorphisms. With $a = (1, 0)$ and $b = (0, 1)$, the endomorphism sends $a$ to $(u, \gamma(1))$ and $b$ to $(\beta(1), \delta(1))$. It is an automorphism exactly when $u$ is a unit, $1$ or $3$, and $\delta$ is the identity; the other two entries are free. (This is found in Exercise 4 by counting images of generators.) So $|\operatorname{Aut}(C_4 \times C_2)| = 2 \cdot 2 \cdot 2 = 8$. Write $(u, \beta(1), \gamma(1))$ for the automorphism with these entries, and $\delta = \mathrm{id}$; it sends $(s, t)$ to $(us + \beta(1) t,\ \gamma(1) s + t)$, with $\gamma(1) s$ read modulo $2$. The group is non-abelian: Exercise 4 exhibits two automorphisms $\psi = (1, 2, 0)$ and $\mu = (1, 0, 1)$ with $\psi \mu \ne \mu \psi$. It has five elements of order $2$, namely $(1, 0, 1)$, $(1, 2, 0)$, $(3, 0, 0)$, $(3, 0, 1)$ and $(3, 2, 0)$; for the identification below it is enough that $\psi$ and $\chi = (3, 0, 0)$ are two different ones, each of which applied twice gives the identity (Exercise 4). Of the two non-abelian groups of order $8$, $D_4$ and $Q_8$ ([[grp.classification.order-8]]), only $D_4$ has more than one element of order $2$. So $\operatorname{Aut}(C_4 \times C_2) \cong D_4$.
 
-<!-- unit: kind=example id=grp.products.eg-aut-of-s3-times-c2 check=script -->
+<!-- unit: kind=example id=grp.products.eg-aut-of-s3-times-c2 check=attacked,script -->
 **Example ($\operatorname{Aut}(S_3 \times C_2)$ has order $12$).** Write $C_2 = \lbrace 0, 1 \rbrace$ additively and $\operatorname{sgn} : S_3 \to C_2$ for the sign, with value $0$ on even and $1$ on odd permutations. Let $W = S_3 \times C_2$.
 
-*Two kinds of automorphism.* For $\alpha \in \operatorname{Aut}(S_3)$, the map $\alpha \times \mathrm{id}$ is an automorphism ([[grp.products.aut-of-product-factorwise]]); there are $6$ of them ([[grp.homs.aut-of-s3]]), and $\operatorname{Aut}(C_2)$ is trivial. And $\operatorname{sgn}$ is a homomorphism $S_3 \to C_2 = Z(C_2)$, so by [[grp.products.central-automorphisms-of-product]] (in its second form) $\psi(g, c) = (g, c + \operatorname{sgn}(g))$ is an automorphism. It carries $S_3 \times 1$ onto the graph $\Gamma = \lbrace (g, \operatorname{sgn} g) : g \in S_3 \rbrace$, so it is not of the form $\alpha \times \mathrm{id}$.
+*Two kinds of automorphism.* For $\alpha \in \operatorname{Aut}(S_3)$, the map $\alpha \times \mathrm{id}$ is an automorphism ([[grp.products.aut-of-product-factorwise]]); there are $6$ of them, and they form a subgroup isomorphic to $\operatorname{Aut}(S_3) \cong S_3$ (part 1 of that theorem, and [[grp.homs.aut-of-s3]]), while $\operatorname{Aut}(C_2)$ is trivial. And $\operatorname{sgn}$ is a homomorphism $S_3 \to C_2 = Z(C_2)$, so by [[grp.products.central-automorphisms-of-product]] (in its second form) $\psi(g, c) = (g, c + \operatorname{sgn}(g))$ is an automorphism. It carries $S_3 \times 1$ onto the graph $\Gamma = \lbrace (g, \operatorname{sgn} g) : g \in S_3 \rbrace$, so it is not of the form $\alpha \times \mathrm{id}$.
 
-*There are no others.* Let $\varphi \in \operatorname{Aut}(W)$. The centre is $Z(W) = Z(S_3) \times C_2 = 1 \times C_2$ ([[grp.products.centre-of-product]]), and $\varphi$ carries it onto itself ([[grp.homs.centre-characteristic]]). The subgroup $T = \varphi(S_3 \times 1)$ is isomorphic to $S_3$. The kernel of $p_1$ restricted to $T$ is $T \cap (1 \times C_2)$, a normal subgroup of $T$ of order at most $2$; $S_3$ has no normal subgroup of order $2$, so the kernel is trivial and $p_1$ maps $T$ injectively, hence by orders bijectively, onto $S_3$. So $T = \lbrace (g, f(g)) : g \in S_3 \rbrace$ for the homomorphism $f = p_2 \circ (p_1|_T)^{-1} : S_3 \to C_2$, which is trivial or the sign. So $T = S_3 \times 1$ or $T = \Gamma$. In the second case $\psi \circ \varphi$ carries $S_3 \times 1$ onto $\psi(\Gamma) = S_3 \times 1$, since $\psi$ has order $2$. In either case $\psi^\epsilon \circ \varphi$ (with $\epsilon$ equal to $0$ or $1$) keeps both factors, so it is $\alpha \times \mathrm{id}$ by [[grp.products.aut-of-product-factorwise]].
+*There are no others.* Let $\varphi \in \operatorname{Aut}(W)$. The centre is $Z(W) = Z(S_3) \times C_2 = 1 \times C_2$ ([[grp.products.centre-of-product]]), and $\varphi$ carries it onto itself ([[grp.homs.centre-characteristic]]). The subgroup $T = \varphi(S_3 \times 1)$ is isomorphic to $S_3$. The kernel of $p_1$ restricted to $T$ is $T \cap (1 \times C_2)$, a normal subgroup of $T$ of order at most $2$; $S_3$ has no normal subgroup of order $2$, so the kernel is trivial and $p_1$ maps $T$ injectively, hence by orders bijectively, onto $S_3$. So $T = \lbrace (g, f(g)) : g \in S_3 \rbrace$ for the homomorphism $f = p_2 \circ (p_1|_T)^{-1} : S_3 \to C_2$, which is trivial or the sign (the solution of Exercise 2(b) finds these two). So $T = S_3 \times 1$ or $T = \Gamma$. In the second case $\psi \circ \varphi$ carries $S_3 \times 1$ onto $\psi(\Gamma) = S_3 \times 1$, since $\psi$ has order $2$. So in either case $\psi^\epsilon \circ \varphi$ (with $\epsilon$ equal to $0$ or $1$) carries $S_3 \times 1$ onto itself. It also carries $1 \times C_2$ onto itself: $\varphi$ carries $1 \times C_2 = Z(W)$ onto itself, as said above, and $\psi$ fixes $1 \times C_2$ pointwise, since $\psi(e, c) = (e, c + \operatorname{sgn} e) = (e, c)$. So $\psi^\epsilon \circ \varphi$ keeps both factors, and it is $\alpha \times \mathrm{id}$ by part 2 of [[grp.products.aut-of-product-factorwise]].
 
-So $\operatorname{Aut}(W)$ consists of the $6$ maps $\alpha \times \mathrm{id}$ and the $6$ maps $\psi \circ (\alpha \times \mathrm{id})$, which differ from the first six because they move $S_3 \times 1$: $12$ in all. Since $\operatorname{sgn}(\alpha(g)) = \operatorname{sgn}(g)$, $\psi$ commutes with every $\alpha \times \mathrm{id}$, and $\operatorname{Aut}(W)$ is the internal direct product of the subgroup of maps $\alpha \times \mathrm{id}$, a copy of $S_3$ of index $2$, and the central subgroup $\lbrace \mathrm{id}, \psi \rbrace$. So $\operatorname{Aut}(S_3 \times C_2) \cong S_3 \times C_2$.
+So $\operatorname{Aut}(W)$ consists of the $6$ maps $\alpha \times \mathrm{id}$ and the $6$ maps $\psi \circ (\alpha \times \mathrm{id})$, which differ from the first six because they move $S_3 \times 1$: $12$ in all. An automorphism $\alpha$ of $S_3$ keeps the order of every element, and in $S_3$ the odd permutations are exactly the elements of order $2$ (the three transpositions), while the even ones have order $1$ or $3$; so $\operatorname{sgn}(\alpha(g)) = \operatorname{sgn}(g)$ for every $g$. Hence $\psi \circ (\alpha \times \mathrm{id})(g, c) = (\alpha(g), c + \operatorname{sgn} g) = (\alpha \times \mathrm{id}) \circ \psi(g, c)$: $\psi$ commutes with every $\alpha \times \mathrm{id}$, and $\operatorname{Aut}(W)$ is the internal direct product of the subgroup of maps $\alpha \times \mathrm{id}$, a copy of $S_3$ of index $2$, and the central subgroup $\lbrace \mathrm{id}, \psi \rbrace$. So $\operatorname{Aut}(S_3 \times C_2) \cong S_3 \times C_2$.
 
-<!-- unit: kind=example id=grp.products.eg-gl-small check=script -->
+<!-- unit: kind=example id=grp.products.eg-gl-small check=attacked,script -->
 **Example (two larger automorphism groups).** By [[grp.products.aut-of-elementary-abelian]], $\operatorname{Aut}(C_3 \times C_3) \cong GL_2(\mathbb{F}_3)$ has order $(9 - 1)(9 - 3) = 48$, and $\operatorname{Aut}(C_2 \times C_2 \times C_2) \cong GL_3(\mathbb{F}_2)$ has order $(8 - 1)(8 - 2)(8 - 4) = 168$. The first acts on the four subgroups of order $3$ of $C_3 \times C_3$, which is Exercise 16.
 
-<!-- unit: kind=example id=grp.products.eg-hom-counts-of-cyclic-products check=none -->
-**Example ($|\operatorname{Hom}(C_m \times C_n, C_k)| = \gcd(m, k) \gcd(n, k)$).** $C_k$ is abelian, so by [[grp.products.homs-out-of-product]] the homomorphisms $C_m \times C_n \to C_k$ are the pairs of homomorphisms $C_m \to C_k$ and $C_n \to C_k$, with no condition. There are $\gcd(m, k)$ of the first and $\gcd(n, k)$ of the second ([[grp.homs.homs-between-cyclic]]). For instance $|\operatorname{Hom}(C_4 \times C_6, C_8)| = 4 \cdot 2 = 8$. Into a non-abelian group the count is smaller than the product of the two counts, as Exercise 2 shows for $C_2 \times C_2 \to S_3$.
+<!-- unit: kind=example id=grp.products.eg-hom-counts-of-cyclic-products check=attacked -->
+**Example ($|\operatorname{Hom}(C_m \times C_n, C_k)| = \gcd(m, k) \gcd(n, k)$).** $C_k$ is abelian, so by [[grp.products.homs-out-of-product]] the homomorphisms $C_m \times C_n \to C_k$ are the pairs of homomorphisms $C_m \to C_k$ and $C_n \to C_k$, with no condition. There are $\gcd(m, k)$ of the first and $\gcd(n, k)$ of the second ([[grp.homs.homs-between-cyclic]]). For instance $|\operatorname{Hom}(C_4 \times C_6, C_8)| = 4 \cdot 2 = 8$. Into a non-abelian group the count can be smaller than the product of the two counts, as Exercise 2 shows for $C_2 \times C_2 \to S_3$: $10$ rather than $4 \cdot 4 = 16$. It need not be smaller: every homomorphism $C_3 \to S_3$ has image in the abelian subgroup $A_3$, so every pair commutes and $|\operatorname{Hom}(C_3 \times C_3, S_3)| = 3 \cdot 3 = 9$.
 
-<!-- unit: kind=example id=grp.products.eg-permutations-not-automorphisms check=script -->
+<!-- unit: kind=example id=grp.products.eg-permutations-not-automorphisms check=attacked,script -->
 **Non-example (a permutation fixing $0$ need not be an automorphism).** In $C_2 \times C_2$ every permutation of the three non-zero elements, with $0$ fixed, is an automorphism ([[grp.homs.aut-of-v4]]): the only rule for addition among non-zero elements is that the sum of two different ones is the third, and every permutation respects that. In $C_3 \times C_3$ this fails. There are $8! = 40320$ permutations of the eight non-zero elements, but only $48$ automorphisms. For instance, let $\tau$ exchange $(1, 0)$ and $(2, 0)$ and fix every other element. Then $\tau(1, 0) + \tau(0, 1) = (2, 0) + (0, 1) = (2, 1)$, while $\tau\big((1, 0) + (0, 1)\big) = \tau(1, 1) = (1, 1)$. So $\tau$ is not a homomorphism.
 
-<!-- unit: kind=false-statement id=grp.products.false-homs-out-are-pairs check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-homs-out-are-pairs check=attacked,script -->
 **False: "every pair of homomorphisms $G \to K$ and $H \to K$ comes from a homomorphism $G \times H \to K$."**
 
 *Why it is tempting.* The dual statement for maps into a product is true ([[grp.products.product-universal-property]]), and the formula $(g, h) \mapsto \alpha(g) \beta(h)$ looks like the obvious candidate.
@@ -530,16 +540,16 @@ So $\operatorname{Aut}(W)$ consists of the $6$ maps $\alpha \times \mathrm{id}$ 
 
 *Where the argument fails.* In part 2 of [[grp.products.homs-out-of-product]], the formula respects multiplication only if $\beta(h)$ commutes with $\alpha(g')$. Here $(1\,2)(1\,3) = (1\,3\,2)$ while $(1\,3)(1\,2) = (1\,2\,3)$.
 
-<!-- unit: kind=false-statement id=grp.products.false-automorphisms-preserve-factors check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-automorphisms-preserve-factors check=attacked,script -->
 **False: "every automorphism of $G \times H$ carries $G \times 1$ onto itself."**
 
-*Why it is tempting.* The automorphisms one writes down first, $\alpha \times \beta$, do; and $G \times 1$ is normal, which is easily confused with being characteristic.
+*Why it is tempting.* The automorphisms one writes down first, $\alpha \times \beta$, do; and $G \times 1$ is normal, which is easily confused with being characteristic, that is, carried onto itself by every automorphism ([[grp.homs.characteristic-subgroup]]).
 
 *Witness.* The swap $(x, y) \mapsto (y, x)$ of $C_2 \times C_2$ carries $C_2 \times 0$ onto $0 \times C_2$. A witness in which the two factors are not isomorphic: the automorphism $\psi(g, c) = (g, c + \operatorname{sgn} g)$ of $S_3 \times C_2$ from [[grp.products.eg-aut-of-s3-times-c2]] carries $S_3 \times 1$ onto the graph of the sign, a different subgroup isomorphic to $S_3$.
 
 *Where the argument fails.* Normality of $G \times 1$ says only that inner automorphisms keep it. An automorphism keeps it when it is defined without choices, for instance by element orders when $|G|$ and $|H|$ are coprime (part 3 of [[grp.products.aut-of-product-factorwise]]).
 
-<!-- unit: kind=false-statement id=grp.products.false-centreless-product-aut check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-centreless-product-aut check=attacked,script -->
 **False: "if $G$ and $H$ have trivial centre, then $\operatorname{Aut}(G \times H) \cong \operatorname{Aut}(G) \times \operatorname{Aut}(H)$."**
 
 *Why it is tempting.* With trivial centres there are no central automorphisms ([[grp.products.central-automorphisms-of-product]] gives only the identity), and these were what moved a factor in $S_3 \times C_2$.
@@ -548,7 +558,7 @@ So $\operatorname{Aut}(W)$ consists of the $6$ maps $\alpha \times \mathrm{id}$ 
 
 *Where the argument fails.* The central automorphisms are one way to move a factor, not the only way: when $G \cong H$ an automorphism can exchange the two factors. For centreless finite $G$ that is not itself a direct product, part 3 of [[grp.products.aut-of-power]] says the exchanges and the pairs are all there is.
 
-<!-- unit: kind=false-statement id=grp.products.false-cancellation-for-infinite-groups check=none -->
+<!-- unit: kind=false-statement id=grp.products.false-cancellation-for-infinite-groups check=attacked -->
 **False: "every group is cancellable": "if $A \times G \cong B \times H$ and $G \cong H$, then $A \cong B$, for all groups."**
 
 *Why it is tempting.* It holds whenever all the groups are finite ([[grp.products.cancellation]]), and in the internal form (c) it holds for every group as soon as the two copies of $G$ are the same subgroup ([[grp.products.cancellation-forms-equivalent]]).
@@ -557,13 +567,13 @@ So $\operatorname{Aut}(W)$ consists of the $6$ maps $\alpha \times \mathrm{id}$ 
 
 $$\mathbb{Z} \times K \to K, \qquad (m, (k_1, k_2, \dots)) \mapsto (m, k_1, k_2, \dots)$$
 
-adds entry by entry, so it is a homomorphism; it keeps the number of non-zero entries finite; and it is bijective, with inverse that splits off the first entry. So $\mathbb{Z} \times K \cong K \cong 1 \times K$, with $K \cong K$, although $\mathbb{Z} \not\cong 1$. So $K$ is not cancellable. Exercise 19 gives a witness of another shape, in which every element has order at most $2$ and the group that cannot be cancelled is isomorphic to its own direct factor.
+adds entry by entry, so it is a homomorphism; it keeps the number of non-zero entries finite; and it is bijective, with inverse that splits off the first entry. So $\mathbb{Z} \times K \cong K \cong 1 \times K$, with $K \cong K$, although $\mathbb{Z} \not\cong 1$. So $K$ is not cancellable. Exercise 19 gives a witness of another shape: every element has order at most $2$, the two factors that are cancelled are given as different subgroups of one group (the internal form (c) of [[grp.products.cancellation-forms-equivalent]]), its closing remark turns it into the isomorphism $C_2 \times W \cong W \cong 1 \times W$, in which $A = C_2$ and $B = 1$ are finite and only the cancelled group $W$ is infinite; in that form, with $A$ and $B$ finite, it breaks the first use of finiteness in Proof A rather than the second. (As posed, with $B$ the infinite group of sequences that are $0$ in odd places, it breaks both.)
 
 *Where the arguments fail.* Proof A of [[grp.products.cancellation]] needs finiteness twice, and this witness breaks the second use. Every element of $K$ other than $0$ has infinite order, so a homomorphism from a finite group into $K$ or into $\mathbb{Z}$ is trivial, and $\hom(L, \mathbb{Z}) = \hom(L, 1) = 1$ for every finite $L$. The counts divide perfectly, but [[grp.products.hom-counts-determine-group]] cannot be applied, because $\mathbb{Z}$ is not finite: its Step 3 tests with $L = \mathbb{Z}$. In Exercise 19 the first use breaks: there $\operatorname{Hom}(C_2, G)$ is infinite, and an equation between infinite counts cannot be divided. Proof B cannot start: $K$ has the strictly descending chain $K \supset K_1 \supset K_2 \supset \cdots$ of normal subgroups, where $K_m$ is the set of sequences whose first $m$ entries are $0$, so $K$ fails the descending chain condition that [[grp.series.krull-remak-schmidt]] needs.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Find the orders of $GL_2(\mathbb{F}_2)$, $GL_2(\mathbb{F}_3)$, $GL_3(\mathbb{F}_2)$ and $GL_2(\mathbb{F}_5)$. Show that $GL_2(\mathbb{F}_2)$ permutes the three non-zero vectors of $\mathbb{F}_2^2$ and that this gives an isomorphism $GL_2(\mathbb{F}_2) \cong S_3$.
 
 <details>
@@ -581,7 +591,7 @@ An invertible matrix $M$ sends non-zero vectors to non-zero vectors and is injec
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Count the homomorphisms, and describe them, in each case: (a) from $C_4 \times C_2$ to $C_4$; (b) from $S_3 \times C_2$ to $C_2$; (c) from $C_2 \times C_2$ to $S_3$.
 
 <details>
@@ -593,17 +603,17 @@ All three use [[grp.products.homs-out-of-product]]: a homomorphism out of a prod
 
 (a) The target is abelian, so every pair counts. A homomorphism $C_4 \to C_4$ sends a generator to any of the $4$ elements, and a homomorphism $C_2 \to C_4$ sends a generator to an element $v$ with $2v = 0$, that is $v \in \lbrace 0, 2 \rbrace$ ([[grp.homs.homs-between-cyclic]]). So there are $4 \cdot 2 = 8$, namely $(s, t) \mapsto su + tv$ with $u \in \mathbb{Z}/4$ and $v \in \lbrace 0, 2 \rbrace$.
 
-(b) Again every pair counts. There are two homomorphisms $S_3 \to C_2$, the trivial one and the sign ([[grp.homs.false-hom-count-symmetric]] finds them), and two homomorphisms $C_2 \to C_2$. So there are $4$: $(g, c) \mapsto \epsilon \operatorname{sgn}(g) + \delta c$ with $\epsilon, \delta \in \lbrace 0, 1 \rbrace$, written additively in $C_2$.
+(b) Again every pair counts. There are two homomorphisms $S_3 \to C_2$, the trivial one and the sign. Indeed a homomorphism $f : S_3 \to C_2$ sends each $3$-cycle, of order $3$, to an element whose order divides both $3$ and $2$, so to $0$; and $f$ is fixed by its values on the generators $(1\,2)$ and $(1\,2\,3)$ ([[grp.homs.determined-on-generators]]), so by $f((1\,2)) \in \lbrace 0, 1 \rbrace$. Both values occur: $0$ gives the trivial map and $1$ the sign. There are also two homomorphisms $C_2 \to C_2$. So there are $4$: $(g, c) \mapsto \epsilon \operatorname{sgn}(g) + \delta c$ with $\epsilon, \delta \in \lbrace 0, 1 \rbrace$, written additively in $C_2$.
 
 (c) A homomorphism $C_2 \to S_3$ is fixed by the image $x$ of the generator, which must satisfy $x^2 = e$: $x$ is $e$ or one of the three transpositions. So pairs of homomorphisms are pairs $(x, y)$ of such elements, and the condition is $xy = yx$. If $x = e$ or $y = e$ the pair commutes: $4 + 4 - 1 = 7$ pairs. If both are transpositions, they commute only when equal, because two different transpositions share exactly one point and their product is a $3$-cycle in one order and its inverse in the other; for example $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$. That gives $3$ more. Total $10$: the trivial homomorphism, and for each transposition $t$ the three homomorphisms onto $\lbrace e, t \rbrace$, given by $(x, y) = (t, e)$, $(e, t)$ and $(t, t)$.
 
-**Techniques.** [[tech.pin-down-a-map-by-generator-images]]: in (a) and (c) each homomorphism out of a cyclic factor was listed by the possible images of its generator.
+**Techniques.** [[tech.pin-down-a-map-by-generator-images]]: in (a) and (c) each homomorphism out of a cyclic factor was listed by the possible images of its generator, and in (b) the homomorphisms $S_3 \to C_2$ were fixed by the images of two generators.
 
 **Where else.** [[grp.homs.aut-of-cyclic]]; [[grp.zoo.q8]]; Exercise 4 of this lesson.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.03 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** Find all automorphisms of $C_4 \times C_2$ that fix every element of $C_4 \times 1$. Which of them carry $1 \times C_2$ onto a different subgroup?
 
 <details>
@@ -621,7 +631,7 @@ $\psi$ is an automorphism. It is the central automorphism of [[grp.products.cent
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Find $|\operatorname{Aut}(C_4 \times C_2)|$, and decide which group of order $8$ it is.
 
 <details>
@@ -633,7 +643,7 @@ Write $C_4 \times C_2$ additively, with generators $a = (1, 0)$ of order $4$ and
 
 *Necessary conditions.* $\varphi(a)$ has order $4$: it is one of $(1, 0)$, $(3, 0)$, $(1, 1)$, $(3, 1)$. $\varphi(b)$ has order $2$ and is not in $\langle \varphi(a) \rangle$, since otherwise the image of $\varphi$ would be inside $\langle \varphi(a) \rangle$, of order $4$. For each of the four choices of $x = \varphi(a)$, $2x = (2, 0)$, so $\langle x \rangle$ contains $(2, 0)$, and $\varphi(b)$ must be $(0, 1)$ or $(2, 1)$. That leaves at most $4 \cdot 2 = 8$ candidates.
 
-*Each candidate is an automorphism.* Given $x$ of order $4$ and $y \in \lbrace (0, 1), (2, 1) \rbrace$, the rule $(s, t) \mapsto s x + t y$ is a homomorphism: the target is abelian, and $s \mapsto sx$ and $t \mapsto ty$ are homomorphisms from $\mathbb{Z}/4$ and $\mathbb{Z}/2$ because $4x = 0$ and $2y = 0$ ([[grp.products.homs-out-of-product]]). Its image contains $\langle x \rangle$, with $4$ elements, and $y \notin \langle x \rangle$; so it is a subgroup with more than $4$ elements, and its order divides $8$; so it is everything. A map from a finite set onto itself is bijective. So $|\operatorname{Aut}(C_4 \times C_2)| = 8$.
+*Each candidate is an automorphism.* Given $x$ of order $4$ and $y \in \lbrace (0, 1), (2, 1) \rbrace$, the rule $(s, t) \mapsto s x + t y$ is a homomorphism: the target is abelian, and $s \mapsto sx$ and $t \mapsto ty$ are homomorphisms from $\mathbb{Z}/4$ and $\mathbb{Z}/2$ because $4x = 0$ and $2y = 0$ ([[grp.products.homs-out-of-product]]). Its image contains $\langle x \rangle$, with $4$ elements, and $y \notin \langle x \rangle$; so it is a subgroup with more than $4$ elements, and its order divides $8$ ([[grp.cosets.lagrange]]); so it is everything. A map from a finite set onto itself is bijective. So $|\operatorname{Aut}(C_4 \times C_2)| = 8$.
 
 *Which group.* Consider $\psi(s, t) = (s + 2t, t)$, $\chi(s, t) = (-s, t)$ and $\mu(s, t) = (s, s + t)$, three of the eight. Then $\psi \mu (a) = \psi(1, 1) = (3, 1)$ while $\mu \psi (a) = \mu(1, 0) = (1, 1)$, so the group is not abelian. $\psi$ and $\chi$ are different and each has order $2$: $\psi^2(s, t) = (s + 4t, t) = (s, t)$ and $\chi^2(s, t) = (s, t)$. The non-abelian groups of order $8$ are $D_4$ and $Q_8$ ([[grp.classification.order-8]]), and $Q_8$ has only one element of order $2$. So $\operatorname{Aut}(C_4 \times C_2) \cong D_4$.
 
@@ -643,7 +653,7 @@ Write $C_4 \times C_2$ additively, with generators $a = (1, 0)$ of order $4$ and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.05 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.05 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 5.** The following argument claims that $C_4 \times C_2$ has $12$ automorphisms. Here $a = (1, 0)$ and $b = (0, 1)$. Find the step that is wrong, and say why.
 
 1. An automorphism $\varphi$ is fixed by $\varphi(a)$ and $\varphi(b)$, because $a$ and $b$ generate the group.
@@ -666,7 +676,7 @@ Steps 1 to 4 are true. Step 5 is false: take $x = (1, 0)$ and $y = (2, 0)$. The 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** For each group, find the order of its automorphism group and write the automorphism group as a product of cyclic and symmetric groups: (a) $C_2 \times C_3 \times C_5$; (b) $C_6 \times C_2$; (c) $C_{12} \times C_5$.
 
 <details>
@@ -680,7 +690,7 @@ The tool is part 3 of [[grp.products.aut-of-product-factorwise]]: for finite gro
 
 (b) $C_6 \times C_2 \cong C_3 \times C_2 \times C_2 \cong C_3 \times (C_2 \times C_2)$, with coprime orders $3$ and $4$. So the automorphism group is $\operatorname{Aut}(C_3) \times \operatorname{Aut}(C_2 \times C_2) \cong C_2 \times S_3$ ([[grp.products.eg-aut-of-klein]]), of order $12$.
 
-(c) $C_{12} \times C_5 \cong C_4 \times C_3 \times C_5$, with pairwise coprime orders. So the automorphism group is $C_2 \times C_2 \times C_4$, of order $16$. (It is also the unit group of $\mathbb{Z}/60$, since $C_{12} \times C_5 \cong C_{60}$, and $\varphi(60) = 16$.)
+(c) $C_{12} \times C_5 \cong C_4 \times C_3 \times C_5$, with pairwise coprime orders. So the automorphism group is $C_2 \times C_2 \times C_4$, of order $16$. (It is also the unit group of $\mathbb{Z}/60$, since $C_{12} \times C_5 \cong C_{60}$, and that unit group has $16$ elements.)
 
 **Techniques.** [[tech.argue-one-prime-at-a-time]]: each group was split into its parts of prime power order, the automorphisms were found part by part, and the answers were multiplied.
 
@@ -688,7 +698,7 @@ The tool is part 3 of [[grp.products.aut-of-product-factorwise]]: for finite gro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.07 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.07 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 7.** True or false: if $\operatorname{Aut}(G)$ and $\operatorname{Aut}(H)$ are abelian, then $\operatorname{Aut}(G \times H)$ is abelian.
 
 <details>
@@ -704,7 +714,7 @@ Take $G = H = C_2$. $\operatorname{Aut}(C_2)$ is trivial, hence abelian, but $\o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.08 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.08 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 8.** (a) Show that for every non-trivial group $G$, the automorphisms of $G \times G$ of the form $\alpha \times \beta$ with $\alpha, \beta \in \operatorname{Aut}(G)$ form a proper subgroup of $\operatorname{Aut}(G \times G)$.
 
 (b) Let $W = S_3 \times S_3$. Show that the only normal subgroups of $W$ isomorphic to $S_3$ are $F_1 = S_3 \times 1$ and $F_2 = 1 \times S_3$. Deduce that $|\operatorname{Aut}(W)| = 72$, so that the subgroup in (a) has index $2$ when $G = S_3$.
@@ -728,7 +738,7 @@ Suppose both intersections are non-trivial. $N \cap F_1$ is a non-trivial normal
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $p$ be prime and $n \ge 1$. (a) Show that for any two non-zero elements $v, w$ of $C_p^n$ there is an automorphism sending $v$ to $w$, and that for any two $n$-tuples that generate $C_p^n$ there is exactly one automorphism sending the first to the second, entry by entry. (b) Show that $C_p^n$ has exactly $(p^n - 1)/(p - 1)$ subgroups of order $p$.
 
 <details>
@@ -736,11 +746,11 @@ Suppose both intersections are non-trivial. $N \cap F_1$ is a non-trivial normal
 
 Write $V = C_p^n$ additively, with $e_1, \dots, e_n$ as in [[grp.products.aut-of-elementary-abelian]].
 
-(a) First, any non-zero $v_1$ is the first entry of a tuple $(v_1, \dots, v_n)$ with $v_k \notin \langle v_1, \dots, v_{k-1} \rangle$ for every $k$: choose $v_2, \dots, v_n$ in turn, which is possible because $\langle v_1, \dots, v_{k-1} \rangle$ has $p^{k-1} < p^n$ elements (Step 2 of Proof B of that theorem). By part 3 of the theorem there is an automorphism $\varphi_v$ with $\varphi_v(e_k) = v_k$, in particular $\varphi_v(e_1) = v$. Likewise $\varphi_w(e_1) = w$. Then $\varphi_w \circ \varphi_v^{-1}$ is an automorphism sending $v$ to $w$.
+(a) First, any non-zero $v$ is the first entry of a tuple $(x_1, \dots, x_n)$ with $x_1 = v$ and $x_k \notin \langle x_1, \dots, x_{k-1} \rangle$ for every $k$: choose $x_2, \dots, x_n$ in turn, which is possible because $\langle x_1, \dots, x_{k-1} \rangle$ has $p^{k-1} < p^n$ elements (Step 2 of Proof B of that theorem). By part 3 of the theorem there is an automorphism $\theta$ with $\theta(e_k) = x_k$, in particular $\theta(e_1) = v$. Likewise there is an automorphism $\theta'$ with $\theta'(e_1) = w$. Then $\theta' \circ \theta^{-1}$ is an automorphism sending $v$ to $w$.
 
-An $n$-tuple $(v_1, \dots, v_n)$ generates $V$ exactly when it satisfies the condition of part 3: if it fails the condition, Step 2 of Proof B shows it generates at most $p^{n-1}$ elements, and if it satisfies it, it generates $p^n$. So for two generating tuples $v$ and $w$ there are automorphisms $\varphi_v$, $\varphi_w$ sending $(e_1, \dots, e_n)$ to them, and $\varphi_w \circ \varphi_v^{-1}$ sends $v$ to $w$. It is the only one, since an automorphism is fixed by the images of the generators $v_1, \dots, v_n$ ([[grp.homs.determined-on-generators]]).
+An $n$-tuple $(x_1, \dots, x_n)$ generates $V$ exactly when it satisfies the condition of part 3: if it fails the condition, Step 2 of Proof B shows it generates at most $p^{n-1}$ elements, and if it satisfies it, it generates $p^n$. So for two generating tuples $(x_1, \dots, x_n)$ and $(y_1, \dots, y_n)$ there are automorphisms $\theta_x$ and $\theta_y$ with $\theta_x(e_k) = x_k$ and $\theta_y(e_k) = y_k$ for every $k$, and $\theta_y \circ \theta_x^{-1}$ sends each $x_k$ to $y_k$. It is the only such automorphism, since an automorphism is fixed by the images of the generators $x_1, \dots, x_n$ ([[grp.homs.determined-on-generators]]).
 
-(b) Every non-zero element has order $p$, so it generates a subgroup of order $p$. Every subgroup of order $p$ is cyclic, generated by each of its $p - 1$ non-zero elements, and two different subgroups of order $p$ meet only in $0$, since their intersection is a subgroup of order dividing $p$ and not equal to either. So the $p^n - 1$ non-zero elements fall into disjoint sets of $p - 1$, one for each subgroup of order $p$, and there are $(p^n - 1)/(p - 1)$ such subgroups. For $n = 2$ this is $p + 1$, as in [[grp.products.subgroups-of-cp-squared]].
+(b) Every non-zero element has order $p$, so it generates a subgroup of order $p$. Every subgroup of order $p$ is cyclic, generated by each of its $p - 1$ non-zero elements, and two different subgroups of order $p$ meet only in $0$, since their intersection is a subgroup of each, so of order dividing $p$ ([[grp.cosets.lagrange]]), and not equal to either. So the $p^n - 1$ non-zero elements fall into disjoint sets of $p - 1$, one for each subgroup of order $p$, and there are $(p^n - 1)/(p - 1)$ such subgroups. For $n = 2$ this is $p + 1$, which agrees with the count found by other means in [[grp.products.subgroups-of-cp-squared]]; nothing here depends on it.
 
 **Techniques.** [[tech.partition-and-compare-sizes]]: in (b) the non-zero elements were split into disjoint pieces of equal size $p - 1$.
 
@@ -748,7 +758,7 @@ An $n$-tuple $(v_1, \dots, v_n)$ generates $V$ exactly when it satisfies the con
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.10 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.10 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 10.** The following proof counts the automorphisms of $V = C_p^n$, written additively. One step is missing. Supply it.
 
 1. An automorphism $\varphi$ is fixed by the tuple $(\varphi(e_1), \dots, \varphi(e_n))$, and a tuple $(v_1, \dots, v_n)$ arises in this way exactly when $v_k \notin \langle v_1, \dots, v_{k-1} \rangle$ for each $k$.
@@ -761,7 +771,7 @@ An $n$-tuple $(v_1, \dots, v_n)$ generates $V$ exactly when it satisfies the con
 
 **Answer.** There are exactly $p^n - p^{k-1}$ choices for $v_k$, because $W = \langle v_1, \dots, v_{k-1} \rangle$ has exactly $p^{k-1}$ elements and $v_k$ may be any element of $V$ outside $W$.
 
-Why $|W| = p^{k-1}$: the earlier choices satisfy the condition of line 1. Adjoining $v_j$ to $W_{j-1} = \langle v_1, \dots, v_{j-1} \rangle$, where $v_j \notin W_{j-1}$, multiplies the size by $p$: the subgroup $\langle v_j \rangle$ has order $p$ and meets $W_{j-1}$ in a subgroup of order dividing $p$ that does not contain $v_j$, so only in $0$; hence the elements $w + x v_j$ with $w \in W_{j-1}$ and $x \in \mathbb{Z}/p$ are all different, and they make up $W_j$. Starting from $|W_0| = 1$, after $k - 1$ steps $|W_{k-1}| = p^{k-1}$.
+Why $|W| = p^{k-1}$: the earlier choices satisfy the condition of line 1. Adjoining $v_j$ to $W_{j-1} = \langle v_1, \dots, v_{j-1} \rangle$, where $v_j \notin W_{j-1}$, multiplies the size by $p$: the subgroup $\langle v_j \rangle$ has order $p$ and meets $W_{j-1}$ in a subgroup of $\langle v_j \rangle$, so of order dividing $p$ ([[grp.cosets.lagrange]]), that does not contain $v_j$, so only in $0$; hence the elements $w + x v_j$ with $w \in W_{j-1}$ and $x \in \mathbb{Z}/p$ are all different, and they make up $W_j$. Starting from $|W_0| = 1$, after $k - 1$ steps $|W_{k-1}| = p^{k-1}$.
 
 **Techniques.** [[tech.count-by-successive-choices]]: the automorphisms were counted as tuples built one entry at a time.
 
@@ -769,7 +779,7 @@ Why $|W| = p^{k-1}$: the earlier choices satisfy the condition of line 1. Adjoin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Show that every endomorphism of $\mathbb{Z} \times \mathbb{Z}$ is $(m, n) \mapsto (am + bn,\ cm + dn)$ for exactly one choice of integers $a, b, c, d$, that composing endomorphisms multiplies their integer matrices, and that the endomorphism is an automorphism exactly when $ad - bc = \pm 1$.
 
 <details>
@@ -785,7 +795,7 @@ By part 3, the endomorphism is an automorphism exactly when $M$ has an inverse i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.12 form=compute marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.12 form=compute marking=rule level=3 check=attacked -->
 **Exercise 12.** (a) For a prime $p$, find $|\operatorname{Aut}(C_p \times C_{p^2})|$. (b) Find $|\operatorname{Aut}(C_4 \times C_4)|$.
 
 <details>
@@ -795,7 +805,7 @@ By part 3, the endomorphism is an automorphism exactly when $M$ has an inverse i
 
 (a) Write $G = \mathbb{Z}/p \oplus \mathbb{Z}/p^2$, with generators $a = (1, 0)$ of order $p$ and $b = (0, 1)$ of order $p^2$. An automorphism is fixed by $(x, y) = (\varphi(a), \varphi(b))$ ([[grp.homs.determined-on-generators]]).
 
-*Which pairs occur.* If $px = 0$ and $p^2 y = 0$, then $(s, t) \mapsto s x + t y$ is a well-defined homomorphism ([[grp.homs.homs-from-cyclic]] for each factor, and [[grp.products.homs-out-of-product]] since $G$ is abelian), and it sends $a, b$ to $x, y$. It is bijective exactly when it is onto, $G$ being finite, that is, when $\langle x, y \rangle = G$. For an automorphism, $y$ must have order $p^2$ and $x$ must lie outside $\langle y \rangle$, else the image lies in $\langle y \rangle$ of order at most $p^2 < p^3$. Conversely, if $y$ has order $p^2$, $px = 0$ and $x \notin \langle y \rangle$, then $\langle x \rangle$ has order $p$ and meets $\langle y \rangle$ in a proper subgroup of $\langle x \rangle$, so only in $0$; so $\langle x, y \rangle$ has $p \cdot p^2 = p^3$ elements and is $G$.
+*Which pairs occur.* If $px = 0$ and $p^2 y = 0$, then $(s, t) \mapsto s x + t y$ is a well-defined homomorphism ([[grp.homs.homs-from-cyclic]] for each factor, and [[grp.products.homs-out-of-product]] since $G$ is abelian), and it sends $a, b$ to $x, y$. It is bijective exactly when it is onto, $G$ being finite, that is, when $\langle x, y \rangle = G$. For an automorphism, $y$ must have order $p^2$ and $x$ must lie outside $\langle y \rangle$, else the image lies in $\langle y \rangle$ of order at most $p^2 < p^3$. Conversely, if $y$ has order $p^2$, $px = 0$ and $x \notin \langle y \rangle$, then $\langle x \rangle$ has order $p$ and meets $\langle y \rangle$ in a proper subgroup of $\langle x \rangle$, whose order divides $p$ ([[grp.cosets.lagrange]]) and is less than $p$, so only in $0$; so $\langle x, y \rangle$ has $p \cdot p^2 = p^3$ elements and is $G$.
 
 *The count.* An element $(s, t)$ has order $p^2$ exactly when $t$ is not divisible by $p$ (its order is $\operatorname{lcm}$ of the orders of $s$ and $t$, and $s$ has order at most $p$): $p \cdot (p^2 - p) = p^3 - p^2$ choices for $y$. The elements with $px = 0$ are the $(s, t)$ with $p \mid t$: $p \cdot p = p^2$ of them. Of these, exactly $p$ lie in $\langle y \rangle$, namely the elements of the cyclic group $\langle y \rangle$ of order $p^2$ whose order divides $p$. So $x$ has $p^2 - p$ choices, whatever $y$ is. The number of automorphisms is $(p^3 - p^2)(p^2 - p) = p^3 (p - 1)^2$.
 
@@ -807,13 +817,13 @@ By part 3, the endomorphism is an automorphism exactly when $M$ has an inverse i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $S$ be a non-abelian simple group and $\pi : G \times H \to S$ a surjective homomorphism. Show that $\pi$ is trivial on $G \times 1$ or on $1 \times H$. Show by an example that this fails when $S = C_2$.
 
 <details>
 <summary>Solution</summary>
 
-Put $M = \pi(G \times 1)$ and $N = \pi(1 \times H)$. Both are normal in $S$, because $G \times 1$ and $1 \times H$ are normal in $G \times H$ and a surjective homomorphism carries normal subgroups to normal subgroups ([[grp.homs.image-of-normal-subgroup]]). They commute elementwise, because $G \times 1$ and $1 \times H$ do. And $MN = \pi\big((G \times 1)(1 \times H)\big) = \pi(G \times H) = S$.
+Put $M = \pi(G \times 1)$ and $N = \pi(1 \times H)$. Both are normal in $S$, because $G \times 1$ and $1 \times H$ are normal in $G \times H$ and a surjective homomorphism carries normal subgroups to normal subgroups ([[grp.homs.image-of-normal-subgroup]]). They commute elementwise, because $G \times 1$ and $1 \times H$ do ([[grp.products.factors-in-product]], parts 2 and 3, which also give the normality used above and $(G \times 1)(1 \times H) = G \times H$). And $MN = \pi\big((G \times 1)(1 \times H)\big) = \pi(G \times H) = S$.
 
 $S$ is simple, so each of $M$ and $N$ is $\lbrace e \rbrace$ or $S$. If both were $S$, then $S$ would commute elementwise with itself, that is, $S$ would be abelian, which it is not. So $M$ or $N$ is trivial: $\pi$ is trivial on $G \times 1$ or on $1 \times H$. (Both cannot be trivial, since then $S = MN$ would be trivial, and a simple group is not.) So $\pi$ factors through $p_1$ or through $p_2$.
 
@@ -825,7 +835,7 @@ For $S = C_2$, the map $C_2 \times C_2 \to C_2$, $(x, y) \mapsto x + y$, is a su
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** (a) Show that $Z(G) \times Z(H)$ is a characteristic subgroup of $G \times H$. (b) Show that $G \times 1$ need not be characteristic. (c) Show that $G \times 1$ is characteristic in each of these cases: $G$ and $H$ finite of coprime orders; $G$ equal to its own derived subgroup and $H$ abelian.
 
 <details>
@@ -845,7 +855,7 @@ For $S = C_2$, the map $C_2 \times C_2 \to C_2$, $(x, y) \mapsto x + y$, is a su
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** For which finite abelian groups is the automorphism group abelian? Compute $\operatorname{Aut}(C_m \times C_n)$, or at least decide whether it is abelian, for small $m$ and $n$; state a conjecture covering all finite abelian groups; prove it or refute it.
 
 <details>
@@ -869,7 +879,7 @@ These are homomorphisms, and $X$ and $Y$ are automorphisms, with inverses given 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.16 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.16 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 16.** $GL_2(\mathbb{F}_3)$, the automorphism group of $C_3 \times C_3$, permutes the subgroups of order $3$ of $C_3 \times C_3$. How many such subgroups are there? Find the kernel and the image of the resulting homomorphism into a symmetric group.
 
 <details>
@@ -889,7 +899,7 @@ The number of subgroups of order $3$ is $(9 - 1)/(3 - 1) = 4$ (Exercise 9); they
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.17 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.17 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 17.** For each of the groups $C_2$, $C_4$ and $V_4$, count the homomorphisms from it into $D_4$ and into $Q_8$, and count the injective ones. Which of the three counts of all homomorphisms already tell $D_4$ and $Q_8$ apart?
 
 <details>
@@ -919,7 +929,7 @@ A homomorphism from $C_n$ is the choice of an element $x$ with $x^n = e$, and it
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.18 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.18 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 18.** Put lines into an order that proves: *if $A$ and $B$ are finite groups, $n \ge 1$, and $A^n \cong B^n$, then $A \cong B$.* Here $\hom(L, X)$ is the number of homomorphisms $L \to X$. Two lines do not belong.
 
 - **A.** Let $L$ be any finite group.
@@ -935,6 +945,8 @@ A homomorphism from $C_n$ is the choice of an element $x$ with $x^n = e$, and it
 
 **Answer.** A, B, C, D, E. Lines X and Y do not belong.
 
+Line C is the $n$-factor form of the universal property of the product ([[x.grp.products.direct-product.10]], part (a)).
+
 The order is forced: B uses the $L$ of A; C rewrites the equation that B produces; D starts from the equation of C; E needs D for every $L$. This is part 2 of Proof A of [[grp.products.cancellation]].
 
 X is false. For $A = B = C_2$ and $n = 2$, take $\theta$ to be the swap of the two coordinates: the composite sends $a$ to the first coordinate of $\theta(a, e) = (e, a)$, which is $e$, so it is the trivial map, not an isomorphism. Y is false: $\hom(C_2, D_4) = 6$ (Exercise 17), which does not divide $|D_4| = 8$. Neither is needed.
@@ -945,7 +957,7 @@ X is false. For $A = B = C_2$ and $n = 2$, take $\theta$ to be the swap of the t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.19 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.19 form=prove marking=judged level=2 check=attacked -->
 **Exercise 19.** Let $W$ be the group of sequences $(x_1, x_2, x_3, \dots)$ with entries in $\mathbb{Z}/2$ and only finitely many entries equal to $1$, added entry by entry: the direct sum of countably many copies of $C_2$ ([[grp.products.direct-sum]]). Let $a_i \in W$ have $1$ in place $i$ and $0$ elsewhere, so each $\langle a_i \rangle$ has order $2$. Define the subgroups
 
 - $A = \langle a_1 \rangle$;
@@ -974,7 +986,7 @@ So $G$ is not cancellable, and the witness is of the internal form (c) of [[grp.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.20 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.20 form=prove marking=judged level=4 check=attacked -->
 **Exercise 20.** Let $G$ and $H$ be finite groups such that, for every finite group $L$, the number of homomorphisms $G \to L$ equals the number of homomorphisms $H \to L$. Prove that $G \cong H$.
 
 <details>
@@ -1002,7 +1014,7 @@ This is the mirror image of [[grp.products.hom-counts-determine-group]]: there h
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.21 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.homs-and-automorphisms-of-products.21 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 21.** True or false: if $G$, $H$, $K$ are finite groups and $G \times G \cong H \times K$, then $G \cong H$ or $G \cong K$.
 
 <details>
@@ -1050,6 +1062,34 @@ Two moves of this lesson have no entry in the registry. Counting homomorphisms f
 
 ## Check record
 
-**Attack.** No attacker has yet read this lesson. No unit is marked `attacked`, and no objection has been raised or answered.
+**Attack.** Two rounds. In round 1 an attacker read the whole lesson, recomputed with its own brute-force scripts the automorphism groups and homomorphism counts of the small groups in the lesson (every order, count, order profile, table entry and exercise answer was confirmed), checked the composition rule for $\Phi(\alpha; \sigma)$ on random data in $S_3^3$, and re-derived every proof and solution. It raised 17 objections: 3 errors, 2 gaps, 3 unclear and 9 nits. All 17 were accepted and fixed. In round 2 a fresh attacker examined only the 21 units changed in round 1 (which include every unit with an error or gap in round 1) and the front matter `assumes`; it recomputed the concrete claims of those units with its own scripts, confirmed that all 17 round-1 fixes are present and correct, and raised 5 objections, all nits. All 5 were accepted and fixed. In total 22 objections were raised; none is open and no unit is disputed. Every unit is marked `attacked`, since round 1 read them all. After round 2, Exercises 4 and 13 and the proof of the theorem on automorphisms of a power received only a citation (objection 4 of round 2); these citations have not been attacked.
 
-**Script.** `checks/homs_and_automorphisms.py` finds homomorphisms between small groups by choosing images of generators and extending along the Cayley graph, and asserts the concrete claims of the units marked `script`: the pair (the six automorphisms of $C_2 \times C_2$ and their arrays, which are the six invertible matrices over $\mathbb{F}_2$; the two automorphisms of $C_2 \times C_3$); the examples on $C_2 \times C_2$, on $C_4 \times C_2$ (order $8$, the images of generators, non-abelian with five elements of order $2$), on $S_3 \times C_2$ (order $12$, the automorphism $\psi$, the two subgroups isomorphic to $S_3$, the order profile of $S_3 \times C_2$), on $GL_2(\mathbb{F}_3)$ and $GL_3(\mathbb{F}_2)$ (by counting automorphisms of $C_3 \times C_3$ and $C_2^3$), and on permutations of $C_3 \times C_3$; the witnesses to three of the false statements, including $|\operatorname{Aut}(S_3 \times S_3)| = 72$; and the answers to Exercises 1, 2, 3, 4, 5, 6, 7, 8, 16, 17 and 21. It also asserts instances only, which do not earn the mark `script`: the bijection of [[grp.products.homs-out-of-product]] for five triples of small groups; the formula $\gcd(m, k)\gcd(n, k)$ for all $m, n \le 6$ with $mn \le 24$ and $k \le 8$; the sorting of homomorphisms by kernel for five pairs of groups; the product rule for counts used in Proof A of cancellation for twenty triples; the order of the subgroup in [[grp.products.aut-of-power]] for $G = S_3$ and $G = C_2$ with $n = 2$; the formula of Exercise 12 for $p = 2, 3$ and the count $96$ for $C_4 \times C_4$; and the pattern of Exercise 15 for $1 \le m \le n \le 8$ with $mn \le 40$, with the two non-commuting automorphisms of its proof for $C_4 \times C_2$. The theorems, the proofs, the infinite witness and Exercises 9 to 15 and 18 to 20 are not checked by the script.
+*Round 1.*
+
+1. grp.products.cancellation and the comparison paragraph after Proof B (inside grp.products.cancellation.proof-unique-indecomposable-factors), **error**. "Proof A says nothing about any infinite group" is false: Proof A runs word for word with $A$, $B$ finite and $G = H = \mathbb{Z}$, since every count $\hom(L, \mathbb{Z})$ is $1$. Fixed: the paragraph now says Proof A needs $A$ and $B$ finite and the counts $\hom(L, G)$ finite, covers some infinite $G$ such as $\mathbb{Z}$, and covers no case with $A$ or $B$ infinite. The paragraph also now says what Proof B reaches instead (all four groups possibly infinite under both chain conditions on normal subgroups), and that $\mathbb{Z}$ is outside that.
+2. grp.products.cancellation (closing remark) and grp.products.cancellation.proof-divide-the-hom-counts ("Where finiteness is used"), **unclear**. (a) "Finiteness of all the groups is used by both proofs" overstated what Proof A uses; (b) "fails when $G$ is infinite" read as universal, and its witness has $A$ infinite too; (c) the false statement was said to show both uses failing, but shows only the second. Fixed: (a) the remark now separates what Proof B uses (all four groups finite) from what Proof A uses ($A$, $B$ finite and finite counts into $G$, $H$); (b) "can fail", with the witness $C_2 \times W \cong W \cong 1 \times W$ from Exercise 19, in which only the cancelled group is infinite, and the false statement as a second witness; (c) "Exercise 19 shows the first use failing and the false statement the second". Proof A's paragraph now also says that finiteness of $G$ and $H$ is not used.
+3. Comparison paragraph after Proof B (grp.products.cancellation.proof-unique-indecomposable-factors), **error**. Proof A does not carry over to finite rings with identity, where there may be no homomorphism at all ($\mathbb{Z}/2 \to \mathbb{Z}/3$), so nothing can be divided out. Fixed: the paragraph now requires at least one homomorphism into the structure being cancelled, gives finite rings without identity as the example, and states the failure for rings with identity.
+4. grp.products.cancellation (closing remark), **nit**. "This lesson does not settle it" could be read as saying the question is open. Fixed: the remark now says the question is not open and that the answer, yes for every finite $G$, is attributed to R. Hirshon (American Mathematical Monthly 76, 1969), by an argument not given or checked here. The citation is given for orientation only: it has not been checked against the paper, which could not be opened from this session.
+5. grp.products.eg-hom-counts-of-cyclic-products, **error**. "Into a non-abelian group the count is smaller than the product" is false in general: $|\operatorname{Hom}(C_3 \times C_3, S_3)| = 9 = 3 \cdot 3$. Fixed: "can be smaller", with $10 < 16$ for $C_2 \times C_2 \to S_3$, and the case $C_3 \times C_3$ added as an instance of equality, with its reason (every image lies in $A_3$). The script now asserts both counts.
+6. grp.products.eg-aut-of-c4-times-c2, **gap**. "Non-abelian, with five elements of order $2$" had no argument. Fixed: non-abelian is referred to the pair $\psi$, $\mu$ of Exercise 4; the five elements of order $2$ are listed in the notation $(u, \beta(1), \gamma(1))$; and the example says that two of them, $\psi$ and $\chi$ of Exercise 4, are all the identification with $D_4$ needs. The script now asserts the list of five.
+7. grp.products.eg-aut-of-s3-times-c2, **gap**. (a) "$\operatorname{sgn}(\alpha(g)) = \operatorname{sgn}(g)$" had no reason; (b) the step that $\psi^\epsilon \circ \varphi$ keeps $1 \times C_2$ did not invoke the centre; (c) "a copy of $S_3$" needs $\operatorname{Aut}(S_3) \cong S_3$, not only its order. Fixed: (a) automorphisms keep orders and the odd permutations of $S_3$ are exactly its elements of order $2$, and the commuting is now computed; (b) the example now says $\varphi$ keeps $Z(W) = 1 \times C_2$ and $\psi$ fixes it pointwise; (c) the example and the `assumes` reason for grp.homs.aut-of-s3 now use $\operatorname{Aut}(S_3) \cong S_3$. The script now asserts that every automorphism of $S_3$ keeps the sign.
+8. grp.products.aut-of-power, **unclear**. The witness $C_2$ shows only that "non-abelian" and "$Z(G) = 1$" cannot be dropped, not indecomposability. Fixed: the remark now says which hypotheses $C_2$ shows necessary, and adds $G = S_3 \times S_3$, $n = 2$: the subgroup of part 1 has order $72^2 \cdot 2 = 10368$, while $G^2 \cong S_3^4$ has $6^4 \cdot 4! = 31104$ automorphisms by part 3 applied to $S_3$. The script asserts the arithmetic and that $S_3 \times S_3$ has trivial centre.
+9. grp.products.aut-of-power.proof-permute-minimal-normal-factors (part 3), **nit**. "Each isomorphic to $G$ and so indecomposable" needs $G \ne 1$, since indecomposable groups are non-trivial. Fixed: the trivial case is now dealt with first, and the proof cites grp.series.indecomposable-group.
+10. grp.products.false-cancellation-for-infinite-groups, **unclear**. "Isomorphic to its own direct factor" does not tell the two witnesses apart, since $K$ also has this property. Fixed: the sentence now names the real differences: every element of order at most $2$, the internal form (c), finite $A$ and $B$ in the form $C_2 \times W \cong W \cong 1 \times W$, and the first use of finiteness in Proof A broken rather than the second.
+11. grp.products.cancellation.proof-unique-indecomposable-factors, **nit**. The last step needs commutativity (part 1) and the recognition theorem for several factors, not only parts 2 and 4. Fixed: the step now treats the lists as multisets of isomorphism types with multiplicities, passes to external products by grp.products.internal-product-of-many, and cites parts 1, 2 and 4.
+12. grp.products.endomorphisms-as-matrices, **nit**. Part 2 did not say $E$ and $F$ are abelian; the appeal to uniqueness needs part 1 for $A \oplus B \to E \oplus F$; and that $f + g$ is a homomorphism was not shown. Fixed: the statement says $E$, $F$ are abelian and shows $f + g$ is a homomorphism; the proof (grp.products.endomorphisms-as-matrices.proof-both-universal-properties) says part 1 is applied with $E$, $F$ in place of $C$, $D$.
+13. grp.products.central-automorphisms-of-product, **nit**. The letter $k$ named both a second element of $\operatorname{Hom}(H, Z(G))$ and a homomorphism $G \to Z(H)$. Fixed: the second element of $\operatorname{Hom}(H, Z(G))$ is now $f'$, in the statement and in grp.products.central-automorphisms-of-product.proof-check-directly.
+14. x.grp.products.homs-and-automorphisms-of-products.09, **nit**. $v$, $w$ and $\varphi_v$, $\varphi_w$ were used first for elements and then for tuples. Fixed: the tuples are now $(x_1, \dots, x_n)$ and $(y_1, \dots, y_n)$ and the automorphisms $\theta$, $\theta'$, $\theta_x$, $\theta_y$.
+15. x.grp.products.homs-and-automorphisms-of-products.06, **nit**. "$\varphi(60) = 16$" used $\varphi$ for Euler's function. Fixed: "that unit group has $16$ elements".
+16. x.grp.products.homs-and-automorphisms-of-products.03, **nit**. The exercise asks for a complete list, which is `compute` in section 5 of FORMAT.md, not `example-hunt`. Fixed: now `form=compute`. The lesson still has seven forms.
+17. Front matter `assumes`, **nit**. Several ids were cited in arguments but not assumed, and several reasons were inaccurate. Fixed: added grp.abelian.primary-decomposition, grp.abelian.finite-structure and grp.products.product-of-cyclics-cyclic-iff (Exercise 15), grp.series.indecomposable-group (Proof B and part 3 on powers) and x.grp.products.direct-product.10 (the $n$-factor form). Exercise 2(b) now finds the two homomorphisms $S_3 \to C_2$ in place, so it no longer rests on grp.homs.false-hom-count-symmetric. The references to grp.products.wreath-product (theorem on powers) and grp.products.subgroups-of-cp-squared (Exercise 9(b)) are now worded as pointers that no argument uses. The wreath-product pointer now says no argument uses it. Citations were added where an assumed id was used silently: grp.homs.characteristic-subgroup in the false statement on factors (kept: it and Exercise 14 use the notion), grp.cosets.lagrange in Exercises 9(b), 10 and 12(a), grp.homs.aut-of-s3 in the remark on the hypotheses of the theorem on powers, and x.grp.products.direct-product.10 in the solution of Exercise 18. Reasons corrected for grp.homs.characteristic-subgroup, grp.homs.determined-on-generators, grp.products.internal-direct-product, grp.products.internal-product-of-many, grp.products.product-commutative-associative, grp.products.crt, grp.products.centre-of-product, grp.homs.aut-of-s3 and grp.cosets.lagrange.
+
+*Round 2.*
+
+1. grp.products.endomorphisms-as-matrices, **nit**. The statement said that part 1 of grp.products.homs-out-of-product "imposes no condition", but the condition that the images commute is the hypothesis of part 2, the converse, which is what the proof uses. Fixed: the sentence now says that the hypothesis of part 2, that the images commute elementwise, always holds.
+2. grp.products.eg-aut-of-s3-times-c2, **nit**. "Trivial or the sign" for the homomorphism $S_3 \to C_2$ had no reason. Fixed: it now points to the solution of Exercise 2(b), which finds these two homomorphisms.
+3. grp.products.false-cancellation-for-infinite-groups, **nit**. "It breaks the first use of finiteness in Proof A rather than the second" holds only for the absorbed form $C_2 \times W \cong W \cong 1 \times W$; in Exercise 19 as posed, $B$ is infinite and the second use fails too. Fixed: the clause is now tied to the absorbed form, with $A$ and $B$ finite, and a sentence says that as posed the witness breaks both uses.
+4. Front matter `assumes`, **nit**. Five reasons were inaccurate or incomplete. Fixed: grp.cosets.lagrange now files Step 2 of Proof B on $\operatorname{Aut}(C_p^n)$ under the order of a subgroup, not of an element, and adds Exercise 4, whose solution now cites it; grp.products.product-commutative-associative now names parts 1 and 3 for the definition of a cancellable group; grp.products.factors-in-product now names the proof of the factorwise theorem and Exercise 13, whose solution now cites parts 2 and 3; grp.products.internal-direct-product now says Exercise 19 uses part 1 only; grp.products.internal-product-of-many now names part 2 of the proof on powers, and its part 3 now cites the id where it uses the decomposition of $G^n$.
+5. grp.products.cancellation.proof-unique-indecomposable-factors (comparison paragraph), **nit**. Cancellation under the chain conditions was stated as fact with a citation of grp.series.cancellation-and-roots, which is neither assumed nor defined here. Fixed: the citation is now worded as a pointer to a later cluster that no argument here uses.
+
+**Script.** `checks/homs_and_automorphisms.py` finds homomorphisms between small groups by choosing images of generators and extending along the Cayley graph, and asserts the concrete claims of the units marked `script`: the pair (the six automorphisms of $C_2 \times C_2$ and their arrays, which are the six invertible matrices over $\mathbb{F}_2$; the two automorphisms of $C_2 \times C_3$); the examples on $C_2 \times C_2$, on $C_4 \times C_2$ (order $8$, the images of generators, non-abelian with five elements of order $2$, and the list of those five), on $S_3 \times C_2$ (order $12$, the automorphism $\psi$, that every automorphism of $S_3$ keeps the sign, the two subgroups isomorphic to $S_3$, the order profile of $S_3 \times C_2$), on $GL_2(\mathbb{F}_3)$ and $GL_3(\mathbb{F}_2)$ (by counting automorphisms of $C_3 \times C_3$ and $C_2^3$), and on permutations of $C_3 \times C_3$; the witnesses to three of the false statements, including $|\operatorname{Aut}(S_3 \times S_3)| = 72$; and the answers to Exercises 1, 2, 3, 4, 5, 6, 7, 8, 16, 17 and 21. It also asserts instances only, which do not earn the mark `script`: the bijection of [[grp.products.homs-out-of-product]] for five triples of small groups; the formula $\gcd(m, k)\gcd(n, k)$ for all $m, n \le 6$ with $mn \le 24$ and $k \le 8$, and the counts $10$ and $9$ into $S_3$ quoted in that example; the sorting of homomorphisms by kernel for five pairs of groups; the product rule for counts used in Proof A of cancellation for twenty triples; the order of the subgroup in [[grp.products.aut-of-power]] for $G = S_3$ and $G = C_2$ with $n = 2$, and the arithmetic $72^2 \cdot 2 = 10368$ and $6^4 \cdot 4! = 31104$ of the remark on its hypotheses; the formula of Exercise 12 for $p = 2, 3$ and the count $96$ for $C_4 \times C_4$; and the pattern of Exercise 15 for $1 \le m \le n \le 8$ with $mn \le 40$, with the two non-commuting automorphisms of its proof for $C_4 \times C_2$. The theorems, the proofs, the infinite witness and Exercises 9 to 15 and 18 to 20 are not checked by the script.

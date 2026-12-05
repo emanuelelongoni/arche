@@ -310,6 +310,7 @@ assert len(subgroups(QD)) == 5
 assert {image(D4, H, N) for H in aboveN} == subgroups(QD)
 R = frozenset(rp(i) for i in range(4))
 assert quotient(QD, image(D4, R, N)).order() == 2 and quotient(D4, R).order() == 2
+assert is_abelian(QD) and is_normal(QD, image(D4, R, N))   # <r>/N is normal in the abelian D_4/N
 assert image(D4, frozenset({e4, rp(0, 1)}), N) == image(D4, frozenset({e4, rp(2, 1)}), N) \
     == image(D4, frozenset({e4, rp(2), rp(0, 1), rp(2, 1)}), N)
 done("grp.homs.pair-integers-mod-12-and-d4-mod-half-turn")
@@ -362,6 +363,10 @@ assert len(Ma) == len(Mb) == 2
 Qa, Qb = quotient(C42, Ma), quotient(C42, Mb)
 assert all(Qa.op(x, x) == Qa.e for x in Qa.elems) and not is_cyclic(Qa)
 assert is_cyclic(Qb)
+# both quotients have order 4; in G/<a^2> every element squares to the identity; in G/<b> the class of a has order 4
+assert Qa.order() == Qb.order() == 4
+assert Qb.elt_order(coset(C42, a, Mb)) == 4
+assert [k for k in range(1, 13) if (k % 4, 0) in Mb] == [4, 8, 12]   # a^k in <b> only when 4 divides k
 # the common factor may be any normal subgroup inside M: checked for S_4 and D_4
 for G in (S4, D4):
     norms = [H for H in subgroups(G) if is_normal(G, H)]

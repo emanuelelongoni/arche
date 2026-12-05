@@ -185,7 +185,8 @@ for n in range(1, 41):
     for dd in range(1, n + 1):
         ks = [k for k in range(n) if add_order(k, n) == dd]
         if n % dd:
-            assert ks == []
+            # Exercise 9 (b): the count is 0, while the r in 0..d-1 coprime to d number at least 1
+            assert ks == [] and len([r for r in range(dd) if gcd(r, dd) == 1]) >= 1
         else:
             c = n // dd
             assert ks == [r * c for r in range(dd) if gcd(r, dd) == 1]
@@ -282,6 +283,9 @@ def is_prime(n):
 for n in range(1, 61):
     holds = all(add_order(k, n) == n for k in range(1, n))
     assert holds == (n == 1 or is_prime(n))
+    # "n | km and n does not divide k imply n | m" for all integers k, m (residues suffice)
+    implication = all(m % n == 0 for k in range(n) for m in range(n) if (k * m) % n == 0 and k % n != 0)
+    assert implication == (n == 1 or is_prime(n))
 done("grp.foundations.false-order-of-power-is-quotient")
 
 # grp.foundations.false-order-of-root

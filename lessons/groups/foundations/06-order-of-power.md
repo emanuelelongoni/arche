@@ -7,9 +7,9 @@ assumes:
   - id: grp.foundations.order-of-element
     reason: Every proof uses the criterion that g^k = e exactly when |g| divides k, and the definition of |g| as the least positive exponent.
   - id: grp.foundations.distinct-powers
-    reason: An element of order n has exactly n different powers, and one of infinite order has its powers pairwise different; Proof B of the powers of a power counts with the first, the proof for infinite order uses the second, and Proof A of the divisibility of |G| uses it to find n different elements in each cycle.
+    reason: For an element of order n, g^i = g^j exactly when n divides i - j, so it has exactly n different powers; one of infinite order has its powers pairwise different. Proof B of the powers of a power counts with the first, the proof for infinite order uses the second, and Proof A of the divisibility of |G| uses the equivalence to find n different elements in each cycle.
   - id: grp.foundations.order-of-power
-    reason: The formula |g^k| = n / gcd(n, k) is used in Proof B of the powers of a power, in the solution counts, in most false statements and in most exercises.
+    reason: The formula |g^k| = n / gcd(n, k) is used in Proof B of the powers of a power, in the solution counts, in most false statements and in most exercises; with k = -1 it gives |c^-1| = |c|, for finite order by the formula and for infinite order by its part 2, in the remark after the theorem on a unique involution and in Exercises 16(e) and 17(c).
   - id: grp.foundations.laws-of-exponents
     reason: Powers of powers and products of powers of one element are rewritten with the laws g^a g^b = g^(a+b) and (g^a)^b = g^(ab) throughout.
   - id: grp.foundations.cancellation
@@ -19,13 +19,15 @@ assumes:
   - id: grp.foundations.generalised-associativity
     reason: Proof B of the divisibility of |G| writes a product of N factors without brackets and reorders it.
   - id: grp.foundations.order-of-conjugate
-    reason: The proof that a unique involution is central uses that a conjugate has the same order; Exercise 16 uses that |xyx^-1| = |y|.
+    reason: The proof that a unique involution is central uses that a conjugate has the same order; Exercise 16(c) uses that |xyx^-1| = |y|.
+  - id: grp.foundations.finite-group-is-torsion
+    reason: Proof A of the divisibility of |G|, Exercise 12(b) and the false statement on products of elements of finite order need every element of a finite group to have finite order.
   - id: grp.foundations.commuting-powers
     reason: For commuting elements (ab)^k = a^k b^k; used in Exercises 15, 16, 18 and 20, where the elements are powers of one element or commute by hypothesis.
   - id: grp.foundations.units-mod-n-form-a-group
     reason: The pair and Exercises 7 and 11 work in the residues coprime to n under multiplication, which form a group.
   - id: grp.foundations.even-order-has-involution
-    reason: Exercise 17(e) uses that a finite group has an odd number of involutions when its order is even.
+    reason: Exercise 17(e) uses its parts 2 and 3, that a finite group has an involution exactly when its order is even, and then an odd number of them.
   - id: grp.zoo.s3
     reason: The witnesses to the false statements about products and about involutions, and Exercises 14 and 16, compute with permutations of three points.
   - id: grp.zoo.v4
@@ -80,12 +82,12 @@ connections:
     reason: Without commuting the order of ab can be anything, even infinite; for commuting a and b it divides lcm(|a|, |b|).
 checks:
   scripts: [checks/order_of_power.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 11, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # Orders of powers
 
-Throughout, $G$ is a group with identity $e$, written multiplicatively, and $g \in G$. Powers $g^k$ are defined for every integer $k$ and obey the laws of exponents $g^a g^b = g^{a+b}$ and $(g^a)^b = g^{ab}$ ([[grp.foundations.laws-of-exponents]]). From the lesson [[lesson.grp.foundations.order-of-element]] this lesson takes three facts: the criterion that $g^k = e$ exactly when $|g|$ divides $k$ ([[grp.foundations.order-of-element]]); that an element of order $n$ has exactly $n$ different powers, $e, g, \dots, g^{n-1}$, while an element of infinite order has its powers pairwise different ([[grp.foundations.distinct-powers]]); and the formula
+Throughout, $G$ is a group with identity $e$, written multiplicatively, and $g \in G$. Powers $g^k$ are defined for every integer $k$ and obey the laws of exponents $g^a g^b = g^{a+b}$ and $(g^a)^b = g^{ab}$ ([[grp.foundations.laws-of-exponents]]). From the lesson [[lesson.grp.foundations.order-of-element]] this lesson takes three facts: the criterion that $g^k = e$ exactly when $|g|$ divides $k$ ([[grp.foundations.order-of-element]]); that for an element of order $n$, $g^i = g^j$ exactly when $n$ divides $i - j$, so that it has exactly $n$ different powers, $e, g, \dots, g^{n-1}$, while an element of infinite order has its powers pairwise different ([[grp.foundations.distinct-powers]]); and the formula
 
 $$|g^k| = \frac{n}{\gcd(n, k)} \qquad \text{when } |g| = n \text{ is finite}$$
 
@@ -101,7 +103,7 @@ $$|g^k| = \frac{n}{\gcd(n, k)} \qquad \text{when } |g| = n \text{ is finite}$$
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.foundations.pair-orders-of-powers-mod-12-and-mod-13 check=script -->
+<!-- unit: kind=pair id=grp.foundations.pair-orders-of-powers-mod-12-and-mod-13 check=attacked,script -->
 **Pair (the multiples of $1$ modulo $12$ and the powers of $2$ modulo $13$).**
 
 *First case.* In the residues modulo $12$ under addition, the identity is $0$ and the "power" $g^k$ of an element is the multiple $kg$. The residue $1$ has order $12$, and every residue $k$ is the multiple $k \cdot 1$. The orders were computed in [[grp.foundations.eg-orders-of-residues-mod-12]]: the residue $k$ has order the least $m \ge 1$ with $12 \mid mk$. For instance $8$ has multiples $8, 16 \equiv 4, 24 \equiv 0$, so it has order $3$, and its set of multiples is $\lbrace 0, 8, 4 \rbrace$; the residue $4$ has multiples $4, 8, 12 \equiv 0$, the same set.
@@ -129,7 +131,7 @@ In each case there is one element of order $12$ (the residue $1$; the unit $2$),
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.foundations.powers-of-a-power check=none -->
+<!-- unit: kind=theorem id=grp.foundations.powers-of-a-power check=attacked -->
 **Theorem (the powers of a power).** Let $g \in G$ have finite order $n$, let $k$ be an integer and let $d = \gcd(n, k)$.
 
 1. $\langle g^k \rangle = \langle g^d \rangle$, and this set has exactly $n/d$ elements.
@@ -139,7 +141,7 @@ In each case there is one element of order $12$ (the residue $1$; the unit $2$),
 
 Part 3 says exactly which powers of $g$ can take the place of $g$: the $g^k$ with $k$ coprime to $n$. The lesson [[lesson.grp.foundations.generators-and-totient]] counts them. Part 4 needs no hypothesis on the order; the analogue of part 3 for infinite order is [[grp.foundations.order-of-power-infinite]].
 
-<!-- unit: kind=theorem id=grp.foundations.roots-of-identity-among-powers check=none -->
+<!-- unit: kind=theorem id=grp.foundations.roots-of-identity-among-powers check=attacked -->
 **Theorem (the solutions of $x^m = e$ among the powers of $g$).** Let $g \in G$ have finite order $n$, let $m$ be an integer and let $d = \gcd(m, n)$. Among the $n$ powers of $g$ exactly $d$ satisfy $x^m = e$, namely
 
 $$e, \; g^{n/d}, \; g^{2n/d}, \; \dots, \; g^{(d-1)n/d} ,$$
@@ -148,7 +150,7 @@ which are the powers of $g^{n/d}$, an element of order $d$. They are also exactl
 
 Two cases: if $\gcd(m, n) = 1$, the only power of $g$ with $x^m = e$ is $e$; if $m$ is a positive divisor of $n$, exactly $m$ powers of $g$ satisfy $x^m = e$. For $m = 0$ the formula gives $d = n$: every power satisfies $x^0 = e$. The theorem counts solutions among the powers of one element only; in the whole group the count can be different ([[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]]).
 
-<!-- unit: kind=theorem id=grp.foundations.order-of-power-infinite check=none -->
+<!-- unit: kind=theorem id=grp.foundations.order-of-power-infinite check=attacked -->
 **Theorem (the powers of an element of infinite order).** Let $g \in G$ have infinite order and let $j, k$ be integers.
 
 1. If $k \ne 0$, then $g^k$ has infinite order. (This is also part 2 of [[grp.foundations.order-of-power]].)
@@ -157,19 +159,19 @@ Two cases: if $\gcd(m, n) = 1$, the only power of $g$ with $x^m = e$ is $e$; if 
 
 Set against part 3 of [[grp.foundations.powers-of-a-power]]: for finite order $n$ there are as many such powers as integers $k$ with $0 \le k < n$ coprime to $n$, which is more than two once $n = 5$ or $n \ge 7$.
 
-<!-- unit: kind=theorem id=grp.foundations.order-divides-group-order check=none -->
+<!-- unit: kind=theorem id=grp.foundations.order-divides-group-order check=attacked -->
 **Theorem (the order of an element divides the order of the group).** Let $G$ be a finite group and $g \in G$. Then $|g|$ divides $|G|$, and $g^{|G|} = e$.
 
 The two conclusions are equivalent by the criterion of [[grp.foundations.order-of-element]]. Finiteness of $G$ is needed for $|G|$ to be a number at all. The group axioms are used through cancellation; for a finite monoid the conclusion fails ([[grp.foundations.false-power-of-size-is-neutral-in-a-monoid]]). The proofs below use no cosets.
 
-<!-- unit: kind=theorem id=grp.foundations.unique-involution-central check=none -->
+<!-- unit: kind=theorem id=grp.foundations.unique-involution-central check=attacked -->
 **Theorem (a unique involution is central).** Let $G$ be a group, finite or infinite, that has exactly one involution $t$ (an element of order $2$). Then $xt = tx$ for every $x \in G$.
 
-The proof uses only that $t$ is the one element of its order. Stated that way the theorem gains nothing: an element $c$ of order $d \ge 3$ is never the only one of its order, since $c^{-1} \ne c$ (otherwise $c^2 = e$) and $|c^{-1}| = |c|$ ([[grp.foundations.order-of-conjugate]]). So orders $1$ and $2$ are the only cases, and order $1$ is the identity. The next case, an element alone with its inverse in its order, does not force commuting ([[grp.foundations.false-element-with-only-its-inverse-is-central]]).
+The proof uses only that $t$ is the one element of its order. Stated that way the theorem gains nothing: an element $c$ of order $d \ge 3$, or of infinite order, is never the only one of its order, since $c^{-1} \ne c$ (otherwise $c^2 = e$, and $|c|$ would be $1$ or $2$) and $|c^{-1}| = |c|$ by [[grp.foundations.order-of-power]] with $k = -1$ (for finite order $n$, $|c^{-1}| = n/\gcd(n, -1) = n$; for infinite order, its part 2). So orders $1$ and $2$ are the only cases, and order $1$ is the identity. The next case, an element alone with its inverse in its order, does not force commuting ([[grp.foundations.false-element-with-only-its-inverse-is-central]]).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.foundations.powers-of-a-power.proof-bezout of=grp.foundations.powers-of-a-power check=none -->
+<!-- unit: kind=proof id=grp.foundations.powers-of-a-power.proof-bezout of=grp.foundations.powers-of-a-power check=attacked -->
 **Proof A: write each of $g^k$ and $g^d$ as a power of the other.**
 
 *Idea.* Since $d$ divides $k$, $g^k$ is a power of $g^d$; Bézout's identity $d = un + vk$ makes $g^d = (g^k)^v$ a power of $g^k$. Elements that are powers of each other have the same set of powers.
@@ -189,7 +191,7 @@ so $g^d \in \langle g^k \rangle$ and $\langle g^d \rangle \subseteq \langle g^k 
 *Uses.* `grp.foundations.laws-of-exponents`, Bézout's identity, [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]].
 *Packaging.* Direct: two inclusions for part 1; the other parts follow by counting.
 
-<!-- unit: kind=proof id=grp.foundations.powers-of-a-power.proof-count-the-powers of=grp.foundations.powers-of-a-power check=none -->
+<!-- unit: kind=proof id=grp.foundations.powers-of-a-power.proof-count-the-powers of=grp.foundations.powers-of-a-power check=attacked -->
 **Proof B of part 1: one inclusion and a count.**
 
 *Idea.* $\langle g^k \rangle \subseteq \langle g^d \rangle$ is the easy inclusion. Both sets are finite and have the same number of elements, because $g^k$ and $g^d$ have the same order; so the inclusion is an equality.
@@ -201,7 +203,7 @@ so $g^d \in \langle g^k \rangle$ and $\langle g^d \rangle \subseteq \langle g^k 
 
 **Comparing the two proofs.** They are different ideas. Proof A builds the reverse inclusion by hand: it names an exponent $v$, from Bézout's identity, with $g^d = (g^k)^v$. Proof B names nothing; it lets a count force the reverse inclusion, and the count rests on the formula for $|g^k|$, whose own proofs use Bézout's identity, so Bézout is hidden rather than avoided. Proof A generalises in one direction that Proof B does not: it never used that $n$ is the *least* positive exponent, only that $g^n = e$. So for any $x$ and any $N$ with $x^N = e$, the sets $\langle x^k \rangle$ and $\langle x^{\gcd(N, k)} \rangle$ are equal. Proof B needs the exact order to count. Proof B is the pattern of many later arguments: prove the easy inclusion and compare sizes.
 
-<!-- unit: kind=proof id=grp.foundations.roots-of-identity-among-powers.proof-count-multiples of=grp.foundations.roots-of-identity-among-powers check=none -->
+<!-- unit: kind=proof id=grp.foundations.roots-of-identity-among-powers.proof-count-multiples of=grp.foundations.roots-of-identity-among-powers check=attacked -->
 **Proof A: solve $n \mid jm$ for $j$.**
 
 *Idea.* Write the power as $g^j$ with $0 \le j < n$. Then $(g^j)^m = e$ means $n \mid jm$; cancelling the common factor $d$ leaves a coprime divisor, which must divide $j$. Count the multiples of $n/d$ below $n$.
@@ -217,7 +219,7 @@ The same computation with $d$ in place of $m$ (which is allowed, since $\gcd(d, 
 *Uses.* [[grp.foundations.order-of-element]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]], (C) and (E).
 *Packaging.* Direct: the solution set is computed as a set of exponents.
 
-<!-- unit: kind=proof id=grp.foundations.roots-of-identity-among-powers.proof-reduce-to-a-divisor of=grp.foundations.roots-of-identity-among-powers check=none -->
+<!-- unit: kind=proof id=grp.foundations.roots-of-identity-among-powers.proof-reduce-to-a-divisor of=grp.foundations.roots-of-identity-among-powers check=attacked -->
 **Proof B: replace $m$ by $\gcd(m, n)$, then solve for a divisor.**
 
 *Idea.* Every power of $g$ already satisfies $x^n = e$. So, by Bézout, $x^m = e$ forces $x^{\gcd(m, n)} = e$: the exponent may be replaced by a divisor $d$ of $n$, where the equation is solved by plain division.
@@ -235,7 +237,7 @@ Conversely, if $x^d = e$ then $x^m = (x^d)^{m/d} = e$, since $d$ divides $m$. So
 
 **Comparing the two proofs.** Proof A works with exponents throughout and needs the coprimality lemma (E) to cancel $m'$ from $n' \mid j m'$. Proof B avoids (E): it uses Bézout's identity on the *element* $x$, with the two relations $x^m = e$ and $x^n = e$, and after that only divides one integer by another. What Proof B shows that Proof A hides is the reason the answer depends on $\gcd(m, n)$ and not on $m$: inside the powers of $g$ the exponent $n$ is free, so $m$ may be traded for any number of the form $um + vn$. That move generalises: in any group whose elements all satisfy $x^N = e$, the equations $x^m = e$ and $x^{\gcd(m, N)} = e$ have the same solutions. Proof A shows where the solutions lie more directly: at the exponents that are multiples of $n/d$.
 
-<!-- unit: kind=proof id=grp.foundations.order-of-power-infinite.proof-distinct-powers of=grp.foundations.order-of-power-infinite check=none -->
+<!-- unit: kind=proof id=grp.foundations.order-of-power-infinite.proof-distinct-powers of=grp.foundations.order-of-power-infinite check=attacked -->
 **Proof: an equation between powers of $g$ is an equation between exponents.**
 
 *Idea.* When $g$ has infinite order, $g^a = g^b$ forces $a = b$ ([[grp.foundations.distinct-powers]]). So every statement about powers of $g$ becomes a statement about integers: $g^{km} = e$ means $km = 0$, and $g = g^{km}$ means $km = 1$.
@@ -251,7 +253,7 @@ Conversely, if $x^d = e$ then $x^m = (x^d)^{m/d} = e$, since $d$ divides $m$. So
 
 This is the only proof given. Another packaging of the same idea: the map $m \mapsto g^m$ from the integers to $\langle g \rangle$ is a bijection that turns sums into products, so $\langle g^k \rangle$ corresponds to the set of multiples of $k$, and the multiples of $k$ are all the integers exactly when $k = \pm 1$. That is transport of structure along the bijection, and the computation is the one above.
 
-<!-- unit: kind=proof id=grp.foundations.order-divides-group-order.proof-cycles-of-translation of=grp.foundations.order-divides-group-order check=none -->
+<!-- unit: kind=proof id=grp.foundations.order-divides-group-order.proof-cycles-of-translation of=grp.foundations.order-divides-group-order check=attacked -->
 **Proof A: the cycles of left multiplication by $g$.**
 
 *Idea.* Apply $x \mapsto gx$ again and again. Starting from any $x$, the walk $x, gx, g^2 x, \dots$ returns to $x$ after exactly $n = |g|$ steps and visits $n$ different elements. Different walks never meet, so $G$ is cut into pieces of $n$ elements each.
@@ -269,7 +271,7 @@ This is the only proof given. Another packaging of the same idea: the map $m \ma
 
 The cycles are the cycles of the permutation $x \mapsto gx$ of $G$ ([[grp.foundations.translations-are-bijections]]); [[grp.foundations.eg-translation-by-8-modulo-12]] and [[grp.foundations.eg-cycles-of-left-multiplication-in-s3]] draw them.
 
-<!-- unit: kind=proof id=grp.foundations.order-divides-group-order.proof-product-of-all-elements of=grp.foundations.order-divides-group-order check=none -->
+<!-- unit: kind=proof id=grp.foundations.order-divides-group-order.proof-product-of-all-elements of=grp.foundations.order-divides-group-order check=attacked -->
 **Proof B, for abelian groups only: multiply all the elements together.**
 
 *Idea.* Multiplying every element of $G$ by $g$ only reorders $G$. In an abelian group the product of all the elements does not depend on the order of the factors, so the product $P$ of all elements equals the product of all the $gx$, which is $g^{|G|} P$.
@@ -293,7 +295,7 @@ So $P = g^N P$, that is $eP = g^N P$, and cancelling $P$ on the right ([[grp.fou
 
 **Comparing the two proofs.** Proof A proves $|g| \mid |G|$ first and deduces $g^{|G|} = e$; Proof B proves $g^{|G|} = e$ first and deduces the divisibility. Proof A works in every finite group. Proof B needs commutativity at both marked steps: in $S_3$ the product of the six elements depends on the order in which they are taken, so step (i) has no meaning there, and step (ii) moves factors past one another. The theorem is still true for non-abelian groups; only this argument fails. What each shows: Proof A shows the structure behind the number, a partition of $G$ into cycles of length $|g|$, which are the right cosets of $\langle g \rangle$; that is the argument of Lagrange's theorem ([[grp.cosets.lagrange]]) and of the orbit–stabiliser theorem for a free action ([[grp.actions.orbit-stabiliser]]), and it is the proof that generalises. Proof B is the classical number-theoretic proof of Euler's theorem (Exercise 11, in the units modulo $n$, which form an abelian group), and it also introduces the product of all the elements of an abelian group, a quantity worth knowing for its own sake: Wilson's theorem ([[grp.foundations.wilson-theorem]]) computes it in the units modulo a prime.
 
-<!-- unit: kind=proof id=grp.foundations.unique-involution-central.proof-conjugate-has-the-same-order of=grp.foundations.unique-involution-central check=none -->
+<!-- unit: kind=proof id=grp.foundations.unique-involution-central.proof-conjugate-has-the-same-order of=grp.foundations.unique-involution-central check=attacked -->
 **Proof: a conjugate of the involution is an involution.**
 
 *Idea.* Conjugating by $x$ keeps orders. So $x t x^{-1}$ is again an involution, and there is only one.
@@ -307,7 +309,7 @@ Only one idea is given. Any proof has to produce an involution from $t$ and $x$ 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.foundations.eg-powers-of-an-element-of-order-100 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-powers-of-an-element-of-order-100 check=attacked,script -->
 **Example (an element of order 100).** Let $|g| = 100$.
 
 - $g^{35}$: $\gcd(100, 35) = 5$, so $|g^{35}| = 100/5 = 20$, and $\langle g^{35} \rangle = \langle g^5 \rangle$ by [[grp.foundations.powers-of-a-power]]. Explicitly, $5 = 3 \cdot 35 - 100$, so $g^5 = (g^{35})^3 (g^{100})^{-1} = (g^{35})^3$.
@@ -315,14 +317,14 @@ Only one idea is given. Any proof has to produce an involution from $t$ and $x$ 
 - The powers $x$ of $g$ with $x^{15} = e$: $\gcd(15, 100) = 5$, so by [[grp.foundations.roots-of-identity-among-powers]] they are the five powers of $g^{20}$: $e, g^{20}, g^{40}, g^{60}, g^{80}$.
 - The $k$ with $0 \le k \le 99$ for which $g$ is a power of $g^k$: those coprime to $100$, that is, odd and not divisible by $5$. Among $0, \dots, 99$ there are $50$ odd numbers, of which $10$ are divisible by $5$, so there are $40$.
 
-<!-- unit: kind=example id=grp.foundations.eg-translation-by-8-modulo-12 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-translation-by-8-modulo-12 check=attacked,script -->
 **Example (the cycles of translation by 8 modulo 12).** In the residues modulo $12$ under addition, let $g = 8$, of order $3$ (pair above). The cycles of Proof A of [[grp.foundations.order-divides-group-order]] are the sets $\lbrace x, x + 8, x + 16 \rbrace$ reduced modulo $12$:
 
 $$\lbrace 0, 8, 4 \rbrace, \quad \lbrace 1, 9, 5 \rbrace, \quad \lbrace 2, 10, 6 \rbrace, \quad \lbrace 3, 11, 7 \rbrace .$$
 
 Four cycles of three elements each: $12 = 4 \cdot 3$. The same picture read as permutations: the map $x \mapsto x + 1$ is a single cycle through all twelve residues, a $12$-cycle $\sigma$, and $x \mapsto x + 8$ is its power $\sigma^8$. The cycle decomposition of $\sigma^8$ ([[grp.permutations.cycle-decomposition]]) consists of the four $3$-cycles above. In general, for $1 \le k \le n$, translation by $k$ modulo $n$ splits the residues into $\gcd(n, k)$ cycles of length $n / \gcd(n, k)$: every cycle has as many elements as the order of the residue $k$, which is $n/\gcd(n, k)$ by [[grp.foundations.order-of-power]], and the cycles partition the $n$ residues.
 
-<!-- unit: kind=example id=grp.foundations.eg-cycles-of-left-multiplication-in-s3 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-cycles-of-left-multiplication-in-s3 check=attacked,script -->
 **Example (the cycles in $S_3$, which is not abelian).** Permutations of $\lbrace 1, 2, 3 \rbrace$ compose right to left. Let $c = (1\,2\,3)$, of order $3$, and $a = (1\,2)$, of order $2$. The elements of $S_3$ are $e, c, c^2, a, ca, c^2 a$, where $ca = (1\,3)$ and $c^2 a = (2\,3)$.
 
 - The cycles of $x \mapsto cx$: $\lbrace e, c, c^2 \rbrace$ and $\lbrace a, ca, c^2 a \rbrace$. Two cycles of length $3$; $6 = 2 \cdot 3$.
@@ -330,10 +332,10 @@ Four cycles of three elements each: $12 = 4 \cdot 3$. The same picture read as p
 
 Proof A works here although $S_3$ is not abelian. Proof B does not apply; the two products $c \cdot a = (1\,3)$ and $a \cdot c = (2\,3)$ show that already a product of two elements depends on the order of the factors.
 
-<!-- unit: kind=example id=grp.foundations.eg-powers-of-two-in-the-rationals check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-powers-of-two-in-the-rationals check=attacked -->
 **Example (the powers of $2$ in the non-zero rationals).** In the non-zero rationals under multiplication, $2$ has infinite order: $2^k > 1$ for $k \ge 1$, by induction ($2^{k+1} = 2 \cdot 2^k > 2^k$). So by [[grp.foundations.order-of-power-infinite]] every power $2^k$ with $k \ne 0$ has infinite order, and $2$ is a power of $2^k$ only for $k = 1$ and $k = -1$: the powers of $1/2$ are the powers of $2$, while the powers of $4$ are the $4^m = 2^{2m}$, which miss $2$. Directly: $2 = 4^m$ would mean $2^{2m - 1} = 1$, impossible since $2m - 1 \ne 0$. In the integers under addition the same theorem says that the multiples of $k$ are all the integers only for $k = \pm 1$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-order-of-power-is-quotient check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-order-of-power-is-quotient check=attacked,script -->
 **False: "if $|g| = n$, then every power $g^k$ with $0 < k < n$ also has order $n$."**
 
 The other half of this blueprint entry, "$|g^k| = n/k$", is treated in [[grp.foundations.false-order-of-power-is-n-over-k]].
@@ -342,9 +344,9 @@ The other half of this blueprint entry, "$|g^k| = n/k$", is treated in [[grp.fou
 
 *Witness.* The residue $1$ modulo $4$ under addition has order $4$, and its multiple $2$ has order $2$, since $2 + 2 \equiv 0$. This is the smallest witness: for $n = 1$ there is no such $k$, and for $n = 2, 3$, which are prime, the statement holds.
 
-*Where the argument fails.* The tempting argument: if $(g^k)^m = e$ then $n \mid km$; since $0 < k < n$, $n$ does not divide $k$, so $n$ divides $m$. The last step is (E) with $\gcd(n, k) = 1$, and that hypothesis is missing. "$n \mid km$ and $n \nmid k$ imply $n \mid m$" holds for every $k$ exactly when $n$ is prime. By [[grp.foundations.order-of-power]] the statement holds for a given $n$ exactly when every $k$ with $0 < k < n$ is coprime to $n$, that is, when $n = 1$ or $n$ is prime.
+*Where the argument fails.* The tempting argument: if $(g^k)^m = e$ then $n \mid km$; since $0 < k < n$, $n$ does not divide $k$, so $n$ divides $m$. The last step is (E) with $\gcd(n, k) = 1$, and that hypothesis is missing. "$n \mid km$ and $n \nmid k$ imply $n \mid m$" holds for all integers $k$ and $m$ exactly when $n = 1$ or $n$ is prime (for $n = 1$ it holds because $1 \nmid k$ never happens). By [[grp.foundations.order-of-power]] the statement holds for a given $n$ exactly when every $k$ with $0 < k < n$ is coprime to $n$, that is, when $n = 1$ or $n$ is prime.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-order-of-root check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-order-of-root check=attacked,script -->
 **False: "if $k \ge 1$ and $g^k$ has order $m$, then $g$ has order $km$."**
 
 *Why it is tempting.* It reverses the true rule "if $|g| = km$ then $|g^k| = m$" (Exercise 8 of [[lesson.grp.foundations.order-of-element]]), and it holds whenever $k$ divides $|g|$.
@@ -353,7 +355,7 @@ The other half of this blueprint entry, "$|g^k| = n/k$", is treated in [[grp.fou
 
 *Where the argument fails.* From $|g^k| = m$ one gets $g^{km} = (g^k)^m = e$, so $|g|$ is finite and divides $km$, by the criterion of [[grp.foundations.order-of-element]]; the step from "$g^{km} = e$" to "$|g| = km$" is the error of [[grp.foundations.false-kth-power-trivial-means-order-k]]. The truth: with $n = |g|$, $m = n / \gcd(n, k)$, so $n = m \gcd(n, k)$, which equals $km$ exactly when $\gcd(n, k) = k$, that is, when $k$ divides $n$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-same-order-same-power check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-same-order-same-power check=attacked,script -->
 **False: "if $g^j$ and $g^k$ have the same order, then $g^j = g^k$ or $g^j = g^{-k}$."**
 
 *Why it is tempting.* It holds for every $j, k$ when $|g|$ is $1, 2, 3, 4$ or $6$, which covers most of the small examples one computes first; and $g^k$ and $g^{-k}$ always have the same order.
@@ -362,7 +364,7 @@ The other half of this blueprint entry, "$|g^k| = n/k$", is treated in [[grp.fou
 
 *Where the argument fails.* Equal orders give $\gcd(5, j) = \gcd(5, k)$, which by part 2 of [[grp.foundations.powers-of-a-power]] gives equal *sets of powers*, $\langle g^j \rangle = \langle g^k \rangle$. Inside that set there can be more than two elements of the top order: as many as there are $r$ with $0 \le r < d$ coprime to $d$, where $d$ is the common order (Exercise 9). That number is at most $2$ exactly when $d$ is $1, 2, 3, 4$ or $6$. For two elements that are not powers of one element even the sets of powers can differ: in [[grp.zoo.v4]] the three involutions have the same order and three different sets of powers.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-order-of-product-divides-lcm check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-order-of-product-divides-lcm check=attacked,script -->
 **False: "$|ab|$ divides the least common multiple of $|a|$ and $|b|$."**
 
 *Why it is tempting.* It is true when $ab = ba$, and in the residues modulo $n$ under addition every pair commutes.
@@ -371,7 +373,7 @@ The other half of this blueprint entry, "$|g^k| = n/k$", is treated in [[grp.fou
 
 *Where the argument fails.* With $L$ the least common multiple, the tempting argument says $(ab)^L = a^L b^L = e$. The first equality regroups $abab \cdots ab$ as $aa \cdots a \, bb \cdots b$, which needs $ab = ba$ ([[grp.foundations.commuting-powers]]). Here $(ab)^2 = (1\,3\,2) \ne e = a^2 b^2$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-product-of-finite-orders-finite check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-product-of-finite-orders-finite check=attacked,script -->
 **False: "if $a$ and $b$ have finite order, then so does $ab$."**
 
 *Why it is tempting.* In a finite group it is true, since every element has finite order ([[grp.foundations.finite-group-is-torsion]]); and for commuting $a, b$ it is true, since $(ab)^{|a||b|} = e$.
@@ -396,7 +398,7 @@ the shear of [[grp.foundations.eg-quarter-turn-and-shear]], which has infinite o
 
 *Where the argument fails.* The tempting argument raises $ab$ to the power $|a||b|$ and splits $(ab)^{|a||b|}$ as $a^{|a||b|} b^{|a||b|}$; that splitting needs $ab = ba$. Without it the powers of $ab$ are words $abab \cdots ab$ in which the relations $a^4 = e$ and $b^3 = e$ never get a chance to act.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-element-of-group-order check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-element-of-group-order check=attacked,script -->
 **False: "a group of order $n$ has an element of order $n$", and the weaker "a group of order $n$ has an element of each order dividing $n$".**
 
 *Why it is tempting.* [[grp.foundations.order-divides-group-order]] says that every order divides $n$, and it is natural to expect every divisor to occur. For the residues modulo $n$ under addition both statements are true.
@@ -405,7 +407,7 @@ the shear of [[grp.foundations.eg-quarter-turn-and-shear]], which has infinite o
 
 *Where the argument fails.* The theorem is one direction only: it restricts the orders that occur, it does not produce elements. A group of order $n$ with an element of order $n$ consists of the powers of that element (a cyclic group, [[lesson.grp.foundations.cyclic-groups]]), and most groups are not of that kind. What is true for prime divisors is Cauchy's theorem ([[grp.actions.cauchy]]).
 
-<!-- unit: kind=false-statement id=grp.foundations.false-power-of-size-is-neutral-in-a-monoid check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-power-of-size-is-neutral-in-a-monoid check=attacked,script -->
 **False: "in a finite monoid $M$ with neutral element $e$, $x^{|M|} = e$ for every $x \in M$"** (the group axioms dropped from [[grp.foundations.order-divides-group-order]]).
 
 *Why it is tempting.* The statement mentions only products and the neutral element, which a monoid has.
@@ -414,7 +416,7 @@ the shear of [[grp.foundations.eg-quarter-turn-and-shear]], which has infinite o
 
 *Where the argument fails.* In Proof A, the step "$g^i x = g^j x$ implies $g^i = g^j$" cancels $x$, and the map $x \mapsto 0 \cdot x$ is not injective: it sends both elements to $0$, so the "cycles" do not have equal sizes. In Proof B, cancelling the product $P = 0 \cdot 1 = 0$ from $P = 0^2 P$ is impossible. Both proofs use cancellation, which the inverses of a group provide. Inside a finite monoid the statement does hold for the invertible elements, with $|M|$ replaced by their number, because they form a group ([[grp.foundations.units-of-a-monoid]]).
 
-<!-- unit: kind=false-statement id=grp.foundations.false-every-involution-is-central check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-every-involution-is-central check=attacked,script -->
 **False: "every involution commutes with every element"** ("exactly one" dropped from [[grp.foundations.unique-involution-central]]).
 
 *Why it is tempting.* An involution is its own inverse, and $t x t$ looks as if it ought to simplify to $x$.
@@ -423,7 +425,7 @@ the shear of [[grp.foundations.eg-quarter-turn-and-shear]], which has infinite o
 
 *Where the argument fails.* The proof shows that $x t x^{-1}$ is an involution; when there are several, it can be another one. Here $a b a^{-1} = (1\,3)$, a third involution.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-central-involution-is-unique check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-central-involution-is-unique check=attacked,script -->
 **False: "an involution that commutes with every element is the only involution"** (the converse of [[grp.foundations.unique-involution-central]]).
 
 *Why it is tempting.* The theorem connects the two properties, and in the quaternion group [[grp.zoo.q8]] they go together.
@@ -432,7 +434,7 @@ the shear of [[grp.foundations.eg-quarter-turn-and-shear]], which has infinite o
 
 *Where the argument fails.* Commuting with everything says that $x t x^{-1} = t$ for every $x$: conjugation fixes $t$. It says nothing about involutions that are not conjugates of $t$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-element-with-only-its-inverse-is-central check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-element-with-only-its-inverse-is-central check=attacked,script -->
 **False: "if $c$ and $c^{-1}$ are the only elements of their order, then $c$ commutes with every element."**
 
 *Why it is tempting.* It is the next case after [[grp.foundations.unique-involution-central]], whose proof seems to need only that few elements have the order of $c$.
@@ -441,7 +443,7 @@ the shear of [[grp.foundations.eg-quarter-turn-and-shear]], which has infinite o
 
 *Where the argument fails.* The argument gives that $x c x^{-1}$ has order $3$, so $x c x^{-1} \in \lbrace c, c^{-1} \rbrace$. With two candidates, conjugation can swap them: $a c a^{-1} = (1\,3\,2) = c^{-1}$. What survives is that the set $\lbrace c, c^{-1} \rbrace$ is carried to itself by every conjugation.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-solutions-of-x-to-the-m-count-gcd check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-solutions-of-x-to-the-m-count-gcd check=attacked,script -->
 **False: "in a finite group $G$, exactly $\gcd(m, |G|)$ elements satisfy $x^m = e$"** ("among the powers of $g$" dropped from [[grp.foundations.roots-of-identity-among-powers]]).
 
 *Why it is tempting.* It is the theorem for the powers of one element, and it is true when $G$ consists of the powers of one element, as for the residues modulo $n$.
@@ -452,7 +454,7 @@ the shear of [[grp.foundations.eg-quarter-turn-and-shear]], which has infinite o
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** An element $g$ has order $60$.
 
 (a) Find the orders of $g^{14}$, $g^{-25}$, $g^{45}$, $g^{59}$ and $g^{0}$.
@@ -471,7 +473,7 @@ the shear of [[grp.foundations.eg-quarter-turn-and-shear]], which has infinite o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** For $n = 12, 18, 30, 100$, let $g$ have order $n$. For how many $k$ with $0 \le k \le n - 1$ is $g$ a power of $g^k$? List these $k$ for $n = 12$ and $n = 18$.
 
 <details>
@@ -490,7 +492,7 @@ By part 3 of [[grp.foundations.powers-of-a-power]], $g$ is a power of $g^k$ exac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** An element $g$ has order $24$. List the powers $x$ of $g$ with (a) $x^9 = e$; (b) $x^{16} = e$; (c) $x^{-10} = e$.
 
 <details>
@@ -510,12 +512,12 @@ A check on (a): $(g^8)^9 = g^{72} = (g^{24})^3 = e$, while for instance $(g^4)^9
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** True or false? Here $g$ is an element of a group. Give a proof or a witness.
 
 (a) If $|g|$ is finite, then $|g^k|$ divides $|g|$ for every integer $k$.
 (b) If $|g^6| = 5$, then $|g|$ is one of $5, 10, 15, 30$.
-(c) If $|g^2| = |g|$, then $|g|$ is odd.
+(c) If $|g^2| = |g|$, then $|g|$ is finite and odd.
 (d) If $|g| = 12$, then $g^4$ and $g^8$ have the same set of powers.
 (e) If $|g| = 10$, then $g^2$ and $g^4$, which have the same order, are equal or inverse to each other.
 
@@ -528,7 +530,7 @@ A check on (a): $(g^8)^9 = g^{72} = (g^{24})^3 = e$, while for instance $(g^4)^9
 
 (b) $g^{30} = (g^6)^5 = e$, so $n = |g|$ is finite and divides $30$. Then $5 = n/\gcd(n, 6)$. Going through the divisors $n$ of $30$: $n/\gcd(n, 6)$ is $1$ for $n = 1, 2, 3, 6$ and $5$ for $n = 5, 10, 15, 30$. All four values occur, for $g$ the residue $1$ modulo $n$.
 
-(c) Witness: the integer $1$ under addition has infinite order, and so does $2 = 2 \cdot 1$ ([[grp.foundations.order-of-power-infinite]]); "infinite" is not odd. For finite $n$ the statement is true: $n/\gcd(n, 2) = n$ forces $\gcd(n, 2) = 1$.
+(c) Witness: the integer $1$ under addition has infinite order, and so does $2 = 2 \cdot 1$ ([[grp.foundations.order-of-power-infinite]]); so $|g^2| = |g|$ holds for $g = 1$, while $|g|$ is not finite. If $|g|$ is assumed finite, the conclusion holds: with $n = |g|$, $n/\gcd(n, 2) = n$ forces $\gcd(n, 2) = 1$, so $n$ is odd. So the version "if $|g|$ is finite and $|g^2| = |g|$, then $|g|$ is odd" is true.
 
 (d) $\gcd(12, 4) = 4 = \gcd(12, 8)$, so part 2 of [[grp.foundations.powers-of-a-power]] applies. Directly: $g^8 = (g^4)^2$ and $g^4 = g^{16} = (g^8)^2$.
 
@@ -540,7 +542,7 @@ A check on (a): $(g^8)^9 = g^{72} = (g^{24})^3 = e$, while for instance $(g^4)^9
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.05 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.05 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 5.** The lines below, put in the right order, prove: *if $g$ has infinite order and $k$ is an integer, then $g$ is a power of $g^k$ if and only if $k = 1$ or $k = -1$.* Two lines do not belong. Give the order, and name the two lines.
 
 - **A.** So $km = 1$. The only pairs of integers with product $1$ are $1, 1$ and $-1, -1$, so $k = 1$ or $k = -1$.
@@ -566,7 +568,7 @@ B is true (part 1 of [[grp.foundations.order-of-power-infinite]]) but the proof 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** An element $g$ satisfies $|g^4| = 15$ and $|g^6| = 10$. Find $|g|$, and show that the two conditions determine it.
 
 <details>
@@ -586,7 +588,7 @@ Neither condition alone determines $n$: the residue $1$ modulo $15$ satisfies th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** In the units modulo $17$ under multiplication:
 
 (a) Show that $3$ has order $16$, and deduce that every unit modulo $17$ is a power of $3$.
@@ -621,8 +623,8 @@ The counts $8 + 4 + 2 + 1 + 1 = 16$ account for every unit.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.08 form=compute marking=rule level=2 check=script -->
-**Exercise 8.** In the non-zero complex numbers under multiplication, let $n \ge 1$ and $\zeta_n = e^{2 \pi i / n}$. You may use that $e^{i\theta} = 1$ exactly when $\theta$ is an integer multiple of $2\pi$.
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.08 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 8.** In the non-zero complex numbers under multiplication, let $n \ge 1$ and $\zeta_n = e^{2 \pi i / n}$. You may use that $e^{i\theta} = 1$ exactly when $\theta$ is an integer multiple of $2\pi$, and that a non-zero polynomial of degree $N$ has at most $N$ complex roots.
 
 (a) Find the order of $e^{2\pi i k / n}$ for an integer $k$.
 (b) List the $k$ with $0 \le k \le 11$ for which $e^{2\pi i k / 12}$ has order $12$.
@@ -638,7 +640,7 @@ The counts $8 + 4 + 2 + 1 + 1 = 16$ account for every unit.
 
 (c) $e^{2\pi i \cdot 14/35} = \zeta_{35}^{14}$, of order $35/\gcd(35, 14) = 35/7 = 5$. And $e^{-2\pi i \cdot 6/8} = \zeta_8^{-6}$, of order $8/\gcd(8, 6) = 4$.
 
-(d) **Six.** The polynomial $z^{18} - 1$ has at most $18$ roots, and the $18$ different powers $\zeta_{18}^j$, $0 \le j \le 17$, are roots; so the solutions of $z^{18} = 1$ are exactly the powers of $\zeta_{18}$. Among these, by [[grp.foundations.roots-of-identity-among-powers]] with $n = 18$ and $m = 12$, exactly $\gcd(12, 18) = 6$ satisfy $z^{12} = 1$: the powers of $\zeta_{18}^3 = \zeta_6$, the sixth roots of unity.
+(d) **Six.** The polynomial $z^{18} - 1$, of degree $18$, has at most $18$ complex roots (the fact allowed in the statement), and the $18$ different powers $\zeta_{18}^j$, $0 \le j \le 17$, are roots; so the solutions of $z^{18} = 1$ are exactly the powers of $\zeta_{18}$. Among these, by [[grp.foundations.roots-of-identity-among-powers]] with $n = 18$ and $m = 12$, exactly $\gcd(12, 18) = 6$ satisfy $z^{12} = 1$: the powers of $\zeta_{18}^3 = \zeta_6$, the sixth roots of unity.
 
 **Techniques.** None from the registry. The solution identifies the roots of unity with the powers of one element and applies the theorems of this lesson.
 
@@ -646,11 +648,11 @@ The counts $8 + 4 + 2 + 1 + 1 = 16$ account for every unit.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $g$ have finite order $n$, and let $d$ be a positive divisor of $n$.
 
 (a) Prove that $|g^k| = d$ if and only if $k = r \cdot (n/d)$ for an integer $r$ with $\gcd(r, d) = 1$.
-(b) Deduce that the number of $k$ with $0 \le k \le n - 1$ and $|g^k| = d$ equals the number of $r$ with $0 \le r \le d - 1$ and $\gcd(r, d) = 1$. What if $d$ does not divide $n$?
+(b) Deduce that the number of $k$ with $0 \le k \le n - 1$ and $|g^k| = d$ equals the number of $r$ with $0 \le r \le d - 1$ and $\gcd(r, d) = 1$. For a positive integer $d$ that does not divide $n$, what is the number of $k$ with $0 \le k \le n - 1$ and $|g^k| = d$, and does the equality still hold?
 (c) For $n = 36$ and $d = 9$, list these $k$.
 
 <details>
@@ -664,7 +666,7 @@ Suppose $\gcd(n, k) = c$. Then $c$ divides $k$, so $k = rc$ for an integer $r$, 
 
 Conversely, if $k = rc$ with $\gcd(r, d) = 1$, then by (S) $\gcd(n, k) = \gcd(dc, rc) = c \gcd(d, r) = c$, so $|g^k| = n/c = d$. $\blacksquare$
 
-(b) The $k$ with $0 \le k \le n - 1$ that are multiples of $c$ are $k = rc$ with $0 \le r \le d - 1$, one for each such $r$. By (a), $|g^k| = d$ exactly for those $r$ coprime to $d$. If $d$ does not divide $n$, no power of $g$ has order $d$, since every $|g^k|$ divides $n$.
+(b) The $k$ with $0 \le k \le n - 1$ that are multiples of $c$ are $k = rc$ with $0 \le r \le d - 1$, one for each such $r$. By (a), $|g^k| = d$ exactly for those $r$ coprime to $d$. If $d$ does not divide $n$, the count is $0$: no power of $g$ has order $d$, since every $|g^k|$ divides $n$ ([[grp.foundations.order-of-power]]). So the equality fails, because at least one $r$ with $0 \le r \le d - 1$ is coprime to $d$ ($r = 1$ if $d \ge 2$, and $r = 0$ if $d = 1$, since $\gcd(0, 1) = 1$).
 
 (c) $c = 36/9 = 4$, and the $r$ with $0 \le r \le 8$ coprime to $9$ are $1, 2, 4, 5, 7, 8$. **Answer:** $k = 4, 8, 16, 20, 28, 32$. For instance $k = 12$ is excluded: $\gcd(36, 12) = 12$ and $|g^{12}| = 3$.
 
@@ -674,7 +676,7 @@ Conversely, if $k = rc$ with $\gcd(r, d) = 1$, then by (S) $\gcd(n, k) = \gcd(dc
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** (a) Let $a, b$ be elements of a group with $|a| = 5$ and $a^3 b = b a^3$. Prove that $ab = ba$.
 (b) State and prove the general statement behind (a), for an element $a$ of finite order $n$ and an exponent $k$.
 (c) Show that the hypothesis on $k$ in (b) cannot be dropped: find $a, b$ with $|a| = 4$, $a^2 b = b a^2$ and $ab \ne ba$.
@@ -696,7 +698,7 @@ Conversely, if $k = rc$ with $\gcd(r, d) = 1$, then by (S) $\gcd(n, k) = \gcd(dc
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** For $n \ge 2$ let $\varphi(n)$ be the number of integers $k$ with $1 \le k \le n - 1$ and $\gcd(k, n) = 1$.
 
 (a) Prove that $a^{\varphi(n)} \equiv 1 \pmod n$ for every integer $a$ with $\gcd(a, n) = 1$.
@@ -721,7 +723,7 @@ Conversely, if $k = rc$ with $\gcd(r, d) = 1$, then by (S) $\gcd(n, k) = \gcd(dc
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $p$ be a prime.
 
 (a) Let $g$ have finite order $n$. Prove that $|g^p| = n$ if $p$ does not divide $n$, and $|g^p| = n/p$ if $p$ divides $n$.
@@ -745,7 +747,7 @@ The prime found in (b) is not chosen in advance: it is some prime dividing the o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.13 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.13 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 13.** Supply the missing step (3) in this proof that $|g|$ divides $|G|$ for a finite group $G$ and $g \in G$. Write $n = |g|$ and, for $x \in G$, $C(x) = \lbrace g^i x : i \in \mathbb{Z} \rbrace$.
 
 > (1) For each $x$, the elements $x, gx, \dots, g^{n-1} x$ are different and are all of $C(x)$: $g^i x = g^j x$ gives $g^i = g^j$ by cancelling $x$ on the right, so $n$ divides $i - j$; and every $g^i x$ equals $g^r x$ with $r$ the remainder of $i$ on division by $n$.
@@ -767,7 +769,7 @@ The prime found in (b) is not chosen in advance: it is some prime dividing the o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.14 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.14 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 14.** The following argument claims: *if $|a| = m$ and $|b| = n$ are finite and coprime, then $|ab|$ is infinite or a multiple of $mn$.* Exactly one step is wrong. Which, and why? Is the claim true?
 
 > (1) Suppose $(ab)^k = e$ for some $k \ge 1$; we show that $mn$ divides $k$.
@@ -794,7 +796,7 @@ The other steps are correct. (4): $z = a^k$ has order dividing $m$, and $z = (b^
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.15 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.15 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 15.** The following argument claims: *if $ab = ba$, with $|a| = m$ and $|b| = n$ finite, then $|ab|$ is the least common multiple $L$ of $m$ and $n$.* Exactly one step is wrong. Which, and why? Is the claim true?
 
 > (1) Since $ab = ba$, $(ab)^k = a^k b^k$ for every $k \ge 1$.
@@ -821,7 +823,7 @@ Steps (1), (2), (3) and (5) are correct, so what the argument proves is that $|a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.16 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.16 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 16.** True or false? Give a proof or a witness.
 
 (a) If $a$ and $b$ have finite order and $ab = ba$, then $|ab| \le |a| \, |b|$.
@@ -841,9 +843,9 @@ Steps (1), (2), (3) and (5) are correct, so what the argument proves is that $|a
 
 (c) $cab = c (abc) c^{-1}$, a conjugate of $abc$, so the two have the same order by [[grp.foundations.order-of-conjugate]].
 
-(d) In $S_3$ let $a = (1\,2)$, $b = (2\,3)$ and $c = (ab)^{-1} = (1\,3\,2)$. Then $abc = e$ has order $1$. And $cba$ sends $1 \mapsto c(b(2)) = c(3) = 2$, $2 \mapsto c(b(1)) = c(1) = 3$, $3 \mapsto c(b(3)) = c(2) = 1$, so $cba = (1\,2\,3)$, of order $3$. (Only the cyclic rearrangements of $abc$ are conjugate to it.)
+(d) In $S_3$ let $a = (1\,2)$, $b = (2\,3)$ and $c = (ab)^{-1} = (1\,3\,2)$. Then $abc = e$ has order $1$. And $cba$ sends $1 \mapsto c(b(2)) = c(3) = 2$, $2 \mapsto c(b(1)) = c(1) = 3$, $3 \mapsto c(b(3)) = c(2) = 1$, so $cba = (1\,2\,3)$, of order $3$. (Of the rearrangements of $abc$, only the cyclic ones, $bca$ and $cab$, are conjugate to it for every choice of $a, b, c$; for particular elements another rearrangement can be conjugate to it too, as every rearrangement is in an abelian group.)
 
-(e) If $|c| = 3$ then $c^{-1} \ne c$ (else $c^2 = e$) and $|c^{-1}| = 3$ ([[grp.foundations.order-of-conjugate]]): elements of order $3$ come in pairs.
+(e) If $|c| = 3$ then $c^{-1} \ne c$ (else $c^2 = e$) and $|c^{-1}| = 3/\gcd(3, -1) = 3$ by [[grp.foundations.order-of-power]] with $k = -1$: elements of order $3$ come in pairs.
 
 **Techniques.** [[tech.search-the-small-groups-first]], for (b) and (d); [[tech.transport-structure-along-an-isomorphism]], for (c).
 
@@ -851,7 +853,7 @@ Steps (1), (2), (3) and (5) are correct, so what the argument proves is that $|a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.17 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.17 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 17.** For each part, find a group with the stated property, or show that none exists.
 
 (a) A group that is not abelian and has exactly one involution.
@@ -867,11 +869,11 @@ Steps (1), (2), (3) and (5) are correct, so what the argument proves is that $|a
 
 (b) [[grp.zoo.v4]]: abelian, so every element commutes with all, and it has three involutions.
 
-(c) None. If $|c| = 4$, then $c^{-1} \ne c$ and $|c^{-1}| = 4$, as in Exercise 16(e).
+(c) None. If $|c| = 4$, then $c^{-1} \ne c$ (else $c^2 = e$) and $|c^{-1}| = 4/\gcd(4, -1) = 4$ by [[grp.foundations.order-of-power]] with $k = -1$, as in Exercise 16(e).
 
 (d) $S_3$: its involutions are the three transpositions, and each fails to commute with some element: $(1\,2)(2\,3) = (1\,2\,3)$ but $(2\,3)(1\,2) = (1\,3\,2)$; $(1\,3)(1\,2) = (1\,2\,3)$ but $(1\,2)(1\,3) = (1\,3\,2)$; so $(1\,2)$, $(2\,3)$ and $(1\,3)$ each fail.
 
-(e) None. By [[grp.foundations.even-order-has-involution]] a finite group of odd order has no involution and one of even order has an odd number of them.
+(e) None. A finite group of odd order has no involution, since an involution has order $2$, which would have to divide $|G|$ by [[grp.foundations.order-divides-group-order]] (this is also part 2 of [[grp.foundations.even-order-has-involution]]). A finite group of even order has an odd number of involutions, by part 3 of [[grp.foundations.even-order-has-involution]]. So the number of involutions is never $2$.
 
 **Techniques.** [[tech.search-the-small-groups-first]].
 
@@ -879,7 +881,7 @@ Steps (1), (2), (3) and (5) are correct, so what the argument proves is that $|a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.18 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.18 form=prove marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $g$ have order $mn$, where $m, n \ge 1$ and $\gcd(m, n) = 1$.
 
 (a) Prove that there are powers $x$ and $y$ of $g$ with $g = xy$, $|x| = m$ and $|y| = n$.
@@ -904,7 +906,7 @@ Steps (1), (2), (3) and (5) are correct, so what the argument proves is that $|a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.19 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.19 form=explore marking=judged level=3 check=attacked -->
 **Exercise 19.** Let $a$ and $b$ be involutions of some group. What can the order of $ab$ be?
 
 (a) Compute $|ab|$ for all pairs of involutions in $S_3$ and in the symmetries of a square.
@@ -929,7 +931,7 @@ Steps (1), (2), (3) and (5) are correct, so what the argument proves is that $|a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.20 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.order-of-power.20 form=explore marking=judged level=3 check=attacked -->
 **Exercise 20.** Let $g$ have finite order $n$ and let $k$ be an integer. For which powers $x$ of $g$ does the equation $y^k = x$ have a solution $y$ among the powers of $g$, and how many solutions does it have? Work out $n = 12$, $k = 8$ first, then state and prove the general answer.
 
 <details>
@@ -941,7 +943,7 @@ Steps (1), (2), (3) and (5) are correct, so what the argument proves is that $|a
 
 *Proof.* The $k$-th powers of the powers of $g$ are the $g^{jk} = (g^k)^j$, which make up $\langle g^k \rangle$; this equals $\langle g^d \rangle$ and has $n/d$ elements by [[grp.foundations.powers-of-a-power]]. Now fix $x = y_0^k$ with $y_0$ a power of $g$. Powers of $g$ commute, so for a power $y$ of $g$, $(y y_0^{-1})^k = y^k y_0^{-k}$ ([[grp.foundations.commuting-powers]]), and $y^k = x$ exactly when $(y y_0^{-1})^k = e$, that is, when $y y_0^{-1}$ is one of the $d$ powers $z$ of $g$ with $z^k = e$ ([[grp.foundations.roots-of-identity-among-powers]]). So the solutions are the $d$ elements $z y_0$, which are different by cancellation. $\blacksquare$
 
-As a check, $(n/d) \cdot d = n$: every power of $g$ is a solution for exactly one $x$. Two cases stand out. If $\gcd(n, k) = 1$, every power of $g$ has exactly one $k$-th root among the powers of $g$. If $k$ divides $n$, exactly $n/k$ powers of $g$ are $k$-th powers, each with $k$ roots; for $k = 2$ and $n$ even, half the powers of $g$ are squares. A reader might go on to compare with the whole group: in [[grp.zoo.v4]] the only square is $e$, with four square roots.
+As a check, $(n/d) \cdot d = n$: every power of $g$ is a solution for exactly one $x$. Two cases stand out. If $\gcd(n, k) = 1$, every power of $g$ has exactly one $k$-th root among the powers of $g$. If $k \ge 1$ divides $n$, exactly $n/k$ powers of $g$ are $k$-th powers, each with $k$ roots; for $k = 2$ and $n$ even, half the powers of $g$ are squares. A reader might go on to compare with the whole group: in [[grp.zoo.v4]] the only square is $e$, with four square roots.
 
 **Techniques.** [[tech.fibres-are-cosets]], in the step that all solutions are $z y_0$.
 
@@ -993,6 +995,21 @@ The theorems here all rest on the formula for $|g^k|$ ([[grp.foundations.order-o
 
 ## Check record
 
-Written on 5 December 2026. Not yet attacked: no second agent has re-derived any proof or solution, and no unit is marked `attacked`.
+**State.** Written on 5 December 2026 and attacked once, on 5 December 2026, by a second agent given only the lesson file. *Round 1* read the whole lesson, front matter included. It re-derived the rules (E), (S) and (C), every proof (both proofs of the powers of a power, both proofs of the solutions of $x^m = e$, the proof for infinite order, both proofs that $|g|$ divides $|G|$, and the proof that a unique involution is central) and the solutions of all twenty exercises, checked the edge cases $k = 0$, $m = 0$, negative exponents, $u = 0$ or $v = 0$ in Exercise 18, $d = 1$ in Exercise 9 and $k = 0$ in Exercise 20, and recomputed every concrete claim in Python (all agreed: every number, list, table entry, permutation product, matrix product and witness). It found no false claim and raised eleven objections, about warrants, well-posedness and wording: three gaps in units and one in the front matter, two unclear passages and five nits. Ten were resolved by a fix to the text; one (objection 7) was answered without changing the unit, though the description of the cited result in the introduction and in `assumes` was made complete. None is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. The units changed in this fix have not been re-attacked: [[grp.foundations.unique-involution-central]] (the remark after the statement), [[grp.foundations.false-order-of-power-is-quotient]] (one sentence of "Where the argument fails"), and Exercises 4 (part (c) and its solution), 8 (the statement and part (d)), 9 (part (b) and its solution), 16 (parts (d) and (e)), 17 (parts (c) and (e)) and 20 (one sentence); also the front matter (`assumes`: a new entry for [[grp.foundations.finite-group-is-torsion]] and four reasons reworded) and the introduction (the description of [[grp.foundations.distinct-powers]]).
 
-**Script.** `checks/order_of_power.py` asserts the concrete claims of the pair (the powers of $2$ modulo $13$, every order in both rows of the table, and the equal sets of powers quoted); of the examples on an element of order $100$, translation by $8$ modulo $12$ (with the cycles of the $8$-th power of a $12$-cycle) and the cycles of left multiplication in $S_3$; of the witnesses to the false statements (the residues modulo $4$, $3$ and $5$; the involutions of $V_4$; the products in $S_3$; the matrices $A$, $C$ and $AC$ with the shear's powers for $-50 \le m \le 50$, and the reflections of the line at sample points; the orders in $S_3$, $V_4$ and $Q_8$; the monoid $\lbrace 0, 1 \rbrace$; the half turn and reflections of the square; the solution counts of $x^2 = e$ in $V_4$ and $S_3$); and the answers to Exercises 1, 2, 3, 4, 6, 7, 8 (the roots of unity represented by residues modulo $n$, together with a floating-point check of the orders in (a)–(c)), 14, 15, 16 and 17. It also tests, as instances only, which do not earn the mark `script`: Exercise 10 (the witness of part (c) in the symmetries of a square, and part (b) for every pair of elements of $S_4$ with $a$ of order $3$ or $4$ and every $k$ coprime to $|a|$), Exercise 11 (parts (c) and (d), and part (a) for $n \le 60$), the statement in the comparison of the proofs of [[grp.foundations.order-divides-group-order]] that in $S_3$ the product of all six elements depends on their order; [[grp.foundations.powers-of-a-power]], [[grp.foundations.roots-of-identity-among-powers]] and the formula of Exercise 9 in the residues modulo $n$ for every $n \le 40$; the characterisations "$n = 1$ or prime" in [[grp.foundations.false-order-of-power-is-quotient]] and "$n \in \lbrace 1, 2, 3, 4, 6 \rbrace$" in [[grp.foundations.false-same-order-same-power]] for $n \le 60$; [[grp.foundations.order-divides-group-order]] in $S_4$, $Q_8$ and the units modulo $n$ for $n \le 40$; the splitting of Exercise 18 for every coprime $m, n$ with $mn \le 60$; the constructions of Exercise 19 for $3 \le n \le 30$; and the answer of Exercise 20 for $n \le 30$. The general proofs, the theorems and the exercises marked `none` are checked by no script.
+
+**Script.** `checks/order_of_power.py` asserts the concrete claims of the pair (the powers of $2$ modulo $13$, every order in both rows of the table, and the equal sets of powers quoted); of the examples on an element of order $100$, translation by $8$ modulo $12$ (with the cycles of the $8$-th power of a $12$-cycle) and the cycles of left multiplication in $S_3$; of the witnesses to the false statements (the residues modulo $4$, $3$ and $5$; the involutions of $V_4$; the products in $S_3$; the matrices $A$, $C$ and $AC$ with the shear's powers for $-50 \le m \le 50$, and the reflections of the line at sample points; the orders in $S_3$, $V_4$ and $Q_8$; the monoid $\lbrace 0, 1 \rbrace$; the half turn and reflections of the square; the solution counts of $x^2 = e$ in $V_4$ and $S_3$); and the answers to Exercises 1, 2, 3, 4, 6, 7, 8 (the roots of unity represented by residues modulo $n$, together with a floating-point check of the orders in (a)–(c)), 14, 15, 16 and 17. It also tests, as instances only, which do not earn the mark `script`: Exercise 10 (the witness of part (c) in the symmetries of a square, and part (b) for every pair of elements of $S_4$ with $a$ of order $3$ or $4$ and every $k$ coprime to $|a|$), Exercise 11 (parts (c) and (d), and part (a) for $n \le 60$), the statement in the comparison of the proofs of [[grp.foundations.order-divides-group-order]] that in $S_3$ the product of all six elements depends on their order; [[grp.foundations.powers-of-a-power]], [[grp.foundations.roots-of-identity-among-powers]] and the formula of Exercise 9 in the residues modulo $n$ for every $n \le 40$; the characterisations "$n = 1$ or prime" in [[grp.foundations.false-order-of-power-is-quotient]] and "$n \in \lbrace 1, 2, 3, 4, 6 \rbrace$" in [[grp.foundations.false-same-order-same-power]] for $n \le 60$; [[grp.foundations.order-divides-group-order]] in $S_4$, $Q_8$ and the units modulo $n$ for $n \le 40$; the splitting of Exercise 18 for every coprime $m, n$ with $mn \le 60$; the constructions of Exercise 19 for $3 \le n \le 30$; and the answer of Exercise 20 for $n \le 30$. It also asserts, under the unit [[grp.foundations.false-order-of-power-is-quotient]], that "$n \mid km$ and $n \nmid k$ imply $n \mid m$" holds for all $k$ and $m$ exactly when $n = 1$ or $n$ is prime, for $n \le 60$, and, among the instances of Exercise 9, that for $d$ not dividing $n$ the count is $0$ while some $r$ with $0 \le r \le d - 1$ is coprime to $d$. The general proofs, the theorems and the exercises not marked `script` are checked by no script.
+
+**Objections from the first attack.**
+
+1. `grp.foundations.unique-involution-central`, gap. The remark after the statement justified $|c^{-1}| = |c|$ by [[grp.foundations.order-of-conjugate]], but $c^{-1}$ is not in general a conjugate of $c$; and it treated only order $d \ge 3$, leaving out infinite order. Fixed: the remark now covers "order $d \ge 3$, or infinite order", and justifies $|c^{-1}| = |c|$ by [[grp.foundations.order-of-power]] with $k = -1$ ($n/\gcd(n, -1) = n$ for finite order, part 2 for infinite order); the `assumes` reasons for both results were updated.
+2. `x.grp.foundations.order-of-power.16`, gap. The solution of (e) used the same wrong warrant for $|c^{-1}| = 3$. Fixed: it now cites [[grp.foundations.order-of-power]] with $k = -1$, $3/\gcd(3, -1) = 3$; the `assumes` reason for [[grp.foundations.order-of-conjugate]] now names only Exercise 16(c).
+3. `x.grp.foundations.order-of-power.17`, gap. Part (c) borrowed the faulty warrant of Exercise 16(e); part (e) attributed "a group of odd order has no involution" to [[grp.foundations.even-order-has-involution]], which the `assumes` reason described as giving only the odd count for even order. Fixed: (c) now cites [[grp.foundations.order-of-power]] with $k = -1$. In (e) the odd case is now derived from this lesson's [[grp.foundations.order-divides-group-order]] (an involution has order $2$, which would divide an odd $|G|$), and the even case cites part 3 of [[grp.foundations.even-order-has-involution]]. The cited result does state both facts (its parts 2 and 3, in [[lesson.grp.foundations.order-of-element]]), so the old warrant was sound; what was wrong was the `assumes` reason, which now names both parts.
+4. `lesson.grp.foundations.order-of-power` (front matter `assumes`), gap. Proof A of [[grp.foundations.order-divides-group-order]], Exercise 12(b) and the false statement on products of elements of finite order use [[grp.foundations.finite-group-is-torsion]], which was not in `assumes`. Fixed: added, with that reason.
+5. `x.grp.foundations.order-of-power.04`, unclear. The verdict "False" for (c), "if $|g^2| = |g|$ then $|g|$ is odd", rested on reading "infinity is not odd" as making the conclusion false; a reader who takes "odd" to presuppose finite order would say "True". Fixed: (c) now reads "then $|g|$ is finite and odd" (still False, with the integers as witness), and the solution states as a remark that the version with $|g|$ assumed finite is true.
+6. `x.grp.foundations.order-of-power.16`, unclear. In (d), "only the cyclic rearrangements of $abc$ are conjugate to it" read as a universal claim, which is false for particular elements (in an abelian group every rearrangement equals $abc$). Fixed: the remark now says that only the cyclic rearrangements are conjugate to $abc$ for every choice of $a, b, c$, and that for particular elements another rearrangement can be.
+7. `grp.foundations.order-divides-group-order.proof-cycles-of-translation`, nit. The step "$g^i = g^j$ if and only if $n$ divides $i - j$" was credited to [[grp.foundations.distinct-powers]], which as this lesson described it says only that $e, g, \dots, g^{n-1}$ are $n$ different elements; Exercise 13, step (1), repeats the step. Answered: part 1 of [[grp.foundations.distinct-powers]], as stated in [[lesson.grp.foundations.order-of-element]], is exactly the equivalence "$g^i = g^j$ if and only if $n \mid i - j$", so the citation is right and the proof and Exercise 13 stand. The fault was in this lesson's description of the result; the introduction and the `assumes` reason now state the equivalence.
+8. `x.grp.foundations.order-of-power.09`, nit. The set-up fixed $d$ as a divisor of $n$ and then (b) asked about a $d$ that does not divide $n$; the answer never said that the equality fails. Fixed: (b) now asks, for a positive integer $d$ that does not divide $n$, for the count and whether the equality still holds; the answer is $0$, so the equality fails, since some $r$ with $0 \le r \le d - 1$ is coprime to $d$. The script asserts this for $n \le 40$ among the instances.
+9. `x.grp.foundations.order-of-power.20`, nit. "If $k$ divides $n$, exactly $n/k$ powers of $g$ are $k$-th powers, each with $k$ roots" is meaningless for negative $k$. Fixed: "If $k \ge 1$ divides $n$".
+10. `x.grp.foundations.order-of-power.08`, nit. The solution of (d) used that a polynomial of degree $18$ has at most $18$ complex roots, which the statement did not allow. Fixed: the statement now allows that a non-zero polynomial of degree $N$ has at most $N$ complex roots, and the solution says it uses that fact.
+11. `grp.foundations.false-order-of-power-is-quotient`, nit. "'$n \mid km$ and $n \nmid k$ imply $n \mid m$' holds for every $k$ exactly when $n$ is prime" is false for $n = 1$, where it holds vacuously. Fixed: "for all integers $k$ and $m$ exactly when $n = 1$ or $n$ is prime", with the reason for $n = 1$; the script now asserts this for $n \le 60$.

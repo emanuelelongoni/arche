@@ -321,6 +321,19 @@ iK = cosK.index(K)
 stab = {psi[g] for g in range(360) if psi[g][iK] == iK}
 assert stab == {psi[k] for k in K} and len(stab) == 60
 done("grp.sylow.simple-of-order-60", "(both proofs, instances in A_5 and A_6)")
+# the comparison after Proof B: neither hypothesis of the general principle can be dropped
+# C_2 is simple and {e} has index 2, but A_2 is trivial
+C2 = cyclic(2)
+assert C2.simple() and C2.n // 1 == 2 and factorial(2) // 2 == 1
+# A_4 is not simple, has no subgroup of order 6 (so none of index 2), V_4 is normal of index 3,
+# and |A_4| = 12 > 3 = |A_3|, so A_4 does not embed in A_3
+A4w = perm_group([perm([[0, 1, 2]], 4), perm([[0, 1], [2, 3]], 4)], "A4")
+assert A4w.n == 12 and not A4w.simple()
+assert all(len(A4w.gen([x, y])) != 6 for x in range(12) for y in range(12))
+V4w = frozenset(x for x in range(12) if A4w.ord[x] in (1, 2))
+assert len(V4w) == 4 and A4w.gen(list(V4w)) == V4w and A4w.is_normal(V4w) and 12 // 4 == 3
+assert factorial(3) // 2 == 3 < 12
+done("grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups", "(the witnesses C_2 and A_4 of the comparison)")
 
 # --- grp.sylow.simple-168-first-facts -------------------------------------------------
 assert 168 == 2 ** 3 * 3 * 7
@@ -587,6 +600,8 @@ assert all(A6.normaliser(Hs) == Hs for Hs in sub60)
 H6 = [frozenset(g for g in range(360) if A6.els[g][i] == i) for i in range(6)]
 assert all(len(Hi) == 60 for Hi in H6) and set(H6) == fixers[0]
 assert all(any(A6.els[x][i] != i for x in K) for i in range(6))  # K moves every point
+assert {A6.els[x][0] for x in K} == set(range(6))  # K is transitive
+assert all(len([x for x in K if A6.els[x][i] == i]) == 10 for i in range(6))  # stabilisers K_i of order 10
 for Hs in sub60:
     sub = Group([A6.els[h] for h in sorted(Hs)], mul, "J")
     assert sub.census() == A5.census() and sub.simple()

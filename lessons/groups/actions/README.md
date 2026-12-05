@@ -23,7 +23,14 @@ Status: in progress
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 02 orbit-stabiliser | 16 | see its Check record | 0 | none |
+| 01 actions | 15 | 14 | 0 | none |
+| 02 orbit-stabiliser | 16 | 27 | 0 | none |
+| 03 transitive-and-regular | 17 | 13 | 0 | none |
+| 04 actions-on-cosets | 19 | not yet attacked | – | none |
+| 05 n-factorial | 18 | 15 (two rounds) | 0 | none |
+| 06 class-equation | 16 | 10 | 0 | none |
+| 07 subgroups-and-subsets | 16 | 23 (two rounds) | 0 | none |
+| 08 fixed-point-congruence | 16 | 13 (round 1; round 2 under way) | 0 | none |
 
 ## Departures and decisions
 

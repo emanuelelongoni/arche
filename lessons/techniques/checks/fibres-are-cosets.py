@@ -294,6 +294,9 @@ assert {pmul(a, pinv(b)) for a in H for b in Kg} == HK
 stab = [(a, b) for a in H for b in Kg if pmul(pmul(a, ident(4)), pinv(b)) == ident(4)]
 assert stab == [(ident(4), ident(4))]
 assert len(generated([perm(4, (1, 2, 3)), perm(4, (1, 2, 4))], pmul, ident(4))) == 12
+# H \cap K is not K: (1 2 4) lies in K and moves 4, while every element of H fixes 4
+assert perm(4, (1, 2, 4)) in Kg and perm(4, (1, 2, 4))[3] != 3
+assert all(a[3] == 3 for a in H)
 done("tech.fibres-are-cosets.eg-a-product-set-in-a4")
 
 # eg-commutators-with-a-fixed-element
@@ -420,6 +423,28 @@ def pw(x, k):
 bij = {pw(c5, k): pw(c5b, k) for k in range(1, 5)}
 assert set(bij) == gens5 and len(set(bij.values())) == 4
 assert set(bij.values()) == {q for q in generated([c5b], pmul, ident(5)) if order(q) == 5}
+# the general claim: the exponents j - i with 1 <= i, j <= p - 1 cover every residue mod p
+# exactly when p >= 3; for p = 2 they give only 0
+for p in (2, 3, 5, 7, 11, 13):
+    diffs = {(j - i) % p for i in range(1, p) for j in range(1, p)}
+    assert len(diffs) == (1 if p == 2 else p)
+# and in groups: the piece <x> minus e of an element x of prime order p, for p = 2, 3, 5, 7 in S_7
+for cyc, p in (((1, 2), 2), ((1, 2, 3), 3), ((1, 2, 3, 4, 5), 5), ((1, 2, 3, 4, 5, 6, 7), 7)):
+    xx = perm(7, cyc)
+    Cx = generated([xx], pmul, ident(7))
+    assert len(Cx) == p
+    Xp = Cx - {ident(7)}
+    LL = {pmul(pinv(a), b) for a in Xp for b in Xp}
+    RR = {pmul(a, pinv(b)) for a in Xp for b in Xp}
+    if p == 2:
+        assert Xp == {xx} and LL == RR == {ident(7)}  # a coset of {e}
+    else:
+        assert LL == RR == Cx and len(LL) == p != len(Xp)
+# for p = 3, directly: the piece of <(1 2 3)> is no left or right coset of a subgroup of order 2 of S_4
+S4all = sym(4)
+X3 = {perm(4, (1, 2, 3)), perm(4, (1, 3, 2))}
+subs2 = {frozenset({ident(4), t}) for t in S4all if order(t) == 2}
+assert all(left_coset(x, L, pmul) != X3 and right_coset(L, x, pmul) != X3 for L in subs2 for x in X3)
 # tetrahedron: rotation group A_4 on vertices; 3 elements carry vertex 1 to vertex 2
 assert {p for p in A4 if p[0] == 1} == {perm(4, (1, 2), (3, 4)), perm(4, (1, 2, 3)), perm(4, (1, 2, 4))}
 assert len([p for p in A4 if p[0] == 0]) == 3
@@ -473,6 +498,20 @@ assert all(det(scal(2, 3, A), 3) == det(A, 3) for A in G3)
 # A -> -A maps GL_2(F_3) into itself, is its own inverse, and swaps traces 1 and 2
 assert all(scal(2, 3, A) in set(G3) and scal(2, 3, scal(2, 3, A)) == A for A in G3)
 assert all((scal(2, 3, A)[0] + scal(2, 3, A)[3]) % 3 == (-(A[0] + A[3])) % 3 for A in G3)
+# the trace of a product is not determined by the traces of the factors
+I3 = (1, 0, 0, 1)
+Aw, Bw = (1, 1, 0, 1), (1, 0, 1, 1)
+assert all(M in set(G3) for M in (I3, Aw, Bw))
+assert (I3[0] + I3[3]) % 3 == 2 and (Aw[0] + Aw[3]) % 3 == 2 and (Bw[0] + Bw[3]) % 3 == 2
+assert mmul(I3, I3, 3) == I3
+assert mmul(Aw, Bw, 3) == (2, 1, 1, 1) and (2 + 1) % 3 == 0
+# over F_3, every pair of factor traces occurs with all three product traces
+seen_tr = {}
+for A in G3:
+    for B in G3:
+        P = mmul(A, B, 3)
+        seen_tr.setdefault(((A[0] + A[3]) % 3, (B[0] + B[3]) % 3), set()).add((P[0] + P[3]) % 3)
+assert len(seen_tr) == 9 and all(v == {0, 1, 2} for v in seen_tr.values())
 done("x.tech.fibres-are-cosets.04")
 
 # 05: squaring injective implies odd order (checked on small groups of each kind)

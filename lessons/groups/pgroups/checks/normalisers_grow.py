@@ -6,6 +6,7 @@ elements with an explicit multiplication. Permutations are tuples of images of 0
 and they compose right to left as in the lesson: (s t)(i) = s(t(i)). Points are numbered
 from 0 here and from 1 in the lesson.
 """
+import cmath
 from itertools import product
 
 
@@ -478,8 +479,58 @@ assert len(H0) == 2 and len(N0) == 8 and N0 == frozenset((g, c) for g in K4 for 
 assert not D4xC2.is_normal(H0)
 done("grp.pgroups.false-normaliser-grows-by-p")
 
-# grp.pgroups.false-normalisers-grow-in-infinite-p-groups: the infinite dihedral 2-group is the union of the
-# dihedral groups D_(2^M), r standing for a generator of mu_M. Inside each, for k < M, the elements normalising
+# grp.pgroups.false-normalisers-grow-in-infinite-p-groups: the locally dihedral 2-group D_(2^infinity), the maps
+# z -> w z and z -> w conj(z) of the complex plane for w a 2-power root of unity. For w in mu_M, M <= 6, build these
+# maps, compose them as maps (evaluated at 1 and i, which determine the map), and check the rules of the lesson:
+# s w = w^-1 s, w (w' s) = (w w') s, (w s) w' = (w w'^-1) s, (w s)(w' s) = w w'^-1, all 2^(M+1) maps distinct,
+# s^2 = e, s w s^-1 = w^-1, and N(H_k) = H_(k+1) in this model too.
+
+
+def maps_model(M):
+    n = 2 ** M
+    roots = [cmath.exp(2j * cmath.pi * a / n) for a in range(n)]
+
+    def ev(x, z):
+        a, f = x
+        return roots[a] * (z.conjugate() if f else z)
+
+    def name(v1, vi):  # the element whose values at 1 and at i are v1 and vi
+        hits = [(a, f) for a in range(n) for f in (0, 1)
+                if abs(ev((a, f), 1) - v1) < 1e-9 and abs(ev((a, f), 1j) - vi) < 1e-9]
+        assert len(hits) == 1
+        return hits[0]
+
+    def mul(x, y):  # x after y, as maps
+        return name(ev(x, ev(y, 1)), ev(x, ev(y, 1j)))
+
+    els = [(a, f) for a in range(n) for f in (0, 1)]
+    assert len({(round(ev(x, 1).real, 9), round(ev(x, 1).imag, 9), round(ev(x, 1j).real, 9),
+                 round(ev(x, 1j).imag, 9)) for x in els}) == 2 * n  # all maps distinct
+    return Group(els, mul, f"maps D_(2^{M})"), n
+
+
+for M in range(1, 7):
+    G, n = maps_model(M)
+    s_ = (0, 1)
+    rot = [(a, 0) for a in range(n)]
+    for (a, _) in rot:
+        w, wi = (a, 0), (-a % n, 0)
+        assert G.m(s_, w) == G.m(wi, s_) and G.conj(s_, w) == wi
+        for (b, _) in rot:
+            assert G.m(w, (b, 1)) == ((a + b) % n, 1)
+            assert G.m((a, 1), (b, 0)) == ((a - b) % n, 1)
+            assert G.m((a, 1), (b, 1)) == ((a - b) % n, 0)
+    assert G.m(s_, s_) == G.e == (0, 0)
+
+    def Hk_maps(k):
+        return frozenset((a, f) for a in range(0, n, 2 ** (M - k)) for f in (0, 1))
+    for k in range(M):
+        assert len(Hk_maps(k)) == 2 ** (k + 1) and G.normaliser(Hk_maps(k)) == Hk_maps(k + 1)
+instances("grp.pgroups.false-normalisers-grow-in-infinite-p-groups",
+          "(the maps z -> w z, w conj(z) for w in mu_M, 1 <= M <= 6: a group with the stated composition rules, "
+          "2^(M+1) distinct maps, N(H_k) = H_(k+1))")
+
+# Inside the locally dihedral 2-group, the dihedral groups D_(2^M), r standing for a generator of mu_M. Inside each, for k < M, the elements normalising
 # H_k = mu_k u mu_k s are exactly H_(k+1); and eta^2 omega s is the conjugate of omega s by a rotation eta.
 for M in range(2, 7):
     G, rr, ss = dihedral(2 ** M)
@@ -495,7 +546,7 @@ for M in range(2, 7):
     for k in range(M):
         assert len(Hk(k)) == 2 ** (k + 1) and G.normaliser(Hk(k)) == Hk(k + 1)
 instances("grp.pgroups.false-normalisers-grow-in-infinite-p-groups",
-          "(the finite dihedral groups D_(2^M), 2 <= M <= 6, inside the infinite dihedral 2-group: N(H_k) = H_(k+1))")
+          "(the finite dihedral groups D_(2^M), 2 <= M <= 6, inside the locally dihedral 2-group: N(H_k) = H_(k+1))")
 
 
 # --- exercises --------------------------------------------------------------------------------

@@ -178,14 +178,14 @@ H, Kc = frozenset([0, 3]), frozenset([0, 2, 4])
 prods = [C6.mul(h, k) for h in [0, 3] for k in [0, 2, 4]]
 assert prods == [0, 2, 4, 3, 5, 1]
 assert sorted(prods) == list(range(6)) and H & Kc == {0} and is_iso_by_mult(C6, H, Kc)
-H, Kc = frozenset([e3, t12]), A3
-prods = [S3.mul(h, k) for h in [e3, t12] for k in [e3, c123, c132]]
-assert prods == [e3, c123, c132, t12, t23, t13]
-assert S3.mul(t12, c123) == t23 and S3.mul(t12, c132) == t13 and S3.mul(c123, t12) == t13
+H, Kc = A3, frozenset([e3, t12])          # Case 2: H = A_3 normal, K = <(1 2)> not normal
+prods = [S3.mul(h, k) for h in [e3, c123, c132] for k in [e3, t12]]
+assert prods == [e3, t12, c123, t13, c132, t23]
+assert S3.mul(c123, t12) == t13 and S3.mul(c132, t12) == t23 and S3.mul(t12, c123) == t23
 assert H & Kc == {e3} and S3.prod(H, Kc) == frozenset(S3.elements)
 assert not is_iso_by_mult(S3, H, Kc)
-assert S3.normal(Kc) and not S3.normal(H)
-assert S3.mul(S3.mul(c123, t12), S3.inv[c123]) == t23
+assert S3.normal(H) and not S3.normal(Kc)
+assert S3.mul(S3.mul(c123, t12), S3.inv[c123]) == t23 and t23 not in Kc
 assert not S3.abelian()
 done("grp.products.pair-c6-and-s3")
 
@@ -221,6 +221,20 @@ assert Kd == frozenset([D6.e, rp(2), rp(4), s, D6.mul(rp(2), s), D6.mul(rp(4), s
 assert D6.mul(s, rp(2)) == D6.mul(rp(4), s) != D6.mul(rp(2), s)
 assert D6.internal_direct(Hd, Kd)
 assert D6.mul(D6.mul(s, rp(3)), D6.inv[s]) == rp(3)
+# nothing else is central: s r^i s^-1 = r^-i != r^i for i != 0, 3, and r (r^i s) r^-1 = r^(i+2) s
+for i in range(6):
+    assert D6.mul(D6.mul(s, rp(i)), D6.inv[s]) == rp(-i)
+    assert (rp(-i) == rp(i)) == (i in (0, 3))
+    assert D6.mul(D6.mul(r, D6.mul(rp(i), s)), D6.inv[r]) == D6.mul(rp(i + 2), s) != D6.mul(rp(i), s)
+assert D6.mul(s, D6.inv[r]) == D6.mul(r, s)
+# K = <r^2, s> is D_3: rho = r^2 of order 3, s of order 2, s rho s^-1 = rho^-1, |K| = 6
+rho = rp(2)
+assert D6.order(rho) == 3 and D6.order(s) == 2 and D6.mul(D6.mul(s, rho), D6.inv[s]) == D6.inv[rho]
+# and an explicit copy of S_3: s here fixes vertex 0 (axis through vertices), so K permutes {0, 2, 4}
+# faithfully; the other copy <r^2, rs> is the one preserving each triangle when s has no fixed vertex
+assert s[0] == 0
+restr = {x: tuple(x[v] for v in (0, 2, 4)) for x in Kd}
+assert all(set(t) == {0, 2, 4} for t in restr.values()) and len(set(restr.values())) == 6
 D4, r4, s4 = dihedral(4)
 r4p = lambda k: power(D4, r4, k)
 subs4 = D4.subgroups()
@@ -229,6 +243,7 @@ assert sorted(order4, key=sorted) == sorted([D4.closure([r4]), frozenset([D4.e, 
                                              frozenset([D4.e, r4p(2), D4.mul(r4, s4), D4.mul(r4p(3), s4)])], key=sorted)
 assert all(r4p(2) in S for S in order4)
 assert D4.centre() == frozenset([D4.e, r4p(2)])
+assert D4.mul(D4.mul(s4, r4), D4.inv[s4]) == r4p(3) != r4 and D4.mul(D4.mul(s4, r4p(3)), D4.inv[s4]) == r4
 assert [S for S in subs4 if len(S) == 2 and D4.normal(S)] == [D4.centre()]
 assert D4.mul(D4.mul(r4, s4), D4.inv[r4]) == D4.mul(r4p(2), s4)
 for i in range(4):
@@ -360,6 +375,12 @@ assert len(Hb) == 6 and len(Kb) == 4 and Hb & Kb == {0, 6}
 K1c = D6.closure([rp(2), D6.mul(r, s)])
 assert K1c == frozenset([D6.e, rp(2), rp(4), D6.mul(r, s), D6.mul(rp(3), s), D6.mul(rp(5), s)])
 assert D6.mul(D6.mul(r, s), D6.mul(r, s)) == D6.e and rp(3) not in K1c
+six = [rp(0), rp(2), rp(4), D6.mul(rp(1), s), D6.mul(rp(3), s), D6.mul(rp(5), s)]
+assert all(D6.mul(x, y) in six for x in six for y in six)          # the six elements are closed
+for a_ in (1, 3, 5):
+    for b_ in (1, 3, 5):
+        assert D6.mul(D6.mul(rp(a_), s), D6.mul(rp(b_), s)) == rp(a_ - b_)
+assert rp(3) in D6.centre()
 assert D6.internal_direct(Hd, K1c)
 Ts4 = frozenset([D4.e, s4])
 assert not D4.normal(Ts4) and not D4.internal_direct(D4.closure([r4]), Ts4)
@@ -522,4 +543,41 @@ for n_ in range(1, 121):
     assert splits == predicted_split(n_), n_
     small_cases[n_] = splits
 assert [n_ for n_ in range(1, 121) if not small_cases[n_]] == [1, 2, 3, 4, 5, 6, 10, 17, 34]
+# Step 2, first case: U(2^k) = {1, -1} x {x = 1 mod 4}, both proper, for 3 <= k <= 10; and K = <5>.
+for k in range(3, 11):
+    U = units(2 ** k)
+    Hu = frozenset([1, 2 ** k - 1])
+    Ku = frozenset(x for x in U.elements if x % 4 == 1)
+    assert len(Hu) == 2 and len(Ku) == 2 ** (k - 2) and U.internal_direct(Hu, Ku)
+    assert U.closure([5]) == Ku
+# Step 2, second case: the choice of m_1, m_2 works for every n <= 120 off the cyclic list.
+def cyclic_list(n_):
+    if n_ in (1, 2, 4):
+        return True
+    m_ = n_ // 2 if n_ % 2 == 0 else n_
+    if m_ % 2 == 0 or m_ == 1:
+        return False
+    p_ = next(d for d in range(3, m_ + 1) if m_ % d == 0)
+    while m_ % p_ == 0:
+        m_ //= p_
+    return m_ == 1
+for n_ in range(1, 121):
+    odd = n_
+    while odd % 2 == 0:
+        odd //= 2
+    if cyclic_list(n_) or odd == 1:
+        continue
+    p_ = next(d for d in range(3, odd + 1) if odd % d == 0)
+    m1 = 1
+    while n_ % (m1 * p_) == 0:
+        m1 *= p_
+    if odd == m1:                       # one odd prime: n = 2^a p^b with a >= 2
+        m1 = n_ // odd
+        assert m1 >= 4
+    m2 = n_ // m1
+    assert gcd(m1, m2) == 1 and m1 >= 3 and m2 >= 3
+    U, U1, U2 = units(n_), units(m1), units(m2)
+    assert sorted((x % m1, x % m2) for x in U.elements) == sorted(product(U1.elements, U2.elements))
+# Step 3: phi(n) for n on the cyclic list has two prime factors exactly off the exceptions.
+assert [n_ for n_ in range(1, 121) if cyclic_list(n_) and not predicted_split(n_)] == [1, 2, 3, 4, 5, 6, 10, 17, 34]
 print("ok instance checks (Exercises 9, 13, 14, 17, 19, 20)")

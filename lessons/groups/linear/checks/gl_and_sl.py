@@ -110,10 +110,18 @@ assert mul(u, l, 2) == r and mul(l, u, 2) == r2 and r != r2
 assert mul(mul(u, l, 2), inv(mul(l, u, 2), 2, GL2_2), 2) == r2
 A, A1 = Matrix([[1, 1], [0, 2]]), Matrix([[3, 0], [0, 1]])
 assert A * A1 == Matrix([[3, 1], [0, 2]]) and A1 * A == Matrix([[3, 3], [0, 2]])
-assert A.inv() == Matrix([[1, Rational(-1, 2)], [0, Rational(1, 2)]])
+assert (A1 * A).inv() == Matrix([[Rational(1, 3), Rational(-1, 2)], [0, Rational(1, 2)]])
+assert (A1 * A) * Matrix([[Rational(1, 3), Rational(-1, 2)], [0, Rational(1, 2)]]) == eye(2)
+# conjugation invariants: YX = X^-1 (XY) X; traces and orders of the two products
+X_, Y_ = Matrix(2, 2, symbols("xa0:4")), Matrix(2, 2, symbols("ya0:4"))
+assert simplify(X_.inv() * (X_ * Y_) * X_ - Y_ * X_) == zeros(2)
+assert (r[0][0] + r[1][1]) % 2 == (r2[0][0] + r2[1][1]) % 2 == 1
+assert (A * A1).trace() == (A1 * A).trace() == 5
+assert E(1, 2, 1, 2).trace() == E(2, 1, 1, 2).trace() == 2 and (E(1, 2, 1, 2) * E(2, 1, 1, 2)).trace() == 3
 assert (A * A1).det() == (A1 * A).det() == 6
 assert [(A * A1)[i, i] for i in range(2)] == [(A1 * A)[i, i] for i in range(2)] == [3, 2]
 assert A * A1 * (A1 * A).inv() == Matrix([[1, -1], [0, 1]])
+assert order(r, 2) == order(r2, 2) == 3
 done("grp.linear.pair-two-small-matrix-groups")
 
 # --- grp.linear.gl-non-abelian.proof-two-transvections --------------------------------
@@ -125,10 +133,16 @@ for n in range(2, 7):
     assert y * x == eye(n) + (x - eye(n)) + (y - eye(n)) + e22
     for p in (2, 3, 5):
         assert mul(E(1, 2, 1, n, p), E(2, 1, 1, n, p), p) != mul(E(2, 1, 1, n, p), E(1, 2, 1, n, p), p)
+# the remark: GL_2(F_2) has three elements of order 2; with I they are 4 elements, and 4 does not divide 6
+inv2 = [m for m in GL2_2 if order(m, 2) == 2]
+assert len(inv2) == 3 and 6 % (len(inv2) + 1) != 0
 done("grp.linear.gl-non-abelian.proof-two-transvections", "(n = 2..6 over Z, F_2, F_3, F_5)")
 
 # --- grp.linear.eg-gl2-f2 ------------------------------------------------------------
 assert [order(m, 2) for m in six] == [1, 2, 2, 2, 3, 3]
+assert len(list(product(range(2), repeat=4))) == 16
+assert sorted(m for m in (tuple(tuple(e[i * 2:(i + 1) * 2]) for i in range(2)) for e in product(range(2), repeat=4))
+              if (m[0][0] * m[1][1] - m[0][1] * m[1][0]) % 2 == 1) == sorted(six)
 assert mul(r, r, 2) == r2 and mul(mul(u, l, 2), u, 2) == s
 SL2_2 = [m for m in GL2_2 if det(m, 2) == 1]
 assert SL2_2 == GL2_2
@@ -140,6 +154,8 @@ a, b, d, a1, b1, d1, x, c = symbols("a b d a1 b1 d1 x c", nonzero=True)
 g, g1 = Matrix([[a, b], [0, d]]), Matrix([[a1, b1], [0, d1]])
 assert g * g1 == Matrix([[a * a1, a * b1 + b * d1], [0, d * d1]])
 assert simplify(g.inv() - Matrix([[1 / a, -b / (a * d)], [0, 1 / d]])) == zeros(2)
+assert (g1 * g)[0, 1] == a1 * b + b1 * d
+assert g.subs({a: 1, b: 1, d: 2}) == Matrix([[1, 1], [0, 2]]) and g1.subs({a1: 3, b1: 0, d1: 1}) == Matrix([[3, 0], [0, 1]])
 done("grp.linear.eg-real-upper-triangular-2x2")
 
 # --- grp.linear.eg-integer-matrices ---------------------------------------------------
@@ -148,6 +164,10 @@ assert Matrix([[2, 1], [1, 1]]).inv() == Matrix([[1, -1], [-1, 2]]) and Matrix([
 p11, p12, p21, p22 = symbols("p11 p12 p21 p22")
 P = Matrix([[p11, p12], [p21, p22]])
 assert P * Matrix([[p22, -p12], [-p21, p11]]) == P.det() * eye(2)
+# in F_2 x F_2 (coordinatewise operations) the only unit is (1, 1)
+ring = list(product(range(2), repeat=2))
+units = [x_ for x_ in ring if any(((x_[0] * y_[0]) % 2, (x_[1] * y_[1]) % 2) == (1, 1) for y_ in ring)]
+assert units == [(1, 1)]
 done("grp.linear.eg-integer-matrices")
 
 # --- grp.linear.unitriangular-normal-in-triangular (the 2 x 2 formula) -----------------
@@ -175,6 +195,11 @@ assert {mul(u_, t_, 3) for u_ in U2_3 for t_ in T2_3} == set(B2_3) and set(U2_3)
 assert all((mul(m, k, 3)[0][0], mul(m, k, 3)[1][1]) == (m[0][0] * k[0][0] % 3, m[1][1] * k[1][1] % 3)
            for m in B2_3 for k in B2_3)
 done("grp.linear.sl-normal-in-gl", "(instances over F_2 and F_3 only)")
+# the remark comparing the proofs: (t u t^-1)_ij = t_i u_ij / t_j, for n = 3
+tt = symbols("t1:4", nonzero=True)
+uu = Matrix(3, 3, lambda i, j: 1 if i == j else (symbols(f"u{i}{j}") if i < j else 0))
+tu = Matrix.diag(*tt) * uu * Matrix.diag(*tt).inv()
+assert all(simplify(tu[i, j] - tt[i] * uu[i, j] / tt[j]) == 0 for i in range(3) for j in range(3))
 done("grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal", "(instance over F_3 only)")
 
 # --- grp.linear.false-all-matrices-form-a-group -----------------------------------------
@@ -223,7 +248,7 @@ ee = [symbols(f"f{i}") for i in range(3)]
 Dm, Em = Matrix.diag(*dd), Matrix.diag(*ee)
 assert Dm * Em == Matrix.diag(*[dd[i] * ee[i] for i in range(3)]) == Em * Dm
 assert Dm + Em == Matrix.diag(*[dd[i] + ee[i] for i in range(3)])
-done("x.grp.linear.gl-and-sl.01")
+done("x.grp.linear.gl-and-sl.01", "(instances only: the unit is not marked script)")
 
 # --- x.grp.linear.gl-and-sl.02 --------------------------------------------------------
 L = Matrix([[q[0], 0, 0], [q[3], q[4], 0], [q[6], q[7], q[8]]])
@@ -231,7 +256,7 @@ assert (w0(3) * L * w0(3).inv()).is_upper
 L2 = Matrix([[ee[0], 0, 0], [q[1], ee[1], 0], [q[2], q[5], ee[2]]])
 assert (L * L2).is_lower
 assert simplify(L.inv()).is_lower
-done("x.grp.linear.gl-and-sl.02")
+done("x.grp.linear.gl-and-sl.02", "(instances only: the unit is not marked script)")
 
 # --- x.grp.linear.gl-and-sl.03 --------------------------------------------------------
 gg = mat([[1, 1], [0, 2]], 3)
@@ -298,7 +323,7 @@ for n, p, G in ((3, 2, GL3_2), (2, 3, GL2_3), (3, 3, GL3_3)):
     assert set(stab(opp)) == {m for m in G if lower(m)}
     W = w0(n, p)
     assert {mul(mul(W, m, p), W, p) for m in G if upper(m)} == {m for m in G if lower(m)}
-done("x.grp.linear.gl-and-sl.08")
+done("x.grp.linear.gl-and-sl.08", "(instances only: the unit is not marked script)")
 
 # --- x.grp.linear.gl-and-sl.09 --------------------------------------------------------
 X2 = Matrix(2, 2, symbols("y0:4"))
@@ -306,7 +331,7 @@ Y2 = Matrix(2, 2, symbols("z0:4"))
 emb = lambda M: Matrix.diag(M, Matrix([[1 / M.det()]]))
 assert simplify(emb(X2).det()) == 1
 assert simplify(emb(X2 * Y2) - emb(X2) * emb(Y2)) == zeros(3)
-done("x.grp.linear.gl-and-sl.09")
+done("x.grp.linear.gl-and-sl.09", "(instances only: the unit is not marked script)")
 
 # --- x.grp.linear.gl-and-sl.10 --------------------------------------------------------
 def pm(w):
@@ -328,7 +353,7 @@ for n in (2, 3, 4):
             wv = tuple(w[v[i]] for i in range(n))
             assert pm(w) * pm(v) == pm(wv)
     assert len({tuple(pm(w)) for w in perms}) == len(perms)
-done("x.grp.linear.gl-and-sl.10")
+done("x.grp.linear.gl-and-sl.10", "(instances only: the unit is not marked script)")
 
 # --- x.grp.linear.gl-and-sl.11 --------------------------------------------------------
 x1, y1, x2, y2 = symbols("x1 y1 x2 y2", real=True)
@@ -341,6 +366,13 @@ done("x.grp.linear.gl-and-sl.11")
 e21m = Matrix([[0, 0], [1, 0]])
 assert e21m * e21m == zeros(2) and not e21m.is_upper
 assert w0(2) * E(1, 2, 1, 2) * w0(2).inv() == E(2, 1, 1, 2) and not E(2, 1, 1, 2).is_upper
+for n in range(2, 7):
+    e21n = zeros(n)
+    e21n[1, 0] = 1
+    assert e21n * e21n == zeros(n) and not e21n.is_upper
+    sw = Matrix(n, n, lambda i, j: 1 if (int(i), int(j)) in ((0, 1), (1, 0)) or (i == j and i > 1) else 0)
+    assert sw * sw == eye(n) and sw * E(1, 2, 1, n) * sw.inv() == E(2, 1, 1, n)
+    assert (E(1, 2, 1, n) * E(2, 1, 1, n)).trace() == n + 1
 done("x.grp.linear.gl-and-sl.12")
 
 # --- x.grp.linear.gl-and-sl.13 --------------------------------------------------------
@@ -349,7 +381,7 @@ cm = Matrix(3, 3, lambda i, j: symbols(f"c{i}{j}") if i <= j else 0)
 prod = bb * cm
 assert all(prod[i, i] == bb[i, i] * cm[i, i] for i in range(3)) and prod.is_upper
 assert simplify(bb.det() - bb[0, 0] * bb[1, 1] * bb[2, 2]) == 0
-done("x.grp.linear.gl-and-sl.13")
+done("x.grp.linear.gl-and-sl.13", "(instances only: the unit is not marked script)")
 
 # --- x.grp.linear.gl-and-sl.14 --------------------------------------------------------
 J = Matrix([[0, 1], [-1, 0]])
@@ -361,6 +393,24 @@ theta = lambda M_: M_.T.inv()
 assert simplify(theta(X2 * Y2) - theta(X2) * theta(Y2)) == zeros(2)
 assert simplify(theta(X2).det() - 1 / X2.det()) == 0
 assert theta(g).is_lower and simplify(theta(theta(X2)) - X2) == zeros(2)
+# theta(A) = (det A)^-1 J A J^-1 on all of GL_2
+assert simplify(theta(X2) - (J * X2 * J.inv()) / X2.det()) == zeros(2)
+# traces: theta is not inner on GL_2(F_3) or GL_3(F_2); it is conjugation by J on GL_2(F_2)
+A3 = mat([[1, 1], [1, 0]], 3)
+assert inv(A3, 3) == mat([[0, 1], [1, 2]], 3) and (A3[0][0] + A3[1][1]) % 3 == 1
+assert (inv(A3, 3)[0][0] + inv(A3, 3)[1][1]) % 3 == 2
+A2 = mat([[0, 0, 1], [1, 0, 1], [0, 1, 0]], 2)
+assert inv(A2, 2) == mat([[1, 1, 0], [0, 0, 1], [1, 0, 0]], 2)
+assert sum(A2[i][i] for i in range(3)) % 2 == 0 and sum(inv(A2, 2)[i][i] for i in range(3)) % 2 == 1
+def theta_p(m, p):
+    return tuple(zip(*inv(m, p)))
+for G, p, expect in ((GL2_3, 3, False), (GL3_2, 2, False), (GL2_2, 2, True)):
+    iv = {m: inv(m, p) for m in G}
+    th = {m: theta_p(m, p) for m in G}
+    inner = [X for X in G if all(mul(mul(X, m, p), iv[X], p) == th[m] for m in G)]
+    assert bool(inner) == expect
+    if expect:
+        assert mat([[0, 1], [-1, 0]], 2) in inner
 GL2_5 = gl(2, 5)
 assert all(det(mul(mul(m, mat([[2, 0], [0, 1]], 5), 5), inv(m, 5, GL2_5), 5), 5) == 2 for m in GL2_5)
 assert det(mat([[3, 0], [0, 1]], 5), 5) == 3 and (2 * 3) % 5 == 1
@@ -422,4 +472,4 @@ for n, p in ((3, 2), (4, 2), (3, 3)):
     for k in range(1, n + 1):
         W = {v for v in vecs if all(tuple((a_ - b_) % p for a_, b_ in zip(apply(m, v, p), v)) in W for m in Un)}
         assert W == {v for v in vecs if all(v[j] == 0 for j in range(k, n))}
-done("x.grp.linear.gl-and-sl.16", "(instances: GL_2(F_3), GL_2(F_5), GL_3(F_2), GL_3(F_3))")
+done("x.grp.linear.gl-and-sl.16", "(instances only: GL_2(F_3), GL_2(F_5), GL_3(F_2), GL_3(F_3); not marked script)")

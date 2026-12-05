@@ -379,6 +379,18 @@ def power(x, k):
     return y
 
 
+def two_elements_early(G, p):
+    return frozenset(x for x in G if p_part(order(x), p) == order(x))
+
+
+def is_subgroup_early(S):
+    return len(S) > 0 and all(mul(a, inv(b)) in S for a in S for b in S)
+
+
+def is_abelian_early(G):
+    return all(mul(a, b) == mul(b, a) for a in G for b in G)
+
+
 # --------------------------------------------------------------------------------------------------
 # grp.nilpotent.pair-c3-x-d4-and-s4
 
@@ -403,6 +415,10 @@ assert len(elements_of_prime_power_order(S4, 2)) == 16 and 24 % 16 != 0
 assert len(centre(S4)) == 1 and not is_nilpotent(S4)
 t, u = cyc(4, [0, 1], [2, 3]), cyc(4, [0, 1, 2])
 assert mul(t, u) == cyc(4, [1, 3, 2]) and mul(u, t) == cyc(4, [0, 2, 3])
+# one prime is not enough: in SL_2(F_3), of order 24, the 2-elements form a subgroup of order 8 like Q_8
+SL2_two = two_elements_early(SL23, 2)
+assert len(SL2_two) == 8 and is_subgroup_early(SL2_two) and order_counts(SL2_two) == order_counts(Q8)
+assert not is_abelian_early(SL2_two) and not is_nilpotent(SL23)
 done("grp.nilpotent.pair-c3-x-d4-and-s4")
 
 # --------------------------------------------------------------------------------------------------
@@ -450,9 +466,25 @@ def seven_conditions(G):
     return c2, c3, c4, c5, c7
 
 
-for G in (S3, A4, D6, S4):
+def condition_f(G):
+    """Is there a choice of one Sylow subgroup per prime, all normal, whose product has order |G|?"""
+    subs = all_subgroups(G)
+    for choice in product(*[sylows(G, p, subs) for p in primes_of(len(G))]):
+        if all(is_normal(P, G) for P in choice):
+            Q = frozenset({ident(degree(G))})
+            for P in choice:
+                Q = frozenset(mul(a, b) for a in Q for b in P)
+            if len(Q) == len(G):
+                return True
+    return False
+
+
+for G, bad in ((S3, [2]), (A4, [3]), (D6, [2]), (S4, [2, 3])):
     assert not is_nilpotent(G)
     assert seven_conditions(G) == (False,) * 5
+    assert not condition_f(G)
+    # the primes with no normal Sylow subgroup, as in the row for (f)
+    assert [p for p in primes_of(len(G)) if not any(is_normal(P, G) for P in sylows(G, p))] == bad
 # S_3
 h = frozenset({ident(3), cyc(3, [0, 1])})
 assert normaliser(h, S3) == h and not is_subnormal(h, S3) and h in maximal_subgroups(S3) and not is_normal(h, S3)
@@ -664,6 +696,8 @@ qi, qj, qm1 = _qperm('i'), _qperm('j'), _qperm('-1')
 Hq, Kq = gen(Q8, [qi]), gen(Q8, [qj])
 assert is_normal(Hq, Q8) and is_normal(Kq, Q8) and Hq & Kq == frozenset({ident(8), qm1})
 assert comm(qi, qj) == qm1 and mul(qi, qj) == _qperm('k') and mul(qj, qi) == _qperm('-k')
+# the other accepted answer named in the solution: S_3 with H = K = S_3, h = (1 2), k = (1 2 3)
+assert is_normal(S3, S3) and mul(cyc(3, [0, 1]), cyc(3, [0, 1, 2])) != mul(cyc(3, [0, 1, 2]), cyc(3, [0, 1]))
 done("x.grp.nilpotent.finite-characterisation.09")
 
 # Exercise 11: the exponent 9
@@ -740,4 +774,9 @@ for xx in (g for g in SL23 if order(g) == 3):
     assert order(mul(mI, xx)) == 6
 subsSL = all_subgroups(SL23)
 assert 12 not in {len(H) for H in subsSL}
+# the remark: the 2-elements (+-I and the six of order 4) form a subgroup like Q_8, and SL_2(F_3) is not nilpotent
+two_SL = two_elements(SL23, 2)
+assert mI in two_SL and len([g for g in two_SL if order(g) == 4]) == 6
+assert two_SL in subsSL and order_counts(two_SL) == order_counts(Q8) and not is_abelian(two_SL)
+assert not is_nilpotent(SL23)
 done("x.grp.nilpotent.finite-characterisation.19")

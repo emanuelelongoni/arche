@@ -29,8 +29,8 @@ The cluster session for `grp.free` writes these lessons. Its plan is `lessons/bl
 |---|---|---|---|---|
 | 01-words-and-relations | 19 | 25 | 0 | 0 |
 | 02-finitely-generated-groups | 16 | 22 | 0 | 0 |
-| 03-reduced-words | not written | | | |
-| 04-free-group | not written | | | |
+| 03-reduced-words | 17 | 22 | 0 | 0 |
+| 04-free-group | 17 | 18 | 0 | 0 |
 | 05-cyclic-reduction | not written | | | |
 | 06-rank | not written | | | |
 | 07-presentations | not written | | | |

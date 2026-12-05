@@ -33,6 +33,8 @@ The table is regenerated from the lesson files.
 | `04-order-of-element.md` | 46 | 16 | 27 | 0 | none |
 | `05-exponents.md` | 46 | 20 | 14 | 0 | none |
 | `06-order-of-power.md` | 49 | 20 | 21 | 0 | none |
+| `07-subgroups.md` | 52 | 19 | 9 | 0 | none |
+| `08-generated-subgroup.md` | 56 | 20 | not yet attacked | 0 | none |
 
 ## Departures from the blueprint
 

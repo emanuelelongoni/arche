@@ -242,6 +242,7 @@ D4 = perm_group([r, s], 4, "D4")
 mul4 = D4.mul
 r2, r3 = mul4(r, r), mul4(r, mul4(r, r))
 rs, r2s, r3s = mul4(r, s), mul4(r2, s), mul4(r3, s)
+# grp.series.eg-grid-in-d4, x.grp.series.schreier-refinement.03: the products, composing right to left
 assert rs == cyc(4, (1, 2), (3, 4)) and r2 == cyc(4, (1, 3), (2, 4)) and r2s == cyc(4, (1, 3)) and r3s == cyc(4, (1, 4), (2, 3))
 R = D4.gen([r])
 R2 = D4.gen([r2])
@@ -550,6 +551,15 @@ for N in (8, 16, 27, 32):
             Hs, Ks, hf_, _ = grid(G, S1, S2)
             assert len(reduce(Hs)) < len(Hs)
             assert sum(f != "1" for f in hf_) <= min(len(S1) + len(S2) - 3, omega(N))
+            # (c): the terms of H* are the distinct terms of H and K; non-trivial factors = their number - 1
+            assert set(Hs) == set(S1) | set(S2)
+            assert sum(f != "1" for f in hf_) == len(set(S1) | set(S2)) - 1
+# (c): m = n = k = 3 makes m + n - 1 = 5 exceed k; m = n = 2, k = 5 makes mn = 4 not exceed k
+G27 = zmod(27)
+S27 = [c for c in series_without_repetition(G27) if len(c) == 4]
+assert len(S27) == 1 and 3 + 3 - 1 > omega(27) == 3
+S32 = [c for c in series_without_repetition(zmod(32)) if len(c) == 3]
+assert S32 and 2 * 2 <= omega(32) == 5 and 2 * 2 > 2 + 2 - 1
 done("x.grp.series.schreier-refinement.12")
 
 # --- x.grp.series.schreier-refinement.13 (A5) -----------------------------------------

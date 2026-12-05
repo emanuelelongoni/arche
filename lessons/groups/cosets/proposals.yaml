@@ -25,9 +25,37 @@ techniques:
     move: "Show that two elements or subgroups are not conjugate by finding a quantity that conjugation preserves (order, being central, fixed points, determinant, number of square roots) on which they differ."
     instances: [grp.cosets.false-same-order-conjugate, x.grp.cosets.conjugation.09, x.grp.cosets.conjugation.14, x.grp.cosets.conjugation.17]
     near: []
-cross_cluster_proofs: []
+  - id: tech.conjugate-by-an-element-of-the-conjugate
+    name: Conjugate by an element of the conjugate
+    move: "Rewrite a conjugate g H g^{-1} as a conjugate of H by an element that already lies in a known subgroup (for instance in H times the conjugate), so that a product of H with its conjugate is seen to be a subgroup or to equal G."
+    instances: [grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate, x.grp.cosets.normal-calculus.15]
+    near: [tech.insert-a-cancelling-pair]
+  - id: tech.solve-for-the-exponent
+    name: Solve a congruence for the exponent
+    move: "To show that a conjugate g x g^{-1} is a power of x, write it as x^k and find k from congruences forced by the relations; once the exponent exists, every subgroup of a cyclic normal subgroup is carried to itself."
+    instances: [grp.cosets.subgroup-of-normal-cyclic.proof-conjugate-the-generator, x.grp.cosets.normal-calculus.16]
+    near: [tech.show-normal-by-uniqueness]
+  - id: tech.complement-is-a-coset
+    name: The complement is a coset
+    move: "If [G:H] = 2 and a lies outside H, then aH = Ha = G minus H; so left and right cosets agree and every question about cosets becomes a question about one set and its complement."
+    instances: [grp.cosets.index-two-normal.proof-complement-is-the-other-coset, grp.cosets.index-two-parity]
+    near: [tech.turn-coset-equality-into-membership]
+  - id: tech.pick-outside-and-multiply
+    name: Pick one element outside and multiply by it
+    move: "Fix one element a outside a subgroup of index 2; multiplication by a exchanges the subgroup and its complement, so counts and properties move between the two halves."
+    instances: [grp.cosets.index-two-meets-subgroup.proof-inject-cosets, grp.cosets.index-two-largest-proper.proof-a-second-coset]
+    near: [tech.translate-by-an-element]
+  - id: tech.chase-an-element
+    name: Chase one element through the hypotheses
+    move: "Follow one element (a conjugate, a square, a product) through the hypotheses until it is forced into the subgroup, rather than reasoning about whole sets."
+    instances: [grp.cosets.index-two-normal.proof-chase-a-conjugate]
+    near: []
+cross_cluster_proofs:
+  - {statement: grp.actions.smallest-prime-index, where: x.grp.cosets.index-two.21, note: "Part (c) of the solution proves by counting cosets that a subgroup whose index is the smallest prime dividing a finite group's order is normal; it is set as an exercise, not as a proof unit."}
 cross_links: []
 disputed: []
 requests:
   - "The blueprint lessons/blueprint/grp.cosets.yaml cites technique ids that are not in the registry: tech.count-by-partition, tech.sandwich-the-order, tech.translate-by-element, tech.check-well-defined, tech.inject-cosets, tech.product-set-too-big. Writers used registry ids in their place (tech.partition-and-compare-sizes, tech.compare-sizes-to-force-equality, tech.check-well-definedness) and proposed tech.translate-by-an-element and tech.product-set-too-big above."
+  - "tools/check_lessons.py flags a banned word inside the id grp.cosets.coprime-orders-meet-trivially when it is cited as [[...]] in prose; lesson 09 cites Lagrange's theorem in words instead. The banned-word check could skip text inside [[...]]."
+  - "The blueprint cites tech.draw-the-lattice (lessons normal-calculus and others); it is in neither the registry nor the technique proposals, so lesson 09 does not cite it."
 notes: []

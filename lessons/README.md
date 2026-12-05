@@ -26,8 +26,45 @@ python3 tools/check_lessons.py --report        # counts per cluster
 
 ## How the lessons were made
 
-One session per cluster wrote the lessons, each lesson passing through a writer, an attacker that saw only the finished text, a fixer and a second attacker. An orchestrating session wrote the format, the plan and the exemplar, merged the clusters, and reconciled techniques and cross-cluster connections. A purchased textbook was used only as a list of the mathematics to be covered; no text from it is in this repository, and the lessons follow the structure of the subject, not of the book.
+One session per cluster wrote the lessons. Each lesson was meant to pass through a writer, an attacker that saw only the finished text, a fixer and a second attacker; the state below says how many got that far. An orchestrating session wrote the format, the plan and the exemplar, and merged the clusters; it was also to reconcile the techniques the clusters proposed and the connections between clusters, which has not been done yet. A purchased textbook was used only as a list of the mathematics to be covered; no text from it is in this repository, and the lessons follow the structure of the subject, not of the book.
 
 ## State of the library
 
-Filled in by the orchestrating session when the clusters are merged.
+As of 5 December 2026. The writing sessions ran on 4 December 2026 from about 17:45 to 18:33 UTC, when the usage allowance ran out and every session stopped in the middle of its work. What they had pushed by then is merged here; nothing was written after that.
+
+| Cluster | Lessons written | Lessons planned |
+|---|---:|---:|
+| [`foundations`](groups/foundations/) | 4 | 16 |
+| [`cosets`](groups/cosets/) | 7 | 16 |
+| [`homomorphisms`](groups/homomorphisms/) | 7 | 13 |
+| [`products`](groups/products/) | 2 | 16 |
+| [`permutations`](groups/permutations/) | 6 | 16 |
+| [`actions`](groups/actions/) | 7 | 14 |
+| [`pgroups`](groups/pgroups/) | 4 | 16 |
+| [`sylow`](groups/sylow/) | 4 | 11 |
+| [`abelian`](groups/abelian/) | 4 | 13 |
+| [`series`](groups/series/) | 1 | 14 |
+| [`solvable`](groups/solvable/) | 4 | 10 |
+| [`nilpotent`](groups/nilpotent/) | 4 | 14 |
+| [`free`](groups/free/) | 0 | 16 |
+| [`classification`](groups/classification/) | 5 | 12 |
+| [`linear`](groups/linear/) | 2 | 16 |
+| [`extensions`](groups/extensions/) | 0 | 12 |
+| [`zoo`](groups/zoo/) | 11 | 16 |
+| [`order`](groups/order/) | 4 | 13 |
+
+In all, **76 of the 254 planned lessons**. Between them they hold 3,314 units, among them 1,276 exercises with full solutions and 420 false statements with witnesses, and 82 check scripts, all of which pass. One technique lesson is written, [`techniques/define-on-generators-and-check-relations.md`](techniques/define-on-generators-and-check-relations.md); the other technique sessions had pushed none when they stopped.
+
+How far the lessons were checked:
+
+- 45 of the 76 lessons have had at least one attack by an agent that saw only the finished lesson, with every objection answered; 12 of them had a second attack. Each lesson's front matter (`checks.attack`) gives its count.
+- 31 lessons record no attack. None of their units claims the `attacked` mark: `foundations/01`, `foundations/02`, `cosets/01`, `cosets/06`, `cosets/07`, `homomorphisms/05`, `homomorphisms/06`, `homomorphisms/09`, `products/01`, `products/02`, `permutations/01`, `permutations/02`, `permutations/03`, `permutations/04`, `permutations/06`, `permutations/07`, `actions/05`, `actions/07`, `actions/08`, `sylow/03`, `sylow/07`, `nilpotent/01`, `nilpotent/02`, `nilpotent/03`, `nilpotent/04`, `zoo/04`, `zoo/05`, `zoo/06`, `zoo/08`, `zoo/09`, `zoo/10`.
+- No unit is marked disputed.
+
+What is missing or unfinished:
+
+- Two clusters have no lessons (`free`, `extensions`), and three have one or two (`series`, `products`, `linear`).
+- The plans for `homomorphisms`, `sylow`, `abelian`, `solvable`, `classification`, `extensions` and `zoo` are the sessions' own `plan.yaml` files in each cluster directory, not files under `blueprint/`.
+- The clusters proposed 39 techniques in their `proposals.yaml` files. They are not yet reconciled with [`techniques/registry.yaml`](techniques/registry.yaml), which still holds the first 130, and the lessons that use them tag them under their proposed ids.
+- Lessons cite statements of later lessons that are planned but not written; the gate accepts any id that a plan names. One such id, `grp.cosets.normal-lattice-modular`, was cited before any plan named it, and has been added to the plan of the cosets lesson on working with normal subgroups.
+- Coverage of the mathematics the plan set out to cover has not been mapped item by item: the sessions stopped before writing their ledgers.

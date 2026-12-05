@@ -14,7 +14,7 @@ near:
   - tech.use-the-transfer
 checks:
   scripts: [checks/abelianise.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 16, open: 0}
 ---
 
 # Abelianise
@@ -53,7 +53,7 @@ $A_n$ has index $2$, being the kernel of the sign, a homomorphism from $S_n$ ont
 
 Let $H \le S_n$ have index $2$. It is normal ([[grp.cosets.index-two-normal]]), and $S_n/H$ has order $2$, so it is abelian. Hence $H$ contains $S_n'$ ([[grp.solvable.abelian-quotient-criterion]]), and $S_n' = A_n$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]). Both $H$ and $A_n$ have $n!/2$ elements, so $H = A_n$.
 
-All the weight is on $S_n' = A_n$. Half of it is the sign, which gives $S_n' \le A_n$; the other half is that every $3$-cycle is a commutator, $(a\,b\,c) = [(a\,b), (a\,c)]$, which gives $A_n \le S_n'$.
+The two halves rest on different facts. Existence rests on the sign: $A_n$ is a kernel of index $2$. Uniqueness rests only on $A_n \le S_n'$, which holds because every $3$-cycle is a commutator, $(a\,b\,c) = [(a\,b), (a\,c)]$, and the $3$-cycles generate $A_n$: then $H \ge S_n' \ge A_n$, and the sizes agree. The other inclusion, $S_n' \le A_n$, is true (commutators are even) but the argument does not use it.
 
 </details>
 
@@ -90,7 +90,7 @@ What was given up is everything the abelian image cannot see. None of the three 
 Given a group $G$, choose a homomorphism from $G$ to an abelian group, preferably $\pi \colon G \to G^{\mathrm{ab}}$ itself, and answer the question in the image. Three facts carry the answer back.
 
 1. **Homomorphisms to abelian groups.** For $A$ abelian, every homomorphism $f \colon G \to A$ is $\bar f \circ \pi$ for exactly one homomorphism $\bar f \colon G^{\mathrm{ab}} \to A$ ([[grp.solvable.abelianisation-universal-property]]). So the homomorphisms $G \to A$ are counted, and their images found, on $G^{\mathrm{ab}}$.
-2. **Normal subgroups with abelian quotient.** For $N$ normal in $G$, the quotient $G/N$ is abelian exactly when $N \ge G'$ ([[grp.solvable.abelian-quotient-criterion]]). With [[grp.homs.correspondence]], these $N$ correspond to the subgroups of $G^{\mathrm{ab}}$, with the same index. A subgroup of index $2$ is always one of them, and so is a normal subgroup of prime index.
+2. **Normal subgroups with abelian quotient.** For $N$ normal in $G$, the quotient $G/N$ is abelian exactly when $N \ge G'$ ([[grp.solvable.abelian-quotient-criterion]]). With [[grp.homs.correspondence]], these $N$ correspond to the subgroups of $G^{\mathrm{ab}}$, with the same index. A subgroup of index $2$ is always one of them, and so is a normal subgroup of index $p$ or $p^2$ for a prime $p$, since groups of those orders are abelian ([[grp.pgroups.order-p-squared]]).
 3. **Telling elements apart.** If $f(x) \ne f(y)$ for some homomorphism $f$ to an abelian group, then $x \ne y$, and $x$ and $y$ are not even conjugate. If $f(x) \ne e$ then $x$ is not a product of commutators; if $f(x)$ is not a product of squares in $A$, then $x$ is not a product of squares in $G$.
 
 **Where the abelian image comes from.** There are three sources.
@@ -116,7 +116,7 @@ Reach for the move when the question is one of these.
 What looks like the cue and is not:
 
 - **A wish to show that a presented group is trivial, or finite.** The abelianisation is a quotient; it bounds $G$ from below. Trivial abelianisation proves nothing about $G$ (the first false statement below). Manipulate the relations ([[tech.change-the-presentation]]) or enumerate cosets.
-- **A subgroup of index $3$ or more.** It need not be normal, and if normal its quotient need not be abelian. Act on its cosets ([[tech.act-on-cosets]]); see the third false statement.
+- **A subgroup of index $3$ or more.** It need not be normal: $S_3$ has three subgroups of index $3$, none of them normal. If it is normal and every group of order equal to its index is abelian (a prime $p$, or $p^2$ by [[grp.pgroups.order-p-squared]]), the quotient is abelian and the move applies. Otherwise even a normal subgroup can have a non-abelian quotient: $V_4$ in $S_4$, of index $6$. For subgroups that may not be normal, act on their cosets ([[tech.act-on-cosets]]); see the third false statement.
 - **A homomorphism to a non-abelian group**, such as $S_4 \to S_3$. List the possible kernels ([[tech.list-the-possible-kernels]]) or define one on generators ([[tech.define-on-generators-and-check-relations]]).
 - **A wish to show that an element of $G'$ is not the identity**, such as a commutator in a presented group, or that a group is not abelian. Every map to an abelian group kills it. Map to a non-abelian concrete group ([[tech.detect-in-a-concrete-model]]).
 - **A claim that a group is perfect, or has no abelian quotient.** That is a lower bound on $G'$, the opposite of what the move gives: write the generators as commutators ([[tech.write-generators-as-commutators]]).
@@ -126,7 +126,7 @@ What looks like the cue and is not:
 
 The six instances are in order of increasing disguise. The first asks about subgroups of index $2$ outright; the last is about the orders of elements and mentions neither abelian groups nor homomorphisms.
 
-<!-- unit: kind=example id=tech.abelianise.eg-subgroups-of-index-two check=script -->
+<!-- unit: kind=example id=tech.abelianise.eg-subgroups-of-index-two check=attacked,script -->
 **Counting subgroups of index $2$.** *Serves* [[grp.solvable.abelianisation]] and [[grp.zoo.dn]].
 
 *Claim.* The number of subgroups of index $2$ in a group $G$ equals the number in $G^{\mathrm{ab}}$. If $G^{\mathrm{ab}}$ is finite and is a direct product of cyclic groups $C_{m_1} \times \dots \times C_{m_k}$, that number is $2^d - 1$, where $d$ is the number of even $m_i$.
@@ -139,29 +139,29 @@ The six instances are in order of increasing disguise. The first asks about subg
 - $D_6$: $D_6^{\mathrm{ab}} \cong C_2 \times C_2$, so three: $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$. (By [[grp.solvable.eg-derived-subgroup-of-dihedral-groups]] the pattern holds for all $n$: one for $n$ odd, three for $n$ even.)
 - $Q_8$: $Q_8^{\mathrm{ab}} \cong C_2 \times C_2$, so three: $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$.
 - $A_4$: $A_4^{\mathrm{ab}} \cong C_3$, so none ([[grp.zoo.a4-derived-subgroup-and-quotient]]). This is [[grp.permutations.a4-no-subgroup-of-order-6]], in one line.
-- $GL_2(\mathbb{F}_3)$, of order $48$: its derived subgroup is $SL_2(\mathbb{F}_3)$ ([[grp.linear.sl-perfect]]), so $GL_2(\mathbb{F}_3)^{\mathrm{ab}} \cong \mathbb{F}_3^{\ast} \cong C_2$, and $SL_2(\mathbb{F}_3)$ is its only subgroup of index $2$.
+- $GL_2(\mathbb{F}_3)$, of order $48$: its derived subgroup is $SL_2(\mathbb{F}_3)$ ([[grp.linear.sl-perfect]], whose only exception for $GL_n(F)' = SL_n(F)$ is $GL_2(\mathbb{F}_2)$; $SL_2(\mathbb{F}_3)$ is one of the exceptions to $SL_n(F)$ being perfect, but that is a different statement, and it is still the derived subgroup of $GL_2(\mathbb{F}_3)$), so $GL_2(\mathbb{F}_3)^{\mathrm{ab}} \cong \mathbb{F}_3^{\ast} \cong C_2$, and $SL_2(\mathbb{F}_3)$ is its only subgroup of index $2$.
 
-Without the move, a subgroup of index $2$ in $GL_2(\mathbb{F}_3)$ would have to be found among subsets of $24$ elements.
+The determinant shows at once that $SL_2(\mathbb{F}_3)$ has index $2$; what the move adds is that it is the only such subgroup. Without the move, every other subset of $24$ elements would have to be ruled out.
 
-<!-- unit: kind=example id=tech.abelianise.eg-rank-of-a-free-group check=none -->
+<!-- unit: kind=example id=tech.abelianise.eg-rank-of-a-free-group check=attacked -->
 **Free groups of different finite ranks are not isomorphic.** *Serves* [[grp.free.rank]].
 
 *Claim.* Let $F_n$ be the free group on $n$ letters, $n$ finite. If $F_m \cong F_n$ then $m = n$.
 
-Both groups are countably infinite ([[grp.free.cardinality-of-free-group]]), so counting elements decides nothing, and the two groups are hard to compare directly. Push to the abelian group $C_2$. By the universal property of the free group ([[grp.free.free-group]]), a homomorphism $F_n \to C_2$ is the same as an arbitrary map from the $n$ basis letters to $C_2$; there are $2^n$ of them ([[grp.free.homs-from-a-free-group]]). An isomorphism $F_m \to F_n$ composed with the homomorphisms $F_n \to C_2$ gives a bijection between the homomorphisms out of the two groups. So $2^m = 2^n$, and $m = n$.
+$F_0$ is trivial and every other $F_n$ is not, so the case of interest is $m, n \ge 1$. Then both groups are countably infinite ([[grp.free.cardinality-of-free-group]]), so counting elements decides nothing, and the two groups are hard to compare directly. Push to the abelian group $C_2$. By the universal property of the free group ([[grp.free.free-group]]), a homomorphism $F_n \to C_2$ is the same as an arbitrary map from the $n$ basis letters to $C_2$; there are $2^n$ of them ([[grp.free.homs-from-a-free-group]]). An isomorphism $F_m \to F_n$ composed with the homomorphisms $F_n \to C_2$ gives a bijection between the homomorphisms out of the two groups. So $2^m = 2^n$, and $m = n$.
 
 Said with the abelianisation: $F_n^{\mathrm{ab}} \cong \mathbb{Z}^n$, and $\mathbb{Z}^n / 2\mathbb{Z}^n$ has $2^n$ elements; an isomorphism of groups induces an isomorphism of these quotients. The same count shows that $F_n$ needs $n$ generators ([[grp.free.free-group-needs-rank-generators]]).
 
 The move stops at infinite rank. For infinite sets $X$ and $Y$, the equation $2^{\lvert X \rvert} = 2^{\lvert Y \rvert}$ between cardinals does not by itself give $\lvert X \rvert = \lvert Y \rvert$; there one compares the cardinalities of the groups, which equal those of their bases ([[grp.free.cardinality-of-free-group]]).
 
-<!-- unit: kind=example id=tech.abelianise.eg-trefoil-group-is-infinite check=script -->
-**A group with one relator is infinite.** *Serves* [[grp.free.trefoil-two-presentations]] and [[grp.free.positive-deficiency-infinite]].
+<!-- unit: kind=example id=tech.abelianise.eg-trefoil-group-is-infinite check=attacked,script -->
+**The trefoil group is infinite.** *Serves* [[grp.free.trefoil-two-presentations]] and [[grp.free.positive-deficiency-infinite]].
 
 Let $G = \langle x, y \mid x y x = y x y \rangle$. The relator $x y x y^{-1} x^{-1} y^{-1}$ has exponent sums $\sigma_x = 1 + 1 - 1 = 1$ and $\sigma_y = 1 - 1 - 1 = -1$. So $G^{\mathrm{ab}}$ is $\mathbb{Z}^2$ modulo the subgroup spanned by $(1, -1)$, and $(p, q) \mapsto p + q$ identifies it with $\mathbb{Z}$. Directly: $x \mapsto 1$, $y \mapsto 1$ in the additive group $\mathbb{Z}$ sends the relator to $1 + 1 + 1 - 1 - 1 - 1 = 0$, so it defines a homomorphism $G \to \mathbb{Z}$, which is onto. Hence $G$ is infinite, and $x$ has infinite order, since its image $1$ does.
 
 The move goes no further. Every homomorphism from $G$ to an abelian group sends $x$ and $y$ to the same element, because $G^{\mathrm{ab}} \cong \mathbb{Z}$ with both generators mapping to $1$. So the move cannot decide whether $x = y$ in $G$, or whether $G$ is abelian. A non-abelian target decides both. Send $x \mapsto (1\,2)$ and $y \mapsto (2\,3)$ in $S_3$: following the points from right to left, $(1\,2)(2\,3)(1\,2)$ and $(2\,3)(1\,2)(2\,3)$ both equal $(1\,3)$, so the relation holds and there is a homomorphism $G \to S_3$ ([[grp.free.von-dyck]]). The images of $x$ and $y$ differ and do not commute, so $x \ne y$ and $G$ is not abelian. That second step is [[tech.detect-in-a-concrete-model]].
 
-<!-- unit: kind=example id=tech.abelianise.eg-psl-inside-pgl check=none -->
+<!-- unit: kind=example id=tech.abelianise.eg-psl-inside-pgl check=attacked -->
 **The projective special linear group inside the projective general linear group.** *Serves* [[grp.linear.psl-inside-pgl]] and [[grp.linear.projective-groups]].
 
 Let $F$ be a field, $Z$ the group of non-zero scalar matrices $cI$ in $GL_2(F)$, $PGL_2(F) = GL_2(F)/Z$, and let $PSL_2(F)$ be the image of $SL_2(F)$ in $PGL_2(F)$, that is, the set of cosets $gZ$ with $g \in SL_2(F)$. *Then $PSL_2(F)$ is a normal subgroup of $PGL_2(F)$ with quotient isomorphic to $F^{\ast}/(F^{\ast})^2$, where $(F^{\ast})^2$ is the subgroup of non-zero squares.*
@@ -172,9 +172,9 @@ Now read off the cases from the abelian group $F^{\ast}/(F^{\ast})^2$.
 
 - $F = \mathbb{F}_q$ with $q$ odd: $\mathbb{F}_q^{\ast}$ is cyclic of even order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]); squaring has kernel $\lbrace \pm 1 \rbrace$, so the squares have index $2$. So $PSL_2(\mathbb{F}_q)$ has index $2$ in $PGL_2(\mathbb{F}_q)$, and the class of $gZ$ lies in it exactly when $\det g$ is a square. For $q = 3$ the orders are $12$ and $24$ ([[grp.linear.false-psl-equals-pgl]]).
 - $F = \mathbb{F}_q$ with $q$ even: $\mathbb{F}_q^{\ast}$ has odd order, squaring is injective and hence onto, and $PSL_2(\mathbb{F}_q) = PGL_2(\mathbb{F}_q)$.
-- $F = \mathbb{R}$: the quotient has order $2$, the classes of $1$ and $-1$. $F = \mathbb{C}$: every number is a square and the two groups are equal. $F = \mathbb{Q}$: the classes of $-1$ and of the primes are independent of one another, and the index is infinite.
+- $F = \mathbb{R}$: the quotient has order $2$, the classes of $1$ and $-1$. $F = \mathbb{C}$: every number is a square and the two groups are equal. $F = \mathbb{Q}$: the classes of $-1$ and of the primes are independent of one another, by unique factorisation (a product of $-1$ and distinct primes, with at least one factor, is negative or has some prime to an odd power, so it is not a square), and the index is infinite.
 
-<!-- unit: kind=example id=tech.abelianise.eg-order-twice-odd check=none -->
+<!-- unit: kind=example id=tech.abelianise.eg-order-twice-odd check=attacked -->
 **A group of order twice an odd number has a subgroup of index $2$.** *Serves* [[grp.permutations.order-twice-odd]].
 
 *Claim.* If $\lvert G \rvert = 2m$ with $m$ odd, then $G$ has a normal subgroup of index $2$.
@@ -183,7 +183,7 @@ The statement mentions neither permutations nor abelian groups. The move is to f
 
 So no group of order $2m$ with $m$ odd and $m > 1$ is simple: orders $6$, $10$, $30$, $90$ are ruled out at once. The hypothesis that $m$ is odd is used exactly once, in $(-1)^m = -1$; for $A_4$, of order $12$, the same permutation is even and the argument gives nothing ([[grp.permutations.false-even-order-has-index-two-subgroup]]).
 
-<!-- unit: kind=example id=tech.abelianise.eg-commutators-under-central-index check=none -->
+<!-- unit: kind=example id=tech.abelianise.eg-commutators-under-central-index check=attacked -->
 **Commutators when the centre has finite index.** *Serves* [[grp.extensions.derived-exponent-divides-index]].
 
 *Claim.* Let $G$ be a group whose centre $Z(G)$ has finite index $n$. Then $x^n = e$ for every $x \in G'$.
@@ -194,18 +194,18 @@ $$V(g) = g^{n_1} g^{n_2} \cdots g^{n_r} = g^{n_1 + \dots + n_r} = g^n .$$
 
 This is [[grp.extensions.transfer-into-central-subgroup]]. Now $V$ is a homomorphism to the abelian group $H$, so it is trivial on $G'$ ([[grp.solvable.abelianisation-universal-property]]): for $x \in G'$, $x^n = V(x) = e$.
 
-*Instances.* $Q_8$ and $D_4$: $n = 4$, and $G' = Z(G)$ has order $2$. $S_3$: the centre is trivial, $n = 6$, and $S_3' = A_3$ has exponent $3$, which divides $6$. The Heisenberg group of order $27$ ([[grp.zoo.heisenberg-p]]): $n = 9$ and $G'$ has exponent $3$.
+*Instances.* $Q_8$ and $D_4$: $n = 4$, and $G' = Z(G)$ has order $2$. $S_3$: the centre is trivial, $n = 6$, and $S_3' = A_3$ has exponent $3$, which divides $6$. The Heisenberg group of order $27$ ([[grp.zoo.heisenberg-p]]): $n = 9$ and $G'$ has exponent $3$. In these four the exponent of the whole group divides $n$, so $g \mapsto g^n$ is the trivial map and they illustrate the conclusion without testing the formula $V(g) = g^n$. Two where the map is not trivial: in $C_4 \times S_3$ the centre is $C_4 \times \lbrace e \rbrace$, $n = 6$, and $(c, \sigma)^6 = (c^6, e) = (c^2, e)$, which is not $e$ when $c$ generates $C_4$; this is a homomorphism onto the subgroup of order $2$ of the centre, and it kills $G' = \lbrace e \rbrace \times A_3$. In $Q_8 \times C_3$ the centre is $\lbrace \pm 1 \rbrace \times C_3$, $n = 4$, and $(q, c)^4 = (1, c^4) = (1, c)$, a homomorphism onto $\lbrace 1 \rbrace \times C_3$ that kills $G' = \lbrace \pm 1 \rbrace \times \lbrace e \rbrace$.
 
 This is the first step of [[grp.extensions.schur-centre-finite-index]]. The disguise is complete: the abelian group is the target of a homomorphism that had to be built, and the proof is finished as soon as it exists.
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.abelianise.false-trivial-abelianisation-means-trivial check=script -->
+<!-- unit: kind=false-statement id=tech.abelianise.false-trivial-abelianisation-means-trivial check=attacked,script -->
 **False: "a group whose abelianisation is trivial is trivial."**
 
 *The claim.* If every homomorphism from $G$ to an abelian group is trivial (for a presented group: if the exponent-sum vectors of the relators span $\mathbb{Z}^X$), then $G$ is trivial.
 
-*Why it is tempting.* The move settles Problem 1 in two lines, and its twin $\langle a, b \mid a b a^{-1} = b^2,\ b a b^{-1} = a^2 \rangle$, whose abelianisation is trivial, is indeed trivial ([[grp.free.higman-relations-no-finite-quotients]]). Every non-trivial abelian group and every group of order less than $60$ has a non-trivial abelian quotient.
+*Why it is tempting.* The move settles Problem 1 in two lines, and its twin $\langle a, b \mid a b a^{-1} = b^2,\ b a b^{-1} = a^2 \rangle$, whose abelianisation is trivial, is indeed trivial ([[grp.free.higman-relations-no-finite-quotients]]). Every non-trivial abelian group and every non-trivial group of order less than $60$ has a non-trivial abelian quotient.
 
 *A witness.* $G = \langle a, b \mid a^2,\ b^3,\ (ab)^5 \rangle$. The exponent-sum vectors are $(2, 0)$, $(0, 3)$ and $(5, 5)$. They span $\mathbb{Z}^2$: $(5, 5) - 2(2, 0) - (0, 3) = (1, 2)$, then $2(1, 2) - (2, 0) - (0, 3) = (0, 1)$, and $(1, 2) - 2(0, 1) = (1, 0)$. So $G^{\mathrm{ab}}$ is trivial. But $G$ is not: put $a \mapsto (1\,2)(3\,4)$ and $b \mapsto (1\,3\,5)$ in $A_5$. The first has order $2$, the second order $3$, and their product, followed point by point from right to left, is $(1\,4\,3\,5\,2)$, of order $5$. By [[grp.free.von-dyck]] there is a homomorphism $G \to A_5$, and its image, the subgroup generated by the two permutations, is all of $A_5$. So $G$ has at least $60$ elements; in fact $G \cong A_5$ ([[grp.free.polyhedral-presentations]]).
 
@@ -213,18 +213,20 @@ It is the smallest witness among finite groups. A non-trivial finite group with 
 
 *The step that breaks.* $G^{\mathrm{ab}}$ trivial means $G' = G$: every element is a product of commutators. That is a statement about how $G$ is built, not about its size. The move gives the lower bound $\lvert G \rvert \ge \lvert G^{\mathrm{ab}} \rvert$, and here the bound is $1$. Compare [[grp.free.false-abelianisation-z-means-infinite-cyclic]], the same error one level up.
 
-<!-- unit: kind=false-statement id=tech.abelianise.false-same-image-means-conjugate check=script -->
+<!-- unit: kind=false-statement id=tech.abelianise.false-same-image-means-conjugate check=attacked,script -->
 **False: "elements that no abelian image can tell apart are conjugate."**
 
 *The claim.* If $x$ and $y$ have the same image under every homomorphism from $G$ to an abelian group (equivalently, $xG' = yG'$), then $x$ and $y$ are conjugate in $G$, and in particular have the same order.
 
-*Why it is tempting.* The converse holds: a homomorphism to an abelian group takes the same value on conjugate elements, since $f(g x g^{-1}) = f(g) f(x) f(g)^{-1} = f(x)$. In the first examples the abelian invariants do separate the classes that one is looking at: the transpositions of $S_n$ form one class and all have sign $-1$; in the trefoil group of the worked instance, $x$ and $y$ have the same image and are conjugate, $y = (xy)\, x\, (xy)^{-1}$.
+*Why it is tempting.* The converse holds: a homomorphism to an abelian group takes the same value on conjugate elements, since $f(g x g^{-1}) = f(g) f(x) f(g)^{-1} = f(x)$. In the first examples the abelian invariants do separate the classes that one is looking at: the transpositions of $S_n$ form one class and all have sign $-1$; in the trefoil group of the worked instance, $x$ and $y$ have the same image and are conjugate: using the relation $xyx = yxy$,
+
+$$(xy)\, x\, (xy)^{-1} = (xyx)\, y^{-1} x^{-1} = (yxy)\, y^{-1} x^{-1} = y .$$
 
 *A witness.* $G = S_3$, with $x = e$ and $y = (1\,2\,3)$. Both lie in $S_3' = A_3$, so every homomorphism to an abelian group sends both to the identity. They are not conjugate: the class of $e$ is $\lbrace e \rbrace$, and they do not even have the same order. It is the smallest witness: in an abelian group $G'$ is trivial, $xG' = yG'$ says $x = y$, and $S_3$ is the smallest non-abelian group ([[grp.classification.order-up-to-7]]). At the other extreme, in $A_5$ all sixty elements have the same image and they fall into five classes.
 
 *The step that breaks.* A homomorphism to an abelian group is constant on each coset of $G'$, and a coset of $G'$ is in general a union of many conjugacy classes. The move proves that elements differ; it never proves that they agree.
 
-<!-- unit: kind=false-statement id=tech.abelianise.false-subgroups-of-every-index check=script -->
+<!-- unit: kind=false-statement id=tech.abelianise.false-subgroups-of-every-index check=attacked,script -->
 **False: "the subgroups of index $n$ of $G$ are seen in $G^{\mathrm{ab}}$, as those of index $2$ are."**
 
 *The claim.* For every $n$, the subgroups of index $n$ in $G$ correspond to those of index $n$ in $G^{\mathrm{ab}}$. In particular, if $G^{\mathrm{ab}}$ has no subgroup of index $n$, neither has $G$.
@@ -233,13 +235,13 @@ It is the smallest witness among finite groups. A non-trivial finite group with 
 
 *A witness.* $G = S_3$ and $n = 3$. Here $S_3^{\mathrm{ab}} \cong C_2$ has no subgroup of index $3$, but $S_3$ has three: $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$ and $\langle (2\,3) \rangle$. It is the smallest witness: in an abelian group the claim holds, because $G = G^{\mathrm{ab}}$, and $S_3$ is the smallest non-abelian group ([[grp.classification.order-up-to-7]]). For normal subgroups the claim fails too: $V_4$ is normal of index $6$ in $S_4$, but $S_4^{\mathrm{ab}} \cong C_2$ has no subgroup of index $6$.
 
-*The step that breaks.* For index $2$ the proof used two facts: a subgroup of index $2$ is normal, and the quotient, of order $2$, is abelian. For index $3$ the first fails (none of the three subgroups above is normal), and for $V_4$ in $S_4$ the second fails ($S_4/V_4 \cong S_3$ is not abelian). What does extend is the statement for normal subgroups of prime index $p$, whose quotient is $C_p$. The subgroups of index $3$ in $S_3$ come from a homomorphism to a non-abelian group, the action of $S_3$ on their cosets ([[grp.actions.coset-action]]), and the abelianisation cannot see such a homomorphism.
+*The step that breaks.* For index $2$ the proof used two facts: a subgroup of index $2$ is normal, and the quotient, of order $2$, is abelian. For index $3$ the first fails (none of the three subgroups above is normal), and for $V_4$ in $S_4$ the second fails ($S_4/V_4 \cong S_3$ is not abelian). What does extend is the statement for normal subgroups of prime index $p$, whose quotient is $C_p$, and of index $p^2$, whose quotient is abelian by [[grp.pgroups.order-p-squared]]. The subgroups of index $3$ in $S_3$ come from a homomorphism to a non-abelian group, the action of $S_3$ on their cosets ([[grp.actions.coset-action]]), and the abelianisation cannot see such a homomorphism.
 
 ## Near techniques
 
 **[[tech.work-in-a-quotient]].** Abelianising is working in one particular quotient, $G/G'$, or in the image of a homomorphism to an abelian group. The general move lets one choose the normal subgroup to ignore. Problem: show that $(1\,2)v \ne (1\,3)w$ for all $v, w$ in $V_4 \le S_4$. In $S_4/V_4$, which is isomorphic to $S_3$, the two sides become the images of $(1\,2)$ and $(1\,3)$, which are different, since $(1\,3)^{-1}(1\,2) = (1\,3)(1\,2) = (1\,2\,3)$ is not in $V_4$. Abelianising cannot do this: both sides are odd permutations, and $S_4^{\mathrm{ab}} \cong C_2$ sends them to the same element. In the other direction, in Problem 3 no normal subgroup was named, and the cue (products of squares, a multiplicative group of a field in sight) chose the quotient: the image of the determinant. Abelianising is the case where the quotient comes with the question.
 
-**[[tech.track-a-parity-invariant]].** The parity of the number of inversions builds the sign of a permutation from nothing; abelianising uses the sign once it exists. They meet in Problem 2: there $S_n' \le A_n$ is the statement that commutators are even, which needs the sign, and the sign is a parity invariant. So in $S_n$ the parity argument is what shows the abelianisation is not trivial, and no computation with commutators can replace it. In the other direction, abelianising handles values other than $\pm 1$: $A_4^{\mathrm{ab}} \cong C_3$ gives three homomorphisms $A_4 \to C_3$, and $A_4$ has no two-valued invariant at all, since it has no subgroup of index $2$. Likewise $G^{\mathrm{ab}} \cong C_2 \times C_2$ in Problem 1 amounts to two independent parities, of the exponent sums of $a$ and of $b$, found at once.
+**[[tech.track-a-parity-invariant]].** The parity of the number of inversions builds the sign of a permutation from nothing; abelianising uses the sign once it exists. They meet in Problem 2, where they divide the work: the sign, built by a parity invariant, gives existence ($A_n$ is a kernel of index $2$), and the move gives uniqueness, from $A_n \le S_n'$. In $S_n$ the parity argument is also what shows the abelianisation is not trivial. For one small $n$ a list of commutators would show that too ($S_4'$ has $12$ elements, not $24$); for general $n$ the parity invariant is the argument that does it. In the other direction, abelianising handles values other than $\pm 1$: $A_4^{\mathrm{ab}} \cong C_3$ gives three homomorphisms $A_4 \to C_3$, and $A_4$ has no two-valued invariant at all, since it has no subgroup of index $2$. Likewise $G^{\mathrm{ab}} \cong C_2 \times C_2$ in Problem 1 amounts to two independent parities, of the exponent sums of $a$ and of $b$, found at once.
 
 **[[tech.detect-in-a-concrete-model]].** Both give lower bounds for a presented group, and the abelianisation is the concrete model that is always available and always computable. In the worked instance on $\langle x, y \mid xyx = yxy \rangle$, the model $\mathbb{Z}$ showed the group infinite and the model $S_3$ showed it non-abelian; the second is out of reach of the first, because a commutator dies in every abelian model. Where the abelianisation is finite and the group is not, as for $\langle a, b \mid a^3,\ b^3,\ (ab)^3 \rangle$ (Exercise 12), only a well-chosen model works.
 
@@ -249,15 +251,15 @@ It is the smallest witness among finite groups. A non-trivial finite group with 
 
 **[[tech.translate-into-commutator-language]].** The bridge between them is the criterion: $G/N$ is abelian exactly when $G' \le N$. Problem: if $G/M$ and $G/N$ are abelian, so is $G/(M \cap N)$. Translated: $G' \le M$ and $G' \le N$, so $G' \le M \cap N$. Abelianised: $g \mapsto (gM, gN)$ is a homomorphism to the abelian group $G/M \times G/N$ with kernel $M \cap N$, so $G/(M \cap N)$ is isomorphic to a subgroup of it. Same content. The translation goes further when the hypothesis concerns centrality rather than an abelian quotient: if $N$ is normal and $N \cap G' = \lbrace e \rbrace$, then for $n \in N$, $g \in G$ the commutator $[n, g]$ lies in $N \cap G'$, so $N$ is central ([[grp.solvable.normal-subgroup-without-commutators-central]]); no abelian image expresses this.
 
-**[[tech.write-generators-as-commutators]].** The two bound $G'$ from opposite sides. An abelian image shows $G'$ is small (contained in a kernel); writing generators as commutators shows it is large. $A_4$: the abelian quotient $A_4/V_4 \cong C_3$ gives $A_4' \le V_4$. $A_5$: each $3$-cycle is a commutator of two elements of $A_5$ (Exercise 8), so $A_5' = A_5$, and there the move has nothing to work on. Problem 2 used both halves for $S_n' = A_n$.
+**[[tech.write-generators-as-commutators]].** The two bound $G'$ from opposite sides. An abelian image shows $G'$ is small (contained in a kernel); writing generators as commutators shows it is large. $A_4$: the abelian quotient $A_4/V_4 \cong C_3$ gives $A_4' \le V_4$. $A_5$: each $3$-cycle is a commutator of two elements of $A_5$ (Exercise 8), so $A_5' = A_5$, and there the move has nothing to work on. Problem 2 needed only the second kind of bound: that every $3$-cycle is a commutator gives $A_n \le S_n'$, which is what forced a subgroup of index $2$ to be $A_n$.
 
-**[[tech.use-the-transfer]].** The transfer is a way to *make* a homomorphism to an abelian group when none is in sight; abelianising is what one does with it. Both prove that a group of order $2m$, $m$ odd, has a normal subgroup of index $2$. The worked instance used the sign of the left regular representation. With the transfer: a Sylow $2$-subgroup $P$ has order $2$, it is central in its normaliser because $\operatorname{Aut}(C_2)$ is trivial, and Burnside's theorem ([[grp.extensions.burnside-normal-complement]]) gives a normal complement, of index $2$; that theorem is proved with the transfer $G \to P$. The sign works only for the prime $2$ and only gives index $2$. The transfer works for every prime $p$ whose Sylow subgroup is central in its normaliser, and for the smallest prime with cyclic Sylow subgroups ([[grp.extensions.cyclic-sylow-smallest-prime]]).
+**[[tech.use-the-transfer]].** The transfer is a way to *make* a homomorphism to an abelian group when none is in sight; abelianising is what one does with it. Both prove that a group of order $2m$, $m$ odd, has a normal subgroup of index $2$. The worked instance used the sign of the left regular representation. With the transfer: a Sylow $2$-subgroup $P$ has order $2$, it is central in its normaliser because $\operatorname{Aut}(C_2)$ is trivial, and Burnside's theorem ([[grp.extensions.burnside-normal-complement]]) gives a normal complement, of index $2$; that theorem is proved with the transfer $G \to P$. The sign works only for the prime $2$, and each application gives index $2$ (Exercise 14 applies it twice, inside a subgroup the second time, to reach index $4$). The transfer works for every prime $p$ whose Sylow subgroup is central in its normaliser, and for the smallest prime with cyclic Sylow subgroups ([[grp.extensions.cyclic-sylow-smallest-prime]]).
 
 ## Choose the technique
 
 Fifteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.abelianise.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** How many homomorphisms are there from $S_4 \times C_9$ to $C_{12}$?
 
 <details>
@@ -275,7 +277,7 @@ By [[grp.solvable.derived-subgroup-functorial]] (statement 4), $(S_4 \times C_9)
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.02 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.abelianise.02 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 2.** True or false? For every $n \ge 2$, every subgroup of $S_n$ of odd order consists of even permutations.
 
 <details>
@@ -295,7 +297,7 @@ The hypothesis is needed: $\langle (1\,2) \rangle$ has order $2$ and contains an
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.03 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.03 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 3.** The following argument claims to show that $S_4$ has no subgroup of index $3$. Exactly one step is wrong. Which one, and why?
 
 1. Suppose $H \le S_4$ has index $3$, so that $\lvert H \rvert = 8$.
@@ -319,7 +321,7 @@ The cosets of $H$ form a group under $(xH)(yH) = xyH$ only when $H$ is normal. H
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? The group $G = \langle a, b \mid a^2 b^3,\ a^3 b^5 \rangle$ is trivial.
 
 <details>
@@ -339,7 +341,7 @@ Another way to finish, once $a = b^{-2}$ is known: $G$ is generated by $b$ alone
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** How many subgroups of index $2$ does $GL_2(\mathbb{F}_5)$ have? Describe them.
 
 <details>
@@ -349,9 +351,9 @@ Another way to finish, once $a = b^{-2}$ is known: $G$ is generated by $b$ alone
 
 **Answer.** One: the matrices whose determinant is $1$ or $4$, that is, $\pm 1$. It has $240$ elements.
 
-The derived subgroup of $GL_2(\mathbb{F}_5)$ is $SL_2(\mathbb{F}_5)$ ([[grp.linear.sl-perfect]]; the exceptions there are over $\mathbb{F}_2$ only). The determinant is a homomorphism from $GL_2(\mathbb{F}_5)$ onto $\mathbb{F}_5^{\ast}$ with kernel $SL_2(\mathbb{F}_5)$, so by [[grp.homs.first-isomorphism]] $GL_2(\mathbb{F}_5)^{\mathrm{ab}} \cong \mathbb{F}_5^{\ast}$, which is cyclic of order $4$, generated by $2$ (its powers are $2, 4, 3, 1$). By [[tech.abelianise.eg-subgroups-of-index-two]] the number of subgroups of index $2$ is $2^1 - 1 = 1$. The subgroup of index $2$ in $\mathbb{F}_5^{\ast}$ is $\lbrace 1, 4 \rbrace$, so the subgroup of $GL_2(\mathbb{F}_5)$ is its preimage under the determinant. $GL_2(\mathbb{F}_5)$ has $(25 - 1)(25 - 5) = 480$ elements ([[grp.linear.order-of-gl]]), and the subgroup has half of them.
+The derived subgroup of $GL_2(\mathbb{F}_5)$ is $SL_2(\mathbb{F}_5)$ ([[grp.linear.sl-perfect]], which gives $GL_n(F)' = SL_n(F)$ except for $GL_2(\mathbb{F}_2)$). The determinant is a homomorphism from $GL_2(\mathbb{F}_5)$ onto $\mathbb{F}_5^{\ast}$ with kernel $SL_2(\mathbb{F}_5)$, so by [[grp.homs.first-isomorphism]] $GL_2(\mathbb{F}_5)^{\mathrm{ab}} \cong \mathbb{F}_5^{\ast}$, which is cyclic of order $4$, generated by $2$ (its powers are $2, 4, 3, 1$). By [[tech.abelianise.eg-subgroups-of-index-two]] the number of subgroups of index $2$ is $2^1 - 1 = 1$. The subgroup of index $2$ in $\mathbb{F}_5^{\ast}$ is $\lbrace 1, 4 \rbrace$, so the subgroup of $GL_2(\mathbb{F}_5)$ is its preimage under the determinant. $GL_2(\mathbb{F}_5)$ has $(25 - 1)(25 - 5) = 480$ elements ([[grp.linear.order-of-gl]]), and the subgroup has half of them.
 
-By Problem 3 this subgroup contains every product of squares; in fact it is the subgroup they generate.
+By Problem 3 this subgroup contains every product of squares. In fact it is the subgroup $S$ they generate. $S$ is normal, because a conjugate of a square is a square: $g h^2 g^{-1} = (g h g^{-1})^2$. In $GL_2(\mathbb{F}_5)/S$ every element squares to the identity, so for any two elements $u, v$ of the quotient, $uv = (uv)^{-1} = v^{-1} u^{-1} = vu$, and the quotient is abelian. By [[grp.solvable.abelian-quotient-criterion]], $S$ contains $GL_2(\mathbb{F}_5)' = SL_2(\mathbb{F}_5)$, the kernel of the determinant, so $S$ is the full preimage of its image $\det(S)$ ([[grp.homs.correspondence]]). That image contains the squares $1$ and $4$ (for instance $\det$ of the square of $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ is $4$), and by Problem 3 it lies in $\lbrace 1, 4 \rbrace$. So $\det(S) = \lbrace 1, 4 \rbrace$ and $S$ is the subgroup of index $2$ found above.
 
 **Techniques.** [[tech.abelianise]].
 
@@ -359,7 +361,7 @@ By Problem 3 this subgroup contains every product of squares; in fact it is the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** How many homomorphisms are there from $S_4$ to $S_3$?
 
 <details>
@@ -383,7 +385,7 @@ In all, $1 + 3 + 6 = 10$. The move accounts for the first four: they are the hom
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.07 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.07 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 7.** Show that the group $G = \langle a, b, c \mid a b a^{-1} b^{-1} c,\ b c b^{-1} c^{-1} a \rangle$ is infinite.
 
 <details>
@@ -399,7 +401,7 @@ The exponent-sum vectors, in the order $(a, b, c)$, are $(0, 0, 1)$ for the firs
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** How many homomorphisms are there from $A_5$ to $C_{60}$?
 
 <details>
@@ -409,7 +411,7 @@ The exponent-sum vectors, in the order $(a, b, c)$, are $(0, 0, 1)$ for the firs
 
 **Answer.** $1$, the trivial homomorphism.
 
-Let $a, b, c, d, e$ be the five points $1, \dots, 5$ in some order. The elements $x = (a\,b)(d\,e)$ and $y = (a\,c)(d\,e)$ are even, and each is its own inverse, so $[x, y] = x y x y = (xy)^2$. Since $(d\,e)$ commutes with $(a\,b)$ and $(a\,c)$ and squares to $e$, we get $xy = (a\,b)(a\,c)$, which sends $a \mapsto c$, $c \mapsto b$, $b \mapsto a$; so $xy = (a\,c\,b)$ and $[x, y] = (a\,c\,b)^2 = (a\,b\,c)$. Every $3$-cycle of $A_5$ is therefore a commutator of two elements of $A_5$. The $3$-cycles generate $A_5$ ([[grp.permutations.an-generated-by-3-cycles]]), so $A_5' = A_5$ and $A_5^{\mathrm{ab}}$ is trivial. By [[grp.solvable.abelianisation-universal-property]], every homomorphism from $A_5$ to an abelian group is trivial.
+Let $p, q, r, s, t$ be the five points $1, \dots, 5$ in some order. The elements $x = (p\,q)(s\,t)$ and $y = (p\,r)(s\,t)$ are even, and each is its own inverse, so $[x, y] = x y x y = (xy)^2$. Since $(s\,t)$ commutes with $(p\,q)$ and $(p\,r)$ and squares to the identity, we get $xy = (p\,q)(p\,r)$, which sends $p \mapsto r$, $r \mapsto q$, $q \mapsto p$; so $xy = (p\,r\,q)$ and $[x, y] = (p\,r\,q)^2 = (p\,q\,r)$. Every $3$-cycle of $A_5$ is therefore a commutator of two elements of $A_5$. The $3$-cycles generate $A_5$ ([[grp.permutations.an-generated-by-3-cycles]]), so $A_5' = A_5$ and $A_5^{\mathrm{ab}}$ is trivial. By [[grp.solvable.abelianisation-universal-property]], every homomorphism from $A_5$ to an abelian group is trivial.
 
 The simplicity of $A_5$ ([[grp.permutations.a5-simple]]) gives the same answer: a non-trivial homomorphism would have a proper normal kernel, so would be injective, and $A_5$ is not abelian.
 
@@ -419,7 +421,7 @@ The simplicity of $A_5$ ([[grp.permutations.a5-simple]]) gives the same answer: 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Let $G$ be a non-abelian group of order $21$. How many homomorphisms are there from $G$ to $C_{21}$?
 
 <details>
@@ -437,7 +439,7 @@ The number $n_7$ of Sylow $7$-subgroups divides $3$ and is congruent to $1$ modu
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find two groups of the same order that are not isomorphic but have, for every abelian group $A$, the same number of homomorphisms to $A$. What is the smallest order at which this happens?
 
 <details>
@@ -457,7 +459,7 @@ $D_4^{\mathrm{ab}}$ and $Q_8^{\mathrm{ab}}$ are both Klein four-groups ([[grp.so
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** What is the smallest number of elements that generate $Q_8 \times D_4$?
 
 <details>
@@ -477,13 +479,13 @@ $D_4^{\mathrm{ab}}$ and $Q_8^{\mathrm{ab}}$ are both Klein four-groups ([[grp.so
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** Show that the group $G = \langle a, b \mid a^3,\ b^3,\ (ab)^3 \rangle$ is infinite.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* Try the abelianisation first. The exponent-sum vectors are $(3, 0)$, $(0, 3)$ and $(3, 3)$, which span $3\mathbb{Z} \times 3\mathbb{Z}$, so $G^{\mathrm{ab}} \cong C_3 \times C_3$. It is finite, and there are as many relators as generators, so the abelianisation gives no infinite image. A concrete group in which the images can be seen to generate something infinite is needed. The relators say: three elements of order $3$, $a$, $b$ and $ab$; rotations through a third of a turn about three points of the plane behave like that.
+*How the choice could be made.* Try the abelianisation first. The exponent-sum vectors are $(3, 0)$, $(0, 3)$ and $(3, 3)$, which span $3\mathbb{Z} \times 3\mathbb{Z}$, so $G^{\mathrm{ab}} \cong C_3 \times C_3$. It is finite, so no abelian image of $G$ is infinite, and the abelianisation cannot show that $G$ is infinite. A concrete group in which the images can be seen to generate something infinite is needed. The relators say: three elements of order $3$, $a$, $b$ and $ab$; rotations through a third of a turn about three points of the plane behave like that.
 
 Let $\omega = e^{2\pi i/3}$, so that $\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$, and consider the bijections of the complex plane
 
@@ -507,7 +509,7 @@ This is the translation by $\omega - 1 \ne 0$. Its $k$-th power is the translati
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.abelianise.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Let $G = \langle x, y \mid x^2 = y^2 \rangle$.
 
 (a) Show that $x \ne y$ in $G$.
@@ -543,7 +545,7 @@ a translation, whose $k$-th power moves every point by $k$ in the second coordin
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.abelianise.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a group of order $4m$ with $m$ odd, and suppose $G$ has an element of order $4$. Show that $G$ has a normal subgroup of order $m$.
 
 <details>
@@ -561,23 +563,23 @@ $K$ has order twice an odd number, so it has a subgroup $L$ of index $2$, normal
 
 **Techniques.** [[tech.abelianise]], twice, through the sign of the regular representation; [[tech.pass-through-a-characteristic-subgroup]] for the normality of $L$ in $G$.
 
-**Where else.** [[grp.permutations.order-twice-odd]], whose general form is this argument with $2^a$ in place of $4$; [[grp.extensions.cyclic-sylow-smallest-prime]], which reaches the same conclusion by the transfer; [[tech.abelianise.eg-order-twice-odd]].
+**Where else.** [[grp.permutations.order-twice-odd]], whose case $a = 2$ is the first step here (it gives a normal subgroup of index $2$ only; the second step and the uniqueness are not in it); [[grp.extensions.cyclic-sylow-smallest-prime]], which gives a normal subgroup of order $m$ whenever the Sylow $2$-subgroup is cyclic, by the transfer; [[tech.abelianise.eg-order-twice-odd]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.abelianise.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.abelianise.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** For integers $l, m, n \ge 2$ let $T(l, m, n) = \langle a, b \mid a^l,\ b^m,\ (ab)^n \rangle$.
 
-(a) Compute the abelianisation of $T(2, 3, n)$ for $n = 2, 3, 4, 5, 6, 7$, and compare with what is known about these groups.
+(a) For $n = 2, 3, 4, 5, 6, 7$, find the largest abelian group onto which $T(2, 3, n)$ maps, and compare with what is known about these groups.
 
-(b) Find a formula for the order of $T(l, m, n)^{\mathrm{ab}}$.
+(b) For general $l, m, n$, find a formula for the order of the largest abelian group onto which $T(l, m, n)$ maps.
 
-(c) For which $(l, m, n)$ is the abelianisation trivial? What can be said about those groups?
+(c) For which $(l, m, n)$ does $T(l, m, n)$ have no non-trivial homomorphism to an abelian group? What can be said about those groups?
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* Abelianisations of presented groups are computed from exponent sums, and that is mechanical. The exploration is in what the answers say about the groups, and where they say nothing.
+*How the choice could be made.* Every homomorphism to an abelian group factors through the abelianisation, and every abelian group onto which $T(l, m, n)$ maps is a quotient of it, so the largest one is the abelianisation; for a presented group it is computed from exponent sums, and that is mechanical. Here the choice of move is the easy part, and the statement says nearly as much; the exercise is an exploration of what the answers say about the groups, and of where they say nothing.
 
 **(b) first.** The exponent-sum vectors are $(l, 0)$, $(0, m)$ and $(n, n)$. The first two span a subgroup of finite index in $\mathbb{Z}^2$, so the abelianisation is finite. *Its order is $\gcd(lm, ln, mn)$, and it is $C_{d_1} \times C_{d_2}$ with $d_1 = \gcd(l, m, n)$ and $d_1 d_2 = \gcd(lm, ln, mn)$.* The reason: by [[grp.abelian.smith-normal-form]] there are integer matrices $P$ and $Q$ with integer inverses such that $P M Q$ is diagonal with entries $d_1, d_2$ (and a row of zeros), where $M$ is the $3 \times 2$ matrix with these rows; the quotient is then $\mathbb{Z}/d_1 \times \mathbb{Z}/d_2$. Multiplying $M$ by such matrices does not change the greatest common divisor of its entries, or of its $2 \times 2$ minors: each entry or minor of the product is an integer combination of entries or minors of $M$, and $P^{-1}$, $Q^{-1}$ give the reverse. For the diagonal form these are $d_1$ and $d_1 d_2$. For $M$ they are $\gcd(l, m, n)$ and $\gcd(lm, ln, mn)$, the minors being $lm$, $ln$ and $-mn$.
 
@@ -594,7 +596,7 @@ The identifications for $n \le 5$ are [[grp.free.polyhedral-presentations]], and
 
 **(c)** *The abelianisation is trivial exactly when $l$, $m$, $n$ are pairwise coprime.* If a prime $p$ divides two of them, it divides each of $lm$, $ln$, $mn$. Conversely, if a prime $p$ divides all of $lm$, $ln$, $mn$, then from $p \mid lm$ it divides $l$ or $m$, say $l$; then $p \nmid m$ and $p \nmid n$ if they are pairwise coprime, but $p \mid mn$ forces $p \mid m$ or $p \mid n$, a contradiction. The case where $p$ divides $m$ is the same with the letters exchanged.
 
-So $T(2, 3, 5)$, $T(2, 3, 7)$, $T(2, 5, 7)$, $T(3, 4, 5)$ and so on all have trivial abelianisation, and the move says nothing about them. They are not trivial. $T(2, 3, 5) \cong A_5$. For $T(2, 3, 7)$: the permutations $x = (1\,4)(2\,7)$ and $y = (1\,2\,3)(4\,5\,6)$ of seven points have orders $2$ and $3$, their product $xy = (1\,7\,2\,3\,4\,5\,6)$ has order $7$, so by [[grp.free.von-dyck]] $T(2, 3, 7)$ maps onto the group they generate, which has $168$ elements; it is the simple group of order $168$ ([[grp.zoo.psl2-f7]]).
+So $T(2, 3, 5)$, $T(2, 3, 7)$, $T(2, 5, 7)$, $T(3, 4, 5)$ and so on all have trivial abelianisation, and the move says nothing about them. They are not trivial, and each can be seen to be non-trivial by a homomorphism onto a group of permutations ([[grp.free.von-dyck]]): images $x$ of $a$ and $y$ of $b$ with $x^l$, $y^m$ and $(xy)^n$ the identity. $T(2, 3, 5) \cong A_5$. For $T(2, 3, 7)$: the permutations $x = (1\,4)(2\,7)$ and $y = (1\,2\,3)(4\,5\,6)$ of seven points have orders $2$ and $3$, and their product $xy = (1\,7\,2\,3\,4\,5\,6)$ has order $7$, so $T(2, 3, 7)$ maps onto the group they generate, which has $168$ elements; that group is in fact isomorphic to $PSL_2(\mathbb{F}_7)$ ([[grp.zoo.psl2-f7]]), which is stated here and not shown. For $T(2, 5, 7)$: $x = (1\,7)(2\,5)$ and $y = (3\,7\,4\,5\,6)$ have orders $2$ and $5$, and $xy$ has order $7$; they generate a group of order $2520$. For $T(3, 4, 5)$: $x = (1\,3\,2)(4\,5\,6)$ and $y = (1\,4)(2\,3\,5\,6)$ have orders $3$ and $4$, and $xy$ has order $5$; they generate a group of order $360$. Beyond non-triviality, all of them except $T(2, 3, 5)$ are infinite, by the criterion below.
 
 *What else a reader might find.* $T(l, m, n)$ is finite exactly when $\frac{1}{l} + \frac{1}{m} + \frac{1}{n} > 1$ (stated in [[grp.free.polyhedral-presentations]], not proved here). Among pairwise coprime triples only $(2, 3, 5)$ and its rearrangements satisfy this, so all the others are infinite groups with no non-trivial abelian quotient. For $(l, m, n) = (2, 2, n)$ the formula gives $C_2$ for $n$ odd and $C_2 \times C_2$ for $n$ even, the abelianisation of $D_n$; for $(3, 3, 3)$ it gives $C_3 \times C_3$, as in Exercise 12.
 
@@ -618,12 +620,33 @@ The move is [[tech.abelianise]] in the registry. Places where it is used, or whe
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not yet been attacked: no second agent has re-derived its arguments, and the front matter records no objections for that reason. No unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson has been written, scripted and attacked once. Every unit was examined by the attacker, every objection below is resolved (fixed or answered), and every unit is marked `attacked`; those whose concrete claims are all asserted by the script are marked `attacked,script`. No objection is open and no unit is disputed. The fixes have not been re-attacked. Nothing here has been read by a mathematician.
+
+**Attack, round 1 (2026-12-05).** A second agent, given only the text, re-derived the problems, the worked instances, the false statements, the near-technique comparisons and the exercises, and checked its own computations by script. It found sound: Problems 1 to 3, the move, the other parts of the worked instances, the witnesses of all three false statements and their minimality, all eight near-technique comparisons, and Exercises 1 to 4, 6, 7, 9 to 14 apart from the items below. It raised sixteen objections.
+
+1. *error*, [[tech.abelianise.eg-trefoil-group-is-infinite]]. The heading "A group with one relator is infinite" is false as stated: $\langle x \mid x^2 \rangle$ has one relator and is $C_2$; the argument works because there are two generators and one relator. Fixed: the heading is now "The trefoil group is infinite".
+2. *error*, [[x.tech.abelianise.12]], "How the choice could be made". It said there are as many relators as generators; there are three relators and two generators, and the remark was not needed. Fixed: the clause now says that $G^{\mathrm{ab}} \cong C_3 \times C_3$ is finite, so no abelian image of $G$ is infinite.
+3. *error*, the cue (not a unit), the bullet on subgroups of index $3$ or more. It said that a normal subgroup of such index need not have abelian quotient; for index $3$, $4$, $5$, any prime and any square of a prime the quotient is abelian, since every group of that order is, and Exercise 3 and item 2 of the move rely on exactly this. The first non-abelian quotient is at index $6$. Fixed: the bullet now says that such a subgroup need not be normal (the three subgroups of index $3$ in $S_3$), that if it is normal of index $p$ or $p^2$ the move applies ([[grp.pgroups.order-p-squared]]), and gives $V_4$ in $S_4$, of index $6$, as a normal subgroup with non-abelian quotient. Item 2 of the move and the last paragraph of [[tech.abelianise.false-subgroups-of-every-index]] now also mention index $p^2$.
+4. *unclear*, Problem 2 (not a unit) and the comparison with [[tech.track-a-parity-invariant]]. The solution put half the weight on the sign giving $S_n' \le A_n$, an inclusion the uniqueness argument never uses: it uses $A_n \le S_n'$, and the sign gives existence. The comparison repeated this, and said that no computation with commutators could replace the parity argument, which is false for any fixed $n$. Fixed: the solution now says that the sign gives existence, that uniqueness rests only on $A_n \le S_n'$ (every $3$-cycle is a commutator), and that $S_n' \le A_n$ is true but unused; the comparison says the same, notes that for one small $n$ a list of commutators would do ($S_4'$ has $12$ elements), and claims the role of the parity argument only for general $n$. The comparison with [[tech.write-generators-as-commutators]] now says that Problem 2 needed only the bound $A_n \le S_n'$. The script asserts that $S_4'$ has $12$ elements.
+5. *unclear*, [[x.tech.abelianise.05]] and the $GL_2(\mathbb{F}_3)$ item of [[tech.abelianise.eg-subgroups-of-index-two]]. "The exceptions there are over $\mathbb{F}_2$ only" misreported [[grp.linear.sl-perfect]], which lists $SL_2(\mathbb{F}_2)$ and $SL_2(\mathbb{F}_3)$ as exceptions to perfectness, and $GL_2(\mathbb{F}_2)$ as the only exception to $GL_n(F)' = SL_n(F)$; a reader who saw $SL_2(\mathbb{F}_3)$ listed could doubt the worked instance. Fixed: Exercise 5 now cites the statement $GL_n(F)' = SL_n(F)$ with its one exception $GL_2(\mathbb{F}_2)$, and the worked instance says that $SL_2(\mathbb{F}_3)$ is not perfect but is still the derived subgroup of $GL_2(\mathbb{F}_3)$. The script asserts both (the derived subgroup of $SL_2(\mathbb{F}_3)$ has $8$ elements).
+6. *gap*, [[x.tech.abelianise.05]], last paragraph. "In fact it is the subgroup they generate" was not proved. Fixed as proposed: the subgroup $S$ generated by the squares is normal, $G/S$ has every element of order at most $2$ and so is abelian, so $S$ contains $SL_2(\mathbb{F}_5)$ and is the preimage of $\det(S)$, which contains $\lbrace 1, 4 \rbrace$ and by Problem 3 lies in it. The script asserts that the squares are closed under conjugation and generate exactly the matrices of determinant $1$ or $4$.
+7. *unclear*, [[tech.abelianise.eg-commutators-under-central-index]] and its entry below. The instances were vacuous: in $Q_8$, $D_4$, $S_3$, $D_6$ and the Heisenberg group of order $27$ the exponent divides $n$, so $g \mapsto g^n$ is trivial and the check tested nothing. Fixed: the unit now says so, and adds $C_4 \times S_3$ ($n = 6$, $(c, \sigma) \mapsto (c^2, e)$, not trivial) and $Q_8 \times C_3$ ($n = 4$, $(q, c) \mapsto (1, c)$). The script asserts for both the centre, the formula for $g^n$, that it is a homomorphism into the centre with an image of $2$ and $3$ elements, and that it kills the derived subgroup, which it computes.
+8. *nit*, [[x.tech.abelianise.08]]. The five points were named $a, b, c, d, e$, and the same sentence said $(d\,e)$ squares to $e$, the identity. Fixed: the points are now $p, q, r, s, t$, and $(s\,t)$ squares to the identity.
+9. *unclear*, [[x.tech.abelianise.14]], "Where else", and the comparison with [[tech.use-the-transfer]]. [[grp.permutations.order-twice-odd]] was called the general form of the argument with $2^a$ in place of $4$; as written in its lesson it gives only a normal subgroup of index $2$, so it is the first step of Exercise 14 and not the iteration or the uniqueness. The comparison said the sign "only gives index $2$", awkward next to Exercise 14. Fixed as proposed: "Where else" now says that its case $a = 2$ is the first step here and that the rest is not in it, and points to [[grp.extensions.cyclic-sylow-smallest-prime]] for the normal subgroup of order $m$; the comparison says that each application of the sign gives index $2$ and that Exercise 14 applies it twice.
+10. *gap* (minor), [[x.tech.abelianise.15]] (c). "They are not trivial" was asserted for $T(2, 5, 7)$ and $T(3, 4, 5)$ before any reason, and the group of order $168$ was identified with $PSL_2(\mathbb{F}_7)$ without argument. Fixed: each of the four groups named is now shown non-trivial by an explicit homomorphism onto a group of permutations ($A_5$; the group of order $168$; for $T(2, 5, 7)$ a group of order $2520$ on seven points; for $T(3, 4, 5)$ a group of order $360$ on six points), with a forward pointer to the finiteness criterion for their being infinite; the identification with $PSL_2(\mathbb{F}_7)$ is now marked as stated, not shown. The script asserts the orders of the new permutations, of their products and of the groups they generate.
+11. *nit*, [[x.tech.abelianise.15]], statement. Parts (a) to (c) said "compute the abelianisation", naming the move in an exercise that sits under "Choose the technique". Fixed: the parts now ask for the largest abelian group onto which the group maps, and whether it has a non-trivial homomorphism to an abelian group; the solution's first paragraph says that the choice is the easy part here and that the exercise is an exploration.
+12. *gap*, [[tech.abelianise.false-same-image-means-conjugate]], [[tech.abelianise.false-subgroups-of-every-index]] and this record. The identity $y = (xy)\,x\,(xy)^{-1}$ in the trefoil group was stated without derivation, and it, the claim that the transpositions of $S_n$ form one class of sign $-1$, and $S_4/V_4 \cong S_3$ were not asserted by the script, though both units were marked `script`. Fixed: the unit now derives the identity from $xyx = yxy$ in one line; the script asserts it in the image in $S_3$, asserts the class and sign of the transpositions for $n \le 6$, and asserts $S_4/V_4 \cong S_3$ through the action of $S_4$ on the three ways of splitting four points into two pairs (a homomorphism onto $S_3$ with kernel $V_4$).
+13. *nit*, [[tech.abelianise.false-trivial-abelianisation-means-trivial]], "Why it is tempting". "Every group of order less than $60$ has a non-trivial abelian quotient" is false for the trivial group. Fixed: "every non-trivial group of order less than $60$".
+14. *nit*, [[tech.abelianise.eg-rank-of-a-free-group]]. With $n$ finite the case $n = 0$ is allowed, and then $F_0$ is not countably infinite. Fixed: the unit now says that $F_0$ is trivial and the others are not, and that both groups are countably infinite for $m, n \ge 1$.
+15. *nit*, [[tech.abelianise.eg-psl-inside-pgl]], the case $F = \mathbb{Q}$. The independence of $-1$ and the primes modulo squares was asserted without reason. Fixed: by unique factorisation, a product of $-1$ and distinct primes with at least one factor is negative or has a prime to an odd power, so is not a square.
+16. *nit*, [[tech.abelianise.eg-subgroups-of-index-two]], closing sentence. It said that without the move a subgroup of index $2$ in $GL_2(\mathbb{F}_3)$ would have to be found among subsets of $24$ elements; existence is immediate from the determinant, and what the move adds is uniqueness. Fixed: the sentence now says so.
+
+The attacker also noted that the registry cue "whether a group given by a presentation is trivial" should say "non-trivial"; that is recorded in the proposals for the registry and is not part of this lesson.
 
 **Script.** `checks/abelianise.py` runs in about ten seconds and prints one line for each unit it checks. It builds each finite group concretely (permutations, matrices over $\mathbb{F}_3$ and $\mathbb{F}_5$, pairs with a twisted product) and counts homomorphisms by trying every choice of images of generators and building the map element by element, without using abelianisations; it finds subgroups of index $2$ as unions of conjugacy classes closed under products, and derived subgroups as the subgroups generated by all commutators. Abelianisations of presentations are computed by Smith normal form in `sympy`, and orders of presented groups by coset enumeration in `sympy`.
 
-**Units marked `script`.** Every concrete claim in the unit is asserted: [[tech.abelianise.eg-subgroups-of-index-two]] (the counts and the subgroups for $D_5$, $D_6$, $Q_8$, $A_4$ and $GL_2(\mathbb{F}_3)$, and the orders of their abelianisations), [[tech.abelianise.eg-trefoil-group-is-infinite]], the three false statements, and Exercises 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 13. For the false statements, the minimality of each witness is argued in the text from cited theorems ([[grp.solvable.order-below-60-solvable]], [[grp.solvable.smallest-nonsolvable-group]], [[grp.classification.order-up-to-7]]); the script does not check those theorems. In Exercise 12 the script checks the model in exact arithmetic in $\mathbb{Z}[\omega]$. In Exercise 13 it checks the identities of the model on a grid of points, which with the formulas given is a check of the algebra and not a proof. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well, including that the presentation of Problem 1 defines a group of order $8$ in which $i, j \in Q_8$ satisfy the relations, and that its twin defines the trivial group.
+**Units marked `attacked,script`.** Every concrete claim in the unit is asserted: [[tech.abelianise.eg-subgroups-of-index-two]] (the counts and the subgroups for $D_5$, $D_6$, $Q_8$, $A_4$ and $GL_2(\mathbb{F}_3)$, and the orders of their abelianisations), [[tech.abelianise.eg-trefoil-group-is-infinite]], the three false statements (including, since round 1, the trefoil identity in its image in $S_3$, the class and sign of the transpositions of $S_n$ for $n \le 6$, and $S_4/V_4 \cong S_3$), and Exercises 1, 3, 4, 5 (including that the products of squares are exactly the matrices of determinant $1$ or $4$), 6, 7, 8, 9, 10, 11, 12 and 13. For the false statements, the minimality of each witness is argued in the text from cited theorems ([[grp.solvable.order-below-60-solvable]], [[grp.solvable.smallest-nonsolvable-group]], [[grp.classification.order-up-to-7]]); the script does not check those theorems. In Exercise 12 the script checks the model in exact arithmetic in $\mathbb{Z}[\omega]$. In Exercise 13 it checks the identities of the model on a grid of points, which with the formulas given is a check of the algebra and not a proof. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well, including that the presentation of Problem 1 defines a group of order $8$ in which $i, j \in Q_8$ satisfy the relations, and that its twin defines the trivial group.
 
-**Units marked `none` for which the script checks instances only.** Each of these makes a claim for a whole family that a script cannot assert in full. [[tech.abelianise.eg-rank-of-a-free-group]]: the counts $2^n$ for $n \le 4$. [[tech.abelianise.eg-psl-inside-pgl]]: index and membership for $\mathbb{F}_2$, $\mathbb{F}_3$, $\mathbb{F}_5$, $\mathbb{F}_7$; the cases $\mathbb{R}$, $\mathbb{C}$ and $\mathbb{Q}$ are not checked. [[tech.abelianise.eg-order-twice-odd]]: seven groups of orders $6$ to $30$. [[tech.abelianise.eg-commutators-under-central-index]]: $Q_8$, $D_4$, $S_3$, $D_6$ and the Heisenberg group of order $27$, for each of which the script checks that $g \mapsto g^n$ is a homomorphism into the centre and that it kills the derived subgroup. Exercise 2: $S_3$ to $S_6$. Exercise 14: six groups, of orders $12$, $20$ and $28$. Exercise 15: the abelianisations for nine triples, the criterion of part (c) for all $l, m, n \le 8$, the orders $6$, $12$, $24$, $60$ by coset enumeration, and the two permutations of seven points with the group of order $168$ they generate.
+**Units marked `attacked` only, for which the script checks instances only.** Each of these makes a claim for a whole family that a script cannot assert in full. [[tech.abelianise.eg-rank-of-a-free-group]]: the counts $2^n$ for $n \le 4$. [[tech.abelianise.eg-psl-inside-pgl]]: index and membership for $\mathbb{F}_2$, $\mathbb{F}_3$, $\mathbb{F}_5$, $\mathbb{F}_7$; the cases $\mathbb{R}$, $\mathbb{C}$ and $\mathbb{Q}$ are not checked. [[tech.abelianise.eg-order-twice-odd]]: seven groups of orders $6$ to $30$. [[tech.abelianise.eg-commutators-under-central-index]]: $Q_8$, $D_4$, $S_3$, $D_6$ and the Heisenberg group of order $27$, where $g \mapsto g^n$ is trivial and the check is vacuous (objection 7), and $C_4 \times S_3$ and $Q_8 \times C_3$, where it is not; for each the script checks that $g \mapsto g^n$ is a homomorphism into the centre and that it kills the derived subgroup, and for the last two the formulas given in the text. Exercise 2: $S_3$ to $S_6$. Exercise 14: six groups, of orders $12$, $20$ and $28$. Exercise 15: the abelianisations for nine triples, the criterion of part (c) for all $l, m, n \le 8$, the orders $6$, $12$, $24$, $60$ by coset enumeration, the two permutations of seven points with the group of order $168$ they generate, and the permutations for $T(2, 5, 7)$ and $T(3, 4, 5)$ with the groups of order $2520$ and $360$ they generate.
 
-**Not checked by the script.** That the group of order $168$ in Exercise 15 is the simple group [[grp.zoo.psl2-f7]]; the finiteness criterion $\frac{1}{l} + \frac{1}{m} + \frac{1}{n} > 1$, which is cited; the cardinal arithmetic in the last paragraph of [[tech.abelianise.eg-rank-of-a-free-group]]; and the statements cited from other clusters, which are taken from the units named, some of them planned and not yet written.
+**Not checked by the script.** That the group of order $168$ in Exercise 15 is isomorphic to $PSL_2(\mathbb{F}_7)$ ([[grp.zoo.psl2-f7]]); the finiteness criterion $\frac{1}{l} + \frac{1}{m} + \frac{1}{n} > 1$, which is cited; the cardinal arithmetic in the last paragraph of [[tech.abelianise.eg-rank-of-a-free-group]]; and the statements cited from other clusters, which are taken from the units named, some of them planned and not yet written.

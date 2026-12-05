@@ -10,7 +10,7 @@ near:
   - tech.track-a-parity-invariant
 checks:
   scripts: [checks/check-well-definedness.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 17, open: 0}
 ---
 
 # Check that the definition does not depend on the choice
@@ -86,6 +86,8 @@ In each problem something was defined from a *name* of an object rather than fro
 
 How the two names were compared differed. In Problems 1 and 2 two names are linked by a formula ($x' = x + k$, $x' = xz$), so one name can be substituted into the rule and the result simplified. In Problem 3 two factorisations of one permutation are not linked by any usable formula, so each was compared with a quantity that needs no choice, $n - c(\sigma)$, and they agree because both agree with it.
 
+The share of the work differs too. In Problems 1 and 2 the substitution is the whole solution. In Problem 3 the move only sets the task (find a quantity that needs no choice and compare each factorisation with it); finding $n - c(\sigma)$ and showing that every transposition changes its parity is a second technique, [[tech.track-a-parity-invariant]], which does most of the work.
+
 In Problem 1 the comparison also found where the rule breaks: two names of one class with different outputs settle the matter.
 
 In each, the check produced a map and no more. Whether it is a bijection (Problem 1), how many values it takes (Problem 2) or whether it is a homomorphism needed a separate argument.
@@ -97,7 +99,7 @@ In each, the check produced a map and no more. Whether it is a bijection (Proble
 A definition reads "pick a name $a$ of the object $A$; let $F(A)$ be $f(a)$". Before using $F$, take two names $a$ and $a'$ of the same object and show $f(a) = f(a')$, where "$=$" is equality in the place where $F$ is to take its values (often itself a set of classes, as in Problem 1).
 
 - **When names are linked by a formula**, substitute. For left cosets of $H$: $aH = a'H$ means $a' = ah$ with $h \in H$ ([[grp.cosets.coset-equality]]), so the task is $f(ah) = f(a)$ for all $a$ and all $h \in H$.
-- **When the definition makes several choices**, change one at a time, holding the others fixed, and join the steps; this is enough because equality is transitive ([[tech.change-one-argument-at-a-time]]).
+- **When the definition makes several choices**, change one at a time, holding the others fixed, and join the steps; this is enough because equality is transitive ([[tech.change-one-argument-at-a-time]], proposed by the order cluster and not yet in the registry).
 - **When names are not linked by a usable formula** (two bases, two factorisations, two decompositions), show that $f(a)$ equals some quantity $Q(A)$ defined with no choice at all. Then $f(a) = Q(A) = f(a')$.
 - **When the definition chooses a whole transversal** (one name for each of many objects at once), write the second transversal in terms of the first, $s_i = t_i k_i$, and follow how each piece of the output changes. Often each piece does change and only some combination of them does not.
 
@@ -117,17 +119,17 @@ Reach for the move when a definition, yours or someone else's, contains a choice
 
 What looks like the cue and is not:
 
-- **A choice made inside a proof, not inside a definition.** "Choose $g$ with $gZ$ generating $G/Z$; then every element is $g^k z$…" uses the choice to prove a statement that does not mention it. Any choice will do, and nothing needs checking. Exercise 17 is such a case.
-- **A definition from the whole class.** "The product of the subsets $aN$ and $bN$" or "the set of inverses of the elements of $gH$" names no representative, so there is nothing to check; finding such a definition is [[tech.define-without-choosing]].
+- **A choice made inside a proof, not inside a definition.** "Choose $g$ with $gZ$ generating $G/Z$; then every element is $g^k z$…" uses the choice to prove a statement that does not mention it. Any choice will do, and nothing needs checking.
+- **A definition from the whole class.** "The product of the subsets $aN$ and $bN$" or "the set of inverses of the elements of $gH$" names no representative, so there is nothing to check; finding such a definition is [[tech.define-without-choosing]] (proposed by the order cluster and not yet in the registry).
 - **A map out of a quotient that comes from a homomorphism defined on the whole group.** Then [[grp.homs.quotient-universal-property]] has done the check once and for all, and what remains is to show that the subgroup lies in the kernel ([[tech.factor-through-the-quotient]]).
-- **A choice that is part of the data.** "Fix a generator $g$ of $C_n$; then $k \mapsto g^k$…" gives different maps for different $g$, and that is intended: the map depends on $g$ and says so. Well-definedness is owed only for choices that the notation hides.
+- **A choice that is part of the data.** "Fix a generator $g$ of $C_n$; then the integer $k$ goes to $g^k$…" gives different maps for different $g$, and that is intended: the map depends on $g$ and says so. Well-definedness is owed only for choices that the notation hides. The same sentence hides one if $k$ is read as a residue modulo $n$: then $k$ is a chosen name of its class, and the check ($g^{k + n} = g^k g^n = g^k$, as $g^n = e$) is owed.
 - **A choice of canonical names.** Taking the least non-negative representative of each residue class gives a map without any check, but it moves the check to the next step; see the third false statement below.
 
 ## Worked instances
 
-The five instances go from a case where the move is the whole content to one where the statement served does not look like a definition at all and each piece of the output changes with the choice.
+The five instances go in order of increasing disguise. In the first the move is the whole content. In the fourth, the rank, the statement served does not look like a definition at all. In the fifth, the transfer, the statement is a definition, but each piece of the output changes with the choice and only their product does not.
 
-<!-- unit: kind=example id=tech.check-well-definedness.eg-coset-product check=none -->
+<!-- unit: kind=example id=tech.check-well-definedness.eg-coset-product check=attacked -->
 **Multiplying cosets of a normal subgroup.** *Serves* [[grp.cosets.coset-multiplication-well-defined]] and [[grp.cosets.quotient-group]].
 
 Let $N$ be a normal subgroup of $G$. The rule $(aN)(bN) = abN$ chooses a name for each factor. Change both: $a' = an$ and $b' = bm$ with $n, m \in N$. Then
@@ -138,7 +140,7 @@ and $b^{-1} n b \in N$ because $N$ is normal, so $a'b' \in abN$ and $a'b'N = abN
 
 The check is not only enough but forced. Suppose $H \le G$ and the rule $(aH)(bH) = abH$ is well defined. The elements $e$ and $h \in H$ both name the coset $H$; multiplying each by the name $g$ of a coset $gH$ gives $gH$ and $hgH$, which must be equal. So $hg \in gH$, that is, $g^{-1} h g \in H$, for all $g \in G$ and $h \in H$: $H$ is normal. Normality is exactly what the check uses.
 
-<!-- unit: kind=example id=tech.check-well-definedness.eg-induced-map check=script -->
+<!-- unit: kind=example id=tech.check-well-definedness.eg-induced-map check=attacked,script -->
 **The map on cosets in the first isomorphism theorem.** *Serves* [[grp.homs.first-isomorphism]].
 
 Let $f \colon G \to H$ be a homomorphism with kernel $K$. The rule $gK \mapsto f(g)$ chooses a name $g$. Another name is $gk$ with $k \in K$, and $f(gk) = f(g) f(k) = f(g)$. So the rule defines a map $\bar f \colon G/K \to H$.
@@ -147,7 +149,7 @@ Read backwards, the same computation is injectivity. If $f(g) = f(g')$ then $f(g
 
 The two directions come apart when the subgroup is smaller than the kernel. With $f$ the sign $S_4 \to \lbrace 1, -1 \rbrace$, the rule $gM \mapsto \operatorname{sgn}(g)$ is well defined both for $M = A_4$, the kernel, and for $M = V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which lies inside it; for $M = A_4$ it is injective, and for $M = V_4$ it sends the $6$ cosets onto $2$ values.
 
-<!-- unit: kind=example id=tech.check-well-definedness.eg-projective-line check=script -->
+<!-- unit: kind=example id=tech.check-well-definedness.eg-projective-line check=attacked,script -->
 **The projective group acts on lines.** *Serves* [[grp.linear.projective-groups]] and [[grp.linear.exceptional-isomorphisms]].
 
 Let $F$ be a field and let $P$ be the set of lines through the origin in $F^2$. Write $\langle v \rangle$ for the line spanned by a non-zero vector $v$; then $\langle v \rangle = \langle v' \rangle$ exactly when $v' = \mu v$ with $\mu \ne 0$. Let $Z$ be the group of non-zero scalar matrices $\lambda I$, which is the centre of $GL_2(F)$ ([[grp.linear.centre-of-gl]]), and write $[A]$ for the coset $AZ$ in $PGL_2(F) = GL_2(F)/Z$. The rule
@@ -160,18 +162,18 @@ It is an action: $[I] \cdot \langle v \rangle = \langle v \rangle$, and $[A] \cd
 
 Over the field $F_3$ with three elements: $F_3^2$ has $8$ non-zero vectors and each line contains $2$ of them, so $P$ has $4$ elements. $GL_2(F_3)$ has $(9 - 1)(9 - 3) = 48$ elements ([[grp.linear.order-of-gl]]) and $Z$ has $2$, so $PGL_2(F_3)$ has $24$. A faithful action on $4$ points is an injective homomorphism into $S_4$, which also has $24$ elements, so $PGL_2(F_3) \cong S_4$.
 
-<!-- unit: kind=example id=tech.check-well-definedness.eg-rank check=none -->
+<!-- unit: kind=example id=tech.check-well-definedness.eg-rank check=attacked -->
 **The rank of a free abelian group.** *Serves* [[grp.abelian.rank-well-defined]].
 
-Let $F$ be an abelian group, written additively, with a basis $e_1, \dots, e_n$: every element of $F$ is $a_1 e_1 + \dots + a_n e_n$ for exactly one list of integers $a_1, \dots, a_n$. The rank is defined as "the number of elements of a basis", which chooses a basis. Two bases of $F$ are related by an invertible integer matrix, but nothing about the sizes can be read off that relation without more theory. So compare each basis with a quantity that needs no basis: the quotient $F/2F$, where $2F = \lbrace 2x : x \in F \rbrace$.
+Let $F$ be an abelian group, written additively, with a basis $e_1, \dots, e_n$: every element of $F$ is $a_1 e_1 + \dots + a_n e_n$ for exactly one list of integers $a_1, \dots, a_n$. Bases here are finite lists. The rank is defined as "the number of elements of a basis", which chooses a basis. If $f_1, \dots, f_m$ is a second basis, writing each $f_j$ in the $e_i$ and each $e_i$ in the $f_j$ gives an integer matrix $P$ with $n$ rows and $m$ columns and an integer matrix $Q$ with $m$ rows and $n$ columns such that $PQ$ and $QP$ are identity matrices; but nothing about $n$ and $m$ can be read off that relation without the theory of rank for matrices. So compare each basis with a quantity that needs no basis: the quotient $F/2F$, where $2F = \lbrace 2x : x \in F \rbrace$.
 
-Given the basis $e_1, \dots, e_n$, the rule $a_1 e_1 + \dots + a_n e_n \mapsto (a_1 \bmod 2, \dots, a_n \bmod 2)$ is a map $F \to (\mathbb{Z}/2)^n$, because the coefficients are unique. It is a homomorphism and it is onto. Its kernel is the set of elements all of whose coefficients are even, which is $2F$. By [[grp.homs.first-isomorphism]], $F/2F \cong (\mathbb{Z}/2)^n$ has $2^n$ elements. If $f_1, \dots, f_m$ is another basis, the same argument gives $\lvert F/2F \rvert = 2^m$. So $2^n = 2^m$ and $n = m$. (If $F$ had one finite basis and one infinite basis, $F/2F$ would be both finite and infinite.)
+Given the basis $e_1, \dots, e_n$, the rule $a_1 e_1 + \dots + a_n e_n \mapsto (a_1 \bmod 2, \dots, a_n \bmod 2)$ is a map $F \to (\mathbb{Z}/2)^n$, because the coefficients are unique. It is a homomorphism: adding $\sum a_i e_i$ and $\sum b_i e_i$ gives $\sum (a_i + b_i) e_i$, so by uniqueness the coefficients of a sum are the sums of the coefficients. It is onto: a list of residues $(c_1, \dots, c_n)$ with each $c_i \in \lbrace 0, 1 \rbrace$ is the image of $c_1 e_1 + \dots + c_n e_n$. Its kernel is the set of elements all of whose coefficients are even, which is $2F$: such an element is $2 \sum (a_i/2) e_i$, and conversely $2 \sum b_i e_i$ has the even coefficients $2 b_i$. By [[grp.homs.first-isomorphism]], $F/2F \cong (\mathbb{Z}/2)^n$ has $2^n$ elements. The same argument with the basis $f_1, \dots, f_m$ gives $\lvert F/2F \rvert = 2^m$. So $2^n = 2^m$ and $n = m$.
 
 For instance $(1, 0), (0, 1)$ and $(2, 1), (1, 1)$ are two bases of $\mathbb{Z}^2$; the second is a basis because $(a, b) = (a - b)(2, 1) + (2b - a)(1, 1)$, with coefficients that are forced, as the matrix of the two vectors has determinant $2 \cdot 1 - 1 \cdot 1 = 1$. Both have $2$ elements, and $\mathbb{Z}^2/2\mathbb{Z}^2$ has $4$.
 
 The disguise is that the statement "the rank is well defined" names no map; the move shows up as the comparison of two choices through $\lvert F/2F \rvert$.
 
-<!-- unit: kind=example id=tech.check-well-definedness.eg-transfer check=script -->
+<!-- unit: kind=example id=tech.check-well-definedness.eg-transfer check=attacked,script -->
 **The transfer does not depend on the transversal.** *Serves* [[grp.extensions.transfer]].
 
 Let $H$ be a subgroup of index $n$ in $G$, let $H'$ be its derived subgroup, so that $H/H'$ is abelian ([[grp.solvable.derived-subgroup]]), and let $t_1, \dots, t_n$ be a left transversal of $H$. An element $g$ permutes the left cosets of $H$ ([[grp.actions.coset-action]]); write $g(i)$ for the index with $g t_i H = t_{g(i)} H$, and $h_i$ for the element of $H$ with
@@ -194,7 +196,7 @@ because $i \mapsto g(i)$ is a permutation of $1, \dots, n$, so the products of t
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.check-well-definedness.false-parity-for-conjugate-generators check=script -->
+<!-- unit: kind=false-statement id=tech.check-well-definedness.false-parity-for-conjugate-generators check=attacked,script -->
 **False: "as with transpositions, the parity of the number of factors is well defined for any generators that are all conjugate."**
 
 *The claim.* The $3$-cycles generate $A_n$ for $n \ge 3$ ([[grp.permutations.an-generated-by-3-cycles]]) and are all conjugate in $S_n$, just as the transpositions generate $S_n$ and are all conjugate. So if an even permutation is a product of $k$ three-cycles and also of $l$ three-cycles, then $k \equiv l \pmod 2$.
@@ -203,9 +205,11 @@ because $i \mapsto g(i)$ is a permutation of $1, \dots, n$, so the products of t
 
 *A witness.* In $S_3$: $(1\,3\,2)^2 = (1\,2\,3)$, because $(1\,3\,2)$ sends $1 \mapsto 3 \mapsto 2$, $2 \mapsto 1 \mapsto 3$, $3 \mapsto 2 \mapsto 1$. So $(1\,2\,3)$ is a product of one $3$-cycle and of two. The group generated, $A_3$, has order $3$, and $n = 3$ is the least $n$ for which $3$-cycles exist.
 
+In $A_3$ the two $3$-cycles are not conjugate to each other ($A_3$ is abelian), and in $A_4$ the eight $3$-cycles fall into two conjugacy classes, so a reader might blame the failure on that difference from transpositions, which are conjugate inside $S_n$, the group they generate. It is not the cause. The same equation $(1\,3\,2)^2 = (1\,2\,3)$ holds in $S_n$ for every $n \ge 3$, and for $n \ge 5$ all $3$-cycles are conjugate in $A_n$ itself, so the generators are as uniform as transpositions and the claim still fails.
+
 *The step that breaks.* Problem 3 used that each factor changes the number of cycles by exactly $1$, an odd amount. A $3$-cycle is a product of two transpositions, so multiplying by it changes the number of cycles by $-2$, $0$ or $2$: always an even amount, so the count of cycles carries no information about the parity of the number of $3$-cycles. In terms of relations: the parity of the number of factors is well defined exactly when every relation among the generators has even length, and $(1\,2\,3)^3 = e$ is a relation of length $3$. That is the check of [[tech.define-on-generators-and-check-relations]] for a homomorphism to $\lbrace 1, -1 \rbrace$ sending every generator to $-1$.
 
-<!-- unit: kind=false-statement id=tech.check-well-definedness.false-irredundant-generating-sets check=script -->
+<!-- unit: kind=false-statement id=tech.check-well-definedness.false-irredundant-generating-sets check=attacked,script -->
 **False: "every irredundant generating set of a free abelian group has as many elements as a basis."**
 
 *The claim.* Call a generating set *irredundant* if no element can be removed from it and leave a generating set. In a free abelian group of rank $n$, every irredundant generating set has $n$ elements; more generally, the number of elements of an irredundant generating set of a finitely generated abelian group does not depend on the set.
@@ -216,7 +220,7 @@ because $i \mapsto g(i)$ is a permutation of $1, \dots, n$, so the products of t
 
 *The step that breaks.* The rank argument compared each basis with the choice-free number $\lvert F/2F \rvert$, and it could do so because a basis of $F$ becomes a basis of $F/2F$ over the field with two elements. An irredundant generating set of $F$ becomes only a generating set of $F/2F$, which may be redundant there: in $\mathbb{Z}/2\mathbb{Z}$ the element $2$ becomes $0$. The chosen object no longer determines the choice-free quantity, so the comparison has nothing to pass through.
 
-<!-- unit: kind=false-statement id=tech.check-well-definedness.false-canonical-representatives check=script -->
+<!-- unit: kind=false-statement id=tech.check-well-definedness.false-canonical-representatives check=attacked,script -->
 **False: "with canonical representatives nothing needs checking."**
 
 *The claim.* If each class has a canonical name (the least non-negative residue, the reduced fraction) and a rule is applied to that name, then the resulting map exists, and it has every property that the rule has on names: for instance, it is a homomorphism if the rule is additive.
@@ -229,33 +233,33 @@ because $i \mapsto g(i)$ is a permutation of $1, \dots, n$, so the products of t
 
 ## Near techniques
 
-**[[tech.factor-through-the-quotient]].** Both prove that $G/Z(G)$ is isomorphic to the group $\operatorname{Inn}(G)$ of inner automorphisms ([[grp.homs.inner-automorphisms]]). Write $c_g$ for the automorphism $x \mapsto g x g^{-1}$. *By the move:* define $gZ \mapsto c_g$ and check: for $z$ central, $c_{gz}(x) = g z x z^{-1} g^{-1} = g x g^{-1}$, so $c_{gz} = c_g$. Then show separately that the map is a homomorphism, injective and onto $\operatorname{Inn}(G)$. *By factoring:* $g \mapsto c_g$ is a homomorphism $G \to \operatorname{Aut}(G)$ with image $\operatorname{Inn}(G)$, and $c_g$ is the identity exactly when $g$ commutes with every $x$, so its kernel is $Z(G)$; the first isomorphism theorem does the rest. Factoring does the check once, inside the proof of [[grp.homs.quotient-universal-property]], and delivers the homomorphism property at the same time; it is shorter whenever a homomorphism out of $G$ is in sight. It is not available when there is no homomorphism upstairs: in Problem 2 the commutator map is not a homomorphism and its source is a set of pairs of cosets; in the projective-line instance the input is a pair (matrix, vector); for the transfer no homomorphism out of $G$ is visible until independence of the transversal has been shown. Conversely Exercise 4 is a case where the move would work but factoring is the better tool. For $Q_8$ and for $D_4$ both routes give an inner automorphism group of order $4$.
+**[[tech.factor-through-the-quotient]].** Both prove that $G/Z(G)$ is isomorphic to the group $\operatorname{Inn}(G)$ of inner automorphisms ([[grp.homs.inner-automorphisms]]). Write $c_g$ for the automorphism $x \mapsto g x g^{-1}$. *By the move:* define $gZ \mapsto c_g$ and check: for $z$ central, $c_{gz}(x) = g z x z^{-1} g^{-1} = g x g^{-1}$, so $c_{gz} = c_g$. Then show separately that the map is a homomorphism, injective and onto $\operatorname{Inn}(G)$. *By factoring:* $g \mapsto c_g$ is a homomorphism $G \to \operatorname{Aut}(G)$ with image $\operatorname{Inn}(G)$, and $c_g$ is the identity exactly when $g$ commutes with every $x$, so its kernel is $Z(G)$; the first isomorphism theorem does the rest. Factoring does the check once, inside the proof of [[grp.homs.quotient-universal-property]], and delivers the homomorphism property at the same time; it is shorter whenever a homomorphism out of $G$ is in sight. It is not available when there is no homomorphism upstairs: in Problem 2 the commutator map is not a homomorphism and its source is a set of pairs of cosets; for the transfer no homomorphism out of $G$ is visible until independence of the transversal has been shown. In the projective-line instance it takes over half of the work. Once the move has shown that $\langle Av \rangle$ does not depend on the vector $v$ spanning the line, $A \mapsto (\langle v \rangle \mapsto \langle Av \rangle)$ is a homomorphism from $GL_2(F)$ to the group of permutations of $P$, the scalar matrices lie in its kernel, and factoring gives the action of $PGL_2(F)$ with no check on the matrix. The choice of vector is still the move's to check. For $Q_8$ and for $D_4$ both routes give an inner automorphism group of order $4$.
 
-**[[tech.turn-coset-equality-into-membership]].** This is the first line of the move whenever the objects are cosets: "$aH = a'H$" becomes "$a' = ah$ with $h \in H$", which puts the second name in a form that can be substituted (eg-coset-product, eg-induced-map, Problem 2). It also works alone, where no map is being defined: to show that a left coset that equals some right coset equals the right coset through the same element (Exercise 10), membership is the whole argument. And the move often needs more than it: when the objects are not cosets (factorisations in Problem 3, bases in the rank instance), there is no membership to turn to.
+**[[tech.turn-coset-equality-into-membership]].** This is the first line of the move whenever the objects are cosets: "$aH = a'H$" becomes "$a' = ah$ with $h \in H$", which puts the second name in a form that can be substituted (eg-coset-product, eg-induced-map, Problem 2). It also works alone, where no map is being defined: to show that a left coset that equals some right coset equals the right coset through the same element, membership is the whole argument. And the move often needs more than it: when the objects are not cosets (factorisations in Problem 3, bases in the rank instance), there is no membership to turn to.
 
-**[[tech.choose-a-section-and-measure-its-failure]].** Same starting point, opposite aim. Let $G = \mathbb{Z}/9$ and $A = \lbrace 0, 3, 6 \rbrace$, so that $G/A$ has three elements, the classes of $0, 1, 2$. A section $s$ picks a representative of each class, and the factor set is $f(x, y) = s(x) + s(y) - s(x + y)$, an element of $A$. With $s = (0, 1, 2)$, $f(1, 1) = 1 + 1 - 2 = 0$; with $s' = (0, 4, 2)$, $f'(1, 1) = 4 + 4 - 2 = 6$. So the factor set *depends* on the section, and the move, applied to it, fails. The near technique does not try to remove the dependence; it measures it: with $c = s' - s = (0, 3, 0)$, the difference $f' - f$ is $c(x) + c(y) - c(x + y)$ at every pair $(x, y)$, and what is independent of the section is the class of $f$ modulo such differences ([[grp.extensions.factor-set]]). The transfer sits between the two: each $h_i$ changes with the transversal by a controlled amount, as with a section, and the changes cancel in the product modulo $H'$, so the move succeeds in the end. Exercise 14 asks for such a measurement in $Q_8$.
+**[[tech.choose-a-section-and-measure-its-failure]].** Same starting point, opposite aim. Let $G = \mathbb{Z}/9$ and $A = \lbrace 0, 3, 6 \rbrace$, so that $G/A$ has three elements, the classes of $0, 1, 2$. A section $s$ picks a representative of each class, and the factor set is $f(x, y) = s(x) + s(y) - s(x + y)$, an element of $A$. With $s = (0, 1, 2)$, $f(1, 1) = 1 + 1 - 2 = 0$; with $s' = (0, 4, 2)$, $f'(1, 1) = 4 + 4 - 2 = 6$. So the factor set *depends* on the section, and the move, applied to it, fails. The near technique does not try to remove the dependence; it measures it: with $c = s' - s = (0, 3, 0)$, the difference $f' - f$ is $c(x) + c(y) - c(x + y)$ at every pair $(x, y)$, and what is independent of the section is the class of $f$ modulo such differences ([[grp.extensions.factor-set]]). The transfer sits between the two: each $h_i$ changes with the transversal by a controlled amount, as with a section, and the changes cancel in the product modulo $H'$, so the move succeeds in the end.
 
-**[[tech.track-a-parity-invariant]].** In Problem 3 both are at work and they do different jobs. The move frames the problem: "even" was defined through a chosen factorisation, so two factorisations must be compared. The parity invariant performs the comparison: $n - c(\sigma)$ changes parity at every transposition. The parity invariant also works where no definition by choice is in question, as when a product of reflections in $D_6$ must have an even number of factors to be a rotation (Exercise 5); there the invariant "rotation or reflection" is a property of the element and nothing is chosen. And the move works where no parity is available: the transfer and the projective line take values in groups that are not $\lbrace 1, -1 \rbrace$. The first false statement shows that a parity of the number of factors is not automatically defined.
+**[[tech.track-a-parity-invariant]].** In Problem 3 both are at work and they do different jobs. The move frames the problem: "even" was defined through a chosen factorisation, so two factorisations must be compared. The parity invariant performs the comparison: $n - c(\sigma)$ changes parity at every transposition. The parity invariant also works where no definition by choice is in question, as when a product of reflections in a dihedral group must have an even number of factors to be a rotation; there the invariant "rotation or reflection" is a property of the element and nothing is chosen. And the move works where no parity is available: the transfer and the projective line take values in groups that are not $\lbrace 1, -1 \rbrace$. The first false statement shows that a parity of the number of factors is not automatically defined.
 
 ## Choose the technique
 
 Seventeen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.01 form=true-false marking=rule level=1 check=script -->
-**Exercise 1.** In $D_4$, the group of the eight symmetries of a square, decide for each subgroup $H$ whether the rule $(aH)(bH) = abH$ is a well-defined product on the left cosets of $H$. Give a proof or two names of one coset that give different products.
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.01 form=true-false marking=rule level=1 check=attacked,script -->
+**Exercise 1.** In $D_4$, the group of the eight symmetries of a square, true or false for each subgroup $H$: the rule $(aH)(bH) = abH$ makes the set of left cosets of $H$ into a group.
 
 (a) $H = \lbrace e, r^2 \rbrace$. (b) $H = \lbrace e, s \rbrace$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The rule names each coset by an element, so the question is whether the product changes when the names change.
+*How the choice could be made.* The rule names each coset by an element, so before any group axiom the question is whether the product changes when the names change. Once it does not, the axioms come from those of $D_4$.
 
 **Answer.** (a) True. (b) False.
 
-(a) The element $r^2$ commutes with $r$, and with $s$ because $s r^2 s = (s r s)^2 = r^{-2} = r^2$; so it commutes with every element of $D_4$. Let $a' = ah$ and $b' = bk$ with $h, k \in H$. Since $h$ commutes with $b$, $a'b' = a h b k = ab\, hk$, and $hk \in H$. So $a'b'H = abH$.
+(a) The element $r^2$ commutes with $r$, and with $s$ because $s r^2 s = (s r s)^2 = r^{-2} = r^2$; so it commutes with every element of $D_4$. Let $a' = ah$ and $b' = bk$ with $h, k \in H$. Since $h$ commutes with $b$, $a'b' = a h b k = ab\, hk$, and $hk \in H$. So $a'b'H = abH$, and the rule is a well-defined product on cosets. It is associative because $(ab)c = a(bc)$ in $D_4$, the coset $H = eH$ is an identity, and $a^{-1}H$ is an inverse of $aH$; so the cosets form a group of order $4$.
 
-(b) The coset $rH = \lbrace r, rs \rbrace$ has the two names $r$ and $rs$. Multiply each on the right by $b = r$: $r \cdot r = r^2$, and $rs \cdot r = r (s r) = r\, r^{-1} s = s$, using $s r = r^{-1} s$. The coset $r^2 H = \lbrace r^2, r^2 s \rbrace$ is not $sH = H$. So one pair of cosets has two different products, and the rule is not well defined.
+(b) The coset $rH = \lbrace r, rs \rbrace$ has the two names $r$ and $rs$. Multiply each on the right by $b = r$: $r \cdot r = r^2$, and $rs \cdot r = r (s r) = r\, r^{-1} s = s$, using $s r = r^{-1} s$. The coset $r^2 H = \lbrace r^2, r^2 s \rbrace$ is not $sH = H$. So one pair of cosets has two different products: the rule is not even an operation on the cosets, let alone a group law.
 
 **Techniques.** [[tech.check-well-definedness]], with [[tech.turn-coset-equality-into-membership]] to write the second names as $ah$ and $bk$.
 
@@ -263,7 +267,7 @@ Seventeen exercises. Some are solved by the move of this lesson and some are not
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $\mathbb{R}/\mathbb{Z}$ be the additive group of real numbers modulo the integers. Which of these rules define a map on $\mathbb{R}/\mathbb{Z}$? For those that do, is the map a homomorphism?
 
 (a) $x + \mathbb{Z} \mapsto 2x + \mathbb{Z}$, to $\mathbb{R}/\mathbb{Z}$. (b) $x + \mathbb{Z} \mapsto x^2 + \mathbb{Z}$, to $\mathbb{R}/\mathbb{Z}$. (c) $x + \mathbb{Z} \mapsto \cos(\pi x)$, to $\mathbb{R}$. (d) $x + \mathbb{Z} \mapsto \cos(2\pi x) + i \sin(2\pi x)$, to the non-zero complex numbers under multiplication.
@@ -289,7 +293,7 @@ Seventeen exercises. Some are solved by the move of this lesson and some are not
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Let $H$ be a subgroup of a group $G$. The following proof that there are as many left cosets of $H$ as right cosets has one step missing. Supply it.
 
 1. Send the left coset $gH$ to the right coset $Hg^{-1}$.
@@ -311,19 +315,21 @@ because $H h^{-1} = H$ for $h^{-1} \in H$. So the right coset assigned to $gH$ d
 
 The check could also have been avoided: the set of inverses of the elements of $gH$ is $\lbrace h^{-1} g^{-1} : h \in H \rbrace = Hg^{-1}$, a description that uses the coset and no name of it. The rule $gH \mapsto Hg$, without the inverse, fails the check unless $H$ is normal ([[grp.order.false-left-coset-to-right-coset]]).
 
-**Techniques.** [[tech.check-well-definedness]] and [[tech.turn-coset-equality-into-membership]]; [[tech.define-without-choosing]] is the alternative.
+**Techniques.** [[tech.check-well-definedness]] and [[tech.turn-coset-equality-into-membership]]; [[tech.define-without-choosing]] (a proposed technique, not yet in the registry) is the alternative.
 
 **Where else.** [[grp.cosets.left-right-bijection]]; [[grp.cosets.index]], which needs this bijection to speak of the index without saying which side; [[grp.actions.coset-action]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.04 form=prove marking=judged level=1 check=none -->
-**Exercise 4.** Let $N \le M$ be normal subgroups of a group $G$. Show that there is a homomorphism from $G/N$ onto $G/M$, and that its kernel is $M/N = \lbrace mN : m \in M \rbrace$.
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.04 form=prove marking=judged level=1 check=attacked -->
+**Exercise 4.** Let $N \le M$ be normal subgroups of a group $G$. Does the rule $gN \mapsto gM$ define a homomorphism from $G/N$ to $G/M$? If it does, is it onto, and what is its kernel?
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* A map out of a quotient is wanted, and the obvious rule $gN \mapsto gM$ is the projection $G \to G/M$ read on cosets of $N$. A homomorphism out of $G$ is already in hand, so it is quicker to show that $N$ lies in its kernel than to check representatives and then check the homomorphism property separately.
+*How the choice could be made.* The rule is written with a representative $g$ of a coset, which is the cue for the move. But the rule is the projection $G \to G/M$ read on cosets of $N$: a homomorphism out of $G$ is already in hand, so it is quicker to show that $N$ lies in its kernel than to check representatives and then check the homomorphism property separately.
+
+**Answer.** Yes; it is onto, and its kernel is $M/N = \lbrace mN : m \in M \rbrace$.
 
 Let $\pi \colon G \to G/M$ be the projection, a surjective homomorphism with kernel $M$. Since $N \subseteq M$, $N$ lies in the kernel of $\pi$, so by [[grp.homs.quotient-universal-property]] there is a homomorphism $\varphi \colon G/N \to G/M$ with $\varphi(gN) = gM$. It is onto because $\pi$ is. Its kernel is the set of $gN$ with $gM = M$, that is, with $g \in M$, which is $M/N$.
 
@@ -335,17 +341,17 @@ The move of this lesson also works, in one line: if $gN = g'N$ then $g' = gn$ wi
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.05 form=true-false marking=rule level=1 check=script -->
-**Exercise 5.** In $D_6$, the group of the twelve symmetries of a regular hexagon, true or false: the rotation $r$ through a sixth of a turn is a product of reflections, and every way of writing $r$ as a product of reflections uses an even number of them.
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.05 form=true-false marking=rule level=1 check=attacked,script -->
+**Exercise 5.** In $D_6$, the group of the twelve symmetries of a regular hexagon, the rotation $r$ through a sixth of a turn can be written as a product of reflections in many ways. True or false: the parity of the number of reflections does not depend on the product chosen, and it is even.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* A factorisation appears, so one might expect to define something from it and check independence. But the parity asked about can be read off a property of each element, whether it is a rotation or a reflection, and that property needs no factorisation.
+*How the choice could be made.* A factorisation appears and the question asks whether something depends on it, so one might expect to define something from it and check independence. But the parity asked about can be read off a property of each element, whether it is a rotation or a reflection, and that property needs no factorisation.
 
 **Answer.** True.
 
-The element $rs$ is a reflection and $rs \cdot s = r$, so $r$ is a product of two reflections.
+The element $rs$ is a reflection and $rs \cdot s = r$, so $r$ is a product of reflections, for instance of two.
 
 The six rotations form the subgroup $\langle r \rangle$ of index $2$, which is normal ([[grp.cosets.index-two-normal]]); so $\varepsilon \colon D_6 \to \lbrace 1, -1 \rbrace$, sending rotations to $1$ and reflections to $-1$, is a homomorphism: it is the projection onto $D_6/\langle r \rangle$, a group of order $2$. A product of $k$ reflections is sent to $(-1)^k$. If it equals $r$, then $(-1)^k = \varepsilon(r) = 1$, so $k$ is even.
 
@@ -355,7 +361,7 @@ The six rotations form the subgroup $\langle r \rangle$ of index $2$, which is n
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.06 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.06 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 6.** The following argument claims that there is a homomorphism $f$ from $D_3$ onto $\lbrace 1, -1 \rbrace$ with $f(r) = -1$. Exactly one step is wrong. Which one, and why?
 
 1. Every element of $D_3$ is a product of copies of $r$ and $s$ (no inverses are needed, since $r^{-1} = r^2$ and $s^{-1} = s$).
@@ -382,24 +388,30 @@ For even $n$ the same rule does define a homomorphism $D_n \to \lbrace 1, -1 \rb
 </details>
 
 <!-- unit: kind=exercise id=x.tech.check-well-definedness.07 form=prove marking=judged level=2 check=script -->
-**Exercise 7.** Let $X$ be a finite set with $n \ge 2$ elements and $\sigma$ a permutation of $X$. Choose a bijection $\beta \colon X \to \lbrace 1, \dots, n \rbrace$ and put $\operatorname{sgn}_X(\sigma) = \operatorname{sgn}(\beta \sigma \beta^{-1})$, the sign of a permutation of $\lbrace 1, \dots, n \rbrace$.
+**Exercise 7.** For a finite set $X$ with $n \ge 1$ elements and a permutation $\sigma$ of $X$, choose a bijection $\beta \colon X \to \lbrace 1, \dots, n \rbrace$ and put $\operatorname{sgn}_X(\sigma) = \operatorname{sgn}(\beta \sigma \beta^{-1})$, the sign of a permutation of $\lbrace 1, \dots, n \rbrace$.
 
-(a) Show that $\operatorname{sgn}_X$ is a homomorphism from the group of permutations of $X$ to $\lbrace 1, -1 \rbrace$.
+(a) Let $X \subseteq Y$ be finite sets, with $X$ not empty, and let $\sigma$ be a permutation of $Y$ that fixes every point of $Y$ outside $X$. Then $\sigma$ maps $X$ onto $X$; let $\sigma_X$ be the permutation of $X$ that agrees with $\sigma$ on $X$. Show that $\operatorname{sgn}_Y(\sigma) = \operatorname{sgn}_X(\sigma_X)$.
 
 (b) The number of *inversions* of a permutation $\pi$ of $\lbrace 1, \dots, n \rbrace$ is the number of pairs $i < j$ with $\pi(i) > \pi(j)$. Does the number of inversions of $\beta\sigma\beta^{-1}$ depend on $\beta$?
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The definition labels the points of $X$, and the sign of $\sigma$ should not depend on the labels: a choice hidden by the notation $\operatorname{sgn}_X(\sigma)$. Two labellings differ by a permutation of $\lbrace 1, \dots, n \rbrace$, which gives a formula linking the two outputs.
+*How the choice could be made.* The two sides are computed with labellings of $Y$ and of $X$ chosen separately. They would be easy to compare with labellings that fit together, but the definition allows any. So first show that the labelling does not matter, a choice hidden by the notation $\operatorname{sgn}_X(\sigma)$; two labellings differ by a permutation of $\lbrace 1, \dots, n \rbrace$, which gives a formula linking the two outputs.
 
-**(a)** Let $\beta'$ be another bijection and $\pi = \beta' \beta^{-1}$, a permutation of $\lbrace 1, \dots, n \rbrace$. Then $\beta' = \pi \beta$ and
+**(a)** *The labelling does not matter.* Let $\beta$ and $\beta'$ be two bijections $X \to \lbrace 1, \dots, n \rbrace$ and $\pi = \beta' \beta^{-1}$, a permutation of $\lbrace 1, \dots, n \rbrace$. Then $\beta' = \pi \beta$ and
 
 $$\beta' \sigma \beta'^{-1} = \pi\, (\beta \sigma \beta^{-1})\, \pi^{-1} .$$
 
-The sign is a homomorphism to the abelian group $\lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), so $\operatorname{sgn}(\pi \rho \pi^{-1}) = \operatorname{sgn}(\pi)\operatorname{sgn}(\rho)\operatorname{sgn}(\pi)^{-1} = \operatorname{sgn}(\rho)$ for every $\rho$. Hence $\operatorname{sgn}(\beta'\sigma\beta'^{-1}) = \operatorname{sgn}(\beta\sigma\beta^{-1})$. For a fixed $\beta$, $\beta(\sigma\tau)\beta^{-1} = (\beta\sigma\beta^{-1})(\beta\tau\beta^{-1})$, so $\operatorname{sgn}_X$ is a homomorphism.
+The sign is a homomorphism to the abelian group $\lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), so $\operatorname{sgn}(\pi \rho \pi^{-1}) = \operatorname{sgn}(\pi)\operatorname{sgn}(\rho)\operatorname{sgn}(\pi)^{-1} = \operatorname{sgn}(\rho)$ for every $\rho$. Hence $\operatorname{sgn}(\beta'\sigma\beta'^{-1}) = \operatorname{sgn}(\beta\sigma\beta^{-1})$. The same holds for $Y$.
 
-**(b)** Yes. Let $X = \lbrace a, b, c \rbrace$ and let $\sigma$ swap $a$ and $b$ and fix $c$. With $\beta \colon a, b, c \mapsto 1, 2, 3$ the permutation $\beta\sigma\beta^{-1}$ is $(1\,2)$, whose values at $1, 2, 3$ are $2, 1, 3$: one inversion. With $\beta' \colon a, b, c \mapsto 1, 3, 2$ it is $(1\,3)$, with values $3, 2, 1$: three inversions. The parity agrees, as (a) requires, and the number does not.
+*Labellings that fit.* Let $Y$ have $m$ elements. Choose a bijection $\beta_Y \colon Y \to \lbrace 1, \dots, m \rbrace$ with $\beta_Y(X) = \lbrace 1, \dots, n \rbrace$, and let $\beta_X \colon X \to \lbrace 1, \dots, n \rbrace$ be its restriction to $X$. By the first step these labellings may be used to compute both sides. The permutation $\rho = \beta_Y \sigma \beta_Y^{-1}$ fixes each $j > n$, because $\beta_Y^{-1}(j)$ lies outside $X$ and is fixed by $\sigma$; and on $\lbrace 1, \dots, n \rbrace$ it agrees with $\rho_X = \beta_X \sigma_X \beta_X^{-1}$. So the cycles of $\rho$ are those of $\rho_X$ together with $m - n$ fixed points. The sign of a permutation $\pi$ of $\lbrace 1, \dots, N \rbrace$ with $c(\pi)$ cycles is $(-1)^{N - c(\pi)}$ (the congruence $k \equiv N - c(\pi)$ of Problem 3), so
+
+$$\operatorname{sgn}(\rho) = (-1)^{m - c(\rho_X) - (m - n)} = (-1)^{n - c(\rho_X)} = \operatorname{sgn}(\rho_X).$$
+
+Without the first step this would prove the equation only for labellings chosen to fit, not for the ones the definition allows.
+
+**(b)** Yes. Let $X = \lbrace a, b, c \rbrace$ and let $\sigma$ swap $a$ and $b$ and fix $c$. With $\beta \colon a, b, c \mapsto 1, 2, 3$ the permutation $\beta\sigma\beta^{-1}$ is $(1\,2)$, whose values at $1, 2, 3$ are $2, 1, 3$: one inversion. With $\beta' \colon a, b, c \mapsto 1, 3, 2$ it is $(1\,3)$, with values $3, 2, 1$: three inversions. The parity agrees, as the first step of (a) requires, and the number does not.
 
 **Techniques.** [[tech.check-well-definedness]].
 
@@ -407,12 +419,12 @@ The sign is a homomorphism to the abelian group $\lbrace 1, -1 \rbrace$ ([[grp.p
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.08 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.08 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Let $F_5$ be the field with five elements, $F_5^\times$ its group of non-zero elements, and $PGL_2(F_5) = GL_2(F_5)/Z$, where $Z$ is the group of non-zero scalar matrices; write $[A]$ for the coset of $A$. True or false?
 
 (a) The rule $[A] \mapsto \det A$ defines a map $PGL_2(F_5) \to F_5^\times$.
 
-(b) The rule "send $[A]$ to *square* if $\det A$ is the square of an element of $F_5^\times$, and to *non-square* otherwise" defines a homomorphism from $PGL_2(F_5)$ onto a group of order $2$.
+(b) The rule "send $[A]$ to $1$ if $\det A$ is the square of an element of $F_5^\times$, and to $-1$ otherwise" defines a homomorphism from $PGL_2(F_5)$ onto the group $\lbrace 1, -1 \rbrace$ under multiplication.
 
 <details>
 <summary>Solution</summary>
@@ -425,7 +437,7 @@ For $2 \times 2$ matrices, $\det(\lambda A) = \lambda^2 \det A$.
 
 (a) $I$ and $2I$ both name the identity of $PGL_2(F_5)$, but $\det I = 1$ and $\det(2I) = 4$.
 
-(b) The squares in $F_5^\times$ are $1^2 = 1$, $2^2 = 4$, $3^2 = 9 = 4$, $4^2 = 16 = 1$: the subgroup $S = \lbrace 1, 4 \rbrace$, of index $2$. Changing the name multiplies $\det A$ by the square $\lambda^2$, which does not change its coset modulo $S$. So $[A] \mapsto (\det A)\,S$ is a well-defined map to the group $F_5^\times/S$ of order $2$, and the rule in (b) is this map with the two cosets called *square* and *non-square*. It is a homomorphism because the determinant is multiplicative and $F_5^\times \to F_5^\times/S$ is a homomorphism. It is onto because the diagonal matrix with entries $2$ and $1$ has determinant $2$, which is not in $S$. Since $GL_2(F_5)$ has $(25 - 1)(25 - 5) = 480$ elements and $Z$ has $4$, $PGL_2(F_5)$ has $120$, and the kernel of this homomorphism is a subgroup of order $60$.
+(b) The squares in $F_5^\times$ are $1^2 = 1$, $2^2 = 4$, $3^2 = 9 = 4$, $4^2 = 16 = 1$: the subgroup $S = \lbrace 1, 4 \rbrace$, of index $2$. Changing the name multiplies $\det A$ by the square $\lambda^2$, which does not change its coset modulo $S$. So $[A] \mapsto (\det A)\,S$ is a well-defined map to the group $F_5^\times/S$ of order $2$, and the rule in (b) is this map followed by the isomorphism $F_5^\times/S \to \lbrace 1, -1 \rbrace$ that sends $S$ to $1$ and the other coset to $-1$. It is a homomorphism because the determinant is multiplicative and $F_5^\times \to F_5^\times/S$ is a homomorphism. It is onto because the diagonal matrix with entries $2$ and $1$ has determinant $2$, which is not in $S$. Since $GL_2(F_5)$ has $(25 - 1)(25 - 5) = 480$ elements and $Z$ has $4$, $PGL_2(F_5)$ has $120$, and the kernel of this homomorphism is a subgroup of order $60$.
 
 **Techniques.** [[tech.check-well-definedness]].
 
@@ -434,26 +446,26 @@ For $2 \times 2$ matrices, $\det(\lambda A) = \lambda^2 \det A$.
 </details>
 
 <!-- unit: kind=exercise id=x.tech.check-well-definedness.09 form=compute marking=rule level=2 check=none -->
-**Exercise 9.** How many homomorphisms are there from the additive group $\mathbb{Q}/\mathbb{Z}$ to the additive group $\mathbb{Z}/6$? How many from $\mathbb{Z}/6$ to $\mathbb{Q}/\mathbb{Z}$?
+**Exercise 9.** How many homomorphisms are there from the additive group $\mathbb{Q}/\mathbb{Z}$ to the additive group $\mathbb{Z}/6$? How many homomorphisms from $\mathbb{Q}/\mathbb{Z}$ to itself have a finite image?
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* Both questions ask for all homomorphisms, so trying rules on representatives one at a time cannot settle them: each check confirms or kills one rule. For the first, look for a property of $\mathbb{Q}/\mathbb{Z}$ that every homomorphism must respect; for the second, the source is cyclic, so a homomorphism is fixed by the image of a generator.
+*How the choice could be made.* Both questions ask for all homomorphisms out of $\mathbb{Q}/\mathbb{Z}$, so trying rules on representatives one at a time cannot settle them: each check confirms or kills one rule. Look instead for a property of $\mathbb{Q}/\mathbb{Z}$ that every homomorphism must carry to its image, and that the target, or a finite image, cannot have.
 
-**Answer.** $1$ and $6$.
+**Answer.** $1$ and $1$: only the zero homomorphism, each time.
 
 *From $\mathbb{Q}/\mathbb{Z}$ to $\mathbb{Z}/6$.* Every element of $\mathbb{Q}/\mathbb{Z}$ is six times an element: $x + \mathbb{Z} = 6\,(x/6 + \mathbb{Z})$. So for a homomorphism $f$, $f(x + \mathbb{Z}) = 6\, f(x/6 + \mathbb{Z})$, and six times any element of $\mathbb{Z}/6$ is $0$. Only the zero homomorphism exists.
 
-*From $\mathbb{Z}/6$ to $\mathbb{Q}/\mathbb{Z}$.* A homomorphism sending $[1]_6$ to $q + \mathbb{Z}$ exists exactly when $6(q + \mathbb{Z}) = \mathbb{Z}$ ([[grp.homs.homs-from-cyclic]]), that is, when $6q$ is an integer. The classes with this property are $k/6 + \mathbb{Z}$ for $k = 0, 1, \dots, 5$, so there are $6$ homomorphisms.
+*From $\mathbb{Q}/\mathbb{Z}$ to itself, with finite image.* Let $f$ be such a homomorphism and let its image $I$, a subgroup of $\mathbb{Q}/\mathbb{Z}$, have $m$ elements. Every element of $I$ is $m$ times an element of $I$: if $y = f(x + \mathbb{Z})$, then $y = f\bigl(m\,(x/m + \mathbb{Z})\bigr) = m\, f(x/m + \mathbb{Z})$. And $m$ times any element of $I$ is $0$, because the order of each element of $I$ divides $m$ ([[grp.cosets.lagrange]]). So every element of $I$ is $0$, and $f$ is zero. The finiteness matters: multiplication by any integer is a homomorphism from $\mathbb{Q}/\mathbb{Z}$ to itself (Problem 1), and for a non-zero integer $k$ it is onto, since $x + \mathbb{Z} = k\,(x/k + \mathbb{Z})$.
 
-**Techniques.** [[tech.study-the-nth-power-map]] for the first count: multiplication by $6$ is onto in $\mathbb{Q}/\mathbb{Z}$ and is zero in $\mathbb{Z}/6$. [[tech.define-on-generators-and-check-relations]] for the second, with the one relation $6 \cdot [1]_6 = 0$.
+**Techniques.** [[tech.study-the-nth-power-map]] (proposed by the abelian cluster; not yet in the registry), for both counts: multiplication by $6$, or by $m$, is onto the image and is zero there.
 
-**Where else.** [[grp.zoo.q-and-q-mod-z]]; [[grp.abelian.divisible-group]], the general property used in the first count; [[grp.abelian.dual-group]], for which the second count is the case of $\mathbb{Z}/6$.
+**Where else.** [[grp.zoo.q-and-q-mod-z]]; [[grp.abelian.divisible-group]], the general property used in both counts; [[grp.abelian.power-and-torsion-subgroups]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.10 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.10 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 10.** Find a group $G$, a subgroup $H$ and an element $g$ such that the left coset $gH$ is equal to some right coset of $H$ but not to $Hg$, or show that there is none.
 
 <details>
@@ -471,7 +483,7 @@ Suppose $gH = Hk$. Then $g = ge \in gH = Hk$, so $g = hk$ for some $h \in H$, an
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Identify the quotient group $D_4/\lbrace e, r^2 \rbrace$ among the groups of order $4$.
 
 <details>
@@ -489,31 +501,31 @@ $N = \lbrace e, r^2 \rbrace$ is the centre of $D_4$, so it is normal, and the qu
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.12 form=true-false marking=rule level=2 check=script -->
-**Exercise 12.** A finite abelian group $A$ can often be written as a direct product of cyclic groups in more than one way. True or false?
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.12 form=true-false marking=rule level=2 check=attacked,script -->
+**Exercise 12.** Let $m_1, \dots, m_k$ and $n_1, \dots, n_l$ be integers, all at least $2$, such that $\mathbb{Z}/m_1 \times \dots \times \mathbb{Z}/m_k \cong \mathbb{Z}/n_1 \times \dots \times \mathbb{Z}/n_l$. True or false?
 
-(a) The number of cyclic factors does not depend on the way chosen.
+(a) $k = l$.
 
-(b) The number of cyclic factors of even order does not depend on the way chosen.
+(b) As many of the $m_i$ as of the $n_j$ are even.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* Each number is defined by choosing a decomposition, and two decompositions are not linked by any simple formula. So either find two decompositions that disagree, or compare each decomposition with a quantity that is defined from $A$ alone.
+*How the choice could be made.* The two products are two decompositions of one group $A$, so each statement says that a number read off a chosen decomposition is a property of $A$. Two decompositions are not linked by any simple formula. So either find two decompositions that disagree, or compare each decomposition with a quantity that is defined from $A$ alone.
 
 **Answer.** (a) False. (b) True.
 
-(a) $C_6 \cong C_2 \times C_3$, because the element $(1, 1)$ of $C_2 \times C_3$ (written additively) has order $\operatorname{lcm}(2, 3) = 6$ ([[grp.products.crt]]). One factor against two.
+(a) $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$, because the element $(1, 1)$ of $\mathbb{Z}/2 \times \mathbb{Z}/3$ has order $\operatorname{lcm}(2, 3) = 6$ ([[grp.products.crt]]), so it generates this group of order $6$. One factor against two.
 
-(b) Write $A$ additively and suppose $A \cong \mathbb{Z}/m_1 \times \dots \times \mathbb{Z}/m_k$. An element $(x_1, \dots, x_k)$ satisfies $2x = 0$ exactly when $2x_i \equiv 0 \pmod{m_i}$ for each $i$. In $\mathbb{Z}/m$ the equation $2y \equiv 0$ has the two solutions $0$ and $m/2$ when $m$ is even, and only $y = 0$ when $m$ is odd. So the number of solutions of $2x = 0$ in $A$ is $2^e$, where $e$ is the number of $m_i$ that are even. An isomorphism carries solutions of $2x = 0$ to solutions of $2x = 0$, so this number is defined from $A$ without any decomposition, and so is $e$. For example $C_2 \times C_6 \cong C_2 \times C_2 \times C_3$, with $e = 2$ both times, and $4$ solutions.
+(b) Let $A$ be the common group, written additively, and suppose $A \cong \mathbb{Z}/m_1 \times \dots \times \mathbb{Z}/m_k$. An element $(x_1, \dots, x_k)$ satisfies $2x = 0$ exactly when $2x_i \equiv 0 \pmod{m_i}$ for each $i$. In $\mathbb{Z}/m$ the equation $2y \equiv 0$ has the two solutions $0$ and $m/2$ when $m$ is even, and only $y = 0$ when $m$ is odd. So the number of solutions of $2x = 0$ in $A$ is $2^e$, where $e$ is the number of $m_i$ that are even. An isomorphism carries solutions of $2x = 0$ to solutions of $2x = 0$, so this number is defined from $A$ without any decomposition, and so is $e$; the same count for the $n_j$ gives the same $e$. For example $\mathbb{Z}/2 \times \mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/3$, with $e = 2$ both times, and $4$ solutions.
 
-**Techniques.** [[tech.check-well-definedness]], comparing each decomposition with the choice-free count; [[tech.study-the-nth-power-map]] for the count, which is the size of the kernel of $x \mapsto 2x$.
+**Techniques.** [[tech.check-well-definedness]], comparing each decomposition with the choice-free count; [[tech.study-the-nth-power-map]] (proposed by the abelian cluster; not yet in the registry) for the count, which is the size of the kernel of $x \mapsto 2x$.
 
 **Where else.** [[tech.check-well-definedness.eg-rank]], where $F/2F$ plays the same part; [[grp.abelian.finite-structure]], whose uniqueness half extends this count to all primes and powers; [[grp.abelian.invariant-factors]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.13 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.13 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 13.** Let $A$ be an abelian normal subgroup of a group $G$.
 
 (a) Show that the rule $(gA) \cdot a = g a g^{-1}$ defines an action of the group $G/A$ on the set $A$, in which each element of $G/A$ acts by an automorphism of $A$.
@@ -539,7 +551,7 @@ $N = \lbrace e, r^2 \rbrace$ is the centre of $D_4$, so it is normal, and the qu
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.14 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.14 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 14.** In $Q_8$ let $A = \lbrace 1, -1 \rbrace$, its centre, and $Q = Q_8/A$, whose elements are $\bar 1 = A$, $\bar\imath = \lbrace \pm i \rbrace$, $\bar\jmath = \lbrace \pm j \rbrace$ and $\bar k = \lbrace \pm k \rbrace$. A *section* $s$ picks one element $s(x)$ in each $x \in Q$, with $s(\bar 1) = 1$, and its *factor set* is $f(x, y) = s(x)\, s(y)\, s(xy)^{-1}$, an element of $A$.
 
 (a) For $s(\bar\imath) = i$, $s(\bar\jmath) = j$, $s(\bar k) = k$, compute $f(\bar\imath, \bar\imath)$, $f(\bar\imath, \bar\jmath)$ and $f(\bar\jmath, \bar\imath)$.
@@ -567,45 +579,45 @@ $N = \lbrace e, r^2 \rbrace$ is the centre of $D_4$, so it is normal, and the qu
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.15 form=order-lines marking=rule level=3 check=none -->
-**Exercise 15.** Let $H$ be a subgroup of index $n$ in $G$, with derived subgroup $H'$, and let $t_1, \dots, t_n$ be a left transversal of $H$. For $g \in G$ write $g t_i = t_{g(i)} h_i$ with $h_i \in H$, where $t_{g(i)}$ is the element of the transversal in the coset containing $g t_i$, and let $V(g) = h_1 \cdots h_n H'$. The lines below, put in the right order and with the lines that do not belong removed, prove that a second left transversal gives the same $V(g)$. Give the order, and name the lines that do not belong.
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.15 form=order-lines marking=rule level=2 check=script -->
+**Exercise 15.** Let $A$ be a subgroup of the centre of a group $G$, and $Q = G/A$. A *section* $s$ picks one element $s(x)$ in each coset $x \in Q$, with $s(A) = e$, and its *factor set* is $f(x, y) = s(x)\, s(y)\, s(xy)^{-1}$, which lies in $A$ because $s(x)\, s(y)$ and $s(xy)$ both lie in the coset $xy$. Let $s'$ be a second section, with factor set $f'$. Does the factor set depend on the section? The lines below, put in the right order and with the lines that do not belong removed, settle the question. Give the order, and name the lines that do not belong.
 
-- **A.** Then $g s_i = g t_i k_i = t_{g(i)} h_i k_i = s_{g(i)}\, k_{g(i)}^{-1} h_i k_i$.
-- **B.** Because $H/H'$ is abelian, the value of $h_1 \cdots h_n H'$ does not depend on the order in which a transversal is listed; so list the second transversal as $s_1, \dots, s_n$ with $s_i$ in the coset $t_i H$.
-- **C.** Then $s_i = t_i k_i$ for some $k_i \in H$.
-- **D.** The element $s_{g(i)}$ is the member of the second transversal in the coset containing $g s_i$, so the element that the second transversal leaves behind at $i$ is $h'_i = k_{g(i)}^{-1} h_i k_i$.
-- **E.** As $i$ runs through $1, \dots, n$ so does $g(i)$, because $g$ permutes the cosets; so in $H/H'$ the factors $k_{g(i)}^{-1}$ cancel the factors $k_i$, and $h'_1 \cdots h'_n H' = h_1 \cdots h_n H'$.
-- **F.** Since $H$ is normal in $G$, $k_{g(i)}^{-1} h_i k_i = h_i$ for each $i$.
-- **G.** Hence $h'_1 \cdots h'_n = h_1 \cdots h_n$ as elements of $H$, and so also modulo $H'$.
+- **A.** For each $x \in Q$, $s(x)$ and $s'(x)$ lie in the same coset $x$ of $A$, so $s'(x) = s(x)\, c(x)$ for an element $c(x)$ of $A$, with $c(A) = e$.
+- **B.** Then $f'(x, y) = s(x)\, c(x)\, s(y)\, c(y)\, c(xy)^{-1}\, s(xy)^{-1}$.
+- **C.** The elements $c(x)$, $c(y)$ and $c(xy)^{-1}$ lie in $A$, which is central, so they can be moved to the end: $f'(x, y) = s(x)\, s(y)\, s(xy)^{-1}\; c(x)\, c(y)\, c(xy)^{-1}$.
+- **D.** So $f'(x, y) = f(x, y)\; c(x)\, c(y)\, c(xy)^{-1}$ for all $x, y \in Q$, and $f' = f$ exactly when $c \colon Q \to A$ is a homomorphism.
+- **E.** Since $s(x)$ and $s'(x)$ name the same coset $x$, the two sections define the same map on $Q$, and so $f' = f$.
+- **F.** Because $A$ is abelian, $c(xy) = c(x)\, c(y)$ for all $x, y \in Q$, so the extra factor in D is $e$.
+- **G.** So the factor set does depend on the section, and what does not is $f$ up to multiplication by the functions $(x, y) \mapsto c(x)\, c(y)\, c(xy)^{-1}$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The quantity is defined from a chosen transversal, so the proof must take a second transversal, express it through the first, and follow the change in each $h_i$. Any line claiming that the $h_i$ themselves do not change should be suspected: the point of passing to $H/H'$ is that they do.
+*How the choice could be made.* The factor set is built from chosen representatives, and the question asks whether it depends on them: the cue for the move. But the question is open, and the transfer and the quaternion group of Exercise 14 suggest that values computed from representatives may change. So the aim is not to prove independence but to write the second section through the first and measure the change.
 
-**Answer.** B, C, A, D, E. Lines F and G do not belong.
+**Answer.** A, B, C, D, G. Lines E and F do not belong. The factor set depends on the section.
 
-*Why this order.* B fixes how the second transversal is listed, which C needs in order to write $s_i = t_i k_i$. A computes $g s_i$ using C. D reads off the new element $h'_i$ from A. E multiplies and cancels.
+*Why this order.* A introduces the function $c$, which B uses when it substitutes $s'(x) = s(x)\, c(x)$ into the definition of $f'$, with $s'(xy)^{-1} = c(xy)^{-1} s(xy)^{-1}$. C rearranges B, moving $c(x)$ past $s(y)$ and then the product of the $c$'s past $s(xy)^{-1}$, which is allowed because they are central. D reads $f(x, y)$ off C; since $A$ is abelian, $c(x)\, c(y)\, c(xy)^{-1} = e$ exactly when $c(xy) = c(x)\, c(y)$. G draws the conclusion.
 
-*Why F does not belong.* $H$ need not be normal, and even inside $H$ conjugating $h_i$ by $k_i$ and by $k_{g(i)}^{-1}$, two different elements, need not return $h_i$.
+*Why E does not belong.* It assumes the check instead of making it. The factor set is computed from the chosen elements, not from the cosets, and $s$ and $s'$ choose different elements. E is also false: in $Q_8$ with $A = \lbrace 1, -1 \rbrace$, the sections $s(\bar\imath) = i$, $s(\bar\jmath) = j$, $s(\bar k) = k$ and $s'$, equal to $s$ except that $s'(\bar\imath) = -i$, give $f(\bar\imath, \bar\jmath) = i j k^{-1} = 1$ and $f'(\bar\imath, \bar\jmath) = (-i) j k^{-1} = -1$.
 
-*Why G does not belong.* It is false. In $S_4$ with $H$ the stabiliser of the point $4$ (a copy of $S_3$, with $H'$ its subgroup of order $3$) and $g = (1\,2)$, the product $h_1 h_2 h_3 h_4$ takes three different values in $H$ as the transversal varies over the $6^4$ choices, all in the same coset of $H'$.
+*Why F does not belong.* $c$ is any function from $Q$ to $A$ with $c(A) = e$, and an abelian target does not make it a homomorphism. In the same example $c(\bar\imath) = -1$ and $c(\bar\jmath) = c(\bar k) = 1$, so $c(\bar\imath)\, c(\bar\jmath) = -1$ while $c(\bar\imath\bar\jmath) = c(\bar k) = 1$; and D gives $f'(\bar\imath, \bar\jmath) = 1 \cdot (-1) \cdot 1 \cdot 1^{-1} = -1$, as computed directly.
 
-**Techniques.** [[tech.check-well-definedness]].
+**Techniques.** [[tech.choose-a-section-and-measure-its-failure]].
 
-**Where else.** [[tech.check-well-definedness.eg-transfer]]; [[grp.extensions.transfer]]; [[grp.extensions.false-transfer-without-abelianising]].
+**Where else.** [[grp.extensions.factor-set]]; [[grp.extensions.central-extension]]; [[tech.check-well-definedness.eg-transfer]], where the change of transversal is measured in the same way and cancels in the end.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.16 form=explore marking=judged level=3 check=none -->
-**Exercise 16.** Let a finite group $G$ act on a set $X$, and let $O$ be one orbit. Each of the following is defined by choosing a point $x$ of $O$. For each, decide whether it depends only on $O$, and prove your answer; where it depends on $x$, find something related that does not.
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.16 form=explore marking=judged level=3 check=attacked -->
+**Exercise 16.** Let a finite group $G$ act on a set $X$, let $O$ be one orbit, and let $x$ and $y$ be points of $O$. For each of the following objects attached to a point, prove that it is the same at $x$ as at $y$, or give an example where it is not; in that case, find a related object that is the same at all points of $O$.
 
 (a) The stabiliser $G_x$. (b) Its order $\lvert G_x \rvert$. (c) The number of points of $O$ fixed by every element of $G_x$. (d) The largest normal subgroup of $G$ contained in $G_x$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* Each quantity is attached to the orbit through a chosen point, and two points of one orbit are linked by a formula: $y = g \cdot x$. So substitute and compare, using $G_{g \cdot x} = g G_x g^{-1}$ ([[grp.actions.stabilisers-conjugate]]).
+*How the choice could be made.* Each object is attached to the orbit through a point, which is a choice of name for the orbit, and two points of one orbit are linked by a formula: $y = g \cdot x$. So substitute and compare, using $G_{g \cdot x} = g G_x g^{-1}$ ([[grp.actions.stabilisers-conjugate]]).
 
 **(a) Depends on $x$.** $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$ has one orbit, and $G_1 = \lbrace e, (2\,3) \rbrace$ while $G_2 = \lbrace e, (1\,3) \rbrace$. What does not depend on $x$ is the set $\lbrace G_y : y \in O \rbrace$, which is the set of all conjugates of $G_x$.
 
@@ -615,7 +627,7 @@ $N = \lbrace e, r^2 \rbrace$ is the centre of $D_4$, so it is normal, and the qu
 
 **(d) Does not depend on $x$.** The largest normal subgroup contained in $G_x$ is its core, the intersection of the conjugates of $G_x$ ([[grp.cosets.core]]). The conjugates of $G_x$ are exactly the $G_y$ for $y \in O$, so the core is $\bigcap_{y \in O} G_y$, a description with no choice: the set of elements that fix every point of $O$, which is the kernel of the action of $G$ on $O$. In the example of (c) it is trivial.
 
-*What else a reader might find.* Whether $G_x$ is normal does not depend on $x$; nor does the number of orbits of $G_x$ on $O$, by the same transport $z \mapsto g \cdot z$. The subgroup $N_G(G_x)$ does depend on $x$, and its order does not.
+*What else a reader might find.* Whether $G_x$ is normal does not depend on $x$; nor does the number of orbits of $G_x$ on $O$, by the same transport $z \mapsto g \cdot z$. The subgroup $N_G(G_x)$ is $g N_G(G_x) g^{-1}$ at $g \cdot x$, so its order is the same at every point, but the subgroup itself may change from point to point: for $S_3$ on $\lbrace 1, 2, 3 \rbrace$, $N_G(G_1) = G_1$ and $N_G(G_2) = G_2$, which differ. It is the same at every point when $G_x$ is normal, since then $N_G(G_x) = G$.
 
 **Techniques.** [[tech.check-well-definedness]].
 
@@ -623,7 +635,7 @@ $N = \lbrace e, r^2 \rbrace$ is the centre of $D_4$, so it is normal, and the qu
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.check-well-definedness.17 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.check-well-definedness.17 form=prove marking=judged level=1 check=attacked -->
 **Exercise 17.** Let $Z$ be the centre of a group $G$, and suppose that $G/Z$ is cyclic. Show that $G$ is abelian.
 
 <details>
@@ -637,9 +649,9 @@ $$x y = g^a z g^b w = g^{a + b} z w \quad\text{and}\quad y x = g^b w g^a z = g^{
 
 So $xy = yx$.
 
-**Techniques.** None from the registry. The solution lifts a generator of the quotient and writes every element as a power of the lift times a central element.
+**Techniques.** [[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the small group $G/Z$, is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm. [[tech.rule-out-cyclic-central-quotient]] is the habit of applying this result once it is proved, so it is not tagged here.
 
-**Where else.** [[grp.cosets.quotient-by-centre-cyclic]]; [[grp.pgroups.order-p-squared]], which uses this to show that groups of order $p^2$ are abelian; [[tech.rule-out-cyclic-central-quotient]].
+**Where else.** [[grp.cosets.quotient-by-centre-cyclic]]; [[grp.pgroups.order-p-squared]], which uses this to show that groups of order $p^2$ are abelian; [[grp.nilpotent.central-series]].
 
 </details>
 
@@ -648,22 +660,45 @@ So $xy = yx$.
 The move is [[tech.check-well-definedness]] in the registry. Places where it is used, or where the plan of the library calls for it:
 
 - **Quotients and cosets.** [[grp.cosets.coset-multiplication-well-defined]] and [[grp.cosets.quotient-group]] (the product of cosets); [[grp.cosets.order-in-quotient]]; [[grp.cosets.left-right-bijection]] and [[grp.cosets.index]] (left and right cosets correspond); [[grp.order.well-defined-map]], [[grp.order.well-defined-operation]], [[grp.order.congruence-on-group]] and [[grp.order.map-between-quotients]], which state the move in general for equivalence relations.
-- **Maps out of quotients.** [[grp.homs.first-isomorphism]] (the induced map), [[grp.homs.inner-automorphisms]], [[grp.actions.orbit-stabiliser]] (the bijection from cosets of a stabiliser to an orbit) and [[grp.actions.coset-action]] (the action on cosets), each of which can also be done by [[tech.factor-through-the-quotient]].
+- **Maps out of quotients.** [[grp.homs.first-isomorphism]] (the induced map) and [[grp.homs.inner-automorphisms]], each of which can also be done by [[tech.factor-through-the-quotient]], since a homomorphism out of the whole group is in sight and the subgroup is normal.
+- **Maps out of sets of cosets of a subgroup that need not be normal.** [[grp.actions.orbit-stabiliser]] (the bijection from the left cosets of a stabiliser to an orbit) and [[grp.actions.coset-action]] (the action on left cosets). There is no quotient group and the bijection is not a homomorphism, so factoring does not apply; these are cases of the set-level statement [[grp.order.well-defined-map]].
 - **Choices of a factorisation or a labelling.** [[grp.permutations.sign]], with several proofs, and [[grp.permutations.sign-formulas]]; [[grp.series.jordan-holder]], which says that the composition factors do not depend on the composition series chosen.
 - **Choices of a basis or a decomposition.** [[grp.abelian.rank-well-defined]] and [[grp.free.rank]]; [[grp.abelian.finite-structure]], whose uniqueness half shows that the factors do not depend on the decomposition.
 - **Matrices up to scalars.** [[grp.linear.projective-groups]] and [[grp.linear.exceptional-isomorphisms]].
 - **Choices of a transversal or a section.** [[grp.extensions.transfer]]; [[grp.extensions.commutators-depend-on-cosets]]; [[grp.extensions.extension]] and [[grp.extensions.factor-set]], where the action of the quotient on an abelian kernel does not depend on the section while the factor set does.
 - **Rules on representatives of numbers.** [[grp.zoo.q-and-q-mod-z]] and [[grp.zoo.circle]].
-- **In this lesson.** Problems 1 to 3; the worked instances [[tech.check-well-definedness.eg-coset-product]], [[tech.check-well-definedness.eg-induced-map]], [[tech.check-well-definedness.eg-projective-line]], [[tech.check-well-definedness.eg-rank]] and [[tech.check-well-definedness.eg-transfer]]; Exercises 1, 2, 3, 6, 7, 8, 12, 13, 15 and 16.
+- **In this lesson.** Problems 1 to 3; the worked instances [[tech.check-well-definedness.eg-coset-product]], [[tech.check-well-definedness.eg-induced-map]], [[tech.check-well-definedness.eg-projective-line]], [[tech.check-well-definedness.eg-rank]] and [[tech.check-well-definedness.eg-transfer]]; Exercises 1, 2, 3, 6, 7, 8, 12, 13 and 16. Exercises 4, 5, 9, 10, 11, 14, 15 and 17 are solved by other moves, though several of them are worded like the exercises that use this one.
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not yet been attacked: no second agent has re-derived its arguments, and the front matter records no objections for that reason. No unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson was written and scripted, then attacked on 5 December 2026: a second agent, given only the text, re-derived every unit and raised the seventeen objections below. Every objection was checked again by the writer, with the script where it helps, and all seventeen were accepted and fixed; none is open. Units are marked `attacked` where the attacked text stands or was changed only to answer an objection. Three units contain work written after the attack and are not marked `attacked`: Exercise 7 (part (a) is new), Exercise 9 (the second question is new) and Exercise 15 (a new exercise in place of the old one). Nothing here has been read by a mathematician.
 
-**Script.** `checks/check-well-definedness.py` runs in a few seconds and prints one line for each unit or problem it checks. It builds each finite group concretely (permutations, quaternions, $2 \times 2$ matrices over $F_3$ and $F_5$, residues) and decides by brute force, over all representatives of every class, whether a rule on representatives is well defined.
+**Proposed techniques.** Three of the technique ids cited here are not in the registry: [[tech.study-the-nth-power-map]] (proposed by the abelian cluster) in Exercises 9 and 12, and [[tech.change-one-argument-at-a-time]] and [[tech.define-without-choosing]] (proposed by the order cluster) in "The move", "The cue" and Exercise 3. They are cited from those clusters' proposals and are marked as proposed where they appear.
 
-**Units marked `script`.** Every concrete claim in the unit is asserted: [[tech.check-well-definedness.eg-induced-map]] (the sign on $S_4$ over $A_4$ and over $V_4$); [[tech.check-well-definedness.eg-projective-line]] (the orders $48$ and $24$, the $4$ lines over $F_3$, independence of both choices for every matrix and vector, the kernel of the action on lines being the $2$ scalar matrices, and $24$ distinct permutations); [[tech.check-well-definedness.eg-transfer]] (all $8$ left transversals of $\lbrace e, (1\,2) \rbrace$ in $S_3$, for every $g$); the three false statements, including that every group of order at most $5$ has all its irredundant generating sets of one size and that a $3$-cycle changes the number of cycles by $0$ or $2$ in $S_3, \dots, S_6$; and Exercises 1, 2, 5, 6, 7, 8, 11, 12, 13 and 14. For Exercise 2, (b) and (c) are asserted exactly, and (a) and (d) numerically at the points $k/7$ for $-14 \le k \le 14$ (the value does not change when $1$ is added, and the rule turns sums into sums, or products). For Exercise 5, the script lists every product of at most $6$ reflections in $D_6$ and finds $r$ only among the products of an even number. For Exercise 6, it confirms that $D_3$ has no homomorphism to $\lbrace 1, -1 \rbrace$ with $r \mapsto -1$, and that $D_4$ and $D_6$ have one with $r \mapsto -1$ and $s \mapsto 1$. The three opening problems and the computations under "Near techniques" are not units; their concrete claims are asserted as well (Problem 1 for every rational $q$ with denominator at most $6$ and numerator between $-12$ and $12$, on a grid of representatives; Problem 2 in $D_4$, $Q_8$, $S_3$ and $D_6$, and the three commutators of $S_3$; Problem 3's lemma in $S_2, \dots, S_6$ and the parity formula for every product of at most $5$ transpositions in $S_4$).
+**Objections and answers.** Numbered as the attacker numbered them.
 
-**Units marked `none` for which the script checks instances only.** [[tech.check-well-definedness.eg-coset-product]]: for every subgroup of $S_3$, $S_4$, $D_4$, $D_6$ and $Q_8$, the product of cosets is well defined exactly when the subgroup is normal. [[tech.check-well-definedness.eg-rank]]: the basis $(2, 1), (1, 1)$ of $\mathbb{Z}^2$ and the $4$ classes of $\mathbb{Z}^2/2\mathbb{Z}^2$. Exercise 3: $gH \mapsto Hg^{-1}$ for every subgroup of $S_4$. Exercise 9: the count of $6$, and the divisibility step on the finite subgroup $\tfrac{1}{36}\mathbb{Z}/\mathbb{Z}$. Exercise 10: every subgroup of $S_4$, $Q_8$ and $D_4$. Exercise 15: the claim used against line G, that in $S_4$ over the stabiliser of $4$ the products vary with the transversal while their classes modulo $H'$ do not. Exercise 16: $S_3$ on $\lbrace 1, 2, 3 \rbrace$ and $S_4$ on $2$-element subsets.
+1. *"Where it lives", maps out of quotients* (error). The bullet said that [[grp.actions.orbit-stabiliser]] and [[grp.actions.coset-action]] can also be done by factoring through the quotient; but a stabiliser, or any subgroup $H$, need not be normal, and the bijection from cosets to an orbit is not a homomorphism. Accepted. *Fixed:* the factoring remark is now limited to [[grp.homs.first-isomorphism]] and [[grp.homs.inner-automorphisms]], and the other two are listed separately as cases of the set-level statement [[grp.order.well-defined-map]].
+2. *Near techniques, factoring paragraph* (error, overstated). It said factoring is not available in the projective-line instance. Accepted: once the vector choice is checked, $A \mapsto (\langle v \rangle \mapsto \langle Av \rangle)$ is a homomorphism $GL_2(F) \to \operatorname{Sym}(P)$ with the scalars in its kernel. *Fixed:* the paragraph now says that factoring handles the matrix choice and that the vector choice is still the move's. The script now asserts that this map is a homomorphism over $F_3$.
+3. *x.tech.check-well-definedness.09* (unclear, misclassification). The second count, $\operatorname{Hom}(\mathbb{Z}/6, \mathbb{Q}/\mathbb{Z})$, is done by the move run over a parameter $q$ ($[k]_6 \mapsto kq + \mathbb{Z}$ is well defined exactly when $6q \in \mathbb{Z}$), so "rules on representatives cannot settle it" was wrong. Accepted. *Fixed:* the second question is replaced by "how many homomorphisms from $\mathbb{Q}/\mathbb{Z}$ to itself have a finite image?" (answer: one), which, like the first, is settled by divisibility and not by the move, so the exercise stays a decoy. The new question was not attacked; the unit is `check=none`.
+4. *x.tech.check-well-definedness.07(a)* (gap). "Show that $\operatorname{sgn}_X$ is a homomorphism" can be done for one fixed labelling without meeting independence. Accepted. The attacker's second suggestion, $\operatorname{sgn}_X(\tau\sigma\tau^{-1}) = \operatorname{sgn}_X(\sigma)$, was rejected as a replacement because it too follows for a fixed labelling from the homomorphism property. *Fixed:* (a) now asks to show $\operatorname{sgn}_Y(\sigma) = \operatorname{sgn}_X(\sigma_X)$ for $X \subseteq Y$ and $\sigma$ fixing $Y \setminus X$, which needs independence of the labelling in order to use labellings that fit. The new part was not attacked; the unit is `check=script` (the script tests every $X \subseteq \lbrace 0, \dots, 4 \rbrace$, every such $\sigma$ and every pair of labellings).
+5. *Exercise wording cues the move* (unclear). Statements of Exercises 1, 12, 15 and 16 named or paraphrased the move, Exercise 1 prescribed the method, and no decoy was worded like a move exercise. Accepted. *Fixed:* Exercise 1 now asks whether the rule makes the cosets into a group, with no method hint; Exercise 12 is stated as two implications about isomorphic products of cyclic groups, without "depend"; Exercise 16 asks whether objects attached to points are the same at $x$ as at $y$, without "defined by choosing" or "depends only on $O$". In the other direction three decoys are now worded like move exercises: Exercise 4 ("does the rule $gN \mapsto gM$ define a homomorphism?", best done by factoring), Exercise 5 ("does the parity depend on the product chosen?", done by a parity invariant) and the new Exercise 15 ("does the factor set depend on the section?", done by measuring the change). Besides, the forward references to Exercises 4, 5, 10, 14 and 17 in "The cue" and "Near techniques", which told the reader in advance which exercises do not use the move, were removed; "Where it lives" now lists both groups after the exercises. Of the seventeen exercises, nine use the move (1, 2, 3, 6, 7, 8, 12, 13, 16) and eight do not.
+6. *x.tech.check-well-definedness.15* (nit). The old order-lines exercise repeated the transfer instance almost word for word. Accepted. *Fixed:* it is replaced by a new order-lines exercise at level 2, the change of a factor set under a change of section over a central subgroup, which is a decoy for [[tech.choose-a-section-and-measure-its-failure]]. It was not attacked; it is `check=script`.
+7. *tech.check-well-definedness.eg-rank* (gap). (a) "related by an invertible integer matrix" presupposed $n = m$; (b) the infinite-basis parenthesis went beyond the finite bases defined; (c) "homomorphism and onto" had no reason. Accepted. *Fixed:* (a) the relation is now through an $n \times m$ matrix $P$ and an $m \times n$ matrix $Q$ with $PQ$ and $QP$ identities; (b) the parenthesis is dropped and bases are said to be finite lists; (c) reasons are given for the homomorphism property (uniqueness of coefficients), for surjectivity and for the kernel being $2F$.
+8. *tech.check-well-definedness.false-parity-for-conjugate-generators* (nit). In $A_3$ and $A_4$ the $3$-cycles are not all conjugate, so a reader could blame that. Accepted. *Fixed:* the unit now says that $(1\,3\,2)^2 = (1\,2\,3)$ holds in every $S_n$ with $n \ge 3$ and that for $n \ge 5$ all $3$-cycles are conjugate in $A_n$. The script asserts the equation in $S_3, \dots, S_6$ and that the $3$-cycles form two classes in $A_3$ and $A_4$ and one in $A_5$ and $A_6$.
+9. *The cue, "a choice that is part of the data"* (unclear). If $k$ is a residue modulo $n$, "$k \mapsto g^k$" hides a choice. Accepted. *Fixed:* the rule is now on integers $k$, and a sentence says that reading $k$ as a residue makes the check owed, and gives it.
+10. *Worked instances, opening sentence* (nit). It described two instances as one. Accepted. *Fixed:* the sentence now names the rank as the statement that does not look like a definition and the transfer as the one whose pieces change.
+11. *Problem 3* (nit). The comparison is done by [[tech.track-a-parity-invariant]], the move only frames it. Accepted. *Fixed:* the answer to "What did the three share?" now says so. Problem 3 is kept, since its solution does follow the move's third form (compare each name with a quantity that needs no choice).
+12. *x.tech.check-well-definedness.17* (nit). It said "None from the registry", but the registry lists [[grp.cosets.quotient-by-centre-cyclic]] under [[tech.work-in-a-quotient]]. Accepted. *Fixed:* the solution is tagged [[tech.work-in-a-quotient]] (the equation $xZ = (gZ)^a$ in $G/Z$ lifted to $x = g^a z$), with a sentence on why [[tech.rule-out-cyclic-central-quotient]], the habit of applying this result, is not tagged.
+13. *x.tech.check-well-definedness.04* (nit). "the obvious rule" goes against the writing rules. Accepted. *Fixed:* the sentence was rewritten with the rewording of Exercise 4 and the word is gone.
+14. *x.tech.check-well-definedness.08(b)* (nit). The labels *square* and *non-square* did not say which is the identity. Accepted. *Fixed:* the rule now sends squares to $1$ and the rest to $-1$, onto $\lbrace 1, -1 \rbrace$; the script now also asserts that this map is multiplicative on all of $GL_2(F_5)$.
+15. *x.tech.check-well-definedness.16, "what else"* (nit). "$N_G(G_x)$ does depend on $x$" is false when $G_x$ is normal. Accepted. *Fixed:* the text now says the normaliser may change from point to point, with $S_3$ on three points as the example (asserted by the script), and that it does not when $G_x$ is normal.
+16. *Check record* (nit). (a) "by $0$ or $2$" disagreed with the unit's "$-2$, $0$ or $2$"; (b) Exercise 2(a) and (d) were marked `script` while tested only numerically. Accepted. *Fixed:* (a) the record and the script now say $-2$, $0$ or $2$, and the script asserts the signed change; (b) the script now asserts (a) and (d) exactly with sympy (for real $x$, $y$ and integer $k$: the change $2k$, additivity, periodicity of $\cos 2\pi x + i \sin 2\pi x$ and its multiplicativity), so `script` is now earned; the numerical test is kept as a second check.
+17. *Technique ids not in the registry* (nit). [[tech.study-the-nth-power-map]], [[tech.change-one-argument-at-a-time]] and [[tech.define-without-choosing]] are proposals only. Accepted. *Fixed:* each is marked as proposed where it is cited, and the paragraph "Proposed techniques" above records them; they were already recorded by the orchestrating session.
 
-**Not checked by the script.** Exercises 4 and 17, which are general arguments with no concrete claim, and the facts about cosine and sine (period and addition formulas) on which Exercise 2(d) rests; the script tests them numerically only.
+**Script.** `checks/check-well-definedness.py` runs in a few seconds and prints one line for each unit or problem it checks. It builds each finite group concretely (permutations, quaternions, $2 \times 2$ matrices over $F_3$ and $F_5$, residues) and decides by brute force, over all representatives of every class, whether a rule on representatives is well defined; it uses sympy for the identities of Exercise 2.
+
+**Units marked `script`.** Every concrete claim in the unit is asserted: [[tech.check-well-definedness.eg-induced-map]] (the sign on $S_4$ over $A_4$ and over $V_4$); [[tech.check-well-definedness.eg-projective-line]] (the orders $48$ and $24$, the $4$ lines over $F_3$, independence of both choices for every matrix and vector, the kernel of the action on lines being the $2$ scalar matrices, and $24$ distinct permutations); [[tech.check-well-definedness.eg-transfer]] (all $8$ left transversals of $\lbrace e, (1\,2) \rbrace$ in $S_3$, for every $g$); the three false statements, including that every group of order at most $5$ has all its irredundant generating sets of one size and that a $3$-cycle changes the number of cycles by $-2$, $0$ or $2$ in $S_3, \dots, S_6$; and Exercises 1, 2, 5, 6, 7, 8, 11, 12, 13, 14 and 15. For Exercise 2, (b) and (c) are asserted exactly and (a) and (d) symbolically with sympy, as in objection 16. For Exercise 5, the script lists every product of at most $6$ reflections in $D_6$ and finds $r$ only among the products of an even number. For Exercise 6, it confirms that $D_3$ has no homomorphism to $\lbrace 1, -1 \rbrace$ with $r \mapsto -1$, and that $D_4$ and $D_6$ have one with $r \mapsto -1$ and $s \mapsto 1$. For Exercise 7, (a) is a general statement and the script tests it on every subset $X$ of a $5$-element set, every permutation fixing the rest and every pair of labellings; (b) is asserted. For Exercise 15, line D is asserted for all $8 \times 8$ pairs of sections of $Q_8$ over $\lbrace 1, -1 \rbrace$ and of $D_4$ over $\lbrace e, r^2 \rbrace$, and the witnesses against lines E and F are asserted. The three opening problems and the computations under "Near techniques" are not units; their concrete claims are asserted as well (Problem 1 for every rational $q$ with denominator at most $6$ and numerator between $-12$ and $12$, on a grid of representatives; Problem 2 in $D_4$, $Q_8$, $S_3$ and $D_6$, and the three commutators of $S_3$; Problem 3's lemma in $S_2, \dots, S_6$ and the parity formula for every product of at most $5$ transpositions in $S_4$; the homomorphism $GL_2(F_3) \to \operatorname{Sym}(P)$).
+
+**Units not marked `script` for which the script checks instances only.** [[tech.check-well-definedness.eg-coset-product]]: for every subgroup of $S_3$, $S_4$, $D_4$, $D_6$ and $Q_8$, the product of cosets is well defined exactly when the subgroup is normal. [[tech.check-well-definedness.eg-rank]]: the basis $(2, 1), (1, 1)$ of $\mathbb{Z}^2$ and the $4$ classes of $\mathbb{Z}^2/2\mathbb{Z}^2$. Exercise 3: $gH \mapsto Hg^{-1}$ for every subgroup of $S_4$. Exercise 9: the divisibility step on the finite subgroup $\tfrac{1}{36}\mathbb{Z}/\mathbb{Z}$, the fact that $m$ kills a cyclic group of order $m$, and the surjectivity of multiplication by a few integers on finite pieces. Exercise 10: every subgroup of $S_4$, $Q_8$ and $D_4$. Exercise 16: $S_3$ on $\lbrace 1, 2, 3 \rbrace$ (including the two different normalisers) and $S_4$ on $2$-element subsets.
+
+**Not checked by the script.** Exercises 4 and 17, which are general arguments with no concrete claim.

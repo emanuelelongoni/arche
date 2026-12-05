@@ -23,7 +23,7 @@ assumes:
   - id: grp.products.internal-direct-product
     reason: Proof C and the first proof of the classification recognise a group of order p^2 without elements of order p^2 as the direct product of two subgroups of order p.
   - id: grp.foundations.cyclic-classification
-    reason: Both proofs of the classification identify a group of order p^2 that has an element of order p^2 with C_(p^2).
+    reason: Both proofs of the classification identify a group of order p^2 that has an element of order p^2 with C_(p^2), and Proof C and the first proof of the classification identify each subgroup of order p with C_p.
   - id: grp.foundations.order-of-power
     reason: Both proofs of the classification and the pair use that g^k has order n / gcd(n, k) when g has order n.
   - id: grp.actions.class-equation
@@ -40,8 +40,6 @@ assumes:
     reason: Exercise 16 uses it for the groups of order 15 and for the non-abelian groups C_p x| C_q.
   - id: grp.sylow.counting
     reason: Exercise 16 counts the Sylow subgroups of a group of order 45.
-  - id: grp.pgroups.centre-index-at-least-p-squared
-    reason: Not used by any proof here, so as not to argue in a circle (its case n = 2 is the main theorem). Exercise 13 proves its case n = 4 directly and points to it.
   - id: grp.cosets.index-two-normal
     reason: Proof C remarks that for p = 2 its normality step is this fact, the case p = 2 of grp.actions.smallest-prime-index.
 techniques: [tech.rule-out-cyclic-central-quotient, tech.work-in-a-quotient, tech.squeeze-a-centraliser, tech.use-the-smallest-prime-divisor, tech.recognise-a-product-from-inside, tech.split-cases-by-largest-element-order, tech.separate-existence-completeness-distinctness, tech.distinguish-by-an-invariant, tech.count-elements-by-order, tech.do-linear-algebra-over-fp, tech.orbit-sizes-divide-the-order, tech.class-equation, tech.turn-coset-equality-into-membership, tech.pin-down-a-map-by-generator-images, tech.search-the-small-groups-first, tech.compare-the-order-with-n-factorial, tech.count-by-successive-choices, tech.tabulate-and-guess, tech.lift-from-a-quotient]
@@ -84,7 +82,7 @@ connections:
     reason: An order with two prime factors forces commutativity when the primes are equal; when they differ, S_3 shows it need not, and grp.sylow.order-pq says exactly when it does.
 checks:
   scripts: [checks/order_p_squared.py]
-  attack: {date: 2026-12-04, objections: 11, open: 0}
+  attack: {date: 2026-12-05, objections: 16, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 8 units round 1 changed or found an error or gap in, the front matter, the Techniques entries and the Check record"}
 ---
 
 # Groups of order p² are abelian
@@ -212,7 +210,7 @@ $$(hk)(h'k') = h h' k k' = h' h k' k = (h'k')(hk) .$$
 
 So $G$ is abelian. In this case [[grp.products.internal-direct-product]] gives more: $G$ is isomorphic to $H \times K \cong C_p \times C_p$. $\blacksquare$
 
-*Uses.* [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.
+*Uses.* [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.
 *Packaging.* A case split on the largest order of an element; each case direct.
 
 **Comparing the three proofs.** Proofs A and B both rest on [[grp.pgroups.centre-nontrivial]], which is the class equation in disguise; they differ in what they do with it, so they count as two ideas. Proof A works in the quotient $G/Z(G)$ and needs the lemma on cyclic quotients ([[grp.cosets.quotient-by-centre-cyclic]]). Proof B works with one element and its centraliser and needs only Lagrange's theorem. Both generalise in the same direction, to "the centre of a non-abelian group never has prime index" and so to [[grp.pgroups.centre-index-at-least-p-squared]]: Proof A because a quotient of prime order is cyclic, Proof B because a subgroup of prime index has nothing strictly between it and the whole group. Proof B also gives the finer information of the centraliser proposition, which is what settles the class sizes of a non-abelian group of order $p^3$.
@@ -516,7 +514,7 @@ When $G/Z$ is cyclic one generator suffices, step (4) asks only that $g_1$ commu
 
 (a) from $C_3 \times C_3$ to $C_3$; (b) from $C_9$ to $C_3 \times C_3$; (c) from $C_3 \times C_3$ to $C_9$; (d) from $C_9$ to $C_9$.
 
-How many of those in (b) are injective, and how many of those in (c) are surjective? Answer the same four questions for $p = 2$, with $C_4$, $V_4$ and $C_2$ in place of $C_9$, $C_3 \times C_3$ and $C_3$.
+How many of those in (b) are injective, and how many of those in (c) are surjective? Answer the same questions for $p = 2$, with $C_4$, $V_4$ and $C_2$ in place of $C_9$, $C_3 \times C_3$ and $C_3$.
 
 <details>
 <summary>Solution</summary>
@@ -677,7 +675,7 @@ For which primes do the bounds in (a) and (c) agree?
 
 (b) Write $C_p \times C_p$ as pairs $(a, b)$ of integers modulo $p$, and let $X$ consist of the $2p$ symbols $(i, 0)$ and $(i, 1)$ with $i$ an integer modulo $p$. Let $(a, b) \cdot (i, 0) = (i + a, 0)$ and $(a, b) \cdot (i, 1) = (i + b, 1)$. The identity moves no point, and acting by $(a, b)$ and then by $(a', b')$ is acting by $(a + a', b + b')$, so this is an action. If $(a, b)$ moves no point then $i + a = i$ and $i + b = i$, so $a = b = 0$: the action is faithful.
 
-(c) Let $G = \langle g \rangle$ of order $p^2$ act faithfully on a set $X$. The set $X$ is not empty, since on the empty set every element acts as the identity and $G \ne \lbrace e \rbrace$. The kernel of the action, the set of elements that fix every point, is the intersection of the stabilisers $G_x$ over all points $x \in X$. The subgroups of $G$ are $\lbrace e \rbrace$, $\langle g^p \rangle$ and $G$, and each contains the one before ([[grp.foundations.subgroups-of-cyclic]]), so an intersection of a non-empty family of them equals the smallest one among them. The kernel is trivial, so some point $x$ has $G_x = \lbrace e \rbrace$, and its orbit has $[G : G_x] = p^2$ points ([[grp.actions.orbit-stabiliser]]). So $X$ has at least $p^2$ elements. The action of $G$ on itself by translation shows $p^2$ is attained. The argument used only that the subgroups of $G$ form a chain, not that $G$ is abelian; the same argument fails for $C_p \times C_p$, whose $p + 1$ subgroups of order $p$ meet only in $e$, and that is what (b) exploits.
+(c) Let $G = \langle g \rangle$ of order $p^2$ act faithfully on a set $X$. The set $X$ is not empty, since on the empty set every element acts as the identity and $G \ne \lbrace e \rbrace$. The kernel of the action, the set of elements that fix every point, is the intersection of the stabilisers $G_x$ over all points $x \in X$. The subgroups of $G$ are $\lbrace e \rbrace$, $\langle g^p \rangle$ and $G$: by [[grp.pgroups.subgroups-of-order-p-squared-group]] (part 1) $G$ has exactly three subgroups, one of each order $1$, $p$ and $p^2$, and $\langle g^p \rangle$ is the one of order $p$, because $g^p$ has order $p^2 / \gcd(p^2, p) = p$ ([[grp.foundations.order-of-power]]). Each contains the one before, so an intersection of a non-empty family of them equals the smallest one among them. The kernel is trivial, so some point $x$ has $G_x = \lbrace e \rbrace$, and its orbit has $[G : G_x] = p^2$ points ([[grp.actions.orbit-stabiliser]]). So $X$ has at least $p^2$ elements. The action of $G$ on itself by translation shows $p^2$ is attained. The argument used only that the subgroups of $G$ form a chain, not that $G$ is abelian; the same argument fails for $C_p \times C_p$, whose $p + 1$ subgroups of order $p$ meet only in $e$, and that is what (b) exploits.
 
 The bounds agree exactly when $2p = p^2$, that is $p = 2$: both groups of order $4$ act faithfully on $4$ points and on no fewer. For $p \ge 3$, $p^2 > 2p$, and the cyclic group needs more points than the non-cyclic one.
 
@@ -788,7 +786,7 @@ As a check of the count: the $p + 1$ subgroups of order $p^2$ each contain $Z(G)
 
 **[[tech.separate-existence-completeness-distinctness]] and [[tech.distinguish-by-an-invariant]].** The first proof of the classification is set out in the three parts, and both proofs distinguish the two groups by element orders; Exercise 1 uses the invariant. Where else: [[grp.classification.order-8]]; [[grp.abelian.finite-structure]].
 
-**[[tech.count-elements-by-order]]: sort the elements by order.** Used in the second proof of the classification, the proof of the proposition on subgroups, and Exercises 1 and 6. Where else: [[grp.foundations.cyclic-by-counting]]; [[grp.homs.aut-of-cyclic]].
+**[[tech.count-elements-by-order]]: sort the elements by order.** Used in both proofs of the classification, the proof of the proposition on subgroups, and Exercises 1 and 6. Where else: [[grp.foundations.cyclic-by-counting]]; [[grp.homs.aut-of-cyclic]].
 
 **[[tech.do-linear-algebra-over-fp]]: an abelian group of exponent $p$ is a vector space.** Used in the second proof of the classification, the example of lines in the plane, and Exercise 15. Where else: [[grp.pgroups.elementary-abelian]]; [[grp.pgroups.burnside-basis]].
 
@@ -834,6 +832,14 @@ Exercise 4 uses none of these; its solution says what it uses instead.
 9. `x.grp.pgroups.order-p-squared.16` (nit): the corrected rule could be parsed with the "or" at the wrong level. Fixed: "either ... or ..." and an equivalent form with $p^a$, the exact power of $p$ dividing $n$; the script checks that the worded rule agrees with that form for $n < 2000$.
 10. `x.grp.pgroups.order-p-squared.16` (nit): an inline matrix with `\\` may lose its row break in Markdown. Fixed: the matrix is now displayed mathematics.
 11. Check record (nit, not a unit): the front matter and this section disagreed about whether the lesson had been attacked. Fixed: both now record this round.
+
+**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined the eight units that round 1 changed or found an error or gap in ([[grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order]], [[grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p]], `x.grp.pgroups.order-p-squared.05`, `.08`, `.13`, `.14`, `.15` and `.16`), the paragraph comparing the three proofs after Proof C, the front matter, the Techniques entries and this record. It found no error and no gap, and the round-1 fixes hold. Its own scripts confirmed the counts of elements of order $p$ in $C_{p^2}$ and $C_p \times C_p$ for $p \le 11$; Exercise 8 by brute force for $p = 2, 3, 5$ (with one homomorphism from $V_4$ to $C_3$, the reading that round 1 removed); Exercise 14 ($p^2$ divides $n!$ exactly when $n \ge 2p$, for $p \le 13$; the chain of subgroups of $C_{p^2}$; the faithful action on $2p$ points); Exercise 15 ($6$ and $48$ automorphisms, and those of $C_{p^2}$); Exercise 16 (the list up to $30$, that the worded rule agrees with its form with $p^a$ for $n < 5000$, that the first guess first fails at $75$, that the corrected rule matches the known answers up to $99$, the matrix over $\mathbb{F}_5$, and the Sylow counts for $45$); and Exercise 13 (the centres of $D_8$ and $C_2 \times D_4$). It re-derived Proof C and the solution of Exercise 5 line by line. It raised five objections, one unclear point and four nits; all are fixed, none is open and no unit is disputed. The units changed in this round are `x.grp.pgroups.order-p-squared.14`, `x.grp.pgroups.order-p-squared.08` and [[grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p]] (its *Uses* line only), with the front matter and the Techniques section. No concrete claim changed, so the script is unchanged.
+
+12. `x.grp.pgroups.order-p-squared.14` (nit): part (c) cited `grp.foundations.subgroups-of-cyclic`, which is not in `assumes`. Fixed: part (c) now gets the three subgroups of $C_{p^2}$ from part 1 of [[grp.pgroups.subgroups-of-order-p-squared-group]], and identifies the one of order $p$ as $\langle g^p \rangle$ by [[grp.foundations.order-of-power]], which is in `assumes`.
+13. Techniques entry [[tech.count-elements-by-order]] (nit, not a unit): it still said the move is used in the second proof of the classification only, although round 1 added a count of elements of order $p$ to the first. Fixed: "both proofs of the classification".
+14. `x.grp.pgroups.order-p-squared.08` (unclear, minor): the statement asks four counts and two questions on injective and surjective maps, then said "the same four questions" for $p = 2$, while the solution answers all six. Fixed: "the same questions".
+15. Front matter, `assumes` entry `grp.pgroups.centre-index-at-least-p-squared` (nit, not a unit): its reason began "Not used by any proof here", but `assumes` lists only what the lesson's route takes as known (FORMAT section 4). Fixed: the entry is removed; the relation stays as the `generalises` connection, and the text still says that no proof uses it.
+16. `grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p` (nit): its last line, $G \cong H \times K \cong C_p \times C_p$, also uses that a group of order $p$ is $C_p$, which the *Uses* line omitted. Fixed: [[grp.foundations.cyclic-classification]] added to the *Uses* line (for the isomorphism type only), and its `assumes` reason now mentions this use.
 
 **Script.** `checks/order_p_squared.py` (plain Python, under a second to run) builds each group as a list of elements with a multiplication and asserts:
 

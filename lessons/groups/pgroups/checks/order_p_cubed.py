@@ -539,7 +539,14 @@ st = W.mul(s, t)
 assert W.order(st) == 9 and W.exponent() == 9
 K = frozenset(x for x in W.elements if W.power(x, 3) == W.e)
 assert W.gen(K) == W.set and len(K) < 81
-ok(U, "C_3 wr C_3 has order 81 and exponent 9; s and t have order 3 and st has order 9; the solutions of x^3 = e generate the whole group")
+def comm_subgroup(G, A, B):
+    return G.gen({G.comm(x, y) for x in A for y in B})
+g2 = comm_subgroup(W, W.set, W.set)
+g3 = comm_subgroup(W, g2, W.set)
+g4 = comm_subgroup(W, g3, W.set)
+assert len(g3) > 1 and len(g4) == 1  # class exactly 3
+assert not g2 <= W.centre()
+ok(U, "C_3 wr C_3 has order 81 and exponent 9; s and t have order 3 and st has order 9; the solutions of x^3 = e generate the whole group; class 3, with commutators not all central")
 
 # --- exercises ---------------------------------------------------------------------------
 U = "x.grp.pgroups.order-p-cubed.01"
@@ -764,7 +771,10 @@ for u in D4.elements:
         if is_iso(D4, D4, f):
             auts += 1
 assert nc == 24 and auts == 8
-ok(U, "|Aut(H_3)| = 432 = 3^2 |GL_2(F_3)|, by checking all 729 pairs (u, v); exactly the 432 non-commuting pairs give automorphisms; D_4 has 24 non-commuting pairs and 8 automorphisms")
+inv_pairs = sum(1 for u in D4.elements for v in D4.elements
+                if D4.order(u) == 2 and D4.order(v) == 2 and D4.order(D4.mul(u, v)) == 4)
+assert inv_pairs == 8
+ok(U, "|Aut(H_3)| = 432 = 3^2 |GL_2(F_3)|, by checking all 729 pairs (u, v); exactly the 432 non-commuting pairs give automorphisms; D_4 has 24 non-commuting pairs, 8 automorphisms and 8 pairs of involutions with product of order 4")
 
 U = "x.grp.pgroups.order-p-cubed.18"
 D4, Q8 = GROUPS[2][3], GROUPS[2][4]

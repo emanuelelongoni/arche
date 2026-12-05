@@ -379,6 +379,18 @@ def power(x, k):
     return y
 
 
+def two_elements_early(G, p):
+    return frozenset(x for x in G if p_part(order(x), p) == order(x))
+
+
+def is_subgroup_early(S):
+    return len(S) > 0 and all(mul(a, inv(b)) in S for a in S for b in S)
+
+
+def is_abelian_early(G):
+    return all(mul(a, b) == mul(b, a) for a in G for b in G)
+
+
 # --------------------------------------------------------------------------------------------------
 # grp.nilpotent.pair-c3-x-d4-and-s4
 
@@ -398,11 +410,22 @@ subsS4 = all_subgroups(S4)
 assert len(sylows(S4, 2, subsS4)) == 3 and len(sylows(S4, 3, subsS4)) == 4
 assert all(not is_abelian(P) and len(P) == 8 for P in sylows(S4, 2, subsS4))   # dihedral of order 8
 assert gen(S4, [cyc(4, [0, 1, 2, 3]), cyc(4, [0, 2])]) in sylows(S4, 2, subsS4)
+# the Sylow subgroups are the same up to isomorphism: <(1 2 3 4), (1 3)> is the D_4 = <r, s> of Case 1,
+# since (1 3) = r^2 s, and the other Sylow 2-subgroups of S_4 are conjugate to it; Sylow 3-subgroups are C_3 in both
+r4, s4 = cyc(4, [0, 1, 2, 3]), cyc(4, [1, 3])
+assert D4 == gen(S4, [r4, s4]) and mul(power(r4, 2), s4) == cyc(4, [0, 2])
+assert gen(S4, [r4, cyc(4, [0, 2])]) == D4
+assert all(any(frozenset(mul(mul(g, x), inv(g)) for x in D4) == P for g in S4) for P in sylows(S4, 2, subsS4))
+assert all(len(P) == 3 and is_cyclic(P) for P in sylows(S4, 3, subsS4))
 assert order_counts(S4) == {1: 1, 2: 9, 3: 8, 4: 6}
 assert len(elements_of_prime_power_order(S4, 2)) == 16 and 24 % 16 != 0
 assert len(centre(S4)) == 1 and not is_nilpotent(S4)
 t, u = cyc(4, [0, 1], [2, 3]), cyc(4, [0, 1, 2])
 assert mul(t, u) == cyc(4, [1, 3, 2]) and mul(u, t) == cyc(4, [0, 2, 3])
+# one prime is not enough: in SL_2(F_3), of order 24, the 2-elements form a subgroup of order 8 like Q_8
+SL2_two = two_elements_early(SL23, 2)
+assert len(SL2_two) == 8 and is_subgroup_early(SL2_two) and order_counts(SL2_two) == order_counts(Q8)
+assert not is_abelian_early(SL2_two) and not is_nilpotent(SL23)
 done("grp.nilpotent.pair-c3-x-d4-and-s4")
 
 # --------------------------------------------------------------------------------------------------
@@ -450,9 +473,25 @@ def seven_conditions(G):
     return c2, c3, c4, c5, c7
 
 
-for G in (S3, A4, D6, S4):
+def condition_f(G):
+    """Is there a choice of one Sylow subgroup per prime, all normal, whose product has order |G|?"""
+    subs = all_subgroups(G)
+    for choice in product(*[sylows(G, p, subs) for p in primes_of(len(G))]):
+        if all(is_normal(P, G) for P in choice):
+            Q = frozenset({ident(degree(G))})
+            for P in choice:
+                Q = frozenset(mul(a, b) for a in Q for b in P)
+            if len(Q) == len(G):
+                return True
+    return False
+
+
+for G, bad in ((S3, [2]), (A4, [3]), (D6, [2]), (S4, [2, 3])):
     assert not is_nilpotent(G)
     assert seven_conditions(G) == (False,) * 5
+    assert not condition_f(G)
+    # the primes with no normal Sylow subgroup, as in the row for (f)
+    assert [p for p in primes_of(len(G)) if not any(is_normal(P, G) for P in sylows(G, p))] == bad
 # S_3
 h = frozenset({ident(3), cyc(3, [0, 1])})
 assert normaliser(h, S3) == h and not is_subnormal(h, S3) and h in maximal_subgroups(S3) and not is_normal(h, S3)
@@ -587,6 +626,30 @@ for name, (G, nil) in expected.items():
     assert seven_conditions(G)[4] == nil, name
 assert is_cyclic(sylows(C12, 2)[0]) and all(order(x) <= 2 for x in sylows(C2C6, 2)[0])
 assert is_cyclic(sylows(C20, 2)[0]) and all(order(x) <= 2 for x in sylows(C2C10, 2)[0])
+
+
+def is_c2_x_c2(P):
+    """P has order 4 and is the internal direct product of two subgroups of order 2."""
+    invs = [x for x in P if order(x) == 2]
+    return len(P) == 4 and len(invs) == 3 and all(mul(a, b) == mul(b, a) and mul(a, b) in P for a in invs for b in invs)
+
+
+# the decompositions in the answer: each nilpotent group is the internal direct product of its unique
+# Sylow 2-subgroup (C_4, or C_2 x C_2) and its unique Sylow q-subgroup (C_3 or C_5)
+for G, q, two_cyclic in ((C12, 3, True), (C2C6, 3, False), (C20, 5, True), (C2C10, 5, False)):
+    S2, Sq = sylows(G, 2), sylows(G, q)
+    assert len(S2) == 1 and len(Sq) == 1
+    PP, QQ = S2[0], Sq[0]
+    assert is_normal(PP, G) and is_normal(QQ, G) and PP & QQ == frozenset({ident(degree(G))})
+    assert {mul(x, y) for x in PP for y in QQ} == set(G) and all(mul(x, y) == mul(y, x) for x in PP for y in QQ)
+    assert len(QQ) == q and is_cyclic(QQ)
+    assert (is_cyclic(PP) and len(PP) == 4) if two_cyclic else is_c2_x_c2(PP)
+# the named non-commuting pairs in A_4 and D_6 (D_10 below), with s r^2 s^-1 = r^-2
+assert cyc(4, [0, 1], [2, 3]) in A4 and cyc(4, [0, 1, 2]) in A4
+assert mul(cyc(4, [0, 1], [2, 3]), cyc(4, [0, 1, 2])) != mul(cyc(4, [0, 1, 2]), cyc(4, [0, 1], [2, 3]))
+r6, s6 = cyc(6, list(range(6))), tuple((-i) % 6 for i in range(6))
+assert r6 in D6 and s6 in D6 and order(s6) == 2 and order(power(r6, 2)) == 3
+assert mul(mul(s6, power(r6, 2)), inv(s6)) == power(r6, 4) != power(r6, 2)
 # the named non-commuting pairs: Dic3 and Dic5 as constructed (a = the 3- or 5-cycle, b = the 4-cycle part)
 a3, b3 = cyc(7, [0, 1, 2]), cyc(7, [1, 2], [3, 4, 5, 6])
 assert order(a3) == 3 and order(b3) == 4 and mul(mul(b3, a3), inv(b3)) == inv(a3)
@@ -594,6 +657,8 @@ a5, b5 = cyc(9, [0, 1, 2, 3, 4]), cyc(9, [1, 4], [2, 3], [5, 6, 7, 8])
 assert order(a5) == 5 and order(b5) == 4 and mul(mul(b5, a5), inv(b5)) == inv(a5)
 r10, s10 = cyc(10, list(range(10))), tuple((-i) % 10 for i in range(10))
 assert order(power(r10, 2)) == 5 and mul(s10, power(r10, 2)) != mul(power(r10, 2), s10)
+assert r10 in D10 and s10 in D10 and order(s10) == 2
+assert mul(mul(s10, power(r10, 2)), inv(s10)) == power(r10, 8) != power(r10, 2)
 alpha, beta = tuple((2 * x) % 5 for x in range(5)), tuple((x + 1) % 5 for x in range(5))
 assert order(alpha) == 4 and order(beta) == 5
 assert mul(alpha, beta) == tuple((2 * x + 2) % 5 for x in range(5))
@@ -664,6 +729,8 @@ qi, qj, qm1 = _qperm('i'), _qperm('j'), _qperm('-1')
 Hq, Kq = gen(Q8, [qi]), gen(Q8, [qj])
 assert is_normal(Hq, Q8) and is_normal(Kq, Q8) and Hq & Kq == frozenset({ident(8), qm1})
 assert comm(qi, qj) == qm1 and mul(qi, qj) == _qperm('k') and mul(qj, qi) == _qperm('-k')
+# the other accepted answer named in the solution: S_3 with H = K = S_3, h = (1 2), k = (1 2 3)
+assert is_normal(S3, S3) and mul(cyc(3, [0, 1]), cyc(3, [0, 1, 2])) != mul(cyc(3, [0, 1, 2]), cyc(3, [0, 1]))
 done("x.grp.nilpotent.finite-characterisation.09")
 
 # Exercise 11: the exponent 9
@@ -729,6 +796,18 @@ done("x.grp.nilpotent.finite-characterisation.16 (instances only)")
 
 # Exercise 19: SL_2(F_3)
 assert len(SL23) == 24
+# |GL_2(F_3)| = (9 - 1)(9 - 3) = 48; det maps it onto F_3^x = {1, 2}, with kernel SL_2(F_3) (of order 24),
+# and the matrices of determinant 1 act on the non-zero vectors as exactly the permutations in SL23
+_mats = [((a, b), (c, d)) for a in range(3) for b in range(3) for c in range(3) for d in range(3)]
+_det = lambda m: (m[0][0] * m[1][1] - m[0][1] * m[1][0]) % 3
+_mmul = lambda m, n: tuple(tuple(sum(m[i][k] * n[k][j] for k in range(2)) % 3 for j in range(2)) for i in range(2))
+GL23 = [m for m in _mats if _det(m) != 0]
+assert len(GL23) == (9 - 1) * (9 - 3) == 48
+assert all(_det(_mmul(m, n)) == (_det(m) * _det(n)) % 3 for m in GL23 for n in GL23)
+assert {_det(m) for m in GL23} == {1, 2}
+_kernel = [m for m in GL23 if _det(m) == 1]
+assert len(_kernel) == 24 and len({_mat_perm(m) for m in _kernel}) == 24
+assert {_mat_perm(m) for m in _kernel} == set(SL23)
 assert order_counts(SL23) == {1: 1, 2: 1, 3: 8, 4: 6, 6: 8}
 mI = _mat_perm(((2, 0), (0, 2)))
 w = _mat_perm(((0, 2), (1, 0)))
@@ -740,4 +819,9 @@ for xx in (g for g in SL23 if order(g) == 3):
     assert order(mul(mI, xx)) == 6
 subsSL = all_subgroups(SL23)
 assert 12 not in {len(H) for H in subsSL}
+# the remark: the 2-elements (+-I and the six of order 4) form a subgroup like Q_8, and SL_2(F_3) is not nilpotent
+two_SL = two_elements(SL23, 2)
+assert mI in two_SL and len([g for g in two_SL if order(g) == 4]) == 6
+assert two_SL in subsSL and order_counts(two_SL) == order_counts(Q8) and not is_abelian(two_SL)
+assert not is_nilpotent(SL23)
 done("x.grp.nilpotent.finite-characterisation.19")

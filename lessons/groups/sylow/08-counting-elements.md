@@ -4,10 +4,14 @@ title: Counting elements; orders p^2 q, pqr, 30 and 12
 cluster: grp.sylow
 state: draft
 assumes:
+  - id: grp.sylow.arithmetic-condition
+    reason: The solution of Exercise 17 uses the definition of an order forced at a prime, to say that 105 is not forced at 7; the introduction contrasts this lesson with that arithmetic.
   - id: grp.sylow.sylow-theorems
     reason: Every proof takes from the collected Sylow theorems that the Sylow p-subgroups are the subgroups of order the full power of p, that they are conjugate, and that n_p divides the index and is 1 modulo p.
   - id: grp.sylow.normal-iff-unique
     reason: Every proof turns n_p = 1 into a normal Sylow subgroup, and the lemma on room for one Sylow subgroup ends with it.
+  - id: grp.sylow.counting
+    reason: The proofs for orders p^2 q, 2^k (2^k - 1), pqr and 12, and nearly every solution, list the values of n_p allowed by its two conditions, that n_p divides the index and is 1 modulo p.
   - id: grp.cosets.lagrange
     reason: The theorem on elements of prime order reads the order of an intersection and of an element from it; the lemma on room for one Sylow subgroup uses that every element of a p-group has p-power order.
   - id: grp.cosets.prime-order-cyclic
@@ -17,17 +21,17 @@ assumes:
   - id: grp.cosets.product-formula
     reason: The same two proofs compute the order of that product; the solution of Exercise 18 bounds the intersection of two Sylow 2-subgroups with it.
   - id: grp.homs.correspondence
-    reason: Proof A for order pqr and the solutions of Exercises 5 and 6 take the full preimage of a subgroup of a quotient.
+    reason: Proof A for order pqr and the solutions of Exercises 5, 6 and 15(e) take the full preimage of a subgroup of a quotient.
   - id: grp.homs.characteristic-subgroup
     reason: Proof A for order 30 and the solution of Exercise 17 use that a characteristic subgroup of a normal subgroup is normal.
   - id: grp.sylow.normal-sylow-of-normal-subgroup
-    reason: Both proofs for order pqr and the solution of Exercise 5 use that the only Sylow subgroup of a normal subgroup is normal in the whole group.
+    reason: Both proofs for order pqr and the solutions of Exercises 5 and 15(e) use that the only Sylow subgroup of a normal subgroup is normal in the whole group.
   - id: grp.actions.smallest-prime-index
     reason: Proof A for order pqr and the solution of Exercise 16 use that a subgroup whose index is the smallest prime dividing the order is normal.
   - id: grp.cosets.index-two-normal
-    reason: Proof A for order 30 uses that a subgroup of index 2 is normal.
+    reason: Proof A for order 30 and the solution of Exercise 11 use that a subgroup of index 2 is normal.
   - id: grp.cosets.index-two-contains-squares
-    reason: Proof A for order 30 and the solutions of Exercises 3 and 11 use that a subgroup of index 2 contains every element of odd order.
+    reason: Proof A for order 30 and the solutions of Exercises 3, 11 and 15(e) use that a subgroup of index 2 contains every element of odd order.
   - id: grp.sylow.order-pq
     reason: Both proofs for order 30 and the solution of Exercise 5 use that a group of order pq with p not dividing q - 1 is cyclic.
   - id: grp.foundations.subgroups-of-cyclic
@@ -35,35 +39,39 @@ assumes:
   - id: grp.sylow.order-p-times-q-power
     reason: Both proofs for order p^2 q settle the case where the squared prime is the larger by this theorem.
   - id: grp.sylow.self-normalising-sylow
-    reason: Proof A for order 12 and the solutions of Exercises 4 and 18 use that a Sylow subgroup is its own normaliser exactly when n_p equals its index.
+    reason: Proof A for order 12 and the solutions of Exercises 4, 15(e) and 18 use that a Sylow subgroup is its own normaliser exactly when n_p equals its index.
   - id: grp.sylow.sylow-count-factorial
-    reason: Proof A for order 12 and the solution of Exercise 18 use that the kernel of the action by conjugation on the Sylow p-subgroups is the intersection of their normalisers.
+    reason: Proof A for order 12 and the solutions of Exercises 15(e) and 18 use that the kernel of the action by conjugation on the Sylow p-subgroups is the intersection of their normalisers.
   - id: grp.permutations.unique-subgroup-of-index-two
     reason: Both proofs for order 12 identify a subgroup of order 12 of S_4 as A_4.
   - id: grp.permutations.conjugacy-is-cycle-type
-    reason: Both proofs for order 12 use that the Klein four-group of double transpositions is normal in A_4.
+    reason: Both proofs for order 12 and Proof B for order p^2 q use that the Klein four-group of double transpositions is normal in A_4.
   - id: grp.actions.coset-action
     reason: Proof B for order 12 lets the group act on the left cosets of a subgroup of order 3.
   - id: grp.cosets.core
     reason: Proof B for order 12 uses that the kernel of the action on cosets is the core of the subgroup, a normal subgroup contained in it.
   - id: grp.actions.cauchy
-    reason: Proof B for order 30 and the solution of Exercise 17 take an element of order 2; the solution of Exercise 16 takes subgroups of orders q and r.
+    reason: Proof B for order 30 and the solutions of Exercises 15(e) and 17 take an element of order 2; the solution of Exercise 16 takes subgroups of orders q and r.
   - id: grp.permutations.cayley
     reason: Proof B for order 30 and the solution of Exercise 17 use that left multiplication gives a homomorphism into the symmetric group on the elements.
   - id: grp.permutations.sign
-    reason: Proof B for order 30 and the solution of Exercise 17 compose with the sign homomorphism.
+    reason: Proof B for order 30 and the solution of Exercise 17 compose with the sign homomorphism; the solution of Exercise 15(e) takes the even permutations of a subgroup of S_7.
   - id: grp.homs.n-over-c
     reason: Proof B for order pqr embeds the normaliser of a subgroup modulo its centraliser in the automorphism group of the subgroup.
   - id: grp.homs.aut-of-cyclic
-    reason: Proof B for order pqr uses that the automorphism group of a cyclic group of order p has order p - 1.
+    reason: Proof B for order pqr uses that the automorphism group of a cyclic group of order p has order p - 1; the solution of Exercise 15(e) uses that its automorphisms are the maps x -> x^k.
   - id: grp.extensions.burnside-normal-complement
     reason: Proof B for order pqr quotes Burnside's normal complement theorem; it is proved in a later cluster and is not used anywhere else in the lesson.
   - id: grp.actions.orbit-stabiliser
-    reason: The solution of Exercise 4 uses that the orbits of a group of order 7 have size 1 or 7.
+    reason: The solution of Exercise 4 uses that the orbits of a group of order 7 have size 1 or 7; the solution of Exercise 15(e) that an orbit of a 2-group has 2-power size.
   - id: grp.sylow.containment
     reason: The solution of Exercise 18 uses that every element of 2-power order lies in a Sylow 2-subgroup.
   - id: grp.sylow.conjugacy
-    reason: The solution of Exercise 16 uses that a normal subgroup containing one Sylow subgroup contains all of them.
+    reason: Proof B for order pqr and the solution of Exercise 16 use that a normal subgroup containing one Sylow subgroup contains all of them.
+  - id: grp.sylow.sylow-of-dihedral
+    reason: The example of order 56 and the solutions of Exercises 2(b) and 15(e) read n_2 of D_28 and of D_10 from it.
+  - id: grp.permutations.order-from-cycle-type
+    reason: The solutions of Exercises 1 and 15(e) use that the order of a permutation is the least common multiple of its cycle lengths.
   - id: grp.sylow.sylow-of-direct-product
     reason: The solutions of Exercises 12 and 15 read the Sylow subgroups of a direct product from those of the factors.
   - id: grp.products.internal-direct-product
@@ -74,7 +82,7 @@ assumes:
     reason: The solution of Exercise 18 multiplies commuting elements of orders 2 and 3.
   - id: grp.foundations.elements-of-order-d-in-cyclic
     reason: The solution of Exercise 3 counts the elements of order 15 in a cyclic group of order 15.
-techniques: [tech.count-elements-by-order, tech.count-elements-until-no-room, tech.compare-sizes-to-force-equality, tech.narrow-the-sylow-count, tech.multiply-by-a-normal-subgroup, tech.pass-through-a-characteristic-subgroup, tech.lift-from-a-quotient, tech.use-the-smallest-prime-divisor, tech.act-on-normal-subgroup-by-automorphisms, tech.act-on-itself-by-translation, tech.track-a-parity-invariant, tech.act-by-conjugation-on-subgroups, tech.act-on-cosets, tech.identify-by-a-faithful-action-and-order, tech.realise-inside-a-concrete-group, tech.orbit-sizes-divide-the-order, tech.recognise-a-product-from-inside, tech.search-the-small-groups-first, tech.tabulate-and-guess]
+techniques: [tech.count-elements-by-order, tech.count-elements-until-no-room, tech.compare-sizes-to-force-equality, tech.narrow-the-sylow-count, tech.multiply-by-a-normal-subgroup, tech.pass-through-a-characteristic-subgroup, tech.lift-from-a-quotient, tech.use-the-smallest-prime-divisor, tech.act-on-normal-subgroup-by-automorphisms, tech.act-on-itself-by-translation, tech.track-a-parity-invariant, tech.act-by-conjugation-on-subgroups, tech.act-on-cosets, tech.identify-by-a-faithful-action-and-order, tech.realise-inside-a-concrete-group, tech.orbit-sizes-divide-the-order, tech.recognise-a-product-from-inside, tech.search-the-small-groups-first, tech.tabulate-and-guess, tech.use-orbits-of-a-normal-subgroup-as-blocks]
 connections:
   - from: grp.sylow.elements-of-order-p
     rel: specialises
@@ -99,7 +107,7 @@ connections:
   - from: grp.sylow.order-pqr
     rel: uses
     to: grp.sylow.order-pq
-    reason: Proof A passes to a quotient of order sr and to a subgroup of order sr with s < r, and in each uses the arithmetic of the order pq theorem, that the Sylow subgroup for the larger prime is unique.
+    reason: Proof A passes to a quotient of order tr and to a subgroup of order sr, with s, t < r, and in each uses the arithmetic of the order pq theorem, that the Sylow subgroup for the larger prime is unique.
   - from: grp.sylow.order-30
     rel: same-idea-as
     to: grp.sylow.twice-odd-order
@@ -122,7 +130,7 @@ connections:
     reason: The orders 12, 18, 20, 28, 44, 45, 50, 52 below 60 are of the form p^2 q, and the theorem here excludes them all at once.
 checks:
   scripts: [checks/counting_elements.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 16, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the seven changed units including Exercise 15(e), the front matter, Techniques and the Check record; the small edits after round 2 have not been re-examined"}
 ---
 
 # Counting elements; orders $p^2 q$, $pqr$, $30$ and $12$
@@ -133,8 +141,8 @@ The lesson on forcing a normal Sylow subgroup ([[grp.sylow.arithmetic-condition]
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.sylow.pair-order-56-and-order-30 check=script -->
-**Two orders where the elements run out.**
+<!-- unit: kind=pair id=grp.sylow.pair-order-56-and-order-30 check=attacked,script -->
+**Two orders settled by counting elements.**
 
 *Case 1: order $56 = 2^3 \cdot 7$.* The number $n_7$ divides $8$ and is $1$ modulo $7$, so $n_7 \in \lbrace 1, 8 \rbrace$. The number $n_2$ divides $7$ and is odd, so $n_2 \in \lbrace 1, 7 \rbrace$. Neither prime is settled by the arithmetic. Suppose $n_7 = 8$. Each Sylow $7$-subgroup has order $7$, so its six elements other than $e$ have order $7$. Two different ones meet in a subgroup whose order divides $7$ and is less than $7$, that is in $\lbrace e \rbrace$. So the eight of them hold $8 \times 6 = 48$ different elements of order $7$. That leaves $56 - 48 = 8$ elements whose order is not $7$. A Sylow $2$-subgroup has $8$ elements, and none of them has order $7$, because their orders divide $8$. So every Sylow $2$-subgroup is the set of those $8$ elements, and there is only one. Both situations happen: the cyclic group $C_{56}$ has $n_7 = 1$, and the group of maps $x \mapsto ax + b$ of the field with $8$ elements has $n_7 = 8$ ([[grp.sylow.eg-order-56-both-ways]]).
 
@@ -153,21 +161,21 @@ In Case 2 the total overflows the group. In Case 1 it does not: the $48$ element
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.sylow.elements-of-order-p check=none -->
+<!-- unit: kind=theorem id=grp.sylow.elements-of-order-p check=attacked -->
 **Theorem (elements of prime order).** Let $G$ be a finite group and $p$ a prime.
 
 1. Two different subgroups of $G$ of order $p$ meet in $\lbrace e \rbrace$.
 2. Each element of order $p$ lies in exactly one subgroup of order $p$, the subgroup it generates, and each subgroup of order $p$ contains exactly $p - 1$ elements of order $p$. So the number of elements of order $p$ in $G$ is $p - 1$ times the number of subgroups of order $p$.
 3. If $p$ divides $|G|$ exactly once, the subgroups of order $p$ are the Sylow $p$-subgroups, and $G$ has exactly $n_p (p - 1)$ elements of order $p$.
 
-For different primes $p$ and $q$ the elements of order $p$ and those of order $q$ are different elements, so such counts may be added. Part 3 fails when $p^2$ divides $|G|$: see the first false statement of this lesson, on overlapping Sylow subgroups.
+For different primes $p$ and $q$ the elements of order $p$ and those of order $q$ are different elements, so such counts may be added. Part 3 needs $p$ to divide $|G|$ only once. Its natural extension to the case where $p^2$ divides $|G|$, that there are $n_p (p^a - 1)$ elements of $p$-power order other than $e$, is false: see the first false statement of this lesson, on overlapping Sylow subgroups.
 
-<!-- unit: kind=theorem id=grp.sylow.no-room-for-a-second-sylow check=none -->
+<!-- unit: kind=theorem id=grp.sylow.no-room-for-a-second-sylow check=attacked -->
 **Lemma (room for only one Sylow subgroup).** Let $|G| = p^a m$ with $a \ge 1$ and $p \nmid m$. If at least $|G| - p^a$ elements of $G$ have an order that is not a power of $p$, then $n_p = 1$, and the Sylow $p$-subgroup of $G$ is the set of all elements of $G$ whose order is a power of $p$.
 
 Here $e$ counts as having order $p^0$. The lemma needs no information about the Sylow $p$-subgroups except their order, so it applies when $p^2$ divides $|G|$ and the elements of $p$-power order cannot be counted subgroup by subgroup.
 
-<!-- unit: kind=theorem id=grp.sylow.order-p2q check=none -->
+<!-- unit: kind=theorem id=grp.sylow.order-p2q check=attacked -->
 **Theorem (order $p^2 q$).** Let $p$ and $q$ be different primes and $|G| = p^2 q$. Then $n_p = 1$ or $n_q = 1$. More precisely:
 
 (a) if $p > q$, then $n_p = 1$;
@@ -178,12 +186,12 @@ So $G$ has a normal Sylow subgroup, which is neither $\lbrace e \rbrace$ nor $G$
 
 Which Sylow subgroup is normal depends on the group. In $A_4$, of order $2^2 \cdot 3$, the Sylow $3$-subgroups are not normal ([[grp.sylow.false-larger-prime-to-a-power]]); in $D_{10}$, of order $2^2 \cdot 5$, the Sylow $2$-subgroups are not normal (Exercise 2).
 
-<!-- unit: kind=theorem id=grp.sylow.mersenne-order check=none -->
+<!-- unit: kind=theorem id=grp.sylow.mersenne-order check=attacked -->
 **Theorem (order $2^k (2^k - 1)$ with $2^k - 1$ prime).** Let $k \ge 2$, suppose that $q = 2^k - 1$ is prime, and let $|G| = 2^k q$. Then $n_q \in \lbrace 1, 2^k \rbrace$, and if $n_q = 2^k$ then $n_2 = 1$. So $G$ has a normal Sylow $2$-subgroup or a normal Sylow $q$-subgroup.
 
 A prime of the form $2^k - 1$ is called a Mersenne prime. The hypothesis forces $k$ to be prime: if $k = ab$ with $1 < a < k$, then $2^a - 1$ divides $2^k - 1 = (2^a - 1)(2^{a(b-1)} + 2^{a(b-2)} + \dots + 1)$ and lies strictly between $1$ and $2^k - 1$. The first cases are $k = 2, 3, 5, 7$, with orders $12$, $56$, $992$ and $16256$. The case $k = 2$ is part 1 of [[grp.sylow.order-12]]; the case $k = 3$ is Case 1 of the opening pair.
 
-<!-- unit: kind=theorem id=grp.sylow.order-pqr check=none -->
+<!-- unit: kind=theorem id=grp.sylow.order-pqr check=attacked -->
 **Theorem (order $pqr$).** Let $p < q < r$ be primes and $|G| = pqr$. Then:
 
 1. $n_r = 1$: the subgroup $R$ of order $r$ is normal in $G$;
@@ -191,12 +199,12 @@ A prime of the form $2^k - 1$ is called a Mersenne prime. The hypothesis forces 
 
 In particular some Sylow subgroup of $G$ is normal and $G$ is not simple. The Sylow $p$- and $q$-subgroups need not be normal ([[grp.sylow.false-every-sylow-of-pqr-normal]]), and normal subgroups of order $pq$ or $pr$ need not exist ([[grp.sylow.false-normal-subgroup-for-any-two-primes]]). Exercise 16 shows that $G$ has only one subgroup of order $qr$.
 
-<!-- unit: kind=theorem id=grp.sylow.order-30 check=none -->
+<!-- unit: kind=theorem id=grp.sylow.order-30 check=attacked -->
 **Theorem (order $30$).** Let $|G| = 30$. Then $n_3 = n_5 = 1$. The product $H = P_3 P_5$ of the Sylow $3$-subgroup and the Sylow $5$-subgroup is a cyclic normal subgroup of order $15$ and index $2$, and it contains every element of $G$ of odd order.
 
 Nothing is claimed about $n_2$: the counting theorem allows $1, 3, 5, 15$, and each happens ([[grp.sylow.eg-sylow-numbers-of-orders-12-and-30]]).
 
-<!-- unit: kind=theorem id=grp.sylow.order-12 check=none -->
+<!-- unit: kind=theorem id=grp.sylow.order-12 check=attacked -->
 **Theorem (order $12$).** Let $|G| = 12$.
 
 1. $n_2 = 1$ or $n_3 = 1$.
@@ -206,7 +214,7 @@ The classification of all groups of order $12$ is [[grp.classification.order-12]
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.sylow.elements-of-order-p.proof-partition-by-generated-subgroup of=grp.sylow.elements-of-order-p check=none -->
+<!-- unit: kind=proof id=grp.sylow.elements-of-order-p.proof-partition-by-generated-subgroup of=grp.sylow.elements-of-order-p check=attacked -->
 **Proof of the theorem on elements of prime order.**
 
 *Idea.* A subgroup of order $p$ is generated by each of its elements other than $e$, so the subgroups of order $p$ sort the elements of order $p$ into disjoint piles of $p - 1$.
@@ -222,7 +230,7 @@ The classification of all groups of order $12$ is [[grp.classification.order-12]
 
 Part 2 is the case $d = p$ of the general count [[grp.foundations.elements-of-order-d-multiple-of-phi]]: the number of elements of order $d$ is $\varphi(d)$ times the number of cyclic subgroups of order $d$, and $\varphi(p) = p - 1$. No proof by a different idea is known to the writer of this lesson.
 
-<!-- unit: kind=proof id=grp.sylow.no-room-for-a-second-sylow.proof-every-sylow-in-the-leftover of=grp.sylow.no-room-for-a-second-sylow check=none -->
+<!-- unit: kind=proof id=grp.sylow.no-room-for-a-second-sylow.proof-every-sylow-in-the-leftover of=grp.sylow.no-room-for-a-second-sylow check=attacked -->
 **Proof of the lemma on room for one Sylow subgroup.**
 
 *Idea.* Every Sylow $p$-subgroup lies inside the set of elements of $p$-power order, and that set is no larger than one Sylow subgroup.
@@ -236,7 +244,7 @@ So $S = X$. Every Sylow $p$-subgroup equals the one set $X$, so $n_p = 1$, and $
 *Uses.* [[grp.sylow.sylow-theorems]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]].
 *Packaging.* Direct: an inclusion between two finite sets, and a bound on the larger, force equality. The move is [[tech.compare-sizes-to-force-equality]].
 
-<!-- unit: kind=proof id=grp.sylow.order-p2q.proof-count-elements of=grp.sylow.order-p2q check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-p2q.proof-count-elements of=grp.sylow.order-p2q check=attacked -->
 **Proof A of the theorem on order $p^2 q$: count the elements of order $q$.**
 
 *Idea.* When the larger prime $q$ has as many Sylow subgroups as the arithmetic allows, their elements of order $q$ leave exactly $p^2$ others, which is room for one Sylow $p$-subgroup and no more.
@@ -252,7 +260,7 @@ elements whose order is not a power of $p$. By [[grp.sylow.no-room-for-a-second-
 *Uses.* [[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].
 *Packaging.* Direct, by cases on which prime is larger.
 
-<!-- unit: kind=proof id=grp.sylow.order-p2q.proof-arithmetic-down-to-12 of=grp.sylow.order-p2q check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-p2q.proof-arithmetic-down-to-12 of=grp.sylow.order-p2q check=attacked -->
 **Proof B of the theorem on order $p^2 q$: the arithmetic leaves only order $12$.**
 
 *Idea.* The value $n_q = p^2$ needs $q$ to divide $p^2 - 1$, which for $p < q$ happens only when $p = 2$ and $q = 3$; one order is then settled by the structure of the group.
@@ -266,7 +274,7 @@ By [[grp.sylow.order-12]], part 2, whose proofs below do not use the present the
 
 **Comparing the two proofs.** Proof A counts elements and works uniformly for every $p < q$, without ever finding out when $n_q = p^2$ can happen. Proof B uses no count of elements: it shows by arithmetic that the bad case is confined to order $12$, and settles that order by naming the group. It gives more, namely that for $p < q$ and $(p, q) \ne (2, 3)$ the Sylow $q$-subgroup is always normal, but its last step needs the theorem on order $12$, which a reader may prefer to meet later. The idea of Proof A generalises to the orders $2^k (2^k - 1)$ of [[grp.sylow.mersenne-order]] and $p^a q$ of Exercise 15; the idea of Proof B generalises to the question for which orders the value $p^a$ of $n_q$ is allowed at all.
 
-<!-- unit: kind=proof id=grp.sylow.mersenne-order.proof-count-elements of=grp.sylow.mersenne-order check=none -->
+<!-- unit: kind=proof id=grp.sylow.mersenne-order.proof-count-elements of=grp.sylow.mersenne-order check=attacked -->
 **Proof of the theorem on order $2^k (2^k - 1)$.**
 
 *Idea.* The only divisors of $2^k$ that are $1$ modulo $q = 2^k - 1$ are $1$ and $2^k$; in the second case the elements of order $q$ leave exactly $2^k$ others.
@@ -280,7 +288,7 @@ Suppose $n_q = 2^k$. The prime $q$ is odd, so it divides $|G| = 2^k q$ exactly o
 
 The same pattern with $p^a$ in place of $2^k$ is Exercise 15: what made it work is that $a$ is the least exponent with $p^a \equiv 1 \pmod q$.
 
-<!-- unit: kind=proof id=grp.sylow.order-pqr.proof-count-elements of=grp.sylow.order-pqr check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-pqr.proof-count-elements of=grp.sylow.order-pqr check=attacked -->
 **Proof A of the theorem on order $pqr$: count, then pass to a quotient.**
 
 *Idea.* If no Sylow subgroup were normal, the elements of orders $p$, $q$ and $r$ would not fit. Once one Sylow subgroup is normal, the quotient and a subgroup of order two primes make the Sylow $r$-subgroup characteristic in a normal subgroup.
@@ -313,7 +321,7 @@ The exact value $n_r = pq$ matters. With the weaker bounds $n_r \ge r + 1$, $n_q
 *Uses.* [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].
 *Packaging.* Step 2 by contradiction; Steps 3 and 4 direct.
 
-<!-- unit: kind=proof id=grp.sylow.order-pqr.proof-normal-complement of=grp.sylow.order-pqr check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-pqr.proof-normal-complement of=grp.sylow.order-pqr check=attacked -->
 **Proof B of the theorem on order $pqr$: a normal complement for the smallest prime.**
 
 *Idea.* A subgroup of order $p$, the smallest prime, can be acted on by its normaliser only through the identity automorphism, because $p - 1$ shares no prime with $|G|$. Burnside's theorem then supplies a normal subgroup of index $p$, and inside it the larger prime is settled.
@@ -325,9 +333,9 @@ In $K$, the number of Sylow $r$-subgroups divides $q$ and is $1$ modulo $r$, and
 *Uses.* [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].
 *Packaging.* Direct, resting on a theorem from a later cluster.
 
-**Comparing the two proofs.** Proof A uses only the Sylow theorems and a count; its weak point is the inequality, which must be set up with the exact value $n_r = pq$. Proof B counts nothing. It uses Burnside's theorem, whose proof needs the transfer, so it is far from elementary, but it shows where the result comes from: the smallest prime has a cyclic Sylow subgroup with a normal complement. The idea of Proof B generalises to every order with no square factor (by induction, the Sylow subgroup for the largest prime is normal); the idea of Proof A does not, because for four or more primes the element count no longer overflows (Exercise 17). Proof A, on the other hand, adapts to orders with a square factor, such as $p^2 q$ and those of Exercises 4 and 13, where Burnside's hypothesis can fail.
+**Comparing the two proofs.** Proof A uses only the Sylow theorems and a count; its weak point is the inequality, which must be set up with the exact value $n_r = pq$. Proof B counts nothing. It uses Burnside's theorem, whose proof needs the transfer, so it is far from elementary, but it shows where the result comes from: the smallest prime has a cyclic Sylow subgroup with a normal complement. The idea of Proof B generalises to every order with no square factor (by induction, the Sylow subgroup for the largest prime is normal); the idea of Proof A does not, because for four or more primes the element count need not overflow: it fails at order $210$ (Exercise 17), although at order $858$ it still succeeds (Exercise 5). Proof A, on the other hand, adapts to orders with a square factor, such as $p^2 q$ and those of Exercises 4 and 13, where Burnside's hypothesis can fail.
 
-<!-- unit: kind=proof id=grp.sylow.order-30.proof-count-then-cyclic-15 of=grp.sylow.order-30 check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-30.proof-count-then-cyclic-15 of=grp.sylow.order-30 check=attacked -->
 **Proof A of the theorem on order $30$: count, then use the cyclic subgroup of order $15$.**
 
 *Idea.* Counting makes one of $P_3$, $P_5$ normal; their product has order $15$, so it is cyclic and of index $2$; in a cyclic group each subgroup is the only one of its order, which makes it characteristic, and so normal in $G$.
@@ -343,7 +351,7 @@ A subgroup of index $2$ contains every element of odd order ([[grp.cosets.index-
 
 The same argument appears as the witness of [[grp.sylow.false-unforced-means-not-normal]], where the conjugates of $P_5$ are placed inside the cyclic subgroup directly, and [[grp.sylow.false-every-allowed-count-occurs]] reaches $n_5 \ne 6$ by enlarging a normaliser instead. It is also the case $(p, q, r) = (2, 3, 5)$ of Proof A for order $pqr$ followed by one more step.
 
-<!-- unit: kind=proof id=grp.sylow.order-30.proof-index-two-subgroup of=grp.sylow.order-30 check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-30.proof-index-two-subgroup of=grp.sylow.order-30 check=attacked -->
 **Proof B of the theorem on order $30$: a subgroup of index $2$ from parity.**
 
 *Idea.* In a group of order twice an odd number, left multiplication by an element of order $2$ is an odd permutation of the group's elements, so the sign gives a subgroup of index $2$. That subgroup has order $15$ and holds every subgroup of odd order. No elements are counted.
@@ -357,7 +365,7 @@ Let $S$ be any subgroup of $G$ of odd order. The image of $S$ in $G/H$, a group 
 
 **Comparing the two proofs.** Proof A uses that $30$ has three prime factors that fit badly together; it is the method of [[grp.sylow.order-pqr]] and works equally for orders such as $105$, which are odd (Exercise 14 of [[lesson.grp.sylow.forcing-a-normal-sylow]] does order $105$ this way). Proof B uses only that $30 = 2 \cdot 15$ with $15$ odd and that every group of order $15$ is cyclic. It works for every order $2k$ with $k$ odd and every group of order $k$ cyclic, and it is the proof planned for [[grp.sylow.twice-odd-order]]; it says nothing about odd orders. Proof A shows which counts are impossible; Proof B shows that the Sylow $3$- and $5$-subgroups were never free to move, since they are trapped in a cyclic subgroup of index $2$.
 
-<!-- unit: kind=proof id=grp.sylow.order-12.proof-act-on-four-sylows of=grp.sylow.order-12 check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-12.proof-act-on-four-sylows of=grp.sylow.order-12 check=attacked -->
 **Proof A of the theorem on order $12$: act on the four Sylow $3$-subgroups.**
 
 *Idea.* Four Sylow $3$-subgroups are as many as the index allows, so each is its own normaliser; the action on them is then faithful, and a subgroup of order $12$ of $S_4$ is $A_4$.
@@ -369,12 +377,12 @@ Let $S$ be any subgroup of $G$ of odd order. The image of $S$ in $G/H$, a group 
 *Uses.* [[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]], [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].
 *Packaging.* Direct: a faithful action and a comparison of orders.
 
-<!-- unit: kind=proof id=grp.sylow.order-12.proof-act-on-cosets of=grp.sylow.order-12 check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-12.proof-act-on-cosets of=grp.sylow.order-12 check=attacked -->
 **Proof B of the theorem on order $12$: act on the cosets of one Sylow $3$-subgroup.**
 
 *Idea.* A subgroup of order $3$ that is not normal has trivial core, so the action on its four cosets is faithful; no normaliser is needed for that.
 
-*Part 2.* Suppose $n_3 \ne 1$, so that a Sylow $3$-subgroup $P$ is not normal; as in Proof A, $n_3 = 4$, and $N_G(P) = P$ because $P \le N_G(P)$ and $[G : N_G(P)] = n_3 = 4 = [G : P]$. Let $G$ act on the four left cosets of $P$ by left multiplication ([[grp.actions.coset-action]]). This gives a homomorphism $G \to S_4$ whose kernel is the core $K = \bigcap_{g} gPg^{-1}$ of $P$ ([[grp.cosets.core]]), a normal subgroup of $G$ contained in $P$. Its order divides $3$. If it were $3$, then $K = P$ and $P$ would be normal, which it is not. So $K = \lbrace e \rbrace$, the action is faithful, and as in Proof A its image is a subgroup of index $2$ in $S_4$, which is $A_4$.
+*Part 2.* Suppose $n_3 \ne 1$, so that a Sylow $3$-subgroup $P$ is not normal; as in Proof A, $n_3 = 4$. (Also $N_G(P) = P$, because $P \le N_G(P)$ and $[G : N_G(P)] = n_3 = 4 = [G : P]$; this is not needed for faithfulness below, only for the comparison of the two proofs.) Let $G$ act on the four left cosets of $P$ by left multiplication ([[grp.actions.coset-action]]). This gives a homomorphism $G \to S_4$ whose kernel is the core $K = \bigcap_{g} gPg^{-1}$ of $P$ ([[grp.cosets.core]]), a normal subgroup of $G$ contained in $P$. Its order divides $3$. If it were $3$, then $K = P$ and $P$ would be normal, which it is not. So $K = \lbrace e \rbrace$, the action is faithful, and as in Proof A its image is a subgroup of index $2$ in $S_4$, which is $A_4$.
 
 *Part 1* follows from Part 2 exactly as in Proof A. $\blacksquare$
 
@@ -385,7 +393,7 @@ Let $S$ be any subgroup of $G$ of odd order. The image of $S$ in $G/H$, a group 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.sylow.eg-order-56-both-ways check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-order-56-both-ways check=attacked,script -->
 **Example (order $56$: both alternatives happen).** The opening pair showed that a group of order $56$ has $n_7 = 1$ or $n_2 = 1$. Each happens, and in each way.
 
 - $C_{56}$ has $n_7 = n_2 = 1$.
@@ -394,7 +402,7 @@ Let $S$ be any subgroup of $G$ of odd order. The image of $S$ in $G/H$, a group 
 
 So the pairs $(n_2, n_7) = (1, 1)$, $(1, 8)$ and $(7, 1)$ occur, and $(7, 8)$ does not. The same construction with the field of $2^k$ elements gives a group of order $2^k(2^k - 1)$ in which, when $q = 2^k - 1$ is prime, the $2^k$ point stabilisers are the Sylow $q$-subgroups: the alternative $n_q = 2^k$ of [[grp.sylow.mersenne-order]] always happens. For $k = 2$ it is a group of order $12$ with $n_3 = 4$, so it is $A_4$ by [[grp.sylow.order-12]].
 
-<!-- unit: kind=example id=grp.sylow.eg-sylow-numbers-of-orders-12-and-30 check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-sylow-numbers-of-orders-12-and-30 check=attacked,script -->
 **Example (the Sylow numbers in orders $12$ and $30$).** The groups below are, by [[grp.classification.order-12]] and [[grp.classification.order-30]], all the groups of these orders up to isomorphism; that classification is not proved here, and the table is only a computation in the groups listed. $D_n$ has order $2n$, and $\mathrm{Dic}_3$ ([[grp.zoo.dic3]]) is the set of pairs $(i, j)$ with $i$ modulo $3$ and $j$ modulo $4$, multiplied by $(i, j)(i', j') = (i + (-1)^j i', j + j')$.
 
 | Order $12$ | $C_{12}$ | $C_2 \times C_6$ | $A_4$ | $D_6$ | $\mathrm{Dic}_3$ |
@@ -410,7 +418,7 @@ So the pairs $(n_2, n_7) = (1, 1)$, $(1, 8)$ and $(7, 1)$ occur, and $(7, 8)$ do
 
 At order $12$ every value the counting theorem allows ($n_2 \in \lbrace 1, 3 \rbrace$, $n_3 \in \lbrace 1, 4 \rbrace$) happens, but never both large values together, as [[grp.sylow.order-12]] says. At order $30$ every allowed value of $n_2$ happens, and the allowed values $n_3 = 10$ and $n_5 = 6$ never do, as [[grp.sylow.order-30]] says.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-sylow-subgroups-meet-trivially check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-sylow-subgroups-meet-trivially check=attacked,script -->
 **False: "if $|G| = p^a m$ with $p \nmid m$, then $G$ has exactly $n_p (p^a - 1)$ elements of $p$-power order other than $e$"** (that is, different Sylow $p$-subgroups meet only in $e$).
 
 *Why it is tempting.* It is true when $a = 1$, by [[grp.sylow.elements-of-order-p]], and every count in the opening pair used it.
@@ -419,7 +427,7 @@ At order $12$ every value the counting theorem allows ($n_2 \in \lbrace 1, 3 \rb
 
 *Where the argument fails.* Part 1 of [[grp.sylow.elements-of-order-p]] uses that a group of prime order has no subgroups other than itself and $\lbrace e \rbrace$. A group of order $p^2$ has subgroups of order $p$, and two different subgroups of order $p^2$ can share one. What survives is [[grp.sylow.no-room-for-a-second-sylow]], which locates a Sylow subgroup of any order without counting its elements.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-every-sylow-of-pqr-normal check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-every-sylow-of-pqr-normal check=attacked,script -->
 **False: "in a group of order $pqr$ with $p < q < r$, every Sylow subgroup is normal."**
 
 *Why it is tempting.* [[grp.sylow.order-pqr]] makes the Sylow $r$-subgroup normal, and in order $30$ the Sylow $3$-subgroup, for the middle prime, is normal as well ([[grp.sylow.order-30]]).
@@ -428,16 +436,16 @@ At order $12$ every value the counting theorem allows ($n_2 \in \lbrace 1, 3 \rb
 
 *Where the argument fails.* Step 1 of Proof A gives $n_r \in \lbrace 1, pq \rbrace$ because both other primes are less than $r$. For $q$ the allowed values are those of $\lbrace 1, r, pr \rbrace$ that are $1$ modulo $q$, and $r$ can be one of them ($7 \equiv 1 \pmod 3$). Then the count leaves room: in $\mathrm{AGL}_1(7)$ the $6 + 14 + 7 = 27$ elements of prime order are far fewer than $42$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-normal-subgroup-for-any-two-primes check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-normal-subgroup-for-any-two-primes check=attacked,script -->
 **False: "if $|G| = pqr$ with $p, q, r$ distinct primes, then for any two of them, say $s$ and $t$, $G$ has a normal subgroup of order $st$."**
 
 *Why it is tempting.* [[grp.sylow.order-pqr]] gives a normal subgroup of order $qr$, and the proof seems to treat the primes alike: a normal subgroup for one prime, then a quotient of order two primes.
 
 *Witness.* $D_{15}$, of order $30$. Its normal subgroups have orders $1, 3, 5, 15, 30$: it has subgroups of orders $6$ and $10$ (copies of $D_3$ and $D_5$), but none of them is normal. $S_3 \times C_5$ has a normal subgroup of order $6$ and none of order $10$; $D_5 \times C_3$ has a normal subgroup of order $10$ and none of order $6$.
 
-*Where the argument fails.* The ordering of the primes is used twice. In Step 4 of Proof A, $QR$ is normal because its index $p$ is the smallest prime; a subgroup of order $6$ in a group of order $30$ has index $5$, and of order $10$ index $3$. And in the quotient argument, a quotient of order $st$ has a normal Sylow subgroup for the larger of $s, t$ only, and the preimage of that subgroup has order the larger prime times the order of the normal subgroup we started from. In $D_{15}$ the quotient by the subgroup of order $5$ has order $6$ and is $S_3$, whose subgroups of order $2$ are not normal; so no normal subgroup of order $10$ comes out. Exercise 6 states exactly which hypotheses give which normal subgroups.
+*Where the argument fails.* The ordering of the primes is used twice. In Step 4 of Proof A, $QR$ is normal because its index $p$ is the smallest prime; a subgroup of order $6$ in a group of order $30$ has index $5$, and of order $10$ index $3$. And in the quotient argument, a quotient of order $st$ is guaranteed a normal Sylow subgroup only for the larger of $s, t$, and the preimage of that subgroup has order the larger prime times the order of the normal subgroup we started from. In $D_{15}$ the quotient by the subgroup of order $5$ has order $6$ and is $S_3$, whose subgroups of order $2$ are not normal; so no normal subgroup of order $10$ comes out. Exercise 6 states which hypotheses give which normal subgroups by this argument.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-four-sylow-3-means-s4 check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-four-sylow-3-means-s4 check=attacked,script -->
 **False: "a group of order $24$ with four Sylow $3$-subgroups is isomorphic to $S_4$."**
 
 *Why it is tempting.* It is Proof A for order $12$ one order higher: the action on four Sylow $3$-subgroups gives a homomorphism to $S_4$, and the orders agree.
@@ -452,7 +460,7 @@ At order $12$ every value the counting theorem allows ($n_2 \in \lbrace 1, 3 \rb
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $S_5$:
 
 (a) how many elements have order $5$, and how many Sylow $5$-subgroups are there?
@@ -478,7 +486,7 @@ At order $12$ every value the counting theorem allows ($n_2 \in \lbrace 1, 3 \rb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? Give a proof or a witness for each.
 
 (a) Every group of order $63$ is abelian.
@@ -508,7 +516,7 @@ At order $12$ every value the counting theorem allows ($n_2 \in \lbrace 1, 3 \rb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** A group $G$ of order $30$ has exactly $15$ elements of order $2$. For each divisor $d$ of $30$, find the number of elements of $G$ of order $d$.
 
 <details>
@@ -526,7 +534,7 @@ The group is $D_{15}$, whose rotations are the $15$ elements of $H$ and whose $1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $|G| = 56$.
 
 (a) Prove that $G$ is not simple.
@@ -548,7 +556,7 @@ The group of maps $x \mapsto ax + b$ of the field with $8$ elements is such a gr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $|G| = 858 = 2 \cdot 3 \cdot 11 \cdot 13$.
 
 (a) Prove that $G$ is not simple.
@@ -570,7 +578,7 @@ Since $11 \nmid 13 - 1 = 12$, every group of order $143 = 11 \cdot 13$ is cyclic
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $p < q < r$ be primes and $|G| = pqr$. Do not use the theorem on order $pqr$ in this exercise.
 
 (a) Prove that if $n_r = 1$, then $G$ has a normal subgroup of order $qr$.
@@ -596,7 +604,7 @@ Both parts use that $p$ is the smallest of the three primes: in (a) to settle th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** Let $p < q$ be primes and $|G| = p^2 q$. The lines below, put in the right order, prove that $G$ has a normal Sylow $q$-subgroup or a normal Sylow $p$-subgroup. Two lines do not belong. Give the order of the lines that belong.
 
 - **A.** Two different subgroups of order $q$ meet only in $e$, so these subgroups contain $p^2 (q - 1)$ elements of order $q$.
@@ -622,7 +630,7 @@ Line D is false: subgroups of order $p^2$ can share a subgroup of order $p$ (the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.08 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.08 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 8.** Let $k \ge 2$, suppose $q = 2^k - 1$ is prime, and let $|G| = 2^k q$. Supply the missing step.
 
 *Proof that $n_q \in \lbrace 1, 2^k \rbrace$.* The number $n_q$ divides $2^k$, so $n_q = 2^j$ for some $j$ with $0 \le j \le k$, and $n_q \equiv 1 \pmod q$. [Missing step.] Hence $n_q = 1$ or $n_q = 2^k$.
@@ -640,7 +648,7 @@ The step uses only that $2^j$ is strictly between $1$ and $q$; nothing about $q$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.09 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Find the step that is wrong, and say why.
 
 *Claim.* No group of order $24$ has both $n_2 = 3$ and $n_3 = 4$.
@@ -667,7 +675,7 @@ Step (1) is right because subgroups of order $3$ have prime order ([[grp.sylow.e
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** (a) Find a group of order $42$ with more than one Sylow $3$-subgroup. (b) Find a group of order $42$ with exactly three Sylow $2$-subgroups. (c) Show that no group of order $42$ has more than one Sylow $7$-subgroup.
 
 <details>
@@ -689,7 +697,7 @@ Every value of $n_2$ that the counting theorem allows happens at order $42$: $n_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Prove that $A_4$ has no subgroup of order $6$.
 
 <details>
@@ -705,7 +713,7 @@ Suppose $H \le A_4$ has order $6$. Then $[A_4 : H] = 2$, so $A_4 / H$ is a group
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.12 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.12 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Let $|G| = 351 = 3^3 \cdot 13$. True or false?
 
 (a) $G$ always has a normal Sylow $13$-subgroup.
@@ -731,7 +739,7 @@ Suppose $H \le A_4$ has order $6$. Then $[A_4 : H] = 2$, so $A_4 / H$ is a group
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Prove that no group of order $132 = 2^2 \cdot 3 \cdot 11$ is simple.
 
 <details>
@@ -751,7 +759,7 @@ The count needed two stages: the first prime alone leaves $12$ elements, which i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $p < q$ be primes with $p \nmid q - 1$. Prove that every group of order $p^2 q$ is abelian. Which of the orders $45$, $63$, $99$, $175$ does this cover?
 
 <details>
@@ -775,7 +783,7 @@ For $63$ the conclusion fails: Exercise 2(a).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.15 form=explore marking=judged level=4 check=attacked -->
 **Exercise 15.** Let $p \ne q$ be primes, $a \ge 1$, and $|G| = p^a q$. Let $d$ be the least $d \ge 1$ with $p^d \equiv 1 \pmod q$.
 
 (a) Which values of $n_q$ does the counting theorem allow, in terms of $d$?
@@ -784,7 +792,9 @@ For $63$ the conclusion fails: Exercise 2(a).
 
 (c) Test what happens when $d < a$, on the orders $24$, $48$ and $18$.
 
-(d) What do (b) and (c) suggest, and what would a full answer need?
+(d) What do (b) and (c) suggest about the orders with $d < a$?
+
+(e) At order $112 = 2^4 \cdot 7$, $d = 3 < 4 = a$ and $7 \equiv 1 \pmod 2$, as at $24$ and $48$. Does every group of order $112$ have a normal Sylow subgroup? What does the answer do to the suggestion in (d)?
 
 <details>
 <summary>Solution</summary>
@@ -798,15 +808,41 @@ For $63$ the conclusion fails: Exercise 2(a).
 - $48 = 2^4 \cdot 3$: $d = 2 < 4$, and $n_3 \in \lbrace 1, 4, 16 \rbrace$. In $S_4 \times C_2$ the Sylow subgroups are products of those of the factors ([[grp.sylow.sylow-of-direct-product]]), so $n_3 = 4$ and $n_2 = 3$: again none is normal.
 - $18 = 3^2 \cdot 2$, with $p = 3$, $q = 2$: $d = 1 < 2$, and $n_2 \in \lbrace 1, 3, 9 \rbrace$. But $n_3$ divides $2$ and is $1$ modulo $3$, so $n_3 = 1$ in every group of order $18$.
 
-(d) The condition $d \ge a$ is sufficient for a normal Sylow subgroup but not necessary: at $18$ the other prime is forced instead, because $q \not\equiv 1 \pmod p$. The orders $24$ and $48$ have $d < a$ and $q \equiv 1 \pmod p$, and there groups with no normal Sylow subgroup exist. A natural conjecture is that this happens whenever $d < a$ and $q \equiv 1 \pmod p$; testing it needs, for each such order, a group in which $n_q = p^j$ for some $j < a$ and $n_p = q$ at the same time, and counting elements cannot supply one. This lesson does not settle the conjecture. Cases with $d = a$, where (b) applies: $12$, $56$ and $992$ ([[grp.sylow.mersenne-order]]), $80 = 2^4 \cdot 5$ and $351 = 3^3 \cdot 13$ (Exercise 12).
+(d) The condition $d \ge a$ is sufficient for a normal Sylow subgroup but not necessary: at $18$ the other prime is forced instead, because $q \not\equiv 1 \pmod p$. The orders $24$ and $48$ have $d < a$ and $q \equiv 1 \pmod p$, and there groups with no normal Sylow subgroup exist. A natural guess is that this happens at every order with $d < a$ and $q \equiv 1 \pmod p$. Cases with $d = a$, where (b) applies: $12$, $56$ and $992$ ([[grp.sylow.mersenne-order]]), $80 = 2^4 \cdot 5$ and $351 = 3^3 \cdot 13$ (Exercise 12).
 
-**Techniques.** [[tech.tabulate-and-guess]], [[tech.count-elements-until-no-room]], [[tech.search-the-small-groups-first]].
+(e) **Answer.** Yes: every group of order $112$ has a normal Sylow subgroup, so the guess of (d) is false. The proof takes seven steps.
+
+*Step 1: the allowed values.* $n_7$ divides $16$ and is $1$ modulo $7$; the divisors $1, 2, 4, 8, 16$ leave remainders $1, 2, 4, 1, 2$, so $n_7 \in \lbrace 1, 8 \rbrace$. $n_2$ divides $7$ and is odd, so $n_2 \in \lbrace 1, 7 \rbrace$. Each large value happens on its own: $\mathrm{AGL}_1(8) \times C_2$, with $\mathrm{AGL}_1(8)$ the group of [[grp.sylow.eg-order-56-both-ways]], has $n_7 = 8$ and $n_2 = 1$, and $D_{28} \times C_2$ has $n_2 = 7$ and $n_7 = 1$: the Sylow subgroups of a direct product are the products of those of the factors ([[grp.sylow.sylow-of-direct-product]]), $C_2$ has one Sylow subgroup for each prime, and $n_2(D_{28}) = 7$ by [[grp.sylow.sylow-of-dihedral]], while $n_7(D_{28}) = 1$ by [[grp.sylow.eg-order-56-both-ways]]. Suppose, for a contradiction, that $G$ has order $112$ with $n_7 = 8$ and $n_2 = 7$.
+
+*Step 2: an action on seven points.* Let $S$ be a Sylow $2$-subgroup, of order $16$. Since $n_2 = 7 = [G : S]$, $N_G(S) = S$ ([[grp.sylow.self-normalising-sylow]]), and the same holds for every Sylow $2$-subgroup. Conjugation permutes the seven Sylow $2$-subgroups, transitively because they are conjugate; the kernel $L$ of this action is the intersection of their normalisers ([[grp.sylow.sylow-count-factorial]]), that is, the intersection of the Sylow $2$-subgroups themselves. So $L$ is a normal subgroup of $G$ contained in $S$, and $\bar G = G/L$ acts faithfully and transitively on seven points. Numbering them makes $\bar G$ a transitive subgroup of $S_7$, of order $112/|L| = 7 \cdot 2^i$, where $2^i = |S/L|$. Here $i \ge 1$, since $L = S$ would make $S$ normal.
+
+*Step 3: a transitive subgroup $H$ of $S_7$ has no normal $2$-subgroup other than $\lbrace e \rbrace$.* Let $W$ be a normal $2$-subgroup of $H$. For $h \in H$ and a point $x$, $hW = Wh$, so $h$ carries the $W$-orbit of $x$ onto the $W$-orbit of $h(x)$. As $H$ is transitive, all $W$-orbits have the same size. They partition seven points, so that size divides $7$; it also divides $|W|$ ([[grp.actions.orbit-stabiliser]]), a power of $2$. So every $W$-orbit is a single point, and $W = \lbrace e \rbrace$.
+
+*Step 4: $|\bar G| = 14$.* An element of order $7$ in $S_7$ is a $7$-cycle: the order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]), so one cycle length is divisible by the prime $7$, and a cycle of length $7$ uses all seven points. There are $6! = 720$ such cycles, so $720 / 6 = 120$ subgroups of order $7$ in $S_7$; as $7$ divides $5040$ once, these are the Sylow $7$-subgroups of $S_7$, and the normaliser of each has index $120$ and order $42$. Let $\bar P$ be a Sylow $7$-subgroup of $\bar G$. Its number $n_7(\bar G)$ divides $2^i \le 16$ and is $1$ modulo $7$, so it is $1$ or $8$.
+- If $n_7(\bar G) = 1$, then $\bar G \le N_{S_7}(\bar P)$, so $7 \cdot 2^i$ divides $42$ and $i = 1$.
+- If $n_7(\bar G) = 8$, then $2^i \ge 8$ and $|\bar G|$ is $56$ or $112$. If it is $56$, the $8 \times 6 = 48$ elements of order $7$ leave $56 - 48 = 8$, so $\bar G$ has a normal Sylow $2$-subgroup of order $8$ ([[grp.sylow.no-room-for-a-second-sylow]]), against Step 3. If it is $112$, then $|A_7| = 2520 = 8 \cdot 315$, so $A_7$ has no subgroup of order $16$ and $\bar G \not\le A_7$. The even permutations in $\bar G$ then form a normal subgroup $E$ of index $2$, the kernel of the sign on $\bar G$ ([[grp.permutations.sign]]), of order $56$. It contains every element of $\bar G$ of odd order ([[grp.cosets.index-two-contains-squares]]); equivalently, each element of order $7$ is a $7$-cycle, a product of six transpositions and so even. So $E$ contains all eight Sylow $7$-subgroups of $\bar G$, and as in the case of order $56$ it has a normal Sylow $2$-subgroup of order $8$. That subgroup is normal in $\bar G$ ([[grp.sylow.normal-sylow-of-normal-subgroup]]), against Step 3.
+
+So $i = 1$, $|\bar G| = 14$ and $|L| = 8$.
+
+*Step 5: a normal subgroup of order $56$.* $\bar G$ is not abelian: otherwise $S/L$ would be normal in $\bar G$, and its full preimage $S$ normal in $G$ ([[grp.homs.correspondence]]). Its Sylow $7$-subgroup is normal, since $n_7(\bar G)$ divides $2$ and is $1$ modulo $7$. Let $M$ be the full preimage of that subgroup: a normal subgroup of $G$ of order $7 \cdot 8 = 56$ and index $2$. It contains every element of $G$ of odd order ([[grp.cosets.index-two-contains-squares]]), so all eight Sylow $7$-subgroups of $G$, and $n_7(M) = 8$. The subgroup $L$, of order $8$ and normal in $M$, is the Sylow $2$-subgroup of $M$. By Exercise 4(b) and its solution, every element of $L$ other than $e$ has order $2$, and for every $x \in M$ of order $7$, conjugation by $x$ permutes the seven elements of $L \setminus \lbrace e \rbrace$ in a single orbit.
+
+*Step 6: an element of order $2$ that inverts an element of order $7$.* Let $x \in G$ have order $7$ and $P = \langle x \rangle$. Then $|N_G(P)| = 112 / n_7 = 14$ and $|N_M(P)| = 56 / n_7(M) = 7$, so $N_M(P) = P$. By Cauchy's theorem ([[grp.actions.cauchy]]) $N_G(P)$ has an element $t$ of order $2$, and $t \notin M$, because $N_G(P) \cap M = N_M(P) = P$ has odd order. In $\bar G$, the image $\bar t$ has order $2$ (as $t \notin M \supseteq L$), $\bar x$ generates the normal subgroup of order $7$, and $\bar G = \langle \bar x, \bar t \rangle$, since this subgroup has order divisible by $2$ and by $7$. Conjugation by $\bar t$ is an automorphism of $\langle \bar x \rangle$, so it is $\bar x \mapsto \bar x^k$ for some $k$ with $1 \le k \le 6$ ([[grp.homs.aut-of-cyclic]]), and applying it twice gives $k^2 \equiv 1 \pmod 7$. So $7$ divides $(k - 1)(k + 1)$ and $k \in \lbrace 1, 6 \rbrace$. If $k = 1$, $\bar x$ and $\bar t$ commute and $\bar G$ is abelian, which Step 5 excluded. So $t x t^{-1} \in x^{-1} L$. Also $t x t^{-1} \in P$, because $t$ normalises $P$. If $x^j \in x^{-1} L$ then $x^{j + 1} \in P \cap L = \lbrace e \rbrace$, as $|P|$ and $|L|$ are coprime. Hence $t x t^{-1} = x^{-1}$.
+
+*Step 7: the contradiction.* Fix $v \in L$ with $v \ne e$, and for $k$ modulo $7$ put $v_k = x^k v x^{-k}$. By Step 5, $v_0, \dots, v_6$ are the seven elements of $L$ other than $e$, all different, and each is its own inverse. The product $v_0 v_1$ lies in $L$; it is not $e$ (else $v_1 = v_0^{-1} = v_0$), not $v_0$ (else $v_1 = e$) and not $v_1$ (else $v_0 = e$). So $v_0 v_1 = v_m$ for some $m \in \lbrace 2, \dots, 6 \rbrace$, and conjugating by $x^k$ gives $v_k v_{k+1} = v_{k+m}$ for every $k$. Now let $t v t^{-1} = v_c$; this lies in $L \setminus \lbrace e \rbrace$ because $L$ is normal. By Step 6,
+
+$$t v_k t^{-1} = (t x t^{-1})^k \, (t v t^{-1}) \, (t x t^{-1})^{-k} = x^{-k} v_c x^{k} = v_{c - k} .$$
+
+Conjugating $v_k v_{k+1} = v_{k+m}$ by $t$ gives $v_{c-k} v_{c-k-1} = v_{c-k-m}$, and taking inverses of both sides, $v_{c-k-1} v_{c-k} = v_{c-k-m}$. With $j = c - k - 1$ this says $v_j v_{j+1} = v_{j+1-m}$, while also $v_j v_{j+1} = v_{j+m}$. So $j + m \equiv j + 1 - m \pmod 7$, that is $2m \equiv 1$, and $m = 4$. Then $v_k v_{k+1} = v_{k+4}$ for every $k$, and multiplying on the left by $v_k$ gives $v_{k+1} = v_k v_{k+4}$; with $k = 4$, $v_5 = v_4 v_1$. But $v_0 v_1 = v_4$ gives $v_0 v_1 v_4 = e$, so $v_1 v_4 = v_0$, and taking inverses $v_4 v_1 = v_0$. So $v_5 = v_0$, although the $v_k$ are all different. This contradiction shows that no group of order $112$ has $n_7 = 8$ and $n_2 = 7$. $\blacksquare$
+
+So $d < a$ together with $q \equiv 1 \pmod p$ is not enough to guarantee a group without a normal Sylow subgroup: such a group exists at orders $24$ and $48$ but not at $112$. Steps 2 and 3 apply to every order $p^a q$: if neither Sylow subgroup is normal, then $n_p = q$, and $G$ modulo the core of a Sylow $p$-subgroup is a transitive subgroup of $S_q$ of order $q p^i$ with $i \ge 1$ and no normal $p$-subgroup other than $\lbrace e \rbrace$. At $112$ such a subgroup of $S_7$ had to have order $14$, and Steps 5 to 7 then excluded the group by looking at how an element of order $7$ acts on the core. A full answer would need, for each $q$, the transitive subgroups of $S_q$ of this kind and the ways a Sylow $q$-subgroup can act on the core; this lesson does not settle which orders $p^a q$ admit a group with no normal Sylow subgroup.
+
+**Techniques.** [[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]] in (a), Step 1 and Step 4; [[tech.count-elements-until-no-room]] in (b) and Step 4; [[tech.act-by-conjugation-on-subgroups]] in Step 2; [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] and [[tech.orbit-sizes-divide-the-order]] in Step 3; [[tech.pass-through-a-characteristic-subgroup]] in Step 4; [[tech.lift-from-a-quotient]] in Step 5; [[tech.act-on-normal-subgroup-by-automorphisms]] in Step 6.
 
 **Where else.** [[grp.sylow.order-p2q]] is the case $a = 2$; Exercise 16 of [[lesson.grp.sylow.forcing-a-normal-sylow]] answers the question for the Sylow $p$-subgroup alone; [[grp.solvable.burnside-paqb]] concerns the same orders with a much stronger tool.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $p < q < r$ be primes and $|G| = pqr$.
 
 (a) Prove that $G$ has exactly one subgroup of order $qr$.
@@ -824,11 +860,11 @@ A group with such a chain of normal subgroups is solvable, indeed supersolvable 
 
 **Techniques.** [[tech.use-the-smallest-prime-divisor]], [[tech.compare-sizes-to-force-equality]].
 
-**Where else.** The same uniqueness argument for the subgroup of order $15$ in order $30$ is in [[grp.sylow.order-30]]; [[grp.solvable.solvable-group]].
+**Where else.** The subgroup of order $15$ in a group of order $30$ is unique for a different reason: it contains every element of odd order ([[grp.sylow.order-30]]); [[grp.solvable.solvable-group]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.17 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.17 form=prove marking=judged level=4 check=attacked -->
 **Exercise 17.** Let $|G| = 210 = 2 \cdot 3 \cdot 5 \cdot 7$.
 
 (a) Show that counting elements of prime order cannot by itself prove that some Sylow subgroup of $G$ is normal.
@@ -850,7 +886,7 @@ The arithmetic would not have given this inside $H$ either: $105$ is not forced 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.18 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.counting-elements.18 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 18.** A group $G$ of order $12$ has three Sylow $2$-subgroups.
 
 (a) How many elements of $G$ have order a power of $2$, $e$ included?
@@ -888,21 +924,21 @@ Both groups with $n_2 = 3$ in [[grp.sylow.eg-sylow-numbers-of-orders-12-and-30]]
 
 **[[tech.compare-sizes-to-force-equality]]: prove an inclusion between sets of the same size.** Used in the lemma on room for one Sylow subgroup, where every Sylow subgroup lies in a set no larger than itself, and in Exercise 16(a). Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]].
 
-**[[tech.narrow-the-sylow-count]]: list the divisors of the index that are $1$ modulo $p$.** The first step of nearly every argument here: both proofs for order $p^2 q$, order $2^k(2^k - 1)$, Proof A for order $pqr$, and Exercises 2, 5, 6, 8, 10, 13 and 14. Where else: [[grp.sylow.counting]]; [[grp.sylow.forced-means-normal]].
+**[[tech.narrow-the-sylow-count]]: list the divisors of the index that are $1$ modulo $p$.** The first step of nearly every argument here: both proofs for order $p^2 q$, order $2^k(2^k - 1)$, Proof A for order $pqr$, and Exercises 2, 5, 6, 8, 10, 12, 13, 14 and 15 (part (a), and Steps 1 and 4 of part (e)). Where else: [[grp.sylow.counting]]; [[grp.sylow.forced-means-normal]].
 
 **[[tech.multiply-by-a-normal-subgroup]]: the product with a normal subgroup is a subgroup of known order.** Used in Step 4 of Proof A for order $pqr$ and in Proof A for order $30$. Where else: [[grp.cosets.product-is-subgroup]]; [[grp.classification.order-30]].
 
-**[[tech.pass-through-a-characteristic-subgroup]]: a subgroup defined without choices inside a normal subgroup is normal.** Used in Step 3 of Proof A for order $pqr$, in Proof B for order $pqr$, in Proof A for order $30$, and in Exercises 5 and 17. Where else: [[grp.sylow.normal-sylow-of-normal-subgroup]]; [[grp.homs.characteristic-subgroup]].
+**[[tech.pass-through-a-characteristic-subgroup]]: a subgroup defined without choices inside a normal subgroup is normal.** Used in Step 3 of Proof A for order $pqr$, in Proof B for order $pqr$, in Proof A for order $30$, and in Exercises 5 and 17 and Step 4 of Exercise 15(e), where the normal Sylow $2$-subgroup of $E$ is normal in $\bar G$. Where else: [[grp.sylow.normal-sylow-of-normal-subgroup]]; [[grp.homs.characteristic-subgroup]].
 
-**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take the preimage.** Used in Step 3 of Proof A for order $pqr$ and in Exercises 5 and 6. Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]].
+**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take the preimage.** Used in Step 3 of Proof A for order $pqr$, in Exercises 5 and 6, and in Step 5 of Exercise 15(e), where $M$ is the full preimage of the subgroup of order $7$ of $\bar G$. Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]].
 
 **[[tech.use-the-smallest-prime-divisor]].** Used in Step 4 of Proof A for order $pqr$ (index $p$), in Proof B for order $pqr$ (a Sylow subgroup of the smallest prime order has a normal complement), and in Exercise 16(a). Where else: [[grp.actions.smallest-prime-index]]; [[grp.extensions.burnside-normal-complement]].
 
-**[[tech.act-on-normal-subgroup-by-automorphisms]].** Used in Proof B for order $pqr$, where $N_G(P)/C_G(P)$ embeds in $\mathrm{Aut}(P)$ of order $p - 1$. Where else: [[grp.homs.n-over-c]]; [[grp.sylow.order-pq]].
+**[[tech.act-on-normal-subgroup-by-automorphisms]].** Used in Proof B for order $pqr$, where $N_G(P)/C_G(P)$ embeds in $\mathrm{Aut}(P)$ of order $p - 1$, and in Step 6 of Exercise 15(e), where an element of order $2$ can act on a subgroup of order $7$ only by $x \mapsto x$ or $x \mapsto x^{-1}$. Where else: [[grp.homs.n-over-c]]; [[grp.sylow.order-pq]].
 
 **[[tech.act-on-itself-by-translation]] and [[tech.track-a-parity-invariant]].** Used together in Proof B for order $30$ and in Exercise 17: left multiplication by an involution is a product of an odd number of transpositions. Where else: [[grp.permutations.cayley]]; [[grp.sylow.twice-odd-order]].
 
-**[[tech.act-by-conjugation-on-subgroups]].** Used in Proof A for order $12$ and in Exercise 18. Where else: [[grp.sylow.counting]]; [[grp.sylow.simple-of-order-60]].
+**[[tech.act-by-conjugation-on-subgroups]].** Used in Proof A for order $12$, in Step 2 of Exercise 15(e) and in Exercise 18. Where else: [[grp.sylow.counting]]; [[grp.sylow.simple-of-order-60]].
 
 **[[tech.act-on-cosets]].** Used in Proof B for order $12$. Where else: [[grp.actions.n-factorial]]; [[grp.sylow.prime-power-factorial-test]].
 
@@ -910,15 +946,17 @@ Both groups with $n_2 = 3$ in [[grp.sylow.eg-sylow-numbers-of-orders-12-and-30]]
 
 **[[tech.realise-inside-a-concrete-group]].** Used in the example of order $56$, the false statement on order $pqr$, and Exercises 10 and 12, all with groups of maps $x \mapsto ax + b$. Where else: [[grp.products.holomorph]]; [[grp.zoo.f20]].
 
-**[[tech.orbit-sizes-divide-the-order]].** Used in Exercise 4(b). Where else: [[grp.actions.class-equation]]; [[grp.actions.fixed-point-congruence]].
+**[[tech.orbit-sizes-divide-the-order]].** Used in Exercise 4(b), and in Step 3 of Exercise 15(e), where the orbits of a normal $2$-subgroup have sizes dividing its order and also dividing $7$. Where else: [[grp.actions.class-equation]]; [[grp.actions.fixed-point-congruence]].
 
 **[[tech.recognise-a-product-from-inside]].** Used in Exercise 14. Where else: [[grp.products.internal-direct-product]]; [[grp.classification.order-12]].
 
 **[[tech.search-the-small-groups-first]].** Used in Exercises 2, 9 and 15. Where else: [[grp.zoo.counterexamples]]; [[grp.zoo.a4]].
 
-**[[tech.tabulate-and-guess]].** Used in Exercise 15. Where else: [[grp.classification.order-up-to-15]]; [[grp.pgroups.counting-subgroups]].
+**[[tech.tabulate-and-guess]].** Used in Exercise 15, where the guess of part (d) turns out false at order $112$. Where else: [[grp.classification.order-up-to-15]]; [[grp.pgroups.counting-subgroups]].
 
-The lemma on room for one Sylow subgroup is a move of its own: it locates a Sylow subgroup of any order in the elements left over by a count, without counting its elements. It is close to [[tech.count-elements-until-no-room]], whose registry entry speaks only of totals exceeding the order, and to [[tech.compare-sizes-to-force-equality]]; it is used here in the opening pair, the proofs for orders $p^2 q$ and $2^k(2^k - 1)$, and Exercises 3, 4, 12, 13 and 15. It is not proposed as a separate technique.
+**[[tech.use-orbits-of-a-normal-subgroup-as-blocks]].** Used in Step 3 of Exercise 15(e): in a transitive group of degree $7$ the orbits of a normal subgroup all have one size, which divides $7$, so a normal $2$-subgroup fixes every point. Where else: [[grp.permutations.primitive-group]]; [[grp.sylow.sylow-of-sn]].
+
+The lemma on room for one Sylow subgroup is a move of its own: it locates a Sylow subgroup of any order in the elements left over by a count, without counting its elements. It is close to [[tech.count-elements-until-no-room]], whose registry entry speaks only of totals exceeding the order, and to [[tech.compare-sizes-to-force-equality]]; it is used here in the opening pair, Proof A for order $p^2 q$, the proof for order $2^k(2^k - 1)$, and Exercises 4, 12, 13 and 15. Exercise 3 ends with a step in the same spirit, where the elements already counted fill the group, but does not use the lemma. It is not proposed as a separate technique.
 
 ## Connections
 
@@ -930,17 +968,41 @@ The lemma on room for one Sylow subgroup is a move of its own: it locates a Sylo
 
 ## Check record
 
-**Attack.** This lesson has not been attacked: no second agent has re-derived its proofs and solutions. Every unit is marked `check=none` or `check=script`, and no unit is marked `attacked`.
+**Attack, round 1 (5 December 2026).** One attacking agent, given only this lesson file, read every unit: the front matter, the opening pair, the seven statements, all eleven proofs and their comparisons, the two examples, the four false statements, Exercises 1 to 18, and the techniques and connections sections. It re-derived every proof and solution by hand, checked each counting inequality in every case its statement covers, checked for circularity between the theorems on orders $12$ and $p^2 q$ (it found none), and recomputed with its own Python the allowed values of $n_p$ at sixteen orders, the arithmetic for orders $p^2 q$, $pqr$ and $2^k(2^k - 1)$, and the Sylow numbers, censuses and normal subgroups of every group named in the lesson. Every concrete number it recomputed was correct. It raised 11 objections: 1 error, 0 gaps, 2 unclear, 8 nits. Each was re-verified by the writer before it was answered.
 
-**Script.** `checks/counting_elements.py` builds every group it uses from an explicit multiplication (cyclic groups, direct products, the pairs $(i, j)$ with $(i, j)(i', j') = (i + t^j i', j + j')$, permutation groups with products taken right to left, maps $x \mapsto ax + b$ of the fields with $4$, $8$ and $27$ elements built from irreducible polynomials, and $\mathrm{SL}_2(\mathbb{F}_3)$ as matrices), and finds Sylow subgroups by growing a maximal $p$-subgroup, checking its order and taking its conjugates. It asserts:
+1. *Error, Exercise 15(d).* The solution offered as a natural conjecture that whenever $d < a$ and $q \equiv 1 \pmod p$ some group of order $p^a q$ has no normal Sylow subgroup; the attacker showed it false at order $112$. **Accepted and fixed.** The writer re-derived the refutation by an argument that avoids the attacker's computer search, and checked its key steps by script. Part (d) now asks only what (b) and (c) suggest, and a new part (e) asks whether every group of order $112$ has a normal Sylow subgroup; its solution proves that it does, in seven steps (an action on the seven Sylow $2$-subgroups, the fact that a transitive group of degree $7$ has no normal $2$-subgroup other than $\lbrace e \rbrace$, a reduction to an image of order $14$, and a contradiction from an element of order $2$ inverting an element of order $7$ that acts on the core), and says that the guess of (d) is therefore false and that the lesson does not settle which orders $p^a q$ admit a group with no normal Sylow subgroup. The exercise is now level $4$.
+2. *Unclear, comparison after Proof B for order $pqr$.* "For four or more primes the element count no longer overflows" is refuted by order $858$ (Exercise 5). **Accepted and fixed:** the count need not overflow; it fails at $210$ and still succeeds at $858$.
+3. *Unclear, the false statement on normal subgroups for any two primes.* (i) "a normal Sylow subgroup for the larger of $s, t$ only" read as "only the larger is normal"; (ii) Exercise 6 does not state "exactly" which hypotheses give which normal subgroups. **Accepted and fixed:** "is guaranteed a normal Sylow subgroup only for the larger", and "which hypotheses give which normal subgroups by this argument".
+4. *Nit, front matter.* [[grp.sylow.sylow-of-dihedral]] and [[grp.sylow.counting]] were cited but not in `assumes`. **Accepted and fixed:** both added with reasons. While doing this the writer also added [[grp.permutations.order-from-cycle-type]], used in Exercises 1 and 15(e).
+5. *Nit, front matter.* The reasons for [[grp.sylow.conjugacy]] and [[grp.cosets.index-two-normal]] were incomplete. **Accepted and fixed:** Proof B for order $pqr$ and the solution of Exercise 11 added. The reasons of the entries used by the new Exercise 15(e) were extended too.
+6. *Nit, connection from order $pqr$ to order $pq$.* The quotient in Step 3 has order $tr$, not $sr$. **Accepted and fixed.**
+7. *Nit, the opening pair.* Its title said the elements run out, which in Case 1 they do not. **Accepted and fixed:** retitled "Two orders settled by counting elements".
+8. *Nit, the theorem on elements of prime order.* Part 3 does not "fail" when $p^2$ divides $|G|$; it does not apply, and the false statement concerns a different extension. **Accepted and fixed:** the note now names the false extension, the count $n_p (p^a - 1)$ of elements of $p$-power order.
+9. *Nit, techniques section.* Exercise 3 does not use the lemma on room for one Sylow subgroup. **Accepted and fixed:** Exercise 3 is dropped from the list and described as a step in the same spirit; the list also now names Proof A, not both proofs, for order $p^2 q$, since Proof B does not use the lemma.
+10. *Nit, Exercise 16, Where else.* The theorem on order $30$ does not prove uniqueness of the subgroup of order $15$ by the argument of Exercise 16. **Accepted and fixed:** it now says that the subgroup is unique there for a different reason, that it contains every element of odd order.
+11. *Nit, Proof B for order $12$.* It derived $N_G(P) = P$ and never used it. **Accepted and fixed:** the sentence is marked as not needed for faithfulness and used only in the comparison of the two proofs.
+
+**Units whose text changed after round 1:** grp.sylow.pair-order-56-and-order-30, grp.sylow.elements-of-order-p, grp.sylow.order-12.proof-act-on-cosets, grp.sylow.order-pqr.proof-normal-complement, grp.sylow.false-normal-subgroup-for-any-two-primes, x.grp.sylow.counting-elements.15 and x.grp.sylow.counting-elements.16. The front matter and the techniques section changed as well. These changes were examined in round 2, below. Every unit is marked `attacked` because round 1 examined every unit.
+
+**Attack, round 2 (5 December 2026).** A fresh attacking agent, given only this lesson file, read it whole together with this record and re-derived by hand every unit changed after round 1: the opening pair, the theorem on elements of prime order and its note, Proof B for order $12$, Proof B for order $pqr$ and its comparison (the claims about $858$ and $210$), the false statement on normal subgroups for any two primes, Exercise 15 (a) to (e) with its closing paragraph, and Exercise 16; it also examined the front matter, the techniques section and this record. It re-derived all seven steps of Exercise 15(e) independently, cross-checked the conclusion by a second route (the core $L$ is $C_2^3$, and the image of $G$ in $\mathrm{Aut}(L) = \mathrm{GL}_3(\mathbb{F}_2)$ would have order $14$, which that group of order $168$ does not have), and recomputed with its own Python the overgroups of a $7$-cycle in $S_7$, the counts in $S_7$ and in $\mathrm{GL}_3(\mathbb{F}_2)$, the Sylow numbers of $\mathrm{AGL}_1(8) \times C_2$ and $D_{28} \times C_2$, and the normal subgroups of $D_{15}$, $S_3 \times C_5$ and $D_5 \times C_3$. It found every step correct, found all round-1 objections resolved as recorded, and raised 5 objections: 0 errors, 0 gaps, 1 unclear, 4 nits. Each was re-verified by the writer before it was answered.
+
+1. *Unclear, Exercise 15, closing paragraph.* "$d < a$ together with $q \equiv 1 \pmod p$ does not produce a group without a normal Sylow subgroup" reads as "never produces", against part (c). **Accepted and fixed:** it now says the two conditions are not enough to guarantee such a group, which exists at orders $24$ and $48$ but not at $112$.
+2. *Nit, Exercise 15(e), Step 1.* The Sylow numbers of $D_{28} \times C_2$ and $\mathrm{AGL}_1(8) \times C_2$ were stated without reason, and the `assumes` reason for [[grp.sylow.sylow-of-dihedral]] did not mention Exercise 15. **Accepted and fixed:** Step 1 now cites [[grp.sylow.sylow-of-direct-product]], [[grp.sylow.sylow-of-dihedral]] and [[grp.sylow.eg-order-56-both-ways]], and that `assumes` reason names Exercise 15(e).
+3. *Nit, front matter.* (i) The reason for [[grp.permutations.conjugacy-is-cycle-type]] omitted Proof B for order $p^2 q$; (ii) [[grp.sylow.arithmetic-condition]] was cited but not in `assumes`. **Accepted and fixed:** (i) Proof B for order $p^2 q$ added; (ii) the entry added, with the reason that the solution of Exercise 17 uses the definition of an order forced at a prime ($105$ is not forced at $7$) and that the introduction contrasts the lesson with that arithmetic.
+4. *Nit, techniques section and Exercise 15's techniques line.* Moves made in Exercise 15(e) were not listed: narrowing the Sylow count in (a), Step 1 and Step 4; lifting from a quotient in Step 5; passing normality through the only Sylow subgroup of $E$ in Step 4; orbit sizes dividing the order in Step 3; and the entry for narrowing the count also omitted Exercise 12. **Accepted and fixed:** all five added, in the four entries of the techniques section and in the exercise's own techniques line.
+5. *Nit, Exercise 15(e), Step 4.* The text gave "contains every element of odd order" as the reason $E$ holds the eight Sylow $7$-subgroups, while this record says the script asserts that $7$-cycles are even. **Accepted and fixed:** the step now adds that each element of order $7$ is a $7$-cycle, a product of six transpositions and so even; the script asserts that factorisation.
+
+**Units whose text changed after round 2:** x.grp.sylow.counting-elements.15 only (the closing paragraph, Step 1, Step 4 and the techniques line). The front matter (`assumes` and `checks.attack`), the techniques section and this record changed as well, and the script gained two assertions. These edits are small and have not been re-examined by an attacker; there is no third round. Every unit stays marked `attacked`, since every unit was examined in round 1 and every unit changed after round 1 was examined in round 2.
+
+**Script.** `checks/counting_elements.py` builds every group it uses from an explicit multiplication (cyclic groups, direct products, the pairs $(i, j)$ with $(i, j)(i', j') = (i + t^j i', j + j')$, permutation groups with products taken right to left, maps $x \mapsto ax + b$ of the fields with $4$, $8$ and $27$ elements built from irreducible polynomials, $\mathrm{SL}_2(\mathbb{F}_3)$ as matrices, and $\mathrm{GL}_3(\mathbb{F}_2)$ as maps of the vectors of length $3$), and finds Sylow subgroups by growing a maximal $p$-subgroup, checking its order and taking its conjugates. It asserts:
 
 - the arithmetic and counts of the opening pair, and $n_7 = 8$, $n_2 = 1$ in the group of order $56$;
 - instances of the theorem on elements of prime order in fourteen groups, of the lemma on room for one Sylow subgroup in three, and of the theorem on order $12$ in $A_4$ and the group of maps of the field with $4$ elements (self-normalising Sylow $3$-subgroups, faithful actions on the Sylow subgroups and on the cosets, image the even permutations);
-- the arithmetic of the theorems on order $p^2 q$ for all primes below $200$ (and the congruence $p^2 \equiv 1 \pmod q$ with $p < q$ below $600$), on order $2^k (2^k - 1)$ for every Mersenne prime with $k \le 61$, and on order $pqr$ for all primes below $80$, including the identity $1 + pq(r - 1) + r(q - 1) + q(p - 1) = pqr + (q - 1)(r - 1)$ and the failure of the weak bounds at $(3, 5, 7)$;
+- the arithmetic of the theorems on order $p^2 q$ for all primes below $200$ (and the congruence $p^2 \equiv 1 \pmod q$ with $p < q$ below $600$), on order $2^k (2^k - 1)$ for every Mersenne prime with $k \le 61$, and on order $pqr$ for all primes below $80$, including the identity $1 + pq(r - 1) + r(q - 1) + q(p - 1) = pqr + (q - 1)(r - 1)$, the failure of the weak bounds at $(3, 5, 7)$, and the overflow at $858$ and its absence at $210$ named in the comparison after Proof B;
 - the conclusions of the theorem on order $30$ in its four groups, and that left multiplication by an involution is odd in each;
 - every number in the two examples, and the witnesses of the four false statements, including element censuses, the orders of normal subgroups in $D_{15}$, $S_3 \times C_5$ and $D_5 \times C_3$, and the kernels of the action on Sylow $3$-subgroups in order $24$;
-- the answers and concrete claims of all exercises except 7, which has no concrete claim.
+- the answers and concrete claims of all exercises except 7, which has none. For Exercise 15(e) it asserts the allowed values at $112$, the Sylow numbers of $\mathrm{AGL}_1(8) \times C_2$, $D_{28} \times C_2$, $D_{28}$ and $C_2$, the counts $720$, $120$ and $42$ in $S_7$, $|A_7| = 8 \cdot 315$, that $7$-cycles are even and that $(0\,1\,2\,3\,4\,5\,6) = (0\,6)(0\,5)(0\,4)(0\,3)(0\,2)(0\,1)$, that $k^2 \equiv 1 \pmod 7$ only for $k = 1, 6$ and $2m \equiv 1 \pmod 7$ only for $m = 4$; and, as an independent check of Steps 4 and 7, that no subgroup of $S_7$ generated by a $7$-cycle and a $2$-subgroup of order $4$, $8$ or $16$ fixing a point has order $7$ times that of the $2$-subgroup, that no element of $\mathrm{GL}_3(\mathbb{F}_2)$ conjugates an element of order $7$ to its inverse, and that for each element of order $7$ the rule $v_0 v_1 = v_m$ of Step 7 gives $m \in \lbrace 3, 5 \rbrace$.
 
 **What the marks mean.** The pair, the two examples, the four false statements and Exercises 1, 2, 3, 8, 9, 10, 12 and 18 are marked `script`: every concrete claim in them is asserted. The theorems and their proofs are not marked `script`, since the script checks instances of them, which does not earn the mark. Nor are Exercises 4, 5, 6, 11, 13, 14, 15, 16 and 17, whose content is a proof or an open exploration, although the script asserts their concrete claims; nor Exercise 7, which has none.
 
-**What nothing checks.** The proofs themselves, read as arguments; the claim in Exercise 1 that a $5$-cycle can be written in $24$ ways (the count of $24$ is checked, the reasoning is not); the statements quoted from other clusters, in particular Burnside's normal complement theorem in Proof B for order $pqr$ and the classifications of orders $12$ and $30$ behind the example; and the open conjecture in Exercise 15(d).
+**What nothing checks.** The proofs themselves, read as arguments, including the seven-step proof in Exercise 15(e) (the script checks its numbers and, independently, the conclusions of Steps 4 and 7, not the reasoning); the claim in Exercise 1 that a $5$-cycle can be written in $24$ ways (the count of $24$ is checked, the reasoning is not); the statements quoted from other clusters, in particular Burnside's normal complement theorem in Proof B for order $pqr$ and the classifications of orders $12$ and $30$ behind the example; and the open question at the end of Exercise 15, which orders $p^a q$ admit a group with no normal Sylow subgroup, which nothing here settles.

@@ -428,6 +428,10 @@ _ok = [p for p in _perms("BGCEHAF") if p[0] == "B" and p[-1] == "F"
 assert len(_ok) == 20 and sum(p.index("A") == p.index("H") + 1 for p in _ok) == 8
 for _q in ["BGCEHAF", "BCGEHAF", "BHAGCEF", "BGHACEF"]:
     assert tuple(_q) in _ok
+# the orders with A directly after H and G, C in the two places directly before E: exactly four
+_best = [p for p in _ok if p.index("A") == p.index("H") + 1
+         and {p[p.index("E") - 1], p[p.index("E") - 2]} == {"G", "C"}]
+assert sorted("".join(p) for p in _best) == sorted(["BGCEHAF", "BCGEHAF", "BHAGCEF", "BHACGEF"])
 instance("x.grp.foundations.generated-subgroup.07")
 
 # x.grp.foundations.generated-subgroup.13 (instances): <a_i/N + Z> = <d/N + Z>, of order N/d

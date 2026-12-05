@@ -30,7 +30,7 @@ The route of the second run follows the blueprint `lessons/blueprint/grp.series.
 | `01-subnormal-series.md` | 15 | 15 | 0 | none |
 | `02-series-and-refinements.md` | 16 | 24 | 0 | none |
 | `03-composition-series.md` | 17 | 21 | 0 | none |
-| `04-schreier-refinement.md` | 16 | 16 | 0 | none |
+| `04-schreier-refinement.md` | 16 | 26 | 0 | none |
 | `05-jordan-holder.md` | 17 | 22 | 0 | none |
 
 ## Departures from the blueprint

@@ -1,7 +1,15 @@
 """Checks of the concrete claims in 04-commutator-calculus.md.
 
 Run from the repository root: python3 lessons/groups/nilpotent/checks/commutator_calculus.py
-Needs sympy only for one cross-check of orders (pip install sympy).
+Needs sympy (pip install sympy): for one cross-check of orders, for the free group in which the
+word identities are checked, and for matrices with symbolic entries.
+
+Word identities.  An equation between words in letters x, y, z, g and their inverses holds in every
+group exactly when it holds in the free group on those letters: any choice of elements of a group is
+the image of the letters under a homomorphism from the free group.  So the identities asserted in
+sympy's free group below are checked for all groups at once, not on instances.  Likewise an equation
+between matrices whose entries are polynomials with integer coefficients, checked with symbolic
+entries, holds over every commutative ring.
 
 Conventions, as in the lesson: [x, y] = x^-1 y^-1 x y, x^y = y^-1 x y, [x, y, z] = [[x, y], z],
 and a product of permutations is read from right to left.  A permutation of n points is stored
@@ -10,7 +18,9 @@ as a tuple p with p[i] the image of i; points are numbered from 0 here and from 
 from itertools import product
 import random
 
+from sympy import Matrix, eye, symbols
 from sympy.combinatorics import Permutation, PermutationGroup
+from sympy.combinatorics.free_groups import free_group
 
 
 # --- permutations ---------------------------------------------------------------------------
@@ -236,6 +246,141 @@ def dihedral(m):
 
 
 # =============================================================================================
+# Word identities in the free group on x, y, z, g (valid in every group; see the module docstring)
+# =============================================================================================
+
+FG, fx, fy, fz, fg = free_group("x y z g")
+fe = FG.identity
+
+
+def fcomm(a, b, *rest):
+    c = a ** -1 * b ** -1 * a * b
+    for t in rest:
+        c = c ** -1 * t ** -1 * c * t
+    return c
+
+
+def fconj(a, b):
+    return b ** -1 * a * b
+
+
+def fsub(word, images):
+    """Substitute letters: images maps each generator to a word (a homomorphism of the free group)."""
+    out = fe
+    for sym, exp in word.array_form:
+        out = out * images[str(sym)] ** exp
+    return out
+
+
+cyc_sub = {"x": fy, "y": fz, "z": fx, "g": fg}          # the substitution x -> y -> z -> x
+
+# x.grp.nilpotent.commutator-calculus.02: rules (C1) to (C6), with the displayed steps of the solution
+x_, y_, z_, g_ = fx, fy, fz, fg
+assert fcomm(x_, y_) * fcomm(y_, x_) == fe                                                   # (C1)
+assert fcomm(x_, y_) ** -1 == fcomm(y_, x_)
+assert fconj(fcomm(x_, z_), y_) * fcomm(y_, z_) == y_ ** -1 * x_ ** -1 * z_ ** -1 * x_ * y_ * z_  # (C2)
+assert y_ ** -1 * x_ ** -1 * z_ ** -1 * x_ * y_ * z_ == fcomm(x_ * y_, z_)
+assert fcomm(x_, z_) * fconj(fcomm(x_, y_), z_) == x_ ** -1 * z_ ** -1 * y_ ** -1 * x_ * y_ * z_  # (C3)
+assert x_ ** -1 * z_ ** -1 * y_ ** -1 * x_ * y_ * z_ == fcomm(x_, y_ * z_)
+assert x_ * fcomm(x_, y_) == fconj(x_, y_)                                                   # (C4)
+assert fconj(fcomm(x_, y_), g_) == fcomm(fconj(x_, g_), fconj(y_, g_))                       # (C5)
+assert fcomm(x_ ** -1, y_) == fconj(fcomm(x_, y_), x_ ** -1) ** -1                           # (C6)
+assert fcomm(x_, y_ ** -1) == fconj(fcomm(x_, y_), y_ ** -1) ** -1
+assert fconj(fcomm(x_, y_), x_ ** -1) * fcomm(x_ ** -1, y_) == fe
+assert fcomm(x_, y_ ** -1) * fconj(fcomm(x_, y_), y_ ** -1) == fe
+done("x.grp.nilpotent.commutator-calculus.02")
+
+# grp.nilpotent.hall-witt and its proof: every displayed equation
+hw1 = fconj(fcomm(fx, fy ** -1, fz), fy)
+hw2 = fconj(fcomm(fy, fz ** -1, fx), fz)
+hw3 = fconj(fcomm(fz, fx ** -1, fy), fx)
+assert hw1 * hw2 * hw3 == fe
+assert fcomm(fx, fy ** -1) == fx ** -1 * fy * fx * fy ** -1
+assert fcomm(fx, fy ** -1) ** -1 == fy * fx ** -1 * fy ** -1 * fx
+assert fcomm(fx, fy ** -1, fz) == fy * fx ** -1 * fy ** -1 * fx * fz ** -1 * fx ** -1 * fy * fx * fy ** -1 * fz
+assert hw1 == fx ** -1 * fy ** -1 * fx * fz ** -1 * fx ** -1 * fy * fx * fy ** -1 * fz * fy
+fu = fx * fz * fx ** -1 * fy * fx
+fv = fy * fx * fy ** -1 * fz * fy
+fw = fz * fy * fz ** -1 * fx * fz
+assert fu ** -1 == fx ** -1 * fy ** -1 * fx * fz ** -1 * fx ** -1
+assert hw1 == fu ** -1 * fv
+assert fsub(fu, cyc_sub) == fv and fsub(fv, cyc_sub) == fw and fsub(fw, cyc_sub) == fu
+assert fsub(hw1, cyc_sub) == hw2 and fsub(hw2, cyc_sub) == hw3
+assert hw2 == fv ** -1 * fw and hw3 == fw ** -1 * fu
+# the two variants are not identities (witnesses in S_3 and S_4 are asserted further down)
+no_conj = fcomm(fx, fy ** -1, fz) * fcomm(fy, fz ** -1, fx) * fcomm(fz, fx ** -1, fy)
+no_inv = fconj(fcomm(fx, fy, fz), fy) * fconj(fcomm(fy, fz, fx), fz) * fconj(fcomm(fz, fx, fy), fx)
+assert no_conj != fe and no_inv != fe
+done("grp.nilpotent.hall-witt.proof-three-words-that-telescope")
+
+# x.grp.nilpotent.commutator-calculus.06: the lines of the proof, and the two lines that do not belong
+assert fcomm(fx, fy ** -1) == fx ** -1 * fy * fx * fy ** -1                                   # E
+assert fcomm(fx, fy ** -1, fz) == (fy * fx ** -1 * fy ** -1 * fx) * fz ** -1 * (fx ** -1 * fy * fx * fy ** -1) * fz  # B
+assert fy ** -1 * fcomm(fx, fy ** -1, fz) * fy == hw1                                         # I
+assert hw1 == fu ** -1 * fv                                                                   # D
+assert fu * fv != fv * fu                                                                     # C is false
+assert fcomm(fx, fy ** -1) != fcomm(fx, fy) ** -1                                             # G is false
+
+# x.grp.nilpotent.commutator-calculus.03: the other convention
+
+
+def fcomm2(a, b):
+    """(a, b) = a b a^-1 b^-1."""
+    return a * b * a ** -1 * b ** -1
+
+
+def flconj(gg, a):
+    """the left conjugate g a g^-1."""
+    return gg * a * gg ** -1
+
+
+for a, b, gg in [(fx, fy, fz), (fx * fy, fz ** -1, fg), (fx ** 2, fy * fz, fx * fg)]:
+    assert fcomm2(a, b) == fcomm(a ** -1, b ** -1)
+    assert flconj(gg, a) == fconj(a, gg ** -1)
+    assert fcomm2(a, b) ** -1 == fcomm2(b, a)
+assert fcomm(fx ** -1, fy) == fcomm2(fx, fy ** -1)
+cc = fcomm2(fx, fy ** -1)
+assert fcomm(cc, fz ** -1) == fcomm2(cc ** -1, fz) and cc ** -1 == fcomm2(fy ** -1, fx)
+assert fcomm(fx ** -1, fy, fz ** -1) == fcomm2(fcomm2(fy ** -1, fx), fz)
+ans1 = flconj(fy, fcomm2(fcomm2(fy ** -1, fx), fz))
+assert ans1 == fconj(fcomm(fx ** -1, fy, fz ** -1), fy ** -1)
+ans2, ans3 = fsub(ans1, cyc_sub), fsub(fsub(ans1, cyc_sub), cyc_sub)
+assert ans2 == flconj(fz, fcomm2(fcomm2(fz ** -1, fy), fx))
+assert ans3 == flconj(fx, fcomm2(fcomm2(fx ** -1, fz), fy))
+assert ans1 * ans2 * ans3 == fe
+# the identity from the opposite multiplication: true, but not of the stated shape
+alt1 = flconj(fx, fcomm2(fy, fcomm2(fx ** -1, fz)))
+alt2 = flconj(fz, fcomm2(fx, fcomm2(fz ** -1, fy)))
+alt3 = flconj(fy, fcomm2(fz, fcomm2(fy ** -1, fx)))
+assert alt1 * alt2 * alt3 == fe
+assert fcomm2(fy, fcomm2(fx ** -1, fz)) == fcomm2(fcomm2(fx ** -1, fz), fy) ** -1
+back = {"x": fz, "z": fy, "y": fx, "g": fg}                     # x -> z -> y -> x
+assert fsub(alt1, back) == alt2 and fsub(alt2, back) == alt3
+assert fsub(alt1, cyc_sub) != alt2
+# inverting both sides of the opposite identity gives the answer, factor by factor, in reversed order
+assert alt3 ** -1 == ans1 and alt2 ** -1 == ans2 and alt1 ** -1 == ans3
+assert (alt1 * alt2 * alt3) ** -1 == ans1 * ans2 * ans3
+# the condition on the entries: the degenerate identity holds factor by factor ...
+deg1 = flconj(fy, fcomm2(fcomm2(fx, fx), fz))
+deg2, deg3 = fsub(deg1, cyc_sub), fsub(fsub(deg1, cyc_sub), cyc_sub)
+assert deg2 == flconj(fz, fcomm2(fcomm2(fy, fy), fx)) and deg3 == flconj(fx, fcomm2(fcomm2(fz, fz), fy))
+assert deg1 == fe and deg2 == fe and deg3 == fe
+# ... while no triple commutator with entries x, y, z in some order, each as letter or inverse, is e
+from itertools import permutations as _perms, product as _product
+n_entries = 0
+for order in _perms([fx, fy, fz]):
+    for signs in _product([1, -1], repeat=3):
+        a, b, c = (lt ** sg for lt, sg in zip(order, signs))
+        assert fcomm2(fcomm2(a, b), c) != fe
+        n_entries += 1
+assert n_entries == 48
+# the answer meets the condition: entries y^-1, x, z; z^-1, y, x; x^-1, z, y
+assert ans1 == flconj(fy, fcomm2(fcomm2(fy ** -1, fx), fz))
+# the two forms of rule (C2) in the "Where else" line
+assert fcomm2(fx * fy, fz) == flconj(fx, fcomm2(fy, fz)) * fcomm2(fx, fz)
+done("x.grp.nilpotent.commutator-calculus.03")
+
+# =============================================================================================
 # Instances of the general statements (these do not earn the mark `script` for the theorems)
 # =============================================================================================
 
@@ -275,6 +420,19 @@ for H, K in product(S4subs, repeat=2):
     J = gen(list(H) + list(K), 4)
     assert all(conj(x, g) in c4(H, K) for x in c4(H, K) for g in J)
     assert (c4(H, K) <= K) == all(conj(k, h) in K for k in K for h in H)
+# the remark after the theorem on products: if HK is a subgroup and K normalises [H, L], then
+# [HK, L] = [H, L][K, L], for all subgroups H, K, L of S_4 (instances of a general claim)
+n_remark = 0
+for H, K in product(S4subs, repeat=2):
+    HKset = setprod(H, K)
+    if not is_subgroup(HKset, 4):
+        continue
+    for L in S4subs:
+        HL = c4(H, L)
+        if all(conj(t, k) in HL for t in HL for k in K):
+            n_remark += 1
+            assert c4(HKset, L) == setprod(HL, c4(K, L))
+assert n_remark == 13368
 for H, K, L in product(S4normal, repeat=3):
     assert c4(H, K) <= (H & K) and is_normal(c4(H, K), S4gens)
     assert c4(gen(list(H) + list(K), 4), L) == setprod(c4(H, L), c4(K, L))
@@ -334,6 +492,12 @@ for i, j in [(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 3), (2, 4), (3, 3), (3,
         table5[i, j] = csub(gU5[i - 1], gU5[j - 1], pts5)
     assert table5[i, j] == gamma(gU5, i + j, trivial5), (i, j)
 assert table5[2, 2] == gU5[3] and len(table5[2, 2]) == 2 and table5[2, 3] == trivial5
+# the answer: in D_16 (order 32) gamma_2 = <r^2> is cyclic, gamma_4 = <r^8> has order 2, [gamma_2, gamma_2] = 1
+r16p, s16p, D16p = dihedral(16)
+gD16p = lower_series(D16p, [r16p, s16p], 16)
+assert len(D16p) == 32 and gD16p[1] == gen([power(r16p, 2)], 16)
+assert gD16p[3] == gen([power(r16p, 8)], 16) and len(gD16p[3]) == 2
+assert csub(gD16p[1], gD16p[1], 16) == frozenset({ident(16)})
 done("grp.nilpotent.pair-d8-and-unitriangular-five")
 
 # =============================================================================================
@@ -351,6 +515,8 @@ assert prod(cyc(4, (1, 4, 3)), cyc(4, (1, 2, 4))) == cyc(4, (1, 2, 3))
 assert prod(cyc(4, (1, 4, 3)), cyc(4, (1, 2, 4)), cyc(4, (1, 3, 2))) == E4
 # without the conjugations the product is not e
 assert prod(cyc(4, (1, 3, 4)), cyc(4, (1, 4, 2)), cyc(4, (1, 2, 3))) == cyc(4, (1, 3), (2, 4))
+assert (comm(x, inv(y), z), comm(y, inv(z), x), comm(z, inv(x), y)) == (cyc(4, (1, 3, 4)), cyc(4, (1, 4, 2)), cyc(4, (1, 2, 3)))
+assert all(inv(t) == t for t in (x, y, z))
 # the three words u, v, w
 u = prod(x, z, inv(x), y, x)
 v = prod(y, x, inv(y), z, y)
@@ -395,6 +561,31 @@ assert len(gU5) - 1 == 4 and [len(t) for t in (U5, d1, d2, d3)] == [1024, 64, 2,
 el5_3, enc5_3, dec5_3, pts5_3 = unitriangular(5, 3)
 for t in (1, 2):
     assert comm(el5_3(1, 3, t), el5_3(3, 5)) == el5_3(1, 5, t)
+
+
+def sym_e(n, i, j, t=1):
+    m = eye(n)
+    m[i - 1, j - 1] += t
+    return m
+
+
+def sym_comm(a, b, *rest):
+    c = a.inv() * b.inv() * a * b
+    for z_ in rest:
+        c = c.inv() * z_.inv() * c * z_
+    return c.expand()
+
+
+# with a symbol t: the identity holds over every commutative ring, so over every field F
+ts = symbols("t")
+A5, B5 = sym_e(5, 1, 3, ts), sym_e(5, 3, 5)
+assert (A5 * B5 - (eye(5) + ts * Matrix(5, 5, lambda i, j: 1 if (i, j) == (0, 2) else 0)
+                   + Matrix(5, 5, lambda i, j: 1 if (i, j) == (2, 4) else 0)
+                   + ts * Matrix(5, 5, lambda i, j: 1 if (i, j) == (0, 4) else 0))).expand() == Matrix.zeros(5, 5)
+assert sym_comm(A5, B5) == sym_e(5, 1, 5, ts)
+assert B5 * A5 == eye(5) + Matrix(5, 5, lambda i, j: {(0, 2): ts, (2, 4): 1}.get((i, j), 0))
+# the comparison with D_16: class 4, derived length 2
+assert len(gD16p) - 1 == 4 and len(csub(gD16p[1], gD16p[1], 16)) == 1 and len(gD16p[1]) > 1
 done("grp.nilpotent.eg-second-term-of-unitriangular-five")
 
 # =============================================================================================
@@ -534,12 +725,25 @@ assert [len(t) for t in gS4] == [24, 12]
 assert csub(A4, A4, 4) == V4 and csub(V4, V4, 4) == frozenset({E4})
 for a, b, c in product(S4, repeat=3):
     assert prod(comm(a, b, c), comm(b, c, a), comm(c, a, b)) in V4
+# dropping only the inverses: x = y = (1 3), z = (1 3 2) in S_3
+xi, zi = cyc(3, (1, 3)), cyc(3, (1, 3, 2))
+yi = xi
+assert comm(xi, yi) == ident(3) and conj(comm(xi, yi, zi), yi) == ident(3)
+assert comm(yi, zi) == cyc(3, (1, 2, 3)) and comm(yi, zi, xi) == cyc(3, (1, 2, 3))
+assert conj(comm(yi, zi, xi), zi) == cyc(3, (1, 2, 3))
+assert comm(zi, xi) == cyc(3, (1, 3, 2)) and comm(zi, xi, yi) == cyc(3, (1, 3, 2))
+assert conj(comm(zi, xi, yi), xi) == cyc(3, (1, 2, 3))
+assert prod(conj(comm(xi, yi, zi), yi), conj(comm(yi, zi, xi), zi), conj(comm(zi, xi, yi), xi)) == cyc(3, (1, 3, 2))
 # it is trivial for every triple in the groups S_3, A_4, D_6 (all with abelian derived subgroup)
 for G, n in [(S3, 3), (A4, 4), (D6, 6), (D5, 5)]:
     assert len(csub(csub(G, G, n), csub(G, G, n), n)) == 1
     for a, b, c in product(G, repeat=3):
         assert prod(comm(a, b, c), comm(b, c, a), comm(c, a, b)) == ident(n)
 done("grp.nilpotent.false-jacobi-without-conjugates")
+# grp.nilpotent.hall-witt: the identity and the substitution are asserted in the free group above;
+# the witnesses for dropping only the conjugations (S_4) and only the inverses (S_3) are asserted in the
+# blocks for grp.nilpotent.eg-hall-witt-in-s4 and grp.nilpotent.false-jacobi-without-conjugates
+done("grp.nilpotent.hall-witt")
 
 # grp.nilpotent.false-series-commutator-equality and grp.nilpotent.false-derived-length-equals-log-class
 gS3 = lower_series(S3, S3gens, 3)
@@ -633,6 +837,11 @@ for hz, hzi in [(((1, 2, 5), (0, 1, -3), (0, 0, 1)), ((1, -2, -11), (0, 1, 3), (
     assert mat_mul(hz, hzi) == one3
     assert mat_comm(hx, hyi, hz) == one3 and mat_comm(hy, hzi, hx) == one3 and mat_comm(hz, hxi, hy) == one3
     assert mat_comm(hx, hz)[0][1] == 0 and mat_comm(hx, hz)[1][2] == 0
+# (b) for every z: z = 1 + a e12 + b e23 + c e13 with symbols a, b, c (so for every integer matrix z)
+sa, sb, sc = symbols("a b c")
+Z = Matrix([[1, sa, sc], [0, 1, sb], [0, 0, 1]])
+X, Y, I3 = sym_e(3, 1, 2), sym_e(3, 2, 3), eye(3)
+assert sym_comm(X, Y.inv(), Z) == I3 and sym_comm(Y, Z.inv(), X) == I3 and sym_comm(Z, X.inv(), Y) == I3
 done("x.grp.nilpotent.commutator-calculus.01")
 
 # x.grp.nilpotent.commutator-calculus.03 (instances: the identity for the other convention, on S_4)
@@ -801,6 +1010,8 @@ for a, b, c in [(2, 3, 1), (1, 4, 9), (3, 0, 2), (0, 5, 7)]:      # c - ab may b
     w_part = mat_e(3, 1, 3, c - a * b)                           # (1 + e13)^(c - ab) = 1 + (c - ab) e13
     assert mat_mul(mat_mul(mat_pow(hx, a), mat_pow(hy, b)), w_part) == ((1, a, c), (0, 1, b), (0, 0, 1))
 assert mat_pow(hz, 5) == mat_e(3, 1, 3, 5)
+# a generating set of gamma_2 that is not a single generator: w^3 (w^2)^-1 = w, with (w^2)^-1 = 1 - 2 e13
+assert mat_mul(mat_pow(hz, 3), mat_e(3, 1, 3, -2)) == hz and mat_mul(mat_pow(hz, 2), mat_e(3, 1, 3, -2)) == one3
 print("ok instances: x.grp.nilpotent.commutator-calculus.12 (dihedral groups of order 16, 32, 64; integer matrices of degree 3)")
 
 # x.grp.nilpotent.commutator-calculus.15: [x^n, y] = [x, y]^n [x, y, x]^(n(n-1)/2) when gamma_4 = 1
@@ -826,6 +1037,15 @@ for _ in range(300):
 # the uncorrected formula fails in D_8: x = s, y = r, n = 2
 assert comm(s8, r8) == power(r8, 2) and comm(power(s8, 2), r8) == ident(8) and power(comm(s8, r8), 2) == power(r8, 4)
 assert comm(s8, r8, s8) == power(r8, 4)
+# the integer matrices of the "What is accepted" paragraph: [x, y, x] = 1 + 2 e14 has infinite order
+X15 = sym_e(4, 1, 2) * sym_e(4, 3, 4)
+Y15 = sym_e(4, 2, 3)
+assert X15 == eye(4) + Matrix(4, 4, lambda i, j: 1 if (i, j) in [(0, 1), (2, 3)] else 0)
+C15 = eye(4) + Matrix(4, 4, lambda i, j: {(0, 2): 1, (0, 3): 1, (1, 3): -1}.get((i, j), 0))
+assert sym_comm(X15, Y15) == C15
+assert sym_comm(X15, Y15, X15) == sym_e(4, 1, 4, 2)
+for n in range(1, 7):
+    assert sym_comm(X15 ** n, Y15) == C15 ** n * sym_e(4, 1, 4, 2 * n * (n - 1) // 2)
 # class 2: [x^n, y] = [x, y]^n in the Heisenberg group over F_3 and in D_4
 el3, enc3, dec3, pts3 = unitriangular(3, 3)
 Heis3 = gen([el3(1, 2), el3(2, 3)], pts3)
@@ -834,7 +1054,7 @@ for G in (Heis3, ):
     for a, b in product(G, repeat=2):
         for n in range(1, 5):
             assert comm(power(a, n), b) == power(comm(a, b), n)
-done("x.grp.nilpotent.commutator-calculus.15")
+print("ok instances: x.grp.nilpotent.commutator-calculus.15 (D_8, U_4 over F_2 and F_3, integer matrices)")
 
 # x.grp.nilpotent.commutator-calculus.16
 T = [gen([cyc(3, t)], 3) for t in [(1, 2), (1, 3), (2, 3)]]
@@ -865,12 +1085,18 @@ right_big = sum(1 for A, B, C in product(S3subs, repeat=3) if csub(A, csub(B, C,
 both_big = sum(1 for A, B, C in product(S3subs, repeat=3)
                if csub(csub(A, B, 3), C, 3) == A3 and csub(A, csub(B, C, 3), 3) == A3)
 assert (left_big, right_big, both_big) == (84, 84, 59)
+# the count of the solution, by K: 0 for K = 1, 9 for each T_m, 16 for A_3 and for S_3
+for Kq, expect in [(one3p, 0), (T[0], 9), (T[1], 9), (T[2], 9), (A3, 16), (S3, 16)]:
+    assert sum(1 for A, C in product(S3subs, repeat=2)
+               if is_big(A) and is_big(C) and noncommuting(A, Kq) and noncommuting(Kq, C)) == expect
+assert sum(1 for A, B in product(S3subs, repeat=2) if csub(A, B, 3) == A3) == 21
 assert N_FAILS == 50, N_FAILS
 assert (T[0], T[0], S3) in fails and (S3, S3, A3) in fails
 # for normal subgroups of S_4 the inclusion [H,K,L] <= [K,L,H][L,H,K] holds (asserted above for all triples);
 # for the subgroups of the false statement, rotated, it fails
 Hh, Kk, Ll = gen([cyc(4, (2, 3))], 4), gen([cyc(4, (1, 2))], 4), gen([cyc(4, (1, 4), (2, 3))], 4)
 assert c4(c4(Hh, Kk), Ll) == V4
+assert c4(c4(Kk, Ll), Hh) == gen([cyc(4, (1, 4), (2, 3))], 4) and c4(c4(Ll, Hh), Kk) == frozenset({E4})
 assert setprod(c4(c4(Kk, Ll), Hh), c4(c4(Ll, Hh), Kk)) == gen([cyc(4, (1, 4), (2, 3))], 4)
 # the six values [H, K] for normal subgroups of S_4
 assert c4(S4, S4) == A4 and c4(S4, A4) == A4 and c4(S4, V4) == V4
@@ -898,6 +1124,17 @@ for c in range(1, 5):
         dl += 1
         cur, nxt = nxt, (csub(nxt, nxt, pts) if len(nxt) > 1 else nxt)
     assert dl == c.bit_length() == {1: 1, 2: 2, 3: 2, 4: 3}[c]
+# over a finite field other than F_2: degree 4 over F_3 has order 3^6, class 3 and derived length 2
+el3, _, _, pts3 = unitriangular(4, 3)
+gens3 = [el3(i, i + 1) for i in range(1, 4)]
+U43 = gen(gens3, pts3)
+assert len(U43) == 3 ** 6
+low3 = [U43]
+while len(low3[-1]) > 1:
+    low3.append(normal_closure({comm(a, g) for a in low3[-1] for g in gens3}, gens3, pts3))
+assert len(low3) - 1 == 3
+d1 = derived(U43, gens3, pts3)
+assert len(d1) > 1 and len(csub(d1, d1, pts3)) == 1
 # the elements 1 + e_{r, r + 2^k} for degree 8 over F_2, as integer matrices reduced mod 2
 def mat_mod(m, p):
     return tuple(tuple(v % p for v in row) for row in m)
@@ -913,7 +1150,17 @@ for c in range(2, 6):
     ser = lower_series(DD, [rr, ss], m)
     assert len(ser) - 1 == c
     assert len(csub(ser[1], ser[1], m)) == 1 and len(ser[1]) > 1
-done("x.grp.nilpotent.commutator-calculus.17")
+# D_{2^c} x C_2 has class c and derived length 2 as well, for c = 2, 3, 4
+for c in range(2, 5):
+    m = 2 ** c
+    rr, ss, _ = dihedral(m)
+    rr2, ss2, tt2 = rr + (m, m + 1), ss + (m, m + 1), tuple(range(m)) + (m + 1, m)
+    gens2 = [rr2, ss2, tt2]
+    DC = gen(gens2, m + 2)
+    assert len(DC) == 2 ** (c + 2)
+    ser = lower_series(DC, gens2, m + 2)
+    assert len(ser) - 1 == c and len(ser[1]) > 1 and len(csub(ser[1], ser[1], m + 2)) == 1
+print("ok instances: x.grp.nilpotent.commutator-calculus.17 (for c = 1 to 5 only, and degree 4 over F_3)")
 
 # Instances for the theorems on series (not a mark of `script` for the theorems)
 C2xD4gens = [cyc(6, (1, 2, 3, 4)), cyc(6, (2, 4)), cyc(6, (5, 6))]

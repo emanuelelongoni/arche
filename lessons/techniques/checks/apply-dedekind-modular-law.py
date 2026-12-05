@@ -256,6 +256,15 @@ assert F20.n == 20
 H4 = F20.gen([aff(5, 2, 0)])
 assert len(H4) == 4 and len(F20.sub(H4).frattini()) == 2 and F20.frattini() == {F20.e}
 assert not F20.is_normal(F20.sub(H4).frattini())
+# the factorisation step fails: the maximal subgroups not containing N = Phi(H) are the
+# stabilisers of the points 1, 2, 3, 4, of order 4, and each has |NM| = 8, not dividing 20.
+N2 = F20.sub(H4).frattini()
+assert N2 == frozenset([aff(5, 1, 0), aff(5, 4, 0)])
+assert [x for x in range(5) if aff(5, 4, 0)[x] == x] == [0]
+outside = [M for M in F20.maximal_subgroups() if not N2 <= M]
+assert sorted(outside, key=sorted) == sorted((frozenset(g for g in F20.els if g[c] == c) for c in (1, 2, 3, 4)), key=sorted)
+for M in outside:
+    assert len(M) == 4 and N2 & M == {F20.e} and len(F20.prod(N2, M)) == 8 and 20 % 8 != 0
 
 
 def frattini_lemma_holds(G):
@@ -343,6 +352,17 @@ assert len(comps) == 7 and all(any(A42.conj(y, H6 & NX) == S for y in NX) for S 
 for S in A42.subgroups():
     if gcd(len(S), 7) == 1:
         assert any(S <= A42.conj(g, H6) for g in A42.els)
+# the general statement without |N| coprime to [G:N]: S_4 with N = V_4, H = Stab(4) (index 6,
+# not coprime to 4), and S_3 x C_3 with N = 1 x C_3, H = S_3 x 1 (index 6, not coprime to 3).
+G33 = direct(S3, cyclic_group(3))
+for (G, N, H) in ((S4, V4, STAB4), (G33, frozenset((S3.e, i) for i in range(3)), frozenset((g, 0) for g in S3.els))):
+    assert G.is_normal(N) and N & H == {G.e} and G.prod(N, H) == G.all and gcd(len(N), G.n // len(N)) != 1
+    for X in G.subgroups():
+        if gcd(len(X), len(N)) == 1:
+            NXs = G.prod(N, X)
+            assert G.is_sub(NXs) and G.prod(N, H & NXs) == NXs and N & H & NXs == {G.e}
+            assert any(X <= G.conj(g, H) for g in G.els)
+assert [len(X) for X in SUBS4 if len(X) == 3 and not any(X <= S4.conj(g, STAB4) for g in S4.els)] == []
 done(u)
 
 # Worked instance 4: the butterfly, in Z and in S_4.
@@ -362,12 +382,19 @@ assert gcd(Bs, AB) == 6 and gcd(Bs, AsB) == 12 and AB * 2 == Dz
 A_, As, B_, Bs = S4.all, A4, D, V4
 Dn = S4.prod(As & B_, A_ & Bs)
 assert Dn == V4 and (A_ & B_) & S4.prod(As, A_ & Bs) == Dn
+# W = A*(A cap B*) is a subgroup containing A cap B*
+W = S4.prod(As, A_ & Bs)
+assert S4.is_sub(W) and (A_ & Bs) <= W and W == A4 and W & D == V4
 # the identity on every quadruple in S_4 and D_4
 for G in (S4, D4):
     pairs = [(Ss, S) for S in G.subgroups() for Ss in G.subgroups() if Ss <= S and G.sub(S).is_normal(Ss)]
     for (As, A_) in pairs:
         for (Bs, B_) in pairs:
-            assert (A_ & B_) & G.prod(As, A_ & Bs) == G.prod(As & B_, A_ & Bs)
+            Dset = G.prod(As & B_, A_ & Bs)
+            assert (A_ & B_) & G.prod(As, A_ & Bs) == Dset
+            # the other wing, letters exchanged, gives the reversed product, which is the same set
+            assert (A_ & B_) & G.prod(Bs, B_ & As) == G.prod(A_ & Bs, As & B_) == Dset
+            assert G.is_sub(Dset) and {G.inv(d) for d in Dset} == Dset
 done(u)
 
 # Worked instance 5: the diamond, X -> XN and Y -> Y cap H.
@@ -430,6 +457,7 @@ Nd = Ldiag
 assert V.prod(Ha, Nd) == V.all == V.prod(Kb, Nd) and V.prod(Ha & Kb, Nd) == Nd
 for n in (1, 2, 3, 4):
     G = cyclic_group(n)
+    assert all(H <= K or K <= H for H in G.subgroups() for K in G.subgroups())  # a chain
     for H in G.subgroups():
         for K in G.subgroups():
             for N in G.subgroups():
@@ -589,6 +617,7 @@ for G in (S4, D4, Q8, D6, F20, C42, cyclic_group(8)):
     for H in G.subgroups():
         if G.prod(H, Phi) == G.all:
             assert H == G.all
+    assert all(Phi <= M for M in G.maximal_subgroups())  # so Phi(G) cap M = Phi(G)
 assert len(Q8.frattini()) == 2 and len(D4.frattini()) == 2 and len(cyclic_group(8).frattini()) == 4
 done(u)
 
@@ -600,6 +629,14 @@ for (G, deg) in ((D6, 6), (D4, 4), (S4, 4)):
         imgs = {frozenset(g[x] for x in Bk) for g in G.els}
         assert all(A == B_ or not (A & B_) for A in imgs for B_ in imgs)
         assert len(Bk) == len(H) // len(stab)
+        # the second route: for every transitive K, K_x <= K cap L, L.x = (K cap L).x, and the
+        # translates k.(L.x) are the images of the left cosets k(K cap L), equal or disjoint
+        for K in (K_ for K_ in G.subgroups() if len(orbit(K_, 0)) == deg):
+            J = K & H
+            assert (K & stab) <= J and orbit(J, 0) == Bk
+            for k in K:
+                assert frozenset(k[x] for x in Bk) == frozenset(G.mul(k, j)[0] for j in J)
+            assert set().union(*({k[x] for x in Bk} for k in K)) == set(range(deg))
 done(u)
 
 u = "x.tech.apply-dedekind-modular-law.12"
@@ -642,7 +679,15 @@ for G in (S4, D6, A42):
             P = sylows(G.sub(N), p)[0]
             M = G.normaliser(P)
             for L in overgroups(G, M):
-                assert G.normaliser(L) == L
-# line 7 is wrong: with N = G = S_4 and p = 3, L = S_4 and P is not normal in it
+                X = G.normaliser(L)
+                assert X == L
+                # the move factorises X = (N cap X) N_G(P), since X contains N_G(P)
+                assert G.prod(N & X, M) == X
+# line 5 is wrong: with N = G = S_4 and p = 3, L = S_4 and P is not normal in it
 assert S4.normaliser(P3) == STAB4 and not S4.is_normal(P3)
+# the accepted orders: 3 before 7, 6 and 1 (they mention X); 7 and 4 before 6; 6 before 1.
+from itertools import permutations
+needs = {1: {3, 6}, 3: set(), 4: set(), 6: {3, 4, 7}, 7: {3}}
+ok_orders = {o for o in permutations(needs) if all(o.index(d) < o.index(k) for k in needs for d in needs[k])}
+assert ok_orders == {(3, 7, 4, 6, 1), (3, 4, 7, 6, 1), (4, 3, 7, 6, 1)}
 done(u)

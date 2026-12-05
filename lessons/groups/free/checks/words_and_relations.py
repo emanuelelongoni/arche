@@ -178,6 +178,16 @@ assert len(forms) == 8
 assert pow(2, 3, 3) == 2 and fp_order("a b", lambda a, b: [a**3, b**3, b * a * b**-1 * a**-2]) == 3
 assert fitting(2, lambda H, x: H.power(x[0], 3) == H.e and H.power(x[1], 3) == H.e
                and H.mul(x[1], x[0]) == H.mul(H.power(x[0], 2), x[1])) == ["C1", "C3"]
+# Case 1 bounds every group satisfying the rules by 8; V4, C2 and C1 satisfy them too, and nothing else of order <= 8
+assert fitting(2, lambda H, x: H.power(x[0], 4) == H.e and H.power(x[1], 2) == H.e
+               and H.mul(x[1], x[0]) == H.mul(H.inv(x[0]), x[1])) == ["C1", "C2", "V4", "D4"]
+v4 = SMALL["V4"]
+rv, sv = v4.elts[1], v4.elts[2]
+assert rv != sv and v4.e not in (rv, sv) and v4.generates([rv, sv])
+c2 = SMALL["C2"]
+xc = c2.elts[1]
+assert xc != c2.e and c2.power(xc, 4) == c2.e and c2.mul(xc, xc) == c2.mul(c2.inv(xc), xc) and c2.generates([xc, xc])
+assert v4.power(rv, 4) == v4.e and v4.power(sv, 2) == v4.e and v4.mul(sv, rv) == v4.mul(v4.inv(rv), sv)
 done("grp.free.pair-square-and-collapse")
 
 # ---------------------------------------------------------------------------
@@ -199,6 +209,11 @@ for m in range(1, 10):
             if m * n <= 24:
                 d = gcd(m, t ** n - 1)
                 assert fp_order("a b", lambda a, b: [a**m, b**n, b * a * b**-1 * a**-t]) == n * d
+# the remark: Q8 is not of the form with n = 2; -I is its only involution, every other element but I squares to -I,
+# and no pair a, b in Q with b^2 = e generates Q
+assert [x for x in Q.elts if Q.order(x) == 2] == [Q.power(A, 2)]
+assert all(Q.power(x, 2) == Q.power(A, 2) for x in Q.elts if x not in (I2, Q.power(A, 2)))
+assert not any(Q.power(b, 2) == I2 and Q.generates([a, b]) for a in Q.elts for b in Q.elts)
 done("grp.free.metacyclic-by-generators (instances for m <= 9, n <= 4 only)")
 
 # ---------------------------------------------------------------------------
@@ -217,6 +232,8 @@ cond = lambda H, x: (H.order(x[0]) == 4 and H.order(x[1]) == 2
                      and H.mul(x[1], x[0]) == H.mul(H.power(x[0], 3), x[1]))
 assert fitting(2, cond, order=8) == ["D4"]
 assert pow(3, 2, 4) == 1
+assert all(G.order(val((i, 1))) == 2 for i in range(4))     # every r^i s has order 2
+assert d4_rule((1, 1), (1, 1)) == (0, 0) and d4_rule((2, 1), (1, 0)) == (1, 1)
 done("grp.free.eg-d4-by-its-rule")
 
 # ---------------------------------------------------------------------------
@@ -514,6 +531,9 @@ assert H.mul(H.mul(beta, alpha), H.inv(beta)) == H.power(alpha, 2)           # s
 assert all(pts[H.power(beta, 2)[idx[(x, y)]]] == ((4 * x) % 5, y) for (x, y) in pts)
 assert len({H.mul(H.power(alpha, i), H.power(beta, j)) for i in range(5) for j in range(2)}) == 10
 assert len(H) == 20
+assert H.order(alpha) == 5 and H.power(beta, 4) == H.e
+assert all(H.power(beta, k)[idx[(1, 0)]] != idx[(1, 0)] for k in (1, 2, 3))   # beta^k moves (1, 0) for 0 < k < 4
+assert len({H.mul(H.power(alpha, i), H.power(beta, j)) for i in range(5) for j in range(4)}) == 20
 done("x.grp.free.words-and-relations.10")
 
 # x.grp.free.words-and-relations.16: the groups fitting [a, b | a^4 = e, b^4 = e, a b = b a]
@@ -579,6 +599,13 @@ done("x.grp.free.words-and-relations.17")
 for m, n, t in ((6, 2, 2), (4, 2, 2), (9, 2, 2), (7, 2, 2), (5, 3, 2), (8, 3, 3), (12, 2, 5)):
     assert fp_order("a b", lambda a, b: [a**m, b**n, b * a * b**-1 * a**-t]) == n * gcd(m, t ** n - 1)
 assert fp_order("a b", lambda a, b: [a**6, b**2, b * a * b**-1 * a**-2]) == 6
+# (a), (6, 2, 2): the model D3 = S3 with a a 3-cycle and b a transposition; six different a^i b^j
+S3g = SMALL["S3"]
+a3 = next(x for x in S3g.elts if S3g.order(x) == 3)
+b3 = next(x for x in S3g.elts if S3g.order(x) == 2)
+assert S3g.power(a3, 6) == S3g.e and S3g.power(b3, 2) == S3g.e
+assert S3g.mul(S3g.mul(b3, a3), S3g.inv(b3)) == S3g.power(a3, 2)
+assert len({S3g.mul(S3g.power(a3, i), S3g.power(b3, j)) for i in range(3) for j in range(2)}) == 6
 done("x.grp.free.words-and-relations.18 (instances only)")
 
 # x.grp.free.words-and-relations.19: the template without |G| = 8 (asserted with grp.free.eg-q8-from-a-template)

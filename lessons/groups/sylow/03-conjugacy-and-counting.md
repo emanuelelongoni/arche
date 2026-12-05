@@ -5,7 +5,7 @@ cluster: grp.sylow
 state: draft
 assumes:
   - id: grp.sylow.sylow-subgroup
-    reason: A Sylow p-subgroup is taken here in formulation (A), a p-subgroup contained in no larger p-subgroup. The three first facts about maximal p-subgroups are recalled with their reasons at the head of the lesson and used in every proof.
+    reason: A Sylow p-subgroup is taken here in formulation (A), a p-subgroup contained in no larger p-subgroup. The three first facts about maximal p-subgroups are recalled with their reasons at the head of the lesson and used in most proofs.
   - id: grp.sylow.existence
     reason: Used only by Proof B of the conjugacy theorem and by the second proof that a maximal p-subgroup has the full order; both act on the cosets of a subgroup of order p^n supplied by it. No other proof here uses it, and the lesson proves it again.
   - id: grp.sylow.normal-iff-unique
@@ -74,7 +74,7 @@ connections:
     reason: In a finite solvable group Hall's theorem gives existence and conjugacy for a set of primes; for a single prime it is the existence and conjugacy of Sylow p-subgroups of a solvable group.
 checks:
   scripts: [checks/conjugacy_and_counting.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 12, open: 0, note: "one round so far: round 1 read the whole lesson (error 1, gap 2, unclear 5, nit 4; all 12 accepted and fixed); a second round on the 18 changed units and on the error and gap units is to follow"}
 ---
 
 # Conjugacy, the number of Sylow subgroups, and the Sylow theorems
@@ -91,7 +91,7 @@ If $n = 0$ the only $p$-subgroup is $\lbrace e \rbrace$, and every statement bel
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.sylow.pair-one-sylow-conjugating-the-others check=script -->
+<!-- unit: kind=pair id=grp.sylow.pair-one-sylow-conjugating-the-others check=attacked,script -->
 **One subgroup moving the others about.**
 
 *Case 1: $S_3$ and its subgroups of order $2$.* The group $S_3$ has order $6 = 2 \cdot 3$. Its subgroups of order $2$ are
@@ -119,7 +119,7 @@ The acting subgroup $T$ has order $p$, so each of its orbits has size $1$ or $p$
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.sylow.normaliser-p-elements check=none -->
+<!-- unit: kind=theorem id=grp.sylow.normaliser-p-elements check=attacked -->
 **Lemma (what the normaliser of a Sylow subgroup can contain).** Let $S$ be a Sylow $p$-subgroup of the finite group $G$, that is, a maximal $p$-subgroup, and let $N = N_G(S)$. Then:
 
 1. every $p$-subgroup $T$ of $G$ with $T \le N$ satisfies $T \le S$;
@@ -129,17 +129,17 @@ The acting subgroup $T$ has order $p$, so each of its orbits has size $1$ or $p$
 
 The hypothesis $T \le N$ in part 1 says that $T$ *normalises* $S$: $tSt^{-1} = S$ for every $t \in T$. Parts 2 and 3 were set as an exercise in the first lesson of the cluster ([[x.grp.sylow.sylow-subgroups.16]]); they are proved here because everything below rests on them. Maximality of $S$ is used in every part; without it parts 1, 2 and 3 are false ([[grp.sylow.false-normalising-p-subgroup-lies-inside]]).
 
-<!-- unit: kind=theorem id=grp.sylow.conjugacy check=none -->
+<!-- unit: kind=theorem id=grp.sylow.conjugacy check=attacked -->
 **Theorem (conjugacy of Sylow subgroups).** Let $G$ be a finite group and $p$ a prime. If $S$ and $T$ are Sylow $p$-subgroups of $G$, then $T = gSg^{-1}$ for some $g \in G$. Equivalently: $G$ acts on $\operatorname{Syl}_p(G)$ by conjugation, and this action is transitive.
 
 Both hypotheses are needed: $G$ finite ([[grp.sylow.false-conjugacy-in-infinite-groups]]) and $S$, $T$ maximal among $p$-subgroups ([[grp.sylow.false-same-order-means-conjugate]]).
 
-<!-- unit: kind=theorem id=grp.sylow.containment check=none -->
+<!-- unit: kind=theorem id=grp.sylow.containment check=attacked -->
 **Theorem (every $p$-subgroup lies in a conjugate of a given Sylow subgroup).** Let $G$ be a finite group, $S$ a Sylow $p$-subgroup of $G$ and $T$ any $p$-subgroup of $G$. Then $T \le gSg^{-1}$ for some $g \in G$.
 
 Fact (F1) says only that $T$ lies in *some* Sylow $p$-subgroup. This theorem says that the Sylow $p$-subgroup can be taken among the conjugates of any one chosen in advance.
 
-<!-- unit: kind=theorem id=grp.sylow.counting check=none -->
+<!-- unit: kind=theorem id=grp.sylow.counting check=attacked -->
 **Theorem (the number of Sylow subgroups).** Let $G$ be a finite group of order $p^n m$ with $p \nmid m$, let $S$ be a Sylow $p$-subgroup of $G$, and let $n_p$ be the number of Sylow $p$-subgroups of $G$. Then:
 
 1. $n_p = [G : N_G(S)]$, so $n_p$ divides $|G|$;
@@ -148,10 +148,10 @@ Fact (F1) says only that $T$ lies in *some* Sylow $p$-subgroup. This theorem say
 
 Part 2 does not need the conjugacy theorem; parts 1 and 3 do. The equality $[G:S] = m$ in part 3 is the next theorem.
 
-<!-- unit: kind=theorem id=grp.sylow.maximal-has-full-order check=none -->
+<!-- unit: kind=theorem id=grp.sylow.maximal-has-full-order check=attacked -->
 **Theorem (a maximal $p$-subgroup has the full order).** Let $G$ be a finite group of order $p^n m$ with $p \nmid m$. Every Sylow $p$-subgroup of $G$, that is, every $p$-subgroup contained in no larger $p$-subgroup, has order $p^n$. Together with (F3): the Sylow $p$-subgroups of $G$ are exactly the subgroups of order $p^n$, so formulations (A) and (B) of [[grp.sylow.sylow-subgroup]] describe the same subgroups.
 
-<!-- unit: kind=theorem id=grp.sylow.sylow-theorems check=none -->
+<!-- unit: kind=theorem id=grp.sylow.sylow-theorems check=attacked -->
 **Theorem (the Sylow theorems, collected).** Let $G$ be a finite group of order $p^n m$, where $p$ is a prime and $p \nmid m$.
 
 1. *Existence and order.* $G$ has a subgroup of order $p^n$. The subgroups of order $p^n$ are exactly the Sylow $p$-subgroups of $G$, the $p$-subgroups contained in no larger $p$-subgroup.
@@ -163,7 +163,7 @@ What each part rests on, in this lesson's order of proof:
 
 | Part | Rests on |
 |---|---|
-| the lemma on the normaliser | Cauchy's theorem, the product formula, the correspondence theorem, the three facts (F1) to (F3) |
+| the lemma on the normaliser | Cauchy's theorem, the product formula, Lagrange's theorem, the quotient group, the correspondence theorem |
 | conjugacy and containment (Proof A) | the lemma and the fixed-point congruence |
 | the congruence for $n_p$ | the lemma and the fixed-point congruence; not conjugacy |
 | the formula $n_p = [G : N_G(S)]$ | conjugacy and the orbit–stabiliser theorem |
@@ -172,23 +172,23 @@ What each part rests on, in this lesson's order of proof:
 | $n_p$ divides $m$ | the formula for $n_p$ and the order $p^n$ |
 | normal exactly when alone | conjugacy, containment |
 
-<!-- unit: kind=theorem id=grp.sylow.counting-mod-higher-power check=none -->
+<!-- unit: kind=theorem id=grp.sylow.counting-mod-higher-power check=attacked -->
 **Theorem (the congruence modulo a higher power of $p$).** Let $S$ be a Sylow $p$-subgroup of the finite group $G$ and let $S$ act on $\operatorname{Syl}_p(G)$ by conjugation.
 
 1. The orbit of a Sylow $p$-subgroup $R$ has exactly $[S : S \cap R]$ elements.
-2. Let $e \ge 1$. If $[S : S \cap R] \ge p^e$ for every Sylow $p$-subgroup $R \ne S$, then $n_p \equiv 1 \pmod{p^e}$.
+2. Let $j \ge 1$. If $[S : S \cap R] \ge p^j$ for every Sylow $p$-subgroup $R \ne S$, then $n_p \equiv 1 \pmod{p^j}$.
 
 By part 1, with $R$ running over one representative of each orbit,
 
 $$n_p = \sum_{R} [S : S \cap R] .$$
 
-For $e = 1$ the hypothesis of part 2 always holds, and part 2 is the congruence $n_p \equiv 1 \pmod p$ again. The converse of part 2 is false for $e \ge 2$ ([[grp.sylow.false-converse-of-higher-power-congruence]]).
+For $j = 1$ the hypothesis of part 2 always holds, and part 2 is the congruence $n_p \equiv 1 \pmod p$ again. The converse of part 2 is false for every $j \ge 2$, already for $p = 2$ ([[grp.sylow.false-converse-of-higher-power-congruence]]).
 
 ## Proofs
 
-The proofs come in an order that avoids any circle: the lemma; conjugacy; the number $n_p$; the order of a maximal $p$-subgroup, and with it existence; containment; the criterion for normality; the collected statement; the congruence modulo a higher power. Each proof says whether it uses the existence theorem of the previous lesson. Only two do.
+The proofs come in this order: the lemma; conjugacy; the number $n_p$; the order of a maximal $p$-subgroup, and with it existence; containment; the criterion for normality; the collected statement; the congruence modulo a higher power. One reference points forward: part 3 of the counting theorem uses the order of a maximal $p$-subgroup, which is proved in the units after it, by Proof A, without the counting theorem. So the order of dependence is: the lemma; conjugacy; parts 1 and 2 of the counting theorem; the full order (Proof A uses only step 4 of the proof of conjugacy); existence; part 3 of the counting theorem; and the rest as listed. There is no circle. Only two proofs use the existence theorem of the previous lesson, Proof B of conjugacy and Proof B of the full order, and each of them says so; no other proof in this lesson uses it.
 
-<!-- unit: kind=proof id=grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy of=grp.sylow.normaliser-p-elements check=none -->
+<!-- unit: kind=proof id=grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy of=grp.sylow.normaliser-p-elements check=attacked -->
 **Proof A of the lemma: absorb $T$ into $S$, then look for an element of order $p$ in the quotient.**
 
 *Idea.* Inside $N$ the subgroup $S$ is normal, so $S$ times any $p$-subgroup of $N$ is again a $p$-subgroup, and it cannot be larger than $S$. An element of order $p$ in $N/S$ would likewise give a $p$-subgroup larger than $S$.
@@ -208,7 +208,7 @@ by [[grp.cosets.product-formula]]. Here $|S|$ and $|T|$ are powers of $p$, and $
 *Uses.* [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]], and no Sylow theorem.
 *Packaging.* Parts 1, 2 and 4 direct; part 3 by contradiction.
 
-<!-- unit: kind=proof id=grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient of=grp.sylow.normaliser-p-elements check=none -->
+<!-- unit: kind=proof id=grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient of=grp.sylow.normaliser-p-elements check=attacked -->
 **Proof B of the lemma: the quotient $N/S$ has order prime to $p$, so a $p$-subgroup has no image in it.**
 
 *Idea.* Prove part 3 first. Then a $p$-subgroup of $N$ maps into $N/S$ onto a subgroup whose order divides both a power of $p$ and a number prime to $p$.
@@ -222,9 +222,9 @@ by [[grp.cosets.product-formula]]. Here $|S|$ and $|T|$ are powers of $p$, and $
 *Uses.* [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]].
 *Packaging.* Part 3 by contradiction; part 1 direct, by two divisibilities.
 
-**Comparing the two proofs of the lemma.** They share part 3. For part 1, Proof A multiplies $T$ into $S$ and uses maximality a second time; it needs the product formula but no quotient. Proof B uses maximality once, in part 3, and then only arithmetic: the image of $T$ has order dividing two coprime numbers. Proof A is the argument of the first lesson of the cluster that a normal maximal $p$-subgroup contains every $p$-subgroup, applied to the group $N$, in which $S$ is normal. Proof A's part 1 survives in infinite groups, where there are no orders to compare (Exercise 19); Proof B's part 1 does not.
+**Comparing the two proofs of the lemma.** They share part 3. For part 1, Proof A multiplies $T$ into $S$ and uses maximality a second time; it needs the product formula but no quotient. For part 1, Proof B uses maximality only through part 3, and then only arithmetic: the image of $T$ has order dividing two coprime numbers. (Part 4 uses maximality again in both proofs.) Proof A is the argument of the first lesson of the cluster that a normal maximal $p$-subgroup contains every $p$-subgroup, applied to the group $N$, in which $S$ is normal. The idea of Proof A's part 1, to multiply $T$ into $S$, survives in infinite groups, where there are no orders to compare: the count of $|ST|$ is replaced there by an argument on elements (Exercise 19, step 1). Proof B's part 1 has no such replacement, since it rests on the order of $N/S$.
 
-<!-- unit: kind=proof id=grp.sylow.conjugacy.proof-fixed-point-among-conjugates of=grp.sylow.conjugacy check=none -->
+<!-- unit: kind=proof id=grp.sylow.conjugacy.proof-fixed-point-among-conjugates of=grp.sylow.conjugacy check=attacked -->
 **Proof A of the conjugacy theorem: a $p$-subgroup acting on the conjugates of $S$ leaves one in place.**
 
 *Idea.* Let $\Omega$ be the set of conjugates of $S$. When $S$ acts on $\Omega$ by conjugation it leaves only itself in place, so $|\Omega| \equiv 1 \pmod p$. When another $p$-subgroup $T$ acts on $\Omega$, the number it leaves in place is also $1$ modulo $p$, so it is not $0$; and to be left in place by $T$ is to contain $T$.
@@ -256,7 +256,7 @@ Two things have been proved on the way and are used again below: $|\Omega| \equi
 *Uses.* [[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].
 *Packaging.* Direct. The same argument is often set out as a contradiction: if a Sylow $p$-subgroup $T$ were not in $\Omega$ it would lie in no member of $\Omega$ (lying in one, it would equal it), so by step 2 it would fix nothing and $|\Omega| \equiv 0$, against $|\Omega| \equiv 1$ from the action of $S$. That is the same idea, not a second proof.
 
-<!-- unit: kind=proof id=grp.sylow.conjugacy.proof-fixed-coset of=grp.sylow.conjugacy check=none -->
+<!-- unit: kind=proof id=grp.sylow.conjugacy.proof-fixed-coset of=grp.sylow.conjugacy check=attacked -->
 **Proof B of the conjugacy theorem: a $p$-subgroup acting on the cosets of a subgroup of order $p^n$ fixes a coset.**
 
 *Idea.* The existence theorem gives a subgroup $P$ of order $p^n$. It has $m$ cosets, and $p \nmid m$. A $p$-subgroup $H$ acting on these cosets by left multiplication must fix one, and $H$ fixes the coset $gP$ exactly when $H \le gPg^{-1}$.
@@ -283,9 +283,9 @@ $$T = h\,g^{-1}Sg\,h^{-1} = (hg^{-1})\,S\,(hg^{-1})^{-1} . \qquad \blacksquare$$
 - *What each uses.* Proof A needs the lemma, and through it Cauchy's theorem, but not the existence of a subgroup of order $p^n$. Proof B needs exactly that existence, and nothing about normalisers.
 - *What each shows on the way.* Proof A shows that the number of conjugates of $S$ is $1$ modulo $p$, which becomes the congruence for $n_p$, and from it the order of $S$ (below). Proof B shows at once that every Sylow $p$-subgroup is a conjugate of $P$ and so has order $p^n$; it says nothing about how many there are.
 - *Same idea elsewhere.* In the previous lesson, a subgroup $H$ acting on the cosets of $P$ has an orbit of size prime to $p$, and the stabiliser $H \cap gPg^{-1}$ of a point of it has the full $p$-power order of $H$. Proof B is that argument for a $p$-group $H$: an orbit of a $p$-group of size prime to $p$ is a single point, and the stabiliser is then all of $H$. One idea in two packagings.
-- *Which generalises.* Proof A works in any group, finite or not, in which a maximal $p$-subgroup has finitely many conjugates (Exercise 19). Proof B, run with any subgroup $H$ in place of a $p$-subgroup, is the descent of the previous lesson.
+- *Which generalises.* The argument of Proof A works in any group, finite or not, in which a maximal $p$-subgroup has finitely many conjugates, once two of its steps are rewritten (Exercise 19): the lemma's part 1 is proved on elements instead of by counting $|ST|$, and the fixed-point congruence is applied to the finite image of the acting $p$-subgroup in the permutations of $\Omega$. Proof B, run with any subgroup $H$ in place of a $p$-subgroup, is the descent of the previous lesson.
 
-<!-- unit: kind=proof id=grp.sylow.counting.proof-orbit-stabiliser-on-sylows of=grp.sylow.counting check=none -->
+<!-- unit: kind=proof id=grp.sylow.counting.proof-orbit-stabiliser-on-sylows of=grp.sylow.counting check=attacked -->
 **Proof A of the counting theorem: $G$ and then $S$ acting on the set of Sylow subgroups.**
 
 *Idea.* The number $n_p$ is the size of one orbit of $G$, hence an index. The same set with only $S$ acting has exactly one fixed point, hence $n_p \equiv 1$.
@@ -302,12 +302,12 @@ and this divides $|G|$ because $|G| = [G : N_G(S)] \cdot |N_G(S)|$.
 
 $$[G : S] = [G : N_G(S)] \cdot [N_G(S) : S] = n_p \cdot [N_G(S) : S] ,$$
 
-using part 1. By [[grp.sylow.maximal-has-full-order]], $|S| = p^n$, so $[G : S] = p^n m / p^n = m$, and $n_p$ divides $m$. $\blacksquare$
+using part 1. By [[grp.sylow.maximal-has-full-order]], $|S| = p^n$, so $[G : S] = p^n m / p^n = m$, and $n_p$ divides $m$. That theorem is proved below, and its Proof A does not use the counting theorem, so this forward reference makes no circle. $\blacksquare$
 
 *Uses.* [[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]] (part 3, for $[G:S] = m$).
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.counting.proof-fixed-cosets-of-the-sylow of=grp.sylow.counting check=none -->
+<!-- unit: kind=proof id=grp.sylow.counting.proof-fixed-cosets-of-the-sylow of=grp.sylow.counting check=attacked -->
 **Proof B of part 2 of the counting theorem: $S$ acting on its own cosets.**
 
 *Idea.* Let $S$ act on the left cosets of $S$. The cosets it fixes are those inside $N_G(S)$, so $[N_G(S):S] \equiv [G:S] \pmod p$; divide by $[N_G(S):S]$, which is prime to $p$.
@@ -325,9 +325,9 @@ By part 1 of the theorem and [[grp.cosets.index-multiplicative]], $[G : S] = n_p
 *Uses.* [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]] (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].
 *Packaging.* Direct.
 
-**Comparing the two proofs of the congruence.** Proof A acts on subgroups and uses part 1 of the lemma; it does not need conjugacy, and it is the argument that gives the finer congruence modulo $p^e$. Proof B acts on cosets and uses part 3 of the lemma; it needs conjugacy to turn $[G:N]$ into $n_p$, but its middle step, $[N_G(H) : H] \equiv [G : H] \pmod p$, holds for every $p$-subgroup $H$ whether maximal or not, and that general congruence is a tool of its own (Exercise 14). A third proof, with a different idea, carries one step further the count of the subsets of size $p^n$ under translation, from the first proof of existence in the previous lesson: that count gives the number of subgroups of order $p^n$ modulo $p$ without mentioning normalisers. It is not written out here.
+**Comparing the two proofs of the congruence.** Proof A acts on subgroups and uses part 1 of the lemma; it does not need conjugacy, and it is the argument that gives the finer congruence modulo a higher power $p^j$ ([[grp.sylow.counting-mod-higher-power]]). Proof B acts on cosets and uses part 3 of the lemma; it needs conjugacy to turn $[G:N]$ into $n_p$, but its middle step, $[N_G(H) : H] \equiv [G : H] \pmod p$, holds for every $p$-subgroup $H$ whether maximal or not, and that general congruence is a tool of its own (Exercise 14). A third proof, with a different idea, carries one step further the count of the subsets of size $p^n$ under translation, from the first proof of existence in the previous lesson: that count gives the number of subgroups of order $p^n$ modulo $p$ without mentioning normalisers. It is not written out here.
 
-<!-- unit: kind=proof id=grp.sylow.maximal-has-full-order.proof-index-factorisation of=grp.sylow.maximal-has-full-order check=none -->
+<!-- unit: kind=proof id=grp.sylow.maximal-has-full-order.proof-index-factorisation of=grp.sylow.maximal-has-full-order check=attacked -->
 **Proof A that a maximal $p$-subgroup has order $p^n$: factorise the index.**
 
 *Idea.* $[G : S] = [G : N_G(S)] \cdot [N_G(S) : S]$. The first factor is the number of conjugates of $S$, which is $1$ modulo $p$. The second is prime to $p$ by the lemma. So $p$ does not divide $[G:S]$, and all of $p^n$ must sit in $|S|$.
@@ -338,10 +338,10 @@ $$[G : S] = [G : N] \cdot [N : S]$$
 
 ([[grp.cosets.index-multiplicative]]). Now $|S| = p^k$ for some $k$, and $p^n m = |G| = |S| \cdot [G : S] = p^k \cdot [G:S]$ with $p \nmid m$ and $p \nmid [G : S]$. Comparing the powers of $p$ on the two sides gives $k = n$. So $|S| = p^n$. $\blacksquare$
 
-*Uses.* [[grp.sylow.normaliser-p-elements]], step 4 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]] (which uses the lemma and [[grp.actions.fixed-point-congruence]]), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]]. Not [[grp.sylow.existence]], and not the conjugacy theorem itself: only the conjugates of the one subgroup $S$ appear.
+*Uses.* [[grp.sylow.normaliser-p-elements]], step 4 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]] (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by (F2), and [[grp.actions.fixed-point-congruence]]), (F2), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]]. Not [[grp.sylow.existence]], and not the conjugacy theorem itself: only the conjugates of the one subgroup $S$ appear.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.maximal-has-full-order.proof-conjugate-to-one-of-full-order of=grp.sylow.maximal-has-full-order check=none -->
+<!-- unit: kind=proof id=grp.sylow.maximal-has-full-order.proof-conjugate-to-one-of-full-order of=grp.sylow.maximal-has-full-order check=attacked -->
 **Proof B that a maximal $p$-subgroup has order $p^n$: it is a conjugate of one that has.**
 
 *Idea.* The existence theorem gives one subgroup of order $p^n$, and the fixed-coset argument puts every $p$-subgroup inside a conjugate of it.
@@ -353,21 +353,21 @@ This proof uses the existence theorem of the previous lesson. Let $P$ be a subgr
 
 **Comparing the two.** Proof B is two lines once a subgroup of order $p^n$ is known to exist, and it cannot be used to prove that. Proof A assumes no such subgroup, so it can be turned round into a proof of existence, which is the next unit. Proof A also shows why the order is full: the index of $S$ splits into a factor that counts conjugates and a factor that the maximality of $S$ keeps prime to $p$.
 
-<!-- unit: kind=proof id=grp.sylow.existence.proof-maximal-subgroup-index of=grp.sylow.existence check=none -->
+<!-- unit: kind=proof id=grp.sylow.existence.proof-maximal-subgroup-index of=grp.sylow.existence check=attacked -->
 **A fourth proof of the existence theorem: a $p$-subgroup of largest order has index prime to $p$.**
 
 *Idea.* A maximal $p$-subgroup exists for free. Proof A above shows its order is $p^n$.
 
 The statement to prove is [[grp.sylow.existence]]: a finite group $G$ of order $p^n m$ with $p \nmid m$ has a subgroup of order $p^n$. The set of $p$-subgroups of $G$ is finite and not empty, since it contains $\lbrace e \rbrace$. Choose a $p$-subgroup $S$ of largest order. A $p$-subgroup that properly contained $S$ would have larger order, so there is none: $S$ is a Sylow $p$-subgroup in the sense of formulation (A). By [[grp.sylow.maximal-has-full-order.proof-index-factorisation]], $|S| = p^n$. $\blacksquare$
 
-No circle: that proof uses the lemma (Cauchy's theorem, the product formula, the correspondence theorem), the fixed-point congruence and the orbit–stabiliser theorem. None of these rests on the existence theorem, and Cauchy's theorem is proved in [[grp.actions.cauchy]] by counting tuples.
+No circle: that proof uses the lemma (Cauchy's theorem, the product formula, the correspondence theorem), the fact (F2) that a conjugate of a maximal $p$-subgroup is one, the fixed-point congruence and the orbit–stabiliser theorem. None of these rests on the existence theorem: (F2) is proved at the head of the lesson from the definition, and Cauchy's theorem is proved in [[grp.actions.cauchy]] by counting tuples.
 
-*Uses.* [[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]], [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]].
+*Uses.* [[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]], (F2), [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]].
 *Packaging.* Direct: an extremal choice, then a computation of an index.
 
 **Against the three proofs of the previous lesson.** Those construct a subgroup of order $p^n$: as the stabiliser of a subset under translation, by induction through a centraliser or a central quotient, or by descent from a larger group in which one is visible. This proof constructs nothing: it takes any $p$-subgroup that cannot be enlarged and shows by counting that $p$ no longer divides its index. It needs Cauchy's theorem for the group $N_G(S)/S$, which the translation proof does not. Exercise 14 turns the same counting into a construction: a $p$-subgroup whose index is divisible by $p$ can always be enlarged by a factor of exactly $p$.
 
-<!-- unit: kind=proof id=grp.sylow.containment.proof-enlarge-then-conjugate of=grp.sylow.containment check=none -->
+<!-- unit: kind=proof id=grp.sylow.containment.proof-enlarge-then-conjugate of=grp.sylow.containment check=attacked -->
 **Proof A of the containment theorem: enlarge $T$ to a Sylow subgroup and conjugate.**
 
 *Idea.* $T$ lies in some Sylow $p$-subgroup, and that one is a conjugate of $S$.
@@ -377,7 +377,7 @@ By (F1), $T \le R$ for some Sylow $p$-subgroup $R$ of $G$. By [[grp.sylow.conjug
 *Uses.* (F1), [[grp.sylow.conjugacy]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.containment.proof-fixed-coset of=grp.sylow.containment check=none -->
+<!-- unit: kind=proof id=grp.sylow.containment.proof-fixed-coset of=grp.sylow.containment check=attacked -->
 **Proof B of the containment theorem: $T$ fixes a coset of $S$.**
 
 *Idea.* $S$ has index prime to $p$, so the $p$-group $T$ fixes one of its cosets.
@@ -389,7 +389,7 @@ By [[grp.sylow.maximal-has-full-order]], $[G : S] = m$ is prime to $p$. Let $T$ 
 
 **Comparing the two.** Proof A treats conjugacy as known and adds only (F1). Proof B does not use conjugacy at all; it gives conjugacy back when $T$ is a Sylow $p$-subgroup, and it is Proof B of the conjugacy theorem with $S$ in the place of $P$. Step 5 of Proof A of the conjugacy theorem is a third route, which proves containment before conjugacy and uses neither (F1) nor the order of $S$.
 
-<!-- unit: kind=proof id=grp.sylow.normal-iff-unique.proof-conjugacy of=grp.sylow.normal-iff-unique check=none -->
+<!-- unit: kind=proof id=grp.sylow.normal-iff-unique.proof-conjugacy of=grp.sylow.normal-iff-unique check=attacked -->
 **A second proof that a Sylow subgroup is normal exactly when it is the only one: the conjugacy class is a single subgroup.**
 
 *Idea.* The Sylow $p$-subgroups are the conjugates of $S$. A subgroup is normal when it is its only conjugate.
@@ -405,12 +405,12 @@ Suppose $S$ is normal, and let $T$ be a $p$-subgroup. By [[grp.sylow.containment
 
 **Against the proof in the first lesson of the cluster.** That proof uses no Sylow theorem: if $S$ is normal then $ST$ is a $p$-subgroup containing $S$ for every $p$-subgroup $T$, so $T \le S$, and in particular every other Sylow $p$-subgroup equals $S$; conversely every conjugate of $S$ is a Sylow $p$-subgroup, so if there is only one then $S$ is normal. The proof here is shorter but stands on conjugacy. The earlier one is the one that had to come first, since Proof A of the lemma in this lesson is the same multiplication carried out inside $N_G(S)$.
 
-<!-- unit: kind=proof id=grp.sylow.sylow-theorems.proof-assemble of=grp.sylow.sylow-theorems check=none -->
+<!-- unit: kind=proof id=grp.sylow.sylow-theorems.proof-assemble of=grp.sylow.sylow-theorems check=attacked -->
 **Proof of the collected statement.**
 
 *Idea.* Each part has been proved above; this unit only says where.
 
-*Part 1.* A subgroup of order $p^n$ exists by [[grp.sylow.existence]], proved in the previous lesson and again in [[grp.sylow.existence.proof-maximal-subgroup-index]]. A subgroup of order $p^n$ is a Sylow $p$-subgroup by (F3), and a Sylow $p$-subgroup has order $p^n$ by [[grp.sylow.maximal-has-full-order]].
+*Part 1.* By (F1) there is a Sylow $p$-subgroup, and by Proof A of [[grp.sylow.maximal-has-full-order]] it has order $p^n$. That is the fourth proof of existence, [[grp.sylow.existence.proof-maximal-subgroup-index]], and it does not use the existence theorem of the previous lesson. A subgroup of order $p^n$ is a Sylow $p$-subgroup by (F3), and a Sylow $p$-subgroup has order $p^n$ by [[grp.sylow.maximal-has-full-order]].
 
 *Part 2.* Conjugacy is [[grp.sylow.conjugacy]]. A conjugate of a Sylow $p$-subgroup is one by (F2), so $\operatorname{Syl}_p(G)$ is exactly one orbit of $G$ under conjugation, one conjugacy class of subgroups. Containment is (F1) and [[grp.sylow.containment]].
 
@@ -420,13 +420,13 @@ Suppose $S$ is normal, and let $T$ be a $p$-subgroup. By [[grp.sylow.containment
 
 If $n = 0$ all four parts hold with $\operatorname{Syl}_p(G) = \lbrace \lbrace e \rbrace \rbrace$: the only $p$-subgroup is trivial, it is normal, $n_p = 1$, and $1$ divides $m$. $\blacksquare$
 
-*Uses.* [[grp.sylow.existence]], [[grp.sylow.maximal-has-full-order]], [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]].
+*Uses.* (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]], [[grp.sylow.conjugacy]], [[grp.sylow.containment]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]]. Not the existence theorem of the previous lesson.
 *Packaging.* Direct; an assembly.
 
-<!-- unit: kind=proof id=grp.sylow.counting-mod-higher-power.proof-orbits-of-one-sylow of=grp.sylow.counting-mod-higher-power check=none -->
+<!-- unit: kind=proof id=grp.sylow.counting-mod-higher-power.proof-orbits-of-one-sylow of=grp.sylow.counting-mod-higher-power check=attacked -->
 **Proof of the congruence modulo a higher power: compute every orbit of $S$, not only the fixed points.**
 
-*Idea.* The stabiliser in $S$ of another Sylow subgroup $R$ is $S \cap N_G(R)$, and the lemma says this is $S \cap R$. So the orbit of $R$ has $[S : S \cap R]$ elements, a power of $p$ that the hypothesis makes a multiple of $p^e$.
+*Idea.* The stabiliser in $S$ of another Sylow subgroup $R$ is $S \cap N_G(R)$, and the lemma says this is $S \cap R$. So the orbit of $R$ has $[S : S \cap R]$ elements, a power of $p$ that the hypothesis makes a multiple of $p^j$.
 
 *Part 1.* Let $S$ act on $\operatorname{Syl}_p(G)$ by conjugation and let $R$ be a Sylow $p$-subgroup. The stabiliser of $R$ in $S$ is
 
@@ -434,18 +434,18 @@ $$\lbrace s \in S : sRs^{-1} = R \rbrace = S \cap N_G(R) .$$
 
 We show $S \cap N_G(R) = S \cap R$. Since $R \le N_G(R)$, we have $S \cap R \le S \cap N_G(R)$. For the other inclusion, $S \cap N_G(R)$ is a subgroup of $S$, so its order is a power of $p$ ([[grp.cosets.lagrange]]), and it is contained in $N_G(R)$; by part 1 of the lemma [[grp.sylow.normaliser-p-elements]], applied to the Sylow $p$-subgroup $R$, it is contained in $R$. It is also contained in $S$. So $S \cap N_G(R) \le S \cap R$. By [[grp.actions.orbit-stabiliser]] the orbit of $R$ has $[S : S \cap R]$ elements. The orbits partition $\operatorname{Syl}_p(G)$, which gives the formula for $n_p$ as a sum.
 
-*Part 2.* The orbit of $S$ is $\lbrace S \rbrace$, of size $[S : S] = 1$. Let $R \ne S$. The number $[S : S \cap R]$ divides $|S|$, so it is a power of $p$; by hypothesis it is at least $p^e$; a power of $p$ that is at least $p^e$ is a multiple of $p^e$. So every orbit other than $\lbrace S \rbrace$ has size divisible by $p^e$, and
+*Part 2.* The orbit of $S$ is $\lbrace S \rbrace$, of size $[S : S] = 1$. Let $R \ne S$. The number $[S : S \cap R]$ divides $|S|$, so it is a power of $p$; by hypothesis it is at least $p^j$; a power of $p$ that is at least $p^j$ is a multiple of $p^j$. So every orbit other than $\lbrace S \rbrace$ has size divisible by $p^j$, and
 
-$$n_p = 1 + (\text{a sum of multiples of } p^e) \equiv 1 \pmod{p^e} .$$
+$$n_p = 1 + (\text{a sum of multiples of } p^j) \equiv 1 \pmod{p^j} .$$
 
-For $e = 1$ the hypothesis always holds: if $R \ne S$ then $S \cap R \ne S$, since otherwise $S \le R$ and then $S = R$ by maximality of $S$; so $[S : S \cap R] \ge p$. $\blacksquare$
+For $j = 1$ the hypothesis always holds: if $R \ne S$ then $S \cap R \ne S$, since otherwise $S \le R$ and then $S = R$ by maximality of $S$; so $[S : S \cap R] \ge p$. $\blacksquare$
 
 *Uses.* [[grp.sylow.normaliser-p-elements]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]].
 *Packaging.* Direct. No second proof with a different idea is known to the writer of this lesson.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.sylow.eg-sylow-subgroups-of-s4 check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-sylow-subgroups-of-s4 check=attacked,script -->
 **Example (every statement of the lesson, read off in $S_4$).** The group $S_4$ has order $24 = 2^3 \cdot 3$.
 
 *The Sylow $2$-subgroups.* Label the corners of a square $1, 2, 3, 4$ in the order in which they are met going round. The eight symmetries of the square, written as permutations of the corners, form a subgroup of $S_4$ of order $8$. There are three ways to arrange four labels round a square up to symmetry, and so three such subgroups:
@@ -458,7 +458,7 @@ D_c &= \lbrace e,\ (1\,3\,2\,4),\ (1\,2)(3\,4),\ (1\,4\,2\,3),\ (1\,2),\ (3\,4),
 
 Each has order $8 = 2^3$, so each is a Sylow $2$-subgroup by (F3). The counting theorem says $n_2$ divides $3$ and is odd, so $n_2$ is $1$ or $3$; three have been found, so $n_2 = 3$ and these are all. Then $[S_4 : N(D_a)] = 3$ gives $|N(D_a)| = 8$: the subgroup $D_a$ is its own normaliser, and $[N(D_a) : D_a] = 1$ is prime to $2$ as the lemma requires.
 
-Any two of the three meet in the same subgroup $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, of index $2$ in each. Let $D_a$ act on the three by conjugation. By part 1 of [[grp.sylow.counting-mod-higher-power]] the orbit of $D_b$ has $[D_a : D_a \cap D_b] = 2$ elements, so the orbits are $\lbrace D_a \rbrace$ and $\lbrace D_b, D_c \rbrace$: $3 = 1 + 2$. Here $n_2 = 3$ is $1$ modulo $2$ but not modulo $4$, although $4$ divides $|D_a|$; the hypothesis of part 2 of that theorem fails for $e = 2$.
+Any two of the three meet in the same subgroup $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, of index $2$ in each. Let $D_a$ act on the three by conjugation. By part 1 of [[grp.sylow.counting-mod-higher-power]] the orbit of $D_b$ has $[D_a : D_a \cap D_b] = 2$ elements, so the orbits are $\lbrace D_a \rbrace$ and $\lbrace D_b, D_c \rbrace$: $3 = 1 + 2$. Here $n_2 = 3$ is $1$ modulo $2$ but not modulo $4$, although $4$ divides $|D_a|$; the hypothesis of part 2 of that theorem fails for $j = 2$.
 
 *The Sylow $3$-subgroups.* The eight $3$-cycles lie two to a subgroup of order $3$, so there are four subgroups of order $3$: $Q_4 = \langle (1\,2\,3) \rangle$, $Q_3 = \langle (1\,2\,4) \rangle$, $Q_2 = \langle (1\,3\,4) \rangle$, $Q_1 = \langle (2\,3\,4) \rangle$, where $Q_i$ fixes the point $i$. So $n_3 = 4$, which is $1$ modulo $3$ and divides $8$. The normaliser of $Q_4$ has order $24/4 = 6$; it is the set of permutations fixing the point $4$, a copy of $S_3$, since $gQ_4g^{-1} = Q_{g(4)}$. The index $[N(Q_4) : Q_4] = 2$ is prime to $3$. With $Q_4$ acting by conjugation the orbits are $\lbrace Q_4 \rbrace$ and $\lbrace Q_1, Q_2, Q_3 \rbrace$: $4 = 1 + 3$.
 
@@ -476,23 +476,23 @@ Any two of the three meet in the same subgroup $V = \lbrace e, (1\,2)(3\,4), (1\
 
 Each count is odd, as the fixed-point congruence demands of a $2$-group acting on $3$ points, and each $H$ lies in at least one Sylow $2$-subgroup, which is [[grp.sylow.containment]].
 
-<!-- unit: kind=example id=grp.sylow.eg-order-twenty check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-order-twenty check=attacked,script -->
 **Example (what the counting theorem allows in order $20$, and what happens).** Let $|G| = 20 = 2^2 \cdot 5$. By [[grp.sylow.counting]], $n_5$ divides $4$ and is $1$ modulo $5$: of the divisors $1, 2, 4$ only $1$ qualifies, so $n_5 = 1$ and the Sylow $5$-subgroup is normal in every group of order $20$. And $n_2$ divides $5$ and is odd, so $n_2$ is $1$ or $5$. Three groups of order $20$ show what can happen.
 
 - The cyclic group $C_{20}$: $n_2 = 1$.
 - The dihedral group $D_{10}$, with rotation $r$ of order $10$ and a reflection $s$: $n_2 = 5$. The Sylow $2$-subgroups are $\lbrace e, r^5, sr^i, sr^{i+5} \rbrace$ for $i = 0, \dots, 4$. Any two of them meet in the centre $\lbrace e, r^5 \rbrace$, of index $2$. One of them acting on all five by conjugation has orbits of sizes $1, 2, 2$.
 - The group of maps $x \mapsto ax + b$ of the integers modulo $5$ with $a \ne 0$ ([[grp.zoo.f20]]): $n_2 = 5$. The Sylow $2$-subgroups are cyclic of order $4$, the stabilisers of the five points, and any two meet only in $e$. One of them acting on all five has orbits of sizes $1, 4$.
 
-So both allowed values of $n_2$ occur. In the third group the hypothesis of part 2 of [[grp.sylow.counting-mod-higher-power]] holds with $e = 2$, and indeed $5 \equiv 1 \pmod 4$. In $D_{10}$ it fails, and $5 \equiv 1 \pmod 4$ all the same: $1 + 2 + 2$.
+So both allowed values of $n_2$ occur. In the third group the hypothesis of part 2 of [[grp.sylow.counting-mod-higher-power]] holds with $j = 2$, and indeed $5 \equiv 1 \pmod 4$. In $D_{10}$ it fails, and $5 \equiv 1 \pmod 4$ all the same: $1 + 2 + 2$.
 
-<!-- unit: kind=example id=grp.sylow.eg-higher-power-congruence check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-higher-power-congruence check=attacked,script -->
 **Example (the congruence modulo $p^2$ at work).**
 
-- $A_5$, $p = 2$. For each set $Y$ of four of the points $1, \dots, 5$ the identity and the three products of two disjoint transpositions on $Y$ form a subgroup of order $4$, a Sylow $2$-subgroup of $A_5$ since $60 = 4 \cdot 15$. These five subgroups are permuted among themselves by conjugation, so by conjugacy they are all the Sylow $2$-subgroups: $n_2 = 5$. A non-identity element of one of them moves exactly the four points of its $Y$, so two different ones meet only in $e$, with index $4 = 2^2$. Part 2 of the theorem with $e = 2$ predicts $n_2 \equiv 1 \pmod 4$, and $5 = 1 + 4$.
+- $A_5$, $p = 2$. For each set $Y$ of four of the points $1, \dots, 5$ the identity and the three products of two disjoint transpositions on $Y$ form a subgroup of order $4$, a Sylow $2$-subgroup of $A_5$ since $60 = 4 \cdot 15$. These five subgroups are permuted among themselves by conjugation, so by conjugacy they are all the Sylow $2$-subgroups: $n_2 = 5$. A non-identity element of one of them moves exactly the four points of its $Y$, so two different ones meet only in $e$, with index $4 = 2^2$. Part 2 of the theorem with $j = 2$ predicts $n_2 \equiv 1 \pmod 4$, and $5 = 1 + 4$.
 - $A_6$, $p = 3$. The order is $360 = 8 \cdot 9 \cdot 5$. The subgroup $\langle (1\,2\,3), (4\,5\,6) \rangle$ has order $9$, so it is a Sylow $3$-subgroup. Its orbits on the six points are the two triples of the splitting $\lbrace 1, 2, 3 \rbrace, \lbrace 4, 5, 6 \rbrace$, and it is generated by a $3$-cycle on each triple. Each conjugate is obtained in the same way from another splitting of the six points into two triples, and by conjugacy every Sylow $3$-subgroup is such a conjugate. There are $\binom{6}{3}/2 = 10$ splittings, and each of them arises from an element of $A_6$: a permutation carrying the first splitting to another one can be made even, if it is odd, by applying $(1\,2)$ first, which preserves the first splitting. So $n_3 = 10$. Each non-identity element of such a subgroup has as its orbits of size $3$ one or both triples of the splitting, and two different splittings have no triple in common, so two different Sylow $3$-subgroups meet only in $e$, with index $9 = 3^2$. The theorem predicts $n_3 \equiv 1 \pmod 9$, and $10 = 1 + 9$.
-- $S_4$, $p = 2$. Two Sylow $2$-subgroups meet with index $2$, the hypothesis fails for $e = 2$, and $n_2 = 3$ is not $1$ modulo $4$.
+- $S_4$, $p = 2$. Two Sylow $2$-subgroups meet with index $2$, the hypothesis fails for $j = 2$, and $n_2 = 3$ is not $1$ modulo $4$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-same-order-means-conjugate check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-same-order-means-conjugate check=attacked,script -->
 **False: "two $p$-subgroups of the same order are conjugate" (maximality dropped from the conjugacy theorem).**
 
 *Why it is tempting.* The conjugacy theorem is often remembered as "subgroups of order $p^n$ are conjugate", and conjugate subgroups always have the same order.
@@ -501,7 +501,7 @@ So both allowed values of $n_2$ occur. In the third group the hypothesis of part
 
 *Where the argument fails.* In step 2 of Proof A, which needs the lemma for the members of $\Omega$: a $p$-subgroup that normalises $R$ lies in $R$ only when $R$ is a maximal $p$-subgroup. In Proof B the cosets of a subgroup $P$ of order less than $p^n$ number $[G:P]$, which is divisible by $p$, so nothing forces a fixed coset.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-conjugate-count-of-any-p-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-conjugate-count-of-any-p-subgroup check=attacked,script -->
 **False: "the number of conjugates of a $p$-subgroup is $1$ modulo $p$" (maximality dropped from the counting theorem).**
 
 *Why it is tempting.* For a Sylow $p$-subgroup the number of conjugates is $n_p$. And the number of *all* subgroups of a given $p$-power order in a $p$-group is $1$ modulo $p$ ([[grp.pgroups.counting-subgroups]]), which sounds like the same statement.
@@ -510,7 +510,7 @@ So both allowed values of $n_2$ occur. In the third group the hypothesis of part
 
 *Where the argument fails.* In step 4 of Proof A of the conjugacy theorem. A $p$-subgroup $H$ acting on its own conjugates fixes itself, but it may fix other conjugates too: it fixes $R$ whenever it normalises $R$, and for a subgroup that is not maximal this no longer forces $H \le R$. In $D_4$ the reflection $s$ commutes with $sr^2$, so $\langle s \rangle$ normalises its other conjugate $\langle sr^2 \rangle$ and fixes both points.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-normalising-p-subgroup-lies-inside check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-normalising-p-subgroup-lies-inside check=attacked,script -->
 **False: "a $p$-subgroup that normalises a $p$-subgroup $R$ lies in $R$, and $p$ does not divide $[N_G(R) : R]$" (maximality dropped from the lemma).**
 
 *Why it is tempting.* It is the lemma with the words "Sylow" left out, and the words are easy to leave out when the lemma is quoted from memory.
@@ -519,7 +519,7 @@ So both allowed values of $n_2$ occur. In the third group the hypothesis of part
 
 *Where the argument fails.* Proof A of the lemma shows correctly that $RT$ is a $p$-subgroup containing $R$. The step "so $RT = R$" is the maximality of $R$. In the witness $RT = V_4$ is a larger $2$-subgroup. In fact $p$ divides $[N_G(R):R]$ for *every* $p$-subgroup $R$ that is not a Sylow $p$-subgroup (Exercise 14).
 
-<!-- unit: kind=false-statement id=grp.sylow.false-converse-of-higher-power-congruence check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-converse-of-higher-power-congruence check=attacked,script -->
 **False: "if $n_p \equiv 1 \pmod{p^2}$ and $n_p > 1$, then any two different Sylow $p$-subgroups meet in a subgroup of index at least $p^2$ in each."**
 
 *Why it is tempting.* It is the converse of part 2 of [[grp.sylow.counting-mod-higher-power]], and in $A_5$, $A_6$ and the group of maps $x \mapsto ax + b$ modulo $5$ the congruence and the small intersections do come together.
@@ -528,9 +528,11 @@ So both allowed values of $n_2$ occur. In the third group the hypothesis of part
 
 A witness in which the Sylow subgroups are large enough for the hypothesis to have held: $D_{10}$, of order $20$, with $p = 2$. Its Sylow $2$-subgroups have order $4$ and $n_2 = 5 \equiv 1 \pmod 4$, yet any two of them meet in the centre, of index $2$ ([[grp.sylow.eg-order-twenty]]). No smaller group does this: it needs $|S| \ge p^2$ and $n_p \ge p^2 + 1$, so $|G| \ge 4 \cdot 5 = 20$ for $p = 2$ and $|G| \ge 9 \cdot 10 = 90$ for $p \ge 3$.
 
+*For every exponent $j \ge 2$.* The converse of part 2 with $p^j$ in place of $p^2$ fails too: if $n_p \equiv 1 \pmod{p^j}$ and $n_p > 1$, two Sylow $p$-subgroups may still meet with index $p$. Let $q = 2^j + 1$ and $k = 2^{j-1} q$, and let $G = D_k$, of order $2k = 2^j q$ with $q$ odd, with rotation $r$ of order $k$ and a reflection $s$. The rotation $c = r^q$ has order $2^{j-1}$. For each $i$ let $P_i = \langle c, sr^i \rangle$. The reflection $sr^i$ has order $2$ and conjugates $c$ to $c^{-1}$, so $\langle c \rangle$ is normal in $P_i$ and $P_i = \langle c \rangle \cup sr^i \langle c \rangle$, of order $2^j$. Its rotations are the elements of $\langle c \rangle$, and its reflections are the elements $sr^i c^a = sr^{i + aq}$, that is, the reflections $sr^t$ with $t \equiv i \pmod q$. So $P_0, \dots, P_{q-1}$ are $q$ different subgroups of order $2^j$, the full power of $2$ in $|G|$, and each is a Sylow $2$-subgroup by (F3). By [[grp.sylow.counting]], $n_2$ divides $q$; as $q$ of them have been found, $n_2 = q = 2^j + 1 \equiv 1 \pmod{2^j}$. Two different ones share no reflection and both contain $\langle c \rangle$, so they meet in $\langle c \rangle$, of index $2$. For $j = 2$ this is $D_{10}$ again; for $j = 3$ it is $D_{36}$, of order $72$, with $n_2 = 9$.
+
 *Where the argument fails.* The sum $n_p = \sum_R [S : S \cap R]$ can be $1$ modulo $p^2$ without each term after the first being a multiple of $p^2$: in $D_{10}$ it is $1 + 2 + 2$. Exercise 17 gives $1 + 2 + 2 + 4$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-every-allowed-count-occurs check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-every-allowed-count-occurs check=attacked,script -->
 **False: "every number that divides $m$ and is $1$ modulo $p$ is the number of Sylow $p$-subgroups of some group of order $p^n m$."**
 
 *Why it is tempting.* The counting theorem gives two conditions on $n_p$, and in small orders every value that passes both is taken by some group. Below order $30$ this is so without exception: for each order $6, 10, 12, 14, 18, 20, 21, 22, 24, 26, 28$ and each allowed value greater than $1$, one of the groups $D_k$ of that order, $A_4$, $S_3 \times C_3$, the group of maps $x \mapsto ax + b$ modulo $7$ with $a \in \lbrace 1, 2, 4 \rbrace$, or $S_4$ has that value; for the remaining orders below $30$ the only allowed value is $1$.
@@ -543,7 +545,7 @@ The same argument with the two primes exchanged shows that $n_3 = 10$, which the
 
 *Where the argument fails.* The counting theorem gives necessary conditions on $n_p$ one prime at a time. The Sylow subgroups for different primes live in one group and have to fit into it together: here the elements of order $5$ leave too little room, and a normal Sylow $3$-subgroup then enlarges the normaliser of $P$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-prime-power-in-place-of-prime check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-prime-power-in-place-of-prime check=attacked,script -->
 **False: "the theorems hold with a prime power, or any integer $d > 1$, in place of the prime $p$."**
 
 *Why it is tempting.* The statements make sense for any $d$: write $|G| = d^n m$ with $d^n$ the largest power of $d$ dividing $|G|$ and ask about the subgroups of order $d^n$.
@@ -552,7 +554,7 @@ The same argument with the two primes exchanged shows that $n_3 = 10$, which the
 
 *Where the argument fails.* The fixed-point congruence [[grp.actions.fixed-point-congruence]] is a statement about groups of prime power order: an orbit of such a group has size $1$ or a multiple of $p$. An orbit of a group of order $6$ can have size $2$ or $3$, and then nothing is learnt modulo $6$. For sets of primes in place of one prime, the right hypothesis is solvability ([[grp.solvable.hall-existence]]).
 
-<!-- unit: kind=false-statement id=grp.sylow.false-conjugacy-in-infinite-groups check=none -->
+<!-- unit: kind=false-statement id=grp.sylow.false-conjugacy-in-infinite-groups check=attacked -->
 **False: "in any group, finite or not, two maximal $p$-subgroups are conjugate" (finiteness dropped).**
 
 In an infinite group a *$p$-subgroup* is a subgroup in which every element has order a power of $p$; for finite subgroups this agrees with the definition above, by Cauchy's theorem and Lagrange's theorem.
@@ -561,11 +563,11 @@ In an infinite group a *$p$-subgroup* is a subgroup in which every element has o
 
 *Witness.* The infinite dihedral group ([[grp.zoo.infinite-dihedral]]): the maps of the integers $x \mapsto \varepsilon x + k$ with $\varepsilon = \pm 1$ and $k$ an integer, under composition. The maps with $\varepsilon = 1$ and $k \ne 0$ are translations, of infinite order. The maps $\rho_k : x \mapsto -x + k$ are reflections, of order $2$. The composite $\rho_k \rho_l$ is the translation $x \mapsto x + (k - l)$, of infinite order when $k \ne l$. So a $2$-subgroup contains no translation other than the identity and at most one reflection: the maximal $2$-subgroups are the subgroups $\lbrace e, \rho_k \rbrace$. Conjugating $\rho_k$ by the translation $x \mapsto x + a$ gives $\rho_{k + 2a}$, and conjugating it by $\rho_b$ gives $\rho_{2b - k}$. Both have the same parity of $k$. So $\lbrace e, \rho_0 \rbrace$ and $\lbrace e, \rho_1 \rbrace$ are maximal $2$-subgroups that are not conjugate. There are two conjugacy classes of them, each infinite.
 
-*Where the argument fails.* In step 3 of Proof A. The set $\Omega$ of conjugates of $\lbrace e, \rho_0 \rbrace$ is infinite, and the fixed-point congruence compares two finite numbers. Indeed $\lbrace e, \rho_1 \rbrace$ acts on $\Omega$ with no fixed point, in orbits of size $2$. If a maximal $p$-subgroup has only finitely many conjugates the proof goes through in any group (Exercise 19).
+*Where the argument fails.* In step 3 of Proof A. The set $\Omega$ of conjugates of $\lbrace e, \rho_0 \rbrace$ is infinite, and the fixed-point congruence compares two finite numbers. Indeed $\lbrace e, \rho_1 \rbrace$ acts on $\Omega$ with no fixed point, in orbits of size $2$. If a maximal $p$-subgroup has only finitely many conjugates, Proof A goes through in any group once two of its steps are rewritten, the lemma's part 1 on elements and the fixed-point congruence through a finite image (Exercise 19).
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** The group $D_6$ of the twelve symmetries of a regular hexagon consists of the rotations $r^i$ and the reflections $sr^i$ for $i = 0, \dots, 5$, where $r$ is the rotation through $60^\circ$, $s$ is one reflection, and $srs^{-1} = r^{-1}$.
 
 (a) List the Sylow $2$-subgroups of $D_6$ and give $n_2$.
@@ -592,7 +594,7 @@ In an infinite group a *$p$-subgroup* is a subgroup in which every element has o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** The group $A_5$ has order $60$. Apart from the identity it contains $24$ elements of order $5$ (the $5$-cycles), $20$ of order $3$ (the $3$-cycles) and $15$ of order $2$ (the products of two disjoint transpositions).
 
 (a) Find $n_5$, $n_3$ and $n_2$, and the order of the normaliser of a Sylow $p$-subgroup for each of the three primes.
@@ -634,7 +636,7 @@ On $\operatorname{Syl}_3$: there are ten subgroups of order $3$, one for each se
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** For a group of each of the orders $40$, $56$ and $105$, and each prime $p$ dividing the order, list the values of $n_p$ that are not excluded by the theorem on the number of Sylow subgroups. For which of the three orders does that list alone show that some Sylow subgroup is normal?
 
 <details>
@@ -666,7 +668,7 @@ A Sylow $p$-subgroup is normal exactly when $n_p = 1$ ([[grp.sylow.normal-iff-un
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? Give a proof or a witness for each. Throughout, $G$ is a finite group and $p$ is a prime.
 
 (a) Any two Sylow $p$-subgroups of $G$ are isomorphic as groups.
@@ -700,7 +702,7 @@ so $G$ is abelian.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.05 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.05 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 5.** Let $P$ and $H$ be subgroups of a group $G$, and let $H$ act on the left cosets of $P$ by $h \cdot gP = hgP$. Supply the missing condition, and the reason for the two equivalences next to it, in this proof that $H$ fixes the coset $gP$ exactly when $H \le gPg^{-1}$.
 
 > Let $h \in H$. Then $hgP = gP$ if and only if $\underline{\qquad\qquad}$, if and only if $h \in gPg^{-1}$. So $gP$ is fixed by every $h \in H$ exactly when every $h \in H$ lies in $gPg^{-1}$.
@@ -720,7 +722,7 @@ so $G$ is abelian.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** The lines below, put in the right order, prove that the number $n_p$ of Sylow $p$-subgroups of a finite group $G$ satisfies $n_p \equiv 1 \pmod p$. Two lines do not belong to the proof. Give the order and name the two lines.
 
 - **A.** For that $R$ it follows that $S = R$, because $S$ is contained in no larger $p$-subgroup.
@@ -747,7 +749,7 @@ Line B is true but is not used: it concerns the action of all of $G$, and it giv
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.07 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.07 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 7.** The following argument claims to show that any two subgroups of order $p$ of a finite group $G$ are conjugate. Exactly one step is wrong. Which, and why?
 
 > Let $A$ and $B$ be subgroups of $G$ of order $p$, and let $\Omega$ be the set of conjugates of $A$. Both $A$ and $B$ act on $\Omega$ by conjugation.
@@ -775,7 +777,7 @@ The claim itself is false: the three subgroups of order $2$ of $V_4$ are not con
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.08 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.08 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 8.** For each item, give a finite group with the stated property, or show that there is none.
 
 (a) Exactly $4$ Sylow $3$-subgroups.
@@ -808,7 +810,7 @@ The claim itself is false: the three subgroups of order $2$ of $V_4$ are not con
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $P$ and $Q$ be two different Sylow $p$-subgroups of a finite group $G$, of order $p^n$. Write $PQ$ for the set of products $xy$ with $x \in P$ and $y \in Q$.
 
 (a) Show that $PQ$ is not a subgroup of $G$.
@@ -836,7 +838,7 @@ The order of $P \cap Q$ divides $|P| = p^n$, so it is a power of $p$, and so is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $P$ be a Sylow $p$-subgroup of a finite group $G$ and let $H$ be a subgroup of $G$ with $N_G(P) \le H$. Prove that $[G : H] \equiv 1 \pmod p$.
 
 <details>
@@ -860,7 +862,7 @@ By [[grp.cosets.index-multiplicative]], $[G : N] = [G : H] \cdot [H : N]$. Readi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $T$ be a $p$-subgroup of a finite group $G$. Prove that the number of Sylow $p$-subgroups of $G$ that contain $T$ is congruent to $1$ modulo $p$.
 
 <details>
@@ -878,7 +880,7 @@ In particular the number is not $0$, which is (F1) again. For $T = \lbrace e \rb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $N$ be a normal subgroup of a finite group $G$ whose index $[G : N]$ is not divisible by $p$. Prove that every Sylow $p$-subgroup of $G$ is contained in $N$, and that $N$ and $G$ have the same Sylow $p$-subgroups.
 
 <details>
@@ -890,7 +892,7 @@ In particular the number is not $0$, which is (F1) again. For $T = \lbrace e \rb
 
 *$\operatorname{Syl}_p(N) \subseteq \operatorname{Syl}_p(G)$.* Let $Q$ be a Sylow $p$-subgroup of $N$. By (F1), $Q \le P$ for some Sylow $p$-subgroup $P$ of $G$. By the first part $P \le N$, so $P$ is a $p$-subgroup of $N$ containing $Q$, and $P = Q$. $\blacksquare$
 
-*A second solution, by orders and conjugacy.* $|N| = |G|/[G:N]$ is divisible by $p^n$, the full power of $p$ in $|G|$. So a Sylow $p$-subgroup $Q$ of $N$ has order $p^n$ ([[grp.sylow.maximal-has-full-order]] in $N$) and is a Sylow $p$-subgroup of $G$ by (F3). Any Sylow $p$-subgroup of $G$ is $gQg^{-1}$ for some $g$ ([[grp.sylow.conjugacy]]), and $gQg^{-1} \le gNg^{-1} = N$.
+*A second solution, by orders and conjugacy.* $|N| = |G|/[G:N]$ is divisible by $p^n$, the full power of $p$ in $|G|$. So a Sylow $p$-subgroup $Q$ of $N$ has order $p^n$ ([[grp.sylow.maximal-has-full-order]] in $N$) and is a Sylow $p$-subgroup of $G$ by (F3). Any Sylow $p$-subgroup of $G$ is $gQg^{-1}$ for some $g$ ([[grp.sylow.conjugacy]]), and $gQg^{-1} \le gNg^{-1} = N$. Such a subgroup $gQg^{-1}$ has order $p^n$, the full power of $p$ in $|N|$, so it is a Sylow $p$-subgroup of $N$ by (F3) applied in $N$. So every Sylow $p$-subgroup of $G$ lies in $N$ and is one of $N$, and every Sylow $p$-subgroup of $N$ is one of $G$: $\operatorname{Syl}_p(N) = \operatorname{Syl}_p(G)$.
 
 **Techniques.** [[tech.slide-across-the-diamond]], [[tech.squeeze-by-coprime-divisibility]].
 
@@ -898,7 +900,7 @@ In particular the number is not $0$, which is (F1) again. For $T = \lbrace e \rb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let a finite group $G$ act transitively on a set $X$, and let $P$ be a Sylow $p$-subgroup of $G$.
 
 (a) Suppose $|X| = p^k$ for some $k \ge 0$. Prove that $P$ acts transitively on $X$.
@@ -923,7 +925,7 @@ The orbit $P \cdot x$ is a subset of $X$ with at least $|X|$ elements, so $P \cd
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $H$ be a $p$-subgroup of a finite group $G$ of order $p^n m$, $p \nmid m$. Here $H$ is any $p$-subgroup, not necessarily a Sylow $p$-subgroup.
 
 (a) Prove that $[N_G(H) : H] \equiv [G : H] \pmod p$.
@@ -956,7 +958,7 @@ The first step is the criterion for equality of cosets; the third holds because 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $P$ be a Sylow $p$-subgroup of a finite group $G$.
 
 (a) Let $x$ and $y$ be elements of $G$, each of which commutes with every element of $P$. Prove that if $y = gxg^{-1}$ for some $g \in G$, then $y = uxu^{-1}$ for some $u \in N_G(P)$.
@@ -988,7 +990,7 @@ since $c$ commutes with $y$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.16 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.16 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 16.** (a) Let $S$ be a Sylow $p$-subgroup of a finite group $G$, and suppose that $n_p \not\equiv 1 \pmod{p^2}$. Prove that there is a Sylow $p$-subgroup $R \ne S$ such that $D = S \cap R$ has index $p$ in $S$ and in $R$, that $D$ is normal in both, and that $N_G(D)$ contains both $S$ and $R$.
 
 (b) Let $G$ be a group of order $36$ with exactly four Sylow $3$-subgroups. Prove that $G$ has a normal subgroup of order $3$.
@@ -996,7 +998,7 @@ since $c$ commutes with $y$.
 <details>
 <summary>Solution</summary>
 
-(a) If $[S : S \cap R] \ge p^2$ held for every Sylow $p$-subgroup $R \ne S$, then part 2 of [[grp.sylow.counting-mod-higher-power]] with $e = 2$ would give $n_p \equiv 1 \pmod{p^2}$. So there is a Sylow $p$-subgroup $R \ne S$ with $[S : S \cap R] < p^2$. This index is a power of $p$, and it is not $1$, since $S \cap R = S$ would give $S \le R$ and $S = R$. So $[S : D] = p$ for $D = S \cap R$. Since $|R| = |S|$ ([[grp.sylow.maximal-has-full-order]]), also $[R : D] = p$.
+(a) If $[S : S \cap R] \ge p^2$ held for every Sylow $p$-subgroup $R \ne S$, then part 2 of [[grp.sylow.counting-mod-higher-power]] with $j = 2$ would give $n_p \equiv 1 \pmod{p^2}$. So there is a Sylow $p$-subgroup $R \ne S$ with $[S : S \cap R] < p^2$. This index is a power of $p$, and it is not $1$, since $S \cap R = S$ would give $S \le R$ and $S = R$. So $[S : D] = p$ for $D = S \cap R$. Since $|R| = |S|$ ([[grp.sylow.maximal-has-full-order]]), also $[R : D] = p$.
 
 $D$ is a subgroup of index $p$ in the group $S$, whose order is a power of $p$; so $p$ is the smallest prime dividing $|S|$, and a subgroup whose index is the smallest prime dividing the order is normal ([[grp.actions.smallest-prime-index]]). So $D$ is normal in $S$, and for the same reason in $R$. That says $S \le N_G(D)$ and $R \le N_G(D)$.
 
@@ -1010,7 +1012,7 @@ Such groups exist: $C_3 \times A_4$ has order $36$ and four Sylow $3$-subgroups,
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.17 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.17 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 17.** Let $G$ be the group of all permutations of the points $1, \dots, 6$ that carry the set of the points $1, 2, 3$ to itself; it is a copy of $S_3 \times S_3$, of order $36$. Let $S = \lbrace e, (1\,2), (4\,5), (1\,2)(4\,5) \rbrace$.
 
 (a) Find $n_2(G)$ and describe the Sylow $2$-subgroups.
@@ -1020,7 +1022,7 @@ Such groups exist: $C_3 \times A_4$ has order $36$ and four Sylow $3$-subgroups,
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $n_2 = 9$: the subgroups $S_{a,b} = \lbrace e, a, b, ab \rbrace$, with $a$ a transposition of two of the points $1, 2, 3$ and $b$ a transposition of two of the points $4, 5, 6$. (b) $1, 2, 2, 4$. (c) Yes, $9 \equiv 1 \pmod 4$; no, the theorem does not predict it, because its hypothesis fails for $e = 2$.
+**Answer.** (a) $n_2 = 9$: the subgroups $S_{a,b} = \lbrace e, a, b, ab \rbrace$, with $a$ a transposition of two of the points $1, 2, 3$ and $b$ a transposition of two of the points $4, 5, 6$. (b) $1, 2, 2, 4$. (c) Yes, $9 \equiv 1 \pmod 4$; no, the theorem does not predict it, because its hypothesis fails for $j = 2$.
 
 (a) $36 = 2^2 \cdot 9$, so the Sylow $2$-subgroups are the subgroups of order $4$. For $a$ and $b$ as in the answer, $a$ and $b$ are disjoint, so they commute, and $S_{a,b}$ is a subgroup of order $4$. There are $3 \cdot 3 = 9$ choices, giving nine different subgroups, since $S_{a,b}$ contains exactly one transposition of each kind. By [[grp.sylow.counting]], $n_2$ divides $9$, so $n_2 \le 9$. Hence $n_2 = 9$ and these are all. $S = S_{(1\,2),(4\,5)}$.
 
@@ -1033,7 +1035,7 @@ Such groups exist: $C_3 \times A_4$ has order $36$ and four Sylow $3$-subgroups,
 
 So $9 = 1 + 2 + 2 + 4$.
 
-(c) $9 = 2 \cdot 4 + 1$. The hypothesis of part 2 of the theorem with $e = 2$ would need $[S : S \cap R] \ge 4$ for all $R \ne S$, and four of the eight have index $2$. The congruence holds because the two orbits of size $2$ add up to a multiple of $4$.
+(c) $9 = 2 \cdot 4 + 1$. The hypothesis of part 2 of the theorem with $j = 2$ would need $[S : S \cap R] \ge 4$ for all $R \ne S$, and four of the eight have index $2$. The congruence holds because the two orbits of size $2$ add up to a multiple of $4$.
 
 **Techniques.** [[tech.restrict-the-action-to-a-subgroup]].
 
@@ -1041,7 +1043,7 @@ So $9 = 1 + 2 + 2 + 4$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.18 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.18 form=explore marking=judged level=3 check=attacked -->
 **Exercise 18.** Which numbers occur as the number of Sylow $p$-subgroups of some finite group? The counting theorem says such a number is $1$ modulo $p$.
 
 (a) Find $n_2(D_k)$ for $k$ odd. What does this say for $p = 2$?
@@ -1090,7 +1092,7 @@ For $25$: let $M$ be the linear map of the plane over the field with $5$ element
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.19 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.conjugacy-and-counting.19 form=prove marking=judged level=4 check=attacked -->
 **Exercise 19.** Let $G$ be a group, possibly infinite, and $p$ a prime. Call a subgroup of $G$ a *$p$-subgroup* if each of its elements has order a power of $p$, and a *maximal $p$-subgroup* if it is a $p$-subgroup contained in no larger $p$-subgroup of $G$. Let $S$ be a maximal $p$-subgroup of $G$ that has only finitely many conjugates. Prove:
 
 (a) the number of conjugates of $S$ is congruent to $1$ modulo $p$;
@@ -1136,7 +1138,7 @@ The finiteness of $G$ was used in the lesson's Proof A only to make $\Omega$ fin
 
 **[[tech.act-by-conjugation-on-subgroups]]: let the group permute a family of its subgroups by conjugation.** The stabiliser of a subgroup is its normaliser, so the number of conjugates is the index of the normaliser. Used here in Proof A of the conjugacy theorem (the family is the set of conjugates of $S$), in Proof A of the counting theorem (the family is $\operatorname{Syl}_p(G)$, and $n_p = [G:N_G(S)]$) and in the index factorisation. Where else: the action on Sylow subgroups gives a homomorphism to a symmetric group in [[grp.sylow.no-simple-below-60]] and [[grp.sylow.simple-of-order-60]]; the count of conjugates of an arbitrary subgroup is in the lesson [[lesson.grp.actions.orbit-stabiliser]].
 
-**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act, and see how an orbit breaks up.** The stabiliser of a point in the subgroup $T$ is $T$ intersected with the full stabiliser. Used here whenever one $p$-subgroup acts on a set that $G$ permutes transitively: steps 1 to 5 of Proof A of the conjugacy theorem, part 2 of the counting theorem, the congruence modulo $p^e$ (where every orbit of $S$ is computed), and Exercises 2, 6, 11, 13 and 17. Where else: [[grp.permutations.class-splitting-in-an]], where a conjugacy class of $S_n$ breaks up under $A_n$; [[grp.sylow.frattini-argument]].
+**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act, and see how an orbit breaks up.** The stabiliser of a point in the subgroup $T$ is $T$ intersected with the full stabiliser. Used here whenever one $p$-subgroup acts on a set that $G$ permutes transitively: steps 1 to 5 of Proof A of the conjugacy theorem, part 2 of the counting theorem, the congruence modulo $p^j$ (where every orbit of $S$ is computed), and Exercises 2, 6, 11, 13 and 17. Where else: [[grp.permutations.class-splitting-in-an]], where a conjugacy class of $S_n$ breaks up under $A_n$; [[grp.sylow.frattini-argument]].
 
 **[[tech.count-fixed-points-mod-p]]: for a $p$-group acting on a finite set, the number of fixed points is the size of the set modulo $p$.** Used here in both proofs of conjugacy, both proofs of the congruence $n_p \equiv 1$, Proof B of containment, and Exercises 6, 11, 13, 14 and 19. Where else: [[grp.actions.cauchy]]; [[grp.pgroups.centre-nontrivial]]; [[grp.pgroups.normal-meets-centre]].
 
@@ -1176,7 +1178,7 @@ Exercises 7, 10 and 15 use no technique from the registry; each says in its solu
 
 ## Connections
 
-- **What the results use.** The lemma uses Cauchy's theorem ([[grp.actions.cauchy]]), the product formula ([[grp.cosets.product-formula]]) and the correspondence theorem ([[grp.homs.correspondence]]). Everything after it uses the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) and the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]). The existence theorem [[grp.sylow.existence]] of the previous lesson is used only in Proof B of conjugacy and Proof B of the full order; the route lemma, Proof A of conjugacy, counting, index factorisation is independent of it and proves it again.
+- **What the results use.** The lemma uses Cauchy's theorem ([[grp.actions.cauchy]]), the product formula ([[grp.cosets.product-formula]]) and the correspondence theorem ([[grp.homs.correspondence]]). Everything after it uses the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) and the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]). The existence theorem [[grp.sylow.existence]] of the previous lesson is used only in Proof B of conjugacy and Proof B of the full order; the route lemma, step 4 of Proof A of conjugacy, index factorisation is independent of it and proves it again. The counting theorem is not on that route.
 - **The two formulations of the definition.** [[grp.sylow.maximal-has-full-order]] together with (F3) shows that "maximal $p$-subgroup" and "subgroup of order $p^n$" are the same notion in a finite group. From here on the cluster uses whichever is convenient.
 - **Containment and conjugacy.** [[grp.sylow.containment]] generalises [[grp.sylow.conjugacy]]: conjugacy is containment for a $p$-subgroup that is itself maximal.
 - **Same idea in two packagings.** Proof B of conjugacy and the descent of a Sylow subgroup to a subgroup, in the previous lesson, are one argument: a subgroup acting on the cosets of a subgroup of order $p^n$ has an orbit of size prime to $p$. For a $p$-subgroup that orbit is a point.
@@ -1188,9 +1190,26 @@ Exercises 7, 10 and 15 use no technique from the registry; each says in its solu
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked. No unit is marked `attacked`, no objection has been raised, and none is open. Every proof and every solution is so far checked only by its writer.
+**Attack, round 1 (5 December 2026).** One attacking agent, given only the lesson file, read the whole lesson: the front matter, the facts (F1) to (F3), every unit from the pair to the last exercise, the techniques section, the connections and this record. It re-derived every proof and solution by hand, retraced each *Uses* line and the order of proof, and found no circular proof: the lemma uses no Sylow theorem, Proof A of conjugacy uses the lemma, (F2) and the fixed-point congruence, and Proof A of the full order uses step 4 of that proof, part 3 of the lemma, the orbit–stabiliser theorem and the multiplicativity of the index, so the fourth proof of existence is not circular. It recomputed every concrete claim by brute force in its own Python, finding Sylow subgroups as maximal $p$-subgroups without using their orders, and everything it recomputed agreed with the lesson. It also computed $D_{36}$, of order $72$. Counts: error 1, gap 2, unclear 5, nit 4; 12 objections in all. The writer checked each again before answering it.
 
-**Script.** `checks/conjugacy_and_counting.py` finds Sylow subgroups by formulation (A), as the maximal $p$-subgroups among those generated by at most two elements, without using their order. Each time it does so, it asserts for that group and prime: every maximal $p$-subgroup found has order $p^n$; they form one conjugacy class; $n_p = [G : N_G(S)]$; $n_p \equiv 1 \pmod p$; $n_p$ divides $m$; $p \nmid [N_G(S) : S]$; and every $p$-element of $N_G(S)$ lies in $S$. This is done for $S_3$, $A_4$, $S_4$, $A_5$, $A_6$, $D_4$, $D_6$, $D_{10}$, the dihedral groups $D_k$ for the $k$ used, the group of order $20$ of maps modulo $5$, $C_{20}$, the four groups of order $30$, $S_3 \times C_3$, $S_3 \times S_3$, $C_3 \times A_4$, and the groups of maps modulo $7$, $13$ and $19$.
+1. *Error: the bookkeeping of where the existence theorem is used* (front matter, the introduction to the Proofs, the proof of the collected statement). Accepted. The proof of the collected statement cited [[grp.sylow.existence]] and listed it in its *Uses*, against the front matter's "only two"; and most proofs did not say whether they use it, against the introduction. Fixed: part 1 of the collected statement now takes a Sylow subgroup from (F1) and its order from Proof A of the full order, which is the fourth proof of existence, and its *Uses* no longer lists the existence theorem; the introduction now says that only Proof B of conjugacy and Proof B of the full order use it, and that each says so. The front matter is then true as it stands.
+2. *Gap: the converse of part 2 for every exponent* ([[grp.sylow.counting-mod-higher-power]], [[grp.sylow.false-converse-of-higher-power-congruence]]). Accepted. The witnesses covered only the exponent $2$. Fixed: the false statement now proves, for every $j \ge 2$, that $D_k$ with $k = 2^{j-1}(2^j + 1)$ has $n_2 = 2^j + 1 \equiv 1 \pmod{2^j}$ while any two Sylow $2$-subgroups meet with index $2$. The script asserts the arithmetic for $j \le 30$ and the groups for $j = 2, 3, 4$ ($D_{10}$, $D_{36}$, $D_{136}$). The claim for every $j$ rests on the proof in the unit.
+3. *Gap: Exercise 12, second solution.* Accepted. It did not say why a Sylow $p$-subgroup of $G$ is one of $N$. Fixed: one sentence added, by (F3) in $N$.
+4. *Unclear: a forward reference in the order of proof* (introduction to the Proofs, Proof A of counting, Connections). Accepted. Part 3 of the counting theorem uses the full order, which is proved after it. Fixed: the introduction now states the order of dependence and the one forward reference; part 3 of Proof A of counting says that the full-order theorem is proved below without the counting theorem; the route to existence in Connections is now "lemma, step 4 of Proof A of conjugacy, index factorisation". The units were not moved.
+5. *Unclear: what of Proof A survives in infinite groups* (the comparison of the two proofs of the lemma; "Which generalises" in the comparison of the proofs of conjugacy). Accepted: Exercise 19 rewrites two steps, so the idea survives, not the proof. Fixed in both places, and in the same sentence of [[grp.sylow.false-conjugacy-in-infinite-groups]].
+6. *Unclear: $e$ both the identity and an exponent.* Accepted. The exponent is now $j$ throughout the theorem, its proof, the examples, Exercises 16 and 17, the comparison of the proofs of the congruence and the techniques section.
+7. *Unclear: the script's method of finding Sylow subgroups* (this record). Accepted, and fixed in the script instead of only in the text: the script now finds every $p$-subgroup by enlarging one $p$-element at a time from the trivial subgroup, and takes the maximal ones, so it checks formulation (A) in every group without any assumption on generators (see **Script** below).
+8. *Unclear: (F2) missing from two Uses lines* (the index factorisation and the fourth proof of existence). Accepted. Step 4 of Proof A of conjugacy applies the lemma to members of $\Omega$, which needs (F2). Fixed: (F2) is added to both *Uses* lines and to the paragraph "No circle".
+9. *Nit: the table of what each part rests on, and the front matter on (F1) to (F3).* Accepted. The lemma row now lists Cauchy's theorem, the product formula, Lagrange's theorem, the quotient group and the correspondence theorem; the front matter says "used in most proofs".
+10. *Nit: $n_3 = 28$ missing from the list of instances.* Accepted. The script now asserts $n_3(A_4 \times G_7) = 28$, and the list below includes it.
+11. *Nit: the witness $C_2$ of [[grp.sylow.false-normalising-p-subgroup-lies-inside]] not recorded.* Accepted. The script now asserts the witness in $C_2$ and that the trivial group has no other $p$-subgroup, as well as the witness in $V_4$.
+12. *Nit: "Proof B uses maximality once".* Accepted. Now "for part 1, Proof B uses maximality only through part 3", with a note that part 4 uses it again in both proofs.
+
+Open after round 1: none. Rejected: none. Disputed: none.
+
+**Units whose text changed after round 1:** [[grp.sylow.counting-mod-higher-power]], [[grp.sylow.sylow-theorems]] (the table), [[grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient]] (the comparing paragraph, which sits inside this unit), [[grp.sylow.conjugacy.proof-fixed-coset]] (the comparing paragraph), [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]], [[grp.sylow.counting.proof-fixed-cosets-of-the-sylow]] (the comparing paragraph: the exponent and one reference), [[grp.sylow.maximal-has-full-order.proof-index-factorisation]], [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.sylow-theorems.proof-assemble]], [[grp.sylow.counting-mod-higher-power.proof-orbits-of-one-sylow]] (exponent only), [[grp.sylow.eg-sylow-subgroups-of-s4]] (exponent only), [[grp.sylow.eg-order-twenty]] (exponent only), [[grp.sylow.eg-higher-power-congruence]] (exponent only), [[grp.sylow.false-converse-of-higher-power-congruence]], [[grp.sylow.false-conjugacy-in-infinite-groups]], [[x.grp.sylow.conjugacy-and-counting.12]], [[x.grp.sylow.conjugacy-and-counting.16]] (exponent only), [[x.grp.sylow.conjugacy-and-counting.17]] (exponent only). Outside the units, the front matter, the introduction to the Proofs, the techniques section, the connections and this record changed. The changed units have not yet been re-examined by an attacker; a second round, on these units and on the units of the error and the two gaps, is to follow. Every unit is marked `attacked` because the round 1 attacker read and examined all of them.
+
+**Script.** `checks/conjugacy_and_counting.py` finds Sylow subgroups by formulation (A), without using their order: starting from the trivial subgroup it enlarges each $p$-subgroup found by one $p$-element at a time, which reaches every $p$-subgroup, and keeps those that no single element enlarges, which are exactly the maximal $p$-subgroups. Each time it does so, it asserts for that group and prime: every maximal $p$-subgroup found has order $p^n$; they form one conjugacy class; $n_p = [G : N_G(S)]$; $n_p \equiv 1 \pmod p$; $n_p$ divides $m$; $p \nmid [N_G(S) : S]$; and every $p$-element of $N_G(S)$ lies in $S$. This is done for $S_3$, $A_4$, $S_4$, $A_5$, $A_6$, $D_4$, $D_6$, $D_{10}$, the dihedral groups $D_k$ for the $k$ used, the group of order $20$ of maps modulo $5$, $C_{20}$, the four groups of order $30$, $S_3 \times C_3$, $S_3 \times S_3$, $C_3 \times A_4$, $A_4 \times A_4$ and $A_4 \times G_7$ (for $p = 3$), the groups $D_{36}$ and $D_{136}$, and the groups of maps modulo $7$, $13$ and $19$.
 
 The units marked `script` have all their concrete claims asserted:
 
@@ -1198,9 +1217,9 @@ The units marked `script` have all their concrete claims asserted:
 - the example in $S_4$ (the three subgroups of order $8$ element by element, their intersections, the normalisers, all orbit sizes, and the table of fixed cosets);
 - the example in order $20$ (the lists of allowed values, the five Sylow $2$-subgroups of $D_{10}$ as listed and their intersections, the orbit sizes $1, 2, 2$ and $1, 4$);
 - the example on the congruence modulo $p^2$ ($A_5$, $A_6$ with its ten splittings, $S_4$);
-- six false statements: the witnesses in $V_4$ and $S_4$; in $D_4$; in $V_4$; in $D_5$ and $D_{10}$ with the bounds $10$, $30$, $20$ and $90$; the Sylow numbers of the four groups of order $30$, the arithmetic of the proof, and the claim that below order $30$ every allowed value occurs in one of the groups named; the three subgroups of order $4$ of $D_4$ and the absence of a subgroup of order $6$ in $A_4$;
+- six false statements: the witnesses in $V_4$ and $S_4$; in $D_4$; in $C_2$ and $V_4$; in $D_5$ and $D_{10}$ with the bounds $10$, $30$, $20$ and $90$, and the family $D_k$ for every $j \ge 2$ (its arithmetic for $j \le 30$ and the groups for $j = 2, 3, 4$; the general case is proved in the unit); the Sylow numbers of the four groups of order $30$, the arithmetic of the proof, and the claim that below order $30$ every allowed value occurs in one of the groups named; the three subgroups of order $4$ of $D_4$ and the absence of a subgroup of order $6$ in $A_4$;
 - Exercises 1, 2, 3, 4, 8 and 17 (every number in the answers), the witness of Exercise 15(c), and the arithmetic and the example of Exercise 16.
 
-The script also asserts **instances only**, which do not earn the mark `script`: the conjugation formulas and the parity invariant for the infinite dihedral group in a window of maps; the statements of Exercises 9, 10, 11, 12, 13, 14 and 15(a) on several small groups; and for Exercise 18 the values $n_2(D_k) = k$ for odd $k \le 15$ and $n_3 = 4, 7, 10, 13, 16, 19, 25$ in the groups named. The script asserts nothing about the value $22$ in Exercise 18: the theorem quoted there is not proved in this lesson and not checked.
+The script also asserts **instances only**, which do not earn the mark `script`: the conjugation formulas and the parity invariant for the infinite dihedral group in a window of maps; the statements of Exercises 9, 10, 11, 12, 13, 14 and 15(a) on several small groups (for Exercises 11 and 14 over every $p$-subgroup of each group); and for Exercise 18 the values $n_2(D_k) = k$ for odd $k \le 15$ and $n_3 = 4, 7, 10, 13, 16, 19, 25, 28$ in the groups named. The script asserts nothing about the value $22$ in Exercise 18: the theorem quoted there is not proved in this lesson and not checked.
 
-**Not checked by anything.** The general proofs. In particular the non-circularity of the route (the lemma, then Proof A of conjugacy, then the index factorisation, then existence) rests on reading the *Uses* lines, and an attacker should retrace it.
+**Not checked by a script.** The general proofs. The non-circularity of the route (the lemma, then step 4 of Proof A of conjugacy, then the index factorisation, then existence) rests on reading the *Uses* lines; the round 1 attacker retraced it and found no circle.

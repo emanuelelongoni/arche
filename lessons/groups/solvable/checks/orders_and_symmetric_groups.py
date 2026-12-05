@@ -393,6 +393,12 @@ sizes = sorted(len(c) for c in A5.classes())
 assert sizes == [1, 12, 12, 15, 20]
 assert not any(is_prime_power(s) for s in sizes)
 assert A5.centre() == frozenset([E5])
+assert len(factorint(60)) == 3 and sum(factorint(60).values()) == 4
+# counted with multiplicity, at most three prime factors means 1, p, p^2, p^3, pq, p^2q or pqr
+for m in range(1, 2000):
+    f = factorint(m)
+    if sum(f.values()) <= 3:
+        assert sorted(f.values()) in ([], [1], [2], [3], [1, 1], [1, 2], [1, 1, 1])
 done(u)
 
 u = "grp.solvable.false-three-cycle-argument-with-four-points"
@@ -558,6 +564,16 @@ assert all(SL25.solvable(H) for H in subsSL if len(H) < 120)
 normals = [H for H in subsSL if SL25.is_normal(H)]
 assert sorted(len(H) for H in normals) == [1, 2, 120]
 assert sum(1 for x in SL25.G if SL25.order(x) == 2) == 1          # only -I
+done(u)
+
+# Proof C for S_n, "Comparing the three proofs": SL_n(F) is perfect apart from SL_2(F_2) and SL_2(F_3)
+u = "grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients"
+for q, dorder in [(2, 3), (3, 8), (5, 120), (7, 336)]:
+    SL = mat_group(2, q, lambda m, q=q: det2(m, q) == 1)
+    assert len(SL.G) == q * (q * q - 1)
+    D = SL.derived(SL.G)
+    assert len(D) == dorder
+    assert (((1, 1), (0, 1)) in D) == (q >= 5)                  # the transvection is a product of commutators only for q >= 5
 done(u)
 
 u = "x.grp.solvable.orders-and-symmetric-groups.15"

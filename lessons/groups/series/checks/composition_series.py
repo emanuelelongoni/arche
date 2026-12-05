@@ -304,12 +304,19 @@ assert all(s[1] == A4 and s[2] == V4 and factor_orders(s) == [2, 3, 2, 2] for s 
 for s in comp_series(S4):
     K = s[3]
     assert len(K) == 2 and not is_normal(K, S4) and is_subnormal(K, S4)
+# V_4 has three subgroups of order 2, each normal in V_4 of index 2; <(1 2)(3 4)> is one of the terms K
+order2_v4 = {closure([g], 4) for g in V4 if g != ident(4)}
+assert len(order2_v4) == 3 and all(is_normal(K, V4) and len(V4) // len(K) == 2 for K in order2_v4)
+assert {s[3] for s in comp_series(S4)} == order2_v4 and closure([cyc(4, [0, 1], [2, 3])], 4) in order2_v4
+# S_4 is not simple (V_4 is normal), so 1 is not a maximal normal subgroup; S_4/V_4 has order 6
+assert is_normal(V4, S4) and not is_simple(S4) and len(S4) // len(V4) == 6
 done("grp.series.eg-s3-a4-s4")
 
 # --- grp.series.eg-s5 --------------------------------------------------------------
 assert sorted(len(N) for N in normal_subgroups(S5)) == [1, 60, 120]
 assert is_simple(A5)
 assert comp_series(S5) == ((S5, A5, frozenset([ident(5)])),)
+assert not is_simple(S5) and omega(120) == 5 and 120 == 2 ** 3 * 3 * 5
 done("grp.series.eg-s5")
 
 # --- grp.series.false-unrefinable-series-is-a-composition-series --------------------
@@ -437,6 +444,9 @@ assert is_abelian(C12) and not is_abelian(A4) and not is_abelian(D6)
 assert has_order(D6, 6) and not has_order(A4, 6)
 assert len(centre(S5)) == 1 and len(centre(A5xC2_)) == 2
 assert 2 * 3 * 3 == 18 != 24
+# Where else: the five groups of order 12 (C_12, C_2 x C_6, A_4, D_6, Dic_3) all have composition factors 2, 2, 3
+for G in (C12, direct(C2, cyclic(6)), A4, D6, DIC3):
+    assert len(G) == 12 and all(sorted(factor_orders(x)) == [2, 2, 3] for x in comp_series(G))
 done("x.grp.series.composition-series.04")
 
 # --- x.grp.series.composition-series.05 ----------------------------------------------
@@ -452,7 +462,7 @@ assert len(comp_series(C6)) == 2
 assert len(comp_series(S3)) == 1
 # groups of order < 6 are 1, C_2, C_3, C_4, V_4, C_5 (grp.classification.order-up-to-7); only V_4 is not cyclic
 assert len(comp_series(V4)) == 3
-done("x.grp.series.composition-series.07")
+done("x.grp.series.composition-series.07 (parts a and b only; part c is about infinite groups)")
 
 # --- x.grp.series.composition-series.08 (the instances n = 5) --------------------------
 assert len(comp_series(S5)) == 1 and is_simple(A5) and len(comp_series(A5)) == 1

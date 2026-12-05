@@ -582,10 +582,16 @@ assert [pow(2, k, 13) for k in range(1, 13)] == [2, 4, 8, 3, 6, 12, 11, 9, 5, 10
 assert pow(2, 9, 13) == 5 and sorted(x for x in U13.elems if pow(x, 3, 13) == 5) == [7, 8, 11]
 assert [pow(2, k, 13) for k in (3, 7, 11)] == [8, 11, 7] and 8 ** 3 == 512 == 39 * 13 + 5
 assert not any(pow(x, 3, 13) == 2 for x in U13.elems)
+# (b) the list: x = 2^s has x^3 = 5 = 2^9 iff 3s = 9 mod 12 iff s = 3 mod 4
+assert [s for s in range(12) if (3 * s - 9) % 12 == 0] == [s for s in range(12) if s % 4 == 3] == [3, 7, 11]
+assert all(pow(2, 3 * s, 13) == pow(pow(2, s, 13), 3, 13) for s in range(12))
 cube_killed = [c for c in charsU13 if all((3 * v) % 1 == 0 for v in c)]
 assert len(cube_killed) == 3
 assert root_sum_is([val(U13, c, 5) for c in cube_killed], 3)
 assert root_sum_is([val(U13, c, 2) for c in cube_killed], 0)
+# (b) the sum for a = 2^t is 3 if 3 divides t and 0 otherwise
+for t in range(12):
+    assert root_sum_is([val(U13, c, pow(2, t, 13)) for c in cube_killed], 3 if t % 3 == 0 else 0)
 # (a) on instances
 for G in (C2C4, C4C6, U13):
     cs = characters(G)

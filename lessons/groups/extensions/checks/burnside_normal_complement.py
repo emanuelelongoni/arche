@@ -439,6 +439,24 @@ done("grp.extensions.burnside-fusion (instances: %d groups and primes)" % fused)
 done("grp.extensions.focal-subgroup (instances)")
 done("grp.extensions.burnside-normal-complement (instances: %d groups and primes)" % burn)
 
+# the two substitutes for the hypothesis: S4 at 2 has N = P but P not central; C6 at 2 has N = C but N != P
+D8 = S4.closure([P("(1 2 3 4)", 4), P("(2 4)", 4)])
+assert S4.normaliser(D8) == D8 and not central_in_normaliser(S4, D8)
+C6 = semidirect_cyclic(3, 2, 1)
+S2 = sylow(C6, 2)
+assert len(C6) == 6 and C6.normaliser(S2) == C6.centraliser(S2) == frozenset(C6.elements) != S2
+done("grp.extensions.burnside-normal-complement (the two substitutes)")
+
+# comparing the proofs: V is the power map on P, not on G (S3, p = 2, P = <(1 2)>, n = 3)
+u = "grp.extensions.burnside-normal-complement.proof-focal-subgroup-is-trivial"
+P2 = frozenset([P("", 3), P("(1 2)", 3)])
+for T in (left_transversal(S3, P2), [P("", 3), P("(1 3)", 3), P("(2 3)", 3)]):
+    assert len(T) == 3
+    assert transfer_abelian(S3, P2, T, P("(1 3)", 3)) == P("(1 2)", 3)
+    assert all(transfer_abelian(S3, P2, T, x) == S3.power(x, 3) for x in P2)
+assert S3.power(P("(1 3)", 3), 3) == P("(1 3)", 3) and P("(1 3)", 3) not in P2
+done(u + " (comparison paragraph)")
+
 # smallest prime and cyclic Sylow: instances
 for name, G in test_groups + [("C3 x| C8", semidirect_cyclic(3, 8, 2))]:
     p = primes(len(G))[0]
@@ -461,6 +479,7 @@ for G in (S3, DIC3, F20, semidirect_cyclic(3, 8, 2), semidirect_cyclic(7, 4, 6))
     cyc = cycles(list(lam))
     assert all(len(c) == len(S) for c in cyc) and len(cyc) == len(G) // len(S)
     assert len(cyc) % 2 == 1 and sign(lam) == -1
+    assert G.normaliser(S) == G.centraliser(S)      # the first conclusion, N_G(P) = C_G(P)
 done(u)
 
 
@@ -543,8 +562,8 @@ u = "grp.extensions.false-smallest-prime-abelian-sylow"
 assert A4.is_abelian(V4) and primes(12)[0] == 2
 assert len(sylows(A4, 3)) == 4
 assert not any(len(K) == 3 and A4.is_normal(K) for K in A4.subgroups())
-# least order: p = 2 needs 4m, m odd > 1; p odd needs p^2 q with q > p
-assert min(4 * m for m in range(3, 50, 2)) == 12 and 9 * 5 > 12
+# least order: p = 2 needs 2^a m with a >= 2, m odd > 1; p odd needs p^2 q with q > p
+assert min(2 ** a * m for a in range(2, 8) for m in range(3, 50, 2)) == 12 and 9 * 5 > 12
 done(u)
 
 u = "grp.extensions.false-self-normalising-sylow-suffices"

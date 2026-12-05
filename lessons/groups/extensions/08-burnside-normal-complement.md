@@ -9,7 +9,7 @@ assumes:
   - id: grp.extensions.transfer-cycle-formula
     reason: The proof of the focal subgroup theorem, Proof A of Burnside's theorem, the example on A_4 and the solution of Exercise 7 evaluate the transfer on an element of P one cycle at a time.
   - id: grp.extensions.transfer-into-central-subgroup
-    reason: The solution of Exercise 11 uses V(z) = z^n for z in Z(G) cap P; the false statement on a subgroup that is not Sylow uses that the transfer into a central subgroup is the n-th power map.
+    reason: The solution of Exercise 11 uses part 1, V(z) = z^n P' for z in Z(G) cap P; the false statement on a subgroup that is not Sylow uses that the transfer into a central subgroup is the n-th power map.
   - id: grp.sylow.sylow-theorems
     reason: The proof of the fusion lemma uses that the subgroups of order p^a, the full power of p in the order, are exactly the Sylow p-subgroups; the definition's proposition uses that a Sylow p-subgroup has that order.
   - id: grp.sylow.conjugacy
@@ -43,11 +43,11 @@ assumes:
   - id: grp.solvable.derived-subgroup
     reason: The focal subgroup theorem and Proof B of Burnside's theorem compare P with G' and P'.
   - id: grp.cosets.lagrange
-    reason: The proposition in the definition and several solutions bound the order of an element or a subgroup by Lagrange's theorem.
+    reason: The proposition in the definition, part 3 of the focal subgroup theorem, the proof of the order restriction and several solutions bound the order of an element or a subgroup by Lagrange's theorem.
   - id: grp.cosets.product-formula
     reason: The proposition in the definition shows KP = G by counting |KP|.
   - id: grp.cosets.index-multiplicative
-    reason: Proof A of the theorem on cyclic Sylow subgroups uses that [N:C] divides [N:P], which divides [G:P].
+    reason: Proof A of the theorem on cyclic Sylow subgroups and the proof of the order restriction use that [N:C] divides [N:P], which divides [G:P]; part 4 of the focal subgroup theorem bounds the index of a subgroup containing P.
   - id: grp.cosets.centraliser
     reason: The proof of the fusion lemma works inside a centraliser C_G(y).
   - id: grp.cosets.normaliser
@@ -70,7 +70,7 @@ assumes:
     reason: The comparison of the two proofs on cyclic Sylow subgroups uses that the abelianisation of S_N has order 2.
   - id: grp.homs.correspondence
     reason: The solution of Exercise 13 lifts a subgroup of index 2 from G/K to G.
-techniques: [tech.use-the-transfer, tech.frattini-argument, tech.act-on-normal-subgroup-by-automorphisms, tech.use-the-smallest-prime-divisor, tech.follow-a-sylow-into-subgroup-or-quotient, tech.act-on-itself-by-translation, tech.track-a-parity-invariant, tech.induct-on-the-order, tech.bezout-on-exponents, tech.show-normal-as-a-kernel, tech.recognise-a-product-from-inside, tech.narrow-the-sylow-count, tech.search-the-small-groups-first, tech.ask-for-the-converse, tech.trap-a-commutator-in-two-normal-subgroups, tech.squeeze-by-coprime-divisibility, tech.write-generators-as-commutators, tech.argue-one-prime-at-a-time]
+techniques: [tech.use-the-transfer, tech.frattini-argument, tech.control-fusion-in-the-normaliser, tech.act-on-normal-subgroup-by-automorphisms, tech.use-the-smallest-prime-divisor, tech.follow-a-sylow-into-subgroup-or-quotient, tech.act-on-itself-by-translation, tech.track-a-parity-invariant, tech.induct-on-the-order, tech.bezout-on-exponents, tech.show-normal-as-a-kernel, tech.recognise-a-product-from-inside, tech.narrow-the-sylow-count, tech.search-the-small-groups-first, tech.ask-for-the-converse, tech.trap-a-commutator-in-two-normal-subgroups, tech.squeeze-by-coprime-divisibility, tech.write-generators-as-commutators, tech.argue-one-prime-at-a-time]
 connections:
   - from: grp.extensions.burnside-normal-complement
     rel: uses
@@ -87,7 +87,7 @@ connections:
   - from: grp.extensions.burnside-normal-complement
     rel: same-idea-as
     to: grp.extensions.central-coprime-is-direct
-    reason: In both a subgroup of order prime to its index is shown to be a direct or semidirect factor by a transfer that is a power map with exponent prime to its order; Burnside's theorem needs centrality only in the normaliser, at the price of a fusion argument.
+    reason: In both a subgroup of order prime to its index is shown to be a direct or semidirect factor by a transfer that restricts to a power map on that subgroup, with exponent prime to its order; Burnside's theorem needs centrality only in the normaliser, at the price of a fusion argument.
   - from: grp.extensions.burnside-fusion
     rel: same-idea-as
     to: grp.sylow.frattini-argument
@@ -107,10 +107,10 @@ connections:
   - from: grp.extensions.burnside-normal-complement
     rel: contrasts-with
     to: grp.extensions.schur-zassenhaus-abelian-kernel
-    reason: Schur-Zassenhaus finds a complement to a normal subgroup of coprime index; Burnside's theorem finds a normal complement to a Sylow subgroup, which need not be normal itself.
+    reason: Schur-Zassenhaus, here for an abelian kernel, finds a complement to a normal subgroup of coprime index; Burnside's theorem finds a normal complement to a Sylow subgroup, which need not be normal itself.
 checks:
   scripts: [checks/burnside_normal_complement.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 7, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # Burnside's normal p-complement theorem
@@ -121,7 +121,7 @@ The question of the lesson: when is a Sylow $p$-subgroup $P$ the quotient of $G$
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.extensions.pair-s3-at-2-and-a4-at-3 check=script -->
+<!-- unit: kind=pair id=grp.extensions.pair-s3-at-2-and-a4-at-3 check=attacked,script -->
 **Two Sylow subgroups that nothing moves.**
 
 *Case 1: $S_3$ at $p = 2$.* The Sylow $2$-subgroups of $S_3$ are the three subgroups $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$ of order $2$. They are conjugate, so the normaliser of $P = \langle (1\,2) \rangle$ has index $3$ and is $P$ itself. The elements of odd order are $e$, $(1\,2\,3)$ and $(1\,3\,2)$; they form the subgroup $A_3$, which is normal, of order $3$ and index $2$. So $S_3 = A_3 \rtimes P$ with $A_3$ normal.
@@ -145,7 +145,7 @@ Burnside's theorem says that the first situation always produces the second: if 
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.extensions.normal-p-complement check=none -->
+<!-- unit: kind=definition id=grp.extensions.normal-p-complement check=attacked -->
 **Definition and proposition (normal $p$-complement).** Let $G$ be a finite group of order $p^a m$ with $p \nmid m$. A *normal $p$-complement* of $G$ is a normal subgroup $K$ of $G$ such that $p$ does not divide $|K|$ and $G/K$ is a $p$-group; equivalently, by Lagrange's theorem, a normal subgroup of order $m$.
 
 Let $K$ be a normal $p$-complement and $P$ any Sylow $p$-subgroup of $G$. Then:
@@ -156,12 +156,12 @@ Let $K$ be a normal $p$-complement and $P$ any Sylow $p$-subgroup of $G$. Then:
 
 So "$G$ has a normal $p$-complement" is the same as "the $p'$-elements of $G$ form a subgroup of order $m$": a property of $G$ and $p$, with no choice involved.
 
-<!-- unit: kind=theorem id=grp.extensions.burnside-fusion check=none -->
+<!-- unit: kind=theorem id=grp.extensions.burnside-fusion check=attacked -->
 **Theorem (Burnside's fusion lemma).** Let $P$ be an abelian Sylow $p$-subgroup of $G$. If $x, y \in P$ and $y = g x g^{-1}$ for some $g \in G$, then $y = u x u^{-1}$ for some $u \in N_G(P)$.
 
 In words: two elements of an abelian Sylow subgroup that are conjugate in $G$ are already conjugate in the normaliser. The hypothesis that $P$ is abelian cannot be dropped (Exercise 10 finds the smallest witness), and the normaliser cannot be replaced by the centraliser ([[grp.extensions.false-fusion-in-the-centraliser]]).
 
-<!-- unit: kind=theorem id=grp.extensions.focal-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.extensions.focal-subgroup check=attacked -->
 **Definition and theorem (the focal subgroup).** Let $P$ be a Sylow $p$-subgroup of $G$, with $n = [G:P]$. The *focal subgroup* of $P$ in $G$ is
 
 $$\mathrm{Foc}_G(P) = \big\langle\, x^{-1} y \;:\; x, y \in P \text{ and } y = g x g^{-1} \text{ for some } g \in G \,\big\rangle .$$
@@ -175,29 +175,29 @@ Let $V \colon G \to P/P'$ be the transfer. Then:
 
 Nothing is assumed about $P$ beyond being a Sylow subgroup. Part 3 says that how much of $P$ survives in the abelianisation of $G$ is decided by which elements of $P$ are conjugate to which, that is, by the *fusion* of $P$ in $G$.
 
-<!-- unit: kind=theorem id=grp.extensions.burnside-normal-complement check=none -->
-**Theorem (Burnside's normal $p$-complement theorem).** Let $P$ be a Sylow $p$-subgroup of $G$ that lies in the centre of its normaliser: $P \le Z(N_G(P))$. Equivalently, $P$ is abelian and $N_G(P) = C_G(P)$. Then $G$ has a normal $p$-complement $K$. More precisely, with $n = [G:P]$:
+<!-- unit: kind=theorem id=grp.extensions.burnside-normal-complement check=attacked -->
+**Theorem (Burnside's normal $p$-complement theorem).** Let $P$ be a Sylow $p$-subgroup of $G$ that lies in the centre of its normaliser: $P \le Z(N_G(P))$. Equivalently, $N_G(P) = C_G(P)$, a condition that already forces $P$ to be abelian. Then $G$ has a normal $p$-complement $K$. More precisely, with $n = [G:P]$:
 
 1. the transfer $V \colon G \to P$ satisfies $V(x) = x^n$ for every $x \in P$;
 2. $V$ maps $G$ onto $P$, and $K = \ker V$.
 
-*The equivalence.* If $P \le Z(N_G(P))$, then $P$ is abelian, since $P \le N_G(P)$, and every element of $N_G(P)$ commutes with every element of $P$, so $N_G(P) \le C_G(P)$; the reverse inclusion $C_G(P) \le N_G(P)$ always holds. Conversely, if $P$ is abelian and $N_G(P) = C_G(P)$, then $P \le N_G(P)$ and every element of $N_G(P) = C_G(P)$ commutes with $P$, so $P \le Z(N_G(P))$.
+*The equivalence.* If $P \le Z(N_G(P))$, then every element of $N_G(P)$ commutes with every element of $P$, so $N_G(P) \le C_G(P)$; the reverse inclusion $C_G(P) \le N_G(P)$ always holds. Conversely, suppose $N_G(P) = C_G(P)$. Since $P \le N_G(P) = C_G(P)$, every element of $P$ commutes with every element of $P$, so $P$ is abelian; and every element of $N_G(P) = C_G(P)$ commutes with $P$, so $P \le Z(N_G(P))$. In particular "$P$ is abelian" is part of the hypothesis, not an extra condition: the single condition $N_G(P) = C_G(P)$ is the whole of it.
 
-Each hypothesis is needed: an abelian $P$ alone does not suffice ([[grp.extensions.false-abelian-sylow-suffices]]), nor does $N_G(P) = P$ alone ([[grp.extensions.false-self-normalising-sylow-suffices]]), and $P$ must be a Sylow subgroup ([[grp.extensions.false-subgroup-not-sylow]]). The converse fails for non-abelian $P$ and holds for abelian $P$ (Exercises 2 and 3).
+Neither of two tempting substitutes suffices: "$P$ is abelian" alone does not ([[grp.extensions.false-abelian-sylow-suffices]]), nor does "$N_G(P) = P$" alone ([[grp.extensions.false-self-normalising-sylow-suffices]]). The first always follows from the hypothesis but is weaker; the second is not comparable with it: in $S_4$ at $p = 2$ it holds and the hypothesis fails, and in $C_6$ at $p = 2$ the hypothesis holds while $N_G(P) = C_6 \ne P$. And $P$ must be a Sylow subgroup ([[grp.extensions.false-subgroup-not-sylow]]). The converse fails for non-abelian $P$ and holds for abelian $P$ (Exercises 2 and 3).
 
-<!-- unit: kind=theorem id=grp.extensions.cyclic-sylow-smallest-prime check=none -->
+<!-- unit: kind=theorem id=grp.extensions.cyclic-sylow-smallest-prime check=attacked -->
 **Theorem (cyclic Sylow subgroup for the smallest prime).** Let $p$ be the smallest prime dividing $|G|$, and suppose the Sylow $p$-subgroups of $G$ are cyclic. Then $N_G(P) = C_G(P)$, and $G$ has a normal $p$-complement.
 
 In particular, a finite group whose Sylow $2$-subgroups are cyclic has a normal $2$-complement: if $|G|$ is even then $2$ is the smallest prime dividing it, and if $|G|$ is odd then $G$ itself is the complement. Both hypotheses are needed: "smallest" ([[grp.extensions.false-abelian-sylow-suffices]], where $p = 3$ in $S_3$) and "cyclic" ([[grp.extensions.false-smallest-prime-abelian-sylow]]).
 
-<!-- unit: kind=theorem id=grp.extensions.simple-group-order-restriction check=none -->
+<!-- unit: kind=theorem id=grp.extensions.simple-group-order-restriction check=attacked -->
 **Theorem (a restriction on the order of a simple group).** Let $G$ be a non-abelian finite simple group and $p$ the smallest prime dividing $|G|$. Then $p^3$ divides $|G|$, or $p = 2$ and $12$ divides $|G|$. In particular $|G|$ is divisible by $12$ or by the cube of its smallest prime divisor.
 
 The Feit–Thompson theorem ([[grp.solvable.feit-thompson]]), which is not used here, says that $p = 2$ always; then the theorem reads: $8$ or $12$ divides $|G|$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.extensions.normal-p-complement.proof-orders-in-the-quotient of=grp.extensions.normal-p-complement check=none -->
+<!-- unit: kind=proof id=grp.extensions.normal-p-complement.proof-orders-in-the-quotient of=grp.extensions.normal-p-complement check=attacked -->
 **Proof of the proposition on normal $p$-complements.**
 
 *Idea.* The orders $|K| = m$ and $|P| = p^a$ are coprime, which settles the intersection and the product; and an element of order prime to $p$ has an image of order prime to $p$ in the $p$-group $G/K$, so the image is trivial.
@@ -214,7 +214,7 @@ Let $|G| = p^a m$ with $p \nmid m$, let $K$ be a normal $p$-complement and $P$ a
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.burnside-fusion.proof-two-sylows-in-a-centraliser of=grp.extensions.burnside-fusion check=none -->
+<!-- unit: kind=proof id=grp.extensions.burnside-fusion.proof-two-sylows-in-a-centraliser of=grp.extensions.burnside-fusion check=attacked -->
 **Proof of the fusion lemma: two Sylow subgroups in one centraliser.**
 
 *Idea.* Both $P$ and $gPg^{-1}$ centralise $y$, so both are Sylow subgroups of the centraliser $C_G(y)$. Conjugating one to the other inside $C_G(y)$ corrects $g$ by an element that does not move $y$.
@@ -239,7 +239,7 @@ because $c$ commutes with $y$. $\blacksquare$
 
 *Packaging.* Direct. The same argument, with "$P$ is abelian" replaced by "$x$ and $y$ commute with every element of $P$", is Exercise 15 of [[lesson.grp.sylow.conjugacy-and-counting]]; its part (c) shows the abelian hypothesis cannot simply be dropped.
 
-<!-- unit: kind=proof id=grp.extensions.focal-subgroup.proof-transfer-modulo-fusion of=grp.extensions.focal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.extensions.focal-subgroup.proof-transfer-modulo-fusion of=grp.extensions.focal-subgroup check=attacked -->
 **Proof of the focal subgroup theorem: the transfer modulo fusion.**
 
 *Idea.* The cycle formula writes $V(x)$ as a product of elements $x_j^{-1} x^{n_j} x_j$ of $P$, each conjugate in $G$ to $x^{n_j}$. Modulo the focal subgroup a conjugate counts as the element itself, so $V(x) \equiv x^{n_1 + \dots + n_r} = x^n$, and $n$ is prime to $p$.
@@ -258,15 +258,15 @@ $$y_1 \cdots y_r\, F = x^{n_1} \cdots x^{n_r}\, F = x^n F .$$
 
    Any representative of $V(x)$ is $y_1 \cdots y_r w$ with $w \in P' \le F$, so it lies in $x^n F$ as well.
 
-3. We show $F \le P \cap G' \le \lbrace x \in P : V(x) = P' \rbrace \le F$. The first inclusion is part 1. For the second: $V$ is a homomorphism into the abelian group $P/P'$, so $V([a,b]) = V(a)V(b)V(a)^{-1}V(b)^{-1}$ is trivial for all $a, b \in G$, and $G'$, generated by commutators, lies in $\ker V$. For the third: if $x \in P$ and $V(x) = P'$, then $e$ is a representative of $V(x)$, so by part 2, $e \in x^n F$, that is, $x^n \in F$. The coset $xF$ in $P/F$ then satisfies $(xF)^n = F$, so its order divides $n$; it also divides $|P/F|$, a power of $p$. As $n$ is prime to $p$, the order is $1$ and $x \in F$.
+3. We show $F \le P \cap G' \le \lbrace x \in P : V(x) = P' \rbrace \le F$. The first inclusion is part 1. For the second: $V$ is a homomorphism into the abelian group $P/P'$, so $V([a,b]) = V(a)V(b)V(a)^{-1}V(b)^{-1}$ is trivial for all $a, b \in G$, and $G'$, generated by commutators, lies in $\ker V$. For the third: if $x \in P$ and $V(x) = P'$, then $e$ is a representative of $V(x)$, so by part 2, $e \in x^n F$, that is, $x^n \in F$. The coset $xF$ in $P/F$ then satisfies $(xF)^n = F$, so its order divides $n$; it also divides $|P/F|$, a power of $p$, by Lagrange's theorem ([[grp.cosets.lagrange]]). As $n$ is prime to $p$, the order is $1$ and $x \in F$.
 
 4. By part 3, the restriction of $V$ to $P$ is a homomorphism with kernel $P \cap \ker V = F$, so $V(P) \cong P/F$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]). Let $\pi \colon V(G) \to V(G)/V(P)$ be the quotient map ($V(G)$ is abelian, so $V(P)$ is normal in it). The kernel of $\pi \circ V$ is a subgroup of $G$ containing $P$, so its index divides $[G : P] = n$ ([[grp.cosets.index-multiplicative]]); and $\pi \circ V$ is onto, so $|V(G)/V(P)|$ equals that index and is prime to $p$. But $V(G)/V(P)$ is a quotient of a subgroup of the $p$-group $P/P'$, so its order is a power of $p$. Hence $V(G) = V(P) \cong P/F$. $\blacksquare$
 
-*Uses.* [[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.index-multiplicative]].
+*Uses.* [[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]].
 
 *Packaging.* Three inclusions closed into a cycle, each direct.
 
-<!-- unit: kind=proof id=grp.extensions.burnside-normal-complement.proof-transfer-is-a-power-map-on-p of=grp.extensions.burnside-normal-complement check=none -->
+<!-- unit: kind=proof id=grp.extensions.burnside-normal-complement.proof-transfer-is-a-power-map-on-p of=grp.extensions.burnside-normal-complement check=attacked -->
 **Proof A of Burnside's theorem: on $P$ the transfer is a power map.**
 
 *Idea.* Compute $V(x)$ for $x \in P$ by the cycle formula. Each factor is an element of $P$ conjugate in $G$ to a power $x^{n_j}$; by the fusion lemma it is conjugate to $x^{n_j}$ by an element of the normaliser, and that element fixes $x^{n_j}$ because $P$ is central in the normaliser. So $V(x) = x^n$, a bijection of $P$ since $n$ is prime to $p$.
@@ -283,7 +283,7 @@ By the equivalence after the statement, $P$ is abelian, so $P' = \lbrace e \rbra
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.burnside-normal-complement.proof-focal-subgroup-is-trivial of=grp.extensions.burnside-normal-complement check=none -->
+<!-- unit: kind=proof id=grp.extensions.burnside-normal-complement.proof-focal-subgroup-is-trivial of=grp.extensions.burnside-normal-complement check=attacked -->
 **Proof B of Burnside's theorem: the focal subgroup is trivial.**
 
 *Idea.* The focal subgroup theorem holds for every Sylow subgroup and says that the transfer kills exactly the focal subgroup of $P$. The hypothesis is used once, to show that no two distinct elements of $P$ are conjugate in $G$, so that the focal subgroup is trivial.
@@ -298,9 +298,9 @@ $P$ is abelian (equivalence after the statement), so the transfer is a homomorph
 
 *Packaging.* Direct, as a corollary of a general theorem.
 
-**Comparing the two proofs.** By the standard of this library they are one idea in two arrangements: both evaluate the transfer on $P$ along cycles and move each factor back to a power of $x$ by the fusion lemma. The difference is where the hypothesis enters. Proof A uses "$P$ central in its normaliser" inside the computation, at each factor, and gets the formula $V(x) = x^n$ at once. Proof B first proves something true of *every* Sylow subgroup, that $P \cap G'$ is generated by fusion ([[grp.extensions.focal-subgroup]]), and uses the hypothesis only to see that there is no fusion. Proof B is the one that generalises: when $P$ is abelian but not central in its normaliser, the focal subgroup is generated by the elements $x^{-1} u x u^{-1}$ with $u \in N_G(P)$, and how much of $P$ survives in $G/G'$ is decided inside $N_G(P)$ (Exercise 16). Proof A is shorter, and it shows that the complement is the kernel of an explicit power map. Lesson [[lesson.grp.extensions.transfer]], Exercise 14, is the case $P \le Z(G)$, where the power-map formula needs neither cycles nor fusion.
+**Comparing the two proofs.** By the standard of this library they are one idea in two arrangements: both evaluate the transfer on $P$ along cycles and move each factor back to a power of $x$ by the fusion lemma. The difference is where the hypothesis enters. Proof A uses "$P$ central in its normaliser" inside the computation, at each factor, and gets the formula $V(x) = x^n$ at once. Proof B first proves something true of *every* Sylow subgroup, that $P \cap G'$ is generated by fusion ([[grp.extensions.focal-subgroup]]), and uses the hypothesis only to see that there is no fusion. Proof B is the one that generalises: when $P$ is abelian but not central in its normaliser, the focal subgroup is generated by the elements $x^{-1} u x u^{-1}$ with $u \in N_G(P)$, and how much of $P$ survives in $G/G'$ is decided inside $N_G(P)$ (Exercise 16). Proof A is shorter, and it computes $V$ on $P$ directly as the power map $x \mapsto x^n$; Proof B reaches the same formula only afterwards, through part 2 of the focal subgroup theorem. In both, the complement is the kernel of the homomorphism $V$ on all of $G$, which agrees with that power map on $P$ but not elsewhere: in $S_3$ at $p = 2$, with $n = 3$, $V((1\,3)) = (1\,2)$ while $(1\,3)^3 = (1\,3)$ is not even in $P = \langle (1\,2) \rangle$. Lesson [[lesson.grp.extensions.transfer]], Exercise 14, is the case $P \le Z(G)$, where $V$ is the power map on all of $G$ and the formula needs neither cycles nor fusion.
 
-<!-- unit: kind=proof id=grp.extensions.cyclic-sylow-smallest-prime.proof-no-room-in-the-automorphism-group of=grp.extensions.cyclic-sylow-smallest-prime check=none -->
+<!-- unit: kind=proof id=grp.extensions.cyclic-sylow-smallest-prime.proof-no-room-in-the-automorphism-group of=grp.extensions.cyclic-sylow-smallest-prime check=attacked -->
 **Proof A of the theorem on cyclic Sylow subgroups: no room in the automorphism group.**
 
 *Idea.* $N_G(P)/C_G(P)$ acts faithfully on the cyclic group $P$, so its order divides $|\mathrm{Aut}(P)| = p^{a-1}(p-1)$; it is also prime to $p$, so it divides $p - 1$. Its prime factors divide $|G|$, so are at least $p$, and none of them can divide $p - 1$. So the quotient is trivial and Burnside's theorem applies.
@@ -311,13 +311,13 @@ Since $p$ divides $|G|$, $P = \langle x \rangle$ is cyclic of order $p^a$ with $
 
 *$[N:C] = 1$.* Suppose $[N : C] > 1$ and let $q$ be a prime dividing it. Then $q$ divides $|N|$, which divides $|G|$, so $q \ge p$ because $p$ is the smallest prime dividing $|G|$. But $q$ divides $p - 1$, so $q \le p - 1$. This is impossible, so $N = C$.
 
-So $P$ is abelian and $N_G(P) = C_G(P)$, and Burnside's theorem ([[grp.extensions.burnside-normal-complement]]) gives a normal $p$-complement. $\blacksquare$
+So $N_G(P) = C_G(P)$, which is the first conclusion and also the hypothesis of Burnside's theorem ([[grp.extensions.burnside-normal-complement]]); that theorem gives a normal $p$-complement. $\blacksquare$
 
 *Uses.* [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.index-multiplicative]], [[grp.extensions.burnside-normal-complement]].
 
 *Packaging.* Direct, with one step by contradiction.
 
-<!-- unit: kind=proof id=grp.extensions.cyclic-sylow-smallest-prime.proof-sign-of-the-regular-representation of=grp.extensions.cyclic-sylow-smallest-prime check=script -->
+<!-- unit: kind=proof id=grp.extensions.cyclic-sylow-smallest-prime.proof-sign-of-the-regular-representation of=grp.extensions.cyclic-sylow-smallest-prime check=attacked,script -->
 **Proof B, for $p = 2$: the sign of the regular representation.**
 
 *Idea.* Let a generator $x$ of a cyclic Sylow $2$-subgroup act on $G$ by left multiplication. It moves the points in cycles of even length $2^a$, and there is an odd number of them, so it is an odd permutation. The sign then gives a normal subgroup of index $2$, and induction on $a$ does the rest. No transfer is used.
@@ -334,15 +334,19 @@ So $\varepsilon = \mathrm{sign} \circ \lambda \colon G \to \lbrace 1, -1 \rbrace
 
 *The Sylow $2$-subgroups of $G_1$.* $P \cap G_1$ is a Sylow $2$-subgroup of $G_1$ ([[grp.sylow.sylow-of-normal-subgroup]]), so it has order $2^{a-1}$; it is a subgroup of the cyclic group $P$, so it is cyclic ([[grp.foundations.subgroups-of-cyclic]]). Every Sylow $2$-subgroup of $G_1$ is conjugate to it in $G_1$ ([[grp.sylow.conjugacy]]), hence also cyclic of order $2^{a-1}$.
 
-*Induction.* By the induction hypothesis, the elements of odd order of $G_1$ form a normal subgroup $K$ of $G_1$ of index $2^{a-1}$, so $|K| = m$. Every element $g$ of odd order of $G$ lies in $G_1$: $\varepsilon(g)$ has order dividing the odd number $|g|$ and dividing $2$, so $\varepsilon(g) = 1$. So $K$ is the set of all elements of odd order of $G$. Conjugation by any element of $G$ preserves orders, so it maps this set onto itself; $K$ is therefore a normal subgroup of $G$, of index $2^a m / m = 2^a$. $\blacksquare$
+*Induction.* By the induction hypothesis, the elements of odd order of $G_1$ form a normal subgroup $K$ of $G_1$ of index $2^{a-1}$, so $|K| = m$. Every element $g$ of odd order of $G$ lies in $G_1$: $\varepsilon(g)$ has order dividing the odd number $|g|$ and dividing $2$, so $\varepsilon(g) = 1$. So $K$ is the set of all elements of odd order of $G$. Conjugation by any element of $G$ preserves orders, so it maps this set onto itself; $K$ is therefore a normal subgroup of $G$, of index $2^a m / m = 2^a$. This ends the induction, and gives the second conclusion of the theorem for $p = 2$.
 
-*Uses.* [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]].
+*$N_G(P) = C_G(P)$.* Let $K$ be the normal $2$-complement just found and $P$ a Sylow $2$-subgroup. By part 1 of the proposition in [[grp.extensions.normal-p-complement]], $K \cap P = \lbrace e \rbrace$ and $G/K \cong P$, which is cyclic and so abelian. Let $u \in N_G(P)$, $x \in P$, and $c = u x u^{-1} x^{-1}$. First, $c \in P$, because $u x u^{-1} \in P$ as $u$ normalises $P$. Second, $c \in K$, because its image $(uK)(xK)(uK)^{-1}(xK)^{-1}$ in the abelian group $G/K$ is $K$. So $c \in K \cap P = \lbrace e \rbrace$, that is, $u$ commutes with $x$. Hence $N_G(P) \le C_G(P)$, and $C_G(P) \le N_G(P)$ always holds. This is the first conclusion of the theorem, for $p = 2$. $\blacksquare$
 
-*Packaging.* Induction on $a$, the exponent of $2$ in $|G|$.
+So Proof B proves the whole theorem for $p = 2$; for odd $p$ the theorem is proved only by Proof A.
+
+*Uses.* [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].
+
+*Packaging.* Induction on $a$, the exponent of $2$ in $|G|$, for the complement; then a direct argument for $N_G(P) = C_G(P)$.
 
 **Comparing the two proofs.** The ideas differ. Proof A works for every prime and is two lines once Burnside's theorem is known; all its weight is in the transfer. Proof B uses no transfer and no fusion, only that the sign is a homomorphism on any symmetric group; but nothing like the sign exists for odd primes: the abelianisation of $S_N$ has order $2$ for $N \ge 2$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]), so every homomorphism from $S_N$ to an abelian group factors through the sign, and none maps onto a group of order $3$. So Proof B cannot be run for $p = 3$. Proof B also finds the complement as the last of a chain of subgroups each of index $2$ in the one before, which Proof A does not show. The case $a = 1$ of Proof B is the parity argument planned for [[grp.sylow.twice-odd-order]]; Exercise 17 of [[lesson.grp.extensions.transfer]] reaches the same chain by composing the transfer with $P \to P/P^2$.
 
-<!-- unit: kind=proof id=grp.extensions.simple-group-order-restriction.proof-normaliser-in-gl2 of=grp.extensions.simple-group-order-restriction check=none -->
+<!-- unit: kind=proof id=grp.extensions.simple-group-order-restriction.proof-normaliser-in-gl2 of=grp.extensions.simple-group-order-restriction check=attacked -->
 **Proof of the restriction on the order of a simple group: the normaliser inside $GL_2(\mathbb{F}_p)$.**
 
 *Idea.* A simple group has no normal $p$-complement. So its Sylow $p$-subgroup for the smallest prime is not cyclic, and if it has order $p^2$ its normaliser must induce on it an automorphism other than the identity, of order prime to $p$, inside $GL_2(\mathbb{F}_p)$. The only prime that can supply such an automorphism is $p + 1$, which forces $p = 2$ and brings in the prime $3$.
@@ -353,35 +357,35 @@ Let $|P| = p^a$ with $a \ge 1$ (as $p$ divides $|G|$), and $N = N_G(P)$, $C = C_
 
 *Step 2: $a \ge 2$.* If $P$ were cyclic, [[grp.extensions.cyclic-sylow-smallest-prime]] would give a normal $p$-complement, contrary to Step 1. A group of order $p$ is cyclic, so $a \ge 2$.
 
-*Step 3: the case $a = 2$.* If $a \ge 3$ there is nothing to prove, so let $a = 2$. A group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]), and $P$ is not cyclic, so every non-identity element of $P$ has order $p$ (by Lagrange's theorem its order is $p$ or $p^2$, and $p^2$ would make $P$ cyclic); thus $P \cong C_p \times C_p$, and $\mathrm{Aut}(P) \cong GL_2(\mathbb{F}_p)$, of order
+*Step 3: the case $a = 2$.* If $a \ge 3$ there is nothing to prove, so let $a = 2$. A group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]), and $P$ is not cyclic, so every non-identity element of $P$ has order $p$ (by Lagrange's theorem, [[grp.cosets.lagrange]], its order is $p$ or $p^2$, and $p^2$ would make $P$ cyclic); thus $P \cong C_p \times C_p$, and $\mathrm{Aut}(P) \cong GL_2(\mathbb{F}_p)$, of order
 
 $$(p^2 - 1)(p^2 - p) = p\,(p-1)^2\,(p+1)$$
 
 ([[grp.products.aut-of-elementary-abelian]]). Since $P$ is abelian, $P \le C$. If $N = C$, Burnside's theorem ([[grp.extensions.burnside-normal-complement]]) would give a normal $p$-complement, contrary to Step 1. So $[N : C] > 1$; let $q$ be a prime dividing it.
 
-$N/C$ embeds in $\mathrm{Aut}(P)$ ([[grp.homs.n-over-c]]), so $q$ divides $p(p-1)^2(p+1)$. As $P \le C$, $[N:C]$ divides $[N:P]$, which divides $[G:P]$ and so is prime to $p$; hence $q \ne p$, and $q$ divides $(p-1)^2 (p+1)$, so $q$ divides $p - 1$ or $p + 1$. Also $q$ divides $|G|$ and $q \ne p$, so $q > p$ because $p$ is the smallest prime dividing $|G|$. Then $q$ does not divide $p - 1$, which is a positive integer smaller than $q$. So $q$ divides $p + 1$, and as $q > p$ this gives $q = p + 1$. Of the two consecutive integers $p$ and $p + 1$, one is even; both are prime, so the even one is $2$, and since $p \ge 2$ we get $p = 2$ and $q = 3$.
+$N/C$ embeds in $\mathrm{Aut}(P)$ ([[grp.homs.n-over-c]]), so $q$ divides $p(p-1)^2(p+1)$. As $P \le C$, $[N:C]$ divides $[N:P]$, which divides $[G:P]$ ([[grp.cosets.index-multiplicative]]) and so is prime to $p$; hence $q \ne p$, and $q$ divides $(p-1)^2 (p+1)$, so $q$ divides $p - 1$ or $p + 1$. Also $q$ divides $|G|$ and $q \ne p$, so $q > p$ because $p$ is the smallest prime dividing $|G|$. Then $q$ does not divide $p - 1$, which is a positive integer smaller than $q$. So $q$ divides $p + 1$, and as $q > p$ this gives $q = p + 1$. Of the two consecutive integers $p$ and $p + 1$, one is even; both are prime, so the even one is $2$, and since $p \ge 2$ we get $p = 2$ and $q = 3$.
 
 So $p = 2$, and both $4 = |P|$ and $3 = q$ divide $|G|$; hence $12$ divides $|G|$. $\blacksquare$
 
-*Uses.* [[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]], [[grp.homs.n-over-c]], [[grp.extensions.cyclic-sylow-smallest-prime]], [[grp.extensions.burnside-normal-complement]].
+*Uses.* [[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]], [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]], [[grp.extensions.burnside-normal-complement]].
 
 *Packaging.* Contradiction in Step 1, then a case split on $a$; the case $a = 2$ is direct.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.extensions.eg-transfer-in-a4-at-3 check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-transfer-in-a4-at-3 check=attacked,script -->
 **Example (the transfer of $A_4$ into a Sylow $3$-subgroup).** Let $G = A_4$, $p = 3$, $x = (1\,2\,3)$ and $P = \langle x \rangle$, so $n = [G:P] = 4$. By the pair, $N_G(P) = P$, which is abelian, so Burnside's theorem applies and predicts $V(x) = x^4 = x$.
 
 The four elements $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ of $V_4$ form a left transversal of $P$: two of them, $t$ and $t'$, lie in the same left coset exactly when $t'^{-1} t \in P \cap V_4 = \lbrace e \rbrace$, and there are four cosets. The element $x$ fixes the coset $P$ (since $x \cdot e = e \cdot x$) and, having order $3$, permutes the other three cosets; it fixes none of them, because $t^{-1} x t$ is a $3$-cycle fixing $t^{-1}(4) \ne 4$ for $t \ne e$ in $V_4$, so it is not in $P$. So $x$ has one fixed coset and one cycle of length $3$. The cycle formula ([[grp.extensions.transfer-cycle-formula]]) gives the factor $e^{-1} x\, e = x$ for the fixed coset and $t^{-1} x^3 t = e$ for the $3$-cycle, so $V(x) = x$, as predicted.
 
 The kernel of $V$ is exactly $V_4$: $V$ maps onto the group $P$ of order $3$, so its kernel has order $4$, and $V_4$ is the only subgroup of $A_4$ of order $4$, being its normal Sylow $2$-subgroup. This is the normal $3$-complement of the pair, now found as a kernel.
 
-<!-- unit: kind=example id=grp.extensions.eg-two-simple-groups-against-the-bound check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-two-simple-groups-against-the-bound check=attacked,script -->
 **Example (two simple groups and the restriction on their orders).** In $A_5$, of order $60 = 2^2 \cdot 3 \cdot 5$, the smallest prime is $p = 2$ and a Sylow $2$-subgroup is $P = V_4$, the double transpositions of $\lbrace 1, 2, 3, 4 \rbrace$ with $e$. Here $a = 2$, and the proof of [[grp.extensions.simple-group-order-restriction]] runs through its last case: $N_{A_5}(P)$ is the copy of $A_4$ fixing $5$, of order $12$, while $C_{A_5}(P) = P$; so $[N : C] = 3 = p + 1$, the prime $q$ of the proof. Conjugation by $(1\,2\,3)$ permutes the three involutions of $P$ cyclically, an automorphism of order $3$ inside $GL_2(\mathbb{F}_2)$, which has order $6$. The bound is met through $12$, not through $8$, which does not divide $60$.
 
 The subgroup $G_{168}$ of $S_7$ generated by $(1\,2\,3\,4\,5\,6\,7)$ and $(1\,2)(3\,6)$ has order $168 = 2^3 \cdot 3 \cdot 7$ and is simple; its Sylow $2$-subgroups have order $8$ and are not abelian. Here $a = 3$, and the proof stops at Step 2. (It is a copy of $GL_3(\mathbb{F}_2)$, [[grp.sylow.eg-gl3-f2]]; that isomorphism is not checked here.) Neither group has a normal $p$-complement for any prime $p$ dividing its order, as Step 1 of the proof requires.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-abelian-sylow-suffices check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-abelian-sylow-suffices check=attacked,script -->
 **False: "if a Sylow $p$-subgroup of $G$ is abelian, then $G$ has a normal $p$-complement."**
 
 *Why it is tempting.* When $P$ is abelian the transfer is a homomorphism $G \to P$ with nothing lost to $P'$, and it looks as if it ought to map $P$ onto itself.
@@ -390,16 +394,16 @@ The subgroup $G_{168}$ of $S_7$ generated by $(1\,2\,3\,4\,5\,6\,7)$ and $(1\,2)
 
 *Where the argument fails.* In Proof A, the factor $y_j = x_j^{-1} x^{n_j} x_j$ is conjugate to $x^{n_j}$ by an element of $N_G(P)$, but that element need not commute with it. Here $P$ is normal, $N_G(P) = S_3$, and $(1\,2)$ inverts $(1\,2\,3)$. With $x = (1\,2\,3)$ and transversal $e$, $(1\,2)$, both cosets of $P$ are fixed and the factors are $x$ and $(1\,2)\, x\, (1\,2) = x^{-1}$, so $V(x) = e$, not $x^2$: the transfer is trivial. This is also the witness that "smallest" cannot be dropped from [[grp.extensions.cyclic-sylow-smallest-prime]]: $P$ is cyclic, but $3$ is not the smallest prime dividing $6$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-smallest-prime-abelian-sylow check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-smallest-prime-abelian-sylow check=attacked,script -->
 **False: "if $p$ is the smallest prime dividing $|G|$ and the Sylow $p$-subgroups are abelian, then $G$ has a normal $p$-complement."**
 
 *Why it is tempting.* The proof for cyclic Sylow subgroups seems to use only that $P$ is abelian, to get $P \le C_G(P)$, and that $p$ is smallest.
 
-*Witness.* $G = A_4$ and $p = 2$, the smallest prime dividing $12$. The Sylow $2$-subgroup $V_4$ is abelian. A normal $2$-complement would be a normal subgroup of order $3$, but $A_4$ has four Sylow $3$-subgroups. Order $12$ is the least: by [[grp.extensions.cyclic-sylow-smallest-prime]], $P$ must be abelian and not cyclic, so $|P| \ge p^2$, and $G$ must not be a $p$-group; for $p = 2$ this gives $|G| = 4m$ with $m$ odd and $m \ge 3$, at least $12$; for odd $p$ it gives $|G| \ge p^2 q$ with $q > p$ a prime, at least $9 \cdot 5 = 45$.
+*Witness.* $G = A_4$ and $p = 2$, the smallest prime dividing $12$. The Sylow $2$-subgroup $V_4$ is abelian. A normal $2$-complement would be a normal subgroup of order $3$, but $A_4$ has four Sylow $3$-subgroups. Order $12$ is the least: by [[grp.extensions.cyclic-sylow-smallest-prime]], $P$ must be abelian and not cyclic, so $|P| \ge p^2$, and $G$ must not be a $p$-group; for $p = 2$ this gives $|G| = 2^a m$ with $a \ge 2$, $m$ odd and $m \ge 3$, so $|G| \ge 4 \cdot 3 = 12$; for odd $p$ it gives $|G| \ge p^2 q$ with $q > p$ a prime, at least $9 \cdot 5 = 45$.
 
 *Where the argument fails.* At the step "$[N:C]$ divides $p - 1$", which used $|\mathrm{Aut}(P)| = p^{a-1}(p-1)$, true only for cyclic $P$. Here $\mathrm{Aut}(V_4) \cong GL_2(\mathbb{F}_2)$ has order $6$, and $N_G(V_4)/C_G(V_4) = A_4/V_4$ has order $3$, a prime larger than $p$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-self-normalising-sylow-suffices check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-self-normalising-sylow-suffices check=attacked,script -->
 **False: "if $N_G(P) = P$, then $G$ has a normal $p$-complement."**
 
 *Why it is tempting.* In both cases of the pair $N_G(P) = P$, and a normaliser that adds nothing to $P$ seems to leave no room for fusion.
@@ -408,7 +412,7 @@ The subgroup $G_{168}$ of $S_7$ generated by $(1\,2\,3\,4\,5\,6\,7)$ and $(1\,2)
 
 *Where the argument fails.* $N_G(P) = P$ does not make $P$ central in its normaliser unless $P$ is abelian: $(2\,4)$ does not commute with $(1\,2\,3\,4)$. And the fusion lemma, which needs $P$ abelian, fails here too (Exercise 10).
 
-<!-- unit: kind=false-statement id=grp.extensions.false-fusion-in-the-centraliser check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-fusion-in-the-centraliser check=attacked,script -->
 **False: "if $P$ is an abelian Sylow $p$-subgroup, two elements of $P$ that are conjugate in $G$ are conjugate in $C_G(P)$."**
 
 *Why it is tempting.* In Burnside's theorem the conjugating element supplied by the fusion lemma ends up commuting with $P$.
@@ -417,7 +421,7 @@ The subgroup $G_{168}$ of $S_7$ generated by $(1\,2\,3\,4\,5\,6\,7)$ and $(1\,2)
 
 *Where the argument fails.* The proof of the fusion lemma corrects $g$ by an element $c$ of $C_G(y)$, which commutes with $y$ but need not commute with the rest of $P$; the result $u = cg$ normalises $P$ without centralising it. That $u$ can be taken in $C_G(P)$ is exactly the extra hypothesis of Burnside's theorem.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-subgroup-not-sylow check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-subgroup-not-sylow check=attacked,script -->
 **False: "if a $p$-subgroup $Q$ of $G$ lies in the centre of $N_G(Q)$, then $G$ has a normal subgroup $K$ with $K \cap Q = \lbrace e \rbrace$ and $KQ = G$."**
 
 *Why it is tempting.* The hypothesis of Burnside's theorem looks like a property of the subgroup and its normaliser alone, and does not seem to care whether $Q$ is a Sylow subgroup.
@@ -428,7 +432,7 @@ The subgroup $G_{168}$ of $S_7$ generated by $(1\,2\,3\,4\,5\,6\,7)$ and $(1\,2)
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** There are five groups of order $12$: $C_{12}$, $C_2 \times C_6$, $A_4$, the dihedral group $D_6$ of the hexagon, generated by a rotation $r$ of order $6$ and a reflection $s$, and the group $\mathrm{Dic}_3 = \langle c, d : c^3 = d^4 = e,\ d c d^{-1} = c^{-1} \rangle$, a semidirect product $C_3 \rtimes C_4$. For each of them and for $p = 2$ and $p = 3$, give the order of $N_G(P)$ for a Sylow $p$-subgroup $P$, say whether $P$ lies in the centre of $N_G(P)$, and say whether $G$ has a normal $p$-complement.
 
 <details>
@@ -465,7 +469,7 @@ In every row, $P$ is abelian, and the last two columns agree. Exercise 2 shows t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.02 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.02 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 2.** Let $G$ be a finite group with a normal $p$-complement $K$ and an abelian Sylow $p$-subgroup $P$. The following lines, in the right order, prove that $P$ lies in the centre of $N_G(P)$. Two of the lines do not belong. Give the order of the others.
 
 - (a) Since $K$ is normal, $x k^{-1} x^{-1} \in K$, so $c = k \cdot (x k^{-1} x^{-1}) \in K$.
@@ -494,7 +498,7 @@ So for abelian $P$, Burnside's theorem has a converse: $G$ has a normal $p$-comp
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** True or false? Let $P$ be a Sylow $p$-subgroup of a finite group $G$.
 
 (a) If $G$ has a normal $p$-complement, then $P \le Z(N_G(P))$.
@@ -515,7 +519,7 @@ So for abelian $P$, Burnside's theorem has a converse: $G$ has a normal $p$-comp
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** In $S_4$, let $P = \langle (1\,2\,3\,4), (2\,4) \rangle$, a Sylow $2$-subgroup, and $Q = \langle (1\,2\,3) \rangle$, a Sylow $3$-subgroup. Compute $\mathrm{Foc}_{S_4}(P)$ and $\mathrm{Foc}_{S_4}(Q)$ from the definition, compare each with the intersection of the Sylow subgroup with $S_4' = A_4$, and find the order of the image of the transfer from $S_4$ to $P/P'$ and to $Q$.
 
 <details>
@@ -535,7 +539,7 @@ $P' = \langle (1\,3)(2\,4) \rangle$, the centre of the dihedral group $P$, so $P
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.05 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.05 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 5.** Which of the numbers $30$, $105$, $140$, $200$, $220$, $300$, $1001$ can be shown not to be the order of a non-abelian simple group from the restriction on the orders of simple groups proved in this lesson alone?
 
 <details>
@@ -553,7 +557,7 @@ $200 = 2^3 \cdot 5^2$ is divisible by $8$, and $300 = 2^2 \cdot 3 \cdot 5^2$ by 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** True or false? Let $G$ be a group of order $4m$ with $m$ odd.
 
 (a) If the Sylow $2$-subgroups of $G$ are cyclic, then $G$ has a normal subgroup of index $4$.
@@ -574,7 +578,7 @@ $200 = 2^3 \cdot 5^2$ is divisible by $8$, and $300 = 2^2 \cdot 3 \cdot 5^2$ by 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims that $A_4$ has a normal $2$-complement. Its conclusion is false. Find the one wrong step and say why it is wrong.
 
 1. $P = V_4$ is an abelian Sylow $2$-subgroup of $A_4$, of index $n = 3$.
@@ -602,13 +606,13 @@ The other steps are correct: step 4 is the fusion lemma, which needs only that $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.08 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.08 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 8.** Let $G$ be a group of odd order, divisible by $3$ but not by $9$, and let $P$ be a Sylow $3$-subgroup. Supply the missing step (3).
 
 1. $P$ has order $3$, so it is cyclic and in particular abelian; hence $P \le C_G(P) \le N_G(P)$.
 2. Conjugation gives an injective homomorphism from $N_G(P)/C_G(P)$ into $\mathrm{Aut}(P)$, and $\mathrm{Aut}(P)$ has order $2$.
 3. (missing)
-4. So $N_G(P) = C_G(P)$; as $P$ is abelian, $P \le Z(N_G(P))$.
+4. So $N_G(P) = C_G(P)$, that is, $P \le Z(N_G(P))$.
 5. Hence $G$ has a normal subgroup of order $|G|/3$.
 
 <details>
@@ -624,7 +628,7 @@ Step (2) uses [[grp.homs.n-over-c]] and [[grp.homs.aut-of-cyclic]] ($C_3$ has tw
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Prove that no group of order $396 = 2^2 \cdot 3^2 \cdot 11$ is simple.
 
 <details>
@@ -644,7 +648,7 @@ The restriction on the orders of simple groups does not settle $396$, since $12$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.10 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.10 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 10.** Find a finite group $G$, a prime $p$, a Sylow $p$-subgroup $P$ of $G$ and two elements of $P$ that are conjugate in $G$ but not in $N_G(P)$, with $|G|$ as small as possible. Prove that no group of smaller order has such a pair.
 
 <details>
@@ -662,7 +666,7 @@ The restriction on the orders of simple groups does not settle $396$, since $12$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $P$ be a Sylow $p$-subgroup of a finite group $G$.
 
 (a) Prove that $Z(G) \cap G' \cap P \le P'$.
@@ -672,7 +676,7 @@ The restriction on the orders of simple groups does not settle $396$, since $12$
 <details>
 <summary>Solution</summary>
 
-(a) Let $n = [G:P]$, prime to $p$, and $V \colon G \to P/P'$ the transfer. Let $z \in Z(G) \cap G' \cap P$. Since $z$ is central and lies in $P$, $V(z) = z^n P'$ ([[grp.extensions.transfer-into-central-subgroup]]). Since $V$ is a homomorphism into an abelian group, it is trivial on commutators and hence on $G'$; so $V(z) = P'$, that is, $z^n \in P'$. The order of $z$ is a power of $p$, say $p^k$, and $\gcd(n, p^k) = 1$, so $bn + cp^k = 1$ for some integers $b, c$, and $z = z^{bn + cp^k} = (z^n)^b \in P'$. $\blacksquare$
+(a) Let $n = [G:P]$, prime to $p$, and $V \colon G \to P/P'$ the transfer. Let $z \in Z(G) \cap G' \cap P$. Since $z$ is central in $G$ and lies in $P$, $V(z) = z^n P'$ by part 1 of [[grp.extensions.transfer-into-central-subgroup]], which needs only $z \in Z(G) \cap P$ and not that $P$ is central. (Directly from the cycle formula: each factor $x_j^{-1} z^{n_j} x_j$ equals $z^{n_j}$, because $z$ is central.) Since $V$ is a homomorphism into an abelian group, it is trivial on commutators and hence on $G'$; so $V(z) = P'$, that is, $z^n \in P'$. The order of $z$ is a power of $p$, say $p^k$, and $\gcd(n, p^k) = 1$, so $bn + cp^k = 1$ for some integers $b, c$, and $z = z^{bn + cp^k} = (z^n)^b \in P'$. $\blacksquare$
 
 (b) Let $z \in Z(G) \cap G'$ have order $2$. The subgroup $\lbrace e, z \rbrace$ is a $2$-subgroup, so it lies in some Sylow $2$-subgroup $P$ ([[grp.sylow.sylow-theorems]]). Then $z \in Z(G) \cap G' \cap P \le P'$ by (a), and $P' = \lbrace e \rbrace$ because $P$ is abelian. So $z = e$, a contradiction. $\blacksquare$
 
@@ -684,7 +688,7 @@ The restriction on the orders of simple groups does not settle $396$, since $12$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Prove that a finite group has a normal $p$-complement for every prime $p$ if and only if it is nilpotent.
 
 <details>
@@ -702,7 +706,7 @@ We use that a finite group is nilpotent if and only if all its Sylow subgroups a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be a finite group whose Sylow $2$-subgroups are Klein four-groups. Prove that exactly one of the following holds:
 
 (i) $G$ has a normal subgroup $K$ of odd order with $G/K \cong V_4$;
@@ -733,7 +737,7 @@ so $a$ and $c$ lie in $G'$, and so does $b = ac$. Hence $P \le G'$. Now let $H$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.14 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.14 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Find a finite group $G$ and a prime $p$ such that a Sylow $p$-subgroup $P$ is abelian but does not lie in the centre of $N_G(P)$, and yet $G$ has a normal subgroup of index $p$.
 
 <details>
@@ -751,7 +755,7 @@ So Burnside's hypothesis is not necessary for $G$ to have *some* normal subgroup
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $G = A_5$.
 
 (a) For $p = 2, 3, 5$, find a Sylow $p$-subgroup $P$, its normaliser and its centraliser.
@@ -768,7 +772,7 @@ So Burnside's hypothesis is not necessary for $G$ to have *some* normal subgroup
 
 *$p = 5$.* $P = \langle (1\,2\,3\,4\,5) \rangle$. Its normaliser has order $10$ (there are $6$ Sylow $5$-subgroups) and contains $(2\,5)(3\,4)$, which conjugates $(1\,2\,3\,4\,5)$ to its inverse; its centraliser is $P$.
 
-(b) In every case $P$ is abelian and $N_G(P) \ne C_G(P)$: the normaliser acts on $P$ by an automorphism of order $3$, $2$ and $2$ respectively. So the part that fails is "$N_G(P) = C_G(P)$".
+(b) The hypothesis is the single condition $N_G(P) = C_G(P)$ (equivalently $P \le Z(N_G(P))$), and it fails in every case: the normaliser acts on $P$ by an automorphism of order $3$, $2$ and $2$ respectively. What does not fail is the consequence "$P$ is abelian": in every case $P$ is abelian, so what fails is that the normaliser moves the elements of $P$.
 
 (c) **Statement.** If $G$ is a non-abelian finite simple group and $p$ divides $|G|$, then no Sylow $p$-subgroup of $G$ lies in the centre of its normaliser. In particular, a Sylow subgroup that is abelian has a normaliser strictly larger than its centraliser.
 
@@ -784,7 +788,7 @@ A reader might go on to $G_{168}$ of [[grp.extensions.eg-two-simple-groups-again
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.burnside-normal-complement.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $P$ be an abelian Sylow $p$-subgroup of a finite group $G$, and $N = N_G(P)$. Prove that $P \cap G' = P \cap N'$, and deduce that $[G : G']$ and $[N : N']$ are divisible by the same power of $p$.
 
 <details>
@@ -812,7 +816,9 @@ So, for abelian $P$, whether $G$ has a quotient of order $p$, that is whether $p
 
 **[[tech.use-the-transfer]]: build a homomorphism to an abelian group from a subgroup of finite index, and compute it along cycles.** Used in the proof of the focal subgroup theorem, in Proofs A and B of Burnside's theorem, and in Exercises 11 and 16. Where else: [[grp.extensions.derived-exponent-divides-index]], [[grp.extensions.central-coprime-is-direct.proof-transfer-into-the-kernel]], [[x.grp.extensions.transfer.17]].
 
-**[[tech.frattini-argument]]: correct an element of $G$ by an element of a subgroup that is transitive on the relevant Sylow subgroups.** Used in the proof of the fusion lemma, where $g$ is corrected by $c \in C_G(y)$ so that $cg$ normalises $P$. Where else: [[grp.sylow.frattini-argument]]. The particular form used here, conjugating two Sylow subgroups of a centraliser to control fusion, is not yet in the registry; it is proposed for this cluster's proposals as `tech.control-fusion-in-the-normaliser`, with instances the fusion lemma, Proof A of Burnside's theorem and Exercise 16.
+**[[tech.frattini-argument]]: correct an element of $G$ by an element of a subgroup that is transitive on the relevant Sylow subgroups.** Used in the proof of the fusion lemma, where $g$ is corrected by $c \in C_G(y)$ so that $cg$ normalises $P$. Where else: [[grp.sylow.frattini-argument]].
+
+**[[tech.control-fusion-in-the-normaliser]]: conjugate two Sylow subgroups of a centraliser to each other there, so that a conjugating element can be taken in $N_G(P)$.** The particular form of the Frattini move used in this lesson, proposed in this cluster's proposals. Used in the proof of the fusion lemma, and through it in Proofs A and B of Burnside's theorem and in Exercise 16, where it puts each generator of the focal subgroup inside $N'$. Where else: [[grp.sylow.frattini-argument]], the same correction without a centraliser.
 
 **[[tech.act-on-normal-subgroup-by-automorphisms]]: let the normaliser act on $P$ and read $N_G(P)/C_G(P)$ inside $\mathrm{Aut}(P)$.** Used in Proof A of the theorem on cyclic Sylow subgroups, in the proof of the restriction on the orders of simple groups, and in Exercises 8, 13 and 15. Where else: [[grp.extensions.outer-action]], [[grp.sylow.order-pq]].
 
@@ -848,17 +854,31 @@ Exercises 4, 5 and 7 use none of these techniques; each says so in its solution,
 
 - **What the theorems use.** Burnside's theorem rests on the transfer ([[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]]) and on the conjugacy of Sylow subgroups ([[grp.sylow.conjugacy]]), which the fusion lemma applies inside a centraliser. The corollaries add the automorphism groups of cyclic and of elementary abelian groups ([[grp.homs.aut-of-cyclic]], [[grp.products.aut-of-elementary-abelian]]) through [[grp.homs.n-over-c]].
 - **What they generalise.** Exercise 14 of [[lesson.grp.extensions.transfer]], where $P \le Z(G)$, is the case of Burnside's theorem with no fusion argument. The theorem on cyclic Sylow subgroups contains [[grp.sylow.twice-odd-order]]: a Sylow $2$-subgroup of order $2$ is cyclic.
-- **What they are the same idea as.** [[grp.extensions.central-coprime-is-direct]] also splits off a subgroup of order prime to its index by a transfer that is a power map; there the subgroup is central in $G$ and need not be a Sylow subgroup. The fusion lemma corrects a conjugating element as the Frattini argument does ([[grp.sylow.frattini-argument]]).
+- **What they are the same idea as.** [[grp.extensions.central-coprime-is-direct]] also splits off a subgroup of order prime to its index by a transfer that is a power map on that subgroup. There the transfer is a power map on all of $G$, and the subgroup is central in $G$ and need not be a Sylow subgroup. The fusion lemma corrects a conjugating element as the Frattini argument does ([[grp.sylow.frattini-argument]]).
 - **What uses them.** The lesson on groups all of whose Sylow subgroups are cyclic applies Burnside's theorem prime by prime to groups all of whose Sylow subgroups are cyclic ([[grp.extensions.cyclic-sylow-in-or-out-of-derived]], [[grp.extensions.all-sylow-cyclic]]). Exercise 9 shows the theorem at work excluding a simple order that Sylow counting alone leaves open.
-- **What they are easily confused with.** "$P$ abelian" with "$P$ central in its normaliser"; "$N_G(P) = P$" with "$N_G(P) = C_G(P)$"; a normal $p$-complement with a complement to a normal subgroup ([[grp.extensions.schur-zassenhaus-abelian-kernel]] finds the latter, which always exists in the coprime case; the former often does not); a normal subgroup of index $p$ with a normal $p$-complement (Exercise 14). Each confusion has a false statement or an exercise above.
+- **What they are easily confused with.** "$P$ abelian" with "$P$ central in its normaliser"; "$N_G(P) = P$" with "$N_G(P) = C_G(P)$"; a normal $p$-complement with a complement to a normal subgroup (the latter always exists when the normal subgroup has order prime to its index, by the Schur–Zassenhaus theorem [[grp.solvable.schur-zassenhaus]], which [[grp.extensions.schur-zassenhaus-abelian-kernel]] proves for an abelian normal subgroup; the former often does not exist); a normal subgroup of index $p$ with a normal $p$-complement (Exercise 14). Each confusion has a false statement or an exercise above.
 - **Beyond this lesson.** The focal subgroup theorem is the start of transfer theory: Exercise 16 is a case of the principle that, for abelian $P$, the normaliser controls the largest abelian $p$-quotient. No connection was looked for outside group theory.
 
 ## Check record
 
-Written on 5 December 2026. The lesson has not yet been attacked: no second agent has re-derived its proofs or solutions, so no unit is marked `attacked`.
+Written on 5 December 2026, and attacked once on the same day (round 1 below). Every unit was examined in round 1 and is marked `attacked`.
 
-**Script.** `checks/burnside_normal_complement.py` (plain Python, about 15 seconds) builds $S_3$, $A_4$, $S_4$, $A_5$, $D_4$, $D_5$, $D_6$, $C_4$, $C_{12}$, $C_2 \times C_6$, $\mathrm{Dic}_3$, $C_5 \rtimes C_4$, the non-abelian group of order $21$, $SL_2(\mathbb{F}_3)$, $S_3 \times C_3$, $D_4 \times C_3$, $S_3 \times C_2$ and $G_{168}$ as explicit groups, computes Sylow subgroups, normalisers, centralisers, focal subgroups, transfers along left transversals and normal $p$-complements (both as the set of $p'$-elements and, for small groups, by listing all normal subgroups), and asserts every concrete claim of the units marked `script`: the pair; the examples on $A_4$ at $p = 3$ and on $A_5$ and $G_{168}$ (including simplicity, by normal closures of conjugacy classes); the five false statements with their witnesses and the arithmetic behind each "least order"; the parity count of Proof B of the theorem on cyclic Sylow subgroups for five groups; and the answers of Exercises 1, 3, 4, 5, 6, 7, 10, 14 and 15.
+**Script.** `checks/burnside_normal_complement.py` (plain Python, about 15 seconds) builds $S_3$, $A_4$, $S_4$, $A_5$, $D_4$, $D_5$, $D_6$, $C_4$, $C_{12}$, $C_2 \times C_6$, $\mathrm{Dic}_3$, $C_5 \rtimes C_4$, the non-abelian group of order $21$, $SL_2(\mathbb{F}_3)$, $S_3 \times C_3$, $D_4 \times C_3$, $S_3 \times C_2$ and $G_{168}$ as explicit groups, computes Sylow subgroups, normalisers, centralisers, focal subgroups, transfers along left transversals and normal $p$-complements (both as the set of $p'$-elements and, for small groups, by listing all normal subgroups), and asserts every concrete claim of the units marked `script`: the pair; the examples on $A_4$ at $p = 3$ and on $A_5$ and $G_{168}$ (including simplicity, by normal closures of conjugacy classes); the five false statements with their witnesses and the arithmetic behind each "least order"; the parity count of Proof B of the theorem on cyclic Sylow subgroups for five groups; and the answers of Exercises 1, 3, 4, 5, 6, 7, 10, 14 and 15. After round 1 it also asserts $N_G(P) = C_G(P)$ for the five groups of Proof B of the theorem on cyclic Sylow subgroups, the transfer of $(1\,3)$ in $S_3$ into $\langle (1\,2) \rangle$ used in the comparison of the two proofs of Burnside's theorem, and, as instances, the two substitutes for the hypothesis named after Burnside's theorem ($S_4$ and $C_6$ at $p = 2$).
 
-It also checks, as instances only, which do not earn the mark `script`: the proposition on normal $p$-complements, the fusion lemma, the focal subgroup theorem (all four parts) and Burnside's theorem on every Sylow subgroup of ten groups; the theorem on cyclic Sylow subgroups on eleven groups; the arithmetic step of the order restriction (a prime $q > p$ dividing $(p-1)^2(p+1)$ forces $p = 2$, $q = 3$) for all primes below $2000$, and $|GL_2(\mathbb{F}_p)|$ for $p = 2, 3, 5$; and the claims of Exercises 2, 8, 9, 11, 12, 13 and 16 on the groups listed. Theorems, proofs and the exercises whose answer is a proof are marked `none`.
+It also checks, as instances only, which do not earn the mark `script`: the proposition on normal $p$-complements, the fusion lemma, the focal subgroup theorem (all four parts) and Burnside's theorem on every Sylow subgroup of ten groups; the theorem on cyclic Sylow subgroups on eleven groups; the arithmetic step of the order restriction (a prime $q > p$ dividing $(p-1)^2(p+1)$ forces $p = 2$, $q = 3$) for all primes below $2000$, and $|GL_2(\mathbb{F}_p)|$ for $p = 2, 3, 5$; and the claims of Exercises 2, 8, 9, 11, 12, 13 and 16 on the groups listed. Theorems, proofs (except Proof B of the theorem on cyclic Sylow subgroups) and the exercises whose answer is a proof carry `attacked` without `script`.
 
 **Departures from the plan.** The plan's example-hunt on fusion in $S_4$ became Exercise 10, which asks for the least order and its proof, since the bare witness is already Exercise 15 of [[lesson.grp.sylow.conjugacy-and-counting]]. Two false statements were added ([[grp.extensions.false-fusion-in-the-centraliser]], [[grp.extensions.false-subgroup-not-sylow]]), and Exercises 2, 3, 5, 8, 13, 14 and 16 go beyond the plan's list. The two proofs of Burnside's theorem are recorded as one idea in two arrangements.
+
+### Attack round 1 (5 December 2026)
+
+The attacker read the whole lesson, re-derived every proof by hand and recomputed every concrete claim with sympy. It confirmed the fusion lemma, all four parts of the focal subgroup theorem, both proofs of Burnside's theorem, Proof A on cyclic Sylow subgroups, the order restriction, every example and false statement, and Exercises 1 to 16 wherever it checked them. It raised seven objections: one *gap*, three *unclear* and three *nits*. Six were accepted and fixed; one was rejected with a clarification added. None is open.
+
+1. [[grp.extensions.cyclic-sylow-smallest-prime.proof-sign-of-the-regular-representation]], *gap*: the theorem has two conclusions, and Proof B proved only the existence of the normal $2$-complement, never $N_G(P) = C_G(P)$. **Fixed.** A closing paragraph now proves $N_G(P) = C_G(P)$ from the complement: for $u \in N_G(P)$ and $x \in P$ the commutator $u x u^{-1} x^{-1}$ lies in $P$, and in $K$ because $G/K \cong P$ is abelian, so it is $e$. The proof now says that it proves the whole theorem for $p = 2$, and that odd $p$ is proved only by Proof A. The script asserts $N_G(P) = C_G(P)$ for its five groups.
+2. [[grp.extensions.burnside-normal-complement]], *unclear*: "$P$ is abelian and $N_G(P) = C_G(P)$" is redundant, since $N_G(P) = C_G(P)$ alone forces $P$ abelian, and "each hypothesis is needed" invites a search for a counterexample that cannot exist. **Fixed.** The statement now says the hypothesis is equivalent to $N_G(P) = C_G(P)$ alone, which forces $P$ abelian; the equivalence paragraph proves this; and "each hypothesis is needed" became "neither of two tempting substitutes suffices", noting that "$P$ abelian" is weaker and that "$N_G(P) = P$" is not comparable with the hypothesis ($S_4$ and $C_6$ at $p = 2$, both asserted by the script). The attacker's proposed wording, calling both substitutes "weaker conditions", was not used, because $N_G(P) = P$ is not weaker. Of the four recurrences: Proof A on cyclic Sylow subgroups and step 4 of Exercise 8 now state the single condition; Exercise 15(b) now names the single condition as what fails, with "$P$ abelian" as the consequence that survives. The Connections line contrasting "$N_G(P) = P$" with "$N_G(P) = C_G(P)$" has no redundancy (it names a confusion between two different conditions) and is unchanged.
+3. Comparison after [[grp.extensions.burnside-normal-complement.proof-focal-subgroup-is-trivial]], *unclear*: the complement is not the kernel of a power map, since $V$ is $x \mapsto x^n$ only on $P$, and Proof B also yields that formula. **Fixed.** The paragraph now says Proof A computes $V$ on $P$ directly as the power map, Proof B reaches it afterwards through part 2 of the focal subgroup theorem, and the complement is the kernel of $V$, which agrees with the power map only on $P$; the attacker's witness in $S_3$ is quoted and asserted by the script. The same slip in the front-matter `same-idea-as` reason and in the matching Connections line was corrected to "a power map on that subgroup".
+4. [[grp.extensions.false-smallest-prime-abelian-sylow]], *nit*: the least-order argument wrote the order as $4m$, but $|P| \ge 4$ only gives $2^a m$ with $a \ge 2$. **Fixed** as proposed; the script's assertion now ranges over $a \ge 2$.
+5. [[x.grp.extensions.burnside-normal-complement.11]], *unclear*: the citation of [[grp.extensions.transfer-into-central-subgroup]] seemed to cover only a central subgroup. **Rejected, with a clarification.** Part 1 of that theorem states exactly the case used: for any subgroup $H$ of finite index and $z \in Z(G) \cap H$, $V(z) = z^n H'$. The solution now cites part 1 by number, says that it needs only $z \in Z(G) \cap P$, and adds the one-line derivation from the cycle formula.
+6. *Uses* lists, *nit*: missing [[grp.cosets.index-multiplicative]] and [[grp.cosets.lagrange]] in the proof of the order restriction, [[grp.extensions.normal-p-complement]] in Proof B on cyclic Sylow subgroups, and [[grp.cosets.lagrange]] in the proof of the focal subgroup theorem. **Fixed**: all added, with citations at the steps, and the front-matter reasons for those two prerequisites updated.
+7. Connections, *nit*: "always exists in the coprime case" goes beyond the abelian-kernel unit cited. **Fixed.** The line now credits the general statement to the Schur–Zassenhaus theorem [[grp.solvable.schur-zassenhaus]] and says that [[grp.extensions.schur-zassenhaus-abelian-kernel]] proves it for an abelian normal subgroup; the front-matter `contrasts-with` reason says "for an abelian kernel".
+
+Also changed after round 1, at the orchestrator's request: the technique of the fusion lemma is now in this cluster's proposals, so the Techniques section names it as [[tech.control-fusion-in-the-normaliser]] in a paragraph of its own and the front matter lists it.

@@ -30,7 +30,7 @@ The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 | 01 | 23 | 26 (two rounds) | 0 | none |
 | 02 | 21 | 25 (two rounds) | 0 | none |
 | 03 | 22 | 25 (two rounds) | 0 | none |
-| 04 | 20 | not yet attacked | | |
+| 04 | 21 | 24 (two rounds) | 0 | none |
 | 05 | 21 | 30 (two rounds) | 0 | none |
 | 06 | 19 | not yet attacked | | |
 | 07 | 21 | not yet attacked | | |

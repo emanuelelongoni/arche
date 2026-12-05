@@ -7,7 +7,7 @@ The icosahedron is computed exactly, with numbers a + b sqrt(5) for rational a, 
 """
 from fractions import Fraction
 from itertools import combinations, permutations, product
-from math import factorial
+from math import factorial, lcm
 
 
 # ---------------------------------------------------------------------------
@@ -260,7 +260,7 @@ assert len(A5) == 60 and len(S5) == 120
 assert closure([P("(1 2 3)"), x5]) == A5set
 assert closure([P("(1 2)"), x5]) == S5set
 assert order_stats(A5) == {1: 1, 2: 15, 3: 20, 5: 24}
-assert max(order(p) for p in A5) == 5 and 30 == 2 * 3 * 5
+assert lcm(*{order(p) for p in A5}) == 30
 assert len(SUBS_A5) == 59 and len(subgroup_classes(SUBS_A5, A5)) == 9
 assert sorted(len(H) for H in SUBS_A5 if is_normal(H, A5)) == [1, 60]
 assert derived(A5) == A5set
@@ -271,7 +271,7 @@ assert all(centraliser(g, A5) != A5set for g in A5 if g != E)
 done("grp.zoo.a5")
 
 assert order_stats(S5) == {1: 1, 2: 25, 3: 20, 4: 30, 5: 24, 6: 20}
-assert max(order(p) for p in S5) == 6
+assert max(order(p) for p in S5) == 6 and lcm(*{order(p) for p in S5}) == 60
 assert len(SUBS_S5) == 156 and len(subgroup_classes(SUBS_S5, S5)) == 19
 assert by_order(SUBS_S5) == {1: 1, 2: 25, 3: 10, 4: 35, 5: 6, 6: 30, 8: 15, 10: 6, 12: 15, 20: 6, 24: 5,
                              60: 1, 120: 1}
@@ -356,6 +356,17 @@ done("grp.zoo.a5-classes.proof-centraliser-orders")
 assert sign(P("(1 2)")) == -1 and mul(P("(1 2)"), P("(1 2)(3 4)")) == mul(P("(1 2)(3 4)"), P("(1 2)"))
 assert sign(P("(4 5)")) == -1 and mul(P("(4 5)"), P("(1 2 3)")) == mul(P("(1 2 3)"), P("(4 5)"))
 assert all(sign(g) == 1 for g in centraliser(x5, S5))
+# the comparison: |S_5-class| / |A_5-class| = 2 / [C_S5(c) : C_A5(c)], and the class splits
+# exactly when no odd permutation commutes with c (round 1, objection 1)
+for c in A5:
+    clS = frozenset(conj(g, c) for g in S5)
+    clA = frozenset(conj(g, c) for g in A5)
+    idx = len(centraliser(c, S5)) // len(centraliser(c, A5))
+    assert idx in (1, 2) and len(clS) * idx == 2 * len(clA)
+    assert (len(clS) == 2 * len(clA)) == all(sign(g) == 1 for g in centraliser(c, S5))
+c123 = P("(1 2 3)")
+assert len(centraliser(c123, S5)) // len(centraliser(c123, A5)) == 2
+assert len(frozenset(conj(g, c123) for g in S5)) == len(frozenset(conj(g, c123) for g in A5)) == 20
 done("grp.zoo.a5-classes.proof-split-the-classes-of-s5")
 
 # ---------------------------------------------------------------------------
@@ -397,7 +408,6 @@ done("grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle")
 # Missing orders, and all subgroups of A_5
 
 assert not any(len(H) in (15, 20, 30) for H in SUBS_A5)
-assert {60 // 15, 60 // 20, 60 // 30} == {4, 3, 2}
 assert all(factorial(k) < 60 for k in (4, 3, 2))
 done("grp.zoo.a5-missing-subgroup-orders")
 done("grp.zoo.a5-missing-subgroup-orders.proof-act-on-the-cosets")
@@ -409,6 +419,8 @@ P5 = closure([x5])
 assert len([H for H in SUBS_A5 if len(H) == 5]) == 6
 assert len(normaliser(P5, A5)) == 10 and 60 // 10 == 6
 assert [k for k in range(1, 5) if 4 % k == 0 and k % 5 == 1] == [1]
+other5 = frozenset(conj(g, x2) for g in A5)
+assert all(mul(y, y) in cx for y in other5)
 done("grp.zoo.a5-missing-subgroup-orders.proof-element-orders-and-normalisers")
 
 assert by_order(SUBS_A5) == {1: 1, 2: 15, 3: 10, 4: 5, 5: 6, 6: 10, 10: 6, 12: 5, 60: 1}
@@ -434,6 +446,7 @@ ten = [H for H in SUBS_A5 if len(H) == 10]
 assert len(ten) == 6 and all(order_stats(H) == {1: 1, 2: 5, 5: 4} for H in ten)
 assert {normaliser(H, A5) for H in SUBS_A5 if len(H) == 5} == set(ten)
 assert all(sum(1 for h in H if h in cx) == 2 for H in SUBS_A5 if len(H) == 5)
+assert conj(P("(2 5)(3 4)"), x5) == inv(x5) and normaliser(P5, A5) == closure([x5, P("(2 5)(3 4)")])
 # order 12: the point stabilisers
 twelve = [H for H in SUBS_A5 if len(H) == 12]
 assert set(twelve) == {stab(i, A5) for i in range(1, 6)}
@@ -441,6 +454,28 @@ assert all(order_stats(H) == {1: 1, 2: 3, 3: 8} for H in twelve)
 assert len(frozenset(g for g in A5 if {g[0], g[1]} == {1, 2})) == 6  # (S_2 x S_3) cap A_5
 # maximality
 assert all(not any(H < K for K in twelve) for H in six)
+# each subgroup of order 6 (10) has exactly one subgroup of order 3 (5), and K -> N(K) is injective
+# (round 1, objection 4)
+threes = [H for H in SUBS_A5 if len(H) == 3]
+fives_A5 = [H for H in SUBS_A5 if len(H) == 5]
+assert all(sum(1 for K in threes if K <= H) == 1 for H in six)
+assert all(sum(1 for K in fives_A5 if K <= H) == 1 for H in ten)
+assert len({normaliser(K, A5) for K in threes}) == 10 and len({normaliser(K, A5) for K in fives_A5}) == 6
+t45 = P("(1 2)(4 5)")
+assert closure([c3, t45]) == frozenset([power(c3, k) for k in range(3)] + [mul(power(c3, k), t45) for k in range(3)])
+assert all(mul(mul(power(c3, k), t45), mul(power(c3, k), t45)) == E for k in range(3))
+s2534 = P("(2 5)(3 4)")
+assert all(order(mul(power(x5, k), s2534)) == 2 for k in range(5))
+# maximality of order 12: the multiples of 12 dividing 60 (round 1, objection 5)
+assert [d for d in sorted(DIVISORS_60) if d % 12 == 0] == [12, 60]
+# the row for order 6, for every set {a, b, p} with q, r the other two points (round 1, objection 6)
+for trip in combinations(range(1, 6), 3):
+    a_, b_, p_ = trip
+    q_, r_ = sorted(set(range(1, 6)) - set(trip))
+    cc = P(f"({a_} {b_} {p_})")
+    assert closure([cc]) == closure([P(f"({a_} {p_} {b_})")])
+    assert closure([cc, P(f"({a_} {b_})({q_} {r_})")]) == normaliser(closure([cc]), A5)
+assert len({closure([P(f"({a_} {b_} {p_})")]) for a_, b_, p_ in combinations(range(1, 6), 3)}) == 10
 done("grp.zoo.a5-subgroups")
 done("grp.zoo.a5-subgroups.proof-sort-by-order")
 
@@ -654,6 +689,7 @@ for M in G:
         assert sum(fixes(M, m) for m in mids) == 2
 assert all(neg(m) in mids for m in mids) and all(neg(c) in cents for c in cents)
 assert len(mids) == 30 and len(cents) == 20
+assert len({dot(c, c) for c in cents}) == 1 and len({dot(m, m) for m in mids}) == 1 and {dot(v, v) for v in VERTS} == {1 + PHI * PHI}
 
 
 def line(v):
@@ -665,6 +701,7 @@ def line(v):
 
 
 AXES = sorted({line(m) for m in mids}, key=repr)
+assert len({line(v) for v in VERTS}) == 6 and len({line(c) for c in cents}) == 10 and len({line(m) for m in mids}) == 15
 assert len(AXES) == 15
 ez, ex, ey = line(vec(0, 0, 1)), line(vec(1, 0, 0)), line(vec(0, 1, 0))
 assert ez in AXES and ex in AXES and ey in AXES
@@ -697,6 +734,15 @@ for M in G:
 stabF0 = {M for M in G if act_frame(M, F0) == F0}
 assert stabF0 == Tgrp and sorted(morder(M) for M in stabF0) == [1] + [2] * 3 + [3] * 8
 assert act_frame(R, F0) != F0
+diag_dirs = [vec(a_, b_, c_) for a_, b_, c_ in product((1, -1), repeat=3)]
+for M in Tgrp:
+    if morder(M) == 3:
+        assert sum(fixes(M, d) for d in diag_dirs) == 2
+assert all(scale(PHI * PHI / 3, d) in cents for d in diag_dirs)
+assert scale(Q5(Fraction(1, 3)), add(add(v0, vec(1, PHI, 0)), vec(PHI, 0, 1))) == scale((1 + PHI) / 3, vec(1, 1, 1))
+assert dist2(v0, vec(0, 1, -PHI)) == 4 * PHI * PHI and dist2(v0, neg(v0)) == 4 + 4 * PHI * PHI
+assert dist2(v0, vec(1, -PHI, 0)) == 4 * PHI + 4 and dist2(v0, vec(PHI, 0, -1)) == 4 * PHI + 4
+assert dist2(vec(1, PHI, 0), vec(-PHI, 0, 1)) == 4 * PHI + 4
 assert len({act_frame(M, F0) for M in mclosure([R])}) == 5
 # the kinds of rotation and the permutations they make of the five cubes
 for M in G:
@@ -726,6 +772,10 @@ clR = {mconj(A, R) for A in G}
 assert len(clR) == 12 and R4 in clR and R2 not in clR
 cls_G = {frozenset(mconj(A, X) for A in G) for X in G}
 assert sorted(len(c) for c in cls_G) == [1, 12, 12, 15, 20]
+# every triple is g(T_1) for any g carrying the z-axis into it (round 1, objection 8)
+for F in FRAMES:
+    gs_F = [M for M in G if line(apply(M, ez)) in F]
+    assert gs_F and all(act_frame(M, F0) == F for M in gs_F)
 done("grp.zoo.a5-icosahedron")
 done("grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes")
 done("grp.zoo.eg-icosahedron-classes-by-angle")
@@ -788,6 +838,8 @@ assert closure([P("(1 2 3)"), P("(3 4 5)")]) == A5set
 for u in types["3"]:
     for v in types["5"]:
         assert closure([u, v]) == A5set
+assert len(closure([x5, P("(2 5)(3 4)")])) == 10
+assert closure([P("(1 2 3)"), P("(2 3 4)")]) == stab(5, A5)
 done("grp.zoo.eg-a5-generated-by-orders-three-and-five")
 
 assert sorted(len(H) for H in SUBS_A5 if is_normal(H, A5)) == [1, 60]
@@ -798,12 +850,17 @@ done("grp.zoo.eg-s5-series")
 # ---------------------------------------------------------------------------
 # False statements
 
-assert 60 % 2 == 0 and 60 % 3 == 0
+assert 60 not in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59) and 60 == 4 * 15
+assert sorted({len(H) for H in SUBS_A5} - {1, 60}) == [2, 3, 4, 5, 6, 10, 12]
+assert not any(is_normal(H, A5) for H in SUBS_A5 if len(H) not in (1, 60))
 done("grp.zoo.false-simple-groups-have-prime-order")
 ca, cb = P("(2 3)(4 5)"), P("(1 2)(4 5)")
 assert mul(cb, ca) == P("(1 3 2)") or mul(ca, cb) == P("(1 3 2)")
 assert mul(ca, cb) == P("(1 3 2)") and comm(ca, cb) == P("(1 2 3)")
 assert derived(A5) == A5set
+S3 = [tuple(p) for p in permutations(range(1, 4))]
+assert derived(S3, 3) == frozenset(p for p in S3 if sign(p) == 1)
+assert derived(A4, 4) == V4in4 and derived(S4, 4) == frozenset(A4)
 done("grp.zoo.false-derived-subgroup-is-always-proper")
 assert x2 not in cx and len(cx) == 12 and order(x2) == 5
 done("grp.zoo.false-five-cycles-form-one-class-in-a5")
@@ -813,6 +870,9 @@ assert all(solvable(H, 5) for H in SUBS_A5 if len(H) < 60) and not solvable(A5, 
 done("grp.zoo.false-all-proper-subgroups-solvable-means-solvable")
 assert conj(t12, x5) == P("(1 3 4 5 2)") and P("(1 3 4 5 2)") not in cx
 assert conj_set(t12, cx) == frozenset(conj(g, x2) for g in A5)
+c123 = P("(1 2 3)", 4)
+cl123 = frozenset(conj(g, c123) for g in A4)
+assert len(cl123) == 4 and conj(P("(1 2)", 4), c123) == P("(1 3 2)", 4) and P("(1 3 2)", 4) not in cl123
 done("grp.zoo.false-automorphisms-fix-each-class")
 
 # ---------------------------------------------------------------------------
@@ -826,6 +886,9 @@ done("x.grp.zoo.a5-and-s5.01")
 assert len(centraliser(P("(1 2 3)(4 5)"), S5)) == 6 and len(types["32"]) == 20
 assert len(centraliser(P("(1 2 3 4)"), S5)) == 4 and len(types["4"]) == 30
 assert centraliser(P("(1 2 3)(4 5)"), S5) == frozenset(power(P("(1 2 3)(4 5)"), k) for k in range(6))
+sols = {k: sum(1 for g in S5 if power(g, k) == E) for k in (2, 3, 4, 6)}
+assert sols == {2: 26, 3: 21, 4: 56, 6: 66}
+assert all(sols[k] % __import__("math").gcd(k, 120) == 0 for k in sols)
 done("x.grp.zoo.a5-and-s5.02")
 
 assert 6 not in order_stats(A5) and 6 in order_stats(S5) and 4 not in order_stats(A5)
@@ -912,4 +975,14 @@ assert len([s for s in S5 if act[s][0] == 1]) == 20
 assert cycle_type(act[P("(1 2)")]) == (2, 2, 2) and sign(act[P("(1 2)")]) == -1
 assert {act[s] for s in A5} <= {p for p in permutations(range(1, 7)) if sign(tuple(p)) == 1}
 assert cycle_type(act[x5]) == (5, 1)
+assert {act[s][0] for s in A5} == set(range(1, 7))
+NP = normaliser(P5, S5)
+assert all(type_name(h) == "22" for h in NP if order(h) == 2) and sum(1 for h in NP if order(h) == 2) == 5
+assert all(type_name(h) != "2" for Q in fives for h in normaliser(Q, S5))
+# images of the 3-cycles: two disjoint 3-cycles, even (round 1, objection 14)
+assert all(cycle_type(act[s]) == (3, 3) and sign(act[s]) == 1 for s in types["3"])
+assert closure(types["3"]) == A5set
+# the six subgroups of order 5 of A_5 are those of S_5, and conjugation by s is c_s on them (objection 13)
+assert set(fives) == {H for H in SUBS_A5 if len(H) == 5}
+assert all(frozenset(conj(s, g) for g in Q) == conj_set(s, Q) for s in S5 for Q in fives)
 done("x.grp.zoo.a5-and-s5.16")

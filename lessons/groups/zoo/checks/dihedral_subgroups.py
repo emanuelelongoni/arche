@@ -215,6 +215,31 @@ assert norm6 == {frozenset([G6.e]), G6.gen([G6.rot(3)]), G6.gen([G6.rot(2)]), G6
                  G6.gen([G6.rot(2), G6.refl(0)]), G6.gen([G6.rot(2), G6.refl(1)]), frozenset(G6.els)}
 # the three subgroups of order 4 in D_6 all contain r^3
 assert all(G6.rot(3) in H for H in SUBS[6] if len(H) == 4)
+# conjugating by a reflection adds nothing in D_6: (s r^j) s (s r^j) = s r^(2j); conjugates of sr have odd exponent
+for j in range(6):
+    assert G6.conj(G6.refl(j), G6.s) == G6.refl(2 * j) and (2 * j) % 6 in (0, 2, 4)
+    assert G6.conj(G6.rot(j), G6.refl(1)) == G6.refl(1 - 2 * j)
+    assert G6.conj(G6.refl(j), G6.refl(1)) == G6.refl(2 * j - 1)
+    assert G6.conj(G6.rot(j), G6.refl(1))[1] % 2 == 1 and G6.conj(G6.refl(j), G6.refl(1))[1] % 2 == 1
+# round 2: conjugation by s r^j is conjugation by r^j followed by conjugation by s (D_5 and D_6), so
+# the conjugates by rotations and by s are all the conjugates; rotations fix rotations; in D_5 the
+# conjugates of s by rotations are all five reflections; in D_6, r^j sends s r^m to s r^(m-2j) and s
+# sends it to s r^(-m), both keeping the parity of m, and the first reaches every exponent of that parity
+for G in (G5, G6):
+    n = G.n
+    for j in range(n):
+        for x in G.els:
+            assert G.conj(G.refl(j), x) == G.conj(G.s, G.conj(G.rot(j), x))
+            if x[0] == 0:
+                assert G.conj(G.rot(j), x) == x
+    for x in G.els:
+        by_r_and_s = {G.conj(G.rot(j), x) for j in range(n)} | {G.conj(G.s, G.conj(G.rot(j), x)) for j in range(n)}
+        assert by_r_and_s == {G.conj(g, x) for g in G.els}
+assert {G5.conj(G5.rot(j), G5.s) for j in range(5)} == {G5.refl(k) for k in range(5)}
+for m in range(6):
+    assert {G6.conj(G6.rot(j), G6.refl(m)) for j in range(6)} == {G6.refl(m - 2 * j) for j in range(6)} \
+        == {G6.refl(k) for k in range(6) if k % 2 == m % 2}
+    assert G6.conj(G6.s, G6.refl(m)) == G6.refl(-m) and (-m) % 2 == m % 2
 done("grp.zoo.pair-d5-and-d6")
 
 # --- grp.zoo.dn-centre ---------------------------------------------------------------------
@@ -300,6 +325,7 @@ for n in NS:
         # also by the two reflections s r^k and s r^(k+d), whose product is r^d
         assert H == G.gen([G.refl(k), G.refl(k + d)])
         assert G.mul(G.refl(k), G.refl(k + d)) == G.rot(d)
+        assert (G.refl(k) == G.refl(k + d)) == (d == n)
     listed = list(cl.values()) + list(dl.values())
     assert len(set(listed)) == len(listed) == tau(n) + sigma(n)
     assert set(listed) == SUBS[n]
@@ -371,7 +397,7 @@ def endo_from_images(G, x, y):
     return f, hom and len(set(f.values())) == len(G.els)
 
 
-for n in range(1, 13):
+for n in range(1, 21):
     G = GROUPS[n]
     autos = []
     for x in G.els:
@@ -394,12 +420,48 @@ for n in range(3, 21):
     G = GROUPS[n]
     units = [a for a in range(n) if gcd(a, n) == 1]
     assert len(units) * n == n * phi(n)
-    for a, b, c, d in product(units, range(n), units, range(n)):
-        # phi_{a,b} sends r^c to (r^a)^c and s r^d to (s r^b)(r^a)^d
-        img_r = G.pw(G.rot(a), c)
-        img_s = G.mul(G.refl(b), G.pw(G.rot(a), d))
-        assert img_r == G.rot(a * c) and img_s == G.refl(b + a * d)
-done("grp.zoo.dn-automorphisms (count n = 1..12, composition law n = 3..20)")
+    for a, b, a2, b2 in product(units, range(n), units, range(n)):
+        # alpha_{a,b} sends r^(a') to (r^a)^(a') and s r^(b') to (s r^b)(r^a)^(b')
+        img_r = G.pw(G.rot(a), a2)
+        img_s = G.mul(G.refl(b), G.pw(G.rot(a), b2))
+        assert img_r == G.rot(a * a2) and img_s == G.refl(b + a * b2)
+# the remark after the proof: conjugation inside the affine group of Z/n. In the pair model s r^b is the
+# map x -> -(x + b), so x -> -x + 2c is s r^(-2c). Compute the conjugates as maps and read off (a, b).
+for n in range(3, 21):
+    G = GROUPS[n]
+    units = [a for a in range(n) if gcd(a, n) == 1]
+
+    def amap(a, c):
+        return tuple((a * x + c) % n for x in range(n))
+
+    def comp(p, q):  # p after q
+        return tuple(p[i] for i in q)
+
+    def minv(p):
+        out = [0] * n
+        for i, v in enumerate(p):
+            out[v] = i
+        return tuple(out)
+
+    rmap = tuple((x + 1) % n for x in range(n))
+    smap = tuple((-x) % n for x in range(n))
+    induced = {}
+    for a in units:
+        for c in range(n):
+            g = amap(a, c)
+            cr = comp(comp(g, rmap), minv(g))
+            cs = comp(comp(g, smap), minv(g))
+            assert cr == tuple((x + a) % n for x in range(n))
+            assert cs == tuple((-x + 2 * c) % n for x in range(n))
+            induced[(a, c)] = (a % n, (-2 * c) % n)
+    images = set(induced.values())
+    if n % 2:
+        assert len(images) == len(induced) == n * phi(n)
+        assert images == {(a, b) for a in units for b in range(n)}
+    else:
+        assert len(images) == n * phi(n) // 2
+        assert induced[(1, n // 2)] == induced[(1, 0)] == (1, 0)
+done("grp.zoo.dn-automorphisms (all automorphisms by brute force n = 1..20, composition law and affine-conjugation remark n = 3..20)")
 
 # --- grp.zoo.false-all-reflections-are-conjugate --------------------------------------------
 G4 = GROUPS[4]
@@ -408,6 +470,16 @@ assert c == frozenset([G4.refl(0), G4.refl(2)]) and G4.refl(1) not in c
 for n in range(3, 21, 2):
     G = GROUPS[n]
     assert next(C for C in G.classes() if G.s in C) == frozenset(G.refl(k) for k in range(n))
+# geometry, in the labelling of the defining lesson (s: v_k -> v_(-k), r: v_k -> v_(k+1)), where s r^k is
+# x -> -(x + k): for even n the axis of s r^k passes through vertices (fixes a vertex) iff k is even.
+for n in range(4, 21, 2):
+    for k in range(n):
+        fixed = [x for x in range(n) if (-(x + k)) % n == x]
+        assert (len(fixed) == 2) == (k % 2 == 0) and len(fixed) in (0, 2)
+# in D_4, s fixes v_0, v_2 and s r^2 fixes v_1, v_3: the two diagonals; s r, s r^3 fix no vertex
+assert [x for x in range(4) if (-x) % 4 == x] == [0, 2]
+assert [x for x in range(4) if (-(x + 2)) % 4 == x] == [1, 3]
+assert all((-(x + k)) % 4 != x for x in range(4) for k in (1, 3))
 done("grp.zoo.false-all-reflections-are-conjugate")
 
 # --- grp.zoo.false-group-of-even-order-has-a-central-involution ------------------------------
@@ -613,6 +685,9 @@ for n in NS:
         # the inner automorphisms are r -> r^(+-1), s -> s r^(even)
         imgs = {(G.conj(g, G.r), G.conj(g, G.s)) for g in G.els}
         assert imgs == {(G.rot(a), G.refl(b)) for a in (1, -1) for b in range(0, 2 * n, 2)}
+        # b runs over the subgroup of Z/n generated by 2: all of Z/n for odd n, the even residues for even n
+        assert {b % n for b in range(0, 2 * n, 2)} == (set(range(n)) if n % 2 else set(range(0, n, 2)))
+        assert len(imgs) == (2 * n if n % 2 else n) == len(inn)
 done("x.grp.zoo.dihedral-subgroups-and-centre.12")
 
 # 13: <r> is characteristic for n >= 3: it is the only cyclic subgroup of order n; not for n = 2
@@ -659,6 +734,8 @@ for n in NS:
     expect = 2 * tau(n) + (tau(n // 2) if n % 2 == 0 else 0)
     assert ncl == expect, (n, ncl, expect)
     assert expect <= 3 * tau(n)
+    # fewer classes than subgroups exactly when n >= 3
+    assert (ncl < len(SUBS[n])) == (n >= 3) and ncl <= len(SUBS[n])
     if n <= 8:
         assert ncl == [2, 5, 4, 8, 4, 10, 4, 11][n - 1]
     # (c) subgroups of equal order are always conjugate exactly when n is odd

@@ -1,5 +1,18 @@
 # Proposals from the grp.foundations cluster to the orchestrating session.
-techniques: []
+techniques:
+- id: tech.expand-and-cancel
+  name: Expand a product and cancel
+  move: Write a group law as an equation between two words, expand both sides and cancel equal factors
+    from the outside in until a commutation relation or a smaller law is left.
+  instances:
+  - grp.foundations.square-law-abelian
+  - grp.foundations.shifted-power-law
+  - grp.foundations.three-consecutive-powers
+  - grp.foundations.cube-law
+  near:
+  - tech.evaluate-a-product-two-ways
+  note: The blueprint of grp.foundations names this technique; it is in neither the registry nor any proposals
+    file. Lesson 05 does not tag it until it is registered.
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
@@ -27,6 +40,12 @@ requests:
     symmetric-group-of-set -> grp.foundations.eg-bijections-of-a-set; general-linear-group -> grp.foundations.eg-invertible-matrices;
     left-axioms-suffice -> grp.foundations.one-sided-axioms; division-axioms -> grp.foundations.division-characterisation;
     finite-cancellative-semigroup -> grp.foundations.finite-cancellative-monoid; finite-group-finite-orders
-    -> grp.foundations.finite-group-is-torsion. Either the blueprint could record these as aliases, or
-    the gate could accept an alias list.'
-notes: []
+    -> grp.foundations.finite-group-is-torsion; order-invariants -> grp.foundations.order-of-conjugate;
+    false-infinite-group-infinite-order -> grp.foundations.false-torsion-group-is-finite (its contrapositive);
+    conjugate-power -> grp.foundations.order-of-conjugate (statement 1); false-power-of-product -> grp.foundations.false-square-of-product
+    and grp.foundations.false-inverse-of-product-keeps-the-order. Either the blueprint could record these
+    as aliases, or the gate could accept an alias list.'
+notes:
+- The blueprint names tech.replace-exponent-by-gcd for lesson order-of-power; it is not in the registry,
+  so lesson 06 does not tag it. Proof B of grp.foundations.roots-of-identity-among-powers makes that move;
+  if it is registered, lessons 04, 06 and 12 can tag it.

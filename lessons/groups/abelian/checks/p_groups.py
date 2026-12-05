@@ -479,6 +479,8 @@ assert sorted(g for g in M32.elems if M32.order(g) == 2) == [15, 17, 31]
 assert complement_set(M32, M32.cyclic(3)) == {M32.cyclic(15), M32.cyclic(31)}
 assert is_direct(M32, [M32.cyclic(3), M32.cyclic(31)])
 assert sorted(g for g in M32.elems if M32.order(g) == 8) == [3, 5, 11, 13, 19, 21, 27, 29]
+assert sorted(g for g in cp(8, 2).elems if cp(8, 2).order(g) == 2) == [(0, 1), (4, 0), (4, 1)]  # x.grp.abelian.p-groups.04 (b): three in C_8 x C_2
+assert all(g not in M32.cyclic(3) for g in (15, 31)) and M32.mul(17, 31) == 15
 done("x.grp.abelian.p-groups.04")
 
 # --- Exercise 5: C_9 x C_3 ----------------------------------------------------------------------------
@@ -519,7 +521,18 @@ for p, part, H in SMALL:
             assert bool(H.complements(H.cyclic(cc))) == (cc not in Hp)
     assert all(H.complements(h) for h in H.subgroups()) == (H.max_order() <= p)
 assert C4.complements(C4.cyclic((2,))) == [] and len(quotient(C4, C4.cyclic((2,))).elems) == 2
-instances("x.grp.abelian.p-groups.10", "(a) and (b) in every abelian p-group of order at most 32 listed; (c) the witness C_4")
+for p, part, H in SMALL:  # x.grp.abelian.p-groups.10 (c), what is true: a lift of the generating coset of the same order generates a complement
+    if len(H.elems) > 16:
+        continue
+    for h in H.subgroups():
+        Q = quotient(H, h)
+        if Q.max_order() != len(Q.elems):
+            continue
+        for g in H.elems:
+            if H.order(g) == len(Q.elems) and Q.order(coset_of(Q, H, g)) == len(Q.elems):
+                assert H.cyclic(g) & h == {H.e} and len(H.cyclic(g)) * len(h) == len(H.elems)
+instances("x.grp.abelian.p-groups.10", "(a) and (b) in every abelian p-group of order at most 32 listed; (c) the witness C_4, "
+          "and the true version of (c) in those of order at most 16")
 
 
 # --- Exercise 11: two decompositions with no common factor -----------------------------------------------
@@ -561,6 +574,10 @@ instances("x.grp.abelian.p-groups.13", "p = 2, 3: three types with largest order
 for G in (cp(12, 2), cp(4, 6), cp(6, 6), cp(2, 4, 3), cp(9, 6), cp(10, 4)):
     n = G.max_order()
     assert all(G.complements(G.cyclic(g)) for g in G.elems if G.order(g) == n)
+    # x.grp.abelian.p-groups.16, what else: the number of complements is the index, outside p-groups too
+    assert all(len(G.complements(G.cyclic(g))) == len(G.elems) // n for g in G.elems if G.order(g) == n)
+G = cp(12, 2)
+assert G.order((1, 1)) == 12 == G.max_order() and len(G.complements(G.cyclic((1, 1)))) == 2
 instances("x.grp.abelian.p-groups.14", "C12xC2, C4xC6, C6xC6, C2xC4xC3, C9xC6, C10xC4")
 
 
@@ -572,6 +589,9 @@ def mord(a, m):
     return k
 
 
+assert mord(3, 4) == 2 and mord(3, 8) == 2 and 3 % 8 != 1  # x.grp.abelian.p-groups.17: k <= 3
+for j in range(1, 14):  # x.grp.abelian.p-groups.17: 3^(2^j) = 1 + 2^(j+2) t with t odd, for j >= 1
+    assert (pow(3, 2 ** j) - 1) % 2 ** (j + 2) == 0 and (pow(3, 2 ** j) - 1) // 2 ** (j + 2) % 2 == 1
 for k in range(3, 14):
     m = 2 ** k
     assert mord(5, m) == 2 ** (k - 2) and mord(3, m) == 2 ** (k - 2)
@@ -593,7 +613,8 @@ for p in (3, 5, 7, 11, 13):
             assert (pow(1 + p, p ** j) - 1) % p ** (j + 1) == 0 and t % p != 0
         assert any(mord(g, m) == p ** (k - 1) * (p - 1) for g in range(2, m) if gcd(g, m) == 1)
 assert pow(3, 2) == 1 + 2 ** 3  # the binomial step fails for p = 2: 3^2 = 1 + 2^3, not 1 + 2^2 times an odd number
-instances("x.grp.abelian.p-groups.17", "p = 3, 5, 7, 11, 13 and p^k <= 200000: |1 + p| = p^(k-1), and a generator exists")
+instances("x.grp.abelian.p-groups.17", "p = 3, 5, 7, 11, 13 and p^k <= 200000: |1 + p| = p^(k-1), and a generator exists; "
+          "for p = 2, 3^(2^j) = 1 + 2^(j+2) t with t odd for 1 <= j <= 13, and |3| = 2^(k-2) mod 2^k for 3 <= k <= 13")
 
 # --- Exercise 16 (instances only): complements of a factor ----------------------------------------------
 for p, rng in ((2, (1, 2, 3)), (3, (1, 2))):
@@ -601,4 +622,5 @@ for p, rng in ((2, (1, 2, 3)), (3, (1, 2))):
         for bb in rng:
             G = cp(p ** a, p ** bb)
             assert len(G.complements(G.cyclic((1, 0)))) == p ** min(a, bb)
-instances("x.grp.abelian.p-groups.16", "complements of <x> in C_(p^a) x C_(p^b) number p^min(a, b) for p = 2, a, b <= 3 and p = 3, a, b <= 2; index count in the loop above")
+instances("x.grp.abelian.p-groups.16", "complements of <x> in C_(p^a) x C_(p^b) number p^min(a, b) for p = 2, a, b <= 3 and p = 3, a, b <= 2; "
+          "index count in the loop above, and in the six groups of Exercise 14 that are not p-groups")

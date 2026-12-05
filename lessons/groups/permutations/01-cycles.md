@@ -17,11 +17,13 @@ assumes:
   - id: grp.cosets.coset
     reason: Proof B of |S_n| = n! identifies the permutations sending n to a given point with a left coset of the stabiliser of n; Exercises 15 and 17 identify sets of permutations, and orbits of a left multiplication, with cosets.
   - id: grp.cosets.index
-    reason: Proof B of |S_n| = n! and Exercise 15 count the left cosets of a subgroup.
+    reason: Proof B of |S_n| = n! and Exercise 15 count the left cosets of a subgroup; Exercise 16(b) asks for the index of the symmetries of a square in S_4; and the paragraph comparing the two proofs of |S_n| = n! says that S_{k-1}, as the stabiliser of k, has index k in S_k.
   - id: grp.cosets.lagrange
     reason: Proof B of |S_n| = n!, Exercise 15 and Exercise 16(b) use |G| = [G:H] |H|, the last to find the index of the symmetries of a square in S_4. Proof A of |S_n| = n! does not use it.
   - id: grp.homs.homomorphism
     reason: The theorem that a bijection of sets gives an isomorphism of symmetric groups, and Proof B of |S_n| = n!, need the notion of an isomorphism, a bijective homomorphism; Exercise 22 uses that isomorphic groups have the same order.
+  - id: grp.foundations.units-mod-n
+    reason: The second case of the pair inverts 2 modulo 7, Exercise 12 shows that x -> 3x + 1 modulo 8 and x -> 2x modulo 9 are bijections by inverting 3 and 2, and Exercise 19(c) cancels a residue x prime to M and speaks of the powers of 2 modulo M; all use that a residue prime to the modulus is invertible.
   - id: grp.zoo.s3
     reason: Exercise 16(a) identifies S_3 with the group of symmetries of an equilateral triangle, which has six elements.
   - id: grp.zoo.d4
@@ -62,7 +64,7 @@ connections:
     reason: Cayley's theorem embeds a group G in Sym(G) by sending g to left multiplication by g; Exercise 17 finds the cycles of that permutation.
 checks:
   scripts: [checks/cycles.py]
-  attack: {date: 2026-12-05, objections: 19, open: 0, note: "one round so far: round 1 read the whole lesson"}
+  attack: {date: 2026-12-05, objections: 26, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 23 units changed in round 1 or named in its error and gap objections, with the front matter and Connections"}
 ---
 
 # Permutations, cycle notation and the disjoint cycle decomposition
@@ -201,14 +203,14 @@ Let $n \ge 2$ and suppose $|S_{n-1}| = (n-1)!$. Let $H = \lbrace \sigma \in S_n 
 
 *$H$ is isomorphic to $S_{n-1}$.* An element $\sigma \in H$ maps $\lbrace 1, \dots, n-1 \rbrace$ into itself, because $\sigma$ is injective and already sends $n$ to $n$. It maps them onto themselves: a point $i \le n - 1$ is $\sigma(j)$ for some $j$, since $\sigma$ is surjective, and $j \ne n$ because $\sigma(n) = n \ne i$. So its restriction $\sigma'$ to these points is a permutation of them. The map $\sigma \mapsto \sigma'$ respects products, because restricting a composite is composing the restrictions. It has an inverse: extend a permutation of $\lbrace 1, \dots, n-1 \rbrace$ by $n \mapsto n$. So it is an isomorphism ([[grp.homs.homomorphism]]), and $|H| = |S_{n-1}| = (n-1)!$.
 
-*The left cosets of $H$.* For each point $i$ let $T_i = \lbrace \sigma \in S_n : \sigma(n) = i \rbrace$. Each $T_i$ is non-empty: it contains $e$ if $i = n$ and the transposition $(i\,n)$ otherwise. Choose $\tau \in T_i$. If $\sigma \in T_i$ then $(\tau^{-1}\sigma)(n) = \tau^{-1}(i) = n$, so $\tau^{-1}\sigma \in H$ and $\sigma \in \tau H$. Conversely, if $h \in H$ then $(\tau h)(n) = \tau(n) = i$. So $T_i = \tau H$ is a left coset of $H$ ([[grp.cosets.coset]]). Every permutation lies in exactly one $T_i$, namely the one with $i = \sigma(n)$, so the left cosets of $H$ are exactly $T_1, \dots, T_n$, and these are $n$ different sets. So $[S_n : H] = n$ ([[grp.cosets.index]]).
+*The left cosets of $H$.* For each point $i$ let $T_i = \lbrace \sigma \in S_n : \sigma(n) = i \rbrace$. Each $T_i$ is non-empty: it contains $e$ if $i = n$ and the transposition $(i\,n)$ otherwise. Choose $\tau \in T_i$. If $\sigma \in T_i$ then $(\tau^{-1}\sigma)(n) = \tau^{-1}(i) = n$, so $\tau^{-1}\sigma \in H$ and $\sigma \in \tau H$. Conversely, if $h \in H$ then $(\tau h)(n) = \tau(n) = i$. So $T_i = \tau H$ is a left coset of $H$ ([[grp.cosets.coset]]), for any choice of $\tau \in T_i$. Conversely every left coset is one of the $T_i$: a left coset is $\sigma H$ for some $\sigma \in S_n$, and taking $\tau = \sigma$ above, with $i = \sigma(n)$, shows $\sigma H = T_{\sigma(n)}$. Every permutation $\sigma$ lies in exactly one $T_i$, namely $T_{\sigma(n)}$, so $T_1, \dots, T_n$ are disjoint, and being non-empty they are $n$ different sets. So the left cosets of $H$ are exactly $T_1, \dots, T_n$, and $[S_n : H] = n$ ([[grp.cosets.index]]).
 
 By Lagrange's theorem ([[grp.cosets.lagrange]]), $|S_n| = [S_n : H]\,|H| = n \cdot (n-1)! = n!$. $\blacksquare$
 
-*Uses.* [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].
+*Uses.* [[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].
 *Packaging.* Induction on $n$.
 
-**Comparing the two proofs.** The ideas are close. Proof B sorts the permutations by the value $\sigma(n)$, which is one choice of Proof A (made for the point $n$ first instead of $1$), and then recognises the piles as cosets of a subgroup, so that the rest of the count is the induction hypothesis. Proof A needs nothing but counting. Proof B needs Lagrange's theorem, and in return shows a structure that Proof A hides: a chain $S_1 \le S_2 \le \cdots \le S_n$, with $S_{k-1}$ of index $k$ in $S_k$, whose cosets are labelled by points. It is the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) for $S_n$ acting on its $n$ points, before actions have been defined. The subgroups of index $n$ in $S_n$ return in [[grp.permutations.index-n-subgroups]].
+**Comparing the two proofs.** The ideas are close. Proof B sorts the permutations by the value $\sigma(n)$, which is one choice of Proof A (made for the point $n$ first instead of $1$), and then recognises the piles as cosets of a subgroup, so that the rest of the count is the induction hypothesis. Proof A needs nothing but counting. Proof B needs Lagrange's theorem, and in return shows a structure that Proof A hides: a chain from $S_1$ up to $S_n$ in which $S_{k-1}$, identified with the stabiliser of $k$ in $S_k$ (extend a permutation of $\lbrace 1, \dots, k-1 \rbrace$ by fixing $k$), has index $k$ in $S_k$, with its cosets labelled by points. It is the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) for $S_n$ acting on its $n$ points, before actions have been defined. The subgroups of index $n$ in $S_n$ return in [[grp.permutations.index-n-subgroups]].
 
 <!-- unit: kind=proof id=grp.permutations.sym-depends-only-on-cardinality.proof-relabel of=grp.permutations.sym-depends-only-on-cardinality check=attacked -->
 **Proof that a bijection of sets gives an isomorphism of symmetric groups.**
@@ -305,7 +307,7 @@ Let $O_1, \dots, O_r$ be the orbits of $\sigma$ with at least two points; there 
 *Uses.* [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle]].
 *Packaging.* Direct, with an explicit construction; uniqueness by identifying each factor.
 
-<!-- unit: kind=proof id=grp.permutations.cycle-decomposition.proof-induction-on-support of=grp.permutations.cycle-decomposition check=none -->
+<!-- unit: kind=proof id=grp.permutations.cycle-decomposition.proof-induction-on-support of=grp.permutations.cycle-decomposition check=attacked -->
 **Proof B of the decomposition: peel off one cycle at a time.**
 
 *Idea.* Follow one moved point until it returns, and write down that cycle $c$. Then $c^{-1}\sigma$ moves fewer points than $\sigma$, so it decomposes by induction. This is how a decomposition is found by hand.
@@ -340,7 +342,7 @@ So $\sigma = c\rho = c\,c_2 \cdots c_r$, where $c$ has support $A$, disjoint fro
 **Comparing the two proofs.** Proof A starts from a structure attached to $\sigma$, the partition of $X$ into orbits of the subgroup $\langle\sigma\rangle$, and reads off all the cycles at once. Proof B is an algorithm: find one cycle, remove it, repeat; it is what one does with pencil and paper. They differ in what they need and what they extend to.
 
 - Proof A uses the proposition on orbits, which holds for any set; only the step "finitely many orbits, each finite" uses finiteness. On an infinite set the same picture survives: the orbits still partition the set, the finite ones are still cycles, and the infinite ones are copies of $n \mapsto n + 1$ on $\mathbb{Z}$ ([[grp.permutations.false-infinite-decomposition]]). It is the case of a cyclic group of the partition of a set into orbits ([[grp.actions.orbits-partition]]).
-- Proof B uses finiteness in one place: the points $a, \sigma(a), \sigma^2(a), \dots$ lie in a finite set, so two coincide. For a permutation of finite support of any set, replace "the finite set $X$" there by "the finite set $\operatorname{supp}(\sigma)$", which contains these points because $\sigma$ maps its support to itself (the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]); with that one change the proof gives the decomposition for such permutations (Exercise 18). It needs the statement strengthened (the support of each factor is an orbit of $\sigma$, so lies inside the support of $\sigma$) for the induction to close.
+- Proof B uses finiteness in two places: the points $a, \sigma(a), \sigma^2(a), \dots$ lie in a finite set, so two coincide; and the strong induction on the number of moved points needs that number to be finite. For a permutation of finite support of any set, the second is the hypothesis, and $\rho = c^{-1}\sigma$ again has finite support, since $\operatorname{supp}(\rho) \subseteq \operatorname{supp}(\sigma)$. For the first, replace "the finite set $X$" by "the finite set $\operatorname{supp}(\sigma)$", which contains these points because $\sigma$ maps its support to itself (the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]). With that change the proof gives the decomposition for such permutations (Exercise 18). It needs the statement strengthened (the support of each factor is an orbit of $\sigma$, so lies inside the support of $\sigma$) for the induction to close.
 
 <!-- unit: kind=proof id=grp.permutations.sn-nonabelian.proof-two-transpositions-sharing-a-point of=grp.permutations.sn-nonabelian check=attacked -->
 **Proof that $\operatorname{Sym}(X)$ is abelian exactly when $|X| \le 2$.**
@@ -373,8 +375,8 @@ $S_4$ has $24 = 4!$ elements:
 
 The counts: a transposition is a choice of $2$ points from $4$, $6$ ways. Three points can be arranged into a $3$-cycle in $2$ ways, $(a\,b\,c)$ or $(a\,c\,b)$, and there are $4$ choices of the three points. A $4$-cycle written to start at $1$ is $(1\,b\,c\,d)$ with $b, c, d$ the other three points in some order, $3! = 6$ ways, and each $4$-cycle has exactly one spelling starting at $1$. A pair of disjoint transpositions is determined by the partner of $1$, $3$ ways. And $1 + 6 + 3 + 8 + 6 = 24$, so by the uniqueness in [[grp.permutations.cycle-decomposition]] the list is complete and has no repeats.
 
-<!-- unit: kind=example id=grp.permutations.eg-cycles-products-right-to-left check=script -->
-**Example (products of cycles that are not disjoint, computed from the right).** To find where a product sends a point, pass the point through the factors from right to left. Then start the answer's next cycle at the image, until the cycle closes.
+<!-- unit: kind=example id=grp.permutations.eg-cycles-products-right-to-left check=attacked,script -->
+**Example (products of cycles that are not disjoint, computed from the right).** To find where a product sends a point, pass the point through the factors from right to left. Write the image as the next entry of the current cycle of the answer, and repeat until the cycle closes; then start a new cycle at the least point not yet seen.
 
 *$(1\,2\,3)(2\,3\,4)$ in $S_4$.* $1$: the factor $(2\,3\,4)$ fixes $1$, then $(1\,2\,3)$ sends $1 \mapsto 2$; so $1 \mapsto 2$. $2$: $2 \mapsto 3$, then $3 \mapsto 1$; so $2 \mapsto 1$. The cycle $(1\,2)$ closes. $3$: $3 \mapsto 4$, then $4$ is fixed; so $3 \mapsto 4$. $4$: $4 \mapsto 2$, then $2 \mapsto 3$; so $4 \mapsto 3$. Hence
 
@@ -457,7 +459,7 @@ A second witness fails for a different reason. Let $t$ exchange $2j$ and $2j + 1
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.permutations.cycles.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cycles.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** (a) Write in cycle notation the permutation $\sigma$ of $\lbrace 1, \dots, 7 \rbrace$ with $1 \mapsto 4$, $2 \mapsto 6$, $3 \mapsto 1$, $4 \mapsto 3$, $5 \mapsto 7$, $6 \mapsto 2$, $7 \mapsto 5$.
 
 (b) Write $\tau = (1\,5\,2)(3\,7)$, a permutation of $\lbrace 1, \dots, 7 \rbrace$, in two-line and in one-line notation.
@@ -481,7 +483,7 @@ A second witness fails for a different reason. Let $t$ exchange $2j$ and $2j + 1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cycles.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cycles.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** In $S_5$, composing right to left:
 
 (a) Write $(1\,2\,3\,4)(2\,4\,5)$ as a product of disjoint cycles.
@@ -676,7 +678,7 @@ In a group each equation has exactly one solution, found by multiplying by inver
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cycles.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.cycles.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, put in the right order, prove by strong induction on the number of points that $\sigma$ moves that *every permutation $\sigma$ of a finite set $X$ is a product of pairwise disjoint cycles whose supports lie in $\operatorname{supp}(\sigma)$.* Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
 
 - **A.** Then $\sigma = c\rho$. The support $A$ of $c$ is disjoint from $\operatorname{supp}(\rho)$, which contains the supports of the cycles found for $\rho$; so $c\rho$ is a product of pairwise disjoint cycles with supports in $\operatorname{supp}(\sigma)$.
@@ -704,7 +706,7 @@ Line H is false in general: for $\sigma = (1\,2)(3\,4)$ and $a = 1$, $A = \lbrac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cycles.10 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.cycles.10 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 10.** Step (1) is missing from this part of the uniqueness proof for the disjoint cycle decomposition. Exactly one of the candidates (i)–(iv) below supplies it with a valid reason. Which?
 
 > Suppose $\sigma = d_1 d_2 \cdots d_s$, where $d_1, \dots, d_s$ are pairwise disjoint cycles of length at least $2$, and let $D$ be the support of $d_1$. Let $z \in D$.
@@ -727,7 +729,7 @@ The candidates for step (1):
 
 (ii) is correct, and needs both of its halves. The disjointness gives that the other factors do nothing to $z$. The right-to-left convention gives that $d_1$, the leftmost factor, acts last, so nothing acts after it. (If $d_1$ were not the leftmost factor, one would also need that the factors to its left fix $d_1(z)$, which holds because $d_1(z) \in D$; this is how Proof A of [[grp.permutations.cycle-decomposition]] treats a factor in any position.)
 
-(i) does not follow: that $\sigma$ moves $z$ says nothing about where it sends $z$. (iii) uses the other convention: in $d_1 d_2 \cdots d_s$ the factor $d_1$ acts last, not first. Its conclusion is true, but the reason given computes the product $d_2 \cdots d_s d_1$, which equals $\sigma$ only because disjoint cycles commute, a fact the candidate does not invoke. (iv) never says why $z$ lies outside the supports of $d_2, \dots, d_s$; the hypothesis that makes this true, disjointness, is not used, and without it the step fails (for $(1\,2)(2\,3)$ and $z = 2$, the factor $(2\,3)$ moves $z$).
+(i) does not follow: that $\sigma$ moves $z$ says nothing about where it sends $z$. (iii) uses the other convention: in $d_1 d_2 \cdots d_s$ the factor $d_1$ acts last, not first. Its conclusion is true, but the reason given reads the word left to right, which computes $d_s \cdots d_2 d_1$; that equals $\sigma$ only because disjoint cycles commute, a fact the candidate does not invoke. (iv) never says why $z$ lies outside the supports of $d_2, \dots, d_s$; the hypothesis that makes this true, disjointness, is not used, and without it the step fails (for $(1\,2)(2\,3)$ and $z = 2$, the factor $(2\,3)$ moves $z$).
 
 Step (3) uses that the orbit of $z$ is the set of $\sigma^k(z)$ with $k \ge 0$ when the orbit is finite, by Part 2 of [[grp.permutations.orbits-of-a-permutation]].
 
@@ -865,7 +867,7 @@ $$\frac{|S_n|}{|H_A|} = \frac{n!}{k!\,(n-k)!} .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cycles.16 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cycles.16 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 16.** (a) Label the corners of an equilateral triangle $1, 2, 3$. Each symmetry of the triangle permutes the corners. Write in cycle notation the permutation given by each of the six symmetries (three rotations and three reflections). Which elements of $S_3$ arise, and from how many symmetries each?
 
 (b) Label the corners of a square $1, 2, 3, 4$ in order round it. List, in cycle notation, the permutations of the corners that come from symmetries of the square. They form a subgroup of $S_4$; what is its index? Give one permutation of the corners that does not come from a symmetry.
@@ -926,7 +928,7 @@ For example, in $S_3$ with $g = (1\,2\,3)$, $\lambda_g$ has the two $3$-cycles $
 
 (b) As $X$ is infinite it contains distinct points $x_0, x_1, x_2, \dots$. Let $t$ exchange $x_{2j}$ and $x_{2j+1}$ for every $j \ge 0$ and fix every other point. Then $t$ is a bijection (it is its own inverse) and moves infinitely many points.
 
-(c) Let $\sigma$ be finitary and $S = \operatorname{supp}(\sigma)$, a finite set. By the lemma in Proof A of [[grp.permutations.disjoint-permutations-commute]], $\sigma$ maps $S$ into $S$, and so onto $S$, being injective on a finite set. So the restriction $\sigma|_S$ is a permutation of the finite set $S$. By [[grp.permutations.cycle-decomposition]], $\sigma|_S = c_1 \cdots c_r$ with pairwise disjoint cycles of length at least $2$ on $S$. Extend each $c_i$ to $X$ by fixing every point outside $S$. The product of the extended cycles agrees with $\sigma$ on $S$, and both fix every point outside $S$, so it equals $\sigma$. For uniqueness, any factorisation of $\sigma$ into disjoint cycles has its cycles' supports inside $S$, since a point moved by one of the cycles is moved by $\sigma$ (the evaluation stated at the start of [[grp.permutations.cycle-decomposition.proof-induction-on-support]]); restricting to $S$ gives a factorisation of $\sigma|_S$, which is unique up to order. Alternatively, Proof B of the theorem applies with one change: where it says that the points $a, \sigma(a), \sigma^2(a), \dots$ lie in the finite set $X$, say instead that they lie in the finite set $\operatorname{supp}(\sigma)$, which $\sigma$ maps to itself by the lemma just cited. Nothing else in that proof uses finiteness of $X$.
+(c) Let $\sigma$ be finitary and $S = \operatorname{supp}(\sigma)$, a finite set. By the lemma in Proof A of [[grp.permutations.disjoint-permutations-commute]], $\sigma$ maps $S$ into $S$, and so onto $S$, being injective on a finite set. So the restriction $\sigma|_S$ is a permutation of the finite set $S$. By [[grp.permutations.cycle-decomposition]], $\sigma|_S = c_1 \cdots c_r$ with pairwise disjoint cycles of length at least $2$ on $S$. Extend each $c_i$ to $X$ by fixing every point outside $S$. The product of the extended cycles agrees with $\sigma$ on $S$, and both fix every point outside $S$, so it equals $\sigma$. For uniqueness, any factorisation of $\sigma$ into disjoint cycles has its cycles' supports inside $S$, since a point moved by one of the cycles is moved by $\sigma$ (the evaluation stated at the start of [[grp.permutations.cycle-decomposition.proof-induction-on-support]]); restricting to $S$ gives a factorisation of $\sigma|_S$, which is unique up to order. Alternatively, Proof B of the theorem applies with one change: where it says that the points $a, \sigma(a), \sigma^2(a), \dots$ lie in the finite set $X$, say instead that they lie in the finite set $\operatorname{supp}(\sigma)$, which $\sigma$ maps to itself by the lemma just cited. The other use of finiteness is the strong induction on the number of moved points, which needs only that this number is finite: that is the hypothesis, and $\rho = c^{-1}\sigma$ is again finitary, since $\operatorname{supp}(\rho) \subseteq \operatorname{supp}(\sigma)$. Nothing else in that proof uses finiteness of $X$.
 
 (d) The permutation $t$ of (b) has every orbit of size $2$ or $1$, and is not finitary.
 
@@ -1042,7 +1044,7 @@ where each $s_j$ is moved left past the $t_i$ and $s_i$ with $i \ne j$, all disj
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cycles.23 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cycles.23 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 23.** Write each permutation as a product of pairwise disjoint cycles.
 
 (a) The permutation of $\lbrace 1, \dots, 8 \rbrace$ with one-line notation $6\,4\,3\,2\,8\,1\,7\,5$.
@@ -1101,7 +1103,7 @@ Exercises 1, 2, 3, 4, 8, 10, 11, 12, 13, 16, 18, 22 and 23 use none of these tec
 
 ## Connections
 
-- **What this lesson uses.** The group axioms ([[grp.foundations.group]]); subgroups and the subgroup generated by one element ([[grp.foundations.subgroup]], [[grp.foundations.generated-subgroup]]); the order of an element ([[grp.foundations.order-of-element]]), in Exercises 13(c) and 17; cosets, the index and Lagrange's theorem ([[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]]); homomorphisms and isomorphisms ([[grp.homs.homomorphism]]); the fact that the classes of an equivalence relation partition a set ([[grp.order.equivalence-and-partition]]); and, in Exercise 16, the symmetry groups of the triangle and the square ([[grp.zoo.s3]], [[grp.zoo.d4]]). Lagrange's theorem is needed only for Proof B of $|S_n| = n!$, for Exercise 15 and for the index in Exercise 16(b); the main line of the lesson, from the definition of a cycle to the decomposition, uses none of it.
+- **What this lesson uses.** The group axioms ([[grp.foundations.group]]); subgroups and the subgroup generated by one element ([[grp.foundations.subgroup]], [[grp.foundations.generated-subgroup]]); the order of an element ([[grp.foundations.order-of-element]]), in Exercises 13(c) and 17; cosets, the index and Lagrange's theorem ([[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]]); homomorphisms and isomorphisms ([[grp.homs.homomorphism]]); the fact that the classes of an equivalence relation partition a set ([[grp.order.equivalence-and-partition]]); in Exercise 16, the symmetry groups of the triangle and the square ([[grp.zoo.s3]], [[grp.zoo.d4]]); and elementary arithmetic modulo $n$, chiefly that a residue prime to $n$ is invertible ([[grp.foundations.units-mod-n]]), in the pair, Exercise 12 and Exercise 19(c). Lagrange's theorem is needed only for Proof B of $|S_n| = n!$, for Exercise 15 and for the index in Exercise 16(b); the main line of the lesson, from the definition of a cycle to the decomposition, uses none of it.
 - **What it is a case of.** The orbits of a permutation are the orbits of the cyclic subgroup it generates, so [[grp.permutations.orbits-of-a-permutation]] is the partition of a set into orbits ([[grp.actions.orbits-partition]]) for a cyclic group, and Proof A of the decomposition is an argument about a group action before actions are defined. Proof B of $|S_n| = n!$ is the orbit–stabiliser count ([[grp.actions.orbit-stabiliser]]) for $S_n$ acting on its points.
 - **What uses it.** Everything else in this cluster. The decomposition makes the cycle type well defined ([[grp.permutations.cycle-type]]), from which come the order of a permutation ([[grp.permutations.order-from-cycle-type]]) and its conjugacy class ([[grp.permutations.conjugacy-is-cycle-type]]). The renaming formula of [[grp.permutations.sym-depends-only-on-cardinality]] is, inside one set, the relabelling rule for conjugates ([[grp.permutations.conjugation-relabels]]). Cayley's theorem ([[grp.permutations.cayley]]) makes every group a permutation group, so the symmetric groups contain all finite groups.
 - **What it is easily confused with.** Disjoint cycles commute; cycles in general do not, and commuting permutations need not be disjoint (the false statements above). The uniqueness of the decomposition is for disjoint factors only. One-line notation and cycle notation use the same symbols for different permutations. And the product depends on the convention: this library composes right to left, and some books compose left to right, which reverses every product ([[grp.permutations.eg-cycles-products-right-to-left]]).
@@ -1111,7 +1113,7 @@ Exercises 1, 2, 3, 4, 8, 10, 11, 12, 13, 16, 18, 22 and 23 use none of these tec
 
 Written by one agent on 4 December 2026.
 
-**Attack, round 1 (2026-12-05).** A second agent, given only the text, read the whole lesson, re-derived the proofs and solutions, and recomputed every concrete claim; it found all the computations correct. It raised the nineteen objections below. Every unit was examined. Units unchanged or changed only as the objections asked are marked `attacked`; units rewritten or added in answer to this round ([[grp.permutations.cycle-decomposition.proof-induction-on-support]], [[grp.permutations.eg-cycles-products-right-to-left]], [[x.grp.permutations.cycles.01]], [[x.grp.permutations.cycles.02]], [[x.grp.permutations.cycles.09]], [[x.grp.permutations.cycles.10]], [[x.grp.permutations.cycles.16]] and the new [[x.grp.permutations.cycles.23]]) have not been attacked since, and are marked `none` or `script` only.
+**Attack, round 1 (2026-12-05).** A second agent, given only the text, read the whole lesson, re-derived the proofs and solutions, and recomputed every concrete claim; it found all the computations correct. It raised the nineteen objections below. Every unit was examined. Units unchanged or changed only as the objections asked are marked `attacked`; units rewritten or added in answer to this round ([[grp.permutations.cycle-decomposition.proof-induction-on-support]], [[grp.permutations.eg-cycles-products-right-to-left]], [[x.grp.permutations.cycles.01]], [[x.grp.permutations.cycles.02]], [[x.grp.permutations.cycles.09]], [[x.grp.permutations.cycles.10]], [[x.grp.permutations.cycles.16]] and the new [[x.grp.permutations.cycles.23]]) were not attacked in this round; round 2, below, examined all of them.
 
 1. *error*, [[grp.permutations.order-of-sn]] (the paragraph comparing its two proofs). It said the chain $S_1 \le \cdots \le S_n$ has each term of index $n$ in the next; in fact $[S_k : S_{k-1}] = k$. Fixed: "with $S_{k-1}$ of index $k$ in $S_k$". The script asserts the index for $k \le 6$.
 2. *error*, [[x.grp.permutations.cycles.03]]. Besides step (1), the final line "Hence $\sigma = (1\,3)$" did not follow from the three values, so the computation had two wrong steps. Fixed: the final line now only collects the three values, the statement says that exactly one of the steps (1)–(3) is wrong, and the solution no longer concedes a second fault.
@@ -1137,6 +1139,18 @@ Open after round 1: none.
 
 **Also changed in this round.** The worked data of two passages in [[grp.permutations.eg-cycles-products-right-to-left]] (the product of two overlapping $3$-cycles in $S_6$, and the permutation read from two-line notation) were replaced with new data, and [[x.grp.permutations.cycles.23]] was added: the decomposition of permutations given by their images, and of powers and products of them.
 
+**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined the units changed in round 1 or named in its error and gap objections: [[grp.permutations.order-of-sn]] (with the paragraph comparing its proofs), [[grp.permutations.order-of-sn.proof-cosets-of-the-point-stabiliser]], [[grp.permutations.sym-depends-only-on-cardinality]] and [[grp.permutations.sym-depends-only-on-cardinality.proof-relabel]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.cycle-decomposition.proof-induction-on-support]], [[grp.permutations.disjoint-permutations-commute.proof-conjugation-fixes-the-labels]], [[grp.permutations.eg-cycles-s3-and-s4-by-shape]], [[grp.permutations.eg-cycles-products-right-to-left]], [[grp.permutations.false-commuting-means-disjoint]], Exercises 1, 2, 3, 4, 9, 10, 11, 14, 15, 16, 18, 19 and 23, the front matter `assumes` and the Connections section. It recomputed every concrete claim in them and found all correct, and it judged every error and gap objection of round 1 resolved. It raised the seven objections below; each was fixed as the attacker proposed, so every unit it examined is now marked `attacked`.
+
+1. *unclear*, [[grp.permutations.eg-cycles-products-right-to-left]]. The procedure said to "start the answer's next cycle at the image", but the image is the next entry of the current cycle, and a new cycle starts only when the current one closes. Fixed: "Write the image as the next entry of the current cycle of the answer, and repeat until the cycle closes; then start a new cycle at the least point not yet seen."
+2. *nit*, [[x.grp.permutations.cycles.10]]. The solution said candidate (iii) computes $d_2 \cdots d_s d_1$; reading $d_1 d_2 \cdots d_s$ left to right computes $d_s \cdots d_2 d_1$. Fixed in those words.
+3. *nit*, [[grp.permutations.order-of-sn]] (the paragraph comparing its proofs). "A chain $S_1 \le S_2 \le \cdots \le S_n$" is not literal, since $S_{k-1}$ is a group of permutations of another set. Fixed: $S_{k-1}$ is identified with the stabiliser of $k$ in $S_k$ by extending its permutations to fix $k$.
+4. *nit*, [[grp.permutations.order-of-sn.proof-cosets-of-the-point-stabiliser]]. The step from "every permutation lies in exactly one $T_i$" to "the left cosets of $H$ are exactly $T_1, \dots, T_n$" omitted that every left coset $\sigma H$ is one of the $T_i$; and *Uses* omitted [[grp.permutations.cycle]] and [[grp.permutations.symmetric-group]]. Fixed: taking $\tau = \sigma$ shows $\sigma H = T_{\sigma(n)}$, and both units are added to *Uses*. The script now also asserts, for $n \le 5$, that every left coset $\sigma H$ is $T_{\sigma(n)}$ and that there are $n$ of them.
+5. *nit*, the paragraph comparing the proofs of [[grp.permutations.cycle-decomposition]] (part of [[grp.permutations.cycle-decomposition.proof-induction-on-support]]) and [[x.grp.permutations.cycles.18]](c). "Uses finiteness in one place" was inaccurate: the strong induction on the number of moved points also needs that number finite. Fixed in both: Proof B uses finiteness in two places; for a finitary permutation the second is the hypothesis, and $\rho = c^{-1}\sigma$ is again finitary since $\operatorname{supp}(\rho) \subseteq \operatorname{supp}(\sigma)$.
+6. *nit*, front matter, the `assumes` entry [[grp.cosets.index]]. Its reason omitted Exercise 16(b) and the paragraph comparing the proofs of $|S_n| = n!$. Fixed: both are named.
+7. *nit*, front matter `assumes` and Connections. Elementary arithmetic modulo $n$ is used (inverses in the pair and in Exercise 12; cancelling a residue prime to $M$ and the powers of $2$ modulo $M$ in Exercise 19(c)) and was not listed. Fixed: [[grp.foundations.units-mod-n]], from the blueprint of `grp.foundations`, is added to `assumes` with that reason and to the first item of Connections.
+
+Round-1 objections judged not resolved by round 2: none. Open after round 2: none. No unit is disputed.
+
 **Script.** `checks/cycles.py` uses its own representation of permutations as maps, with a product composed right to left, and first asserts the convention on $(1\,2)(1\,3) = (1\,3\,2)$, a product worked by hand. It asserts every concrete claim of the units marked `script`: the pair ([[grp.permutations.pair-cycles-two-loop-pictures]]); the examples [[grp.permutations.eg-cycles-s3-and-s4-by-shape]], [[grp.permutations.eg-cycles-products-right-to-left]] (including both words in both conventions), [[grp.permutations.eg-cycles-names-and-inverses]] (including the count of spellings for $k \le 6$), [[grp.permutations.eg-cycles-out-shuffle-of-8]] and [[grp.permutations.eg-cycles-doubling-mod-6]]; the witnesses of [[grp.permutations.false-cycles-commute]], [[grp.permutations.false-commuting-means-disjoint]] and [[grp.permutations.false-product-of-cycles-is-its-decomposition]]; and the answers to Exercises 1, 2, 3 (with the misreading of step (1)), 4, 5, 6, 8, 12, 13, 16 (with the closure of the eight permutations under products and inverses), 22 and 23 (for Exercise 5, the true parts are also tested over $S_5$; for Exercise 13(c), all products of two transpositions in $S_4$, $S_5$ and $S_6$).
 
-It also tests the general statements on instances, which does not earn the mark `script`: $|S_n| = n!$ and the coset count of Proof B for $n \le 7$, and $[S_k : S_{k-1}] = k$ for $k \le 6$; that $S_n$ is abelian exactly for $n \le 2$, for $n \le 5$; that disjoint permutations commute, over $S_5$; existence and disjointness of the decomposition over $S_5$ and $S_6$, and uniqueness over $S_4$; the orbit proposition over $S_5$; the formula of Exercise 7 for $n \le 7$; the witness to candidate (iv) of Exercise 10; the answer to Exercise 14 for $3 \le n \le 6$; Exercise 15 for $n = 5$; Exercise 17 for $G = S_4$; the formulas of Exercise 19 for decks of up to $60$ cards and its tables for $6$, $8$ and $10$ cards; Exercise 20 for $n \le 7$; and Exercise 21 for the two cycles worked and for all of $S_n$ with $n \le 6$. The witness of [[grp.permutations.false-infinite-decomposition]] is about an infinite set and is not checked by script.
+It also tests the general statements on instances, which does not earn the mark `script`: $|S_n| = n!$ and the coset count of Proof B for $n \le 7$, and that the left cosets of the stabiliser of $n$ are exactly the sets $T_i$ for $n \le 5$, and $[S_k : S_{k-1}] = k$ for $k \le 6$; that $S_n$ is abelian exactly for $n \le 2$, for $n \le 5$; that disjoint permutations commute, over $S_5$; existence and disjointness of the decomposition over $S_5$ and $S_6$, and uniqueness over $S_4$; the orbit proposition over $S_5$; the formula of Exercise 7 for $n \le 7$; the witness to candidate (iv) of Exercise 10; the answer to Exercise 14 for $3 \le n \le 6$; Exercise 15 for $n = 5$; Exercise 17 for $G = S_4$; the formulas of Exercise 19 for decks of up to $60$ cards and its tables for $6$, $8$ and $10$ cards; Exercise 20 for $n \le 7$; and Exercise 21 for the two cycles worked and for all of $S_n$ with $n \le 6$. The witness of [[grp.permutations.false-infinite-decomposition]] is about an infinite set and is not checked by script.

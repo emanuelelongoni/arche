@@ -192,6 +192,10 @@ target = frozenset({e4, P(4, (1, 3)), P(4, (2, 4)), P(4, (1, 3), (2, 4))})
 assert left == right == target and S4.is_subgroup(target)
 # used in the comparison after the proofs of the index formula: [HK meet L : H] = 2 = [K meet L : H meet K]
 assert len(right) // len(H) == 2 == len(K & D) // len(H & K)
+# (after round 2) and [L : HK meet L] = 2 = |LK| / |HK| = 24 / 12, with LK = S_4; [L : H] = 4 = 2 * 2
+assert prod(D, K) == S4.elements and len(prod(D, K)) == 24
+assert len(D) // len(right) == 2 == len(prod(D, K)) // len(HK)
+assert len(D) // len(H) == 4 == (len(D) // len(right)) * (len(right) // len(H))
 done("grp.cosets.pair-multiples-and-dihedral-in-s4")
 
 # ---------------------------------------------------------------------------
@@ -502,6 +506,12 @@ assert chain_lengths(S3) == {2} and modular(S3)
 H2 = frozenset({e4, a})
 K3 = generate([P(4, (1, 2, 3))])
 assert join_sides(A4, H2, K3, V4) == (H2, V4)
+# (after round 2) K meet L = {e}, and the join of H and K is A_4, while A_4 has no subgroup of order 6
+assert K3 & V4 == frozenset({e4}) and len(K3) == 3
+assert A4.join(H2, K3) == A4.elements
+assert not any(len(X) == 6 for X in A4.subgroups())
+# the chain {e} < <(1 2 3)> < A_4 is maximal: no subgroup strictly between
+assert not any(K3 < X < A4.elements for X in A4.subgroups())
 # all the other test groups with a modular lattice have chains of one length
 for G in test_groups + small:
     if modular(G):

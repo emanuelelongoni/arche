@@ -186,6 +186,33 @@ def h2_size(M):
     return len(Z) // len(B)
 
 
+# --- grp.extensions.two-cocycle, item 5 : normalised and unnormalised H^2 (instances) ------
+def unnormalised_h2(M):
+    """|Z^2 / B^2| computed with all functions Q x Q -> A and all functions Q -> A."""
+    allpairs = [(x, y) for x in M.Q for y in M.Q]
+
+    def ok(f):
+        return all(M.add(M.act(x, f[(y, z)]), f[(x, M.qmul(y, z))]) == M.add(f[(x, y)], f[(M.qmul(x, y), z)])
+                   for x, y, z in product(M.Q, repeat=3))
+    Z = [f for f in (dict(zip(allpairs, v)) for v in product(M.A, repeat=len(allpairs))) if ok(f)]
+    B = set()
+    for v in product(M.A, repeat=len(M.Q)):
+        c = dict(zip(M.Q, v))
+        B.add(tuple(repr(M.sub(M.add(c[x], M.act(x, c[y])), c[M.qmul(x, y)])) for (x, y) in allpairs))
+    # every unnormalised cocycle is cohomologous to a normalised one (subtract d of a constant)
+    for f in Z:
+        a = f[(M.qe, M.qe)]
+        g = {(x, y): M.sub(f[(x, y)], M.act(x, a)) for (x, y) in allpairs}
+        assert all(g[(M.qe, y)] == M.zero and g[(x, M.qe)] == M.zero for x in M.Q for y in M.Q)
+    assert len(Z) % len(B) == 0
+    return len(Z) // len(B)
+
+
+for n, m, u in [(2, 3, 1), (2, 3, 2), (2, 4, 1), (2, 4, 3), (3, 2, 1), (3, 3, 1)]:
+    M = cyclic_module(n, m, u)
+    assert unnormalised_h2(M) == h2_size(M)
+done("grp.extensions.two-cocycle (item 5, instances)")
+
 # --- grp.extensions.pair-carry-and-quaternion-signs ----------------------------------------
 # Case 1: Z/100, kernel the multiples of 10, section the digits 0..9.
 for x, y in product(range(10), repeat=2):

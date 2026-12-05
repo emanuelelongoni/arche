@@ -25,11 +25,11 @@ assumes:
   - id: grp.order.well-defined-map
     reason: The class of an extension is defined through a choice of section, and the proofs check that it does not depend on the choice.
   - id: grp.homs.aut-of-cyclic
-    reason: The examples and Exercises 2, 3, 4, 14 and 15 list the actions of a cyclic group on a cyclic kernel through the automorphisms a -> ua of Z/m with u a unit.
+    reason: The examples and Exercises 2, 4, 14 and 15 list the actions of a cyclic group on a finite cyclic kernel through the automorphisms a -> ua of Z/m with u a unit. (Exercise 3 needs the automorphisms of Z, which its solution finds directly.)
   - id: grp.zoo.q8
     reason: Case 2 of the opening pair computes with the multiplication of Q_8, and Exercise 10 uses that Q_8 is not abelian.
   - id: grp.classification.order-8
-    reason: The solutions of Exercises 2 and 6 name groups of order 8 by their numbers of involutions and elements of order 4, and need the list of the five groups for that.
+    reason: The solution of Exercise 2 names groups of order 8 by their numbers of involutions and elements of order 4, and needs the list of the five groups for that.
   - id: grp.zoo.dn
     reason: The example of a cyclic kernel inverted by C_2 identifies the split class with the dihedral group.
   - id: grp.zoo.dicn
@@ -66,12 +66,12 @@ connections:
     reason: Exercise 14 lists the groups of order 16 with a cyclic subgroup of index 2 as the classes in H^2(C_2, C_8) under the four actions.
 checks:
   scripts: [checks/factor_sets.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 9, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # Factor sets and the second cohomology group for an abelian kernel
 
-Throughout, $Q$ is a group with identity $e$, and $A$ is an abelian group written additively, with zero $0$. An extension of $A$ by $Q$ is written $1 \to A \xrightarrow{\iota} G \xrightarrow{\pi} Q \to 1$, with kernel $A$ and quotient $Q$ ([[grp.extensions.extension]]); some books call the same thing an extension of $Q$ by $A$. The middle group $G$ is written multiplicatively. Since $\iota$ is a homomorphism, $\iota(a)\iota(b) = \iota(a + b)$, and sums in $A$ become products in $G$; since it is injective, an element of $\iota(A)$ names exactly one element of $A$.
+Throughout, $Q$ is a group with identity $e$, and $A$ is an abelian group written additively, with zero $0$. An extension of $A$ by $Q$ is written $1 \to A \xrightarrow{\iota} G \xrightarrow{\pi} Q \to 1$, with kernel $A$ and quotient $Q$ ([[grp.extensions.extension]]); some books call the same thing an extension of $Q$ by $A$. The middle group $G$ is written multiplicatively. Since $\iota$ is a homomorphism, $\iota(a)\iota(b) = \iota(a + b)$, and sums in $A$ become products in $G$; since it is injective, an element of $\iota(A)$ names exactly one element of $A$. In the solutions of exercises, inside $G$ an element $a \in A$ sometimes stands for $\iota(a)$, with sums in $A$ written as products in $G$: for instance $u^2 = a$ means $u^2 = \iota(a)$, and $u\, b\, u^{-1} = t \cdot b$ means $u\, \iota(b)\, u^{-1} = \iota(t \cdot b)$.
 
 By item 4 of [[grp.extensions.outer-action]], an extension with abelian kernel has an *action*: for $x \in Q$ and any $g \in G$ with $\pi(g) = x$,
 
@@ -81,7 +81,7 @@ and $x \cdot a$ does not depend on the lift $g$ chosen. This is an action of $Q$
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.extensions.pair-carry-and-quaternion-signs check=script -->
+<!-- unit: kind=pair id=grp.extensions.pair-carry-and-quaternion-signs check=attacked,script -->
 **Two multiplication tables with a correction term.**
 
 *Case 1: adding two-digit numbers.* Let $G = \mathbb{Z}/100$, let $A = \lbrace 0, 10, 20, \dots, 90 \rbrace$ be the subgroup of multiples of $10$, and let $Q = G/A$. Two residues lie in the same coset of $A$ exactly when they have the same last digit, so $Q$ is the group $\mathbb{Z}/10$ of last digits. Choose a representative of each coset: the digit $x \in \lbrace 0, 1, \dots, 9 \rbrace$ itself, and call it $s(x)$. Adding two representatives gives a number with the right last digit, but not always a representative:
@@ -122,7 +122,7 @@ The order of the factors matters in Case 2: $f$ is not symmetric, and that is wh
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.extensions.two-cocycle check=none -->
+<!-- unit: kind=definition id=grp.extensions.two-cocycle check=attacked -->
 **Definition and proposition (cocycles, coboundaries and $H^2$).** A *$Q$-module* is an abelian group $A$ together with an action of $Q$ on $A$ by automorphisms: $e \cdot a = a$, $(xy) \cdot a = x \cdot (y \cdot a)$ and $x \cdot (a + b) = x \cdot a + x \cdot b$ for $x, y \in Q$ and $a, b \in A$. Equivalently, a homomorphism $Q \to \operatorname{Aut}(A)$. The *trivial* action has $x \cdot a = a$ for all $x$ and $a$.
 
 For a $Q$-module $A$:
@@ -135,10 +135,11 @@ For a $Q$-module $A$:
    They form a subgroup $Z^2(Q, A)$ of the group of all functions $Q \times Q \to A$ under pointwise addition.
 3. For $c \in C^1(Q, A)$, its *coboundary* is $(dc)(x, y) = c(x) + x \cdot c(y) - c(xy)$. Then $dc \in Z^2(Q, A)$, and $d \colon C^1(Q, A) \to Z^2(Q, A)$ is a homomorphism. Its image $B^2(Q, A)$ is the group of *normalised $2$-coboundaries*.
 4. The *second cohomology group* is the quotient $H^2(Q, A) = Z^2(Q, A) / B^2(Q, A)$. Two cocycles in the same coset are *cohomologous*; the coset of $f$ is its *class* $[f]$.
+5. *Normalised and unnormalised.* Many books define $H^2(Q, A)$ with all functions $Q \times Q \to A$ that satisfy the cocycle identity, modulo the coboundaries $dc$ of all functions $c \colon Q \to A$. That gives the same group: every such cocycle is cohomologous, in that sense, to a normalised one, and a normalised cocycle is the coboundary of some function exactly when it is the coboundary of a normalised one. So sending the class of a normalised cocycle to its class among all cocycles is an isomorphism. This lesson uses only normalised cocycles and cochains.
 
 Everything depends on the action, and the notation hides it: the same groups $Q$ and $A$ with two different actions can have different $H^2$ ([[grp.extensions.false-h2-ignores-the-action]]).
 
-<!-- unit: kind=theorem id=grp.extensions.factor-set check=none -->
+<!-- unit: kind=theorem id=grp.extensions.factor-set check=attacked -->
 **Theorem (factor sets).** Let $E = (G, \iota, \pi)$ be an extension of an abelian group $A$ by $Q$, and make $A$ a $Q$-module by the action of $E$. For a normalised section $s$ of $E$ ([[grp.extensions.section]]) define its *factor set* $f_s \colon Q \times Q \to A$ by
 
 $$\iota\big(f_s(x, y)\big) = s(x)\, s(y)\, s(xy)^{-1} .$$
@@ -150,7 +151,7 @@ $$\iota\big(f_s(x, y)\big) = s(x)\, s(y)\, s(xy)^{-1} .$$
 
 The hypothesis that $A$ is abelian is what gives an action at all. For a non-abelian kernel, conjugation by $s(x)$ depends on the choice of $s(x)$, and $x \mapsto$ (conjugation by $s(x)$) need not be a homomorphism ([[grp.extensions.false-lifts-give-an-action]]); the theory of this lesson does not apply as stated.
 
-<!-- unit: kind=theorem id=grp.extensions.group-from-cocycle check=none -->
+<!-- unit: kind=theorem id=grp.extensions.group-from-cocycle check=attacked -->
 **Theorem (the group of a cocycle).** Let $A$ be a $Q$-module and $f \colon Q \times Q \to A$ a function with $f(e, y) = f(x, e) = 0$ for all $x, y$. On the set $A \times Q$ define
 
 $$(a, x)(b, y) = \big(a + x \cdot b + f(x, y),\ xy\big) .$$
@@ -161,10 +162,10 @@ $$(a, x)(b, y) = \big(a + x \cdot b + f(x, y),\ xy\big) .$$
 
 For $f = 0$ the product is $(a, x)(b, y) = (a + x \cdot b, xy)$, the semidirect product $A \rtimes Q$ of [[grp.products.semidirect-product]].
 
-<!-- unit: kind=theorem id=grp.extensions.split-iff-class-zero check=none -->
+<!-- unit: kind=theorem id=grp.extensions.split-iff-class-zero check=attacked -->
 **Theorem (split means class zero).** Let $E$ be an extension of an abelian group $A$ by $Q$, with its action, and let $s$ be a normalised section. For $c \in C^1(Q, A)$, the section $x \mapsto \iota(c(x))\, s(x)$ is a homomorphism if and only if $dc = -f_s$. Consequently $E$ splits ([[grp.extensions.split-extension]]) if and only if $[E] = 0$ in $H^2(Q, A)$. The extensions with a given action that split are exactly those equivalent to the standard extension $1 \to A \to A \rtimes Q \to Q \to 1$, whose class is $0$.
 
-<!-- unit: kind=theorem id=grp.extensions.h2-of-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.extensions.h2-of-cyclic check=attacked -->
 **Theorem ($H^2$ of a finite cyclic group).** Let $Q = \langle t \rangle$ be cyclic of finite order $n$, and let $A$ be a $Q$-module. Put
 
 $$A^Q = \lbrace a \in A : t \cdot a = a \rbrace, \qquad N(a) = a + t \cdot a + t^2 \cdot a + \cdots + t^{n-1} \cdot a .$$
@@ -183,7 +184,7 @@ For an infinite cyclic group $Q$ every extension splits ([[grp.extensions.free-q
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.extensions.two-cocycle.proof-everything-is-additive of=grp.extensions.two-cocycle check=none -->
+<!-- unit: kind=proof id=grp.extensions.two-cocycle.proof-everything-is-additive of=grp.extensions.two-cocycle check=attacked -->
 **Proof that $Z^2$ is a group and $d$ lands in it.**
 
 *Idea.* Every condition in the definition is a sum of terms each of which is additive in $f$ or in $c$, because each $x$ acts by an automorphism; the rest is one expansion.
@@ -198,12 +199,14 @@ $$\begin{aligned} x \cdot (dc)(y, z) + (dc)(x, yz) &= x \cdot c(y) + xy \cdot c(
 
 *$d$ is a homomorphism.* $(d(c + c'))(x, y) = (dc)(x, y) + (dc')(x, y)$ because $x \cdot (c(y) + c'(y)) = x \cdot c(y) + x \cdot c'(y)$.
 
-So $B^2(Q, A)$, the image of a homomorphism, is a subgroup of the abelian group $Z^2(Q, A)$, and the quotient $H^2(Q, A)$ is an abelian group. $\blacksquare$
+So $B^2(Q, A)$, the image of a homomorphism, is a subgroup of the abelian group $Z^2(Q, A)$, and the quotient $H^2(Q, A)$ is an abelian group.
+
+*Item 5: normalised and unnormalised.* Let $f \colon Q \times Q \to A$ be any function satisfying the cocycle identity, and put $a = f(e, e)$. The identity at $(e, e, z)$ reads $f(e, z) + f(e, z) = f(e, e) + f(e, z)$, so $f(e, z) = a$; at $(x, e, e)$ it reads $x \cdot f(e, e) + f(x, e) = f(x, e) + f(x, e)$, so $f(x, e) = x \cdot a$. The coboundary of the constant function $k(x) = a$ is $(dk)(x, y) = a + x \cdot a - a = x \cdot a$, by the same formula as in item 3. So $f - dk$ has $(f - dk)(e, y) = a - e \cdot a = 0$ and $(f - dk)(x, e) = x \cdot a - x \cdot a = 0$: it is normalised, and cohomologous to $f$. The expansion above, which did not use $c(e) = 0$, shows that $dk$ and every $dc$ satisfy the identity, so the map from normalised classes to classes among all cocycles is onto. For injectivity, let $f$ be normalised with $f = dc$ for some function $c \colon Q \to A$. Then $0 = f(e, e) = c(e) + e \cdot c(e) - c(e) = c(e)$, so $c$ is normalised and $f \in B^2(Q, A)$. $\blacksquare$
 
 *Uses.* The subgroup test, and that a quotient of an abelian group by a subgroup is a group.
 *Packaging.* Direct: verification.
 
-<!-- unit: kind=proof id=grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity of=grp.extensions.factor-set check=none -->
+<!-- unit: kind=proof id=grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity of=grp.extensions.factor-set check=attacked -->
 **Proof of the factor-set theorem: associativity is the cocycle identity.**
 
 *Idea.* Multiply three representatives $s(x)\, s(y)\, s(z)$ in the two possible bracketings. Pushing every correction to the front, past the representatives, turns each correction $a$ that passes $s(x)$ into $x \cdot a$. The two results are equal because $G$ is associative, and their equality is the cocycle identity.
@@ -226,7 +229,7 @@ $$s(x)\big(s(y)s(z)\big) = s(x)\, \iota(f_s(y, z))\, s(yz) = \iota(x \cdot f_s(y
 
 $G$ is associative, so the two are equal. Cancelling $s(xyz)$ on the right and using that $\iota$ is injective gives $x \cdot f_s(y, z) + f_s(x, yz) = f_s(x, y) + f_s(xy, z)$.
 
-*Item 2.* $s'(x)$ and $s(x)$ both lie over $x$, so $\pi(s'(x) s(x)^{-1}) = e$ and $s'(x) s(x)^{-1} = \iota(c(x))$ for exactly one $c(x) \in A$. Since $s'(e) = s(e) = e$, $c(e) = 0$, so $c \in C^1(Q, A)$. Conversely, for any $c \in C^1(Q, A)$, the element $\iota(c(x)) s(x)$ lies over $x$ and equals $e$ when $x = e$, so $x \mapsto \iota(c(x)) s(x)$ is a normalised section. Now compute, using $(\dagger)$ to move $\iota(c(y))$ to the left past $s(x)$, and then $(\ast)$:
+*Item 2.* $s'(x)$ and $s(x)$ both lie over $x$, so $\pi(s'(x) s(x)^{-1}) = e$ and $s'(x) s(x)^{-1} = \iota(c(x))$ for exactly one $c(x) \in A$. Since $s'(e) = s(e) = e$, $c(e) = 0$, so $c \in C^1(Q, A)$. Conversely, for any $c \in C^1(Q, A)$, the element $\iota(c(x)) s(x)$ lies over $x$ and equals $e$ when $x = e$, so $x \mapsto \iota(c(x)) s(x)$ is a normalised section. Now compute, using $(\dagger)$ to move $\iota(c(y))$ to the left past $s(x)$, then $(\ast)$, and $\iota(c(xy))^{-1} = \iota(-c(xy))$ because $\iota$ is a homomorphism:
 
 $$\begin{aligned} s'(x)\, s'(y)\, s'(xy)^{-1} &= \iota(c(x))\, s(x)\, \iota(c(y))\, s(y)\, s(xy)^{-1}\, \iota(c(xy))^{-1} \\ &= \iota(c(x))\, \iota(x \cdot c(y))\, \iota(f_s(x, y))\, \iota(-c(xy)) \\ &= \iota\big(c(x) + x \cdot c(y) + f_s(x, y) - c(xy)\big) . \end{aligned}$$
 
@@ -247,7 +250,7 @@ and the same computation in $G'$, with the same action and the same $f$, gives $
 *Uses.* [[grp.extensions.section]], [[grp.extensions.outer-action]] (items 4 and 5), [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.two-cocycle]], [[grp.extensions.group-from-cocycle]] for surjectivity, [[grp.order.well-defined-map]].
 *Packaging.* Direct. Item 1 evaluates one product in two ways; item 4 shows a map is well defined, surjective and injective.
 
-<!-- unit: kind=proof id=grp.extensions.group-from-cocycle.proof-expand-both-bracketings of=grp.extensions.group-from-cocycle check=none -->
+<!-- unit: kind=proof id=grp.extensions.group-from-cocycle.proof-expand-both-bracketings of=grp.extensions.group-from-cocycle check=attacked -->
 **Proof that a cocycle builds a group.**
 
 *Idea.* The same computation as in item 1 of the factor-set theorem, read backwards: expand both bracketings of a product of three pairs, and the difference between them is exactly the two sides of the cocycle identity.
@@ -273,7 +276,7 @@ For $f = 0$ the product $(a, x)(b, y) = (a + x \cdot b, xy)$ is that of [[grp.pr
 *Uses.* [[grp.extensions.two-cocycle]] (the cocycle identity), [[grp.extensions.extension]], [[grp.products.semidirect-product]] for the last remark.
 *Packaging.* Direct: verification of axioms.
 
-<!-- unit: kind=proof id=grp.extensions.split-iff-class-zero.proof-correct-the-section of=grp.extensions.split-iff-class-zero check=none -->
+<!-- unit: kind=proof id=grp.extensions.split-iff-class-zero.proof-correct-the-section of=grp.extensions.split-iff-class-zero check=attacked -->
 **Proof that split means class zero.**
 
 *Idea.* A section is a homomorphism exactly when its factor set is $0$, and changing the section by $c$ adds $dc$. So a homomorphic section can be reached from $s$ exactly when $-f_s$ is a coboundary.
@@ -287,7 +290,7 @@ The standard extension $A \to A \rtimes Q \to Q$, with $a \mapsto (a, e)$ and $(
 *Uses.* [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.extensions.two-cocycle]], [[grp.extensions.split-extension]].
 *Packaging.* Direct, both directions.
 
-<!-- unit: kind=proof id=grp.extensions.h2-of-cyclic.proof-nth-power-of-a-lift of=grp.extensions.h2-of-cyclic check=none -->
+<!-- unit: kind=proof id=grp.extensions.h2-of-cyclic.proof-nth-power-of-a-lift of=grp.extensions.h2-of-cyclic check=attacked -->
 **Proof A for cyclic quotients: the $n$-th power of a lift.**
 
 *Idea.* A lift $u$ of the generator $t$ has $u^n$ in the kernel, and $u^n$ is the whole of what an extension of $A$ by a cyclic group can hide. Changing the lift changes $u^n$ by a norm; and when $u^n$ is a norm, some lift has $u^n = e$ and generates a complement.
@@ -325,7 +328,7 @@ So item 2 holds: the homomorphism $Z^2 \to A^Q / N(A)$ is surjective with kernel
 *Uses.* [[grp.extensions.factor-set]] (the rules $(\ast)$ and $(\dagger)$), [[grp.extensions.group-from-cocycle]], [[grp.extensions.split-iff-complement]], [[grp.extensions.split-iff-class-zero]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct; the injectivity step builds a complement.
 
-<!-- unit: kind=proof id=grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle of=grp.extensions.h2-of-cyclic check=none -->
+<!-- unit: kind=proof id=grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle of=grp.extensions.h2-of-cyclic check=attacked -->
 **Proof B for cyclic quotients: change the section to powers of one lift.**
 
 *Idea.* Choose the section $t^i \mapsto u^i$ made of powers of a single lift. Its factor set is a carry cocycle, so every class has a carry representative; then decide by an explicit cochain when a carry cocycle is a coboundary.
@@ -338,26 +341,26 @@ The preliminaries, item 1, the fact that $f_a$ is a cocycle with $f_a + f_b = f_
 
 $$(dc)(t^i, t^j) = \sum_{k=0}^{i + j - 1} t^k \cdot b - \sum_{k=0}^{(i \oplus j) - 1} t^k \cdot b .$$
 
-If $i + j \le n - 1$ this is $0$. If $i + j \ge n$ then $i \oplus j = i + j - n$, and what is left is $\sum_{k = i + j - n}^{i + j - 1} t^k \cdot b$, a sum over $n$ consecutive exponents; since $t^n = e$ these are $t^0, \dots, t^{n-1}$ in some order, and the sum is $N(b) = a$. So $dc = f_a$. Conversely, if $f_a = dc$ then $a = \Phi(f_a) = \Phi(dc) = N(c(t))$.
+If $i + j \le n - 1$ this is $0$. If $i + j \ge n$ then $i \oplus j = i + j - n$, and what is left is $\sum_{k = i + j - n}^{i + j - 1} t^k \cdot b$, a sum over $n$ consecutive exponents; since $t^n = e$ these are $t^0, \dots, t^{n-1}$ in some order, and the sum is $N(b) = a$. So $dc = f_a$. Conversely, let $f_a = dc$. If $n \ge 2$, then $a = \Phi(f_a) = \Phi(dc) = N(c(t))$. If $n = 1$, then $N$ is the identity of $A$, so $N(A) = A$ and $a \in N(A)$ in any case.
 
 So $a \mapsto [f_a]$ is a homomorphism $A^Q \to H^2(Q, A)$, surjective by the first step, with kernel $N(A)$ by the second; it induces $A^Q / N(A) \cong H^2(Q, A)$, and its inverse sends $[f]$ to $\Phi(f) + N(A)$. $\blacksquare$
 
 *Uses.* [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.homs.first-isomorphism]], and the steps of Proof A listed at the start.
 *Packaging.* Direct: a normal form for cocycles, then an explicit cochain.
 
-**Comparing the two proofs.** Both rest on the same observation, that a lift $u$ of $t$ has $u^n$ in $A^Q$ and that changing the lift adds a norm; and both need the carry computation to show that every element of $A^Q$ occurs. So by the standard of this library they share one idea and differ in a second step. Proof A shows that a cocycle with $\Phi(f) \in N(A)$ is a coboundary without writing the coboundary down: it corrects the lift so that $v^n = e$ and lets $\langle v \rangle$ be a complement. Proof B puts every cocycle into a normal form, the carry cocycle, and writes the cochain $c$ explicitly, so it shows exactly which $c$ splits the extension; it is also the proof that turns into a computation, which is how Exercise 1 and the examples below are done by hand. Proof A uses the criterion for splitting by complements and generalises to the statement that an extension of $A$ by $\langle t \rangle$ is fixed by the single element $u^n$; Proof B generalises to computing $H^2$ for other groups by first choosing a section adapted to a presentation of $Q$ and then reducing cocycles to a normal form. Neither proof extends to a non-cyclic $Q$, where $H^2$ is not described by one fixed subgroup and one norm: for $Q = V_4$ there is no single element whose power carries everything, and [[grp.extensions.central-extensions-of-c2-by-v4]] needs two lifts and their commutator.
+**Comparing the two proofs.** Both rest on the same observation, that a lift $u$ of $t$ has $u^n$ in $A^Q$ and that changing the lift adds a norm; and both need the carry computation to show that every element of $A^Q$ occurs. So by the standard of this library they share one idea and differ in a second step. Proof A shows that a cocycle with $\Phi(f) \in N(A)$ is a coboundary without writing the coboundary down: it corrects the lift so that $v^n = e$ and lets $\langle v \rangle$ be a complement. Proof B puts every cocycle into a normal form, the carry cocycle, and writes the cochain $c$ explicitly, so it shows exactly which $c$ splits the extension. Proof A uses the criterion for splitting by complements and generalises to the statement that an extension of $A$ by $\langle t \rangle$ is fixed by the single element $u^n$; Proof B generalises to computing $H^2$ for other groups by first choosing a section adapted to a presentation of $Q$ and then reducing cocycles to a normal form. Neither proof extends to a non-cyclic $Q$, where $H^2$ is not described by one fixed subgroup and one norm: for $Q = V_4$ there is no single element whose power carries everything, and [[grp.extensions.central-extensions-of-c2-by-v4]] needs two lifts and their commutator.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.extensions.eg-inverting-cyclic-index-two check=none -->
+<!-- unit: kind=example id=grp.extensions.eg-inverting-cyclic-index-two check=attacked -->
 **Example (a cyclic kernel inverted by the quotient $C_2$: dihedral and dicyclic).** Let $A = \mathbb{Z}/m$ with $m \ge 3$, and let $Q = C_2 = \langle t \rangle$ act by $t \cdot a = -a$. Then $A^Q = \lbrace a : 2a = 0 \rbrace$, which is $\lbrace 0, m/2 \rbrace$ for even $m$ and $\lbrace 0 \rbrace$ for odd $m$, and $N(a) = a + (-a) = 0$. By [[grp.extensions.h2-of-cyclic]], $H^2(C_2, A) \cong A^Q$.
 
 - For odd $m$ there is one class, the split one: $A \rtimes C_2$, which is the dihedral group $D_m$ ([[grp.zoo.dn]]).
-- For even $m$ there are two classes. The class $0$ gives $D_m$. The class of $a = m/2$ gives a group with a lift $u$ of $t$ such that $u^2 = m/2$ (the element of order $2$ in $A$) and $u a u^{-1} = -a$: the dicyclic group of order $2m$ ([[grp.zoo.dicn]]), which for $m = 4$ is $Q_8$.
+- For even $m$ there are two classes. The class $0$ gives $D_m$. The class of $a = m/2$ gives a group with a lift $u$ of $t$ such that $u^2 = \iota(m/2)$, where $m/2$ is the element of order $2$ in $A$, and $u\, \iota(a)\, u^{-1} = \iota(-a)$ for every $a \in A$: the dicyclic group of order $2m$ ([[grp.zoo.dicn]]), which for $m = 4$ is $Q_8$.
 
 The two groups for even $m$ are told apart by their involutions. In $G_f$, $(a, t)^2 = (a + t \cdot a + f(t, t), e) = (f(t, t), e)$. For $f = 0$ all $m$ elements $(a, t)$ are involutions, and with $m/2 \in A$ there are $m + 1$. For $f(t, t) = m/2$ none of them is, and $m/2$ is the only involution. The script checks the class counts and the involution counts for $3 \le m \le 8$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-any-function-is-a-factor-set check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-any-function-is-a-factor-set check=attacked,script -->
 **False: "every normalised function $f \colon Q \times Q \to A$ defines a group by the product $(a, x)(b, y) = (a + x \cdot b + f(x, y), xy)$."**
 
 *Why it is tempting.* The product has an identity $(0, e)$ for every normalised $f$, every element has a left inverse, and the formula looks like the factor-set formula of a real extension.
@@ -370,7 +373,7 @@ The product is not associative.
 
 *Where the argument fails.* By item 1 of [[grp.extensions.group-from-cocycle]] associativity is equivalent to the cocycle identity. At $(t, t, t)$ it reads $t \cdot f(t, t) + f(t, e) = f(t, t) + f(e, t)$, that is $t \cdot f(t, t) = f(t, t)$: the value $f(t, t)$ must lie in $A^Q$, which here is $\lbrace 0 \rbrace$. In group terms: a lift $u$ of $t$ commutes with $u^2$, so $u^2$ must be fixed by the action. The script confirms that $f(t, t) = 0$ is the only cocycle here.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-nonzero-factor-set-means-nonsplit check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-nonzero-factor-set-means-nonsplit check=attacked,script -->
 **False: "if some normalised section has a non-zero factor set, the extension does not split."**
 
 *Why it is tempting.* A split extension has a section with factor set $0$, and the factor set measures the failure of the section to be a homomorphism; a non-zero measurement looks like a proof of failure.
@@ -381,7 +384,7 @@ Order $6$ is the least possible. If $A$ or $Q$ is trivial every factor set is $0
 
 *Where the argument fails.* The factor set depends on the section; only its class does not ([[grp.extensions.factor-set]], item 2). The criterion of [[grp.extensions.split-iff-class-zero]] is that the class is $0$, that is, that the factor set of some section, not of every section, is $0$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-classes-count-groups check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-classes-count-groups check=attacked,script -->
 **False: "$H^2(Q, A)$ has as many elements as there are middle groups": the number of classes equals the number of isomorphism types of middle groups of extensions of $A$ by $Q$ with the given action.**
 
 *Why it is tempting.* By [[grp.extensions.factor-set]] the classes correspond to the extensions, and an extension is "a group with a normal subgroup and a quotient".
@@ -392,7 +395,7 @@ Order $8$ is the least possible. Below it, with $A$ and $Q$ non-trivial, the cas
 
 *Where the argument fails.* The bijection is with equivalence classes, and equivalence asks for a morphism that is the identity on $A$ and on $Q$. Extensions with isomorphic middle groups need not be equivalent ([[grp.extensions.false-isomorphic-middle-groups-equivalent]]): here the automorphism $a \mapsto -a$ of $A$ carries the class $[f_1]$ to $[f_2]$, a twist in the sense of [[grp.extensions.twisted-classes]].
 
-<!-- unit: kind=false-statement id=grp.extensions.false-h2-ignores-the-action check=none -->
+<!-- unit: kind=false-statement id=grp.extensions.false-h2-ignores-the-action check=attacked -->
 **False: "$H^2(Q, A)$ depends only on the groups $Q$ and $A$."**
 
 *Why it is tempting.* The notation $H^2(Q, A)$ names only the two groups.
@@ -403,7 +406,7 @@ Order $8$ is the least possible. Below it, with $A$ and $Q$ non-trivial, the cas
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $G = \mathbb{Z}/9$, $A = \lbrace 0, 3, 6 \rbrace$ and $Q = G/A = \lbrace \bar 0, \bar 1, \bar 2 \rbrace$, where $\bar r$ is the set of residues congruent to $r$ modulo $3$. Write $t = \bar 1$.
 
 (a) Find the factor set of the section $s(\bar 0) = 0$, $s(\bar 1) = 1$, $s(\bar 2) = 2$.
@@ -433,7 +436,7 @@ $G$ is abelian, so the action is trivial and the factor set is $f(x, y) = s(x) +
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** Let $Q = C_2 = \langle t \rangle$. For each of the following $Q$-modules $A$, find $H^2(Q, A)$ and name the middle group of an extension in each class.
 
 (a) $A = \mathbb{Z}/4$, trivial action. (b) $A = \mathbb{Z}/4$, $t \cdot a = -a$. (c) $A = V_4 = (\mathbb{Z}/2)^2$, trivial action. (d) $A = V_4$, with $t$ swapping the two coordinates.
@@ -461,7 +464,7 @@ Every action of $C_2$ on $V_4$ is one of these: $\operatorname{Aut}(V_4)$ permut
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.03 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.03 form=compute marking=rule level=2 check=attacked -->
 **Exercise 3.** Find, up to isomorphism, every group $G$ that has a normal subgroup $A$ isomorphic to $\mathbb{Z}$ with $[G : A] = 2$.
 
 <details>
@@ -469,7 +472,7 @@ Every action of $C_2$ on $V_4$ is one of these: $\operatorname{Aut}(V_4)$ permut
 
 **Answer.** Three groups: $\mathbb{Z}$ (with $A = 2\mathbb{Z}$), $\mathbb{Z} \times C_2$, and the infinite dihedral group $D_\infty = \mathbb{Z} \rtimes C_2$ with $C_2$ acting by $a \mapsto -a$.
 
-Such a $G$ is the middle group of an extension of $A = \mathbb{Z}$ by $Q = C_2 = \langle t \rangle$, and conversely. The action of $t$ is an automorphism of $\mathbb{Z}$ whose square is the identity; the automorphisms of $\mathbb{Z}$ are $a \mapsto a$ and $a \mapsto -a$, and both square to the identity. By [[grp.extensions.factor-set]] and [[grp.extensions.h2-of-cyclic]], for each action the middle groups are those of the classes in $A^Q / N(A)$, and every middle group is isomorphic to one of the groups built from a representative.
+Such a $G$ is the middle group of an extension of $A = \mathbb{Z}$ by $Q = C_2 = \langle t \rangle$, and conversely. The action of $t$ is an automorphism of $\mathbb{Z}$ whose square is the identity; an automorphism of $\mathbb{Z}$ is determined by the image of $1$, which must generate $\mathbb{Z}$ and so is $1$ or $-1$; so the automorphisms are $a \mapsto a$ and $a \mapsto -a$, and both square to the identity. By [[grp.extensions.factor-set]] and [[grp.extensions.h2-of-cyclic]], for each action the middle groups are those of the classes in $A^Q / N(A)$, and every middle group is isomorphic to one of the groups built from a representative.
 
 *Trivial action.* $A^Q = \mathbb{Z}$ and $N(a) = 2a$, so $H^2 \cong \mathbb{Z}/2$, with classes $a = 0$ and $a = 1$. For $a = 0$ the extension splits with trivial action, and the semidirect product with trivial action is the direct product $\mathbb{Z} \times C_2$. For $a = 1$ there is a lift $u$ of $t$ with $u^2 = 1$, the generator of $A$; then $A = \langle u^2 \rangle$ and $G = A \cup uA = \langle u \rangle$. The powers $u^{2k} = k \in A$ are non-zero for $k \neq 0$, and odd powers lie outside $A$, so $u$ has infinite order and $G \cong \mathbb{Z}$, with $A$ the subgroup of index $2$.
 
@@ -483,7 +486,7 @@ The three are pairwise non-isomorphic: $\mathbb{Z}$ has no element of finite ord
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.04 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.04 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Find a finite abelian group $A$ of even order and a non-trivial action of $C_2$ on $A$ for which every extension of $A$ by $C_2$ with this action splits. Then show that no action of $C_2$ on $\mathbb{Z}/2$ or on $\mathbb{Z}/4$ has this property.
 
 <details>
@@ -507,7 +510,7 @@ By [[grp.extensions.h2-of-cyclic]] and [[grp.extensions.split-iff-class-zero]], 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $Q = \langle t \rangle$ be cyclic of order $n$ and $A$ a finite $Q$-module whose order is coprime to $n$. Prove that $A^Q = N(A)$, and deduce that every extension of $A$ by $Q$ splits.
 
 <details>
@@ -527,7 +530,7 @@ Hence $H^2(Q, A) \cong A^Q / N(A) = 0$ by [[grp.extensions.h2-of-cyclic]], so ev
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.06 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.06 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 6.** The argument below claims to construct a group of order $8$ with a normal subgroup $A \cong \mathbb{Z}/4$, such that every element outside $A$ inverts $A$ by conjugation and some element $u$ outside $A$ has $u^2$ equal to the generator $1$ of $A$. Exactly one step is wrong. Which, and why? Is the claim true?
 
 > Let $Q = C_2 = \lbrace e, t \rbrace$ act on $A = \mathbb{Z}/4$ by $t \cdot a = -a$, and let $f(e, e) = f(e, t) = f(t, e) = 0$ and $f(t, t) = 1$.
@@ -553,12 +556,12 @@ The claim is false. In any such group, $u$ commutes with $u^2$, but $u$ inverts 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.07 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.07 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 7.** The following computation proves that changing a normalised section $s$ to $s'(x) = \iota(c(x))\, s(x)$ adds $dc$ to the factor set. One step is missing. Supply it, with its reason.
 
 > (1) $s'(x)\, s'(y)\, s'(xy)^{-1} = \iota(c(x))\, s(x)\, \iota(c(y))\, s(y)\, s(xy)^{-1}\, \iota(c(xy))^{-1}$.
 > (2) $\quad\cdots$
-> (3) $\quad = \iota(c(x))\, \iota(x \cdot c(y))\, \iota(f_s(x, y))\, \iota(-c(xy))$, by the definition of $f_s$.
+> (3) $\quad = \iota(c(x))\, \iota(x \cdot c(y))\, \iota(f_s(x, y))\, \iota(-c(xy))$, by the definition of $f_s$, and since $\iota(c(xy))^{-1} = \iota(-c(xy))$ because $\iota$ is a homomorphism.
 > (4) $\quad = \iota\big(c(x) + x \cdot c(y) + f_s(x, y) - c(xy)\big)$, since $\iota$ is a homomorphism.
 
 <details>
@@ -566,7 +569,7 @@ The claim is false. In any such group, $u$ commutes with $u^2$, but $u$ inverts 
 
 **Answer.** (2) $\quad = \iota(c(x))\, \iota(x \cdot c(y))\, s(x)\, s(y)\, s(xy)^{-1}\, \iota(c(xy))^{-1}$, because $s(x)\, \iota(c(y)) = \iota(x \cdot c(y))\, s(x)$.
 
-The reason: $s(x)$ is a lift of $x$, and by the definition of the action of an extension with abelian kernel ([[grp.extensions.outer-action]], item 4), conjugation by any lift of $x$ sends $\iota(a)$ to $\iota(x \cdot a)$. So $s(x)\, \iota(c(y))\, s(x)^{-1} = \iota(x \cdot c(y))$; multiply on the right by $s(x)$. Step (3) then replaces $s(x) s(y) s(xy)^{-1}$ by $\iota(f_s(x, y))$; step (4) collects the four elements of $\iota(A)$, which commute because $A$ is abelian.
+The reason: $s(x)$ is a lift of $x$, and by the definition of the action of an extension with abelian kernel ([[grp.extensions.outer-action]], item 4), conjugation by any lift of $x$ sends $\iota(a)$ to $\iota(x \cdot a)$. So $s(x)\, \iota(c(y))\, s(x)^{-1} = \iota(x \cdot c(y))$; multiply on the right by $s(x)$. Step (3) then replaces $s(x) s(y) s(xy)^{-1}$ by $\iota(f_s(x, y))$ and $\iota(c(xy))^{-1}$ by $\iota(-c(xy))$; step (4) collects the four elements of $\iota(A)$, which commute because $A$ is abelian.
 
 **Techniques.** [[tech.choose-a-section-and-measure-its-failure]]: the step is the core of how the failure changes with the section.
 
@@ -574,7 +577,7 @@ The reason: $s(x)$ is a lift of $x$, and by the definition of the action of an e
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.08 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.08 form=explore marking=judged level=3 check=attacked -->
 **Exercise 8.** Let $A = \mathbb{Z}/3$ and $Q = C_3 = \langle t \rangle$, with trivial action.
 
 (a) The extensions of $A$ by $Q$ fall into three classes, two of them with middle group $C_9$. Add representative cocycles of the two $C_9$ classes pointwise. Which class, and which middle group, do you get? Which class is twice a $C_9$ class?
@@ -596,7 +599,7 @@ a subgroup, since $\pi$ and $\pi'$ are homomorphisms. Let $D = \lbrace (\iota(a)
 
 $$s''(x)\, s''(y) = \big(\iota(f(x, y))\, s(xy),\ \iota'(f'(x, y))\, s'(xy)\big) D = \big(\iota(f(x, y) + f'(x, y)), e\big)\, s''(xy) ,$$
 
-using $(e, \iota'(b)) D = (\iota(b), e) D$. So $G''$ has factor set $f + f'$. This is the *Baer sum*. It shows from the side of groups why the classes form a group: the sum of classes is a construction on extensions, and [[grp.extensions.factor-set]] shows it does not depend on the representatives.
+using $(e, \iota'(b)) D = (\iota(b), e) D$. The section $s''$ is normalised, since $s''(e) = (e, e) D$ is the identity. And $E''$ has the given action: $s''(x)$ is a lift of $x$, and conjugation by it sends $\iota''(a) = (\iota(a), e) D$ to $\big(s(x)\, \iota(a)\, s(x)^{-1},\ s'(x)\, s'(x)^{-1}\big) D = (\iota(x \cdot a), e) D = \iota''(x \cdot a)$. So $E''$ is an extension with the same action as $E$ and $E'$, and $f + f'$ is the factor set of its normalised section $s''$. This is the *Baer sum*. It shows from the side of groups why the classes form a group: the sum of classes is a construction on extensions, and [[grp.extensions.factor-set]] shows it does not depend on the representatives.
 
 **(c)** *Conjecture:* for $A = Q = C_p$ with trivial action there are $p$ classes; the class $0$ gives $C_p \times C_p$ and the other $p - 1$ give $C_{p^2}$; adding classes adds the values $a$. *Test and proof:* $A^Q = A$ and $N(a) = pa = 0$, so $H^2 \cong \mathbb{Z}/p$ by [[grp.extensions.h2-of-cyclic]]; for $a \ne 0$, $u^p = a$ has order $p$, so $u$ has order $p^2$ and generates the whole group of order $p^2$. The script checks $p = 2$ and $p = 3$.
 
@@ -608,7 +611,7 @@ A reader might also notice that the classes giving $C_{p^2}$ form one orbit unde
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, put in order, prove that an extension of an abelian group $A$ by $Q$ whose normalised section $s$ has a factor set $f_s \in B^2(Q, A)$ splits. Two lines do not belong. Give the order, and name the two lines.
 
 > (A) Then $s'(x)\, s'(y) = \iota(f_{s'}(x, y))\, s'(xy) = s'(xy)$ for all $x, y \in Q$.
@@ -635,7 +638,7 @@ Line B is false in general: conjugation by $s'(x)$ acts on $\iota(A)$ as $x$ doe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.10 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.10 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 10.** Let $Q = V_4$ act on $A = \mathbb{Z}/2$ by the trivial action. True or false: every class in $H^2(Q, A)$ contains a symmetric cocycle, one with $f(x, y) = f(y, x)$ for all $x, y \in Q$.
 
 <details>
@@ -655,7 +658,7 @@ Write the sign table of the opening pair additively, $+ \mapsto 0$ and $- \mapst
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.11 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.11 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 11.** True or false: for every $Q$-module $A$ and every normalised $2$-cocycle $f$, one has $f(x, x^{-1}) = f(x^{-1}, x)$ for all $x \in Q$.
 
 <details>
@@ -677,7 +680,7 @@ As the true identity predicts, $t \cdot 4 = 8 = 1$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.12 form=compute marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.12 form=compute marking=rule level=3 check=attacked -->
 **Exercise 12.** Let $C_6 = \langle t \rangle$ act on $A = \mathbb{Z}$ by the trivial action. Find $H^2(C_6, \mathbb{Z})$, and for each class identify the middle group in the form $\mathbb{Z} \times C_d$.
 
 <details>
@@ -689,19 +692,19 @@ $A^Q = \mathbb{Z}$ and $N(a) = 6a$, so $H^2 \cong \mathbb{Z}/6\mathbb{Z}$ by [[g
 
 *$G_k$ is abelian.* It is generated by $\iota(A)$ and $u$: every $g$ has $\pi(g) = t^i$ for some $i$, so $g = \iota(m)\, u^i$. The action is trivial, so $u$ commutes with $\iota(A)$, and $\iota(A)$ is abelian.
 
-*$G_k$ as a quotient of $\mathbb{Z}^2$.* So $\varphi(p, q) = \iota(p)\, u^q$ is a homomorphism $\mathbb{Z}^2 \to G_k$, surjective by the previous paragraph. If $\iota(p)\, u^q = e$, then $t^q = e$, so $q = 6r$, and $u^q = \iota(kr)$, so $\iota(p + kr) = e$ and $p = -kr$. Hence $\ker \varphi$ is generated by $(k, -6)$, and $G_k \cong \mathbb{Z}^2 / \langle (k, -6) \rangle$.
+*$G_k$ as a quotient of $\mathbb{Z}^2$.* So $\varphi(p, q) = \iota(p)\, u^q$ is a homomorphism $\mathbb{Z}^2 \to G_k$, surjective by the previous paragraph. If $\iota(p)\, u^q = e$, then $t^q = e$, so $q = 6r$, and $u^q = \iota(kr)$, so $\iota(p + kr) = e$ and $p = -kr$; that is, $(p, q) = -r\,(k, -6)$. Conversely $\varphi(k, -6) = \iota(k)\, u^{-6} = \iota(k)\, \iota(k)^{-1} = e$. Hence $\ker \varphi$ is the subgroup generated by $(k, -6)$, and $G_k \cong \mathbb{Z}^2 / \langle (k, -6) \rangle$.
 
 *Diagonalise.* Let $g = \gcd(k, 6)$ (with $\gcd(0, 6) = 6$), and choose integers $\alpha, \beta$ with $\alpha k / g + \beta \cdot 6 / g = 1$. The vectors $v_1 = (k/g, -6/g)$ and $v_2 = (\beta, \alpha)$ have determinant $(k/g)\alpha + (6/g)\beta = 1$, so they form a basis of $\mathbb{Z}^2$, and $(k, -6) = g v_1$. So $\mathbb{Z}^2 / \langle (k, -6) \rangle \cong \mathbb{Z}/g \times \mathbb{Z}$.
 
 The values of $g$ for $k = 0, \dots, 5$ are $6, 1, 2, 3, 2, 1$. Classes $k$ and $6 - k$ give isomorphic groups; they are exchanged by the automorphism $a \mapsto -a$ of $\mathbb{Z}$.
 
-**Techniques.** [[tech.diagonalise-the-relation-matrix]]: the group is $\mathbb{Z}^2$ modulo one relation, put into diagonal form by a change of basis.
+**Techniques.** [[tech.take-an-outside-element-and-find-its-relations]]: $G_k$ is described by a lift $u$ outside the normal subgroup $\iota(\mathbb{Z})$ of index $6$, with $u^6 = \iota(k)$ and $u$ commuting with $\iota(\mathbb{Z})$; [[tech.diagonalise-the-relation-matrix]]: the group is $\mathbb{Z}^2$ modulo one relation, put into diagonal form by a change of basis.
 
 **Where else.** [[grp.abelian.smith-normal-form]] and [[grp.abelian.finitely-generated-structure]] do the same for any number of relations; the twisting of classes by $a \mapsto -a$ is [[grp.extensions.twisted-classes]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Let $Q = \langle t \rangle$ be cyclic of order $n$, let $A$ be a finite $Q$-module, and let $K = \lbrace a \in A : N(a) = 0 \rbrace$. Write $(t - 1)A = \lbrace t \cdot a - a : a \in A \rbrace$. Prove that $(t - 1)A \le K$ and that $|H^2(Q, A)| = |K| / |(t - 1)A|$. Use this to find $|H^2|$ for $C_2$ acting on $\mathbb{Z}/m$ by $a \mapsto -a$.
 
 <details>
@@ -723,7 +726,7 @@ $$|H^2(Q, A)| = \frac{|A^Q|}{|N(A)|} = \frac{|A| / |(t - 1)A|}{|A| / |K|} = \fra
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.14 form=compute marking=rule level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.14 form=compute marking=rule level=4 check=attacked,script -->
 **Exercise 14.** Find, up to isomorphism, every group of order $16$ that has a cyclic subgroup of order $8$, and show that the groups on your list are pairwise non-isomorphic.
 
 <details>
@@ -759,7 +762,7 @@ The groups with $\lambda \ne 1$ are non-abelian because $u$ does not commute wit
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.15 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.factor-sets.15 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 15.** True or false: every group with a normal subgroup isomorphic to $C_3$ whose quotient is isomorphic to $C_4$ has a subgroup isomorphic to $C_4$.
 
 <details>
@@ -810,6 +813,22 @@ Exercises 4, 11, 13 and 15 use none of these techniques; each says so in its sol
 
 ## Check record
 
-Written on 5 December 2026. The lesson has not yet been attacked: no second agent has re-derived its proofs or solutions, and no unit is marked `attacked`.
+Written on 5 December 2026, and attacked once on the same day (round 1 below). Every unit is marked `attacked`; the units whose every concrete claim the script asserts are also marked `script`.
 
-**Script.** `checks/factor_sets.py` builds every module by its multiplication table, enumerates all normalised functions $Q \times Q \to A$ and keeps those satisfying the cocycle identity, enumerates coboundaries from normalised cochains, and builds the group of each cocycle to identify its middle group by abelianness and the numbers of elements of each order. It asserts every concrete claim of these units, which carry the mark `script`: the opening pair (the carries for $\mathbb{Z}/100$; the sign table of $Q_8$ computed from $2 \times 2$ complex matrices, its asymmetry and the cocycle identity); the false statements on arbitrary functions, on non-zero factor sets (with the least-order sweep) and on counting groups by classes (with the sweep of all modules below order $8$, and the modules of order $8$ quoted); and the answers of Exercises 1, 2, 4, 10, 11, 14 and 15. It also checks instances only, which do not earn the mark: the example of dihedral and dicyclic groups for $3 \le m \le 8$ (class counts and involution counts; the example is stated for every $m$); the finite case of the false statement on the action (the remark on $\mathbb{Z}$ is not checked); for Exercise 12, the Smith normal forms of the six vectors $(k, -6)$ and the values $\gcd(k, 6)$, but not the identification of $H^2(C_6, \mathbb{Z})$ or of the middle groups; the theorem on cyclic quotients for fifteen modules (every cocycle has $\Phi(f) \in A^Q$; $\Phi(dc) = N(c(t))$; $f$ is a coboundary exactly when $\Phi(f) \in N(A)$; every carry cocycle with $a \in A^Q$ is a cocycle and $f_a + f_b = f_{a+b}$; every cocycle is cohomologous to its carry cocycle; a carry cocycle with $a \notin A^Q$ is not a cocycle); the formula of Exercise 13 for the same fifteen modules; the claims of Exercise 6 about $\mathbb{Z}/4$ with inversion; and part (a) and the cases $p = 2, 3$ of part (c) of Exercise 8. The definitions, theorems and proofs carry `none`: they are general statements that no finite check covers.
+**Script.** `checks/factor_sets.py` builds every module by its multiplication table, enumerates all normalised functions $Q \times Q \to A$ and keeps those satisfying the cocycle identity, enumerates coboundaries from normalised cochains, and builds the group of each cocycle to identify its middle group by abelianness and the numbers of elements of each order. It asserts every concrete claim of these units, which carry the mark `script` as well as `attacked`: the opening pair (the carries for $\mathbb{Z}/100$; the sign table of $Q_8$ computed from $2 \times 2$ complex matrices, its asymmetry and the cocycle identity); the false statements on arbitrary functions, on non-zero factor sets (with the least-order sweep) and on counting groups by classes (with the sweep of all modules below order $8$, and the modules of order $8$ quoted); and the answers of Exercises 1, 2, 4, 10, 11, 14 and 15. It also checks instances only, which do not earn the mark: item 5 of the definition (for six modules, $H^2$ computed from all functions $Q \times Q \to A$ and all functions $Q \to A$ has the same order as the normalised one, and subtracting $d$ of the constant $f(e, e)$ normalises every cocycle); the example of dihedral and dicyclic groups for $3 \le m \le 8$ (class counts and involution counts; the example is stated for every $m$); the finite case of the false statement on the action (the remark on $\mathbb{Z}$ is not checked); for Exercise 12, the Smith normal forms of the six vectors $(k, -6)$ and the values $\gcd(k, 6)$, but not the identification of $H^2(C_6, \mathbb{Z})$ or of the middle groups; the theorem on cyclic quotients for fifteen modules (every cocycle has $\Phi(f) \in A^Q$; $\Phi(dc) = N(c(t))$; $f$ is a coboundary exactly when $\Phi(f) \in N(A)$; every carry cocycle with $a \in A^Q$ is a cocycle and $f_a + f_b = f_{a+b}$; every cocycle is cohomologous to its carry cocycle; a carry cocycle with $a \notin A^Q$ is not a cocycle); the formula of Exercise 13 for the same fifteen modules; the claims of Exercise 6 about $\mathbb{Z}/4$ with inversion; and part (a) and the cases $p = 2, 3$ of part (c) of Exercise 8. The definitions, theorems and proofs carry `attacked` without `script`: they are general statements that no finite check covers.
+
+### Attack round 1 (5 December 2026)
+
+The attacker read the whole lesson, re-derived every proof and solution by hand, and recomputed every concrete claim by brute force in its own scripts, including the sign table of $Q_8$, the answers of Exercises 1, 2, 4, 9, 10, 11, 12, 13, 14 and 15, the least-order sweeps of the false statements and the class counts of the example. It found no false mathematical statement. It raised nine objections, one *unclear*, one *gap* and seven *nits*. All nine were checked and accepted; all are fixed, and none is open.
+
+1. [[grp.extensions.two-cocycle]], unclear: the definition uses normalised cocycles and cochains without saying that the usual definition with all functions gives the same group. *Fixed:* item 5 of the definition says so, and the proof [[grp.extensions.two-cocycle.proof-everything-is-additive]] now proves it (the identity at $(e, e, z)$ and $(x, e, e)$ fixes $f(e, z)$ and $f(x, e)$, subtracting $d$ of a constant normalises $f$, and a normalised $dc$ forces $c(e) = 0$). The script checks six instances.
+2. [[x.grp.extensions.factor-sets.08]], gap: part (b) did not check that the Baer sum $E''$ has the given action, or that $s''$ is normalised. *Fixed:* both checks are added after the computation of the factor set of $s''$.
+3. [[grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle]], nit: the step $a = \Phi(f_a)$ fails for $n = 1$. *Fixed:* the step is stated for $n \ge 2$, and the case $n = 1$, where $N(A) = A$, is treated separately.
+4. [[x.grp.extensions.factor-sets.12]], nit: the solution did not check that $(k, -6)$ lies in $\ker \varphi$. *Fixed:* $\varphi(k, -6) = \iota(k)\, u^{-6} = e$ is added.
+5. The comparison paragraph at the end of [[grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle]], nit: it said that Exercise 1 and the examples are done by Proof B, but they use the $u^n$ description of item 1 and the formula $A^Q / N(A)$. *Fixed:* the clause is removed.
+6. Techniques section against [[x.grp.extensions.factor-sets.12]], nit: the section listed Exercise 12 under [[tech.take-an-outside-element-and-find-its-relations]] and the exercise did not. *Fixed:* the solution does make the move (a lift $u$ outside the normal cyclic subgroup, with $u^6 = \iota(k)$ and its action on the kernel), so the technique is added to its Techniques line.
+7. [[x.grp.extensions.factor-sets.07]], nit: the reason of step (3) did not cover the change from $\iota(c(xy))^{-1}$ to $\iota(-c(xy))$. *Fixed:* the reason now says that $\iota$ is a homomorphism, and the solution mentions the change. The same unstated step in item 2 of [[grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity]] is fixed the same way.
+8. Front matter, nit: the reason for `grp.classification.order-8` cited Exercise 6, which counts nothing, and the reason for `grp.homs.aut-of-cyclic` cited Exercise 3, whose kernel is $\mathbb{Z}$. *Fixed:* Exercise 6 is dropped from the first reason. Exercise 3 is dropped from the second, rather than writing "of $\mathbb{Z}/m$ or of $\mathbb{Z}$", because the planned statement `grp.homs.aut-of-cyclic` is about $\operatorname{Aut}(\mathbb{Z}/n)$ only; the solution of Exercise 3 now finds the automorphisms of $\mathbb{Z}$ itself (the image of $1$ must be a generator, $1$ or $-1$).
+9. [[grp.extensions.eg-inverting-cyclic-index-two]], nit: "$u^2 = m/2$" equates an element of $G$ with an element of $A$. *Fixed:* the example now writes $u^2 = \iota(m/2)$ and $u\, \iota(a)\, u^{-1} = \iota(-a)$. The attacker's premise that the lesson keeps $\iota$ explicit everywhere else is not quite right: the solutions of Exercises 2, 3, 6, 8 and 14 also write $u^2 = a$. Rather than rewrite them, the introduction now states that shorthand for solutions.
+
+Added after the attack, and so not yet re-derived by a second agent: item 5 of [[grp.extensions.two-cocycle]] and its proof; the new sentences in the solutions of Exercises 3, 7, 8 and 12; the case $n = 1$ in Proof B; the new reason in the proof of the factor-set theorem; the new wording of the example; the convention sentence in the introduction; and the changed front-matter reasons.

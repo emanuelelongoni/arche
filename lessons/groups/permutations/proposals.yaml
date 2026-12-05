@@ -1,7 +1,40 @@
 # Proposals from the grp.permutations cluster to the orchestrating session.
-techniques: []
+techniques:
+- id: tech.work-cycle-by-cycle
+  name: Work cycle by cycle
+  move: Answer a question about a permutation separately on each of its disjoint cycles (its power, order, root, or whether it fixes a point) and assemble the answers, using that disjoint cycles commute
+    and move disjoint sets of points.
+  instances:
+  - grp.permutations.order-from-cycle-type
+  - grp.permutations.power-of-a-cycle
+  - grp.permutations.squares-in-sn
+  - x.grp.permutations.order-and-cycle-type.13
+  - x.grp.permutations.order-and-cycle-type.18
+  near:
+  - tech.compute-order-as-lcm
+  - tech.conjugate-by-relabelling
+- id: tech.model-a-cycle-as-z-mod-k
+  name: Model a cycle as addition modulo k
+  move: Name the points of a k-cycle by Z/k so that the cycle is x -> x+1; its powers are translations and their cycles are the cosets of a subgroup of Z/k.
+  instances:
+  - grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k
+  - x.grp.permutations.order-and-cycle-type.02
+  - grp.permutations.centraliser-of-n-cycle
+  near:
+  - tech.bezout-on-exponents
+- id: tech.reduce-exponent-mod-order
+  name: Reduce the exponent modulo the order
+  move: Replace g^N by g^(N mod |g|), and for a permutation reduce N modulo each cycle length separately.
+  instances:
+  - x.grp.permutations.order-and-cycle-type.13
+  - x.grp.permutations.order-and-cycle-type.16
+  near:
+  - tech.take-least-exponent-and-divide
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
-requests: []
+requests:
+- what: 'The blueprint lists technique ids that are not in lessons/techniques/registry.yaml (for lesson 1: tech.follow-one-point, tech.strong-induction-on-size, tech.transport-of-structure, tech.check-pointwise;
+    for lesson 2: tech.work-cycle-by-cycle, tech.model-a-cycle-as-z-mod-k, tech.reduce-exponent-mod-order). Lessons tag only registry ids and describe these moves in words. The lesson-2 moves are proposed
+    above under techniques; please add the blueprint ids to the registry or remove them from the blueprint.'
 notes: []

@@ -353,7 +353,7 @@ for n in range(3, 11):
         commutes_outside = any(g not in set(R) for g in Dn.centraliser(x))
         assert commutes_outside == (2 * j % n == 0)
         assert len(Dn.pieces(x, R)) == (1 if 2 * j % n == 0 else 2)
-done("grp.actions.eg-splitting-in-dihedral", "n = 3..10")
+done("grp.actions.eg-splitting-in-dihedral", "instances only: n = 3..10")
 
 # --- grp.actions.eg-commuting-probability-examples -------------------------------------
 assert len(D4.centre()) == 2 and D4.k() == 5 and Q8.k() == 5 and len(Q8.centre()) == 2
@@ -396,7 +396,7 @@ assert cyclic(4).class_sizes() != [1, 1, 2] and klein().class_sizes() != [1, 1, 
 for G in (cyclic(6), S3):
     assert G.class_sizes() != [1, 1, 2, 2]
 assert all(d in (1, 2, 4) for d in (1, 1, 2)) and all(d in (1, 2, 3, 6) for d in (1, 1, 2, 2))
-done("grp.actions.false-any-sum-of-divisors-is-a-class-equation")
+done("grp.actions.false-any-sum-of-divisors-is-a-class-equation", "instances only: C4, V4, C6, S3")
 
 # --- grp.actions.false-every-group-has-non-trivial-centre ------------------------------
 assert S3.class_sizes() == [1, 2, 3] and len(S3.centre()) == 1

@@ -33,6 +33,7 @@ Status: in progress
 | 08 fixed-point-congruence | 16 | 20 (two rounds) | 0 | none |
 | 09 cauchy | 23 | 18 (two rounds) | 0 | none |
 | 10 orbit-counting | 16 | 21 (two rounds) | 0 | none |
+| 11 classes-and-subgroups | 20 | not yet attacked | – | none |
 | 12 colourings | 16 | not yet attacked | – | none |
 
 ## Departures and decisions

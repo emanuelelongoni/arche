@@ -43,7 +43,7 @@ assumes:
   - id: grp.cosets.quotient-by-centre-cyclic
     reason: The solution of Exercise 12 uses it to show that the centre is trivial.
   - id: grp.pgroups.order-p-squared
-    reason: The solution of Exercise 6 uses that a group of order 9 is abelian.
+    reason: The solution of Exercise 6 uses that a group of order 9 is abelian, and the proof for order 2q uses that a group of order 4 is abelian when it sets the case p = q aside.
   - id: grp.homs.correspondence
     reason: The solution of Exercise 15 pulls a subgroup of a cyclic quotient back to the group.
   - id: grp.homs.first-isomorphism
@@ -79,7 +79,7 @@ connections:
   - from: grp.zoo.f20
     rel: contrasts-with
     to: grp.sylow.order-pq-presentation
-    reason: With exponent 4 in place of a prime, the residues 2 and 4 modulo 5 give two non-isomorphic groups of order 20, one of them the Frobenius group; the sameness part of the theorem needs the exponent to be prime.
+    reason: With exponent 4 in place of a prime, the residues 2 and 4 modulo 5 both satisfy t^4 = 1 and are not 1, but they have orders 4 and 2, and they give two non-isomorphic groups of order 20, one of them the Frobenius group; for a composite exponent n the condition "t is not 1 and t^n = 1" no longer says that t has order n, and that is the condition the sameness part needs.
   - from: grp.sylow.order-pq
     rel: specialises
     to: grp.extensions.all-sylow-cyclic
@@ -90,7 +90,7 @@ connections:
     reason: Exercise 16 shows that the automorphism group of the non-abelian group of order pq is the group of all affine maps of Z/q, which is the holomorph of C_q.
 checks:
   scripts: [checks/order_pq.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 6, open: 0, note: "one attacker, given only the file; 0 error, 0 gap, 2 unclear, 4 nit; all six accepted and fixed"}
 ---
 
 # Groups of order pq, with presentations
@@ -101,7 +101,7 @@ $\mathbb{Z}/q$ is the ring of integers modulo $q$; it is a field because $q$ is 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.sylow.pair-order-15-and-order-21 check=script -->
+<!-- unit: kind=pair id=grp.sylow.pair-order-15-and-order-21 check=attacked,script -->
 **Two orders, $15$ and $21$.**
 
 *Case 1: order $15$.* Let $G$ be any group of order $15 = 3 \cdot 5$. The number $n_5$ of subgroups of order $5$ divides $3$ and is $1$ modulo $5$; of the divisors $1$ and $3$ only $1$ qualifies. The number $n_3$ of subgroups of order $3$ divides $5$ and is $1$ modulo $3$; of the divisors $1$ and $5$ only $1$ qualifies, because $5 \equiv 2 \pmod 3$. So $G$ has exactly one subgroup $Q$ of order $5$ and exactly one subgroup $P$ of order $3$, and both are normal. Their intersection has order dividing $3$ and $5$, so it is $\lbrace e \rbrace$. For $x \in P$ and $y \in Q$ the element $xyx^{-1}y^{-1}$ lies in $Q$, since $xyx^{-1} \in Q$, and in $P$, since $yx^{-1}y^{-1} \in P$; so it is $e$, and $xy = yx$. Take $x$ of order $3$ and $y$ of order $5$. Then $(xy)^k = x^k y^k$, and this is $e$ only when $x^k = y^{-k}$ lies in $P \cap Q$, that is, when $3$ and $5$ both divide $k$. So $xy$ has order $15$ and $G$ is cyclic. There is nothing of order $15$ but the cyclic group.
@@ -131,7 +131,7 @@ The lesson proves that this is the whole story for every pair of primes $p < q$:
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.sylow.order-pq-structure check=none -->
+<!-- unit: kind=theorem id=grp.sylow.order-pq-structure check=attacked -->
 **Theorem (structure of a group of order $pq$).** Let $p < q$ be primes and let $G$ be a group of order $pq$.
 
 1. $G$ has exactly one subgroup $Q$ of order $q$. It is normal in $G$, and it contains every element of $G$ of order $q$.
@@ -141,16 +141,16 @@ The lesson proves that this is the whole story for every pair of primes $p < q$:
 
 Where the hypotheses are used: $p \ne q$ is needed already in part 1 (see [[grp.sylow.false-order-p-squared-is-cyclic]]), and $p < q$ decides which of the two primes has the forced normal subgroup. Part 4 has no converse: see [[grp.sylow.false-divisibility-forces-non-abelian]].
 
-<!-- unit: kind=theorem id=grp.sylow.order-pq-relation check=none -->
+<!-- unit: kind=theorem id=grp.sylow.order-pq-relation check=attacked -->
 **Proposition (the relation between the generators).** Let $G$ be a group of order $pq$, let $a$ generate its subgroup $Q$ of order $q$, and let $b \in G$ have order $p$. Then:
 
 1. There is exactly one integer $s$ with $1 \le s \le q - 1$ and $b a b^{-1} = a^s$.
 2. $b^j a^i b^{-j} = a^{i s^j}$ for all integers $i$ and all integers $j \ge 0$.
 3. $s^p \equiv 1 \pmod q$.
 4. $G$ is abelian if and only if $s = 1$. So $G$ is not abelian exactly when $s$ has order $p$ modulo $q$.
-5. If $b$ is replaced by $b^k$, then $s$ is replaced by $s^k$ (reduced modulo $q$). If $a$ is replaced by another generator of $Q$, then $s$ does not change.
+5. If $b$ is replaced by $b^k$ for an integer $k \ge 1$ with $p \nmid k$, then $s$ is replaced by $s^k$ (reduced modulo $q$). Every element of $\langle b \rangle$ other than $e$ is such a $b^k$, since $b^k$ depends only on $k$ modulo $p$. If $a$ is replaced by another generator of $Q$, then $s$ does not change.
 
-<!-- unit: kind=theorem id=grp.sylow.roots-of-one-mod-q check=none -->
+<!-- unit: kind=theorem id=grp.sylow.roots-of-one-mod-q check=attacked -->
 **Lemma (the $p$-th roots of one modulo $q$).** Let $p$ and $q$ be primes, and let
 
 $$R = \lbrace t \in (\mathbb{Z}/q)^\times : t^p = 1 \rbrace .$$
@@ -163,7 +163,7 @@ and so for any $s, t \in R$ other than $1$ there is an integer $k$ with $1 \le k
 
 In terms of integers: the elements of $R$ other than $1$ are the classes of the integers of order $p$ modulo $q$; such integers exist exactly when $p$ divides $q - 1$.
 
-<!-- unit: kind=theorem id=grp.sylow.affine-group-of-order-pq check=none -->
+<!-- unit: kind=theorem id=grp.sylow.affine-group-of-order-pq check=attacked -->
 **Proposition (the affine maps with multiplier in $R$).** Let $p < q$ be primes with $p$ dividing $q - 1$, and let $R$ be the group of order $p$ of the lemma [[grp.sylow.roots-of-one-mod-q]]. For $c \in R$ and $d \in \mathbb{Z}/q$ let $f_{c,d}$ be the map $x \mapsto cx + d$ from $\mathbb{Z}/q$ to itself, and let
 
 $$\mathrm{Aff}_p(q) = \lbrace f_{c,d} : c \in R,\ d \in \mathbb{Z}/q \rbrace .$$
@@ -174,7 +174,7 @@ $$\mathrm{Aff}_p(q) = \lbrace f_{c,d} : c \in R,\ d \in \mathbb{Z}/q \rbrace .$$
 
 The group $\mathrm{Aff}_p(q)$ depends only on $p$ and $q$; the choice of $u$ is a choice of generators inside it.
 
-<!-- unit: kind=theorem id=grp.sylow.order-pq-presentation check=none -->
+<!-- unit: kind=theorem id=grp.sylow.order-pq-presentation check=attacked -->
 **Theorem (the presented groups).** Let $p < q$ be primes. For an integer $t$ let
 
 $$G_t = \langle a, b \mid a^q = e,\ b^p = e,\ b a b^{-1} = a^t \rangle$$
@@ -186,16 +186,16 @@ be the group with generators $a, b$ and these three relations ([[grp.free.presen
 3. *Sameness.* If $s$ and $t$ both have order $p$ modulo $q$, then $G_s \cong G_t$. Explicitly, if $s \equiv t^k \pmod q$ with $1 \le k \le p - 1$, there is an isomorphism $G_s \to G_t$ sending the first generator of $G_s$ to $a$ and the second to $b^k$.
 4. *Completeness.* If $G$ is a non-abelian group of order $pq$, then $p$ divides $q - 1$ and $G \cong G_t$ for every $t$ of order $p$ modulo $q$. Explicitly, if $a$ generates the subgroup of order $q$ of $G$, $b \in G$ has order $p$ and $b a b^{-1} = a^s$, then sending the generators of $G_s$ to $a$ and $b$ gives an isomorphism $G_s \to G$.
 
-Where the hypotheses are used. Part 1 needs nothing about $t$. Part 2 is the only place where $t^p \equiv 1$ is used; without it the group has order $p$ ([[grp.sylow.false-presentation-with-any-t]]). Part 3 uses that $p$ is prime and that $q$ is prime; each can fail without them ([[grp.sylow.false-same-group-for-composite-exponent]], [[grp.sylow.false-same-group-for-composite-modulus]]). By the lemma [[grp.sylow.roots-of-one-mod-q]], an integer of order $p$ modulo $q$ exists exactly when $p$ divides $q - 1$.
+Where the hypotheses are used. Part 1 needs nothing about $t$. Part 2 is the only place where $t^p \equiv 1$ is used; without it the group has order $p$ ([[grp.sylow.false-presentation-with-any-t]]). Part 3 uses that $q$ is prime, through the lemma [[grp.sylow.roots-of-one-mod-q]]; with a composite modulus it fails ([[grp.sylow.false-same-group-for-composite-modulus]]). It uses that $p$ is prime only to make "order $p$" the same as "$t \not\equiv 1$ and $t^p \equiv 1$". With a composite exponent $n$ in place of $p$ and $q$ still prime, part 3 survives if it is read with "order $n$": the residues of order $n$ are the generators of the cyclic group of $n$-th roots of one modulo $q$, so any two are $t$ and $t^k$ with $k$ coprime to $n$, and Step 4 of Proof A goes through. What fails is the version with the weaker hypothesis "$t \not\equiv 1$ and $t^n \equiv 1$" ([[grp.sylow.false-same-group-for-composite-exponent]]). By the lemma [[grp.sylow.roots-of-one-mod-q]], an integer of order $p$ modulo $q$ exists exactly when $p$ divides $q - 1$.
 
-<!-- unit: kind=theorem id=grp.sylow.nonabelian-order-pq-is-affine check=none -->
+<!-- unit: kind=theorem id=grp.sylow.nonabelian-order-pq-is-affine check=attacked -->
 **Proposition (a non-abelian group of order $pq$ is a group of affine maps).** Let $G$ be a non-abelian group of order $pq$, let $a$ generate its subgroup $Q$ of order $q$, let $b \in G$ have order $p$, put $P = \langle b \rangle$, and let $b a b^{-1} = a^s$ as in [[grp.sylow.order-pq-relation]]. Label the left coset $a^i P$ by the residue $i \in \mathbb{Z}/q$. Then the cosets $a^i P$ are all the left cosets of $P$, and in the action of $G$ on them by left multiplication
 
 $$a \text{ acts as } x \mapsto x + 1, \qquad b \text{ acts as } x \mapsto sx .$$
 
 The action is faithful, and it is an isomorphism of $G$ onto $\mathrm{Aff}_p(q)$ that sends $a$ to $\alpha$ and $b$ to $\beta_s$.
 
-<!-- unit: kind=theorem id=grp.sylow.order-pq check=none -->
+<!-- unit: kind=theorem id=grp.sylow.order-pq check=attacked -->
 **Theorem (classification of the groups of order $pq$).** Let $p < q$ be primes.
 
 1. If $p$ does not divide $q - 1$, every group of order $pq$ is cyclic. Up to isomorphism there is one group of order $pq$.
@@ -208,7 +208,7 @@ The action is faithful, and it is an isomorphism of $G$ onto $\mathrm{Aff}_p(q)$
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.sylow.order-pq-structure.proof-sylow-counts of=grp.sylow.order-pq-structure check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-pq-structure.proof-sylow-counts of=grp.sylow.order-pq-structure check=attacked -->
 **Proof A of the structure theorem: the two counting conditions.**
 
 *Idea.* The conditions "divides the index" and "is $1$ modulo the prime" leave one possible value for $n_q$ and two for $n_p$ ([[tech.narrow-the-sylow-count]]).
@@ -232,7 +232,7 @@ Now suppose $n_p = q$. Then $G$ is not cyclic, by the equivalence. Let $g \in G$
 *Uses.* [[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.foundations.commuting-coprime-orders]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.order-pq-structure.proof-smallest-prime-index of=grp.sylow.order-pq-structure check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-pq-structure.proof-smallest-prime-index of=grp.sylow.order-pq-structure check=attacked -->
 **Proof B of the structure theorem: index the smallest prime, then elements and automorphisms.**
 
 *Idea.* A subgroup of order $q$ has index $p$, the smallest prime dividing $pq$, and such a subgroup is normal; no Sylow subgroup is counted ([[tech.use-the-smallest-prime-divisor]]). The number of subgroups of order $p$ then comes from counting elements, and the divisibility $p \mid q - 1$ from letting an element of order $p$ act on $Q$ by conjugation.
@@ -256,7 +256,7 @@ If $G$ is cyclic, it has exactly one subgroup of order $p$ ([[grp.foundations.su
 
 **The two proofs compared.** Proof A is three lines of arithmetic once the Sylow theorems are known; all its content is in [[grp.sylow.counting]]. Proof B uses none of the Sylow theorems, only Cauchy's theorem and the fact about the smallest prime index, and it shows two things that Proof A hides. First, $n_p = q$ is not only allowed but can be counted: in a non-cyclic group of order $pq$ the elements outside $Q$ are exactly the elements of order $p$. Second, the reason for $p \mid q - 1$ is that a subgroup of order $p$ must embed in $\mathrm{Aut}(Q)$. That reason is what the classification below turns into a construction; the congruence $q \equiv 1 \pmod p$ of Proof A states the same divisibility without saying where a non-abelian group would come from. Proof A generalises to other orders by arithmetic alone (the lesson of this cluster on forcing a normal Sylow subgroup). Proof B generalises to any group with a normal subgroup whose automorphism group is known. Exercise 7 gives a third argument for part 1, by comparing sizes.
 
-<!-- unit: kind=proof id=grp.sylow.order-pq-relation.proof-conjugate-p-times of=grp.sylow.order-pq-relation check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-pq-relation.proof-conjugate-p-times of=grp.sylow.order-pq-relation check=attacked -->
 **Proof of the proposition on the relation.**
 
 *Idea.* $Q$ is normal, so conjugation by $b$ sends $a$ to a power of $a$; conjugating $p$ times is conjugating by $b^p = e$ ([[tech.take-an-outside-element-and-find-its-relations]]).
@@ -273,12 +273,12 @@ so it holds for $j + 1$, and by induction for all $j \ge 0$.
 
 *Part 4.* If $s = 1$, then $ba = ab$; since $G = \langle a, b \rangle$ by part 2 of [[grp.sylow.order-pq-structure]] (applied to $P = \langle b \rangle$), $G$ is abelian. If $G$ is abelian, then $b a b^{-1} = a = a^1$, so $s = 1$ by the uniqueness in part 1. By part 3 the order of $s$ modulo $q$ divides the prime $p$, so it is $1$ or $p$; it is $1$ exactly when $s = 1$, since $1 \le s \le q - 1$.
 
-*Part 5.* By part 2, $b^k a b^{-k} = a^{s^k}$, which is the first claim. For the second, let $a^r$ be another generator of $Q$, so $q \nmid r$. By part 2, $b\, a^r\, b^{-1} = a^{sr} = (a^r)^s$. $\blacksquare$
+*Part 5.* Let $k \ge 1$ with $p \nmid k$. The order of $b^k$ divides $p$ and is not $1$, since $b^k \ne e$; so $b^k$ has order $p$ and the proposition applies to it. By part 2 with $j = k \ge 0$, $b^k a b^{-k} = a^{s^k}$, so the integer of part 1 for $b^k$ is the residue of $s^k$ between $1$ and $q - 1$, which is the first claim. For the second sentence, $b^k = b^{k'}$ whenever $k \equiv k' \pmod p$, and each class modulo $p$ other than $0$ has a member $k \ge 1$. For the second, let $a^r$ be another generator of $Q$, so $q \nmid r$. By part 2, $b\, a^r\, b^{-1} = a^{sr} = (a^r)^s$. $\blacksquare$
 
 *Uses.* [[grp.sylow.order-pq-structure]], [[grp.foundations.order-of-element]].
 *Packaging.* Direct; part 2 by induction on $j$.
 
-<!-- unit: kind=proof id=grp.sylow.roots-of-one-mod-q.proof-inside-a-cyclic-group of=grp.sylow.roots-of-one-mod-q check=none -->
+<!-- unit: kind=proof id=grp.sylow.roots-of-one-mod-q.proof-inside-a-cyclic-group of=grp.sylow.roots-of-one-mod-q check=attacked -->
 **Proof of the lemma on the roots of one.**
 
 *Idea.* The units modulo a prime form a cyclic group, and in a cyclic group of order $n$ the solutions of $x^p = 1$ can be listed from a generator.
@@ -296,7 +296,7 @@ In the second case let $u \in R$ with $u \ne 1$. The order of $u$ divides the pr
 *Uses.* [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.cosets.lagrange]]. Exercise 17 proves the lemma again from the bound on the number of roots of a polynomial, without using that $U$ is cyclic.
 *Packaging.* Direct, in two cases.
 
-<!-- unit: kind=proof id=grp.sylow.affine-group-of-order-pq.proof-compose-and-count of=grp.sylow.affine-group-of-order-pq check=none -->
+<!-- unit: kind=proof id=grp.sylow.affine-group-of-order-pq.proof-compose-and-count of=grp.sylow.affine-group-of-order-pq check=attacked -->
 **Proof of the proposition on the affine maps.**
 
 *Idea.* Compose two of the maps and read off the result; the multipliers stay in $R$ because $R$ is a subgroup.
@@ -318,7 +318,7 @@ and $\alpha^i(\beta_u^j(x)) = u^j x + i$, so $\alpha^i \beta_u^j = f_{u^j,\,i}$.
 *Uses.* [[grp.sylow.roots-of-one-mod-q]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator of=grp.sylow.order-pq-presentation check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator of=grp.sylow.order-pq-presentation check=attacked -->
 **Proof A of the theorem on the presented groups: normal forms, an action on them, and a new generator.**
 
 *Idea.* The relations push every word into the shape $a^i b^j$, so there are at most $pq$ elements. To see that there are no fewer, let the generators act on the set of $pq$ shapes. Two presentations with different $t$ are matched by replacing $b$ with a power of $b$, and a given group is matched with a presentation by mapping the presented group onto it and comparing orders.
@@ -362,7 +362,7 @@ by Step 1, and because $a^q = e$ and $t^k \equiv s$. So the relations of $G_s$ h
 *Uses.* [[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.sylow.roots-of-one-mod-q]], [[grp.sylow.order-pq-relation]], [[grp.sylow.order-pq-structure]], [[grp.foundations.commuting-coprime-orders]].
 *Packaging.* Direct. Each of Steps 3, 4 and 5 has the same shape: a homomorphism defined on generators, then a comparison of orders.
 
-<!-- unit: kind=proof id=grp.sylow.nonabelian-order-pq-is-affine.proof-cosets-in-coordinates of=grp.sylow.nonabelian-order-pq-is-affine check=none -->
+<!-- unit: kind=proof id=grp.sylow.nonabelian-order-pq-is-affine.proof-cosets-in-coordinates of=grp.sylow.nonabelian-order-pq-is-affine check=attacked -->
 **Proof that a non-abelian group of order $pq$ is a group of affine maps.**
 
 *Idea.* Let $G$ act on the $q$ cosets of $P$ ([[tech.act-on-cosets]]). The powers of $a$ give coordinates on the cosets, and in these coordinates the generators act by $x \mapsto x + 1$ and $x \mapsto sx$.
@@ -380,7 +380,7 @@ Let $\lambda$ be the homomorphism from $G$ to the group of permutations of $\mat
 *Uses.* [[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.affine-group-of-order-pq]], [[grp.actions.coset-action]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.order-pq-presentation.proof-map-onto-the-affine-group of=grp.sylow.order-pq-presentation check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-pq-presentation.proof-map-onto-the-affine-group of=grp.sylow.order-pq-presentation check=attacked -->
 **Proof B of the theorem on the presented groups: everything is the group of affine maps.**
 
 *Idea.* Part 1 is proved as in Proof A (Steps 1 and 2). For the rest, map each $G_t$ onto one concrete group that does not depend on $t$ ([[tech.detect-in-a-concrete-model]]).
@@ -402,7 +402,7 @@ The proofs differ in the other two parts. For sameness, Proof A changes the gene
 
 What generalises: Steps 1 to 3 of Proof A use nowhere that $p$ and $q$ are prime and give the order of the group with relations $a^m = b^n = e$, $b a b^{-1} = a^t$ for all $m, n, t$ (Exercise 14, [[grp.free.metacyclic-by-generators]]). Steps 4 and 5 do use the primes. The action on cosets in Proof B is the general way to turn a group with a subgroup of small index into a permutation group ([[grp.actions.n-factorial]]).
 
-<!-- unit: kind=proof id=grp.sylow.order-pq.proof-presentation-and-order-bound of=grp.sylow.order-pq check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-pq.proof-presentation-and-order-bound of=grp.sylow.order-pq check=attacked -->
 **Proof A of the classification: by presentations.**
 
 *Idea.* A classification is three claims: the groups on the list exist, every group is on the list, and the list has no repetitions ([[tech.separate-existence-completeness-distinctness]]). Each has been proved above; this proof assembles them.
@@ -420,7 +420,7 @@ So if $p$ does not divide $q - 1$, every group of order $pq$ is abelian, hence c
 *Uses.* [[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].
 *Packaging.* Direct, as three separate claims.
 
-<!-- unit: kind=proof id=grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic of=grp.sylow.order-pq check=none -->
+<!-- unit: kind=proof id=grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic of=grp.sylow.order-pq check=attacked -->
 **Proof B of the classification: semidirect products and the automorphisms of a cyclic group.**
 
 *Idea.* A group of order $pq$ is its normal subgroup $Q$ extended by $P$ acting on $Q$ through $\mathrm{Aut}(Q)$, which is cyclic of order $q - 1$. A non-trivial action is an embedding of $P$ in $\mathrm{Aut}(Q)$; all such embeddings have the same image, and two of them differ by an automorphism of $P$.
@@ -470,7 +470,7 @@ The proofs differ in how the non-abelian group is shown to exist with the right 
 
 What generalises: Proof B is the pattern for every order at which a normal Sylow subgroup with known automorphism group can be forced (orders $p^2 q$, $4p$, $pqr$), where the actions are no longer all equivalent and have to be sorted. Proof A is the pattern when a cyclic normal subgroup of small index is at hand ([[grp.classification.order-8]], [[grp.pgroups.order-p-cubed]]).
 
-<!-- unit: kind=proof id=grp.classification.order-2p.proof-only-inversion-has-order-two of=grp.classification.order-2p check=none -->
+<!-- unit: kind=proof id=grp.classification.order-2p.proof-only-inversion-has-order-two of=grp.classification.order-2p check=attacked -->
 **Proof for order $2q$: a group of order $2q$, with $q$ an odd prime, is cyclic or dihedral.**
 
 This proves the statement [[grp.classification.order-2p]], which belongs to the cluster on classification, in the form: *if $q$ is an odd prime, every group of order $2q$ is isomorphic to $C_{2q}$ or to the dihedral group $D_q$ of order $2q$, and these two are not isomorphic.*
@@ -492,7 +492,7 @@ The statement for the prime $2$ itself, order $4$, is not a case of this lesson,
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.sylow.eg-affine-maps check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-affine-maps check=attacked,script -->
 **Example (the affine maps for $q = 7$, $p = 3$ and for $q = 11$, $p = 5$).**
 
 *$q = 7$, $p = 3$.* Here $R = \lbrace 1, 2, 4 \rbrace$, since $2^3 = 8 \equiv 1$ and $4 = 2^2$. The group $\mathrm{Aff}_3(7)$ is the group of $21$ maps of Case 2 above. With $\alpha(x) = x + 1$ and $\beta(x) = 2x$, whose inverse is $x \mapsto 4x$,
@@ -503,17 +503,17 @@ so $\alpha$ and $\beta$ satisfy the relations of $G_2$, and $\mathrm{Aff}_3(7) \
 
 *$q = 11$, $p = 5$.* The powers of $3$ modulo $11$ are $3, 9, 27 \equiv 5, 15 \equiv 4, 12 \equiv 1$, so $R = \lbrace 1, 3, 4, 5, 9 \rbrace$. The group $\mathrm{Aff}_5(11)$ has $55$ elements: the identity, $10$ translations of order $11$, and $44$ maps of order $5$, which form $11$ subgroups of order $5$, the stabilisers of the eleven residues. By contrast $3$ does not divide $10$, so modulo $11$ there is no multiplier of order $3$, and every group of order $33$ is cyclic.
 
-<!-- unit: kind=example id=grp.sylow.eg-order-2q-dihedral check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-order-2q-dihedral check=attacked,script -->
 **Example (order $2q$: the dihedral groups).** For $p = 2$ and an odd prime $q$, $R = \lbrace 1, -1 \rbrace$, and $\mathrm{Aff}_2(q)$ consists of the $2q$ maps $x \mapsto x + d$ and $x \mapsto -x + d$ on $\mathbb{Z}/q$. Label the corners of a regular $q$-gon by the residues $0, 1, \dots, q - 1$ in order round the polygon. Then $x \mapsto x + 1$ is the rotation through one step, and $x \mapsto -x + d$ is a reflection: it fixes the one corner $x = d/2$ (division by $2$ is possible modulo an odd prime) and swaps the corners at equal distance on either side of it. So $\mathrm{Aff}_2(q)$ is the dihedral group $D_q$ acting on the corners. It has $q - 1$ elements of order $q$ and $q$ elements of order $2$, one fixing each corner. For $q = 3$ these $6$ maps are all the permutations of three residues, so $\mathrm{Aff}_2(3) = S_3$, the smallest non-abelian group, with $6 = 2 \cdot 3$ and $2 \mid 3 - 1$.
 
-<!-- unit: kind=example id=grp.sylow.eg-orders-with-one-group check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-orders-with-one-group check=attacked,script -->
 **Example (which orders $pq$ have one group, and which two).** The test is whether the smaller prime divides the larger minus one.
 
 - Order $85 = 5 \cdot 17$: $5$ does not divide $16$, so every group of order $85$ is cyclic.
 - The orders $pq \le 100$ with $p < q$ and only the cyclic group are $15, 33, 35, 51, 65, 69, 77, 85, 87, 91, 95$.
 - The orders $pq \le 60$ with a second, non-abelian group are $6, 10, 14, 21, 22, 26, 34, 38, 39, 46, 55, 57, 58$. Every order $2q$ is among them, since $2$ divides $q - 1$ for every odd prime $q$. The odd ones up to $60$ are $21 = 3 \cdot 7$, $39 = 3 \cdot 13$, $55 = 5 \cdot 11$ and $57 = 3 \cdot 19$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-presentation-with-any-t check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-presentation-with-any-t check=attacked,script -->
 **False: "for every $t$ with $1 \le t \le q - 1$, the group $\langle a, b \mid a^q = e,\ b^p = e,\ b a b^{-1} = a^t \rangle$ has order $pq$" (the hypothesis $t^p \equiv 1$, dropped).**
 
 *Why it is tempting.* The normal form $a^i b^j$ has $pq$ shapes whatever $t$ is, and the relations look like those of a group of order $pq$.
@@ -522,7 +522,7 @@ so $\alpha$ and $\beta$ satisfy the relations of $G_2$, and $\mathrm{Aff}_3(7) \
 
 *Where the argument fails.* The normal form bounds the order from above only: it says every element is some $a^i b^j$, not that different shapes are different elements. The lower bound is Step 3 of Proof A, and it breaks at $B^p = \mathrm{id}$, which needs $t^p \equiv 1$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-different-t-different-groups check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-different-t-different-groups check=attacked,script -->
 **False: "for $q = 7$ and $p = 3$, the groups $G_2$ and $G_4$ are not isomorphic, because in one $b$ conjugates $a$ to $a^2$ and in the other to $a^4$."**
 
 *Why it is tempting.* The two presentations differ in a visible number, and $a^2 \ne a^4$ in a group where $a$ has order $7$.
@@ -531,16 +531,16 @@ so $\alpha$ and $\beta$ satisfy the relations of $G_2$, and $\mathrm{Aff}_3(7) \
 
 *Where the argument fails.* The number $t$ is not an invariant of the group. It is an invariant of the group together with a chosen element $b$ of order $p$: by part 5 of [[grp.sylow.order-pq-relation]], replacing $b$ by $b^k$ replaces $t$ by $t^k$. The tempting argument assumes that an isomorphism must send $b$ to $d$. Exercise 8 follows this argument line by line.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-same-group-for-composite-exponent check=script -->
-**False: "let $q$ be a prime and $n \ge 2$ an integer; then all $t \not\equiv 1$ with $t^n \equiv 1 \pmod q$ give isomorphic groups $\langle a, b \mid a^q = e,\ b^n = e,\ b a b^{-1} = a^t \rangle$" (the hypothesis that the exponent is prime, dropped).**
+<!-- unit: kind=false-statement id=grp.sylow.false-same-group-for-composite-exponent check=attacked,script -->
+**False: "let $q$ be a prime and $n \ge 2$ an integer; then all $t \not\equiv 1$ with $t^n \equiv 1 \pmod q$ give isomorphic groups $\langle a, b \mid a^q = e,\ b^n = e,\ b a b^{-1} = a^t \rangle$" (the exponent made composite, and the hypothesis "$t$ has order $n$" weakened to "$t \not\equiv 1$ and $t^n \equiv 1$").**
 
-*Why it is tempting.* It is part 3 of the theorem on the presented groups with $p$ replaced by $n$, and Steps 1 to 3 of its Proof A do go through for any exponent.
+*Why it is tempting.* For a prime exponent $p$, "$t \not\equiv 1$ and $t^p \equiv 1$" is the same as "$t$ has order $p$", so this is part 3 of the theorem on the presented groups with $p$ replaced by $n$; and Steps 1 to 3 of its Proof A do go through for any exponent.
 
 *Witness.* $q = 5$, $n = 4$, with $t = 4$ and $t = 2$. Every $t$ from $1$ to $4$ satisfies $t^4 \equiv 1 \pmod 5$, and both groups have order $20$, with the $20$ normal forms $a^i b^j$ distinct (Exercise 14). For $t = 4 \equiv -1$: $b^2 a b^{-2} = a^{16} = a$, so $b^2$ commutes with both generators; the centre contains $b^2 \ne e$. For $t = 2$ the centre is trivial: if $a^i b^j$ is central, then commuting with $a$ gives $a^{i + 2^j} b^j = a^{i+1} b^j$, so $2^j \equiv 1 \pmod 5$ and $j = 0$; and commuting with $b$ gives $a^{2i} b = a^i b$, so $i = 0$. A group with non-trivial centre is not isomorphic to one with trivial centre. Among prime moduli and composite exponents this is the witness of least order: for $q \cdot n < 20$ there is at most one admissible $t \not\equiv 1$.
 
-*Where the argument fails.* At Step 4 of Proof A. The residues $t$ with $t^4 = 1$ modulo $5$ form a cyclic group of order $4$, in which $4$ has order $2$ and $2$ has order $4$. We do have $4 = 2^2$, but $k = 2$ is not coprime to $n = 4$, so $b^2$ does not generate $\langle b \rangle$ and the homomorphism $d \mapsto b^2$ is not surjective. When $k$ is coprime to $n$ the step works: $t = 3 = 2^3$ gives the same group as $t = 2$, which is the group of [[grp.zoo.f20]].
+*Where the argument fails.* At Step 4 of Proof A. The residues $t$ with $t^4 = 1$ modulo $5$ form a cyclic group of order $4$, in which $4$ has order $2$ and $2$ has order $4$. We do have $4 = 2^2$, but $k = 2$ is not coprime to $n = 4$, so $b^2$ does not generate $\langle b \rangle$ and the homomorphism $d \mapsto b^2$ is not surjective. When $k$ is coprime to $n$ the step works: $t = 3 = 2^3$ gives the same group as $t = 2$, which is the group of [[grp.zoo.f20]]. Note that $2$ and $3$ both have order $4$ modulo $5$, while the witness $t = 4$ has order $2$. So the statement fails because its hypothesis admits a $t$ whose order is a proper divisor of $n$. With the hypothesis "$t$ has order $n$" it is true for every $n$ when $q$ is prime: the residues of order $n$ generate the cyclic group of $n$-th roots of one modulo $q$, so any two are $t$ and $t^k$ with $k$ coprime to $n$, and Step 4 applies.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-same-group-for-composite-modulus check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-same-group-for-composite-modulus check=attacked,script -->
 **False: "let $p$ be a prime and $m \ge 2$ an integer; then all $t \not\equiv 1$ with $t^p \equiv 1 \pmod m$ give isomorphic groups $\langle a, b \mid a^m = e,\ b^p = e,\ b a b^{-1} = a^t \rangle$" (the hypothesis that the modulus is prime, dropped).**
 
 *Why it is tempting.* The exponent is prime, so replacing $b$ by a power of $b$ is always allowed; only the lemma on the roots of one is in doubt.
@@ -549,16 +549,16 @@ so $\alpha$ and $\beta$ satisfy the relations of $G_2$, and $\mathrm{Aff}_3(7) \
 
 *Where the argument fails.* At the lemma [[grp.sylow.roots-of-one-mod-q]]. Modulo $8$ the solutions of $t^2 = 1$ are $1, 3, 5, 7$; they form a group of order $4$ in which every element squares to $1$, so it is not cyclic, and $3$ is not a power of $5$ or of $7$. The lemma needed $\mathbb{Z}/q$ to be a field.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-order-p-squared-is-cyclic check=script -->
-**False: "if $p$ and $q$ are primes and $p$ does not divide $q - 1$, every group of order $pq$ is cyclic" (the hypothesis $p \ne q$, dropped).**
+<!-- unit: kind=false-statement id=grp.sylow.false-order-p-squared-is-cyclic check=attacked,script -->
+**False: "if $p \le q$ are primes and $p$ does not divide $q - 1$, every group of order $pq$ is cyclic" (the hypothesis $p \ne q$, dropped).**
 
 *Why it is tempting.* A prime $p$ never divides $p - 1$, so the condition holds for $p = q$, and a group of order $p^2$ is at least abelian ([[grp.pgroups.order-p-squared]]).
 
-*Witness.* $V_4$, of order $4 = 2 \cdot 2$: its three elements other than $e$ have order $2$, so it has no element of order $4$. No smaller witness exists, since $4$ is the smallest square of a prime.
+*Witness.* $V_4$, of order $4 = 2 \cdot 2$: its three elements other than $e$ have order $2$, so it has no element of order $4$. No smaller witness exists, since $4$ is the smallest square of a prime. The order of the primes matters too: without $p \le q$ the statement would also fail for $p = 3$, $q = 2$, since $3$ does not divide $1$ and $S_3$ is not cyclic; that is why it is stated with $p \le q$.
 
 *Where the argument fails.* At part 1 of the structure theorem. With $p = q$ a subgroup of order $q$ no longer has order the full power of $q$ dividing $|G|$, so the counting conditions say nothing about it, and two different subgroups of order $q$ can both be normal with product the whole group, as in $V_4$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-divisibility-forces-non-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-divisibility-forces-non-abelian check=attacked,script -->
 **False: "if $p$ divides $q - 1$, every group of order $pq$ has $q$ subgroups of order $p$, and so is not abelian" (the converse of part 4 of the structure theorem).**
 
 *Why it is tempting.* The condition $p \mid q - 1$ is exactly what makes $n_p = q$ pass both counting conditions.
@@ -569,7 +569,7 @@ so $\alpha$ and $\beta$ satisfy the relations of $G_2$, and $\mathrm{Aff}_3(7) \
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the orders $15$, $21$, $22$, $33$, $35$, $39$, $55$, $77$, $85$, $91$, $93$, say how many groups of that order there are up to isomorphism.
 
 <details>
@@ -599,7 +599,7 @@ Each order is a product $pq$ of two different primes, so [[grp.sylow.order-pq]] 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** (a) List the residues $t$ modulo $13$ with $t^3 \equiv 1$, the residues $t$ modulo $11$ with $t^5 \equiv 1$, and the residues $t$ modulo $31$ with $t^5 \equiv 1$.
 (b) Write down generators and relations for a non-abelian group of order $39$, one of order $55$ and one of order $155$.
 
@@ -621,7 +621,7 @@ $$\langle a, b \mid a^{13} = e,\ b^3 = e,\ b a b^{-1} = a^3 \rangle, \quad \lang
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $G$ be a non-abelian group of order $55$. Find the number of elements of each order, the number of subgroups of each order, and the total number of subgroups of $G$.
 
 <details>
@@ -639,7 +639,7 @@ The same argument gives $q + 3$ subgroups in any non-abelian group of order $pq$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** True or false? Here $p < q$ are primes.
 
 (a) Every group of order $85$ is abelian.
@@ -669,7 +669,7 @@ The same argument gives $q + 3$ subgroups in any non-abelian group of order $pq$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.05 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.05 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 5.** (a) Find a subgroup of order $15$ in $A_5$, or show that none exists.
 (b) Is the statement "every subgroup of index $4$ in $A_5$ is cyclic" true or false?
 (c) Find a subgroup of order $15$ in $S_8$, or show that none exists.
@@ -693,7 +693,7 @@ The same argument gives $q + 3$ subgroups in any non-abelian group of order $pq$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.06 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.06 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 6.** Find a non-abelian group of odd order whose order is as small as possible, and prove that no smaller odd order has a non-abelian group.
 
 <details>
@@ -718,7 +718,7 @@ So every group of odd order less than $21$ is abelian.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $G$ be a group of order $pq$ with $p < q$ primes. Using Cauchy's theorem, but none of the Sylow theorems and not the fact that a subgroup whose index is the smallest prime dividing $|G|$ is normal, prove that $G$ has exactly one subgroup of order $q$, and deduce that this subgroup is normal.
 
 <details>
@@ -740,7 +740,7 @@ For $g \in G$ the conjugate $gQg^{-1}$ is a subgroup of order $q$, so it equals 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Let $G_2 = \langle a, b \mid a^7 = e,\ b^3 = e,\ b a b^{-1} = a^2 \rangle$ and $G_4 = \langle c, d \mid c^7 = e,\ d^3 = e,\ d c d^{-1} = c^4 \rangle$. Both have order $21$, and in each the elements have a unique normal form ($a^i b^j$, respectively $c^i d^j$, with $0 \le i < 7$ and $0 \le j < 3$). The following argument claims to show that $G_2$ and $G_4$ are not isomorphic. Exactly one step is wrong. Which, and why?
 
 > Suppose $f \colon G_2 \to G_4$ is an isomorphism.
@@ -768,7 +768,7 @@ The other steps are correct. (1): an isomorphism carries the only subgroup of or
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $G$ be a non-abelian group of order $pq$ with $p < q$ primes, let $a$ generate its normal subgroup $Q$ of order $q$, and let $b \in G$ have order $p$, so that $G = \langle a, b \rangle$. The lines below, put in the right order, prove that $b a b^{-1} = a^s$ for an integer $s$ of order $p$ modulo $q$. Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
 
 - **A.** Taking $j = p$ in that formula and using $b^p = e$ gives $a = a^{s^p}$.
@@ -795,7 +795,7 @@ Line C is false under the hypotheses: in a non-abelian group of order $pq$ a sub
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.10 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.10 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 10.** Supply the missing step in this proof that the group $\langle a, b \mid a^7 = e,\ b^3 = e,\ b a b^{-1} = a^3 \rangle$ has at most three elements.
 
 > Conjugating $a$ by $b$ three times gives $b^3 a b^{-3} = a^{27}$. Since $b^3 = e$, this says $a = a^{27}$, so $a^{26} = e$. Also $a^7 = e$. Hence $\underline{\qquad\qquad}$, so $a = e$. Every element of the group is then a power of $b$, and $b^3 = e$, so the group has at most three elements.
@@ -807,13 +807,15 @@ Line C is false under the hypotheses: in a non-abelian group of order $pq$ a sub
 
 The step needs $26$ and $7$ to be coprime, so that $1$ is an integer combination of them: $3 \cdot 26 = 78$ and $11 \cdot 7 = 77$. Then $a = a^1$ is a product of powers of $a^{26}$ and $a^7$, both of which are $e$. Said another way, the order of $a$ divides both $26$ and $7$, so it divides their greatest common divisor, which is $1$.
 
+**Marking.** The blank has more than one correct filling. Accept any correct derivation of $a = e$ from $a^{26} = e$ and $a^7 = e$: either integers $u, v$ with $26u + 7v = 1$ (check the arithmetic) together with $a = (a^{26})^u (a^7)^v$, or the statement that the order of $a$ divides $\gcd(26, 7) = 1$. Reject a filling that does not use both $a^{26} = e$ and $a^7 = e$.
+
 **Techniques.** [[tech.bezout-on-exponents]].
 
 **Where else.** This is the collapse of [[grp.sylow.false-presentation-with-any-t]]. With $\gcd(m, t^n - 1)$ in place of $\gcd(7, 26)$ the same step is the first half of Exercise 14. Writing $1$ as a combination of two coprime exponents is also how an element of order $mn$, with $m$ and $n$ coprime, is split into commuting parts of orders $m$ and $n$, the converse of [[grp.foundations.commuting-coprime-orders]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Let $G_3 = \langle a, b \mid a^{11} = e,\ b^5 = e,\ b a b^{-1} = a^3 \rangle$ and $G_5 = \langle c, d \mid c^{11} = e,\ d^5 = e,\ d c d^{-1} = c^5 \rangle$; both have order $55$. Find all integers $k$ with $0 \le k \le 4$ such that there is a homomorphism $G_5 \to G_3$ with $c \mapsto a$ and $d \mapsto b^k$, and say for each whether it is an isomorphism.
 
 <details>
@@ -835,7 +837,7 @@ For $k = 3$ the image contains $a$ and $(b^3)^2 = b^6 = b$, so the homomorphism 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $G$ be a non-abelian group of order $pq$ with $p < q$ primes, and let $Q$ be its subgroup of order $q$. Prove:
 
 (a) the centre of $G$ is trivial;
@@ -863,7 +865,7 @@ Together with the class of $e$ this gives $1 + (q-1)/p + (p - 1) = p + (q-1)/p$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** Let $p < q$ be primes.
 (a) Find the least $n$ such that $S_n$ has a subgroup isomorphic to $C_{pq}$.
 (b) Assume that $p$ divides $q - 1$. Find the least $n$ such that $S_n$ has a subgroup isomorphic to the non-abelian group of order $pq$.
@@ -886,7 +888,7 @@ For $21 = 3 \cdot 7$: $3 + 7 = 10$, and $7$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** For integers $m \ge 1$, $n \ge 1$ and $t$, let
 
 $$G(m, n, t) = \langle a, b \mid a^m = e,\ b^n = e,\ b a b^{-1} = a^t \rangle .$$
@@ -932,7 +934,7 @@ So $|G| = nd$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $q$ be a prime and let $A$ be the group of all maps $x \mapsto cx + d$ from $\mathbb{Z}/q$ to itself with $c \ne 0$; it has order $q(q-1)$. Let $p$ be a prime dividing $q - 1$. Prove that $A$ has exactly one subgroup of order $pq$, and that this subgroup is normal in $A$.
 
 <details>
@@ -956,7 +958,7 @@ Write $f_{c,d}$ for the map $x \mapsto cx + d$. By the composition formula $f_{c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $G$ be a non-abelian group of order $pq$ with $p < q$ primes. Prove that the automorphism group of $G$ has order $q(q-1)$, and that it is isomorphic to the group $A$ of all maps $x \mapsto cx + d$ on $\mathbb{Z}/q$ with $c \ne 0$.
 
 <details>
@@ -984,7 +986,7 @@ A consequence: every automorphism of $\mathrm{Aff}_p(q)$ is conjugation by an af
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.order-pq.17 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.order-pq.17 form=prove marking=judged level=2 check=attacked -->
 **Exercise 17.** Let $p$ and $q$ be primes and let $R$ be the set of $t \in (\mathbb{Z}/q)^\times$ with $t^p = 1$. Using the fact that a polynomial of degree $n \ge 1$ with coefficients in a field has at most $n$ roots in that field, and nothing about the group $(\mathbb{Z}/q)^\times$ except its order $q - 1$, prove that $R$ has $p$ elements if $p$ divides $q - 1$ and one element otherwise, and that in the first case every element of $R$ other than $1$ generates $R$.
 
 <details>
@@ -998,7 +1000,7 @@ $R$ is a subgroup of the abelian group $(\mathbb{Z}/q)^\times$: it contains $1$,
 
 *$R \ne \lbrace 1 \rbrace$ exactly when $p$ divides $q - 1$.* An element of $R$ other than $1$ is the same thing as an element of order $p$ of $(\mathbb{Z}/q)^\times$. If there is one, $p$ divides $q - 1$ by Lagrange's theorem. If $p$ divides $q - 1$, there is one by Cauchy's theorem ([[grp.actions.cauchy]]) applied to the group $(\mathbb{Z}/q)^\times$ of order $q - 1$.
 
-**Techniques.** [[tech.count-elements-by-order]], in the form of counting the solutions of $x^p = 1$. The existence of a root other than $1$ is Cauchy's theorem, applied directly.
+**Techniques.** None from the registry. The solution bounds the number of roots of the polynomial $X^p - 1$ by its degree, a move the registry does not record, and gets a root other than $1$ from Cauchy's theorem, applied directly.
 
 **Where else.** The same bound on the number of roots, applied to every divisor of $q - 1$ at once, proves that the whole group $(\mathbb{Z}/q)^\times$ is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]], through [[grp.foundations.cyclic-by-counting]]); the proof of the lemma in this lesson took that as known. The bound fails modulo a composite number, which is what goes wrong in [[grp.sylow.false-same-group-for-composite-modulus]].
 
@@ -1012,7 +1014,7 @@ $R$ is a subgroup of the abelian group $(\mathbb{Z}/q)^\times$: it contains $1$,
 
 **[[tech.use-the-smallest-prime-divisor]]: a subgroup whose index is the smallest prime dividing the order is normal.** Used here in Proof B of the structure theorem, which gets the normal subgroup of order $q$ without counting Sylow subgroups. Where else: [[grp.cosets.index-two-normal]], [[grp.sylow.order-pqr]], [[grp.extensions.burnside-normal-complement]].
 
-**[[tech.count-elements-by-order]]: sort the elements by their order.** Used here in Proof B of the structure theorem (the elements outside $Q$ are exactly the elements of order $p$, so $n_p = q(p-1)/(p-1)$), in Exercise 3, and in Exercise 17 (the solutions of $x^p = 1$ in a field number at most $p$). Where else: [[grp.foundations.cyclic-by-counting]], [[grp.abelian.finite-subgroup-of-field-cyclic]], and the lesson of this cluster on counting elements.
+**[[tech.count-elements-by-order]]: sort the elements by their order.** Used here in Proof B of the structure theorem (the elements outside $Q$ are exactly the elements of order $p$, so $n_p = q(p-1)/(p-1)$) and in Exercise 3. Where else: [[grp.foundations.cyclic-by-counting]], [[grp.abelian.finite-subgroup-of-field-cyclic]], and the lesson of this cluster on counting elements.
 
 **[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation on a normal subgroup is a homomorphism into its automorphism group.** Used here in Proof B of the structure theorem, where an element of order $p$ that does not commute with $Q$ forces $p \mid |\mathrm{Aut}(Q)| = q - 1$, and in Steps 1 and 2 of Exercise 16, where the affine group acts on the normal subgroup $\mathrm{Aff}_p(q)$. Where else: [[grp.homs.n-over-c]], [[grp.extensions.burnside-normal-complement]], [[grp.nilpotent.fitting-self-centralising]].
 
@@ -1056,7 +1058,7 @@ $R$ is a subgroup of the abelian group $(\mathbb{Z}/q)^\times$: it contains $1$,
 
 **[[tech.tabulate-and-guess]]: compute small cases, tabulate, conjecture.** Used here in Exercise 14(a) and (b). Where else: [[grp.classification.order-up-to-15]], [[grp.pgroups.counting-subgroups]], [[grp.foundations.totient-sum]].
 
-Exercises 1, 2, 4 and 8 use none of these techniques; each says so and says what it does instead. The first step of Exercise 7, that two subgroups $H$ and $K$ with $|H| \cdot |K| > |G|$ must meet in more than the identity, is a move this lesson uses that the registry does not record.
+Exercises 1, 2, 4, 8 and 17 use none of these techniques; each says so and says what it does instead. Two moves this lesson uses are not in the registry: the first step of Exercise 7, that two subgroups $H$ and $K$ with $|H| \cdot |K| > |G|$ must meet in more than the identity, and the bound in Exercise 17 on the number of roots of $X^p - 1$ in a field.
 
 ## Connections
 
@@ -1064,14 +1066,23 @@ Exercises 1, 2, 4 and 8 use none of these techniques; each says so and says what
 - **What it specialises.** The theorem on the presented groups is the case $m = q$, $n = p$ of the statement that the group on $a, b$ with $a^m = b^n = e$ and $b a b^{-1} = a^t$ has order $mn$ exactly when $t^n \equiv 1 \pmod m$ ([[grp.free.metacyclic-by-generators]]); Exercise 14 proves that statement in general, and only the parts on sameness and completeness need the primes. A group of order $pq$ has cyclic Sylow subgroups, and the factorisation $G = QP$ with $Q$ normal is the simplest case of the theorem that such a group is an extension of a cyclic group by a cyclic group ([[grp.extensions.all-sylow-cyclic]]). The step of Proof B of the classification that identifies two actions is an instance of [[grp.products.semidirect-isomorphism-criterion]].
 - **What specialises it.** Order $2q$ is the case $p = 2$ ([[grp.classification.order-2p]]); the lesson writes out its proof, in which the only multiplier of order $2$ is $-1$ and the non-abelian group is the dihedral group. The non-abelian group of order $21$ ([[grp.zoo.c7-c3]]) is the case $p = 3$, $q = 7$.
 - **What it illuminates.** Exercise 16 identifies the automorphism group of the non-abelian group of order $pq$ with the full affine group of $\mathbb{Z}/q$, which is the holomorph of $C_q$ ([[grp.products.holomorph]]).
-- **What it is easily confused with.** The number $t$ in a presentation is not an invariant of the group; only whether $t \equiv 1$ is. Each of the three hypotheses behind the sameness of the presentations (that $t^p \equiv 1$, that the exponent is prime, that the modulus is prime) is dropped in a false statement above, with a witness. With exponent $4$ and modulus $5$, the residues $2$ and $4$ give two different groups of order $20$, one of them [[grp.zoo.f20]].
+- **What it is easily confused with.** The number $t$ in a presentation is not an invariant of the group; only whether $t \equiv 1$ is. Three false statements above, each with a witness, show what the theorem on the presented groups needs: without $t^p \equiv 1$ the group collapses to order $p$; with a composite exponent $n$, the hypothesis "$t \not\equiv 1$ and $t^n \equiv 1$" is weaker than "$t$ has order $n$" and sameness fails; with a composite modulus sameness fails even among residues of the same order. With exponent $4$ and modulus $5$, the residues $2$ and $4$, of orders $4$ and $2$, give two different groups of order $20$, one of them [[grp.zoo.f20]]; the residues $2$ and $3$, both of order $4$, give the same group.
 - **What uses it.** In this cluster, the lessons on forcing a normal Sylow subgroup, on counting elements and on the groups of order below $60$ call on the classification for every factor of the form $pq$. In the cluster on classification, the lists of the groups of order up to $15$ ([[grp.classification.order-up-to-15]]) take the orders $6$, $10$, $14$ and $15$ from it.
 
 ## Check record
 
-**Attack.** Not yet attacked. No unit is marked `attacked` and none is disputed.
+**Attack.** On 4 December 2026 one attacker, given only this file, recomputed by coset enumeration the orders of the presented groups for $(p, q) = (3, 7), (2, 5), (5, 11), (3, 5), (2, 3), (3, 13)$ and every $t$; checked the isomorphisms of the sameness part, the element orders, class sizes and subgroup counts, $|\mathrm{Aut}| = q(q-1)$, the orders and formula of Exercise 14, the lists in [[grp.sylow.eg-orders-with-one-group]], and the witnesses with a composite modulus and a composite exponent; and re-derived every proof and solution. It found no circularity and no error in mathematics, arithmetic or answers. It raised 6 objections: 0 errors, 0 gaps, 2 unclear, 4 nits (it left objection 2 between nit and unclear; it is counted here as a nit, because the statement as written is false and its witness is right, and only its label misdescribed it). All 6 were accepted and fixed. None is open and no unit is disputed.
 
-**How the lesson was written.** It was written in two sessions; the second read the whole of the first session's text, checked each proof and solution again by hand against the statements it cites, rewrote the "Where else" of Exercise 15 (which had credited a sibling lesson with a computation it does not make), added four entries to `assumes` for units the proofs and solutions cite, and wrote the last three sections.
+**The objections, and what was done about each.**
+
+1. [[grp.sylow.order-pq-presentation]], [[grp.sylow.false-same-group-for-composite-exponent]] and the Connections bullet "What it is easily confused with", unclear. The note "Where the hypotheses are used" said that part 3 needs $p$ prime and fails without it. Read with "order $n$" in place of "order $p$", part 3 stays true for composite $n$ and prime $q$, and the witness $t = 4$ modulo $5$ has order $2$, not $4$: it refutes the weaker hypothesis "$t \not\equiv 1$ and $t^n \equiv 1$". Verified. The note now says that $q$ prime is used through the lemma on the roots of one, that $p$ prime is used only to make "order $p$" the same as "$t \not\equiv 1$ and $t^p \equiv 1$", and that the "order $n$" version survives, with the reason. The false statement is retitled as weakening "$t$ has order $n$" to "$t \not\equiv 1$ and $t^n \equiv 1$", its "Why it is tempting" says why the two agree for a prime exponent, and "Where the argument fails" now gives the orders $4, 4, 2$ of $2, 3, 4$ modulo $5$ and the surviving version. The Connections bullet and the reason of the front-matter connection to [[grp.zoo.f20]] were reworded to match. The composite-modulus statement is kept: $3$, $5$ and $7$ all have order $2$ modulo $8$. The script asserts the three orders and, for every prime $q < 20$ and every divisor $n \ge 2$ of $q - 1$ with $qn \le 60$, that any two residues of order $n$ give isomorphic models by $(i, j) \mapsto (i, kj)$.
+2. [[grp.sylow.false-order-p-squared-is-cyclic]], nit. The statement dropped $p < q$ altogether, not only $p \ne q$, and is then refuted also by $S_3$ with $p = 3$, $q = 2$. It now reads "if $p \le q$ are primes", so that its label is right, and the witness paragraph says why $p \le q$ is kept, with $S_3$; $V_4$ is still the least witness. The script asserts the claim about $S_3$.
+3. [[x.grp.sylow.order-pq.10]], unclear. The rule-marked answer was not unique: any $u, v$ with $26u + 7v = 1$ works, and so does the argument through $\gcd(26, 7) = 1$. A **Marking** paragraph now states the rule: accept any correct derivation of $a = e$ from $a^{26} = e$ and $a^7 = e$, by a checked Bezout combination or by the gcd. The script asserts the second combination $u = -4$, $v = 15$ and $\gcd(26, 7) = 1$.
+4. [[grp.sylow.order-pq-relation]], part 5, nit. "If $b$ is replaced by $b^k$" needed $p \nmid k$, else $b^k = e$, and $k \ge 0$, since part 2 is proved only for $j \ge 0$. Part 5 now takes $k \ge 1$ with $p \nmid k$ and notes that every element of $\langle b \rangle$ other than $e$ is such a $b^k$; its proof in [[grp.sylow.order-pq-relation.proof-conjugate-p-times]] now shows that $b^k$ has order $p$ and cites part 2 with $j = k \ge 0$. The script asserts instances for $1 \le k \le 2p$.
+5. [[x.grp.sylow.order-pq.17]], nit. The tag [[tech.count-elements-by-order]] named a move the solution does not make: it bounds the roots of $X^p - 1$ and applies Cauchy's theorem. The tag is replaced by "None from the registry", naming the root bound as the move; the entry for that technique in "Techniques in this lesson" no longer lists Exercise 17, and the closing paragraph of that section lists Exercise 17 among the exercises with no registered technique and the root bound among the unrecorded moves.
+6. Front matter, the `assumes` entry for [[grp.pgroups.order-p-squared]], nit. Its reason named only Exercise 6, but [[grp.classification.order-2p.proof-only-inversion-has-order-two]] also cites it for order $4$. The reason now names both.
+
+**Changed after the attack.** The text of seven units changed: [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]], [[grp.sylow.order-pq-relation.proof-conjugate-p-times]], [[grp.sylow.false-same-group-for-composite-exponent]], [[grp.sylow.false-order-p-squared-is-cyclic]], [[x.grp.sylow.order-pq.10]] and [[x.grp.sylow.order-pq.17]]; so did the front matter (an `assumes` reason, the reason of the connection to [[grp.zoo.f20]], and `checks`), the section "Techniques in this lesson" and the section "Connections". The changed text has not been re-examined by an attacker.
 
 **Script.** `checks/order_pq.py` builds three kinds of object without relying on sympy's convention for multiplying permutations: the order of a presented group by coset enumeration over the trivial subgroup; the group on the pairs $(i, j) \in \mathbb{Z}/m \times \mathbb{Z}/n$ with $(i, j)(i', j') = (i + t^j i', j + j')$, which satisfies the three relations; and affine maps of $\mathbb{Z}/q$ stored as tuples. It asserts:
 
@@ -1079,9 +1090,9 @@ Exercises 1, 2, 4 and 8 use none of these techniques; each says so and says what
 - the arithmetic of the structure theorem for all primes $p < q < 60$, and its conclusions ($n_q = 1$, $n_p$, the census of element orders) in the models;
 - the lemma on the roots of one for all primes $p < q < 80$;
 - the affine groups for seven pairs: order, closure, non-commutativity, the relation $\beta_u \alpha \beta_u^{-1} = \alpha^u$, the formula $\alpha^i \beta_u^j = f_{u^j, i}$, the isomorphism with the model, the subgroups of order $p$ as point stabilisers, and the census;
-- instances of [[grp.sylow.order-pq-relation]] and [[grp.sylow.nonabelian-order-pq-is-affine]]: for every generator pair tried, the coset action has $a \mapsto x + 1$ and $b \mapsto sx$, and it is an isomorphism onto $\mathrm{Aff}_p(q)$;
+- instances of [[grp.sylow.order-pq-relation]] and [[grp.sylow.nonabelian-order-pq-is-affine]]: for every generator pair tried, $b^k$ has order $p$ and conjugates $a$ to $a^{s^k}$ for $1 \le k \le 2p$ with $p \nmid k$, the coset action has $a \mapsto x + 1$ and $b \mapsto sx$, and it is an isomorphism onto $\mathrm{Aff}_p(q)$;
 - the dihedral groups for $q = 3, 5, 7, 11, 13$, equal as permutation sets to the dihedral groups that sympy builds;
-- the witnesses to all six false statements, including the collapse to order $p$ for every bad $t$ with $q < 14$, and the minimality claims;
-- the answers to Exercises 1, 2, 3 (all fourteen subgroups of the group of order $55$, and $q + 3$ subgroups for three more pairs), 4, 5 (the census of $A_5$, and that no two of its elements generate a subgroup of order $15$), 8, 10, 11, 12 (for seven pairs), 13 (for six pairs), 14 (the six orders, and the formula $n \gcd(m, t^n - 1)$ for all $m < 12$, $n < 6$, $0 \le t \le m$), 15 (for $q = 5, 7, 11, 13$), 16 (the number of automorphisms for five pairs, and by brute force for the groups of order $6$ and $10$) and 17 (for all primes $p, q < 60$).
+- the witnesses to all six false statements, including the collapse to order $p$ for every bad $t$ with $q < 14$, and the minimality claims; the orders $4, 4, 2$ of $2, 3, 4$ modulo $5$, and, for every prime $q < 20$ and divisor $n \ge 2$ of $q - 1$ with $qn \le 60$, that any two residues of order $n$ give isomorphic models; and that $S_3$ refutes the statement on $p^2$ without $p \le q$;
+- the answers to Exercises 1, 2, 3 (all fourteen subgroups of the group of order $55$, and $q + 3$ subgroups for three more pairs), 4, 5 (the census of $A_5$, and that no two of its elements generate a subgroup of order $15$), 8, 10 (both Bezout combinations and the gcd), 11, 12 (for seven pairs), 13 (for six pairs), 14 (the six orders, and the formula $n \gcd(m, t^n - 1)$ for all $m < 12$, $n < 6$, $0 \le t \le m$), 15 (for $q = 5, 7, 11, 13$), 16 (the number of automorphisms for five pairs, and by brute force for the groups of order $6$ and $10$) and 17 (for all primes $p, q < 60$).
 
-Units marked `script` have every concrete claim asserted. The theorems and proofs are marked `none`: the script checks instances of them, which does not earn the mark. Exercise 6 is marked `none` because the script checks only the list of odd orders and the witness, not the argument; Exercises 7, 9, 12, 15, 16 and 17 are marked `none` because their content is a proof, although the script asserts their concrete claims. The script finishes in about fifteen seconds.
+Every unit is marked `attacked`. Units also marked `script` have every concrete claim asserted. The theorems and proofs are not marked `script`: the script checks instances of them, which does not earn the mark. Exercise 6 is not marked `script` because the script checks only the list of odd orders and the witness, not the argument; Exercises 7, 9, 12, 15, 16 and 17 are not marked `script` because their content is a proof, although the script asserts their concrete claims. The script finishes in about fifteen seconds.

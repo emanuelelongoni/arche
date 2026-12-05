@@ -337,6 +337,27 @@ for G6, n in ((S3, 3), (C6g, 5)):
     s6 = subgroups(G6, n)
     T = sylows(s6, 3)[0]
     assert len(T) == 3 and is_normal(T, G6) and p_elements(G6, 3) == set(T)
+# any subgroup H of order 3 of A_4 and any element a of order 3 outside it generate A_4
+for H3x in syl3_A4:
+    for ax in A4:
+        if order(ax) == 3 and ax not in H3x:
+            assert closure(list(H3x) + [ax], 4) == A4
+# the remark (not required for the mark): the other four groups of order 12 named in the
+# solution each have a normal subgroup of order 3, so n_3 = 1; A_4 is the only one with n_3 > 1.
+# That these five are all the groups of order 12 is cited from the classification, not asserted.
+C2C6 = closure([cyc([[1, 2]], 7), cyc([[3, 4]], 7), cyc([[5, 6, 7]], 7)], 7)
+yd, xd = cyc([[1, 2, 3]], 7), cyc([[1, 2], [4, 5, 6, 7]], 7)
+Dic3 = closure([yd, xd], 7)
+assert order(xd) == 4 and mul(mul(xd, yd), inv(xd)) == inv(yd)
+assert len(C2C6) == 12 and abelian(C2C6) and len(Dic3) == 12 and not abelian(Dic3)
+for G12, n in ((C12, n12), (C2C6, 7), (D6, nd6), (Dic3, 7), (A4, 4)):
+    s12 = subgroups(G12, n)
+    syl = sylows(s12, 3)
+    if G12 is A4:
+        assert len(syl) == 4
+    else:
+        assert len(syl) == 1 and len(syl[0]) == 3 and is_normal(syl[0], G12)
+assert mul(mul(r, r), mul(r, r)) in syl3_D6[0]   # in D_6 it is <r^2>
 done("x.grp.sylow.sylow-subgroups.08")
 
 # --- x.grp.sylow.sylow-subgroups.09 (V_4 and a 2-element in S_4) --------------------------
@@ -415,7 +436,22 @@ for k in range(2, 17):
         assert order(rk) == k
         rot_k = closure([rk], nk)
         assert len(core) == k // m and core <= rot_k
-done("x.grp.sylow.sylow-subgroups.17 (n = 2 to 16)")
+        # C<s> is a 2-subgroup of order 2^(a+1) properly containing C, so C is not Sylow
+        if k // m > 1:
+            sk_refl = next(g for g in Dk if g not in rot_k)
+            Cs = closure(list(core) + [sk_refl], nk)
+            assert len(Cs) == 2 * (k // m) and core < Cs and core not in sylows(sk, 2)
+    # odd p: the subgroup of the rotations of the full p-power order is the only Sylow
+    # p-subgroup and is O_p(D_k)
+    rk = tuple(DihedralGroup(k).generators[0].array_form)
+    rot_k = closure([rk], nk)
+    for p in (3, 5, 7, 11, 13):
+        pb = full_power(k, p)
+        assert full_power(2 * k, p) == pb
+        syl = sylows(sk, p)
+        assert len(syl) == 1 and len(syl[0]) == pb and syl[0] <= rot_k
+        assert is_normal(syl[0], Dk) and p_core(sk, Dk, p) == syl[0]
+done("x.grp.sylow.sylow-subgroups.17 (n = 2 to 16; p = 2, and odd p up to 13)")
 
 # --- x.grp.sylow.sylow-subgroups.18 (cores of S_4 and its normal subgroups) -----------------
 assert p_core(subs_S4, S4, 2) == V4 and p_core(subs_S4, S4, 3) == frozenset({e4})

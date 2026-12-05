@@ -5,7 +5,7 @@ cluster: grp.sylow
 state: draft
 assumes:
   - id: grp.cosets.lagrange
-    reason: Part (c) of the first facts bounds the order of a p-subgroup by the full power of p; the remarks in the definition use it to show that subgroups of p-groups are p-groups and that elements of p-groups are p-elements; Proof B of the index theorem uses it inside N.
+    reason: Part (c) of the first facts bounds the order of a p-subgroup by the full power of p; the remarks in the definition use it to show that subgroups of p-groups are p-groups and that elements of p-groups are p-elements; Proof B of the product theorem applies it to N ≤ NT, Proof A of the index theorem applies it to N ≤ H, and Proof B of the index theorem uses it inside N; many exercise solutions use it too.
   - id: grp.foundations.order-of-element
     reason: A p-element is defined by the order of an element, and Proof B of the index theorem uses that g^k = e exactly when the order of g divides k.
   - id: grp.foundations.generated-subgroup
@@ -17,15 +17,25 @@ assumes:
   - id: grp.cosets.product-formula
     reason: Proof A of the product theorem computes the order of NT from |N|, |T| and |N ∩ T|.
   - id: grp.cosets.quotient-group
-    reason: Both proofs of the index theorem work in the quotient group G/N.
+    reason: Both proofs of the index theorem work in the quotient group G/N, and Proof B of the product theorem in NT/N. The solutions of Exercises 9, 13, 14 and 18 (b) work in quotient groups, and that of Exercise 11 turns on when the cosets of a subgroup form one.
   - id: grp.homs.second-isomorphism
     reason: Proof B of the product theorem identifies NT/N with T/(T ∩ N).
   - id: grp.homs.correspondence
-    reason: Proof A of the index theorem pulls a subgroup of G/N back to a subgroup of G containing N.
+    reason: Proof A of the index theorem pulls a subgroup of G/N back to a subgroup of G containing N. Exercise 13 (step 3) and the solution of Exercise 18 (b) do the same, and the solution of Exercise 11 cites it in showing that step 4 is sound given step 2.
   - id: grp.homs.automorphism-group
     reason: Part (b) of the first facts is stated for every automorphism, conjugation being one.
   - id: grp.actions.cauchy
-    reason: Both proofs of the index theorem take an element of order p in G/N from Cauchy's theorem. Nothing else in the lesson uses it.
+    reason: Among the theorems, only the index theorem uses it; both its proofs take an element of order p in G/N from Cauchy's theorem. The solutions of Exercises 4 (a), 8 (the case of order 6), 10 (a) and 15 (b) apply it directly, and those of Exercises 3 (b), 16 (a) and 19 use it through the index theorem. The solution of Exercise 11 cites it in the justification of the key, in showing that step 3 is sound given step 2.
+  - id: grp.foundations.subgroups-of-cyclic
+    reason: Exercise only. The solutions of Exercises 1 and 17 use that a cyclic group of order k has exactly one subgroup of each order dividing k, and that these subgroups are nested as their orders divide one another.
+  - id: grp.pgroups.order-p-squared
+    reason: Exercise only. The minimality argument of Exercise 3 (b) uses that a group of order 4 is abelian. That fact is proved from the centre of a p-group, with no Sylow theorem.
+  - id: grp.cosets.index-two-normal
+    reason: The pair and the worked example of S_3, and the solutions of Exercises 6, 8 (the case of order 6) and 17, use that a subgroup of index 2 is normal.
+  - id: grp.cosets.normaliser
+    reason: Exercise only. Exercise 16 is stated with the normaliser N_G(P) and its solution uses that P is normal in N_G(P) and that g normalises P exactly when g P g^{-1} = P; Exercise 11 names the normaliser.
+  - id: grp.products.internal-product-of-many
+    reason: Exercise only. The solution of Exercise 19 concludes that G is the internal direct product of its Sylow subgroups from the criterion for a family of normal subgroups.
 techniques: [tech.choose-an-extremal-object, tech.multiply-by-a-normal-subgroup, tech.show-normal-by-uniqueness, tech.work-in-a-quotient, tech.lift-from-a-quotient, tech.combine-all-conjugates, tech.count-elements-by-order, tech.pass-through-a-characteristic-subgroup, tech.recognise-a-product-from-inside]
 connections:
   - from: grp.sylow.product-with-normal-p-subgroup
@@ -50,18 +60,18 @@ connections:
     reason: Conjugacy is proved by letting a Sylow p-subgroup act on the set of its conjugates, which part (b) shows to be Sylow p-subgroups again.
 checks:
   scripts: [checks/sylow_subgroups.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-04, objections: 16, open: 0, note: "two attacks. First: one attacker, given only this file; 0 errors, 0 gaps, 2 unclear, 9 nits; every proof, solution and witness found correct; all 11 answered, 10 by a change and 1 in part without one. Second: a fresh attacker on the changed units and the lists of uses of Cauchy's theorem; 0 errors, 1 gap, 0 unclear, 4 nits; all 5 fixed by a change"}
 ---
 
 # Sylow subgroups as maximal p-subgroups
 
 Throughout, $G$ is a **finite** group with identity $e$ and $p$ is a prime. Write $|G| = p^n m$ with $n \ge 0$ and $p$ not dividing $m$; we call $p^n$ the *full power of $p$* in $|G|$. A *$p$-group* is a finite group whose order is a power of $p$, the trivial group ($p^0 = 1$) included. A *$p$-subgroup* of $G$ is a subgroup that is a $p$-group, and a *$p$-element* of $G$ is an element whose order is a power of $p$, the identity included.
 
-This lesson takes one definition, that a Sylow $p$-subgroup is a $p$-subgroup that no larger $p$-subgroup contains, and finds how much follows from it with nothing more than Lagrange's theorem, normal subgroups and quotients, and, at one point, Cauchy's theorem ([[grp.actions.cauchy]]). **No Sylow theorem is used.** In particular the lesson never assumes that a Sylow $p$-subgroup has order $p^n$: that is a theorem, proved in the lesson on conjugacy and counting, and here it is proved only for a Sylow subgroup that is normal.
+This lesson takes one definition, that a Sylow $p$-subgroup is a $p$-subgroup that no larger $p$-subgroup contains, and finds how much follows from it with nothing more than Lagrange's theorem, normal subgroups and quotients, and Cauchy's theorem ([[grp.actions.cauchy]]). Among the theorems only the index theorem uses Cauchy's theorem; among the exercises, Exercises 4 (a), 8, 10 (a) and 15 (b) apply it directly, and Exercises 3 (b), 16 (a) and 19 use it through the index theorem; the solution of Exercise 11 cites it in the justification of its key. **No Sylow theorem is used** in any proof or in any answer that earns a mark. The one exception is a forward-looking paragraph in the solution of Exercise 8, marked as outside this lesson's logic, which cites the classification of the groups of order $12$, a result proved later with the Sylow theorems. In particular the lesson never assumes that a Sylow $p$-subgroup has order $p^n$: that is a theorem, proved in the lesson on conjugacy and counting, and here it is proved only for a Sylow subgroup that is normal.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.sylow.pair-s3-and-a4 check=script -->
+<!-- unit: kind=pair id=grp.sylow.pair-s3-and-a4 check=attacked,script -->
 **The maximal $p$-subgroups of two small groups.**
 
 *Case 1: $S_3$, of order $6 = 2 \cdot 3$.* Its six elements are $e$, the transpositions $(1\,2)$, $(1\,3)$, $(2\,3)$, and the $3$-cycles $(1\,2\,3)$, $(1\,3\,2)$. By Lagrange's theorem a $2$-subgroup has order $1$ or $2$ (not $4$, which does not divide $6$), and a $3$-subgroup has order $1$ or $3$.
@@ -98,7 +108,7 @@ These patterns are the Sylow theorems, and most of them need real work: that all
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.sylow.sylow-subgroup check=none -->
+<!-- unit: kind=definition id=grp.sylow.sylow-subgroup check=attacked -->
 **Definition (Sylow $p$-subgroup).** Let $G$ be a finite group and $p$ a prime, and write $|G| = p^n m$ with $p$ not dividing $m$.
 
 - *Formulation A (maximal).* A **Sylow $p$-subgroup** of $G$ is a $p$-subgroup $P$ of $G$ that is not properly contained in any $p$-subgroup of $G$: whenever $Q$ is a $p$-subgroup of $G$ with $P \le Q$, then $Q = P$.
@@ -116,7 +126,7 @@ If $p$ does not divide $|G|$, then $n = 0$, the only $p$-subgroup is $\lbrace e 
 2. An element $g$ is a $p$-element exactly when $\langle g \rangle$ is a $p$-subgroup, because $|\langle g \rangle|$ is the order of $g$.
 3. Every element of a $p$-group is a $p$-element: its order divides the order of the group.
 
-<!-- unit: kind=theorem id=grp.sylow.first-facts check=none -->
+<!-- unit: kind=theorem id=grp.sylow.first-facts check=attacked -->
 **Proposition (first facts from maximality).** Let $G$ be a finite group and $p$ a prime, with $|G| = p^n m$ and $p$ not dividing $m$.
 
 (a) Every $p$-subgroup of $G$ is contained in at least one Sylow $p$-subgroup of $G$. In particular $\mathrm{Syl}_p(G)$ is not empty: $n_p(G) \ge 1$.
@@ -129,21 +139,21 @@ If $p$ does not divide $|G|$, then $n = 0$, the only $p$-subgroup is $\lbrace e 
 
 Part (a) uses that $G$ is finite; see [[grp.sylow.false-maximal-p-subgroups-in-infinite-groups]]. Part (c) does not say that subgroups of order $p^n$ exist; that is the theorem of the next lesson.
 
-<!-- unit: kind=theorem id=grp.sylow.product-with-normal-p-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.sylow.product-with-normal-p-subgroup check=attacked -->
 **Proposition (a normal $p$-subgroup times a $p$-subgroup).** Let $G$ be a finite group, $N$ a normal $p$-subgroup of $G$ and $T$ any $p$-subgroup of $G$. Then the set $NT = \lbrace xt : x \in N,\ t \in T \rbrace$ is a subgroup of $G$, it is the subgroup generated by $N$ and $T$ together, and it is a $p$-subgroup, of order
 
 $$|NT| = \frac{|N|\,|T|}{|N \cap T|} .$$
 
 Normality of $N$ is needed: [[grp.sylow.false-p-elements-generate-a-p-group]].
 
-<!-- unit: kind=theorem id=grp.sylow.p-core check=none -->
+<!-- unit: kind=theorem id=grp.sylow.p-core check=attacked -->
 **Proposition (normal $p$-subgroups and the $p$-core).** Let $G$ be a finite group and $p$ a prime.
 
 (a) Every normal $p$-subgroup of $G$ is contained in every Sylow $p$-subgroup of $G$.
 
 (b) The intersection of all the Sylow $p$-subgroups of $G$, written $O_p(G)$ and called the **$p$-core** of $G$, is a normal $p$-subgroup of $G$ that contains every normal $p$-subgroup of $G$. So $O_p(G)$ is the largest normal $p$-subgroup of $G$.
 
-<!-- unit: kind=theorem id=grp.sylow.normal-iff-unique check=none -->
+<!-- unit: kind=theorem id=grp.sylow.normal-iff-unique check=attacked -->
 **Theorem (a Sylow subgroup is normal exactly when it is the only one).** Let $G$ be a finite group, $p$ a prime and $S \in \mathrm{Syl}_p(G)$. The following are equivalent:
 
 (i) $S$ is normal in $G$;
@@ -158,7 +168,7 @@ When they hold:
 
 Maximality of $S$ is used in (i) ⇒ (iii) and normality in the same step; without maximality (iii) and (iv) fail ([[grp.sylow.false-normal-p-subgroup-holds-every-p-element]]).
 
-<!-- unit: kind=theorem id=grp.sylow.normal-sylow-index check=none -->
+<!-- unit: kind=theorem id=grp.sylow.normal-sylow-index check=attacked -->
 **Theorem (a normal Sylow subgroup has the full order).** Let $G$ be a finite group with $|G| = p^n m$, $p$ prime and $p$ not dividing $m$. If $N$ is a Sylow $p$-subgroup of $G$ and $N$ is normal in $G$, then $p$ does not divide $[G : N]$, and so $|N| = p^n$.
 
 The step from the first conclusion to the second: $|N| = p^k$ for some $k$, and $p^n m = |G| = p^k [G:N]$ by Lagrange's theorem; since $p$ divides neither $m$ nor $[G:N]$, comparing the powers of $p$ on the two sides gives $k = n$.
@@ -167,7 +177,7 @@ The theorem stays true when "normal" is dropped, but the proofs below do not sur
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.sylow.first-facts.proof-largest-in-a-finite-family of=grp.sylow.first-facts check=none -->
+<!-- unit: kind=proof id=grp.sylow.first-facts.proof-largest-in-a-finite-family of=grp.sylow.first-facts check=attacked -->
 **Proof of the first facts.**
 
 *Idea.* For (a), among the finitely many $p$-subgroups containing a given one, take one of largest order: nothing can properly contain it. Parts (b), (c) and (d) compare a would-be larger $p$-subgroup with $P$.
@@ -183,7 +193,7 @@ The theorem stays true when "normal" is dropped, but the proofs below do not sur
 *Uses.* [[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]] (in (b)).
 *Packaging.* Direct in each part. Part (a) can be packaged instead as a climb: if $T$ is not maximal, a larger $p$-subgroup $T_1$ contains it; if $T_1$ is not maximal, a larger $T_2$; the orders strictly increase and are bounded by $|G|$, so the climb stops at a maximal one. That is the same idea, the finiteness of $G$, in another form.
 
-<!-- unit: kind=proof id=grp.sylow.product-with-normal-p-subgroup.proof-product-formula of=grp.sylow.product-with-normal-p-subgroup check=none -->
+<!-- unit: kind=proof id=grp.sylow.product-with-normal-p-subgroup.proof-product-formula of=grp.sylow.product-with-normal-p-subgroup check=attacked -->
 **Proof A of the product theorem: count with the product formula.**
 
 *Idea.* The size of $NT$ is $|N||T|/|N \cap T|$, and a number that divides a power of $p$ is a power of $p$.
@@ -201,12 +211,12 @@ since $t x' t^{-1}$ and $t^{-1} x^{-1} t$ lie in $N$ by normality.
 *Uses.* [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]], [[grp.foundations.generated-subgroup]], [[grp.cosets.product-formula]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism of=grp.sylow.product-with-normal-p-subgroup check=none -->
+<!-- unit: kind=proof id=grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism of=grp.sylow.product-with-normal-p-subgroup check=attacked -->
 **Proof B of the product theorem: the quotient $NT/N$ is an image of $T$.**
 
 *Idea.* $NT$ is built from the $p$-group $N$ and a quotient of the $p$-group $T$; a group made of two $p$-group layers is a $p$-group.
 
-That $NT$ is a subgroup containing $N$ as a normal subgroup was shown in Proof A. By the second isomorphism theorem ([[grp.homs.second-isomorphism]]),
+That $NT$ is a subgroup containing $N$, and that it is the subgroup generated by $N$ and $T$, is as in Proof A. $N$ is normal in $NT$ because it is normal in $G$. By the second isomorphism theorem ([[grp.homs.second-isomorphism]]),
 
 $$NT / N \cong T / (T \cap N) .$$
 
@@ -214,14 +224,14 @@ The right side has order $[T : T \cap N] = |T| / |T \cap N|$, a divisor of $|T|$
 
 $$|NT| = |N| \cdot [NT : N] = |N| \cdot |NT/N| ,$$
 
-a product of two powers of $p$. $\blacksquare$
+a product of two powers of $p$, so $NT$ is a $p$-subgroup. Combining the two displays, $|NT/N| = |T|/|T \cap N|$, so $|NT| = |N|\,|T| / |T \cap N|$, the stated order. $\blacksquare$
 
-*Uses.* [[grp.homs.second-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].
+*Uses.* [[grp.cosets.normal-subgroup]] (so that $N$ is normal in $NT$ and $NT/N$ is a group), [[grp.homs.second-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].
 *Packaging.* Direct.
 
 **Comparing the two proofs.** They are close: for a normal $N$, the product formula is what the second isomorphism theorem gives on counting. They differ in what they lean on and in where they lead. Proof A uses only a count of the set $NT$, so it works whenever $NT$ happens to be a subgroup, normal or not; for instance $N$ need only be normalised by $T$. Proof B shows more structure: $NT$ has the normal $p$-subgroup $N$ with a $p$-group as quotient. That is the form that generalises: whenever a group $K$ has a normal subgroup $N$ with $N$ and $K/N$ both $p$-groups, $K$ is a $p$-group, since $|K| = |N| \cdot |K/N|$. Proof A of the index theorem below uses exactly this.
 
-<!-- unit: kind=proof id=grp.sylow.p-core.proof-absorb-and-intersect of=grp.sylow.p-core check=none -->
+<!-- unit: kind=proof id=grp.sylow.p-core.proof-absorb-and-intersect of=grp.sylow.p-core check=attacked -->
 **Proof of the $p$-core proposition.**
 
 *Idea.* A normal $p$-subgroup multiplied into a Sylow subgroup gives a $p$-subgroup containing it, which by maximality is the Sylow subgroup itself. Conjugation permutes the Sylow subgroups, so it fixes their intersection.
@@ -239,7 +249,7 @@ where the middle step re-indexes by $Q = g P g^{-1}$, which runs over all of $\m
 *Uses.* [[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one of=grp.sylow.normal-iff-unique check=none -->
+<!-- unit: kind=proof id=grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one of=grp.sylow.normal-iff-unique check=attacked -->
 **Proof of the uniqueness theorem: absorb every $p$-subgroup into the normal one.**
 
 *Idea.* If $S$ is normal, then $ST$ is a $p$-subgroup containing $S$ for every $p$-subgroup $T$, so $ST = S$ and $T$ lies in $S$. Conversely, if $S$ is the only Sylow $p$-subgroup, its conjugates, which are Sylow, must all be $S$.
@@ -259,7 +269,7 @@ So (i), (ii), (iii) are equivalent, and (iii) holds whenever (i) or (ii) does.
 
 A second route to (i) ⇒ (ii) passes through [[grp.sylow.p-core]] (a): a normal $S$ lies in every Sylow $p$-subgroup $Q$, and then $S = Q$ by maximality of $S$. It rests on the same product step, so it is the same idea. A proof by a different idea, using that all Sylow $p$-subgroups are conjugate, is given in the lesson on conjugacy and counting.
 
-<!-- unit: kind=proof id=grp.sylow.normal-sylow-index.proof-cauchy-in-the-quotient of=grp.sylow.normal-sylow-index check=none -->
+<!-- unit: kind=proof id=grp.sylow.normal-sylow-index.proof-cauchy-in-the-quotient of=grp.sylow.normal-sylow-index check=attacked -->
 **Proof A of the index theorem: pull a subgroup of order $p$ back from $G/N$.**
 
 *Idea.* If $p$ divided $|G/N|$, the quotient would have a subgroup of order $p$, and its preimage in $G$ would be a $p$-subgroup strictly larger than $N$.
@@ -269,7 +279,7 @@ Suppose, for a contradiction, that $p$ divides $[G : N]$. Since $N$ is normal, $
 *Uses.* [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].
 *Packaging.* Contradiction.
 
-<!-- unit: kind=proof id=grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient of=grp.sylow.normal-sylow-index check=none -->
+<!-- unit: kind=proof id=grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient of=grp.sylow.normal-sylow-index check=attacked -->
 **Proof B of the index theorem: pull one element back, and absorb it.**
 
 *Idea.* An element $aN$ of order $p$ in $G/N$ comes from a $p$-element $a$ of $G$; a normal Sylow subgroup holds every $p$-element, so $a \in N$ and $aN$ is trivial after all.
@@ -279,11 +289,11 @@ Suppose, for a contradiction, that $p$ divides $[G:N] = |G/N|$. By Cauchy's theo
 *Uses.* [[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.sylow.normal-iff-unique]].
 *Packaging.* Contradiction.
 
-**Comparing the two proofs.** Both look for $p$ in the quotient $G/N$ and both need Cauchy's theorem there; that shared step is the heart of the matter, so by the standard of this library they are one idea with two ways back to $G$. Proof A carries a whole subgroup back through the correspondence theorem and contradicts the maximality of $N$ directly; it uses the fact from Proof B of the product theorem, that a $p$-group on top of a $p$-group is a $p$-group. Proof B carries back a single element and contradicts part (iv) of the uniqueness theorem; it needs no correspondence theorem, but it uses the product theorem through (iv). Some existence statement is unavoidable: maximality only says what does not exist, and something must produce a $p$-subgroup above $N$. Once the next lesson has shown that $G$ has a subgroup $P$ of order $p^n$, a third route opens with no quotient at all: $P$ is a $p$-subgroup, so $P \le N$ by (iii) of the uniqueness theorem, and $p^n = |P| \le |N| \le p^n$.
+**Comparing the two proofs.** Both look for $p$ in the quotient $G/N$ and both need Cauchy's theorem there; that shared step is the heart of the matter, so by the standard of this library they are one idea with two ways back to $G$. Proof A carries a whole subgroup back through the correspondence theorem and contradicts the maximality of $N$ directly; it uses the fact from Proof B of the product theorem, that a $p$-group on top of a $p$-group is a $p$-group. Proof B carries back a single element and contradicts part (iv) of the uniqueness theorem; it needs no correspondence theorem, but it uses the product theorem through (iv). Some existence statement is unavoidable: maximality only says what does not exist, and something must produce a $p$-subgroup above $N$. Once the next lesson has shown that $G$ has a subgroup $P$ of order $p^n$, a third route opens with no quotient at all: $P$ is a $p$-subgroup, so $P \le N$ by (iii) of the uniqueness theorem, and $p^n = |P| \le |N| \le p^n$. The last inequality holds because $|N|$ is a power of $p$ dividing $|G| = p^n m$ by Lagrange's theorem, and $p$ does not divide $m$, so $|N|$ divides $p^n$.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.sylow.eg-s3-and-a4 check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-s3-and-a4 check=attacked,script -->
 **Example ($S_3$ and $A_4$ again, by the theorems).** The pair found the maximal $p$-subgroups by listing every $p$-subgroup. The theorems of this lesson cut the work.
 
 *$S_3$, $p = 3$.* $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ has order $3$, the full power of $3$ in $6$, so it is a Sylow $3$-subgroup by [[grp.sylow.first-facts]] (c). It has index $2$, so it is normal. By [[grp.sylow.normal-iff-unique]], $n_3(S_3) = 1$ and $A_3$ holds every element of order a power of $3$.
@@ -296,7 +306,7 @@ Suppose, for a contradiction, that $p$ divides $[G:N] = |G/N|$. By Cauchy's theo
 
 *The $p$-cores.* $O_2(S_3)$ is the intersection of three subgroups of order $2$, which is $\lbrace e \rbrace$, and $O_3(S_3) = A_3$. In $A_4$, $O_2(A_4) = V$ and $O_3(A_4) = \lbrace e \rbrace$. In each case the $p$-core is the normal Sylow subgroup when there is one and trivial otherwise; [[x.grp.sylow.sylow-subgroups.17]] shows that a $p$-core can lie strictly between these.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-p-elements-generate-a-p-group check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-p-elements-generate-a-p-group check=attacked,script -->
 **False: "a $p$-subgroup and a $p$-element always generate a $p$-subgroup."** (The hypothesis that $N$ is normal, dropped from [[grp.sylow.product-with-normal-p-subgroup]].)
 
 *Why it is tempting.* It holds when the $p$-subgroup is normal, by the product theorem; it holds in every abelian group and in every $p$-group; and the words "$p$-subgroup" and "$p$-element" make it sound like a closure property.
@@ -307,7 +317,7 @@ Suppose, for a contradiction, that $p$ divides $[G:N] = |G/N|$. By Cauchy's theo
 
 *Where the argument fails.* Proof A of the product theorem shows that $H\langle a \rangle$ is closed under multiplication by moving $a$ past elements of $H$, which needs $a H a^{-1} = H$. Here $H \langle a \rangle = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$ has $4$ elements, and $4$ does not divide $6$, so it is not even a subgroup.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-normal-p-subgroup-holds-every-p-element check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-normal-p-subgroup-holds-every-p-element check=attacked,script -->
 **False: "a normal $p$-subgroup contains every $p$-element, and its index is prime to $p$."** (Maximality, dropped from [[grp.sylow.normal-iff-unique]] and [[grp.sylow.normal-sylow-index]].)
 
 *Why it is tempting.* The two theorems seem to be about normality; maximality enters each proof in one short step and is easy to overlook.
@@ -316,7 +326,7 @@ Suppose, for a contradiction, that $p$ divides $[G:N] = |G/N|$. By Cauchy's theo
 
 *Where the argument fails.* In the proof of (i) ⇒ (iii), $NT$ is still a $p$-subgroup containing $N$; but with $T = G$ here, $NT = G \ne N$, and only maximality would have forced $NT = N$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-maximal-p-subgroups-in-infinite-groups check=none -->
+<!-- unit: kind=false-statement id=grp.sylow.false-maximal-p-subgroups-in-infinite-groups check=attacked -->
 **False: "every $p$-subgroup of a group lies in a maximal $p$-subgroup", for infinite groups.** (Finiteness, dropped from [[grp.sylow.first-facts]] (a). Here a $p$-subgroup is still a finite subgroup of order a power of $p$.)
 
 *Why it is tempting.* "Take a largest one" sounds like it always works.
@@ -325,7 +335,7 @@ Suppose, for a contradiction, that $p$ divides $[G:N] = |G/N|$. By Cauchy's theo
 
 *Where the argument fails.* The proof chose a $p$-subgroup of largest order among those containing $T$. Here there are infinitely many, with no largest order. If one allows infinite subgroups all of whose elements have order a power of $p$, then $G$ itself is the largest such, but that is another definition, not used in this library's lessons on Sylow subgroups.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-maximal-means-largest check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-maximal-means-largest check=attacked,script -->
 **False: "a subgroup that is maximal among the subgroups with some property has the largest order among them."**
 
 *Why it is tempting.* For $p$-subgroups of a finite group the conclusion is true: all Sylow $p$-subgroups turn out to have order $p^n$. And in everyday speech "maximal" and "largest" are used for the same thing.
@@ -338,7 +348,7 @@ Suppose, for a contradiction, that $p$ divides $[G:N] = |G/N|$. By Cauchy's theo
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $C_{12} = \langle g \rangle$ be cyclic of order $12$. For $p = 2$, $3$ and $5$, list the $p$-subgroups of $C_{12}$, find $\mathrm{Syl}_p(C_{12})$ and give $n_p(C_{12})$.
 
 <details>
@@ -350,11 +360,11 @@ A cyclic group of order $12$ has exactly one subgroup of each order $d$ dividing
 
 **Techniques.** None from the registry. The subgroups of a cyclic group are known, and the maximal ones are read off the chain.
 
-**Where else.** The same reading-off works in every finite cyclic group: the Sylow $p$-subgroup of $C_k$ is its unique subgroup of the full power of $p$ in $k$. Sylow subgroups of abelian groups are their primary components, the first step of [[grp.abelian.finite-structure]].
+**Where else.** The same reading-off works in every finite cyclic group: the Sylow $p$-subgroup of $C_k$ is its unique subgroup of the full power $p^b$ of $p$ in $k$. The reason is the chain argument above: a $p$-subgroup of $C_k$ has order $p^j$ dividing $k$, so $j \le b$, and the subgroup of order $p^j$ lies in the subgroup of order $p^b$, because in a cyclic group the subgroup of order $d$ lies in that of order $d'$ whenever $d$ divides $d'$. So every $p$-subgroup lies in the one of order $p^b$, which is therefore the only maximal one. Sylow subgroups of abelian groups are their primary components, the first step of [[grp.abelian.finite-structure]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Find $n_3(S_4)$, $n_3(S_5)$ and $n_5(S_5)$.
 
 <details>
@@ -378,7 +388,7 @@ The order of a permutation is the least common multiple of its cycle lengths. In
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness.
 
 (a) If $G$ is abelian, then $n_p(G) = 1$ for every prime $p$.
@@ -387,7 +397,9 @@ The order of a permutation is the least common multiple of its cycle lengths. In
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) True. (b) False; the smallest witnesses have order $8$, for instance $Q_8$.
+**Answer.** (a) True. (b) False; for instance $Q_8$.
+
+*Not required for the mark:* no witness to (b) has order below $8$; this is shown at the end of the solution.
 
 (a) In an abelian group every subgroup is normal, since $g H g^{-1} = H$ when $g$ commutes with everything. So any Sylow $p$-subgroup is normal, and [[grp.sylow.normal-iff-unique]] gives $n_p(G) = 1$.
 
@@ -401,7 +413,7 @@ The order of a permutation is the least common multiple of its cycle lengths. In
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** True or false? Give a proof or a witness.
 
 (a) A finite group in which every element has order a power of $p$ is a $p$-group.
@@ -412,9 +424,11 @@ The order of a permutation is the least common multiple of its cycle lengths. In
 
 **Answer.** (a) True. (b) False; for instance $C_2 \times C_2 \times C_2$, of order $8$.
 
+*Not required for the mark:* no witness to (b) has order below $8$; this is shown in the second paragraph below.
+
 (a) Let $q$ be a prime dividing $|G|$. By Cauchy's theorem $G$ has an element of order $q$. That order is a power of $p$, so $q = p$. Hence $p$ is the only prime dividing $|G|$, and $|G|$ is a power of $p$.
 
-(b) In $C_2 \times C_2 \times C_2$ every element other than the identity has order $2$, which divides $4$, but the group has order $8$. By (a) any witness is a $2$-group, and its order must exceed $4$, so $8$ is the smallest order; $D_4$ and $Q_8$, whose elements have orders $1$, $2$ and $4$, are witnesses too. What (a) gives is that the order is a power of $2$; it gives no bound on which power.
+(b) In $C_2 \times C_2 \times C_2$ every element other than the identity has order $2$, which divides $4$, but the group has order $8$. (Not required for the mark.) By (a) any witness is a $2$-group, and its order must exceed $4$, so $8$ is the smallest order; $D_4$ and $Q_8$, whose elements have orders $1$, $2$ and $4$, are witnesses too. What (a) gives is that the order is a power of $2$; it gives no bound on which power.
 
 **Techniques.** None from the registry. Part (a) applies Cauchy's theorem once, to each prime divisor of $|G|$.
 
@@ -422,7 +436,7 @@ The order of a permutation is the least common multiple of its cycle lengths. In
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $D_6$ be the group of the twelve symmetries of a regular hexagon, with $r$ the rotation by $60^\circ$ and $s$ a reflection, so that $D_6 = \lbrace r^i, r^i s : 0 \le i \le 5 \rbrace$ and $s r s = r^{-1}$. Find all Sylow $2$-subgroups and all Sylow $3$-subgroups of $D_6$, and $n_2$ and $n_3$.
 
 <details>
@@ -442,7 +456,7 @@ The order of a permutation is the least common multiple of its cycle lengths. In
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find a finite group $G$, a prime $p$ with $n_p(G) = 1$, and a $p$-subgroup of $G$ that is not normal. What is the smallest possible order of $G$?
 
 <details>
@@ -460,7 +474,7 @@ The order of a permutation is the least common multiple of its cycle lengths. In
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.07 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.07 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $H$ be a subgroup of a finite group $G$. True or false? Give a proof or a witness.
 
 (a) Every Sylow $p$-subgroup of $H$ is a Sylow $p$-subgroup of $G$.
@@ -481,15 +495,17 @@ The order of a permutation is the least common multiple of its cycle lengths. In
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.08 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.08 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Find a finite group $G$ of the smallest possible order having a $3$-subgroup $H$ and an element $a$ of order $3$ such that the subgroup generated by $H$ and $a$ is not a $3$-group. Prove that no smaller order is possible.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** Order $12$: $G = A_4$, $H = \langle (1\,2\,3) \rangle$, $a = (1\,2\,4)$.
+**Answer.** Order $12$, with $G = A_4$, $H$ any subgroup of order $3$ and $a$ any element of order $3$ outside $H$; for instance $H = \langle (1\,2\,3) \rangle$ and $a = (1\,2\,4)$. The mark is for the order $12$ and a pair $H$, $a$ in $A_4$ as described.
 
-*The example.* $a \notin H$, since $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. The subgroup $J$ generated by $H$ and $a$ contains the two different subgroups $H$ and $\langle a \rangle$ of order $3$, so it has at least $5$ elements. If $J$ were a $3$-group its order would be a power of $3$ dividing $12$, so $1$ or $3$. Hence $J$ is not a $3$-group. (In fact $J = A_4$.)
+*The example.* Let $H$ be a subgroup of $A_4$ of order $3$ and $a$ an element of order $3$ not in $H$; for instance $a = (1\,2\,4)$ is not in $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. The subgroup $J$ generated by $H$ and $a$ contains $H$ and $\langle a \rangle$, two different subgroups of order $3$ (different because $a \in \langle a \rangle$ and $a \notin H$), so it has at least $5$ elements. If $J$ were a $3$-group its order would be a power of $3$ dividing $12$, so $1$ or $3$. Hence $J$ is not a $3$-group. (In fact $J = A_4$ for every such pair.)
+
+*A forward look, not required for the mark and outside this lesson's logic: $A_4$ is the only group of order $12$ that works.* This paragraph cites the classification of the groups of order $12$, which is proved later with the Sylow theorems and is not assumed by this lesson; nothing else in the lesson depends on it. If a group of order $12$ has a normal subgroup $R$ of order $3$, then $R$ is a Sylow $3$-subgroup by [[grp.sylow.first-facts]] (c), so by [[grp.sylow.normal-iff-unique]] it contains every $3$-subgroup and every $3$-element, and the subgroup generated by $H$ and $a$ lies in $R$. By the classification of the groups of order $12$ ([[grp.classification.order-12]]), the groups other than $A_4$ are $C_{12}$, $C_2 \times C_6$, $D_6$ and the semidirect product $C_3 \rtimes C_4$ in which a generator of $C_4$ inverts $C_3$. Each has a normal subgroup of order $3$: in the two abelian groups every subgroup is normal; in $D_6$ it is $\langle r^2 \rangle$ (Exercise 5); in $C_3 \rtimes C_4$ it is the normal factor $C_3$.
 
 *Nothing smaller.* If $3$ does not divide $|G|$, then $H$ and $a$ are trivial by Lagrange's theorem, so take $|G| \in \lbrace 3, 6, 9 \rbrace$. If $|G|$ is $3$ or $9$, then $G$ is a $3$-group and so is every subgroup. If $|G| = 6$, Cauchy's theorem gives a subgroup $R$ of order $3$; it has index $2$, so it is normal ([[grp.cosets.index-two-normal]]); its order is the full power of $3$ in $6$, so it is a Sylow $3$-subgroup by [[grp.sylow.first-facts]] (c). By [[grp.sylow.normal-iff-unique]], $R$ contains every $3$-subgroup and every $3$-element of $G$, so the subgroup generated by $H$ and $a$ lies in $R$ and is a $3$-group.
 
@@ -499,7 +515,7 @@ The order of a permutation is the least common multiple of its cycle lengths. In
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.09 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.09 form=prove marking=judged level=1 check=attacked -->
 **Exercise 9.** Let $H$ be a normal $p$-subgroup of a finite group $G$ and $a$ a $p$-element of $G$. Prove that the subgroup generated by $H$ and $a$ equals $H \langle a \rangle$, that it is a $p$-subgroup, and that its order is $|H| \cdot p^k$, where $p^k$ is the order of $aH$ in $G/H$.
 
 <details>
@@ -517,7 +533,7 @@ For instance, in $S_4$ with $H$ the normal subgroup $V$ of order $4$ and $a = (1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $G$ be a finite group and $p$ a prime such that $p$ divides $|G|$ but $p^2$ does not. Prove:
 
 (a) the Sylow $p$-subgroups of $G$ are exactly its subgroups of order $p$;
@@ -539,19 +555,21 @@ For instance, in $S_4$ with $H$ the normal subgroup $V$ of order $4$ and $a = (1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.11 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.11 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Here is a "proof" that every Sylow $p$-subgroup $P$ of a finite group $G$ has index prime to $p$. Exactly one step is wrong. Which, and why?
 
 1. Suppose, for a contradiction, that $p$ divides $[G : P]$.
-2. Then $p$ divides the order of the quotient group $G/P$, which is $[G:P]$.
-3. By Cauchy's theorem, $G/P$ has a subgroup of order $p$.
-4. By the correspondence theorem, that subgroup is $H/P$ for a subgroup $H$ of $G$ containing $P$, and $|H| = p\,|P|$.
+2. The left cosets of $P$ form a group $G/P$ under the product $(xP)(yP) = xyP$, and its order is $[G:P]$, which $p$ divides.
+3. By Cauchy's theorem, the group $G/P$ of step 2 has a subgroup of order $p$.
+4. By the correspondence theorem, applied to the group $G/P$ of step 2, that subgroup is $H/P$ for a subgroup $H$ of $G$ containing $P$, and $|H| = p\,|P|$.
 5. So $H$ is a $p$-subgroup properly containing $P$, against the maximality of $P$.
 
 <details>
 <summary>Solution</summary>
 
 **Answer.** Step 2. The left cosets of $P$ form a group under $(xP)(yP) = xyP$ only when $P$ is normal, and $P$ is not assumed normal.
+
+Step 2 is the only step that claims $G/P$ is a group; steps 3 and 4 use the group that step 2 provides. Given step 2 they are sound: if the product of step 2 is well defined, then $P$ is normal, because for $g \in G$ and $x \in P$ the cosets $gP$ and $gxP$ are equal, so $(gxP)(g^{-1}P) = gxg^{-1}P$ must equal $(gP)(g^{-1}P) = P$, which says $g x g^{-1} \in P$; and with $P$ normal, Cauchy's theorem and the correspondence theorem apply. So the mark is for step 2 with the reason that the cosets of a subgroup that is not normal need not form a group; an answer that names step 3 or step 4 for treating $G/P$ as a group has found where the false claim is used, not the step that makes it.
 
 For instance let $G = S_3$ and $P = \langle (1\,2) \rangle$. The coset $(1\,3) P$ is $\lbrace (1\,3), (1\,2\,3) \rbrace$, since $(1\,3)(1\,2) = (1\,2\,3)$. Multiplying representatives, $(1\,3)(1\,3) = e$ lies in $P$, but $(1\,2\,3)(1\,2\,3) = (1\,3\,2)$ does not. So "the coset of $xy$" depends on which representatives $x, y$ are chosen, and there is no product of cosets. Steps 3 to 5 are sound once $G/P$ is a group; with $P$ normal the argument is exactly Proof A of [[grp.sylow.normal-sylow-index]].
 
@@ -563,7 +581,7 @@ The statement itself is true, but it is a theorem of the lesson on conjugacy and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.12 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.12 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 12.** Let $S$ be a normal Sylow $p$-subgroup of a finite group $G$, and $K$ any subgroup of $G$. The claim is that $S \cap K$ is the only Sylow $p$-subgroup of $K$. Put six of the following lines in order to prove it; two do not belong.
 
 - (a) Hence $Q \le S \cap K$.
@@ -590,7 +608,7 @@ Line (b) is false in general: in $A_4$ with $S = V$ and $K = \langle (1\,2)(3\,4
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.13 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.13 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 13.** Let $N$ be a normal $p$-subgroup of a finite group $G$ and $P \in \mathrm{Syl}_p(G)$. Here is a proof that $P/N$ is a Sylow $p$-subgroup of $G/N$, with one step missing. Supply it, with its reason.
 
 1. *(missing)*
@@ -605,13 +623,13 @@ Line (b) is false in general: in $A_4$ with $S = V$ and $K = \langle (1\,2)(3\,4
 
 *Reason.* By [[grp.sylow.product-with-normal-p-subgroup]], $NP$ is a $p$-subgroup of $G$, and it contains $P$; by maximality $NP = P$, so $N \le P$. This is part (a) of [[grp.sylow.p-core]].
 
-**Techniques.** [[tech.multiply-by-a-normal-subgroup]] in step 1; [[tech.lift-from-a-quotient]] in steps 3 and 4.
+**Techniques.** [[tech.multiply-by-a-normal-subgroup]] in step 1, which is the solver's move; [[tech.lift-from-a-quotient]] in the given steps 3 and 4, which the solver reads and does not supply.
 
 **Where else.** Proof A of [[grp.sylow.normal-sylow-index]] lifts from $G/N$ in the same way. When $N$ is any normal subgroup, not a $p$-group, the image $PN/N$ is still a Sylow subgroup of $G/N$, but the proof needs the order of $P$; it is in the lesson on normalisers and inheritance.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $N$ be a normal subgroup of a finite group $G$ such that $p$ does not divide $[G : N]$. Prove that every $p$-element of $G$ lies in $N$, and that $\mathrm{Syl}_p(N) = \mathrm{Syl}_p(G)$; in particular $n_p(N) = n_p(G)$.
 
 <details>
@@ -629,7 +647,7 @@ For instance, with $G = S_4$, $N = A_4$ and $p = 3$, the four Sylow $3$-subgroup
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $G$ be a finite group and $p$ a prime.
 
 (a) Prove that the union of all the Sylow $p$-subgroups of $G$ is the set of all $p$-elements of $G$.
@@ -654,7 +672,7 @@ In $S_3$ the $2$-elements are $e$ and the three transpositions, four elements, w
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $P$ be a Sylow $p$-subgroup of a finite group $G$, and let $M = N_G(P)$ be its normaliser. Prove:
 
 (a) every $p$-element of $M$ lies in $P$, and $p$ does not divide $[M : P]$;
@@ -675,7 +693,7 @@ Since $P \le M \le G$, [[grp.sylow.first-facts]] (d) gives $P \in \mathrm{Syl}_p
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.17 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.17 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 17.** For $k \ge 2$ let $D_k$ be the dihedral group of order $2k$, with rotation $r$ of order $k$, a reflection $s$, and $s r s = r^{-1}$.
 
 (a) Find $O_2(D_k)$, the largest normal $2$-subgroup, for $k = 3, 4, 5, 6$.
@@ -697,7 +715,7 @@ Since $P \le M \le G$, [[grp.sylow.first-facts]] (d) gives $P \in \mathrm{Syl}_p
 
 *Part (a) from the formula.* $k = 3, 5$: $a = 0$, so $C$ is trivial. $k = 4$: $m = 1$. $k = 6$: $a = 1$, $m = 3$, $C = \langle r^3 \rangle$, which is also the intersection of the three Sylow $2$-subgroups found in Exercise 5.
 
-*What else a reader might find.* For an odd prime $p$ the same argument gives $O_p(D_k) = $ the subgroup of $R$ of the full power of $p$ in $k$, which is a normal Sylow $p$-subgroup of $D_k$; so for odd $p$, $n_p(D_k) = 1$. For $p = 2$ with $m > 1$ and $a \ge 1$, $C = O_2(D_k)$ is not trivial, and it is not a Sylow $2$-subgroup: $s$ normalises $C$ (since $s r^m s = r^{-m}$), so $C\langle s \rangle$ is a $2$-subgroup of order $2^{a+1}$ properly containing $C$. So a $p$-core need be neither trivial nor Sylow.
+*What else a reader might find.* Let $p$ be an odd prime and $p^b$ the full power of $p$ in $k$, which is also the full power of $p$ in $|D_k| = 2k$ because $p$ is odd. Let $C_p$ be the subgroup of $R$ of order $p^b$. A $p$-subgroup of $D_k$ contains no reflection, since its elements have orders that are powers of the odd prime $p$ and every reflection has order $2$; so it lies in $R$, and by the argument of the first step, with $p$ in place of $2$, it lies in $C_p$. By the argument of the second step $C_p$ is normal in $D_k$. Its order is the full power of $p$ in $2k$, so it is a Sylow $p$-subgroup by [[grp.sylow.first-facts]] (c); being normal, it is the only one by [[grp.sylow.normal-iff-unique]]. So for odd $p$, $n_p(D_k) = 1$, and $O_p(D_k) = C_p$, since $O_p(D_k)$ is the intersection of the Sylow $p$-subgroups ([[grp.sylow.p-core]]). For $p = 2$ with $m > 1$ and $a \ge 1$, $C = O_2(D_k)$ is not trivial, and it is not a Sylow $2$-subgroup: $s$ normalises $C$ (since $s r^m s = r^{-m}$), so $C\langle s \rangle$ is a $2$-subgroup of order $2^{a+1}$ properly containing $C$. So a $p$-core need be neither trivial nor Sylow.
 
 **Techniques.** [[tech.pass-through-a-characteristic-subgroup]]: $C$ is defined inside the normal subgroup $R$ without choices, so it is normal in $D_k$.
 
@@ -705,7 +723,7 @@ Since $P \le M \le G$, [[grp.sylow.first-facts]] (d) gives $P \in \mathrm{Syl}_p
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.18 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.18 form=prove marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $G$ be a finite group and $p$ a prime.
 
 (a) Let $N$ be a normal subgroup of $G$. Prove that $O_p(N) = O_p(G) \cap N$.
@@ -728,7 +746,7 @@ By [[grp.sylow.p-core]], $O_p(X)$ is the largest normal $p$-subgroup of a finite
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.19 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.sylow-subgroups.19 form=prove marking=judged level=4 check=attacked -->
 **Exercise 19.** Let $G$ be a finite group with $n_p(G) = 1$ for every prime $p$. Let $p_1, \dots, p_r$ be the distinct primes dividing $|G|$ and $P_i$ the Sylow $p_i$-subgroup. Prove that $G$ is the internal direct product of $P_1, \dots, P_r$, so that $G \cong P_1 \times \cdots \times P_r$. Prove conversely that a direct product of $p_i$-groups for distinct primes $p_i$ has $n_p = 1$ for every prime $p$.
 
 <details>
@@ -736,17 +754,17 @@ By [[grp.sylow.p-core]], $O_p(X)$ is the largest normal $p$-subgroup of a finite
 
 Write $|G| = p_1^{a_1} \cdots p_r^{a_r}$. Each $P_i$ is normal by [[grp.sylow.normal-iff-unique]], so by [[grp.sylow.normal-sylow-index]] it has order $p_i^{a_i}$, the full power. (This is where the hypothesis is used twice: once for normality, once, through normality, for the order.)
 
-*Elements of different $P_i$ commute.* Let $i \ne j$. The order of $P_i \cap P_j$ divides both $p_i^{a_i}$ and $p_j^{a_j}$, so it is $1$. For $x \in P_i$ and $y \in P_j$, the element $x y x^{-1} y^{-1}$ equals $(x y x^{-1}) y^{-1}$, which lies in $P_j$ because $P_j$ is normal, and equals $x (y x^{-1} y^{-1})$, which lies in $P_i$ because $P_i$ is normal. So it is $e$, and $xy = yx$.
+*Elements of different $P_i$ commute.* This step is what makes the map $(x_1, \dots, x_r) \mapsto x_1 \cdots x_r$ of the last step a homomorphism. Let $i \ne j$. The order of $P_i \cap P_j$ divides both $p_i^{a_i}$ and $p_j^{a_j}$, so it is $1$. For $x \in P_i$ and $y \in P_j$, the element $x y x^{-1} y^{-1}$ equals $(x y x^{-1}) y^{-1}$, which lies in $P_j$ because $P_j$ is normal, and equals $x (y x^{-1} y^{-1})$, which lies in $P_i$ because $P_i$ is normal. So it is $e$, and $xy = yx$.
 
-*The products have the expected orders.* Let $M_k = P_1 P_2 \cdots P_k$. We show by induction on $k$ that $M_k$ is a normal subgroup of order $p_1^{a_1} \cdots p_k^{a_k}$. For $k = 1$ this is $P_1$. If it holds for $k - 1$, then $M_k = M_{k-1} P_k$ is a product of two normal subgroups, hence a normal subgroup; $M_{k-1} \cap P_k$ has order dividing both $p_1^{a_1} \cdots p_{k-1}^{a_{k-1}}$ and $p_k^{a_k}$, so it is trivial; and the product formula gives $|M_k| = |M_{k-1}| \cdot |P_k|$. In particular $|M_r| = |G|$, so $G = P_1 \cdots P_r$.
+*The products have the expected orders.* Let $M_k = P_1 P_2 \cdots P_k$. We show by induction on $k$ that $M_k$ is a normal subgroup of order $p_1^{a_1} \cdots p_k^{a_k}$. For $k = 1$ this is $P_1$. If it holds for $k - 1$, then $M_k = M_{k-1} P_k$ is a subgroup by Proof A of [[grp.sylow.product-with-normal-p-subgroup]] (that part uses only that $M_{k-1}$ is normal), and it is normal because $g (M_{k-1} P_k) g^{-1} = (g M_{k-1} g^{-1})(g P_k g^{-1}) = M_{k-1} P_k$ for every $g \in G$; $M_{k-1} \cap P_k$ has order dividing both $p_1^{a_1} \cdots p_{k-1}^{a_{k-1}}$ and $p_k^{a_k}$, so it is trivial; and the product formula gives $|M_k| = |M_{k-1}| \cdot |P_k|$. In particular $|M_r| = |G|$, so $G = P_1 \cdots P_r$.
 
-*Independence.* The same count, with the factors taken in any order, shows that the product of the $P_j$ with $j \ne i$ has order $\prod_{j \ne i} p_j^{a_j}$, prime to $p_i$; so it meets $P_i$ only in $e$. The $P_i$ are normal, they generate $G$, and each meets the product of the others only in $e$, so $G$ is their internal direct product ([[grp.products.internal-product-of-many]]), and the map $(x_1, \dots, x_r) \mapsto x_1 \cdots x_r$ is an isomorphism from $P_1 \times \cdots \times P_r$ to $G$.
+*Independence.* The same count, with the factors taken in any order, shows that the product of the $P_j$ with $j \ne i$ has order $\prod_{j \ne i} p_j^{a_j}$, prime to $p_i$; so it meets $P_i$ only in $e$. The $P_i$ are normal, they generate $G$, and each meets the product of the others only in $e$, so $G$ is their internal direct product ([[grp.products.internal-product-of-many]]), and the map $(x_1, \dots, x_r) \mapsto x_1 \cdots x_r$ is an isomorphism from $P_1 \times \cdots \times P_r$ to $G$: it is a homomorphism because elements of different $P_i$ commute, it is onto because $G = P_1 \cdots P_r$, and it is injective because both groups have order $|G|$.
 
 *Converse.* Let $G = P_1 \times \cdots \times P_r$ with $|P_i| = p_i^{a_i}$ for distinct primes $p_i$. The copy of $P_i$ inside $G$ (elements trivial outside the $i$-th place) is a normal subgroup of order $p_i^{a_i}$, the full power of $p_i$ in $|G| = \prod p_j^{a_j}$, so it is a Sylow $p_i$-subgroup by [[grp.sylow.first-facts]] (c), and being normal it is the only one. For a prime not dividing $|G|$, $n_p = 1$ always.
 
 **Techniques.** [[tech.multiply-by-a-normal-subgroup]] for the products $M_{k-1} P_k$; [[tech.recognise-a-product-from-inside]] for the conclusion.
 
-**Where else.** Exercise 3 (b) uses the case $|G| = 6$. Groups with this property are exactly the finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]). The usual proof of this exercise takes the order of each $P_i$ from the Sylow theorems; here it comes from [[grp.sylow.normal-sylow-index]] alone.
+**Where else.** The minimality argument of Exercise 3 (b) is the case $|G| = 6$, done directly. Groups with this property are exactly the finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]). The usual proof of this exercise takes the order of each $P_i$ from the Sylow theorems; here it comes from [[grp.sylow.normal-sylow-index]] alone.
 
 </details>
 
@@ -760,7 +778,7 @@ Write $|G| = p_1^{a_1} \cdots p_r^{a_r}$. Each $P_i$ is normal by [[grp.sylow.no
 
 **[[tech.work-in-a-quotient]]: pass to $G/N$, where $N$ is invisible.** Used in both proofs of [[grp.sylow.normal-sylow-index]], which look for $p$ in $G/N$, and in Exercise 14, where a $p$-element is seen to be trivial modulo $N$. Where else: [[grp.cosets.quotient-by-centre-cyclic]]; [[grp.pgroups.order-p-squared]].
 
-**[[tech.lift-from-a-quotient]]: solve in $G/N$, take the preimage.** Used in Proof A of [[grp.sylow.normal-sylow-index]] (a subgroup of order $p$ in $G/N$ lifts to a $p$-subgroup above $N$), in Exercise 13 and in Exercise 18 (b). Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]]; [[grp.sylow.existence]].
+**[[tech.lift-from-a-quotient]]: solve in $G/N$, take the preimage.** Used in Proof A of [[grp.sylow.normal-sylow-index]] (a subgroup of order $p$ in $G/N$ lifts to a $p$-subgroup above $N$), in the given steps 3 and 4 of Exercise 13, and in Exercise 18 (b). Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]]; [[grp.sylow.existence]].
 
 **[[tech.combine-all-conjugates]]: intersect a family that conjugation permutes.** Used in [[grp.sylow.p-core]] (b), where the intersection of all Sylow $p$-subgroups is normal, and in Exercise 18 (a) with automorphisms in place of conjugations. Where else: [[grp.cosets.core]]; [[grp.nilpotent.fitting-subgroup]].
 
@@ -774,7 +792,7 @@ Exercises 1, 4, 5, 6, 7, 8, 11, 12 and 15 use none of these; each says so in its
 
 ## Connections
 
-- **What the lesson uses.** Lagrange's theorem ([[grp.cosets.lagrange]]), normal subgroups and quotients ([[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]]), the product formula ([[grp.cosets.product-formula]]) and the second isomorphism and correspondence theorems ([[grp.homs.second-isomorphism]], [[grp.homs.correspondence]]). Cauchy's theorem ([[grp.actions.cauchy]]) enters at one point only, the index theorem, and both proofs given there need it. No Sylow theorem is used.
+- **What the lesson uses.** Lagrange's theorem ([[grp.cosets.lagrange]]), normal subgroups and quotients ([[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]]), the product formula ([[grp.cosets.product-formula]]) and the second isomorphism and correspondence theorems ([[grp.homs.second-isomorphism]], [[grp.homs.correspondence]]). Among the theorems, Cauchy's theorem ([[grp.actions.cauchy]]) enters only in the index theorem, and both proofs given there need it; the solutions of Exercises 4 (a), 8, 10 (a) and 15 (b) apply it directly, and those of Exercises 3 (b), 16 (a) and 19 through the index theorem; the solution of Exercise 11 cites it in the justification of its key. The exercises also draw on the subgroups of a cyclic group ([[grp.foundations.subgroups-of-cyclic]]), groups of order $p^2$ ([[grp.pgroups.order-p-squared]]), subgroups of index $2$ ([[grp.cosets.index-two-normal]]), the normaliser ([[grp.cosets.normaliser]]) and internal direct products ([[grp.products.internal-product-of-many]]). No Sylow theorem is used in any proof or in any answer that earns a mark; the one exception is the forward-looking paragraph in the solution of Exercise 8, outside this lesson's logic, which cites the classification of the groups of order $12$ ([[grp.classification.order-12]]), proved later with the Sylow theorems.
 - **What uses it.** The existence theorem of the next lesson produces a subgroup of order $p^n$, which part (c) of [[grp.sylow.first-facts]] makes a Sylow subgroup. The proof of conjugacy ([[grp.sylow.conjugacy]]) lets a Sylow subgroup act on its conjugates, which part (b) shows are Sylow; the proof that every maximal $p$-subgroup has the full order applies [[grp.sylow.normal-sylow-index]] inside a normaliser (Exercise 16). Every later use of "$n_p = 1$, so the Sylow subgroup is normal" is [[grp.sylow.normal-iff-unique]].
 - **What it is the same idea as.** The $p$-core is built as the core of a subgroup is ([[grp.cosets.core]]): intersect a family that conjugation permutes. Once all Sylow $p$-subgroups are known to be conjugate, $O_p(G)$ is the core of any one of them.
 - **What it is easily confused with.** "Maximal" with "largest" ([[grp.sylow.false-maximal-means-largest]]); a normal $p$-subgroup with a normal Sylow subgroup ([[grp.sylow.false-normal-p-subgroup-holds-every-p-element]]); the product theorem with a closure property of all $p$-subgroups ([[grp.sylow.false-p-elements-generate-a-p-group]]).
@@ -782,6 +800,34 @@ Exercises 1, 4, 5, 6, 7, 8, 11, 12 and 15 use none of these; each says so in its
 
 ## Check record
 
-**Attack.** Not yet attacked. No attacker has examined this lesson, no objection has been raised, and no unit is marked `attacked` or `disputed`.
+**Attack.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution, recomputed the concrete claims (some with sympy), and looked for any silent use of the order $p^n$ of a Sylow subgroup. It found every proof correct and free of circularity, every witness valid, and no such silent use. It raised 11 objections: 0 errors, 0 gaps, 2 unclear, 9 nits. All 11 were accepted; ten were met by a change, and one (objection 2) was met by a change for five of its six dependencies and answered without change for the sixth. None is open and no unit is disputed.
 
-**Script.** `checks/sylow_subgroups.py` lists every subgroup of each group it uses by brute force and computes the Sylow subgroups from formulation A, as maximal $p$-subgroups. It asserts the concrete claims of the pair and of [[grp.sylow.eg-s3-and-a4]] (the lists of $p$-subgroups of $S_3$ and $A_4$, the maximal ones, their numbers and normality, the element orders of $A_4$, the $p$-cores); of the witnesses in [[grp.sylow.false-p-elements-generate-a-p-group]], [[grp.sylow.false-normal-p-subgroup-holds-every-p-element]] and [[grp.sylow.false-maximal-means-largest]]; and the answers to Exercises 1 to 8, 11 and 17 (the last for $2 \le k \le 16$). It also asserts instances only, which do not earn the mark `script`: the first facts, the $p$-core, the uniqueness theorem, the index theorem and Exercise 15 (b) in $S_3$, $A_4$, $S_4$, $C_{12}$, $D_4$, $D_6$ and $Q_8$; Exercise 9 for $V$ in $S_4$; Exercise 10 in $S_5$ and $A_5$; Exercise 12 for $S = V$ and every subgroup of $A_4$; Exercise 14 for $A_4$ in $S_4$ and $A_5$ in $S_5$; Exercise 16 in $S_4$, $A_5$ and $S_5$; Exercise 18 for $S_4$ and its normal subgroups; Exercise 19 for $C_{12}$. The infinite witness in [[grp.sylow.false-maximal-p-subgroups-in-infinite-groups]] is not checked by script.
+**The objections, and what was done about each.**
+
+1. Front matter (`assumes` entry for [[grp.actions.cauchy]]), the opening of the lesson and the Connections section, unclear. They said Cauchy's theorem is used at one point only and nowhere else, but the solutions of Exercises 4 (a), 8 (the case of order $6$), 10 (a) and 15 (b) apply it directly, and those of Exercises 3 (b), 16 (a) and 19 use it through [[grp.sylow.normal-sylow-index]]. Verified. All three places now say that among the theorems only the index theorem uses it, and list those exercises.
+2. Front matter, `assumes`, nit. Dependencies of the exercises were not declared. Verified for five, and each is now declared as an exercise prerequisite with its reason: [[grp.foundations.subgroups-of-cyclic]] (Exercises 1 and 17), [[grp.pgroups.order-p-squared]] (Exercise 3), [[grp.cosets.index-two-normal]] (Exercise 8, and the example of $S_3$), [[grp.cosets.normaliser]] (Exercise 16) and [[grp.products.internal-product-of-many]] (Exercise 19). [[grp.pgroups.order-p-squared]] is proved in the cluster on $p$-groups, which comes before this one, from the non-trivial centre of a $p$-group and the fact that $G/Z(G)$ cyclic makes $G$ abelian, with no Sylow theorem. Not added: [[grp.homs.characteristic-subgroup]]. The solutions of Exercises 17 and 18 (a) prove the instance they need (conjugation restricts to an automorphism of the normal subgroup, which preserves a subgroup defined without choices) and do not cite the general statement, which appears only in their "Where else".
+3. [[x.grp.sylow.sylow-subgroups.11]], unclear. A solver could name step 3, which applies Cauchy's theorem to $G/P$, rather than step 2. Steps 2 to 4 were reworded so that only step 2 claims that the cosets of $P$ form a group, and steps 3 and 4 use "the group $G/P$ of step 2". The solution now shows that steps 3 and 4 are sound given step 2 (a well-defined product of cosets forces $P$ to be normal) and says that the mark is for step 2 with its reason. The answer, step 2, is unchanged.
+4. [[x.grp.sylow.sylow-subgroups.19]], nit. "Where else" said Exercise 3 (b) uses the case $|G| = 6$ of this exercise, but Exercise 3 (b) does that case by hand. Reworded: the minimality argument of Exercise 3 (b) is the case $|G| = 6$, done directly.
+5. [[x.grp.sylow.sylow-subgroups.03]] and [[x.grp.sylow.sylow-subgroups.04]], nit. The rule-marked answers included a claim about the smallest order of a witness that the exercise does not ask for. That claim is now marked as not required for the mark, in the answer and where it is proved.
+6. [[grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism]], nit. *Uses* omitted [[grp.cosets.normal-subgroup]], needed for $NT/N$ to be a group. Added, with its role.
+7. [[grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient]] (the comparison of the two proofs, which ends this unit), nit. The third route used $|N| \le p^n$ without a warrant. Added: $|N|$ is a power of $p$ dividing $p^n m$ by Lagrange's theorem, so it divides $p^n$.
+8. [[x.grp.sylow.sylow-subgroups.13]] and the section "Techniques in this lesson", nit. [[tech.lift-from-a-quotient]] was tagged on steps 3 and 4, which the exercise supplies. The tag now says that the lift is in the given steps, which the solver reads and does not supply, and that the solver's own move is [[tech.multiply-by-a-normal-subgroup]]; the entry in "Techniques in this lesson" says the same.
+9. [[x.grp.sylow.sylow-subgroups.01]], nit. "Where else" stated without reason that the Sylow $p$-subgroup of $C_k$ is its subgroup of the full power of $p$. The reason was added: every $p$-subgroup of $C_k$ lies in the subgroup of order $p^b$, by the chain argument of the solution.
+10. [[x.grp.sylow.sylow-subgroups.17]], nit. The remark on odd $p$ said "the same argument gives". It now gives the argument: a $p$-subgroup with $p$ odd contains no reflection, since reflections have order $2$, so it lies in the rotations and then in their subgroup $C_p$ of order $p^b$; $C_p$ is normal by the second step; its order is the full power of $p$ in $2k$, so it is Sylow by [[grp.sylow.first-facts]] (c), and the only one by [[grp.sylow.normal-iff-unique]]. The script now asserts these claims for $2 \le k \le 16$ and every odd prime up to $13$.
+11. [[x.grp.sylow.sylow-subgroups.08]], nit. The key named one $H$ and one $a$, but any subgroup $H$ of order $3$ of $A_4$ and any element $a$ of order $3$ outside it work. The answer and the example now say so, and the mark is keyed on order $12$ and such a pair in $A_4$. A paragraph marked as not required for the mark shows that $A_4$ is the only group of order $12$ that works: by the classification [[grp.classification.order-12]] the other four each have a normal subgroup of order $3$, which then contains every $3$-element.
+
+**Changed after the attack.** The text of ten units changed: [[grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism]], [[grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient]], and Exercises 1, 3, 4, 8, 11, 13, 17 and 19 ([[x.grp.sylow.sylow-subgroups.01]], [[x.grp.sylow.sylow-subgroups.03]], [[x.grp.sylow.sylow-subgroups.04]], [[x.grp.sylow.sylow-subgroups.08]], [[x.grp.sylow.sylow-subgroups.11]], [[x.grp.sylow.sylow-subgroups.13]], [[x.grp.sylow.sylow-subgroups.17]], [[x.grp.sylow.sylow-subgroups.19]]); so did the front matter, the opening of the lesson, and the sections "Techniques in this lesson" and "Connections". A second attacker examined the changed text; see "Second attack" below.
+
+**Script.** `checks/sylow_subgroups.py` lists every subgroup of each group it uses by brute force and computes the Sylow subgroups from formulation A, as maximal $p$-subgroups. It asserts the concrete claims of the pair and of [[grp.sylow.eg-s3-and-a4]] (the lists of $p$-subgroups of $S_3$ and $A_4$, the maximal ones, their numbers and normality, the element orders of $A_4$, the $p$-cores); of the witnesses in [[grp.sylow.false-p-elements-generate-a-p-group]], [[grp.sylow.false-normal-p-subgroup-holds-every-p-element]] and [[grp.sylow.false-maximal-means-largest]]; and the answers to Exercises 1 to 8, 11 and 17. For Exercise 8 it asserts that every pair $H$, $a$ of the kind described generates $A_4$, and that $C_{12}$, $C_2 \times C_6$, $D_6$ and $C_3 \rtimes C_4$ each have a normal subgroup of order $3$ while $A_4$ has four subgroups of order $3$; that these five are all the groups of order $12$ is cited from the classification, not asserted. For Exercise 17 it asserts, for $2 \le k \le 16$, the $2$-core, that $C\langle s \rangle$ has order $2^{a+1}$ when $C$ is not trivial, and for every odd prime up to $13$ that the subgroup of the rotations of the full $p$-power order is the only Sylow $p$-subgroup and is $O_p(D_k)$. It also asserts instances only, which do not earn the mark `script`: the first facts, the $p$-core, the uniqueness theorem, the index theorem and Exercise 15 (b) in $S_3$, $A_4$, $S_4$, $C_{12}$, $D_4$, $D_6$ and $Q_8$; Exercise 9 for $V$ in $S_4$; Exercise 10 in $S_5$ and $A_5$; Exercise 12 for $S = V$ and every subgroup of $A_4$; Exercise 14 for $A_4$ in $S_4$ and $A_5$ in $S_5$; Exercise 16 in $S_4$, $A_5$ and $S_5$; Exercise 18 for $S_4$ and its normal subgroups; Exercise 19 for $C_{12}$. The infinite witness in [[grp.sylow.false-maximal-p-subgroups-in-infinite-groups]] is not checked by script.
+
+**Second attack.** On 4 December 2026 a second, fresh attacker examined the units whose text changed after the first attack and the lists of the places that use Cauchy's theorem. It raised 5 objections: 0 errors, 1 gap, 0 unclear, 4 nits. All 5 were accepted and each was met by a change. None is open and no unit is disputed. This brings the total to 16 objections, none open.
+
+**The objections of the second attack, and what was done about each.**
+
+1. [[x.grp.sylow.sylow-subgroups.08]], with the front matter, the opening of the lesson and Connections, gap. The paragraph showing that $A_4$ is the only group of order $12$ that works cites [[grp.classification.order-12]], which is not assumed and is proved later with the Sylow theorems; so "No Sylow theorem is used" was not literally true, and the citation is a forward reference. Verified. The paragraph is kept, since its claim is correct, but it is now headed as a forward look, not required for the mark and outside this lesson's logic, and says that the classification it cites is proved later with the Sylow theorems and that nothing else in the lesson depends on it. The opening and Connections now say that no Sylow theorem is used in any proof or in any answer that earns a mark, and name this paragraph as the one exception.
+2. [[grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism]], nit. The proof concluded only that $NT$ is a $p$-group; it did not derive the stated order, did not address "the subgroup generated by $N$ and $T$", and credited Proof A with the normality of $N$ in $NT$, which comes from $N$ being normal in $G$. Verified. The proof now says that $NT$ being a subgroup containing $N$ and generated by $N$ and $T$ is as in Proof A, that $N$ is normal in $NT$ because it is normal in $G$, and that combining the two displays gives $|NT| = |N||T|/|T \cap N|$.
+3. [[x.grp.sylow.sylow-subgroups.11]], with the lists of uses of Cauchy's theorem, nit. The solution's argument that steps 3 and 4 are sound given step 2 uses Cauchy's theorem, and the lists did not name Exercise 11. Verified. The front matter (`assumes` entry for [[grp.actions.cauchy]]), the opening and Connections now say that the solution of Exercise 11 cites it in the justification of its key. The text of Exercise 11 is unchanged.
+4. [[x.grp.sylow.sylow-subgroups.19]], nit. "A product of two normal subgroups, hence a normal subgroup" had no warrant, and the paragraph showing that elements of different $P_i$ commute was not visibly used. Verified. The induction step now says that $M_{k-1} P_k$ is a subgroup by Proof A of [[grp.sylow.product-with-normal-p-subgroup]], whose subgroup part uses only that $M_{k-1}$ is normal, and that it is normal because $g (M_{k-1} P_k) g^{-1} = (g M_{k-1} g^{-1})(g P_k g^{-1}) = M_{k-1} P_k$. The commuting paragraph now says that it makes the final map a homomorphism, and the last sentence proves that map an isomorphism: a homomorphism by the commuting, onto because $G = P_1 \cdots P_r$, injective because both groups have order $|G|$.
+5. Front matter, `assumes` reasons, nit. Four reasons left out uses. Verified, and each was extended: [[grp.cosets.index-two-normal]] now names the pair and Exercises 6 and 17 as well (Exercise 17 also uses it, for the rotations); [[grp.cosets.lagrange]] names Proof B of the product theorem and Proof A of the index theorem, and says that many exercise solutions use it; [[grp.cosets.quotient-group]] names Proof B of the product theorem ($NT/N$) and Exercises 9, 11, 13, 14 and 18 (b); [[grp.homs.correspondence]] names Exercises 11, 13 and 18 (b).
+
+**Changed after the second attack.** The text of three units changed: [[grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism]], [[x.grp.sylow.sylow-subgroups.08]] and [[x.grp.sylow.sylow-subgroups.19]]; so did the front matter, the opening of the lesson and Connections. This changed text has not been re-examined by an attacker. The script was not changed: none of these changes adds a concrete claim, and for the paragraph of Exercise 8 that cites the classification the script still asserts only what the record of the first attack says, not the classification itself.

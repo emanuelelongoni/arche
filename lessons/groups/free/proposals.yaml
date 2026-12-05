@@ -15,6 +15,16 @@ techniques:
     move: From b a b^-1 = a^t and b^n = e, conjugating n times gives a = a^(t^n), so the order of a divides t^n - 1 as well as any exponent already imposed on a.
     instances: [grp.free.false-relation-exponent-is-the-order, grp.free.false-count-of-normal-forms-is-the-order, grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]
     near: [tech.rewrite-to-a-normal-form]
+  - id: tech.cyclically-reduce-first
+    name: Cyclically reduce first
+    move: Before deciding a question about conjugacy, powers or roots in a free group, conjugate the element to a cyclically reduced word, where lengths of powers and products can be read off without cancellation.
+    instances: [grp.free.free-groups-torsion-free, grp.free.conjugacy-in-free-groups, grp.free.commuting-elements]
+    near: [tech.rewrite-to-a-normal-form]
+  - id: tech.diamond-lemma
+    name: Join two one-step rewrites
+    move: To show a terminating rewriting system has unique normal forms, show that any two single rewrites of a word can be continued to a common word (local confluence), then induct on the termination order.
+    instances: [grp.free.confluence-lemma, grp.free.reduced-words, grp.free.false-local-confluence-suffices]
+    near: [tech.rewrite-to-a-normal-form]
 cross_cluster_proofs: []
 cross_links: []
 disputed: []

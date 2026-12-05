@@ -14,7 +14,7 @@ near:
   - tech.define-the-smallest-such-object
 checks:
   scripts: [checks/choose-an-extremal-object.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 13, open: 0}
 ---
 
 # Choose an extremal object
@@ -97,7 +97,7 @@ Step 3 is the real work: the *improvement step*. It is usually a construction ma
 
 **What you need.** A family in which an extreme member exists, and an improvement step that turns every failure into a strictly better member. The two must use the same measure. If the improvement step only produces a member that is not comparable with $X$, or one that is better in a different measure, the argument proves nothing.
 
-**What it gives.** An object with the property, and often more: every extreme member has it, not just the one chosen. In Problem 3 *every* maximal $p$-subgroup contains every normal $p$-subgroup. The move does not give a formula for the object, and it does not give uniqueness. There may be many extreme members (Problem 3 in $S_4$ has three $2$-subgroups of order $8$).
+**What it gives.** An object with the property, and often more: every extreme member has it, not just the one chosen. In Problem 3 *every* maximal $p$-subgroup contains every normal $p$-subgroup. The move does not give a formula for the object, and it does not give uniqueness. There may be many extreme members. In Problem 3 with $G = S_4$ and $p = 2$, the choice $T = \lbrace e \rbrace$ gives a family with three extreme members, the three $2$-subgroups of order $8$; the choice $T = \langle (1\,2) \rangle$ gives a family with only one, the $P$ found there, because the three subgroups of order $8$ hold the transpositions $(1\,2)$ and $(3\,4)$, $(1\,3)$ and $(2\,4)$, and $(1\,4)$ and $(2\,3)$ respectively, so $(1\,2)$ lies in only one of them.
 
 **Two choices of measure.** Under inclusion, an extreme member is maximal or minimal. Under a number such as the order, an extreme member is of largest or least order. The second gives the first, since a member of largest order is maximal, and it is the usual way to get a maximal member in a finite group. But the improvement step decides which measure is needed. In Problems 2 and 3 the improvement was a strictly larger subgroup, which beats $X$ under inclusion, so "maximal" was enough. In Problem 1 the improvement $a^{p^j} b^v$ does not contain $a$; it only has a larger order. So there "largest order" was needed.
 
@@ -119,9 +119,9 @@ What looks like the cue and is not:
 
 ## Worked instances
 
-The five instances are in order of increasing disguise. In the first the statement says "maximal" and the move only needs a measure to be found. In the second the statement says "minimal" and the improvement step goes through characteristic subgroups. In the third one extremal object is named in the hypothesis and a second one is hidden in the proof. In the fourth nothing in the statement is extremal. In the fifth the statement is a count.
+The five instances are in order of increasing disguise. In the first the statement says "maximal" and the move only needs a measure to be found. In the second the statement says "minimal" and the improvement step goes through characteristic subgroups. In the third one extremal object is named in the hypothesis and a second one is hidden in the proof. In the fourth the extremal object is again the hypothesis, but the conclusion is a count, and the improvement step has to be found through linear algebra. In the fifth nothing in the statement is extremal at all, and the extremal object appears only in the proof.
 
-<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-only-maximal-element check=script -->
+<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-only-maximal-element check=attacked,script -->
 **A finite poset with one maximal element.** *Serves* [[grp.order.poset]] and [[grp.order.finite-poset-has-maximal]].
 
 *Claim.* Let $P$ be a finite partially ordered set with exactly one maximal element $m$. Then $x \le m$ for every $x \in P$.
@@ -130,7 +130,7 @@ A poset has no orders or sizes, so a measure has to be made up. For $y \in P$ le
 
 *In groups.* The proper subgroups of $C_8 = \langle g \rangle$ are $\lbrace e \rbrace$, $\langle g^4 \rangle$ and $\langle g^2 \rangle$; the only maximal one is $\langle g^2 \rangle$, and it contains the others. The proper subgroups of $Q_8$ have three maximal members, $\langle i \rangle$, $\langle j \rangle$ and $\langle k \rangle$, and none contains the others. The claim needs finiteness, which was used to choose $y$; [[grp.order.false-unique-maximal-is-greatest]] gives an infinite poset with exactly one maximal element and no greatest element.
 
-<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-minimal-normal-subgroup check=script -->
+<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-minimal-normal-subgroup check=attacked,script -->
 **A minimal normal subgroup of a solvable group.** *Serves* [[grp.solvable.minimal-normal-elementary-abelian]].
 
 *Claim.* Let $G$ be a finite solvable group with $G \ne \lbrace e \rbrace$. Then $G$ has a minimal normal subgroup (a normal subgroup $N \ne \lbrace e \rbrace$ that contains no normal subgroup of $G$ other than $\lbrace e \rbrace$ and $N$), and every such $N$ is elementary abelian: abelian, with $x^p = e$ for all $x \in N$, for one prime $p$.
@@ -143,42 +143,42 @@ A poset has no orders or sizes, so a measure has to be made up. For $y \in P$ le
 
 *Examples.* The normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$, so $V$ is the only minimal normal subgroup, and it is elementary abelian with $p = 2$. The cyclic group $C_6$ has two minimal normal subgroups, of orders $2$ and $3$; only one has the least order, so "of least order" finds *a* minimal one, not every one. Solvability is used in the improvement step only. In $A_5$, which is simple, the only minimal normal subgroup is $A_5$ itself, and there $N' = N$: the step from $N' \ne \lbrace e \rbrace$ to a contradiction fails.
 
-<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-complement-of-a-largest-cyclic check=script -->
+<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-complement-of-a-largest-cyclic check=attacked,script -->
 **Two extremal choices in one proof.** *Serves* [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]] and [[grp.abelian.finite-structure]].
 
 *Claim.* Let $A$ be a finite abelian $p$-group and $u \in A$ an element of the largest order. Then $A = \langle u \rangle \times X$ for some subgroup $X$.
 
-The first extremal object, $u$, is in the hypothesis. The proof [[grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic]] makes a second one. The subgroups of $A$ that meet $\langle u \rangle$ only in the identity form a finite family containing $\lbrace e \rbrace$; choose a member $X$ of largest order, so that no member strictly contains $X$. *Improvement step.* If $\langle u \rangle X \ne A$, pass to $\bar A = A / X$. There the image $\bar u$ still has the largest order, and $\langle \bar u \rangle \ne \bar A$, so some $\bar y$ of order $p$ lies outside $\langle \bar u \rangle$ (part 3 of [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]]). The preimage $X \langle y \rangle$ of $\langle \bar y \rangle$ strictly contains $X$ and still meets $\langle u \rangle$ only in the identity, against the choice of $X$. So $\langle u \rangle X = A$ and the product is direct.
+The first extremal object, $u$, is in the hypothesis. The proof [[grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic]] makes a second one. The subgroups of $A$ that meet $\langle u \rangle$ only in the identity form a finite family containing $\lbrace e \rbrace$; choose a member $X$ of largest order, so that no member strictly contains $X$. *Improvement step.* If $\langle u \rangle X \ne A$, pass to $\bar A = A / X$ and write $\bar z$ for the image of $z \in A$. There $\bar u$ still has the largest order. Indeed $\bar u^k$ is the identity exactly when $u^k \in X$, which, as $\langle u \rangle \cap X = \lbrace e \rbrace$, happens exactly when $u^k = e$; so $|\bar u| = |u|$. And every $\bar z$ has order dividing $|z|$, which is at most $|u|$. Also $\langle \bar u \rangle \ne \bar A$, so some $\bar y$ of order $p$ lies outside $\langle \bar u \rangle$ (part 3 of [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]]). Its preimage $X \langle y \rangle$ strictly contains $X$. It still meets $\langle u \rangle$ only in the identity: if $u^k \in X\langle y \rangle$, then $\bar u^k$ lies in $\langle \bar y \rangle \cap \langle \bar u \rangle$, which is trivial because $\langle \bar y \rangle$ has prime order and $\bar y \notin \langle \bar u \rangle$; so $u^k \in X$, and $u^k = e$. That is against the choice of $X$. So $\langle u \rangle X = A$ and the product is direct.
 
 The first choice is what makes the second one work: the lemma used in $\bar A$ needs an element of the *largest* order there. Repeating the theorem on $X$ writes $A$ as a product of cyclic groups, which is [[tech.split-off-an-element-of-maximal-order]] and gives [[grp.abelian.finite-structure]].
 
 *An instance.* In $A = \mathbb{Z}/4 \times \mathbb{Z}/2$ take $u = (1, 1)$, of order $4$, the largest. Then $\langle u \rangle = \lbrace (0,0), (1,1), (2,0), (3,1) \rbrace$. The subgroups meeting it only in $(0,0)$ are $\lbrace (0,0) \rbrace$, $\langle (0,1) \rangle$ and $\langle (2,1) \rangle$, and both subgroups of order $2$ are complements. With $u = (2, 0)$, of order $2$ and not the largest, the subgroups $\langle (0,1) \rangle$ and $\langle (2,1) \rangle$ are again maximal among those meeting $\langle u \rangle$ only in the identity, but $\langle u \rangle$ together with either has order $4$, not $8$; in fact $\langle (2,0) \rangle$ has no complement ([[grp.abelian.false-every-cyclic-subgroup-is-a-factor]]).
 
-<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-frattini-non-generators check=script -->
+<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-minimal-generating-sets-of-a-p-group check=attacked,script -->
+**All minimal generating sets of a $p$-group have the same size.** *Serves* [[grp.pgroups.burnside-basis]].
+
+*Claim.* Let $G$ be a finite $p$-group, let $\Phi(G)$ be the intersection of its maximal subgroups ([[grp.nilpotent.frattini-subgroup-definition]]), and let $\bar G = G / \Phi(G)$, a vector space over $\mathbb{F}_p$ of some dimension $d$ ([[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]]). Then every generating set of $G$ with no generating proper subset has exactly $d$ elements.
+
+The hypothesis names an extremal object, a generating set that is minimal under inclusion, but the conclusion is a count. The move is to treat each such set as an extreme member of the family of generating sets and to find an improvement step that turns a failure of the count into a smaller generating set.
+
+*Spanning.* For $S \subseteq G$ write $\bar S$ for its image in $\bar G$. If $S$ generates $G$, the images generate $\bar G$, and in $\bar G$ the subgroup generated by a set is its span, so $\bar S$ spans. Conversely, suppose $\bar S$ spans, so that $\langle S \rangle \Phi(G) = G$. If $\langle S \rangle \ne G$, then by the first step of Problem 2 it lies in a maximal subgroup $M$, and $\Phi(G) \le M$ by the definition of $\Phi(G)$; so $G = \langle S \rangle \Phi(G) \le M \ne G$, which is impossible. So $\langle S \rangle = G$.
+
+*The extremal object.* Let $S$ generate $G$ with no proper subset generating. *Improvement step.* If the family $(\bar s)_{s \in S}$ were linearly dependent (in particular, if two elements of $S$ had the same image), some $\bar s$ would lie in the span of the images of $S \setminus \lbrace s \rbrace$. Then those images still span $\bar G$, so $S \setminus \lbrace s \rbrace$ generates $G$: a smaller generating set, against the hypothesis on $S$. So the images of $S$ are distinct and independent, and they span: they are a basis of $\bar G$, and $|S| = d$.
+
+*In $D_4$.* The maximal subgroups are the three subgroups of order $4$, which meet in $\langle r^2 \rangle$ (they are listed in the next instance), so $\Phi(D_4) = \langle r^2 \rangle$ and $\bar G$ has order $4$, so $d = 2$; for instance $\lbrace r, s \rbrace$ and $\lbrace s, rs \rbrace$ are minimal, and no minimal generating set of $D_4$ has three elements. The claim fails outside $p$-groups; see the second false statement.
+
+<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-frattini-non-generators check=attacked,script -->
 **Non-generators.** *Serves* [[grp.nilpotent.frattini-subgroup]].
 
 *Claim.* Let $G$ be a finite group and $\Phi(G)$ the intersection of its maximal subgroups ($\Phi(G) = G$ if there are none; [[grp.nilpotent.frattini-subgroup-definition]]). If $X \subseteq G$ and $x \in \Phi(G)$ and $\langle X, x \rangle = G$, then $\langle X \rangle = G$.
 
-Nothing in the statement is extremal. Suppose $\langle X \rangle \ne G$. By the first step of Problem 2, the proper subgroups containing $\langle X \rangle$ have a member $M$ of largest order, and it is a maximal subgroup. As $x \in \Phi(G)$, also $x \in M$. So $\langle X, x \rangle \le M \ne G$, a contradiction. The extremal object, a maximal subgroup above $\langle X \rangle$, appears only in the proof. Here the improvement step is not a construction but a contradiction with the hypothesis: an extreme member that is too small is shown to contain everything.
+Nothing in the statement is extremal. Suppose $\langle X \rangle \ne G$. By the first step of Problem 2, the proper subgroups containing $\langle X \rangle$ have a member $M$ of largest order, and it is a maximal subgroup. As $x \in \Phi(G)$, also $x \in M$. So $\langle X, x \rangle \le M \ne G$, a contradiction. The extremal object, a maximal subgroup above $\langle X \rangle$, appears only in the proof. The move is used here only to obtain $M$, and its improvement step is that of Problem 2. The rest is a direct contradiction with the hypothesis: $x \in \Phi(G) \le M$ puts $\langle X, x \rangle$ inside $M \ne G$.
 
 The converse holds too: if $x \notin M$ for some maximal subgroup $M$, then $\langle M, x \rangle = G$ while $\langle M \rangle = M \ne G$, so $x$ is not a non-generator. *In $D_4$.* The maximal subgroups are the three subgroups of order $4$: $\langle r \rangle$, $\lbrace e, s, r^2, r^2 s \rbrace$ and $\lbrace e, rs, r^2, r^3 s \rbrace$. They meet in $\Phi(D_4) = \langle r^2 \rangle$. So $\langle s, rs, r^2 \rangle = D_4$ allows $r^2$ to be dropped, and indeed $\langle s, rs \rangle$ contains $rs \cdot s = r$ and is $D_4$.
 
-<!-- unit: kind=example id=tech.choose-an-extremal-object.eg-minimal-generating-sets-of-a-p-group check=script -->
-**All minimal generating sets of a $p$-group have the same size.** *Serves* [[grp.pgroups.burnside-basis]].
-
-*Claim.* Let $G$ be a finite $p$-group and let $\bar G = G / \Phi(G)$, a vector space over $\mathbb{F}_p$ of some dimension $d$ ([[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]]). Then every generating set of $G$ with no generating proper subset has exactly $d$ elements.
-
-The statement is a count, and nothing in it asks for a best object. The move is to look at one generating set that cannot be made smaller.
-
-*Spanning.* For $S \subseteq G$ write $\bar S$ for its image in $\bar G$. If $S$ generates $G$, the images generate $\bar G$, and in $\bar G$ the subgroup generated by a set is its span, so $\bar S$ spans. Conversely, if $\bar S$ spans, then $\langle S \rangle \Phi(G) = G$, so $S \cup \Phi(G)$ generates $G$; removing the finitely many elements of $\Phi(G)$ one at a time by the previous instance leaves $\langle S \rangle = G$.
-
-*The extremal object.* Let $S$ generate $G$ with no proper subset generating. *Improvement step.* If the family $(\bar s)_{s \in S}$ were linearly dependent (in particular, if two elements of $S$ had the same image), some $\bar s$ would lie in the span of the images of $S \setminus \lbrace s \rbrace$. Then those images still span $\bar G$, so $S \setminus \lbrace s \rbrace$ generates $G$: a smaller generating set, against the choice of $S$. So the images of $S$ are distinct and independent, and they span: they are a basis of $\bar G$, and $|S| = d$.
-
-*In $D_4$.* $\Phi(D_4) = \langle r^2 \rangle$ and $\bar G$ has order $4$, so $d = 2$; for instance $\lbrace r, s \rbrace$ and $\lbrace s, rs \rbrace$ are minimal, and no minimal generating set of $D_4$ has three elements. The claim fails outside $p$-groups; see the second false statement.
-
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.choose-an-extremal-object.false-largest-order-is-exponent check=script -->
+<!-- unit: kind=false-statement id=tech.choose-an-extremal-object.false-largest-order-is-exponent check=attacked,script -->
 **False: "in a finite group, the order of every element divides the largest order of an element."**
 
 *Why it is tempting.* It is Problem 1 without the word "abelian", and the extremal choice in Problem 1 can be made in any finite group: there is always an element of largest order.
@@ -187,16 +187,16 @@ The statement is a count, and nothing in it asks for a best object. The move is 
 
 *The step that breaks.* The improvement step. With $a = (1\,2\,3)$ and $b = (1\,2)$ the recipe of Problem 1 has $p = 2$, $j = 0$, $u = 3$, $i = 1$, $v = 1$, and asks for an element of order $p^i u = 6$ from $a^{p^j} b^v = (1\,2\,3)(1\,2)$. But that product is $(1\,3)$, of order $2$: the formula for the order of a product needs the factors to commute ([[grp.foundations.commuting-coprime-orders]]). The extreme object exists; what is missing is a way to beat it. Commutativity is more than is needed: in a finite nilpotent group, elements of coprime orders commute, and the statement is true there (Exercise 13). See also [[grp.abelian.false-exponent-attained-without-commuting]].
 
-<!-- unit: kind=false-statement id=tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest check=script -->
+<!-- unit: kind=false-statement id=tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest check=attacked,script -->
 **False: "in a finite group, a generating set with no generating proper subset has the fewest possible elements."**
 
-*Why it is tempting.* In a vector space every basis has the same size, and the fifth worked instance proves the statement for every finite $p$-group. Choosing a generating set that cannot be shrunk looks like choosing one of least size.
+*Why it is tempting.* In a vector space every basis has the same size, and the fourth worked instance proves the statement for every finite $p$-group. Choosing a generating set that cannot be shrunk looks like choosing one of least size.
 
 *A witness.* $C_6 = \langle g \rangle$ and $S = \lbrace g^2, g^3 \rbrace$. The subgroups $\langle g^2 \rangle = \lbrace e, g^2, g^4 \rbrace$ and $\langle g^3 \rangle = \lbrace e, g^3 \rbrace$ are proper, so no proper subset of $S$ generates; and $\langle S \rangle$ contains $g^3 (g^2)^{-1} = g$, so $S$ generates. But $\lbrace g \rbrace$ has one element. This is the smallest witness. The groups of order at most $5$ are $C_1, \dots, C_5$ and $V_4$ ([[grp.classification.order-up-to-7]]). In $C_n$ with $2 \le n \le 5$ every generating set contains a single element that generates the whole group: for $n$ prime every non-identity element does, and in $C_4$ a set that avoids $g$ and $g^3$ lies in $\langle g^2 \rangle$. So the minimal generating sets of these groups are single generators; that of $C_1$ is the empty set. In $V_4$ no element generates and any two different non-identity elements do, so every minimal generating set has two elements.
 
-*The step that breaks.* The improvement step of the fifth worked instance drops a redundant element, so it only shows that the chosen set is *minimal under inclusion*. Turning that into a count needed the linear algebra of $G / \Phi(G)$, which is special to $p$-groups. In $C_6$ the two maximal subgroups $\langle g^2 \rangle$ and $\langle g^3 \rangle$ meet in $\lbrace e \rbrace$, so $\Phi(C_6) = \lbrace e \rbrace$, and $C_6$ is not a vector space over one field. The measure that was minimised (inclusion) is not the measure asked about (the number of elements). One can always choose a generating set of fewest elements directly, but then nothing more is known about it. The plan of the $p$-groups cluster records the same witness as [[grp.pgroups.false-minimal-generating-sets-same-size]].
+*The step that breaks.* The improvement step of the fourth worked instance drops a redundant element, so it only shows that the chosen set is *minimal under inclusion*. Turning that into a count needed the linear algebra of $G / \Phi(G)$, which is special to $p$-groups. In $C_6$ the two maximal subgroups $\langle g^2 \rangle$ and $\langle g^3 \rangle$ meet in $\lbrace e \rbrace$, so $\Phi(C_6) = \lbrace e \rbrace$, and $C_6$ is not a vector space over one field. The measure that was minimised (inclusion) is not the measure asked about (the number of elements). One can always choose a generating set of fewest elements directly, but then nothing more is known about it. The plan of the $p$-groups cluster records the same witness as [[grp.pgroups.false-minimal-generating-sets-same-size]].
 
-<!-- unit: kind=false-statement id=tech.choose-an-extremal-object.false-every-group-has-a-maximal-subgroup check=none -->
+<!-- unit: kind=false-statement id=tech.choose-an-extremal-object.false-every-group-has-a-maximal-subgroup check=attacked -->
 **False: "every group other than $\lbrace e \rbrace$ has a maximal subgroup."**
 
 *Why it is tempting.* For finite groups it is the first step of Problem 2, and $\mathbb{Z}$ has maximal subgroups too: $p\mathbb{Z}$ for every prime $p$, because a subgroup containing $p\mathbb{Z}$ is $d\mathbb{Z}$ with $d$ dividing $p$.
@@ -207,17 +207,17 @@ The statement is a count, and nothing in it asks for a best object. The move is 
 
 ## Near techniques
 
-**[[tech.take-least-exponent-and-divide]].** *Problem: every subgroup $H \ne \lbrace 0 \rbrace$ of $\mathbb{Z}$ is $n\mathbb{Z}$, where $n$ is its least positive element.* $H$ has a positive element, since with $h$ it contains $-h$, so a least one, $n$, exists. *Improvement step:* if $h \in H$ is not a multiple of $n$, write $h = qn + r$ with $0 < r < n$; then $r = h - qn \in H$ is a smaller positive element. So the near technique *is* the present move, with the measure fixed (the size of a positive integer) and the improvement step fixed (division with remainder). The same argument gives the order of an element ([[grp.foundations.order-of-element]]) and the subgroups of a free abelian group of finite rank ([[grp.abelian.subgroups-of-free-abelian]]): in a subgroup $H$ of $\mathbb{Z}^2$, take an element whose second coordinate is the least positive one that occurs, and subtract multiples of it to reach $H \cap (\mathbb{Z} \times \lbrace 0 \rbrace)$, a subgroup of a copy of $\mathbb{Z}$. Where the near technique has nothing to say: Problem 1. There the improvement is a trade at one prime, not a remainder, and there is no set of integers closed under subtraction to divide in.
+**[[tech.take-least-exponent-and-divide]].** *Problem: every subgroup $H \ne \lbrace 0 \rbrace$ of $\mathbb{Z}$ is $n\mathbb{Z}$, where $n$ is its least positive element.* $H$ has a positive element, since with $h$ it contains $-h$, so a least one, $n$, exists. *Improvement step:* if $h \in H$ is not a multiple of $n$, write $h = qn + r$ with $0 < r < n$; then $r = h - qn \in H$ is a smaller positive element. So the near technique *is* the present move, with the measure fixed (the size of a positive integer) and the improvement step fixed (division with remainder). The same argument gives the order of an element ([[grp.foundations.order-of-element]]) and the subgroups of a free abelian group of finite rank ([[grp.abelian.subgroups-of-free-abelian]]): let $H$ be a subgroup of $\mathbb{Z}^2$. If no element of $H$ has a positive second coordinate, then none has a negative one either (with $h$, $H$ contains $-h$), and $H$ lies in $\mathbb{Z} \times \lbrace 0 \rbrace$, a copy of $\mathbb{Z}$. Otherwise the second coordinates of the elements of $H$ form a subgroup of $\mathbb{Z}$, so by the problem just solved they are the multiples of the least positive one, $n$. Take $h \in H$ with second coordinate $n$. Every element of $H$ minus a suitable multiple of $h$ has second coordinate $0$, so lies in $K = H \cap (\mathbb{Z} \times \lbrace 0 \rbrace)$, a subgroup of a copy of $\mathbb{Z}$; and a non-zero multiple of $h$ has non-zero second coordinate, so $\langle h \rangle \cap K = \lbrace 0 \rbrace$. Hence $H = \langle h \rangle \oplus K$. Where the near technique has nothing to say: Problem 1. There the improvement is a trade at one prime, not a remainder, and there is no set of integers closed under subtraction to divide in.
 
 **[[tech.take-a-minimal-counterexample]].** *Problem: a finite abelian group $A$ whose order is divisible by a prime $p$ has an element of order $p$* ([[grp.abelian.cauchy-abelian]]). By a minimal counterexample: let $A$ be a counterexample of least order and take $a \ne e$ in $A$. If $p$ divides $|a|$, then $a^{|a|/p}$ has order $p$. If not, $A / \langle a \rangle$ is smaller and its order $|A| / |a|$ is divisible by $p$, so it has an element $b \langle a \rangle$ of order $p$; then $p$ divides $|b|$, because $b^{|b|} = e$ makes $(b \langle a \rangle)^{|b|}$ the identity, and $b^{|b|/p}$ has order $p$. That contradicts the choice of $A$. By the present move, inside one group: let $a$ have the largest order $m$. By Problem 1, $x^m = e$ for every $x \in A$. List the elements of $A$ as $x_1, \dots, x_k$; the map $(\mathbb{Z}/m)^k \to A$, $(c_1, \dots, c_k) \mapsto x_1^{c_1} \cdots x_k^{c_k}$, is well defined because each $x_i^m = e$, a homomorphism because $A$ is abelian, and onto. So $|A|$ divides $m^k$ ([[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]]), $p$ divides $m$, and $a^{m/p}$ has order $p$. Both work. A minimal counterexample is an extremal choice made among *groups*, and its "better object" is a smaller group (here a quotient), so it needs a statement that passes to quotients or subgroups. The present move chooses inside one fixed group and needs an improvement step there. The first proof is [[grp.abelian.cauchy-abelian.proof-induct-through-a-quotient]]; [[grp.abelian.cauchy-abelian.proof-product-of-orders]] is the second without the extremal choice, with the product of all the element orders in place of $m^k$.
 
 **[[tech.take-a-maximal-object-by-zorn]].** *Problem: in a group $G$ generated by finitely many elements $g_1, \dots, g_k$, every proper subgroup $H$ lies in a maximal subgroup* ([[grp.order.maximal-subgroup-exists]]). For infinite $G$, such as $\mathbb{Z} \times \mathbb{Z}$, there is no member of largest order. Zorn's lemma ([[grp.order.zorn]]) replaces the measure: the union of a chain of proper subgroups containing $H$ is a subgroup ([[grp.order.union-of-chain-of-subgroups]]), and it is proper, since otherwise each $g_i$ would lie in some member of the chain, all $g_i$ would lie in the largest of these finitely many members, and that member would be $G$. So a maximal member exists. The improvement step is that of Problem 2; only the way of finding an extreme member has changed. The third false statement shows the hypothesis of Zorn's lemma failing in $\mathbb{Q}$, which is not finitely generated.
 
-**[[tech.normalise-a-sylow-intersection]].** *Problem: in $S_4$, find a normal subgroup of order $4$ by looking at two Sylow $2$-subgroups.* There are three Sylow $2$-subgroups, of order $8$. Two different ones, $P$ and $Q$, satisfy $|P|\,|Q| / |P \cap Q| = |PQ| \le 24$ ([[grp.cosets.product-formula]]), so $|P \cap Q| \ge 64/24 > 2$; as $|P \cap Q|$ divides $8$ and is less than $8$, it is $4$. Choose the pair with $D = P \cap Q$ as large as possible; here every pair gives $D = V$, since $V$ lies in all three (Problem 3). Then $N_{S_4}(D) = S_4$, and $V$ is normal. The near technique is the present move applied to *pairs* of Sylow subgroups, with a ready-made improvement step: $N_P(D)$ is strictly larger than $D$ ([[grp.pgroups.normalisers-grow]]), so if a Sylow $p$-subgroup $R \ne P$ contained $N_P(D)$, the pair $P, R$ would meet in more than $D$, against the choice. From there the near technique forces $N_G(D)$ to be large. The move alone does not suggest *which* pairs to compare or what to do with $D$; the near technique does.
+**[[tech.normalise-a-sylow-intersection]].** *Problem: in $S_4$, find a normal subgroup of order $4$ by looking at two Sylow $2$-subgroups.* There are three Sylow $2$-subgroups, of order $8$. Two different ones, $P$ and $Q$, satisfy $|P|\,|Q| / |P \cap Q| = |PQ| \le 24$ ([[grp.cosets.product-formula]]), so $|P \cap Q| \ge 64/24 > 2$; as $|P \cap Q|$ divides $8$ and is less than $8$, it is $4$. Choose the pair with $D = P \cap Q$ as large as possible; here every pair has $|D| = 4$. Then $D$ has index $2$ in $P$ and in $Q$, so it is normal in both, and $N_{S_4}(D)$ contains $P$ and $Q$, hence the subgroup $\langle P, Q \rangle$ they generate. That subgroup contains $P$ strictly, so its order is a multiple of $8$ larger than $8$ that divides $24$ ([[grp.cosets.lagrange]]): it is $24$. So $N_{S_4}(D) = S_4$ and $D$ is a normal subgroup of order $4$. (In fact every pair gives $D = V$.) The near technique is the present move applied to *pairs* of Sylow subgroups, with a ready-made improvement step: $N_P(D)$ is strictly larger than $D$ ([[grp.pgroups.normalisers-grow]]), so if a Sylow $p$-subgroup $R \ne P$ contained $N_P(D)$, the pair $P, R$ would meet in more than $D$, against the choice. From there the near technique forces $N_G(D)$ to be large. The move alone does not suggest *which* pairs to compare or what to do with $D$; the near technique does.
 
 **[[tech.take-a-self-centralising-normal-subgroup]].** *Problem: in a finite $p$-group $G$, let $A$ be maximal among the abelian normal subgroups; show that $C_G(A) = A$* ([[grp.pgroups.maximal-normal-abelian-self-centralising]]). Since $A$ is abelian, $A \le C = C_G(A)$, and $C$ is normal in $G$ because $g\, C_G(A)\, g^{-1} = C_G(gAg^{-1}) = C_G(A)$. *Improvement step:* if $C \ne A$, then $C/A$ is a non-trivial normal subgroup of the $p$-group $G/A$, so it contains some $xA \ne A$ that is central in $G/A$ ([[grp.pgroups.normal-meets-centre]]). Let $B = A\langle x \rangle$. It is abelian, because $x$ commutes with $A$ and $A$ is abelian; it is normal, because $B/A = \langle xA \rangle$ is central, hence normal, in $G/A$, and $B$ is its preimage ([[grp.homs.correspondence]]); and it strictly contains $A$. That contradicts the choice of $A$. The near technique is this move with this improvement step, followed by what it is for: $G/A$ then acts faithfully on $A$ by conjugation, so it embeds in $\operatorname{Aut}(A)$. *In $D_4$:* $A = \langle r \rangle$ is maximal among the abelian normal subgroups, $C_{D_4}(A) = A$, and $D_4 / A$, of order $2$, embeds in $\operatorname{Aut}(C_4)$, of order $2$.
 
-**[[tech.split-off-an-element-of-maximal-order]].** This is the third worked instance followed by induction: the near technique fixes the measure (element order) and the next step (split off the cyclic factor and repeat on the complement). Both apply to $\mathbb{Z}/4 \times \mathbb{Z}/2$, and they do the same thing there. Where they part is outside abelian groups. In $Q_8$ the element $i$ has the largest order, $4$, and $\langle i \rangle$ has no complement: a complement would have order $2$, and the only element of order $2$ in $Q_8$ is $-1$, which lies in $\langle i \rangle$ ([[grp.abelian.false-maximal-order-factor-nonabelian]]). The extreme object exists but the improvement step (the lemma on roots, which uses commutativity) is lost, just as in the first false statement.
+**[[tech.split-off-an-element-of-maximal-order]].** This is the present move specialised to finite abelian $p$-groups, followed by induction: the near technique fixes the measure (element order), the improvement step (that of the third worked instance) and the next step (split off the cyclic factor and repeat on the complement). *Problem: write $A = \mathbb{Z}/8 \times \mathbb{Z}/4 \times \mathbb{Z}/2$ as a product of cyclic groups starting from the element $u = (1, 1, 1)$.* The present move, once, gives what the third worked instance gives: $u$ has order $8$, the largest, so $A = \langle u \rangle \times X$ for some $X$ of order $8$, for instance $X = \lbrace 0 \rbrace \times \mathbb{Z}/4 \times \mathbb{Z}/2$, which meets $\langle u \rangle$ only in $0$ because the multiples $k u$ with $k \not\equiv 0 \pmod 8$ have non-zero first coordinate. It says nothing about the shape of $X$. The induction adds that: in $X$ the element $(0, 1, 0)$ has the largest order, $4$, with complement $\lbrace 0 \rbrace \times \lbrace 0 \rbrace \times \mathbb{Z}/2$, and $A = \langle u \rangle \times \langle (0,1,0) \rangle \times \langle (0,0,1) \rangle$, cyclic factors of orders $8$, $4$, $2$. Where the two part: in Problem 3 and Exercise 10 there is no element order to maximise and no factor to split off, so the near technique has nothing to say, while the present move solves both. Both fail outside abelian groups. In $Q_8$ the element $i$ has the largest order, $4$, and $\langle i \rangle$ has no complement: a complement would have order $2$, and the only element of order $2$ in $Q_8$ is $-1$, which lies in $\langle i \rangle$ ([[grp.abelian.false-maximal-order-factor-nonabelian]]). The extreme object exists but the improvement step (the lemma on roots, which uses commutativity) is lost, just as in the first false statement.
 
 **[[tech.iterate-until-the-chain-stabilises]].** Problem 3 can be done by climbing: from $T_0 = T$, while some $p$-subgroup strictly contains $T_i$, pass to one, $T_{i+1}$. The orders strictly increase and are bounded by $|G|$, so the climb stops, at a $p$-subgroup that cannot be enlarged ([[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]]). In a finite family the climb and the choice are one idea in two packagings. The near technique is the right one when there is no family to choose from but a chain is given. *Problem: let $\varphi$ be the endomorphism $x \mapsto 2x$ of $\mathbb{Z}/12$.* The kernels of its powers are $\lbrace 0, 6 \rbrace$, then $\lbrace 0, 3, 6, 9 \rbrace$, then $\lbrace 0, 3, 6, 9 \rbrace$ again; the images are $\lbrace 0, 2, \dots, 10 \rbrace$, then $\lbrace 0, 4, 8 \rbrace$, then $\lbrace 0, 4, 8 \rbrace$. Both chains stop at the second step, and $\mathbb{Z}/12 = \lbrace 0, 3, 6, 9 \rbrace \times \lbrace 0, 4, 8 \rbrace$ ([[grp.series.fitting-lemma]]). Nothing was chosen; the chain was forced.
 
@@ -227,7 +227,7 @@ The statement is a count, and nothing in it asks for a best object. The move is 
 
 Fifteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $g = (1\,2\,3\,4\,5\,6)$ in $S_6$. Let $H_1$, $H_2$ and $H_3$ be the subgroups of permutations that map the set $\lbrace 1, 3, 5 \rbrace$, the set $\lbrace 1, 4 \rbrace$ and the set $\lbrace 1, 2 \rbrace$, respectively, onto itself. For each $i$, find all integers $k$ with $g^k \in H_i$.
 
 <details>
@@ -237,7 +237,9 @@ Fifteen exercises. Some are solved by the move of this lesson and some are not; 
 
 **Answer.** $K_1 = 2\mathbb{Z}$, $K_2 = 3\mathbb{Z}$, $K_3 = 6\mathbb{Z}$.
 
-The permutation $g^k$ sends each $j$ to the number in $\lbrace 1, \dots, 6 \rbrace$ congruent to $j + k$ modulo $6$. So $g^k \in H_1$ exactly when $\lbrace 1 + k, 3 + k, 5 + k \rbrace \equiv \lbrace 1, 3, 5 \rbrace$, that is, when $k$ is even, since an odd $k$ sends the odd numbers to the even ones. Next, $g^k$ maps $\lbrace 1, 4 \rbrace$ to $\lbrace 1 + k, 4 + k \rbrace$; this is $\lbrace 1, 4 \rbrace$ when $k \equiv 0$, and when $k \equiv 3$ (then $1 \mapsto 4$ and $4 \mapsto 1$), and for no other residue modulo $6$. Last, $\lbrace 1 + k, 2 + k \rbrace = \lbrace 1, 2 \rbrace$ needs $k \equiv 0$, or $1 + k \equiv 2$ and $2 + k \equiv 1$, which would give $k \equiv 1$ and $k \equiv 5$ at once. So the least positive members are $2$, $3$ and $6$.
+*Why the multiples.* Let $K$ be a set of integers closed under addition and under $k \mapsto -k$, with a least positive member $k_0$. Every multiple of $k_0$ is in $K$. If $k \in K$, divide: $k = q k_0 + r$ with $0 \le r < k_0$. Then $r = k + (-q k_0)$ is in $K$, and as $r < k_0$ it cannot be positive, so $r = 0$ and $k$ is a multiple of $k_0$.
+
+*The least positive members.* The permutation $g^k$ sends each $j$ to the number in $\lbrace 1, \dots, 6 \rbrace$ congruent to $j + k$ modulo $6$; try $k = 1, 2, \dots$ in turn. For $H_1$: $g$ sends $1$ to $2$, outside $\lbrace 1, 3, 5 \rbrace$, while $g^2$ sends $1, 3, 5$ to $3, 5, 1$. So the least positive member of $K_1$ is $2$. For $H_2$: $g$, $g^2$ and $g^3$ send $\lbrace 1, 4 \rbrace$ to $\lbrace 2, 5 \rbrace$, $\lbrace 3, 6 \rbrace$ and $\lbrace 4, 1 \rbrace$. So the least is $3$. For $H_3$: $g, \dots, g^5$ send $\lbrace 1, 2 \rbrace$ to $\lbrace 2, 3 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 4, 5 \rbrace$, $\lbrace 5, 6 \rbrace$ and $\lbrace 6, 1 \rbrace$, none of them $\lbrace 1, 2 \rbrace$, and $6 \in K_3$. So the least is $6$. By the previous paragraph, $K_1 = 2\mathbb{Z}$, $K_2 = 3\mathbb{Z}$ and $K_3 = 6\mathbb{Z}$.
 
 **Techniques.** [[tech.take-least-exponent-and-divide]].
 
@@ -245,7 +247,7 @@ The permutation $g^k$ sends each $j$ to the number in $\lbrace 1, \dots, 6 \rbra
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.02 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.02 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 2.** True or false? (a) In every finite group, every proper subgroup lies in a maximal subgroup. (b) In the additive group $\mathbb{Z}$, every proper subgroup lies in a maximal subgroup. (c) In the additive group $\mathbb{Q}$, every proper subgroup lies in a maximal subgroup.
 
 <details>
@@ -261,13 +263,13 @@ The permutation $g^k$ sends each $j$ to the number in $\lbrace 1, \dots, 6 \rbra
 
 (c) $\lbrace 0 \rbrace$ is proper, and $\mathbb{Q}$ has no maximal subgroup at all: a maximal $M$ would make $\mathbb{Q}/M$ cyclic of some prime order $p$, but every element of $\mathbb{Q}$ is $p$ times an element of $\mathbb{Q}$, so $\mathbb{Q}/M$ would be trivial. The details are in the third false statement above.
 
-**Techniques.** [[tech.choose-an-extremal-object]] in (a); [[tech.test-against-infinite-groups]] in (c).
+**Techniques.** [[tech.choose-an-extremal-object]] in (a). Parts (b) and (c) use none from the registry: (b) lists the subgroups of $\mathbb{Z}$, and (c) argues directly that $\mathbb{Q}/M$ would be cyclic of prime order and yet every element of it would be divisible by that prime. The test against an infinite group is made by the exercise, which names $\mathbb{Q}$, not by the solution.
 
 **Where else.** [[grp.order.maximal-subgroup-exists]], the finitely generated case; [[grp.order.false-every-group-has-maximal-subgroup]]; [[grp.order.eg-maximal-subgroups-of-z]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Let $V$ be a finite elementary abelian $p$-group, written additively and regarded as a vector space over $\mathbb{F}_p$, and let $B \subseteq V$ be linearly independent. Here is a proof that $B$ lies in a basis of $V$, with one step left out. Supply it.
 
 1. $V$ has finitely many subsets, and $B$ is a linearly independent subset containing $B$. Choose a linearly independent subset $C \supseteq B$ with as many elements as possible.
@@ -289,7 +291,7 @@ The permutation $g^k$ sends each $j$ to the number in $\lbrace 1, \dots, 6 \rbra
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.04 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.04 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 4.** Let $G$ be a finite group and $p$ a prime. (a) Show that $G$ has a $p$-subgroup $P$ such that every element of $N_G(P)$ whose order is a power of $p$ lies in $P$, and $p$ does not divide $[N_G(P) : P]$. (b) Find every such $P$ when $G = S_4$ and $p = 3$.
 
 <details>
@@ -309,14 +311,14 @@ The permutation $g^k$ sends each $j$ to the number in $\lbrace 1, \dots, 6 \rbra
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.05 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.05 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 5.** *Claim:* in a finite group $G$, any two $p$-subgroups that are each contained in no larger $p$-subgroup have the same order. Here is a proof. Exactly one step does not follow from what comes before it. Which, and why?
 
 1. Let $P$ and $Q$ be $p$-subgroups of $G$, each contained in no larger $p$-subgroup.
 2. The $p$-subgroups of $G$ form a finite family, which contains $\lbrace e \rbrace$; let $R$ be a member of largest order.
 3. No $p$-subgroup strictly contains $R$, since it would have larger order.
 4. If $|P| < |R|$, then $P$ is not of the largest order, so some $p$-subgroup strictly contains $P$.
-5. That contradicts the choice of $P$, so $|P| = |R|$; in the same way $|Q| = |R|$, and $|P| = |Q|$.
+5. That contradicts the hypothesis on $P$ in step 1, so $|P| = |R|$; in the same way $|Q| = |R|$, and $|P| = |Q|$.
 
 <details>
 <summary>Solution</summary>
@@ -325,15 +327,15 @@ The permutation $g^k$ sends each $j$ to the number in $\lbrace 1, \dots, 6 \rbra
 
 **Answer.** Step 4. Its conclusion is in fact true for $p$-subgroups, but it does not follow from its premise: not having the largest order does not mean being strictly contained in a larger member. A member of largest order cannot be enlarged, but a member that cannot be enlarged need not be of largest order; the two are compared by different measures, and step 4 reverses the implication of step 3.
 
-The same five lines with "abelian subgroup" in place of "$p$-subgroup" would prove that all maximal abelian subgroups of a group have the same order. In $S_3$ that is false: $\langle (1\,2) \rangle$ and $A_3$ are both abelian and lie in no larger abelian subgroup (the only larger subgroup is $S_3$, which is not abelian), and their orders are $2$ and $3$. For $p$-subgroups the claim needs a real argument, such as Exercise 4 continued ([[grp.sylow.maximal-has-full-order]]) or the conjugacy of Sylow subgroups.
+The same five lines with "abelian subgroup" in place of "$p$-subgroup" would prove that all maximal abelian subgroups of a group have the same order. In $S_3$ that is false: $\langle (1\,2) \rangle$ and $A_3$ are both abelian and lie in no larger abelian subgroup (the only larger subgroup is $S_3$, which is not abelian), and their orders are $2$ and $3$. For $p$-subgroups the claim needs a real argument, such as Exercise 4 continued ([[grp.sylow.maximal-has-full-order]]) or the conjugacy of Sylow subgroups. Exercise 4 (a) chooses $P$ of largest order, but its argument uses only that no $p$-subgroup strictly contains $P$: the subgroups $P\langle x \rangle$ and the preimage that it builds both contain $P$. So its conclusions hold for every maximal $p$-subgroup, and that is the form needed here.
 
-**Techniques.** None from the registry. The solution tells a maximal member from a member of largest order and tests the argument's pattern on another property; [[tech.search-the-small-groups-first]] finds the test case.
+**Techniques.** [[tech.search-the-small-groups-first]], which finds the test case $S_3$. Beyond that, the solution tells a maximal member from a member of largest order and runs the argument's pattern on another property.
 
 **Where else.** [[grp.sylow.false-maximal-means-largest]], the same witness; [[grp.order.false-maximal-is-greatest]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** A group $G$ of order $p^k$, with $p$ prime, acts on a finite set $X$ whose number of elements is not divisible by $p$. Show that some point of $X$ is fixed by every element of $G$.
 
 <details>
@@ -349,7 +351,7 @@ By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) each orbit 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $A = \mathbb{Z}/8 \times \mathbb{Z}/2$. (a) List the subgroups $X$ with $A = \langle (1, 0) \rangle \times X$. (b) Let $v = (2, 1)$. List the cyclic subgroups of $A$ that contain $v$, and the subgroups $X$ with $A = \langle v \rangle \times X$.
 
 <details>
@@ -365,13 +367,13 @@ By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) each orbit 
 
 So an element that lies in no larger cyclic subgroup need not split off: the measure that the third worked instance needs is the *order* of the element, not maximality under inclusion among cyclic subgroups.
 
-**Techniques.** [[tech.split-off-an-element-of-maximal-order]] in (a); (b) is a direct check of the subgroups of order $4$.
+**Techniques.** None from the registry. Part (a) relies on the existence of a complement proved in the third worked instance and finds the complements by listing the elements of order $2$; (b) is a direct check of the subgroups of order $4$.
 
 **Where else.** [[grp.abelian.false-maximal-cyclic-subgroup-is-a-factor]]; [[grp.abelian.false-every-cyclic-subgroup-is-a-factor]]; [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.08 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.08 form=order-lines marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Let $p$ be a prime and $G \ne \lbrace e \rbrace$ a finite group whose order is a power of $p$. The lines below, in the right order, prove that $G$ has a normal subgroup of index $p$. Two lines do not belong. Put the others in order.
 
 - **A.** $G/N$ is a $p$-group other than the identity, so its centre is a normal subgroup other than the identity (the centre of a non-trivial finite $p$-group is not trivial). As $G/N$ has only two normal subgroups, its centre is all of $G/N$, and $G/N$ is abelian.
@@ -399,7 +401,7 @@ C assumes what is to be proved: that $G/N$ has the least order among non-trivial
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.09 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.09 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 9.** Find the smallest group that can be generated by one element and that also has a generating set of three elements no proper subset of which generates it.
 
 <details>
@@ -421,7 +423,7 @@ A group generated by one element is cyclic, so it is $\mathbb{Z}/n$ for some $n$
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** (a) Show that every finite group $G$ has an abelian subgroup $H$ with $C_G(H) = H$. (b) Find all such $H$ when $G = S_3$.
 
 <details>
@@ -441,7 +443,7 @@ The argument shows that every *maximal* abelian subgroup satisfies $C_G(H) = H$,
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $G$ be a finite group and $H$ a subgroup with $H \ne G$. Show that some element of $G$ lies in no conjugate $gHg^{-1}$ of $H$.
 
 <details>
@@ -457,7 +459,7 @@ The conjugates of $H$ correspond to the cosets of the normaliser $N_G(H)$, so th
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $G$ be a finite group in which, for every positive integer $n$, the equation $x^n = e$ has at most $n$ solutions. Show that $G$ is cyclic.
 
 <details>
@@ -477,7 +479,7 @@ by [[grp.foundations.totient-sum]]. So $\psi(d) = \varphi(d)$ for every $d$, in 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.13 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.13 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 13.** For a finite group $G$ let $m(G)$ be the largest order of an element and $\exp(G)$ the least common multiple of the element orders. (a) Compute both for $S_3$, $D_4$, $Q_8$, $A_4$, $D_6$ and $S_4$. (b) For abelian groups $m(G) = \exp(G)$. Find a larger class of groups for which this holds, and prove it. (c) Does the converse of your result hold?
 
 <details>
@@ -502,7 +504,7 @@ In $D_6$ the rotation $r$ has order $6$; the other rotations have orders $1$, $2
 
 **(c)** No. $D_6$ has $m(D_6) = \exp(D_6) = 6$, but it is not nilpotent: $r^2$, of order $3$, and $s$, of order $2$, do not commute, since $s r^2 s = r^{-2} = r^4 \ne r^2$, and in a nilpotent group they would.
 
-*What else a reader might find.* $m(G)$ always divides $\exp(G)$, since $\exp(G)$ is a common multiple of the orders, and the quotient can be large ($3$ for $S_4$). $D_6$ is the smallest group that is not nilpotent and has $m(G) = \exp(G)$: the groups of order at most $12$ that are not nilpotent are $S_3$, $D_5$, $A_4$, $D_6$ and $C_3 \rtimes C_4$ ([[grp.classification.order-up-to-15]]), and the other four have $m(G) < \exp(G)$ ($3 < 6$, $5 < 10$, $3 < 6$, $6 < 12$). The equality says exactly that some element has order $\exp(G)$, which is what [[grp.abelian.exponent]] gives for abelian groups.
+*What else a reader might find.* $m(G)$ always divides $\exp(G)$, since $\exp(G)$ is a common multiple of the orders, and the quotient can be large ($3$ for $S_4$). No group of order less than $12$ is a counterexample to the converse, so $D_6$ has the least possible order. A group whose order is a power of a prime is nilpotent, and below $12$ the only orders that are not prime powers (or $1$) are $6 = 2 \cdot 3$ and $10 = 2 \cdot 5$. A group $G$ of order $pq$, with $p \ne q$ primes, has elements of order $p$ and of order $q$ ([[grp.actions.cauchy]]), so $pq$ divides $\exp(G)$; if $m(G) = \exp(G)$, some element has order $pq = |G|$, and $G$ is cyclic, hence nilpotent. The other non-nilpotent groups in the table, and $D_5$ and $C_3 \rtimes C_4$ (the group of order $12$ in which an element of order $4$ inverts a normal subgroup of order $3$), have $m(G) < \exp(G)$: $3 < 6$, $3 < 6$, $4 < 12$, $5 < 10$ and $6 < 12$. The equality says exactly that some element has order $\exp(G)$, which is what [[grp.abelian.exponent]] gives for abelian groups.
 
 **Techniques.** [[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture.
 
@@ -510,7 +512,7 @@ In $D_6$ the rotation $r$ has order $6$; the other rotations have orders $1$, $2
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.14 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.14 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Let $G$ be a finite group and $N$ a normal subgroup. Call a subgroup $H$ a *supplement* of $N$ if $NH = G$. (a) Show that $N$ has a supplement $H$ that contains no other supplement of $N$, and that every such $H$ has the property that $H \cap N$ lies in every maximal subgroup of $H$. (b) Find all such $H$ when $G = S_4$ and $N = V$, and when $G = C_4$ and $N$ is its subgroup of order $2$.
 
 <details>
@@ -532,11 +534,11 @@ because $H \cap N \le N$. So $M$ is a supplement of $N$ strictly inside $H$, aga
 
 **Techniques.** [[tech.choose-an-extremal-object]]; [[tech.supplement-a-maximal-subgroup]] for the step $(H \cap N) M = H$.
 
-**Where else.** [[grp.nilpotent.frattini-supplement]]; [[tech.discard-non-generators]]; the fourth worked instance.
+**Where else.** [[grp.nilpotent.frattini-supplement]]; [[tech.discard-non-generators]]; the fifth worked instance.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.choose-an-extremal-object.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.** Let $G$ be a finite group and $S$ a generating set of $G$ no proper subset of which generates $G$. Show that $|G| \ge 2^{|S|}$, and that for every $k \ge 0$ some group of order $2^k$ has such a set with $k$ elements.
 
 <details>
@@ -550,7 +552,7 @@ For the second part take $C_2^k$ and its $k$ standard basis vectors (the empty s
 
 **Techniques.** [[tech.choose-an-extremal-object]]: the improvement step (drop $s_{i+1}$) makes every step of the chain strict.
 
-**Where else.** [[grp.order.chain-length-bound]]; the fifth worked instance, where the same improvement step gives the exact size for a $p$-group; [[grp.abelian.minimal-number-of-generators]].
+**Where else.** [[grp.order.chain-length-bound]]; the fourth worked instance, where the same improvement step gives the exact size for a $p$-group; [[grp.abelian.minimal-number-of-generators]].
 
 </details>
 
@@ -569,19 +571,35 @@ The move is [[tech.choose-an-extremal-object]] in the registry. Places where it 
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not been attacked: no second agent has re-derived its arguments or tried to break them, and no unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson has been written, scripted and attacked once (round 1, 5 December 2026). The attacker examined every unit, re-derived each argument and recomputed the concrete claims by brute force, and raised the thirteen objections listed below. All thirteen were checked by the writer, by computation where possible; the attacker was right on all thirteen, and each has been fixed. No objection is open, and no unit is disputed. Every unit is marked `attacked`. Nothing here has been read by a mathematician.
 
-**Script.** `checks/choose-an-extremal-object.py` is plain Python, needs no packages, runs in a few seconds and prints one line for each unit it checks. It builds each finite group as a set of permutations, as a product of cyclic groups written additively, or, for $Q_8$ and $C_3 \rtimes C_4$, from an explicit multiplication rule (the quaternion units, and pairs $(a, b)$ with $a$ modulo $3$, $b$ modulo $4$ and the generator of $C_4$ inverting $C_3$), for which it checks associativity, the identity and inverses, that the group is not abelian, and, for $C_3 \rtimes C_4$, that it has a normal subgroup of order $3$ and an element of order $4$. It finds subgroups, normal subgroups, maximal subgroups, centralisers, normalisers, Frattini subgroups and minimal generating sets by brute force. It does not assume the move: an object said to be extreme is compared with every member of its family, and a property said to follow is tested directly.
+**Script.** `checks/choose-an-extremal-object.py` is plain Python, needs no packages, runs in a few seconds and prints one line for each unit it checks. It builds each finite group as a set of permutations, as a product of cyclic groups written additively, or, for $Q_8$ and $C_3 \rtimes C_4$, from an explicit multiplication rule (the quaternion units, and pairs $(a, b)$ with $a$ modulo $3$, $b$ modulo $4$ and the generator of $C_4$ inverting $C_3$), for which it checks associativity, the identity and inverses, that the group is not abelian, and, for $C_3 \rtimes C_4$, that it has a normal subgroup of order $3$ and an element of order $4$. It also lists every group structure on a set of at most five elements, by filling Cayley tables row by row and testing associativity. It finds subgroups, normal subgroups, maximal subgroups, centralisers, normalisers, Frattini subgroups and minimal generating sets by brute force. It does not assume the move: an object said to be extreme is compared with every member of its family, and a property said to follow is tested directly.
 
 **Units marked `script`.** Every concrete claim in the unit is asserted.
 
-- The five worked instances. For the first, the proper subgroups of $C_8$ and of $Q_8$ and their maximal members; the script also tests the claim on every partial order on a set of at most four elements. For the second, the normal subgroups of $S_4$, $C_6$ and $A_5$, the minimal normal subgroups, that $V$ is elementary abelian, and that $A_5$ equals its derived subgroup. For the third, the subgroups of $\mathbb{Z}/4 \times \mathbb{Z}/2$ meeting $\langle (1,1) \rangle$ and $\langle (2,0) \rangle$ only in $0$, the maximal ones, and which are complements. For the fourth, the maximal subgroups of $D_4$, $\Phi(D_4) = \langle r^2 \rangle$, and $\langle s, rs \rangle = D_4$; the non-generator property is also tested for every subset of size at most two and every element of $\Phi$ in $D_4$, $Q_8$, $S_4$ and $C_{12}$. For the fifth, that every minimal generating set of $D_4$ has two elements, with the same test of the claim for $Q_8$, $C_8$, $C_4 \times C_2$ and $C_2^3$.
-- The first two false statements: the element orders of $S_3$, $A_4$, $S_4$, the product $(1\,2\,3)(1\,2) = (1\,3)$, and that $C_1, \dots, C_5$ and $V_4$ are abelian; the claims about $C_6$, $\Phi(C_6)$, and the minimal generating sets of $C_1, \dots, C_5$ and $V_4$. That these six are all the groups of order at most $5$ is cited from [[grp.classification.order-up-to-7]], not asserted.
-- Exercises 1, 4, 5, 7, 8, 9, 10, 13 and 14: every concrete answer and every concrete claim in their solutions. For Exercise 4, that the subgroups $P$ of $S_4$ with the two properties for $p = 3$ are exactly the four of order $3$, and the normaliser computation; the two properties are also tested for a $p$-subgroup of largest order in eight small groups and $p = 2, 3, 5$. For Exercise 1, all $k$ from $-12$ to $12$ (the answer depends only on $k$ modulo $6$). For Exercise 8, that $\lbrace e, s \rbrace$ is not normal in $D_4$. For Exercise 9, that no $\mathbb{Z}/n$ with $n < 30$ has a three-element generating set with no generating proper subset, and that $\lbrace 6, 10, 15 \rbrace$ is one in $\mathbb{Z}/30$. For Exercise 13, the table, that $D_4$ and $Q_8$ have elements of coprime orders commuting while $D_6$ does not, and the values of $m$ and $\exp$ for $D_5$ and $C_3 \rtimes C_4$; that the five listed groups are all the non-nilpotent groups of order at most $12$ is cited from [[grp.classification.order-up-to-15]], not asserted. For Exercise 14, all minimal supplements of $V$ in $S_4$ and of the subgroup of order $2$ in $C_4$, found by brute force, and the property of (a) for every normal subgroup of $S_3$, $S_4$, $D_4$, $Q_8$, $A_4$, $D_6$ and $C_{12}$.
-- Not units, but asserted as well: the concrete claims of the three opening problems (Problem 2 is also tested for every cyclic group of order at most $40$ and for $V_4$, $S_3$, $D_4$, $Q_8$ and $A_4$), and those of the comparisons under Near techniques (the endomorphism of $\mathbb{Z}/12$, the Sylow $2$-subgroups of $S_4$ and their intersections, the abelian normal subgroups of $D_4$ and their centralisers, the complement question in $Q_8$, the normal subgroups of odd order in $S_3$, $S_4$ and $V_4$).
+- The five worked instances. For the first, the proper subgroups of $C_8$ and of $Q_8$ and their maximal members; the script also tests the claim on every partial order on a set of at most four elements. For the second, the normal subgroups of $S_4$, $C_6$ and $A_5$, the minimal normal subgroups, that $V$ is elementary abelian, and that $A_5$ equals its derived subgroup. For the third, the subgroups of $\mathbb{Z}/4 \times \mathbb{Z}/2$ meeting $\langle (1,1) \rangle$ and $\langle (2,0) \rangle$ only in $0$, the maximal ones, and which are complements; the claim, and the step $|\bar u| = |u|$, are also tested for every element of largest order in six abelian $p$-groups. For the fourth, that every minimal generating set of $D_4$ has two elements, with the same test of the claim for $Q_8$, $C_8$, $C_4 \times C_2$ and $C_2^3$, and, in each of these five groups, that every subset $S$ with $\langle S \rangle \Phi(G) = G$ generates $G$. For the fifth, the maximal subgroups of $D_4$, $\Phi(D_4) = \langle r^2 \rangle$, and $\langle s, rs \rangle = D_4$; the non-generator property is also tested for every subset of size at most two and every element of $\Phi$ in $D_4$, $Q_8$, $S_4$ and $C_{12}$.
+- The first two false statements: the element orders of $S_3$, $A_4$, $S_4$, the product $(1\,2\,3)(1\,2) = (1\,3)$, the claims about $C_6$, $\Phi(C_6)$, and the minimal generating sets of $C_1, \dots, C_5$ and $V_4$. That every group of order at most $5$ is abelian, is cyclic or is $V_4$, and has minimal generating sets of only one size, is asserted over every group table of order at most $5$.
+- Exercises 1, 4, 5, 7, 8, 9, 10, 13 and 14: every concrete answer and every concrete claim in their solutions. For Exercise 1, all $k$ from $-12$ to $12$ (the answer depends only on $k$ modulo $6$), the images of the three sets under $g, \dots, g^5$, and the least positive members $2$, $3$, $6$. For Exercise 4, that the subgroups $P$ of $S_4$ with the two properties for $p = 3$ are exactly the four of order $3$, and the normaliser computation; the two properties are also tested for a $p$-subgroup of largest order in eight small groups and $p = 2, 3, 5$. For Exercise 8, that $\lbrace e, s \rbrace$ is not normal in $D_4$. For Exercise 9, that no $\mathbb{Z}/n$ with $n < 30$ has a three-element generating set with no generating proper subset, and that $\lbrace 6, 10, 15 \rbrace$ is one in $\mathbb{Z}/30$. For Exercise 13, the table, that $D_4$ and $Q_8$ have elements of coprime orders commuting while $S_3$, $A_4$, $D_6$, $S_4$, $D_5$ and $C_3 \rtimes C_4$ do not, the values of $m$ and $\exp$ for $D_5$ and $C_3 \rtimes C_4$, and that $6$ and $10$ are the only orders below $12$ other than $1$ that are not prime powers; the rest of the claim about orders below $12$ is the argument in the text, using that groups of prime-power order are nilpotent. For Exercise 14, all minimal supplements of $V$ in $S_4$ and of the subgroup of order $2$ in $C_4$, found by brute force, and the property of (a) for every normal subgroup of $S_3$, $S_4$, $D_4$, $Q_8$, $A_4$, $D_6$ and $C_{12}$.
+- Not units, but asserted as well: the concrete claims of the three opening problems (Problem 2 is also tested for every cyclic group of order at most $40$ and for $V_4$, $S_3$, $D_4$, $Q_8$ and $A_4$); the claims under "What it gives" (with $T = \lbrace e \rbrace$ three maximal $2$-subgroups of $S_4$, with $T = \langle (1\,2) \rangle$ exactly one, $P$; each holds two of the six transpositions); and those of the comparisons under Near techniques (the endomorphism of $\mathbb{Z}/12$; the Sylow $2$-subgroups of $S_4$, their pairwise intersections of order $4$, normal in both members of the pair, and the subgroup each pair generates, $S_4$; the decomposition of $\mathbb{Z}/8 \times \mathbb{Z}/4 \times \mathbb{Z}/2$ from $(1,1,1)$; the abelian normal subgroups of $D_4$ and their centralisers; the complement question in $Q_8$; the normal subgroups of odd order in $S_3$, $S_4$ and $V_4$).
 
 **Units not marked `script` for which the script checks instances only.** The third false statement: that $a/b$ lies in $\langle 1/b! \rangle$ for $1 \le b \le 8$ and $|a| \le 50$; the rest is an argument about an infinite group. Exercise 2 (a): every proper subgroup of each finite group above lies in a maximal subgroup. Exercise 11: for every proper subgroup of $S_4$, $A_4$ and $D_6$, the union of its conjugates misses an element. Exercise 15: the bound for every minimal generating set of each group above of order at most $16$, and the example $C_2^k$ for $k \le 4$.
 
-**Not checked by the script.** Exercises 3, 6 and 12 and parts (b) and (c) of Exercise 2, which are general arguments with no finite instance in the lesson. The general arguments of every unit are checked only through the instances above.
+**Not checked by the script.** Exercises 3, 6 and 12 and parts (b) and (c) of Exercise 2, which are general arguments with no finite instance in the lesson. The general arguments of every unit are checked only through the instances above and through the attack.
 
-**Exercises solved by the move.** Exercises 2 (in part (a)), 3, 4, 8, 10, 13, 14 and 15 make the registry's move (choose an extreme member of a family and show that a failure would give a better member): eight of fifteen. In Exercises 3 and 15 the extreme object is given (in the proof to be completed, or in the hypothesis), and in Exercise 8 one of the lines makes the choice, so there the reader makes only the improvement step; in Exercises 2, 4, 10, 13 and 14 the reader must see that a choice is wanted. Exercise 1 is [[tech.take-least-exponent-and-divide]] with the extremal choice already packaged, and Exercise 7 (a) is [[tech.split-off-an-element-of-maximal-order]]; Exercises 5, 6, 9, 11 and 12 need other ideas, and Exercises 5 and 12 are set so that the move looks available and is not.
+**Round 1 (attack of 5 December 2026): thirteen objections, all fixed.**
+
+1. *The move, "What it gives" (not a unit; also the Check record). Error.* The text cited "three $2$-subgroups of order $8$" as many extreme members of Problem 3's family, but with $T = \langle (1\,2) \rangle$ that family has exactly one extreme member. *Verified* by brute force: one of the three Sylow $2$-subgroups contains $(1\,2)$. *Fixed:* the text now says that $T = \lbrace e \rbrace$ gives three extreme members and $T = \langle (1\,2) \rangle$ gives one, and why; the script asserts both counts.
+2. *Near techniques, normalise-a-sylow-intersection (not a unit). Error.* The argument appealed to Problem 3, which assumes the normality of $V$ it was meant to prove. *Verified:* the appeal was circular. *Fixed:* $|D| = 4$ gives $D$ index $2$, hence normal, in both $P$ and $Q$, so $N_{S_4}(D) \ge \langle P, Q \rangle = S_4$ by Lagrange; the appeal to Problem 3 is gone. The script asserts each step for all three pairs.
+3. *Worked instances, introduction and tech.choose-an-extremal-object.eg-minimal-generating-sets-of-a-p-group. Error.* The order of increasing disguise failed between the fourth and fifth instances, and "nothing in it asks for a best object" was false. *Verified* against the lesson's own cue list. *Fixed:* the two instances are swapped (the minimal-generating-sets instance is now fourth, the non-generators instance fifth), the introduction is rewritten, the false sentence is replaced, and every reference by ordinal is updated. The minimal-generating-sets instance no longer relies on the later instance: its spanning step now argues directly through a maximal subgroup.
+4. *tech.choose-an-extremal-object.eg-complement-of-a-largest-cyclic. Gap.* Two claims of the improvement step had no reasons: that $\bar u$ keeps the largest order, and that $X\langle y \rangle$ still meets $\langle u \rangle$ trivially. *Fixed:* both reasons are now given. The script also tests the claim and the step $|\bar u| = |u|$ in six abelian $p$-groups.
+5. *tech.choose-an-extremal-object.eg-frattini-non-generators. Unclear.* "An extreme member that is too small is shown to contain everything" did not describe the argument. *Fixed:* the text now says the move only obtains $M$, with the improvement step of Problem 2, and the rest is a direct contradiction.
+6. *Near techniques, split-off-an-element-of-maximal-order (not a unit). Unclear.* The text claimed the two part "outside abelian groups" and gave $Q_8$, where both fail. *Fixed:* a problem ($\mathbb{Z}/8 \times \mathbb{Z}/4 \times \mathbb{Z}/2$) now shows what the induction adds to one extremal choice; Problem 3 and Exercise 10 are named as places where only the present move applies; $Q_8$ is kept as a case where both fail. The script asserts the new decomposition.
+7. *Near techniques, take-least-exponent-and-divide (not a unit). Gap.* The $\mathbb{Z}^2$ sentence ignored the case with no positive second coordinate and did not say how a basis results. *Fixed:* that case is handled, the second coordinates are shown to be the multiples of the least positive one, and $H = \langle h \rangle \oplus (H \cap (\mathbb{Z} \times \lbrace 0 \rbrace))$ is stated with its reason.
+8. *x.tech.choose-an-extremal-object.05. Unclear.* Step 5 said "the choice of $P$", but $P$ was given, not chosen, so a reader could rightly flag step 5 too. *Fixed:* step 5 now says "the hypothesis on $P$ in step 1", so step 4 is the only flawed step.
+9. *x.tech.choose-an-extremal-object.05. Nit.* (a) Exercise 4 (a) takes $P$ of largest order, so citing it for a merely maximal $P$ needed a remark; (b) "None from the registry" was followed by a registry id. *Fixed:* (a) a sentence now notes that the argument of Exercise 4 (a) uses only that no $p$-subgroup strictly contains $P$; (b) the solution is tagged [[tech.search-the-small-groups-first]], which it uses to find $S_3$.
+10. *x.tech.choose-an-extremal-object.01. Nit.* The tag [[tech.take-least-exponent-and-divide]] was weakly earned, since the solution checked all residues. *Fixed:* the solution now proves by division with remainder that $K_i$ is the multiples of its least positive member and finds that member by trying $k = 1, 2, \dots$; the script asserts each image used.
+11. *x.tech.choose-an-extremal-object.02. Nit.* The tag [[tech.test-against-infinite-groups]] in (c) was not a move the solution makes. *Fixed:* (b) and (c) are now tagged as using none from the registry, with what they do instead, and the test is credited to the exercise.
+12. *x.tech.choose-an-extremal-object.07. Nit.* The tag [[tech.split-off-an-element-of-maximal-order]] did not match a solution that finds complements by listing. *Fixed:* tagged "None from the registry", with a sentence on what (a) relies on and what it does.
+13. *tech.choose-an-extremal-object.false-largest-order-is-exponent, tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest and x.tech.choose-an-extremal-object.13. Nit.* Each carried `script` while resting on a cited classification. *Fixed:* the script now lists every group table of order at most $5$ and asserts that each is abelian, is cyclic or is $V_4$, and has minimal generating sets of one size, which covers both false statements. In Exercise 13 the cited list of non-nilpotent groups of order at most $12$ is replaced by a short argument (groups of order $pq$ with $m = \exp$ are cyclic) and asserted facts, so the unit's concrete claims are all asserted.
+
+**Exercises solved by the move.** Exercises 2 (in part (a)), 3, 4, 8, 10, 13, 14 and 15 make the registry's move (choose an extreme member of a family and show that a failure would give a better member): eight of fifteen. In Exercises 3 and 15 the extreme object is given (in the proof to be completed, or in the hypothesis), and in Exercise 8 one of the lines makes the choice, so there the reader makes only the improvement step; in Exercises 2, 4, 10, 13 and 14 the reader must see that a choice is wanted. Exercise 1 is [[tech.take-least-exponent-and-divide]], the special case with the measure and the improvement step fixed, and Exercise 7 (a) applies the existence result of the third worked instance and then lists; Exercises 5, 6, 9, 11 and 12 need other ideas, and Exercises 5 and 12 are set so that the move looks available and is not.

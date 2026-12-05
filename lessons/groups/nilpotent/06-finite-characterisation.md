@@ -101,7 +101,7 @@ connections:
   - from: grp.nilpotent.coprime-orders-commute
     rel: contrasts-with
     to: grp.foundations.false-coprime-orders-without-commuting
-    reason: In S_3 the elements (1 2) and (1 2 3), of coprime orders, neither commute nor have a product of order 6; in a finite nilpotent group both fail to happen, and the theorem says that failure of commuting is exactly what non-nilpotency allows.
+    reason: In S_3 the elements (1 2) and (1 2 3), of coprime orders, do not commute and their product has order 2, not 6; by the theorem, a finite group has such a pair exactly when it is not nilpotent.
   - from: grp.nilpotent.subgroups-split-over-primes
     rel: same-idea-as
     to: grp.products.aut-of-coprime-product
@@ -214,7 +214,7 @@ For one prime the condition says less: in $S_3$ the $2'$-elements form the subgr
 <!-- unit: kind=proof id=grp.nilpotent.direct-product-of-sylows.proof-normal-subgroups-of-coprime-order-commute of=grp.nilpotent.direct-product-of-sylows check=none -->
 **Proof that normal Sylow subgroups multiply directly.**
 
-*Idea.* Two normal subgroups that meet only in $e$ commute elementwise, so the multiplication map is a homomorphism. Adding one prime at a time, the partial products meet the next Sylow subgroup trivially, because the orders are coprime; so the map is injective, and a count makes it bijective.
+*Idea.* Two normal subgroups that meet only in $e$ commute elementwise, so the multiplication map is a homomorphism. Adding one prime at a time, the partial products meet the next Sylow subgroup only in $e$, because the orders are coprime; so the map is injective, and a count makes it bijective.
 
 *Part 1.* Let $i \ne j$, $x \in P_i$ and $y \in P_j$. The commutator $[x, y] = x^{-1}(y^{-1} x y)$ lies in $P_i$, because $P_i$ is normal and so $y^{-1} x y \in P_i$; and $[x, y] = (x^{-1} y^{-1} x) y$ lies in $P_j$, because $P_j$ is normal. The order of $P_i \cap P_j$ divides $|P_i|$, a power of $p_i$, and $|P_j|$, a power of $p_j$, by Lagrange's theorem ([[grp.cosets.lagrange]]); so $P_i \cap P_j = \lbrace e \rbrace$, hence $[x, y] = e$ and $xy = yx$. This is [[grp.products.normal-trivial-intersection-commute]].
 
@@ -913,11 +913,11 @@ No nilpotent group of order $24$ will do: by part 1 of [[grp.nilpotent.converse-
 
 **[[tech.compare-sizes-to-force-equality]]: prove an inclusion or an injection, and let the count finish.** Used in the proof of [[grp.nilpotent.direct-product-of-sylows]] (an injective map between sets of the same size), in Step 8 of Proof A ($Q_k$ has order $|G|$) and in Exercise 17 ($|I| \ge |G|_q$ and $|I| \le |G|_q$). Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]].
 
-**[[tech.recognise-a-product-from-inside]]: find normal subgroups meeting trivially that multiply to the group.** Used in the proof of [[grp.nilpotent.direct-product-of-sylows]] and in Exercises 3 and 12. Where else: [[grp.products.internal-direct-product]]; [[grp.abelian.primary-decomposition]].
+**[[tech.recognise-a-product-from-inside]]: find normal subgroups meeting only in $e$ that multiply to the group.** Used in the proof of [[grp.nilpotent.direct-product-of-sylows]] and in Exercises 3 and 12. Where else: [[grp.products.internal-direct-product]]; [[grp.abelian.primary-decomposition]].
 
 **[[tech.bezout-on-exponents]]: a component of coprime order is a power of the element.** Used in part 1 of the proof of [[grp.nilpotent.subgroups-split-over-primes]], on which parts 2 and 3 rest, and in Exercise 11. Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.products.crt]].
 
-**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements whose powers meet trivially is the least common multiple.** Used in Exercises 2 and 4 (and, through the order of a tuple, in Step 7 of Proof A). Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.permutations.order-from-cycle-type]].
+**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements whose powers meet only in $e$ is the least common multiple.** Used in Exercises 2 and 4 (and, through the order of a tuple, in Step 7 of Proof A). Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.permutations.order-from-cycle-type]].
 
 **[[tech.argue-one-prime-at-a-time]]: split a finite nilpotent group into its Sylow subgroups, work in each, reassemble.** Used in the proof of [[grp.nilpotent.converse-of-lagrange]] and in Exercises 8, 14, 15 and 18. Where else: [[grp.abelian.primary-decomposition]]; [[grp.abelian.converse-of-lagrange]].
 

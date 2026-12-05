@@ -32,6 +32,7 @@ Lessons 05 to 14 are planned and are written in the second run; this list is upd
 | 03 p-groups-nilpotent | 16 | 24 (two rounds) | 0 | none |
 | 04 commutator-calculus | 18 | not yet attacked | | |
 | 05 normaliser-condition | 17 | 22 (two rounds) | 0 | none |
+| 06 finite-characterisation | 19 | not yet attacked | | |
 
 ## Decisions
 

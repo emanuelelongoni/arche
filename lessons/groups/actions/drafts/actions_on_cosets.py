@@ -587,6 +587,15 @@ for p in (2, 3, 5):
 assert 7 // 3 + 1 == 3
 done("x.grp.actions.actions-on-cosets.11")
 
+# 12 (c): S_4 = C_4 S_3, and S_3 acts regularly on the six cosets of C_4
+C4 = S4.sub([cyc(4, [1, 2, 3, 4])])
+assert len(S4.product_set(C4, K3)) == 24 == len(S4.product_set(K3, C4))
+Y12 = S4.coset_gset(C4)
+S3in4 = Group(K3, pmul)
+assert len(Y12[0]) == 6 and len(orbits(S3in4, Y12)) == 1
+assert all(len(stab(S3in4, Y12, C)) == 1 for C in Y12[0])
+done("x.grp.actions.actions-on-cosets.12")
+
 # 13: fibres of an equivariant map G/H -> G/K, on S_4 and D_4
 for G in (S4, D4):
     subs = list(G.subgroups())

@@ -130,8 +130,96 @@ techniques:
   - grp.order.basis-exists.proof-well-order-and-keep-what-is-new
   near:
   - tech.take-a-maximal-object-by-zorn
+- id: tech.fixed-point-of-an-inflationary-map
+  name: Fixed point of an inflationary map
+  move: Make a map that improves every object that can be improved and never makes one worse, then take a fixed point; a fixed point is an object that cannot be improved.
+  instances:
+  - grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
+  - x.grp.order.zorn-equivalents.17
+  - x.grp.order.zorn-equivalents.19
+  near: []
+- id: tech.partial-objects-ordered-by-extension
+  name: Order partial objects by extension
+  move: Order the partial versions of the object sought (partial functions, well-ordered subsets, partial choice functions) by extension, and take a maximal one; maximality forces it to be total.
+  instances:
+  - grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets
+  - grp.order.zorn-equivalents.proof-round-of-implications
+  - x.grp.order.zorn-equivalents.11
+  - x.grp.order.zorn-equivalents.15
+  near: []
+- id: tech.finite-character
+  name: Check finite character
+  move: Show that membership in a family is decided by finite subsets, so that the union of any chain of members is a member.
+  instances:
+  - grp.order.tukey-finite-character.proof-finite-subsets-sit-in-one-member
+  - grp.order.zorn-equivalents.proof-round-of-implications
+  - x.grp.order.zorn-equivalents.12
+  - x.grp.order.zorn-equivalents.13
+  near: []
+- id: tech.replace-a-choice-by-a-rule
+  name: Replace a choice by a rule
+  move: Where a proof seems to choose, define the choice instead from a well-ordering, an identity element or an order already at hand, so that no axiom of choice is needed.
+  instances:
+  - grp.order.eg-choice-by-a-rule
+  - grp.order.eg-least-residues
+  - x.grp.order.zorn-equivalents.04
+  - x.grp.order.zorn-equivalents.05
+  - x.grp.order.zorn-equivalents.15
+  near: []
+- id: tech.induct-along-a-well-ordering
+  name: Induct along a well-ordering
+  move: Take the least counterexample in a well-ordering, or define an object by recursion along it, each step using only what was built before.
+  instances:
+  - x.grp.order.zorn-equivalents.06
+  - grp.order.bourbaki-witt.proof-iterate-through-the-ordinals
+  - grp.order.zorn.proof-transfinite-climb
+  near: []
+- id: tech.test-against-the-bound
+  name: Test against the bound
+  move: To show a join lies below something, show that each joined element does; to show something lies below a meet, show that it lies below each term.
+  instances:
+  - grp.order.lattice-inequalities.proof-test-against-the-bound
+  - grp.order.finite-lattice-is-complete.proof-induct-on-the-number-of-elements-joined
+  - x.grp.order.lattice.10
+  near:
+  - tech.define-the-smallest-such-object
+- id: tech.least-fixed-point
+  name: Produce the object as a least fixed point
+  move: Recast the object sought as a fixed point of an order-preserving map on a complete lattice, and let the fixed-point theorem produce the least one.
+  instances:
+  - grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points
+  - x.grp.order.lattice.13
+  near:
+  - tech.fixed-point-of-an-inflationary-map
+- id: tech.apply-a-galois-map-three-times
+  name: Apply a Galois map three times
+  move: From x <= g(f(x)), apply the order-reversing map f and compare with the same inequality on the other side, to get fgf = f and gfg = g.
+  instances:
+  - grp.order.galois-closure.proof-apply-the-maps-three-times
+  - x.grp.order.closure-operator.05
+  - x.grp.order.closure-operator.10
+  - x.grp.order.closure-operator.13
+  near: []
+- id: tech.compare-the-upper-bounds
+  name: Compare the upper bounds
+  move: Show that a lower adjoint preserves a join by proving that f of the join and the set of values f(s) have the same upper bounds.
+  instances:
+  - grp.order.galois-closure.proof-compare-the-upper-bounds
+  - x.grp.order.closure-operator.14
+  - grp.order.eg-adjoint-pairs-of-subgroups
+  near:
+  - tech.test-against-the-bound
 cross_cluster_proofs: []
 cross_links:
+- from: x.grp.order.subgroup-lattice.17
+  to: grp.zoo.s4-subgroups
+  note: The solution derives the 30 subgroups of S_4 in 11 conjugacy classes by counting elements by order; the zoo may cite it.
+- from: x.grp.order.subgroup-lattice.18
+  to: grp.zoo.dn-subgroups
+  note: The solution derives the subgroups, normal subgroups and conjugacy classes of subgroups of D_n from the divisors of n (d(n) + sigma(n) subgroups); also relevant to grp.zoo.dn-normal-subgroups.
+- from: x.grp.order.subgroup-lattice.12
+  to: grp.pgroups.counting-subgroups
+  note: The solution proves that a p-group has as many subgroups as normal subgroups modulo p, by fixed points of the conjugation action.
 - from: x.grp.order.zorn.12
   to: grp.abelian.divisible-group
   note: The exercise proves that a divisible subgroup of an abelian group is a direct summand, using a subgroup maximal with respect to meeting it trivially (planned here by the blueprint); the abelian cluster may cite it.
@@ -152,3 +240,4 @@ notes:
 - 'tech.inverse-is-a-power has two instances so far (one of them in grp.foundations); it is proposed in case other clusters supply a third.'
 - 'grp.order.false-left-inverse-unique also uses the move proposed as tech.injective-iff-surjective-on-finite-sets (to be folded into tech.compare-sizes-to-force-equality).'
 - 'The blueprint''s explore theme for order-isomorphism (n pairwise incomparable subgroups between bottom and top) omitted n = 0 (C_p) and the non-cyclic groups of order pq; the lesson states the corrected answer, n in {0, 1, 2} or n = p + 1.'
+- 'The blueprint technique tech.join-as-meet-of-upper-bounds is proposed to be folded into tech.define-the-smallest-such-object, which lesson 09 uses in its place.'

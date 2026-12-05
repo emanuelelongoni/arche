@@ -202,7 +202,7 @@ done("grp.free.reduced-words-form-a-group: Steps 1 and 3, associativity, inverse
 
 # --- grp.free.eg-computing-in-f2 ---------------------------------------------------
 u, v = W("a b A"), W("a B a^2")
-assert mul(u, v) == W("a^3")
+assert mul(u, v) == W("a^3") and len(mul(u, v)) == 3 and len(u) == 3 and len(v) == 4
 assert u + v != red(u + v) and len(u) + len(v) - 2 * 2 == 3
 assert mul(v, u) == W("a B a^3 b A") == v + u and len(mul(v, u)) == 7
 assert inv(u) == W("a B A") and inv(v) == W("a^-2 b A")
@@ -283,7 +283,17 @@ for f in (f1, f2):
         assert f(m + m2, (c + c2) % 2) == (f(m, c) + f(m2, c2)) % 2
     assert f(1, 0) == 0
 assert f1(0, 1) != f2(0, 1)
+# (0, 1) has order 2 in Z x C2: it is not (0, 0), and (0, 1) + (0, 1) = (0, 0)
+assert (0, 1) != (0, 0) and (0 + 0, (1 + 1) % 2) == (0, 0)
 done("grp.free.false-free-on-image-of-a-non-injective-map")
+
+# (m, c) -> h^m is a homomorphism Z x C2 -> H sending (1, 0) to h, for H = S3 and every h (instances)
+for h in S3:
+    hp = lambda m: h ** m
+    assert hp(1) == h
+    for (m, c), (m2, c2) in product(product(range(-4, 5), C2), repeat=2):
+        assert hp(m + m2) == after(hp(m), hp(m2))
+done("grp.free.false-free-on-image-of-a-non-injective-map: every map extends", partial=True)
 
 for n in range(-6, 7):
     assert (power(W("a"), n) == ()) == (n == 0)
@@ -328,6 +338,9 @@ addv = lambda x, y: ((x[0] + y[0]) % 2, (x[1] + y[1]) % 2)
 assert count([0, 1], 3, add2, 0) == (8, 7)
 assert count([0, 1, 2], 2, add3, 0) == (9, 8)
 assert count(V4, 2, addv, (0, 0)) == (16, 6)
+nonid = [g for g in V4 if g != (0, 0)]
+assert len(nonid) == 3 and all(addv(g, g) == (0, 0) for g in nonid)
+assert all({p, q, addv(p, q)} == set(nonid) for p in nonid for q in nonid if p != q)
 assert count(S3, 3, after, E3) == (216, 168)
 done("x.grp.free.free-group.03")
 
@@ -358,6 +371,10 @@ for n in range(1, 8):
 assert dmul(dinv(g), h) == (t23, 0)
 assert dmul(h, dinv(g)) == (t13, 0)
 assert len(generated([t23, t13], after, E3)) == 6
+transpositions = [g for g in S3 if g.order() == 2]
+proper = {frozenset(generated([g], after, E3)) for g in S3}       # S3 is not cyclic: these are
+assert all(len(H) < 6 for H in proper) and len(proper) == 5     # the five proper subgroups
+assert all(sum(1 for t in transpositions if t in H) <= 1 for H in proper)
 assert dmul(dinv((a12, 0)), g) == (E3, 1)
 g2 = dmul(g, g)
 assert g2 == (E3, 2)
@@ -397,7 +414,10 @@ done("x.grp.free.free-group.12")
 img = {"s": W("a"), "t": W("b a B")}
 for w in st[1:]:
     assert substitute(w, img) != ()
-assert substitute(W("s t P"), {"s": W("a"), "t": W("b"), "p": W("a b")}) == ()
+img_b = {"s": W("a^2"), "t": W("b"), "p": W("a b^2")}
+assert is_reduced(W("S p T T p T T")) and substitute(W("p T T"), img_b) == W("a")
+assert substitute(W("S p T T p T T"), img_b) == ()
+assert mul(W("a b^2"), inv(W("b^2"))) == W("a")
 assert mul(W("a b A"), W("a b A")) == W("a b^2 A")
 assert substitute(W("p p Q"), {"p": W("a b A"), "q": W("a b^2 A")}) == ()
 done("x.grp.free.free-group.15", partial=True)

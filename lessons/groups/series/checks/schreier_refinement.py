@@ -242,6 +242,7 @@ D4 = perm_group([r, s], 4, "D4")
 mul4 = D4.mul
 r2, r3 = mul4(r, r), mul4(r, mul4(r, r))
 rs, r2s, r3s = mul4(r, s), mul4(r2, s), mul4(r3, s)
+# grp.series.eg-grid-in-d4, x.grp.series.schreier-refinement.03: the products, composing right to left
 assert rs == cyc(4, (1, 2), (3, 4)) and r2 == cyc(4, (1, 3), (2, 4)) and r2s == cyc(4, (1, 3)) and r3s == cyc(4, (1, 4), (2, 3))
 R = D4.gen([r])
 R2 = D4.gen([r2])
@@ -281,6 +282,11 @@ assert H == [D4.all, D4.all, D4.all, R, R2, D4.one, D4.one]
 assert K == [D4.all, D4.all, Ls, Ls, S_, D4.one, D4.one]
 assert hf == ["1", "1", "C2", "C2", "C2", "1"] and kf == ["1", "C2", "1", "C2", "C2", "1"]
 assert not D4.is_normal(S_, D4.all) and D4.is_normal(S_, Ls)
+# subnormality: <r> has index 2 in D4, and each term of K has index 2 in the one before;
+# 1 has index 4 in <r>, and is normal there as in every group
+assert len(D4.all) == 2 * len(R) and D4.is_normal(R, D4.all) and len(R) == 4 * len(D4.one) and D4.is_normal(D4.one, R)
+assert len(D4.all) == 2 * len(Ls) == 4 * len(S_) == 8 * len(D4.one)
+assert D4.is_normal(Ls, D4.all) and D4.is_normal(D4.one, S_)
 assert R2 == frozenset([D4.e, r2]) and Ls == frozenset([D4.e, r2, s, r2s])
 # cell (0, 2): D4/<r> and <s>/1 are perspective directly
 assert S_ <= D4.all and D4.prod(R, S_) == D4.all and (R & S_) == D4.one
@@ -403,6 +409,17 @@ assert all(len(G.elements) == 12 for G in twelve)
 assert len({invariant(G) for G in twelve}) == 5
 for G in twelve:
     assert (len({len(c) for c in maximal_chains(G)}) > 1) == (G is A4g), G.name
+
+
+def index_multisets(G):
+    return {tuple(sorted(len(c[t]) // len(c[t + 1]) for t in range(len(c) - 1))) for c in maximal_chains(G)}
+
+
+# the first clause too: in every group of order at most 12 other than A4, all unrefinable
+# chains have one multiset of indices; A4 has two ({3, 4} and {2, 2, 3})
+for G in small + twelve:
+    assert (len(index_multisets(G)) > 1) == (G is A4g), G.name
+assert index_multisets(A4g) == {(3, 4), (2, 2, 3)}
 done("grp.series.false-maximal-chains-of-subgroups-have-equal-length")
 
 # --- grp.series.false-equivalent-refinements-match-in-order ---------------------------
@@ -550,6 +567,15 @@ for N in (8, 16, 27, 32):
             Hs, Ks, hf_, _ = grid(G, S1, S2)
             assert len(reduce(Hs)) < len(Hs)
             assert sum(f != "1" for f in hf_) <= min(len(S1) + len(S2) - 3, omega(N))
+            # (c): the terms of H* are the distinct terms of H and K; non-trivial factors = their number - 1
+            assert set(Hs) == set(S1) | set(S2)
+            assert sum(f != "1" for f in hf_) == len(set(S1) | set(S2)) - 1
+# (c): m = n = k = 3 makes m + n - 1 = 5 exceed k; m = n = 2, k = 5 makes mn = 4 not exceed k
+G27 = zmod(27)
+S27 = [c for c in series_without_repetition(G27) if len(c) == 4]
+assert len(S27) == 1 and 3 + 3 - 1 > omega(27) == 3
+S32 = [c for c in series_without_repetition(zmod(32)) if len(c) == 3]
+assert S32 and 2 * 2 <= omega(32) == 5 and 2 * 2 > 2 + 2 - 1
 done("x.grp.series.schreier-refinement.12")
 
 # --- x.grp.series.schreier-refinement.13 (A5) -----------------------------------------

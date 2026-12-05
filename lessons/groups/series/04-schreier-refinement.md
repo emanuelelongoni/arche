@@ -15,7 +15,25 @@ assumes:
   - id: grp.series.composition-iff-unrefinable
     reason: The proof of the theorem on refining to a composition series uses that a composition series has no proper subnormal refinement, so that refining it only repeats terms.
   - id: grp.series.splicing-series
-    reason: The proof that G/N inherits a composition series reads a series of G/N off a series of G that has N as a term (part 2 of the splicing theorem).
+    reason: The proof that G/N inherits a composition series reads a series of G/N off a series of G that has N as a term (parts 1 and 2 of the splicing theorem), and Proof B of the theorem on refining to a composition series splices a composition series of G/N with one of N into a composition series of G (part 1).
+  - id: x.grp.series.composition-series.13
+    reason: Proof B of the theorem on refining to a composition series takes from part (b) that, for any group G with a composition series of length n and any N normal in G, the groups N and G/N have composition series with lengths adding up to n; that solution does not use the refinement theorem.
+  - id: x.grp.series.series-and-refinements.12
+    reason: Proof B of the refinement theorem takes the first step of each segment, the subgroup H_(i+1)(H_i ∩ N) and the isomorphism of its quotient with H_iN / H_(i+1)N, from parts (a) and (c) of that exercise.
+  - id: grp.series.order-from-factors
+    reason: The false statement on repeated terms and Exercise 12(c) bound the number of non-trivial factors of a series of a finite group by the number of prime factors of its order, because the orders of the factors multiply to the order of the group.
+  - id: grp.permutations.a4-no-subgroup-of-order-6
+    reason: The false statement on unrefinable chains, Exercise 13 and Exercise 16 use that A_4 has no subgroup of order 6, to show that C_3 is maximal in A_4 and that C_3 and C_2 generate A_4.
+  - id: grp.permutations.a5-simple
+    reason: Exercise 13 uses the simplicity of A_5 to show that D_5 is a maximal subgroup of A_5.
+  - id: grp.classification.order-up-to-15
+    reason: The minimality of A_4 in the false statement on unrefinable chains rests on the list of all groups of order at most 12 up to isomorphism, which the script then searches.
+  - id: grp.cosets.lagrange
+    reason: The false statement on unrefinable chains and Exercise 16 bound the orders of intermediate subgroups of A_4 by Lagrange's theorem, and Exercise 13 those of intermediate subgroups of A_5 (they divide 60).
+  - id: grp.actions.coset-action
+    reason: Exercise 13 lets A_5 act on the three left cosets of a subgroup T of order 20, a homomorphism A_5 -> S_3 whose kernel, the core of T, lies in T (part 5).
+  - id: x.grp.series.series-and-refinements.16
+    reason: Exercise 14 takes from part (a) its assumption, that refining a series with cyclic factors keeps the factors cyclic and the number of infinite factors; the example in Z points to that exercise.
   - id: grp.homs.butterfly
     reason: The proof of the grid theorem is one application of the butterfly lemma in each cell.
   - id: grp.homs.first-isomorphism
@@ -27,9 +45,9 @@ assumes:
   - id: grp.cosets.product-is-subgroup
     reason: Each term H_(i+1)(H_i ∩ K_j) of the grid is a subgroup because its two factors permute; the same holds for the products in the second proof.
   - id: grp.cosets.index-two-normal
-    reason: The example in D_4 and Exercise 3 check that their series are subnormal because each term has index 2 in the one before.
+    reason: The example in D_4 checks that its series are subnormal because <r> and each later term of the second series have index 2 in the term before; Exercise 3 checks that every term of its two series has index 2 in the one before.
   - id: grp.foundations.subgroups-of-cyclic
-    reason: The opening pair and Exercises 1 and 12 compute sums and intersections of subgroups of cyclic groups through divisors.
+    reason: The opening pair and Exercises 1 and 12 compute sums and intersections of subgroups of cyclic groups through divisors; the example in Z uses that every subgroup of the cyclic group Z is cyclic, so of the form aZ.
   - id: grp.order.modular-lattice
     reason: The second proof of the theorem on normal series works in the modular lattice of normal subgroups.
   - id: grp.zoo.d4
@@ -63,7 +81,7 @@ connections:
   - from: grp.series.composition-series-through-a-normal-subgroup
     rel: specialises
     to: grp.series.refine-to-composition-series
-    reason: The lesson on composition series proves part 1 for finite groups, where the length bound log_2 |G| replaces the refinement theorem.
+    reason: The lesson on composition series proves, for finite groups, that a series without repetition refines to a composition series, the second half of part 1, with the length bound log_2 |G| in place of the refinement theorem; it does not give the bound k <= n.
   - from: grp.series.jordan-holder
     rel: uses
     to: grp.series.schreier-refinement
@@ -78,18 +96,18 @@ connections:
     reason: In a modular lattice all maximal chains have the same length; the subgroup lattice of A_4 has maximal chains of lengths 2 and 3, so it is not modular (Exercise 16 finds the failing triple).
 checks:
   scripts: [checks/schreier_refinement.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 26, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 17 changed units and units with a gap, the opening paragraph, Connections and the assumes list"}
 ---
 
 # The Schreier refinement theorem
 
-Throughout, $G$ is a group with identity $e$, written $1$ when it is the trivial subgroup. A series of $G$ is written downwards, $G = G_0 \ge G_1 \ge \cdots \ge G_n = 1$; its *length* is $n$, repeated terms counted; it is *subnormal* if $G_{i+1} \trianglelefteq G_i$ for each $i$, and its factors are the $n$ groups $G_i / G_{i+1}$, a repeated term giving a trivial factor ([[grp.series.subnormal-subgroup]]). A *refinement* keeps every term in its place and inserts further terms, possibly copies of terms already there; it is *proper* if some new term is not already a term. Two subnormal series are *equivalent* if they have the same length $n$, repeated terms counted, and their factors can be matched by a bijection of $\lbrace 0, \dots, n-1 \rbrace$ into isomorphic pairs ([[grp.series.refinement]]). So equivalence counts trivial factors: a series with a repeated term is not equivalent to the same series with the repetition deleted.
+Throughout, $G$ is a group with identity $e$, written $1$ when it is the trivial subgroup. A series of $G$ is written downwards, $G = G_0 \ge G_1 \ge \cdots \ge G_n = 1$; its *length* is $n$, repeated terms counted; it is *subnormal* if $G_{i+1} \trianglelefteq G_i$ for each $i$, and its factors are the $n$ groups $G_i / G_{i+1}$, a repeated term giving a trivial factor ([[grp.series.subnormal-subgroup]]). A series $G = G'_0 \ge \cdots \ge G'_{n'} = 1$ is a *refinement* of $G = G_0 \ge \cdots \ge G_n = 1$ if there are positions $0 = j_0 < j_1 < \cdots < j_n = n'$ with $G'_{j_i} = G_i$ for every $i$: every term keeps its place, the first and last terms stay at the ends, and further terms, possibly copies of terms already there, are inserted between them. It is *proper* if some term of it is not a term of the series refined. Two subnormal series are *equivalent* if they have the same length $n$, repeated terms counted, and their factors can be matched by a bijection of $\lbrace 0, \dots, n-1 \rbrace$ into isomorphic pairs ([[grp.series.refinement]]). So equivalence counts trivial factors: a series with a repeated term is not equivalent to the same series with the repetition deleted.
 
 Where a group is written additively (the cyclic groups $\mathbb{Z}/N$ and $\mathbb{Z}$), the product $AB$ of two subgroups is their sum $A + B$, and $\langle d \rangle$ is the subgroup of multiples of $d$.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-z12-and-s4 check=script -->
+<!-- unit: kind=pair id=grp.series.pair-z12-and-s4 check=attacked,script -->
 **Two pairs of series, each refined against the other.**
 
 *Case 1: two series of $\mathbb{Z}/12$.* Take
@@ -125,7 +143,7 @@ So deleting the repeated terms removes the same number of trivial factors from e
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.series.perspective-factors check=none -->
+<!-- unit: kind=definition id=grp.series.perspective-factors check=attacked -->
 **Definition (perspective and projective quotients).** In this lesson a *quotient of subgroups* of $G$ is a pair of subgroups $B \trianglelefteq A \le G$, written $A/B$. Two quotients of subgroups $A/B$ and $C/D$ are *perspective* if one of the following holds:
 
 1. $C \le A$, $A = BC$ and $D = B \cap C$;
@@ -137,14 +155,14 @@ They are *projective* if there is a finite sequence $A/B = A_0/B_0,\ A_1/B_1,\ \
 
 In the lattice of subgroups, the four subgroups $D = B \cap C \le C$ and $B \le A = BC$ are the corners of a parallelogram whose two opposite sides are the quotients $C/D$ and $A/B$.
 
-<!-- unit: kind=theorem id=grp.series.butterfly-grid check=none -->
+<!-- unit: kind=theorem id=grp.series.butterfly-grid check=attacked -->
 **Theorem (the refinement grid).** Let
 
 $$\mathcal{H}:\ G = H_0 \ge H_1 \ge \cdots \ge H_m = 1, \qquad \mathcal{K}:\ G = K_0 \ge K_1 \ge \cdots \ge K_n = 1$$
 
-be subnormal series of $G$ with $m \ge 1$ and $n \ge 1$. For $0 \le i \le m-1$ and $0 \le j \le n$, and for $0 \le j \le n-1$ and $0 \le i \le m$, put
+be subnormal series of $G$ with $m \ge 1$ and $n \ge 1$. Put
 
-$$H_{i,j} = H_{i+1}\,(H_i \cap K_j), \qquad K_{j,i} = K_{j+1}\,(K_j \cap H_i) .$$
+$$H_{i,j} = H_{i+1}\,(H_i \cap K_j) \quad (0 \le i \le m-1,\ 0 \le j \le n), \qquad K_{j,i} = K_{j+1}\,(K_j \cap H_i) \quad (0 \le j \le n-1,\ 0 \le i \le m) .$$
 
 1. Each $H_{i,j}$ is a subgroup with $H_{i+1} \le H_{i,j} \le H_i$. Moreover $H_{i,0} = H_i$, $H_{i,n} = H_{i+1}$, and for $j < n$ we have $H_{i,j+1} \le H_{i,j}$ and $H_{i,j+1} \trianglelefteq H_{i,j}$. The same holds for the $K_{j,i}$ with the letters exchanged: $K_{j,0} = K_j$, $K_{j,m} = K_{j+1}$, and $K_{j,i+1} \trianglelefteq K_{j,i}$.
 2. Consequently
@@ -160,22 +178,22 @@ Then $Y_{i,j} \trianglelefteq X_{i,j}$, and the $(i,j)$ factor of $\mathcal{H}^\
 
 $$\frac{H_{i,j}}{H_{i,j+1}} \ \cong\ \frac{X_{i,j}}{Y_{i,j}} \ \cong\ \frac{K_{j,i}}{K_{j,i+1}} .$$
 
-Nothing else is claimed about normality. A term $H_{i,j}$ need not be normal in $H_i$, let alone in $G$: if $\mathcal{H}$ is the series $G \ge 1$ of length $1$, then $H_{0,j} = 1 \cdot (G \cap K_j) = K_j$, and a term of a subnormal series need not be normal in $G$; in $D_4 > \langle r^2, s \rangle > \langle s \rangle > 1$ the term $\langle s \rangle$ is not.
+Nothing else is claimed about normality. A term $H_{i,j}$ need not be normal in $H_i$, let alone in $G$: if $\mathcal{H}$ is the series $G \ge 1$ of length $1$, then $H_{0,j} = 1 \cdot (G \cap K_j) = K_j$, and a term of a subnormal series need not be normal in $G$; in $D_4 > \langle r^2, s \rangle > \langle s \rangle > 1$, with $r$ and $s$ as in [[grp.series.eg-grid-in-d4]], the term $\langle s \rangle$ is not.
 
-<!-- unit: kind=theorem id=grp.series.schreier-refinement check=none -->
+<!-- unit: kind=theorem id=grp.series.schreier-refinement check=attacked -->
 **Theorem (Schreier's refinement theorem).** Let $G$ be a group.
 
 1. Any two subnormal series of $G$, each of length at least $1$, have refinements that are subnormal series and are equivalent to each other.
 2. If neither of the two given series has a repeated term, the two refinements can be chosen without repeated terms.
 
-*On the hypothesis of length at least $1$.* Every series of a non-trivial group has length at least $1$, because its first term $G$ differs from its last term $1$. The hypothesis matters only for the trivial group: its series of length $0$, the single term $1$, has no refinement other than itself, because the definition asks for indices $0 = j_0 = n'$ when the series refined has length $0$. So it has no refinement equivalent to any refinement of the series $1 \ge 1$ of length $1$, every one of which has length at least $1$.
+*On the hypothesis of length at least $1$.* Every series of a non-trivial group has length at least $1$, because its first term $G$ differs from its last term $1$. The hypothesis matters only for the trivial group: its series of length $0$, the single term $1$, has no refinement other than itself, because the definition of a refinement, with $n = 0$, asks for positions $0 = j_0 = n'$, so the refinement has length $0$ as well. So it has no refinement equivalent to any refinement of the series $1 \ge 1$ of length $1$, every one of which has length at least $1$.
 
 *On repeated terms.* The refinements of part 1 usually have repeated terms, even when the given series have none ([[grp.series.false-grid-refinements-have-no-repetitions]]). Since equivalence counts trivial factors, part 2 is not a formality: it says the trivial factors can be removed from both refinements at once.
 
-<!-- unit: kind=theorem id=grp.series.refinement-of-normal-series check=none -->
+<!-- unit: kind=theorem id=grp.series.refinement-of-normal-series check=attacked -->
 **Theorem (two normal series).** Let $\mathcal{H}$ and $\mathcal{K}$ be normal series of $G$, each of length at least $1$. Then every term $H_{i,j}$ and $K_{j,i}$ of their refinement grid is normal in $G$. So two normal series of $G$ have equivalent refinements that are again normal series; each factor of one refinement is projective to the factor of the other matched with it; and if the given series have no repeated terms, the refinements can be chosen normal and without repeated terms.
 
-<!-- unit: kind=theorem id=grp.series.refine-to-composition-series check=none -->
+<!-- unit: kind=theorem id=grp.series.refine-to-composition-series check=attacked -->
 **Theorem (refining to a composition series).** Let $G$ be a group, finite or not, with a composition series of length $n$.
 
 1. Every subnormal series of $G$ without repeated terms has length at most $n$, and has a refinement that is a composition series.
@@ -185,7 +203,7 @@ The hypothesis "without repeated terms" in part 1 is needed for the bound: $C_2 
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.series.butterfly-grid.proof-apply-the-butterfly-lemma-in-each-cell of=grp.series.butterfly-grid check=none -->
+<!-- unit: kind=proof id=grp.series.butterfly-grid.proof-apply-the-butterfly-lemma-in-each-cell of=grp.series.butterfly-grid check=attacked -->
 **Proof of the grid theorem: the butterfly lemma in each cell.**
 
 *Idea.* Fix a cell $(i, j)$. The four subgroups $H_{i+1} \trianglelefteq H_i$ and $K_{j+1} \trianglelefteq K_j$ are exactly the data of the butterfly lemma, and the two wings of the butterfly are the $(i,j)$ factor of $\mathcal{H}^\ast$ and the $(j,i)$ factor of $\mathcal{K}^\ast$.
@@ -209,7 +227,7 @@ For the record, here is why each of these normalities holds; this is the content
 *Step 4: part 3, perspectivity.* We show $H_{i,j} = H_{i,j+1} X_{i,j}$ and $H_{i,j+1} \cap X_{i,j} = Y_{i,j}$, with $X_{i,j} \le H_{i,j}$. These are the two equalities that the proof of the lemma computes; we write them out because they say more than an isomorphism.
 
 - $X_{i,j} \le H_{i,j}$ by the definition of $H_{i,j}$, and $H_{i,j+1} X_{i,j} = H_{i+1}(H_i \cap K_{j+1})(H_i \cap K_j) = H_{i+1}(H_i \cap K_j) = H_{i,j}$, because $H_i \cap K_{j+1} \le H_i \cap K_j$.
-- Apply Dedekind's law ([[grp.cosets.dedekind-law]]) to the subgroup $H_i \cap K_{j+1}$, which is contained in $L = X_{i,j}$, and to $H_{i+1}$:
+- Apply Dedekind's law ([[grp.cosets.dedekind-law]]) to the subgroup $H_i \cap K_{j+1}$, which is contained in $X_{i,j}$, and to $H_{i+1}$:
 
 $$(H_i \cap K_{j+1})(H_{i+1} \cap X_{i,j}) = (H_i \cap K_{j+1}) H_{i+1} \cap X_{i,j} .$$
 
@@ -220,7 +238,7 @@ With $A = H_{i,j}$, $B = H_{i,j+1}$, $C = X_{i,j}$, $D = Y_{i,j}$ this is case 1
 *Uses.* [[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]], [[grp.series.refinement]], [[grp.series.perspective-factors]].
 *Packaging.* Direct, one cell at a time.
 
-<!-- unit: kind=proof id=grp.series.schreier-refinement.proof-butterfly-grid of=grp.series.schreier-refinement check=none -->
+<!-- unit: kind=proof id=grp.series.schreier-refinement.proof-butterfly-grid of=grp.series.schreier-refinement check=attacked -->
 **Proof A of the refinement theorem: refine each series by the grid.**
 
 *Idea.* Refine $\mathcal{H}$ to $\mathcal{H}^\ast$ and $\mathcal{K}$ to $\mathcal{K}^\ast$. Cell $(i,j)$ of the first and cell $(j,i)$ of the second are the two wings of one butterfly, so the swap $(i,j) \mapsto (j,i)$ matches isomorphic factors. Trivial factors match trivial factors, so the repetitions can be deleted on both sides at once.
@@ -238,10 +256,10 @@ defines a bijection $\sigma$ of $\lbrace 0, \dots, mn - 1 \rbrace$. The factor o
 *Uses.* [[grp.series.butterfly-grid]], [[grp.series.refinement]].
 *Packaging.* Direct: an explicit pair of refinements and an explicit bijection.
 
-<!-- unit: kind=proof id=grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time of=grp.series.schreier-refinement check=none -->
+<!-- unit: kind=proof id=grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time of=grp.series.schreier-refinement check=attacked -->
 **Proof B of the refinement theorem, part 1: one normal subgroup at a time.**
 
-*Idea.* The top step $G \ge K_1$ of $\mathcal{K}$ is a normal subgroup $N = K_1$. Refining $\mathcal{H}$ against the series $G \ge N \ge 1$ needs only the second isomorphism theorem: it cuts each factor of $\mathcal{H}$ into a piece that lives in $G/N$ and a piece that lives in $N$. The pieces in $G/N$ also refine the step $G \ge N$ of $\mathcal{K}$, and the pieces in $N$ form a series of $N$ that can be compared with the rest of $\mathcal{K}$ by induction on its length.
+*Idea.* The top step $G \ge K_1$ of $\mathcal{K}$ is a normal subgroup $N = K_1$. Refining $\mathcal{H}$ against the series $G \ge N \ge 1$ needs only the first and second isomorphism theorems, Dedekind's law and the series that $\mathcal{H}$ induces on $N$ and on $G/N$: it cuts each factor of $\mathcal{H}$ into a piece that lives in $G/N$ and a piece that lives in $N$. The pieces in $G/N$ also refine the step $G \ge N$ of $\mathcal{K}$, and the pieces in $N$ form a series of $N$ that can be compared with the rest of $\mathcal{K}$ by induction on its length.
 
 We prove, by induction on $n \ge 1$, the statement $P(n)$: *for every group $G$, every subnormal series $\mathcal{K}$ of $G$ of length $n$ and every subnormal series $\mathcal{H}$ of $G$ of length $m \ge 1$ have subnormal refinements that are equivalent.* The induction is over all groups at once, because the hypothesis is applied to a subgroup of $G$.
 
@@ -274,14 +292,14 @@ So the inserted terms make a subnormal series from $H_i$ down to $H_{i+1}$ with 
 
 (d) *The matching.* $\mathcal{H}^{+}$ and $\mathcal{K}^{+}$ both have length $m + \ell$. Match the factor of $\mathcal{H}^{+}$ isomorphic to $H_i N / H_{i+1} N$ with the factor at position $i$ of $\mathcal{K}^{+}$, and the factor isomorphic to $T'_k / T'_{k+1}$ with the factor at position $m + \tau(k)$ of $\mathcal{K}^{+}$, which is $K''_{\tau(k)} / K''_{\tau(k)+1}$. This is a bijection of positions matching isomorphic factors, so $\mathcal{H}^{+}$ and $\mathcal{K}^{+}$ are equivalent. This proves $P(n)$. $\blacksquare$
 
-Part 2 of the theorem follows from part 1 by deleting repeated terms, exactly as in Proof A: that argument uses only that the two refinements are equivalent.
+Part 2 of the theorem follows from part 1 by deleting repeated terms, exactly as in Proof A: that argument uses only that the two refinements are equivalent refinements of the given series, and that those have no repeated terms.
 
-*Uses.* [[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]].
+*Uses.* [[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]]; for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].
 *Packaging.* Induction on the length $n$ of the second series, for all groups at once.
 
-**Comparing the two proofs.** Proof A uses the butterfly lemma and gives an explicit, symmetric answer: the formula $H_{i+1}(H_i \cap K_j)$, the length $mn$, the matching $(i,j) \mapsto (j,i)$, and the fact that matched factors are projective, not merely isomorphic. Proof B uses only the second isomorphism theorem and Dedekind's law, through the special case $\mathcal{K} = (G \ge N \ge 1)$ that the lesson on series worked as an exercise; it treats the two series unequally, and the refinements it builds come out of a recursion, so it hides the formula, the length and the projectivity. What Proof B shows that Proof A hides is that the theorem is a consequence of its simplest case: once a series can be refined against one normal subgroup, induction does the rest. That is also why Proof B is the one to reach for in a setting where only "refine against one normal subgroup" is available. Both proofs carry over without change to groups with operators, where every subgroup in sight is required to be invariant ([[grp.series.operator-jordan-holder]]); Proof A also carries over to modular lattices, as the second proof of the next theorem shows.
+**Comparing the two proofs.** Proof A uses the butterfly lemma and gives an explicit, symmetric answer: the formula $H_{i+1}(H_i \cap K_j)$, the length $mn$, the matching $(i,j) \mapsto (j,i)$, and the fact that matched factors are projective, not merely isomorphic. Proof B uses only the first and second isomorphism theorems, Dedekind's law and the series induced on a normal subgroup and on the products $H_i N$ (parts 1 and 2 of [[grp.series.series-on-subgroups-and-quotients]]), through the special case $\mathcal{K} = (G \ge N \ge 1)$ that the lesson on series worked as an exercise; it treats the two series unequally, and the refinements it builds come out of a recursion, so it hides the formula, the length and the projectivity. What Proof B shows that Proof A hides is that the theorem is a consequence of its simplest case: once a series can be refined against one normal subgroup, induction does the rest. That is also why Proof B is the one to reach for in a setting where only "refine against one normal subgroup" is available. Both proofs carry over without change to groups with operators, where every subgroup in sight is required to be invariant ([[grp.series.operator-jordan-holder]]); Proof A also carries over to modular lattices, as the second proof of the next theorem shows.
 
-<!-- unit: kind=proof id=grp.series.refinement-of-normal-series.proof-butterfly-with-normal-terms of=grp.series.refinement-of-normal-series check=none -->
+<!-- unit: kind=proof id=grp.series.refinement-of-normal-series.proof-butterfly-with-normal-terms of=grp.series.refinement-of-normal-series check=attacked -->
 **Proof A of the theorem on normal series: the grid with normal terms.**
 
 *Idea.* Every term of the grid is made from the $H_i$ and $K_j$ by intersections and products, and both operations keep normal subgroups normal.
@@ -291,12 +309,14 @@ Suppose every $H_i$ and every $K_j$ is normal in $G$. An intersection of two nor
 *Uses.* [[grp.series.butterfly-grid]], [[grp.series.schreier-refinement.proof-butterfly-grid]], [[grp.cosets.product-is-subgroup]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity of=grp.series.refinement-of-normal-series check=none -->
+<!-- unit: kind=proof id=grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity of=grp.series.refinement-of-normal-series check=attacked -->
 **Proof B of the theorem on normal series: a computation in a modular lattice.**
 
 *Idea.* Forget the elements. The normal subgroups of $G$ form a modular lattice, and the computation in each cell of the grid uses nothing but the modular law. Group theory enters once, at the end: the second isomorphism theorem makes a perspective pair of quotients isomorphic.
 
 *The lattice.* Let $\mathcal{L}$ be the set of normal subgroups of $G$, ordered by inclusion. For $P, Q \in \mathcal{L}$ write $P \wedge Q = P \cap Q$ and $P \vee Q = PQ$; both lie in $\mathcal{L}$ (Proof A), and they are the greatest lower and least upper bounds of $P$ and $Q$ in $\mathcal{L}$. By [[grp.order.modular-lattice]], $\mathcal{L}$ is modular: if $P \le R$ then $P \vee (Q \wedge R) = (P \vee Q) \wedge R$, which for normal subgroups is Dedekind's law $P(Q \cap R) = PQ \cap R$ ([[grp.cosets.dedekind-law]]).
+
+*The chains.* The series $\mathcal{H}$ and $\mathcal{K}$ are chains $G = H_0 \ge \cdots \ge H_m = 1$ and $G = K_0 \ge \cdots \ge K_n = 1$ in $\mathcal{L}$, with $G$ the greatest element and $1$ the least. Put $H_{i,j} = H_{i+1} \vee (H_i \wedge K_j)$ for $i < m$ and $0 \le j \le n$. Then $H_{i,0} = H_{i+1} \vee (H_i \wedge G) = H_{i+1} \vee H_i = H_i$, because $H_{i+1} \le H_i$; and $H_{i,n} = H_{i+1} \vee (H_i \wedge 1) = H_{i+1} \vee 1 = H_{i+1}$. If $j \le j'$ then $K_{j'} \le K_j$, so $H_i \wedge K_{j'} \le H_i \wedge K_j$ and $H_{i,j'} \le H_{i,j}$. So, listed with $i$ outer and $j$ inner as in part 2 of [[grp.series.butterfly-grid]], the $H_{i,j}$ form a chain of length $mn$ in $\mathcal{L}$, which passes through $H_i$ at position $in$ for every $i \le m$; that is the index condition for a refinement of $\mathcal{H}$. Every term lies in $\mathcal{L}$, so it is normal in $G$, and in particular normal in the term before it: the chain is a normal series. The same holds for the $K_{j,i} = K_{j+1} \vee (K_j \wedge H_i)$, with the letters exchanged.
 
 *The cell.* Fix $i < m$ and $j < n$, and write
 
@@ -309,14 +329,14 @@ So $u = X_{i,j}$ and $d = Y_{i,j}$. Two equalities hold in any modular lattice.
 
 So the interval from $w = H_{i,j+1}$ up to $H_{i,j} = u \vee w$ and the interval from $d = u \wedge w$ up to $u$ are the two opposite sides of the parallelogram with corners $u \wedge w$, $u$, $w$, $u \vee w$. The elements $u$ and $d$ do not change when the letters $H$ and $K$ are exchanged, so the same holds for $K_{j,i+1}$ and $K_{j,i}$.
 
-*Back to groups.* For normal subgroups $P$ and $Q$ of $G$, the quotients $PQ/Q$ and $P/(P \cap Q)$ are perspective (case 1 of [[grp.series.perspective-factors]] with $A = PQ$, $B = Q$, $C = P$), hence isomorphic by [[grp.homs.second-isomorphism]]. With $P = u$ and $Q = w$ this says that $H_{i,j}/H_{i,j+1}$ is perspective to $X_{i,j}/Y_{i,j}$, and likewise $K_{j,i}/K_{j,i+1}$. All terms lie in $\mathcal{L}$, so they are normal in $G$. The equivalence through $\sigma$, and the deletion of repeated terms, are as in Proof A of [[grp.series.schreier-refinement]]. $\blacksquare$
+*Back to groups.* For normal subgroups $P$ and $Q$ of $G$, the quotients $PQ/Q$ and $P/(P \cap Q)$ are perspective (case 1 of [[grp.series.perspective-factors]] with $A = PQ$, $B = Q$, $C = P$), hence isomorphic by [[grp.homs.second-isomorphism]]. With $P = u$ and $Q = w$ this says that $H_{i,j}/H_{i,j+1}$ is perspective to $X_{i,j}/Y_{i,j}$, and likewise $K_{j,i}/K_{j,i+1}$. What remains is bookkeeping of positions, which uses neither elements nor the grid theorem: the bijection $\sigma(in + j) = jm + i$ of $\lbrace 0, \dots, mn - 1 \rbrace$ sends the $(i,j)$ factor of the first chain to the $(j,i)$ factor of the second, which is isomorphic to it, so the two refinements are equivalent; and deleting repeated terms, as in Proof A of [[grp.series.schreier-refinement]], removes the same number of trivial factors from each side and keeps the remaining terms, which are still normal in $G$. $\blacksquare$
 
-*Uses.* [[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]], [[grp.series.schreier-refinement.proof-butterfly-grid]].
+*Uses.* [[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions only).
 *Packaging.* Direct; a computation in a lattice, then one translation.
 
 **Comparing the two proofs.** They compute the same thing: the two equalities of Proof B are those of Step 4 of the grid proof. The difference is in what is used and where. Proof A works with elements and needs, in each cell, only the normalities that make the products subgroups; that is why the grid theorem holds for subnormal series, where the subgroups involved do not lie in any modular lattice given in advance. Proof B uses no elements until its last paragraph. It shows that the refinement theorem, with its projectivity, is a statement about two finite chains in a modular lattice, true for submodules of a module and for normal subgroups invariant under a set of operators alike, and that the group theory needed is exactly the second isomorphism theorem. Proof B does not apply as written to subnormal series: the lattice of all subgroups of a group need not be modular ([[grp.order.false-subgroup-lattice-modular]]), and the join of two subgroups need not be their product. Exercise 16 runs Proof B's construction in the lattice of all subgroups of $A_4$ and finds where it breaks.
 
-<!-- unit: kind=proof id=grp.series.refine-to-composition-series.proof-refine-against-a-composition-series of=grp.series.refine-to-composition-series check=none -->
+<!-- unit: kind=proof id=grp.series.refine-to-composition-series.proof-refine-against-a-composition-series of=grp.series.refine-to-composition-series check=attacked -->
 **Proof A of the theorem on refining to a composition series: against a composition series.**
 
 *Idea.* Refine the given series and a composition series until they are equivalent. A composition series cannot be properly refined, so its refinement only repeats terms and has exactly $n$ non-trivial factors, all simple. The refinement of the given series then has the same non-trivial factors, and deleting its repetitions leaves a composition series.
@@ -325,7 +345,7 @@ So the interval from $w = H_{i,j+1}$ up to $H_{i,j} = u \vee w$ and the interval
 
 *Every term of $\mathcal{C}^\ast$ is a term of $\mathcal{C}$.* A composition series has no repeated terms, and by [[grp.series.composition-iff-unrefinable]] it has no proper refinement that is a subnormal series. The series $\mathcal{C}^\ast$ is a subnormal refinement of $\mathcal{C}$, so it is not proper: every term of $\mathcal{C}^\ast$ is a term of $\mathcal{C}$.
 
-*$\mathcal{C}^\ast$ has exactly $n$ non-trivial factors, the factors of $\mathcal{C}$.* Let $C_i$ and $C_{i+1}$ stand at positions $p < q$ of $\mathcal{C}^\ast$. A term between them satisfies $C_{i+1} \le C^\ast_r \le C_i$ and is a term $C_s$ of $\mathcal{C}$; since $\mathcal{C}$ decreases strictly, $s = i$ or $s = i + 1$. So positions $p, \dots, q$ hold $C_i$ some number of times and then $C_{i+1}$ some number of times; exactly one of the $q - p$ factors there is $C_i / C_{i+1}$, which is simple, and the others are trivial. Over all $i$: $n$ simple factors and $\ell - n$ trivial ones.
+*$\mathcal{C}^\ast$ has exactly $n$ non-trivial factors, the factors of $\mathcal{C}$.* Since $\mathcal{C}^\ast$ refines $\mathcal{C}$, there are positions $0 = j_0 < j_1 < \cdots < j_n = \ell$ with $C^\ast_{j_i} = C_i$ ([[grp.series.refinement]]); $C_i$ may stand at other positions too, but we use these. Fix $i < n$ and put $p = j_i$ and $q = j_{i+1}$. A term $C^\ast_r$ with $p \le r \le q$ satisfies $C_{i+1} \le C^\ast_r \le C_i$ and is a term $C_s$ of $\mathcal{C}$; since $\mathcal{C}$ decreases strictly, $s = i$ or $s = i + 1$. So positions $p, \dots, q$ hold $C_i$ some number of times and then $C_{i+1}$ some number of times; exactly one of the $q - p$ factors at positions $p, \dots, q - 1$ is $C_i / C_{i+1}$, which is simple, and the others are trivial. The ranges $j_i \le r < j_{i+1}$, for $0 \le i < n$, divide the factor positions $0, \dots, \ell - 1$ among themselves, each position in exactly one range. Over all $i$: $n$ simple factors and $\ell - n$ trivial ones.
 
 *The refinement of $\mathcal{S}$.* By the equivalence, $\mathcal{S}^\ast$ also has $n$ factors isomorphic to simple groups, hence simple, and $\ell - n$ trivial factors. Let $\mathcal{S}^{\ast\ast}$ be the reduced series of $\mathcal{S}^\ast$ (delete repeated terms, as in Proof A of the refinement theorem). It is a subnormal series without repetition whose factors are the $n$ non-trivial factors of $\mathcal{S}^\ast$, all simple: a composition series of $G$. It refines $\mathcal{S}$, because $\mathcal{S}$ has no repeated terms and the reduced series keeps one copy of each term, in order. Since $\mathcal{S}$ is a subsequence of $\mathcal{S}^{\ast\ast}$, which has length $n$, we get $k \le n$.
 
@@ -336,14 +356,14 @@ So the interval from $w = H_{i,j+1}$ up to $H_{i,j} = u \vee w$ and the interval
 *Uses.* [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.composition-series]], [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.refine-to-composition-series.proof-induct-through-the-first-term of=grp.series.refine-to-composition-series check=none -->
+<!-- unit: kind=proof id=grp.series.refine-to-composition-series.proof-induct-through-the-first-term of=grp.series.refine-to-composition-series check=attacked -->
 **Proof B of part 1: through the first term, by induction on $n$.**
 
 *Idea.* The second term $N = S_1$ of the given series is a proper normal subgroup. A composition series of $G$ cut along $N$ gives composition series of $N$ and of $G/N$ whose lengths add up to $n$, so $N$ has a composition series of length less than $n$; induction inside $N$ handles the rest of the given series, and splicing puts the pieces together.
 
 We prove part 1 by strong induction on $n$, for all groups at once. If $n = 0$ then $G = 1$, and a series of the trivial group without repetition is the series $1$ of length $0$, which is a composition series. Let $n \ge 1$, so $G \ne 1$, and let $\mathcal{S} : G = S_0 > S_1 > \cdots > S_k = 1$ be a subnormal series without repetition; $k \ge 1$. Put $N = S_1$, a normal subgroup of $G$ with $N \ne G$.
 
-By part (b) of [[x.grp.series.composition-series.13]], applied to a composition series of $G$ of length $n$ and to $N$, the groups $N$ and $G/N$ have composition series of lengths $a$ and $b$ with $a + b = n$. Since $G/N \ne 1$, its composition series has length $b \ge 1$, so $a \le n - 1$.
+By part (b) of [[x.grp.series.composition-series.13]], applied to a composition series of $G$ of length $n$ and to $N$, the groups $N$ and $G/N$ have composition series of lengths $a$ and $b$ with $a + b = n$. That exercise assumes only that $G$, finite or not, has a composition series and that $N \trianglelefteq G$; its solution uses the series induced on $N$ and on $G/N$, the second and third isomorphism theorems and Dedekind's law, and not the refinement theorem, so Proof B does not depend on the refinement theorem. Since $G/N \ne 1$, its composition series has length $b \ge 1$, so $a \le n - 1$.
 
 The tail $N = S_1 > \cdots > S_k = 1$ is a subnormal series of $N$ without repetition, of length $k - 1$. By the induction hypothesis for $N$, $k - 1 \le a$, and the tail has a refinement $\mathcal{C}_N$ that is a composition series of $N$. Let $G/N = Q_0 > \cdots > Q_b = 1$ be a composition series of $G/N$. Splicing it with $\mathcal{C}_N$ ([[grp.series.splicing-series]], part 1) gives a subnormal series of $G$ whose factors are those of the two series, all simple: a composition series of $G$. Its terms above $N$ are the preimages of the $Q_i$, beginning with $G = S_0$; its term $N = S_1$ comes next after them; and below $N$ it is $\mathcal{C}_N$, which contains $S_2, \dots, S_k$ in order. So it refines $\mathcal{S}$. Finally $k \le a + 1 \le a + b = n$. $\blacksquare$
 
@@ -356,12 +376,12 @@ Part 2 then follows from part 1 exactly as in Proof A.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-grid-in-d4 check=script -->
-**Example (a grid with a subnormal series that is not normal).** Label the corners of a square $1, 2, 3, 4$ anticlockwise, and let $r = (1\,2\,3\,4)$ and $s = (2\,4)$, so that $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$ with $r^2 = (1\,3)(2\,4)$, $rs = (1\,2)(3\,4)$, $r^2 s = (1\,3)$ and $r^3 s = (1\,4)(2\,3)$. Take
+<!-- unit: kind=example id=grp.series.eg-grid-in-d4 check=attacked,script -->
+**Example (a grid with a subnormal series that is not normal).** Permutations compose right to left, $(\sigma\tau)(x) = \sigma(\tau(x))$, as everywhere in this library. Label the corners of a square $1, 2, 3, 4$ anticlockwise, and let $r = (1\,2\,3\,4)$ and $s = (2\,4)$, so that $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$ with $r^2 = (1\,3)(2\,4)$, $rs = (1\,2)(3\,4)$, $r^2 s = (1\,3)$ and $r^3 s = (1\,4)(2\,3)$. Take
 
 $$\mathcal{H}:\ D_4 \ \ge\ \langle r \rangle \ \ge\ 1, \qquad \mathcal{K}:\ D_4 \ \ge\ \langle r^2, s \rangle \ \ge\ \langle s \rangle \ \ge\ 1 .$$
 
-Here $\langle r^2, s \rangle = \lbrace e, r^2, s, r^2 s \rbrace$. Both are subnormal: each term has index $2$ in the one before, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). The series $\mathcal{K}$ is not a normal series, because $\langle s \rangle$ is not normal in $D_4$: $r s r^{-1} = r^2 s \notin \langle s \rangle$. So $m = 2$, $n = 3$ and the grid has $6$ cells.
+Here $\langle r^2, s \rangle = \lbrace e, r^2, s, r^2 s \rbrace$. Both are subnormal: $\langle r \rangle$ has index $2$ in $D_4$, and so does each term of $\mathcal{K}$ in the one before, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]); the last term $1$ of $\mathcal{H}$ has index $4$ in $\langle r \rangle$, but $1$ is normal in every group. The series $\mathcal{K}$ is not a normal series, because $\langle s \rangle$ is not normal in $D_4$: $r s r^{-1} = r^2 s \notin \langle s \rangle$. So $m = 2$, $n = 3$ and the grid has $6$ cells.
 
 *The terms $H_{i,j} = H_{i+1}(H_i \cap K_j)$.* For $i = 0$: $\langle r \rangle K_j$, which is $D_4$ for $j = 0, 1, 2$ (each $K_j$ with $j \le 2$ contains $s \notin \langle r \rangle$, and a subgroup strictly containing $\langle r \rangle$ is $D_4$) and $\langle r \rangle$ for $j = 3$. For $i = 1$: $\langle r \rangle \cap K_j$, which is $\langle r \rangle$, $\langle r^2 \rangle$, $1$, $1$ for $j = 0, 1, 2, 3$. So
 
@@ -375,21 +395,21 @@ $$\mathcal{K}^\ast:\ D_4 \ \ge\ D_4 \ \ge\ \langle r^2, s \rangle \ \ge\ \langle
 
 The series $\mathcal{K}$ was already a composition series, and $\mathcal{K}^\ast$ only repeats its terms. Deleting the repetitions gives $D_4 > \langle r \rangle > \langle r^2 \rangle > 1$ and $D_4 > \langle r^2, s \rangle > \langle s \rangle > 1$, two composition series with three factors $C_2$ each.
 
-<!-- unit: kind=example id=grp.series.eg-grid-in-z check=none -->
+<!-- unit: kind=example id=grp.series.eg-grid-in-z check=attacked -->
 **Example (an infinite group).** In $\mathbb{Z}$ take $\mathcal{H} : \mathbb{Z} \ge 2\mathbb{Z} \ge 0$ and $\mathcal{K} : \mathbb{Z} \ge 3\mathbb{Z} \ge 0$. Their factors are $C_2, \mathbb{Z}$ and $C_3, \mathbb{Z}$ (using $2\mathbb{Z} \cong \mathbb{Z} \cong 3\mathbb{Z}$), so they are not equivalent. For integers $a, b \ge 1$, $a\mathbb{Z} + b\mathbb{Z} = \gcd(a,b)\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} = \operatorname{lcm}(a,b)\mathbb{Z}$. The grid gives $H_{0,1} = 2\mathbb{Z} + 3\mathbb{Z} = \mathbb{Z}$ and $H_{1,1} = 2\mathbb{Z} \cap 3\mathbb{Z} = 6\mathbb{Z}$, and symmetrically for $\mathcal{K}$:
 
 $$\mathcal{H}^\ast:\ \mathbb{Z} \ge \mathbb{Z} \ge 2\mathbb{Z} \ge 6\mathbb{Z} \ge 0, \qquad \mathcal{K}^\ast:\ \mathbb{Z} \ge \mathbb{Z} \ge 3\mathbb{Z} \ge 6\mathbb{Z} \ge 0,$$
 
-with factors $1, C_2, C_3, \mathbb{Z}$ and $1, C_3, C_2, \mathbb{Z}$. After deleting repetitions: $\mathbb{Z} > 2\mathbb{Z} > 6\mathbb{Z} > 0$ and $\mathbb{Z} > 3\mathbb{Z} > 6\mathbb{Z} > 0$. Neither is a composition series, since the factor $6\mathbb{Z} \cong \mathbb{Z}$ is not simple, and no refinement ever will be: $\mathbb{Z}$ has no composition series ([[grp.series.false-every-group-has-a-composition-series]]). The theorem still applies, because it needs no finiteness. Each refinement has exactly one infinite factor, as every subnormal series of $\mathbb{Z}$ with cyclic factors does (Exercise 14).
+with factors $1, C_2, C_3, \mathbb{Z}$ and $1, C_3, C_2, \mathbb{Z}$. After deleting repetitions: $\mathbb{Z} > 2\mathbb{Z} > 6\mathbb{Z} > 0$ and $\mathbb{Z} > 3\mathbb{Z} > 6\mathbb{Z} > 0$. Neither is a composition series, since the factor $6\mathbb{Z} \cong \mathbb{Z}$ is not simple, and no refinement ever will be: $\mathbb{Z}$ has no composition series ([[grp.series.false-every-group-has-a-composition-series]]). The theorem still applies, because it needs no finiteness. Each refinement has exactly one infinite factor, as every series of $\mathbb{Z}$ does. Every term is $a\mathbb{Z}$ for some $a \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]), and the first term $\mathbb{Z}$ is not $0$; let $A$ be the last term other than $0$. The factor $A/0 \cong A \cong \mathbb{Z}$ is infinite. Every factor above it is $a\mathbb{Z}/b\mathbb{Z}$ with $b \ne 0$, so $a$ divides $b$ and the factor has order $b/a$; every factor below it is $0/0$. Exercise 14 proves the same count, that two series with cyclic factors have equally many infinite factors, for any group, under an assumption about refinements that part (a) of [[x.grp.series.series-and-refinements.16]] proves.
 
-<!-- unit: kind=example id=grp.series.eg-unrefinable-chains-in-s4 check=script -->
+<!-- unit: kind=example id=grp.series.eg-unrefinable-chains-in-s4 check=attacked,script -->
 **Example (unrefinable chains of subgroups of $S_4$).** Drop "subnormal" and look at chains of subgroups from $S_4$ down to $1$ that cannot be refined by any subgroup, normal or not. Two of them are
 
 $$S_4 > S_3 > C_3 > 1 \qquad\text{and}\qquad S_4 > A_4 > V_4 > \langle (1\,2)(3\,4) \rangle > 1,$$
 
-where $S_3$ is the stabiliser of the point $4$ and $C_3 = \langle (1\,2\,3) \rangle$. They have lengths $3$ and $4$. The script lists every unrefinable chain of subgroups of $S_4$: they have length $3$, with indices $2, 3, 4$ in some order, or length $4$, with indices $2, 2, 2, 3$ in some order. So neither the length nor the list of indices is the same for all of them. The refinement theorem is silent here because a chain such as $S_4 > S_3 > C_3 > 1$ is not a subnormal series ($S_3$ is not normal in $S_4$); the next false statement shows what goes wrong.
+where $S_3$ is the stabiliser of the point $4$ and $C_3 = \langle (1\,2\,3) \rangle$. They have lengths $3$ and $4$. The script lists every unrefinable chain of subgroups of $S_4$: they have length $3$, with indices $2, 3, 4$ in some order, or length $4$, with indices $2, 2, 2, 3$ in some order. So neither the length nor the list of indices is the same for all of them. The refinement theorem is silent here because a chain such as $S_4 > S_3 > C_3 > 1$ is not a subnormal series ($S_3$ is not normal in $S_4$); [[grp.series.false-maximal-chains-of-subgroups-have-equal-length]] shows, in $A_4$, where the argument breaks without normality.
 
-<!-- unit: kind=false-statement id=grp.series.false-two-series-have-a-common-refinement check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-two-series-have-a-common-refinement check=attacked,script -->
 **False: "any two subnormal series of a group have a common refinement."**
 
 *Why it is tempting.* The theorem gives refinements with the same factors, and in a cyclic group of prime-power order, whose subgroups form a chain, any two series do have a common refinement.
@@ -400,7 +420,7 @@ Order $4$ is the least possible among non-trivial groups. A group of order $2$ o
 
 *Where the argument fails.* The refinement theorem produces two different refinements with matching factors, not one refinement of both. In the witness the two grid refinements are $V_4 \ge V_4 \ge \langle a \rangle \ge 1 \ge 1$ and $V_4 \ge V_4 \ge \langle b \rangle \ge 1 \ge 1$: equivalent, with different terms.
 
-<!-- unit: kind=false-statement id=grp.series.false-grid-refinements-have-no-repetitions check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-grid-refinements-have-no-repetitions check=attacked,script -->
 **False: "if two subnormal series have no repeated terms, neither do their grid refinements."**
 
 *Why it is tempting.* Each new term $H_{i+1}(H_i \cap K_j)$ looks like a genuinely new subgroup, built from two different series.
@@ -411,7 +431,7 @@ The least order of a witness is $4$. In a group of order $2$ or $3$ the only ser
 
 *Where the argument fails.* The grid refinements have length $mn$, but in a finite group the orders of the factors multiply to $|G|$ ([[grp.series.order-from-factors]]), so there are at most as many non-trivial factors as prime factors of $|G|$, counted with multiplicity. Here $mn = 4$ and $|G| = 6$ has two prime factors, so at least two factors must be trivial. Part 2 of the theorem deletes them.
 
-<!-- unit: kind=false-statement id=grp.series.false-maximal-chains-of-subgroups-have-equal-length check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-maximal-chains-of-subgroups-have-equal-length check=attacked,script -->
 **False: "the refinement theorem holds for chains of arbitrary subgroups, with indices in place of factors; in particular all unrefinable chains of subgroups of a finite group have the same length."** (The hypothesis "subnormal" dropped.)
 
 *Why it is tempting.* The indices along a chain multiply to $|G|$, as the orders of the factors of a series do, and the grid formula $H_{i+1}(H_i \cap K_j)$ can be written down for any two chains.
@@ -420,13 +440,13 @@ The least order of a witness is $4$. In a group of order $2$ or $3$ the only ser
 
 $$A_4 > C_3 > 1 \qquad\text{and}\qquad A_4 > V_4 > C_2 > 1,$$
 
-where $C_3 = \langle (1\,2\,3) \rangle$ and $C_2 = \langle (1\,2)(3\,4) \rangle$. Neither can be refined. A subgroup strictly between $C_3$ and $A_4$ would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]); a subgroup strictly between $V_4$ and $A_4$ would have order $8$, which does not divide $12$; the other steps have prime index. The chains have lengths $2$ and $3$, and indices $4, 3$ and $3, 2, 2$, which are not rearrangements of each other.
+where $C_3 = \langle (1\,2\,3) \rangle$ and $C_2 = \langle (1\,2)(3\,4) \rangle$. Neither can be refined. A subgroup strictly between $C_3$ and $A_4$ would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]); a subgroup strictly between $V_4$ and $A_4$ would have order a multiple of $4$ dividing $12$ and strictly between $4$ and $12$ (Lagrange's theorem [[grp.cosets.lagrange]] in the subgroup and in $A_4$), and there is no such number; the other steps have prime index. The chains have lengths $2$ and $3$, and indices $4, 3$ and $3, 2, 2$, which are not rearrangements of each other. A refinement of an unrefinable chain only repeats terms, which adds steps of index $1$; so no refinements of the two chains have the same indices, in any order, and both clauses of the statement fail.
 
-Order $12$ is the least possible, and $A_4$ is the only witness of order $12$. The script checks all $19$ groups of order less than $12$, which by [[grp.classification.order-up-to-15]] are all groups of those orders up to isomorphism, and all five groups of order $12$; in each of them except $A_4$, all unrefinable chains of subgroups have the same length. (By a theorem of Iwasawa, not proved in this library, a finite group has all its unrefinable chains of subgroups of the same length exactly when it is supersolvable, [[grp.solvable.supersolvable-group]]; the groups of order less than $12$ all are.)
+Order $12$ is the least possible, and $A_4$ is the only witness of order $12$, for both clauses. The script checks all $19$ groups of order less than $12$, which by [[grp.classification.order-up-to-15]] are all groups of those orders up to isomorphism, and all five groups of order $12$. In each of them except $A_4$, all unrefinable chains of subgroups have the same length, and also the same multiset of indices. That gives the first clause there as well: refine two chains, each until no subgroup can be inserted between consecutive distinct terms, keeping the repeated terms they already have; repeat a term of the one with fewer steps until the lengths agree. Each refined chain then consists of an unrefinable chain together with some steps of index $1$, so the two have the same length and the same indices up to order. (By a theorem of Iwasawa, not proved in this library, a finite group has all its unrefinable chains of subgroups of the same length exactly when it is supersolvable, [[grp.solvable.supersolvable-group]]; the groups of order less than $12$ all are.)
 
-*Where the argument fails.* Run the grid on the two chains: $H_{0,2} = C_3 (A_4 \cap C_2) = C_3 C_2$, a set of $6$ elements, which is not a subgroup because $A_4$ has no subgroup of order $6$. The product $H_{i+1}(H_i \cap K_j)$ is a subgroup only because $H_{i+1}$ is normal in $H_i$, and the butterfly lemma needs both normalities.
+*Where the argument fails.* Run the grid on the two chains: $H_{0,2} = C_3 (A_4 \cap C_2) = C_3 C_2$, a set of $6$ elements, which is not a subgroup because $A_4$ has no subgroup of order $6$. The proof that $H_{i+1}(H_i \cap K_j)$ is a subgroup uses that $H_{i+1}$ is normal in $H_i$, and the butterfly lemma needs both normalities.
 
-<!-- unit: kind=false-statement id=grp.series.false-equivalent-refinements-match-in-order check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-equivalent-refinements-match-in-order check=attacked,script -->
 **False: "the refinements in the refinement theorem can be chosen so that their factors agree position by position."**
 
 *Why it is tempting.* Equivalent series are often drawn side by side, and in the case $S_4$ of the opening pair the two refinements reduce to the same series.
@@ -435,20 +455,20 @@ Order $12$ is the least possible, and $A_4$ is the only witness of order $12$. T
 
 *Where the argument fails.* Equivalence allows any bijection of positions, and the bijection the grid provides is $(i,j) \mapsto (j,i)$, which moves positions. The theorem says nothing about the order in which the factors appear.
 
-<!-- unit: kind=false-statement id=grp.series.false-isomorphic-factors-are-projective check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-isomorphic-factors-are-projective check=attacked,script -->
 **False: "two isomorphic quotients of subgroups of a group are projective."**
 
 *Why it is tempting.* Projective quotients are isomorphic, and the refinement theorem matches factors that are both.
 
 *Witness.* $C_4 = \lbrace e, g, g^2, g^3 \rbrace$, with the quotients $C_4 / \langle g^2 \rangle$ and $\langle g^2 \rangle / 1$, both of order $2$. The subgroups of $C_4$ form a chain $1 < \langle g^2 \rangle < C_4$. In a chain the product of two subgroups is the larger of them and the intersection the smaller. Let $A/B$ with $B \ne A$ be perspective to $C/D$. In case 1 of the definition, $C \le A$ and $A = BC$ is the larger of $B$ and $C$; as $B \ne A$, this forces $C = A$, and then $D = B \cap A = B$. In case 2, $A \le C$ and $B = D \cap A$; as $B \ne A$, $B$ is the smaller of $D$ and $A$, so $D = B$, and then $C = DA = A$. Either way $C/D$ is $A/B$ itself. So a non-trivial quotient of subgroups of $C_4$ is perspective, and hence projective, only to itself.
 
-$C_4$ is the smallest witness. In the trivial group and in groups of order $2$ and $3$, the only non-trivial quotient of subgroups is $G/1$, and all trivial quotients $A/A$ are projective to $1/1$ (with $C = 1 \le A$, $A = A \cdot 1$, $1 = A \cap 1$). In $V_4$ every quotient of order $2$ is projective to every other, as the script checks.
+$C_4$ is the smallest witness. The trivial group has no non-trivial quotient of subgroups; in a group of order $2$ or $3$ the only one is $G/1$. In all three, every trivial quotient $A/A$ is projective to $1/1$ (with $C = 1 \le A$, $A = A \cdot 1$, $1 = A \cap 1$). In $V_4$ every quotient of order $2$ is projective to every other, as the script checks.
 
 *Where the argument fails.* Projectivity remembers where the quotient sits in the lattice of subgroups; isomorphism forgets it. The refinement theorem gives the finer relation, and that is what passes to operator groups and modules, where isomorphic factors in different places need not be related.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $\mathbb{Z}/30$, written additively, let $\langle d \rangle$ be the subgroup of multiples of $d$. Compute the grid refinements of
 
 $$\mathcal{H}:\ \mathbb{Z}/30 > \langle 2 \rangle > \langle 6 \rangle > 0 \qquad\text{and}\qquad \mathcal{K}:\ \mathbb{Z}/30 > \langle 5 \rangle > \langle 15 \rangle > 0,$$
@@ -477,12 +497,12 @@ The orders along $\mathcal{H}^\ast$ are $30, 30, 30, 15, 15, 5, 5, 1, 1, 1$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** In $S_4$ let $V_4$ be the normal subgroup of order $4$, $a = (1\,2)(3\,4)$ and $b = (1\,3)(2\,4)$. Compute the grid refinements of
 
 $$\mathcal{H}:\ S_4 > A_4 > V_4 > \langle a \rangle > 1 \qquad\text{and}\qquad \mathcal{K}:\ S_4 > V_4 > \langle b \rangle > 1,$$
 
-give the factors of each and the matched pairs of non-trivial factors, and delete the repeated terms. Which of the two reduced series is a normal series of $S_4$?
+give the factors of each and the matched pairs of non-trivial factors, and delete the repeated terms. Is either reduced series a normal series of $S_4$?
 
 <details>
 <summary>Solution</summary>
@@ -507,7 +527,7 @@ Listing the $H_{i,j}$ with $j < 3$ in order, and the $K_{j,i}$ with $i < 4$, giv
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** In $D_4$, with $r$ and $s$ as in [[grp.series.eg-grid-in-d4]], take
 
 $$\mathcal{H}:\ D_4 > \langle r^2, s \rangle > \langle s \rangle > 1 \qquad\text{and}\qquad \mathcal{K}:\ D_4 > \langle r^2, rs \rangle > \langle rs \rangle > 1 .$$
@@ -531,7 +551,7 @@ For the cell $(1,1)$: (a) list the elements of $H_{1,1}$, $H_{1,2}$, $K_{1,1}$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $H_{i+1} \trianglelefteq H_i$ and $K_j \trianglelefteq K_{j-1}$ be subgroups of $G$. Without quoting the butterfly lemma, show that $P = H_{i+1}(H_i \cap K_j)$ and $Q = H_{i+1}(H_i \cap K_{j-1})$ are subgroups of $G$ and that $P \trianglelefteq Q$.
 
 <details>
@@ -556,7 +576,7 @@ Hence $P \trianglelefteq Q$. Both normality hypotheses were used: $H_{i+1} \tria
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $M$ and $N$ be normal subgroups of $G$.
 
 (a) Without the refinement theorem or the butterfly lemma, find equivalent refinements of $G \ge M \ge 1$ and $G \ge N \ge 1$, and say which factor matches which.
@@ -582,7 +602,7 @@ Every term is normal in $G$, so each is normal in the one before, and the first 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $G$ have a composition series.
 
 (a) Show that all composition series of $G$ have the same length.
@@ -601,7 +621,7 @@ Every term is normal in $G$, so each is normal in the one before, and the first 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.07 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.07 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 7.** True or false? Give a proof or a witness for each.
 
 (a) Any two normal series of a group have a common refinement that is a normal series.
@@ -628,7 +648,7 @@ Every term is normal in $G$, so each is normal in the one before, and the first 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.08 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.08 form=prove marking=judged level=3 check=attacked -->
 **Exercise 8.** Let $G$ have a composition series of length $n$.
 
 (a) Let $G = A_0 > A_1 > \cdots > A_k$ be subgroups with $A_{t+1} \trianglelefteq A_t$ for each $t$. Show that $k \le n$. Deduce that there is no infinite sequence $G = A_0 > A_1 > A_2 > \cdots$ of subgroups, each normal in the one before.
@@ -649,7 +669,7 @@ Now let $S_0 > S_1 > \cdots > S_k$ be distinct members of the family, in decreas
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.09 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Let $\mathcal{H} : G = H_0 \ge \cdots \ge H_m = 1$ and $\mathcal{K} : G = K_0 \ge \cdots \ge K_n = 1$ be subnormal series. The argument below claims that inserting $H_i \cap K_1, \dots, H_i \cap K_{n-1}$ between $H_i$ and $H_{i+1}$, for each $i$, gives a subnormal refinement of $\mathcal{H}$ of length $mn$. Exactly one step is wrong. Which, and why?
 
 > (1) Each $H_i \cap K_j$ is a subgroup of $H_i$.
@@ -675,7 +695,7 @@ The repair is to multiply by $H_{i+1}$ before inserting: $H_{i,j} = H_{i+1}(H_i 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.10 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.10 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 10.** Supply the missing step in this argument.
 
 > Let $\mathcal{C} : G = C_0 > C_1 > \cdots > C_n = 1$ be a composition series of $G$ and let $\mathcal{C}^\ast$ be a refinement of $\mathcal{C}$ that is a subnormal series.
@@ -695,7 +715,7 @@ That is [[grp.series.composition-iff-unrefinable]]. A refinement is proper exact
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** (a) Let $H$, $K$, $L$ be subgroups of $G$ with $H \le L$. Prove that $H(K \cap L) = HK \cap L$, as sets.
 
 (b) Let $B \trianglelefteq A \le G$ and $C \le A$ with $A = BC$, and put $D = B \cap C$. Show that $X \mapsto X \cap C$ and $Y \mapsto BY$ are mutually inverse bijections, preserving inclusion, between the subgroups $X$ with $B \le X \le A$ and the subgroups $Y$ with $D \le Y \le C$.
@@ -714,17 +734,19 @@ That is [[grp.series.composition-iff-unrefinable]]. A refinement is proper exact
 
 So the maps are inverse to each other.
 
-(c) For the first: $X \cap C \le X$; $X = B(X \cap C)$ by (b); and $B \cap (X \cap C) = B \cap C = D$, because $B \le X$. That is case 1 of [[grp.series.perspective-factors]] with $A, B, C, D$ replaced by $X$, $B$, $X \cap C$, $D$. For the second: $C \le A$; $A = BC \le XC \le A$, so $A = XC$; and $X \cap C$ is the intersection. That is case 1 with $X$ in place of $B$.
+(c) Both are quotients of subgroups. $B \trianglelefteq X$, since $B \trianglelefteq A$ and $B \le X \le A$. $D \trianglelefteq X \cap C$: $D = B \cap (X \cap C)$, because $D = B \cap C$ and $B \le X$, and every element of $X \cap C \le A$ normalises $B$ and $X \cap C$. If $X \trianglelefteq A$, then $X \cap C \trianglelefteq C$, since every element of $C \le A$ normalises $X$ and $C$.
 
-So a refinement $A \ge \cdots \ge X \ge \cdots \ge B$ of one wing of a perspectivity corresponds, term by term, to a refinement $C \ge \cdots \ge X \cap C \ge \cdots \ge D$ of the other, with corresponding factors perspective.
+For the first: $X \cap C \le X$; $X = B(X \cap C)$ by (b); and $B \cap (X \cap C) = B \cap C = D$, because $B \le X$. That is case 1 of [[grp.series.perspective-factors]] with $A, B, C, D$ replaced by $X$, $B$, $X \cap C$, $D$. For the second: $C \le A$; $A = BC \le XC \le A$, so $A = XC$; and $X \cap C$ is the intersection. That is case 1 with $X$ in place of $B$.
+
+*A remark beyond the exercise: whole refinements.* Parts (a) to (c) do not ask for what follows. The same holds for two consecutive inserted terms. Let $B \le X' \le X \le A$ with $X' \trianglelefteq X$. Then $X' \cap C \trianglelefteq X \cap C$, since conjugation by an element of $X \cap C$ preserves $X'$ and $C$. Further $X \cap C \le X$; $X = B(X \cap C) \le X'(X \cap C) \le X$, by (b) and because $B \le X'$, so $X = X'(X \cap C)$; and $X' \cap (X \cap C) = X' \cap C$, because $X' \le X$. That is case 1 of [[grp.series.perspective-factors]] for $X/X'$ and $(X \cap C)/(X' \cap C)$. In the other direction, if $D \le Y' \le Y \le C$ with $Y' \trianglelefteq Y$, then $BY' \trianglelefteq BY$: an element of $Y$ normalises $Y'$, and $B$ because $Y \le A$; an element $b \in B$ sends $y' \in Y'$ to $b y' b^{-1} = y' \cdot (y'^{-1} b y') b^{-1} \in Y'B = BY'$, because $B \trianglelefteq A$. So, through the bijection of (b), a subnormal refinement $A = X_0 \ge X_1 \ge \cdots \ge X_r = B$ of the step $A \ge B$ corresponds term by term to a subnormal refinement $C = X_0 \cap C \ge X_1 \cap C \ge \cdots \ge X_r \cap C = D$ of the step $C \ge D$, and back, with each factor $X_t/X_{t+1}$ perspective to $(X_t \cap C)/(X_{t+1} \cap C)$.
 
 **Techniques.** [[tech.apply-dedekind-modular-law]], used twice in (b).
 
-**Where else.** [[grp.order.diamond-isomorphism]], the same bijection in any modular lattice; [[grp.homs.correspondence]], the case $C = A$; the lifting step of [[grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time]].
+**Where else.** [[grp.order.diamond-isomorphism]], the same bijection in any modular lattice; [[grp.homs.correspondence]], read through the case $D = 1$: then $C$ is a complement to $B$ in $A$, $C \cong A/B$, and the bijection matches the subgroups of $C$ with the subgroups of $A$ containing $B$, that is with the subgroups of $A/B$; the lifting step of [[grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.12 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.12 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 12.** For which pairs of series is the grid refinement free of repeated terms? Explore this in cyclic groups. For a divisor $d$ of $N$ let $U_d$ be the subgroup of $C_N$ of order $d$.
 
 (a) Take $\mathcal{H} : C_N > U_a > 1$ and $\mathcal{K} : C_N > U_b > 1$, with $a$ and $b$ divisors of $N$ other than $1$ and $N$. Find a condition on $N$, $a$, $b$ for both grid refinements to have no repeated terms, and the least $N$ for which it can hold.
@@ -746,7 +768,7 @@ So repetition comes from coprimality ($\gcd(a,b) = 1$), from comparability (one 
 
 (b) The subgroups of $C_{p^k}$ form a chain. In a chain, $H_{i+1}(H_i \cap K_j)$ is the larger of $H_{i+1}$ and the smaller of $H_i$, $K_j$, so every term of $\mathcal{H}^\ast$ is a term of $\mathcal{H}$ or of $\mathcal{K}$. These two series have $m + n$ distinct terms between them at most (both contain $G$ and $1$), so $\mathcal{H}^\ast$ has at most $m + n - 1$ non-trivial factors. Its length is $mn$, and $mn - (m + n - 1) = (m - 1)(n - 1) \ge 1$ when $m, n \ge 2$. So some factor is trivial.
 
-(c) In a finite group the orders of the factors of $\mathcal{H}^\ast$ multiply to $|G|$ ([[grp.series.order-from-factors]]), and a non-trivial factor has order at least $2$; so $\mathcal{H}^\ast$ has at most $\Omega(|G|)$ non-trivial factors, $\Omega$ counting prime factors with multiplicity. If $mn > \Omega(|G|)$ there are repetitions. In (b), $\Omega(p^k) = k$ and the chain argument gives the sharper bound $m + n - 1$.
+(c) In a finite group the orders of the factors of $\mathcal{H}^\ast$ multiply to $|G|$ ([[grp.series.order-from-factors]]), and a non-trivial factor has order at least $2$; so $\mathcal{H}^\ast$ has at most $\Omega(|G|)$ non-trivial factors, $\Omega$ counting prime factors with multiplicity. If $mn > \Omega(|G|)$ there are repetitions. In (b), $\Omega(p^k) = k$. There the exact count is known: every term of $\mathcal{K}$ also appears in $\mathcal{H}^\ast$ (if $H_{i+1} \le K_j \le H_i$ then $H_{i,j} = K_j$), so the terms of $\mathcal{H}^\ast$ are exactly the distinct terms of $\mathcal{H}$ and $\mathcal{K}$, and the number of non-trivial factors is that number of distinct terms minus $1$, which is at most $\min(k, m + n - 1)$. As a bound on the count, $m + n - 1$ is not always the smaller ($m = n = k = 3$ gives $5 > 3$). As a test for repetitions the chain argument is the stronger: $mn > m + n - 1$ holds whenever $m, n \ge 2$, while $mn > k$ can fail ($m = n = 2$, $k = 5$).
 
 *What else a reader might find.* The general cell order in a cyclic group: with $h_i = |H_i|$ and $k_j = |K_j|$, the $(i,j)$ factor has order $\gcd(h_i, k_j) / \operatorname{lcm}(\gcd(h_{i+1}, k_j), \gcd(h_i, k_{j+1}))$. Or that taking $\mathcal{K}$ to be a composition series always produces repetitions unless $\mathcal{H}$ has length $1$, since $\mathcal{K}^\ast$ only repeats terms of $\mathcal{K}$.
 
@@ -756,19 +778,19 @@ So repetition comes from coprimality ($\gcd(a,b) = 1$), from comparability (one 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.13 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.13 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 13.** Find a finite group $G$ and two chains of subgroups from $G$ down to $1$, each of which cannot be refined by any subgroup, that have the same length but whose sequences of indices are not rearrangements of each other.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $A_5 > A_4 > C_3 > 1$ (indices $5, 4, 3$) and $A_5 > D_5 > C_5 > 1$ (indices $6, 2, 5$), with $A_4$ the even permutations fixing $5$, $C_3 = \langle (1\,2\,3) \rangle$, $D_5 = \langle (1\,2\,3\,4\,5), (2\,5)(3\,4) \rangle$ of order $10$ and $C_5 = \langle (1\,2\,3\,4\,5) \rangle$.
+**Answer.** $A_5 > A_4 > C_3 > 1$ (indices $5, 4, 3$) and $A_5 > D_5 > C_5 > 1$ (indices $6, 2, 5$), with $A_4$ the even permutations fixing $5$, $C_3 = \langle (1\,2\,3) \rangle$, $D_5 = \langle (1\,2\,3\,4\,5), (2\,5)(3\,4) \rangle$ of order $10$ and $C_5 = \langle (1\,2\,3\,4\,5) \rangle$. Any group and pair of chains with the stated properties is a correct answer; marking checks those properties (each step maximal, equal lengths, different multisets of indices), not agreement with this one.
 
-*$A_4$ is maximal in $A_5$.* A subgroup strictly between them has order a proper multiple of $12$ dividing $60$, and there is none other than $60$ itself.
+*$A_4$ is maximal in $A_5$.* A subgroup strictly between them has order a proper multiple of $12$ dividing $60$ ([[grp.cosets.lagrange]]), and there is none other than $60$ itself.
 
 *$C_3$ is maximal in $A_4$.* A subgroup strictly between would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]).
 
-*$D_5$ is maximal in $A_5$.* A subgroup strictly between has order $20$ or $30$. A subgroup of order $30$ has index $2$ and is normal, against the simplicity of $A_5$ ([[grp.permutations.a5-simple]]). A subgroup $T$ of order $20$ has index $3$; $A_5$ permutes the three left cosets of $T$, which gives a homomorphism $A_5 \to S_3$ whose kernel lies in $T$, so is not all of $A_5$, and has order at least $60/6 = 10$, so is not trivial: a proper non-trivial normal subgroup, again impossible.
+*$D_5$ is maximal in $A_5$.* A subgroup strictly between has order $20$ or $30$. A subgroup of order $30$ has index $2$ and is normal, against the simplicity of $A_5$ ([[grp.permutations.a5-simple]]). A subgroup $T$ of order $20$ has index $3$; $A_5$ permutes the three left cosets of $T$, which gives a homomorphism $A_5 \to S_3$ whose kernel, the core of $T$, lies in $T$ ([[grp.actions.coset-action]], part 5), so is not all of $A_5$, and has order at least $60/6 = 10$, so is not trivial: a proper non-trivial normal subgroup, again impossible.
 
 *The rest.* $C_5$ has index $2$ in $D_5$ and $1$ has prime index in $C_3$ and in $C_5$, so these steps cannot be refined.
 
@@ -780,7 +802,7 @@ Both chains have length $3$; the index multisets $\lbrace 3, 4, 5 \rbrace$ and $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $G$ be a group with a subnormal series whose factors are all cyclic. Assume that every subnormal refinement of such a series again has cyclic factors and has the same number of infinite factors. Prove that any two subnormal series of $G$ with cyclic factors have the same number of infinite factors.
 
 <details>
@@ -796,7 +818,7 @@ The assumption is part (a) of [[x.grp.series.series-and-refinements.16]]: a subg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.15 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.15 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 15.** The lines below, in the right order, prove: *if $G$ has a composition series, every subnormal subgroup $T \ne 1$ of $G$ has one.* Two lines do not belong. Give the order and name the two lines.
 
 - **A.** So $T$ is a term of $\mathcal{C}$, say $T = C_p$.
@@ -820,7 +842,7 @@ B introduces the chain that the definition of a subnormal subgroup provides ([[g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.schreier-refinement.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** The construction of Proof B of the theorem on normal series can be run in the lattice of all subgroups of a group, with $P \vee Q = \langle P, Q \rangle$ in place of the product. Run it in $A_4$ on the chains
 
 $$a:\ A_4 > C_3 > 1 \qquad\text{and}\qquad b:\ A_4 > V_4 > C_2 > 1,$$
@@ -879,14 +901,52 @@ Exercises 1, 2, 6, 9, 10, 14 and 15 use no technique from the registry; each say
 
 ## Connections
 
-- **What the theorem uses.** The butterfly lemma ([[grp.homs.butterfly]]) in Proof A; the second isomorphism theorem ([[grp.homs.second-isomorphism]]) and Dedekind's law ([[grp.cosets.dedekind-law]]) in Proof B, through the induced series of [[grp.series.series-on-subgroups-and-quotients]] and the special case worked in [[x.grp.series.series-and-refinements.12]]. The theorem on normal series also has a proof that uses only the modular lattice of normal subgroups ([[grp.order.modular-lattice]]).
+- **What the theorem uses.** The butterfly lemma ([[grp.homs.butterfly]]) in Proof A; the first and second isomorphism theorems ([[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]]) and Dedekind's law ([[grp.cosets.dedekind-law]]) in Proof B, through the induced series of [[grp.series.series-on-subgroups-and-quotients]] and the special case worked in [[x.grp.series.series-and-refinements.12]]. The theorem on normal series also has a proof that uses only the modular lattice of normal subgroups ([[grp.order.modular-lattice]]).
 - **What it specialises to.** Exercise 12 of the lesson on series is the case where one series is $G \ge N \ge 1$. Exercise 5 here is the case of two normal subgroups, which is the second isomorphism theorem used twice.
-- **What uses it.** The Jordan–Hölder theorem ([[grp.series.jordan-holder]]): two composition series have equivalent refinements, and those only repeat terms. The theorem on refining to a composition series, proved here, gives the invariance of the length ([[x.grp.series.schreier-refinement.06]]) and the chain conditions on subnormal subgroups ([[grp.series.chain-conditions]]). For finite groups, part 1 of that theorem is [[grp.series.composition-series-through-a-normal-subgroup]] of the lesson on composition series. The theorem on normal series is the refinement step for chief series ([[grp.series.chief-series]], [[grp.series.chief-jordan-holder]]), and the whole lesson passes to groups with operators ([[grp.series.operator-jordan-holder]]). The invariance of the number of infinite cyclic factors (Exercise 14) is a further use.
+- **What uses it.** The Jordan–Hölder theorem ([[grp.series.jordan-holder]]): two composition series have equivalent refinements, and those only repeat terms. The theorem on refining to a composition series, proved here, gives the invariance of the length ([[x.grp.series.schreier-refinement.06]]) and the chain conditions on subnormal subgroups ([[grp.series.chain-conditions]]). For finite groups, [[grp.series.composition-series-through-a-normal-subgroup]] of the lesson on composition series proves, without the refinement theorem, that a series without repetition refines to a composition series; it does not give the bound on the length in part 1. The theorem on normal series is the refinement step for chief series ([[grp.series.chief-series]], [[grp.series.chief-jordan-holder]]), and the whole lesson passes to groups with operators ([[grp.series.operator-jordan-holder]]). The invariance of the number of infinite cyclic factors (Exercise 14) is a further use.
 - **What it is the same idea as.** The equality of lengths of maximal chains in a modular lattice ([[grp.order.modular-chain-lengths]]), one proof of which inserts $x_{i+1} \vee (x_i \wedge y_j)$ into one chain and matches intervals in pairs: the grid, with joins and meets.
 - **What it is easily confused with.** Equivalent refinements are not a common refinement ([[grp.series.false-two-series-have-a-common-refinement]]); their factors do not stand in the same positions ([[grp.series.false-equivalent-refinements-match-in-order]]); the grid refinements usually repeat terms ([[grp.series.false-grid-refinements-have-no-repetitions]]); and nothing like the theorem holds for chains of arbitrary subgroups ([[grp.series.false-maximal-chains-of-subgroups-have-equal-length]]). Projective quotients are isomorphic, but isomorphic quotients need not be projective ([[grp.series.false-isomorphic-factors-are-projective]]).
 
 ## Check record
 
-**Script.** `checks/schreier_refinement.py` (plain Python, about two seconds) recomputes, from the definitions, every grid in the lesson: the two cases of the opening pair, the example in $D_4$, the witnesses in $\mathbb{Z}/6$ and $V_4$, and Exercises 1, 2 and 3. For every cell of every grid it checks that the terms are subgroups, that $H_{i,j+1} \trianglelefteq H_{i,j}$, $K_{j,i+1} \trianglelefteq K_{j,i}$ and $Y_{i,j} \trianglelefteq X_{i,j}$, that both wings are perspective to $X_{i,j}/Y_{i,j}$ (the three set equalities of the definition), and that the swap $(i,j) \mapsto (j,i)$ matches factors of the same isomorphism type. It lists the unrefinable chains of subgroups of $S_4$, $A_4$ and $A_5$; checks the minimality claims of the false statements, over the $19$ groups of order less than $12$ and the five of order $12$ for the statement on chains, over the groups of order at most $4$ for the others; computes the projectivity classes of quotients in the groups of order at most $4$; tabulates Exercise 12 for every $N < 49$ and every pair of divisors, and for the cyclic groups of orders $8$, $16$, $27$ and $32$; and runs the lattice computation of Exercise 16. It also checks one instance of the remark on normality in the grid theorem ($H$ of length $1$ in $D_4$), which does not earn the theorem the mark `script`.
+**Script.** `checks/schreier_refinement.py` (plain Python, about two seconds) recomputes, from the definitions, every grid in the lesson: the two cases of the opening pair, the example in $D_4$, the witnesses in $\mathbb{Z}/6$ and $V_4$, and Exercises 1, 2 and 3. For every cell of every grid it checks that the terms are subgroups, that $H_{i,j+1} \trianglelefteq H_{i,j}$, $K_{j,i+1} \trianglelefteq K_{j,i}$ and $Y_{i,j} \trianglelefteq X_{i,j}$, that both wings are perspective to $X_{i,j}/Y_{i,j}$ (the three set equalities of the definition), and that the swap $(i,j) \mapsto (j,i)$ matches factors of the same isomorphism type. It lists the unrefinable chains of subgroups of $S_4$, $A_4$ and $A_5$; checks the minimality claims of the false statements, over the $19$ groups of order less than $12$ and the five of order $12$ for the statement on chains, over the groups of order at most $4$ for the others; computes the projectivity classes of quotients in the groups of order at most $4$; tabulates Exercise 12 for every $N < 49$ and every pair of divisors, and for the cyclic groups of orders $8$, $16$, $27$ and $32$; and runs the lattice computation of Exercise 16. It also checks one instance of the remark on normality in the grid theorem ($H$ of length $1$ in $D_4$), which does not earn the theorem the mark `script`. Its assertion of the products $rs$, $r^2 s$, $r^3 s$ in $D_4$ under right-to-left composition is now labelled with the units that use them. New after round 1: for Exercise 12(c) it asserts that in the cyclic groups of orders $8$, $16$, $27$ and $32$ the terms of $\mathcal{H}^\ast$ are exactly the distinct terms of $\mathcal{H}$ and $\mathcal{K}$, with one fewer non-trivial factor than there are such terms, together with the two numerical cases of (c). New after round 2: for the false statement on chains it asserts that in each of the $23$ groups of order at most $12$ other than $A_4$ all unrefinable chains have one multiset of indices, and that $A_4$ has exactly two, $\lbrace 3, 4 \rbrace$ and $\lbrace 2, 2, 3 \rbrace$; for the example in $D_4$ it asserts the indices and normalities that make both series subnormal.
 
-**Attack.** This lesson has not yet been attacked. No unit is marked `attacked`, and no objection has been raised or answered.
+### Round 1 (attack of the whole lesson)
+
+The attacker, given only the text, examined every unit and found no false claim and no broken proof. It recomputed the opening pair, the grids in $D_4$, $\mathbb{Z}$ and $\mathbb{Z}/6$, the $V_4$ witness, Exercises 1, 2, 3, 12(a), 13 and 16, and the unrefinable chains of $S_4$, $A_4$, $A_5$ and of the $24$ groups of order at most $12$, and re-derived the grid proof, the Dedekind step, the normality argument, Proof B's bookkeeping and both proofs of refining to a composition series. It raised sixteen objections.
+
+1. [[grp.series.refine-to-composition-series.proof-induct-through-the-first-term]], gap. The proof rests on part (b) of [[x.grp.series.composition-series.13]] for groups "finite or not"; it was unclear whether that exercise covers infinite groups and avoids the refinement theorem, and the id was not in `assumes`. **Fixed.** That exercise is stated for a group "not necessarily finite" with a composition series and any normal subgroup, and its solution uses the induced series, the second and third isomorphism theorems and Dedekind's law, not the refinement theorem. The proof now says so, and the id is in `assumes`. Proof B stays independent of Proof A.
+2. [[x.grp.series.schreier-refinement.11]], gap. The closing remark claimed that whole refinements of the two wings correspond with perspective factors, but (c) proved it only for one intermediate subgroup. **Fixed.** The solution now proves it for consecutive terms $X' \trianglelefteq X$ (normality of $X' \cap C$ in $X \cap C$, $X = X'(X \cap C)$, $X' \cap (X \cap C) = X' \cap C$) and, in the other direction, that $BY' \trianglelefteq BY$.
+3. [[grp.series.refine-to-composition-series.proof-refine-against-a-composition-series]], gap. "Let $C_i$ and $C_{i+1}$ stand at positions $p < q$" is ambiguous when $\mathcal{C}^\ast$ repeats terms. **Fixed.** The proof now takes $p = j_i$ and $q = j_{i+1}$ from the refinement indices and notes that the ranges $j_i \le r < j_{i+1}$ divide the factor positions among themselves.
+4. [[grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity]], gap. The proof claimed to use no elements until the end but deferred the chain structure to Proof A. **Fixed.** A paragraph "The chains" now shows in the lattice that $H_{i,0} = H_i$, $H_{i,n} = H_{i+1}$ and that the terms decrease in $j$, so the chain refines $\mathcal{H}$; the last paragraph borrows from Proof A only the bookkeeping of positions.
+5. [[grp.series.eg-unrefinable-chains-in-s4]], unclear. "The next false statement" pointed to the wrong unit. **Fixed.** It now cites [[grp.series.false-maximal-chains-of-subgroups-have-equal-length]].
+6. [[grp.series.schreier-refinement]], unclear. The remark on length at least $1$ used indices $0 = j_0 = n'$ that the lesson had not introduced. **Fixed.** The opening paragraph now gives the index form of a refinement, as in [[grp.series.refinement]], and the remark refers to it.
+7. [[grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time]], unclear. The Idea and the comparison said Proof B needs only the second isomorphism theorem (and Dedekind's law), but it also uses the first isomorphism theorem and part 2 of [[grp.series.series-on-subgroups-and-quotients]]. **Fixed** in the Idea, in the comparison and in the Connections.
+8. [[x.grp.series.schreier-refinement.12]], unclear. In (c), $m + n - 1$ is not always a sharper bound than $k$. **Fixed.** Part (c) now gives the exact count in $C_{p^k}$ (distinct terms of the two series, minus $1$, at most $\min(k, m + n - 1)$), says that $m + n - 1$ can exceed $k$, and says in which sense the chain argument is stronger: as a test for repetitions. The script asserts the new claims.
+9. [[x.grp.series.schreier-refinement.02]], unclear. The question presupposed that one reduced series is normal. **Fixed.** It now asks whether either is.
+10. [[grp.series.eg-grid-in-d4]], unclear. The products $rs$, $r^2 s$, $r^3 s$ depend on the order of composition. **Fixed.** The example states the convention of the library, right to left; the script, which already composed that way, now labels the assertion with this unit and Exercise 3.
+11. [[grp.series.false-maximal-chains-of-subgroups-have-equal-length]], nit. A subgroup strictly between $V_4$ and $A_4$ need not have order $8$ a priori. **Fixed.** The text now says its order would be a multiple of $4$ dividing $12$ strictly between $4$ and $12$, and there is none.
+12. [[grp.series.false-isomorphic-factors-are-projective]], nit. The trivial group has no non-trivial quotient of subgroups. **Fixed** with a separate clause.
+13. [[grp.series.eg-grid-in-z]], nit. Exercise 14 proves the claim about infinite factors only under an assumption. **Fixed.** The example now cites part (a) of [[x.grp.series.series-and-refinements.16]] for that assumption.
+14. [[grp.series.butterfly-grid]], nit. The two index ranges of the definition were paired with the two formulas without saying which goes with which, and Step 4 of the proof named an unused letter $L$. **Fixed.** Each formula now carries its own range, and the letter is gone.
+15. Front matter, nit. Several units used for essential steps were missing from `assumes`. **Fixed.** Added, each with a reason: [[grp.permutations.a4-no-subgroup-of-order-6]], [[grp.permutations.a5-simple]], [[grp.series.order-from-factors]], [[grp.classification.order-up-to-15]], [[x.grp.series.composition-series.13]], [[x.grp.series.series-and-refinements.12]]; also [[grp.cosets.lagrange]] and [[x.grp.series.series-and-refinements.16]], which the fixes of objections 11 and 13 cite.
+16. [[x.grp.series.schreier-refinement.13]] and [[x.grp.series.schreier-refinement.07]], nit. Marking of an example hunt with many valid answers, and of "a proof or a witness for each". **Answered.** FORMAT section 5 lists `example-hunt` and `true-false` as rule-marked: an example hunt is marked by checking the stated properties of whatever is produced, and a true-false exercise is marked on its verdict, with the reason in the solution; "with a proof or a witness" is that section's own wording. Exercise 13's solution now says that any answer with the stated properties is correct.
+
+All sixteen objections are resolved; none is open. Every unit is marked `attacked`; the units already marked `script` keep that mark, since the script still asserts each of their concrete claims, including the claims added in this round.
+
+### Round 2 (second attack: changed units and units with an error or gap)
+
+The second attacker examined seventeen units: [[grp.series.butterfly-grid]] and its proof, [[grp.series.schreier-refinement]] with [[grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time]], [[grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity]], both proofs of [[grp.series.refine-to-composition-series]], [[grp.series.eg-grid-in-d4]], [[grp.series.eg-grid-in-z]], [[grp.series.eg-unrefinable-chains-in-s4]], [[grp.series.false-maximal-chains-of-subgroups-have-equal-length]], [[grp.series.false-isomorphic-factors-are-projective]] and Exercises 2, 7, 11, 12 and 13; also the `assumes` list, the opening paragraph, the Connections and the round-1 record. It found no broken proof. It recomputed the products in $D_4$, both grids in $D_4$, both grids of Exercise 2, the grid in $\mathbb{Z}$, the unrefinable chains of $S_4$, $A_4$ and $A_5$, all $24$ groups of order at most $12$, the negative claims of Exercise 13, Exercise 12(a) for $N < 49$, and projectivity in $C_4$ and $V_4$. It judged round-1 answers 3 to 12, 14 and 16 right, and 2, 13 and 15 incomplete; items 5, 6 and 8 below complete them. It raised ten objections.
+
+1. [[grp.series.false-maximal-chains-of-subgroups-have-equal-length]], gap. The minimality claim was argued only for the second clause (equal lengths), not for the first (refinements with matching indices). **Fixed.** The unit now says that in every group of order at most $12$ other than $A_4$ all unrefinable chains have one multiset of indices, and shows how that gives the first clause there; it also says why the witness breaks both clauses. The script asserts one multiset per group, and two for $A_4$.
+2. [[grp.series.eg-grid-in-d4]], error (harmless). "Each term has index $2$ in the one before" is false for $\langle r \rangle \ge 1$, of index $4$. **Fixed** in the example and in the `assumes` reason for [[grp.cosets.index-two-normal]]: $\langle r \rangle$ and each term of $\mathcal{K}$ have index $2$ in the term before, and $1$ is normal in every group. The script asserts these indices and normalities.
+3. Connections and the front-matter connection from [[grp.series.composition-series-through-a-normal-subgroup]], unclear. Both said the lesson on composition series proves part 1 for finite groups, but that route gives the refinement, not the bound $k \le n$. **Fixed.** Both now say it proves, for finite groups, that a series without repetition refines to a composition series, and that it does not give the bound.
+4. [[x.grp.series.schreier-refinement.11]], unclear. The correspondence theorem is not "the case $C = A$", which gives $D = B$ and the identity. **Fixed.** It is now cited as the case $D = 1$, read through $C \cong A/B$.
+5. [[x.grp.series.schreier-refinement.11]], unclear. The paragraph on whole refinements answers no part of the exercise, and (c) did not show that $D \trianglelefteq X \cap C$. **Fixed.** The paragraph is labelled as a remark beyond the exercise; (c) now shows $B \trianglelefteq X$, $D \trianglelefteq X \cap C$ (elements of $X \cap C \le A$ normalise $B$), and, for the second claim, $X \cap C \trianglelefteq C$.
+6. [[grp.series.eg-grid-in-z]], gap. Exercise 14 gives only that two series have equally many infinite factors, not that the number is one. **Fixed.** The example now proves directly that every series of $\mathbb{Z}$ has exactly one infinite factor (the last non-zero term over $0$; every other factor is finite or trivial), and cites Exercise 14 only for the general count. The `assumes` reason for [[x.grp.series.series-and-refinements.16]] now names Exercise 14, which uses it.
+7. [[grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time]], nit. Proof A's part-2 argument uses also that the refinements refine series without repetition. **Fixed.** The sentence says so, and *Uses* cites [[grp.series.schreier-refinement.proof-butterfly-grid]] for part 2.
+8. Front matter, nit. The reason for [[grp.series.splicing-series]] named only part 2, though Proof B of refining to a composition series uses part 1; the reason for [[grp.cosets.lagrange]] omitted Exercise 13; the action on cosets used in Exercise 13 had no entry. **Fixed.** Both reasons are extended, [[grp.actions.coset-action]] is added with its reason, and Exercise 13 cites both at the steps that use them.
+9. [[grp.series.butterfly-grid]], nit. The closing remark used $D_4$, $r$, $s$ before the example defines them. **Fixed** with a pointer to [[grp.series.eg-grid-in-d4]].
+10. [[grp.series.false-maximal-chains-of-subgroups-have-equal-length]], nit. "A subgroup only because $H_{i+1}$ is normal" overstated. **Fixed.** It now says that the proof that the product is a subgroup uses that normality.
+
+All ten objections are resolved; none is open. The seventeen units examined keep the mark `attacked`. The units marked `script` keep it: the script asserts the claims added in this round to [[grp.series.false-maximal-chains-of-subgroups-have-equal-length]] and [[grp.series.eg-grid-in-d4]], and Exercise 13 gained citations, not concrete claims. Units changed in this round: [[grp.series.butterfly-grid]], [[grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time]], [[grp.series.eg-grid-in-d4]], [[grp.series.eg-grid-in-z]], [[grp.series.false-maximal-chains-of-subgroups-have-equal-length]], [[x.grp.series.schreier-refinement.11]] and [[x.grp.series.schreier-refinement.13]].

@@ -436,6 +436,16 @@ def check_order_42():
         subs = [S for S in combinations(range(1, 7), d)
                 if 1 in S and all(a * b % 7 in S for a in S for b in S)]
         assert subs == [tuple(sorted(sols))]
+    # so Aut(C_7) has a single element of order 2, namely 6 = -1
+    assert [x for x in range(2, 7) if x * x % 7 == 1] == [6]
+    # homomorphisms S_3 -> (Z/7)^x, by brute force over all maps: each kills A_3, and
+    # exactly one has image of order 2 (the sign followed by -1); the other is trivial
+    S3 = sym(3)
+    homs = [f for f in product(range(1, 7), repeat=S3.n)
+            if all(f[S3.T[a][b]] == f[a] * f[b] % 7 for a in range(S3.n) for b in range(S3.n))]
+    assert len(homs) == 2
+    assert all(f[h] == 1 for f in homs for h in range(S3.n) if sign(S3.el[h]) == 1)
+    assert sorted(len(set(f)) for f in homs) == [1, 2]
     gs = groups_of_order_42()
     inv = {}
     for name, G in gs.items():

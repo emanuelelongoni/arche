@@ -494,6 +494,13 @@ assert D4.lower()[1] == D4.centre() and direct(D4, D4, D4).nilclass() == 2      
 dih2 = [dihedral(2 ** k) for k in range(1, 6)]
 assert [G.nilclass() for G in dih2] == [1, 2, 3, 4, 5]                                         # (c), the factors
 assert direct(*dih2[:3]).nilclass() == 3
+# (b), the induction: each component of an element of gamma_i(P) lies in gamma_i of its factor (here with equality)
+P48 = direct(D4, D8)
+for i, term in enumerate(P48.lower()):
+    for k, K in enumerate((D4, D8)):
+        LK = K.lower()
+        assert frozenset(x[k] for x in term) == (LK[i] if i < len(LK) else LK[-1])
+assert P48.nilclass() == 3
 for G in (D4, Q8, big, D8):                                                                     # (d)
     if G.nilclass() == 2:
         assert G.is_abelian(G.lower()[1]) and G.lower()[1] <= G.centre()
@@ -504,7 +511,19 @@ assert [len(G.centre()) for G in (S3, D5, A4, D6, Dic3)] == [1, 1, 1, 2, 2]    #
 for G in (S3, D5, A4):
     assert G.centre() == E(G) and G.nilclass() is None
 assert len(D5) == 10 and len(A4) == 12
+# D_5: no rotation r^a with 0 < a < 5 commutes with s, and no reflection commutes with r
+assert all(D5.mul((a, 0), (0, 1)) != D5.mul((0, 1), (a, 0)) for a in range(1, 5))
+assert all(D5.mul((b, 1), (1, 0)) != D5.mul((1, 0), (b, 1)) for b in range(5))
 for G, a, g in ((D6, (1, 0), (0, 1)), (Dic3, (1, 0), (0, 1))):
+    # the argument for the centre: g inverts a, so a^m commutes with g exactly for m in {0, 3};
+    # a^b g . a = a^(b-1) g and a . a^b g = a^(b+1) g, so nothing outside <a> commutes with a
+    assert G.conj(a, g) == power(G, a, -1)
+    assert [m for m in range(6) if G.mul(power(G, a, m), g) == G.mul(g, power(G, a, m))] == [0, 3]
+    for b in range(6):
+        y = G.mul(power(G, a, b), g)
+        assert G.mul(y, a) == G.mul(power(G, a, b - 1), g) and G.mul(a, y) == G.mul(power(G, a, b + 1), g)
+        assert G.mul(y, a) != G.mul(a, y)
+    assert len(cyclic_sub(G, a)) == 6 and all(x in cyclic_sub(G, a) or G.mul(x, a) != G.mul(a, x) for x in G.elements)
     Z = G.centre()
     assert len(G) == 12 and len(Z) == 2 and Z == cyclic_sub(G, a, 3)
     assert G.comm(a, g) == power(G, a, -2) and G.comm(a, g) not in Z

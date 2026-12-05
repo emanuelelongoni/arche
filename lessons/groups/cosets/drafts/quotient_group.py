@@ -107,8 +107,16 @@ class Grp:
 
 
 def sub_grp(G, H, name="H"):
-    """The subgroup H of G as a group in its own right."""
-    return Grp(name, list(H), G.mul, G.e)
+    """The subgroup H of G as a group in its own right, with a short generating set (elements of
+    largest order first, each kept only if it enlarges the subgroup generated so far)."""
+    gens, cur = [], frozenset({G.e})
+    for x in sorted(H, key=lambda y: (-G.order(y), repr(y))):
+        if x not in cur:
+            gens.append(x)
+            cur = G.gen(gens)
+        if cur == H:
+            break
+    return Grp(name, gens or [G.e], G.mul, G.e)
 
 
 def set_product(G, X, Y):

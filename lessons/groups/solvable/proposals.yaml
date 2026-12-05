@@ -1,9 +1,14 @@
 # Proposals from the grp.solvable cluster to the orchestrating session.
 techniques: []
 cross_cluster_proofs: []
-cross_links: []
+cross_links:
+  - from: grp.solvable.triangular-matrices-solvable
+    to: grp.linear.triangular-group-solvable
+    reason: "Both state that the invertible upper triangular matrices over a field form a solvable group; the grp.linear statement also gives the exact derived length. Lesson 10 of grp.solvable links them with a specialises connection; one could cite the other, or the two be merged when grp.linear writes its unit."
 disputed: []
 requests:
   - what: "The gate warns 'theorem has no proof unit anywhere in the library' for theorems a lesson deliberately states without proof (Burnside's p^a q^b theorem and the odd order theorem in 05-orders-and-symmetric-groups, Huppert's converse in 09-supersolvable-groups, all 'Stated, not proved' by the plan). Please let a theorem carry a marker, for example proof=none with a reason, that silences this warning."
     units: [grp.solvable.burnside-paqb, grp.solvable.feit-thompson, grp.solvable.huppert-converse]
+  - what: "The gate warns 'no pair unit under Two cases first' for the mixed sheet 10-mixed-sheet.md, which by plan has no pair (a mixed sheet shows no single phenomenon). Please let a mixed sheet omit the pair without a warning."
+    units: [lesson.grp.solvable.mixed-sheet]
 notes: []

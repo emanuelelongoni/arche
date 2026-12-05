@@ -2,6 +2,14 @@
 techniques: []
 cross_cluster_proofs: []
 cross_links:
+  - from: x.grp.linear.projective-line.18
+    rel: illuminates
+    to: grp.permutations.false-index-n-subgroup-fixes-a-point
+    reason: The exercise gives a witness from PGL_2 or PSL_2 acting on the projective line for that false statement.
+  - from: x.grp.linear.projective-line.04
+    rel: specialises
+    to: grp.permutations.order-of-k-transitive-group
+    reason: Part (a) proves the case k = 3 of that statement for the action on the projective line.
   - from: grp.linear.aut-of-elementary-abelian
     rel: equivalent-to
     to: grp.pgroups.elementary-abelian-automorphisms
@@ -27,6 +35,10 @@ requests:
       tech.bilinear-commutator, tech.normal-form-for-words,
       tech.binomial-theorem-in-characteristic-p, tech.embed-in-a-known-group); the first two
       have no registered counterpart.
+      Lesson 06-projective-line adds four more (tech.normalise-by-transitivity,
+      tech.orbit-stabiliser-count, tech.count-fixed-points, tech.determinant-as-an-invariant).
+      Its writer reports that the move "send three given points to infinity, 0 and 1" recurs
+      about ten times in that lesson; it is a candidate for the registry.
       This session will propose them under `techniques` once three independent instances are
       written; until then the lessons use the nearest registered ids.
   - what: >

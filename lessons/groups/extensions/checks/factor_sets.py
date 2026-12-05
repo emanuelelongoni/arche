@@ -10,10 +10,11 @@ elements. Everything is brute force: every normalised function Q x Q -> A is tes
 the cocycle identity x.f(y,z) + f(x,yz) = f(x,y) + f(xy,z).
 """
 from collections import Counter
-from itertools import product
+from itertools import permutations, product
 from math import gcd
 
-import sympy
+from sympy import ZZ, Matrix
+from sympy.matrices.normalforms import smith_normal_form
 
 
 def done(unit):
@@ -249,6 +250,8 @@ done("grp.extensions.false-any-function-is-a-factor-set")
 assert (1 + 1 - 0) % 6 == 2 and (3 + 3 - 0) % 6 == 0
 assert {0, 2, 4} == {(2 * k) % 6 for k in range(6)}
 assert (3 - 1) % 6 in {0, 2, 4}                          # both sections lie over t
+c_t = (1 - 3) % 6                                        # s = c + s'
+assert c_t == 4 and (c_t + c_t - 0) % 6 == 2 and (0 + (c_t + c_t)) % 6 == (1 + 1) % 6
 M = cyclic_module(2, 3, 1)          # kernel C3 (= 2Z/6, written as Z/3), trivial action
 assert len(M.coboundaries()) == 3 and h2_size(M) == 1
 # least order: below 6 the only case with both groups non-trivial is C2 by C2, where B^2 = 0
@@ -259,6 +262,7 @@ assert len(cyclic_module(3, 2, 1).coboundaries()) > 1
 done("grp.extensions.false-nonzero-factor-set-means-nonsplit")
 
 # --- grp.extensions.false-classes-count-groups ---------------------------------------------
+assert [u for u in (1, 2) if pow(u, 3, 3) == 1] == [1]        # C3 can only act trivially on C3
 M33 = cyclic_module(3, 3, 1)
 reps = M33.classes()
 assert len(reps) == 3 and middle_names(M33, reps) == ["C3xC3", "C9", "C9"]
@@ -286,9 +290,7 @@ M = c2_on_v4(True)
 reps = M.classes()
 assert len(reps) == 1 and middle_names(M, reps) == ["D4"]
 assert h2_size(c2_on_v4(False)) == 4
-# the infinite case: on Z, N(a) = 2a (trivial action), and the sign action has A^Q = 0;
-# tested on Z/m for even m as a proxy only: trivial action gives Z/2, sign action gives A[2]/0.
-done("grp.extensions.false-h2-ignores-the-action")
+done("grp.extensions.false-h2-ignores-the-action (finite case)")
 
 # --- grp.extensions.eg-inverting-cyclic-index-two -------------------------------------------
 for m in range(2, 9):
@@ -305,9 +307,8 @@ for m in range(2, 9):
     if m % 2 == 0:
         # the other class: f(t,t) = m/2, the dicyclic group, with exactly one involution
         assert reps[1][(1, 1)] == m // 2 and invols[1] == 1
-done("grp.extensions.eg-inverting-cyclic-index-two")
+done("grp.extensions.eg-inverting-cyclic-index-two (3 <= m <= 8)")
 
-# --- grp.extensions.eg-c3-by-c3 (in the false statement) and the carry cocycles -------------
 # --- grp.extensions.h2-of-cyclic : instances ------------------------------------------------
 def carry(M, n, a):
     return {(i, j): (a if i + j >= n else M.zero) for (i, j) in M.pairs}
@@ -374,6 +375,8 @@ c = {0: 0, 1: 3, 2: 0}
 dc = {(x, y): (c[x] + c[y] - c[(x + y) % 3]) % 9 for x in range(3) for y in range(3)}
 assert all((f1[p] + dc[p]) % 9 == f2[p] for p in f1)
 assert all(v % 3 == 0 for v in list(f1.values()) + list(f2.values()))
+assert (f1[(1, 1)] + f1[(2, 1)]) % 9 == 3 and (f2[(1, 1)] + f2[(2, 1)]) % 9 == 3
+assert (1 + 1 + 1) % 9 == 3 and (4 + 4 + 4) % 9 == 3 and all((3 * b) % 9 == 0 for b in (0, 3, 6))
 done("x.grp.extensions.factor-sets.01")
 
 # --- x.grp.extensions.factor-sets.02 : C2 on C4 and on V4 -----------------------------------
@@ -391,7 +394,6 @@ assert sorted(a for a in M.A if M.act(1, a) == a) == [(0, 0), (1, 1)]
 assert sorted({M.add(b, M.act(1, b)) for b in M.A}) == [(0, 0), (1, 1)]
 # Aut(V4) has three elements of order 2, each fixing exactly one non-zero element
 V = [(0, 1), (1, 0), (1, 1)]
-from itertools import permutations
 auts = [dict(zip(V, p)) for p in permutations(V)]
 order2 = [a for a in auts if a != dict(zip(V, V)) and all(a[a[v]] == v for v in V)]
 assert len(order2) == 3 and all(sum(1 for v in V if a[v] == v) == 1 for a in order2)
@@ -450,13 +452,11 @@ for f in M.cocycles():
 done("x.grp.extensions.factor-sets.11")
 
 # --- x.grp.extensions.factor-sets.12 : Z by C_n with trivial action ---------------------------
-from sympy.matrices.normalforms import smith_normal_form
-from sympy import Matrix, ZZ
 for k in range(6):
     snf = smith_normal_form(Matrix([[k, -6]]), domain=ZZ)
     assert abs(snf[0, 0]) == gcd(k, 6) and snf[0, 1] == 0
 assert [gcd(k, 6) for k in range(6)] == [6, 1, 2, 3, 2, 1]
-done("x.grp.extensions.factor-sets.12")
+done("x.grp.extensions.factor-sets.12 (arithmetic only)")
 
 # --- x.grp.extensions.factor-sets.13 : |A^Q / N(A)| = |ker N / (t-1)A| (instances) --------
 for n, m, u in instances:
@@ -497,4 +497,13 @@ done("x.grp.extensions.factor-sets.14")
 # --- x.grp.extensions.factor-sets.15 : every extension of C3 by C4 splits -------------------
 assert h2_size(cyclic_module(4, 3, 1)) == 1
 assert h2_size(cyclic_module(4, 3, 2)) == 1
+for u in (1, 2):
+    M = cyclic_module(4, 3, u)
+    elems, mul, e = M.middle({p: 0 for p in M.pairs})
+    orders = Counter(order(g, mul, e) for g in elems)
+    if u == 1:
+        assert is_abelian(elems, mul) and orders[12] == 4               # C12
+    else:
+        assert not is_abelian(elems, mul) and orders[2] == 1            # dicyclic of order 12
+        assert orders == Counter({1: 1, 2: 1, 3: 2, 4: 6, 6: 2})
 done("x.grp.extensions.factor-sets.15")

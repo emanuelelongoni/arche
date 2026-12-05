@@ -5,9 +5,8 @@ cross_links: []
 disputed: []
 requests:
   - what: >
-      No blueprint for grp.extensions existed when this session started, so the route is in
-      lessons/groups/extensions/plan.yaml. tools/check_lessons.py does not read that file, so
-      [[...]] references to statements planned there but not yet written do not resolve.
-      Either copy plan.yaml into lessons/blueprint/grp.extensions.yaml or let the gate read a
-      cluster's plan.yaml. Until then, lessons refer to such ids in backticks, without brackets.
-notes: []
+      Extend depends_on of grp.extensions in clusters.yaml: plan.yaml assumes anchors of
+      grp.series, grp.free, grp.order, grp.classification and grp.permutations, which are not
+      listed there (exercise ideas also draw on grp.zoo, grp.nilpotent and grp.linear).
+notes:
+  - "Resolved in the second run: the gate now reads a cluster's plan.yaml, so the earlier request to copy plan.yaml into lessons/blueprint/ is withdrawn and lessons cite planned ids in [[...]]."

@@ -238,6 +238,10 @@ assert V == frozenset({A4.e, u_, v_, w_}) and A4.is_normal(V)
 c123 = perm([[1, 2, 3]], 4)
 assert A4.conj(c123, u_) == v_ and A4.conj(c123, v_) == w_ and A4.conj(c123, w_) == u_
 assert not any(A4.is_normal(h) for h in A4.subgroups_of_order(3))
+assert A4.conj(u_, c123) == perm([[1, 4, 2]], 4) and perm([[1, 4, 2]], 4) not in A4.closure([c123])
+# every v != e in V moves every point, and no subgroup of order 3 is carried to itself by any v != e in V
+assert all(v[i] != i for v in (u_, v_, w_) for i in range(4))
+assert all(frozenset(A4.conj(v, g) for g in h) != h for v in (u_, v_, w_) for h in A4.subgroups_of_order(3))
 assert sorted(sorted(h) for h in A4.subgroups_of_order(3)) == sorted(
     sorted(A4.closure([perm([c], 4)])) for c in ([1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]))
 assert n_sylow(D6, 3) == 1 and n_sylow(D6, 4) == 3

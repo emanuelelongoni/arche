@@ -259,6 +259,9 @@ assert is_v4(D4.quotient(Z))
 assert D4.gen([r] + list(Z)) == {e4, r, r2, r3} == D4.C(r)
 assert D4.gen([s] + list(Z)) == {e4, r2, s, r2s} == D4.C(s)
 assert D4.gen([rs] + list(Z)) == {e4, r2, rs, r3s} == D4.C(rs)
+assert D4.gen([r3] + list(Z)) == D4.gen([r] + list(Z))
+assert D4.gen([r2s] + list(Z)) == D4.gen([s] + list(Z))
+assert D4.gen([r3s] + list(Z)) == D4.gen([rs] + list(Z))
 ZQ = {ONE, MINUS}
 assert Q8.Z() == ZQ
 for u in (I_, J_, K_):
@@ -289,7 +292,7 @@ c = S3.comm(x, y)
 assert c == P("(1 2 3)", 3)
 assert S3.comm(x, S3.pw(y, 2)) == P("(1 3 2)", 3) == S3.pw(c, 2)   # c commutes with y here
 assert S3.comm(S3.pw(x, 2), y) == S3.e != S3.pw(c, 2)               # c does not commute with x
-done("grp.cosets.commutator-powers")
+done("grp.cosets.commutator-powers (instances only)")
 
 # --- grp.cosets.periodic-outside-centre: the identity behind the proof, in finite groups --------
 for G in (D4, Q8, U3, direct(D4, cyclic(3))):
@@ -303,6 +306,7 @@ for G in (D4, Q8, U3, direct(D4, cyclic(3))):
             assert G.op(a, b) == G.op(b, a) == z
             m_, n_ = G.order(a), G.order(b)
             assert G.pw(z, m_ * n_ // gcd(m_, n_)) == G.e
+done("grp.cosets.periodic-outside-centre (instances only)")
 
 # --- grp.cosets.false-periodic-outside-a-proper-subgroup: the infinite dihedral group -----------
 # elements (eps, b) are the maps t -> eps t + b of Z; composition (f g)(t) = f(g(t))
@@ -327,7 +331,7 @@ for eps in (1, -1):
         f = (eps, b)
         if dmul(f, (-1, 0)) == dmul((-1, 0), f) and dmul(f, (1, 1)) == dmul((1, 1), f):
             assert f == ID
-done("grp.cosets.false-periodic-outside-a-proper-subgroup")
+done("grp.cosets.false-periodic-outside-a-proper-subgroup (on a finite window)")
 
 # --- grp.cosets.eg-commuting-fractions ----------------------------------------------------------
 assert len(S3.classes()) == 3 and S3.commuting_pairs() == 18 and S3.fraction() == Fraction(1, 2)
@@ -346,11 +350,12 @@ for G in small:
     assert G.fraction() <= Fraction(5, 8)
     assert (G.fraction() == Fraction(5, 8)) == (len(G) == 4 * len(G.Z()))
     assert len(G) * (len(G) + len(G.Z())) >= 2 * G.commuting_pairs()
+done("grp.cosets.commuting-probability (instances only)")
 
 # --- grp.cosets.eg-orders-6-10-15 ------------------------------------------------------------------
 assert len(S3.Z()) == 1 and len(D5.Z()) == 1
 # every group of order 15 is cyclic: 15 = 3 * 5 with 3 not dividing 5 - 1 (used, not checked)
-done("grp.cosets.eg-orders-6-10-15")
+done("grp.cosets.eg-orders-6-10-15 (the computed centres)")
 
 # --- grp.cosets.eg-unitriangular ---------------------------------------------------------------------
 for p in (2, 3, 5):
@@ -364,7 +369,7 @@ for p in (2, 3, 5):
     assert max(Q.order(q) for q in Q.elts) == p              # not cyclic
     assert len(U.classes()) == p * p + p - 1
 assert is_d4_like(heisenberg(2))
-done("grp.cosets.eg-unitriangular")
+done("grp.cosets.eg-unitriangular (instances p = 2, 3, 5)")
 
 # --- grp.cosets.false-abelian-central-quotient ----------------------------------------------------------
 smallgroups = [cyclic(n) for n in range(1, 8)] + [direct(cyclic(2), cyclic(2)), S3]
@@ -385,6 +390,7 @@ assert len(S3.quotient(A3)) == 2 and not S3.abelian()
 assert not all(S3.op(a, g) == S3.op(g, a) for a in A3 for g in S3.elts)
 assert mul(P("(1 2)", 3), P("(1 2 3)", 3)) == P("(2 3)", 3)
 assert mul(P("(1 2 3)", 3), P("(1 2)", 3)) == P("(1 3)", 3)
+assert all(G.abelian() for G in smallgroups if len(G) < 6)   # no smaller witness
 done("grp.cosets.false-cyclic-over-abelian-normal")
 
 # --- grp.cosets.false-central-quotient-has-trivial-centre --------------------------------------------
@@ -426,19 +432,19 @@ assert allowed(30) == [1, 2, 3, 5]
 assert len(A4.Z()) == 1 and len(D6.Z()) == 2
 done("x.grp.cosets.quotient-by-centre.03")
 
-# --- x.grp.cosets.quotient-by-centre.05 ------------------------------------------------------------------
+# --- x.grp.cosets.quotient-by-centre.06 ------------------------------------------------------------------
 assert D4.op(r, s) != D4.op(s, r)
 Zd = D4.Z()
 assert frozenset(D4.op(D4.op(r, s), z) for z in Zd) == frozenset(D4.op(D4.op(s, r), z) for z in Zd)
 assert D4.m(D4.inv(r), D4.inv(s), r, s) == r2
-done("x.grp.cosets.quotient-by-centre.05")
-
-# --- x.grp.cosets.quotient-by-centre.06 ------------------------------------------------------------------
-assert D4.commuting_pairs() == 40 > 64 // 2
-assert S3.commuting_pairs() == 18 == 36 // 2
 done("x.grp.cosets.quotient-by-centre.06")
 
-# --- x.grp.cosets.quotient-by-centre.09: instances (p = 2, 3) ----------------------------------------------
+# --- x.grp.cosets.quotient-by-centre.07 ------------------------------------------------------------------
+assert D4.commuting_pairs() == 40 > 64 // 2
+assert S3.commuting_pairs() == 18 == 36 // 2
+done("x.grp.cosets.quotient-by-centre.07")
+
+# --- x.grp.cosets.quotient-by-centre.15: instances (p = 2, 3) ----------------------------------------------
 for G, p in ((D4, 2), (Q8, 2), (U3, 3)):
     Zg = G.Z()
     assert len(Zg) == p
@@ -450,11 +456,23 @@ for G, p in ((D4, 2), (Q8, 2), (U3, 3)):
         for x in A - Zg:
             assert G.C(x) == set(A)
     assert set().union(*subs) == set(G.elts)
+done("x.grp.cosets.quotient-by-centre.15 (instances only)")
 
-# --- x.grp.cosets.quotient-by-centre.10 ------------------------------------------------------------------
+# --- x.grp.cosets.quotient-by-centre.12 ------------------------------------------------------------------
 # minimality uses the general argument; the script confirms D_4 and Q_8 and the groups of order < 8 above
 assert len(D4) == 8 and not D4.abelian() and D4.quotient(D4.Z()).abelian()
+done("x.grp.cosets.quotient-by-centre.12 (part a)")
+
+# --- x.grp.cosets.quotient-by-centre.10 ------------------------------------------------------------------
+assert len(S3.Z()) == 1
+assert sorted(len(S3.C(x)) for x in S3.elts if x != S3.e) == [2, 2, 2, 3, 3]
+assert sorted(len(c) for c in S3.classes()) == [1, 2, 3]
 done("x.grp.cosets.quotient-by-centre.10")
+
+# --- x.grp.cosets.quotient-by-centre.14: instances ----------------------------------------------------------
+for G in (S3, D4, Q8, D6, A4):
+    assert any(G.order(x) > 2 for x in G.elts if x not in G.Z())
+done("x.grp.cosets.quotient-by-centre.14 (instances only)")
 
 # --- x.grp.cosets.quotient-by-centre.11 ------------------------------------------------------------------
 assert len(D4) == 4 * len(D4.Z())
@@ -462,7 +480,7 @@ for G in smallgroups + [D4, Q8, D6, A4, dic3()]:
     assert len(G) != 2 * len(G.Z())
 done("x.grp.cosets.quotient-by-centre.11")
 
-# --- x.grp.cosets.quotient-by-centre.12: instances -------------------------------------------------------
+# --- x.grp.cosets.quotient-by-centre.16: instances -------------------------------------------------------
 for G in (D4, Q8, direct(D4, cyclic(2)), direct(D4, cyclic(3)), direct(Q8, cyclic(3))):
     Zg = G.Z()
     assert is_v4(G.quotient(Zg))
@@ -474,9 +492,9 @@ for G in (D4, Q8, direct(D4, cyclic(2)), direct(D4, cyclic(3)), direct(Q8, cycli
     assert len(subs) == 3 and all(len(A) == 2 * len(Zg) for A in subs)
 for G in (A4, D6, dic3(), cyclic(12), direct(cyclic(6), cyclic(2))):   # the groups of order 12
     assert len(G.Z()) != 3
-done("x.grp.cosets.quotient-by-centre.12")
+done("x.grp.cosets.quotient-by-centre.16 (instances only)")
 
-# --- x.grp.cosets.quotient-by-centre.13 ------------------------------------------------------------------
+# --- x.grp.cosets.quotient-by-centre.17 ------------------------------------------------------------------
 e3 = tuple(range(3))
 C2 = cyclic(2)
 G = direct(C2, S3)
@@ -490,9 +508,9 @@ G2 = direct(S3, S3)
 N = {(g, e3) for g in S3.elts}
 assert len(G2.Z()) == 1 and is_s3_like(G2.quotient(N)) and len(G2.quotient(N).Z()) == 1
 assert len(S3.Z()) == 1 and len(A3) == 3 and len(S3.quotient(A3)) == 2
-done("x.grp.cosets.quotient-by-centre.13")
+done("x.grp.cosets.quotient-by-centre.17")
 
-# --- x.grp.cosets.quotient-by-centre.14: instances of the bound (p^2 + p - 1)/p^3 ----------------------
+# --- x.grp.cosets.quotient-by-centre.19: instances of the bound (p^2 + p - 1)/p^3 ----------------------
 def smallest_prime(n):
     return next(d for d in range(2, n + 1) if n % d == 0)
 
@@ -506,16 +524,17 @@ F21 = Grp([(a, b) for a in range(7) for b in range(3)],
 assert not F21.abelian() and len(F21.Z()) == 1
 assert F21.fraction() <= Fraction(11, 27) and len(F21.classes()) == 5
 assert F21.fraction() == Fraction(5, 21)
+done("x.grp.cosets.quotient-by-centre.19 (instances only)")
 
-# --- x.grp.cosets.quotient-by-centre.15 ------------------------------------------------------------------
+# --- x.grp.cosets.quotient-by-centre.18 ------------------------------------------------------------------
 for m in (1, 2, 3):
     G = direct(D4, cyclic(m))
     assert len(G) == 8 * m and G.fraction() == Fraction(5, 8)
 for G in (A4, D6, dic3(), cyclic(12), direct(cyclic(6), cyclic(2))):
     assert G.fraction() != Fraction(5, 8)
-done("x.grp.cosets.quotient-by-centre.15")
+done("x.grp.cosets.quotient-by-centre.18 (the witnesses; instances of the exclusions)")
 
-# --- x.grp.cosets.quotient-by-centre.16: instances in Hamiltonian groups Q_8 x C_n, 4 not dividing n ------
+# --- x.grp.cosets.quotient-by-centre.20: instances in Hamiltonian groups Q_8 x C_n, 4 not dividing n ------
 def cyclic_all_normal(G):
     return all(G.normal(G.gen([x])) for x in G.elts)
 
@@ -538,15 +557,21 @@ for n in (1, 2, 3, 5, 6):
                 for k in range(-4, 5):
                     assert G.m(x, G.pw(y, k), G.inv(x)) == G.op(G.pw(c, k), G.pw(y, k))
 assert not cyclic_all_normal(direct(Q8, cyclic(4)))
+assert Q8.comm(I_, J_) == MINUS == Q8.pw(I_, 2) == Q8.pw(J_, 2) and Q8.pw(MINUS, 2) == ONE
 assert cyclic_all_normal(Q8) and qmul(qmul(J_, I_), qmul(MINUS, J_)) == qmul(MINUS, I_)  # j i j^{-1} = -i
-done("x.grp.cosets.quotient-by-centre.16")
+done("x.grp.cosets.quotient-by-centre.20")
 
-# --- x.grp.cosets.quotient-by-centre.17 ------------------------------------------------------------------
+# --- x.grp.cosets.quotient-by-centre.21 ------------------------------------------------------------------
 assert is_v4(D4.quotient(D4.Z()))
 assert is_s3_like(S3.quotient(S3.Z()))
 assert D8.Z() == {tuple(range(8)), mul(*([r8] * 4))}
 Q = D8.quotient(D8.Z())
 assert is_d4_like(Q)
+Z8 = D8.Z()
+r8Z = frozenset(D8.op(r8, z) for z in Z8)
+assert Q.order(r8Z) == 4
+assert all(Q.order(frozenset(D8.op(mul(*([r8] * k), s8), z) for z in Z8)) == 2 for k in range(8))
+assert D8.comm(r8, s8) == mul(r8, r8) and mul(r8, r8) not in Z8
 G = g64()
 assert len(G) == 64
 ZG = G.Z()
@@ -555,23 +580,28 @@ Q = G.quotient(ZG)
 assert len(Q) == 8 and Q.abelian() and all(Q.order(q) <= 2 for q in Q.elts)
 for G in (direct(cyclic(4), cyclic(2)), cyclic(8), direct(direct(C2, C2), C2), D4, Q8):
     assert len(G) == 8                                       # the five groups of order 8 listed
-done("x.grp.cosets.quotient-by-centre.17")
+done("x.grp.cosets.quotient-by-centre.21")
 
-# --- x.grp.cosets.quotient-by-centre.18 ------------------------------------------------------------------
+# --- x.grp.cosets.quotient-by-centre.13 ------------------------------------------------------------------
 for n in range(3, 31):
     Dn = dihedral(n)[0]
     k = len(Dn.classes())
     assert k == ((n + 3) // 2 if n % 2 else (n + 6) // 2)
     assert (Dn.fraction() == Fraction(5, 8)) == (n == 4)
     assert len(Dn.Z()) == (1 if n % 2 else 2)
-done("x.grp.cosets.quotient-by-centre.18")
+done("x.grp.cosets.quotient-by-centre.13 (instances 3 <= n <= 30)")
 
-# --- x.grp.cosets.quotient-by-centre.20 ------------------------------------------------------------------
+# --- x.grp.cosets.quotient-by-centre.04 ------------------------------------------------------------------
 Z6 = D6.Z()
 assert Z6 == {tuple(range(6)), mul(r6, r6, r6)}
 Q = D6.quotient(Z6)
 assert is_s3_like(Q) and len(Q.Z()) == 1
+assert sorted(len(c) for c in Q.classes()) == [1, 2, 3]
+assert all(len({D6.op(g, z) for z in Z6}) == 2 for g in D6.elts)
+r6_5s = mul(*([r6] * 5), s6)
+assert mul(s6, r6) == r6_5s                                  # s r = r^{-1} s = r^5 s
+assert r6_5s not in {mul(r6, s6), mul(*([r6] * 4), s6)}      # r^5 s is not in rsZ = {rs, r^4 s}
 r6Z = frozenset(D6.op(r6, z) for z in Z6)
 s6Z = frozenset(D6.op(s6, z) for z in Z6)
 assert Q.order(r6Z) == 3 and Q.order(s6Z) == 2 and Q.op(r6Z, s6Z) != Q.op(s6Z, r6Z)
-done("x.grp.cosets.quotient-by-centre.20")
+done("x.grp.cosets.quotient-by-centre.04")

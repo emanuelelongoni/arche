@@ -371,7 +371,20 @@ for x in range(0, 13):
         assert gcd(x, y) == inf(NN, divides, [x, y])
         if lcm <= 40:
             assert lcm == sup(NN, divides, [x, y])
+assert sup(NN, divides, []) == 1 and inf(NN, divides, []) == 0
+assert sup(NN, divides, [2, 3, 4]) == 12
 print("ok (instances only) grp.order.eg-divisibility-complete")
+
+
+# --- Connections, "What uses it": a family closed under non-empty intersections, without
+# the whole set, need not be a lattice: {0, {1}, {2}} in P({1, 2}) ---------------------------
+FAM = [frozenset(), frozenset({1}), frozenset({2})]
+for k in range(1, len(FAM) + 1):
+    for sub in combinations(FAM, k):
+        assert frozenset.intersection(*sub) in FAM
+assert upper_bounds(FAM, subset_leq, [frozenset({1}), frozenset({2})]) == []
+assert not is_lattice(FAM, subset_leq)
+print("ok (Connections) intersection-closed family without the whole set")
 
 
 # --- grp.order.eg-abelian-subgroups-of-s3 --------------------------------------------

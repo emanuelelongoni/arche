@@ -74,7 +74,7 @@ connections:
     reason: The theorem covers a finite poset by antichains so that a longest chain meets each of them once, but a maximal antichain need not meet every maximal chain; the four-element witness has a maximal antichain made of elements of different heights.
 checks:
   scripts: [checks/chains_and_antichains.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 10, open: 0, note: "one round so far: round 1 (2026-12-05) read the whole lesson and raised 10 (2 errors, 4 unclear, 4 nits), all accepted and fixed; the changed units have not yet been attacked again"}
 ---
 
 # Chains, antichains and the chain conditions
@@ -85,7 +85,7 @@ Throughout, $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, and $\Omega(n)$ is th
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.order.pair-z-and-prufer check=none -->
+<!-- unit: kind=pair id=grp.order.pair-z-and-prufer check=attacked -->
 **Chains that stop in one direction only.**
 
 *Case 1: the subgroups of $\mathbb{Z}$.* They are the sets $n\mathbb{Z}$ with $n \in \mathbb{N}$, and $m\mathbb{Z} \subseteq n\mathbb{Z}$ exactly when $n \mid m$ ([[grp.foundations.subgroups-of-cyclic]]).
@@ -119,7 +119,7 @@ The two posets are mirror images in this respect. The subgroups of $\mathbb{Z}$ 
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.order.chains-and-antichains check=script -->
+<!-- unit: kind=definition id=grp.order.chains-and-antichains check=attacked,script -->
 **Definition (chain, antichain, length, height, width).** Let $P$ be a poset.
 
 - A *chain* in $P$ is a non-empty subset $C$ in which every two elements are comparable. With the induced order, $C$ is totally ordered.
@@ -134,7 +134,7 @@ The two posets are mirror images in this respect. The subgroups of $\mathbb{Z}$ 
 
 In the divisors of $12$ under divisibility, $\lbrace 1, 2, 4, 12 \rbrace$ is a chain from $1$ to $12$ of length $3$, and $\lbrace 4, 6 \rbrace$ is an antichain.
 
-<!-- unit: kind=definition id=grp.order.chain-conditions check=none -->
+<!-- unit: kind=definition id=grp.order.chain-conditions check=attacked -->
 **Definition (chain conditions, well-ordered sets).** Let $P$ be a poset.
 
 - $P$ satisfies the *ascending chain condition* (ACC) if there is no infinite strictly ascending sequence $x_1 < x_2 < x_3 < \cdots$ in $P$. Equivalently, every ascending sequence $x_1 \le x_2 \le \cdots$ is eventually constant: if one were not, then deleting the repetitions would leave an infinite strictly ascending sequence.
@@ -145,7 +145,7 @@ In the divisors of $12$ under divisibility, $\lbrace 1, 2, 4, 12 \rbrace$ is a c
 
 The set $\mathbb{N}$ in its usual order is well-ordered; this is the well-ordering principle of the integers.
 
-<!-- unit: kind=definition id=grp.order.disjoint-and-ordinal-sum check=none -->
+<!-- unit: kind=definition id=grp.order.disjoint-and-ordinal-sum check=attacked -->
 **Definition (disjoint sum and ordinal sum).** Let $P$ and $Q$ be posets with no element in common, with orders $\le_P$ and $\le_Q$.
 
 - The *disjoint sum* $P \sqcup Q$ is the set $P \cup Q$ with $x \le y$ when $x, y \in P$ and $x \le_P y$, or $x, y \in Q$ and $x \le_Q y$. Every element of $P$ is incomparable with every element of $Q$.
@@ -153,21 +153,23 @@ The set $\mathbb{N}$ in its usual order is well-ordered; this is the well-orderi
 
 Both are partial orders, and both induce the given orders on $P$ and on $Q$; Exercise 18 proves this and computes their heights and widths. Sums of more than two posets, even infinitely many, are defined in the same way. For example, the subgroups of the Prüfer $2$-group form $\mathbb{N} \oplus \lbrace P \rbrace$, by the pair.
 
-<!-- unit: kind=theorem id=grp.order.acc-iff-maximal-condition check=none -->
+<!-- unit: kind=theorem id=grp.order.acc-iff-maximal-condition check=attacked -->
 **Theorem (chain conditions and extremal elements).** A poset satisfies the ascending chain condition if and only if it satisfies the maximal condition. Dually, it satisfies the descending chain condition if and only if it satisfies the minimal condition.
 
 The direction from the chain condition to the extremal condition makes infinitely many choices, one after another, each depending on the one before; it uses the axiom of dependent choice. The other direction uses no choice.
 
-<!-- unit: kind=theorem id=grp.order.well-founded-induction check=none -->
+<!-- unit: kind=theorem id=grp.order.well-founded-induction check=attacked -->
 **Theorem (well-founded induction).** Let $P$ be a poset with the minimal condition (by [[grp.order.acc-iff-maximal-condition]], this is the same as the descending chain condition). Let $\Phi$ be a property of elements of $P$ such that, for every $x \in P$,
 
 $$\text{if } \Phi(y) \text{ holds for every } y < x, \text{ then } \Phi(x) \text{ holds.}$$
 
-Then $\Phi(x)$ holds for every $x \in P$. Equivalently: a non-empty set of elements at which $\Phi$ fails has a minimal member.
+Then $\Phi(x)$ holds for every $x \in P$.
+
+The idea of the proof: if $\Phi$ failed somewhere, the minimal condition, applied to the set of elements at which $\Phi$ fails, would give a minimal such element, and the hypothesis would make $\Phi$ hold there.
 
 At a minimal element $x$ of $P$ there are no $y < x$, so the hypothesis requires $\Phi(x)$ outright: the base case is part of the hypothesis. Conversely, if induction in this form holds in a poset $P$, then $P$ has the minimal condition (Proof of the theorem, last paragraph). For $P = \mathbb{N}$ this is strong induction on the integers.
 
-<!-- unit: kind=theorem id=grp.order.union-of-chain-of-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.order.union-of-chain-of-subgroups check=attacked -->
 **Theorem (unions of chains of subgroups).** Let $G$ be a group and $\mathcal{C}$ a non-empty set of subgroups of $G$ that is *directed*: any two members of $\mathcal{C}$ lie in a common member. Every chain of subgroups is directed, since of two members the larger one contains both. Let $U = \bigcup \mathcal{C}$. Then:
 
 1. $U$ is a subgroup of $G$.
@@ -177,12 +179,12 @@ At a minimal element $x$ of $P$ there are no $y < x$, so the hypothesis requires
 
 Directedness is needed for statement 1: in $V_4 = \lbrace e, a, b, ab \rbrace$ the union of $\langle a \rangle$ and $\langle b \rangle$ is not a subgroup, since it misses $ab$. The theorem does not say that every property passes to the union: being proper, finite, cyclic or finitely generated does not ([[grp.order.false-union-of-chain-of-proper]] and Exercise 7).
 
-<!-- unit: kind=theorem id=grp.order.chain-length-bound check=none -->
+<!-- unit: kind=theorem id=grp.order.chain-length-bound check=attacked -->
 **Theorem (chains of subgroups in a finite group).** Let $G$ be a finite group of order $n$. Every chain of subgroups $H_0 < H_1 < \cdots < H_m$ of $G$ has length $m \le \Omega(n)$. So the poset of subgroups of $G$ has height at most $\Omega(n)$. If $n = p^k$ for a prime $p$, then $G$ has a chain of subgroups of length $k = \Omega(n)$, and the height is exactly $\Omega(n)$.
 
 A chain has length $\Omega(n)$ exactly when it runs from $\lbrace e \rbrace$ to $G$ and every index $[H_{i+1} : H_i]$ is prime (the proof shows this). Finiteness is needed: $\mathbb{Z} \supsetneq 2\mathbb{Z} \supsetneq 4\mathbb{Z} \supsetneq \cdots$ is an infinite chain.
 
-<!-- unit: kind=theorem id=grp.order.conjugates-form-antichain check=none -->
+<!-- unit: kind=theorem id=grp.order.conjugates-form-antichain check=attacked -->
 **Theorem (a conjugate inside a subgroup).** Let $G$ be a group, $H \le G$ and $g \in G$ with $gHg^{-1} \subseteq H$. If
 
 - (a) $H$ is finite, or
@@ -191,9 +193,9 @@ A chain has length $\Omega(n)$ exactly when it runs from $\lbrace e \rbrace$ to 
 
 then $gHg^{-1} = H$. Consequently, if $H$ is finite or of finite index, then the distinct conjugates of $H$ are pairwise incomparable: the set of conjugates of $H$ is an antichain in the poset of subgroups of $G$. The same holds for every subgroup $H$ when every element of $G$ has finite order.
 
-None of the three hypotheses can simply be dropped: [[grp.order.false-conjugate-inside-is-equal]] gives $H$ infinite, of infinite index, and $g$ of infinite order, with $gHg^{-1} \subsetneq H$.
+The three hypotheses cannot all be dropped: [[grp.order.false-conjugate-inside-is-equal]] gives $H$ infinite, of infinite index, and $g$ of infinite order, with $gHg^{-1} \subsetneq H$, so it fails all three. Dropping only one of them leaves the other two, and the theorem with those two is still true, since it is weaker.
 
-<!-- unit: kind=theorem id=grp.order.height-and-levels check=none -->
+<!-- unit: kind=theorem id=grp.order.height-and-levels check=attacked -->
 **Theorem (levels of a finite poset).** Let $P$ be a finite non-empty poset of height $h$. For $x \in P$ let $h(x)$ be the greatest length of a chain whose greatest element is $x$; it exists, since $\lbrace x \rbrace$ is such a chain and $P$ is finite. For $0 \le k \le h$ let $L_k = \lbrace x \in P : h(x) = k \rbrace$. Then:
 
 1. If $x < y$ then $h(x) < h(y)$.
@@ -206,7 +208,7 @@ The sets $L_k$ are the *levels* of $P$. The bound $rs$ cannot be improved: $s$ c
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.order.acc-iff-maximal-condition.proof-keep-choosing-a-larger-element of=grp.order.acc-iff-maximal-condition check=none -->
+<!-- unit: kind=proof id=grp.order.acc-iff-maximal-condition.proof-keep-choosing-a-larger-element of=grp.order.acc-iff-maximal-condition check=attacked -->
 **Proof of the theorem on chain conditions and extremal elements.**
 
 *Idea.* A non-empty subset with no maximal element lets one step up for ever, which is an infinite strictly ascending sequence; and the terms of such a sequence form a subset with no maximal element.
@@ -222,14 +224,14 @@ The sets $L_k$ are the *levels* of $P$. The bound $rs$ cannot be improved: $s$ c
 
 The step "while the current element is not maximal, move up" is the climb of Proof A of [[grp.order.finite-poset-has-maximal]]. There finiteness stops it; here the ACC does. No proof by a different idea is offered.
 
-<!-- unit: kind=proof id=grp.order.well-founded-induction.proof-minimal-counterexample of=grp.order.well-founded-induction check=none -->
+<!-- unit: kind=proof id=grp.order.well-founded-induction.proof-minimal-counterexample of=grp.order.well-founded-induction check=attacked -->
 **Proof of well-founded induction.**
 
 *Idea.* If the property failed somewhere, a minimal place where it fails would have the property everywhere below it, and so would have the property.
 
 Let $S = \lbrace x \in P : \Phi(x) \text{ fails} \rbrace$ and suppose $S$ is non-empty. By the minimal condition $S$ has a minimal element $m$. If $y < m$, then $y \notin S$, since $m$ is minimal in $S$; so $\Phi(y)$ holds. This holds for every $y < m$, so by the hypothesis on $\Phi$, $\Phi(m)$ holds, that is $m \notin S$. This contradicts $m \in S$. So $S$ is empty.
 
-The equivalent form is what was used: if a set $S$ of counterexamples is non-empty, the minimal condition gives a minimal member.
+The minimal condition was used once, to give the minimal member $m$ of the non-empty set $S$ of counterexamples; everything else is the hypothesis on $\Phi$.
 
 *The converse.* Suppose induction holds in $P$ and let $S \subseteq P$ have no minimal element. Let $\Phi(x)$ say $x \notin S$. If $\Phi(y)$ holds for every $y < x$, then no element of $S$ lies strictly below $x$; if $x$ were in $S$ it would be minimal in $S$, which is impossible; so $\Phi(x)$. Induction gives $\Phi(x)$ for all $x$, so $S$ is empty. So every non-empty subset has a minimal element. $\blacksquare$
 
@@ -238,7 +240,7 @@ The equivalent form is what was used: if a set $S$ of counterexamples is non-emp
 
 Induction on the order of a finite group ([[tech.induct-on-the-order]]) is this theorem for $\mathbb{N}$, applied to the property "the statement holds for every group of order $n$"; inside one finite group, induction over its subgroups is the theorem for the poset of subgroups, which is finite and so has the minimal condition. No second proof is offered: induction and a minimal counterexample are one idea in two packagings, as the converse shows.
 
-<!-- unit: kind=proof id=grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member of=grp.order.union-of-chain-of-subgroups check=none -->
+<!-- unit: kind=proof id=grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member of=grp.order.union-of-chain-of-subgroups check=attacked -->
 **Proof of the theorem on unions of chains of subgroups.**
 
 *Idea.* Two elements of the union lie in two members, and so both lie in one member, a subgroup; everything the subgroup test needs happens there.
@@ -254,9 +256,9 @@ Induction on the order of a finite group ([[tech.induct-on-the-order]]) is this 
 *Uses.* [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct.
 
-The proof shows which properties pass to a directed union: those whose failure would be seen by one element or by two (closure under products and inverses, normality, commuting, the order of an element). A property whose failure needs infinitely many elements to see, such as "finite" or "proper", need not pass. Finitely many elements of $U$ always lie in one member, by directedness applied repeatedly, which is why "finitely generated" fails only in the way Exercise 7 describes.
+The proof shows which properties pass to a directed union: those whose failure would be seen by one element or by two (closure under products and inverses, normality, commuting, the order of an element). A property whose failure needs infinitely many elements to see, such as "finite" or "proper", need not pass. Finitely many elements of $U$ always lie in one member, by directedness applied repeatedly. So if $U$ is finitely generated, its generators lie in one member $D$, which then contains $U$ and so equals $U$. The union of an infinite strictly ascending sequence of subgroups is therefore never finitely generated: it would equal some term, and the next term is strictly larger.
 
-<!-- unit: kind=proof id=grp.order.chain-length-bound.proof-indices-multiply of=grp.order.chain-length-bound check=none -->
+<!-- unit: kind=proof id=grp.order.chain-length-bound.proof-indices-multiply of=grp.order.chain-length-bound check=attacked -->
 **Proof of the theorem on chains of subgroups in a finite group.**
 
 *Idea.* Along a chain the order of the group is the product of the indices of the steps, each index at least $2$, so each step uses up at least one prime factor of $n$.
@@ -280,7 +282,7 @@ Equality holds exactly when every inequality used is an equality: $\Omega(|H_0|)
 
 No second proof is offered. An induction on $|G|$ (remove the top of the chain, apply the bound in $H_{m-1}$, whose order is at most $n/2$) is the same idea, one index at a time.
 
-<!-- unit: kind=proof id=grp.order.conjugates-form-antichain.proof-same-size-or-same-index of=grp.order.conjugates-form-antichain check=none -->
+<!-- unit: kind=proof id=grp.order.conjugates-form-antichain.proof-same-size-or-same-index of=grp.order.conjugates-form-antichain check=attacked -->
 **Proof A of the theorem on a conjugate inside a subgroup: compare sizes.**
 
 *Idea.* Conjugation is a bijection of $G$ that carries $H$ onto $gHg^{-1}$ and the cosets of $H$ onto the cosets of $gHg^{-1}$, so the two subgroups have the same order and the same index. A subgroup of $H$ with the same finite order, or the same finite index, is $H$.
@@ -296,7 +298,7 @@ Write $K = gHg^{-1}$ and $c(x) = gxg^{-1}$. The map $c : G \to G$ is a bijection
 *Uses.* [[grp.cosets.index-multiplicative]].
 *Packaging.* Direct, in two cases. The move is [[tech.compare-sizes-to-force-equality]]: prove only an inclusion, and let a count give the rest.
 
-<!-- unit: kind=proof id=grp.order.conjugates-form-antichain.proof-iterate-until-the-identity of=grp.order.conjugates-form-antichain check=none -->
+<!-- unit: kind=proof id=grp.order.conjugates-form-antichain.proof-iterate-until-the-identity of=grp.order.conjugates-form-antichain check=attacked -->
 **Proof B of the theorem on a conjugate inside a subgroup: iterate the conjugation.**
 
 *Idea.* Conjugating $gHg^{-1} \subseteq H$ by $g$ again and again pushes $H$ further inside itself; if $g^n = e$, then conjugation by $g^{-1}$ is conjugation by $g^{n-1}$, which also pushes $H$ inside itself, and that is the reverse inclusion.
@@ -316,7 +318,7 @@ because conjugation by $g$ preserves inclusion.
 
 **Comparing the two proofs.** These are two ideas. Proof A counts: it needs a finite number (the order of $H$, or its index) to compare, and then works for every $g$. Proof B never counts: it works for every subgroup $H$, finite or not, but needs $g$ to have finite order. Proof A shows something Proof B hides: conjugate subgroups have the same order and the same index, so a strict inclusion between conjugates can only happen when both are infinite and of infinite index. Proof B shows something Proof A hides: the set $S = \lbrace g : gHg^{-1} \subseteq H \rbrace$ is closed under products, so only inverses can fail ([[grp.order.eg-conjugating-into-is-a-monoid]]). Neither generalises the other, and the witness [[grp.order.false-conjugate-inside-is-equal]] fails all three hypotheses at once.
 
-<!-- unit: kind=proof id=grp.order.height-and-levels.proof-heights-rise-along-the-order of=grp.order.height-and-levels check=none -->
+<!-- unit: kind=proof id=grp.order.height-and-levels.proof-heights-rise-along-the-order of=grp.order.height-and-levels check=attacked -->
 **Proof A of the theorem on levels: heights rise along the order.**
 
 *Idea.* A longest chain ending at $x$ can be extended by any $y > x$, so the height function strictly increases along the order, and two elements of equal height are incomparable. A chain meets each antichain at most once, which gives the lower bound.
@@ -332,7 +334,7 @@ because conjugation by $g$ preserves inclusion.
 *Uses.* [[grp.order.chains-and-antichains]].
 *Packaging.* Direct; statement 3 by counting.
 
-<!-- unit: kind=proof id=grp.order.height-and-levels.proof-peel-off-the-maximal-elements of=grp.order.height-and-levels check=none -->
+<!-- unit: kind=proof id=grp.order.height-and-levels.proof-peel-off-the-maximal-elements of=grp.order.height-and-levels check=attacked -->
 **Proof B of statements 2 and 3 of the theorem on levels: peel off the top layer.**
 
 *Idea.* The maximal elements form an antichain; removing them lowers the height by exactly one. Repeat.
@@ -350,19 +352,19 @@ Otherwise $P' = P \setminus M$ is non-empty and smaller than $P$. Let $c_0 < \cd
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.order.eg-divisibility-chains check=none -->
-**Example (chains and antichains among the natural numbers).** Order the positive integers by divisibility.
+<!-- unit: kind=example id=grp.order.eg-divisibility-chains check=attacked -->
+**Example (chains and antichains among the positive integers).** Order the positive integers by divisibility.
 
-- The powers of $2$ form a chain: $2^i \mid 2^j$ when $i \le j$, so any two are comparable. It is infinite and has no greatest element, so it is a chain of infinite length; the height of $(\mathbb{N}, \mid)$ is $\infty$.
-- The primes form an antichain: if $p \mid q$ for primes $p$ and $q$, then $p$ is a positive divisor of $q$ other than $1$, so $p = q$. It is infinite, so the width of $(\mathbb{N}, \mid)$ is $\infty$.
+- The powers of $2$ form a chain: $2^i \mid 2^j$ when $i \le j$, so any two are comparable. It is infinite and has no greatest element, and its finite sub-chains $\lbrace 1, 2, 4, \dots, 2^k \rbrace$ have unbounded length $k$; so the height of the positive integers under divisibility is $\infty$.
+- The primes form an antichain: if $p \mid q$ for primes $p$ and $q$, then $p$ is a positive divisor of $q$ other than $1$, so $p = q$. It is infinite, so the width of the positive integers under divisibility is $\infty$.
 - Any set of pairwise coprime integers greater than $1$ is an antichain, for the same reason: $a \mid b$ with $\gcd(a, b) = 1$ forces $a = 1$.
 
 In a totally ordered set, such as $\mathbb{N}$ in its usual order, any two elements are comparable, so an antichain has exactly one element and the width is $1$. Conversely, a poset in which every antichain has one element is totally ordered, since two incomparable elements would form an antichain of two. So "width $1$" and "totally ordered" say the same thing for non-empty posets, and "height $0$" says that the poset is an antichain.
 
-<!-- unit: kind=example id=grp.order.eg-small-subgroup-posets check=script -->
+<!-- unit: kind=example id=grp.order.eg-small-subgroup-posets check=attacked,script -->
 **Example (chains and antichains of subgroups).** The subgroups of $C_8$ are those of orders $1, 2, 4, 8$, one of each, each inside the next ([[grp.foundations.subgroups-of-cyclic]]): they form a chain, of length $3$, so $C_8$ has height $3$ and width $1$. The three subgroups of order $2$ of $V_4$ form an antichain: subgroups of the same finite order are comparable only if equal. So do the four subgroups of order $3$ of $A_4$, generated by $(1\,2\,3)$, $(1\,2\,4)$, $(1\,3\,4)$ and $(2\,3\,4)$; they are the Sylow $3$-subgroups of $A_4$, and they are conjugate to one another, so they also illustrate [[grp.order.conjugates-form-antichain]].
 
-<!-- unit: kind=example id=grp.order.eg-height-and-width check=script -->
+<!-- unit: kind=example id=grp.order.eg-height-and-width check=attacked,script -->
 **Example (height and width of three subgroup posets).**
 
 *$S_3$: height $2$, width $4$.* Its subgroups are $\lbrace e \rbrace$, the three subgroups of order $2$, $A_3$ and $S_3$. A chain $\lbrace e \rbrace < \langle (1\,2) \rangle < S_3$ has length $2 = \Omega(6)$, the most allowed by [[grp.order.chain-length-bound]]. The four subgroups of orders $2$ and $3$ have prime orders and are distinct, so none contains another: an antichain of $4$. No antichain is larger: $\lbrace e \rbrace$ and $S_3$ are comparable with everything, so an antichain with two or more elements uses only the four middle subgroups.
@@ -379,25 +381,25 @@ $$\lbrace 1,2,3 \rbrace,\ \lbrace 2,4,6 \rbrace,\ \lbrace 3,4,7 \rbrace,\ \lbrac
 
 A chain through orders $1, 2, 4, 8$ has length $3 = \Omega(8)$. The seven subgroups of order $2$ form an antichain. No antichain has eight elements: the fourteen middle subgroups are covered by seven chains of two, pairing the subgroup generated by vector $v$ with a subgroup of order $4$ containing it, namely $1 \mapsto \lbrace 1,2,3 \rbrace$, $2 \mapsto \lbrace 2,4,6 \rbrace$, $3 \mapsto \lbrace 3,4,7 \rbrace$, $4 \mapsto \lbrace 1,4,5 \rbrace$, $5 \mapsto \lbrace 2,5,7 \rbrace$, $6 \mapsto \lbrace 3,5,6 \rbrace$, $7 \mapsto \lbrace 1,6,7 \rbrace$, which uses each subgroup of order $4$ once.
 
-<!-- unit: kind=example id=grp.order.eg-longest-chain-in-s4 check=script -->
+<!-- unit: kind=example id=grp.order.eg-longest-chain-in-s4 check=attacked,script -->
 **Example (a longest chain in $S_4$).** Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $D = \langle (1\,3\,2\,4), (1\,2) \rangle$, a subgroup of order $8$; the square of $(1\,3\,2\,4)$ is $(1\,2)(3\,4)$, and $D$ contains $V$. Then
 
 $$\lbrace e \rbrace < \langle (1\,2)(3\,4) \rangle < V < D < S_4$$
 
 has indices $2, 2, 2, 3$ and length $4 = \Omega(24)$, the most [[grp.order.chain-length-bound]] allows. So $S_4$ attains the bound although its order is not a prime power.
 
-<!-- unit: kind=example id=grp.order.eg-levels-of-a-p-group check=script -->
+<!-- unit: kind=example id=grp.order.eg-levels-of-a-p-group check=attacked,script -->
 **Example (the levels of a $p$-group).** Let $G$ have order $p^n$ and order its subgroups by inclusion. For a subgroup $H$ of order $p^k$, the chains ending at $H$ are chains of subgroups of $H$, so by [[grp.order.chain-length-bound]] applied to $H$ they have length at most $k$, and since $H$ is itself a group of order $p^k$ one of them has length exactly $k$. So $h(H) = k$: the levels of [[grp.order.height-and-levels]] are the sets of subgroups of each order $1, p, \dots, p^n$. In $D_4$ the levels have $1, 5, 3, 1$ elements; in $Q_8$, $1, 1, 3, 1$; in $C_2 \times C_2 \times C_2$, $1, 7, 7, 1$. In a group whose order is not a prime power this can fail: in $A_4$ the subgroup $\langle (1\,2\,3) \rangle$ has order $3$ and height $1$, the same height as the subgroups of order $2$.
 
-<!-- unit: kind=example id=grp.order.eg-chain-conditions-in-groups check=none -->
+<!-- unit: kind=example id=grp.order.eg-chain-conditions-in-groups check=attacked -->
 **Example (the chain conditions on subgroups).**
 
 - $\mathbb{Z}$ has the ascending and not the descending chain condition, and the Prüfer $2$-group the reverse, as the pair shows.
-- $\mathbb{Q}$ has neither. Going up, $\tfrac{1}{n!}\mathbb{Z} \subsetneq \tfrac{1}{(n+1)!}\mathbb{Z}$, since $\tfrac{1}{n!} = (n+1) \cdot \tfrac{1}{(n+1)!}$ and $\tfrac{1}{(n+1)!}$ is not an integer multiple of $\tfrac{1}{n!}$. Going down, $\mathbb{Z} \supsetneq 2\mathbb{Z} \supsetneq 4\mathbb{Z} \supsetneq \cdots$.
+- $\mathbb{Q}$ has neither. Going up, $\tfrac{1}{n!}\mathbb{Z} \subsetneq \tfrac{1}{(n+1)!}\mathbb{Z}$ for $n \ge 1$, since $\tfrac{1}{n!} = (n+1) \cdot \tfrac{1}{(n+1)!}$ and $\tfrac{1}{(n+1)!}$ is not an integer multiple of $\tfrac{1}{n!}$. Going down, $\mathbb{Z} \supsetneq 2\mathbb{Z} \supsetneq 4\mathbb{Z} \supsetneq \cdots$.
 - A finite group has both: the terms of a strictly monotone sequence of subgroups are distinct, and there are finitely many subgroups.
 - A group with the descending chain condition on subgroups has no element of infinite order (Exercise 15), so $\mathbb{Z}$, $\mathbb{Z}^n$ and $\mathbb{Q}$ fail it. $\mathbb{Z}^n$ has the ascending condition, because all its subgroups are finitely generated ([[grp.abelian.subgroups-of-free-abelian]]) and a group whose subgroups are all finitely generated has the ascending condition (Exercise 9).
 
-<!-- unit: kind=example id=grp.order.eg-well-ordering-of-n check=none -->
+<!-- unit: kind=example id=grp.order.eg-well-ordering-of-n check=attacked -->
 **Example (the well-ordering of $\mathbb{N}$ at work in groups).** Two definitions of group theory rest on the fact that every non-empty set of natural numbers has a least element.
 
 - *The order of an element.* If some positive power of $g$ is $e$, the set $\lbrace k \ge 1 : g^k = e \rbrace$ is non-empty and so has a least element, which is the order of $g$ ([[grp.foundations.order-of-element]]).
@@ -405,12 +407,12 @@ has indices $2, 2, 2, 3$ and length $4 = \Omega(24)$, the most [[grp.order.chain
 
 In both, the least element is used as a minimal counterexample would be: anything smaller with the property contradicts the choice.
 
-<!-- unit: kind=example id=grp.order.eg-conjugating-into-is-a-monoid check=none -->
+<!-- unit: kind=example id=grp.order.eg-conjugating-into-is-a-monoid check=attacked -->
 **Non-example (conjugating into a subgroup is not a subgroup condition).** For $H \le G$ let $S = \lbrace g \in G : gHg^{-1} \subseteq H \rbrace$. Then $e \in S$, and $S$ is closed under products: if $g, g' \in S$ then $(gg')H(gg')^{-1} = g(g'Hg'^{-1})g^{-1} \subseteq gHg^{-1} \subseteq H$. The normaliser $N_G(H)$ is the set of $g$ with $g \in S$ and $g^{-1} \in S$, since $g^{-1} \in S$ says $H \subseteq gHg^{-1}$.
 
 But $S$ need not be closed under inverses, so it need not be a subgroup. In the group of [[grp.order.false-conjugate-inside-is-equal]], the doubling map $g$ lies in $S$, while $g^{-1}$ conjugates the translation by $1$ to the translation by $\tfrac12$, which is not in $H$; so $g^{-1} \notin S$. By [[grp.order.conjugates-form-antichain]], $S = N_G(H)$ whenever $H$ is finite or of finite index, or every element of $G$ has finite order.
 
-<!-- unit: kind=false-statement id=grp.order.false-conjugate-inside-is-equal check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-conjugate-inside-is-equal check=attacked -->
 **False: "if $gHg^{-1} \subseteq H$ then $gHg^{-1} = H$."**
 
 *Why it is tempting.* Conjugate subgroups look alike in every way: they are isomorphic, with the same order and index. In a finite group the statement is true, by [[grp.order.conjugates-form-antichain]].
@@ -423,19 +425,19 @@ so $gHg^{-1} = \lbrace t_{2m} : m \in \mathbb{Z} \rbrace$. This lies in $H$, and
 
 *Where the argument fails.* Here $H \cong \mathbb{Z}$ is infinite; its cosets $t_c H$ for $c \in [0, 1) \cap \mathbb{Z}[\tfrac12]$ are distinct, so its index is infinite; and $g$ has infinite order, since $g^k$ is $x \mapsto 2^k x$. So none of the hypotheses (a), (b), (c) holds. The tempting argument "$gHg^{-1}$ has as many elements as $H$ and lies in $H$, so it is $H$" is valid only for finite sets: $m \mapsto 2m$ maps $\mathbb{Z}$ bijectively onto a proper subset of itself, and that is what conjugation by $g$ does to $H$.
 
-<!-- unit: kind=false-statement id=grp.order.false-union-of-chain-of-proper check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-union-of-chain-of-proper check=attacked -->
 **False: "the union of a chain of proper subgroups is a proper subgroup."**
 
 *Why it is tempting.* By [[grp.order.union-of-chain-of-subgroups]] the union is a subgroup, and each member misses some element of $G$; in a finite group a chain has a largest member, which is the union.
 
-*Witness.* The Prüfer $2$-group $P$ is the union of the chain of proper subgroups $P_0 \subsetneq P_1 \subsetneq \cdots$ (the pair). The rationals are the union of the chain of proper subgroups $\tfrac{1}{n!}\mathbb{Z}$: a rational $\tfrac{a}{b}$ with $b \ge 1$ equals $a \cdot \tfrac{b!/b}{b!}$, which lies in $\tfrac{1}{b!}\mathbb{Z}$; and $\tfrac{1}{n!}\mathbb{Z} \ne \mathbb{Q}$ because it misses $\tfrac{1}{2 \cdot n!}$.
+*Witness.* The Prüfer $2$-group $P$ is the union of the chain of proper subgroups $P_0 \subsetneq P_1 \subsetneq \cdots$ (the pair). The rationals are the union of the chain of proper subgroups $\tfrac{1}{n!}\mathbb{Z}$, $n \ge 1$: a rational $\tfrac{a}{b}$ with $b \ge 1$ equals $a \cdot \tfrac{b!/b}{b!}$, which lies in $\tfrac{1}{b!}\mathbb{Z}$; and $\tfrac{1}{n!}\mathbb{Z} \ne \mathbb{Q}$ because it misses $\tfrac{1}{2 \cdot n!}$.
 
 *Where the argument fails.* The tempting argument says "the union contains no element missed by every member"; but different members may miss different elements, and each element of $G$ may lie in some member. The statement is true when $G$ is finitely generated: the generators lie in finitely many members, hence all in one member, which is then $G$, against properness. That is how [[grp.order.maximal-subgroup-exists]] gets maximal subgroups by Zorn's lemma. Neither $P$ nor $\mathbb{Q}$ is finitely generated.
 
-<!-- unit: kind=false-statement id=grp.order.false-all-maximal-chains-same-length check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-all-maximal-chains-same-length check=attacked,script -->
 **False: "all maximal chains of subgroups of a finite group have the same length."**
 
-*Why it is tempting.* It holds in every group of order less than $12$, and for divisors of an integer, and Jordan–Hölder says that composition series, which are maximal chains of a special kind, have one length.
+*Why it is tempting.* It holds in every group of order less than $12$, and for divisors of an integer, and Jordan–Hölder says that composition series have one length. A composition series is a chain from $\lbrace e \rbrace$ to $G$ in which each term is normal in the next, maximal among such chains: a subnormal series that cannot be refined. It is in general not a maximal chain of subgroups: in a simple group $G$ whose order is not prime, $\lbrace e \rbrace < G$ is a composition series, yet any $g \ne e$ generates a subgroup strictly between them, since a cyclic simple group has prime order.
 
 *Witness.* In $A_4$, the chain $\lbrace e \rbrace < \langle (1\,2\,3) \rangle < A_4$ is maximal. Nothing lies strictly between $\lbrace e \rbrace$ and a subgroup of prime order, by Lagrange's theorem. A subgroup strictly between $\langle (1\,2\,3) \rangle$ and $A_4$ would have order divisible by $3$, dividing $12$, and strictly between $3$ and $12$, so of order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]). Its length is $2$. The chain $\lbrace e \rbrace < \langle (1\,2)(3\,4) \rangle < V_4 < A_4$, with $V_4$ the Klein four-group in $A_4$, has indices $2, 2, 3$, all prime, so no subgroup fits strictly between consecutive terms (by [[grp.cosets.index-multiplicative]], an intermediate subgroup would split a prime index into two factors greater than $1$); it is maximal, of length $3$.
 
@@ -443,16 +445,16 @@ No smaller group is a witness. A maximal chain of subgroups of a finite group ru
 
 *Where the argument fails.* The tempting argument copies the theory of composition series, where every step is normal and Jordan–Hölder applies. A maximal chain of subgroups needs no normality, and $\langle (1\,2\,3) \rangle$ is maximal in $A_4$ with index $4$, which is not prime: one step of the chain uses up two prime factors.
 
-<!-- unit: kind=false-statement id=grp.order.false-acc-implies-dcc check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-acc-implies-dcc check=attacked -->
 **False: "a poset with one chain condition has the other."**
 
 *Why it is tempting.* Finite posets have both, and the two conditions are mirror images, so a statement about one looks as if it should transfer to the other.
 
 *Witness.* The subgroups of $\mathbb{Z}$ have the ascending chain condition and not the descending one; the subgroups of the Prüfer $2$-group have the descending and not the ascending one (the pair). Without groups: $\mathbb{N}$ in its usual order has the DCC (it is well-ordered) and not the ACC.
 
-*Where the argument fails.* Dualising a poset exchanges the two conditions ([[tech.dualise-the-statement]]), but the dual of a poset is another poset. The dual of the subgroups of $\mathbb{Z}$ is not the subgroups of $\mathbb{Z}$; it is (up to the bottom element) divisibility on $\mathbb{N}$ read upwards, which has the DCC instead.
+*Where the argument fails.* Dualising a poset exchanges the two conditions ([[tech.dualise-the-statement]]), but the dual of a poset is another poset. The dual of the subgroups of $\mathbb{Z}$ is not the subgroups of $\mathbb{Z}$; it is divisibility on $\mathbb{N}$, by $n\mathbb{Z} \mapsto n$, since $m\mathbb{Z} \supseteq n\mathbb{Z}$ exactly when $m \mid n$. The subgroup $\lbrace 0 \rbrace$ corresponds to $0$, the top of $(\mathbb{N}, \mid)$. This poset has the DCC instead.
 
-<!-- unit: kind=false-statement id=grp.order.false-both-conditions-finite-height check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-both-conditions-finite-height check=attacked -->
 **False: "a poset with both chain conditions has finite height."**
 
 *Why it is tempting.* With both conditions every chain is finite (Exercise 11(d)), and it is easy to slide from "every chain is finite" to "the chains have bounded length".
@@ -461,7 +463,7 @@ No smaller group is a witness. A maximal chain of subgroups of a finite group ru
 
 *Where the argument fails.* "Every chain is finite" bounds each chain separately; a bound on all lengths at once is a different statement, and it needs something more, such as finiteness of $P$. For subgroup posets of groups the same gap appears in [[grp.order.chain-length-bound]], which needs the group to be finite to give a bound.
 
-<!-- unit: kind=false-statement id=grp.order.false-maximal-antichain-meets-chains check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-maximal-antichain-meets-chains check=attacked,script -->
 **False: "a maximal antichain meets every maximal chain."**
 
 *Why it is tempting.* In the posets met most often, such as the subsets of a set or the subgroups of a $p$-group, every maximal chain passes through every level, and the levels are maximal antichains.
@@ -472,7 +474,7 @@ No smaller group is a witness. A maximal chain of subgroups of a finite group ru
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For the positive divisors of $12$ and the positive divisors of $30$, each ordered by divisibility, list all maximal chains, give the height and the width, and list all antichains with as many elements as the width.
 
 <details>
@@ -490,7 +492,7 @@ No smaller group is a witness. A maximal chain of subgroups of a finite group ru
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.02 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.02 form=prove marking=judged level=1 check=attacked -->
 **Exercise 2.** Let $P$ be a poset with at least one maximal element, and let $M$ be the set of its maximal elements.
 
 (a) Prove that $M$ is an antichain.
@@ -508,7 +510,7 @@ No smaller group is a witness. A maximal chain of subgroups of a finite group ru
 
 $M$ is a maximal antichain: for any $x \in P \setminus M$, some maximal element $m$ lies above $x$ by [[grp.order.finite-poset-has-maximal]], so $x$ is comparable with $m \in M$ and cannot be added to $M$.
 
-Compare [[grp.order.false-maximal-antichain-meets-chains]]: there $\lbrace a, d \rbrace$ is a maximal antichain that misses a maximal chain. So (c) is a property of the particular antichain $M$, not of maximal antichains in general. In an infinite poset (c) can fail: $\mathbb{Z}$ in its usual order is a maximal chain of itself and has no maximal element.
+Compare [[grp.order.false-maximal-antichain-meets-chains]]: there $\lbrace a, d \rbrace$ is a maximal antichain that misses a maximal chain. So (c) is a property of the particular antichain $M$, not of maximal antichains in general. In an infinite poset with a maximal element, both halves of (c) can fail. Let $P = \mathbb{Z} \sqcup \lbrace \ast \rbrace$, the disjoint sum of $\mathbb{Z}$ in its usual order and one further point $\ast$ ([[grp.order.disjoint-and-ordinal-sum]]). Then $\ast$ is maximal, and it is the only maximal element, since every integer $n$ lies below $n + 1$; so $M = \lbrace \ast \rbrace$. The chain $\mathbb{Z}$ is maximal, since $\ast$ is incomparable with its elements, and it contains no element of $M$. And $M$ is not a maximal antichain, since $\lbrace \ast, 0 \rbrace$ is an antichain strictly containing it.
 
 **Techniques.** None from the registry. Part (a) reads off the definition of maximal; part (c) adds an element to a chain and uses maximality of the chain.
 
@@ -516,7 +518,7 @@ Compare [[grp.order.false-maximal-antichain-meets-chains]]: there $\lbrace a, d 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.03 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.03 form=prove marking=judged level=1 check=attacked -->
 **Exercise 3.** Let $a, b, c$ be elements of a poset $P$, let $C$ be a chain from $a$ to $b$ and $D$ a chain from $b$ to $c$. Prove that $C \cup D$ is a chain from $a$ to $c$, and that $C \cap D = \lbrace b \rbrace$.
 
 <details>
@@ -538,7 +540,7 @@ Every $x \in C$ satisfies $a \le x \le b$, since $a$ and $b$ are the least and g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $P$ be a poset, $a \le b \le c$ in $P$, $C$ a chain from $a$ to $b$ and $D$ a chain from $b$ to $c$. True or false? Give a proof or a witness.
 
 (a) If $C$ is maximal among chains from $a$ to $b$, and $D$ is maximal among chains from $b$ to $c$, then $C \cup D$ is maximal among chains from $a$ to $c$.
@@ -573,7 +575,7 @@ What is true: if moreover $a$ is minimal in $P$ and $c$ is maximal in $P$, then 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.05 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.05 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 5.** Prove that a poset with five elements contains a chain of three elements or an antichain of three elements. Is the same true for every poset with four elements?
 
 <details>
@@ -591,7 +593,7 @@ For four elements: let $P = \lbrace x, y, u, v \rbrace$ with $x < y$ and $u < v$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Count the maximal chains in each poset.
 
 (a) The subsets of a set with $n$ elements, ordered by inclusion.
@@ -617,7 +619,7 @@ In each poset there is a least element and a greatest element, and a maximal cha
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.07 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.07 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 7.** Let $H_1 \subseteq H_2 \subseteq \cdots$ be an ascending sequence of subgroups of a group $G$, and $U$ their union. For each property, say whether "every $H_i$ has the property" implies "$U$ has the property", with a proof or a witness.
 
 (a) normal in $G$; (b) abelian; (c) cyclic; (d) finite; (e) a proper subgroup of $G$; (f) finitely generated; (g) every element has order a power of a fixed prime $p$.
@@ -644,7 +646,7 @@ What separates the two lists: (a), (b) and (g) are statements about one or two e
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.08 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.08 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 8.** Let $H$ be a subgroup of a group $G$ and $S = \lbrace g \in G : gHg^{-1} \subseteq H \rbrace$. The following argues that $S$ is closed under inverses. Exactly one step is wrong. Which one, and why?
 
 1. Let $g \in S$, so $gHg^{-1} \subseteq H$.
@@ -668,7 +670,7 @@ Steps 1, 2 and 3 are correct: step 3 is the true inclusion $H \subseteq g^{-1}Hg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, in some order, prove: *if every subgroup of a group $G$ is finitely generated, then every ascending sequence $H_1 \subseteq H_2 \subseteq \cdots$ of subgroups of $G$ is eventually constant.* Put the lines of the proof in order. Two lines do not belong.
 
 - A. Let $H_1 \subseteq H_2 \subseteq \cdots$ be subgroups of $G$, and let $U$ be their union.
@@ -695,7 +697,7 @@ X is false: $\mathbb{Z}$ is finitely generated and has infinitely many subgroups
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.10 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.10 form=prove marking=judged level=3 check=attacked -->
 **Exercise 10.** (a) Prove that if a group $G$ satisfies the ascending chain condition on subgroups, then every subgroup of $G$ is finitely generated.
 (b) Show that the additive group $\mathbb{Q}$ is not finitely generated, and write down an infinite strictly ascending sequence of its subgroups.
 
@@ -714,7 +716,7 @@ With Exercise 9 this gives: a group satisfies the ACC on subgroups if and only i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.11 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.11 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 11.** Find an example of each, or prove that none exists.
 
 (a) A group with the descending and not the ascending chain condition on subgroups.
@@ -741,7 +743,7 @@ With Exercise 9 this gives: a group satisfies the ACC on subgroups if and only i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find the greatest length of a chain of subgroups in $C_n$ (in terms of $n$), $S_3$, $D_4$, $A_4$, $S_4$ and $A_5$.
 
 <details>
@@ -766,7 +768,7 @@ So all six attain the bound. The part of the theorem on prime powers supplies th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.13 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.13 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 13.** (a) Split the positive divisors of $36$, under divisibility, into as few antichains as possible, and show that fewer will not do.
 (b) Let $r, s \ge 1$. Show that a finite poset with more than $rs$ elements has a chain of more than $r$ elements or an antichain of more than $s$ elements, and that $rs$ elements are not enough.
 (c) Now exchange the roles: what is the fewest number of chains that cover a finite poset, compared with its width? Test the divisors of $30$ and the subgroups of $V_4$, and state what you find.
@@ -788,7 +790,7 @@ What else a reader might find: removing the maximal elements from the top, as in
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a finite group. Prove that the subgroups of $G$ form a chain if and only if $G$ is cyclic of prime power order. Show by an example that "finite" cannot be dropped from "only if".
 
 <details>
@@ -806,7 +808,7 @@ What else a reader might find: removing the maximal elements from the top, as in
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.** (a) Let $G$ be a group with the descending chain condition on subgroups. Prove that every element of $G$ has finite order.
 (b) Prove that an abelian group with both chain conditions on subgroups is finite.
 
@@ -817,7 +819,7 @@ What else a reader might find: removing the maximal elements from the top, as in
 
 (b) Let $G$ be abelian with both conditions. By the ACC and Exercise 10(a), $G$ itself is finitely generated, say $G = \langle g_1, \dots, g_r \rangle$. By (a) each $g_i$ has finite order $n_i$. As $G$ is abelian, every element is a product of the generators and their inverses that can be rearranged as $g_1^{a_1} \cdots g_r^{a_r}$ with integers $a_i$, and since $g_i^{n_i} = e$ each $a_i$ can be taken in $\lbrace 0, \dots, n_i - 1 \rbrace$. So $|G| \le n_1 n_2 \cdots n_r$.
 
-Without "abelian" the step "a finitely generated group of finite exponent is finite" is not available, and in fact the statement fails: Ol'shanskii constructed infinite groups, for large primes $p$, in which every proper non-trivial subgroup has order $p$; their subgroup posets have height $2$, so both conditions hold. These are far beyond this lesson.
+Without "abelian", the ACC and (a) still give a finitely generated group in which every element has finite order; the missing step is "a finitely generated group in which every element has finite order is finite". That step is false in general (this is the general Burnside problem), and so is the statement: Ol'shanskii constructed infinite groups, for large primes $p$, in which every proper non-trivial subgroup has order $p$. Their subgroups are $\lbrace e \rbrace$, subgroups of order $p$, which are pairwise incomparable, and the whole group; so their subgroup posets have height $2$, and both conditions hold. These are far beyond this lesson.
 
 **Techniques.** [[tech.iterate-until-the-chain-stabilises]] in (a): a descending chain of subgroups is built from powers of $g$, and the DCC says it must stop.
 
@@ -825,7 +827,7 @@ Without "abelian" the step "a finitely generated group of finite exponent is fin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.16 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.16 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 16.** The following proves that a subgroup $H \ne \lbrace 0 \rbrace$ of $\mathbb{Z}$ equals $d\mathbb{Z}$, where $d$ is the least positive element of $H$. One step is missing. Supply it.
 
 1. If $n \in H$ and $n \ne 0$, then $-n \in H$, and one of $n, -n$ is positive. So $H$ contains a positive integer.
@@ -848,7 +850,7 @@ The minimality of $d$, from the well-ordering of $\mathbb{N}$ in step 2, is used
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.17 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.17 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 17.** True or false? Give a proof or a witness.
 
 (a) Every non-empty subset of a chain is a chain.
@@ -872,13 +874,13 @@ The minimality of $d$, from the well-ordering of $\mathbb{N}$ in step 2, is used
 
 (e) As in (b): among the antichains containing the given one, one with the most elements is a maximal antichain.
 
-**Techniques.** None from the registry. Parts (b) and (e) take a largest object in a finite set; (c) and (d) give witnesses.
+**Techniques.** [[tech.choose-an-extremal-object]] in (b) and (e): a chain, or an antichain, with the most elements among those containing the given one is chosen, and it is maximal because a larger one would have more elements. Parts (c) and (d) give witnesses.
 
 **Where else.** [[grp.order.zorn]], which replaces the finite choice in (b) by Zorn's lemma, giving the Hausdorff maximality principle ([[grp.order.hausdorff-maximality]]); Exercise 2.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.18 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.chains-and-antichains.18 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 18.** Let $P$ and $Q$ be posets with no element in common.
 
 (a) Prove that the disjoint sum $P \sqcup Q$ and the ordinal sum $P \oplus Q$ of [[grp.order.disjoint-and-ordinal-sum]] are partial orders on $P \cup Q$.
@@ -913,13 +915,13 @@ For example, with $P$ a chain of three elements and $Q$ an antichain of two: $P 
 
 **[[tech.compare-sizes-to-force-equality]]: prove an inclusion and let a count give equality.** Used in Proof A of [[grp.order.conjugates-form-antichain]], with the order of $H$ or its index as the count; Exercise 8 shows the move breaking when the count is infinite. Where else: [[grp.cosets.lagrange]]; [[grp.order.finite-injective-iff-surjective]].
 
-**[[tech.choose-an-extremal-object]]: choose a largest or smallest object and show it has the property.** Used in Exercise 10 (a maximal finitely generated subgroup), Exercise 14 (a cyclic subgroup of greatest order), Exercise 17(b), (e) and Proof A of [[grp.order.height-and-levels]] (a longest chain ending at $x$). Where else: [[grp.abelian.finite-structure]]; [[grp.sylow.containment]].
+**[[tech.choose-an-extremal-object]]: choose a largest or smallest object and show it has the property.** Used in Exercise 10 (a maximal finitely generated subgroup), Exercise 14 (a cyclic subgroup of greatest order), Exercise 17(b), (e) (a chain or antichain with the most elements) and Proof A of [[grp.order.height-and-levels]] (a longest chain ending at $x$). Where else: [[grp.abelian.finite-structure]]; [[grp.sylow.containment]].
 
 **[[tech.take-least-exponent-and-divide]].** Used in Exercise 16 and [[grp.order.eg-well-ordering-of-n]]. Where else: [[grp.foundations.subgroups-of-cyclic]]; [[grp.foundations.order-of-element]].
 
-**[[tech.dualise-the-statement]].** Used for the descending half of [[grp.order.acc-iff-maximal-condition]], Exercise 11(d), and in the analysis of [[grp.order.false-acc-implies-dcc]], which shows that dualising a poset is not the same as dualising a statement about subgroups. Where else: [[grp.order.poset]]; [[grp.order.lattice]].
+**[[tech.dualise-the-statement]].** Used for the descending half of [[grp.order.acc-iff-maximal-condition]] (whose dual form Exercise 11(d) then applies), and in the analysis of [[grp.order.false-acc-implies-dcc]], which shows that dualising a poset is not the same as dualising a statement about subgroups. Where else: [[grp.order.poset]]; [[grp.order.lattice]].
 
-**[[tech.drop-a-hypothesis]].** Used in the false statements: finiteness from [[grp.order.chain-length-bound]] ($\mathbb{Z}$), the three hypotheses of [[grp.order.conjugates-form-antichain]], directedness and finite generation in [[grp.order.false-union-of-chain-of-proper]], finiteness in Exercise 14. Where else: [[grp.order.false-unique-maximal-is-greatest]].
+**[[tech.drop-a-hypothesis]].** Used in the statements and false statements: finiteness from [[grp.order.chain-length-bound]] ($\mathbb{Z}$); the three hypotheses of [[grp.order.conjugates-form-antichain]], all dropped at once; directedness from [[grp.order.union-of-chain-of-subgroups]] ($V_4$); finite generation in [[grp.order.false-union-of-chain-of-proper]]. Exercise 14 asks for the same check on finiteness in its statement, so its solution does not choose the move and is not tagged. Where else: [[grp.order.false-unique-maximal-is-greatest]].
 
 **[[tech.search-the-small-groups-first]].** Used to find the witness $A_4$ in [[grp.order.false-all-maximal-chains-same-length]] and $S_4$ in Exercise 11(c). Where else: [[grp.zoo.counterexamples]].
 
@@ -936,7 +938,7 @@ Two moves of this lesson have no entry in the registry, and are recorded for the
 - *Grade by height*: assign to each element of a finite poset the length of a longest chain ending there; the grade rises strictly along the order, so each grade is an antichain. Used in Proof A of [[grp.order.height-and-levels]], [[grp.order.eg-levels-of-a-p-group]], Exercises 5 and 13(a).
 - *Finitely many elements lie in one member*: finitely many elements of the union of a chain (or directed family) lie together in one member. Used in the proof of [[grp.order.union-of-chain-of-subgroups]], [[grp.order.false-union-of-chain-of-proper]], Exercises 7 and 9.
 
-Exercises 2, 3, 12, 17 and 18 use none of the registered techniques; each says so.
+Exercises 2, 3, 5, 9, 12, 13 and 18 use none of the registered techniques; each says so.
 
 ## Connections
 
@@ -948,7 +950,20 @@ Exercises 2, 3, 12, 17 and 18 use none of the registered techniques; each says s
 
 ## Check record
 
-**Attack.** None yet. No second agent has read this lesson; no unit is marked `attacked`.
+**Attack, round 1.** The first attack, on 5 December 2026, by a second agent given only this file. It read the whole lesson, so every unit has been examined and every unit is marked `attacked`. It confirmed by computation: the subgroup counts, heights, widths and levels of $S_3$, $D_4$ and $C_2 \times C_2 \times C_2$; that the maximal chains of $A_4$ have lengths $2$ and $3$; the orders of the maximal subgroups of $S_4$; the witnesses in $D_4$ and $A_5$; the seven subgroups of order $4$ of $C_2 \times C_2 \times C_2$; the divisor posets of Exercises 1, 6 and 13(a); the widths of the divisors of $p^a q^b$; the four-element witness to the false statement on maximal antichains; and the $219$ and $4231$ partial orders on four and five labelled points, with the fact that five points force a chain or an antichain of three. By hand it re-derived every proof and Exercises 3, 4, 7 to 12 and 14 to 18. It raised 10 objections: 2 errors, 4 unclear, 4 nits. The writer checked the mathematics of each before acting on it, and accepted all 10. None is open and no unit is disputed.
+
+1. **[[x.grp.order.chains-and-antichains.02]]** (error). The closing remark offered $\mathbb{Z}$ in its usual order as a poset in which (c) fails. The exercise assumes that $P$ has a maximal element, and $\mathbb{Z}$ has none, so it is no witness. Checked and confirmed. *Fixed:* the witness is now the disjoint sum $\mathbb{Z} \sqcup \lbrace \ast \rbrace$. Its only maximal element is $\ast$, so $M = \lbrace \ast \rbrace$; the maximal chain $\mathbb{Z}$ contains no element of $M$; and $\lbrace \ast, 0 \rbrace$ is an antichain, so $M$ is not a maximal antichain. Both halves of (c) fail. The $\mathbb{Z}$ witness of Exercise 17(c), whose statement has no such hypothesis, stays.
+2. **[[grp.order.false-all-maximal-chains-same-length]]** (error). "Why it is tempting" called composition series "maximal chains of a special kind". A composition series is in general not a maximal chain of subgroups: $\lbrace e \rbrace \trianglelefteq A_5$ is a composition series of length $1$, since $A_5$ is simple, while $A_5$ has maximal chains of subgroups of length $4$. Checked and confirmed. *Fixed:* the sentence now describes a composition series as a chain from $\lbrace e \rbrace$ to $G$ in which each term is normal in the next, maximal among such chains (a subnormal series that cannot be refined), and says that it is in general not a maximal chain of subgroups, with the reason (in a simple group of non-prime order, $\lbrace e \rbrace < G$ is a composition series and is not a maximal chain). The unit's concrete claims are unchanged, so the script is unchanged.
+3. **[[grp.order.conjugates-form-antichain]]** (unclear). "None of the three hypotheses can simply be dropped" misread the theorem: the hypothesis is a disjunction, so dropping one disjunct leaves a true, weaker theorem, and the witness fails all three at once. *Fixed:* "The three hypotheses cannot all be dropped", with the witness failing all three, and a sentence saying that dropping one leaves a true theorem. The entry for [[tech.drop-a-hypothesis]] in the section on techniques now says the three are dropped at once.
+4. **[[grp.order.well-founded-induction]]** and **[[grp.order.well-founded-induction.proof-minimal-counterexample]]** (unclear). The statement ended "Equivalently: a non-empty set of elements at which $\Phi$ fails has a minimal member", which is an instance of the hypothesis (the minimal condition), not a form of the conclusion; the proof's "The equivalent form is what was used" repeated the confusion. *Fixed:* the statement now ends with the conclusion, followed by the idea of the proof, labelled as such; the sentence in the proof now says that the minimal condition was used once, to give the minimal member of the set of counterexamples.
+5. **[[x.grp.order.chains-and-antichains.15]]** (unclear). The remark after (b) said the missing step without "abelian" is "a finitely generated group of finite exponent is finite"; but (a) gives only that every element has finite order, not a bound on the orders. *Fixed:* the remark now names the step that is missing, "a finitely generated group in which every element has finite order is finite" (the general Burnside problem), and says that it is false in general. The existence of Ol'shanskii's groups is quoted, not derived here; the inference drawn from their stated property was checked and stands: every proper non-trivial subgroup has order $p$, so the subgroups are $\lbrace e \rbrace$, pairwise incomparable subgroups of order $p$, and the whole group; the height is $2$ and both chain conditions hold. The remark now says this.
+6. **[[grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member]]**, closing remark (unclear). "Which is why 'finitely generated' fails only in the way Exercise 7 describes" made no precise claim. *Fixed:* the remark now says that if $U$ is finitely generated it equals the member containing its generators, so the union of an infinite strictly ascending sequence of subgroups is never finitely generated.
+7. **[[grp.order.eg-divisibility-chains]]** (nit). The example orders the positive integers but wrote $(\mathbb{N}, \mid)$, while the lesson sets $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, and $0$ is the top under divisibility; and "a chain of infinite length" used length, which is defined only for finite chains. *Fixed:* the unit now says "the positive integers under divisibility", and that the finite sub-chains of the powers of $2$ have unbounded length.
+8. **[[grp.order.eg-chain-conditions-in-groups]]** and **[[grp.order.false-union-of-chain-of-proper]]** (nit). $\tfrac{1}{n!}\mathbb{Z} \subsetneq \tfrac{1}{(n+1)!}\mathbb{Z}$ is false at $n = 0$, since $0! = 1! = 1$. *Fixed:* both units now say $n \ge 1$. The script already started at $n = 1$; it now also asserts $0! = 1!$.
+9. **[[grp.order.false-acc-implies-dcc]]** (nit). "Up to the bottom element" was wrong: $n\mathbb{Z} \mapsto n$ is an isomorphism from the dual of the subgroups of $\mathbb{Z}$ onto all of $(\mathbb{N}, \mid)$, with $\lbrace 0 \rbrace \mapsto 0$, the top. Checked and confirmed. *Fixed:* the qualifier is gone; the unit gives the map, the reason it is an isomorphism, and where $\lbrace 0 \rbrace$ goes.
+10. **Section on techniques**, with **[[x.grp.order.chains-and-antichains.17]]** (nit). The section credited [[tech.choose-an-extremal-object]] to Exercise 17(b), (e), which said "None from the registry"; the summary of exercises using no technique left out 5, 9 and 13; and [[tech.drop-a-hypothesis]] credited directedness to [[grp.order.false-union-of-chain-of-proper]], while the $V_4$ witness is in [[grp.order.union-of-chain-of-subgroups]]. *Fixed:* Exercise 17(b) and (e) do make the registry's move (a chain or antichain with the most elements is chosen, and a larger one would have more), so its solution now tags [[tech.choose-an-extremal-object]]; the summary now reads "Exercises 2, 3, 5, 9, 12, 13 and 18"; directedness is credited to [[grp.order.union-of-chain-of-subgroups]]. Reconciling the whole section with every exercise's **Techniques** line found two more mismatches of the same kind, also fixed: [[tech.dualise-the-statement]] listed Exercise 11(d), which applies the dual form of a theorem and is not tagged (the entry now says so), and [[tech.drop-a-hypothesis]] listed Exercise 14, whose statement itself asks for the check on finiteness (the entry now says why it is not tagged).
+
+**Units whose text changed after round 1.** For the errors and unclear points (objections 1 to 6): [[x.grp.order.chains-and-antichains.02]], [[grp.order.false-all-maximal-chains-same-length]], [[grp.order.conjugates-form-antichain]], [[grp.order.well-founded-induction]], [[grp.order.well-founded-induction.proof-minimal-counterexample]], [[x.grp.order.chains-and-antichains.15]], [[grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member]]. For the nits (objections 7 to 10): [[grp.order.eg-divisibility-chains]], [[grp.order.eg-chain-conditions-in-groups]], [[grp.order.false-union-of-chain-of-proper]], [[grp.order.false-acc-implies-dcc]], [[x.grp.order.chains-and-antichains.17]]; also the section on techniques, the front matter (`checks`) and this record. These changes have not been attacked again.
 
 **Script.** `checks/chains_and_antichains.py` builds groups as permutation groups and finds all their subgroups by closing the cyclic subgroups under joins; the counts of subgroups of $S_3$, $D_4$, $Q_8$, $A_4$, $C_2^3$, $S_4$, $A_5$ ($6, 10, 6, 10, 16, 30, 59$) and of $C_1, \dots, C_{12}$ anchor the enumeration. It asserts every concrete claim of the units marked `script`:
 
@@ -960,6 +975,6 @@ Exercises 2, 3, 12, 17 and 18 use none of the registered techniques; each says s
 - [[grp.order.false-maximal-antichain-meets-chains]]: the four-element witness.
 - Exercises 1, 4 (the witness in (c)), 5 (all $4231$ posets on five labelled points, generated by adding one point at a time and counted against the known sequence $1, 1, 3, 19, 219, 4231$; and the four-point witness), 6 ($n \le 5$; $p, q \in \lbrace 2, 3, 5 \rbrace$ with $a \le 3$, $b \le 2$; $p \in \lbrace 2, 3, 5 \rbrace$), 12 (including $C_n$ for $n \le 12$ and divisor posets up to $199$), 13 (the levels of the divisors of $36$, the chain covers, and sharpness for $r, s \le 3$), 18 (four pairs of small posets).
 
-Exercises 11, 14 and 17 contain claims about infinite objects (the Prüfer group, $\mathbb{Z}$, an infinite antichain), so they are marked `none`, although the script asserts their finite parts: the eight maximal subgroups of $S_4$ in 11(c); the groups of order at most $12$ in the list whose subgroups form a chain, and the divisor posets up to $199$, for 14; the witness of 17(d).
+Exercises 11, 14 and 17 contain claims about infinite objects (the Prüfer group, $\mathbb{Z}$, an infinite antichain), so they are marked `attacked` and not `script`, although the script asserts their finite parts: the eight maximal subgroups of $S_4$ in 11(c); the groups of order at most $12$ in the list whose subgroups form a chain, and the divisor posets up to $199$, for 14; the witness of 17(d).
 
-Units about infinite groups or posets are marked `none`, even where the script runs a finite sanity check: it checks the conjugation identities of the affine witness for $|m| \le 20$ ([[grp.order.false-conjugate-inside-is-equal]]), the inclusions $\tfrac{1}{n!}\mathbb{Z} \subsetneq \tfrac{1}{(n+1)!}\mathbb{Z}$ for $n \le 11$ and that $\tfrac1b \in \tfrac{1}{b!}\mathbb{Z}$ for $b < 60$ ([[grp.order.false-union-of-chain-of-proper]]), the orders of $\tfrac{a}{2^m} + \mathbb{Z}$ for $m \le 7$ and the subgroup chains of $C_2, C_4, C_8$ (the pair), finite pieces of the divisibility example, and that no conjugate of a subgroup of $S_4$ or $A_4$ lies strictly inside it ([[grp.order.conjugates-form-antichain]]). These do not earn the mark `script`. The general theorems and all proofs are not checked by script.
+Units about infinite groups or posets are marked `attacked` and not `script`, even where the script runs a finite sanity check: it checks the conjugation identities of the affine witness for $|m| \le 20$ ([[grp.order.false-conjugate-inside-is-equal]]), the inclusions $\tfrac{1}{n!}\mathbb{Z} \subsetneq \tfrac{1}{(n+1)!}\mathbb{Z}$ for $1 \le n \le 11$, with $0! = 1!$ to show why $n$ starts at $1$, and that $\tfrac1b \in \tfrac{1}{b!}\mathbb{Z}$ for $b < 60$ ([[grp.order.false-union-of-chain-of-proper]]), the orders of $\tfrac{a}{2^m} + \mathbb{Z}$ for $m \le 7$ and the subgroup chains of $C_2, C_4, C_8$ (the pair), finite pieces of the divisibility example, and that no conjugate of a subgroup of $S_4$ or $A_4$ lies strictly inside it ([[grp.order.conjugates-form-antichain]]). These do not earn the mark `script`. The general theorems and all proofs are not checked by script.

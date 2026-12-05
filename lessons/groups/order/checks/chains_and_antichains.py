@@ -395,6 +395,7 @@ for f in samples:
 print("sanity grp.order.false-conjugate-inside-is-equal (finite instances)")
 
 # --- grp.order.false-union-of-chain-of-proper (finite sanity check) --------------------
+assert factorial(0) == factorial(1)  # why the chain (1/n!)Z starts at n = 1: at n = 0 the step is not strict
 for n in range(1, 12):
     assert (Fraction(1, factorial(n)) / Fraction(1, factorial(n + 1))).denominator == 1  # (1/n!)Z in (1/(n+1)!)Z
     assert (Fraction(1, factorial(n + 1)) / Fraction(1, factorial(n))).denominator != 1  # strictly

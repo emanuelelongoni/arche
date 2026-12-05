@@ -660,7 +660,23 @@ for G_ in C4C4.subgroups():
         Mk = frozenset(x for x in G_ if x[0] == 0)  # kernel of the first projection
         Nk = frozenset(x for x in G_ if x[1] == 0)
         assert Mk & Nk == {C4C4.e} and quotient_is_c4(Gs, Mk) and quotient_is_c4(Gs, Nk), U_
+        # Round 2, the case split of the choice paragraph: |M| = |N| = |G|/4, |MN| = |M| |N|,
+        # |N| is 1, 2 or 4, and MN = G exactly when |N| = 4.
+        assert len(Mk) == len(Nk) == Gs.n // 4 and len(Nk) in (1, 2, 4), U_
+        assert len(Gs.prod(Mk, Nk)) == len(Mk) * len(Nk), U_
+        assert (Gs.prod(Mk, Nk) == frozenset(Gs.E)) == (len(Nk) == 4), U_
 assert found == {(4, 4, 1), (8, 4, 3), (16, 4, 3)}, (U_, found)  # C4, C4 x C2, C4 x C4
+# Round 2, the case |N| = 2 by brute force: among the five groups of order 8 (C8, C4 x C2, C2^3, D4, Q8)
+# only C4 x C2 has normal M, N with M meet N = e and both quotients C4; there M and N are distinct
+# central subgroups of order 2, so |Z(G)| >= 4.
+for i, G in enumerate(groups8):
+    pairs = [(A, B) for A in G.subgroups() for B in G.subgroups()
+             if G.is_normal(A) and G.is_normal(B) and A & B == {G.e}
+             and quotient_is_c4(G, A) and quotient_is_c4(G, B)]
+    assert bool(pairs) == (i == 1), (U_, i)
+    for A, B in pairs:
+        Z = G.centre()
+        assert len(A) == len(B) == 2 and A != B and A <= Z and B <= Z and len(Z) >= 4, U_
 ab8 = {"C8": cyclic(8), "C4xC2": direct(cyclic(4), cyclic(2)), "C2^3": direct(direct(cyclic(2), cyclic(2)), cyclic(2))}
 assert {k: max(G.order(x) for x in G.E) for k, G in ab8.items()} == {"C8": 8, "C4xC2": 4, "C2^3": 2}, U_
 G42 = direct(cyclic(4), cyclic(2))

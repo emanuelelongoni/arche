@@ -380,6 +380,20 @@ ak = e7
 for k in range(0, 7):
     assert conj(ak, x7) == xp(pow(4, k, 7))   # a^{-k} x a^{k} = x^{4^k}
     ak = mul(inv(a7), ak)
+# the witness for k = -1, with x : q -> q + 1 and t = 2 (x is the map called t above)
+xq = (Fr(1), Fr(1))
+assert aconj(a, xq) == apow(xq, 2)
+assert aconj(ainv(a), xq) == (Fr(1), Fr(1, 2)) and Fr(1, 2).denominator != 1
+assert all(apow(xq, m) == (Fr(1), Fr(m)) for m in range(-30, 31))  # x has infinite order
+# t = -1 with x of infinite order: the infinite dihedral group as maps of Q,
+# a : q -> -q, x : q -> q + 1; a^k x a^{-k} = x^{(-1)^k} for every integer k
+ad = (Fr(-1), Fr(0))
+assert aconj(ad, xq) == apow(xq, -1) == (Fr(1), Fr(-1))
+for k in range(-12, 13):
+    assert aconj(apow(ad, k), xq) == apow(xq, 1 if k % 2 == 0 else -1)
+# t = 1 is the commuting case: a power of a translation, here a = x^3
+for k in range(-12, 13):
+    assert aconj(apow(apow(xq, 3), k), xq) == xq
 done("x.grp.cosets.conjugation.05")
 
 # --- x.grp.cosets.conjugation.01 ------------------------------------------------------
@@ -388,6 +402,7 @@ assert conj(P("(1 2 3)", 4), P("(1 2)(3 4)", 4)) == P("(2 3)(1 4)", 4)
 assert conj(r, s) == D["r2s"] and conj(s, r) == D["r3"]
 assert qmul(qmul(qi, qj), qinv(qi)) == neg(qj)
 assert qmul(qmul(qj, qi), qinv(qj)) == neg(qi)
+assert qmul(qj, qi) == neg(qk) and qmul(qk, qj) == neg(qi)
 assert mconj(Pu, M(1, 0, 0, 2)) == M(1, 1, 0, 2)
 done("x.grp.cosets.conjugation.01")
 
@@ -410,6 +425,25 @@ assert cl(S4, P("(1 2)(3 4)", 4)) == cl(A4, P("(1 2)(3 4)", 4)) == dbl
 assert mul(P("(1 2)", 4), P("(1 2)(3 4)", 4)) == mul(P("(1 2)(3 4)", 4), P("(1 2)", 4))
 C123 = frozenset(g for g in S4 if mul(g, P("(1 2 3)", 4)) == mul(P("(1 2 3)", 4), g))
 assert C123 == frozenset({e4, P("(1 2 3)", 4), P("(1 3 2)", 4)}) and C123 <= A4
+# the remark on index 2: HC is H or G according as C <= H or not, and Cl_G(h) is Cl_H(h)
+# when C is not inside H, and otherwise the union of two disjoint H-classes of equal size
+idx2 = [(S3, A3), (S4, A4)]
+for n in (5, 6):
+    rn, sn, en, els = dihedral(n)
+    idx2.append((frozenset(els.values()), frozenset(els[("r", k)] for k in range(n))))
+for G, H in idx2:
+    assert 2 * len(H) == len(G)
+    gout = next(g for g in G if g not in H)
+    for hh in H:
+        C = frozenset(g for g in G if mul(g, hh) == mul(hh, g))
+        HC = frozenset(mul(k, cc) for k in H for cc in C)
+        assert HC == (H if C <= H else G)
+        ClG, ClH, ClH2 = cl(G, hh), cl(H, hh), cl(H, conj(gout, hh))
+        assert ClG == ClH | ClH2 and len(ClH) == len(ClH2) and ClG <= H
+        if C <= H:
+            assert not (ClH & ClH2) and len(ClG) == 2 * len(ClH)
+        else:
+            assert ClG == ClH
 done("x.grp.cosets.conjugation.06")
 
 # --- x.grp.cosets.conjugation.07 ------------------------------------------------------
@@ -434,6 +468,7 @@ assert frozenset(dbl | {e4}) in subsA4
 assert conj(P("(1 2 3)", 4), P("(1 2)(3 4)", 4)) == P("(2 3)(1 4)", 4)
 assert conj(P("(1 3 2)", 4), P("(1 2)(3 4)", 4)) == P("(3 1)(2 4)", 4)
 assert [P(t, 4)[3] for t in ["(1 2)(3 4)", "(1 3)(2 4)", "(1 4)(2 3)"]] == [2, 1, 0]
+assert frozenset(p for p in A4 if p[3] == 3) == perm_group(["(1 2 3)"], 4) == frozenset({e4, P("(1 2 3)", 4), P("(1 3 2)", 4)})
 for sg in A4:
     assert conj_set(sg, perm_group(["(1 2 3)"], 4)) == perm_group(["(%d %d %d)" % tuple(sg[i] + 1 for i in range(3))], 4)
 assert conj(P("(1 3)(2 4)", 4), P("(1 2)", 4)) == P("(3 4)", 4)
@@ -477,6 +512,10 @@ assert cl(A4, P("(1 2 3)", 4)) == three_a and P("(1 3 2)", 4) in three_b
 centre_A4 = [z for z in A4 if all(mul(g, z) == mul(z, g) for g in A4)]
 assert centre_A4 == [e4]
 done("grp.cosets.false-element-conjugate-to-inverse")
+
+# --- x.grp.cosets.conjugation.11 (the witness that line C is false in general) ----
+assert conj_set(P("(1 3)", 3), H12) == frozenset({e3, P("(2 3)", 3)}) != H12
+done("x.grp.cosets.conjugation.11")
 
 # --- x.grp.cosets.conjugation.12 ------------------------------------------------------
 for n in range(3, 13):
@@ -537,6 +576,9 @@ done("x.grp.cosets.conjugation.16")
 # --- x.grp.cosets.conjugation.17 ------------------------------------------------------
 assert mconj(Pu, M(1, 0, 0, 2)) == M(1, 1, 0, 2)
 assert mconj(M(0, 1, 1, 0), M(1, 1, 0, 1)) == M(1, 0, 1, 1)
+# (a) by eigenvectors: (1, 0) and (1, 1) are eigenvectors of B for 1 and 2, the columns of Pu
+B17 = M(1, 1, 0, 2)
+assert Pu == M(1, 1, 0, 1) and mmul(mmul(minv(Pu), B17), Pu) == M(1, 0, 0, 2)
 for Pm in [Pu, M(0, 1, 1, 0), M(2, 1, 5, 3), M(1, 2, 3, 4)]:
     assert mconj(Pm, I2) == I2
 assert det(M(2, 0, 0, 1)) == 2 and det(M(1, 0, 0, 3)) == 3

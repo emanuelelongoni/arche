@@ -438,6 +438,21 @@ def check_ex05():
     report(uid, "H = <(1 2 3 4)>, N = V_4: HN/N has order 2 while H has order 4; (1 3)(2 4) and e give one coset")
 
 
+def check_ex06():
+    uid = "x.grp.homs.second-isomorphism.06"
+    # the claim against line G: in S_3, A_3 is normalised by <(1 2)> and does not normalise it
+    A3 = gen(3, [_cyc(3, [(1, 2, 3)])])
+    T = gen(3, [_cyc(3, [(1, 2)])])
+    assert all(frozenset(mul(mul(h, x), inv(h)) for x in A3) == A3 for h in T)
+    assert not all(frozenset(mul(mul(n, x), inv(n)) for x in T) == T for n in A3)
+    # the six admissible orders: A first, F last, B before C, D before E
+    from itertools import permutations
+    ok = {"".join(o) for o in permutations("ABCDEF")
+          if o[0] == "A" and o[-1] == "F" and o.index("B") < o.index("C") and o.index("D") < o.index("E")}
+    assert ok == {"ABCDEF", "ABDCEF", "ABDECF", "ADBCEF", "ADBECF", "ADEBCF"}
+    report(uid, "in S_3, A_3 is normalised by <(1 2)> and does not normalise it; the six admissible orders are as listed")
+
+
 def check_ex07():
     uid = "x.grp.homs.second-isomorphism.07"
     N = V4
@@ -477,7 +492,11 @@ def check_ex07():
     part0 = [{1, 3}, {2, 4}]
     assert D0 == frozenset(p for p in S4 if all({p[i - 1] for i in B} in part0 for B in part0))
     assert any(frozenset(mul(mul(g, x), inv(g)) for x in D0) == D for g in S4)
-    report(uid, "orders of HV_4/V_4 in S_4: 2, 3, 2, 6 for <(1 2)>, <(1 2 3)>, <(1 2),(3 4)>, S_3; the order-8 product is <(1 3 2 4), (1 2)>, dihedral, the stabiliser of {{1,2},{3,4}}, conjugate to <(1 2 3 4), (1 3)>")
+    # round 2: the marking rule says S_4 has three subgroups of order 8, each dihedral (each a conjugate of D)
+    eights = {P for P in (gen(4, [x, y]) for x in S4 for y in S4) if len(P) == 8}
+    assert len(eights) == 3
+    assert all(any(frozenset(mul(mul(g, x), inv(g)) for x in D) == P for g in S4) for P in eights)
+    report(uid, "orders of HV_4/V_4 in S_4: 2, 3, 2, 6 for <(1 2)>, <(1 2 3)>, <(1 2),(3 4)>, S_3; the order-8 product is <(1 3 2 4), (1 2)>, dihedral, the stabiliser of {{1,2},{3,4}}, conjugate to <(1 2 3 4), (1 3)>; S_4 has three subgroups of order 8, all conjugate")
 
 
 def check_ex09():
@@ -618,6 +637,7 @@ if __name__ == "__main__":
     check_ex02()
     check_ex04()
     check_ex05()
+    check_ex06()
     check_ex07()
     check_ex09()
     check_ex10()

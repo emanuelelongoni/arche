@@ -312,6 +312,17 @@ for p in (2, 3, 5, 7):
             assert H.comm(H.pw(x, m), H.pw(y, n)) == (0, 0, (m * n) % p)
     for n in range(0, 9):
         assert H.pw(H.mul(x, y), n) == (n % p, n % p, (n * (n + 1) // 2) % p)
+for k in range(1, 8):
+    # the power formula at n = -k, via the inverse (a, b, z)^-1 = (-a, -b, -z + ab)
+    assert sympy.expand(g.inv() ** k - M(-k * a1, -k * b1, -k * c1 + a1 * b1 * (k * (k + 1) // 2))) == sympy.zeros(3)
+    n_ = -k
+    assert (n_ * (n_ - 1)) // 2 == k * (k + 1) // 2
+for p in (2, 3, 5, 7):
+    H = heis(p)
+    for n in range(-8, 9):
+        assert H.pw(H.mul((1, 0, 0), (0, 1, 0)), n) == (n % p, n % p, (n * (n + 1) // 2) % p)
+        assert H.prod(H.pw((1, 0, 0), n), H.pw((0, 1, 0), n), H.pw(H.comm((0, 1, 0), (1, 0, 0)), n * (n - 1) // 2)) \
+            == (n % p, n % p, (n * (n + 1) // 2) % p)
 done("grp.solvable.eg-commutators-in-heisenberg")
 
 # --- grp.solvable.eg-commutator-subgroups-in-s4 ----------------------------------------------
@@ -330,6 +341,15 @@ assert S4G.comm_sub({P("", 4), P("(1 2)", 4)}, {P("", 4), P("(3 4)", 4)}) == {P(
 H12, H23 = {P("", 4), P("(1 2)", 4)}, {P("", 4), P("(2 3)", 4)}
 assert S4G.comm_sub(H12, H23) == {P("", 4), P("(1 2 3)", 4), P("(1 3 2)", 4)}
 assert all(sign(S4G.comm(g, a)) == 1 for g in S4 for a in S4)
+w = P("(1 3)(2 4)", 4)
+others = {P("(1 2)(3 4)", 4), P("(1 4)(2 3)", 4)}
+for gen in (P("(1 2 3 4)", 4), P("(1 3)", 4)):
+    assert S4G.conj(gen, w) == w and {S4G.conj(gen, v) for v in others} == others
+assert S4G.mul(w, P("(1 2)(3 4)", 4)) == P("(1 4)(2 3)", 4) and S4G.mul(w, P("(1 4)(2 3)", 4)) == P("(1 2)(3 4)", 4)
+assert all(S4G.conj(d, v) in {v, S4G.mul(w, v)} for d in D4 for v in V4)
+cset = {S4G.comm(h, k) for h in H12 for k in H23}
+assert cset == {P("", 4), P("(1 3 2)", 4)} and S4G.pw(P("(1 3 2)", 4), 2) == P("(1 2 3)", 4) not in cset
+assert sum(1 for h in H12 for k in H23 if S4G.comm(h, k) == S4G.e) == 3
 done("grp.solvable.eg-commutator-subgroups-in-s4")
 
 # --- grp.solvable.false-commutator-is-multiplicative ------------------------------------------
@@ -417,6 +437,7 @@ assert all(F21.conj(F21.inv(F21.mul(a, b)), F21.comm(a, b)) == F21.comm(F21.inv(
 # in S_n every element is conjugate to its inverse (same cycle type): so no witness lives in S_3 or S_4
 for G, E in ((S3G, S3), (S4G, S4)):
     assert all(any(G.conj(g, G.comm(a, b)) == G.comm(b, a) for g in E) for a in E for b in E)
+assert P("(1 3 2)", 4) not in {S4G.conj(g, P("(1 2 3)", 4)) for g in A4}
 done("x.grp.solvable.commutators.09")
 
 # --- x.grp.solvable.commutators.11 ---------------------------------------------------------
@@ -453,6 +474,27 @@ x, y = P("(1 2)", 3), P("(1 2 3)", 3)
 cc = S3G.comm(x, y)
 assert all(S3G.comm(x, S3G.pw(y, n)) == S3G.pw(cc, n) for n in range(-6, 7))
 assert S3G.comm(S3G.pw(x, 2), y) == S3G.e != S3G.pw(cc, 2)
+# what else: the S_3 witness of the false statement admits k = 1 at n = 2
+x, y = P("(1 2)", 3), P("(1 2 3)", 3)
+cc = S3G.comm(x, y)
+assert S3G.pw(S3G.mul(x, y), 2) == S3G.e == S3G.prod(S3G.pw(x, 2), S3G.pw(y, 2), cc)
+# the A_4 pair for which no k works
+x, y = P("(2 3 4)", 4), P("(1 2)(3 4)", 4)
+cc = S4G.comm(x, y)
+assert S4G.conj(x, y) == P("(1 3)(2 4)", 4) and cc == P("(1 4)(2 3)", 4)
+assert S4G.mul(cc, y) == S4G.mul(y, cc) and S4G.mul(cc, x) != S4G.mul(x, cc)
+assert S4G.mul(x, y) == P("(1 3 2)", 4) and S4G.pw(S4G.mul(x, y), 2) == P("(1 2 3)", 4)
+assert S4G.pw(x, 2) == P("(2 4 3)", 4) and S4G.mul(P("(2 4 3)", 4), cc)[0] == 2   # sends 1 to 3 (0-based: 0 -> 2)
+for n in (2, 3):
+    lhs = S4G.pw(S4G.mul(x, y), n)
+    rhs = {S4G.prod(S4G.pw(x, n), S4G.pw(y, n), S4G.pw(cc, k)) for k in range(-4, 5)}
+    assert lhs not in rhs
+assert S4G.pw(S4G.mul(x, y), 3) == S4G.e and {S4G.prod(y, S4G.pw(cc, k)) for k in range(2)} == {y, P("(1 3)(2 4)", 4)}
+# the pair (y, x): [y, x] = c^-1 = c commutes with y only, and no k works at n = 2
+assert S4G.comm(y, x) == cc and S4G.mul(y, x) == P("(1 2 4)", 4) and S4G.pw(S4G.mul(y, x), 2) == P("(1 4 2)", 4)
+assert P("(1 4 2)", 4) not in {S4G.prod(S4G.pw(y, 2), S4G.pw(x, 2), S4G.pw(cc, k)) for k in range(-4, 5)}
+assert {S4G.prod(S4G.pw(y, 2), S4G.pw(x, 2), S4G.pw(cc, k)) for k in range(2)} == \
+    {P("(2 4 3)", 4), S4G.mul(P("(2 4 3)", 4), cc)}
 done("x.grp.solvable.commutators.13")
 
 # --- x.grp.solvable.commutators.14 ---------------------------------------------------------

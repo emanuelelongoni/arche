@@ -8,7 +8,7 @@ set of elements with a multiplication `mul(x, y)` meaning "x after y" (the lesso
 right to left). Permutations are tuples p with p[i] the image of i; points are numbered from 0
 here and from 1 in the lesson.
 """
-from itertools import product
+from itertools import permutations as _perms, product
 from math import factorial
 
 from sympy.combinatorics import Permutation, PermutationGroup
@@ -163,6 +163,13 @@ for f, g in product(F20, F20):
     for x in range(5):
         assert (f[0] * ((g[0] * x + g[1]) % 5) + f[1]) % 5 == (amul(f, g)[0] * x + amul(f, g)[1]) % 5
     assert amul(f, g) in F20
+assert (1, 0) in F20
+for f in F20:                                                     # inverse of x -> ax + b is x -> a^{-1}x - a^{-1}b
+    a, b = f
+    ai = pow(a, -1, 5)
+    g = (ai, (-ai * b) % 5)
+    assert g in F20 and amul(f, g) == (1, 0) and amul(g, f) == (1, 0)
+    assert sorted((a * x + b) % 5 for x in range(5)) == list(range(5))   # a bijection of F5
 T5 = frozenset((1, b) for b in range(5))
 assert AFF.is_normal(T5, F20) and AFF.is_abelian(T5)
 assert [pow(2, k, 5) for k in (1, 2, 3, 4)] == [2, 4, 3, 1]
@@ -196,6 +203,10 @@ P3 = perms(3)
 S3 = P3.gen([cyc(3, (1, 2)), cyc(3, (1, 2, 3))])
 assert P3.dl(S3) == 2
 assert P4.comm(cyc(4, (1, 2)), cyc(4, (1, 3))) == cyc(4, (1, 2, 3))
+three_cycles = frozenset(g for g in S4 if sorted(len(c) for c in Permutation(list(g)).cyclic_form) == [3])
+assert len(three_cycles) == 8
+assert frozenset(pmul(pmul(g, cyc(4, (1, 2, 3))), pinv(g)) for g in S4) == three_cycles   # one class
+assert three_cycles <= P4.derived(S4) and P4.gen(three_cycles) == A4
 assert P4.comm(cyc(4, (1, 2, 3)), cyc(4, (1, 2), (3, 4))) == cyc(4, (1, 3), (2, 4))
 assert P4.series(S4) == [S4, A4, V4, frozenset([cyc(4)])] and P4.dl(S4) == 3
 done("grp.solvable.eg-s4-from-v4-and-s3")
@@ -371,6 +382,22 @@ assert MAT.is_normal(Q8, GL23)
 assert MAT.series(GL23) == [GL23, SL23, Q8, frozenset([I2, minusI]), frozenset([I2])] and MAT.dl(GL23) == 4
 GQ, GQ6 = MAT.quotient(GL23, Q8)
 assert len(GQ6) == 6 and not GQ.is_abelian(GQ6)
+# S4 with V4: V4 abelian, not cyclic; S4/V4 is S3; dl(S4) = 3; Aut(V4) is S3; C_{S4}(V4) = V4; A4 does not centralise V4
+assert P4.is_abelian(V4) and max(P4.order(x) for x in V4) == 2 and len(V4) == 4
+SQ_, SQ4_ = P4.quotient(S4, V4)
+assert len(SQ4_) == 6 and not SQ_.is_abelian(SQ4_) and P4.dl(S4) == 3
+nonid = sorted(set(V4) - {cyc(4)})
+autos = []
+for img in _perms(nonid):
+    f = dict(zip(nonid, img))
+    f[cyc(4)] = cyc(4)
+    if all(f[pmul(x, y)] == pmul(f[x], f[y]) for x in V4 for y in V4):
+        autos.append(f)
+assert len(autos) == 6                                           # every permutation of the three is an automorphism
+comp = lambda f, g: {x: f[g[x]] for x in V4}
+assert any(comp(f, g) != comp(g, f) for f in autos for g in autos)   # Aut(V4) is not abelian
+cent = frozenset(g for g in S4 if all(pmul(g, v) == pmul(v, g) for v in V4))
+assert cent == V4 and P4.derived(S4) == A4 and not A4 <= cent
 # S3 x C2 with N = 1 x C2: derived length 2
 S3C2 = frozenset((x, y) for x in S3 for y in (0, 1))
 PR = Grp(lambda u, v: (pmul(u[0], v[0]), (u[1] + v[1]) % 2), lambda u: (pinv(u[0]), u[1]), (cyc(3), 0))

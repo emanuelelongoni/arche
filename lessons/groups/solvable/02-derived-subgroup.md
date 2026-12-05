@@ -21,11 +21,11 @@ assumes:
   - id: grp.homs.first-isomorphism
     reason: Proof B identifies G/M with the image of G in a product of quotients.
   - id: grp.homs.correspondence
-    reason: Proof B shows that a subgroup containing G' is normal by passing to the subgroups of G/G'; functoriality (c) identifies the image of G' in G/N with G'N/N.
+    reason: Proof B shows that a subgroup containing G' is normal by passing to the subgroups of G/G'; functoriality, statement 3, identifies the image of G' in G/N with G'N/N.
   - id: grp.homs.characteristic-subgroup
-    reason: Functoriality (a) says that G' is characteristic; Exercise 3(d) uses that a characteristic subgroup of a normal subgroup is normal.
+    reason: Functoriality, statement 1, says that G' is characteristic; Exercise 3(d) uses that a characteristic subgroup of a normal subgroup is normal.
   - id: grp.products.direct-product
-    reason: Functoriality (d) computes the derived subgroup of a direct product, and Proof B maps G into a product of quotients.
+    reason: Functoriality, statement 4, computes the derived subgroup of a direct product, and Proof B maps G into a product of quotients.
   - id: grp.permutations.sign
     reason: The example on S_n uses that the sign is a homomorphism onto a group of order 2 with kernel A_n.
   - id: grp.permutations.alternating-group
@@ -34,6 +34,20 @@ assumes:
     reason: The example on S_n and Exercise 10 show that every 3-cycle lies in a derived subgroup and conclude with this fact.
   - id: grp.permutations.conjugacy-is-cycle-type
     reason: The second route in the example on S_n, and the example on A_4, conjugate a cycle by relabelling its entries.
+  - id: grp.zoo.dn
+    reason: The example on dihedral groups uses the presentation of D_n by r of order n and s of order 2 with srs^{-1} = r^{-1}, and the list of its 2n elements.
+  - id: grp.cosets.lagrange
+    reason: Exercise 5 gets |G| = |G'| [G:G'] from Lagrange's theorem.
+  - id: grp.classification.order-up-to-7
+    reason: The smallest-witness claim in the false statement about G^ab as a subgroup, and Exercise 14(c), use that every non-abelian group of order at most 7 is S_3.
+  - id: grp.classification.order-8
+    reason: Exercise 1, Exercise 14(c) and the smallest-witness claim use that D_4 and Q_8 are the only non-abelian groups of order 8.
+  - id: grp.classification.order-12
+    reason: Exercise 5 uses the list of groups of order 12 for its uniqueness claim, and Exercise 14(c) for its candidates of order 12.
+  - id: grp.linear.transvections-generate
+    reason: Exercise 12 concludes that SL_2(F_3) lies in the derived subgroup because the elementary transvections generate it.
+  - id: grp.linear.order-of-gl
+    reason: Exercise 12 uses |GL_2(F_3)| = (9-1)(9-3) = 48.
 techniques: [tech.measure-the-failure-with-a-subgroup, tech.define-the-smallest-such-object, tech.map-into-a-product-by-components, tech.work-in-a-quotient, tech.factor-through-the-quotient, tech.translate-into-commutator-language, tech.abelianise, tech.check-on-generators, tech.write-generators-as-commutators, tech.conjugate-by-relabelling, tech.realise-inside-a-concrete-group, tech.compute-with-central-commutators, tech.expand-a-commutator-of-products, tech.trap-a-commutator-in-two-normal-subgroups, tech.pass-through-a-characteristic-subgroup, tech.search-the-small-groups-first]
 connections:
   - from: grp.solvable.derived-subgroup
@@ -51,7 +65,7 @@ connections:
   - from: grp.solvable.derived-series
     rel: uses
     to: grp.solvable.derived-subgroup
-    reason: The derived series is defined by taking the derived subgroup again and again, and its terms are characteristic by functoriality (a) applied at each step.
+    reason: The derived series is defined by taking the derived subgroup again and again, and its terms are characteristic by functoriality, statement 1, applied at each step.
   - from: grp.solvable.perfect-group
     rel: contrasts-with
     to: grp.solvable.solvable-group
@@ -62,7 +76,7 @@ connections:
     reason: S_n' lies in A_n because the sign is a homomorphism to an abelian group whose kernel is A_n.
 checks:
   scripts: [checks/derived_subgroup.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0}
+  attack: {date: 2026-12-04, objections: 11, open: 0, note: "one attacker, given only this file: 0 errors, 2 gaps, 4 unclear, 5 nits; all 11 accepted and answered; the changed units are not yet re-examined"}
 ---
 
 # The derived subgroup and the abelianisation
@@ -75,10 +89,10 @@ Throughout, $G$ is a group with identity $e$. The commutator of $a, b \in G$ is 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.solvable.pair-abelian-quotients-of-s3-and-q8 check=script -->
+<!-- unit: kind=pair id=grp.solvable.pair-abelian-quotients-of-s3-and-q8 check=attacked,script -->
 **Two groups and their abelian quotients.**
 
-*Case 1: $S_3$.* The six permutations of the set with elements $1, 2, 3$ are $e$, the three transpositions and the two $3$-cycles. A normal subgroup is a union of conjugacy classes, and its order divides $6$. The subgroups of order $2$ are not normal: conjugating $(1\,2)$ by $(1\,3)$ gives $(1\,3)(1\,2)(1\,3) = (2\,3)$. So the normal subgroups are $\lbrace e \rbrace$, $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $S_3$. Their quotients:
+*Case 1: $S_3$.* The six permutations of the set with elements $1, 2, 3$ are $e$, the three transpositions and the two $3$-cycles. The order of a subgroup divides $6$. The subgroups of order $2$ are generated by the three transpositions, and none is normal: conjugating a transposition by a different transposition gives the third one, for instance $(1\,3)(1\,2)(1\,3) = (2\,3)$. There is only one subgroup of order $3$, namely $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, because $S_3$ has only two elements of order $3$; it is normal because it has index $2$. So the normal subgroups are $\lbrace e \rbrace$, $A_3$ and $S_3$. Their quotients:
 
 - $S_3 / \lbrace e \rbrace$ is a copy of $S_3$, which is not abelian: $(1\,2)(1\,3) = (1\,3\,2)$ but $(1\,3)(1\,2) = (1\,2\,3)$.
 - $S_3 / A_3$ has order $2$, so it is cyclic and abelian.
@@ -88,7 +102,7 @@ Now compute commutators. Two elements that commute have commutator $e$. Two dist
 
 $$[(1\,2), (1\,3)] = (1\,2)(1\,3)(1\,2)(1\,3) = (1\,2\,3) .$$
 
-A $3$-cycle and a transposition do not commute either, and their commutator is again a $3$-cycle, since the sign of a commutator is $+1$. So the set of all commutators of $S_3$ is exactly $A_3$. Any homomorphism $f$ from $S_3$ to an abelian group $A$ sends $(1\,2\,3)$ to $f([(1\,2),(1\,3)]) = [f(1\,2), f(1\,3)] = e$, because any two elements of $A$ commute.
+Swapping the two transpositions gives the other $3$-cycle: $[(1\,3), (1\,2)] = [(1\,2), (1\,3)]^{-1} = (1\,3\,2)$. A $3$-cycle and a transposition do not commute either, and their commutator is again a $3$-cycle, since the sign of a commutator is $+1$. So the set of all commutators of $S_3$ is exactly $A_3$: it contains $e$ and both $3$-cycles, and no transposition. Any homomorphism $f$ from $S_3$ to an abelian group $A$ sends $(1\,2\,3)$ to $f([(1\,2),(1\,3)]) = [f(1\,2), f(1\,3)] = e$, because any two elements of $A$ commute.
 
 *Case 2: $Q_8$.* Here $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$, and $-1$ commuting with everything; the identity is written $1$. The subgroups are $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$. All are normal: those of index $2$ because a subgroup of index $2$ is normal, and $\lbrace \pm 1 \rbrace$ because its elements commute with everything. Their quotients:
 
@@ -111,7 +125,7 @@ The reason is the identity $ab = [a,b]\,ba$. In a quotient $G/N$, the cosets $aN
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.solvable.derived-subgroup check=none -->
+<!-- unit: kind=definition id=grp.solvable.derived-subgroup check=attacked -->
 **Definition (derived subgroup).** The *derived subgroup*, or *commutator subgroup*, of $G$ is the subgroup generated by all commutators:
 
 $$G' = [G,G] = \langle [a,b] : a, b \in G \rangle .$$
@@ -123,7 +137,7 @@ It has a second formulation, which [[grp.solvable.abelian-quotient-criterion]] s
 
 $G'$ is the subgroup generated by the commutators, not the set of commutators; the two can differ. The derived subgroup measures how far $G$ is from abelian: $G' = \lbrace e \rbrace$ exactly when $G$ is abelian, and the larger $G'$, the smaller the largest abelian quotient.
 
-<!-- unit: kind=theorem id=grp.solvable.abelian-quotient-criterion check=none -->
+<!-- unit: kind=theorem id=grp.solvable.abelian-quotient-criterion check=attacked -->
 **Theorem (the abelian quotient criterion).** Let $G$ be a group.
 
 1. $G'$ is a normal subgroup of $G$.
@@ -133,7 +147,7 @@ $G'$ is the subgroup generated by the commutators, not the set of commutators; t
 
 No hypothesis on $G$ is needed: it may be infinite. In statement 2 the hypothesis that $N$ is normal is needed only for $G/N$ to be a group; statement 3 says that it holds anyway once $N$ contains $G'$.
 
-<!-- unit: kind=theorem id=grp.solvable.derived-subgroup-functorial check=none -->
+<!-- unit: kind=theorem id=grp.solvable.derived-subgroup-functorial check=attacked -->
 **Theorem (the derived subgroup is carried along by homomorphisms).** Let $f : G \to K$ be a homomorphism of groups. Then
 
 $$f(G') = f(G)' .$$
@@ -146,26 +160,26 @@ Consequently:
 4. For groups $G$ and $H$, $(G \times H)' = G' \times H'$.
 5. If $f$ is surjective, then $f(G') = K'$.
 
-<!-- unit: kind=definition id=grp.solvable.abelianisation check=none -->
+<!-- unit: kind=definition id=grp.solvable.abelianisation check=attacked -->
 **Definition (abelianisation).** The *abelianisation* of $G$ is the quotient group
 
 $$G^{\mathrm{ab}} = G / G' ,$$
 
 with the quotient map $\pi : G \to G^{\mathrm{ab}}$, $\pi(g) = gG'$. It is abelian by [[grp.solvable.abelian-quotient-criterion]]. It is the largest abelian quotient of $G$, in the sense that every abelian quotient $G/N$ is a quotient of it: $N \ge G'$, and $gG' \mapsto gN$ is a surjective homomorphism from $G^{\mathrm{ab}}$ onto $G/N$.
 
-<!-- unit: kind=theorem id=grp.solvable.abelianisation-universal-property check=none -->
+<!-- unit: kind=theorem id=grp.solvable.abelianisation-universal-property check=attacked -->
 **Theorem (universal property of the abelianisation).** Let $A$ be an abelian group and $f : G \to A$ a homomorphism. Then there is exactly one homomorphism $\bar f : G^{\mathrm{ab}} \to A$ with $f = \bar f \circ \pi$, namely $\bar f(gG') = f(g)$. Consequently the rule $h \mapsto h \circ \pi$ is a bijection from the set of homomorphisms $G^{\mathrm{ab}} \to A$ to the set of homomorphisms $G \to A$. The image of $\bar f$ is the image of $f$.
 
 The hypothesis that $A$ is abelian cannot be dropped: see [[grp.solvable.false-every-homomorphism-factors-through-abelianisation]].
 
-<!-- unit: kind=definition id=grp.solvable.perfect-group check=none -->
+<!-- unit: kind=definition id=grp.solvable.perfect-group check=attacked -->
 **Definition (perfect group).** A group $G$ is *perfect* if $G' = G$. By [[grp.solvable.abelian-quotient-criterion]], statement 2, this holds exactly when the only normal subgroup $N$ with $G/N$ abelian is $G$ itself, that is, when the only abelian quotient of $G$ is the trivial group. By [[grp.solvable.abelianisation-universal-property]] it holds exactly when every homomorphism from $G$ to an abelian group is trivial.
 
 The trivial group is perfect. A non-abelian simple group $G$ is perfect: $G'$ is normal, and $G' \ne \lbrace e \rbrace$ because $G$ is not abelian, so $G' = G$. For instance $A_5$ is perfect ([[grp.permutations.a5-simple]]); Exercise 10 proves that $A_n$ is perfect for $n \ge 5$ without using simplicity. A non-trivial abelian group is not perfect, and neither is $S_n$ for $n \ge 2$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.solvable.abelian-quotient-criterion.proof-commutators-die-in-the-quotient of=grp.solvable.abelian-quotient-criterion check=none -->
+<!-- unit: kind=proof id=grp.solvable.abelian-quotient-criterion.proof-commutators-die-in-the-quotient of=grp.solvable.abelian-quotient-criterion check=attacked -->
 **Proof A of the criterion: commutators die in the quotient.**
 
 *Idea.* In $G/N$ the commutator of $aN$ and $bN$ is $[a,b]N$. Two cosets commute exactly when their commutator is the identity coset, that is, when $[a,b] \in N$.
@@ -189,7 +203,7 @@ Here $[g,h] \in G' \le H$ and $h \in H$, so $ghg^{-1} \in H$. Hence $H$ is norma
 *Uses.* [[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators under homomorphisms), [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].
 *Packaging.* Direct; statement 2 is a chain of equivalences.
 
-<!-- unit: kind=proof id=grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels of=grp.solvable.abelian-quotient-criterion check=none -->
+<!-- unit: kind=proof id=grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels of=grp.solvable.abelian-quotient-criterion check=attacked -->
 **Proof B of the criterion: intersect all the abelian kernels.**
 
 *Idea.* First show, without commutators, that there is a smallest normal subgroup with abelian quotient: the intersection of all of them still has abelian quotient, because $G$ modulo the intersection sits inside the product of the abelian quotients. Then identify that smallest subgroup with $G'$.
@@ -213,11 +227,11 @@ So $M = G'$. This proves statement 1 and the last sentence of statement 2. The r
 *Uses.* [[grp.solvable.commutator]], [[grp.cosets.normal-subgroup]], [[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]].
 *Packaging.* Direct: an object defined as an intersection, then identified by two inclusions.
 
-**Comparing the two proofs.** They are different ideas. Proof A works one pair of elements at a time: it computes the commutator of two cosets and reads off when it is trivial, and it gets normality from the fact that the set of commutators is closed under conjugation. Proof B never looks at a pair of cosets until it must. It shows that the class of normal subgroups with abelian quotient is closed under intersection, because a subgroup of a product of abelian groups is abelian, so a smallest member exists before anything is known about it; commutators enter only to identify it, and the identity $ab = [a,b]\,ba$ is used once, to see that $G/G'$ is abelian. Both proofs use that identity; that is where the content lies.
+**Comparing the two proofs.** They are different ideas. Proof A works one pair of elements at a time: it computes the commutator of two cosets and reads off when it is trivial, and it gets normality from the fact that the set of commutators is closed under conjugation. Proof B never looks at a pair of cosets until it must. It shows that the class of normal subgroups with abelian quotient is closed under intersection, because a subgroup of a product of abelian groups is abelian, so a smallest member exists before anything is known about it; commutators enter only to identify it, and the identity $ab = [a,b]\,ba$ is used only in Step 3: once, in the form $gxg^{-1} = [g,x]\,x$, for the normality of $G'$, and once to see that $G/G'$ is abelian. Both proofs use that identity; that is where the content lies.
 
 Proof A gives more detail: it says *which* elements must die, and it proves statement 3 by a one-line computation that Exercise 2 asks for. Proof B generalises. Its Step 1 used only that abelian groups are closed under subgroups and under direct products. Any class of groups with those two closure properties gives, by the same argument, a smallest normal subgroup with quotient in the class. Examples are the groups of exponent dividing $n$ (the smallest such kernel is generated by all $n$-th powers) and, later in this cluster, the groups of derived length at most $k$ (the kernel is the $k$-th term of the derived series, [[grp.solvable.derived-series]]). The class of finite groups is closed under subgroups but not under infinite products, and the argument breaks there.
 
-<!-- unit: kind=proof id=grp.solvable.derived-subgroup-functorial.proof-image-of-generators of=grp.solvable.derived-subgroup-functorial check=none -->
+<!-- unit: kind=proof id=grp.solvable.derived-subgroup-functorial.proof-image-of-generators of=grp.solvable.derived-subgroup-functorial check=attacked -->
 **Proof of functoriality.**
 
 *Idea.* A homomorphism sends commutators to commutators, and every commutator of the image is the image of a commutator. So it sends the generating set of $G'$ onto the generating set of $f(G)'$.
@@ -237,7 +251,7 @@ Let $S$ be the set of commutators of $G$ and $T$ the set of commutators of the s
 *Uses.* [[grp.solvable.commutator]], [[grp.foundations.generated-subgroup]], [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.direct-product]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.solvable.abelianisation-universal-property.proof-kernel-contains-commutators of=grp.solvable.abelianisation-universal-property check=none -->
+<!-- unit: kind=proof id=grp.solvable.abelianisation-universal-property.proof-kernel-contains-commutators of=grp.solvable.abelianisation-universal-property check=attacked -->
 **Proof of the universal property.**
 
 *Idea.* A homomorphism into an abelian group kills every commutator, hence kills $G'$, hence factors through $G/G'$.
@@ -251,7 +265,7 @@ For the bijection: the rule $h \mapsto h \circ \pi$ is injective because $\pi$ i
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.solvable.eg-derived-subgroup-of-symmetric-groups check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-derived-subgroup-of-symmetric-groups check=attacked,script -->
 **Example (symmetric and alternating groups).** For every $n \ge 1$, $S_n' = A_n$.
 
 For $n \le 2$ both are trivial, since $S_1$ and $S_2$ are abelian and $A_1 = A_2 = \lbrace e \rbrace$. Let $n \ge 3$.
@@ -270,7 +284,7 @@ So $S_n' = A_n$, and $S_n^{\mathrm{ab}} = S_n / A_n$ is cyclic of order $2$ for 
 
 *The alternating groups $A_3$ and $A_4$.* $A_3$ is cyclic of order $3$, hence abelian, so $A_3' = \lbrace e \rbrace$. For $A_4$, let $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. It is a subgroup, and normal in $A_4$ because conjugation preserves cycle type and $V_4$ consists of $e$ and all the elements of cycle type $2+2$. The quotient $A_4/V_4$ has order $12/4 = 3$, so it is cyclic and abelian, and $A_4' \le V_4$ by [[grp.solvable.abelian-quotient-criterion]]. Conversely, $[(1\,2\,3), (1\,2\,4)] = (1\,2)(3\,4)$ lies in $A_4'$. Conjugating it by $(1\,2\,3)$ relabels $1 \to 2 \to 3 \to 1$ and gives $(2\,3)(1\,4) = (1\,4)(2\,3)$; conjugating by $(1\,3\,2)$ gives $(3\,1)(2\,4) = (1\,3)(2\,4)$. Since $A_4'$ is normal in $A_4$, it contains all three, so $A_4' = V_4$ and $A_4^{\mathrm{ab}}$ is cyclic of order $3$. In particular $A_4' \ne A_4 \cap S_4'$, since $A_4 \cap S_4' = A_4$.
 
-<!-- unit: kind=example id=grp.solvable.eg-derived-subgroup-of-dihedral-groups check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-derived-subgroup-of-dihedral-groups check=attacked,script -->
 **Example (dihedral groups).** Let $n \ge 1$ and let $D_n$ be the dihedral group of order $2n$, generated by $r$ of order $n$ and $s$ of order $2$ with $srs^{-1} = r^{-1}$; its elements are $r^k$ and $r^k s$ for $0 \le k < n$ ([[grp.zoo.dn]]). Then
 
 $$D_n' = \langle r^2 \rangle ,$$
@@ -285,10 +299,10 @@ which has order $n$ and index $2$ when $n$ is odd, and order $n/2$ and index $4$
 
 *Order.* The order of $r^2$ is $n / \gcd(n, 2)$. For $n$ odd, $|D_n'| = n$, the index is $2$, and $D_n^{\mathrm{ab}}$ is cyclic of order $2$. For $n$ even, $|D_n'| = n/2$, the index is $4$, and $D_n^{\mathrm{ab}}$ consists of the cosets of $e$, $r$, $s$, $rs$, each of which squares into $R$ (as $r^2 \in R$, $s^2 = e$, $(rs)^2 = e$); a group of order $4$ in which every element squares to the identity is a Klein four-group. The cases $n = 1$ and $n = 2$ fit: $D_1$ and $D_2$ are abelian, and $r^2 = e$.
 
-<!-- unit: kind=example id=grp.solvable.eg-derived-subgroup-of-q8 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-derived-subgroup-of-q8 check=attacked,script -->
 **Example (the quaternion group).** $Q_8' = \lbrace \pm 1 \rbrace$, and $Q_8^{\mathrm{ab}}$ is a Klein four-group. The pair above found that the commutators of $Q_8$ are exactly $1$ and $-1$; they already form a subgroup, so it is $Q_8'$. The quotient has order $4$ and every element of $Q_8$ squares into $\lbrace \pm 1 \rbrace$, so every element of $Q_8^{\mathrm{ab}}$ has order at most $2$. Here $Q_8' = Z(Q_8)$, as for $D_4$, where $D_4' = \langle r^2 \rangle = Z(D_4)$ (Exercise 1).
 
-<!-- unit: kind=example id=grp.solvable.eg-counting-homomorphisms-to-abelian-groups check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-counting-homomorphisms-to-abelian-groups check=attacked,script -->
 **Example (counting homomorphisms to a cyclic group).** Let $C_m$ be cyclic of order $m$. By [[grp.solvable.abelianisation-universal-property]], the homomorphisms $G \to C_m$ correspond one to one with the homomorphisms $G^{\mathrm{ab}} \to C_m$, so only $G^{\mathrm{ab}}$ matters.
 
 *Homomorphisms from a cyclic group.* A homomorphism from $C_k = \langle u \rangle$ to $C_m$ is fixed by the image $x$ of $u$, which must satisfy $x^k = e$; conversely each such $x$ gives one, $u^a \mapsto x^a$, which is well defined because $u^a = u^b$ forces $k \mid a - b$ and then $x^a = x^b$. In $C_m = \langle g \rangle$ the element $g^t$ satisfies $(g^t)^k = e$ exactly when $m \mid tk$, that is, when $m / \gcd(k,m)$ divides $t$; there are $\gcd(k, m)$ such $t$ with $0 \le t < m$. So there are $\gcd(k, m)$ homomorphisms $C_k \to C_m$.
@@ -304,7 +318,7 @@ which has order $n$ and index $2$ when $n$ is odd, and order $n/2$ and index $4$
 
 For instance there are exactly $4$ homomorphisms from $D_4$ to $C_2$ and $4$ from $Q_8$ to $C_2$, and only $2$ from $D_5$ or from $S_5$ to $C_2$. No homomorphism from $A_4$ onto $C_2$ exists, although $A_4$ has even order; this is another way to see that $A_4$ has no subgroup of index $2$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-derived-subgroup-is-set-of-commutators check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-derived-subgroup-is-set-of-commutators check=attacked,script -->
 **False: "every element of $G'$ is a commutator."**
 
 *Why it is tempting.* The set of commutators contains $e = [e,e]$, is closed under inverses since $[a,b]^{-1} = [b,a]$, and is closed under conjugation. In every group met so far ($S_3$, $D_4$, $Q_8$, $A_4$, $S_4$, the dihedral groups) the commutators do form a subgroup. Only products are in doubt.
@@ -331,7 +345,7 @@ For $p = 2$ the group has order $1024$ and $36$ of the $64$ elements of $G'$ are
 
 *Where the argument fails.* At products: $(0, \Omega)$ is the product of the two commutators $[(e_1, 0), (e_2, 0)]$ and $[(e_3, 0), (e_4, 0)]$, and a product of two commutators need not be one. The four generators matter: in a group generated by three elements in which every commutator is central, every element of $G'$ is a commutator (Exercise 15).
 
-<!-- unit: kind=false-statement id=grp.solvable.false-derived-subgroup-of-subgroup-is-intersection check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-derived-subgroup-of-subgroup-is-intersection check=attacked,script -->
 **False: "$H' = H \cap G'$ for every subgroup $H$ of $G$."**
 
 *Why it is tempting.* One inclusion holds: $H' \le H$, and $H' \le G'$ by [[grp.solvable.derived-subgroup-functorial]], so $H' \le H \cap G'$. It looks as if a commutator lying in $H$ should be a commutator of elements of $H$.
@@ -340,16 +354,16 @@ For $p = 2$ the group has order $1024$ and $36$ of the $64$ elements of $G'$ are
 
 *Where the argument fails.* $(1\,2\,3) = [(1\,2), (1\,3)]$ is a commutator lying in $A_3$, but the two elements it is a commutator of are not in $A_3$. Membership of $[a,b]$ in $H$ says nothing about $a$ and $b$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-abelianisation-is-a-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-abelianisation-is-a-subgroup check=attacked,script -->
 **False: "$G$ has a subgroup isomorphic to $G^{\mathrm{ab}}$."**
 
 *Why it is tempting.* It holds in the first examples: $S_n^{\mathrm{ab}} \cong C_2$ and $\langle (1\,2) \rangle \le S_n$; $A_4^{\mathrm{ab}} \cong C_3$ and $\langle (1\,2\,3) \rangle \le A_4$; for $n$ even, $D_n^{\mathrm{ab}}$ is a Klein four-group and so is $\lbrace e, s, r^{n/2}, r^{n/2}s \rbrace \le D_n$. For abelian $G$ it holds with $G^{\mathrm{ab}} = G$.
 
-*Witness.* $Q_8$. Its abelianisation is a Klein four-group, which has three elements of order $2$; but $Q_8$ has only one element of order $2$, namely $-1$, so it has no Klein four subgroup. It is the smallest witness: the groups of order at most $7$ are abelian or $S_3$ ([[grp.classification.order-up-to-7]]), and $D_4$, the other non-abelian group of order $8$, has the Klein four subgroup $\lbrace e, s, r^2, r^2 s \rbrace$.
+*Witness.* $Q_8$. Its abelianisation is a Klein four-group, which has three elements of order $2$; but $Q_8$ has only one element of order $2$, namely $-1$, so it has no Klein four subgroup. It is the smallest witness: the groups of order at most $7$ are abelian or $S_3$ ([[grp.classification.order-up-to-7]]), and $D_4$, the other non-abelian group of order $8$ ([[grp.classification.order-8]]), has the Klein four subgroup $\lbrace e, s, r^2, r^2 s \rbrace$.
 
-*Where the argument fails.* $G^{\mathrm{ab}}$ is a quotient. To find a copy of it inside $G$ one picks an element in each coset of $G'$ and hopes they multiply as the cosets do, and nothing makes them. Even a subgroup isomorphic to $G^{\mathrm{ab}}$ need not map onto it: in $D_4$ every subgroup of order $4$ contains $r^2$, which generates $D_4'$, so no subgroup meets $D_4'$ only in $e$ and the quotient map $D_4 \to D_4^{\mathrm{ab}}$ has no inverse homomorphism on any subgroup.
+*Where the argument fails.* $G^{\mathrm{ab}}$ is a quotient. To find a copy of it inside $G$ one picks an element in each coset of $G'$ and hopes they multiply as the cosets do, and nothing makes them. Even a subgroup isomorphic to $G^{\mathrm{ab}}$ need not map onto it: in $D_4$ every subgroup of order $4$ contains $r^2$, which generates $D_4'$, so no subgroup of order $4$ meets $D_4'$ only in $e$. Hence no subgroup of $D_4$ is mapped isomorphically onto $D_4^{\mathrm{ab}}$ by the quotient map $\pi : D_4 \to D_4^{\mathrm{ab}}$ (the restriction of $\pi$ to a subgroup $H$ has kernel $H \cap D_4'$); equivalently, there is no homomorphism $\sigma : D_4^{\mathrm{ab}} \to D_4$ with $\pi \circ \sigma$ the identity.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-every-homomorphism-factors-through-abelianisation check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-every-homomorphism-factors-through-abelianisation check=attacked,script -->
 **False: "every homomorphism out of $G$ factors through $G^{\mathrm{ab}}$" (the hypothesis that the target is abelian, dropped).**
 
 *Why it is tempting.* [[grp.solvable.abelianisation-universal-property]] makes no other demand on the target, and the proof seems to use only that $f$ is a homomorphism.
@@ -360,7 +374,7 @@ For $p = 2$ the group has order $1024$ and $36$ of the $64$ elements of $G'$ are
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the five groups of order $8$, namely $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$, find the derived subgroup, the centre, and the abelianisation up to isomorphism.
 
 <details>
@@ -382,7 +396,7 @@ In every group of order $8$, then, $G' \le Z(G)$, with equality for the two non-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.02 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.02 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 2.** Supply the missing expression, with the reason for the equality next to it, in this proof that every subgroup $H$ containing $G'$ is normal in $G$.
 
 > Let $g \in G$ and $h \in H$. Then $ghg^{-1} = \ \underline{\qquad}\ \cdot h$. The first factor lies in $G'$, hence in $H$, and the second lies in $H$. So $ghg^{-1} \in H$.
@@ -398,11 +412,11 @@ Taking $H = G'$ itself shows that $G'$ is normal: this is the one-line normality
 
 **Techniques.** None from the registry. The step rewrites a conjugate as a commutator times the original element, straight from the definition.
 
-**Where else.** The same rewriting, $ghg^{-1} = [g,h]\,h$, shows that a normal subgroup $N$ contains every $[g, n]$ with $n \in N$ ([[grp.solvable.normal-subgroup-without-commutators-central]], in the commutator lesson), and it is the first step of Exercise 8.
+**Where else.** The same rewriting, $ghg^{-1} = [g,h]\,h$, shows that a normal subgroup $N$ contains every $[g, n]$ with $n \in N$ ([[grp.solvable.normal-subgroup-without-commutators-central]], in the commutator lesson). A close relative of it, $[n,g] = n \cdot (gn^{-1}g^{-1})$, which writes a commutator as an element times a conjugate of its inverse, is the first step of Exercise 8.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 (a) If $N$ and $M$ are normal subgroups of $G$ and both $G/N$ and $G/M$ are abelian, then $G/(N \cap M)$ is abelian.
@@ -429,7 +443,7 @@ Taking $H = G'$ itself shows that $G'$ is normal: this is the one-line normality
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** How many homomorphisms are there
 
 (a) from $S_4$ to $C_6$;
@@ -450,7 +464,7 @@ By [[grp.solvable.abelianisation-universal-property]], the homomorphisms $G \to 
 
 (c) $A_4^{\mathrm{ab}} \cong C_3$, so $\gcd(3, 6) = 3$.
 
-(d) By [[grp.solvable.derived-subgroup-functorial]], statement 4, $(Q_8 \times C_3)' = Q_8' \times \lbrace e \rbrace$, so the abelianisation is $(Q_8 \times C_3) / (Q_8' \times \lbrace e \rbrace)$, which is isomorphic to $Q_8^{\mathrm{ab}} \times C_3$ through $(x, y)(Q_8' \times \lbrace e \rbrace) \mapsto (xQ_8', y)$. A homomorphism from a direct product $X \times Y$ to an abelian group is given by any pair of homomorphisms from $X$ and from $Y$, combined by $(x, y) \mapsto f_1(x) f_2(y)$; this is a homomorphism because the target is abelian, and every homomorphism arises once, from its restrictions to the two factors. So the count is $\gcd(2,6)^2 \cdot \gcd(3, 6) = 4 \cdot 3 = 12$.
+(d) By [[grp.solvable.derived-subgroup-functorial]], statement 4, $(Q_8 \times C_3)' = Q_8' \times \lbrace e \rbrace$, so the abelianisation is $(Q_8 \times C_3) / (Q_8' \times \lbrace e \rbrace)$, which is isomorphic to $Q_8^{\mathrm{ab}} \times C_3$: the map $(x, y) \mapsto (xQ_8', y)$ is a surjective homomorphism $Q_8 \times C_3 \to Q_8^{\mathrm{ab}} \times C_3$ (it is the quotient map in the first entry and the identity in the second), its kernel is $Q_8' \times \lbrace e \rbrace$, and [[grp.homs.first-isomorphism]] gives the isomorphism $(x, y)(Q_8' \times \lbrace e \rbrace) \mapsto (xQ_8', y)$. A homomorphism from a direct product $X \times Y$ to an abelian group is given by any pair of homomorphisms from $X$ and from $Y$, combined by $(x, y) \mapsto f_1(x) f_2(y)$; this is a homomorphism because the target is abelian, and every homomorphism arises once, from its restrictions to the two factors. So the count is $\gcd(2,6)^2 \cdot \gcd(3, 6) = 4 \cdot 3 = 12$.
 
 **Techniques.** [[tech.abelianise]], [[tech.factor-through-the-quotient]].
 
@@ -458,7 +472,7 @@ By [[grp.solvable.abelianisation-universal-property]], the homomorphisms $G \to 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.05 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.05 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Find a group $G$ of the smallest possible order whose derived subgroup is cyclic of order $3$ and whose abelianisation is cyclic of order $4$. Say why no smaller group will do.
 
 <details>
@@ -480,7 +494,7 @@ Among the other groups of order $12$, the abelian ones have trivial derived subg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.06 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.06 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 6.** The following argument claims that the set of commutators of any group is a subgroup. Exactly one step is wrong. Which, and why?
 
 > Let $C$ be the set of all commutators $[a,b]$ with $a, b \in G$.
@@ -504,7 +518,7 @@ Rearranging the factors of a product is allowed only when they commute. Steps (1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** Let $N$ be a normal subgroup of $G$. The lines below, in the right order, prove that $G/N$ is abelian if and only if $G' \le N$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** Conversely, suppose $G' \le N$. Then for all $a, b \in G$, $[q(a), q(b)] = q([a,b]) = N$, the identity of $G/N$, so $q(a)$ and $q(b)$ commute, by the identity $xy = [x,y]\,yx$.
@@ -528,7 +542,7 @@ C introduces $q$, $a$ and $b$, which every other line uses. E proves the forward
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** Let $N$ be a normal subgroup of $G$ with $N \cap G' = \lbrace e \rbrace$. Prove that $N \le Z(G)$ and that $Z(G/N) = Z(G)/N$.
 
 <details>
@@ -546,7 +560,7 @@ C introduces $q$, $a$ and $b$, which every other line uses. E proves the forward
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** (a) Prove that $G' \le Z(G)$ if and only if $G/Z(G)$ is abelian.
 (b) Suppose $G/Z(G)$ is abelian and $g^n \in Z(G)$ for every $g \in G$, for some fixed $n \ge 1$. Prove that $c^n = e$ for every $c \in G'$.
 
@@ -569,17 +583,17 @@ So every commutator $c$ satisfies $c^n = e$. They all lie in $Z(G)$, so they com
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** Prove that $A_n$ is perfect for every $n \ge 5$. What are $A_3'$ and $A_4'$, and where does your argument fail for them?
 
 <details>
 <summary>Solution</summary>
 
-Since $A_n' \le A_n$, it is enough to show that every $3$-cycle lies in $A_n'$, because the $3$-cycles generate $A_n$ ([[grp.permutations.an-generated-by-3-cycles]]). Let $(a\,b\,c)$ be a $3$-cycle. As $n \ge 5$, there are two further points $d$ and $e$, all five distinct. Both $(a\,b\,d)$ and $(a\,c\,e)$ are $3$-cycles, so they lie in $A_n$, and
+Since $A_n' \le A_n$, it is enough to show that every $3$-cycle lies in $A_n'$, because the $3$-cycles generate $A_n$ ([[grp.permutations.an-generated-by-3-cycles]]). Let $(a\,b\,c)$ be a $3$-cycle. As $n \ge 5$, there are two further points $d$ and $f$ (the letter $e$ is kept for the identity), all five distinct. Both $(a\,b\,d)$ and $(a\,c\,f)$ are $3$-cycles, so they lie in $A_n$, and
 
-$$[(a\,b\,d), (a\,c\,e)] = (a\,b\,c) .$$
+$$[(a\,b\,d), (a\,c\,f)] = (a\,b\,c) .$$
 
-To check it, follow each point through $(a\,b\,d)(a\,c\,e)(a\,d\,b)(a\,e\,c)$ from right to left: $a \mapsto e \mapsto e \mapsto a \mapsto b$; $b \mapsto b \mapsto a \mapsto c \mapsto c$; $c \mapsto a \mapsto d \mapsto d \mapsto a$; $d \mapsto d \mapsto b \mapsto b \mapsto d$; $e \mapsto c \mapsto c \mapsto e \mapsto e$; other points are fixed. So $(a\,b\,c) \in A_n'$, and $A_n' = A_n$. $\blacksquare$
+To check it, follow each point through $(a\,b\,d)(a\,c\,f)(a\,d\,b)(a\,f\,c)$ from right to left: $a \mapsto f \mapsto f \mapsto a \mapsto b$; $b \mapsto b \mapsto a \mapsto c \mapsto c$; $c \mapsto a \mapsto d \mapsto d \mapsto a$; $d \mapsto d \mapsto b \mapsto b \mapsto d$; $f \mapsto c \mapsto c \mapsto f \mapsto f$; other points are fixed. So $(a\,b\,c) \in A_n'$, and $A_n' = A_n$. $\blacksquare$
 
 For $n = 3$, $A_3$ is abelian and $A_3' = \lbrace e \rbrace$; for $n = 4$, $A_4' = V_4$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]). The argument needs five distinct points to write a $3$-cycle as a commutator of two even permutations, and for $n \le 4$ it cannot be done: the $3$-cycles are not in $A_n'$.
 
@@ -589,7 +603,7 @@ For $n = 3$, $A_3$ is abelian and $A_3' = \lbrace e \rbrace$; for $n = 4$, $A_4'
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.11 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.11 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 11.** True or false? Give a proof or a witness for each.
 
 (a) If $H \le G$ and $H \cap G' = \lbrace e \rbrace$, then $H$ is abelian.
@@ -609,11 +623,11 @@ For $n = 3$, $A_3$ is abelian and $A_3' = \lbrace e \rbrace$; for $n = 4$, $A_4'
 
 **Techniques.** [[tech.search-the-small-groups-first]] in (b).
 
-**Where else.** The chain in (c), $S_4 > A_4 > V_4 > \lbrace e \rbrace$, is the derived series of $S_4$, and (c) says that a perfect group has no non-trivial homomorphism to any solvable group ([[grp.solvable.solvable-group]], [[grp.solvable.derived-series]]). Part (a) is the reason a subgroup meeting $G'$ only in $e$, such as a complement to $G'$, must be abelian; compare [[grp.solvable.false-abelianisation-is-a-subgroup]].
+**Where else.** The chain in (c), $S_4 > A_4 > V_4 > \lbrace e \rbrace$, is the derived series of $S_4$. The argument of (c), run down any derived series that reaches $\lbrace e \rbrace$, shows that a perfect group has no non-trivial homomorphism to any solvable group ([[grp.solvable.solvable-group]], [[grp.solvable.derived-series]]). Part (a) is the reason a subgroup meeting $G'$ only in $e$, such as a complement to $G'$, must be abelian; compare [[grp.solvable.false-abelianisation-is-a-subgroup]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.12 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.12 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 12.** Let $G = GL_2(\mathbb{F}_3)$, the group of invertible $2 \times 2$ matrices over the field with three elements. Find $G'$ and $G^{\mathrm{ab}}$.
 
 <details>
@@ -637,7 +651,7 @@ Conjugating by $d$ multiplies the entry above the diagonal by $-1$ and the entry
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be a group generated by two elements $x$ and $y$, and suppose every commutator of $G$ lies in $Z(G)$. Let $c = [x, y]$. Prove that $G' = \langle c \rangle$ and that every element of $G'$ is a commutator.
 
 <details>
@@ -655,7 +669,7 @@ Conjugating by $d$ multiplies the entry above the diagonal by $-1$ and the entry
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Let $N$ be a normal subgroup of $G$, and consider the property
 
 > (P) every subgroup $H$ with $N \le H \le G$ is normal in $G$.
@@ -675,9 +689,21 @@ Conjugating by $d$ multiplies the entry above the diagonal by $-1$ and the entry
 
 (c) Every abelian group qualifies, by (a). Of the non-abelian groups of order at most $8$, which are $S_3$, $D_4$ and $Q_8$ ([[grp.classification.order-up-to-7]], [[grp.classification.order-8]]): $S_3$ fails, since $\langle (1\,2) \rangle$ is not normal; $D_4$ fails, since $\langle s \rangle$ is not normal, as $rsr^{-1} = r^2 s \notin \langle s \rangle$; and $Q_8$ qualifies, by (b).
 
-*A conjecture.* Every non-abelian group in which every subgroup is normal contains a copy of $Q_8$. One test: $Q_8 \times C_2$ has every subgroup normal, and so does $Q_8 \times C_3$, but $Q_8 \times C_4$ does not ($\langle (i, u) \rangle$, with $u$ a generator of $C_4$, is not normal, because conjugating by $(j, e)$ gives $(-i, u)$, which is not a power of $(i, u)$). The conjecture is true. The full answer, due to Dedekind and Baer, is that such a group is $Q_8 \times E \times A$ with $E$ an elementary abelian $2$-group and $A$ an abelian group whose elements all have odd order; it is stated in [[grp.cosets.dedekind-group]] and not proved in this cluster.
+*A reformulation that makes testing quick.* When $N = \lbrace e \rbrace$, (P) holds exactly when every cyclic subgroup is normal, that is, when $gxg^{-1}$ is a power of $x$ for all $g, x \in G$. One direction is a special case. For the other, a subgroup $H$ is the union of the cyclic subgroups $\langle h \rangle$ with $h \in H$; if each is normal, then $gHg^{-1}$ is the union of the subgroups $g\langle h \rangle g^{-1} = \langle h \rangle$, which is $H$. In $Q_8$ the condition holds because $gxg^{-1} = \pm x$ for all $g, x$, with $gxg^{-1} = x$ when $x = \pm 1$, and $-x = x^{-1}$ for $x \ne \pm 1$.
 
-*What else a reader might find.* A subgroup is normal when it is a union of conjugacy classes, so (P) for $N = \lbrace e \rbrace$ is equivalent to: every cyclic subgroup is normal, that is, $gxg^{-1}$ is a power of $x$ for all $g$ and $x$. In $Q_8$ this holds because $gxg^{-1} = \pm x$ and $-x = x^{-1}$ for $x \ne \pm 1$.
+*A conjecture.* Every non-abelian group in which every subgroup is normal contains a subgroup isomorphic to $Q_8$.
+
+*Testing it.* A test that could refute the conjecture looks for a non-abelian group with no subgroup isomorphic to $Q_8$ in which every subgroup is normal. The next candidates include $D_5$ (order $10$), $D_6$, $A_4$ and the group of Exercise 5 (order $12$), and $D_7$ (order $14$); by [[grp.classification.order-12]] the three of order $12$ are all the non-abelian groups of that order. None has a subgroup of order $8$, by Lagrange's theorem, so none contains $Q_8$. In each, one cyclic subgroup is not normal:
+
+- in $D_n$ with $n \ge 3$, $\langle s \rangle = \lbrace e, s \rbrace$, since $rsr^{-1} = r \cdot rs = r^2 s$ (using $sr^{-1} = rs$), and $r^2 s \ne e, s$ because $r^2 \ne e$;
+- in $A_4$, $\langle (1\,2)(3\,4) \rangle$, since conjugating $(1\,2)(3\,4)$ by $(1\,2\,3)$ gives $(1\,4)(2\,3)$, as computed in [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]];
+- in the group of Exercise 5, $\langle b \rangle = \lbrace e, b, b^2, b^3 \rbrace$ with $b = (1\,2)(4\,5\,6\,7)$, since conjugating by $a = (1\,2\,3)$ relabels the entries of $b$ and gives $aba^{-1} = (2\,3)(4\,5\,6\,7)$, which is not among $e$, $b$, $b^2 = (4\,6)(5\,7)$, $b^3 = (1\,2)(4\,7\,6\,5)$.
+
+So the conjecture survives these tests: each candidate that could have refuted it fails (P). The conjecture is true. The full answer, due to Dedekind and Baer, is that such a group is $Q_8 \times E \times A$ with $E$ an elementary abelian $2$-group and $A$ an abelian group whose elements all have odd order; it is stated in [[grp.cosets.dedekind-group]] and not proved in this cluster.
+
+*The converse is false.* Containing $Q_8$ does not give (P). In $Q_8 \times C_4$, with $u$ a generator of $C_4$, the cyclic subgroup $\langle (i, u) \rangle$ is not normal: conjugating $(i, u)$ by $(j, e)$ gives $(-i, u)$, and $(i,u)^m = (-i, u)$ would need $m \equiv 3$ and $m \equiv 1$ modulo $4$ at once.
+
+*What else a reader might find.* Groups that do satisfy (P) and are larger than $Q_8$: $Q_8 \times C_2$ and $Q_8 \times C_3$. Conjugating $(x, y)$ by $(g, h)$ gives $(gxg^{-1}, y)$, which is $(x, y)$ or $(x^{-1}, y)$ by the fact about $Q_8$ above. And $(x^{-1}, y)$ is a power of $(x, y)$: it is $(x,y)^3$ in $Q_8 \times C_2$, because $x^4 = 1$ and $y^2 = e$, and $(x,y)^7$ in $Q_8 \times C_3$, because $x^8 = 1$ and $y^3 = e$. Comparing with $Q_8 \times C_4$ suggests the shape of the Dedekind–Baer answer: an extra factor may have elements of order $2$ or of odd order, but not of order $4$.
 
 **Techniques.** [[tech.search-the-small-groups-first]].
 
@@ -685,7 +711,7 @@ Conjugating by $d$ multiplies the entry above the diagonal by $-1$ and the entry
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.15 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.derived-subgroup.15 form=prove marking=judged level=4 check=attacked -->
 **Exercise 15.** Let $G$ be a group generated by three elements $x, y, z$, and suppose every commutator of $G$ lies in $Z(G)$. Prove that every element of $G'$ is a commutator.
 
 <details>
@@ -695,9 +721,9 @@ Write $a = [x,y]$, $b = [y,z]$ and $c = [x,z]$.
 
 *Commutators are bilinear.* As in Exercise 13, because every commutator is central, $g \mapsto [g, w]$ and $w \mapsto [g, w]$ are homomorphisms from $G$ to the abelian group $Z(G)$. In particular $[g, w] = e$ when $g \in G'$, since $G'$ is generated by central elements and so lies in $Z(G)$.
 
-*Normal form for elements.* $G/G'$ is abelian and generated by the cosets of $x, y, z$, so every $g \in G$ can be written $g = x^{\alpha} y^{\beta} z^{\gamma} k$ with integers $\alpha, \beta, \gamma$ and $k \in G'$.
+*Normal form for elements.* $G/G'$ is abelian and generated by the cosets of $x, y, z$, so every $g \in G$ can be written $g = x^{\alpha} y^{\beta} z^{\gamma} \kappa$ with integers $\alpha, \beta, \gamma$ and $\kappa \in G'$.
 
-*The commutator of two elements.* Let $g = x^{\alpha} y^{\beta} z^{\gamma} k$ and $h = x^{\delta} y^{\varepsilon} z^{\zeta} k'$ with $k, k' \in G'$. By bilinearity, and since $[k, \cdot\,]$ and $[\,\cdot, k']$ are trivial,
+*The commutator of two elements.* Let $g = x^{\alpha} y^{\beta} z^{\gamma} \kappa$ and $h = x^{\delta} y^{\varepsilon} z^{\zeta} \kappa'$ with $\kappa, \kappa' \in G'$. By bilinearity, and since $[\kappa, \cdot\,]$ and $[\,\cdot, \kappa']$ are trivial,
 
 $$[g, h] = \prod_{s, t} [s, t]^{(\text{exponent of } s \text{ in } g)(\text{exponent of } t \text{ in } h)} ,$$
 
@@ -714,7 +740,7 @@ $$\alpha\varepsilon - \beta\delta = i, \qquad \beta\zeta - \gamma\varepsilon = j
 Take $\delta = 0$; the equations become $\alpha\varepsilon = i$, $\beta\zeta - \gamma\varepsilon = j$, $\alpha\zeta = k$.
 
 - If $i = k = 0$: take $\alpha = 0$, $\beta = 1$, $\gamma = 0$, $\varepsilon = 0$, $\zeta = j$.
-- Otherwise let $m = \gcd(i, k) > 0$ and take $\alpha = m$, $\varepsilon = i/m$, $\zeta = k/m$. Then $\varepsilon$ and $\zeta$ are coprime integers, so there are integers $s, t$ with $s\zeta + t\varepsilon = 1$ (Bézout). Take $\beta = js$ and $\gamma = -jt$; then $\beta\zeta - \gamma\varepsilon = j(s\zeta + t\varepsilon) = j$.
+- Otherwise let $m = \gcd(i, k) > 0$ and take $\alpha = m$, $\varepsilon = i/m$, $\zeta = k/m$. Then $\varepsilon$ and $\zeta$ are coprime integers, so there are integers $\lambda, \mu$ with $\lambda\zeta + \mu\varepsilon = 1$ (Bézout). Take $\beta = j\lambda$ and $\gamma = -j\mu$; then $\beta\zeta - \gamma\varepsilon = j(\lambda\zeta + \mu\varepsilon) = j$.
 
 In both cases $a^i b^j c^k = [x^{\alpha} y^{\beta} z^{\gamma},\ y^{\varepsilon} z^{\zeta}]$. $\blacksquare$
 
@@ -773,6 +799,22 @@ Exercises 1, 2 and 6 use none of these techniques; each says so in its solution,
 
 ## Check record
 
-**Attack.** Not yet attacked.
+**Attack.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution and recomputed every concrete claim, by hand and with sympy and numpy. It raised 11 objections: 0 errors, 2 gaps, 4 unclear, 5 nits. It found no false statement in the lesson. All 11 objections were accepted. None is open and no unit is disputed.
 
-**Script.** `checks/derived_subgroup.py` asserts the concrete claims of the pair (the normal subgroups of $S_3$ and $Q_8$, which quotients are abelian, tested on cosets as sets, and the sets of commutators); of the examples on $S_n$ (brute force for $n \le 5$, with sympy for $n = 6, 7$; the commutator of two transpositions for all triples of points in $1, \dots, 5$; $A_3'$, $A_4' = V_4$ and the conjugations used), on $D_n$ for $1 \le n \le 12$, on $Q_8$, and on counting homomorphisms (by brute force over maps on a generating set, for $1 \le m \le 8$); of the four false statements (for the first, the group of order $p^{10}$ for $p = 2, 3, 5$: the group axioms and the commutator formula on random elements, the count of commutators against $p^6$, the determinant of $\Omega$, and that $(0, \Omega)$ is a product of two commutators and not a commutator); and the answers to Exercises 1, 3, 4, 5, 10, 11, 12 and 14. It also asserts instances only, which do not earn the mark `script`: the criterion and functoriality on several small groups and three direct products; a witness that step (4) of Exercise 6 fails; for Exercises 13 and 15, two- and three-generator subgroups of the group of order $3^{10}$, where every element of the derived subgroup is a commutator; and the integer construction of Exercise 15 on 3000 random triples.
+**The objections, and what was done about each.**
+
+1. [[x.grp.solvable.derived-subgroup.14]], gap. Part (c) tested the conjecture "every non-abelian group in which every subgroup is normal contains $Q_8$" only on groups that contain $Q_8$, which could never refute it, and asserted without argument that every subgroup of $Q_8 \times C_2$ and of $Q_8 \times C_3$ is normal. The solution now states and proves the criterion "every cyclic subgroup is normal" first, then tests the conjecture on candidates that could refute it, $D_5$, $D_6$, $A_4$, the group of Exercise 5 and $D_7$, naming a non-normal cyclic subgroup in each. $Q_8 \times C_4$ is now presented as showing that the converse fails, and the claims about $Q_8 \times C_2$ and $Q_8 \times C_3$ are proved by the criterion. The script asserts the new claims.
+2. [[x.grp.solvable.derived-subgroup.10]], unclear. The fifth point was named $e$, the letter of the identity. Renamed $f$ throughout the solution.
+3. [[x.grp.solvable.derived-subgroup.15]], unclear. $k$ named both an element of $G'$ and an integer exponent, and $s, t$ named both generators and Bézout coefficients. The factors in $G'$ are now $\kappa, \kappa'$ and the Bézout coefficients $\lambda, \mu$.
+4. [[x.grp.solvable.derived-subgroup.04]], gap. The isomorphism $(Q_8 \times C_3)/(Q_8' \times \lbrace e \rbrace) \cong Q_8^{\mathrm{ab}} \times C_3$ was asserted without proof. Part (d) now names the surjective homomorphism $(x, y) \mapsto (xQ_8', y)$, its kernel, and the first isomorphism theorem.
+5. [[grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels]], unclear. The comparison paragraph said that Proof B uses $ab = [a,b]\,ba$ once, but Step 3 also uses it, as $gxg^{-1} = [g,x]\,x$, for normality. Now: it is used only in Step 3, once for the normality of $G'$ and once to see that $G/G'$ is abelian.
+6. [[grp.solvable.false-abelianisation-is-a-subgroup]], unclear and nit. The phrase "has no inverse homomorphism on any subgroup" is replaced by the two exact statements: no subgroup is mapped isomorphically onto $D_4^{\mathrm{ab}}$ by $\pi$, and no homomorphism $\sigma$ has $\pi \circ \sigma$ the identity. The smallest-witness claim now also cites [[grp.classification.order-8]].
+7. [[x.grp.solvable.derived-subgroup.02]], nit. "Where else" said the rewriting $ghg^{-1} = [g,h]\,h$ is the first step of Exercise 8, which uses a different rewriting. It now says that a close relative, $[n,g] = n \cdot (gn^{-1}g^{-1})$, is that first step.
+8. [[x.grp.solvable.derived-subgroup.11]], nit. "Where else" claimed that (c) itself covers every solvable target. It now says that the argument of (c), run down any derived series that reaches $\lbrace e \rbrace$, gives that.
+9. [[grp.solvable.pair-abelian-quotients-of-s3-and-q8]], nit. Case 1 now shows that $(1\,3\,2) = [(1\,3),(1\,2)]$ is a commutator, that each subgroup of order $2$ is not normal, that $A_3$ is the only subgroup of order $3$ (there are only two elements of order $3$), and that it is normal (index $2$). The script asserts each.
+10. Front matter and this record, nit. The attack record now agrees with this section, and the references "functoriality (a), (c), (d)" in `assumes` and `connections` now read "statement 1, 3, 4".
+11. Front matter `assumes`, nit. Added [[grp.zoo.dn]], [[grp.cosets.lagrange]], [[grp.classification.order-up-to-7]], [[grp.classification.order-8]], [[grp.classification.order-12]], [[grp.linear.transvections-generate]] and [[grp.linear.order-of-gl]], each with the proof or solution that uses it.
+
+**Changed after the attack.** The text of nine units changed: [[grp.solvable.pair-abelian-quotients-of-s3-and-q8]], [[grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels]] (the comparison paragraph), [[grp.solvable.false-abelianisation-is-a-subgroup]] and Exercises 2, 4, 10, 11, 14 and 15; so did the front matter. The changed text has not been re-examined by an attacker. A second attack follows, and the orchestrating session will update this line.
+
+**Script.** `checks/derived_subgroup.py` asserts the concrete claims of the pair (the normal subgroups of $S_3$ and $Q_8$, which quotients are abelian, tested on cosets as sets, and the sets of commutators); of the examples on $S_n$ (brute force for $n \le 5$, with sympy for $n = 6, 7$; the commutator of two transpositions for all triples of points in $1, \dots, 5$; $A_3'$, $A_4' = V_4$ and the conjugations used), on $D_n$ for $1 \le n \le 12$, on $Q_8$, and on counting homomorphisms (by brute force over maps on a generating set, for $1 \le m \le 8$); of the four false statements (for the first, the group of order $p^{10}$ for $p = 2, 3, 5$: the group axioms and the commutator formula on random elements, the count of commutators against $p^6$, the determinant of $\Omega$, and that $(0, \Omega)$ is a product of two commutators and not a commutator); and the answers to Exercises 1, 3, 4, 5, 10, 11, 12 and 14 (for Exercise 14, also the non-normal cyclic subgroups of $D_5$, $D_6$, $D_7$, $A_4$ and the group of Exercise 5, and the powers that make every subgroup of $Q_8 \times C_2$ and $Q_8 \times C_3$ normal). It also asserts instances only, which do not earn the mark `script`: the criterion and functoriality on several small groups and three direct products; a witness that step (4) of Exercise 6 fails; for Exercises 13 and 15, two- and three-generator subgroups of the group of order $3^{10}$, where every element of the derived subgroup is a commutator; and the integer construction of Exercise 15 on 3000 random triples.

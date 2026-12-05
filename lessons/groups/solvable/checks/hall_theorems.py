@@ -729,6 +729,7 @@ def check_x16():
             H = F.hall(pi)
             if 2 in pi:
                 assert len(H) == n // pi_part(n, pi), (n, pi)
+                assert len(H) % 2 == 1          # the count n_pi' is odd
                 np_, m = pi_part(n, pi), n // pi_part(n, pi)
                 rot = frozenset(F.idx((j * m % n, 0)) for j in range(np_))
                 for K in H:                     # self-normalising, of order 2 n_pi
@@ -754,6 +755,8 @@ def check_x16():
     t45 = {tuple(sorted(pi)): len(H) for pi, H in hall_table(dihedral(45)).items()}
     assert t45 == {(): 1, (2,): 45, (3,): 1, (5,): 1, (2, 3): 5, (2, 5): 9, (3, 5): 1, (2, 3, 5): 1}
     assert len(dihedral(6).hall({2})) == 3 and len(dihedral(4).hall({2})) == 1
+    # "what else": five Hall {2,3}-subgroups in D_15, and 5 is not 1 modulo 3
+    assert len(D15.hall({2, 3})) == 5 and 5 % 3 != 1
     done(u + " (n = 3, 5, 7, 9, 15, 21, 25, 27, 35, 45 and 4, 6, 8, 10, 12, 18, 20, 30)")
 
 

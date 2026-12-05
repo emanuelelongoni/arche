@@ -32,7 +32,7 @@ What the route reduces or leaves out is listed under `cut:` in `plan.yaml`.
 | 05-orders-and-symmetric-groups | 18 | 20 (two rounds) | 0 | 0 |
 | 06-minimal-normal-and-maximal-subgroups | 18 | 8 (two rounds) | 0 | 0 |
 | 07-schur-zassenhaus | 17 | 8 (two rounds) | 0 | 0 |
-| 08-hall-theorems | 18 | 5 (round 1; round 2 pending) | 0 | 0 |
+| 08-hall-theorems | 18 | 9 (two rounds) | 0 | 0 |
 
 ## Departures from the blueprint
 

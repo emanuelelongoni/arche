@@ -29,7 +29,7 @@ No blueprint for this cluster (`lessons/blueprint/grp.sylow.yaml`) was present w
 | 05-sylow-in-concrete-groups | 19 | 13 (round 1; round 2 pending) | 0 | 0 |
 | 06-order-pq | 17 | 11 (two rounds) | 0 | 0 |
 | 07-forcing-a-normal-sylow | 16 | 18 (two rounds) | 0 | 0 |
-| 08-counting-elements | 18 | 11 (round 1; round 2 pending) | 0 | 0 |
+| 08-counting-elements | 18 | 16 (two rounds) | 0 | 0 |
 
 ## Departures from a blueprint
 

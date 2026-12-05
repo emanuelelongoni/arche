@@ -191,6 +191,24 @@ techniques:
   - x.grp.order.lattice.13
   near:
   - tech.fixed-point-of-an-inflationary-map
+- id: tech.apply-a-galois-map-three-times
+  name: Apply a Galois map three times
+  move: From x <= g(f(x)), apply the order-reversing map f and compare with the same inequality on the other side, to get fgf = f and gfg = g.
+  instances:
+  - grp.order.galois-closure.proof-apply-the-maps-three-times
+  - x.grp.order.closure-operator.05
+  - x.grp.order.closure-operator.10
+  - x.grp.order.closure-operator.13
+  near: []
+- id: tech.compare-the-upper-bounds
+  name: Compare the upper bounds
+  move: Show that a lower adjoint preserves a join by proving that f of the join and the set of values f(s) have the same upper bounds.
+  instances:
+  - grp.order.galois-closure.proof-compare-the-upper-bounds
+  - x.grp.order.closure-operator.14
+  - grp.order.eg-adjoint-pairs-of-subgroups
+  near:
+  - tech.test-against-the-bound
 cross_cluster_proofs: []
 cross_links:
 - from: x.grp.order.zorn.12

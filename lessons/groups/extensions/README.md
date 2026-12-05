@@ -24,7 +24,13 @@ The route is written in `plan.yaml`. No blueprint for this cluster existed in th
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
+| 01 extension-problem | 17 | 14 (two rounds) | 0 | none |
 | 02 split-extensions | 13 | 16 (two rounds) | 0 | none |
+| 03 factor-sets | 15 | 15 (two rounds) | 0 | none |
+| 04 central-extensions | 15 | 11 (two rounds) | 0 | none |
+| 05 derivations-and-schur-zassenhaus | 15 | 12 (two rounds) | 0 | none |
+| 06 transfer | 17 | 11 (two rounds) | 0 | none |
+| 07 schur-centre-finite-index | 16 | 7 (two rounds) | 0 | none |
 
 ## Departures from the blueprint
 

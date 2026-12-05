@@ -351,6 +351,15 @@ assert not isomorphic(A4xC2, S4)
 # the middle groups already differ: S4 has an element of order 4, A4 x C2 has elements of orders 1, 2, 3, 6 only
 assert any(S4.order(g) == 4 for g in range(24))
 assert {A4xC2.order(g) for g in range(24)} == {1, 2, 3, 6}
+# the A4-class of (1 2 3): A4 = V <(1 2 3)> with V and <(1 2 3)> meeting in e, so the class is the set of conjugates
+# by V, namely (1 2 3), (1 4 2), (1 3 4), (2 4 3); it does not contain (1 3 2)
+a123 = A4.el(cyc(4, (1, 2, 3)))
+VA4 = [A4.el(cyc(4, *c)) for c in ((), ((1, 2), (3, 4)), ((1, 3), (2, 4)), ((1, 4), (2, 3)))]
+P3 = [0, a123, A4.mul[a123][a123]]
+assert len({A4.mul[v][x] for v in VA4 for x in P3}) == 12 and set(VA4) & set(P3) == {0}
+assert [A4.conj(v, a123) for v in VA4] == [A4.el(cyc(4, c)) for c in ((1, 2, 3), (1, 4, 2), (1, 3, 4), (2, 4, 3))]
+assert {A4.conj(g, a123) for g in range(12)} == set(A4.conj(v, a123) for v in VA4)
+assert A4.el(cyc(4, (1, 3, 2))) not in {A4.conj(g, a123) for g in range(12)}
 done("grp.extensions.eg-outer-action (A4 by C2)")
 
 
@@ -442,6 +451,17 @@ for u in (1, 2, 4, 5, 7, 8):
     assert fixes == (u % 3 == 1)
     assert all(p2[u * x % 9] == p1[x] for x in range(9)) == (u % 3 == 2)
 assert class_table(C3, C3) == {"C9": 2, "C3xC3": 1}
+# C3 x C3 = F_3^2: the automorphisms are exactly the invertible matrices acting on column vectors; they permute the
+# four lines transitively; those fixing K = span(1, 0) are upper triangular, and their diagonals (a, d) give every pair.
+def mat_map(G, p, a, b, c, d):
+    return tuple(G.el(((a * x + b * y) % p, (c * x + d * y) % p)) for (x, y) in G.elts)
+mats = {(a, b, c, d) for a, b, c, d in product(range(3), repeat=4) if (a * d - b * c) % 3}
+assert {mat_map(C3xC3, 3, *m) for m in mats} == set(AUT["C3xC3"]) and len(mats) == 48
+lines3 = [H for H in C3xC3.subgroups() if len(H) == 3]
+K3 = frozenset(C3xC3.el((x, 0)) for x in range(3))
+assert len(lines3) == 4 and {frozenset(f[h] for h in K3) for f in AUT["C3xC3"]} == set(lines3)
+stab = [m for m in mats if frozenset(mat_map(C3xC3, 3, *m)[h] for h in K3) == K3]
+assert all(m[2] == 0 for m in stab) and {(m[0], m[3]) for m in stab} == {(1, 1), (1, 2), (2, 1), (2, 2)}
 done("grp.extensions.eg-c9-two-ways")
 
 

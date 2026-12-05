@@ -375,8 +375,8 @@ for i, H in enumerate(Q16.lower()[1:], start=2):
 # commutators [r, s] in each family: r^-2 (dihedral, quaternion) and r^2 (semidihedral, as r^(3-1))
 assert SD16.comm((1, 1), (3, 0)) == (1, 2)
 assert Q16.comm((1, 0), (0, 1)) == (6, 0)
-# normal subgroups of index >= 4 are exactly the gamma_i (i >= 2)
-for G in (D8, SD16, Q16, D16):
+# normal subgroups of index >= 4 are exactly the gamma_i (i >= 2), in all six groups
+for G in (D8, SD16, Q16, D16, SD32, Q32):
     low = G.lower()
     big = [N for N in G.normal_subgroups() if G.order // len(N) >= 4]
     assert sorted(map(len, big)) == sorted(map(len, low[1:])) and set(big) == set(low[1:])
@@ -577,6 +577,7 @@ minus = tuple(tuple(-v for v in row) for row in kron(I2, I2))
 assert E32.centre() == frozenset([E32.e, minus])
 assert E32.comm(kron(X2, I2), kron(Z2, I2)) == minus
 assert E32.lower()[1] == E32.centre() and E32.nilpotency_class() == 2
+assert E32.order // len(E32.centre()) == 2 ** 4      # E/Z(E) has order 2^4, an even power of 2
 done("x.grp.nilpotent.p-groups-nilpotent.03")
 
 # Sylow 3-subgroup of S_9 (exercise 13 (b))
@@ -642,6 +643,11 @@ assert U32.closure([x, y]) == U32.elts
 assert mat_mul(x, x, 2) == ((1, 0, 1), (0, 1, 0), (0, 0, 1))
 assert invariant(U32) == invariant(D4) and invariant(U32) != invariant(Q8)
 assert U32.order_stats() == ((1, 1), (2, 5), (4, 2))
+# every valid pair is accepted: exactly 8 pairs (x, y) with |x| = 4, |y| = 2, y x y = x^-1, <x, y> = U_3(F_2)
+pairs = [(a, b) for a in U32.elts for b in U32.elts
+         if U32.elt_order(a) == 4 and U32.elt_order(b) == 2
+         and U32.mul(U32.mul(b, a), b) == U32.inv(a) and U32.closure([a, b]) == U32.elts]
+assert len(pairs) == 8
 done("x.grp.nilpotent.p-groups-nilpotent.09")
 
 # x.grp.nilpotent.p-groups-nilpotent.10: numbers of conjugacy classes
@@ -667,7 +673,7 @@ for G, p in ((D8, 2), (SD16, 2), (Q16, 2), (W3, 3)):
             assert cent == G.order // p
         else:
             assert cent == p * p
-done("x.grp.nilpotent.p-groups-nilpotent.10")
+done("x.grp.nilpotent.p-groups-nilpotent.10 (instances only; the unit is not marked script)")
 
 # x.grp.nilpotent.p-groups-nilpotent.13: G = A <x> with A abelian of index p; class = nilpotency index of x - 1 on A
 # Instance beyond C_p wr C_p: A = Z_3[w]/9, w^2 + w + 1 = 0, x acting as multiplication by w; order 3^5, class 4.
@@ -696,8 +702,27 @@ for a in list(A)[:20]:
     c = G243.comm(a, xg)
     wa = mul_w(mul_w(a[0]))
     assert c == (((wa[0] - a[0][0]) % 9, (wa[1] - a[0][1]) % 9), 0)
+# Multiplication by w on A_k = O/pi^k O: its cube is the identity; it is the identity for k = 1 and has order 3
+# for k >= 2. Checked on O/3 = O/pi^2 (3 = -w^2 pi^2) and on O/9 = O/pi^4, and modulo pi inside O/3.
+for m in (3, 9):
+    def mw(a, m=m):
+        u, v = a
+        return ((-v) % m, (u - v) % m)
+    Om = [(u, v) for u in range(m) for v in range(m)]
+    assert all(mw(mw(mw(a))) == a for a in Om)
+    assert any(mw(a) != a for a in Om)            # not the identity, so order exactly 3
+Om3 = [(u, v) for u in range(3) for v in range(3)]
+def mpi3(a):  # multiplication by pi = w - 1 on O/3
+    u, v = a
+    return ((-v - u) % 3, (u - v - v) % 3)
+piO = {mpi3(b) for b in Om3}                       # the ideal pi O / 3 O, of order 3
+assert len(piO) == 3
+def mw3(a):
+    u, v = a
+    return ((-v) % 3, (u - v) % 3)
+assert all(((mw3(a)[0] - a[0]) % 3, (mw3(a)[1] - a[1]) % 3) in piO for a in Om3)   # w = 1 modulo pi
 for G, cls in ((D8, 3), (D16, 4), (W3, 3)):
     assert G.nilpotency_class() == cls
-done("x.grp.nilpotent.p-groups-nilpotent.13")
+done("x.grp.nilpotent.p-groups-nilpotent.13 (instances only; the unit is not marked script)")
 
 print("all checks passed")

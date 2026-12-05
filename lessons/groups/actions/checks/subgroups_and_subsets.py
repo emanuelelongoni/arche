@@ -214,6 +214,12 @@ assert sorted(len(o) for o in orbs) == [1, 1, 1, 3]
 assert {t12, t13, t23} in orbs
 # conjugating <(1 2)> by (1 3) and by (2 3)
 assert conj(t12, cyc(3, [1, 3])) == t23 and conj(t12, cyc(3, [2, 3])) == t13
+# the four elements outside <(1 2)> send (1 2) to (2 3), (2 3), (1 3), (1 3)
+t12e = cyc(3, [1, 2])
+assert mul(cyc(3, [1, 3]), t12e, inv(cyc(3, [1, 3]))) == cyc(3, [2, 3])
+assert mul(cyc(3, [1, 2, 3]), t12e, inv(cyc(3, [1, 2, 3]))) == cyc(3, [2, 3])
+assert mul(cyc(3, [2, 3]), t12e, inv(cyc(3, [2, 3]))) == cyc(3, [1, 3])
+assert mul(cyc(3, [1, 3, 2]), t12e, inv(cyc(3, [1, 3, 2]))) == cyc(3, [1, 3])
 for T in (t12, t13, t23):
     assert normaliser(S3, T) == T
 for T in (frozenset([e3]), A3, S3):
@@ -385,6 +391,11 @@ assert all(mul(a, b) == mul(b, a) for a in W for b in W) and all(mul(a, a) == e4
 assert all(mul(a, b) == mul(b, a) for a in V for b in V) and all(mul(a, a) == e4 for a in V)
 assert is_normal(S4, V) and len(conjugates(S4, W)) == 3
 assert V not in conjugates(S4, W)
+# the three conjugates of W, one for each splitting of {1,2,3,4} into two pairs
+WS = {frozenset([e4, cyc(4, [a, b]), cyc(4, [c_, d]), cyc(4, [a, b], [c_, d])])
+      for a, b, c_, d in [(1, 2, 3, 4), (1, 3, 2, 4), (1, 4, 2, 3)]}
+assert conjugates(S4, W) == WS and len(WS) == 3
+assert len(normaliser(S4, W)) == 8 and 24 // 8 == 3
 # D_4: <r^2> normal, <s> not
 rD, sD = dihedral(4)
 D4_ = closure([rD, sD], 4)

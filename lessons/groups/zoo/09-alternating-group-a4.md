@@ -29,7 +29,7 @@ assumes:
   - id: grp.actions.stabilisers-conjugate
     reason: The second proof of the theorem on normal subgroups and Proof B of the automorphism theorem use that conjugating the stabiliser of the point i by g gives the stabiliser of g(i).
   - id: grp.actions.class-equation
-    reason: Proof A of the theorem on classes uses that the size of a class is the index of a centraliser.
+    reason: Both proofs of the theorem on classes use that the size of a class is the index of a centraliser; Proof A gets from it the centraliser of a 3-cycle in S_4 and of a in A_4, and Proof B the centralisers of x and a in A_4.
   - id: grp.solvable.derived-subgroup
     reason: The theorem on the derived subgroup uses that the derived subgroup is the smallest normal subgroup with abelian quotient.
   - id: grp.products.internal-semidirect-product
@@ -46,7 +46,23 @@ assumes:
     reason: Proof B of the tetrahedron theorem uses that the transpositions generate S_4.
   - id: grp.zoo.v4
     reason: The data sheet uses that the identity and the three double transpositions form a Klein four-group, abelian, with the product of any two distinct involutions equal to the third.
-techniques: [tech.build-normal-subgroups-from-classes, tech.count-elements-by-order, tech.identify-by-a-faithful-action-and-order, tech.compute-order-by-orbit-and-stabiliser, tech.conjugate-by-relabelling, tech.act-by-conjugation-on-elements, tech.act-by-conjugation-on-subgroups, tech.pin-down-a-map-by-generator-images, tech.define-on-generators-and-check-relations, tech.check-on-generators, tech.recognise-a-product-from-inside, tech.abelianise, tech.list-the-possible-kernels, tech.narrow-the-sylow-count, tech.count-elements-until-no-room, tech.act-on-cosets, tech.compare-sizes-to-force-equality]
+  - id: grp.homs.first-isomorphism
+    reason: The example on PSL_2(F_3) identifies the quotient of SL_2(F_3) by the kernel of its action on the four lines with the image of that action.
+  - id: grp.sylow.counting
+    reason: The solutions of Exercises 10 and 15 use that the number of Sylow 3-subgroups of a group of order 12 divides 4 and is congruent to 1 modulo 3.
+  - id: grp.sylow.conjugacy
+    reason: The solution of Exercise 15 uses that the Sylow 3-subgroups are conjugate, so that the group acts transitively on them.
+  - id: grp.actions.transitive-is-coset-action
+    reason: The solution of Exercise 14 uses that a transitive action is equivalent to the action on the left cosets of a point stabiliser.
+  - id: grp.actions.equivariant-map
+    reason: The solution of Exercise 14 uses that the actions on the cosets of two subgroups are equivalent exactly when the subgroups are conjugate.
+  - id: grp.permutations.an-generated-by-3-cycles
+    reason: The solution of Exercise 16 uses that the 3-cycles generate A_n for n at least 3.
+  - id: grp.permutations.a5-simple
+    reason: The small cases of Exercise 16 use that A_5 is simple, so that a subgroup of index 2, being normal, cannot exist.
+  - id: grp.classification.order-12
+    reason: The example on groups of order 12 takes the list of the five groups of order 12 as complete, so that its claims that A_4 is the only one with eight elements of order 3, with no element of order 6 and with more than one subgroup of order 3 hold among all groups of order 12. No proof of this lesson uses it; Exercise 15 proves the last claim without it.
+techniques: [tech.build-normal-subgroups-from-classes, tech.count-elements-by-order, tech.identify-by-a-faithful-action-and-order, tech.compute-order-by-orbit-and-stabiliser, tech.conjugate-by-relabelling, tech.act-by-conjugation-on-elements, tech.act-by-conjugation-on-subgroups, tech.pin-down-a-map-by-generator-images, tech.define-on-generators-and-check-relations, tech.check-on-generators, tech.recognise-a-product-from-inside, tech.abelianise, tech.list-the-possible-kernels, tech.narrow-the-sylow-count, tech.count-elements-until-no-room, tech.act-on-cosets, tech.compare-sizes-to-force-equality, tech.reach-a-known-generating-set]
 connections:
   - from: grp.zoo.false-subgroup-of-every-divisor-order
     rel: contrasts-with
@@ -78,7 +94,7 @@ connections:
     reason: Both proofs push a subgroup of index 2 to contain every square and then count the squares.
 checks:
   scripts: [checks/a4.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 20, open: 0, note: "two rounds: round 1 read the whole lesson (2 error, 3 gap, 4 unclear, 5 nit); round 2 the units changed in round 1 (1 gap, 5 nit); all fixed"}
 ---
 
 # The alternating group $A_4$
@@ -91,7 +107,7 @@ Throughout, permutations act on the set with elements $1, 2, 3, 4$ and compose r
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.zoo.pair-cycle-types-and-tetrahedron-axes check=script -->
+<!-- unit: kind=pair id=grp.zoo.pair-cycle-types-and-tetrahedron-axes check=attacked,script -->
 **Twelve permutations and twelve rotations.**
 
 *Case 1: the even permutations of four points.* A permutation of four points has one of five cycle types: the identity, a transposition, a double transposition, a 3-cycle, a 4-cycle. A $k$-cycle is a product of $k - 1$ transpositions, so transpositions and 4-cycles are odd, and the identity, double transpositions and 3-cycles are even. Sorting the even ones:
@@ -102,7 +118,7 @@ Throughout, permutations act on the set with elements $1, 2, 3, 4$ and compose r
 | double transposition | $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ | 3 |
 | 3-cycle | $(1\,2\,3)$, $(1\,3\,2)$, $(1\,2\,4)$, $(1\,4\,2)$, $(1\,3\,4)$, $(1\,4\,3)$, $(2\,3\,4)$, $(2\,4\,3)$ | 8 |
 
-There are three double transpositions because there are three ways to split four points into two pairs, and eight 3-cycles because a 3-cycle is fixed by choosing the point it leaves alone ($4$ ways) and one of two cyclic orders of the other three.
+There are three double transpositions because there are three ways to split four points into two pairs, and eight 3-cycles because a 3-cycle is determined by choosing the point it leaves alone ($4$ ways) and one of two cyclic orders of the other three.
 
 *Case 2: the rotations of a regular tetrahedron.* Put the vertices at $v_1 = (1, 1, 1)$, $v_2 = (1, -1, -1)$, $v_3 = (-1, 1, -1)$, $v_4 = (-1, -1, 1)$. Every two of them are at distance $\sqrt 8$, so they are the corners of a regular tetrahedron with centre at the origin $O$. Here are twelve rotations about axes through $O$ that carry the four vertices to themselves.
 
@@ -119,13 +135,13 @@ For example, the half turn about the $x$-axis is $(x, y, z) \mapsto (x, -y, -z)$
 <details>
 <summary>What the two cases share</summary>
 
-The half turn about the $x$-axis gives $(1\,2)(3\,4)$; the half turns about the $y$- and $z$-axes give $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$. A third of a turn about the axis through $v_i$ fixes $i$ and moves the other three indices round a cycle, so it gives a 3-cycle fixing $i$, and the two turns about the same axis give a 3-cycle and its inverse. So the twelve rotations give exactly the twelve even permutations, row by row: $1 + 3 + 8$ in both. Composing rotations composes the permutations they make, so the two tables describe one group twice. The theorem [[grp.zoo.a4-tetrahedron]] proves that these twelve are all the rotations of the tetrahedron, and that nothing in Case 2 could give an odd permutation.
+The half turn about the $x$-axis gives $(1\,2)(3\,4)$; the half turns about the $y$- and $z$-axes give $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$. A third of a turn about the axis through $v_i$ fixes $i$ and moves the other three indices round a cycle, so it gives a 3-cycle fixing $i$, and the two turns about the same axis give a 3-cycle and its inverse. So the twelve rotations give exactly the twelve even permutations, row by row: $1 + 3 + 8$ in both. Composing rotations composes the permutations they make, so the two tables describe one group twice. The theorem [[grp.zoo.a4-tetrahedron]] proves that these twelve are all the rotations of the tetrahedron, and so that no rotation of the tetrahedron gives an odd permutation.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.zoo.a4 check=script -->
+<!-- unit: kind=definition id=grp.zoo.a4 check=attacked,script -->
 **Definition and data sheet ($A_4$).** The *alternating group* $A_4$ is the set of even permutations of four points, under composition. It is the kernel of the sign homomorphism $S_4 \to \lbrace 1, -1 \rbrace$, so it is a normal subgroup of $S_4$ of index 2 and order 12 ([[grp.permutations.alternating-group]]). Its elements are listed in Case 1 above. The facts below are proved in the units that follow.
 
 | Property | Value |
@@ -142,9 +158,9 @@ The half turn about the $x$-axis gives $(1\,2)(3\,4)$; the half turns about the 
 | automorphism group | $S_4$, with $\mathrm{Inn}(A_4) \cong A_4$ of index 2 |
 | models | even permutations of 4 points; rotations of a regular tetrahedron; $\mathrm{PSL}_2(\mathbb F_3)$ |
 
-The subgroup $V$ is a Klein four-group ([[grp.zoo.v4]]): it is abelian and the product of any two of $a, b, c$ is the third. For each point $i$, the set $P_i$ is the stabiliser of $i$ in $A_4$, a subgroup; it consists of $e$ and the two 3-cycles that fix $i$, so it has order 3. For example $P_4 = \lbrace e, x, x^2 \rbrace$ with $x = (1\,2\,3)$.
+The subgroup $V$ is a Klein four-group ([[grp.zoo.v4]]): it is abelian and the product of any two distinct elements among $a, b, c$ is the third. For each point $i$, the set $P_i$ is the stabiliser of $i$ in $A_4$, a subgroup; it consists of $e$ and the two 3-cycles that fix $i$, so it has order 3. For example $P_4 = \lbrace e, x, x^2 \rbrace$ with $x = (1\,2\,3)$.
 
-<!-- unit: kind=theorem id=grp.zoo.a4-elements-and-classes check=script -->
+<!-- unit: kind=theorem id=grp.zoo.a4-elements-and-classes check=attacked,script -->
 **Theorem (elements, classes and centre of $A_4$).**
 
 1. $A_4$ consists of $e$, the three double transpositions $a, b, c$, of order 2, and the eight 3-cycles, of order 3.
@@ -156,10 +172,10 @@ $$K = \lbrace (1\,2\,3),\ (1\,4\,2),\ (1\,3\,4),\ (2\,4\,3) \rbrace, \qquad K' =
 3. $C_{A_4}(a) = V$ and $C_{A_4}(x) = P_4 = \langle x \rangle$; the class equation is $12 = 1 + 3 + 4 + 4$.
 4. The centre $Z(A_4)$ is trivial.
 
-<!-- unit: kind=theorem id=grp.zoo.index-two-subgroup-contains-squares check=none -->
+<!-- unit: kind=theorem id=grp.zoo.index-two-subgroup-contains-squares check=attacked -->
 **Lemma (a subgroup of index 2 contains every square).** Let $H$ be a subgroup of index 2 in a group $G$. Then $g^2 \in H$ for every $g \in G$.
 
-<!-- unit: kind=theorem id=grp.zoo.a4-subgroup-lattice check=script -->
+<!-- unit: kind=theorem id=grp.zoo.a4-subgroup-lattice check=attacked,script -->
 **Theorem (the subgroups of $A_4$).** $A_4$ has exactly ten subgroups:
 
 - the trivial subgroup;
@@ -183,28 +199,28 @@ There is no subgroup of order 6, although 6 divides 12. The containments are the
 
 Read the bottom line as: the trivial subgroup lies directly below each of $\langle a \rangle, \langle b \rangle, \langle c \rangle, P_1, P_2, P_3, P_4$.
 
-<!-- unit: kind=theorem id=grp.zoo.a4-normal-subgroups check=script -->
+<!-- unit: kind=theorem id=grp.zoo.a4-normal-subgroups check=attacked,script -->
 **Theorem (the normal subgroups of $A_4$).** The normal subgroups of $A_4$ are exactly $1$, $V$ and $A_4$.
 
-<!-- unit: kind=theorem id=grp.zoo.a4-derived-subgroup-and-quotient check=script -->
+<!-- unit: kind=theorem id=grp.zoo.a4-derived-subgroup-and-quotient check=attacked,script -->
 **Theorem (derived subgroup, quotient and the extension).**
 
 1. The derived subgroup of $A_4$ is $V$. The quotient $A_4 / V$ is cyclic of order 3, so the abelianisation of $A_4$ is $C_3$.
 2. $A_4$ is the internal semidirect product of the normal subgroup $V$ by the subgroup $P_4 = \langle x \rangle$: $V \cap P_4 = 1$ and $V P_4 = A_4$. Conjugation by $x$ permutes $a, b, c$ cyclically: $x a x^{-1} = c$, $x c x^{-1} = b$, $x b x^{-1} = a$.
 
-<!-- unit: kind=theorem id=grp.zoo.a4-unique-subgroup-of-order-12-in-s4 check=script -->
+<!-- unit: kind=theorem id=grp.zoo.a4-unique-subgroup-of-order-12-in-s4 check=attacked,script -->
 **Theorem ($A_4$ is the only subgroup of index 2 in $S_4$).** If $H \le S_4$ and $|H| = 12$, then $H = A_4$.
 
-<!-- unit: kind=theorem id=grp.zoo.a4-tetrahedron check=script -->
+<!-- unit: kind=theorem id=grp.zoo.a4-tetrahedron check=attacked,script -->
 **Theorem (the rotations of a regular tetrahedron).** Let $v_1, v_2, v_3, v_4$ be the vertices of Case 2, and let $T$ be the set of linear maps $g$ of $\mathbb R^3$ that preserve lengths (orthogonal maps), have determinant $1$, and permute the set $\lbrace v_1, v_2, v_3, v_4 \rbrace$. Then $T$ is a group under composition. Define $\rho(g)$ to be the permutation of the indices with $g(v_i) = v_{\rho(g)(i)}$. Then $\rho$ is an injective homomorphism from $T$ to $S_4$, and its image is $A_4$. So $T \cong A_4$, and $T$ consists of the twelve rotations listed in Case 2.
 
-<!-- unit: kind=theorem id=grp.zoo.a4-generators-and-presentation check=script -->
+<!-- unit: kind=theorem id=grp.zoo.a4-generators-and-presentation check=attacked,script -->
 **Theorem (generators and a presentation).**
 
 1. A subgroup of $A_4$ that contains a 3-cycle and a double transposition is $A_4$. Two 3-cycles generate $A_4$ unless one is the other or its inverse. The eight 3-cycles together generate $A_4$. No set of elements of $V$ generates $A_4$.
 2. Let $x = (1\,2\,3)$ and $y = (1\,2)(3\,4)$. Then $xy = (1\,3\,4)$, and $x^3 = y^2 = (xy)^3 = e$. Let $G$ be the group with presentation $\langle X, Y \mid X^3,\ Y^2,\ (XY)^3 \rangle$ ([[grp.free.presentation]]). The rule $X \mapsto x$, $Y \mapsto y$ extends to an isomorphism from $G$ onto $A_4$.
 
-<!-- unit: kind=theorem id=grp.zoo.a4-automorphisms check=script -->
+<!-- unit: kind=theorem id=grp.zoo.a4-automorphisms check=attacked,script -->
 **Theorem (the automorphisms of $A_4$).** For $g \in S_4$ let $\gamma_g$ be the map $h \mapsto g h g^{-1}$ on $A_4$; it is an automorphism of $A_4$ because $A_4$ is normal in $S_4$. Then:
 
 1. $g \mapsto \gamma_g$ is an isomorphism from $S_4$ onto $\mathrm{Aut}(A_4)$. In particular $\mathrm{Aut}(A_4)$ has order 24.
@@ -213,7 +229,7 @@ Read the bottom line as: the trivial subgroup lies directly below each of $\lang
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.zoo.a4-elements-and-classes.proof-centraliser-of-a-three-cycle of=grp.zoo.a4-elements-and-classes check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-elements-and-classes.proof-centraliser-of-a-three-cycle of=grp.zoo.a4-elements-and-classes check=attacked,script -->
 **Proof A of the theorem on classes: centralisers from $S_4$.**
 
 *Idea.* In $S_4$ all eight 3-cycles are conjugate, so a 3-cycle has only three elements commuting with it; that makes its class in $A_4$ have $12 / 3 = 4$ elements, too few to hold all eight.
@@ -226,7 +242,7 @@ Read the bottom line as: the trivial subgroup lies directly below each of $\lang
 
 $$a x a^{-1} = (2\,1\,4) = (1\,4\,2), \qquad b x b^{-1} = (3\,4\,1) = (1\,3\,4), \qquad c x c^{-1} = (4\,3\,2) = (2\,4\,3).$$
 
-These and $x$ are four distinct elements of the class of $x$, which has four elements, so the class of $x$ is $K$. Conjugation respects inverses, $g t^{-1} g^{-1} = (g t g^{-1})^{-1}$, so the class of $x^{-1}$ is the set $K'$ of inverses of elements of $K$. The classes $K$ and $K'$ are different: the only element of $K$ fixing the point 4 is $x$, and $x^{-1} \ne x$ also fixes 4, so $x^{-1} \notin K$. Two different classes are disjoint, so $K \cup K'$ has eight elements, all eight 3-cycles. In $K$ the fixed points of $(1\,2\,3), (1\,4\,2), (1\,3\,4), (2\,4\,3)$ are $4, 3, 2, 1$; so each class holds one 3-cycle fixing each point.
+These and $x$ are four distinct elements of the class of $x$, which has four elements, so the class of $x$ is $K$. Conjugation respects inverses, $g t^{-1} g^{-1} = (g t g^{-1})^{-1}$, so the class of $x^{-1}$ is the set $K'$ of inverses of elements of $K$. The classes $K$ and $K'$ are different: the only element of $K$ fixing the point 4 is $x$, and $x^{-1} \ne x$ also fixes 4, so $x^{-1} \notin K$. Two different classes are disjoint, so $K \cup K'$ has eight elements, all eight 3-cycles. In $K$ the fixed points of $(1\,2\,3), (1\,4\,2), (1\,3\,4), (2\,4\,3)$ are $4, 3, 2, 1$, so $K$ holds exactly one 3-cycle fixing each point. A 3-cycle $t$ and its inverse $t^{-1}$ fix the same point, and $K'$ consists of the inverses of the elements of $K$, so the fixed points of the elements of $K'$ are also $4, 3, 2, 1$, and $K'$ too holds exactly one 3-cycle fixing each point.
 
 *The class of $a$.* By relabelling, $x a x^{-1} = (2\,3)(1\,4) = c$ and $x c x^{-1} = (2\,4)(3\,1) = b$. A conjugate of a double transposition is a double transposition, so the class of $a$ is $\lbrace a, b, c \rbrace$, of size 3. Its centraliser then has order $12 / 3 = 4$; it contains $V$, because $V$ is abelian ([[grp.zoo.v4]]), so $C_{A_4}(a) = V$.
 
@@ -235,7 +251,7 @@ These and $x$ are four distinct elements of the class of $x$, which has four ele
 *Uses.* [[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.zoo.v4]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.a4-elements-and-classes.proof-conjugate-by-the-four-group of=grp.zoo.a4-elements-and-classes check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-elements-and-classes.proof-conjugate-by-the-four-group of=grp.zoo.a4-elements-and-classes check=attacked,script -->
 **Proof B of the theorem on classes: conjugate only by $V$.**
 
 *Idea.* Every element of $A_4$ is $v x^k$ with $v \in V$, and the factor $x^k$ commutes with $x$. So conjugating $x$ by all of $A_4$ gives nothing beyond conjugating by the four elements of $V$, and these four conjugates can be written down.
@@ -244,16 +260,18 @@ Part 1 is read off Case 1, as in Proof A.
 
 *$A_4$ is $V \cup Vx \cup Vx^2$.* $V$ is a subgroup of order 4 ([[grp.zoo.v4]]). The right cosets $V$, $Vx$, $Vx^2$ are distinct: two right cosets $Vg$ and $Vh$ are equal exactly when $g h^{-1} \in V$, and $x^2 x^{-1} = x$, $x \cdot e^{-1} = x$ and $x^2$ are 3-cycles, not in $V$. Right cosets of one subgroup are disjoint and have 4 elements each ([[grp.cosets.coset]]), so the three fill all $12$ elements.
 
-*The class of $x$.* Let $g = v x^k$ with $v \in V$. Then $g x g^{-1} = v x^k x x^{-k} v^{-1} = v x v^{-1}$. So the class of $x$ is $\lbrace v x v^{-1} : v \in V \rbrace$, and the four conjugates were computed in Proof A by relabelling: they are $x, (1\,4\,2), (1\,3\,4), (2\,4\,3)$, which is $K$. Taking inverses as in Proof A, the class of $x^{-1}$ is $K'$, and $K \cup K'$ holds all eight 3-cycles.
+*The class of $x$.* Let $g = v x^k$ with $v \in V$. Then $g x g^{-1} = v x^k x x^{-k} v^{-1} = v x v^{-1}$. So the class of $x$ is $\lbrace v x v^{-1} : v \in V \rbrace$, and the four conjugates were computed in Proof A by relabelling: they are $x, (1\,4\,2), (1\,3\,4), (2\,4\,3)$, which is $K$. Taking inverses as in Proof A, the class of $x^{-1}$ is $K'$, and $K \cup K'$ holds all eight 3-cycles. The fixed points of the four elements of $K$ listed above are $4, 3, 2, 1$, and an element of $K'$ fixes the same point as its inverse in $K$; so, as in Proof A, each of $K$ and $K'$ holds exactly one 3-cycle fixing each point.
 
-*The class of $a$.* A conjugate of a double transposition is a double transposition, so $V$ is closed under conjugation. For $g = v x^k$, the element $x^k a x^{-k}$ lies in $V$, and $V$ is abelian, so $g a g^{-1} = v (x^k a x^{-k}) v^{-1} = x^k a x^{-k}$. With $x a x^{-1} = c$ and $x c x^{-1} = b$, the class of $a$ is $\lbrace a, c, b \rbrace$. The centralisers and the centre follow as in the last two steps of Proof A. $\blacksquare$
+*The class of $a$.* A conjugate of a double transposition is a double transposition, so $V$ is closed under conjugation. For $g = v x^k$, the element $x^k a x^{-k}$ lies in $V$, and $V$ is abelian, so $g a g^{-1} = v (x^k a x^{-k}) v^{-1} = x^k a x^{-k}$. With $x a x^{-1} = c$ and $x c x^{-1} = b$, the class of $a$ is $\lbrace a, c, b \rbrace$.
 
-*Uses.* [[grp.zoo.v4]], [[grp.cosets.coset]], [[grp.permutations.conjugacy-is-cycle-type]] (only that cycle type is preserved by conjugation).
+*Centralisers and centre.* The size of a class is the index of the centraliser ([[grp.actions.class-equation]]). The class of $x$ is $K$, with 4 elements, so $C_{A_4}(x)$ has order $12 / 4 = 3$; it contains $\langle x \rangle = P_4$, which has order 3, so $C_{A_4}(x) = P_4$. The class of $a$ has 3 elements, so $C_{A_4}(a)$ has order $12 / 3 = 4$; it contains $V$, because $V$ is abelian, so $C_{A_4}(a) = V$. An element $z$ is central exactly when its class is $\lbrace z \rbrace$, and the only class of size 1 is $\lbrace e \rbrace$, so $Z(A_4)$ is trivial. The class sizes give $12 = 1 + 3 + 4 + 4$. $\blacksquare$
+
+*Uses.* [[grp.zoo.v4]], [[grp.cosets.coset]], [[grp.actions.class-equation]], [[grp.permutations.conjugacy-is-cycle-type]] (only that cycle type is preserved by conjugation).
 *Packaging.* Direct computation.
 
 **Comparing the two proofs.** Proof A counts: it gets the size of each class from a centraliser in the bigger group $S_4$, and only then names the elements. It is the method for any $A_n$: a class of $S_n$ splits in $A_n$ exactly when its centraliser in $S_n$ lies inside $A_n$ ([[grp.permutations.class-splitting-in-an]]). Proof B never leaves $A_4$: it uses the decomposition $A_4 = V \langle x \rangle$ to cut the conjugating elements down to four, and computes. It shows why the class of $x$ is what it is (the four elements of $V$ each move the fixed point of $x$ to a different place), but it depends on knowing a normal subgroup and a complement in advance.
 
-<!-- unit: kind=proof id=grp.zoo.index-two-subgroup-contains-squares.proof-two-cosets-only of=grp.zoo.index-two-subgroup-contains-squares check=none -->
+<!-- unit: kind=proof id=grp.zoo.index-two-subgroup-contains-squares.proof-two-cosets-only of=grp.zoo.index-two-subgroup-contains-squares check=attacked -->
 **Proof that a subgroup of index 2 contains every square.**
 
 *Idea.* There are only two cosets, $H$ and its complement; if $g$ and $g^2$ were both outside $H$ they would be in the same coset, and cancelling $g$ would put $e$ outside $H$.
@@ -263,7 +281,7 @@ Let $g \in G$. If $g \in H$ then $g^2 \in H$, as $H$ is a subgroup. Suppose $g \
 *Uses.* [[grp.cosets.coset]].
 *Packaging.* Cases; the second case by contradiction.
 
-<!-- unit: kind=proof id=grp.zoo.a4-subgroup-lattice.proof-index-two-contains-all-squares of=grp.zoo.a4-subgroup-lattice check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-subgroup-lattice.proof-index-two-contains-all-squares of=grp.zoo.a4-subgroup-lattice check=attacked,script -->
 **Proof A of the subgroup theorem: list by order, and squares rule out order 6.**
 
 *Idea.* Sort subgroups by order. Each order except 6 is settled by counting elements of each order ([[tech.count-elements-by-order]]). A subgroup of order 6 would have index 2 and so contain every square, and every 3-cycle is a square: eight 3-cycles do not fit in six places.
@@ -285,12 +303,12 @@ By Lagrange's theorem ([[grp.cosets.lagrange]]) a subgroup has order 1, 2, 3, 4,
 *Uses.* [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]], [[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.v4]].
 *Packaging.* Direct, case by case on the order; the case of order 6 by contradiction.
 
-<!-- unit: kind=proof id=grp.zoo.a4-subgroup-lattice.proof-class-sizes-cannot-sum-to-six of=grp.zoo.a4-subgroup-lattice check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-subgroup-lattice.proof-class-sizes-cannot-sum-to-six of=grp.zoo.a4-subgroup-lattice check=attacked,script -->
 **Proof B of the subgroup theorem: a subgroup of order 6 would be a union of classes.**
 
 *Idea.* A subgroup of index 2 is normal, so it is a union of conjugacy classes; the class sizes $1, 3, 4, 4$ cannot be chosen to add up to 6.
 
-The orders 1, 2, 3, 4 and 12 and the containments are handled as in Proof A, by counting elements of each order; that part uses no idea beyond the element count.
+The orders 1, 2, 3, 4 and 12 are handled as in Proof A, by counting elements of each order; that part uses no idea beyond the element count. Once the case of order 6 is settled below, the containments are read off as in Proof A, whose step on containments uses only Lagrange's theorem, the list of subgroups of the other orders and the absence of a subgroup of order 6.
 
 *Order 6.* Suppose $H \le A_4$ with $|H| = 6$. It has index 2, so it is normal ([[grp.cosets.index-two-normal]]). A normal subgroup contains, with each element, all its conjugates, so it is a union of conjugacy classes ([[grp.cosets.normal-subgroup]]), and it contains the class $\lbrace e \rbrace$. By [[grp.zoo.a4-elements-and-classes]] the other classes have sizes $3, 4, 4$. The possible orders of a union of classes containing $\lbrace e \rbrace$ are $1$ plus the sum of some of $3, 4, 4$:
 
@@ -301,9 +319,9 @@ Six is not among them. No such $H$ exists. $\blacksquare$
 *Uses.* [[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]], and the counting part of Proof A.
 *Packaging.* Contradiction.
 
-**Comparing the two proofs.** Both start from "index 2", but they use it differently. Proof A uses only that there are two cosets; it needs to know which elements are squares, not how the group is cut into classes, and it carries over unchanged to every $A_n$ (Exercise 16). Proof B uses normality and the class sizes; it needs the theorem on classes first, but it is the method that finds all normal subgroups of a group whose class sizes are known ([[tech.build-normal-subgroups-from-classes]]), and the next proof uses it again. A third route, through Sylow subgroups, is set as Exercise 15.
+**Comparing the two proofs.** Both start from "index 2", but they use it differently. Proof A uses only that there are two cosets; it needs to know which elements are squares, not how the group is cut into classes, and it carries over to every $A_n$ with $n \ge 3$, with the count $8 > 6$ replaced by the fact that the 3-cycles, all of them squares, generate $A_n$ (Exercise 16). Proof B uses normality and the class sizes; it needs the theorem on classes first, but it is the method that finds all normal subgroups of a group whose class sizes are known ([[tech.build-normal-subgroups-from-classes]]), and the next proof uses it again.
 
-<!-- unit: kind=proof id=grp.zoo.a4-normal-subgroups.proof-unions-of-classes of=grp.zoo.a4-normal-subgroups check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-normal-subgroups.proof-unions-of-classes of=grp.zoo.a4-normal-subgroups check=attacked,script -->
 **Proof A of the theorem on normal subgroups: sums of class sizes.**
 
 *Idea.* A normal subgroup is a union of classes containing $\lbrace e \rbrace$ whose total divides 12; only the totals $1$, $4$ and $12$ survive.
@@ -315,7 +333,7 @@ If $|N| = 1$ then $N = 1$; if $|N| = 12$ then $N = A_4$. A total of 4 arises onl
 *Uses.* [[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]], [[grp.zoo.v4]].
 *Packaging.* Direct; a finite search.
 
-<!-- unit: kind=proof id=grp.zoo.a4-normal-subgroups.proof-run-through-the-lattice of=grp.zoo.a4-normal-subgroups check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-normal-subgroups.proof-run-through-the-lattice of=grp.zoo.a4-normal-subgroups check=attacked,script -->
 **Proof B of the theorem on normal subgroups: test each of the ten subgroups.**
 
 *Idea.* The ten subgroups are known; conjugate each by one well-chosen element and see whether it moves.
@@ -334,7 +352,7 @@ So the normal subgroups are $1$, $V$ and $A_4$. $\blacksquare$
 
 **Comparing the two proofs.** Proof A needs only the class sizes, not the list of subgroups; it would find the normal subgroups even if the lattice were unknown, and it shows at once that a normal subgroup of order 4 must be $V$. Proof B needs the lattice, but in return it says how each non-normal subgroup fails: the subgroups of order 2 are permuted by $x$ in a 3-cycle, and the subgroups of order 3 are permuted as the points they fix. That second description is what Proof B of [[grp.zoo.a4-automorphisms]] builds on.
 
-<!-- unit: kind=proof id=grp.zoo.a4-derived-subgroup-and-quotient.proof-quotient-of-order-three of=grp.zoo.a4-derived-subgroup-and-quotient check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-derived-subgroup-and-quotient.proof-quotient-of-order-three of=grp.zoo.a4-derived-subgroup-and-quotient check=attacked,script -->
 **Proof of the theorem on the derived subgroup.**
 
 *Idea.* The quotient by $V$ has order 3, hence is abelian, so the derived subgroup sits inside $V$; it is normal and not trivial, and the list of normal subgroups leaves only $V$.
@@ -348,7 +366,7 @@ So the normal subgroups are $1$, $V$ and $A_4$. $\blacksquare$
 
 No proof by a different idea is offered here; Exercise 8 asks for the lines of this one in order, and Exercise 13 uses its conclusion.
 
-<!-- unit: kind=proof id=grp.zoo.a4-unique-subgroup-of-order-12-in-s4.proof-squares-of-four-cycles of=grp.zoo.a4-unique-subgroup-of-order-12-in-s4 check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-unique-subgroup-of-order-12-in-s4.proof-squares-of-four-cycles of=grp.zoo.a4-unique-subgroup-of-order-12-in-s4 check=attacked,script -->
 **Proof that $A_4$ is the only subgroup of order 12 in $S_4$.**
 
 *Idea.* A subgroup of index 2 contains every square, and the squares in $S_4$ already include every element of $A_4$.
@@ -362,7 +380,7 @@ And $e = e^2$. So $H$ contains all twelve elements of $A_4$, and since $|H| = 12
 *Uses.* [[grp.zoo.index-two-subgroup-contains-squares]].
 *Packaging.* Direct; an inclusion and a count ([[tech.compare-sizes-to-force-equality]]).
 
-<!-- unit: kind=proof id=grp.zoo.a4-tetrahedron.proof-act-on-the-four-vertices of=grp.zoo.a4-tetrahedron check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-tetrahedron.proof-act-on-the-four-vertices of=grp.zoo.a4-tetrahedron check=attacked,script -->
 **Proof A of the tetrahedron theorem: count by orbit and stabiliser, then name the image.**
 
 *Idea.* $T$ moves $v_1$ to every vertex and fixes it by exactly three rotations, so $|T| = 4 \cdot 3 = 12$. The action on the vertices is faithful, so $T$ is a subgroup of order 12 in $S_4$, and there is only one.
@@ -380,25 +398,25 @@ And $e = e^2$. So $H$ contains all twelve elements of $A_4$, and since $|H| = 12
 *Uses.* [[grp.actions.orbit-stabiliser]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.a4-tetrahedron.proof-determinant-is-the-sign of=grp.zoo.a4-tetrahedron check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-tetrahedron.proof-determinant-is-the-sign of=grp.zoo.a4-tetrahedron check=attacked,script -->
 **Proof B of the tetrahedron theorem: the determinant is the sign.**
 
 *Idea.* Allow reflections too. Every transposition of two vertices is made by a reflection, so the orthogonal maps permuting the vertices form a copy of $S_4$, and on it the determinant and the sign are two homomorphisms to $\lbrace 1, -1 \rbrace$ that agree on the reflections. Rotations, of determinant 1, are then the even permutations.
 
-Let $O_4$ be the set of orthogonal linear maps of $\mathbb R^3$, of either determinant, that permute $v_1, \dots, v_4$. It is a group, $T$ is the subset of elements of determinant 1, and $\rho$ is defined on $O_4$ by the same rule; as in Proof A, $\rho$ is an injective homomorphism, because $v_1, v_2, v_3$ form a basis.
+Let $\widehat T$ be the set of orthogonal linear maps of $\mathbb R^3$, of either determinant, that permute $v_1, \dots, v_4$. It is a group, $T$ is the subset of elements of determinant 1 (a subgroup, the kernel of the determinant on $\widehat T$), and $\rho$ is defined on $\widehat T$ by the same rule; as in Proof A, $\rho$ is an injective homomorphism, because $v_1, v_2, v_3$ form a basis.
 
-*Reflections.* Distinct vertices satisfy $v_i \cdot v_j = -1$, and $v_i \cdot v_i = 3$. For $i \ne j$ put $w = v_i - v_j$, so $w \cdot w = 3 + 3 + 2 = 8$, and let $s_{ij}$ be the reflection $s_{ij}(u) = u - \tfrac{2 (u \cdot w)}{w \cdot w} w$ in the plane through $O$ orthogonal to $w$. It is orthogonal with determinant $-1$ (it fixes that plane and negates $w$). Since $v_i \cdot w = 3 + 1 = 4$, $s_{ij}(v_i) = v_i - w = v_j$, and likewise $s_{ij}(v_j) = v_i$. For $k \ne i, j$, $v_k \cdot w = -1 - (-1) = 0$, so $s_{ij}(v_k) = v_k$. So $s_{ij} \in O_4$ and $\rho(s_{ij})$ is the transposition $(i\,j)$.
+*Reflections.* Distinct vertices satisfy $v_i \cdot v_j = -1$, and $v_i \cdot v_i = 3$. For $i \ne j$ put $w = v_i - v_j$, so $w \cdot w = 3 + 3 + 2 = 8$, and let $s_{ij}$ be the reflection $s_{ij}(u) = u - \tfrac{2 (u \cdot w)}{w \cdot w} w$ in the plane through $O$ orthogonal to $w$. It is orthogonal with determinant $-1$ (it fixes that plane and negates $w$). Since $v_i \cdot w = 3 + 1 = 4$, $s_{ij}(v_i) = v_i - w = v_j$, and likewise $s_{ij}(v_j) = v_i$. For $k \ne i, j$, $v_k \cdot w = -1 - (-1) = 0$, so $s_{ij}(v_k) = v_k$. So $s_{ij} \in \widehat T$ and $\rho(s_{ij})$ is the transposition $(i\,j)$.
 
-*$\rho$ is an isomorphism onto $S_4$.* The transpositions generate $S_4$, and they all lie in the image, so $\rho(O_4) = S_4$. With injectivity, $\rho : O_4 \to S_4$ is an isomorphism, and the reflections $s_{ij}$ generate $O_4$.
+*$\rho$ is an isomorphism onto $S_4$.* The transpositions generate $S_4$, and they all lie in the image, so $\rho(\widehat T) = S_4$. With injectivity, $\rho : \widehat T \to S_4$ is an isomorphism, and the reflections $s_{ij}$ generate $\widehat T$.
 
-*Determinant and sign.* The maps $g \mapsto \det g$ and $g \mapsto \operatorname{sgn} \rho(g)$ are homomorphisms from $O_4$ to $\lbrace 1, -1 \rbrace$. They agree on each $s_{ij}$: both give $-1$. The elements on which two homomorphisms agree form a subgroup, and it contains a generating set, so the two agree on all of $O_4$ ([[tech.check-on-generators]]). Hence $g \in T$, that is $\det g = 1$, exactly when $\rho(g)$ is even, and $\rho$ maps $T$ onto $A_4$. $\blacksquare$
+*Determinant and sign.* The maps $g \mapsto \det g$ and $g \mapsto \operatorname{sgn} \rho(g)$ are homomorphisms from $\widehat T$ to $\lbrace 1, -1 \rbrace$. They agree on each $s_{ij}$: both give $-1$. The elements on which two homomorphisms agree form a subgroup, and it contains a generating set, so the two agree on all of $\widehat T$ ([[tech.check-on-generators]]). Hence $g \in T$, that is $\det g = 1$, exactly when $\rho(g)$ is even, and $\rho$ maps $T$ onto $A_4$. As $\rho$ is injective, it is an isomorphism from $T$ onto $A_4$, and $|T| = 12$. The twelve rotations of Case 2 are orthogonal, have determinant 1 and permute the vertices, so they lie in $T$; they make twelve different permutations of the vertices, so they are twelve different maps, and so they are all of $T$. $\blacksquare$
 
 *Uses.* [[grp.permutations.sign]], [[grp.permutations.alternating-group]], and that the transpositions generate $S_4$ ([[grp.permutations.generators-of-sn]]).
 *Packaging.* Direct.
 
 **Comparing the two proofs.** Proof A works inside the rotations: it computes an order and then names the subgroup of $S_4$ by its order, with the help of [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]; that is [[tech.identify-by-a-faithful-action-and-order]], and the same pattern identifies the rotations of a cube with $S_4$ ([[grp.zoo.s4]]). Proof B gets more: the full symmetry group of the tetrahedron, reflections included, is $S_4$, and it explains why the rotations give even permutations (the determinant is the sign), not only that they do. It needs explicit coordinates and the fact that a reflection has determinant $-1$, which Proof A avoids.
 
-<!-- unit: kind=proof id=grp.zoo.a4-generators-and-presentation.proof-normal-four-subgroup-bounds-the-order of=grp.zoo.a4-generators-and-presentation check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-generators-and-presentation.proof-normal-four-subgroup-bounds-the-order of=grp.zoo.a4-generators-and-presentation check=attacked,script -->
 **Proof of the theorem on generators and the presentation.**
 
 *Idea.* Part 1 is the lattice read backwards: any subgroup whose order is divisible by 6 is everything. For part 2, the three relations force $Y$ and its conjugates by $X$ to make a normal subgroup of order at most 4, so the presented group has at most $4 \cdot 3 = 12$ elements; it maps onto $A_4$, of order 12.
@@ -411,16 +429,16 @@ Let $O_4$ be the set of orthogonal linear maps of $\mathbb R^3$, of either deter
 
 $$Y v = Y X Y X^{-1} = X^{-1} Y X^{-2} = X^{-1} Y X = w .$$
 
-Now $Y$, $v$ and $w$ are conjugates of $Y$, so each squares to $e$. Then $vY = v^{-1} Y^{-1} = (Yv)^{-1} = w^{-1} = w$. So $Y$ and $v$ commute and their product is $w$; the set $K = \lbrace e, Y, v, w \rbrace$ is closed under multiplication (a product of two of $Y, v, w$ is the third, by $Yv = vY = w$ and the squares), so it is a subgroup with at most 4 elements. Conjugation by $X$ sends $Y \mapsto v$, $v \mapsto X^2 Y X^{-2} = X^{-1} Y X = w$, and $w \mapsto Y$, so $X K X^{-1} = K$. As $Y \in K$ also normalises $K$, and $X, Y$ generate $G$, $K$ is normal in $G$. Then $K \langle X \rangle$ is a subgroup containing $X$ and $Y$, so it is $G$, and $|G| \le |K| \cdot |\langle X \rangle| \le 4 \cdot 3 = 12$.
+Now $Y$, $v$ and $w$ are conjugates of $Y$, so each squares to $e$. Then $vY = v^{-1} Y^{-1} = (Yv)^{-1} = w^{-1} = w$. So $Y$ and $v$ commute and their product is $w$; the set $W = \lbrace e, Y, v, w \rbrace$ is closed under multiplication (a product of two of $Y, v, w$ is the third, by $Yv = vY = w$ and the squares), so it is a subgroup with at most 4 elements. Conjugation by $X$ sends $Y \mapsto v$, $v \mapsto X^2 Y X^{-2} = X^{-1} Y X = w$, and $w \mapsto Y$, so $X W X^{-1} = W$. As $Y \in W$ also normalises $W$, and $X, Y$ generate $G$, $W$ is normal in $G$. Then $W \langle X \rangle$ is a subgroup containing $X$ and $Y$, so it is $G$, and $|G| \le |W| \cdot |\langle X \rangle| \le 4 \cdot 3 = 12$.
 
-*Conclusion.* $\pi$ is a surjection from a group of at most 12 elements onto a group of 12 elements, so it is a bijection, and $G \cong A_4$. Under $\pi$, $K$ maps onto $V$: $\pi(v) = x y x^{-1} = c$ and $\pi(w) = x^{-1} y x = b$. $\blacksquare$
+*Conclusion.* $\pi$ is a surjection from a group of at most 12 elements onto a group of 12 elements, so it is a bijection, and $G \cong A_4$. Under $\pi$, $W$ maps onto $V$: $\pi(v) = x y x^{-1} = c$ and $\pi(w) = x^{-1} y x = b$. $\blacksquare$
 
 *Uses.* [[grp.zoo.a4-subgroup-lattice]], [[grp.cosets.lagrange]], [[grp.free.von-dyck]], [[grp.free.presentation]].
 *Packaging.* Direct; an upper bound on one side and a surjection on the other ([[tech.compare-sizes-to-force-equality]]).
 
 No second proof is offered. Exercise 7 hunts for other generating pairs, and the false statement on dropping a relation shows which step uses $(XY)^3 = e$.
 
-<!-- unit: kind=proof id=grp.zoo.a4-automorphisms.proof-conjugation-by-s4 of=grp.zoo.a4-automorphisms check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-automorphisms.proof-conjugation-by-s4 of=grp.zoo.a4-automorphisms check=attacked,script -->
 **Proof A of the automorphism theorem: an injection, and a bound from generator images.**
 
 *Idea.* Conjugation by $S_4$ gives 24 different automorphisms of $A_4$; an automorphism is fixed by where it sends $x$ and $y$, and there are only $8 \cdot 3 = 24$ possible places.
@@ -438,7 +456,7 @@ No second proof is offered. Exercise 7 hunts for other generating pairs, and the
 *Uses.* [[grp.zoo.a4-elements-and-classes]], [[grp.zoo.a4-generators-and-presentation]], [[grp.homs.automorphism-group]], [[grp.homs.inner-automorphisms]].
 *Packaging.* Direct; an injection and an upper bound.
 
-<!-- unit: kind=proof id=grp.zoo.a4-automorphisms.proof-act-on-the-four-subgroups-of-order-three of=grp.zoo.a4-automorphisms check=script -->
+<!-- unit: kind=proof id=grp.zoo.a4-automorphisms.proof-act-on-the-four-subgroups-of-order-three of=grp.zoo.a4-automorphisms check=attacked,script -->
 **Proof B of the automorphism theorem: automorphisms permute the four subgroups of order 3.**
 
 *Idea.* An automorphism permutes $P_1, P_2, P_3, P_4$, and the way it does so determines it, because the $P_i$ remember the points: $g P_i g^{-1} = P_{g(i)}$. So $\mathrm{Aut}(A_4)$ embeds in the permutations of four things, and conjugation by $S_4$ already fills them.
@@ -458,15 +476,15 @@ This is [[grp.actions.stabilisers-conjugate]] for $S_4$ acting on the four point
 *Uses.* [[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4-subgroup-lattice]], [[grp.homs.automorphism-group]].
 *Packaging.* Direct; a faithful action and a section of it.
 
-**Comparing the two proofs.** Both use the conjugation map $S_4 \to \mathrm{Aut}(A_4)$; they differ in how they bound $\mathrm{Aut}(A_4)$ from above. Proof A counts possible images of a generating pair, which works for any finite group with a small generating set but yields only a number. Proof B finds a set of four objects that every automorphism must permute faithfully, which yields the isomorphism $\mathrm{Aut}(A_4) \cong S_4$ as an explicit action and does not need centralisers or generators. Proof B is the pattern used for $\mathrm{Aut}(S_n)$ ([[grp.permutations.aut-of-sn]]), where automorphisms are made to permute the point stabilisers.
+**Comparing the two proofs.** Both use the conjugation map $S_4 \to \mathrm{Aut}(A_4)$; they differ in how they bound $\mathrm{Aut}(A_4)$ from above. Proof A counts possible images of a generating pair, which works for any finite group with a small generating set; both proofs end with the isomorphism $g \mapsto \gamma_g$, but Proof A's upper bound is only a count. Proof B finds a set of four objects that every automorphism must permute faithfully, so its upper bound is itself an explicit map $\varphi \mapsto \bar\varphi$ from $\mathrm{Aut}(A_4)$ to $S_4$, the inverse of $\gamma$; it does not need centralisers or generators. Proof B is the pattern used for $\mathrm{Aut}(S_n)$ ([[grp.permutations.aut-of-sn]]), where automorphisms are made to permute the point stabilisers.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.zoo.eg-a4-as-psl2-f3 check=script -->
+<!-- unit: kind=example id=grp.zoo.eg-a4-as-psl2-f3 check=attacked,script -->
 **Example ($A_4$ as $\mathrm{PSL}_2(\mathbb F_3)$).** Let $\mathrm{SL}_2(\mathbb F_3)$ be the $2 \times 2$ matrices of determinant 1 over the field with three elements ([[grp.zoo.sl2-f3]]). There are $(9 - 1)(9 - 3) = 48$ invertible matrices, and the determinant maps them onto the two non-zero elements of $\mathbb F_3$ with fibres of equal size, so $|\mathrm{SL}_2(\mathbb F_3)| = 24$. The plane $\mathbb F_3^2$ has $8$ non-zero vectors and each line through $0$ holds two of them, so there are four lines, spanned by $(1, 0)$, $(0, 1)$, $(1, 1)$, $(1, 2)$. A matrix maps lines to lines, so $\mathrm{SL}_2(\mathbb F_3)$ acts on the four lines. A matrix fixing every line has $(1, 0)$, $(0, 1)$ and $(1, 1)$ as eigenvectors, so it is a scalar $\lambda I$, and $\lambda^2 = 1$ gives $\lambda = \pm 1$. So the kernel of the action is $\lbrace I, -I \rbrace$, and the image is a subgroup of $S_4$ of order $24 / 2 = 12$, which is $A_4$ by [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $\mathrm{PSL}_2(\mathbb F_3) = \mathrm{SL}_2(\mathbb F_3) / \lbrace \pm I \rbrace \cong A_4$. This is the method of [[tech.identify-by-a-faithful-action-and-order]] once more.
 
-<!-- unit: kind=example id=grp.zoo.eg-order-statistics-of-order-12 check=script -->
-**Example ($A_4$ among the groups of order 12).** There are five groups of order 12 up to isomorphism ([[grp.classification.order-12]]). Counting elements of each order separates them:
+<!-- unit: kind=example id=grp.zoo.eg-order-statistics-of-order-12 check=attacked,script -->
+**Example ($A_4$ among the groups of order 12).** There are five groups of order 12 up to isomorphism ([[grp.classification.order-12]], assumed here). Counting elements of each order separates them:
 
 | Group | order 1 | order 2 | order 3 | order 4 | order 6 | order 12 |
 |---|---|---|---|---|---|---|
@@ -478,16 +496,16 @@ This is [[grp.actions.stabilisers-conjugate]] for $S_4$ acting on the four point
 
 $A_4$ is the only one with eight elements of order 3, and the only one with no element of order 6. It is also the only one with more than one subgroup of order 3: in the other four the two elements of order 3 form a single subgroup. (The dicyclic group is [[grp.zoo.dic3]]; $D_6$ is [[grp.zoo.dn]] with $n = 6$.)
 
-<!-- unit: kind=false-statement id=grp.zoo.false-subgroup-of-every-divisor-order check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-subgroup-of-every-divisor-order check=attacked,script -->
 **False: "a finite group has a subgroup of every order dividing its order."**
 
 *Why it is tempting.* It is the converse of Lagrange's theorem. It holds for cyclic groups, for all finite abelian groups ([[grp.abelian.converse-of-lagrange]]) and for $p$-groups, and Cauchy's theorem gives a subgroup of every prime order dividing $|G|$.
 
 *Witness.* $A_4$ has order 12 and no subgroup of order 6 ([[grp.zoo.a4-subgroup-lattice]]).
 
-*Where the argument fails.* The natural attempt takes an element of order 2 and an element of order 3 and hopes they make a subgroup of order 6. In $A_4$ they always generate the whole group ([[grp.zoo.a4-generators-and-presentation]]): the subgroup of order 3 is not normalised by any element of order 2, so the set $\langle t \rangle \langle s \rangle$ of 6 elements is not closed.
+*Where the argument fails.* The natural attempt takes an element of order 2 and an element of order 3 and hopes they make a subgroup of order 6. In $A_4$ they always generate the whole group ([[grp.zoo.a4-generators-and-presentation]]). To see where the hope breaks, take $t$ of order 3 and $s$ of order 2. The set $\langle t \rangle \langle s \rangle$ of products $t^i s^j$ has $3 \cdot 2 = 6$ elements, since $\langle t \rangle \cap \langle s \rangle = 1$. If it were a subgroup, $\langle t \rangle$ would have index 2 in it, so it would be normal in it and be normalised by $s$. But the normaliser $N_{A_4}(\langle t \rangle)$ is $\langle t \rangle$ itself (Exercise 11), which contains no element of order 2. So the six elements are not closed under multiplication.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-conjugate-in-sn-means-conjugate-in-an check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-conjugate-in-sn-means-conjugate-in-an check=attacked,script -->
 **False: "two even permutations of the same cycle type are conjugate in $A_n$."**
 
 *Why it is tempting.* In $S_n$ cycle type decides conjugacy, and the double transpositions of $A_4$ do stay conjugate in $A_4$.
@@ -496,7 +514,7 @@ $A_4$ is the only one with eight elements of order 3, and the only one with no e
 
 *Where the argument fails.* The relabelling argument produces a conjugating permutation, such as $(2\,3)$, with $(2\,3)\, x\, (2\,3)^{-1} = (1\,3\,2)$, and nothing makes it even. Here every permutation that conjugates $x$ to $x^{-1}$ is odd: they form the coset $(2\,3) C_{S_4}(x) = (2\,3) \langle x \rangle$, and $(2\,3)$ times an even permutation is odd.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-even-order-group-has-index-two-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-even-order-group-has-index-two-subgroup check=attacked,script -->
 **False: "a group of even order has a subgroup of index 2."**
 
 *Why it is tempting.* Cyclic groups of even order, dihedral groups and symmetric groups all have one, and a group of even order always has an element of order 2.
@@ -505,7 +523,7 @@ $A_4$ is the only one with eight elements of order 3, and the only one with no e
 
 *Where the argument fails.* A subgroup of index 2 is the kernel of a surjection onto $C_2$, and such a surjection sends every square to the identity. It is the squares, not the elements of order 2, that decide: in $A_4$ the squares are $e$ and the eight 3-cycles, and they generate $A_4$. An element of order 2 gives a subgroup of order 2, not one of index 2.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-a4-normality-is-transitive check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-a4-normality-is-transitive check=attacked,script -->
 **False: "a normal subgroup of a normal subgroup is normal in the whole group."**
 
 *Why it is tempting.* Being a subgroup is transitive, and so is being a characteristic subgroup ([[grp.homs.characteristic-subgroup]]).
@@ -514,7 +532,7 @@ $A_4$ is the only one with eight elements of order 3, and the only one with no e
 
 *Where the argument fails.* Conjugating by $g \in A_4$ maps $V$ to itself, but it is an automorphism of $V$ that need not be conjugation by an element of $V$. Here conjugation by $x$ acts on $V$ by $a \mapsto c \mapsto b \mapsto a$, an automorphism of $V$ that no element of the abelian group $V$ induces. Normality of $\langle a \rangle$ in $V$ protects it only against conjugation by elements of $V$.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-a4-maximal-subgroups-have-prime-index check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-a4-maximal-subgroups-have-prime-index check=attacked,script -->
 **False: "a maximal subgroup of a finite group has prime index."**
 
 *Why it is tempting.* It holds in every finite $p$-group and, more generally, in every finite nilpotent group, where maximal subgroups are normal; and in abelian groups the maximal subgroups have prime index.
@@ -523,18 +541,18 @@ $A_4$ is the only one with eight elements of order 3, and the only one with no e
 
 *Where the argument fails.* The tempting argument says: a maximal subgroup $M$ is normal, so $G / M$ has no proper non-trivial subgroups and is cyclic of prime order. In $A_4$ the maximal subgroup $P_4$ is not normal: it has four conjugates, so the quotient does not exist. The other maximal subgroup, $V$, is normal and has prime index 3, as the argument predicts.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-a4-two-relations-suffice check=script -->
-**False: "a group generated by two elements $x, y$ with $x^3 = y^2 = e$ has at most 12 elements" (the relation $(xy)^3 = e$ dropped).**
+<!-- unit: kind=false-statement id=grp.zoo.false-a4-two-relations-suffice check=attacked,script -->
+**False: "a group generated by two elements $g, h$ with $g^3 = h^2 = e$ has at most 12 elements" (the relation $(gh)^3 = e$ dropped).**
 
 *Why it is tempting.* The presentation of $A_4$ has three relations, and the first two already fix the orders of the generators; the third looks like a detail.
 
 *Witness.* In the plane, let $X$ be the rotation by a third of a turn about the origin and $Y$ the half turn about the point $(1, 0)$, that is $Y(u) = (2, 0) - u$. Then $X^3 = Y^2 = \mathrm{id}$. The map $X Y X^{-1}$ is the half turn about the point $q = X(1, 0)$, namely $u \mapsto 2q - u$. A half turn about $p$ after a half turn about $q$ sends $u$ to $2p - (2q - u) = u + 2(p - q)$, a translation. So $Y \cdot X Y X^{-1}$ is translation by $2((1, 0) - q)$, which is not $0$ because $q \ne (1, 0)$. A non-zero translation has infinite order, so $\langle X, Y \rangle$ is infinite.
 
-*Where the argument fails.* The bound in [[grp.zoo.a4-generators-and-presentation]] rests on $Y$ commuting with $X Y X^{-1}$, which was derived from $(XY)^3 = e$. Here their product is a translation, not an element of order 2, so they do not commute and the subgroup $K$ of that proof does not close up.
+*Where the argument fails.* The bound in [[grp.zoo.a4-generators-and-presentation]] rests on $Y$ commuting with $X Y X^{-1}$, which was derived from $(XY)^3 = e$. Here $Y$ and $X Y X^{-1}$ are half turns, so each squares to the identity. If two such elements $s, t$ commuted, then $(st)^2 = s^2 t^2 = \mathrm{id}$, so $st$ would have order 1 or 2. But their product is a non-zero translation, which has infinite order. So they do not commute, and the subgroup $W$ of that proof does not close up.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Give the order of every element of $A_4$, the number of elements of each order, and the exponent of $A_4$ (the least $m \ge 1$ with $g^m = e$ for all $g$). Does $A_4$ have an element whose order equals the exponent?
 
 <details>
@@ -550,8 +568,8 @@ The elements are listed by cycle type in Case 1. A double transposition is a pro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.02 form=prove marking=judged level=1 check=script -->
-**Exercise 2.** (a) Show that $A_4$ has at least two elements of order 2, by exhibiting them. (b) Give a second argument that does not exhibit them: show that if a group has exactly one element of order 2 then that element lies in the centre, and use a fact about the centre of $A_4$. (c) How many elements of order 2 does $A_4$ have?
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.02 form=prove marking=judged level=1 check=attacked,script -->
+**Exercise 2.** (a) Show that $A_4$ has at least two elements of order 2, by exhibiting them. (b) Give a second argument that exhibits at most one element of order 2: show that if a group has exactly one element of order 2 then that element lies in the centre, and use a fact about the centre of $A_4$. (c) How many elements of order 2 does $A_4$ have?
 
 <details>
 <summary>Solution</summary>
@@ -568,7 +586,7 @@ The elements are listed by cycle type in Case 1. A double transposition is a pro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** List every subgroup of $A_4$ by its elements, and give the number of subgroups of each order.
 
 <details>
@@ -593,7 +611,7 @@ Counts by order $1, 2, 3, 4, 6, 12$: $1, 3, 4, 1, 0, 1$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** (a) Find all normal subgroups of $A_4$. (b) Is $A_4$ generated by its proper normal subgroups taken together? (c) Is $A_4$ generated by its proper subgroups taken together?
 
 <details>
@@ -613,7 +631,7 @@ Counts by order $1, 2, 3, 4, 6, 12$: $1, 3, 4, 1, 0, 1$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.05 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.05 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 5.** True or false: the elements of $A_4$ whose order divides 3 form a subgroup.
 
 <details>
@@ -627,7 +645,7 @@ Counts by order $1, 2, 3, 4, 6, 12$: $1, 3, 4, 1, 0, 1$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** True or false: every element of $A_4$ other than $e$ lies in exactly one maximal subgroup of $A_4$.
 
 <details>
@@ -641,7 +659,7 @@ Counts by order $1, 2, 3, 4, 6, 12$: $1, 3, 4, 1, 0, 1$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.07 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.07 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 7.** For each pair of orders below, find two elements of $A_4$ with those orders that generate $A_4$, or show that none exist. (a) Orders 3 and 3. (b) Orders 2 and 3. (c) Orders 2 and 2. (d) Also find two elements of order 3 that do not generate $A_4$.
 
 <details>
@@ -661,26 +679,26 @@ Counts by order $1, 2, 3, 4, 6, 12$: $1, 3, 4, 1, 0, 1$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.08 form=order-lines marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The lines below, with two that do not belong, make a proof that the derived subgroup $D$ of $A_4$ is $V$. Give the order of the lines that make the proof, and name the two that do not belong.
 
-- (A) $D$ is a normal subgroup of $A_4$.
-- (B) The quotient $A_4 / V$ has order 3, so it is cyclic and in particular abelian.
-- (C) A quotient $G / N$ is abelian exactly when $N$ contains the derived subgroup; so $D \le V$.
-- (D) The normal subgroups of $A_4$ are $1$, $V$ and $A_4$, and those contained in $V$ are $1$ and $V$.
-- (E) $A_4$ is not abelian, since $(1\,2\,3)$ and $(1\,2)(3\,4)$ do not commute; so $D \ne 1$.
-- (F) Therefore $D = V$.
-- (G) $V$ is abelian, so $D \le V$.
-- (H) Every commutator of two 3-cycles is a 3-cycle, so $D$ contains a 3-cycle.
+- (A) Since $D$ is $1$ or $V$, and $A_4$ is not abelian because $(1\,2\,3)$ and $(1\,2)(3\,4)$ do not commute, $D \ne 1$; therefore $D = V$.
+- (B) $V$ is normal in $A_4$, and the quotient $A_4 / V$ has order $12 / 4 = 3$, so it is cyclic and in particular abelian.
+- (C) $V$ is abelian, so $D \le V$.
+- (D) $D$ is a normal subgroup of $A_4$, and the normal subgroups of $A_4$ are $1$, $V$ and $A_4$; since $D \le V$, $D$ is $1$ or $V$.
+- (E) A quotient $G / N$ by a normal subgroup $N$ is abelian exactly when $N$ contains the derived subgroup of $G$; since $A_4 / V$ is abelian, $D \le V$.
+- (F) Every commutator of two 3-cycles is a 3-cycle, so $D$ contains a 3-cycle.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** A, B, C, D, E, F (the lines D and E may be exchanged). Lines G and H do not belong.
+**Answer.** B, E, D, A. Lines C and F do not belong.
 
-G draws the right conclusion from the wrong reason: that $V$ is abelian says the derived subgroup of $V$ is trivial, not that the derived subgroup of $A_4$ lies in $V$; what puts $D$ inside $V$ is that the quotient $A_4 / V$ is abelian (line C). H is false: the commutator of $(1\,2\,3)$ and $(1\,2\,4)$ is a double transposition, and no commutator is a 3-cycle, since all commutators lie in $D = V$.
+The order is forced, because each line after the first starts from the conclusion of the line before it: B shows that $A_4 / V$ is abelian, which E uses to get $D \le V$; D uses $D \le V$ to get that $D$ is $1$ or $V$; and A uses that to conclude $D = V$. No other order of B, D, E, A has every line's premise proved before it.
 
-For the record, the products of E: $(1\,2\,3)(1\,2)(3\,4) = (1\,3\,4)$ while $(1\,2)(3\,4)(1\,2\,3) = (2\,4\,3)$.
+C draws a true conclusion from the wrong reason: that $V$ is abelian says the derived subgroup of $V$ is trivial, not that the derived subgroup of $A_4$ lies in $V$; what puts $D$ inside $V$ is that the quotient $A_4 / V$ is abelian (line E). F is false: the commutator of $(1\,2\,3)$ and $(1\,2\,4)$ is a double transposition, and no commutator is a 3-cycle, since all commutators lie in $D = V$.
+
+For the record, the products in A: $(1\,2\,3)(1\,2)(3\,4) = (1\,3\,4)$ while $(1\,2)(3\,4)(1\,2\,3) = (2\,4\,3)$.
 
 **Techniques.** [[tech.abelianise]]: the proof uses that a map to an abelian quotient kills the derived subgroup.
 
@@ -688,7 +706,7 @@ For the record, the products of E: $(1\,2\,3)(1\,2)(3\,4) = (1\,3\,4)$ while $(1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.09 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.09 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 9.** Supply the missing step.
 
 *Claim.* Every homomorphism $f$ from $A_4$ to a group $C$ of order 2 sends every element to the identity.
@@ -710,7 +728,7 @@ For the record, the products of E: $(1\,2\,3)(1\,2)(3\,4) = (1\,3\,4)$ while $(1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.10 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.10 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find the wrong step.
 
 *Claim.* Every group $G$ of order 12 has a normal subgroup of order 3.
@@ -733,7 +751,7 @@ What survives is this. If $n_3 = 4$, the four subgroups of order 3 meet pairwise
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** For each subgroup $H$ of $A_4$ find the normaliser $N_{A_4}(H)$ and the number of conjugates of $H$. How many conjugacy classes of subgroups does $A_4$ have?
 
 <details>
@@ -759,7 +777,7 @@ The number of conjugates of $H$ is the index of its normaliser, since the conjug
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.12 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.12 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Settle each statement. (a) Every automorphism of $A_4$ maps each conjugacy class of $A_4$ onto a conjugacy class. (b) Every automorphism of $A_4$ maps each conjugacy class of $A_4$ onto itself.
 
 <details>
@@ -775,7 +793,7 @@ The number of conjugates of $H$ is the index of its normaliser, since the conjug
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.13 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.13 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 13.** How many homomorphisms are there (a) from $A_4$ to $C_6$, (b) from $A_4$ to $S_3$, (c) from $A_4$ to $C_2$?
 
 <details>
@@ -797,7 +815,7 @@ The kernel of a homomorphism out of $A_4$ is a normal subgroup, so it is $1$, $V
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.14 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.14 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 14.** For which $n$ does $A_4$ have a transitive action on a set of $n$ points? For each such $n$, how many transitive actions are there up to equivalence (a bijection of the sets that respects the actions)?
 
 <details>
@@ -805,7 +823,7 @@ The kernel of a homomorphism out of $A_4$ is a normal subgroup, so it is $1$, $V
 
 **Answer.** $n \in \lbrace 1, 3, 4, 6, 12 \rbrace$, with exactly one transitive action for each, up to equivalence. In particular there is none on 2 points.
 
-A transitive action of $G$ on $n$ points is equivalent to the action by left multiplication on the left cosets of a point stabiliser $H$, which has index $n$; and the actions on the cosets of $H$ and of $K$ are equivalent exactly when $H$ and $K$ are conjugate ([[grp.actions.transitive-is-coset-action]], [[grp.actions.equivariant-map]]). So transitive actions up to equivalence correspond to conjugacy classes of subgroups, with $n$ the index. By Exercise 11 the classes are: $\lbrace 1 \rbrace$ (index 12), the subgroups of order 2 (index 6), the subgroups of order 3 (index 4), $\lbrace V \rbrace$ (index 3), $\lbrace A_4 \rbrace$ (index 1). The five indices are distinct, so each $n$ has one action. The action on 4 points is the natural one on $1, 2, 3, 4$ (the stabiliser of a point is a $P_i$), the action on 3 points is through $A_4 / V \cong C_3$ (or, equivalently, conjugation on the three elements $a, b, c$), and the action on 12 points is the regular action.
+A transitive action of $G$ on $n$ points is equivalent to the action by left multiplication on the left cosets of a point stabiliser $H$, which has index $n$; and the actions on the cosets of $H$ and of $H'$ are equivalent exactly when $H$ and $H'$ are conjugate ([[grp.actions.transitive-is-coset-action]], [[grp.actions.equivariant-map]]). So transitive actions up to equivalence correspond to conjugacy classes of subgroups, with $n$ the index. By Exercise 11 the classes are: $\lbrace 1 \rbrace$ (index 12), the subgroups of order 2 (index 6), the subgroups of order 3 (index 4), $\lbrace V \rbrace$ (index 3), $\lbrace A_4 \rbrace$ (index 1). The five indices are distinct, so each $n$ has one action. The action on 4 points is the natural one on $1, 2, 3, 4$ (the stabiliser of a point is a $P_i$), the action on 3 points is through $A_4 / V \cong C_3$ (or, equivalently, conjugation on the three elements $a, b, c$), and the action on 12 points is the regular action.
 
 **Techniques.** [[tech.act-on-cosets]]: every transitive action is the action on the cosets of a point stabiliser.
 
@@ -813,7 +831,7 @@ A transitive action of $G$ on $n$ points is equivalent to the action by left mul
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.15 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.15 form=prove marking=judged level=4 check=attacked -->
 **Exercise 15.** Let $G$ be a group of order 12 that has more than one subgroup of order 3. Prove that $G \cong A_4$.
 
 <details>
@@ -833,7 +851,7 @@ Conversely $A_4$ has four subgroups of order 3, so the condition characterises $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.16 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.alternating-group-a4.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** For which $n \ge 1$ does $A_n$ have a subgroup of index 2? Investigate small cases, state a conjecture, and prove it. Then decide for which $n$ the symmetric group $S_n$ has exactly one subgroup of index 2.
 
 <details>
@@ -873,13 +891,50 @@ Conversely $A_4$ has four subgroups of order 3, so the condition characterises $
 - [[tech.narrow-the-sylow-count]] and [[tech.count-elements-until-no-room]]: $n_3 \in \lbrace 1, 4 \rbrace$ for order 12, and with $n_3 = 4$ there is room for one Sylow 2-subgroup only. Used in Exercise 10. Elsewhere: [[grp.classification.order-12]], [[grp.sylow.order-p2q]].
 - [[tech.act-on-cosets]]: transitive actions are actions on cosets of a point stabiliser. Used in Exercise 14. Elsewhere: [[grp.actions.transitive-is-coset-action]], [[grp.actions.n-factorial]].
 - [[tech.compare-sizes-to-force-equality]]: an inclusion or an injection between sets of equal size is a bijection. Used in [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]], in the presentation and in Proof A of [[grp.zoo.a4-automorphisms]]. Elsewhere: [[grp.zoo.s3]], [[grp.linear.exceptional-isomorphisms]].
+- [[tech.reach-a-known-generating-set]]: show that a subgroup contains every member of a set already known to generate, here the 3-cycles of $A_n$, reached as squares. Used in Exercise 16. Elsewhere: [[grp.permutations.an-generated-by-3-cycles]], [[grp.permutations.smaller-generating-sets-of-an]], [[x.grp.zoo.a5-and-s5.10]].
 
 ## Connections
 
-The lesson takes $A_4$ as the kernel of the sign on $S_4$ ([[grp.permutations.alternating-group]]) and reads its classes off the cycle types of $S_4$ ([[grp.permutations.conjugacy-is-cycle-type]]). The splitting of the eight 3-cycles into two classes of four is the case $n = 4$ of the criterion [[grp.permutations.class-splitting-in-an]]: the cycle type $3 + 1$ has distinct odd parts. The lattice contains the standard gap in the converse of Lagrange's theorem ([[grp.permutations.a4-no-subgroup-of-order-6]]), and so $A_4$ contrasts with abelian groups, which have subgroups of every order dividing their order ([[grp.abelian.converse-of-lagrange]]). The chain $1 < V < A_4$ with factors $V_4$ and $C_3$ shows $A_4$ solvable ([[grp.solvable.solvable-group]]) and is the internal semidirect product of [[grp.products.internal-semidirect-product]]. The tetrahedron theorem is one case of the classification of finite rotation groups ([[grp.linear.finite-subgroups-of-so3]]); the example $\mathrm{PSL}_2(\mathbb F_3) \cong A_4$ is one of the small coincidences of [[grp.linear.exceptional-isomorphisms]], and it continues in [[grp.zoo.sl2-f3]]. The automorphism theorem uses the description of inner automorphisms ([[grp.homs.inner-automorphisms]]), and its Proof B is the same move as the computation of $\mathrm{Aut}(S_n)$ through point stabilisers ([[grp.permutations.aut-of-sn]]). $A_4$ sits inside $S_4$ ([[grp.zoo.s4]]) as its only subgroup of index 2, and inside $A_5$ ([[grp.zoo.a5]]) as a point stabiliser. Among groups of order 12 ([[grp.classification.order-12]]) it is the one with no normal subgroup of order 3 (Exercise 15). The easily confused neighbours are the other groups of order 12, separated in the example by element orders, and $S_4$, whose subgroup of order 6 is exactly what $A_4$ lacks. The proof that a subgroup of index 2 contains all squares is the same idea in the lattice of $A_4$ and in the uniqueness of $A_4$ inside $S_4$, as recorded in the front matter.
+The lesson takes $A_4$ as the kernel of the sign on $S_4$ ([[grp.permutations.alternating-group]]) and reads its classes off the cycle types of $S_4$ ([[grp.permutations.conjugacy-is-cycle-type]]). The splitting of the eight 3-cycles into two classes of four is the case $n = 4$ of the criterion [[grp.permutations.class-splitting-in-an]]: the cycle type $3 + 1$ has distinct odd parts. The lattice contains the standard gap in the converse of Lagrange's theorem ([[grp.permutations.a4-no-subgroup-of-order-6]]), and so $A_4$ contrasts with abelian groups, which have subgroups of every order dividing their order ([[grp.abelian.converse-of-lagrange]]). The chain $1 < V < A_4$ with factors $V_4$ and $C_3$ shows $A_4$ solvable ([[grp.solvable.solvable-group]]) and is the internal semidirect product of [[grp.products.internal-semidirect-product]]. The tetrahedron theorem is one case of the classification of finite rotation groups ([[grp.linear.finite-subgroups-of-so3]]); the example $\mathrm{PSL}_2(\mathbb F_3) \cong A_4$ is one of the small coincidences of [[grp.linear.exceptional-isomorphisms]], and it continues in [[grp.zoo.sl2-f3]]. The automorphism theorem uses the description of inner automorphisms ([[grp.homs.inner-automorphisms]]), and its Proof B is the same move as the computation of $\mathrm{Aut}(S_n)$ through point stabilisers ([[grp.permutations.aut-of-sn]]). $A_4$ sits inside $S_4$ ([[grp.zoo.s4]]) as its only subgroup of index 2, and inside $A_5$ ([[grp.zoo.a5]]) as a point stabiliser. Among groups of order 12 ([[grp.classification.order-12]]) it is the one with no normal subgroup of order 3 (Exercise 15). The easily confused neighbours are the other groups of order 12, separated in the example by element orders, and $S_4$, whose subgroups of order 6 (the four point stabilisers, each a copy of $S_3$) are exactly what $A_4$ lacks. The proof that a subgroup of index 2 contains all squares is the same idea in the lattice of $A_4$ and in the uniqueness of $A_4$ inside $S_4$, as recorded in the front matter.
 
 ## Check record
 
-- **Script.** `checks/a4.py` (plain Python with `assert`; permutations as tuples composed right to left, sympy used only to cross-check one order). It builds $A_4$ inside $S_4$ and asserts: the element counts by cycle type and order; the four classes $\lbrace e \rbrace$, $\lbrace a, b, c \rbrace$, $K$, $K'$ and the conjugates used in both proofs; the trivial centre and the centralisers of $a$ and $x$; all ten subgroups found by brute force, with their orders, containments and maximal ones; that the squares of $A_4$ are $e$ and the 3-cycles; the class-size sums; the three normal subgroups; that the commutators form $V$; the semidirect decomposition and the action of $x$ on $V$; that $A_4$ is the only subgroup of order 12 in $S_4$ and the three squares of 4-cycles; the twelve rotation matrices of the tetrahedron, their action on the vertices, the orbit and stabiliser of $v_1$, the dot products, the six reflections and that the determinant equals the sign on all 24 orthogonal signed permutation matrices preserving the vertices; the products and relations of the presentation and that the 3-cycles, and each pair of a 3-cycle and an involution, generate $A_4$; that the 24 candidate generator images all give automorphisms, that they coincide with conjugation by $S_4$, that $g P_i g^{-1} = P_{g(i)}$, and that an automorphism fixing each $P_i$ is the identity; the action of $\mathrm{SL}_2(\mathbb F_3)$ on four lines, with kernel $\lbrace \pm I \rbrace$ and image $A_4$; the element-order table of the five groups of order 12 (built as explicit products); every witness of the false statements, including exact arithmetic for the plane isometries; and every numerical answer of Exercises 1 to 7 and 9 to 14, including brute-force counts of homomorphisms to $C_6$, $S_3$ and $C_2$, and for Exercise 16 the squares and generation for $A_n$ with $n = 3, \dots, 6$.
-- **Not checked by the script.** The abstract parts of proofs: the bound $|G| \le 12$ for the presented group is proved in the text and only its image in $A_4$ is checked; the general lemma on index-2 subgroups; the abstract arguments of Exercises 8, 15 and 16. Units whose content is only such arguments are marked `check=none`.
-- **Attack.** No attacker has seen this lesson yet. No objections have been raised.
+### Round 1 (5 December 2026)
+
+**Attack.** One attacker, who saw only this file, read every unit of the lesson, so every unit is marked `attacked`. Composing right to left, the attacker recomputed the parity classification and the lists of Case 1; the conjugates $a x a^{-1} = (1\,4\,2)$, $b x b^{-1} = (1\,3\,4)$, $c x c^{-1} = (2\,4\,3)$ and $x a x^{-1} = c$, $x c x^{-1} = b$, $x b x^{-1} = a$; the class sizes $1, 3, 4, 4$, the fixed points, the centralisers and the trivial centre; the ten subgroups by brute force, the containments, the maximal subgroups and the normal subgroups $1$, $V$, $A_4$; the squares in $A_4$ and of the 4-cycles; the derived subgroup and the commutators; the semidirect decomposition; the presentation and every line of the derivation of $|G| \le 12$; Proof B of the automorphism theorem, and that every permutation conjugating $x$ to $x^{-1}$ is odd; the tetrahedron (the distances, the determinant, the half turns, all 24 signed permutation matrices preserving the vertices with determinant equal to the sign, the twelve rotations, the reflection arithmetic and the stabiliser argument); the map from $\mathrm{SL}_2(\mathbb F_3)$ onto $A_4$; the plane witness; the table of the groups of order 12; and every answer of Exercises 1 to 7 and 9 to 14, with the homomorphism counts by brute force (3 to $C_6$, 3 to $S_3$, 1 to $C_2$), the normalisers, the five classes of subgroups and the transitive degrees $1, 3, 4, 6, 12$, and Exercises 8, 15 and 16, with every witness of the false statements. No concrete computation or statement of a theorem was found wrong. Fourteen objections were raised: 2 `error`, 3 `gap`, 4 `unclear`, 5 `nit`. All are resolved.
+
+1. **grp.zoo.a4-subgroup-lattice.proof-class-sizes-cannot-sum-to-six** (the paragraph comparing the two proofs), `error`. It said a third route through Sylow subgroups was set as Exercise 15, but Exercise 15 proves that a group of order 12 with more than one subgroup of order 3 is $A_4$, and says nothing about subgroups of order 6. *Fixed:* the sentence is removed.
+2. **grp.zoo.a4-subgroup-lattice.proof-class-sizes-cannot-sum-to-six** (same paragraph), `nit`. "It carries over unchanged to every $A_n$" was too strong: for $A_n$ the count $8 > 6$ is replaced by generation by 3-cycles. *Fixed:* the paragraph now says that Proof A carries over to every $A_n$ with $n \ge 3$, with the count replaced by the fact that the 3-cycles, all squares, generate $A_n$ (Exercise 16).
+3. **x.grp.zoo.alternating-group-a4.08**, `error`. The key accepted only A, B, C, D, E, F with D and E exchangeable, but the lines depended on each other only through B before C and A, C, D, E before F, so orders such as B, C, A, D, E, F were also valid and a fixed key would mark them wrong. *Fixed:* the exercise is rewritten with four proof lines that chain: each line after the first starts from the conclusion of the line before. The two lines that do not belong are kept (now C and F). The key is B, E, D, A. The script encodes each line's premise and conclusion and checks, over all 24 orders of the four lines, that this is the only valid one.
+4. **grp.zoo.false-subgroup-of-every-divisor-order**, `gap` (and unclear). The symbols $s$ and $t$ were not introduced, and the claim that the six-element set is not closed had no reason. *Fixed:* $t$ of order 3 and $s$ of order 2 are now introduced; if $\langle t \rangle \langle s \rangle$ were a subgroup, $\langle t \rangle$ would have index 2 in it and so be normalised by $s$, but $N_{A_4}(\langle t \rangle) = \langle t \rangle$ (Exercise 11) has no element of order 2. The script asserts, for every such pair, that the six products are distinct and not closed, and that the normaliser of $\langle t \rangle$ is $\langle t \rangle$.
+5. **grp.zoo.a4-subgroup-lattice.proof-class-sizes-cannot-sum-to-six**, `gap`. It said the containments were handled as in Proof A using only the element count, but Proof A's step on containments uses the absence of a subgroup of order 6. *Fixed:* the proof now says the containments are read off as in Proof A once the case of order 6 is settled.
+6. **grp.zoo.a4-generators-and-presentation.proof-normal-four-subgroup-bounds-the-order**, `unclear`. The letter $K$ named the subgroup $\lbrace e, Y, v, w \rbrace$ of the presented group, though $K$ already names a class of 3-cycles. *Fixed:* the subgroup is now $W$, in the proof and in [[grp.zoo.false-a4-two-relations-suffice]], which refers to it.
+7. **grp.zoo.a4-elements-and-classes.proof-conjugate-by-the-four-group**, `gap`. Part 2 of the theorem says each of $K$ and $K'$ holds exactly one 3-cycle fixing each point; Proof B did not mention it, and Proof A checked it only for $K$. *Fixed:* Proof A now adds that $t$ and $t^{-1}$ fix the same point, so the same holds for $K'$; Proof B states the fact with the same reason and points to Proof A.
+8. **x.grp.zoo.alternating-group-a4.02**, part (b), `unclear`. It asked for an argument that does not exhibit the elements, but the solution exhibits $(1\,2)(3\,4)$ to show that one exists. *Fixed:* part (b) now asks for an argument that exhibits at most one element of order 2.
+9. **grp.zoo.a4-automorphisms.proof-act-on-the-four-subgroups-of-order-three** (the paragraph comparing the two proofs), `unclear`. It said Proof A yields only a number, but Proof A also yields the isomorphism $g \mapsto \gamma_g$. *Fixed:* the paragraph now says that both proofs end with $g \mapsto \gamma_g$, that Proof A's upper bound is only a count, and that Proof B's upper bound is itself an explicit map from $\mathrm{Aut}(A_4)$ to $S_4$, the inverse of $\gamma$.
+10. **x.grp.zoo.alternating-group-a4.16**, `nit`. Its solution tags [[tech.reach-a-known-generating-set]], which was missing from the front-matter `techniques` and from the section on techniques; seven ids cited in examples and exercises were missing from `assumes`. *Fixed:* the technique is in the registry and is now listed in both places, with where else it appears. `assumes` now has entries, with reasons, for [[grp.homs.first-isomorphism]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.actions.transitive-is-coset-action]], [[grp.actions.equivariant-map]], [[grp.permutations.an-generated-by-3-cycles]] and [[grp.permutations.a5-simple]]. The references [[grp.zoo.dic3]] and [[grp.zoo.dicn]] resolve to units of lesson 08; they name groups and are not used as premises, so they are not in `assumes`.
+11. **grp.zoo.pair-cycle-types-and-tetrahedron-axes**, `unclear`. "A 3-cycle is fixed by choosing the point it leaves alone" used "fixed" in a second sense beside "fixed point"; and "nothing in Case 2 could give an odd permutation" pointed at a list of twelve rotations that are all even anyway. *Fixed:* "determined by", and "no rotation of the tetrahedron gives an odd permutation".
+12. **grp.zoo.a4**, `nit`. "The product of any two of $a, b, c$ is the third" fails for a repeated element. *Fixed:* "any two distinct elements among $a, b, c$".
+13. **grp.zoo.a4-tetrahedron.proof-determinant-is-the-sign**, `nit`. The name $O_4$ for the group of orthogonal maps permuting the vertices reads as the orthogonal group of $\mathbb R^4$. *Fixed:* renamed $\widehat T$.
+14. **Connections section**, `nit`. "$S_4$, whose subgroup of order 6" suggested there is one; there are four. *Fixed:* "whose subgroups of order 6 (the four point stabilisers, each a copy of $S_3$)". The script asserts that these four are all the subgroups of order 6 in $S_4$.
+
+Units changed in this round: grp.zoo.pair-cycle-types-and-tetrahedron-axes; grp.zoo.a4; grp.zoo.a4-elements-and-classes.proof-centraliser-of-a-three-cycle; grp.zoo.a4-elements-and-classes.proof-conjugate-by-the-four-group; grp.zoo.a4-subgroup-lattice.proof-class-sizes-cannot-sum-to-six; grp.zoo.a4-tetrahedron.proof-determinant-is-the-sign; grp.zoo.a4-generators-and-presentation.proof-normal-four-subgroup-bounds-the-order; grp.zoo.a4-automorphisms.proof-act-on-the-four-subgroups-of-order-three; grp.zoo.false-subgroup-of-every-divisor-order; grp.zoo.false-a4-two-relations-suffice; x.grp.zoo.alternating-group-a4.02; x.grp.zoo.alternating-group-a4.08; the front matter, the section on techniques and the Connections section.
+
+**Script.** `checks/a4.py` (plain Python with `assert`; permutations as tuples composed right to left, sympy used only to cross-check two orders). It builds $A_4$ inside $S_4$ and asserts: the element counts by cycle type and order; the four classes $\lbrace e \rbrace$, $\lbrace a, b, c \rbrace$, $K$, $K'$, the fixed points of their elements and the conjugates used in both proofs; the trivial centre and the centralisers of $a$ and $x$, in $A_4$ and, for $x$, in $S_4$, with their orders read off the class sizes as in Proof B; all ten subgroups found by brute force, with their orders, containments and maximal ones; that the squares of $A_4$ are $e$ and the 3-cycles; the class-size sums; the three normal subgroups; that the commutators form $V$; the semidirect decomposition and the action of $x$ on $V$; that $A_4$ is the only subgroup of order 12 in $S_4$ and the three squares of 4-cycles; the twelve rotation matrices of the tetrahedron, their action on the vertices, the orbit and stabiliser of $v_1$, the dot products, the six reflections and that the determinant equals the sign on all 24 orthogonal signed permutation matrices preserving the vertices; the products and relations of the presentation, the subgroup $W$ realised in $A_4$, and that the 3-cycles, and each pair of a 3-cycle and an involution, generate $A_4$; that the 24 candidate generator images all give automorphisms, that they coincide with conjugation by $S_4$, that $g P_i g^{-1} = P_{g(i)}$, and that an automorphism fixing each $P_i$ is the identity; the action of $\mathrm{SL}_2(\mathbb F_3)$ on four lines, with kernel $\lbrace \pm I \rbrace$ and image $A_4$; the element-order table of the five groups of order 12 (built as explicit products); every witness of the false statements, including, for every pair of an element of order 3 and one of order 2, that the six products are not closed and that the normaliser of the subgroup of order 3 has no involution, and exact arithmetic for the plane isometries (that $Y$ and $X Y X^{-1}$ are involutions, that their product is a non-zero translation whose square is not the identity, and that they do not commute); every numerical answer of Exercises 1 to 7 and 9 to 14, including brute-force counts of homomorphisms to $C_6$, $S_3$ and $C_2$; the facts used in the lines of Exercise 8 and, by trying all 24 orders, that its key is the only valid order; for Exercise 16 the squares and generation for $A_n$ and $S_n$ with $n \le 6$; and that the subgroups of order 6 in $S_4$ are the four point stabilisers.
+
+What `script` covers here: concrete claims only (orders, counts, lists, witnesses, finite tables). A claim about every group, every $n$ or every subgroup of index 2, and every proof, is never covered by the mark; the script only tests such a claim at the instances named above. So the lemma on index-2 subgroups and its proof, and Exercise 15, which proves a statement about every group of order 12 and is tested only at $A_4$ itself, are marked `attacked` and not `script`. Exercise 16 keeps `script` for its small cases ($n \le 6$), not for its general proof.
+
+**Not checked by the script.** The abstract parts of proofs: the bound $|G| \le 12$ for the presented group is proved in the text, and only its image in $A_4$ and the order of the presented group (by coset enumeration in sympy) are checked; the general lemma on index-2 subgroups; the general arguments of Exercises 15 and 16.
+
+### Round 2 (5 December 2026)
+
+**Attack.** A second attacker, who saw only this file, read every unit changed in round 1 and confirmed all fourteen round-1 objections resolved, both errors and the three gaps among them. Independently, by script and by hand, the attacker rechecked: the pair and the data sheet (the parity split, the distances between vertices, the half turns, the rotation $(x, y, z) \mapsto (z, x, y)$, the determinant); the theorem on classes (the conjugates, $K$ and $K'$ with their fixed points, the centralisers, the cosets of $V$); Proof B of the subgroup theorem; Proof B of the tetrahedron theorem (the dot products, the six reflections, all 24 linear maps preserving the vertices, with determinant equal to the sign); the presentation (every identity, the closure and normality of $W$, and coset enumeration giving 12); Proof B of the automorphism theorem; the false statements, for all $8 \cdot 3$ pairs $(t, s)$, and the plane witness; Exercise 8 over all 24 orders (only B, E, D, A is valid; C is a non-sequitur and F is false, since every commutator lies in $V$); Exercise 2; the Connections section, the claim that $A_4$ is the smallest group with such a gap (through the groups of order below 12), the four subgroups of order 6 in $S_4$, and the eighteen techniques; and the tally and the `check` attributes. Six objections were raised: 1 `gap` and 5 `nit` (the last an optional nit on this record). All are fixed.
+
+1. **grp.zoo.a4-elements-and-classes.proof-conjugate-by-the-four-group**, `gap`. Its last line said the centralisers and the centre follow as in the last two steps of Proof A, but those steps give only $C_{A_4}(a) = V$ and the centre; Proof A gets $C_{A_4}(x) = \langle x \rangle$ earlier, from the centraliser in $S_4$, which Proof B avoids. So $C_{A_4}(x) = P_4$ was not proved in Proof B. *Fixed:* Proof B now ends with its own step on centralisers and centre: the class of $x$ is $K$, with 4 elements, so $C_{A_4}(x)$ has order $12 / 4 = 3$, and it contains $\langle x \rangle = P_4$, so it equals $P_4$; the class of $a$ has 3 elements, so $C_{A_4}(a)$ has order 4 and contains the abelian $V$; and the centre and the class equation follow. [[grp.actions.class-equation]] is added to its *Uses*, and the reason given for it in `assumes` now names both proofs. The script asserts the two orders from the class sizes and $C_{A_4}(x) = P_4$.
+2. **x.grp.zoo.alternating-group-a4.14**, `nit`. The solution used $K$ for a generic subgroup ("the actions on the cosets of $H$ and of $K$ … $H$ and $K$ are conjugate"), against the fixed name of a class of 3-cycles. *Fixed:* $H$ and $H'$.
+3. **grp.zoo.a4-tetrahedron.proof-determinant-is-the-sign**, `nit`. The proof ended at "$\rho$ maps $T$ onto $A_4$" without drawing the theorem's last clause, that $T$ consists of the twelve rotations of Case 2. *Fixed:* the proof now says that $\rho$, being injective, is an isomorphism from $T$ onto $A_4$, so $|T| = 12$, and that the twelve rotations of Case 2 lie in $T$ and make twelve different permutations, so they are all of $T$. It also says that $T$ is a subgroup of $\widehat T$, the kernel of the determinant. The script already asserts that the maps of determinant 1 among the 24 are exactly the twelve rotations, making the twelve even permutations.
+4. **grp.zoo.false-a4-two-relations-suffice**, `nit`. The statement used $x, y$ for generic elements, though $x$ is the fixed name of $(1\,2\,3)$; and "their product is a translation, not an element of order 2, so they do not commute" gave no reason. *Fixed:* the statement now uses $g, h$; the last paragraph says that two commuting elements that square to the identity have a product of order 1 or 2, while a non-zero translation has infinite order. The script now asserts that $Y$ and $X Y X^{-1}$ are involutions, that the square of their product is not the identity, and that they do not commute.
+5. **Front matter `assumes`**, `nit`. The example on groups of order 12 rests on there being five groups of order 12 ([[grp.classification.order-12]]), and its claims that $A_4$ is the only one with a property need the list to be complete, but that id was not in `assumes`. *Fixed:* it is added, with a reason saying that only that example uses it and that Exercise 15 proves the claim about subgroups of order 3 without it, as lesson 08 of this cluster does for the same id; the example now says the list is assumed.
+6. **Check record, round 1**, `nit` (optional). The list "Exercises 1 to 7 and 9 to 14 … and Exercises 5, 8, 10, 15 and 16" named Exercises 5 and 10 twice. *Fixed:* "Exercises 8, 15 and 16".
+
+Units changed in this round: grp.zoo.a4-elements-and-classes.proof-conjugate-by-the-four-group; grp.zoo.a4-tetrahedron.proof-determinant-is-the-sign; grp.zoo.false-a4-two-relations-suffice; grp.zoo.eg-order-statistics-of-order-12 (the words "assumed here"); x.grp.zoo.alternating-group-a4.14; the front matter and this record. Their `check` attributes are unchanged: each was attacked in round 2, and the new concrete claims are asserted by the script, whose **Script** paragraph above is updated.

@@ -32,7 +32,7 @@ The route follows `lessons/blueprint/grp.cosets.yaml` (written "as far as writte
 | `06-dedekind-law.md` | 14 | 25 | 0 | none |
 | `07-conjugation.md` | 19 | 37 | 0 | none |
 | `08-normal-subgroups.md` | 21 | 21 | 0 | none |
-| `09-normal-calculus.md` | 21 | 8 | 0 | none (second attack in progress) |
+| `09-normal-calculus.md` | 21 | 17 | 0 | none |
 | `10-index-two.md` | 22 | 0 | 0 | none (not yet attacked) |
 
 ## Second run (5 December 2026)

@@ -353,6 +353,14 @@ for Hx in order2:
     for Kx in order2:
         if Kx != Hx:
             assert len(Hx & Kx) == 1 and len(S3.prod(Hx, Kx)) == 4 and 6 % 4 != 0
+assert set(order2) == {S3.gen([cyc(3, (1, 2))]), S3.gen([cyc(3, (1, 3))]), S3.gen([cyc(3, (2, 3))])}
+assert [X for X in S3.subgroups() if len(X) == 3] == [S3.gen([cyc(3, (1, 2, 3))])]
+assert sorted(len(X) for X in S3.subgroups()) == [1, 2, 2, 2, 3, 6]
+# the witness with HK = G in S_4: the square group D and the stabiliser S of 4
+Dw = S4.gen([cyc(4, (1, 2, 3, 4)), cyc(4, (1, 3))])
+assert len(Dw) == 8 and len(St4) == 6 and S4.prod(Dw, St4) == S4.els
+assert not S4.normal(Dw) and not S4.normal(St4)
+assert sorted(len(N) for N in S4.normals()) == [1, 4, 12, 24]
 done("grp.cosets.false-normal-product-has-normal-factor")
 
 # maximal subgroups that permute with their conjugates are normal (instances)
@@ -538,6 +546,24 @@ for n in range(1, 13):
     assert proper_normals_cyclic(perm_grp(f"C{n}", [tuple((i + 1) % n for i in range(n))]))
 assert [proper_normals_cyclic(G) for G in [S3, dihedral(5)[0], Q8, Dic3, D6]] == [True, True, True, True, False]
 assert not any(D6.gen([x]) == D6P for x in D6P) and D6.normal(D6P)
+# Q_8: its proper subgroups are all normal and cyclic
+assert all(Q8.normal(X) and any(Q8.gen([x]) == X for x in X) for X in Q8.subgroups() if X != Q8.els)
+# what else: S_3 x C_n is a T-group exactly when 3 does not divide n (n <= 12); n = 2 gives D_6
+e3 = cyc(3)
+for n in range(1, 13):
+    opn = lambda x, y, n=n: (pmul(x[0], y[0]), (x[1] + y[1]) % n)
+    G = Grp(f"S3xC{n}", [(cyc(3, (1, 2)), 0), (c123, 0), (e3, 1 % n)], opn, (e3, 0))
+    assert len(G.els) == 6 * n and G.normality_transitive() == (n % 3 != 0), n
+    if n == 2:
+        assert sig(G) == sig(D6) and not G.abelian()
+    if n % 3 == 0:
+        cp = (e3, n // 3)
+        A3Cn = frozenset((p, z) for p in A3 for z in range(n))
+        Kn = G.gen([G.op((c123, 0), cp)])
+        assert G.order(cp) == 3 and G.is_subgroup(A3Cn) and G.abelian(A3Cn) and G.normal(A3Cn)
+        assert G.normal(Kn, A3Cn) and len(Kn) == 3 and not G.normal(Kn)
+        x = G.conj((cyc(3, (1, 2)), 0), G.op((c123, 0), cp))
+        assert x == (cyc(3, (1, 3, 2)), n // 3) and x not in Kn
 done("x.grp.cosets.normal-calculus.18")
 
 # 19: in D_6 the two minimal normal subgroups meet trivially and commute

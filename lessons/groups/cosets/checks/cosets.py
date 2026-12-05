@@ -407,6 +407,13 @@ assert setprod(H12, Tg & Ug) == S("(1 3)", "(1 3 2)")
 assert setprod(H12, Tg) == setprod(H12, Ug) == S("e", "(1 2)", "(1 3)", "(1 3 2)")
 assert setprod(H12, Tg) & setprod(H12, Ug) != setprod(H12, Tg & Ug)
 assert setprod({t12}, {t13}) == {c132} and setprod({t13}, {t12}) == {c123}
+# (c) in S_3: S = G satisfies the law for every T, U with T & U non-empty, but not for T = {e}, U = {(1 2)}
+subsets_S3 = [frozenset(c) for k in range(7) for c in combinations(sorted(S3), k)]
+for T in subsets_S3:
+    for U in subsets_S3:
+        if T & U:
+            assert setprod(S3, T & U) == setprod(S3, T) & setprod(S3, U) == S3
+assert setprod(S3, frozenset()) == frozenset() and setprod(S3, {e3}) & setprod(S3, {t12}) == S3
 done("x.grp.cosets.cosets.14")
 
 # --- x.grp.cosets.cosets.15 -----------------------------------------------------------
@@ -457,6 +464,16 @@ inv_S3 = {x for x in S3 if mul(x, x) == e3}
 assert inv_S3 == S("e", "(1 2)", "(1 3)", "(2 3)")
 assert mul(t12, t13) == c132 and c132 not in inv_S3
 assert {x for x in S3 if mul(x, x) == c123} == {c132}
+# (c): X is neither a left nor a right coset of any subgroup of S_3
+subs_S3 = {generate([a, b]) for a in S3 for b in S3}
+assert all(inv_S3 not in ({left(g, K) for g in S3} | {right(K, g) for g in S3}) for K in subs_S3)
+# (c): the subgroup step fails for x = (1 2), y = (1 3): x y^{-1} = (1 3 2), whose square is (1 2 3)
+xy = mul(t12, inv(t13))
+assert xy == c132 and mul(xy, xy) == c123 != e3
+# (c): the step (x0^{-1} x)^2 = x0^{-2} x^2 fails for x0 = (1 3 2), x = (1 2)
+x0 = c132
+assert mul(x0, x0) == c123 and mul(inv(x0), t12) == t13 and mul(t13, t13) == e3
+assert mul(inv(mul(x0, x0)), mul(t12, t12)) == c132
 done("x.grp.cosets.cosets.16")
 
 # --- x.grp.cosets.cosets.09 -----------------------------------------------------------
@@ -529,4 +546,14 @@ for G in (S4, A4, D4):
         assert is_left_transversal(T, H, G) and is_right_transversal(T, H, G)
 # the example at the end of the solution: H = {e, (1 2)} in S_3 has two classes, H and the rest
 assert {frozenset(mul(h, g, k) for h in H12 for k in H12) for g in S3} == {H12, frozenset(S3 - H12)}
+# every run of the construction for H = {e, (1 2)} in S_3: 2 choices in H times 2 pairings in the
+# other class, each pair meeting in one element; together exactly the four sets counted in Exercise 7(d)
+L2, L3 = S("(1 3)", "(1 2 3)"), S("(2 3)", "(1 3 2)")
+R2, R3 = S("(1 3)", "(1 3 2)"), S("(2 3)", "(1 2 3)")
+built = set()
+for h0 in H12:
+    for pairing in (((L2, R2), (L3, R3)), ((L2, R3), (L3, R2))):
+        assert all(len(Lc & Rc) == 1 for Lc, Rc in pairing)
+        built.add(frozenset({h0} | {min(Lc & Rc) for Lc, Rc in pairing}))
+assert built == set(both_ways) and len(built) == 4 and S("e", "(1 3)", "(2 3)") in built
 done("x.grp.cosets.cosets.19 (instances in S_4, A_4 and D_4 only)")

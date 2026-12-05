@@ -976,6 +976,8 @@ for p in (2, 3):
     big = [g for g in unitriangular(n, p) if order(g, p) == p * p]
     assert all(all(g[i][i + 1] for i in range(n - 1)) for g in big)
     assert len(big) == (p - 1) ** p * p ** ((p + 1) * p // 2 - p)
+    # the values named in the text: 2 = 8 - 6 for U_3(F_2), 216 for U_4(F_3)
+    assert len(big) == {2: 8 - 6, 3: 216}[p]
 done("x.grp.linear.unitriangular-and-heisenberg.12", "(the table; conjectures 2 and 3 for instances)")
 
 # x.grp.linear.unitriangular-and-heisenberg.16

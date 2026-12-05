@@ -34,7 +34,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 08-zorn-equivalents.md | 21 | 15 | 0 | 0 | two rounds, all answered |
 | 09-lattice.md | 16 | 21 | 0 | 0 | three rounds, all answered |
 | 10-closure-operator.md | 20 | 8 | 0 | 0 | first attack answered; second attack running |
-| 11-subgroup-lattice.md | 18 | 0 | 0 | 0 | written; first attack running |
+| 11-subgroup-lattice.md | 18 | 8 | 0 | 0 | first attack answered; second attack running |
 | 12-modular-lattice.md | not written | | | | |
 | 13-mixed-sheet.md | not written | | | | |
 

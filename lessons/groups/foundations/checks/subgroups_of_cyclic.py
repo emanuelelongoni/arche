@@ -158,6 +158,11 @@ for H in subs12:
     if m:
         assert H == frozenset(k * m % 12 for k in range(12)) and 12 % m == 0
 assert cyc(G12, 4) <= cyc(G12, 2) and not cyc(G12, 4) <= cyc(G12, 6)
+# The label of H: the least positive integer whose residue lies in H (12 for {0}).
+label = {H: min(k for k in range(1, 13) if k % 12 in H) for H in subs12}
+assert label[frozenset({0})] == 12
+assert all(label[H] == least[H] for H in subs12 if H != frozenset({0}))
+assert sorted(label.values()) == [1, 2, 3, 4, 6, 12]
 instance("grp.foundations.pair-subgroups-of-z12-and-z (the Z/12 half)")
 
 # ---------------------------------------------------------------------------
@@ -287,6 +292,14 @@ assert order(G, 8) == 3 == 12 // gcd(12, 8)
 assert cyc(G, 8) == frozenset({0, 8, 4}) == cyc(G, 4) and 16 % 12 == 4
 multiples = [8 * k for k in range(4)]
 assert multiples == [0, 8, 16, 24] and [m % 12 == 0 for m in multiples] == [True, False, False, True]
+# (3, 2) is the smallest witness with 1 <= a <= n: none for n = 1, 2 (every such a divides n).
+witnesses = [(n, a) for n in range(1, 13) for a in range(1, n + 1)
+             if len(cyc(cyclic(n), a % n)) * a != n]
+assert witnesses[0] == (3, 2) and all(n >= 3 for n, _ in witnesses)
+assert all(n % a == 0 for n in (1, 2) for a in range(1, n + 1))
+assert (12, 8) in witnesses
+# Without the bound on a: n = 1, a = 2 gives <g^2> = {e} of order 1, not 1/2.
+assert len(cyc(cyclic(1), 2 % 1)) == 1 and 1 / 2 != 1
 done("grp.foundations.false-power-subgroup-order")
 
 # The V_4 witnesses (false statements on abelian groups and on proper subgroups; Exercises 3(d), 6).

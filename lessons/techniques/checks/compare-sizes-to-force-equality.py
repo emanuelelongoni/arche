@@ -11,7 +11,7 @@ force on concrete groups; no theorem of the lesson is assumed by the script.
 """
 from fractions import Fraction
 from itertools import combinations, permutations, product
-from math import gcd, factorial
+from math import gcd, factorial, sin
 
 from sympy.combinatorics.fp_groups import FpGroup
 from sympy.combinatorics.free_groups import free_group
@@ -486,6 +486,15 @@ assert len(G57) == 840
 squares = {pmul(x, x) for x in G57}
 sq_gen = closure(tuple(squares), pmul, tuple(range(12)))
 assert len(sq_gen) == 420 and perm(12, (1, 2)) in HK57 and perm(12, (1, 2)) not in sq_gen
+# each 3-cycle c is (c^2)^2, and each z in C_7 is (z^4)^2
+three_cycles = [g for g in G57 if sum(g[i] != i for i in range(12)) == 3]
+assert len(three_cycles) == 20
+assert all(pmul(pmul(c, c), pmul(c, c)) == c for c in three_cycles)
+z = c7
+for _ in range(7):
+    z4 = pmul(pmul(z, z), pmul(z, z))
+    assert pmul(z4, z4) == z
+    z = pmul(z, c7)
 done("x.tech.compare-sizes-to-force-equality.02", "(instances: Z/840, where HK is a subgroup; S_5 x C_7, where it is not)")
 
 # 03: cubes modulo 11 and modulo 13.
@@ -622,7 +631,9 @@ for k in range(1, 50):
     assert X == ((1, k), (0, 1))
 Z0 = ((0, 0), (0, 0))
 assert mmul(Z0, Z0) == Z0 != I2
-done("x.tech.compare-sizes-to-force-equality.10", "(instances: an integer matrix of order 6; a shear; the zero matrix)")
+# the rotation by 1 radian: entries at most 1 in absolute value, and no power I for m below 10^5
+assert all(abs(sin(m / 2)) > 1e-6 for m in range(1, 10 ** 5))  # A^m = I iff sin(m/2) = 0
+done("x.tech.compare-sizes-to-force-equality.10", "(instances: an integer matrix of order 6; a shear; the zero matrix; the rotation by 1, up to m = 10^5)")
 
 # 12: |A| + |B| > |G| forces AB = G; checked on every pair of subsets of S_3 and of Z/6.
 elts3 = sorted(S3[0])
@@ -703,6 +714,8 @@ for p in (2, 3, 5):
     assert Cu <= B  # line X: true but about the centraliser
     if p > 2:
         assert Cu != Nu  # line Y is false
+    else:
+        assert B == U and Cu == Nu == U  # for p = 2 the equation of line (h) holds
 # the correct orders of the lines: (d) < (i), (d) and (f) < (a), (a) and (i) < (g) < (b) < (e)
 deps13 = {"i": "d", "a": "df", "g": "ai", "b": "g", "e": "b"}
 orders13 = sorted("".join(o) for o in permutations("dfiagbe")

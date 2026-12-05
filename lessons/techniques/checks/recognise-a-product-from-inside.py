@@ -245,6 +245,21 @@ for p in (5, 7):
     assert B.conj((1, 1, 1), (2, 0, 1)) == (2, (1 - 2) % p, 1)
 ok("Problem 3", "checked over F_5 and F_7")
 
+# The cue (not a unit): the elements of order dividing m need not be the only subgroup of their order.
+C2C4 = direct(cyclic(2), cyclic(4))
+A2 = frozenset(x for x in C2C4.E if C2C4.mul(x, x) == C2C4.e)
+assert len(A2) == 4 and len([S for S in C2C4.subgroups() if len(S) == 4]) == 3
+ok("The cue", "in C2 x C4 the elements with a^2 = e form one of three subgroups of order 4")
+
+# The move (not a unit): S3 x S3 with N = S3 x 1 and H the diagonal. N is normal, N cap H = e, NH = G,
+# H is not normal, and still G is abstractly isomorphic to N x H (both factors are copies of S3).
+S3S3 = direct(S3, S3)
+Nm = frozenset((x, S3.e) for x in S3.E)
+Hd = frozenset((x, x) for x in S3.E)
+assert S3S3.gen(Hd) == Hd and S3S3.is_normal(Nm) and not S3S3.is_normal(Hd)
+assert Nm & Hd == {S3S3.e} and S3S3.prod(Nm, Hd) == frozenset(S3S3.E)
+ok("The move", "S3 x S3: N = S3 x 1, H the diagonal, H not normal, G still isomorphic to N x H")
+
 # ---------------------------------------------------------------------------
 # Worked instances
 
@@ -408,6 +423,18 @@ for N in subsQ8:
         assert not any(N & H == {Q8.e} and Q8.prod(N, H) == frozenset(Q8.E) for H in subsQ8), U_
 iQ = Q8.gen([(1, 0)])
 assert [S for S in subsQ8 if len(S) == 2] == [frozenset([Q8.e, minus1])] and minus1 in iQ, U_
+# The abstract reading: no semidirect product of N by G/N is isomorphic to G.
+C2C2 = direct(cyclic(2), cyclic(2))
+assert max(C2C2.order(x) for x in C2C2.E) == 2 and C4.count_order(4) == 2, U_  # C2 x| C2 = C2 x C2
+assert [t for t in range(1, 4) if gcd(t, 4) == 1] == [1, 3], U_  # Aut(C4) = {x -> x, x -> -x}
+C4C2a, C4C2b = semidirect_cyclic(4, 2, 1), semidirect_cyclic(4, 2, 3)
+assert C4C2a.abelian() and C4C2a.count_order(2) == 3, U_  # C4 x C2
+assert not C4C2b.abelian() and C4C2b.count_order(2) == 5, U_  # D4
+assert Q8.count_order(2) == 1 and not Q8.abelian(), U_
+m1 = frozenset([Q8.e, minus1])
+assert len(iQ) == 4 and all(Q8.mul(x, x) in m1 for x in Q8.E), U_  # Q8/<-1> has order 4, exponent 2: V4
+C2V4 = direct(cyclic(2), C2C2)
+assert C2V4.abelian() and C2V4.n == 8, U_  # C2 x| V4 = C2 x V4, since Aut(C2) = 1
 ok(U_)
 
 U_ = "tech.recognise-a-product-from-inside.false-one-factor-must-be-normal"
@@ -432,15 +459,23 @@ def has_factorisation_without_normal(G):
 
 
 assert has_factorisation_without_normal(C2D4), U_
+# Abstractly C2 x D4 is still V4 x| V4: N = 1 x <r^2, s> is normal and K is a complement of it.
+Nv = frozenset([(0, E_), (0, r4(2)), (0, s4), (0, (2, 1))])
+assert C2D4.gen(Nv) == Nv and C2D4.is_normal(Nv) and all(C2D4.order(x) <= 2 for x in Nv), U_
+assert Nv & K == {C2D4.e} and C2D4.prod(Nv, K) == frozenset(C2D4.E), U_
 groups8 = [cyclic(8), direct(cyclic(4), cyclic(2)), direct(direct(cyclic(2), cyclic(2)), cyclic(2)), D4, Q8]
-for G in [S3, cyclic(6)] + groups8 + [C12, C6C2, A4, D6, Dic3]:
+below16 = ([cyclic(k) for k in (1, 2, 3, 5, 7, 11, 13)] + [cyclic(4), direct(cyclic(2), cyclic(2))]
+           + [cyclic(6), S3] + groups8 + [cyclic(9), direct(cyclic(3), cyclic(3))]
+           + [cyclic(10), dihedral(5)] + [C12, C6C2, A4, D6, Dic3] + [cyclic(14), dihedral(7)] + [cyclic(15)])
+assert len(below16) == 28, U_  # the groups of order 1..15, one of each isomorphism type (cited, not checked)
+for G in below16:
     assert not has_factorisation_without_normal(G), (U_, G.name)
 assert sorted({len(S) for S in S4.subgroups() if S4.is_normal(S)}) == [1, 4, 12, 24], U_
 assert [S for S in S4.subgroups() if S4.is_normal(S) and len(S) == 4] == [V], U_
 C4in = S4.gen([perm(4, [1, 2, 3, 4])])
 assert len(C4in) == 4 and all(p[3] != 4 for p in C4in if p != e4), U_
 assert C4in & stab4 == {e4} and S4.prod(stab4, C4in) == frozenset(S4.E), U_
-ok(U_, "C2 x D4, S4, and no witness among groups of order 6, 8 and 12")
+ok(U_, "C2 x D4, S4, and no witness among the 28 groups of order below 16")
 
 U_ = "tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement (window)"
 W = range(-6, 7)
@@ -593,16 +628,51 @@ assert inv == {"C63": (True, 63, True), "C3xC21": (True, 21, False),
 assert not G2.abelian() and G2.count_order(9) > 0 and all(21 % standard.order(x) == 0 for x in standard.E), U_
 L = standard.gen([(0, 0, 1)])
 assert L <= standard.centre(), U_
-ok(U_, "four groups; the eight non-trivial actions of C3 x C3 give isomorphic groups")
+A7 = (1, 0, 0)
+for t1, t2 in nontriv:
+    G = c7_by_c3c3(t1, t2)
+    N7 = G.gen([A7])
+    P9 = frozenset(x for x in G.E if x[0] == 0)
+    Lk = frozenset(p for p in P9 if G.conj(p, A7) == A7)  # the kernel of the action
+    assert len(N7) == 7 and len(P9) == 9 and len(Lk) == 3 and Lk <= G.centre(), (U_, t1, t2)
+    for b in P9 - Lk:
+        Bb = G.gen([b])
+        Nb = G.gen([A7, b])
+        assert len(Nb) == 21 and G.is_normal(Nb) and Lk & Nb == {G.e}, (U_, t1, t2)
+        assert P9 & Nb == Bb and G.prod(Lk, Nb) == frozenset(G.E), (U_, t1, t2)
+        assert G.conj(b, A7) in (G.m(A7, A7), G.m(*[A7] * 4)), (U_, t1, t2)
+ok(U_, "four groups; the eight non-trivial actions of C3 x C3 give isomorphic groups; second splitting")
 
 U_ = "x.tech.recognise-a-product-from-inside.09"
-V4 = direct(cyclic(2), cyclic(2))
-M, N = V4.gen([(1, 0)]), V4.gen([(0, 1)])
-assert M != N and M & N == {V4.e} and len(M) == len(N) == 2, U_
 quot = lambda G, S, g: frozenset(G.mul(g, x) for x in S)
-assert len({(quot(V4, M, g), quot(V4, N, g)) for g in V4.E}) == 4, U_
-assert [len(S) for S in V4.subgroups() if len(S) >= 2].count(2) == 3, U_
-ok(U_)
+
+
+def quotient_is_c4(G, S):
+    return G.n == 4 * len(S) and any(len({quot(G, S, G.m(*[g] * k)) for k in range(4)}) == 4 for g in G.E)
+
+
+C4C4 = direct(cyclic(4), cyclic(4))
+found = set()
+for G_ in C4C4.subgroups():
+    if {x for x, _ in G_} == set(range(4)) and {y for _, y in G_} == set(range(4)):
+        Gs = Grp(sorted(G_), C4C4.mul)
+        found.add((Gs.n, max(Gs.order(x) for x in Gs.E), Gs.count_order(2)))
+        Mk = frozenset(x for x in G_ if x[0] == 0)  # kernel of the first projection
+        Nk = frozenset(x for x in G_ if x[1] == 0)
+        assert Mk & Nk == {C4C4.e} and quotient_is_c4(Gs, Mk) and quotient_is_c4(Gs, Nk), U_
+assert found == {(4, 4, 1), (8, 4, 3), (16, 4, 3)}, (U_, found)  # C4, C4 x C2, C4 x C4
+ab8 = {"C8": cyclic(8), "C4xC2": direct(cyclic(4), cyclic(2)), "C2^3": direct(direct(cyclic(2), cyclic(2)), cyclic(2))}
+assert {k: max(G.order(x) for x in G.E) for k, G in ab8.items()} == {"C8": 8, "C4xC2": 4, "C2^3": 2}, U_
+G42 = direct(cyclic(4), cyclic(2))
+M9, N9 = G42.gen([(0, 1)]), G42.gen([(2, 1)])
+assert M9 & N9 == {G42.e} and quotient_is_c4(G42, M9) and quotient_is_c4(G42, N9), U_
+assert G42.prod(M9, N9) == frozenset([(0, 0), (0, 1), (2, 1), (2, 0)]), U_  # order 4, not 8
+assert (2, 0) not in M9 and (2, 0) not in N9, U_
+C4_ = cyclic(4)
+assert quotient_is_c4(C4_, frozenset([0])), U_
+Mx, Ny = frozenset(x for x in C4C4.E if x[1] == 0), frozenset(x for x in C4C4.E if x[0] == 0)
+assert quotient_is_c4(C4C4, Mx) and quotient_is_c4(C4C4, Ny) and C4C4.prod(Mx, Ny) == frozenset(C4C4.E), U_
+ok(U_, "C4, C4 x C2, C4 x C4; in C4 x C2 the product MN has order 4")
 
 U_ = "x.tech.recognise-a-product-from-inside.11"
 H123 = A4.gen([perm(4, [1, 2, 3])])
@@ -610,6 +680,22 @@ assert A4.is_normal(V) and len(H123) == 3 and V & H123 == {A4.e} and A4.prod(V, 
 assert A4.conj(perm(4, [1, 2], [3, 4]), perm(4, [1, 2, 3])) == perm(4, [1, 4, 2]) not in H123, U_
 assert not A4.abelian(), U_
 ok(U_)
+
+U_ = "x.tech.recognise-a-product-from-inside.12 (instances)"
+for G, primes in ((direct(Q8, cyclic(3)), (2, 3)), (direct(dihedral(4), cyclic(3)), (2, 3)),
+                  (direct(direct(Q8, cyclic(3)), cyclic(5)), (2, 3, 5)), (cyclic(60), (2, 3, 5))):
+    def ppart(p):
+        return frozenset(x for x in G.E if all(q == p or G.order(x) % q for q in primes))
+    Ps = [ppart(p) for p in primes]
+    assert all(G.is_normal(P) for P in Ps), (U_, G.name)
+    Mk = Ps[0]
+    for P in Ps[1:]:
+        assert Mk & P == {G.e} and G.is_normal(Mk), (U_, G.name)
+        new_ = G.prod(Mk, P)
+        assert len(new_) == len(Mk) * len(P), (U_, G.name)
+        Mk = new_
+    assert Mk == frozenset(G.E), (U_, G.name)
+ok(U_, "Q8 x C3, D4 x C3, Q8 x C3 x C5, C60")
 
 U_ = "x.tech.recognise-a-product-from-inside.13 (instances)"
 intmats = [((a, b), (c_, d)) for a, b, c_, d in product(range(-2, 3), repeat=4)
@@ -650,10 +736,26 @@ for n in range(3, 17):
         m = n // 2
         A, B = G.gen([(m, 0)]), G.gen([(2, 0), (0, 1)])
         assert G.is_normal(A) and G.is_normal(B) and A & B == {G.e} and len(B) == n, (U_, n)
+for n in range(3, 17):
+    G = dihedral(n)
+    for d in range(2, n + 1):
+        e_ = n // d
+        if n % d or gcd(d, e_) != 1 or e_ < 3:
+            continue
+        A_, B_ = G.gen([(e_, 0)]), G.gen([(d, 0), (0, 1)])
+        assert len(A_) == d and len(B_) == 2 * e_ and G.is_normal(A_), (U_, n, d)
+        assert A_ & B_ == {G.e} and G.prod(A_, B_) == frozenset(G.E), (U_, n, d)
+D12 = dihedral(12)
+A_, B_ = D12.gen([(3, 0)]), D12.gen([(4, 0), (0, 1)])
+assert len(A_) == 4 and len(B_) == 6 and gcd(len(A_), len(B_)) == 2, U_  # orders not coprime
+assert D12.is_normal(A_) and A_ & B_ == {D12.e} and D12.prod(A_, B_) == frozenset(D12.E), U_
 D15 = dihedral(15)
 A_, B_ = D15.gen([(3, 0)]), D15.gen([(5, 0), (0, 1)])
 assert len(A_) == 5 and len(B_) == 6 and D15.is_normal(A_) and A_ & B_ == {D15.e}, U_
 assert D15.prod(A_, B_) == frozenset(D15.E), U_
-ok(U_, "n = 3..16")
+ok(U_, "n = 3..16, and every splitting C_d x| D_e with gcd(d, e) = 1")
 
-ok("x.tech.recognise-a-product-from-inside.15 (instance)", "part (b): C4, checked under the first false statement")
+U_ = "x.tech.recognise-a-product-from-inside.15 (instance)"
+assert [S for S in C4.subgroups() if len(S) == 2] == [N2] and all(C4.order(x) == 4 for x in (1, 3)), U_
+assert max(C2C2.order(x) for x in C2C2.E) == 2 and C4.count_order(4) == 2, U_  # C2 x| C2 = C2 x C2 is not C4
+ok(U_, "part (b): C4")

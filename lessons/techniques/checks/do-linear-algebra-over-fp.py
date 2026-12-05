@@ -453,6 +453,7 @@ irr6 = irredundant_generating_sets(C6)
 assert ((1,),) in irr6 and ((2,), (3,)) in irr6
 for G in [abelian(1), abelian(2), abelian(3), abelian(4), abelian(2, 2), abelian(5)]:
     assert len({len(S) for S in irredundant_generating_sets(G)}) == 1
+assert irredundant_generating_sets(abelian(1)) == [()]  # C_1: only the empty set
 S4gens2 = (perm(4, (1, 2, 3, 4)), perm(4, (1, 2)))
 S4gens3 = (perm(4, (1, 2)), perm(4, (2, 3)), perm(4, (3, 4)))
 for S in (S4gens2, S4gens3):
@@ -520,6 +521,14 @@ gens = [(gensQ[0], (0,)), (gensQ[1], (0,)), (Q8[2], (1,))]
 assert len(closure(gens, Q8C4[1], Q8C4[2])) == 32
 assert count_homs(Q8C4, gens, abelian(4)) == 16
 assert count_homs(Q8C4, gens, abelian(2)) == 8
+# work in a quotient: elements of odd order lie in every subgroup of index 2 (S_4, D_6).
+D6 = perm_group([perm(6, (1, 2, 3, 4, 5, 6)), perm(6, (2, 6), (3, 5))])
+assert len(D6[0]) == 12
+for G in (S4, D6):
+    idx2 = [H for H in subgroups(G) if 2 * len(H) == len(G[0])]
+    odd = [g for g in G[0] if order(g, pmul, G[2]) % 2 == 1]
+    assert idx2 and all(g in H for H in idx2 for g in odd)
+assert all(g in frozenset(A4[0]) for g in S4[0] if order(g, pmul, S4[2]) == 3)  # 3-cycles lie in A_4
 # discard non-generators: SL_2(F_3).
 SL23 = [M for M in gl2(3) if mat_det2(M, 3) == 1]
 m3 = lambda X, Y: mat_mul(X, Y, 3)
@@ -549,13 +558,19 @@ assert sum(1 for H in subs55 if any(closure([g], *abelian(5, 5)[1:]) == H for g 
 done("x.tech.do-linear-algebra-over-fp.01")
 
 # 02 (instance only): exponent 2 forces commutativity in C2^3; D4 has exponent 4.
+assert all(order(g, *abelian(2, 2, 2)[1:]) <= 2 for g in abelian(2, 2, 2)[0]) and is_abelian(abelian(2, 2, 2))
+assert not is_abelian(D4) and max(order(g, pmul, D4[2]) for g in D4[0]) == 4
 print("ok x.tech.do-linear-algebra-over-fp.02 (instances only)")
 
-# 03: homomorphisms A4 -> V4 and S4 -> V4.
-V4ab = abelian(2, 2)
-assert count_homs(A4, [perm(4, (1, 2, 3)), perm(4, (1, 2), (3, 4))], V4ab) == 1
-assert len(closure([perm(4, (1, 2, 3)), perm(4, (1, 2), (3, 4))], pmul, A4[2])) == 12
-assert count_homs(S4, list(S4gens2), V4ab) == 4
+# 03: homomorphisms A4 -> C4 and S4 -> C4; the contrast with the target C2 x C2.
+gensA4 = [perm(4, (1, 2, 3)), perm(4, (1, 2), (3, 4))]
+assert len(closure(gensA4, pmul, A4[2])) == 12
+assert count_homs(A4, gensA4, abelian(4)) == 1
+assert count_homs(S4, list(S4gens2), abelian(4)) == 2
+assert len(derived_times_powers(A4, 2)) == 12  # A_4 / A_4' A_4^2 is trivial
+assert 24 // len(derived_times_powers(S4, 2)) == 2  # S_4 / S_4' S_4^2 has order 2
+assert count_homs(S4, list(S4gens2), abelian(2, 2)) == 4
+assert 4 // len(derived_times_powers(abelian(4), 2)) == 2 and count_homs(abelian(4), [(1,)], abelian(4)) == 4
 done("x.tech.do-linear-algebra-over-fp.03")
 
 # 04 (instance only): the Heisenberg group has exponent 3 and order 27.
@@ -637,8 +652,13 @@ assert len(kernels) == 13 and all(len(K) == 3 for K in kernels)
 assert 624 // 48 == 13
 done("x.tech.do-linear-algebra-over-fp.11")
 
-# 12 (no concrete claim): nothing to check.
-print("ok x.tech.do-linear-algebra-over-fp.12 (nothing concrete)")
+# 12: the remark on S_3.
+subsS3 = subgroups(S3)
+assert sorted(len(M) for M in maximal_subgroups(S3, subsS3)) == [2, 2, 2, 3]
+assert len(frattini(S3)) == 1 and not is_abelian(S3)
+assert 6 // len(derived_times_powers(S3, 2)) == 2 and len(derived_times_powers(S3, 3)) == 6
+assert least_generators(S3) == 2
+done("x.tech.do-linear-algebra-over-fp.12")
 
 # 13 (instances): F_2 / squares has order 4 and F_3 / squares order 8 (presentations above).
 assert fp_order("x y", lambda x, y: [x**2, y**2, (x * y)**2]) == 4
@@ -769,3 +789,52 @@ assert all(apply(A4blk, v, 2) != v for v in vecs4)  # over F_2 the only possible
 plane = {(a, b, 0, 0) for a in range(2) for b in range(2)}
 assert all(apply(A4blk, v, 2) in plane for v in plane)
 done("x.tech.do-linear-algebra-over-fp.16")
+
+
+# 17 (instances): a p-group with exactly one subgroup of index p is cyclic; S_3 shows the
+# p-group hypothesis is needed.
+def index_p_count(G, p):
+    return sum(1 for H in subgroups(G) if p * len(H) == len(G[0]))
+
+
+def is_cyclic(G):
+    els, mul, e = G
+    return any(order(g, mul, e) == len(els) for g in els)
+
+
+C9C3 = fp_group("a b", lambda a, b: [a**9, b**3, b * a * b**-1 * a**-4])
+order8 = {"C8": abelian(8), "C4 x C2": abelian(4, 2), "C2^3": abelian(2, 2, 2), "D4": D4, "Q8": Q8}
+order27 = {"C27": abelian(27), "C9 x C3": abelian(9, 3), "C3^3": abelian(3, 3, 3), "H27": H27, "C9 : C3": C9C3}
+assert len(C9C3[0]) == 27 and not is_abelian(C9C3)
+for p, family in ((2, order8), (2, order16), (3, order27)):
+    for name, G in family.items():
+        assert (index_p_count(G, p) == 1) == is_cyclic(G), name
+assert index_p_count(S3, 2) == 1 and not is_cyclic(S3)
+print("ok x.tech.do-linear-algebra-over-fp.17 (instances only)")
+
+# 18 (instances): among the groups of order p^3 for p = 2, 3, only C_p^3 has p^2 + p + 1
+# subgroups of index p; the counts quoted for the others.
+counts8 = {name: index_p_count(G, 2) for name, G in order8.items()}
+counts27 = {name: index_p_count(G, 3) for name, G in order27.items()}
+assert counts8 == {"C8": 1, "C4 x C2": 3, "C2^3": 7, "D4": 3, "Q8": 3}
+assert counts27 == {"C27": 1, "C9 x C3": 4, "C3^3": 13, "H27": 4, "C9 : C3": 4}
+assert len({invariant(G) for G in order27.values()}) == 5 and len({invariant(G) for G in order8.values()}) == 5
+print("ok x.tech.do-linear-algebra-over-fp.18 (instances only)")
+
+# 19: A_5 x A_5 needs exactly 2 generators.
+S5 = perm_group([perm(5, (1, 2, 3, 4, 5)), perm(5, (1, 2))])
+A5 = ([g for g in S5[0] if sign(g) == 1], pmul, S5[2])
+assert len(A5[0]) == 60
+for p in (2, 3, 5):
+    assert len(derived_times_powers(A5, p)) == 60  # every A_5 / A_5' A_5^p is trivial
+sigma, tau = perm(5, (1, 2, 3, 4, 5)), perm(5, (1, 2, 3))
+assert order(sigma, pmul, A5[2]) == 5 and order(tau, pmul, A5[2]) == 3
+assert len(closure([sigma, tau], pmul, A5[2])) == 60
+G19 = direct(A5, A5)
+assert not is_abelian(A5)  # so A_5 x A_5 is not cyclic
+x19, y19 = (sigma, tau), (tau, sigma)
+assert len(closure([x19, y19], *G19[1:])) == 3600
+x3 = power(x19, 3, *G19[1:])
+assert x3[1] == A5[2] and x3[0] != A5[2]
+assert len(closure([(sigma, sigma), (tau, tau)], *G19[1:])) == 60  # the diagonal
+done("x.tech.do-linear-algebra-over-fp.19")

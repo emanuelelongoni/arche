@@ -29,7 +29,7 @@ Lessons 05 to 14 are planned and are written in the second run; this list is upd
 |---|---|---|---|---|
 | 01 central-series | 17 | 27 (two rounds) | 0 | none |
 | 02 nilpotent-groups | 16 | 22 (two rounds) | 0 | none |
-| 03 p-groups-nilpotent | 16 | not yet attacked | | |
+| 03 p-groups-nilpotent | 16 | 19 (round 1; round 2 pending) | 0 | none |
 | 04 commutator-calculus | 18 | not yet attacked | | |
 | 05 normaliser-condition | 17 | 22 (two rounds) | 0 | none |
 

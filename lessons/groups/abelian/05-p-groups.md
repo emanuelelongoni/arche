@@ -11,7 +11,7 @@ assumes:
   - id: grp.cosets.quotient-group
     reason: The lemma on roots speaks of the order of a coset in A/<u>; Proof A of the splitting theorem works in A/<u> and Proof B in A/X.
   - id: grp.homs.correspondence
-    reason: Proof B of the splitting theorem pulls a subgroup of order p of A/X back to a subgroup of A that contains X with index p.
+    reason: Proof B of the splitting theorem pulls a subgroup of order p of A/X back to a subgroup of A that contains X with index p; the solution of Exercise 10(b) pulls a complement in A/A^p back to a subgroup of A that contains A^p with index p.
   - id: grp.homs.homomorphism
     reason: Proof C of the splitting theorem builds a homomorphism from A onto <u> and takes its kernel; Exercise 16 counts homomorphisms between cyclic groups.
   - id: grp.homs.first-isomorphism
@@ -19,7 +19,7 @@ assumes:
   - id: grp.foundations.order-of-element
     reason: Used throughout in the form g^k = e exactly when |g| divides k; in the lemma on roots it turns u^(s p^(n-k)) = e into "p^k divides s".
   - id: grp.foundations.order-of-power
-    reason: Part 3 of the lemma on roots takes a power of a coset of order p^j to get a coset of order p; Proof B of the cyclicity criterion uses |b^p| = |b|/p.
+    reason: Part 3 of the lemma on roots takes a power of a coset of order p^j to get a coset of order p, and the first paragraph of Proof A of the cyclicity criterion does the same with an element of order p^j; Proof B of the cyclicity criterion uses |b^p| = |b|/p; the solution of Exercise 10(a) uses |u^(1-pi)| = p^2, since 1 - pi is prime to p.
   - id: grp.foundations.subgroups-of-cyclic
     reason: A cyclic group of order p^n has exactly one subgroup of order p, used in the cyclicity criterion, the false statements and Exercise 15; subgroups of the integers are the sets dZ, used in Proof C.
   - id: grp.cosets.lagrange
@@ -91,7 +91,7 @@ connections:
     reason: In an elementary abelian group every subgroup is a direct factor; in a finite abelian p-group of larger exponent only some cyclic subgroups are, and an element of largest order is the sufficient condition used here (Exercises 7 and 10).
 checks:
   scripts: [checks/p_groups.py]
-  attack: {date: 2026-12-05, objections: 14, open: 0, note: "round 1 read the whole lesson (1 error, 3 gaps, 2 unclear, 8 nits; 13 fixed, 1 rejected); round 2 pending"}
+  attack: {date: 2026-12-05, objections: 16, open: 0, note: "two rounds: round 1 read the whole lesson (1 error, 3 gaps, 2 unclear, 8 nits; 13 fixed, 1 rejected); round 2 the 14 units changed in round 1 (2 nits, fixed)"}
 ---
 
 # Finite abelian p-groups: splitting off a cyclic factor
@@ -579,7 +579,7 @@ In $C_7 \times C_7$ every element $(a, b)$ satisfies $(a, b)^7 = e$, so the $48$
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) The powers of $3$ are $3, 9, 27, 17, 19, 25, 11, 1$. (b) $\langle 15 \rangle$ and $\langle 31 \rangle$; $A = \langle 3 \rangle \times \langle 31 \rangle \cong C_8 \times C_2$. (c) $3, 5, 11, 13, 19, 21, 27, 29$.
+**Answer.** (a) The powers of $3$ are $3, 9, 27, 17, 19, 25, 11, 1$, so $|3| = 8$; and $15$, $17$, $31$ have order $2$, so $A$ has at least three elements of order $2$, is not cyclic, and $8$ is the largest order. (b) $\langle 15 \rangle$ and $\langle 31 \rangle$; $A = \langle 3 \rangle \times \langle 31 \rangle \cong C_8 \times C_2$. (c) $3, 5, 11, 13, 19, 21, 27, 29$.
 
 (a) Modulo $32$: $3^2 = 9$, $3^3 = 27$, $3^4 = 81 \equiv 17$, $3^5 \equiv 51 \equiv 19$, $3^6 \equiv 57 \equiv 25$, $3^7 \equiv 75 \equiv 11$, $3^8 \equiv 33 \equiv 1$. So $|3| = 8$. The solutions of $a^2 = 1$ include $1$, $15$, $17$ and $31$: $15^2 = 225 = 7 \cdot 32 + 1$, $17^2 = 289 = 9 \cdot 32 + 1$, $31^2 \equiv (-1)^2$. So $A$ has at least three elements of order $2$. A cyclic group has at most one, since it has at most one subgroup of order $2$ ([[grp.foundations.subgroups-of-cyclic]]). So $A$ is not cyclic, no element has order $16$, and the largest order is $8$.
 
@@ -951,7 +951,7 @@ For $2 \le i \le p - 1$, $p$ divides $\binom{p}{i}$, so the term is divisible by
 
 ## Check record
 
-**Attack, round 1 (5 December 2026).** A second agent, given only the lesson, read the whole of it, re-derived every proof and solution, and recomputed the concrete claims by script; every claim it tested agreed. It examined every unit, so every unit is marked `attacked`. It raised fourteen objections. Where it gave two severities, the more severe is counted: one error, three gaps, two unclear, eight nits. Thirteen were answered by changes to the text and one was rejected; none is open, and no unit is disputed. A second round, on the units changed here, is pending.
+**Attack, round 1 (5 December 2026).** A second agent, given only the lesson, read the whole of it, re-derived every proof and solution, and recomputed the concrete claims by script; every claim it tested agreed. It examined every unit, so every unit is marked `attacked`. It raised fourteen objections. Where it gave two severities, the more severe is counted: one error, three gaps, two unclear, eight nits. Thirteen were answered by changes to the text and one was rejected; none is open, and no unit is disputed. A second round, on the units changed here, follows.
 
 1. `x.grp.abelian.p-groups.12`, error. Part (b) said that $A$ is cyclic if and only if $|A[p]| = p$, but the setup allows the trivial group, which is cyclic with $|A[p]| = 1$; the solution quietly assumed $A$ non-trivial. Answer: fixed. The statement now says "a non-trivial $A$", and the solution says why the hypothesis is needed.
 2. `x.grp.abelian.p-groups.04`, gap. Part (b) named the complements of $\langle 3 \rangle$ as $\langle 15 \rangle$ and $\langle 31 \rangle$, but (a) had only shown that $15, 17, 31$ are among the elements of order $2$, not that they are all of them. Answer: fixed. The solution first shows that $\langle 31 \rangle$ is a complement, so $A \cong C_8 \times C_2$, then counts exactly three elements of order $2$ in $C_8 \times C_2$, so $15, 17, 31$ are all of them. The script asserts the new count.
@@ -967,6 +967,11 @@ For $2 \le i \le p - 1$, $p$ divides $\binom{p}{i}$, so the term is divisible by
 12. `x.grp.abelian.p-groups.16` (part (b)), nit. "Count the complements for a few small $a$ and $b$, guess a formula, and prove it" prescribes the method of [[tech.tabulate-and-guess]] in the statement. Answer: rejected. The exercise has `form=explore`, and section 5 of the format defines that form as an open task in which the reader finds a pattern, states a conjecture, tests it and proves or refutes it; so the statement of an `explore` exercise may ask for exactly those steps. No other technique is named.
 13. `grp.abelian.false-p-group-product-of-cyclics-infinite`, nit. "The Prüfer group $P$ of the previous false statement" and "as shown there" depended on the order of units. Answer: fixed. It now cites [[grp.abelian.false-unique-subgroup-of-order-p-infinite]], restates what $P$ is, and repeats the one-line proof that every element of $P$ is a $p$-th power.
 14. `grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-lift-generators-of-the-quotient` (its Uses line) and the front matter `assumes`, nit. Proof A of the splitting theorem uses [[grp.foundations.order-of-element]] without listing it, and several cited units were not in `assumes`: [[grp.abelian.product-of-cyclics-covers]], [[grp.abelian.primary-component]], [[grp.products.complement]], [[grp.abelian.exponent]], [[grp.foundations.commuting-coprime-orders]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.abelian.primary-decomposition-unique]]. Answer: fixed. Proof A's Uses line lists [[grp.foundations.order-of-element]], and all seven are in `assumes`, each with a reason; those used only by solutions say that no proof uses them, as the entries already there for exercises do. Every cited id resolves at the gate.
+
+**Attack, round 2 (5 December 2026).** A second attacker examined the 14 units changed in round 1, which include every unit with an error or gap, together with the preamble and the front matter `assumes`. It re-derived each of them and recomputed their concrete claims by script; it found no error and no gap, confirmed that each round 1 objection is resolved by the answer given, and judged the rejection of objection 12 reasonable. It raised two nits, both fixed; none is open, and no unit is disputed.
+
+15. `x.grp.abelian.p-groups.04`, nit. The marking is `rule`, and part (a) asks to show that $3$ has order $8$ and that no element has larger order, but the **Answer** line for (a) listed only the powers of $3$. Answer: fixed. The line now adds, as the solution argues, that $15$, $17$ and $31$ have order $2$, so $A$ has at least three elements of order $2$, is not cyclic, and $8$ is the largest order.
+16. Front matter `assumes`, nit. The reason given for [[grp.homs.correspondence]] named only Proof B of the splitting theorem, but the solution of Exercise 10(b) also pulls a subgroup back through it; the reason for [[grp.foundations.order-of-power]] omitted the solution of Exercise 10(a), which uses $|u^{1 - pi}| = p^2$, and the first paragraph of Proof A of the cyclicity criterion, which takes $g^{p^{j-1}}$ of order $p$. Answer: fixed. Both reasons now list these uses.
 
 **Script.** `checks/p_groups.py` models every group by brute force (products of cyclic groups as tuples of residues, unit groups as residues, quotients as sets of cosets, $Q_8$ by quaternion multiplication, $D_4$ by permutations) and finds complements by listing all subgroups. It asserts every concrete claim of the units marked `script`:
 

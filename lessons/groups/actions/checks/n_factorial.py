@@ -358,6 +358,9 @@ assert dmul(dmul(a, b), dinv(a)) == (-1, 2) and not inH((-1, 2))
 fixes_all = lambda g: all((g[0] * j + g[1] - j) % 3 == 0 for j in range(3))
 assert all(fixes_all(g) == (g[0] == 1 and g[1] % 3 == 0) for g in window)
 assert len({(g[0], g[1] % 3) for g in window}) == 6
+inN = lambda g: g[0] == 1 and g[1] % 3 == 0                    # the core: translations by multiples of 3
+assert all(dmul(dinv(g), h) == (g[0] * h[0], g[0] * (h[1] - g[1])) for g in window for h in window)
+assert all(inN(dmul(dinv(g), h)) == (g[0] == h[0] and (g[1] - h[1]) % 3 == 0) for g in window for h in window)
 assert len({tuple((g[0] * j + g[1]) % 3 for j in range(3)) for g in window}) == 6     # all of S_3 arises
 done("grp.actions.false-index-three-is-normal-in-an-infinite-group")
 
@@ -469,9 +472,37 @@ for G in (S3, cyclic(6), LIBRARY["D5"], dihedral(7)[0], dihedral(9)[0], direct_p
     even = frozenset(g for g in G if sign(lam[g]) == 1)
     n = len(next(iter(G)))
     assert len(even) == m and closure(list(even), n) == even and is_normal(G, even)
-lam = regular(A4)                                              # order 12 = 2 x 6: the argument gives nothing
+lam = regular(A4)                                              # order 12 = 2 x 6: in A_4 the argument gives nothing
 assert all(sign(lam[g]) == 1 for g in A4)
-done("x.grp.actions.n-factorial.13 (instances only)")
+# part (d): lambda_g has |G|/k cycles of length k, with k the order of g, so its sign is (-1)^((k-1)|G|/k);
+# for |G| = 12 it is odd exactly when 4 divides k
+C12 = cyclic(12)
+DIC3 = closure([cyc(7, (1, 2, 3)), cyc(7, (2, 3), (4, 5, 6, 7))], 7)  # C_3 x| C_4: y x y^-1 = x^-1
+C2xC6 = direct_product(cyclic(2), cyclic(6))
+TWELVE = {"C12": C12, "Dic3": DIC3, "C2xC6": C2xC6, "D6": D6, "A4": A4}
+assert all(len(G) == 12 for G in TWELVE.values())
+assert any(mul(g, h) != mul(h, g) for g in DIC3 for h in DIC3) and 4 in {order(g) for g in DIC3}
+x3, y4 = cyc(7, (1, 2, 3)), cyc(7, (2, 3), (4, 5, 6, 7))
+assert order(y4) == 4 and mul(y4, x3, inv(y4)) == inv(x3)
+assert [(12 // k) * (k - 1) for k in (1, 2, 3, 4, 6, 12)] == [0, 6, 8, 9, 10, 11]
+for name, G in TWELVE.items():
+    lam = regular(G)
+    for g in G:
+        k = order(g)
+        assert sign(lam[g]) == (-1) ** ((k - 1) * 12 // k)
+        assert sign(lam[g]) == (-1 if k % 4 == 0 else 1)
+    odd_exists = any(sign(lam[g]) == -1 for g in G)
+    assert odd_exists == (name in ("C12", "Dic3"))
+    if odd_exists:                                             # the kernel of the sign is normal of index 2
+        even = frozenset(g for g in G if sign(lam[g]) == 1)
+        assert len(even) == 6 and closure(list(even), len(next(iter(G)))) == even and is_normal(G, even)
+    else:
+        assert {order(g) for g in G} <= {1, 2, 3, 6}
+rot6 = closure([r6], 6)
+assert len(rot6) == 6 and is_normal(D6, rot6)                   # D_6: a subgroup of index 2 exists all the same
+assert not [H for H in subs("A4", A4) if len(H) == 6]          # A_4: none exists
+assert {order(g) for g in C12} >= {4, 12}
+done("x.grp.actions.n-factorial.13 (part (d); instances of (a) to (c))")
 
 # --- x.grp.actions.n-factorial.14 ----------------------------------------------------
 def is_simple(G):

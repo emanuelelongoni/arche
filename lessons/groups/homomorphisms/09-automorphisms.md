@@ -80,7 +80,7 @@ connections:
     reason: "Aut(G) x Aut(H) is always a subgroup of Aut(G x H), and equality holds when the orders are coprime (C_2 x C_3) but fails for C_2 x C_2, where 1 x 1 sits inside a group of order 6."
 checks:
   scripts: [checks/automorphisms.py]
-  attack: {date: null, objections: 0, open: 0}
+  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
 ---
 
 # Automorphisms, conjugation and the inner automorphism group

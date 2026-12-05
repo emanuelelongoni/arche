@@ -314,6 +314,33 @@ assert [name for name, G in NINE if not G.abelian()] == ["S3"]
 assert C4.order_stats() != V4.order_stats() and C6.abelian() and not S3.abelian()
 done("grp.classification.order-up-to-7 (orders 1, 2, 3, 5 by search; the nine pairwise non-isomorphic; S3 the only non-abelian)")
 
+# the paragraph on the name of the dichotomy: the fork (m = |G| or |G| = 2m) holds for every group of order
+# at most 7 and first fails at order 8 for C2^3 (only part 2 applies); C3 x C3 (order 9, m = 3) is the smallest
+# group to which no part applies (the five groups of order 8 are taken from the lesson on order 8)
+def parts(G):
+    m = max(G.order(x) for x in range(G.n))
+    return {k for k, ok in ((1, m == G.n), (2, m == 2), (3, G.n == 2 * m)) if ok}
+
+
+small = [G for n in (1, 2, 3, 5) for G in classes(all_group_tables(n))] + R4 + R6 + [C7]
+for G in small:
+    if G.n > 1:
+        assert parts(G) & {1, 3}
+assert all(parts(G) for G in (C8, C4xC2, C2_3, D4, Q8))
+assert parts(C2_3) == {2}
+C3xC3 = direct(C3, C3)
+assert C3xC3.order_stats() == {1: 1, 3: 8} and parts(C3xC3) == set() and parts(cyclic(9)) == {1}
+assert parts(A4) == set()
+done("grp.classification.largest-order-dichotomy (the fork holds up to order 7, fails first for C2^3; C3xC3 and A4 in no part)")
+
+# Exercise 5: every group of order at most 5 is abelian (all tables searched), so a non-abelian group has at
+# least six elements; the groups of order 4 are C4 and V4 (the order-4 search above)
+assert all(Group(tb).abelian() for n in range(1, 6) for tb in all_group_tables(n))
+assert any(not Group(tb).abelian() for tb in T6)
+assert len(R4) == 2 and any(isomorphic(G, C4) for G in R4) and any(isomorphic(G, V4) for G in R4)
+assert C4.order_stats().get(4, 0) == 2 and V4.order_stats().get(4, 0) == 0
+done("x.grp.classification.orders-up-to-7.05 (order <= 5 abelian by search; order 4: C4 and V4, told apart by elements of order 4)")
+
 # the proof by table filling for order 4: a non-identity a with a^2 = 1 or a^2 != 1
 for tb in T4:
     G = Group(tb)
@@ -348,6 +375,13 @@ c132 = cyc([[1, 3, 2]], 3)
 for sg in (cyc([[1, 2]], 3), cyc([[1, 3]], 3), cyc([[2, 3]], 3)):
     assert compose(sg, sg) == e3
     assert compose(compose(sg, c123_), sg) == c132 and compose(compose(sg, c132), sg) == c123_
+# step 4: the transpositions are sigma, sigma rho = (2 3), sigma rho^2 = (1 3); the only elements of order 3 are
+# the two 3-cycles, so A = {e, (1 2 3), (1 3 2)} is the only subgroup of order 3
+sig = cyc([[1, 2]], 3)
+assert compose(sig, c123_) == cyc([[2, 3]], 3) and compose(sig, compose(c123_, c123_)) == cyc([[1, 3]], 3)
+S3p = from_perms(s3)
+assert sum(1 for v in range(6) if S3p.order(v) == 3) == 2
+assert [Hs for Hs in S3p.subgroups() if len(Hs) == 3] == [S3p.generate([next(v for v in range(6) if S3p.order(v) == 3)])]
 done("grp.classification.order-6.proof-coset-action (the coset action of S3 on 3 cosets has trivial kernel; step 4 relations)")
 
 
@@ -477,6 +511,15 @@ done("x.grp.classification.orders-up-to-7.05 (part (a): the five distinct elemen
 
 # Exercise 8: involution counts in groups of order 6 are 1 (C6) and 3 (S3)
 assert sorted(sum(1 for v in range(6) if G.order(v) == 2) for G in R6) == [1, 3]
+# case i = 3: the six elements (1 2 3)^k (1 2)^j of S3 are distinct, and (1 2) is not a power of (1 2 3)
+rho_, sig_ = cyc([[1, 2, 3]], 3), cyc([[1, 2]], 3)
+pw = [e3, rho_, compose(rho_, rho_)]
+assert sig_ not in pw
+assert len({compose(pk, sj) for pk in pw for sj in (e3, sig_)}) == 6
+# case i = 5 excluded: in an abelian group of exponent 2, {e, x, y, xy} is a subgroup of order 4 (instance in V4, C2^3)
+for G in (V4, C2_3):
+    for x_, y_ in combinations(range(1, G.n), 2):
+        assert len({0, x_, y_, G.mul(x_, y_)}) == 4 and len(G.generate([x_, y_])) == 4
 done("x.grp.classification.orders-up-to-7.08")
 
 # Exercise 3: battery

@@ -474,8 +474,9 @@ assert qd[E12] != (qd[E1] + qd[E2]) % 2
 assert (qd[E1], qd[E2], qd[E12]) == (1, 0, 0)                     # D4 with r -> e1, s -> e2
 for f in reps:
     G, q, c = q_and_c(f, V4, add2, (0, 0), 2)
+    assert len(G) == 8                                              # every such extension has order 8
     additive = all(q[add2(x, y)] == (q[x] + q[y]) % 2 for x in V4 for y in V4)
-    assert additive == G.is_abelian()
+    assert additive == G.is_abelian()                               # witnesses: the non-abelian ones
 done(u)
 
 u = "grp.extensions.false-commutator-of-lifts-without-centrality"
@@ -484,6 +485,9 @@ C2xS3_ = Group([(a, p) for a in range(2) for p in S3.elements],
                lambda x, y: ((x[0] + y[0]) % 2, compose(x[1], y[1])), (0, S3.e))
 cm = C2xS3_.comm((0, (1, 0, 2)), (0, (2, 1, 0)))
 assert cm[0] == 0 and S3.order(cm[1]) == 3
+# with the central kernel C2 x e, the commutator depends only on the images in S3
+assert all(C2xS3_.comm(g, h) == C2xS3_.comm((0, g[1]), (0, h[1]))
+           for g in C2xS3_.elements for h in C2xS3_.elements)
 # [g, h b] = [g, h] . h (g b g^-1 b^-1) h^-1 for every g, h in D4 and b in the kernel <r>
 Rk = D4.closure([R])
 for g in D4.elements:
@@ -720,6 +724,10 @@ for f in reps:
     n8 = name_order_8(G)
     mids2[n8] = mids2.get(n8, 0) + 1
 assert len(pairs2) == 8 and len({k[1] for k in pairs2}) == 8      # the form alone sorts them
+homs2 = {key({x: (a1 * x[0] + a2 * x[1]) % 2 for x in V4}) for a1 in range(2) for a2 in range(2)}
+zero_c = [k for k in pairs2 if not any(v for _, v in k[0])]
+assert len(zero_c) == 4 and {k[1] for k in zero_c} == homs2      # c = 0: the pairs (0, P), P in Hom
+assert all(k[1] not in homs2 for k in pairs2 if k not in zero_c)  # c != 0: q is not a homomorphism
 assert mids2 == {'C2^3': 1, 'C4xC2': 3, 'D4': 3, 'Q8': 1}
 q2 = 2
 assert [1, q2 * q2 - 1, q2 - 1, (q2 - 1) * (q2 * q2 - 1)] == [1, 3, 1, 3]

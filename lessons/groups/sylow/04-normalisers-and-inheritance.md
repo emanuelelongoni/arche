@@ -37,7 +37,7 @@ assumes:
   - id: grp.homs.second-isomorphism
     reason: The theorem on quotients and the solution of Exercise 18 identify PN/N with P/(P ∩ N).
   - id: grp.homs.correspondence
-    reason: Part (c) of the theorem on quotients and the solutions of Exercises 1, 15 and 20 use that subgroups of G/N correspond, with conjugation and inclusion, to subgroups of G containing N.
+    reason: Part (c) of the theorem on quotients, the example in S_4 and the solutions of Exercises 1 and 15 use that subgroups of G/N correspond, with conjugation and inclusion, to subgroups of G containing N.
   - id: grp.homs.characteristic-subgroup
     reason: Proof A of the theorem on a normal Sylow subgroup of a normal subgroup is the fact that a characteristic subgroup of a normal subgroup is normal.
   - id: grp.homs.first-isomorphism
@@ -102,7 +102,7 @@ connections:
     reason: For a normal subgroup N every Sylow subgroup of G meets N in a Sylow subgroup of N; for a subgroup that is not normal this fails already in S_3, and only some conjugate works.
 checks:
   scripts: [checks/normalisers_and_inheritance.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 7, open: 0, note: "one round so far: round 1 read the whole lesson (error 1, gap 0, unclear 1, nit 5; 6 accepted and fixed, 1 accepted in part); a second round on the 7 changed units and the unit of the error is to follow"}
 ---
 
 # Normalisers, the Frattini argument, and Sylow subgroups of subgroups, quotients and products
@@ -115,7 +115,7 @@ The lesson has two halves. The first asks what the normaliser of a Sylow subgrou
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.sylow.pair-frattini-in-s4-and-d6 check=script -->
+<!-- unit: kind=pair id=grp.sylow.pair-frattini-in-s4-and-d6 check=attacked,script -->
 **A normal subgroup, one of its Sylow subgroups, and that subgroup's normaliser in the whole group.**
 
 *Case 1: $A_4$ inside $S_4$, with $p = 3$.* The alternating group $A_4$ is normal in $S_4$, of index $2$. Its Sylow $3$-subgroups are the four subgroups of order $3$, each made of $e$ and two $3$-cycles; take $P = \langle (1\,2\,3) \rangle$. A permutation $g$ conjugates $(1\,2\,3)$ to $(g(1)\ g(2)\ g(3))$, so $gPg^{-1} = P$ exactly when $g$ maps the set $\lbrace 1, 2, 3 \rbrace$ to itself, that is, when $g(4) = 4$. So
@@ -147,7 +147,7 @@ The reason: since $N$ is normal, conjugating $P$ by any $g \in G$ gives a subgro
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.sylow.frattini-argument check=none -->
+<!-- unit: kind=theorem id=grp.sylow.frattini-argument check=attacked -->
 **Theorem (the Frattini argument).** Let $G$ be a finite group, $N$ a normal subgroup of $G$, $p$ a prime and $P$ a Sylow $p$-subgroup of $N$. Then:
 
 (a) $G = N \, N_G(P) = N_G(P) \, N$;
@@ -158,7 +158,7 @@ The reason: since $N$ is normal, conjugating $P$ by any $g \in G$ gives a subgro
 
 $P$ is a Sylow subgroup of $N$ and need not be one of $G$. Both hypotheses are needed: $N$ normal ([[grp.sylow.false-frattini-without-normality]]) and $P$ a Sylow subgroup of $N$, not just a $p$-subgroup ([[grp.sylow.false-frattini-for-any-p-subgroup]]).
 
-<!-- unit: kind=theorem id=grp.sylow.normaliser-self-normalising check=none -->
+<!-- unit: kind=theorem id=grp.sylow.normaliser-self-normalising check=attacked -->
 **Theorem (subgroups containing the normaliser of a Sylow subgroup are self-normalising).** Let $P$ be a Sylow $p$-subgroup of the finite group $G$ and $M = N_G(P)$.
 
 (a) $N_G(M) = M$.
@@ -167,14 +167,14 @@ $P$ is a Sylow subgroup of $N$ and need not be one of $G$. Both hypotheses are n
 
 In particular a subgroup containing $N_G(P)$ is normal in $G$ only if it is $G$; for instance $N_G(P)$ is normal only when $P$ is (Exercise 7). Part (a) is the case $H = M$ of part (b).
 
-<!-- unit: kind=theorem id=grp.sylow.self-normalising-sylow check=none -->
+<!-- unit: kind=theorem id=grp.sylow.self-normalising-sylow check=attacked -->
 **Proposition (when a Sylow subgroup is its own normaliser).** Let $G$ be a finite group with $|G| = p^n m$, $p \nmid m$, and let $S \in \operatorname{Syl}_p(G)$. Then
 
 $$N_G(S) = S \quad\text{if and only if}\quad n_p(G) = [G : S] = m .$$
 
 The condition on the right does not mention $S$, so if one Sylow $p$-subgroup is its own normaliser then all are. Since $n_p(G)$ always divides $m$ ([[grp.sylow.counting]]), the Sylow $p$-subgroups are self-normalising exactly when their number is as large as the counting theorem allows.
 
-<!-- unit: kind=theorem id=grp.sylow.sylow-of-normal-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.sylow.sylow-of-normal-subgroup check=attacked -->
 **Theorem (Sylow subgroups of a normal subgroup).** Let $N$ be a normal subgroup of the finite group $G$ and $P \in \operatorname{Syl}_p(G)$.
 
 (a) $P \cap N$ is a Sylow $p$-subgroup of $N$.
@@ -183,9 +183,9 @@ The condition on the right does not mention $S$, so if one Sylow $p$-subgroup is
 
 (c) $n_p(N)$ divides $n_p(G)$. More exactly, $n_p(G) = n_p(N) \cdot [N_G(P \cap N) : N_G(P)]$.
 
-Normality of $N$ is used in all three parts: [[grp.sylow.false-intersection-with-subgroup-is-sylow]] and [[grp.sylow.false-sylow-count-divides]].
+Normality of $N$ is needed for (a) ([[grp.sylow.false-intersection-with-subgroup-is-sylow]]) and for the divisibility in (c) ([[grp.sylow.false-sylow-count-divides]]). Part (b) holds for every subgroup in place of $N$: it is part (a) of [[grp.sylow.sylow-of-subgroup]], and Proof B below proves it without using that $N$ is normal.
 
-<!-- unit: kind=theorem id=grp.sylow.sylow-of-quotient check=none -->
+<!-- unit: kind=theorem id=grp.sylow.sylow-of-quotient check=attacked -->
 **Theorem (Sylow subgroups of a quotient).** Let $N$ be a normal subgroup of the finite group $G$ and $P \in \operatorname{Syl}_p(G)$.
 
 (a) $PN/N$ is a Sylow $p$-subgroup of $G/N$.
@@ -198,7 +198,7 @@ Normality of $N$ is used in all three parts: [[grp.sylow.false-intersection-with
 
 Part (a) holds whether or not $P$ lies in $N$. If $P \le N$ then $PN/N$ is the trivial subgroup and $p$ does not divide $|G/N|$; the trivial subgroup is then the Sylow $p$-subgroup of $G/N$, so (a) says nothing false in that case, only something with no content.
 
-<!-- unit: kind=theorem id=grp.sylow.sylow-of-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.sylow.sylow-of-subgroup check=attacked -->
 **Theorem (Sylow subgroups of an arbitrary subgroup).** Let $H$ be any subgroup of the finite group $G$.
 
 (a) Every Sylow $p$-subgroup $Q$ of $H$ lies in a Sylow $p$-subgroup of $G$, and $Q = H \cap P$ for every $P \in \operatorname{Syl}_p(G)$ with $Q \le P$.
@@ -209,26 +209,26 @@ Part (a) holds whether or not $P$ lies in $N$. If $P \le N$ then $PN/N$ is the t
 
 For a given $P$, the intersection $H \cap P$ itself need not be a Sylow subgroup of $H$ ([[grp.sylow.false-intersection-with-subgroup-is-sylow]]), and $n_p(H)$ need not divide $n_p(G)$ ([[grp.sylow.false-sylow-count-divides]]).
 
-<!-- unit: kind=theorem id=grp.sylow.sylow-of-direct-product check=none -->
+<!-- unit: kind=theorem id=grp.sylow.sylow-of-direct-product check=attacked -->
 **Theorem (Sylow subgroups of a direct product).** Let $G$ and $H$ be finite groups and $p$ a prime. The Sylow $p$-subgroups of $G \times H$ are exactly the subgroups $P \times Q$ with $P \in \operatorname{Syl}_p(G)$ and $Q \in \operatorname{Syl}_p(H)$, and different pairs $(P, Q)$ give different subgroups. So
 
 $$n_p(G \times H) = n_p(G) \, n_p(H) .$$
 
 A $p$-subgroup of $G \times H$ need not be a product of subgroups of the two factors (Exercise 10); the theorem is about the maximal ones.
 
-<!-- unit: kind=theorem id=grp.sylow.normal-sylow-of-normal-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.sylow.normal-sylow-of-normal-subgroup check=attacked -->
 **Theorem (a normal Sylow subgroup of a normal subgroup is normal).** Let $N$ be a normal subgroup of the finite group $G$, and let $P$ be a Sylow $p$-subgroup of $N$ that is normal in $N$. Then $P$ is normal in $G$. In fact $P$ is characteristic in $N$: every automorphism of $N$ maps $P$ to itself.
 
 $P$ need not be a Sylow subgroup of $G$. Being normal in a normal subgroup is not enough to be normal ([[grp.sylow.false-normal-in-normal-is-normal]]): what the proofs use is that $P$ is the only Sylow $p$-subgroup of $N$. Normality of $N$ is needed too (Exercise 9).
 
-<!-- unit: kind=theorem id=grp.sylow.generated-by-sylow check=none -->
+<!-- unit: kind=theorem id=grp.sylow.generated-by-sylow check=attacked -->
 **Theorem (a finite group is generated by its Sylow subgroups).** Let $G$ be a finite group and $p_1, \dots, p_k$ the distinct primes dividing $|G|$. For any choice of $P_i \in \operatorname{Syl}_{p_i}(G)$, one for each $i$,
 
 $$G = \langle P_1, P_2, \dots, P_k \rangle .$$
 
 In particular $G$ is generated by the union of all its Sylow subgroups, for all primes. (For $G = \lbrace e \rbrace$ there are no primes, and $G$ is generated by the empty set.)
 
-<!-- unit: kind=theorem id=grp.sylow.all-sylow-normal check=none -->
+<!-- unit: kind=theorem id=grp.sylow.all-sylow-normal check=attacked -->
 **Theorem (when every Sylow subgroup is normal).** Let $G$ be a finite group, $p_1, \dots, p_k$ the distinct primes dividing $|G|$, and suppose that for each $i$ the group $G$ has a normal Sylow $p_i$-subgroup $P_i$ (equivalently, $n_{p_i}(G) = 1$, by [[grp.sylow.normal-iff-unique]]). Then elements of different $P_i$ commute, and the map
 
 $$P_1 \times P_2 \times \dots \times P_k \to G, \qquad (x_1, \dots, x_k) \mapsto x_1 x_2 \cdots x_k$$
@@ -239,7 +239,7 @@ This is one direction of the characterisation of finite nilpotent groups ([[grp.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.sylow.frattini-argument.proof-conjugate-back-inside of=grp.sylow.frattini-argument check=none -->
+<!-- unit: kind=proof id=grp.sylow.frattini-argument.proof-conjugate-back-inside of=grp.sylow.frattini-argument check=attacked -->
 **Proof A of the Frattini argument (conjugate back inside $N$).**
 
 *Idea.* Conjugating $P$ by $g \in G$ lands in $N$, on another Sylow subgroup of $N$; the Sylow subgroups of $N$ are conjugate inside $N$, so an element $x$ of $N$ does the same job as $g$, and $x^{-1} g$ normalises $P$.
@@ -260,7 +260,7 @@ so $y \in N_G(P)$, and $g = x y \in N \, N_G(P)$. Since $g$ was arbitrary, $G \s
 
 *Packaging.* Direct: an arbitrary element of $G$ is written as a product.
 
-<!-- unit: kind=proof id=grp.sylow.frattini-argument.proof-transitive-normal-subgroup of=grp.sylow.frattini-argument check=none -->
+<!-- unit: kind=proof id=grp.sylow.frattini-argument.proof-transitive-normal-subgroup of=grp.sylow.frattini-argument check=attacked -->
 **Proof B of the Frattini argument (a transitive subgroup times a stabiliser).**
 
 *Idea.* Whenever a subgroup $K$ of $G$ acts transitively on a set that $G$ permutes, $G = K \, G_x$ for every point $x$. The Frattini argument is the case of $N$ acting on its own Sylow subgroups.
@@ -273,9 +273,9 @@ so $y \in N_G(P)$, and $g = x y \in N \, N_G(P)$. Since $g$ was arbitrary, $G \s
 
 *Packaging.* Direct, through a lemma about actions.
 
-*Comparing the two proofs.* They are one idea in two packagings; they count as one proof. Proof A does the computation inside the group; Proof B isolates what the computation needs, a subgroup transitive on a set that the whole group permutes, and so applies wherever that shape occurs: to a normal subgroup acting on its Hall subgroups in a solvable group ([[grp.solvable.hall-existence]]), to a point stabiliser in a transitive action (where it says $G = K G_x$ for any transitive $K$), and to the Frattini subgroup ([[grp.nilpotent.frattini-nilpotent]]), the setting from which the argument takes its name. Neither proof uses that $P$ has the full $p$-power order in $N$; both use only that the Sylow $p$-subgroups of $N$ form one conjugacy class under $N$ and are permuted by $G$.
+*Comparing the two proofs.* They are one idea in two packagings; they count as one proof. Proof A does the computation inside the group; Proof B isolates what the computation needs, a subgroup transitive on a set that the whole group permutes, and so applies wherever that shape occurs: to a normal subgroup acting on its Hall subgroups in a solvable group ([[grp.solvable.hall-existence]]), to the affine maps $x \mapsto ax + b$ of $\mathbb{Z}/q$, with $q$ prime and $a \ne 0$ (the translations are transitive on $\mathbb{Z}/q$ and the maps fixing $0$ are the multiplications $x \mapsto ax$, so every affine map is a translation times a multiplication), and to the Frattini subgroup ([[grp.nilpotent.frattini-nilpotent]]), the setting from which the argument takes its name. Neither proof uses that $P$ has the full $p$-power order in $N$; both use only that the Sylow $p$-subgroups of $N$ form one conjugacy class under $N$ and are permuted by $G$.
 
-<!-- unit: kind=proof id=grp.sylow.normaliser-self-normalising.proof-unique-sylow-of-its-normaliser of=grp.sylow.normaliser-self-normalising check=none -->
+<!-- unit: kind=proof id=grp.sylow.normaliser-self-normalising.proof-unique-sylow-of-its-normaliser of=grp.sylow.normaliser-self-normalising check=attacked -->
 **Proof A of the normaliser theorem ($P$ is the only Sylow subgroup of its normaliser).**
 
 *Idea.* For (a): an element normalising $M = N_G(P)$ moves $P$ to a Sylow subgroup of $G$ inside $M$, and $P$ is the only one there. For (b): an element normalising $H$ moves $P$ to a Sylow subgroup of $H$; conjugate it back inside $H$ and land in $M \le H$.
@@ -288,7 +288,7 @@ so $y \in N_G(P)$, and $g = x y \in N \, N_G(P)$. Since $g$ was arbitrary, $G \s
 
 *Packaging.* Direct, for each inclusion.
 
-<!-- unit: kind=proof id=grp.sylow.normaliser-self-normalising.proof-frattini of=grp.sylow.normaliser-self-normalising check=none -->
+<!-- unit: kind=proof id=grp.sylow.normaliser-self-normalising.proof-frattini of=grp.sylow.normaliser-self-normalising check=attacked -->
 **Proof B of the normaliser theorem (the Frattini argument in $N_G(H)$).**
 
 *Idea.* $H$ is normal in its own normaliser, and $P$ is a Sylow subgroup of $H$; the Frattini argument in $N_G(H)$ writes $N_G(H)$ as $H$ times something that normalises $P$, and everything normalising $P$ is already in $H$.
@@ -303,9 +303,9 @@ Now $N_L(P) \le N_G(P) = M \le H$, so $L = H \, N_L(P) \subseteq H H = H$. With 
 
 *Packaging.* Direct.
 
-*Comparing the two proofs.* Part (a) of Proof A needs only the lemma on the normaliser from the lesson on conjugacy and counting, which is proved before and without the conjugacy theorem; it shows that (a) is a fact about a single Sylow subgroup and its normaliser. Part (b) of Proof A is the Frattini argument written out by hand inside $N_G(H)$, so the two proofs of (b) are one idea. Proof B is shorter because it calls the Frattini argument by name, and it shows why the theorem holds: whatever normalises $H$ is $H$ times something normalising $P$. Proof B also generalises, word for word, to any family of subgroups that is one conjugacy class under every subgroup containing it, such as the Hall subgroups of a solvable group.
+*Comparing the two proofs.* Part (a) of Proof A needs only the lemma on the normaliser from the lesson on conjugacy and counting and the fact that a conjugate of a Sylow subgroup is one ([[grp.sylow.first-facts]] (b)); both are proved before and without the conjugacy theorem. So that part shows that (a) is a fact about a single Sylow subgroup and its normaliser. Part (b) of Proof A is the Frattini argument written out by hand inside $N_G(H)$, so the two proofs of (b) are one idea. Proof B is shorter because it calls the Frattini argument by name, and it shows why the theorem holds: whatever normalises $H$ is $H$ times something normalising $P$. Proof B also generalises, word for word, to any family of subgroups that is one conjugacy class under every subgroup containing it, such as the Hall subgroups of a solvable group.
 
-<!-- unit: kind=proof id=grp.sylow.self-normalising-sylow.proof-count-the-conjugates of=grp.sylow.self-normalising-sylow check=none -->
+<!-- unit: kind=proof id=grp.sylow.self-normalising-sylow.proof-count-the-conjugates of=grp.sylow.self-normalising-sylow check=attacked -->
 **Proof of the criterion for a self-normalising Sylow subgroup (count the conjugates).**
 
 *Idea.* The index of $S$ factors as the number of its conjugates times the index of $S$ in its normaliser; the second factor is $1$ exactly when the first is as large as possible.
@@ -322,7 +322,7 @@ Since $S \le N_G(S)$, the factor $[N_G(S) : S]$ is a positive integer, equal to 
 
 There is one idea here and no second proof is offered. A conjugation argument also shows that $N_G(gSg^{-1}) = g N_G(S) g^{-1}$, so that one Sylow subgroup is self-normalising exactly when its conjugates are; with the conjugacy theorem that is a second route to the last sentence.
 
-<!-- unit: kind=proof id=grp.sylow.sylow-of-normal-subgroup.proof-index-count of=grp.sylow.sylow-of-normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.sylow.sylow-of-normal-subgroup.proof-index-count of=grp.sylow.sylow-of-normal-subgroup check=attacked -->
 **Proof A of the theorem on normal subgroups (count the index).**
 
 *Idea.* $[N : P \cap N] = [PN : P]$, and $[PN : P]$ divides $[G : P]$, which is prime to $p$; so $P \cap N$ has the full $p$-power order in $|N|$.
@@ -345,7 +345,7 @@ using $n_p(G) = [G : N_G(P)]$ from the counting theorem.
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.sylow-of-normal-subgroup.proof-maximality-and-conjugacy of=grp.sylow.sylow-of-normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.sylow.sylow-of-normal-subgroup.proof-maximality-and-conjugacy of=grp.sylow.sylow-of-normal-subgroup check=attacked -->
 **Proof B of the theorem on normal subgroups (maximality, then conjugacy).**
 
 *Idea.* Do (b) first, by maximality alone: a Sylow subgroup of $N$ lies in a Sylow subgroup of $G$, and cannot be smaller than its intersection with $N$. Then every Sylow subgroup of $G$ is a conjugate of one that meets $N$ well, and conjugation by an element of $G$ is an automorphism of $N$.
@@ -366,7 +366,7 @@ Conjugation by $g$ restricts to an automorphism of $N$, as in Proof A of the Fra
 
 *Comparing the two proofs.* Proof A uses the orders of Sylow subgroups (formulation B) and the arithmetic of indices; it never uses conjugacy for (a), and it gives the extra fact $[N : P \cap N] = [PN : P]$. Proof B uses no orders at all: maximality and conjugacy suffice. Proof A carries over word for word to a Hall $\pi$-subgroup $K$ of $G$ (one whose order and index are coprime, with every prime of $|K|$ in a set $\pi$): $[N : K \cap N] = [KN : K]$ divides $[G : K]$, so $K \cap N$ is a Hall $\pi$-subgroup of $N$. Proof B does not, because a maximal $\pi$-subgroup need not be a Hall subgroup. Part (c) rests on the Frattini argument in both.
 
-<!-- unit: kind=proof id=grp.sylow.sylow-of-quotient.proof-orders-and-conjugacy of=grp.sylow.sylow-of-quotient check=none -->
+<!-- unit: kind=proof id=grp.sylow.sylow-of-quotient.proof-orders-and-conjugacy of=grp.sylow.sylow-of-quotient check=attacked -->
 **Proof of the theorem on quotients (orders for (a), conjugacy for the rest).**
 
 *Idea.* $PN/N$ is a copy of $P/(P \cap N)$, so a $p$-group, and its index in $G/N$ is $[G : PN]$, which divides $[G:P]$ and so is prime to $p$. Conjugation in $G/N$ is conjugation in $G$ followed by the projection.
@@ -391,7 +391,7 @@ $$n_p(G) = [G : N_G(P)] = [G : N_G(PN)] \, [N_G(PN) : N_G(P)] = n_p(G/N) \, [N_G
 
 Only one proof is given. Part (a) can also be reached by maximality: a $p$-subgroup of $G/N$ containing $PN/N$ has the form $R/N$, and a Sylow $p$-subgroup of $R$ containing $P$ is $P$ itself by maximality of $P$; then (a) of the theorem on normal subgroups, applied in $R$, and the orders finish. That route uses the theorem on normal subgroups and the same arithmetic, so it is not a different idea.
 
-<!-- unit: kind=proof id=grp.sylow.sylow-of-subgroup.proof-containment-and-maximality of=grp.sylow.sylow-of-subgroup check=none -->
+<!-- unit: kind=proof id=grp.sylow.sylow-of-subgroup.proof-containment-and-maximality of=grp.sylow.sylow-of-subgroup check=attacked -->
 **Proof of the theorem on arbitrary subgroups (containment, then maximality in $H$).**
 
 *Idea.* A Sylow subgroup $Q$ of $H$ lies in a Sylow subgroup $P$ of $G$; then $H \cap P$ is a $p$-subgroup of $H$ containing $Q$, so it is $Q$. A subgroup is recovered from the Sylow subgroup of $G$ chosen above it, so there are at least as many of the latter.
@@ -408,7 +408,7 @@ Only one proof is given. Part (a) can also be reached by maximality: a $p$-subgr
 
 Only one proof is given here. The lesson on existence reaches (b) differently, by counting orders ([[grp.sylow.sylow-descends-to-subgroup]]); that proof gives the subgroup of the full $p$-power order of $H$ directly, without maximality.
 
-<!-- unit: kind=proof id=grp.sylow.sylow-of-direct-product.proof-project-and-enlarge of=grp.sylow.sylow-of-direct-product check=none -->
+<!-- unit: kind=proof id=grp.sylow.sylow-of-direct-product.proof-project-and-enlarge of=grp.sylow.sylow-of-direct-product check=attacked -->
 **Proof of the theorem on direct products (project, then enlarge).**
 
 *Idea.* A Sylow subgroup $R$ of $G \times H$ sits inside the product of its two projections, which is a $p$-subgroup; by maximality $R$ is that product, and each projection must itself be maximal.
@@ -427,7 +427,7 @@ Write $\pi_1 \colon G \times H \to G$ and $\pi_2 \colon G \times H \to H$ for th
 
 A second argument uses orders only: $|R| = p^{a+b}$, while $|\pi_1(R)| \le p^a$ and $|\pi_2(R)| \le p^b$ by Lagrange's theorem, and $R \le \pi_1(R) \times \pi_2(R)$; so all three inequalities are equalities. It is the same idea, the projections, with the maximality replaced by a count, and it is not given separately.
 
-<!-- unit: kind=proof id=grp.sylow.normal-sylow-of-normal-subgroup.proof-characteristic of=grp.sylow.normal-sylow-of-normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.sylow.normal-sylow-of-normal-subgroup.proof-characteristic of=grp.sylow.normal-sylow-of-normal-subgroup check=attacked -->
 **Proof A of the theorem on a normal Sylow subgroup of a normal subgroup (it is characteristic).**
 
 *Idea.* $P$ is the only Sylow $p$-subgroup of $N$, so every automorphism of $N$ fixes it; conjugation by an element of $G$ is an automorphism of $N$.
@@ -438,7 +438,7 @@ A second argument uses orders only: $|R| = p^{a+b}$, while $|\pi_1(R)| \le p^a$ 
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.sylow.normal-sylow-of-normal-subgroup.proof-frattini of=grp.sylow.normal-sylow-of-normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.sylow.normal-sylow-of-normal-subgroup.proof-frattini of=grp.sylow.normal-sylow-of-normal-subgroup check=attacked -->
 **Proof B of the theorem on a normal Sylow subgroup of a normal subgroup (the Frattini argument).**
 
 *Idea.* The Frattini argument writes $G$ as $N$ times the normaliser of $P$; here $N$ itself normalises $P$.
@@ -451,7 +451,7 @@ A second argument uses orders only: $|R| = p^{a+b}$, while $|\pi_1(R)| \le p^a$ 
 
 *Comparing the two proofs.* Proof A shows more: $P$ is fixed by every automorphism of $N$, not only by those that come from conjugation in $G$. So $P$ is normal in every group containing $N$ as a normal subgroup, and characteristic in every group in which $N$ is characteristic. Proof B uses the conjugacy theorem in $N$, through the Frattini argument, where Proof A uses only that an automorphism maps a Sylow subgroup to a Sylow subgroup; Proof A needs the uniqueness from [[grp.sylow.normal-iff-unique]], which itself rests on maximality and normality. Both prove the same thing; Proof B is the shorter once the Frattini argument is in hand, and it shows the theorem as the extreme case of the Frattini argument, in which $N_G(P)$ already contains $N$.
 
-<!-- unit: kind=proof id=grp.sylow.generated-by-sylow.proof-orders of=grp.sylow.generated-by-sylow check=none -->
+<!-- unit: kind=proof id=grp.sylow.generated-by-sylow.proof-orders of=grp.sylow.generated-by-sylow check=attacked -->
 **Proof A that $G$ is generated by its Sylow subgroups (orders).**
 
 *Idea.* The subgroup generated by one Sylow subgroup for each prime has an order divisible by each prime power in $|G|$, so by $|G|$.
@@ -462,7 +462,7 @@ A second argument uses orders only: $|R| = p^{a+b}$, while $|\pi_1(R)| \le p^a$ 
 
 *Packaging.* Direct: a subgroup is shown to be everything by its order.
 
-<!-- unit: kind=proof id=grp.sylow.generated-by-sylow.proof-prime-power-parts of=grp.sylow.generated-by-sylow check=none -->
+<!-- unit: kind=proof id=grp.sylow.generated-by-sylow.proof-prime-power-parts of=grp.sylow.generated-by-sylow check=attacked -->
 **Proof B that $G$ is generated by its Sylow subgroups (split each element into prime-power parts).**
 
 *Idea.* Every element is a product of powers of itself whose orders are prime powers; each such power lies in some Sylow subgroup.
@@ -479,7 +479,7 @@ since powers of $g$ commute, and $g_j^{q_j^{e_j}} = g^{u_j t} = e$, so the order
 
 *Comparing the two proofs.* Proof A gives the stronger statement, that one Sylow subgroup for each prime suffices, and it uses that a Sylow subgroup has the full order. Proof B gives only that all Sylow subgroups together generate, but it uses only maximality (fact (a) of the first lesson) and shows more about elements: each element is a product of commuting elements of prime-power order, one for each prime, each a power of the element. Proof B is the idea behind the decomposition of a finite abelian group into its primary parts ([[grp.abelian.primary-decomposition]]); Proof A is the idea of comparing the order of a subgroup with the order of the group.
 
-<!-- unit: kind=proof id=grp.sylow.all-sylow-normal.proof-grow-the-product of=grp.sylow.all-sylow-normal check=none -->
+<!-- unit: kind=proof id=grp.sylow.all-sylow-normal.proof-grow-the-product of=grp.sylow.all-sylow-normal check=attacked -->
 **Proof of the theorem on groups whose Sylow subgroups are all normal (grow the product one prime at a time).**
 
 *Idea.* Normal subgroups of coprime orders meet only in $e$ and commute elementwise; multiplying them in one at a time builds a normal subgroup whose order is the product of their orders, which reaches $|G|$.
@@ -500,7 +500,7 @@ Only one proof is given. The surjectivity could also be taken from [[grp.sylow.g
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.sylow.eg-inheritance-in-s4 check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-inheritance-in-s4 check=attacked,script -->
 **Example (everything inherited, in $S_4$ with $N = A_4$ and with $N = V_4$).** Let $G = S_4$, of order $24 = 2^3 \cdot 3$, and let $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. Both $A_4$ and $V_4$ are normal in $S_4$: $A_4$ has index $2$, and $V_4$ consists of $e$ and all three products of two disjoint transpositions, a set that conjugation maps to itself because it preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). The Sylow $2$-subgroups of $S_4$ are three copies of $D_4$, called $D_a$, $D_b$, $D_c$ in [[grp.sylow.eg-sylow-subgroups-of-s4]], and each contains $V_4$; the Sylow $3$-subgroups are the four subgroups $\langle (a\,b\,c) \rangle$ generated by a $3$-cycle. So $n_2(S_4) = 3$ and $n_3(S_4) = 4$. Take $P_2 = D_a$ and $P_3 = \langle (1\,2\,3) \rangle$.
 
 | $N$ | $p$ | order of $P_p \cap N$ | order of $P_p N / N$ | $n_p(N)$ | $n_p(G/N)$ | $n_p(G)$ |
@@ -514,7 +514,7 @@ Only one proof is given. The surjectivity could also be taken from [[grp.sylow.g
 
 In every row $n_p(N)$ and $n_p(G/N)$ divide $n_p(G)$, as parts (c) of the two theorems say, and the product $n_p(N) \, n_p(G/N)$ divides $n_p(G)$ too (Exercise 19). The last row shows that the product can be strictly smaller: $1 \cdot 1 < 4$.
 
-<!-- unit: kind=example id=grp.sylow.eg-self-normalising-or-not check=script -->
+<!-- unit: kind=example id=grp.sylow.eg-self-normalising-or-not check=attacked,script -->
 **Example (self-normalising Sylow $2$-subgroups, and two that are not).** For $p = 2$ in four small groups:
 
 | $G$ | order of $S \in \operatorname{Syl}_2(G)$ | order of $N_G(S)$ | $n_2(G)$ | $[G : S]$ |
@@ -528,7 +528,7 @@ In $S_3$ and $S_4$, $n_2 = [G : S]$ and the Sylow $2$-subgroups are self-normali
 
 The chain in $A_5$ illustrates [[grp.sylow.normaliser-self-normalising]]: the normaliser of $S$ is the point stabiliser $A_4$, and the normaliser of that $A_4$ is $A_4$ again; its conjugates are the five point stabilisers.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-intersection-with-subgroup-is-sylow check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-intersection-with-subgroup-is-sylow check=attacked,script -->
 **False statement.** *If $P$ is a Sylow $p$-subgroup of $G$ and $H$ is any subgroup of $G$, then $P \cap H$ is a Sylow $p$-subgroup of $H$.*
 
 *Why it is tempting.* It is true for normal subgroups ([[grp.sylow.sylow-of-normal-subgroup]]), and for every subgroup it is true for a suitable conjugate of $P$ ([[grp.sylow.sylow-of-subgroup]] (b)).
@@ -537,16 +537,16 @@ The chain in $A_5$ illustrates [[grp.sylow.normaliser-self-normalising]]: the no
 
 *Where the argument fails.* Proof A of the theorem on normal subgroups shows $[H : P \cap H] = |PH|/|P|$ and then needs $|PH|/|P|$ to divide $[G : P]$. That uses that $PH$ is a subgroup, which needs normality (or at least $PH = HP$). Here $PH$ has $2 \cdot 2 / 1 = 4$ elements, and $4$ does not divide $6$: it is not a subgroup. Proof B fails at the step $g (P' \cap H) g^{-1} = gP'g^{-1} \cap H$, which needs $gHg^{-1} = H$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-sylow-count-divides check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-sylow-count-divides check=attacked,script -->
 **False statement.** *If $H$ is a subgroup of $G$, then $n_p(H)$ divides $n_p(G)$.*
 
 *Why it is tempting.* It holds for every normal subgroup and for every quotient ([[grp.sylow.sylow-of-normal-subgroup]] (c), [[grp.sylow.sylow-of-quotient]] (c)), and $n_p(H) \le n_p(G)$ holds for every subgroup ([[grp.sylow.sylow-of-subgroup]] (c)).
 
-*Witness.* $G = A_5$, $H$ the copy of $A_4$ fixing the point $5$, $p = 3$. The group $A_4$ has four Sylow $3$-subgroups, one for each point it moves, and $A_5$ has ten, one for each set of three points out of five, each made of $e$ and two $3$-cycles on those points. And $4 \nmid 10$. For $p = 2$ the subgroup $H = \langle (1\,2\,3), (1\,2)(4\,5) \rangle$ of $A_5$, of order $6$, has three Sylow $2$-subgroups, while $n_2(A_5) = 5$ ([[grp.sylow.eg-self-normalising-or-not]]); and $3 \nmid 5$. The script found no witness in the other thirteen groups it tests, all of order at most $36$; it does not show that $60$ is the least order of a witness.
+*Witness.* $G = A_5$, $H$ the copy of $A_4$ fixing the point $5$, $p = 3$. The group $A_4$ has four Sylow $3$-subgroups, one for each point it moves, and $A_5$ has ten, one for each set of three points out of five, each made of $e$ and two $3$-cycles on those points. And $4 \nmid 10$. For $p = 2$ the subgroup $H = \langle (1\,2\,3), (1\,2)(4\,5) \rangle$ of $A_5$, of order $6$, has three Sylow $2$-subgroups, while $n_2(A_5) = 5$ ([[grp.sylow.eg-self-normalising-or-not]]); and $3 \nmid 5$. The script found no witness in the other thirteen groups it tests, all of order at most $36$.
 
 *Where the argument fails.* The proof for a normal subgroup $N$ gets $n_p(N) = [G : N_G(Q)]$ from the Frattini argument, by letting all of $G$ act on $\operatorname{Syl}_p(N)$. When $H$ is not normal, conjugation by $G$ does not send $\operatorname{Syl}_p(H)$ to itself, and $n_p(H) = [H : N_H(Q)]$ is the index of a subgroup of $H$, not of $G$; there is no reason for it to divide $[G : N_G(P)]$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-frattini-for-any-p-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-frattini-for-any-p-subgroup check=attacked,script -->
 **False statement.** *If $N$ is normal in $G$ and $Q$ is any $p$-subgroup of $N$, then $G = N \, N_G(Q)$.*
 
 *Why it is tempting.* The Frattini argument never uses that $P$ has the full $p$-power order in $N$; it might seem that any $p$-subgroup would do.
@@ -555,7 +555,7 @@ The chain in $A_5$ illustrates [[grp.sylow.normaliser-self-normalising]]: the no
 
 *Where the argument fails.* The conjugates $gQg^{-1}$ are subgroups of $N$ of the same order as $Q$, but the step "there is $x \in N$ with $xQx^{-1} = gQg^{-1}$" needs the conjugates of $Q$ under $G$ to form one class under $N$. That is the conjugacy theorem in $N$, which holds for Sylow subgroups of $N$. Here $V_4$ is abelian, conjugation inside it fixes $Q$, and the three subgroups of order $2$ of $V_4$ are one class under $A_4$ and three classes under $V_4$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-frattini-without-normality check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-frattini-without-normality check=attacked,script -->
 **False statement.** *If $H$ is any subgroup of $G$ and $P$ is a Sylow $p$-subgroup of $H$, then $G = H \, N_G(P)$.*
 
 *Why it is tempting.* The Frattini argument says this for normal $H$, and the hypothesis on $P$ is kept.
@@ -564,7 +564,7 @@ The chain in $A_5$ illustrates [[grp.sylow.normaliser-self-normalising]]: the no
 
 *Where the argument fails.* At its first step: $gPg^{-1}$ need not lie in $H$ when $H$ is not normal, so it need not be a Sylow subgroup of $H$, and the conjugacy theorem in $H$ cannot be applied to it. Here $(1\,3) P (1\,3)^{-1} = \langle (2\,3) \rangle$ is not in $H$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-normal-in-normal-is-normal check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-normal-in-normal-is-normal check=attacked,script -->
 **False statement.** *If $K$ is normal in $N$ and $N$ is normal in $G$, then $K$ is normal in $G$.*
 
 *Why it is tempting.* [[grp.sylow.normal-sylow-of-normal-subgroup]] says exactly this when $K$ is a Sylow subgroup of $N$; it is natural to read it as a case of a general rule.
@@ -573,7 +573,7 @@ The chain in $A_5$ illustrates [[grp.sylow.normaliser-self-normalising]]: the no
 
 *Where the argument fails.* Proof A of the theorem needs $K$ to be fixed by every automorphism of $N$; here an automorphism of $N$ (conjugation by $r$) moves $K$ to $\langle (1\,3) \rangle$. $K$ is a $2$-subgroup of $N$ but not a Sylow $2$-subgroup: $N$ is itself a $2$-group, and its Sylow $2$-subgroup is $N$. Nothing makes $K$ the only subgroup of its kind in $N$.
 
-<!-- unit: kind=false-statement id=grp.sylow.false-one-half-of-inheritance-suffices check=script -->
+<!-- unit: kind=false-statement id=grp.sylow.false-one-half-of-inheritance-suffices check=attacked,script -->
 **False statement.** *Let $N$ be normal in $G$ and $P$ a $p$-subgroup of $G$. If $P \cap N$ is a Sylow $p$-subgroup of $N$, or if $PN/N$ is a Sylow $p$-subgroup of $G/N$, then $P$ is a Sylow $p$-subgroup of $G$.*
 
 *Why it is tempting.* The theorems on normal subgroups and quotients give both conditions for a Sylow subgroup, and the two together do give the converse (Exercise 18).
@@ -584,7 +584,7 @@ The chain in $A_5$ illustrates [[grp.sylow.normaliser-self-normalising]]: the no
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $D_6$ be the dihedral group of order $12$, generated by a rotation $r$ of order $6$ and a reflection $s$ with $s r s^{-1} = r^{-1}$, and let $Z = \lbrace e, r^3 \rbrace$. For $p = 2$ and for $p = 3$, give a Sylow $p$-subgroup $P$ of $D_6$, the orders of $P \cap Z$ and of $PZ/Z$, and the numbers $n_p(D_6)$, $n_p(Z)$ and $n_p(D_6/Z)$.
 
 <details>
@@ -606,7 +606,7 @@ As the theorems require, $n_p(Z)$ and $n_p(D_6/Z)$ divide $n_p(D_6)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false: if $N$ is a normal subgroup of $G$ and some Sylow $p$-subgroup $S$ of $G$ lies in $N$, then $G/N$ has no Sylow $p$-subgroup.
 
 <details>
@@ -622,7 +622,7 @@ Every finite group has a Sylow $p$-subgroup for every prime $p$. If $S \le N$ th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $H$ be the subgroup of $S_4$ of permutations fixing $4$. For each of the three Sylow $2$-subgroups $T$ of $S_4$, find $T \cap H$. Is each $T \cap H$ a Sylow $2$-subgroup of $H$? Compare $n_2(H)$ with $n_2(S_4)$.
 
 <details>
@@ -640,7 +640,7 @@ So here every Sylow $2$-subgroup of $S_4$ meets $H$ in a Sylow $2$-subgroup of $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.04 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.04 form=compute marking=rule level=2 check=attacked -->
 **Exercise 4.** Let $n \ge 3$ and let $D_n$ be the dihedral group of order $2n$. For which primes $p$ dividing $2n$ are the Sylow $p$-subgroups of $D_n$ self-normalising?
 
 <details>
@@ -658,7 +658,7 @@ So here every Sylow $2$-subgroup of $S_4$ meets $H$ in a Sylow $2$-subgroup of $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $G$ be a finite group, $H$ a normal subgroup of $G$, $p$ a prime, and $p^a$ the largest power of $p$ dividing $|H|$. Let $\mathcal{Y}$ be the set of all subgroups of $H$ of order $p^a$.
 
 (a) Show that for $g \in G$ and $K \in \mathcal{Y}$, the subgroup $gKg^{-1}$ lies in $\mathcal{Y}$, so that $G$ acts on $\mathcal{Y}$ by conjugation.
@@ -688,7 +688,7 @@ This is the Frattini argument, [[grp.sylow.frattini-argument]], with the Sylow s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $G$ be a finite group with a normal subgroup $N$ of order $35$. Show that every subgroup of $N$ is normal in $G$.
 
 <details>
@@ -706,7 +706,7 @@ This is the Frattini argument, [[grp.sylow.frattini-argument]], with the Sylow s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.07 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.07 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 7.** True or false: if $P$ is a Sylow $p$-subgroup of $G$ and $N_G(P)$ is normal in $G$, then $P$ is normal in $G$.
 
 <details>
@@ -722,7 +722,7 @@ Let $M = N_G(P)$. If $M$ is normal in $G$ then $N_G(M) = G$. By [[grp.sylow.norm
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.08 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.08 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 8.** True or false: if $N$ is a normal subgroup of $G$ and $p$ does not divide $|N|$, then $n_p(G/N) = n_p(G)$.
 
 <details>
@@ -740,7 +740,7 @@ What is true: $p \nmid |N|$ makes $P \cap N$ trivial and $PN/N \cong P$, so the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.09 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.09 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 9.** Find a finite group $G$, a subgroup $H$ of $G$ and a Sylow subgroup $P$ of $H$ such that $P$ is normal in $H$ but not normal in $G$.
 
 <details>
@@ -748,7 +748,7 @@ What is true: $p \nmid |N|$ makes $P \cap N$ trivial and $PN/N \cong P$, so the 
 
 **Answer.** $G = S_3$ and $H = P = \langle (1\,2) \rangle$, with $p = 2$. Another: $G = S_4$, $H$ the permutations fixing $4$, and $P = \langle (1\,2\,3) \rangle$ with $p = 3$.
 
-In the first, $P$ is the Sylow $2$-subgroup of the $2$-group $H = P$ and is normal in $H$; but $(1\,3)(1\,2)(1\,3)^{-1} = (3\,2)$, so $P$ is not normal in $S_3$. In the second, $P$ has index $2$ in $H$, so it is normal in $H$ ([[grp.cosets.index-two-normal]]), and it is the Sylow $3$-subgroup of $H$, of order $6$; but $(3\,4)(1\,2\,3)(3\,4)^{-1} = (1\,2\,4)$, so $P$ is not normal in $S_4$.
+In the first, $P$ is the Sylow $2$-subgroup of the $2$-group $H = P$ and is normal in $H$; but $(1\,3)(1\,2)(1\,3)^{-1} = (3\,2)$, so $P$ is not normal in $S_3$. In the second, $P$ has index $2$ in $H$, so it is normal in $H$ ([[grp.cosets.index-two-normal]]), and it is the Sylow $3$-subgroup of $H$ (which has order $6$); but $(3\,4)(1\,2\,3)(3\,4)^{-1} = (1\,2\,4)$, so $P$ is not normal in $S_4$.
 
 In both, $H$ is not normal in $G$; so [[grp.sylow.normal-sylow-of-normal-subgroup]] does not apply, and these show that its hypothesis that $N$ is normal cannot be dropped.
 
@@ -758,7 +758,7 @@ In both, $H$ is not normal in $G$; so [[grp.sylow.normal-sylow-of-normal-subgrou
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.10 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.10 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 10.** Find a subgroup of $S_3 \times S_3$ of order $2$ that is not of the form $A \times B$ with $A, B \le S_3$. Find a Sylow $2$-subgroup of $S_3 \times S_3$ containing it, and say how many Sylow $2$- and $3$-subgroups $S_3 \times S_3$ has.
 
 <details>
@@ -776,7 +776,7 @@ So the Sylow subgroups of a product are products, but smaller $p$-subgroups need
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.11 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.11 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 11.** The following argument claims to show that for every subgroup $H$ of $G$ and every $P \in \operatorname{Syl}_p(G)$, the intersection $P \cap H$ is a Sylow $p$-subgroup of $H$. Here $|G| = p^n m$ with $p \nmid m$. Exactly one step is wrong. Which, and why?
 
 > (1) $P \cap H$ is a subgroup of the $p$-group $P$, so it is a $p$-subgroup, and it lies in $H$.
@@ -798,7 +798,7 @@ Lagrange's theorem applies to subgroups, and $PH$ need not be a subgroup when ne
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.12 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.12 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 12.** Let $N$ be a normal subgroup of the finite group $G$ and $P$ a Sylow $p$-subgroup of $N$. The lines below, in the right order, prove that $G = N \, N_G(P)$. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Then $(x^{-1} g) P (x^{-1} g)^{-1} = x^{-1} (gPg^{-1}) x = P$, so $y = x^{-1} g$ lies in $N_G(P)$.
@@ -822,7 +822,7 @@ B introduces $g$. E is needed before G, because the conjugacy theorem in $N$ app
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.13 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.13 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 13.** Supply the missing sentence in this proof that $N_G(M) = M$, where $P$ is a Sylow $p$-subgroup of $G$ and $M = N_G(P)$.
 
 > Let $g \in N_G(M)$. Then $gPg^{-1} \le gMg^{-1} = M$, and $gPg^{-1}$ is a Sylow $p$-subgroup of $G$. $\underline{\qquad\qquad}$ Hence $gPg^{-1} = P$, so $g \in M$. As $M \le N_G(M)$ always, $N_G(M) = M$.
@@ -840,7 +840,7 @@ Reason: a Sylow $p$-subgroup of $G$ contained in $M$ has the full $p$-power orde
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $P$ be a Sylow $p$-subgroup of the finite group $G$ and let $H$ be a subgroup with $N_G(P) \le H \le G$. Prove that $[G : H] \equiv 1 \pmod p$.
 
 <details>
@@ -864,7 +864,7 @@ For example, in $A_5$ with $p = 2$, $N(P)$ is a copy of $A_4$ (see [[grp.sylow.e
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $N$ be a normal subgroup of the finite group $G$ and $P \in \operatorname{Syl}_p(G)$. Prove that the normaliser of $PN/N$ in $G/N$ is the image of $N_G(P)$:
 
 $$N_{G/N}(PN/N) = N_G(P) N / N ,$$
@@ -894,7 +894,7 @@ The step from the first index to the second is the correspondence, which preserv
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.16 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.16 form=prove marking=judged level=2 check=attacked -->
 **Exercise 16.** Let $G$ be finite and $P \in \operatorname{Syl}_p(G)$.
 
 (a) Show that if $N$ is a normal subgroup of $G$ with $N_G(P) \le N$, then $N = G$.
@@ -912,11 +912,11 @@ Part (a) says that the normaliser of a Sylow subgroup is never trapped in a prop
 
 **Techniques.** [[tech.frattini-argument]].
 
-**Where else.** The same step, with the Frattini subgroup (a subgroup of non-generators) in place of a proper normal subgroup, shows that $G = N_G(P)$ for a Sylow subgroup $P$ of the Frattini subgroup in [[grp.nilpotent.frattini-nilpotent]]; part (b) is the step of [[x.grp.sylow.normalisers-and-inheritance.20]] that compares normal subgroups of index prime to $p$.
+**Where else.** The same step, with the Frattini subgroup (a subgroup of non-generators) in place of a proper normal subgroup, shows that $G = N_G(P)$ for a Sylow subgroup $P$ of the Frattini subgroup in [[grp.nilpotent.frattini-nilpotent]]; part (b) starts from the same fact as part (c) of [[x.grp.sylow.normalisers-and-inheritance.20]]: a normal subgroup of index prime to $p$ contains every Sylow $p$-subgroup ([[grp.sylow.sylow-of-quotient]] (d)).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.17 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.17 form=compute marking=rule level=2 check=attacked -->
 **Exercise 17.** How many groups of order $45$ are there, up to isomorphism?
 
 <details>
@@ -932,7 +932,7 @@ Let $|G| = 45 = 3^2 \cdot 5$. By [[grp.sylow.counting]], $n_3$ divides $5$ and i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.18 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.18 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 18.** True or false: if $N$ is a normal subgroup of $G$ and $P$ is a $p$-subgroup of $G$ such that $P \cap N$ is a Sylow $p$-subgroup of $N$ and $PN/N$ is a Sylow $p$-subgroup of $G/N$, then $P$ is a Sylow $p$-subgroup of $G$.
 
 <details>
@@ -950,7 +950,7 @@ Conversely every Sylow $p$-subgroup of $G$ satisfies both conditions ([[grp.sylo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.19 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.19 form=explore marking=judged level=4 check=attacked -->
 **Exercise 19.** Let $N$ be a normal subgroup of the finite group $G$ and $p$ a prime. This exercise asks how $n_p(G)$, $n_p(N)$ and $n_p(G/N)$ are related.
 
 (a) Compute the three numbers for $G = S_4$ with $N = A_4$ and $N = V_4$, for $G = D_6$ with $N$ its centre (Exercise 1), and for $G = S_3$ with $N = A_3$, for each prime dividing $|G|$.
@@ -997,7 +997,7 @@ so $n_p(N) \, n_p(G/N)$ divides $n_p(G)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.20 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.sylow.normalisers-and-inheritance.20 form=explore marking=judged level=3 check=attacked -->
 **Exercise 20.** For a finite group $G$ and a prime $p$, let $O(G, p)$ be the subgroup generated by all the Sylow $p$-subgroups of $G$.
 
 (a) Find $O(G, p)$ for $S_3$, $A_4$, $S_4$ and $A_5$ with $p = 2$ and $p = 3$, and for $D_5$ with $p = 2$ and $p = 5$.
@@ -1019,7 +1019,7 @@ so $n_p(N) \, n_p(G/N)$ divides $n_p(G)$.
 | $A_5$ | $A_5$ | $O(A_5, 3) = A_5$ |
 | $D_5$ | $D_5$ | $O(D_5, 5) = C_5$, the rotations |
 
-Reasons: in $S_3$ and $S_4$ every transposition lies in a Sylow $2$-subgroup, and the transpositions generate the symmetric group ([[grp.permutations.generators-of-sn]]); in $D_5$ the Sylow $2$-subgroups are the five subgroups generated by one reflection each, and two different reflections already generate $D_5$, since their product is a rotation other than $e$, of order $5$. In $A_4$ the Sylow $2$-subgroup $V_4$ is normal, so it is the only one. In $A_4$, $S_4$ and $A_5$ the Sylow $3$-subgroups have order $3$, and together they consist of $e$ and all the $3$-cycles, which generate the alternating group ([[grp.permutations.an-generated-by-3-cycles]]); in $S_3$ the only Sylow $3$-subgroup is $A_3$. In $A_5$, $O(A_5, 2)$ is a non-trivial normal subgroup, so it is $A_5$ ([[grp.permutations.a5-simple]]).
+Reasons: in $S_3$ and $S_4$ every transposition lies in a Sylow $2$-subgroup, and the transpositions generate the symmetric group ([[grp.permutations.generators-of-sn]]); in $D_5$ the Sylow $2$-subgroups are the five subgroups generated by one reflection each, and two different reflections already generate $D_5$, since their product is a rotation other than $e$, of order $5$. In $A_4$ the Sylow $2$-subgroup $V_4$ is normal, so it is the only one. In $A_4$, $S_4$ and $A_5$ the Sylow $3$-subgroups have order $3$, and together they consist of $e$ and all the $3$-cycles, which generate the alternating group ([[grp.permutations.an-generated-by-3-cycles]]); in $S_3$ the only Sylow $3$-subgroup is $A_3$. In $A_5$, $O(A_5, 2)$ is not trivial, and it is normal, because conjugation by an element of $A_5$ permutes the Sylow $2$-subgroups and so maps the subgroup they generate to itself (part (c) below gives the details); so it is $A_5$ ([[grp.permutations.a5-simple]]).
 
 (b) In every case $O(G, p)$ is normal, its index is prime to $p$, and it lies in every normal subgroup whose index is prime to $p$. For instance, the normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V_4$, $A_4$ and $S_4$, of indices $24$, $6$, $2$ and $1$: the only one of odd index is $S_4 = O(S_4, 2)$, and those of index prime to $3$ are $A_4 = O(S_4, 3)$ and $S_4$. Conjecture: $O(G, p)$ is the smallest normal subgroup of $G$ whose index is prime to $p$; every normal subgroup of index prime to $p$ contains it.
 
@@ -1063,12 +1063,27 @@ Exercises 2, 7 and 11 use none of these techniques; each says so in its solution
 
 ## Check record
 
-**Attack.** This lesson has not been attacked. No second agent has re-derived its proofs or solutions, so no unit is marked `attacked`, and nothing here has been read by a mathematician.
+**Attack.** On 5 December 2026 one attacker, given only this file, read every unit: the front matter, the pair, the statements, the proofs, the examples, the six false statements, the twenty exercises, the techniques section, the Connections and this record. It re-derived every proof and every solution by hand and recomputed every concrete claim with its own code, which builds permutation groups, finds all their subgroups, and realises each quotient $G/N$ as the action of $G$ on the cosets of $N$. It tested the theorems of the lesson, and Exercises 7, 14, 15, 16, 18, 19 and 20, for every prime, every subgroup and every normal subgroup of 62 groups (among them the cyclic groups $C_1$ to $C_{12}$, the dihedral groups $D_3$ to $D_{15}$, $S_5$, $\mathrm{PSL}_2(\mathbb{F}_7)$, $\mathrm{GL}_2(\mathbb{F}_3)$ and seventeen direct products), with no failure; it checked Exercise 4 for $3 \le n \le 40$ and the theorem on direct products on seven products. It found every number in the pair, the two example tables and the tables of Exercises 19 and 20 correct, every witness of the six false statements correct, and the answers to Exercises 1 to 4, 8 to 10, 12, 13 and 17 correct. It raised 7 objections: 1 error, 0 gaps, 1 unclear, 5 nits. All 7 were verified; 6 were accepted and fixed, and 1 (objection 2) was accepted in part. None is open and no unit is disputed.
+
+**The objections, and what was done about each.**
+
+1. [[grp.sylow.sylow-of-normal-subgroup]], error. The note after the statement said that normality of $N$ is used in all three parts and cited two witnesses, which refute (a) and the divisibility in (c) only. Part (b) holds for every subgroup in place of $N$: it is word for word part (a) of [[grp.sylow.sylow-of-subgroup]], and Proof B proves it by maximality without using normality. Verified. The note now says that normality is needed for (a) and for the divisibility in (c), each with its witness, and that (b) holds for every subgroup, is part (a) of the theorem on arbitrary subgroups, and is proved in Proof B without normality. The script already asserted that statement on every subgroup of the family; the assertion is now labelled as such.
+2. [[grp.sylow.false-sylow-count-divides]], nit. The unit said that the script does not show that $60$ is the least order of a witness; the attacker gave an argument that it is (a witness needs $1 < n_p(H) < n_p(G)$ with $n_p(H) \nmid n_p(G)$, both $1$ modulo $p$ and both dividing the $p'$-part of $|G|$, which below $60$ leaves only $p = 2$ with orders $30$ and $42$) and checked the ten groups of those orders. The arithmetic reduction was verified. Accepted in part: proving that no group of order $30$ or $42$ is a witness would need a case argument on the groups of those orders that this lesson does not otherwise need, so the lesson now says nothing about minimality. The clause about the least order was removed; the sentence that the script found no witness among the other thirteen groups of its family, all of order at most $36$, stays.
+3. [[grp.sylow.frattini-argument.proof-transitive-normal-subgroup]], unclear. The comparison listed "a point stabiliser in a transitive action" as a further application of the lemma, naming the wrong object and only restating the lemma. Verified. The item is replaced by a concrete application: for the affine maps $x \mapsto ax + b$ of $\mathbb{Z}/q$ with $q$ prime and $a \ne 0$, the translations are transitive and the maps fixing $0$ are the multiplications, so every affine map is a translation times a multiplication. The script asserts this for $q = 5$ and $q = 7$.
+4. [[x.grp.sylow.normalisers-and-inheritance.20]], nit. Part (a) of the solution used that $O(A_5, 2)$ is normal, which the exercise proves only in part (c). Verified. Part (a) now gives the reason in one clause (conjugation permutes the Sylow $2$-subgroups and so maps the subgroup they generate to itself) and points to part (c) for the details.
+5. [[x.grp.sylow.normalisers-and-inheritance.09]], nit. "The Sylow $3$-subgroup of $H$, of order $6$" could be read as giving $P$ order $6$. It now reads "the Sylow $3$-subgroup of $H$ (which has order $6$)".
+6. [[x.grp.sylow.normalisers-and-inheritance.16]] and the front matter, nit. The "Where else" of Exercise 16 said that part (b) is a step of Exercise 20 that compares normal subgroups of index prime to $p$, but part (c) of Exercise 20 does not use $G = N \, N_G(P)$; and the `assumes` reason for [[grp.homs.correspondence]] named the solution of Exercise 20, which does not use the correspondence theorem. Verified. The "Where else" now says that part (b) starts from the same fact as part (c) of Exercise 20, that a normal subgroup of index prime to $p$ contains every Sylow $p$-subgroup ([[grp.sylow.sylow-of-quotient]] (d)). The `assumes` reason now names part (c) of the theorem on quotients, the example in $S_4$ (which does use the correspondence) and the solutions of Exercises 1 and 15.
+7. [[grp.sylow.normaliser-self-normalising.proof-frattini]], nit. Its comparison paragraph said that part (a) of Proof A needs only the lemma on the normaliser, but that part also uses [[grp.sylow.first-facts]] (b). Verified. The paragraph now names both, and says that both are proved before and without the conjugacy theorem.
+
+**Changed after the attack.** The text of seven units changed: [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.frattini-argument.proof-transitive-normal-subgroup]], [[grp.sylow.normaliser-self-normalising.proof-frattini]], [[grp.sylow.false-sylow-count-divides]], [[x.grp.sylow.normalisers-and-inheritance.09]], [[x.grp.sylow.normalisers-and-inheritance.16]] and [[x.grp.sylow.normalisers-and-inheritance.20]]; so did the front matter (the `assumes` reason for [[grp.homs.correspondence]], and `checks`) and this Check record. These changes have not yet been re-examined by an attacker. A second round, on the changed units and on the unit of the error, is to follow.
 
 **Script.** `checks/normalisers_and_inheritance.py` builds permutation groups as tuples with its own right-to-left product, finds Sylow subgroups as subgroups of the full $p$-power order among all subgroups, and realises a quotient $G/N$ as the permutations of the left cosets of $N$. It asserts:
 
-- every concrete claim of the pair [[grp.sylow.pair-frattini-in-s4-and-d6]], of the examples [[grp.sylow.eg-inheritance-in-s4]] and [[grp.sylow.eg-self-normalising-or-not]] (the two tables, the normaliser of the Sylow $2$-subgroup of $A_5$ and of its normaliser), and of the six false statements and their witnesses, including $n_3(A_4) = 4$, $n_3(A_5) = 10$, the subgroup of order $6$ of $A_5$ with three Sylow $2$-subgroups, and that no other group of the test family is a witness to [[grp.sylow.false-sylow-count-divides]];
-- the answers to Exercises 1, 2, 3, 8, 9 and 10; the answer to Exercise 4 for $3 \le n \le 16$; the table of Exercise 19 and its strict case; the table of Exercise 20, the normal subgroups of $S_4$ named in its part (b), and its conjecture for every prime and every group of the family; and the arithmetic of Exercise 17;
-- instances of every theorem of the lesson on a family of fourteen groups ($S_3$, $D_4$, $D_5$, $D_6$, $A_4$, $C_6$, $S_4$, $A_4 \times C_2$, $S_3 \times C_3$, $S_3 \times S_3$, the affine group of order $20$, $\mathrm{SL}_2(\mathbb{F}_3)$, $D_{10}$, $A_5$), for every prime dividing the order, every subgroup and every normal subgroup: the Frattini argument and its two counts for every Sylow subgroup of every normal subgroup, the normaliser theorem for every subgroup containing $N_G(S)$, the criterion for a self-normalising Sylow subgroup, parts (a) to (d) of the theorems on normal subgroups and quotients, the three parts of the theorem on subgroups, the theorem on a normal Sylow subgroup of a normal subgroup, generation by one Sylow subgroup for each prime, and the direct product for the groups in the family with all Sylow subgroups normal; the claims of Exercises 14, 15, 16 and 18 and the divisibility of Exercise 19 on the same family; and the theorem on direct products for four products.
+- every concrete claim of the pair [[grp.sylow.pair-frattini-in-s4-and-d6]], of the examples [[grp.sylow.eg-inheritance-in-s4]] and [[grp.sylow.eg-self-normalising-or-not]] (the two tables, the Sylow $2$-subgroups of $S_4$ as copies of $D_4$ containing $V_4$, the images in $S_4/V_4$, the normaliser of the Sylow $2$-subgroup of $A_5$ and of its normaliser), and of the six false statements and their witnesses, including $n_3(A_4) = 4$, $n_3(A_5) = 10$, the subgroup of order $6$ of $A_5$ with three Sylow $2$-subgroups, the conjugations named in the witnesses, the classes of the subgroups of order $2$ of $V_4$ under $A_4$ and under $V_4$, and that no other group of the test family is a witness to [[grp.sylow.false-sylow-count-divides]];
+- the affine example in the comparison after [[grp.sylow.frattini-argument.proof-transitive-normal-subgroup]], for $q = 5$ and $q = 7$;
+- the answers to Exercises 1, 2, 3, 8, 9 and 10, with every concrete claim of their solutions (in Exercise 3 the elements of each Sylow $2$-subgroup of $S_4$ by cycle type and the three intersections by name; in Exercise 9 both answers); the answer to Exercise 4 for $3 \le n \le 16$; the table of Exercise 19 and its strict case; the table of Exercise 20, the normal subgroups of $S_4$ named in its part (b), the normality of $O(A_5, 2)$, and its conjecture for every prime and every group of the family; and the arithmetic of Exercise 17;
+- instances of every theorem of the lesson on a family of fourteen groups ($S_3$, $D_4$, $D_5$, $D_6$, $A_4$, $C_6$, $S_4$, $A_4 \times C_2$, $S_3 \times C_3$, $S_3 \times S_3$, the affine group of order $20$, $\mathrm{SL}_2(\mathbb{F}_3)$, $D_{10}$, $A_5$), for every prime dividing the order, every subgroup and every normal subgroup: the Frattini argument and its two counts for every Sylow subgroup of every normal subgroup, the normaliser theorem for every subgroup containing $N_G(S)$, the criterion for a self-normalising Sylow subgroup, parts (a) to (d) of the theorems on normal subgroups and quotients, the three parts of the theorem on subgroups (which include part (b) of the theorem on normal subgroups for every subgroup), the theorem on a normal Sylow subgroup of a normal subgroup, generation by one Sylow subgroup for each prime, and the direct product for the groups in the family with all Sylow subgroups normal; the claims of Exercises 14, 15, 16 and 18 and the divisibility of Exercise 19 on the same family; and the theorem on direct products for four products.
 
-The theorems and proofs are marked `check=none`: the script checks instances of them, which does not earn the mark. Exercises 5, 6, 7, 11 to 16, 18, 19 and 20 are marked `none` because their content is a proof or a choice of proof step, although the script checks the concrete claims of 14, 15, 16, 18, 19 and 20, on the family where they are general; Exercise 4 is marked `none` because its answer is about every $n$ and the script checks $n \le 16$; Exercise 17 is marked `none` because its answer rests on the classification of abelian groups, which the script does not check. Nothing checks the prose of the proofs, the comparisons between proofs, the tags of techniques or the Connections. The script finishes in a few seconds.
+After the attack, the assertions on the pair, the example in $S_4$, four of the false statements and Exercises 3, 8 and 9 were extended so that every concrete claim of those units is asserted, not only their main numbers.
+
+Every unit is marked `attacked`. Units also marked `script` have every concrete claim asserted. The theorems and proofs are not marked `script`: the script checks instances of them, which does not earn the mark. Exercises 5, 6, 7, 11 to 16, 18, 19 and 20 are not marked `script` because their content is a proof or a choice of proof step, although the script checks the concrete claims of 14, 15, 16, 18, 19 and 20, on the family where they are general; Exercise 4 is not marked `script` because its answer is about every $n$ and the script checks $n \le 16$; Exercise 17 is not marked `script` because its answer rests on the classification of abelian groups, which the script does not check. Nothing checks the prose of the proofs, the comparisons between proofs, the tags of techniques or the Connections, beyond what the attacker read. Nothing here has been read by a mathematician. The script finishes in a few seconds.

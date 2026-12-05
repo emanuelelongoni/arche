@@ -274,6 +274,11 @@ assert len(D6) == 12 and len(C6) == 6 and len(P2) == 3
 assert sylow_in(D6, C6, 3) == [P2] and n_p(D6, 3) == 1
 assert normaliser(D6, P2) == D6 and conj(s, power(r, 2)) == power(r, 4)
 assert s[0] == 0 and s[3] == 3                                              # s fixes two opposite corners
+assert is_normal(S4, A4) and len(S4) // len(A4) == 2                       # pair: A_4 normal of index 2
+assert all(all(x == ident(4) or order(x) == 3 for x in T) for T in sylow(A4, 3))  # e and two 3-cycles
+assert frozenset(conj(cyc1([(3, 4)], 4), x) for x in P) == closure([cyc1([(1, 2, 4)], 4)], 4)
+assert conj(s, r) == inv(r) and is_normal(D6, C6) and len(D6) // len(C6) == 2  # pair: s r s^-1 = r^-1
+assert [K for K in subgroups(C6) if len(K) == 3] == [P2] and len(D6) // len(normaliser(D6, P2)) == 1
 done("grp.sylow.pair-frattini-in-s4-and-d6")
 
 # --- general statements, tried on the family (instances only) -------------------------
@@ -295,6 +300,7 @@ for name, G in FAMILY.items():
         assert (M == S) == (len(sylG) == len(G) // len(S)), name
         assert all((normaliser(G, T) == T) == (M == S) for T in sylG), name
         # grp.sylow.sylow-of-subgroup: H cap P' for P' containing Q; n_p(H) <= n_p(G)
+        # (this is also grp.sylow.sylow-of-normal-subgroup (b) with any subgroup in place of N)
         for H in subs:
             sylH = sylow_in(G, H, p)
             assert len(sylH) <= len(sylG), name
@@ -370,7 +376,18 @@ for G, H in [(S3, S3), (A4, cyclic(2)), (S3, cyclic(3)), (S3, A4)]:
         assert n_p(GH, p) == n_p(G, p) * n_p(H, p)
 done("grp.sylow.sylow-of-direct-product (instances only)")
 
+# --- grp.sylow.frattini-argument.proof-transitive-normal-subgroup: the affine example ---
+for q in (5, 7):
+    Aff = affine(q)
+    trans = closure([tuple((x + 1) % q for x in range(q))], q)
+    mults = frozenset(tuple((a * x) % q for x in range(q)) for a in range(1, q))
+    assert len(Aff) == q * (q - 1) and {g[0] for g in trans} == set(range(q))     # translations transitive
+    assert frozenset(g for g in Aff if g[0] == 0) == mults                        # the stabiliser of 0
+    assert product_set(trans, mults) == Aff
+done("grp.sylow.frattini-argument.proof-transitive-normal-subgroup (the affine example, q = 5, 7)")
+
 # --- grp.sylow.eg-inheritance-in-s4 -----------------------------------------------------
+Q4, im4 = quotient(S4, V4)
 table = {}
 for N, label in [(A4, "A4"), (V4, "V4")]:
     Q, image = quotient(S4, N)
@@ -382,6 +399,13 @@ assert table == {("A4", 2): (4, 2, 1, 1, 3), ("A4", 3): (3, 1, 4, 1, 4),
                  ("V4", 2): (4, 2, 1, 3, 3), ("V4", 3): (1, 3, 1, 1, 4)}
 assert sylow_in(S4, A4, 2) == [V4]
 assert all(T & A4 == V4 for T in sylow(S4, 2))
+for T in sylow(S4, 2):                     # each Sylow 2-subgroup is a copy of D_4 containing V_4
+    assert len(T) == 8 and V4 <= T and any(mul(a, b) != mul(b, a) for a in T for b in T)
+    assert sum(1 for x in T if order(x) == 2) == 5 and sum(1 for x in T if order(x) == 4) == 2
+assert set(sylow(S4, 3)) == {closure([g], 4) for g in S4 if order(g) == 3} and n_p(S4, 3) == 4
+assert len(Q4) == 6 and all(len(frozenset(im4(x) for x in T)) == 3 and is_normal(Q4, frozenset(im4(x) for x in T))
+                            for T in sylow(S4, 3))
+assert len({frozenset(im4(x) for x in T) for T in sylow(S4, 2)}) == 3
 done("grp.sylow.eg-inheritance-in-s4")
 
 # --- grp.sylow.eg-self-normalising-or-not ------------------------------------------------
@@ -401,6 +425,7 @@ P12, H13 = closure([cyc1([(1, 2)], 3)], 3), closure([cyc1([(1, 3)], 3)], 3)
 assert P12 in sylow(S3, 2) and H13 in sylow(S3, 2) and len(P12 & H13) == 1
 assert len(product_set(P12, H13)) == 4 and 6 % 4 != 0
 assert any(len(H13 & frozenset(conj(g, x) for x in P12)) == 2 for g in S3)
+assert frozenset(conj(cyc1([(2, 3)], 3), x) for x in P12) == H13
 done("grp.sylow.false-intersection-with-subgroup-is-sylow")
 
 A4in5_sylow3 = sylow_in(A5, A4in5, 3)
@@ -419,10 +444,18 @@ Q12 = closure([cyc1([(1, 2), (3, 4)], 4)], 4)
 assert Q12 <= V4 and is_normal(A4, V4) and normaliser(A4, Q12) == V4
 assert product_set(V4, normaliser(A4, Q12)) == V4 != A4
 assert conj(cyc1([(1, 2, 3)], 4), cyc1([(1, 2), (3, 4)], 4)) == cyc1([(2, 3), (1, 4)], 4)
+orders2 = [K for K in subgroups(V4) if len(K) == 2]
+assert len(orders2) == 3 and Q12 in orders2
+assert len({frozenset(conj(g, x) for x in Q12) for g in A4}) == 3          # one class under A_4
+assert all({frozenset(conj(g, x) for x in K) for g in V4} == {K} for K in orders2)  # three under V_4
+assert all(mul(a, b) == mul(b, a) for a in V4 for b in V4) and len(A4) // len(V4) == 3
 done("grp.sylow.false-frattini-for-any-p-subgroup")
 
 assert normaliser(S3, P12) == P12 and product_set(P12, normaliser(S3, P12)) == P12 != S3
 assert not is_normal(S3, P12)
+assert conj(cyc1([(1, 3)], 3), cyc1([(1, 2)], 3)) == cyc1([(3, 2)], 3)
+assert frozenset(conj(cyc1([(1, 3)], 3), x) for x in P12) == closure([cyc1([(2, 3)], 3)], 3)
+assert not frozenset(conj(cyc1([(1, 3)], 3), x) for x in P12) <= P12
 done("grp.sylow.false-frattini-without-normality")
 
 r4, s4 = cyc1([(1, 2, 3, 4)], 4), cyc1([(2, 4)], 4)
@@ -432,6 +465,8 @@ K4 = frozenset({ident(4), s4})
 assert len(D4) == 8 and N4 <= D4 and len(D4) // len(N4) == 2 and is_normal(D4, N4)
 assert is_normal(N4, K4) and not is_normal(D4, K4) and conj(r4, s4) == cyc1([(1, 3)], 4)
 assert sylow_in(D4, N4, 2) == [N4] and K4 not in sylow_in(D4, N4, 2)
+assert all(mul(a, b) == mul(b, a) for a in N4 for b in N4)                 # N is abelian
+assert frozenset(conj(r4, x) for x in K4) == closure([cyc1([(1, 3)], 4)], 4)
 done("grp.sylow.false-normal-in-normal-is-normal")
 
 A3 = alt(3)
@@ -439,7 +474,6 @@ QS3, imS3 = quotient(S3, A3)
 triv3 = frozenset({ident(3)})
 assert sylow_in(S3, A3, 2) == [triv3] and triv3 not in sylow(S3, 2)
 assert len(frozenset(imS3(x) for x in triv3)) == 1 and len(sylow(QS3, 2)[0]) == 2
-Q4, im4 = quotient(S4, V4)
 T12 = closure([cyc1([(1, 2)], 4)], 4)
 assert frozenset(im4(x) for x in T12) in sylow(Q4, 2) and (T12 & V4) not in sylow_in(S4, V4, 2)
 assert T12 not in sylow(S4, 2)
@@ -476,6 +510,15 @@ assert D4a in sylow(S4, 2) and D4a & S3in4 == closure([cyc1([(1, 3)], 4)], 4)
 for T in sylow(S4, 2):
     trans = [g for g in T if sum(1 for i in range(4) if g[i] != i) == 2]
     assert len(trans) == 2 and len(T & S3in4) == 2 and (T & S3in4) - {ident(4)} <= set(trans)
+assert len(S3in4) == 6 and set(sylow_in(S4, S3in4, 2)) == {closure([cyc1([t], 4)], 4) for t in [(1, 2), (1, 3), (2, 3)]}
+for T in sylow(S4, 2):                      # e, two 4-cycles, three double transpositions, two transpositions
+    moved = sorted(sum(1 for i in range(4) if g[i] != i) for g in T)
+    assert sum(1 for g in T if order(g) == 4) == 2 and sum(1 for g in T if order(g) == 2 and
+                                                           sum(1 for i in range(4) if g[i] != i) == 4) == 3
+    assert moved.count(2) == 2 and moved.count(0) == 1
+for t, u in [((1, 3), (2, 4)), ((1, 4), (2, 3)), ((1, 2), (3, 4))]:   # D_a, D_b, D_c by their transpositions
+    T = [X for X in sylow(S4, 2) if cyc1([t], 4) in X][0]
+    assert cyc1([u], 4) in T and T & S3in4 == closure([cyc1([t if 4 not in t else u], 4)], 4)
 done("x.grp.sylow.normalisers-and-inheritance.03")
 
 # 04: in D_n the Sylow 2-subgroups are self-normalising; the odd ones are normal
@@ -490,12 +533,17 @@ done("x.grp.sylow.normalisers-and-inheritance.04 (n = 3 to 16)")
 
 # 08: S_3 and A_3, p = 2
 assert len(A3) == 3 and n_p(S3, 2) == 3 and n_p(QS3, 2) == 1
+assert all(frozenset(imS3(x) for x in T) == QS3 for T in sylow(S3, 2)) and len(QS3) == 2
 done("x.grp.sylow.normalisers-and-inheritance.08")
 
 # 09: Sym{1,2,3} in S_4 and its subgroup of order 3
 assert is_normal(S3in4, P) and not is_normal(S4, S3in4) and not is_normal(S4, P)
 assert conj(cyc1([(3, 4)], 4), cyc1([(1, 2, 3)], 4)) == cyc1([(1, 2, 4)], 4)
 assert sylow_in(S4, S3in4, 3) == [P]
+assert P12 in sylow(P12, 2) and is_normal(P12, P12) and not is_normal(S3, P12)      # first answer
+assert conj(cyc1([(1, 3)], 3), cyc1([(1, 2)], 3)) == cyc1([(3, 2)], 3)
+assert len(S3in4) == 6 and len(S3in4) // len(P) == 2 and P in sylow(S3in4, 3)       # second answer
+assert not is_normal(S3, P12) and not is_normal(S4, S3in4)                         # H not normal in G
 done("x.grp.sylow.normalisers-and-inheritance.09")
 
 # 10: a diagonal subgroup of order 2 in S_3 x S_3
@@ -554,4 +602,5 @@ for name, G in FAMILY.items():
         assert is_normal(G, K0) and (len(G) // len(K0)) % p != 0, name
         smallest = [K for K in subgroups(G) if is_normal(G, K) and (len(G) // len(K)) % p != 0]
         assert all(K0 <= K for K in smallest), name
+assert is_normal(A5, generated_by_sylows(A5, 2)) and len(generated_by_sylows(A5, 2)) > 1
 done("x.grp.sylow.normalisers-and-inheritance.20")

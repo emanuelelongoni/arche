@@ -25,7 +25,7 @@ No blueprint for this cluster (`lessons/blueprint/grp.sylow.yaml`) was present w
 | 01-sylow-subgroups | 19 | 16 (two rounds) | 0 | 0 |
 | 02-existence | 20 | 7 (round 1; round 2 pending) | 0 | 0 |
 | 03-conjugacy-and-counting | 19 | 17 (two rounds) | 0 | 0 |
-| 04-normalisers-and-inheritance | 20 | 0 (not yet attacked) | 0 | 0 |
+| 04-normalisers-and-inheritance | 20 | 7 (round 1; round 2 pending) | 0 | 0 |
 | 06-order-pq | 17 | 11 (two rounds) | 0 | 0 |
 | 07-forcing-a-normal-sylow | 16 | 18 (two rounds) | 0 | 0 |
 

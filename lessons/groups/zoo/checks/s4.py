@@ -369,6 +369,20 @@ for x in (1, 2, 3, 4):
 assert all(not any(cycle_type(h) == (2, 2) for h in H) for H in six)
 assert all(sum(order(h) == 3 for h in H) == 2 for H in six)
 done("grp.zoo.s4-subgroups-of-order-6")
+# the end of both proofs: G_x holds a transposition moving y for each y != x, and tau G_x tau^-1 = G_tau(x)
+for x in (1, 2, 3, 4):
+    for y in (1, 2, 3, 4):
+        if y != x:
+            assert any(cycle_type(h) == (2, 1, 1) and h[y - 1] != y for h in stab_point(x))
+assert all(conj_sub(t, stab_point(x)) == stab_point(t[x - 1]) for t in S4 for x in (1, 2, 3, 4))
+# the comparison after the two proofs: G_x meets A_4 in <c> for a 3-cycle c fixing x,
+# and every permutation normalising <c> fixes x (so N(<c>) = G_x), for every 3-cycle c
+for c in (p for p in S4 if order(p) == 3):
+    x = next(i for i in (1, 2, 3, 4) if c[i - 1] == i)
+    C3 = closure([c])
+    assert stab_point(x) & A4 == C3
+    assert frozenset(g for g in S4 if conj_sub(g, C3) == C3) == stab_point(x)
+done("grp.zoo.s4-subgroups-of-order-6.proof-orbit-sizes-divide-six")
 
 
 def fixes_a_point(H, n):
@@ -521,6 +535,10 @@ assert set(by_order) == {1, 2, 3, 4, 6, 8, 12, 24}
 assert [p for p in S4 if centraliser(p) == frozenset(S4)] == [E]
 assert all(not is_normal(H) for H in eights)
 assert not any(len(H) == 6 and H <= A4 for H in subgroups)
+# each subgroup of order 6 is some G_x and contains the three transpositions fixing x, which are odd
+for x in (1, 2, 3, 4):
+    tx = {h for h in stab_point(x) if cycle_type(h) == (2, 1, 1)}
+    assert len(tx) == 3 and all(sign(t) == -1 for t in tx)
 done("grp.zoo.false-subgroups-of-every-order-means-nilpotent")
 
 # --- exercises ----------------------------------------------------------------------

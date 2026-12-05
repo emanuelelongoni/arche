@@ -24,6 +24,14 @@ assumes:
     reason: "Proof B of the correspondence for surjections uses that the inverse of an isomorphism is a homomorphism, so that it carries subgroups to subgroups."
   - id: grp.cosets.quotient-group
     reason: "The product (aN)(bN) = abN, the identity N, the inverse a^{-1}N and the fact that the order of G/N is [G:N] are used in every proof and in the index clauses."
+  - id: grp.cosets.coset-equality
+    reason: "Part 4 of the correspondence, in both proofs, rewrites kH = k'H as k^{-1}k' in H, and likewise in K/N."
+  - id: grp.cosets.quotient-inherits
+    reason: "The worked example of induction uses that a quotient of an abelian group is abelian."
+  - id: grp.homs.composite-of-homomorphisms
+    reason: "Proof B of the third isomorphism theorem composes the two projections."
+  - id: grp.homs.restriction-of-projection
+    reason: "HN/N is the image of H in G/N, and HN is a subgroup containing N: used in the first false statement and in Exercise 14."
   - id: grp.cosets.normality-is-relative
     reason: "If N is normal in G and N <= H, then N is normal in H; this makes H/N a group, and the relative form of the third isomorphism theorem is reduced to the absolute form inside L."
   - id: grp.cosets.lagrange
@@ -417,7 +425,7 @@ the third theorem looks like cancelling $N$ from a fraction, and [[grp.homs.eg-q
 
 *Why it is tempting.* Part 5 of the correspondence theorem turns normality in the quotient into normality upstairs, and with $H = G$ it does give $K \trianglelefteq G$.
 
-*Witness.* Take $N$ trivial, so that $K/N$ and $H/N$ are $K$ and $H$ again. In $S_3$, let $K = H = \langle (1\,2) \rangle$: then $K \trianglelefteq H$, but $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin K$. No smaller group will do, since in an abelian group every subgroup is normal. A less degenerate witness: in $S_4$, $K = \langle (1\,2\,3) \rangle$ is normal in the copy $H$ of $S_3$ that fixes $4$, being of index $2$ there, but $(3\,4)(1\,2\,3)(3\,4)^{-1} = (1\,2\,4) \notin K$.
+*Witness.* Take $N$ trivial, so that $K/N$ and $H/N$ are $K$ and $H$ again. In $S_3$, let $K = H = \langle (1\,2) \rangle$: then $K \trianglelefteq H$, but $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin K$. No smaller group will do: a witness needs a subgroup that is not normal, so a non-abelian group, and every group of order less than $6$ is abelian. A less degenerate witness: in $S_4$, $K = \langle (1\,2\,3) \rangle$ is normal in the copy $H$ of $S_3$ that fixes $4$, being of index $2$ there, but $(3\,4)(1\,2\,3)(3\,4)^{-1} = (1\,2\,4) \notin K$.
 
 *Where the argument fails.* Part 5 is a statement inside $H$: applied to the group $H$ and its normal subgroup $N$, it returns $K \trianglelefteq H$ and nothing about elements of $G$ outside $H$. Normality is relative to the ambient group, and it is not transitive ([[grp.cosets.false-normality-transitive]]).
 
@@ -843,7 +851,7 @@ Strong induction on $n$. If $n = 0$, the chain $G_0 = \lbrace e \rbrace = G$ wor
 
 *A witness.* Let $G$ be the group of all sequences $(a_1, a_2, a_3, \dots)$ of integers with only finitely many non-zero terms, under termwise addition. It is abelian, so every subgroup is normal. Let $N = \lbrace 0 \rbrace$ and let $M$ be the subgroup of sequences that are zero from the second term on; $N$ is a proper subgroup of $M$. The map $\sigma : G \to G$, $\sigma(a_1, a_2, a_3, \dots) = (a_2, a_3, a_4, \dots)$, which deletes the first term, is a homomorphism, it is surjective (any sequence $(b_1, b_2, \dots)$ is the image of $(0, b_1, b_2, \dots)$), and its kernel is $M$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G/M \cong G = G/N$.
 
-**Techniques.** [[tech.test-against-infinite-groups]].
+**Techniques.** [[tech.test-against-infinite-groups]], [[tech.identify-a-quotient-by-a-surjection]] (the shift is a surjection with kernel $M$).
 
 **Where else.** A group isomorphic to a proper quotient of itself is called non-Hopfian; the shift is the same phenomenon as an injective endomorphism that is not onto ([[grp.homs.false-injective-endo-onto]]), read for quotients. Among the standard groups, a Prüfer group divided by its subgroup of order $p$ is again isomorphic to itself ([[grp.zoo.q-and-q-mod-z]]).
 
@@ -896,7 +904,7 @@ The total is $\tau(k) + \sigma(k)$, and by part 1 of the correspondence theorem 
 
 **[[tech.identify-a-quotient-by-a-surjection]]: build a surjection and compute its kernel.** Used in both proofs of [[grp.homs.third-isomorphism]], once from $G/N$ and once from $G$, and in Exercise 18, where the shift identifies $G/M$ with $G$. Where else: [[grp.homs.second-isomorphism]]; [[grp.homs.inner-automorphisms]].
 
-**[[tech.induct-on-the-order]]: strong induction on $|G|$ through a smaller subgroup or quotient.** Used in the worked example of induction and in Exercise 17. Exercise 16 shows an induction of this shape breaking at the step that needs a normal subgroup. Where else: [[grp.abelian.converse-of-lagrange]]; [[grp.actions.cauchy]] in its elementary proof for abelian groups; [[grp.sylow.existence]].
+**[[tech.induct-on-the-order]]: strong induction on $|G|$ through a smaller subgroup or quotient.** Used in the worked example of induction and in Exercise 17. Exercise 16 shows an induction of this shape breaking at the step that needs a normal subgroup. Where else: [[grp.abelian.converse-of-lagrange]]; [[grp.actions.cauchy-abelian]]; [[grp.sylow.existence]].
 
 **[[tech.transport-structure-along-an-isomorphism]]: carry a statement across an isomorphism.** Used in Proof B of [[grp.homs.correspondence-for-surjections]], which carries the quotient case across the isomorphism $G/\ker f \cong Q$. Where else: [[grp.homs.isomorphism-invariants]]; [[grp.homs.d3-is-s3]].
 

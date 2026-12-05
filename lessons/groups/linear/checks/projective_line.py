@@ -59,7 +59,8 @@ class Field:
 
 
 F = {2: Field(2), 3: Field(3), 5: Field(5), 7: Field(7), 13: Field(13),
-     4: Field(2, 2, [1, 1]), 8: Field(2, 3, [1, 1, 0]), 9: Field(3, 2, [1, 0])}
+     4: Field(2, 2, [1, 1]), 8: Field(2, 3, [1, 1, 0]), 9: Field(3, 2, [1, 0]),
+     49: Field(7, 2, [1, 0])}  # F_49 = F_7[x]/(x^2 + 1), used only for Exercises 16 and 17
 W, W2 = 2, 3  # w and w^2 in F_4
 assert F[4].mul[W][W] == W2 and F[4].add[W][1] == W2 and F[4].mul[W2][W2] == W
 assert F[9].mul[3][3] == F[9].neg[1]  # i^2 = -1 in F_9
@@ -344,6 +345,11 @@ for g in PGL[3]:
     key = (len(fixed(g)), cycle_type(g))
     table[key] = table.get(key, 0) + 1
 assert table == {(4, (1, 1, 1, 1)): 1, (2, (2, 1, 1)): 6, (1, (3, 1)): 8, (0, (2, 2)): 3, (0, (4,)): 6}
+two = [frozenset(fixed(g)) for g in PGL[3] if len(fixed(g)) == 2]
+assert len(set(two)) == 6                                  # one for each of the six pairs of points
+one = [fixed(g)[0] for g in PGL[3] if len(fixed(g)) == 1]
+assert sorted(one) == sorted([0, 1, 2, 3] * 2)             # two for each point
+assert {g for g in PGL[3] if fixed(g) == [3]} == {by_name(3, (1, 1, 0, 1)), by_name(3, (1, 2, 0, 1))}  # z -> z +- 1
 INF = 3
 assert by_name(3, (0, 2, 1, 0)) == (INF, 2, 1, 0)        # z -> 2/z = (0 inf)(1 2)
 g = by_name(3, (1, 1, 2, 1))                             # z -> (z + 1)/(2z + 1)
@@ -368,6 +374,8 @@ for m, D, cyc, fx, o in rows:
             assert g[c[i]] == c[(i + 1) % len(c)]
     assert all(len(c) == o for c in nontriv)
 assert f.squares() == {1, 4}
+assert all((z * z + z - 1 - (z - 2) ** 2) % 5 == 0 for z in range(5)) and (1 + 4) % 5 == 0
+assert [z for z in range(5) if (z * z + 1) % 5 == 0] == [2, 3]
 done("grp.linear.eg-cycle-types-on-p1-f5")
 
 # --- grp.linear.eg-six-values-of-the-cross-ratio ------------------------------------
@@ -465,6 +473,9 @@ f, INF = F[4], 4
 sq = tuple(f.mul[x][x] for x in range(4)) + (INF,)
 assert sorted(sq) == list(range(5)) and fixed(sq) == [0, 1, INF] and sq[W] == W2 and sq[W2] == W
 assert sq not in PGL[4]
+assert tuple(F[2].mul[x][x] for x in range(2)) + (2,) == (0, 1, 2) == tuple(range(3)) and (0, 1, 2) in PGL[2]
+transpositions = [t for t in permutations(range(5)) if len(fixed(t)) == 3]
+assert len(transpositions) == 10 and not any(t in PGL[4] for t in transpositions)
 assert set(solve(zz ** 3 - zz, zz)) == {-1, 0, 1}
 done("grp.linear.eg-squaring-is-not-mobius")
 
@@ -477,6 +488,10 @@ assert cands == [by_name(3, (2, 0, 0, 1))] and det(F[3], (2, 0, 0, 1)) == 2 and 
 assert cands[0] not in H3
 for q in (3, 5, 7, 9):
     assert 2 * len(SLimg[q]) == len(triples(q))
+for q in (2, 4, 8):  # for even q the statement holds: PSL_2 = PGL_2, sharply 3-transitive
+    INF = q
+    assert SLimg[q] == set(PGL[q]) and {(h[INF], h[0], h[1]) for h in SLimg[q]} == set(triples(q))
+    assert len(SLimg[q]) == len(triples(q))
 done("grp.linear.false-psl2-three-transitive")
 
 assert len(PGL[4]) == 60 and len([t for t in product(range(5), repeat=4) if len(set(t)) == 4]) == 120
@@ -514,17 +529,21 @@ f, INF = F[5], 5
 g = mob(f, (1, 2, 1, 0))
 assert g == (INF, 3, 2, 0, 4, 1) and fixed(g) == [2, 4] and order(g) == 4
 assert cycle_type(g) == (4, 1, 1) and [g[INF], g[1], g[3], g[0]] == [1, 3, 0, INF]
+assert [z for z in range(5) if (z * z - z - 2) % 5 == 0] == [2, 4] and (1 + 8) % 5 == 4 and 4 in f.squares()
+assert [f.inv[x] for x in range(1, 5)] == [1, 3, 2, 4]
 f, INF = F[7], 7
 g = mob(f, (0, 1, 6, 1))
 assert g == (1, INF, 6, 3, 2, 5, 4, 0) and fixed(g) == [3, 5] and order(g) == 3
 assert cycle_type(g) == (3, 3, 1, 1)
 assert [g[0], g[1], g[INF]] == [1, INF, 0] and [g[2], g[6], g[4]] == [6, 4, 2]
+assert [z for z in range(7) if (z * z - z + 1) % 7 == 0] == [3, 5]
 done("x.grp.linear.projective-line.01")
 
 f, INF = F[7], 7
 g = mob(f, (0, 5, 1, 5))
 assert (g[0], g[1], g[2]) == (1, 2, INF)
 assert [h for h in PGL[7] if (h[0], h[1], h[2]) == (1, 2, INF)] == [g]
+assert mob(f, (0, 1, 3, 1)) == g and all(mob(f, tuple(f.mul[k][x] for x in (0, 5, 1, 5))) == g for k in range(1, 7))
 assert mob(f, (2, 5, 1, 0)) == tuple(cr(f, 0, 1, 2, z) for z in range(8))   # n_1 = 2(z - 1)/z
 assert mob(f, (1, 5, 1, 6)) == tuple(cr(f, 1, 2, INF, z) for z in range(8))  # n_2 = (z - 2)/(z - 1)
 assert compose(inverse(mob(f, (1, 5, 1, 6))), mob(f, (2, 5, 1, 0))) == g
@@ -535,6 +554,8 @@ done("x.grp.linear.projective-line.02")
 f5, f7 = F[5], F[7]
 assert 2 not in f5.squares() and f7.mul[3][3] == 2
 assert det(f7, (3, 0, 0, 5)) == 1 and mob(f7, (3, 0, 0, 5)) == mob(f7, (2, 0, 0, 1))
+assert sorted(m for m in PGL[7][mob(f7, (2, 0, 0, 1))] if det(f7, m) == 1) == [(3, 0, 0, 5), (4, 0, 0, 2)]
+assert [nu for nu in range(1, 7) if f7.mul[nu][nu] == 4] == [2, 5]
 assert not any((h[0], h[1], h[5]) == (0, 2, 5) for h in SLimg[5])
 for q, expect in [(4, [60]), (5, [60, 60]), (7, [168, 168])]:
     INF = q
@@ -565,6 +586,15 @@ assert {compose(p, t) for p in powers for t in (tuple(range(8)), s)} == set(sets
 assert setstab and {g for g in setstab if g[0] == INF} == {mob(f, (0, a, 1, 0)) for a in range(1, 7)}
 pairs = {frozenset({g[0], g[INF]}) for g in G}
 assert len(pairs) == 28 and 336 // 28 == 12
+assert order(mob(f, (5, 0, 0, 1))) == 6 and [a for a in range(1, 7) if order(mob(f, (a, 0, 0, 1))) == 6] == [3, 5]
+for q in PGL:  # Where else: the normaliser of the group in (b) is the stabiliser of {0, inf} for q >= 3
+    INF = q
+    D = {g for g in PGL[q] if g[0] == 0 and g[INF] == INF}
+    N = {g for g in PGL[q] if {compose(compose(g, d), inverse(g)) for d in D} == D}
+    if q >= 3:
+        assert N == {g for g in PGL[q] if {g[0], g[INF]} == {0, INF}} and len(N) == 2 * (q - 1)
+    else:
+        assert len(D) == 1 and len(N) == 6
 done("x.grp.linear.projective-line.06")
 
 f7, INF = F[7], 7
@@ -579,6 +609,10 @@ assert {frozenset(c) for c in cycles(g)} == {frozenset({5, 0, 1}), frozenset({2,
 assert g[2] == 4 and g[4] == 3 and g[3] == 2 and g[5] == 0 and g[1] == 5
 assert not any(order(h) == 3 and fixed(h) for h in PGL[5])
 assert 3 not in f5.squares() and (-3) % 5 == 2 and 2 not in f5.squares()
+assert fixed(mob(f7, (0, 3, 1, 0))) == [] and 3 not in f7.squares()       # z -> 3/z in (a)
+B = Matrix([[0, -1], [1, 1]])                                               # z -> -1/(z + 1) in (b)
+assert B ** 3 == -eye(2) and B != -eye(2) and B.trace() ** 2 - 4 * B.det() == -3
+assert all(not s.is_real for s in solve(zz ** 2 + zz + 1, zz))
 done("x.grp.linear.projective-line.07")
 
 f, INF = F[7], 7
@@ -589,10 +623,42 @@ for g in PGL[7]:
 assert tab == {(1, (1,) * 8): 1, (2, (2, 2, 2, 1, 1)): 28, (2, (2, 2, 2, 2)): 21, (3, (3, 3, 1, 1)): 56,
                (4, (4, 4)): 42, (6, (6, 1, 1)): 56, (7, (7, 1)): 48, (8, (8,)): 84}
 assert sum(tab.values()) == 336 and 336 - 1 - 140 - 48 == 147 and 147 // 7 == 21
+# the fixed-point-free elements, through the stabilisers in PGL_2(F_7) of points of F_49 \ F_7
+f49 = F[49]
+assert all((x * x + 1) % 7 for x in range(7))  # x^2 + 1 is irreducible over F_7, so F_49 is a field
+assert f49.mul[7][7] == f49.neg[1]
+lift = {}  # permutation of P^1(F_7) -> permutation of P^1(F_49)
+for g, ms in PGL[7].items():
+    lift[g] = mob(f49, ms[0])
+    assert all(mob(f49, m) == lift[g] for m in ms)
+
+
+def frob7(x):
+    y = 1
+    for _ in range(7):
+        y = f49.mul[y][x]
+    return y
+
+
+assert [x for x in range(49) if frob7(x) == x] == list(range(7))
+free = {g for g in PGL[7] if not fixed(g)}
+assert len(free) == 147
+groups = {}
+for zpt in range(7, 49):
+    S = frozenset(g for g in PGL[7] if lift[g][zpt] == zpt)
+    assert len(S) == 8 and sorted(order(g) for g in S) == [1, 2, 4, 4, 8, 8, 8, 8]
+    assert all(lift[g][frob7(zpt)] == frob7(zpt) for g in S) and frob7(zpt) != zpt
+    assert S == frozenset(g for g in PGL[7] if lift[g][frob7(zpt)] == frob7(zpt))
+    assert all(not fixed(g) for g in S if g != tuple(range(8)))
+    groups[S] = zpt
+assert len(groups) == 21
+gl = list(groups)
+assert all(len(gl[i] & gl[j]) == 1 for i in range(21) for j in range(i))
+assert set().union(*gl) - {tuple(range(8))} == free
 for q in PGL:  # part (c), instances: cycles other than fixed points have length the order
     for g in PGL[q]:
         assert all(len(c) in (1, order(g)) for c in cycles(g))
-done("x.grp.linear.projective-line.16 (table for q = 7; part (c) as instances for q <= 9)")
+done("x.grp.linear.projective-line.16 (table and the 21 cyclic groups of order 8 for q = 7; part (c) as instances for q <= 9)")
 
 f, INF = F[5], 5
 H = set(PGL[5])
@@ -643,7 +709,22 @@ for q, special in [(4, {2: [W, W2]}), (5, {3: [2, 3, 4]}), (7, {3: [2, 4, 6], 2:
     assert {k: sorted(v) for k, v in special.items()} == small, (q, small)
 f = F[7]
 assert cr(f, 0, 1, 2, 3) == 6 and six(6) == frozenset({6, 2, 4})  # cr(0, 1, 2, 3) = -1 in F_7
-print("ok x.grp.linear.projective-line.11 (instances: F_4, F_5, F_7, F_9, F_13; part (a) for F_7)")
+for q in (4, 5, 7, 8, 9):  # part (c): the set-stabiliser of {inf, 0, 1, lam} has order 24 / (number of values)
+    f, INF = F[q], q
+
+    def six(l):
+        om = f.sub(1, l)
+        return frozenset({l, f.inv[l], om, f.inv[om], f.div(f.sub(l, 1), l), f.div(l, f.sub(l, 1))})
+
+    for lam_ in range(2, q):
+        pts = {INF, 0, 1, lam_}
+        st = [g for g in PGL[q] if {g[x] for x in pts} == pts]
+        assert len(st) * len(six(lam_)) == 24
+        if f.p not in (2, 3) and lam_ in (f.neg[1], 2, f.inv[2]):
+            assert len(st) == 8
+f = F[7]
+assert cr(f, 0, 1, 2, 3) == 6
+print("ok x.grp.linear.projective-line.11 (instances: F_4, F_5, F_7, F_9, F_13; part (a) for F_7; part (c) for q = 4, 5, 7, 8, 9)")
 
 for q in PGL:
     odd_pgl = any(sign(g) == -1 for g in PGL[q])
@@ -654,7 +735,7 @@ for q in PGL:
         assert odd_pgl == (q == 2) and set(PGL[q]) == SLimg[q]
 print("ok x.grp.linear.projective-line.15 (instances q = 2, 3, 4, 5, 7, 8, 9)")
 
-for q, Q in [(2, 4), (3, 9)]:
+for q, Q in [(2, 4), (3, 9), (7, 49)]:
     fQ = F[Q]
     mats = [m for m in product(range(q), repeat=4) if det(F[q], m) != 0]
     perms = {mob(fQ, m) for m in mats}
@@ -667,4 +748,4 @@ for q, Q in [(2, 4), (3, 9)]:
     for g in PGL[q]:
         if not fixed(g):
             assert (q + 1) % order(g) == 0
-print("ok x.grp.linear.projective-line.17 (instances q = 2, 3)")
+print("ok x.grp.linear.projective-line.17 (instances q = 2, 3, 7)")

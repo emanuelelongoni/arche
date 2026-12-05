@@ -229,18 +229,31 @@ C, D = cyclic_product(8, 2, 2), cyclic_product(4, 4, 2)
 assert len(A) == len(B) == 16 and len(C) == len(D) == 32
 assert max(A.order(g) for g in A.elems) == max(B.order(g) for g in B.elems) == 4
 table = {
-    "A": (A, [1, 4, 16, 16]),
-    "B": (B, [1, 8, 16, 16]),
-    "C": (C, [1, 8, 16, 32]),
-    "D": (D, [1, 8, 32, 32]),
+    "A": (A, [1, 4, 16, 16, 16]),
+    "B": (B, [1, 8, 16, 16, 16]),
+    "C": (C, [1, 8, 16, 32, 32]),
+    "D": (D, [1, 8, 32, 32, 32]),
 }
+# In a cyclic factor of order 8, 4 or 2: 2 solutions of x^2 = e; of x^4 = e: 4, 4 and 2.
+assert [len(cyclic_product(m).killed(2)) for m in (8, 4, 2)] == [2, 2, 2]
+assert [len(cyclic_product(m).killed(4)) for m in (8, 4, 2)] == [4, 4, 2]
 for name, (G, counts) in table.items():
-    assert [len(G.killed(2 ** k)) for k in range(4)] == counts, name
+    assert [len(G.killed(2 ** k)) for k in range(5)] == counts, name
+    # The count has reached |G| within the table, so it stays there for every later k.
+    assert counts[-1] == len(G) and all(len(G.killed(2 ** k)) == len(G) for k in range(5, 8))
 # The ratios read the number of factors of order at least 2^k.
-assert [r(A, 2, k) for k in (1, 2, 3)] == [2, 2, 0]
-assert [r(B, 2, k) for k in (1, 2, 3)] == [3, 1, 0]
-assert [r(C, 2, k) for k in (1, 2, 3)] == [3, 1, 1]
-assert [r(D, 2, k) for k in (1, 2, 3)] == [3, 2, 0]
+assert [r(A, 2, k) for k in (1, 2, 3, 4)] == [2, 2, 0, 0]
+assert [r(B, 2, k) for k in (1, 2, 3, 4)] == [3, 1, 0, 0]
+assert [r(C, 2, k) for k in (1, 2, 3, 4)] == [3, 1, 1, 0]
+assert [r(D, 2, k) for k in (1, 2, 3, 4)] == [3, 2, 0, 0]
+# The list has c_k - c_(k+1) entries equal to 2^k.
+for G, orders in [(A, [4, 4]), (B, [4, 2, 2]), (C, [8, 2, 2]), (D, [4, 4, 2])]:
+    c = [r(G, 2, k) for k in range(1, 6)] + [0]
+    assert sorted(o for k in range(1, 6) for o in [2 ** k] * (c[k - 1] - c[k])) == sorted(orders)
+# A table cut off at k = 3 hides C_16 x C_2 x C_2 behind C_8 x C_2 x C_2; k = 4 separates them.
+C16 = cyclic_product(16, 2, 2)
+assert [len(C16.killed(2 ** k)) for k in range(4)] == [1, 8, 16, 32] == [len(C.killed(2 ** k)) for k in range(4)]
+assert len(C16.killed(16)) == 64 and len(C.killed(16)) == 32
 done("grp.abelian.pair-counting-solutions")
 
 # --- grp.abelian.size-of-killed-subgroup ---------------------------------------------
@@ -257,6 +270,21 @@ for ns in [(4, 4), (4, 2, 2), (8, 2, 2), (6, 10), (12, 18), (9, 3, 5), (8, 4, 2)
 done("grp.abelian.size-of-killed-subgroup")
 
 # --- grp.abelian.type-of-p-group-unique, grp.abelian.finite-structure ----------------
+# grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers, instances of its step:
+# |P^p[p^(j-1)]| = |P[p^j]| / |P[p]|.
+for ns in [(4, 2), (8, 4, 2), (9, 3), (27, 9, 3), (16, 4, 4)]:
+    G = cyclic_product(*ns)
+    p = primes_of(len(G))[0]
+    Pp = G.sub(G.powers(p))
+    for j in range(1, 6):
+        assert len(Pp.killed(p ** (j - 1))) * len(G.killed(p)) == len(G.killed(p ** j)), (ns, j)
+# grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers (third route), instances:
+# r_{p,k}(X) = log_p |X^(p^(k-1)) and X[p]|, for groups with several primes.
+for ns in [(12, 18), (8, 6, 3), (9, 3, 4), (6, 10)]:
+    G = cyclic_product(*ns)
+    for p in primes_of(len(G)):
+        for k in range(1, 5):
+            assert ilog(len(G.powers(p ** (k - 1)) & G.killed(p)), p) == r(G, p, k), (ns, p, k)
 # Every decomposition of each group has the same list of orders, and the formula reads it off.
 small = [(2, 2), (4, 2), (4, 4), (2, 2, 2), (8, 2), (4, 2, 2), (9, 3), (3, 3), (6, 2), (12, 2), (8, 4)]
 decomp_counts = {}
@@ -289,6 +317,13 @@ assert c4 == {G.cyclic(x), G.cyclic(G.mul(x, y))}
 assert all((2, 0) in c for c in c4)
 # The subgroups G[2^k] and G^(2^k) are the same whichever decomposition is used: they are defined from G.
 # What every decomposition of C_4 x C_2 shares: the factor of order 4 meets G[2] in <x^2> = G^2.
+# The subgroups of order 2 not inside <x> or <xy> are <y> and <x^2 y>; the four pairs are decompositions.
+c2_out = {G.cyclic(g) for g in G.elems if G.order(g) == 2 and not any(g in c for c in c4)}
+assert c2_out == {G.cyclic(y), G.cyclic((2, 1))}
+pairs = {frozenset([a, b]) for a in c4 for b in c2_out}
+assert len(pairs) == 4 and set(decompositions(G)) == pairs
+assert all(len(a & b) == 1 and len(G.join(a, b)) == 8 for a in c4 for b in c2_out)
+assert G.killed(2) == frozenset([(0, 0), (2, 0), (0, 1), (2, 1)])
 for d in decompositions(G):
     big = next(c for c in d if len(c) == 4)
     assert big & G.killed(2) == G.powers(2) == frozenset([(0, 0), (2, 0)])
@@ -406,6 +441,9 @@ assert not any(type_by_search(G.sub(h)) == [4, 4] for h in G.subgroups() if len(
 assert not any(type_by_search(G.quotient(h)) == [4, 4] for h in G.subgroups() if len(h) == 2)
 sq = G.powers(2)
 assert len(sq) == 4 and len(sq & G.killed(2)) == 2
+assert sq == G.cyclic((2, 0, 0)) and sq & G.killed(2) == G.cyclic((4, 0, 0))
+assert max(G.order(g) for g in G.elems) == 8 and max(cyclic_product(4, 4).order(g) for g in cyclic_product(4, 4).elems) == 4
+assert type_by_search(G) == [8, 2, 2] and type_by_search(cyclic_product(4, 4)) == [4, 4]
 assert len(G.powers(4)) == 2
 H = cyclic_product(4, 4)
 assert len(H.powers(2) & H.killed(2)) == 4 and len(H.powers(2)) == 4 and len(H.powers(4)) == 1
@@ -413,6 +451,9 @@ done("grp.abelian.eg-no-c4-x-c4-in-c8-x-c2-x-c2")
 
 # --- grp.abelian.false-same-order-and-exponent-isomorphic ----------------------------
 assert len(cyclic_product(4, 4).killed(2)) == 4 and len(cyclic_product(4, 2, 2).killed(2)) == 8
+for ns in [(4, 4), (4, 2, 2)]:
+    G = cyclic_product(*ns)
+    assert len(G) == 16 and max(G.order(g) for g in G.elems) == 4
 
 
 def partitions(n, largest=None):
@@ -477,6 +518,8 @@ def qmul(a, b):
 q8c2 = Group([(q, t) for q in q_names for t in range(2)],
              lambda u, v: (qmul(u[0], v[0]), (u[1] + v[1]) % 2), ("1", 0))
 assert len(q8c2) == 16 and not q8c2.is_abelian()
+assert qmul("i", "j") == "k" and qmul("j", "i") == "-k"
+assert q8c2.mul(("i", 0), ("j", 0)) != q8c2.mul(("j", 0), ("i", 0))
 assert q8c2.order_stats() == c4c4.order_stats()
 done("grp.abelian.false-order-statistics-determine-nonabelian")
 
@@ -613,6 +656,8 @@ done("x.grp.abelian.finite-structure.06")
 G = cyclic_product(4, 2)
 assert G.cyclic((1, 0)) != G.cyclic((1, 1))
 assert len(G.cyclic((1, 0))) == len(G.cyclic((1, 1))) == 4
+ds = set(decompositions(G))
+assert frozenset([G.cyclic((1, 0)), G.cyclic((0, 1))]) in ds and frozenset([G.cyclic((1, 1)), G.cyclic((0, 1))]) in ds
 done("x.grp.abelian.finite-structure.07")
 
 # --- x.grp.abelian.finite-structure.09 ---------------------------------------------
@@ -635,6 +680,10 @@ for ns in [(4, 2), (8, 4, 2), (6, 10), (9, 3, 4), (12, 18)]:
     for n in range(1, 13):
         K, Q = G.sub(G.killed(n)), G.quotient(G.powers(n))
         assert type_by_search(K) == type_by_search(Q), (ns, n)
+# C_4 with n = 2: C_4[2] = C_4^2 is the subgroup of order 2, and it has no complement.
+c4g = cyclic_product(4)
+assert c4g.killed(2) == c4g.powers(2) == frozenset([(0,), (2,)])
+assert not any(len(h) == 2 and len(h & c4g.killed(2)) == 1 for h in c4g.subgroups())
 # S_3: the elements with g^2 = e are e and the three transpositions, 4 of them, and 4 does not divide 6.
 from itertools import permutations
 s3 = Group(list(permutations(range(3))), lambda a, b: tuple(a[b[i]] for i in range(3)), (0, 1, 2))
@@ -659,7 +708,13 @@ for ns in [(2, 2), (4, 2), (2, 2, 2), (4, 4), (3, 3), (9, 3), (6, 2), (12, 6), (
         assert n_order == n_index == (p ** rk - 1) // (p - 1), (ns, p)
         assert len(G) // len(G.powers(p)) == len(G.killed(p))
         if ns == (9, 3, 3):
-            assert n_order == n_index == 13
+            assert n_order == n_index == 13 and rk == 3
+# For C_9 x C_3 x C_3 and a prime p other than 3, no subgroup has order p or index p.
+G = cyclic_product(9, 3, 3)
+subs = G.subgroups()
+assert len(G) == 81
+for p in (2, 5, 7, 11, 13):
+    assert not any(len(h) == p or len(h) * p == len(G) for h in subs)
 done("x.grp.abelian.finite-structure.12")
 
 # --- x.grp.abelian.finite-structure.13 ---------------------------------------------
@@ -706,6 +761,54 @@ for p, a, b in [(2, 2, 1), (2, 3, 1), (3, 2, 1), (2, 2, 2), (3, 1, 1), (2, 3, 2)
     X = G.cyclic((1, 0))
     comps = [h for h in G.subgroups() if len(h) == p ** b and len(h & X) == 1]
     assert len(comps) == p ** b
+# Decompositions of C_p^n into n subgroups of order p: |GL_n(F_p)| / (n! (p-1)^n), with
+# |GL_n(F_p)| found here as the number of ordered bases, by search.
+from math import factorial
+
+
+def ordered_bases(p, n):
+    vecs = list(product(range(p), repeat=n))
+
+    def span(vs):
+        out = {tuple([0] * n)}
+        for v in vs:
+            out = {tuple((a + c * b) % p for a, b in zip(w, v)) for w in out for c in range(p)}
+        return out
+
+    count = 0
+
+    def extend(chosen):
+        nonlocal count
+        if len(chosen) == n:
+            count += 1
+            return
+        sp = span(chosen)
+        for v in vecs:
+            if v not in sp:
+                extend(chosen + [v])
+
+    extend([])
+    return count
+
+
+assert ordered_bases(2, 3) == 7 * 6 * 4 == 168 and factorial(3) == 6
+for p, n, n_dec in [(2, 2, 3), (2, 3, 28), (3, 2, 6), (5, 2, 15), (3, 3, 234)]:
+    gl = 1
+    for i in range(n):
+        gl *= p ** n - p ** i
+    assert ordered_bases(p, n) == gl
+    assert gl % (factorial(n) * (p - 1) ** n) == 0 and gl // (factorial(n) * (p - 1) ** n) == n_dec
+    assert len(decompositions(cyclic_product(*([p] * n)))) == n_dec, (p, n)
+assert ordered_bases(3, 2) == 48 and ordered_bases(3, 3) == 11232
+# Choices of Y: every complement of X = <(1, 0)> is cyclic of order p^b.
+for p, a, b in [(2, 2, 1), (2, 3, 2), (3, 2, 1), (2, 2, 2), (3, 1, 1)]:
+    G = cyclic_product(p ** a, p ** b)
+    X = G.cyclic((1, 0))
+    for h in G.subgroups():
+        if len(h) == p ** b and len(h & X) == 1:
+            assert any(G.cyclic(g) == h for g in h)
+    # G is not cyclic: its exponent is p^a < p^(a+b).
+    assert max(G.order(g) for g in G.elems) == p ** a < len(G)
 # The cyclic case: C_12 x C_5 (every A_p cyclic) has one decomposition.
 assert len(decompositions(cyclic_product(4, 3, 5))) == 1
 done("x.grp.abelian.finite-structure.15")

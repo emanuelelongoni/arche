@@ -216,6 +216,7 @@ for a, x, u, v in permutations(range(1, n + 1), 4):
 for a, x, u in permutations(range(1, n + 1), 3):
     assert mul(n, tr(n, x, u), tr(n, a, x)) == mul(n, tr(n, a, u), tr(n, u, x))   # case (iii)
     assert mul(n, tr(n, a, u), tr(n, a, x)) == mul(n, tr(n, a, x), tr(n, x, u))   # case (iv)
+    assert mul(n, tr(n, a, x), tr(n, a, x)) == ident(n)                           # case (i)
     assert mul(n, tr(n, x, u), tr(n, a, x)) == cyc(n, (a, u, x))
     assert mul(n, tr(n, a, u), tr(n, a, x)) == cyc(n, (a, x, u))
 done(U)
@@ -343,6 +344,49 @@ for n in (2, 3):
     assert any(all(f[p] == sgn(p) for p in G) for f in homs)
 instances(U, "exactly two homomorphisms S_n -> {1,-1} for n = 2, 3 by brute force")
 
+U = "grp.permutations.sign-on-a-finite-set"
+# X is a set of five labels that are not numbers; every numbering beta of X gives the same sign
+Xs = ["p", "q", "r", "s", "t"]
+N = len(Xs)
+
+
+def transport(beta, pi):
+    """beta pi beta^-1, as a permutation of {1, ..., N}; beta and pi are dicts."""
+    binv = {v: k for k, v in beta.items()}
+    return (0,) + tuple(beta[pi[binv[i]]] for i in range(1, N + 1))
+
+
+def cycles_on(pi):
+    seen, c = set(), 0
+    for x in pi:
+        if x not in seen:
+            c += 1
+            y = x
+            while y not in seen:
+                seen.add(y)
+                y = pi[y]
+    return c
+
+
+numberings = [dict(zip(Xs, img)) for img in permutations(range(1, N + 1))]
+perms_X = [dict(zip(Xs, img)) for img in permutations(Xs)]
+sign_X = {}
+for pi in perms_X:
+    values = {sgn(transport(b, pi)) for b in numberings}
+    assert len(values) == 1                                       # part 2: independent of beta
+    v = values.pop()
+    assert v == (-1) ** (N - cycles_on(pi))                       # part 4
+    sign_X[tuple(sorted(pi.items()))] = v
+for x_, y_ in combinations(Xs, 2):                                # part 3: transpositions of X are odd
+    t = {z: z for z in Xs}
+    t[x_], t[y_] = y_, x_
+    assert sign_X[tuple(sorted(t.items()))] == -1
+for pi in perms_X[::7]:                                           # part 3: multiplicative
+    for rho in perms_X[::5]:
+        prod_ = {z: pi[rho[z]] for z in Xs}
+        assert sign_X[tuple(sorted(prod_.items()))] == sign_X[tuple(sorted(pi.items()))] * sign_X[tuple(sorted(rho.items()))]
+instances(U, "a set of 5 labels: all 120 numberings give one sign, equal to (-1)^(N-c); transpositions odd; multiplicative")
+
 # ---------------------------------------------------------------- examples
 U = "grp.permutations.eg-sign-s3-by-inversions"
 table = {(1, 2, 3): (0, ident(3)), (2, 1, 3): (1, tr(3, 1, 2)), (1, 3, 2): (1, tr(3, 2, 3)),
@@ -352,6 +396,8 @@ for row, (k, p) in table.items():
 assert sorted(inv(p) for p in perms(3)) == [0, 1, 1, 2, 2, 3]
 assert [sgn(p) for p in (ident(3), cyc(3, (1, 2, 3)), cyc(3, (1, 3, 2)))] == [1, 1, 1]
 assert {sgn(tr(3, a, b)) for a, b in combinations(range(1, 4), 2)} == {-1}
+assert mul(3, adj(3, 1), adj(3, 2), adj(3, 1)) == tr(3, 1, 3)
+assert all(mul(3, *w) != tr(3, 1, 3) for L in (0, 1, 2) for w in product([adj(3, 1), adj(3, 2)], repeat=L))
 done(U)
 
 U = "grp.permutations.eg-sign-by-cycle-type"
@@ -413,6 +459,8 @@ instances(U, "P_s P_t = P_(st) and det P_s = sgn s on S_4")
 U = "grp.permutations.false-even-order-means-odd"
 w_ = cyc(4, (1, 2), (3, 4))
 assert order(w_) == 2 and sgn(w_) == 1
+assert order(cyc(4, (1, 2, 3, 4))) == 4 and sgn(cyc(4, (1, 2, 3, 4))) == -1
+assert all((order(p) % 2 == 0) == (sgn(p) == -1) for p in perms(3))
 done(U)
 
 U = "grp.permutations.false-even-length-cycle-is-even"
@@ -438,12 +486,27 @@ for n in range(1, 6):
 sq6 = squares(6)
 wit = cyc(6, (1, 2, 3, 4), (5, 6))
 assert sgn(wit) == 1 and wit not in sq6
+for a, b, c_, d_ in permutations(range(1, 5)):
+    g4 = cyc(4, (a, c_, b, d_))
+    assert compose(g4, g4) == cyc(4, (a, b), (c_, d_))
+g3 = cyc(3, (1, 2, 3))
+assert compose(inverse(g3), inverse(g3)) == g3
+g5 = cyc(5, (1, 2, 3, 4, 5))
+g5c = mul(5, g5, g5, g5)
+assert compose(g5c, g5c) == g5
 assert {ctype(p) for p in perms(6) if sgn(p) == 1 and p not in sq6} == {(4, 2)}
 done(U)
 
 U = "grp.permutations.false-parity-for-any-generating-set"
 assert mul(3, cyc(3, (1, 3, 2)), cyc(3, (1, 3, 2))) == cyc(3, (1, 2, 3))
 assert order(cyc(3, (1, 2, 3))) == 3
+assert mul(3, cyc(3, (1, 2, 3)), cyc(3, (1, 3, 2))) == ident(3)
+assert mul(3, cyc(3, (1, 2, 3)), cyc(3, (1, 2, 3)), cyc(3, (1, 2, 3))) == ident(3)
+# the subgroup {e, (1 2 3), (1 3 2)} of S_3 is closed under products, so its two 3-cycles generate it
+C3 = {ident(3), cyc(3, (1, 2, 3)), cyc(3, (1, 3, 2))}
+assert all(compose(p, q) in C3 for p in C3 for q in C3)
+# with the single generator (1 2 3): (1 2 3) = (1 2 3)^4 and e = (1 2 3)^3
+assert mul(3, *[cyc(3, (1, 2, 3))] * 4) == cyc(3, (1, 2, 3))
 done(U)
 
 U = "grp.permutations.false-every-hom-from-sn-factors-through-the-sign"
@@ -484,6 +547,10 @@ for n in range(1, 7):
         if sgn(compose(p, compose(p, p))) == -1:
             assert sgn(p) == -1                                 # (d)
 assert sgn(compose(tr(3, 1, 2), tr(3, 2, 3))) == 1              # (c) witness
+assert compose(tr(2, 1, 2), tr(2, 1, 2)) == ident(2) and sgn(tr(2, 1, 2)) == -1   # (c) fails in S_2 too
+for n in range(2, 7):                                           # (c) fails for every n >= 2 checked
+    assert any(sgn(p) == -1 for p in perms(n))
+    assert all(sgn(compose(p, q_)) == 1 for p in perms(n) if sgn(p) == -1 for q_ in perms(n) if sgn(q_) == -1)
 assert mul(3, tr(3, 1, 2), tr(3, 2, 3)) == cyc(3, (1, 2, 3))
 for p in perms(4):                                              # (e)
     for g in perms(4):
@@ -501,6 +568,9 @@ done(U)
 U = "x.grp.permutations.sign.06"
 e3c = [cyc(3, (1, 2, 3)), cyc(3, (1, 3, 2))]
 assert mul(3, e3c[0], e3c[1]) == ident(3) and mul(3, e3c[0], e3c[0], e3c[0]) == ident(3)
+for n in range(3, 8):                                           # (b) fails for every n >= 3 checked
+    c, ci = cyc(n, (1, 2, 3)), cyc(n, (1, 3, 2))
+    assert mul(n, c, ci) == ident(n) == mul(n, c, c, c)
 assert sgn(cyc(5, (1, 2, 3, 4))) == -1
 assert sgn(cyc(3, (1, 2, 3))) == 1
 done(U)
@@ -548,6 +618,10 @@ def types_with(n, cond):
 
 even_order6 = {n: types_with(n, lambda t: lcm(*t) == 6 and type_sign(t) == 1) for n in range(1, 8)}
 assert all(not even_order6[n] for n in range(1, 7)) and even_order6[7] == [(3, 2, 2)]
+a9 = cyc(7, (1, 2, 3), (4, 5), (6, 7))
+assert order(a9) == 6 and sgn(a9) == 1
+d9 = cyc(6, (1, 2, 3, 4), (5, 6))
+assert order(d9) == 4 and sgn(d9) == 1
 p9 = cyc(5, (1, 2, 3), (4, 5))
 assert order(p9) == 6 and sgn(p9) == -1
 assert mul(3, tr(3, 1, 2), tr(3, 2, 3)) == cyc(3, (1, 2, 3))

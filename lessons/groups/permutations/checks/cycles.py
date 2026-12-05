@@ -148,6 +148,17 @@ for n in range(1, 8):
     if n <= 6:
         for i in N(n):
             assert sum(1 for p in all_perms(N(n)) if p[n] == i) == factorial(n - 1)
+    # Proof B: every left coset sigma H of H = Stab(n) is T_{sigma(n)}, so there are exactly n of them
+    if n <= 5:
+        Gn = list(all_perms(N(n)))
+        H = [p for p in Gn if p[n] == n]
+        key = lambda p: tuple(sorted(p.items()))
+        cosets = set()
+        for sg_ in Gn:
+            left = frozenset(key(compose(sg_, h)) for h in H)
+            assert left == frozenset(key(p) for p in Gn if p[n] == sg_[n])
+            cosets.add(left)
+        assert len(cosets) == n
 done("grp.permutations.order-of-sn")
 
 # S_X abelian iff |X| <= 2; the witness (x y)(x z) vs (x z)(x y)

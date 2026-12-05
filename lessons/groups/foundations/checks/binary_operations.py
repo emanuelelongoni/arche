@@ -140,6 +140,24 @@ for a in MAPS3:
                 assert power(compose(a, b), n) == compose(power(a, n), power(b, n))
 done("grp.foundations.powers-in-a-monoid (instances)")
 
+# --- grp.foundations.powers-in-a-monoid.proof-count-the-factors (instances) ---------------
+# every replacement of an adjacent b, a by a, b lowers the number of out-of-order pairs
+# (a b at the earlier position, an a at the later one) by exactly one
+
+def out_of_order(seq):
+    return sum(1 for i in range(len(seq)) for j in range(i + 1, len(seq)) if seq[i] == "b" and seq[j] == "a")
+
+
+for length in range(2, 9):
+    for seq in product("ab", repeat=length):
+        for i in range(length - 1):
+            if seq[i] == "b" and seq[i + 1] == "a":
+                swapped = seq[:i] + ("a", "b") + seq[i + 2:]
+                assert out_of_order(swapped) == out_of_order(seq) - 1
+        if out_of_order(seq) > 0:
+            assert any(seq[i] == "b" and seq[i + 1] == "a" for i in range(length - 1))
+done("grp.foundations.powers-in-a-monoid.proof-count-the-factors (instances: a/b sequences of length 2 to 8)")
+
 # --- grp.foundations.eg-integers-as-two-monoids ------------------------------------------
 units_mult = [a for a in range(-20, 21) if any(a * b == 1 for b in range(-20, 21))]
 assert units_mult == [-1, 1]
@@ -472,6 +490,13 @@ assert sp.simplify(phi(o(a, b)) - phi(a) * phi(b)) == 0
 e_ = (1 - q) / s_
 assert sp.simplify(o(e_, b) - b) == 0 and sp.simplify(o(b, e_) - b) == 0
 assert sp.simplify(o(-q / s_, b) + q / s_) == 0
+# the factorisation that suggests phi: s (a * b) + q = (s a + q)(s b + q)
+assert sp.expand(s_ * o(a, b) + q - (s_ * a + q) * (s_ * b + q)) == 0
+# a is invertible exactly when a != -q/s, with inverse phi^{-1}(1 / phi(a))
+inv = (1 / (s_ * a + q) - q) / s_
+assert sp.simplify(o(a, inv) - e_) == 0 and sp.simplify(o(inv, a) - e_) == 0
+# -q/s is absorbing and not neutral (e_ - (-q/s) = 1/s != 0), so it has no inverse
+assert sp.simplify(e_ - (-q / s_) - 1 / s_) == 0
 # circle operation: s = 1, q = 1, r = 0
 assert sp.expand(op(a, b, p=1, q=1, r=0, s=1)) == sp.expand(a + b + a * b)
 # a two-sided neutral element forces associativity in this family

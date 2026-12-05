@@ -71,6 +71,11 @@ assert inverse(f) == cycle_perm([[1, 3, 2]], 3)
 right_solutions = [x for x in S3 if compose(x, f) == g]
 assert right_solutions == [cycle_perm([[1, 3]], 3)]
 assert compose(g, inverse(f)) == cycle_perm([[1, 3]], 3)
+# the check that a^{-1} b is a solution uses the partner on the other side: f o f^{-1} = id
+id3 = {1: 1, 2: 2, 3: 3}
+assert compose(f, inverse(f)) == id3 == compose(inverse(f), f)
+assert compose(f, compose(inverse(f), g)) == g
+assert Fraction(4, 3) * a == 1 == a * Fraction(4, 3)
 done("grp.foundations.pair-two-equations")
 
 # --- grp.foundations.eg-residues-under-addition -------------------------------------
@@ -351,6 +356,7 @@ for n in range(2, 40):
     assert reps == units_n            # 0 is not a unit when n >= 2
     assert is_group(reps, lambda p, q, n=n: (p * q) % n)
 assert [a for a in range(1) if gcd(a, 1) == 1] == [0]
+assert [a for a in range(1, 1) if gcd(a, 1) == 1] == []   # n = 1: U is empty
 done("x.grp.foundations.group-axioms.12")
 
 # --- x.grp.foundations.group-axioms.13 ----------------------------------------------
@@ -384,6 +390,15 @@ gen = lambda p, q: al + be * (p + q) + ga * p * q
 assert sp.factor(sp.expand(gen(gen(x, y), z) - gen(x, gen(y, z)))) == sp.factor(-(x - z) * (al * ga - be ** 2 + be))
 gen2 = lambda p, q: (be ** 2 - be) / ga + be * (p + q) + ga * p * q
 assert sp.simplify(ga * gen2(x, y) + be - (ga * x + be) * (ga * y + be)) == 0
+# gamma = 0: associativity forces beta in {0, 1}; beta = 1 is x + y + alpha, addition carried across
+# x -> x - alpha, with neutral element -alpha; beta = 0 is the constant alpha, with no neutral element
+gen0 = lambda p, q, b: al + b * (p + q)
+assert set(sp.solve(sp.expand(gen0(gen0(x, y, be), z, be) - gen0(x, gen0(y, z, be), be)).coeff(x), be)) == {0, 1}
+assert sp.expand(gen0((s - al), (t - al), 1) - ((s + t) - al)) == 0
+assert sp.expand(gen0(-al, y, 1) - y) == 0
+assert sp.expand(gen0(x, y, 0) - al) == 0  # constant: e * y = alpha for every y, so no e with e * y = y for two different y
+# c = 0: * is addition
+assert sp.expand(cop(x, y).subs(c, 0) - (x + y)) == 0
 done("x.grp.foundations.group-axioms.14")
 
 # --- x.grp.foundations.group-axioms.15 ----------------------------------------------

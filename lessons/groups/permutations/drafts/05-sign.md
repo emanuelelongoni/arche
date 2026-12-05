@@ -64,8 +64,8 @@ connections:
     reason: Restricting sgn to a subgroup H gives a homomorphism onto {1, -1} or onto {1}; Exercise 12 proves the theorem this way and by a bijection.
   - from: grp.permutations.order-twice-odd
     rel: uses
-    to: grp.permutations.sign-formulas
-    reason: The proof computes the sign of left multiplication by an element of order 2 from its cycle type, a product of |G|/2 transpositions.
+    to: grp.permutations.sign-of-a-cycle
+    reason: The proof finds the sign of left multiplication by an element of order 2^a from its cycles, an odd number of cycles of even length 2^a, each odd by the sign of a cycle.
   - from: grp.permutations.eg-sign-permutation-matrices
     rel: contrasts-with
     to: grp.permutations.sign.proof-act-on-the-difference-product
@@ -125,9 +125,9 @@ A search, however long, only covers short products. What has to be proved is tha
 **Definition (even and odd permutations; the sign).** Let $\sigma \in S_n$. Two formulations are used, and the parity theorem [[grp.permutations.sign]] shows that they agree.
 
 - *By factorisations.* $\sigma$ is **even** if it is a product of an even number of transpositions, and **odd** if it is a product of an odd number of transpositions. The identity is the product of no transpositions, so it is even; this is the only factorisation available when $n = 1$, where there are no transpositions. For $n \ge 2$ every permutation is a product of transpositions ([[grp.permutations.cycle-as-transpositions]]), so it is even or odd. For example $(1\,3\,4) = (1\,4)(1\,3)$ in $S_4$, so the $3$-cycle $(1\,3\,4)$ is even.
-- *By the sign.* By part 2 of [[grp.permutations.sign]], no permutation is both even and odd. So the rule
-$$\operatorname{sgn}(\sigma) = \begin{cases} 1 & \text{if } \sigma \text{ is even,} \\ -1 & \text{if } \sigma \text{ is odd} \end{cases}$$
-defines a function $\operatorname{sgn} : S_n \to \lbrace 1, -1 \rbrace$, the **sign**, and $\sigma$ is even exactly when $\operatorname{sgn}(\sigma) = 1$ and odd exactly when $\operatorname{sgn}(\sigma) = -1$. If $\sigma$ is a product of $m$ transpositions then $\operatorname{sgn}(\sigma) = (-1)^m$.
+- *By the sign.* By part 2 of [[grp.permutations.sign]], no permutation is both even and odd. So the rule $\operatorname{sgn}(\sigma) = 1$ if $\sigma$ is even and $\operatorname{sgn}(\sigma) = -1$ if $\sigma$ is odd defines a function $\operatorname{sgn} : S_n \to \lbrace 1, -1 \rbrace$, the **sign**, and $\sigma$ is even exactly when $\operatorname{sgn}(\sigma) = 1$ and odd exactly when $\operatorname{sgn}(\sigma) = -1$. If $\sigma$ is a product of $m$ transpositions then $\operatorname{sgn}(\sigma) = (-1)^m$.
+
+Which permutations are even is worked out in this lesson: cycles of odd length ([[grp.permutations.sign-of-a-cycle]]), and every permutation of odd order and every square (Exercise 3); every commutator is even too ([[grp.permutations.commutators-in-sn]]).
 
 Before the parity theorem is proved, "even" and "odd" are properties of factorisations, and nothing yet rules out a permutation that is both. No proof in this lesson uses the sign before it has proved that it is well defined.
 
@@ -138,7 +138,7 @@ Before the parity theorem is proved, "even" and "odd" are properties of factoris
 2. If $\sigma = \tau_1 \tau_2 \cdots \tau_m = \tau'_1 \tau'_2 \cdots \tau'_{m'}$ with every $\tau_j$ and $\tau'_j$ a transposition, then $m \equiv m' \pmod 2$. So the parity of the number of factors does not depend on the factorisation, and no permutation is both even and odd.
 3. The sign $\operatorname{sgn} : S_n \to \lbrace 1, -1 \rbrace$ is a homomorphism, and $\operatorname{sgn}(\tau) = -1$ for every transposition $\tau$. For $n \ge 2$ it is onto.
 
-The lemma [[grp.permutations.parity-reduces-to-the-identity]] shows that for each $n$ the three parts follow from any one of them. Proof A below proves part 1; Proofs B, C and D prove part 2 directly, and Proof D also proves part 3 directly.
+The lemma [[grp.permutations.parity-reduces-to-the-identity]] shows that for each $n$ the three parts follow from any one of them. Proof A below proves part 1; Proofs B and C prove part 2; Proof D produces the homomorphism of part 3 directly.
 
 <!-- unit: kind=theorem id=grp.permutations.parity-reduces-to-the-identity check=none -->
 **Lemma (the three forms of the parity theorem are equivalent).** Fix $n \ge 1$. Parts 1, 2 and 3 of [[grp.permutations.sign]] are equivalent, in this sense: part 1 implies part 2; part 2 implies part 1 and implies that the rule $\sigma \mapsto (-1)^m$, where $\sigma$ is any product of $m$ transpositions, is a well-defined homomorphism with the properties stated in part 3; and if some homomorphism $\varepsilon : S_n \to \lbrace 1, -1 \rbrace$ sends every transposition to $-1$, then part 2 holds and $\varepsilon = \operatorname{sgn}$.
@@ -205,12 +205,8 @@ For odd $m \ge 1$ let $P(m)$ be the statement: no product of $m$ transpositions 
 
 1. $\tau_{k-1} = (a\,x)$. Then $\tau_{k-1}\tau_k = e$. Deleting these two factors writes $e$ as a product of $m - 2$ transpositions, and $m - 2$ is odd and at least $1$. That contradicts $P(m - 2)$.
 2. $\tau_{k-1} = (u\,v)$ with $u, v$ both different from $a$ and $x$. Disjoint permutations commute ([[grp.permutations.disjoint-permutations-commute]]), so $(u\,v)(a\,x) = (a\,x)(u\,v)$. Replace the pair $\tau_{k-1}\tau_k$ by $(a\,x)(u\,v)$.
-3. $\tau_{k-1} = (x\,u)$ with $u \ne a$. Then
-$$(x\,u)(a\,x) = (a\,u)(u\,x) .$$
-Both sides are the $3$-cycle $(a\,u\,x)$. On the left, reading from the right: $a \mapsto x \mapsto u$, $u \mapsto u \mapsto x$, $x \mapsto a \mapsto a$. On the right: $a \mapsto a \mapsto u$, $u \mapsto x \mapsto x$, $x \mapsto u \mapsto a$. Every other point is fixed by all four transpositions. Replace the pair by $(a\,u)(u\,x)$.
-4. $\tau_{k-1} = (a\,u)$ with $u \ne x$. Then
-$$(a\,u)(a\,x) = (a\,x)(x\,u) .$$
-Both sides are the $3$-cycle $(a\,x\,u)$. On the left: $a \mapsto x \mapsto x$, $x \mapsto a \mapsto u$, $u \mapsto u \mapsto a$. On the right: $a \mapsto a \mapsto x$, $x \mapsto u \mapsto u$, $u \mapsto x \mapsto a$. Replace the pair by $(a\,x)(x\,u)$.
+3. $\tau_{k-1} = (x\,u)$ with $u \ne a$. Then $(x\,u)(a\,x) = (a\,u)(u\,x)$. Both sides are the $3$-cycle $(a\,u\,x)$. On the left, reading from the right: $a \mapsto x \mapsto u$, $u \mapsto u \mapsto x$, $x \mapsto a \mapsto a$. On the right: $a \mapsto a \mapsto u$, $u \mapsto x \mapsto x$, $x \mapsto u \mapsto a$. Every other point is fixed by all four transpositions. Replace the pair by $(a\,u)(u\,x)$.
+4. $\tau_{k-1} = (a\,u)$ with $u \ne x$. Then $(a\,u)(a\,x) = (a\,x)(x\,u)$. Both sides are the $3$-cycle $(a\,x\,u)$. On the left: $a \mapsto x \mapsto x$, $x \mapsto a \mapsto u$, $u \mapsto u \mapsto a$. On the right: $a \mapsto a \mapsto x$, $x \mapsto u \mapsto u$, $u \mapsto x \mapsto a$. Replace the pair by $(a\,x)(x\,u)$.
 
 In cases 2, 3 and 4 the new product is still $e$ and still has $m$ factors, because only two neighbouring factors were replaced by two factors with the same product. The new factor in place $k - 1$ contains $a$; the new factor in place $k$, which is $(u\,v)$, $(u\,x)$ or $(x\,u)$, does not; and the factors after place $k$ are unchanged and do not contain $a$. So the position of $a$ is now $k - 1$. The first factor still contains $a$: it is unchanged if $k - 1 \ge 2$, and it is the new factor in place $k - 1$ if $k - 1 = 1$.
 
@@ -558,7 +554,7 @@ The number of permutations of a type is $7!$ divided by the product, over the cy
 
 **Techniques.** None from the registry. Each part applies the homomorphism property of [[grp.permutations.sign]] to a word in $\sigma$ and $\pi$, and (c) adds a witness.
 
-**Where else.** Part (a) with (b) and (e) gives the even elements named in [[grp.permutations.even-and-odd]] and used in [[grp.permutations.an-has-no-subgroup-of-index-two]]; part (a) is false for "even order implies odd", [[grp.permutations.false-even-order-means-odd]].
+**Where else.** Parts (a) and (b) are the even elements listed after [[grp.permutations.even-and-odd]], and squares of even elements are used in [[grp.permutations.an-has-no-subgroup-of-index-two]]; part (a) is false for "even order implies odd", [[grp.permutations.false-even-order-means-odd]].
 
 </details>
 
@@ -741,7 +737,7 @@ That accounts for $2 + 2 + 32 + 16 = 52$ positions. The shuffle has six cycles o
 
 **Techniques.** [[tech.work-cycle-by-cycle]].
 
-**Where else.** The out-shuffle of $8$ cards is [[grp.permutations.eg-cycles-out-shuffle-of-8]]; the order of $2$ modulo $51$, which is $8$, is also the number of out-shuffles that restore the deck. Splitting a set of residues by its common factor with the modulus, as here, is how the cycles of $x \mapsto ax$ are found in Exercise 21.
+**Where else.** The out-shuffle of $8$ cards is [[grp.permutations.eg-cycles-out-shuffle-of-8]]; the order of $2$ modulo $51$, which is $8$, is also the number of out-shuffles that restore the deck. Exercise 21 finds the cycles of multiplication by a fixed residue modulo a prime, where every non-zero residue is coprime to the modulus and no splitting is needed.
 
 </details>
 
@@ -940,7 +936,7 @@ So the target would be a product of an even number of transpositions and also a 
 </details>
 
 <!-- unit: kind=exercise id=x.grp.permutations.sign.19 form=explore marking=judged level=3 check=none -->
-**Exercise 19.** Use the action of Proof D on polynomials with rational coefficients, and call a polynomial *symmetric* if every permutation fixes it.
+**Exercise 19.** Let $S_n$ act on polynomials with rational coefficients by $\sigma \cdot f = f(x_{\sigma(1)}, \dots, x_{\sigma(n)})$, as in Proof D, let $\Delta = \prod_{i<j}(x_j - x_i)$, and call a polynomial *symmetric* if every permutation fixes it.
 
 (a) Show that $\Delta^2$ is symmetric and that $\sigma \cdot \Delta = \Delta$ exactly when $\sigma$ is even.
 (b) For $n = 3$, find a polynomial fixed by every even permutation that is neither symmetric nor a rational multiple of $\Delta$.
@@ -1031,7 +1027,7 @@ Let $U$ be the group of non-zero residues modulo $p$ under multiplication, cycli
 
 **[[tech.track-a-parity-invariant]]: attach a two-valued quantity that every generator flips.** Used in Proof B (the parity of $n - c$), Proof C (the parity of $\mathrm{inv}$), Exercise 13 (Proof B put in order) and Exercise 18 (the sign of a position of the 15-puzzle, alongside the colour of the empty cell); the quarter-turn example uses it with two quantities at once. Where else: [[grp.permutations.minimal-transposition-length]] and [[grp.permutations.adjacent-length-is-inversions]], where the quantity is kept whole instead of modulo $2$; the parity of word length in a group with a presentation whose relators all have even length ([[grp.free.symmetric-group-presentation]]).
 
-**[[tech.check-well-definedness]]: two representatives, one value.** The sign is defined from a factorisation, and a permutation has many. The lemma [[grp.permutations.parity-reduces-to-the-identity]] reduces well-definedness to the single factorisation question about $e$, and the definition [[grp.permutations.even-and-odd]] is stated only after it. Exercise 13 tests the point: line D uses the sign before it is well defined. Where else: maps on cosets in [[grp.homs.first-isomorphism]]; [[grp.permutations.false-parity-for-any-generating-set]], where the analogous definition is not well defined.
+**[[tech.check-well-definedness]]: two representatives, one value.** The sign is defined from a factorisation, and a permutation has many. The lemma [[grp.permutations.parity-reduces-to-the-identity]] reduces well-definedness to the single factorisation question about $e$, and no proof uses the sign of [[grp.permutations.even-and-odd]] until part 2 of the parity theorem has been proved. Exercise 13 tests the point: line D uses the sign before it is well defined. Where else: maps on cosets in [[grp.homs.first-isomorphism]]; [[grp.permutations.false-parity-for-any-generating-set]], where the analogous definition is not well defined.
 
 **[[tech.induct-on-word-length]]: induct on the number of factors, handling cancellation.** Used in Proof A, where a cancellation of two neighbouring factors hands the problem to a shorter word. Where else: [[grp.free.symmetric-group-presentation]]; normal forms in free groups.
 

@@ -63,7 +63,19 @@ assumes:
   - id: grp.actions.cauchy
     reason: The proof of the theorem on p'-elements uses that a group whose order is divisible by a prime q has an element of order q.
   - id: grp.homs.first-isomorphism
-    reason: Part 3 of the splitting theorem identifies a quotient G/N with a product of quotients of the factors through a surjective homomorphism with kernel N.
+    reason: Part 3 of the splitting theorem identifies a quotient G/N with a product of quotients of the factors through a surjective homomorphism with kernel N; Exercise 12(b) uses it for G/(N cap M).
+  - id: grp.foundations.order-of-element
+    reason: Proof B of the theorem on coprime orders uses that g^j = e exactly when |g| divides j.
+  - id: grp.foundations.commuting-coprime-orders
+    reason: The solution of Exercise 4 uses that commuting elements of coprime orders m and n have product of order mn.
+  - id: grp.sylow.sylow-of-normal-subgroup
+    reason: The solution of Exercise 7 uses that a Sylow subgroup of a group meets a normal subgroup in a Sylow subgroup of it.
+  - id: grp.sylow.sylow-of-quotient
+    reason: The solution of Exercise 13 uses that the image of a Sylow subgroup in a quotient is a Sylow subgroup of the quotient.
+  - id: grp.cosets.poincare
+    reason: The solution of Exercise 17 bounds the index of an intersection of subgroups by the product of their indices.
+  - id: grp.zoo.infinite-dihedral
+    reason: The false statement on infinite groups uses the infinite dihedral group as its witness.
 techniques: [tech.choose-an-extremal-object, tech.frattini-argument, tech.trap-a-commutator-in-two-normal-subgroups, tech.squeeze-by-coprime-divisibility, tech.compare-sizes-to-force-equality, tech.recognise-a-product-from-inside, tech.bezout-on-exponents, tech.compute-order-as-lcm, tech.argue-one-prime-at-a-time, tech.show-normal-by-uniqueness, tech.follow-a-sylow-into-subgroup-or-quotient, tech.pass-through-a-characteristic-subgroup, tech.pass-to-quotient-by-centre, tech.commutator-map-is-a-homomorphism, tech.map-into-a-product-by-components, tech.bound-the-index-of-an-intersection, tech.count-elements-by-order, tech.lift-from-a-quotient, tech.search-the-small-groups-first, tech.tabulate-and-guess]
 connections:
   - from: grp.nilpotent.finite-characterisation
@@ -381,7 +393,7 @@ The counts for the factors: $D_4$ has $10$ subgroups ($\lbrace e \rbrace$, five 
 | (e): number of Sylow subgroups for some prime | $n_2 = 3$ | $n_3 = 4$ | $n_2 = 3$ | $n_2 = 3$, $n_3 = 4$ |
 | (g): non-commuting elements of coprime orders | $(1\,2)$, $(1\,2\,3)$ | $(1\,2)(3\,4)$, $(1\,2\,3)$ | $s$, $r^2$ | $(1\,2)(3\,4)$, $(1\,2\,3)$ |
 
-Each line follows from the line before it or from a count. A proper subgroup $H$ with $N_G(H) = H$ is not subnormal, because the first term above $H$ in a chain of subgroups each normal in the next would lie in $N_G(H)$. In the first column of the table each listed subgroup has prime index or index $4$ and no subgroup lies strictly between it and the group; for $\langle (1\,2\,3) \rangle$ in $A_4$ this is because $A_4$ has no subgroup of order $6$ ([[grp.nilpotent.eg-a4-has-no-subgroup-of-order-6]]), and for $T$ in $S_4$ because the only subgroup of order $12$ is $A_4$, which contains no transposition. The normalisers: a Sylow subgroup $P$ has $[G : N_G(P)] = n_p$, so $\langle (1\,2) \rangle$ in $S_3$ ($n_2 = 3$), $\langle (1\,2\,3) \rangle$ in $A_4$ ($n_3 = 4$), $\langle r^3, s \rangle$ in $D_6$ ($n_2 = 3$) and a Sylow $2$-subgroup of $S_4$ ($n_2 = 3$) are their own normalisers; and $T$ has four conjugates, the stabilisers of the four points, so $[S_4 : N_{S_4}(T)] = 4$ and $N_{S_4}(T) = T$. The non-commuting pairs: $(1\,2)(1\,2\,3) = (2\,3)$ while $(1\,2\,3)(1\,2) = (1\,3)$; the products in $A_4$ and $S_4$ were computed in the pair; and $s r^2 s^{-1} = r^{-2} \ne r^2$.
+The reasons. A proper subgroup $H$ with $N_G(H) = H$ is not subnormal, because the first term above $H$ in a chain of subgroups each normal in the next would lie in $N_G(H)$. Each listed subgroup is maximal. A subgroup of prime index is maximal, by Lagrange's theorem. $\langle (1\,2\,3) \rangle$ has index $4$ in $A_4$, and a subgroup strictly between would have order $6$, which does not exist ([[grp.nilpotent.eg-a4-has-no-subgroup-of-order-6]]). $T$ has index $4$ in $S_4$, and a subgroup strictly between would have order $12$; a subgroup $K$ of order $12$ has index $2$, so it is normal and contains every element of odd order (as in that example), that is, the eight $3$-cycles; then $K \cap A_4$ has at least $9$ elements and its order divides $12$, so $K \cap A_4 = A_4 = K$; and $A_4$ contains no transposition, so it does not contain $T$. The normalisers: a Sylow subgroup $P$ has $[G : N_G(P)] = n_p$, so $\langle (1\,2) \rangle$ in $S_3$ ($n_2 = 3$), $\langle (1\,2\,3) \rangle$ in $A_4$ ($n_3 = 4$), $\langle r^3, s \rangle$ in $D_6$ ($n_2 = 3$) and a Sylow $2$-subgroup of $S_4$ ($n_2 = 3$) are their own normalisers; and $T$ has four conjugates, the stabilisers of the four points, so $[S_4 : N_{S_4}(T)] = 4$ and $N_{S_4}(T) = T$. The non-commuting pairs: $(1\,2)(1\,2\,3) = (2\,3)$ while $(1\,2\,3)(1\,2) = (1\,3)$; the products in $A_4$ and $S_4$ were computed in the pair; and $s r^2 s^{-1} = r^{-2} \ne r^2$.
 
 In $A_4$ and $D_6$ one Sylow subgroup is normal ($V_4$, and $\langle r^2 \rangle$ of order $3$) and the other prime fails; in $S_4$ both primes fail.
 
@@ -405,7 +417,7 @@ In $A_4$ and $D_6$ one Sylow subgroup is normal ($V_4$, and $\langle r^2 \rangle
 
 *Witness.* $S_3$: its Sylow $3$-subgroup $\langle (1\,2\,3) \rangle$ has index $2$ and is normal, but $n_2(S_3) = 3$, and $S_3$ is not nilpotent (its centre is trivial). The same group shows that one prime is not enough in [[grp.nilpotent.p-nilpotent-for-all-p]]: the $2'$-elements of $S_3$ are $e$, $(1\,2\,3)$ and $(1\,3\,2)$, a subgroup.
 
-*Where the argument fails.* The proof of [[grp.nilpotent.direct-product-of-sylows]] uses normality of both factors at the first step: $[x, y] = x^{-1}(y^{-1} x y)$ lies in $P_i$ only because $P_i$ is normal, and $[x, y] = (x^{-1} y^{-1} x) y$ lies in $P_j$ only because $P_j$ is normal. With only the Sylow $3$-subgroup normal, the commutator $[(1\,2), (1\,2\,3)] = (1\,2\,3)$ lies in the normal Sylow $3$-subgroup and is not $e$.
+*Where the argument fails.* The proof of [[grp.nilpotent.direct-product-of-sylows]] uses normality of both factors at the first step: $[x, y] = x^{-1}(y^{-1} x y)$ lies in $P_i$ only because $P_i$ is normal, and $[x, y] = (x^{-1} y^{-1} x) y$ lies in $P_j$ only because $P_j$ is normal. With only the Sylow $3$-subgroup normal, the commutator $[(1\,2), (1\,2\,3)] = (1\,3\,2)$ lies in the normal Sylow $3$-subgroup and is not $e$.
 
 <!-- unit: kind=false-statement id=grp.nilpotent.false-converse-of-lagrange-implies-nilpotent check=script -->
 **False: "a finite group with a subgroup of every order dividing its order is nilpotent".**
@@ -667,7 +679,7 @@ Steps (1) to (3) and (5) prove a true theorem once (4) is replaced by a hypothes
 
 **Answer.** B, E, G, H, D, A, F. Line C does not belong.
 
-B sets up $P$ and the assumption to be contradicted. E needs that assumption (a maximal subgroup containing $N_G(P)$ exists only because $N_G(P)$ is proper) and introduces $M$. G uses $M$ and the inclusion $N_G(P) \le M$. H uses that $M$ is normal (from E) and the conclusion of G. D conjugates inside $M$, which needs H. A uses the $m$ of D and the inclusion of E. F concludes from A. Line C is false in general: a normal subgroup $M$ need not have its Sylow subgroups normal in it (in $S_4$, the normal subgroup $A_4$ has four Sylow $3$-subgroups). The proof never uses it.
+B sets up $P$ and the assumption to be contradicted. E needs that assumption (a maximal subgroup containing $N_G(P)$ exists only because $N_G(P)$ is proper) and introduces $M$. G uses $M$ and the inclusion $N_G(P) \le M$. H uses that $M$ is normal (from E) and the conclusion of G. D conjugates inside $M$, which needs H. A uses the $m$ of D and the inclusion of E. F concludes from A. Line C does not follow from what precedes it: a normal subgroup $M$ need not have its Sylow subgroups normal in it (in $S_4$, the normal subgroup $A_4$ has four Sylow $3$-subgroups). The proof never uses it.
 
 **Techniques.** [[tech.frattini-argument]], [[tech.choose-an-extremal-object]].
 
@@ -709,7 +721,7 @@ The coprimality in (a) is not needed for the conclusion that $HK$ is nilpotent (
 
 **Techniques.** [[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]] in (a); [[tech.map-into-a-product-by-components]] in (b).
 
-**Where else.** Part (a) for Sylow subgroups is [[grp.nilpotent.direct-product-of-sylows]]; part (b) shows that a finite group has a smallest normal subgroup with nilpotent quotient, the last term of its lower central series, as [[grp.nilpotent.lower-central-series]] describes; the same map into a product is used for solvable quotients in [[grp.solvable.closure-properties]].
+**Where else.** Part (a) for Sylow subgroups is [[grp.nilpotent.direct-product-of-sylows]]. Part (b) shows that a finite group has a smallest normal subgroup with nilpotent quotient, the intersection of all of them; the same map into a product is used for solvable quotients in [[grp.solvable.closure-properties]].
 
 </details>
 
@@ -804,7 +816,7 @@ The derived series splits in the same way, since $(A \times B)' = A' \times B'$.
 | $24$ | $SL_2(\mathbb{F}_3)$ | $Q_8$ | $C_3$, four of them |
 | $24$ | $C_3 \rtimes C_8$ | $C_3$ | $C_8$, three of them |
 
-In each, the proper subgroups are nilpotent: they are subgroups of a Sylow subgroup, or of the normal Sylow subgroup times a proper subgroup of the other, which centralises the normal one. For example in $\mathrm{Dic}_3$ the proper subgroups are $\lbrace e \rbrace$, $\langle b^2 \rangle$, $\langle a \rangle$, the three cyclic groups of order $4$ and $\langle a, b^2 \rangle \cong C_6$. Many non-nilpotent groups are not minimal: $D_6$, $D_9$, $C_3 \times S_3$, $D_{10}$, $F_{20}$, $S_4$, $C_2 \times A_4$ each contain a copy of $S_3$, $D_5$ or $A_4$. Checking that the ten are *all* of them needs the list of groups of each order up to $24$, which this solution takes as known.
+In each, every proper subgroup is nilpotent; the script checks this for all ten by listing their subgroups. For example in $\mathrm{Dic}_3$ the proper subgroups are $\lbrace e \rbrace$, $\langle b^2 \rangle$, $\langle a \rangle$, the three cyclic groups of order $4$ and $\langle a, b^2 \rangle \cong C_6$. Many non-nilpotent groups are not minimal: $D_6$, $D_9$, $C_3 \times S_3$, $D_{10}$, $F_{20}$, $S_4$, $C_2 \times A_4$ each contain a copy of $S_3$, $D_5$ or $A_4$. Checking that the ten are *all* of them needs the list of groups of each order up to $24$, which this solution takes as known.
 
 (c) *Conjecture.* The order of a minimal non-nilpotent group has exactly two prime divisors; exactly one Sylow subgroup is normal; and the other Sylow subgroup is cyclic. All ten groups fit. This is Schmidt's theorem ([[grp.nilpotent.schmidt-minimal-non-nilpotent]]); its proof uses a minimal counterexample and is beyond this lesson.
 
@@ -863,7 +875,7 @@ The ten of order $72$ are $A \times B$ with $A$ one of $C_8$, $C_4 \times C_2$, 
 
 **Techniques.** [[tech.argue-one-prime-at-a-time]].
 
-**Where else.** For abelian groups the same reduction to prime powers is [[grp.abelian.primary-decomposition]] followed by [[grp.abelian.finite-structure]]; the classification of all groups of order $24$, nilpotent or not, needs much more ([[grp.zoo.counterexamples]] lists the fifteen).
+**Where else.** For abelian groups the same reduction to prime powers is [[grp.abelian.primary-decomposition]] followed by [[grp.abelian.finite-structure]]; for the next prime power the count of groups of order $16$ is [[grp.pgroups.order-16-list]], which gives $14 \times 2 = 28$ nilpotent groups of order $144$.
 
 </details>
 
@@ -909,7 +921,7 @@ No nilpotent group of order $24$ will do: by part 1 of [[grp.nilpotent.converse-
 
 **[[tech.argue-one-prime-at-a-time]]: split a finite nilpotent group into its Sylow subgroups, work in each, reassemble.** Used in the proof of [[grp.nilpotent.converse-of-lagrange]] and in Exercises 8, 14, 15 and 18. Where else: [[grp.abelian.primary-decomposition]]; [[grp.abelian.converse-of-lagrange]].
 
-**[[tech.show-normal-by-uniqueness]]: a Sylow subgroup that is the only one of its order is normal.** Used in the proof of [[grp.nilpotent.p-nilpotent-for-all-p]] and in Exercises 7 and 13. Where else: [[grp.sylow.normal-iff-unique]]; [[grp.sylow.order-pq]].
+**[[tech.show-normal-by-uniqueness]]: a Sylow subgroup that is the only one of its order is normal.** Used in the proof of [[grp.nilpotent.p-nilpotent-for-all-p]] and in Exercise 7. Where else: [[grp.sylow.normal-iff-unique]]; [[grp.sylow.order-pq]].
 
 **[[tech.follow-a-sylow-into-subgroup-or-quotient]]: intersect a Sylow subgroup with a normal subgroup, or push it into a quotient.** Used in Exercise 7 (down a subnormal chain) and Exercise 13 (into $G/Z(G)$ and back). Where else: [[grp.sylow.frattini-argument]]; [[grp.solvable.hall-existence]].
 
@@ -925,7 +937,7 @@ No nilpotent group of order $24$ will do: by part 1 of [[grp.nilpotent.converse-
 
 **[[tech.count-elements-by-order]].** Used in Exercises 2 and 19. Where else: [[grp.foundations.totient-sum]]; [[grp.sylow.order-p2q]].
 
-**[[tech.search-the-small-groups-first]] and [[tech.tabulate-and-guess]].** Used in Exercises 1, 5 and 16 and in choosing the witnesses of the false statements. Where else: [[grp.zoo.counterexamples]].
+**[[tech.search-the-small-groups-first]] and [[tech.tabulate-and-guess]].** The first is used in Exercises 1, 5 and 16 and in choosing the witnesses of the false statements; the second in Exercise 16, where a table of the ten groups suggests Schmidt's theorem. Where else: [[grp.zoo.counterexamples]].
 
 Exercise 6 uses none of these techniques, and says so in its solution, with what it uses instead.
 
@@ -950,7 +962,7 @@ Exercise 6 uses none of these techniques, and says so in its solution, with what
 - for $S_3$, $A_4$, $D_6$ and $S_4$: that each fails (b), (c), (d), (e) and (g), checked over all subgroups and all pairs of elements, and every witness named in the table, with the normalisers, maximality, non-subnormality and Sylow counts;
 - the sets $G_p$ and $G_{p'}$ in $A_4$, $S_4$ and $C_3 \times D_4$;
 - that $C_9 \times D_4$ has a normal subgroup of each of the twelve orders, and that the twelve products named are normal; that $A_4$ has subgroups of orders $1, 2, 3, 4, 12$ only and eight elements of order $3$;
-- the witnesses of the false statements on finite groups: $S_3$ ($n_3 = 1$, $n_2 = 3$, the $2'$-elements, the commutator $[(1\,2), (1\,2\,3)] = (1\,2\,3)$, subgroup orders, maximal subgroups and their indices, cyclic Sylow subgroups), $S_4$ (subgroups of every order dividing $24$), $A_4$ (abelian Sylow subgroups), $C_2 \times C_2$ (the diagonal, five subgroups), $S_3 \times C_5$ (commuting for the pairs $2, 5$ and $3, 5$, not for $2, 3$);
+- the witnesses of the false statements on finite groups: $S_3$ ($n_3 = 1$, $n_2 = 3$, the $2'$-elements, the commutator $[(1\,2), (1\,2\,3)] = (1\,3\,2)$, subgroup orders, maximal subgroups and their indices, cyclic Sylow subgroups), $S_4$ (subgroups of every order dividing $24$), $A_4$ (abelian Sylow subgroups), $C_2 \times C_2$ (the diagonal, five subgroups), $S_3 \times C_5$ (commuting for the pairs $2, 5$ and $3, 5$, not for $2, 3$);
 - the answers to Exercises 1 (Sylow numbers and nilpotency of the ten groups of orders $12$ and $20$, and the non-commuting pairs), 2, 3 (the witnesses), 4 (the witness in $S_3$), 8, 9 (the witness in $Q_8$), 11 (that $x^9$ is the $D_4$-component of every element $x$ of order $12$, and that $9$ is the only residue modulo $12$ that works), 14 (the witness), 15 and 19 (the order of $SL_2(\mathbb{F}_3)$, its element orders, the two Sylow $3$-subgroups, $w^2 = -I$, and that it has no subgroup of order $12$).
 
-The script also asserts instances that do not earn the mark `script` for their units: in Exercise 5, that $\mathrm{Dic}_3$ has the property and that $S_3$, $D_5$, $A_4$ and $D_6$ do not (the claim that no group of order below $12$ works rests on the classification of small groups, which is not checked); in Exercise 16, that the ten groups listed are minimal non-nilpotent with exactly one normal Sylow subgroup and a cyclic other Sylow subgroup, and that seven other groups are not minimal (completeness of the list is not checked). Nothing is asserted for Exercise 18, whose counts rest on the classification of the groups of orders $p^2$ and $p^3$, nor for the false statement on the infinite dihedral group. The theorems and proofs are general and no script checks them.
+The script also asserts instances that do not earn the mark `script` for their units: in Exercise 5, that $\mathrm{Dic}_3$ has the property and that $S_3$, $D_5$, $A_4$ and $D_6$ do not (the claim that no group of order below $12$ works rests on the classification of small groups, which is not checked); in Exercise 16, that the ten groups listed are minimal non-nilpotent with exactly one normal Sylow subgroup and a cyclic other Sylow subgroup, and that seven other groups ($D_6$, $D_9$, $C_3 \times S_3$, $D_{10}$, $F_{20}$, $S_4$, $C_2 \times A_4$) are not minimal (completeness of the list is not checked). Nothing is asserted for Exercise 18, whose counts rest on the classification of the groups of orders $p^2$ and $p^3$, nor for the false statement on the infinite dihedral group. The theorems and proofs are general and no script checks them.

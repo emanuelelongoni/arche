@@ -335,6 +335,21 @@ _c123, _c132, _c142 = _a4(cyc(4, (1, 2, 3))), _a4(cyc(4, (1, 3, 2))), _a4(cyc(4,
 assert A4.conj(_a4(cyc(4, (1, 2), (3, 4))), _c123) == _c142 and _c142 not in A4.gen([_c123])
 assert A4.gen([_c123]) == frozenset([A4.e, _c123, _c132])
 assert all(not A4.is_normal(h) for h in A4.subgroups() if len(h) in (2, 3))
+# the count of automorphisms of S_3: the transpositions generate, the conjugations are distinct
+trans3 = [x for x in range(6) if S3.order(x) == 2]
+assert len(trans3) == 3 and S3.gen(trans3) == frozenset(range(6)) and len(S3.centre()) == 1
+assert len({tuple(S3.conj(g, x) for x in range(6)) for g in range(6)}) == 6
+# the count of automorphisms of A_4: two generators, at most 8 * 3 images, 24 distinct conjugations from S_4
+_g3, _g2 = _c123, _a4(cyc(4, (1, 2), (3, 4)))
+assert A4.gen([_g3, _g2]) == frozenset(range(12))
+assert len([x for x in range(12) if A4.order(x) == 2]) == 3
+_A4in4 = frozenset(S4.el(p_) for p_ in A4.elts)
+assert all(frozenset(S4.conj(g, x) for x in _A4in4) == _A4in4 for g in range(24))
+assert len({tuple(S4.conj(g, x) for x in sorted(_A4in4)) for g in range(24)}) == 24
+_s123, _s124 = S4.el(cyc(4, (1, 2, 3))), S4.el(cyc(4, (1, 2, 4)))
+assert S4.centraliser([_s123]) == S4.gen([_s123]) and len(S4.centraliser([_s123])) == 3
+assert len([x for x in range(24) if S4.order(x) == 3]) == 8
+assert S4.centraliser([_s123]) & S4.centraliser([_s124]) == frozenset([S4.e])
 done("grp.homs.eg-six-small-groups")
 
 # --- grp.homs.eg-dihedral-and-quaternion ----------------------------------------
@@ -473,7 +488,8 @@ S3part = C2S3.gen([c2s3(cyc(5, (3, 4, 5))), tau12])
 psi = [f for f in ends(C2S3) if f[t] == tau12 and all(f[x] == C2S3.e for x in S3part)]
 assert len(psi) == 1 and psi[0][t] not in C2S3.centre()
 assert C2S3.m(tau12, tau13) != C2S3.m(tau13, tau12)
-assert set(psi[0]) == {C2S3.e, tau12}
+assert set(psi[0]) == {C2S3.e, tau12} and tau13 not in set(psi[0])
+assert all(C2S3.m(psi[0][t], y) == C2S3.m(y, psi[0][t]) for y in set(psi[0]))
 done("grp.homs.false-characteristic-is-fully-invariant")
 
 # --- grp.homs.false-coprime-without-normal ---------------------------------------

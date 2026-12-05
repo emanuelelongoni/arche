@@ -543,6 +543,9 @@ for name in ("C1", "C2", "C3", "C4", "C5"):
     assert sizes == ({0} if name == "C1" else {1}), (name, sizes)
 assert {len(S) for S in V4.minimal_generating_sets()} == {2}
 assert not any(V4.gen([x]) == V4.set for x in V4.elements)
+# tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest: any two different non-identity elements generate V4
+assert all(V4.gen([x, y]) == V4.set for x in V4.elements for y in V4.elements
+           if x != y and x != V4.e and y != V4.e)
 done("tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest (every group of order <= 5 is C_n or V_4)")
 
 fact = 1
@@ -759,7 +762,8 @@ for name, (m, ex) in table.items():
     assert max(os_) == m and lcm(*os_) == ex, name
 assert orders(S3) == [1, 2, 3] and orders(D4) == [1, 2, 4] and orders(Q8) == [1, 2, 4]
 assert orders(A4) == [1, 2, 3] and orders(D6) == [1, 2, 3, 6] and orders(S4) == [1, 2, 3, 4]
-assert D6.order(r6) == 6 and sorted(D6.order(D6.pow(r6, k)) for k in range(6)) == [1, 2, 3, 3, 6, 6]
+# x.tech.choose-an-extremal-object.13: r and r^5 order 6, r^2 and r^4 order 3, r^3 order 2
+assert D6.order(r6) == 6 and [D6.order(D6.pow(r6, k)) for k in range(6)] == [1, 6, 3, 2, 3, 6]
 assert all(D6.order(pmul(D6.pow(r6, k), s6)) == 2 for k in range(6))
 
 

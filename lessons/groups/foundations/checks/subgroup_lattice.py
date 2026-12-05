@@ -421,9 +421,10 @@ assert covers(D4.subgroups()) == expected_cov
 assert maximal(D4) == {R, V1, V2} and minimal(D4) == set(twos.values())
 done("x.grp.foundations.subgroup-lattice.03")
 
-# Exercise 4 (instances): (a), (b), (d)
+# Exercise 4 (instances): (a), (b), (d), (e)
 assert gcd(4, 6) == 2 and lcm0(4, 6) == 12
-assert [k for k in sp.divisors(6) if k % 2 == 0] == [2, 6] and 3 in sp.divisors(6)
+assert [k for k in sp.divisors(6) if k % 2 == 0] == [2, 6]          # (d): nothing between 6Z and 2Z
+assert 2 % 6 != 0 and 1 % 2 != 0                                     # (e): 6Z < 2Z < Z, both strict
 print("ok x.grp.foundations.subgroup-lattice.04 (instances only)")
 
 # Exercise 6 (a) and (c)
@@ -485,6 +486,45 @@ for G, k in ((cyclic(4), 1), (cyclic(9), 1), (cyclic(25), 1), (cyclic(6), 2), (V
     mid = [A for A in G.subgroups() if 1 < len(A) < len(G.elements)]
     assert len(mid) == k and not any(A < B for A in mid for B in mid), G.name
 assert len(S3.elements) != len(C3C3.elements) and len(D5.elements) != 25
+
+# Exercise 15, k = 5: the finite case analysis of the solution.
+primes = list(sp.primerange(2, 200))
+# Cyclic case: three different primes p, q, r dividing n give 1 < pq < pqr <= n with pq not prime.
+assert all(1 < p * q < p * q * r and not sp.isprime(p * q)
+           for p in primes[:8] for q in primes[:8] for r in primes[:8] if len({p, q, r}) == 3)
+# Case c >= 2: p^2 <= n < 5p forces p in {2, 3}.
+assert [p for p in primes if p * p < 5 * p] == [2, 3]
+assert 5 * 2 - 4 == 6                                                  # p = 2: n = 6
+assert [(c, 6 + c) for c in range(2, 6)] == [(2, 8), (3, 9), (4, 10), (5, 11)]
+assert [(c, 6 + c) for c in range(2, 6) if (6 + c) % 3 == 0] == [(3, 9)] and 9 % 2 != 0
+# p = 2: in every group of order 6 some product of two non-identity elements has order other than 2,
+# i.e. no group of order 6 has all five middle subgroups of order 2 (and none has k = 5).
+for G in small[6]:
+    mid = [A for A in G.subgroups() if 1 < len(A) < 6]
+    assert not (len(mid) == 5 and not any(A < B for A in mid for B in mid))
+    assert not all(G.order(g) == 2 for g in G.elements if g != 0)
+# Case c = 1: s = q1 + ... + q4 - 4 = t p with t in {1, 2, 3}; each q_j is a prime dividing t + 1.
+sols = []
+for t in (1, 2, 3):
+    qs = [q for q in (2, 3) if (t + 1) % q == 0]
+    assert qs == ([2] if t + 1 in (2, 4) else [3])
+    s_ = 4 * qs[0] - 4
+    assert s_ == (4 if qs[0] == 2 else 8)
+    if s_ % t == 0 and sp.isprime(s_ // t) and s_ // t > qs[0]:
+        sols.append((t, s_ // t))
+assert sols == []
+# The same conclusion by brute force over five primes below 100: n = sum - 4, each prime divides n,
+# and n >= |H||K| for every two of the five, has no solution; without the last condition only
+# n = 6 (2,2,2,2,2) and n = 15 (3,3,3,5,5) survive.
+from itertools import combinations_with_replacement
+survive, survive_all = [], []
+for ps in combinations_with_replacement(primes[:25], 5):
+    n_ = sum(ps) - 4
+    if all(n_ % p == 0 for p in ps):
+        survive.append((n_, ps))
+        if all(n_ >= ps[i] * ps[j] for i in range(5) for j in range(i + 1, 5)):
+            survive_all.append((n_, ps))
+assert survive == [(6, (2, 2, 2, 2, 2)), (15, (3, 3, 3, 5, 5))] and survive_all == [(6, (2, 2, 2, 2, 2))]
 done("x.grp.foundations.subgroup-lattice.15")
 
 # Exercise 19 (instances)
@@ -494,4 +534,10 @@ for n in range(1, 61):
     assert longest_chain(cyclic(n)) == sum(sp.factorint(n).values())
 assert longest_chain(S3) == 2 and longest_chain(D4) == 3
 assert sorted({len(A) for A in D4.subgroups()}) == [1, 2, 4, 8]
+# The remark on A_6: order 360, Omega(360) = 6, m! < 360 for 2 <= m <= 5, and every divisor m >= 6
+# of 360 is composite, so Omega(360/m) <= 4.
+assert sp.factorial(6) // 2 == 360 and sum(sp.factorint(360).values()) == 6
+assert all(sp.factorial(m) % 360 != 0 for m in range(2, 6))
+assert all(not sp.isprime(m) and sum(sp.factorint(360 // m).values()) <= 4
+           for m in sp.divisors(360) if m >= 6)
 print("ok x.grp.foundations.subgroup-lattice.19 (instances)")

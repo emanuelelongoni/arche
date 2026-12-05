@@ -108,7 +108,7 @@ connections:
     reason: Every intersection of subgroups is a subgroup, but a union of two is one only when the two are nested.
 checks:
   scripts: [checks/subgroups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 9, open: 0, note: "one round so far: round 1 read the whole lesson, front matter included"}
 ---
 
 # Subgroups and the subgroup tests
@@ -119,7 +119,7 @@ A group often sits inside a larger one: the even integers inside the integers, t
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.foundations.pair-evens-and-rotations check=script -->
+<!-- unit: kind=pair id=grp.foundations.pair-evens-and-rotations check=attacked,script -->
 **Two groups inside groups, and two near misses.**
 
 *Case 1: inside the integers under addition.* Let $E$ be the set of even integers and $N$ the set of non-negative integers, both inside $(\mathbb{Z}, +)$.
@@ -148,13 +148,13 @@ The two subsets that are groups have all three properties, and those are exactly
 
 The identity is different: it follows from the other two, as long as the subset is not empty. If $h$ is in the subset and the subset is closed under inverses and products, then $e = h h^{-1}$ is in it. The reflections are not closed under products and miss $e$; the non-negative integers contain $0$ although they are not closed under negation, so containing the identity does not give inverses either. These observations are the subgroup tests ([[grp.foundations.subgroup-tests]]).
 
-In a finite group, closure under the operation alone is enough ([[grp.foundations.finite-subgroup-test]]): the rotations form a finite set closed under products, and that already forces the identity and inverses into it. The non-negative integers show that in an infinite group it is not enough.
+In a finite group, closure under the operation alone is enough for a non-empty subset ([[grp.foundations.finite-subgroup-test]]): the rotations form a finite set closed under products, and that already forces the identity and inverses into it. The non-negative integers show that in an infinite group it is not enough.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.foundations.subgroup check=none -->
+<!-- unit: kind=definition id=grp.foundations.subgroup check=attacked -->
 **Definition (subgroup).** A *subgroup* of $G$ is a subset $H \subseteq G$ such that the product of any two elements of $H$ lies in $H$, and $H$ is a group under the product of $G$ restricted to $H$. We write $H \le G$.
 
 - *Proper and trivial.* $H < G$ means $H \le G$ and $H \ne G$; such an $H$ is a *proper* subgroup. Every group has the subgroups $G$ and $\lbrace e \rbrace$, the *trivial* subgroup.
@@ -172,12 +172,12 @@ In a finite group, closure under the operation alone is enough ([[grp.foundation
 - *Subgroups of subgroups.* If $H \subseteq K$ are both subgroups of $G$, then $H \le K$: the product of $K$ is the product of $G$ restricted to $K$, so restricting it further to $H$ gives the product of $G$ restricted to $H$, under which $H$ is a group. Conversely, if $H \le K$ and $K \le G$, then $H \le G$, for the same reason. So $\le$ is transitive, and for subgroups of one group it agrees with inclusion.
 - The operation must be the one of $G$. A subset of $G$ that is a group under some other operation is not a subgroup ([[grp.foundations.false-group-inside-is-subgroup]]).
 
-<!-- unit: kind=theorem id=grp.foundations.subgroup-identity check=none -->
+<!-- unit: kind=theorem id=grp.foundations.subgroup-identity check=attacked -->
 **Lemma (a subgroup has the identity and the inverses of the group).** Let $H \subseteq G$ be closed under the product, and suppose that $H$ is a group under the restricted product, with identity $f$. Then $f = e$, and for each $h \in H$ the inverse of $h$ in $H$ is $h^{-1}$, its inverse in $G$.
 
 The hypothesis that $G$ is a group, and not only a monoid, is needed: [[grp.foundations.false-group-needs-ambient-identity]].
 
-<!-- unit: kind=theorem id=grp.foundations.subgroup-tests check=none -->
+<!-- unit: kind=theorem id=grp.foundations.subgroup-tests check=attacked -->
 **Theorem (the subgroup tests).** For a subset $H$ of $G$ the following are equivalent.
 
 1. $H \le G$.
@@ -187,12 +187,12 @@ The hypothesis that $G$ is a group, and not only a monoid, is needed: [[grp.foun
 
 Statement 4 with $a^{-1} b$ in place of $a b^{-1}$ is also equivalent; the proof is the same with the factors in the other order. The condition $H \ne \emptyset$ cannot be dropped from 3 or 4: the empty set satisfies the rest of each vacuously (Exercise 8).
 
-<!-- unit: kind=theorem id=grp.foundations.finite-subgroup-test check=none -->
+<!-- unit: kind=theorem id=grp.foundations.finite-subgroup-test check=attacked -->
 **Theorem (the finite subgroup test).** Let $H$ be a non-empty finite subset of $G$ with $ab \in H$ for all $a, b \in H$. Then $H \le G$.
 
-More generally, the same conclusion holds for a non-empty subset $H$, finite or not, that is closed under the product and in which every element has finite order; Proof A below proves this form. Neither hypothesis can simply be dropped: a closed subset that is not a subgroup must be infinite and must contain an element of infinite order ([[grp.foundations.false-closed-subset-is-subgroup]]).
+More generally, the same conclusion holds for a non-empty subset $H$, finite or not, that is closed under the product and in which every element has finite order; Proof A below proves this form. Neither finiteness, in the first form, nor finite order, in the general form, can simply be dropped ([[grp.foundations.false-closed-subset-is-subgroup]] gives witnesses), and a witness must have both features: a non-empty closed subset that is not a subgroup is infinite and contains an element of infinite order. Nor can non-emptiness be dropped, since the empty set is closed under the product and is not a subgroup.
 
-<!-- unit: kind=theorem id=grp.foundations.powers-form-a-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.foundations.powers-form-a-subgroup check=attacked -->
 **Theorem (the powers of an element form a subgroup).** Let $a \in G$ and let
 
 $$\langle a \rangle = \lbrace a^k : k \in \mathbb{Z} \rbrace$$
@@ -206,19 +206,19 @@ be the set of its powers.
 
 $\langle a \rangle$ is the *cyclic subgroup generated by $a$*. Lesson [[lesson.grp.foundations.order-of-power]] described the sets $\langle a^k \rangle$ before they were known to be subgroups ([[grp.foundations.powers-of-a-power]]); by statement 1 each of them is one. Groups that equal $\langle a \rangle$ for some $a$ are the cyclic groups of [[grp.foundations.cyclic-group]].
 
-<!-- unit: kind=theorem id=grp.foundations.intersection-of-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.foundations.intersection-of-subgroups check=attacked -->
 **Theorem (intersections of subgroups).** Let $(H_i)_{i \in I}$ be a non-empty family of subgroups of $G$, finite or infinite. Then $\bigcap_{i \in I} H_i$ is a subgroup of $G$.
 
 Consequently, for every subset $S$ of $G$ there is a smallest subgroup containing $S$: the intersection of all subgroups of $G$ that contain $S$ (the family is not empty, since $G$ is in it). It is the subgroup generated by $S$, [[grp.foundations.generated-subgroup]], the subject of [[lesson.grp.foundations.generated-subgroup]]. For $S$ with the one element $a$, it is $\langle a \rangle$, by statement 2 of [[grp.foundations.powers-form-a-subgroup]].
 
-<!-- unit: kind=theorem id=grp.foundations.union-of-two-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.foundations.union-of-two-subgroups check=attacked -->
 **Theorem (unions of two subgroups).** Let $H, K \le G$. Then $H \cup K$ is a subgroup of $G$ if and only if $H \subseteq K$ or $K \subseteq H$.
 
 Consequently no group is the union of two proper subgroups.
 
 Three subgroups behave differently: [[grp.foundations.false-never-union-of-three]].
 
-<!-- unit: kind=theorem id=grp.foundations.subgroups-of-z check=none -->
+<!-- unit: kind=theorem id=grp.foundations.subgroups-of-z check=attacked -->
 **Theorem (the subgroups of the integers).** For an integer $n$ write $n\mathbb{Z} = \lbrace nk : k \in \mathbb{Z} \rbrace$.
 
 1. For every integer $n$, $n\mathbb{Z}$ is a subgroup of $(\mathbb{Z}, +)$, and $n\mathbb{Z} = (-n)\mathbb{Z}$.
@@ -226,14 +226,14 @@ Three subgroups behave differently: [[grp.foundations.false-never-union-of-three
 
 So the subgroups of $\mathbb{Z}$ are $\lbrace 0 \rbrace = 0\mathbb{Z}$, $\mathbb{Z} = 1\mathbb{Z}$, $2\mathbb{Z}$, $3\mathbb{Z}$, and so on, each listed once. The same is false for the rationals: [[grp.foundations.false-subgroups-of-q-are-multiples]].
 
-<!-- unit: kind=theorem id=grp.foundations.union-of-chain check=none -->
+<!-- unit: kind=theorem id=grp.foundations.union-of-chain check=attacked -->
 **Theorem (unions of chains).** Let $(H_i)_{i \in I}$ be a non-empty family of subgroups of $G$ that is a *chain*: for all $i, j \in I$, $H_i \subseteq H_j$ or $H_j \subseteq H_i$. Then $\bigcup_{i \in I} H_i$ is a subgroup of $G$. In particular, if $H_1 \subseteq H_2 \subseteq H_3 \subseteq \cdots$ are subgroups of $G$, their union is a subgroup.
 
 Without the chain condition the union need not be a subgroup ([[grp.foundations.false-union-of-subgroups]]). A version with no surrounding group, in which the groups $G_1 \le G_2 \le \cdots$ are given one inside the next and the union is to be made into a group, is Exercise 16.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.foundations.subgroup-identity.proof-idempotent-is-identity of=grp.foundations.subgroup-identity check=none -->
+<!-- unit: kind=proof id=grp.foundations.subgroup-identity.proof-idempotent-is-identity of=grp.foundations.subgroup-identity check=attacked -->
 **Proof that a subgroup has the identity and the inverses of the group.**
 
 *Idea.* The identity $f$ of $H$ satisfies $ff = f$. In $G$ the element $f$ has an inverse, and cancelling one factor $f$ leaves $f = e$.
@@ -247,7 +247,7 @@ Let $h \in H$ and let $h'$ be its inverse in $H$, so that $h h' = f$ and $h' h =
 
 The cancellation needs $f$ to have an inverse in the surrounding structure. Inside a monoid it may have none, and then the lemma fails ([[grp.foundations.false-group-needs-ambient-identity]]). Any element of $H$ would serve in place of $f$: from $fh = h = eh$, cancelling $h$ on the right gives $f = e$ as well. That is the same idea, cancellation in $G$, applied to another equation.
 
-<!-- unit: kind=proof id=grp.foundations.subgroup-tests.proof-tests-are-equivalent of=grp.foundations.subgroup-tests check=none -->
+<!-- unit: kind=proof id=grp.foundations.subgroup-tests.proof-tests-are-equivalent of=grp.foundations.subgroup-tests check=attacked -->
 **Proof of the subgroup tests.**
 
 *Idea.* Statements 2 and 3 are the definition with what the lemma gives written out. From closure under $(a, b) \mapsto a b^{-1}$ alone, the identity, the inverses and the products come back one after another: $e = a a^{-1}$, then $b^{-1} = e b^{-1}$, then $ab = a (b^{-1})^{-1}$.
@@ -265,7 +265,7 @@ The cancellation needs $f$ to have an inverse in the surrounding structure. Insi
 *Uses.* [[grp.foundations.subgroup-identity]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.closed-subset]].
 *Packaging.* A cycle of implications, each direct.
 
-<!-- unit: kind=proof id=grp.foundations.finite-subgroup-test.proof-inverse-is-a-power of=grp.foundations.finite-subgroup-test check=none -->
+<!-- unit: kind=proof id=grp.foundations.finite-subgroup-test.proof-inverse-is-a-power of=grp.foundations.finite-subgroup-test check=attacked -->
 **Proof A of the finite subgroup test: the inverse is a positive power.**
 
 *Idea.* Every positive power of an element of $H$ lies in $H$. If $a$ has order $n$, then $a^{-1} = a^{n-1}$, so the inverse is a positive power, or is $e = a^n$ itself.
@@ -281,7 +281,7 @@ So $H$ is non-empty and closed under the product and under inverses, and $H \le 
 *Uses.* [[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.subgroup-tests]].
 *Packaging.* Direct, with an induction on the exponent and a pigeonhole on the powers ([[tech.pigeonhole-on-powers]]).
 
-<!-- unit: kind=proof id=grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset of=grp.foundations.finite-subgroup-test check=none -->
+<!-- unit: kind=proof id=grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset of=grp.foundations.finite-subgroup-test check=attacked -->
 **Proof B of the finite subgroup test: left multiplication permutes $H$.**
 
 *Idea.* Multiplying every element of $H$ on the left by a fixed $a \in H$ maps the finite set $H$ into itself without collisions, so it is onto. Then $a$ itself, and $e$ too once it is known to lie in $H$, are values of the map.
@@ -299,7 +299,7 @@ The element $a \in H$ was arbitrary, so $H$ is closed under inverses, and $H \le
 
 **Comparing the two proofs.** Proof A uses finiteness only through the powers of one element at a time: it needs every element of $H$ to have finite order, and nothing about the size of $H$. So it proves the general form of the theorem, for instance that a non-empty set of roots of unity closed under multiplication is a subgroup of the non-zero complex numbers, however many elements it has. Proof B uses the size of $H$ as a whole: it needs $H$ finite, but it says more about one element, that $aH = H$ for every $a \in H$. That is the first step of the counting with cosets that leads to Lagrange's theorem ([[grp.cosets.lagrange]]). With small changes both arguments run in a finite monoid in which cancellation holds, and there they show that such a monoid is a group: Proof B corresponds to [[grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto]] and Proof A to [[grp.foundations.finite-cancellative-monoid.proof-powers-repeat]].
 
-<!-- unit: kind=proof id=grp.foundations.powers-form-a-subgroup.proof-exponent-laws of=grp.foundations.powers-form-a-subgroup check=none -->
+<!-- unit: kind=proof id=grp.foundations.powers-form-a-subgroup.proof-exponent-laws of=grp.foundations.powers-form-a-subgroup check=attacked -->
 **Proof that the powers of an element form a subgroup.**
 
 *Idea.* The laws of exponents turn products and inverses of powers of $a$ into sums and negatives of exponents, and the integers are closed under both.
@@ -315,7 +315,7 @@ The element $a \in H$ was arbitrary, so $H$ is closed under inverses, and $H \le
 *Uses.* [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]], [[grp.foundations.subgroup]].
 *Packaging.* Direct; statement 2 by induction on the exponent.
 
-<!-- unit: kind=proof id=grp.foundations.intersection-of-subgroups.proof-test-in-each-member of=grp.foundations.intersection-of-subgroups check=none -->
+<!-- unit: kind=proof id=grp.foundations.intersection-of-subgroups.proof-test-in-each-member of=grp.foundations.intersection-of-subgroups check=attacked -->
 **Proof that an intersection of subgroups is a subgroup.**
 
 *Idea.* The one-step test is a condition on pairs of elements. A pair in the intersection is a pair in every member, and every member passes the test.
@@ -327,7 +327,7 @@ For the consequence: let $S \subseteq G$ and let $D_S$ be the intersection of al
 *Uses.* [[grp.foundations.subgroup-tests]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference of=grp.foundations.union-of-two-subgroups check=none -->
+<!-- unit: kind=proof id=grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference of=grp.foundations.union-of-two-subgroups check=attacked -->
 **Proof of the theorem on unions of two subgroups.**
 
 *Idea.* If neither subgroup contains the other, take $h$ in $H$ but not in $K$, and $k$ in $K$ but not in $H$. The product $hk$ cannot lie in $H$, since then $k$ would, and cannot lie in $K$, since then $h$ would.
@@ -348,7 +348,7 @@ So $H \cup K$ is not a subgroup.
 
 The same idea can be packaged directly: if $H \cup K$ is a subgroup and $K \not\subseteq H$, fix $k \in K$ outside $H$; for each $h \in H$ the product $hk$ lies in $H \cup K$ but not in $H$, so it lies in $K$, and $h = (hk)k^{-1} \in K$. So $H \subseteq K$. Exercise 14 gives the consequence a second proof, by another route: an element outside a proper subgroup multiplies everything into the complement.
 
-<!-- unit: kind=proof id=grp.foundations.subgroups-of-z.proof-least-positive-element of=grp.foundations.subgroups-of-z check=none -->
+<!-- unit: kind=proof id=grp.foundations.subgroups-of-z.proof-least-positive-element of=grp.foundations.subgroups-of-z check=attacked -->
 **Proof A of the theorem on the subgroups of $\mathbb{Z}$: divide by the least positive member.**
 
 *Idea.* A non-zero subgroup $H$ of $\mathbb{Z}$ has a least positive element $n$. Divide any member $m$ by $n$: the remainder $m - qn$ is again a member, non-negative and smaller than $n$, so it is $0$.
@@ -365,7 +365,7 @@ The same idea can be packaged directly: if $H \cup K$ is a subgroup and $K \not\
 *Uses.* [[grp.foundations.subgroup-tests]]; division with remainder in $\mathbb{Z}$.
 *Packaging.* Direct, with a least element ([[tech.take-least-exponent-and-divide]]); the step $r = 0$ is by contradiction with minimality.
 
-<!-- unit: kind=proof id=grp.foundations.subgroups-of-z.proof-gcd-of-the-members of=grp.foundations.subgroups-of-z check=none -->
+<!-- unit: kind=proof id=grp.foundations.subgroups-of-z.proof-gcd-of-the-members of=grp.foundations.subgroups-of-z check=attacked -->
 **Proof B of statement 2: the greatest common divisor of finitely many members is a member.**
 
 *Idea.* A subgroup of $\mathbb{Z}$ contains every integer combination $c_1 m_1 + \dots + c_k m_k$ of its members, so by Bézout's identity it contains the greatest common divisor of any finitely many of them. A list whose greatest common divisor is as small as possible gives a member dividing all the others.
@@ -385,9 +385,9 @@ So $H \subseteq g\mathbb{Z}$, and $g\mathbb{Z} \subseteq H$ because $g \in H$. S
 *Uses.* [[grp.foundations.subgroup-tests]]; Bézout's identity.
 *Packaging.* Direct, with an extremal choice (a list of least greatest common divisor).
 
-**Comparing the two proofs.** Proof A needs only division with remainder; Proof B needs Bézout's identity, whose usual proof is Proof A applied to the set of integer combinations of $m_1, \dots, m_k$. So at bottom both rest on the least element of a set of positive integers, and they are less different than they look. What Proof B shows that Proof A hides is how the generator is reached: as an integer combination of finitely many members. That form gives $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$ at once (Exercise 5). Proof A is the one that generalises to other settings: the same division by the least positive exponent finds the order of an element ([[grp.foundations.order-of-element.proof-divide-by-the-least-exponent]]) and the subgroups of every cyclic group ([[grp.foundations.subgroups-of-cyclic]]). Neither proof works in $\mathbb{Q}$, where a subgroup can have positive elements and no least one, nor finitely many members whose greatest common divisor divides all the others ([[grp.foundations.false-subgroups-of-q-are-multiples]]).
+**Comparing the two proofs.** Proof A needs only division with remainder; Proof B needs Bézout's identity, whose usual proof is Proof A applied to the set of integer combinations of $m_1, \dots, m_k$. So at bottom both rest on the least element of a set of positive integers, and they are less different than they look. What Proof B shows that Proof A hides is how the generator is reached: as an integer combination of finitely many members. That form gives $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$ at once (Exercise 5). Proof A is the one that generalises to other settings: the same division by the least positive exponent finds the order of an element ([[grp.foundations.order-of-element.proof-divide-by-the-least-exponent]]) and the subgroups of every cyclic group ([[grp.foundations.subgroups-of-cyclic]]). Neither proof works in $\mathbb{Q}$, where a subgroup can have positive elements and no least one, nor a member of which all the others are integer multiples ([[grp.foundations.false-subgroups-of-q-are-multiples]]).
 
-<!-- unit: kind=proof id=grp.foundations.union-of-chain.proof-two-elements-in-one-member of=grp.foundations.union-of-chain check=none -->
+<!-- unit: kind=proof id=grp.foundations.union-of-chain.proof-two-elements-in-one-member of=grp.foundations.union-of-chain check=attacked -->
 **Proof that the union of a chain of subgroups is a subgroup.**
 
 *Idea.* Any two elements of the union lie in two members of the chain, and one of those two members contains the other; so both elements lie in a single member, where the test can be run.
@@ -401,9 +401,9 @@ The chain condition is used once, to put two elements in one member. A union of 
 
 ## Examples and false neighbours
 
-The false statements at the end of this section are the main theorems with one hypothesis dropped, or with the surrounding structure changed. Dropping $H \ne \emptyset$ from the tests: Exercise 8. Dropping finiteness from the finite subgroup test: [[grp.foundations.false-closed-subset-is-subgroup]]. Dropping "the operation of $G$" from the definition: [[grp.foundations.false-group-inside-is-subgroup]]. Dropping "$G$ is a group" from the lemma on the identity: [[grp.foundations.false-group-needs-ambient-identity]]. Dropping the chain condition: [[grp.foundations.false-union-of-subgroups]]. Replacing two subgroups by three: [[grp.foundations.false-never-union-of-three]]. Replacing $\mathbb{Z}$ by $\mathbb{Q}$: [[grp.foundations.false-subgroups-of-q-are-multiples]]. The theorem on intersections has no hypothesis to drop except that the members are subgroups; an intersection of subsets closed under the product is again closed under the product, so the subgroup tests are the right thing to intersect. The last false statement, on squares, is a natural set that looks like a subgroup.
+The false statements at the end of this section are the main theorems with one hypothesis dropped, or with the surrounding structure changed. Dropping $H \ne \emptyset$ from the tests: Exercise 8. Dropping finiteness from the finite subgroup test: [[grp.foundations.false-closed-subset-is-subgroup]]. Dropping "the operation of $G$" from the definition: [[grp.foundations.false-group-inside-is-subgroup]]. Dropping "$G$ is a group" from the lemma on the identity: [[grp.foundations.false-group-needs-ambient-identity]]. Dropping the chain condition: [[grp.foundations.false-union-of-subgroups]]. Replacing two subgroups by three: [[grp.foundations.false-never-union-of-three]]. Replacing $\mathbb{Z}$ by $\mathbb{Q}$: [[grp.foundations.false-subgroups-of-q-are-multiples]]. The theorem on intersections has two hypotheses. Dropping that the family is non-empty leaves the intersection undefined as a subset of $G$; with the convention that the intersection of an empty family is $G$, the theorem holds for the empty family too. Dropping that the members are subgroups gives nothing, since a family with one member is its own intersection; but the same argument shows that an intersection of subsets closed under the product is again closed under the product. The last false statement, on squares, is a natural set that looks like a subgroup.
 
-<!-- unit: kind=example id=grp.foundations.eg-subgroups-of-numbers-and-matrices check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-subgroups-of-numbers-and-matrices check=attacked -->
 **Example (subgroups among numbers and matrices).** In each line the smaller set is a subgroup of the larger, by the test named.
 
 - *The two extremes.* In every group $G$: $\lbrace e \rbrace \le G$ and $G \le G$. Statement 2 of [[grp.foundations.subgroup-tests]] holds for both at once.
@@ -413,7 +413,7 @@ The false statements at the end of this section are the main theorems with one h
 - *Matrices.* $GL_n(\mathbb{R}) \le GL_n(\mathbb{C})$ ([[grp.foundations.eg-invertible-matrices]]): a real matrix $B$ with $\det B \ne 0$ has inverse $(\det B)^{-1} \operatorname{adj} B$, whose entries are real, so for real invertible $A$ and $B$ the product $A B^{-1}$ is real and invertible. The *special linear group* $SL_n(\mathbb{R}) = \lbrace A : \det A = 1 \rbrace$ is a subgroup of $GL_n(\mathbb{R})$, because $\det(A B^{-1}) = \det A / \det B = 1$. The matrices of determinant $2$ are not: $\det(AB) = 4$ for two of them, and the identity matrix has determinant $1$.
 - *Non-examples in $\mathbb{Z}$.* The odd integers: $1 + 1 = 2$ is even, and $0$ is not odd. The natural numbers $0, 1, 2, \dots$: closed under addition, with $0$, but $-1$ is missing.
 
-<!-- unit: kind=example id=grp.foundations.eg-subgroups-of-small-groups check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-subgroups-of-small-groups check=attacked,script -->
 **Example (every subgroup of three small groups).**
 
 *$\mathbb{Z}/6$, the residues modulo $6$ under addition* ([[grp.foundations.eg-residues-under-addition]]). Four subgroups: $\lbrace 0 \rbrace$, $\lbrace 0, 3 \rbrace$, $\lbrace 0, 2, 4 \rbrace$ and $\mathbb{Z}/6$. Each is closed under addition and contains the negatives of its elements. There are no others. A subgroup contains all multiples of each of its elements (statement 2 of [[grp.foundations.powers-form-a-subgroup]], in additive notation). The multiples of $1$ or of $5$ are all six residues; those of $2$ or of $4$ are $0, 2, 4$; those of $3$ are $0, 3$. A subgroup containing $3$ and one of $2, 4$ contains $3 - 2 = 1$ or $3 - 4 = 5$, and so everything.
@@ -422,16 +422,16 @@ The false statements at the end of this section are the main theorems with one h
 
 *$S_3$* ([[grp.zoo.s3]]). Six subgroups: $\lbrace e \rbrace$; the three subgroups $\lbrace e, (1\,2) \rbrace$, $\lbrace e, (1\,3) \rbrace$, $\lbrace e, (2\,3) \rbrace$; the subgroup $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ of rotations of a triangle; and $S_3$. There are no others. A subgroup containing two different transpositions contains their product, a $3$-cycle; for instance $(1\,2)(1\,3) = (1\,3\,2)$. A subgroup containing a $3$-cycle $c$ contains $e, c, c^2$, and if it also contains a transposition $t$, it contains $ct$ and $c^2 t$, which are the other two transpositions; so it is $S_3$. So a subgroup other than $S_3$ either has no $3$-cycle and at most one transposition, or has the two $3$-cycles and no transposition.
 
-In all three groups the number of subgroups differs from the number of elements, and two subgroups of the same size need not be the same subgroup.
+The number of subgroups is not the number of elements in $\mathbb{Z}/6$ ($4$ against $6$) or in $V_4$ ($5$ against $4$); in $S_3$ both are $6$. And two subgroups of the same size need not be the same subgroup.
 
-<!-- unit: kind=example id=grp.foundations.eg-powers-of-a-sixth-root-of-unity check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-powers-of-a-sixth-root-of-unity check=attacked,script -->
 **Example (the powers of a root of unity).** Let $\omega = \cos(2\pi/6) + i \sin(2\pi/6)$, a complex number with $\omega^6 = 1$ and $\omega^k \ne 1$ for $1 \le k \le 5$; so $|\omega| = 6$ in $\mathbb{C}^{\ast}$. By [[grp.foundations.powers-form-a-subgroup]], $\langle \omega \rangle = \lbrace 1, \omega, \omega^2, \omega^3, \omega^4, \omega^5 \rbrace$, six elements, although the listing $\omega^k$, $k \in \mathbb{Z}$, names each of them infinitely often: $\omega^{k} = \omega^{k+6}$. Its subgroups of powers are
 
 $$\langle \omega^2 \rangle = \langle \omega^4 \rangle = \lbrace 1, \omega^2, \omega^4 \rbrace, \qquad \langle \omega^3 \rangle = \lbrace 1, -1 \rbrace, \qquad \langle \omega^5 \rangle = \langle \omega \rangle, \qquad \langle \omega^0 \rangle = \lbrace 1 \rbrace ,$$
 
 with $\omega^3 = -1$. So $\langle \omega^2 \rangle$ is a proper subgroup of $\langle \omega \rangle$, while for $\eta = \omega^2$, of order $3$, $\langle \eta^2 \rangle = \langle \omega^4 \rangle = \langle \eta \rangle$: squaring loses nothing when the order is odd, as [[grp.foundations.powers-of-a-power]] predicts. In $\mathbb{Q}^{\ast}$, by contrast, $\langle 2 \rangle = \lbrace 2^k : k \in \mathbb{Z} \rbrace = \lbrace \dots, \tfrac14, \tfrac12, 1, 2, 4, \dots \rbrace$ is infinite, and $\langle 4 \rangle$ is a proper subgroup of it, as $2 \notin \langle 4 \rangle$.
 
-<!-- unit: kind=example id=grp.foundations.eg-finite-groups-of-matrices check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-finite-groups-of-matrices check=attacked,script -->
 **Example (finite groups of matrices: the symmetries of a square and $Q_8$).** The finite subgroup test turns a closure computation into a proof that a set of matrices is a group.
 
 *The symmetries of a square.* Let $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, the quarter turn, and $S = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$, the reflection in the horizontal axis. The eight matrices $R^k$ and $R^k S$, $0 \le k \le 3$, are different, and the product of any two of them is again one of them; the relations behind this are $R^4 = I$, $S^2 = I$ and $S R = R^{-1} S$. They form a non-empty finite subset of $GL_2(\mathbb{R})$ closed under multiplication, so by [[grp.foundations.finite-subgroup-test]] they form a subgroup of $GL_2(\mathbb{R})$, with no need to check inverses separately. Each of the eight is an isometry of the plane, so they also form a subgroup of the group of isometries of the plane ([[grp.zoo.euclidean-plane]]): the symmetries of the square with corners $(1, 0)$, $(0, 1)$, $(-1, 0)$, $(0, -1)$, a copy of $D_4$ ([[grp.zoo.d4]]). The same reasoning, with the rotation by $2\pi/n$ in place of $R$, places $D_n$ inside the isometries of the plane ([[grp.zoo.dn]]).
@@ -442,7 +442,7 @@ $$\mathbf{i} = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}, \qquad \mathbf{j} 
 
 Then $\mathbf{i}^2 = \mathbf{j}^2 = \mathbf{k}^2 = -I$, and the eight matrices $\pm I, \pm \mathbf{i}, \pm \mathbf{j}, \pm \mathbf{k}$ are closed under multiplication: for instance $\mathbf{j}\mathbf{i} = -\mathbf{k}$, $\mathbf{j}\mathbf{k} = \mathbf{i}$, $\mathbf{k}\mathbf{i} = \mathbf{j}$. By the finite subgroup test they form a subgroup of $GL_2(\mathbb{C})$ of order $8$, a copy of $Q_8$ ([[grp.zoo.q8]]). Its elements other than $\pm I$ have order $4$, and $-I$ is its only element of order $2$.
 
-<!-- unit: kind=example id=grp.foundations.eg-rotation-scaling-matrices check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-rotation-scaling-matrices check=attacked,script -->
 **Example (a copy of the non-zero complex numbers among the real matrices).** For real $a, b$, not both $0$, let
 
 $$M(a, b) = \begin{pmatrix} a & b \\ -b & a \end{pmatrix} ,$$
@@ -455,14 +455,14 @@ and let $T$ be the set of all these matrices. Since $\det M(a, b) = a^2 + b^2 > 
 
 The rule for products is the rule $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$ for complex numbers, so $T$ is a copy of $\mathbb{C}^{\ast}$ inside $GL_2(\mathbb{R})$, and in particular $T$ is abelian although $GL_2(\mathbb{R})$ is not. The group axioms of $T$ were not checked one by one: sitting inside a known group, $T$ needed only the test.
 
-<!-- unit: kind=example id=grp.foundations.eg-chain-of-roots-of-unity check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-chain-of-roots-of-unity check=attacked -->
 **Example (a union of a chain of finite subgroups).** In $\mathbb{C}^{\ast}$ let $\mu_{2^k} = \lbrace z : z^{2^k} = 1 \rbrace$ for $k \ge 0$. If $z^{2^k} = 1$ then $z^{2^{k+1}} = (z^{2^k})^2 = 1$, so
 
 $$\mu_1 \subseteq \mu_2 \subseteq \mu_4 \subseteq \mu_8 \subseteq \cdots ,$$
 
 a chain of subgroups, each finite. By [[grp.foundations.union-of-chain]] their union $\mu_{2^\infty} = \lbrace z : z^{2^k} = 1 \text{ for some } k \ge 0 \rbrace$ is a subgroup of $\mathbb{C}^{\ast}$. It is infinite: $\zeta_k = \cos(2\pi/2^k) + i \sin(2\pi/2^k)$ has order $2^k$, so the $\zeta_k$ are different for different $k$. Yet every element has finite order, a power of $2$. And $\mu_{2^\infty}$ is none of the $\mu_{2^k}$, because $\zeta_{k+1} \notin \mu_{2^k}$. By the general form of [[grp.foundations.finite-subgroup-test]], every non-empty subset of $\mu_{2^\infty}$ closed under multiplication is a subgroup, although such a subset may be infinite. This is the Prüfer $2$-group of [[grp.zoo.q-and-q-mod-z]].
 
-<!-- unit: kind=false-statement id=grp.foundations.false-closed-subset-is-subgroup check=none -->
+<!-- unit: kind=false-statement id=grp.foundations.false-closed-subset-is-subgroup check=attacked -->
 **False: "a non-empty subset of a group that is closed under the operation is a subgroup".**
 
 *Why it is tempting.* It holds in every finite group ([[grp.foundations.finite-subgroup-test]]), and in the rotations of a square, the first example most people meet, closure is the only thing one checks.
@@ -473,7 +473,7 @@ a chain of subgroups, each finite. By [[grp.foundations.union-of-chain]] their u
 
 *Where the argument fails.* In Proof A ([[grp.foundations.finite-subgroup-test.proof-inverse-is-a-power]]) the step "$a$ has finite order" fails: $1$ has infinite order in $\mathbb{Z}$, so no positive multiple of $1$ is $0$ and its inverse $-1$ is not a positive multiple. In Proof B ([[grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset]]) the step "injective, hence onto" fails: $x \mapsto 1 + x$ maps the positive integers injectively into themselves and misses $1$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-group-inside-is-subgroup check=none -->
+<!-- unit: kind=false-statement id=grp.foundations.false-group-inside-is-subgroup check=attacked -->
 **False: "a subset of a group that is a group under some operation is a subgroup".**
 
 *Why it is tempting.* "A group sitting inside a group" sounds like a definition of a subgroup.
@@ -482,7 +482,7 @@ a chain of subgroups, each finite. By [[grp.foundations.union-of-chain]] their u
 
 *Where the argument fails.* The definition of [[grp.foundations.subgroup]] asks that the subset be a group under the restriction of the operation of $G$. Under addition of reals, $\mathbb{R}_{>0}$ is closed but has no neutral element; under addition of integers, the set $\lbrace 0, \dots, n - 1 \rbrace$ is not even closed. Addition modulo $n$ is a different operation, which agrees with addition of integers only on pairs whose sum is less than $n$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-group-needs-ambient-identity check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-group-needs-ambient-identity check=attacked,script -->
 **False: "a subset of a monoid that is a group under the restricted operation contains the identity of the monoid".** In particular, false: "a set of residues modulo $n$ that is a group under multiplication modulo $n$ contains $1$".
 
 *Why it is tempting.* Inside a group it is true ([[grp.foundations.subgroup-identity]]), and the residues modulo $n$ under multiplication form a monoid with identity $1$ that looks much like a group.
@@ -497,7 +497,7 @@ A second witness among matrices: the real $2 \times 2$ matrices $A_t$ with all f
 
 *Where the argument fails.* The proof of [[grp.foundations.subgroup-identity]] cancels $f$ from $ff = fe$, which needs $f$ to have an inverse in the surrounding structure. Here $6 \cdot 6 \equiv 6 \cdot 1$ but $6 \not\equiv 1$: $6$ is not a unit modulo $10$, and $A_{1/2}$ has determinant $0$. The groups inside a monoid $M$ that do contain its identity are exactly the subgroups of its group of units ([[grp.foundations.units-of-a-monoid]]): each element of such a group has an inverse there, which is a two-sided inverse in $M$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-union-of-subgroups check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-union-of-subgroups check=attacked,script -->
 **False: "the union of two subgroups is a subgroup".**
 
 *Why it is tempting.* The intersection of two subgroups is one ([[grp.foundations.intersection-of-subgroups]]), and the union of a chain is one ([[grp.foundations.union-of-chain]]).
@@ -508,7 +508,7 @@ A second witness among matrices: the real $2 \times 2$ matrices $A_t$ with all f
 
 *Where the argument fails.* For a chain, two elements of the union lie in one member. Here $a$ and $b$ lie in no common member, and their product escapes both.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-never-union-of-three check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-never-union-of-three check=attacked,script -->
 **False: "no group is the union of three proper subgroups".**
 
 *Why it is tempting.* It is true for two ([[grp.foundations.union-of-two-subgroups]]), and three subgroups seem no more able to cover a group than two.
@@ -517,7 +517,7 @@ A second witness among matrices: the real $2 \times 2$ matrices $A_t$ with all f
 
 *Where the argument fails.* For two subgroups, $h \in H \setminus K$ and $k \in K \setminus H$ give a product $hk$ in neither $H$ nor $K$, and there is nowhere else for it to go. With a third subgroup $L$ it can go into $L$: in $V_4$, $ab = c$. Not every group is a union of three proper subgroups. A cyclic group is not a union of any proper subgroups, since a generator lies in none of them. And Exercise 15 shows that three proper subgroups covering a group all have index $2$, which rules out $S_3$, whose only subgroup with two cosets is the subgroup of rotations.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-subgroups-of-q-are-multiples check=none -->
+<!-- unit: kind=false-statement id=grp.foundations.false-subgroups-of-q-are-multiples check=attacked -->
 **False: "every subgroup of $(\mathbb{Q}, +)$ is $r\mathbb{Z} = \lbrace rk : k \in \mathbb{Z} \rbrace$ for some rational $r \ge 0$".**
 
 *Why it is tempting.* It is true for $\mathbb{Z}$ ([[grp.foundations.subgroups-of-z]]), and the rationals are the integers with denominators allowed.
@@ -526,7 +526,7 @@ A second witness among matrices: the real $2 \times 2$ matrices $A_t$ with all f
 
 *Where the argument fails.* Proof A of [[grp.foundations.subgroups-of-z]] takes the least positive element of the subgroup. In both witnesses, with every positive element $x$ the element $x/2$ is a smaller positive one, so there is no least. A subgroup of $\mathbb{Q}$ generated by finitely many elements is of the form $r\mathbb{Z}$: written over a common denominator $q$, its elements lie in $\frac1q \mathbb{Z}$, which multiplication by $q$ matches with $\mathbb{Z}$. So a witness cannot be generated by finitely many of its elements; that $\mathbb{Q}$ is not is [[grp.foundations.q-not-finitely-generated]].
 
-<!-- unit: kind=false-statement id=grp.foundations.false-squares-form-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-squares-form-subgroup check=attacked,script -->
 **False: "the squares of a group form a subgroup".**
 
 *Why it is tempting.* In an abelian group they do: $g^2 h^2 = (gh)^2$, $e = e^2$ and $(g^2)^{-1} = (g^{-1})^2$ (Exercise 6). In every non-abelian group of order less than $12$ they do as well.
@@ -541,11 +541,11 @@ A second witness of order $12$, where that second reason is not available: the d
 
 *No smaller witness.* The non-abelian groups of order less than $12$ are $S_3$, $D_4$, $Q_8$ and $D_5$ ([[grp.classification.order-up-to-15]]). Their squares are $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in $S_3$; $\lbrace e, r^2 \rbrace$ in $D_4$; $\lbrace \pm 1 \rbrace$ in $Q_8$; and the five rotations in $D_5$, because $r^{2k}$ runs through all powers of $r$ when $r$ has order $5$ and every reflection squares to $e$. Each is a subgroup.
 
-*Where the argument fails.* The abelian proof uses $g^2 h^2 = (gh)^2$, which holds for a pair exactly when $g$ and $h$ commute ([[grp.foundations.square-law-abelian]]). In $A_4$, $(1\,2\,3)^2 (1\,4\,2)^2 = (1\,2\,3)(1\,2\,4)$ is not the square of $(1\,3\,2)(1\,4\,2)$, nor of anything else.
+*Where the argument fails.* The abelian proof uses $g^2 h^2 = (gh)^2$, which holds for a pair exactly when $g$ and $h$ commute ([[grp.foundations.square-law-abelian]]). In $A_4$, $(1\,3\,2)^2 (1\,4\,2)^2 = (1\,2\,3)(1\,2\,4) = (1\,3)(2\,4)$ is not the square of $(1\,3\,2)(1\,4\,2) = (1\,4)(2\,3)$, whose square is $e$, nor of anything else.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.01 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.01 form=compute marking=rule level=1 check=attacked -->
 **Exercise 1.** Which of the following are subgroups of the group named? Answer yes or no for each, with a reason.
 
 (a) The multiples of $4$, in $(\mathbb{Z}, +)$.
@@ -596,7 +596,7 @@ A second witness of order $12$, where that second reason is not available: the d
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** List every subgroup of each of the following groups, and give the number of subgroups of each.
 
 (a) $\mathbb{Z}/8$, the residues modulo $8$ under addition.
@@ -622,7 +622,7 @@ Each set listed is a subgroup: each is a finite set closed under the operation (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness.
 
 (a) A non-empty subset $H$ of a group with $a^{-1} \in H$ for every $a \in H$ is a subgroup.
@@ -644,7 +644,7 @@ Each set listed is a subgroup: each is a finite set closed under the operation (
 
 (d) True. $\lbrace e \rbrace$ and $G$ are subgroups, and they differ when $G$ has more than one element.
 
-(e) False. $\mathbb{Z}/3$ has three elements and only the subgroups $\lbrace 0 \rbrace$ and $\mathbb{Z}/3$: a subgroup containing $1$ or $2$ contains all its multiples, and the multiples of $1$, and of $2$, are $0, 1, 2$. More generally, every group of prime order is a witness (see [[grp.foundations.false-union-of-subgroups]]).
+(e) False. $\mathbb{Z}/3$ has three elements and only the subgroups $\lbrace 0 \rbrace$ and $\mathbb{Z}/3$: a subgroup containing $1$ or $2$ contains all its multiples, and the multiples of $1$, and of $2$, are $0, 1, 2$. More generally, every group of odd prime order is a witness (see [[grp.foundations.false-union-of-subgroups]]); a group of order $2$ is not, having only two elements.
 
 **Techniques.** None from the registry. Each part reads off the definition, or tests it on one small group.
 
@@ -652,7 +652,7 @@ Each set listed is a subgroup: each is a finite set closed under the operation (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.04 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.04 form=prove marking=judged level=1 check=attacked -->
 **Exercise 4.** For an integer $n$ let $n\mathbb{Z} = \lbrace nk : k \in \mathbb{Z} \rbrace$.
 
 (a) Show that $n\mathbb{Z}$ is a subgroup of $(\mathbb{Z}, +)$ for every integer $n$, whether positive, negative or zero.
@@ -674,7 +674,7 @@ Each set listed is a subgroup: each is a finite set closed under the operation (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** For subsets $A, B$ of $\mathbb{Z}$ write $A + B = \lbrace a + b : a \in A,\ b \in B \rbrace$.
 
 (a) Find integers $d, l \ge 0$ with $12\mathbb{Z} + 18\mathbb{Z} = d\mathbb{Z}$ and $12\mathbb{Z} \cap 18\mathbb{Z} = l\mathbb{Z}$.
@@ -697,7 +697,7 @@ For (a): $\gcd(12, 18) = 6$ and $\operatorname{lcm}(12, 18) = 36$. $\blacksquare
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.06 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.06 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 6.** (a) Let $G$ be abelian and $n$ an integer. Show that $\lbrace g \in G : g^n = e \rbrace$ and $\lbrace g^n : g \in G \rbrace$ are subgroups of $G$.
 
 (b) Let $G$ be any group and $a \in G$. Show that $\lbrace g \in G : ga = ag \rbrace$ is a subgroup of $G$.
@@ -727,7 +727,7 @@ both upper triangular and invertible. By the two-step test the set is a subgroup
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.07 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.07 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 7.** Let $H \le G$ and let $a \in G$.
 
 (a) Suppose $a$ has finite order $n$, and $a^k \in H$ for some integer $k$ with $\gcd(k, n) = 1$. Show that $a \in H$.
@@ -753,7 +753,7 @@ A subgroup contains every integer power of each of its elements (statement 2 of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.08 form=find-flaw marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.08 form=find-flaw marking=rule level=1 check=attacked -->
 **Exercise 8.** Find the wrong step in the following argument, and say why it is wrong.
 
 *Claim.* Let $G$ be a group and let $S \subseteq G$ satisfy: $a b^{-1} \in S$ for all $a, b \in S$. Then $S$ is a subgroup of $G$.
@@ -772,11 +772,11 @@ A subgroup contains every integer power of each of its elements (statement 2 of 
 
 **Techniques.** [[tech.drop-a-hypothesis]]: the claim is the one-step test with the hypothesis $S \ne \emptyset$ removed, and the empty set shows that it is needed.
 
-**Where else.** The same omission would break [[grp.foundations.finite-subgroup-test]], whose hypothesis includes "non-empty", and the convention that the intersection of an empty family is $G$ is what keeps [[grp.foundations.intersection-of-subgroups]] from meeting the same problem.
+**Where else.** The same omission would break [[grp.foundations.finite-subgroup-test]], whose hypothesis includes "non-empty", while [[grp.foundations.intersection-of-subgroups]] avoids the same problem by asking for a non-empty family (with the convention that the intersection of an empty family is $G$, it would hold for the empty family too).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, in the wrong order, contain a proof of: *if $H$ is a finite non-empty subset of a group $G$ and $ab \in H$ for all $a, b \in H$, then $H \le G$*. Put the lines that belong in order. Two lines do not belong; say which, and why.
 
 A. Since $e$ lies in $H$, it is a value of $\lambda$: $e = ay$ for some $y \in H$, and multiplying on the left by $a^{-1}$ gives $y = a^{-1}$, so $a^{-1} \in H$.
@@ -803,7 +803,7 @@ Line B is not justified at this point. That the order of an element divides the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.10 form=fill-step marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.10 form=fill-step marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Supply the missing step marked (2).
 
 *Claim.* Let $G$ be a finite group and $H \le G$ with $|H| > |G|/2$. Then $H = G$.
@@ -832,12 +832,12 @@ A second route uses Lagrange's theorem ([[grp.cosets.lagrange]]): $|H|$ divides 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.11 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.11 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 11.** For subgroups $H, K$ of a group $G$ write $HK = \lbrace hk : h \in H,\ k \in K \rbrace$.
 
 (a) Find a group $G$ and subgroups $H, K$ for which $HK$ is not a subgroup.
 (b) Show that if $G$ is abelian, $HK$ is always a subgroup.
-(c) Show that no group with fewer elements than your example in (a) can be one, if your example has six elements.
+(c) Show that in every group with fewer than six elements, $HK$ is a subgroup for all subgroups $H, K$; deduce that an example in (a) has at least six elements.
 
 <details>
 <summary>Solution</summary>
@@ -848,7 +848,7 @@ A second route uses Lagrange's theorem ([[grp.cosets.lagrange]]): $|H|$ divides 
 
 (b) $HK$ contains $e = ee$. For $hk, h'k' \in HK$, since $G$ is abelian, $(hk)(h'k')^{-1} = h k k'^{-1} h'^{-1} = (h h'^{-1})(k k'^{-1}) \in HK$. By the one-step test $HK \le G$.
 
-(c) By (b), a witness must be non-abelian. Every group with at most five elements is abelian. A group of order $1$ is. A group of prime order $p \in \lbrace 2, 3, 5 \rbrace$ consists of the powers of any element $g \ne e$, because $|g|$ divides $p$ and is not $1$, so $|g| = p$ and $g$ has $p$ different powers; powers of one element commute. In a group of order $4$, each element has order $1$, $2$ or $4$, since its order divides $4$. If some element has order $4$, the group is the set of its powers and is abelian; if not, every square is $e$, and a group in which every square is $e$ is abelian. So a witness has at least $6$ elements, and $S_3$ is a smallest one.
+(c) Every group with at most five elements is abelian. A group of order $1$ is. A group of prime order $p \in \lbrace 2, 3, 5 \rbrace$ consists of the powers of any element $g \ne e$, because $|g|$ divides $p$ and is not $1$, so $|g| = p$ and $g$ has $p$ different powers; powers of one element commute. In a group of order $4$, each element has order $1$, $2$ or $4$, since its order divides $4$. If some element has order $4$, the group is the set of its powers and is abelian; if not, every square is $e$, and a group in which every square is $e$ is abelian. So by (b), in every group with fewer than six elements $HK$ is a subgroup for all subgroups $H, K$, and an example in (a) has at least $6$ elements; $S_3$ is a smallest one.
 
 **Techniques.** [[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to look, by (b).
 
@@ -856,7 +856,7 @@ A second route uses Lagrange's theorem ([[grp.cosets.lagrange]]): $|H|$ divides 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.12 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.12 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find a subset $S$ of a group, with $e \in S$ and $s^{-1} \in S$ for every $s \in S$, that is not a subgroup and has as few elements as possible. Prove that no smaller one exists.
 
 <details>
@@ -876,7 +876,7 @@ Among three-element sets, every one of the form $\lbrace e, s, t \rbrace$ with $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Let $H \le G$ and $g \in G$, and let $gHg^{-1} = \lbrace g h g^{-1} : h \in H \rbrace$.
 
 (a) Show that $gHg^{-1} \le G$.
@@ -904,7 +904,7 @@ In particular $|g a g^{-1}| = |a|$, by (b), (c) and statement 3 of [[grp.foundat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.14 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.14 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Let $H$ be a proper subgroup of $G$.
 
 (a) Show that every element of $H$ is a product of two elements of $G \setminus H$.
@@ -937,7 +937,7 @@ For instance, $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in $S_3$ has two right c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.15 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.15 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 15.** Suppose that $G = A \cup B \cup C$, where $A$, $B$ and $C$ are proper subgroups of $G$.
 
 (a) Show that none of $A$, $B$, $C$ is contained in the union of the other two.
@@ -975,7 +975,7 @@ Write $A' = A \setminus (B \cup C)$, $B' = B \setminus (A \cup C)$ and $C' = C \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $G_1, G_2, G_3, \dots$ be groups such that, for each $i$, the set $G_i$ is a subset of $G_{i+1}$ and is a subgroup of $G_{i+1}$. Let $U = \bigcup_{i \ge 1} G_i$. Show that there is exactly one operation on $U$ under which $U$ is a group and every $G_i$ is a subgroup of $U$.
 
 <details>
@@ -1005,7 +1005,7 @@ When all the $G_i$ are subgroups of one group $G$, the operation found here is t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.17 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.17 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 17.** For $n \ge 1$ let $Q_n = \lbrace k / n! : k \in \mathbb{Z} \rbrace$, a subset of $\mathbb{Q}$.
 
 (a) Show that each $Q_n$ is a subgroup of $(\mathbb{Q}, +)$, that $Q_1 \subseteq Q_2 \subseteq Q_3 \subseteq \cdots$, and that the union of all the $Q_n$ is $\mathbb{Q}$.
@@ -1031,7 +1031,7 @@ So $\mathbb{Q}$ is the union of a strictly increasing chain of proper subgroups,
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.18 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.18 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 18.** This exercise asks which groups have very few subgroups.
 
 (a) Count the subgroups of $\mathbb{Z}/n$ for $n = 1, 2, \dots, 12$. Compare the counts with the number of positive divisors of $n$, state a conjecture and prove it.
@@ -1069,7 +1069,7 @@ A reader might go on to six subgroups. The cyclic answers are $\langle g \rangle
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.subgroups.19 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.subgroups.19 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 19.** True or false? Give a proof or a witness.
 
 (a) Let $R$ be the set of rationals $x$ with $0 \le x < 1$, under addition modulo $1$: $x \oplus y = x + y$ if $x + y < 1$ and $x + y - 1$ otherwise. Every non-empty subset of $R$ closed under $\oplus$ is a subgroup of $R$.
@@ -1131,15 +1131,25 @@ Two moves of this lesson are not in the registry. *Pick one element outside each
 - **What this lesson uses.** The definition of a group in its formulation with three operations ([[grp.foundations.group]]); that equations holding for all elements pass to closed subsets ([[grp.foundations.closed-subset]]); cancellation and the uniqueness of inverses ([[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]]); the laws of exponents and the count of the powers of an element ([[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]]).
 - **Same idea, earlier.** Proof B of the finite subgroup test is the argument by which a finite cancellative monoid is a group, and Proof A repeats that argument's other proof ([[grp.foundations.finite-cancellative-monoid]]). Proof A of the theorem on the subgroups of $\mathbb{Z}$ is the division by the least exponent that proves that $g^k = e$ exactly when $|g|$ divides $k$ ([[grp.foundations.order-of-element.proof-divide-by-the-least-exponent]]).
 - **What uses it.** Nearly everything later. Within this cluster: the subgroup generated by a set is the intersection of the subgroups containing it ([[grp.foundations.generated-subgroup]], using [[grp.foundations.intersection-of-subgroups]]); the set of powers of $a$ is the case of a single element ([[grp.foundations.powers-form-a-subgroup]]); the existence of maximal subgroups in finitely generated groups goes through unions of chains ([[grp.foundations.finitely-generated-has-maximal]], using [[grp.foundations.union-of-chain]]); and the subgroups of every cyclic group generalise those of $\mathbb{Z}$ ([[grp.foundations.subgroups-of-cyclic]]). Outside it: stabilisers ([[grp.actions.stabiliser]]), centralisers ([[grp.cosets.centraliser]]) and kernels are shown to be subgroups by the tests.
-- **Easily confused with.** A subset closed under the operation, which is a subgroup in a finite group and not in general ([[grp.foundations.false-closed-subset-is-subgroup]]); a group inside a group under another operation ([[grp.foundations.false-group-inside-is-subgroup]]); a group inside a monoid with a different identity ([[grp.foundations.false-group-needs-ambient-identity]], which contrasts with [[grp.foundations.subgroup-identity]]). Unions and intersections behave differently: every intersection of subgroups is a subgroup, a union of two only when they are nested ([[grp.foundations.union-of-two-subgroups]]), and a union of a chain always.
+- **Easily confused with.** A non-empty subset closed under the operation, which is a subgroup in a finite group and not in general ([[grp.foundations.false-closed-subset-is-subgroup]]); a group inside a group under another operation ([[grp.foundations.false-group-inside-is-subgroup]]); a group inside a monoid with a different identity ([[grp.foundations.false-group-needs-ambient-identity]], which contrasts with [[grp.foundations.subgroup-identity]]). Unions and intersections behave differently: every intersection of subgroups is a subgroup, a union of two only when they are nested ([[grp.foundations.union-of-two-subgroups]]), and a union of a chain always.
 - **Searched for and not found.** No connection was found between the finite subgroup test and the theorem on unions of three subgroups beyond their shared use of small examples.
 
 ## Check record
 
-**State.** Written on 5 December 2026. Not yet attacked: no second agent has re-derived any proof or solution, and nothing here has been read by a mathematician. No unit is marked `attacked`; units whose concrete claims the script asserts are marked `script`, and every other unit is marked `none`. No unit is disputed.
+**State.** Written on 5 December 2026 and attacked once, on 5 December 2026, by a second agent given only the lesson file. *Round 1* read the whole lesson, front matter included. It re-derived the proofs of the lemma on the identity and inverses, the subgroup tests, both proofs of the finite subgroup test (with its general form for subsets whose elements all have finite order), the theorem on powers, the theorems on intersections, on unions of two subgroups with its consequence and on unions of chains, and both proofs of the theorem on the subgroups of $\mathbb{Z}$; and it re-derived the solutions of all nineteen exercises, including the minimality arguments in Exercises 11(c) and 12, the coset bookkeeping in Exercises 14(d) and 15, well-definedness and uniqueness in Exercise 16, and the groups with two to five subgroups in Exercise 18. It recomputed in Python the permutations of the square, the subgroup lists of $\mathbb{Z}/6$, $V_4$ and $S_3$ by brute force, the products in $S_3$ and $A_4$ quoted in the lesson, the table of $2, 4, 6, 8$ modulo $10$, the subgroup counts of $\mathbb{Z}/n$ for $n \le 12$, the six subgroups of the pairs of residues modulo $3$, the products in $Q_8$, the relation $SR = R^{-1}S$ and the squares of the dicyclic group, and checked by hand the formulas for $M(a, b)$, $A_s A_t$, the dyadic fractions, the inverse upper triangular matrix and Exercise 17(b); all agreed. It found every witness to have the stated properties, and confirmed that Proof B of the theorem on $\mathbb{Z}$ is not circular and that the order of lines in Exercise 9 is the only valid one. It raised nine objections: three errors (a wrong permutation product in the false statement on squares, a false closing sentence in the example on small groups, and a remark in the finite subgroup test false for the empty set), two unclear passages and four nits. All nine were resolved by a fix to the text; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. The units changed in this fix have not been re-attacked: [[grp.foundations.pair-evens-and-rotations]] (the answer, on finite groups), [[grp.foundations.finite-subgroup-test]] (the remark after the statement), [[grp.foundations.subgroups-of-z.proof-gcd-of-the-members]] (the comparison of the two proofs), [[grp.foundations.eg-subgroups-of-small-groups]] (the closing sentence), [[grp.foundations.false-squares-form-subgroup]] ("Where the argument fails"), Exercise 3 (the solution of (e)), Exercise 8 (the Where else) and Exercise 11 (the statement and solution of (c)); and, outside the units, the opening paragraph of "Examples and false neighbours", the bullet "Easily confused with" under Connections, and this Check record.
 
-**What the script asserts.** `checks/subgroups.py` asserts the concrete claims of the units marked `script`: the pair (the eight symmetries of the square as permutations of the corners, the products of rotations and of reflections, and an instance of the integer claims on a window); the lists of all subgroups of $\mathbb{Z}/6$, $V_4$ and $S_3$, found by testing every subset; the powers of a sixth root of unity, recorded by exponents modulo $6$ and checked symbolically for $\omega^3 = -1$ and $\omega^6 = 1$; the eight matrices of $D_4$ (closed, orthogonal, permuting the four corners) and the eight matrices of $Q_8$ with their products and orders; the product, inverse and determinant formulas for the matrices $M(a, b)$, symbolically with sympy; the table of $2, 4, 6, 8$ modulo $10$ with the group axioms checked in full, and the formulas for the matrices $A_t$; the witnesses of the false statements on unions of two and of three subgroups (in $V_4$, $S_3$, $Q_8$ and $D_4$, and that the subgroups of the cyclic groups of orders $1$ to $4$ form chains); for the false statement on squares, the squares of $A_4$ and the products quoted, the dicyclic group of order $12$ built from the rules $a^6 = e$, $x^2 = a^3$, $x a x^{-1} = a^{-1}$ with the group axioms checked in full, its squares, and the squares of $S_3$, $D_4$, $Q_8$ and $D_5$; and the answers to Exercises 2, 3, 5, 6(c) and 6(d), 7(b), 10, 11, 12, 14, 15, 17 and 18 (for Exercise 18, the subgroup counts of $\mathbb{Z}/n$ for $n \le 12$, their description by divisors, and the counts for $V_4$, $S_3$, $Q_8$ and the pairs of residues modulo $3$).
+**What the script asserts.** `checks/subgroups.py` asserts the concrete claims of the units marked `script`: the pair (the eight symmetries of the square as permutations of the corners, the products of rotations and of reflections, and an instance of the integer claims on a window); the lists of all subgroups of $\mathbb{Z}/6$, $V_4$ and $S_3$, found by testing every subset, and their counts against the numbers of elements; the powers of a sixth root of unity, recorded by exponents modulo $6$ and checked symbolically for $\omega^3 = -1$ and $\omega^6 = 1$; the eight matrices of $D_4$ (closed, orthogonal, permuting the four corners) and the eight matrices of $Q_8$ with their products and orders; the product, inverse and determinant formulas for the matrices $M(a, b)$, symbolically with sympy; the table of $2, 4, 6, 8$ modulo $10$ with the group axioms checked in full, and the formulas for the matrices $A_t$; the witnesses of the false statements on unions of two and of three subgroups (in $V_4$, $S_3$, $Q_8$ and $D_4$, and that the subgroups of the cyclic groups of orders $1$ to $4$ form chains); for the false statement on squares, the squares of $A_4$ and the products quoted, the dicyclic group of order $12$ built from the rules $a^6 = e$, $x^2 = a^3$, $x a x^{-1} = a^{-1}$ with the group axioms checked in full, its squares, and the squares of $S_3$, $D_4$, $Q_8$ and $D_5$; and the answers to Exercises 2, 3 (with $\mathbb{Z}/5$ and $\mathbb{Z}/7$ as further instances of (e)), 5, 6(c) and 6(d), 7(b), 10, 11, 12, 14, 15, 17 and 18 (for Exercise 18, the subgroup counts of $\mathbb{Z}/n$ for $n \le 12$, their description by divisors, and the counts for $V_4$, $S_3$, $Q_8$ and the pairs of residues modulo $3$).
 
-**What it does not assert.** No general statement or proof is checked by the script: not the subgroup tests, the finite subgroup test, the theorems on intersections, unions and chains, the subgroups of $\mathbb{Z}$, or the powers of an element. Several marked units contain general arguments besides their concrete claims (the minimality arguments in the false statement on unions of two subgroups and in Exercises 11 and 12, the proofs in Exercises 6, 14, 15 and 18); these are not checked by machine. For some claims the script checks instances only: the integer claims of the pair and of Exercise 5 on a window of integers; Exercise 7(a) for the subgroups of $\mathbb{Z}/n$ with $n \le 12$; Exercise 10 for the subgroups of five small groups; the general part of Exercise 14 for six small groups; Exercise 11(c) only in the sense that the cyclic groups of order at most $5$ and $V_4$ are abelian. The claim in the false statement on squares that no group of order less than $12$ is a witness rests on the list of groups of order less than $12$, which the script does not derive. Units marked `none` (the definition, all theorems and proofs, the examples on numbers and matrices and on the chain of roots of unity, the false statements on closed subsets, on a group inside a group and on subgroups of $\mathbb{Q}$, and Exercises 1, 4, 8, 9, 13, 16 and 19) have no script check at all.
+**What it does not assert.** No general statement or proof is checked by the script: not the subgroup tests, the finite subgroup test, the theorems on intersections, unions and chains, the subgroups of $\mathbb{Z}$, or the powers of an element. Several marked units contain general arguments besides their concrete claims (the minimality arguments in the false statement on unions of two subgroups and in Exercises 11 and 12, the proofs in Exercises 6, 14, 15 and 18); these are not checked by machine. For some claims the script checks instances only: the integer claims of the pair and of Exercise 5 on a window of integers; Exercise 7(a) for the subgroups of $\mathbb{Z}/n$ with $n \le 12$; Exercise 10 for the subgroups of five small groups; the general part of Exercise 14 for six small groups; Exercise 11(c) only in the sense that the cyclic groups of order at most $5$ and $V_4$ are abelian. The claim in the false statement on squares that no group of order less than $12$ is a witness rests on the list of groups of order less than $12$, which the script does not derive. Units not marked `script` (the definition, all theorems and proofs, the examples on numbers and matrices and on the chain of roots of unity, the false statements on closed subsets, on a group inside a group and on subgroups of $\mathbb{Q}$, and Exercises 1, 4, 8, 9, 13, 16 and 19) have no script check at all.
 
-**Objections.** None yet: the lesson has not been attacked.
+**Objections from the first attack.**
+
+1. `grp.foundations.false-squares-form-subgroup`, error. "Where the argument fails" wrote $(1\,2\,3)^2 (1\,4\,2)^2 = (1\,2\,3)(1\,2\,4)$, but $(1\,2\,3)^2 = (1\,3\,2)$, so the left side is $(1\,3\,2)(1\,2\,4)$, which is not $(1\,3)(2\,4)$. Fixed: the sentence now reads $(1\,3\,2)^2 (1\,4\,2)^2 = (1\,2\,3)(1\,2\,4) = (1\,3)(2\,4)$, and adds that $(1\,3\,2)(1\,4\,2) = (1\,4)(2\,3)$, whose square is $e$; the script already asserted both products.
+2. `grp.foundations.eg-subgroups-of-small-groups`, error. The closing sentence said that in all three groups the number of subgroups differs from the number of elements, but $S_3$ has six of each. Fixed: the sentence now gives the two counts for $\mathbb{Z}/6$ and $V_4$ and says that in $S_3$ both are $6$; the script now asserts the three comparisons.
+3. `grp.foundations.finite-subgroup-test`, error. The remark that a closed subset that is not a subgroup must be infinite and contain an element of infinite order is false for the empty set. Fixed: the remark now speaks of a non-empty closed subset, says which hypothesis of each form cannot be dropped, and adds that non-emptiness cannot be dropped either, the empty set being closed and not a subgroup. The same omission in the bullet "Easily confused with" under Connections was fixed too ("a non-empty subset closed under the operation").
+4. `x.grp.foundations.subgroups.08`, unclear. The Where else said that the convention that an empty intersection is $G$ keeps [[grp.foundations.intersection-of-subgroups]] from the problem, but that theorem assumes a non-empty family and its proof says so. Fixed: the Where else now says that the theorem avoids the problem by asking for a non-empty family, and that with the convention it would hold for the empty family too.
+5. `lesson.grp.foundations.subgroups` (the opening paragraph of "Examples and false neighbours", not a unit), nit. It said that the theorem on intersections has no hypothesis to drop except that the members are subgroups, forgetting that the family is assumed non-empty. Fixed: the paragraph now names both hypotheses, says that without non-emptiness the intersection is undefined as a subset of $G$ (or, by the convention, $G$, and the theorem holds), and that dropping the other gives nothing, since a family with one member is its own intersection.
+6. `x.grp.foundations.subgroups.03`, nit. The solution of (e) said that every group of prime order is a witness, but a group of order $2$ does not have more than two elements. Fixed: "every group of odd prime order", with the reason order $2$ is excluded; the script now also checks $\mathbb{Z}/5$ and $\mathbb{Z}/7$.
+7. `x.grp.foundations.subgroups.11`, unclear. Part (c) was conditional on the solver's example in (a) having six elements, so asked nothing of a solver with a larger example, and gave away the minimum. Fixed: (c) now asks to show that in every group with fewer than six elements $HK$ is a subgroup for all subgroups $H, K$, and to deduce that an example in (a) has at least six elements; the solution is reordered to match.
+8. `grp.foundations.subgroups-of-z.proof-gcd-of-the-members`, nit. The comparison of the two proofs spoke of members of a subgroup of $\mathbb{Q}$ "whose greatest common divisor divides all the others", which has no clear meaning for rationals. Fixed: "nor a member of which all the others are integer multiples".
+9. `grp.foundations.pair-evens-and-rotations`, nit. The answer said that in a finite group closure under the operation alone is enough, but the empty set is closed. Fixed: "enough for a non-empty subset".

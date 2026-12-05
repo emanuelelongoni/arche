@@ -255,6 +255,9 @@ for c in (c123, c132):
         others = {t12, t13, t23} - {t}
         assert {S3.mul(c, t), S3.mul(S3.mul(c, c), t)} == others, u
 assert len(subs3) == 6 and len(all_subgroups_brute(V)) == 5 and len(all_subgroups_brute(Z6)) == 4, u
+# closing sentence: counts of subgroups against counts of elements
+assert len(all_subgroups_brute(Z6)) != len(Z6.elements) and len(all_subgroups_brute(V)) != len(V.elements), u
+assert len(subs3) == len(S3.elements) == 6, u
 done(u)
 
 u = "grp.foundations.eg-powers-of-a-sixth-root-of-unity"
@@ -395,6 +398,10 @@ u = "x.grp.foundations.subgroups.03"
 assert (1 + 1) not in {1, -1}, u
 Z3 = cyclic(3)
 assert all_subgroups_brute(Z3) == {frozenset({0}), frozenset(range(3))}, u
+# (e): instances of odd prime order; order 2 has only two elements
+for pr in (5, 7):
+    assert all_subgroups_brute(cyclic(pr)) == {frozenset({0}), frozenset(range(pr))}, u
+assert len(cyclic(2).elements) == 2, u
 done(u)
 
 u = "x.grp.foundations.subgroups.05"

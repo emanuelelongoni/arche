@@ -31,6 +31,18 @@ techniques:
   - tech.take-an-outside-element-and-find-its-relations
   - tech.choose-a-section-and-measure-its-failure
   - tech.distinguish-by-an-invariant
+- id: tech.reindex-a-product-along-a-bijection
+  name: Reindex a product along a bijection
+  move: In an abelian group the product of x_sigma(i) over i equals the product of the x_i for any permutation
+    sigma (in particular for y -> xy on a group), so a product that seems to depend on a choice is unchanged.
+  instances:
+  - grp.extensions.transfer.proof-change-the-transversal-and-reindex
+  - x.grp.extensions.transfer.08
+  - grp.extensions.order-kills-cohomology
+  - grp.extensions.maschke
+  near:
+  - tech.average-over-the-group
+  - tech.check-well-definedness
 cross_cluster_proofs: []
 cross_links:
 - from: grp.extensions.split-iff-complement
@@ -64,7 +76,14 @@ cross_links:
   to: grp.cosets.quotient-by-centre-cyclic
   reason: a central extension with cyclic quotient is abelian; G/Z(G) cyclic is the case of the extension
     of Z(G) by G/Z(G)
-disputed: []
+- from: grp.extensions.schur-zassenhaus-abelian-kernel
+  rel: equivalent-to
+  to: grp.solvable.schur-zassenhaus-abelian-case
+  reason: the same statement planned in two clusters
+disputed:
+- what: grp.extensions.schur-zassenhaus-abelian-kernel (lesson 05) and grp.solvable.schur-zassenhaus-abelian-case
+    (grp.solvable plan) are the same statement with the same two planned proofs. One id should be retired
+    or made an alias; until then they are linked as equivalent-to.
 requests:
 - what: 'Extend depends_on of grp.extensions in clusters.yaml: plan.yaml assumes anchors of grp.series,
     grp.free, grp.order, grp.classification and grp.permutations, which are not listed there (exercise
@@ -81,3 +100,6 @@ notes:
 - grp.extensions.false-isomorphic-kernels-isomorphic-quotients repeats grp.homs.false-iso-subgroups-iso-quotients
   and grp.homs.false-iso-quotients-iso-kernels with the same witness; lesson 01 keeps it as the planned
   id and cross-refers to both.
+- Lesson 05 proves grp.extensions.schur-zassenhaus-abelian-kernel twice (proof-average-the-factor-set,
+  proof-act-on-classes-of-transversals); both are also proofs of grp.solvable.schur-zassenhaus-abelian-case.
+  They keep the grp.extensions ids because a proof id extends the id of the statement it proves.

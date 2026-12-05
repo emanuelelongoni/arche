@@ -172,6 +172,7 @@ done("x.grp.free.finitely-generated-groups.12")
 e3 = perm([], 3)
 s12, c123 = perm([[1, 2]], 3), perm([[1, 2, 3]], 3)
 S3 = elements([s12, c123])
+assert len(S3) == 6
 A3 = [g for g in S3 if g.is_even]
 T = [e3, s12]
 
@@ -244,6 +245,7 @@ done("grp.free.eg-schreier-generators")
 c4 = perm([[1, 2, 3, 4]], 4)
 tau = perm([[1, 2]], 4)
 S4 = elements([c4, tau])
+assert len(S4) == 24
 H4 = [g for g in S4 if g(3) == 3]  # the stabiliser of the point 4
 T4 = [c4 ** j for j in range(4)]
 assert sorted((c4 ** -j)(3) + 1 for j in range(4)) == [1, 2, 3, 4]
@@ -271,6 +273,7 @@ H6 = elements([perm([[1, 2]], 6), perm([[3, 4]], 6), perm([[5, 6]], 6)])
 assert len(H6) == 8 and all(g ** 2 == perm([], 6) for g in H6)
 assert PermutationGroup(H6).is_abelian
 assert max(order_of([u, v]) for u, v in combinations(H6, 2)) == 4
+assert not S6.is_cyclic and 720 // 8 == 90
 done("grp.free.false-generator-number-monotone")
 
 # --- x.grp.free.finitely-generated-groups.11 ------------------------------------------------
@@ -420,8 +423,32 @@ x12, x23 = perm([[1, 2]], 3), perm([[2, 3]], 3)
 dS = distances(S3, [(x12, x12), (x23, x23)], pm, e3)
 assert max(dS.values()) == 3 and [g for g in dS if dS[g] == 3] == [perm([[1, 3]], 3)]
 assert sorted(dS.values()) == [0, 1, 1, 2, 2, 3]
+assert sorted(g.array_form for g in dS if dS[g] == 2) == sorted([after(x12, x23).array_form, after(x23, x12).array_form])
+assert after(x12, x23, x12) == perm([[1, 3]], 3)
 dS2 = distances(S3, [(x12, x12), (c123, c123 ** -1)], pm, e3)
 assert sorted(dS2.values()) == [0, 1, 1, 1, 2, 2]
+assert {g for g in dS2 if dS2[g] == 1} == {x12, c123, c123 ** -1}
+assert {g for g in dS2 if dS2[g] == 2} == {x23, perm([[1, 3]], 3)}
+# the (1 2 3)-arrows form two triangles, through the even and through the odd permutations
+for g in S3:
+    tri = {g, after(g, c123), after(g, c123, c123)}
+    assert len(tri) == 3 and len({h.is_even for h in tri}) == 1 and after(g, c123, c123, c123) == g
+# same undirected shape as C_6 with {2, 3}: an isomorphism of the undirected graphs, triangles to triangles
+def undirected(elts, gens, mul):
+    return {frozenset({g, mul(g, s)}) for g in elts for s in gens if mul(g, s) != g}
+E6 = undirected(range(6), [2, 3], add6)
+ES = undirected(S3, [x12, c123], pm)
+from itertools import permutations as _perms
+S3list = list(S3)
+assert any({frozenset({S3list[f[i]] for i in e}) for e in E6} == ES for f in _perms(range(6)))
+assert len(E6) == len(ES) == 9
+# S_3 with {(1 2), (2 3)}: six edges, every vertex with two neighbours, connected: a hexagon
+EH = undirected(S3, [x12, x23], pm)
+assert len(EH) == 6 and all(sum(1 for e_ in EH if g in e_) == 2 for g in S3) and len(dS) == 6
+# C_6 with {1}: the hexagon of arrows i -> i + 1
+assert len(undirected(range(6), [1], add6)) == 6
+# with labels the groups differ: the two kinds of arrow commute in C_6 and not in S_3
+assert (2 + 3) % 6 == (3 + 2) % 6 and after(x12, c123) != after(c123, x12)
 done("grp.free.eg-cayley-graphs")
 
 # --- x.grp.free.finitely-generated-groups.10 ------------------------------------------------

@@ -559,11 +559,14 @@ V4g = next(G for G in SMALL if G.name == "C2xC2")
 for x in V4g.E:
     if x != V4g.e:
         assert V4g.complements(V4g.gen([x])), "false-generators: in V_4 each subgroup of order 2 has a complement"
+C4g = next(G for G in SMALL if G.name == "C4")
+assert sorted(c for c in C4g.E if c % 2 == 1) == [1, 3] and all(C4g.order(c) == 4 for c in (1, 3)), \
+    "false-generators: in C_4 = Z/4 the two lifts 1, 3 of the generator of C_2 have order 4"
 S3g = next(G for G in SMALL if G.name == "D3")
 A3g = S3g.gen([(1, 0)])
 assert set(S3g.complements(A3g)) == set(S3g.gen([(i, 1)]) for i in range(3)), \
     "false-generators: in S_3, A_3 is complemented by each reflection (transposition)"
-# The stronger claim: every element of Q lifts to its order.
+# The claim with every element of Q in place of a generating set: every element of Q lifts to its order.
 H3 = heis(3)
 ZH = frozenset((0, 0, z) for z in range(3))
 assert H3.centre() == ZH, "false-generators: the centre of H_3"
@@ -575,8 +578,8 @@ for G in SMALL:
         if G.complements(N):
             continue
         Qn = quotient(G, N)
-        assert len(good_elements(G, N, Qn)) < Qn.n, "false-generators: no witness to the stronger claim up to 15"
-# The smallest witness to the stronger claim: C_4 x| C_4 over <a^2 b^2>, quotient Q_8.
+        assert len(good_elements(G, N, Qn)) < Qn.n, "false-generators: no witness to the all-elements claim up to 15"
+# A smallest witness to the all-elements claim: C_4 x| C_4 over <a^2 b^2>, quotient Q_8.
 # (i, j) stands for a^i b^j, with a^4 = b^4 = e and b a b^-1 = a^-1.
 C4C4 = Grp([(i, j) for i in range(4) for j in range(4)],
            lambda x, y: ((x[0] + (-1) ** x[1] * y[0]) % 4, (x[1] + y[1]) % 4), "C4:C4")
@@ -584,6 +587,10 @@ a4, b4 = (1, 0), (0, 1)
 assert C4C4.n == 16 and C4C4.order(a4) == 4 and C4C4.order(b4) == 4, "false-generators: a, b of order 4"
 assert C4C4.conj(b4, a4) == C4C4.inv[a4] and C4C4.gen([a4, b4]) == frozenset(C4C4.E), \
     "false-generators: b a b^-1 = a^-1, and a, b generate"
+assert C4C4.conj(b4, a4) == C4C4.pw(a4, 3) and C4C4.pw(b4, 4) == C4C4.e and C4C4.pw(a4, 4) == C4C4.e, \
+    "false-generators: the model satisfies the three relations"
+assert sorted(C4C4.m(C4C4.pw(a4, i), C4C4.pw(b4, j)) for i in range(4) for j in range(4)) == sorted(C4C4.E), \
+    "false-generators: the 16 products a^i b^j are different elements of the model"
 z16 = C4C4.m(a4, a4, b4, b4)
 assert z16 == (2, 2) and C4C4.order(z16) == 2 and z16 in C4C4.centre(), "false-generators: a^2 b^2 is central of order 2"
 N16 = frozenset([C4C4.e, z16])
@@ -595,6 +602,23 @@ for cset in Q16.E:
     if Q16.order(cset) == 4:
         assert len(cset) == 2 and all(C4C4.order(g) == 4 for g in cset), "false-generators: both lifts of order 4"
 assert len([cset for cset in Q16.E if Q16.order(cset) == 4]) == 6, "false-generators: six cosets of order 4"
+assert len([cset for cset in Q16.E if Q16.order(cset) == 2]) == 1, "false-generators: one coset of order 2"
+
+
+def stats8(G):
+    return (sum(1 for x in G.E if G.order(x) == 2), sum(1 for x in G.E if G.order(x) == 4))
+
+
+assert stats8(Q16) == (1, 6), "false-generators: Q has one element of order 2 and six of order 4"
+ORDER8 = [G for G in SMALL if G.n == 8]
+assert len(ORDER8) == 5
+for G8 in ORDER8:
+    if G8.name == "C8":
+        assert stats8(G8) == (1, 2), "false-generators: C_8 has only two elements of order 4"
+    elif isomorphic(G8, dicyclic(2)):
+        assert stats8(G8) == (1, 6), "false-generators: Q_8 has one element of order 2 and six of order 4"
+    else:
+        assert stats8(G8)[0] > 1, f"false-generators: {G8.name} has more than one element of order 2"
 assert len(good_elements(C4C4, N16, Q16)) == Q16.n, "false-generators: every element of Q_8 lifts to its order"
 assert set(C4C4.mul(g, g) for g in C4C4.E) == {(0, 0), (2, 0), (0, 2)}, "false-generators: the squares are e, a^2, b^2"
 for Hs in C4C4.subgroups():
@@ -602,7 +626,7 @@ for Hs in C4C4.subgroups():
         assert {(2, 0), (0, 2), z16} <= Hs, "false-generators: a subgroup of index 2 contains a^2, b^2, a^2 b^2"
 assert C4C4.complements(N16) == [], "false-generators: N has no complement in C_4 x| C_4"
 report("tech.split-with-a-section.false-generators-lift-to-their-orders",
-       "D_4 over its centre; no witness below order 8; the stronger claim: H_3 and C_4 x| C_4 are witnesses, none of order <= 15")
+       "D_4 over its centre; no witness below order 8; the all-elements claim: H_3 and C_4 x| C_4 are witnesses, none of order <= 15")
 
 # ---------------------------------------------------------------------------
 # tech.split-with-a-section.false-elementwise-coprime-kernel-splits (instances only)
@@ -683,7 +707,21 @@ assert all(Q8.order(x) == 4 for x in Q8.E if x not in Q8.centre()), "near: Q_8 o
 Aev = {(x, y) for x in range(-12, 13) for y in range(-12, 13) if (x + y) % 2 == 0}
 assert all(((x - y) % 2 == 0) for x, y in Aev) and all((x - y) // 2 * 2 + y == x for x, y in Aev), \
     "near: (x, y) = ((x - y)/2)(2, 0) + y(1, 1)"
-report("Near techniques", "Z/4 x Z/2, Z/8 x Z/2, Z/9, Q_8 and the subgroup of Z^2 of even coordinate sum")
+# Z^2 over D = <(1, 1)>, on a window
+W = range(-12, 13)
+Dw = {(k, k) for k in range(-30, 31)}
+retr = lambda v: (v[1], v[1])  # (x, y) -> y(1, 1)
+for x in W:
+    for y in W:
+        assert (x, y) == (y + (x - y), y), "near: (x, y) = y(1, 1) + (x - y)(1, 0)"
+        assert retr((x, y)) in Dw and (retr((x, y)) == (0, 0)) == (y == 0), "near: the retraction, kernel <(1, 0)>"
+        assert ((x - y) == 0) == ((x, y) in Dw), "near: (x, y) -> x - y has kernel D"
+assert all(retr(d) == d for d in Dw), "near: the retraction is the identity on D"
+assert [k for k in W if k != 0 and (k, 0) in Dw] == [], "near: no non-zero multiple of (1, 0) lies in D"
+assert (2, 0) == (1 + 1, 1 - 1), "near: 2(1, 0) = (1, 1) + (1, -1)"
+assert [d for d in Dw if (2 * d[0], 2 * d[1]) == (1, 1)] == [], "near: no d in D with 2d = (1, 1)"
+assert (1 - 0) == 1, "near: (1, 0) maps to the generator 1 of Z^2/D = Z"
+report("Near techniques", "Z/4 x Z/2, Z/8 x Z/2, Z/9, Q_8, the subgroup of Z^2 of even coordinate sum, Z^2 over <(1, 1)>")
 
 # ---------------------------------------------------------------------------
 # Exercise 1 (instances only)

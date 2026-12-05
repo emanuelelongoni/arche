@@ -493,13 +493,39 @@ check(U, "D_4: 6 solutions of x^2 = e, s * rs = r^3 of order 4; groups of order 
          "pass; C_3 wr C_3: t and e_1 of order 3, t e_1 of order 9")
 
 U = "grp.pgroups.false-commutator-multiplicative"
-x8, y8, z8 = s8, r8, s8
+
+
+def comm_other(G, x, y):
+    """The other convention, x^-1 y^-1 x y."""
+    return G.m(G.inv(x), G.inv(y), x, y)
+
+
+x8, y8, z8 = s8, s8, r8
+assert D8.mul(x8, y8) == D8.e, U
 lhs = D8.comm(D8.mul(x8, y8), z8)
 rhs = D8.mul(D8.comm(x8, z8), D8.comm(y8, z8))
-assert lhs == (6, 0) and rhs == (2, 0), U
+assert lhs == D8.e and D8.comm(s8, r8) == (6, 0) and rhs == (4, 0), U
+# the same witness in the convention x^-1 y^-1 x y
+assert comm_other(D8, s8, r8) == (2, 0), U
+assert comm_other(D8, D8.mul(x8, y8), z8) == D8.e, U
+assert D8.mul(comm_other(D8, x8, z8), comm_other(D8, y8, z8)) == (4, 0), U
+# where the argument fails: [xy, z] = x [y, z] x^-1 [x, z], and x [y, z] x^-1 = r^2, not r^6
+for a in D8.elements:
+    for b in D8.elements:
+        for c in D8.elements:
+            assert D8.comm(D8.mul(a, b), c) == D8.m(a, D8.comm(b, c), D8.inv(a), D8.comm(a, c)), U
+assert D8.m(x8, D8.comm(y8, z8), D8.inv(x8)) == (2, 0), U
+assert D8.mul((2, 0), (6, 0)) == D8.e and D8.mul((6, 0), (6, 0)) == (4, 0), U
+# the opening paragraph: in D_8 the two conventions differ, r^-1 s^-1 r s = r^6 while [r, s] = r^2;
+# and x^-1 y^-1 x y = [x^-1, y^-1], so both conventions give the same set of commutators
+assert comm_other(D8, r8, s8) == (6, 0) and D8.comm(r8, s8) == (2, 0), U
+for G in (D8, S3):
+    assert {G.comm(a, b) for a in G.elements for b in G.elements} == \
+        {comm_other(G, a, b) for a in G.elements for b in G.elements}, U
 c3, t3 = (1, 2, 0), (1, 0, 2)          # (0 1 2) and (0 1) on points 0, 1, 2
 assert S3.comm(S3.mul(t3, c3), t3) != S3.mul(S3.comm(t3, t3), S3.comm(c3, t3)), U
-check(U, "D_8 with x = z = s, y = r: [xy, z] = r^6 but [x, z][y, z] = r^2")
+check(U, "D_8 with x = y = s, z = r: [xy, z] = e but [x, z][y, z] = r^4, in both conventions; "
+         "x [y, z] x^-1 = r^2; in D_8, r^-1 s^-1 r s = r^6 and [r, s] = r^2")
 
 U = "grp.pgroups.false-shape-determines-group"
 assert len([x for x in D4.elements if D4.order(x) == 2]) == 5, U
@@ -588,6 +614,27 @@ for G in (D4, Q8, H3, C2xD4, M27):
         assert len(Gd) % len(cl) == 0, U
         assert cl == frozenset(G.mul(G.comm(g, x), x) for g in G.elements), U
 check(U, "y -> [x, y] is a homomorphism with kernel C_G(x), class sizes divide |G'| (five groups)")
+# "Where else": in S_3 every class lies in G'x, the class of a 3-cycle is no coset of any subgroup,
+# and the class of a transposition is the coset A_3 (1 2)
+S3d = S3.derived()
+assert len(S3d) == 3, U
+for x in S3.elements:
+    cl = frozenset(S3.m(g, x, S3.inv(g)) for g in S3.elements)
+    assert cl <= frozenset(S3.mul(c, x) for c in S3d), U
+subs3 = {S3.gen([a, b]) for a in S3.elements for b in S3.elements}
+assert len(subs3) == 6, U
+cyc = (1, 2, 0)
+cl3 = frozenset(S3.m(g, cyc, S3.inv(g)) for g in S3.elements)
+assert cl3 == frozenset({cyc, S3.inv(cyc)}), U
+for H in subs3:
+    for g in S3.elements:
+        assert frozenset(S3.mul(h, g) for h in H) != cl3 and frozenset(S3.mul(g, h) for h in H) != cl3, U
+assert frozenset({S3.e, cyc}) not in subs3 and S3.power(cyc, 2) == S3.inv(cyc), U
+tr = (1, 0, 2)
+cltr = frozenset(S3.m(g, tr, S3.inv(g)) for g in S3.elements)
+assert cltr == frozenset(S3.mul(c, tr) for c in S3d) and len(cltr) == 3, U
+check(U, "S_3: each class lies in G'x; the class of a 3-cycle is not a left or right coset of any subgroup; "
+         "the transpositions are the coset A_3 (1 2)")
 
 U = "x.grp.pgroups.class-two-and-order-p-cubed.07"
 for G, p in NONAB_P3:
@@ -679,6 +726,14 @@ for name in ("D_8", "SD_16", "Q_16"):
     G = built[name]
     assert [n for n in range(8) if G.is_hom(G.power_map(n))] == [0, 1], U
 assert built["C_8 x C_2"].is_abelian(), U
+# front matter (semidirect products): for t = 0, b has order 2 and lies outside the normal subgroup <a>,
+# so G = <a> x| <b>; Q_16 has a single involution, so it is no semidirect product of two non-trivial groups
+for name in ("C_8 x C_2", "SD_16", "M_16", "D_8"):
+    G = built[name]
+    A = G.gen([(1, 0)])
+    assert G.order((0, 1)) == 2 and (0, 1) not in A, U
+    assert all(G.m(g, a, G.inv(g)) in A for g in G.elements for a in A), U
+assert len([x for x in built["Q_16"].elements if built["Q_16"].order(x) == 2]) == 1, U
 C8C2 = built["C_8 x C_2"]
 assert sorted(M16.order(x) for x in M16.elements) == sorted(C8C2.order(x) for x in C8C2.elements), U
 check(U, "the five groups of order 16 built from a^8 = e: G' = <a^(r-1)>, central iff r = 1 mod 4; "

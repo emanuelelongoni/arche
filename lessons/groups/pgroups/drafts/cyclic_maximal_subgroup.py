@@ -495,12 +495,12 @@ for p, n in ((2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (5, 3)):
 # the conditions are needed: one bad pair of data gives a non-associative rule
 bad = False
 try:
-    ext(2, 3, 1, 1, check_assoc=True)
+    ext(2, 3, 3, 1, check_assoc=True)
 except AssertionError:
     bad = True
 assert bad
 instances(U, f"the rule is associative exactly for admissible data and (x^c y)^j = x^(c sigma_j) y^j, {count} data sets "
-             "with p^n in {8, 16, 32, 27, 81, 125}; the inadmissible data r = 1, s = 1 at order 8 is not associative")
+             "with p^n in {8, 16, 32, 27, 81, 125}; the inadmissible data r = 3, s = 1 at order 8 is not associative")
 
 # ======================================================================================
 # The main theorem

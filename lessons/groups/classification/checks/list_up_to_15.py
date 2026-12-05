@@ -576,6 +576,8 @@ P6a = [a**4, a**2 * b**-2, a**2 * ((a*b)**2)**-1]
 assert FpGroup(F, P6a).order() == 8
 # y x y^-1 = x^-1 holds in it: adding that relator does not shrink the group
 assert FpGroup(F, P6a + [b*a*b**-1*a]).order() == 8
+# y^4 = e holds in it (so y^-1 = y^3 and every element is a positive word)
+assert FpGroup(F, P6a + [b**4]).order() == 8
 # the quaternion images: i^4 = 1, i^2 = j^2 = (ij)^2 = -1, with i, j as a, b in Q8
 qi, qj = Q8.index[(1, 0)], Q8.index[(0, 1)]
 assert Q8.pw(qi, 4) == Q8.e and Q8.m(qi, qi) == Q8.m(qj, qj) == Q8.pw(Q8.m(qi, qj), 2) != Q8.e
@@ -672,6 +674,40 @@ assert all(m1 in h for h in Q8.subgroups() if len(h) > 1)
 H6 = D[6].closure([D[6].pw(r6, 2), s6])
 K6 = D[6].closure([D[6].pw(r6, 3)])
 assert len(H6) == 6 and len(K6) == 2 and D[6].normal(H6) and D[6].normal(K6) and H6 & K6 == {D[6].e}
+r6c = D[6].pw(r6, 3)
+assert r6c in D[6].centre() and r6c not in H6
+assert len({D[6].m(h, k) for h in H6 for k in K6}) == 12          # HK = D6
+H6g = Group("H6", sorted(H6), D[6].m)
+assert isomorphic(H6g, D[3]) and isomorphic(D[6], direct(D[3], C[2]))   # D6 = S3 x C2
+# (a) D4: the one normal subgroup of order 2 is <r^2>, and K of order 4 contains r^2
+norm2 = lambda H: [h for h in H.subgroups() if len(h) == 2 and H.normal(h)]
+assert norm2(D[4]) == [frozenset({D[4].e, r2})]
+# a normal subgroup of order 2 is central, in every group of the list
+for _, x, g in LIST:
+    assert all(h <= set(g.centre()) for h in norm2(g)), x
+# (b) S3, D5, D7, A4 have trivial centre, hence no normal subgroup of order 2
+for x in ("S3", "D5", "D7", "A4"):
+    assert len(G[x].centre()) == 1 and not norm2(G[x]), x
+# A4: four subgroups of order 3, none normal
+t3 = [h for h in A4.subgroups() if len(h) == 3]
+assert len(t3) == 4 and not any(A4.normal(h) for h in t3)
+# Dic3: Z = <a^3>; the only subgroup of order 6 is <a>, which contains a^3;
+# the elements of order 4 are the a^i b; each subgroup of order 4 is
+# {e, a^i b, a^3, a^(i+3) b}, and a (a^i b) a^-1 = a^(i+2) b lies outside it
+da, da3 = Dic3.index[(1, 0)], Dic3.index[(3, 0)]
+assert set(Dic3.centre()) == {Dic3.e, da3}
+six = [h for h in Dic3.subgroups() if len(h) == 6]
+assert six == [Dic3.closure([da])] and da3 in six[0]
+assert sorted(z for z in range(12) if Dic3.order(z) == 4) == sorted(Dic3.index[(i, 1)] for i in range(6))
+fours12 = [h for h in Dic3.subgroups() if len(h) == 4]
+assert len(fours12) == 3
+for i in range(6):
+    z = Dic3.index[(i, 1)]
+    cz = Dic3.closure([z])
+    assert cz == frozenset({Dic3.e, z, da3, Dic3.index[((i + 3) % 6, 1)]}) and cz in fours12
+    conj = Dic3.m(da, z, Dic3.inv(da))
+    assert conj == Dic3.index[((i + 2) % 6, 1)] and conj not in cz
+assert not any(Dic3.normal(h) for h in fours12)
 done(X15 + "13")
 
 # 14: orders at which every group is abelian, or cyclic
@@ -680,6 +716,13 @@ cy_orders = [k for k in range(1, 16) if all(g.exponent_max() == g.n for n, _, g 
 assert ab_orders == [1, 2, 3, 4, 5, 7, 9, 11, 13, 15]
 assert cy_orders == [1, 2, 3, 5, 7, 11, 13, 15]
 assert cy_orders == [k for k in range(1, 16) if gcd(k, int(totient(k))) == 1]
+# n = 15: one subgroup of order 3, one of order 5, meeting in e, with |PQ| = 15
+P5 = [h for h in C[15].subgroups() if len(h) == 5]
+Q3 = [h for h in C[15].subgroups() if len(h) == 3]
+assert len(P5) == len(Q3) == 1 and P5[0] & Q3[0] == {C[15].e}
+assert len({C[15].m(p, q) for p in P5[0] for q in Q3[0]}) == 15
+assert [k for k in range(1, 4) if 3 % k == 0 and k % 5 == 1] == [1]
+assert [k for k in range(1, 6) if 5 % k == 0 and k % 3 == 1] == [1]
 done(X15 + "14")
 
 # 15: explore order 16

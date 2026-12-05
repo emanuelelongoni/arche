@@ -212,6 +212,12 @@ assert sum(1 for v in f4.values() if v == 0) == 9
 fa = fix(A4, range(4), on_points)
 assert sum(fa.values()) == 12 and sum(v * v for v in fa.values()) == 24
 assert sum(1 for v in fa.values() if v == 0) == 3
+# for A_4 the rows are cycle types: the 3-cycles split into two classes of four, each fixing one point
+a4_classes = classes(A4)
+assert sorted(len(c) for c in a4_classes) == [1, 3, 4, 4]
+for c in a4_classes:
+    if len(c) == 4:
+        assert all(cycle_type(g) == (3, 1) and fa[g] == 1 for g in c)
 done("grp.actions.eg-s4-and-a4-class-by-class")
 
 # --- grp.actions.eg-symmetric-group-moments (instances only) ---------------------------
@@ -230,6 +236,12 @@ for x, c in cent.items():
 assert by_type == {(1, 1, 1): {6}, (2, 1): {2}, (3,): {3}}
 assert sum(cent.values()) == 18 and len(orbits(S3, list(S3), conj)) == 3
 assert {x for x in S3 if mul(cyc([[1, 2, 3]], 3), x) == mul(x, cyc([[1, 2, 3]], 3))} == set(alt(3))
+t12, t13, c3 = cyc([[1, 2]], 3), cyc([[1, 3]], 3), cyc([[1, 2, 3]], 3)
+assert mul(t12, t13) == cyc([[1, 3, 2]], 3) and mul(t13, t12) == cyc([[1, 2, 3]], 3)
+assert mul(c3, t12) == cyc([[1, 3]], 3) and mul(t12, c3) == cyc([[2, 3]], 3)
+for t in (g for g in S3 if cycle_type(g) == (2, 1)):  # g commutes with (a b) iff g fixes the third point
+    third = next(i for i in range(3) if t[i] == i)
+    assert {g for g in S3 if mul(g, t) == mul(t, g)} == {g for g in S3 if g[third] == third} == {ident(3), t}
 done("grp.actions.eg-conjugation-in-s3")
 
 # --- grp.actions.eg-graphs-on-four-vertices ---------------------------------------------
@@ -360,13 +372,11 @@ assert sorted(fix(C4, range(4), on_points).values()) == [0, 0, 0, 4]
 assert len(orbits(C4, range(4), on_points)) == 1
 swap = [ident(2), cyc([[1, 2]], 2)]
 assert len(orbits(swap, range(2), on_points)) == 1 and (1 - 2) % 2 != 0
-for G, n in ((S3, 3), (D4, 4), (A4, 4), (S4, 4)):
+for G, n in ((S3, 3), (D4, 4), (S4, 4)):
     index_two = [H for H in all_subgroups(n) if H <= G and 2 * len(H) == len(G)]
-    assert len(orbits(G, range(n), on_points)) == 1
+    assert index_two and len(orbits(G, range(n), on_points)) == 1
     for H in index_two:
         assert len(orbits(H, range(n), on_points)) <= 2
-    if G == A4:
-        assert index_two == []
 done("x.grp.actions.orbit-counting.06")
 
 # --- x.grp.actions.orbit-counting.07 ------------------------------------------------------
@@ -403,6 +413,8 @@ Q8 = [tuple(sgn * (1 if k == i else 0) for k in range(4)) for i in range(4) for 
 one, qi, qj = (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0)
 qinv = lambda x: next(y for y in Q8 if qmul(x, y) == one)
 assert qmul(qmul(qj, qi), qinv(qj)) == (0, -1, 0, 0)
+minus = lambda x: tuple(-a for a in x)
+assert {x for x in Q8 if qmul(x, qi) == qmul(qi, x)} == {one, minus(one), qi, minus(qi)}
 
 
 def commuting(G, m):
@@ -425,6 +437,10 @@ for G, m, iv, k, pairs, prob in ((S3, mul, inv, 3, 18, Fraction(1, 2)), (D4, mul
 d4classes = {frozenset(c) for c in classes(D4)}
 assert d4classes == {frozenset({named["e"]}), frozenset({named["r2"]}), frozenset({named["r"], named["r3"]}),
                      frozenset({named["s"], named["r2s"]}), frozenset({named["rs"], named["r3s"]})}
+centraliser = lambda x: {g for g in D4 if mul(g, x) == mul(x, g)}
+assert centraliser(named["s"]) == {named[k] for k in ("e", "r2", "s", "r2s")}
+assert centraliser(named["rs"]) == {named[k] for k in ("e", "r2", "rs", "r3s")}
+assert conj(r, named["s"]) == named["r2s"] and conj(r, named["rs"]) == named["r3s"]
 done("x.grp.actions.orbit-counting.08")
 
 # --- x.grp.actions.orbit-counting.09 ------------------------------------------------------
@@ -581,7 +597,21 @@ for p in (2, 3, 5):
     irreducible = sum(1 for b in range(p) for c in range(p) if all((x * x + b * x + c) % p for x in range(p)))
     assert irreducible == (p * p - p) // 2 and n0 == irreducible * (p * p - p)
 assert len([m for m in gl2(3)]) == 48
-done("x.grp.actions.orbit-counting.13 (instances p = 2, 3, 5, only)")
+# each irreducible monic quadratic is the characteristic polynomial of exactly p^2 - p elements (p = 2, 3, 5, 7)
+for p in (2, 3, 5, 7):
+    per_poly = {}
+    for m in gl2(p):
+        b, c = (-(m[0] + m[3])) % p, (m[0] * m[3] - m[1] * m[2]) % p  # x^2 + b x + c
+        if all((x * x + b * x + c) % p for x in range(p)):
+            per_poly[(b, c)] = per_poly.get((b, c), 0) + 1
+    assert len(per_poly) == (p * p - p) // 2 and set(per_poly.values()) == {p * p - p}
+done("x.grp.actions.orbit-counting.13 (instances p = 2, 3, 5, and p = 7 for the count per polynomial, only)")
+
+# --- grp.actions.orbit-counting.proof-trace-of-the-averaging-operator (the remark on characteristic p) ---
+for p in (2, 3, 5, 7):  # the trivial group on p points: N = p, yet both sides of |G| N = sum f are 0 mod p
+    N, total = p, p
+    assert N != 0 and (1 * N) % p == total % p == 0
+done("grp.actions.orbit-counting.proof-trace-of-the-averaging-operator (the witness of the remark, only)")
 
 # --- x.grp.actions.orbit-counting.14 ------------------------------------------------------
 # The example: S_3 on five points (checked above). Minimality: an action of any group on a set X

@@ -5,19 +5,25 @@ cluster: grp.actions
 state: draft
 assumes:
   - id: grp.actions.fixed-points
-    reason: Every statement here counts the set Fix(g) of points fixed by one element g, defined there; Exercise 2 uses its Exercise 15(a), Fix(g^{-1}) = Fix(g).
+    reason: Every statement here counts the set Fix(g) of points fixed by one element g, defined there. (Exercise 2 also uses Fix(g^{-1}) = Fix(g), which it proves in one line; it is part (a) of x.grp.actions.actions.15.)
   - id: grp.actions.orbits-partition
     reason: Proof A adds up over X one orbit at a time, which needs the orbits to partition X.
   - id: grp.actions.orbit-stabiliser
-    reason: The lemma on fixing pairs rewrites |G_x| as |G| / |G·x|; Proof B uses it for a transitive action; the solutions of Exercises 4, 7 and 10 read stabiliser orders from orbit sizes.
+    reason: Part 3 of the lemma on fixing pairs, Proof B and the proof of the weighted form replace |G_x| by |G| / |G·x|; the false statement on |X| / |G| and Exercise 5 use it for the size of an orbit; Exercise 2(b) uses that orbit sizes divide |G|; Exercises 4 and 7(a) and (b) read stabiliser orders off orbit sizes.
   - id: grp.actions.stabilisers-conjugate
     reason: Exercise 4 and the solution of Exercise 11 use that the points of one orbit have conjugate stabilisers, of equal order.
   - id: grp.actions.transitive-action
     reason: The theorem on elements without fixed points and part 2 of the theorem on pairs are stated for transitive actions.
+  - id: grp.actions.free-action
+    reason: The false statement on |X| / |G| and Exercise 5 say that the formula |X| / |G| is right exactly for free actions.
+  - id: grp.actions.permutation-representation
+    reason: The false statement on infinite groups and Exercise 14 use the homomorphism from G to the permutations of X (or of one orbit), and that its kernel is the set of elements fixing every point.
   - id: grp.actions.decomposition-into-transitive-actions
     reason: Proof B treats each orbit as a set on which G acts transitively, and adds the counts up.
   - id: grp.actions.coset-action
     reason: The new proof that a finite group is not the union of the conjugates of a proper subgroup lets G act transitively on its left cosets.
+  - id: grp.actions.transitive-is-coset-action
+    reason: The Connections section uses it to say that the theorem on elements without fixed points and the theorem on unions of conjugates are equivalent.
   - id: grp.actions.union-of-conjugates
     reason: Its statement is proved again here, by counting fixed cosets.
   - id: grp.actions.conjugation-action
@@ -28,6 +34,10 @@ assumes:
     reason: The second proof of the count of commuting pairs uses that a class times the centraliser of one of its elements has |G| elements.
   - id: grp.actions.orbits-on-cosets-are-double-cosets
     reason: The solution of Exercise 9 counts double cosets HgK as the orbits of H on G/K and reads their sizes from part 3 of that theorem.
+  - id: grp.actions.eg-class-equation-of-a4
+    reason: Exercise 2(a) uses that the 3-cycles of A_4 form two classes, each the set of inverses of the other; Exercise 8(c) uses that A_4 has exactly 4 classes.
+  - id: x.grp.actions.orbit-stabiliser.14
+    reason: "The background of Exercise 13 takes from it the order (p^2 - 1)(p^2 - p) of GL_2(F_p) and that the group is transitive on non-zero vectors; the solution also gives the one-line reason for each."
   - id: grp.cosets.centraliser
     reason: Under conjugation the points fixed by g are the elements of its centraliser C_G(g); used in the count of commuting pairs and in Exercise 8.
   - id: grp.permutations.cycle-decomposition
@@ -55,7 +65,7 @@ connections:
   - from: grp.actions.orbit-counting
     rel: contrasts-with
     to: grp.actions.fixed-point-congruence
-    reason: Both relate fixed points to orbits. The congruence counts the points fixed by the whole of a p-group, modulo p; orbit counting counts the orbits of any finite group exactly, from the points fixed by each element. Exercise 6(c) shows that the number of orbits of a p-group obeys no congruence of that kind.
+    reason: Both relate fixed points to orbits. The congruence counts the points fixed by the whole of a p-group, modulo p; orbit counting counts the orbits of any finite group exactly, from the points fixed by each element. Exercise 6(c) shows that the number of orbits of a p-group need not be congruent to |X| modulo p.
   - from: grp.actions.orbit-counting
     rel: contrasts-with
     to: grp.actions.false-equal-fixed-point-counts-isomorphic
@@ -66,7 +76,7 @@ connections:
     reason: Colourings up to symmetry are orbits, and the count of colourings fixed by g by its cycles turns the lemma into a formula; the example of graphs on four vertices here is one case.
 checks:
   scripts: [checks/orbit_counting.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 16, open: 0, note: "one round so far: round 1 read the whole lesson (1 error, 4 gaps, 3 unclear, 8 nits); all 16 accepted, 15 fixed in the text and 1 (the check mark of Exercises 15 and 16) answered in the Check record. Units changed: grp.actions.orbit-counting.proof-trace-of-the-averaging-operator (the error, on characteristic p), grp.actions.eg-s4-and-a4-class-by-class, grp.actions.eg-symmetric-group-moments, grp.actions.eg-conjugation-in-s3, x.grp.actions.orbit-counting.02, x.grp.actions.orbit-counting.08, x.grp.actions.orbit-counting.13; also the front matter (assumes, one connection), Techniques in this lesson, Connections, this record and the script. The changed text is not yet re-examined by an attacker"}
 ---
 
 # Counting orbits: the Cauchy–Frobenius lemma
@@ -75,7 +85,7 @@ Throughout, $G$ is a group with identity $e$ acting on a set $X$ on the left ([[
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-square-colourings-and-three-points check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-square-colourings-and-three-points check=attacked,script -->
 **Two actions, and one number for each element.**
 
 *Case 1: turning a coloured square.* Label the corners of a square $1, 2, 3, 4$ anticlockwise and colour each corner black or white. There are $2^4 = 16$ colourings. The group $C_4 = \lbrace e, r, r^2, r^3 \rbrace$ of rotations, with $r$ the quarter turn anticlockwise, acts on them: $r$ carries a colouring to the colouring that has at corner $r(i)$ the colour the first had at corner $i$. For each rotation, count the colourings it leaves unchanged.
@@ -101,7 +111,7 @@ The reason is that the total counts a set of pairs: the pairs (element, point) i
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.actions.fixing-pairs-count check=none -->
+<!-- unit: kind=theorem id=grp.actions.fixing-pairs-count check=attacked -->
 **Lemma (counting the fixing pairs).** Let a finite group $G$ act on a finite set $X$, and let
 
 $$F = \lbrace (g, x) \in G \times X : g \cdot x = x \rbrace$$
@@ -112,7 +122,7 @@ be the set of pairs in which the element fixes the point. Then
 2. $|F| = \sum_{x \in X} |G_x|$;
 3. $|F| = |G| \sum_{x \in X} \dfrac{1}{|G \cdot x|}$.
 
-<!-- unit: kind=theorem id=grp.actions.orbit-counting check=none -->
+<!-- unit: kind=theorem id=grp.actions.orbit-counting check=attacked -->
 **Theorem (counting orbits; the Cauchy–Frobenius lemma, also called Burnside's lemma).** Let a finite group $G$ act on a finite set $X$, and let $N$ be the number of orbits. Then
 
 $$N = \frac{1}{|G|} \sum_{g \in G} |\mathrm{Fix}(g)| .$$
@@ -121,7 +131,7 @@ In words: the number of orbits is the average, over the elements of $G$, of the 
 
 Both hypotheses are needed for the formula to say anything. If $G$ is infinite there is no average to take. If $G$ is finite and $X$ infinite, the identity fixes infinitely many points and every orbit is finite, so there are infinitely many orbits: both sides are infinite.
 
-<!-- unit: kind=theorem id=grp.actions.fixed-points-constant-on-classes check=none -->
+<!-- unit: kind=theorem id=grp.actions.fixed-points-constant-on-classes check=attacked -->
 **Proposition (conjugate elements fix equally many points).** Let $G$ act on $X$ and let $g, h \in G$. Then
 
 $$\mathrm{Fix}(h g h^{-1}) = h \cdot \mathrm{Fix}(g) = \lbrace h \cdot x : x \in \mathrm{Fix}(g) \rbrace .$$
@@ -130,12 +140,12 @@ So if $X$ is finite, conjugate elements fix the same number of points. If moreov
 
 $$N = \frac{1}{|G|} \sum_{i=1}^{k} |C_i| \cdot |\mathrm{Fix}(g_i)| .$$
 
-<!-- unit: kind=theorem id=grp.actions.derangement-exists check=none -->
+<!-- unit: kind=theorem id=grp.actions.derangement-exists check=attacked -->
 **Theorem (a transitive action has an element with no fixed point).** Let a finite group $G$ act transitively on a set $X$ with at least two elements. Then some element of $G$ fixes no point of $X$.
 
 An element with no fixed point is often called a *derangement*. The set $X$ is finite here, being one orbit of a finite group. Neither the transitivity nor the finiteness of $G$ can be dropped ([[grp.actions.false-no-common-fixed-point-gives-a-derangement]], [[grp.actions.false-derangement-in-infinite-groups]]); and with one point there is nothing to find, since the identity fixes it.
 
-<!-- unit: kind=theorem id=grp.actions.orbits-on-pairs check=none -->
+<!-- unit: kind=theorem id=grp.actions.orbits-on-pairs check=attacked -->
 **Theorem (orbits on pairs).** Let a finite group $G$ act on a finite set $X$, and let $G$ act on $X \times X$ by $g \cdot (x, y) = (g \cdot x, g \cdot y)$.
 
 1. The number of orbits of $G$ on $X \times X$ is $\dfrac{1}{|G|} \displaystyle\sum_{g \in G} |\mathrm{Fix}(g)|^2$.
@@ -146,14 +156,14 @@ The rule $g \cdot (x, y) = (g \cdot x, g \cdot y)$ is an action: $e$ fixes every
 
 So for a transitive action the number of points fixed by an element of $G$ has average $1$ and average square $r$, the number of orbits on pairs; its variance is $r - 1$.
 
-<!-- unit: kind=theorem id=grp.actions.weighted-orbit-counting check=none -->
+<!-- unit: kind=theorem id=grp.actions.weighted-orbit-counting check=attacked -->
 **Theorem (orbit counting with weights).** Let a finite group $G$ act on a finite set $X$, and let $w$ be a function from $X$ to an abelian group $A$, written additively (numbers, polynomials), that is constant on each orbit: $w(g \cdot x) = w(x)$ for all $g$ and $x$. Write $w(O)$ for the value of $w$ on an orbit $O$. Then
 
 $$|G| \sum_{O} w(O) = \sum_{g \in G} \ \sum_{x \in \mathrm{Fix}(g)} w(x) ,$$
 
 the first sum over the orbits. If $A$ is the rational numbers, dividing by $|G|$ gives the sum of $w$ over the orbits as an average over $G$. With $w = 1$ this is [[grp.actions.orbit-counting]].
 
-<!-- unit: kind=theorem id=grp.actions.commuting-pairs check=none -->
+<!-- unit: kind=theorem id=grp.actions.commuting-pairs check=attacked -->
 **Theorem (commuting pairs and the number of classes).** Let $G$ be a finite group with $k$ conjugacy classes. Then the number of ordered pairs $(x, y) \in G \times G$ with $xy = yx$ is $k|G|$. Equivalently, $k$ is the average order of a centraliser:
 
 $$k = \frac{1}{|G|} \sum_{x \in G} |C_G(x)| .$$
@@ -162,7 +172,7 @@ So the probability that two elements of $G$, chosen independently and uniformly,
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.actions.fixing-pairs-count.proof-sort-the-pairs of=grp.actions.fixing-pairs-count check=none -->
+<!-- unit: kind=proof id=grp.actions.fixing-pairs-count.proof-sort-the-pairs of=grp.actions.fixing-pairs-count check=attacked -->
 **Proof of the lemma on fixing pairs.**
 
 *Idea.* Draw $F$ as marks in a grid with a row for each element and a column for each point. The row of $g$ has $|\mathrm{Fix}(g)|$ marks and the column of $x$ has $|G_x|$ marks.
@@ -176,7 +186,7 @@ So the probability that two elements of $G$, chosen independently and uniformly,
 *Uses.* [[grp.actions.fixed-points]], [[grp.actions.stabiliser]], [[grp.actions.orbit-stabiliser]].
 *Packaging.* Direct: one finite set counted two ways.
 
-<!-- unit: kind=proof id=grp.actions.orbit-counting.proof-count-pairs-two-ways of=grp.actions.orbit-counting check=none -->
+<!-- unit: kind=proof id=grp.actions.orbit-counting.proof-count-pairs-two-ways of=grp.actions.orbit-counting check=attacked -->
 **Proof A of the theorem: count the fixing pairs two ways.**
 
 *Idea.* Count the pairs $(g, x)$ with $g \cdot x = x$ by elements and by points. By points, each orbit contributes exactly $|G|$, because along an orbit of $m$ points the stabilisers have order $|G| / m$.
@@ -190,7 +200,7 @@ The orbits partition $X$ ([[grp.actions.orbits-partition]]), so the sum may be t
 *Uses.* [[grp.actions.fixing-pairs-count]], [[grp.actions.orbits-partition]].
 *Packaging.* Direct: a count of one set in two ways, with the second count sorted by orbits.
 
-<!-- unit: kind=proof id=grp.actions.orbit-counting.proof-reduce-to-one-orbit of=grp.actions.orbit-counting check=none -->
+<!-- unit: kind=proof id=grp.actions.orbit-counting.proof-reduce-to-one-orbit of=grp.actions.orbit-counting check=attacked -->
 **Proof B: reduce to one orbit.**
 
 *Idea.* Both sides add up over the orbits: the number of orbits because it counts them, and the number of points fixed by $g$ because each orbit is carried to itself. So it is enough to show that in a transitive action the fixed points add up to $|G|$, and there every point has a stabiliser of order $|G| / |X|$.
@@ -206,12 +216,12 @@ and it is enough to show that each inner sum equals $|G|$.
 *Uses.* [[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.orbit-stabiliser]].
 *Packaging.* Direct: reduction to the transitive case, which is a count in two ways.
 
-<!-- unit: kind=proof id=grp.actions.orbit-counting.proof-trace-of-the-averaging-operator of=grp.actions.orbit-counting check=none -->
+<!-- unit: kind=proof id=grp.actions.orbit-counting.proof-trace-of-the-averaging-operator of=grp.actions.orbit-counting check=attacked -->
 **Proof C: the trace of the averaging map (needs linear algebra; optional).**
 
 *Idea.* Let $G$ permute a basis of a vector space indexed by $X$. The average of the permutation matrices is a projection onto the vectors fixed by $G$. Its trace is the average number of fixed points, and its rank is the number of orbits.
 
-*What is assumed.* Linear algebra over the field $\mathbb{Q}$ of rational numbers: the trace of a linear map of a finite-dimensional space is the sum of the diagonal entries of its matrix in any basis, it does not depend on the basis, and it is linear in the map.
+*What is assumed.* Linear algebra over the field $\mathbb{Q}$ of rational numbers: every subspace of a finite-dimensional space has a basis; if $V$ is the direct sum of two subspaces, a basis of the one followed by a basis of the other is a basis of $V$; and the trace of a linear map of a finite-dimensional space is the sum of the diagonal entries of its matrix in any basis, it does not depend on the basis, and it is linear in the map.
 
 Let $V$ be the vector space over $\mathbb{Q}$ with basis $\lbrace e_x : x \in X \rbrace$, of dimension $|X|$. For $g \in G$ let $\rho(g)$ be the linear map with $\rho(g) e_x = e_{g \cdot x}$. By the axioms of an action, $\rho(e)$ is the identity and $\rho(gh) = \rho(g) \rho(h)$, since both send $e_x$ to $e_{(gh) \cdot x} = e_{g \cdot (h \cdot x)}$. Put
 
@@ -232,9 +242,9 @@ Comparing the two values of the trace of $P$ proves the theorem. $\blacksquare$
 *Uses.* [[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.orbits-partition]], and the linear algebra stated above.
 *Packaging.* Direct: one number, the trace of $P$, computed two ways.
 
-**Comparing the three proofs.** Proofs A and B rest on the same double count of the fixing pairs and on [[grp.actions.orbit-stabiliser]]. They differ only in when the orbits enter: A counts first and sorts the points by orbit afterwards, B splits $X$ into orbits first and counts inside each. By the standard of this library they are one idea in two packagings. B makes plain that the formula is additive over orbits, so that everything rests on the transitive case, where it says that the average number of fixed points is $1$; A gives the intermediate formulas of the lemma, which are useful on their own (Exercise 4, and [[grp.actions.weighted-orbit-counting]]). Proof C is a different idea. It never mentions a stabiliser: it uses that averaging over a finite group produces an invariant projection, and that the trace of a projection is its rank. It needs division by $|G|$ in the field, so it works over $\mathbb{Q}$ or over any field whose characteristic does not divide $|G|$, and it is the form that generalises: replacing permutation matrices by any linear action of $G$ gives the dimension of the fixed subspace as the average trace, which is where character theory starts.
+**Comparing the three proofs.** Proofs A and B rest on the same double count of the fixing pairs and on [[grp.actions.orbit-stabiliser]]. They differ only in when the orbits enter: A counts first and sorts the points by orbit afterwards, B splits $X$ into orbits first and counts inside each. By the standard of this library they are one idea in two packagings. B makes plain that the formula is additive over orbits, so that everything rests on the transitive case, where it says that the average number of fixed points is $1$; A gives the intermediate formulas of the lemma, which are useful on their own (Exercise 4, and [[grp.actions.weighted-orbit-counting]]). Proof C is a different idea. It never mentions a stabiliser: it uses that averaging over a finite group produces an invariant projection, and that the trace of a projection is its rank. It needs division by $|G|$ in the field, so the projection $P$ exists over any field whose characteristic does not divide $|G|$. But to read off the whole number $N$ from the trace, the field must have characteristic $0$, as $\mathbb{Q}$ has. Over a field with $p$ elements, $p$ prime and not dividing $|G|$, the two computations of the trace give only $|G| N \equiv \sum_g |\mathrm{Fix}(g)| \pmod p$. For the trivial group acting on $p$ points both sides are $0$ modulo $p$, while $N = p$; the trace cannot tell $N = p$ from $N = 0$. Proof C is the form that generalises: over a field of characteristic $0$, replacing permutation matrices by any linear action of $G$ gives the dimension of the fixed subspace as the average trace, which is where character theory starts.
 
-<!-- unit: kind=proof id=grp.actions.fixed-points-constant-on-classes.proof-translate-the-fixed-set of=grp.actions.fixed-points-constant-on-classes check=none -->
+<!-- unit: kind=proof id=grp.actions.fixed-points-constant-on-classes.proof-translate-the-fixed-set of=grp.actions.fixed-points-constant-on-classes check=attacked -->
 **Proof that conjugate elements fix equally many points.**
 
 *Idea.* A point $y$ is fixed by $h g h^{-1}$ exactly when $h^{-1} \cdot y$ is fixed by $g$: undo $h$, apply $g$, redo $h$.
@@ -250,7 +260,7 @@ The map $x \mapsto h \cdot x$ is a bijection of $X$, with inverse $y \mapsto h^{
 *Uses.* [[grp.actions.action]], [[grp.actions.conjugacy-class]], [[grp.actions.orbit-counting]]. The same computation is Exercise 15 of [[lesson.grp.actions.actions]] ([[x.grp.actions.actions.15]]).
 *Packaging.* Direct; a chain of equivalences.
 
-<!-- unit: kind=proof id=grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more of=grp.actions.derangement-exists check=none -->
+<!-- unit: kind=proof id=grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more of=grp.actions.derangement-exists check=attacked -->
 **Proof that a transitive action has an element with no fixed point.**
 
 *Idea.* The average number of fixed points is $1$, and the identity fixes more than one point. So some element is below the average: it fixes no point.
@@ -260,7 +270,7 @@ Let $n = |X| \ge 2$. There is one orbit, so [[grp.actions.orbit-counting]] gives
 *Uses.* [[grp.actions.orbit-counting]], [[grp.actions.transitive-action]].
 *Packaging.* Contradiction; equivalently, an element below the average.
 
-<!-- unit: kind=proof id=grp.actions.orbits-on-pairs.proof-fixed-pairs-are-pairs-of-fixed-points of=grp.actions.orbits-on-pairs check=none -->
+<!-- unit: kind=proof id=grp.actions.orbits-on-pairs.proof-fixed-pairs-are-pairs-of-fixed-points of=grp.actions.orbits-on-pairs check=attacked -->
 **Proof of the theorem on pairs.**
 
 *Idea.* An element fixes a pair exactly when it fixes both entries, so it fixes $|\mathrm{Fix}(g)|^2$ pairs. And every orbit on pairs meets the pairs with first entry $x$ in one orbit of $G_x$.
@@ -280,7 +290,7 @@ So the two sets of orbits are in bijection.
 *Uses.* [[grp.actions.orbit-counting]], [[grp.actions.transitive-action]], [[grp.actions.stabiliser]].
 *Packaging.* Direct; part 2 is an explicit bijection between two sets of orbits.
 
-<!-- unit: kind=proof id=grp.actions.weighted-orbit-counting.proof-count-pairs-with-weights of=grp.actions.weighted-orbit-counting check=none -->
+<!-- unit: kind=proof id=grp.actions.weighted-orbit-counting.proof-count-pairs-with-weights of=grp.actions.weighted-orbit-counting check=attacked -->
 **Proof of the weighted form.**
 
 *Idea.* The same double count of the fixing pairs, with the pair $(g, x)$ counted $w(x)$ times.
@@ -290,7 +300,7 @@ Let $F$ be the set of pairs $(g, x)$ with $g \cdot x = x$, and add up $w(x)$ ove
 *Uses.* [[grp.actions.fixing-pairs-count]] (the same sorting, with weights), [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]].
 *Packaging.* Direct: a weighted count of one set in two ways.
 
-<!-- unit: kind=proof id=grp.actions.union-of-conjugates.proof-a-derangement-on-the-cosets of=grp.actions.union-of-conjugates check=none -->
+<!-- unit: kind=proof id=grp.actions.union-of-conjugates.proof-a-derangement-on-the-cosets of=grp.actions.union-of-conjugates check=attacked -->
 **A second proof that a finite group is not the union of the conjugates of a proper subgroup.**
 
 *Idea.* Let $G$ act on the cosets of $H$. An element fixes some coset exactly when it lies in some conjugate of $H$. In this transitive action the fixed points average $1$, while the identity fixes $[G:H]$ cosets; so few elements can fix a coset.
@@ -310,7 +320,7 @@ Since $[G:H] \ge 2$, this is at most $|G| - 1$, so some element of $G$ lies in n
 
 This gives the same bound as the proof in [[lesson.grp.actions.subgroups-and-subsets]], [[grp.actions.union-of-conjugates.proof-count-non-identity-elements]], which counts the elements of at most $[G:H]$ conjugates of $H$, each with $|H| - 1$ elements other than $e$. That proof needs the number of conjugates of $H$; this one needs only the coset action and orbit counting, and it shows more: an element that lies in no conjugate of $H$ is a derangement of $G/H$, so the theorem is [[grp.actions.derangement-exists]] for the coset action.
 
-<!-- unit: kind=proof id=grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation of=grp.actions.commuting-pairs check=none -->
+<!-- unit: kind=proof id=grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation of=grp.actions.commuting-pairs check=attacked -->
 **Proof A of the count of commuting pairs: orbit counting for conjugation.**
 
 *Idea.* Under conjugation, the points fixed by $x$ are the elements commuting with $x$, and the orbits are the classes.
@@ -320,7 +330,7 @@ Let $G$ act on itself by conjugation, $x \cdot y = x y x^{-1}$ ([[grp.actions.co
 *Uses.* [[grp.actions.conjugation-action]], [[grp.actions.conjugacy-class]], [[grp.cosets.centraliser]], [[grp.actions.orbit-counting]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class of=grp.actions.commuting-pairs check=none -->
+<!-- unit: kind=proof id=grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class of=grp.actions.commuting-pairs check=attacked -->
 **Proof B: add the centraliser orders class by class.**
 
 *Idea.* Every class contributes exactly $|G|$ to the sum of the centraliser orders.
@@ -334,7 +344,7 @@ For a fixed $x$, the pairs $(x, y)$ with $xy = yx$ are the pairs with $y \in C_G
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-s4-and-a4-class-by-class check=script -->
+<!-- unit: kind=example id=grp.actions.eg-s4-and-a4-class-by-class check=attacked,script -->
 **Example ($S_4$ and $A_4$ on four points, class by class).** A permutation fixes exactly the points that do not appear in its cycles ([[grp.permutations.cycle-decomposition]]), and the classes of $S_4$ are its cycle types ([[grp.permutations.conjugacy-is-cycle-type]]).
 
 | Cycle type | Example | Elements in $S_4$ | In $A_4$ | Points fixed | Square |
@@ -349,21 +359,23 @@ For $S_4$: $\sum f(g) = 1 \cdot 4 + 6 \cdot 2 + 3 \cdot 0 + 8 \cdot 1 + 6 \cdot 
 
 For $A_4$, which has the even cycle types only: $\sum f(g) = 4 + 0 + 8 = 12$, one orbit; $\sum f(g)^2 = 16 + 8 = 24$, so $2$ orbits on pairs; and $3$ of the $12$ elements, the products of two transpositions, fix no point. In both groups the elements fixing no point exist, as [[grp.actions.derangement-exists]] requires.
 
-<!-- unit: kind=example id=grp.actions.eg-symmetric-group-moments check=none -->
-**Example (the fixed points of a random permutation).** Let $n \ge 2$ and let $S_n$ act on the set with elements $1, \dots, n$. The action is transitive, and it is transitive on ordered pairs of distinct points: given $(i, j)$ and $(k, l)$ with $i \ne j$ and $k \ne l$, any permutation sending $i \mapsto k$ and $j \mapsto l$ and the remaining $n - 2$ points bijectively onto the remaining $n - 2$ points sends one pair to the other. By [[grp.actions.orbit-counting]] and part 3 of [[grp.actions.orbits-on-pairs]],
+For $S_4$ each row of the table is one conjugacy class. For $A_4$ the rows are cycle types, not classes: the eight $3$-cycles form two classes of $A_4$, of four elements each, and every one of them fixes one point ([[grp.actions.eg-class-equation-of-a4]]). Since the sums only need the number of points fixed by each element, the rows by cycle type are enough.
+
+<!-- unit: kind=example id=grp.actions.eg-symmetric-group-moments check=attacked -->
+**Example (the fixed points of a random permutation).** Let $n \ge 2$ and let $S_n$ act on the set with elements $1, \dots, n$. The action is transitive, and it is transitive on ordered pairs of distinct points: given $(i, j)$ and $(k, l)$ with $i \ne j$ and $k \ne l$, any permutation sending $i \mapsto k$ and $j \mapsto l$ and the remaining $n - 2$ points bijectively onto the remaining $n - 2$ points sends one pair to the other. By [[grp.actions.orbit-counting]], and by parts 1 and 3 of [[grp.actions.orbits-on-pairs]] (part 3 gives $2$ orbits on ordered pairs, part 1 turns that number into the average of $f(g)^2$),
 
 $$\frac{1}{n!} \sum_{g \in S_n} f(g) = 1, \qquad \frac{1}{n!} \sum_{g \in S_n} f(g)^2 = 2 .$$
 
 So the number of fixed points of a permutation chosen uniformly at random has mean $1$ and variance $2 - 1^2 = 1$, whatever $n \ge 2$ is. The previous example shows both sums for $n = 4$. Exercise 12 continues with higher powers.
 
-<!-- unit: kind=example id=grp.actions.eg-conjugation-in-s3 check=script -->
-**Example (the classes of $S_3$, counted without finding them).** Let $S_3$ act on itself by conjugation. The element $x$ fixes the elements of its centraliser. The identity commutes with all $6$ elements. A transposition $t$ commutes with $e$ and $t$ and with nothing else: by [[grp.actions.orbit-stabiliser]] its centraliser has order $6 / 3 = 2$, since its class consists of the three transpositions. A $3$-cycle commutes with the three elements $e$, $(1\,2\,3)$, $(1\,3\,2)$ of $A_3$ and with no transposition. So
+<!-- unit: kind=example id=grp.actions.eg-conjugation-in-s3 check=attacked,script -->
+**Example (the classes of $S_3$, counted without finding them).** Let $S_3$ act on itself by conjugation. The element $x$ fixes the elements of its centraliser. The identity commutes with all $6$ elements. To find which elements commute with a transposition $t = (a\,b)$, note that $g$ commutes with $t$ exactly when $g t g^{-1} = t$, and that $g t g^{-1}$ swaps $g(a)$ and $g(b)$ and fixes the third point (it sends $g(a)$ to $g(t(a)) = g(b)$, and so on). So $g$ commutes with $(a\,b)$ exactly when $g$ carries the set $\lbrace a, b \rbrace$ to itself, that is, when $g$ fixes the third point. In $S_3$ the elements fixing a given point are $e$ and one transposition. So a transposition $t$ commutes with $e$ and $t$ only; for example $(1\,2)(1\,3) = (1\,3\,2)$ while $(1\,3)(1\,2) = (1\,2\,3)$. A $3$-cycle fixes no point, so it commutes with no transposition (for example $(1\,2\,3)(1\,2) = (1\,3)$ while $(1\,2)(1\,2\,3) = (2\,3)$); it commutes with the three elements $e$, $(1\,2\,3)$, $(1\,3\,2)$ of $A_3$, which are its powers. So the centralisers have orders $6$, $2$ and $3$, found without listing the classes, and
 
 $$k = \frac{1}{6} \big( 6 + 3 \cdot 2 + 2 \cdot 3 \big) = 3 ,$$
 
 the classes being $\lbrace e \rbrace$, the transpositions and the $3$-cycles; and $S_3$ has $3 \cdot 6 = 18$ commuting pairs ([[grp.actions.commuting-pairs]]).
 
-<!-- unit: kind=example id=grp.actions.eg-graphs-on-four-vertices check=script -->
+<!-- unit: kind=example id=grp.actions.eg-graphs-on-four-vertices check=attacked,script -->
 **Example (graphs on four vertices).** A graph on the vertex set with elements $1, 2, 3, 4$ is a set of edges, an edge being a two-element subset of the vertices. There are $6$ possible edges and $2^6 = 64$ graphs. A permutation $\sigma \in S_4$ permutes the edges, sending the edge with ends $a, b$ to the edge with ends $\sigma(a), \sigma(b)$, and so it permutes the graphs. Two graphs are isomorphic exactly when some permutation of the vertices carries the edges of one onto the edges of the other: so the isomorphism classes are the orbits of $S_4$ on the $64$ graphs.
 
 *Which graphs does $\sigma$ fix?* A set $E$ of edges with $\sigma(E) = E$ contains, with each edge, its image, and so the whole cycle of $\sigma$ on edges through it; conversely a union of cycles of $\sigma$ on edges is carried to itself. So $\sigma$ fixes $2^c$ graphs, where $c$ is the number of cycles of $\sigma$ on the six edges, fixed edges counting as cycles of length $1$. Write $ab$ for the edge with ends $a$ and $b$.
@@ -382,7 +394,7 @@ $$\frac{1}{24} \big( 64 + 6 \cdot 16 + 3 \cdot 16 + 8 \cdot 4 + 6 \cdot 4 \big) 
 
 By number of edges they are: none ($1$), one ($1$), two meeting or disjoint ($2$), three forming a triangle, a path or a star ($3$), four forming a square or a triangle with a pendant edge ($2$), five ($1$) and six ($1$). Counting fixed colourings by cycles in this way is the subject of [[grp.actions.colouring-count]].
 
-<!-- unit: kind=false-statement id=grp.actions.false-orbits-number-size-over-order check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-orbits-number-size-over-order check=attacked,script -->
 **False: "the number of orbits is $|X| / |G|$."**
 
 *Why it is tempting.* It holds for the action of $G$ on itself by left multiplication and for every other action in which only the identity fixes a point; and dividing the number of objects by the number of symmetries is the first count that comes to mind.
@@ -391,7 +403,7 @@ By number of edges they are: none ($1$), one ($1$), two meeting or disjoint ($2$
 
 *Where the argument fails.* It assumes that every orbit has $|G|$ points. By [[grp.actions.orbit-stabiliser]] an orbit has $|G| / |G_x|$ points, which is $|G|$ only when the stabiliser is trivial. The formula $|X| / |G|$ is correct exactly when every stabiliser is trivial, that is for free actions ([[grp.actions.free-action]]); then every element other than $e$ fixes nothing and orbit counting gives $|X| / |G|$ too. Exercise 5 locates the error in a written proof.
 
-<!-- unit: kind=false-statement id=grp.actions.false-average-over-class-representatives check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-average-over-class-representatives check=attacked,script -->
 **False: "the number of orbits is the average of $|\mathrm{Fix}(g)|$ over one element from each conjugacy class."**
 
 *Why it is tempting.* Conjugate elements fix equally many points ([[grp.actions.fixed-points-constant-on-classes]]), so it seems that one element of each class carries all the information, and an average over classes looks like an average over the group.
@@ -400,7 +412,7 @@ By number of edges they are: none ($1$), one ($1$), two meeting or disjoint ($2$
 
 *Where the argument fails.* The classes have different sizes. Each class must be counted as often as it has elements, as in the formula of [[grp.actions.fixed-points-constant-on-classes]]; the representatives carry the information, the class sizes the weights.
 
-<!-- unit: kind=false-statement id=grp.actions.false-no-common-fixed-point-gives-a-derangement check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-no-common-fixed-point-gives-a-derangement check=attacked,script -->
 **False: "if no point is fixed by the whole of a finite group $G$, some element of $G$ fixes no point" (the hypothesis of transitivity in [[grp.actions.derangement-exists]], weakened).**
 
 *Why it is tempting.* In a transitive action on at least two points no point is fixed by the whole group, and the theorem then gives an element with no fixed point. It seems that only the absence of a common fixed point was used.
@@ -409,7 +421,7 @@ By number of edges they are: none ($1$), one ($1$), two meeting or disjoint ($2$
 
 *Where the argument fails.* The proof of [[grp.actions.derangement-exists]] uses that the average number of fixed points is $1$, which is transitivity. With $N$ orbits the average is $N$; here it is $2$ for $S_3$ (the counts are $5$; $1$, $1$, $1$; $2$, $2$) and $3$ for $V_4$ (the counts are $6$; $2$, $2$, $2$), and there is room for every element to fix something.
 
-<!-- unit: kind=false-statement id=grp.actions.false-derangement-in-infinite-groups check=none -->
+<!-- unit: kind=false-statement id=grp.actions.false-derangement-in-infinite-groups check=attacked -->
 **False: "a group acting transitively on a set with at least two elements contains an element that fixes no point" (the hypothesis that $G$ is finite, dropped).**
 
 *Why it is tempting.* The statement of [[grp.actions.derangement-exists]] mentions finiteness only once, and many infinite transitive actions do have such elements: the integers acting on themselves by translation, for instance.
@@ -418,7 +430,7 @@ By number of edges they are: none ($1$), one ($1$), two meeting or disjoint ($2$
 
 *Where the argument fails.* The proof averages over $G$, which needs $G$ finite. A witness also needs $X$ infinite: if $X$ is finite, the elements fixing every point form the kernel of a homomorphism to the finite group $\mathrm{Sym}(X)$, the image is a finite group acting transitively on $X$ with the same fixed points, and the theorem applies to it. The same witness shows that [[grp.actions.union-of-conjugates]] fails for infinite groups ([[grp.actions.false-no-group-is-a-union-of-conjugates]]): the stabiliser of the line through $e_1$ is the group of invertible upper triangular matrices, and its conjugates cover $G$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-orbits-on-pairs-is-a-square check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-orbits-on-pairs-is-a-square check=attacked,script -->
 **False: "the number of orbits on $X \times X$ is the square of the number of orbits on $X$."**
 
 *Why it is tempting.* $|X \times X| = |X|^2$, an element fixes $|\mathrm{Fix}(g)|^2$ pairs, and for a trivial action the number of orbits on pairs is indeed the square.
@@ -429,7 +441,7 @@ By number of edges they are: none ($1$), one ($1$), two meeting or disjoint ($2$
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Count the orbits of each action by averaging the numbers of fixed points, and then check the answer by finding the orbits.
 
 (a) The cyclic group generated by $g = (1\,2\,3)(4\,5)$ in $S_6$, acting on the set with elements $1, \dots, 6$.
@@ -450,7 +462,7 @@ By number of edges they are: none ($1$), one ($1$), two meeting or disjoint ($2$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** The alternating group $A_4$ acts on a set $X$ with $10$ points, with exactly $2$ orbits. Each of the three elements of order $2$ fixes exactly $2$ points.
 
 (a) How many points does $(1\,2\,3)$ fix?
@@ -462,7 +474,7 @@ By number of edges they are: none ($1$), one ($1$), two meeting or disjoint ($2$
 
 **Answer.** (a) $1$. (b) $4$ and $6$. (c) $A_4$ acting on the disjoint union of the four points $1, 2, 3, 4$ and the six two-element subsets of them.
 
-(a) The elements of $A_4$ are $e$, the three elements of order $2$ (products of two transpositions) and the eight $3$-cycles. The $3$-cycles fall into two conjugacy classes in $A_4$, but each $3$-cycle $g$ is the inverse of another, $g^{-1} = g^2$, and $\mathrm{Fix}(g^{-1}) = \mathrm{Fix}(g)$ ([[x.grp.actions.actions.15]], part (a)). The inverse of a $3$-cycle lies in the other class: $(1\,3\,2)$ is not conjugate to $(1\,2\,3)$ in $A_4$, as [[grp.actions.eg-class-equation-of-a4]] shows. So by [[grp.actions.fixed-points-constant-on-classes]] all eight $3$-cycles fix the same number $m$ of points. By [[grp.actions.orbit-counting]],
+(a) The elements of $A_4$ are $e$, the three elements of order $2$ (products of two transpositions) and the eight $3$-cycles. The $3$-cycles fall into two conjugacy classes in $A_4$, but each $3$-cycle $g$ is the inverse of another, $g^{-1} = g^2$, and $\mathrm{Fix}(g^{-1}) = \mathrm{Fix}(g)$, since acting by $g^{-1}$ on both sides of $g \cdot x = x$ gives $x = g^{-1} \cdot x$, and acting by $g$ undoes this (this is part (a) of [[x.grp.actions.actions.15]]). The inverse of a $3$-cycle lies in the other class: $(1\,3\,2)$ is not conjugate to $(1\,2\,3)$ in $A_4$, as [[grp.actions.eg-class-equation-of-a4]] shows. So by [[grp.actions.fixed-points-constant-on-classes]] all eight $3$-cycles fix the same number $m$ of points. By [[grp.actions.orbit-counting]],
 
 $$2 \cdot 12 = 10 + 3 \cdot 2 + 8m ,$$
 
@@ -478,7 +490,7 @@ so $8m = 8$ and $m = 1$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.03 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.03 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 3.** A finite group $G$ acts on a finite set $X$ with $N$ orbits. The lines below, put in the right order, prove that $N$ is the average of $|\mathrm{Fix}(g)|$ over $G$. Two lines do not belong. Give the order, and name the lines that do not belong.
 
 - **A.** Group the terms of this sum by orbits. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so the points of $O$ contribute $|O| \cdot |G| / |O| = |G|$ in total.
@@ -505,7 +517,7 @@ Line C is false: an orbit has $|G| / |G_x|$ points, not $|G|$ ([[grp.actions.fal
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** Supply the missing expression in the middle of the following line, and the reason for each of the two equalities next to it. Here a finite group $G$ acts on a set $X$, $O$ is an orbit and $x$ is a point of $O$.
 
 > $\displaystyle\sum_{y \in O} |G_y| \;=\; \underline{\qquad\qquad} \;=\; |G| .$
@@ -527,7 +539,7 @@ The expression $|O| \cdot \frac{|G|}{|O|}$, obtained by applying the orbit–sta
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.05 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.05 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 5.** The following argument claims to show that a finite group $G$ acting on a finite set $X$ has exactly $|X| / |G|$ orbits. Exactly one step is wrong. Which, and why?
 
 > Let $x \in X$.
@@ -552,7 +564,7 @@ The conclusion is false in general: $\langle (1\,2) \rangle$ acting on three poi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** A finite group $G$ acts on a finite set $X$ with $N$ orbits. True or false? Give a proof or a witness for each.
 
 (a) The average over $G$ of the number of points fixed by an element is a whole number.
@@ -583,7 +595,7 @@ The same argument shows that a subgroup of index $m$ in a group transitive on $X
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** For each transitive action below, compute the average of $|\mathrm{Fix}(g)|^2$ over the group, list the orbits of the stabiliser of the named point, and compare.
 
 (a) $D_4$, the symmetries of a square, on its corners $1, 2, 3, 4$; the point $1$.
@@ -609,7 +621,7 @@ In (b) and (c) the average is $2$, so by part 3 of [[grp.actions.orbits-on-pairs
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** For each group, find the number of ordered pairs $(x, y)$ of elements with $xy = yx$, and the probability that two elements chosen independently and uniformly at random commute.
 
 (a) $S_3$. (b) $D_4$, the eight symmetries of a square. (c) $A_4$. (d) $Q_8$.
@@ -623,11 +635,11 @@ By [[grp.actions.commuting-pairs]] the number of commuting pairs is $k|G|$, with
 
 (a) $S_3$ has $3$ classes ([[grp.actions.eg-conjugation-in-s3]]): $3 \cdot 6 = 18$.
 
-(b) With $r$ the quarter turn and $s$ a reflection, conjugation by $s$ inverts each rotation, and $r^2$ commutes with everything. The classes of $D_4$ are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$ and $\lbrace rs, r^3 s \rbrace$: the class of $s$ contains $r s r^{-1} = r^2 s$, and it has $2$ elements because $s$ commutes with the four elements $e, r^2, s, r^2 s$, so its centraliser has order $4$ and its class $8/4 = 2$ elements; likewise for $rs$. So $k = 5$ and there are $5 \cdot 8 = 40$ pairs.
+(b) With $r$ the quarter turn and $s$ a reflection, conjugation by $s$ inverts each rotation, and $r^2$ commutes with everything. The classes of $D_4$ are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$ and $\lbrace rs, r^3 s \rbrace$: the class of $s$ contains $s$ and $r s r^{-1} = r^2 s$, so it has at least $2$ elements; and $s$ commutes with the four elements $e, r^2, s, r^2 s$, so its centraliser has at least $4$ elements. The class size times the order of the centraliser is $8$ ([[grp.actions.class-size-is-centraliser-index]]), so the class has exactly $2$ elements and the centraliser exactly $4$. Likewise for $rs$: its class contains $rs$ and $r (rs) r^{-1} = r^3 s$, and it commutes with $e, r^2, rs, r^3 s$. So $k = 5$ and there are $5 \cdot 8 = 40$ pairs.
 
 (c) $A_4$ has $4$ classes: $\lbrace e \rbrace$, the three products of two transpositions, and two classes of four $3$-cycles ([[grp.actions.eg-class-equation-of-a4]]). So there are $4 \cdot 12 = 48$ pairs.
 
-(d) In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, the elements $\pm 1$ are central, and $i$ is conjugate to $-i$, since $j i j^{-1} = -i$; it commutes with exactly $\pm 1, \pm i$, so its class has $8/4 = 2$ elements. The same holds for $j$ and $k$. So the classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$; $k = 5$, and there are $40$ pairs.
+(d) In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, the elements $\pm 1$ are central, and $i$ is conjugate to $-i$, since $j i j^{-1} = -i$, so its class has at least $2$ elements; it commutes with the four elements $\pm 1, \pm i$, so its centraliser has at least $4$. As in (b), the product of the two is $8$, so the class of $i$ is $\lbrace \pm i \rbrace$. The same holds for $j$ and for the quaternion $k$. So the classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$: there are $5$ classes, and $5 \cdot 8 = 40$ pairs.
 
 **Techniques.** [[tech.act-by-conjugation-on-elements]], [[tech.count-orbits-by-averaging]].
 
@@ -635,7 +647,7 @@ By [[grp.actions.commuting-pairs]] the number of commuting pairs is $k|G|$, with
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** For subgroups $H$ and $K$ of a group $G$, a *double coset* is a set $HgK = \lbrace hgk : h \in H,\ k \in K \rbrace$. Find the number of double cosets and the size of each in the following cases.
 
 (a) $G = S_3$ and $H = K = \langle (1\,2) \rangle$.
@@ -658,7 +670,7 @@ By [[grp.actions.orbits-on-cosets-are-double-cosets]] the double cosets $HgK$ ma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** The group $S_5$ acts on the ten two-element subsets of the set with elements $1, \dots, 5$.
 
 (a) Show, by averaging fixed points over the conjugacy classes of $S_5$, that this action is transitive.
@@ -693,7 +705,7 @@ The class sizes add up to $120$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** A finite group $G$ acts on finite sets $X$ and $Y$, and on $X \times Y$ by $g \cdot (x, y) = (g \cdot x, g \cdot y)$. For each orbit $O$ of $G$ on $X$ choose a point $x_O \in O$. Prove that the number of orbits of $G$ on $X \times Y$ is
 
 $$\sum_{O} \big( \text{the number of orbits of } G_{x_O} \text{ on } Y \big),$$
@@ -727,7 +739,7 @@ With $Y = X$ and $G$ transitive on $X$ there is one orbit $O$, and the claim is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.12 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.12 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 12.** Let $S_n$ act on the set with elements $1, \dots, n$, and let $f(g)$ be the number of points fixed by $g$. For $k = 1, 2, 3, \dots$ let $m_k(n)$ be the average of $f(g)^k$ over $S_n$.
 
 (a) Compute $m_1, m_2, m_3$ for $n = 4$, and $m_1, \dots, m_4$ for $n = 5$.
@@ -760,7 +772,7 @@ For example $\sum f^3$ over $S_4$ is $64 + 6 \cdot 8 + 8 \cdot 1 = 120$, and $\s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.13 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.13 form=explore marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $p$ be a prime and $G = GL_2(\mathbb{F}_p)$, the invertible $2 \times 2$ matrices over the field $\mathbb{F}_p$ with $p$ elements, acting on column vectors. For $g \in G$ let $\ell(g)$ be the number of lines through $0$ (one-dimensional subspaces) that $g$ carries to themselves.
 
 (a) Find the number of orbits of $G$ on the vectors of $\mathbb{F}_p^2$, on the lines, and on ordered pairs of lines.
@@ -770,7 +782,7 @@ For example $\sum f^3$ over $S_4$ is $64 + 6 \cdot 8 + 8 \cdot 1 = 120$, and $\s
 <details>
 <summary>Solution</summary>
 
-*Background.* $|G| = (p^2 - 1)(p^2 - p) = p(p - 1)^2 (p + 1)$, and $G$ is transitive on the non-zero vectors ([[x.grp.actions.orbit-stabiliser.14]]). There are $p + 1$ lines: each of the $p^2 - 1$ non-zero vectors spans one, and each line contains $p - 1$ of them.
+*Background.* $|G| = (p^2 - 1)(p^2 - p) = p(p - 1)^2 (p + 1)$, and $G$ is transitive on the non-zero vectors ([[x.grp.actions.orbit-stabiliser.14]], parts (a) and (c)). In brief: an invertible matrix is the same as an ordered basis, its two columns, and there are $p^2 - 1$ choices of a non-zero first column and then $p^2 - p$ of a second column off the line of the first; and any non-zero vector $v$ is the first column of an invertible matrix, which sends $e_1$ to $v$. There are $p + 1$ lines: each of the $p^2 - 1$ non-zero vectors spans one, and each line contains $p - 1$ of them.
 
 (a) *Vectors:* $2$ orbits, the zero vector alone and the non-zero vectors. *Lines:* $1$ orbit, since $G$ carries any non-zero vector to any other. *Pairs of lines:* $2$ orbits. Pairs $(L, L)$ form one orbit, by the previous sentence. If $L \ne M$, choose $u$ spanning $L$ and $v$ spanning $M$; then $u, v$ is a basis, and the matrix with columns $u, v$ is invertible and carries the pair of coordinate lines to $(L, M)$. So the pairs of distinct lines form one orbit too.
 
@@ -788,7 +800,7 @@ $$n_0 = \frac{p^2 (p - 1)^2}{2} .$$
 
 For $p = 2$ this is $2$: $GL_2(\mathbb{F}_2)$ permutes the $3$ lines as $S_3$ permutes three points, and the two elements of order $3$ fix no line. For $p = 3$ it is $18$ of the $48$ elements.
 
-*What else a reader might find.* The elements with $\ell(g) = 0$ are those whose characteristic polynomial has no root in $\mathbb{F}_p$. Such a polynomial is monic, quadratic and irreducible, and there are $(p^2 - p)/2$ of them; so the count says that each is the characteristic polynomial of $p^2 - p$ elements of $G$. Counting $n_1$ and $n_2$ directly, by eigenvalues, gives the same numbers, which is a check.
+*What else a reader might find.* The elements with $\ell(g) = 0$ are those whose characteristic polynomial has no root in $\mathbb{F}_p$. (For this, take as known that the eigenvalues of $g$ in $\mathbb{F}_p$ are the roots of its characteristic polynomial.) Such a polynomial is monic, quadratic and irreducible, and there are $(p^2 - p)/2$ of them; so the count says that, on average, each is the characteristic polynomial of $p^2 - p$ elements of $G$. In fact each is the characteristic polynomial of exactly $p^2 - p$ elements, as a direct count for $p = 2, 3, 5, 7$ shows; proving that for every $p$ needs a separate argument, for instance that the elements with a given such polynomial form one conjugacy class, with a centraliser of order $p^2 - 1$. Counting $n_1$ and $n_2$ directly, by eigenvalues, gives the same numbers, which is a check.
 
 **Techniques.** [[tech.act-on-lines]], [[tech.count-orbits-by-averaging]].
 
@@ -796,7 +808,7 @@ For $p = 2$ this is $2$: $GL_2(\mathbb{F}_2)$ permutes the $3$ lines as $S_3$ pe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.14 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.14 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 14.** Find a finite group $G$ and an action of $G$ on a finite set $X$ such that no point of $X$ is fixed by the whole of $G$ and yet every element of $G$ fixes at least one point, with $|X|$ as small as possible. Prove that no smaller $|X|$ is possible.
 
 <details>
@@ -816,7 +828,7 @@ Suppose $|X| = 4$. For $i = 1, 2$ let $K_i$ be the set of elements that fix both
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.15 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.15 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 15.** A finite group $G$ acts transitively on a set $X$ with $n \ge 2$ points, and every element other than $e$ fixes at most one point. Prove that exactly $n - 1$ elements of $G$ fix no point. Check the statement for $A_4$ on four points and for the maps $x \mapsto ax + b$ of Exercise 7(c).
 
 <details>
@@ -836,7 +848,7 @@ so $D = n - 1$. $\blacksquare$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.16 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.orbit-counting.16 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 16.** A finite group $G$ acts transitively on a set $X$ with $n \ge 2$ points. Prove that at least $|G| / n$ elements of $G$ fix no point of $X$. When does equality hold?
 
 <details>
@@ -868,7 +880,7 @@ and $D \ge (r - 1)|G| / n \ge |G| / n$, since $r \ge 2$. $\blacksquare$
 
 **[[tech.count-two-ways]]: count one finite set in two ways.** Here the set is always the set of pairs $(g, x)$ with $g \cdot x = x$, sorted by elements and by points: in the lemma [[grp.actions.fixing-pairs-count]], in Proofs A and B of [[grp.actions.orbit-counting]], with weights in [[grp.actions.weighted-orbit-counting.proof-count-pairs-with-weights]], and in Exercises 3 and 11. Where else: [[x.grp.actions.orbit-stabiliser.07]], the transitive case; [[grp.actions.orbit-stabiliser.proof-count-fibres]]; [[grp.cosets.product-formula]].
 
-**[[tech.count-orbits-by-averaging]]: count orbits as the average number of fixed points.** The theorem of this lesson, used as a tool: for elements without fixed points ([[grp.actions.derangement-exists]], Exercises 15 and 16), for the union of conjugates ([[grp.actions.union-of-conjugates.proof-a-derangement-on-the-cosets]]), for conjugacy classes ([[grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation]], Exercise 8), for orbits on pairs and tuples ([[grp.actions.orbits-on-pairs]], Exercises 7, 10 and 12), for double cosets (Exercise 9), for linear groups (Exercise 13), for small actions directly (Exercises 1 and 11), and run backwards, from a known number of orbits to an unknown fixed-point count (Exercises 2 and 6). Where else: [[grp.actions.colouring-count]] and the rest of the lesson on colourings; [[x.grp.actions.fixed-point-congruence.03]], where the same orbits are found by listing.
+**[[tech.count-orbits-by-averaging]]: count orbits as the average number of fixed points.** The theorem of this lesson, used as a tool: for elements without fixed points ([[grp.actions.derangement-exists]], Exercises 15 and 16), for the union of conjugates ([[grp.actions.union-of-conjugates.proof-a-derangement-on-the-cosets]]), for conjugacy classes ([[grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation]], Exercise 8), for orbits on pairs and tuples ([[grp.actions.orbits-on-pairs]], Exercises 7, 10 and 12), for double cosets (Exercise 9), for linear groups (Exercise 13), for orbits on a product $X \times Y$ (Exercise 11), for small actions directly (Exercise 1), for a general fact about the average (Exercise 6(a)), for a subgroup, whose orbits are bounded by restricting the sum (Exercise 6(d)), and run backwards, from a known number of orbits to an unknown fixed-point count (Exercise 2). Where else: [[grp.actions.colouring-count]] and the rest of the lesson on colourings; [[x.grp.actions.fixed-point-congruence.03]], where the same orbits are found by listing.
 
 **[[tech.average-over-the-group]]: average over a finite group to make something invariant.** Used in [[grp.actions.orbit-counting.proof-trace-of-the-averaging-operator]]: the average $P$ of the permutation matrices is absorbed by every $\rho(h)$, which makes it a projection onto the invariant vectors. Where else: [[grp.extensions.maschke]], where the same average turns any projection into an invariant one; [[grp.extensions.transfer]].
 
@@ -890,14 +902,37 @@ Exercises 4, 5 and 14 use none of these techniques; each says so in its solution
 
 ## Connections
 
-- **What the theorem uses.** The count of the fixing pairs and the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]): along one orbit the stabiliser orders add up to $|G|$. Proof C replaces the stabilisers by linear algebra: the trace of a projection is its rank.
+- **What the theorem uses.** The count of the fixing pairs and the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]): along one orbit the stabiliser orders add up to $|G|$. Proof C replaces the stabilisers by linear algebra over $\mathbb{Q}$: the trace of a projection is its rank.
 - **What it specialises to.** For conjugation it says that the number of classes is the average order of a centraliser, and that there are $k|G|$ commuting pairs ([[grp.actions.commuting-pairs]]). For a transitive action it says that the average number of fixed points is $1$, which gives an element with no fixed point ([[grp.actions.derangement-exists]]); for the action on the cosets of a proper subgroup that is [[grp.actions.union-of-conjugates]] again, and the two statements are equivalent, since every transitive action is an action on the cosets of a stabiliser ([[grp.actions.transitive-is-coset-action]]).
-- **What generalises it.** The weighted form ([[grp.actions.weighted-orbit-counting]]), which adds a weight over the orbits instead of counting them; applied to the actions on $X \times X$ and on $X \times Y$ it gives [[grp.actions.orbits-on-pairs]] and Exercise 11. Proof C generalises to linear actions, where the dimension of the fixed subspace is the average trace.
+- **What generalises it.** The weighted form ([[grp.actions.weighted-orbit-counting]]), which adds a weight over the orbits instead of counting them; applied to the action on $X \times Y$ it gives Exercise 11, of which part 2 of [[grp.actions.orbits-on-pairs]] is the case $Y = X$ with $G$ transitive. Proof C generalises to linear actions over a field of characteristic $0$, where the dimension of the fixed subspace is the average trace.
 - **What uses it.** The next lesson counts colourings up to symmetry ([[grp.actions.colouring-count]]), where the fixed colourings of $g$ are counted by its cycles; the example of graphs on four vertices is one case. The bound $5/8$ on the probability that two elements of a non-abelian group commute, in a later lesson of this cluster, starts from [[grp.actions.commuting-pairs]].
-- **What it is easily confused with.** The class equation ([[grp.actions.class-equation]]) adds up the sizes of the orbits of conjugation, and orbit counting counts them. The fixed-point congruence ([[grp.actions.fixed-point-congruence]]) is about the points fixed by the whole of a $p$-group, modulo $p$; orbit counting is about the points fixed by each element, exactly, and it gives no congruence for the number of orbits (Exercise 6(c)). The numbers $|\mathrm{Fix}(g)|$ determine the number of orbits but not the action ([[grp.actions.false-equal-fixed-point-counts-isomorphic]]). Dividing $|X|$ by $|G|$ and averaging over class representatives are the two wrong formulas, each a false statement above with a witness.
+- **What it is easily confused with.** The class equation ([[grp.actions.class-equation]]) adds up the sizes of the orbits of conjugation, and orbit counting counts them. The fixed-point congruence ([[grp.actions.fixed-point-congruence]]) is about the points fixed by the whole of a $p$-group, modulo $p$; orbit counting is about the points fixed by each element, exactly; and the number of orbits of a $p$-group need not be congruent to $|X|$ modulo $p$ (Exercise 6(c)). The numbers $|\mathrm{Fix}(g)|$ determine the number of orbits but not the action ([[grp.actions.false-equal-fixed-point-counts-isomorphic]]). Dividing $|X|$ by $|G|$ and averaging over class representatives are the two wrong formulas, each a false statement above with a witness.
 
 ## Check record
 
-**Attack.** Not yet attacked. No unit is marked `attacked`, and no unit is disputed.
+**Attack, round 1.** On 5 December 2026 one attacker, given only this file, read the whole lesson and examined every unit. It recomputed by brute force: the pair (the fixed colourings $16, 2, 4, 2$, the orbit sizes and the stabiliser orders adding up to $24$); the sums $24$, $48$, $12$, $24$ and the $9$ and $3$ elements without fixed points for $S_4$ and $A_4$; the cycles on edges, the sum $264$ and the $11$ graphs on four vertices by number of edges; the fixed-point counts of $S_3$ on five points and of $V_4$ on six, and that six points is least for $V_4$; and the answers to Exercises 1, 2(c), 7, 8, 9(b), 10, 12, 13 (for $p = 2, 3, 5$, and the formula for $n_0$ symbolically), 14, 15 and 16. All were correct. It re-derived line by line, and found sound, the lemma, Proofs A, B and C (apart from objection 1), the theorem on pairs, the weighted form, the second proof on unions of conjugates, both proofs on commuting pairs, and Exercises 3 (the order B, D, F, A, G, E is the only one), 5, 11, 14 and 16 with its case of equality. It raised 16 objections: 1 error, 4 gaps, 3 unclear, 8 nits. The writer checked each, recomputing where it made a concrete claim (a scratch script found the centralisers of $s$ and $rs$ in $D_4$, the products of transpositions and $3$-cycles in $S_3$, and, for $p = 2, 3, 5, 7$, the number of elements of $GL_2(\mathbb{F}_p)$ with each irreducible characteristic polynomial). All 16 were accepted: 15 were fixed in the text, and 1 (objection 16, on the mark of Exercises 15 and 16) is answered in this record. None is open and no unit is disputed.
 
-**Script.** `checks/orbit_counting.py` asserts the concrete claims of the pair (the fixed colourings of each rotation, the six orbits and their sizes, and the stabiliser orders that add up to $24$; the counts for $S_3$ on three points); of the examples of $S_4$ and $A_4$ class by class (class sizes, fixed points, the sums $24$, $48$, $12$, $24$ and the elements without fixed points), of conjugation in $S_3$ and of graphs on four vertices (the cycles of each type on edges, the sum $264$, the $11$ orbits and their distribution by number of edges); of the witnesses to the false statements about $|X|/|G|$, class representatives, actions without a common fixed point (both $S_3$ on five points and $V_4$ on six) and pairs for $S_2$; and the answers to Exercises 1, 2, 6 (the witnesses of (b) and (c), and (d) for every subgroup of index $2$ in $S_3$, $D_4$, $A_4$ and $S_4$ acting on their natural sets), 7, 8, 9, 10, 12 (the tables, and the count of patterns against the Bell numbers for $n \le 6$, $k \le 5$), 14 (the example, and that no action on at most four points has both properties, checked over all subgroups of $S_4$), 15 and 16 (the two checks and the example of $S_4$). It also asserts instances only, which do not earn the mark `script`: the moments of [[grp.actions.eg-symmetric-group-moments]] for $n = 2, \dots, 6$; the formulas of Exercise 13 for $p = 2, 3, 5$; the claim of Exercise 11 for several pairs of actions of $S_3$ and $D_4$; the bound of Exercise 16 for every transitive subgroup of $S_4$ and $S_5$; and the orbit-counting lemma itself, with the three expressions of [[grp.actions.fixing-pairs-count]], for every subgroup of $S_4$ on four points and on its two-element subsets.
+**The objections, and what was done about each.**
+
+1. [[grp.actions.orbit-counting.proof-trace-of-the-averaging-operator]], the paragraph comparing the three proofs, error. It said that Proof C works over $\mathbb{Q}$ "or over any field whose characteristic does not divide $|G|$". As a proof of the theorem that is false: over a field of characteristic $p > 0$ the two computations of the trace give only $|G| N \equiv \sum_g |\mathrm{Fix}(g)| \pmod p$; for the trivial group on $p$ points both sides are $0$ while $N = p$. Accepted and fixed: the paragraph now says that the projection exists whenever the characteristic does not divide $|G|$, that reading off the whole number $N$ needs characteristic $0$, and gives the congruence and the witness; the sentence on linear actions now says "over a field of characteristic $0$", and so does the clause on Proof C in Connections. The script asserts the witness for $p = 2, 3, 5, 7$.
+2. [[x.grp.actions.orbit-counting.13]], "What else a reader might find", gap. From $n_0$ and the number $(p^2 - p)/2$ of irreducible monic quadratics it concluded that each is the characteristic polynomial of $p^2 - p$ elements; the count gives only the average. Accepted and fixed: the text now says "on average", adds that a direct count for $p = 2, 3, 5, 7$ finds exactly $p^2 - p$ for each, and says that the general case needs a separate argument (one conjugacy class, with a centraliser of order $p^2 - 1$), which is not given. It also now states the fact it takes as known, that the eigenvalues in $\mathbb{F}_p$ are the roots of the characteristic polynomial. The script asserts the count for each polynomial, for $p = 2, 3, 5, 7$.
+3. [[x.grp.actions.orbit-counting.02]] and [[x.grp.actions.orbit-counting.08]], the front matter, gap. Both rely on the class structure of $A_4$ (two classes of four $3$-cycles, each the inverses of the other; exactly $4$ classes), taken from [[grp.actions.eg-class-equation-of-a4]], which was not in `assumes`. Accepted and fixed: `assumes` now lists it, with a reason naming Exercise 2(a) and Exercise 8(c). It is a unit of an earlier lesson of this cluster. The script already asserted that $(1\,3\,2)$ is not conjugate to $(1\,2\,3)$ in $A_4$ and that $A_4$ has $4$ classes; it now also asserts the class sizes $1, 3, 4, 4$.
+4. [[x.grp.actions.orbit-counting.13]], the front matter, gap. The background used $|GL_2(\mathbb{F}_p)| = (p^2 - 1)(p^2 - p)$ and the transitivity on non-zero vectors without listing their source in `assumes`; part (c) uses eigenvectors. Accepted and fixed: `assumes` now lists [[x.grp.actions.orbit-stabiliser.14]], an exercise of an earlier lesson of this cluster whose parts (a) and (c) prove both facts, and the background gives the one-line reason for each. [[grp.linear.order-of-gl]] is not assumed, because the linear cluster depends on this one; it stays a pointer under "Where else". Part (c) uses eigenvectors only through the definition (a line is carried to itself exactly when a vector spanning it is an eigenvector), and the characteristic polynomial enters only in "What else", where the fact used is now stated (objection 2).
+5. [[x.grp.actions.orbit-counting.08]], parts (b) and (d), gap. "$s$ commutes with $e, r^2, s, r^2 s$, so its centraliser has order $4$" shows only "at least $4$"; part (d) asserted "commutes with exactly $\pm 1, \pm i$" with no reason. Accepted and fixed: each part now says the class has at least $2$ elements and the centraliser at least $4$, and since their product is the order $8$ ([[grp.actions.class-size-is-centraliser-index]], already assumed), both bounds are exact; part (b) now does the same for $rs$. The script asserts that the centralisers of $s$, $rs$ and $i$ are exactly the four elements named, and the conjugates $r s r^{-1} = r^2 s$ and $r (rs) r^{-1} = r^3 s$.
+6. [[grp.actions.eg-conjugation-in-s3]], unclear. An example of counting classes "without finding them" found the centraliser of a transposition from its class, and asserted without check that a $3$-cycle commutes with no transposition. Accepted and fixed: the example now finds the centralisers directly. $g$ commutes with $(a\,b)$ exactly when $g$ carries $\lbrace a, b \rbrace$ to itself, that is, fixes the third point; this gives the centraliser $\lbrace e, t \rbrace$ of a transposition $t$ and shows that a $3$-cycle, which fixes no point, commutes with no transposition. Products in both orders are given as examples. The script asserts the products and the centralisers.
+7. [[x.grp.actions.orbit-counting.08]], part (d), unclear. The letter $k$ stood both for a quaternion and for the number of classes. Accepted and fixed: the part now says "the quaternion $k$" and "there are $5$ classes".
+8. [[grp.actions.eg-symmetric-group-moments]], nit. Turning "$2$ orbits on pairs" into the average of $f^2$ also needs part 1 of [[grp.actions.orbits-on-pairs]]. Accepted and fixed: the example now cites parts 1 and 3 and says what each gives.
+9. [[grp.actions.eg-s4-and-a4-class-by-class]], nit. For $A_4$ the rows are cycle types, not classes. Accepted and fixed: a paragraph now says so, that the $3$-cycles form two classes of four each fixing one point, and that rows by cycle type suffice for the sums. The script asserts the classes of $A_4$ and the fixed points of the $3$-cycles in each.
+10. Connections, "What generalises it", unclear. It said that the weighted form gives [[grp.actions.orbits-on-pairs]], whose proof does not use it. Accepted and fixed: it now says that the weighted form gives Exercise 11, of which part 2 of [[grp.actions.orbits-on-pairs]] is the case $Y = X$ with $G$ transitive.
+11. The `contrasts-with` connection to [[grp.actions.fixed-point-congruence]] and Connections, "What it is easily confused with", nit. "Obeys no congruence of that kind" overstated what one witness refutes. Accepted and fixed: both now say that the number of orbits of a $p$-group need not be congruent to $|X|$ modulo $p$.
+12. The front matter, the reason for [[grp.actions.fixed-points]], nit. "Its Exercise 15(a)" pointed to the wrong lesson. Accepted and fixed: Exercise 2(a) now proves $\mathrm{Fix}(g^{-1}) = \mathrm{Fix}(g)$ in one line and names [[x.grp.actions.actions.15]] as the place it is also proved, and the reason says so.
+13. The front matter, the reason for [[grp.actions.orbit-stabiliser]], nit. It named Exercise 10, which does not use the theorem, and left out units that do. Accepted and fixed, after reading every use in the final text: it now names part 3 of the lemma, Proof B, the proof of the weighted form, the false statement on $|X| / |G|$, and Exercises 2(b), 4, 5 and 7(a) and (b). The example of conjugation in $S_3$ no longer uses it (objection 6).
+14. Units cited but not assumed, nit. [[grp.actions.free-action]], [[grp.actions.transitive-is-coset-action]] and the homomorphism to $\mathrm{Sym}(X)$ with its kernel were used and not listed; Proof C used facts about bases not stated. Accepted and fixed: `assumes` now lists [[grp.actions.free-action]], [[grp.actions.transitive-is-coset-action]] and [[grp.actions.permutation-representation]], each with the units that use it, and the paragraph "What is assumed" of Proof C now states that subspaces have bases and that bases of two complementary subspaces together form a basis.
+15. "Techniques in this lesson", [[tech.count-orbits-by-averaging]], nit. Exercise 11 was listed under small actions, and Exercise 6 under the backward use, which none of its parts makes. Accepted and fixed: Exercise 11 is now listed for orbits on a product, Exercise 6(a) for a general fact about the average, Exercise 6(d) for bounding the orbits of a subgroup, and only Exercise 2 for the backward use.
+16. This record, the paragraph on the script, nit. Exercise 6(d) was said to be checked for $A_4$, which has no subgroup of index $2$; Exercise 14 was said to be checked over the subgroups of $S_4$, while the check runs over the subgroups of $S_m$ for every $m \le 4$; and Exercises 15 and 16, proofs, carry the mark `script`. Accepted. The first two are fixed below, and $A_4$ is dropped from the check of 6(d), which now also asserts that each of the other groups has a subgroup of index $2$. On the third, answered with no change of mark: as in the rest of this cluster, `script` is defined by the concrete claims of a unit, and every concrete claim of Exercises 15 and 16 (the checks on $A_4$ and the maps $x \mapsto ax + b$, and the example of $S_4$) is asserted. Their proofs are general and were checked by reading only, and the paragraph "Not checked by script" below now says so.
+
+**Changed after round 1.** The text of these units changed: [[grp.actions.orbit-counting.proof-trace-of-the-averaging-operator]] (its paragraph "What is assumed" and the comparison of the three proofs), [[grp.actions.eg-s4-and-a4-class-by-class]], [[grp.actions.eg-symmetric-group-moments]], [[grp.actions.eg-conjugation-in-s3]], [[x.grp.actions.orbit-counting.02]], [[x.grp.actions.orbit-counting.08]] and [[x.grp.actions.orbit-counting.13]]; so did the front matter (five new entries in `assumes`, two corrected reasons, and one connection's reason), the sections "Techniques in this lesson" and "Connections", this record and the script. No attacker has read the text changed after round 1.
+
+**Script.** `checks/orbit_counting.py` asserts the concrete claims of the pair (the fixed colourings of each rotation, the six orbits and their sizes, and the stabiliser orders that add up to $24$; the counts for $S_3$ on three points); of the example of $S_4$ and $A_4$ (the cycle types, their sizes, fixed points, the sums $24$, $48$, $12$, $24$, the elements without fixed points, the classes of $S_4$, and the classes $1, 3, 4, 4$ of $A_4$ with one fixed point for each $3$-cycle); of conjugation in $S_3$ (the products quoted, the centralisers of each transposition and $3$-cycle, the $3$ classes and $18$ commuting pairs); of graphs on four vertices (the cycles of each type on edges, the sum $264$, the $11$ orbits and their distribution by number of edges); of the witnesses to the false statements about $|X|/|G|$, class representatives, actions without a common fixed point (both $S_3$ on five points and $V_4$ on six) and pairs for $S_2$; and the answers to Exercises 1, 2 (with $(1\,3\,2)$ not conjugate to $(1\,2\,3)$ in $A_4$, and the $4$ classes of $A_4$), 6 (the witnesses of (b) and (c), and (d) for every subgroup of index $2$ in $S_3$, $D_4$ and $S_4$ acting on their natural sets), 7, 8 (the numbers of classes and of commuting pairs, the classes of $D_4$, and the centralisers of $s$, $rs$ and $i$), 9, 10, 12 (the tables, $m_2(1) = 1$ and $m_3(2) = 4$, and the count of patterns against the Bell numbers for $n \le 6$, $k \le 5$), 14 (the example, and that no action on at most four points has both properties, checked over every subgroup of $S_m$ acting on its $m$ points, for $m = 1, 2, 3, 4$, which covers every action on at most four points up to its image in $\mathrm{Sym}(X)$), 15 (the checks on $A_4$ and on the maps $x \mapsto ax + b$) and 16 (those two examples of equality, with $r = 2$ for $A_4$ from Exercise 7(b), and the example of $S_4$). It also asserts instances only, which do not earn the mark `script`: the moments of [[grp.actions.eg-symmetric-group-moments]] for $n = 2, \dots, 6$; the formulas of Exercise 13 for $p = 2, 3, 5$, and the count of elements with each irreducible characteristic polynomial for $p = 2, 3, 5, 7$; the claim of Exercise 11 for several pairs of actions of $S_3$ and $D_4$; the bound of Exercise 16 and the identity $S = (r - 1)|G|$ for every transitive subgroup of $S_4$ and $S_5$; the witness in the remark on characteristic $p$ after Proof C; and the orbit-counting lemma itself, with the three expressions of [[grp.actions.fixing-pairs-count]], for every subgroup of $S_4$ on four points and on its two-element subsets.
+
+**Not checked by script.** The statements and proofs of the Statements and Proofs sections, checked by reading only; the false statement on infinite groups; Exercises 3, 4, 5 and 11, and the formulas of Exercise 13 for general $p$; and the general parts of the units marked `script`, which were checked by reading only: the proof in Exercise 12(b), the argument in Exercise 14 that no smaller set will do, the proof in Exercise 15, and the proof and the case of equality in Exercise 16.

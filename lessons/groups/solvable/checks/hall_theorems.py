@@ -683,6 +683,12 @@ def check_x11():
     assert len(syl2) == 3
     for H in syl2:
         assert S3.product(H, A3) == S3.G
+    # a smallest example: in every group of order < 6 (all abelian) Hall subgroups are unique
+    small = [cyclic(n) for n in range(1, 6)] + [direct(cyclic(2), cyclic(2))]
+    for F in small:
+        assert all(F.T[x][y] == F.T[y][x] for x in F.G for y in F.G)
+        for pi in subsets(primes_of(F.n) or [2]):
+            assert len(F.hall(pi)) == 1
     done(u)
 
 
@@ -699,7 +705,7 @@ def check_x14():
             for H in F.hall(pi):
                 N = F.normaliser(H)
                 assert F.normaliser(N) == N
-    done(u)
+    done(u + " (sanity check of a general statement)")
 
 
 def check_x15():
@@ -712,7 +718,7 @@ def check_x15():
             for L in subs:
                 if N <= L:
                     assert F.normaliser(L) == L
-    done(u)
+    done(u + " (sanity check of a general statement)")
 
 
 def check_x16():

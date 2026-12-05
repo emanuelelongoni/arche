@@ -98,7 +98,7 @@ connections:
     reason: Schur–Zassenhaus complements a normal Hall subgroup, and the complement need not be normal; Burnside's theorem gives a Sylow subgroup, a Hall subgroup that need not be normal, a complement that is normal, under a hypothesis on its normaliser. The false statement on normal complements, with a Sylow 3-subgroup of S_4, shows that some hypothesis is needed.
 checks:
   scripts: [checks/schur_zassenhaus.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 6, open: 0, note: "one round so far: round 1, a fresh attacker given only the lesson file, read the whole lesson, every unit, and raised 6 nits (no error, gap or unclear point); all 6 accepted and fixed, none rejected or disputed. A second round will attack the units changed in round 1."}
 ---
 
 # The Schur–Zassenhaus theorem
@@ -109,7 +109,7 @@ The question of the lesson: when does a normal subgroup have a complement, and w
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.solvable.pair-complements-in-d5-and-a4 check=script -->
+<!-- unit: kind=pair id=grp.solvable.pair-complements-in-d5-and-a4 check=attacked,script -->
 **Two normal subgroups, their complements, and how the normal subgroup moves them.**
 
 *Case 1: the rotations of $D_5$.* The dihedral group $D_5$ of order $10$ consists of the rotations $e, r, r^2, r^3, r^4$ of a regular pentagon and the reflections $s, rs, r^2s, r^3s, r^4s$, where $r$ is the rotation through a fifth of a turn, $s$ is a reflection, and $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). Let $N = \langle r \rangle$, of order $5$ and index $2$, so normal.
@@ -152,7 +152,7 @@ When the order and index of $N$ share a prime, all of this can fail: complements
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.solvable.hall-subgroup check=none -->
+<!-- unit: kind=definition id=grp.solvable.hall-subgroup check=attacked -->
 **Definition (Hall subgroups).** Let $\pi$ be a set of primes and $\pi'$ the set of all other primes.
 
 - A *$\pi$-number* is a positive integer all of whose prime factors lie in $\pi$; so $1$ is a $\pi$-number for every $\pi$.
@@ -162,35 +162,35 @@ When the order and index of $N$ share a prime, all of this can fail: complements
 
 A Hall subgroup $H$ is a Hall $\pi$-subgroup for $\pi$ the set of primes dividing $|H|$, and conversely every Hall $\pi$-subgroup is a Hall subgroup. A Sylow $p$-subgroup is a Hall $\lbrace p \rbrace$-subgroup; $1$ and $G$ are Hall subgroups. A *normal Hall subgroup* is a normal subgroup $N$ with $\gcd(|N|, [G:N]) = 1$. In $S_4$ the subgroups of order $3$ are Hall subgroups ($\gcd(3, 8) = 1$), while $A_4$ ($\gcd(12, 2) = 2$) and $V_4$ ($\gcd(4, 6) = 2$) are not. Hall subgroups for a prime complement, the $p$-complements, are taken up in [[grp.solvable.p-complement]].
 
-<!-- unit: kind=theorem id=grp.solvable.complement-of-normal-hall-subgroup-by-order check=none -->
+<!-- unit: kind=theorem id=grp.solvable.complement-of-normal-hall-subgroup-by-order check=attacked -->
 **Lemma (complements by their order).** Let $N$ be a normal Hall subgroup of $G$ and $m = [G:N]$. A subgroup $H$ of $G$ is a complement of $N$ if and only if $|H| = m$.
 
 The direction "complement implies order $m$" holds for every normal subgroup $N$; coprimality is used only for the converse.
 
-<!-- unit: kind=theorem id=grp.solvable.normal-hall-subgroup-unique check=none -->
+<!-- unit: kind=theorem id=grp.solvable.normal-hall-subgroup-unique check=attacked -->
 **Theorem (a normal Hall subgroup is determined by its order).** Let $N$ be a normal Hall subgroup of $G$ and $n = |N|$.
 
 1. $N = \lbrace g \in G : g^n = e \rbrace$: it consists of the elements of $G$ whose order divides $n$.
 2. Every subgroup of $G$ whose order divides $n$ lies in $N$.
 3. $N$ is the only subgroup of $G$ of order $n$, and $N$ is characteristic in $G$.
 
-<!-- unit: kind=theorem id=grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients check=none -->
+<!-- unit: kind=theorem id=grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients check=attacked -->
 **Theorem (Hall subgroups pass to normal subgroups and quotients).** Let $H$ be a Hall $\pi$-subgroup of $G$ and $M \trianglelefteq G$. Then $H \cap M$ is a Hall $\pi$-subgroup of $M$, and $HM/M$ is a Hall $\pi$-subgroup of $G/M$.
 
 In particular, if $N$ is a normal Hall subgroup of $G$ and $M \trianglelefteq G$, then $N \cap M$ is a normal Hall subgroup of $M$ and $NM/M$ is a normal Hall subgroup of $G/M$. For a subgroup $M$ that is not normal, the first statement fails (Exercise 9).
 
-<!-- unit: kind=theorem id=grp.solvable.schur-zassenhaus-abelian-case check=none -->
+<!-- unit: kind=theorem id=grp.solvable.schur-zassenhaus-abelian-case check=attacked -->
 **Theorem (Schur–Zassenhaus, abelian case).** Let $N$ be an abelian normal subgroup of $G$ with $\gcd(|N|, [G:N]) = 1$. Then:
 
 1. $N$ has a complement in $G$;
 2. any two complements of $N$ are conjugate, by an element of $N$.
 
-<!-- unit: kind=theorem id=grp.solvable.schur-zassenhaus check=none -->
+<!-- unit: kind=theorem id=grp.solvable.schur-zassenhaus check=attacked -->
 **Theorem (Schur–Zassenhaus).** Let $N$ be a normal Hall subgroup of a finite group $G$. Then $N$ has a complement $H$ in $G$, and so $G$ is the semidirect product of $N$ by $H$, with $H \cong G/N$.
 
 No hypothesis on $N$ or on $G/N$ is needed for existence.
 
-<!-- unit: kind=theorem id=grp.solvable.schur-zassenhaus-conjugacy check=none -->
+<!-- unit: kind=theorem id=grp.solvable.schur-zassenhaus-conjugacy check=attacked -->
 **Theorem (conjugacy of complements).** Let $N$ be a normal Hall subgroup of a finite group $G$, and suppose that
 
 - (a) $N$ is solvable, or
@@ -202,7 +202,7 @@ Then any two complements of $N$ in $G$ are conjugate, by an element of $N$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.solvable.complement-of-normal-hall-subgroup-by-order.proof-squeeze-the-intersection of=grp.solvable.complement-of-normal-hall-subgroup-by-order check=none -->
+<!-- unit: kind=proof id=grp.solvable.complement-of-normal-hall-subgroup-by-order.proof-squeeze-the-intersection of=grp.solvable.complement-of-normal-hall-subgroup-by-order check=attacked -->
 **Proof of the lemma on complements by order.**
 
 *Idea.* Coprimality squeezes $N \cap H$ to $1$, and the product formula then fills $G$.
@@ -214,7 +214,7 @@ Conversely, let $N$ be a normal Hall subgroup and $|H| = m$. The subgroup $N \ca
 *Uses.* [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].
 *Packaging.* Direct, in both directions.
 
-<!-- unit: kind=proof id=grp.solvable.normal-hall-subgroup-unique.proof-orders-in-the-quotient of=grp.solvable.normal-hall-subgroup-unique check=none -->
+<!-- unit: kind=proof id=grp.solvable.normal-hall-subgroup-unique.proof-orders-in-the-quotient of=grp.solvable.normal-hall-subgroup-unique check=attacked -->
 **Proof that a normal Hall subgroup is determined by its order.**
 
 *Idea.* The image in $G/N$ of an element whose order divides $n$ has order dividing both $n$ and $m$, so it is trivial.
@@ -230,7 +230,7 @@ Write $m = [G:N]$, so $\gcd(n, m) = 1$.
 *Uses.* [[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]], [[grp.homs.characteristic-subgroup]].
 *Packaging.* Direct. Part 2 can also be proved without elements: $|KN/N| = |K|/|K \cap N|$ divides both $|K|$ and $m$, so $KN = N$. That is the same squeeze, applied to a subgroup instead of an element.
 
-<!-- unit: kind=proof id=grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients.proof-the-index-divides-the-index of=grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients check=none -->
+<!-- unit: kind=proof id=grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients.proof-the-index-divides-the-index of=grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients check=attacked -->
 **Proof that Hall subgroups pass to normal subgroups and quotients.**
 
 *Idea.* The index of $H \cap M$ in $M$, and the index of $HM/M$ in $G/M$, both divide the index of $H$ in $G$.
@@ -250,7 +250,7 @@ For the last sentence of the theorem, take $H = N$ and $\pi$ the set of primes d
 *Uses.* [[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section of=grp.solvable.schur-zassenhaus-abelian-case check=none -->
+<!-- unit: kind=proof id=grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section of=grp.solvable.schur-zassenhaus-abelian-case check=attacked -->
 **Proof A of the abelian case: average the failure of a section.**
 
 *Idea.* Choose one element $s(x)$ in each coset $x$. The elements $f(x,y) = s(x)s(y)s(xy)^{-1}$ of $N$ measure how far $s$ is from a homomorphism. Multiplying them over all of $Q$ and taking an $m$-th root gives a correction $u(x) \in N$ such that $x \mapsto u(x)^{-1} s(x)$ is a homomorphism, whose image is a complement. The same averaging, applied to two complements, produces an element of $N$ conjugating one to the other.
@@ -310,7 +310,7 @@ As $x$ runs over $Q$, $h(x)$ runs over $H$ and $k(x)$ over $K$, so $K = v H v^{-
 *Uses.* [[grp.cosets.lagrange]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.cosets.product-formula]], [[grp.products.complement]]; Bezout's identity for coprime integers.
 *Packaging.* Direct and constructive: from any section it computes a complement, and from any two complements an element of $N$ conjugating one to the other.
 
-<!-- unit: kind=proof id=grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals of=grp.solvable.schur-zassenhaus-abelian-case check=none -->
+<!-- unit: kind=proof id=grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals of=grp.solvable.schur-zassenhaus-abelian-case check=attacked -->
 **Proof B of the abelian case: let $G$ act on classes of transversals.**
 
 *Idea.* Measure the difference of two transversals of $N$ by one element of $N$, the product of their differences coset by coset. Call two transversals equivalent when the difference is $e$. Left multiplication by $G$ permutes the classes, and $N$ permutes them regularly, because $n$ changes the difference by $n^m$. A group acting on a set on which a normal subgroup acts regularly is split by any point stabiliser, and the complements are exactly these stabilisers, which are conjugate.
@@ -348,11 +348,11 @@ $$K = G_{[K]} = G_{n[H]} = n\, G_{[H]}\, n^{-1} = n H n^{-1} . \qquad \blacksqua
 *Uses.* [[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]], [[grp.cosets.lagrange]] (through Step 0 of Proof A), [[grp.solvable.complement-of-normal-hall-subgroup-by-order]].
 *Packaging.* Direct: an action is built, and both halves of the theorem are read off from it.
 
-**Comparing the two proofs.** They are one idea in two packagings. In each, $m$ elements of $N$ are multiplied together, one for each coset, and an $m$-th root is taken; that root is the only place where $\gcd(m, |N|) = 1$ enters (Step 0 and Step 5 of Proof A, again in Step 8; the regularity paragraph of Proof B). Indeed, fixing one transversal $S_0$, with $s(x)$ its element in the coset $x$, identifies $\Omega$ with $N$ by $[S] \mapsto \delta(S, S_0)$, and the action of $g$ becomes $n \mapsto (g n g^{-1})\, \delta(gS_0, S_0)$. Writing $g = n_0 s(y)$ with $n_0 \in N$ and $y = gN$, one finds $g\, s(y^{-1}x) = n_0 f(y, y^{-1}x)\, s(x)$, so $\delta(gS_0, S_0) = n_0^m \prod_{z \in Q} f(y, z) = n_0^m d(y)$, with $f$ and $d$ as in Proof A. So Proof B is Proof A's averaging made into an action. Both use that $N$ is abelian at the same point: the product over $Q$ must not depend on the order of its factors, and must turn $(\ast)$ or $\delta(S,R)\delta(R,T) = \delta(S,T)$ into an identity.
+**Comparing the two proofs.** They are one idea in two packagings. In each, $m$ elements of $N$ are multiplied together, one for each coset, and an $m$-th root is taken; that root is the only place where $\gcd(m, |N|) = 1$ enters (Step 0 and Step 5 of Proof A, again in Step 8; the regularity paragraph of Proof B). Indeed, fixing one transversal $S_0$, with $s(x)$ its element in the coset $x$, identifies $\Omega$ with $N$ by $[S] \mapsto \delta(S, S_0)$, and the action of $g$ becomes $n \mapsto (g n g^{-1})\, \delta(gS_0, S_0)$. Writing $g = n_0 s(y)$ with $n_0 \in N$ and $y = gN$, one finds $g\, s(y^{-1}x) = n_0 f(y, y^{-1}x)\, s(x)$, so $\delta(gS_0, S_0) = n_0^m \prod_{z \in Q} f(y, z) = n_0^m d(y)$, with $f$ and $d$ as in Proof A. So Proof B is Proof A's averaging made into an action. Both use that $N$ is abelian where the $m$ factors are multiplied: the product over $Q$ must not depend on the order of its factors, and must turn $(\ast)$ or $\delta(S,R)\delta(R,T) = \delta(S,T)$ into an identity. Proof A needs it at two further places, which Proof B avoids: in Step 1, so that $x \cdot n$ does not depend on the element of the coset $x$ chosen and $Q$ acts on $N$; and in Step 0, so that $n \mapsto n^m$ is a homomorphism and $m$-th roots can be taken factor by factor, as Steps 5 and 8 do.
 
 The packagings differ in what they show and hide. Proof A is explicit: from a section it computes a complement (the example [[grp.solvable.eg-averaging-a-section-in-a4]] runs it by hand), and its identity $(\ast)$ is the identity of factor sets, so it is the form that generalises to the theory of extensions ([[grp.extensions.factor-set]]) and to the averaging in Maschke's theorem ([[grp.extensions.maschke]]). But it proves conjugacy by a second, separate computation. Proof B hides the formulas and gains structure: existence and conjugacy come at one stroke, as "every point stabiliser is a complement" and "stabilisers along an orbit are conjugate"; and it shows why the number of complements divides $|N|$: the map $\omega \mapsto G_\omega$ from $\Omega$ onto the set of complements is compatible with the action of $N$, so the complements form one orbit of $N$ (compare the regular actions in the pair and Exercise 6).
 
-<!-- unit: kind=proof id=grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument of=grp.solvable.schur-zassenhaus check=none -->
+<!-- unit: kind=proof id=grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument of=grp.solvable.schur-zassenhaus check=attacked -->
 **Proof of the Schur–Zassenhaus theorem: reduce to the abelian case by the Frattini argument.**
 
 *Idea.* Induct on $|G|$. Take a Sylow subgroup $P$ of $N$. If $P$ is not normal in $G$, the Frattini argument puts all the needed information inside the proper subgroup $N_G(P)$. If $P$ is normal, its centre $Z$ is a non-trivial abelian normal subgroup of $G$ inside $N$; a complement of $N/Z$ in $G/Z$ lifts to a subgroup $K$ in which $Z$ is an abelian normal Hall subgroup, and the abelian case finishes.
@@ -378,7 +378,7 @@ In both cases $N$ has a complement, which completes the induction. Finally, $G$ 
 
 *Why only one proof is given.* Every standard proof of existence for non-abelian $N$ goes through an abelian normal subgroup of $G$ inside $N$ and a reduction to the abelian case; the choices are only in how that subgroup is reached. Here it is reached through a Sylow subgroup and its centre, which works for any $N$. When $N$ is solvable one could instead take the last non-trivial term of the derived series of $N$, as in part (a) of the conjugacy proof; that is a variation of the same reduction.
 
-<!-- unit: kind=proof id=grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow of=grp.solvable.schur-zassenhaus-conjugacy check=none -->
+<!-- unit: kind=proof id=grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow of=grp.solvable.schur-zassenhaus-conjugacy check=attacked -->
 **Proof of the conjugacy theorem: induct through an abelian piece of $N$, or through a Sylow subgroup of a piece of $G/N$.**
 
 *Idea.* In case (a), divide by an abelian characteristic subgroup $A$ of $N$: the images of two complements are conjugate in $G/A$ by induction, which puts both complements inside one group $KA$, where the abelian case applies to $A$. In case (b), a minimal normal subgroup $M/N$ of $G/N$ has prime power order; the traces of two complements on $M$ are Sylow subgroups of $M$, so after conjugating they coincide, both complements normalise that common trace $R$, and induction applies in $N_G(R)$ or in $G/R$.
@@ -387,13 +387,13 @@ Both parts are by strong induction on $|G|$. In each, $N$ is a normal Hall subgr
 
 Two facts are used repeatedly. (i) A conjugate $xHx^{-1}$ of a complement is a complement: it has order $m$ (lemma on complements by order). (ii) If $L \le G$ and $L \cap N$ is a normal Hall subgroup of $L$ of index $m$, then every subgroup of $L$ of order $m$ is a complement of $L \cap N$ in $L$, by the same lemma applied in $L$.
 
-*Part (a): $N$ is solvable.* Assume the statement for all groups of order less than $|G|$ whose normal Hall subgroup is solvable. If $N$ is abelian, the abelian case applies. Otherwise let $k$ be the derived length of $N$, so $k \ge 2$, and let $A = N^{(k-1)}$, the last non-trivial term of the derived series of $N$. Then $A \ne 1$, $A$ is abelian because $A' = N^{(k)} = 1$, and $A$ is characteristic in $N$ ([[grp.solvable.derived-series-functorial]]), hence normal in $G$ ([[grp.homs.characteristic-subgroup]]).
+*Part (a): $N$ is solvable.* Assume the statement for every finite group $G_1$ with $|G_1| < |G|$ and every solvable normal Hall subgroup $N_1$ of $G_1$: any two complements of $N_1$ in $G_1$ are conjugate in $G_1$. If $N$ is abelian, the abelian case applies. Otherwise let $k$ be the derived length of $N$, so $k \ge 2$, and let $A = N^{(k-1)}$, the last non-trivial term of the derived series of $N$. Then $A \ne 1$, $A$ is abelian because $A' = N^{(k)} = 1$, and $A$ is characteristic in $N$ ([[grp.solvable.derived-series-functorial]]), hence normal in $G$ ([[grp.homs.characteristic-subgroup]]).
 
 Pass to $\bar G = G/A$, of order less than $|G|$. The subgroup $N/A$ is normal in $\bar G$, of order dividing $|N|$ and of index $m$, so it is a normal Hall subgroup, and it is solvable as a quotient of $N$ ([[grp.solvable.closure-properties]]). The subgroup $HA/A$ is a complement of $N/A$: the product $(N/A)(HA/A) = NHA/A = G/A$; and, by Dedekind's law ([[grp.cosets.dedekind-law]]) with $A \le N$, $HA \cap N = A(H \cap N) = A$, so $(HA/A) \cap (N/A) = (HA \cap N)/A$ is trivial. Likewise $KA/A$ is a complement. By the induction hypothesis there is $g \in G$ with $(gA)(HA/A)(gA)^{-1} = KA/A$, that is $g H g^{-1} A = KA$, using $gAg^{-1} = A$ and the correspondence theorem. In particular $g H g^{-1} \le KA$.
 
 Now work in $L = KA$. Here $A$ is normal and abelian, $K \cap A \le K \cap N = 1$, so $|L| = |K||A| = m|A|$, and $[L:A] = m$ is coprime to $|A|$. Both $K$ and $gHg^{-1}$ are subgroups of $L$ of order $m$, so both are complements of $A$ in $L$ (lemma on complements by order, applied in $L$ to $A$). By the abelian case there is $y \in L$ with $K = y (gHg^{-1}) y^{-1} = (yg) H (yg)^{-1}$. So $H$ and $K$ are conjugate in $G$.
 
-*Part (b): $G/N$ is solvable.* Assume the statement for all groups of order less than $|G|$ whose quotient by the normal Hall subgroup is solvable. If $G = N$ then $H = K = 1$. Otherwise $G/N$ is a non-trivial solvable group. Let $M/N$ be a minimal normal subgroup of $G/N$; by the correspondence theorem $N \le M \trianglelefteq G$. By [[grp.solvable.minimal-normal-elementary-abelian]], $M/N$ is an elementary abelian $q$-group for a prime $q$; all that is used is that $|M/N| = q^b$ with $b \ge 1$. Since $q$ divides $|G/N| = m$, $q$ does not divide $|N|$.
+*Part (b): $G/N$ is solvable.* Assume the statement for every finite group $G_1$ with $|G_1| < |G|$ and every normal Hall subgroup $N_1$ of $G_1$ with $G_1/N_1$ solvable: any two complements of $N_1$ in $G_1$ are conjugate in $G_1$. If $G = N$ then $H = K = 1$. Otherwise $G/N$ is a non-trivial solvable group. Let $M/N$ be a minimal normal subgroup of $G/N$; by the correspondence theorem $N \le M \trianglelefteq G$. By [[grp.solvable.minimal-normal-elementary-abelian]], $M/N$ is an elementary abelian $q$-group for a prime $q$; all that is used is that $|M/N| = q^b$ with $b \ge 1$. Since $q$ divides $|G/N| = m$, $q$ does not divide $|N|$.
 
 By Dedekind's law with $N \le M$, $M = M \cap NH = N (M \cap H)$, and $N \cap (M \cap H) = 1$, so $|M \cap H| = |M|/|N| = q^b$. As $q$ does not divide $|N|$, the highest power of $q$ dividing $|M| = |N| q^b$ is $q^b$, so $M \cap H$ is a Sylow $q$-subgroup of $M$; so is $M \cap K$, by the same argument. By Sylow's theorem ([[grp.sylow.conjugacy]]) there is $x \in M$ with $x (M \cap H) x^{-1} = M \cap K$. Put $H_1 = x H x^{-1}$, a complement of $N$ by fact (i). Since $M$ is normal, $M \cap H_1 = x(M \cap H)x^{-1} = M \cap K$. Call this subgroup $R$. It is non-trivial, of order $q^b$, and it is normal in $H_1$ and in $K$, being the intersection of each with the normal subgroup $M$.
 
@@ -409,7 +409,7 @@ In both sub-cases $K$ is conjugate to $H_1 = xHx^{-1}$, hence to $H$. This compl
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.solvable.eg-normal-hall-subgroups-of-small-groups check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-normal-hall-subgroups-of-small-groups check=attacked,script -->
 **Example: the normal Hall subgroups of $S_3$, $A_4$, $D_n$ and $S_4$, with their complements.** In each group, $1$ and the group itself are normal Hall subgroups, with complements the whole group and $1$; only the others are listed.
 
 - *$S_3$.* The normal subgroups are $1$, $A_3$ and $S_3$. $A_3$ has order $3$ and index $2$, so it is a normal Hall subgroup. Its complements are the subgroups of order $2$: $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$, one conjugacy class.
@@ -423,7 +423,7 @@ In both sub-cases $K$ is conjugate to $H_1 = xHx^{-1}$, hence to $H$. This compl
 
 The script lists the normal subgroups and complements of $S_3$, $A_4$ and $S_4$, and of $D_n$ for $3 \le n \le 15$, and checks every count and the single conjugacy class in each case.
 
-<!-- unit: kind=example id=grp.solvable.eg-averaging-a-section-in-a4 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-averaging-a-section-in-a4 check=attacked,script -->
 **Example: running both proofs of the abelian case in $A_4$.** Let $G = A_4$ and $N = V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, so $m = 3$. Every element of $V$ satisfies $n^2 = e$, hence $n^3 = n$: the cube map is the identity on $V$, and $n^{1/3} = n$.
 
 The three cosets are $V$, and, with $a = (1\,2\,3)$,
@@ -453,7 +453,7 @@ $c(1) = e$, and $w = c(1)c(x)c(x^2) = (1\,4)(2\,3)$, with cube root $v = w$. Ste
 
 *Proof B.* A transversal picks one element from each of the three cosets, so there are $4^3 = 64$ transversals. The script sorts them by the relation $\delta(S,R) = e$ and finds $4 = |V|$ classes of $16$ transversals each; the stabilisers in $A_4$ of the four classes are exactly the four subgroups of order $3$; and $\delta(nS, S) = n^3 = n$ for $n \in V$.
 
-<!-- unit: kind=example id=grp.solvable.eg-sl2-f3-complement-of-q8 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-sl2-f3-complement-of-q8 check=attacked,script -->
 **Example: a non-abelian normal Hall subgroup, $Q_8$ in $SL_2(\mathbb{F}_3)$.** Let $G = SL_2(\mathbb{F}_3)$, the $2 \times 2$ matrices of determinant $1$ over the field of three elements, a group of order $24$ ([[grp.zoo.sl2-f3]]). Put
 
 $$i = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},\qquad j = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},\qquad u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}.$$
@@ -464,7 +464,7 @@ Then $i^2 = j^2 = -I$ and $ij = -ji$, and $\langle i, j \rangle = \lbrace \pm I,
 
 *How $H$ acts on $Q$.* Conjugation by $u$ permutes the three pairs $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$ cyclically, so the only elements of $Q$ commuting with $u$ are $\pm I$: $C_Q(H) = Z$. This agrees with the count of Exercise 6, $[Q : C_Q(H)] = 8/2 = 4$ complements. The complements are not normal, so $G$ is a semidirect product $Q \rtimes C_3$ that is not direct.
 
-<!-- unit: kind=example id=grp.solvable.eg-groups-of-order-42-are-semidirect check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-groups-of-order-42-are-semidirect check=attacked,script -->
 **Example: every group of order $42$ is a semidirect product of $C_7$ by a group of order $6$.** Let $|G| = 42 = 2 \cdot 3 \cdot 7$. The number of Sylow $7$-subgroups divides $6$ and is congruent to $1$ modulo $7$ ([[grp.sylow.counting]]); the only such divisor is $1$. So the Sylow $7$-subgroup $P$ is normal, of order $7$ and index $6$, and $\gcd(7, 6) = 1$. By the Schur–Zassenhaus theorem $P$ has a complement $H$ of order $6$, and
 
 $$G \cong P \rtimes H,$$
@@ -482,9 +482,9 @@ Six actions give six groups, which the script builds as $C_7 \rtimes H$ and tell
 | $S_3$ | trivial | $C_7 \times S_3$ | $7$ | $3$ |
 | $S_3$ | order $2$ | $D_{21}$ | $1$ | $21$ |
 
-That there are no others needs more than this lesson: two homomorphisms $H \to \operatorname{Aut}(P)$ that differ by an automorphism of $H$ give isomorphic groups ([[grp.products.semidirect-isomorphism-criterion]]). With that criterion, a homomorphism from $C_6$ is fixed up to isomorphism by the order $d \in \lbrace 1, 2, 3, 6 \rbrace$ of its image (two homomorphisms with the same image send a generator to two generators of the same cyclic group of order $d$, which differ by a power $j$ coprime to $d$; $j$ can be chosen coprime to $6$, and then $x \mapsto x^j$ is an automorphism of $C_6$ carrying one homomorphism to the other), and a homomorphism from $S_3$ to the abelian group $\operatorname{Aut}(P)$ kills $A_3 = S_3'$, so it is trivial or has image of order $2$. The point of the example for this lesson is the first paragraph: the complement exists, and so the classification reduces to a list of actions.
+That there are no others needs more than this lesson: two homomorphisms $H \to \operatorname{Aut}(P)$ that differ by an automorphism of $H$ give isomorphic groups ([[grp.products.semidirect-isomorphism-criterion]]). With that criterion, a homomorphism from $C_6$ is fixed up to isomorphism by the order $d \in \lbrace 1, 2, 3, 6 \rbrace$ of its image ($\operatorname{Aut}(P)$ is cyclic, so it has exactly one subgroup of each order $d$ dividing $6$, and homomorphisms whose images have the same order have the same image; two homomorphisms with the same image send a generator to two generators of the same cyclic group of order $d$, which differ by a power $j$ coprime to $d$; $j$ can be chosen coprime to $6$, and then $x \mapsto x^j$ is an automorphism of $C_6$ carrying one homomorphism to the other), and a homomorphism from $S_3$ to the abelian group $\operatorname{Aut}(P)$ kills $A_3 = S_3'$, so it is trivial or has image of order $2$. The point of the example for this lesson is the first paragraph: the complement exists, and so the classification reduces to a list of actions.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-normal-subgroup-has-complement check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-normal-subgroup-has-complement check=attacked,script -->
 **False: "every normal subgroup of a finite group has a complement."**
 
 *Why it is tempting.* It holds in every example above, and in an abelian group of square-free order every subgroup is a direct factor.
@@ -493,7 +493,7 @@ That there are no others needs more than this lesson: two homomorphisms $H \to \
 
 *Where the argument fails.* At the $m$-th root, Step 0 of Proof A. In $C_4$, $m = 2$, and doubling sends both elements of $N$ to $0$: the map $n \mapsto n^m$ is not onto. With the section $s(N) = 0$, $s(1 + N) = 1$, written additively, the factor set has $f(1+N, 1+N) = 1 + 1 - 0 = 2$, and $d(1 + N) = 2$ has no "half" in $N$ (Exercise 11). In Proof B, every $n \in N$ has $n^m = e$, so $N$ fixes every class of transversals instead of acting regularly.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-complements-conjugate-without-coprimality check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-complements-conjugate-without-coprimality check=attacked,script -->
 **False: "if a normal subgroup has a complement, all its complements are conjugate."**
 
 *Why it is tempting.* The abelian case says exactly this for an abelian normal subgroup, and the hypothesis on orders looks like a technical convenience.
@@ -502,7 +502,7 @@ That there are no others needs more than this lesson: two homomorphisms $H \to \
 
 *Where the argument fails.* At Step 8 of Proof A. With $H = \langle b \rangle$ and $K = \langle ab \rangle$, the non-identity coset $x = bN$ has $h(x) = b$ and $k(x) = ab$, so $c(x) = ab\,b^{-1} = a$ and $w = a$. A square root $v$ of $a$ in $N$ would be needed, and every element of $N$ squares to $e$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-hall-subgroup-has-normal-complement check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-hall-subgroup-has-normal-complement check=attacked,script -->
 **False: "a Hall subgroup $H$ of a finite group $G$ has a normal complement: a normal subgroup $K$ with $HK = G$ and $H \cap K = 1$."**
 
 *Why it is tempting.* It reverses the roles in the Schur–Zassenhaus theorem, which gives a complement to a normal Hall subgroup; one expects the same with the normal subgroup on the other side.
@@ -511,7 +511,7 @@ That there are no others needs more than this lesson: two homomorphisms $H \to \
 
 *Where the argument fails.* Schur–Zassenhaus produces a complement of the *normal* subgroup, and says nothing about whether it is normal ([[grp.solvable.false-complement-of-normal-hall-subgroup-is-normal]]). Whether a Hall subgroup, for example a Sylow subgroup, has a normal complement is a different question, answered under extra hypotheses by Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]): a Sylow $p$-subgroup in the centre of its normaliser has a normal complement. In $S_4$ the normaliser of a Sylow $3$-subgroup is a copy of $S_3$, in whose centre it does not lie.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-complement-of-normal-hall-subgroup-is-normal check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-complement-of-normal-hall-subgroup-is-normal check=attacked,script -->
 **False: "a complement of a normal Hall subgroup is normal, so $G$ is the direct product of $N$ and the complement."**
 
 *Why it is tempting.* $N$ is normal, $N \cap H = 1$, $NH = G$ and the orders are coprime; for a direct product one seems to need very little more.
@@ -520,7 +520,7 @@ That there are no others needs more than this lesson: two homomorphisms $H \to \
 
 *Where the argument fails.* The internal direct product needs both factors normal ([[grp.products.internal-direct-product]]). A complement $H$ is normal exactly when it centralises $N$: if $H$ is normal, then $[n,h] \in N \cap H = 1$ for $n \in N$, $h \in H$; if $H$ centralises $N$, then $N$ and $H$ both normalise $H$, so $G = NH$ does. In $S_3$ the element $(1\,2)$ inverts $A_3$ instead of centralising it.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-hall-subgroup-has-complement check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-hall-subgroup-has-complement check=attacked,script -->
 **False: "every Hall subgroup $H$ of a finite group $G$ has a complement: a subgroup $K$, normal or not, with $HK = G$ and $H \cap K = 1$."**
 
 *Why it is tempting.* It is the Schur–Zassenhaus theorem with "normal" dropped. In a solvable group it is true: a Hall $\pi$-subgroup $H$ and a Hall $\pi'$-subgroup $K$, which exists by Hall's theorem ([[grp.solvable.hall-existence]]), have coprime orders, so $H \cap K = 1$ and $|HK| = |H||K| = |G|$.
@@ -531,7 +531,7 @@ That there are no others needs more than this lesson: two homomorphisms $H \to \
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each group $G$ and normal subgroup $N$, say whether $N$ is a normal Hall subgroup, and if it is, give the number of complements of $N$ and the number of their conjugacy classes.
 
 (a) $G = C_{12} = \mathbb{Z}/12$ and $N = \lbrace 0, 3, 6, 9 \rbrace$.
@@ -556,7 +556,7 @@ That there are no others needs more than this lesson: two homomorphisms $H \to \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false: if a normal subgroup $N$ of a finite group $G$ is the only subgroup of $G$ of its order, then $N$ is a Hall subgroup.
 
 <details>
@@ -572,7 +572,7 @@ The true statement goes the other way: a normal Hall subgroup is the only subgro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.03 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.03 form=prove marking=judged level=1 check=attacked -->
 **Exercise 3.** Let $N$ be a normal subgroup of a group $G$ (finite or not), and $H$ a complement of $N$. Prove that $H \cong G/N$. Deduce that any two complements of $N$ are isomorphic, and give an example of two complements of one normal subgroup that are isomorphic but not conjugate.
 
 <details>
@@ -588,7 +588,7 @@ If $H$ and $K$ are complements, both are isomorphic to $G/N$, hence to each othe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** In each of the following groups of order $42$, let $P$ be the subgroup of order $7$. How many complements does $P$ have?
 
 (a) $C_{42}$; (b) $C_7 \times S_3$; (c) $C_3 \times D_7$; (d) $C_2 \times (C_7 \rtimes C_3)$, where a generator of $C_3$ acts on $C_7 = \mathbb{Z}/7$ as multiplication by $2$; (e) $D_{21}$; (f) the group of maps $x \mapsto ax + b$ of $\mathbb{F}_7$ with $a \ne 0$.
@@ -613,7 +613,7 @@ In (f) the seven complements are the seven point stabilisers.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $G$ be a group of order $12$ with a normal subgroup $P$ of order $3$.
 
 (a) Show that $G$ is isomorphic to one of $C_{12}$, $C_6 \times C_2$, $C_3 \rtimes C_4$ (a generator of $C_4$ inverting $C_3$) and $S_3 \times C_2$, and that these four are pairwise non-isomorphic.
@@ -639,7 +639,7 @@ They are pairwise non-isomorphic: $C_{12}$ has an element of order $12$; $C_6 \t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $N$ be a normal subgroup of a finite group $G$ with a complement $H$, and suppose that all complements of $N$ are conjugate to $H$. Prove that $N_G(H) = H\, C_N(H)$ and that the number of complements of $N$ is $[N : C_N(H)]$. In particular it divides $|N|$.
 
 <details>
@@ -663,7 +663,7 @@ which divides $|N|$ by Lagrange's theorem. The hypothesis holds whenever $N$ is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $N$ be a normal Hall subgroup of a finite group $G$ such that $G/N$ is cyclic. Without using the Schur–Zassenhaus theorem, find a complement of $N$ explicitly, as a cyclic subgroup.
 
 <details>
@@ -684,7 +684,7 @@ The element $h$ is the "part of $g$ of order prime to $|N|$": $g = g^{am} g^{bk}
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Prove that every group of order $255 = 3 \cdot 5 \cdot 17$ is cyclic. Give two arguments, one of which writes the group as a semidirect product.
 
 <details>
@@ -704,7 +704,7 @@ The first argument needs the existence of a complement; the second avoids it, be
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.09 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.09 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 9.** True or false: if $H$ is a Hall $\pi$-subgroup of a finite group $G$ and $K$ is any subgroup of $G$, then $H \cap K$ is a Hall $\pi$-subgroup of $K$.
 
 <details>
@@ -720,7 +720,7 @@ The statement is true when $K$ is normal ([[grp.solvable.hall-subgroups-in-norma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.10 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.10 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 10.** In the proof that a normal Hall subgroup $N$ of $G$ has a complement, by induction on $|G|$, we reach the case where a Sylow $p$-subgroup $P \ne 1$ of $N$ is normal in $G$. Put the lines below in order to finish this case; $m = [G:N]$. Two lines do not belong.
 
 - A. By the induction hypothesis $N/Z$ has a complement in $G/Z$; it is $K/Z$ for a subgroup $K$ with $Z \le K \le G$ and $|K| = m|Z|$.
@@ -739,7 +739,7 @@ The statement is true when $K$ is normal ([[grp.solvable.hall-subgroups-in-norma
 
 E introduces $Z$, which every other line uses. B needs $Z$ to be $Z(P)$ to call it characteristic. X needs $Z$ normal (B) to form $G/Z$, and $Z \ne 1$ (E) for $|G/Z| < |G|$. A applies the induction hypothesis to the normal Hall subgroup found in X. F works in the $K$ of A. C finishes with the $H$ of F.
 
-D is false: normality is not transitive, and a normal subgroup of a normal subgroup need not be normal in $G$ ([[grp.zoo.false-normal-in-normal-is-normal]]); line B gives the right reason, that $Z$ is characteristic. Y is false: $N/Z$ need not be abelian. For instance, in $G = C_7 \times S_3 \times C_5$ with $N = C_7 \times S_3$ (order $42$, index $5$) and $p = 7$, the Sylow subgroup $P = C_7$ is normal in $G$, $Z = P$, and $N/Z \cong S_3$. Nor does the proof need it: the induction hypothesis covers every normal Hall subgroup of a smaller group.
+D reaches a true conclusion by an invalid reason: normality is not transitive, and a normal subgroup of a normal subgroup need not be normal in $G$ ([[grp.zoo.false-normal-in-normal-is-normal]]); line B gives the right reason, that $Z$ is characteristic. Y is false: $N/Z$ need not be abelian. For instance, in $G = C_7 \times S_3 \times C_5$ with $N = C_7 \times S_3$ (order $42$, index $5$) and $p = 7$, the Sylow subgroup $P = C_7$ is normal in $G$, $Z = P$, and $N/Z \cong S_3$. Nor does the proof need it: the induction hypothesis covers every normal Hall subgroup of a smaller group.
 
 **Techniques.** [[tech.pass-through-a-characteristic-subgroup]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]], [[tech.induct-on-the-order]].
 
@@ -747,7 +747,7 @@ D is false: normality is not transitive, and a normal subgroup of a normal subgr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.11 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.11 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Here is a "proof" of a false claim. Find the one wrong step and say why it is wrong.
 
 *Claim.* Every abelian normal subgroup $N$ of a finite group $G$ has a complement.
@@ -774,7 +774,7 @@ The claim is false: in $C_4$ (written additively) with $N = \lbrace 0, 2 \rbrace
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.12 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.12 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 12.** In this proof that complements of a solvable normal Hall subgroup are conjugate, one step is missing. Supply it, with its reason.
 
 *By strong induction on $|G|$. Let $N$ be a solvable, non-abelian normal Hall subgroup of $G$, and $H, K$ complements of $N$. Let $A \ne 1$ be the last non-trivial term of the derived series of $N$; it is abelian and characteristic in $N$, so normal in $G$. In $G/A$, the subgroup $N/A$ is a solvable normal Hall subgroup.*
@@ -794,7 +794,7 @@ The claim is false: in $C_4$ (written additively) with $N = \lbrace 0, 2 \rbrace
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $N$ be a normal Hall subgroup of a finite group $G$, and $H$ a complement of $N$.
 
 (a) Let $U$ be a solvable subgroup of $G$ with $\gcd(|U|, |N|) = 1$. Prove that $U$ lies in some conjugate of $H$.
@@ -818,7 +818,7 @@ Note that (b) needs no hypothesis on $N$ or $G/N$ at all, and that by the odd or
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.14 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.14 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 14.** Find a finite group $G$ of smallest possible order with a normal Hall subgroup $N$ that is not abelian and whose complements are not normal.
 
 <details>
@@ -836,7 +836,7 @@ Note that (b) needs no hypothesis on $N$ or $G/N$ at all, and that by the odd or
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** How many complements can a normal subgroup have?
 
 (a) For each normal subgroup $N$ of $D_4$ other than $1$ and $D_4$, find the complements of $N$ and the number of their conjugacy classes.
@@ -868,7 +868,7 @@ Note that (b) needs no hypothesis on $N$ or $G/N$ at all, and that by the odd or
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $N$ be an abelian normal subgroup of a finite group $G$ with $\gcd(|N|, [G:N]) = 1$, and let $H$ be a complement of $N$. Prove that $N$ is the internal direct product
 
 $$N = C_N(H) \times [N, H],$$
@@ -900,7 +900,7 @@ For example, in $S_3 \times C_3$ with $N = A_3 \times C_3$ and $H = \langle ((1\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.17 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.schur-zassenhaus.17 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 17.** True or false: if a complement $H$ of a normal Hall subgroup $N$ of $G$ is not normal in $G$, then $H$ is its own normaliser, $N_G(H) = H$.
 
 <details>
@@ -948,7 +948,7 @@ In general $N_G(H) = H\, C_N(H)$ (Exercise 6), so $H$ is self-normalising exactl
 
 **[[tech.rule-out-a-complement-by-element-orders]]: every element of the needed order already lies in $N$.** The false statement on complements, for $C_4$ and $Q_8$. Where else: [[grp.zoo.q8]]; [[grp.zoo.dic3]].
 
-**[[tech.search-the-small-groups-first]] and [[tech.drop-a-hypothesis]].** Each false statement drops one hypothesis of a theorem here: coprimality from existence and from conjugacy, normality from existence, and two of them ask for more than the theorem gives (a normal complement, a complement of the other subgroup). Exercises 2, 9, 11, 14, 15 and 17. Where else: [[grp.products.false-complements-conjugate]]; [[grp.solvable.false-complement-theorem-without-abelian]].
+**[[tech.search-the-small-groups-first]] and [[tech.drop-a-hypothesis]].** Three of the five false statements drop one hypothesis of a theorem here: coprimality from existence and from conjugacy, and normality from existence. The other two ask for more than the theorem gives: a normal complement of a Hall subgroup, and a complement of a normal Hall subgroup that is itself normal. Exercises 2, 9, 11, 14, 15 and 17. Where else: [[grp.products.false-complements-conjugate]]; [[grp.solvable.false-complement-theorem-without-abelian]].
 
 **[[tech.multiply-by-a-normal-subgroup]]: form $UN$ for a subgroup $U$ and a normal subgroup $N$.** Exercise 13, where $N$ becomes a normal Hall subgroup of $UN$ with $U$ as a complement. Where else: [[grp.sylow.containment]]; [[grp.solvable.products-of-solvable-groups]].
 
@@ -957,15 +957,24 @@ Exercise 3 uses none of these techniques; it restricts the quotient map to $H$.
 ## Connections
 
 - **What the theorems use.** The abelian case uses only cosets, Lagrange's theorem and Bezout's identity (Proof A), or in addition the language of actions and stabilisers (Proof B). The general existence theorem adds Sylow's existence theorem, the Frattini argument ([[grp.sylow.frattini-argument]]) and the non-trivial centre of a $p$-group ([[grp.pgroups.centre-nontrivial]]). The conjugacy theorem adds Dedekind's law, the derived series ([[grp.solvable.derived-series-functorial]]) for part (a), and Sylow's conjugacy theorem with the structure of minimal normal subgroups of solvable groups ([[grp.solvable.minimal-normal-elementary-abelian]]) for part (b). The unconditional conjugacy statement needs the odd order theorem ([[grp.solvable.feit-thompson]]), which is not proved in this library.
-- **What uses them.** Hall's theorem on Hall subgroups of solvable groups, in one of its two planned proofs ([[grp.solvable.hall-existence]]); the theorem that a supersolvable group has subgroups of every order dividing its order ([[grp.solvable.supersolvable-subgroups-of-every-order]]); and the classification of groups of small order whenever a normal Sylow subgroup is coprime to its index (the example of order $42$; [[grp.classification.order-12]]).
+- **What uses them.** Hall's theorem on Hall subgroups of solvable groups, in one of its two planned proofs ([[grp.solvable.hall-existence]]); the theorem that a supersolvable group has subgroups of every order dividing its order ([[grp.solvable.supersolvable-subgroups-of-every-order]]); and the classification of groups of small order whenever the group has a normal Hall subgroup, in particular a normal Sylow subgroup, which is always a Hall subgroup (the example of order $42$; [[grp.classification.order-12]]).
 - **What they generalise and specialise.** The theorem on normal Hall subgroups generalises the fact that a normal Sylow subgroup is the only one ([[grp.sylow.normal-iff-unique]]). The abelian case is the statement that, for coprime orders, every extension with abelian kernel splits and any two splittings are conjugate; in the language of [[grp.extensions.factor-set]] it is the vanishing of the second and first cohomology groups, which Proof A computes by hand without naming them.
 - **What it is the same idea as.** The averaging in Proof A and in Exercise 16 is the averaging in Maschke's theorem ([[grp.extensions.maschke]]): make a choice invariant by summing its translates and dividing by the number of terms, which needs that number to be invertible.
 - **What it is easily confused with.** Complementing a normal Hall subgroup, which always works, is not finding a normal complement of a Hall subgroup, which may fail ([[grp.solvable.false-hall-subgroup-has-normal-complement]]) and is the subject of Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]); nor complementing a Hall subgroup that is not normal, which may fail outside solvable groups ([[grp.solvable.false-hall-subgroup-has-complement]]). The failure of conjugacy without coprimality has the same witness as [[grp.products.false-complements-conjugate]].
 
 ## Check record
 
-**Attack.** This lesson has not been attacked: no second agent has yet re-derived its proofs and solutions. Every unit is marked `none` or `script`, never `attacked`, and no objection has been raised or answered.
+**Attack, round 1 (2026-12-05).** A fresh attacker, given only this lesson file, examined the whole lesson, every unit: the pair, the definition, the lemma and the theorems, every proof step by step (Proofs A and B of the abelian case, the existence proof, both parts of the conjugacy proof with every use of the induction hypothesis), the examples, the false statements with their smallest-witness claims, Exercises 1–17, the techniques section and the connections. It recomputed by its own brute force the values in $A_4$ and $SL_2(\mathbb{F}_3)$, the counts for $D_n$ with $3 \le n \le 15$, the six groups of order $42$ and the answers of Exercises 1, 4, 5, 14, 15 and 17. It found no error, no gap and nothing unclear, and raised six nits. All six were accepted and fixed; none was rejected and none is disputed. So every unit is now marked `attacked`, together with `script` where it was before.
+
+1. *Nit, [[grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals]], "Comparing the two proofs".* It said both proofs use that $N$ is abelian "at the same point", but Proof A also uses it in Step 1 (for $x \cdot n$ to be well defined) and in Step 0 (for $n \mapsto n^m$ to be a homomorphism, needed in Steps 5 and 8); Proof B needs neither. *Accepted:* the paragraph now says both use it where the $m$ factors are multiplied, and names the two further places in Proof A.
+2. *Nit, [[grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow]].* "All groups of order less than $|G|$ whose normal Hall subgroup is solvable" is ambiguous, since a group may have several normal Hall subgroups. *Accepted:* both induction hypotheses now quantify over every smaller group $G_1$ and every normal Hall subgroup $N_1$ of $G_1$ that is solvable (part (a)) or has $G_1/N_1$ solvable (part (b)).
+3. *Nit, [[grp.solvable.eg-groups-of-order-42-are-semidirect]].* The parenthesis justified the claim only for homomorphisms with the same image, not for images of the same order. *Accepted:* it now says that $\operatorname{Aut}(P)$ is cyclic, so has one subgroup of each order dividing $6$, and the script asserts this.
+4. *Nit, [[x.grp.solvable.schur-zassenhaus.10]], solution.* Line D's conclusion, that $Z$ is normal in $G$, is true; only its reason is wrong, so "D is false" could mislead. *Accepted:* the solution now says D reaches a true conclusion by an invalid reason.
+5. *Nit, "Techniques in this lesson", the paragraph on searching small groups and dropping a hypothesis.* "Each false statement drops one hypothesis" was inaccurate: two of the five drop none and ask for more. *Accepted:* it now says three of the five drop a hypothesis and names the other two.
+6. *Nit, "Connections", "What uses them".* "A normal Sylow subgroup coprime to its index" has an empty qualifier, since a Sylow subgroup's order is always coprime to its index. *Accepted:* it now names a normal Hall subgroup, in particular a normal Sylow subgroup.
+
+*Units whose text changed in round 1:* [[grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals]], [[grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow]], [[grp.solvable.eg-groups-of-order-42-are-semidirect]], [[x.grp.solvable.schur-zassenhaus.10]]; and, outside any unit, one paragraph of "Techniques in this lesson" and one bullet of "Connections". A second round of attack will follow on these changed units.
 
 **Departures from the plan.** The plan asked for the case "$G/N$ solvable" of the conjugacy theorem as an outline. Part (b) of [[grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow]] gives a complete proof instead, by induction through a Sylow subgroup of a minimal normal subgroup of $G/N$. Two units were added that the plan did not list: the lemma [[grp.solvable.complement-of-normal-hall-subgroup-by-order]], used by every proof, and the worked example [[grp.solvable.eg-averaging-a-section-in-a4]]; and one false statement, [[grp.solvable.false-hall-subgroup-has-complement]], which drops normality from the existence theorem.
 
-**Script.** `checks/schur_zassenhaus.py` asserts the concrete claims of the units marked `script`, by brute force over multiplication tables, listing every subgroup of each group. For the pair: the five complements of the rotations in $D_5$, the conjugation $r(r^is)r^{-1} = r^{i+2}s$ and the regular action of $N$; the four complements of $V$ in $A_4$ as point stabilisers and their images under $V$. For the examples: the normal Hall subgroups and complements of $S_3$, $A_4$, $S_4$ and $D_n$ for $3 \le n \le 15$ with the counts $k$; every value of $f$, $d$, $u$, $t$, $c$, $w$, $v$ in $A_4$, the identity $(\ast)$ for all $27$ triples, and the $64$ transversals in four classes of $16$ with the four complements as stabilisers; in $SL_2(\mathbb{F}_3)$ the matrices $i$, $j$, $u$, the subgroup $Q$ and its uniqueness, the four complements, $Z$, the cyclic $K$ of order $6$, the cyclic permutation of $\lbrace \pm i \rbrace, \lbrace \pm j \rbrace, \lbrace \pm k \rbrace$ by $u$ and $C_Q(H) = Z$; the six groups of order $42$, their normal Sylow $7$-subgroups, one class of complements in each, and the table of centres and involutions. For the false statements: $C_4$ and $Q_8$ without complements; the two complements in $V_4$; the normal subgroups of $S_4$ and $S_3$; the non-normal complement in $S_3$; that $A_5$ has no subgroups of order $20$ or $15$ and that a Sylow $5$-subgroup is complemented by a subgroup of order $12$. For the exercises: the answers of Exercises 1, 2, 4, 5 (with the element orders of the four groups), 8 (the arithmetic), 9, 11 (the values of $f$ and $d$ in $C_4$), 14 (the witness, $\lvert \operatorname{Aut}(D_4) \rvert = 8$ by brute force, and the arithmetic of small orders), 15 and 17. It also checks instances only, which do not earn the mark `script`: the lemma on complements by order and the theorem on normal Hall subgroups in five groups; the formulas of Exercise 6 and Exercise 16 and the conclusions of Exercise 13 in four or five groups each. The theorems and proofs are general arguments and are marked `none`, as are Exercises 3, 6, 7, 10, 12, 13 and 16.
+**Script.** `checks/schur_zassenhaus.py` asserts the concrete claims of the units marked `script`, by brute force over multiplication tables, listing every subgroup of each group. For the pair: the five complements of the rotations in $D_5$, the conjugation $r(r^is)r^{-1} = r^{i+2}s$ and the regular action of $N$; the four complements of $V$ in $A_4$ as point stabilisers and their images under $V$. For the examples: the normal Hall subgroups and complements of $S_3$, $A_4$, $S_4$ and $D_n$ for $3 \le n \le 15$ with the counts $k$; every value of $f$, $d$, $u$, $t$, $c$, $w$, $v$ in $A_4$, the identity $(\ast)$ for all $27$ triples, and the $64$ transversals in four classes of $16$ with the four complements as stabilisers; in $SL_2(\mathbb{F}_3)$ the matrices $i$, $j$, $u$, the subgroup $Q$ and its uniqueness, the four complements, $Z$, the cyclic $K$ of order $6$, the cyclic permutation of $\lbrace \pm i \rbrace, \lbrace \pm j \rbrace, \lbrace \pm k \rbrace$ by $u$ and $C_Q(H) = Z$; the six groups of order $42$, that $\operatorname{Aut}(C_7)$ has exactly one subgroup of each order dividing $6$, their normal Sylow $7$-subgroups, one class of complements in each, and the table of centres and involutions. For the false statements: $C_4$ and $Q_8$ without complements; the two complements in $V_4$; the normal subgroups of $S_4$ and $S_3$; the non-normal complement in $S_3$; that $A_5$ has no subgroups of order $20$ or $15$ and that a Sylow $5$-subgroup is complemented by a subgroup of order $12$. For the exercises: the answers of Exercises 1, 2, 4, 5 (with the element orders of the four groups), 8 (the arithmetic), 9, 11 (the values of $f$ and $d$ in $C_4$), 14 (the witness, $\lvert \operatorname{Aut}(D_4) \rvert = 8$ by brute force, and the arithmetic of small orders), 15 and 17. It also checks instances only, which do not earn the mark `script`: the lemma on complements by order and the theorem on normal Hall subgroups in five groups; the formulas of Exercise 6 and Exercise 16 and the conclusions of Exercise 13 in four or five groups each. The theorems and proofs are general arguments and carry no `script` mark, nor do the definition and Exercises 3, 6, 7, 10, 12, 13 and 16; they are marked `attacked` only.

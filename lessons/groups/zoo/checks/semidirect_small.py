@@ -238,6 +238,10 @@ done("grp.zoo.c7-c3")
 assert len(F20.els) == 20 and not F20.is_abelian()
 assert F20.generated([(1, 1), (2, 0)]) == F20.set
 assert mult_order(2, 5) == 4
+assert affine_as_perm((1, 1), 5) == Permutation([[0, 1, 2, 3, 4]])
+assert affine_as_perm((2, 0), 5) == Permutation([[1, 2, 4, 3]], size=5)
+# m acts on T by t_s -> t_2s, an automorphism of order 4
+assert [F20.conj(F20.power((2, 0), j), (1, 1)) for j in range(4)] == [(1, 1), (1, 2), (1, 4), (1, 3)]
 done("grp.zoo.f20")
 
 # --- grp.zoo.heisenberg-p (product formula, inverse; instances p = 2, 3, 5, 7) ---------------
@@ -285,6 +289,10 @@ assert N7 in subs21 and G21.is_normal(N7)
 assert G21.centre() == {(1, 0)}
 assert G21.derived() == N7
 assert G21.conj(b21, a21) == G21.power(a21, 2)
+# <a^i b> = {e, f_(2,i), f_(4,3i)}, and f_(2,i) fixes exactly -i
+for i in range(7):
+    assert G21.generated([(2, i)]) == {(1, 0), (2, i), (4, (3 * i) % 7)}
+    assert [x for x in range(7) if apply_affine((2, i), x, 7) == x] == [(-i) % 7]
 # the seven subgroups of order 3 are the stabilisers of the seven points
 stabs = {frozenset(f for f in G21.els if apply_affine(f, x, 7) == x) for x in range(7)}
 assert stabs == {h for h in subs21 if len(h) == 3}
@@ -365,6 +373,11 @@ assert DIC5.conj(b4, c5) == DIC5.inv(c5)                 # in Dic_5 the action i
 assert DIC5.conj(DIC5.power(b4, 2), c5) == c5            # b^2 acts trivially, so it is central
 done("grp.zoo.f20-not-dicyclic")
 done("grp.zoo.f20-not-dicyclic.proof-compare-centres")
+for i in range(1, 5):
+    assert DIC5.order(DIC5.mul(DIC5.power(c5, i), DIC5.power(b4, 2))) == 10
+for i, j in product(range(5), (1, 3)):
+    x = DIC5.mul(DIC5.power(c5, i), DIC5.power(b4, j))
+    assert DIC5.power(x, 2) == DIC5.power(b4, 2) and DIC5.order(x) == 4
 done("grp.zoo.f20-not-dicyclic.proof-count-involutions")
 
 # --- grp.zoo.heisenberg-p-data-sheet (instances p = 2, 3, 5) ----------------------------------
@@ -431,6 +444,10 @@ assert a2b_lr == Permutation([[0, 4, 5], [1, 6, 2]], size=7) == affine_as_perm((
 assert ba_lr != a2b_lr
 # read left to right, the true relation is a b = b a^2, and both sides are (0 2 6)(1 4 3)
 assert pa * pb == pb * pa * pa == Permutation([[0, 2, 6], [1, 4, 3]], size=7)
+# read left to right, b^-1 a b (b^-1 first, then a, then b) is x -> x + 2 = a^2
+assert (pb ** -1) * pa * pb == pa ** 2
+# exactly one fixed point, 5 = 2 (1 - 2)^-1 mod 7
+assert [x for x in range(7) if ba(x) == x] == [5] and (2 * pow(1 - 2, -1, 7)) % 7 == 5
 # b a^2 under the lesson's convention (a^2 first, then b) is x -> 2x + 4
 assert after(pb, pa, pa) == affine_as_perm((2, 4), 7)
 done("grp.zoo.eg-order-21-in-s7")
@@ -449,6 +466,8 @@ for p in (5, 7):
     # as permutations of the p vertices of a regular p-gon labelled 0, ..., p - 1 in order
     assert PermutationGroup([affine_as_perm(r, p), affine_as_perm(s, p)]).order() == 2 * p
 assert D10 == frozenset(affine_group(5, [1, 4]).els)
+# p = 7: the subgroup of order 14 meets C_7 x| C_3 only in the translations; Aff(F_7) has order 42
+assert frozenset(affine_group(7, [1, 6]).els) & G21.set == N7 and len(AFF7.els) == 42
 done("grp.zoo.eg-dihedral-inside-affine-group")
 
 # --- grp.zoo.eg-heisenberg-and-elementary-abelian ----------------------------------------------
@@ -467,7 +486,7 @@ done("grp.zoo.false-odd-order-groups-are-abelian")
 assert all(H3.order(x) == 3 for x in H3.els if x != (0, 0, 0))
 assert H3.mul((1, 0, 0), (0, 1, 0)) == (1, 1, 1) and H3.mul((0, 1, 0), (1, 0, 0)) == (1, 1, 0)
 H2 = heisenberg(2)
-assert all(H2.power(x, 2) == (0, 0, 0) for x in H2.els) is False
+assert not all(H2.power(x, 2) == (0, 0, 0) for x in H2.els)
 assert H2.power((1, 1, 0), 2) == (0, 0, 1)
 done("grp.zoo.false-exponent-p-means-abelian")
 
@@ -499,6 +518,9 @@ for b, c in product(range(3), repeat=2):
     assert H3.conj((1, 0, 0), (0, b, c)) == (0, b, (c + b) % 3)
 assert H3.conj((1, 0, 0), (0, 1, 0)) != (0, 1, 0)        # faithful: the generator moves U(0, 1, 0)
 assert len(H3.centre()) == 3
+# S_3 = C_3 x| C_2, as the affine group of F_3: faithful action, trivial centre
+S3 = affine_group(3, [1, 2])
+assert len(S3.els) == 6 and len(S3.centre()) == 1 and S3.conj((2, 0), (1, 1)) == (1, 2)
 # F20: no non-identity translation is fixed by every multiplication, and the centre is trivial
 assert not any(all(F20.conj((c, 0), (1, t)) == (1, t) for c in range(1, 5)) for t in range(1, 5))
 done("grp.zoo.false-faithful-action-gives-trivial-centre")
@@ -576,8 +598,8 @@ assert not any(G21.conj(g, A) == G21.inv(A) for g in G21.els)
 g7 = Permutation([[1, 6], [2, 5], [3, 4]], size=7)
 assert after(g7, pa, g7 ** -1) == pa ** -1 and g7 == affine_as_perm((6, 0), 7)
 P7 = PermutationGroup([pa])
-norm7 = [g for g in S7.generate() if PermutationGroup([after(g, pa, g ** -1)]).is_subgroup(P7)
-         and after(g, pa, g ** -1) in set(P7.generate())]
+P7set = set(P7.generate())
+norm7 = [g for g in S7.generate() if after(g, pa, g ** -1) in P7set]
 assert len(norm7) == 42
 assert {tuple(g.array_form) for g in norm7} == {tuple(affine_as_perm((k, d), 7).array_form)
                                                 for k in range(1, 7) for d in range(7)}
@@ -598,7 +620,7 @@ for h in subs27:
     cnt[len(h)] = cnt.get(len(h), 0) + 1
 assert cnt == {1: 1, 3: 13, 9: 4, 27: 1} and len(subs27) == 19
 Z3 = frozenset((0, 0, c) for c in range(3))
-assert all(Z3 <= h and H3.is_normal(h) and H3.is_abelian is not None for h in subs27 if len(h) == 9)
+assert all(Z3 <= h and H3.is_normal(h) for h in subs27 if len(h) == 9)
 assert all(Group(sorted(h), H3.mul).is_abelian() for h in subs27 if len(h) == 9)
 assert sorted(len(h) for h in subs27 if H3.is_normal(h)) == [1, 3, 9, 9, 9, 9, 27]
 done("x.grp.zoo.small-nonabelian-semidirect-products.13")

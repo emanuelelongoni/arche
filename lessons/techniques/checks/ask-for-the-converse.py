@@ -531,6 +531,9 @@ for g in (V4, S3):
 assert sorted(len(H) for H in S3.subgroups() if S3.normal(H) and len(H) > 1) == [3, 6]
 # the converse worth asking for the search paragraph: at most n subgroups
 assert [len(cyclic(n).subgroups()) for n in range(1, 5)] == [1, 2, 2, 3]
+for n in range(1, 16):  # C_n has one subgroup per divisor of n, so at most n (round 2, objection 1)
+    tau = sum(1 for d in range(1, n + 1) if n % d == 0)
+    assert len(cyclic(n).subgroups()) == tau <= n
 assert len(V4.subgroups()) == 5 and sum(1 for H in V4.subgroups() if len(H) == 2) == 3
 done("near-techniques")
 

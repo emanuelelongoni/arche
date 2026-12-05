@@ -605,7 +605,7 @@ In (b) and (c) the average is $2$, so by part 3 of [[grp.actions.orbits-on-pairs
 
 **Techniques.** [[tech.count-orbits-by-averaging]], [[tech.restrict-the-action-to-a-subgroup]].
 
-**Where else.** The group of (c) is [[grp.zoo.f20]]. The orbits of a point stabiliser, here counted by averaging, are what decides whether an action is primitive ([[grp.permutations.primitive-group]]); and the count of orbits on pairs for $S_n$ is [[grp.actions.eg-symmetric-group-moments]].
+**Where else.** The group of (c) is [[grp.zoo.f20]]. A transitive action in which the average of $|\mathrm{Fix}(g)|^2$ is $2$ is transitive on ordered pairs of distinct points: $S_n$ is one ([[grp.actions.eg-symmetric-group-moments]]), and a general linear group acting on lines is another (Exercise 13).
 
 </details>
 

@@ -102,6 +102,33 @@ def right_coset(H, g, mul):
     return frozenset(mul(h, g) for h in H)
 
 
+# --- every group of order less than 6, by brute force over multiplication tables --------
+def groups_of_order(n):
+    """All associative tables on 0..n-1 with identity 0 and inverses (Latin squares)."""
+    out = []
+    T = [[None] * n for _ in range(n)]
+    for i in range(n):
+        T[0][i] = i
+        T[i][0] = i
+    cells = [(i, j) for i in range(1, n) for j in range(1, n)]
+
+    def fill(k):
+        if k == len(cells):
+            if all(T[T[a][b]][x] == T[a][T[b][x]] for a in range(n) for b in range(n) for x in range(n)):
+                out.append([row[:] for row in T])
+            return
+        i, j = cells[k]
+        for v in range(n):
+            if v in T[i][:j] or v in [T[r][j] for r in range(i)]:
+                continue
+            T[i][j] = v
+            fill(k + 1)
+            T[i][j] = None
+
+    fill(0)
+    return out
+
+
 # --- 2 x 2 matrices over F_p ----------------------------------------------------------
 def mmul(A, B, p):
     a, b, c, d = A
@@ -159,6 +186,14 @@ for k in range(7):
 # <c> is not normal: S_7 has 720 seven-cycles, 6 in each subgroup of order 7, so 120 such subgroups
 subs7 = {frozenset(generated([q], pmul, ident(7))) for q in S7 if order(q) == 7}
 assert len(subs7) == 120
+# <c> is not normal, shown directly: (0 1) c (0 1)^{-1} = (1 0 2 3 4 5 6) is not a power of c
+t01 = perm(7, (0, 1), base=0)
+cc = conj(t01, c)
+assert cc == perm(7, (1, 0, 2, 3, 4, 5, 6), base=0) and cc[1] == 0 and cc[0] == 2
+assert cc not in cent
+# every element of order 7 in S_7 is a 7-cycle (moves every point), and all 120 subgroups are conjugate to <c>
+assert all(all(q[i] != i for i in range(7)) for q in S7 if order(q) == 7)
+assert {frozenset(conj(x, q) for q in cent) for x in S7} == subs7
 done("Problem 2: seven solutions x -> 2x + b, a coset of <c>")
 
 # Problem 3: x^2 = 4 mod 35.
@@ -295,10 +330,20 @@ done("tech.fibres-are-cosets.eg-commutators-with-a-fixed-element")
 # false-squaring-has-equal-fibres
 sq = Counter(pmul(x, x) for x in S3)
 assert sq == Counter({ident(3): 4, perm(3, (1, 3, 2)): 1, perm(3, (1, 2, 3)): 1})
-# in abelian groups of order < 6 squaring has equal non-empty fibres (it is a homomorphism)
-for n in range(1, 6):
-    cnt = Counter((2 * x) % n for x in range(n))
-    assert len(set(cnt.values())) == 1
+# no smaller witness: every group of order < 6 (every multiplication table, so C_4 and V_4 both
+# appear at order 4) is abelian, and squaring has equal non-empty fibres in each
+small_groups = {n: groups_of_order(n) for n in range(1, 6)}
+for n, tables in small_groups.items():
+    assert tables
+    for T in tables:
+        assert all(T[a][b] == T[b][a] for a in range(n) for b in range(n))
+        cnt = Counter(T[x][x] for x in range(n))
+        assert len(set(cnt.values())) == 1
+# V_4 explicitly, as pairs mod 2: every element squares to e, one fibre of size 4
+V4pairs = [(a, b) for a in range(2) for b in range(2)]
+assert Counter(((2 * a) % 2, (2 * b) % 2) for a, b in V4pairs) == Counter({(0, 0): 4})
+# and order 4 has exactly the two groups C_4 (an element of order 4) and V_4 (none), up to relabelling
+assert {any(T[T[x][x]][T[x][x]] == 0 and T[x][x] != 0 for x in range(4)) for T in small_groups[4]} == {True, False}
 assert pmul(perm(3, (1, 2)), perm(3, (1, 3))) == perm(3, (1, 3, 2))
 assert not all(pmul(a, b) in {x for x in S3 if pmul(x, x) == ident(3)} for a in S3 for b in S3
                if pmul(a, a) == ident(3) and pmul(b, b) == ident(3))
@@ -317,6 +362,14 @@ assert carry12 == right_coset(G2, perm(3, (1, 2)), pmul)
 assert pmul(perm(3, (2, 3)), perm(3, (1, 2))) == perm(3, (1, 3, 2))
 assert pmul(perm(3, (1, 2)), perm(3, (2, 3))) == perm(3, (1, 2, 3))
 assert pmul(perm(3, (1, 3)), perm(3, (1, 2))) == perm(3, (1, 2, 3))
+# h G_x = G_y h in the witness
+assert left_coset(perm(3, (1, 2)), G1, pmul) == right_coset(G2, perm(3, (1, 2)), pmul)
+# no smaller witness: every group of order < 6 is abelian (asserted above), so its left and right cosets agree
+for n, tables in small_groups.items():
+    for T in tables:
+        for Hs in ({frozenset([0])} | {frozenset(range(n))} | {frozenset(generated([x], lambda a, b: T[a][b], 0)) for x in range(n)}):
+            assert all(frozenset(T[g][h_] for h_ in Hs) == frozenset(T[h_][g] for h_ in Hs) for g in range(n))
+assert len(S3) == 6 and pmul(perm(3, (1, 2)), perm(3, (2, 3))) != pmul(perm(3, (2, 3)), perm(3, (1, 2)))
 done("tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser")
 
 # false-every-fibre-is-non-empty
@@ -340,6 +393,33 @@ assert pmul(pinv(c5), c5) == ident(5)
 x0 = next(iter(gens5))
 Lset = {pmul(pinv(x0), y) for y in gens5}
 assert not all(pmul(a, b) in Lset for a in Lset for b in Lset)
+# the lesson's argument: X^{-1} X and X X^{-1} are all of <c5>, with 5 elements, not 4
+C5 = generated([c5], pmul, ident(5))
+assert len(C5) == 5
+assert {pmul(pinv(a), b) for a in gens5 for b in gens5} == C5
+assert {pmul(a, pinv(b)) for a in gens5 for b in gens5} == C5
+# directly: no left or right coset of a subgroup of order 4 of S_5 is the set X
+subs4 = set()
+for a in S5:
+    for b in S5:
+        Sg = frozenset(generated([a, b], pmul, ident(5)))
+        if len(Sg) == 4:
+            subs4.add(Sg)
+assert subs4
+assert all(left_coset(x, L, pmul) != gens5 and right_coset(L, x, pmul) != gens5 for L in subs4 for x in gens5)
+# the bijection x^k -> y^k between the pieces of two subgroups of order 5
+c5b = perm(5, (1, 3, 2, 4, 5))
+assert generated([c5b], pmul, ident(5)) != C5
+def pw(x, k):
+    q = ident(len(x))
+    for _ in range(k):
+        q = pmul(x, q)
+    return q
+
+
+bij = {pw(c5, k): pw(c5b, k) for k in range(1, 5)}
+assert set(bij) == gens5 and len(set(bij.values())) == 4
+assert set(bij.values()) == {q for q in generated([c5b], pmul, ident(5)) if order(q) == 5}
 # tetrahedron: rotation group A_4 on vertices; 3 elements carry vertex 1 to vertex 2
 assert {p for p in A4 if p[0] == 1} == {perm(4, (1, 2), (3, 4)), perm(4, (1, 2, 3)), perm(4, (1, 2, 4))}
 assert len([p for p in A4 if p[0] == 0]) == 3
@@ -390,6 +470,9 @@ assert tr == Counter({0: 18, 1: 15, 2: 15})
 assert sum(1 for A in product(range(3), repeat=4) if (A[0] + A[3]) % 3 == 0 and det(A, 3) == 0) == 9
 assert sum(1 for A in product(range(3), repeat=4) if (A[0] + A[3]) % 3 == 1 and det(A, 3) == 0) == 12
 assert all(det(scal(2, 3, A), 3) == det(A, 3) for A in G3)
+# A -> -A maps GL_2(F_3) into itself, is its own inverse, and swaps traces 1 and 2
+assert all(scal(2, 3, A) in set(G3) and scal(2, 3, scal(2, 3, A)) == A for A in G3)
+assert all((scal(2, 3, A)[0] + scal(2, 3, A)[3]) % 3 == (-(A[0] + A[3])) % 3 for A in G3)
 done("x.tech.fibres-are-cosets.04")
 
 # 05: squaring injective implies odd order (checked on small groups of each kind)
@@ -413,6 +496,10 @@ done("x.tech.fibres-are-cosets.05")
 f = {0: 0, 1: 1, 2: 1}
 assert f[0] == 0 and all(f[(-x) % 3] == (-f[x]) % 2 for x in range(3))
 assert sorted(Counter(f.values()).values()) == [1, 2]
+# f is not a homomorphism: f(a a) = b while f(a) f(a) = e
+assert f[(1 + 1) % 3] == 1 and (f[1] + f[1]) % 2 == 0
+# order 1: one fibre
+assert len(Counter({0: 0}.values())) == 1
 # order 2: every such map has equal fibres
 for fa in (0, 1):
     fm = {0: 0, 1: fa}
@@ -491,6 +578,15 @@ for (i, j) in adj:
 assert len(rot_perms) == 60
 assert len([q for q in rot_perms if q[0] == 0]) == 5
 assert {q[0] for q in rot_perms} == set(range(12))
+# (b): for every pair of vertices v, w exactly 5 rotations carry v to w, a left coset of the stabiliser
+for vv in range(12):
+    Rv = {q for q in rot_perms if q[vv] == vv}
+    assert len(Rv) == 5
+    for ww in range(12):
+        carry_vw = {q for q in rot_perms if q[vv] == ww}
+        assert len(carry_vw) == 5
+        hq = next(iter(carry_vw))
+        assert carry_vw == {tuple(hq[q[i]] for i in range(12)) for q in Rv}
 done("x.tech.fibres-are-cosets.08")
 
 # 09: B -> (a, d) is a homomorphism with kernel the unitriangular matrices (spot check over F_5)

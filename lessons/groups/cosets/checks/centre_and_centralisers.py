@@ -382,6 +382,9 @@ for A in maxD4:
     assert D4.C(A) == A
 assert R | V1 | V2 == set(D4.elts)
 assert R & V1 == R & V2 == V1 & V2 == D4.Z()
+# the case M inside Z(D_4) = {e, r^2}: it lies properly in the abelian R; each C(x), x not central, is R, V1 or V2
+assert D4.Z() < R and D4.abelian(R)
+assert all(frozenset(D4.C([x])) in (R, V1, V2) for x in D4.elts if x not in D4.Z())
 assert D4.C([s]) == V1 and frozenset({e4, s}) in subsD4
 done("grp.cosets.eg-maximal-abelian-subgroups-of-d4")
 
@@ -403,6 +406,12 @@ a, b = P("(1 2)", 4), P("(1 3)(2 4)", 4)
 assert mul(a, b) != mul(b, a)
 assert mul(a, b) == P("(1 3 2 4)", 4) and mul(b, a) == P("(1 4 2 3)", 4)
 assert len(S4.cl(x)) == 3
+# why each listed element commutes with x: (1 2), (3 4) are its factors; V is abelian; (1 3 2 4)^2 = x
+c1324 = P("(1 3 2 4)", 4)
+assert mul(a, P("(3 4)", 4)) == x and mul(P("(3 4)", 4), a) == x
+assert S4.abelian(V) and x in V and P("(1 3)(2 4)", 4) in V and P("(1 4)(2 3)", 4) in V
+assert mul(c1324, c1324) == x and inv(c1324) == P("(1 4 2 3)", 4)
+assert all(mul(g, x) == mul(x, g) for g in listed)
 # the centraliser is a copy of D_4: it has a cyclic subgroup of order 4 and 5 elements of order 2
 assert S4.order(P("(1 3 2 4)", 4)) == 4 and sum(1 for g in C if S4.order(g) == 2) == 5
 done("grp.cosets.false-centraliser-is-abelian")
@@ -474,7 +483,29 @@ assert mul(g1, g2) == P("(1 3 4)", 4) and mul(g2, g1) == P("(2 4 3)", 4)
 assert A4.conj(g1, g2) == P("(1 4)(2 3)", 4) and A4.gen([g2, P("(1 4)(2 3)", 4)]) == V
 done("x.grp.cosets.centre-and-centralisers.01")
 
-# --- .02 : centralisers in A_4 --------------------------------------------------------
+# --- .02 : centralisers in A_4, and classes found without them ------------------------
+x1234 = P("(1 2)(3 4)", 4)
+fixed = lambda g: {i for i in range(4) if g[i] == i}
+assert all(len(fixed(v)) == 0 for v in V if v != A4.e)
+threecycles = [g for g in A4.elts if g not in V]
+assert len(threecycles) == 8 and all(len(fixed(g)) == 1 and A4.order(g) == 3 for g in threecycles)
+assert {g for g in A4.elts if A4.order(g) == 2} == V - {A4.e}
+assert A4.abelian(V) and A4.is_subgroup(V)
+for d in range(4):
+    assert {v[d] for v in V} == set(range(4))       # V moves d to every point
+for xc in threecycles:
+    (d,) = fixed(xc)
+    for g in A4.elts:                                # conjugation moves the fixed point
+        assert fixed(A4.conj(g, xc)) == {g[d]}
+    assert {g for g in A4.elts if g[d] == d} == {A4.e, xc, mul(xc, xc)}
+    prods = [mul(v, A4.power(xc, j)) for v in V for j in range(3)]
+    assert len(set(prods)) == 12 and set(prods) == set(A4.elts)
+    conjV = {A4.conj(v, xc) for v in V}
+    assert conjV == A4.cl(xc) and len(conjV) == 4
+    assert len({frozenset(fixed(c)) for c in conjV}) == 4
+assert A4.conj(P("(1 2 3)", 4), x1234) == P("(1 4)(2 3)", 4)
+assert A4.conj(P("(1 3 2)", 4), x1234) == P("(1 3)(2 4)", 4)
+assert A4.cl(x1234) == V - {A4.e}
 for x in A4.elts:
     C = A4.C([x])
     if x == A4.e:

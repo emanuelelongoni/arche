@@ -448,8 +448,66 @@ def check_cube():
     for kd in counts:
         M0 = next(A for A in G if cube_kind(A) == kd)
         assert {mm(mm(P, M0), tr(P)) for P in signed} == {A for A in G if cube_kind(A) == kd}
-    ok(u, "24 rotations = signed permutation matrices of determinant 1, sorted 1 + 6 + 3 + 8 + 6, "
-          "each kind one class under conjugation, cycle types on faces, vertices, edges")
+    # round 2: the list as parametrised in the text, and the cycles of every member of each kind found directly
+    def lin(rows):  # rows[i] = (coordinate index, sign): y_i = sign * x_index
+        return tuple(tuple(sg if j == t else 0 for j in range(3)) for (t, sg) in rows)
+    def app(A, v):
+        return tuple(sum(A[i][t] * v[t] for t in range(3)) for i in range(3))
+    I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+    lattice = [v for v in product((-1, 0, 1), repeat=3) if any(v)]
+    pts = faces + verts + edges
+    for A in signed:  # a signed permutation matrix permutes face centres, vertices, edge midpoints
+        for P in (faces, verts, edges):
+            assert sorted(app(A, v) for v in P) == sorted(P)
+    fam = {"identity": [I3], "face quarter": [], "face half": [], "vertex third": [], "edge half": []}
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        l = 3 - i - j
+        for e in (1, -1):
+            r = [None] * 3
+            r[i], r[j], r[l] = (j, -e), (i, e), (l, 1)
+            Q = lin(r)  # kind 2: y_i = -e x_j, y_j = e x_i, y_l = x_l
+            r = [None] * 3
+            r[i], r[j], r[l] = (j, e), (i, e), (l, -1)
+            Hh = lin(r)  # kind 5: y_i = e x_j, y_j = e x_i, y_l = -x_l
+            fam["face quarter"].append(Q)
+            fam["edge half"].append(Hh)
+            # kind 2: the square is the half turn about the x_l-axis; it fixes exactly the points with x_i = x_j = 0
+            half = lin([(t, 1 if t == l else -1) for t in range(3)])
+            assert mm(Q, Q) == half and mm(half, half) == I3 and half != I3
+            assert [v for v in pts if app(half, v) == v] == [v for v in pts if v[i] == v[j] == 0]
+            assert [v for v in faces if app(Q, v) == v] == [v for v in faces if v[i] == v[j] == 0]
+            # kind 5: order 2; fixed points x_l = 0, x_i = e x_j; the fixed edge midpoints are the two named
+            assert mm(Hh, Hh) == I3 and Hh != I3
+            assert [v for v in lattice if app(Hh, v) == v] == [v for v in lattice if v[l] == 0 and v[i] == e * v[j]]
+            m1 = [0] * 3
+            m1[i], m1[j] = 1, e
+            m1 = tuple(m1)
+            assert sorted(v for v in edges if app(Hh, v) == v) == sorted([m1, tuple(-x for x in m1)])
+            assert not any(app(Hh, v) == v for v in faces + verts)
+        fam["face half"].append(lin([(t, 1 if t == 3 - i - j else -1) for t in range(3)]))
+    first, second = [], []
+    for e1, e2, e3 in product((1, -1), repeat=3):
+        if e1 * e2 * e3 != 1:
+            continue
+        A1 = lin([(2, e1), (0, e2), (1, e3)])  # (e1 c, e2 a, e3 b)
+        A2 = lin([(1, e1), (2, e2), (0, e3)])  # (e1 b, e2 c, e3 a)
+        for A, v in ((A1, (1, e2, e2 * e3)), (A2, (1, e2 * e3, e3))):
+            assert mm(A, mm(A, A)) == I3 and A != I3
+            assert [w for w in lattice if app(A, w) == w] == sorted([v, tuple(-x for x in v)])
+        # the inverse of a map of the first form is its square, of the second form, about the same diagonal
+        inv = lin([(1, e1 * e3), (2, e1 * e2), (0, e2 * e3)])
+        assert mm(A1, A1) == inv and mm(inv, A1) == I3 and inv != A1
+        first.append((A1, (1, e2, e2 * e3)))
+        second.append(inv)
+        fam["vertex third"] += [A1, A2]
+    assert len({v for _, v in first}) == 4  # four different fixed vertices with first coordinate 1
+    assert sorted(second) == sorted(lin([(1, a1), (2, a2), (0, a3)]) for a1, a2, a3 in product((1, -1), repeat=3)
+                                    if a1 * a2 * a3 == 1)
+    for kd, L in fam.items():
+        assert len(set(L)) == len(L) and set(L) == {A for A in G if cube_kind(A) == kd}, kd
+    ok(u, "24 rotations = signed permutation matrices of determinant 1, sorted 1 + 6 + 3 + 8 + 6 as parametrised, "
+          "fixed points and orders of every member, inverses of third turns, cycle types on faces, vertices, edges; "
+          "also each kind one class under conjugation by the 48")
     return acts
 
 
@@ -561,6 +619,37 @@ def check_tetrahedron():
     # the stabiliser of a face has 3 elements, the orbit is all 4 faces: 4 x 3 = 12
     for x in range(4):
         assert sum(1 for g in A4 if g[x] == x) == 3 and {g[x] for g in A4} == set(range(4))
+    # round 2: coordinates. The vertices of the cube with coordinate product 1, all at distance 2 sqrt 2
+    T = [v for v in product((-1, 1), repeat=3) if v[0] * v[1] * v[2] == 1]
+    assert sorted(T) == sorted([(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)])
+    assert all(sum((a - b) ** 2 for a, b in zip(v, w)) == 8 for v in T for w in T if v != w)
+    def app(A, v):
+        return tuple(sum(A[i][t] * v[t] for t in range(3)) for i in range(3))
+    def mm(A, B):
+        return tuple(tuple(sum(A[i][t] * B[t][j] for t in range(3)) for j in range(3)) for i in range(3))
+    signed = []
+    for pm in permutations(range(3)):
+        for sg in product((1, -1), repeat=3):
+            signed.append((tuple(tuple(sg[i] if j == pm[i] else 0 for j in range(3)) for i in range(3)), sg))
+    G, *_ = cube_group()
+    keep = [A for A, sg in signed if sg[0] * sg[1] * sg[2] == 1]
+    assert all(sorted(app(A, v) for v in T) == sorted(T) for A in keep)
+    assert not any(sorted(app(A, v) for v in T) == sorted(T) for A, sg in signed if sg[0] * sg[1] * sg[2] == -1)
+    rot12 = [A for A in keep if A in G]
+    assert len(rot12) == 12
+    assert sorted(cube_kind(A) for A in rot12) == sorted(["identity"] + ["face half"] * 3 + ["vertex third"] * 8)
+    perm = lambda A: tuple(T.index(app(A, v)) for v in T)
+    assert sorted(perm(A) for A in rot12) == sorted(A4)  # as permutations of the four vertices: A4
+    assert sorted(perm(A) for A in keep) == sorted(S4)  # the 24 isometries give all of S4
+    M = ((0, 0, 1), (1, 0, 0), (0, 1, 0))  # (a, b, c) -> (c, a, b)
+    assert sorted(A for A in rot12 if app(A, (1, 1, 1)) == (1, 1, 1)) == sorted([((1, 0, 0), (0, 1, 0), (0, 0, 1)), M, mm(M, M)])
+    assert [app(M, v) for v in [(1, -1, -1), (-1, 1, -1), (-1, -1, 1)]] == [(-1, 1, -1), (-1, -1, 1), (1, -1, -1)]
+    hz = ((-1, 0, 0), (0, -1, 0), (0, 0, 1))
+    assert app(hz, (1, 1, 1)) == (-1, -1, 1) and app(hz, (-1, -1, 1)) == (1, 1, 1)
+    assert tuple((a + b) // 2 for a, b in zip((1, 1, 1), (-1, -1, 1))) == (0, 0, 1)
+    for A in rot12:  # third turns fix exactly one vertex; half turns none
+        fixed = sum(1 for v in T if app(A, v) == v)
+        assert fixed == {"identity": 4, "face half": 0, "vertex third": 1}[cube_kind(A)]
     ok(u)
 
 

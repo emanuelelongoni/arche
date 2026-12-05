@@ -423,6 +423,20 @@ assert not isomorphic(P[2], P[4])
 # the kernels of the actions: t = 4 kills b^2, t = 2 is faithful
 assert pow(4, 2, 5) == 1 and pow(2, 2, 5) != 1
 assert 4 not in order_stats(dihedral(10)) and not is_abelian(dihedral(10))
+# G_2 is the affine group of F_5 (F_20); G_4 is dicyclic: a of order 10, b of order 4, b a b^-1 = a^-1
+AFF5 = ({(c, k) for c in range(1, 5) for k in range(5)},
+        lambda f, g: ((f[0] * g[0]) % 5, (f[0] * g[1] + f[1]) % 5), (1, 0))
+assert is_group(AFF5) and isomorphic(P[2], AFF5)
+
+
+def dicyclic_check(G, m):
+    a, b = (1, 2), (0, 1)
+    assert order(a, G) == 2 * m and order(b, G) == 4
+    assert G[1](G[1](b, a), inverse(b, G)) == inverse(a, G)
+    assert len(closure([a, b], G[1], G[2])) == 4 * m
+
+
+dicyclic_check(P[4], 5)
 done("tech.build-a-semidirect-product.eg-three-actions-of-c4-on-c5")
 
 # eg-smallest-non-abelian-odd-order (instances and arithmetic)
@@ -670,6 +684,7 @@ print("ok x.tech.build-a-semidirect-product.10 (the five groups of order 12)")
 Dic7 = dicyclic_odd(7)
 assert len(Dic7[0]) == 28 and not is_abelian(Dic7) and acts_as_hom(4, 7, 6)
 assert [g for g in Dic7[0] if order(g, Dic7) == 2] == [(0, 2)]
+dicyclic_check(Dic7, 7)
 assert all(power((x, j), 2, Dic7) == (0, 2) for x in range(7) for j in (1, 3))
 done("x.tech.build-a-semidirect-product.11")
 
@@ -724,6 +739,12 @@ rest = [n for n in range(1, 31) if n not in nonab]
 assert rest == [1, 2, 3, 4, 5, 7, 9, 11, 13, 15, 17, 19, 23, 25, 29]
 assert all(n == 1 or is_prime(n) or n in (4, 9, 25, 15) for n in rest)
 assert [n for n in range(1, 31) if abelian_only_by_criterion(n)] == rest
-assert [n for n in range(31, 100) if n % 2 and not is_prime(n) and abelian_only_by_criterion(n)][:4] == [33, 35, 45, 49]
-assert not abelian_only_by_criterion(39) and not abelian_only_by_criterion(55)
+odd = [n for n in range(31, 56, 2)]
+assert [n for n in odd if is_prime(n)] == [31, 37, 41, 43, 47, 53]
+assert [n for n in odd if not is_prime(n) and abelian_only_by_criterion(n)] == [33, 35, 45, 49, 51]
+assert [n for n in odd if not is_prime(n) and not abelian_only_by_criterion(n)] == [39, 55]
+assert all(abelian_only_by_criterion(n) for n in odd if is_prime(n))
+assert pow(3, 3, 13) == 1 and acts_as_hom(3, 13, 3)
+# 'only if' constructions: p_j | p_i + 1 with p_i^2 | n gives p_j | |GL_2(F_p_i)|
+assert count_gl(2, 2) == 6 and count_gl(2, 3) == 48
 print("ok x.tech.build-a-semidirect-product.14 (constructions and the arithmetic criterion)")

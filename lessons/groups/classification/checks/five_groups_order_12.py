@@ -299,18 +299,22 @@ assert all(D6.mul(D6.mul(D6.pw(a1, i), b1), D6.mul(D6.pw(a1, i), b1)) == D6.mul(
 assert D4.stats()[2] == 5 and Q8.stats()[2] == 1
 # instances of the general claim in the answer: in each of the five groups, whenever a has order 6, b inverts a
 # and a, b generate, b^2 is e or a^3 (the unit is not marked script: the claim is proved by an argument)
-n_pairs = 0
+# The check is vacuous in C12 and C6xC2 (nothing inverts an element of order 6) and in A4 (no element of order 6);
+# it has content only in D6 and Dic3, as the Check record says.
+pairs_in = {}
 for G in FIVE:
+    pairs_in[G.name] = 0
     for a_ in G.elements:
         if G.order(a_) != 6:
             continue
         for b_ in G.elements:
             if G.conj(b_, a_) == G.inv(a_) and len(G.closure([a_, b_])) == 12:
                 assert G.mul(b_, b_) in (G.e, G.pw(a_, 3)), G.name
-                n_pairs += 1
-assert n_pairs > 0
+                pairs_in[G.name] += 1
+assert pairs_in["C12"] == pairs_in["C6xC2"] == pairs_in["A4"] == 0
+assert pairs_in["D6"] > 0 and pairs_in["Dic3"] > 0
 say(uid, "hexagon: 7 involutions; matrices: relations hold, 12 matrices, (a^i b)^2 = -I, 1 involution; D4 5, Q8 1; "
-    "instances: b^2 in {e, a^3} in all five groups")
+    "instances: b^2 in {e, a^3} in all five groups (vacuous in C12, C6xC2, A4; content in D6, Dic3)")
 
 # --- dic3-two-presentations ----------------------------------------------------------
 uid = "grp.classification.dic3-two-presentations"
@@ -613,10 +617,22 @@ assert frozenset(g for g in A4.elements if A4.mul(g, c3) == A4.mul(c3, g)) == A4
 assert sorted(len(c) for c in classes(A4)) == [1, 3, 4, 4]
 assert A4.conj(c3, perm([(2, 3), (1, 4)], 4)) == perm([(3, 1), (2, 4)], 4)
 assert A4.centre() == frozenset({A4.e})
-say(uid, "(classes, involutions) = (12,1),(12,3),(4,3),(6,7),(6,1): all different; neither number alone separates")
+say(uid, "(classes, involutions) = (12,1),(12,3),(4,3),(6,7),(6,1): all different; neither number alone separates "
+    "(unit not marked script: its solution proves the invariance of the class number)")
 
 uid = "x.grp.classification.five-groups-of-order-12.06"
 assert A4.centre() == frozenset({A4.e})
+# the direct argument: a 3-cycle c fixes exactly one point k, a product v of two disjoint transpositions fixes none,
+# and v c v^-1 fixes only v(k) != k, so v and c do not commute
+fixed = lambda p: [i for i in range(4) if p[i] == i]
+threes = [g for g in A4.elements if A4.order(g) == 3]
+twos = [g for g in A4.elements if A4.order(g) == 2]
+assert len(threes) == 8 and len(twos) == 3
+for c_ in threes:
+    assert len(fixed(c_)) == 1
+    for v_ in twos:
+        assert fixed(v_) == [] and fixed(A4.conj(v_, c_)) == [v_[fixed(c_)[0]]]
+        assert A4.mul(v_, c_) != A4.mul(c_, v_)
 T = presented_perm_group(P2)
 assert len(T) == 12 and isomorphic(T, DIC)
 # in the S_7 copy (x7, y7 are the x and y of the exercise): y^2 central and not e; <y> cyclic of order 4
@@ -626,7 +642,7 @@ P = frozenset({D6.e, zD, s6, D6.mul(zD, s6)})
 assert P in D6.subgroups() and isomorphic(D6.sub(P), V4)
 assert all(isomorphic(D6.sub(h), V4) for h in D6.subgroups() if len(h) == 4)
 assert all(isomorphic(DIC.sub(h), C4) for h in DIC.subgroups() if len(h) == 4)
-say(uid, "Z(A4) trivial; y^2 central in T, r^3 central in D6; Sylow 2: cyclic in T, V4 in D6")
+say(uid, "Z(A4) trivial (no 3-cycle commutes with a double transposition); y^2 central in T, r^3 central in D6; Sylow 2: cyclic in T, V4 in D6")
 
 uid = "x.grp.classification.five-groups-of-order-12.08"
 # reason W does not belong: the elements of order 6 in D6 are r, r^5, with cube r^3, and nothing in D6 squares to r^3
@@ -731,7 +747,7 @@ assert A4.conj(cA, vA) == perm([(2, 3), (1, 4)], 4)
 assert A4.mul(A4.conj(cA, vA), A4.inv(vA)) == perm([(1, 3), (2, 4)], 4)
 assert A4.derived() == A4.closure([perm([(1, 2), (3, 4)], 4), perm([(1, 3), (2, 4)], 4)])
 assert len(set(AB.values())) == 5
-say(uid, "largest abelian quotients: C12, C6xC2, C3, V4, C4")
+say(uid, "largest abelian quotients: C12, C6xC2, C3, V4, C4 (unit not marked script: its solution argues general facts)")
 
 uid = "x.grp.classification.five-groups-of-order-12.15"
 

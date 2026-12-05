@@ -27,7 +27,7 @@ Test lessons of the cluster `grp.pgroups`, written to the blueprint `lessons/blu
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01 centre | 17 | 11 | 0 | 0 |
+| 01 centre | 17 | 14 (two rounds) | 0 | 0 |
 | 02 order-p-squared | 17 | 11 | 0 | 0 |
 | 03 normal-meets-centre | 18 | 14 (two rounds) | 0 | 0 |
 | 04 subgroups-of-every-order | 17 | 10 | 0 | 0 |

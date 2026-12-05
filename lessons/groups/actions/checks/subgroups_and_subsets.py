@@ -242,6 +242,19 @@ assert sorted(fixed.values()) == [1, 2, 3]
 assert conj(c, cyc(4, [1, 2], [3, 4])) == gen(4, cyc(4, [1, 2, 4]))
 assert cyc(4, [2, 1, 4]) == cyc(4, [1, 4, 2]) and inv(cyc(4, [1, 4, 2])) == cyc(4, [1, 2, 4])
 assert normaliser(A4, V) == A4
+# the order-3 row: the elements of A_4 fixing 4 are the three elements of <(1 2 3)>
+assert frozenset(x for x in A4 if x[3] == 3) == c == normaliser(A4, c)
+# the order-2 row: A_4 is the disjoint union of V, tV, t^2 V, and tv, t^2 v move <u> for v in V
+u0 = cyc(4, [1, 2], [3, 4])
+t2 = mul(t, t)
+assert t not in V and t2 not in V and mul(inv(t), t2) == t
+cosV = [V, ltrans(t, V), ltrans(t2, V)]
+assert len(set(cosV)) == 3 and frozenset().union(*cosV) == A4
+for v in V:
+    assert mul(v, u0, inv(v)) == u0
+    assert mul(t, v, u0, inv(mul(t, v))) == cyc(4, [1, 4], [2, 3])
+    assert mul(t2, v, u0, inv(mul(t2, v))) == cyc(4, [1, 3], [2, 4])
+assert normaliser(A4, u) == V
 # the numbers of conjugates divide the index: 3 | 6, 4 | 4, 3 | 3 in S_3
 assert (12 // 2) % 3 == 0 and (12 // 3) % 4 == 0 and (6 // 2) % 3 == 0
 done("grp.actions.pair-s3-and-a4-on-subgroups")
@@ -372,6 +385,13 @@ assert all(mul(a, b) == mul(b, a) for a in W for b in W) and all(mul(a, a) == e4
 assert all(mul(a, b) == mul(b, a) for a in V for b in V) and all(mul(a, a) == e4 for a in V)
 assert is_normal(S4, V) and len(conjugates(S4, W)) == 3
 assert V not in conjugates(S4, W)
+# D_4: <r^2> normal, <s> not
+rD, sD = dihedral(4)
+D4_ = closure([rD, sD], 4)
+assert is_normal(D4_, frozenset([e4, mul(rD, rD)])) and not is_normal(D4_, frozenset([e4, sD]))
+# V as a group on its own: three subgroups of order 2, no two conjugate in V
+orders2 = [frozenset([e4, v]) for v in V - {e4}]
+assert len(set(orders2)) == 3 and all(conjugates(V, H2) == {H2} for H2 in orders2)
 done("grp.actions.false-isomorphic-subgroups-are-conjugate")
 
 # --- grp.actions.false-conjugation-stabiliser-divides-size -----------------------------
@@ -467,6 +487,11 @@ for G in (S4, D4):
                 assert is_normal(G, H)
 done("x.grp.actions.subgroups-and-subsets.06")
 
+# --- x.grp.actions.subgroups-and-subsets.07 -------------------------------------------
+# the check against A_5: a subgroup of order 5 has 6 conjugates (asserted above), and 60 divides 6!
+assert len(conjugates(A5, P5)) == 6 and factorial(6) % len(A5) == 0 and len(A5) == 60
+done("x.grp.actions.subgroups-and-subsets.07")
+
 # --- x.grp.actions.subgroups-and-subsets.10 -------------------------------------------
 for p in (2, 3, 5, 7, 11, 13):
     for k in range(1, p):
@@ -489,6 +514,10 @@ for m, k in ((5, 2), (4, 2)):
         left -= orb
         sizes.append(len(orb))
     assert (set(sizes) == {m}) == (gcd(m, k) == 1)
+# part (c): in Z/4, {0, 2} has stabiliser {0, 2} and orbit {{0, 2}, {1, 3}}
+P02 = frozenset([0, 2])
+assert frozenset(a for a in range(4) if frozenset((a + x) % 4 for x in P02) == P02) == P02
+assert {frozenset((a + x) % 4 for x in P02) for a in range(4)} == {P02, frozenset([1, 3])}
 done("x.grp.actions.subgroups-and-subsets.10")
 
 # --- x.grp.actions.subgroups-and-subsets.11 -------------------------------------------
@@ -551,6 +580,17 @@ invw = [cyc(4, [1, 2]), cyc(4, [3, 4]), cyc(4, [1, 2], [3, 4])]
 inducedw = {tuple(invw.index(mul(gg, v, inv(gg))) for v in invw) for gg in Dw}
 assert inducedw == {(0, 1, 2), (1, 0, 2)}
 # Aut(V_4) has order 6: every bijection of the three involutions fixing e is an automorphism
+def preserves(p, A_, B_):
+    img = lambda X: frozenset(p[i - 1] + 1 for i in X)
+    return {img(A_), img(B_)} == {frozenset(A_), frozenset(B_)}
+
+
+assert centraliser(S4, [cyc(4, [1, 2], [3, 4])]) == frozenset(p for p in S4 if preserves(p, [1, 2], [3, 4])) == Dw
+assert centraliser(S4, [cyc(4, [1, 3], [2, 4])]) == frozenset(p for p in S4 if preserves(p, [1, 3], [2, 4]))
+assert frozenset(p for p in Dw if preserves(p, [1, 3], [2, 4])) == V
+img13 = lambda p: frozenset(p[i - 1] + 1 for i in (1, 3))
+assert [img13(cyc(4, *cs)) for cs in ([[1, 2]], [[3, 4]], [[1, 3, 2, 4]], [[1, 4, 2, 3]])] == \
+    [frozenset([2, 3]), frozenset([1, 4]), frozenset([3, 2]), frozenset([4, 1])]
 done("x.grp.actions.subgroups-and-subsets.12")
 
 # --- x.grp.actions.subgroups-and-subsets.13 -------------------------------------------
@@ -568,6 +608,20 @@ normal_in_D = {H for H in all_subgroups(D) if is_normal(D, H)}
 assert len(normal_in_D) == 6
 assert normal_in_D - answer == {frozenset([e4]), V}
 assert not is_normal(S4, D) and normaliser(S4, D) == D
+# every subgroup of D, by order, as the solution derives them
+rr = lambda i: pw(r4, i % 4)
+refl4 = [mul(rr(i), s13) for i in range(4)]
+for i in range(4):
+    for j in range(4):
+        assert mul(refl4[i], refl4[j]) == rr(i - j)
+subsD = all_subgroups(D)
+assert sorted(len(H) for H in subsD) == [1, 2, 2, 2, 2, 2, 4, 4, 4, 8]
+assert {H for H in subsD if len(H) == 2 and is_normal(D, H)} == {frozenset([e4, rr(2)])}
+assert all(len(conjugates(D, frozenset([e4, x]))) == 2 for x in refl4)
+assert {H for H in subsD if len(H) == 4} == {gen(4, r4), frozenset([e4, rr(2), refl4[0], refl4[2]]),
+                                              frozenset([e4, rr(2), refl4[1], refl4[3]])}
+assert frozenset([e4, rr(2), refl4[1], refl4[3]]) == V
+assert len(conjugates(S4, D)) == 3
 assert mul(cyc(4, [1, 2]), r4, inv(cyc(4, [1, 2]))) == cyc(4, [1, 3, 4, 2]) and cyc(4, [1, 3, 4, 2]) not in D
 done("x.grp.actions.subgroups-and-subsets.13")
 
@@ -577,6 +631,12 @@ gm = sympy.diag(2, 1)
 hm = sympy.Matrix([[1, m_], [0, 1]])
 assert sympy.simplify(gm * hm * gm.inv() - sympy.Matrix([[1, 2 * m_], [0, 1]])) == sympy.zeros(2)
 assert sympy.simplify(gm.inv() * hm * gm - sympy.Matrix([[1, m_ / 2], [0, 1]])) == sympy.zeros(2)
+# g has infinite order: g^k = diag(2^k, 1), which is not I for k >= 1
+assert all(gm ** j == sympy.diag(2 ** j, 1) != sympy.eye(2) for j in range(1, 20))
+# the cosets aH, a = diag(q, 1): a^{-1} a' = diag(q'/q, 1), which lies in H (rows (1, m), (0, 1)) only when q' = q
+q1, q2 = sympy.symbols("q1 q2", positive=True)
+assert sympy.simplify(sympy.diag(q1, 1).inv() * sympy.diag(q2, 1) - sympy.diag(q2 / q1, 1)) == sympy.zeros(2)
+assert sympy.solve(sympy.Eq(q2 / q1, 1), q2) == [q1]
 done("x.grp.actions.subgroups-and-subsets.14")
 
 # --- x.grp.actions.subgroups-and-subsets.15 -------------------------------------------
@@ -632,6 +692,19 @@ for m in range(3, 8):
     ncycles = sum(1 for p in Sm if cycle_type(p) == (m,))
     assert ncycles == factorial(m - 1)
     assert len(conjugates(Sm, Cm)) == factorial(m - 1) // phi(m)
+    # each subgroup generated by an m-cycle holds phi(m) m-cycles, and these sets partition the m-cycles
+    mcyc = [p for p in Sm if cycle_type(p) == (m,)]
+    groups_of = {closure([p], m) for p in mcyc}
+    blocks = [frozenset(p for p in Hc_ if cycle_type(p) == (m,)) for Hc_ in groups_of]
+    assert all(len(b) == phi(m) for b in blocks) and sum(len(b) for b in blocks) == len(mcyc)
+    assert frozenset().union(*blocks) == frozenset(mcyc)
+    # sigma normalises <c> exactly when sigma c sigma^{-1} lies in <c>
+    assert Nm == frozenset(sg for sg in Sm if mul(sg, cm, inv(sg)) in Cm)
+    # the centraliser of c is <c>
+    assert centraliser(Sm, [cm]) == Cm
+    if m == 4:
+        # on points 0..3, c = (0 1 2 3) is the lesson's (1 2 3 4); the normaliser is the dihedral group D of Exercise 13
+        assert Nm == D
 assert observed == {3: 6, 4: 8, 5: 20, 6: 12, 7: 42}
 # for m = 4 the normaliser is a dihedral group of order 8; for m = 3 it is all of S_3
 assert observed[3] == 6 == len(S3)

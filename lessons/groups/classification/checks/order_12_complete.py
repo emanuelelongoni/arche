@@ -254,6 +254,11 @@ assert not any(D6.is_normal(h) for h in fours)
 assert D6.conj(r3, a_d6) == a_d6 and D6.conj(s6, a_d6) == D6.inv(a_d6)
 assert D6.conj(pmul(r3, s6), a_d6) == D6.inv(a_d6)
 assert sorted(D6.order(g) for g in D6.elements if g not in D6.closure([r6])) == [2] * 6
+# no three reflections commute in pairs; r^i s . r^(i+3) s = r^3; r^3 commutes with every reflection
+from itertools import combinations
+refl = [pmul(D6.power(r6, i), s6) for i in range(6)]
+assert not any(all(pmul(p, q) == pmul(q, p) for p, q in combinations(t, 2)) for t in combinations(refl, 3))
+assert all(pmul(refl[i], refl[(i + 3) % 6]) == r3 and pmul(r3, refl[i]) == pmul(refl[i], r3) for i in range(6))
 done("grp.classification.pair-a4-and-d6-sylow")
 
 # --- grp.classification.s4-index-two-is-a4 ------------------------------------------
@@ -262,6 +267,7 @@ assert len(S4) == 24
 three_cycles = [g for g in S4.elements if S4.order(g) == 3]
 assert len(three_cycles) == 8
 assert all(S4.mul(S4.mul(c, c), S4.mul(c, c)) == c for c in three_cycles)  # c = (c^2)^2
+assert all(c in A4.elements for c in three_cycles)  # the 3-cycles are even
 order12 = S4.subgroups_of_order(12)
 assert order12 == [frozenset(A4.elements)]
 done("grp.classification.s4-index-two-is-a4")
@@ -283,6 +289,16 @@ for G in FIVE:
 # the hypothesis that sigma has order 2: in Dic_3 an element of order 4 inverts an element of order 6
 c_dic = pmul(x7, pmul(y7, y7))
 assert Dic3.order(c_dic) == 6 and y7 not in Dic3.closure([c_dic]) and Dic3.conj(y7, c_dic) == Dic3.inv(c_dic)
+# the hypothesis that sigma inverts rho: in C_6 x C_2, (1, 0) has order 6, (0, 1) has order 2 and fixes it
+assert C6xC2.order((1, 0)) == 6 and C6xC2.order((0, 1)) == 2 and C6xC2.conj((0, 1), (1, 0)) == (1, 0)
+# the hypothesis that rho has order n = 6: (3, 0) has order 2 and is inverted by (0, 1)
+assert C6xC2.order((3, 0)) == 2 and C6xC2.conj((0, 1), (3, 0)) == C6xC2.inv((3, 0))
+assert C6xC2.is_abelian() and name_of(C6xC2) != "D_6"
+# the order 2n of G: in D_6 the reflection s inverts r^2, of order 3, and |D_6| = 12 != 6
+assert D6.order(pmul(r6, r6)) == 3 and D6.conj(s6, pmul(r6, r6)) == D6.inv(pmul(r6, r6)) and len(D6) != 6
+# the bound n >= 3: in C_4, rho = sigma = b^2 of order 2, sigma in <rho>, and C_4 has an element of order 4
+C4 = Group(list(range(4)), lambda a, b: (a + b) % 4, "C_4")
+assert C4.order(2) == 2 and C4.conj(2, 2) == C4.inv(2) and 2 in C4.closure([2]) and C4.order(1) == 4
 done("grp.classification.dihedral-from-inverting-involution (instances in the five groups)")
 
 # --- grp.classification.order-12-normal-sylow, on the five groups -------------------
@@ -314,6 +330,9 @@ addv = lambda p, q: ((p[0] + q[0]) % 2, (p[1] + q[1]) % 2)
 homs_c4 = [{p: pow(t, p, 3) for p in Z4} for t in (1, 2)]
 homs_v4 = [{p: (pow(tx, p[0], 3) * pow(ty, p[1], 3)) % 3 for p in V4} for tx in (1, 2) for ty in (1, 2)]
 assert len(homs_c4) == 2 and len(homs_v4) == 4
+# grp.classification.eg-order-12-case-tree: every choice of signs on the generators extends to a homomorphism
+assert all(th[add4(p, q)] == (th[p] * th[q]) % 3 for th in homs_c4 for p in Z4 for q in Z4)
+assert all(th[addv(p, q)] == (th[p] * th[q]) % 3 for th in homs_v4 for p in V4 for q in V4)
 names_c4 = [name_of(semidirect(3, Z4, add4, th)) for th in homs_c4]
 names_v4 = [name_of(semidirect(3, V4, addv, th)) for th in homs_v4]
 assert names_c4 == ["C_12", "Dic_3"]
@@ -434,6 +453,14 @@ done("grp.classification.eg-three-kernels-one-group")
 # --- grp.classification.eg-a4-as-v4-by-c3 -------------------------------------------
 assert A4.closure([u_, v_, c123]) == frozenset(A4.elements)
 assert len(V & A4.closure([c123])) == 1
+assert A4.mul(v_, perm([[1, 3, 2]], 4)) == perm([[1, 2, 4]], 4)  # (1 2 4) = (1 4)(2 3)(1 3 2)
+# the table: which of the subgroups of order 3 and of order 4 are normal, in each of the five
+NORMAL = {"C_12": (True, True), "C_6 x C_2": (True, True), "A_4": (False, True),
+          "D_6": (True, False), "Dic_3": (True, False)}
+for G in FIVE:
+    assert (all(G.is_normal(h) for h in G.subgroups_of_order(3)),
+            all(G.is_normal(h) for h in G.subgroups_of_order(4))) == NORMAL[G.name]
+    assert any(G.is_normal(h) for h in G.subgroups_of_order(4)) == NORMAL[G.name][1]
 done("grp.classification.eg-a4-as-v4-by-c3")
 
 # --- grp.classification.eg-upper-triangular-f3 --------------------------------------
@@ -529,6 +556,12 @@ assert inverting == {G.mul(G.power(a, i), w) for i in range(3) for w in (y, G.mu
 assert G.mul(G.mul(a, x), y) in inverting and y in inverting
 assert G.closure([rho]) == frozenset(G.mul(G.power(a, i), G.power(x, j)) for i in range(3) for j in range(2))
 assert name_of(G) == "D_6"
+alpha6 = G.mul(G.mul(a, x), y)
+assert G.mul(alpha6, y) == rho  # alpha beta = rho, with alpha = a x y and beta = y
+S3 = perm_group([perm([[1, 2, 3]], 3), perm([[1, 2]], 3)])
+rho3, sig3 = perm([[1, 2, 3]], 3), perm([[1, 2]], 3)
+assert len(S3) == 6 and S3.power(rho3, 6) == S3.e and S3.power(sig3, 2) == S3.e
+assert S3.conj(sig3, rho3) == S3.inv(rho3)  # the three equations hold in a group of order 6
 done("x.grp.classification.order-12-completeness.06")
 
 G = v4_case(2, 2)  # both invert
@@ -536,7 +569,12 @@ xy = G.mul(x, y)
 assert G.conj(x, a) == G.inv(a) and G.conj(y, a) == G.inv(a) and G.conj(xy, a) == a
 rho = G.mul(a, xy)
 assert G.order(rho) == 6 and y not in G.closure([rho]) and G.conj(y, rho) == G.inv(rho)
+assert G.order(xy) == 2 and G.mul(xy, y) == x and G.mul(x, y) == G.mul(y, x)
 assert name_of(G) == "D_6"
+# the comparison in D_6: a = r^2, x = s, y = r^3 s; both invert a, and x y = r^3 is central
+xd, yd = s6, pmul(r3, s6)
+assert D6.conj(xd, a_d6) == D6.inv(a_d6) and D6.conj(yd, a_d6) == D6.inv(a_d6)
+assert pmul(xd, yd) == r3 and r3 in D6.centre()
 done("x.grp.classification.order-12-completeness.05")
 
 # 08: the flawed step. In Dic_3, y commutes with y^2 and y^2 commutes with x, but y does not commute with x
@@ -610,6 +648,8 @@ done("x.grp.classification.order-12-completeness.11")
 assert [G.name for G in FIVE if 6 not in G.stats() and 12 not in G.stats()] == ["A_4"]
 assert [G.name for G in FIVE if p_type(G) == "C_4"] == ["C_12", "Dic_3"]
 assert Dic3.order(pmul(x7, y2)) == 6 and D6.order(r6) == 6
+assert C12.order(2) == 6 and C6xC2.order((1, 0)) == 6 and Dic3.order(pmul(xx, y2)) == 6
+assert Dic3.conj(y2, x7) == x7 and Dic3.order(y2) == 2
 assert [G.name for G in FIVE if not G.is_abelian() and G.stats().get(2, 0) > 1 and n_sylow(G, 3) == 1] == ["D_6"]
 done("x.grp.classification.order-12-completeness.12")
 
@@ -617,6 +657,10 @@ done("x.grp.classification.order-12-completeness.12")
 assert [len(G.centre()) for G in FIVE] == [12, 12, 1, 2, 2]
 assert D6.centre() == frozenset({D6.e, r3})
 done("x.grp.classification.order-12-completeness.14")
+
+# 13: among the five, those with a normal subgroup of order 4
+assert [G.name for G in FIVE if any(G.is_normal(h) for h in G.subgroups_of_order(4))] == ["C_12", "C_6 x C_2", "A_4"]
+done("x.grp.classification.order-12-completeness.13 (the groups with a normal subgroup of order 4)")
 
 # 15 (explore): orders 20 and 28 by the same scheme
 def classes_of_order_4p(p):

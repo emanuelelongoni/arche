@@ -736,3 +736,13 @@ for p_ in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31):
         assert sorted(mu[1:]) == list(range(1, p_))
         assert (sgn(mu) == 1) == (a in squares_)
 instances(U, "Zolotarev's lemma for the odd primes up to 31")
+
+# the rule with sigma^-1, mentioned in the "Where else" of Exercise 15, is a right action
+def act_inv(p, f):
+    return act(inverse(p), f)
+
+
+for s_ in perms(3):
+    for t_ in perms(3):
+        assert expand(act_inv(s_, act_inv(t_, f)) - act_inv(compose(t_, s_), f)) == 0
+instances("x.grp.permutations.sign.15", "the rule with sigma^-1 satisfies sigma.(tau.f) = (tau sigma).f on S_3")

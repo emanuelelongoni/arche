@@ -36,7 +36,7 @@ assumes:
     reason: The solution of Exercise 21 works with a generator of the cyclic group of non-zero residues modulo a prime.
   - id: grp.zoo.q8
     reason: Exercise 16 asks for the homomorphisms from S_n to the quaternion group; the solution uses that 1 and -1 are its only elements of order at most 2.
-techniques: [tech.track-a-parity-invariant, tech.check-well-definedness, tech.let-the-group-act, tech.induct-on-word-length, tech.conjugate-by-relabelling, tech.check-on-generators, tech.pin-down-a-map-by-generator-images, tech.abelianise, tech.fibres-are-cosets, tech.work-cycle-by-cycle]
+techniques: [tech.track-a-parity-invariant, tech.check-well-definedness, tech.let-the-group-act, tech.induct-on-word-length, tech.conjugate-by-relabelling, tech.pin-down-a-map-by-generator-images, tech.abelianise, tech.fibres-are-cosets, tech.average-over-the-group, tech.count-by-successive-choices, tech.work-cycle-by-cycle]
 connections:
   - from: grp.permutations.sign.proof-count-cycles
     rel: uses
@@ -489,3 +489,584 @@ So after any sequence of face turns the permutation of the corners and the permu
 *Witness.* The identity map $S_3 \to S_3$ is a homomorphism. The identity and $(1\,2\,3)$ have the same sign but different images, so the map is not $\psi \circ \operatorname{sgn}$ for any $\psi$.
 
 *Where the argument fails.* In the proof, $\varphi(\pi\tau\pi^{-1}) = \varphi(\pi)\varphi(\tau)\varphi(\pi)^{-1}$ equals $\varphi(\tau)$ only because the target is abelian. In $S_3$ the images of the three transpositions are three different elements.
+
+## Exercises
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.01 form=compute marking=rule level=1 check=script -->
+**Exercise 1.** Let $\sigma \in S_8$ have row $5\ 2\ 8\ 1\ 4\ 7\ 3\ 6$. Find $\operatorname{sgn}(\sigma)$ in four ways: (a) by counting inversions; (b) from the cycle type; (c) by writing $\sigma$ as a product of transpositions; (d) from $n - c(\sigma)$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** $\operatorname{sgn}(\sigma) = -1$ each time: $13$ inversions; cycle type $4\,3\,1$; five transpositions; $8 - 3 = 5$.
+
+(a) Count, for each position, the later entries smaller than the entry there. Entry $5$ (position $1$): $2, 1, 4, 3$, so $4$. Entry $2$: $1$, so $1$. Entry $8$: $1, 4, 7, 3, 6$, so $5$. Entry $1$: none. Entry $4$: $3$, so $1$. Entry $7$: $3, 6$, so $2$. Entries $3$ and $6$: none. Total $4 + 1 + 5 + 1 + 2 = 13$, odd.
+
+(b) Following points: $1 \mapsto 5 \mapsto 4 \mapsto 1$, $2 \mapsto 2$, $3 \mapsto 8 \mapsto 6 \mapsto 7 \mapsto 3$. So $\sigma = (1\,5\,4)(3\,8\,6\,7)$ with $2$ fixed. Exactly one cycle has even length, so $\sigma$ is odd.
+
+(c) $(1\,5\,4) = (1\,4)(1\,5)$ and $(3\,8\,6\,7) = (3\,7)(3\,6)(3\,8)$, so $\sigma = (1\,4)(1\,5)(3\,7)(3\,6)(3\,8)$, five transpositions.
+
+(d) $c(\sigma) = 3$ (two cycles and the fixed point $2$), so $n - c(\sigma) = 5$.
+
+**Techniques.** None from the registry. Each part reads the sign off one of the formulas of [[grp.permutations.sign-formulas]] or off the definition [[grp.permutations.even-and-odd]].
+
+**Where else.** The four counts $13$, $5$, $5$, $5$ differ, and only their parities must agree; the least numbers of adjacent and of arbitrary transpositions are $13$ and $5$ by [[grp.permutations.adjacent-length-is-inversions]] and [[grp.permutations.minimal-transposition-length]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.02 form=compute marking=rule level=1 check=script -->
+**Exercise 2.** List the cycle types of the even permutations in $S_7$. Then find the number of even permutations in $S_7$ by adding up the number of permutations of each type on your list.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** Eight types: $1^7$, $3\,1^4$, $2^2\,1^3$, $5\,1^2$, $4\,2\,1$, $3^2\,1$, $3\,2^2$, $7$, with $1 + 70 + 105 + 504 + 630 + 280 + 210 + 720 = 2520$ permutations.
+
+A permutation of $S_7$ is even exactly when $7 - c(\sigma)$ is even ([[grp.permutations.sign-formulas]]), that is, when it has an odd number $c$ of cycles, fixed points included: $c = 7, 5, 3$ or $1$. The cycle types with $7$ parts: $1^7$. With $5$ parts: $3\,1^4$ and $2^2\,1^3$. With $3$ parts: $5\,1^2$, $4\,2\,1$, $3^2\,1$, $3\,2^2$. With $1$ part: $7$.
+
+The number of permutations of a type is $7!$ divided by the product, over the cycle lengths $k$ that occur, of $k^{m_k} m_k!$, where $m_k$ is the number of cycles of length $k$ ([[grp.permutations.count-by-cycle-type]]). This gives $5040/5040 = 1$; $5040/(3 \cdot 24) = 70$; $5040/(4 \cdot 2 \cdot 6) = 105$; $5040/(5 \cdot 2) = 504$; $5040/(4 \cdot 2) = 630$; $5040/(9 \cdot 2) = 280$; $5040/(3 \cdot 4 \cdot 2) = 210$; $5040/7 = 720$. The sum is $2520 = 7!/2$.
+
+**Techniques.** None from the registry. The list is read off the formula $(-1)^{n - c}$ and the counts off the formula for the size of a cycle type.
+
+**Where else.** That exactly half of $S_n$ is even for $n \ge 2$ is part of [[grp.permutations.alternating-group]]; Exercise 20 obtains it again by setting $x = 1$ in a polynomial identity. The same tally for $S_5$ and $S_6$ is [[grp.permutations.eg-sign-by-cycle-type]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.03 form=true-false marking=rule level=1 check=script -->
+**Exercise 3.** True or false? Give a proof or a witness for each. Here $\sigma, \pi \in S_n$.
+
+(a) Every permutation of odd order is even.
+(b) Every square $\pi^2$ is even.
+(c) The product of two odd permutations is odd.
+(d) If $\sigma^3$ is odd, then $\sigma$ is odd.
+(e) $\pi\sigma\pi^{-1}$ and $\sigma$ have the same sign.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) True. (b) True. (c) False. (d) True. (e) True.
+
+(a) Let $\sigma$ have odd order $d$. Then $1 = \operatorname{sgn}(e) = \operatorname{sgn}(\sigma^d) = \operatorname{sgn}(\sigma)^d$, and $(-1)^d = -1$ for odd $d$, so $\operatorname{sgn}(\sigma) = 1$. Another way: the order is the least common multiple of the cycle lengths ([[grp.permutations.order-from-cycle-type]]), so every cycle length divides the odd number $d$ and is odd, and every cycle of odd length is even ([[grp.permutations.sign-of-a-cycle]]).
+
+(b) $\operatorname{sgn}(\pi^2) = \operatorname{sgn}(\pi)^2 = 1$, because $\operatorname{sgn}$ is a homomorphism.
+
+(c) $(1\,2)$ and $(2\,3)$ are odd and $(1\,2)(2\,3) = (1\,2\,3)$ is even: reading from the right, $1 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 3$, $3 \mapsto 2 \mapsto 1$. In general $\operatorname{sgn}(\sigma\pi) = (-1)(-1) = 1$ for odd $\sigma, \pi$: the product of two odd permutations is always even.
+
+(d) $\operatorname{sgn}(\sigma^3) = \operatorname{sgn}(\sigma)^3 = \operatorname{sgn}(\sigma)$, since $x^3 = x$ for $x = \pm 1$.
+
+(e) $\operatorname{sgn}(\pi\sigma\pi^{-1}) = \operatorname{sgn}(\pi)\operatorname{sgn}(\sigma)\operatorname{sgn}(\pi)^{-1} = \operatorname{sgn}(\sigma)$, because the values commute.
+
+**Techniques.** None from the registry. Each part applies the homomorphism property of [[grp.permutations.sign]] to a word in $\sigma$ and $\pi$, and (c) adds a witness.
+
+**Where else.** Part (a) with (b) and (e) gives the even elements named in [[grp.permutations.even-and-odd]] and used in [[grp.permutations.an-has-no-subgroup-of-index-two]]; part (a) is false for "even order implies odd", [[grp.permutations.false-even-order-means-odd]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.04 form=prove marking=judged level=1 check=none -->
+**Exercise 4.** Let $\varepsilon : S_n \to \lbrace 1, -1 \rbrace$ be any function with $\varepsilon(\sigma\tau) = \varepsilon(\sigma)\varepsilon(\tau)$ for all $\sigma, \tau \in S_n$; for example the function defined in Proof D by $\sigma \cdot \Delta = \varepsilon(\sigma)\Delta$. Prove that for all $\sigma, \tau \in S_n$:
+
+(a) $\varepsilon(e) = 1$; (b) $\varepsilon(\sigma^{-1}) = \varepsilon(\sigma)$; (c) $\varepsilon(\tau\sigma\tau^{-1}) = \varepsilon(\sigma)$; (d) $\varepsilon(\sigma\tau) = \varepsilon(\tau\sigma)$.
+
+<details>
+<summary>Solution</summary>
+
+Two facts about the group $\lbrace 1, -1 \rbrace$ are used: its elements commute, and each is its own inverse ($1 \cdot 1 = 1$ and $(-1)(-1) = 1$).
+
+(a) $\varepsilon(e) = \varepsilon(e \cdot e) = \varepsilon(e)^2 = 1$, since the square of $\pm 1$ is $1$.
+
+(b) $\varepsilon(\sigma)\varepsilon(\sigma^{-1}) = \varepsilon(\sigma\sigma^{-1}) = \varepsilon(e) = 1$ by (a). So $\varepsilon(\sigma^{-1})$ is the inverse of $\varepsilon(\sigma)$, which is $\varepsilon(\sigma)$ itself.
+
+(c) $\varepsilon(\tau\sigma\tau^{-1}) = \varepsilon(\tau)\varepsilon(\sigma)\varepsilon(\tau^{-1}) = \varepsilon(\tau)\varepsilon(\sigma)\varepsilon(\tau) = \varepsilon(\sigma)\varepsilon(\tau)^2 = \varepsilon(\sigma)$, using (b) and then that the values commute.
+
+(d) $\varepsilon(\sigma\tau) = \varepsilon(\sigma)\varepsilon(\tau) = \varepsilon(\tau)\varepsilon(\sigma) = \varepsilon(\tau\sigma)$. $\blacksquare$
+
+**Techniques.** None from the registry. The solution applies the multiplicative property and uses that $\lbrace 1, -1 \rbrace$ is commutative with every element its own inverse.
+
+**Where else.** Part (c) is the step "a homomorphism to an abelian group is constant on conjugacy classes" in [[grp.permutations.sign-is-unique.proof-transpositions-are-conjugate-and-generate]] and in Proof D, where it moves the value $-1$ from $(1\,2)$ to every transposition.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.05 form=find-flaw marking=rule level=1 check=script -->
+**Exercise 5.** The following argument claims to show that $\varepsilon(\pi) = (-1)^{\mathrm{inv}(\pi)}$ is a homomorphism. Exactly one step is wrong. Which, and why?
+
+1. Let $\sigma, \tau \in S_n$.
+2. Every inversion of $\sigma\tau$ comes either from an inversion of $\sigma$ or from an inversion of $\tau$, so $\mathrm{inv}(\sigma\tau) = \mathrm{inv}(\sigma) + \mathrm{inv}(\tau)$.
+3. Hence $\varepsilon(\sigma\tau) = (-1)^{\mathrm{inv}(\sigma) + \mathrm{inv}(\tau)} = (-1)^{\mathrm{inv}(\sigma)}(-1)^{\mathrm{inv}(\tau)} = \varepsilon(\sigma)\varepsilon(\tau)$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** Step 2. The number of inversions is not additive.
+
+*Witness.* Take $\sigma = \tau = (1\,2)$ in $S_2$. Each has one inversion, but $\sigma\tau = e$ has none: $0 \ne 1 + 1$. An inversion of $\sigma$ can be undone by $\tau$, and then it is counted in $\mathrm{inv}(\sigma) + \mathrm{inv}(\tau)$ but is not an inversion of the product.
+
+*What is true.* $\mathrm{inv}(\sigma\tau) \equiv \mathrm{inv}(\sigma) + \mathrm{inv}(\tau) \pmod 2$, and that is all step 3 needs. But this congruence is the statement that $\varepsilon$ is a homomorphism, so it cannot be assumed; it is proved in Proofs C and D of [[grp.permutations.sign]]. Step 3 is correct as an inference from step 2.
+
+**Techniques.** None from the registry. The flaw is found by testing the claimed equation on the smallest case.
+
+**Where else.** The same error, a count that is additive only modulo $2$, would break [[grp.permutations.sign.proof-count-cycles]] if the number of cycles were claimed to change by $+1$ at every step; [[grp.permutations.transposition-merges-or-splits]] says it changes by $+1$ or $-1$.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.06 form=true-false marking=rule level=1 check=script -->
+**Exercise 6.** True or false? Give a proof or a witness for each.
+
+(a) If $\sigma \in S_n$ is a product of $m$ transpositions and also of $m'$ transpositions, then $m - m'$ is even.
+(b) If $\sigma \in S_n$ is a product of $m$ $3$-cycles and also of $m'$ $3$-cycles, then $m - m'$ is even.
+(c) A product of $m$ cycles of length $4$ is even exactly when $m$ is even.
+(d) A product of $k$ transpositions and any number of $3$-cycles, in any order, is even exactly when $k$ is even.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) True. (b) False. (c) True. (d) True.
+
+(a) This is part 2 of the parity theorem [[grp.permutations.sign]].
+
+(b) In $S_3$, $e = (1\,2\,3)(1\,3\,2)$, a product of two $3$-cycles, and $e = (1\,2\,3)(1\,2\,3)(1\,2\,3)$, a product of three, since $(1\,2\,3)$ has order $3$. Here $m - m' = -1$.
+
+(c) Each $4$-cycle has sign $(-1)^3 = -1$ ([[grp.permutations.sign-of-a-cycle]]), so the product has sign $(-1)^m$, which is $1$ exactly when $m$ is even.
+
+(d) Each transposition has sign $-1$ and each $3$-cycle sign $1$, so the product has sign $(-1)^k$ whatever the order of the factors.
+
+**Techniques.** None from the registry. Each part applies the multiplicativity of the sign, and (b) gives a witness.
+
+**Where else.** Part (b) is [[grp.permutations.false-parity-for-any-generating-set]]: a parity count needs a homomorphism to $\lbrace 1, -1 \rbrace$ sending each generator to $-1$, and none exists for $3$-cycles.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.07 form=compute marking=rule level=2 check=none -->
+**Exercise 7.** Use the action of $S_n$ on polynomials from Proof D, $\sigma \cdot f = f(x_{\sigma(1)}, \dots, x_{\sigma(n)})$, and $\Delta = \prod_{i<j}(x_j - x_i)$.
+
+(a) For $n = 4$, write out the image under $(1\,2)$ of each of the six factors of $\Delta$, and find $(1\,2) \cdot \Delta$.
+(b) For $1 \le a < b \le n$, how many factors of $\Delta$ does $(a\,b)$ send to the negative of a factor of $\Delta$?
+(c) What is $(a\,b) \cdot \Delta$?
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) $(1\,2) \cdot \Delta = -\Delta$, with only the factor $x_2 - x_1$ changing sign. (b) $2(b - a) - 1$. (c) $-\Delta$.
+
+(a) $(1\,2)$ puts $x_2$ for $x_1$ and $x_1$ for $x_2$. The factors go as follows: $x_2 - x_1 \mapsto x_1 - x_2 = -(x_2 - x_1)$; $x_3 - x_1 \mapsto x_3 - x_2$; $x_4 - x_1 \mapsto x_4 - x_2$; $x_3 - x_2 \mapsto x_3 - x_1$; $x_4 - x_2 \mapsto x_4 - x_1$; $x_4 - x_3 \mapsto x_4 - x_3$. The images are the six factors of $\Delta$, one of them negated, so $(1\,2) \cdot \Delta = -\Delta$.
+
+(b) Write $\tau = (a\,b)$. The factor $x_j - x_i$ ($i < j$) goes to $x_{\tau(j)} - x_{\tau(i)}$, which is the negative of a factor of $\Delta$ exactly when $\tau(i) > \tau(j)$. Go through the pairs $i < j$.
+
+- $i = a$, $j = b$: $\tau(a) = b > a = \tau(b)$. One pair.
+- $i = a$, $a < j < b$: $\tau(a) = b > j = \tau(j)$. That is $b - a - 1$ pairs.
+- $a < i < b$, $j = b$: $\tau(i) = i > a = \tau(b)$. Another $b - a - 1$ pairs.
+- $i = a$ and $j > b$: $\tau(a) = b < j$. No.
+- $i < a$ and $j \in \lbrace a, b \rbrace$: $\tau(i) = i < a \le \tau(j)$. No.
+- $i = b$, $j > b$: $\tau(b) = a < j$. No.
+- Neither $i$ nor $j$ in $\lbrace a, b \rbrace$: both are fixed. No.
+
+So exactly $1 + 2(b - a - 1) = 2(b - a) - 1$ factors change sign. These pairs are the inversions of $\tau$, so $\mathrm{inv}((a\,b)) = 2(b - a) - 1$.
+
+(c) The images of the factors are again the factors of $\Delta$, each once, because $\lbrace i, j \rbrace \mapsto \lbrace \tau(i), \tau(j) \rbrace$ is a bijection of the two-element subsets; an odd number of them carry a minus sign. So $(a\,b) \cdot \Delta = -\Delta$.
+
+**Techniques.** None from the registry. The solution counts directly, case by case, where Proof D moves the value from $(1\,2)$ to $(a\,b)$ by conjugation.
+
+**Where else.** The count $2(b - a) - 1$ is also the number of adjacent transpositions in the factorisation of $(a\,b)$ in [[grp.permutations.sign.proof-count-inversions]], as [[grp.permutations.adjacent-length-is-inversions]] says it must be; [[grp.permutations.eg-sign-difference-product-n3]] is part (a) for $n = 3$.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.08 form=compute marking=rule level=2 check=script -->
+**Exercise 8.** Each rule below is a permutation of the integers modulo $m$ for the $m$ given. Is it even or odd?
+
+(a) $x \mapsto x + 1$, with $m = 10$.
+(b) $x \mapsto -x$, with $m = 11$; and with $m = 12$.
+(c) $x \mapsto 3x$, with $m = 7$.
+(d) $x \mapsto 2x + 1$, with $m = 9$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) Odd. (b) Odd, and odd. (c) Odd. (d) Even.
+
+(a) $0 \mapsto 1 \mapsto \cdots \mapsto 9 \mapsto 0$ is one cycle of length $10$, which has sign $(-1)^9 = -1$.
+
+(b) $x \mapsto -x$ fixes $x$ exactly when $2x \equiv 0$, and otherwise swaps $x$ and $-x$. For $m = 11$ only $0$ is fixed and the other ten residues form $5$ transpositions: sign $(-1)^5 = -1$. For $m = 12$ the residues $0$ and $6$ are fixed and the other ten form $5$ transpositions: again $-1$.
+
+(c) $0$ is fixed, and $1 \mapsto 3 \mapsto 2 \mapsto 6 \mapsto 4 \mapsto 5 \mapsto 1$ (the powers of $3$ modulo $7$) is a cycle of length $6$: sign $(-1)^5 = -1$.
+
+(d) $0 \mapsto 1 \mapsto 3 \mapsto 7 \mapsto 6 \mapsto 4 \mapsto 0$ (for instance $2 \cdot 7 + 1 = 15 \equiv 6$ and $2 \cdot 4 + 1 = 9 \equiv 0$), a cycle of length $6$; then $2 \mapsto 5 \mapsto 2$, a transposition; and $8 \mapsto 17 \equiv 8$ is fixed. Sign $(-1)^5 (-1)^1 = 1$.
+
+**Techniques.** [[tech.work-cycle-by-cycle]].
+
+**Where else.** The sign of the cycles of multiplication modulo a prime is Exercise 21; the sign of translation by an element of a finite group is the heart of [[grp.permutations.order-twice-odd]]; the cycles of doubling modulo $7$ are [[grp.permutations.eg-cycles-out-shuffle-of-8]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.09 form=example-hunt marking=rule level=2 check=script -->
+**Exercise 9.** (a) Find the least $n$ such that $S_n$ contains an even permutation of order $6$, with an example. (b) Find an odd permutation of order $6$ in $S_5$. (c) Find two odd permutations whose product is a $3$-cycle. (d) Find the least $n$ such that $S_n$ contains an even permutation of order $4$, with an example.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) $n = 7$, for instance $(1\,2\,3)(4\,5)(6\,7)$. (b) $(1\,2\,3)(4\,5)$. (c) $(1\,2)$ and $(2\,3)$. (d) $n = 6$, for instance $(1\,2\,3\,4)(5\,6)$.
+
+The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]), and it is odd exactly when it has an odd number of cycles of even length ([[grp.permutations.sign-formulas]]).
+
+(a) Order $6$ needs a cycle of even length, and evenness then needs a second one, so an even permutation of order $6$ has at least two cycles of even length; their lengths divide $6$, so they are $2$ or $6$. It also needs a cycle whose length is divisible by $3$. If one of the even cycles has length $6$, that one serves, and $n \ge 6 + 2 = 8$. Otherwise there are at least two $2$-cycles and a $3$-cycle, and $n \ge 7$. The example $(1\,2\,3)(4\,5)(6\,7)$ has order $6$ and two cycles of even length.
+
+(b) $(1\,2\,3)(4\,5)$ has order $\operatorname{lcm}(3, 2) = 6$ and one cycle of even length.
+
+(c) $(1\,2)(2\,3) = (1\,2\,3)$, as in Exercise 3.
+
+(d) Order $4$ needs a cycle of length divisible by $4$, which for $n \le 7$ is a $4$-cycle; evenness needs a second cycle of even length; so $n \ge 6$. The example $(1\,2\,3\,4)(5\,6)$ has order $4$ and two cycles of even length.
+
+**Techniques.** [[tech.work-cycle-by-cycle]].
+
+**Where else.** Part (a) shows that no even permutation of six points has order $6$; the largest order of an element of $S_n$ is [[grp.permutations.landau-function]]. Part (d) is the witness of [[grp.permutations.false-every-even-permutation-is-a-square]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.10 form=compute marking=rule level=2 check=script -->
+**Exercise 10.** Number the positions in a deck of $52$ cards $0, 1, \dots, 51$ from the top. A perfect out-shuffle cuts the deck into the top $26$ and the bottom $26$ cards and interleaves them exactly, the top card staying on top. Is the out-shuffle, as a permutation of the $52$ positions, even or odd?
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** Odd.
+
+*The rule.* The new order, by old positions, is $0, 26, 1, 27, \dots, 25, 51$. So the card in position $i \le 25$ moves to $2i$, and the card in position $26 + j$ (with $0 \le j \le 25$) moves to $2j + 1 = 2(26 + j) - 51$. Both say $i \mapsto 2i$ modulo $51$ for $0 \le i \le 50$, and position $51$ stays put.
+
+*The cycles.* Sort the positions $0, \dots, 50$ by their common factor with $51 = 3 \cdot 17$.
+
+- $0$ is fixed, and so is $51$.
+- $17 \mapsto 34 \mapsto 68 - 51 = 17$: one transposition.
+- The $32$ positions coprime to $51$. The powers of $2$ modulo $51$ are $2, 4, 8, 16, 32, 13, 26, 1$, so $2$ has order $8$ modulo $51$. For $u$ coprime to $51$, $2^k u \equiv u$ exactly when $2^k \equiv 1$ (cancel the invertible $u$), so every cycle has length $8$: four cycles.
+- The $16$ positions $3k$ with $1 \le k \le 50/3$ and $17 \nmid k$. Doubling sends $3k$ to $3 \cdot (2k \bmod 17)$, and $2^4 = 16 \equiv -1$, so $2$ has order $8$ modulo $17$; as before every cycle has length $8$: two cycles.
+
+That accounts for $2 + 2 + 32 + 16 = 52$ positions. The shuffle has six cycles of length $8$, each odd, and one transposition. Its sign is $(-1)^6 \cdot (-1) = -1$. Equivalently, $c = 9$ and $52 - 9 = 43$ is odd.
+
+**Techniques.** [[tech.work-cycle-by-cycle]].
+
+**Where else.** The out-shuffle of $8$ cards is [[grp.permutations.eg-cycles-out-shuffle-of-8]]; the order of $2$ modulo $51$, which is $8$, is also the number of out-shuffles that restore the deck. Splitting a set of residues by its common factor with the modulus, as here, is how the cycles of $x \mapsto ax$ are found in Exercise 21.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.11 form=prove marking=judged level=2 check=none -->
+**Exercise 11.** Let $\omega \in S_n$ be the reversal $i \mapsto n + 1 - i$ and $N = n(n-1)/2$. Prove that for every $\sigma \in S_n$:
+
+(a) $\mathrm{inv}(\sigma^{-1}) = \mathrm{inv}(\sigma)$;
+(b) $\mathrm{inv}(\sigma\omega) = N - \mathrm{inv}(\sigma) = \mathrm{inv}(\omega\sigma)$.
+
+<details>
+<summary>Solution</summary>
+
+(a) Send an inversion $(i, j)$ of $\sigma$, with $i < j$ and $\sigma(i) > \sigma(j)$, to the pair $(p, q) = (\sigma(j), \sigma(i))$. Then $p < q$ and $\sigma^{-1}(p) = j > i = \sigma^{-1}(q)$, so $(p, q)$ is an inversion of $\sigma^{-1}$. The same rule applied to $\sigma^{-1}$ sends $(p, q)$ back to $(\sigma^{-1}(q), \sigma^{-1}(p)) = (i, j)$. So the rule is a bijection from the inversions of $\sigma$ to those of $\sigma^{-1}$, and the counts agree.
+
+(b) *$\sigma\omega$.* Let $i < j$; then $\omega(i) > \omega(j)$. The pair $(i, j)$ is an inversion of $\sigma\omega$ when $\sigma(\omega(i)) > \sigma(\omega(j))$, that is, when the pair of positions $\omega(j) < \omega(i)$ is **not** an inversion of $\sigma$. The rule $\lbrace i, j \rbrace \mapsto \lbrace \omega(i), \omega(j) \rbrace$ is a bijection from the set of $N$ pairs to itself, with inverse given by $\omega^{-1} = \omega$. So the inversions of $\sigma\omega$ correspond to the pairs that are not inversions of $\sigma$, and $\mathrm{inv}(\sigma\omega) = N - \mathrm{inv}(\sigma)$.
+
+*$\omega\sigma$.* $(i, j)$ is an inversion of $\omega\sigma$ when $\omega(\sigma(i)) > \omega(\sigma(j))$, that is, when $\sigma(i) < \sigma(j)$, since $\omega$ reverses order. So the inversions of $\omega\sigma$ are exactly the pairs that are not inversions of $\sigma$, and $\mathrm{inv}(\omega\sigma) = N - \mathrm{inv}(\sigma)$. $\blacksquare$
+
+In terms of rows: the row of $\sigma\omega$ is the row of $\sigma$ read backwards, and the row of $\omega\sigma$ is the row of $\sigma$ with each entry $k$ replaced by $n + 1 - k$.
+
+**Techniques.** None from the registry. Each part matches two sets of pairs by an explicit bijection.
+
+**Where else.** The bijection $\lbrace i, j \rbrace \mapsto \lbrace \sigma(i), \sigma(j) \rbrace$ on pairs is the step in [[grp.permutations.sign.proof-act-on-the-difference-product]] that turns $\sigma \cdot \Delta$ into $\pm\Delta$; with $\sigma = e$, part (b) gives the count for the reversal in [[grp.permutations.eg-sign-reversal]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.12 form=prove marking=judged level=2 check=none -->
+**Exercise 12.** Let $H$ be a subgroup of $S_n$ that contains an odd permutation $t$. Prove that exactly half of the elements of $H$ are even, and that the even elements of $H$ form a subgroup of $H$ of index $2$.
+
+<details>
+<summary>Solution</summary>
+
+Let $E$ be the set of even elements of $H$ and $O$ the set of odd ones. $H$ is finite, as a subset of $S_n$.
+
+*$E$ is a subgroup of $H$.* $e \in E$. If $g, h \in E$ then $\operatorname{sgn}(gh^{-1}) = \operatorname{sgn}(g)\operatorname{sgn}(h)^{-1} = 1$, and $gh^{-1} \in H$, so $gh^{-1} \in E$.
+
+*$|E| = |O|$.* Define $f : E \to O$ by $f(h) = th$. It lands in $O$: $th \in H$ and $\operatorname{sgn}(th) = (-1)(1) = -1$. It is injective, because $th = th'$ gives $h = h'$ on multiplying by $t^{-1}$. It is surjective: for $g \in O$, $t^{-1}g \in H$ and $\operatorname{sgn}(t^{-1}g) = (-1)(-1) = 1$, so $t^{-1}g \in E$ and $f(t^{-1}g) = g$. So $|E| = |O|$, and since $H = E \cup O$ with $E \cap O$ empty, $|E| = |H|/2$.
+
+*Index $2$.* The left cosets of $E$ in $H$ are $E$ itself and $tE = O$, the image of $f$, and these two cover $H$. So $[H : E] = 2$. $\blacksquare$
+
+*A second solution.* The restriction of $\operatorname{sgn}$ to $H$ is a homomorphism $H \to \lbrace 1, -1 \rbrace$; it is onto because $\operatorname{sgn}(t) = -1$. Its kernel is $E$, which is therefore a normal subgroup of $H$ ([[grp.homs.kernel-normal]]), and by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $H/E$ has two elements, so $[H : E] = 2$ and $|E| = |H|/2$.
+
+So for every subgroup $H$ of $S_n$, either all its elements are even or exactly half of them are.
+
+**Techniques.** [[tech.fibres-are-cosets]].
+
+**Where else.** This is [[grp.permutations.subgroup-half-even]], and with $H = S_n$ it gives $|A_n| = n!/2$ in [[grp.permutations.alternating-group]]. The same two fibres of the sign are used in [[grp.permutations.order-twice-odd]] to find a subgroup of index $2$ in a group of order twice an odd number.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.13 form=order-lines marking=rule level=2 check=none -->
+**Exercise 13.** The lines below, put in the right order, prove part 2 of the parity theorem. Two of them do not belong. Give the order, and say why each line left out does not belong.
+
+- A. Hence $(-1)^{n - c(\pi_j)} = -(-1)^{n - c(\pi_{j-1})}$ for each $j \ge 1$.
+- B. So any two factorisations of $\sigma$ into transpositions have lengths of the same parity.
+- C. Let $\sigma = \tau_1 \cdots \tau_m$ with each $\tau_j$ a transposition, and put $\pi_0 = e$ and $\pi_j = \pi_{j-1}\tau_j$ for $1 \le j \le m$, so that $\pi_m = \sigma$.
+- D. Since every transposition is odd, $(-1)^m = \operatorname{sgn}(\sigma)$.
+- E. Taking $j = m$ gives $(-1)^m = (-1)^{n - c(\sigma)}$, a number fixed by $\sigma$ alone.
+- F. Multiplying a permutation on the right by a transposition changes its number of cycles by exactly one, so $c(\pi_j) = c(\pi_{j-1}) \pm 1$ for each $j \ge 1$.
+- G. Since $c(\pi_0) = n$, induction on $j$ gives $(-1)^{n - c(\pi_j)} = (-1)^j$ for $0 \le j \le m$.
+- H. The least number of transpositions with product $\sigma$ is $n - c(\sigma)$, so $m = n - c(\sigma)$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** C, F, A, G, E, B. Lines D and H do not belong.
+
+C introduces $\sigma$, its factorisation and the partial products. F gives the change in the number of cycles at each step ([[grp.permutations.transposition-merges-or-splits]]), and A turns it into a change of sign. G starts the induction from $\pi_0 = e$, which has $n$ cycles, and uses A at each step. E is G at $j = m$. B compares two factorisations through E. No other order works: A needs F, G needs A, E needs G and B needs E, and C must come first because it defines the $\pi_j$.
+
+D assumes what is being proved: until part 2 is known, "odd" and $\operatorname{sgn}$ are not well defined. H is false: by [[grp.permutations.minimal-transposition-length]] the least length is $n - c(\sigma)$, but a factorisation may be longer, so $m \ge n - c(\sigma)$, not $m = n - c(\sigma)$.
+
+**Techniques.** [[tech.track-a-parity-invariant]].
+
+**Where else.** The same order of lines, with the number of inversions in place of $n - c$, gives [[grp.permutations.sign.proof-count-inversions]]; the 15-puzzle in Exercise 18 uses a third quantity, the colour of the cell holding the empty space.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.14 form=fill-step marking=rule level=2 check=none -->
+**Exercise 14.** The following proof has a step missing. Supply it, with its proof.
+
+*Claim.* For every $\pi \in S_n$ and every transposition $(a\,b)$ of $S_n$, $(-1)^{\mathrm{inv}(\pi\,(a\,b))} = -(-1)^{\mathrm{inv}(\pi)}$.
+
+1. For every $\rho \in S_n$ and $1 \le i \le n - 1$, $\mathrm{inv}(\rho\, s_i) = \mathrm{inv}(\rho) \pm 1$, so $(-1)^{\mathrm{inv}(\rho s_i)} = -(-1)^{\mathrm{inv}(\rho)}$.
+2. (missing)
+3. Write $\pi\,(a\,b) = \pi\, t_1 t_2 \cdots t_r$ with the factors of step 2, and apply step 1 to $\rho = \pi$, then to $\rho = \pi t_1$, and so on up to $\rho = \pi t_1 \cdots t_{r-1}$. The sign $(-1)^{\mathrm{inv}}$ changes $r$ times, and $r$ is odd, so it ends as $-(-1)^{\mathrm{inv}(\pi)}$.
+
+<details>
+<summary>Solution</summary>
+
+**The missing step.** Every transposition $(a\,b)$ with $a < b$ is a product $t_1 \cdots t_r$ of an odd number $r$ of adjacent transpositions; specifically,
+
+$$(a\,b) = s_a s_{a+1} \cdots s_{b-2}\; s_{b-1}\; s_{b-2} \cdots s_{a+1} s_a , \qquad r = 2(b - a) - 1 .$$
+
+*Proof, by induction on $b - a$.* If $b - a = 1$ then $(a\,b) = s_a$, one factor. If $b - a \ge 2$, conjugate $(a{+}1\;\,b)$ by $s_a$: by [[grp.permutations.conjugation-relabels]], $s_a\,(a{+}1\;\,b)\,s_a^{-1} = (s_a(a{+}1)\;\,s_a(b)) = (a\,b)$, because $s_a$ sends $a + 1$ to $a$ and fixes $b$, which is at least $a + 2$. Since $s_a^{-1} = s_a$, this says $(a\,b) = s_a\,(a{+}1\;\,b)\,s_a$. By the induction hypothesis $(a{+}1\;\,b)$ is the displayed product with $a + 1$ in place of $a$, which has $2(b - a - 1) - 1$ factors; adding $s_a$ on each side gives the displayed product for $(a\,b)$, with $2(b - a) - 1$ factors. $\blacksquare$
+
+**Techniques.** [[tech.conjugate-by-relabelling]].
+
+**Where else.** Step 2 of [[grp.permutations.sign.proof-count-inversions]] proves the same factorisation by one conjugation instead of an induction; [[grp.permutations.generators-of-sn]] reaches all transpositions from adjacent ones in the same way; Exercise 7 finds that $(a\,b)$ has exactly $2(b - a) - 1$ inversions, so this factorisation is as short as possible.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.15 form=find-flaw marking=rule level=3 check=script -->
+**Exercise 15.** For $\sigma \in S_n$ and a polynomial $f$ in $x_1, \dots, x_n$, let $\sigma \cdot f = f(x_{\sigma(1)}, \dots, x_{\sigma(n)})$, the rule of Proof D. The following argument claims that $\sigma \cdot (\tau \cdot f) = (\tau\sigma) \cdot f$, with the factors in the opposite order to Proof D. Exactly one step is wrong. Find it, and decide which of $(\sigma\tau) \cdot f$ and $(\tau\sigma) \cdot f$ equals $\sigma \cdot (\tau \cdot f)$ when $f = x_1 + 2x_2 + 3x_3$, $\sigma = (1\,2)$ and $\tau = (2\,3)$.
+
+1. Put $g = \tau \cdot f = f(x_{\tau(1)}, \dots, x_{\tau(n)})$. In the $i$-th argument place of $f$ stands the variable $x_{\tau(i)}$.
+2. By definition, $\sigma \cdot g$ is obtained from $g$ by putting $x_{\sigma(k)}$ in place of $x_k$, for every $k$ at once.
+3. So the variable in the $i$-th argument place, $x_{\tau(i)}$, is replaced by $x_{\tau(\sigma(i))}$.
+4. Hence $\sigma \cdot g = f(x_{\tau(\sigma(1))}, \dots, x_{\tau(\sigma(n))}) = (\tau\sigma) \cdot f$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** Step 3. The variable in the $i$-th place is $x_k$ with $k = \tau(i)$, and step 2 replaces it by $x_{\sigma(k)} = x_{\sigma(\tau(i))}$. Step 3 applied $\sigma$ to the place $i$ instead of to the index $k$ of the variable. Corrected, step 4 reads $\sigma \cdot g = f(x_{\sigma(\tau(1))}, \dots, x_{\sigma(\tau(n))}) = (\sigma\tau) \cdot f$, as in Proof D. In the example, $\sigma \cdot (\tau \cdot f) = (\sigma\tau) \cdot f \ne (\tau\sigma) \cdot f$.
+
+*The example.* $\tau = (2\,3)$ puts $x_3$ for $x_2$ and $x_2$ for $x_3$: $\tau \cdot f = x_1 + 2x_3 + 3x_2$. Then $\sigma = (1\,2)$ puts $x_2$ for $x_1$ and $x_1$ for $x_2$: $\sigma \cdot (\tau \cdot f) = x_2 + 2x_3 + 3x_1$. Reading from the right, $\sigma\tau = (1\,2)(2\,3)$ sends $1 \mapsto 2$, $2 \mapsto 3$, $3 \mapsto 1$, so $\sigma\tau = (1\,2\,3)$ and $(\sigma\tau) \cdot f = f(x_2, x_3, x_1) = x_2 + 2x_3 + 3x_1$, which agrees. And $\tau\sigma = (2\,3)(1\,2) = (1\,3\,2)$ sends $1 \mapsto 3$, $2 \mapsto 1$, $3 \mapsto 2$, so $(\tau\sigma) \cdot f = f(x_3, x_1, x_2) = x_3 + 2x_1 + 3x_2$, which does not.
+
+*Why the test needs such an $f$.* With $f = \Delta$ the error is invisible: $(\sigma\tau) \cdot \Delta$ and $(\tau\sigma) \cdot \Delta$ are both $\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)\Delta$, because the values of the sign commute. A polynomial whose coefficients tell the variables apart is needed to see which order is right.
+
+**Techniques.** None from the registry. The wrong step is found by tracking one variable through two substitutions, and confirmed on an instance.
+
+**Where else.** The same care decides whether a rule is a left or a right action in [[grp.actions.action]]; the rule $(\sigma \cdot f)(x_1, \dots, x_n) = f(x_{\sigma^{-1}(1)}, \dots, x_{\sigma^{-1}(n)})$, by contrast, satisfies $\sigma \cdot (\tau \cdot f) = (\tau\sigma) \cdot f$ and is a right action.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.16 form=compute marking=rule level=3 check=none -->
+**Exercise 16.** Let $n \ge 2$. How many homomorphisms are there from $S_n$ to each of the following groups?
+
+(a) $C_{12}$. (b) $C_2 \times C_2$. (c) The quaternion group $Q_8$. (d) $C_m$, for each $m \ge 1$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) $2$. (b) $4$. (c) $2$. (d) $2$ if $m$ is even, $1$ if $m$ is odd.
+
+(a), (b), (d). These groups are abelian, so by [[grp.permutations.sign-is-unique]] the homomorphisms from $S_n$ correspond to the elements $a$ with $a^2$ equal to the identity. Write the groups additively. In $C_{12}$ these are $0$ and $6$. In $C_2 \times C_2$ every element satisfies $a + a = 0$, so all four. In $C_m$ the solutions of $2a \equiv 0 \pmod m$ are $0$, and $m/2$ when $m$ is even.
+
+(c) $Q_8$ is not abelian, so the uniqueness theorem does not apply directly. Let $\varphi : S_n \to Q_8$ be a homomorphism. For a transposition $\tau$, $\varphi(\tau)^2 = \varphi(\tau^2) = 1$, and the only elements of $Q_8$ with square $1$ are $1$ and $-1$. Both commute with every element of $Q_8$. Every transposition is $\pi\,(1\,2)\,\pi^{-1}$ for some $\pi$ ([[grp.permutations.conjugacy-is-cycle-type]]), so $\varphi(\tau) = \varphi(\pi)\varphi((1\,2))\varphi(\pi)^{-1} = \varphi((1\,2))$, the last step because $\varphi((1\,2))$ is $\pm 1$ and commutes with $\varphi(\pi)$. So $\varphi$ takes one value $z \in \lbrace 1, -1 \rbrace$ on all transpositions, and since they generate $S_n$ ([[grp.permutations.generators-of-sn]]), $\varphi$ is determined by $z$. Both values occur: $z = 1$ gives the trivial homomorphism, and $z = -1$ gives $\sigma \mapsto \operatorname{sgn}(\sigma)$, read as an element of the subgroup $\lbrace 1, -1 \rbrace$ of $Q_8$. So there are exactly $2$.
+
+**Techniques.** [[tech.pin-down-a-map-by-generator-images]].
+
+**Where else.** The same count, done for every abelian target, is the proof of [[grp.permutations.sign-is-unique]]; the homomorphisms out of $S_3$ to every small group are listed in [[grp.homs.eg-homomorphisms-out-of-s3]]; Exercise 17 uses the count with target $\lbrace 1, -1 \rbrace$.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.17 form=explore marking=judged level=3 check=none -->
+**Exercise 17.** Let $n \ge 2$. The group $S_n$ permutes the $n(n-1)/2$ two-element subsets of $\lbrace 1, \dots, n \rbrace$ by $\sigma \cdot \lbrace a, b \rbrace = \lbrace \sigma(a), \sigma(b) \rbrace$; write $\sigma^{(2)}$ for the permutation of the two-element subsets that $\sigma$ induces.
+
+(a) Find the cycle type of $(1\,2)^{(2)}$.
+(b) For which $n$ is $\sigma^{(2)}$ even for every $\sigma \in S_n$?
+(c) Express $\operatorname{sgn}(\sigma^{(2)})$ in terms of $\operatorname{sgn}(\sigma)$ and $n$.
+(d) What happens for subsets of size $k$?
+
+<details>
+<summary>Solution</summary>
+
+(a) $(1\,2)$ fixes the subset $\lbrace 1, 2 \rbrace$ and every subset containing neither $1$ nor $2$. It swaps $\lbrace 1, x \rbrace$ with $\lbrace 2, x \rbrace$ for each of the $n - 2$ points $x \ge 3$. So $(1\,2)^{(2)}$ is a product of $n - 2$ disjoint transpositions, with $1 + (n-2)(n-3)/2$ fixed subsets, and its sign is $(-1)^{n-2} = (-1)^n$.
+
+(b) and (c). The rule is an action, $(\sigma\tau) \cdot A = \sigma \cdot (\tau \cdot A)$, so $\sigma \mapsto \sigma^{(2)}$ is a homomorphism from $S_n$ to the group of permutations of the two-element subsets, and composing with the sign of that group gives a homomorphism $\chi : S_n \to \lbrace 1, -1 \rbrace$, $\chi(\sigma) = \operatorname{sgn}(\sigma^{(2)})$. By [[grp.permutations.sign-is-unique]], $\chi$ is trivial or equal to $\operatorname{sgn}$, according to its value on $(1\,2)$, which is $(-1)^n$ by (a). So
+
+$$\operatorname{sgn}(\sigma^{(2)}) = \operatorname{sgn}(\sigma)^{n} ,$$
+
+and $\sigma^{(2)}$ is even for every $\sigma$ exactly when $n$ is even. For $n = 3$ the three two-element subsets are the complements of the three points, and indeed $\sigma^{(2)}$ has the same sign as $\sigma$.
+
+(d) For $1 \le k \le n - 1$, $(1\,2)$ swaps the $k$-subsets containing exactly one of $1, 2$ in pairs, $\lbrace 1 \rbrace \cup B \leftrightarrow \lbrace 2 \rbrace \cup B$ with $B$ a $(k-1)$-subset of $\lbrace 3, \dots, n \rbrace$, and fixes the others. That is $\binom{n-2}{k-1}$ transpositions, so the same argument gives $\operatorname{sgn}(\sigma^{(k)}) = \operatorname{sgn}(\sigma)^{\binom{n-2}{k-1}}$. For example, $S_6$ acts on the twenty $3$-subsets by permutations of sign $\operatorname{sgn}(\sigma)^{6}$, all even.
+
+*What else a reader might find.* The pattern of which $\binom{n-2}{k-1}$ are odd follows Lucas's theorem on binomial coefficients modulo $2$; and the sign of the induced permutation of ordered pairs can be found the same way.
+
+**Techniques.** [[tech.pin-down-a-map-by-generator-images]].
+
+**Where else.** [[grp.permutations.sign-is-unique]], from which the step is taken; Exercise 21, where the sign of a whole family of permutations is fixed by its value on one generator; [[grp.permutations.order-twice-odd]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.18 form=prove marking=judged level=3 check=none -->
+**Exercise 18.** A $4 \times 4$ tray holds fifteen square tiles numbered $1$ to $15$ and one empty cell. A move slides a tile that shares a side with the empty cell into the empty cell. Number the cells $1$ to $16$ row by row from the top left, and start with tile $i$ in cell $i$ for $i \le 15$ and the empty cell at $16$. Prove that no sequence of moves ends with tiles $14$ and $15$ exchanged and every other tile, and the empty cell, where it started.
+
+<details>
+<summary>Solution</summary>
+
+Treat the empty cell as a tile labelled $16$. A position is then a permutation $\alpha$ of $\lbrace 1, \dots, 16 \rbrace$: $\alpha(c)$ is the label in cell $c$. The starting position is $e$.
+
+*A move is a transposition.* A move exchanges the contents of the empty cell $b$ and a neighbouring cell $d$. The new position $\alpha'$ has $\alpha'(b) = \alpha(d)$, $\alpha'(d) = \alpha(b) = 16$, and $\alpha'(c) = \alpha(c)$ otherwise; that is, $\alpha' = \alpha\,(b\,d)$. So after $m$ moves the position is $\tau_1 \tau_2 \cdots \tau_m$, a product of $m$ transpositions.
+
+*The number of moves is even.* Colour the cell in row $r$ and column $s$ black if $r + s$ is even and white if it is odd. Cells sharing a side differ by one in exactly one of $r$, $s$, so they have different colours. Each move takes the empty cell to a neighbouring cell, so it changes the colour of the cell holding $16$. A sequence that starts and ends with the empty cell in cell $16$ therefore has an even number of moves.
+
+*The target is odd.* The target position has $14$ in cell $15$, $15$ in cell $14$ and everything else in place: it is the transposition $(14\;\,15)$, which is odd.
+
+So the target would be a product of an even number of transpositions and also a single transposition, which the parity theorem [[grp.permutations.sign]] forbids. No sequence of moves reaches it. $\blacksquare$
+
+*Packaging.* Contradiction, resting on two quantities that each move flips: the sign of the position, and the colour of the cell holding the empty space.
+
+**Techniques.** [[tech.track-a-parity-invariant]].
+
+**Where else.** The face turns of the cube in [[grp.permutations.eg-sign-quarter-turn]]; [[grp.permutations.sign.proof-count-cycles]], where the flipping quantity is $n - c$. The converse, that every even position with the empty cell at $16$ can be reached, is true but needs more: the moves that return the empty cell generate the even permutations of the fifteen tiles.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.19 form=explore marking=judged level=3 check=none -->
+**Exercise 19.** Use the action of Proof D on polynomials with rational coefficients, and call a polynomial *symmetric* if every permutation fixes it.
+
+(a) Show that $\Delta^2$ is symmetric and that $\sigma \cdot \Delta = \Delta$ exactly when $\sigma$ is even.
+(b) For $n = 3$, find a polynomial fixed by every even permutation that is neither symmetric nor a rational multiple of $\Delta$.
+(c) Describe all polynomials fixed by every even permutation, for any $n$; state a conjecture and prove it.
+
+<details>
+<summary>Solution</summary>
+
+(a) $\sigma \cdot \Delta = \operatorname{sgn}(\sigma)\Delta$ (Proof D), and the action preserves products, so $\sigma \cdot \Delta^2 = \operatorname{sgn}(\sigma)^2\Delta^2 = \Delta^2$. And $\sigma \cdot \Delta = \Delta$ exactly when $\operatorname{sgn}(\sigma) = 1$, because $\Delta \ne 0$ and $\Delta \ne -\Delta$.
+
+(b) $g = x_1^2 x_2 + x_2^2 x_3 + x_3^2 x_1$. The even permutations of $S_3$ are $e$, $(1\,2\,3)$ and $(1\,3\,2) = (1\,2\,3)^2$, and $(1\,2\,3)$ puts $x_2, x_3, x_1$ for $x_1, x_2, x_3$, which sends $g$ to $x_2^2 x_3 + x_3^2 x_1 + x_1^2 x_2 = g$; so all three fix $g$. But $(1\,2) \cdot g = x_2^2 x_1 + x_1^2 x_3 + x_3^2 x_2 \ne g$, and $g$ is not a multiple of $\Delta$, since $(1\,2)$ sends $\Delta$ to $-\Delta$ and $g$ to a polynomial other than $-g$. In fact $g = \tfrac12\big(e_1 e_2 - 3e_3 - \Delta\big)$, where $e_1 = x_1 + x_2 + x_3$, $e_2 = x_1x_2 + x_1x_3 + x_2x_3$ and $e_3 = x_1x_2x_3$ are symmetric.
+
+(c) *Conjecture.* A polynomial $f$ is fixed by every even permutation exactly when $f = S + \Delta T$ with $S$ and $T$ symmetric.
+
+*Proof.* If $f = S + \Delta T$, then $\sigma \cdot f = S + \operatorname{sgn}(\sigma)\Delta T$, which is $f$ for even $\sigma$. Conversely, let $f$ be fixed by every even permutation. For $n = 1$ every polynomial is symmetric and $\Delta = 1$; let $n \ge 2$ and $t = (1\,2)$. Put
+
+$$S = \tfrac12 (f + t \cdot f), \qquad R = \tfrac12 (f - t \cdot f), \qquad f = S + R .$$
+
+For even $\sigma$: $\sigma \cdot f = f$, and $\sigma \cdot (t \cdot f) = (\sigma t) \cdot f = t \cdot \big((t\sigma t) \cdot f\big) = t \cdot f$, since $t\sigma t$ is even and $t^{-1} = t$. For odd $\sigma$: $\sigma t$ and $t\sigma$ are even, so $\sigma \cdot f = t \cdot ((t\sigma) \cdot f) = t \cdot f$ and $\sigma \cdot (t \cdot f) = (\sigma t) \cdot f = f$. Hence $\sigma \cdot S = S$ for every $\sigma$, and $\sigma \cdot R = \operatorname{sgn}(\sigma) R$.
+
+Now fix $i < j$. Let $\bar R$ be the polynomial obtained from $R$ by putting $x_i$ for $x_j$. The transposition $(i\,j)$ sends $R$ to $-R$; putting $x_i$ for $x_j$ in $(i\,j) \cdot R$, both of the places that $(i\,j)$ exchanged now hold $x_i$, so the result is $\bar R$; doing the same to $-R$ gives $-\bar R$. So $\bar R = -\bar R$ and $\bar R = 0$. Regard $R$ as a polynomial in $x_j$ with coefficients polynomials in the other variables: it vanishes at $x_j = x_i$, so it is divisible by $x_j - x_i$, which is monic of degree one in $x_j$. The $n(n-1)/2$ polynomials $x_j - x_i$ are irreducible, and no two are rational multiples of each other; polynomials over $\mathbb{Q}$ have unique factorisation, so their product $\Delta$ divides $R$: $R = \Delta T$. Finally, for every $\sigma$, $\operatorname{sgn}(\sigma)\Delta T = \sigma \cdot R = (\sigma \cdot \Delta)(\sigma \cdot T) = \operatorname{sgn}(\sigma)\Delta\,(\sigma \cdot T)$, and cancelling $\operatorname{sgn}(\sigma)\Delta \ne 0$ gives $\sigma \cdot T = T$. So $T$ is symmetric and $f = S + \Delta T$. $\blacksquare$
+
+*What else a reader might find.* The decomposition is unique: if $S + \Delta T = 0$ with $S, T$ symmetric, applying $t$ gives $S - \Delta T = 0$, so $S = 0$ and $T = 0$. $\Delta^2$, being symmetric, is a polynomial in $e_1, e_2, e_3$; for $n = 3$ it is $e_1^2 e_2^2 - 4e_2^3 - 4e_1^3 e_3 + 18e_1e_2e_3 - 27e_3^2$, the discriminant of a cubic. The halving needs $2$ to be invertible: over a field in which $1 + 1 = 0$, $\Delta = -\Delta$ and part (a) fails.
+
+**Techniques.** [[tech.average-over-the-group]].
+
+**Where else.** The averaging $S = \tfrac12(f + t \cdot f)$ over the two cosets of the even permutations is the same move as the averaging that produces an invariant inner product or a projection in representation theory; [[grp.permutations.sign.proof-act-on-the-difference-product]] is the action used.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.20 form=prove marking=judged level=4 check=none -->
+**Exercise 20.** Prove that for every $n \ge 1$, as polynomials in $x$,
+
+$$\sum_{\sigma \in S_n} \operatorname{sgn}(\sigma)\, x^{c(\sigma)} = x(x - 1)(x - 2) \cdots (x - n + 1) .$$
+
+Deduce that for $n \ge 2$ exactly half of the permutations in $S_n$ are even.
+
+<details>
+<summary>Solution</summary>
+
+*Step 1: the count without signs.* We show $\sum_{\sigma \in S_n} y^{c(\sigma)} = y(y + 1) \cdots (y + n - 1)$ by induction on $n$. For $n = 1$ both sides are $y$. Let $n \ge 2$. For $\sigma \in S_n$ define $\sigma' \in S_{n-1}$ by cutting $n$ out of its cycle: $\sigma'(i) = \sigma(i)$ if $\sigma(i) \ne n$, and $\sigma'(i) = \sigma(n)$ if $\sigma(i) = n$, for $1 \le i \le n - 1$. (If $\sigma(n) = n$ the second case does not occur. If $\sigma(n) \ne n$, the values of $\sigma'$ are the values of $\sigma$ other than $n$, each once, so $\sigma'$ is a permutation of $\lbrace 1, \dots, n-1 \rbrace$.) If $\sigma$ fixes $n$, then $c(\sigma) = c(\sigma') + 1$. Otherwise the cycle $(\cdots\ p\ \,n\ \,\sigma(n)\ \cdots)$ of $\sigma$ through $n$, of length at least $2$, becomes $(\cdots\ p\ \,\sigma(n)\ \cdots)$ and no cycle disappears, so $c(\sigma) = c(\sigma')$.
+
+Conversely, a given $\rho \in S_{n-1}$ is $\sigma'$ for exactly $n$ permutations $\sigma$: the one that agrees with $\rho$ and fixes $n$, and for each $p \in \lbrace 1, \dots, n - 1 \rbrace$ the one that inserts $n$ after $p$ ($\sigma(p) = n$, $\sigma(n) = \rho(p)$, and $\sigma(i) = \rho(i)$ otherwise). These are different, and every $\sigma$ with $\sigma' = \rho$ is one of them, with $p = \sigma^{-1}(n)$ when $\sigma(n) \ne n$. So
+
+$$\sum_{\sigma \in S_n} y^{c(\sigma)} = \sum_{\rho \in S_{n-1}} \big(y \cdot y^{c(\rho)} + (n - 1)\, y^{c(\rho)}\big) = (y + n - 1) \sum_{\rho \in S_{n-1}} y^{c(\rho)} ,$$
+
+and the induction hypothesis gives the claim.
+
+*Step 2: the signs.* By [[grp.permutations.sign-formulas]], $\operatorname{sgn}(\sigma) = (-1)^{n - c(\sigma)} = (-1)^n (-1)^{c(\sigma)}$. So, putting $y = -x$ in Step 1,
+
+$$\sum_{\sigma} \operatorname{sgn}(\sigma)\, x^{c(\sigma)} = (-1)^n \sum_{\sigma} (-x)^{c(\sigma)} = (-1)^n (-x)(-x + 1) \cdots (-x + n - 1) = x(x - 1) \cdots (x - n + 1) ,$$
+
+taking one factor $-1$ out of each of the $n$ factors.
+
+*The deduction.* At $x = 1$ the left side is the number of even permutations minus the number of odd ones, and for $n \ge 2$ the right side has the factor $x - 1 = 0$. So the two numbers are equal. $\blacksquare$
+
+*Packaging.* Induction on $n$, through a map $S_n \to S_{n-1}$ all of whose fibres have $n$ elements; then a substitution.
+
+**Techniques.** [[tech.count-by-successive-choices]].
+
+**Where else.** Choosing a permutation one point at a time, with a known number of options at each step, is also how $|S_n| = n!$ is counted in [[grp.permutations.order-of-sn]]; Exercise 12 gives the half-even statement for every subgroup containing an odd permutation; the coefficients of $y(y+1)\cdots(y+n-1)$ count permutations by their number of cycles.
+
+</details>
+
+<!-- unit: kind=exercise id=x.grp.permutations.sign.21 form=prove marking=judged level=4 check=none -->
+**Exercise 21.** Let $p$ be an odd prime and $a$ an integer not divisible by $p$. Let $\mu_a$ be the permutation $r \mapsto ar$ of the $p - 1$ non-zero residues modulo $p$. Prove that $\mu_a$ is even if and only if $a$ is congruent to a square modulo $p$. You may use that the non-zero residues modulo $p$ form a cyclic group under multiplication.
+
+<details>
+<summary>Solution</summary>
+
+Let $U$ be the group of non-zero residues modulo $p$ under multiplication, cyclic of order $p - 1$ with generator $g$ ([[grp.foundations.cyclic-group]]). Since $p$ is odd, $p - 1$ is even.
+
+*A homomorphism.* $\mu_a$ is a permutation of $U$, with inverse $\mu_{a^{-1}}$, and $\mu_a(\mu_b(r)) = abr = \mu_{ab}(r)$, so $a \mapsto \mu_a$ is a homomorphism from $U$ to the group of permutations of $U$. Composing with the sign gives a homomorphism $\chi : U \to \lbrace 1, -1 \rbrace$, $\chi(a) = \operatorname{sgn}(\mu_a)$.
+
+*Its value on $g$.* The cycle of $\mu_g$ through $r$ is $r, gr, g^2 r, \dots$, and $g^k r = r$ exactly when $g^k = 1$, that is, when $p - 1$ divides $k$. So every cycle of $\mu_g$ has length $p - 1$: $\mu_g$ is a single cycle through all of $U$, of even length, hence odd ([[grp.permutations.sign-of-a-cycle]]). So $\chi(g) = -1$ and $\chi(g^k) = (-1)^k$.
+
+*The squares.* Every $a \in U$ is $g^k$ for some $k$, determined modulo the even number $p - 1$, so the parity of $k$ is determined by $a$. If $k$ is even, $a = (g^{k/2})^2$ is a square and $\chi(a) = 1$. If $a = b^2$ with $b = g^j$, then $a = g^{2j}$, so $k \equiv 2j \pmod{p-1}$ is even and $\chi(a) = 1$. So $\chi(a) = 1$, that is $\mu_a$ is even, exactly when $k$ is even, exactly when $a$ is a square. $\blacksquare$
+
+*Packaging.* Direct: a homomorphism out of a cyclic group is fixed by its value on a generator.
+
+**Techniques.** [[tech.abelianise]], [[tech.pin-down-a-map-by-generator-images]].
+
+**Where else.** The same computation for left multiplication on any finite group is [[grp.permutations.order-twice-odd]]; Exercise 8(c) is the case $p = 7$, $a = 3$, where $3$ is not a square modulo $7$ (the squares are $1, 2, 4$); Exercise 17 fixes the sign of an induced permutation by its value on one generator in the same way.
+
+</details>
+
+## Techniques in this lesson
+
+**[[tech.track-a-parity-invariant]]: attach a two-valued quantity that every generator flips.** Used in Proof B (the parity of $n - c$), Proof C (the parity of $\mathrm{inv}$), Exercise 13 (Proof B put in order) and Exercise 18 (the sign of a position of the 15-puzzle, alongside the colour of the empty cell); the quarter-turn example uses it with two quantities at once. Where else: [[grp.permutations.minimal-transposition-length]] and [[grp.permutations.adjacent-length-is-inversions]], where the quantity is kept whole instead of modulo $2$; the parity of word length in a group with a presentation whose relators all have even length ([[grp.free.symmetric-group-presentation]]).
+
+**[[tech.check-well-definedness]]: two representatives, one value.** The sign is defined from a factorisation, and a permutation has many. The lemma [[grp.permutations.parity-reduces-to-the-identity]] reduces well-definedness to the single factorisation question about $e$, and the definition [[grp.permutations.even-and-odd]] is stated only after it. Exercise 13 tests the point: line D uses the sign before it is well defined. Where else: maps on cosets in [[grp.homs.first-isomorphism]]; [[grp.permutations.false-parity-for-any-generating-set]], where the analogous definition is not well defined.
+
+**[[tech.induct-on-word-length]]: induct on the number of factors, handling cancellation.** Used in Proof A, where a cancellation of two neighbouring factors hands the problem to a shorter word. Where else: [[grp.free.symmetric-group-presentation]]; normal forms in free groups.
+
+**[[tech.let-the-group-act]]: find a set with exactly the right orbit.** Used in Proof D: $S_n$ acts on polynomials, and the orbit of $\Delta$ is $\lbrace \Delta, -\Delta \rbrace$, which turns the action into a homomorphism to $\lbrace 1, -1 \rbrace$. It is not counted in Exercises 7, 15, 17 and 19, where the action is given in the statement. Where else: [[grp.permutations.cayley]]; [[grp.actions.orbit-stabiliser]].
+
+**[[tech.conjugate-by-relabelling]]: conjugate a cycle by applying the conjugator to its entries.** Used in Proof C (Step 2, $(a\,b) = w\,s_{b-1}\,w^{-1}$), Proof D (moving the value from $(1\,2)$ to $(a\,b)$) and Exercise 14 ($(a\,b) = s_a\,(a{+}1\;\,b)\,s_a$). Where else: [[grp.permutations.conjugation-relabels]]; [[grp.permutations.generators-of-sn]].
+
+**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the images of generators.** Used in the proof of [[grp.permutations.sign-is-unique]] and in Exercises 16, 17 and 21. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.homs.eg-homomorphisms-out-of-s3]].
+
+**[[tech.abelianise]]: push the question into an abelian quotient.** Used in Exercise 21, where a question about squares modulo $p$ becomes one about the homomorphism $a \mapsto \operatorname{sgn}(\mu_a)$. The uniqueness theorem is the statement that the sign is the largest abelian quotient of $S_n$. Where else: [[grp.permutations.commutators-in-sn]]; [[grp.solvable.derived-subgroup]].
+
+**[[tech.fibres-are-cosets]]: the elements with a given image form a coset.** Used in Exercise 12: the odd elements of $H$ are the coset $tE$ of the even ones. Where else: [[grp.permutations.subgroup-half-even]]; [[grp.homs.first-isomorphism]].
+
+**[[tech.average-over-the-group]]: average to make an invariant.** Used in Exercise 19: $\tfrac12(f + t \cdot f)$ is fixed by every permutation when $f$ is fixed by the even ones. Where else: invariant inner products for representations of finite groups.
+
+**[[tech.count-by-successive-choices]]: build the object piece by piece and multiply the options.** Used in Exercise 20, where inserting $n$ into a permutation of $n - 1$ points has $n$ options, one of which adds a cycle. Where else: [[grp.permutations.order-of-sn]]; [[grp.permutations.count-by-cycle-type]].
+
+**[[tech.work-cycle-by-cycle]]: answer the question on each cycle and assemble** (proposed by this cluster). Used in the proof of [[grp.permutations.sign-formulas]] and in Exercises 8, 9 and 10. Where else: [[grp.permutations.order-from-cycle-type]]; [[grp.permutations.squares-in-sn]].
+
+Exercises 1 to 7, 11 and 15 use none of these techniques; each says so in its solution, with what it uses in their place.
+
+## Connections
+
+- **What the parity theorem uses.** Proof A uses only the rule for multiplying permutations and that disjoint transpositions commute. Proof B uses [[grp.permutations.transposition-merges-or-splits]], and is the proof of [[grp.permutations.minimal-transposition-length]] read modulo $2$. Proof C uses the lemma inside the proof of [[grp.permutations.adjacent-length-is-inversions]] and the conjugation formula [[grp.permutations.conjugation-relabels]]. Proof D uses an action on polynomials and the same conjugation formula. All four reach the other forms of the theorem through [[grp.permutations.parity-reduces-to-the-identity]], which needs [[grp.permutations.cycle-as-transpositions]].
+- **What uses it.** The alternating group is the kernel of the sign ([[grp.permutations.alternating-group]]), and the next lesson's theorems on it start here: a subgroup is either even or half even ([[grp.permutations.subgroup-half-even]]; Exercise 12), $A_n$ is the only subgroup of index $2$ ([[grp.permutations.unique-subgroup-of-index-two]], through [[grp.permutations.sign-is-unique]]), and commutators are even ([[grp.permutations.commutators-in-sn]]). In [[grp.permutations.order-twice-odd]] the sign of the regular representation finds a subgroup of index $2$.
+- **What it is the same idea as.** The uniqueness theorem says that the largest abelian quotient of $S_n$, for $n \ge 2$, has order $2$; that is the abelianisation of $S_n$ ([[grp.solvable.derived-subgroup]]). The determinant of a permutation matrix is the sign ([[grp.permutations.eg-sign-permutation-matrices]]), and Proof D is the same idea as the determinant's change of sign under an exchange of columns.
+- **What it is easily confused with.** Parity of the permutation against parity of its order ([[grp.permutations.false-even-order-means-odd]]); the length of a cycle against its parity ([[grp.permutations.false-even-length-cycle-is-even]]); $(-1)^{c}$ against $(-1)^{n-c}$ ([[grp.permutations.false-sign-is-parity-of-cycle-count]]); even against square ([[grp.permutations.false-every-even-permutation-is-a-square]]); transpositions against other generators ([[grp.permutations.false-parity-for-any-generating-set]]); abelian targets against all targets ([[grp.permutations.false-every-hom-from-sn-factors-through-the-sign]]).
+- **A hypothesis with no witness given.** The parity theorem is stated for $S_n$ with $n$ finite. Proof A applies unchanged to permutations of an infinite set that move finitely many points. For permutations of an infinite set that move infinitely many points, no factorisation into finitely many transpositions exists, so the theorem says nothing; this lesson gives no witness to anything further.
+
+## Check record
+
+**Attack.** This lesson has not been attacked: no second agent has re-derived its proofs and solutions. Every unit is marked `none` or `script` accordingly.
+
+**Script.** `checks/sign.py` asserts every concrete claim of the units marked `script`: the factorisations and the exhaustive searches of the pair (all $363$ words of length at most $5$ in $S_3$ and all $9330$ in $S_4$, with the parity of each permutation equal to that of $n - c$); the example $(1\,3\,4) = (1\,4)(1\,3)$ in [[grp.permutations.even-and-odd]]; the four rewriting identities of Proof A, for every choice of distinct labels in $\lbrace 1, \dots, 5 \rbrace$, and their identification with the $3$-cycles named there; the table of $S_3$; the tables of $S_5$ and $S_6$ (types, counts and signs, checked against a census of the groups); the difference product for $n = 3$; the quarter turn; the witnesses of all six false statements, including a search showing that for $n \le 5$ every even permutation is a square and that in $S_6$ the non-squares among even permutations are exactly the type $4\,2$; and the answers of Exercises 1, 2, 3, 5, 6, 8, 9, 10 and 15.
+
+It also checks instances of general claims, which do not earn the mark `script`: the three formulas for the sign on $S_n$ for $n \le 6$ and multiplicativity for $n \le 4$; Proof A's rewriting procedure run on every word of length $3$ in $S_6$ and every word of length $5$ in nine of its transpositions, with the product preserved at each step and the point $a$ moved at the end; the factorisation of $(a\,b)$ into $2(b-a)-1$ adjacent transpositions and the change of $\mathrm{inv}$ by one, for small $n$; the change of $c$ by one; $\sigma \cdot \Delta = (-1)^{\mathrm{inv}(\sigma)}\Delta$ for $n \le 4$ and the left-action identity on two non-symmetric polynomials over $S_3$; the inversions of the standard cycle; the two homomorphisms $S_n \to \lbrace 1, -1 \rbrace$ for $n = 2, 3$; the reversal for $n \le 13$; permutation matrices on $S_4$; Exercise 7 for $n \le 8$; Exercise 11 for $n \le 6$; Exercise 12 on all $30$ subgroups of $S_4$; Exercise 14 for $n \le 8$; Exercise 16 for $n = 2, 3, 4$ and $m \le 8$, by building each homomorphism from the images of generators; Exercise 17 for $n \le 7$ and four cases of part (d); the parity facts of Exercise 18; Exercise 19 for $n = 3$, including the expression of $g$ and of $\Delta^2$ through $e_1, e_2, e_3$; Exercise 20 for $n \le 6$; and Exercise 21 for the odd primes up to $31$.
+
+Nothing checks Exercises 4 and 13, the general proofs, or the reasoning in any solution.

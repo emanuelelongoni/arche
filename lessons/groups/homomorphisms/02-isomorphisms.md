@@ -70,7 +70,7 @@ connections:
     reason: The inverse of a bijective homomorphism of groups is a homomorphism, but the inverse of a bijective order-preserving map need not preserve order; the false statement on ordered sets in this lesson gives a two-element witness.
 checks:
   scripts: [checks/isomorphisms.py]
-  attack: {date: 2026-12-04, objections: 17, open: 0}
+  attack: {date: 2026-12-04, objections: 17, open: 0, note: "two rounds: each read the whole lesson"}
 ---
 
 # Isomorphisms and what they preserve

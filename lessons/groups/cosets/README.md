@@ -24,8 +24,22 @@ The route follows `lessons/blueprint/grp.cosets.yaml` (written "as far as writte
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
+| `01-cosets.md` | 20 | 16 | 0 | none |
+| `02-lagrange.md` | 18 | 15 | 0 | none |
+| `03-index.md` | 18 | 13 | 0 | none |
+| `04-product-of-subgroups.md` | 19 | 15 | 0 | none |
+| `05-poincare.md` | 16 | 19 | 0 | none |
+| `06-dedekind-law.md` | 14 | 0 | 0 | none (not yet attacked) |
+| `07-conjugation.md` | 19 | 0 | 0 | none (not yet attacked) |
+| `08-normal-subgroups.md` | 21 | 0 | 0 | none (not yet attacked) |
+
+## Second run (5 December 2026)
+
+The first run was cut off on 4 December. In the second run every subagent (writers, attackers, fixers, checkers) runs on the one model named for the run. Lessons 01, 06 and 07, pushed before their attack, are attacked, fixed and attacked again; lesson 03, attacked once, gets a second round on its changed units and those with `error` or `gap` objections. The lessons not yet written follow the blueprint in route order, two lessons in the loop at a time. `coverage.yaml` maps each item number of the session's private must-cover list to the units covering it.
 
 ## Departures from the blueprint
+
+- `08-normal-subgroups.md`: adds `grp.cosets.move-past-normal` (moving an element past a normal subgroup), the false statement `grp.cosets.false-generator-test-without-inverses`, and a second proof of the generator test by induction on word length. The generator test is stated with its weakest hypotheses: the inverse checks may be dropped when every generator of G has finite order, when N is finite or when [G:N] is finite. The example hunt for g H g^{-1} strictly inside H uses permutations of Z rather than lesson 7's affine maps.
 
 - When this session began the blueprint was not in the checkout, so a planning subagent wrote a fallback route, `plan.yaml`. The blueprint arrived before any lesson was started, and the route above follows the blueprint. `plan.yaml` is kept only as the fallback for lessons the blueprint has not yet planned; no id in it has been used.
 - The prompt asked for attackers, and writers of lessons marked hard, on a stronger model. That model's allowance was exhausted at about 18:15 UTC and does not return before this session's deadline, so from then on every attacker and writer runs on the session's own model. Attacks are still by a fresh agent, given only the lesson file.

@@ -603,6 +603,8 @@ assert [H for H in subgroups_of_order(C4C4, 4) if not is_cyclic_set(C4C4, H)] ==
 assert len([H for H in subgroups_of_order(C4C4, 4) if is_cyclic_set(C4C4, H)]) == 6
 assert frozenset(C4C4.mul(v, v) for v in C4C4.elements) == two
 for G, Q in ((D8, sqD8), (Q16, sqQ16), (C4C4, two)):  # the quotient by the squares is V_4: every square lies in Q
+    assert G.is_normal(Q)                                  # Q is normal (conjugates of squares are squares)
+    assert all(G.conj(g, G.mul(x, x)) == G.mul(G.conj(g, x), G.conj(g, x)) for g in G.elements for x in G.elements)
     assert len(G) // len(Q) == 4 and all(G.mul(g, g) in Q for g in G.elements)
     assert all(Q <= M for M in subgroups_of_order(G, 8))
 for m in range(1, 7):
@@ -694,6 +696,17 @@ done("x.grp.pgroups.counting-subgroups.09")
 # --- x.grp.pgroups.counting-subgroups.10 -------------------------------------------------
 assert [H for H in subgroups_of_order(D4, 8) if is_abelian_set(D4, H)] == []
 assert [H for H in subgroups_of_order(E32, 16) if is_abelian_set(E32, H)] == []
+# the reason given: z is the image of (r^2, e) and of (e, r^2); Z(G) = {e, z}; every commutator lies in it;
+# y -> [x, y] is a homomorphism, and [x x', y] = [x, y][x', y]; G is not abelian; D_4 commutators lie in <r^2>
+zE = canon((r2, e4))
+assert zE == canon((e4, r2)) and zE != E32.e and E32.centre() == frozenset([E32.e, zE])
+assert all(D4.m(a, b, D4.inv(a), D4.inv(b)) in (e4, r2) for a in D4.elements for b in D4.elements)
+comm = lambda x, y: E32.m(x, y, E32.inv(x), E32.inv(y))
+assert all(comm(x, y) in (E32.e, zE) for x in E32.elements for y in E32.elements)
+assert all(comm(x, E32.mul(y, y2)) == E32.mul(comm(x, y), comm(x, y2)) and
+           comm(E32.mul(x, y), y2) == E32.mul(comm(x, y2), comm(y, y2))
+           for x in E32.elements for y in E32.elements for y2 in E32.elements)
+assert not E32.is_abelian()
 for G in order16:
     assert sum(1 for H in subgroups_of_order(G, 8) if is_abelian_set(G, H)) % 2 == 1, G.name
 done("x.grp.pgroups.counting-subgroups.10")
@@ -701,6 +714,11 @@ done("x.grp.pgroups.counting-subgroups.10")
 # --- x.grp.pgroups.counting-subgroups.12 -------------------------------------------------
 assert {x for x in C4C2.elements if C4C2.order(x) == 4} == {(1, 0), (3, 0), (1, 1), (3, 1)} and len(cyc4) == 2
 assert cnt(C4C2)[2] == 3
+for p in (2, 3, 5):  # c_2 = 1 in C_(p^2) and c_2 = p in C_(p^2) x C_p, with p^3 - p^2 elements of order p^2
+    for A, c2 in ((abelian(p * p), 1), (abelian(p * p, p), p)):
+        assert sum(1 for H in p_subgroups(A, p)[2] if is_cyclic_set(A, H)) == c2
+    A = abelian(p * p, p)
+    assert len([g for g in A.elements if A.order(g) == p * p]) == p ** 3 - p ** 2 and (p ** 3 - p ** 2) // (p * p - p) == p
 for G in order8 + order16 + order27:
     p = p_of(len(G))
     for k in range(1, log_p(len(G), p) + 1):

@@ -352,6 +352,15 @@ for c in [(6, 10, 15), (4, 9), (2, 3, 5, 7), (-12, 18, 35), (1,), (0, 5, -3)]:
     assert all(sum(x * y for x, y in zip(c, B[k])) == vals[k] for k in range(n))
 done("grp.abelian.kernel-of-a-surjection-to-z", "instances")
 
+# grp.abelian.smith-normal-form.proof-from-aligned-bases (comparison, over a PID): the Bezout change of basis
+# (b_i, b_j) -> (s b_i + t b_j, -(b/g) b_i + (a/g) b_j) has determinant 1 and turns the values a, b into g, 0
+for a, b in [(4, 6), (-3, 5), (0, 7), (10, -15), (9, 0), (-8, -12)]:
+    g = gcd(a, b)
+    s_, t_ = next((x, y) for x in range(-20, 21) for y in range(-20, 21) if x * a + y * b == g)
+    M = [[s_, t_], [-b // g, a // g]]
+    assert det(M) == 1 and s_ * a + t_ * b == g and M[1][0] * a + M[1][1] * b == 0
+done("grp.abelian.smith-normal-form.proof-from-aligned-bases", "Bezout change of basis, six instances")
+
 # ---------------------------------------------------------------------------
 # grp.abelian.aligned-bases.proof-extremal-homomorphism: the minimal d over homomorphisms Z^n -> Z is Delta_1
 
@@ -488,6 +497,7 @@ done("grp.abelian.eg-two-relations-c2-x-c10")
 # grp.abelian.eg-one-relation-z-x-c2
 
 Pz, Dz, Qz = [[1]], [[2, 0]], [[1, -2], [0, 1]]
+assert Qz == Q1                       # the Q written inline is the Q of the previous example
 assert mul(mul(Pz, A2), Qz) == Dz
 f, gens = verify_aligned(A2, Pz, Dz, Qz)
 assert f == [[1, 2], [0, 1]] and gens == [[2, 4]]
@@ -736,6 +746,13 @@ assert sum(1 for c in ch72 if len(c) == 3) == 2
 # d(Z^2 x T) = 2 + r: the lower bound log_p |G/pG| = s + #{i : p | d_i}, maximised at p | d_1
 for c in ch72:
     assert max(layer_exponent(2, c, p, 0) for p in (2, 3)) == 2 + len(c)
+# (b): reducing the two Z coordinates mod d_1 maps Z^2 x T onto Q = C_{d_1}^3 x C_{d_2} x ... x C_{d_r};
+# its orders form a divisor chain with every term > 1, of length r + 2, so they are its invariant factors
+for c in ch72:
+    q = [c[0], c[0]] + list(c)
+    assert c[0] > 1 and all(b % a == 0 for a, b in zip(q, q[1:])) and len(q) == len(c) + 2
+    D = [[q[i] if i == j else 0 for j in range(len(q))] for i in range(len(q))]
+    assert diagonal(smith(D)[1]) == q
 done("x.grp.abelian.smith-normal-form.11")
 
 # 15: circulant matrices I + a P
@@ -747,6 +764,10 @@ for n in range(2, 8):
         assert d[:-1] == [1] * (n - 1)
         assert d[-1] == abs(1 - (-a) ** n)
         assert det(A) == 1 - (-a) ** n
+        # when N = 1 - (-a)^n = 0 the Smith form has just n - 1 non-zero entries (all 1)
+        assert sum(1 for x in d if x) == (n - 1 if 1 - (-a) ** n == 0 else n)
+        # deleting the last row and column leaves an upper unitriangular minor, so Delta_{n-1} = 1
+        assert det([row[:-1] for row in A[:-1]]) == 1
 done("x.grp.abelian.smith-normal-form.15", "n = 2..7, a = -4..4")
 
 # 16: subgroups of index m in Z^2 number sigma(m)

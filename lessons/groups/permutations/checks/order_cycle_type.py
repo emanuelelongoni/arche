@@ -206,7 +206,15 @@ assert all(order(u) == 2 for u in vs) and len(set(vs)) == 3
 cyc_sub = [{identity(4), u} for u in vs]
 assert all(cyc_sub[i] & cyc_sub[j] == {identity(4)} for i in range(3) for j in range(3) if i != j)
 assert compose(vx, compose(vy, vz)) == identity(4) and lcm(2, 2, 2) == 2
-done("grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point (comparison witness)")
+# ... and the condition is not necessary: x = (1 2 3 4)(5 6), y = x^2 = (1 3)(2 4) commute,
+# <y> lies inside <x>, and still |xy| = |x^3| = 4 = lcm(4, 2)
+nx = from_cycles([(1, 2, 3, 4), (5, 6)], 6)
+ny = power(nx, 2)
+assert ny == from_cycles([(1, 3), (2, 4)], 6) and compose(nx, ny) == compose(ny, nx)
+assert ny in {power(nx, j) for j in range(4)} and ny != identity(6)
+assert compose(nx, ny) == power(nx, 3) and order(nx) == 4 and order(ny) == 2
+assert order(compose(nx, ny)) == 4 == lcm(4, 2)
+done("grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point (comparison witnesses)")
 
 # --- grp.permutations.count-by-cycle-type (instances only) --------------------------
 for n in range(1, 8):

@@ -348,7 +348,10 @@ for g in range(A4xC2.n):
     for x in range(12):
         assert A4xC2.conj(g, A4xC2.el((x, 0))) == A4xC2.el((A4.conj(a, x), 0))
 assert not isomorphic(A4xC2, S4)
-done("grp.extensions.eg-outer-action")
+# the middle groups already differ: S4 has an element of order 4, A4 x C2 has elements of orders 1, 2, 3, 6 only
+assert any(S4.order(g) == 4 for g in range(24))
+assert {A4xC2.order(g) for g in range(24)} == {1, 2, 3, 6}
+done("grp.extensions.eg-outer-action (A4 by C2)")
 
 
 # grp.extensions.count-classes-on-a-middle-group: for every (N, Q, G) below, and every normal K of G, the number
@@ -404,6 +407,11 @@ act2 = outer_action(D4, E2[0], E2[1], C2, V4)
 assert act2[1] == (0, 3, 2, 1)  # fixes b, swaps a and c
 assert act2[1] == tuple(alpha[act1[1][alpha_inv[x]]] for x in range(4))  # alpha psi alpha^{-1}
 assert not equivalent(V4, C2, D4, E1, E2, AUT["D4"])
+# grp.extensions.eg-outer-action, the D4 case: r fixes r^2 and swaps s and r^2 s; two extensions on (D4, K) whose
+# actions fix different elements have the same middle group and image and are not equivalent (E1 and E2 above).
+assert D4.conj(D4.el(r4), r2) == r2 and D4.conj(D4.el(r4), s) == r2s and D4.conj(D4.el(r4), r2s) == s
+assert frozenset(E1[0]) == frozenset(E2[0]) == Kd and E1[1] == E2[1]
+done("grp.extensions.eg-outer-action (V4 in D4)")
 assert class_table(V4, C2) == {"C4xC2": 3, "C2^3": 1, "D4": 3}
 done("grp.extensions.twisted-classes (instance on D4)")
 done("grp.extensions.outer-action (instances on D4, S4, A4 x C2)")
@@ -471,6 +479,21 @@ assert all(len(v) == 1 for v in squares) and sorted(min(v) for v in squares) == 
 # times (the abelian middle groups), so 4 classes; D4 carries the non-trivial actions.
 assert C4xC2.is_abelian() and C2cubed.is_abelian() and not D4.is_abelian()
 assert class_table(V4, C2)["C2^3"] + class_table(V4, C2)["C4xC2"] == 4
+# Order 6, split by cases. (2, 3): only C6 is a middle group, since S3 has no normal subgroup of order 2 (its three
+# subgroups of order 2 are conjugate); C6 has one subgroup of order 2, {0, 3}, and -x fixes it and inverts C6/{0,3}.
+assert class_table(C2, C3) == {"C6": 1}
+S3_ord2 = [H for H in S3.subgroups() if len(H) == 2]
+assert len(S3_ord2) == 3 and not any(len(H) == 2 for H in S3.normal_subgroups())
+assert {frozenset(S3.conj(g, h) for h in S3_ord2[0]) for g in range(6)} == set(S3_ord2)
+assert [sorted(H) for H in C6.subgroups() if len(H) == 2] == [[0, 3]]
+assert (-3) % 6 == 3 and all(((-x) % 6) % 3 == (-x) % 3 for x in range(6))  # -x on C6/{0,3} = Z/3 is -x
+# (3, 2): C6 and S3, each with one subgroup of order 3; -x inverts {0, 2, 4} and fixes C6/{0,2,4}; a transposition
+# inverts A3 and fixes S3/A3 (a group of order 2 has only the identity automorphism).
+assert class_table(C3, C2) == {"C6": 1, "S3": 1}
+assert [sorted(H) for H in C6.subgroups() if len(H) == 3] == [[0, 2, 4]]
+assert [H for H in S3.subgroups() if len(H) == 3] == [A3]
+assert [(-x) % 6 for x in (0, 2, 4)] == [0, 4, 2] and all(((-x) % 6) % 2 == x % 2 for x in range(6))
+assert S3.conj(tau, rho) == S3.inv[rho] and len(auts(C2)) == 1
 # with N and Q of prime order the least witness has order 9: orders 4 and 6 give one class per group (above)
 assert class_table(C3, C3)["C9"] == 2
 done("grp.extensions.false-isomorphic-middle-groups-equivalent")
@@ -578,10 +601,11 @@ done("x.grp.extensions.extension-problem.05")
 assert S3.centre() == [0] and all(G.is_abelian() for n in range(1, 6) for G in SMALL[n])
 done("x.grp.extensions.extension-problem.06")
 
-# x...09: Z -> Z -> Z/n with pi and -pi: equivalent iff n divides 2 (checked for n <= 60).
+# x...09 (instances only, so the unit is not marked script): Z -> Z -> Z/n with pi and -pi; the identity is the
+# only candidate, and it works iff -x = x mod n for all x, which holds exactly for n = 1, 2 (checked for n <= 60).
 for n in range(1, 61):
     assert all((-x) % n == x % n for x in range(n)) == (n in (1, 2))
-done("x.grp.extensions.extension-problem.09")
+done("x.grp.extensions.extension-problem.09 (instances, n <= 60)")
 
 # x...10: N = C2 has Aut(N) trivial; C4 is an extension of C2 by C2 not isomorphic to C2 x C2; N trivial fails.
 assert len(auts(C2)) == 1 and not isomorphic(C4, V4) and len(auts(C1)) == 1

@@ -24,7 +24,7 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
 | 01-what-classifying-means | 16 | 17 | 0 | 0 |
-| 02-orders-up-to-7 | 14 | 13 | 0 | 0 |
+| 02-orders-up-to-7 | 14 | 21 (two rounds) | 0 | 0 |
 | 03-order-8 | not yet written | | | |
 | 04-orders-2p-pq-and-p-squared | 16 | 16 | 0 | 0 |
 | 05-five-groups-of-order-12 | not yet written | | | |

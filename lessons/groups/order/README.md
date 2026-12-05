@@ -11,7 +11,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 3. `03-well-defined-map.md`: Maps on classes, well-definedness and the quotient set
 4. `04-poset.md`: Partially ordered sets, maximal against greatest, bounds
 5. `05-order-isomorphism.md`: Order-preserving maps and order isomorphisms (not yet written)
-6. `06-chains-and-antichains.md`: Chains, antichains and the chain conditions (not yet written)
+6. `06-chains-and-antichains.md`: Chains, antichains and the chain conditions
 7. `07-zorn.md`: Zorn's lemma and how to use it (not yet written)
 8. `08-zorn-equivalents.md`: Why Zorn's lemma holds, and what it is equivalent to (hard) (not yet written)
 9. `09-lattice.md`: Lattices, as orders and as algebras, and complete lattices (not yet written)
@@ -27,9 +27,9 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 01-sets-families-multisets.md | 21 | 41 | 0 | 0 | three rounds, all answered |
 | 02-equivalence-and-partition.md | 19 | 21 | 0 | 0 | two rounds, all answered |
 | 03-well-defined-map.md | 20 | 22 | 0 | 0 | two rounds, all answered |
-| 04-poset.md | 17 | 26 | 0 | 0 | first attack answered; second attack running |
+| 04-poset.md | 17 | 31 | 0 | 0 | two rounds, all answered |
 | 05-order-isomorphism.md | not written | | | | |
-| 06-chains-and-antichains.md | not written | | | | |
+| 06-chains-and-antichains.md | 18 | 0 | 0 | 0 | written, not yet attacked |
 | 07-zorn.md | not written | | | | |
 | 08-zorn-equivalents.md | not written | | | | |
 | 09-lattice.md | not written | | | | |

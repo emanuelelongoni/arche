@@ -154,6 +154,7 @@ S3 = Grp(sym(3), mul, tuple(range(3)))
 S4 = Grp(sym(4), mul, tuple(range(4)))
 S5 = Grp(sym(5), mul, tuple(range(5)))
 A4 = Grp([p for p in sym(4) if sign(p) == 1], mul, tuple(range(4)))
+V = {P(t, 4) for t in ["e", "(1 2)(3 4)", "(1 3)(2 4)", "(1 4)(2 3)"]}
 
 # D_4 as in the lesson: r = (1 2 3 4), s = (2 4)
 r, s = P("(1 2 3 4)", 4), P("(2 4)", 4)
@@ -439,12 +440,30 @@ for G, N in ((S3, A3), (D4, {e4, r2}), (S4, {P(t, 4) for t in ["e", "(1 2)(3 4)"
     assert {which[z] for z in G.Z()} <= Q.Z()
 done("grp.cosets.false-centre-of-quotient")
 
+
+# --- grp.cosets.false-commuting-with-a-non-generating-set -------------------------------
+assert D4.C([s, r2]) == {e4, r2, s, r2s} and s in D4.C([s, r2]) and s not in D4.Z()
+assert D4.gen([s, r2]) == {e4, r2, s, r2s} and mul(r, s) != mul(s, r)
+done("grp.cosets.false-commuting-with-a-non-generating-set")
+
 # ===================================================================================
 # Exercises
-# --- x.grp.cosets.centre-and-centralisers.01 : centres of S_3 and A_4 by generators ---
+# --- x.grp.cosets.centre-and-centralisers.01 : centres of A_4 and S_4 by generators ---
 c3 = P("(1 2 3)", 3)
+a12, c1234 = P("(1 2)", 4), P("(1 2 3 4)", 4)
+assert S4.gen([a12, c1234]) == set(S4.elts)
+assert S4.C([a12]) == {P(t, 4) for t in ["e", "(1 2)", "(3 4)", "(1 2)(3 4)"]}
+assert S4.C([c1234]) == S4.gen([c1234]) == {P(t, 4) for t in ["e", "(1 2 3 4)", "(1 3)(2 4)", "(1 4 3 2)"]}
+assert S4.C([a12]) & S4.C([c1234]) == {S4.e} == S4.Z()
+assert len(S4.cl(a12)) == 6 and len(S4.cl(c1234)) == 6
+assert mul(P("(1 3)(2 4)", 4), a12, P("(1 3)(2 4)", 4)) == P("(3 4)", 4)
+assert mul(c1234, c1234) == P("(1 3)(2 4)", 4) and mul(c1234, c1234, c1234) == P("(1 4 3 2)", 4)
+assert mul(a12, c1234) != mul(c1234, a12)
+assert mul(c1234, a12) == P("(1 3 4)", 4) and mul(a12, c1234) == P("(2 3 4)", 4)
+assert mul(P("(1 4 3 2)", 4), a12) == P("(2 4 3)", 4) and mul(a12, P("(1 4 3 2)", 4)) == P("(1 4 3)", 4)
 assert S3.gen([t12, c3]) == set(S3.elts)
 assert S3.C([t12]) == {S3.e, t12} and S3.C([c3]) == A3 and S3.C([t12]) & S3.C([c3]) == {S3.e}
+assert mul(t12, c3) == t23 and mul(c3, t12) == t13
 g1, g2 = P("(1 2 3)", 4), P("(1 2)(3 4)", 4)
 assert A4.gen([g1, g2]) == set(A4.elts)
 CA = A4.C([g1])
@@ -452,10 +471,10 @@ assert CA == {A4.e, g1, mul(g1, g1)}
 assert mul(g1, g1) == P("(1 3 2)", 4)
 assert g2 not in CA and A4.C([g1, g2]) == {A4.e} == A4.Z()
 assert mul(g1, g2) == P("(1 3 4)", 4) and mul(g2, g1) == P("(2 4 3)", 4)
+assert A4.conj(g1, g2) == P("(1 4)(2 3)", 4) and A4.gen([g2, P("(1 4)(2 3)", 4)]) == V
 done("x.grp.cosets.centre-and-centralisers.01")
 
 # --- .02 : centralisers in A_4 --------------------------------------------------------
-V = {P(t, 4) for t in ["e", "(1 2)(3 4)", "(1 3)(2 4)", "(1 4)(2 3)"]}
 for x in A4.elts:
     C = A4.C([x])
     if x == A4.e:
@@ -510,6 +529,14 @@ for p in (3, 5, 7):
 # over F_5, a^2 + b^2 = 0 has solutions with (a, b) not zero, so the condition is not "not both zero"
 assert (1 * 1 + 2 * 2) % 5 == 0
 assert len(GL2(5).C([((0, 4), (1, 0))])) == 25 - 1 - 8
+# over F_3 the three centralisers are maximal abelian, of orders 4, 6, 8 (Exercise 20, Where else)
+G = GL2(3)
+orders = []
+for X in (((1, 0), (0, 2)), ((1, 1), (0, 1)), ((0, 2), (1, 0))):
+    A = G.C([X])
+    assert G.abelian(A) and G.C(A) == A
+    orders.append(len(A))
+assert orders == [4, 6, 8]
 print("ok instances of x.grp.cosets.centre-and-centralisers.05 over F_3, F_5, F_7")
 
 # --- .07 : the true-false sheet on the sandwich ---------------------------------------
@@ -521,6 +548,8 @@ Cy = cyclic(4)
 assert Cy.Z() == Cy.C([1])                           # (c) false in an abelian group
 x = P("(1 2)(3 4)", 4)
 assert A4.Z() == {A4.e} and A4.gen([x]) == {A4.e, x} and A4.C([x]) == V   # (d) false
+for G in (S3, D4, Q8):                               # (d) holds in these three, which is why it tempts
+    assert all(G.C([y]) == G.gen(list(G.Z()) + [y]) for y in G.elts if y not in G.Z())
 done("x.grp.cosets.centre-and-centralisers.07")
 
 # --- .08 : centralisers of inverses and squares ----------------------------------------
@@ -643,6 +672,8 @@ c123 = P("(1 2 3)", 4)
 assert S4.C([c123]) == {S4.e, c123, mul(c123, c123)}
 subs4 = abelian_subgroups(S4)
 assert frozenset(S4.C([c123])) in subs4 and not any(frozenset(S4.C([c123])) < B for B in subs4)
+c1234 = P("(1 2 3 4)", 4)
+assert S4.C([c1234]) == S4.gen([c1234]) and len(S4.C([c1234])) == 4
 maxQ8 = {A for A in abelian_subgroups(Q8) if not any(A < B for B in abelian_subgroups(Q8))}
 assert maxQ8 == {frozenset({one, mone, u, neg(u)}) for u in (qi, qj, qk)}
 done("x.grp.cosets.centre-and-centralisers.20")
@@ -653,7 +684,7 @@ C = S5.C([c5])
 assert len(S5.cl(c5)) == 20 and len(C) == 6
 assert C == S5.gen([c5, P("(4 5)", 5)])
 assert C == {mul(a, b) for a in S5.gen([c5]) for b in S5.gen([P("(4 5)", 5)])}
-assert S5.abelian(C)
+assert S5.abelian(C) and S5.order(P("(1 2 3)(4 5)", 5)) == 6 and C == S5.gen([P("(1 2 3)(4 5)", 5)])
 assert len(S4.cl(c123)) == 8 and len(S4.C([c123])) == 3
 assert 5 * 4 * 3 // 3 == 20
 done("x.grp.cosets.centre-and-centralisers.21")

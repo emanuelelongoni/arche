@@ -26,6 +26,7 @@ The route is written in `plan.yaml`. No blueprint for this cluster existed in th
 |---|---|---|---|---|
 | 01 extension-problem | 17 | 14 (two rounds) | 0 | none |
 | 02 split-extensions | 13 | 16 (two rounds) | 0 | none |
+| 03 factor-sets | 15 | 15 (two rounds) | 0 | none |
 
 ## Departures from the blueprint
 

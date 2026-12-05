@@ -24,7 +24,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units | Attacks |
 |---|---|---|---|---|---|
-| 01-sets-families-multisets.md | 21 | 24 | 0 | 0 | first attack answered; second attack running |
+| 01-sets-families-multisets.md | 21 | 32 | 0 | 0 | two rounds, all answered |
 | 02-equivalence-and-partition.md | 19 | 21 | 0 | 0 | two rounds, all answered |
 | 03-well-defined-map.md | 20 | 17 | 0 | 0 | first attack answered; second attack running |
 | 04-poset.md | 17 | 26 | 0 | 0 | first attack answered; second attack running |

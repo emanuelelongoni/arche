@@ -84,6 +84,29 @@ assert list(product([1, 2], [], [3])) == []                      # an empty fact
 assert len(list(product(range(2), range(3), range(4)))) == 24    # finite case: product of sizes
 print("instances checked: grp.order.product-empty-cases")
 
+# families as sets of pairs: the product of a family with every factor X is the set X^I of families
+# of elements of X, the empty index set included (both are {empty set})
+
+
+def families(I, X):
+    """All families of elements of X indexed by I, as frozensets of pairs (i, x_i)."""
+    I = list(I)
+    return {frozenset(zip(I, vals)) for vals in product(list(X), repeat=len(I))}
+
+
+def product_of_family(Xs):
+    """The product of the family {i: X_i}: families indexed by its index set with x_i in X_i."""
+    I = list(Xs)
+    union = set().union(*Xs.values())
+    return {x for x in families(I, union) if all(v in Xs[i] for i, v in x)}
+
+
+for I in ([], [1], [1, 2], [1, 2, 3]):
+    for X in (set(), {0}, {0, 1}):
+        assert product_of_family({i: X for i in I}) == families(I, X)
+assert families([], {0, 1}) == {frozenset()} == product_of_family({})
+print("instances checked: grp.order.cartesian-product")
+
 # --- grp.order.multiset-as-orbit (instances): orbits of S_n on X^n --------------------
 for n in range(0, 5):
     for k in range(1, 5):
@@ -392,6 +415,18 @@ cls_a = {x * a * ~x for x in S5}
 assert cls_a == {x for x in S5 if cycle_type(x, 5) == (2, 1, 1, 1)}
 assert all(cycle_type(x, 5) != (2, 2, 1) for x in cls_a)
 done("x.grp.order.sets-families-multisets.12")
+
+# --- x.grp.order.sets-families-multisets.14 (instances) ------------------------------
+# for every map f between sets of at most 3 points with a left inverse g and a right inverse h:
+# f o g = id_Y (the conclusion of line D) and f has exactly one left inverse (the conclusion of line G)
+for nx in range(4):
+    for ny in range(4):
+        for f in maps(range(nx), range(ny)):
+            lis, ris = left_inverses(f, range(ny)), right_inverses(f, range(ny))
+            if lis and ris:
+                assert len(lis) == 1 and all(compose(f, gg) == {y: y for y in range(ny)} for gg in lis)
+                assert all(gg == h for gg in lis for h in ris)
+print("instances checked: x.grp.order.sets-families-multisets.14")
 
 # --- x.grp.order.sets-families-multisets.15 ------------------------------------------
 rels3 = all_relations(3)

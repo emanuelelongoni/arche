@@ -23,7 +23,7 @@ Status: in progress
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01 actions | 15 | 14 | 0 | none |
+| 01 actions | 15 | 18 (three rounds) | 0 | none |
 | 02 orbit-stabiliser | 16 | 27 | 0 | none |
 | 03 transitive-and-regular | 17 | 13 | 0 | none |
 | 04 actions-on-cosets | 19 | not yet attacked | – | none |

@@ -355,7 +355,35 @@ for w in reduced_words("ab", 6):
     assert (ev(w, imgs, 8) in V) == (esum(w, "a") % 2 == 0)
 # the elements b, a^2, a b a^-1 of H map to gamma, alpha^2, alpha gamma alpha^-1, which generate V
 assert closure([gamma, comp(alpha, alpha), comp(comp(alpha, gamma), pinv(alpha))], 8) == V
+# b, a^2, a b a^-1 lie in H = K_(1,0): each has even exponent sum in a
+schreier = {"p": W("b"), "q": W("a^2"), "r": W("a b A")}
+assert all(esum(w, "a") % 2 == 0 for w in schreier.values())
 done("grp.free.false-subgroup-rank-at-most-ambient-rank")
+# the remark taken forward (instances only): with transversal {e, a}, every word of H of length <= 6
+# rewrites as a word in p, q, r with the same value, and no non-empty reduced word of length <= 5 in p, q, r is e
+def rewrite(w):
+    out, coset = [], 0                      # coset 0 is H, coset 1 is a H; representatives e and a
+    for s_, e_ in w:
+        if s_ == "b":
+            out.append(("p", e_) if coset == 0 else ("r", e_))
+        elif e_ == 1:
+            if coset == 1:
+                out.append(("q", 1))
+            coset = 1 - coset
+        else:
+            coset = 1 - coset
+            if coset == 1:
+                out.append(("q", -1))
+    assert coset == 0
+    return tuple(out)
+
+
+for w in reduced_words("ab", 6):
+    if esum(w, "a") % 2 == 0:
+        assert subst(rewrite(w), schreier) == w
+for w in reduced_words("pqr", 5)[1:]:
+    assert subst(w, schreier) != ()
+done("grp.free.false-subgroup-rank-at-most-ambient-rank (the remark: instances only)")
 
 # --- x.grp.free.rank.01 -----------------------------------------------------------------
 res = {}
@@ -486,6 +514,11 @@ while True:
         break
     gen = new
 assert len(gl2) == 6 and gen == gl2
+# (c): the six products named in the solution are the six elements of GL_2(F_2)
+MA, MB = matrix(al), matrix(be)
+six = [I2, MA, MB, mm(MA, MB), mm(mm(MA, MB), mm(MA, MB)), mm(mm(MB, MA), MB)]
+assert six[3] == ((0, 1), (1, 1)) and six[4] == ((1, 1), (1, 0)) and six[5] == ((1, 1), (0, 1))
+assert len(set(six)) == 6 and set(six) == gl2
 # the composite of two automorphisms has the product matrix (instances)
 for f1, f2 in ((al, be), (be, al), (al, ga), (ga, be)):
     comp_img = {s: subst(f2[s], f1) for s in "ab"}

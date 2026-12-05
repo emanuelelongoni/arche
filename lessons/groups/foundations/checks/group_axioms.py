@@ -384,6 +384,15 @@ gen = lambda p, q: al + be * (p + q) + ga * p * q
 assert sp.factor(sp.expand(gen(gen(x, y), z) - gen(x, gen(y, z)))) == sp.factor(-(x - z) * (al * ga - be ** 2 + be))
 gen2 = lambda p, q: (be ** 2 - be) / ga + be * (p + q) + ga * p * q
 assert sp.simplify(ga * gen2(x, y) + be - (ga * x + be) * (ga * y + be)) == 0
+# gamma = 0: associativity forces beta in {0, 1}; beta = 1 is x + y + alpha, addition carried across
+# x -> x - alpha, with neutral element -alpha; beta = 0 is the constant alpha, with no neutral element
+gen0 = lambda p, q, b: al + b * (p + q)
+assert set(sp.solve(sp.expand(gen0(gen0(x, y, be), z, be) - gen0(x, gen0(y, z, be), be)).coeff(x), be)) == {0, 1}
+assert sp.expand(gen0((s - al), (t - al), 1) - ((s + t) - al)) == 0
+assert sp.expand(gen0(-al, y, 1) - y) == 0
+assert sp.expand(gen0(x, y, 0) - al) == 0  # constant: e * y = alpha for every y, so no e with e * y = y for two different y
+# c = 0: * is addition
+assert sp.expand(cop(x, y).subs(c, 0) - (x + y)) == 0
 done("x.grp.foundations.group-axioms.14")
 
 # --- x.grp.foundations.group-axioms.15 ----------------------------------------------

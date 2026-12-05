@@ -44,17 +44,18 @@ connections:
     reason: The automorphisms of the residues mod n under addition are matched with the invertible residues, and the group structure on the latter is the one constructed here.
 checks:
   scripts: [checks/group_axioms.py]
+  attack: {date: 2026-12-05, objections: 10, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # Groups: the definition and the first examples
 
-This lesson defines a group and builds the first stock of examples. It takes from lesson 1 of this cluster the language of binary operations and monoids. In particular it uses these planned units of lesson 1, named here in plain text because that lesson is written separately: `grp.foundations.monoid` (a set with an associative binary operation and a two-sided neutral element), `grp.foundations.neutral-element-unique` (a monoid has only one two-sided neutral element), `grp.foundations.inverse-in-a-monoid-unique` (in a monoid an element has at most one two-sided inverse, and a product of invertible elements is invertible) and `grp.foundations.generalised-associativity` (in an associative operation a product of several factors does not depend on the brackets, so from here on brackets are dropped).
+This lesson defines a group and builds the first stock of examples. It takes from lesson 1 of this cluster the language of binary operations and monoids. In particular it uses these planned units of lesson 1, named here in plain text because that lesson is written separately: `grp.foundations.monoid` (a set with an associative binary operation and a two-sided neutral element), `grp.foundations.neutral-element-unique` (a monoid has only one two-sided neutral element), `grp.foundations.inverse-in-a-monoid-unique` (in a monoid an element has at most one two-sided inverse, and a product of invertible elements is invertible) and `grp.foundations.generalised-associativity` (in an associative operation a product of several factors does not depend on the brackets, so from here on brackets are dropped). Three further units of lesson 1 are cited in single places: `grp.foundations.powers-in-a-monoid` (the laws of powers in a monoid, in Exercise 16), `grp.foundations.eg-maps-of-a-set-under-composition` (the maps of a set to itself form a monoid under composition, in the example on bijections) and `grp.foundations.eg-subsets-of-a-monoid` (the subsets of a monoid form a monoid under the product of subsets, in Exercise 8).
 
 Facts of arithmetic are stated where they are used: division with remainder, the greatest common divisor $\gcd(a, n)$, and Bézout's identity, which says that for integers $a$ and $n$, not both zero, there are integers $u, v$ with $ua + vn = \gcd(a, n)$.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.foundations.pair-two-equations check=script -->
+<!-- unit: kind=pair id=grp.foundations.pair-two-equations check=attacked,script -->
 **Two equations, solved the same way.**
 
 *Case 1: fractions.* In the non-zero rational numbers, solve $\frac{3}{4} x = \frac{5}{2}$. Multiply both sides on the left by $\frac{4}{3}$, the number that undoes $\frac{3}{4}$:
@@ -78,13 +79,13 @@ The other equation, $x \circ f = g$, is solved by composing with $f^{-1}$ on the
 
 Both calculations used exactly four facts. (1) The operation can be regrouped: $\left(\frac{4}{3} \cdot \frac{3}{4}\right) x = \frac{4}{3} \left(\frac{3}{4} x\right)$, and $(f^{-1} \circ f) \circ x = f^{-1} \circ (f \circ x)$. (2) There is an element that changes nothing, $1$ or the identity map. (3) The element on the left has a partner that multiplies with it to give that neutral element, $\frac{4}{3}$ or $f^{-1}$. (4) The operation is defined for every pair of elements of the set and stays inside it. Nothing else about numbers or maps was used, so the same four lines solve $ax = b$ in any system with these four properties. Those four properties are the definition of a group, below.
 
-Case 1 used one more fact without needing it: fractions commute, so $\frac{3}{4} x = x \cdot \frac{3}{4}$ and there is only one equation. Maps do not commute, and the solutions $(2\,3)$ and $(1\,3)$ of the two equations differ. That is why the definition asks for the neutral element and the partner to work on both sides.
+Case 1 has a further property that the calculation did not use: fractions commute, so $\frac{3}{4} x = x \cdot \frac{3}{4}$ and there is only one equation. Maps do not commute, and the solutions $(2\,3)$ and $(1\,3)$ of the two equations differ. That is why the definition asks for the neutral element and the partner to work on both sides.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.foundations.group check=none -->
+<!-- unit: kind=definition id=grp.foundations.group check=attacked -->
 **Definition (group).** The definition has three standard formulations, and they define the same thing.
 
 *(a) One operation and three laws.* A *group* is a set $G$ together with a binary operation on $G$, that is a map $G \times G \to G$, written $(a, b) \mapsto ab$, such that:
@@ -111,13 +112,13 @@ The element $e$ is the *identity* (or *neutral element*) of $G$, and $a^{-1}$ is
 - Both sides are asked for in (G2) and (G3). If the operation is commutative one side gives the other, but in general it does not (Case 2 above). Lesson 3 shows which one-sided versions are enough (`grp.foundations.one-sided-axioms`) and that mixing the sides, a left identity with right inverses, is not enough (`grp.foundations.false-left-identity-with-right-inverses`).
 - Formulation (b) is the one to use for substructures. A subset of $G$ that contains $e$ and is closed under the product and under $a \mapsto a^{-1}$ is again a group under the restricted operation, because the three laws hold for all elements of $G$ and so for those of the subset. This is the subgroup test, [[grp.foundations.subgroup]]. A subset closed under the binary operation alone need not be a group: the positive integers under addition are closed and contain no identity (`grp.foundations.false-closed-subset-keeps-the-neutral-element`).
 
-<!-- unit: kind=definition id=grp.foundations.abelian-group check=none -->
+<!-- unit: kind=definition id=grp.foundations.abelian-group check=attacked -->
 **Definition (commuting elements, abelian group).** Two elements $a, b$ of a group *commute* if $ab = ba$. A family of elements *commutes* if every two of its members commute. A group is *abelian*, or *commutative*, if every two of its elements commute, that is, if its operation is commutative. A group that is not abelian is *non-abelian*. The name honours Niels Henrik Abel.
 
-<!-- unit: kind=definition id=grp.foundations.order-of-group check=none -->
+<!-- unit: kind=definition id=grp.foundations.order-of-group check=attacked -->
 **Definition (finite and infinite groups, order, trivial group).** A group is *finite* if its underlying set is finite, and *infinite* otherwise. The *order* of a finite group $G$, written $|G|$, is its number of elements. A group with exactly one element is a *trivial group*; any other group is *non-trivial*. Since a group contains $e$, its order is at least $1$.
 
-<!-- unit: kind=definition id=grp.foundations.additive-and-multiplicative-notation check=none -->
+<!-- unit: kind=definition id=grp.foundations.additive-and-multiplicative-notation check=attacked -->
 **Definition (multiplicative and additive notation).** A group can be written in either of two notations. They differ only in the symbols.
 
 | | multiplicative | additive |
@@ -132,10 +133,10 @@ In additive notation $a - b$ means $a + (-b)$. By convention additive notation i
 
 In this library groups are multiplicative with identity $e$ unless a unit says otherwise.
 
-<!-- unit: kind=theorem id=grp.foundations.units-of-a-monoid check=none -->
+<!-- unit: kind=theorem id=grp.foundations.units-of-a-monoid check=attacked -->
 **Theorem (the invertible elements of a monoid form a group).** Let $M$ be a monoid with neutral element $e$, and let $M^\times$ be the set of invertible elements of $M$. Then $e \in M^\times$; if $a, b \in M^\times$ then $ab \in M^\times$; and if $a \in M^\times$ then its inverse lies in $M^\times$. With the operation of $M$ restricted to it, $M^\times$ is a group, the *group of units* of $M$. If the operation of $M$ is commutative, $M^\times$ is abelian.
 
-<!-- unit: kind=theorem id=grp.foundations.units-mod-n-form-a-group check=none -->
+<!-- unit: kind=theorem id=grp.foundations.units-mod-n-form-a-group check=attacked -->
 **Theorem (the invertible residues mod $n$).** Let $n \ge 1$ and let $\mathbb{Z}/n$ be the set of residue classes of integers mod $n$, a commutative monoid under multiplication of classes with neutral element $[1]$ ([[grp.foundations.eg-residues-under-addition]]). Then:
 
 1. A class $[a]$ is invertible in this monoid if and only if $\gcd(a, n) = 1$. (The condition depends only on the class, because $a + kn$ and $a$ have the same common divisors with $n$.)
@@ -144,7 +145,7 @@ In this library groups are multiplicative with identity $e$ unless a unit says o
 
 The function $\varphi$ is Euler's totient function; it is studied in lesson 11 of this cluster (`grp.foundations.totient`, `grp.foundations.totient-formula`). For $n = 1$ the monoid $\mathbb{Z}/1$ has the single class $[0] = [1]$, and $\varphi(1) = 1$ because $\gcd(1, 1) = 1$.
 
-<!-- unit: kind=theorem id=grp.foundations.transport-of-structure check=none -->
+<!-- unit: kind=theorem id=grp.foundations.transport-of-structure check=attacked -->
 **Theorem (transport of structure).** Let $G$ be a group, $X$ a set and $f : G \to X$ a bijection, with inverse $f^{-1} : X \to G$. Define a binary operation on $X$ by
 
 $$x \ast y = f\big(f^{-1}(x)\, f^{-1}(y)\big) .$$
@@ -162,7 +163,7 @@ Statement 2 says that $f$ is an isomorphism from $G$ to $(X, \ast)$ in the sense
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.foundations.units-of-a-monoid.proof-invertibles-are-closed of=grp.foundations.units-of-a-monoid check=none -->
+<!-- unit: kind=proof id=grp.foundations.units-of-a-monoid.proof-invertibles-are-closed of=grp.foundations.units-of-a-monoid check=attacked -->
 **Proof that the units of a monoid form a group.**
 
 *Idea.* Check that the three things a group needs, the identity, products and inverses, stay among the invertible elements; the laws are then inherited from $M$.
@@ -182,7 +183,7 @@ By *Products*, the operation of $M$ sends $M^\times \times M^\times$ into $M^\ti
 *Uses.* `grp.foundations.monoid`, `grp.foundations.generalised-associativity`, [[grp.foundations.group]]. The computation under *Products* is the second half of `grp.foundations.inverse-in-a-monoid-unique`, repeated here so that the proof can be read alone.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.foundations.units-mod-n-form-a-group.proof-bezout of=grp.foundations.units-mod-n-form-a-group check=none -->
+<!-- unit: kind=proof id=grp.foundations.units-mod-n-form-a-group.proof-bezout of=grp.foundations.units-mod-n-form-a-group check=attacked -->
 **Proof A: an inverse is a Bézout equation.**
 
 *Idea.* "$[u]$ is an inverse of $[a]$" and "$ua + vn = 1$ for some integer $v$" say the same thing, so invertibility is decided by the greatest common divisor.
@@ -196,14 +197,14 @@ This proves statement 1. Multiplication makes $\mathbb{Z}/n$ a commutative monoi
 *Uses.* Bézout's identity, [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.units-of-a-monoid]].
 *Packaging.* Direct, one direction at a time.
 
-<!-- unit: kind=proof id=grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication of=grp.foundations.units-mod-n-form-a-group check=none -->
+<!-- unit: kind=proof id=grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication of=grp.foundations.units-mod-n-form-a-group check=attacked -->
 **Proof B: multiplication by a coprime residue is a bijection.**
 
 *Idea.* When $\gcd(a, n) = 1$, multiplying by $[a]$ never sends two classes to the same class. A map from a finite set to itself that is injective is onto, so it reaches $[1]$. No inverse is ever written down.
 
 Fix $a$ and let $\mu : \mathbb{Z}/n \to \mathbb{Z}/n$ be the map $[x] \mapsto [a][x] = [ax]$.
 
-*If $\gcd(a, n) = 1$ then $[a]$ is invertible.* Suppose $[ax] = [ay]$. Then $n$ divides $ax - ay = a(x - y)$. A fact of arithmetic, which follows from the factorisation of integers into primes: if $n$ divides a product $am$ and $\gcd(a, n) = 1$, then $n$ divides $m$. (For each prime power $p^k$ dividing $n$, the prime $p$ does not divide $a$, so all $k$ factors $p$ of $am$ come from $m$.) So $n$ divides $x - y$ and $[x] = [y]$: the map $\mu$ is injective. Its image therefore has as many elements as $\mathbb{Z}/n$, namely $n$, and is a subset of $\mathbb{Z}/n$, so it is all of $\mathbb{Z}/n$. In particular $[a][u] = [1]$ for some $u$, and $[u][a] = [1]$ by commutativity.
+*If $\gcd(a, n) = 1$ then $[a]$ is invertible.* Suppose $[ax] = [ay]$. Then $n$ divides $ax - ay = a(x - y)$. A fact of arithmetic, which follows from the factorisation of integers into primes: if $n$ divides a product $am$ and $\gcd(a, n) = 1$, then $n$ divides $m$. (For each prime power $p^k$ dividing $n$, the prime $p$ does not divide $a$, so all $k$ factors $p$ of $am$ come from $m$. Hence for every prime $p$ the exponent of $p$ in $m$ is at least its exponent in $n$, and therefore $n$ divides $m$.) So $n$ divides $x - y$ and $[x] = [y]$: the map $\mu$ is injective. Its image therefore has as many elements as $\mathbb{Z}/n$, namely $n$, and is a subset of $\mathbb{Z}/n$, so it is all of $\mathbb{Z}/n$. In particular $[a][u] = [1]$ for some $u$, and $[u][a] = [1]$ by commutativity.
 
 *If $\gcd(a, n) = d > 1$ then $[a]$ is not invertible.* Then $n/d$ is an integer with $0 < n/d < n$, so $[n/d] \ne [0]$; and $a \cdot \frac{n}{d} = \frac{a}{d} \cdot n$ is a multiple of $n$, so $\mu([n/d]) = [0] = \mu([0])$. So $\mu$ is not injective. If $[a]$ had an inverse $[u]$, then $[ax] = [ay]$ would give $[x] = [u][a][x] = [u][a][y] = [y]$, so $\mu$ would be injective. Hence $[a]$ has no inverse.
 
@@ -212,9 +213,9 @@ Statements 2 and 3 follow from statement 1 exactly as in Proof A. $\blacksquare$
 *Uses.* The fact on divisors of a product, [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.units-of-a-monoid]].
 *Packaging.* Direct for the first half; the second half shows that an invertible $[a]$ would make $\mu$ injective, and exhibits two classes that $\mu$ identifies.
 
-**Comparing the two proofs.** They use different ideas. Proof A finds the inverse: Bézout's identity hands over $u$, and the proof works the same way in the integers, in polynomials over a field, or wherever Bézout's identity holds. Proof B never finds the inverse: it proves that multiplication by $[a]$ is injective and lets the finiteness of $\mathbb{Z}/n$ do the rest ([[tech.compare-sizes-to-force-equality]]). That second idea needs only cancellation and finiteness, so it proves in the same words that any finite set with an associative, commutative multiplication, a neutral element and cancellation by every non-zero element has inverses for every non-zero element, which is how one shows that a finite integral domain is a field. It also shows the inverse is unique in a way Proof A hides: since $\mu$ is a bijection, exactly one $[u]$ has $[a][u] = [1]$. At the level of arithmetic the difference is smaller than it looks, because the fact on divisors of a product used in Proof B is usually itself proved from Bézout's identity or from unique factorisation. Proof A generalises to infinite rings with a Bézout identity; Proof B generalises to finite structures with cancellation.
+**Comparing the two proofs.** They use different ideas. Proof A finds the inverse: Bézout's identity hands over $u$, and the proof works the same way in the integers, in polynomials over a field, or wherever Bézout's identity holds. Proof B never finds the inverse: it proves that multiplication by $[a]$ is injective and lets the finiteness of $\mathbb{Z}/n$ do the rest ([[tech.compare-sizes-to-force-equality]]). That second idea needs only cancellation and finiteness, so it proves in the same words that in a finite commutative monoid every element $a$ that can be cancelled (that is, $ax = ay$ implies $x = y$) is invertible. In particular, in a finite commutative ring with no zero divisors every non-zero element can be cancelled and so is invertible, which is how one shows that a finite integral domain is a field. It also shows the inverse is unique in a way Proof A hides: since $\mu$ is a bijection, exactly one $[u]$ has $[a][u] = [1]$. At the level of arithmetic the difference is smaller than it looks, because the fact on divisors of a product used in Proof B is usually itself proved from Bézout's identity or from unique factorisation. Proof A generalises to infinite rings with a Bézout identity; Proof B generalises to finite structures with cancellation.
 
-<!-- unit: kind=proof id=grp.foundations.transport-of-structure.proof-pull-each-axiom-back of=grp.foundations.transport-of-structure check=none -->
+<!-- unit: kind=proof id=grp.foundations.transport-of-structure.proof-pull-each-axiom-back of=grp.foundations.transport-of-structure check=attacked -->
 **Proof of transport of structure.**
 
 *Idea.* Computing in $X$ is computing in $G$ after translating with $f^{-1}$, and translating back with $f$. Each law for $\ast$ is the image under $f$ of the same law in $G$.
@@ -256,7 +257,7 @@ $$f^{-1}(x \ast y) = f^{-1}(x)\, f^{-1}(y) \quad \text{for all } x, y \in X. \qq
 
 Two shortcuts recur. If the set is the set of invertible elements of a known monoid, steps 2 to 5 are done by [[grp.foundations.units-of-a-monoid]]. If the operation is carried across a bijection from a known group, they are done by [[grp.foundations.transport-of-structure]].
 
-<!-- unit: kind=example id=grp.foundations.eg-number-systems check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-number-systems check=attacked -->
 **Example (the number systems).** Write $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ for the integers, rationals, reals and complex numbers.
 
 *Under addition, all four are groups.* (1) The set is one of the four. (2) The sum of two integers is an integer, and likewise for the other three, so addition is a binary operation on each. (3) Addition is associative. (4) $0$ lies in each set and $0 + a = a = a + 0$. (5) $-a$ lies in the same set as $a$, and $a + (-a) = 0 = (-a) + a$. All four groups are abelian and infinite.
@@ -267,13 +268,13 @@ Two shortcuts recur. If the set is the set of invertible elements of a known mon
 
 *The positive reals are a group under multiplication, the negative reals are not.* A product of positive reals is positive, $1$ is positive, and $1/a$ is positive when $a$ is, so the positive reals pass every step. The negative reals fail step 2: $(-1)(-1) = 1$ is not negative, so multiplication is not a binary operation on them. They also fail step 4, since $1$ is not negative.
 
-<!-- unit: kind=example id=grp.foundations.eg-integers-under-multiplication check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-integers-under-multiplication check=attacked -->
 **Example (the non-zero integers under multiplication).** The non-zero integers under multiplication form a monoid: a product of non-zero integers is non-zero, multiplication is associative, and $1$ is neutral. Its invertible elements are $1$ and $-1$ only. Indeed, if $ab = 1$ with $a, b$ non-zero integers, then $|a| \cdot |b| = 1$ with $|a|, |b| \ge 1$, which forces $|a| = 1$; and $1 \cdot 1 = 1 = (-1)(-1)$ shows that both are invertible. By [[grp.foundations.units-of-a-monoid]], the set with elements $1$ and $-1$ is a group under multiplication, of order $2$. The whole monoid is not a group, since $2$ has no inverse. The same holds for $\mathbb{Z}$ under multiplication with $0$ included: $0$ is not invertible either, and the unit group is again the set with elements $1$ and $-1$.
 
-<!-- unit: kind=example id=grp.foundations.eg-trivial-group check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-trivial-group check=attacked -->
 **Example (the trivial group).** (1) The set has one element, $e$. (2) There is exactly one map from $\lbrace e \rbrace \times \lbrace e \rbrace$ to $\lbrace e \rbrace$, namely $ee = e$. (3) Both $(ee)e$ and $e(ee)$ equal $e$. (4) $e$ is neutral. (5) $e$ is its own inverse. So a one-element set with its only operation is a group, of order $1$. It turns up in many guises: the set with the single element $0$ under addition, the set with the single element $1$ under multiplication, $\mathbb{Z}/1$, the unit group of $\mathbb{Z}/2$ (whose only invertible class is $[1]$), and the bijections of a one-point set. Since every group contains an identity, there is no smaller group: the empty set is not a group.
 
-<!-- unit: kind=example id=grp.foundations.eg-residues-under-addition check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-residues-under-addition check=attacked,script -->
 **Example (residues mod $n$).** Fix an integer $n \ge 1$. The *residue class* of an integer $a$ mod $n$ is the set $[a] = \lbrace a + kn : k \in \mathbb{Z} \rbrace$, and $[a] = [b]$ exactly when $n$ divides $a - b$. Division with remainder writes every integer as $qn + r$ with $0 \le r \le n - 1$, so every class is one of $[0], [1], \dots, [n-1]$. These $n$ classes are different, because the difference of two of the numbers $0, \dots, n-1$ lies strictly between $-n$ and $n$ and is divisible by $n$ only if it is $0$. The set of the $n$ classes is written $\mathbb{Z}/n$.
 
 *The operations.* Define $[a] + [b] = [a + b]$ and $[a][b] = [ab]$. The rule names the classes by chosen integers, so it must be checked that other choices give the same answer. If $[a'] = [a]$ and $[b'] = [b]$, say $a' = a + kn$ and $b' = b + ln$, then
@@ -295,24 +296,24 @@ For $n = 4$, writing $i$ for $[i]$, the addition table is:
 
 In this library the operations on $\mathbb{Z}/n$ are written $+$ and $\cdot$, as in the integers; some books write $+_n$ to stress that they are different operations.
 
-<!-- unit: kind=example id=grp.foundations.eg-polynomials-and-rational-functions check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-polynomials-and-rational-functions check=attacked -->
 **Example (polynomials and rational functions).** The real polynomials $\mathbb{R}[x]$ form an abelian group under addition: the sum of two polynomials is added coefficient by coefficient, so the laws of addition of real numbers give associativity and commutativity; the zero polynomial is neutral; and $-p$, with every coefficient negated, is the inverse of $p$. Under multiplication $\mathbb{R}[x]$ is not a group: the zero polynomial has no inverse, and neither has $x$, because for a non-zero polynomial $q$ the product $xq$ has degree at least $1$ and so is not the constant $1$.
 
 A *real rational function* is a quotient $p/q$ of real polynomials with $q \ne 0$, where $p/q = p'/q'$ means $pq' = p'q$, multiplied by $(p/q)(r/s) = (pr)/(qs)$. That this multiplication is well defined and associative is taken as known, exactly as for fractions of integers. The non-zero rational functions form an abelian group under multiplication: if $p/q$ and $r/s$ are non-zero then $p, r \ne 0$, so $pr \ne 0$ (the leading coefficient of $pr$ is the product of the leading coefficients of $p$ and $r$), and the product is non-zero; the identity is $1/1$; and the inverse of $p/q$ with $p \ne 0$ is $q/p$, since $(p/q)(q/p) = pq/(qp) = 1/1$. In the terms of [[grp.foundations.units-of-a-monoid]], this is the unit group of the monoid of all rational functions under multiplication, whose only non-invertible element is $0$.
 
-<!-- unit: kind=example id=grp.foundations.eg-bijections-of-a-set check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-bijections-of-a-set check=attacked,script -->
 **Example (the bijections of a set).** Let $X$ be a set. The maps from $X$ to $X$ form a monoid under composition, with the identity map $\mathrm{id}_X$ as neutral element (`grp.foundations.eg-maps-of-a-set-under-composition`). A map $f$ is invertible in this monoid exactly when it is a bijection: a bijection has an inverse map $g$ with $f \circ g = \mathrm{id}_X = g \circ f$; conversely, if $g \circ f = \mathrm{id}_X$ then $f$ is injective (from $f(x) = f(y)$ apply $g$), and if $f \circ g = \mathrm{id}_X$ then $f$ is surjective ($x = f(g(x))$). By [[grp.foundations.units-of-a-monoid]] the bijections of $X$ form a group under composition, the *symmetric group* $\mathrm{Sym}(X)$. For $X = \lbrace 1, \dots, n \rbrace$ it is written $S_n$ and has $n!$ elements.
 
 For $X = \lbrace 1, 2, 3 \rbrace$ there are $3^3 = 27$ maps, and exactly $6$ of them are invertible. The group $S_3$ is not abelian: composing right to left, $(1\,2) \circ (2\,3)$ sends $1 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 3$, $3 \mapsto 2 \mapsto 1$, so it is $(1\,2\,3)$, while $(2\,3) \circ (1\,2) = (1\,3\,2)$. These groups are studied in full in the cluster on permutation groups, starting from [[grp.permutations.cycle-decomposition]].
 
-<!-- unit: kind=example id=grp.foundations.eg-invertible-matrices check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-invertible-matrices check=attacked,script -->
 **Example (invertible matrices).** Let $M_n(\mathbb{R})$ be the set of $n \times n$ real matrices under matrix multiplication. It is a monoid: the product is associative (it corresponds to composition of linear maps) and the identity matrix $I$ is neutral. From linear algebra, taken as known, a matrix has a two-sided inverse exactly when its determinant is non-zero. By [[grp.foundations.units-of-a-monoid]] the invertible matrices form a group, the *general linear group* $GL_n(\mathbb{R})$. For $n = 1$ it is $\mathbb{R}^\times$. For $n \ge 2$ it is not abelian; for $n = 2$,
 
 $$A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \quad AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \quad BA = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} ,$$
 
 and both $A$ and $B$ have determinant $1$. (For larger $n$, put $A$ and $B$ in the top left corner and fill the rest of the diagonal with ones.) The matrix with rows $(1, 2)$ and $(2, 4)$ has determinant $0$ and is not in the group, although it is in the monoid.
 
-<!-- unit: kind=example id=grp.foundations.eg-circle-operation check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-circle-operation check=attacked,script -->
 **Example (the circle operation).** Let $X$ be the set of real numbers other than $-1$, with
 
 $$x \ast y = x + y + xy .$$
@@ -335,9 +336,9 @@ $$f(s) \ast f(t) = (s - 1) + (t - 1) + (s - 1)(t - 1) = st - 1 = f(st) .$$
 
 So $\ast$ is the operation that [[grp.foundations.transport-of-structure]] carries across $f$ from multiplication on $\mathbb{R}^\times$ (statement 4 of that theorem: it is the only operation with this property). Hence $(X, \ast)$ is a group, abelian because $\mathbb{R}^\times$ is, with identity $f(1) = 0$; the inverse of $x = f(t)$ is $f(1/t) = \frac{1}{x+1} - 1 = \frac{-x}{x+1}$, as before.
 
-The identity $(\ast\ast)$, which made the first verification work, is the transport in disguise: it says that adding $1$ turns $\ast$ into multiplication. The first verification shows each axiom by hand; the second explains why they hold and finds the identity and the inverses without solving an equation. Exercise 14 does the same for $x + y + cxy$ with any real $c$.
+The identity $(\ast\ast)$, which made the first verification work, is the transport in disguise: it says that adding $1$ turns $\ast$ into multiplication. The first verification shows each axiom by hand; the second explains why they hold and finds the identity and the inverses without solving an equation. Exercise 14 does the same for $x + y + cxy$ with any real $c \ne 0$.
 
-<!-- unit: kind=example id=grp.foundations.eg-symmetric-difference check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-symmetric-difference check=attacked,script -->
 **Example (symmetric difference).** Let $S$ be a set and $\mathcal{P}(S)$ the set of all its subsets. The *symmetric difference* of $A, B \subseteq S$ is the set of points that lie in exactly one of them:
 
 $$A \triangle B = (A \setminus B) \cup (B \setminus A) .$$
@@ -346,7 +347,7 @@ $$A \triangle B = (A \setminus B) \cup (B \setminus A) .$$
 
 The parity argument for (3) is a transport in disguise. Send a subset $A$ to its indicator function $S \to \mathbb{Z}/2$, which takes the value $[1]$ on $A$ and $[0]$ off it. This is a bijection from $\mathcal{P}(S)$ onto the functions from $S$ to $\mathbb{Z}/2$, and it sends $A \triangle B$ to the pointwise sum of the indicators. Pointwise addition makes those functions a group, because each value is added in the group $\mathbb{Z}/2$, so [[grp.foundations.transport-of-structure]] gives every axiom at once.
 
-<!-- unit: kind=example id=grp.foundations.eg-abstract-and-concrete check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-abstract-and-concrete check=attacked,script -->
 **Example (one proof, read in several groups).** A *concrete* group is one whose elements have a meaning of their own, as numbers, matrices or maps, with a known rule for combining them: $\mathbb{Q}$ under addition, $GL_2(\mathbb{R})$, $S_3$. An *abstract* group is a set of symbols about which only the axioms (G1) to (G3) are known. Anything proved about an abstract group uses only the axioms, and so holds at once in every concrete group.
 
 *An abstract statement.* In any group $G$, for $a, b \in G$, the equation $ax = b$ has exactly one solution, $x = a^{-1}b$.
@@ -362,7 +363,7 @@ The parity argument for (3) is a transport in disguise. Send a subset $A$ to its
 
 Nothing about fractions, matrices or maps was used to know that each of these equations has exactly one solution. Lesson 3 records the statement as `grp.foundations.cancellation`.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-every-monoid-is-a-group check=none -->
+<!-- unit: kind=false-statement id=grp.foundations.false-every-monoid-is-a-group check=attacked -->
 **False: "a set with an associative operation and an identity is a group."** That is, every monoid is a group.
 
 *Why it is tempting.* Two of the three axioms are there, and in the first example anyone meets, the integers under addition, the third comes free.
@@ -371,7 +372,7 @@ Nothing about fractions, matrices or maps was used to know that each of these eq
 
 *Where it fails.* Axiom (G3). What survives is [[grp.foundations.units-of-a-monoid]]: the elements that do have inverses form a group. Exercise 8 is a third witness, the subsets of a group under the product of subsets.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-a-finite-set-is-a-group check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-a-finite-set-is-a-group check=attacked,script -->
 **False: "every non-empty finite set is a group."**
 
 *Why it is tempting.* [[grp.foundations.transport-of-structure]] shows that every non-empty finite set carries a group structure, and it is easy to shorten that to the statement above.
@@ -380,7 +381,7 @@ Nothing about fractions, matrices or maps was used to know that each of these eq
 
 *Where it fails.* It treats a set as if it were a structure. The true statement is the one proved: some operation, and in general many, make the set a group.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-coprime-residues-below-n-for-every-n check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-coprime-residues-below-n-for-every-n check=attacked,script -->
 **False: "for every $n \ge 1$, the integers $a$ with $1 \le a < n$ and $\gcd(a, n) = 1$ form a group under multiplication mod $n$."**
 
 *Why it is tempting.* It is the usual description of the unit group, with representatives in place of classes, and it is right for every $n \ge 2$ (Exercise 12).
@@ -389,7 +390,7 @@ Nothing about fractions, matrices or maps was used to know that each of these eq
 
 *Where it fails.* The representative of the class $[1]$ in the range $0, \dots, n-1$ is $1$ when $n \ge 2$ but $0$ when $n = 1$, and $0$ is excluded by the condition $1 \le a$. The theorem [[grp.foundations.units-mod-n-form-a-group]] is stated with classes, and counts $\varphi(n)$ over $1 \le a \le n$, so that it holds for every $n \ge 1$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-units-of-a-structure-without-associativity check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-units-of-a-structure-without-associativity check=attacked,script -->
 **False: "in a set with a binary operation and a two-sided neutral element, the invertible elements form a group."** This is [[grp.foundations.units-of-a-monoid]] with associativity dropped.
 
 *Why it is tempting.* The statement mentions only the neutral element and inverses, and associativity is easy to take for granted.
@@ -409,7 +410,7 @@ The row and column of $e$ show that $e$ is a two-sided neutral element. The elem
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Which of the following are groups? For each one that is not, name a step of the procedure that fails, with a witness.
 
 (a) The non-negative integers under addition.
@@ -448,7 +449,7 @@ The row and column of $e$ show that $e$ is a two-sided neutral element. The elem
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** List the invertible elements of $\mathbb{Z}/12$ under multiplication, write out the multiplication table of the group they form, and give the inverse of each element.
 
 <details>
@@ -473,13 +474,13 @@ This group has four elements, as $\mathbb{Z}/4$ under addition does, but the tab
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.03 form=true-false marking=rule level=1 check=none -->
-**Exercise 3.** Let $S$ be a non-empty set and $u$ an element of $S$. Define $a \ast b = u$ for all $a, b \in S$. True or false: $(S, \ast)$ is a group.
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.03 form=true-false marking=rule level=1 check=attacked -->
+**Exercise 3.** For a non-empty set $S$ and an element $u$ of $S$, define $a \ast b = u$ for all $a, b \in S$. True or false: for every non-empty set $S$ and every $u \in S$, $(S, \ast)$ is a group.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** False in general. It is a group exactly when $S$ has one element.
+**Answer.** False. A witness is any set with two elements, whichever $u$ is chosen. More precisely, $(S, \ast)$ is a group exactly when $S$ has one element.
 
 *Associativity holds always.* For all $a, b, c$, both $(a \ast b) \ast c$ and $a \ast (b \ast c)$ equal $u$, because every product equals $u$. The operation is commutative for the same reason.
 
@@ -495,7 +496,7 @@ So when $S$ has at least two elements, $(S, \ast)$ is an associative, commutativ
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** True or false? Give a proof or a witness for each.
 
 (a) A non-empty finite set with an associative binary operation is a group.
@@ -522,7 +523,7 @@ So when $S$ has at least two elements, $(S, \ast)$ is an associative, commutativ
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.05 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.05 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 5.** Supply the missing step in this proof.
 
 > *Claim.* If the class $[a]$ is invertible in $\mathbb{Z}/n$ under multiplication, then $\gcd(a, n) = 1$.
@@ -542,7 +543,7 @@ The step turns the equation $ab - qn = 1$ into a statement about divisors: any n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Give each of the following by an explicit formula, and verify that it is what is asked for.
 
 (a) A group operation on the integers whose identity is $5$.
@@ -578,7 +579,7 @@ The denominator $(1-x)(1-y) + xy$ is positive on $(0,1)$, as both terms are. The
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** A group has four elements $e, a, b, c$, its identity is $e$, and $aa = b$. Find its whole multiplication table. Then show that the table you found is the table of a group.
 
 <details>
@@ -612,17 +613,17 @@ Every entry was forced, so no other table is possible.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.08 form=true-false marking=rule level=2 check=script -->
-**Exercise 8.** Let $G$ be a group. For subsets $A, B \subseteq G$ write $AB = \lbrace ab : a \in A,\ b \in B \rbrace$. With this product, the set $\mathcal{P}(G)$ of all subsets of $G$ is a monoid whose neutral element is the one-element set $\lbrace e \rbrace$ (`grp.foundations.eg-subsets-of-a-monoid`).
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.08 form=true-false marking=rule level=2 check=attacked,script -->
+**Exercise 8.** For a group $G$ and subsets $A, B \subseteq G$ write $AB = \lbrace ab : a \in A,\ b \in B \rbrace$. With this product, the set $\mathcal{P}(G)$ of all subsets of $G$ is a monoid whose neutral element is the one-element set $\lbrace e \rbrace$ (`grp.foundations.eg-subsets-of-a-monoid`).
 
-(a) True or false: $\mathcal{P}(G)$ is a group under this product.
-(b) True or false: the non-empty subsets of $G$ form a group under this product.
-(c) Find the invertible elements of the monoid $\mathcal{P}(G)$.
+(a) True or false: for some group $G$, $\mathcal{P}(G)$ is a group under this product.
+(b) True or false: for every group $G$, the non-empty subsets of $G$ form a group under this product.
+(c) For a group $G$, find the invertible elements of the monoid $\mathcal{P}(G)$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) False, for every group $G$. (b) False, except when $G$ is trivial. (c) The one-element subsets $\lbrace g \rbrace$, $g \in G$.
+**Answer.** (a) False, for every group $G$. (b) False: a group of order $2$ is a witness, and the statement holds only for the trivial group. (c) The one-element subsets $\lbrace g \rbrace$, $g \in G$.
 
 (a) The empty set has no inverse: $\varnothing B = \varnothing$ for every $B$, since there is no product $ab$ with $a \in \varnothing$, and $\varnothing \ne \lbrace e \rbrace$. A monoid has only one neutral element, so any inverse would have to be taken with respect to $\lbrace e \rbrace$.
 
@@ -636,7 +637,7 @@ Every entry was forced, so no other table is possible.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.09 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 9.** The following proof has exactly one wrong step. Find it, and show that the claim is false.
 
 > *Claim.* For every $n \ge 2$ the non-zero classes $[1], [2], \dots, [n-1]$ of $\mathbb{Z}/n$ form a group under multiplication.
@@ -662,7 +663,7 @@ Step (3) uses "if $n$ divides $ab$ then $n$ divides $a$ or $b$", which holds whe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.10 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.10 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 10.** Let $G$ be a group, $X$ a set, $f : G \to X$ a bijection, and $x \ast y = f\big(f^{-1}(x)\, f^{-1}(y)\big)$. The lines below, in the right order, prove that $\ast$ is associative. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** The two elements $(ab)c$ and $a(bc)$ of $G$ found in the last two lines are equal, because $G$ is associative.
@@ -689,7 +690,7 @@ Line G assumes that $\ast$ is commutative, which holds only if $G$ is abelian, a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Find the order of the group $(\mathbb{Z}/2250)^\times$.
 
 <details>
@@ -716,21 +717,25 @@ The same count can be written as a product: $2250 \cdot \left(1 - \frac{1}{2}\ri
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.12 form=prove marking=judged level=2 check=none -->
-**Exercise 12.** Let $n \ge 2$, and let $U$ be the set of integers $a$ with $1 \le a \le n - 1$ and $\gcd(a, n) = 1$. For $a, b \in U$ let $a \odot b$ be the remainder of $ab$ on division by $n$. Prove that $(U, \odot)$ is an abelian group of order $\varphi(n)$, and point to the place where $n \ge 2$ is needed.
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.12 form=prove marking=judged level=2 check=attacked -->
+**Exercise 12.** Let $n \ge 2$, and let $U$ be the set of integers $a$ with $1 \le a \le n - 1$ and $\gcd(a, n) = 1$. For $a, b \in U$ let $a \odot b$ be the remainder of $ab$ on division by $n$. Prove that $(U, \odot)$ is an abelian group of order $\varphi(n)$, and point to the places where $n \ge 2$ is needed.
 
 <details>
 <summary>Solution</summary>
+
+*$\odot$ is a binary operation on $U$.* Let $a, b \in U$ and let $r$ be the remainder of $ab$ on division by $n$, so $0 \le r \le n - 1$ and $n$ divides $ab - r$. A common divisor of $r$ and $n$ divides $ab = r + (ab - r)$, and a common divisor of $ab$ and $n$ divides $r$ in the same way, so $\gcd(r, n) = \gcd(ab, n)$. And $\gcd(ab, n) = 1$: a prime dividing $ab$ and $n$ would divide $a$ or $b$, and so would be a common factor of $n$ with $a$ or with $b$. So $\gcd(r, n) = 1$. Moreover $r \ne 0$, because $\gcd(0, n) = n$, and $n \ne 1$ since $n \ge 2$. So $a \odot b = r$ lies in $U$.
 
 Let $\rho : U \to (\mathbb{Z}/n)^\times$ send $a$ to its class $[a]$. It does land in $(\mathbb{Z}/n)^\times$, because $\gcd(a, n) = 1$ makes $[a]$ invertible by [[grp.foundations.units-mod-n-form-a-group]].
 
 *$\rho$ is injective.* Two different integers in the range $1, \dots, n - 1$ differ by less than $n$, so $n$ does not divide their difference and their classes differ.
 
-*$\rho$ is surjective.* Let $[c]$ be an invertible class, and let $r$ be the remainder of $c$ on division by $n$, so $0 \le r \le n - 1$ and $[r] = [c]$. Then $\gcd(r, n) = \gcd(c, n) = 1$. Moreover $r \ne 0$, because $\gcd(0, n) = n$, and $n \ne 1$ since $n \ge 2$. So $r \in U$ and $\rho(r) = [c]$. *This is the one place where $n \ge 2$ is used.*
+*$\rho$ is surjective.* Let $[c]$ be an invertible class, and let $r$ be the remainder of $c$ on division by $n$, so $0 \le r \le n - 1$ and $[r] = [c]$. Then $\gcd(r, n) = \gcd(c, n) = 1$. Moreover $r \ne 0$, because $\gcd(0, n) = n$, and $n \ne 1$ since $n \ge 2$. So $r \in U$ and $\rho(r) = [c]$.
 
-*$\rho$ turns $\odot$ into multiplication of classes.* The remainder of $ab$ lies in the class of $ab$, so $\rho(a \odot b) = [ab] = [a][b] = \rho(a)\rho(b)$. In particular $a \odot b$ lies in $U$, being the element of $U$ in the class $[a][b]$.
+*$\rho$ turns $\odot$ into multiplication of classes.* Now that $a \odot b$ is known to lie in $U$, $\rho(a \odot b)$ is defined, and since the remainder of $ab$ lies in the class of $ab$, $\rho(a \odot b) = [ab] = [a][b] = \rho(a)\rho(b)$.
 
-Now apply [[grp.foundations.transport-of-structure]] to the bijection $f = \rho^{-1} : (\mathbb{Z}/n)^\times \to U$. For classes $[a], [b]$ with $a, b \in U$, $f([a][b]) = f(\rho(a \odot b)) = a \odot b = f([a]) \odot f([b])$. By statement 4 of the theorem, $\odot$ is the operation carried across from $(\mathbb{Z}/n)^\times$, so $(U, \odot)$ is a group, abelian because $(\mathbb{Z}/n)^\times$ is, of order $|U| = |(\mathbb{Z}/n)^\times| = \varphi(n)$. Its identity is $f([1]) = 1$. $\blacksquare$
+Now apply [[grp.foundations.transport-of-structure]] to the bijection $f = \rho^{-1} : (\mathbb{Z}/n)^\times \to U$. For classes $[a], [b]$ with $a, b \in U$, $f([a][b]) = f(\rho(a \odot b)) = a \odot b = f([a]) \odot f([b])$. By statement 4 of the theorem, $\odot$ is the operation carried across from $(\mathbb{Z}/n)^\times$, so $(U, \odot)$ is a group, abelian because $(\mathbb{Z}/n)^\times$ is, of order $|U| = |(\mathbb{Z}/n)^\times| = \varphi(n)$. Its identity is $f([1]) = 1$, since $1 \in U$. $\blacksquare$
+
+*Where $n \ge 2$ was used.* Three times, and each time in the same form, that $0$ is not coprime to $n$, or equivalently that $1$ lies in the range $1, \dots, n - 1$: in the closure step, to see that the remainder of $ab$ is not $0$; in surjectivity, to see that the remainder of $c$ is not $0$; and in naming the identity, which is $1$ because $1 \in U$.
 
 *Without $n \ge 2$.* For $n = 1$ the class $[1] = [0]$ is invertible, but its representative in the range $0, \dots, n - 1$ is $0$, which the definition of $U$ excludes. So surjectivity fails, $U$ is empty, and the statement is false: [[grp.foundations.false-coprime-residues-below-n-for-every-n]].
 
@@ -740,7 +745,7 @@ Now apply [[grp.foundations.transport-of-structure]] to the bijection $f = \rho^
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Prove that the open interval $(-1, 1)$ is an abelian group under
 
 $$x \ast y = \frac{x + y}{1 + xy} ,$$
@@ -770,13 +775,13 @@ A direct check of associativity is possible too: both $(x \ast y) \ast z$ and $x
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Fix a real number $c$ and define $x \ast y = x + y + cxy$ on the real numbers.
 
 (a) Show that $\ast$ is associative and commutative and has a neutral element. For which $c$ is $(\mathbb{R}, \ast)$ a group?
 (b) For the other values of $c$, find all $x$ that have an inverse, and describe the group they form.
-(c) Compare your answer with the non-zero reals under multiplication.
-(d) Which subsets of $\mathbb{R}$ containing $0$ are groups under $\ast$ with identity $0$? Find at least two besides the one in (b).
+(c) Is the group of (b) a group met earlier in this lesson, in disguise?
+(d) Let $c \ne 0$. Which subsets of $\mathbb{R}$ containing $0$ are groups under $\ast$ with identity $0$? Find at least two besides the one in (b).
 
 <details>
 <summary>Solution</summary>
@@ -787,15 +792,17 @@ For $c = 0$ it is the reals under addition, a group. For $c \ne 0$ it is not a g
 
 (b) Let $c \ne 0$. Solving $x \ast y = 0$ gives $y(1 + cx) = -x$. If $x \ne -1/c$ this has the solution $y = -x/(1 + cx)$, which is an inverse on both sides by commutativity; if $x = -1/c$ it has none, as in (a). So the invertible elements are all reals other than $-1/c$, and by [[grp.foundations.units-of-a-monoid]] they form an abelian group under $\ast$.
 
-(c) Let $f : \mathbb{R}^\times \to \mathbb{R} \setminus \lbrace -1/c \rbrace$, $f(t) = (t - 1)/c$. It is a bijection, with inverse $x \mapsto 1 + cx$, which is non-zero exactly when $x \ne -1/c$. And
+(c) Yes: it is the non-zero reals under multiplication, with the elements renamed. Let $c \ne 0$ and $f : \mathbb{R}^\times \to \mathbb{R} \setminus \lbrace -1/c \rbrace$, $f(t) = (t - 1)/c$. It is a bijection, with inverse $x \mapsto 1 + cx$, which is non-zero exactly when $x \ne -1/c$. And
 
 $$f(s) \ast f(t) = \frac{(s - 1) + (t - 1)}{c} + c \cdot \frac{(s-1)(t-1)}{c^2} = \frac{(s - 1) + (t - 1) + (s - 1)(t - 1)}{c} = \frac{st - 1}{c} = f(st) .$$
 
 So the group of (b) is the non-zero reals under multiplication carried across $f$ ([[grp.foundations.transport-of-structure]], statement 4). For $c = 1$ this is [[grp.foundations.eg-circle-operation]]. In words: for $c \ne 0$, the substitution $t = 1 + cx$ turns $\ast$ into multiplication.
 
-(d) Any group under $\ast$ with identity $0$ lies inside the units of the monoid (each of its elements has an inverse with respect to $0$), so inside $\mathbb{R} \setminus \lbrace -1/c \rbrace$ when $c \ne 0$. Through $f$, subsets of the non-zero reals that are groups under multiplication give subsets that are groups under $\ast$. Two examples for $c \ne 0$: the image of the positive reals, $f((0, \infty)) = \lbrace x : 1 + cx > 0 \rbrace$; and the image of the set with elements $1$ and $-1$, which is the set with elements $0$ and $-2/c$, where indeed $(-2/c) \ast (-2/c) = -4/c + 4/c = 0$. A third: the image of the non-zero rationals, the set of rationals other than $-1/c$ when $c$ is rational.
+(d) Let $c \ne 0$. Any subset $H$ that is a group under $\ast$ with identity $0$ lies inside the units of the monoid (each of its elements has an inverse with respect to $0$), so inside $\mathbb{R} \setminus \lbrace -1/c \rbrace$, the codomain of $f$. Through $f$, subsets of the non-zero reals that are groups under multiplication with identity $1$ give subsets that are groups under $\ast$ with identity $f(1) = 0$: if $K \subseteq \mathbb{R}^\times$ is such a group, then $f$ restricted to $K$ is a bijection onto $f(K)$, and by (c) the operation it carries across is $\ast$ restricted to $f(K)$, so [[grp.foundations.transport-of-structure]] applies. Conversely, if $H$ is such a group under $\ast$, then $f^{-1}$ restricted to $H$ is a bijection onto $K = f^{-1}(H)$, and the operation it carries across from $(H, \ast)$ is $(s, t) \mapsto f^{-1}(f(s) \ast f(t)) = f^{-1}(f(st)) = st$, ordinary multiplication; so $K$ is a group under multiplication, with identity $f^{-1}(0) = 1$, and $H = f(K)$. So the subsets asked for are exactly the images under $f$ of the subsets of $\mathbb{R}^\times$ that are groups under multiplication with identity $1$. Two examples: the image of the positive reals, $f((0, \infty)) = \lbrace x : 1 + cx > 0 \rbrace$; and the image of the set with elements $1$ and $-1$, which is the set with elements $0$ and $-2/c$, where indeed $(-2/c) \ast (-2/c) = -4/c + 4/c = 0$. A third: the image of the non-zero rationals, the set of rationals other than $-1/c$ when $c$ is rational.
 
-*What else a reader might find.* The set with the single element $-1/c$ is also a group under $\ast$, a trivial one, with identity $-1/c$ rather than $0$: an absorbing element is neutral for itself. Every operation of the form $x \ast y = \alpha + \beta(x + y) + \gamma xy$ that is associative and has a neutral element comes from addition or multiplication by an affine change of variable; the operation is associative exactly when $\alpha\gamma = \beta^2 - \beta$, and then, if $\gamma \ne 0$, the substitution $t = \gamma x + \beta$ turns it into multiplication, while if $\gamma = 0$ it is either $x + y + \alpha$ or the constant operation $\alpha$ of Exercise 3.
+For $c = 0$, where the question is not asked, $\ast$ is addition and $(\mathbb{R}, \ast)$ is itself the group; the subsets containing $0$ that are groups under addition with identity $0$ include $\lbrace 0 \rbrace$, the integers and the rationals.
+
+*What else a reader might find.* The set with the single element $-1/c$ is also a group under $\ast$, a trivial one, with identity $-1/c$ rather than $0$: an absorbing element is neutral for itself. Every operation on $\mathbb{R}$ of the form $x \ast y = \alpha + \beta(x + y) + \gamma xy$ that is associative and has a neutral element comes from addition or multiplication by an affine change of variable. The operation is associative exactly when $\alpha\gamma = \beta^2 - \beta$. If $\gamma \ne 0$, the substitution $t = \gamma x + \beta$ then turns it into multiplication, which has the neutral element $1$. If $\gamma = 0$, associativity forces $\beta = 0$ or $\beta = 1$. For $\beta = 1$ the operation is $x + y + \alpha$, addition carried across $x \mapsto x - \alpha$, with neutral element $-\alpha$. For $\beta = 0$ it is the constant operation $\alpha$ of Exercise 3, which is associative but has no neutral element, since $\mathbb{R}$ has more than one element; so it is not among the operations described.
 
 **Techniques.** [[tech.transport-structure-along-an-isomorphism]] in (c) and (d).
 
@@ -803,7 +810,7 @@ So the group of (b) is the non-zero reals under multiplication carried across $f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Some subsets of $\mathbb{Z}/n$ are groups under multiplication of classes even though they do not contain $[1]$. (Write $a$ for $[a]$.)
 
 (a) Show that the set with elements $2, 4, 6, 8$ of $\mathbb{Z}/10$ is a group under multiplication, and find its identity.
@@ -852,7 +859,7 @@ is a group under multiplication with identity $e$, of order $\varphi(m)$; reduct
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.16 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.group-axioms.16 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 16.** How many binary operations on a set with $n$ elements make it a group? Answer for $n = 1, 2, 3$, then for $n = 4$. Look for a way to predict the answers.
 
 <details>
@@ -902,7 +909,7 @@ Exercises 1, 2, 3, 5, 8 and 11 use none of these techniques. Each says so in its
 
 ## Connections
 
-- **What the lesson uses.** From lesson 1 of this cluster: monoids, the uniqueness of a two-sided neutral element and of two-sided inverses, and generalised associativity (named in the introduction). From arithmetic: division with remainder, Bézout's identity, and the fact on divisors of a product. The examples take from linear algebra that a square matrix is invertible exactly when its determinant is not zero.
+- **What the lesson uses.** From lesson 1 of this cluster: monoids, the uniqueness of a two-sided neutral element and of two-sided inverses, and generalised associativity; and, in single places, the laws of powers in a monoid, the monoid of maps of a set to itself, and the monoid of subsets of a monoid (all named in the introduction). From arithmetic: division with remainder, Bézout's identity, and the fact on divisors of a product. The examples take from linear algebra that a square matrix is invertible exactly when its determinant is not zero.
 - **What uses it.** Everything later in group theory. Most directly: the first consequences of the axioms in lesson 3 (`grp.foundations.cancellation`, `grp.foundations.cayley-table`), the subgroup test [[grp.foundations.subgroup]], which is closure under the three operations of formulation (b), and the structure of the unit groups mod $n$ in [[grp.zoo.units-mod-n]] and [[grp.homs.aut-of-cyclic]].
 - **What it specialises and generalises.** The theorem on units of a monoid has as special cases the symmetric groups ([[grp.foundations.eg-bijections-of-a-set]]), the general linear groups ([[grp.foundations.eg-invertible-matrices]]), the non-zero numbers and rational functions, and the unit groups mod $n$. Transport of structure is the first appearance of isomorphism ([[grp.homs.homomorphism]]); statement 2 says that the bijection is an isomorphism.
 - **What it contrasts with.** Cayley's theorem ([[grp.permutations.cayley]]) goes the other way from transport: transport starts with a group and a bare set and moves the group onto the set; Cayley's theorem starts with a group and finds it inside the bijections of its own set.
@@ -912,6 +919,19 @@ Exercises 1, 2, 3, 5, 8 and 11 use none of these techniques. Each says so in its
 
 ## Check record
 
-**Written, not yet attacked.** This lesson was written on 4 December 2026 by one agent. No second agent has re-derived its proofs or solutions, and no unit is marked `attacked`. Nothing in it has been read by a mathematician.
+**State.** Written on 4 December 2026 by one agent. Attacked once on 5 December 2026: a second agent, given only the lesson file, read the whole lesson; it re-derived the three agreement arguments of the definition, the proof of the theorem on units of a monoid, Proofs A and B of the theorem on units mod $n$, the proof of transport of structure and its consequence, every example, the four false statements and the solutions of all sixteen exercises, and recomputed their concrete claims by hand and with sympy (all agreed). It raised the ten objections below. All ten were resolved by a fix to the text; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. The units changed in this fix have not been re-attacked: [[grp.foundations.pair-two-equations]], [[grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication]] (the fact on divisors of a product, and the comparison of the two proofs), [[grp.foundations.eg-circle-operation]] (one sentence), and Exercises 3 and 8 (statements now quantified), 12 (closure proved first; every use of $n \ge 2$ listed) and 14 (parts (c) and (d) restated, the converse in (d), the case $c = 0$, and the remark on $\gamma = 0$). The introduction and the Connections section also gained three lesson-1 units.
 
-**Script.** `checks/group_axioms.py` asserts the concrete claims of the units marked `script`: the two equations of the pair (in $\mathbb{Q}$ and in $S_3$, both sides); the addition table mod $4$ and the well-definedness of the operations on residues for small $n$; the $27$ maps and $6$ bijections of a three-point set and the non-commuting pair in $S_3$; the matrices of the example on $GL_n(\mathbb{R})$ and of the example on abstract and concrete groups; the identities behind both verifications of the circle operation; the group of subsets of a three-point set under symmetric difference and the parity description; the table of the witness without associativity; the count of $16$ operations and $2$ group operations on a two-point set; the case $n = 1$ of the false statement on representatives. For the exercises it asserts the witnesses and answers of Exercises 1, 2, 4, 6, 7 (that the completion is unique among tables with each element once per row and column, and the matrix model), 8 (for the cyclic groups of orders $1$ to $4$, and the units of the subsets of $S_3$), 9, 11, 13 and 14 (the algebraic identities, with sympy), 15 (the table for $n = 10$, the examples for $n = 15$, and every subset of $\mathbb{Z}/n$ for $n \le 12$) and 16 (the counts $1, 2, 3, 16, 30$ by exhaustive search). It also checks instances that do not earn the mark: the theorem on units mod $n$ for $n < 40$, the representatives of Exercise 12 for $2 \le n < 40$, the step of Exercise 5 for $n < 30$, and the constant operation of Exercise 3 on sets of up to four elements.
+**Script.** `checks/group_axioms.py` asserts the concrete claims of the units marked `script`: the two equations of the pair (in $\mathbb{Q}$ and in $S_3$, both sides); the addition table mod $4$ and the well-definedness of the operations on residues for small $n$; the $27$ maps and $6$ bijections of a three-point set and the non-commuting pair in $S_3$; the matrices of the example on $GL_n(\mathbb{R})$ and of the example on abstract and concrete groups; the identities behind both verifications of the circle operation; the group of subsets of a three-point set under symmetric difference and the parity description; the table of the witness without associativity; the count of $16$ operations and $2$ group operations on a two-point set; the case $n = 1$ of the false statement on representatives. For the exercises it asserts the witnesses and answers of Exercises 1, 2, 4, 6, 7 (that the completion is unique among tables with each element once per row and column, and the matrix model), 8 (for the cyclic groups of orders $1$ to $4$, and the units of the subsets of $S_3$), 9, 11, 13 and 14 (the algebraic identities, with sympy, including that for $\gamma = 0$ associativity forces $\beta \in \lbrace 0, 1 \rbrace$, the neutral element $-\alpha$ for $\beta = 1$, and that $c = 0$ gives addition), 15 (the table for $n = 10$, the examples for $n = 15$, and every subset of $\mathbb{Z}/n$ for $n \le 12$) and 16 (the counts $1, 2, 3, 16, 30$ by exhaustive search). It also checks instances that do not earn the mark: the theorem on units mod $n$ for $n < 40$, the representatives of Exercise 12 for $2 \le n < 40$, the step of Exercise 5 for $n < 30$, and the constant operation of Exercise 3 on sets of up to four elements.
+
+**Objections from the first attack.**
+
+1. `x.grp.foundations.group-axioms.14`, error. *What else a reader might find* listed the constant operation $\alpha$ among the associative operations with a neutral element, but a constant operation on $\mathbb{R}$ has none (Exercise 3). Fixed: the remark now says that for $\gamma = 0$ associativity forces $\beta \in \lbrace 0, 1 \rbrace$, that $\beta = 1$ gives $x + y + \alpha$ with neutral element $-\alpha$, and that $\beta = 0$ gives the constant operation, which is associative with no neutral element and so is not among the operations described; the script asserts the case split.
+2. `x.grp.foundations.group-axioms.14`, gap. Part (d) was posed for every real $c$ but answered only for $c \ne 0$ ("besides the one in (b)" has no referent when $c = 0$), and "which subsets" was answered in one direction only. Fixed: part (d) now begins "Let $c \ne 0$"; the solution proves the converse by transporting back along $f^{-1}$ restricted to the subset, so the subsets asked for are exactly the images under $f$ of the multiplicative subgroups of $\mathbb{R}^\times$; and a sentence on $c = 0$ gives $\lbrace 0 \rbrace$, the integers and the rationals.
+3. `x.grp.foundations.group-axioms.12`, gap. The solution wrote $\rho(a \odot b)$ before showing that $a \odot b$ lies in $U$, the domain of $\rho$, and then inferred that it does from an unstated argument. Fixed: a new first paragraph proves closure directly ($\gcd(r, n) = \gcd(ab, n) = 1$ for the remainder $r$ of $ab$, and $r \ne 0$ since $n \ge 2$), and only then computes $\rho(a \odot b) = [a][b]$.
+4. `x.grp.foundations.group-axioms.12`, nit. "This is the one place where $n \ge 2$ is used" was not accurate: the identity $1$ needs $1 \in U$, and the closure step uses $n \ge 2$ again. Fixed: the sentence is gone; a paragraph *Where $n \ge 2$ was used* lists the three places (closure, surjectivity, the identity), each the fact that $0$ is not coprime to $n$; the statement now asks for "the places".
+5. `x.grp.foundations.group-axioms.03`, unclear. The true-false statement had no definite verdict, since for a given set $S$ it is true when $S$ has one element; the solution read in a quantifier the statement did not contain. Exercise 8(b) had the same shape. Fixed: Exercise 3 now asks about every non-empty set $S$ and every $u \in S$ (answer: false, witness any two-element set); Exercise 8 no longer fixes $G$ in its lead-in, and (a), (b), (c) now say "for some group", "for every group" and "for a group" (answers unchanged in substance: (a) false for every group, (b) false with a group of order $2$ as witness).
+6. `grp.foundations.pair-two-equations`, unclear. The answer said both calculations used exactly four facts and then that Case 1 "used" commutativity, which the displayed calculation does not. Fixed: "Case 1 has a further property that the calculation did not use: fractions commute".
+7. `grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication`, nit. The justification of "if $n$ divides $am$ and $\gcd(a, n) = 1$ then $n$ divides $m$" stopped at each prime power dividing $m$. Fixed: it now concludes that for every prime the exponent in $m$ is at least that in $n$, and therefore $n$ divides $m$.
+8. `grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication`, nit. The comparison of the two proofs spoke of "non-zero" elements of a structure with no zero. Fixed: it now says that in a finite commutative monoid every element that can be cancelled is invertible, and in particular that in a finite commutative ring with no zero divisors every non-zero element is invertible.
+9. `x.grp.foundations.group-axioms.14`, nit. Part (c), "compare your answer with the non-zero reals under multiplication", pointed at the group to transport from; and [[grp.foundations.eg-circle-operation]] said Exercise 14 transports for every real $c$, false for $c = 0$. Fixed: (c) now asks whether the group of (b) is a group met earlier in the lesson, in disguise, and the solution opens with the answer; the example now says "any real $c \ne 0$".
+10. `x.grp.foundations.group-axioms.16`, nit. Exercise 16, Exercise 8 and the example on bijections cite the lesson-1 units `grp.foundations.powers-in-a-monoid`, `grp.foundations.eg-subsets-of-a-monoid` and `grp.foundations.eg-maps-of-a-set-under-composition`, which the introduction and Connections did not list. Fixed: the introduction now names all three with where each is used, and *What the lesson uses* in Connections mentions them.

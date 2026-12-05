@@ -263,6 +263,17 @@ def test_unresolved_reference(lib):
     assert len(r.errors) == 1 and "unresolved reference [[grp.demo.no-such-thing]]" in r.errors[0], r.stdout
 
 
+def test_reference_to_id_in_cluster_plan_resolves(lib):
+    # a cluster with no blueprint file keeps its plan in its own directory; its ids may be cited
+    lib.write("lessons/groups/demonstration/plan.yaml", "lessons:\n  - slug: later\n    owns: [grp.demo.planned-thing]\n")
+    lib.edit(LESSON, "see also the cluster [[grp.demo]]", "see also [[grp.demo.planned-thing]]")
+    r = lib.check("--no-math")
+    assert r.returncode == 1, r.stdout  # the blueprint file exists, so the plan is not read
+    (lib.root / "lessons/blueprint/grp.demo.yaml").unlink()
+    r = lib.check("--no-math")
+    assert not any("grp.demo.planned-thing" in e for e in r.errors), r.stdout
+
+
 def test_missing_solution(lib):
     lib.edit(LESSON, "<details><summary>Solution</summary>", "")
     r = lib.check("--no-math")

@@ -135,6 +135,18 @@ def walk_strings(node, keys):
             yield from walk_strings(x, keys)
 
 
+def walk_all_strings(node):
+    """Every string at any depth: mapping values and list items."""
+    if isinstance(node, dict):
+        for v in node.values():
+            yield from walk_all_strings(v)
+    elif isinstance(node, list):
+        for x in node:
+            yield from walk_all_strings(x)
+    elif isinstance(node, str):
+        yield node
+
+
 def walk_mappings(node):
     if isinstance(node, dict):
         yield node
@@ -378,6 +390,7 @@ class Library:
         dirs = sorted(p for p in groups.iterdir() if p.is_dir()) if groups.is_dir() else []
         for d in dirs:
             self.load_proposals(d)
+            self.load_plan(d)
             for p in sorted(d.glob("*.md")):
                 m = LESSON_FILE_RE.match(p.name)
                 if m:
@@ -440,6 +453,16 @@ class Library:
         path = self.dir / "techniques" / "registry.yaml"
         if path.is_file():
             self.known |= set(walk_strings(load_yaml(path, self.rel(path), self.log), {"id"}))
+
+    def load_plan(self, d: Path) -> None:
+        """A cluster whose plan is its own plan.yaml, not a blueprint file: its planned ids may be cited."""
+        path = d / "plan.yaml"
+        cluster = self.dir_to_cluster.get(d.name)
+        if not path.is_file() or not cluster or (self.dir / "blueprint" / f"{cluster}.yaml").is_file():
+            return
+        data = load_yaml(path, self.rel(path), self.log, (d.name,))
+        pattern = re.compile(rf"{re.escape(cluster)}\.[a-z0-9][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)?")
+        self.known |= {s for s in walk_all_strings(data) if pattern.fullmatch(s)}
 
     def load_proposals(self, d: Path) -> None:
         path = d / "proposals.yaml"

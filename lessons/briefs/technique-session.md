@@ -1,8 +1,22 @@
 # Brief for a technique session
 
-You are one of two sessions writing Archē's **technique lessons** on group theory. Eighteen other sessions are each writing the lessons of one cluster at the same time. An orchestrating session wrote the format, the plans and the technique registry, and will merge your branch. No person is watching your session, so do not stop to ask: decide, record the decision, and go on.
+You are one of the sessions writing Archē's **technique lessons** on group theory. Eighteen other sessions are each writing the lessons of one cluster at the same time. An orchestrating session wrote the format, the plans and the technique registry, and will merge your branch. No person is watching your session, so do not stop to ask: decide, record the decision, and go on.
 
 Your prompt names your **families** of the registry, your **branch**, the **models** to use and the time to stop.
+
+## Second run (from 5 December 2026)
+
+The first run was cut short on 4 December with work in flight, and what had not been pushed was lost. Where these rules differ from the rest of this brief, they win.
+
+- **Models.** Every subagent, of every kind, runs on the one model named in your prompt; never leave the model unset. Call no advisor or reviewer tool other than these subagents.
+- **Two at a time.** Keep two techniques in the loop at once, not three or four, and take each through attack, fix, second attack and gate before starting another.
+- **Four sessions.** Four technique sessions run at once, each with its own families of the registry; your prompt names yours.
+- **Start from what is there.** `lessons/techniques/` may already hold technique lessons. Do not rewrite another session's lesson.
+- **Push early and often.** Commit and push after the writer, after the fixer and after the second attack, each time with a true Check record. A lesson pushed before its attack says so: `attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}`.
+- **The gate before every commit.** A lesson that does not pass `python3 tools/check_lessons.py --run-checks` yet is committed under `lessons/techniques/drafts/`, with its script beside it, not at `lessons/techniques/<slug>.md` or in `checks/`. Never push a lesson or a script in `checks/` that fails the gate.
+- **Your ids only.** Define units only with ids of your own technique lessons.
+- **Then stop.** When your families' techniques that meet the brief's bar are written, attacked and fixed, push, give the short report and stop.
+- **Proposed techniques.** The clusters' `proposals.yaml` files propose further techniques. You may write a lesson on a proposed technique that belongs to your families; cite it by its proposed id.
 
 ## Read first, and only this
 

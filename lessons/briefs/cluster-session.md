@@ -4,6 +4,23 @@ You are one of several sessions writing Archē's test lessons on group theory at
 
 Your prompt names your **cluster id**, your **cluster directory**, your **branch**, the **models** to use, and a **must-cover list**.
 
+## Second run (from 5 December 2026)
+
+The first run was cut short on 4 December with work in flight, and what had not been pushed was lost. Its pushed lessons are merged. Where these rules differ from the rest of this brief, they win.
+
+- **Models.** Every subagent, of every kind (planners, writers, attackers, fixers and checkers alike), runs on the one model named in your prompt; never leave the model unset. Call no advisor or reviewer tool other than these subagents.
+- **Start from what is there.** Your directory may already hold lessons, check scripts, a README, `proposals.yaml` and a `plan.yaml` from the first run. Keep their file names and every id in them. Your prompt lists the lessons already written and whether each has been attacked.
+- **Attack what was not attacked.** Every lesson in your directory whose Check record says it has not been attacked goes through steps 2 to 5 of the loop below. Start these at once, alongside the first new lessons.
+- **Push early and often.** The run can be cut off at any moment. Commit and push after the writer, after the fixer and after the second attack, each time with a true Check record, not only when a lesson is finished. A lesson pushed before its attack says so.
+- **The gate before every commit.** A lesson that does not pass `python3 tools/check_lessons.py --cluster <directory> --run-checks` yet is committed under `lessons/groups/<directory>/drafts/`, with its script beside it in `drafts/`, not under its `NN-` name or in `checks/`. Move it back when it passes. Never push an `NN-` lesson or a script in `checks/` that fails the gate.
+- **Two at a time.** Keep two lessons in the loop at once, not three or four, and take each through attack, fix, second attack and gate before starting another. A cut-off then loses less.
+- **Your namespace only.** Define units only with ids of your own cluster. A proof of another cluster's statement, or a unit another cluster should own, goes in `proposals.yaml` (`cross_cluster_proofs` or `requests`), not into a lesson.
+- **The attack record.** A lesson not yet attacked has `attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}`. After its attacks, `note` says how many rounds there were and what each examined, for example `"two rounds: round 1 read the whole lesson; round 2 the 14 changed units"`.
+- **Coverage as you go.** Write `coverage.yaml` now from the lessons already in your directory, and update it in the same commit as every lesson. It is a mapping from each item number of your must-cover list to the list of unit ids that cover it, with `[]` for an item not yet covered: `12: [grp.cosets.lagrange, x.grp.cosets.lagrange.04]`. To see what a lesson covers without reading it in full, list its units with `grep -n -A2 '<!-- unit:' <file>`. Item numbers and unit ids only.
+- **Citing other clusters.** An id resolves if it is an anchor in `clusters.yaml`, an id in a blueprint file or in a cluster's own `plan.yaml`, or a unit of a merged lesson. An id you need that exists in none of these goes in `proposals.yaml` under `requests`, not into a lesson.
+- **Stay current.** Before each new batch, run `git fetch origin claude/optimistic-davinci-si3bfk && git merge --no-edit FETCH_HEAD`.
+- **Then stop.** In this run, the section "When the route is finished" below does not apply. When every lesson of your plan is written, attacked and fixed, every lesson listed in your prompt as not attacked has been attacked, and `coverage.yaml` is complete, set `Status: complete`, run the three checks, push, give the short report and stop.
+
 ## Read first, and only this
 
 1. `CLAUDE.md`: the research-phase notice and the test-lesson ruling at the top. The rest describes an older model.

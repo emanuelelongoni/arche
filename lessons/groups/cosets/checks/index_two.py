@@ -496,6 +496,12 @@ tr = lambda x: (x[0][0] + x[1][1]) % 3
 neg3 = lambda x: tuple(tuple((-c) % 3 for c in row) for row in x)
 assert all(matmul(x, x, 3) == tuple(tuple(((tr(x) * x[i][j]) - I2[i][j]) % 3 for j in range(2)) for i in range(2))
            for x in SL23.el)
+# the direct 2 x 2 check x^2 - (a + d) x + (ad - bc) I = 0, for all 81 matrices over F_3 (round 2)
+for a, b, c, d in product(range(3), repeat=4):
+    x = ((a, b), (c, d))
+    x2 = matmul(x, x, 3)
+    assert all((x2[i][j] - (a + d) * x[i][j] + (a * d - b * c) * I2[i][j]) % 3 == 0
+               for i in range(2) for j in range(2))
 byt = {t: [x for x in SL23.el if tr(x) == t] for t in range(3)}
 assert len(byt[0]) == 6 and len(byt[1]) == 9 and len(byt[2]) == 9
 assert all(matmul(x, x, 3) == minus and SL23.order(x) == 4 for x in byt[0])
@@ -612,6 +618,8 @@ assert S3.left(t13, K) == frozenset([t13, c123])
 assert pmul(t13, pmul(t12, t13)) == t23 and t23 not in K and t23 not in S3.left(t13, K)
 assert S3.left(t13, K) == frozenset([t13, c123]) and t23 in S3.left(t23, K)
 assert len(S3.left_cosets(K)) == 3 and S3.left(t13, K) != S3.el - K   # gK is not the complement
+assert S3.left_cosets(K) == {K, frozenset([t13, c123]), frozenset([t23, c132])}   # Proof A: three cosets
+assert S3.right(K, t13) == frozenset([t13, c132]) != S3.left(t13, K)                 # Kg is the other half
 # the action of S_3 on its three cosets of K: (1 2) fixes K and moves the two other cosets
 cos = list(S3.left_cosets(K))
 moved = [C for C in cos if S3.left(t12, C) != C]

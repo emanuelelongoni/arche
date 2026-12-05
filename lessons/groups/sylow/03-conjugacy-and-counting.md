@@ -11,13 +11,13 @@ assumes:
   - id: grp.sylow.normal-iff-unique
     reason: The statement is taken from the first lesson of the cluster; this lesson adds a second proof of it, by conjugacy.
   - id: grp.actions.fixed-point-congruence
-    reason: Each proof of conjugacy, both proofs of the congruence for n_p, and the congruence modulo a higher power count the fixed points of a p-group acting on a finite set.
+    reason: Both proofs of conjugacy, both proofs of the congruence for n_p, the index factorisation (through step 4 of Proof A of conjugacy), Proof B of containment, and Exercises 11, 13, 14 and 19 count the fixed points of a p-group acting on a finite set.
   - id: grp.actions.orbit-stabiliser
-    reason: The counting theorem reads n_p as the size of an orbit under conjugation with stabiliser the normaliser; the congruence modulo a higher power computes the orbits of one Sylow subgroup on the others.
+    reason: The counting theorem reads n_p as the size of an orbit under conjugation with stabiliser the normaliser; the index factorisation computes the number of conjugates of S as [G:N(S)] in the same way; the congruence modulo a higher power computes the orbits of one Sylow subgroup on the others.
   - id: grp.actions.cauchy
     reason: The lemma on the normaliser applies Cauchy's theorem to the quotient of the normaliser by the Sylow subgroup.
   - id: grp.actions.coset-action
-    reason: Proof B of the conjugacy theorem and the second proof of the congruence let a p-subgroup act on the left cosets of a subgroup by left multiplication.
+    reason: Proof B of the conjugacy theorem, the second proof of the congruence and Proof B of containment let a p-subgroup act on the left cosets of a subgroup by left multiplication.
   - id: grp.cosets.normaliser
     reason: The normaliser of a Sylow subgroup appears in the lemma and in the counting theorem, as the stabiliser of the subgroup under conjugation.
   - id: grp.cosets.product-is-subgroup
@@ -34,6 +34,8 @@ assumes:
     reason: The lemma pulls a subgroup of order p of N(S)/S back to a subgroup of N(S) that contains S with index p.
   - id: grp.homs.first-isomorphism
     reason: Proof B of the lemma computes the order of the image of a p-subgroup in N(S)/S.
+  - id: grp.homs.second-isomorphism
+    reason: Not on the default route; the first solution of Exercise 12 uses PN/N isomorphic to P/(P cap N) to see that |PN/N| is a power of p.
 techniques: [tech.act-by-conjugation-on-subgroups, tech.restrict-the-action-to-a-subgroup, tech.count-fixed-points-mod-p, tech.interpret-the-fixed-points, tech.act-on-cosets, tech.turn-coset-equality-into-membership, tech.multiply-by-a-normal-subgroup, tech.lift-from-a-quotient, tech.squeeze-by-coprime-divisibility, tech.slide-across-the-diamond, tech.choose-an-extremal-object, tech.narrow-the-sylow-count, tech.count-elements-by-order, tech.count-elements-until-no-room, tech.normalise-a-sylow-intersection, tech.use-the-smallest-prime-divisor, tech.compare-sizes-to-force-equality, tech.recognise-a-product-from-inside, tech.project-onto-a-factor, tech.realise-inside-a-concrete-group, tech.tabulate-and-guess, tech.test-against-infinite-groups, tech.ask-what-the-proof-used]
 connections:
   - from: grp.sylow.conjugacy
@@ -74,7 +76,7 @@ connections:
     reason: In a finite solvable group Hall's theorem gives existence and conjugacy for a set of primes; for a single prime it is the existence and conjugacy of Sylow p-subgroups of a solvable group.
 checks:
   scripts: [checks/conjugacy_and_counting.py]
-  attack: {date: 2026-12-05, objections: 12, open: 0, note: "one round so far: round 1 read the whole lesson (error 1, gap 2, unclear 5, nit 4; all 12 accepted and fixed); a second round on the 18 changed units and on the error and gap units is to follow"}
+  attack: {date: 2026-12-05, objections: 17, open: 0, note: "two rounds: round 1 read the whole lesson (error 1, gap 2, unclear 5, nit 4; all 12 accepted and fixed); round 2 the 18 units changed after round 1 and the units of the round-1 error and gaps (nit 5; all accepted and fixed by small edits); the small edits after round 2 have not been re-examined"}
 ---
 
 # Conjugacy, the number of Sylow subgroups, and the Sylow theorems
@@ -164,10 +166,10 @@ What each part rests on, in this lesson's order of proof:
 | Part | Rests on |
 |---|---|
 | the lemma on the normaliser | Cauchy's theorem, the product formula, Lagrange's theorem, the quotient group, the correspondence theorem |
-| conjugacy and containment (Proof A) | the lemma and the fixed-point congruence |
-| the congruence for $n_p$ | the lemma and the fixed-point congruence; not conjugacy |
-| the formula $n_p = [G : N_G(S)]$ | conjugacy and the orbit–stabiliser theorem |
-| a maximal $p$-subgroup has order $p^n$ | the lemma, the fixed-point congruence, orbit–stabiliser; not conjugacy, not the existence theorem |
+| conjugacy and containment (Proof A) | the lemma, (F2) and the fixed-point congruence; (F1) for containment |
+| the congruence for $n_p$ | the lemma, (F2) and the fixed-point congruence; not conjugacy |
+| the formula $n_p = [G : N_G(S)]$ | conjugacy, (F2) and the orbit–stabiliser theorem |
+| a maximal $p$-subgroup has order $p^n$ | the lemma, (F2), the fixed-point congruence, orbit–stabiliser, the multiplicativity of the index; not conjugacy, not the existence theorem |
 | existence | (F1) for the trivial subgroup, then the line above |
 | $n_p$ divides $m$ | the formula for $n_p$ and the order $p^n$ |
 | normal exactly when alone | conjugacy, containment |
@@ -186,7 +188,7 @@ For $j = 1$ the hypothesis of part 2 always holds, and part 2 is the congruence 
 
 ## Proofs
 
-The proofs come in this order: the lemma; conjugacy; the number $n_p$; the order of a maximal $p$-subgroup, and with it existence; containment; the criterion for normality; the collected statement; the congruence modulo a higher power. One reference points forward: part 3 of the counting theorem uses the order of a maximal $p$-subgroup, which is proved in the units after it, by Proof A, without the counting theorem. So the order of dependence is: the lemma; conjugacy; parts 1 and 2 of the counting theorem; the full order (Proof A uses only step 4 of the proof of conjugacy); existence; part 3 of the counting theorem; and the rest as listed. There is no circle. Only two proofs use the existence theorem of the previous lesson, Proof B of conjugacy and Proof B of the full order, and each of them says so; no other proof in this lesson uses it.
+The proofs come in this order: the lemma; conjugacy; the number $n_p$; the order of a maximal $p$-subgroup, and with it existence; containment; the criterion for normality; the collected statement; the congruence modulo a higher power. One reference points forward: part 3 of the counting theorem uses the order of a maximal $p$-subgroup, which is proved in the units after it, by Proof A, without the counting theorem. So the order of dependence is: the lemma; conjugacy; parts 1 and 2 of the counting theorem; the full order (Proof A of the full order uses steps 1 to 4 of Proof A of conjugacy, not its conclusion); existence; part 3 of the counting theorem; and the rest as listed. There is no circle. Only two proofs use the existence theorem of the previous lesson, Proof B of conjugacy and Proof B of the full order, and each of them says so; no other proof in this lesson uses it.
 
 <!-- unit: kind=proof id=grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy of=grp.sylow.normaliser-p-elements check=attacked -->
 **Proof A of the lemma: absorb $T$ into $S$, then look for an element of order $p$ in the quotient.**
@@ -409,6 +411,8 @@ Suppose $S$ is normal, and let $T$ be a $p$-subgroup. By [[grp.sylow.containment
 **Proof of the collected statement.**
 
 *Idea.* Each part has been proved above; this unit only says where.
+
+Throughout, conjugacy, containment, the counting theorem and the full order are taken with their Proofs A, none of which uses the existence theorem of the previous lesson; their Proofs B of conjugacy and of the full order do use it, and are not needed here.
 
 *Part 1.* By (F1) there is a Sylow $p$-subgroup, and by Proof A of [[grp.sylow.maximal-has-full-order]] it has order $p^n$. That is the fourth proof of existence, [[grp.sylow.existence.proof-maximal-subgroup-index]], and it does not use the existence theorem of the previous lesson. A subgroup of order $p^n$ is a Sylow $p$-subgroup by (F3), and a Sylow $p$-subgroup has order $p^n$ by [[grp.sylow.maximal-has-full-order]].
 
@@ -892,7 +896,7 @@ In particular the number is not $0$, which is (F1) again. For $T = \lbrace e \rb
 
 *$\operatorname{Syl}_p(N) \subseteq \operatorname{Syl}_p(G)$.* Let $Q$ be a Sylow $p$-subgroup of $N$. By (F1), $Q \le P$ for some Sylow $p$-subgroup $P$ of $G$. By the first part $P \le N$, so $P$ is a $p$-subgroup of $N$ containing $Q$, and $P = Q$. $\blacksquare$
 
-*A second solution, by orders and conjugacy.* $|N| = |G|/[G:N]$ is divisible by $p^n$, the full power of $p$ in $|G|$. So a Sylow $p$-subgroup $Q$ of $N$ has order $p^n$ ([[grp.sylow.maximal-has-full-order]] in $N$) and is a Sylow $p$-subgroup of $G$ by (F3). Any Sylow $p$-subgroup of $G$ is $gQg^{-1}$ for some $g$ ([[grp.sylow.conjugacy]]), and $gQg^{-1} \le gNg^{-1} = N$. Such a subgroup $gQg^{-1}$ has order $p^n$, the full power of $p$ in $|N|$, so it is a Sylow $p$-subgroup of $N$ by (F3) applied in $N$. So every Sylow $p$-subgroup of $G$ lies in $N$ and is one of $N$, and every Sylow $p$-subgroup of $N$ is one of $G$: $\operatorname{Syl}_p(N) = \operatorname{Syl}_p(G)$.
+*A second solution, by orders and conjugacy.* $|N| = |G|/[G:N]$ is divisible by $p^n$, the full power of $p$ in $|G|$. Let $Q$ be a Sylow $p$-subgroup of $N$; one exists by (F1) applied in $N$. It has order $p^n$ ([[grp.sylow.maximal-has-full-order]] in $N$) and is a Sylow $p$-subgroup of $G$ by (F3). Any Sylow $p$-subgroup of $G$ is $gQg^{-1}$ for some $g$ ([[grp.sylow.conjugacy]]), and $gQg^{-1} \le gNg^{-1} = N$. Such a subgroup $gQg^{-1}$ has order $p^n$, the full power of $p$ in $|N|$, so it is a Sylow $p$-subgroup of $N$ by (F3) applied in $N$. So every Sylow $p$-subgroup of $G$ lies in $N$ and is one of $N$, and every Sylow $p$-subgroup of $N$ is one of $G$: $\operatorname{Syl}_p(N) = \operatorname{Syl}_p(G)$.
 
 **Techniques.** [[tech.slide-across-the-diamond]], [[tech.squeeze-by-coprime-divisibility]].
 
@@ -1207,7 +1211,19 @@ Exercises 7, 10 and 15 use no technique from the registry; each says in its solu
 
 Open after round 1: none. Rejected: none. Disputed: none.
 
-**Units whose text changed after round 1:** [[grp.sylow.counting-mod-higher-power]], [[grp.sylow.sylow-theorems]] (the table), [[grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient]] (the comparing paragraph, which sits inside this unit), [[grp.sylow.conjugacy.proof-fixed-coset]] (the comparing paragraph), [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]], [[grp.sylow.counting.proof-fixed-cosets-of-the-sylow]] (the comparing paragraph: the exponent and one reference), [[grp.sylow.maximal-has-full-order.proof-index-factorisation]], [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.sylow-theorems.proof-assemble]], [[grp.sylow.counting-mod-higher-power.proof-orbits-of-one-sylow]] (exponent only), [[grp.sylow.eg-sylow-subgroups-of-s4]] (exponent only), [[grp.sylow.eg-order-twenty]] (exponent only), [[grp.sylow.eg-higher-power-congruence]] (exponent only), [[grp.sylow.false-converse-of-higher-power-congruence]], [[grp.sylow.false-conjugacy-in-infinite-groups]], [[x.grp.sylow.conjugacy-and-counting.12]], [[x.grp.sylow.conjugacy-and-counting.16]] (exponent only), [[x.grp.sylow.conjugacy-and-counting.17]] (exponent only). Outside the units, the front matter, the introduction to the Proofs, the techniques section, the connections and this record changed. The changed units have not yet been re-examined by an attacker; a second round, on these units and on the units of the error and the two gaps, is to follow. Every unit is marked `attacked` because the round 1 attacker read and examined all of them.
+**Units whose text changed after round 1:** [[grp.sylow.counting-mod-higher-power]], [[grp.sylow.sylow-theorems]] (the table), [[grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient]] (the comparing paragraph, which sits inside this unit), [[grp.sylow.conjugacy.proof-fixed-coset]] (the comparing paragraph), [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]], [[grp.sylow.counting.proof-fixed-cosets-of-the-sylow]] (the comparing paragraph: the exponent and one reference), [[grp.sylow.maximal-has-full-order.proof-index-factorisation]], [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.sylow-theorems.proof-assemble]], [[grp.sylow.counting-mod-higher-power.proof-orbits-of-one-sylow]] (exponent only), [[grp.sylow.eg-sylow-subgroups-of-s4]] (exponent only), [[grp.sylow.eg-order-twenty]] (exponent only), [[grp.sylow.eg-higher-power-congruence]] (exponent only), [[grp.sylow.false-converse-of-higher-power-congruence]], [[grp.sylow.false-conjugacy-in-infinite-groups]], [[x.grp.sylow.conjugacy-and-counting.12]], [[x.grp.sylow.conjugacy-and-counting.16]] (exponent only), [[x.grp.sylow.conjugacy-and-counting.17]] (exponent only). Outside the units, the front matter, the introduction to the Proofs, the techniques section, the connections and this record changed. These units, with the units of the error and the two gaps, were re-examined in round 2, below. Every unit is marked `attacked` because the round 1 attacker read and examined all of them.
+
+**Attack, round 2 (5 December 2026).** A fresh attacking agent, given only the lesson file, read the front matter, the facts (F1) to (F3), the introduction to the Proofs, this record and the 18 units listed above as changed after round 1, together with the units they cite or that cite them: Proof A of the lemma, Proof A of conjugacy, Proof B of the full order, both proofs of containment, the second proof of [[grp.sylow.normal-iff-unique]], Exercises 13, 14, 18 and 19, the techniques section and the connections. These include the units of the round-1 error and gaps. It re-derived every listed proof and solution by hand and retraced the route to existence through the new part 1 of the collected statement: Proof A of the full order uses steps 1 to 4 of Proof A of conjugacy, part 3 of the lemma, the orbit–stabiliser theorem and the multiplicativity of the index, none of which uses the existence, counting or conjugacy theorems, so there is no circle; and only Proof B of conjugacy and Proof B of the full order cite [[grp.sylow.existence]]. It brute-forced the family $D_k$ in its own Python for $j = 2, 3, 4$ ($D_{10}$, $D_{36}$, $D_{136}$: $n_2 = 5, 9, 17$, Sylow orders $4, 8, 16$, every intersection $\langle c \rangle$ of index $2$, orbit sizes $1, 2, 2$; $1, 2^4$; $1, 2^8$), and recomputed Exercise 17 in $S_3 \times S_3$, Exercise 16 in $C_3 \times A_4$, the infinite dihedral witness, the Sylow $2$-subgroups of $S_4$ and the claims about $A_5$ and $A_6$; all agreed with the lesson. It found the round-1 error and both gaps resolved, and this record accurate. Counts: error 0, gap 0, unclear 0, nit 5. The writer checked each again before answering it.
+
+1. *Nit: the proof of the collected statement names "Proof A" only once* ([[grp.sylow.sylow-theorems.proof-assemble]]). Accepted: its closing "Not the existence theorem" is true only with the Proofs A of conjugacy, containment, counting and the full order, since conjugacy and the full order also have Proofs B that use existence. Fixed: one sentence added after the *Idea* saying that those four are taken with their Proofs A, none of which uses the existence theorem.
+2. *Nit: two rows of the table leave out what the proofs use* ([[grp.sylow.sylow-theorems]]). Accepted. The row for the full order now adds (F2) and the multiplicativity of the index, and the row for the congruence adds (F2). For the same reason (F2) is added to the rows for conjugacy and for the formula $n_p = [G : N_G(S)]$, whose proofs list it, and (F1) to the row for containment.
+3. *Nit: "Proof A uses only step 4 of the proof of conjugacy"* (the introduction to the Proofs, not a unit). Accepted: step 4 rests on steps 1 to 3, and Proof A was not named. Fixed: "Proof A of the full order uses steps 1 to 4 of Proof A of conjugacy, not its conclusion".
+4. *Nit: three reasons in the front matter's `assumes` do not match the proofs* (not a unit). Accepted after checking each *Uses* line: the proof of the congruence modulo a higher power does not use the fixed-point congruence. Fixed: the reason for [[grp.actions.fixed-point-congruence]] now names both proofs of conjugacy, both proofs of the congruence, the index factorisation, Proof B of containment and Exercises 11, 13, 14 and 19; the reason for [[grp.actions.orbit-stabiliser]] adds the index factorisation; the reason for [[grp.actions.coset-action]] adds Proof B of containment.
+5. *Nit: Exercise 12* ([[x.grp.sylow.conjugacy-and-counting.12]]). Accepted. The second solution now says that a Sylow $p$-subgroup $Q$ of $N$ exists by (F1) applied in $N$. On the second point: the format asks `assumes` to list what the default route takes as known, and exercises are meant to draw on other lessons without saying so, so the citation of [[grp.homs.second-isomorphism]] in the first solution was not an error; the entry has been added to `assumes` anyway, marked as used only by Exercise 12.
+
+Open after round 2: none. Rejected: none. Disputed: none.
+
+**Units whose text changed after round 2:** [[grp.sylow.sylow-theorems]] (the table), [[grp.sylow.sylow-theorems.proof-assemble]] (one sentence), [[x.grp.sylow.conjugacy-and-counting.12]] (one clause). Outside the units, the front matter (three `assumes` reasons, one new `assumes` entry, `checks.attack`), the introduction to the Proofs and this record changed. These edits have not been re-examined by an attacker, and no further round is planned. None of them adds a concrete claim, so the script is unchanged.
 
 **Script.** `checks/conjugacy_and_counting.py` finds Sylow subgroups by formulation (A), without using their order: starting from the trivial subgroup it enlarges each $p$-subgroup found by one $p$-element at a time, which reaches every $p$-subgroup, and keeps those that no single element enlarges, which are exactly the maximal $p$-subgroups. Each time it does so, it asserts for that group and prime: every maximal $p$-subgroup found has order $p^n$; they form one conjugacy class; $n_p = [G : N_G(S)]$; $n_p \equiv 1 \pmod p$; $n_p$ divides $m$; $p \nmid [N_G(S) : S]$; and every $p$-element of $N_G(S)$ lies in $S$. This is done for $S_3$, $A_4$, $S_4$, $A_5$, $A_6$, $D_4$, $D_6$, $D_{10}$, the dihedral groups $D_k$ for the $k$ used, the group of order $20$ of maps modulo $5$, $C_{20}$, the four groups of order $30$, $S_3 \times C_3$, $S_3 \times S_3$, $C_3 \times A_4$, $A_4 \times A_4$ and $A_4 \times G_7$ (for $p = 3$), the groups $D_{36}$ and $D_{136}$, and the groups of maps modulo $7$, $13$ and $19$.
 
@@ -1222,4 +1238,4 @@ The units marked `script` have all their concrete claims asserted:
 
 The script also asserts **instances only**, which do not earn the mark `script`: the conjugation formulas and the parity invariant for the infinite dihedral group in a window of maps; the statements of Exercises 9, 10, 11, 12, 13, 14 and 15(a) on several small groups (for Exercises 11 and 14 over every $p$-subgroup of each group); and for Exercise 18 the values $n_2(D_k) = k$ for odd $k \le 15$ and $n_3 = 4, 7, 10, 13, 16, 19, 25, 28$ in the groups named. The script asserts nothing about the value $22$ in Exercise 18: the theorem quoted there is not proved in this lesson and not checked.
 
-**Not checked by a script.** The general proofs. The non-circularity of the route (the lemma, then step 4 of Proof A of conjugacy, then the index factorisation, then existence) rests on reading the *Uses* lines; the round 1 attacker retraced it and found no circle.
+**Not checked by a script.** The general proofs. The non-circularity of the route (the lemma, then step 4 of Proof A of conjugacy, then the index factorisation, then existence) rests on reading the *Uses* lines; the attackers of rounds 1 and 2 each retraced it and found no circle.

@@ -366,7 +366,9 @@ instances("grp.cosets.false-compatible-partition-in-a-monoid", "compatibility of
 # --- grp.cosets.eg-squaring-on-residues --------------------------------------------------
 assert (5 - 3) % 2 == 0 and 3 ** 2 == 9 and 5 ** 2 == 25 and 9 != 25
 assert all((a * a) % 2 == ((a + 2 * k) ** 2) % 2 for a in range(-20, 20) for k in range(-20, 20))
-assert all(((a + 2 * k) ** 2 - a * a) % 4 == 0 for a in range(0, 40, 2) for k in range(-20, 20))
+assert all(((a + 2 * k) ** 2 - a * a) % 4 == 0 for a in range(-40, 40) for k in range(-20, 20))
+assert (3 - 1) % 2 == 0 and (1 - 3) % 4 != 0
+assert all((a * a - a) % 2 == 0 for a in range(-50, 50))
 assert all((x * x) % 2 == x % 2 for x in range(-50, 50))
 done("grp.cosets.eg-squaring-on-residues")
 
@@ -402,6 +404,9 @@ QS = quotient(S4, V)
 assert len(QS.el) == 6 and not QS.abelian() and iso(QS, S3)
 x12, x123 = P([[1, 2]], 4), P([[1, 2, 3]], 4)
 assert pmul(x12, x123) not in S4.left(pmul(x123, x12), V)
+assert pmul(x12, x123) == P([[2, 3]], 4) and pmul(x123, x12) == P([[1, 3]], 4)
+assert pmul(P([[1, 3]], 4), P([[2, 3]], 4)) == P([[1, 3, 2]], 4) and P([[1, 3, 2]], 4) not in V
+assert A4.left_cosets(V) == {V, A4.left(x123, V), A4.left(P([[1, 3, 2]], 4), V)}
 done("grp.cosets.eg-a4-s4-mod-v4")
 
 
@@ -573,6 +578,8 @@ def commutators(G):
 
 
 assert commutators(S3) == A3 and S3.gen(commutators(S3)) == A3
+assert pmul(pmul(t12, t13), pmul(t12, t13)) == c123
+assert D4.mul(D4.mul(r, s), D4.mul(D4.inv(r), D4.inv(s))) == (2, 0)
 assert commutators(D4) == ZD4
 done("x.grp.cosets.quotient-group.09")
 
@@ -601,6 +608,8 @@ done("x.grp.cosets.quotient-group.14")
 cos_box = {((a % 2), (b % 3)) for a in range(-10, 10) for b in range(-10, 10)}
 assert len(cos_box) == 6
 assert next(k for k in range(1, 100) if k % 2 == 0 and k % 3 == 0) == 6
+assert len({((a % 2), (b % 2)) for a in range(-10, 10) for b in range(-10, 10)}) == 4
+assert all((2 * a) % 2 == 0 and (2 * b) % 2 == 0 for a in range(-10, 10) for b in range(-10, 10))
 done("x.grp.cosets.quotient-group.15")
 
 for n in range(1, 13):
@@ -633,6 +642,7 @@ for G in (D4, C12, S4):
     assert set(quotient_names(G)) <= subgroup_names(G), G.name
 assert len(Q8.subgroups()) == 6 and len(Q8.normal_subgroups()) == 6
 assert len(D4.normal_subgroups()) == 6 and len(S4.normal_subgroups()) == 4
+assert len(D4.subgroups()) == 10
 done("x.grp.cosets.quotient-group.17")
 
 for n in range(1, 30):

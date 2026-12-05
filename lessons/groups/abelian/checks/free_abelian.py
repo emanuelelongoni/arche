@@ -222,6 +222,8 @@ done("grp.abelian.eg-splitting-a-map-onto-z2")
 assert all(det((2, 0), w) % 2 == 0 for w in window(2, 6))
 assert det((2, 0), (0, 1)) == 2
 assert not member((1, 0), echelon([(2, 0), (0, 1)]))
+# where the argument fails, first step: (1, 0) is not in <(2, 0)>, yet 2 (1, 0) - (2, 0) = 0
+assert not member((1, 0), echelon([(2, 0)])) and tuple(2 * p - q for p, q in zip((1, 0), (2, 0))) == (0, 0)
 done("grp.abelian.false-independent-set-extends-to-basis")
 
 
@@ -385,6 +387,21 @@ assert tuple(c - e for c, e in zip((1, 1), (1, 0))) == (0, 1)
 assert echelon(three) == [(1, 0), (0, 1)]
 assert gcd(6, 10) == 2 and gcd(6, 15) == 3 and gcd(10, 15) == 5 and gcd(6, 10, 15) == 1
 assert 6 + 10 - 15 == 1
+# the idea: none of 6, 2, -3 is +-1, yet gcd(6, 2, 3) = 1, already gcd(2, 3) = 1; the pairs generate
+# subgroups of index 6, 2, 3 (product of the pivots of an echelon basis), and all three generate Z^2
+assert gcd(6, 2, 3) == 1 and gcd(2, 3) == 1 and all(abs(d) != 1 for d in (6, 2, -3))
+
+
+def index_in_z2(gens):
+    ech = echelon(gens)
+    assert len(ech) == 2
+    return ech[0][0] * ech[1][1]
+
+
+assert index_in_z2([three[0], three[1]]) == 6
+assert index_in_z2([three[0], three[2]]) == 2
+assert index_in_z2([three[1], three[2]]) == 3
+assert index_in_z2(three) == 1
 done("x.grp.abelian.free-abelian.13")
 
 
@@ -400,7 +417,7 @@ done("x.grp.abelian.free-abelian.14")
 
 # --- x.grp.abelian.free-abelian.15 (the concrete parts) ---------------------------------------
 assert compose(t12, t23) != compose(t23, t12)
-# part (b): g(a, b) = x2 a - x1 b vanishes at x = (x1, x2) (exact algebra) and is not zero for x != 0
+# part (c): g(a, b) = x2 a - x1 b vanishes at x = (x1, x2) (exact algebra) and is not zero for x != 0
 X1, X2 = symbols("X1 X2")
 assert simplify(X2 * X1 - X1 * X2) == 0
 for xv in window(2, 3):
@@ -480,4 +497,66 @@ assert sigma(12) == 28
 # a prime p gives p + 1 subgroups: p with (a, d) = (p, 1) and one with (a, d) = (1, p)
 for p in (2, 3, 5, 7):
     assert sigma(p) == p + 1
+    # the lines of F_p^2: p^2 - 1 non-zero vectors, p - 1 on each line
+    lines = {frozenset(((k * v[0]) % p, (k * v[1]) % p) for k in range(p))
+             for v in product(range(p), repeat=2) if v != (0, 0)}
+    assert len(lines) == p + 1 == (p * p - 1) // (p - 1)
+    assert all(len(L) == p for L in lines)
+    # (c), what else: one subgroup with a = 1 and p with a = p
+    assert sum(1 for a_ in (1, p) for b_ in range(a_)) == p + 1
+
+
+def subgroup_mod(n, gens):
+    return frozenset(((i * gens[0][0] + j * gens[1][0]) % n, (i * gens[0][1] + j * gens[1][1]) % n)
+                     for i in range(n) for j in range(n))
+
+
+# (b), n = 4: the listed subgroups are the 7 of order 4 in (Z/4)^2; 12 elements of order 4, 6 cyclic subgroups
+# of order 4, and one subgroup of order 4 with every non-zero element of order 2, namely {0, 2}^2
+list4 = [((1, 0), (0, 4))] + [((2, 0), (b_, 2)) for b_ in (0, 1)] + [((4, 0), (b_, 1)) for b_ in range(4)]
+found4 = subgroups_of_order(4)
+assert len(found4) == 7 and {subgroup_mod(4, g) for g in list4} == found4 and len(list4) == 7
+
+
+def order_mod(v, n):
+    k = 1
+    while any((k * t) % n for t in v):
+        k += 1
+    return k
+
+
+elts4 = list(product(range(4), repeat=2))
+order4 = [v for v in elts4 if order_mod(v, 4) == 4]
+assert len(order4) == 12 == 16 - 4
+assert set(elts4) - set(order4) == set(product((0, 2), repeat=2))
+cyclic4 = {frozenset(((k * v[0]) % 4, (k * v[1]) % 4) for k in range(4)) for v in order4}
+assert len(cyclic4) == 6 and all(sum(order_mod(w, 4) == 4 for w in C) == 2 for C in cyclic4)
+exp2 = [S for S in found4 if all(order_mod(w, 4) <= 2 for w in S)]
+assert exp2 == [frozenset(product((0, 2), repeat=2))] and len(found4) == len(cyclic4) + 1
+# (b), n = 6: the listed subgroups are the 12 of order 6; each is the sum of its parts of order 2 and 3, which
+# are one of 3 lines in {0, 3}^2 and one of 4 lines in {0, 2, 4}^2, and every pair occurs once
+list6 = ([((1, 0), (0, 6))] + [((2, 0), (b_, 3)) for b_ in range(2)] + [((3, 0), (b_, 2)) for b_ in range(3)]
+         + [((6, 0), (b_, 1)) for b_ in range(6)])
+found6 = subgroups_of_order(6)
+assert len(found6) == 12 and {subgroup_mod(6, g) for g in list6} == found6 and len(list6) == 12
+parts = set()
+for K in found6:
+    K2 = frozenset(w for w in K if order_mod(w, 6) in (1, 2))
+    K3 = frozenset(w for w in K if order_mod(w, 6) in (1, 3))
+    assert len(K2) == 2 and len(K3) == 3 and K2 <= set(product((0, 3), repeat=2)) <= set(product(range(6), repeat=2))
+    assert K3 <= set(product((0, 2, 4), repeat=2))
+    assert K == frozenset(((u[0] + v[0]) % 6, (u[1] + v[1]) % 6) for u in K2 for v in K3)
+    parts.add((K2, K3))
+assert len(parts) == 12 == 3 * 4
+# (c): the recipe reads (a, b, d) back from <(a, 0), (b, d)> (window of Z^2, membership by echelon form)
+for n in range(1, 9):
+    for a_ in (a_ for a_ in range(1, n + 1) if n % a_ == 0):
+        d_ = n // a_
+        for b_ in range(a_):
+            ech = echelon([(a_, 0), (b_, d_)])
+            axis = [x_ for x_ in range(1, 3 * n) if member((x_, 0), ech)]
+            assert axis[0] == a_
+            seconds = [y_ for y_ in range(1, 3 * n) if any(member((x_, y_), ech) for x_ in range(-3 * n, 3 * n))]
+            assert seconds[0] == d_
+            assert [x_ for x_ in range(a_) if member((x_, d_), ech)] == [b_]
 done("x.grp.abelian.free-abelian.17")

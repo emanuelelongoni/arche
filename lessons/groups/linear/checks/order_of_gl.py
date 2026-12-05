@@ -736,7 +736,28 @@ done("x.grp.linear.order-of-gl.10", "(a) diag(1, 2), one of 12; (b) none; (c) or
 # 11 (the counts that the solution quotes)
 assert (2 * 2 - 1) * (2 * 2 - 2) == 6 == gl_order(2, 2)
 assert (9 - 1) * (9 - 2) == 56 != 48
-done("x.grp.linear.order-of-gl.11", "line B gives 6 for q = 2 and 56 for q = 3")
+# the orders in which every line uses only what earlier lines introduce, as the
+# names are read off the text of the lines (a model of the text, not a proof)
+INTRO = {"C": {"bases"}, "E": {"i", "v1..vi"}, "H": {"span"}, "A": {"q^i"},
+         "D": {"choices"}, "G": set(), "B": {"choices"}, "F": set()}
+USES = {"C": set(), "E": {"bases"}, "H": {"i", "v1..vi"}, "A": {"span", "i"},
+        "D": {"q^i", "i", "v1..vi"}, "G": {"choices"}, "B": {"i", "v1..vi"}, "F": set()}
+
+
+def names_ok(order):
+    known = set()
+    for line in order:
+        if not USES[line] <= known:
+            return False
+        known |= INTRO[line]
+    return True
+
+
+assert [o for o in permutations("CEHADG") if names_ok(o)] == [tuple("CEHADG")]
+six_of_eight = [o for o in permutations("ABCDEFGH", 6) if names_ok(o)]
+assert len(six_of_eight) == 53
+assert all("B" in o or "F" in o for o in six_of_eight if o != tuple("CEHADG"))
+done("x.grp.linear.order-of-gl.11", "line B gives 6 for q = 2 and 56 for q = 3; one admissible order of the six lines")
 
 # 12 (instances)
 for n, q in ((2, 2), (3, 2), (4, 2), (2, 3), (3, 3)):

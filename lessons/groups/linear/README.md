@@ -32,6 +32,7 @@ Numbers are file numbers. The blueprint's sixteen lessons become eighteen: its `
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
 | 01 gl-and-sl | 16 | 37 (two rounds) | 0 | none |
+| 02 order-of-gl | 19 | 24 (two rounds) | 0 | none |
 | 13 plane-isometries | 16 | 34 (two rounds) | 0 | none |
 
 ## Departures from the blueprint

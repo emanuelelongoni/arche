@@ -13,11 +13,11 @@ assumes:
   - id: grp.foundations.order-of-element
     reason: The criterion g^k = e if and only if |g| divides k is used in Proof B of the classification, in the rotations of Exercise 14 and in Exercise 18.
   - id: grp.foundations.distinct-powers
-    reason: Proof A of the classification and the proof of the theorem on the order of a cyclic group use that g^i = g^j exactly when |g| divides i - j, and that an element of infinite order has pairwise different powers; so do the pair and Exercise 9.
+    reason: Proof A of the classification and the proof of the theorem on the order of a cyclic group use that g^i = g^j exactly when |g| divides i - j, and that an element of infinite order has pairwise different powers; so do the pair and Exercises 4 and 9.
   - id: grp.foundations.integer-powers
     reason: The agreement of the two meanings of a^k in the cyclic groups built from symbols compares the symbol with the k-th power defined there, negative powers included.
   - id: grp.foundations.laws-of-exponents
-    reason: g^i g^j = g^(i+j) is the reason the exponent map respects products (both proofs of the classification) and the reason a cyclic group is abelian (Proof A).
+    reason: g^i g^j = g^(i+j) is the reason the exponent map respects products (both proofs of the classification) and the reason a cyclic group is abelian (Proof A); (g^k)^l = g^(kl) is used in Exercise 4.
   - id: grp.foundations.identity-and-inverse-unique
     reason: Proof A that isomorphisms keep orders finds f(x^-1) as the unique inverse of f(x).
   - id: grp.foundations.cancellation
@@ -35,7 +35,7 @@ assumes:
   - id: grp.foundations.powers-of-a-power
     reason: Part 3 of that theorem, that g^k has the same powers as g exactly when gcd(n, k) = 1, lists the generators in the example on C_5 and C_4 and in Exercises 2, 7 and 17.
   - id: grp.foundations.order-of-power-infinite
-    reason: Part 3 of that theorem gives the two generators of an infinite cyclic group in Exercise 4; part 1 is used in Exercises 7, 8 and 13.
+    reason: Part 3 of that theorem, that g is a power of g^k only for k = 1 or k = -1, is used in Exercise 8(b), and Exercise 4 proves the case it needs in place; part 1 is used in Exercises 7, 8 and 13.
   - id: grp.foundations.order-divides-group-order
     reason: The solutions of Exercises 6 and 12 use that the order of an element of a finite group divides the order of the group.
   - id: grp.foundations.roots-of-identity-among-powers
@@ -85,14 +85,14 @@ connections:
   - from: grp.foundations.cyclic-classification
     rel: illuminates
     to: grp.zoo.cn
-    reason: The classification is what makes "the cyclic group of order n" one group up to isomorphism, so that the zoo can list it once, with the residues modulo n, the n-th roots of unity and the rotations of an n-gon as models.
+    reason: The classification is what makes "the cyclic group of order n" one group up to isomorphism, so that the zoo can list it once, with the residues modulo n, the n-th roots of unity and, for n >= 3, the rotations of an n-gon as models.
   - from: x.grp.foundations.cyclic-groups.17
     rel: specialises
     to: grp.homs.aut-of-cyclic
     reason: The exercise finds every isomorphism from Z/n to itself, the maps x -> kx with gcd(k, n) = 1, which is the set of automorphisms of Z/n described there.
 checks:
   scripts: [checks/cyclic_groups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 7, open: 0, note: "one round: round 1 read the whole lesson, front matter included"}
 ---
 
 # Cyclic groups and their classification
@@ -103,7 +103,7 @@ $\mathbb{Z}/n$ is the group of residues modulo $n$ under addition ([[grp.foundat
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.foundations.pair-fifth-roots-and-powers-of-two check=none -->
+<!-- unit: kind=pair id=grp.foundations.pair-fifth-roots-and-powers-of-two check=attacked -->
 **Pair (the fifth roots of unity beside the residues modulo $5$; the powers of $2$ beside the integers).**
 
 *First case.* Let $\zeta = \cos(2\pi/5) + i \sin(2\pi/5)$, a complex number with $\zeta^5 = 1$ (by de Moivre's formula, $\zeta^k = \cos(2\pi k/5) + i \sin(2\pi k/5)$, which is $1$ for $k = 5$). Its powers $1, \zeta, \zeta^2, \zeta^3, \zeta^4$ are five different points of the unit circle, at the angles $0, 2\pi/5, 4\pi/5, 6\pi/5, 8\pi/5$. Every power of $\zeta$ is one of them: $\zeta^k = \zeta^{k \bmod 5}$, since $\zeta^k = \zeta^{5q + r} = (\zeta^5)^q \zeta^r = \zeta^r$. Multiplying two of them adds exponents, $\zeta^j \zeta^k = \zeta^{j + k} = \zeta^{(j+k) \bmod 5}$. So the five numbers form a group under multiplication, $\mu_5$, and if each $\zeta^k$ is renamed $k$, its table becomes the addition table of $\mathbb{Z}/5$. For instance $\zeta^3 \zeta^4 = \zeta^7 = \zeta^2$ is renamed $3 + 4 = 7 \equiv 2$, and $\zeta^2 \zeta^3 = \zeta^5 = 1$ is renamed $2 + 3 \equiv 0$.
@@ -125,7 +125,7 @@ In both cases the group is the set of powers of one element, and multiplying pow
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.foundations.isomorphic-groups check=none -->
+<!-- unit: kind=definition id=grp.foundations.isomorphic-groups check=attacked -->
 **Definition (isomorphism).** An *isomorphism* from a group $G$ to a group $H$ is a bijection $f : G \to H$ such that
 
 $$f(ab) = f(a) f(b) \quad \text{for all } a, b \in G .$$
@@ -136,7 +136,7 @@ $G$ and $H$ are *isomorphic*, written $G \cong H$, if there is an isomorphism fr
 
 This is the first form of a notion that the cluster on homomorphisms treats in full: an isomorphism is a homomorphism that is a bijection ([[grp.homs.homomorphism]]). The operation built on a set by [[grp.foundations.transport-of-structure]] is exactly the one that makes a given bijection an isomorphism.
 
-<!-- unit: kind=theorem id=grp.foundations.isomorphism-is-an-equivalence check=none -->
+<!-- unit: kind=theorem id=grp.foundations.isomorphism-is-an-equivalence check=attacked -->
 **Proposition (isomorphisms compose and invert).** Let $G$, $H$, $K$ be groups.
 
 1. The identity map of $G$ is an isomorphism from $G$ to $G$.
@@ -145,7 +145,7 @@ This is the first form of a notion that the cluster on homomorphisms treats in f
 
 So "is isomorphic to" is reflexive, symmetric and transitive on any collection of groups, and one may speak of groups that are isomorphic *to each other*.
 
-<!-- unit: kind=theorem id=grp.foundations.isomorphism-preserves-order check=none -->
+<!-- unit: kind=theorem id=grp.foundations.isomorphism-preserves-order check=attacked -->
 **Theorem (isomorphisms keep orders, commutativity and being cyclic).** Let $f : G \to H$ be an isomorphism.
 
 1. $f(e_G) = e_H$, $f(x^{-1}) = f(x)^{-1}$, and $f(x^k) = f(x)^k$ for every $x \in G$ and every integer $k$.
@@ -155,12 +155,12 @@ So "is isomorphic to" is reflexive, symmetric and transitive on any collection o
 
 Parts 1 and 4 need only that $f$ respects products; part 4's last sentence and parts 2 and 3 need the bijection as well ([[grp.foundations.false-product-respecting-map-keeps-orders]]). The converse of part 2 is false: a bijection that keeps every order need not respect products ([[grp.foundations.false-order-preserving-bijection-is-isomorphism]]).
 
-<!-- unit: kind=definition id=grp.foundations.cyclic-group check=none -->
+<!-- unit: kind=definition id=grp.foundations.cyclic-group check=attacked -->
 **Definition (cyclic group).** A group $G$ is *cyclic* if $G = \langle g \rangle$ for some $g \in G$, that is ([[grp.foundations.generated-subgroup]], part 4), if every element of $G$ is a power $g^k$ of one element $g$, $k \in \mathbb{Z}$. Such a $g$ is a *generator* of $G$. In additive notation $G$ is cyclic if every element is a multiple $kg$ of one element. Equivalently, $G$ is cyclic when it has a generating set with at most one element ([[grp.foundations.generating-set]]); the trivial group $\lbrace e \rbrace = \langle e \rangle$ is cyclic.
 
 A cyclic group of order $n$ is written $C_n$, and an infinite cyclic group $C_\infty$. The classification below shows that any two cyclic groups of the same order are isomorphic, which is why these names do not depend on the group chosen; [[grp.foundations.cyclic-group-on-symbols]] builds one of each from symbols.
 
-<!-- unit: kind=theorem id=grp.foundations.order-of-cyclic-group check=none -->
+<!-- unit: kind=theorem id=grp.foundations.order-of-cyclic-group check=attacked -->
 **Theorem (the order of a cyclic group).** Let $g \in G$.
 
 1. If $|g| = n$ is finite, $\langle g \rangle$ has exactly $n$ elements, $e, g, \dots, g^{n-1}$; if $g$ has infinite order, $\langle g \rangle$ is infinite. In both cases $|\langle g \rangle| = |g|$.
@@ -169,12 +169,12 @@ A cyclic group of order $n$ is written $C_n$, and an infinite cyclic group $C_\i
 
 Part 1 is part 3 of [[grp.foundations.powers-form-a-subgroup]], repeated here because the rest rests on it. Part 2 needs $G$ finite ([[grp.foundations.false-infinite-order-element-generates]]).
 
-<!-- unit: kind=theorem id=grp.foundations.cyclic-is-abelian check=none -->
+<!-- unit: kind=theorem id=grp.foundations.cyclic-is-abelian check=attacked -->
 **Theorem (cyclic groups are abelian).** Every cyclic group is abelian.
 
 The converse is false ([[grp.foundations.false-abelian-is-cyclic]]).
 
-<!-- unit: kind=theorem id=grp.foundations.cyclic-group-on-symbols check=none -->
+<!-- unit: kind=theorem id=grp.foundations.cyclic-group-on-symbols check=attacked -->
 **Theorem (a cyclic group of each order, built from symbols).** In this theorem a raised integer on the letter $a$ is first only part of the name of a symbol; part 2 and part 4 show that it may also be read as an exponent.
 
 1. Let $n \ge 1$, and let $C_n$ be a set of $n$ different symbols $a^0, a^1, \dots, a^{n-1}$. Define
@@ -188,7 +188,7 @@ Then $C_\infty$ is a group with identity $a^0$, and the inverse of $a^i$ is $a^{
 
 For a concrete choice of symbols one may take the pairs $(\mathrm{a}, i)$; nothing depends on the choice.
 
-<!-- unit: kind=theorem id=grp.foundations.cyclic-classification check=none -->
+<!-- unit: kind=theorem id=grp.foundations.cyclic-classification check=attacked -->
 **Theorem (classification of cyclic groups).** Let $G = \langle g \rangle$ be cyclic.
 
 1. If $g$ has infinite order, the *exponent map* $\varepsilon : \mathbb{Z} \to G$, $\varepsilon(k) = g^k$, is an isomorphism from $(\mathbb{Z}, +)$ to $G$.
@@ -201,7 +201,7 @@ The hypothesis that $G$ is cyclic cannot be dropped from the last sentence of pa
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.foundations.isomorphism-is-an-equivalence.proof-apply-f-to-both-sides of=grp.foundations.isomorphism-is-an-equivalence check=none -->
+<!-- unit: kind=proof id=grp.foundations.isomorphism-is-an-equivalence.proof-apply-f-to-both-sides of=grp.foundations.isomorphism-is-an-equivalence check=attacked -->
 **Proof of the proposition on composing and inverting isomorphisms: apply $f$ to both sides.**
 
 *Idea.* The inverse of a bijection is a bijection, and the equation $f^{-1}(xy) = f^{-1}(x) f^{-1}(y)$ becomes true after applying the injective map $f$ to both sides.
@@ -219,7 +219,7 @@ The three parts are reflexivity, symmetry and transitivity of "is isomorphic to"
 
 The mathematics offers no second idea here. Part 4 of [[grp.foundations.transport-of-structure]] (the transported operation is the only one that makes $f$ respect products) gives part 2 at once, since the operation of $H$ is such an operation; but its proof is the same application of $f^{-1}$.
 
-<!-- unit: kind=proof id=grp.foundations.isomorphism-preserves-order.proof-transport-each-equation of=grp.foundations.isomorphism-preserves-order check=none -->
+<!-- unit: kind=proof id=grp.foundations.isomorphism-preserves-order.proof-transport-each-equation of=grp.foundations.isomorphism-preserves-order check=attacked -->
 **Proof A that isomorphisms keep orders: carry each equation across $f$.**
 
 *Idea.* $f$ turns the equation $x^k = e$ into $f(x)^k = e$, and since $f$ is injective it turns no other equation into that one. So $x$ and $f(x)$ have the same exponents, and hence the same order.
@@ -235,7 +235,7 @@ The mathematics offers no second idea here. Part 4 of [[grp.foundations.transpor
 *Uses.* [[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-is-an-equivalence]], [[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.integer-powers]], [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]] (part 4, for $\langle x \rangle$ as the set of powers).
 *Packaging.* Direct; part 1 is an induction on $k \ge 0$.
 
-<!-- unit: kind=proof id=grp.foundations.isomorphism-preserves-order.proof-count-the-powers of=grp.foundations.isomorphism-preserves-order check=none -->
+<!-- unit: kind=proof id=grp.foundations.isomorphism-preserves-order.proof-count-the-powers of=grp.foundations.isomorphism-preserves-order check=attacked -->
 **Proof B of part 2: compare the sizes of the two cyclic subgroups.**
 
 *Idea.* The order of an element is the number of its powers. $f$ carries the powers of $x$ bijectively onto the powers of $f(x)$, so the two numbers agree.
@@ -247,7 +247,7 @@ Parts 1 and 4 are proved in Proof A without part 2. By part 4, $f(\langle x \ran
 
 **Comparing the two proofs.** These are different ideas. Proof A compares *equations*: $x$ and $f(x)$ have the same set of exponents. Proof B compares *sizes*: the sets of powers are in bijection. Proof A shows more (the same exponents, not only the same least one), and it shows which half of the hypothesis is used where: the step "$x^k = e$ implies $f(x)^k = e$" needs only that $f$ respects products, so for any map respecting products $|f(x)|$ divides $|x|$ when $|x|$ is finite; injectivity is used only for the converse step. That is the form that generalises to homomorphisms ([[grp.homs.homomorphism]]). Proof B needs injectivity from the start and, for a map that is only product-respecting, gives only $|f(x)| \le |x|$.
 
-<!-- unit: kind=proof id=grp.foundations.order-of-cyclic-group.proof-distinct-powers of=grp.foundations.order-of-cyclic-group check=none -->
+<!-- unit: kind=proof id=grp.foundations.order-of-cyclic-group.proof-distinct-powers of=grp.foundations.order-of-cyclic-group check=attacked -->
 **Proof of the theorem on the order of a cyclic group: the powers are distinct and exhaust the subgroup.**
 
 *Idea.* $\langle g \rangle$ is the set of powers of $g$, and [[grp.foundations.distinct-powers]] says how many different powers there are. In a finite group a subgroup with as many elements as the group is the group.
@@ -263,7 +263,7 @@ Parts 1 and 4 are proved in Proof A without part 2. By part 4, $f(\langle x \ran
 
 A second proof of part 2 would also have to show that $\langle g \rangle$ fills $G$, and every route to that runs through the count of part 1; this lesson gives one proof.
 
-<!-- unit: kind=proof id=grp.foundations.cyclic-is-abelian.proof-exponents-add of=grp.foundations.cyclic-is-abelian check=none -->
+<!-- unit: kind=proof id=grp.foundations.cyclic-is-abelian.proof-exponents-add of=grp.foundations.cyclic-is-abelian check=attacked -->
 **Proof A that cyclic groups are abelian: exponents add.**
 
 *Idea.* Two powers of $g$ multiply by adding exponents, and addition of integers is commutative.
@@ -275,7 +275,7 @@ $$xy = g^i g^j = g^{i + j} = g^{j + i} = g^j g^i = yx . \qquad \blacksquare$$
 *Uses.* [[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.foundations.cyclic-is-abelian.proof-check-on-the-generator of=grp.foundations.cyclic-is-abelian check=none -->
+<!-- unit: kind=proof id=grp.foundations.cyclic-is-abelian.proof-check-on-the-generator of=grp.foundations.cyclic-is-abelian check=attacked -->
 **Proof B that cyclic groups are abelian: check on the generator.**
 
 *Idea.* Commuting with an element is a property whose holders form a subgroup, so it passes from a generating set to the whole group. Here the generating set is $\lbrace g \rbrace$, and $g$ commutes with itself.
@@ -287,7 +287,7 @@ Let $G = \langle g \rangle$ and $S = T = \lbrace g \rbrace$. Every element of $S
 
 **Comparing the two proofs.** They are different ideas. Proof A writes every element as a power and computes; it needs the laws of exponents. Proof B never writes an element down: it uses only that the elements commuting with a given one form a subgroup. Proof B generalises at once: any group generated by elements that commute in pairs is abelian, which is part 1 of [[grp.foundations.generated-by-commuting]]. Proof A generalises to the same statement only after the words in several commuting generators have been sorted, which is more work.
 
-<!-- unit: kind=proof id=grp.foundations.cyclic-group-on-symbols.proof-check-each-axiom of=grp.foundations.cyclic-group-on-symbols check=none -->
+<!-- unit: kind=proof id=grp.foundations.cyclic-group-on-symbols.proof-check-each-axiom of=grp.foundations.cyclic-group-on-symbols check=attacked -->
 **Proof A of the theorem on cyclic groups built from symbols: check each axiom.**
 
 *Idea.* The rule for the product is addition of labels modulo $n$ (or of integers), so each group axiom for the symbols is a fact about remainders (or integers).
@@ -313,7 +313,7 @@ With $a^k$ as a second name for $a^{k \bmod n}$: for all integers $j, k$, $a^j a
 *Uses.* [[grp.foundations.group]], [[grp.foundations.integer-powers]].
 *Packaging.* Direct; parts 2 and 4 are inductions on $k \ge 0$, with negative $k$ reduced to positive.
 
-<!-- unit: kind=proof id=grp.foundations.cyclic-group-on-symbols.proof-transport-from-residues of=grp.foundations.cyclic-group-on-symbols check=none -->
+<!-- unit: kind=proof id=grp.foundations.cyclic-group-on-symbols.proof-transport-from-residues of=grp.foundations.cyclic-group-on-symbols check=attacked -->
 **Proof B of the theorem on cyclic groups built from symbols: transport the residues onto the symbols.**
 
 *Idea.* The symbols are the residues modulo $n$ (or the integers) with new names. Carrying the group across the renaming gives exactly the stated rule, and the renaming is then an isomorphism, which takes multiples of $[1]$ to powers of $a^1$.
@@ -329,9 +329,9 @@ makes $C_n$ a group, with identity $f([0]) = a^0$ and with the inverse of $a^i$ 
 *Uses.* [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]], [[grp.foundations.isomorphism-preserves-order]] (part 1, whose proof does not use this theorem).
 *Packaging.* Direct.
 
-**Comparing the two proofs.** They are different ideas. Proof A checks the axioms by hand and needs nothing beyond arithmetic of remainders and the definition of powers. Proof B checks nothing: it sees that the symbols are a renaming of $\mathbb{Z}/n$ and lets [[grp.foundations.transport-of-structure]] do the work; the agreement of the two meanings of $a^k$, which needed an induction in Proof A, comes from the fact that isomorphisms respect powers. Proof B shows what Proof A hides, that $C_n$ is $\mathbb{Z}/n$ in other clothes, so it anticipates part 2 of the classification. Proof B also generalises: any group structure, not only that of the residues, can be carried onto a set of new names in the same way.
+**Comparing the two proofs.** They are different ideas. Proof A checks the axioms by hand and needs nothing beyond arithmetic of remainders and the definition of powers. Proof B checks no group axiom: once $f$ is seen to be a well-defined bijection, it sees that the symbols are a renaming of $\mathbb{Z}/n$ and lets [[grp.foundations.transport-of-structure]] do the work. The agreement of the two meanings of $a^k$, which Proof A proves by an induction on the symbols themselves, reduces in Proof B to the familiar fact that the $k$-th multiple of $[1]$ in $\mathbb{Z}/n$ is $[k]$, carried across $f$ because isomorphisms respect powers. The inductions have not gone away: one proves that fact about $[1]$, and part 1 of [[grp.foundations.isomorphism-preserves-order]] is itself proved by induction; they have moved to places where they are already known. Proof B shows what Proof A hides, that $C_n$ is $\mathbb{Z}/n$ in other clothes, so it anticipates part 2 of the classification. Proof B also generalises: any group structure, not only that of the residues, can be carried onto a set of new names in the same way.
 
-<!-- unit: kind=proof id=grp.foundations.cyclic-classification.proof-exponent-map of=grp.foundations.cyclic-classification check=none -->
+<!-- unit: kind=proof id=grp.foundations.cyclic-classification.proof-exponent-map of=grp.foundations.cyclic-classification check=attacked -->
 **Proof A of the classification: the exponent map is a bijection that adds exponents.**
 
 *Idea.* $k \mapsto g^k$ turns addition into multiplication by the laws of exponents, is onto because $G$ consists of powers of $g$, and sends $k$ and $l$ to the same element exactly when the order of $g$ divides $k - l$, by [[grp.foundations.distinct-powers]].
@@ -345,7 +345,7 @@ makes $C_n$ a group, with identity $f([0]) = a^0$ and with the inverse of $a^i$ 
 *Uses.* [[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]], [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]], [[grp.foundations.isomorphism-preserves-order]].
 *Packaging.* Direct; the infinite and finite cases are treated separately.
 
-<!-- unit: kind=proof id=grp.foundations.cyclic-classification.proof-exponents-of-e-form-a-subgroup of=grp.foundations.cyclic-classification check=none -->
+<!-- unit: kind=proof id=grp.foundations.cyclic-classification.proof-exponents-of-e-form-a-subgroup of=grp.foundations.cyclic-classification check=attacked -->
 **Proof B of the classification: the exponents of $e$ form a subgroup of the integers.**
 
 *Idea.* The integers $k$ with $g^k = e$ form a subgroup $m\mathbb{Z}$ of $\mathbb{Z}$, and two exponents give the same power exactly when they differ by an element of it. Both cases of the theorem are then one case, $m = 0$ or $m \ge 1$.
@@ -365,18 +365,18 @@ Let $E = \lbrace k \in \mathbb{Z} : g^k = e \rbrace$. It is a subgroup of $(\mat
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.foundations.eg-standard-cyclic-groups check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-standard-cyclic-groups check=attacked -->
 **Example (the standard cyclic groups).**
 
 - *The integers.* $(\mathbb{Z}, +) = \langle 1 \rangle$, since every integer $k$ is the $k$-th multiple of $1$. The element $1$ has infinite order ($k \cdot 1 = k \ne 0$ for $k \ge 1$), so $\mathbb{Z}$ is infinite cyclic. It is also generated by $-1$, and by no other integer: the multiples of $k$ are all of $\mathbb{Z}$ only when $k = \pm 1$.
 - *The residues.* $\mathbb{Z}/n = \langle [1] \rangle$, since $[k]$ is the $k$-th multiple of $[1]$; it is cyclic of order $n$.
 - *Roots of unity.* Let $\mu_n$ be the set of complex numbers $z$ with $z^n = 1$, under multiplication, and $\zeta = \cos(2\pi/n) + i \sin(2\pi/n)$. By de Moivre's formula $\zeta^k = \cos(2\pi k/n) + i \sin(2\pi k/n)$, so $(\zeta^k)^n = (\zeta^n)^k = 1$, and $1, \zeta, \dots, \zeta^{n-1}$ are $n$ different elements of $\mu_n$ (points of the unit circle at the different angles $2\pi k/n$, $0 \le k \le n - 1$, all in $[0, 2\pi)$). A polynomial of degree $n$ over the complex numbers has at most $n$ roots, and the elements of $\mu_n$ are the roots of $z^n - 1$, so $\mu_n = \lbrace 1, \zeta, \dots, \zeta^{n-1} \rbrace = \langle \zeta \rangle$, cyclic of order $n$ ([[grp.zoo.circle]]).
-- *Rotations of a regular polygon.* The rotations of the plane about the centre of a regular $n$-gon that map the $n$-gon to itself form a group under composition. Let $r$ be the rotation through $2\pi/n$. A rotation about the centre is determined by the image of one vertex $v$, and a rotation that maps the polygon to itself sends $v$ to one of the $n$ vertices; $r^k$ sends $v$ to the vertex $k$ steps further round. So the group is $\lbrace e, r, \dots, r^{n-1} \rbrace = \langle r \rangle$, cyclic of order $n$.
+- *Rotations of a regular polygon.* Let $n \ge 3$, so that a regular $n$-gon exists. The rotations of the plane about the centre of a regular $n$-gon that map the $n$-gon to itself form a group under composition. Let $r$ be the rotation through $2\pi/n$. A rotation about the centre is determined by the image of one vertex $v$, and a rotation that maps the polygon to itself sends $v$ to one of the $n$ vertices; $r^k$ sends $v$ to the vertex $k$ steps further round. So the group is $\lbrace e, r, \dots, r^{n-1} \rbrace = \langle r \rangle$, cyclic of order $n$.
 - *A shear.* In $GL_2(\mathbb{R})$ the shear $B$ with rows $(1, 1)$ and $(0, 1)$ has powers $B^m$ with rows $(1, m)$ and $(0, 1)$, pairwise different ([[grp.foundations.eg-quarter-turn-and-shear]]). So $\langle B \rangle$ is an infinite cyclic subgroup of $GL_2(\mathbb{R})$.
 
-By the classification, $\mathbb{Z}/n$, $\mu_n$ and the rotations of the $n$-gon are isomorphic to each other, by $[k] \mapsto \zeta^k \mapsto r^k$. Likewise $\mathbb{Z}$, the even integers $2\mathbb{Z} = \langle 2 \rangle$, the powers of $2$ in $\mathbb{Q}^\times$ (the second case of the pair) and $\langle B \rangle$ are infinite cyclic, so any two of them are isomorphic by matching powers of generators: $k \mapsto 2k \mapsto 2^k \mapsto B^k$.
+By the classification, $\mathbb{Z}/n$ and $\mu_n$ are isomorphic for every $n \ge 1$, by $[k] \mapsto \zeta^k$, and for $n \ge 3$ both are isomorphic to the rotations of the $n$-gon, by $\zeta^k \mapsto r^k$. Likewise $\mathbb{Z}$, the even integers $2\mathbb{Z} = \langle 2 \rangle$, the powers of $2$ in $\mathbb{Q}^\times$ (the second case of the pair) and $\langle B \rangle$ are infinite cyclic, so any two of them are isomorphic by matching powers of generators: $k \mapsto 2k \mapsto 2^k \mapsto B^k$.
 
-<!-- unit: kind=example id=grp.foundations.eg-cyclic-groups-matched-by-exponents check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-cyclic-groups-matched-by-exponents check=attacked,script -->
 **Example (matching cyclic groups through their exponents).**
 
 *Two unit groups of order 6.* Modulo $7$ the successive powers of $3$ are $3, 2, 6, 4, 5, 1$ ($9 \equiv 2$, $6$, $18 \equiv 4$, $12 \equiv 5$, $15 \equiv 1$): six different residues, all of $(\mathbb{Z}/7)^\times$. Modulo $9$ the units are $1, 2, 4, 5, 7, 8$, and the successive powers of $2$ are $2, 4, 8, 7, 5, 1$ ($16 \equiv 7$, $14 \equiv 5$, $10 \equiv 1$). So $(\mathbb{Z}/7)^\times = \langle 3 \rangle$ and $(\mathbb{Z}/9)^\times = \langle 2 \rangle$ are cyclic of order $6$, and by part 3 of [[grp.foundations.cyclic-classification]] the maps $[k] \mapsto 3^k \mapsto 2^k$ are isomorphisms $\mathbb{Z}/6 \to (\mathbb{Z}/7)^\times \to (\mathbb{Z}/9)^\times$:
@@ -390,23 +390,23 @@ A product in one group is read off as a sum of exponents: $2 \cdot 4 = 8 \equiv 
 
 *Orders 3 and 4.* $C_3$ and $C_4$ are not isomorphic: they have different numbers of elements. An invariant also tells them apart: by [[grp.foundations.order-of-power]] the elements of $C_4 = \langle a \rangle$ have orders $4/\gcd(4, k)$, that is $1, 4, 2, 4$ for $k = 0, 1, 2, 3$, so $C_4$ has no element of order $3$, while $C_3$ has two.
 
-<!-- unit: kind=example id=grp.foundations.eg-cyclic-or-not-units-mod-5-and-15 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-cyclic-or-not-units-mod-5-and-15 check=attacked,script -->
 **Example (the units modulo 5 are cyclic; the units modulo 15 are not).** The orders in both groups are already computed elsewhere; here they are used to decide whether each group is cyclic, by part 2 of [[grp.foundations.order-of-cyclic-group]].
 
 - $(\mathbb{Z}/5)^\times = \lbrace 1, 2, 3, 4 \rbrace$ has order $4$. The powers of $2$ are $2, 4, 3, 1$ ([[x.grp.foundations.first-consequences.04]]), so $|2| = 4$ and the group is **cyclic**, generated by $2$. Its generators are its elements of order $4$: $2$ and $3 = 2^3$ (as $4^2 \equiv 1$, the element $4$ has order $2$).
 - $(\mathbb{Z}/15)^\times = \lbrace 1, 2, 4, 7, 8, 11, 13, 14 \rbrace$ has order $8$. Its elements have orders $1$ (one element), $2$ (three) and $4$ (four), and none has order $8$ ([[grp.foundations.eg-orders-of-units-mod-15]]). So it is **not cyclic**: the largest order of an element is $4 < 8$.
 
-<!-- unit: kind=example id=grp.foundations.eg-generators-of-c5-and-c4 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-generators-of-c5-and-c4 check=attacked,script -->
 **Example (which elements generate $C_5$ and $C_4$).** Let $C_5 = \langle a \rangle$ with $|a| = 5$. The powers of $a^2$ are $a^2, a^4, a^6 = a, a^8 = a^3, a^{10} = e$, all five elements, so $a^2$ generates $C_5$. The same holds for every $a^k$ with $1 \le k \le 4$: $\gcd(k, 5) = 1$, so $\langle a^k \rangle = \langle a \rangle$ by part 3 of [[grp.foundations.powers-of-a-power]]. In $C_5$ every element except $e$ is a generator.
 
 Let $C_4 = \langle a \rangle$ with $|a| = 4$. The powers of $a^2$ are $a^2, a^4 = e$, so $\langle a^2 \rangle = \lbrace e, a^2 \rbrace$ and $a^2$ does not generate. The powers of $a^3$ are $a^3, a^6 = a^2, a^9 = a, a^{12} = e$, so $a^3$ generates. The generators of $C_4$ are $a$ and $a^3$, the $a^k$ with $\gcd(k, 4) = 1$.
 
 The general rule, read off [[grp.foundations.powers-of-a-power]]: the generators of $C_n = \langle a \rangle$ are the $a^k$ with $0 \le k \le n - 1$ and $\gcd(k, n) = 1$. Lesson [[lesson.grp.foundations.generators-and-totient]] counts them ([[grp.foundations.generators-of-cyclic]]).
 
-<!-- unit: kind=example id=grp.foundations.eg-exponent-arithmetic-in-c6 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-exponent-arithmetic-in-c6 check=attacked,script -->
 **Example (exponent arithmetic in $C_6$).** In the group $C_6$ built from the symbols $a^0, \dots, a^5$ ([[grp.foundations.cyclic-group-on-symbols]]), the name $a^{24}$ denotes $a^{24 \bmod 6} = a^0$, and $a^{-10}$ denotes $a^{(-10) \bmod 6} = a^2$, since $-10 = (-2) \cdot 6 + 2$. Their product by the rule is $a^0 a^2 = a^{2}$. The law $a^j a^k = a^{j+k}$ of part 2 gives $a^{24} a^{-10} = a^{14}$, which denotes $a^{14 \bmod 6} = a^2$: the same symbol. Read as powers: $(a^1)^{-10}$ is the inverse of $(a^1)^{10} = a^{10 \bmod 6} = a^4$, which is $a^{6 - 4} = a^2$ by part 1, again the symbol $a^{(-10) \bmod 6}$.
 
-<!-- unit: kind=example id=grp.foundations.eg-groups-that-are-not-cyclic check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-groups-that-are-not-cyclic check=attacked -->
 **Non-examples (groups that are not cyclic).**
 
 - *$V_4$ and $(\mathbb{Z}/8)^\times$.* Both have order $4$ and every element squares to $e$ ([[grp.zoo.v4]], [[grp.foundations.eg-units-mod-8]]), so every order is at most $2 < 4$; neither is cyclic, by part 2 of [[grp.foundations.order-of-cyclic-group]].
@@ -417,7 +417,7 @@ The general rule, read off [[grp.foundations.powers-of-a-power]]: the generators
 
 Exercise 13 adds $\mathbb{Z} \times \mathbb{Z}$, $\mathbb{Q}^\times$ and $\mathbb{Q}_{>0}$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-abelian-is-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-abelian-is-cyclic check=attacked,script -->
 **False: "every abelian group is cyclic"** (the converse of [[grp.foundations.cyclic-is-abelian]]).
 
 *Why it is tempting.* Every cyclic group is abelian, and the first abelian groups one meets, $\mathbb{Z}$, $\mathbb{Z}/n$ and the roots of unity, are cyclic.
@@ -426,7 +426,7 @@ Exercise 13 adds $\mathbb{Z} \times \mathbb{Z}$, $\mathbb{Q}^\times$ and $\mathb
 
 *Where the argument fails.* Proof A of [[grp.foundations.cyclic-is-abelian]] runs from "every element is a power of $g$" to "elements commute"; nothing runs back. Commutativity says how two elements combine, not that one element produces all the others: in $V_4$ the elements $a$ and $b$ commute, but neither is a power of the other.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-same-order-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-same-order-isomorphic check=attacked,script -->
 **False: "two groups of the same order are isomorphic."**
 
 *Why it is tempting.* It is true for cyclic groups (part 3 of [[grp.foundations.cyclic-classification]]), and for orders $1$, $2$ and $3$, where every group is cyclic (Exercise 12).
@@ -435,7 +435,7 @@ Exercise 13 adds $\mathbb{Z} \times \mathbb{Z}$, $\mathbb{Q}^\times$ and $\mathb
 
 *Where the argument fails.* The classification builds the isomorphism from a generator of each group, $g^k \mapsto h^k$. Without a generator on both sides there is nothing to match: $V_4$ is not the set of powers of any one element.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-cyclic-unique-generator check=none -->
+<!-- unit: kind=false-statement id=grp.foundations.false-cyclic-unique-generator check=attacked -->
 **False: "a cyclic group has only one generator."**
 
 *Why it is tempting.* One speaks of "the generator" of $\mathbb{Z}/n$, meaning $[1]$, and of $C_n = \langle a \rangle$.
@@ -444,7 +444,7 @@ Exercise 13 adds $\mathbb{Z} \times \mathbb{Z}$, $\mathbb{Q}^\times$ and $\mathb
 
 *Where the argument fails.* "Generated by $g$" is a property of the subgroup $\langle g \rangle$, not of $g$, and different elements can have the same set of powers. Part 3 of [[grp.foundations.cyclic-classification]] makes the isomorphism unique only once the image of one chosen generator is fixed.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-two-generators-not-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-two-generators-not-cyclic check=attacked,script -->
 **False: "a group with an irredundant generating set of two elements is not cyclic."**
 
 *Why it is tempting.* If two elements are needed, one element should not suffice. For vector spaces the analogous statement is true: all bases have the same size.
@@ -453,7 +453,7 @@ Exercise 13 adds $\mathbb{Z} \times \mathbb{Z}$, $\mathbb{Q}^\times$ and $\mathb
 
 *Where the argument fails.* "Irredundant" means that no element can be dropped from this set, not that no smaller set generates. The smallest size of a generating set, $d(G)$, is $1$ for every non-trivial cyclic group, whatever irredundant sets it has.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-infinite-order-element-generates check=none -->
+<!-- unit: kind=false-statement id=grp.foundations.false-infinite-order-element-generates check=attacked -->
 **False: "an infinite group that has an element of infinite order is cyclic."**
 
 *Why it is tempting.* It is the analogue for infinite groups of part 2 of [[grp.foundations.order-of-cyclic-group]], with "an element whose order is the order of the group" read as "an element of infinite order in an infinite group".
@@ -462,7 +462,7 @@ Exercise 13 adds $\mathbb{Z} \times \mathbb{Z}$, $\mathbb{Q}^\times$ and $\mathb
 
 *Where the argument fails.* The finite proof showed that $\langle g \rangle$ and $G$ have the same number of elements and concluded that the subset $\langle g \rangle$ is all of $G$. For infinite sets that conclusion fails: $2\mathbb{Z}$ is a proper subset of $\mathbb{Z}$ in bijection with it. The hypothesis "$G$ finite" in part 2 cannot be dropped.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-order-preserving-bijection-is-isomorphism check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-order-preserving-bijection-is-isomorphism check=attacked,script -->
 **False: "a bijection between two groups that keeps the order of every element is an isomorphism."**
 
 *Why it is tempting.* It is the converse of part 2 of [[grp.foundations.isomorphism-preserves-order]], and orders are the first invariant one computes.
@@ -471,7 +471,7 @@ Exercise 13 adds $\mathbb{Z} \times \mathbb{Z}$, $\mathbb{Q}^\times$ and $\mathb
 
 *Where the argument fails.* Keeping orders is a condition on one element at a time; respecting products is a condition on pairs. In $\mathbb{Z}/5$ all four non-zero elements have the same order, so orders cannot tell $f$ apart from an isomorphism, but the product $[1] + [1]$ can.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-product-respecting-map-keeps-orders check=none -->
+<!-- unit: kind=false-statement id=grp.foundations.false-product-respecting-map-keeps-orders check=attacked -->
 **False: "a map $f : G \to H$ with $f(ab) = f(a) f(b)$ for all $a, b$ keeps the order of every element."**
 
 *Why it is tempting.* Proof A of [[grp.foundations.isomorphism-preserves-order]] shows that such a map carries every equation $x^k = e$ to $f(x)^k = e$, and an isomorphism keeps orders.
@@ -484,7 +484,7 @@ Exercise 13 adds $\mathbb{Z} \times \mathbb{Z}$, $\mathbb{Q}^\times$ and $\mathb
 
 In these exercises $C_n = \langle a \rangle$ denotes a cyclic group of order $n$ with a chosen generator $a$, and in Exercise 1 the groups $C_8$ and $C_\infty$ are the ones built from symbols in [[grp.foundations.cyclic-group-on-symbols]].
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $C_8$, built from the symbols $a^0, \dots, a^7$, with $a^k$ also naming the symbol $a^{k \bmod 8}$ for every integer $k$:
 
 (a) compute $a^5 a^6$;
@@ -516,7 +516,7 @@ In these exercises $C_n = \langle a \rangle$ denotes a cyclic group of order $n$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** List all generators of each group: (a) $\mathbb{Z}/12$; (b) $(\mathbb{Z}/7)^\times$; (c) $(\mathbb{Z}/11)^\times$; (d) $\mu_8$, the complex numbers $z$ with $z^8 = 1$, under multiplication.
 
 <details>
@@ -538,7 +538,7 @@ In each case we find one generator $g$ of order $n$, and then the generators are
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Give an isomorphism or a reason why there is none.
 
 (a) $\mathbb{Z}/4 \cong V_4$.
@@ -566,7 +566,7 @@ In each case we find one generator $g$ of order $n$, and then the generators are
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.04 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.04 form=prove marking=judged level=1 check=attacked -->
 **Exercise 4.** Prove that an infinite cyclic group $\langle a \rangle$ has exactly two generators, $a$ and $a^{-1}$.
 
 <details>
@@ -576,19 +576,19 @@ Let $G = \langle a \rangle$ be infinite. By part 3 of [[grp.foundations.order-of
 
 *$a$ and $a^{-1}$ generate.* $a$ does by hypothesis. $\langle a^{-1} \rangle = \langle a \rangle$ by part 4 of [[grp.foundations.powers-of-a-power]] (each power $a^k$ is $(a^{-1})^{-k}$).
 
-*No other element generates.* Let $b$ generate $G$. Since $b \in G = \langle a \rangle$, $b = a^k$ for some integer $k$. Then $\langle a^k \rangle = G = \langle a \rangle$, so $a$ is a power of $a^k$. By part 3 of [[grp.foundations.order-of-power-infinite]], this happens only for $k = 1$ or $k = -1$. So $b = a$ or $b = a^{-1}$.
+*No other element generates.* Let $b$ generate $G$. Since $b \in G = \langle a \rangle$, $b = a^k$ for some integer $k$. Then $\langle a^k \rangle = G = \langle a \rangle$, so $a$ is a power of $a^k$: $a = (a^k)^l$ for some integer $l$. By part 3 of [[grp.foundations.laws-of-exponents]], $(a^k)^l = a^{kl}$, so $a^1 = a^{kl}$. Since $a$ has infinite order, its powers are pairwise different ([[grp.foundations.distinct-powers]], part 2), so $kl = 1$. The only integers whose product is $1$ are $1 \cdot 1$ and $(-1)(-1)$, so $k = 1$ or $k = -1$, and $b = a$ or $b = a^{-1}$.
 
 *The two are different.* If $a = a^{-1}$ then $a^2 = e$, and $a$ would have finite order. So there are exactly two generators.
 
 In additive notation: $\mathbb{Z}$ is generated by $1$ and $-1$ and by no other integer.
 
-**Techniques.** None from the registry. The solution combines the description of which powers of an element of infinite order have the same powers with the fact that every element of the group is a power of $a$.
+**Techniques.** None from the registry. The solution writes the generator $a$ as a power of $a^k$ and compares exponents, which is allowed because the powers of an element of infinite order are pairwise different.
 
-**Where else.** [[grp.foundations.false-cyclic-unique-generator]]; [[grp.foundations.eg-powers-of-two-in-the-rationals]]; the finite count in [[grp.foundations.generators-of-cyclic]].
+**Where else.** Part 3 of [[grp.foundations.order-of-power-infinite]], which states the step "$a$ is a power of $a^k$ only for $k = \pm 1$" in general; [[grp.foundations.false-cyclic-unique-generator]]; the finite count in [[grp.foundations.generators-of-cyclic]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** (a) Write out the isomorphism $\mathbb{Z}/6 \to (\mathbb{Z}/7)^\times$ that sends $[1]$ to $3$, as a table.
 (b) Find every integer $x$ with $3^x \equiv 5 \pmod 7$.
 (c) Find every residue $y$ modulo $7$ with $y^2 \equiv 2$, and every one with $y^3 \equiv 6$.
@@ -601,7 +601,7 @@ In additive notation: $\mathbb{Z}$ is generated by $1$ and $-1$ and by no other 
 
 (b) **$x \equiv 5 \pmod 6$.** From the table, $5 = 3^5$. By part 1 of [[grp.foundations.distinct-powers]] (the order of $3$ is $6$), $3^x = 3^5$ exactly when $6 \mid x - 5$.
 
-(c) **$y^2 \equiv 2$: $y = 3$ or $y = 4$. $y^3 \equiv 6$: $y = 3, 5, 6$.** Every unit is $y = 3^k = f([k])$ for one $[k] \in \mathbb{Z}/6$, and $y^m = f(m[k])$ by part 1 of [[grp.foundations.isomorphism-preserves-order]]. Since $f$ is a bijection, $y^m = f([c])$ exactly when $m[k] = [c]$, that is $mk \equiv c \pmod 6$. For $y^2 \equiv 2 = f([2])$: $2k \equiv 2 \pmod 6$, so $k \equiv 1 \pmod 3$, $k = 1$ or $4$, $y = 3$ or $3^4 \equiv 4$. Check: $9 \equiv 2$, $16 \equiv 2$. For $y^3 \equiv 6 = f([3])$: $3k \equiv 3 \pmod 6$, so $k$ is odd, $k = 1, 3, 5$, $y = 3, 6, 5$. Check: $27 \equiv 6$, $216 = 210 + 6$, $125 = 119 + 6$.
+(c) **$y^2 \equiv 2$: $y = 3$ or $y = 4$. $y^3 \equiv 6$: $y = 3, 5, 6$.** The residue $0$ gives $0^2 = 0^3 = 0$, which is neither $2$ nor $6$, so every solution is a unit. Every unit is $y = 3^k = f([k])$ for one $[k] \in \mathbb{Z}/6$, and $y^m = f(m[k])$ by part 1 of [[grp.foundations.isomorphism-preserves-order]]. Since $f$ is a bijection, $y^m = f([c])$ exactly when $m[k] = [c]$, that is $mk \equiv c \pmod 6$. For $y^2 \equiv 2 = f([2])$: $2k \equiv 2 \pmod 6$, so $k \equiv 1 \pmod 3$, $k = 1$ or $4$, $y = 3$ or $3^4 \equiv 4$. Check: $9 \equiv 2$, $16 \equiv 2$. For $y^3 \equiv 6 = f([3])$: $3k \equiv 3 \pmod 6$, so $k$ is odd, $k = 1, 3, 5$, $y = 3, 6, 5$. Check: $27 \equiv 6$, $216 = 210 + 6$, $125 = 119 + 6$.
 
 (d) $2 = f([2])$, and $3k \equiv 2 \pmod 6$ has no solution, since $3k$ is $0$ or $3$ modulo $6$. So no unit cubes to $2$; and $0$ cubes to $0$.
 
@@ -611,7 +611,7 @@ In additive notation: $\mathbb{Z}$ is generated by $1$ and $-1$ and by no other 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** For which $n$ with $2 \le n \le 20$ is $(\mathbb{Z}/n)^\times$ cyclic? For each cyclic one give a generator; for each other one give the largest order of an element.
 
 <details>
@@ -651,7 +651,7 @@ In additive notation: $\mathbb{Z}$ is generated by $1$ and $-1$ and by no other 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.07 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.07 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 7.** For each $k = 1, 2, 3, 4$, find a cyclic group with exactly $k$ generators, or prove that none exists.
 
 <details>
@@ -671,7 +671,7 @@ In additive notation: $\mathbb{Z}$ is generated by $1$ and $-1$ and by no other 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.08 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.08 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 8.** True or false? Give a proof or a witness.
 
 (a) The group of rotations of a regular $12$-gon is isomorphic to $(\mathbb{Z}/13)^\times$.
@@ -685,7 +685,7 @@ In additive notation: $\mathbb{Z}$ is generated by $1$ and $-1$ and by no other 
 
 (a) **True.** The rotations form a cyclic group of order $12$ ([[grp.foundations.eg-standard-cyclic-groups]]). The powers of $2$ modulo $13$ are $2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1$, all twelve units, so $(\mathbb{Z}/13)^\times = \langle 2 \rangle$ is cyclic of order $12$. Cyclic groups of the same order are isomorphic.
 
-(b) **True.** Suppose $G \ne \lbrace e \rbrace$ and take $g \ne e$; then $G = \langle g \rangle$. If $g$ had infinite order, $g^2 \ne e$, and $g^2$ would generate $G$, so $g$ would be a power of $g^2$, which part 3 of [[grp.foundations.order-of-power-infinite]] forbids. So $|g| = n$ is finite and $|G| = n \ge 2$. If $n = de$ with $1 < d < n$, then $g^d \ne e$ (as $d < n$) and $|g^d| = n/d < n$ by [[grp.foundations.order-of-power]], so $g^d$ does not generate, a contradiction. Hence $n$ is prime.
+(b) **True.** Suppose $G \ne \lbrace e \rbrace$ and take $g \ne e$; then $G = \langle g \rangle$. If $g$ had infinite order, $g^2 \ne e$, and $g^2$ would generate $G$, so $g$ would be a power of $g^2$, which part 3 of [[grp.foundations.order-of-power-infinite]] forbids. So $|g| = n$ is finite and $|G| = n \ge 2$. If $n = dm$ for integers $d, m$ with $1 < d < n$, then $g^d \ne e$ (as $d < n$) and $|g^d| = n/d < n$ by [[grp.foundations.order-of-power]], so $g^d$ does not generate, a contradiction. Hence $n$ is prime.
 
 (c) **True.** Part 4 of [[grp.foundations.isomorphism-preserves-order]].
 
@@ -699,7 +699,7 @@ In additive notation: $\mathbb{Z}$ is generated by $1$ and $-1$ and by no other 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.09 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.09 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 9.** Here is a proof that two cyclic groups $G = \langle g \rangle$ and $H = \langle h \rangle$ of the same finite order $n$ are isomorphic. One step is missing. Supply it.
 
 1. By part 1 of the theorem on the order of a cyclic group, $|g| = |G| = n$ and $|h| = |H| = n$.
@@ -726,7 +726,7 @@ Without step 3, "define $\varphi(g^k) = h^k$" is not yet a definition, and step 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.10 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.10 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 10.** The lines below, in some order, prove: *if $g$ has infinite order, then $\varepsilon(k) = g^k$ is an isomorphism from $(\mathbb{Z}, +)$ to $\langle g \rangle$.* Two lines do not belong. Put the others in order.
 
 - A. So $\varepsilon$ is onto $\langle g \rangle$.
@@ -750,7 +750,7 @@ F is false: the map $k \mapsto 2k$ from $\mathbb{Z}$ to $\mathbb{Z}$ is injectiv
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.11 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.11 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 11.** Find the wrong step in this proof, and say why it is wrong.
 
 *Claim.* Every abelian group of order $4$ is cyclic.
@@ -773,8 +773,8 @@ F is false: the map $k \mapsto 2k$ from $\mathbb{Z}$ to $\mathbb{Z}$ is injectiv
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.12 form=prove marking=judged level=2 check=none -->
-**Exercise 12.** (a) Prove from the group axioms and a table, without any theorem on orders, that every group with at most three elements is cyclic.
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.12 form=prove marking=judged level=2 check=attacked -->
+**Exercise 12.** (a) Prove, without any theorem on orders, that every group with at most three elements is cyclic.
 (b) Prove that every group of prime order $p$ is cyclic, and that each of its elements other than $e$ generates it.
 
 <details>
@@ -792,7 +792,7 @@ Let $G = \lbrace e, a, b \rbrace$ with three different elements. Where can $ab$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Prove that none of these groups is cyclic: (a) $\mathbb{Z} \times \mathbb{Z}$, the pairs of integers under componentwise addition; (b) $\mathbb{Q}^\times$; (c) $\mathbb{Q}_{>0}$.
 
 <details>
@@ -810,7 +810,7 @@ Let $G = \lbrace e, a, b \rbrace$ with three different elements. Where can $ab$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** For a real number $t$ let $R_t$ be the matrix with rows $(\cos t, -\sin t)$ and $(\sin t, \cos t)$, the rotation of the plane through $t$. Prove:
 
 (a) $R_s R_t = R_{s+t}$, and $(R_t)^k = R_{kt}$ for every integer $k$;
@@ -836,7 +836,7 @@ So $\langle R_t \rangle$ is finite exactly when $t/(2\pi)$ is rational.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.15 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.15 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 15.** (a) Find a group that is isomorphic to one of its proper subgroups. (b) Show that no finite group is. (c) Find a group that is not cyclic and is isomorphic to one of its proper subgroups.
 
 <details>
@@ -854,7 +854,7 @@ So $\langle R_t \rangle$ is finite exactly when $t/(2\pi)$ is rational.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** (a) Prove that $(\mathbb{R}, +) \cong \mathbb{R}_{>0}$. (b) Prove that $(\mathbb{Q}, +)$ and $\mathbb{Q}_{>0}$ are not isomorphic.
 
 <details>
@@ -872,11 +872,11 @@ The property "every element is a square" (in additive notation, "every element i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $n \ge 1$, and for an integer $k$ let $m_k : \mathbb{Z}/n \to \mathbb{Z}/n$ be $m_k(x) = kx$.
 
 (a) Prove that $m_k$ respects addition, and that it is a bijection if and only if $\gcd(k, n) = 1$.
-(b) Prove that every isomorphism from $\mathbb{Z}/n$ to itself is $m_k$ for exactly one $k$ with $0 \le k \le n - 1$, and that $f([1])$ is then $[k]$.
+(b) Prove that every isomorphism $f$ from $\mathbb{Z}/n$ to itself is $m_k$ for exactly one $k$ with $0 \le k \le n - 1$, namely the $k$ with $f([1]) = [k]$.
 (c) List the isomorphisms from $\mathbb{Z}/12$ to itself.
 
 <details>
@@ -894,7 +894,7 @@ The property "every element is a square" (in additive notation, "every element i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.18 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.18 form=prove marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $a, b \in G$ commute, with $|a| = m$ and $|b| = n$ finite and $\gcd(m, n) = 1$. Prove that $\langle a, b \rangle$ is cyclic of order $mn$, generated by $ab$. Show by an example that the conclusion fails if $a$ and $b$ do not commute.
 
 <details>
@@ -914,7 +914,7 @@ The property "every element is a square" (in additive notation, "every element i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.19 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.cyclic-groups.19 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 19.** Find, for every $n$ with $1 \le n \le 30$, whether $(\mathbb{Z}/n)^\times$ is cyclic. State a conjecture describing the $n$ for which it is. Prove the half of your conjecture that says when it is *not* cyclic.
 
 <details>
@@ -987,7 +987,7 @@ Exercises 1, 2, 4, 6, 10, 12, 14 and 15 use none of these techniques; each says 
 
 ## Check record
 
-**State.** Written on 5 December 2026. Not yet attacked: no second agent has re-derived any proof or solution, and no unit is marked `attacked`.
+**State.** Written on 5 December 2026 and attacked once, on 5 December 2026, by a second agent given only the lesson file. *Round 1* read the whole lesson, front matter included. It re-derived all eleven proofs (including the negative exponents in Proofs A and B on the groups built from symbols, and in the classification the description $E = m\mathbb{Z}$ and the uniqueness of the isomorphism sending $g$ to $h$), the solutions of all nineteen exercises, the pair, the examples and non-examples and the seven false statements. It recomputed the concrete claims in Python outside the repository (the tables of powers modulo $7$, $9$, $11$ and $13$, the orders in $(\mathbb{Z}/15)^\times$, the symbol arithmetic in $C_6$ and $C_8$, the tables of Exercises 2, 5, 6, 17 and 19), and tested the witnesses by enumeration: every group table on at most four elements (so the witness modulo $5$ for an order-preserving bijection is the smallest), every two-element subset of $\mathbb{Z}/n$ for $n \le 7$, and the products in $S_3$. All agreed; it found no false claim, wrong computation or failing witness. It raised seven objections: one gap (Exercise 5(c) did not consider the residue $0$), one unclear passage (the letter $e$ used for an integer in Exercise 8(b)) and five nits (an exercise that tested only a citation, an undefined letter and a named method in two exercise statements, an overstated comparison of the proofs on the groups built from symbols, and rotations of a regular $n$-gon claimed for $n < 3$). All seven were resolved by a fix to the text; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. The fix changed these units, which have not been re-attacked since: [[grp.foundations.cyclic-group-on-symbols.proof-transport-from-residues]] (the comparison of the two proofs), [[grp.foundations.eg-standard-cyclic-groups]] (the rotation bullet and the closing sentence, now for $n \ge 3$), and Exercises 4 (the decisive step proved in place, with new Techniques and Where else notes), 5 (the residue $0$ in part (c)), 8 (the factorisation in (b)), 12 (the statement of (a)) and 17 (the statement of (b)). It also changed three reasons in `assumes` (for [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]] and [[grp.foundations.order-of-power-infinite]]) and the reason of the connection to [[grp.zoo.cn]].
 
 **Script.** `checks/cyclic_groups.py` asserts every concrete claim of the units marked `script`: [[grp.foundations.eg-cyclic-groups-matched-by-exponents]] (the powers of $3$ modulo $7$ and of $2$ modulo $9$, that the two maps in the table respect products, the sample products, the orders in $C_4$ and $C_3$); [[grp.foundations.eg-cyclic-or-not-units-mod-5-and-15]] (the powers of $2$ modulo $5$, the generators $2$ and $3$, the count of orders $1, 2, 4$ modulo $15$); [[grp.foundations.eg-generators-of-c5-and-c4]] (in the residues modulo $5$ and $4$); [[grp.foundations.eg-exponent-arithmetic-in-c6]] (with $C_6$ modelled as the symbols of [[grp.foundations.cyclic-group-on-symbols]] and powers computed by repeated products and inverses); the witnesses of [[grp.foundations.false-abelian-is-cyclic]], [[grp.foundations.false-same-order-isomorphic]], [[grp.foundations.false-two-generators-not-cyclic]] (with the chains of subgroups of $C_1, \dots, C_5$) and [[grp.foundations.false-order-preserving-bijection-is-isomorphism]], where the claims about all groups of order at most $4$ are checked by listing every group table on at most four elements with identity $0$; and the answers to Exercises 1, 2 (part (d) in exact arithmetic with sympy), 3, 5, 6 and 19 (the table for $n \le 30$, the listed generators, the conjecture against the table, and the listed solutions of $x^2 = 1$).
 
@@ -996,3 +996,13 @@ It also tests, as instances only, which do not earn the mark `script`: the group
 It does not check the proofs, the statements about infinite groups (the integers, the rationals, the reals, the rotations of Exercise 14), the pair, which mixes a finite computation with the infinite group of powers of $2$, or the solutions of Exercises 4, 9, 10, 12 to 16 and 18 beyond the instances named.
 
 The move used throughout the lesson, studying a cyclic group through $k \mapsto g^k$, is called `tech.exponent-map` in the blueprint; it is in neither the registry nor any proposals file, and is not tagged.
+
+**Objections from the first attack.**
+
+1. `x.grp.foundations.cyclic-groups.05`, gap. Part (c) asks for every residue $y$ modulo $7$, but the solution began "Every unit is $y = 3^k$" and never considered $y = 0$, which is a residue and not a unit; the answer was right, and part (d) did treat $0$, so (c) was incomplete and inconsistent with (d). Fixed: (c) now says first that $0^2 = 0^3 = 0$ is neither $2$ nor $6$, so every solution is a unit; the script asserts this.
+2. `x.grp.foundations.cyclic-groups.08`, unclear. The solution of (b) wrote the factorisation as $n = de$, with $e$ also the identity. Fixed: it is now $n = dm$ for integers $d, m$ with $1 < d < n$.
+3. `x.grp.foundations.cyclic-groups.04`, nit. The decisive step, that $a$ is a power of $a^k$ only for $k = \pm 1$, was taken whole from part 3 of [[grp.foundations.order-of-power-infinite]], so the exercise tested only a citation. Fixed: the step is proved in place ($a = (a^k)^l = a^{kl}$, so $kl = 1$ because the powers of $a$ are pairwise different, so $k = \pm 1$); the theorem is now cited only under Where else, and the reasons in `assumes` for that theorem, for [[grp.foundations.laws-of-exponents]] and for [[grp.foundations.distinct-powers]] say so.
+4. `x.grp.foundations.cyclic-groups.17`, nit. Statement (b) spoke of $f([1])$ although no $f$ had been introduced. Fixed: (b) now reads "every isomorphism $f$ from $\mathbb{Z}/n$ to itself is $m_k$ for exactly one $k$ with $0 \le k \le n - 1$, namely the $k$ with $f([1]) = [k]$".
+5. `x.grp.foundations.cyclic-groups.12`, nit. Statement (a) said "from the group axioms and a table", which names the method of the solution. Fixed: it now keeps only the restriction, "without any theorem on orders".
+6. `grp.foundations.cyclic-group-on-symbols.proof-transport-from-residues`, nit. The comparison said that Proof B "checks nothing" and that the agreement of the two meanings of $a^k$, which needed an induction in Proof A, comes free; but Proof B checks that $f$ is well defined and uses an induction for the multiples of $[1]$, and part 1 of [[grp.foundations.isomorphism-preserves-order]] is proved by induction. Fixed: the comparison now says that Proof B checks no group axiom once $f$ is a well-defined bijection, that the agreement reduces to the familiar fact that the $k$-th multiple of $[1]$ is $[k]$ carried across $f$, and that the inductions have moved to places where they are already known rather than gone.
+7. `grp.foundations.eg-standard-cyclic-groups`, nit. The rotation bullet and the closing sentence spoke of a regular $n$-gon for every $n$, though none exists for $n = 1, 2$. Fixed: the bullet now begins "Let $n \ge 3$", and the closing sentence says that $\mathbb{Z}/n$ and $\mu_n$ are isomorphic for every $n \ge 1$ and both are isomorphic to the rotations of the $n$-gon for $n \ge 3$; the reason of the connection to [[grp.zoo.cn]] in the front matter says "for n >= 3" too. Exercise 8(a), with $n = 12$, is unaffected.

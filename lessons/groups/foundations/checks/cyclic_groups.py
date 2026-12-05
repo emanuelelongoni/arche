@@ -350,6 +350,7 @@ assert sorted(k for k in range(6) if 2 * k % 6 == 2) == [1, 4] and pow(3, 4, 7) 
 assert sorted(y for y in range(7) if pow(y, 3, 7) == 6) == [3, 5, 6]
 assert sorted(k for k in range(6) if 3 * k % 6 == 3) == [1, 3, 5] and [pow(3, k, 7) for k in (1, 3, 5)] == [3, 6, 5]
 assert (27 % 7, 216 % 7, 125 % 7) == (6, 6, 6)
+assert pow(0, 2, 7) == 0 and pow(0, 3, 7) == 0  # x.grp.foundations.cyclic-groups.05 (c): the residue 0 is no solution
 assert [y for y in range(7) if pow(y, 3, 7) == 2] == [] and {3 * k % 6 for k in range(6)} == {0, 3}
 done(unit)
 

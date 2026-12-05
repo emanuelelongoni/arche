@@ -599,7 +599,7 @@ assert min(dist(u, v) for u in code3 for v in code3 if u != v) == 3 == min(weigh
 for u in code3:
     for v in code3:
         assert dist(u, v) == weight(add(u, v, (2,) * 7))
-done("grp.pgroups.linear-code-distance-is-weight", "(on H_3)")
+instances("grp.pgroups.linear-code-distance-is-weight", "(on H_3)")
 
 # grp.pgroups.false-hamming-corrects-two-errors
 
@@ -827,6 +827,8 @@ for v_ in V - {(0, 1, 2, 3)}:
     assert any(pmul(pmul(g, v_), pinv(g)) != v_ for g in A4)
 t = cycles_to_perm(4, (0, 1, 2))
 assert pmul(pmul(t, cycles_to_perm(4, (0, 1), (2, 3))), pinv(t)) == cycles_to_perm(4, (1, 2), (0, 3))
+assert pmul(pmul(t, cycles_to_perm(4, (0, 2), (1, 3))), pinv(t)) == cycles_to_perm(4, (0, 1), (2, 3))
+assert pmul(pmul(t, cycles_to_perm(4, (0, 3), (1, 2))), pinv(t)) == cycles_to_perm(4, (0, 2), (1, 3))
 # the normal subgroups of A_4: 1, V, A_4
 normal = []
 A4set = set(A4)
@@ -903,6 +905,9 @@ for (p, n), t_ in totals.items():
     if p > 2:
         for k in range(n + 1):
             assert gauss(n, k, p) % 2 == comb(n, k) % 2
+for p in [2, 3, 5, 7]:
+    for n in range(1, 8):
+        assert totals[(p, n + 1)] == 2 * totals[(p, n)] + (p ** n - 1) * totals[(p, n - 1)]
 # enumeration agrees with the formula where enumerated
 assert sum(table[(2, 5)]) == 374 and sum(table[(7, 2)]) == 10
 done("x.grp.pgroups.elementary-abelian.19")

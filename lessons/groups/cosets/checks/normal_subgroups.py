@@ -189,6 +189,9 @@ sR = setprod({s}, R, mul)
 assert sR == setprod(R, {s}, mul) == frozenset({s, rs, r2s, r3s})
 assert setprod(sR, sR, mul) == R and setprod(R, sR, mul) == sR and setprod(R, R, mul) == R
 assert conj_set(s, R) == R and conj(s, r) == r3
+# every conjugate of R is R, and (sR)(sR) contains s * s r^i = r^i for each i
+assert all(conj_set(g, R) == R for g in D4)
+assert all(mul(s, mul(s, rp[i])) == rp[i] for i in range(4))
 done("grp.cosets.pair-rotations-and-a-reflection-in-d4")
 
 # --- grp.cosets.normal-subgroup: the equivalent conditions, tested on every subgroup of
@@ -419,6 +422,11 @@ def transp(i, j):
 for i in range(0, 6):
     assert zconj_shift(1, transp(i, i + 1)) == transp(i + 1, i + 2)
 assert zconj_shift(-1, transp(0, 1)) == transp(-1, 0)
+# direct check, point by point on a window, that sigma (i i+1) sigma^{-1} = (i+1 i+2)
+for i in range(0, 6):
+    ti = lambda n, i=i: {i: i + 1, i + 1: i}.get(n, n)
+    moved = {n: m for n, m in ((n, ti(n - 1) + 1) for n in range(-5, 12)) if n != m}
+    assert moved == {i + 1: i + 2, i + 2: i + 1}
 # direct check of sigma^{-1} (0 1) sigma at every point of a window
 sig = lambda n: n + 1
 sig_inv = lambda n: n - 1
@@ -434,6 +442,10 @@ cls_s = frozenset(conj(g, s6) for g in D6)
 assert cls_s == frozenset({s6, mul(s6, rp6[2]), mul(s6, rp6[4])})
 assert cls_s == frozenset({s6, mul(rp6[2], s6), mul(rp6[4], s6)})
 U = cls_s | {e6}
+# conjugating s by a rotation r^j or by a reflection r^j s gives r^{2j} s
+for j in range(6):
+    assert conj(rp6[j], s6) == mul(rp6[(2 * j) % 6], s6)
+    assert conj(mul(rp6[j], s6), s6) == mul(rp6[(2 * j) % 6], s6)
 assert len(U) == 4 and 12 % 4 == 0 and mul(s6, mul(s6, rp6[2])) == rp6[2] and rp6[2] not in U
 done("grp.cosets.false-union-of-classes-is-normal-subgroup")
 
@@ -493,6 +505,11 @@ assert len(A5) == 60 and sorted(len(c) for c in clA5) == [1, 12, 12, 15, 20]
 sumsA5 = {1 + sum(c) for k in range(5) for c in combinations([15, 20, 12, 12], k)}
 assert sorted(x for x in sumsA5 if 60 % x == 0) == [1, 60]
 assert sorted(sumsA5) == [1, 13, 16, 21, 25, 28, 33, 36, 40, 45, 48, 60]
+# Where else: for S_4 the proper non-trivial sums dividing 24 are 4, 12 (V_4, A_4);
+# for A_4 the only one dividing 12 is 4 (V_4)
+assert sorted(x for x in sums if 24 % x == 0 and 1 < x < 24) == [4, 12]
+assert sorted(x for x in sumsA4 if 12 % x == 0 and 1 < x < 12) == [4]
+assert len(V4) == 4 and len(A4) == 12 and V4 in normS4 and A4 in normS4 and V4 in normA4
 done("x.grp.cosets.normal-subgroups.08")
 
 

@@ -66,6 +66,8 @@ assumes:
     reason: "The examples of V_4 and of the normal subgroups of S_4, and Exercise 6, use that the conjugacy classes of S_4 are its cycle types."
   - id: grp.permutations.sign
     reason: "The example of A_n in S_n uses that the sign is multiplicative."
+  - id: grp.permutations.classes-of-a5
+    reason: "Exercise 8 takes the class sizes 1, 15, 20, 12, 12 of A_5 from this theorem, and its solution adds them up."
 techniques: [tech.check-on-generators, tech.show-normal-by-uniqueness, tech.build-normal-subgroups-from-classes, tech.transport-structure-along-an-isomorphism, tech.turn-coset-equality-into-membership, tech.compare-sizes-to-force-equality, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.use-the-smallest-prime-divisor, tech.multiply-by-a-normal-subgroup, tech.squeeze-by-coprime-divisibility, tech.act-on-cosets, tech.show-normal-as-a-kernel, tech.tabulate-and-guess]
 connections:
   - from: grp.cosets.normal-subgroup
@@ -102,7 +104,7 @@ connections:
     reason: "The kernel of a homomorphism satisfies condition 2 of the definition, since φ(g k g^{-1}) = φ(g)φ(g)^{-1} = e; Exercise 17 shows this and the converse."
 checks:
   scripts: [checks/normal_subgroups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 10, open: 0, note: "one round: round 1 read the whole lesson; 10 objections (1 gap, 3 unclear, 6 nit), all fixed; no error of mathematics found; nothing disputed"}
 ---
 
 # Normal subgroups and their equivalent descriptions
@@ -111,12 +113,12 @@ Throughout, $G$ is a group with identity $e$. For $g \in G$ and a subset $S$ of 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.cosets.pair-rotations-and-a-reflection-in-d4 check=script -->
+<!-- unit: kind=pair id=grp.cosets.pair-rotations-and-a-reflection-in-d4 check=attacked,script -->
 **Two subgroups of the symmetries of a square.**
 
 Label the corners of a square $1, 2, 3, 4$ anticlockwise, and let $r = (1\,2\,3\,4)$ be the quarter turn and $s = (2\,4)$ the reflection in the diagonal through corners $1$ and $3$. Then $rs = (1\,2)(3\,4)$, $r^2 s = (1\,3)$, $r^3 s = (1\,4)(2\,3)$, and $s r = r^3 s$.
 
-*Case 1: the rotations $R = \lbrace e, r, r^2, r^3 \rbrace$.* There are two left cosets, $R$ and $sR = \lbrace s, rs, r^2 s, r^3 s \rbrace$, the rotations and the reflections. There are two right cosets, $R$ and $Rs$, and $Rs$ is again the set of the four reflections. So every left coset is a right coset. Multiply the cosets as sets: $R R = R$, $R (sR) = sR$, and $(sR)(sR) = R$, since a product of two reflections is a rotation. Each product of two cosets is a coset. Finally, $s r s^{-1} = r^3$, so $s R s^{-1} = R$, and every rotation commutes with $r$, so $r R r^{-1} = R$.
+*Case 1: the rotations $R = \lbrace e, r, r^2, r^3 \rbrace$.* There are two left cosets, $R$ and $sR = \lbrace s, rs, r^2 s, r^3 s \rbrace$, the rotations and the reflections. There are two right cosets, $R$ and $Rs$, and $Rs$ is again the set of the four reflections. So every left coset is a right coset. Multiply the cosets as sets: $R R = R$, $R (sR) = sR$, and $(sR)(sR) = R$, since a product of two reflections is a rotation, and $(sR)(sR)$ contains $s \cdot s r^i = r^i$ for each $i$, so equality holds. Each product of two cosets is a coset. Finally, $s r s^{-1} = r^3$, so $s R s^{-1} = R$, and every rotation commutes with $r$, so $r R r^{-1} = R$. Every element of $D_4$ is a product of copies of $r$ and $s$, and conjugating by a product $gh$ is conjugating by $h$ and then by $g$, so every conjugate of $R$ is $R$.
 
 *Case 2: the subgroup $H = \lbrace e, s \rbrace$.* The left and right cosets of $H$ are
 
@@ -146,7 +148,7 @@ A subgroup with these properties is called *normal*. The rest of the lesson prov
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.cosets.normal-subgroup check=none -->
+<!-- unit: kind=definition id=grp.cosets.normal-subgroup check=attacked -->
 **Definition and theorem (normal subgroup).** Let $H$ be a subgroup of $G$. The following seven conditions are equivalent.
 
 1. $g H g^{-1} = H$ for every $g \in G$.
@@ -161,21 +163,21 @@ $H$ is **normal in $G$**, written $H \trianglelefteq G$, when these hold. No fin
 
 Some authors also use a second symbol, a strict version of this one, for a normal subgroup that is not the whole group. This library uses one symbol only and says "proper" in words when it is needed.
 
-<!-- unit: kind=theorem id=grp.cosets.move-past-normal check=none -->
+<!-- unit: kind=theorem id=grp.cosets.move-past-normal check=attacked -->
 **Proposition (moving an element past a normal subgroup).** Let $N \trianglelefteq G$, $a \in G$ and $n \in N$. Then
 
 $$a n = n' a \quad \text{with } n' = a n a^{-1} \in N, \qquad n a = a n'' \quad \text{with } n'' = a^{-1} n a \in N .$$
 
 So an element of $G$ can be carried from one side of an element of $N$ to the other, at the price of replacing that element of $N$ by a conjugate of it, which is again in $N$. In general $n' \ne n$ ([[grp.cosets.false-normal-means-elementwise-commuting]]). This is the elementwise form of condition 3, and it is the step used whenever a product of elements has to be rearranged modulo $N$.
 
-<!-- unit: kind=theorem id=grp.cosets.abelian-all-normal check=none -->
+<!-- unit: kind=theorem id=grp.cosets.abelian-all-normal check=attacked -->
 **Proposition (normal subgroups for free).**
 
 1. $\lbrace e \rbrace$ and $G$ are normal in $G$.
-2. If every element of a subgroup $H$ is central in $G$, then $H \trianglelefteq G$. In particular, the set of all central elements of $G$, the centre $Z(G)$, is normal as soon as it is known to be a subgroup ([[grp.cosets.centre]] proves that it is), and so is every subgroup of it.
+2. If every element of a subgroup $H$ is central in $G$, then $H \trianglelefteq G$. In particular, the set of all central elements of $G$, the centre $Z(G)$, is normal as soon as it is known to be a subgroup (it is one: see [[grp.cosets.centre]], later in this cluster), and so is every subgroup of it.
 3. Every subgroup of an abelian group is normal.
 
-<!-- unit: kind=theorem id=grp.cosets.normality-on-generators check=none -->
+<!-- unit: kind=theorem id=grp.cosets.normality-on-generators check=attacked -->
 **Theorem (testing normality on generators).** Let $N = \langle S \rangle$ be a subgroup of $G$ and suppose that $G = \langle T \rangle$, for subsets $S$ and $T$ of $G$.
 
 1. $N \trianglelefteq G$ if and only if $t s t^{-1} \in N$ and $t^{-1} s t \in N$ for all $s \in S$ and $t \in T$.
@@ -187,14 +189,14 @@ So an element of $G$ can be carried from one side of an element of $N$ to the ot
 
 Without one of the three hypotheses of part 2, the condition on $t^{-1} s t$ cannot be dropped ([[grp.cosets.false-generator-test-without-inverses]]).
 
-<!-- unit: kind=theorem id=grp.cosets.unique-subgroup-of-its-order-normal check=none -->
+<!-- unit: kind=theorem id=grp.cosets.unique-subgroup-of-its-order-normal check=attacked -->
 **Theorem (a subgroup without rivals is normal).** Let $H \le G$.
 
 1. If no subgroup of $G$ other than $H$ has the same order as $H$, then $H \trianglelefteq G$. The order may be infinite: "the same order" means a bijection between the two subgroups.
 2. If no subgroup of $G$ other than $H$ has the same index as $H$, then $H \trianglelefteq G$. The index may be infinite.
 3. If no subgroup of $G$ other than $H$ is isomorphic to $H$, then $H \trianglelefteq G$.
 
-<!-- unit: kind=theorem id=grp.cosets.normal-union-of-classes check=none -->
+<!-- unit: kind=theorem id=grp.cosets.normal-union-of-classes check=attacked -->
 **Theorem (a normal subgroup is a union of classes).** Let $N \trianglelefteq G$.
 
 1. $N$ is the disjoint union of the conjugacy classes of $G$ of its elements, and $\lbrace e \rbrace$ is one of them.
@@ -205,7 +207,7 @@ Conversely, a *subgroup* that is a union of classes is normal (condition 5). A u
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.cosets.normal-subgroup.proof-cycle-of-implications of=grp.cosets.normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.cosets.normal-subgroup.proof-cycle-of-implications of=grp.cosets.normal-subgroup check=attacked -->
 **Proof of the seven equivalences.**
 
 *Idea.* Conjugating the inclusion for $g^{-1}$ by $g$ turns inclusion into equality; multiplying $g H g^{-1} = H$ on the right by $g$ gives $gH = Hg$; and a left coset that is a right coset must be the right coset through its own representative. Conditions 5 and 6 are condition 2 in other words, and condition 7 is condition 3 put to work.
@@ -243,7 +245,7 @@ The same computation element by element: for $h, h' \in H$, [[grp.cosets.move-pa
 
 **On the step $2 \Rightarrow 1$.** When $H$ is finite there is a second argument for one $g$ at a time: $g H g^{-1}$ has as many elements as $H$ ([[grp.cosets.conjugate-subgroup]]), so an inclusion $g H g^{-1} \subseteq H$ between finite sets of the same size is an equality. That argument needs the inclusion for one $g$ only, but it needs $H$ finite. The argument in the proof needs the inclusion for $g$ and for $g^{-1}$, but nothing finite. The two arguments have different ideas: one counts, the other uses that inverses exist in $G$. Only the second survives in every group, and [[grp.cosets.false-one-sided-containment]] shows that the counting idea cannot be stretched to infinite $H$.
 
-<!-- unit: kind=proof id=grp.cosets.move-past-normal.proof-solve-for-the-new-element of=grp.cosets.move-past-normal check=none -->
+<!-- unit: kind=proof id=grp.cosets.move-past-normal.proof-solve-for-the-new-element of=grp.cosets.move-past-normal check=attacked -->
 **Proof of the proposition on moving an element past $N$.**
 
 *Idea.* Solve $a n = n' a$ for $n'$.
@@ -253,7 +255,7 @@ $(a n a^{-1}) a = a n (a^{-1} a) = a n$, so $an = n' a$ with $n' = a n a^{-1}$, 
 *Uses.* Condition 2 of [[grp.cosets.normal-subgroup]] (and only it, so there is no circularity in using this proposition in the proof of $3 \Rightarrow 7$).
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.cosets.abelian-all-normal.proof-conjugation-is-trivial of=grp.cosets.abelian-all-normal check=none -->
+<!-- unit: kind=proof id=grp.cosets.abelian-all-normal.proof-conjugation-is-trivial of=grp.cosets.abelian-all-normal check=attacked -->
 **Proof of the proposition on normal subgroups for free.**
 
 *Idea.* Conjugating a central element does nothing.
@@ -265,7 +267,7 @@ $(a n a^{-1}) a = a n (a^{-1} a) = a n$, so $an = n' a$ with $n' = a n a^{-1}$, 
 *Uses.* [[grp.cosets.normal-subgroup]], [[grp.cosets.class-of-central-element]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup of=grp.cosets.normality-on-generators check=none -->
+<!-- unit: kind=proof id=grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup of=grp.cosets.normality-on-generators check=attacked -->
 **Proof A of the test on generators: the elements normalising $N$ form a subgroup.**
 
 *Idea.* The elements $g$ with $g N g^{-1} = N$ form a subgroup of $G$. A subgroup that contains $T$ contains $\langle T \rangle = G$. So it is enough to show that each $t \in T$ normalises $N$, and for that it is enough to look at the generators of $N$, because conjugation by $t$ carries $\langle S \rangle$ to $\langle t S t^{-1} \rangle$.
@@ -278,18 +280,18 @@ $M$ is a subgroup of $G$. It contains $e$. If $g, h \in M$ then $(gh) N (gh)^{-1
 
 Now let $t \in T$. By [[grp.cosets.conjugation-respects-meets-and-joins]], $t N t^{-1} = t \langle S \rangle t^{-1} = \langle t S t^{-1} \rangle$. By hypothesis $t S t^{-1} \subseteq N$, and $N$ is a subgroup, so $\langle t S t^{-1} \rangle \subseteq N$: that is, $t N t^{-1} \subseteq N$. In the same way, from $t^{-1} S t \subseteq N$, we get $t^{-1} N t \subseteq N$, and conjugating this by $t$ gives $N \subseteq t N t^{-1}$. So $t N t^{-1} = N$ and $t \in M$. Thus $T \subseteq M$; since $M$ is a subgroup, $G = \langle T \rangle \subseteq M$, and $N$ satisfies condition 1.
 
-*Part 2.* Assume only $t S t^{-1} \subseteq N$ for all $t \in T$. As above, $t N t^{-1} \subseteq N$ for each $t \in T$. Each of the three hypotheses leads from here to normality: in the first two cases by showing $t N t^{-1} = N$, so that $t \in M$ and the last step of part 1 applies; in the third by a variant of that step.
+*Part 2.* Assume only $t S t^{-1} \subseteq N$ for all $t \in T$. As above, $t N t^{-1} \subseteq N$ for each $t \in T$. Each of the three hypotheses leads from here to normality: when $N$ is finite or of finite index, by showing $t N t^{-1} = N$, so that $t \in M$ and the last step of part 1 applies; when every element of $T$ has finite order, by a variant of that step. The cases are taken in the order of the statement.
 
-- If $N$ is finite, $t N t^{-1}$ has $|N|$ elements ([[grp.cosets.conjugate-subgroup]]), and a subset of the finite set $N$ with $|N|$ elements is $N$.
-- If $[G:N]$ is finite, then $[G : t N t^{-1}] = [G:N]$ ([[grp.cosets.conjugate-subgroup]], part 3), and the tower law for $t N t^{-1} \le N \le G$ gives $[G:N] = [G:N]\,[N : t N t^{-1}]$ ([[grp.cosets.index-multiplicative]]). Dividing by the finite number $[G:N]$ gives $[N : t N t^{-1}] = 1$, so $t N t^{-1} = N$.
 - If every $t \in T$ has finite order, let $M' = \lbrace g \in G : g N g^{-1} \subseteq N \rbrace$. It contains $e$ and is closed under products by the computation for $M$ with $\subseteq$ in place of $=$. It contains $T$. If $t$ has order $k$ then $t^{-1} = t^{k-1}$, a product of copies of $t$ (or $e$ when $k = 1$), so $t^{-1} \in M'$. Every element of $G = \langle T \rangle$ is a product of elements of $T$ and their inverses ([[grp.foundations.generated-subgroup]]), so lies in $M'$. Hence $g N g^{-1} \subseteq N$ for all $g \in G$, which is condition 2.
+- If $N$ is finite, $t N t^{-1}$ has $|N|$ elements ([[grp.cosets.conjugate-subgroup]]), and a subset of the finite set $N$ with $|N|$ elements is $N$.
+- If $[G:N]$ is finite, then $[G : t N t^{-1}] = [G:N]$ ([[grp.cosets.conjugate-subgroup]], part 3), and the tower law for $t N t^{-1} \le N \le G$ gives $[G:N] = [G:N]\,[N : t N t^{-1}]$ ([[grp.cosets.index-multiplicative]]). Since $[G : t N t^{-1}]$ is finite, part 1 of the tower law also makes $[N : t N t^{-1}]$ finite. Dividing by the finite non-zero number $[G:N]$ gives $[N : t N t^{-1}] = 1$, so $t N t^{-1} = N$.
 
 *Part 3.* The conditions mention only the elements $s \in S$. That suffices because conjugation by $t$ carries the whole subgroup $\langle S \rangle$, inverses of generators included, to $\langle t S t^{-1} \rangle$. $\blacksquare$
 
 *Uses.* [[grp.cosets.normal-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]], [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].
 *Packaging.* Direct: find a subgroup containing the generators.
 
-<!-- unit: kind=proof id=grp.cosets.normality-on-generators.proof-induct-on-word-length of=grp.cosets.normality-on-generators check=none -->
+<!-- unit: kind=proof id=grp.cosets.normality-on-generators.proof-induct-on-word-length of=grp.cosets.normality-on-generators check=attacked -->
 **Proof B of part 1 of the test on generators: by induction on the length of a word.**
 
 *Idea.* Write $g$ as a word in $T$ and the inverses of elements of $T$, and conjugate one letter at a time; write each element of $N$ as a word in $S$ and conjugate one letter at a time.
@@ -302,7 +304,7 @@ $$u n u^{-1} = (u s_1 u^{-1})^{\varepsilon_1} \cdots (u s_m u^{-1})^{\varepsilon
 
 Each $u s_j u^{-1}$ is $t s_j t^{-1}$ or $t^{-1} s_j t$ for some $t \in T$, so lies in $N$ by hypothesis; $N$ is closed under inverses and products; so $u n u^{-1} \in N$.
 
-*Step 2: a word.* Every $g \in G$ is a product $u_1 u_2 \cdots u_k$ of letters as in Step 1, with $k \ge 0$ and the empty product equal to $e$. Induction on $k$ shows $g N g^{-1} \subseteq N$. For $k = 0$, $e N e = N$. If the claim holds for $g' = u_2 \cdots u_k$, then $g N g^{-1} = u_1 (g' N g'^{-1}) u_1^{-1} \subseteq u_1 N u_1^{-1} \subseteq N$, using that conjugation by $u_1$ preserves inclusions and then Step 1.
+*Step 2: a word.* Every $g \in G$ is a product $u_1 u_2 \cdots u_k$ of letters as in Step 1, with $k \ge 0$ and the empty product equal to $e$. Induction on $k$ shows $g N g^{-1} \subseteq N$. For $k = 0$, $e N e^{-1} = N$. If the claim holds for $g' = u_2 \cdots u_k$, then $g N g^{-1} = u_1 (g' N g'^{-1}) u_1^{-1} \subseteq u_1 N u_1^{-1} \subseteq N$, using that conjugation by $u_1$ preserves inclusions and then Step 1.
 
 So condition 2 holds, and $N \trianglelefteq G$ by [[grp.cosets.normal-subgroup]]. The converse is as in Proof A. $\blacksquare$
 
@@ -311,7 +313,7 @@ So condition 2 holds, and $N \trianglelefteq G$ by [[grp.cosets.normal-subgroup]
 
 **Comparing the two proofs.** Proof A never looks inside a word: it shows that a set of conjugators is a subgroup and lets "the subgroup generated by $T$" do the rest. Proof B builds every element from letters and pushes the property along one letter at a time. They are two forms of one idea, "a property that holds on generators and survives products and inverses holds on the generated subgroup", in order-theoretic and in computational dress. Proof A shows *where the inverses are needed*: the one-sided set $M'$ is closed under products but not, in general, under inverses, and part 2 is exactly a list of reasons why it is closed under inverses after all. Proof B hides this inside the phrase "letters of $T$ and their inverses". Proof A is the one that generalises: the same argument shows that commuting with a fixed element, or agreeing under two homomorphisms, can be tested on generators.
 
-<!-- unit: kind=proof id=grp.cosets.unique-subgroup-of-its-order-normal.proof-conjugate-has-the-same-order of=grp.cosets.unique-subgroup-of-its-order-normal check=none -->
+<!-- unit: kind=proof id=grp.cosets.unique-subgroup-of-its-order-normal.proof-conjugate-has-the-same-order of=grp.cosets.unique-subgroup-of-its-order-normal check=attacked -->
 **Proof that a subgroup without rivals is normal.**
 
 *Idea.* Each conjugate $g H g^{-1}$ is a subgroup with every property of $H$ that is defined from the group operation, so if $H$ is the only subgroup with one of those properties, the conjugate must be $H$ itself.
@@ -323,7 +325,7 @@ Let $g \in G$. By [[grp.cosets.conjugate-subgroup]], $g H g^{-1}$ is a subgroup 
 
 The argument shows more: $\varphi(H) = H$ for every automorphism $\varphi$ of $G$, not only for conjugations, since an automorphism also carries subgroups to subgroups of the same order, index and isomorphism type. Such subgroups are called characteristic; they are studied in [[grp.homs.characteristic-subgroup]].
 
-<!-- unit: kind=proof id=grp.cosets.normal-union-of-classes.proof-unwind-the-definition of=grp.cosets.normal-union-of-classes check=none -->
+<!-- unit: kind=proof id=grp.cosets.normal-union-of-classes.proof-unwind-the-definition of=grp.cosets.normal-union-of-classes check=attacked -->
 **Proof that a normal subgroup is a union of classes.**
 
 *Idea.* Condition 5 of the definition, and then counting.
@@ -337,7 +339,7 @@ The argument shows more: $\varphi(H) = H$ for every automorphism $\varphi$ of $G
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.cosets.eg-normal-subgroups check=none -->
+<!-- unit: kind=example id=grp.cosets.eg-normal-subgroups check=attacked -->
 **Example (five normal subgroups).**
 
 - *$A_n$ in $S_n$, for $n \ge 2$.* The sign is multiplicative ([[grp.permutations.sign]]), so $\operatorname{sgn}(\sigma \tau \sigma^{-1}) = \operatorname{sgn}\sigma \cdot \operatorname{sgn}\tau \cdot \operatorname{sgn}(\sigma)^{-1} = \operatorname{sgn}\tau$. A conjugate of an even permutation is even: condition 2 of [[grp.cosets.normal-subgroup]].
@@ -352,7 +354,7 @@ so $g t_b g^{-1} = t_{\alpha b}$, again a translation. Conjugation does not fix 
 
 The check script tests instances of the first four (for $n = 3, 4, 5$; for $3 \le n \le 12$; for $GL_2$ over the field with three elements; and $V_4$) and the formula $g t_b g^{-1} = t_{\alpha b}$ for three choices of $g$ and $b$.
 
-<!-- unit: kind=example id=grp.cosets.eg-not-normal check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-not-normal check=attacked,script -->
 **Example (three subgroups that are not normal).**
 
 - *A reflection subgroup of $D_4$.* With $r = (1\,2\,3\,4)$ and $s = (2\,4)$ as in the pair, $r s r^{-1} = (1\,3) = r^2 s$, which is not in $\langle s \rangle = \lbrace e, s \rbrace$.
@@ -363,21 +365,21 @@ $$w = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad u = \begin{pmatrix} 1
 
 the conjugate of the upper triangular $u$ is lower triangular and not upper triangular.
 
-<!-- unit: kind=example id=grp.cosets.eg-normal-subgroups-of-s4 check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-normal-subgroups-of-s4 check=attacked,script -->
 **Example (all normal subgroups of $S_4$, from the class sizes).** The conjugacy classes of $S_4$ are its cycle types ([[grp.permutations.conjugacy-is-cycle-type]]): the identity ($1$ element), the products of two disjoint transpositions ($3$), the transpositions ($6$), the $4$-cycles ($6$) and the $3$-cycles ($8$). By [[grp.cosets.normal-union-of-classes]], the order of a normal subgroup is $1$ plus a sum of some of $3, 6, 6, 8$, and divides $24$. The possible sums are
 
 $$1, 4, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24 ,$$
 
 and of these only $1, 4, 12, 24$ divide $24$. The sum $4$ arises only as $1 + 3$, and $12$ only as $1 + 3 + 8$. So the only candidates are $\lbrace e \rbrace$; the identity with the three products of two transpositions, which is $V_4$; the identity with those three and the eight $3$-cycles, which is $A_4$ (the even permutations of $S_4$ are exactly these twelve); and $S_4$. Each candidate is a subgroup, so each is normal by condition 5, and $S_4$ has exactly four normal subgroups. The test "is a subgroup" was needed: the class method only lists candidates ([[grp.cosets.false-union-of-classes-is-normal-subgroup]]). The script lists all thirty subgroups of $S_4$ and confirms that exactly these four are normal.
 
-<!-- unit: kind=example id=grp.cosets.eg-product-of-cosets-in-s3 check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-product-of-cosets-in-s3 check=attacked,script -->
 **Example (a product of two cosets that is not a coset).** In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $a = (1\,3)$. Then $(1\,3)(1\,2) = (1\,2\,3)$, so $aH = \lbrace (1\,3), (1\,2\,3) \rbrace$. The four products of an element of $aH$ with an element of $aH$ are
 
 $$(1\,3)(1\,3) = e, \quad (1\,3)(1\,2\,3) = (1\,2), \quad (1\,2\,3)(1\,3) = (2\,3), \quad (1\,2\,3)(1\,2\,3) = (1\,3\,2),$$
 
 so $(aH)(aH)$ has four elements. Every coset of $H$, left or right, has two, so $(aH)(aH)$ is not a coset of either kind; condition 7 fails, as it must for a subgroup that is not normal. With the normal subgroup $A_3$ in place of $H$, the same computation gives $(aA_3)(aA_3) = a^2 A_3 = A_3$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-every-subgroup-normal check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-every-subgroup-normal check=attacked,script -->
 **False: "every subgroup is normal."**
 
 *Why it is tempting.* In an abelian group it is true ([[grp.cosets.abelian-all-normal]]), and the first groups one meets ($\mathbb{Z}$, $\mathbb{Z}/n$, the non-zero rationals) are abelian.
@@ -386,7 +388,7 @@ so $(aH)(aH)$ has four elements. Every coset of $H$, left or right, has two, so 
 
 *Where the argument fails.* Conjugation carries a subgroup to a subgroup of the same order ([[grp.cosets.conjugate-subgroup]]), but not necessarily to itself: here to $\langle (2\,3) \rangle$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-normal-means-elementwise-commuting check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-normal-means-elementwise-commuting check=attacked,script -->
 **False: "if $N \trianglelefteq G$ then $gn = ng$ for all $g \in G$ and $n \in N$."**
 
 *Why it is tempting.* Condition 3 reads $gN = Ng$, which looks like $gn = ng$ with the letter $n$ "cancelled".
@@ -395,7 +397,7 @@ so $(aH)(aH)$ has four elements. Every coset of $H$, left or right, has two, so 
 
 *Where the argument fails.* $gN = Ng$ is an equality of sets: each $gn$ equals $n'g$ for *some* $n' \in N$, namely $n' = g n g^{-1}$ ([[grp.cosets.move-past-normal]]). Here $(1\,2)(1\,2\,3) = (1\,3\,2)(1\,2)$: moving $(1\,2)$ to the right turned $(1\,2\,3)$ into its conjugate $(1\,3\,2)$. The statement does hold when every element of $N$ is central.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-all-subgroups-normal-implies-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-all-subgroups-normal-implies-abelian check=attacked,script -->
 **False: "a group in which every subgroup is normal is abelian."**
 
 *Why it is tempting.* It is the converse of [[grp.cosets.abelian-all-normal]], and if every cyclic subgroup $\langle x \rangle$ is normal then every conjugate $y x y^{-1}$ is a power of $x$, which looks close to $y x y^{-1} = x$.
@@ -404,38 +406,38 @@ so $(aH)(aH)$ has four elements. Every coset of $H$, left or right, has two, so 
 
 *Where the argument fails.* Normality of $\langle x \rangle$ gives $y x y^{-1} = x^m$ for some $m$, and nothing forces $m = 1$: in $Q_8$, $j i j^{-1} = -i = i^3$. A non-abelian group whose subgroups are all normal is studied as a Dedekind group in [[grp.cosets.dedekind-group]].
 
-<!-- unit: kind=false-statement id=grp.cosets.false-one-sided-containment check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-one-sided-containment check=attacked,script -->
 **False: "if $g H g^{-1} \subseteq H$ for one element $g$, then $g H g^{-1} = H$, so $g$ normalises $H$."**
 
 *Why it is tempting.* Conditions 1 and 2 of [[grp.cosets.normal-subgroup]] are equivalent, and it is natural to read the equivalence one $g$ at a time. When $H$ is finite the reading is correct, by counting.
 
-*Witness.* The one of [[grp.cosets.false-conjugate-into-is-equal]]: in the group of maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$ with $\alpha \ne 0$, let $g$ be $q \mapsto 2q$ and $H$ the group of translations $q \mapsto q + m$ by integers $m$. Then $g H g^{-1}$ is the set of translations by even integers, a proper subset of $H$. Any witness has $H$ infinite, by the counting remark after the proof of the equivalences.
+*Witness.* The same witness as in [[grp.cosets.false-conjugate-into-is-equal]] of lesson 7, restated here in full: in the group of maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$ with $\alpha \ne 0$, let $g$ be $q \mapsto 2q$ and $H$ the group of translations $q \mapsto q + m$ by integers $m$. Then $g H g^{-1}$ is the set of translations by even integers, a proper subset of $H$. Any witness has $H$ infinite, by the counting remark after the proof of the equivalences.
 
 *Where the argument fails.* The proof of $2 \Rightarrow 1$ uses the inclusion for $g$ *and for $g^{-1}$*. Here the inclusion for $g^{-1}$ fails: $g^{-1} (q \mapsto q + 1) g$ is $q \mapsto q + \tfrac12$, which is not in $H$. Inclusion for all $g$ is equivalent to equality for all $g$, because the set of all $g$ is closed under inverses; inclusion for one $g$ is not.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-generator-test-without-inverses check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-generator-test-without-inverses check=attacked,script -->
 **False: "if $G = \langle T \rangle$, $N = \langle S \rangle$ and $t s t^{-1} \in N$ for all $s \in S$ and $t \in T$, then $N \trianglelefteq G$."** (The test on generators, with the conditions on $t^{-1} s t$ dropped and none of the hypotheses of part 2 of [[grp.cosets.normality-on-generators]].)
 
 *Why it is tempting.* For finite groups it is true, and the conditions on $t^{-1} s t$ look like a duplicate of those on $t s t^{-1}$.
 
 *Witness.* Let $a$ be $q \mapsto 2q$ and $t$ be $q \mapsto q + 1$, maps of $\mathbb{Q}$, and let $G = \langle a, t \rangle$ (a subgroup of the group of maps $q \mapsto \alpha q + \beta$, not the whole of it). Let $N = \langle t \rangle$, $S = \lbrace t \rbrace$ and $T = \lbrace a, t \rbrace$. Then $a t a^{-1}$ is $q \mapsto q + 2$, which is $t^2 \in N$, and $t t t^{-1} = t \in N$. But $a^{-1} t a$ is $q \mapsto q + \tfrac12$, which is not in $N$, since every element of $N$ moves each point by an integer. So $N$ is not normal in $G$.
 
-The generators of $N$ may even have finite order. Among the permutations of $\mathbb{Z}$, let $\sigma$ be $n \mapsto n + 1$, let $S$ be the set of transpositions $(i\ \ i{+}1)$ for $i \ge 0$, each of order $2$, let $N = \langle S \rangle$, and let $G = \langle T \rangle$ with $T = S \cup \lbrace \sigma \rbrace$. Each element of $N$ fixes every negative integer, since each element of $S$ does and the permutations fixing every negative integer form a subgroup. Conjugating by $\sigma$ relabels each point $i$ as $i + 1$ (the rule of [[grp.cosets.pair-square-reflection-and-relabelled-cycle]]), so $\sigma (i\ \ i{+}1) \sigma^{-1} = (i{+}1\ \ i{+}2) \in N$; and for $t \in S$ the conjugate $t s t^{-1}$ is a product of elements of $N$. So the hypotheses hold. But $\sigma^{-1} (0\ \ 1) \sigma = (-1\ \ 0)$ moves $-1$, so it is not in $N$, and $N$ is not normal in $G$. So the orders of the generators of $N$ are irrelevant; only the three hypotheses of part 2 matter.
+The generators of $N$ may even have finite order. Among the permutations of $\mathbb{Z}$, let $\sigma$ be $n \mapsto n + 1$, let $S$ be the set of transpositions $(i\ \ i{+}1)$ for $i \ge 0$, each of order $2$, let $N = \langle S \rangle$, and let $G = \langle T \rangle$ with $T = S \cup \lbrace \sigma \rbrace$. Each element of $N$ fixes every negative integer, since each element of $S$ does and the permutations fixing every negative integer form a subgroup. For $i \ge 0$, the permutation $\sigma (i\ \ i{+}1) \sigma^{-1}$ sends $i + 1 = \sigma(i)$ to $\sigma(i+1) = i + 2$, sends $i + 2$ to $\sigma(i) = i + 1$, and fixes every other point $n$, since then $\sigma^{-1}(n) = n - 1$ is neither $i$ nor $i + 1$; so $\sigma (i\ \ i{+}1) \sigma^{-1} = (i{+}1\ \ i{+}2) \in S \subseteq N$; and for $t \in S$ the conjugate $t s t^{-1}$ is a product of elements of $N$. So the hypotheses hold. But $\sigma^{-1} (0\ \ 1) \sigma = (-1\ \ 0)$ moves $-1$, so it is not in $N$, and $N$ is not normal in $G$. So the orders of the generators of $N$ are irrelevant; only the three hypotheses of part 2 matter.
 
 *Where the argument fails.* Proof A of [[grp.cosets.normality-on-generators]] shows that the set $M'$ of $g$ with $g N g^{-1} \subseteq N$ contains $T$ and is closed under products. It is not closed under inverses: in the first witness $a \in M'$ and $a^{-1} \notin M'$. So $M'$ contains every product of elements of $T$, but not every element of $\langle T \rangle$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-union-of-classes-is-normal-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-union-of-classes-is-normal-subgroup check=attacked,script -->
 **False: "a union of conjugacy classes that contains $e$ and whose size divides $|G|$ is a normal subgroup."**
 
 *Why it is tempting.* It reverses [[grp.cosets.normal-union-of-classes]], and in the example of $S_4$ every candidate passed.
 
-*Witness.* In $\mathbb{Z}/4$, written additively, every class has one element, so $\lbrace 0, 1 \rbrace$ is a union of classes containing $0$, of size $2$, which divides $4$. It is not a subgroup: $1 + 1 = 2$. A non-abelian witness: in $D_6$, of order $12$, the class of the reflection $s$ is $\lbrace s, s r^2, s r^4 \rbrace$, since $r^j s r^{-j} = r^{2j} s = s r^{-2j}$ and $s s s^{-1} = s$ ([[grp.cosets.eg-classes-of-dn]]). With $e$ it forms a set of $4$ elements, and $4$ divides $12$. It is not a subgroup: $s \cdot s r^2 = r^2$ is not in it.
+*Witness.* In $\mathbb{Z}/4$, written additively, every class has one element, so $\lbrace 0, 1 \rbrace$ is a union of classes containing $0$, of size $2$, which divides $4$. It is not a subgroup: $1 + 1 = 2$. A non-abelian witness: in $D_6$, of order $12$, the class of the reflection $s$ is $\lbrace s, s r^2, s r^4 \rbrace$, since every element of $D_6$ is a rotation $r^j$ or a reflection $r^j s$, and $r^j s r^{-j} = r^{2j} s = s r^{-2j}$ and $(r^j s) s (r^j s)^{-1} = r^j s r^{-j} = r^{2j} s$ ([[grp.cosets.eg-classes-of-dn]]). With $e$ it forms a set of $4$ elements, and $4$ divides $12$. It is not a subgroup: $s \cdot s r^2 = r^2$ is not in it.
 
 *Where the argument fails.* Being closed under conjugation and having a possible size say nothing about closure under products. The class method narrows the search; the subgroup test must still be made.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** List the six subgroups of $S_3$ and say which of them are normal.
 
 <details>
@@ -451,7 +453,7 @@ The classes of $S_3$ are $\lbrace e \rbrace$, the three transpositions and the t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** (a) $D_4$ has ten subgroups: $\lbrace e \rbrace$; $\langle r^2 \rangle$, $\langle s \rangle$, $\langle r^2 s \rangle$, $\langle rs \rangle$, $\langle r^3 s \rangle$ of order $2$; $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace$ of order $4$; and $D_4$. Which are normal?
 
 (b) Which subgroups of $Q_8$ are normal?
@@ -471,7 +473,7 @@ The classes of $S_3$ are $\lbrace e \rbrace$, the three transpositions and the t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 (a) If $N \trianglelefteq G$, then $gn = ng$ for every $g \in G$ and $n \in N$.
@@ -490,7 +492,7 @@ The classes of $S_3$ are $\lbrace e \rbrace$, the three transpositions and the t
 
 (c) The rotations $R = \langle r \rangle$ of $D_4$ form an abelian group (a cyclic one), and $R \trianglelefteq D_4$ (Exercise 2(a)). But $rs = (1\,2)(3\,4)$ and $sr = r^3 s = (1\,4)(2\,3)$, so $r$ does not commute with $s$. Being abelian is a statement about pairs of elements of $A$; commuting with all of $G$ is a statement about pairs with one element outside $A$.
 
-(d) Write $N = \lbrace e, n \rbrace$ and let $g \in G$. By condition 2, $g n g^{-1} \in N$. It is not $e$, since $g n g^{-1} = e$ would give $n = g^{-1} e g = e$. So $g n g^{-1} = n$, that is $gn = ng$. And $e$ commutes with everything. So $N$ lies in the centre $Z(G)$ ([[grp.cosets.centre]]).
+(d) Write $N = \lbrace e, n \rbrace$ and let $g \in G$. By condition 2, $g n g^{-1} \in N$. It is not $e$, since $g n g^{-1} = e$ would give $n = g^{-1} e g = e$. So $g n g^{-1} = n$, that is $gn = ng$. And $e$ commutes with everything. So $N$ lies in the centre $Z(G)$, the set of central elements (see [[grp.cosets.centre]], later in this cluster).
 
 **Techniques.** [[tech.search-the-small-groups-first]].
 
@@ -498,7 +500,7 @@ The classes of $S_3$ are $\lbrace e \rbrace$, the three transpositions and the t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** Supply the missing step in this proof that condition 2 implies condition 1.
 
 > Suppose $x H x^{-1} \subseteq H$ for every $x \in G$, and let $g \in G$. Taking $x = g$ gives $g H g^{-1} \subseteq H$. $\underline{\qquad\qquad}$. Conjugating that inclusion by $g$ gives $H = g (g^{-1} H g) g^{-1} \subseteq g H g^{-1}$. So $g H g^{-1} = H$.
@@ -516,7 +518,7 @@ The hypothesis is used twice, once for $g$ and once for $g^{-1}$. The equality $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.05 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.05 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 5.** Put some of these lines in order to prove: *if every left coset of $H \le G$ is a right coset of $H$, then $g H g^{-1} = H$ for every $g \in G$.* Two lines do not belong. Give the order and name the two.
 
 > A. Let $g \in G$; by hypothesis $gH = Hk$ for some $k \in G$.
@@ -541,7 +543,7 @@ Line F is false: equal cosets can have different representatives, and here only 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.06 form=prove marking=judged level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.06 form=prove marking=judged level=1 check=attacked,script -->
 **Exercise 6.** Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a subgroup of $S_4$. Show that $V \trianglelefteq S_4$.
 
 <details>
@@ -566,7 +568,7 @@ and all four lie in $V$. Since $S_4$ is finite, part 2 of [[grp.cosets.normality
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The conjugacy classes of $A_4$ have sizes $1, 3, 4, 4$, the class of size $3$ being the three products of two disjoint transpositions. Find all normal subgroups of $A_4$.
 
 <details>
@@ -582,7 +584,7 @@ By [[grp.cosets.normal-union-of-classes]], a normal subgroup has order $1$ plus 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** The conjugacy classes of $A_5$ have sizes $1, 15, 20, 12, 12$ ([[grp.permutations.classes-of-a5]]). Show that the only normal subgroups of $A_5$ are $\lbrace e \rbrace$ and $A_5$.
 
 <details>
@@ -596,11 +598,11 @@ $$1, 13, 16, 21, 25, 28, 33, 36, 40, 45, 48, 60$$
 
 **Techniques.** [[tech.build-normal-subgroups-from-classes]].
 
-**Where else.** This is one proof that $A_5$ is simple, [[grp.permutations.a5-simple]]; that unit and [[grp.permutations.an-simple]] also give proofs that do not count. The same count fails for $S_4$ and $A_4$ only because there the sums happen to hit divisors.
+**Where else.** This is one proof that $A_5$ is simple, [[grp.permutations.a5-simple]]; that unit and [[grp.permutations.an-simple]] also give proofs that do not count. For $S_4$ and $A_4$ the same count does not prove simplicity, and rightly so: the sums that divide the order other than $1$ and the order itself are $4$ and $12$ for $S_4$, the orders of the normal subgroups $V_4$ and $A_4$ ([[grp.cosets.eg-normal-subgroups-of-s4]]), and $4$ alone for $A_4$, the order of its normal subgroup $V_4$ (Exercise 7).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.09 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.09 form=compute marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $n \ge 2$. Which of the following subgroups of $GL_n(\mathbb{Q})$ are normal? (a) The scalar matrices $\lambda I$ with $\lambda \ne 0$. (b) The invertible diagonal matrices. (c) The invertible upper triangular matrices. (d) $SL_n(\mathbb{Q})$, the matrices of determinant $1$. (e) The orthogonal matrices, those $A$ with $A A^{\mathsf T} = I$.
 
 <details>
@@ -628,7 +630,7 @@ The hypotheses matter. For $n = 1$ the group is abelian and every subgroup is no
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** Let $C$ be a subset of $G$ such that $g C g^{-1} \subseteq C$ for every $g \in G$.
 
 (a) Show that $\langle C \rangle \trianglelefteq G$.
@@ -648,11 +650,11 @@ In $D_4$: rotations square to $e$, $r^2$, $e$, $r^2$, and reflections square to 
 
 **Techniques.** [[tech.transport-structure-along-an-isomorphism]]: "has order $n$" and "is a square" are defined from the group operation, so conjugation preserves them.
 
-**Where else.** The normal closure of a subset, the subgroup generated by all its conjugates, is the general form of (a): [[grp.cosets.normal-closure]]. The subgroup generated by the commutators $x y x^{-1} y^{-1}$ is normal for the same reason, and the subgroup generated by the squares is normal in the same way; both reappear when abelian quotients and quotients of exponent $2$ are studied.
+**Where else.** The normal closure of a subset, the subgroup generated by all its conjugates, is the general form of (a): [[grp.cosets.normal-closure]]. The subgroup generated by the commutators $x y x^{-1} y^{-1}$ is normal for the same reason, since a conjugate of a commutator is a commutator; it and the subgroup generated by the squares, from (b), reappear when abelian quotients and quotients of exponent $2$ are studied.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $H \le G$.
 
 (a) Show that if $aH = Hb$ for some $a, b \in G$, then $aH = Ha$.
@@ -671,7 +673,7 @@ In $D_4$: rotations square to $e$, $r^2$, $e$, $r^2$, and reflections square to 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $p$ be a prime and $G$ a group of order $pm$ with $m < p$. Show that a subgroup of $G$ of order $p$ is normal.
 
 <details>
@@ -685,7 +687,7 @@ Let $H \le G$ with $|H| = p$, and suppose $K \le G$ also has order $p$ and $K \n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** (a) Let $n \ge 3$. Show that every subgroup of the rotation group $\langle r \rangle$ of $D_n$ is normal in $D_n$.
 
 (b) Let $A$ be the group of maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$ with $\alpha \ne 0$, and $N$ its subgroup of translations $q \mapsto q + \beta$. The set $T$ of all translations and all maps $q \mapsto \alpha q$ ($\alpha \ne 0$) generates $A$. Someone checks that $t n t^{-1} \in N$ for every $n \in N$ and every $t \in T$, and concludes that $N \trianglelefteq A$. The group $A$ is infinite and $q \mapsto 2q$ has infinite order. Is the conclusion justified? Give the reason.
@@ -703,7 +705,7 @@ Let $H \le G$ with $|H| = p$, and suppose $K \le G$ also has order $p$ and $K \n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.14 form=example-hunt marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.14 form=example-hunt marking=rule level=3 check=attacked -->
 **Exercise 14.** (a) Find a group $G$, a subgroup $H$ and an element $g$ with $g H g^{-1} \subsetneq H$, using permutations of $\mathbb{Z}$.
 
 (b) Show that in every such example $H$ is infinite and $g$ has infinite order.
@@ -725,7 +727,7 @@ ends at $H$ because $g^k = e$, and so gives $H \subsetneq H$, which is absurd. $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.15 form=find-flaw marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.15 form=find-flaw marking=rule level=3 check=attacked,script -->
 **Exercise 15.** The following argument claims: *if $G = \langle T \rangle$, $N = \langle S \rangle \le G$ and $t s t^{-1} \in N$ for all $s \in S$ and $t \in T$, then $N \trianglelefteq G$.* Exactly one step is wrong. Which, and why? Give a hypothesis on $G$ under which the claim is nevertheless true.
 
 > (1) For $t \in T$: $t N t^{-1} = \langle t S t^{-1} \rangle \subseteq N$, since $t S t^{-1} \subseteq N$ and $N$ is a subgroup.
@@ -741,7 +743,7 @@ ends at $H$ because $g^k = e$, and so gives $H \subsetneq H$, which is absurd. $
 
 The claim is false in general: in $G = \langle a, t \rangle$ with $a : q \mapsto 2q$ and $t : q \mapsto q + 1$, and $N = \langle t \rangle$, the hypotheses hold ($a t a^{-1} = t^2$, $t t t^{-1} = t$) but $a^{-1} t a$ is $q \mapsto q + \tfrac12$, which is not in $N$ ([[grp.cosets.false-generator-test-without-inverses]]). Steps (1), (2), (4) and (5) are correct as stated.
 
-The claim is true when every element of $T$ has finite order (in particular when $G$ is finite), when $N$ is finite, or when $[G:N]$ is finite: these are the three cases of part 2 of [[grp.cosets.normality-on-generators]]. In the first, step (3) can be replaced by: if $t \in T$ has order $k$, then $t^{-1} = t^{k-1}$ lies in $M'$ by (2).
+The claim is true when every element of $T$ has finite order (in particular when $G$ is finite), when $N$ is finite, or when $[G:N]$ is finite: these are the three cases of part 2 of [[grp.cosets.normality-on-generators]]. When every element of $T$ has finite order, steps (3) and (4) can be replaced by this: $M'$ contains $T$ by (1); for $t \in T$ of order $k$, $t^{-1} = t^{k-1}$ is a product of copies of $t$ (or $e$ when $k = 1$), so $t^{-1} \in M'$ by (2); $M'$ is closed under products by (2); and every element of $\langle T \rangle$ is a product of elements of $T$ and their inverses, so $M' = G$. Step (5) then goes through unchanged.
 
 **Techniques.** [[tech.check-on-generators]], [[tech.test-against-infinite-groups]].
 
@@ -749,7 +751,7 @@ The claim is true when every element of $T$ has finite order (in particular when
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.16 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.16 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 16.** In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$.
 
 (a) Compute the set product $H \cdot (1\,3)H$.
@@ -770,7 +772,7 @@ The claim is true when every element of $T$ has finite order (in particular when
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** (a) Let $\varphi : G \to K$ be a homomorphism. Show that its kernel $\lbrace g \in G : \varphi(g) = e \rbrace$ is a normal subgroup of $G$.
 
 (b) Let $N \trianglelefteq G$. The group $G$ acts on the set of left cosets of $N$ by $g \cdot xN = gxN$. Show that the set of elements of $G$ that fix every coset is exactly $N$, and conclude that every normal subgroup is the kernel of some homomorphism.
@@ -792,7 +794,7 @@ The claim is true when every element of $T$ has finite order (in particular when
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.18 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.18 form=explore marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $n \ge 3$.
 
 (a) List the normal subgroups of $D_n$ for $n = 3, 4, 5, 6$.
@@ -822,7 +824,7 @@ So the normal subgroups are the $d(n)$ subgroups of $R$ and $D_n$ when $n$ is od
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.19 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.19 form=prove marking=judged level=3 check=attacked -->
 **Exercise 19.** Let $G$ be a finite group, $p$ the smallest prime dividing $|G|$, and $N \trianglelefteq G$ with $|N| = p$. Show that every element of $N$ commutes with every element of $G$.
 
 <details>
@@ -838,7 +840,7 @@ The hypothesis on $p$ is needed: in $S_3$ the normal subgroup $A_3$ has prime or
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.20 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.20 form=prove marking=judged level=4 check=attacked -->
 **Exercise 20.** Let $G$ be a finite group and $N \trianglelefteq G$ with $|N|$ and $[G:N]$ coprime. Show that $N$ is the only subgroup of $G$ of order $|N|$.
 
 <details>
@@ -862,7 +864,7 @@ So such an $N$ is a subgroup without rivals in the sense of [[grp.cosets.unique-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.21 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.normal-subgroups.21 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 21.** Let $H \le G$. True or false?
 
 (a) If, for all $a, b \in G$, $ab \in H$ implies $ba \in H$, then $H \trianglelefteq G$.
@@ -928,6 +930,19 @@ Exercises 4 and 16 use no registered technique; each says so in its solution, wi
 
 ## Check record
 
-**Attack.** This lesson has not been attacked. No second agent has re-derived its proofs or solutions, and no unit is marked `attacked`.
+**Attack, round 1 (5 December 2026).** A second agent, given only the text, read the whole lesson, re-derived the proofs and solutions and tried to break them; it also recomputed every concrete claim (the pair in $D_4$ and its coset table, the products in $S_3$, Exercises 6, 10(c) and 21(b), the class sums for $S_4$, $A_4$ and $A_5$, the matrices of Exercise 9, the affine conjugations, the count of normal subgroups of $D_n$ for $3 \le n \le 10$, and every witness and minimality claim) and found no error. It examined every unit, so every unit is now marked `attacked`. It raised ten objections (1 gap, 3 unclear, 6 nit). The writer re-derived each one; all ten were accepted and fixed, none is open, and no unit is disputed.
 
-**Script.** `checks/normal_subgroups.py` asserts every concrete claim of the units marked `script`: the products, cosets and conjugates of the pair; the three non-normal subgroups of [[grp.cosets.eg-not-normal]]; the class sizes, the list of sums, the uniqueness of the decompositions $4 = 1 + 3$ and $12 = 1 + 3 + 8$, and the four normal subgroups among the thirty subgroups of $S_4$ in [[grp.cosets.eg-normal-subgroups-of-s4]]; the products in [[grp.cosets.eg-product-of-cosets-in-s3]]; the witnesses of all six false statements, including that the cyclic groups of order at most $5$ and $V_4$ are abelian, the six subgroups of $Q_8$, the affine maps by exact arithmetic, and the shift and transpositions of $\mathbb{Z}$ on a window of points; and the answers to Exercises 1, 2, 3, 6, 7, 8, 10, 15, 16 and 21. It also checks, as instances only, which do not earn the mark `script`: that the seven conditions of [[grp.cosets.normal-subgroup]] agree on every subgroup of $S_3$, $D_4$, $S_4$ and $Q_8$; [[grp.cosets.move-past-normal]] in $S_4$; [[grp.cosets.abelian-all-normal]] and [[grp.cosets.normal-union-of-classes]] in $S_4$, $D_4$ and $Q_8$; the five families of [[grp.cosets.eg-normal-subgroups]] for small cases; the witnesses of Exercise 9 for $n = 2$ and $n = 3$; the counts of Exercise 18 for $3 \le n \le 12$; and Exercise 20 for $V_4$ in $A_4$.
+1. [[grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup]], unclear. Part 2 spoke of "the first two cases" and "the third", counting the proof's bullets (finite $N$, finite index, finite order), while the statement lists the cases in another order (finite order, finite $N$, finite index). *Fixed:* the bullets now follow the order of the statement, and the sentence names the cases: when $N$ is finite or of finite index, by showing $t N t^{-1} = N$; when every element of $T$ has finite order, by a variant.
+2. Same unit, nit. The finite-index bullet divided by $[G:N]$ in $[G:N] = [G:N]\,[N : t N t^{-1}]$ without saying that $[N : t N t^{-1}]$ is finite. *Fixed:* added that $[G : t N t^{-1}]$ is finite, so part 1 of [[grp.cosets.index-multiplicative]] (the index of a tower is finite exactly when both factors are) makes $[N : t N t^{-1}]$ finite.
+3. [[grp.cosets.false-union-of-classes-is-normal-subgroup]], gap. The class of $s$ in $D_6$ was justified by conjugation by rotations and by $s$ only, not by the other reflections $r^j s$. *Fixed:* the witness now says that every element is $r^j$ or $r^j s$ and computes $(r^j s) s (r^j s)^{-1} = r^j s r^{-j} = r^{2j} s$. The script asserts both conjugations for $0 \le j \le 5$.
+4. [[grp.cosets.false-generator-test-without-inverses]], nit. The second witness relied on the relabelling rule of [[grp.cosets.pair-square-reflection-and-relabelled-cycle]], not in `assumes` and met only for finite symmetric groups, applied to permutations of $\mathbb{Z}$. *Fixed:* the citation is removed and the conjugate is checked point by point: $\sigma (i\ \ i{+}1) \sigma^{-1}$ sends $i + 1$ to $i + 2$, $i + 2$ to $i + 1$, and fixes every other point. The script now checks this pointwise on a window for $0 \le i \le 5$, without the relabelling rule.
+5. [[grp.cosets.pair-rotations-and-a-reflection-in-d4]], nit. Case 1 showed $s R s^{-1} = R$ and $r R r^{-1} = R$ and took the other conjugators for granted; and "a product of two reflections is a rotation" showed only $(sR)(sR) \subseteq R$. *Fixed:* added that every element of $D_4$ is a product of copies of $r$ and $s$, and conjugating by a product is conjugating by its factors in turn; and that $(sR)(sR)$ contains $s \cdot s r^i = r^i$ for each $i$. The script asserts both.
+6. [[grp.cosets.normality-on-generators.proof-induct-on-word-length]], nit. Step 2 had "$e N e = N$". *Fixed:* "$e N e^{-1} = N$".
+7. [[x.grp.cosets.normal-subgroups.15]], unclear. The repair "replace step (3) by: $t^{-1} = t^{k-1}$ lies in $M'$" did not make step (4)'s "so $M'$ is a subgroup" follow, since only inverses of elements of $T$ were shown to lie in $M'$. *Fixed:* the solution now replaces steps (3) and (4): $M'$ contains $T$ and every $t^{-1}$ (as $t^{k-1}$, or $e$ when $k = 1$), is closed under products, and every element of $\langle T \rangle$ is a product of these, so $M' = G$.
+8. [[x.grp.cosets.normal-subgroups.08]], unclear. Where else said the count "fails for $S_4$ and $A_4$ only because there the sums happen to hit divisors", but those sums are the orders of real normal subgroups. *Fixed:* it now says the count does not prove simplicity there, and rightly: for $S_4$ the sums other than $1$ and $24$ that divide $24$ are $4$ and $12$, the orders of $V_4$ and $A_4$; for $A_4$ (class sizes $1, 3, 4, 4$, sums $1, 4, 5, 8, 9, 12$) the only one is $4$, the order of $V_4$. The suggested wording, which named $A_4$ as a normal subgroup for both groups, was adjusted for $A_4$. The script asserts both lists.
+9. [[x.grp.cosets.normal-subgroups.10]], nit. Where else ended by saying that the subgroup generated by the squares is normal, which part (b) already proves. *Fixed:* the clause is gone; the sentence now gives the reason for the commutator subgroup (a conjugate of a commutator is a commutator) and points to (b) for the squares.
+10. [[grp.cosets.abelian-all-normal]], [[x.grp.cosets.normal-subgroups.03]] (d) and [[grp.cosets.false-one-sided-containment]], nit. Three ids were cited but not in `assumes`. *Fixed:* [[grp.cosets.centre]] belongs to a later lesson of this cluster and nothing here depends on it, so both citations of it are now pointers ("see …, later in this cluster"); the witness of the false statement is restated in full, so [[grp.cosets.false-conjugate-into-is-equal]] is now cited as "the same witness as in …"; and [[grp.permutations.classes-of-a5]], whose class sizes Exercise 8 uses, is added to `assumes` with a reason. All three ids resolve in the blueprint or in a written lesson.
+
+*Changed in substance:* [[grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup]] (part 2: order of the cases and the finiteness of $[N : t N t^{-1}]$), [[grp.cosets.false-union-of-classes-is-normal-subgroup]], [[grp.cosets.false-generator-test-without-inverses]] (the second witness), [[grp.cosets.pair-rotations-and-a-reflection-in-d4]] (Case 1), [[x.grp.cosets.normal-subgroups.15]] (the repair for finite order), [[x.grp.cosets.normal-subgroups.08]] (Where else). *Changed in wording only:* [[grp.cosets.normality-on-generators.proof-induct-on-word-length]], [[x.grp.cosets.normal-subgroups.10]] (Where else), [[grp.cosets.abelian-all-normal]], [[x.grp.cosets.normal-subgroups.03]], [[grp.cosets.false-one-sided-containment]], and the front matter (`assumes`). No unit was added and no id changed.
+
+**Script.** `checks/normal_subgroups.py` asserts every concrete claim of the units marked `script`: the products, cosets and conjugates of the pair; the three non-normal subgroups of [[grp.cosets.eg-not-normal]]; the class sizes, the list of sums, the uniqueness of the decompositions $4 = 1 + 3$ and $12 = 1 + 3 + 8$, and the four normal subgroups among the thirty subgroups of $S_4$ in [[grp.cosets.eg-normal-subgroups-of-s4]]; the products in [[grp.cosets.eg-product-of-cosets-in-s3]]; the witnesses of all six false statements, including that the cyclic groups of order at most $5$ and $V_4$ are abelian, the six subgroups of $Q_8$, the affine maps by exact arithmetic, and the shift and transpositions of $\mathbb{Z}$ on a window of points, the conjugates $\sigma (i\ \ i{+}1) \sigma^{-1}$ point by point; since round 1 also every conjugate of $R$ in the pair and the conjugates of $s$ by rotations and by reflections in $D_6$; and the answers to Exercises 1, 2, 3, 6, 7, 8 (with the sums that divide the order for $S_4$ and $A_4$), 10, 15, 16 and 21. It also checks, as instances only, which do not earn the mark `script`: that the seven conditions of [[grp.cosets.normal-subgroup]] agree on every subgroup of $S_3$, $D_4$, $S_4$ and $Q_8$; [[grp.cosets.move-past-normal]] in $S_4$; [[grp.cosets.abelian-all-normal]] and [[grp.cosets.normal-union-of-classes]] in $S_4$, $D_4$ and $Q_8$; the five families of [[grp.cosets.eg-normal-subgroups]] for small cases; the witnesses of Exercise 9 for $n = 2$ and $n = 3$; the counts of Exercise 18 for $3 \le n \le 12$; and Exercise 20 for $V_4$ in $A_4$.

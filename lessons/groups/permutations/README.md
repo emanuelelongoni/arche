@@ -10,7 +10,7 @@ The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 2. `02-order-and-cycle-type.md`: cycle type, order and powers of a permutation.
 3. `03-conjugacy.md`: conjugacy in S_n by relabelling; cycle type; centralisers.
 4. `04-generators-of-sn.md`: generating sets of S_n.
-5. `05-sign.md`: the sign of a permutation (planned, hard).
+5. `05-sign.md`: the sign of a permutation (hard).
 6. `06-alternating-group.md`: the alternating group and its generators.
 7. `07-cayley.md`: Cayley's theorem and the regular representation.
 8. `08-class-splitting.md`: conjugacy classes of A_n (planned, hard).
@@ -27,10 +27,11 @@ The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01 | 22 | not yet attacked | | |
-| 02 | 20 | not yet attacked | | |
+| 01 | 23 | 26 (two rounds) | 0 | none |
+| 02 | 21 | 25 (two rounds) | 0 | none |
 | 03 | 19 | not yet attacked | | |
 | 04 | 20 | not yet attacked | | |
+| 05 | 21 | not yet attacked | | |
 | 06 | 19 | not yet attacked | | |
 | 07 | 21 | not yet attacked | | |
 

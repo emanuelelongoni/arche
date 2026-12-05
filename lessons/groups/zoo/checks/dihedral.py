@@ -358,7 +358,10 @@ for n in range(1, 9):
                     lhs = mul(mul(power(s, a), power(r, k)), mul(power(s, b), power(r, l)))
                     assert lhs == mul(power(s, (a + b) % 2), power(r, ((-1) ** b * k + l) % n))
 assert count_pairs > 500
-done("grp.zoo.dn-presentation-rotation-reflection (parts 1-4, all pairs in S_5, n = 1..8)")
+# part 4 fails for n = 1: the trivial group, r = s = e, r of order exactly 1, s in <r>, |G| = 1 != 2
+e1_ = ident(1)
+assert order(e1_) == 1 and e1_ in {power(e1_, k) for k in range(1)} and len(generate([e1_, e1_], 1)) == 1 != 2 * 1
+done("grp.zoo.dn-presentation-rotation-reflection (parts 1-4, all pairs in S_5, n = 1..8; part 4 fails at n = 1)")
 
 from sympy.combinatorics.free_groups import free_group
 from sympy.combinatorics.fp_groups import FpGroup
@@ -428,6 +431,9 @@ for n in range(3, 13):
         edges = [x for x in range(n) if t[x] == (x + 1) % n and t[(x + 1) % n] == x]
         if n % 2 == 1:
             assert len(fixed) == 1 and len(edges) == 1
+            x0 = fixed[0]                                       # the exchanged edge is opposite x0
+            assert (2 * (x0 + (n - 1) // 2) + k + 1) % n == 0 and edges[0] == (x0 + (n - 1) // 2) % n
+            assert (x0 + (n + 1) // 2) % n == (x0 - (n - 1) // 2) % n
         elif k % 2 == 0:
             assert len(fixed) == 2 and (fixed[1] - fixed[0]) == n // 2 and edges == []
             kinds["vertex"] += 1
@@ -497,6 +503,7 @@ for n in range(1, 9):                                   # (a) trivial group, (b)
 r, s = rot(3), refl(3)                                  # (c) D_3 for n = 6
 assert power(r, 6) == ident(3) and mul(s, s) == ident(3) and mul(s, mul(r, s)) == inv(r)
 assert len(generate([r, s], 3)) == 6 != 12 and s not in {power(r, k) for k in range(3)}   # also exercise 8
+assert order(e1) == 1 and e1 in {power(e1, k) for k in range(1)}   # (a) at n = 1: r of order exactly n, s in <r>
 r = s = t2                                              # (d) n = 2 with exact orders
 assert order(r) == 2 and order(s) == 2 and mul(s, mul(r, s)) == inv(r) and len(generate([r, s], 2)) == 2 != 4
 done("grp.zoo.false-relations-force-the-order")

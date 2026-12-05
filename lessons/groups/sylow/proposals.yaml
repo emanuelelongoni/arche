@@ -1,5 +1,13 @@
 # Proposals from the grp.sylow cluster to the orchestrating session.
-techniques: []
+techniques:
+  - id: tech.compare-coefficients-mod-p
+    name: Compare one coefficient of two equal polynomials over F_p
+    seen_in: [grp.sylow.binomial-congruence.proof-freshman-power, x.grp.sylow.existence.05]
+    note: (1+x)^(p^n m) = (1+x^(p^n))^m over F_p; reading off the coefficient of x^(p^n) gives a binomial congruence.
+  - id: tech.pair-factors-with-equal-p-power
+    name: Pair factors carrying the same power of p
+    seen_in: [x.grp.sylow.existence.17]
+    note: in a product (N - i)/i over 1 <= i < p^k with p^k dividing N, each N - i carries the same power of p as i, so the quotient is prime to p.
 cross_cluster_proofs: []
 cross_links: []
 disputed: []

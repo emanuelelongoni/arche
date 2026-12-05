@@ -702,6 +702,25 @@ for a in list(A)[:20]:
     c = G243.comm(a, xg)
     wa = mul_w(mul_w(a[0]))
     assert c == (((wa[0] - a[0][0]) % 9, (wa[1] - a[0][1]) % 9), 0)
+# Multiplication by w on A_k = O/pi^k O: its cube is the identity; it is the identity for k = 1 and has order 3
+# for k >= 2. Checked on O/3 = O/pi^2 (3 = -w^2 pi^2) and on O/9 = O/pi^4, and modulo pi inside O/3.
+for m in (3, 9):
+    def mw(a, m=m):
+        u, v = a
+        return ((-v) % m, (u - v) % m)
+    Om = [(u, v) for u in range(m) for v in range(m)]
+    assert all(mw(mw(mw(a))) == a for a in Om)
+    assert any(mw(a) != a for a in Om)            # not the identity, so order exactly 3
+Om3 = [(u, v) for u in range(3) for v in range(3)]
+def mpi3(a):  # multiplication by pi = w - 1 on O/3
+    u, v = a
+    return ((-v - u) % 3, (u - v - v) % 3)
+piO = {mpi3(b) for b in Om3}                       # the ideal pi O / 3 O, of order 3
+assert len(piO) == 3
+def mw3(a):
+    u, v = a
+    return ((-v) % 3, (u - v) % 3)
+assert all(((mw3(a)[0] - a[0]) % 3, (mw3(a)[1] - a[1]) % 3) in piO for a in Om3)   # w = 1 modulo pi
 for G, cls in ((D8, 3), (D16, 4), (W3, 3)):
     assert G.nilpotency_class() == cls
 done("x.grp.nilpotent.p-groups-nilpotent.13 (instances only; the unit is not marked script)")

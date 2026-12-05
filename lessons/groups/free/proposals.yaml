@@ -1,7 +1,23 @@
 # Proposals from the grp.free cluster to the orchestrating session.
-techniques: []
+techniques:
+  - id: tech.strictly-increasing-union
+    name: Not finitely generated because it is a strictly increasing union
+    move: A group that is the union of a strictly increasing chain of subgroups is not finitely generated, since finitely many elements all lie in one member of the chain.
+    instances: [grp.free.fg-subgroup-not-fg.proof-dyadic-translations, grp.free.fg-chain-criterion.proof-generators-land-in-one-member, grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers]
+    near: [tech.iterate-until-the-chain-stabilises]
+  - id: tech.clear-denominators
+    name: Clear denominators
+    move: Finitely many fractions lie in (1/N)Z for a common denominator N, which is cyclic, so a finitely generated subgroup of Q is cyclic.
+    instances: [grp.free.q-not-finitely-generated.proof-common-denominator, grp.free.fg-subgroup-not-fg.proof-dyadic-translations]
+    near: [tech.strictly-increasing-union]
+  - id: tech.conjugate-to-a-power-and-collapse
+    name: Conjugate repeatedly and collapse
+    move: From b a b^-1 = a^t and b^n = e, conjugating n times gives a = a^(t^n), so the order of a divides t^n - 1 as well as any exponent already imposed on a.
+    instances: [grp.free.false-relation-exponent-is-the-order, grp.free.false-count-of-normal-forms-is-the-order, grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]
+    near: [tech.rewrite-to-a-normal-form]
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
-requests: []
+requests:
+  - what: "The blueprint grp.free.yaml lists technique ids that are not in lessons/techniques/registry.yaml (for example tech.ascending-union, tech.schreier-transversal, tech.count-homs-to-a-finite-group, tech.zorns-lemma, tech.clear-denominators). Lessons use registry ids instead; the moves without a registry entry are proposed under techniques above."
 notes: []

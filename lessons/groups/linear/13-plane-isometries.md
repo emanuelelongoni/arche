@@ -7,7 +7,7 @@ assumes:
   - id: grp.foundations.group
     reason: The decomposition theorem checks the group axioms for the set of isometries under composition, once every isometry is known to be a bijection.
   - id: grp.foundations.subgroup
-    reason: Trans_2 and O_2 are shown to be subgroups of E_2 by the subgroup test once E_2 is known to be a group, and SO_2 is shown to be a subgroup of O_2.
+    reason: The decomposition theorem shows Trans_2 to be a subgroup of E_2 by the subgroup test once E_2 is known to be a group, and O_2 to be one because it is a group under the same operation; the proof of the multiplication rules shows SO_2 to be a subgroup of O_2.
   - id: grp.cosets.normal-subgroup
     reason: The last theorem says that Trans_2 is normal in E_2, Proof A of it checks that every conjugate of a translation is a translation, and Exercise 5 shows that O_2 is not normal.
   - id: grp.cosets.product-is-subgroup
@@ -26,8 +26,8 @@ assumes:
     reason: The symmetries of the square centred at 0 are named as the dihedral group of order 8 inside O_2.
   - id: grp.linear.general-linear-group
     reason: O_2 is identified with the group of real 2 x 2 matrices with perpendicular unit columns, a subgroup of GL_2(R), and the determinant on it is used to tell rotations from reflections.
-  - id: grp.zoo.euclidean-plane
-    reason: The classification of isometries of the plane into four types is owned there; this lesson stops at the decomposition f = t_a s and points to it from the glide reflection and Exercise 14.
+  - id: grp.products.internal-direct-product
+    reason: The false statement that E_2 is a direct product explains where the tempting argument fails by the criterion that an internal product of two subgroups meeting in the identity is direct exactly when both are normal.
 techniques: [tech.show-normal-as-a-kernel, tech.recognise-a-product-from-inside, tech.identify-a-quotient-by-a-surjection, tech.realise-inside-a-concrete-group, tech.transport-structure-along-an-isomorphism, tech.interpret-the-fixed-points, tech.let-the-group-act, tech.average-over-the-group, tech.reduce-to-the-identity-by-generators]
 connections:
   - from: grp.linear.translations-normal-in-euclidean-group
@@ -46,6 +46,10 @@ connections:
     rel: uses
     to: grp.linear.euclidean-group-decomposition
     reason: The list of the four types of isometry starts from f = t_a s and splits on whether s is a rotation or a reflection, as the solution of Exercise 14 does when it finds the fixed points of t_a s.
+  - from: grp.linear.eg-glide-reflection
+    rel: illuminates
+    to: grp.zoo.euclidean-plane
+    reason: The glide reflection is the one kind in the list of four with no fixed point and a reflection as linear part; the example shows it moves every point, carries its axis to itself and has a non-zero translation as its square.
   - from: grp.linear.eg-symmetries-of-the-square-in-o2
     rel: illuminates
     to: grp.zoo.d4
@@ -57,10 +61,10 @@ connections:
   - from: grp.linear.structure-of-o2
     rel: uses
     to: grp.linear.rotation-reflection-rules
-    reason: The description of O(2) as SO(2) extended by a reflection that inverts every rotation, and the product of two reflections as the rotation through twice the angle between them, are rules (R3) and (R2) together with the index-2 statement proved here.
+    reason: The description of O_2 as SO_2 extended by a reflection that inverts every rotation, and the product of two reflections as the rotation through twice the angle between them, are rules (R3) and (R2) together with the index-2 statement proved here.
 checks:
   scripts: [checks/plane_isometries.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0}
+  attack: {date: 2026-12-05, objections: 34, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 16 changed units and the front matter"}
 ---
 
 # Isometries of the plane, the orthogonal group $O_2$ and the Euclidean group $E_2$
@@ -73,7 +77,7 @@ So $\mathrm{Ref}(0)$ is the reflection in the $x$-axis, and $\mathrm{Ref}(\varph
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.linear.pair-quarter-turn-and-mirror-off-the-origin check=script -->
+<!-- unit: kind=pair id=grp.linear.pair-quarter-turn-and-mirror-off-the-origin check=attacked,script -->
 **Two rigid motions, taken apart the same way.**
 
 *Case 1: turn, then shift.* Let $f(x) = \mathrm{Rot}(\pi/2)\,x + (1, 0)$: turn the plane a quarter turn about $0$, then slide it one unit to the right. Its values at three points are
@@ -97,13 +101,13 @@ In both cases the differences are the images of $e_1$ and $e_2$ under a map that
 
 $$f = t_{(1, 0)}\,\mathrm{Rot}(\pi/2), \qquad g = t_{(2, 0)}\,\mathrm{Ref}(\pi/2) .$$
 
-The part fixing $0$ records the angle of the turn, or the direction of the mirror. Where the motion happens is recorded in the translation: $f$ is a quarter turn about $(1/2, 1/2)$, not about $0$, and $g$ reflects in a line one unit from $0$, yet their parts fixing $0$ are the turn and the reflection about $0$ with the same angle and the same direction. The lesson shows that every distance-preserving map of the plane comes apart in this way, in exactly one way ([[grp.linear.euclidean-group-decomposition]]), and that the part fixing $0$ is always a rotation or a reflection ([[grp.linear.o2-rotations-and-reflections]]). The difference between the cases, a single fixed point against a line of them, is the subject of Exercise 14.
+The part fixing $0$ records the angle of the turn, or the direction of the mirror. Where the motion happens is recorded in the translation: $f$ is a quarter turn about $(1/2, 1/2)$, not about $0$, and $g$ reflects in a line one unit from $0$, yet their parts fixing $0$ are the turn and the reflection about $0$ with the same angle and the same direction. The centre $c = (1/2, 1/2)$ is read off from the translation $(1, 0)$ as the one solution of $c - \mathrm{Rot}(\pi/2)c = (1, 0)$, the equation $f(c) = c$ solved above; and the translation $(2, 0)$ of $g$ is twice the vector $(1, 0)$ from $0$ to the nearest point of the mirror. [[grp.linear.eg-rotation-about-another-point]] and [[grp.linear.eg-reflection-in-a-line-off-the-origin]] do this for every centre and every mirror. The lesson shows that every distance-preserving map of the plane comes apart in this way, in exactly one way ([[grp.linear.euclidean-group-decomposition]]), and that the part fixing $0$ is always a rotation or a reflection ([[grp.linear.o2-rotations-and-reflections]]). The difference between the cases, a single fixed point against a line of them, is the subject of Exercise 14.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.linear.plane-isometry check=script -->
+<!-- unit: kind=definition id=grp.linear.plane-isometry check=attacked,script -->
 **Definition (isometry of the plane; the sets $E_2$, $O_2$, $SO_2$, $\mathrm{Trans}_2$).** An *isometry* of the plane, or rigid motion, is a map $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ with
 
 $$d(f(x), f(y)) = d(x, y) \qquad \text{for all } x, y \in \mathbb{R}^2 .$$
@@ -114,17 +118,17 @@ Write $E_2$ for the set of all isometries of the plane, $O_2$ for the set of iso
 
 At this stage $E_2$ is only a set of maps that contains the identity and is closed under composition. An isometry is not yet known to be surjective, so it is not yet known to have an inverse map, let alone one in $E_2$. (For maps of other spaces, preserving distance does not force surjectivity: $n \mapsto n + 1$ preserves the distance $|m - n|$ on the set of natural numbers and misses $0$.) That $E_2$ is a group, with $\mathrm{Trans}_2$ and $O_2$ as subgroups, is part of [[grp.linear.euclidean-group-decomposition]]. That $SO_2 \subseteq O_2$ is part of [[grp.linear.o2-rotations-and-reflections]].
 
-<!-- unit: kind=theorem id=grp.linear.right-angle-by-distance check=script -->
+<!-- unit: kind=theorem id=grp.linear.right-angle-by-distance check=attacked,script -->
 **Lemma (right angles are seen by distances).** For all $x, y \in \mathbb{R}^2$,
 
 $$d(x, y)^2 = |x|^2 + |y|^2 - 2\, x \cdot y .$$
 
 In particular, unit vectors $a$ and $b$ are perpendicular, $a \cdot b = 0$, exactly when $d(a, b) = \sqrt{2}$. Consequently, if $s$ is an isometry with $s(0) = 0$ and $a, b$ are perpendicular unit vectors, then $s(a), s(b)$ are perpendicular unit vectors.
 
-<!-- unit: kind=theorem id=grp.linear.isometry-determined-by-three-points check=script -->
+<!-- unit: kind=theorem id=grp.linear.isometry-determined-by-three-points check=attacked,script -->
 **Theorem (three points determine an isometry).** Let $f$ and $g$ be isometries of the plane with $f(0) = g(0)$, $f(e_1) = g(e_1)$ and $f(e_2) = g(e_2)$. Then $f = g$. In particular, an element of $O_2$ is determined by its values at $e_1$ and $e_2$, and a translation $t_a$ is determined by its value $a$ at $0$.
 
-<!-- unit: kind=theorem id=grp.linear.o2-rotations-and-reflections check=script -->
+<!-- unit: kind=theorem id=grp.linear.o2-rotations-and-reflections check=attacked,script -->
 **Theorem (the isometries fixing $0$).**
 
 1. Every isometry $s$ of the plane with $s(0) = 0$ is $\mathrm{Rot}(\theta)$ for some real $\theta$ or $\mathrm{Ref}(\varphi)$ for some real $\varphi$.
@@ -134,14 +138,14 @@ In particular, unit vectors $a$ and $b$ are perpendicular, $a \cdot b = 0$, exac
 
 So $O_2$ is the disjoint union of $SO_2$ and the set of reflections $\mathrm{Ref}(\varphi)$. A non-zero translation is not linear, since it moves $0$; [[grp.linear.false-every-isometry-is-linear]] says more.
 
-<!-- unit: kind=theorem id=grp.linear.rotation-reflection-rules check=script -->
+<!-- unit: kind=theorem id=grp.linear.rotation-reflection-rules check=attacked,script -->
 **Theorem (the multiplication rules of $O_2$).** For all real numbers $a, b, p, q, t$:
 
 $$\begin{aligned} &\text{(R1)} \quad \mathrm{Rot}(a)\,\mathrm{Rot}(b) = \mathrm{Rot}(a + b), \\ &\text{(R2)} \quad \mathrm{Ref}(p)\,\mathrm{Ref}(q) = \mathrm{Rot}(2(p - q)), \\ &\text{(R3)} \quad \mathrm{Ref}(p)\,\mathrm{Rot}(t)\,\mathrm{Ref}(p) = \mathrm{Rot}(-t). \end{aligned}$$
 
 Consequently $O_2$ is a group under composition; $SO_2$ is an abelian subgroup of $O_2$ of index $2$, whose other coset is the set of all reflections; the determinant is a homomorphism from $O_2$ onto the group $\lbrace 1, -1 \rbrace$ with kernel $SO_2$; and $O_2$ is not abelian.
 
-<!-- unit: kind=theorem id=grp.linear.euclidean-group-decomposition check=script -->
+<!-- unit: kind=theorem id=grp.linear.euclidean-group-decomposition check=attacked,script -->
 **Theorem (every isometry is a translation after an isometry fixing $0$).** Let $f$ be an isometry of the plane. There is exactly one pair $(a, s)$ with $a \in \mathbb{R}^2$ and $s \in O_2$ such that $f = t_a s$, namely $a = f(0)$ and $s = t_{-a} f$. Consequently:
 
 1. every isometry of the plane is a bijection, and its inverse map $s^{-1} t_{-a}$ is again an isometry;
@@ -151,7 +155,7 @@ Consequently $O_2$ is a group under composition; $SO_2$ is an abelian subgroup o
 
 The element $s$ is called the *linear part* of $f$ and $a$ its *translation part*.
 
-<!-- unit: kind=theorem id=grp.linear.translations-normal-in-euclidean-group check=script -->
+<!-- unit: kind=theorem id=grp.linear.translations-normal-in-euclidean-group check=attacked,script -->
 **Theorem (the translations form a normal subgroup).**
 
 1. For every $s \in O_2$ and every $a \in \mathbb{R}^2$, $\; s\, t_a\, s^{-1} = t_{s(a)}$.
@@ -163,7 +167,7 @@ The map $a \mapsto t_a$ is an isomorphism from the additive group $\mathbb{R}^2$
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.linear.right-angle-by-distance.proof-expand-the-squared-distance of=grp.linear.right-angle-by-distance check=none -->
+<!-- unit: kind=proof id=grp.linear.right-angle-by-distance.proof-expand-the-squared-distance of=grp.linear.right-angle-by-distance check=attacked -->
 **Proof of the lemma on right angles.**
 
 *Idea.* The squared distance is a dot product, and expanding it leaves the dot product of $x$ and $y$ as the only term that is not a length.
@@ -181,14 +185,14 @@ For the consequence, let $s(0) = 0$ and let $a, b$ be perpendicular unit vectors
 
 The identity is the law of cosines for the triangle with corners $0$, $x$, $y$, and the special case is Pythagoras's theorem and its converse. No proof with a different idea is offered: any proof must link distance to the dot product, and this is that link.
 
-<!-- unit: kind=proof id=grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points of=grp.linear.isometry-determined-by-three-points check=none -->
+<!-- unit: kind=proof id=grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points of=grp.linear.isometry-determined-by-three-points check=attacked -->
 **Proof that three points determine an isometry.**
 
 *Idea.* The values $f(x)$ and $g(x)$ are at the same distances from the three points $f(0)$, $f(e_1)$, $f(e_2)$. Two different points have only a line's worth of points equidistant from both, and these three points are not on a line.
 
 Write $P_0 = f(0)$, $P_1 = f(e_1)$, $P_2 = f(e_2)$; by hypothesis these are also $g(0)$, $g(e_1)$, $g(e_2)$.
 
-*Step 1: the three points are not on a line.* Since $f$ preserves distance, $d(P_0, P_1) = d(0, e_1) = 1$, $d(P_0, P_2) = d(0, e_2) = 1$ and $d(P_1, P_2) = d(e_1, e_2) = \sqrt{2}$. Suppose the three lay on one line, $P_i = c + \lambda_i w$ with $w$ a unit vector and $\lambda_0, \lambda_1, \lambda_2$ real. Then $d(P_i, P_j) = |\lambda_i - \lambda_j|$, and if $\lambda_k$ is the one between the other two, then $d(P_i, P_j) = d(P_i, P_k) + d(P_k, P_j)$ for the other two indices $i, j$. So one of the three distances would be the sum of the other two. But $1 + 1 = 2 \ne \sqrt{2}$ and $1 + \sqrt{2} \ne 1$. So the three points are not on a line.
+*Step 1: the three points are not on a line.* Since $f$ preserves distance, $d(P_0, P_1) = d(0, e_1) = 1$, $d(P_0, P_2) = d(0, e_2) = 1$ and $d(P_1, P_2) = d(e_1, e_2) = \sqrt{2}$. Suppose the three lay on one line, $P_i = c + \lambda_i u$ with $u$ a unit vector and $\lambda_0, \lambda_1, \lambda_2$ real. Then $d(P_i, P_j) = |\lambda_i - \lambda_j|$, and if $\lambda_k$ is the one between the other two, then $d(P_i, P_j) = d(P_i, P_k) + d(P_k, P_j)$ for the other two indices $i, j$. So one of the three distances would be the sum of the other two. But $1 + 1 = 2 \ne \sqrt{2}$ and $1 + \sqrt{2} \ne 1$. So the three points are not on a line.
 
 *Step 2: the points equidistant from two different points form a line.* Let $y \ne z$. For any $w$, expanding both sides with [[grp.linear.right-angle-by-distance]] gives
 
@@ -203,7 +207,7 @@ The two special cases are immediate: two elements of $O_2$ agree at $0$ already,
 *Uses.* [[grp.linear.plane-isometry]], [[grp.linear.right-angle-by-distance]].
 *Packaging.* Contradiction in Steps 1 and 3; direct otherwise.
 
-<!-- unit: kind=proof id=grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors of=grp.linear.o2-rotations-and-reflections check=none -->
+<!-- unit: kind=proof id=grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors of=grp.linear.o2-rotations-and-reflections check=attacked -->
 **Proof A of the theorem on $O_2$: follow $e_1$ and $e_2$.**
 
 *Idea.* An element of $O_2$ is pinned down by where it sends $e_1$ and $e_2$. Those images are perpendicular unit vectors, and there are only two kinds of such pairs, the columns of a rotation and the columns of a reflection.
@@ -224,7 +228,7 @@ The two special cases are immediate: two elements of $O_2$ agree at $0$ already,
 *Uses.* [[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]]; from linear algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}} A = I$ is invertible.
 *Packaging.* Direct, with a split into two cases by the sign of $s(e_2)$ relative to $u_2$.
 
-<!-- unit: kind=proof id=grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved of=grp.linear.o2-rotations-and-reflections check=none -->
+<!-- unit: kind=proof id=grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved of=grp.linear.o2-rotations-and-reflections check=attacked -->
 **Proof B of part 1: an isometry fixing $0$ preserves dot products, hence is linear.**
 
 *Idea.* Lengths and distances determine dot products (polarisation). A map that keeps all dot products sends a point to the vector with the same coordinates in a new orthonormal basis, and that is a linear map.
@@ -246,7 +250,7 @@ which is the linear map whose matrix has columns $u_1$ and $u_2$. As in Proof A,
 
 **Comparing the two proofs.** The ideas differ. Proof A guesses the answer from two values and confirms it by the uniqueness theorem [[grp.linear.isometry-determined-by-three-points]], a fact of plane geometry about three points not on a line; it never shows directly that $s$ is linear, which comes out only because the answer is a matrix. Proof B shows linearity first, from the preservation of dot products, and needs no uniqueness theorem. Proof B generalises at once to $\mathbb{R}^n$: an isometry of $\mathbb{R}^n$ fixing $0$ preserves dot products, so it is the linear map with orthonormal columns $s(e_1), \dots, s(e_n)$; that is the route to the orthogonal groups ([[grp.linear.orthogonal-group]]). Proof A generalises too, with $n + 1$ points in general position, but each step needs more geometry. Both end with the same small computation, the list of perpendicular pairs of unit vectors in the plane, which is what makes $O_2$ special: in the plane there are only two choices for the second vector once the first is fixed.
 
-<!-- unit: kind=proof id=grp.linear.rotation-reflection-rules.proof-multiply-the-matrices of=grp.linear.rotation-reflection-rules check=none -->
+<!-- unit: kind=proof id=grp.linear.rotation-reflection-rules.proof-multiply-the-matrices of=grp.linear.rotation-reflection-rules check=attacked -->
 **Proof A of the multiplication rules: multiply the matrices.**
 
 *Idea.* Each rule is a product of $2 \times 2$ matrices whose entries collapse by the addition formulas for $\cos$ and $\sin$.
@@ -261,10 +265,10 @@ $$\mathrm{Ref}(p)\mathrm{Rot}(t)\mathrm{Ref}(p) = \mathrm{Rot}(2p)\,\bigl[\mathr
 
 *The consequences.* $O_2$ is closed under composition, since a composite of isometries fixing $0$ is one; it contains the identity, $\mathrm{Rot}(0)$; and it contains the inverse of each element, by part 4 of [[grp.linear.o2-rotations-and-reflections]]. Composition of maps is associative. So $O_2$ is a group. $SO_2$ is a subgroup by (R1), with $\mathrm{Rot}(\theta)^{-1} = \mathrm{Rot}(-\theta)$, and it is abelian because $\mathrm{Rot}(a)\mathrm{Rot}(b) = \mathrm{Rot}(a + b) = \mathrm{Rot}(b)\mathrm{Rot}(a)$. The coset $SO_2\, \mathrm{Ref}(0)$ is the set of all $\mathrm{Rot}(2\varphi)\mathrm{Ref}(0) = \mathrm{Ref}(\varphi)$, that is the set of all reflections; by [[grp.linear.o2-rotations-and-reflections]] these two cosets make up $O_2$, so the index is $2$. The determinant is multiplicative, takes the value $1$ on rotations and $-1$ on reflections, so it is a homomorphism onto $\lbrace 1, -1 \rbrace$ with kernel $SO_2$. Finally, by (R3) with $p = 0$ and $t = \pi/2$, $\mathrm{Ref}(0)\mathrm{Rot}(\pi/2)\mathrm{Ref}(0) = \mathrm{Rot}(-\pi/2) \ne \mathrm{Rot}(\pi/2)$ (part 3 of the same theorem), so $\mathrm{Ref}(0)$ and $\mathrm{Rot}(\pi/2)$ do not commute. $\blacksquare$
 
-*Uses.* [[grp.linear.o2-rotations-and-reflections]], [[grp.foundations.subgroup]]; the addition formulas.
+*Uses.* [[grp.linear.o2-rotations-and-reflections]], [[grp.foundations.group]], [[grp.foundations.subgroup]]; the addition formulas.
 *Packaging.* Direct computation.
 
-<!-- unit: kind=proof id=grp.linear.rotation-reflection-rules.proof-work-in-the-complex-numbers of=grp.linear.rotation-reflection-rules check=script -->
+<!-- unit: kind=proof id=grp.linear.rotation-reflection-rules.proof-work-in-the-complex-numbers of=grp.linear.rotation-reflection-rules check=attacked,script -->
 **Proof B of (R1)–(R3): the plane as the complex numbers.**
 
 *Idea.* Identify the point $(x_1, x_2)$ with the complex number $z = x_1 + i x_2$. Then a rotation is multiplication by a number of modulus $1$ and a reflection is complex conjugation followed by such a multiplication, and the rules become the laws of exponents.
@@ -280,7 +284,7 @@ These are $\mathrm{Rot}(a + b)$, $\mathrm{Rot}(2(p - q))$ and $\mathrm{Rot}(-t)$
 
 **Comparing the two proofs.** Proof A is a check: it confirms each rule but does not say why the rules have this shape. Proof B explains the shape: $SO_2$ is the group of complex numbers of modulus $1$ under multiplication (the circle group [[grp.zoo.circle]]), and a reflection is that group twisted by conjugation, which inverts it. Rule (R3) is then the statement that conjugation inverts numbers of modulus $1$, which is the dihedral relation $f r f = r^{-1}$ of [[grp.zoo.dn]] for every angle at once. Proof B does not reach beyond the plane: no field of numbers models rotations of $\mathbb{R}^3$ in this way, and the quaternions take that part ([[grp.linear.su2-covers-so3]]). Proof A extends to any matrices one cares to multiply.
 
-<!-- unit: kind=proof id=grp.linear.euclidean-group-decomposition.proof-translate-back-to-the-origin of=grp.linear.euclidean-group-decomposition check=none -->
+<!-- unit: kind=proof id=grp.linear.euclidean-group-decomposition.proof-translate-back-to-the-origin of=grp.linear.euclidean-group-decomposition check=attacked -->
 **Proof of the decomposition: translate back to the origin.**
 
 *Idea, and a method.* To understand an isometry $f$, first undo where it sends $0$: follow $f$ by the translation that brings $f(0)$ back to $0$. What is left fixes $0$, so it is pinned down by where it sends $e_1$ and $e_2$, and it is a rotation or a reflection. In this way every question about $E_2$ is reduced to one about $O_2$, which is a group of $2 \times 2$ matrices. The same two moves, bring one point back to a standard place and then use that a few points determine the map, recur for affine maps and for Möbius maps in later lessons of this cluster.
@@ -302,7 +306,7 @@ These are $\mathrm{Rot}(a + b)$, $\mathrm{Rot}(2(p - q))$ and $\mathrm{Rot}(-t)$
 
 This is the only proof offered, and the writer knows no proof of the decomposition by a different idea. Proof B of [[grp.linear.o2-rotations-and-reflections]] gives part 4 without the decomposition, by applying polarisation to $x \mapsto f(x) - f(0)$, but that is the same move, subtracting the image of $0$, in other words.
 
-<!-- unit: kind=proof id=grp.linear.translations-normal-in-euclidean-group.proof-conjugation-formula of=grp.linear.translations-normal-in-euclidean-group check=none -->
+<!-- unit: kind=proof id=grp.linear.translations-normal-in-euclidean-group.proof-conjugation-formula of=grp.linear.translations-normal-in-euclidean-group check=attacked -->
 **Proof A of the theorem on translations: compute the conjugate.**
 
 *Idea.* An element $s$ of $O_2$ is linear, so it carries a shift by $a$ to a shift by $s(a)$: $s(y + a) = s(y) + s(a)$.
@@ -328,7 +332,7 @@ so $L(fg) = sr = L(f) L(g)$. $L$ is surjective since $L(s) = s$ for $s \in O_2$,
 *Uses.* [[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]], [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct computation.
 
-<!-- unit: kind=proof id=grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part of=grp.linear.translations-normal-in-euclidean-group check=none -->
+<!-- unit: kind=proof id=grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part of=grp.linear.translations-normal-in-euclidean-group check=attacked -->
 **Proof B of parts 2 and 4, and then part 1: the translations are a kernel.**
 
 *Idea.* Define the linear part of an isometry without writing down any conjugate, check that it is a homomorphism, and read off that the translations are its kernel.
@@ -343,28 +347,28 @@ $$L(fg)(x) = f(g(x)) - f(g(0)) = s\bigl(g(x) - g(0)\bigr) = L(f)\bigl(L(g)(x)\bi
 
 *Part 1 again.* For $s \in O_2$, $L(s\, t_a\, s^{-1}) = s \cdot \mathrm{id} \cdot s^{-1}$ is the identity, so $s\, t_a\, s^{-1}$ is a translation, by the vector it sends $0$ to: $s(t_a(s^{-1}(0))) = s(a)$. Part 3 then follows as in Proof A. $\blacksquare$
 
-*Uses.* [[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].
+*Uses.* [[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]] (for part 3).
 *Packaging.* Direct.
 
-**Comparing the two proofs.** Both rest on one fact, that each element of $O_2$ is additive: $s(y + a) = s(y) + s(a)$. Proof A uses it to compute a conjugate, and so delivers the explicit formula of part 1 first and normality as a consequence; it then needs the formula a second time to check that $L$ is a homomorphism. Proof B uses it once, to show that "subtract the image of $0$" respects composition, and gets normality and the quotient together without writing a conjugate; the formula of part 1 then falls out of the kernel. Proof A tells more (where a conjugate of a translation goes: its vector is turned or reflected by $s$). Proof B is the one that generalises: the same linear-part map works for the group of all maps $x \mapsto Ax + a$ with $A$ invertible over any field, which is the affine group ([[grp.linear.affine-group]]), and for the isometries of $\mathbb{R}^n$.
+**Comparing the two proofs.** Both rest on one fact, that each element of $O_2$ is additive: $s(y + a) = s(y) + s(a)$. Proof A uses it to compute a conjugate, and so delivers the explicit formula of part 1 first and normality as a consequence; it then needs the formula a second time to check that $L$ is a homomorphism. Proof B uses it once, to show that "subtract the image of $0$" respects composition, and gets normality and the quotient together without writing a conjugate; the formula of part 1 then falls out of the kernel. So both prove all four parts, and the difference is in the order: Proof A reaches the formula of part 1 first and directly, Proof B last, as a by-product. Both generalise in the same way, to the group of all maps $x \mapsto Ax + a$ with $A$ invertible over any field, which is the affine group ([[grp.linear.affine-group]]), and to the isometries of $\mathbb{R}^n$: Proof A because $A\, t_a\, A^{-1} = t_{Aa}$ for every invertible linear $A$, Proof B because "subtract the image of $0$" respects composition for every affine map. What Proof B gains is economy: one computation gives the homomorphism, and normality and the quotient follow from it with no conjugate written down.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.linear.eg-rotation-about-another-point check=script -->
+<!-- unit: kind=example id=grp.linear.eg-rotation-about-another-point check=attacked,script -->
 **Example (the rotation about a point other than $0$).** The rotation through $\theta$ about a point $c$ moves $c$ to $0$, turns about $0$, and moves $0$ back to $c$: it is $t_c\, \mathrm{Rot}(\theta)\, t_{-c}$. Its value at $x$ is $c + \mathrm{Rot}(\theta)(x - c) = \mathrm{Rot}(\theta)x + (c - \mathrm{Rot}(\theta)c)$, so its decomposition is
 
 $$t_c\, \mathrm{Rot}(\theta)\, t_{-c} = t_{\,c - \mathrm{Rot}(\theta)c}\; \mathrm{Rot}(\theta) .$$
 
 Its linear part is $\mathrm{Rot}(\theta)$, whatever $c$ is: the centre of the rotation is not visible in the linear part. Its translation part $c - \mathrm{Rot}(\theta)c = (I - \mathrm{Rot}(\theta))c$ is $0$ only if $c = 0$ or $\theta$ is a multiple of $2\pi$, because $\det(I - \mathrm{Rot}(\theta)) = (1 - \cos\theta)^2 + \sin^2\theta = 2 - 2\cos\theta$, which is not $0$ unless $\cos\theta = 1$. For $c = (1/2, 1/2)$ and $\theta = \pi/2$, the translation part is $(1/2, 1/2) - (-1/2, 1/2) = (1, 0)$, and the rotation is the map $f$ of Case 1.
 
-<!-- unit: kind=example id=grp.linear.eg-reflection-in-a-line-off-the-origin check=script -->
+<!-- unit: kind=example id=grp.linear.eg-reflection-in-a-line-off-the-origin check=attacked,script -->
 **Example (the reflection in a line not through $0$).** The reflection in the vertical line $x_1 = 1$ moves the point $c = (1, 0)$ of the line to $0$, reflects in the vertical line through $0$, and moves back:
 
 $$t_{(1, 0)}\, \mathrm{Ref}(\pi/2)\, t_{(-1, 0)} = t_{(1,0) - \mathrm{Ref}(\pi/2)(1, 0)}\; \mathrm{Ref}(\pi/2) = t_{(2, 0)}\, \mathrm{Ref}(\pi/2) ,$$
 
 since $\mathrm{Ref}(\pi/2)(1, 0) = (-1, 0)$. This is the map $g$ of Case 2. In general, the reflection in the line through $c$ in the direction $u_\varphi = (\cos\varphi, \sin\varphi)$ is $t_c\, \mathrm{Ref}(\varphi)\, t_{-c} = t_{c - \mathrm{Ref}(\varphi)c}\, \mathrm{Ref}(\varphi)$. Writing $c = \alpha u_\varphi + \beta v_\varphi$ with $v_\varphi = (-\sin\varphi, \cos\varphi)$, the vector $c - \mathrm{Ref}(\varphi)c = 2\beta v_\varphi$ is twice the step from the parallel line through $0$ to the mirror. Choosing another point $c + \mu u_\varphi$ of the same line changes nothing, since $\mathrm{Ref}(\varphi)$ fixes $\mu u_\varphi$. The linear part records the direction of the mirror, and the translation part its position.
 
-<!-- unit: kind=example id=grp.linear.eg-symmetries-of-the-square-in-o2 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-symmetries-of-the-square-in-o2 check=attacked,script -->
 **Example (the symmetries of a square, inside $O_2$).** Let $Q$ be the set of the four corners $(1, 1)$, $(-1, 1)$, $(-1, -1)$, $(1, -1)$, and let $G$ be the set of isometries $f$ with $f(Q) = Q$.
 
 *They fix $0$.* By [[grp.linear.euclidean-group-decomposition]], $f(x) = Ax + a$, so $f$ carries the average of points to the average of their images: $f\bigl(\tfrac14 \sum_k q_k\bigr) = \tfrac14 \sum_k (A q_k + a) = \tfrac14 \sum_k f(q_k)$. The average of the four corners is $0$, and $f$ permutes them, so $f(0) = 0$ and $G \subseteq O_2$.
@@ -373,16 +377,32 @@ since $\mathrm{Ref}(\pi/2)(1, 0) = (-1, 0)$. This is the map $g$ of Case 2. In g
 
 *They form $D_4$.* $G$ is a subgroup of $O_2$, being the set of elements of $O_2$ that carry $Q$ onto $Q$. Let $r = \mathrm{Rot}(\pi/2)$ and $f = \mathrm{Ref}(0)$. By [[grp.linear.rotation-reflection-rules]], $r$ has order $4$, $f$ has order $2$, $f r f = \mathrm{Rot}(-\pi/2) = r^{-1}$, and $r^k f = \mathrm{Rot}(k\pi/2)\mathrm{Ref}(0) = \mathrm{Ref}(k\pi/4)$. So the eight elements are $r^k$ and $r^k f$ for $k = 0, \dots, 3$, with the relations of the dihedral group of order $8$ ([[grp.zoo.dn]], [[grp.zoo.d4]]). The same computation with the regular $n$-gon whose corners are $\mathrm{Rot}(2\pi k/n) e_1$ gives $\mathrm{Rot}(2\pi k/n)$ and $\mathrm{Ref}(\pi k/n)$, a copy of $D_n$ in $O_2$.
 
-<!-- unit: kind=example id=grp.linear.eg-glide-reflection check=script -->
-**Example (a glide reflection).** Let $\lambda \ne 0$ and $g = t_{\lambda u_\varphi}\, \mathrm{Ref}(\varphi)$: reflect in the line through $0$ in the direction $u_\varphi$, then slide along that line by $\lambda$. For $\varphi = 0$ and $\lambda = 1$ this is $(x_1, x_2) \mapsto (x_1 + 1, -x_2)$.
+<!-- unit: kind=example id=grp.linear.eg-glide-reflection check=attacked,script -->
+**Example (glide reflections).** A *glide reflection* is the reflection $\rho$ in a line $\ell$ followed by the translation $t_w$ by a non-zero vector $w$ parallel to $\ell$. The line $\ell$ is its *axis* and $w$ its *slide*.
 
-*No fixed point.* Write $x = \alpha u_\varphi + \beta v_\varphi$. Since $\mathrm{Ref}(\varphi)$ fixes $u_\varphi$ and negates $v_\varphi$, $g(x) - x = \lambda u_\varphi - 2\beta v_\varphi$, which is never $0$, because its $u_\varphi$-component is $\lambda \ne 0$.
+*In the form $t_a s$.* Let $\ell$ have the direction $u_\varphi = (\cos\varphi, \sin\varphi)$, and put $v_\varphi = (-\sin\varphi, \cos\varphi)$. All points of $\ell$ have the same $v_\varphi$-component $\beta$, so $\ell$ is the line through $c = \beta v_\varphi$ in the direction $u_\varphi$. By [[grp.linear.eg-reflection-in-a-line-off-the-origin]], $\rho = t_c\, \mathrm{Ref}(\varphi)\, t_{-c} = t_{2\beta v_\varphi}\, \mathrm{Ref}(\varphi)$. Write $w = \lambda u_\varphi$ with $\lambda \ne 0$. Then
 
-*Its square is a translation.* By the conjugation formula of [[grp.linear.translations-normal-in-euclidean-group]], $\mathrm{Ref}(\varphi)\, t_{\lambda u_\varphi} = t_{\lambda u_\varphi}\, \mathrm{Ref}(\varphi)$, so $g^2 = t_{2\lambda u_\varphi}\, \mathrm{Ref}(\varphi)^2 = t_{2\lambda u_\varphi}$. So $g$ has infinite order.
+$$g = t_w\, \rho = t_{\lambda u_\varphi}\, t_{2\beta v_\varphi}\, \mathrm{Ref}(\varphi) = t_{\lambda u_\varphi + 2\beta v_\varphi}\, \mathrm{Ref}(\varphi) .$$
+
+Conversely, for $\lambda \ne 0$ and any real $\mu$, the isometry $t_{\lambda u_\varphi + \mu v_\varphi}\, \mathrm{Ref}(\varphi)$ is the glide reflection with axis the line through $\tfrac{\mu}{2} v_\varphi$ in the direction $u_\varphi$ and slide $\lambda u_\varphi$: take $\beta = \mu/2$ above. For $\varphi = 0$, $\lambda = 1$ and $\mu = 0$ it is $(x_1, x_2) \mapsto (x_1 + 1, -x_2)$, the glide along the $x_1$-axis.
+
+*The order does not matter.* By the conjugation formula of [[grp.linear.translations-normal-in-euclidean-group]] in the form $s\, t_a = t_{s(a)}\, s$, and since $\mathrm{Ref}(\varphi)$ fixes $u_\varphi$,
+
+$$\rho\, t_w = t_{2\beta v_\varphi}\, \mathrm{Ref}(\varphi)\, t_{\lambda u_\varphi} = t_{2\beta v_\varphi}\, t_{\lambda u_\varphi}\, \mathrm{Ref}(\varphi) = g .$$
+
+So $g = t_w \rho = \rho\, t_w$: sliding first and reflecting after gives the same map.
+
+*No fixed point; the axis slides along itself.* Write $x = \xi u_\varphi + \eta v_\varphi$. Since $\mathrm{Ref}(\varphi)$ fixes $u_\varphi$ and negates $v_\varphi$, $g(x) = (\xi + \lambda) u_\varphi + (2\beta - \eta) v_\varphi$, so
+
+$$g(x) - x = \lambda u_\varphi + 2(\beta - \eta) v_\varphi ,$$
+
+which is never $0$, because its $u_\varphi$-component is $\lambda \ne 0$. For a point of $\ell$, $\eta = \beta$ and $g(x) = x + w$: $g$ carries $\ell$ onto itself and moves each of its points by $w$.
+
+*Its square is a translation.* Since $\rho$ and $t_w$ commute and $\rho^2$ is the identity, $g^2 = t_w\, \rho\, t_w\, \rho = t_w\, t_w\, \rho\, \rho = t_{2w}$. So $g$ has infinite order: if $g^n$ were the identity for some $n \ge 1$, so would be $g^{2n} = (g^2)^n = t_{2nw}$, but $2nw \ne 0$.
 
 *It is a new kind of motion.* It is not a translation, because its linear part is $\mathrm{Ref}(\varphi)$, not the identity, and the decomposition is unique. It is not a rotation about any point, nor a reflection in any line, because those have fixed points (the centre, the mirror) and $g$ has none. The list of all kinds, translations, rotations, reflections and glide reflections, is [[grp.zoo.euclidean-plane]]; Exercise 14 finds the fixed points of every $t_a s$, which is the main step towards it.
 
-<!-- unit: kind=false-statement id=grp.linear.false-every-isometry-is-linear check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-every-isometry-is-linear check=attacked,script -->
 **False: "every isometry of the plane is a linear map."**
 
 *Why it is tempting.* The isometries met first, rotations and reflections about $0$, are matrices, and Proof B shows that isometries preserve dot products, which sounds like linearity.
@@ -391,7 +411,7 @@ since $\mathrm{Ref}(\pi/2)(1, 0) = (-1, 0)$. This is the map $g$ of Case 2. In g
 
 *Where the argument fails.* Proof B of [[grp.linear.o2-rotations-and-reflections]] starts from $|s(x)| = d(s(x), s(0)) = d(x, 0)$, which needs $s(0) = 0$. Without it, distances are preserved but lengths, measured from $0$, are not, and nor are dot products. *What is true.* The linear isometries are exactly the elements of $O_2$: a linear map fixes $0$, so a linear isometry lies in $O_2$, and every element of $O_2$ is linear. Every isometry is a linear map followed by a translation ([[grp.linear.euclidean-group-decomposition]]).
 
-<!-- unit: kind=false-statement id=grp.linear.false-two-points-determine-an-isometry check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-two-points-determine-an-isometry check=attacked,script -->
 **False: "an isometry fixing $0$ and $e_1$ is the identity."**
 
 *Why it is tempting.* Two points fix a ruler on the plane, and an element of $O_2$ is determined by where it sends a basis, which has only two vectors.
@@ -400,7 +420,7 @@ since $\mathrm{Ref}(\pi/2)(1, 0) = (-1, 0)$. This is the map $g$ of Case 2. In g
 
 *Where the argument fails.* The proof of [[grp.linear.isometry-determined-by-three-points]] needs three points not on a line (its Step 1): two candidate images $y \ne z$ are told apart only by a point off their perpendicular bisector, and the $x_1$-axis is the perpendicular bisector of $e_2$ and $-e_2$. Within $O_2$, the image of $e_1$ leaves two choices for the image of $e_2$, as in Proof A. The appeal to a basis miscounts: an element of $O_2$ is a linear map, so it is fixed by the images of both basis vectors $e_1$ and $e_2$, and fixing $0$, which every linear map does, adds nothing. Fixing $0$ and $e_1$ settles only one of the two vectors.
 
-<!-- unit: kind=false-statement id=grp.linear.false-product-of-reflections-is-a-reflection check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-product-of-reflections-is-a-reflection check=attacked,script -->
 **False: "the composite of two reflections in lines through $0$ is a reflection."**
 
 *Why it is tempting.* The composite of two rotations about $0$ is a rotation about $0$, and the two kinds of element of $O_2$ look as though they should behave alike.
@@ -409,7 +429,7 @@ since $\mathrm{Ref}(\pi/2)(1, 0) = (-1, 0)$. This is the map $g$ of Case 2. In g
 
 *Where the argument fails.* The rotations are the kernel of the determinant on $O_2$, a subgroup; the reflections are the other coset, and a product of two elements of the non-identity coset of a subgroup of index $2$ lies in the subgroup: $\det$ of the composite is $(-1)(-1) = 1$. The composite of reflections in lines at angles $p$ and $q$ is the rotation through $2(p - q)$, twice the angle between the lines; it is the identity only when the lines are equal.
 
-<!-- unit: kind=false-statement id=grp.linear.false-euclidean-group-is-a-direct-product check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-euclidean-group-is-a-direct-product check=attacked,script -->
 **False: "$E_2$ is the direct product of $\mathrm{Trans}_2$ and $O_2$."**
 
 *Why it is tempting.* Every isometry is $t_a s$ for exactly one pair $(t_a, s)$, so the map $(t_a, s) \mapsto t_a s$ from $\mathrm{Trans}_2 \times O_2$ to $E_2$ is a bijection, and it looks like an isomorphism.
@@ -418,7 +438,7 @@ since $\mathrm{Ref}(\pi/2)(1, 0) = (-1, 0)$. This is the map $g$ of Case 2. In g
 
 *Where the argument fails.* The bijection is not a homomorphism: the product $(t_a s)(t_b r)$ is $t_{a + s(b)}\, sr$, not $t_{a + b}\, sr$. By [[grp.products.internal-direct-product]], an internal product of two subgroups meeting in the identity is direct exactly when both are normal. $\mathrm{Trans}_2$ is normal; $O_2$ is not (Exercise 5). The product is semidirect, as [[grp.linear.translations-normal-in-euclidean-group]] says.
 
-<!-- unit: kind=false-statement id=grp.linear.false-length-preserving-map-is-orthogonal check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-length-preserving-map-is-orthogonal check=attacked,script -->
 **False: "a map of the plane that fixes $0$ and preserves the length of every vector lies in $O_2$."** (The hypothesis that distances between all pairs of points are preserved, weakened to distances from $0$.)
 
 *Why it is tempting.* Proof B of [[grp.linear.o2-rotations-and-reflections]] seems to need only lengths: its first line is $|s(x)| = |x|$.
@@ -429,7 +449,7 @@ since $\mathrm{Ref}(\pi/2)(1, 0) = (-1, 0)$. This is the map $g$ of Case 2. In g
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.01 form=find-flaw marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.01 form=find-flaw marking=rule level=1 check=attacked,script -->
 **Exercise 1.** The following argument claims to show that an isometry $s$ of the plane with $s(0) = 0$ and $s(e_1) = e_1$ is the identity. Exactly one step is wrong. Which, and why?
 
 > (1) Since $s$ fixes $0$, it lies in $O_2$.
@@ -452,8 +472,8 @@ Step (4) leaves two possibilities, and step (5) keeps one of them without a reas
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.02 form=fill-step marking=rule level=1 check=script -->
-**Exercise 2.** Supply the missing expression, and the reasons for the equalities on either side of it, in this proof that an isometry fixing $0$ preserves dot products.
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.02 form=fill-step marking=rule level=1 check=attacked,script -->
+**Exercise 2.** Supply the missing expression in this proof that an isometry fixing $0$ preserves dot products. It must be obtained from the expression before it by rewriting each of its three terms without $s$, using only that $s$ is an isometry with $s(0) = 0$.
 
 > Let $s$ be an isometry with $s(0) = 0$ and let $x, y \in \mathbb{R}^2$. Then
 > $s(x) \cdot s(y) = \tfrac12\bigl(|s(x)|^2 + |s(y)|^2 - |s(x) - s(y)|^2\bigr) = \ \underline{\qquad\qquad}\ = x \cdot y .$
@@ -461,17 +481,17 @@ Step (4) leaves two possibilities, and step (5) keeps one of them without a reas
 <details>
 <summary>Solution</summary>
 
-**Answer.** The missing expression is $\tfrac12\bigl(|x|^2 + |y|^2 - |x - y|^2\bigr)$.
+**Answer.** The missing expression is $\tfrac12\bigl(|x|^2 + |y|^2 - |x - y|^2\bigr)$. The rule accepts any expression of the same shape whose three terms are equal, term by term, to $|x|^2$, $|y|^2$ and $|x - y|^2$, for instance with $d(x, y)^2$ in place of $|x - y|^2$. An expression such as $x_1 y_1 + x_2 y_2$ is equal in value but is not a term-by-term rewriting, so it does not answer the question as posed.
 
-The first equality is the identity $|u - w|^2 = |u|^2 + |w|^2 - 2\, u \cdot w$, solved for $u \cdot w$, with $u = s(x)$ and $w = s(y)$. The step to the missing expression replaces each term: $|s(x)| = d(s(x), s(0)) = d(x, 0) = |x|$ because $s(0) = 0$, likewise $|s(y)| = |y|$, and $|s(x) - s(y)| = d(s(x), s(y)) = d(x, y) = |x - y|$ because $s$ is an isometry. The last equality is the same identity as the first, for $x$ and $y$.
+The reasons for the two equalities on either side, which the answer does not ask for, are these. The first equality is the identity $|u - w|^2 = |u|^2 + |w|^2 - 2\, u \cdot w$, solved for $u \cdot w$, with $u = s(x)$ and $w = s(y)$. The step to the missing expression replaces each term: $|s(x)| = d(s(x), s(0)) = d(x, 0) = |x|$ because $s(0) = 0$, likewise $|s(y)| = |y|$, and $|s(x) - s(y)| = d(s(x), s(y)) = d(x, y) = |x - y|$ because $s$ is an isometry. The last equality is the same identity as the first, for $x$ and $y$.
 
 **Techniques.** None from the registry. The step expands a squared distance and uses the definition of an isometry.
 
-**Where else.** This is the first step of [[grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved]]. The same polarisation recovers a bilinear form from its quadratic form in any characteristic other than $2$, which is why $O_n$ can be defined by $A^{\mathsf{T}} A = I$ ([[grp.linear.orthogonal-group]]).
+**Where else.** This is the first step of [[grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved]]. The same polarisation recovers a bilinear form from its quadratic form in any characteristic other than $2$; it is why $O_n$, defined by $A^{\mathsf{T}} A = I$ (the matrix form of preserving the dot product), is also the group of linear maps that preserve length ([[grp.linear.orthogonal-group]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** (a) Write each of $\mathrm{Ref}(\varphi)\,\mathrm{Rot}(\theta)$ and $\mathrm{Rot}(\theta)\,\mathrm{Ref}(\varphi)$ as a single $\mathrm{Ref}(\cdot)$.
 (b) For $\varphi = \theta = \pi/2$, are the two products of (a) equal? For which $\theta$ are they equal for every $\varphi$?
 (c) Write $\mathrm{Ref}(\pi/3)\,\mathrm{Ref}(\pi/12)$ as a single element of $O_2$.
@@ -479,7 +499,7 @@ The first equality is the identity $|u - w|^2 = |u|^2 + |w|^2 - 2\, u \cdot w$, 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $\mathrm{Ref}(\varphi)\,\mathrm{Rot}(\theta) = \mathrm{Ref}(\varphi - \theta/2)$ and $\mathrm{Rot}(\theta)\,\mathrm{Ref}(\varphi) = \mathrm{Ref}(\varphi + \theta/2)$. (b) No: they are $\mathrm{Ref}(\pi/4)$ and $\mathrm{Ref}(3\pi/4)$. They agree exactly when $\theta$ is a multiple of $\pi$. (c) $\mathrm{Rot}(\pi/2)$.
+**Answer.** (a) $\mathrm{Ref}(\varphi)\,\mathrm{Rot}(\theta) = \mathrm{Ref}(\varphi - \theta/2)$ and $\mathrm{Rot}(\theta)\,\mathrm{Ref}(\varphi) = \mathrm{Ref}(\varphi + \theta/2)$. (b) No: they are $\mathrm{Ref}(\pi/4)$ and $\mathrm{Ref}(3\pi/4)$. They agree exactly when $\theta$ is a multiple of $\pi$. (c) $\mathrm{Rot}(\pi/2)$. The rule accepts any angle congruent to the one given modulo $\pi$ for $\mathrm{Ref}$ and modulo $2\pi$ for $\mathrm{Rot}$, and the matrix written out.
 
 (a) From (R3) with $p = 0$ and $\mathrm{Ref}(0)^2 = I$, multiplying on the right by $\mathrm{Ref}(0)$: $\mathrm{Ref}(0)\,\mathrm{Rot}(\theta) = \mathrm{Rot}(-\theta)\,\mathrm{Ref}(0)$. With $\mathrm{Ref}(\varphi) = \mathrm{Rot}(2\varphi)\,\mathrm{Ref}(0)$ and (R1):
 
@@ -493,11 +513,11 @@ The half angle causes no ambiguity: changing $\theta$ by $2\pi$ changes $\theta/
 
 **Techniques.** None from the registry. The solution rewrites each reflection as a rotation times $\mathrm{Ref}(0)$ and moves $\mathrm{Ref}(0)$ to the right with the rules.
 
-**Where else.** The same move, carrying the one reflection to the end of a word, puts every element of a dihedral group in the form $r^k$ or $r^k f$ ([[grp.zoo.dn]]); it is used again in Exercises 8 and 15 and in [[grp.linear.eg-symmetries-of-the-square-in-o2]].
+**Where else.** The same move, carrying the one reflection to the end of a word, puts every element of a dihedral group in the form $r^k$ or $r^k f$ ([[grp.zoo.dn]]); it is used again in Exercises 8, 9 and 10 and in [[grp.linear.eg-symmetries-of-the-square-in-o2]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? Give a proof or a witness for each.
 
 (a) For every real $\theta$, $\mathrm{Ref}(\theta + \pi/4)\,\mathrm{Rot}(\theta) = \mathrm{Ref}(\theta/2 + \pi/4)$.
@@ -521,11 +541,11 @@ The order of the factors matters because the right factor acts first: in (a) the
 
 **Techniques.** None from the registry. The identities are computed with the rules, and (b) and (c) are settled by evaluating at one angle.
 
-**Where else.** Exercise 3 is the general form. The dependence on the order of composition is the content of [[grp.linear.false-euclidean-group-is-a-direct-product]]; in the dihedral group it is the relation $r f = f r^{-1}$ ([[grp.zoo.dn]]).
+**Where else.** Exercise 3 is the general form. The dependence on the order of composition is the last clause of [[grp.linear.rotation-reflection-rules]], that $O_2$ is not abelian; in the dihedral group it is the relation $r f = f r^{-1}$ ([[grp.zoo.dn]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.05 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.05 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 5.** (a) Show that $O_2$ is not a normal subgroup of $E_2$.
 (b) For $g \in E_2$, describe the subgroup $g\, O_2\, g^{-1}$.
 (c) Find the normaliser of $O_2$ in $E_2$.
@@ -543,11 +563,11 @@ In words: the conjugates of $O_2$ are the stabilisers of the points of the plane
 
 **Techniques.** [[tech.let-the-group-act]], [[tech.interpret-the-fixed-points]].
 
-**Where else.** The point stabilisers of a transitive action are conjugate, and a stabiliser is normal only if it fixes every point it can reach ([[grp.actions.stabilisers-conjugate]]); the same reading of a stabiliser is made for linear groups acting on the points of projective space ([[grp.linear.point-stabiliser-structure]]), and in Exercises 14 and 16.
+**Where else.** The point stabilisers of a transitive action are conjugate ([[grp.actions.stabilisers-conjugate]]), so a point stabiliser of a transitive action is normal only if it equals every other point stabiliser, that is only if it fixes every point and lies in the kernel of the action; the same reading of a stabiliser is made for linear groups acting on the points of projective space ([[grp.linear.point-stabiliser-structure]]), and in Exercises 14 and 16.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.06 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.06 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 6.** Prove that $\mathrm{Trans}_2\, O_2 = O_2\, \mathrm{Trans}_2$, where $HK$ denotes the set of all products $hk$ with $h \in H$ and $k \in K$. Say in words what the equation means for carrying out a rigid motion. What does it tell you about $\mathrm{Trans}_2\, O_2$, without using that it equals $E_2$?
 
 <details>
@@ -569,7 +589,7 @@ In words: the conjugates of $O_2$ are the stabilisers of the points of the plane
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** The lines below, put in the right order, prove that every isometry $f$ of the plane is $t_a s$ for exactly one vector $a$ and one $s \in O_2$. One line does not belong to the proof. Give the order and name the line that does not belong.
 
 - **A.** That isometry $s$ fixes $0$, since $s(0) = t_{-a}(f(0)) = f(0) - a = 0$; so $s \in O_2$.
@@ -593,13 +613,13 @@ C comes first, since it defines $a$ and $s$. E shows that $s$ is an isometry; A 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Find the conjugacy class in $O_2$ of $\mathrm{Rot}(\theta)$ and of $\mathrm{Ref}(\varphi)$. Which classes have a single element? Compare with the classes of reflections in the dihedral group $D_4$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** The class of $\mathrm{Rot}(\theta)$ is $\lbrace \mathrm{Rot}(\theta), \mathrm{Rot}(-\theta) \rbrace$. All the reflections form one class. The classes with one element are those of $\mathrm{Rot}(0)$ and $\mathrm{Rot}(\pi)$. In $D_4$ the four reflections fall into two classes.
+**Answer.** The class of $\mathrm{Rot}(\theta)$ is $\lbrace \mathrm{Rot}(\theta), \mathrm{Rot}(-\theta) \rbrace$. All the reflections form one class. The classes with one element are those of $\mathrm{Rot}(0)$ and $\mathrm{Rot}(\pi)$. In $D_4$ the four reflections fall into two classes. The rule accepts any angle congruent to the one given modulo $2\pi$ for $\mathrm{Rot}$ (so $\mathrm{Rot}(2\pi - \theta)$ for $\mathrm{Rot}(-\theta)$) and modulo $\pi$ for $\mathrm{Ref}$, and the matrices written out.
 
 Every element of $O_2$ is a rotation or a reflection, so it is enough to conjugate by each kind. Use (R1)–(R3) and the forms of Exercise 3, $\mathrm{Ref}(\varphi)\mathrm{Rot}(\theta) = \mathrm{Ref}(\varphi - \theta/2)$ and $\mathrm{Rot}(\theta)\mathrm{Ref}(\varphi) = \mathrm{Ref}(\varphi + \theta/2)$.
 
@@ -609,7 +629,7 @@ Every element of $O_2$ is a rotation or a reflection, so it is enough to conjuga
 
 In words: conjugating the reflection in a line $\ell$ through $0$ by $g \in O_2$ gives the reflection in $g(\ell)$, and $SO_2$ alone can turn any line through $0$ to any other.
 
-*In $D_4$.* Inside the eight symmetries of the square ([[grp.linear.eg-symmetries-of-the-square-in-o2]]) only rotations by multiples of $\pi/2$ are available, so $\alpha$ is a multiple of $\pi/2$ and the formula $\varphi \mapsto \varphi + \alpha$ moves a mirror angle by multiples of $\pi/2$; the formula $\varphi \mapsto 2p - \varphi$ with $p$ a multiple of $\pi/4$ does the same modulo $\pi/2$. So $\mathrm{Ref}(0)$ and $\mathrm{Ref}(\pi/2)$ form one class (the mirrors through midpoints of sides) and $\mathrm{Ref}(\pi/4)$, $\mathrm{Ref}(3\pi/4)$ another (the diagonals). Classes in a subgroup can be smaller than in the whole group.
+*In $D_4$.* Inside the eight symmetries of the square ([[grp.linear.eg-symmetries-of-the-square-in-o2]]) the available conjugators are $\mathrm{Rot}(k\pi/2)$ and $\mathrm{Ref}(j\pi/4)$ for integers $j, k$, and the mirror angles are $0, \pi/4, \pi/2, 3\pi/4$. Conjugating $\mathrm{Ref}(\varphi)$ by $\mathrm{Rot}(k\pi/2)$ gives $\mathrm{Ref}(\varphi + k\pi/2)$, and by $\mathrm{Ref}(j\pi/4)$ gives $\mathrm{Ref}(j\pi/2 - \varphi)$. In both cases the new angle is $\pm\varphi$ plus a multiple of $\pi/2$. Since $-0 = 0$ and $-\pi/4 \equiv \pi/4$ modulo $\pi/2$, the angles congruent to $0$ modulo $\pi/2$ go to angles of the same kind, and so do those congruent to $\pi/4$. And $\mathrm{Rot}(\pi/2)$ conjugates $\mathrm{Ref}(0)$ to $\mathrm{Ref}(\pi/2)$ and $\mathrm{Ref}(\pi/4)$ to $\mathrm{Ref}(3\pi/4)$. So $\mathrm{Ref}(0)$ and $\mathrm{Ref}(\pi/2)$ form one class (the mirrors through midpoints of sides) and $\mathrm{Ref}(\pi/4)$, $\mathrm{Ref}(3\pi/4)$ another (the diagonals). Classes in a subgroup can be smaller than in the whole group.
 
 **Techniques.** None from the registry. The conjugates are computed with the multiplication rules.
 
@@ -617,7 +637,7 @@ In words: conjugating the reflection in a line $\ell$ through $0$ by $g \in O_2$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Find the centre of $O_2$ and the centre of $E_2$.
 
 <details>
@@ -625,7 +645,7 @@ In words: conjugating the reflection in a line $\ell$ through $0$ by $g \in O_2$
 
 **Answer.** The centre of $O_2$ is $\lbrace \mathrm{Rot}(0), \mathrm{Rot}(\pi) \rbrace = \lbrace I, -I \rbrace$. The centre of $E_2$ is trivial.
 
-*$O_2$.* $\mathrm{Rot}(\pi) = -I$ is a scalar matrix, so it commutes with every matrix, in particular with every element of $O_2$ ([[grp.cosets.centre]]). A rotation $\mathrm{Rot}(\theta)$ commutes with $\mathrm{Ref}(0)$ only if $\mathrm{Ref}(0)\mathrm{Rot}(\theta)\mathrm{Ref}(0) = \mathrm{Rot}(\theta)$; by (R3) the left side is $\mathrm{Rot}(-\theta)$, so $2\theta$ is a multiple of $2\pi$ and $\theta$ is a multiple of $\pi$. A reflection $\mathrm{Ref}(\varphi)$ never commutes with $\mathrm{Rot}(\pi/2)$: by Exercise 3, $\mathrm{Rot}(\pi/2)\mathrm{Ref}(\varphi) = \mathrm{Ref}(\varphi + \pi/4)$ and $\mathrm{Ref}(\varphi)\mathrm{Rot}(\pi/2) = \mathrm{Ref}(\varphi - \pi/4)$, and these differ because $\pi/2$ is not a multiple of $\pi$. So the centre is $\lbrace I, -I \rbrace$. (Equivalently, it is the set of one-element classes of Exercise 8.)
+*$O_2$.* $\mathrm{Rot}(\pi) = -I$ is a scalar matrix, so it commutes with every matrix, in particular with every element of $O_2$. A rotation $\mathrm{Rot}(\theta)$ commutes with $\mathrm{Ref}(0)$ only if $\mathrm{Ref}(0)\mathrm{Rot}(\theta)\mathrm{Ref}(0) = \mathrm{Rot}(\theta)$; by (R3) the left side is $\mathrm{Rot}(-\theta)$, so $2\theta$ is a multiple of $2\pi$ and $\theta$ is a multiple of $\pi$. A reflection $\mathrm{Ref}(\varphi)$ never commutes with $\mathrm{Rot}(\pi/2)$: by Exercise 3, $\mathrm{Rot}(\pi/2)\mathrm{Ref}(\varphi) = \mathrm{Ref}(\varphi + \pi/4)$ and $\mathrm{Ref}(\varphi)\mathrm{Rot}(\pi/2) = \mathrm{Ref}(\varphi - \pi/4)$, and these differ because $\pi/2$ is not a multiple of $\pi$. So the centre, the set of elements commuting with every element ([[grp.cosets.centre]]), is $\lbrace I, -I \rbrace$. (Equivalently, it is the set of one-element classes of Exercise 8.)
 
 *$E_2$.* Let $z = t_a s$ be central. It commutes with every translation, so $t_b = z\, t_b\, z^{-1} = t_{s(b)}$ for every $b$, by the formula of [[grp.linear.translations-normal-in-euclidean-group]]; hence $s(b) = b$ for every $b$, and $s$ is the identity. So $z = t_a$. It commutes with $\mathrm{Rot}(\pi)$, so $t_a = \mathrm{Rot}(\pi)\, t_a\, \mathrm{Rot}(\pi)^{-1} = t_{-a}$, and $a = 0$. So $z$ is the identity.
 
@@ -635,7 +655,7 @@ In words: conjugating the reflection in a line $\ell$ through $0$ by $g \in O_2$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $g$ be the reflection in the line $x_1 = 1$ and let $h = \mathrm{Rot}(\pi/2)\, g$ (first $g$, then the quarter turn about $0$). Write $h$ as $t_a s$ with $s \in O_2$, give $h(x)$ in coordinates, find every fixed point of $h$, and compute $h^2$.
 
 <details>
@@ -649,26 +669,26 @@ By [[grp.linear.eg-reflection-in-a-line-off-the-origin]], $g = t_{(2, 0)}\, \mat
 
 *Square.* $h(h(x)) = h(-x_2, 2 - x_1) = (x_1 - 2, x_2 + 2)$, so $h^2 = t_{(-2, 2)}$.
 
-So $h$ is a glide reflection ([[grp.linear.eg-glide-reflection]]). Its axis is the line $x_1 + x_2 = 1$: $h$ sends $(x_1, 1 - x_1)$ to $(x_1 - 1, 2 - x_1)$, again on that line, moved by $(-1, 1)$, and $h^2$ moves by twice that.
+*What $h$ is.* With $\varphi = 3\pi/4$, $u_\varphi = (-1, 1)/\sqrt{2}$ and $v_\varphi = (-1, -1)/\sqrt{2}$, and $(0, 2) = \lambda u_\varphi + \mu v_\varphi$ with $\lambda = (0, 2) \cdot u_\varphi = \sqrt{2}$ and $\mu = (0, 2) \cdot v_\varphi = -\sqrt{2}$. Since $\lambda \ne 0$, [[grp.linear.eg-glide-reflection]] says that $h$ is the glide reflection whose axis is the line through $\tfrac{\mu}{2} v_\varphi = (1/2, 1/2)$ in the direction $(-1, 1)$, which is the line $x_1 + x_2 = 1$, and whose slide is $\lambda u_\varphi = (-1, 1)$. In coordinates: $h$ sends $(x_1, 1 - x_1)$ to $(x_1 - 1, 2 - x_1)$, again on that line, moved by $(-1, 1)$, and $h^2$ moves by twice that.
 
 **Techniques.** None from the registry. The solution uses the decomposition and the multiplication rules, and checks the result in coordinates.
 
-**Where else.** [[grp.linear.eg-glide-reflection]]; Exercise 14 does this for every $t_a s$; the composite of a reflection and a rotation about a point off the mirror is a glide reflection, one entry of [[grp.zoo.euclidean-plane]].
+**Where else.** [[grp.linear.eg-glide-reflection]]; Exercise 14 does this for every $t_a s$; the composite, in either order, of a reflection and a rotation other than the identity about a point off the mirror is a glide reflection, one entry of [[grp.zoo.euclidean-plane]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.11 form=example-hunt marking=rule level=2 check=script -->
-**Exercise 11.** (a) Find two reflections, in lines of the plane, whose composite is the translation $t_{(1, 0)}$.
-(b) Show that if the composite of the reflections in two lines $\ell$ and $m$ is a translation other than the identity, then $\ell$ and $m$ are parallel and different.
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.11 form=example-hunt marking=judged level=2 check=attacked,script -->
+**Exercise 11.** (a) Find two reflections, in lines of the plane, whose composite is the translation $t_{(1, 0)}$. Say which is applied first.
+(b) Show that if the reflection in a line $m$ followed by the reflection in a line $\ell$ is a translation other than the identity, then $\ell$ and $m$ are parallel and different.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) The reflection in the line $x_1 = 0$, followed by the reflection in the line $x_1 = 1/2$.
+**Answer.** (a) One answer: the reflection in the line $x_1 = 0$, followed by the reflection in the line $x_1 = 1/2$. Any pair whose composite, in the order given, equals $t_{(1, 0)}$ is correct; part (b) says what such pairs look like. Part (b) is a proof and is marked by a reader.
 
 (a) The reflection in $x_1 = 0$ is $\mathrm{Ref}(\pi/2)$. The reflection in $x_1 = 1/2$ is $t_c\, \mathrm{Ref}(\pi/2)\, t_{-c}$ with $c = (1/2, 0)$, which is $t_{c - \mathrm{Ref}(\pi/2)c}\, \mathrm{Ref}(\pi/2) = t_{(1, 0)}\, \mathrm{Ref}(\pi/2)$ ([[grp.linear.eg-reflection-in-a-line-off-the-origin]]). The composite, the reflection in $x_1 = 0$ first, is $t_{(1, 0)}\, \mathrm{Ref}(\pi/2)\, \mathrm{Ref}(\pi/2) = t_{(1, 0)}$, since a reflection is its own inverse.
 
-(b) Let the lines have directions at angles $p$ and $q$. The reflections in them have linear parts $\mathrm{Ref}(p)$ and $\mathrm{Ref}(q)$ ([[grp.linear.eg-reflection-in-a-line-off-the-origin]]). The linear-part map is a homomorphism ([[grp.linear.translations-normal-in-euclidean-group]]), so the composite has linear part $\mathrm{Ref}(p)\mathrm{Ref}(q) = \mathrm{Rot}(2(p - q))$. A translation has linear part the identity, so $2(p - q)$ is a multiple of $2\pi$ and $p - q$ is a multiple of $\pi$: the lines have the same direction, and are parallel or equal. If they were equal, the composite would be a reflection followed by itself, the identity. So they are parallel and different. The translation vector is then twice the vector from $m$ to $\ell$, perpendicular to both, as in (a).
+(b) Let $\ell$ and $m$ have directions at angles $p$ and $q$. The reflections in $\ell$ and in $m$ have linear parts $\mathrm{Ref}(p)$ and $\mathrm{Ref}(q)$ ([[grp.linear.eg-reflection-in-a-line-off-the-origin]]). The linear-part map is a homomorphism ([[grp.linear.translations-normal-in-euclidean-group]]), so the composite has linear part $\mathrm{Ref}(p)\mathrm{Ref}(q) = \mathrm{Rot}(2(p - q))$. A translation has linear part the identity, so $2(p - q)$ is a multiple of $2\pi$ and $p - q$ is a multiple of $\pi$: the lines have the same direction, and are parallel or equal. If they were equal, the composite would be a reflection followed by itself, the identity. So they are parallel and different. The translation vector is then twice the vector from $m$ to $\ell$, perpendicular to both, as in (a), where it is twice $(1/2, 0)$. The order matters: with the reflection in $x_1 = 1/2$ applied first, the composite is $t_{(-1, 0)}$.
 
 **Techniques.** None from the registry. Part (b) applies the linear-part homomorphism to the composite and compares with the linear part of a translation.
 
@@ -676,7 +696,7 @@ So $h$ is a glide reflection ([[grp.linear.eg-glide-reflection]]). Its axis is t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.12 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.12 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 12.** True or false? Give a proof or a witness for each.
 
 (a) Every element of $O_2$ of order $2$ is a reflection.
@@ -700,7 +720,7 @@ So $h$ is a glide reflection ([[grp.linear.eg-glide-reflection]]). Its axis is t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** (a) Show that every isometry of the real line, that is every map $f \colon \mathbb{R} \to \mathbb{R}$ with $|f(x) - f(y)| = |x - y|$ for all $x, y$, is $x \mapsto x + a$ or $x \mapsto -x + a$ for some real $a$.
 (b) Let $r(x) = -x$ and $s(x) = 1 - x$. Show that $r$ and $s$ have order $2$, that $sr$ has infinite order, and that the isometries of the line which carry the set of integers onto itself are exactly the elements of the group generated by $r$ and $s$.
 
@@ -723,7 +743,7 @@ The group is generated by two elements of order $2$ whose product has infinite o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Let $f = t_a s$ with $s \in O_2$.
 
 (a) Find all fixed points of $f$ when $s = \mathrm{Rot}(\theta)$ with $\theta$ not a multiple of $2\pi$, and describe $f$.
@@ -742,7 +762,7 @@ The group is generated by two elements of order $2$ whose product has infinite o
 
 $$f(x) - x = \lambda u_\varphi + (\mu - 2\beta) v_\varphi .$$
 
-If $\lambda \ne 0$ there is no fixed point: $f$ is a glide reflection ([[grp.linear.eg-glide-reflection]]). If $\lambda = 0$ the fixed points are the points with $\beta = \mu/2$, the line through $\tfrac{\mu}{2} v_\varphi$ in the direction $u_\varphi$; and $f = t_c\, \mathrm{Ref}(\varphi)\, t_{-c}$ with $c = \tfrac{\mu}{2} v_\varphi$, since $c - \mathrm{Ref}(\varphi)c = 2c = \mu v_\varphi = a$. So $f$ is the reflection in that line, which is parallel to the mirror of $s$ at half the distance that $a$ moves across it.
+If $\lambda \ne 0$ there is no fixed point, since the $u_\varphi$-component of $f(x) - x$ is $\lambda$; by [[grp.linear.eg-glide-reflection]], $f$ is the glide reflection with axis the line through $\tfrac{\mu}{2} v_\varphi$ in the direction $u_\varphi$ and slide $\lambda u_\varphi$. If $\lambda = 0$ the fixed points are the points with $\beta = \mu/2$, the line through $\tfrac{\mu}{2} v_\varphi$ in the direction $u_\varphi$; and $f = t_c\, \mathrm{Ref}(\varphi)\, t_{-c}$ with $c = \tfrac{\mu}{2} v_\varphi$, since $c - \mathrm{Ref}(\varphi)c = 2c = \mu v_\varphi = a$. So $f$ is the reflection in that line, which is parallel to the mirror of $s$ at half the distance that $a$ moves across it.
 
 (d) *Conjecture.* $f$ is conjugate in $E_2$ to an element of $O_2$ exactly when $f$ has a fixed point.
 
@@ -756,7 +776,7 @@ By (a)–(c), the elements conjugate into $O_2$ are the identity, the rotations 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Prove that every isometry of the plane is a composite of at most three reflections in lines, and deduce that $E_2$ is generated by its reflections. Is three ever needed?
 
 <details>
@@ -764,13 +784,13 @@ By (a)–(c), the elements conjugate into $O_2$ are the identity, the rotations 
 
 Let $f \in E_2$ and $p = f(0)$.
 
-*Step 1: bring $0$ back.* If $p \ne 0$, let $m$ be the line of points equidistant from $0$ and $p$, which is the line $x \cdot p = |p|^2/2$ by Step 2 of [[grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points]]; it is perpendicular to $p$ and passes through $p/2$. Let $\rho$ be the reflection in $m$. In coordinates, $\rho(x) = x - 2\,\dfrac{x \cdot p - |p|^2/2}{|p|^2}\, p$, which is $t_{p/2}\, \mathrm{Ref}(\varphi)\, t_{-p/2}$ for the angle $\varphi$ of a direction of $m$, as in [[grp.linear.eg-reflection-in-a-line-off-the-origin]]. Then $\rho(p) = p - p = 0$, so $\rho f$ fixes $0$ and lies in $O_2$. If $p = 0$, let $\rho$ be the identity.
+*Step 1: bring $0$ back.* If $p \ne 0$, let $m$ be the line of points equidistant from $0$ and $p$, which is the line $x \cdot p = |p|^2/2$ by Step 2 of [[grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points]]; it is perpendicular to $p$ and passes through $p/2$. Let $\rho$ be the reflection in $m$. In coordinates, $\rho(x) = x - 2\,\dfrac{x \cdot p - |p|^2/2}{|p|^2}\, p$, which is $t_{p/2}\, \mathrm{Ref}(\psi)\, t_{-p/2}$ for the angle $\psi$ of a direction of $m$, as in [[grp.linear.eg-reflection-in-a-line-off-the-origin]]. Then $\rho(p) = p - p = 0$, so $\rho f$ fixes $0$ and lies in $O_2$. If $p = 0$, let $\rho$ be the identity.
 
 *Step 2: what fixes $0$.* By [[grp.linear.o2-rotations-and-reflections]], $\rho f$ is a reflection $\mathrm{Ref}(\varphi)$, or a rotation $\mathrm{Rot}(\theta)$, which equals $\mathrm{Ref}(\theta/2)\,\mathrm{Ref}(0)$ by (R2). So $\rho f$ is a composite of at most two reflections.
 
 *Step 3.* $\rho$ is its own inverse, so $f = \rho\,(\rho f)$ is a composite of at most $1 + 2 = 3$ reflections. Since every element of $E_2$ is such a composite, the reflections generate $E_2$. $\blacksquare$
 
-*Three is needed for a glide reflection.* The linear part of a reflection is a reflection, of determinant $-1$, and the linear part of a composite is the composite of the linear parts ([[grp.linear.translations-normal-in-euclidean-group]]). So a composite of $k$ reflections has linear part of determinant $(-1)^k$. A glide reflection has linear part a reflection, so $k$ is odd. It has no fixed point, while a single reflection fixes its mirror; so $k \ne 1$, and $k = 3$.
+*Three is needed for a glide reflection.* The linear part of a reflection is a reflection, of determinant $-1$, and the linear part of a composite is the composite of the linear parts ([[grp.linear.translations-normal-in-euclidean-group]]). So a composite of $k$ reflections has linear part of determinant $(-1)^k$. A glide reflection has linear part a reflection, $\mathrm{Ref}(\varphi)$ in the form $t_{\lambda u_\varphi + 2\beta v_\varphi}\, \mathrm{Ref}(\varphi)$ of [[grp.linear.eg-glide-reflection]], so $k$ is odd. It has no fixed point, while a single reflection fixes its mirror; so $k \ne 1$, and $k = 3$.
 
 **Techniques.** [[tech.reduce-to-the-identity-by-generators]].
 
@@ -778,7 +798,7 @@ Let $f \in E_2$ and $p = f(0)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.16 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.plane-isometries.16 form=explore marking=judged level=4 check=attacked -->
 **Exercise 16.** (a) Show that every element of $E_2$ of finite order has a fixed point, and describe all such elements.
 (b) Show that every finite subgroup of $E_2$ fixes some point of the plane, and is therefore conjugate in $E_2$ to a subgroup of $O_2$.
 (c) Is the subgroup of $E_2$ generated by two elements of finite order always finite?
@@ -798,21 +818,21 @@ $$h(c) = \frac{1}{|G|}\sum_{g \in G} h(g(0)) = \frac{1}{|G|}\sum_{g' \in G} g'(0
 
 since $g \mapsto hg$ is a bijection of $G$ onto itself. So $c$ is fixed by every element of $G$. Then every element of $t_{-c}\, G\, t_c$ fixes $0$, so $t_{-c}\, G\, t_c \le O_2$, and $G$ is conjugate to a subgroup of $O_2$, isomorphic to it by $g \mapsto t_{-c}\, g\, t_c$.
 
-(a) An element $f$ of finite order $n$ generates a finite subgroup, of order $n$, so by (b) it fixes a point $c$ and $t_{-c}\, f\, t_c$ is an element $s$ of $O_2$ of the same order. If $s = \mathrm{Rot}(\theta)$, then $\mathrm{Rot}(n\theta) = I$, so $\theta = 2\pi k/n$ for an integer $k$; if $s$ is a reflection, $n \le 2$. So the elements of finite order are the identity, the rotations about a point through a rational multiple of $2\pi$, and the reflections in lines. Non-zero translations and glide reflections have infinite order, since their $n$-th powers are translations by $n$ times a non-zero vector.
+(a) An element $f$ of finite order $n$ generates a finite subgroup, of order $n$, so by (b) it fixes a point $c$ and $t_{-c}\, f\, t_c$ is an element $s$ of $O_2$ of the same order. If $s = \mathrm{Rot}(\theta)$, then $\mathrm{Rot}(n\theta) = I$, so $\theta = 2\pi k/n$ for an integer $k$; if $s$ is a reflection, $n \le 2$. So every element of finite order is the identity, a rotation about a point through a rational multiple of $2\pi$, or a reflection in a line. Conversely each of these has finite order: the rotation $t_c\, \mathrm{Rot}(2\pi k/n)\, t_{-c}$ has $n$-th power $t_c\, \mathrm{Rot}(2\pi k)\, t_{-c}$, the identity, and a reflection has order $2$. Every other element of $E_2$ has infinite order, by what was just shown. These are the rotations about a point through an angle that is not a rational multiple of $2\pi$ (for $\mathrm{Rot}(n\theta) = I$ with $n \ge 1$ would make $\theta = 2\pi k/n$) and, by Exercise 14, the elements with no fixed point: the non-zero translations and the glide reflections. For the last two this can also be seen directly. A non-zero translation $t_b$ has $t_b^n = t_{nb}$, which is not the identity for $n \ge 1$ since $nb \ne 0$. A glide reflection $g$ has square $t_{2w}$ with $w \ne 0$ ([[grp.linear.eg-glide-reflection]]); if $g^n$ were the identity then so would be $(g^2)^n = t_{2nw}$, which it is not. (Only the even powers of a glide reflection are translations; the odd ones have linear part a reflection.)
 
-(c) No. The half turns about $0$ and about $e_1$ both have order $2$, and their composite is $t_{2e_1}$ (Exercise 12(c)), which has infinite order. So the subgroup they generate is infinite, and by (b) its elements, taken together, fix no point.
+(c) No. The half turns about $0$ and about $e_1$ both have order $2$, and their composite is $t_{2e_1}$ (Exercise 12(c)), which has infinite order. So the subgroup they generate is infinite. Its elements, taken together, fix no point, because it contains $t_{2e_1}$, which fixes none. So here, unlike for finite subgroups, there is no common fixed point. This does not follow from (b), and being infinite does not by itself prevent a common fixed point: $SO_2$ is infinite and fixes $0$.
 
 *What else a reader might find.* By (b), a finite group of isometries of the plane is isomorphic to a finite subgroup of $O_2$; those are the cyclic groups of rotations and the dihedral groups, which is [[grp.linear.finite-subgroups-of-o2]]. The averaging works for any finite group of affine maps of $\mathbb{R}^n$, and for compact groups with an integral in place of the sum.
 
 **Techniques.** [[tech.average-over-the-group]], [[tech.interpret-the-fixed-points]], [[tech.transport-structure-along-an-isomorphism]].
 
-**Where else.** The finite subgroups of $SO_3$ fix the centre of a solid by the same average ([[grp.linear.finite-subgroups-of-so3]]); averaging over a finite group gives an invariant complement in [[grp.extensions.maschke]]; Exercise 14 is the converse direction, from a fixed point to a conjugate in $O_2$.
+**Where else.** The same average shows that a finite group of isometries of $\mathbb{R}^3$ fixes a point, so it is conjugate into $O_3$ and its rotations into $SO_3$, where [[grp.linear.finite-subgroups-of-so3]] lists them; averaging over a finite group gives an invariant complement in [[grp.extensions.maschke]]; Exercise 14(d) is the same equivalence, between having a fixed point and being conjugate into $O_2$, for a single element.
 
 </details>
 
 ## Techniques in this lesson
 
-**[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by exhibiting a homomorphism of which it is the kernel.** Used in Proof B of [[grp.linear.translations-normal-in-euclidean-group]] (the translations are the kernel of the linear part), in [[grp.linear.rotation-reflection-rules]] ($SO_2$ is the kernel of the determinant on $O_2$) and in Exercise 12(b) (the isometries with rotational linear part are the kernel of $\det \circ L$). Where else: the special linear group as the kernel of the determinant ([[grp.linear.special-linear-group]]); the alternating group as the kernel of the sign ([[grp.permutations.sign]]).
+**[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by exhibiting a homomorphism of which it is the kernel.** Used in Proof B of [[grp.linear.translations-normal-in-euclidean-group]] (the translations are the kernel of the linear part) and in Exercise 12(b) (the isometries with rotational linear part are the kernel of $\det \circ L$). Where else: the special linear group as the kernel of the determinant ([[grp.linear.special-linear-group]]); the alternating group as the kernel of the sign ([[grp.permutations.sign]]).
 
 **[[tech.identify-a-quotient-by-a-surjection]]: name $G/N$ by a surjective homomorphism with kernel $N$.** Used in both proofs of [[grp.linear.translations-normal-in-euclidean-group]], where $E_2/\mathrm{Trans}_2 \cong O_2$ comes from the linear-part map and no coset of $\mathrm{Trans}_2$ is written down. Where else: $GL_n(F)/SL_n(F) \cong F^\ast$ by the determinant ([[grp.linear.special-linear-group]]); [[grp.homs.first-isomorphism]].
 
@@ -826,7 +846,7 @@ since $g \mapsto hg$ is a bijection of $G$ onto itself. So $c$ is fixed by every
 
 **[[tech.let-the-group-act]]: turn the question into one about orbits and stabilisers.** Used in Exercise 5, where $E_2$ acting on the plane makes $O_2$ the stabiliser of $0$ and its conjugates the stabilisers of other points. Where else: [[grp.actions.orbit-stabiliser]]; the action of linear groups on lines ([[tech.act-on-lines]]).
 
-**[[tech.average-over-the-group]]: make a choice invariant by averaging it over a finite group.** Used in Exercise 16, where the average of the orbit of $0$ is a common fixed point. Where else: [[grp.extensions.maschke]]; [[grp.linear.finite-subgroups-of-so3]].
+**[[tech.average-over-the-group]]: make a choice invariant by averaging it over a finite group.** Used in Exercise 16, where the average of the orbit of $0$ is a common fixed point. Where else: [[grp.extensions.maschke]]; a finite group of isometries of $\mathbb{R}^3$ fixes the average of an orbit, which brings it into $O_3$ before [[grp.linear.finite-subgroups-of-so3]] applies to its rotations.
 
 **[[tech.reduce-to-the-identity-by-generators]]: multiply by generators until the element is simpler.** Used in Exercise 15, where one reflection brings $f(0)$ to $0$ and at most two more finish. Where else: [[grp.linear.transvections-generate]]; [[grp.permutations.generators-of-sn]].
 
@@ -836,25 +856,69 @@ Exercises 1, 2, 3, 4, 6, 7, 8, 9, 10 and 11 use none of these techniques. Each s
 
 ## Connections
 
-- **What the lesson uses.** Distances and dot products in the plane, the addition formulas, and a little linear algebra (bases of perpendicular unit vectors, determinants). From group theory: the definition of a group ([[grp.foundations.group]]) and a subgroup ([[grp.foundations.subgroup]]), normal subgroups and kernels ([[grp.cosets.normal-subgroup]], [[grp.homs.kernel-normal]]), the first isomorphism theorem ([[grp.homs.first-isomorphism]]) and internal semidirect products ([[grp.products.internal-semidirect-product]]). $O_2$ is a subgroup of the general linear group $GL_2(\mathbb{R})$ ([[grp.linear.general-linear-group]]): its elements are the real $2 \times 2$ matrices with perpendicular unit columns.
-- **The order of the argument.** Isometries are injective by definition but surjective only by [[grp.linear.euclidean-group-decomposition]], which is why $E_2$ is called a group only from there on; the three-point theorem is proved without inverting anything.
-- **What uses it.** The list of the four kinds of plane isometry ([[grp.zoo.euclidean-plane]]) starts from $f = t_a s$ and the fixed points found in Exercise 14. $E_2$ lies inside the affine group $AGL_2(\mathbb{R})$ ([[grp.linear.affine-group]]), with the same linear-part homomorphism. The orthogonal groups are defined by $A^{\mathsf{T}} A = I$ ([[grp.linear.orthogonal-group]]), as Proof B of [[grp.linear.o2-rotations-and-reflections]] suggests, and every element of $SO_3$ is a rotation about an axis ([[grp.linear.euler-rotation-theorem]]). The structure of $O_2$ as $SO_2$ extended by a reflection is [[grp.linear.structure-of-o2]], read off from (R2) and (R3) here. The finite subgroups of $O_2$ (cyclic and dihedral) are classified in [[grp.linear.finite-subgroups-of-o2]], and those of $SO_3$ in [[grp.linear.finite-subgroups-of-so3]]; Exercise 16 shows that the finite subgroups of $E_2$ are no more than those of $O_2$.
+- **What the lesson uses.** Distances and dot products in the plane, the addition formulas, and a little linear algebra (bases of perpendicular unit vectors, determinants). From group theory: the definition of a group ([[grp.foundations.group]]) and a subgroup ([[grp.foundations.subgroup]]), normal subgroups and kernels ([[grp.cosets.normal-subgroup]], [[grp.homs.kernel-normal]]), the first isomorphism theorem ([[grp.homs.first-isomorphism]]), internal semidirect products ([[grp.products.internal-semidirect-product]]) and, for one false statement, the criterion for an internal direct product ([[grp.products.internal-direct-product]]). $O_2$ is a subgroup of the general linear group $GL_2(\mathbb{R})$ ([[grp.linear.general-linear-group]]): its elements are the real $2 \times 2$ matrices with perpendicular unit columns.
+- **The order of the argument.** Isometries are injective straight from the definition (one line in [[grp.linear.plane-isometry]]) but surjective only by [[grp.linear.euclidean-group-decomposition]], which is why $E_2$ is called a group only from there on; the three-point theorem is proved without inverting anything.
+- **What uses it.** The list of the four kinds of plane isometry ([[grp.zoo.euclidean-plane]]) starts from $f = t_a s$ and the fixed points found in Exercise 14; this lesson does not assume that list, and [[grp.linear.eg-glide-reflection]] works out the one kind in it that has no fixed point and a reflection as linear part. $E_2$ lies inside the affine group $AGL_2(\mathbb{R})$ ([[grp.linear.affine-group]]), with the same linear-part homomorphism. The orthogonal groups are defined by $A^{\mathsf{T}} A = I$ ([[grp.linear.orthogonal-group]]), as Proof B of [[grp.linear.o2-rotations-and-reflections]] suggests, and every element of $SO_3$ is a rotation about an axis ([[grp.linear.euler-rotation-theorem]]). The structure of $O_2$ as $SO_2$ extended by a reflection is [[grp.linear.structure-of-o2]], read off from (R2) and (R3) here. The finite subgroups of $O_2$ (cyclic and dihedral) are classified in [[grp.linear.finite-subgroups-of-o2]], and those of $SO_3$ in [[grp.linear.finite-subgroups-of-so3]]; Exercise 16 shows that the finite subgroups of $E_2$ are no more than those of $O_2$.
 - **What it specialises and illuminates.** The dihedral groups appear as the symmetries of regular polygons inside $O_2$ ([[grp.zoo.dn]], [[grp.zoo.d4]]), and the rule (R3) is the dihedral relation for every angle at once. $SO_2$ is the circle group ([[grp.zoo.circle]], [[grp.linear.so2-is-the-circle]]), by Proof B of the rules. The one-dimensional case, Exercise 13, gives the infinite dihedral group ([[grp.zoo.infinite-dihedral]]).
 - **What it is easily confused with.** $E_2$ is a semidirect product, not a direct one: $\mathrm{Trans}_2$ is normal and $O_2$ is not ([[grp.linear.false-euclidean-group-is-a-direct-product]], Exercise 5). Isometries are not all linear; only those fixing $0$ are ([[grp.linear.false-every-isometry-is-linear]]). Two points do not determine an isometry, and preserving lengths from $0$ is weaker than preserving distances; each is a false statement above with a witness.
 - **Outside group theory.** No connection was looked for beyond the remark that the same decomposition, linear part and translation part, holds for the isometries of $\mathbb{R}^n$.
 
 ## Check record
 
-**Attack.** No attack has yet been made. No second agent has re-derived the proofs or solutions of this lesson, so no unit is marked `attacked`; the front matter records an attack with no objections only because the format asks for the field.
+**Attack.** The lesson was attacked twice, on 5 December 2026, each time by an agent given only this file. Round 1 read the whole lesson: it re-derived every proof and every solution, recomputed every concrete claim with sympy, and read the front matter, the Techniques and Connections sections and this record. It raised 25 objections: 3 errors, 2 gaps, 7 unclear, 13 nits. It found every statement and every stated answer correct and the angle conventions kept throughout; the errors were in one solution's last sentence and in the front matter. Round 2 examined the 16 units changed after round 1, the front matter and this record's account of round 1, again re-deriving by hand and with sympy. It raised 9 objections: 1 error, 0 gaps, 2 unclear, 6 nits; the error was one sentence introduced by the round 1 fixes. Over both rounds: 34 objections, 4 errors, 2 gaps, 9 unclear, 19 nits. All 34 were accepted and fixed. None is open and no unit is disputed.
+
+**Round 1: the objections, and what was done about each.**
+
+1. [[x.grp.linear.plane-isometries.16]], part (a), error. It said the $n$-th powers of a glide reflection are translations; the odd powers have linear part a reflection. The solution now argues from the square: $g^2 = t_{2w}$ with $w \ne 0$, and if $g^n$ were the identity so would be $t_{2nw}$. The script asserts that the cube of a symbolic glide reflection has linear part $\mathrm{Ref}(\varphi)$.
+2. Front matter, `checks.attack`, error. It gave a date and zero objections for an attack that had not happened, while this record said none had been made. The field now records this attack: date, 25 objections, none open, and a note saying there was one round, which read the whole lesson.
+3. Front matter, `assumes`, error. The entry for [[grp.zoo.euclidean-plane]] said only that the lesson points to it, while a connection says that unit uses [[grp.linear.euclidean-group-decomposition]], proved here: a cycle. The entry is dropped from `assumes`, and replaced by a connection from [[grp.linear.eg-glide-reflection]] to [[grp.zoo.euclidean-plane]] with `rel: illuminates`, whose reason can be checked against the example (no fixed point, a reflection as linear part, the axis carried to itself, a non-zero translation as square). The `uses` connection from [[grp.zoo.euclidean-plane]] is kept, and the Connections section now says that this lesson does not assume the list.
+4. [[x.grp.linear.plane-isometries.16]], part (c), gap. "By (b) its elements fix no point" had the wrong warrant: (b) says nothing about infinite subgroups. Now: no common fixed point because the subgroup contains $t_{2e_1}$, which fixes none; and a sentence says this does not follow from (b), since $SO_2$ is infinite and fixes $0$.
+5. [[grp.linear.eg-glide-reflection]], used in Exercises 10, 14, 15, gap. The example defined a glide reflection only with its axis through $0$, while those exercises called maps with other axes glide reflections. The example now defines a glide reflection in general, as the reflection in any line followed by a non-zero translation along that line, shows that it is $t_{\lambda u_\varphi + 2\beta v_\varphi}\, \mathrm{Ref}(\varphi)$ and conversely that every $t_{\lambda u_\varphi + \mu v_\varphi}\, \mathrm{Ref}(\varphi)$ with $\lambda \ne 0$ is the glide reflection along the line through $\tfrac{\mu}{2} v_\varphi$, and proves that the two factors commute, that there is no fixed point, that the axis slides along itself and that the square is $t_{2w}$. Exercise 10 now finds $\lambda = \sqrt{2}$, $\mu = -\sqrt{2}$ and reads off the axis $x_1 + x_2 = 1$ from the example; Exercises 14(c) and 15 cite the general form. The script asserts all of it symbolically and for Exercise 10.
+6. [[x.grp.linear.plane-isometries.11]], unclear. Part (b) is a proof, so the mark `rule` was wrong, and (b) did not say which reflection comes first, while its last sentence holds for one order only. The exercise is now `marking=judged`; (a) asks the reader to say which reflection is first and the answer states the rule for (a); (b) says "the reflection in $m$ followed by the reflection in $\ell$"; the solution notes that the other order in (a) gives $t_{(-1, 0)}$, which the script asserts.
+7. [[x.grp.linear.plane-isometries.02]], unclear. It asked for reasons, which a rule cannot mark, and the expression has equivalent forms. The exercise now asks only for the expression, with neither $s$ nor a dot product in it; the answer says that forms equal term by term, such as $d(x, y)^2$ for $|x - y|^2$, are accepted; the reasons stay in the solution.
+8. [[grp.linear.rotation-reflection-rules.proof-work-in-the-complex-numbers]] and this record, unclear. The proof was marked `script` while this record said the proofs are not checked. The script now asserts every computation of that proof (the two complex forms, $\overline{e^{it}} = e^{-it}$ and the three exponent computations), and the paragraph below says so; the mark `script` is kept.
+9. [[x.grp.linear.plane-isometries.05]], "Where else", unclear. "Fixes every point it can reach" was not meaningful. Now: since point stabilisers of a transitive action are conjugate, one is normal only if it equals all the others, that is only if it fixes every point and lies in the kernel of the action.
+10. [[x.grp.linear.plane-isometries.16]], "Where else", and the entry for [[tech.average-over-the-group]] in "Techniques in this lesson", unclear. Subgroups of $SO_3$ fix $0$ by definition, so no average is needed there. Both places now say what the average does in space: a finite group of isometries of $\mathbb{R}^3$ fixes the average of an orbit, so it is conjugate into $O_3$ before [[grp.linear.finite-subgroups-of-so3]] applies to its rotations.
+11. The comparison of the two proofs of [[grp.linear.translations-normal-in-euclidean-group]] (in the unit [[grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part]]), unclear. It said only Proof B generalises; Proof A does too, since $A\, t_a\, A^{-1} = t_{Aa}$ for every invertible $A$. Now both are said to generalise, each with its reason, and what Proof B gains is named: economy, with no conjugate written.
+12. [[x.grp.linear.plane-isometries.08]], "In $D_4$", unclear. The sentence on $\varphi \mapsto 2p - \varphi$ "modulo $\pi/2$" was hard to parse. Written out: the conjugates are $\mathrm{Ref}(\varphi + k\pi/2)$ and $\mathrm{Ref}(j\pi/2 - \varphi)$, the new angle is $\pm\varphi$ plus a multiple of $\pi/2$, and $-0 = 0$, $-\pi/4 \equiv \pi/4$ modulo $\pi/2$; and $\mathrm{Rot}(\pi/2)$ joins the two members of each class. The script now computes the two classes in $D_4$ and the two conjugation formulas at every angle.
+13. "Techniques in this lesson", [[tech.show-normal-as-a-kernel]], nit. [[grp.linear.rotation-reflection-rules]] notes the kernel of the determinant but never uses it to prove normality. That use is dropped from the list.
+14. [[x.grp.linear.plane-isometries.03]], "Where else", nit. Exercise 15 does not make the move; Exercises 9 and 10 do. Now "Exercises 8, 9 and 10".
+15. [[x.grp.linear.plane-isometries.04]], "Where else", nit. The pointer to [[grp.linear.false-euclidean-group-is-a-direct-product]] concerned $E_2$, not order inside $O_2$. It now points to the last clause of [[grp.linear.rotation-reflection-rules]], that $O_2$ is not abelian.
+16. [[x.grp.linear.plane-isometries.09]], nit. The citation of [[grp.cosets.centre]] warranted nothing where it stood. Moved to the sentence that names the centre.
+17. Connections, "The order of the argument", nit. Isometries are injective by a one-line argument, not by definition. Now "straight from the definition (one line in [[grp.linear.plane-isometry]])".
+18. Front matter, the connection from [[grp.linear.structure-of-o2]], nit. It wrote $O(2)$ and $SO(2)$. Now $O_2$ and $SO_2$, as in the lesson.
+19. [[grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points]], nit. The letter $w$ was a direction in Step 1 and a point in Step 2. The direction in Step 1 is now $u$.
+20. [[grp.linear.rotation-reflection-rules.proof-multiply-the-matrices]], *Uses*, nit. The proof checks the group axioms but did not list [[grp.foundations.group]]. Added.
+21. [[x.grp.linear.plane-isometries.02]], "Where else", nit. Polarisation is why preserving length is the same as preserving the dot product, not why $O_n$ is defined by $A^{\mathsf{T}} A = I$. Reworded so.
+22. [[grp.linear.pair-quarter-turn-and-mirror-off-the-origin]], the answer, nit. It did not say how the centre is recorded in the translation. Added: $c$ is the one solution of $c - \mathrm{Rot}(\pi/2)c = (1, 0)$, the translation of $g$ is twice the step from $0$ to the mirror, and pointers to the two examples that do this in general. The script asserts both.
+23. [[x.grp.linear.plane-isometries.16]], "Where else", nit. Exercise 14(d) proves both directions, so "the converse direction" was wrong. Now "Exercise 14(d) is the same equivalence for a single element".
+24. [[grp.linear.false-euclidean-group-is-a-direct-product]], nit. [[grp.products.internal-direct-product]] is used as a fact in "Where the argument fails" but was not in `assumes`. Added to `assumes`, with its reason, and named in Connections. [[grp.zoo.circle]] and [[grp.cosets.index-two-normal]] are only pointers (no step rests on them), so they are not assumed.
+25. [[x.grp.linear.plane-isometries.16]], part (a), nit. The list of elements of finite order lacked the converse. Added: a rotation through $2\pi k/n$ about $c$ has $n$-th power the identity, and a reflection has order $2$. The script asserts one instance.
+
+**Changed after the attack.** The text of sixteen units changed: [[grp.linear.pair-quarter-turn-and-mirror-off-the-origin]], [[grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points]], [[grp.linear.rotation-reflection-rules.proof-multiply-the-matrices]], [[grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part]] (the comparison paragraph), [[grp.linear.eg-glide-reflection]], and Exercises 2, 3, 4, 5, 8, 9, 10, 11, 14, 15 and 16; so did the front matter and the sections "Techniques in this lesson", "Connections" and this record. Round 2 examined these.
+
+**Round 2: the objections, and what was done about each.** The attacker confirmed that every round 1 fix listed above is in the text and does what it says, and found no fault in the pair, the three-point proof, the matrix proof of the rules, the glide reflection example or Exercises 4, 5, 9 and 14.
+
+1. [[x.grp.linear.plane-isometries.16]], part (a), error. After the list of elements of finite order, "by Exercise 14 the other elements of $E_2$ are the non-zero translations and the glide reflections" left out the rotations through angles that are not rational multiples of $2\pi$, such as $\mathrm{Rot}(1)$, which are neither. The sentence was introduced by round 1 fixes 1 and 25; the argument did not rest on it. Now: every other element has infinite order by what was just shown, and these are the rotations through angles that are not rational multiples of $2\pi$ and, by Exercise 14, the elements with no fixed point (non-zero translations and glide reflections), for which the direct argument is kept.
+2. [[grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part]], the comparison paragraph, unclear. "Proof A tells more" was wrong: Proof B also derives $s\, t_a\, s^{-1} = t_{s(a)}$, in "Part 1 again". The sentence is replaced: both prove all four parts; Proof A reaches the formula of part 1 first and directly, Proof B last, as a by-product.
+3. [[x.grp.linear.plane-isometries.02]], unclear. The only stated constraint, neither $s$ nor a dot product, admits fillings such as $x_1 y_1 + x_2 y_2$ that the term-by-term rule rejects. The question now says that the expression must be obtained from the one before it by rewriting each of its three terms without $s$, using only that $s$ is an isometry fixing $0$, and the answer says that a filling equal only in value does not answer the question as posed.
+4. [[x.grp.linear.plane-isometries.03]], nit. The rule did not say whether congruent angles or the matrix are accepted. The answer now says that any angle congruent modulo $\pi$ for $\mathrm{Ref}$ and modulo $2\pi$ for $\mathrm{Rot}$, and the matrix, are accepted; [[x.grp.linear.plane-isometries.08]] says the same for $\mathrm{Rot}(-\theta)$ and the reflections.
+5. [[x.grp.linear.plane-isometries.10]], "Where else", nit. The composite of a reflection and a rotation about a point off the mirror is a glide reflection only if the rotation is not the identity: with the mirror the $x_1$-axis and the centre $(c_1, c_2)$, the component of the translation part along the mirror direction of the composite is $2 c_2 \sin(\theta/2)$ in either order. Now "in either order, ... a rotation other than the identity about a point off the mirror"; the script asserts the two linear parts and that component.
+6. [[x.grp.linear.plane-isometries.11]], part (b), nit. "Let the lines have directions at angles $p$ and $q$" did not say which line has which, while the next sentence needs $\ell$ at angle $p$. Now "Let $\ell$ and $m$ have directions at angles $p$ and $q$".
+7. [[x.grp.linear.plane-isometries.15]], nit. The letter $\varphi$ named the direction of $m$ in Step 1 and a different angle in Step 2. Step 1 now uses $\psi$.
+8. [[x.grp.linear.plane-isometries.16]], part (c), nit. "This is the converse of (b) in this case" was muddled: the converse of (b) would say that a subgroup with a common fixed point is finite. Now: here, unlike for finite subgroups, there is no common fixed point; this does not follow from (b), and being infinite does not by itself prevent one, since $SO_2$ is infinite and fixes $0$.
+9. Front matter, the `assumes` entry for [[grp.foundations.subgroup]], and the *Uses* of [[grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part]], nit. The reason said that $O_2$ is shown to be a subgroup of $E_2$ by the subgroup test, but the decomposition proof uses the test only for $\mathrm{Trans}_2$; and Proof B gets part 3 "as in Proof A" without listing [[grp.products.internal-semidirect-product]]. The reason now says which subgroup is shown by which argument, and the unit is added to Proof B's *Uses*.
+
+**Changed in round 2.** The text of eight units changed: [[grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part]] and Exercises 2, 3, 8, 10, 11, 15 and 16; so did the front matter and this record. These changes were not examined a third time.
 
 **Script.** `checks/plane_isometries.py` stores an isometry $x \mapsto Ax + a$ as the pair $(A, a)$, with $(A, a)(B, b) = (AB, Ab + a)$, and works exactly with sympy: symbolic angles $\theta, \varphi, p, q, t$, symbolic vectors, and exact values at multiples of $\pi/12$. It asserts:
 
-- the pair: the images of $0, e_1, e_2$ under both maps, the fixed point $(1/2, 1/2)$ as the only solution of $f(x) = x$, and $g = t_{(2,0)}\, \mathrm{Ref}(\pi/2)$ on a symbolic point;
+- the pair: the images of $0, e_1, e_2$ under both maps, the fixed point $(1/2, 1/2)$ as the only solution of $f(x) = x$ and of $(I - \mathrm{Rot}(\pi/2))c = (1, 0)$, and $g = t_{(2,0)}\, \mathrm{Ref}(\pi/2)$ on a symbolic point;
 - the identity $d(x, y)^2 = |x|^2 + |y|^2 - 2\, x \cdot y$ on symbolic vectors and $d(a, b)^2 = 2 - 2\, a \cdot b$ for symbolic unit vectors; the formulas recovering a point from its distances to $0, e_1, e_2$; the equation of the perpendicular bisector; that no one of $1, 1, \sqrt{2}$ is the sum of the other two;
 - that $\mathrm{Rot}(\theta)$ and $\mathrm{Ref}(\varphi)$ have orthonormal columns, their determinants, $\mathrm{Ref}(\varphi) = \mathrm{Rot}(2\varphi)\mathrm{Ref}(0)$, the periods, and polarisation;
-- the rules (R1)–(R3) symbolically, the failure of commutativity, and the complex forms $e^{i\theta} z$ and $e^{2i\varphi}\bar z$;
+- the rules (R1)–(R3) symbolically, the failure of commutativity, and, for Proof B of the rules, the complex forms $e^{i\theta} z$ and $e^{2i\varphi}\bar z$, $\overline{e^{it}} = e^{-it}$ and the three exponent computations;
 - the decomposition $t_{-a} f$ on a symbolic affine map, the inverse $s^{-1} t_{-a}$, and $s\, t_a\, s^{-1} = t_{s(a)}$ on a symbolic vector $a$ for a symbolic rotation and a symbolic reflection, also after conjugating by $t_b s$; that the linear part of a product is the product of the linear parts;
-- every example (the rotation about $c$ on symbolic $c$ and $\theta$; the reflection in $x_1 = 1$ and the general formula $c - \mathrm{Ref}(\varphi)c = 2(c \cdot v_\varphi) v_\varphi$; the eight symmetries of the square, found again by a search over all $3^4$ integer matrices with entries $-1, 0, 1$, with the relations of $D_4$; the glide reflection symbolically); and the witnesses of all five false statements;
-- the answers to Exercises 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14 and 15, symbolically where the exercise is general (for Exercise 2, polarisation and the invariance of its three terms under a symbolic rotation and reflection).
+- every example (the rotation about $c$ on symbolic $c$ and $\theta$; the reflection in $x_1 = 1$ and the general formula $c - \mathrm{Ref}(\varphi)c = 2(c \cdot v_\varphi) v_\varphi$; the eight symmetries of the square, found again by a search over all $3^4$ integer matrices with entries $-1, 0, 1$, with the relations of $D_4$; the glide reflection symbolically, for an axis through any point: its form $t_{\lambda u_\varphi + 2\beta v_\varphi}\, \mathrm{Ref}(\varphi)$ and the converse, the commuting factors, $g(x) - x$, the slide along the axis and $g^2 = t_{2w}$); and the witnesses of all five false statements;
+- the answers to Exercises 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14 and 15, symbolically where the exercise is general (for Exercise 2, polarisation and the invariance of its three terms under a symbolic rotation and reflection; for Exercise 8, the two classes of reflections in $D_4$; for Exercise 10, $\lambda$, $\mu$ and the axis, and for its "Where else" the composite, in both orders, of the reflection in the $x_1$-axis and the rotation through a symbolic angle about a symbolic point, which is general up to moving the mirror; for Exercise 11, both orders of composition).
 
-It asserts instances only, which do not earn the mark `script` on their own: for the remark on regular $n$-gons in [[grp.linear.eg-symmetries-of-the-square-in-o2]], the cases $n = 3, 5, 6$ (the general case follows from (R1) and the form $\mathrm{Ref}(\varphi)\mathrm{Rot}(\theta) = \mathrm{Ref}(\varphi - \theta/2)$, both asserted symbolically); for Exercise 13, the products $r^2$, $s^2$, $sr$, $rs$, the case analysis $(x + 1)^2 = (x - 1)^2 \Rightarrow x = 0$, and the powers of $x \mapsto x + 1$ up to the $49$-th; for Exercise 16, the averaging rule for a symbolic affine map and three symbolic points, one element of order $3$ whose orbit of $0$ has a fixed centroid, the first $29$ powers of a glide reflection, and the composite of the two half turns. So Exercises 13 and 16 are marked `none`. Exercise 7 contains no computation and is marked `none`. The proofs are not checked by the script.
+It asserts instances only, which do not earn the mark `script` on their own: for the remark on regular $n$-gons in [[grp.linear.eg-symmetries-of-the-square-in-o2]], the cases $n = 3, 5, 6$ (the general case follows from (R1) and the form $\mathrm{Ref}(\varphi)\mathrm{Rot}(\theta) = \mathrm{Ref}(\varphi - \theta/2)$, both asserted symbolically); for Exercise 13, the products $r^2$, $s^2$, $sr$, $rs$, the case analysis $(x + 1)^2 = (x - 1)^2 \Rightarrow x = 0$, and the powers of $x \mapsto x + 1$ up to the $49$-th; for Exercise 16, the averaging rule for a symbolic affine map and three symbolic points, one element of order $3$ whose orbit of $0$ has a fixed centroid, the first $29$ powers of a glide reflection, the cube of a symbolic glide reflection, the fifth power of one rotation through $4\pi/5$ about a symbolic point, and the composite of the two half turns. So Exercises 13 and 16 are marked `attacked` without `script`. Exercise 7 contains no computation and is marked `attacked` only. Of the proofs, only Proof B of the rules is checked by the script, computation by computation, and it alone carries `script`; the others are marked `attacked`.

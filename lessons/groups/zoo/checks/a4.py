@@ -235,6 +235,11 @@ assert centre == [E]
 assert frozenset(g for g in S4 if mul(g, x) == mul(x, g)) == frozenset({E, x, power(x, 2)})
 assert len([p for p in S4 if cycle_type(p) == (3, 1)]) == 8
 assert frozenset(g for g in A4 if mul(g, a) == mul(a, g)) == V
+# proof B: |C_A4(x)| = 12 / |class of x| = 3, and it contains <x> = P_4, so it is P_4;
+# |C_A4(a)| = 12 / 3 = 4
+assert len(A4) // len(K1) == 3 and frozenset({E, x, power(x, 2)}) == P[4]
+assert frozenset(g for g in A4 if mul(g, x) == mul(x, g)) == P[4]
+assert len(A4) // len(V - {E}) == 4
 # conjugation by x permutes a -> c -> b -> a
 assert conj(x, a) == c and conj(x, c) == b and conj(x, b) == a
 # proof B: conjugates of x by V
@@ -545,6 +550,11 @@ Yc = iso_mul(Xr, iso_mul(Yh, Xinv))           # X Y X^-1: half turn about X(1, 0
 Tr = iso_mul(Yh, Yc)                            # product of two half turns: a translation
 assert all(Tr[0][i][j] == Id[0][i][j] for i in range(2) for j in range(2))
 assert not (Tr[1][0] == Q3(0) and Tr[1][1] == Q3(0))
+# Y and X Y X^-1 are involutions; their product, a non-zero translation, does not square to id,
+# so they do not commute
+assert iso_eq(iso_mul(Yc, Yc), Id) and not iso_eq(Yc, Id) and not iso_eq(Yh, Id)
+assert not iso_eq(iso_mul(Tr, Tr), Id)
+assert not iso_eq(iso_mul(Yh, Yc), iso_mul(Yc, Yh))
 XY = iso_mul(Xr, Yh)
 XY3 = iso_mul(XY, iso_mul(XY, XY))
 assert not iso_eq(XY3, Id)

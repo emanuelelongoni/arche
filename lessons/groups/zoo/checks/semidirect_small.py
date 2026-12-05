@@ -13,10 +13,15 @@ Conventions.
 * Permutations: sympy's p * q applies p first and q second, the opposite of the lesson's
   convention, so `after(g, h)` (the lesson's product g h: h first, then g) is h * g in sympy.
 * Statements about every prime p are asserted only for the primes listed beside them. That is a
-  check of instances, and the lesson does not mark those units `script`.
+  check of instances. Theorems about every prime are not marked `script` in the lesson; where a
+  unit marked `script` also makes a general claim (the false statement on semidirect products
+  with the same factors, the example of H_p against C_p^3, the false statement on exponent p),
+  the mark covers only its concrete claims and the general claim is tested at the instances
+  named beside it, as the lesson's Check record says.
 * Exercise numbers below are those of the lesson file.
 """
 from itertools import product
+from math import gcd
 
 from sympy.combinatorics import Permutation, PermutationGroup
 
@@ -261,6 +266,14 @@ for p in (2, 3, 5, 7):
     Np = frozenset((0, b, c) for b in range(p) for c in range(p))
     assert Hp.is_normal(Np)
     assert all(m(x, y) == (0, (x[1] + y[1]) % p, (x[2] + y[2]) % p) for x in Np for y in Np)
+    # round 2: <U(1, 0, 0)> = {U(a, 0, 0)} with U(1, 0, 0)^a = U(a, 0, 0); it meets N only in I;
+    # U(a, b, c) = U(0, b, c) U(a, 0, 0), so N <U(1, 0, 0)> = H_p; and the conjugation is the shear
+    Xp = Hp.generated([(1, 0, 0)])
+    assert all(Hp.power((1, 0, 0), a) == (a, 0, 0) for a in range(p))
+    assert Xp == frozenset((a, 0, 0) for a in range(p)) and Xp & Np == {(0, 0, 0)}
+    assert all(m((0, b, c), (a, 0, 0)) == (a, b, c) for a, b, c in product(range(p), repeat=3))
+    assert {m(n, x) for n in Np for x in Xp} == Hp.set
+    assert all(Hp.conj((1, 0, 0), (0, b, c)) == (0, b, (c + b) % p) for b, c in product(range(p), repeat=2))
 print("instances only (p = 2, 3, 5, 7): grp.zoo.heisenberg-p")
 
 # --- grp.zoo.affine-group-of-fp (instances: every prime p <= 13 and every d dividing p - 1) ---
@@ -502,6 +515,13 @@ E27 = Group(list(product(range(3), repeat=3)), lambda x, y: tuple((u + v) % 3 fo
 assert order_profile(E27) == order_profile(H3) == [(1, 1), (3, 26)]
 assert E27.is_abelian() and not H3.is_abelian()
 assert len(E27.classes()) == 27 and len(H3.classes()) == 11
+# round 2: "for every odd prime p the same pair is a witness", tested at p = 3, 5, 7
+for p in (3, 5, 7):
+    Hp = heisenberg(p)
+    Ep = Group(list(product(range(p), repeat=3)), lambda x, y, p=p: tuple((u + v) % p for u, v in zip(x, y)))
+    assert order_profile(Hp) == order_profile(Ep) == [(1, 1), (p, p ** 3 - 1)]
+    assert Ep.is_abelian() and not Hp.is_abelian()
+    assert len(Ep.classes()) == p ** 3 and len(Hp.classes()) == p ** 2 + p - 1
 done("grp.zoo.eg-heisenberg-and-elementary-abelian")
 
 # --- grp.zoo.false-odd-order-groups-are-abelian ------------------------------------------------
@@ -515,6 +535,11 @@ assert H3.mul((1, 0, 0), (0, 1, 0)) == (1, 1, 1) and H3.mul((0, 1, 0), (1, 0, 0)
 H2 = heisenberg(2)
 assert not all(H2.power(x, 2) == (0, 0, 0) for x in H2.els)
 assert H2.power((1, 1, 0), 2) == (0, 0, 1)
+# round 2: "the same holds for H_p for every odd prime p", tested at p = 3, 5, 7
+for p in (3, 5, 7):
+    Hp = heisenberg(p)
+    assert all(Hp.order(x) == p for x in Hp.els if x != (0, 0, 0))
+    assert Hp.mul((1, 0, 0), (0, 1, 0)) == (1, 1, 1) != (1, 1, 0) == Hp.mul((0, 1, 0), (1, 0, 0))
 done("grp.zoo.false-exponent-p-means-abelian")
 
 # --- grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic ---------------
@@ -548,6 +573,50 @@ for k in (4, 11, 14):
                 lambda x, y, k=k: ((x[0] + pow(k, x[1], 15) * y[0]) % 15, (x[1] + y[1]) % 2))
     c15_profiles.add(tuple(order_profile(G30)))
 assert len(c15_profiles) == 3
+
+
+# round 2: the two general claims of the unit, tested at instances.
+def cyclic_semidirect(n, m, k):
+    """C_n x| C_m, the generator of C_m acting on Z/n as multiplication by the unit k (k^m = 1 mod n)."""
+    return Group([(i, j) for i in range(n) for j in range(m)],
+                 lambda x, y: ((x[0] + pow(k, x[1], n) * y[0]) % n, (x[1] + y[1]) % m))
+
+
+def relabel_isomorphism(n, m, k, k2):
+    """An isomorphism C_n x|_k2 C_m -> C_n x|_k C_m of the form (i, j) -> (i, r j), r a unit mod m with k^r = k2."""
+    r = next(r for r in range(1, m + 1) if gcd(r, m) == 1 and pow(k, r, n) == k2 % n)
+    return {(i, j): (i, (r * j) % m) for i in range(n) for j in range(m)}
+
+
+# (i) N cyclic of prime order q, H = C_p: all non-trivial actions give isomorphic products,
+#     for every pair of primes p, q with p dividing q - 1 and pq <= 60
+for q in (3, 5, 7, 11, 13, 17, 19, 23, 29):
+    for p in (2, 3, 5, 7):
+        if (q - 1) % p or p * q > 60:
+            continue
+        acts = [k for k in range(2, q) if pow(k, p, q) == 1]
+        assert len(acts) == p - 1
+        G0 = cyclic_semidirect(q, p, acts[0])
+        for k2 in acts:
+            assert isomorphic_by_map(cyclic_semidirect(q, p, k2), G0, relabel_isomorphism(q, p, acts[0], k2))
+# (ii) H finite cyclic: two actions with the same image in Aut(C_n) (which is abelian, so conjugate
+#      images are equal images) give isomorphic products; every C_n x| C_m with n <= 20, m <= 8, nm <= 120
+#      (39 pairs of distinct actions with the same image)
+pairs = 0
+for n in range(2, 21):
+    for m in range(2, 9):
+        if n * m > 120:
+            continue
+        acts = [k for k in range(1, n + 1) if gcd(k, n) == 1 and pow(k, m, n) == 1 % n]
+        image = {k: frozenset(pow(k, j, n) for j in range(m)) for k in acts}
+        for k in acts:
+            for k2 in acts:
+                if k < k2 and image[k] == image[k2]:
+                    assert isomorphic_by_map(cyclic_semidirect(n, m, k2), cyclic_semidirect(n, m, k),
+                                             relabel_isomorphism(n, m, k, k2))
+                    pairs += 1
+assert pairs == 39
+# (the general claims above are tested at instances only: pq <= 60; n <= 20, m <= 8, nm <= 120)
 done("grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic")
 
 # --- grp.zoo.false-faithful-action-gives-trivial-centre ----------------------------------------

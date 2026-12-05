@@ -26,7 +26,7 @@ What the route reduces or leaves out is listed under `cut:` in `plan.yaml`.
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
 | 01-commutators | 16 | 12 (round 1) | 0 | 0 |
-| 02-derived-subgroup | 15 | 11 (round 1) | 0 | 0 |
+| 02-derived-subgroup | 15 | 13 (two rounds) | 0 | 0 |
 | 03-derived-series | 15 | 11 (round 1) | 0 | 0 |
 | 04-closure-properties | 15 | 13 (round 1) | 0 | 0 |
 

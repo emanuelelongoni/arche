@@ -391,6 +391,9 @@ QD = quotient(D4, ZD4)
 assert iso(QD, V4) and iso(QZ, V4)
 assert D4.left((1, 0), ZD4) == {(1, 0), (3, 0)} and D4.left((0, 1), ZD4) == {(0, 1), (2, 1)}
 assert D4.left((1, 1), ZD4) == {(1, 1), (3, 1)}
+# r^2 commutes with r and with s: s r^2 s^{-1} = r^{-2} = r^2
+assert D4.mul(r, (2, 0)) == D4.mul((2, 0), r) and D4.mul(D4.mul(s, (2, 0)), D4.inv(s)) == (2, 0)
+assert D4.gen([r, s]) == D4.el
 assert sum(1 for x in Q8.el if Q8.order(x) == 2) == 1 and sum(1 for x in D4.el if D4.order(x) == 2) == 5
 done("grp.cosets.eg-quotients-by-centre-d4-q8")
 
@@ -468,6 +471,10 @@ def has_subgroup_iso(G, Qg):
 
 # false-quotient-is-a-subgroup
 assert not has_subgroup_iso(Q8, QZ)
+# Z/4 over {0, 2}: N has no complement (the only subgroup of order 2 is N), yet G/N is isomorphic to N
+N24 = C4.gen([2])
+assert [Hx for Hx in C4.subgroups() if len(Hx) == 2] == [N24]
+assert iso(quotient(C4, N24), sub_grp(C4, N24))
 for G in SMALL7:
     for Qg in quotient_types(G):
         assert has_subgroup_iso(G, Qg), G.name
@@ -578,6 +585,8 @@ def commutators(G):
 
 
 assert commutators(S3) == A3 and S3.gen(commutators(S3)) == A3
+assert len(S3.left_cosets(A3)) == 2 and quotient(S3, A3).abelian() and S3.gen([c123]) == A3
+assert D4.is_normal(ZD4) and quotient(D4, ZD4).abelian() and D4.gen([(2, 0)]) == ZD4
 assert pmul(pmul(t12, t13), pmul(t12, t13)) == c123
 assert D4.mul(D4.mul(r, s), D4.mul(D4.inv(r), D4.inv(s))) == (2, 0)
 assert commutators(D4) == ZD4
@@ -591,8 +600,19 @@ done("x.grp.cosets.quotient-group.10")
 assert S3.gen([t12, t13]) == S3.el and all(S3.order(x) == 3 or x == e3 for x in A3)
 done("x.grp.cosets.quotient-group.12")
 
-assert next(k for k in range(1, 10) if (k * Fraction(1, 2)).denominator == 1) == 2
-assert C2.order(1) == 2
+# Exercise 11(c): Z/4 over {0, 2}; non-identity elements of N and of G/N have order 2, but 1 has order 4
+Q11 = quotient(C4, N2)
+assert all(C4.order(x) == 2 for x in N2 if x != 0)
+assert all(Q11.order(X) == 2 for X in Q11.el if X != N2) and C4.order(1) == 4
+done("x.grp.cosets.quotient-group.11")
+
+# at most one element of order 2: Q_8 has one, Q_8/{1, -1} has three; every subgroup of Q_8 has at most one
+QZ13 = quotient(Q8, Zpm)
+assert [x for x in Q8.el if Q8.order(x) == 2] == [neg(ONE)]
+assert all(Q8.order(x) == 4 for x in (I_, J_, K_, neg(I_), neg(J_), neg(K_)))
+assert sum(1 for X in QZ13.el if QZ13.order(X) == 2) == 3 and iso(QZ13, V4)
+assert all(sum(1 for x in Hx if Q8.order(x) == 2) <= 1 for Hx in Q8.subgroups())
+assert not any(len(Hx) == 4 and iso(sub_grp(Q8, Hx), V4) for Hx in Q8.subgroups())
 done("x.grp.cosets.quotient-group.13")
 
 twos = [Hx for Hx in C42.subgroups() if len(Hx) == 2]

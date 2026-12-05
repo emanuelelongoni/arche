@@ -79,10 +79,10 @@ connections:
   - from: grp.order.every-set-a-group
     rel: uses
     to: grp.order.well-ordering-theorem
-    reason: The converse half shows that every set can be well-ordered, and the axiom of choice then follows by taking least elements, as in the round of implications.
+    reason: Statement 1 uses the well-ordering theorem, through Exercise 15(b), to find a countably infinite subset of an infinite set; statement 2 proves the conclusion of that theorem, that every set can be well-ordered, and then reaches the axiom of choice by the step W ⇒ AC of the round of implications.
 checks:
   scripts: [checks/zorn_equivalents.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 12, open: 0, note: "one round so far: round 1 read the whole lesson; 12 raised (5 unclear, 7 nits), all accepted and fixed; the changed units have not yet been attacked again"}
 ---
 
 # Why Zorn's lemma holds, and what it is equivalent to
@@ -93,7 +93,7 @@ Conventions. As in [[grp.order.chains-and-antichains]], a chain is a non-empty s
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.order.pair-residues-and-vitali check=none -->
+<!-- unit: kind=pair id=grp.order.pair-residues-and-vitali check=attacked -->
 **Choosing one element from each coset.**
 
 *Case 1: the cosets of $3\mathbb{Z}$ in $\mathbb{Z}$.* There are three cosets, $3\mathbb{Z}$, $1 + 3\mathbb{Z}$ and $2 + 3\mathbb{Z}$, and they partition $\mathbb{Z}$ ([[grp.cosets.coset]]). Each contains non-negative integers, and every non-empty set of non-negative integers has a least element. The least non-negative elements of the three cosets are $0$, $1$ and $2$. So the rule "take the least non-negative element" picks one element from each coset, and the set $\lbrace 0, 1, 2 \rbrace$ meets each coset exactly once: it is a transversal ([[grp.order.transversal]]). The same rule works for $n\mathbb{Z}$ with any $n \ge 1$, and gives $\lbrace 0, 1, \dots, n - 1 \rbrace$.
@@ -113,7 +113,7 @@ The axiom of choice is the statement that a choice function exists for every fam
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.order.axiom-of-choice check=none -->
+<!-- unit: kind=definition id=grp.order.axiom-of-choice check=attacked -->
 **Definition (the axiom of choice).** Let $(X_i)_{i \in I}$ be a family of sets ([[grp.order.family]]). A *choice function* for it is an element of its product $\prod_{i \in I} X_i$ ([[grp.order.cartesian-product]]): a family $(x_i)_{i \in I}$ with $x_i \in X_i$ for every $i$. The *axiom of choice* (AC) says:
 
 > every family of non-empty sets has a choice function; equivalently, a product of non-empty sets is non-empty.
@@ -122,10 +122,10 @@ The two phrasings are the same statement, because the elements of the product ar
 
 Making one choice is not a use of the axiom: from "the set $X$ is non-empty" one may always go on with "let $x \in X$". The axiom is about making infinitely many choices at once, with nothing to say which.
 
-<!-- unit: kind=theorem id=grp.order.finite-choice check=none -->
+<!-- unit: kind=theorem id=grp.order.finite-choice check=attacked -->
 **Proposition (finitely many choices need no axiom).** In ZF: if $I$ is a finite set and $(X_i)_{i \in I}$ is a family of non-empty sets, then $\prod_{i \in I} X_i$ is non-empty.
 
-<!-- unit: kind=theorem id=grp.order.choice-formulations check=none -->
+<!-- unit: kind=theorem id=grp.order.choice-formulations check=attacked -->
 **Theorem (formulations of the axiom of choice).** In ZF the following are equivalent.
 
 - (a) The axiom of choice ([[grp.order.axiom-of-choice]]).
@@ -135,31 +135,31 @@ Making one choice is not a use of the axiom: from "the set $X$ is non-empty" one
 
 Statement (c) is the half of [[grp.order.one-sided-inverses]] that needed the axiom; (d) is the form in which the axiom met the cosets in the pair.
 
-<!-- unit: kind=theorem id=grp.order.bourbaki-witt check=none -->
+<!-- unit: kind=theorem id=grp.order.bourbaki-witt check=attacked -->
 **Theorem (the fixed-point theorem of Bourbaki and Witt).** Let $P$ be a poset in which every chain has a supremum, and let $f \colon P \to P$ be *inflationary*, that is, $x \le f(x)$ for every $x \in P$. Then for every $a \in P$ there is $m \in P$ with $a \le m$ and $f(m) = m$. In particular, if $P$ is not empty then $f$ has a fixed point.
 
 - The map $f$ need not be order-preserving.
 - The proofs use no form of the axiom of choice: every set in them is defined from $P$, $f$ and $a$.
 - If the empty set were admitted as a chain, the hypothesis "every chain, the empty one included, has a supremum" would say that $P$ has a least element (the supremum of the empty set is the least element of $P$, since every element is an upper bound of the empty set) and that every non-empty chain has a supremum. That implies the hypothesis used here, which does not ask for a least element.
-- Neither hypothesis can be dropped, and "every chain" cannot be weakened to "every countable chain" ([[grp.order.false-countable-chains-suffice]], [[grp.order.false-fixed-point-monotone-suffices]]).
+- Neither hypothesis can be dropped ([[grp.order.false-countable-chains-suffice]], whose first witness needs no choice, and [[grp.order.false-fixed-point-monotone-suffices]]). Assuming countable choice, "every chain" cannot be weakened to "every countable chain" either ([[grp.order.false-countable-chains-suffice]]); the witness for that uses countable choice, and the lesson makes no claim about ZF alone.
 
-<!-- unit: kind=theorem id=grp.order.hausdorff-maximality check=none -->
+<!-- unit: kind=theorem id=grp.order.hausdorff-maximality check=attacked -->
 **Theorem (Hausdorff's maximality principle).** Assume the axiom of choice. Let $P$ be a poset and $C_0$ a chain of $P$. Then there is a maximal chain of $P$ ([[grp.order.chains-and-antichains]]) that contains $C_0$. In particular every non-empty poset has a maximal chain.
 
-<!-- unit: kind=theorem id=grp.order.well-ordering-theorem check=none -->
+<!-- unit: kind=theorem id=grp.order.well-ordering-theorem check=attacked -->
 **Theorem (the well-ordering theorem).** Assume the axiom of choice. Every set $X$ has a well-ordering: a total order on $X$ in which every non-empty subset has a least element ([[grp.order.chain-conditions]]).
 
-<!-- unit: kind=definition id=grp.order.finite-character check=none -->
+<!-- unit: kind=definition id=grp.order.finite-character check=attacked -->
 **Definition (finite character).** Let $X$ be a set and $\mathcal{F}$ a set of subsets of $X$. Then $\mathcal{F}$ has *finite character* if, for every $S \subseteq X$,
 
 $$S \in \mathcal{F} \iff \text{every finite subset of } S \text{ belongs to } \mathcal{F} .$$
 
 A set of subsets of finite character is closed under taking subsets: if $S \in \mathcal{F}$ and $T \subseteq S$, every finite subset of $T$ is a finite subset of $S$ and so lies in $\mathcal{F}$, hence $T \in \mathcal{F}$. In particular, if $\mathcal{F}$ is non-empty then $\varnothing \in \mathcal{F}$. Membership is decided by finite pieces: a typical example is the set of linearly independent subsets of a vector space ([[grp.order.eg-finite-character-families]]).
 
-<!-- unit: kind=theorem id=grp.order.tukey-finite-character check=none -->
+<!-- unit: kind=theorem id=grp.order.tukey-finite-character check=attacked -->
 **Theorem (Tukey's lemma).** Assume the axiom of choice. Let $\mathcal{F}$ be a non-empty set of subsets of a set $X$, of finite character. Then every member of $\mathcal{F}$ is contained in a member that is maximal under inclusion; in particular $\mathcal{F}$ has a maximal member.
 
-<!-- unit: kind=theorem id=grp.order.zorn-equivalents check=none -->
+<!-- unit: kind=theorem id=grp.order.zorn-equivalents check=attacked -->
 **Theorem (the equivalents of choice).** In ZF the following five statements are equivalent.
 
 - (AC) The axiom of choice ([[grp.order.axiom-of-choice]]).
@@ -170,7 +170,7 @@ A set of subsets of finite character is closed under taking subsets: if $S \in \
 
 "Equivalent in ZF" means: each of them can be proved from each other one by an argument that uses no further form of choice. Each statement is about *all* posets or *all* sets, and the implications are between these universal statements.
 
-<!-- unit: kind=theorem id=grp.order.every-set-a-group check=none -->
+<!-- unit: kind=theorem id=grp.order.every-set-a-group check=attacked -->
 **Theorem (every set carries a group structure).**
 
 1. Assume the axiom of choice. Then every non-empty set $X$ carries a group structure: there is an operation on $X$ that makes $X$ a group.
@@ -180,7 +180,7 @@ The empty set carries none, since a group has an identity element. For finite an
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.order.finite-choice.proof-induct-on-the-index-set of=grp.order.finite-choice check=none -->
+<!-- unit: kind=proof id=grp.order.finite-choice.proof-induct-on-the-index-set of=grp.order.finite-choice check=attacked -->
 **Proof that finitely many choices need no axiom.**
 
 *Idea.* Choose one element at a time; a proof may make one choice per step, and an induction has finitely many steps.
@@ -190,7 +190,7 @@ The proof is by induction on the number $n$ of elements of $I$. If $n = 0$, the 
 *Uses.* [[grp.order.cartesian-product]], [[grp.order.product-empty-cases]].
 *Packaging.* Induction on the number of indices. The two uses of "pick" (an index $k$, an element $y$) are single choices from non-empty sets, which logic allows.
 
-<!-- unit: kind=proof id=grp.order.choice-formulations.proof-choose-from-the-fibres of=grp.order.choice-formulations check=none -->
+<!-- unit: kind=proof id=grp.order.choice-formulations.proof-choose-from-the-fibres of=grp.order.choice-formulations check=attacked -->
 **Proof of the formulations of choice.**
 
 *Idea.* A right inverse of a surjection chooses a point in each fibre; a transversal chooses a point in each class; a choice function chooses a point in each set of a family. Each can be turned into the next by choosing the right family.
@@ -206,7 +206,7 @@ The proof is by induction on the number $n$ of elements of $I$. If $n = 0$, the 
 *Uses.* [[grp.order.cartesian-product]], [[grp.order.quotient-set]], [[grp.order.transversal]], [[grp.order.equivalence-relation]].
 *Packaging.* A round of four implications, each direct.
 
-<!-- unit: kind=proof id=grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain of=grp.order.bourbaki-witt check=none -->
+<!-- unit: kind=proof id=grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain of=grp.order.bourbaki-witt check=attacked -->
 **Proof A of the fixed-point theorem: the least tower is a chain.**
 
 *Idea.* Take the smallest subset of $P$ that contains $a$ and is closed under $f$ and under suprema of chains. It is so lean that any two of its elements are comparable. Then it has a supremum, the supremum belongs to it, and $f$ cannot move it.
@@ -245,12 +245,12 @@ So $E$ is a tower contained in $M$, and $E = M$.
 
 *Step 4: the fixed point.* By Step 3 and (T3), $m = \sup M$ exists and lies in $M$. By (T2), $f(m) \in M$, so $f(m) \le m$, $m$ being an upper bound of $M$. As $f$ is inflationary, $m \le f(m)$. By antisymmetry $f(m) = m$, and $a \le m$ because $a \in M$. $\blacksquare$
 
-*Where the hypotheses were used.* Suprema of chains: in (T3), in the bounds $s \le c$ and "$x$ is not an upper bound" of the two lemmas, and in Step 4. That $f$ is inflationary: to show that $U$ is a tower, in the case $f(c) \le x$ of Lemma 1, in (T2) of Lemma 2, in Step 3 and in Step 4. No choice was made: $M$, $M_c$ and $E$ are each defined by a condition on the elements of $P$.
+*Where the hypotheses were used.* Suprema of chains: in (T3), in the bounds $s \le c$ and "$x$ is not an upper bound" of the two lemmas, and in Step 4. That $f$ is inflationary: to show that $U$ is a tower, in the case $f(c) \le x$ of Lemma 1, in (T2) and (T3) of Lemma 2 (the bounds $f(x) \le c \le f(c)$ and $c \le f(c) \le x$), in Step 3 and in Step 4. No choice was made: $M$, $M_c$ and $E$ are each defined by a condition on the elements of $P$.
 
 *Uses.* [[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.chains-and-antichains]].
 *Packaging.* Direct, built on two lemmas. Each lemma is an induction over the tower: a property that holds at $a$ and passes to $f(x)$ and to suprema of chains holds on all of $M$. The step "$M_c \subseteq M$, and $M \subseteq M_c$ by minimality" is a double inclusion.
 
-<!-- unit: kind=proof id=grp.order.bourbaki-witt.proof-iterate-through-the-ordinals of=grp.order.bourbaki-witt check=none -->
+<!-- unit: kind=proof id=grp.order.bourbaki-witt.proof-iterate-through-the-ordinals of=grp.order.bourbaki-witt check=attacked -->
 **Proof B of the fixed-point theorem (outline): climb through the ordinals.**
 
 *Idea.* Start at $a$, apply $f$ again and again, and at each limit stage take the supremum of what came before. If $f$ never stopped moving, the climb would inject a well-ordered set too large for $P$ into $P$.
@@ -263,14 +263,14 @@ So $E$ is a tower contained in $M$, and $E = M$.
 
 *The outline.* Define $x_\alpha$ for $\alpha < h(P)$ by recursion (O2): $x_0 = a$; $x_{\alpha + 1} = f(x_\alpha)$; and, for a limit $\lambda$, $x_\lambda = \sup \lbrace x_\beta : \beta < \lambda \rbrace$ if that set is a chain, and $x_\lambda = a$ otherwise. By induction on $\alpha$ (along the well-ordering of (O1)), $x_\beta \le x_\gamma$ whenever $\beta \le \gamma \le \alpha$: at a successor, $x_{\delta+1} = f(x_\delta) \ge x_\delta$, because $f$ is inflationary; at a limit $\lambda$, the earlier terms form a chain by the induction hypothesis, so $x_\lambda$ is their supremum and lies above each. In particular the second clause at limits is never used, and every $x_\alpha$ lies above $a$.
 
-Suppose no $x_\alpha$ with $\alpha < h(P)$ were fixed by $f$. Then $x_\alpha < f(x_\alpha) = x_{\alpha + 1}$ for every such $\alpha$, and for $\beta < \gamma < h(P)$ we would have $x_\beta < x_{\beta + 1} \le x_\gamma$. So $\alpha \mapsto x_\alpha$ would be an injective map from $h(P)$ to $P$, against (O3). Hence some $x_\alpha$ is a fixed point, and it lies above $a$. No choice was made: each $x_\alpha$ is determined by the earlier ones. $\blacksquare$
+Suppose no $x_\alpha$ with $\alpha < h(P)$ were fixed by $f$. Then $x_\alpha < f(x_\alpha)$ for every such $\alpha$, as $f$ is inflationary. For $\beta < \gamma < h(P)$ we have $\beta + 1 \le \gamma$, since $\beta + 1$ is the least ordinal above $\beta$ (O1); so $x_{\beta + 1}$ is defined, and $x_\beta < f(x_\beta) = x_{\beta + 1} \le x_\gamma$. So $\alpha \mapsto x_\alpha$ would be an injective map from $h(P)$ to $P$, against (O3). Hence some $x_\alpha$ is a fixed point, and it lies above $a$. No choice was made: each $x_\alpha$ is determined by the earlier ones. $\blacksquare$
 
 *Uses.* (O1), (O2), (O3) as quoted; [[grp.order.supremum]].
 *Packaging.* Construction by transfinite recursion, then contradiction with Hartogs' lemma.
 
 **Comparing the two proofs.** These are two ideas. Proof A is complete and self-contained: it uses nothing but the definition of a supremum, and it never mentions ordinals. Proof B is shorter to state and explains what Proof A is doing: every $x_\alpha$ lies in the least tower $M$ of Proof A (each step of the climb is one of the closure conditions (T1), (T2), (T3)), so the tower is where the climb lives. Proof B also shows why chains of every size are needed: the climb passes limit stages of every size below $h(P)$, and if $P$ is uncountable it may need suprema of uncountable chains ([[grp.order.false-countable-chains-suffice]]). Proof A generalises without change to any setting with a notion of supremum; Proof B generalises to any construction by transfinite recursion. Neither uses the axiom of choice.
 
-<!-- unit: kind=proof id=grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains of=grp.order.hausdorff-maximality check=none -->
+<!-- unit: kind=proof id=grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains of=grp.order.hausdorff-maximality check=attacked -->
 **Proof A of Hausdorff's principle: a fixed point on the poset of chains.**
 
 *Idea.* The chains containing $C_0$, ordered by inclusion, have suprema of chains (unions). A choice function lets one enlarge every chain that can be enlarged by one element. A fixed point of that enlargement is a chain that cannot be enlarged.
@@ -286,7 +286,7 @@ Let $\mathcal{C}$ be the set of chains of $P$ that contain $C_0$, ordered by inc
 *Uses.* [[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$), [[grp.order.chains-and-antichains]].
 *Packaging.* Direct: a fixed point of an inflationary map, found by the fixed-point theorem.
 
-<!-- unit: kind=proof id=grp.order.hausdorff-maximality.proof-zorn-on-the-poset-of-chains of=grp.order.hausdorff-maximality check=none -->
+<!-- unit: kind=proof id=grp.order.hausdorff-maximality.proof-zorn-on-the-poset-of-chains of=grp.order.hausdorff-maximality check=attacked -->
 **Proof B of Hausdorff's principle: Zorn's lemma on the chains.**
 
 *Idea.* A union of a chain of chains is a chain, so Zorn's lemma applies to the chains containing $C_0$.
@@ -298,7 +298,7 @@ Let $\mathcal{C}$ be the set of chains of $P$ containing $C_0$. It is a non-empt
 
 **Comparing the two proofs.** Both work in the same poset $\mathcal{C}$ and both rest on the same fact, that a union of a chain of chains is a chain. Proof A uses the axiom of choice exactly once, to pick the element $c(K^{+})$, and everything else is the fixed-point theorem, which needs no choice; so it shows where choice enters. Proof B uses Zorn's lemma and hides the work there. Together with the first proof of Zorn's lemma below, which derives it from Hausdorff's principle, Proof B shows that Hausdorff's principle and Zorn's lemma imply each other with no use of choice.
 
-<!-- unit: kind=proof id=grp.order.zorn.proof-bound-of-a-maximal-chain of=grp.order.zorn check=none -->
+<!-- unit: kind=proof id=grp.order.zorn.proof-bound-of-a-maximal-chain of=grp.order.zorn check=attacked -->
 **Proof A of Zorn's lemma: an upper bound of a maximal chain.**
 
 Recall the statement ([[grp.order.zorn]]): a non-empty poset $P$ in which every chain has an upper bound has a maximal element. The axiom of choice is assumed, through Hausdorff's principle.
@@ -312,7 +312,7 @@ The last sentence gives the strong form: every element of $P$ lies below a maxim
 *Uses.* [[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]), [[grp.order.chains-and-antichains]].
 *Packaging.* Contradiction: an element above the bound would enlarge a maximal chain.
 
-<!-- unit: kind=proof id=grp.order.zorn.proof-transfinite-climb of=grp.order.zorn check=none -->
+<!-- unit: kind=proof id=grp.order.zorn.proof-transfinite-climb of=grp.order.zorn check=attacked -->
 **Proof B of Zorn's lemma (outline): climb through the ordinals.**
 
 *Idea.* If no element were maximal, every chain would have a strict upper bound. Choosing one for every chain at once lets one climb through $P$ along all the ordinals, and the climb would inject a well-ordered set too large for $P$ into $P$.
@@ -326,7 +326,7 @@ The last sentence gives the strong form: every element of $P$ lies below a maxim
 
 **Comparing the two proofs.** Proof A is complete. It reduces Zorn's lemma to Hausdorff's principle, which comes from the fixed-point theorem; the axiom of choice is used once, to enlarge chains, and the ordinals never appear. Proof B is the picture behind the lemma, the climb "pick something larger, and at each limit pick something above everything so far", made honest: the climb has to continue past every countable stage, which needs transfinite recursion, and it stops only because of Hartogs' lemma, which says that the ordinals outgrow every set. Proof B makes it clear why a set cannot be climbed through for ever; Proof A hides that inside the least tower of the fixed-point theorem. The naive version of Proof B, which stops after a sequence $x_0 < x_1 < \cdots$, is not a proof (Exercise 9).
 
-<!-- unit: kind=proof id=grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets of=grp.order.well-ordering-theorem check=none -->
+<!-- unit: kind=proof id=grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets of=grp.order.well-ordering-theorem check=attacked -->
 **Proof A of the well-ordering theorem: Zorn's lemma on well-ordered subsets.**
 
 *Idea.* Well-order larger and larger subsets of $X$, each one continuing the last at the top. A maximal such well-ordered subset is all of $X$, because a missing point could be put on top.
@@ -355,7 +355,7 @@ So $(U, \le_U) \in \mathcal{W}$, and by the first and third points it lies above
 *Uses.* [[grp.order.zorn]], [[grp.order.chain-conditions]], [[grp.order.chains-and-antichains]].
 *Packaging.* Direct, with Zorn's lemma, and a contradiction at the end. The condition "initial segment" is what keeps the union well-ordered: without it the argument breaks at the fourth point ([[grp.order.false-union-of-well-orders]]).
 
-<!-- unit: kind=proof id=grp.order.well-ordering-theorem.proof-choose-the-next-element of=grp.order.well-ordering-theorem check=none -->
+<!-- unit: kind=proof id=grp.order.well-ordering-theorem.proof-choose-the-next-element of=grp.order.well-ordering-theorem check=attacked -->
 **Proof B of the well-ordering theorem (outline): always take the chosen element of what is left.**
 
 *Idea.* With a choice function on the subsets of $X$, list $X$ by taking at each stage the chosen element of what has not yet been listed; the listing must run out before the ordinals outgrow $X$.
@@ -369,7 +369,7 @@ So $(U, \le_U) \in \mathcal{W}$, and by the first and third points it lies above
 
 **Comparing the two proofs.** Proof A is complete and uses the axiom of choice only through Zorn's lemma; the ordinals never appear, and the price is the bookkeeping of initial segments. Proof B shows what a well-ordering of $X$ is, a listing of $X$ indexed by an ordinal, and shows that choosing "the next element" is all the work; but it quotes the theory of ordinals. Proof A is the pattern for every Zorn argument with *partial objects ordered by extension*: partial well-orderings here, partial choice functions in Exercise 11, partial injections in Exercise 15.
 
-<!-- unit: kind=proof id=grp.order.tukey-finite-character.proof-finite-subsets-sit-in-one-member of=grp.order.tukey-finite-character check=none -->
+<!-- unit: kind=proof id=grp.order.tukey-finite-character.proof-finite-subsets-sit-in-one-member of=grp.order.tukey-finite-character check=attacked -->
 **Proof of Tukey's lemma from Zorn's lemma.**
 
 *Idea.* A finite subset of the union of a chain lies in one member of the chain. So finite character makes the family contain the union of each of its chains, and Zorn's lemma applies.
@@ -383,7 +383,7 @@ So $\mathcal{F}$ is a non-empty set of subsets of $X$ that contains the union of
 
 Only one proof is given, since Tukey's lemma is a special case of [[grp.order.zorn-for-set-families]] and the work is the check that its hypothesis holds; a proof straight from the axiom of choice would repeat Proof A of Hausdorff's principle with $\mathcal{F}$ in place of the set of chains. Exercise 12 goes the other way, from Tukey's lemma to Hausdorff's principle.
 
-<!-- unit: kind=proof id=grp.order.zorn-equivalents.proof-round-of-implications of=grp.order.zorn-equivalents check=none -->
+<!-- unit: kind=proof id=grp.order.zorn-equivalents.proof-round-of-implications of=grp.order.zorn-equivalents check=attacked -->
 **Proof of the equivalence: a round of implications.**
 
 *Idea.* Choice gives Hausdorff by the fixed-point theorem; Hausdorff gives Zorn; Zorn gives Tukey; Tukey gives choice, because partial choice functions form a family of finite character. Separately, Zorn gives the well-ordering theorem, and a well-ordering gives choice by taking least elements.
@@ -410,7 +410,7 @@ By (T) there is a maximal $g \in \mathcal{F}$. Suppose some $i \in I$ is the fir
 *Uses.* [[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]], [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]]; [[grp.order.chain-conditions]].
 *Packaging.* A round of implications, each direct.
 
-<!-- unit: kind=proof id=grp.order.every-set-a-group.proof-finite-subsets-under-symmetric-difference of=grp.order.every-set-a-group check=none -->
+<!-- unit: kind=proof id=grp.order.every-set-a-group.proof-finite-subsets-under-symmetric-difference of=grp.order.every-set-a-group check=attacked -->
 **Proof of statement 1 (outline): the finite subsets under symmetric difference.**
 
 *Idea.* A finite set is in bijection with a cyclic group. An infinite set is, with choice, in bijection with the set of its own finite subsets, which is a group under symmetric difference. A bijection with a group carries the group structure across.
@@ -434,7 +434,7 @@ By (C2) there is a bijection $X \to \mathrm{Fin}(X)$, and transport gives a grou
 *Uses.* (C1), (C2) as quoted; [[grp.order.axiom-of-choice]]; [[grp.foundations.group]].
 *Packaging.* Direct: a bijection with a known group.
 
-<!-- unit: kind=proof id=grp.order.every-set-a-group.proof-multiply-into-a-well-ordered-part of=grp.order.every-set-a-group check=none -->
+<!-- unit: kind=proof id=grp.order.every-set-a-group.proof-multiply-into-a-well-ordered-part of=grp.order.every-set-a-group check=attacked -->
 **Proof of statement 2 (outline): multiply into a well-ordered part.**
 
 *Idea.* Glue to $X$ a well-ordered set $W$ too large to inject into $X$, and put a group structure on the union. Left multiplication by $x \in X$ is injective, so it cannot send all of $W$ into $X$; the least $w$ with $xw \in W$, together with $xw$, pins down $x$. So $X$ injects into the well-ordered set $W \times W$.
@@ -456,7 +456,7 @@ The proof used only that left multiplication by $x$ is injective and that $x$ ca
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.order.eg-choice-by-a-rule check=none -->
+<!-- unit: kind=example id=grp.order.eg-choice-by-a-rule check=attacked -->
 **Example (choice functions given by a rule).** In each of these families a choice function is defined outright, so no axiom is needed.
 
 - *Non-empty sets of natural numbers.* Every non-empty subset of $\mathbb{N}$ has a least element ([[grp.order.chain-conditions]]), and $A \mapsto \min A$ is a choice function on all of them at once. The same works for any set with a known well-ordering, which is why (W) gives (AC).
@@ -466,10 +466,10 @@ The proof used only that left multiplication by $x$ is injective and that $x$ ca
 
 Against these: for the non-empty subsets of $\mathbb{R}$, or for the cosets of $\mathbb{Q}$ in $\mathbb{R}$ (the pair), no rule is known, and the existence of a choice function cannot be proved in ZF (the result quoted in the pair). The usual image for the difference: from infinitely many pairs of shoes one can choose all the left shoes, but from infinitely many pairs of socks, in which the two of a pair cannot be told apart, a choice of one sock from each pair needs the axiom.
 
-<!-- unit: kind=example id=grp.order.eg-least-residues check=none -->
+<!-- unit: kind=example id=grp.order.eg-least-residues check=attacked -->
 **Example (least residues as a right inverse).** Let $n \ge 2$ and let $\pi \colon \mathbb{Z} \to \mathbb{Z}/n$ be the projection. Define $s \colon \mathbb{Z}/n \to \mathbb{Z}$ by sending a class to its least non-negative element; for the class of $c$ with $0 \le c \le n - 1$ that is $c$. Then $\pi(s(C)) = C$ for every class $C$: $s$ is a right inverse of $\pi$, given by a rule. It is not a homomorphism ([[grp.homs.homomorphism]]): $s([n-1]) + s([1]) = (n - 1) + 1 = n$, while $s([n-1] + [1]) = s([0]) = 0$. Here a right inverse that is a map comes from a rule; whether some right inverse is a homomorphism is a different question, answered in Exercise 3.
 
-<!-- unit: kind=example id=grp.order.eg-well-orderings check=none -->
+<!-- unit: kind=example id=grp.order.eg-well-orderings check=attacked -->
 **Example (well-orderings of familiar sets).**
 
 - *$\mathbb{Z}$, listed as $0, 1, -1, 2, -2, 3, -3, \dots$.* Let $p(0) = 0$, $p(k) = 2k - 1$ and $p(-k) = 2k$ for $k \ge 1$; then $p$ is a bijection $\mathbb{Z} \to \mathbb{N}$, and $x \preceq y$ when $p(x) \le p(y)$ is a well-ordering of $\mathbb{Z}$: it is $\mathbb{N}$'s order copied across $p$, and a non-empty $S \subseteq \mathbb{Z}$ has as least element the $x \in S$ with $p(x)$ least. The usual order of $\mathbb{Z}$ is total but not a well-ordering: $\mathbb{Z}$ itself has no least element.
@@ -477,7 +477,7 @@ Against these: for the non-empty subsets of $\mathbb{R}$, or for the cosets of $
 - *$\mathbb{N}$ with one more element on top*, the ordinal sum $\mathbb{N} \oplus \lbrace \infty \rbrace$ ([[grp.order.disjoint-and-ordinal-sum]]). It is a well-ordering of a countable set that is not isomorphic to $\mathbb{N}$: in $\mathbb{N}$ every element has finitely many elements below it, and $\infty$ has infinitely many.
 - *The non-negative rationals* in the usual order are totally ordered with a least element, $0$, and are not well-ordered ([[grp.order.false-total-order-with-least-element]]).
 
-<!-- unit: kind=example id=grp.order.eg-finite-character-families check=none -->
+<!-- unit: kind=example id=grp.order.eg-finite-character-families check=attacked -->
 **Example (families of finite character, and one that is not).** In each case the condition on $S$ is a condition on finitely many elements of $S$ at a time, so $S$ satisfies it exactly when all its finite subsets do ([[grp.order.finite-character]]).
 
 - *Linearly independent subsets* of a vector space $V$. A set is independent when no non-trivial finite linear combination of its elements is $0$; such a combination involves finitely many elements.
@@ -485,17 +485,17 @@ Against these: for the non-empty subsets of $\mathbb{R}$, or for the cosets of $
 - *Sets of pairwise commuting elements* of a group $G$.
 - *Subsets $S$ of a group $G$ with $x \notin \langle S \rangle$*, for a fixed $x \in G$. An element of $\langle S \rangle$ is a product of finitely many elements of $S$ and their inverses ([[grp.foundations.generated-subgroup]]); so if $x \in \langle S \rangle$ then $x \in \langle F \rangle$ for a finite $F \subseteq S$. Conversely $\langle F \rangle \subseteq \langle S \rangle$. So $x \notin \langle S \rangle$ exactly when $x \notin \langle F \rangle$ for every finite $F \subseteq S$.
 
-*Non-examples.* The subgroups of a group, as subsets, are not of finite character: a subgroup with an element $a \ne e$ contains the finite subset $\lbrace a \rbrace$, which is not a subgroup ([[grp.order.false-chain-unions-give-finite-character]]). The finite subsets of an infinite set $X$ are not of finite character either: every finite subset of $X$ belongs, and $X$ does not.
+*Non-examples.* The subgroups of a group, as subsets, are not of finite character: the empty set is a finite subset of every subgroup, and it is never a subgroup, since a subgroup contains $e$ ([[grp.order.false-chain-unions-give-finite-character]]). The finite subsets of an infinite set $X$ are not of finite character either: every finite subset of $X$ belongs, and $X$ does not.
 
-<!-- unit: kind=example id=grp.order.eg-transversals-of-q-in-r check=none -->
+<!-- unit: kind=example id=grp.order.eg-transversals-of-q-in-r check=attacked -->
 **Example (transversals of $\mathbb{Q}$ and of $\mathbb{Z}$ in $\mathbb{R}$).**
 
 - *A transversal of $\mathbb{Z}$ that is an interval.* The interval $[0, 1)$ meets each coset $x + \mathbb{Z}$ exactly once, at $x - \lfloor x \rfloor$; it is given by a rule.
 - *A Vitali set.* By the axiom of choice in the form (d) of [[grp.order.choice-formulations]], the relation "$x - y \in \mathbb{Q}$" on $\mathbb{R}$ has a transversal. It can be taken inside $[0, 1)$: apply (d) to the same relation on $[0, 1)$, whose classes are the sets $(x + \mathbb{Q}) \cap [0, 1)$, each non-empty because it contains $x - \lfloor x \rfloor$.
-- *A transversal that is a subgroup.* View $\mathbb{R}$ as a vector space over $\mathbb{Q}$. The set $\lbrace 1 \rbrace$ is independent, so by [[grp.order.basis-exists]] it extends to a basis $B$. Let $W$ be the set of $\mathbb{Q}$-linear combinations of $B \setminus \lbrace 1 \rbrace$; it is a subgroup of $(\mathbb{R}, +)$. Every real $r$ is $q \cdot 1 + w$ for exactly one $q \in \mathbb{Q}$ and $w \in W$, by uniqueness of coordinates in a basis. So the coset $r + \mathbb{Q}$ meets $W$ exactly once, at $w = r - q$, and $\mathbb{R}$ is the direct sum of its subgroups $\mathbb{Q}$ and $W$.
+- *A transversal that is a subgroup.* View $\mathbb{R}$ as a vector space over $\mathbb{Q}$. The set $\lbrace 1 \rbrace$ is independent, so by the axiom of choice, through [[grp.order.basis-exists]], it extends to a basis $B$. Let $W$ be the set of $\mathbb{Q}$-linear combinations of $B \setminus \lbrace 1 \rbrace$; it is a subgroup of $(\mathbb{R}, +)$. Every real $r$ is $q \cdot 1 + w$ for exactly one $q \in \mathbb{Q}$ and $w \in W$, by uniqueness of coordinates in a basis. So the coset $r + \mathbb{Q}$ meets $W$ exactly once, at $w = r - q$, and $\mathbb{R}$ is the direct sum of its subgroups $\mathbb{Q}$ and $W$.
 - *No transversal of $\mathbb{Q}$ is an interval* of positive length, since every coset of $\mathbb{Q}$ is dense (the pair) and so meets such an interval in infinitely many points.
 
-<!-- unit: kind=example id=grp.order.eg-group-structures-by-transport check=none -->
+<!-- unit: kind=example id=grp.order.eg-group-structures-by-transport check=attacked -->
 **Example (group structures carried across a bijection).** Let $G$ be a group and $\beta \colon X \to G$ a bijection. Define $x \ast y = \beta^{-1}(\beta(x)\beta(y))$ on $X$. Then $\beta(x \ast y) = \beta(x)\beta(y)$, so each group axiom for $\ast$ is the same axiom in $G$ read through $\beta$: associativity because $\beta((x \ast y) \ast z) = \beta(x)\beta(y)\beta(z) = \beta(x \ast (y \ast z))$ and $\beta$ is injective; the identity is $\beta^{-1}(e)$; the inverse of $x$ is $\beta^{-1}(\beta(x)^{-1})$. So $(X, \ast)$ is a group and $\beta$ is an isomorphism.
 
 - A set with $n \ge 1$ elements carries a group structure, from $\mathbb{Z}/n$.
@@ -505,7 +505,7 @@ Against these: for the non-empty subsets of $\mathbb{R}$, or for the cosets of $
 
 None of these uses the axiom of choice; [[grp.order.every-set-a-group]] needs it only for sets that cannot be listed or matched with a known group by a rule.
 
-<!-- unit: kind=false-statement id=grp.order.false-total-order-with-least-element check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-total-order-with-least-element check=attacked -->
 **False statement.** *A totally ordered set with a least element is well-ordered.*
 
 *Why it is tempting.* The well-ordering of $\mathbb{N}$ is often remembered as "$\mathbb{N}$ has a least element, $0$", and a total order seems to leave no room for anything to go wrong.
@@ -514,18 +514,18 @@ None of these uses the axiom of choice; [[grp.order.every-set-a-group]] needs it
 
 *Where it fails.* A well-ordering asks for a least element of *every* non-empty subset; a least element of the whole set says nothing about subsets that avoid it.
 
-<!-- unit: kind=false-statement id=grp.order.false-countable-chains-suffice check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-countable-chains-suffice check=attacked -->
 **False statement.** *The fixed-point theorem [[grp.order.bourbaki-witt]] holds if only the countable chains (finite or countably infinite) are required to have suprema.*
 
 *Why it is tempting.* The obvious way to reach a fixed point is to apply $f$ again and again, $a \le f(a) \le f(f(a)) \le \cdots$, and that sequence is countable.
 
 *A witness with no choice: finite chains.* In $\mathbb{N}$ with $f(n) = n + 1$, every finite chain has a supremum (its greatest element), $f$ is inflationary, and nothing is fixed. So "every finite chain" is too weak; the chain $\mathbb{N}$ itself has no supremum.
 
-*The witness for countable chains.* This one quotes the theory of ordinals. Let $\omega_1$ be the set of countable ordinals, well-ordered as in (O1) of Proof B of [[grp.order.bourbaki-witt]], and let $f(\alpha) = \alpha + 1$. Then $f$ is inflationary ($\alpha < \alpha + 1$) and $\alpha + 1$ is again countable, so $f$ maps $\omega_1$ to itself and fixes nothing. Every countable chain $C$ of $\omega_1$ has a supremum in $\omega_1$: its supremum among all ordinals is the union of its members (a further fact of the theory of ordinals, quoted), and that union is countable because it is a countable union of countable sets. That last step uses the *countable axiom of choice* (to choose an enumeration of each member of $C$); without any choice it cannot be proved, since it is known to be consistent with ZF that $\omega_1$ is the supremum of a countable set of countable ordinals. So this witness refutes the false statement in ZF with countable choice, not in ZF alone.
+*The witness for countable chains.* This one quotes the theory of ordinals. Let $\omega_1$ be the set of countable ordinals, well-ordered as in (O1) of Proof B of [[grp.order.bourbaki-witt]], and let $f(\alpha) = \alpha + 1$. Then $f$ is inflationary ($\alpha < \alpha + 1$) and $\alpha + 1$ is again countable, so $f$ maps $\omega_1$ to itself and fixes nothing. Every countable chain $C$ of $\omega_1$ has a supremum in $\omega_1$: its supremum among all ordinals is the union of its members (a further fact of the theory of ordinals, quoted), and that union is countable because it is a countable union of countable sets. That last step uses the *countable axiom of choice* (to choose an enumeration of each member of $C$); without any choice it cannot be proved, since it is known to be consistent with ZF that $\omega_1$ is the supremum of a countable set of countable ordinals. So this witness refutes the false statement in ZF with countable choice, not in ZF alone. Whether ZF alone refutes it is not settled here: without countable choice the question is subtle, and this lesson makes no claim either way.
 
 *Where the tempting argument fails.* Run Proof A with (T3) asked only for countable chains. The least such tower started at $a = 0$ is all of $\omega_1$: by induction along the ordinals, each countable ordinal is $0$, or a successor $f(\beta)$ of a smaller one, or a limit $\lambda$, which is the supremum of the set of ordinals below it, a countable chain. So the tower is an uncountable chain, and Step 4 needs its supremum, which does not exist in $\omega_1$. The climb of Proof B must pass every countable limit stage and still does not stop.
 
-<!-- unit: kind=false-statement id=grp.order.false-fixed-point-monotone-suffices check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-fixed-point-monotone-suffices check=attacked,script -->
 **False statement.** *In the fixed-point theorem, "inflationary" can be replaced by "order-preserving": every order-preserving map from a non-empty poset in which every chain has a supremum to itself has a fixed point.*
 
 *Why it is tempting.* For complete lattices the replacement is correct (an order-preserving self-map of a complete lattice has a fixed point, by the theorem of Knaster and Tarski, [[grp.order.knaster-tarski]]), and order-preserving maps are the usual maps between posets.
@@ -534,7 +534,7 @@ None of these uses the axiom of choice; [[grp.order.every-set-a-group]] needs it
 
 *Where the tempting argument fails.* The tower of Proof A needs $x \le f(x)$ at once, to show that $\lbrace x : a \le x \rbrace$ is a tower. With a single point $a$ satisfying $a \le f(a)$, order-preserving maps do have a fixed point (Exercise 17); the swap has no such point.
 
-<!-- unit: kind=false-statement id=grp.order.false-union-of-well-orders check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-union-of-well-orders check=attacked -->
 **False statement.** *In Proof A of the well-ordering theorem the condition "initial segment" can be dropped: if well-ordered subsets of $X$ are ordered by "$A \subseteq B$ and the order of $B$ restricts to that of $A$", the union of a chain, with the union of the orders, is well-ordered.*
 
 *Why it is tempting.* The union of the orders is still a total order, by the same argument as in Proof A, and each piece is well-ordered.
@@ -543,7 +543,7 @@ None of these uses the axiom of choice; [[grp.order.every-set-a-group]] needs it
 
 *Where the proof fails.* At the fourth point of the chain argument: the least element $m$ of $S \cap A_i$ is least in $S$ because no $t \notin A_i$ can lie below $m$, and that is exactly the initial-segment condition.
 
-<!-- unit: kind=false-statement id=grp.order.false-translation-invariant-well-order check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-translation-invariant-well-order check=attacked,script -->
 **False statement.** *Every group has a well-ordering $\le$ that is invariant under right multiplication: $a < b$ implies $ac < bc$.*
 
 *Why it is tempting.* Every set has a well-ordering ([[grp.order.well-ordering-theorem]]), and $\mathbb{Z}$ has a total order invariant under translation, its usual order.
@@ -552,7 +552,7 @@ None of these uses the axiom of choice; [[grp.order.every-set-a-group]] needs it
 
 *Where it fails.* Invariance under right multiplication by $a$ turns $e < a$ into $a < a^2$; in a group with an element of finite order the inequalities climb back to the start. Exercise 18 shows that no non-trivial group has a right-invariant well-ordering, and that a right-invariant total order rules out elements of finite order other than $e$.
 
-<!-- unit: kind=false-statement id=grp.order.false-chain-unions-give-finite-character check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-chain-unions-give-finite-character check=attacked,script -->
 **False statement.** *A set of subsets that contains the union of each of its chains has finite character.*
 
 *Why it is tempting.* The converse holds: a family of finite character contains the union of each of its chains (the proof of [[grp.order.tukey-finite-character]]). And the examples of [[grp.order.eg-finite-character-families]] have both properties.
@@ -561,7 +561,7 @@ None of these uses the axiom of choice; [[grp.order.every-set-a-group]] needs it
 
 *Where it fails.* Finite character forces closure under subsets; closure under unions of chains says nothing about subsets. Zorn's lemma for set families ([[grp.order.zorn-for-set-families]]) needs only closure under unions of chains, so the subgroups containing a given subgroup and avoiding a given element are a family to which it applies even though they are not of finite character.
 
-<!-- unit: kind=false-statement id=grp.order.false-converse-of-zorn check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-converse-of-zorn check=attacked -->
 **False statement.** *If every element of a poset lies below a maximal element, then every chain of the poset has an upper bound.*
 
 *Why it is tempting.* Zorn's lemma in its strong form says that bounded chains give a maximal element above every element; the statement reads like its converse, and in a finite poset both conditions always hold.
@@ -572,7 +572,7 @@ None of these uses the axiom of choice; [[grp.order.every-set-a-group]] needs it
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.01 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.01 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 1.** For each of the following, decide whether it is a well-ordering of the set named.
 
 (a) $\mathbb{N}$ in its usual order.
@@ -607,11 +607,11 @@ None of these uses the axiom of choice; [[grp.order.every-set-a-group]] needs it
 
 **Techniques.** None from the registry. Each part checks the two conditions of the definition, totality and least elements, directly or by copying the order of $\mathbb{N}$ across a bijection.
 
-**Where else.** [[grp.order.eg-well-orderings]]; the copying of an order across an injection reappears in Proof B of statement 2 of [[grp.order.every-set-a-group]].
+**Where else.** [[grp.order.eg-well-orderings]]; the copying of an order across an injection reappears in the proof of statement 2 of [[grp.order.every-set-a-group]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $\varphi \colon \mathbb{N} \to \mathbb{Z}$ send $0 \mapsto 0$, $2k - 1 \mapsto k$ and $2k \mapsto -k$ for $k \ge 1$, so that $\varphi$ lists $\mathbb{Z}$ as $0, 1, -1, 2, -2, \dots$. Define an operation on $\mathbb{N}$ by $m \ast n = \varphi^{-1}(\varphi(m) + \varphi(n))$. Compute $3 \ast 4$, $1 \ast 1$, $5 \ast 2$ and $2 \ast 2$; find the identity element and the inverse of $6$. Is $(\mathbb{N}, \ast)$ a group?
 
 <details>
@@ -636,7 +636,7 @@ It is a group because $\varphi(m \ast n) = \varphi(m) + \varphi(n)$, so $\varphi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.03 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.03 form=compute marking=rule level=2 check=attacked -->
 **Exercise 3.** Let $n \ge 2$ and let $\pi \colon \mathbb{Z} \to \mathbb{Z}/n$ be the projection. A *right inverse* of $\pi$ is a map $s \colon \mathbb{Z}/n \to \mathbb{Z}$ with $\pi(s(C)) = C$ for every class $C$.
 
 (a) Let $n = 6$ and let $s$ send each class to its least non-negative element. For classes $a, b$ put $d(a, b) = s(a) + s(b) - s(a + b)$. Find all values of $d$, and the number of pairs $(a, b)$ with $d(a, b) \ne 0$. What is that number for general $n$?
@@ -660,7 +660,7 @@ It is a group because $\varphi(m \ast n) = \varphi(m) + \varphi(n)$, so $\varphi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.04 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.04 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 4.** For which of the following families of non-empty sets can one prove, without the axiom of choice, that a choice function exists? For each one where it can, give the choice function or the argument.
 
 (a) A family $(X_1, \dots, X_n)$ of finitely many non-empty sets.
@@ -692,7 +692,7 @@ It is a group because $\varphi(m \ast n) = \varphi(m) + \varphi(n)$, so $\varphi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.05 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.05 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 5.** Write down an explicit well-ordering of $\mathbb{Q}$ and one of $\mathbb{Z} \times \mathbb{Z}$, and list the first nineteen rationals in your ordering of $\mathbb{Q}$.
 
 <details>
@@ -714,7 +714,7 @@ $$0,\ -1,\ 1,\ -2,\ -\tfrac12,\ \tfrac12,\ 2,\ -3,\ -\tfrac13,\ \tfrac13,\ 3,\ -
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $W$ be a well-ordered set and $f \colon W \to W$ a map with $f(x) < f(y)$ whenever $x < y$.
 
 (a) Show that $f(x) \ge x$ for every $x \in W$.
@@ -728,7 +728,7 @@ $$0,\ -1,\ 1,\ -2,\ -\tfrac12,\ \tfrac12,\ 2,\ -3,\ -\tfrac13,\ \tfrac13,\ 3,\ -
 
 (b) Let $g \colon W \to W$ be an order isomorphism ([[grp.order.order-isomorphism]]). Both $g$ and $g^{-1}$ preserve strict inequalities, since they preserve $\le$ and are injective. By (a), $g(x) \ge x$ and $g^{-1}(x) \ge x$ for every $x$. Applying the order-preserving $g$ to the second gives $x = g(g^{-1}(x)) \ge g(x)$. So $g(x) = x$. If $\phi, \psi \colon V \to W$ are order isomorphisms, then $\psi^{-1} \circ \phi$ is an order isomorphism of $V$ to itself, hence the identity, and $\phi = \psi$.
 
-(c) The translation $t(n) = n + 1$ is an order isomorphism of $\mathbb{Z}$, with inverse $n \mapsto n - 1$. Its inverse satisfies $t^{-1}(n) < n$ for every $n$, so the set $S$ of (a), formed for $t^{-1}$, is all of $\mathbb{Z}$, which has no least element. The step that breaks is "$S$ has a least element"; nothing else in (a) used the well-ordering.
+(c) The translation $t(n) = n - 1$ is an order isomorphism of $\mathbb{Z}$, with inverse $n \mapsto n + 1$; it preserves strict inequalities. It satisfies $t(n) < n$ for every $n$, so the conclusion of (a) fails for it, and the set $S$ of (a), formed for $t$, is all of $\mathbb{Z}$, which has no least element. The step that breaks is "$S$ has a least element"; nothing else in (a) used the well-ordering.
 
 **Techniques.** [[tech.take-a-minimal-counterexample]], in its order-theoretic form: suppose the statement fails, take the least element at which it fails, and produce a smaller one.
 
@@ -736,13 +736,13 @@ $$0,\ -1,\ 1,\ -2,\ -\tfrac12,\ \tfrac12,\ 2,\ -3,\ -\tfrac13,\ \tfrac13,\ 3,\ -
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.07 form=order-lines marking=rule level=2 check=none -->
-**Exercise 7.** Let $P$ be a poset in which every chain has a supremum, $f \colon P \to P$ a map with $x \le f(x)$ for every $x$, and $a \in P$. The lines below, in the right order, prove that $f$ has a fixed point above $a$, taking as known the *comparison lemma*: the set $M$ defined in one of the lines is a chain, a fact whose proof uses that $M$ itself has the three closure properties. Two lines do not belong. Give the order and name the two lines.
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.07 form=order-lines marking=rule level=2 check=attacked,script -->
+**Exercise 7.** Let $P$ be a poset in which every chain has a supremum, $f \colon P \to P$ a map with $x \le f(x)$ for every $x$, and $a \in P$. The lines below, in the right order, prove that $f$ has a fixed point above $a$, taking as known the *comparison lemma*: a tower that is contained in every tower is a chain. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Being a non-empty chain (it contains $a$), $M$ has a supremum $m$ in $P$, and $m \in M$ by the third closure property of $M$.
 - **B.** Call $T \subseteq P$ a tower if $a \in T$, $f(T) \subseteq T$, and $T$ contains the supremum of every chain of $P$ contained in $T$.
 - **C.** Since $f$ is order-preserving, $f(m)$ is an upper bound of $f(M)$.
-- **D.** By the comparison lemma, $M$ is a chain.
+- **D.** Since $M$ is a tower contained in every tower, the comparison lemma shows that $M$ is a chain.
 - **E.** The set $\lbrace x \in P : a \le x \rbrace$ is a tower, so towers exist; let $M$ be the intersection of all towers.
 - **F.** By the second closure property, $f(m) \in M$, so $f(m) \le m$ because $m$ is an upper bound of $M$.
 - **G.** Each of the three conditions passes to intersections, so $M$ is itself a tower, contained in every tower.
@@ -754,7 +754,7 @@ $$0,\ -1,\ 1,\ -2,\ -\tfrac12,\ \tfrac12,\ 2,\ -3,\ -\tfrac13,\ \tfrac13,\ 3,\ -
 
 **Answer.** B, E, G, D, A, F, I. Lines C and H do not belong.
 
-B defines towers, which E needs. E defines $M$, which G is about. D must follow G, because the comparison lemma is a statement about $M$ whose proof uses that $M$ is a tower. A uses that $M$ is a chain (D) and a tower (G). F uses $m \in M$ (A). I combines F with $m \le f(m)$. Line C assumes that $f$ is order-preserving, which is not a hypothesis, and is not used. Line H assumes that $P$ is finite, which is not a hypothesis either; for finite $P$ it would give a different, shorter proof.
+This is the only order that respects what each line uses. B defines towers, which E needs. E defines $M$, which G is about. D uses that $M$ is a tower, which G proves, so D follows G. A uses that $M$ is a chain (D) and has the third closure property (G). F uses $m$ (A) and the second closure property (G). I combines F with $m \le f(m)$ and uses $a \in M$. So B, E, G, D, A, F, I is forced, each line needing the one before it. Line C assumes that $f$ is order-preserving, which is not a hypothesis, and is not used. Line H assumes that $P$ is finite, which is not a hypothesis either; for finite $P$ it would give a different, shorter proof.
 
 **Techniques.** [[tech.define-the-smallest-such-object]]: line E defines $M$ as the smallest tower, the intersection of all of them.
 
@@ -762,7 +762,7 @@ B defines towers, which E needs. E defines $M$, which G is about. D must follow 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.08 form=fill-step marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.08 form=fill-step marking=rule level=3 check=attacked -->
 **Exercise 8.** In the setting of Exercise 7, call $c \in M$ *extreme* if $f(x) \le c$ for every $x \in M$ with $x < c$, and suppose it is known that for every extreme $c$ and every $x \in M$, either $x \le c$ or $f(c) \le x$. Supply the missing step in this argument.
 
 > Let $C$ be a chain of extreme elements of $M$, and $s = \sup C$. Let $x \in M$ with $x < s$. We must show $f(x) \le s$.
@@ -782,7 +782,7 @@ Each part needs its reason. *$x$ is not an upper bound of $C$*: if it were, then
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.09 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.09 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 9.** The following argument claims to prove Zorn's lemma. The axiom of choice is assumed throughout, so the choices in step (2) may all be made. Exactly one step is wrong. Which, and why? Give a poset and a sequence for which the conclusion of that step fails.
 
 > Let $P$ be a non-empty poset in which every chain has an upper bound.
@@ -808,7 +808,7 @@ Steps (1) to (4) are correct: (2) is a sequence of choices, one after another, w
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.10 form=find-flaw marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.10 form=find-flaw marking=rule level=1 check=attacked,script -->
 **Exercise 10.** The following argument claims to prove, without any form of choice, that in every poset $P$ every chain $C_0$ lies in a maximal chain. Exactly one step is wrong. Which, and why?
 
 > (1) Let $\mathcal{C}$ be the set of chains of $P$ containing $C_0$; it is non-empty, as $C_0 \in \mathcal{C}$.
@@ -832,7 +832,7 @@ The other steps are correct, and (5) would be correct if (4) were. The step work
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Assume Zorn's lemma. Prove the axiom of choice directly, without passing through Hausdorff's principle, Tukey's lemma or the well-ordering theorem.
 
 <details>
@@ -852,7 +852,7 @@ Only one choice was made outside Zorn's lemma, the single element $x$ in the fin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Assume Tukey's lemma. Prove Hausdorff's maximality principle directly. (The set of chains containing a given chain $C_0$ is not of finite character; find a set of subsets that is.)
 
 <details>
@@ -872,7 +872,7 @@ The set of chains containing $C_0$ is not itself of finite character, because it
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be a group generated by finitely many elements $g_1, \dots, g_n$, and let $H$ be a proper subgroup. Let $\mathcal{F}$ be the set of subsets $S \subseteq G$ with $\langle H \cup S \rangle \ne G$.
 
 (a) Show that $\mathcal{F}$ has finite character.
@@ -894,7 +894,7 @@ The set of chains containing $C_0$ is not itself of finite character, because it
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Assume the axiom of choice. Let $\le$ be a partial order on a set $X$. Show that there is a total order on $X$ that contains $\le$, that is, in which $x \le y$ still implies that $x$ is below $y$.
 
 <details>
@@ -922,7 +922,7 @@ So $R' \in \mathcal{O}$ and $R \subsetneq R'$, against maximality. Hence $R$ is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.**
 
 (a) Assume the axiom of choice. Show that for any two sets $A$ and $B$ there is an injective map $A \to B$ or an injective map $B \to A$.
@@ -941,7 +941,7 @@ So $R' \in \mathcal{O}$ and $R \subsetneq R'$, against maximality. Hence $R$ is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.16 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.16 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 16.** True or false? Give a proof or a witness.
 
 (a) Every subset of a well-ordered set is well-ordered in the induced order.
@@ -970,11 +970,11 @@ So $R' \in \mathcal{O}$ and $R \subsetneq R'$, against maximality. Hence $R$ is 
 
 **Techniques.** None from the registry. Each part is settled from the definition or by the witness $\mathbb{N} \oplus \lbrace \infty \rbrace$ or a two-element antichain.
 
-**Where else.** Part (b) is used in Proof B of statement 2 of [[grp.order.every-set-a-group]]; part (e) is the successor of (O1) in Proof B of [[grp.order.bourbaki-witt]]; Exercise 1(d).
+**Where else.** Part (b) is used in the proof of statement 2 of [[grp.order.every-set-a-group]]; part (e) is the successor of (O1) in Proof B of [[grp.order.bourbaki-witt]]; Exercise 1(d).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $P$ be a poset in which every chain has a supremum, let $f \colon P \to P$ be order-preserving, and let $a \in P$ satisfy $a \le f(a)$.
 
 (a) Show that $f$ has a fixed point $m$ with $a \le m$.
@@ -999,7 +999,7 @@ By [[grp.order.bourbaki-witt]] applied to $Q$, the restriction of $f$ and the el
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.18 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.18 form=prove marking=judged level=2 check=attacked -->
 **Exercise 18.** Call a total order $\le$ on a group $G$ *right-invariant* if $a < b$ implies $ac < bc$ for all $a, b, c \in G$.
 
 (a) Show that if $G$ has a right-invariant total order, then no element of $G$ other than $e$ has finite order.
@@ -1021,7 +1021,7 @@ By [[grp.order.bourbaki-witt]] applied to $Q$, the restriction of $f$ and the el
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.19 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.19 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 19.** Assume the axiom of choice. Find a non-empty poset in which every chain has an upper bound, together with a map $f$ from the poset to itself with $x \le f(x)$ for every $x$ and no fixed point; or show that there is none.
 
 <details>
@@ -1039,7 +1039,7 @@ So, given the axiom of choice, upper bounds of chains are enough for the conclus
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.20 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.20 form=explore marking=judged level=3 check=attacked -->
 **Exercise 20.** Some arguments of this cluster make infinitely many choices. Call a principle *countable choice* (CC) if it says that every family of non-empty sets indexed by $\mathbb{N}$ has a choice function, and *dependent choice* (DC) if it says: whenever $R$ is a relation on a non-empty set $X$ such that every $x$ has some $y$ with $x \mathrel{R} y$, there is a sequence $x_0 \mathrel{R} x_1 \mathrel{R} x_2 \mathrel{R} \cdots$.
 
 (a) Go through these places and say for each whether it uses no choice, only DC or CC, or the full axiom: the passage from the ascending chain condition to the maximal condition ([[grp.order.acc-iff-maximal-condition]]); the existence of a maximal element above every element of a finite poset ([[grp.order.finite-poset-has-maximal]]); maximal subgroups of finitely generated groups ([[grp.order.maximal-subgroup-exists]]); bases of vector spaces ([[grp.order.basis-exists]]); right inverses of surjections ([[grp.order.one-sided-inverses]]); the witness of [[grp.order.false-countable-chains-suffice]].
@@ -1053,7 +1053,7 @@ So, given the axiom of choice, upper bounds of chains are enough for the conclus
 
 - *ACC to maximal condition*: DC. If a non-empty subset had no maximal element, the relation $x < y$ on it would satisfy the hypothesis of DC, and the sequence DC provides is an infinite strictly ascending sequence. Each step depends on the one before. (It is known, and quoted, that this passage for all posets is equivalent to DC over ZF.)
 - *Finite posets*: no choice. The climb of [[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]] makes finitely many choices, and the induction of the other proof makes one choice per step.
-- *Maximal subgroups of finitely generated groups*: no choice. A finitely generated group is countable, and an enumeration of it, fixed once, lets one run through its elements and adjoin each one unless that would bring in the avoided generator ([[grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group]]). The proof with Zorn's lemma uses the full axiom, but it can be avoided.
+- *Maximal subgroups of finitely generated groups*: no choice ([[grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group]]). First $H$ is enlarged, with no choice, by adding the generators to it one at a time in their given order and stopping just before the subgroup becomes $G$ ([[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]]); this gives a proper subgroup $H'$ and an element $x \notin H'$ with $G = \langle H' \cup \lbrace x \rbrace \rangle$. A finitely generated group is countable, and listing the words in the generators by length gives an enumeration of it by a rule. Starting from $H'$, one runs through the list and adjoins each element unless that would bring in $x$. The union $M$ avoids $x$ and every subgroup strictly containing $M$ contains $x$; as it also contains $H'$, it is $G$, so $M$ is a maximal subgroup containing $H$. The enlargement matters: avoiding a fixed generator without it can stop too early. In $\mathbb{Z}^2$ with $H = 0$, avoiding $e_1 = (1, 0)$, a list that starts $(1, 2), (2, 0)$ adjoins both and ends at the kernel of $\mathbb{Z}^2 \to \mathbb{Z}/4$, $(a, b) \mapsto 2a + b$, which avoids $e_1$ and admits nothing more without $e_1$, but lies in the proper subgroup of index $2$ of the $(a, b)$ with $b$ even. The proof with Zorn's lemma uses the full axiom, but it can be avoided.
 - *Bases*: the full axiom. It is a theorem, quoted here, that "every vector space has a basis" implies the axiom of choice over ZF (Blass, 1984), and it is consistent with ZF together with DC that $\mathbb{R}$ has no basis over $\mathbb{Q}$ (a basis gives a transversal of $\mathbb{Q}$ in $\mathbb{R}$, [[grp.order.eg-transversals-of-q-in-r]], and the result quoted in the pair holds in a model of DC).
 - *Right inverses of all surjections*: the full axiom, by [[grp.order.choice-formulations]]. For a surjection onto $\mathbb{N}$ only CC is needed.
 - *The countable ordinals*: CC, to show that a countable union of countable sets is countable.
@@ -1070,7 +1070,7 @@ What else a reader might find: that DC does not imply the axiom of choice (quote
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.21 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.zorn-equivalents.21 form=prove marking=judged level=4 check=attacked -->
 **Exercise 21.** Assume the axiom of choice. Let $G$ be an abelian group, written additively, in which no element other than $0$ has finite order. Show that $G$ has a total order $\le$ with $x < y$ implying $x + z < y + z$ for all $x, y, z \in G$.
 
 <details>
@@ -1106,7 +1106,7 @@ Now let $P'' = \lbrace x \in G : mx \in P' \text{ for some } m \ge 1 \rbrace$.
 
 So $P'' \in \mathcal{F}$ and $P \subseteq P''$. By maximality $P'' = P$, and $g \in P$. Hence for every $g \ne 0$, either $-g \in P$ or $g \in P$: that is (P3).
 
-The hypothesis on $G$ was used once, to rule out $ng = 0$. It cannot be dropped, by Exercise 18(a). Commutativity was used in $mk(x + y) = k(mx) + m(ky)$.
+The hypothesis on $G$ was used once, to rule out $ng = 0$. It cannot be dropped, by Exercise 18(a). Commutativity was used twice: in the closure of $P'$ under addition, $(p + ng) + (p' + n'g) = (p + p') + (n + n')g$, and in the closure of $P''$, $mk(x + y) = k(mx) + m(ky)$.
 
 **Techniques.** [[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (for the union of a chain).
 
@@ -1155,16 +1155,31 @@ Exercises 1, 8, 9, 10, 12, 16, 17, 18 and 19 use none of the registered techniqu
 - **What the lesson uses.** Posets, chains, suprema and well-orderings ([[grp.order.poset]], [[grp.order.chains-and-antichains]], [[grp.order.supremum]], [[grp.order.chain-conditions]]); families, products and transversals ([[grp.order.family]], [[grp.order.cartesian-product]], [[grp.order.transversal]]); and Zorn's lemma itself, in the form for set families ([[grp.order.zorn-for-set-families]]), which the lesson before this one derives from it. The two proofs here of [[grp.order.zorn]] are proofs of a statement made there.
 - **The round of implications.** [[grp.order.zorn-equivalents]] uses [[grp.order.bourbaki-witt]] for the step from choice to Hausdorff's principle, the first proof of [[grp.order.zorn]] for the step to Zorn's lemma, [[grp.order.tukey-finite-character]] for the step to Tukey's lemma, and partial choice functions for the way back. [[grp.order.hausdorff-maximality]] and [[grp.order.zorn]] are proved from each other with no use of choice.
 - **What specialises what.** Tukey's lemma is Zorn's lemma for set families under a condition checked on finite sets ([[grp.order.tukey-finite-character]], [[grp.order.zorn-for-set-families]]). The fixed-point theorem with a least element and an order-preserving map (Exercise 17) sits beside the Knaster–Tarski theorem ([[grp.order.knaster-tarski]]) for complete lattices.
-- **What uses it.** Every use of Zorn's lemma in group theory: maximal subgroups ([[grp.order.maximal-subgroup-exists]], proved again from Tukey's lemma in Exercise 13), bases ([[grp.order.basis-exists]]), complements of divisible subgroups ([[grp.abelian.divisible-group]]). The statement [[grp.order.every-set-a-group]] is one more equivalent of choice, stated in the language of groups, and it uses [[grp.order.well-ordering-theorem]] in its converse half.
+- **What uses it.** Every use of Zorn's lemma in group theory: maximal subgroups ([[grp.order.maximal-subgroup-exists]], proved again from Tukey's lemma in Exercise 13), bases ([[grp.order.basis-exists]]), complements of divisible subgroups ([[grp.abelian.divisible-group]]). The statement [[grp.order.every-set-a-group]] is one more equivalent of choice, stated in the language of groups. Its first half uses [[grp.order.well-ordering-theorem]], through Exercise 15(b), to find a countably infinite subset; its converse half proves the conclusion of that theorem, that every set can be well-ordered, and then applies the step W ⇒ AC.
 - **What it is easily confused with.** A total order with a least element against a well-ordering ([[grp.order.false-total-order-with-least-element]]); closure under unions of chains against finite character ([[grp.order.false-chain-unions-give-finite-character]]); Zorn's lemma against its converse ([[grp.order.false-converse-of-zorn]]); "inflationary" against "order-preserving" ([[grp.order.false-fixed-point-monotone-suffices]]); a well-ordering of a group against a well-ordering compatible with its multiplication ([[grp.order.false-translation-invariant-well-order]]).
 - **Not connected.** The lesson was searched for a link to the forward lessons on lattices ([[grp.order.lattice]], [[grp.order.subgroup-lattice]], [[grp.order.modular-lattice]]) beyond the Knaster–Tarski theorem, and none was found that a proof here uses.
 
 ## Check record
 
-**Attack.** No attack has happened yet. No second agent has re-derived any proof or solution in this file, so no unit is marked `attacked`, and nothing here has been read by a mathematician. The lesson is marked hard, and the places most in need of an attacker's attention are Proof A of [[grp.order.bourbaki-witt]] (the two lemmas), Proof A of [[grp.order.well-ordering-theorem]] (the union of a chain), the outlines and what they quote, and Exercises 8, 14 and 21.
+**Attack, round 1.** On 5 December 2026 one attacker, given only this file, read the whole lesson, so every unit has been examined and every unit is marked `attacked`. It found no false claim and no broken step in the main chain. It confirmed line by line Proof A of [[grp.order.bourbaki-witt]] (the towers, both lemmas and the fixed point), and checked it by its own brute force over 8841 cases on all posets with at most four points; the formulations of choice; both proofs of Hausdorff's principle, of Zorn's lemma and of the well-ordering theorem; Tukey's lemma and the round of implications; both statements of [[grp.order.every-set-a-group]] with their *Status* lines; the conventions on non-empty chains; every claim about choice and dependent choice; every witness of a false statement; and Exercises 1 to 6, 8 to 19 and 21, several by script. It raised 12 objections: 5 unclear and 7 nits. The writer re-derived each before acting on it and accepted all 12. None is open and no unit is disputed.
+
+1. **[[grp.order.bourbaki-witt]]**, fourth bullet (unclear; an error if read as a claim in ZF). It said flatly that "every chain" cannot be weakened to "every countable chain", but the lesson does not assume choice, and the only witness, $\omega_1$ in [[grp.order.false-countable-chains-suffice]], needs countable choice; without it the weakened theorem may not be refutable. Checked: the witness does use countable choice (to make a countable union of countable sets countable), and nothing else in the lesson refutes the weakened statement in ZF. *Fixed:* the bullet now says that neither hypothesis can be dropped (the witness $\mathbb{N}$ needs no choice) and that, assuming countable choice, "every chain" cannot be weakened to "every countable chain", the witness for that using countable choice and the lesson making no claim about ZF alone. The false-statement unit now adds that whether ZF alone refutes the weakened statement is not settled here; no claim is made about particular models.
+2. **[[grp.order.bourbaki-witt.proof-iterate-through-the-ordinals]]** (nit). "$x_\alpha < f(x_\alpha) = x_{\alpha+1}$ for every such $\alpha$" names $x_{\alpha+1}$, which is undefined when $\alpha + 1 = h(P)$, and (O3) allows $h(P)$ to be a successor. Checked and confirmed. *Fixed:* the step now says $x_\alpha < f(x_\alpha)$ for every $\alpha < h(P)$, and for $\beta < \gamma < h(P)$ uses $\beta + 1 \le \gamma$ (by (O1)), so that $x_{\beta+1}$ is defined and $x_\beta < x_{\beta+1} \le x_\gamma$.
+3. **[[grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain]]**, "Where the hypotheses were used" (nit). The list of uses of "inflationary" omitted (T3) of Lemma 2, where $c \le f(c) \le x$ is used. Checked and confirmed. *Fixed:* the list now names (T2) and (T3) of Lemma 2, with the two bounds used.
+4. **[[grp.order.eg-transversals-of-q-in-r]]**, third bullet (unclear). It applied [[grp.order.basis-exists]] to $\mathbb{R}$ over $\mathbb{Q}$, which needs choice, without saying so, though the Conventions promise that every use of choice is marked. Checked and confirmed. *Fixed:* "by the axiom of choice, through [[grp.order.basis-exists]], it extends to a basis".
+5. **[[x.grp.order.zorn-equivalents.06]]** (c) (unclear). The exercise asks for an isomorphism and where the argument of (a) breaks for it; the solution gave $t(n) = n + 1$, for which $t(x) \ge x$ holds, and then analysed $t^{-1}$. Checked and confirmed. *Fixed:* the solution now gives $t(n) = n - 1$, for which $t(n) < n$ everywhere, so the set $S$ of (a) is all of $\mathbb{Z}$.
+6. **[[x.grp.order.zorn-equivalents.07]]** (unclear: the key was narrower than the exercise). With the comparison lemma "taken as known" as a fact about $M$, line D needs only that $M$ is defined (E), so B, E, D, G, A, F, I was also defensible; the key's "D after G" rested on a phrase in the preamble. Checked: with the old wording exactly two orders were valid. *Fixed:* the comparison lemma is now stated as "a tower that is contained in every tower is a chain", and D reads "Since $M$ is a tower contained in every tower, the comparison lemma shows that $M$ is a chain", so D uses G. The solution lists what each line uses and says the order is forced. The script now lists the orders of the seven lines that respect these uses and asserts that B, E, G, D, A, F, I is the only one, so the unit is marked `attacked,script`.
+7. **[[x.grp.order.zorn-equivalents.21]]** (nit). "Commutativity was used in $mk(x+y) = k(mx)+m(ky)$" was incomplete: the closure of $P'$, $(p + ng) + (p' + n'g) = (p + p') + (n + n')g$, also uses it. Checked and confirmed (the other steps, such as $(y + z) - (x + z) = y - x$, hold in any group). *Fixed:* the remark now names both places.
+8. **[[x.grp.order.zorn-equivalents.20]]** (a) (unclear). "Adjoin each one unless that would bring in the avoided generator" is wrong with a fixed generator of $G$: in $G = \mathbb{Z}^2$ with $H = 0$, avoiding $e_1$ along a list starting $(1, 2), (2, 0)$ stops at the kernel of $\mathbb{Z}^2 \to \mathbb{Z}/4$, $e_1 \mapsto 2$, $e_2 \mapsto 1$, which is maximal with respect to avoiding $e_1$ but lies in the preimage of $\lbrace 0, 2 \rbrace$. It is right only once $H$ has been enlarged so that $G = \langle H, g \rangle$. Checked and confirmed. Lesson 07 ([[grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group]]) does make that enlargement, to $H'$ and $x$ with $G = \langle H' \cup \lbrace x \rbrace \rangle$, before it enumerates, so the flaw was in this summary only. *Fixed:* the bullet now describes the procedure as lesson 07 does: enlarge $H$ to $H'$ and $x$ by adding the generators in order (citing [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]]), enumerate the words by length, adjoin each element unless it brings in $x$, and conclude that the union is a maximal subgroup; it also gives the witness in $\mathbb{Z}^2$ to show why the enlargement matters. The script checks that witness on a box of integer points (an instance).
+9. **Front matter**, connection "[[grp.order.every-set-a-group]] uses [[grp.order.well-ordering-theorem]]", and the Connections bullet "What uses it" (nit). Statement 2 does not use the well-ordering theorem: it proves its conclusion and then applies W ⇒ AC; statement 1 uses it, through Exercise 15(b). Checked and confirmed. *Fixed:* the reason and the bullet now say exactly this.
+10. **[[x.grp.order.zorn-equivalents.01]]** and **[[x.grp.order.zorn-equivalents.16]]**, "Where else" (nit). Both cited "Proof B of statement 2", but statement 2 has one proof. Checked and confirmed. *Fixed:* "the proof of statement 2".
+11. **[[grp.order.eg-finite-character-families]]**, non-example (nit). The reason needed an element $a \ne e$, which misses the trivial group. Checked and confirmed. *Fixed:* the reason is now that the empty set is a finite subset of every subgroup and never a subgroup, since a subgroup contains $e$; the script asserts this in $S_3$.
+12. **Check record**, "Quoted results" (nit). It omitted the result quoted in Exercise 20(b), that countable choice for families of sets of reals is not provable in ZF. Checked and confirmed; the paragraph also placed Tarski's theorem in Exercise 20, where it does not appear. *Fixed:* both are corrected below.
+
+**Units whose text changed after round 1.** For the unclear points (objections 1, 4, 5, 6, 8): [[grp.order.bourbaki-witt]], [[grp.order.false-countable-chains-suffice]], [[grp.order.eg-transversals-of-q-in-r]], [[x.grp.order.zorn-equivalents.06]], [[x.grp.order.zorn-equivalents.07]], [[x.grp.order.zorn-equivalents.20]]. For the nits (objections 2, 3, 7, 9, 10, 11, 12): [[grp.order.bourbaki-witt.proof-iterate-through-the-ordinals]], [[grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain]], [[x.grp.order.zorn-equivalents.21]], [[x.grp.order.zorn-equivalents.01]], [[x.grp.order.zorn-equivalents.16]], [[grp.order.eg-finite-character-families]]; also the front matter (`connections`, `checks`), the Connections section and this record. The script gained checks of Exercise 7, of the witness in Exercise 20(a) and of the non-example of finite character. These changes have not yet been attacked again. Nothing here has been read by a mathematician.
 
 **Outlines.** Five proof units are outlines, and say so in a *Status* line: Proof B of [[grp.order.bourbaki-witt]], Proof B of [[grp.order.zorn]] and Proof B of [[grp.order.well-ordering-theorem]] quote three facts about ordinals ((O1) the ordinals are well-ordered, (O2) transfinite recursion, (O3) Hartogs' lemma); the proof of statement 1 of [[grp.order.every-set-a-group]] quotes (C1) $X \times X \cong X$ for infinite $X$ under choice and (C2) the Schröder–Bernstein theorem; the proof of statement 2 quotes Hartogs' lemma only. The main chain is complete without them: choice gives Hausdorff's principle by the fixed-point theorem (complete, Proof A), Hausdorff gives Zorn (complete), Zorn gives Tukey (complete), Tukey gives choice (complete), Zorn gives the well-ordering theorem (complete), and a well-ordering gives choice (complete).
 
-**Quoted results of set theory.** These results are quoted and not proved: that ZF, if consistent, does not prove that $\mathbb{Q}$ has a transversal in $\mathbb{R}$ (the pair, Exercise 4); that it is consistent with ZF that $\omega_1$ is the supremum of a countable set of countable ordinals ([[grp.order.false-countable-chains-suffice]]); that (C1) is equivalent to choice (Tarski), and that the existence of bases implies choice (Blass) (Exercise 20); and the statements about dependent choice in Exercise 20. Each is marked as quoted where it appears.
+**Quoted results of set theory.** These results are quoted and not proved: that ZF, if consistent, does not prove that $\mathbb{Q}$ has a transversal in $\mathbb{R}$ (the pair, Exercise 4); that it is consistent with ZF that $\omega_1$ is the supremum of a countable set of countable ordinals ([[grp.order.false-countable-chains-suffice]]); that (C1) is equivalent to choice (Tarski; the comparison after the proofs of [[grp.order.every-set-a-group]]); that the existence of bases implies choice (Blass) (Exercise 20); that countable choice for families of sets of reals is not provable in ZF (Exercise 20(b)); and the statements about dependent choice in Exercise 20. Each is marked as quoted where it appears.
 
-**Script.** `checks/zorn_equivalents.py` asserts, by brute force: the fixed-point theorem on every poset with at most five points (there are 1, 3, 19, 219 and 4231 of them on 1 to 5 labelled points) and every inflationary map, including that the least tower from each point is a chain, that every element of it is extreme, that Lemma 1 holds, and that its supremum is fixed (an instance check, not a proof, so [[grp.order.bourbaki-witt]] is not marked `script`); the witness of [[grp.order.false-fixed-point-monotone-suffices]]; the witnesses in $C_2$ of [[grp.order.false-translation-invariant-well-order]] and [[grp.order.false-chain-unions-give-finite-character]]; and the answers to Exercises 2 (the six values asked for; associativity is checked on $\lbrace 0, \dots, 39 \rbrace$ only, and the group axioms are proved in the text by transport) and 10. These five units are marked `script`. The script also checks instances only, which do not earn the mark: Case 1 of the pair on a window of $\mathbb{Z}$; the example [[grp.order.eg-least-residues]] for $2 \le n \le 12$; the bijection of [[grp.order.eg-group-structures-by-transport]] on $\mathbb{N}$ with the extra point; Exercise 3 (part (a) for $n = 6$ in full, but the general count only for $n \le 8$, and parts (b) and (c) for $n \le 6$ and right inverses with values in a window); Exercise 9 (the first $200$ terms of the witness); Exercise 5 (the first nineteen rationals, injectivity and the sizes of the levels up to height $30$, and the levels of $\mathbb{Z} \times \mathbb{Z}$ up to $20$); [[grp.order.eg-well-orderings]] on windows; [[grp.order.eg-finite-character-families]] in $S_3$; [[grp.order.false-union-of-well-orders]] for the first thirty sets; the group of finite subsets of a three-element set under symmetric difference and a finite shadow of the injection in statement 2 of [[grp.order.every-set-a-group]]; Exercise 6 on chains with at most seven elements; Exercise 13 in $S_3$ and $D_4$; Exercise 14 and Exercise 17 on all posets with at most four points; Exercise 16(b) and (d) on small cases; and Exercise 18(a), (b) on $C_2$, $C_3$, $C_4$, $V_4$ and $S_3$. Every other unit is about infinite sets or is a general proof, and is marked `none`.
+**Script.** `checks/zorn_equivalents.py` asserts, by brute force: the fixed-point theorem on every poset with at most five points (there are 1, 3, 19, 219 and 4231 of them on 1 to 5 labelled points) and every inflationary map, including that the least tower from each point is a chain, that every element of it is extreme, that Lemma 1 holds, and that its supremum is fixed (an instance check, not a proof, so [[grp.order.bourbaki-witt]] is not marked `script`); the witness of [[grp.order.false-fixed-point-monotone-suffices]]; the witnesses in $C_2$ of [[grp.order.false-translation-invariant-well-order]] and [[grp.order.false-chain-unions-give-finite-character]]; and the answers to Exercises 2 (the six values asked for; associativity is checked on $\lbrace 0, \dots, 39 \rbrace$ only, and the group axioms are proved in the text by transport), 7 (that exactly one order of the seven lines respects what each line uses) and 10. These six units are marked `script`. The script also checks instances only, which do not earn the mark: Case 1 of the pair on a window of $\mathbb{Z}$; the example [[grp.order.eg-least-residues]] for $2 \le n \le 12$; the bijection of [[grp.order.eg-group-structures-by-transport]] on $\mathbb{N}$ with the extra point; Exercise 3 (part (a) for $n = 6$ in full, but the general count only for $n \le 8$, and parts (b) and (c) for $n \le 6$ and right inverses with values in a window); Exercise 9 (the first $200$ terms of the witness); Exercise 5 (the first nineteen rationals, injectivity and the sizes of the levels up to height $30$, and the levels of $\mathbb{Z} \times \mathbb{Z}$ up to $20$); [[grp.order.eg-well-orderings]] on windows; [[grp.order.eg-finite-character-families]] in $S_3$, including that the empty set is no subgroup; [[grp.order.false-union-of-well-orders]] for the first thirty sets; the group of finite subsets of a three-element set under symmetric difference and a finite shadow of the injection in statement 2 of [[grp.order.every-set-a-group]]; Exercise 6 on chains with at most seven elements; Exercise 13 in $S_3$ and $D_4$; Exercise 14 and Exercise 17 on all posets with at most four points; Exercise 16(b) and (d) on small cases; Exercise 18(a), (b) on $C_2$, $C_3$, $C_4$, $V_4$ and $S_3$; and the witness in $\mathbb{Z}^2$ of Exercise 20(a) on a box of integer points. Every other unit is about infinite sets or is a general proof, and is marked `attacked` only.

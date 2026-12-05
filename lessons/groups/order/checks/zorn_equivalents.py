@@ -493,4 +493,34 @@ assert all(sup({x}, [0, 1], leq) == x for x in (0, 1))
 assert not any(all(leq(y, g) for y in (0, 1)) for g in (0, 1))
 done("x.grp.order.zorn-equivalents.16 (finite shadows)")
 
+# x.grp.order.zorn-equivalents.07: the lines B, E, G, D, A, F, I and what each uses (C and
+# H do not belong). Exactly one order of the seven lines respects the dependencies.
+uses7 = {"B": set(), "E": {"B"}, "G": {"E"}, "D": {"G"}, "A": {"D", "G"},
+         "F": {"A", "G"}, "I": {"F", "A"}}
+valid7 = ["".join(o) for o in permutations(uses7)
+          if all(o.index(u) < o.index(l) for l in o for u in uses7[l])]
+assert valid7 == ["BEGDAFI"]
+done("x.grp.order.zorn-equivalents.07")
+
+
+# x.grp.order.zorn-equivalents.20 (a), the warning (instance): in Z^2 with H = 0, avoiding
+# e1 = (1, 0) along a list starting (1, 2), (2, 0) reaches K = {(a, b) : 2a + b = 0 mod 4},
+# which avoids e1, and every subgroup strictly above it contains e1, but K lies strictly
+# inside the proper subgroup {(a, b) : b even}. Checked on a box of integer points.
+box = [(a_, b_) for a_ in range(-12, 13) for b_ in range(-12, 13)]
+span = {(i * 1 + j * 2, i * 2 + j * 0) for i in range(-30, 31) for j in range(-30, 31)}
+K_box = {v for v in box if (2 * v[0] + v[1]) % 4 == 0}
+assert K_box == {v for v in box if v in span}            # <(1,2), (2,0)> = K on the box
+assert (1, 0) not in K_box
+# subgroups strictly above K correspond to non-zero subgroups of Z/4, all containing 2,
+# the image of e1
+assert (2 * 1 + 0) % 4 == 2 and all(2 in {(k * g) % 4 for k in range(4)} for g in (1, 2, 3))
+assert K_box < {v for v in box if v[1] % 2 == 0} and (0, 1) not in {v for v in box if v[1] % 2 == 0}
+done("x.grp.order.zorn-equivalents.20 (instance: the warning in (a))")
+
+# grp.order.eg-finite-character-families, non-example: the empty set is a finite subset of
+# every subgroup of S_3 and is not a subgroup.
+assert all(frozenset() <= H for H in subgroups(S3)) and frozenset() not in subgroups(S3)
+done("grp.order.eg-finite-character-families (non-example: the empty set)")
+
 print("all checks passed")

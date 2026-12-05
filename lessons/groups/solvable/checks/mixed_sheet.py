@@ -441,6 +441,9 @@ def check_triangular_solvable():
         dl = len(B.derived_series()) - 1
         assert B.is_solvable()
         assert dl <= 1 + math.ceil(math.log2(n)) and dl <= n
+        # the logarithmic bound is attained when p > 2 (here n <= 3, where it equals the bound n of Proof B)
+        if p > 2:
+            assert dl == 1 + math.ceil(math.log2(n)) == n
         # Proof A: B' <= U(1), U(m)' <= U(2m)
         assert B.derived(B.G) <= band(B, n, 1)
         for m in range(1, n):
@@ -458,7 +461,14 @@ def check_triangular_solvable():
             assert phi(XY) == (top, phi(X)[1] * phi(Y)[1] % p)
     K = frozenset(k for k, A in enumerate(B.el) if phi(A) == (((1, 0), (0, 1)), 1))
     assert len(K) == 9 and B.is_abelian(K) and B.is_normal(K)
+    # comparison after Proof B: over F_2 the derived lengths of B_1..B_4 are 0, 1, 2, 2, against bounds 1, 2, 3, 3
+    up = "grp.solvable.triangular-matrices-solvable.proof-induct-on-the-size-through-the-last-column"
+    dls = [len(borel(n, 2).derived_series()) - 1 for n in (1, 2, 3, 4)]
+    assert dls == [0, 1, 2, 2]
+    assert [1 + math.ceil(math.log2(n)) for n in (1, 2, 3, 4)] == [1, 2, 3, 3]
+    assert [1 + math.ceil(math.log2(n)) for n in (1, 2, 3)] == [1, 2, 3]
     done(u, "(sanity: six groups B_n(F_p); the maps of both proofs on B_3(F_3))")
+    done(up, "(sanity: the derived lengths of B_1..B_4 over F_2 in the comparison)")
 
 
 # ---------------------------------------------------------------- example and false statements
@@ -794,6 +804,9 @@ def check_x16():
     assert SL.core(Q) == Q
     # every other subgroup lies in one of these
     assert all(any(H <= X for X in M) for H in SL.subgroups() if len(H) < 24)
+    # why orders 8 and 6 are maximal: the proper multiples of 8 and of 6 dividing 24
+    assert [d for d in range(9, 24) if 24 % d == 0 and d % 8 == 0] == []
+    assert [d for d in range(7, 24) if 24 % d == 0 and d % 6 == 0] == [12]
     done(u)
 
 
@@ -853,6 +866,11 @@ def check_x20():
 def check_x21():
     u = "x.grp.solvable.mixed-sheet.21"
     assert SL.max_abelian_normal() == [SL.centre()] and SL.centraliser(SL.centre()) == SL.G
+    # where the proof of (b) fails in (a): G/A is A_4-like, not supersolvable, no non-trivial cyclic normal subgroup
+    GA = SL.quotient(SL.centre())
+    assert GA.n == 12 and not GA.supersolvable() and normal_orders(GA) == [1, 4, 12]
+    assert not any(GA.is_cyclic(N) for N in GA.normal_subgroups() if len(N) > 1)
+    assert GA.element_orders() == A4.element_orders()
     for G in [direct(S3, S3), DIC3, D4, D6, direct(C3, S3), borel(2, 5), borel(3, 2), Q8]:
         assert G.supersolvable()
         for A in G.max_abelian_normal():

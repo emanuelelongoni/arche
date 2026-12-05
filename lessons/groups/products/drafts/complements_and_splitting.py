@@ -14,8 +14,8 @@ from itertools import permutations, product
 from math import comb, factorial, gcd
 
 
-def done(unit):
-    print("ok", unit)
+def done(unit, note=""):
+    print("ok", unit, note) if note else print("ok", unit)
 
 
 # ---------------------------------------------------------------------------
@@ -306,8 +306,8 @@ def check_theorems():
             # conjugates of H are complements, and the G-conjugates are the N-conjugates
             assert {G.conj_set(g, H) for g in G.elements} == {G.conj_set(n, H) for n in N}
             assert all(G.conj_set(g, H) in comps for g in G.elements)
-    done("grp.products.split-iff-section")
-    done("grp.products.complements-are-isomorphic")
+    done("grp.products.split-iff-section", "(instances only)")
+    done("grp.products.complements-are-isomorphic", "(instances only)")
 
     # crossed homomorphisms: brute force equals the maps read off from the complements
     for G, N, H in ((D4, R, D4.gen([(0, 1)])), (S4, V4, S4.gen([perm([(1, 2)], 4), perm([(1, 2, 3)], 4)]))):
@@ -319,16 +319,15 @@ def check_theorems():
         for n in N:
             delta = {h: G.mul(n, G.inv(G.conj(h, n))) for h in H}
             assert frozenset(G.mul(delta[h], h) for h in H) == G.conj_set(n, H)
-    done("grp.products.complements-and-crossed-homomorphisms")
-    done("grp.products.crossed-homomorphism")
+    done("grp.products.complements-and-crossed-homomorphisms", "(instances only)")
+    done("grp.products.crossed-homomorphism", "(instances only)")
 
     # retraction onto a normal subgroup: C_6 onto its subgroup of order 2, D_6 onto its centre
     C6 = cyclic(6)
     r = {x: 3 * (x % 2) for x in C6.elements}
     assert C6.is_hom_to(C6, r) and r[3] == 3 and r[0] == 0
-    done("grp.products.retraction-gives-direct-factor")
-    done("grp.products.infinite-cyclic-quotient-splits")  # proved, nothing finite to compute
-
+    done("grp.products.retraction-gives-direct-factor", "(instances only)")
+    
     # intermediate subgroups and quotients: S_4 over V_4 with K = A_4, and D_6 over <r> mod <r^3>
     H = S4.gen([perm([(1, 2)], 4), perm([(1, 2, 3)], 4)])
     A4 = frozenset(p for p in S4.elements if sign(p) == 1)
@@ -340,7 +339,7 @@ def check_theorems():
     HM = {cosetM(x) for x in D6.product_set(Hs, M)}
     NM = {cosetM(x) for x in N6}
     assert len(HM) == 2 and len(NM) == 3 and len(HM & NM) == 1
-    done("grp.products.complements-in-intermediate-and-quotient")
+    done("grp.products.complements-in-intermediate-and-quotient", "(instances only)")
 
 
 # ---------------------------------------------------------------------------
@@ -371,6 +370,11 @@ def check_examples():
     H = stabs[3]
     cent = [v for v in V4 if all(S4.mul(v, h) == S4.mul(h, v) for h in H)]
     assert cent == [S4.e]
+    for v in V4:  # v Stab(4) v^-1 = Stab(v(4)), and V_4 moves 4 to every point
+        assert S4.conj_set(v, H) == stabs[v[3]]
+    assert {v[3] for v in V4} == {0, 1, 2, 3}
+    assert sorted(S4.order(p) for p in S4.elements).count(2) == 9
+    assert all(cycle_type(p) in ((2, 1, 1), (2, 2)) for p in S4.elements if S4.order(p) == 2)
     done("grp.products.eg-complements-of-klein-in-s4")
 
     # D_4 over <r>: four complements <r^i s>, classes {<s>, <r^2 s>}, {<rs>, <r^3 s>}
@@ -389,6 +393,15 @@ def check_examples():
     # H_d for d(s) = r^i is <r^i s>
     for i in range(4):
         assert D4.mul((i, 0), s) == (i, 1)
+    # as permutations of the corners: r = (1 2 3 4), s = (2 4)
+    r_, s_ = perm([(1, 2, 3, 4)], 4), perm([(2, 4)], 4)
+    r2 = perm_mul(r_, r_)
+    assert perm_mul(r2, s_) == perm([(1, 3)], 4)
+    assert perm_mul(r_, s_) == perm([(1, 2), (3, 4)], 4)
+    assert perm_mul(perm_mul(r2, r_), s_) == perm([(1, 4), (2, 3)], 4)
+    assert perm_mul(perm_mul(s_, r_), s_) == perm_mul(r2, r_)
+    # C_N(H) = {e, r^2}
+    assert [i for i in range(4) if (-i) % 4 == i] == [0, 2]
     done("grp.products.eg-complements-in-d4")
 
     # Q_8 in SL_2(F_3) and GL_2(F_3)
@@ -430,6 +443,22 @@ def check_examples():
     # the classes are {conjugates of H} and {conjugates of H'}
     assert {frozenset(c) for c in clsGL} == {frozenset(GL.conj_set(g, H) for g in GL.elements),
                                              frozenset(GL.conj_set(g, Hp) for g in GL.elements)}
+    # elements of order 3 of GL_2(F_3) have determinant 1; four subgroups P of order 3
+    o3 = [m for m in GL.elements if GL.order(m) == 3]
+    assert len(o3) == 8 and all(det3(m) == 1 for m in o3)
+    Ps = {GL.gen([m]) for m in o3}
+    assert len(Ps) == 4
+    P = GL.gen([u])
+    NP = frozenset(g for g in GL.elements if GL.conj_set(g, P) == P)
+    assert len(NP) == 12 and NP == GL.gen([u, v, mI])
+    assert NP & Q == {I, mI}
+    for Pp in Ps:
+        assert sum(1 for K in compsGL if Pp <= K) == 2
+    order6 = [K for K in GL.subgroups() if len(K) == 6 and P <= K and K <= NP]
+    assert sorted(order6, key=sorted) == sorted([H, Hp, GL.gen([u, mI])], key=sorted)
+    assert GL.gen(Q) == Q and mat_mul3(j_, i_) == GL.inv(k_)
+    # H' = H_d with d(h) = I or -I according to det h
+    assert Hp == frozenset((h if det3(h) == 1 else GL.mul(mI, h)) for h in H)
     done("grp.products.eg-quaternion-in-sl2-and-gl2-f3")
 
     # Z x| C_2: reflections x -> -x + k; conjugation by translations and reflections keeps k mod 2
@@ -618,6 +647,10 @@ def check_exercises():
         for P in pairings:
             assert partner_of_4(act(p, P)) == p[partner_of_4(P)]
     assert len(S4.complements(V4s)) == 4
+    swap13 = {0: 2, 1: 1, 2: 0}  # labels 1 and 3 (0 and 2 here) exchanged: P_1 and P_3 swapped
+    [sigma] = [p for p in stab4 if all(p[i] == swap13[i] for i in range(3))]
+    assert sigma == perm([(1, 3)], 4)
+    assert act(sigma, pairings[0]) == pairings[2] and act(sigma, pairings[1]) == pairings[1]
     done("x.grp.products.complements-and-splitting.04")
 
     # 05: subgroups K of S_4 containing V_4
@@ -676,8 +709,17 @@ def check_exercises():
     assert D4.gen([(0, 1)]) in subgroup_of(D4, Nn).complements(M)
     assert not D4.complements(M)
     # (b) C_3 x| Z with inversion: x = (0, 1) and a = (1, 0) do not commute (check in C_3 x|_{-1} C_2 image)
-    G = cyclic_semidirect(3, 2, 2)
-    assert G.mul((1, 0), (0, 1)) != G.mul((0, 1), (1, 0))
+    def zmul(a, b):  # Z/3 x| Z, the generator of Z acting by inversion
+        return ((a[0] + (-1) ** (a[1] % 2) * b[0]) % 3, a[1] + b[1])
+    assert zmul((1, 0), (0, 1)) == (1, 1) and zmul((0, 1), (1, 0)) == (2, 1)
+    for x_ in range(3):
+        for k_ in range(-4, 5):
+            for y_ in range(3):
+                for l_ in range(-4, 5):
+                    for z_ in range(3):
+                        for m_ in range(-3, 4):
+                            a_, b_, c_ = (x_, k_), (y_, l_), (z_, m_)
+                            assert zmul(zmul(a_, b_), c_) == zmul(a_, zmul(b_, c_))
     # (c) C_4 x C_2: N = 1 x C_2 has complement C_4 x 1; K = <(2,0), (0,1)> contains N and has none
     C42 = abelian(4, 2)
     Nc = C42.gen([(0, 1)])
@@ -721,8 +763,18 @@ def check_exercises():
         assert common == (b * c) * x == (a * d) * y and common != 0
     done("x.grp.products.complements-and-splitting.10")
 
-    # 11: instance: in D_6 the centre <r^3> has the complements found in 02, both normal
+    # 19: instance: in D_6 the centre <r^3> has the complements found in 02, both normal
     assert all(D6.is_normal(K) for K in D6.complements(D6.centre()))
+    done("x.grp.products.complements-and-splitting.19", "(an instance only)")
+
+    # 11: the integer Heisenberg group M(a, b, c) = [[1, a, c], [0, 1, b], [0, 0, 1]]
+    import sympy
+    a1, b1, c1, a2, b2, c2 = sympy.symbols("a1 b1 c1 a2 b2 c2", integer=True)
+    Mx = lambda a, b, c: sympy.Matrix([[1, a, c], [0, 1, b], [0, 0, 1]])
+    assert sympy.expand(Mx(a1, b1, c1) * Mx(a2, b2, c2) - Mx(a1 + a2, b1 + b2, c1 + c2 + a1 * b2)) == sympy.zeros(3, 3)
+    X, Y = Mx(1, 0, c1), Mx(0, 1, c2)
+    assert sympy.expand(X * Y - Mx(1, 1, c1 + c2 + 1)) == sympy.zeros(3, 3)
+    assert sympy.expand(Y * X - Mx(1, 1, c1 + c2)) == sympy.zeros(3, 3)
     done("x.grp.products.complements-and-splitting.11")
 
     # 12: number of conjugates of a complement is [N : C_N(H)] (instances)

@@ -257,6 +257,12 @@ assert all({right_zero[(s, a)] for s in P} == {a} for a in P)  # Sa = {a}
 done("grp.foundations.false-one-sided-division")
 assert all({left_zero[(s, a)] for s in P} == set(P) for a in P)  # Sa = S for every a
 assert all({left_zero[(a, s)] for s in P} == {a} for a in P)  # aS = {a}
+# Part (c): the residues 0, 1 mod 2 under multiplication; 1S = S1 = S, but 0 has no inverse.
+M2 = [0, 1]
+t_m2 = table_of(M2, lambda s, r: s * r % 2)
+assert is_associative(M2, t_m2) and two_sided_identities(M2, t_m2) == [1] and left_identities(M2, t_m2) == [1]
+assert {t_m2[(1, s)] for s in M2} == set(M2) == {t_m2[(s, 1)] for s in M2}
+assert all(t_m2[(0, y)] != 1 for y in M2)
 done("x.grp.foundations.first-consequences.13")
 
 # --- grp.foundations.false-inverse-of-product-keeps-the-order and false-square-of-product --
@@ -324,6 +330,11 @@ done("x.grp.foundations.first-consequences.01")
 
 # --- Exercise 2(b): a monoid with an idempotent other than the identity ----------------------
 assert 0 * 0 == 0 and 0 != 1
+# Finite witnesses: the residues mod 2 and mod 4 under multiplication, identity 1.
+for n, idem in ((2, [0, 1]), (4, [0, 1])):
+    t = table_of(range(n), lambda s, r: s * r % n)
+    assert is_associative(list(range(n)), t) and two_sided_identities(list(range(n)), t) == [1]
+    assert [x for x in range(n) if t[(x, x)] == x] == idem
 done("x.grp.foundations.first-consequences.02")
 
 # --- Exercise 4: the units mod 5 and mod 8 ---------------------------------------------------

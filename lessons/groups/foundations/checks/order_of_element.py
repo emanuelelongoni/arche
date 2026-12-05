@@ -184,6 +184,11 @@ done("grp.foundations.eg-conjugation-relation-and-a-congruence")
 Z6 = residues(6)
 assert Z6.order(1) == 6 and Z6.order(4) == 3 == 6 // gcd(6, 4)
 assert [(4 * m) % 6 for m in (1, 2, 3)] == [4, 2, 0]
+assert Z6.order(0) == 1 and Z6.order((-1) % 6) == 6  # k = 0 and k = -1
+for n in range(1, 40):  # |g^k| is the least m >= 1 with n | mk, which is n/gcd(n, k); n/k only for k | n
+    for k in range(1, 40):
+        least = next(m for m in range(1, n + 1) if (m * k) % n == 0)
+        assert least == n // gcd(n, k) and (least * k == n) == (n % k == 0)
 done("grp.foundations.false-order-of-power-is-n-over-k")
 
 # --- grp.foundations.false-kth-power-trivial-means-order-k -----------------------------
@@ -196,7 +201,8 @@ rect = perm_group("rectangle", [Permutation([[0, 2], [1, 3]], size=4), Permutati
 assert len(rect.elements) == 4
 assert sorted(rect.order(g) for g in rect.elements) == [1, 2, 2, 2]
 assert Permutation([[0, 3], [1, 2]], size=4) in rect.elements
-assert all(U15.order(g) != 8 for g in U15.elements)
+assert all(rect.power(g, 4) == rect.e for g in rect.elements)  # all four elements solve g^4 = e
+assert len(U15.elements) == 8 and all(U15.order(g) != 8 for g in U15.elements)
 done("grp.foundations.false-order-divisible-by-four-gives-order-four")
 
 # --- x.grp.foundations.order-of-element.01 ---------------------------------------------
@@ -358,9 +364,16 @@ for G in small:
     for d in set(orders.values()):
         if d >= 3:
             assert sum(1 for o in orders.values() if o == d) % 2 == 0
+    # the remark under grp.foundations.false-order-divisible-by-four-gives-order-four (Frobenius, not proved there):
+    # when 4 divides |G|, the number of solutions of x^4 = e is a multiple of 4
+    if N % 4 == 0:
+        assert sum(1 for o in orders.values() if 4 % o == 0) % 4 == 0
     # Exercise 14: |G| odd iff squaring is a bijection
     squares = {G.mul(g, g) for g in G.elements}
     assert (len(squares) == N) == (N % 2 == 1)
+
+# Exercise 12, d = 2: the residues modulo 2 and modulo 4 each have exactly one involution
+assert involutions(residues(2)) == [1] and involutions(residues(4)) == [2]
 
 # grp.foundations.order-of-conjugate: |ab| = |ba| in S4, and conjugates have equal orders
 for x in S4.elements:
@@ -385,4 +398,4 @@ for t in A4.elements:
     if A4.order(t) == 2:
         assert Permutation([idx[A4.mul(t, x)] for x in A4.elements]).is_even
 
-print("ok instances: order-of-power, even-order-has-involution, order-of-conjugate, exercises 9, 12, 14, 16")
+print("ok instances: order-of-power, even-order-has-involution, the Frobenius remark, order-of-conjugate, exercises 9, 12, 14, 16")

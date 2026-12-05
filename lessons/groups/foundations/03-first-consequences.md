@@ -50,6 +50,7 @@ connections:
     reason: Every group table has each element once in each row and column, but a table with that property and an identity can still fail to be associative.
 checks:
   scripts: [checks/first_consequences.py]
+  attack: {date: 2026-12-04, objections: 13, open: 0}
 ---
 
 # First consequences of the axioms
@@ -60,7 +61,7 @@ The lesson does two things. It derives from the axioms the rules used in every l
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.foundations.pair-residues-mod-4-and-rectangle check=script -->
+<!-- unit: kind=pair id=grp.foundations.pair-residues-mod-4-and-rectangle check=attacked,script -->
 **Two tables of order four.**
 
 *Case 1: the residues modulo $4$ under addition.* The group has elements $0, 1, 2, 3$, written additively, with $x + y$ the remainder of the ordinary sum on division by $4$. Its table, with the entry in row $x$ and column $y$ equal to $x + y$:
@@ -94,7 +95,7 @@ The two tables are not the same up to renaming. A renaming that turned one table
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.foundations.identity-and-inverse-unique check=none -->
+<!-- unit: kind=theorem id=grp.foundations.identity-and-inverse-unique check=attacked -->
 **Theorem (one identity, one inverse).** Let $G$ be a group with identity $e$.
 
 1. If $e' \in G$ satisfies $e'x = x$ for every $x \in G$, then $e' = e$. Likewise if $xe' = x$ for every $x \in G$.
@@ -102,25 +103,25 @@ The two tables are not the same up to renaming. A renaming that turned one table
 
 So a group has exactly one identity, each element has exactly one inverse, and an element that is an inverse on one side is the inverse.
 
-<!-- unit: kind=theorem id=grp.foundations.inverse-of-product check=none -->
+<!-- unit: kind=theorem id=grp.foundations.inverse-of-product check=attacked -->
 **Theorem (inverse of an inverse, inverse of a product).** In a group $G$, for all $a, b \in G$:
 
 $$(a^{-1})^{-1} = a, \qquad (ab)^{-1} = b^{-1} a^{-1} .$$
 
 More generally, for $a_1, \dots, a_n \in G$ with $n \ge 1$, $(a_1 a_2 \cdots a_n)^{-1} = a_n^{-1} \cdots a_2^{-1} a_1^{-1}$: the inverse of a product is the product of the inverses in the reverse order.
 
-<!-- unit: kind=theorem id=grp.foundations.cancellation check=none -->
+<!-- unit: kind=theorem id=grp.foundations.cancellation check=attacked -->
 **Theorem (cancellation; solving equations).** Let $G$ be a group and $a, b, x, y \in G$.
 
 1. *Left cancellation:* if $ax = ay$ then $x = y$. *Right cancellation:* if $xa = ya$ then $x = y$.
 2. The equation $ax = b$ has exactly one solution $x \in G$, namely $x = a^{-1}b$. The equation $ya = b$ has exactly one solution $y \in G$, namely $y = ba^{-1}$.
 
-<!-- unit: kind=theorem id=grp.foundations.translations-are-bijections check=none -->
+<!-- unit: kind=theorem id=grp.foundations.translations-are-bijections check=attacked -->
 **Theorem (translations are bijections).** Let $G$ be a group and $a \in G$. The *left translation* $\lambda_a \colon G \to G$, $x \mapsto ax$, and the *right translation* $\rho_a \colon G \to G$, $x \mapsto xa$, are bijections, with inverse maps $\lambda_{a^{-1}}$ and $\rho_{a^{-1}}$.
 
 In particular, if $G$ is finite and $g_1, \dots, g_n$ lists its elements once each, then for each $a \in G$ the list $a g_1, a g_2, \dots, a g_n$ also lists every element of $G$ exactly once, and so does $g_1 a, \dots, g_n a$.
 
-<!-- unit: kind=definition id=grp.foundations.integer-powers check=none -->
+<!-- unit: kind=definition id=grp.foundations.integer-powers check=attacked -->
 **Definition (integer powers and multiples).** Let $G$ be a group and $a \in G$. For integers $n \ge 0$ define $a^n$ as in a monoid, by $a^0 = e$ and $a^{n+1} = a^n a$; so $a^n$ is the product of $n$ copies of $a$. For integers $n \ge 1$ define
 
 $$a^{-n} = (a^{-1})^n ,$$
@@ -129,7 +130,7 @@ the product of $n$ copies of $a^{-1}$. For $n = 1$ this gives $(a^{-1})^1 = e\,a
 
 In additive notation, which is kept for abelian groups (`grp.foundations.additive-and-multiplicative-notation` in the previous lesson), the same definition reads: $0a = 0$, $(n+1)a = na + a$ for $n \ge 0$, and $(-n)a = n(-a)$ for $n \ge 1$. These are the *multiples* of $a$; the laws below become $ma + na = (m+n)a$, $n(ma) = (nm)a$, $-(na) = (-n)a = n(-a)$, and $n(a + b) = na + nb$.
 
-<!-- unit: kind=theorem id=grp.foundations.laws-of-exponents check=none -->
+<!-- unit: kind=theorem id=grp.foundations.laws-of-exponents check=attacked -->
 **Theorem (laws of exponents).** Let $G$ be a group and $a, b \in G$. For all integers $m$ and $n$:
 
 1. $a^m a^n = a^{m+n}$;
@@ -139,7 +140,7 @@ In additive notation, which is kept for abelian groups (`grp.foundations.additiv
 
 In particular any two powers of $a$ commute, since $a^m a^n = a^{m+n} = a^n a^m$. The hypothesis $ab = ba$ in statement 4 cannot be dropped: see [[grp.foundations.false-square-of-product]].
 
-<!-- unit: kind=definition id=grp.foundations.cayley-table check=none -->
+<!-- unit: kind=definition id=grp.foundations.cayley-table check=attacked -->
 **Definition and proposition (the table of a finite group).** Let $G$ be a finite group and $g_1, \dots, g_n$ a list of its elements, each once. Its *table* (or *Cayley table*) is the square array with rows and columns labelled $g_1, \dots, g_n$ in that order, whose entry in row $g_i$ and column $g_j$ is the product $g_i g_j$. Then:
 
 1. every row and every column of the table lists each element of $G$ exactly once;
@@ -148,14 +149,14 @@ In particular any two powers of $a$ commute, since $a^m a^n = a^{m+n} = a^n a^m$
 
 A square array whose rows and columns each list every symbol once is called a *Latin square*. So a group table is a Latin square with an identity row and column. The converse fails: [[grp.foundations.eg-table-with-no-identity]] is a Latin square that has no identity, and [[grp.foundations.false-latin-square-is-a-group-table]] is a Latin square with an identity that is not associative.
 
-<!-- unit: kind=theorem id=grp.foundations.one-sided-axioms check=none -->
+<!-- unit: kind=theorem id=grp.foundations.one-sided-axioms check=attacked -->
 **Theorem (one-sided axioms suffice).** Let $S$ be a semigroup. Call $e \in S$ a *left identity* if $ex = x$ for every $x \in S$, and, given such an $e$, call $b$ a *left inverse* of $a$ (with respect to $e$) if $ba = e$. Suppose that $S$ has a left identity $e$ and that every element of $S$ has a left inverse with respect to $e$. Then $S$ is a group: $e$ is a two-sided identity, and every left inverse $b$ of $a$ also satisfies $ab = e$.
 
 The same holds with *right* in place of *left* throughout: a semigroup with an element $e$ such that $xe = x$ for all $x$, in which every $a$ has some $b$ with $ab = e$, is a group.
 
 Conversely, a group has a left identity and left inverses (its identity and its inverses), so a semigroup is a group if and only if it has a left identity with respect to which every element has a left inverse. The two sides must match: a left identity with right inverses is not enough ([[grp.foundations.false-left-identity-with-right-inverses]]).
 
-<!-- unit: kind=theorem id=grp.foundations.division-characterisation check=none -->
+<!-- unit: kind=theorem id=grp.foundations.division-characterisation check=attacked -->
 **Theorem (a group is a semigroup in which one can divide).** Let $S$ be a non-empty semigroup. For $a \in S$ write $aS = \lbrace as : s \in S \rbrace$ and $Sa = \lbrace sa : s \in S \rbrace$. The following are equivalent.
 
 1. $S$ is a group.
@@ -164,16 +165,16 @@ Conversely, a group has a left identity and left inverses (its identity and its 
 
 The hypothesis that $S$ is non-empty is needed: the empty semigroup (allowed in this library) satisfies statements 2 and 3 because there is nothing to check, and it is not a group, since a group contains its identity. Statements 2 and 3 say the same thing, since $aS$ and $Sa$ always lie inside $S$, and $b \in aS$ means exactly that $ax = b$ has a solution, $b \in Sa$ that $ya = b$ has one. Nothing is assumed about uniqueness of the solutions: in a group it follows from [[grp.foundations.cancellation]]. Half of statement 2 is not enough ([[grp.foundations.false-one-sided-division]]).
 
-<!-- unit: kind=theorem id=grp.foundations.finite-cancellative-monoid check=none -->
+<!-- unit: kind=theorem id=grp.foundations.finite-cancellative-monoid check=attacked -->
 **Theorem (a finite monoid with cancellation is a group).** Let $M$ be a finite monoid with identity $e$ in which left cancellation ($ax = ay$ implies $x = y$) and right cancellation ($xa = ya$ implies $x = y$) hold. Then $M$ is a group. Both proofs below use only left cancellation, so the theorem holds with left cancellation alone (and, by the mirror-image argument, with right cancellation alone).
 
-Neither finiteness nor the identity can be dropped ([[grp.foundations.false-cancellative-monoid-is-a-group]], [[grp.foundations.false-one-sided-cancellation-suffices]]).
+Finiteness cannot be dropped ([[grp.foundations.false-cancellative-monoid-is-a-group]]). The identity can be dropped only if both cancellation laws are kept: a finite non-empty semigroup with both cancellation laws is a group (Exercise 11). In the version with one-sided cancellation it cannot be dropped ([[grp.foundations.false-one-sided-cancellation-suffices]]).
 
 *A historical remark.* The groups studied first were finite collections of permutations closed under composition, and closure was the property that defined them; the identity and the inverses were not demanded. For bijections cancellation holds automatically, so this theorem, in the form of Exercise 11, is the reason the identity and inverses never had to be asked for. For infinite groups they must be required, and the axioms as stated now require them.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.foundations.identity-and-inverse-unique.proof-evaluate-a-product-two-ways of=grp.foundations.identity-and-inverse-unique check=none -->
+<!-- unit: kind=proof id=grp.foundations.identity-and-inverse-unique.proof-evaluate-a-product-two-ways of=grp.foundations.identity-and-inverse-unique check=attacked -->
 **Proof that the identity and inverses are unique.**
 
 *Idea.* Write down one product that contains both candidates and evaluate it in two ways.
@@ -193,7 +194,7 @@ $$b = eb = (a^{-1} a) b = a^{-1}(ab) = a^{-1} e = a^{-1} . \qquad \blacksquare$$
 
 *What the proof used.* Statement 2 used one left inverse and one right inverse of $a$ and associativity, nothing else. So in any monoid, if $ba = e$ and $ac = e$ then $b = c$: a left inverse and a right inverse of the same element agree. This is the monoid statement `grp.foundations.inverse-in-a-monoid-unique` of the first lesson. No proof with a different idea is known to the writer: every proof found evaluates some product containing both candidates.
 
-<!-- unit: kind=proof id=grp.foundations.inverse-of-product.proof-check-the-candidate of=grp.foundations.inverse-of-product check=none -->
+<!-- unit: kind=proof id=grp.foundations.inverse-of-product.proof-check-the-candidate of=grp.foundations.inverse-of-product check=attacked -->
 **Proof of the rules for inverses.**
 
 *Idea.* By [[grp.foundations.identity-and-inverse-unique]], to show that $c$ is the inverse of $d$ it is enough to check $cd = e$. So guess the inverse and check it.
@@ -213,7 +214,7 @@ $$(c\, a_n)^{-1} = a_n^{-1} c^{-1} = a_n^{-1} (a_{n-1}^{-1} \cdots a_1^{-1}) = a
 *Uses.* [[grp.foundations.identity-and-inverse-unique]], and for the last step that products may be written without brackets (`grp.foundations.generalised-associativity`).
 *Packaging.* Direct for two factors; induction on the number of factors.
 
-<!-- unit: kind=proof id=grp.foundations.cancellation.proof-multiply-by-the-inverse of=grp.foundations.cancellation check=none -->
+<!-- unit: kind=proof id=grp.foundations.cancellation.proof-multiply-by-the-inverse of=grp.foundations.cancellation check=attacked -->
 **Proof of cancellation.**
 
 *Idea.* Undo $a$ by multiplying by $a^{-1}$ on the same side as $a$.
@@ -227,7 +228,7 @@ $$(c\, a_n)^{-1} = a_n^{-1} c^{-1} = a_n^{-1} (a_{n-1}^{-1} \cdots a_1^{-1}) = a
 
 Multiplying on the wrong side does not work in a non-abelian group: from $ax = b$ one gets $x = a^{-1}b$, not $ba^{-1}$. Exercise 1 shows the two differ.
 
-<!-- unit: kind=proof id=grp.foundations.translations-are-bijections.proof-write-down-the-inverse-map of=grp.foundations.translations-are-bijections check=none -->
+<!-- unit: kind=proof id=grp.foundations.translations-are-bijections.proof-write-down-the-inverse-map of=grp.foundations.translations-are-bijections check=attacked -->
 **Proof A of the theorem on translations: write down the inverse map.**
 
 *Idea.* Translation by $a^{-1}$ undoes translation by $a$.
@@ -239,7 +240,7 @@ For the finite statement: the list $a g_1, \dots, a g_n$ is the list of images $
 *Uses.* [[grp.foundations.group]].
 *Packaging.* Direct: an explicit inverse.
 
-<!-- unit: kind=proof id=grp.foundations.translations-are-bijections.proof-injective-and-count of=grp.foundations.translations-are-bijections check=none -->
+<!-- unit: kind=proof id=grp.foundations.translations-are-bijections.proof-injective-and-count of=grp.foundations.translations-are-bijections check=attacked -->
 **Proof B, for finite groups: injective, then count.**
 
 *Idea.* On a finite set, an injective map to itself is onto.
@@ -251,7 +252,7 @@ Let $G$ be finite with $n$ elements. By left cancellation ([[grp.foundations.can
 
 **Comparing the two proofs.** Proof A uses the inverse $a^{-1}$ to build the inverse map, and works for every group. Proof B uses only that translations are injective, that is only cancellation, and gets surjectivity from counting; it fails for infinite sets, where $n \mapsto n + 1$ is an injective map from $\lbrace 0, 1, 2, \dots \rbrace$ to itself that is not onto. That weakness is also its strength: Proof B never mentions an inverse, so it runs in any finite structure with cancellation, and that is exactly how Proof A of [[grp.foundations.finite-cancellative-monoid]] produces inverses where none were assumed. The two are different ideas.
 
-<!-- unit: kind=proof id=grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one of=grp.foundations.laws-of-exponents check=none -->
+<!-- unit: kind=proof id=grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one of=grp.foundations.laws-of-exponents check=attacked -->
 **Proof of the laws of exponents.**
 
 *Idea.* First show that multiplying on the right by $a$ or by $a^{-1}$ moves the exponent up or down by one, whatever its sign. Then every law follows by induction, upwards from $0$ and downwards from $0$, with no case split on signs.
@@ -283,7 +284,7 @@ $$a^{-k} b^{-k} = (a^{-1})^k (b^{-1})^k = (a^{-1} b^{-1})^k = ((ab)^{-1})^k = (a
 
 A proof by cases on the signs of $m$ and $n$ is also common: for $m \ge k \ge 0$ one writes $a^m a^{-k} = a^{m-k} a^k (a^{-1})^k$ and cancels the $k$ pairs $a a^{-1}$ in the middle. It is the same idea, cancelling one $a$ against one $a^{-1}$ at a time, organised as a count instead of an induction, and it needs four cases where the proof above needs none.
 
-<!-- unit: kind=proof id=grp.foundations.cayley-table.proof-rows-are-translations of=grp.foundations.cayley-table check=none -->
+<!-- unit: kind=proof id=grp.foundations.cayley-table.proof-rows-are-translations of=grp.foundations.cayley-table check=attacked -->
 **Proof of the properties of the table.**
 
 *Idea.* A row of the table is the list of values of a left translation, a column the list of values of a right translation.
@@ -297,12 +298,12 @@ A proof by cases on the signs of $m$ and $n$ is also common: for $m \ge k \ge 0$
 *Uses.* [[grp.foundations.translations-are-bijections]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse of=grp.foundations.one-sided-axioms check=none -->
+<!-- unit: kind=proof id=grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse of=grp.foundations.one-sided-axioms check=attacked -->
 **Proof A of the theorem on one-sided axioms: take a left inverse of the left inverse.**
 
 *Idea.* To show that a left inverse $b$ of $a$ is also a right inverse, take a left inverse $c$ of $b$ and evaluate $(cb)(ab)$ in two ways. Only the hypotheses may be used: there is no right identity, no cancellation and no uniqueness of inverses yet, since each of those was proved above from the full group axioms.
 
-Let $a \in S$. By hypothesis there is $b \in S$ with $ba = e$, and, applying the hypothesis to $b$, there is $c \in S$ with $cb = e$.
+Let $a \in S$ and let $b$ be any left inverse of $a$, so that $ba = e$ (one exists by hypothesis). Applying the hypothesis to $b$, there is $c \in S$ with $cb = e$.
 
 *$b$ is a right inverse of $a$.* Since $e$ is a left identity, $ab = e(ab)$. Since $e = cb$, this is $(cb)(ab)$. By associativity, $(cb)(ab) = c\,((ba)\,b)$. Since $ba = e$ this is $c\,(eb)$, and since $e$ is a left identity, $eb = b$, so it is $cb$, which is $e$. Altogether
 
@@ -321,7 +322,7 @@ So $e$ is a two-sided identity and each $a$ has $b$ with $ab = ba = e$. Together
 *Uses.* Associativity and the two hypotheses; nothing proved earlier in this lesson.
 *Packaging.* Direct; the right-hand version by passing to the opposite operation.
 
-<!-- unit: kind=proof id=grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity of=grp.foundations.one-sided-axioms check=none -->
+<!-- unit: kind=proof id=grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity of=grp.foundations.one-sided-axioms check=attacked -->
 **Proof B: the only element equal to its own square is $e$.**
 
 *Idea.* Show first that $xx = x$ forces $x = e$, using only the left-hand hypotheses. Then show that $ab$ is equal to its own square when $ba = e$.
@@ -345,9 +346,9 @@ So $S$ is a group. The right-hand version follows from the left-hand one exactly
 *Uses.* Associativity and the two hypotheses.
 *Packaging.* Direct, through a lemma.
 
-**Comparing the two proofs.** Both prove first that $ab = e$ and then that $e$ is a right identity, and the second step is the same computation. The first step uses different ideas. Proof A brings in a third element, a left inverse $c$ of $b$, and uses the left-inverse hypothesis twice in a row. Proof B uses the hypothesis on $x$ only once, inside a lemma that is worth knowing on its own: in a semigroup with left identity and left inverses, $e$ is the only element equal to its own square. The lemma fails in a monoid in general (in the integers under multiplication $0 \cdot 0 = 0$), and seeing where it fails shows what the left inverses are for. Exercise 3 asks for the missing step of the lemma, and Exercise 14 shows that every finite semigroup has an element equal to its own square, which gives a second route to Exercise 11.
+**Comparing the two proofs.** Both prove first that $ab = e$ and then that $e$ is a right identity, and the second step is the same computation. The first step uses different ideas. Both proofs use the left-inverse hypothesis twice: once to get $b$ with $ba = e$, and once more. The difference is the element to which the second use is applied. Proof A applies it to $b$, bringing in a left inverse $c$ of $b$, and evaluates $(cb)(ab)$. Proof B applies it to $ab$, inside a lemma that is worth knowing on its own: in a semigroup with left identity and left inverses, $e$ is the only element equal to its own square. The lemma fails in a monoid in general (in the integers under multiplication $0 \cdot 0 = 0$), and seeing where it fails shows what the left inverses are for. Exercise 3 asks for the missing step of the mirror image of the lemma, and Exercise 14 shows that every finite non-empty semigroup has an element equal to its own square, which gives a second route to Exercise 11.
 
-<!-- unit: kind=proof id=grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms of=grp.foundations.division-characterisation check=none -->
+<!-- unit: kind=proof id=grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms of=grp.foundations.division-characterisation check=attacked -->
 **Proof A of the characterisation: build a left identity and left inverses, then apply the one-sided theorem.**
 
 *Idea.* Solve $ya = a$ for one element $a$; the solution is a left identity *for $a$*. Then show it serves every element before calling it a left identity.
@@ -365,9 +366,9 @@ So $S$ is a semigroup with a left identity with respect to which every element h
 *Uses.* [[grp.foundations.one-sided-axioms]], and for the easy direction [[grp.foundations.cancellation]].
 *Packaging.* Direct.
 
-*What the proof used.* The solvability of $ya = b$ was used for all $a, b$ (to find $e$ and the left inverses), but the solvability of $ax = b$ only for the one chosen $a$. So a non-empty semigroup with $Sb = S$ for every $b$ and $aS = S$ for at least one $a$ is already a group. Exercise 13 asks whether the last condition can be dropped.
+*What the proof used.* Besides associativity, three things: that $ya = a$ has a solution for the one chosen $a$, that is $a \in Sa$; that $ax = b$ has a solution for that same $a$ and every $b$, that is $aS = S$; and that $yb = e$ has a solution for every $b$, that is $e \in Sb$. No other instance of statement 3 was used. Exercise 13 asks which conditions on the sets $aS$ and $Sa$ this leaves, and whether they can be weakened further.
 
-<!-- unit: kind=proof id=grp.foundations.division-characterisation.proof-build-an-identity-then-inverses of=grp.foundations.division-characterisation check=none -->
+<!-- unit: kind=proof id=grp.foundations.division-characterisation.proof-build-an-identity-then-inverses of=grp.foundations.division-characterisation check=attacked -->
 **Proof B: build a left and a right identity, show they agree, then solve for inverses.**
 
 *Idea.* Do on both sides what Proof A did on the left, so that nothing one-sided is needed afterwards.
@@ -391,7 +392,7 @@ so $x = y$ satisfies $bx = xb = e$, and $x$ is an inverse of $b$. So $S$ is a gr
 
 **Comparing the two proofs.** Proof B is self-contained and symmetric, and every step is one evaluation of a product. Proof A is shorter because it hands the work to [[grp.foundations.one-sided-axioms]], and by doing so it shows that the hypothesis is stronger than needed: only one left translation $x \mapsto ax$ has to be onto. Proof B uses both halves of the hypothesis for many elements, so it hides this. In both, the identity found by solving $ea = a$ is at first an identity for $a$ alone, and the next step, writing an arbitrary $b$ as $ax$, is what makes it an identity for every element. Skipping that step is the usual error in this proof.
 
-<!-- unit: kind=proof id=grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto of=grp.foundations.finite-cancellative-monoid check=none -->
+<!-- unit: kind=proof id=grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto of=grp.foundations.finite-cancellative-monoid check=attacked -->
 **Proof A of the theorem on finite cancellative monoids: an injective translation is onto.**
 
 *Idea.* Left translation by $a$ is injective by cancellation; on a finite set it is then onto, so it reaches $e$.
@@ -405,7 +406,7 @@ and left cancellation of $a$ gives $ba = e$. So $b$ is a two-sided inverse of $a
 *Uses.* Left cancellation and finiteness. The step "injective, hence onto" is Proof B of [[grp.foundations.translations-are-bijections]] in a monoid.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.foundations.finite-cancellative-monoid.proof-powers-repeat of=grp.foundations.finite-cancellative-monoid check=none -->
+<!-- unit: kind=proof id=grp.foundations.finite-cancellative-monoid.proof-powers-repeat of=grp.foundations.finite-cancellative-monoid check=attacked -->
 **Proof B: the powers of an element repeat.**
 
 *Idea.* The powers $a, a^2, a^3, \dots$ cannot all be different in a finite monoid. Cancel the shorter power from an equation between two of them, and a power of $a$ equals $e$; one power lower is then an inverse.
@@ -425,7 +426,7 @@ Left cancellation of the element $a^j$ gives $a^{i-j} = e$. Put $k = i - j \ge 1
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.foundations.eg-reversal-for-matrices-and-maps check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-reversal-for-matrices-and-maps check=attacked,script -->
 **Example (the order reverses: matrices and maps).**
 
 *Matrices.* In the group of invertible $2 \times 2$ real matrices under multiplication, let
@@ -438,7 +439,7 @@ $$(AB)^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} = B^{-1}A^{-1}, \qq
 
 *Maps.* In the group of bijections of the real line under composition, let $f(x) = 2x$ and $g(x) = x + 1$. Then $(f \circ g)(x) = 2x + 2$: first add one, then double. To undo this, first halve and then subtract one: $(f \circ g)^{-1}(y) = y/2 - 1 = (g^{-1} \circ f^{-1})(y)$. The other order, $(f^{-1} \circ g^{-1})(y) = (y - 1)/2$, is the inverse of $g \circ f$, not of $f \circ g$. This is the rule of [[grp.foundations.inverse-of-product]], seen in the everyday form: to undo putting on socks and then shoes, take off the shoes first.
 
-<!-- unit: kind=example id=grp.foundations.eg-table-with-no-identity check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-table-with-no-identity check=attacked,script -->
 **Example (a table that is not a group table: no identity).** On the set with elements $1, a, b$ define an operation by the table below, the entry in row $x$ and column $y$ being $x \ast y$.
 
 | $\ast$ | $1$ | $a$ | $b$ |
@@ -451,7 +452,7 @@ Every table defines a binary operation, and this one is even a Latin square: eac
 
 (This table is the operation $x \ast y = -x - y$ on the residues modulo $3$, with $1, a, b$ standing for $0, 1, 2$.)
 
-<!-- unit: kind=example id=grp.foundations.eg-tables-of-order-at-most-four check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-tables-of-order-at-most-four check=attacked,script -->
 **Example (every Latin square with an identity of order at most four is a group table).** Fill in every table on $n \le 4$ symbols whose first row and column copy the labels (so that the first symbol $e$ is an identity) and in which each row and each column lists every symbol once. Then check which are group tables.
 
 *$n = 1$ and $n = 2$.* On one symbol there is one table, the trivial group. On $e, a$ the entry $aa$ cannot be $a$, which already stands in column $a$ (in row $e$), so $aa = e$: the table of the residues modulo $2$.
@@ -466,7 +467,7 @@ Every table defines a binary operation, and this one is even a Latin square: eac
 
 So there are four tables. Each is a group table after renaming. The first table with $aa = e$ is the table of the rectangle in [[grp.foundations.pair-residues-mod-4-and-rectangle]], with $a, b, c$ named $r, h, v$. The second is the table of the residues modulo $4$ with $e, b, a, c$ named $0, 1, 2, 3$ (here $b$ plays the part of $1$: $bb = a$, $bbb = ab = c$, $bbbb = cb = e$). The table with $aa = b$ is the residues modulo $4$ with $e, a, b, c$ named $0, 1, 2, 3$, and the table with $aa = c$ is the same with $e, a, c, b$ named $0, 1, 2, 3$. A renaming carries products to products, so it carries associativity across: a table that becomes a group table after renaming is itself associative (this is `grp.foundations.transport-of-structure` of the previous lesson). So for $n \le 4$ the row-and-column rule with an identity does produce only group tables. For $n = 5$ it does not: [[grp.foundations.false-latin-square-is-a-group-table]].
 
-<!-- unit: kind=example id=grp.foundations.eg-relation-forces-a-fifth-power check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-relation-forces-a-fifth-power check=attacked -->
 **Example (relations force an order).** Let $a, b$ be elements of a group with $a^2 = e$ and $ab^2a = b^3$. Then $b^5 = e$.
 
 Since $a^2 = e$, $a$ is its own inverse, so the relation says $ab^2a^{-1} = b^3$. Two facts about $x \mapsto axa$ are used. First, $(axa)(aya) = ax(aa)ya = axya$, so it respects products, and by induction $(axa)^k = ax^ka$ for every $k \ge 1$. Second, applying it twice gives $a(axa)a = (aa)x(aa) = x$.
@@ -479,7 +480,7 @@ So $b^9 = ab^6a = b^4$, and multiplying both sides by $b^{-4}$ gives $b^5 = e$ b
 
 This does not say $b$ has five distinct powers; $b = e$ satisfies both relations. The order of $b$ divides $5$ (in the sense of [[grp.foundations.order-of-element]]), and Exercise 12 finds a group in which it is exactly $5$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-left-identity-with-right-inverses check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-left-identity-with-right-inverses check=attacked,script -->
 **False: "a semigroup with a left identity, with respect to which every element has a right inverse, is a group."**
 
 *Why it is tempting.* [[grp.foundations.one-sided-axioms]] holds for left-and-left and for right-and-right, so it seems the sides should not matter.
@@ -488,16 +489,18 @@ This does not say $b$ has five distinct powers; $b = e$ satisfies both relations
 
 *Where the argument fails.* The right-hand version of the theorem came from the left-hand version through the operation $a \circ b = ba$, which turns a left identity into a right identity and left inverses into right inverses at the same time. A mixed hypothesis goes to a mixed hypothesis, so it is never reached that way. Directly: Proof A needs to compute $(cb)(ab) = c\,((ba)\,b)$ and replace $ba$ by $e$; with right inverses the known equation is $ab = e$, and the product that would collapse needs $e$ to act on the right. Exercise 7 shows exactly where a "proof" goes wrong.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-one-sided-division check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-one-sided-division check=attacked,script -->
 **False: "a non-empty semigroup in which $aS = S$ for every $a$ is a group."**
 
 *Why it is tempting.* In a group each left translation is onto, and Proof A of [[grp.foundations.division-characterisation]] looks as though it could get a left identity from $aS = S$ alone.
 
 *Witness.* The same semigroup, $x \ast y = y$ on $\lbrace p, q \rbrace$. For each $a$, $aS = \lbrace a \ast p, a \ast q \rbrace = \lbrace p, q \rbrace = S$. It is not a group, as shown above. Here $Sa = \lbrace a \rbrace$ for each $a$.
 
-*Where the argument fails.* Proof A obtains its candidate identity by solving $ya = a$, and the left inverses by solving $yb = e$. Both are equations of the form $ya = b$. With only $aS = S$, the step that finds $e$ is still available (here $p \ast p = p$), but the step that finds left inverses is not: $y \ast b = b$ for every $y$, so $y \ast b = e$ has no solution when $b \ne e$.
+*Where the argument fails.* Proof A obtains its candidate identity by solving $ya = a$, and the left inverses by solving $yb = e$. Both are equations of the form $ya = b$, about which $aS = S$ says nothing. In this witness the step that finds $e$ happens to succeed ($p \ast p = p$), but the step that finds left inverses fails: $y \ast b = b$ for every $y$, so $y \ast b = e$ has no solution when $b \ne e$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-one-sided-cancellation-suffices check=script -->
+In general even the first step can fail, since it needs $a \in Sa$, which $aS = S$ does not supply. For a witness, let $S$ be the set of injective maps $f$ from $\lbrace 0, 1, 2, \dots \rbrace$ to itself whose image leaves out infinitely many numbers (for instance $n \mapsto 2n$), with the product $fg$ defined as *first $f$, then $g$*, that is $g \circ f$. Composites of such maps are again such maps, and composition is associative. For each $f$, $fS = S$: given $h \in S$, define $g$ on the image of $f$ by $g(f(n)) = h(n)$, which is well defined because $f$ is injective, split the infinite set of numbers outside the image of $h$ into two infinite halves, and send the numbers outside the image of $f$ injectively into the first half. Then $g$ is injective, the second half lies outside its image, so $g \in S$, and $fg = g \circ f = h$. But $f \notin Sf$: if $gf = f$, that is $f \circ g = f$, then $g(n) = n$ for every $n$ because $f$ is injective, and the identity map is not in $S$. So the equation $yf = f$ has no solution for any $f$.
+
+<!-- unit: kind=false-statement id=grp.foundations.false-one-sided-cancellation-suffices check=attacked,script -->
 **False: "a finite non-empty semigroup with left cancellation is a group."**
 
 *Why it is tempting.* Both proofs of [[grp.foundations.finite-cancellative-monoid]] cancel only on the left.
@@ -506,7 +509,7 @@ This does not say $b$ has five distinct powers; $b = e$ satisfies both relations
 
 *Where the argument fails.* The proofs used the identity, not right cancellation. Proof A needs an identity $e$ for the translation $\lambda_a$ to reach; here $\lambda_a$ is onto but there is no $e$. So the true statement is: with an identity, one-sided cancellation suffices; without an assumed identity, two-sided cancellation suffices (Exercise 11), and the semigroup above shows that one side is then not enough.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-cancellative-monoid-is-a-group check=none -->
+<!-- unit: kind=false-statement id=grp.foundations.false-cancellative-monoid-is-a-group check=attacked -->
 **False: "a monoid with left and right cancellation is a group" (finiteness dropped).**
 
 *Why it is tempting.* Cancellation is what a group gives, and [[grp.foundations.finite-cancellative-monoid]] says it is enough.
@@ -515,7 +518,7 @@ This does not say $b$ has five distinct powers; $b = e$ satisfies both relations
 
 *Where the argument fails.* In Proof A, the translation $x \mapsto 1 + x$ is injective but misses $0$: "injective implies onto" needs a finite set. In Proof B, the powers of $1$ in additive notation, $1, 2, 3, \dots$, never repeat.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-inverse-of-product-keeps-the-order check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-inverse-of-product-keeps-the-order check=attacked,script -->
 **False: "$(ab)^{-1} = a^{-1}b^{-1}$."**
 
 *Why it is tempting.* It is the rule $(xy)^{-1} = x^{-1}y^{-1}$ for non-zero numbers, which do commute.
@@ -524,7 +527,7 @@ This does not say $b$ has five distinct powers; $b = e$ satisfies both relations
 
 *Where the argument fails.* The true rule is $(ab)^{-1} = b^{-1}a^{-1}$ ([[grp.foundations.inverse-of-product]]). So the false rule holds for a pair $a, b$ exactly when $b^{-1}a^{-1} = a^{-1}b^{-1}$. Taking inverses of both sides, by the true rule, this is $ab = ba$. Since $x \mapsto x^{-1}$ is a bijection (it is its own inverse), the two equations are equivalent: the false rule holds for $a, b$ if and only if $a$ and $b$ commute.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-square-of-product check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-square-of-product check=attacked,script -->
 **False: "$(ab)^2 = a^2b^2$."**
 
 *Why it is tempting.* It is the rule for numbers, and statement 4 of [[grp.foundations.laws-of-exponents]] proves it for commuting elements.
@@ -533,7 +536,7 @@ This does not say $b$ has five distinct powers; $b = e$ satisfies both relations
 
 *Where the argument fails.* $(ab)^2 = abab$ and $a^2b^2 = aabb$. By left cancellation of $a$ and right cancellation of $b$ ([[grp.foundations.cancellation]]), $abab = aabb$ holds if and only if $ba = ab$. So the rule holds for a pair exactly when the pair commutes; the step that fails in the tempting argument is the rearrangement $abab = aabb$, which moves $b$ past $a$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-latin-square-is-a-group-table check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-latin-square-is-a-group-table check=attacked,script -->
 **False: "a Latin square with an identity row and column is the table of a group."**
 
 *Why it is tempting.* Every group table is such a square ([[grp.foundations.cayley-table]]), and for at most four symbols every such square is a group table ([[grp.foundations.eg-tables-of-order-at-most-four]]).
@@ -554,7 +557,7 @@ Each row and each column lists every symbol once, and $e$ is a two-sided identit
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** (a) Let $a, b, c$ be elements of a group. Find all $x$ with $axb = c$.
 
 (b) In the group of permutations of $\lbrace 1, 2, 3 \rbrace$, take $a = (1\,2\,3)$, $b = (1\,2)$ and $c = (2\,3)$, and compute the answer to (a) as a permutation. Compare it with $a^{-1}b^{-1}c$.
@@ -576,7 +579,7 @@ The expression $a^{-1}b^{-1}c$, obtained by moving $b$ to the other side as if t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? Give a proof or a witness.
 
 (a) In every group, if $xx = x$ then $x = e$.
@@ -594,29 +597,29 @@ The expression $a^{-1}b^{-1}c$, obtained by moving $b$ to the other side as if t
 
 **Techniques.** None from the registry. Part (a) is one cancellation; part (b) is a witness in a familiar monoid.
 
-**Where else.** The lemma of [[grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity]] proves (a) under weaker hypotheses, with a left identity and left inverses only. Exercise 14 shows that every finite non-empty semigroup has an element with $xx = x$, so (b) cannot be repaired by assuming finiteness.
+**Where else.** The lemma of [[grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity]] proves (a) under weaker hypotheses, with a left identity and left inverses only. Assuming finiteness does not repair (b): the residues $0, 1$ modulo $2$ under multiplication form a monoid with identity $1$, and $0 \cdot 0 = 0$; so do the residues modulo $4$ under multiplication, in which $0$ and $1$ are the elements with $xx = x$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.03 form=fill-step marking=rule level=1 check=none -->
-**Exercise 3.** Let $S$ be a semigroup with an element $e$ such that $ex = x$ for every $x \in S$, and such that every $x \in S$ has some $y \in S$ with $yx = e$. Supply the missing expression in the following proof, and the reason for each of the two equalities on either side of it.
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.03 form=fill-step marking=rule level=1 check=attacked -->
+**Exercise 3.** Let $S$ be a semigroup with an element $e$ such that $xe = x$ for every $x \in S$, and such that every $x \in S$ has some $y \in S$ with $xy = e$. Supply the missing expression in the following proof, and the reason for each of the two equalities on either side of it.
 
-> Let $x \in S$ with $xx = x$, and choose $y$ with $yx = e$. Then $x = ex = \ \underline{\qquad}\ = y(xx) = yx = e$.
+> Let $x \in S$ with $xx = x$, and choose $y$ with $xy = e$. Then $x = xe = \ \underline{\qquad}\ = (xx)y = xy = e$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** The missing expression is $(yx)x$.
+**Answer.** The missing expression is $x(xy)$.
 
-The equality $ex = (yx)x$ replaces $e$ by $yx$, which is allowed because $yx = e$ by the choice of $y$. The equality $(yx)x = y(xx)$ is associativity. The other steps: $x = ex$ because $e$ is a left identity, $y(xx) = yx$ because $xx = x$, and $yx = e$ again by the choice of $y$. No step uses a right identity or cancellation, which are not yet available under these hypotheses.
+The equality $xe = x(xy)$ replaces $e$ by $xy$, which is allowed because $xy = e$ by the choice of $y$. The equality $x(xy) = (xx)y$ is associativity. The other steps: $x = xe$ because $e$ is a right identity, $(xx)y = xy$ because $xx = x$, and $xy = e$ again by the choice of $y$. No step uses a left identity or cancellation, which are not yet available under these hypotheses.
 
-**Techniques.** [[tech.evaluate-a-product-two-ways]]: the product $yxx$ is evaluated as $(yx)x = ex = x$ and as $y(xx) = yx = e$.
+**Techniques.** [[tech.evaluate-a-product-two-ways]]: the product $xxy$ is evaluated as $x(xy) = xe = x$ and as $(xx)y = xy = e$.
 
-**Where else.** The same move proves the uniqueness of inverses in [[grp.foundations.identity-and-inverse-unique.proof-evaluate-a-product-two-ways]], and the agreement of the left and right identities in [[grp.foundations.division-characterisation.proof-build-an-identity-then-inverses]].
+**Where else.** This is the mirror image of the lemma in [[grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity]], with every product written in the reverse order. The same move proves the uniqueness of inverses in [[grp.foundations.identity-and-inverse-unique.proof-evaluate-a-product-two-ways]], and the agreement of the left and right identities in [[grp.foundations.division-characterisation.proof-build-an-identity-then-inverses]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.04 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.04 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 4.** The invertible residues modulo $5$ are $1, 2, 3, 4$ and the invertible residues modulo $8$ are $1, 3, 5, 7$; each set is a group under multiplication of residues. Write out the two tables. For each, decide whether it becomes the table of the residues modulo $4$ under addition, or the table of the symmetries of a rectangle, after renaming its elements, and give a renaming where one exists.
 
 <details>
@@ -646,11 +649,11 @@ The tables (products reduced modulo $5$ and modulo $8$):
 
 **Techniques.** [[tech.distinguish-by-an-invariant]]: the number of elements whose square is the identity is preserved by any renaming that respects the tables.
 
-**Where else.** The same count distinguishes [[grp.zoo.cn]] from [[grp.zoo.v4]] in general, and the structure of the unit groups modulo $n$ is the subject of [[grp.zoo.units-mod-n]]. A renaming that respects the operation is an isomorphism ([[grp.homs.homomorphism]]).
+**Where else.** The same count distinguishes the cyclic group of order $4$ ([[grp.zoo.cn]] with $n = 4$) from [[grp.zoo.v4]], and the structure of the unit groups modulo $n$ is the subject of [[grp.zoo.units-mod-n]]. A renaming that respects the operation is an isomorphism ([[grp.homs.homomorphism]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $a, b$ be elements of a group.
 
 (a) Prove that $(aba^{-1})^n = ab^na^{-1}$ for every integer $n$, negative ones included.
@@ -678,7 +681,7 @@ $$(aba^{-1})^{-k} = \bigl((aba^{-1})^k\bigr)^{-1} = (ab^ka^{-1})^{-1} = (a^{-1})
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.06 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.06 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 6.** Let $G$ be a group. True or false? Give a proof or a witness for each.
 
 (a) If $(ab)^{-1} = a^{-1}b^{-1}$ for all $a, b \in G$, then $G$ is abelian.
@@ -714,7 +717,7 @@ Why (b) and (c) differ: the proof of (b) cancels $abab = aabb$ down to $ba = ab$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims to show that a semigroup $S$ with a left identity $e$, with respect to which every element has a right inverse, is a group. Exactly one step is wrong. Which, and why?
 
 > Let $a \in S$. Choose $b$ with $ab = e$, and then $c$ with $bc = e$.
@@ -737,38 +740,38 @@ The conclusion is false, so some step had to fail: in the semigroup $x \ast y = 
 
 **Techniques.** None from the registry. Each step is checked against the hypotheses, and the false conclusion is confirmed by a witness.
 
-**Where else.** The same slip, using an identity or an inverse on the side where it was not given, is what [[grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse]] avoids by bringing in the left inverse $c$ of $b$. The correct proof is put in order in Exercise 8.
+**Where else.** The same slip, using an identity or an inverse on the side where it was not given, is what [[grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse]] avoids by bringing in the left inverse $c$ of $b$. Exercise 8 puts in order the correct proof for a right identity with right inverses, where this same first step, $ba = (ba)e$, is legitimate.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.08 form=order-lines marking=rule level=2 check=none -->
-**Exercise 8.** Let $S$ be a semigroup with a left identity $e$, with respect to which every element has a left inverse. The lines below, put in the right order, prove that $S$ is a group. Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.08 form=order-lines marking=rule level=2 check=attacked -->
+**Exercise 8.** Let $S$ be a semigroup with an element $e$ such that $xe = x$ for every $x \in S$, and such that every $a \in S$ has some $b \in S$ with $ab = e$. A proof that $S$ is a group consists of six of the eight lettered lines below, each used once, followed by the closing line *So $e$ is a two-sided identity, each $a$ has some $b$ with $ab = ba = e$, and $S$ is a group*, which is not lettered and comes last. A line may be used only where the reason it gives is already established. Give the order of the six lines and name the two that do not belong.
 
-- **A.** Then $ae = a(ba) = (ab)a = ea = a$, so $e$ is also a right identity, and $S$ is a group.
-- **B.** Since $e$ is a left identity, $ab = e(ab)$.
-- **C.** Let $a \in S$. Choose $b$ with $ba = e$, and then $c$ with $cb = e$.
-- **D.** Since $e$ is a right identity, $a = ae$.
-- **E.** By associativity, then $ba = e$, then $eb = b$: $(cb)(ab) = c\,((ba)\,b) = c\,(eb) = cb$.
-- **F.** Since $cb = e$, $e(ab) = (cb)(ab)$.
-- **G.** Since $cb = e$, $c(ba) = (cb)a = ea = a$; also $c(ba) = ce = c$. So $c = a$.
-- **H.** And $cb = e$. So $ab = e$: the left inverse $b$ is also a right inverse of $a$.
+- **A.** Then $ea = (ab)a = a(ba) = ae = a$, so $e$ is also a left identity.
+- **B.** Since $e$ is a right identity, $ba = (ba)e$.
+- **C.** Let $a \in S$. Choose $b$ with $ab = e$, and then $c$ with $bc = e$.
+- **D.** Since $e$ is a left identity, $ba = e(ba)$.
+- **E.** By associativity, then $ab = e$, then $be = b$: $(ba)(bc) = (b(ab))c = (be)c = bc$.
+- **F.** Since $bc = e$, $(ba)e = (ba)(bc)$.
+- **G.** By the choice of $c$, $cb = e$; so $c(ba) = (cb)a = ea$.
+- **H.** And $bc = e$. So $ba = e$: the right inverse $b$ is also a left inverse of $a$.
 
 <details>
 <summary>Solution</summary>
 
 **Answer.** C, B, F, E, H, A. Lines D and G do not belong.
 
-C introduces $a$, $b$ and $c$. B, F, E and H are a chain of equalities from $ab$ to $e$, each starting where the previous one ended: B ends at $e(ab)$, F starts there and ends at $(cb)(ab)$, E starts there and ends at $cb$, H starts there and concludes $ab = e$. A uses $ab = e$, so it comes last.
+C introduces $a$, $b$ and $c$. B, F, E and H are a chain of equalities from $ba$ to $e$, each starting where the previous one ended: B ends at $(ba)e$, F starts there and ends at $(ba)(bc)$, E starts there and ends at $bc$, and H concludes $ba = e$. A uses $ba = e$, so it comes after H; since $a$ was arbitrary, it shows $ea = a$ for every $a$. The closing line then collects $xe = x$ (the hypothesis), $ex = x$ (line A) and $ab = ba = e$ (lines C and H).
 
-Line D assumes that $e$ is a right identity, which is what A proves; using it earlier would be circular. Line G does the same less visibly: the step $ce = c$ uses $e$ as a right identity. Its conclusion $c = a$ is true once $S$ is known to be a group (then $b = a^{-1}$ and $c = b^{-1} = a$), but it is not available at this point, and the proof does not need it.
+Line D gives as its reason that $e$ is a left identity, which is what A proves, and A needs $ba = e$; so D cannot stand before A, and after A nothing remains that it could be used for, since the proof has six lines and the six above are all needed. Line G gives as its reason that $cb = e$ by the choice of $c$, but $c$ was chosen with $bc = e$: it uses a right inverse as a left inverse, the slip of Exercise 7 in mirror image.
 
-**Techniques.** [[tech.evaluate-a-product-two-ways]]: the product $c\,b\,a\,b$ is evaluated as $(cb)(ab) = e(ab) = ab$ and as $c\,((ba)\,b) = cb = e$.
+**Techniques.** [[tech.evaluate-a-product-two-ways]]: the product $b\,a\,b\,c$ is evaluated as $(ba)(bc) = (ba)e = ba$ and as $(b(ab))c = (be)c = bc = e$.
 
-**Where else.** [[grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse]] is this proof; [[grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity]] reaches $ab = e$ by another route. The order of the lines matters for the same reason in [[grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms]], where the identity for one element must be shown to serve every element before it is used.
+**Where else.** [[grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse]] is the left-hand version of this proof, with every product reversed; there the right-hand version is obtained through the opposite operation instead. Line B is step (1) of Exercise 7, wrong there and right here, because here $e$ is a right identity. The order of the lines matters for the same reason in [[grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms]], where the identity for one element must be shown to serve every element before it is used.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.09 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.09 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 9.** Find each of the following, or show that none exists.
 
 (a) A monoid with an element $a$ that has a left inverse ($ba = e$ for some $b$) but no right inverse.
@@ -792,14 +795,16 @@ No finite monoid would do. If $ba = e$ in a finite monoid, then $ax = ay$ implie
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.10 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.10 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 10.** (a) A group has six elements $e, a, b, c, d, f$, with $e$ the identity, and part of its table is known:
 
 $$aa = b, \qquad ab = e, \qquad cc = e, \qquad ca = d, \qquad ac = f .$$
 
-Complete the table, and show that the completion is a group table.
+Complete the table: give all thirty-six entries. Is the completion the table of a group, that is, does such a group exist?
 
-(b) Show that no group table on six distinct elements $e, a, b, c, d, f$, with $e$ the identity, contains the three entries $cc = a$, $ca = d$ and $ac = f$.
+(b) Is there a group table on six distinct elements $e, a, b, c, d, f$, with $e$ the identity, that contains the three entries $cc = a$, $ca = d$ and $ac = f$?
+
+The table and the two verdicts are marked by rule; the reasons are in the solution.
 
 <details>
 <summary>Solution</summary>
@@ -815,7 +820,9 @@ Complete the table, and show that the completion is a group table.
 | $d$ | $d$ | $f$ | $c$ | $b$ | $e$ | $a$ |
 | $f$ | $f$ | $c$ | $d$ | $a$ | $b$ | $e$ |
 
-(b) Any such table would have $d = f$.
+It is the table of a group.
+
+(b) No: any such table would have $d = f$.
 
 (a) *What the given entries say.* $b = aa = a^2$ and $a^3 = ab = e$, so $b = a^{-1}$. $c^2 = e$, so $c = c^{-1}$. And $d = ca$, $f = ac$, with $d \ne f$, so $ca \ne ac$.
 
@@ -837,7 +844,7 @@ with exponents of $a$ read modulo $3$ and of $c$ modulo $2$. Each entry of the t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** (a) Let $S$ be a finite non-empty semigroup in which both cancellation laws hold: $ax = ay$ implies $x = y$, and $xa = ya$ implies $x = y$. Prove that $S$ is a group. (No identity is assumed.)
 
 (b) Let $X$ be a set and $P$ a finite non-empty set of bijections from $X$ to $X$, such that $f \circ g \in P$ whenever $f, g \in P$. Prove that $P$ contains the identity map of $X$ and the inverse map of each of its elements.
@@ -861,7 +868,7 @@ Both cancellation laws were needed: with left cancellation only, the semigroup $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.12 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.12 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 12.** Let $a, b$ be elements of a group with $a^2 = e$ and $ab^ma = b^n$ for some integers $m$ and $n$.
 
 (a) Find a power of $b$, depending on $m$ and $n$, that must equal $e$. Prove your answer.
@@ -891,35 +898,39 @@ So $b^{n^2} = b^{m^2}$, and multiplying by $b^{-m^2}$ gives $b^{n^2 - m^2} = e$.
 
 *What else a reader might find.* Once orders are defined ([[grp.foundations.order-of-element]]), (a) says that the order of $b$ divides $n^2 - m^2$. When $m = 1$ the relation $aba = b^n$ says conjugation by $a$ raises $b$ to the power $n$, and (a) becomes the congruence $n^2 \equiv 1$ modulo the order of $b$; the next lesson proves the general form, for $a$ of any finite order (`grp.foundations.eg-conjugation-relation-and-a-congruence`).
 
-**Techniques.** [[tech.transport-structure-along-an-isomorphism]]: the relation is carried across conjugation by $a$, which respects powers. [[tech.search-the-small-groups-first]]: the witness in (b) is the first non-abelian group on the standard list, $S_3$.
+**Techniques.** [[tech.transport-structure-along-an-isomorphism]], in the form the registry gives for conjugation: $\varphi(x) = axa$ is conjugation by $a$, a bijection that is its own inverse and respects powers (Exercise 5(a)), and the relation is carried across it. That $\varphi$ respects all products, and so is an isomorphism, is not used. [[tech.search-the-small-groups-first]]: the witness in (b) is the first non-abelian group on the standard list, $S_3$.
 
 **Where else.** Relations of the form $aba^{-1} = b^n$ define the metacyclic groups ([[grp.free.metacyclic-by-generators]]) and the semidirect products of cyclic groups ([[grp.products.semidirect-product]]), where the same calculation decides which values of $n$ are allowed.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.13 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.13 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 13.** Let $S$ be a non-empty semigroup, and write $aS = \lbrace as : s \in S \rbrace$ and $Sa = \lbrace sa : s \in S \rbrace$. True or false? Give a proof or a witness.
 
 (a) If $Sa = S$ for every $a \in S$, then $S$ is a group.
 
 (b) If $Sa = S$ for every $a \in S$, and $a_0S = S$ for at least one $a_0 \in S$, then $S$ is a group.
 
+(c) If $a_0S = S$ and $Sa_0 = S$ for at least one $a_0 \in S$, then $S$ is a group.
+
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) False. (b) True.
+**Answer.** (a) False. (b) True. (c) False.
 
 (a) Let $S$ have two elements $p, q$ with $x \ast y = x$ for all $x, y$. It is associative: $(x \ast y) \ast z = x = x \ast (y \ast z)$. For each $a$, $Sa = \lbrace p \ast a, q \ast a \rbrace = \lbrace p, q \rbrace = S$. But $pS = \lbrace p \rbrace \ne S$, while in a group every left translation is onto ([[grp.foundations.translations-are-bijections]]). So $S$ is not a group. (This is the mirror image of the witness to [[grp.foundations.false-one-sided-division]].)
 
 (b) Since $a_0 \in S = Sa_0$, there is $e \in S$ with $ea_0 = a_0$. Let $b \in S$. Since $b \in a_0S$, $b = a_0x$ for some $x$, and then $eb = (ea_0)x = a_0x = b$. So $e$ is a left identity. For each $b$, since $e \in Sb$, some $y$ has $yb = e$: a left inverse. By [[grp.foundations.one-sided-axioms]], $S$ is a group.
 
-**Techniques.** [[tech.ask-what-the-proof-used]]: (b) is read off from Proof A of [[grp.foundations.division-characterisation]], which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops that last use and finds a witness.
+(c) Let $S$ be the residues $0, 1$ modulo $2$ under multiplication, and $a_0 = 1$. Then $1 \cdot S = S \cdot 1 = S$. But $S$ is not a group: an identity would have to be $1$, because $0 \cdot 1 = 0 \ne 1$; and $0 \cdot y = 0 \ne 1$ for every $y$, so $0$ has no inverse. In any monoid the identity $e$ has $eS = Se = S$, so (c) asks nothing beyond having an identity. What (b) adds is the condition on $Sa$ for *every* $a$, which supplies the left inverses.
+
+**Techniques.** [[tech.ask-what-the-proof-used]]: (b) is read off from Proof A of [[grp.foundations.division-characterisation]], which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one $a_0S$ and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.
 
 **Where else.** The same economy appears in [[grp.foundations.finite-cancellative-monoid]], where only left cancellation was used, and in the theorem on one-sided axioms, where a left identity and left inverses replace the two-sided ones. The witnesses $x \ast y = x$ and $x \ast y = y$ are the smallest semigroups that are not groups and have no zero element; they are standard first tests for any claim about semigroups.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.14 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.14 form=prove marking=judged level=4 check=attacked -->
 **Exercise 14.** (a) Prove that every finite non-empty semigroup has an element $x$ with $xx = x$.
 
 (b) Give an infinite semigroup with no such element.
@@ -951,7 +962,7 @@ Part (c) needs both cancellations; the semigroup $x \ast y = y$ on two elements 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.15 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.first-consequences.15 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 15.** Let $G$ be a finite group with $n$ elements and $A$ a subset of $G$ with more than $n/2$ elements. Prove that every element of $G$ can be written as $ab$ with $a, b \in A$. Show also that "more than $n/2$" cannot be replaced by "at least $n/2$".
 
 <details>
@@ -979,13 +990,13 @@ If $A$ and $B$ had no common element, $A \cup B$ would have more than $n/2 + n/2
 
 **[[tech.act-on-itself-by-translation]]: multiplication by a fixed element permutes the group.** This lesson proves the fact behind the technique: [[grp.foundations.translations-are-bijections]], used again for the rows and columns of [[grp.foundations.cayley-table]] and in the pair. Where else: Cayley's theorem ([[grp.permutations.cayley]]); left cosets as orbits of a subgroup acting by translation ([[grp.cosets.coset]]).
 
-**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used in the false statements [[grp.foundations.false-cancellative-monoid-is-a-group]] (finiteness dropped), [[grp.foundations.false-one-sided-cancellation-suffices]] (the identity dropped), [[grp.foundations.false-one-sided-division]] (half the division hypothesis dropped), [[grp.foundations.false-square-of-product]] (commutativity dropped from statement 4 of the laws of exponents), and in Exercise 13(a). Where else: the monoid version of orbit–stabiliser ([[grp.actions.false-monoid-orbit-stabiliser]]).
+**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used in the false statements [[grp.foundations.false-cancellative-monoid-is-a-group]] (finiteness dropped), [[grp.foundations.false-one-sided-cancellation-suffices]] (the identity dropped from the version with one-sided cancellation), [[grp.foundations.false-one-sided-division]] (half the division hypothesis dropped), [[grp.foundations.false-square-of-product]] (commutativity dropped from statement 4 of the laws of exponents), and in Exercise 13(a) and (c). Where else: the monoid version of orbit–stabiliser ([[grp.actions.false-monoid-orbit-stabiliser]]).
 
 **[[tech.ask-what-the-proof-used]]: reread the proof and keep only what it used.** Used after the proofs of [[grp.foundations.identity-and-inverse-unique]] (a left inverse and a right inverse agree in any monoid), of [[grp.foundations.finite-cancellative-monoid]] (left cancellation suffices), and of [[grp.foundations.division-characterisation]] (one onto left translation suffices), and in Exercise 13(b). Where else: Proof B of [[grp.actions.orbit-stabiliser]], which shows that Lagrange's theorem is not needed there.
 
 **[[tech.dualise-the-statement]]: pass to the mirror image.** Used to get the right-hand version of [[grp.foundations.one-sided-axioms]] from the left-hand one through the operation $a \circ b = ba$, and in [[grp.foundations.false-left-identity-with-right-inverses]] to see why a mixed hypothesis is not reached that way. Where else: right cosets from left cosets by inversion ([[grp.cosets.coset]]).
 
-**[[tech.transport-structure-along-an-isomorphism]]: carry a property across a renaming.** Used in [[grp.foundations.eg-tables-of-order-at-most-four]] to carry associativity from a known group to a table, and in Exercise 12 to carry a relation across conjugation by $a$. Where else: `grp.foundations.transport-of-structure` in the previous lesson; [[grp.homs.inner-automorphisms]].
+**[[tech.transport-structure-along-an-isomorphism]]: carry a property across a renaming.** Used in [[grp.foundations.eg-tables-of-order-at-most-four]] to carry associativity from a known group to a table, and in Exercise 12 to carry a relation across conjugation by $a$, using only that conjugation is a bijection respecting powers. Where else: `grp.foundations.transport-of-structure` in the previous lesson; [[grp.homs.inner-automorphisms]].
 
 **[[tech.look-at-the-smallest-case]]: work out the small cases in full first.** Used in [[grp.foundations.eg-tables-of-order-at-most-four]], which shows that the first Latin square with identity that is not a group table cannot have fewer than five symbols. Where else: [[grp.zoo.counterexamples]] collects smallest witnesses.
 
@@ -1011,8 +1022,24 @@ Exercises 1, 2, 5, 7 and 15 use none of these techniques, and Exercise 9 uses on
 
 ## Check record
 
-This lesson is written and has not been attacked: no second agent has yet re-derived its proofs or tried to break them. Units marked `check=script` have their concrete claims asserted by `checks/first_consequences.py`; units marked `check=none` have not been checked by anyone but the writer.
+**State.** Written on 4 December 2026. Attacked once on 4 December 2026: a second agent, given only the lesson file, read the whole lesson, re-derived every proof and solution, and checked in particular that the proofs of [[grp.foundations.one-sided-axioms]], [[grp.foundations.division-characterisation]] and [[grp.foundations.finite-cancellative-monoid]], and Exercises 3, 7, 8, 11, 13(b) and 14(c), use no right identity, right inverse, uniqueness of inverses or cancellation before deriving it from the hypotheses given; it found no circularity. It recomputed the concrete claims (all agreed, including an exhaustive search for Exercise 10(b)) and raised the thirteen objections below. All thirteen were resolved by a fix to the text; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. Exercises 3 and 8 were rewritten in answer to the attack (they now ask for the mirror-image arguments), Exercise 13 gained a part (c), and several other units were changed; these changes have not yet been re-attacked.
 
-**Script.** `checks/first_consequences.py` asserts: the two tables of the pair, that both are Latin squares, and that no renaming carries one to the other; the matrix and map computations of [[grp.foundations.eg-reversal-for-matrices-and-maps]]; that the table of [[grp.foundations.eg-table-with-no-identity]] is a Latin square with no left identity and is not associative; that there are exactly $1, 1, 1, 4$ Latin squares with identity on $1, 2, 3, 4$ symbols, all associative, split by the value of $aa$ as in the text; that the 5 by 5 table is a Latin square with identity and $(aa)b \ne a(ab)$; the properties of the semigroups $x \ast y = y$ and $x \ast y = x$ used in three false statements and in Exercises 7 and 13; the witnesses in $S_3$ for the two false statements about products, and that in $S_3$ each of the two rules holds for a pair exactly when the pair commutes; the answers to Exercises 1, 2(b), 4 and 10 (for Exercise 10, by a search over all Latin squares with identity on six symbols that contain the given entries: exactly one is associative in part (a), none in part (b)); the Heisenberg group of Exercise 6(c) (all $27$ elements, closure, cubes, and the non-commuting pair); the witnesses of Exercise 12 in $S_3$, the pentagon and the $k$-gons for $3 \le k \le 8$; and the witness of Exercise 15.
+**Script.** `checks/first_consequences.py` asserts: the two tables of the pair, that both are Latin squares, and that no renaming carries one to the other; the matrix and map computations of [[grp.foundations.eg-reversal-for-matrices-and-maps]]; that the table of [[grp.foundations.eg-table-with-no-identity]] is a Latin square with no left identity and is not associative; that there are exactly $1, 1, 1, 4$ Latin squares with identity on $1, 2, 3, 4$ symbols, all associative, split by the value of $aa$ as in the text; that the 5 by 5 table is a Latin square with identity and $(aa)b \ne a(ab)$; the properties of the semigroups $x \ast y = y$ and $x \ast y = x$ used in three false statements and in Exercises 7 and 13, and the witness of Exercise 13(c); the witnesses in $S_3$ for the two false statements about products, and that in $S_3$ each of the two rules holds for a pair exactly when the pair commutes; the answers to Exercises 1, 2(b) (with the finite witnesses modulo $2$ and $4$ named after it), 4 and 10 (for Exercise 10, by a search over all Latin squares with identity on six symbols that contain the given entries: exactly one is associative in part (a), none in part (b)); the Heisenberg group of Exercise 6(c) (all $27$ elements, closure, cubes, and the non-commuting pair); the witnesses of Exercise 12 in $S_3$, the pentagon and the $k$-gons for $3 \le k \le 8$; and the witness of Exercise 15.
 
-It also asserts instances that do not earn the mark `script`: the conclusion $b^5 = e$ of [[grp.foundations.eg-relation-forces-a-fifth-power]] for every pair in $S_5$ satisfying the relations; the conclusion of Exercise 12(a) for every pair in $S_4$ and $1 \le m, n \le 6$; Exercise 11(b) for one set of eight permutations; Exercise 14(a) for every map of a three-element set to itself; and Exercise 15 for every subset of $S_3$ with more than three elements.
+It also asserts instances that do not earn the mark `script`: the conclusion $b^5 = e$ of [[grp.foundations.eg-relation-forces-a-fifth-power]] for every pair in $S_5$ satisfying the relations; the conclusion of Exercise 12(a) for every pair in $S_4$ and $1 \le m, n \le 6$; Exercise 11(b) for one set of eight permutations; Exercise 14(a) for every map of a three-element set to itself; and Exercise 15 for every subset of $S_3$ with more than three elements. The semigroup of injective maps in [[grp.foundations.false-one-sided-division]] is infinite; its properties are argued in the text and not tested by the script.
+
+**Objections from the first attack.**
+
+1. `grp.foundations.finite-cancellative-monoid`, error. The statement said that neither finiteness nor the identity can be dropped, but with both cancellation laws the identity can be dropped (Exercise 11(a)); the cited witness $x \ast y = y$ drops the identity and right cancellation together. Fixed: the statement now says that finiteness cannot be dropped, that the identity can be dropped only if both cancellation laws are kept (Exercise 11), and that in the one-sided version it cannot be dropped; the Techniques entry for [[tech.drop-a-hypothesis]] now says "the identity dropped from the version with one-sided cancellation".
+2. `x.grp.foundations.first-consequences.02`, error. "Where else" inferred from Exercise 14 that finiteness cannot repair (b), which does not follow, since in a monoid the identity is always an element with $xx = x$. Fixed: the appeal to Exercise 14 is gone; the note now gives finite witnesses, the residues modulo $2$ and modulo $4$ under multiplication, where $0 \cdot 0 = 0$; the script asserts both.
+3. `grp.foundations.false-one-sided-division`, gap. "Where the argument fails" said that with only $aS = S$ the step that finds $e$ is still available; in general it needs $a \in Sa$, which $aS = S$ does not supply. Fixed: the text now says the step happens to succeed in this witness, and adds a witness where it fails, the semigroup of injective maps of $\lbrace 0, 1, 2, \dots \rbrace$ whose image leaves out infinitely many numbers, multiplied as "first $f$, then $g$", with proofs that $fS = S$ and $f \notin Sf$ for every $f$.
+4. `grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse`, nit. The theorem claims that every left inverse is a right inverse, but the proof began with one chosen $b$. Fixed: "let $b$ be any left inverse of $a$ (one exists by hypothesis)".
+5. `grp.foundations.one-sided-axioms` (comparison of the proofs, in the unit `grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity`), unclear. It said Proof B uses the hypothesis only once, but it also uses it twice. Fixed: the paragraph now says both proofs use the hypothesis twice and that the difference is the element of the second use, $b$ in Proof A and $ab$ in Proof B.
+6. `grp.foundations.one-sided-axioms` (same paragraph), nit. "Every finite semigroup has an element equal to its own square" fails for the empty semigroup. Fixed: "every finite non-empty semigroup".
+7. `grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms`, nit. "What the proof used" said the solvability of $ya = b$ was used for all $a, b$, but only $ya = a$ for the chosen $a$ and $yb = e$ for every $b$ were solved. Fixed: the paragraph now lists exactly $a \in Sa$ and $aS = S$ for the one chosen $a$, and $e \in Sb$ for every $b$.
+8. `x.grp.foundations.first-consequences.08`, nit. Distractors D and G were valid once line A was proved, so "do not belong" was determinate only by reading A as the end. Fixed: the exercise was rewritten (see 9); the closing line is now given separately, unlettered, and must come last; the statement says the proof has six lines, each used once, and that a line may be used only where its reason is established; one distractor (G) now gives a reason that is wrong at any point, and the solution explains why the other (D) has no place among the six.
+9. `x.grp.foundations.first-consequences.03` and `x.grp.foundations.first-consequences.08`, nit. Both answers stood verbatim earlier in the lesson. Fixed: Exercise 3 now asks for the missing step of the mirror-image lemma, for a right identity with right inverses (answer $x(xy)$); Exercise 8 now orders the mirror image of Proof A, for a right identity with right inverses, so that every product must be reversed, and its note contrasts its line B with the wrong step (1) of Exercise 7. Exercise 7's note was updated to match.
+10. `x.grp.foundations.first-consequences.13`, nit. Part (b) was stated and justified in the text after Proof A of the characterisation. Fixed: that corollary sentence was removed from the proof unit, which now lists only what the proof used (see 7) and leaves the set-level conclusion to the exercise; and a new part (c) asks whether $a_0S = Sa_0 = S$ for one $a_0$ is enough (false: the residues modulo $2$ under multiplication with $a_0 = 1$, asserted by the script).
+11. `x.grp.foundations.first-consequences.10`, nit. Marked `rule`, but parts (a) and (b) asked the reader to "show". Fixed: (a) now asks for the thirty-six entries and whether such a group exists, (b) asks whether such a group table exists; the statement says the table and the two verdicts are rule-marked and the reasons are in the solution, and the answer gives both verdicts.
+12. `x.grp.foundations.first-consequences.12`, nit. The tag [[tech.transport-structure-along-an-isomorphism]] was a stretch, since the solution never uses that $\varphi$ is an isomorphism. Fixed: the tag is kept, since the registry's move includes carrying a statement across conjugation, but the line now says that only "conjugation by $a$ is a bijection, its own inverse, respecting powers" is used, not that it respects all products; the Techniques section says the same.
+13. `x.grp.foundations.first-consequences.04`, nit. "Distinguishes [[grp.zoo.cn]] from [[grp.zoo.v4]] in general" makes sense only for $n = 4$. Fixed: "distinguishes the cyclic group of order $4$ ([[grp.zoo.cn]] with $n = 4$) from [[grp.zoo.v4]]".

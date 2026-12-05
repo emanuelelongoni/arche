@@ -9,7 +9,7 @@ assumes:
   - id: grp.foundations.cancellation
     reason: The proofs of the shifted law, the square law, the theorem on three consecutive exponents and the cube law cancel one factor on the left and one on the right.
   - id: grp.foundations.inverse-of-product
-    reason: Proof B for groups of exponent two uses (ab)^-1 = b^-1 a^-1, and so do the regrouping proof of the shifted law for n of at most 0 and the solutions of Exercises 11 and 16.
+    reason: Proof B for groups of exponent two uses (ab)^-1 = b^-1 a^-1, and so do the discussion of the pair ((ab)^-1 = b^-1 a^-1 = ba), the regrouping proof of the shifted law for n of at most 0, and the solutions of Exercises 10(a), 11, 16 and 19(b).
   - id: grp.foundations.generalised-associativity
     reason: The regrouping proof of the shifted law reads the word abab...ab with its brackets moved.
   - id: grp.foundations.order-of-conjugate
@@ -27,13 +27,19 @@ assumes:
   - id: grp.zoo.s4
     reason: The second witness to the false statement that commuting is transitive, and Exercise 15.
   - id: grp.zoo.a4
-    reason: The witness to the false statement that the cube law for one pair makes the pair commute, and Exercise 18.
+    reason: The smaller witness to the weaker form, without the condition on elements of order 3, of the false statement that the cube law for one pair makes the pair commute, and Exercise 18.
+  - id: grp.zoo.f20
+    reason: The witness to the false statement that the cube law for one pair makes the pair commute in a group with no element of order 3 is the group of the maps x -> ux + t of the residues modulo 5, which has order 20.
   - id: grp.zoo.d4
     reason: The witness to the false statement that commuting powers make commuting elements, one witness to the false statement that one exponent law forces commutativity, and Exercises 16 and 18.
   - id: grp.zoo.q8
     reason: Exercises 16 and 18 compute in the quaternion group.
   - id: grp.zoo.heisenberg-p
     reason: The witness to the false cube law, and to the false statement on two consecutive exponents, is the Heisenberg group over F_3, realised as the upper unitriangular 3 by 3 matrices.
+  - id: grp.zoo.v4
+    reason: The solution of Exercise 15 uses that e and the three products of two disjoint transpositions in S_4 commute with one another, a copy of the Klein four-group.
+  - id: grp.zoo.c7-c3
+    reason: Only a pointer. The solution of Exercise 14(d) names the group of order 21 it builds as a model of this group; nothing about it is used.
   - id: grp.zoo.cn
     reason: Exercise 4 uses the cyclic group of order 2, and Exercise 16 the cyclic group of order 3.
   - id: grp.products.direct-product
@@ -41,7 +47,7 @@ assumes:
   - id: grp.cosets.centraliser
     reason: Exercise 5 shows that the elements commuting with a fixed element are closed under products and inverses, and names that set as the centraliser.
   - id: grp.cosets.lagrange
-    reason: The solutions of Exercises 12, 13 and 17 use that the order of an element of a finite group divides the order of the group, and Exercise 17 also uses [G:K] = [G:H][H:K].
+    reason: The witness to the false statement on the cube law for one pair has order 20, so it has no element of order 3. The solutions of Exercises 12, 13 and 17 use that the order of an element of a finite group divides the order of the group, and Exercise 17 also uses [G:K] = [G:H][H:K].
   - id: grp.actions.cauchy
     reason: The solutions of Exercises 13 and 17 use that every prime dividing the order of a finite group is the order of some element.
   - id: grp.cosets.quotient-by-centre-cyclic
@@ -98,7 +104,7 @@ connections:
     reason: A group in which every cube is e satisfies the cube law with both sides equal to e, so the claim that such groups are abelian is the false cube-law claim restricted to them; the Heisenberg group over F_3 refutes both.
 checks:
   scripts: [checks/exponents.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 6, open: 0, note: "one round: round 1 read the whole lesson, front matter included"}
 ---
 
 # Powers, the laws of exponents and commuting elements
@@ -109,7 +115,7 @@ This lesson is about the last of those laws. It asks what $(ab)^n = a^n b^n$ nee
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.foundations.pair-transpositions-and-units-mod-8 check=script -->
+<!-- unit: kind=pair id=grp.foundations.pair-transpositions-and-units-mod-8 check=attacked,script -->
 **Squaring a product, twice.**
 
 *Case 1: two transpositions of $S_3$.* Let $a = (1\,2)$ and $b = (1\,3)$, permutations of the set with elements $1, 2, 3$ ([[grp.zoo.s3]]). To find $ab$, follow each point through $b$ first and then through $a$: $1 \mapsto 3 \mapsto 3$, $3 \mapsto 1 \mapsto 2$, $2 \mapsto 2 \mapsto 1$. So $ab = (1\,3\,2)$, and
@@ -135,15 +141,15 @@ Case 2 shows one more thing. There every element squares to $1$, and the group i
 
 The definition of integer powers and the laws of exponents are units of the previous lesson: [[grp.foundations.integer-powers]] and [[grp.foundations.laws-of-exponents]]. The statement that conjugation carries powers to powers, $(x g x^{-1})^k = x g^k x^{-1}$ for every integer $k$, is statement 1 of [[grp.foundations.order-of-conjugate]] in [[lesson.grp.foundations.order-of-element]]. The units below are new.
 
-<!-- unit: kind=theorem id=grp.foundations.commuting-powers check=none -->
+<!-- unit: kind=theorem id=grp.foundations.commuting-powers check=attacked -->
 **Theorem (powers of commuting elements commute).** Let $a, b \in G$ with $ab = ba$. Then for all integers $m$ and $n$:
 
 1. $a^m b^n = b^n a^m$;
 2. $(ab)^n = a^n b^n$.
 
-Statement 2 is statement 4 of [[grp.foundations.laws-of-exponents]], repeated so that what is known about a commuting pair stands in one place. The converse of statement 1 is false: [[grp.foundations.false-commuting-powers-give-commuting]].
+Statement 2 is statement 4 of [[grp.foundations.laws-of-exponents]], repeated so that what is known about a commuting pair stands in one place. Statement 1 for all $m$ and $n$ contains $ab = ba$ as its case $m = n = 1$, so its converse is true. The converse for one fixed exponent $m$, with $n = 1$, is false: [[grp.foundations.false-commuting-powers-give-commuting]].
 
-<!-- unit: kind=theorem id=grp.foundations.shifted-power-law check=none -->
+<!-- unit: kind=theorem id=grp.foundations.shifted-power-law check=attacked -->
 **Lemma (the shifted law).** Let $a, b \in G$. For every integer $n$,
 
 $$(ab)^n = a\,(ba)^{n-1}\,b .$$
@@ -152,20 +158,20 @@ Consequently $(ab)^n = a^n b^n$ if and only if $(ba)^{n-1} = a^{n-1} b^{n-1}$.
 
 In the second condition the product on the left is $ba$, but the powers on the right are in the order $a$, then $b$.
 
-<!-- unit: kind=theorem id=grp.foundations.square-law-abelian check=none -->
+<!-- unit: kind=theorem id=grp.foundations.square-law-abelian check=attacked -->
 **Theorem (the square law).** For $a, b \in G$, $(ab)^2 = a^2 b^2$ if and only if $ab = ba$. Hence $G$ is abelian if and only if $(ab)^2 = a^2 b^2$ for all $a, b \in G$.
 
-<!-- unit: kind=theorem id=grp.foundations.exponent-two-abelian check=none -->
+<!-- unit: kind=theorem id=grp.foundations.exponent-two-abelian check=attacked -->
 **Theorem (exponent two forces commutativity).** Suppose that $x^2 = e$ for every $x \in G$. Equivalently, every element of $G$ other than $e$ has order $2$, that is, is an involution ([[grp.foundations.involution]]). Then $G$ is abelian.
 
 The two forms of the hypothesis agree: $x^2 = e$ holds for $x = e$, and for $x \ne e$ it says that the order of $x$ is $2$, since $x^1 = x \ne e$.
 
-<!-- unit: kind=theorem id=grp.foundations.three-consecutive-powers check=none -->
+<!-- unit: kind=theorem id=grp.foundations.three-consecutive-powers check=attacked -->
 **Theorem (three consecutive exponents).** Let $a, b \in G$ and let $n$ be an integer. If $(ab)^k = a^k b^k$ for $k = n$, $k = n + 1$ and $k = n + 2$, then $ab = ba$.
 
 Consequently, if for some integer $n$ the three laws $(ab)^k = a^k b^k$, $k = n, n+1, n+2$, hold for all $a, b \in G$, then $G$ is abelian. The theorem is about one pair: only the three equations for that pair are used. Two consecutive exponents do not suffice: [[grp.foundations.false-two-consecutive-powers]].
 
-<!-- unit: kind=theorem id=grp.foundations.cube-law check=none -->
+<!-- unit: kind=theorem id=grp.foundations.cube-law check=attacked -->
 **Theorem (the cube law).** Suppose that $(ab)^3 = a^3 b^3$ for all $a, b \in G$. Then:
 
 1. $(ab)^2 = b^2 a^2$ for all $a, b \in G$;
@@ -173,11 +179,11 @@ Consequently, if for some integer $n$ the three laws $(ab)^k = a^k b^k$, $k = n,
 3. every cube lies in the centre ([[grp.cosets.centre]]): $x^3 g = g x^3$ for all $x, g \in G$;
 4. if moreover no element of $G$ has order $3$, then $G$ is abelian.
 
-The hypothesis is about all pairs: for one pair it does not make the pair commute ([[grp.foundations.false-cube-law-for-one-pair]]). Without the condition on elements of order $3$, statement 4 fails ([[grp.foundations.false-cube-law-abelian]]).
+Only statement 4 concludes that elements commute, and it needs both hypotheses. The hypothesis on all pairs cannot be weakened to one pair: for one pair, even in a group with no element of order $3$, the law at $3$ does not make the pair commute ([[grp.foundations.false-cube-law-for-one-pair]]). Without the condition on elements of order $3$, even the law for all pairs leaves pairs that do not commute, and statement 4 fails ([[grp.foundations.false-cube-law-abelian]]).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.foundations.commuting-powers.proof-move-one-factor-at-a-time of=grp.foundations.commuting-powers check=none -->
+<!-- unit: kind=proof id=grp.foundations.commuting-powers.proof-move-one-factor-at-a-time of=grp.foundations.commuting-powers check=attacked -->
 **Proof A of the theorem on commuting powers: move one factor at a time.**
 
 *Idea.* Move $a$ past the copies of $b$ one at a time to get $a b^n = b^n a$. Then $b^n$ and $a$ are a commuting pair, and the same argument moves $b^n$ past the copies of $a$.
@@ -199,7 +205,7 @@ Statement 2 is statement 4 of [[grp.foundations.laws-of-exponents]], proved in S
 *Uses.* [[grp.foundations.laws-of-exponents]].
 *Packaging.* Induction on $n \ge 0$, a reflection to negative $n$, then the result applied to a second pair.
 
-<!-- unit: kind=proof id=grp.foundations.commuting-powers.proof-conjugation-fixes-powers of=grp.foundations.commuting-powers check=none -->
+<!-- unit: kind=proof id=grp.foundations.commuting-powers.proof-conjugation-fixes-powers of=grp.foundations.commuting-powers check=attacked -->
 **Proof B of the theorem on commuting powers: conjugation by $a$ fixes $b$, so it fixes $b^n$.**
 
 *Idea.* The equation $ab = ba$ says that conjugating $b$ by $a$ leaves it unchanged. Conjugation carries powers to powers, so it leaves every power of $b$ unchanged too.
@@ -215,7 +221,7 @@ and multiplying on the right by $a$ gives $a b^n = b^n a$. Put $c = b^n$. Then $
 
 **Comparing the two proofs.** Proof A works with letters: it needs only the definition of powers and the hypothesis, and it shows each exchange. Proof B works with a map: the elements that commute with $a$ are exactly the elements $x$ with $a x a^{-1} = x$, the fixed points of conjugation by $a$, and conjugation respects products and inverses. So anything built from $b$ by products and inverses is fixed as well. Proof B therefore gives more for no extra work: $a$ commutes with every product of elements that commute with $a$ and of their inverses (Exercise 5). That is the reason the elements commuting with $a$ form a subgroup, the centraliser ([[grp.cosets.centraliser]]). Both proofs rest on an induction over the exponent; in Proof B it sits inside the cited statement on conjugates. They are two ideas in the sense of this library, because Proof B's step, "a map that respects products fixes whatever is built from its fixed points", is the one that generalises.
 
-<!-- unit: kind=proof id=grp.foundations.shifted-power-law.proof-regroup-the-word of=grp.foundations.shifted-power-law check=none -->
+<!-- unit: kind=proof id=grp.foundations.shifted-power-law.proof-regroup-the-word of=grp.foundations.shifted-power-law check=attacked -->
 **Proof A of the shifted law: regroup the word.**
 
 *Idea.* For $n \ge 1$ the word $abab\cdots ab$ with $2n$ letters is $a$, then $n - 1$ copies of $ba$, then $b$. For $n \le 0$ there is no word to regroup, and inverses do the work.
@@ -235,7 +241,7 @@ where the fourth step writes $-(k-1) = -k + 1$ and uses $x^{-k+1} = x^{-k} x$. O
 *Uses.* [[grp.foundations.generalised-associativity]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].
 *Packaging.* Direct, in three cases on the sign of $n$.
 
-<!-- unit: kind=proof id=grp.foundations.shifted-power-law.proof-conjugate-by-a of=grp.foundations.shifted-power-law check=none -->
+<!-- unit: kind=proof id=grp.foundations.shifted-power-law.proof-conjugate-by-a of=grp.foundations.shifted-power-law check=attacked -->
 **Proof B of the shifted law: $ab$ is a conjugate of $ba$.**
 
 *Idea.* Conjugating $ba$ by $a$ gives $ab$. Conjugation carries powers to powers, so the $(n-1)$-th powers of $ba$ and $ab$ are conjugate by $a$ too.
@@ -251,7 +257,7 @@ Multiply both sides on the right by $ab$. The left side becomes $a (ba)^{n-1} a^
 
 **Comparing the two proofs.** Proof A is what one sees on paper, but only for $n \ge 1$; for $n \le 0$ it has to argue again with inverses. Proof B treats every $n$ at once, because the cases on the sign were settled once, in the statement on conjugates. Proof B also shows the reason behind the identity: $ab$ and $ba$ are conjugate, by $a$. So all their powers are conjugate, which is why $ab$ and $ba$ always have the same order (statement 3 of [[grp.foundations.order-of-conjugate]]). Proof A shows instead which letters are cancelled in the consequence, and it is the form used in the proofs below.
 
-<!-- unit: kind=proof id=grp.foundations.square-law-abelian.proof-cancel-outer-factors of=grp.foundations.square-law-abelian check=none -->
+<!-- unit: kind=proof id=grp.foundations.square-law-abelian.proof-cancel-outer-factors of=grp.foundations.square-law-abelian check=attacked -->
 **Proof of the square law.**
 
 *Idea.* $(ab)^2 = abab$ and $a^2 b^2 = aabb$ share their outer letters; cancel them.
@@ -261,7 +267,7 @@ Let $a, b \in G$. If $abab = aabb$, multiplying on the left by $a^{-1}$ and on t
 *Uses.* [[grp.foundations.cancellation]].
 *Packaging.* Direct, both directions.
 
-<!-- unit: kind=proof id=grp.foundations.exponent-two-abelian.proof-expand-the-square of=grp.foundations.exponent-two-abelian check=none -->
+<!-- unit: kind=proof id=grp.foundations.exponent-two-abelian.proof-expand-the-square of=grp.foundations.exponent-two-abelian check=attacked -->
 **Proof A that exponent two forces commutativity: expand the square.**
 
 *Idea.* Under the hypothesis, $(ab)^2$ and $a^2 b^2$ are both $e$; by the square law the pair commutes.
@@ -271,7 +277,7 @@ Let $a, b \in G$. The hypothesis, applied to the three elements $ab$, $a$ and $b
 *Uses.* [[grp.foundations.square-law-abelian]], [[grp.foundations.cancellation]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map of=grp.foundations.exponent-two-abelian check=none -->
+<!-- unit: kind=proof id=grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map of=grp.foundations.exponent-two-abelian check=attacked -->
 **Proof B that exponent two forces commutativity: inversion does nothing and reverses products.**
 
 *Idea.* Under the hypothesis every element is its own inverse. Taking inverses reverses the order of a product, and here taking inverses changes nothing; so the order of a product does not matter.
@@ -287,7 +293,7 @@ using $x = x^{-1}$ for $x = ab$, then the reversal rule ([[grp.foundations.inver
 
 **Comparing the two proofs.** Both use the hypothesis for exactly three elements: $a$, $b$ and $ab$. So each proves more than the theorem states: if $a$, $b$ and $ab$ all square to $e$, then $ab = ba$ (Exercise 10). The condition on $ab$ cannot be dropped ([[grp.foundations.false-involutions-commute]]). Proof A goes through the square law, so it belongs with the exponent laws, and the same expansion and cancellation start the proofs of the theorem on three exponents and of the cube law. Proof B goes through inversion. It shows that a group is abelian exactly when $x \mapsto x^{-1}$ respects products (Exercise 11), and here inversion is the identity map, which respects products. The two ideas are different: one cancels letters, the other compares two maps of $G$ to itself.
 
-<!-- unit: kind=proof id=grp.foundations.three-consecutive-powers.proof-compare-consecutive-identities of=grp.foundations.three-consecutive-powers check=none -->
+<!-- unit: kind=proof id=grp.foundations.three-consecutive-powers.proof-compare-consecutive-identities of=grp.foundations.three-consecutive-powers check=attacked -->
 **Proof of the theorem on three consecutive exponents.**
 
 *Idea.* Evaluate $(ab)^{n+1}$ in two ways, with the law at $n$ and with the law at $n + 1$; cancelling gives $b^n a = a b^n$. The laws at $n + 1$ and $n + 2$ give $b^{n+1} a = a b^{n+1}$ in the same way, and these two equations together give $ba = ab$.
@@ -315,7 +321,7 @@ by the laws of exponents, then $(2)$, then the laws of exponents, then $(1)$. Ca
 
 The proof uses nothing about $a$ and $b$ except the three equations, so it works for any integer $n$, negative or not. With only two consecutive exponents it stops at $(1)$: every $b^n$ commutes with $a$, and no more ([[grp.foundations.false-two-consecutive-powers]]).
 
-<!-- unit: kind=proof id=grp.foundations.cube-law.proof-squares-anticommute-then-fourth-powers of=grp.foundations.cube-law check=none -->
+<!-- unit: kind=proof id=grp.foundations.cube-law.proof-squares-anticommute-then-fourth-powers of=grp.foundations.cube-law check=attacked -->
 **Proof of the cube law.**
 
 *Idea.* The shifted law turns the cube law into $(ab)^2 = b^2 a^2$, with the order reversed; applying this twice gives the law at exponent $4$. The laws at $3$ and $4$ make $b^3$ commute with $a$, as in the theorem on three consecutive exponents. Without elements of order $3$, cubing is an injective map that respects products, and it sends $ab$ and $ba$ to the same element.
@@ -343,7 +349,7 @@ Statement 4 is often argued with the element $a b a^{-1} b^{-1}$ instead: $f$ se
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.foundations.eg-multiples-in-z12 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-multiples-in-z12 check=attacked,script -->
 **Example (multiples in $\mathbb{Z}/12$).** In the residues modulo $12$ under addition ([[grp.foundations.eg-residues-under-addition]]) the power $a^n$ is written $na$, a *multiple* of $a$ ([[grp.foundations.integer-powers]]). The multiples $k \cdot 5$ for $k = 0, 1, \ldots, 11$ are
 
 $$0,\ 5,\ 10,\ 3,\ 8,\ 1,\ 6,\ 11,\ 4,\ 9,\ 2,\ 7 ,$$
@@ -352,7 +358,7 @@ every residue once. Negative multiples use the inverse: $(-1)\cdot 5 = -5 = 7$, 
 
 The law $(ab)^n = a^n b^n$ becomes $n(a + b) = na + nb$. It holds for every pair, for instance $3(x + y) = 3x + 3y$ for all residues $x, y$, because addition of residues is commutative: statement 2 of [[grp.foundations.commuting-powers]] with nothing to check.
 
-<!-- unit: kind=example id=grp.foundations.eg-relation-forces-b-to-the-31 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-relation-forces-b-to-the-31 check=attacked,script -->
 **Example (a relation forces $b^{31} = e$).** Let $a, b \in G$ with $a b a^{-1} = b^2$ and $a^5 = e$. Then $b^{31} = e$.
 
 Conjugation by $a$ squares $b$; conjugating five times raises $b$ to the power $2^5 = 32$, and conjugating five times by $a$ is conjugating by $a^5 = e$. In detail, we show $a^j b a^{-j} = b^{2^j}$ for every $j \ge 0$ by induction on $j$. For $j = 0$ both sides are $b$. If it holds for $j$, then
@@ -363,7 +369,7 @@ using the laws of exponents, the induction hypothesis, statement 1 of [[grp.foun
 
 Both happen. $b = e$ and $a = e$ satisfy the relations. For the other, let $a$ and $b$ be the permutations $a(x) = 2x$ and $b(x) = x + 1$ of the residues modulo $31$. Since $2 \cdot 16 = 32 \equiv 1$, $a$ is a bijection with inverse $a^{-1}(x) = 16x$. Then $a b a^{-1}(x) = 2(16x + 1) = 32x + 2 = x + 2 = b^2(x)$, and $a^5(x) = 32x = x$. And $b^k(x) = x + k$, which is the identity exactly when $31$ divides $k$, so $b$ has order $31$.
 
-<!-- unit: kind=example id=grp.foundations.eg-power-laws-in-s3 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-power-laws-in-s3 check=attacked,script -->
 **Example (which exponent laws hold in $S_3$).** The law $(ab)^n = a^n b^n$ holds for all $a, b \in S_3$ exactly when $n \equiv 0$ or $n \equiv 1 \pmod 6$.
 
 Every element of $S_3$ has order $1$, $2$ or $3$, and each divides $6$, so $x^6 = e$ for every $x$ ([[grp.foundations.order-of-element]]). Writing $n = 6q + r$ with $0 \le r \le 5$ gives $x^n = (x^6)^q x^r = x^r$, so the law at $n$ is the law at $r$. For $r = 0$ both sides are $e$; for $r = 1$ both sides are $ab$. For $r = 2, 3, 4, 5$ the pair $t = (1\,2)$, $u = (1\,3)$ fails. Here $t^2 = u^2 = e$ and $tu = (1\,3\,2)$ has order $3$, so:
@@ -377,9 +383,9 @@ Every element of $S_3$ has order $1$, $2$ or $3$, and each divides $6$, so $x^6 
 
 In particular $t$ and $u$ satisfy the law at $n = 6$ and at $n = 7$, and they do not commute.
 
-The next six units are the false neighbours of this lesson's theorems, each obtained by dropping or weakening one hypothesis. The plainest one, "$(ab)^n = a^n b^n$ in every group", is already a unit of the previous lesson, for $n = 2$: [[grp.foundations.false-square-of-product]]; for $n = -1$ it is [[grp.foundations.false-inverse-of-product-keeps-the-order]], and the table above gives a failing pair for every $n$ with $n \not\equiv 0, 1 \pmod 6$. Dropping "for every element" from the theorem on exponent two gives [[grp.foundations.false-involutions-commute]]; reversing the theorem on commuting powers gives [[grp.foundations.false-commuting-powers-give-commuting]]; going from three exponents to one or two gives [[grp.foundations.false-one-exponent-law-forces-abelian]] and [[grp.foundations.false-two-consecutive-powers]]; dropping either hypothesis of the cube law gives [[grp.foundations.false-cube-law-abelian]] and [[grp.foundations.false-cube-law-for-one-pair]]. A seventh, last, is a false statement about commuting itself.
+The next six units are the false neighbours of this lesson's theorems, each obtained by dropping or weakening one hypothesis. The plainest one, "$(ab)^n = a^n b^n$ in every group", is already a unit of the previous lesson, for $n = 2$: [[grp.foundations.false-square-of-product]]; for $n = -1$ it is [[grp.foundations.false-inverse-of-product-keeps-the-order]], and the table above gives a failing pair for every $n$ with $n \not\equiv 0, 1 \pmod 6$. Dropping "for every element" from the theorem on exponent two gives [[grp.foundations.false-involutions-commute]]; reversing statement 1 of the theorem on commuting powers for one fixed exponent gives [[grp.foundations.false-commuting-powers-give-commuting]]; going from three exponents to one or two gives [[grp.foundations.false-one-exponent-law-forces-abelian]] and [[grp.foundations.false-two-consecutive-powers]]; dropping the condition on elements of order $3$ from statement 4 of the cube law gives [[grp.foundations.false-cube-law-abelian]], and weakening its other hypothesis from all pairs to one pair gives [[grp.foundations.false-cube-law-for-one-pair]]. A seventh, last, is a false statement about commuting itself.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-involutions-commute check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-involutions-commute check=attacked,script -->
 **False: "Any two involutions commute."**
 
 *Why it is tempting.* In a group where every element other than $e$ is an involution, any two elements commute ([[grp.foundations.exponent-two-abelian]]). It is tempting to read that as a fact about each pair of involutions.
@@ -388,16 +394,16 @@ The next six units are the false neighbours of this lesson's theorems, each obta
 
 *Where the argument fails.* Both proofs of [[grp.foundations.exponent-two-abelian]] use the hypothesis for the product $ab$ as well as for $a$ and $b$. Proof B needs $ab = (ab)^{-1}$. Here $tu$ has order $3$, so $(tu)^{-1} = (1\,2\,3) \ne tu$, and the chain $tu = (tu)^{-1} = u^{-1}t^{-1} = ut$ breaks at its first equality.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-commuting-powers-give-commuting check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-commuting-powers-give-commuting check=attacked,script -->
 **False: "If some power $a^m$ commutes with $b$, then $a$ commutes with $b$."**
 
-*Why it is tempting.* It is the converse of statement 1 of [[grp.foundations.commuting-powers]], and it holds when $m = 1$.
+*Why it is tempting.* It is the converse of statement 1 of [[grp.foundations.commuting-powers]] for one fixed exponent $m$, with $n = 1$. It holds when $m = 1$, and when $m = -1$: multiplying $a^{-1} b = b a^{-1}$ on the left and on the right by $a$ gives $ba = ab$.
 
 *Witness.* The symmetries of a square ([[grp.zoo.d4]]), as permutations of its corners $1, 2, 3, 4$ taken in order round the square: $r = (1\,2\,3\,4)$ and $s = (2\,4)$. Then $r^2 = (1\,3)(2\,4)$ commutes with $s$: $r^2$ and $e$ are the only elements commuting with all eight symmetries. But $rs = (1\,2)(3\,4)$ and $sr = (1\,4)(2\,3)$, so $r$ does not commute with $s$. Exercise 15 gives a pair in which neither $a^2$ nor $b^2$ is $e$, $a^2$ commutes with $b^2$, and $a$ does not commute with $b$.
 
 *Where the argument fails.* Proof B of the theorem shows that whatever commutes with $a$ passes the property on to everything built from it by products and inverses. Going back from $a^m$ to $a$ would need $a$ to be built from $a^m$, which happens when $a$ is a power of $a^m$, for instance when $m$ is coprime to the order of $a$ ([[grp.foundations.powers-of-a-power]]). Here $r$ is not a power of $r^2$: the powers of $r^2$ are $e$ and $r^2$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-one-exponent-law-forces-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-one-exponent-law-forces-abelian check=attacked,script -->
 **False: "If for some integer $n$ other than $0$ and $1$ the law $(ab)^n = a^n b^n$ holds for all $a, b \in G$, then $G$ is abelian."**
 
 *Why it is tempting.* It is true for $n = 2$ ([[grp.foundations.square-law-abelian]]) and for $n = -1$ (Exercise 11), and the laws at $0$ and $1$ hold in every group, so those two had to be excluded.
@@ -406,7 +412,7 @@ The next six units are the false neighbours of this lesson's theorems, each obta
 
 *Where the argument fails.* By [[grp.foundations.shifted-power-law]] the law at $n$ for the pair $a, b$ is the equation $(ba)^{n-1} = a^{n-1}b^{n-1}$. For $n = 2$ that is $ba = ab$. For larger $n$ cancelling the outer letters leaves a longer equation, which can hold for reasons that have nothing to do with commuting: in $S_3$ with $n = 6$ it reads $(ba)^5 = a^5 b^5$, that is $(ba)^{-1} = a^{-1}b^{-1}$, which is the reversal rule.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-two-consecutive-powers check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-two-consecutive-powers check=attacked,script -->
 **False: "If the laws $(ab)^n = a^n b^n$ and $(ab)^{n+1} = a^{n+1} b^{n+1}$ hold for all $a, b \in G$, for some integer $n$, then $G$ is abelian."**
 
 *Why it is tempting.* Three consecutive exponents suffice ([[grp.foundations.three-consecutive-powers]]), and for the pair of exponents $1, 2$ two suffice, because the law at $2$ alone does.
@@ -415,7 +421,7 @@ The next six units are the false neighbours of this lesson's theorems, each obta
 
 *Where the argument fails.* The proof of the theorem uses the laws at $n$ and $n + 1$ to get $b^n a = a b^n$, and the laws at $n + 1$ and $n + 2$ to get $b^{n+1} a = a b^{n+1}$; it needs both. With two exponents only the first is available, and it says only that every $n$-th power is central. In $S_3$ with $n = 6$ every sixth power is $e$, which is central and says nothing.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-cube-law-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-cube-law-abelian check=attacked,script -->
 **False: "If $(ab)^3 = a^3 b^3$ for all $a, b \in G$, then $G$ is abelian."**
 
 *Why it is tempting.* The analogous statement for squares is true ([[grp.foundations.square-law-abelian]]), and the cube law does force commutativity when there is no element of order $3$ ([[grp.foundations.cube-law]]).
@@ -432,16 +438,20 @@ since $3 = 0$ in $\mathbb{F}_3$. A product of two such matrices is again one, by
 
 *Where the argument fails.* Statement 4 of [[grp.foundations.cube-law]] needs cubing to be injective, which needs that no element has order $3$. Here every element other than $I$ has order $3$, and cubing sends everything to $I$. Statements 1 to 3 still hold: every cube is $I$, which is central. The same group shows that a group in which every cube is the identity need not be abelian, [[grp.foundations.false-exponent-three-abelian]], and Exercise 17 shows that no group of order less than $27$ is a witness.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-cube-law-for-one-pair check=script -->
-**False: "If $(ab)^3 = a^3 b^3$ for a particular pair $a, b$, then $ab = ba$."**
+<!-- unit: kind=false-statement id=grp.foundations.false-cube-law-for-one-pair check=attacked,script -->
+**False: "If $G$ has no element of order $3$, and $(ab)^3 = a^3 b^3$ for a particular pair $a, b \in G$, then $ab = ba$."**
 
-*Why it is tempting.* For squares the law is a statement about one pair: $(ab)^2 = a^2b^2$ exactly when $ab = ba$ ([[grp.foundations.square-law-abelian]]).
+This is statement 4 of [[grp.foundations.cube-law]] with its hypothesis on all pairs weakened to one pair, and its hypothesis on elements of order $3$ kept.
 
-*Witness.* In the even permutations of four points ([[grp.zoo.a4]]) let $a = (2\,3\,4)$ and $b = (1\,2\,4)$. Following points through $b$ and then $a$: $1 \mapsto 2 \mapsto 3$, $3 \mapsto 3 \mapsto 4$, $4 \mapsto 1 \mapsto 1$, $2 \mapsto 4 \mapsto 2$, so $ab = (1\,3\,4)$; in the same way $ba = (1\,2\,3)$. So $ab \ne ba$. But $a$, $b$ and $ab$ are $3$-cycles, so $(ab)^3 = e = a^3 b^3$.
+*Why it is tempting.* For squares the law is a statement about one pair: $(ab)^2 = a^2b^2$ exactly when $ab = ba$ ([[grp.foundations.square-law-abelian]]). And for cubes, in a group with no element of order $3$, the law for all pairs does make every pair commute.
 
-*Where the argument fails.* By [[grp.foundations.shifted-power-law]] the law at $3$ for one pair is $(ba)^2 = a^2 b^2$, which is not a commutation and does hold here. The proof of [[grp.foundations.cube-law]] goes on to apply the hypothesis to other pairs built from $a$ and $b$ (to $b^2, a^2$ in statement 2), and it is the law for all those pairs together that forces the cubes to be central. Exercise 18 shows that $S_3$ has no such pair; a search by machine finds none in $D_4$, $Q_8$ or the group of symmetries of a regular pentagon either.
+*Witness.* The maps $x \mapsto ux + t$ of the residues modulo $5$, with $u \in \lbrace 1, 2, 3, 4 \rbrace$ and $t$ any residue ([[grp.zoo.f20]]). Each is a bijection, since $x \mapsto u'(x - t)$, with $uu' \equiv 1$, undoes it; the composite of two such maps is again one, $u(vx + s) + t = (uv)x + (us + t)$, and so is the inverse just written. So the $20$ maps form a group under composition. Its order is $20$, which $3$ does not divide, so by Lagrange's theorem ([[grp.cosets.lagrange]]) no element has order $3$. Let $a(x) = x + 1$ and $b(x) = 3x$. Then $ab(x) = 3x + 1$ and $ba(x) = 3(x + 1) = 3x + 3$, so $ab \ne ba$. Applying $ab$ three times: $x \mapsto 3x + 1 \mapsto 9x + 4 \equiv 4x + 4 \mapsto 12x + 13 \equiv 2x + 3$. And $b^3(x) = 27x \equiv 2x$, $a^3(y) = y + 3$, so $a^3 b^3(x) = 2x + 3$. So $(ab)^3 = a^3 b^3$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-commuting-is-transitive check=script -->
+Without the condition on elements of order $3$ the statement is weaker, and it is already refuted by the matrices $X$ and $Y$ of [[grp.foundations.false-cube-law-abelian]], where every cube is $I$. A smaller witness to the weaker statement is in the even permutations of four points ([[grp.zoo.a4]]): $a = (2\,3\,4)$ and $b = (1\,2\,4)$. Following points through $b$ and then $a$: $1 \mapsto 2 \mapsto 3$, $3 \mapsto 3 \mapsto 4$, $4 \mapsto 1 \mapsto 1$, $2 \mapsto 4 \mapsto 2$, so $ab = (1\,3\,4)$; in the same way $ba = (1\,2\,3)$. So $ab \ne ba$. But $a$, $b$ and $ab$ are $3$-cycles, so $(ab)^3 = e = a^3 b^3$. Exercise 18 shows that $S_3$ has no such pair; a search by machine finds none in $D_4$, $Q_8$ or the group of symmetries of a regular pentagon either.
+
+*Where the argument fails.* By [[grp.foundations.shifted-power-law]] the law at $3$ for one pair is $(ba)^2 = a^2 b^2$, which is not a commutation and does hold here. The proof of statement 4 of [[grp.foundations.cube-law]] uses two things. First, that cubing is injective; that holds in the witness, since a group whose order is prime to $3$ has unique cube roots (Exercise 13). Second, that cubing sends $ab$ and $ba$ to the same element: $(ab)^3 = a^3 b^3 = b^3 a^3 = (ba)^3$. The first equality is the hypothesis for the pair; the second needs $a^3$ to commute with $b^3$, which statement 3 got from the law for all pairs; the third needs the law for the pair $b, a$. In the witness the last two both fail: $b^3 a^3(x) = 2(x + 3) \equiv 2x + 1$, which is not $a^3 b^3(x) = 2x + 3$, and $(ba)^3(x) = 2x + 4$, applying $ba$ three times ($x \mapsto 3x + 3 \mapsto 9x + 12 \equiv 4x + 2 \mapsto 12x + 9 \equiv 2x + 4$).
+
+<!-- unit: kind=false-statement id=grp.foundations.false-commuting-is-transitive check=attacked,script -->
 **False: "If $a$ commutes with $b$ and $b$ commutes with $c$, then $a$ commutes with $c$."**
 
 *Why it is tempting.* "Commutes with" is written as an equation, $ab = ba$, and equality is transitive. The relation is also reflexive and symmetric, like an equivalence relation.
@@ -452,7 +462,7 @@ since $3 = 0$ in $\mathbb{F}_3$. A product of two such matrices is again one, by
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Compute:
 
 (a) in $S_5$, with $c = (1\,2\,3\,4\,5)$: $c^{-1}$, $c^{-2}$ and $c^{23}$, in cycle notation;
@@ -479,7 +489,7 @@ since $3 = 0$ in $\mathbb{F}_3$. A product of two such matrices is again one, by
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** An abelian group is written additively, with operation $+$, identity $0$ and inverse $-a$. Rewrite each statement below in that notation and simplify it as far as the group being abelian allows.
 
 (a) $a^m a^n = a^{m+n}$. (b) $(a^m)^n = a^{mn}$. (c) $(ab)^{-1} = b^{-1}a^{-1}$. (d) $b a b^{-1} = a^2$.
@@ -500,7 +510,7 @@ A relation such as $b a b^{-1} = a^2$ carries information only in a group that i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Here is part of a proof by cases of $a^m a^n = a^{m+n}$, for $m \ge 0$ and $n = -k$ with $k \ge 1$. Powers with non-negative exponents are those of a monoid, so $x^{i+j} = x^i x^j$ for $i, j \ge 0$, and $a^{-k}$ is $(a^{-1})^k$ by definition. One case is missing. Supply it.
 
 *Case 1: $m \ge k$.* Split $a^m = a^{m-k} a^k$. Then $a^m a^{-k} = a^{m-k} \, a^k (a^{-1})^k$. The product $a^k (a^{-1})^k$ is $e$, by induction on $k$: it is $e$ for $k = 0$, and $a^{k}(a^{-1})^{k} = a^{k-1}(a a^{-1})(a^{-1})^{k-1} = a^{k-1}(a^{-1})^{k-1}$. So $a^m a^{-k} = a^{m-k}$.
@@ -524,7 +534,7 @@ The first step writes $(a^{-1})^k = (a^{-1})^m (a^{-1})^{k-m}$, a law for non-ne
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false, for elements $a, b$ of a group? Give a proof or a witness for each.
 
 (a) If $a^2 = b^2$, then $a = b$.
@@ -552,7 +562,7 @@ No commutativity is needed: each side involves the powers of a single element, a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.05 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.05 form=prove marking=judged level=1 check=attacked -->
 **Exercise 5.** Fix $a \in G$ and let $C = \lbrace x \in G : ax = xa \rbrace$. Show that $e \in C$ and that $C$ is closed under products and inverses. Deduce that if $b \in C$ then $b^n \in C$ for every integer $n$, and more generally that every product of elements of $C$ and of their inverses lies in $C$.
 
 <details>
@@ -576,7 +586,7 @@ This is statement 1 of [[grp.foundations.commuting-powers]] with $m = 1$, reache
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.06 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.06 form=compute marking=rule level=2 check=attacked -->
 **Exercise 6.** In the group of invertible $2 \times 2$ real matrices let
 
 $$B = \begin{pmatrix} 0 & 1 \\ -2 & 3 \end{pmatrix}, \qquad P = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}, \qquad D = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}.$$
@@ -604,7 +614,7 @@ For $n = 1$ this gives $B$, as it must. $n = 10$ gives the matrix above, with $2
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.07 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.07 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 7.** Let $a, b \in G$ with $a b a^{-1} = b^3$ and $a^4 = e$.
 
 (a) Show that $b^{80} = e$.
@@ -631,7 +641,7 @@ and $a^4(x) = 81x \equiv x$, so both relations hold. Finally $b^k(x) = x + k$, w
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims that $(ab)^n = a^n b^n$ for all elements $a, b$ of every group and all $n \ge 0$. Exactly one line is wrong. Which one, and why?
 
 1. For $n = 0$ both sides are $e$.
@@ -655,8 +665,8 @@ Moving $a$ to the left past $b^n$ uses $b^n a = a b^n$. That holds when $ab = ba
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.09 form=order-lines marking=rule level=2 check=none -->
-**Exercise 9.** Let $a, b \in G$ and an integer $n$ be such that $(ab)^k = a^k b^k$ for $k = n, n+1, n+2$. The lines below, in the right order, prove that $ab = ba$. Put them in order. Two lines do not belong.
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.09 form=order-lines marking=rule level=2 check=attacked -->
+**Exercise 9.** Let $a, b \in G$ and an integer $n$ be such that $(ab)^k = a^k b^k$ for $k = n, n+1, n+2$. The lines below, in the right order, prove that $ab = ba$, by an argument valid for every integer $n$. Put them in order. Two lines do not belong: each is wrong for some values of $n$.
 
 A. Cancelling $b^n$ on the left gives $ba = ab$.
 B. On the other hand, by the law at $n + 1$, the same power equals $a^{n+1} b^{n+1} = a^n a b^n b$.
@@ -674,7 +684,7 @@ H. Cancelling $a^n$ on the left and $b^n$ on the right of $a^n b^n ab = a^n a b^
 
 E computes $(ab)^{n+1}$ with the law at $n$, and B, which speaks of "the same power", computes it again with the law at $n + 1$. G compares the two expressions and cancels, giving $b^n a = a b^n$. C repeats E, B and G one exponent higher. F uses C in its second equality and G in its fourth. A cancels $b^n$ in F.
 
-D is false in general: [[grp.foundations.false-commuting-powers-give-commuting]]. H cancels a factor $b^n$ on the right, but the left side $a^n b^n ab$ does not end in $b^n$, so there is no factor $b^n$ to cancel on that side.
+D holds when $n = 1$ or $n = -1$, but not in general: [[grp.foundations.false-commuting-powers-give-commuting]]. H, as written, is valid only when $n = 1$, where it cancels $a$ on the left and $b$ on the right of $abab = aabb$; for $n = 1$ the lines E, B, H already make a proof. For other $n$, multiplying both sides on the left by $a^{-n}$ and on the right by $b^{-n}$ is allowed, but it gives $b^n a b^{1-n} = ab$, not $ab = ba$: on the left $a^{-n} \cdot a^n b^n ab \cdot b^{-n} = b^n a b^{1-n}$, and on the right $a^{-n} \cdot a^n a b^n b \cdot b^{-n} = ab$. For $n = 0$ this is $ab = ab$, which says nothing; for $n = -1$ it is $b^{-1} a b^2 = ab$, which gives $ab = ba$ only after a further step that H does not take, multiplying on the left by $b$ and cancelling $b$ on the right.
 
 **Techniques.** [[tech.evaluate-a-product-two-ways]]: lines E and B compute $(ab)^{n+1}$ twice, with a different hypothesis each time.
 
@@ -682,7 +692,7 @@ D is false in general: [[grp.foundations.false-commuting-powers-give-commuting]]
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.10 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.10 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 10.** True or false? Give a proof or a witness for each.
 
 (a) If $a$, $b$ and $ab$ all satisfy $x^2 = e$, then $ab = ba$.
@@ -708,7 +718,7 @@ So among $a$, $b$ and $ab$, with $a^2 = b^2 = e$, the conditions "$ab = ba$" and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Show that the following are equivalent for a group $G$:
 
 (i) $G$ is abelian;
@@ -734,7 +744,7 @@ Another way to say (ii): the map $x \mapsto x^{-1}$ always reverses products, an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $G$ be a finite group of odd order. Show that the map $x \mapsto x^2$ is a bijection from $G$ to itself, so that every element of $G$ is the square of exactly one element. Give a formula for that element.
 
 <details>
@@ -754,16 +764,16 @@ For a group of even order the statement fails: such a group has an involution $t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.13 form=prove marking=judged level=3 check=none -->
-**Exercise 13.** Let $G$ be a finite group of order $N$ and let $n$ be an integer with $\gcd(n, N) = 1$.
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.13 form=prove marking=judged level=3 check=attacked -->
+**Exercise 13.** Let $G$ be a finite group of order $N$ and let $n$ be an integer.
 
-(a) Show that $x \mapsto x^n$ is a bijection from $G$ to itself, and write down its inverse map as a power map $y \mapsto y^u$.
+(a) Show that if $\gcd(n, N) = 1$, then $x \mapsto x^n$ is a bijection from $G$ to itself, and write down its inverse map as a power map $y \mapsto y^u$.
 (b) Show that if $\gcd(n, N) > 1$, the map $x \mapsto x^n$ is not injective.
 
 <details>
 <summary>Solution</summary>
 
-(a) By Bézout's identity there are integers $u, v$ with $un + vN = 1$. For every $y \in G$ the order of $y$ divides $N$ ([[grp.cosets.lagrange]]), so $y^N = e$ ([[grp.foundations.order-of-element]]). Let $f(x) = x^n$ and $g(y) = y^u$. By the laws of exponents, for every $x \in G$
+(a) Suppose $\gcd(n, N) = 1$. By Bézout's identity there are integers $u, v$ with $un + vN = 1$. For every $y \in G$ the order of $y$ divides $N$ ([[grp.cosets.lagrange]]), so $y^N = e$ ([[grp.foundations.order-of-element]]). Let $f(x) = x^n$ and $g(y) = y^u$. By the laws of exponents, for every $x \in G$
 
 $$g(f(x)) = (x^n)^u = x^{un} = x^{1 - vN} = x\,(x^N)^{-v} = x ,$$
 
@@ -779,7 +789,7 @@ For $n = 2$ and $N$ odd this gives Exercise 12 again, with the root $y^u$ where 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.14 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.14 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Let $a, b \in G$ with $a^7 = e$, $b^3 = e$ and $ba = a^2 b$.
 
 (a) Show that $b a^j = a^{2j} b$ and $b^i a^j = a^{2^i j} b^i$ for all $i, j \ge 0$.
@@ -810,7 +820,7 @@ $$(ab)^{n+1} = a^{2^n - 1} b^n a b = a^{2^n - 1} a^{2^n} b^n b = a^{2^{n+1} - 1}
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.15 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.15 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 15.** Find $a, b \in S_4$ with $a^2 \ne e$, $b^2 \ne e$ and $a^2 b^2 = b^2 a^2$, but $ab \ne ba$.
 
 <details>
@@ -828,7 +838,7 @@ The search was short because the squares of all six $4$-cycles of $S_4$ lie in t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.16 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.16 form=explore marking=judged level=3 check=attacked -->
 **Exercise 16.** For a group $G$, let $L(G)$ be the set of integers $n$ such that $(ab)^n = a^n b^n$ for all $a, b \in G$.
 
 (a) Show that $L(G)$ contains $0$ and $1$, that $mn \in L(G)$ whenever $m, n \in L(G)$, and that $1 - n \in L(G)$ whenever $n \in L(G)$.
@@ -859,7 +869,7 @@ A reader may go further. In this group $L(G)$ is the set of $n$ with $n \equiv 0
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.17 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.17 form=prove marking=judged level=4 check=attacked -->
 **Exercise 17.** Let $G$ be a finite group that is not abelian and in which $(ab)^3 = a^3 b^3$ for all $a, b \in G$. Show that $G$ has at least $27$ elements.
 
 <details>
@@ -889,7 +899,7 @@ So $|G| \ge 27$. The Heisenberg group over $\mathbb{F}_3$ ([[grp.foundations.fal
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.18 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.18 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 18.** (a) Show that $S_3$ contains no elements $a, b$ with $ab \ne ba$ and $(ab)^3 = a^3 b^3$.
 (b) Find such a pair in a group of order $12$.
 
@@ -910,7 +920,7 @@ A search by machine (in the script for this lesson) finds no such pair in $D_4$,
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.19 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.19 form=prove marking=judged level=2 check=attacked -->
 **Exercise 19.** Let $M$ be a monoid and let $g, a, c \in M$ with $ga = cg$.
 
 (a) Show that $g a^n = c^n g$ for every $n \ge 0$.
@@ -942,7 +952,7 @@ So the identity of (b), proved in [[grp.foundations.order-of-conjugate.proof-con
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.exponents.20 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.exponents.20 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 20.** Let $n$ be an integer, and suppose that $(ab)^n = a^n b^n$ for all $a, b \in G$.
 
 (a) Show that $a^{n-1} b^n = b^n a^{n-1}$ for all $a, b \in G$.
@@ -1009,10 +1019,19 @@ Exercises 1, 2, 3, 8, 11 and 19 use none of these techniques; each says so in it
 
 ## Check record
 
-**Written** on 5 December 2026. **Not yet attacked**: no second agent has re-derived any proof or solution, so no unit is marked `attacked` and the front matter records no objections.
+**State.** Written on 5 December 2026. Attacked once, on 5 December 2026. The first attack: a second agent, given only the lesson file, read the whole lesson, front matter included; it re-derived all twelve proofs and the solutions of all twenty exercises, recomputed the concrete claims with Python and sympy outside the repository (all agreed), confirmed by exhaustive search the claims about $S_3$, $D_4$, $Q_8$, $D_5$ and $A_4$ in the false statement on the cube law for one pair, found no false statement and no failing witness, and raised the six objections below, on framing, one wrong warrant and well-posedness. All six were resolved by a fix to the text; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. The units changed in answer to the first attack have not been re-attacked: [[grp.foundations.false-cube-law-for-one-pair]] (new statement and new witness), [[grp.foundations.cube-law]] (the remark after the statement), [[grp.foundations.commuting-powers]] (the remark on the converse), [[grp.foundations.false-commuting-powers-give-commuting]], [[grp.foundations.eg-power-laws-in-s3]] (the paragraph after it that introduces the false neighbours, which sits inside that unit), Exercises 9 and 13, and the front matter.
 
-**What the script asserts.** `checks/exponents.py` asserts every concrete claim of the units marked `script`: the pair (the products in $S_3$ and in the units modulo $8$); the example on multiples in $\mathbb{Z}/12$; the example of the relation forcing $b^{31} = e$ (the maps of the residues modulo $31$, the relation, the orders, and $a^j b a^{-j} = b^{2^j}$ for $j \le 5$); the example on exponent laws in $S_3$ (the set of $n$ from $-18$ to $18$, the reduction modulo $6$ and the table); the witnesses of all seven false statements, including the Heisenberg group over $\mathbb{F}_3$ (its $27$ elements, that every cube is $I$, the products $XY$ and $YX$) and the products in $A_4$ and $S_4$; and the answers to Exercises 1, 2, 4, 7(b), 8, 10(b), 14, 15, 18 and 20(b).
+**What the script asserts.** `checks/exponents.py` asserts every concrete claim of the units marked `script`: the pair (the products in $S_3$ and in the units modulo $8$); the example on multiples in $\mathbb{Z}/12$; the example of the relation forcing $b^{31} = e$ (the maps of the residues modulo $31$, the relation, the orders, and $a^j b a^{-j} = b^{2^j}$ for $j \le 5$); the example on exponent laws in $S_3$ (the set of $n$ from $-18$ to $18$, the reduction modulo $6$ and the table); the witnesses of all seven false statements, including the Heisenberg group over $\mathbb{F}_3$ (its $27$ elements, that every cube is $I$, the products $XY$ and $YX$), the products in $A_4$ and $S_4$, and the group of order $20$ of the maps $x \mapsto ux + t$ modulo $5$ (its element orders $1$, $2$, $4$, $5$, the products $ab$ and $ba$, the cubes $(ab)^3 = a^3b^3$ and $(ba)^3 \ne b^3a^3$, that $a^3$ and $b^3$ do not commute, and that cubing is a bijection); and the answers to Exercises 1, 2, 4, 7(b), 8, 10(b), 14, 15, 18 and 20(b).
 
 **What it does not assert.** No general statement or proof is checked by the script. For some units it asserts instances only, which do not earn the mark `script`: the formula of Exercise 6 for $n$ from $-6$ to $11$; the sets $L(G)$ of Exercise 16 for $n$ from $-12$ to $12$, and the claims about $Q_8 \times C_3$ and about the product of the Heisenberg group over $\mathbb{F}_3$ with $C_2$; and the instance of Exercise 19(c). The minimality claim of Exercise 17 is not checked by machine at all; the script checks only that the Heisenberg group over $\mathbb{F}_3$ is a witness of order $27$.
+
+**Objections from the first attack.**
+
+1. `grp.foundations.false-cube-law-for-one-pair`, gap. The unit was presented as the cube law with its hypothesis on all pairs dropped, but its witness $A_4$ also breaks the other hypothesis, having elements of order $3$; so it did not isolate one hypothesis, and as worded the statement was already refuted by the pair $X, Y$ of [[grp.foundations.false-cube-law-abelian]]. Fixed: the statement now keeps the condition that $G$ has no element of order $3$, with the group of order $20$ of the maps $x \mapsto ux + t$ modulo $5$ ([[grp.zoo.f20]]) as witness, $a(x) = x + 1$, $b(x) = 3x$; the weaker statement and its witnesses $X, Y$ and $A_4$ are kept in a paragraph of their own; "Where the argument fails" now says that cubing is still injective there and that what fails is $a^3 b^3 = b^3 a^3$ and the law for the pair $b, a$; the paragraph introducing the false neighbours says which hypothesis of statement 4 each false statement drops or weakens. The script asserts the new witness.
+2. `grp.foundations.cube-law`, unclear. The remark "for one pair it does not make the pair commute" suggested that the hypothesis for all pairs does, which without the condition on elements of order $3$ it does not. Fixed: the remark now says that only statement 4 concludes commutativity, that it needs both hypotheses, and that the one-pair version fails even with no element of order $3$.
+3. `x.grp.foundations.exponents.09`, gap. The reason given for rejecting line H, that $a^n b^n ab$ does not end in $b^n$, is false for $n = 1$, where H is a valid step; and any factor can be removed by multiplying by $b^{-n}$, so the real fault is what that gives. Fixed: the statement now asks for an argument valid for every integer $n$ and says that each rejected line is wrong for some values of $n$; the solution says that H is valid only for $n = 1$ (where E, B, H make a proof), and that for other $n$ multiplying by $a^{-n}$ and $b^{-n}$ gives $b^n a b^{1-n} = ab$, with the cases $n = 0$ and $n = -1$; it also says that D holds for $n = \pm 1$.
+4. `grp.foundations.false-commuting-powers-give-commuting`, unclear. The unit and the remark after [[grp.foundations.commuting-powers]] called the false statement "the converse of statement 1", but the literal converse of statement 1, for all $m$ and $n$, is true; and "it holds when $m = 1$" left out $m = -1$. Fixed in both places: the false statement is the converse for one fixed exponent $m$, with $n = 1$; the remark says the literal converse is true; the unit says it holds for $m = 1$ and $m = -1$, with the reason for $m = -1$.
+5. `x.grp.foundations.exponents.13`, nit. The preamble fixed $\gcd(n, N) = 1$, which part (b) then contradicted. Fixed: the preamble takes any integer $n$, and the coprimality is now a hypothesis of part (a) and of its solution.
+6. Front matter (`lesson.grp.foundations.exponents`), nit. The reason for [[grp.foundations.inverse-of-product]] missed its uses in the pair and in Exercises 10(a) and 19(b), and [[grp.zoo.v4]] and [[grp.zoo.c7-c3]] were cited but not assumed. Fixed: the reason now lists those uses; [[grp.zoo.v4]] is assumed for Exercise 15, and [[grp.zoo.c7-c3]] is listed as a pointer only. [[grp.zoo.f20]] was added for the new witness of objection 1, and the reasons for [[grp.zoo.a4]] and [[grp.cosets.lagrange]] were updated to match.
 
 **Blueprint ids not written here.** The blueprint's [[grp.foundations.conjugate-power]] is statement 1 of [[grp.foundations.order-of-conjugate]], and its [[grp.foundations.false-power-of-product]] is [[grp.foundations.false-square-of-product]] together with [[grp.foundations.false-inverse-of-product-keeps-the-order]]; both are cited, not re-created. The blueprint's proof [[grp.foundations.laws-of-exponents.proof-induction-then-signs]] is not written: the written proof of the laws, in the previous lesson, already discusses the case split on signs and finds it to be the same idea.

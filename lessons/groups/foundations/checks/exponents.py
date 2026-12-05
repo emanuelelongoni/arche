@@ -259,6 +259,21 @@ assert compose(a, b) == cyc("(1 3 4)", 4) and compose(b, a) == cyc("(1 2 3)", 4)
 assert not A4.commute(a, b) and A4.law(a, b, 3)
 assert A4.pow(compose(a, b), 3) == e4 and A4.pow(a, 3) == A4.pow(b, 3) == e4
 assert not A4.law_for_all(3)
+# the witness with no element of order 3: the maps x -> u x + t of Z/5, a group of order 20
+F20 = affine(5, 2)
+assert len(F20.elements) == 20
+assert sorted({F20.order(g) for g in F20.elements}) == [1, 2, 4, 5]
+a, b = (1, 1), (3, 0)  # a(x) = x + 1, b(x) = 3x
+assert F20.mul(a, b) == (3, 1) and F20.mul(b, a) == (3, 3) and not F20.commute(a, b)
+assert F20.pow(F20.mul(a, b), 3) == (2, 3) == F20.mul(F20.pow(a, 3), F20.pow(b, 3))
+assert F20.law(a, b, 3) and not F20.law_for_all(3)
+# where the argument fails: (ba)^3 = 2x + 4, b^3 a^3 = 2x + 1, so the law fails for the pair b, a,
+# and a^3 b^3 = 2x + 3, so a^3 and b^3 do not commute; cubing is still a bijection
+assert F20.pow(F20.mul(b, a), 3) == (2, 4) and F20.mul(F20.pow(b, 3), F20.pow(a, 3)) == (2, 1)
+assert not F20.law(b, a, 3) and not F20.commute(F20.pow(a, 3), F20.pow(b, 3))
+assert len({F20.pow(g, 3) for g in F20.elements}) == 20
+# the weaker statement, without the condition on order 3, is already refuted by X, Y in H3
+assert H3.law(X, Y, 3) and not H3.commute(X, Y)
 done("grp.foundations.false-cube-law-for-one-pair")
 
 

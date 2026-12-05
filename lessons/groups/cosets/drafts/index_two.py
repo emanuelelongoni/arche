@@ -319,6 +319,12 @@ for G in (V4, D4, Q8):
     D = Hs[0] & Hs[1]
     assert Hs[0] & Hs[1] == Hs[0] & Hs[2] == Hs[1] & Hs[2] and 4 * len(D) == len(G.el)
     assert all(sum(x in H for H in Hs) == 1 for x in G.el - D)
+    for i in range(3):
+        A, B = [Hs[j] for j in range(3) if j != i]
+        assert Hs[i] == frozenset(x for x in G.el if (x in A) == (x in B))
+    assert G.squares() == D
+assert len(V4.el) == 4 and len(D4.el) == len(Q8.el) == 8
+assert sorted(D4.order(x) for x in D4.el) != sorted(Q8.order(x) for x in Q8.el)   # not isomorphic
 done("grp.cosets.eg-index-two-in-v4-d4-q8")
 
 # --- grp.cosets.false-index-three-normal ----------------------------------------------
@@ -368,6 +374,7 @@ assert C4.index_two() == {H}
 assert [x for x in C4.el if C4.order(x) == 2] == [2]      # the only element of order 2 lies in H
 assert not any(C4.order(x) <= 2 for x in C4.el - H)
 assert all(V4.order(x) <= 2 for x in V4.el) and C4.order(1) == 4   # C2 x C2 is not cyclic
+assert any(pmul(a, b) != pmul(b, a) for a in S3.el for b in S3.el)  # S_3 is not abelian, unlike A_3 x C_2
 for G in SMALL:
     if len(G.el) < 4:
         for H in G.index_two():
@@ -392,6 +399,8 @@ assert len(A4p) == 12 and S4.index_two() == {A4p}
 D8 = S4.gen([P([[1, 2, 3, 4]], 4), P([[1, 3]], 4)])
 V = frozenset([tuple(range(4)), P([[1, 2], [3, 4]], 4), P([[1, 3], [2, 4]], 4), P([[1, 4], [2, 3]], 4)])
 assert len(D8) == 8 and D8 & A4p == V
+assert D8 == frozenset([tuple(range(4)), P([[1, 2, 3, 4]], 4), P([[1, 3], [2, 4]], 4), P([[1, 4, 3, 2]], 4),
+                      P([[1, 3]], 4), P([[2, 4]], 4), P([[1, 2], [3, 4]], 4), P([[1, 4], [2, 3]], 4)])
 C3 = S4.gen([P([[1, 2, 3]], 4)])
 assert C3 <= A4p
 St4 = frozenset(x for x in S4.el if x[3] == 3)
@@ -418,6 +427,9 @@ assert sq4 == A4p                                               # the squares of
 assert {x for x in A4p} == {x for x in S4.el if cycle_type(x) in ((1, 1, 1, 1), (3, 1), (2, 2))}
 assert all(x in sq4 for x in A4p)                               # every even permutation of S_4 is a square
 assert pmul(P([[1, 2, 3, 4]], 4), P([[1, 2, 3, 4]], 4)) == P([[1, 3], [2, 4]], 4)
+assert pmul(P([[1, 3, 2, 4]], 4), P([[1, 3, 2, 4]], 4)) == P([[1, 2], [3, 4]], 4)
+assert pmul(P([[1, 2, 4, 3]], 4), P([[1, 2, 4, 3]], 4)) == P([[1, 4], [2, 3]], 4)
+assert all(pmul(P([[a, c, b]], 4), P([[a, c, b]], 4)) == P([[a, b, c]], 4) for a, b, c in [(1, 2, 3), (1, 2, 4), (2, 3, 4), (1, 3, 4)])
 A4xC2 = dprod(alt(4), cyclic(2))
 assert len(A4xC2.el) == 24
 assert A4xC2.index_two() == {frozenset(x for x in A4xC2.el if x[1] == 0)}
@@ -425,6 +437,8 @@ assert len(homs_to_c2(alt(4))) == 1
 done("x.grp.cosets.index-two.06")
 
 # x.grp.cosets.index-two.09: the flawed proof for index 3, in S_3
+assert S3.left(t13, K) == frozenset([t13, c123]) and S3.right(K, t13) == frozenset([t13, c132])
+assert S3.el - K == frozenset([t13, t23, c123, c132])
 assert S3.left(t13, K) != S3.right(K, t13)
 assert S3.left(t13, K) <= S3.el - K and S3.right(K, t13) <= S3.el - K and len(S3.el - K) == 4
 done("x.grp.cosets.index-two.09")
@@ -453,6 +467,11 @@ assert P4 in D6.subgroups() and len(D6.el) // len(P4) == 3 and not D6.is_normal(
 conjs = {frozenset(D6.conj(g, x) for x in P4) for g in D6.el}
 assert len(conjs) == 3
 assert len(St4) == 6 and len(S4.el) // len(St4) == 4 and not S4.is_normal(St4)
+assert D6.mul((3, 0), (0, 1)) == D6.mul((0, 1), (3, 0)) and D6.conj((1, 0), (0, 1)) == (2, 1)
+t34 = P([[3, 4]], 4)
+assert pmul(t34, pmul(P([[1, 2, 3]], 4), t34)) == P([[1, 2, 4]], 4) and P([[1, 2, 4]], 4)[3] != 3
+St3 = frozenset(x for x in S4.el if x[2] == 2)
+assert frozenset(pmul(t34, pmul(x, t34)) for x in St4) == St3 != St4
 assert SL23.index_two() == set()
 orders = {}
 for x in SL23.el:
@@ -469,6 +488,7 @@ done("x.grp.cosets.index-two.14")
 # x.grp.cosets.index-two.15: true or false
 Kp = frozenset([(0, 0), (0, 1)])                                # {e, s}
 assert D4.is_normal(H1) and Kp <= H1 and 2 * len(Kp) == len(H1) and not D4.is_normal(Kp)
+assert all(D4.conj(h, x) in Kp for h in H1 for x in Kp) and D4.conj((1, 0), (0, 1)) == (2, 1)
 assert {x for x in S3.el if S3.order(x) == 2} == T and len(S3.index_two()) == 1
 for G in SMALL:
     if G.index_two():
@@ -508,6 +528,9 @@ v = P([[1, 2], [3, 4]], 4)
 assert len(class_of(S4, v, S4.el)) == 3 == len(class_of(S4, v, A4p))
 assert P([[1, 2]], 4) in frozenset(g for g in S4.el if S4.conj(g, v) == v)
 assert frozenset(g for g in S4.el if S4.conj(g, c3_4) == c3_4) <= A4p
+assert frozenset(g for g in S4.el if S4.conj(g, c3_4) == c3_4) == S4.gen([c3_4])
+assert frozenset(g for g in S5.el if S5.conj(g, c5) == c5) == S5.gen([c5]) and S5.gen([c5]) <= A5p
+assert sign(P([[4, 5]], 5)) == -1 and sign(P([[1, 2]], 4)) == -1
 done("x.grp.cosets.index-two.17")
 
 # x.grp.cosets.index-two.18: the table for orders up to 12
@@ -521,6 +544,16 @@ for G in SMALL:
     Q = G.gen(G.squares())
     idx = len(G.el) // len(Q)
     assert table[G.name] == idx - 1 and idx & (idx - 1) == 0           # 2^k - 1, with 2^k = [G : squares]
+Qof = {G.name: G.gen(G.squares()) for G in SMALL}
+assert Qof["C4xC2"] == {(0, 0), (2, 0)} and Qof["D4"] == {(0, 0), (2, 0)} and Qof["Q8"] == {one, mone}
+assert Qof["D6"] == {(0, 0), (2, 0), (4, 0)} and len(Qof["C6xC2"]) == 3
+assert all(BY["C6xC2"].order(x) in (1, 3) for x in Qof["C6xC2"])
+assert Qof["S3"] == A3
+assert Qof["D5"] == {(k, 0) for k in range(5)} and Qof["C2xC2xC2"] == {BY["C2xC2xC2"].e}
+dic = BY["Dic3"]
+assert len(Qof["Dic3"]) == 6 and Qof["Dic3"] == dic.gen([(1, 0), (0, 2)])
+assert dic.order((1, 0)) == 3 and dic.order((0, 1)) == 4 and dic.conj((0, 1), (1, 0)) == dic.inv((1, 0))
+assert Qof["A4"] == BY["A4"].el and Qof["C3xC3"] == BY["C3xC3"].el
 done("x.grp.cosets.index-two.18")
 
 # x.grp.cosets.index-two.19: a normal subgroup of H and its conjugate
@@ -550,6 +583,13 @@ assert S3.left(t13, K) == frozenset([t13, c123]) and t23 in S3.left(t23, K)
 cos = list(S3.left_cosets(K))
 moved = [C for C in cos if S3.left(t12, C) != C]
 assert len(cos) == 3 and len(moved) == 2
+assert S3.left(t23, K) == frozenset([t23, c132]) and pmul(t12, t13) == c132 and S3.left(c132, K) == S3.left(t23, K)
+for n in (3, 4, 5):
+    Sn = sym(n)
+    Stn = frozenset(x for x in Sn.el if x[n - 1] == n - 1)
+    swap = P([[1, n]], n)
+    assert len(Sn.el) // len(Stn) == n and not Sn.is_normal(Stn)
+    assert frozenset(Sn.conj(swap, x) for x in Stn) == frozenset(x for x in Sn.el if x[0] == 0)
 done("x.grp.cosets.index-two.21")
 
 # x.grp.cosets.index-two.05: the subgroups of index 2 of D_n, for 3 <= n <= 12 (instances only)

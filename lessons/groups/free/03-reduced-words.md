@@ -54,7 +54,7 @@ connections:
     reason: The tree on which the free group acts by left multiplication is the tree of reduced words, and Exercise 15 shows that left multiplication by one letter is a graph automorphism of it with no fixed vertex.
 checks:
   scripts: [checks/reduced_words.py]
-  attack: {date: 2026-12-05, objections: 15, open: 0, note: "round 1 read the whole lesson; second attack pending"}
+  attack: {date: 2026-12-05, objections: 22, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 14 units changed by the first fix or with an error or gap in round 1"}
 ---
 
 # Reduced words and why the reduced form is unique
@@ -392,7 +392,9 @@ The words $c$ with $u = u'c$ and $v = c^{-1}v'$ for some $u'$ and $v'$ include $
 
 *No cycle.* Suppose $v_0, v_1, \dots, v_k = v_0$ were a cycle, $k \ge 3$. Indices are taken modulo $k$. Choose $m$ with $\ell(v_m)$ as large as possible. The vertices $v_{m-1}$ and $v_{m+1}$ are neighbours of $v_m$, of length at most $\ell(v_m)$; as lengths of neighbours differ by $1$, both have length $\ell(v_m) - 1$. So both are the unique shorter neighbour of $v_m$, and $v_{m-1} = v_{m+1}$. But $m - 1$ and $m + 1$ are different modulo $k$, because $k \ge 3$, and the vertices $v_0, \dots, v_{k-1}$ are distinct. This contradiction shows that $T$ has no cycle. This proves statement 1.
 
-*Statement 2.* If $r = r' y^{-1}$, then $ry = r' y^{-1} y \to r'$, and $r'$ is reduced, so $\rho(ry) = r'$ by [[grp.free.reduced-words]]; the edge from $r'$ to $r = r' y^{-1}$ is labelled $y^{-1}$ and reads $y$ when traversed from $r$ to $r'$. Otherwise $ry$ is reduced, so $\rho(ry) = ry$, and the edge from $r$ to $ry$ is labelled $y$. (This is also [[grp.free.reduced-product-length]] with $v = y$.)
+*Statement 2.* If $r = r' y^{-1}$, then $ry = r' y^{-1} y \to r'$, and $r'$ is reduced, so $\rho(ry) = r'$ by [[grp.free.reduced-words]]; the edge from $r'$ to $r = r' y^{-1}$ is labelled $y^{-1}$ and reads $y$ when traversed from $r$ to $r'$. Otherwise $r$ is empty or its last letter is not $y^{-1}$, so $ry$ is reduced: its only pair of neighbours not already in the reduced word $r$ is the last letter of $r$ followed by $y$. So $\rho(ry) = ry$, and the edge from $r$ to $ry$ is labelled $y$. (This is also [[grp.free.reduced-product-length]] with $v = y$.)
+
+This edge is the only edge at $r$ that reads $y$ when traversed from $r$. The edges at $r$ are the edges to longer words $rz$, which read $z$, and, if $r \ne \epsilon$, the one edge to the shorter neighbour $s$ with $r = s\, z$ (statement 1), which reads $z^{-1}$. If $r$ ends with $y^{-1}$, then $ry$ is not reduced, so no edge to a longer word reads $y$, and the edge to the shorter neighbour reads $(y^{-1})^{-1} = y$. Otherwise the edge to the shorter neighbour (if any) reads the inverse of the last letter of $r$, which is not $y$, and among the edges to longer words only the one to $ry$ reads $y$.
 
 *Statement 3.* By induction on $i$. The word $y_1 \cdots y_i = (y_1 \cdots y_{i-1})\, y_i$ reduces to $v_{i-1}\, y_i$, by the removal steps that reduce the prefix. So $\rho(y_1 \cdots y_i) = \rho(v_{i-1} y_i)$, because the reduced form of $v_{i-1} y_i$ is a reduced word below $y_1 \cdots y_i$ ([[grp.free.reduced-words]]). By statement 2 this is $v_{i-1} \cdot y_i$, a neighbour of $v_{i-1}$. So the $v_i$ form a walk, reading $y_1, \dots, y_n$ in turn, and it ends at $v_n = \rho(w)$. By statement 1 the distance from $\epsilon$ is the length, and each step changes the length by $1$, so the walk moves away from $\epsilon$ at every step exactly when $\ell(v_i) = i$ for all $i$, that is, when $\ell(\rho(w)) = n = \ell(w)$, which by [[grp.free.reduction-order]] (statement 2) happens exactly when $w = \rho(w)$ is reduced. $\blacksquare$
 
@@ -581,7 +583,7 @@ A removal sequence from $w$ that cannot be continued ends at a word to which no 
 
 **Techniques.** None from the registry. The solution reads the number of steps off the lengths, which is statement 2 of [[grp.free.reduction-order]].
 
-**Where else.** The same count, for a rewriting system in which each step lowers a measure by exactly one, shows in [[grp.free.eg-sorting-system]] that every way of sorting a word takes the same number of swaps, namely the number of pairs out of order; the number of steps to reduce a permutation to the identity by adjacent transpositions, each putting one pair in order, is counted the same way in [[grp.permutations.sign]].
+**Where else.** Applied to [[grp.free.eg-sorting-system]], where each step lowers the number of pairs out of order by exactly one and the irreducible words $a^m b^n$ have none, the same count shows that every way of sorting a word takes the same number of swaps, namely the number of pairs out of order (the example itself states only an upper bound); the number of steps to reduce a permutation to the identity by adjacent transpositions, each putting one pair in order, is counted the same way in [[grp.permutations.sign]].
 
 </details>
 
@@ -711,12 +713,12 @@ When $P_1$ and $P_2$ are in different places they may still share a letter. Then
 <!-- unit: kind=exercise id=x.grp.free.reduced-words.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Here are lines of a proof that in a terminating, locally confluent rewriting system no element has two different irreducible forms. Put the lines that belong in order. Two lines do not belong.
 
-- **A.** So $t_1 = t_2$, a contradiction; hence $B$ is empty.
-- **B.** If every element of $B$ rewrote in one step to an element of $B$, then starting in $B$ and always stepping into $B$ would give an infinite chain of rewrites, which termination forbids. So some $w \in B$ has all its one-step rewrites outside $B$.
+- **A.** So $t_1 = t_2$, a contradiction; hence $N$ is empty.
+- **B.** If every element of $N$ rewrote in one step to an element of $N$, then starting in $N$ and always stepping into $N$ would give an infinite chain of rewrites, which termination forbids. So some $w \in N$ has all its one-step rewrites outside $N$.
 - **C.** Since $w$ rewrites in one step to $u_1$ and to $u_2$, and the system is locally confluent, $u_1 = u_2$.
 - **D.** By local confluence there is an $s$ with $u_1 \to^\ast s$ and $u_2 \to^\ast s$, and by termination $s$ has an irreducible form $t$.
-- **E.** Let $B$ be the set of elements with two different irreducible forms, and suppose $B$ is not empty.
-- **F.** Now $u_1 \notin B$, and $u_1$ has the irreducible forms $t_1$ and $t$ (the second through $s$), so $t_1 = t$. In the same way $u_2 \notin B$ gives $t_2 = t$.
+- **E.** Let $N$ be the set of elements with two different irreducible forms, and suppose $N$ is not empty.
+- **F.** Now $u_1 \notin N$, and $u_1$ has the irreducible forms $t_1$ and $t$ (the second through $s$), so $t_1 = t$. In the same way $u_2 \notin N$ gives $t_2 = t$.
 - **G.** For this $w$ take irreducible forms $t_1 \ne t_2$. An irreducible element has only itself as an irreducible form, so $w$ is not irreducible, and the chains to $t_1$ and $t_2$ have first steps $w \to u_1 \to^\ast t_1$ and $w \to u_2 \to^\ast t_2$.
 - **H.** By induction on the length of $w$, the elements $u_1$ and $u_2$ have unique irreducible forms.
 
@@ -725,9 +727,9 @@ When $P_1$ and $P_2$ are in different places they may still share a letter. Then
 
 **Answer.** E, B, G, D, F, A. Lines C and H do not belong.
 
-E sets up the set of bad elements, B picks a bad element all of whose one-step rewrites are good, G gives it two different irreducible forms and the first steps towards them, D joins the two first results, F uses that $u_1$ and $u_2$ are good, and A draws the contradiction. Line C is false: local confluence joins $u_1$ and $u_2$ further on, it does not make them equal (in the removal system, $w = a\, a^{-1} b\, b^{-1}$ has two different one-step rewrites, $b\, b^{-1}$ and $a\, a^{-1}$). Line H does not belong because an abstract rewriting system has no length; the role of an induction on length is played by line B, which needs only termination.
+E sets up the set $N$ of bad elements, B picks a bad element all of whose one-step rewrites are good, G gives it two different irreducible forms and the first steps towards them, D joins the two first results, F uses that $u_1$ and $u_2$ are good, and A draws the contradiction. Line C is false: local confluence joins $u_1$ and $u_2$ further on, it does not make them equal (in the removal system, $w = a\, a^{-1} b\, b^{-1}$ has two different one-step rewrites, $b\, b^{-1}$ and $a\, a^{-1}$). Line H does not belong because an abstract rewriting system has no length; the role of an induction on length is played by line B, which needs only termination.
 
-**Techniques.** [[tech.take-a-minimal-counterexample]]: line B chooses a counterexample all of whose one-step rewrites satisfy the statement, which is a minimal counterexample for the rewriting relation in place of the order of a group. The order of the lines is found by following which line introduces each symbol: $B$, then $w$, then $t_1, t_2, u_1, u_2$, then $s$ and $t$.
+**Techniques.** [[tech.take-a-minimal-counterexample]]: line B chooses a counterexample all of whose one-step rewrites satisfy the statement, that is, a counterexample that is minimal with respect to the rewriting relation rather than with respect to a size such as the order of a group. The order of the lines is found by following which line introduces each symbol: the set $N$, then $w$, then $t_1, t_2, u_1, u_2$, then $s$ and $t$.
 
 **Where else.** The same argument, with length in place of termination, is Proof B, [[grp.free.reduced-words.proof-diamond-lemma]]; the induction principle in the proof of [[grp.free.confluence-lemma]] makes the same choice, and [[grp.solvable.hall-existence]] takes a minimal counterexample by the order of the group.
 
@@ -822,7 +824,7 @@ For lengths divisible by $3$, closure under inverses still holds, by the same ar
 
 **Techniques.** [[tech.track-a-parity-invariant]]: the parity of the length of a reduced word is carried through the product, since cancellation removes letters two at a time.
 
-**Where else.** In the free group the words of even length form a subgroup of index $2$, the kernel of the homomorphism onto a group of order $2$ that sends every letter to the element other than $e$; the sign of a permutation is a parity of the same kind, in [[grp.permutations.sign]], and Exercise 6(b) uses the same parity.
+**Where else.** In the free group the words of even length form a subgroup, of index $2$ when $X$ is non-empty (for empty $X$ the free group is trivial and the index is $1$), the kernel of the homomorphism onto a group of order $2$ that sends every letter to the element other than $e$; the sign of a permutation is a parity of the same kind, in [[grp.permutations.sign]], and Exercise 6(b) uses the same parity.
 
 </details>
 
@@ -872,7 +874,7 @@ Let $r$ and $r\, z$ be neighbours, $r\, z$ reduced. By Exercise 11, $\rho(y\, r\
 
 **Techniques.** [[tech.act-on-normal-forms]]: the maps $\lambda_y$ are the action of the letters on the reduced words, and the solution checks that this action respects the tree.
 
-**Where else.** Once the free group is available this says that it acts on its tree by automorphisms, freely and without inverting an edge ([[grp.free.free-group-acts-freely-on-its-tree]]), which is the starting point of [[grp.free.nielsen-schreier]]; the tree is the Cayley graph of the free group, in the sense of [[grp.free.cayley-graph]].
+**Where else.** This is the case of a single letter of the fact that, once the free group is available, it acts on its tree by automorphisms, freely and without inverting an edge ([[grp.free.free-group-acts-freely-on-its-tree]]). Only "by automorphisms" follows from the letters, by composing the maps $\lambda_y$; freeness and the absence of inversions need (c) for every non-empty reduced word $w$ in place of $y$. The argument of (c) carries over, with one change: in place of "$y\, y$ is reduced and not empty" it needs $\rho(w\, w) \ne \epsilon$, which holds because a non-empty reduced word is not equal to its formal inverse (it would have a letter equal to its own inverse in the middle, or an inverse pair there). The action of the whole group on its tree is the starting point of [[grp.free.nielsen-schreier]]; the tree is the Cayley graph of the free group, in the sense of [[grp.free.cayley-graph]].
 
 </details>
 
@@ -886,7 +888,7 @@ Write $M(w)$ for the value of a word $w$, a product of $A$, $B$ and their invers
 (a) Compute $A^k$ and $B^k$ for every integer $k$.
 (b) Let $P = \lbrace (x, y) : |x| > |y| \rbrace$ and $Q = \lbrace (x, y) : |x| < |y| \rbrace$. Show that for $k \ne 0$, $A^k$ carries $Q$ into $P$ and $B^k$ carries $P$ into $Q$.
 (c) Deduce that $M(w) \ne I$ for every non-empty reduced word $w$.
-(d) Deduce a second proof that a word in $a$ and $b$ cannot reduce to two different reduced words.
+(d) Deduce another proof that a word in $a$ and $b$ cannot reduce to two different reduced words.
 (e) What goes wrong if $2$ is replaced by $1$ in $A$ and $B$?
 
 <details>
@@ -979,7 +981,7 @@ Exercises 1, 3, 4, 5, 7, 8, 10, 11, 12 and 17 use none of the registered techniq
 
 ## Check record
 
-**Attack, round 1 (2026-12-05).** A second agent, given only the text, examined every unit: it re-derived each proof and solution and recomputed the pair, both worked examples, the witnesses of all seven false statements, Exercises 1, 2 (the count $28$), 4(a) to (c), 6(c) (no counterexample to length $7$), the values in $S_3$ of Exercise 14, Exercise 16(e) with its matrices and (c) to length $8$, and Exercise 17(c). It found no false mathematical statement. It raised fifteen objections; all fifteen were fixed, none was rejected, and none is open. Every unit is therefore marked `attacked`. A second attack is pending.
+**Attack, round 1 (2026-12-05).** A second agent, given only the text, examined every unit: it re-derived each proof and solution and recomputed the pair, both worked examples, the witnesses of all seven false statements, Exercises 1, 2 (the count $28$), 4(a) to (c), 6(c) (no counterexample to length $7$), the values in $S_3$ of Exercise 14, Exercise 16(e) with its matrices and (c) to length $8$, and Exercise 17(c). It found no false mathematical statement. It raised fifteen objections; all fifteen were fixed, none was rejected, and none is open. Every unit is therefore marked `attacked`.
 
 1. *Check record*, error. The record counted sixteen units marked `script`; there were fifteen. Fixed: after objection 2 the count is twelve, and the paragraph below says so.
 2. *Exercises 5, 6, 13 and 14*, overclaim. They carried `script` while their general claims were checked only on instances or not at all, and the instance check of 6(c) was not recorded. Fixed: Exercises 5, 6 and 13, whose answers are general verdicts, lose `script` and are listed below among the instance checks, with 6(c) named. Exercise 14 keeps `script`: its concrete claims are the values in $S_3$ and the values $2$ and $-2$ of (c), now also asserted; its lemma that freely equivalent words have equal values and its remark on abelian groups are proofs, and the record says so.
@@ -1000,3 +1002,15 @@ Exercises 1, 3, 4, 5, 7, 8, 10, 11, 12 and 17 use none of the registered techniq
 **Script.** `checks/reduced_words.py` represents a word as a string of letters, with upper case for formal inverses, and prints one line per unit. Twelve units are marked `script`, and the script asserts every concrete claim of each: the pair (the two places in $a\, b\, b^{-1} a^{-1} a\, b$, the four removal sequences ending at $a\, b$, and the two irreducible forms $a\, a$ and $a$ of $a\, b\, a$); the example of every removal sequence (the five words besides $w$, the seven steps, the three sequences of three steps ending at $a$); the example of the permutations of Proof A (both traces, and $\sigma_w = \sigma_a$ on the reduced words of length at most $5$); the witnesses of the seven false statements, including the local confluence of the four-letter system on all words of length at most $3$ and the two irreducible forms of $a$; the answers of Exercise 1; and the values of Exercise 14 (in $S_3$ and in the integers). The mark covers concrete claims only. General claims made inside these units are proved in the text and are at most checked on instances: the length $n + 2$ of the powers of $a\, b\, a^{-1}$ (to $n = 6$), the truth of the statement on overlapping reduced words for non-empty $v$ (words of length at most $3$), and the lemma of Exercise 14 that a removal step keeps the value (to length $4$).
 
 It also checks instances of general claims in units not marked `script`: the uniqueness theorem (every removal sequence, on all words of length at most $6$ in two symbols, and invariance of the reduced form under each removal step to length $8$); the formula of [[grp.free.reduced-product-length]] on all pairs of reduced words of length at most $4$; the maps of Proof A on reduced words of length at most $5$ and $\sigma_w(\epsilon) = \rho(w)$ to length $6$; the counts and the walk of [[grp.free.eg-tree-on-two-letters]], with the formula $2n(2n-1)^{k-1}$ for $n \le 3$; statement 3 of [[grp.free.tree-of-reduced-words]] to length $6$; the swapping system and the sorting system of the examples; the formula of Exercise 2 for $n \le 3$ and the count $28$; Exercise 4 with part (c) for $n \le 8$; Exercise 5 (the witnesses of (e) and (f), and (a), (b), (c) on instances; (d) is not checked); Exercise 6 (the witness of (a), (b) for two symbols, and (c) on all reduced words of length at most $6$ in two symbols); the overlaps of Exercise 10 and the irreducible forms of its system (i) to length $6$; Exercise 13 (the counterexample, closure for even lengths to $4$ and under inverses for lengths divisible by $3$ to $6$); Exercise 16 (powers for $\lvert k \rvert \le 6$, every non-empty reduced word of length at most $8$, and part (e)); and Exercise 17 (irreducible forms to length $7$, the product formula for exponents up to $4$, and the system with both rules).
+
+### Round 2
+
+**Attack, round 2 (2026-12-05).** A second agent examined the fourteen units changed by the first fix or with an error or gap in round 1: [[grp.free.tree-of-reduced-words]] and its proof [[grp.free.tree-of-reduced-words.proof-unique-shorter-neighbour]], [[grp.free.false-terminating-rewriting-has-unique-normal-forms]], [[grp.free.false-length-is-additive]], and Exercises 2, 3, 4, 5, 6, 9, 13, 14 (with its script), 15 and 16. It re-derived every proof and solution in scope by hand and confirmed by its own brute force the formula of Exercise 2(a) for $n \le 3$ and $k \le 5$ and the count $28$; Exercise 4(a) to (c) for $n \le 11$; Exercise 6(a), and 6(c) on all reduced words of length at most $9$ in two symbols; the counterexample of Exercise 13; Exercise 15(a) to (c) on the ball of radius $4$; and Exercise 16(c) on all non-empty reduced words of length at most $10$, with the matrices of (e). It found no false mathematical statement, and found round-1 objections 3 to 13 resolved without new errors. It raised seven objections; all seven were fixed, none was rejected, and none is open. No unit is disputed, and every unit stays marked `attacked`; the `script` marks are unchanged, since no concrete claim changed.
+
+16. *x.grp.free.reduced-words.09*, unclear. The set of bad elements was called $B$, the name of one of the lettered lines, so "line B" and "the set $B$" could not be told apart. Fixed: the set is renamed $N$ in lines A, B, E and F, in the solution and in the Techniques line.
+17. *x.grp.free.reduced-words.15*, gap. The Where else line said that the exercise shows the free group acting on its tree freely and without inverting an edge; the exercise proves this only for the map of one letter, and freeness and the absence of inversions for the whole group do not follow from the generators. Fixed: the line now says that this is the case of a single letter, that only "by automorphisms" follows by composition, and that the general case needs (c) for every non-empty reduced word $w$, whose argument carries over once $\rho(w\, w) \ne \epsilon$ is known; it gives the reason for that (a non-empty reduced word is not its own formal inverse).
+18. *grp.free.tree-of-reduced-words.proof-unique-shorter-neighbour*, nit. The proof of statement 2 did not say why $ry$ is reduced in the second case, and did not show that the edge reading $y$ is the only one, which statement 2 asserts and Exercise 2(b) uses. Fixed: the reason is given ($r$ is empty or does not end with $y^{-1}$), and a paragraph shows that exactly one edge at $r$ reads $y$, in each of the two cases.
+19. *x.grp.free.reduced-words.16*, nit. Part (d) asked for "a second proof", though the lesson already has four. Fixed: "another proof".
+20. *x.grp.free.reduced-words.03*, nit. The Where else line said that the sorting example shows that every way of sorting takes the same number of swaps; the example states only an upper bound. Fixed: the line says that the count of this exercise, applied to that example (each step lowers the number of pairs out of order by exactly one, and $a^m b^n$ has none), shows it, and notes that the example itself gives only the bound.
+21. *x.grp.free.reduced-words.13*, nit. The Where else line said that the words of even length form a subgroup of index $2$, which needs $X$ non-empty. Fixed: the condition is added, with the index $1$ for empty $X$.
+22. *x.grp.free.reduced-words.09*, nit. The Techniques line compared line B to "a minimal counterexample for the rewriting relation in place of the order of a group", though no group is involved. Fixed: it now says that the counterexample is minimal with respect to the rewriting relation rather than with respect to a size such as the order of a group.

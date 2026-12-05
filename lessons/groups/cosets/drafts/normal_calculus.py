@@ -192,6 +192,8 @@ D6P = D6.gen([rp(2), s6])
 D6P2 = D6.gen([rp(2), D6.op(r6, s6)])
 D6V = D6.gen([rp(3), s6])
 
+St4 = frozenset(p for p in S4.els if p[3] == 3)
+
 # --- the pair ---------------------------------------------------------------------
 assert D4.normal(Ks, Vs) and D4.normal(Vs) and not D4.normal(Ks)
 assert D4.conj(r, s) == pmul(r2, s) == cyc(4, (1, 3)) and pmul(r2, s) not in Ks
@@ -363,6 +365,16 @@ assert qmul(I, J) == K_ and qmul(J, I) == MINUS(K_)
 done("grp.cosets.dedekind-group")
 
 # --- exercises --------------------------------------------------------------------
+# remark after the theorem on permuting subgroups (not marked script: a theorem unit)
+Dsq = S4.gen([c1234, cyc(4, (1, 3))])
+assert len(Dsq) == 8 and S4.prod(Dsq, St4) == S4.prod(St4, Dsq) == S4.els
+assert S4.prod([c1234], St4) == frozenset(p for p in S4.els if p[3] == 0)
+assert S4.prod(St4, [c1234]) == frozenset(p for p in S4.els if p[2] == 3)
+assert S4.conj(cyc(4, (1, 2)), cyc(4, (1, 3))) == cyc(4, (2, 3)) and cyc(4, (2, 3)) not in Dsq
+assert S4.prod([cyc(4, (1, 2))], Dsq) != S4.prod(Dsq, [cyc(4, (1, 2))])
+assert all(S4.normal(Hx) for Hx in S4.subgroups() if S4.permutable(Hx))
+print("instances: D and S permute in S_4 without the one-sided coset condition; permutable = normal in S_4")
+
 # 1
 H3 = A4.gen([cyc(4, (1, 2, 3))])
 assert len(H3 & V4) == 1 and A4.prod(H3, V4) == A4.els
@@ -371,7 +383,6 @@ assert D6V == frozenset([D6.e, rp(3), s6, D6.op(rp(3), s6)]) and len(D6V & D6B) 
 assert D6.normal(D6B) and D6.prod(D6V, D6B) == D6.els
 H4 = S4.gen([c1234])
 assert H4 & A4.els == frozenset([E4, cyc(4, (1, 3), (2, 4))]) and S4.prod(H4, A4.els) == S4.els
-St4 = frozenset(p for p in S4.els if p[3] == 3)
 assert len(St4) == 6 and len(St4 & V4) == 1 and S4.prod(St4, V4) == S4.els
 done("x.grp.cosets.normal-calculus.01")
 
@@ -487,6 +498,8 @@ assert set(Dic3.normals()) == {frozenset([(0, 0)]), Dic3.gen([(0, 2)]), Dic3.gen
                                Dic3.gen([(1, 2)]), Dic3.els}
 assert len([X for X in Dic3.subgroups() if len(X) == 4]) == 3
 assert all(not Dic3.normal(X) for X in Dic3.subgroups() if len(X) == 4)
+four = [X for X in Dic3.subgroups() if len(X) == 4]
+assert all({Dic3.conj_set(g, four[0]) for g in Dic3.els} == set(four) for _ in [0])
 assert all(Dic3.abelian(N) and any(Dic3.gen([x]) == N for x in N) for N in Dic3.normals() if N != Dic3.els)
 assert set(dihedral(5)[0].normals()) == {frozenset([tuple(range(5))]), dihedral(5)[0].gen([dihedral(5)[1]]),
                                          dihedral(5)[0].els}

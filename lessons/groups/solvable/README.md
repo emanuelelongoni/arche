@@ -31,6 +31,7 @@ What the route reduces or leaves out is listed under `cut:` in `plan.yaml`.
 | 04-closure-properties | 15 | 16 (two rounds) | 0 | 0 |
 | 05-orders-and-symmetric-groups | 18 | 20 (two rounds) | 0 | 0 |
 | 06-minimal-normal-and-maximal-subgroups | 18 | 8 (two rounds) | 0 | 0 |
+| 07-schur-zassenhaus | 17 | not yet attacked | – | 0 |
 
 ## Departures from the blueprint
 
@@ -41,4 +42,5 @@ None: no blueprint exists for this cluster. Departures from `plan.yaml` are list
 - Commutator convention: $[a,b] = aba^{-1}b^{-1}$ throughout the cluster.
 - Models. The prompt asked for attackers and for writers of `hard` lessons on a stronger model. At 18:19 UTC the first attacker on that model was refused for a usage limit that resets at 23:00 UTC, after this session's working window closes. So every attacker and every writer, hard lessons included, runs on the session's own model. An attacker is still always a fresh agent that sees only the lesson file.
 - Second run (5 December 2026). Every subagent (writers, attackers, fixers) runs on Opus, the one model named for this run; no other advisor or reviewer is used. Two new lessons are in the loop at a time, in route order (05 and 06 first). Lessons 01–04 were attacked once in the first run; each now gets a second round on the units changed in round 1 and the units that had an `error` or `gap`, run alongside the new lessons. Attackers write their objections to a working file outside the repository; the fixer copies every objection and its answer into the lesson's Check record.
+- Lesson 07 departs from `plan.yaml`: conjugacy of complements when only G/N is solvable is proved in full, by an elementary induction (a minimal normal subgroup of G/N, conjugating Sylow subgroups, then induction in a normaliser or a quotient), not outlined as the `cut:` entry planned. The unconditional conjugacy statement is still not proved, since it rests on the odd order theorem. Lesson 07 also adds a lemma (a subgroup is a complement of a normal Hall subgroup exactly when its order is the index), a worked example in A_4 and a false statement (a Hall subgroup need not have a complement: a Sylow 3-subgroup of A_5).
 - `coverage.yaml` maps the must-cover items to unit ids and is updated with every lesson; `proposals.yaml` collects what writers report for other clusters.

@@ -242,7 +242,18 @@ for p in (2, 3):
     # every commutator lies in {I + c e_13}, and that set is the centre
     Zset = {add(ident(3), e(0, 2, 3, c), p) for c in range(p)}
     assert {comm(g, h, p) for g in U3 for h in U3} == Zset
-    assert centre(U3, p) == Zset
+    assert centre(U3, p) == Zset and len(Zset) == p
+    # the quotient by the centre: g -> (a, b) is a homomorphism onto (F_p^2, +) with kernel the centre
+    ab = lambda g: (g[0][1], g[1][2])
+    assert all(ab(mul(g, h, p)) == ((ab(g)[0] + ab(h)[0]) % p, (ab(g)[1] + ab(h)[1]) % p) for g in U3 for h in U3)
+    assert {ab(g) for g in U3} == set(product(range(p), repeat=2))
+    assert {g for g in U3 if ab(g) == (0, 0)} == Zset
+    # gh - hg = d e_13, and e_13 M = e_13 for unitriangular M
+    for g in U3:
+        for h in U3:
+            D = add(mul(g, h, p), scal(p - 1, mul(h, g, p), p), p)
+            assert D == e(0, 2, 3, D[0][2])
+        assert mul(e(0, 2, 3), g, p) == e(0, 2, 3)
 # the predictions in the answer: U_3(F_5) has every non-identity element of order 5; U_4(F_3) has elements of order 9
 assert Counter(order(g, 5) for g in unitriangular(3, 5)) == Counter({1: 1, 5: 124})
 assert order(add(ident(4), add(add(e(0, 1, 4), e(1, 2, 4), 3), e(2, 3, 4), 3), 3), 3) == 9
@@ -418,6 +429,10 @@ assert order(J3, 2) == 4 and order(J5, 3) == 9
 N5 = add(J5, scal(2, ident(5), 3), 3)
 assert power(J5, 3, 3) == add(ident(5), power(N5, 3, 3), 3)
 assert power(N5, 3, 3) == add(e(0, 3, 5), e(1, 4, 5), 3) and power(N5, 9, 3) == zero(5)
+assert power(N5, 5, 3) == zero(5) and power(N5, 4, 3) != zero(5)
+N3 = add(J3, scal(1, ident(3), 2), 2)
+assert power(N3, 2, 2) == e(0, 2, 3) and power(N3, 3, 2) == zero(3)
+assert power(J3, 4, 2) == ident(3) and power(J5, 9, 3) == ident(5)
 done("grp.linear.eg-orders-of-jordan-blocks")
 
 # ---------------------------------------------------------------------------
@@ -453,6 +468,9 @@ for n, p in ((2, 3), (3, 2), (2, 2)):
                 assert any(all(act(x, v, p) == v for x in S) for v in vectors(n, p))
                 checked += 1
     assert checked > 0
+# GL_2(F_2), of order 6, divisible by 2 but not a power of 2, fixes no non-zero vector
+GL22 = gl(2, 2)
+assert len(GL22) == 6 and not any(all(act(x, v, 2) == v for x in GL22) for v in vectors(2, 2))
 done("grp.linear.p-subgroups-fix-a-vector", "(instances: p-subgroups of GL_2(F_2), GL_2(F_3), GL_3(F_2))")
 
 # ---------------------------------------------------------------------------
@@ -536,6 +554,20 @@ assert fixed[(1, 0, 0)] == [(0, 0), (1, 0)] and fixed[(1, 0, 1)] == [(0, 1), (1,
 assert fixed[(0, 1, 0)] == [] and fixed[(0, 1, 1)] == [] and fixed[(0, 0, 1)] == []
 assert on_point((0, 1, 0), (0, 0)) == (0, 1) and on_point((0, 1, 0), (1, 0)) == (1, 1)
 assert on_point((0, 1, 1), (0, 0)) == (1, 1) and on_point((0, 1, 1), (0, 1)) == (1, 0)
+assert all(on_point((1, 0, 0), q) == ((q[0] + q[1]) % 2, q[1]) for q in pts)
+assert all(on_point((0, 0, 1), q) == ((q[0] + 1) % 2, q[1]) for q in pts)
+assert on_point((1, 0, 0), (0, 1)) == (1, 1) and on_point((1, 0, 0), (1, 1)) == (0, 1)
+assert on_point((1, 0, 1), (0, 0)) == (1, 0) and on_point((1, 0, 1), (1, 0)) == (0, 0)
+assert on_point((0, 0, 1), (0, 0)) == (1, 0) and on_point((0, 0, 1), (0, 1)) == (1, 1)
+assert on_point((0, 1, 0), (0, 1)) == (0, 0) and on_point((0, 1, 1), (1, 0)) == (0, 1)
+# the side map of s = (1, 0, 0): the four sides go to the four sides listed
+sides = [((0, 0), (0, 1)), ((0, 1), (1, 0)), ((1, 0), (1, 1)), ((1, 1), (0, 0))]
+assert [frozenset(on_point((1, 0, 0), q) for q in sd) for sd in sides] == [
+    frozenset(x) for x in (((0, 0), (1, 1)), ((1, 1), (1, 0)), ((1, 0), (0, 1)), ((0, 1), (0, 0)))]
+assert {g for g in G2 if all(hmul(g, h, 2) == hmul(h, g, 2) for h in G2)} == {(0, 0, 0), (0, 0, 1)}
+assert {g for g in G2 if horder(g, 2) == 2} == {(0, 0, 1), (1, 0, 0), (1, 0, 1), (0, 1, 0), (0, 1, 1)}
+assert {g for g in G2 if horder(g, 2) == 4} == {(1, 1, 0), (1, 1, 1)}
+assert hpow((1, 1, 0), 3, 2) == (1, 1, 1) and hpow((1, 1, 0), 2, 2) == (0, 0, 1)
 done("grp.linear.eg-heisenberg-over-f2-is-d4")
 
 # ---------------------------------------------------------------------------
@@ -565,8 +597,25 @@ for g in G3:
             subs9.add(frozenset(S))
 assert len(subs9) == 4
 assert {frozenset(x for x in G3 if (x[0], x[1]) in L) for L in lines} == subs9
+Z3 = {(0, 0, c) for c in range(3)}
 for S in subs9:
     assert all(hmul(x, y, 3) == hmul(y, x, 3) for x in S for y in S)
+    assert Z3 <= S and all(horder(x, 3) in (1, 3) for x in S)
+assert hcomm((1, 0, 2), (0, 1, 1), 3) == (0, 0, 1)
+assert all(hcomm((1, 0, c), (0, 1, c2), 3) == (0, 0, 1) for c in range(3) for c2 in range(3))
+# C_9 x| C_3, as the maps x -> u x + t of Z/9 with u = 1 (mod 3): order 27, non-abelian, an element of order 9
+M27 = [(u, t) for u in (1, 4, 7) for t in range(9)]
+
+
+def m27(f, g_):
+    return ((f[0] * g_[0]) % 9, (f[0] * g_[1] + f[1]) % 9)
+
+
+assert len(M27) == 27 and m27((4, 0), (1, 1)) != m27((1, 1), (4, 0))
+h_, k_ = (1, 1), 1
+while h_ != (1, 0):
+    h_, k_ = m27(h_, (1, 1)), k_ + 1
+assert k_ == 9
 done("grp.linear.eg-heisenberg-over-f3")
 
 # ---------------------------------------------------------------------------
@@ -607,6 +656,18 @@ while frontier:
 assert len(Q8) == 8
 assert sum(1 for x in Q8 if x * x == one and x != one) == 1
 assert sum(1 for x in G2 if horder(x, 2) == 2) == 5
+# both centres have order 2 and both quotients by the centre are C_2 x C_2 (order 4, every square central)
+ZQ = {x for x in Q8 if all(x * y == y * x for y in Q8)}
+assert ZQ == {sp.ImmutableMatrix(one), sp.ImmutableMatrix(-one)}
+assert all(sp.ImmutableMatrix(x * x) in ZQ for x in Q8)
+ZH = {x for x in G2 if all(hmul(x, y, 2) == hmul(y, x, 2) for y in G2)}
+assert len(ZH) == 2 and all(hmul(x, x, 2) in ZH for x in G2) and len(G2) // len(ZH) == 4
+assert any(x * y != y * x for x in Q8 for y in Q8)
+# every element of Q_8 outside the centre squares to -1
+assert all(x * x == -one for x in Q8 if x not in ZQ)
+# in H(F_2), squaring is (a, b, c) -> (0, 0, ab): trivial on the three cosets with (a, b) != (1, 1)
+assert all(hmul(x, x, 2) == (0, 0, x[0] * x[1] % 2) for x in G2)
+assert {(x[0], x[1]) for x in G2 if hmul(x, x, 2) == (0, 0, 0)} == {(0, 0), (1, 0), (0, 1)}
 done("grp.linear.false-heisenberg-over-f2-is-q8")
 
 # grp.linear.false-unitriangular-has-exponent-p
@@ -646,7 +707,8 @@ done("grp.linear.false-unipotent-matrices-have-finite-order")
 
 # grp.linear.false-nilpotent-linear-groups-are-triangularisable
 g = ((0, 1), (1, 1))
-assert order(g, 2) == 3
+assert order(g, 2) == 3 and mul(g, g, 2) == ((1, 1), (1, 0))
+assert [act(g, v, 2) for v in ((1, 0), (0, 1), (1, 1))] == [(0, 1), (1, 1), (1, 0)]
 assert all(act(g, v, 2) != v and act(g, v, 2) != (0, 0) for v in vectors(2, 2))
 # no eigenvector: the lines of F_2^2 are the three non-zero vectors, and g moves each
 assert sorted(act(g, v, 2) for v in vectors(2, 2)) == sorted(vectors(2, 2))
@@ -664,6 +726,11 @@ while frontier:
     frontier = new
 assert len(QC) == 8 and sum(1 for x in QC if x * x == sp.eye(2) and x != sp.eye(2)) == 1
 assert J * sp.Matrix([1, 0]) == sp.Matrix([0, -1]) and J * sp.Matrix([0, 1]) == sp.Matrix([1, 0])
+ZC = {x for x in QC if all(sp.expand(x * y - y * x) == sp.zeros(2) for y in QC)}
+assert ZC == {sp.ImmutableMatrix(sp.eye(2)), sp.ImmutableMatrix(-sp.eye(2))}
+# the quotient by {+-I} has order 4 and is abelian: every commutator lies in {+-I}
+assert len(QC) // len(ZC) == 4
+assert all(sp.ImmutableMatrix(sp.expand(x * y * x.inv() * y.inv())) in ZC for x in QC for y in QC)
 assert Ii ** 4 == sp.eye(2) and Ii ** 2 == J ** 2 == -sp.eye(2) and J * Ii * J.inv() == Ii.inv()
 # over F_4 = F_2[w]/(w^2 + w + 1), elements a + b w as pairs (a, b): t^2 + t + 1 has the roots w and w^2 = w + 1
 
@@ -684,6 +751,12 @@ done("grp.linear.false-nilpotent-linear-groups-are-triangularisable")
 B32 = triangular(3, 2)
 assert len(B32) == 8 and set(B32) == set(unitriangular(3, 2))
 assert comm_subgroup(B32, B32, 2, 3) == {ident(3), add(ident(3), e(0, 2, 3), 2)}
+assert set(B32) - comm_subgroup(B32, B32, 2, 3)
+B22 = triangular(2, 2)
+assert set(B22) == set(unitriangular(2, 2)) and len(B22) == 2
+assert comm_subgroup(B22, B22, 2, 2) == {ident(2)}
+for n in (1, 2, 3):
+    assert [b for b in triangular(n, 2) if all(b[i][j] == 0 for i in range(n) for j in range(n) if i != j)] == [ident(n)]
 done("grp.linear.false-derived-subgroup-of-triangular-always-unitriangular")
 
 # ---------------------------------------------------------------------------
@@ -716,6 +789,13 @@ for x in hgroup(4):
         assert (horder(x, 4) == 8) == (a_ * b_ % 2 == 1)
 assert cnt["odd"] == 48
 assert Counter(order(g, 2) for g in U4) == Counter({1: 1, 2: 27, 4: 36})
+# the count in (b): 28 matrices with N^2 = 0, split as 2 * (4 + 10) by n_14 and n_23
+sq0 = [g for g in U4 if mul(add(g, ident(4), 2), add(g, ident(4), 2), 2) == zero(4)]
+assert len(sq0) == 28
+assert sum(1 for g in sq0 if g[1][2] == 1) == 2 * 4 and sum(1 for g in sq0 if g[1][2] == 0) == 2 * 10
+# (a): g^2, g^4, g^8 in H(Z/4) by the power formula
+assert all(hpow(x, 2, 4) == ((2 * x[0]) % 4, (2 * x[1]) % 4, (2 * x[2] + x[0] * x[1]) % 4) for x in hgroup(4))
+assert all(hpow(x, 4, 4) == (0, 0, (2 * x[0] * x[1]) % 4) and hpow(x, 8, 4) == (0, 0, 0) for x in hgroup(4))
 done("x.grp.linear.unitriangular-and-heisenberg.02")
 
 # x.grp.linear.unitriangular-and-heisenberg.03 (instances)
@@ -804,7 +884,9 @@ assert mul(mul(qj4, qi4, 2), inverse(qj4, 2), 2) == inverse(qi4, 2) == mul(z4, q
 Q = generate([qi4, qj4], 2, 4)
 assert len(Q) == 8 and sum(1 for x in Q if order(x, 2) == 2) == 1
 assert generate([qi4], 2, 4) == {ident(4), qi4, z4, mul(z4, qi4, 2)} and qj4 not in generate([qi4], 2, 4)
-assert len(set(unitriangular(2, 2))) == 2
+assert len(set(unitriangular(2, 2))) == 2 and len(set(unitriangular(1, 2))) == 1
+assert horder((1, 1, 0), 2) == 4 and H(1, 1, 0, 2) == ((1, 1, 0), (0, 1, 1), (0, 0, 1))
+assert len(generate([qi4, qj4], 2, 4)) % len(generate([qi4], 2, 4)) == 0
 assert max(order(gg, 2) for gg in unitriangular(3, 2)) == 4
 assert sum(1 for x in unitriangular(3, 2) if order(x, 2) == 2) == 5
 done("x.grp.linear.unitriangular-and-heisenberg.07")
@@ -813,6 +895,8 @@ done("x.grp.linear.unitriangular-and-heisenberg.07")
 J3 = jordan(3, 2)
 assert power(add(J3, scal(1, ident(3), 2), 2), 2, 2) != zero(3)
 assert mul(J3, J3, 2) != ident(3)
+assert mul(J3, J3, 2) == add(ident(3), e(0, 2, 3), 2) and power(J3, 4, 2) == ident(3) and order(J3, 2) == 4
+assert power(add(J3, scal(1, ident(3), 2), 2), 2, 2) == e(0, 2, 3)
 done("x.grp.linear.unitriangular-and-heisenberg.08", "(the witness)")
 
 # x.grp.linear.unitriangular-and-heisenberg.09: the witness that line H is false (over F_3, where -1 is not 1)

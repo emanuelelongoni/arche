@@ -29,7 +29,7 @@ assumes:
   - id: grp.cosets.normal-union-of-classes
     reason: The data sheets decide normality by asking which subgroups are unions of classes, and the simplicity of PSL_2(F_7) is proved by the sizes of the classes.
   - id: grp.sylow.normal-iff-unique
-    reason: Proof B of the theorem on the quaternion subgroup shows that it is normal because it is the only subgroup of order 8, a Sylow 2-subgroup.
+    reason: Proof B of the theorem on the quaternion subgroup shows that it is normal because it is the only subgroup of order 8, a Sylow 2-subgroup; the solution of Exercise 12 uses it to rule out a single Sylow 7-subgroup or 3-subgroup in a simple group.
   - id: grp.zoo.index-two-subgroup-contains-squares
     reason: Proof A that SL_2(F_3) has no subgroup of order 12 uses that a subgroup of index 2 contains every square.
   - id: grp.homs.first-isomorphism
@@ -40,14 +40,18 @@ assumes:
     reason: The theorem on PSL_2(F_7) says that it is simple in the sense defined there; the proof of the isomorphism with GL_3(F_2) uses simplicity to show that a homomorphism is injective.
   - id: grp.solvable.derived-subgroup
     reason: The data sheets find the derived subgroups of SL_2(F_3) and GL_2(F_3) using that the derived subgroup is the smallest normal subgroup with abelian quotient.
+  - id: grp.zoo.q8
+    reason: The theorem on the quaternion subgroup says that Q is isomorphic to the quaternion group defined there, matching its matrices A, B, C with a, b, c.
   - id: grp.zoo.q8-generators
-    reason: Proof A of the theorem on the quaternion subgroup recognises Q_8 by its presentation.
+    reason: Both proofs of the theorem on the quaternion subgroup recognise Q_8 by its presentation.
   - id: grp.zoo.eg-a4-as-psl2-f3
     reason: The theorem comparing SL_2(F_3) with S_4 quotes that SL_2(F_3) modulo {I, -I} is A_4, by the action on the four lines.
   - id: grp.zoo.a4-derived-subgroup-and-quotient
     reason: The data sheet of SL_2(F_3) uses that A_4 is not abelian, so that the derived subgroup of SL_2(F_3) is not inside {I, -I}.
   - id: grp.permutations.a4-no-subgroup-of-order-6
     reason: Proof B that SL_2(F_3) has no subgroup of order 12 pushes such a subgroup down to a subgroup of order 6 of A_4.
+  - id: grp.zoo.s4-sylow-subgroups
+    reason: The solution of Exercise 10 matches the Sylow 2-subgroups of GL_2(F_3) with the three subgroups of order 8 of S_4, the stabilisers of the three splittings of four points into two pairs.
   - id: grp.zoo.s4-subgroups
     reason: The count of the subgroups of GL_2(F_3) uses that S_4 has 30 subgroups, with the numbers of each order.
   - id: grp.zoo.s4-cycle-types
@@ -120,7 +124,7 @@ connections:
     reason: Both prove simplicity by listing the class sizes and showing that no union of classes containing the identity has a size that is a proper divisor of the order other than 1.
 checks:
   scripts: [checks/matrix_small_fields.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 13, open: 0, note: "round 1, one attacker who read the whole lesson: 1 error, 2 gap, 4 unclear, 6 nit; all 13 fixed or answered, none open (the error: f in Exercise 13 is read off a non-zero row, not a column; the gaps: Q normal in GL_2(F_3), and a non-trivial action does not by itself rule out Q_8 x C_3); round 2 pending"}
 ---
 
 # $SL_2(\mathbb{F}_3)$, $GL_2(\mathbb{F}_3)$ and the simple group of order $168$
@@ -131,7 +135,7 @@ Conventions. For a prime $p$, $\mathbb{F}_p = \mathbb{Z}/p$. Over $\mathbb{F}_3$
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.zoo.pair-four-lines-and-seven-vectors check=script -->
+<!-- unit: kind=pair id=grp.zoo.pair-four-lines-and-seven-vectors check=attacked,script -->
 **Two matrix groups permuting a small set.**
 
 *Case 1: $GL_2(\mathbb{F}_3)$ on the lines of the plane.* The plane $\mathbb{F}_3^2$ has $9 - 1 = 8$ non-zero vectors, and each line through $0$ holds two of them, $v$ and $-v$. So there are four lines:
@@ -155,28 +159,28 @@ The scalars are what the action cannot see, and that is why the projective group
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.zoo.sl2-f3 check=script -->
+<!-- unit: kind=definition id=grp.zoo.sl2-f3 check=attacked,script -->
 **Definition ($SL_2(\mathbb{F}_3)$).** $SL_2(\mathbb{F}_3)$ is the group of the $24$ matrices of determinant $1$ over $\mathbb{F}_3$. The determinant maps $GL_2(\mathbb{F}_3)$, of order $(9 - 1)(9 - 3) = 48$ ([[grp.linear.order-of-gl]]), onto $\mathbb{F}_3^\times = \lbrace 1, -1 \rbrace$ with kernel $SL_2(\mathbb{F}_3)$ ([[grp.linear.special-linear-group]]), so $SL_2(\mathbb{F}_3)$ is a normal subgroup of index $2$. Names used below:
 
 $$u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad a = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \quad b = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \quad c = ab = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix}, \quad r = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix},$$
 
 and $Q = \lbrace \pm I, \pm a, \pm b, \pm c \rbrace$.
 
-<!-- unit: kind=definition id=grp.zoo.gl2-f3 check=script -->
+<!-- unit: kind=definition id=grp.zoo.gl2-f3 check=attacked,script -->
 **Definition ($GL_2(\mathbb{F}_3)$).** $GL_2(\mathbb{F}_3)$ is the group of the $48$ invertible $2 \times 2$ matrices over $\mathbb{F}_3$. Besides the names above, let
 
 $$d = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad h = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix},$$
 
 and let $\pi : GL_2(\mathbb{F}_3) \to S_4$ send $g$ to the permutation of $\lbrace 1, 2, 3, 4 \rbrace$ by which $g$ permutes the lines $L_1, \dots, L_4$ of the pair ($g L_i = L_{\pi(g)(i)}$).
 
-<!-- unit: kind=definition id=grp.zoo.psl2-f7 check=script -->
+<!-- unit: kind=definition id=grp.zoo.psl2-f7 check=attacked,script -->
 **Definition ($PSL_2(\mathbb{F}_7)$).** $SL_2(\mathbb{F}_7)$ has $(49 - 1)(49 - 7)/6 = 336$ elements, and its centre is $\lbrace I, -I \rbrace$, the scalar matrices $xI$ with $x^2 = 1$ ([[grp.linear.centre-of-gl]]). $PSL_2(\mathbb{F}_7)$ is the quotient $SL_2(\mathbb{F}_7) / \lbrace \pm I \rbrace$ ([[grp.linear.projective-groups]]), a group of order $168$. Write $\pm A$ for the coset $\lbrace A, -A \rbrace$; then $(\pm A)(\pm B) = \pm AB$, and $\pm A = \pm B$ exactly when $B = A$ or $B = -A$. Names used below:
 
 $$t = \pm \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad m = \pm \begin{pmatrix} 3 & 0 \\ 0 & 5 \end{pmatrix}, \qquad w = \pm \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} .$$
 
 The trace of $\pm A$ is defined only up to sign; "the elements $\pm A$ with $\operatorname{tr} A = \pm s$" is a well-defined set.
 
-<!-- unit: kind=theorem id=grp.zoo.two-by-two-normal-form check=none -->
+<!-- unit: kind=theorem id=grp.zoo.two-by-two-normal-form check=attacked -->
 **Lemma (a non-scalar $2 \times 2$ matrix).** Let $F$ be a field and $g$ a $2 \times 2$ matrix over $F$ that is not scalar, with trace $s$ and determinant $\delta$.
 
 1. There is a vector $v$ such that $v, gv$ is a basis of $F^2$. In that basis $g$ has the matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$. Hence two non-scalar matrices in $GL_2(F)$ with the same trace and the same determinant are conjugate in $GL_2(F)$.
@@ -185,14 +189,14 @@ The trace of $\pm A$ is defined only up to sign; "the elements $\pm A$ with $\op
 
 So for $F = \mathbb{F}_p$ the centraliser of $g$ in $GL_2(\mathbb{F}_p)$ has as many elements as there are pairs $(\alpha, \beta)$ with $\alpha^2 + s\alpha\beta + \delta\beta^2 \ne 0$, and, when $\delta = 1$, its centraliser in $SL_2(\mathbb{F}_p)$ has as many elements as there are pairs with $\alpha^2 + s\alpha\beta + \beta^2 = 1$.
 
-<!-- unit: kind=theorem id=grp.zoo.sl2-trace-count check=none -->
+<!-- unit: kind=theorem id=grp.zoo.sl2-trace-count check=attacked -->
 **Lemma (how many matrices of determinant $1$ have a given trace).** Let $p$ be a prime and $s \in \mathbb{F}_p$. The number of matrices in $SL_2(\mathbb{F}_p)$ with trace $s$ is
 
 $$p^2 - p, \qquad p^2, \qquad p^2 + p$$
 
 according as the polynomial $x^2 - sx + 1$ has $0$, $1$ or $2$ roots in $\mathbb{F}_p$.
 
-<!-- unit: kind=theorem id=grp.zoo.sl2-f3-data-sheet check=script -->
+<!-- unit: kind=theorem id=grp.zoo.sl2-f3-data-sheet check=attacked,script -->
 **Theorem (data sheet of $SL_2(\mathbb{F}_3)$).** Let $G = SL_2(\mathbb{F}_3)$, with $u$, $a$, $b$, $c$, $r$ and $Q$ as in [[grp.zoo.sl2-f3]].
 
 | | |
@@ -209,16 +213,16 @@ according as the polynomial $x^2 - sx + 1$ has $0$, $1$ or $2$ roots in $\mathbb
 | Subgroups (fifteen) | $\lbrace I \rbrace$; $\lbrace \pm I \rbrace$; four of order $3$, $\lbrace I, x, x^{-1} \rbrace$ for $x$ of order $3$; three of order $4$, $\lbrace \pm I, \pm a \rbrace$, $\lbrace \pm I, \pm b \rbrace$, $\lbrace \pm I, \pm c \rbrace$; four of order $6$, $\lbrace \pm I, \pm x, \pm x^{-1} \rbrace$ for $x$ of order $3$, all cyclic; $Q$; $G$. None of order $12$ |
 | Normal subgroups (four) | $\lbrace I \rbrace$, $\lbrace \pm I \rbrace$, $Q$, $G$ |
 
-<!-- unit: kind=theorem id=grp.zoo.sl2-f3-quaternion-subgroup check=script -->
-**Theorem (the quaternion subgroup).** The eight elements of $SL_2(\mathbb{F}_3)$ whose order divides $4$ are the elements of $Q = \lbrace \pm I, \pm a, \pm b, \pm c \rbrace$. They form a subgroup isomorphic to $Q_8$ ([[grp.zoo.q8]]), by an isomorphism sending $A \mapsto a$ and $B \mapsto b$. $Q$ is the only subgroup of order $8$ of $SL_2(\mathbb{F}_3)$, so it is normal; it is the derived subgroup, and $SL_2(\mathbb{F}_3)/Q$ is cyclic of order $3$.
+<!-- unit: kind=theorem id=grp.zoo.sl2-f3-quaternion-subgroup check=attacked,script -->
+**Theorem (the quaternion subgroup).** The eight elements of $SL_2(\mathbb{F}_3)$ whose order divides $4$ are the elements of $Q = \lbrace \pm I, \pm a, \pm b, \pm c \rbrace$. They form a subgroup isomorphic to the quaternion group $Q_8$ of [[grp.zoo.q8]], by an isomorphism that sends its matrices $A$, $B$, $C$ (complex matrices, defined there) to $a$, $b$, $c$. $Q$ is the only subgroup of order $8$ of $SL_2(\mathbb{F}_3)$, so it is normal; it is the derived subgroup, and $SL_2(\mathbb{F}_3)/Q$ is cyclic of order $3$.
 
-<!-- unit: kind=theorem id=grp.zoo.sl2-f3-not-s4 check=script -->
+<!-- unit: kind=theorem id=grp.zoo.sl2-f3-not-s4 check=attacked,script -->
 **Theorem ($SL_2(\mathbb{F}_3)$ is not $S_4$).** $SL_2(\mathbb{F}_3)$ and $S_4$ both have order $24$, and both have exactly four subgroups of order $3$, but they are not isomorphic: $SL_2(\mathbb{F}_3)$ has one element of order $2$ and a centre of order $2$, while $S_4$ has nine elements of order $2$ and a trivial centre. The quotient of $SL_2(\mathbb{F}_3)$ by its centre is $A_4$ ([[grp.zoo.eg-a4-as-psl2-f3]]).
 
-<!-- unit: kind=theorem id=grp.zoo.sl2-f3-no-subgroup-of-order-12 check=script -->
+<!-- unit: kind=theorem id=grp.zoo.sl2-f3-no-subgroup-of-order-12 check=attacked,script -->
 **Theorem.** $SL_2(\mathbb{F}_3)$ has no subgroup of order $12$.
 
-<!-- unit: kind=theorem id=grp.zoo.gl2-f3-data-sheet check=script -->
+<!-- unit: kind=theorem id=grp.zoo.gl2-f3-data-sheet check=attacked,script -->
 **Theorem (data sheet of $GL_2(\mathbb{F}_3)$).** Let $G = GL_2(\mathbb{F}_3)$, with $d$, $h$, $u$, $a$ and $\pi$ as in [[grp.zoo.sl2-f3]] and [[grp.zoo.gl2-f3]]. Two non-scalar matrices are conjugate exactly when they have the same characteristic polynomial.
 
 | Class of | Characteristic polynomial | Size | Order | Determinant | Image under $\pi$ |
@@ -241,16 +245,16 @@ according as the polynomial $x^2 - sx + 1$ has $0$, $1$ or $2$ roots in $\mathbb
 | Normal subgroups (five) | $\lbrace I \rbrace$, $\lbrace \pm I \rbrace$, $Q$, $SL_2(\mathbb{F}_3)$, $G$ |
 | Subgroups ($55$) | by order: $1$ of order $1$, $13$ of order $2$, $4$ of order $3$, $9$ of order $4$, $12$ of order $6$, $7$ of order $8$, $4$ of order $12$, $3$ of order $16$, $1$ of order $24$, $1$ of order $48$; of these, $30$ contain $-I$ and $25$ do not |
 
-<!-- unit: kind=theorem id=grp.zoo.gl2-f3-acts-on-four-lines check=script -->
+<!-- unit: kind=theorem id=grp.zoo.gl2-f3-acts-on-four-lines check=attacked,script -->
 **Theorem ($GL_2(\mathbb{F}_3)$ on four lines).** The map $\pi : GL_2(\mathbb{F}_3) \to S_4$ is a homomorphism with kernel $\lbrace I, -I \rbrace$ and image all of $S_4$. So $GL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace \cong S_4$, and $\pi$ maps $SL_2(\mathbb{F}_3)$ onto $A_4$ and $Q$ onto the normal subgroup $V$ of $S_4$ of order $4$.
 
-<!-- unit: kind=theorem id=grp.zoo.gl2-f3-not-a-direct-product check=script -->
+<!-- unit: kind=theorem id=grp.zoo.gl2-f3-not-a-direct-product check=attacked,script -->
 **Theorem ($GL_2(\mathbb{F}_3)$ is not a direct product of the obvious kind).** $GL_2(\mathbb{F}_3)$ is isomorphic neither to $SL_2(\mathbb{F}_3) \times C_2$ nor to $S_4 \times C_2$, although it has a normal subgroup $SL_2(\mathbb{F}_3)$ with quotient $C_2$ and a central subgroup $\lbrace \pm I \rbrace$ of order $2$ with quotient $S_4$:
 
 1. the centre of $GL_2(\mathbb{F}_3)$ has order $2$, and the centre of $SL_2(\mathbb{F}_3) \times C_2$ has order $4$;
 2. $GL_2(\mathbb{F}_3)$ has twelve elements of order $8$, and neither $SL_2(\mathbb{F}_3) \times C_2$ nor $S_4 \times C_2$ has any.
 
-<!-- unit: kind=theorem id=grp.zoo.psl2-f7-classes-and-simplicity check=script -->
+<!-- unit: kind=theorem id=grp.zoo.psl2-f7-classes-and-simplicity check=attacked,script -->
 **Theorem (classes of $PSL_2(\mathbb{F}_7)$, and its simplicity).** $PSL_2(\mathbb{F}_7)$ has six conjugacy classes:
 
 | Elements $\pm A$ with | Representative | Size | Order |
@@ -264,14 +268,14 @@ according as the polynomial $x^2 - sx + 1$ has $0$, $1$ or $2$ roots in $\mathbb
 
 So the numbers of elements of order $1, 2, 3, 4, 7$ are $1, 21, 56, 42, 48$, and $168 = 1 + 21 + 56 + 42 + 24 + 24$. The powers $t, t^2, t^4$ lie in the class of $t$ and $t^3, t^5, t^6$ in the class of $t^{-1}$. No sum of $1$ and some of the numbers $21, 56, 42, 24, 24$ is a divisor of $168$ other than $1$ and $168$, so $PSL_2(\mathbb{F}_7)$ is simple ([[grp.homs.simple-group]]).
 
-<!-- unit: kind=theorem id=grp.zoo.psl2-f7-presentation check=script -->
+<!-- unit: kind=theorem id=grp.zoo.psl2-f7-presentation check=attacked,script -->
 **Theorem (a presentation of $PSL_2(\mathbb{F}_7)$).** Let $P$ be the group with generators $\tau, \mu, \omega$ and relations
 
 $$\tau^7 = e, \quad \mu^3 = e, \quad \mu \tau \mu^{-1} = \tau^2, \quad \omega^2 = e, \quad (\omega \mu)^2 = e, \quad (\tau \omega)^3 = e$$
 
 ([[grp.free.presentation]]). Then $\tau \mapsto t$, $\mu \mapsto m$, $\omega \mapsto w$ defines an isomorphism $P \to PSL_2(\mathbb{F}_7)$. Every element of $P$ is $\tau^i \mu^j$ or $\tau^i \mu^j \omega \tau^k$ for exactly one choice of $0 \le i, k < 7$ and $0 \le j < 3$.
 
-<!-- unit: kind=theorem id=grp.zoo.psl2-f7-fano-model check=script -->
+<!-- unit: kind=theorem id=grp.zoo.psl2-f7-fano-model check=attacked,script -->
 **Theorem (the same group as $GL_3(\mathbb{F}_2)$).** $GL_3(\mathbb{F}_2)$ has order $168$ and acts faithfully on the seven non-zero vectors of $\mathbb{F}_2^3$. Let
 
 $$T = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad M = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}, \qquad W = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix} .$$
@@ -280,7 +284,7 @@ There is exactly one isomorphism $PSL_2(\mathbb{F}_7) \to GL_3(\mathbb{F}_2)$ wi
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.zoo.two-by-two-normal-form.proof-cyclic-vector of=grp.zoo.two-by-two-normal-form check=none -->
+<!-- unit: kind=proof id=grp.zoo.two-by-two-normal-form.proof-cyclic-vector of=grp.zoo.two-by-two-normal-form check=attacked -->
 **Proof of the lemma on non-scalar $2 \times 2$ matrices.**
 
 *Idea.* A non-scalar matrix moves some vector off its own line; that vector and its image form a basis in which the matrix is written with its trace and determinant alone, and anything commuting with the matrix is fixed by where it sends that one vector.
@@ -296,7 +300,7 @@ The final sentence of the lemma follows: an element of $GL_2(\mathbb{F}_p)$ comm
 *Uses.* The Cayley–Hamilton theorem for $2 \times 2$ matrices.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.sl2-trace-count.proof-count-off-diagonal-products of=grp.zoo.sl2-trace-count check=none -->
+<!-- unit: kind=proof id=grp.zoo.sl2-trace-count.proof-count-off-diagonal-products of=grp.zoo.sl2-trace-count check=attacked -->
 **Proof of the trace count.**
 
 *Idea.* Choose the top-left entry first; the bottom-right entry is then forced by the trace, and the two off-diagonal entries must have a prescribed product.
@@ -310,7 +314,7 @@ which is $p^2 - p$, $p^2$ or $p^2 + p$ for $\rho = 0, 1, 2$. $\blacksquare$
 *Uses.* Nothing beyond the field axioms.
 *Packaging.* Direct: a count by successive choices.
 
-<!-- unit: kind=proof id=grp.zoo.sl2-f3-data-sheet.proof-sort-by-trace of=grp.zoo.sl2-f3-data-sheet check=script -->
+<!-- unit: kind=proof id=grp.zoo.sl2-f3-data-sheet.proof-sort-by-trace of=grp.zoo.sl2-f3-data-sheet check=attacked,script -->
 **Proof of the data sheet of $SL_2(\mathbb{F}_3)$.**
 
 *Idea.* In $SL_2(\mathbb{F}_3)$ the trace takes three values, and the Cayley–Hamilton theorem turns each value into a polynomial equation that fixes the order. Centralisers come from the lemma on non-scalar matrices.
@@ -352,7 +356,7 @@ That is $1 + 1 + 4 + 3 + 4 + 1 + 1 = 15$ subgroups.
 *Uses.* [[grp.zoo.two-by-two-normal-form]], [[grp.zoo.sl2-trace-count]], [[grp.actions.orbit-stabiliser]], [[grp.actions.class-equation]], [[grp.actions.cauchy]], [[grp.cosets.normal-union-of-classes]], [[grp.zoo.sl2-f3-quaternion-subgroup]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]], [[grp.zoo.eg-a4-as-psl2-f3]], [[grp.solvable.derived-subgroup]].
 *Packaging.* Direct, case by case.
 
-<!-- unit: kind=proof id=grp.zoo.sl2-f3-quaternion-subgroup.proof-elements-of-order-four-close-up of=grp.zoo.sl2-f3-quaternion-subgroup check=script -->
+<!-- unit: kind=proof id=grp.zoo.sl2-f3-quaternion-subgroup.proof-elements-of-order-four-close-up of=grp.zoo.sl2-f3-quaternion-subgroup check=attacked,script -->
 **Proof A: the eight elements close up under multiplication.**
 
 *Idea.* The elements $a$ and $b$ satisfy the defining relations of $Q_8$, and the subgroup they generate has eight elements, so it is the set of all elements of order dividing $4$.
@@ -361,14 +365,14 @@ By the data sheet, the elements of order dividing $4$ are $\pm I$ and the six el
 
 $$ab = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix} = c, \qquad ba = \begin{pmatrix} -1 & 1 \\ 1 & 1 \end{pmatrix} = -c .$$
 
-So $a$ has order $4$, $b^2 = a^2$, and $b a b^{-1} = ba(-b) = -bab = -(-c)b = cb = abb = a(-I) = a^{-1}$. By the presentation of $Q_8$ in [[grp.zoo.q8-generators]] there is a homomorphism from $Q_8$ onto $\langle a, b \rangle$ with $A \mapsto a$ and $B \mapsto b$. The image contains $\pm I, \pm a, \pm b, \pm c$, eight distinct matrices, and $Q_8$ has eight elements, so the homomorphism is bijective, and $\langle a, b \rangle = Q$ is a subgroup isomorphic to $Q_8$.
+So $a$ has order $4$, $b^2 = a^2$, and $b a b^{-1} = ba(-b) = -bab = -(-c)b = cb = abb = a(-I) = a^{-1}$. These are the three relations of the presentation of $Q_8$ in [[grp.zoo.q8-generators]], in which the two generators correspond to the matrices $A$ and $B$ of [[grp.zoo.q8]]. So there is a homomorphism from $Q_8$ onto $\langle a, b \rangle$ sending $A$ to $a$ and $B$ to $b$, and hence $C = AB$ to $ab = c$. The image contains $\pm I, \pm a, \pm b, \pm c$, eight distinct matrices, and $Q_8$ has eight elements, so the homomorphism is bijective, and $\langle a, b \rangle = Q$ is a subgroup isomorphic to $Q_8$.
 
 Conjugation preserves order, so a conjugate of an element of $Q$ again has order dividing $4$ and lies in $Q$: $Q$ is normal. Any subgroup $H$ of order $8$ consists of elements whose orders divide $8$ ([[grp.cosets.lagrange]]); in $G$ these are the orders $1, 2, 4$, so $H \subseteq Q$, and both have eight elements, so $H = Q$. The derived subgroup and the quotient are found in the proof of the data sheet. $\blacksquare$
 
-*Uses.* [[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8-generators]], [[grp.cosets.lagrange]].
+*Uses.* [[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8]], [[grp.zoo.q8-generators]], [[grp.cosets.lagrange]].
 *Packaging.* Direct: check relations, then compare sizes.
 
-<!-- unit: kind=proof id=grp.zoo.sl2-f3-quaternion-subgroup.proof-only-one-subgroup-of-order-eight of=grp.zoo.sl2-f3-quaternion-subgroup check=none -->
+<!-- unit: kind=proof id=grp.zoo.sl2-f3-quaternion-subgroup.proof-only-one-subgroup-of-order-eight of=grp.zoo.sl2-f3-quaternion-subgroup check=attacked -->
 **Proof B: a subgroup of order $8$ exists and has no room to be anything else.**
 
 *Idea.* A Sylow $2$-subgroup has order $8$ and must consist of elements of $2$-power order, of which there are exactly eight; so it is unique, hence normal, and the counts inside it force $Q_8$.
@@ -382,7 +386,7 @@ $Q$ has one element of order $2$, namely $z = -I$, and six of order $4$. Take $x
 
 **Comparing the two proofs.** Proof A computes: it exhibits $a$ and $b$, checks the relations of $Q_8$ by multiplying matrices, and gets normality from the fact that the set is defined by a property that conjugation preserves. Proof B computes nothing inside $Q$: existence comes from Sylow's theorem and uniqueness from the count of elements of $2$-power order, and the identification with $Q_8$ uses only that $Q$ has a single involution. Proof B is the argument that generalises. In any finite group in which the elements of $p$-power order number exactly $p^k$, the $p$-part of the order, those elements form the unique Sylow $p$-subgroup; and a group of order $8$ with a single involution is $Q_8$ or $C_8$, whatever group it sits in.
 
-<!-- unit: kind=proof id=grp.zoo.sl2-f3-not-s4.proof-count-involutions of=grp.zoo.sl2-f3-not-s4 check=script -->
+<!-- unit: kind=proof id=grp.zoo.sl2-f3-not-s4.proof-count-involutions of=grp.zoo.sl2-f3-not-s4 check=attacked,script -->
 **Proof that $SL_2(\mathbb{F}_3)$ is not $S_4$.**
 
 *Idea.* An isomorphism carries elements of order $2$ to elements of order $2$, so the two groups would have equally many.
@@ -392,7 +396,7 @@ By the data sheet [[grp.zoo.sl2-f3-data-sheet]], $SL_2(\mathbb{F}_3)$ has exactl
 *Uses.* [[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.eg-a4-as-psl2-f3]].
 *Packaging.* Direct: an invariant that differs.
 
-<!-- unit: kind=proof id=grp.zoo.sl2-f3-no-subgroup-of-order-12.proof-index-two-would-hold-all-elements-of-order-three of=grp.zoo.sl2-f3-no-subgroup-of-order-12 check=script -->
+<!-- unit: kind=proof id=grp.zoo.sl2-f3-no-subgroup-of-order-12.proof-index-two-would-hold-all-elements-of-order-three of=grp.zoo.sl2-f3-no-subgroup-of-order-12 check=attacked,script -->
 **Proof A: a subgroup of index $2$ would contain too many squares.**
 
 *Idea.* A subgroup of index $2$ contains every square. In $SL_2(\mathbb{F}_3)$ every element of order $3$ is a square, and so is $-I$; together with their products this is already more than twelve elements.
@@ -402,7 +406,7 @@ Suppose $H \le G = SL_2(\mathbb{F}_3)$ has order $12$, so index $2$. By [[grp.zo
 *Uses.* [[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts only).
 *Packaging.* Contradiction.
 
-<!-- unit: kind=proof id=grp.zoo.sl2-f3-no-subgroup-of-order-12.proof-push-down-to-a4 of=grp.zoo.sl2-f3-no-subgroup-of-order-12 check=none -->
+<!-- unit: kind=proof id=grp.zoo.sl2-f3-no-subgroup-of-order-12.proof-push-down-to-a4 of=grp.zoo.sl2-f3-no-subgroup-of-order-12 check=attacked -->
 **Proof B: push the subgroup down to $A_4$.**
 
 *Idea.* A subgroup of order $12$ would contain the unique involution $-I$, so its image modulo $\lbrace \pm I \rbrace$ would be a subgroup of order $6$ of $A_4$, and there is none.
@@ -414,19 +418,19 @@ Suppose $H \le G$ has order $12$. By Cauchy's theorem ([[grp.actions.cauchy]]) $
 
 **Comparing the two proofs.** Proof A works inside $SL_2(\mathbb{F}_3)$ and needs the full count of elements by order; it is the squares argument of [[grp.permutations.a4-no-subgroup-of-order-6]] run one level up. Proof B needs only the single fact that $-I$ is the one involution, and then reduces to $A_4$ and quotes the statement there, which is itself proved by the squares argument. So the two proofs rest in the end on one idea; Proof B shows that the failure of the converse of Lagrange's theorem in $SL_2(\mathbb{F}_3)$ is inherited from $A_4$ through a central quotient, which is the form that generalises: if $G/Z$ has no subgroup of order $n$ and every subgroup of order $n|Z|$ must contain $Z$, then $G$ has no subgroup of order $n|Z|$.
 
-<!-- unit: kind=proof id=grp.zoo.gl2-f3-acts-on-four-lines.proof-kernel-is-the-scalars of=grp.zoo.gl2-f3-acts-on-four-lines check=script -->
+<!-- unit: kind=proof id=grp.zoo.gl2-f3-acts-on-four-lines.proof-kernel-is-the-scalars of=grp.zoo.gl2-f3-acts-on-four-lines check=attacked,script -->
 **Proof of the theorem on four lines.**
 
 *Idea.* The action is a homomorphism; its kernel is the scalars, as in Case 1 of the pair; then compare orders.
 
 For $g, g' \in GL_2(\mathbb{F}_3)$ and each line $L$, $(gg')L = g(g'L)$, so $\pi(gg') = \pi(g)\pi(g')$: $\pi$ is a homomorphism. A matrix in the kernel fixes each of $L_1, L_2, L_3$. Fixing $L_1$ and $L_2$ makes it diagonal, $\operatorname{diag}(x, y)$; it sends $(1, 1)$ to $(x, y)$, which lies on $L_3$ only if $x = y$. So the kernel is $\lbrace xI : x = \pm 1 \rbrace = \lbrace \pm I \rbrace$, and these two scalars do fix every line. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image has $48 / 2 = 24$ elements; it lies in $S_4$, which has $24$, so it is $S_4$.
 
-$SL_2(\mathbb{F}_3)$ contains $\pm I$, so its image has $24/2 = 12$ elements; the only subgroup of order $12$ of $S_4$ is $A_4$ ([[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]). $Q$ contains $\pm I$, so its image has $8/2 = 4$ elements, and it is normal in $S_4$ because $Q$ is normal and $\pi$ is onto; the only normal subgroup of order $4$ of $S_4$ is $V$ ([[grp.zoo.s4-normal-series]]). $\blacksquare$
+$SL_2(\mathbb{F}_3)$ contains $\pm I$, so its image has $24/2 = 12$ elements; the only subgroup of order $12$ of $S_4$ is $A_4$ ([[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]). $Q$ contains $\pm I$, so its image has $8/2 = 4$ elements. $Q$ is normal in $GL_2(\mathbb{F}_3)$, not only in $SL_2(\mathbb{F}_3)$: by [[grp.zoo.sl2-f3-quaternion-subgroup]] it is the set of elements of $SL_2(\mathbb{F}_3)$ whose order divides $4$, and conjugation by any $g \in GL_2(\mathbb{F}_3)$ keeps the determinant ($\det(gxg^{-1}) = \det x$) and the order. So $\pi(Q)$ is normal in $S_4$, because $\pi$ is onto: $\sigma \pi(Q) \sigma^{-1} = \pi(gQg^{-1}) = \pi(Q)$ for any $g$ with $\pi(g) = \sigma$; the only normal subgroup of order $4$ of $S_4$ is $V$ ([[grp.zoo.s4-normal-series]]). $\blacksquare$
 
 *Uses.* [[grp.homs.first-isomorphism]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]], [[grp.zoo.s4-normal-series]], [[grp.zoo.sl2-f3-quaternion-subgroup]].
 *Packaging.* Direct: compute the kernel, compare sizes.
 
-<!-- unit: kind=proof id=grp.zoo.gl2-f3-data-sheet.proof-normal-forms-and-the-map-to-s4 of=grp.zoo.gl2-f3-data-sheet check=script -->
+<!-- unit: kind=proof id=grp.zoo.gl2-f3-data-sheet.proof-normal-forms-and-the-map-to-s4 of=grp.zoo.gl2-f3-data-sheet check=attacked,script -->
 **Proof of the data sheet of $GL_2(\mathbb{F}_3)$.**
 
 *Idea.* The classes are read off from characteristic polynomials and centralisers by the lemma on non-scalar matrices. The subgroups are counted through $\pi$: those containing $-I$ match the subgroups of $S_4$, and those not containing $-I$ turn out to be very few.
@@ -466,7 +470,7 @@ That is $1 + 12 + 4 + 8 = 25$ subgroups not containing $-I$, and $30 + 25 = 55$ 
 *Uses.* [[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]], [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]], [[grp.solvable.derived-subgroup]].
 *Packaging.* Direct, case by case.
 
-<!-- unit: kind=proof id=grp.zoo.gl2-f3-not-a-direct-product.proof-centre-and-elements-of-order-eight of=grp.zoo.gl2-f3-not-a-direct-product check=script -->
+<!-- unit: kind=proof id=grp.zoo.gl2-f3-not-a-direct-product.proof-centre-and-elements-of-order-eight of=grp.zoo.gl2-f3-not-a-direct-product check=attacked,script -->
 **Proof that $GL_2(\mathbb{F}_3)$ is not $SL_2(\mathbb{F}_3) \times C_2$ or $S_4 \times C_2$.**
 
 *Idea.* An isomorphism preserves the centre and the orders of elements; compute both in the three groups.
@@ -476,7 +480,7 @@ In a direct product $H \times K$ the centre is $Z(H) \times Z(K)$, and the order
 *Uses.* [[grp.products.direct-product]], [[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.gl2-f3-data-sheet]], [[grp.zoo.gl2-f3-acts-on-four-lines]].
 *Packaging.* Direct: invariants that differ.
 
-<!-- unit: kind=proof id=grp.zoo.psl2-f7-classes-and-simplicity.proof-class-sizes-and-lagrange of=grp.zoo.psl2-f7-classes-and-simplicity check=script -->
+<!-- unit: kind=proof id=grp.zoo.psl2-f7-classes-and-simplicity.proof-class-sizes-and-lagrange of=grp.zoo.psl2-f7-classes-and-simplicity check=attacked,script -->
 **Proof: class sizes in $SL_2(\mathbb{F}_7)$, then in the quotient, then Lagrange.**
 
 *Idea.* Sort $SL_2(\mathbb{F}_7)$ by trace; for each trace count the elements and the centraliser of one of them, which gives the classes. Pass to the quotient by $\pm I$ by pairing each class with its negative. Then a normal subgroup is a union of classes whose size divides $168$, and the numbers leave no room.
@@ -522,7 +526,7 @@ So $N$ is the whole group, and $PSL_2(\mathbb{F}_7)$ is simple. $\blacksquare$
 *Uses.* [[grp.zoo.sl2-trace-count]], [[grp.zoo.two-by-two-normal-form]], [[grp.actions.orbit-stabiliser]], [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].
 *Packaging.* Direct; the last step by elimination of cases.
 
-<!-- unit: kind=proof id=grp.zoo.psl2-f7-presentation.proof-normal-form-and-count of=grp.zoo.psl2-f7-presentation check=script -->
+<!-- unit: kind=proof id=grp.zoo.psl2-f7-presentation.proof-normal-form-and-count of=grp.zoo.psl2-f7-presentation check=attacked,script -->
 **Proof of the presentation: a normal form with $168$ shapes.**
 
 *Idea.* The relations let every word in $\tau, \mu, \omega$ be pushed into one of $21 + 147 = 168$ shapes, so $P$ has at most $168$ elements; the matrices $t, m, w$ satisfy the relations and generate $PSL_2(\mathbb{F}_7)$, which has $168$ elements, so the map is an isomorphism.
@@ -563,7 +567,7 @@ Finally $B\omega B = B \omega T$ with $T = \lbrace \tau^k \rbrace$: for $\tau^k 
 *Uses.* [[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.linear.transvections-generate]], [[grp.zoo.psl2-f7]].
 *Packaging.* Direct: an upper bound by a normal form, a lower bound by a surjection onto a group of known order.
 
-<!-- unit: kind=proof id=grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators of=grp.zoo.psl2-f7-fano-model check=script -->
+<!-- unit: kind=proof id=grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators of=grp.zoo.psl2-f7-fano-model check=attacked,script -->
 **Proof: three matrices over $\mathbb{F}_2$ satisfy the relations of the presentation.**
 
 *Idea.* By the presentation, a map out of $PSL_2(\mathbb{F}_7)$ is given by any three elements that satisfy the six relations. Find three such matrices in $GL_3(\mathbb{F}_2)$; simplicity makes the map injective, and the orders agree.
@@ -588,10 +592,10 @@ Finally $B\omega B = B \omega T$ with $T = \lbrace \tau^k \rbrace$: for $\tau^k 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.zoo.eg-sl2-f3-as-q8-by-c3 check=script -->
-**Example ($SL_2(\mathbb{F}_3)$ as $Q_8 \rtimes C_3$).** The element $r = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix}$ has trace $-1$ and determinant $1$, so it has order $3$ (data sheet). Multiplying out, $r a r^{-1} = b$, $r b r^{-1} = c$ and $r c r^{-1} = a$: conjugation by $r$ permutes the three subgroups of order $4$ of $Q$ cyclically, and so it is an automorphism of $Q \cong Q_8$ of order $3$. $Q$ is normal, $\langle r \rangle \cap Q = \lbrace I \rbrace$ (the orders $3$ and $8$ are coprime), and $|Q \langle r \rangle| = 8 \cdot 3 = 24$, so $SL_2(\mathbb{F}_3)$ is the internal semidirect product $Q \rtimes \langle r \rangle$, with $C_3$ acting on $Q_8$ by rotating $a \to b \to c$. The action is not trivial, so this is not $Q_8 \times C_3$; that group has centre of order $6$.
+<!-- unit: kind=example id=grp.zoo.eg-sl2-f3-as-q8-by-c3 check=attacked,script -->
+**Example ($SL_2(\mathbb{F}_3)$ as $Q_8 \rtimes C_3$).** The element $r = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix}$ has trace $-1$ and determinant $1$, so it has order $3$ (data sheet). Multiplying out, $r a r^{-1} = b$, $r b r^{-1} = c$ and $r c r^{-1} = a$: conjugation by $r$ permutes the three subgroups of order $4$ of $Q$ cyclically, and so it is an automorphism of $Q \cong Q_8$ of order $3$. $Q$ is normal, $\langle r \rangle \cap Q = \lbrace I \rbrace$ (the orders $3$ and $8$ are coprime), and $|Q \langle r \rangle| = 8 \cdot 3 = 24$, so $SL_2(\mathbb{F}_3)$ is the internal semidirect product $Q \rtimes \langle r \rangle$, with $C_3$ acting on $Q_8$ by rotating $a \to b \to c$. It is not the direct product $Q_8 \times C_3$: that group has a centre of order $2 \cdot 3 = 6$, while $SL_2(\mathbb{F}_3)$ has a centre of order $2$ ([[grp.zoo.sl2-f3-data-sheet]]). (A non-trivial action alone would not settle this: a semidirect product with a non-trivial action can still be isomorphic to the direct product, for instance when the action is by inner automorphisms, such as $Q_8$ acting on itself by conjugation.)
 
-<!-- unit: kind=false-statement id=grp.zoo.false-order-24-with-four-subgroups-of-order-three-is-s4 check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-order-24-with-four-subgroups-of-order-three-is-s4 check=attacked,script -->
 **False: "a group of order $24$ with exactly four subgroups of order $3$ is isomorphic to $S_4$."**
 
 *Why it is tempting.* The usual proof that the rotation group of a cube is $S_4$ lets the group act on four objects and shows the action is faithful. A group $G$ of order $24$ with four subgroups of order $3$ acts on them by conjugation, which gives a homomorphism $G \to S_4$; it looks as though it should be an isomorphism.
@@ -600,7 +604,7 @@ Finally $B\omega B = B \omega T$ with $T = \lbrace \tau^k \rbrace$: for $\tau^k 
 
 *Where the argument fails.* At faithfulness. The kernel of the action by conjugation on the four subgroups of order $3$ is the intersection of their normalisers. In $SL_2(\mathbb{F}_3)$ the normaliser of $\langle u \rangle$ is $\lbrace \pm I, \pm u, \pm u^{-1} \rbrace$, of order $6$ (it has index $4$, the number of conjugates), and the intersection of the four normalisers is $\lbrace \pm I \rbrace$. So the kernel has order $2$ and the image is $A_4$. For $S_4$ the normalisers of the four subgroups of order $3$ are the four copies of $S_3$ fixing a point, and their intersection, which fixes every point, is trivial.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-gl-is-sl-times-scalars check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-gl-is-sl-times-scalars check=attacked,script -->
 **False: "$GL_n(F)$ is the direct product of $SL_n(F)$ and the group of non-zero scalar matrices."**
 
 *Why it is tempting.* Both are normal subgroups (the scalars are central), and the determinant of a scalar matrix $xI$ is $x^n$, which seems to supply the missing determinants. For $GL_1$, or for $GL_3(\mathbb{F}_3)$ with $\det(-I) = -1$, it is true.
@@ -609,7 +613,7 @@ Finally $B\omega B = B \omega T$ with $T = \lbrace \tau^k \rbrace$: for $\tau^k 
 
 *Where the argument fails.* An internal direct product needs the two subgroups to meet in $\lbrace I \rbrace$ and to generate the group ([[grp.products.internal-direct-product]]). The scalars in $SL_n(F)$ are the $xI$ with $x^n = 1$, and the determinants of scalars are the $n$-th powers. Over $\mathbb{F}_3$ with $n = 2$, $x = -1$ satisfies $x^2 = 1$, so the intersection is $\lbrace \pm I \rbrace$, and the squares in $\mathbb{F}_3^\times$ are only $\lbrace 1 \rbrace$, so the scalars supply no matrix of determinant $-1$. Both conditions fail at once. Over $\mathbb{F}_q$ the statement holds exactly when $\gcd(n, q - 1) = 1$. And no other choice of factors rescues it: $GL_2(\mathbb{F}_3)$ is not isomorphic to $SL_2(\mathbb{F}_3) \times C_2$ at all ([[grp.zoo.gl2-f3-not-a-direct-product]]).
 
-<!-- unit: kind=false-statement id=grp.zoo.false-simple-groups-are-cyclic-or-alternating check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-simple-groups-are-cyclic-or-alternating check=attacked,script -->
 **False: "every finite simple group is cyclic of prime order or an alternating group $A_n$ with $n \ge 5$."**
 
 *Why it is tempting.* These are the simple groups met first. The groups of prime order are simple by Lagrange's theorem, $A_5$ is the smallest non-abelian simple group, and $A_n$ is simple for every $n \ge 5$.
@@ -618,16 +622,16 @@ Finally $B\omega B = B \omega T$ with $T = \lbrace \tau^k \rbrace$: for $\tau^k 
 
 *Where the argument fails.* There is no argument behind the statement, only a list of examples, and the families of linear groups $PSL_n(\mathbb{F}_q)$ give simple groups of orders unrelated to factorials ([[grp.linear.psl-simple]]). $168$ is the next order of a non-abelian simple group after $60$ ([[grp.classification.simple-up-to-200]]).
 
-<!-- unit: kind=false-statement id=grp.zoo.false-elements-of-simple-groups-are-conjugate-to-their-inverses check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-elements-of-simple-groups-are-conjugate-to-their-inverses check=attacked,script -->
 **False: "in a non-abelian simple group every element is conjugate to its inverse."**
 
-*Why it is tempting.* In every symmetric group $S_n$ an element and its inverse have the same cycle type, so they are conjugate; in $A_5$, the smallest non-abelian simple group, every element is conjugate to its inverse as well (the $5$-cycle $(1\,2\,3\,4\,5)$ is carried to its inverse by the even permutation $(2\,5)(3\,4)$). Abelian simple groups, the $C_p$, are excluded because there only $e$ and the element of order $2$ are conjugate to their inverses.
+*Why it is tempting.* In every symmetric group $S_n$ an element and its inverse have the same cycle type, so they are conjugate; in $A_5$, the smallest non-abelian simple group, every element is conjugate to its inverse as well (the $5$-cycle $(1\,2\,3\,4\,5)$ is carried to its inverse by the even permutation $(2\,5)(3\,4)$). Abelian simple groups, the $C_p$, are excluded because in an abelian group $x$ is conjugate only to itself, so $x$ is conjugate to $x^{-1}$ only when $x^2 = e$; in $C_p$ with $p$ odd that leaves only $e$.
 
 *Witness.* $t$ in $PSL_2(\mathbb{F}_7)$. By [[grp.zoo.psl2-f7-classes-and-simplicity]] the elements of order $7$ form two classes, and $t$ and $t^{-1}$ lie in different ones.
 
 *Where the argument fails.* Conjugating $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ to its inverse in $SL_2(F)$ needs a matrix $\begin{pmatrix} \alpha & \beta \\ 0 & -\alpha \end{pmatrix}$ of determinant $-\alpha^2 = 1$, that is a square root of $-1$ in $F$; over $\mathbb{F}_7$ there is none. Passing to $PSL_2$ does not help, since the negative of the inverse has trace $-2$. For $PSL_2(\mathbb{F}_p)$ with $p \equiv 1 \pmod 4$, such as $PSL_2(\mathbb{F}_5) \cong A_5$, there is a square root of $-1$ and the argument for $A_5$ is not contradicted.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-psl2-always-simple check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-psl2-always-simple check=attacked,script -->
 **False: "$PSL_2(\mathbb{F}_p)$ is simple for every prime $p$."**
 
 *Why it is tempting.* The proof for $p = 7$ uses nothing special about $7$ except the class sizes, and for $p = 5$ the group is $A_5$, simple again.
@@ -638,7 +642,7 @@ Finally $B\omega B = B \omega T$ with $T = \lbrace \tau^k \rbrace$: for $\tau^k 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Over $\mathbb{F}_3$, find the order and the determinant of each matrix:
 
 $$A_1 = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}, \quad A_2 = \begin{pmatrix} 1 & 1 \\ 0 & -1 \end{pmatrix}, \quad A_3 = \begin{pmatrix} -1 & 1 \\ 0 & -1 \end{pmatrix}, \quad A_4 = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} .$$
@@ -661,7 +665,7 @@ Use $g^2 = (\operatorname{tr} g)\, g - (\det g) I$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** List the matrices of determinant $1$ and trace $0$ over $\mathbb{F}_3$, and find the square of each.
 
 <details>
@@ -681,7 +685,7 @@ Write the matrix as $\begin{pmatrix} x & y \\ z & -x \end{pmatrix}$; its determi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false?
 
 (a) $GL_2(\mathbb{F}_3)$ has an element of order $8$.
@@ -705,7 +709,7 @@ Write the matrix as $\begin{pmatrix} x & y \\ z & -x \end{pmatrix}$; its determi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** Supply the missing step in this proof that only $\pm I$ fix all four lines of $\mathbb{F}_3^2$.
 
 > Let $g \in GL_2(\mathbb{F}_3)$ fix the lines $L_1 = \langle (1, 0) \rangle$, $L_2 = \langle (0, 1) \rangle$, $L_3 = \langle (1, 1) \rangle$, $L_4 = \langle (1, -1) \rangle$.
@@ -726,7 +730,7 @@ Step (1) holds because $g e_1 \in L_1$ and $g e_2 \in L_2$ make $e_1$ and $e_2$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ over $\mathbb{F}_3$. Find the centraliser of $u$ in $GL_2(\mathbb{F}_3)$ and in $SL_2(\mathbb{F}_3)$, and the size of the class of $u$ in each. Is $u$ conjugate to $u^{-1}$ in $GL_2(\mathbb{F}_3)$? In $SL_2(\mathbb{F}_3)$?
 
 <details>
@@ -744,17 +748,21 @@ $d u d^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} = u^{-1}$, and $\det
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find a non-abelian group of order $24$ that has exactly one element of order $2$ and is not isomorphic to $SL_2(\mathbb{F}_3)$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $Q_8 \times C_3$. (The dicyclic group of order $24$ is another.)
+**Answer.** $Q_8 \times C_3$. The answer is not unique: the dicyclic group $\mathrm{Dic}_6$ of order $24$ and the semidirect product $C_3 \rtimes C_8$ are two others.
 
 In $Q_8 \times C_3$, $(x, y)^2 = (x^2, y^2)$ is the identity exactly when $x^2 = e$ and $y^2 = e$. In $C_3$ only $e$ squares to $e$, and in $Q_8$ only $\pm 1$ do ([[grp.zoo.q8-classes-and-centre]]), so the only element of order $2$ is $(-1, e)$. The group is not abelian because $Q_8$ is not. Its centre is $Z(Q_8) \times C_3$, of order $2 \cdot 3 = 6$, while $SL_2(\mathbb{F}_3)$ has centre of order $2$ ([[grp.zoo.sl2-f3-data-sheet]]); an isomorphism maps centre onto centre, so the two are not isomorphic. (Element orders also separate them: $Q_8 \times C_3$ has elements of order $\operatorname{lcm}(4, 3) = 12$, and $SL_2(\mathbb{F}_3)$ has none.)
 
 The dicyclic group $\mathrm{Dic}_6$ of order $24$ also has a single involution ([[grp.zoo.dicn-element-orders]]). It has elements of order $12$, so it is not $SL_2(\mathbb{F}_3)$, and its centre has order $2$, so it is not $Q_8 \times C_3$.
+
+A third answer: let $x$ generate $C_3$ and $y$ generate $C_8$, and let $y$ act on $C_3$ by inversion, $y x y^{-1} = x^{-1}$; the group $C_3 \rtimes C_8$ has the $24$ elements $x^i y^j$ with $0 \le i < 3$, $0 \le j < 8$. It is not abelian, since $yx = x^{-1}y \ne xy$. For $j$ odd, $y^j$ inverts $x$, so $(x^i y^j)^2 = x^i x^{-i} y^{2j} = y^{2j}$, which has order $4$: these twelve elements have order $8$. For $j$ even, $y^j$ commutes with $x$, and $x^i y^j$ has order $\operatorname{lcm}(|x^i|, |y^j|)$, which is $2$ only for $x^0 y^4$. So $y^4$ is the single involution. The twelve elements of order $8$ separate it from $SL_2(\mathbb{F}_3)$, $Q_8 \times C_3$ and $\mathrm{Dic}_6$, none of which has an element of order $8$.
+
+**Marking.** Any non-abelian group of order $24$ with exactly one element of order $2$, together with an invariant that separates it from $SL_2(\mathbb{F}_3)$, is accepted; the three groups above are examples, and the list is not claimed to be complete.
 
 **Techniques.** [[tech.distinguish-by-an-invariant]].
 
@@ -762,13 +770,13 @@ The dicyclic group $\mathrm{Dic}_6$ of order $24$ also has a single involution (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $p$ be an odd prime. Prove that $-I$ is the only element of order $2$ in $SL_2(\mathbb{F}_p)$, and deduce that $SL_2(\mathbb{F}_p)$ has no subgroup isomorphic to $C_2 \times C_2$.
 
 <details>
 <summary>Solution</summary>
 
-Let $g \in SL_2(\mathbb{F}_p)$ with $g^2 = I$. Then $(g - I)(g + I) = g^2 - I = 0$. If $g \ne \pm I$, then $g$ is not scalar (the only scalars $xI$ with $x^2 = 1$ are $\pm I$), and by Cayley–Hamilton $g^2 - (\operatorname{tr} g) g + I = 0$; subtracting $g^2 - I = 0$ gives $(\operatorname{tr} g)\, g = 2I$. If $\operatorname{tr} g = 0$ this says $2I = 0$, false since $p$ is odd; otherwise $g = (2/\operatorname{tr} g) I$ is scalar, a contradiction. So $g = \pm I$, and the only element of order $2$ is $-I$ (which has order $2$ because $p \ne 2$).
+Let $g \in SL_2(\mathbb{F}_p)$ with $g^2 = I$. If $g \ne \pm I$, then $g$ is not scalar (the only scalars $xI$ with $x^2 = 1$ are $\pm I$), and by Cayley–Hamilton $g^2 - (\operatorname{tr} g) g + I = 0$; subtracting $g^2 - I = 0$ gives $(\operatorname{tr} g)\, g = 2I$. If $\operatorname{tr} g = 0$ this says $2I = 0$, false since $p$ is odd; otherwise $g = (2/\operatorname{tr} g) I$ is scalar, a contradiction. So $g = \pm I$, and the only element of order $2$ is $-I$ (which has order $2$ because $p \ne 2$).
 
 A subgroup isomorphic to $C_2 \times C_2$ has three elements of order $2$, so it cannot exist. $\blacksquare$
 
@@ -780,14 +788,14 @@ The hypothesis that $p$ is odd is needed: $SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** The lines below, put in the right order, prove that $SL_2(\mathbb{F}_3)$ has no subgroup of order $12$. One line does not belong. Give the order and name the line that does not belong.
 
 - **A.** So $H$ contains all eight elements of order $3$.
 - **B.** Then $H$ contains $-x$ for each element $x$ of order $3$, and these are the eight elements of order $6$.
 - **C.** Suppose $H$ is a subgroup of order $12$; it has index $2$, so it contains the square of every element.
 - **D.** So $H$ has at least $1 + 1 + 8 + 8 = 18$ elements, which is more than $12$.
-- **E.** An element $x$ of order $3$ is a square, since $x = x^4 = (x^2)^2$.
+- **E.** Each element $x$ of order $3$ lies in $H$, since $x = x^4 = (x^2)^2$ is a square.
 - **F.** By Sylow's theorem the number of subgroups of order $3$ is $1$ or $4$.
 - **G.** Besides those eight elements, $H$ contains $-I$, since $-I = a^2$ is a square.
 
@@ -796,7 +804,7 @@ The hypothesis that $p$ is odd is needed: $SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_
 
 **Answer.** C, E, A, G, B, D. Line F does not belong.
 
-C sets up the contradiction and gives the property of $H$ used throughout. E is needed before A, which draws the conclusion of E. G must come before B, which multiplies by $-I$. D adds up the four kinds of element: $I$, $-I$, the eight of order $3$ and the eight of order $6$. Line F is true but is not used, and the proof needs no Sylow theorem. G refers to "those eight elements", so it comes after A; B multiplies by $-I$, so it comes after G.
+This is the only valid order. C introduces $H$ and the property used throughout, so it comes first; E speaks of $H$, so it comes after C; A sums up E, so it comes after E. G refers to "those eight elements", so it comes after A. B multiplies by $-I$, whose membership in $H$ is G, so it comes after G. D adds up the four kinds of element, $I$, $-I$, the eight of order $3$ and the eight of order $6$, so it comes last. Line F is true but is not used, and the proof needs no Sylow theorem.
 
 **Techniques.** None from the registry. The proof uses the statement that a subgroup of index $2$ contains every square, applied to the element counts of the data sheet.
 
@@ -804,14 +812,14 @@ C sets up the contradiction and gives the property of $H$ used throughout. E is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.09 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 9.** The following argument claims that $SL_2(\mathbb{F}_3) \cong A_4 \times C_2$. Exactly one step is wrong. Which, and why?
 
 > Let $G = SL_2(\mathbb{F}_3)$ and $Z = \lbrace \pm I \rbrace$.
 > (1) $Z$ is central in $G$, of order $2$.
 > (2) $G/Z \cong A_4$, by the action on the four lines.
 > (3) Let $H$ be the subgroup generated by the eight elements of order $3$.
-> (4) $A_4$ is generated by its eight elements of order $3$, and the image of each element of order $3$ of $G$ has order $3$, so $H$ maps onto $G/Z$.
+> (4) The image in $G/Z$ of an element $x$ of order $3$ has order $3$, since $x^3 = I$ and $x \notin Z$. Two elements $x \ne y$ of order $3$ have different images: $xZ = yZ$ would give $y = -x$, and $-x$ has order $6$. So the eight elements of order $3$ of $G$ map onto the eight elements of order $3$ of $G/Z \cong A_4$, which generate $A_4$; so $H$ maps onto $G/Z$.
 > (5) $H$ is generated by elements of odd order, so $H$ contains no element of even order; in particular $-I \notin H$, and $H \cap Z = \lbrace I \rbrace$.
 > (6) By (4) and (5), $HZ = G$ and $H \cap Z = \lbrace I \rbrace$; with $Z$ central and $H$ normal (it is generated by a union of classes), $G = H \times Z \cong A_4 \times C_2$.
 
@@ -832,19 +840,21 @@ which has trace $0$ and determinant $1$, so $(uv)^2 = -I$. So $-I \in H$, and in
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.10 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.10 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 10.** Find the number of Sylow $3$-subgroups and of Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$, and describe one of each.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** Four Sylow $3$-subgroups and three Sylow $2$-subgroups. One Sylow $3$-subgroup is $\lbrace I, u, u^{-1} \rbrace$, the matrices $\begin{pmatrix} 1 & \beta \\ 0 & 1 \end{pmatrix}$. One Sylow $2$-subgroup is the set of the $16$ matrices with no zero entry or with exactly two zero entries.
+**Answer.** Four Sylow $3$-subgroups and three Sylow $2$-subgroups. One Sylow $3$-subgroup is $\lbrace I, u, u^{-1} \rbrace$, the matrices $\begin{pmatrix} 1 & \beta \\ 0 & 1 \end{pmatrix}$. One Sylow $2$-subgroup is the set of the $16$ invertible matrices that have either no zero entry ($8$ of them) or exactly two zero entries (the $8$ monomial matrices, diagonal or anti-diagonal).
 
 *Order $3$.* $|GL_2(\mathbb{F}_3)| = 48 = 16 \cdot 3$. A Sylow $3$-subgroup has order $3$ and holds two elements of order $3$; there are eight such elements ([[grp.zoo.gl2-f3-data-sheet]]), so four subgroups. Each fixes exactly one line pointwise: $\langle u \rangle$ fixes $e_1$, and its elements $I + \beta N$ fix no other vector. The four lines give the four subgroups. (Sylow's theorem alone gives $n_3 \in \lbrace 1, 4, 16 \rbrace$.)
 
 *Order $16$.* By [[grp.zoo.gl2-f3-acts-on-four-lines]], $\pi$ maps $GL_2(\mathbb{F}_3)$ onto $S_4$ with kernel $\lbrace \pm I \rbrace$. A Sylow $2$-subgroup $P$ of order $16$ contains $-I$: otherwise $P \lbrace \pm I \rbrace$ would be a $2$-subgroup of order $32$. So $\pi(P)$ has order $8$, a Sylow $2$-subgroup of $S_4$, and $P = \pi^{-1}(\pi(P))$. Conversely the preimage of each Sylow $2$-subgroup of $S_4$ has order $16$. So the Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$ match the three Sylow $2$-subgroups of $S_4$ ([[grp.zoo.s4-sylow-subgroups]]), the stabilisers of the three ways of splitting the four lines into two pairs.
 
-Take the splitting $\lbrace L_1, L_2 \rbrace$, $\lbrace L_3, L_4 \rbrace$. A matrix preserving $\lbrace L_1, L_2 \rbrace$ sends $e_1$ and $e_2$ to multiples of $e_1$ and $e_2$ in some order: it is diagonal or anti-diagonal, with exactly two zero entries (eight matrices), and these also preserve $\lbrace L_3, L_4 \rbrace$ because they send $(1, \pm 1)$ to $(\pm 1, \pm 1)$. A matrix swapping the two pairs sends $e_1$ and $e_2$ into $L_3 \cup L_4$, so it has no zero entry; a matrix $\begin{pmatrix} x & y \\ \gamma & \epsilon \end{pmatrix}$ with all entries $\pm 1$ has determinant $x\epsilon - y\gamma$, which is non-zero exactly when $x\epsilon = -y\gamma$: half of the $16$ sign patterns, eight matrices. Each of them sends $(1, 1)$ to $(x + y, \gamma + \epsilon)$, where exactly one coordinate is $0$ (if $x = y$ then $\gamma = -\epsilon$, and if $x = -y$ then $\gamma = \epsilon$), so it does swap the two pairs. So this Sylow $2$-subgroup consists of the $8 + 8 = 16$ matrices with two zero entries or none.
+Take the splitting $\lbrace L_1, L_2 \rbrace$, $\lbrace L_3, L_4 \rbrace$. A matrix preserving $\lbrace L_1, L_2 \rbrace$ sends $e_1$ and $e_2$ to multiples of $e_1$ and $e_2$ in some order: it is diagonal or anti-diagonal, with exactly two zero entries (eight matrices), and these also preserve $\lbrace L_3, L_4 \rbrace$ because they send $(1, \pm 1)$ to $(\pm 1, \pm 1)$. A matrix swapping the two pairs sends $e_1$ and $e_2$ into $L_3 \cup L_4$, so it has no zero entry; a matrix $\begin{pmatrix} x & y \\ \gamma & \epsilon \end{pmatrix}$ with all entries $\pm 1$ has determinant $x\epsilon - y\gamma$, which is non-zero exactly when $x\epsilon = -y\gamma$: half of the $16$ sign patterns, eight matrices. Each of them sends $(1, 1)$ to $(x + y, \gamma + \epsilon)$, where exactly one coordinate is $0$ (if $x = y$ then $\gamma = -\epsilon$, and if $x = -y$ then $\gamma = \epsilon$), so it does swap the two pairs. So this Sylow $2$-subgroup consists of the $8 + 8 = 16$ invertible matrices with two zero entries or none. (Not every such matrix is invertible: of the $16$ sign patterns with no zero entry only $8$ are, and a matrix with both zeros in one row or one column is singular, which leaves $8$ of the $24$ matrices with two zero entries.)
+
+**Marking.** The two numbers are fixed. Any subgroup of order $3$, and any subgroup of order $16$, is accepted as the example, in any description that determines its elements: a marker checks that the set given is closed under multiplication and has the right order.
 
 **Techniques.** [[tech.lift-from-a-quotient]], [[tech.count-elements-by-order]].
 
@@ -852,7 +862,7 @@ Take the splitting $\lbrace L_1, L_2 \rbrace$, $\lbrace L_3, L_4 \rbrace$. A mat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.11 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.11 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 11.** True or false?
 
 (a) $PSL_2(\mathbb{F}_7)$ has a subgroup of index $2$.
@@ -879,7 +889,7 @@ Take the splitting $\lbrace L_1, L_2 \rbrace$, $\lbrace L_3, L_4 \rbrace$. A mat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $G$ be a simple group of order $168$. Prove that $G$ has exactly eight subgroups of order $7$ and exactly $48$ elements of order $7$, and that the number of its subgroups of order $3$ is $7$ or $28$. Which is it for $PSL_2(\mathbb{F}_7)$?
 
 <details>
@@ -897,17 +907,19 @@ For $PSL_2(\mathbb{F}_7)$ there are $56$ elements of order $3$ ([[grp.zoo.psl2-f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.13 form=compute marking=rule level=2 check=script -->
-**Exercise 13.** Find the elements of order $2$ in $GL_3(\mathbb{F}_2)$: show that they are exactly the matrices $I + N$ with $N$ of rank $1$ and $N^2 = 0$, and count them.
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.13 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 13.** How many elements of order $2$ does $GL_3(\mathbb{F}_2)$ have? Describe each such element $g$ in terms of the matrix $N = g + I$.
 
 <details>
 <summary>Solution</summary>
 
 **Answer.** There are $21$; they are the matrices $I + v f$ with $v$ a non-zero column vector and $f$ a non-zero row vector with $f v = 0$.
 
-Over $\mathbb{F}_2$, $(g + I)^2 = g^2 + 2g + I = g^2 + I$. So $g^2 = I$ exactly when $N = g + I = g - I$ satisfies $N^2 = 0$, and $g \ne I$ exactly when $N \ne 0$. If $N^2 = 0$ then the image of $N$ lies in its kernel, so $\operatorname{rank} N \le \dim \ker N = 3 - \operatorname{rank} N$, and $\operatorname{rank} N \le 1$. A matrix of rank $1$ is $N = v f$ with $v$ a non-zero column (spanning the image) and $f$ a non-zero row; then $N^2 = v (f v) f$, which is $0$ exactly when $f v = 0$. Over $\mathbb{F}_2$ the pair $(v, f)$ is determined by $N$: $v$ is the only non-zero vector in the image, and $f$ is then read off any non-zero column of $N$. Count: $7$ choices of $v$; the rows $f$ with $f v = 0$ form a subspace of dimension $2$, with $3$ non-zero elements. So $7 \cdot 3 = 21$. Every such $I + N$ is invertible, being its own inverse.
+Over $\mathbb{F}_2$, $(g + I)^2 = g^2 + 2g + I = g^2 + I$. So $g^2 = I$ exactly when $N = g + I = g - I$ satisfies $N^2 = 0$, and $g \ne I$ exactly when $N \ne 0$. If $N^2 = 0$ then the image of $N$ lies in its kernel, so $\operatorname{rank} N \le \dim \ker N = 3 - \operatorname{rank} N$, and $\operatorname{rank} N \le 1$. A matrix of rank $1$ is $N = v f$ with $v$ a non-zero column (spanning the image) and $f$ a non-zero row; then $N^2 = v (f v) f$, which is $0$ exactly when $f v = 0$. Over $\mathbb{F}_2$ the pair $(v, f)$ is determined by $N$: the entry of $N = vf$ in row $i$ and column $j$ is $v_i f_j$, so every non-zero column of $N$ equals $v$, the only non-zero vector in the image, and every non-zero row of $N$ equals $f$. Count: $7$ choices of $v$; the rows $f$ with $f v = 0$ form a subspace of dimension $2$, with $3$ non-zero elements. So $7 \cdot 3 = 21$. Every such $I + N$ is invertible, being its own inverse.
 
 This agrees with the $21$ elements of order $2$ of $PSL_2(\mathbb{F}_7)$, as the isomorphism [[grp.zoo.psl2-f7-fano-model]] requires.
+
+**Marking.** The number $21$ is fixed. For the description, any statement equivalent to "$N \ne 0$ and $N^2 = 0$" (for instance "$N$ has rank $1$ and $N^2 = 0$", or "$g = I + vf$ with $v, f \ne 0$ and $fv = 0$") is accepted; the proof that it is right is in the solution and is not marked.
 
 **Techniques.** [[tech.count-by-successive-choices]].
 
@@ -915,7 +927,7 @@ This agrees with the $21$ elements of order $2$ of $PSL_2(\mathbb{F}_7)$, as the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.14 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.14 form=explore marking=judged level=3 check=attacked -->
 **Exercise 14.** For which odd primes $p$ is $u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ conjugate to $u^{-1}$ in $SL_2(\mathbb{F}_p)$? Work out $p = 3, 5, 7, 11, 13$, state a conjecture, and prove it.
 
 <details>
@@ -935,8 +947,8 @@ This agrees with the $21$ elements of order $2$ of $PSL_2(\mathbb{F}_7)$, as the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.15 form=compute marking=rule level=2 check=script -->
-**Exercise 15.** How many subgroups of order $3$ and of order $7$ does $PSL_2(\mathbb{F}_7)$ have? Find the order of the normaliser of each, and describe the normaliser of $\langle t \rangle$.
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.15 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 15.** How many subgroups of order $3$ and of order $7$ does $PSL_2(\mathbb{F}_7)$ have? Find the order of the normaliser of each, and find the elements of the normaliser of $\langle t \rangle$.
 
 <details>
 <summary>Solution</summary>
@@ -947,13 +959,15 @@ By [[grp.zoo.psl2-f7-classes-and-simplicity]] there are $56$ elements of order $
 
 The upper triangular classes $\pm \begin{pmatrix} \lambda & \beta \\ 0 & \lambda^{-1} \end{pmatrix}$ number $6 \cdot 7 / 2 = 21$. Conjugating $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ by such a matrix gives $\begin{pmatrix} 1 & \lambda^2 \\ 0 & 1 \end{pmatrix}$, a power of the first, so these $21$ elements normalise $\langle t \rangle$, and as the normaliser has $21$ elements they are all of it. By the presentation, $t^i m^j$ for $0 \le i < 7$, $0 \le j < 3$ are $21$ distinct elements of this set, so it is $\langle t, m \rangle$.
 
+**Marking.** The four numbers are fixed. For the normaliser of $\langle t \rangle$, any description that determines the same $21$ elements is accepted, such as the set of classes above or $\langle t, m \rangle$.
+
 **Techniques.** [[tech.count-elements-by-order]], [[tech.compare-sizes-to-force-equality]].
 
 **Where else.** The normaliser of order $21$ is the group of maps $z \mapsto \lambda^2 z + \beta\lambda$ of $\mathbb{F}_7$, a copy of $C_7 \rtimes C_3$ ([[grp.zoo.c7-c3]]); the same count of Sylow subgroups from element orders appears in [[grp.zoo.a5-subgroups]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Prove that $PSL_2(\mathbb{F}_7)$ has no subgroup of order $14$, $28$, $56$ or $84$.
 
 <details>
@@ -977,19 +991,21 @@ Order $42$, of index $4$, is excluded in the same way as order $56$, since $G$ w
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.17 form=example-hunt marking=rule level=3 check=script -->
-**Exercise 17.** Find subgroups of $GL_2(\mathbb{F}_3)$ isomorphic to $D_4$ and to $Q_8$, or show there are none. Then show that $GL_2(\mathbb{F}_3)$ has no subgroup isomorphic to $C_2 \times C_2 \times C_2$.
+<!-- unit: kind=exercise id=x.grp.zoo.matrix-groups-over-small-fields.17 form=example-hunt marking=rule level=3 check=attacked,script -->
+**Exercise 17.** Which of $D_4$, $Q_8$ and $C_2 \times C_2 \times C_2$ are isomorphic to subgroups of $GL_2(\mathbb{F}_3)$? For each that is, give such a subgroup.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $D_4$: the eight matrices with exactly two zero entries (the monomial matrices). $Q_8$: $Q = \lbrace \pm I, \pm a, \pm b, \pm c \rbrace$. There is no $C_2 \times C_2 \times C_2$.
+**Answer.** $D_4$ and $Q_8$ are; $C_2 \times C_2 \times C_2$ is not. $D_4$: the eight invertible matrices with exactly two zero entries (the monomial matrices). $Q_8$: $Q = \lbrace \pm I, \pm a, \pm b, \pm c \rbrace$.
 
 *$D_4$.* The monomial matrices are $\operatorname{diag}(\pm 1, \pm 1)$ and $\begin{pmatrix} 0 & \pm 1 \\ \pm 1 & 0 \end{pmatrix}$, eight in all; they form a subgroup (they are the matrices that permute the lines $L_1$ and $L_2$, which is a stabiliser). Its elements of order $2$ are $-I$, $\pm d$, $\pm \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$: five; the other two non-identity elements, $\pm a$, have order $4$. The subgroup has the element $a$ of order $4$ and the element $d \notin \langle a \rangle$ of order $2$, and it is not abelian ($ad = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$ while $da = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$), so it is $D_4$ by [[grp.zoo.d4-recognition]].
 
 *$Q_8$.* $Q$, by [[grp.zoo.sl2-f3-quaternion-subgroup]].
 
 *No $C_2 \times C_2 \times C_2$.* Such a subgroup $E$ has seven elements of order $2$, all commuting. At most one of them is $-I$, so $E$ contains two distinct elements $x, y$ of order $2$, neither equal to $-I$, with $y \ne -x$ (if $-I \in E$, choose $y$ outside $\lbrace I, -I, x, -x \rbrace$; if $-I \notin E$, then $-x \notin E$). Both lie in the class of $d$, and commute. By the proof of [[grp.zoo.gl2-f3-data-sheet]], in a basis of eigenvectors of $x$ the matrices commuting with $x$ are diagonal, and the only diagonal elements of order $2$ other than $-I$ are $x$ and $-x$. So $y \in \lbrace x, -x \rbrace$, a contradiction.
+
+**Marking.** The three verdicts are fixed. Any subgroup isomorphic to $D_4$ is accepted (there are three, the preimages under $\pi$ of the three subgroups of $S_4$ generated by two disjoint transpositions), and for $Q_8$ only $Q$ is possible: of the seven subgroups of order $8$, three are cyclic, three are copies of $D_4$ and one is $Q$. The argument that there is no $C_2 \times C_2 \times C_2$ is in the solution and is not marked.
 
 **Techniques.** [[tech.count-elements-by-order]].
 
@@ -1042,9 +1058,25 @@ Exercise 8 uses none of these; its solution says what it uses instead. Exercise 
 
 ## Check record
 
-**Attack.** None yet. No second agent has read this lesson, and no objections have been raised. Every unit is marked `none` or `script`; none is marked `attacked`.
+### Round 1 (5 December 2026)
+
+**Attack.** One attacker, given only the lesson file, read every unit, so every unit is now marked `attacked`. By script the attacker recomputed $|GL_2(\mathbb{F}_3)| = 48$ and $|SL_2(\mathbb{F}_3)| = 24$ with the element orders and class sizes of both; the names, the class of $u$ and its conjugators, the action of $r$ on $a, b, c$, and the images under $\pi$; all subgroups by closure ($15$ in $SL_2(\mathbb{F}_3)$, with normal subgroups of orders $1, 2, 8, 24$; $55$ in $GL_2(\mathbb{F}_3)$, $30$ of them containing $-I$, with normal subgroups of orders $1, 2, 8, 24, 48$); the subgroup of order $16$ of Exercise 10 and the monomial subgroup; the absence of $C_2 \times C_2 \times C_2$; the normalisers in the first false statement; the classes of $PSL_2(\mathbb{F}_3)$; Exercise 1; $PSL_2(\mathbb{F}_7)$ (element orders, the six classes with sizes and orders, the conjugacy of $t$, $t^2$, $t^4$, and that no union of classes containing $e$ has a size that is a proper non-trivial divisor of $168$); the presentation (the relations, the $168$ normal-form words distinct, and a coset enumeration giving $168$); $GL_3(\mathbb{F}_2)$ (order, element orders, $21$ involutions, the relations for $T$, $M$, $W$ and the uniqueness of $W$); the normalisers in $PSL_2(\mathbb{F}_7)$; and the trace-count lemma for $p = 2, 5, 7, 11, 13$. By hand the attacker checked both lemma proofs, every centraliser count in $SL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_7)$, the orders from Cayley–Hamilton, the pairing of classes in the quotient, the simplicity proof, every rewriting identity of the presentation proof, $T$, $M$, $W$ and their reading in $\mathbb{F}_8$, Proof B on the quaternion subgroup, both proofs on subgroups of order $12$, the count of the subgroups of $GL_2(\mathbb{F}_3)$ through $K \le S_4$, the Sylow description in Exercise 10, the centres and element orders of $SL_2(\mathbb{F}_3) \times C_2$, $S_4 \times C_2$, $Q_8 \times C_3$ and $\mathrm{Dic}_6$, and Exercises 2, 3, 4, 5, 7, 11, 12, 14, 15, 16 and 17. No false theorem and no wrong headline number was found. Thirteen objections were raised (by the attacker's grading: 1 error, 2 gaps, 4 unclear, 6 nits); all are fixed or answered, and none is open.
+
+1. **grp.zoo.gl2-f3-acts-on-four-lines.proof-kernel-is-the-scalars**, `gap`. The proof said $\pi(Q)$ is normal in $S_4$ "because $Q$ is normal and $\pi$ is onto", but $Q$ had been shown normal only in $SL_2(\mathbb{F}_3)$, not in $GL_2(\mathbb{F}_3)$; the data sheet of $GL_2(\mathbb{F}_3)$ relies on $\pi(Q) = V$. *Fixed:* the proof now shows that $Q$ is normal in $GL_2(\mathbb{F}_3)$, as the set of elements of $SL_2(\mathbb{F}_3)$ of order dividing $4$, a set that conjugation by any invertible matrix preserves (it keeps the determinant and the order), and then that the image of a normal subgroup under a surjective homomorphism is normal. The script asserts that $Q$ is normal in $GL_2(\mathbb{F}_3)$.
+2. **x.grp.zoo.matrix-groups-over-small-fields.13**, `error` (minor). The solution said $f$ is read off any non-zero column of $N = vf$; in fact column $j$ is $f_j v$, so every non-zero column is $v$, and $f$ is any non-zero row. *Fixed:* the solution now gives the entry $v_i f_j$ and says that the non-zero columns equal $v$ and the non-zero rows equal $f$. The script asserts this for all $21$ involutions.
+3. **grp.zoo.eg-sl2-f3-as-q8-by-c3**, `gap`. "The action is not trivial, so this is not $Q_8 \times C_3$" is not a valid inference: a semidirect product with a non-trivial action can be isomorphic to the direct product (for instance when the action is by inner automorphisms). *Fixed:* the example now separates the two groups by their centres, of orders $6$ and $2$, and says in a parenthesis why the non-trivial action alone does not settle it. The script asserts both centres.
+4. **x.grp.zoo.matrix-groups-over-small-fields.09**, `unclear`. Step (4) was declared correct, but "the image of each element of order $3$ has order $3$" does not show that the image of $H$ is all of $A_4$; that the eight elements of order $3$ have eight distinct images was missing, so a reader could fairly name (4) as the wrong step. *Fixed:* step (4) now says why each image has order $3$ and why two different elements of order $3$ have different images ($y = -x$ would have order $6$), so that they map onto the eight elements of order $3$ of $A_4$, which generate it. Step (5) is now the only wrong step. The script asserts the eight distinct images, that they are the eight $3$-cycles, and that these generate $A_4$.
+5. **x.grp.zoo.matrix-groups-over-small-fields.08**, `unclear` (marking by rule). Line E did not depend on C, so E, C, A, G, B, D was also a valid order, while the key gave only C, E, A, G, B, D; and the solution said twice that G comes before B. *Fixed:* line E now concludes that each element of order $3$ lies in $H$, so it needs C, and the order is unique. The solution gives the reason for each place in the order once. The script enumerates all orders of the six lines against what each line needs and gives: with the old E, exactly the two orders the attacker named; with the new E, only C, E, A, G, B, D.
+6. **x.grp.zoo.matrix-groups-over-small-fields.06**, `nit` (marking by rule). $C_3 \rtimes C_8$, with $C_8$ acting on $C_3$ by inversion, is another valid answer: non-abelian, one involution, twelve elements of order $8$. *Fixed:* the solution names it as a third answer with a proof of its properties, and a **Marking.** line says that any group with the stated properties is accepted, with an invariant that separates it from $SL_2(\mathbb{F}_3)$, and that the list of answers is not claimed to be complete. The attacker's statement that these four groups are all the non-abelian groups of order $24$ with one involution is not repeated, because nothing here checks it. The script builds $C_3 \rtimes C_8$ and asserts its properties and the invariants that separate the four groups.
+7. **grp.zoo.sl2-f3-quaternion-subgroup**, `unclear`. "An isomorphism sending $A \mapsto a$ and $B \mapsto b$" used $A$ and $B$ without introducing them, while the lesson uses $A$ for $\pm A$ in $PSL_2(\mathbb{F}_7)$ and $A_1, \dots, A_4$ in Exercise 1. *Fixed:* the statement now says that $A$, $B$, $C$ are the complex matrices that define $Q_8$ in [[grp.zoo.q8]]. Proof A ([[grp.zoo.sl2-f3-quaternion-subgroup.proof-elements-of-order-four-close-up]]) says the same and checks the relations of [[grp.zoo.q8-generators]] without naming that presentation's generators, whose letters would clash with the matrices $a$, $b$ here. [[grp.zoo.q8]] is added to the proof's uses and to `assumes`.
+8. **x.grp.zoo.matrix-groups-over-small-fields.10**, `unclear`. "The $16$ matrices with no zero entry or with exactly two zero entries" read as if all such matrices were meant; only $8$ of the $16$ with no zero entry are invertible, and a matrix with both zeros in a row or a column is singular. *Fixed:* the answer and the last sentence of the solution now say "the $16$ invertible matrices with either no zero entry ($8$) or exactly two zero entries (the $8$ monomial matrices)", and the solution says which ones are left out. The script asserts $8$ of $16$ and $8$ of $24$.
+9. **grp.zoo.false-gl-is-sl-times-scalars**, `nit`. The unit was marked `script`, but the Check record listed its claim "holds exactly when $\gcd(n, q - 1) = 1$" among general claims tested only at instances and said those units were marked `none`. *Fixed:* the record now says what `script` covers here, as in [[lesson.grp.zoo.klein-four-and-elementary-abelian]]: concrete claims only. The false statement keeps `script` for its witness $GL_2(\mathbb{F}_3)$, whose claims are all asserted, and the record lists its general sentence among the claims tested only at instances.
+10. **grp.zoo.false-elements-of-simple-groups-are-conjugate-to-their-inverses**, `nit`. "There only $e$ and the element of order $2$ are conjugate to their inverses" is wrong for $C_p$ with $p$ odd, which has no element of order $2$. *Fixed:* the sentence now says that in an abelian group $x$ is conjugate to $x^{-1}$ only when $x^2 = e$, which in $C_p$ with $p$ odd leaves only $e$.
+11. **x.grp.zoo.matrix-groups-over-small-fields.07**, `nit`. The opening line $(g - I)(g + I) = g^2 - I = 0$ was never used. *Fixed:* deleted; the proof uses $g^2 - I = 0$ directly.
+12. **Citations not in `assumes`**, `nit`. [[grp.zoo.q8]] (in the statement of [[grp.zoo.sl2-f3-quaternion-subgroup]]) and [[grp.zoo.s4-sylow-subgroups]] (in the solution of Exercise 10) were cited but not in `assumes`, and Exercise 12 uses [[grp.sylow.normal-iff-unique]] while its reason mentioned only Proof B. *Fixed:* both ids are added to `assumes` with reasons, and the reason for [[grp.sylow.normal-iff-unique]] now names Exercise 12 as well.
+13. **x.grp.zoo.matrix-groups-over-small-fields.13**, **x.grp.zoo.matrix-groups-over-small-fields.17**, **x.grp.zoo.matrix-groups-over-small-fields.10**, **x.grp.zoo.matrix-groups-over-small-fields.15**, `nit` (form and marking). Exercises 13 and 17 are marked by rule but asked the reader to "show" something, a proof that a rule cannot mark; Exercises 10 and 15 asked to "describe" a subgroup without saying what descriptions count. *Fixed:* Exercise 13 now asks for the number of involutions and a description in terms of $N = g + I$; Exercise 17 asks which of the three groups occur as subgroups and for an example of each that does; Exercise 15 asks for the elements of the normaliser. Each of the four solutions now ends with a **Marking.** line: the numbers and verdicts are fixed; any correct example, or any description that determines the same elements, is accepted; proofs are in the solution and are not marked. For Exercise 17 the line says there are three subgroups isomorphic to $D_4$ and one to $Q_8$, which the script asserts.
 
 **Script.** `checks/matrix_small_fields.py` builds $GL_2(\mathbb{F}_3)$, $SL_2(\mathbb{F}_3)$, $SL_2(\mathbb{F}_7)$ with $PSL_2(\mathbb{F}_7)$ as pairs $\pm A$, and $GL_3(\mathbb{F}_2)$ as integer matrices with arithmetic modulo $p$, and $S_4$ as permutations composed right to left. It prints one line per unit checked.
 
-- Units marked `script` have every concrete claim asserted: the pair (the four lines, the kernels $\pm I$ and $I$, the image of $u$, the count $168$, the image of order $168$ in $S_7$, the triples $\lbrace v, w, v + w \rbrace$ preserved); the three definitions (orders, the names, $c = ab$, $\pi$ a homomorphism); both data sheets in full (traces, element orders, the seven and the eight classes with their sizes and representatives, the class of $u$ as listed, characteristic polynomials, determinants and images under $\pi$, centres, derived subgroups, all $15$ and all $55$ subgroups by brute-force closure with their counts by order and the split $30 + 25$ by $-I$, the normal subgroups, the central quotient $A_4$); the theorems on the quaternion subgroup, on $S_4$, on subgroups of order $12$, on four lines and on direct products (including the element orders and centres of $SL_2(\mathbb{F}_3) \times C_2$ and $S_4 \times C_2$); the six classes of $PSL_2(\mathbb{F}_7)$ with representatives, sizes and orders, the classes of the powers of $t$, the eleven classes of $SL_2(\mathbb{F}_7)$, the trace counts and centraliser counts used in the proof, and every union of classes; the presentation (the six relations for $t, m, w$, the formula for the lower elementary matrices, the $168$ normal-form words giving $168$ distinct elements, and each rewriting identity used in the proof, checked in $PSL_2(\mathbb{F}_7)$; and, independently of the hand argument, a coset enumeration by sympy from the six relations alone, which gives $|P| = 168$); the theorem on $GL_3(\mathbb{F}_2)$ (the six relations for $T, M, W$, the column descriptions, the uniqueness of $W$ given $T$ and $M$, and that $t \mapsto T$, $m \mapsto M$, $w \mapsto W$ extends to a bijective homomorphism, built on the normal forms and checked on all $168^2$ products; the element orders of $GL_3(\mathbb{F}_2)$); the proofs whose claims are computations (the proof by traces for $SL_2(\mathbb{F}_3)$, Proof A on the quaternion subgroup, the proof comparing with $S_4$, Proof A on subgroups of order $12$, the proofs of the data sheet of $GL_2(\mathbb{F}_3)$ and on four lines and on direct products, the class-size proof for $PSL_2(\mathbb{F}_7)$, the proofs of the presentation and of the isomorphism); the example $Q \rtimes \langle r \rangle$; the five false statements with their witnesses (including the normalisers and the kernel of the action on subgroups of order $3$, the non-conjugacy of $t$ and $t^{-1}$, the conjugacy of a $5$-cycle and its inverse in $A_5$, and the class sizes of $PSL_2(\mathbb{F}_3)$); and the answers of Exercises 1, 2, 3, 5, 6, 9, 10, 11, 13, 15 and 17 (for Exercise 6 the groups $Q_8 \times C_3$ and $\mathrm{Dic}_6$ are built from their multiplication rules; for Exercise 11 the embedding in $A_7$ is checked on the image of $GL_3(\mathbb{F}_2)$).
-- General claims are tested only at named instances, which does not earn the mark `script`: the lemma [[grp.zoo.two-by-two-normal-form]] is checked for every $2 \times 2$ matrix over $\mathbb{F}_3$ and $\mathbb{F}_5$ (parts 1 and 2, and that the non-scalar classes of $GL_2$ are the characteristic polynomials) and its determinant formula for a third of the matrices over $\mathbb{F}_7$; the lemma [[grp.zoo.sl2-trace-count]] is checked for $p = 3, 5, 7, 11$; the statement in [[grp.zoo.false-gl-is-sl-times-scalars]] that the decomposition holds exactly when $\gcd(n, q - 1) = 1$ is checked for $n = 2$ and $p = 2, 3, 5, 7$ and for $n = 3$ and $p = 2, 3$; Exercise 7 for $p = 3, 5, 7, 11$; Exercise 14 for $p = 3, 5, 7, 11, 13$. Exercise 12 is checked only on $PSL_2(\mathbb{F}_7)$, and Exercise 16 only by finding all subgroup orders of $PSL_2(\mathbb{F}_7)$. These units, Exercises 4 and 8 (proof-reading exercises with no claim beyond those asserted elsewhere), Proof B on the quaternion subgroup, Proof B on subgroups of order $12$ and the proofs of the two lemmas (reasoning a script cannot assert) are marked `none`.
+- Units marked `script` have every concrete claim asserted: the pair (the four lines, the kernels $\pm I$ and $I$, the image of $u$, the count $168$, the image of order $168$ in $S_7$, the triples $\lbrace v, w, v + w \rbrace$ preserved); the three definitions (orders, the names, $c = ab$, $\pi$ a homomorphism); both data sheets in full (traces, element orders, the seven and the eight classes with their sizes and representatives, the class of $u$ as listed, characteristic polynomials, determinants and images under $\pi$, centres, derived subgroups, all $15$ and all $55$ subgroups by brute-force closure with their counts by order and the split $30 + 25$ by $-I$, the normal subgroups, the central quotient $A_4$); the theorems on the quaternion subgroup, on $S_4$, on subgroups of order $12$, on four lines (including, since round 1, that $Q$ is normal in $GL_2(\mathbb{F}_3)$) and on direct products (including the element orders and centres of $SL_2(\mathbb{F}_3) \times C_2$ and $S_4 \times C_2$); the six classes of $PSL_2(\mathbb{F}_7)$ with representatives, sizes and orders, the classes of the powers of $t$, the eleven classes of $SL_2(\mathbb{F}_7)$, the trace counts and centraliser counts used in the proof, and every union of classes; the presentation (the six relations for $t, m, w$, the formula for the lower elementary matrices, the $168$ normal-form words giving $168$ distinct elements, and each rewriting identity used in the proof, checked in $PSL_2(\mathbb{F}_7)$; and, independently of the hand argument, a coset enumeration by sympy from the six relations alone, which gives $|P| = 168$); the theorem on $GL_3(\mathbb{F}_2)$ (the six relations for $T, M, W$, the column descriptions, the uniqueness of $W$ given $T$ and $M$, and that $t \mapsto T$, $m \mapsto M$, $w \mapsto W$ extends to a bijective homomorphism, built on the normal forms and checked on all $168^2$ products; the element orders of $GL_3(\mathbb{F}_2)$); the proofs whose claims are computations (the proof by traces for $SL_2(\mathbb{F}_3)$, Proof A on the quaternion subgroup, the proof comparing with $S_4$, Proof A on subgroups of order $12$, the proofs of the data sheet of $GL_2(\mathbb{F}_3)$ and on four lines and on direct products, the class-size proof for $PSL_2(\mathbb{F}_7)$, the proofs of the presentation and of the isomorphism); the example $Q \rtimes \langle r \rangle$ (with the centres of $Q_8 \times C_3$ and $SL_2(\mathbb{F}_3)$); the five false statements with their witnesses (including the normalisers and the kernel of the action on subgroups of order $3$, the non-conjugacy of $t$ and $t^{-1}$, the conjugacy of a $5$-cycle and its inverse in $A_5$, and the class sizes of $PSL_2(\mathbb{F}_3)$); and the answers of Exercises 1, 2, 3, 5, 6, 9, 10, 11, 13, 15 and 17 (for Exercise 6 the groups $Q_8 \times C_3$, $\mathrm{Dic}_6$ and $C_3 \rtimes C_8$ are built from their multiplication rules, with associativity, one involution, the twelve elements of order $8$ of $C_3 \rtimes C_8$ and the centres and element orders that separate the four groups; for Exercise 9 that the eight elements of order $3$ have eight distinct images, the eight $3$-cycles, which generate $A_4$; for Exercise 10 the $8 + 8$ matrices of the Sylow $2$-subgroup, and that $8$ of the $16$ matrices with no zero entry and $8$ of the $24$ with two zero entries are invertible; for Exercise 11 the embedding in $A_7$ is checked on the image of $GL_3(\mathbb{F}_2)$; for Exercise 13 that every non-zero row of $N$ is $f$ and every non-zero column is $v$, for all $21$ involutions; for Exercise 17 the seven subgroups of order $8$: three cyclic, three copies of $D_4$ over the subgroups $\langle (i\,j), (k\,l) \rangle$ of $S_4$, and $Q$).
+- What `script` covers here: concrete claims only. A claim about every prime or every field, and every proof, is never covered by the mark; the script only tests it at named instances. Those instances are: the lemma [[grp.zoo.two-by-two-normal-form]] for every $2 \times 2$ matrix over $\mathbb{F}_3$ and $\mathbb{F}_5$ (parts 1 and 2, and that the non-scalar classes of $GL_2$ are the characteristic polynomials) and its determinant formula for a third of the matrices over $\mathbb{F}_7$; the lemma [[grp.zoo.sl2-trace-count]] for $p = 3, 5, 7, 11$; Exercise 7 for $p = 3, 5, 7, 11$ and the failure at $p = 2$; Exercise 14 for $p = 3, 5, 7, 11, 13$; Exercise 12 only on $PSL_2(\mathbb{F}_7)$; Exercise 16 only by finding all subgroup orders of $PSL_2(\mathbb{F}_7)$; and the sentence of [[grp.zoo.false-gl-is-sl-times-scalars]] that the decomposition holds over $\mathbb{F}_q$ exactly when $\gcd(n, q - 1) = 1$, for $n = 2$ and $p = 2, 3, 5, 7$ and for $n = 3$ and $p = 2, 3$. That false statement keeps the mark `script` for its witness $GL_2(\mathbb{F}_3)$, every claim about which is asserted; its general sentence is tested only at those instances. For Exercise 8 the script runs through all $720$ orders of the six lines that belong and keeps those in which every line comes after the lines it needs; which line needs which is our own reading of the lines, so the script checks the counting and not the reading, and the exercise is not marked `script`. The units marked `attacked` alone are the two lemmas and their proofs, Proof B on the quaternion subgroup and Proof B on subgroups of order $12$ (reasoning a script cannot assert), and Exercises 4, 7, 8, 12, 14 and 16 (proof-reading or proof exercises, or exercises whose general content is tested only at instances).

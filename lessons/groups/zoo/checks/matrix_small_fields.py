@@ -434,6 +434,9 @@ assert {A for A in GL23 if pi(A) == (0, 1, 2, 3)} == {I2, mI}
 V = {s for s in S4 if cycle_type(s) in ((1, 1, 1, 1), (2, 2))}
 assert {pi(A) for A in Qset} == V and S4g.is_normal(frozenset(S4g.ix[s] for s in V))
 assert {pi(A) for A in SL23} == A4
+# Q is normal in GL_2(F_3): the elements of SL_2(F_3) of order dividing 4, a set conjugation preserves
+assert Qset == {A for A in SL23 if mpow(A, 4, 3) == I2} and G.is_normal(Qi)
+assert all(det(mm(mm(g_, A, 3), inv3(g_), 3), 3) == det(A, 3) for g_ in GL23 for A in Qset)
 done("grp.zoo.gl2-f3-acts-on-four-lines")
 done("grp.zoo.gl2-f3-acts-on-four-lines.proof-kernel-is-the-scalars")
 
@@ -679,7 +682,7 @@ assert mm(mm(r, a, 3), inv3(r), 3) == b and mm(mm(r, b, 3), inv3(r), 3) == c and
 assert S.closure([sx(a), sx(b), sx(r)]) == frozenset(range(24))
 assert S.closure([sx(r)]) & Qcl == frozenset({sx(I2)})
 Q8xC3 = Grp([(x, z) for x in q8_words for z in range(3)], lambda x, y: (q8_mul(x[0], y[0]), (x[1] + y[1]) % 3), ((0, 0), 0))
-assert len(Q8xC3.centre()) == 6
+assert len(Q8xC3.centre()) == 6 and len(S.centre()) == 2
 done("grp.zoo.eg-sl2-f3-as-q8-by-c3")
 
 # false: order 24 with four subgroups of order 3
@@ -781,6 +784,20 @@ Dic6 = Grp([(i, j) for i in range(12) for j in range(2)], dic_mul, (0, 0))
 assert all(Dic6.t[Dic6.t[x][y]][z] == Dic6.t[x][Dic6.t[y][z]] for x in range(24) for y in range(24) for z in range(0, 24, 5))
 assert Dic6.order_counts()[2] == 1 and 12 in Dic6.order_counts() and 12 not in S.order_counts()
 assert len(Dic6.centre()) == 2
+
+
+def c3c8_mul(x, y):        # elements x^i y^j, with y x y^-1 = x^-1: y^j x^k = x^((-1)^j k) y^j
+    (i, j), (k, l) = x, y
+    return ((i + (k if j % 2 == 0 else -k)) % 3, (j + l) % 8)
+
+
+C3C8 = Grp([(i, j) for i in range(3) for j in range(8)], c3c8_mul, (0, 0))
+assert all(C3C8.t[C3C8.t[x][y]][z] == C3C8.t[x][C3C8.t[y][z]] for x in range(24) for y in range(24) for z in range(24))
+assert any(C3C8.t[x][y] != C3C8.t[y][x] for x in range(24) for y in range(24))
+assert C3C8.order_counts()[2] == 1 and C3C8.order_counts()[8] == 12 and len(C3C8.centre()) == 4
+# the invariants that tell the four groups apart: centre orders 2, 6, 2, 4; elements of order 8 or 12
+assert 8 not in S.order_counts() and 12 not in S.order_counts()
+assert 8 not in Dic6.order_counts() and 8 not in Q8xC3.order_counts()
 done("x.grp.zoo.matrix-groups-over-small-fields.06")
 
 for p in (3, 5, 7, 11):
@@ -788,9 +805,38 @@ for p in (3, 5, 7, 11):
 assert len([A for A in SL22 if mm(A, A, 2) == ident(2) and A != ident(2)]) == 3
 print("ok x.grp.zoo.matrix-groups-over-small-fields.07 (instances p = 3, 5, 7, 11 and p = 2 only)")
 
+# Exercise 8: each line needs some facts and gives others; an order is valid when every line's needs
+# were given by earlier lines. The encoding of the lines is ours, so this checks the combinatorics only.
+ex8_old_E = {"C": (set(), {"H"}), "E": (set(), {"sq3"}), "A": ({"H", "sq3"}, {"all3"}),
+             "G": ({"H", "all3"}, {"mI"}), "B": ({"mI", "all3"}, {"all6"}), "D": ({"all3", "mI", "all6"}, set())}
+ex8_new_E = dict(ex8_old_E, E=({"H"}, {"each3"}), A=({"each3"}, {"all3"}))
+
+
+def valid_orders(lines):
+    out = []
+    for order in permutations(sorted(lines)):
+        known = set()
+        for ln in order:
+            needs, gives = lines[ln]
+            if not needs <= known:
+                break
+            known |= gives
+        else:
+            out.append("".join(order))
+    return out
+
+
+assert sorted(valid_orders(ex8_old_E)) == ["CEAGBD", "ECAGBD"]
+assert valid_orders(ex8_new_E) == ["CEAGBD"]
+print("ok x.grp.zoo.matrix-groups-over-small-fields.08 (the order of the lines, as we encode what each line needs)")
+
 vv = M2(1, 0, 1, 1, 3)
 assert mm(u, vv, 3) == M2(-1, 1, 1, 1, 3) and tr(mm(u, vv, 3), 3) == 0 and mpow(mm(u, vv, 3), 2, 3) == mI
 assert S.closure([sx(A) for A in SL23 if morder(A, 3) == 3]) == frozenset(range(24))
+ord3 = [A for A in SL23 if morder(A, 3) == 3]
+assert len({pi(A) for A in ord3}) == 8 and {pi(A) for A in ord3} == {s for s in S4 if cycle_type(s) == (3, 1)}
+assert all(morder(neg(A, 3), 3) == 6 for A in ord3)
+assert A4g.closure([A4g.ix[s] for s in A4 if cycle_type(s) == (3, 1)]) == frozenset(range(12))
 A4xC2 = Grp([(s, z) for s in sorted(A4) for z in C2], lambda x, y: (mulp(x[0], y[0]), (x[1] + y[1]) % 2), ((0, 1, 2, 3), 0))
 assert A4xC2.order_counts()[2] == 7 == 4 * 2 - 1
 done("x.grp.zoo.matrix-groups-over-small-fields.09")
@@ -806,6 +852,10 @@ mon = {A for A in GL23 if sum(x == 0 for row in A for x in row) == 2}
 nozero = {A for A in GL23 if sum(x == 0 for row in A for x in row) == 0}
 assert len(mon) == 8 and len(nozero) == 8 and frozenset(G.ix[A] for A in mon | nozero) in syl2
 assert len([A for A in GL23 if sum(x == 0 for row in A for x in row) == 1]) == 32
+nz = lambda A: sum(x == 0 for row in A for x in row)
+assert len([A for A in all_mats(2, 3) if nz(A) == 0]) == 16 and len([A for A in all_mats(2, 3) if nz(A) == 2]) == 24
+assert nozero == {A for A in all_mats(2, 3) if nz(A) == 0 and (A[0][0] * A[1][1] + A[0][1] * A[1][0]) % 3 == 0}
+assert mon == {A for A in all_mats(2, 3) if nz(A) == 2 and det(A, 3) != 0}
 assert {frozenset(S4g.ix[pi(G.el[i])] for i in H) for H in syl2} == {K for K in s4subs if len(K) == 8}
 assert all(iM in H for H in syl2)
 done("x.grp.zoo.matrix-groups-over-small-fields.10")
@@ -828,6 +878,13 @@ for v in V7:
         if sum(x * y for x, y in zip(fv, v)) % 2 == 0:
             rank1.add(madd(I3, tuple(tuple(v[i] * fv[j] for j in range(3)) for i in range(3)), 2))
 assert rank1 == set(invs) and len([fv for fv in V7 if sum(fv[i] * (1, 0, 0)[i] for i in range(3)) % 2 == 0]) == 3
+for g_ in invs:
+    N = madd(g_, I3, 2)
+    rows = {row for row in N if any(row)}
+    cols = {col(N, j) for j in range(3) if any(col(N, j))}
+    assert len(rows) == 1 and len(cols) == 1
+    (fv,), (v,) = rows, cols
+    assert N == tuple(tuple(v[i] * fv[j] for j in range(3)) for i in range(3))
 done("x.grp.zoo.matrix-groups-over-small-fields.13")
 
 n3 = [H for H in subsP if len(H) == 3]
@@ -852,6 +909,16 @@ assert mm(a, d, 3) == M2(0, -1, -1, 0, 3) and mm(d, a, 3) == M2(0, 1, 1, 0, 3)
 assert G.t[G.ix[a]][G.ix[d]] != G.t[G.ix[d]][G.ix[a]] and G.ix[d] not in G.closure([G.ix[a]])
 assert not [H for H in subsG if len(H) == 8 and Counter(G.order(i) for i in H)[2] == 7]
 assert frozenset(G.ix[A] for A in Qset) in subsG
+nonab8 = [H for H in subsG if len(H) == 8 and any(G.t[x][y] != G.t[y][x] for x in H for y in H)]
+d4s = [H for H in nonab8 if Counter(G.order(i) for i in H)[2] == 5]
+q8s = [H for H in nonab8 if Counter(G.order(i) for i in H)[2] == 1]
+assert len(d4s) == 3 and q8s == [Qi] and len(nonab8) == 4 and monH in d4s
+assert len([H for H in subsG if len(H) == 8]) == 7 and len([H for H in subsG if len(H) == 8 and 8 in Counter(G.order(i) for i in H)]) == 3
+two_disjoint = {frozenset(S4g.closure([S4g.ix[perm_from_cycles([[i, j]], 4)], S4g.ix[perm_from_cycles([[k, l]], 4)]]))
+                for (i, j, k, l) in ((0, 1, 2, 3), (0, 2, 1, 3), (0, 3, 1, 2))}
+assert {frozenset(S4g.ix[pi(G.el[i])] for i in H) for H in d4s} == two_disjoint and len(two_disjoint) == 3
+assert all(H == frozenset(i for i in range(48) if S4g.ix[pi(G.el[i])] in K) for H in d4s
+           for K in [frozenset(S4g.ix[pi(G.el[i])] for i in H)])
 done("x.grp.zoo.matrix-groups-over-small-fields.17")
 
 # Exercise 14: u conjugate to u^{-1} in SL_2(F_p) exactly when p = 1 mod 4 (instances)

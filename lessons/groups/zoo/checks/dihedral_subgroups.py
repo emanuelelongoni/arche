@@ -221,6 +221,25 @@ for j in range(6):
     assert G6.conj(G6.rot(j), G6.refl(1)) == G6.refl(1 - 2 * j)
     assert G6.conj(G6.refl(j), G6.refl(1)) == G6.refl(2 * j - 1)
     assert G6.conj(G6.rot(j), G6.refl(1))[1] % 2 == 1 and G6.conj(G6.refl(j), G6.refl(1))[1] % 2 == 1
+# round 2: conjugation by s r^j is conjugation by r^j followed by conjugation by s (D_5 and D_6), so
+# the conjugates by rotations and by s are all the conjugates; rotations fix rotations; in D_5 the
+# conjugates of s by rotations are all five reflections; in D_6, r^j sends s r^m to s r^(m-2j) and s
+# sends it to s r^(-m), both keeping the parity of m, and the first reaches every exponent of that parity
+for G in (G5, G6):
+    n = G.n
+    for j in range(n):
+        for x in G.els:
+            assert G.conj(G.refl(j), x) == G.conj(G.s, G.conj(G.rot(j), x))
+            if x[0] == 0:
+                assert G.conj(G.rot(j), x) == x
+    for x in G.els:
+        by_r_and_s = {G.conj(G.rot(j), x) for j in range(n)} | {G.conj(G.s, G.conj(G.rot(j), x)) for j in range(n)}
+        assert by_r_and_s == {G.conj(g, x) for g in G.els}
+assert {G5.conj(G5.rot(j), G5.s) for j in range(5)} == {G5.refl(k) for k in range(5)}
+for m in range(6):
+    assert {G6.conj(G6.rot(j), G6.refl(m)) for j in range(6)} == {G6.refl(m - 2 * j) for j in range(6)} \
+        == {G6.refl(k) for k in range(6) if k % 2 == m % 2}
+    assert G6.conj(G6.s, G6.refl(m)) == G6.refl(-m) and (-m) % 2 == m % 2
 done("grp.zoo.pair-d5-and-d6")
 
 # --- grp.zoo.dn-centre ---------------------------------------------------------------------
@@ -378,7 +397,7 @@ def endo_from_images(G, x, y):
     return f, hom and len(set(f.values())) == len(G.els)
 
 
-for n in range(1, 13):
+for n in range(1, 21):
     G = GROUPS[n]
     autos = []
     for x in G.els:
@@ -442,7 +461,7 @@ for n in range(3, 21):
     else:
         assert len(images) == n * phi(n) // 2
         assert induced[(1, n // 2)] == induced[(1, 0)] == (1, 0)
-done("grp.zoo.dn-automorphisms (count n = 1..12, composition law and affine-conjugation remark n = 3..20)")
+done("grp.zoo.dn-automorphisms (all automorphisms by brute force n = 1..20, composition law and affine-conjugation remark n = 3..20)")
 
 # --- grp.zoo.false-all-reflections-are-conjugate --------------------------------------------
 G4 = GROUPS[4]

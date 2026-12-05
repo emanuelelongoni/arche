@@ -438,25 +438,55 @@ print("ok Near techniques (comparisons): pigeonhole bound, squeeze instances")
 # 01: (c) 2Z is a proper subgroup of Z in bijection with Z (checked on a range).
 assert all(2 * x != 1 for x in range(-1000, 1000))
 assert len({2 * x for x in range(-1000, 1000)}) == 2000
-# (a) and (b), instances in S_4: subgroups H <= K of equal order, or equal index, coincide
 subs = set()
 for k in range(1, 3):
     for gens in combinations(sorted(S4[0]), k):
         subs.add(frozenset(closure(gens, pmul, e4)))
 assert len(subs) == 30
+# (a), instances in S_4: if g H g^-1 is contained in H then it equals H
+for H in subs:
+    for g in S4[0]:
+        conjH = frozenset(pmul(pmul(g, h), pinv(g)) for h in H)
+        assert len(conjH) == len(H)
+        if conjH <= H:
+            assert conjH == H
+# (a) needs H finite: maps x -> u x + c of Q as pairs (u, c); t: x -> x + 1, g: x -> 2x.
+tQ, gQ, gQinv = (Fraction(1), Fraction(1)), (Fraction(2), Fraction(0)), (Fraction(1, 2), Fraction(0))
+assert amul(gQ, gQinv) == (1, 0) == amul(gQinv, gQ)
+assert amul(amul(gQ, tQ), gQinv) == (1, 2)  # g t g^-1 is x -> x + 2
+# t^k is x -> x + k, so g <t> g^-1 = <t^2> = translations by even integers, which miss t
+assert all(amul(amul(gQ, (Fraction(1), Fraction(k))), gQinv) == (1, 2 * k) for k in range(-50, 51))
+assert all(2 * k != 1 for k in range(-1000, 1001))
+# (b), instances in S_4: subgroups H <= K of equal index coincide
 for H in subs:
     for K in subs:
-        if H <= K and len(H) == len(K):
+        if H <= K and 24 // len(H) == 24 // len(K):
             assert H == K
-done("x.tech.compare-sizes-to-force-equality.01", "(instances: the 30 subgroups of S_4; 2Z in Z on a range)")
+done("x.tech.compare-sizes-to-force-equality.01",
+     "(instances: the 30 subgroups of S_4 under all conjugations; affine maps of Q; 2Z in Z on a range)")
 
 # 02: orders 12 and 35 in a group of order 840.
 assert gcd(12, 35) == 1 and 12 * 35 // 1 == 420 and 840 % 12 == 0 and 840 % 35 == 0
 Hn = {x for x in range(840) if (12 * x) % 840 == 0}
 Kn = {x for x in range(840) if (35 * x) % 840 == 0}
 assert len(Hn) == 12 and len(Kn) == 35 and Hn & Kn == {0}
-assert len({(x + y) % 840 for x in Hn for y in Kn}) == 420
-done("x.tech.compare-sizes-to-force-equality.02")
+HKn = {(x + y) % 840 for x in Hn for y in Kn}
+assert len(HKn) == 420 and all((x + y) % 840 in HKn for x in HKn for y in HKn)  # a subgroup here
+# S_5 x C_7 inside S_12 (C_7 on the points 6..12): H = <(1 2 3), (1 2), (4 5)>, K = <(1 2 3 4 5)> x C_7
+c7 = perm(12, tuple(range(6, 13)))
+H57 = closure((perm(12, (1, 2, 3)), perm(12, (1, 2)), perm(12, (4, 5))), pmul, tuple(range(12)))
+K57 = closure((perm(12, (1, 2, 3, 4, 5)), c7), pmul, tuple(range(12)))
+assert len(H57) == 12 and len(K57) == 35 and H57 & K57 == {tuple(range(12))}
+HK57 = product_set(H57, K57, pmul)
+assert len(HK57) == 420
+assert any(pmul(x, y) not in HK57 for x in HK57 for y in HK57)  # not a subgroup
+# the reason given: an index-2 subgroup contains all squares, and these generate A_5 x C_7
+G57 = closure((perm(12, (1, 2)), perm(12, (1, 2, 3, 4, 5)), c7), pmul, tuple(range(12)))
+assert len(G57) == 840
+squares = {pmul(x, x) for x in G57}
+sq_gen = closure(tuple(squares), pmul, tuple(range(12)))
+assert len(sq_gen) == 420 and perm(12, (1, 2)) in HK57 and perm(12, (1, 2)) not in sq_gen
+done("x.tech.compare-sizes-to-force-equality.02", "(instances: Z/840, where HK is a subgroup; S_5 x C_7, where it is not)")
 
 # 03: cubes modulo 11 and modulo 13.
 assert {pow(x, 3, 11) for x in range(11)} == set(range(11))
@@ -673,7 +703,13 @@ for p in (2, 3, 5):
     assert Cu <= B  # line X: true but about the centraliser
     if p > 2:
         assert Cu != Nu  # line Y is false
-done("x.tech.compare-sizes-to-force-equality.13", "(instances: p = 2, 3, 5)")
+# the correct orders of the lines: (d) < (i), (d) and (f) < (a), (a) and (i) < (g) < (b) < (e)
+deps13 = {"i": "d", "a": "df", "g": "ai", "b": "g", "e": "b"}
+orders13 = sorted("".join(o) for o in permutations("dfiagbe")
+                  if all(o.index(y) < o.index(x) for x in deps13 for y in deps13[x]))
+assert orders13 == ["dfaigbe", "dfiagbe", "difagbe", "fdaigbe", "fdiagbe"]
+assert "fidagbe" not in orders13  # (i) before (d) is wrong
+done("x.tech.compare-sizes-to-force-equality.13", "(instances: p = 2, 3, 5; the five correct orders of the lines)")
 
 # 14: the shift on the direct sum of copies of Z/2 (vectors of length <= 7, with finite support).
 vecs = [tuple(v) for v in product((0, 1), repeat=7)]

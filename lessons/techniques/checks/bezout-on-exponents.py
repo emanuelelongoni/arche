@@ -326,16 +326,29 @@ assert all(rho(((p[0] + q[0]) % 3, (p[1] + q[1]) % 3)) == ((rho(p)[0] + rho(q)[0
            for p in A9 for q in A9)
 assert sorted(set(rho(p) for p in A9)) == [(c, c) for c in range(3)]
 assert all(rho((c, c)) == (c, c) for c in range(3))
-for (m1, m2) in ((45, 1), (3, 15)):  # the abelian groups of order 45
-    ok = any(order((i, j), lambda p, q: ((p[0] + q[0]) % m1, (p[1] + q[1]) % m2), (0, 0)) == 15
-             for i in range(m1) for j in range(m2))
-    assert ok
+assert 2 * 5 - 9 == 1
+for (m1, m2), want in (((45, 1), 8), ((3, 15), 32)):  # the abelian groups of order 45
+    add = lambda p, q, m1=m1, m2=m2: ((p[0] + q[0]) % m1, (p[1] + q[1]) % m2)
+    mulk = lambda p, k, m1=m1, m2=m2: ((k * p[0]) % m1, (k * p[1]) % m2)
+    els = list(product(range(m1), range(m2)))
+    o = {p: order(p, add, (0, 0)) for p in els}
+    A9_ = [p for p in els if mulk(p, 9) == (0, 0)]
+    A5_ = [p for p in els if mulk(p, 5) == (0, 0)]
+    assert len(A9_) == 9 and len(A5_) == 5
+    for p in els:  # x = x^10 x^(-9), components in A[9] and A[5], order the product of orders
+        c3, c5 = mulk(p, 10), mulk(p, -9)
+        assert c3 in A9_ and c5 in A5_ and add(c3, c5) == p and o[p] == o[c3] * o[c5]
+    assert sum(1 for p in A5_ if o[p] == 5) == 4
+    assert {p for p in els if o[p] == 3} <= set(A9_)
+    n3, n15 = sum(1 for p in els if o[p] == 3), sum(1 for p in els if o[p] == 15)
+    assert n15 == 4 * n3 == want
 assert porder(perm(6, (1, 2, 3, 4), (5, 6))) == 4
 print("ok Near techniques (numerical claims)")
 
 # --- exercises ----------------------------------------------------------------------------
+assert min(k for k in range(1, 21) if (14 * k) % 20 == 0) == 10  # |g^14| in a cyclic group of order 20
+assert all(((14 * k) % 20 == 0) == ((7 * k) % 10 == 0) == (k % 10 == 0) for k in range(-40, 41))
 assert 3 * 7 == 21 == 20 + 1
-assert [a for a in range(20) if (7 * a) % 20 == 1] == [3]
 assert [j for j in range(20) if (7 * j) % 20 == 3] == [9] and (9 * 7) % 20 == 3
 done("x.tech.bezout-on-exponents.01")
 
@@ -361,12 +374,12 @@ assert sum(1 for xx in range(35) if (12 * xx) % 35 == 0) == 1 and gcd(12, 35) ==
 assert 3 * 12 - 35 == 1
 done("x.tech.bezout-on-exponents.05")
 
-assert 5 * 29 == 145 == 4 * 36 + 1
-assert pow(2, 5, 37) == 37 - 5 and pow(2, 10, 37) == 25 and pow(2, 20, 37) == 37 - 4
-assert pow(2, 25, 37) == 20 and pow(2, 29, 37) == 24 and 320 % 37 == 24
-assert [xx for xx in range(37) if pow(xx, 5, 37) == 2] == [24]
+assert min(k for k in range(1, 37) if pow(2, k, 37) == 1) == 36
+assert sorted(d for d in range(1, 36) if 36 % d == 0) == [1, 2, 3, 4, 6, 9, 12, 18]
+assert all(12 % d == 0 or 18 % d == 0 for d in (1, 2, 3, 4, 6, 9, 12, 18))
+assert pow(2, 5, 37) == 37 - 5 and pow(2, 10, 37) == 25 and pow(2, 8, 37) == 37 - 3
+assert pow(2, 12, 37) == 26 and 100 % 37 == 26 and pow(2, 18, 37) == 36 and (-75) % 37 == 36
 assert [xx for xx in range(37) if pow(xx, 3, 37) == 2] == []
-assert pow(2, 12, 37) == 26 and 100 % 37 == 26
 assert len({pow(xx, 3, 37) for xx in range(1, 37)}) == 12
 assert {pow(xx, 3, 37) for xx in range(1, 37)} == {y for y in range(1, 37) if pow(y, 12, 37) == 1}
 done("x.tech.bezout-on-exponents.06")

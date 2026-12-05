@@ -11,7 +11,7 @@ near:
   - tech.compute-order-as-lcm
 checks:
   scripts: [checks/bezout-on-exponents.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 9, open: 0}
 ---
 
 # Bezout on exponents
@@ -117,7 +117,7 @@ Reach for the move when the hypotheses contain **two coprime integers, one of wh
 
 What looks like the cue and is not:
 
-- **Coprime orders of two subgroups, and a claim that something is trivial** (an intersection, the image of a homomorphism). The move works element by element, but [[tech.squeeze-by-coprime-divisibility]] says it in one line, and nothing needs to be constructed.
+- **Coprime orders of two subgroups, and a claim that something is only the identity** (an intersection, the image of a homomorphism). The move works element by element, but [[tech.squeeze-by-coprime-divisibility]] says it in one line, and nothing needs to be constructed.
 - **A product of two elements that do not commute.** The orders may be coprime, but $(ab)^k \ne a^k b^k$ in general, and the move gives nothing about $ab$ (the second false statement).
 - **An integer coprime to the index of a subgroup that is not normal.** The index kills nothing: $g^{[G:H]}$ need not lie in $H$ (the third false statement).
 - **The order of a product of commuting elements whose orders are not coprime**, such as disjoint cycles of lengths $4$ and $6$. That is [[tech.compute-order-as-lcm]].
@@ -127,14 +127,14 @@ What looks like the cue and is not:
 
 The six instances run from the place where the move is the whole content to places where it is one line inside a larger proof, hidden behind a transversal or a transfer.
 
-<!-- unit: kind=example id=tech.bezout-on-exponents.eg-a-power-with-the-same-powers check=script -->
+<!-- unit: kind=example id=tech.bezout-on-exponents.eg-a-power-with-the-same-powers check=attacked,script -->
 **A power with the same powers.** *Serves* [[grp.foundations.powers-of-a-power]] and [[grp.foundations.order-of-power]].
 
 Let $|g| = n$ and $\gcd(k, n) = 1$, with $ak + bn = 1$. Then $g = (g^k)^a$, so $g$ is a power of $g^k$; and $g^k$ is a power of $g$. So the two elements generate the same cyclic subgroup, and $|g^k| = |g|$, since the order of an element is the number of its distinct powers ([[grp.foundations.order-of-cyclic-group]]).
 
 *Numbers.* With $|g| = 12$ and $k = 5$: $5 \cdot 5 = 25 = 2 \cdot 12 + 1$, so $g = (g^5)^5$. When the gcd is not $1$ the same move still compares powers. With $k = 8$: $\gcd(12, 8) = 4 = 12 - 8$, so $g^4 = g^{12} g^{-8} = (g^8)^{-1}$ is a power of $g^8$, and $g^8 = (g^4)^2$ is a power of $g^4$. So $g^8$ has the same powers as $g^4$, and $|g^8| = |g^4| = 3$. This is Step 3 of [[grp.foundations.order-of-power.proof-divisor-case-then-bezout]].
 
-<!-- unit: kind=example id=tech.bezout-on-exponents.eg-factors-are-powers-of-the-product check=script -->
+<!-- unit: kind=example id=tech.bezout-on-exponents.eg-factors-are-powers-of-the-product check=attacked,script -->
 **The factors are powers of the product.** *Serves* [[grp.foundations.commuting-coprime-orders]].
 
 Let $ab = ba$ with $|a| = m$, $|b| = n$ and $\gcd(m, n) = 1$, and write $um + vn = 1$. Since $a$ and $b$ commute,
@@ -147,7 +147,7 @@ So $a$ and $b$ are powers of $ab$. The order of a power divides the order of the
 
 The converse direction is the splitting of the third item of the move: an element $g$ of order $mn$ is $g^{vn} \cdot g^{um}$, a product of commuting elements of orders $m$ and $n$ ([[grp.foundations.coprime-factorisation.proof-bezout-split]]). Problem 2 was this with $m = 2$, $n = 3$.
 
-<!-- unit: kind=example id=tech.bezout-on-exponents.eg-inverting-the-remainder-map check=script -->
+<!-- unit: kind=example id=tech.bezout-on-exponents.eg-inverting-the-remainder-map check=attacked,script -->
 **Inverting the remainder map.** *Serves* [[grp.products.crt]].
 
 Let $m$ and $n$ be coprime and let $\varphi \colon \mathbb{Z}/mn \to \mathbb{Z}/m \times \mathbb{Z}/n$ send $x$ to $(x \bmod m,\ x \bmod n)$; it is a well-defined homomorphism because $m$ and $n$ divide $mn$. Write $um + vn = 1$. Then $vn = 1 - um$ is $\equiv 1 \pmod m$ and $\equiv 0 \pmod n$, and $um$ is $\equiv 0 \pmod m$ and $\equiv 1 \pmod n$. So
@@ -158,7 +158,7 @@ satisfies $\varphi(\psi(a, b)) = (a, b)$. The value of $\psi$ does not depend on
 
 *Numbers.* With $m = 5$, $n = 7$: $1 = 3 \cdot 5 - 2 \cdot 7$, so $vn = -14 \equiv 21$ and $um = 15$, and $\psi(a, b) = 21a + 15b \pmod{35}$. The solution of $x \equiv 2 \pmod 5$, $x \equiv 3 \pmod 7$ is $\psi(2, 3) = 87 \equiv 17 \pmod{35}$.
 
-<!-- unit: kind=example id=tech.bezout-on-exponents.eg-splitting-an-abelian-group check=script -->
+<!-- unit: kind=example id=tech.bezout-on-exponents.eg-splitting-an-abelian-group check=attacked,script -->
 **Splitting an abelian group.** *Serves* [[grp.abelian.coprime-splitting]], and through it [[grp.abelian.primary-decomposition]].
 
 Let $A$ be abelian with $x^{mn} = e$ for every $x \in A$, where $\gcd(m, n) = 1$, and write $um + vn = 1$. For each $x$,
@@ -169,14 +169,14 @@ So $A = A[m] \, A[n]$. If $x$ lies in both, then $x^{vn} = (x^n)^v = e$ and $x^{
 
 *Numbers.* $A = (\mathbb{Z}/21)^\times$ has order $12 = 4 \cdot 3$, and $1 = 4 - 3$, so $u = 1$, $v = -1$, and the components of $x$ are $x^{-3} \in A[4]$ and $x^{4} \in A[3]$. For $x = 2$: $2^4 = 16$, and $2^{-3} = 8^{-1} = 8$ because $8 \cdot 8 = 64 \equiv 1$; indeed $8 \cdot 16 = 128 \equiv 2 \pmod{21}$. Here $A[4] = \lbrace 1, 8, 13, 20 \rbrace$ and $A[3] = \lbrace 1, 4, 16 \rbrace$ ([[grp.abelian.eg-units-mod-21]]).
 
-<!-- unit: kind=example id=tech.bezout-on-exponents.eg-dividing-by-the-index check=script -->
+<!-- unit: kind=example id=tech.bezout-on-exponents.eg-dividing-by-the-index check=attacked,script -->
 **Dividing by the index.** *Serves* [[grp.solvable.schur-zassenhaus-abelian-case]] and [[grp.extensions.schur-zassenhaus-abelian-kernel]].
 
 Let $A$ be an abelian normal subgroup of a finite group $G$, with $|A| = n$ and $[G : A] = m$ coprime, and let $Q = G/A$, whose elements are the cosets of $A$. A *transversal* is a family $T = (t_q)_{q \in Q}$ with $t_q \in q$ for each coset $q$. For two transversals $S$ and $T$ put
 
 $$S \mid T = \prod_{q \in Q} s_q t_q^{-1} .$$
 
-Each factor lies in $A$, because $s_q$ and $t_q$ lie in the same coset $q = t_q A$; and the order of the factors does not matter, because $A$ is abelian. For $a \in A$ the family $aS = (a s_q)_{q \in Q}$ is again a transversal, since $a s_q \in A s_q = q$, and
+Each factor lies in $A$: since $A$ is normal, the coset $q$ is also the right coset $A t_q$, and $s_q \in q = A t_q$ gives $s_q t_q^{-1} \in A$. The order of the factors does not matter, because $A$ is abelian. For $a \in A$ the family $aS = (a s_q)_{q \in Q}$ is again a transversal, since $a s_q \in A s_q = q$, and
 
 $$aS \mid T = \prod_{q \in Q} a \, s_q t_q^{-1} = a^m \, (S \mid T) .$$
 
@@ -184,7 +184,7 @@ The proof that lets $G$ act on classes of transversals needs, for given $S$ and 
 
 *Numbers.* In the group of the $20$ maps $x \mapsto \alpha x + \beta$ of $\mathbb{Z}/5$, with $\alpha \ne 0$, the translations form $A \cong C_5$, of index $m = 4$. Here $4 \cdot 4 = 16 \equiv 1 \pmod 5$, so $u = 4$, and the fourth root of $b \in A$ is $b^4 = b^{-1}$. The check script verifies $aS \mid T = a^4 (S \mid T)$ in this group for many transversals.
 
-<!-- unit: kind=example id=tech.bezout-on-exponents.eg-a-power-map-that-is-a-transfer check=script -->
+<!-- unit: kind=example id=tech.bezout-on-exponents.eg-a-power-map-that-is-a-transfer check=attacked,script -->
 **A power map that is a transfer.** *Serves* [[grp.extensions.central-coprime-is-direct]], and the last step of [[grp.extensions.burnside-normal-complement]].
 
 Let $G$ be finite and $H$ a subgroup of its centre, of index $r$ with $\gcd(r, |H|) = 1$. The statement to be proved is that $H$ has a normal complement $K$, so that $G = H \times K$. By [[grp.extensions.transfer-into-central-subgroup]] the map $\tau(g) = g^r$ is a homomorphism $G \to H$. Nothing in that statement mentions coprimality; the move is what finishes the proof.
@@ -197,16 +197,16 @@ The proof of Burnside's normal complement theorem ends the same way: for a Sylow
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.bezout-on-exponents.false-power-map-is-an-automorphism check=script -->
+<!-- unit: kind=false-statement id=tech.bezout-on-exponents.false-power-map-is-an-automorphism check=attacked,script -->
 **False statement.** If $G$ is a finite group and $\gcd(k, |G|) = 1$, then $x \mapsto x^k$ is an automorphism of $G$.
 
 *Why it is tempting.* The move shows that $x \mapsto x^k$ is a bijection, and in an abelian group it is a homomorphism ([[grp.abelian.power-and-torsion-subgroups]]), so in an abelian group it is an automorphism.
 
 *Witness.* $G = S_3$ and $k = 5$. Every element of $S_3$ has order dividing $6$, so $x^5 = x^{-1}$, and the map is inversion. With $x = (1\,2)$ and $y = (1\,3)$: $xy = (1\,3\,2)$, so $(xy)^5 = (1\,2\,3)$, while $x^5 y^5 = xy = (1\,3\,2)$. This is the smallest witness. Every group of order less than $6$ is abelian, and $S_3$ is the only non-abelian group of order $6$ ([[grp.classification.order-up-to-7]]). In $S_3$ an integer $k$ coprime to $6$ is $\equiv 1$ or $\equiv -1 \pmod 6$; the first gives the identity map, and the second gives inversion.
 
-*Where the argument fails.* Bezout gives the bijection and nothing else. A homomorphism needs $(xy)^k = x^k y^k$, which holds when $x$ and $y$ commute and fails here. See also [[grp.abelian.false-power-map-homomorphism-nonabelian]].
+*Where the argument fails.* Bezout gives the bijection and nothing else. A homomorphism needs $(xy)^k = x^k y^k$, which holds when $x$ and $y$ commute and fails here. A related failure is [[grp.abelian.false-power-map-homomorphism-nonabelian]], where in $S_3$ the sets $G[n]$ and $G^n$, which would be the kernel and the image of the power map if it were a homomorphism, fail to be subgroups.
 
-<!-- unit: kind=false-statement id=tech.bezout-on-exponents.false-factors-without-commuting check=script -->
+<!-- unit: kind=false-statement id=tech.bezout-on-exponents.false-factors-without-commuting check=attacked,script -->
 **False statement.** If $|a| = m$ and $|b| = n$ with $\gcd(m, n) = 1$, then $a$ and $b$ are powers of $ab$, and so $|ab| = mn$.
 
 *Why it is tempting.* The computation of the worked instance on factors and products looks like pure exponent arithmetic.
@@ -215,7 +215,7 @@ The proof of Burnside's normal complement theorem ends the same way: for a Sylow
 
 *Where the argument fails.* The step $(ab)^{vn} = a^{vn} b^{vn}$ uses $ab = ba$. Here $1 = 2 \cdot 2 - 3$, and $(ab)^{-3} = (2\,3) \ne a$. This is [[grp.foundations.false-coprime-orders-without-commuting]].
 
-<!-- unit: kind=false-statement id=tech.bezout-on-exponents.false-coprime-to-the-index-of-a-subgroup check=script -->
+<!-- unit: kind=false-statement id=tech.bezout-on-exponents.false-coprime-to-the-index-of-a-subgroup check=attacked,script -->
 **False statement.** If $H$ is a subgroup of finite index $r$ in $G$, and $g^m \in H$ for some $m$ coprime to $r$, then $g \in H$.
 
 *Why it is tempting.* For a normal subgroup $H$ it is true: the coset $gH$ has order dividing $r$ in $G/H$, so $g^r \in H$, and with $um + vr = 1$, $g = (g^m)^u (g^r)^v \in H$.
@@ -226,13 +226,13 @@ The proof of Burnside's normal complement theorem ends the same way: for a Sylow
 
 ## Near techniques
 
-**[[tech.squeeze-by-coprime-divisibility]].** Both prove: if $N$ is a normal subgroup of a finite group $G$, with $|N| = n$ and $[G : N] = m$ coprime, then every $g$ with $g^n = e$ lies in $N$. The squeeze: the order of $gN$ in $G/N$ divides $m$ by Lagrange's theorem, and it divides $|g|$, which divides $n$; so it is $1$. Bezout: $g^m \in N$ because $(gN)^m = N$, and $g = (g^n)^u (g^m)^v = (g^m)^v \in N$. Here they are equally short. They part where something must be produced: the squeeze shows that a number is $1$ and cannot write down the root $3^{13}$ of Problem 1 or the factors $\sigma^3, \sigma^4$ of Problem 2. In the other direction, when the conclusion is about subgroups, as in "$H \cap K = \lbrace e \rbrace$ when $|H|$ and $|K|$ are coprime", the squeeze is one application of Lagrange's theorem, while the move has to be run on each element of $H \cap K$ (where it becomes the same squeeze: $x^{|H|} = x^{|K|} = e$ gives $x = e$).
+**[[tech.squeeze-by-coprime-divisibility]].** Both prove: if $N$ is a normal subgroup of a finite group $G$, with $|N| = n$ and $[G : N] = m$ coprime, then every $g$ with $g^n = e$ lies in $N$. The squeeze: the order of $gN$ in $G/N$ divides $m$ by Lagrange's theorem, and it divides $|g|$, which divides $n$; so it is $1$. Bezout: $g^m \in N$ because $(gN)^m = N$, and with integers $u$, $v$ such that $un + vm = 1$, $g = (g^n)^u (g^m)^v = (g^m)^v \in N$. Here they are equally short. They part where something must be produced: the squeeze shows that a number is $1$ and cannot write down the root $3^{13}$ of Problem 1 or the factors $\sigma^3, \sigma^4$ of Problem 2. In the other direction, when the conclusion is about subgroups, as in "$H \cap K = \lbrace e \rbrace$ when $|H|$ and $|K|$ are coprime", the squeeze is one application of Lagrange's theorem, while the move has to be run on each element of $H \cap K$ (where it becomes the same squeeze: $x^{|H|} = x^{|K|} = e$ gives $x = e$).
 
 **[[tech.take-least-exponent-and-divide]].** Both prove: if $g^{12} = e$ and $g^{18} = e$ then $g^6 = e$. Least exponent: the order of $g$ divides every exponent that kills $g$ ([[grp.foundations.order-of-element]]), so it divides $12$ and $18$, hence $6$. Bezout: $6 = 18 - 12$, so $g^6 = g^{18} (g^{12})^{-1} = e$. They are close relatives, since Bézout's identity is itself proved by taking the least positive element of $\lbrace um + vn \rbrace$. The formula $|g^k| = n / \gcd(n, k)$ has a proof of each kind: [[grp.foundations.order-of-power.proof-solve-the-divisibility]] and [[grp.foundations.order-of-power.proof-divisor-case-then-bezout]]. They part when no pair of integers is given: to show that a subgroup of a cyclic group is cyclic one has to find the generator, and only the least exponent does that (Exercise 3).
 
 **[[tech.average-over-the-group]].** The two often work as a pair, one making a thing invariant and the other dividing by the number of terms. Let a group $Q$ of order $m$ act by automorphisms on a finite abelian group $A$ of order coprime to $m$, written additively, and choose $u$ with $um \equiv 1 \pmod{|A|}$. Then $\rho(x) = u \sum_{q \in Q} q \cdot x$ is a homomorphism from $A$ onto the fixed points $A^Q$ that is the identity on $A^Q$. Averaging gives the invariance: for $r \in Q$, $r \cdot \sum_q q \cdot x = \sum_q (rq) \cdot x$, the same sum reindexed. Bezout gives the division: for a fixed $x$ the sum is $mx$, and $u(mx) = x$ because $um - 1$ is a multiple of $|A|$. With $Q = C_2$ swapping the coordinates of $A = \mathbb{Z}/3 \times \mathbb{Z}/3$, $m = 2$ and $u = 5$, and $\rho(a, b) = (2(a + b),\ 2(a + b))$, which fixes each $(c, c)$. They separate: Maschke's theorem over $\mathbb{Q}$ divides by $|G|$ in a field and needs no exponent (Exercise 10), and the last step of Burnside's normal complement theorem needs the division and no averaging by the reader.
 
-**[[tech.argue-one-prime-at-a-time]].** Problem: show that an abelian group $A$ of order $45$ has an element of order $15$. The strategy is one prime at a time: $A = A[9] \times A[5]$, the part $A[5]$ has order $5$ and so contains an element $b$ of order $5$, the part $A[9]$ has order $9$ and contains an element of order $3$ (a non-trivial element has order $3$ or $9$, and in the second case its cube has order $3$), and the product of the two has order $15$. Bezout is the tool for the first step, the splitting $x = x^{vn} x^{um}$ of the instance on abelian groups, and again inside the last step. It does nothing for the middle step, which is a fact about groups of prime-power order. When only a splitting or a root is wanted, as in Problem 1, Bezout is the whole proof and no prime-by-prime work is needed.
+**[[tech.argue-one-prime-at-a-time]].** Problem: in an abelian group $A$ of order $45$, show that the number of elements of order $15$ is four times the number of elements of order $3$. One prime at a time: take $A$ apart into a part for $3$ and a part for $5$, count in each part, and put the counts together. *Taking apart.* With $1 = 2 \cdot 5 - 9$, the instance on abelian groups gives $A = A[9] \times A[5]$: every $x$ is, in exactly one way, $x = x_3 x_5$ with $x_3 = x^{10} \in A[9]$ and $x_5 = x^{-9} \in A[5]$. *Sizes.* The splitting gives only $|A[9]| \cdot |A[5]| = 45$. If a prime $q \ne 5$ divided $|A[5]|$, Cauchy's theorem ([[grp.actions.cauchy]]) would give an element of order $q$ in $A[5]$, whose order must divide $5$; so $|A[5]|$ is a power of $5$ dividing $45$, that is $5$, and $|A[9]| = 9$. *Counting in each part.* The four elements of $A[5]$ other than $e$ have order $5$. Every element of order $3$ of $A$ is killed by $9$, so lies in $A[9]$. *Putting together.* The factors $x_3$ and $x_5$ commute and have coprime orders, so $|x| = |x_3| \cdot |x_5|$ ([[grp.foundations.commuting-coprime-orders]]); with $|x_3| \in \lbrace 1, 3, 9 \rbrace$ and $|x_5| \in \lbrace 1, 5 \rbrace$, this is $15$ exactly when $|x_3| = 3$ and $|x_5| = 5$. So the elements of order $15$ correspond to the pairs (element of order $3$, element of order $5$), and there are $4$ times as many as elements of order $3$: $4 \cdot 2 = 8$ when $A$ is cyclic, $4 \cdot 8 = 32$ when $A \cong C_3 \times C_{15}$. Bezout is the tool for taking apart, and again inside the step on commuting factors. It does nothing for the sizes, which need Cauchy's theorem, or for the elements of order $3$ in $A[9]$, which are a question about a group of order $9$. When only a splitting or a root is wanted, as in Problem 1, Bezout is the whole proof and no prime-by-prime work is needed.
 
 **[[tech.compute-order-as-lcm]].** Both find the order of $ab$ for commuting $a$, $b$ of orders $4$ and $9$. The lcm move: $(ab)^k = a^k b^k$ is $e$ only when $a^k = b^{-k}$ lies in $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, that is, when $4$ and $9$ both divide $k$; so $|ab| = 36$. Bezout: $a = (ab)^9$ and $b = (ab)^{-8}$, so $4$ and $9$ divide $|ab|$, which divides $36$. They part in both directions. The permutation $(1\,2\,3\,4)(5\,6)$ has order $\operatorname{lcm}(4, 2) = 4$ by the lcm move, and Bezout cannot start, since $\gcd(4, 2) = 2$. Conversely Bezout gives more than the order: the factors lie in $\langle ab \rangle$, so $\langle ab \rangle = \langle a, b \rangle$ and the factorisation is unique, which the lcm computation does not say.
 
@@ -240,33 +240,33 @@ The proof of Burnside's normal complement theorem ends the same way: for a Sylow
 
 Sixteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $g$ be an element of order $20$ in a group $G$.
 
-(a) Find an integer $a$ with $(g^7)^a = g$.
+(a) Find the order of $g^{14}$.
 
 (b) Find every power $x$ of $g$ with $x^7 = g^3$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The exponent $7$ is coprime to the order $20$, and the question asks to undo the seventh power. That is the cue.
+*How the choice could be made.* In (a) the exponent $14$ shares the factor $2$ with the order $20$, so the move does not start as it stands: run with $\gcd(14, 20) = 2$ it would only show that $g^{14}$ has the same powers as $g^2$, and the order of $g^2$ would still be wanted. An order is asked for, and the direct route is to solve the divisibility that says when a power of $g^{14}$ is $e$. In (b) the exponent $7$ is coprime to the order $20$, and the question asks to undo the seventh power. That is the cue.
 
-**Answer.** (a) $a = 3$, or any $a \equiv 3 \pmod{20}$. (b) $x = g^9$ only.
+**Answer.** (a) $10$. (b) $x = g^9$ only.
 
-(a) $3 \cdot 7 = 21 = 20 + 1$, so $1 = 3 \cdot 7 - 20$ and $(g^7)^3 = g^{21} = g \cdot g^{20} = g$. An integer $a$ works exactly when $g^{7a - 1} = e$, that is, when $20$ divides $7a - 1$ ([[grp.foundations.order-of-element]]); multiplying by $3$, this says $a \equiv 3 \pmod{20}$.
+(a) For an integer $k$, $(g^{14})^k = g^{14k}$ is $e$ exactly when $20$ divides $14k$ ([[grp.foundations.order-of-element]]), that is, when $10$ divides $7k$. Since $7$ and $10$ are coprime, that happens exactly when $10$ divides $k$. The least positive such $k$ is $10$, so $|g^{14}| = 10$.
 
-(b) Every power $x$ of $g$ satisfies $x^{20} = e$. If $x^7 = g^3$ then $x = x^{21} = (x^7)^3 = g^9$. And $g^9$ is a solution: $(g^9)^7 = g^{63} = g^{3} (g^{20})^3 = g^3$.
+(b) $3 \cdot 7 = 21 = 20 + 1$. Every power $x$ of $g$ satisfies $x^{20} = e$. If $x^7 = g^3$ then $x = x^{21} = (x^7)^3 = g^9$. And $g^9$ is a solution: $(g^9)^7 = g^{63} = g^{3} (g^{20})^3 = g^3$.
 
 The answer is "only $g^9$ among the powers of $g$". Other elements of $G$ might also have seventh power $g^3$, if their order is divisible by $7$; Exercise 12 is about this.
 
-**Techniques.** [[tech.bezout-on-exponents]].
+**Techniques.** In (a) none from the registry: it applies [[grp.foundations.order-of-element]], that $g^j = e$ exactly when $20$ divides $j$, and solves the divisibility. [[tech.bezout-on-exponents]] in (b).
 
-**Where else.** [[grp.foundations.powers-of-a-power]] is the general statement; [[grp.zoo.cn-generators.proof-bezout]] uses it to find the generators of a cyclic group.
+**Where else.** [[grp.foundations.order-of-power]] is (a) in general; [[grp.foundations.powers-of-a-power]] is (b) in general; [[grp.zoo.cn-generators.proof-bezout]] uses it to find the generators of a cyclic group.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.02 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.02 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Find a permutation of order $12$ in $S_7$. Is there one in $S_6$?
 
 <details>
@@ -286,7 +286,7 @@ In $S_6$ the cycle lengths of a permutation add up to $6$. For the lcm to be $12
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.03 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.03 form=prove marking=judged level=1 check=attacked -->
 **Exercise 3.** Let $G$ be a cyclic group generated by $g$, and let $H$ be a subgroup of $G$. Show that $H$ is cyclic.
 
 <details>
@@ -302,7 +302,7 @@ If $H = \lbrace e \rbrace$ it is generated by $e$. Otherwise $H$ contains some $
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? In every group, if $x^3 = y^3$ and $x^5 = y^5$, then $x = y$.
 
 <details>
@@ -324,13 +324,13 @@ No commuting of $x$ with $y$ was needed. Coprimality was: in the group of order 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.05 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.05 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 5.** How many homomorphisms are there from $\mathbb{Z}/12$ to $\mathbb{Z}/18$? How many from $\mathbb{Z}/12$ to $\mathbb{Z}/35$?
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* A homomorphism out of a cyclic group is fixed by the image of a generator, so the first count is a count of candidates. In the second, $12$ and $35$ are coprime, which is a cue for a coprimality argument; but what is to be shown is that a subgroup (the image) is trivial, and orders of subgroups settle that in one line.
+*How the choice could be made.* A homomorphism out of a cyclic group is fixed by the image of a generator, so the first count is a count of candidates. In the second, $12$ and $35$ are coprime, which is a cue for a coprimality argument; but what is to be shown is that a subgroup (the image) is $\lbrace 0 \rbrace$, and orders of subgroups settle that in one line.
 
 **Answer.** $6$ and $1$.
 
@@ -344,35 +344,35 @@ No commuting of $x$ with $y$ was needed. Coprimality was: in the group of order 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.06 form=compute marking=rule level=2 check=script -->
-**Exercise 6.** (a) Find every integer $x$ modulo $37$ with $x^5 \equiv 2 \pmod{37}$. (b) Is there an $x$ with $x^3 \equiv 2 \pmod{37}$?
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.06 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 6.** (a) Find the order of $2$ modulo $37$. (b) Is there an integer $x$ with $x^3 \equiv 2 \pmod{37}$?
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The units modulo $37$ form a group of order $36$, so $36$ kills every unit. In (a) the exponent $5$ is coprime to $36$, and the move gives a unique fifth root. In (b) the exponent $3$ divides $36$: the move cannot start, and the question becomes whether $2$ is a cube at all.
+*How the choice could be made.* The units modulo $37$ form a group of order $36$, so $36$ kills every unit. Nothing is to be undone in (a): an order is wanted, and it is a divisor of $36$, to be found by testing divisors. In (b) the exponent $3$ divides $36$, so the move cannot start; the question is whether $2$ is a cube at all, and (a) answers it.
 
-**Answer.** (a) $x \equiv 24$ only. (b) No.
+**Answer.** (a) $36$. (b) No.
 
-(a) A solution is a unit, since $2$ is. $5 \cdot 29 = 145 = 4 \cdot 36 + 1$, so for a unit $x$ with $x^5 = 2$, $x = x^{145} (x^{36})^{-4} = (x^5)^{29} = 2^{29}$; and $2^{29}$ is a solution, since $(2^{29})^5 = 2^{145} = 2 \cdot (2^{36})^4 = 2$. Compute: $2^5 = 32 \equiv -5$, $2^{10} \equiv 25$, $2^{20} \equiv 625 \equiv -4$, $2^{25} \equiv (-4)(-5) = 20$, and $2^{29} \equiv 20 \cdot 16 = 320 \equiv 24 \pmod{37}$.
+(a) The order of $2$ divides $36$ ([[grp.foundations.order-divides-group-order]]). A divisor of $36$ other than $36$ divides $12$ or $18$, so if the order were less than $36$, then $2^{12}$ or $2^{18}$ would be $1$ ([[grp.foundations.order-of-element]]). Compute: $2^5 = 32 \equiv -5$, $2^{10} \equiv 25$, $2^8 = 256 \equiv -3$, so $2^{12} = 2^{10} \cdot 4 \equiv 100 \equiv 26$ and $2^{18} = 2^{10} \cdot 2^8 \equiv -75 \equiv -1 \pmod{37}$. Neither is $1$, so the order of $2$ is $36$.
 
-(b) If $x^3 \equiv 2$ then $x$ is a unit and $2^{12} \equiv x^{36} \equiv 1$ ([[grp.foundations.order-divides-group-order]]). But $2^{12} = 2^{10} \cdot 4 \equiv 25 \cdot 4 = 100 \equiv 26 \pmod{37}$. So $2$ is not a cube modulo $37$.
+(b) If $x^3 \equiv 2$ then $x$ is a unit, since $2$ is, and $2^{12} \equiv x^{36} \equiv 1$ ([[grp.foundations.order-divides-group-order]]). But $2^{12} \equiv 26$ by (a); equivalently, $36$ does not divide $12$. So $2$ is not a cube modulo $37$.
 
-**Techniques.** [[tech.bezout-on-exponents]] in (a). In (b) none from the registry: it applies the fact that the order of the group kills every element, to the cube root that would exist.
+**Techniques.** None from the registry in either part. (a) applies [[grp.foundations.order-of-element]], that the powers of $2$ equal to $1$ are those with exponent a multiple of the order, and tests the two largest proper divisors of $36$. (b) applies the fact that the order of the group kills every element, to the cube root that would exist.
 
-**Where else.** Problem 1 is (a) again; [[grp.foundations.primitive-root-mod-p]] explains (b): the units modulo $37$ form a cyclic group, whose cubes are the elements killed by $12$.
+**Where else.** Problem 1 is the case where the exponent is coprime to the order of the group and the move applies; [[grp.foundations.primitive-root-mod-p]] explains (b): the units modulo $37$ form a cyclic group, whose cubes are the elements killed by $12$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Show that every group of order $35$ is cyclic.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The coprime numbers $5$ and $7$ are in sight, and the goal, an element of order $35$, sounds like the product of commuting elements of coprime orders. But the hard part is to find two elements that commute, and nothing is to be inverted. The tools are the Sylow counts, which make two subgroups normal, and the coprimality of their orders, which makes them meet trivially.
+*How the choice could be made.* The coprime numbers $5$ and $7$ are in sight, and the goal, an element of order $35$, sounds like the product of commuting elements of coprime orders. But the hard part is to find two elements that commute, and nothing is to be inverted. The tools are the Sylow counts, which make two subgroups normal, the coprimality of their orders, which makes them meet only in $e$, and a commutator caught in both of them.
 
-Let $|G| = 35 = 5 \cdot 7$. By [[grp.sylow.counting]] the number $n_7$ of Sylow $7$-subgroups divides $5$ and is $\equiv 1 \pmod 7$, so $n_7 = 1$; and $n_5$ divides $7$ and is $\equiv 1 \pmod 5$, so $n_5 = 1$. So $G$ has one subgroup $P$ of order $5$ and one subgroup $R$ of order $7$, and both are normal ([[grp.sylow.normal-iff-unique]]). The order of $P \cap R$ divides $5$ and $7$, so $P \cap R = \lbrace e \rbrace$. Two normal subgroups that meet trivially commute elementwise ([[grp.products.normal-trivial-intersection-commute]]). Let $x$ generate $P$ and $y$ generate $R$; they commute and have coprime orders $5$ and $7$, so $xy$ has order $35$ ([[grp.foundations.commuting-coprime-orders]]), and $G = \langle xy \rangle$.
+Let $|G| = 35 = 5 \cdot 7$. By [[grp.sylow.counting]] the number $n_7$ of Sylow $7$-subgroups divides $5$ and is $\equiv 1 \pmod 7$, so $n_7 = 1$; and $n_5$ divides $7$ and is $\equiv 1 \pmod 5$, so $n_5 = 1$. So $G$ has one subgroup $P$ of order $5$ and one subgroup $R$ of order $7$, and both are normal ([[grp.sylow.normal-iff-unique]]). The order of $P \cap R$ divides $5$ and $7$, so $P \cap R = \lbrace e \rbrace$. Now let $h \in P$ and $k \in R$. The element $hkh^{-1}k^{-1}$ is $(hkh^{-1}) \, k^{-1}$, a product of two elements of $R$ because $R$ is normal; and it is $h \, (kh^{-1}k^{-1})$, a product of two elements of $P$ because $P$ is normal. So it lies in $P \cap R = \lbrace e \rbrace$, and $hk = kh$: every element of $P$ commutes with every element of $R$ ([[grp.products.normal-trivial-intersection-commute]]). Let $x$ generate $P$ and $y$ generate $R$; they commute and have coprime orders $5$ and $7$, so $xy$ has order $35$ ([[grp.foundations.commuting-coprime-orders]]), and $G = \langle xy \rangle$.
 
 The move of this lesson is used only inside the last cited theorem, in one of its proofs.
 
@@ -382,7 +382,7 @@ The move of this lesson is used only inside the last cited theorem, in one of it
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.08 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.08 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Let $\sigma = (1\,2\,3\,4\,5)(6\,7\,8)$ in $S_8$. True or false?
 
 (a) $\sigma = \tau^2$ for some $\tau \in S_8$.
@@ -400,13 +400,13 @@ The move of this lesson is used only inside the last cited theorem, in one of it
 
 (b) Suppose $\tau^3 = \sigma$. A cycle of $\tau$ of length $L$ becomes, in $\tau^3$, a product of $\gcd(L, 3)$ cycles of length $L / \gcd(L, 3)$ ([[grp.permutations.power-of-a-cycle]]), and the cycles of $\tau^3$ are obtained this way from the cycles of $\tau$. The $3$-cycle $(6\,7\,8)$ of $\sigma$ must arise from a cycle of $\tau$ with $L / \gcd(L, 3) = 3$. If $3 \nmid L$ this says $L = 3$, a contradiction; if $3 \mid L$ it says $L = 9$, and a $9$-cycle needs $9$ points. So no such $\tau$ exists in $S_8$.
 
-**Techniques.** [[tech.bezout-on-exponents]] in (a); [[tech.work-cycle-by-cycle]] in (b).
+**Techniques.** [[tech.bezout-on-exponents]] in (a). In (b) none from the registry: it reads the cycles of $\tau^3$ off the cycles of $\tau$, one cycle at a time (this move is proposed as `tech.work-cycle-by-cycle` in the permutations cluster's proposals, and is not yet in the registry).
 
 **Where else.** [[grp.permutations.squares-in-sn]] uses the move for odd cycles and the cycle analysis for even ones; [[grp.permutations.false-every-permutation-is-a-square]] gives a permutation with no square root.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.09 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.09 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 9.** Let $A$ be a finite abelian group of odd order. Show that the product of all the elements of $A$ is $e$. Give two proofs.
 
 <details>
@@ -430,7 +430,7 @@ so $P = e$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** The cyclic group $\langle t \rangle$ of order $3$ acts on $F^3$ by $t \cdot (x_1, x_2, x_3) = (x_3, x_1, x_2)$, and the line $L$ of constant vectors is invariant. (a) For $F = \mathbb{Q}$, find an invariant subspace $W$ with $F^3 = L \oplus W$. (b) Is there one for $F = \mathbb{F}_3$?
 
 <details>
@@ -444,13 +444,13 @@ so $P = e$.
 
 (b) Over $\mathbb{F}_3$ let $D$ be the map $x \mapsto t \cdot x - x$. Then $D^2 x = t^2 \cdot x - 2 t \cdot x + x = t^2 \cdot x + t \cdot x + x = s(x)(1, 1, 1)$, since $-2 = 1$ in $\mathbb{F}_3$. Suppose $U$ is an invariant plane with $U \cap L = 0$. For $u \in U$, $D^2 u \in U \cap L = 0$, so $s(u) = 0$; so $U$ lies in the plane $s = 0$ and equals it. But that plane contains $(1, 1, 1)$, since $1 + 1 + 1 = 0$ in $\mathbb{F}_3$; so $U \cap L \ne 0$, a contradiction. A complement would be a plane, so none exists.
 
-**Techniques.** [[tech.average-over-the-group]].
+**Techniques.** [[tech.average-over-the-group]] in (a). In (b) none from the registry: no averaging is done; it computes $D^2$ for $D = t - 1$ and uses that $D^2$ maps every vector into $L$.
 
 **Where else.** [[grp.extensions.maschke]] is the general theorem; [[grp.extensions.maschke-converse]] and [[grp.extensions.false-maschke-in-any-characteristic]] are (b) in general and in the smallest case.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.11 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.11 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 11.** Let $G$ and $H$ be finite groups whose orders are coprime. Show that every subgroup $S$ of $G \times H$ is of the form $A \times B$ with $A \le G$ and $B \le H$. Give an example showing that the hypothesis on the orders cannot be dropped.
 
 <details>
@@ -472,7 +472,7 @@ using $g^M = e$ and $h^N = e$ ([[grp.cosets.lagrange]]); so $(g, e)$ and $(e, h)
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.12 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.12 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find the wrong step in the following argument, say why it is wrong, and give a counterexample to the claim.
 
 *Claim.* Let $g$ be an element of finite order $n$ in a group $G$, and let $k$ be an integer coprime to $n$. Then exactly one $x \in G$ satisfies $x^k = g$.
@@ -503,7 +503,7 @@ From $y^{kn} = e$ it follows only that $|y|$ divides $kn$ ([[grp.foundations.ord
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.13 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.13 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 13.** Let $N$ be a normal subgroup of a finite group $G$ such that $|N|$ and $[G : N]$ are coprime. Show that $\alpha(N) = N$ for every automorphism $\alpha$ of $G$.
 
 <details>
@@ -523,7 +523,7 @@ Now let $\alpha$ be an automorphism and $g \in N$. Then $\alpha(g)^n = \alpha(g^
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.14 form=order-lines marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.14 form=order-lines marking=rule level=3 check=attacked -->
 **Exercise 14.** Let $P$ be an abelian Sylow $p$-subgroup of a finite group $G$, let $r = [G : P]$, and suppose a homomorphism $V \colon G \to P$ is given with $V(x) = x^r$ for every $x \in P$. Let $K = \ker V$. The claim is that $K$ is a normal subgroup with $K \cap P = \lbrace e \rbrace$ and $KP = G$. Put the lines below in order to prove it. Two lines do not belong.
 
 - (A) If $x \in P$ and $V(x) = e$, then $x^r = e$, and $x = (x^r)^u (x^{|P|})^v = e$.
@@ -550,7 +550,7 @@ D supplies $u$ and $v$, which A uses. A gives injectivity on $P$, which G record
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** For which $n$ with $1 \le n \le 30$ is the map $x \mapsto x^3$ a bijection of the units modulo $n$? Find a rule, and prove it.
 
 <details>
@@ -576,7 +576,7 @@ and it fails for $n = 7, 9, 13, 14, 18, 19, 21, 26, 27, 28$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.16 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.tech.bezout-on-exponents.16 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 16.** Let $G$ be a finite group whose order is not divisible by $3$, and suppose that $(xy)^3 = x^3 y^3$ for all $x, y \in G$. Prove that $G$ is abelian. Show by an example that the condition on the order cannot be dropped.
 
 <details>
@@ -614,11 +614,23 @@ The move is [[tech.bezout-on-exponents]] in the registry. Places where it is use
 - **Presentations.** [[grp.sylow.false-presentation-with-any-t]], where $a^3 = e$ and $a^5 = e$ give $a = e$.
 - **Hall subgroups and complements.** [[grp.solvable.normal-hall-subgroup-unique]]; [[grp.solvable.schur-zassenhaus-abelian-case]] and [[grp.extensions.schur-zassenhaus-abelian-kernel]], where it divides by the index; through them [[grp.solvable.schur-zassenhaus]].
 - **Transfer.** [[grp.extensions.central-coprime-is-direct]] and [[grp.extensions.burnside-normal-complement]], where the transfer is a power map with exponent coprime to the order.
-- **In this lesson.** Problems 1 to 3; the six worked instances; Exercises 1, 4, 6(a), 8(a), 11, 12, 14, 15 and 16, and as one of two proofs in Exercises 9 and 13.
+- **In this lesson.** Problems 1 to 3; the six worked instances; Exercises 1(b), 4, 8(a), 11, 12, 14, 15 and 16, and as one of two proofs in Exercises 9 and 13.
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not been attacked: no second agent has re-derived its arguments or tested its witnesses, and the front matter records no objections for that reason. No unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson has been written and scripted, and it was attacked on 2026-12-05 by a separate agent, given only the lesson file, who examined every unit, re-derived the arguments and tested the numbers, the witnesses and the claims of smallest witnesses with scripts of its own (searches of $S_6$ to $S_8$ and of the subspaces of $\mathbb{F}_3^3$). It found no error in the mathematics. It raised $9$ objections, listed below; all $9$ have been settled (fixed), and none is open. Every unit is marked `attacked`. Nothing here has been read by a mathematician.
+
+**Objections of the attack of 2026-12-05.**
+
+1. *Near techniques, the paragraph on [[tech.argue-one-prime-at-a-time]] (not a unit); gap.* The parts $A[5]$ and $A[9]$ of an abelian group of order $45$ were said to have orders $5$ and $9$ without a reason, while the splitting gives only $|A[9]| \cdot |A[5]| = 45$; and since Cauchy's theorem gives elements of orders $3$ and $5$ at once, the problem did not show the prime-by-prime strategy at work. *Fixed:* the problem is now to show that the elements of order $15$ are four times as many as those of order $3$, which needs the group taken apart, each part counted and the counts put together; the sizes of the parts are now proved with Cauchy's theorem; the counts $8$ and $32$ for the two abelian groups of order $45$ are given, and the script asserts the splitting, the sizes and both counts.
+2. *x.tech.bezout-on-exponents.07; gap (tagging).* The solution cited [[grp.products.normal-trivial-intersection-commute]] but did not make the move of [[tech.trap-a-commutator-in-two-normal-subgroups]], which it tagged. *Fixed:* the solution now writes out the commutator $hkh^{-1}k^{-1}$, bracketed once as a product in $R$ and once as a product in $P$, so it lies in $P \cap R = \lbrace e \rbrace$; the citation stays as the statement this proves.
+3. *tech.bezout-on-exponents.eg-dividing-by-the-index; gap.* Writing the coset as $t_q A$ gives $t_q^{-1} s_q \in A$, not $s_q t_q^{-1} \in A$. *Fixed:* the text now says that since $A$ is normal the coset is also $A t_q$, which gives $s_q t_q^{-1} \in A$.
+4. *Choose the technique, as a whole; unclear.* Eleven of the sixteen exercises were tagged with the lesson's own move, against "about half"; Exercise 1(a) set the move's output as the task, and Exercise 6(a) repeated Problem 1. *Fixed:* Exercise 1(a) now asks for the order of $g^{14}$ with $|g| = 20$, where the exponent is not coprime to the order and the move does not start as it stands; Exercise 6(a) now asks for the order of $2$ modulo $37$, found by testing divisors, and (b) follows from it. Neither part uses the move. Now six exercises use only the move (4, 11, 12, 14, 15, 16), four use it in one part or as one of two proofs (1, 8, 9, 13), and six do not use it (2, 3, 5, 6, 7, 10). Exercises 12 and 14, which the attacker also named, were kept: they are among the half meant to practise the move itself (finding the flaw in a use of it, and ordering a proof that uses it), and the other half now leaves the choice open.
+5. *x.tech.bezout-on-exponents.07; nit.* The banned word "trivially" appeared twice. *Fixed:* both now say "only in $e$" or write the step out. The whole lesson was searched for "clearly", "obviously", "trivially" and "it is easy to see"; none remains, and the two uses of the adjective "trivial" (in the cue and in Exercise 5) were also replaced by "only the identity" and $\lbrace 0 \rbrace$.
+6. *Near techniques, the paragraph on [[tech.squeeze-by-coprime-divisibility]] (not a unit); nit.* The integers $u$ and $v$ in $g = (g^n)^u (g^m)^v$ were not introduced. *Fixed:* "with integers $u$, $v$ such that $un + vm = 1$" is added.
+7. *x.tech.bezout-on-exponents.10; nit.* [[tech.average-over-the-group]] was tagged with no part named, and part (b) does no averaging. *Fixed:* the tag is now for (a), and (b) says "none from the registry" and what it does instead (it computes $D^2$ for $D = t - 1$).
+8. *x.tech.bezout-on-exponents.08; nit.* The tag `tech.work-cycle-by-cycle` is not in the registry; it is only proposed in the permutations cluster's proposals.yaml. *Fixed:* part (b) now says "none from the registry", describes the move in words, and notes that it is a pending proposal there (and in `techniques/proposals-a.yaml`).
+9. *tech.bezout-on-exponents.false-power-map-is-an-automorphism; nit.* "See also [[grp.abelian.false-power-map-homomorphism-nonabelian]]" pointed to a unit whose statement is that $G[n]$ and $G^n$ are subgroups in any group. *Fixed:* the pointer now says what that unit shows: in $S_3$ the sets $G[n]$ and $G^n$, which would be the kernel and the image of the power map if it were a homomorphism, fail to be subgroups.
 
 **Script.** `checks/bezout-on-exponents.py` runs in a few seconds and prints one line for each unit it checks. It builds the groups concretely (permutations, residues, pairs, affine maps of $\mathbb{Z}/5$, matrices over $\mathbb{F}_3$) and tests claims by direct computation, not by the arguments of the lesson.
 
@@ -626,10 +638,10 @@ The move is [[tech.bezout-on-exponents]] in the registry. Places where it is use
 
 - The six worked instances: their numbers, and each general claim on a range of cases. The instance on powers: all $n \le 40$ and all $k$. The instance on factors: every pair of elements of coprime orders in $\mathbb{Z}/m \times \mathbb{Z}/n$ for $m, n \le 8$, and the pair in $S_{13}$. The remainder map: all coprime $m, n \le 30$. The splitting: the units modulo every $n \le 60$ and every coprime factorisation of their order. Dividing by the index: the identity $aS \mid T = a^4 (S \mid T)$ in the group of order $20$, for all $625$ transversals $S$, a sample of $17$ transversals $T$ and all $a$, and the uniqueness of fourth roots. The transfer instance: $D_5 \times C_3$ and $S_3 \times C_5$ (centre, homomorphism, kernel).
 - The three false statements: each witness, and the true cases that the text contrasts with (inversion and the identity map in $S_3$; the normal subgroup $A_3$ of $S_3$). The claims that the witnesses of the first and third are the smallest rest on the fact that groups of order below $6$ are abelian, which the script does not check.
-- Exercises 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15 and 16. For Exercise 4 the script tests every pair of elements of $S_4$ and of $S_5$; the statement is general, and this only finds no counterexample there. For Exercise 8(b) it cubes all $8!$ permutations of $S_8$. For Exercise 9 it checks seven abelian groups of odd order. For Exercise 10(b) it lists all $28$ subspaces of $\mathbb{F}_3^3$ and finds the invariant ones; for 10(a) it tests the projection on four vectors. For Exercise 11 it checks every subgroup generated by two elements of $S_3 \times C_5$ and of $C_4 \times C_9$, and the counterexample. For Exercise 13 it checks the description of $N$ in $S_3$, $A_4$, $D_5$ and the group of order $20$. For Exercise 15 it tests the cubing map for all $n \le 30$ and the rule in terms of primes for $n < 200$. For Exercise 16 it checks the example of order $27$, and that the cube law fails in the non-abelian groups $S_3$, $D_4$, $D_5$, $A_4$ and $Q_8$; the proof itself is not checked.
+- Exercises 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15 and 16. For Exercise 1 it checks the order of $g^{14}$ in a cyclic group of order $20$ and the divisibility it reduces to, and the unique seventh root. For Exercise 6 it checks that $2$ has order $36$ modulo $37$, the powers computed, that every proper divisor of $36$ divides $12$ or $18$, and that $2$ is not a cube. For Exercise 4 the script tests every pair of elements of $S_4$ and of $S_5$; the statement is general, and this only finds no counterexample there. For Exercise 8(b) it cubes all $8!$ permutations of $S_8$. For Exercise 9 it checks seven abelian groups of odd order. For Exercise 10(b) it lists all $28$ subspaces of $\mathbb{F}_3^3$ and finds the invariant ones; for 10(a) it tests the projection on four vectors. For Exercise 11 it checks every subgroup generated by two elements of $S_3 \times C_5$ and of $C_4 \times C_9$, and the counterexample. For Exercise 13 it checks the description of $N$ in $S_3$, $A_4$, $D_5$ and the group of order $20$. For Exercise 15 it tests the cubing map for all $n \le 30$ and the rule in terms of primes for $n < 200$. For Exercise 16 it checks the example of order $27$, and that the cube law fails in the non-abelian groups $S_3$, $D_4$, $D_5$, $A_4$ and $Q_8$; the proof itself is not checked.
 
-The opening problems and the numerical claims in "Near techniques" are not units; their concrete claims are asserted as well, including the uniqueness in Problem 2, by a search of $S_6$.
+The opening problems and the numerical claims in "Near techniques" are not units; their concrete claims are asserted as well, including the uniqueness in Problem 2, by a search of $S_6$, and, for the paragraph on one prime at a time, the splitting $x = x^{10} x^{-9}$, the sizes of the two parts and the counts $8$ and $32$ in $\mathbb{Z}/45$ and $\mathbb{Z}/3 \times \mathbb{Z}/15$.
 
-**Units marked `none`.** Exercise 3 makes no concrete claim. Exercise 7 is a proof; the script checks only the arithmetic of the two Sylow counts. Exercise 14 is an order-lines exercise; the script checks that its hypotheses hold in two instances ($S_3$ with $p = 2$, and $A_4$ with $p = 3$), and the witness against line H, not the order of the lines.
+**Units marked `attacked` only, without `script`.** Exercise 3 makes no concrete claim. Exercise 7 is a proof; the script checks only the arithmetic of the two Sylow counts. Exercise 14 is an order-lines exercise; the script checks that its hypotheses hold in two instances ($S_3$ with $p = 2$, and $A_4$ with $p = 3$), and the witness against line H, not the order of the lines.
 
 **Not checked by the script.** All general arguments, beyond the instances listed. The cited units of other clusters are taken as stated; several of them are planned and not yet written.

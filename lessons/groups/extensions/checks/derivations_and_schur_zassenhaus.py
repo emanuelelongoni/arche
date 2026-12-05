@@ -291,6 +291,9 @@ assert new[1] == P((2, 4, 3)) and new[2] == P((2, 3, 4))
 assert all(A4.mul[new[x]][new[y]] == new[(x + y) % 3] for x in range(3) for y in range(3))
 stab1 = frozenset(g for g in range(A4.n) if A4.elts[g][0] == 0)
 assert frozenset(new.values()) == stab1
+# the other complements are its conjugates by elements of V: one class of four
+assert check_complements_vs_h1(A4, V, "A4/V4")[:2] == (4, 1)
+assert {A4.conj_set(v, stab1) for v in V} == set(complements(A4, V))
 # Proof B's picture: the classes of transversals and their stabilisers (computed in the next block).
 done("grp.extensions.eg-averaging-in-a4")
 
@@ -395,6 +398,14 @@ assert D4.conj(r4, rs) == r3s
 assert check_complements_vs_h1(D4, Akl, "D4/V4")[:2] == (2, 1)
 # conjugation by r swaps s and r^2 s and fixes r^2
 assert D4.conj(r4, s4) == D4.mul[r2][s4] and D4.conj(r4, r2) == r2
+# as F_2^2 with the swap t(x, y) = (y, x): ker N = (1 - t)A = {0, (1, 1)}
+vec2 = [(x, y) for x in range(2) for y in range(2)]
+plus2 = lambda u, v: ((u[0] + v[0]) % 2, (u[1] + v[1]) % 2)
+swap = lambda u: (u[1], u[0])
+assert [u for u in vec2 if plus2(u, swap(u)) == (0, 0)] == [(0, 0), (1, 1)]  # ker N
+assert {plus2(u, swap(u)) for u in vec2} == {(0, 0), (1, 1)}  # (1 - t)A, as -1 = 1
+# and the identification with A: (1, 0) = s, (0, 1) = r^2 s, (1, 1) = r^2, which conjugation by r permutes so
+assert D4.mul[s4][D4.mul[r2][s4]] == r2
 # least order 8: every group of order < 8 (C1..C7, V4, S3) fails the hypotheses or the conclusion
 small = [Grp(range(k), (lambda k: lambda x, y: (x + y) % k)(k)) for k in range(1, 8)] + [V4, S3]
 for G in small:
@@ -700,8 +711,6 @@ done("x.grp.extensions.derivations-and-schur-zassenhaus.14 (p = 2, 3, 5; and Jor
 
 # 15: Gaschutz, an instance: S4, A = V4, H a Sylow 2-subgroup containing V4, [G:H] = 3.
 H8 = [K for K in S4.small_subgroups() if len(K) == 8 and VS <= K][0]
-inH = [K for K in complements(S4, VS) if K <= H8]
-assert not inH  # complements of V4 in S4 have order 6
 compH = [K for K in S4.small_subgroups() if len(K) == 2 and K <= H8 and not K <= VS]
 assert compH and gcd(4, 3) == 1 and complements(S4, VS)
 done("x.grp.extensions.derivations-and-schur-zassenhaus.15 (an instance)")

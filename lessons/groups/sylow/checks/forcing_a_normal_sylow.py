@@ -178,6 +178,7 @@ done("grp.sylow.normal-core-of-a-sylow (arithmetic only)")
 assert 75 == 3 * 5 ** 2
 assert allowed(75, 5) == [1] and allowed(75, 3) == [1, 25]
 assert min(factorint(75)) == 3
+assert n_p(CyclicGroup(75), 3) == 1  # the value n_3 = 25 is checked with Exercise 6 below
 done("grp.sylow.eg-order-75")
 
 # --- grp.sylow.eg-order-85 --------------------------------------------------------------
@@ -190,6 +191,7 @@ assert 9982 == 2 * 7 * 23 * 31 and 9982 // 7 == 1426 == 2 * 23 * 31
 assert divisors(1426) == [1, 2, 23, 31, 46, 62, 713, 1426]
 assert [d % 7 for d in divisors(1426)] == [1, 2, 2, 3, 4, 6, 6, 5]
 assert forced(9982, 7)
+assert not isprime(1426) and vp(factorial(1426), 7) > 0
 done("grp.sylow.eg-order-9982")
 
 # --- grp.sylow.eg-unforced-orders -------------------------------------------------------
@@ -203,6 +205,7 @@ assert 10000 == 2 ** 4 * 5 ** 4 and allowed(10000, 2) == [1, 5, 25, 125, 625]
 assert allowed(10000, 5) == [1, 16]
 odd_unforced = [n for n in UNF if n % 2 == 1]
 assert odd_unforced[:3] == [105, 315, 351]
+assert 7 % 3 == 1 and 21 % 5 == 1 and 15 % 7 == 1 and 5 % 2 == 1 and 16 % 5 == 1
 done("grp.sylow.eg-unforced-orders")
 
 # --- grp.sylow.eg-order-561 -------------------------------------------------------------
@@ -217,7 +220,7 @@ done("grp.sylow.eg-order-561")
 # --- grp.sylow.false-unforced-means-not-normal ------------------------------------------
 assert unforced(30) and allowed(30, 5) == [1, 6] and allowed(30, 3) == [1, 10]
 assert allowed(30, 2) == [1, 3, 5, 15]
-assert 6 * 4 + 10 * 2 == 44 > 30
+assert 6 * 4 + 10 * 2 == 44 > 30 and 4 % 3 != 0 and allowed(15, 3) == [1] and allowed(15, 5) == [1]
 G30 = {"C30": CyclicGroup(30), "D15": DihedralGroup(15),
        "S3xC5": DirectProduct(SymmetricGroup(3), CyclicGroup(5)),
        "D5xC3": DirectProduct(DihedralGroup(5), CyclicGroup(3))}
@@ -233,15 +236,33 @@ done("grp.sylow.false-unforced-means-not-normal")
 assert allowed(12, 3) == [1, 4] and n_p(A4, 3) == 4
 S3 = SymmetricGroup(3)
 assert n_p(S3, 2) == 3  # order 6 = 2 * 3, m = 3 > p = 2
+# smallest witness: below 12, p^a m with m > 1 and every prime factor of m below p forces m < p,
+# and the cases are exactly 6 at 3 and 10 at 5
+cases = []
+for n in range(2, 12):
+    for p in factorint(n):
+        a, m = split(n, p)
+        if m > 1 and all(r < p for r in factorint(m)):
+            assert m < p
+            cases.append((n, p))
+assert cases == [(6, 3), (10, 5)]
 done("grp.sylow.false-prime-factors-below-p")
 
 # --- grp.sylow.false-larger-prime-to-a-power --------------------------------------------
 assert 12 == 2 ** 2 * 3 and n_p(A4, 3) == 4 and n_p(S3, 2) == 3
+# smallest witness: every order p^j q^k < 12 with primes p < q has j = 1
+for n in range(2, 12):
+    f = factorint(n)
+    if len(f) == 2:
+        assert f[min(f)] == 1
 done("grp.sylow.false-larger-prime-to-a-power")
 
 # --- grp.sylow.false-index-a-prime-not-smallest ----------------------------------------
 H = subgroup_elements([Permutation([[0, 1]], size=3)])
-assert len(H) == 2 and len(core(S3, H)) == 1
+assert len(H) == 2 and len(core(S3, H)) == 1 and S3.order() // len(H) == 3
+t12, t13 = Permutation([[0, 1]], size=3), Permutation([[0, 2]], size=3)
+assert t13 * t12 * t13 == Permutation([[1, 2]], size=3)  # (1 3)(1 2)(1 3) = (2 3), points from 0
+assert gcd(6, factorial(3)) == 6 and min(factorint(6)) == 2
 done("grp.sylow.false-index-a-prime-not-smallest")
 
 # --- grp.sylow.false-factorial-converse -------------------------------------------------
@@ -249,6 +270,9 @@ C6 = CyclicGroup(6)
 g = C6.generators[0]
 H = subgroup_elements([g ** 3])
 assert len(H) == 2 and 6 % 2 == 0 and factorial(3) % 6 == 0 and core(C6, H) == H
+# smallest witness: orders 2, 3, 5 are prime (no proper non-trivial subgroup); in order 4 the index is 2
+# and 4 does not divide 2!
+assert all(isprime(n) for n in (2, 3, 5)) and factorial(2) % 4 != 0
 done("grp.sylow.false-factorial-converse")
 
 # =====================================================================================
@@ -267,7 +291,22 @@ assert allowed(9982, 2) == [1, 7, 23, 31, 161, 217, 713, 4991]
 assert divisors(434) == [1, 2, 7, 14, 31, 62, 217, 434] and divisors(322) == [1, 2, 7, 14, 23, 46, 161, 322]
 assert [d % 23 for d in divisors(434)] == [1, 2, 7, 14, 8, 16, 10, 20]
 assert [d % 31 for d in divisors(322)] == [1, 2, 7, 14, 23, 15, 6, 12]
+# (b): |P_7 P_23| = 161, |N| = 161 * 31 = 4991 since gcd(161, 31) = 1, index 2; orders of the generators
+assert 7 * 23 == 161 and gcd(7, 23) == 1 and gcd(161, 31) == 1 and 161 * 31 == 4991
+assert 9982 // 4991 == 2 and 9982 % 4991 == 0
+# an instance: in Z/9982, elements of orders 7, 23 and 31 add to one of order 4991
+x7, x23, x31 = 9982 // 7, 9982 // 23, 9982 // 31
+order = lambda x: 9982 // gcd(x, 9982)
+assert (order(x7), order(x23), order(x31)) == (7, 23, 31)
+assert order((x7 + x23) % 9982) == 161 and order((x7 + x23 + x31) % 9982) == 4991
 done("x.grp.sylow.forcing-a-normal-sylow.02")
+
+# --- x.grp.sylow.forcing-a-normal-sylow.03 ----------------------------------------------
+# the missing step: for primes p < q, the divisors of p are 1 and p, and 0 < p - 1 < q, so p is not 1 mod q
+for q in primerange(3, 2000):
+    for p in primerange(2, q):
+        assert divisors(p) == [1, p] and 0 < p - 1 < q and p % q != 1
+done("x.grp.sylow.forcing-a-normal-sylow.03")
 
 # --- x.grp.sylow.forcing-a-normal-sylow.04 ----------------------------------------------
 for n in range(2, 1500):
@@ -303,7 +342,7 @@ assert A(A(A(v))) == v and A((0, 1)) == (4, 4) and A(A(A((0, 1)))) == (0, 1)
 assert [w for w in F5sq if A(w) == w] == [(0, 0)]
 G75 = affine_group(F5sq, vec_add(5), lambda a, x: a(x), [A])
 assert G75.order() == 75
-assert n_p(G75, 3) == 25 and n_p(G75, 5) == 1
+assert n_p(G75, 3) == 25 and n_p(G75, 5) == 1  # also grp.sylow.eg-order-75: n_3 = 25 happens
 P5 = next(iter(sylows(G75, 5)))
 assert all(x ** 5 == Permutation(list(range(25))) for x in P5)  # the Sylow 5-subgroup has exponent 5
 assert (0 - 1) % 5 == 4 and (1 - 1 + 1) % 5 == 1  # x^2 + x + 1 has no root mod 5
@@ -325,6 +364,19 @@ S = next(iter(sylows(C3A4, 3)))
 assert len(S) == 9 and len(core(C3A4, S)) == 3
 assert factorial(4) == 24 and 36 % 24 != 0 and gcd(36, 24) == 12
 done("x.grp.sylow.forcing-a-normal-sylow.09")
+
+# --- x.grp.sylow.forcing-a-normal-sylow.10 ----------------------------------------------
+# line C fails for m = 4, p = 7 (m < p but m does not divide p - 1); p does not divide m! when m < p;
+# line H: [G : K] = m and n_p = 1 differ exactly when m > 1
+assert 4 < 7 and 6 % 4 != 0
+for p in primerange(2, 200):
+    for m in range(1, p):
+        assert factorial(m) % p != 0
+# an instance with m = 4 > 1: in C_28 at p = 7, K = S has index 4 while n_7 = 1
+C28 = CyclicGroup(28)
+S = next(iter(sylows(C28, 7)))
+assert len(S) == 7 and core(C28, S) == S and 28 // len(core(C28, S)) == 4 and n_p(C28, 7) == 1
+done("x.grp.sylow.forcing-a-normal-sylow.10")
 
 # --- x.grp.sylow.forcing-a-normal-sylow.11 ----------------------------------------------
 assert 108 == 4 * 27 and vp(factorial(4), 3) == 1 and 108 % 24 != 0
@@ -362,7 +414,8 @@ done("x.grp.sylow.forcing-a-normal-sylow.12")
 # --- x.grp.sylow.forcing-a-normal-sylow.13 ----------------------------------------------
 assert allowed(33, 3) == [1] and allowed(33, 11) == [1]
 assert allowed(51, 3) == [1] and allowed(51, 17) == [1]
-assert allowed(187, 11) == [1] and allowed(187, 17) == [1]
+assert totient(187) == 10 * 16 == 160 and 160 % 3 != 0
+assert 11 % 3 == 2 and 3 % 11 != 1 and 17 % 3 == 2 and 3 % 17 != 1
 assert 561 // 17 == 33 and 561 // 11 == 51 and 561 // 187 == 3
 done("x.grp.sylow.forcing-a-normal-sylow.13 (arithmetic only)")
 
@@ -398,6 +451,11 @@ done("x.grp.sylow.forcing-a-normal-sylow.15")
 assert n_p(G351, 13) == 27 and G351.order() == 351 and allowed(351, 13) == [1, 27]
 assert n_p(G80, 5) == 16
 assert n_p(A4, 3) == 4 and n_p(S3C3, 2) == 3
+# p = 2, q = 3, a = j = 1: F_3 x| C_2 with the generator acting by -1 is the affine group x -> +-x + b
+# on Z/3, which has order 6 and is not abelian, so it is S_3; times C_3 it is S_3 x C_3
+F3aff = affine_group(list(range(3)), lambda x, y: (x + y) % 3, lambda a, x: (a * x) % 3, [2])
+assert F3aff.order() == 6 and not F3aff.is_abelian
+assert n_p(DirectProduct(F3aff, CyclicGroup(3)), 2) == 3
 # a case with a = 2: C_3 x| C_4, the generator of C_4 acting by inversion, on the pairs (x, y) in Z/3 x Z/4
 pairs = list(product(range(3), range(4)))
 pidx = {w: i for i, w in enumerate(pairs)}

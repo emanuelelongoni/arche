@@ -887,6 +887,9 @@ for x in (R, D4.power(R, 3)):
     for y in D4.involutions():
         if y not in D4.cyclic(R):
             assert D4.conj(y, x) == D4.inv[x]
+            assert y not in D4.cyclic(x)                                 # round 2: so the eight x^p y^q are distinct
+            assert len({D4.mul(D4.power(x, p), D4.power(y, q)) for p in range(4) for q in range(2)}) == 8
+assert not Q8.abelian() and Q8.mul(I, J) == K and Q8.mul(J, I) == MK != K   # round 2: Q_8 is not abelian
 done("x.grp.classification.order-8.09")
 
 # line A; the stabilisers in the remark on line F; line G; no faithful action on fewer than 8 points
@@ -896,6 +899,15 @@ left_cosets = lambda h: {frozenset(Q8.mul(g, y) for y in h) for g in range(8)}
 for h in (Q8.cyclic(I), Q8.cyclic(J)):
     for cset in left_cosets(h):
         assert frozenset(g for g in range(8) if frozenset(Q8.mul(g, y) for y in cset) == cset) == h
+# round 2, the refutation of line F: Q_8 acting on Q_8 (8 points) and the two left cosets of <i> (2 points), ten in all
+pts = [("el", x) for x in range(8)] + [("coset", c) for c in sorted(left_cosets(Q8.cyclic(I)), key=min)]
+assert len(pts) == 10
+act = lambda g, pt: ("el", Q8.mul(g, pt[1])) if pt[0] == "el" else ("coset", frozenset(Q8.mul(g, y) for y in pt[1]))
+assert all(act(g, pt) in pts for g in range(8) for pt in pts)
+stab = lambda pt: frozenset(g for g in range(8) if act(g, pt) == pt)
+assert all(stab(pt) == {ONE} for pt in pts[:8])                       # only 1 fixes a point of the first orbit
+assert [g for g in range(8) if all(act(g, pt) == pt for pt in pts)] == [ONE]   # the action is faithful
+assert all(stab(pt) == Q8.cyclic(I) for pt in pts[8:])               # yet stabilisers <i> on the second orbit
 assert all(Q8.mul(MONE, x) != x for x in range(8))
 # a faithful action is a union of transitive ones on cosets of subgroups whose cores meet in {1};
 # every core is the subgroup itself (all are normal), and every non-trivial one contains -1

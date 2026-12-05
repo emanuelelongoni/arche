@@ -31,6 +31,7 @@ Numbers are file numbers. The blueprint's sixteen lessons become eighteen: its `
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
+| 13 plane-isometries | 16 | 34 (two rounds) | 0 | none |
 
 ## Departures from the blueprint
 

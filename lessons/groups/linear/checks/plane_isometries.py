@@ -380,6 +380,14 @@ assert comp(h, h) == tr([-2, 2]) and sp.simplify(Matrix([-2, 2]) - 2 * sqrt(2) *
 # the axis x1 + x2 = 1 is carried to itself, each point moved by (-1, 1)
 on_axis = Matrix([x1, 1 - x1])
 assert sp.expand(apply(h, on_axis) - on_axis) == Matrix([-1, 1]) and sp.expand(sum(apply(h, on_axis)) - 1) == 0
+# "Where else": the reflection in the x1-axis and the rotation through theta about C = (c1, c2), in either
+# order, give t_a Ref(-+ theta/2) whose a has component 2 c2 sin(theta/2) along the mirror direction;
+# this is non-zero (a glide reflection) exactly when C is off the mirror and theta is not a multiple of 2 pi
+rot_C = comp(tr(C), lin(Rot(theta)), tr(-C))
+for sgn, gg in ((-1, comp(lin(Ref(0)), rot_C)), (1, comp(rot_C, lin(Ref(0))))):
+    assert mat_eq(gg[0], Ref(sgn * theta / 2))
+    u_s = Matrix([cos(sgn * theta / 2), sin(sgn * theta / 2)])
+    assert is_zero((gg[1].T * u_s)[0] - 2 * c2 * sin(theta / 2))
 done("x.grp.linear.plane-isometries.10")
 
 # --- x.grp.linear.plane-isometries.11 ------------------------------------------------------------

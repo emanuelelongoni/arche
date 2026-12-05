@@ -13,13 +13,13 @@ assumes:
   - id: grp.cosets.lagrange
     reason: A subgroup of odd order holds only elements of odd order, so an involution lies outside it; subgroups of coprime orders meet only in e.
   - id: grp.cosets.index-two-normal
-    reason: The cyclic subgroup of order m in a group of order 2m has index 2, so it is normal; the same for the subgroup of order 15 found by counting.
+    reason: The cyclic subgroup of order m in a group of order 2m has index 2, so it is normal; the same for the subgroup of order 15 found by counting, and for the subgroup K of Exercise 3(a).
   - id: grp.sylow.existence
     reason: Proof A on order 30 takes a subgroup of order 3 and one of order 5.
   - id: grp.cosets.quotient-group
-    reason: The proofs on order 2m and on a cyclic half work in a quotient of order 2 by a subgroup of index 2.
+    reason: The proofs on order 2m and on a cyclic half work in a quotient of order 2 by a subgroup of index 2; so does Exercise 3(a).
   - id: grp.cosets.product-formula
-    reason: Proof A on order 30 counts the product of a subgroup of order 3 and one of order 5 as 15 elements; Exercises 8 and 12 count products the same way.
+    reason: Proof A on order 30 counts the product of a subgroup of order 3 and one of order 5 as 15 elements; Exercises 8 and 12 count products the same way, and Exercise 15(a) finds |PL| = 42.
   - id: grp.homs.first-isomorphism
     reason: The kernel of a homomorphism onto a group of order 2 has index 2, in the proof of the theorem on order 2m and in Exercise 9.
   - id: grp.homs.aut-of-cyclic
@@ -39,19 +39,19 @@ assumes:
   - id: grp.products.internal-direct-product
     reason: Exercise 8 recognises D_30 as D_15 x C_2 from a central subgroup of order 2 and a normal subgroup of index 2; Exercise 15 recognises C_2 x H the same way.
   - id: grp.foundations.commuting-coprime-orders
-    reason: In C_m1 x D_m2 the element (c, r) has order m1 m2, the components commuting and their orders being coprime.
+    reason: In C_m1 x D_m2 the element (c, r) has order m1 m2, the components commuting and their orders being coprime; in Exercise 2(b) an involution commuting with an element of order 5 gives one of order 10.
   - id: grp.classification.standard-invariants
     reason: Isomorphic groups have centres of the same order and the same number of elements of each order; used for every claim that two groups differ.
   - id: grp.classification.twist-congruence
     reason: Conjugating b a b^-1 = a^t repeatedly gives b^k a b^-k = a^(t^k), so b^2 in <a> forces t^2 = 1 modulo m.
   - id: grp.classification.twist-determines-the-group
-    reason: Part 3 of the theorem on a cyclic half identifies every group with twist t with the model of that twist; its normal form a^i b^j computes the centre and the involutions.
+    reason: Part 3 of the theorem on a cyclic half identifies every group with twist t with the model of that twist; its normal form a^i b^j computes the centre and the involutions; Exercise 15(c) applies it with n = 6 to a normal subgroup of order 7 and a cyclic complement of order 6.
   - id: grp.classification.dihedral-from-inverting-involution
     reason: The model C_1 x D_m is D_m, and Exercises 8 and 13 name a dihedral group from an element of order n and an involution inverting it.
   - id: grp.classification.eg-order-15
     reason: The subgroup of order 15 of a group of order 30 is cyclic; Exercise 3(b) uses that every group of order 15 is abelian.
   - id: grp.classification.eg-order-21
-    reason: The example of order 42 and Exercise 15 take the two groups of order 21 from it, C_21 and C_7 x| C_3 with twist 2; the false statement on centres takes C_7 x| C_3 as the non-abelian group of order 21.
+    reason: The example of order 42 and Exercise 15 take the two groups of order 21 from it, C_21 and C_7 x| C_3 with twist 2; the false statement on centres and Exercise 3(b) take C_7 x| C_3 as the non-abelian group of order 21.
   - id: grp.classification.twist-up-to-generator-change
     reason: The remark after the proof on a cyclic half contrasts with it; Exercise 15 replaces a generator of order 6 by its fifth power to identify the two faithful twists.
   - id: grp.classification.order-6
@@ -71,7 +71,7 @@ assumes:
   - id: grp.classification.order-12
     reason: The same false statement uses the list of the five groups of order 12 to show that A_4 is the only one of them without a subgroup of order 6.
   - id: grp.classification.order-18
-    reason: Exercises 11, 13 and 14 use the five groups of order 18 and their numbers of involutions and centres.
+    reason: Exercises 11, 13 and 14 use the five groups of order 18 and their numbers of involutions and centres; the false statement on a cyclic half names two more witnesses from the list.
   - id: grp.zoo.dn
     reason: D_15, D_5, D_3 = S_3 and D_m in general, with r of order m, an involution s and s r s^-1 = r^-1.
   - id: grp.zoo.s3
@@ -131,7 +131,7 @@ connections:
     reason: For order 4m with m odd an involution is an even permutation of the group, and A_4 has no subgroup of index 2.
 checks:
   scripts: [checks/order_30.py]
-  attack: {date: 2026-12-05, objections: 18, open: 0, note: "one round: round 1 (2026-12-05) read the whole lesson, 18 objections, all resolved"}
+  attack: {date: 2026-12-05, objections: 24, open: 0, note: "two rounds: round 1 read the whole lesson, 18 objections; round 2 re-derived the units changed in round 1 (the theorems on order 2m and on a cyclic half with their proofs and remarks, Proof B and the comparison, the table of the four groups, the false statement on order 4m, Exercises 1, 2, 3, 4, 6, 8, 9, 10, 14 and 15, the front matter) and spot-checked the rest, 6 objections; all 24 resolved"}
 ---
 
 # The four groups of order 30, and groups of order twice an odd number
@@ -217,7 +217,7 @@ The argument of part 1 works whenever $G$ has an element $g$ whose regular permu
 <!-- unit: kind=proof id=grp.classification.twice-odd-with-cyclic-half.proof-twist-then-model of=grp.classification.twice-odd-with-cyclic-half check=attacked -->
 **Proof of the theorem on a cyclic half: find the twist, solve for it, build a model of each solution.**
 
-*Idea.* Everything outside the cyclic half acts on it by the same power $a \mapsto a^t$, and $t^2 \equiv 1$. The congruence splits prime by prime into "fix" or "invert". A direct product of a cyclic group (where $b$ fixes) and a dihedral group (where $b$ inverts) realises each choice, and the twist fixes the group by the theorem of lesson 4. When $t \not\equiv 1$ the centre is the part of the cyclic half that $b$ fixes, and its order tells the twists apart.
+*Idea.* Everything outside the cyclic half acts on it by the same power $a \mapsto a^t$, and $t^2 \equiv 1$. The congruence splits prime by prime into "fix" or "invert". A direct product of a cyclic group (where $b$ fixes) and a dihedral group (where $b$ inverts) realises each choice, and the twist fixes the group by [[grp.classification.twist-determines-the-group]]. When $t \not\equiv 1$ the centre is the part of the cyclic half that $b$ fixes, and its order tells the twists apart.
 
 *Part 1.* $\langle a \rangle$ has $m$ elements and index $2$, so it is normal ([[grp.cosets.index-two-normal]]), and $G = \langle a \rangle \cup \langle a \rangle b$ for any $b$ outside it. Fix such a $b$. Since $\langle a \rangle$ is normal, $b a b^{-1} = a^t$ for some $t$ coprime to $m$ ([[grp.classification.twist-congruence]], part 3). Every other element outside $\langle a \rangle$ is $a^i b$ for some $i$, and since $\langle a \rangle$ is abelian,
 
@@ -418,11 +418,13 @@ Each $b_i$ is an involution, which is not a power of $a$ since $a$ has odd order
 
 (b) In $D_{15}$, with rotation $r$ of order $15$ and reflection $s$, the elements of order $5$ are the rotations $r^{3i}$ with $i \not\equiv 0 \pmod 5$, and the involutions are the $15$ reflections $r^j s$. Conjugation by a reflection inverts every rotation: $(r^j s)\, r^k\, (r^j s)^{-1} = r^j r^{-k} r^{-j} = r^{-k}$. Since $r^{3i}$ has odd order, $r^{-3i} \ne r^{3i}$. So no involution of $D_{15}$ commutes with an element of order $5$. ($C_3 \times D_5$ is a second witness; in $C_{30}$ and $C_5 \times S_3$ the statement holds.)
 
+A second route reads the answer from the table in [[grp.classification.eg-four-groups-of-order-30]]. In any group, an involution $b$ commutes with an element $x$ of order $5$ exactly when the group has an element of order $10$. If they commute, $bx$ has order $2 \cdot 5 = 10$, the two factors commuting and having coprime orders ([[grp.foundations.commuting-coprime-orders]]). Conversely, if $y$ has order $10$, then $y^5$ is an involution and $y^2$ has order $5$, and both are powers of $y$, so they commute. The table lists no element of order $10$ in $D_{15}$ or in $C_3 \times D_5$, and $4$ and $12$ of them in $C_{30}$ and $C_5 \times S_3$.
+
 (c) By [[grp.classification.twice-odd-index-two]] a group of order $70 = 2 \cdot 35$ has a subgroup $K$ of order $35$, and $K$ is the set of elements of odd order; an element of order $35$ has odd order, so it lies in $K$. A group of order $35$ is cyclic ([[grp.sylow.order-pq]]: $5$ does not divide $7 - 1$). A cyclic group of order $35$ has exactly $\varphi(35) = \varphi(5)\,\varphi(7) = 4 \cdot 6 = 24$ elements of order $35$, the powers $a^i$ with $i$ coprime to $35$.
 
-**Techniques.** [[tech.count-elements-by-order]].
+**Techniques.** [[tech.count-elements-by-order]], [[tech.compute-order-as-lcm]] (the second route of (b)).
 
-**Where else.** The same count of generators gives the rows of [[grp.classification.eg-table-up-to-15]]; it is the start of [[grp.foundations.totient-sum]].
+**Where else.** The same count of generators gives the rows of [[grp.classification.eg-table-up-to-15]]; it is the start of [[grp.foundations.totient-sum]]. The order of a product of commuting elements of coprime orders is also found in the models of [[grp.classification.twice-odd-with-cyclic-half.proof-twist-then-model]].
 
 </details>
 
@@ -441,11 +443,11 @@ Each $b_i$ is an involution, which is not a power of $a$ since $a$ has odd order
 
 (a) $K$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and $G/K$ is a group of order $2$ ([[grp.cosets.quotient-group]]), with $K$ as its identity. The cosets $xK$ and $yK$ are both the other element of $G/K$, whose square is the identity; so $xyK = (xK)(yK) = K$ and $xy \in K$. (This part does not use that $m$ is odd.)
 
-(b) The smallest odd order with a non-abelian group is $21$: every odd $m < 21$ is $1$, a prime, $9 = 3^2$ or $15$, and the groups of these orders are abelian (a group of prime order is cyclic, a group of order $9$ is abelian by [[grp.pgroups.order-p-squared]], and a group of order $15$ is cyclic by [[grp.classification.eg-order-15]]); $C_7 \rtimes C_3$ is non-abelian of order $21$. So take $G = C_2 \times (C_7 \rtimes C_3)$, of order $42$, whose subgroup of index $2$ is $C_7 \rtimes C_3$.
+(b) The smallest odd order with a non-abelian group is $21$: every odd $m < 21$ is $1$, a prime, $9 = 3^2$ or $15$, and the groups of these orders are abelian (a group of prime order is cyclic, a group of order $9$ is abelian by [[grp.pgroups.order-p-squared]], and a group of order $15$ is cyclic by [[grp.classification.eg-order-15]]); $C_7 \rtimes C_3$ is non-abelian of order $21$ ([[grp.classification.eg-order-21]]). So take $G = C_2 \times (C_7 \rtimes C_3)$, of order $42$. Its elements of odd order are those of $\lbrace e \rbrace \times (C_7 \rtimes C_3)$, so by part 2 of [[grp.classification.twice-odd-index-two]] this is its only subgroup of order $21$, that is of index $2$; whichever $K$ is taken, it is $C_7 \rtimes C_3$, which is not abelian.
 
 (c) In $C_6 = \langle g \rangle$, $m = 3$ and $K = \langle g^2 \rangle$; the element $g$ is outside $K$ and has order $6$.
 
-(d) Let $L \le G$ have odd order. The order of each element of $L$ divides $|L|$ ([[grp.cosets.lagrange]]), so it is odd. By part 2 of [[grp.classification.twice-odd-index-two]], $K$ is the set of elements of $G$ of odd order, so every element of $L$ lies in $K$.
+(d) Let $L \le G$ have odd order. The order of each element of $L$ divides $|L|$ ([[grp.cosets.lagrange]]), so it is odd. The given $K$ has order $m$, so by part 2 of [[grp.classification.twice-odd-index-two]] it is the only subgroup of order $m$, the subgroup of part 1 of that theorem, and it is the set of elements of $G$ of odd order. So every element of $L$ lies in $K$.
 
 **Techniques.** None from the registry. Part (a) computes in the quotient of order $2$, part (d) applies the theorem directly, and (b) and (c) are settled by the smallest witnesses at hand.
 
@@ -583,7 +585,7 @@ Both groups in (a) have order $90$, and both in (b) have order $60$. The centre 
 </details>
 
 <!-- unit: kind=exercise id=x.grp.classification.order-30.09 form=order-lines marking=rule level=2 check=attacked -->
-**Exercise 9.** Six of the eight lines below, put in the right order, prove: *a group $G$ of order $4m$, with $m$ odd, that has an element of order $4$ has a normal subgroup of index $2$.* Give the order, and say which two lines do not belong and why.
+**Exercise 9.** Permutations compose right to left: $(\sigma\tau)(y) = \sigma(\tau(y))$. Six of the eight lines below, put in the right order, prove: *a group $G$ of order $4m$, with $m$ odd, that has an element of order $4$ has a normal subgroup of index $2$.* Give the order, and say which two lines do not belong and why.
 
 - A. Each of these $4$-cycles, $(x\ \ gx\ \ g^2x\ \ g^3x)$, equals the product $(x\ \ g^3x)(x\ \ g^2x)(x\ \ gx)$ of three transpositions, so it is odd.
 - B. By Cayley's theorem $x \mapsto \lambda_x$ is a homomorphism; following it by the sign gives a homomorphism $\varepsilon$ from $G$ to the group with elements $1$ and $-1$, and $\varepsilon(g) = -1$ by the line before.
@@ -607,7 +609,7 @@ The hypothesis "an element of order $4$" is needed: in $A_4$ there is none, ever
 
 **Techniques.** [[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]].
 
-**Where else.** The case of an involution is Proof of [[grp.classification.twice-odd-index-two]] and [[x.grp.actions.n-factorial.13]]; the general form, with an element of order $2^j$ generating a Sylow $2$-subgroup, is the remark after that proof.
+**Where else.** The case of an involution is the proof of [[grp.classification.twice-odd-index-two]] and [[x.grp.actions.n-factorial.13]]; the general form, with an element of order $2^j$ generating a Sylow $2$-subgroup, is the remark after that proof.
 
 </details>
 
@@ -748,7 +750,7 @@ Conversely, if $K$ is abelian and $b$ inverts it, then $(hb)^2 = h (b h b^{-1}) 
 <details>
 <summary>Solution</summary>
 
-(a) $H$ has exactly one subgroup $P$ of order $7$ ([[grp.classification.eg-order-21]]), so every automorphism of $H$ maps $P$ to itself. $H$ is normal in $G$ (index $2$), so conjugation by any $g \in G$ restricts to an automorphism of $H$ and maps $P$ onto $P$: $P$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). The elements of order $3$ have odd order, so they lie in $H$; $H$ has $7$ subgroups of order $3$ (the number divides $7$ and is $1$ modulo $3$, and it is not $1$, since otherwise both Sylow subgroups of $H$ would be normal and $H$ would be their direct product, which is abelian), so $G$ has $7$ Sylow $3$-subgroups. These are conjugate in $G$ ([[grp.sylow.conjugacy]]), so the normaliser $L = N_G(C)$ of one of them, $C$, which is its stabiliser under conjugation, has index $7$ and order $6$ ([[grp.actions.orbit-stabiliser]]). $P \cap L = \lbrace e \rbrace$ by orders, and $|PL| = 42$ by [[grp.cosets.product-formula]], so $G = PL$.
+(a) $H$ has exactly one subgroup $P$ of order $7$ ([[grp.classification.eg-order-21]]), so every automorphism of $H$ maps $P$ to itself. $H$ is normal in $G$ (index $2$), so conjugation by any $g \in G$ restricts to an automorphism of $H$ and maps $P$ onto $P$: $P$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). The elements of order $3$ have odd order, so they lie in $H$, which, being of order $21$, is the set of elements of odd order of $G$ (part 2 of [[grp.classification.twice-odd-index-two]]); $H$ has $7$ subgroups of order $3$ (the number divides $7$ and is $1$ modulo $3$, and it is not $1$, since otherwise both Sylow subgroups of $H$ would be normal and $H$ would be their direct product, which is abelian), so $G$ has $7$ Sylow $3$-subgroups. These are conjugate in $G$ ([[grp.sylow.conjugacy]]), so the normaliser $L = N_G(C)$ of one of them, $C$, which is its stabiliser under conjugation, has index $7$ and order $6$ ([[grp.actions.orbit-stabiliser]]). $P \cap L = \lbrace e \rbrace$ by orders, and $|PL| = 42$ by [[grp.cosets.product-formula]], so $G = PL$.
 
 (b) Let $a$ generate $P$ and $c$ generate $C$. Since $H$ is not abelian, $c a c^{-1} = a^s$ with $s \not\equiv 1 \pmod 7$; $s$ is $2$ or $4$. Conjugation gives a homomorphism from $L$ to $\mathrm{Aut}(P)$, the units modulo $7$, an abelian group; $c$ is sent to $s \ne 1$. A group of order $6$ is $C_6$ or $S_3$ ([[grp.classification.order-6]]). In $S_3$ the element of order $3$ is a commutator, $(1\,2)(1\,2\,3)(1\,2)^{-1}(1\,2\,3)^{-1} = (1\,3\,2)^2 = (1\,2\,3)$, and a homomorphism to an abelian group sends every commutator to $1$. So if $L \cong S_3$, then $c$ would act on $P$ as the identity; it does not. So $L \cong C_6$.
 
@@ -793,7 +795,7 @@ The centre of $C_2 \times H$ is $C_2 \times Z(H)$, of order $2$, as $H$ has triv
 
 **[[tech.recognise-a-product-from-inside]]: a normal subgroup and a complement make the group a product.** Used in Exercise 8 ($D_{30} \cong D_{15} \times C_2$) and Exercise 15 ($C_2 \times H$); the models $C_{m_1} \times D_{m_2}$ of the theorem on a cyclic half are recognised through the twist rather than from inside. Where else: [[grp.products.internal-direct-product]]; [[x.grp.classification.what-classifying-means.05]].
 
-**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements of coprime orders.** Used in the model of the theorem on a cyclic half ($(c, r)$ has order $m_1 m_2$). Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.products.crt]].
+**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements of coprime orders.** Used in the model of the theorem on a cyclic half ($(c, r)$ has order $m_1 m_2$) and in the second route of Exercise 2(b) ($bx$ has order $10$). Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.products.crt]].
 
 **[[tech.distinguish-by-an-invariant]]: compute something every isomorphism preserves.** Used in part 4 of [[grp.classification.twice-odd-with-cyclic-half]] (the centre), in [[grp.classification.eg-order-42-outline]], and in Exercises 8, 11 and 15. Where else: [[grp.classification.standard-invariants]]; [[grp.classification.order-4p-distinct]].
 
@@ -821,7 +823,7 @@ Exercises 3 and 7 use none of these techniques; each says so and says what it do
 
 ## Connections
 
-- **What the results use.** The theorem on order $2m$ uses only Cayley's theorem, the sign of a permutation and an involution ([[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]]); the actions cluster sets its first half as [[x.grp.actions.n-factorial.13]]. The theorem on a cyclic half uses the twist of lesson 4 ([[grp.classification.twist-congruence]], [[grp.classification.twist-determines-the-group]]) and the Chinese remainder theorem ([[grp.products.crt]]). The theorem on order $30$ uses both, and Proof A uses the Sylow counts ([[grp.sylow.counting]]).
+- **What the results use.** The theorem on order $2m$ uses only Cayley's theorem, the sign of a permutation and an involution ([[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]]); the actions cluster sets its first half as [[x.grp.actions.n-factorial.13]]. The theorem on a cyclic half uses the twist ([[grp.classification.twist-congruence]], [[grp.classification.twist-determines-the-group]]) and the Chinese remainder theorem ([[grp.products.crt]]). The theorem on order $30$ uses both, and Proof A uses the Sylow counts ([[grp.sylow.counting]]).
 - **What they generalise.** The theorem on a cyclic half has the groups of order $2p$ as its case $m = p$ ([[grp.classification.order-2p]]): two solutions, $C_{2p}$ and $D_p$. Order $30$ is its case $m = 15$, and orders $66$, $70$ and $130$ are further cases.
 - **What they contrast with.** At order $18 = 2 \cdot 9$ the subgroup of index $2$ need not be cyclic, and three of the five groups ([[grp.classification.order-18]]) lie outside the theorem on a cyclic half; at order $42$ the subgroup of index $2$ may be non-abelian and two of the six groups lie outside it. At order $4m$ the subgroup of index $2$ need not exist ([[grp.classification.false-four-times-odd-index-two]]). For order $pq$ several twists give one group ([[grp.classification.twist-up-to-generator-change]]); for order $2m$ each twist gives its own group.
 - **The same idea elsewhere.** Proof A on order $30$ is the counting argument that every group of order $pqr$ has a normal Sylow subgroup ([[grp.sylow.order-pqr]]). The theorem on order $2m$ is the case of the prime $2$ and a Sylow subgroup of order $2$ of Burnside's normal complement theorem, which this library has not yet written; iterating its proof gives the case of a cyclic Sylow $2$-subgroup, while the general theorem needs transfer.
@@ -853,6 +855,15 @@ Exercises 3 and 7 use none of these techniques; each says so and says what it do
 17. [[x.grp.classification.order-30.03]], *nit.* The statement did not ask for a proof or a witness, though the solution gave both. *Fixed:* it now asks for them. [[x.grp.classification.order-30.08]] had the same omission and now asks for a proof or an invariant that separates the groups.
 18. [[x.grp.classification.order-30.15]], *What else*, *nit.* "The groups $x \mapsto ux + v$ of $\mathbb{F}_p$ have trivial centre" fails for $p = 2$. *Fixed:* it now says $p \ge 3$ and that for $p = 2$ the group has order $2$. The script checks $p = 2, 3, 5, 7$.
 
+**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined in full the units changed in round 1 and those it found worth re-deriving: [[grp.classification.twice-odd-index-two]]; [[grp.classification.twice-odd-index-two.proof-regular-representation]] with the remark after it; [[grp.classification.twice-odd-with-cyclic-half]] with the paragraph after it; [[grp.classification.twice-odd-with-cyclic-half.proof-twist-then-model]] with its *Idea* and the remark after it; [[grp.classification.order-30.proof-through-twice-odd]] with the comparison of the proofs; [[grp.classification.eg-four-groups-of-order-30]]; [[grp.classification.false-four-times-odd-index-two]]; Exercises 1, 2, 3, 4, 6, 8, 9, 10, 14 and 15; the front matter; the changed entries of the section on techniques and the Connections bullet on Burnside's theorem; and the answers of round 1. It spot-checked the numbers, and whether they merit their marks, of [[grp.classification.eg-orders-66-and-70]], [[grp.classification.eg-order-42-outline]], [[grp.classification.false-twice-odd-cyclic-half]], [[grp.classification.false-squarefree-cyclic]], [[grp.classification.false-nonabelian-order-30-centreless]] and Exercises 5, 11, 12 and 13. It recomputed the table of the four groups, the new parts of Exercises 1, 2, 8, 9 and 15, the subgroups of order $6$ at order $12$, Exercise 3(b), the affine groups of $\mathbb{F}_p$ for $p \le 7$ and the instance of Exercise 10, and re-derived by hand the proofs of the theorems on order $2m$ and on a cyclic half and Exercises 3, 4(c), 9, 10, 14 and 15; it found them all right, and found every "Fixed" answer of round 1 applied as described. So the text that round 1 rewrote, including Exercise 10's new step 5, has now been attacked. It raised 6 objections: no error, no gap, 1 unclear point and 5 nits. Each was checked before it was answered; all 6 are resolved by a change, none is open, and no unit is disputed. The changes of this round (in Exercises 2, 3, 9 and 15, the *Idea* of the proof on a cyclic half, the front matter and this record) were not attacked again; the script was rerun and asserts the new instance claims.
+
+1. Exercises 2, 3, 8, 9 and 10, the paragraph after [[grp.classification.twice-odd-with-cyclic-half]], the remarks after its proof and after the proof on order $2m$, and `checks.attack`, *unclear (overclaim).* These carried `attacked` although their text was written after round 1, and the record said the changes were not attacked again; Exercise 10's rewrite had no check of any kind. *Fixed:* this round is recorded here and in `checks.attack`, which now names both rounds and what each examined. The attacker re-derived these units in this round, so `attacked` on them is now true of their present text. No unit gains `script`: Exercises 2, 3, 9 and 10 make claims about every group of an order, or prove a general statement, and the script checks them only on instances.
+2. [[x.grp.classification.order-30.02]], part (b), *nit.* An involution commutes with an element of order $5$ exactly when the group has an element of order $10$, and the table in [[grp.classification.eg-four-groups-of-order-30]] lists none in $D_{15}$ or $C_3 \times D_5$, so (b) can be read off in one step. *Fixed:* the solution now gives this as a second route, proving the equivalence both ways and naming the table, and tags [[tech.compute-order-as-lcm]] for it; the entry for that technique and the reason for [[grp.foundations.commuting-coprime-orders]] name the new use. The question is kept, since the first route, through the inverting reflections, is a different argument. The script asserts the equivalence on the four groups and the counts $4, 0, 12, 0$ of elements of order $10$.
+3. [[x.grp.classification.order-30.09]], line A, *nit.* $(x\ \ g^3x)(x\ \ g^2x)(x\ \ gx) = (x\ \ gx\ \ g^2x\ \ g^3x)$ holds when permutations compose right to left (recomputed: it sends $x \mapsto gx \mapsto g^2x \mapsto g^3x \mapsto x$), and left to right it gives the inverse $4$-cycle; the lesson did not state its convention. In *Where else* "is Proof of" was garbled. *Fixed:* the statement of the exercise now opens with the convention, $(\sigma\tau)(y) = \sigma(\tau(y))$, as in the library's format; *Where else* now reads "the proof of". The script's check of line A uses the same convention, and a comment there says so.
+4. Front matter `assumes` and citations, *nit.* The reasons omitted uses of [[grp.cosets.quotient-group]] and [[grp.cosets.index-two-normal]] (Exercise 3(a)), [[grp.cosets.product-formula]] (Exercise 15(a)), [[grp.classification.twist-determines-the-group]] (Exercise 15(c), with $n = 6$) and [[grp.classification.order-18]] (the false statement on a cyclic half); Exercise 3(b) used that $C_7 \rtimes C_3$ is non-abelian of order $21$ without citation; Exercise 15(a) put the elements of order $3$ in $H$ without citing part 2 of [[grp.classification.twice-odd-index-two]]. *Fixed:* each of these five reasons now names the use; Exercise 3(b) cites [[grp.classification.eg-order-21]], whose reason now names it; Exercise 15(a) says that $H$, of order $21$, is the set of elements of odd order, citing part 2.
+5. [[x.grp.classification.order-30.03]], part (d), *nit.* The statement takes $K$ to be any subgroup of index $2$, while part 2 of [[grp.classification.twice-odd-index-two]] speaks of the $K$ of part 1. *Fixed:* the solution now says that the given $K$ has order $m$, so by part 2 it is the only subgroup of order $m$ and is the set of elements of odd order. Part (b) had the same silent step and now says that $C_7 \rtimes C_3$ is the only subgroup of index $2$ of $C_2 \times (C_7 \rtimes C_3)$, by the same part 2.
+6. [[grp.classification.twice-odd-with-cyclic-half.proof-twist-then-model]], *Idea*, *nit.* "By the theorem of lesson 4" named a lesson by number. *Fixed:* it cites [[grp.classification.twist-determines-the-group]]. The Connections bullet that said "the twist of lesson 4" now cites the two units alone.
+
 **Script.** `checks/order_30.py` builds every group it needs as an explicit multiplication table: the twisted groups $G_t$ of order $2m$ from the rule $(a^i b^j)(a^k b^l) = a^{i + t^j k} b^{j + l}$, cyclic and dihedral groups, direct products, permutation groups in $S_3$, $S_4$ and $S_8$, the generalised dihedral group of $C_3 \times C_3$, the groups $C_7 \rtimes C_3$ and $F_{42}$ (also as maps $x \mapsto ux + v$ of $\mathbb{F}_7$), and the affine groups of $\mathbb{F}_p$ for $p \le 7$. It asserts, unit by unit:
 
 - the pair: the orders of $r$, $s$, $a$, $b$, $a^5$, $a^3$, the twists $14$ and $11$, the twists $4$ in $C_3 \times D_5$ and $1$ in $C_{30}$, and the four solutions $1, 4, 11, 14$ modulo $15$;
@@ -860,6 +871,6 @@ Exercises 3 and 7 use none of these techniques; each says so and says what it do
 - [[grp.classification.false-nonabelian-order-30-centreless]]: the centres of the witnesses and of $D_3$, $D_5$, $D_7$, $C_7 \rtimes C_3$ and $D_{15}$, and the orders $\gcd(t - 1, 15)$;
 - Exercises 1, 7 and 8: every stated answer and step, among them the centraliser of $a$ in $S_8$ (by search over all $40320$ permutations), the element orders of $S_8$ (over all partitions of $8$), the decompositions $\langle v \rangle \times \langle u, (2\,3) \rangle$ and $\langle u \rangle \times \langle v, (5\,8)(6\,7) \rangle$, the solutions modulo $45$ and $63$ with explicit isomorphisms onto the products named, $C_3 \times C_{30}$, the centres in Exercise 8(a) and (b), and the isomorphism $C_2 \times D_{15} \cong D_{30}$.
 
-It also checks, as instances only, the units that do not carry `script`: the three parts of [[grp.classification.twice-odd-index-two]] on $21$ groups of order $2m$; the four parts of [[grp.classification.twice-odd-with-cyclic-half]] for every odd $m$ from $3$ to $45$ (the count $2^k$, the bijection with factorisations, the common twist of all outside elements, the centre and involution counts, and for $m \le 35$ an explicit isomorphism onto the model); for [[grp.classification.order-30]] that the four groups have the stated twists and are pairwise distinct; the Sylow numbers, solutions, centres, involutions and models of [[grp.classification.eg-orders-66-and-70]]; the twists, centres, involutions and distinct invariants of the six groups of [[grp.classification.eg-order-42-outline]]; the witnesses of the three false statements that lost the mark, with the groups of orders $4$ and $12$ having a subgroup of index $2$ except $A_4$; and the stated answers of Exercises 2 to 6, 9 and 11 to 15 on every group the lesson names (for Exercise 3(d) on the groups of order at most $30$). The completeness of the lists at orders $30$, $42$, $66$, $70$ and $130$, the minimality claims, and the universal parts of the exercises rest on the proofs, not on the script. Exercise 10 is an argument, and the script does not check it.
+It also checks, as instances only, the units that do not carry `script`: the three parts of [[grp.classification.twice-odd-index-two]] on $21$ groups of order $2m$; the four parts of [[grp.classification.twice-odd-with-cyclic-half]] for every odd $m$ from $3$ to $45$ (the count $2^k$, the bijection with factorisations, the common twist of all outside elements, the centre and involution counts, and for $m \le 35$ an explicit isomorphism onto the model); for [[grp.classification.order-30]] that the four groups have the stated twists and are pairwise distinct; the Sylow numbers, solutions, centres, involutions and models of [[grp.classification.eg-orders-66-and-70]]; the twists, centres, involutions and distinct invariants of the six groups of [[grp.classification.eg-order-42-outline]]; the witnesses of the three false statements that lost the mark, with the groups of orders $4$ and $12$ having a subgroup of index $2$ except $A_4$; and the stated answers of Exercises 2 to 6, 9 and 11 to 15 on every group the lesson names (for Exercise 2(b) also the equivalence of its second route on the four groups of order $30$) (for Exercise 3(d) on the groups of order at most $30$). The completeness of the lists at orders $30$, $42$, $66$, $70$ and $130$, the minimality claims, and the universal parts of the exercises rest on the proofs, not on the script. Exercise 10 is an argument, and the script does not check it.
 
 The units marked `script` are the pair, [[grp.classification.eg-four-groups-of-order-30]], [[grp.classification.false-nonabelian-order-30-centreless]], and Exercises 1, 7 and 8. Every other unit is marked `attacked` only.

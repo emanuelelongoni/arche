@@ -520,6 +520,9 @@ def inv_commutes_with_5(G):
     return any(G.mul(b, f) == G.mul(f, b) for b in G.involutions() for f in range(len(G)) if G.order(f) == 5)
 assert [inv_commutes_with_5(G) for G in FOUR] == [True, False, True, False]
 assert all(D15.conj(x, y) == D15.inv(y) for x in D15.involutions() for y in D15.closure([r]))
+# second route of (b): an involution commutes with an element of order 5 iff there is an element of order 10
+assert [inv_commutes_with_5(G) for G in FOUR] == [G.stats().get(10, 0) > 0 for G in FOUR]
+assert [G.stats().get(10, 0) for G in FOUR] == [4, 0, 12, 0]
 # (c) every group of order 70 checked here (the four with cyclic half) has 24 elements of order 35; phi(35) = 24
 assert sylow_options(35, 7) == [1] and sylow_options(35, 5) == [1] and (7 - 1) % 5 != 0
 assert sum(1 for i in range(35) if gcd(i, 35) == 1) == 24 == 4 * 6
@@ -618,6 +621,7 @@ assert iso_on_generators(C2xD15, [C2xD15.el((1, D15.e)), C2xD15.el((0, D15.el((1
 done(unit)
 
 unit = "x.grp.classification.order-30.09"
+# line A, with right-to-left composition (compose(s, t) is s after t): (1 4)(1 3)(1 2) = (1 2 3 4)
 cyc4 = cyc(4, (1, 2, 3, 4))
 assert compose(compose(cyc(4, (1, 4)), cyc(4, (1, 3))), cyc(4, (1, 2))) == cyc4 and sign(cyc4) == -1
 for G in (cyclic(12), metacyclic(3, 4, 2), cyclic(20), metacyclic(5, 4, 2), metacyclic(5, 4, 4), cyclic(28)):

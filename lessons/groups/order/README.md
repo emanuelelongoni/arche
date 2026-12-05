@@ -13,7 +13,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 5. `05-order-isomorphism.md`: Order-preserving maps and order isomorphisms
 6. `06-chains-and-antichains.md`: Chains, antichains and the chain conditions
 7. `07-zorn.md`: Zorn's lemma and how to use it
-8. `08-zorn-equivalents.md`: Why Zorn's lemma holds, and what it is equivalent to (hard) (not yet written)
+8. `08-zorn-equivalents.md`: Why Zorn's lemma holds, and what it is equivalent to (hard)
 9. `09-lattice.md`: Lattices, as orders and as algebras, and complete lattices (not yet written)
 10. `10-closure-operator.md`: Intersection-closed families, closure operators and Galois connections (not yet written)
 11. `11-subgroup-lattice.md`: The lattice of subgroups and the lattice of normal subgroups (not yet written)
@@ -31,7 +31,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 05-order-isomorphism.md | 17 | 16 | 0 | 0 | three rounds, all answered |
 | 06-chains-and-antichains.md | 18 | 14 | 0 | 0 | two rounds, all answered |
 | 07-zorn.md | 16 | 12 | 0 | 0 | two rounds, all answered |
-| 08-zorn-equivalents.md | not written | | | | |
+| 08-zorn-equivalents.md | 21 | 0 | 0 | 0 | written; first attack running |
 | 09-lattice.md | not written | | | | |
 | 10-closure-operator.md | not written | | | | |
 | 11-subgroup-lattice.md | not written | | | | |

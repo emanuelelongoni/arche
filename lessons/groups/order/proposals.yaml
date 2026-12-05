@@ -130,6 +130,50 @@ techniques:
   - grp.order.basis-exists.proof-well-order-and-keep-what-is-new
   near:
   - tech.take-a-maximal-object-by-zorn
+- id: tech.fixed-point-of-an-inflationary-map
+  name: Fixed point of an inflationary map
+  move: Make a map that improves every object that can be improved and never makes one worse, then take a fixed point; a fixed point is an object that cannot be improved.
+  instances:
+  - grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
+  - x.grp.order.zorn-equivalents.17
+  - x.grp.order.zorn-equivalents.19
+  near: []
+- id: tech.partial-objects-ordered-by-extension
+  name: Order partial objects by extension
+  move: Order the partial versions of the object sought (partial functions, well-ordered subsets, partial choice functions) by extension, and take a maximal one; maximality forces it to be total.
+  instances:
+  - grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets
+  - grp.order.zorn-equivalents.proof-round-of-implications
+  - x.grp.order.zorn-equivalents.11
+  - x.grp.order.zorn-equivalents.15
+  near: []
+- id: tech.finite-character
+  name: Check finite character
+  move: Show that membership in a family is decided by finite subsets, so that the union of any chain of members is a member.
+  instances:
+  - grp.order.tukey-finite-character.proof-finite-subsets-sit-in-one-member
+  - grp.order.zorn-equivalents.proof-round-of-implications
+  - x.grp.order.zorn-equivalents.12
+  - x.grp.order.zorn-equivalents.13
+  near: []
+- id: tech.replace-a-choice-by-a-rule
+  name: Replace a choice by a rule
+  move: Where a proof seems to choose, define the choice instead from a well-ordering, an identity element or an order already at hand, so that no axiom of choice is needed.
+  instances:
+  - grp.order.eg-choice-by-a-rule
+  - grp.order.eg-least-residues
+  - x.grp.order.zorn-equivalents.04
+  - x.grp.order.zorn-equivalents.05
+  - x.grp.order.zorn-equivalents.15
+  near: []
+- id: tech.induct-along-a-well-ordering
+  name: Induct along a well-ordering
+  move: Take the least counterexample in a well-ordering, or define an object by recursion along it, each step using only what was built before.
+  instances:
+  - x.grp.order.zorn-equivalents.06
+  - grp.order.bourbaki-witt.proof-iterate-through-the-ordinals
+  - grp.order.zorn.proof-transfinite-climb
+  near: []
 cross_cluster_proofs: []
 cross_links:
 - from: x.grp.order.zorn.12

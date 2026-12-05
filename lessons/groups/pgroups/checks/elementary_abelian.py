@@ -414,6 +414,11 @@ assert sorted(sorted(K) for K in order4) == sorted([sorted(span([(1, 0)], ns)), 
 U = span([(0, 1)], ns)
 assert U & H == {(0, 0)} and (1, 0) not in {add(w, u, ns) for w in H for u in U}
 assert join(U, (1, 0), ns) == frozenset(elements(ns)) and mult(2, (1, 0), ns) == (2, 0)
+# the set {u + b y : u in U, 0 <= b < 2} is {(0,0), (0,1), (1,0), (1,1)} and is not a subgroup ((1,0) + (1,0) = (2,0))
+Uy = {add(u, mult(b, (1, 0), ns), ns) for u in U for b in range(2)}
+assert Uy == {(0, 0), (0, 1), (1, 0), (1, 1)} and not is_subgroup(Uy, ns) and add((1, 0), (1, 0), ns) == (2, 0)
+# U + <y> = A meets W only in (2, 0) besides 0, and (2, 0) = 0 + 2y
+assert join(U, (1, 0), ns) & H == H
 done("grp.pgroups.eg-c4-times-c2-not-elementary")
 
 # --- false statements --------------------------------------------------------------------
@@ -709,6 +714,23 @@ assert all(any(frozenset(f[x] for x in K) != K for f in auts44) for K in order2)
 assert all(K <= omega_and_powers(ns, 2)[0] for K in order2)
 assert {frozenset(f[x] for x in order2[0]) for f in auts44} == set(order2)
 done("x.grp.pgroups.elementary-abelian.09")
+# (b), the family C_(p^a)^m with a >= 2, m >= 2: invertible matrices over F_p, read modulo p^a, are automorphisms,
+# every subgroup of order p lies in Omega_1 = p^(a-1) A, and these automorphisms permute those subgroups transitively
+for p, a, m in [(2, 2, 2), (3, 2, 2), (2, 3, 2), (5, 2, 2), (2, 2, 3)]:
+    q = p ** a
+    ns = (q,) * m
+    els = elements(ns)
+    om = frozenset(x for x in els if mult(p, x, ns) == zero(ns))
+    assert om == frozenset(mult(p ** (a - 1), x, ns) for x in els) and len(om) == p ** m
+    assert max(order_of(x, ns) for x in els) == q  # not elementary abelian
+    lines_ = {span([x], ns) for x in om if x != zero(ns)}
+    assert len(lines_) == gauss(m, 1, p)
+    G = gl(m, p)
+    for g in G:
+        assert len({mat_vec(g, x, q) for x in els}) == len(els)  # a bijective homomorphism of A
+    L0 = next(iter(lines_))
+    assert {frozenset(mat_vec(g, x, q) for x in L0) for g in G} == lines_
+instances("x.grp.pgroups.elementary-abelian.09", "(C_(p^a)^m for (p, a, m) = (2,2,2), (3,2,2), (2,3,2), (5,2,2), (2,2,3))")
 
 # 10: homomorphisms and surjections C_p^m -> C_p^n
 for p, m, n in [(2, 3, 2), (2, 2, 2), (2, 2, 3), (3, 2, 1), (3, 1, 2), (2, 1, 1), (3, 2, 2)]:
@@ -879,6 +901,7 @@ done("x.grp.pgroups.elementary-abelian.16")
 for r in range(2, 8):
     n = 2 ** r - 1
     assert 2 ** (n - r) * (n + 1) == 2 ** n
+assert (2 * 4, 16 * 8, 2048 * 16) == (8, 128, 32768) == (2 ** 3, 2 ** 7, 2 ** 15)
 done("x.grp.pgroups.elementary-abelian.17", "(counts; perfection checked for r = 2, 3, 4 above)")
 
 # 18: true or false on H_3

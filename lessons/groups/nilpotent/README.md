@@ -31,6 +31,7 @@ Lessons 05 to 14 are planned and are written in the second run; this list is upd
 | 02 nilpotent-groups | 16 | not yet attacked | | |
 | 03 p-groups-nilpotent | 16 | not yet attacked | | |
 | 04 commutator-calculus | 18 | not yet attacked | | |
+| 05 normaliser-condition | 17 | not yet attacked | | |
 
 ## Decisions
 

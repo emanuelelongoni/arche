@@ -852,7 +852,7 @@ Let $P$ be a Sylow $p$-subgroup of $G$ and suppose $N_G(P) \ne G$. Since $G$ is 
 | order $4$ | $6$ | $2$ | $2$ |
 | order $4$ | $12$ | $3$ | $3$ |
 
-*Pattern.* Sort a generator by its first superdiagonal $(a_{12}, a_{23}, a_{34})$. The cyclic subgroups of defect $3$ are exactly the $12$ of order $4$ whose generators have first superdiagonal $(1, 1, 0)$, $(0, 1, 1)$ or $(1, 1, 1)$: the generator has $a_{23} = 1$ and $(a_{12}, a_{34}) \ne (0, 0)$. The $12$ subgroups whose tower is longer than their defect all have order $2$, with first superdiagonal $(1, 0, 0)$, $(0, 0, 1)$ or $(1, 0, 1)$, like $w$.
+*Pattern.* Sort a generator by its first superdiagonal $(a_{12}, a_{23}, a_{34})$. The cyclic subgroups of defect $3$ are exactly the $12$ of order $4$ whose generators have first superdiagonal $(1, 1, 0)$, $(0, 1, 1)$ or $(1, 1, 1)$: the generator has $a_{23} = 1$ and $(a_{12}, a_{34}) \ne (0, 0)$. The $12$ subgroups whose tower is longer than their defect are exactly the subgroups of order $2$ whose generator has first superdiagonal $(1, 0, 0)$, $(0, 0, 1)$ or $(1, 0, 1)$, like $w$.
 
 *What else a reader might find.* In $D_4$ and $D_8$ every subgroup has defect equal to the number of steps of its tower (Exercise 2); $U$ is the first group in this lesson where they differ. The tower measures how fast one can climb using the largest possible step each time; the defect measures the shortest climb, and the closure series, which descends from the top, finds it.
 

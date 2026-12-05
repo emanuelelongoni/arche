@@ -22,6 +22,18 @@ assumes:
     reason: The proof of free-quotient-splits uses the universal property of a free group, both the existence and the uniqueness of the homomorphism extending a map on the basis.
   - id: grp.cosets.product-formula
     reason: Several solutions find the order of a complement as |G|/|N| from |NK| = |N||K|/|N ∩ K|.
+  - id: grp.extensions.equivalence-is-isomorphism
+    reason: The step from (b) to (c) of the proof of split-iff-complement builds an equivalence from the standard extension to the given one and uses that equivalence of extensions is symmetric.
+  - id: grp.extensions.outer-action
+    reason: The remark under split-iff-complement identifies the action φ, for an abelian kernel, with the action of Q on N by conjugation by lifts.
+  - id: grp.classification.order-up-to-7
+    reason: The minimality claims in the witnesses to false-split-means-direct and false-complement-passes-down run through the list of groups of order at most 7.
+  - id: grp.cosets.dedekind-law
+    reason: The solutions of Exercises 5(a) and 8 intersect the factorisation G = NK with a subgroup by Dedekind's law.
+  - id: grp.foundations.subgroups-of-cyclic
+    reason: The solution of Exercise 9 uses that a cyclic group has exactly one subgroup of each order dividing its order.
+  - id: grp.pgroups.maximal-subgroups
+    reason: The solution of Exercise 10 uses that a maximal subgroup of a finite p-group is normal of index p.
 techniques: [tech.split-with-a-section, tech.rule-out-a-complement-by-element-orders, tech.recognise-a-product-from-inside, tech.build-a-semidirect-product, tech.apply-dedekind-modular-law, tech.extend-from-a-free-basis, tech.test-against-infinite-groups, tech.define-on-generators-and-check-relations, tech.map-into-a-product-by-components, tech.trap-a-commutator-in-two-normal-subgroups, tech.supplement-a-maximal-subgroup, tech.compare-sizes-to-force-equality, tech.tabulate-and-guess]
 connections:
   - from: grp.extensions.split-iff-complement
@@ -50,7 +62,7 @@ connections:
     reason: A complement of N passes to every subgroup containing N and to every quotient by a normal subgroup inside N, but not to a smaller normal subgroup.
 checks:
   scripts: [checks/split_extensions.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 10, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # Split extensions, sections and complements
@@ -65,11 +77,11 @@ For a homomorphism $\varphi : Q \to \mathrm{Aut}(N)$, the semidirect product $N 
 
 $$1 \longrightarrow N \xrightarrow{\ \iota\ } N \rtimes_\varphi Q \xrightarrow{\ p\ } Q \longrightarrow 1, \qquad \iota(n) = (n, e), \quad p(n, x) = x .$$
 
-Both maps are homomorphisms: $(n, e)(m, e) = (n\, \varphi(e)(m), e) = (nm, e)$ because $\varphi(e)$ is the identity of $N$, and $p$ reads off the second coordinate, which multiplies as in $Q$. The kernel of $p$ is $N \times \lbrace e \rbrace = \iota(N)$. When $\varphi$ is trivial this is the direct product $N \times Q$ with its two obvious maps, the *direct-product extension*.
+Both maps are homomorphisms: $(n, e)(m, e) = (n\, \varphi(e)(m), e) = (nm, e)$ because $\varphi(e)$ is the identity of $N$, and $p$ reads off the second coordinate, which multiplies as in $Q$. The kernel of $p$ is $N \times \lbrace e \rbrace = \iota(N)$. When $\varphi$ is trivial this is the direct product $N \times Q$ with the maps $n \mapsto (n, e)$ and $(n, x) \mapsto x$, the *direct-product extension*.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.extensions.pair-d4-and-q8-over-c4 check=script -->
+<!-- unit: kind=pair id=grp.extensions.pair-d4-and-q8-over-c4 check=attacked,script -->
 **Two groups of order 8 over a cyclic subgroup of order 4.**
 
 *Case 1: $D_4$ and its rotations.* The symmetries of a square form $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$, where $r$ is a quarter turn, $s$ is a reflection and $s r s^{-1} = r^{-1}$. Let $N = \langle r \rangle$, of order $4$ and index $2$, hence normal. The quotient $D_4 / N$ has order $2$. Conjugation by any element outside $N$ inverts $N$: $s r s^{-1} = r^{-1}$, and $(r^i s) r (r^i s)^{-1} = r^i (s r s^{-1}) r^{-i} = r^{-1}$. The reflection $s$ has order $2$, so $\langle s \rangle = \lbrace e, s \rbrace$ is a subgroup. It meets $N$ only in $e$, and $N \langle s \rangle$ contains all eight elements $r^i$ and $r^i s$. So the quotient, a group of order $2$, has a copy inside $D_4$ that sits beside $N$.
@@ -89,28 +101,28 @@ So the kernel, the quotient and the action do not decide whether the quotient ca
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.extensions.section check=none -->
+<!-- unit: kind=definition id=grp.extensions.section check=attacked -->
 **Definition (section).** Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. A *section* is a function $s : Q \to G$ with $\pi(s(x)) = x$ for every $x \in Q$. It is *normalised* if $s(e) = e$.
 
 A section is the same thing as a *transversal* of $i(N)$: a subset of $G$ containing exactly one element of each coset of $i(N)$. The cosets of $i(N)$ are the fibres $\pi^{-1}(x)$, so choosing $s(x)$ in the fibre over each $x$ is choosing one element of each coset, and $s \mapsto s(Q)$ is a bijection from sections to transversals. (Left and right cosets of $i(N)$ coincide, since $i(N)$ is normal.) A section always exists; when $Q$ is infinite, choosing one element from each fibre uses the axiom of choice. If $N$ and $Q$ are finite, each fibre has $|N|$ elements, so there are $|N|^{|Q|}$ sections, of which $|N|^{|Q| - 1}$ are normalised.
 
 A section is not required to be a homomorphism, and in general none is.
 
-<!-- unit: kind=definition id=grp.extensions.split-extension check=none -->
+<!-- unit: kind=definition id=grp.extensions.split-extension check=attacked -->
 **Definition (split extension).** An extension $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ *splits*, or is a *split extension*, if some section $s : Q \to G$ is a homomorphism. Such a section is a *homomorphic section*, or a *splitting*. A homomorphic section is normalised, because a homomorphism sends $e$ to $e$, and it is injective, because $s(x) = s(y)$ gives $x = \pi(s(x)) = \pi(s(y)) = y$.
 
-<!-- unit: kind=theorem id=grp.extensions.split-iff-complement check=none -->
+<!-- unit: kind=theorem id=grp.extensions.split-iff-complement check=attacked -->
 **Theorem (three faces of splitting).** Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. The following are equivalent.
 
 - (a) The extension splits.
 - (b) $i(N)$ has a complement in $G$: a subgroup $K$ with $i(N) \cap K = \lbrace e \rbrace$ and $i(N) K = G$ ([[grp.products.complement]]).
 - (c) The extension is equivalent to the standard extension $1 \to N \to N \rtimes_\varphi Q \to Q \to 1$ of some homomorphism $\varphi : Q \to \mathrm{Aut}(N)$.
 
-Moreover, the rule $s \mapsto s(Q)$ is a bijection from the set of homomorphic sections to the set of complements of $i(N)$. Its inverse sends a complement $K$ to $(\pi|_K)^{-1}$, where $\pi|_K : K \to Q$ is the restriction of $\pi$, which is an isomorphism. In particular every complement of $i(N)$ is isomorphic to $Q$.
+Moreover, the rule $s \mapsto s(Q)$ is a bijection from the set of homomorphic sections to the set of complements of $i(N)$. Its inverse sends a complement $K$ to $(\pi|_K)^{-1}$, where $\pi|_K : K \to Q$ is the restriction of $\pi$, which is an isomorphism. In particular every complement of $i(N)$ is isomorphic to $Q$. And for a complement $K$, with $t = (\pi|_K)^{-1}$, the extension is equivalent to the standard extension of the homomorphism $\varphi : Q \to \mathrm{Aut}(N)$ given by $\varphi(x)(n) = i^{-1}\big(t(x)\, i(n)\, t(x)^{-1}\big)$, through the isomorphism $\theta : N \rtimes_\varphi Q \to G$, $\theta(n, x) = i(n)\, t(x)$. So $\varphi(x)$ is conjugation by the element of $K$ lying over $x$, carried to $N$ by $i$.
 
-The homomorphism $\varphi$ in (c) may depend on the complement chosen; see [[grp.extensions.eg-s3-times-c2]]. When $N$ is abelian it does not: it is the action of $Q$ on $N$ by conjugation by lifts ([[grp.extensions.outer-action]]).
+The homomorphism $\varphi$ obtained in this way may depend on the complement chosen; see [[grp.extensions.eg-s3-times-c2]]. When $N$ is abelian it does not: it is the action of $Q$ on $N$ by conjugation by lifts ([[grp.extensions.outer-action]]).
 
-<!-- unit: kind=theorem id=grp.extensions.retraction-gives-direct-product check=none -->
+<!-- unit: kind=theorem id=grp.extensions.retraction-gives-direct-product check=attacked -->
 **Theorem (retractions and direct products).** Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. The following are equivalent.
 
 - (a) There is a *retraction*: a homomorphism $r : G \to N$ with $r \circ i = \mathrm{id}_N$.
@@ -119,14 +131,14 @@ The homomorphism $\varphi$ in (c) may depend on the complement chosen; see [[grp
 
 Moreover, $r \mapsto \ker r$ is a bijection from retractions to normal complements of $i(N)$. When these conditions hold the extension splits. The converse fails: a homomorphic section alone gives only a semidirect product ([[grp.extensions.false-split-means-direct]]).
 
-<!-- unit: kind=theorem id=grp.extensions.free-quotient-splits check=none -->
+<!-- unit: kind=theorem id=grp.extensions.free-quotient-splits check=attacked -->
 **Theorem (a free quotient splits).** Let $F$ be a free group on a set $X$ ([[grp.free.free-group]]), and let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} F \to 1$ be an extension. For every choice of elements $g_x \in G$ with $\pi(g_x) = x$, one for each $x \in X$, there is exactly one homomorphic section $s$ with $s(x) = g_x$ for all $x \in X$, and every homomorphic section arises in this way. In particular the extension splits and $G$ is isomorphic to $N \rtimes_\varphi F$ for some $\varphi$.
 
 The case where $X$ has one element is the case $F \cong \mathbb{Z}$: if $G/M$ is infinite cyclic for a normal subgroup $M$, then $M$ has a complement, namely the subgroup generated by any element of $G$ whose coset generates $G/M$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.extensions.split-iff-complement.proof-image-of-the-section of=grp.extensions.split-iff-complement check=none -->
+<!-- unit: kind=proof id=grp.extensions.split-iff-complement.proof-image-of-the-section of=grp.extensions.split-iff-complement check=attacked -->
 **Proof that the three faces agree.**
 
 *Idea.* A homomorphic section carries $Q$ isomorphically onto its image, and that image is a complement. Conversely, $\pi$ restricted to a complement is an isomorphism onto $Q$, whose inverse is a homomorphic section, and writing every element as (element of $i(N)$)(element of the complement) identifies $G$ with a semidirect product.
@@ -152,7 +164,7 @@ using $i(\varphi(x)(m)) = t(x)\, i(m)\, t(x)^{-1}$ and $t(xy) = t(x) t(y)$. It i
 *Uses.* [[grp.extensions.extension]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.products.complement]], [[grp.products.semidirect-product]].
 *Packaging.* A cycle of three implications, then a check that two maps are mutually inverse. The step from (b) to (c) is [[grp.products.internal-semidirect-product]] with the maps $i$ and $\pi$ kept in view; all three steps rest on the one idea in the Idea line, so this is one proof, not three.
 
-<!-- unit: kind=proof id=grp.extensions.retraction-gives-direct-product.proof-kernel-of-the-retraction of=grp.extensions.retraction-gives-direct-product check=none -->
+<!-- unit: kind=proof id=grp.extensions.retraction-gives-direct-product.proof-kernel-of-the-retraction of=grp.extensions.retraction-gives-direct-product check=attacked -->
 **Proof A: the kernel of the retraction is the complement.**
 
 *Idea.* The kernel of a retraction is a normal subgroup that meets $i(N)$ only in $e$ and, with it, fills $G$; conversely a normal complement commutes with $i(N)$, so projecting onto $i(N)$ is a homomorphism.
@@ -172,7 +184,7 @@ Write $\bar N = i(N)$.
 *Uses.* [[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]].
 *Packaging.* Direct; (a) and (c) are shown equivalent, then (c) gives (b) and (b) gives (a).
 
-<!-- unit: kind=proof id=grp.extensions.retraction-gives-direct-product.proof-map-into-the-product of=grp.extensions.retraction-gives-direct-product check=none -->
+<!-- unit: kind=proof id=grp.extensions.retraction-gives-direct-product.proof-map-into-the-product of=grp.extensions.retraction-gives-direct-product check=attacked -->
 **Proof B: map $G$ into $N \times Q$ by its two components.**
 
 *Idea.* A retraction $r$ and the quotient map $\pi$ are two homomorphisms out of $G$, so together they give one homomorphism $G \to N \times Q$; it is an isomorphism compatible with both ends.
@@ -188,16 +200,16 @@ Write $\bar N = i(N)$.
 *Uses.* [[grp.products.product-universal-property]], [[grp.products.direct-product]], [[grp.products.normal-trivial-intersection-commute]].
 *Packaging.* Direct; a cycle of three implications.
 
-**Comparing the two proofs.** Both need the same small fact for (c) implies (a): two normal subgroups with trivial intersection commute. They differ in how the direct product appears. Proof A finds the complement first, as the kernel of $r$, and gets the direct product by quoting the semidirect-product theorem with a trivial action; it shows where the complement comes from and why it is unique given $r$. Proof B writes down the isomorphism $g \mapsto (r(g), \pi(g))$ at once and never mentions a complement until it needs one; it shows that the equivalence is built from the two maps the problem supplies. Proof B generalises better: whenever two homomorphisms out of $G$ have kernels that meet only in $e$, the same map into the product is injective, and a count or a direct argument then gives surjectivity; [[grp.products.crt]] is proved in this way. Proof A is the one that survives when only a homomorphic section is given: its first half still produces a complement, though no longer a normal one.
+**Comparing the two proofs.** Both need the same small fact for (c) implies (a): two normal subgroups with trivial intersection commute. They differ in how the direct product appears. Proof A finds the complement first, as the kernel of $r$, and gets the direct product by quoting the semidirect-product theorem with a trivial action; it shows where the complement comes from and why it is unique given $r$. Proof B writes down the isomorphism $g \mapsto (r(g), \pi(g))$ at once and never mentions a complement until it needs one; it shows that the equivalence is built from the two maps the problem supplies. Proof B generalises better: whenever two homomorphisms out of $G$ have kernels that meet only in $e$, the same map into the product is injective, and a count or a direct argument then gives surjectivity; [[grp.products.crt]] is proved in this way. Proof A's route, find a complement first and then quote the semidirect-product theorem, is the one that survives when only a homomorphic section is given: the image of the section is a complement, by the step from (a) to (b) of the proof of [[grp.extensions.split-iff-complement]], and quoting that theorem gives a semidirect product whose action need no longer be trivial. Proof B has nothing to start from, since without a retraction there is no first component.
 
-<!-- unit: kind=proof id=grp.extensions.free-quotient-splits.proof-lift-a-basis of=grp.extensions.free-quotient-splits check=none -->
+<!-- unit: kind=proof id=grp.extensions.free-quotient-splits.proof-lift-a-basis of=grp.extensions.free-quotient-splits check=attacked -->
 **Proof that a free quotient splits.**
 
 *Idea.* A homomorphism out of a free group may send the basis anywhere, so send each basis element to a chosen lift of itself; the composite with $\pi$ then agrees with the identity on the basis, hence everywhere.
 
 Since $\pi$ is surjective, for each $x \in X$ the fibre $\pi^{-1}(x)$ is not empty, and we choose $g_x$ in it (for infinite $X$ this uses the axiom of choice). By the universal property of the free group $F$ on $X$ ([[grp.free.free-group]]), there is exactly one homomorphism $s : F \to G$ with $s(x) = g_x$ for every $x \in X$. Now $\pi \circ s : F \to F$ and $\mathrm{id}_F$ are two homomorphisms that agree on $X$, because $\pi(s(x)) = \pi(g_x) = x$. By the uniqueness half of the universal property, applied to the map $X \to F$ sending each $x$ to itself, they are equal. So $s$ is a homomorphic section with $s(x) = g_x$, and it is the only homomorphism with these values on $X$.
 
-Conversely, any homomorphic section $s'$ satisfies $\pi(s'(x)) = x$, so it arises from the choice $g_x = s'(x)$.
+Conversely, any homomorphic section $s'$ satisfies $\pi(s'(x)) = x$, so $g_x = s'(x)$ is an admissible choice; and $s'$ agrees on $X$ with the homomorphism $s$ built from that choice, so $s' = s$ by the uniqueness half of the universal property.
 
 By [[grp.extensions.split-iff-complement]], the extension is then equivalent to a standard extension $1 \to N \to N \rtimes_\varphi F \to F \to 1$, and in particular $G \cong N \rtimes_\varphi F$.
 
@@ -210,19 +222,19 @@ No proof by a different idea is known to the writer: every proof chooses lifts o
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.extensions.eg-standard-split check=none -->
+<!-- unit: kind=example id=grp.extensions.eg-standard-split check=attacked -->
 **Example (every semidirect product splits).** In the standard extension of $\varphi : Q \to \mathrm{Aut}(N)$, the map $u(x) = (e, x)$ is a homomorphic section, as in the last step of the proof of [[grp.extensions.split-iff-complement]], and its image $\lbrace e \rbrace \times Q$ is a complement of $N \times \lbrace e \rbrace$. The dihedral group $D_n = \langle r \rangle \rtimes \langle s \rangle$ ([[grp.products.dihedral-as-semidirect]]), $S_n = A_n \rtimes \langle (1\,2) \rangle$ ([[grp.products.sn-as-semidirect]]) and every direct product are instances. In a direct product $N \times Q$ the first projection is a retraction as well.
 
-<!-- unit: kind=example id=grp.extensions.eg-s4-over-v4 check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-s4-over-v4 check=attacked,script -->
 **Example ($S_4$ over the Klein four-group).** Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a normal subgroup of $S_4$ of order $4$. A complement has order $24/4 = 6$ by the product formula. The stabiliser $H_4$ of the point $4$ is a copy of $S_3$, of order $6$, and it meets $V$ only in $e$, since every non-identity element of $V$ moves every point. So $H_4$ is a complement, and by [[grp.extensions.split-iff-complement]] $S_4 \cong V \rtimes S_3$, with $S_3$ acting on $V$ by conjugation, which permutes the three non-identity elements of $V$. The complements of $V$ are exactly the four point stabilisers $H_1, H_2, H_3, H_4$; they are conjugate to one another, and none of them is normal. So by [[grp.extensions.retraction-gives-direct-product]] there is no retraction $S_4 \to V$, although the extension splits in four ways.
 
-<!-- unit: kind=example id=grp.extensions.eg-s3-times-c2 check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-s3-times-c2 check=attacked,script -->
 **Example (the action in a splitting depends on the complement).** Let $G = S_3 \times C_2$ with $C_2 = \lbrace 0, 1 \rbrace$ written additively, and $N = S_3 \times \lbrace 0 \rbrace$, with quotient of order $2$. A complement is a subgroup $\lbrace e, t \rbrace$ with $t$ of order $2$ outside $N$, so $t = (\sigma, 1)$ with $\sigma^2 = e$: there are four complements, for $\sigma = e$ and for the three transpositions. The complement generated by $(e, 1)$ is normal (it is central), and it gives the direct-product description with trivial action. The complement generated by $((1\,2), 1)$ acts on $N$ by conjugation by $(1\,2)$, which moves four of the six elements of $S_3$. So the extension is equivalent to the standard extensions of two different homomorphisms $\varphi$, one trivial and one not, and [[grp.extensions.split-iff-complement]] can say only "for some $\varphi$". This needs a non-abelian kernel: for abelian $N$, conjugation by $t(x)$ on $N$ depends only on $x$, because two lifts of $x$ differ by an element of $N$, which commutes with $N$.
 
-<!-- unit: kind=example id=grp.extensions.eg-z-squared-over-z check=none -->
+<!-- unit: kind=example id=grp.extensions.eg-z-squared-over-z check=attacked -->
 **Example (a free quotient, with many complements).** Let $\pi : \mathbb{Z}^2 \to \mathbb{Z}$, $\pi(a, b) = a + b$, with kernel $N = \lbrace (a, -a) \rbrace$. The quotient is free on the element $1$. The lifts of $1$ are the elements $(1 + k, -k)$, $k \in \mathbb{Z}$, and by [[grp.extensions.free-quotient-splits]] each gives a homomorphic section $m \mapsto (m(1 + k), -mk)$ and a complement, the subgroup it generates. These complements are all different: the one for $k$ contains exactly one element mapping to $1$, namely $(1 + k, -k)$. So $N$ has infinitely many complements, one for each element of the coset $\pi^{-1}(1)$; all are normal because $\mathbb{Z}^2$ is abelian.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-every-extension-splits check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-every-extension-splits check=attacked,script -->
 **False: "every extension splits."**
 
 *Why it is tempting.* Each coset of $N$ has elements, and one can always choose one from each; it is easy to forget that the choice must also respect multiplication.
@@ -231,7 +243,7 @@ No proof by a different idea is known to the writer: every proof chooses lifts o
 
 *Where the argument fails.* A section always exists. It is homomorphic only if $s(x)^2 = s(x^2) = s(e) = e$ for the generator $x$ of the quotient, that is, only if some lift of $x$ has order $2$. Both lifts of $x$, namely $1$ and $3$, have order $4$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-split-means-direct check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-split-means-direct check=attacked,script -->
 **False: "a split extension of $N$ by $Q$ has middle group $N \times Q$."**
 
 *Why it is tempting.* A homomorphic section puts a copy of $Q$ inside $G$ beside $N$, and every element is then a product of an element of $N$ and an element of the copy, as in a direct product.
@@ -240,16 +252,16 @@ No proof by a different idea is known to the writer: every proof chooses lifts o
 
 *Where the argument fails.* Products $nk$ multiply as $(nk)(n'k') = n (k n' k^{-1}) \cdot k k'$. The factor $k n' k^{-1}$ equals $n'$ only if the complement centralises $N$. In $S_3$ conjugation by $(1\,2)$ inverts $A_3$. The extra hypothesis that the complement is normal is exactly what [[grp.extensions.retraction-gives-direct-product]] adds.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-complement-passes-down check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-complement-passes-down check=attacked,script -->
 **False: "if a proper normal subgroup $N$ of $G$ has a complement, then so has every normal subgroup of $G$ contained in $N$."**
 
 *Why it is tempting.* A complement does pass to every subgroup that contains $N$ (Exercise 8) and to every quotient $G/M$ with $M \le N$ normal ([[grp.products.complements-in-intermediate-and-quotient]]). Smaller normal subgroups look as though they should be easier to complement.
 
 *Witness.* $G = C_4 \times C_2$, written additively. Let $N = C_4 \times \lbrace 0 \rbrace = \langle (1, 0) \rangle$, which has the complement $\lbrace 0 \rbrace \times C_2 = \langle (0, 1) \rangle$. Let $M = \langle (2, 0) \rangle \le N$, normal since $G$ is abelian. A complement of $M$ would have order $4$. The subgroups of order $4$ are $\langle (1, 0) \rangle$, $\langle (1, 1) \rangle$ and $\langle (2, 0), (0, 1) \rangle$, and each contains $(2, 0)$: $2 \cdot (1, 1) = (2, 0)$. So $M$ has no complement. The dihedral group $D_4$ is a second witness: $\langle r \rangle$ has the complement $\langle s \rangle$, and the centre $\langle r^2 \rangle$ lies in all three subgroups of order $4$. Order $8$ is the least possible: in a group of order at most $7$ (the cyclic groups, $V_4$ and $S_3$, by [[grp.classification.order-up-to-7]]) every normal subgroup has a complement except the subgroup of order $2$ in $C_4$, and the only normal subgroup of $C_4$ containing it and different from $C_4$ is itself, which has no complement.
 
-*Where the argument fails.* If $K$ complements $N$ and $M \le N$, the candidate complement of $M$ would be something like $K$ enlarged by a complement of $M$ inside $N$. But $M$ need not have a complement inside $N$: here $N \cong C_4$ and $M$ is its subgroup of order $2$, the first witness again.
+*Where the argument fails.* A complement of $M$ in $G$ would pass down to the intermediate subgroup $N$: by Exercise 8, applied to $M \le N \le G$, if $L$ complements $M$ in $G$ then $N \cap L$ complements $M$ in $N$. So $M$ can have a complement in $G$ only if it already has one inside $N$, and the complement $K$ of $N$ does not help with that. Here $N \cong C_4$ and $M$ is its subgroup of order $2$, which has no complement in $N$ ([[grp.extensions.false-every-extension-splits]]); so $M$ has none in $G$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-abstract-product-means-split check=none -->
+<!-- unit: kind=false-statement id=grp.extensions.false-abstract-product-means-split check=attacked -->
 **False: "if $G$ is isomorphic to $N \times (G/N)$, then $N$ has a complement in $G$."**
 
 *Why it is tempting.* The isomorphism type of $G$ is that of the direct-product extension, which splits; it seems that the splitting should be visible in $G$.
@@ -258,7 +270,7 @@ No proof by a different idea is known to the writer: every proof chooses lifts o
 
 *Where the argument fails.* An isomorphism $G \cong N \times (G/N)$ need not carry the subgroup $N$ to $N \times 0$, nor be compatible with the quotient map; [[grp.extensions.retraction-gives-direct-product]] asks for an *equivalence*, which is compatible with both. For finite abelian groups the statement is true (Exercise 13), and the proof there counts homomorphisms, which is where finiteness enters.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-free-abelian-quotient-splits check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-free-abelian-quotient-splits check=attacked,script -->
 **False: "an extension whose quotient is free abelian splits."** (The hypothesis "free" in [[grp.extensions.free-quotient-splits]], weakened to "free abelian".)
 
 *Why it is tempting.* A free abelian group also has a basis, and homomorphisms out of it may also send the basis anywhere, provided the images commute.
@@ -277,7 +289,7 @@ so no two such elements commute. So $N$ has no complement.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the following, with $N$ the named normal subgroup and $\pi : G \to G/N$ the quotient map, find the number of sections, of normalised sections and of homomorphic sections.
 
 (a) $G = C_4 = \lbrace 0, 1, 2, 3 \rbrace$, $N = \lbrace 0, 2 \rbrace$.
@@ -301,7 +313,7 @@ In each case the quotient has order $2$, say $\lbrace e, x \rbrace$, and there a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.02 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.02 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 2.** Supply the missing statement, with its reason, in this proof that if $s$ is a homomorphic section of $\pi : G \to Q$, with kernel $N$, then $G = N\, s(Q)$.
 
 > Let $g \in G$ and put $x = \pi(g)$. Then $\underline{\qquad\qquad}$, so $n = g\, s(x)^{-1}$ lies in $N$. Hence $g = n\, s(x) \in N\, s(Q)$.
@@ -319,7 +331,7 @@ Reason: $\pi$ is a homomorphism, so $\pi(g\, s(x)^{-1}) = \pi(g)\, \pi(s(x))^{-1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** For every normal subgroup $N$ of $D_4 = \langle r, s \rangle$ (with $r^4 = s^2 = e$ and $s r s^{-1} = r^{-1}$), and then for every normal subgroup of $Q_8$, find the number of complements of $N$. Include $N = \lbrace e \rbrace$ and $N = G$.
 
 <details>
@@ -343,7 +355,7 @@ The normal subgroups of $D_4$ and of $Q_8$ are those listed ([[grp.zoo.d4]], [[g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.04 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.04 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 4.** True or false? Give a proof or a witness for each.
 
 (a) For every $n \ge 2$, the extension $1 \to A_n \to S_n \to \lbrace \pm 1 \rbrace \to 1$ given by the sign splits.
@@ -372,7 +384,7 @@ The two false cases share one reason: in $\mathbb{Q}$, and so in $\mathbb{Z}$, a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $N$ be a normal subgroup of $G$ with a complement $K$. True or false? Give a proof or a witness for each.
 
 (a) For every normal subgroup $M$ of $G$ with $M \le N$, the subgroup $N/M$ has a complement in $G/M$.
@@ -399,7 +411,7 @@ The two false cases share one reason: in $\mathbb{Q}$, and so in $\mathbb{Z}$, a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.06 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.06 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 6.** Find a group $G$ with a normal subgroup $N$ of order $2$ such that $G/N \cong A_4$ and $N$ has no complement in $G$.
 
 <details>
@@ -411,11 +423,11 @@ The two false cases share one reason: in $\mathbb{Q}$, and so in $\mathbb{Z}$, a
 
 *Only one element of order $2$.* Let $A \in G$ with $A^2 = I$. Then $(A - I)(A + I) = 0$. If $A \ne \pm I$, neither factor is $0$, so both are singular non-zero matrices: $A$ has an eigenvector with eigenvalue $1$ and one with eigenvalue $-1$, which are independent, so in that basis $A$ is diagonal with entries $1, -1$, and $\det A = -1 \ne 1$. So the only elements with $A^2 = I$ are $\pm I$, and $-I$ is the only element of order $2$.
 
-*The quotient is $A_4$.* $G$ permutes the four lines through $0$ in $\mathbb{F}_3^2$ (each line is $\lbrace 0, v, -v \rbrace$ for a non-zero $v$, and $9 - 1 = 8$ non-zero vectors give $4$ lines). A matrix fixing every line has every non-zero vector as an eigenvector, so it is a scalar $\lambda I$; with $\lambda^2 = \det = 1$ this means $\lambda = \pm 1$. So the kernel of $G \to S_4$ is $N$, and $G/N$ is isomorphic to a subgroup of $S_4$ of order $12$. That subgroup has index $2$ in $S_4$, so it is normal and contains the square of every element of $S_4$. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, so the subgroup contains the eight $3$-cycles, which with $e$ and the three products of two disjoint transpositions make up $A_4$; having order $12$, it is $A_4$.
+*The quotient is $A_4$.* $G$ permutes the four lines through $0$ in $\mathbb{F}_3^2$ (each line is $\lbrace 0, v, -v \rbrace$ for a non-zero $v$, and $9 - 1 = 8$ non-zero vectors give $4$ lines). A matrix fixing every line has every non-zero vector as an eigenvector, so it is a scalar $\lambda I$; with $\lambda^2 = \det = 1$ this means $\lambda = \pm 1$. So the kernel of $G \to S_4$ is $N$, and $G/N$ is isomorphic to a subgroup of $S_4$ of order $12$. That subgroup has index $2$ in $S_4$, so it is normal and contains the square of every element of $S_4$. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, so the subgroup contains the eight $3$-cycles. Every product of two disjoint transpositions is the square of a $4$-cycle, for example $(1\,3)(2\,4) = (1\,2\,3\,4)^2$, so the subgroup contains those three as well. With $e$ these are the twelve elements of $A_4$, so the subgroup contains $A_4$; having order $12$, it is $A_4$.
 
 *No complement.* A complement $K$ would be isomorphic to $G/N \cong A_4$ ([[grp.extensions.split-iff-complement]]), and $A_4$ contains $(1\,2)(3\,4)$, of order $2$. So $K$ would contain an element of order $2$; the only one is $-I \in N$, which contradicts $N \cap K = \lbrace I \rbrace$.
 
-The split extension with the same kernel and quotient is $C_2 \times A_4$, which has seven elements of order $2$.
+The split extension with the same kernel and quotient is $C_2 \times A_4$: it is $C_2 \rtimes_\varphi A_4$ for some $\varphi : A_4 \to \mathrm{Aut}(C_2)$, and $\mathrm{Aut}(C_2)$ is trivial, so $\varphi$ is trivial. Writing $C_2 = \lbrace e, c \rbrace$, it has seven elements of order $2$, namely $(c, e)$ and, for each of the three involutions $v$ of $A_4$, the elements $(e, v)$ and $(c, v)$.
 
 **Techniques.** [[tech.rule-out-a-complement-by-element-orders]].
 
@@ -423,7 +435,7 @@ The split extension with the same kernel and quotient is $C_2 \times A_4$, which
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.07 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.07 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 7.** The following argument claims that $Q_8$ splits over its centre $Z = \lbrace 1, -1 \rbrace$. Exactly one step is wrong. Which, and why?
 
 > Let $\pi : Q_8 \to Q_8 / Z$ be the quotient map, and put $a = \pi(i)$, $b = \pi(j)$.
@@ -448,7 +460,7 @@ No repair is possible: every element of $Q_8$ outside $Z$ has order $4$, so no l
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** The lines below, put in the right order, prove: if $K$ is a complement of a normal subgroup $N$ of $G$, and $H$ is a subgroup with $N \le H \le G$, then $H \cap K$ is a complement of $N$ in $H$. Two lines do not belong. Give the order, and name the two lines that do not belong.
 
 - **A.** Next, it remains to show that $N(H \cap K) = H$. Dedekind's law, applied to the subgroups $N$, $K$ and $H$ with $N \le H$, gives $N(K \cap H) = NK \cap H$.
@@ -474,7 +486,7 @@ Line B is false in general: a complement need not be normal (in $S_3$ the comple
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $n \ge 1$, let $d$ divide $n$, and let $N$ be the subgroup of order $d$ of the cyclic group $C_n$. Prove that $N$ has a complement in $C_n$ if and only if $\gcd(d, n/d) = 1$.
 
 <details>
@@ -496,7 +508,7 @@ For example, the subgroup of order $2$ of $C_4$ has no complement ($\gcd(2, 2) =
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.10 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.10 form=prove marking=judged level=3 check=attacked -->
 **Exercise 10.** Let $P$ be a finite $p$-group, $p$ a prime, and let $\Phi(P)$ be the intersection of all maximal subgroups of $P$. Let $N$ be a normal subgroup of $P$ of order $p$. Prove that $N$ has a complement in $P$ if and only if $N \not\le \Phi(P)$.
 
 <details>
@@ -514,7 +526,7 @@ In the second half the complement found is normal, so by [[grp.extensions.retrac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $N$ be a normal subgroup of $G$ with $G/N$ infinite cyclic.
 
 (a) Fix a generator $c$ of $G/N$; it is a coset of $N$, so a subset of $G$. Show that $t \mapsto \langle t \rangle$ is a bijection from the set $c$ to the set of complements of $N$.
@@ -533,7 +545,7 @@ In the second half the complement found is normal, so by [[grp.extensions.retrac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.12 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.12 form=explore marking=judged level=3 check=attacked -->
 **Exercise 12.** For $n \ge 3$ let $Z$ be the centre of the dihedral group $D_n = \langle r, s \rangle$ of order $2n$.
 
 (a) For $n = 3, 4, \dots, 12$, decide whether $Z$ has a complement in $D_n$.
@@ -557,17 +569,17 @@ and "yes" for every odd $n$.
 
 Now $r^{n/2} \in \langle r \rangle$ always, so $\langle r \rangle$ is never a complement. And $r^{n/2}$ is an even power of $r$ exactly when $n/2$ is even (the powers $r^k$, $0 \le k < n$, are distinct, and $n$ is even, so "even power" is well defined). So if $n \equiv 0 \pmod 4$ all three candidates contain $Z$, and there is no complement. If $n \equiv 2 \pmod 4$, then $Z$ meets $R_2 \cup s R_2$ and $R_2 \cup rs R_2$ only in $e$; each has order $n$, so by the product formula it is a complement. $\blacksquare$
 
-(c) When $n \equiv 2 \pmod 4$, the complement $K = \langle r^2, s \rangle$ has index $2$, so it is normal, and by [[grp.extensions.retraction-gives-direct-product]] $D_n \cong Z \times K$. Here $r^2$ has order $n/2$ and $s r^2 s^{-1} = r^{-2}$, so $K \cong D_{n/2}$. So $D_n \cong C_2 \times D_{n/2}$ when $n/2$ is odd: $D_6 \cong C_2 \times S_3$, $D_{10} \cong C_2 \times D_5$.
+(c) When $n \equiv 2 \pmod 4$, the complement $K = \langle r^2, s \rangle$ has index $2$, so it is normal, and by [[grp.extensions.retraction-gives-direct-product]] $D_n \cong Z \times K$. Here $r^2$ has order $n/2$ and $s r^2 s^{-1} = r^{-2}$, so $K \cong D_{n/2}$. So $D_n \cong C_2 \times D_{n/2}$ when $n/2$ is odd: $D_6 \cong C_2 \times S_3$, $D_{10} \cong C_2 \times D_5$. When $n$ is odd, $Z = \lbrace e \rbrace$ and its only complement is $D_n$ itself, which is normal, so the description is $D_n = \lbrace e \rbrace \times D_n$, with nothing gained.
 
 *What else a reader might find.* A complement of a central subgroup is always normal, since it is normalised by itself and centralised by the central subgroup, which together give $G$; so a split central extension is direct ([[grp.extensions.split-central-is-direct]]). Comparing with Exercise 9: the centre of $D_n$ behaves like the subgroup of order $2$ in $C_n$, complemented exactly when $2$ and $n/2$ are coprime.
 
 **Techniques.** [[tech.tabulate-and-guess]].
 
-**Where else.** The same table-then-proof route is taken for the subgroups of $C_n$ in Exercise 9. Showing that a subgroup of index $2$ contains every square is the first step in finding the subgroups of index $2$ of [[grp.zoo.dn]] and of [[grp.zoo.s4]] (Exercise 6).
+**Where else.** The same table-then-proof route is taken for the subgroups of $C_n$ in Exercise 9. Showing that a subgroup of index $2$ contains every square is the first step in finding the subgroups of index $2$ of [[grp.zoo.dn]] and of [[grp.zoo.s4]], and it is used for $S_4$ in Exercise 6 of this lesson.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.13 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.split-extensions.13 form=prove marking=judged level=4 check=attacked -->
 **Exercise 13.** Let $G$ be a finite abelian group and $N$ a subgroup, and suppose that $G$ is isomorphic to $N \times (G/N)$, by some isomorphism about which nothing else is known. Prove that $N$ has a complement in $G$, so that $G = N \times K$ internally.
 
 <details>
@@ -587,7 +599,7 @@ Hence the image of $\Pi$ has $|\mathrm{Hom}(Q, Q)|$ elements and is a subset of 
 
 **Techniques.** [[tech.compare-sizes-to-force-equality]].
 
-**Where else.** Counting homomorphisms to detect a structure is the method of [[grp.products.hom-counts-determine-group]] and of [[grp.products.cancellation]], whose infinite failure [[grp.products.false-cancellation-for-infinite-groups]] uses the same kind of group as the witness above.
+**Where else.** Counting homomorphisms to detect a structure is the method of [[grp.products.hom-counts-determine-group]] and of [[grp.products.cancellation]], whose infinite failure [[grp.products.false-cancellation-for-infinite-groups]] uses the same kind of group as the witness to [[grp.extensions.false-abstract-product-means-split]].
 
 </details>
 
@@ -630,8 +642,25 @@ Exercise 2 uses none of these techniques; its solution says so and says what it 
 
 ## Check record
 
-Written on 5 December 2026. The lesson has not yet been attacked: no second agent has re-derived its proofs or solutions, and no unit is marked `attacked`.
+Written on 5 December 2026 and attacked once the same day. Round 1 read the whole lesson, so every unit is marked `attacked`; no unit is disputed.
 
-**Script.** `checks/split_extensions.py` builds every finite group used here as an explicit multiplication (cyclic groups, $V_4$, $S_3$, $D_n$, $Q_8$, $S_4$, products, $GL_2(\mathbb{F}_p)$ and $SL_2(\mathbb{F}_3)$ as matrices) and enumerates subgroups, complements and sections by brute force. It asserts every concrete claim of the units marked `script`: the pair (orders, the action by inversion, the complement $\langle s \rangle$, no complement in $Q_8$); the examples of $S_4$ over $V_4$ (four complements, the point stabilisers, conjugate, none normal) and of $S_3 \times C_2$ (four complements, one normal, conjugation by $(1\,2)$ moving four elements); the witnesses to the false statements that every extension splits, that split means direct and that complements pass down, together with the minimality claims, checked over every group of order below $4$, $6$ and $8$ respectively as listed by [[grp.classification.order-up-to-7]]; the multiplication rule and the commutator identity for the integer Heisenberg group, symbolically; and the answers to Exercises 1, 3, 5 (the witnesses in (c) and (d)) and 6 (order $24$, the unique involution, the action on four lines with kernel $\lbrace \pm I \rbrace$ and image $A_4$, no complement).
+**Script.** `checks/split_extensions.py` builds every finite group used here as an explicit multiplication (cyclic groups, $V_4$, $S_3$, $D_n$, $Q_8$, $S_4$, products, $GL_2(\mathbb{F}_p)$ and $SL_2(\mathbb{F}_3)$ as matrices) and enumerates subgroups, complements and sections by brute force. It asserts every concrete claim of the units marked `script`: the pair (orders, the action by inversion, the complement $\langle s \rangle$, no complement in $Q_8$); the examples of $S_4$ over $V_4$ (four complements, the point stabilisers, conjugate, none normal) and of $S_3 \times C_2$ (four complements, one normal, conjugation by $(1\,2)$ moving four elements); the witnesses to the false statements that every extension splits, that split means direct and that complements pass down, together with the minimality claims, checked over every group of order below $4$, $6$ and $8$ respectively as listed by [[grp.classification.order-up-to-7]]; the multiplication rule and the commutator identity for the integer Heisenberg group, symbolically; and the answers to Exercises 1, 3, 5 (the witnesses in (c) and (d)) and 6 (order $24$, the unique involution, the action on four lines with kernel $\lbrace \pm I \rbrace$ and image $A_4$, that every element of $A_4$ is a square in $S_4$ with $(1\,3)(2\,4) = (1\,2\,3\,4)^2$, no complement, $\mathrm{Aut}(C_2)$ trivial, and seven involutions in $C_2 \times A_4$). For the false statement that complements pass down it also asserts that $M$ has no complement inside $N$.
 
-It also checks, as instances only, which do not earn the mark: that $s \mapsto s(Q)$ is a bijection from homomorphic sections onto complements for every normal subgroup of $D_4$, $Q_8$, $C_4 \times C_2$ and $S_3$ and for $S_4$ over $V_4$; Exercise 4(a) for $n \le 5$ and 4(b) for $GL_2(\mathbb{F}_p)$, $p = 2, 3, 5$; Exercise 8 for every intermediate subgroup in three groups; Exercise 9 for $n \le 24$ by brute force; Exercise 10 for nine $p$-groups; Exercise 12 for $3 \le n \le 16$; and Exercise 13 for every subgroup of every product of at most three cyclic groups of order at most $16$. The theorems, the proofs, the infinite witnesses and the exercises with general statements are marked `none`.
+It also checks, as instances only, which do not earn the mark: that $s \mapsto s(Q)$ is a bijection from homomorphic sections onto complements for every normal subgroup of $D_4$, $Q_8$, $C_4 \times C_2$ and $S_3$ and for $S_4$ over $V_4$; Exercise 4(a) for $n \le 5$ and 4(b) for $GL_2(\mathbb{F}_p)$, $p = 2, 3, 5$; Exercise 8 for every intermediate subgroup in three groups; Exercise 9 for $n \le 24$ by brute force; Exercise 10 for nine $p$-groups; Exercise 12 for $3 \le n \le 16$; and Exercise 13 for every subgroup of every product of at most three cyclic groups of order at most $16$. The theorems, the proofs, the infinite witnesses and the exercises with general statements are marked `attacked` only, without `script`.
+
+### Attack, round 1 (5 December 2026)
+
+The attacker read the whole lesson, recomputed every finite claim by brute force and re-derived every proof by hand, and found no error. It raised ten objections; all ten were checked and all ten are fixed.
+
+| No. | Unit | Severity | Objection | Answer |
+|---|---|---|---|---|
+| 1 | `grp.extensions.retraction-gives-direct-product.proof-map-into-the-product` (comparison paragraph) | unclear | Said that "the first half of Proof A" survives with only a homomorphic section, but that half uses the kernel of a retraction, which a section does not give. | Fixed. The sentence now says that Proof A's route survives (find a complement, then quote the semidirect-product theorem), the complement being the image of the section by the step from (a) to (b) of the proof of split-iff-complement; and that Proof B has nothing to start from. |
+| 2 | `grp.extensions.split-iff-complement` | gap | The statement named no particular φ, yet Proof A, the examples of $S_4$ over $V_4$ and of $S_3 \times C_2$, and the remark under the theorem cite it for the φ built from a complement. | Fixed. The "Moreover" paragraph now states that for a complement $K$, with $t = (\pi\vert_K)^{-1}$, the extension is equivalent to the standard extension of $\varphi(x)(n) = i^{-1}(t(x)\, i(n)\, t(x)^{-1})$ through $\theta(n, x) = i(n)\, t(x)$; the proof already constructs exactly this. The remark now refers to "the φ obtained in this way". |
+| 3 | `x.grp.extensions.split-extensions.06` | gap | The argument that the order-12 subgroup of $S_4$ is $A_4$ showed only that it contains $e$ and the eight 3-cycles. | Fixed. Added that every double transposition is the square of a 4-cycle, e.g. $(1\,3)(2\,4) = (1\,2\,3\,4)^2$, so the subgroup contains all of $A_4$ and, by order, equals it. The script now asserts this. |
+| 4 | Introduction | nit | "its two obvious maps". | Fixed: the maps are written out, $n \mapsto (n, e)$ and $(n, x) \mapsto x$. |
+| 5 | `x.grp.extensions.split-extensions.12` | nit | Part (c) was answered only for $n \equiv 2 \pmod 4$, though a complement also exists for odd $n$. | Fixed: a sentence for odd $n$, where $Z$ is trivial and the description is $D_n = \lbrace e \rbrace \times D_n$. |
+| 6 | `x.grp.extensions.split-extensions.12`, `x.grp.extensions.split-extensions.13` | unclear | "(Exercise 6)" read as an exercise of the zoo unit; "the witness above" in Exercise 13 pointed at nothing in that exercise. | Fixed: "Exercise 6 of this lesson", and "the witness to [[grp.extensions.false-abstract-product-means-split]]". |
+| 7 | `x.grp.extensions.split-extensions.06` | nit | "The split extension" with no reason for uniqueness. | Fixed: $\mathrm{Aut}(C_2)$ is trivial, so the only action is trivial; the seven involutions are now listed. Both are asserted by the script. |
+| 8 | `grp.extensions.false-complement-passes-down` | nit | The "where the argument fails" paragraph was hedged and did not connect the lack of a complement inside $N$ to the failure. | Fixed: by Exercise 8, a complement of $M$ in $G$ would give one of $M$ in $N$, and $M$ has none in $N \cong C_4$. The script now asserts the last fact for this $N$ and $M$. |
+| 9 | `grp.extensions.free-quotient-splits.proof-lift-a-basis` | nit | That every homomorphic section arises from a choice of lifts used the uniqueness half of the universal property without saying so. | Fixed: the sentence now says that $s'$ agrees on $X$ with the $s$ built from $g_x = s'(x)$, so $s' = s$ by uniqueness. |
+| 10 | Front matter `assumes` | nit | Six units cited in proofs, remarks or solutions were missing from `assumes`. | Fixed: added [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.outer-action]], [[grp.classification.order-up-to-7]], [[grp.cosets.dedekind-law]], [[grp.foundations.subgroups-of-cyclic]] and [[grp.pgroups.maximal-subgroups]], each with the place it is used. |

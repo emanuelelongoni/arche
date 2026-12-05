@@ -315,6 +315,9 @@ assert C4C2.closure([(0, 1)]) in C4C2.complements(N)
 assert C4C2.is_normal(M) and M <= N and C4C2.complements(M) == []
 order4 = [h for h in C4C2.subgroups() if len(h) == 4]
 assert len(order4) == 3 and all((2, 0) in h for h in order4)
+# where the argument fails: M has no complement inside N, so (by Exercise 8) none in G
+Ngrp = Group(sorted(N), C4C2.mul, (0, 0))
+assert Ngrp.complements(M) == []
 # D4 is a second witness: <r> has a complement, its subgroup <r^2> has none
 Z = D4.closure([r_(2)])
 assert D4.complements(R) and D4.complements(Z) == []
@@ -458,6 +461,18 @@ def on_lines(m):
 images = {on_lines(m) for m in SL23.elements}
 assert {m for m in SL23.elements if on_lines(m) == (0, 1, 2, 3)} == centre
 assert images == {g for g in S4.elements if sign(g) == 1}
+# the image H has index 2 in S_4, so contains every square; every 3-cycle c is (c^2)^2, and
+# every double transposition is the square of a 4-cycle, e.g. (1 3)(2 4) = (1 2 3 4)^2
+four = cycle(4, (0, 1, 2, 3))
+assert perm_mul(four, four) == cycle(4, (0, 2), (1, 3))
+squares = {perm_mul(g, g) for g in S4.elements}
+assert squares == {g for g in S4.elements if sign(g) == 1}
+double = {g for g in S4.elements if S4.order(g) == 2 and sign(g) == 1}
+assert len(double) == 3 and double <= {perm_mul(g, g) for g in S4.elements if S4.order(g) == 4}
+# Aut(C_2) is trivial, so the only split extension of C_2 by A_4 is the direct product
+C2 = cyclic(2)
+assert [f for f in product(C2.elements, repeat=2) if f[0] == C2.e and len(set(f)) == 2
+        and all(f[C2.mul(a, b)] == C2.mul(f[a], f[b]) for a in C2.elements for b in C2.elements)] == [(0, 1)]
 for m in SL23.elements:
     for k in SL23.elements:
         assert on_lines(SL23.mul(m, k)) == perm_mul(on_lines(m), on_lines(k))

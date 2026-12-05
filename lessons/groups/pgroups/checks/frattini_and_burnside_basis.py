@@ -314,7 +314,8 @@ pairs = [(x, y) for x in C4C2.elements for y in C4C2.elements if C4C2.generates(
 rule = [(x, y) for x in C4C2.elements for y in C4C2.elements
         if x not in PhiC and y not in PhiC and C4C2.coset(x, PhiC) != C4C2.coset(y, PhiC)]
 assert set(pairs) == set(rule) and len(pairs) == 24
-assert not C4C2.is_cyclic() and not D4.is_cyclic() and not D4.is_abelian()
+assert not C4C2.is_cyclic() and not D4.is_cyclic() and not D4.is_abelian() and C4C2.is_abelian()
+assert len(PhiD4) ** 2 * gl_order(2, 2) == 24  # 6 ordered bases of F_2^2 times 2^2 choices of preimages
 done("grp.pgroups.pair-d4-and-c4-times-c2")
 
 # --- grp.pgroups.eg-frattini-of-small-p-groups ----------------------------------------------
@@ -362,6 +363,10 @@ assert H27.maximal_subgroups() == {frozenset(g for g in H27.elements if g[1] == 
                                    frozenset(g for g in H27.elements if g[0] == 0),
                                    frozenset(g for g in H27.elements if g[1] == g[0]),
                                    frozenset(g for g in H27.elements if g[1] == (2 * g[0]) % 3)}
+# (a, b, c) -> (a, b) is a homomorphism onto F_3^2 with kernel Phi
+assert all(H27.mul(g, h)[:2] == ((g[0] + h[0]) % 3, (g[1] + h[1]) % 3) for g in H27.elements for h in H27.elements)
+assert frozenset(g for g in H27.elements if g[:2] == (0, 0)) == H27.frattini()
+assert sum(1 for row in table.values() if row[2] == 2) == 6
 done("grp.pgroups.eg-frattini-of-small-p-groups")
 
 # --- grp.pgroups.eg-generating-pairs-of-d4 ------------------------------------------------
@@ -388,7 +393,7 @@ def minimal_generating_sets(G, largest=4):
     return gs
 
 
-mgsD4 = minimal_generating_sets(D4)
+mgsD4 = minimal_generating_sets(D4, largest=8)  # every subset of D_4
 assert set(mgsD4) == unordered  # every minimal generating set has 2 elements
 outside = set().union(*mgsD4)
 assert outside == D4.set - PhiD4 and len(outside) == 6
@@ -400,7 +405,7 @@ assert len(S3) == 6
 assert S3.frattini() == frozenset([S3.e])
 assert len(S3.maximal_subgroups()) == 4
 assert sorted(len(M) for M in S3.maximal_subgroups()) == [2, 2, 2, 3]
-mgsS3 = minimal_generating_sets(S3)
+mgsS3 = minimal_generating_sets(S3, largest=6)  # every subset of S_3
 assert len(mgsS3) == 9 and all(len(t) == 2 for t in mgsS3)
 transp = [g for g in S3.elements if S3.order(g) == 2]
 three = [g for g in S3.elements if S3.order(g) == 3]
@@ -419,6 +424,34 @@ assert C6.maximal_subgroups() == {frozenset([(0,), (2,), (4,)]), frozenset([(0,)
 assert sorted({len(t) for t in minimal_generating_sets(C6)}) == [1, 2]
 done("grp.pgroups.false-minimal-generating-sets-same-size")
 
+# --- grp.pgroups.burnside-basis: the note after the theorem (instances; the unit is not marked script)
+# C_6: minimal generating sets {1}, {5}, {2, 3}, {3, 4} (sizes differ: part 2 fails), and they cover C_6 - Phi (part 3 holds)
+assert set(minimal_generating_sets(C6, largest=6)) == {frozenset([(1,)]), frozenset([(5,)]),
+                                                         frozenset([(2,), (3,)]), frozenset([(3,), (4,)])}
+
+
+def non_generators(G):
+    out = set()
+    for x in G.elements:
+        rest = [y for y in G.elements if y != x]
+        if all(G.generates(X) or not G.generates(X + (x,))
+               for k in range(len(rest) + 1) for X in combinations(rest, k)):
+            out.add(x)
+    return frozenset(out)
+
+
+A4 = perm_group([cyc(4, (0, 1, 2)), cyc(4, (0, 1), (2, 3))], 4, "A_4")
+for K in [C6, S3, A4, abelian(12), direct(S3, abelian(2))]:  # parts 1, 3 and 4 in finite groups that are not p-groups
+    Phi = K.frattini()
+    mg = minimal_generating_sets(K, largest=len(K) if len(K) <= 8 else 4)
+    assert set().union(*mg) == K.set - Phi and not any(Phi & t for t in mg)  # part 3
+    if len(K) <= 12:
+        assert non_generators(K) == Phi  # part 4
+    for k in range(3):  # part 1, for subsets of up to 2 elements: S generates iff S Phi generates G
+        for S_ in combinations(K.elements, k):
+            assert K.generates(S_) == (K.gen(list(S_) + list(Phi)) == K.set)
+print("instances", "grp.pgroups.burnside-basis")
+
 # --- grp.pgroups.false-frattini-of-subgroup-in-general ----------------------------------------
 S4 = perm_group([cyc(4, (0, 1)), cyc(4, (0, 1, 2, 3))], 4, "S_4")
 assert len(S4) == 24
@@ -429,7 +462,7 @@ assert inter == frozenset([S4.e]) and S4.frattini() == frozenset([S4.e])
 assert cyc(4, (0, 2), (1, 3)) not in stabs[0]
 rho, sig = cyc(4, (0, 1, 2, 3)), cyc(4, (0, 2))
 D = S4.sub(S4.gen([rho, sig]), "D4 in S4")
-assert len(D) == 8 and not D.is_abelian()
+assert len(D) == 8 and not D.is_abelian() and not S4.is_normal(D.set)
 assert D.frattini() == frozenset([D.e, cyc(4, (0, 2), (1, 3))]) == frozenset([D.e, S4.m(rho, rho)])
 C4in = S4.sub(S4.gen([rho]), "C4 in S4")
 assert C4in.frattini() == frozenset([S4.e, S4.m(rho, rho)])
@@ -459,7 +492,7 @@ Hset = G.gen([G.power(ga, 2), gb, gc])
 H = G.sub(Hset, "H")
 assert len(H) == 8 and H.is_abelian() and all(H.order(x) <= 2 for x in H.elements)
 assert H.frattini() == frozenset([H.e]) and rank(H, 2) == 3
-assert len(Hset & G.frattini()) == 4  # H meets Phi(G) in a subgroup of order 4
+assert Hset & G.frattini() == G.gen([G.power(ga, 2), gb]) and len(Hset & G.frattini()) == 4  # H meets Phi(G) in <a^2, b>
 for K in [C8, C4C2, C2_3, D4, Q8]:  # no witness of order 8
     dK = rank(K, 2)
     for L in K.subgroups():
@@ -467,7 +500,8 @@ for K in [C8, C4C2, C2_3, D4, Q8]:  # no witness of order 8
 done("grp.pgroups.false-rank-monotone")
 
 # --- grp.pgroups.false-frattini-is-p-th-powers ------------------------------------------------
-assert H27.powers(3) == frozenset([(0, 0, 0)])
+assert all(H27.m(g, g) == ((2 * g[0]) % 3, (2 * g[1]) % 3, (2 * g[2] + g[0] * g[1]) % 3) for g in H27.elements)
+assert H27.powers(3) == frozenset([(0, 0, 0)]) and not H27.is_abelian()
 assert len(H27.frattini()) == 3 and H27.frattini() == Z27
 done("grp.pgroups.false-frattini-is-p-th-powers")
 
@@ -528,7 +562,9 @@ print("instances", "x.grp.pgroups.frattini-and-burnside-basis.03")
 # x.grp.pgroups.frattini-and-burnside-basis.04
 C4 = abelian(4)
 C2 = abelian(2)
-assert C2.centre() == C2.set and C2.frattini() == frozenset([(0,)])
+for q in [2, 3, 5]:  # (b): Z(C_p) = C_p, Phi(C_p) trivial
+    Cq = abelian(q)
+    assert Cq.centre() == Cq.set and Cq.frattini() == frozenset([(0,)])
 assert C2D4.centre() == frozenset((z, w) for z in [(0,), (1,)] for w in [e4, r2])
 assert not C2D4.centre() <= C2D4.frattini()
 assert C4.frattini() == frozenset([(0,), (2,)]) and frozenset([(0,)]) in C4.subgroups()

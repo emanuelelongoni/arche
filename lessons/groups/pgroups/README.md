@@ -33,7 +33,7 @@ Test lessons of the cluster `grp.pgroups`, written to the blueprint `lessons/blu
 | 04 subgroups-of-every-order | 17 | 15 (two rounds) | 0 | 0 |
 | 05 normalisers-grow | 17 | 14 (two rounds) | 0 | 0 |
 | 06 elementary-abelian | 19 | 15 (two rounds) | 0 | 0 |
-| 07 frattini-and-burnside-basis | 16 | not yet attacked | | |
+| 07 frattini-and-burnside-basis | 16 | 10 (round 1) | 0 | 0 |
 | 08 counting-subgroups | 18 | not yet attacked | | |
 | 09 class-two-and-order-p-cubed | not written | | | |
 | 10 order-p-cubed | not written | | | |

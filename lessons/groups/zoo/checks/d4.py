@@ -300,6 +300,43 @@ for H in subs:
     if H - C4:
         x = next(iter(H - C4))
         assert H == HR | frozenset(mul(h, x) for h in HR)
+# proof B (round 2, objection 1): r^k in <r^d> iff d | k; for H0 = <r^d> and x = r^i s the union
+# H0 u H0 x is a subgroup with rotations H0 and reflections H0 x; r^i s, r^i' s give the same coset
+# exactly when i = i' mod d, so there are exactly d cosets; the counts 1, 2, 4
+for d in (1, 2, 4):
+    H0 = frozenset(power(r, d * m) for m in range(4))
+    assert all((power(r, k) in H0) == (k % d == 0) for k in range(4))
+    unions = set()
+    for i in range(4):
+        x = el(i, 1)
+        Hu = H0 | frozenset(mul(h, x) for h in H0)
+        assert all(mul(a, b) in Hu for a in Hu for b in Hu) and Hu in subs
+        assert Hu & C4 == H0 and Hu - C4 == frozenset(mul(h, x) for h in H0)
+        for i2 in range(4):
+            same = frozenset(mul(h, x) for h in H0) == frozenset(mul(h, el(i2, 1)) for h in H0)
+            assert same == ((i - i2) % d == 0)
+        unions.add(Hu)
+    assert len(unions) == d
+assert {len({H for H in subs if H & C4 == frozenset(power(r, d * m) for m in range(4)) and H - C4})
+        for d in (1, 2, 4)} == {1, 2, 4}
+# proof B normality: kappa_r(r^i s) = r^{i+2} s, kappa_s(r^i s) = r^{-i} s; a subgroup with a
+# reflection is normal exactly when it contains r^2; rotation subgroups are all normal
+for H in subs:
+    if H - C4:
+        assert is_normal(H, D4) == (r2 in H)
+    else:
+        assert is_normal(H, D4)
+# proof B covering: every subgroup of order 4 or 8 contains r^2; every subgroup of order 2 lies in
+# one of order 4; covering pairs join consecutive orders; counts 5 + 3 + 4 + 3
+assert all(r2 in H for H in subs if len(H) >= 4)
+assert all(any(A < B for B in by_order[4]) for A in by_order[2])
+assert all(len(B) == 2 * len(A) for A, B in cov)
+assert sum(1 for A, B in cov if len(A) == 1) == 5
+assert sum(1 for A, B in cov if A == Z) == 3
+assert sum(1 for A, B in cov if len(A) == 2 and A != Z) == 4
+assert sum(1 for A, B in cov if len(A) == 4) == 3
+for i in range(4):
+    assert [B for B in by_order[4] if el(i, 1) in B] == [K1 if i % 2 == 0 else K2]
 # commuting pairs of reflections
 for a, b in combinations(sorted(REFL), 2):
     assert (mul(a, b) == mul(b, a)) == ({a, b} in ({s, r2s}, {rs, r3s}))
@@ -420,6 +457,13 @@ D8 = generate([rho, sig])
 assert len(D8) == 16
 sub = generate([mul(rho, rho), sig])
 assert len(sub) == 8 and is_normal(sub, D8)
+# (round 2, objection 5) the eight elements rho^{2i} sigma^j are distinct, closed under products
+# (sigma rho^{2i} = rho^{-2i} sigma), and form all of H; H has index 2 in D8
+eight = [mul(power(rho, 2 * i), power(sig, j)) for i in range(4) for j in (0, 1)]
+assert len(set(eight)) == 8 and frozenset(eight) == sub
+assert all(mul(a, b) in sub for a in eight for b in eight)
+assert all(mul(sig, power(rho, 2 * i)) == mul(power(rho, -2 * i), sig) for i in range(4))
+assert len(D8) == 2 * len(sub)
 cent = frozenset(g for g in D8 if all(mul(g, x) == mul(x, g) for x in sub))
 rho4 = power(rho, 4)
 assert cent == frozenset({tuple(range(8)), rho4}) == centre(D8)
@@ -622,6 +666,8 @@ done("x.grp.zoo.dihedral-group-of-order-8.04")
 srs = mul(s, r, inv(s))
 assert srs == inv(r)
 assert mul(s, r2, inv(s)) == mul(srs, srs) == mul(inv(r), inv(r)) == power(r, -2) == r2
+# (round 2, objection 3) r^6 names the same element: r^{-2} = r^6 = r^2, using r^4 = e
+assert power(r, 6) == power(r, -2) == r2 and power(r, 4) == E
 done("x.grp.zoo.dihedral-group-of-order-8.05")
 # 06: rZ has order 2 in D4/Z
 assert coset_of[mul(r, r)] == coset_of[E]
@@ -709,6 +755,12 @@ for phi in autos:
 alpha_inv = compose(a2, alpha)
 assert frozenset(alpha[x] for x in K1) == K2 and frozenset(alpha_inv[x] for x in K2) == K1
 assert alpha[r2s] == r3s
+# Where else (round 2, objection 4): <s> is normal in K1 but not characteristic in K1:
+# conjugation by r maps K1 onto itself and moves s to r^2 s
+S_ = frozenset({E, s})
+assert is_normal(S_, K1)
+assert frozenset(mul(r, x, inv(r)) for x in K1) == K1 and mul(r, s, inv(r)) == r2s
+assert frozenset(mul(r, x, inv(r)) for x in S_) != S_
 # Where else (round 1, objection 4): Aut(Q8) has 24 elements and permutes the three cyclic
 # subgroups of order 4 in all 6 ways, so none of them is characteristic
 def qpow(x, k):

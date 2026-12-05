@@ -13,7 +13,7 @@ assumes:
   - id: grp.nilpotent.central-series
     reason: It gives the equivalence of the three forms of the definition (a central series, Z_c = G, gamma_{c+1} = 1) and the equality of their least lengths.
   - id: grp.nilpotent.series-terms-characteristic
-    reason: Proof A of the closure theorem and Proof B of the criterion use f(gamma_i(G)) = gamma_i(f(G)) for a homomorphism f, in particular gamma_i(G/N) = gamma_i(G)N/N.
+    reason: Proof A of the closure theorem, both proofs of the criterion, Proof A that nilpotent groups are solvable, Proof A on inner automorphisms and Exercises 8 and 12 use f(gamma_i(G)) = gamma_i(f(G)) for a homomorphism f, in particular gamma_i(G/N) = gamma_i(G)N/N; the comparison after the closure proofs uses Z_i(G)N/N <= Z_i(G/N); Exercise 3 uses that each Z_i is characteristic, so normal.
   - id: grp.nilpotent.series-of-products
     reason: Proof A of the closure theorem computes the lower central series of a direct product factor by factor.
   - id: grp.solvable.commutator
@@ -25,7 +25,7 @@ assumes:
   - id: grp.solvable.solvable-group
     reason: The same theorem concludes that a nilpotent group is solvable, through the definition by a series with abelian factors.
   - id: grp.products.direct-product
-    reason: The closure theorem is stated for finite direct products, and the non-example of an infinite direct sum uses the restricted product.
+    reason: Part 3 of the closure theorem and both proofs of it work in a finite direct product, Exercise 4(b) in an unrestricted infinite one, and the non-example of an infinite direct sum uses the restricted product.
   - id: grp.homs.first-isomorphism
     reason: The closure theorem passes from quotients to homomorphic images, and Exercise 11 embeds G/(N cap M) in a product by it.
   - id: grp.homs.correspondence
@@ -38,6 +38,34 @@ assumes:
     reason: The centre and its normality are used throughout; a subgroup inside the centre is normal.
   - id: grp.cosets.quotient-by-centre-cyclic
     reason: Exercises 7, 8 and 15 use that a group whose quotient by its centre is cyclic is abelian.
+  - id: grp.cosets.lagrange
+    reason: Exercise 2(b) bounds the orders of the proper subgroups of D_8 by Lagrange's theorem.
+  - id: grp.pgroups.order-p-squared
+    reason: The example of groups of order 8 and 16, the false statement that solvable implies nilpotent, Exercise 2(b) and (c) (groups of order 4, and D_8/<r^2> of order 4, are abelian), and Exercises 6 and 16 use that a group of order p^2 (here 4 or 9) is abelian.
+  - id: grp.classification.order-up-to-7
+    reason: Exercises 1(d) and 6 use that a non-abelian group of order 6 is isomorphic to S_3.
+  - id: grp.classification.order-8
+    reason: Exercises 2(b) and 6 use that a group of order 8 is abelian, D_4 or Q_8.
+  - id: grp.classification.order-2p
+    reason: Exercise 6 uses that a group of order 10 is C_10 or D_5.
+  - id: grp.classification.order-12
+    reason: Exercise 6 uses the list of the five groups of order 12.
+  - id: grp.zoo.dn
+    reason: Exercise 7(a) recognises D_4 from a generator of order 4 and an involution that inverts it; Exercise 6 points to it for the data on D_5 and D_6.
+  - id: grp.actions.cauchy
+    reason: Exercise 15 takes an element of each prime order dividing |G|, and Exercise 16 (Steps 3 and 4) a subgroup of order q and an element of order 2.
+  - id: grp.cosets.product-formula
+    reason: Exercise 16, Step 3, counts the product set of two subgroups of order q meeting in e.
+  - id: grp.cosets.product-is-subgroup
+    reason: Exercise 14 uses that HK is a subgroup when H is normal.
+  - id: grp.products.internal-direct-product
+    reason: Exercise 14 recognises HK as the internal direct product of H and K.
+  - id: grp.foundations.no-proper-subgroups
+    reason: Exercise 5(a) concludes that a group with no subgroups other than itself and the trivial one has prime order.
+  - id: grp.foundations.exponent-two-abelian
+    reason: Exercise 12(b) uses that a group in which every element squares to the identity is abelian.
+  - id: grp.foundations.commuting-coprime-orders
+    reason: Exercise 15 multiplies commuting elements of coprime orders to get an element whose order is the product.
 techniques: [tech.restrict-and-project-a-series, tech.lift-from-a-quotient, tech.commute-down-a-normal-subgroup, tech.choose-an-extremal-object, tech.drop-a-hypothesis, tech.ask-for-the-converse, tech.test-against-infinite-groups, tech.search-the-small-groups-first, tech.induct-along-a-series, tech.rule-out-cyclic-central-quotient, tech.induct-on-nilpotency-class, tech.subdirect-embedding, tech.define-the-smallest-such-object, tech.tabulate-and-guess, tech.trap-a-commutator-in-two-normal-subgroups, tech.recognise-a-product-from-inside, tech.pass-to-quotient-by-centre, tech.induct-on-the-order, tech.pass-through-a-characteristic-subgroup]
 connections:
   - from: grp.nilpotent.nilpotent-implies-solvable
@@ -62,7 +90,7 @@ connections:
     reason: Both pass a series to a subgroup by intersecting and to a quotient by taking images; for solvable groups the factors must stay abelian, here they must stay central.
 checks:
   scripts: [checks/nilpotent_groups.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 22, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 14 changed units and those with an error or gap"}
 ---
 
 # Nilpotent groups and their class
@@ -81,7 +109,7 @@ $D_n$ is the dihedral group of order $2n$, with $D_n = \langle r, s \rangle$, $r
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.nilpotent.pair-q8-and-s3 check=script -->
+<!-- unit: kind=pair id=grp.nilpotent.pair-q8-and-s3 check=attacked,script -->
 **Two non-abelian groups, each with an abelian normal subgroup and an abelian quotient.**
 
 *Case 1: the quaternion group.* $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$, and $-1$ commuting with everything. The centre is $Z(Q_8) = \lbrace \pm 1 \rbrace$: each of $\pm i, \pm j, \pm k$ fails to commute with one of $i, j$. The quotient $Q_8 / \lbrace \pm 1 \rbrace$ has four elements, the cosets $\lbrace \pm 1 \rbrace, \lbrace \pm i \rbrace, \lbrace \pm j \rbrace, \lbrace \pm k \rbrace$, and each squares to the identity coset, so it is the Klein four-group $V_4$, which is abelian.
@@ -109,7 +137,7 @@ So the useful demand on a layer $G_{i+1}/G_i$ is not that it be abelian but that
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.nilpotent.nilpotent-group check=none -->
+<!-- unit: kind=definition id=grp.nilpotent.nilpotent-group check=attacked -->
 **Definition (nilpotent group, class).** A group $G$ is *nilpotent* if it has a central series. Its *class* is the least length of a central series of $G$.
 
 By [[grp.nilpotent.central-series]], the following are equivalent for an integer $c \ge 0$: $G$ has a central series of length $c$; $Z_c(G) = G$; $\gamma_{c+1}(G) = \lbrace e \rbrace$. So $G$ is nilpotent exactly when its upper central series reaches $G$ after finitely many steps, exactly when its lower central series reaches $\lbrace e \rbrace$ after finitely many steps, and the class is the least $c$ with $Z_c = G$, which is also the least $c$ with $\gamma_{c+1} = \lbrace e \rbrace$.
@@ -120,16 +148,16 @@ By [[grp.nilpotent.central-series]], the following are equivalent for an integer
 
 Nothing here assumes $G$ finite. For an infinite group the upper series can climb for ever without reaching $G$, or stop strictly below it; either way the group is not nilpotent.
 
-<!-- unit: kind=theorem id=grp.nilpotent.closure-properties check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.closure-properties check=attacked -->
 **Theorem (subgroups, quotients and finite products).** Let $G$ be nilpotent of class $c$.
 
 1. Every subgroup $H$ of $G$ is nilpotent, of class at most $c$.
 2. For every normal subgroup $N$ of $G$, the quotient $G/N$ is nilpotent, of class at most $c$. Equivalently, by [[grp.homs.first-isomorphism]], every homomorphic image of $G$ is nilpotent of class at most $c$.
-3. If $G_1, \dots, G_k$ are finitely many nilpotent groups of classes $c_1, \dots, c_k$, then $G_1 \times \dots \times G_k$ is nilpotent of class $\max(c_1, \dots, c_k)$.
+3. If $K_1, \dots, K_k$ are finitely many nilpotent groups of classes $c_1, \dots, c_k$, then $K_1 \times \dots \times K_k$ is nilpotent of class $\max(c_1, \dots, c_k)$.
 
-No finiteness of the groups is assumed. The number of factors in part 3 must be finite: [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]] is an infinite direct sum of nilpotent groups that is not nilpotent.
+No finiteness of the groups is assumed. What part 3 needs is a bound on the classes of the factors, which finitely many factors always have: a product of any number of groups, all of class at most $c$, is nilpotent of class at most $c$ (Exercise 4(b)). Without the bound the conclusion fails: [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]] is an infinite direct sum of nilpotent groups, of unbounded classes, that is not nilpotent.
 
-<!-- unit: kind=theorem id=grp.nilpotent.central-quotient-criterion check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.central-quotient-criterion check=attacked -->
 **Theorem (central quotients).** Let $N$ be a subgroup of $Z(G)$; it is normal, because conjugation fixes central elements.
 
 1. If $G/N$ is nilpotent of class $c$, then $G$ is nilpotent of class at most $c + 1$.
@@ -137,7 +165,7 @@ No finiteness of the groups is assumed. The number of factors in part 3 must be 
 
 The condition $c \ge 1$ in part 2 only excludes the trivial group, for which $G/Z(G)$ is trivial too. Without the hypothesis $N \le Z(G)$ part 1 is false: see [[grp.nilpotent.false-extension-closed]].
 
-<!-- unit: kind=theorem id=grp.nilpotent.normal-meets-centre check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.normal-meets-centre check=attacked -->
 **Theorem (normal subgroups meet the centre).** Let $G$ be nilpotent and let $N$ be a normal subgroup of $G$ with $N \ne \lbrace e \rbrace$. Then $N \cap Z(G) \ne \lbrace e \rbrace$. In particular:
 
 1. if $G \ne \lbrace e \rbrace$ then $Z(G) \ne \lbrace e \rbrace$ (take $N = G$);
@@ -145,7 +173,7 @@ The condition $c \ge 1$ in part 2 only excludes the trivial group, for which $G/
 
 $G$ may be infinite. Each hypothesis is needed: [[grp.nilpotent.false-every-subgroup-meets-centre]] drops normality, and in $S_3$ the normal subgroup $A_3$ misses the trivial centre. The converse is false: [[grp.nilpotent.false-normal-meets-centre-converse]].
 
-<!-- unit: kind=theorem id=grp.nilpotent.nilpotent-implies-solvable check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.nilpotent-implies-solvable check=attacked -->
 **Theorem (nilpotent groups are solvable).** Write $G^{(0)} = G$ and $G^{(i+1)} = [G^{(i)}, G^{(i)}]$ for the derived series ([[grp.solvable.derived-series]]). For every group $G$ and every $i \ge 0$,
 
 $$G^{(i)} \le \gamma_{i+1}(G) .$$
@@ -154,7 +182,7 @@ Hence if $G$ is nilpotent of class $c$ then $G^{(c)} = \lbrace e \rbrace$: $G$ i
 
 The bound is not sharp: [[grp.nilpotent.false-class-equals-derived-length]], and a better bound is [[grp.nilpotent.derived-length-bound]]. The converse fails: [[grp.nilpotent.false-solvable-implies-nilpotent]].
 
-<!-- unit: kind=theorem id=grp.nilpotent.class-via-inner-automorphisms check=none -->
+<!-- unit: kind=theorem id=grp.nilpotent.class-via-inner-automorphisms check=attacked -->
 **Theorem (the class and the inner automorphisms).** Let $\mathrm{Inn}(G)$ be the group of inner automorphisms $c_x \colon g \mapsto x g x^{-1}$. For every integer $c \ge 0$:
 
 $$G \text{ is nilpotent of class at most } c + 1 \iff \mathrm{Inn}(G) \text{ is nilpotent of class at most } c .$$
@@ -165,7 +193,7 @@ For $c = 0$ the statement reads: $G$ is abelian if and only if every inner autom
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.nilpotent.closure-properties.proof-lower-series-is-functorial of=grp.nilpotent.closure-properties check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.closure-properties.proof-lower-series-is-functorial of=grp.nilpotent.closure-properties check=attacked -->
 **Proof A of the closure theorem: follow the lower central series.**
 
 *Idea.* The lower central series of a subgroup sits inside that of $G$, the lower central series of a quotient is the image of that of $G$, and the lower central series of a product is the product of those of the factors. So when $\gamma_{c+1}(G)$ is trivial, so are the corresponding terms for subgroups and quotients.
@@ -174,16 +202,16 @@ For $c = 0$ the statement reads: $G$ is abelian if and only if every inner autom
 
 *Part 2.* Let $N \trianglelefteq G$. By [[grp.nilpotent.series-terms-characteristic]], $\gamma_{c+1}(G/N) = \gamma_{c+1}(G) N / N = N/N$, the trivial subgroup of $G/N$. So $G/N$ has class at most $c$. For a homomorphism $f$ out of $G$ the same fact gives $\gamma_{c+1}(f(G)) = f(\gamma_{c+1}(G)) = \lbrace e \rbrace$ directly.
 
-*Part 3.* Let $P = G_1 \times \dots \times G_k$. For two factors, [[grp.nilpotent.series-of-products]] gives $\gamma_i(G_1 \times G_2) = \gamma_i(G_1) \times \gamma_i(G_2)$; writing $P$ as $(G_1 \times \dots \times G_{k-1}) \times G_k$ and inducting on $k$ gives
+*Part 3.* Let $P = K_1 \times \dots \times K_k$. For two factors, [[grp.nilpotent.series-of-products]] gives $\gamma_i(K_1 \times K_2) = \gamma_i(K_1) \times \gamma_i(K_2)$; writing $P$ as $(K_1 \times \dots \times K_{k-1}) \times K_k$ and inducting on $k$ gives
 
-$$\gamma_i(P) = \gamma_i(G_1) \times \dots \times \gamma_i(G_k) \quad \text{for every } i \ge 1 .$$
+$$\gamma_i(P) = \gamma_i(K_1) \times \dots \times \gamma_i(K_k) \quad \text{for every } i \ge 1 .$$
 
-This is trivial exactly when every $\gamma_i(G_j)$ is trivial, that is, when $i \ge c_j + 1$ for every $j$, that is, when $i \ge \max_j c_j + 1$. So the least $c$ with $\gamma_{c+1}(P) = \lbrace e \rbrace$ is $\max_j c_j$. $\blacksquare$
+This is trivial exactly when every $\gamma_i(K_j)$ is trivial, that is, when $i \ge c_j + 1$ for every $j$, that is, when $i \ge \max_j c_j + 1$. So the least $m$ with $\gamma_{m+1}(P) = \lbrace e \rbrace$ is $\max_j c_j$, and that is the class of $P$. $\blacksquare$
 
 *Uses.* [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.series-of-products]], [[grp.nilpotent.nilpotent-group]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct; part 1 by induction on the index $i$, part 3 by induction on the number of factors.
 
-<!-- unit: kind=proof id=grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series of=grp.nilpotent.closure-properties check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series of=grp.nilpotent.closure-properties check=attacked -->
 **Proof B of the closure theorem: carry a central series across.**
 
 *Idea.* Take any central series of $G$. Intersecting its terms with $H$ gives a central series of $H$; taking their images in $G/N$ gives a central series of $G/N$; and the terms of central series of the factors, multiplied together, give one of the product. In each case the condition $[G_{i+1}, G] \le G_i$ survives.
@@ -194,18 +222,18 @@ Let $\lbrace e \rbrace = G_0 \le G_1 \le \dots \le G_c = G$ be a central series 
 
 *Part 2.* Let $\pi \colon G \to G/N$ be the quotient map and put $\bar G_i = \pi(G_i)$. Then $\bar G_0$ is trivial, $\bar G_c = G/N$ and $\bar G_i \le \bar G_{i+1}$. Every element of $G/N$ is $\pi(g)$ for some $g$, and $[\pi(x), \pi(g)] = \pi([x, g])$ because $\pi$ is a homomorphism. So the generators of $[\bar G_{i+1}, G/N]$ are the elements $\pi([x, g])$ with $x \in G_{i+1}$ and $g \in G$, and these lie in $\pi(G_i) = \bar G_i$. Thus the $\bar G_i$ form a central series of $G/N$ of length $c$.
 
-*Part 3.* Let $m = \max_j c_j$. For each $j$ choose a central series of $G_j$ of length $c_j$ and lengthen it to length $m$ by repeating $G_j$ at the top; the added steps satisfy the condition because $[G_j, G_j] \le G_j$. Write $G_{j,i}$ for its terms and put $P_i = G_{1,i} \times \dots \times G_{k,i}$, a subgroup of $P = G_1 \times \dots \times G_k$. Products and inverses in $P$ are taken component by component, so commutators are too:
+*Part 3.* Let $m = \max_j c_j$. For each $j$ choose a central series of $K_j$ of length $c_j$ and lengthen it to length $m$ by repeating $K_j$ at the top; the added steps satisfy the condition because $[K_j, K_j] \le K_j$. Write $K_{j,i}$ for its terms and put $P_i = K_{1,i} \times \dots \times K_{k,i}$, a subgroup of $P = K_1 \times \dots \times K_k$. Products and inverses in $P$ are taken component by component, so commutators are too:
 
 $$[(x_1, \dots, x_k), (g_1, \dots, g_k)] = ([x_1, g_1], \dots, [x_k, g_k]) .$$
 
-If $(x_1, \dots, x_k) \in P_{i+1}$ then each $[x_j, g_j]$ lies in $G_{j,i}$, so the commutator lies in $P_i$. Thus the $P_i$ form a central series of $P$ of length $m$, and the class of $P$ is at most $m$. Conversely, each $G_j$ is isomorphic to the subgroup of $P$ whose elements have every other component equal to $e$; an isomorphism carries central series to central series, so by part 1, $c_j \le$ the class of $P$ for each $j$. So the class of $P$ is exactly $m$. $\blacksquare$
+If $(x_1, \dots, x_k) \in P_{i+1}$ then each $[x_j, g_j]$ lies in $K_{j,i}$, so the commutator lies in $P_i$. Thus the $P_i$ form a central series of $P$ of length $m$, and the class of $P$ is at most $m$. Conversely, each $K_j$ is isomorphic to the subgroup of $P$ whose elements have every other component equal to $e$; an isomorphism carries central series to central series, so by part 1, $c_j \le$ the class of $P$ for each $j$. So the class of $P$ is exactly $m$. $\blacksquare$
 
 *Uses.* [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.nilpotent-group]], [[grp.products.direct-product]].
 *Packaging.* Direct: an explicit central series in each case.
 
-**Comparing the two proofs.** They differ in which series they move. Proof A moves one canonical series, the lower one, and so needs two facts proved in [[lesson.grp.nilpotent.central-series]]: images of the $\gamma_i$ and the $\gamma_i$ of a product. In return it proves more: $\gamma_i(H) \le \gamma_i(G)$ for every $i$, not just for $i = c + 1$. Proof B moves an arbitrary central series and needs only the definition; it is the move [[tech.restrict-and-project-a-series]], and it applies unchanged to any property defined by a series with a condition on the factors that survives intersection and images, such as solvability ([[grp.solvable.closure-properties]]). Neither proof can be run with the upper central series in place of the lower: $Z(G) \cap H \le Z(H)$, but $Z(H)$ may be much larger (an abelian subgroup of a group with trivial centre), and the centre of $G/N$ may be larger than the image of $Z(G)$. The upper series is not carried along by subgroups and quotients, and that is why Proof A uses the lower one.
+**Comparing the two proofs.** They differ in which series they move. Proof A moves one canonical series, the lower one, and so needs two facts proved in [[lesson.grp.nilpotent.central-series]]: images of the $\gamma_i$ and the $\gamma_i$ of a product. In return it proves more: $\gamma_i(H) \le \gamma_i(G)$ for every $i$, not just for $i = c + 1$. Proof B moves an arbitrary central series and needs only the definition; it is the move [[tech.restrict-and-project-a-series]], and it applies unchanged to any property defined by a series with a condition on the factors that survives intersection and images, such as solvability ([[grp.solvable.closure-properties]]). The upper central series can be used too. Proof B runs on it word for word, since it is a central series: $Z_i(G) \cap H$ is a central series of $H$. A version of Proof A with the upper series also works, because the upper series is carried *into* the upper series, though not *onto* it. By induction on $i$, $Z_i(G) \cap H \le Z_i(H)$: if $x \in Z_{i+1}(G) \cap H$ and $h \in H$, then $[x, h] \in Z_i(G) \cap H \le Z_i(H)$, so $x \in Z_{i+1}(H)$. And $Z_i(G) N/N \le Z_i(G/N)$ ([[grp.nilpotent.series-terms-characteristic]], part 3). So $Z_c(G) = G$ gives $Z_c(H) = H$ and $Z_c(G/N) = G/N$. The inclusions can be strict: $Z(H)$ may be much larger than $Z(G) \cap H$ (an abelian subgroup of a group with trivial centre), and $Z(G/N)$ larger than the image of $Z(G)$. Proof A uses the lower series because for quotients and products its statements are equalities, which also give the exact class of a product.
 
-<!-- unit: kind=proof id=grp.nilpotent.central-quotient-criterion.proof-pull-back-a-central-series of=grp.nilpotent.central-quotient-criterion check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.central-quotient-criterion.proof-pull-back-a-central-series of=grp.nilpotent.central-quotient-criterion check=attacked -->
 **Proof A of the criterion: pull a central series back.**
 
 *Idea.* The preimages in $G$ of a central series of $G/N$ form a chain from $N$ to $G$ whose steps are central. Since $N$ is central, one more step from $\lbrace e \rbrace$ to $N$ completes a central series of $G$.
@@ -221,7 +249,7 @@ of length $c + 1$. The first step is central: $[N, G] = \lbrace e \rbrace$ becau
 *Uses.* [[grp.homs.correspondence]], [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.nilpotent-group]].
 *Packaging.* Direct: an explicit central series.
 
-<!-- unit: kind=proof id=grp.nilpotent.central-quotient-criterion.proof-push-the-lower-series-into-n of=grp.nilpotent.central-quotient-criterion check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.central-quotient-criterion.proof-push-the-lower-series-into-n of=grp.nilpotent.central-quotient-criterion check=attacked -->
 **Proof B of the criterion: the lower series falls into $N$.**
 
 *Idea.* If $G/N$ has class $c$, the term $\gamma_{c+1}(G)$ is invisible modulo $N$, so it lies in $N$, which is central; one more commutator kills it.
@@ -239,7 +267,7 @@ and $G$ has class at most $c + 1$.
 
 **Comparing the two proofs.** Proof A builds a central series and works for any central series of $G/N$; it is the move [[tech.lift-from-a-quotient]]. It also shows what is really needed of $N$: not that $N$ be central, but that $N$ have a chain $\lbrace e \rbrace = N_0 \le \dots \le N_a = N$ with $[N_{k+1}, G] \le N_k$. Put that chain below the $M_j$ and the same argument goes through. That is the correct replacement for the false statement [[grp.nilpotent.false-extension-closed]]. Proof B uses one canonical series and is shorter, and it shows exactly where the extra step goes: $\gamma_{c+1}(G)$ lands in $N$. It generalises in a different direction. If $N \le Z_i(G)$ instead of $N \le Z(G)$, then $\gamma_{c+1}(G) \le Z_i(G)$, and since $[Z_k(G), G] \le Z_{k-1}(G)$ for each $k \ge 1$, $i$ further commutators give $\gamma_{c+1+i}(G) \le Z_0(G) = \lbrace e \rbrace$. Exercise 3 reaches the same conclusion by another road.
 
-<!-- unit: kind=proof id=grp.nilpotent.normal-meets-centre.proof-commute-down-with-g of=grp.nilpotent.normal-meets-centre check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.normal-meets-centre.proof-commute-down-with-g of=grp.nilpotent.normal-meets-centre check=attacked -->
 **Proof A that normal subgroups meet the centre: commute $N$ down.**
 
 *Idea.* Commute $N$ with $G$ again and again. The chain stays inside $N$, because $N$ is normal, and it stays inside the lower central series, so it reaches $\lbrace e \rbrace$. Its last non-trivial term commutes with everything.
@@ -255,7 +283,7 @@ So $N_{c+1} \le \gamma_{c+1}(G) = \lbrace e \rbrace$. Since $N_1 = N$ is not tri
 *Uses.* [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].
 *Packaging.* Direct: two inductions on $k$, then the last non-trivial term of a chain that ends at $\lbrace e \rbrace$.
 
-<!-- unit: kind=proof id=grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n of=grp.nilpotent.normal-meets-centre check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n of=grp.nilpotent.normal-meets-centre check=attacked -->
 **Proof B that normal subgroups meet the centre: the first term of the upper series that meets $N$.**
 
 *Idea.* Climb the upper central series until it first meets $N$. The elements of $N$ found there have their commutators in $N$ and in the previous term, which $N$ misses, so those commutators are trivial.
@@ -265,12 +293,12 @@ Let $G$ have class $c$, so $Z_c(G) = G$. Then $N \cap Z_0 = \lbrace e \rbrace$ a
 *Uses.* [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]].
 *Packaging.* Direct, through an extremal choice: the least index at which the upper series meets $N$.
 
-**Comparing the two proofs.** Both pick an extreme term of a chain, which is [[tech.choose-an-extremal-object]]; they differ in the chain. Proof A walks down from $N$ through commutators with $G$ and uses that the lower series reaches $\lbrace e \rbrace$; it is the move [[tech.commute-down-a-normal-subgroup]], and it proves a little more: $[N, G] \ne N$ for every non-trivial normal $N$ (Exercise 10), and the non-trivial central subgroup found is $[N, G, \dots, G]$, a commutator subgroup with an explicit description. Proof B walks up the upper series and uses only that some term of it meets $N$ and that the least such term has a predecessor. That second form is what survives for some infinite groups whose upper series is continued past its finite terms; such groups are not treated in this lesson. Neither proof needs $G$ to be finite.
+**Comparing the two proofs.** Both pick an extreme term of a chain, which is [[tech.choose-an-extremal-object]]; they differ in the chain. Proof A walks down from $N$ through commutators with $G$ and uses that the lower series reaches $\lbrace e \rbrace$; it is the move [[tech.commute-down-a-normal-subgroup]], and it proves a little more: $[N, G] \ne N$ for every non-trivial normal $N$ (Exercise 10), and the non-trivial central subgroup found is $N_m = [\,[\dots[N, G], \dots], G]$, with $m - 1$ brackets, a commutator subgroup with an explicit description. Proof B walks up the upper series and uses only that some term of it meets $N$ and that the least such term has a predecessor. That second form is what survives for some infinite groups whose upper series is continued past its finite terms; such groups are not treated in this lesson. Neither proof needs $G$ to be finite.
 
-<!-- unit: kind=proof id=grp.nilpotent.nilpotent-implies-solvable.proof-central-factors-are-abelian of=grp.nilpotent.nilpotent-implies-solvable check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.nilpotent-implies-solvable.proof-central-factors-are-abelian of=grp.nilpotent.nilpotent-implies-solvable check=attacked -->
 **Proof A that nilpotent groups are solvable: central factors are abelian.**
 
-*Idea.* A central series is in particular a normal series whose factors are abelian, and a normal series of length $c$ with abelian factors forces the $c$-th derived subgroup to be trivial.
+*Idea.* A central series is in particular a normal series whose factors are abelian, and a normal series of length $c$ with abelian factors forces the $c$-th derived subgroup to be trivial. For the inclusion in an arbitrary group, apply this to the nilpotent quotient $G/\gamma_{i+1}(G)$.
 
 Let $\lbrace e \rbrace = G_0 \le \dots \le G_c = G$ be a central series of length $c$. For each $i < c$,
 
@@ -278,12 +306,12 @@ $$[G_{i+1}, G_{i+1}] \le [G_{i+1}, G] \le G_i ,$$
 
 so $G_{i+1}/G_i$ is abelian. We show $G^{(k)} \le G_{c-k}$ for $0 \le k \le c$, by induction on $k$. For $k = 0$, $G^{(0)} = G = G_c$. If $G^{(k)} \le G_{c-k}$ and $k < c$, then $G^{(k+1)} = [G^{(k)}, G^{(k)}] \le [G_{c-k}, G_{c-k}] \le G_{c-k-1}$. For $k = c$ this gives $G^{(c)} \le G_0 = \lbrace e \rbrace$, so $G$ is solvable ([[grp.solvable.solvable-group]]) of derived length at most $c$.
 
-Applied to the lower central series, which is a central series of length $c$ with $G_j = \gamma_{c+1-j}(G)$, the inclusion $G^{(k)} \le G_{c-k}$ reads $G^{(k)} \le \gamma_{k+1}(G)$ for $0 \le k \le c$. For $k > c$ both sides are trivial. $\blacksquare$
+This proves the second sentence of the theorem. For the displayed inclusion, let $G$ be any group, nilpotent or not, let $i \ge 0$, and let $\pi \colon G \to Q = G/\gamma_{i+1}(G)$ be the quotient map. By [[grp.nilpotent.series-terms-characteristic]], $\gamma_j(Q) = \pi(\gamma_j(G))$ for every $j$, so $\gamma_{i+1}(Q)$ is trivial, and $\lbrace e \rbrace = \gamma_{i+1}(Q) \le \gamma_i(Q) \le \dots \le \gamma_1(Q) = Q$ is a central series of $Q$ of length $i$, since $[\gamma_j(Q), Q] = \gamma_{j+1}(Q)$. What was just shown, with $c = i$, gives $Q^{(i)} = \lbrace e \rbrace$. A surjective homomorphism carries the derived series onto the derived series: $\pi(G^{(0)}) = Q = Q^{(0)}$, and if $\pi(G^{(k)}) = Q^{(k)}$ then $\pi$ maps the generators $[x, y]$ of $G^{(k+1)}$, with $x, y \in G^{(k)}$, onto the elements $[\pi(x), \pi(y)]$, which are all the generators of $Q^{(k+1)}$; so $\pi(G^{(k+1)}) = Q^{(k+1)}$. Hence $\pi(G^{(i)}) = Q^{(i)} = \lbrace e \rbrace$, that is, $G^{(i)} \le \ker \pi = \gamma_{i+1}(G)$. $\blacksquare$
 
-*Uses.* [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.lower-central-series]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].
-*Packaging.* Induction on $k$.
+*Uses.* [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].
+*Packaging.* Induction on $k$, first for a central series and then along the derived series of the quotient.
 
-<!-- unit: kind=proof id=grp.nilpotent.nilpotent-implies-solvable.proof-compare-derived-and-lower-series of=grp.nilpotent.nilpotent-implies-solvable check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.nilpotent-implies-solvable.proof-compare-derived-and-lower-series of=grp.nilpotent.nilpotent-implies-solvable check=attacked -->
 **Proof B: compare the two series term by term.**
 
 *Idea.* The derived series brackets a term with itself; the lower central series brackets it with all of $G$. The second bracket is larger, so the lower series falls more slowly.
@@ -297,9 +325,9 @@ So $G^{(i)} \le \gamma_{i+1}(G)$ for every $i \ge 0$, in every group. If $G$ is 
 *Uses.* [[grp.nilpotent.lower-central-series]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].
 *Packaging.* Induction on $i$.
 
-**Comparing the two proofs.** By the standard of this library they are one idea, an induction down the derived series, fed with two different inputs. Proof A uses only that the factors of a central series are abelian, so it shows that nilpotency enters only through a weaker property, and it is the general fact that a normal series of length $c$ with abelian factors gives derived length at most $c$. Proof B keeps the whole group in the second slot of the bracket, and so gives an inclusion valid in every group, nilpotent or not, which is what [[grp.nilpotent.derived-length-bound]] sharpens to $G^{(k)} \le \gamma_{2^k}(G)$.
+**Comparing the two proofs.** By the standard of this library they are one idea, an induction down the derived series, fed with two different inputs. Proof A uses only that the factors of a central series are abelian, so it shows that nilpotency enters only through a weaker property, and it is the general fact that a normal series of length $c$ with abelian factors gives derived length at most $c$. To reach the inclusion $G^{(i)} \le \gamma_{i+1}(G)$ in a group that is not nilpotent, Proof A has to pass to the nilpotent quotient $G/\gamma_{i+1}(G)$. Proof B keeps the whole group in the second slot of the bracket, and so gives that inclusion in every group directly, which is what [[grp.nilpotent.derived-length-bound]] sharpens to $G^{(k)} \le \gamma_{2^k}(G)$.
 
-<!-- unit: kind=proof id=grp.nilpotent.class-via-inner-automorphisms.proof-through-the-central-quotient of=grp.nilpotent.class-via-inner-automorphisms check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.class-via-inner-automorphisms.proof-through-the-central-quotient of=grp.nilpotent.class-via-inner-automorphisms check=attacked -->
 **Proof A of the theorem on inner automorphisms: go through $G/Z(G)$.**
 
 *Idea.* $\mathrm{Inn}(G)$ is a copy of $G/Z(G)$, and the central-quotient criterion relates the class of $G$ to that of $G/Z(G)$ in both directions.
@@ -315,7 +343,7 @@ Since this holds for every $c \ge 0$, $G$ is nilpotent exactly when $\mathrm{Inn
 *Uses.* [[grp.homs.inner-automorphisms]], [[grp.nilpotent.central-quotient-criterion]], [[grp.nilpotent.series-terms-characteristic]], [[grp.solvable.derived-subgroup]].
 *Packaging.* Direct; two implications.
 
-<!-- unit: kind=proof id=grp.nilpotent.class-via-inner-automorphisms.proof-compose-conjugations of=grp.nilpotent.class-via-inner-automorphisms check=none -->
+<!-- unit: kind=proof id=grp.nilpotent.class-via-inner-automorphisms.proof-compose-conjugations of=grp.nilpotent.class-via-inner-automorphisms check=attacked -->
 **Proof B of the class-two clause: compose conjugations.**
 
 *Idea.* Two inner automorphisms commute exactly when a commutator of the elements that define them is central. This proves the equivalence of the three conditions for class at most $2$ directly, without the isomorphism $\mathrm{Inn}(G) \cong G/Z(G)$; it does not prove the general statement.
@@ -333,40 +361,42 @@ An inner automorphism $c_z$ is the identity exactly when $z g z^{-1} = g$ for al
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.nilpotent.eg-abelian-is-class-one check=none -->
+<!-- unit: kind=example id=grp.nilpotent.eg-abelian-is-class-one check=attacked -->
 **Example (class at most $1$).** By the definition, the groups of class at most $1$ are the abelian groups: $\mathbb{Z}$, every cyclic group $C_n$ with $n \ge 2$, $V_4$, the additive group of $\mathbb{Q}$ all have class $1$, and the trivial group has class $0$. So "nilpotent" is a weakening of "abelian" by a bounded number of steps, and the class measures how many.
 
-<!-- unit: kind=example id=grp.nilpotent.eg-groups-of-order-8-and-16 check=script -->
+<!-- unit: kind=example id=grp.nilpotent.eg-groups-of-order-8-and-16 check=attacked,script -->
 **Example (class $2$ and class $3$ among groups of order $8$ and $16$).**
 
-*$D_4$, of order $8$.* Here $r^4 = s^2 = e$ and $s r s = r^{-1}$. The centre is $\lbrace e, r^2 \rbrace$. The quotient $D_4/\lbrace e, r^2 \rbrace$ has order $4$, so it is abelian ([[grp.pgroups.order-p-squared]]); hence $Z_2 = D_4$, and $\gamma_2 \le \lbrace e, r^2 \rbrace$. Since $[r, s] = r^{-1} s r s = r^{-2} = r^2$, $\gamma_2 = \lbrace e, r^2 \rbrace$ and $\gamma_3 = \lbrace e \rbrace$. $D_4$ is not abelian, so its class is $2$. With [[grp.nilpotent.pair-q8-and-s3]], both non-abelian groups of order $8$ have class $2$.
+*$D_4$, of order $8$.* Here $r^4 = s^2 = e$ and $s r s = r^{-1}$, so $s r^a s = r^{-a}$. The centre is $\lbrace e, r^2 \rbrace$: a rotation $r^a$ commutes with $s$ exactly when $r^{-a} = r^a$, that is, when $4$ divides $2a$, so $a \in \lbrace 0, 2 \rbrace$ modulo $4$; and a reflection $r^b s$ does not commute with $r$, since $r \cdot r^b s = r^{b+1} s$ while $r^b s \cdot r = r^{b-1} s$, and $r^2 \ne e$. The quotient $D_4/\lbrace e, r^2 \rbrace$ has order $4$, so it is abelian ([[grp.pgroups.order-p-squared]]); hence $Z_2 = D_4$, and $\gamma_2 \le \lbrace e, r^2 \rbrace$. Since $[r, s] = r^{-1} s r s = r^{-2} = r^2$, $\gamma_2 = \lbrace e, r^2 \rbrace$ and $\gamma_3 = \lbrace e \rbrace$. $D_4$ is not abelian, so its class is $2$. With [[grp.nilpotent.pair-q8-and-s3]], both non-abelian groups of order $8$ have class $2$.
 
 *$D_8$, of order $16$.* Here $r^8 = s^2 = e$ and $s r s = r^{-1}$, so $s r^a s = r^{-a}$ for every integer $a$. Every element outside $\langle r \rangle$ has the form $g = r^b s$, and $g^{-1} r^a g = s r^{-b} r^a r^b s = r^{-a}$. Hence for every integer $a$ and every $g \in D_8$,
 
 $$[r^a, g] = r^{-a} \, (g^{-1} r^a g) = \begin{cases} r^{-2a} & \text{if } g \notin \langle r \rangle , \\ e & \text{if } g \in \langle r \rangle . \end{cases}$$
 
-So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8]$ is generated by the $r^{-2a}$ with $a$ a multiple of $m$, and equals $\langle r^{2m} \rangle$. Now $D_8/\langle r^2 \rangle$ has order $4$, hence is abelian, so $\gamma_2 \le \langle r^2 \rangle$, and $\gamma_2$ contains $[r, s] = r^{-2}$; so $\gamma_2 = \langle r^2 \rangle$, of order $4$. Then $\gamma_3 = [\langle r^2 \rangle, D_8] = \langle r^4 \rangle$, of order $2$, and $\gamma_4 = \langle r^8 \rangle = \lbrace e \rbrace$. So $D_8$ has class $3$. Its upper series is $\lbrace e \rbrace < \langle r^4 \rangle < \langle r^2 \rangle < D_8$, the lower series reversed.
+So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8]$ is generated by the $r^{-2a}$ with $a$ a multiple of $m$, and equals $\langle r^{2m} \rangle$. Now $D_8/\langle r^2 \rangle$ has order $4$, hence is abelian, so $\gamma_2 \le \langle r^2 \rangle$, and $\gamma_2$ contains $[r, s] = r^{-2}$; so $\gamma_2 = \langle r^2 \rangle$, of order $4$. Then $\gamma_3 = [\langle r^2 \rangle, D_8] = \langle r^4 \rangle$, of order $2$, and $\gamma_4 = \langle r^8 \rangle = \lbrace e \rbrace$. So $D_8$ has class $3$.
 
-*Two more groups of order $16$.* The semidihedral group $SD_{16} = \langle r, s \rangle$ with $r^8 = s^2 = e$ and $s r s = r^3$, and the generalised quaternion group $Q_{16} = \langle a, x \rangle$ with $a^8 = e$, $x^2 = a^4$ and $x^{-1} a x = a^{-1}$, behave the same way: in each, the terms of the upper series have orders $1, 2, 4, 16$, the terms of the lower series have orders $16, 4, 2, 1$, and the class is $3$. The three groups of order $16$ are not isomorphic: they have $9$, $5$ and $1$ elements of order $2$ respectively.
+For the upper series we also need the elements outside $\langle r \rangle$. If $y \notin \langle r \rangle$ then $y^{-1} r^{-1} y = r$, by the computation above with $a = -1$, so $[y, r] = r \cdot r = r^2$. Now $x \in Z_{i+1}$ exactly when $[x, g] \in Z_i$ for every $g$. A rotation $r^a$ has $[r^a, g] \in \lbrace e, r^{-2a} \rbrace$, with $r^{-2a}$ attained at $g = s$, so $r^a \in Z_{i+1}$ exactly when $r^{-2a} \in Z_i$; an element $y \notin \langle r \rangle$ has $[y, r] = r^2$, which is not in $\langle r^4 \rangle$, so $y \notin Z_2$. Hence $Z_1 = \lbrace r^a : r^{2a} = e \rbrace = \langle r^4 \rangle$; $Z_2 = \lbrace r^a : r^{2a} \in \langle r^4 \rangle \rbrace = \langle r^2 \rangle$; and $Z_3 = D_8$, because $D_8/\langle r^2 \rangle$ has order $4$ and is abelian. The upper series is $\lbrace e \rbrace < \langle r^4 \rangle < \langle r^2 \rangle < D_8$, the lower series reversed. That is a fact about $D_8$, not a rule: [[grp.nilpotent.false-upper-equals-lower]].
 
-<!-- unit: kind=example id=grp.nilpotent.eg-s3-a4-s4-three-ways check=script -->
+*Two more groups of order $16$.* The semidihedral group $SD_{16} = \langle r, s \rangle$ with $r^8 = s^2 = e$ and $s r s = r^3$, and the generalised quaternion group $Q_{16} = \langle a, x \rangle$ with $a^8 = e$, $x^2 = a^4$ and $x^{-1} a x = a^{-1}$, are handled by the same computation. In each, the cyclic subgroup $A = \langle r \rangle$ or $\langle a \rangle$ has order $8$ and index $2$, and every element $g$ outside $A$ conjugates by the same power: $g^{-1} r^m g = r^{um}$ with $u = 3$ in $SD_{16}$ (for $g = r^b s$, $g^{-1} r^m g = s r^{-b} r^m r^b s = r^{3m}$), and $g^{-1} a^m g = a^{-m}$ in $Q_{16}$ (for $g = a^b x$, $g^{-1} a^m g = x^{-1} a^m x$). So, writing $a$ for the generator of $A$ in both, $[a^m, g] = a^{(u-1)m}$ for $g \notin A$ and $[a^m, g] = e$ for $g \in A$, where $u - 1 = 2$ or $-2$; and for $y \notin A$, $[y, a] = a^{-u} a = a^{1-u} = a^{\mp 2}$. Exactly as for $D_8$: $\gamma_2 = \langle a^2 \rangle$ (it lies there because the quotient by $\langle a^2 \rangle$ has order $4$, and it contains $a^{u-1}$), $\gamma_3 = \langle a^4 \rangle$, $\gamma_4 = \lbrace e \rbrace$; and $Z_1 = \langle a^4 \rangle$, $Z_2 = \langle a^2 \rangle$, $Z_3$ the whole group. So in each the terms of the upper series have orders $1, 2, 4, 16$, those of the lower series $16, 4, 2, 1$, and the class is $3$. This is the case $\ell = 8$ of the rule in Exercise 13(d). The three groups of order $16$ are not isomorphic: they have $9$, $5$ and $1$ elements of order $2$ respectively.
+
+<!-- unit: kind=example id=grp.nilpotent.eg-s3-a4-s4-three-ways check=attacked,script -->
 **Example ($S_3$, $A_4$ and $S_4$: solvable and not nilpotent, seen three ways).** All three are solvable: their derived series are $S_3 > A_3 > \lbrace e \rbrace$, $A_4 > V_4 > \lbrace e \rbrace$ and $S_4 > A_4 > V_4 > \lbrace e \rbrace$, where $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
 
 1. *The centre.* Each has trivial centre. A non-trivial nilpotent group has non-trivial centre by [[grp.nilpotent.normal-meets-centre]], so none is nilpotent.
 2. *The lower series stalls.* In $S_3$, $\gamma_2 = \gamma_3 = A_3$ ([[grp.nilpotent.pair-q8-and-s3]]). In $A_4$, $\gamma_2 = V_4$: the quotient $A_4/V_4$ has order $3$, so is abelian, and $[(1\,2\,3), (1\,2)(3\,4)] = (1\,4)(2\,3)$ is not trivial. Then $\gamma_3 = [V_4, A_4]$ contains $[(1\,2)(3\,4), (1\,2\,3)] = (1\,4)(2\,3)$; it is normal in $A_4$ and lies in $V_4$, and conjugation by $(1\,2\,3)$ permutes the three involutions of $V_4$ in a $3$-cycle, so a normal subgroup containing one of them contains all three: $\gamma_3 = V_4$. In $S_4$, $\gamma_2 = A_4$ and $\gamma_3 = [A_4, S_4] = A_4$. In each case the lower series stops at a non-trivial term.
 3. *A Sylow subgroup that is not normal.* $S_3$ has three subgroups of order $2$; $A_4$ has four subgroups of order $3$; $S_4$ has three subgroups of order $8$ and four of order $3$. A finite nilpotent group has exactly one Sylow $p$-subgroup for each prime $p$, by [[grp.nilpotent.finite-characterisation]], which is proved in a later lesson; this third view is a preview, not an argument used here.
 
-<!-- unit: kind=example id=grp.nilpotent.eg-product-of-classes check=script -->
+<!-- unit: kind=example id=grp.nilpotent.eg-product-of-classes check=attacked,script -->
 **Example (the class of a product).** $D_4 \times Q_8 \times C_5$ has order $320$ and class $\max(2, 2, 1) = 2$, by [[grp.nilpotent.closure-properties]], part 3. Its lower central series is $\gamma_2 = \lbrace e, r^2 \rbrace \times \lbrace \pm 1 \rbrace \times \lbrace e \rbrace$, of order $4$, and $\gamma_3 = \lbrace e \rbrace$.
 
-<!-- unit: kind=example id=grp.nilpotent.eg-direct-sum-of-dihedral-2-groups check=none -->
+<!-- unit: kind=example id=grp.nilpotent.eg-direct-sum-of-dihedral-2-groups check=attacked -->
 **Non-example (an infinite direct sum of nilpotent groups).** Let $G$ be the set of sequences $(g_1, g_2, g_3, \dots)$ with $g_k \in D_{2^k}$ (dihedral of order $2^{k+1}$) and $g_k = e$ for all but finitely many $k$, multiplied term by term. Each $D_{2^k}$ is nilpotent ([[grp.nilpotent.dihedral-nilpotent]], proved in a later lesson; Exercise 13 works it out), but $G$ is not.
 
 *Why.* $G$ contains a copy of each $D_{2^k}$: the sequences that are $e$ except in place $k$. In $D_{2^k} = \langle r, s \rangle$, with $r$ of order $2^k$, the computation in [[grp.nilpotent.eg-groups-of-order-8-and-16]] (which uses only $s r^a s = r^{-a}$) gives $[r^a, s] = r^{-2a}$. So the iterated commutator $[\dots[[r, s], s], \dots, s]$ with $j$ copies of $s$ is $r^{(-2)^j}$, and it lies in $\gamma_{j+1}(D_{2^k})$. For $j = k - 1$ it is $r^{\pm 2^{k-1}} \ne e$. So $\gamma_k(D_{2^k}) \ne \lbrace e \rbrace$, and $D_{2^k}$ has class at least $k$. If $G$ had class $c$, its subgroup $D_{2^{c+1}}$ would have class at most $c$ by [[grp.nilpotent.closure-properties]], part 1. So $G$ is not nilpotent.
 
-*What does hold.* Every finitely generated subgroup of $G$ lies in the finite product of the first $m$ factors for some $m$, which is nilpotent by part 3. And $G$ is solvable of derived length $2$: commutators are computed term by term, the derived subgroup of each $D_{2^k}$ lies in the abelian subgroup $\langle r \rangle$, so $G'' = \lbrace e \rbrace$. A bound on the derived length survives infinite products; a bound on the class is exactly what fails. An infinite product of nilpotent groups whose classes are bounded by $c$ is nilpotent of class at most $c$ (Exercise 4(b) does a case).
+*What does hold.* Every finitely generated subgroup of $G$ lies in the finite product of the first $m$ factors for some $m$, which is nilpotent by part 3. And $G$ is solvable of derived length $2$: commutators are computed term by term, the derived subgroup of each $D_{2^k}$ lies in the abelian subgroup $\langle r \rangle$, so $G'' = \lbrace e \rbrace$. A bound on the derived length survives infinite products; a bound on the class is exactly what fails. An infinite product of nilpotent groups whose classes are bounded by $c$ is nilpotent of class at most $c$ (Exercise 4(b)).
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-extension-closed check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-extension-closed check=attacked,script -->
 **False: "if $N \trianglelefteq G$ and both $N$ and $G/N$ are nilpotent, then $G$ is nilpotent."**
 
 *Why it is tempting.* The same statement with "solvable" is true ([[grp.solvable.closure-properties]]), and the central-quotient criterion looks like it.
@@ -375,7 +405,7 @@ So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8
 
 *Where the argument fails.* Proof A of [[grp.nilpotent.central-quotient-criterion]] needs a first step $\lbrace e \rbrace \le N$ with $[N, G] = \lbrace e \rbrace$. A central series of $N$ gives steps with $[N_{k+1}, N] \le N_k$, central in $N$ but not in $G$. Here $[A_3, S_3] = A_3$. Exercise 9 locates the slip in a written proof.
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-solvable-implies-nilpotent check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-solvable-implies-nilpotent check=attacked,script -->
 **False: "a solvable group is nilpotent."**
 
 *Why it is tempting.* Every nilpotent group is solvable ([[grp.nilpotent.nilpotent-implies-solvable]]), and the two notions agree for abelian groups and for all groups of order less than $6$.
@@ -384,7 +414,7 @@ So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8
 
 *Where the argument fails.* Proof A of the theorem uses only that the factors of a central series are abelian. The converse would need abelian factors to be central, which is the difference shown in [[grp.nilpotent.pair-q8-and-s3]].
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-proper-subgroups-nilpotent check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-proper-subgroups-nilpotent check=attacked,script -->
 **False: "if every proper subgroup and every proper quotient of $G$ is nilpotent, then $G$ is nilpotent."**
 
 *Why it is tempting.* Many properties of finite groups are proved by taking a smallest counterexample, where every proper subgroup and quotient has the property. It looks as though nilpotency should follow the same pattern.
@@ -393,7 +423,7 @@ So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8
 
 *Where the argument fails.* Nilpotency lifts from $G/N$ to $G$ only when $N$ is central, or more generally lies in some $Z_i(G)$ ([[grp.nilpotent.central-quotient-criterion]], Exercise 3). Knowing the proper quotients supplies no such $N$, and $S_3$ has none. Finite groups all of whose proper subgroups are nilpotent and which are not nilpotent themselves have been described completely (they are called Schmidt groups); that description is not used or proved here.
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-normal-meets-centre-converse check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-normal-meets-centre-converse check=attacked,script -->
 **False: "a finite group in which every non-trivial normal subgroup meets the centre in more than the identity is nilpotent."**
 
 *Why it is tempting.* It is the converse of [[grp.nilpotent.normal-meets-centre]], and in small examples (abelian groups, $D_4$, $Q_8$, $S_3$, $A_4$) the property and nilpotency go together.
@@ -402,7 +432,7 @@ So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8
 
 *Where the argument fails.* The property is a statement about the first step only. Nilpotency needs it again in $G/Z(G)$, in $G/Z_2(G)$, and so on, and here $G/Z(G)$ already has trivial centre. No group of order less than $24$ is a witness; Exercise 16 proves it.
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-class-equals-derived-length check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-class-equals-derived-length check=attacked,script -->
 **False: "a nilpotent group of class $c$ has derived length $c$."**
 
 *Why it is tempting.* The derived length is at most $c$ ([[grp.nilpotent.nilpotent-implies-solvable]]), and equality holds for $c \le 2$: a group of class $1$ is non-trivial abelian, of derived length $1$; a group of class $2$ is not abelian, so its derived length is at least $2$, and $G' \le Z(G)$ is abelian, so $G'' = \lbrace e \rbrace$.
@@ -411,7 +441,7 @@ So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8
 
 *Where the argument fails.* The inclusion $G^{(i)} \le \gamma_{i+1}(G)$ is far from equality: $G'' = [G', G']$ brackets $G'$ only with itself, while $\gamma_3 = [G', G]$ brackets it with everything. The correct bound is logarithmic in $c$: [[grp.nilpotent.derived-length-bound]].
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-generated-by-nilpotent-subgroups check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-generated-by-nilpotent-subgroups check=attacked,script -->
 **False: "a group generated by two nilpotent subgroups is nilpotent."**
 
 *Why it is tempting.* A direct product of two nilpotent groups is nilpotent, and a direct product is generated by its two factors.
@@ -420,7 +450,7 @@ So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8
 
 *Where the argument fails.* The proof for direct products uses that the factors are normal, commute with each other and meet only in $e$, so that commutators are computed factor by factor. Here $\langle (1\,2) \rangle$ is not normal. For two normal nilpotent subgroups the subgroup they generate is nilpotent; with trivial intersection that is Exercise 14, and in general it is Fitting's theorem ([[grp.nilpotent.fitting-subgroup]]), in a later lesson.
 
-<!-- unit: kind=false-statement id=grp.nilpotent.false-every-subgroup-meets-centre check=script -->
+<!-- unit: kind=false-statement id=grp.nilpotent.false-every-subgroup-meets-centre check=attacked,script -->
 **False: "in a nilpotent group every non-trivial subgroup meets the centre in more than the identity"** (the hypothesis "normal" dropped from [[grp.nilpotent.normal-meets-centre]]).
 
 *Why it is tempting.* The theorem's conclusion mentions only $N$ and the centre.
@@ -431,7 +461,7 @@ So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each group, decide whether it is nilpotent, and if it is, give its class.
 
 (a) $C_2 \times C_6$. (b) $D_4 \times C_3$. (c) $Q_8 \times C_2$. (d) $D_6$, of order $12$. (e) $C_2 \times D_8$, of order $32$. (f) $C_3 \times S_3$, of order $18$.
@@ -455,19 +485,21 @@ So for a subgroup $\langle r^m \rangle$, the subgroup $[\langle r^m \rangle, D_8
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.02 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.02 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 2.** (a) Find a group of class $3$ that has a proper subgroup of class $3$ and a proper quotient (by a non-trivial normal subgroup) of class $3$.
-(b) Show that $D_8$, of order $16$ and class $3$, has neither: every proper subgroup and every proper quotient of $D_8$ has class at most $2$.
+(b) Does $D_8$, of order $16$ and class $3$, have a proper subgroup of class $3$, or a proper quotient (by a non-trivial normal subgroup) of class $3$? Answer yes or no for each.
 (c) Find a proper subgroup and a proper quotient of $D_8$ of class exactly $1$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $C_2 \times D_8$, with the subgroup $\lbrace e \rbrace \times D_8$ and the quotient by $C_2 \times \lbrace e \rbrace$. (c) $\langle r \rangle$ and $D_8 / \langle r^2 \rangle$.
+**Answer.** (a) $C_2 \times D_8$, with the subgroup $\lbrace e \rbrace \times D_8$ and the quotient by $C_2 \times \lbrace e \rbrace$. (b) No and no: every proper subgroup and every proper quotient of $D_8$ has class at most $2$. (c) $\langle r \rangle$ and $D_8 / \langle r^2 \rangle$.
+
+*What a marker accepts.* (a) Any group $G$ with a subgroup $H \ne G$ and a normal subgroup $N \ne \lbrace e \rbrace$ such that $G$, $H$ and $G/N$ all have class exactly $3$; the marker checks the three classes. For instance $C_3 \times D_8$ with $\lbrace e \rbrace \times D_8$ and the quotient by $C_3 \times \lbrace e \rbrace$ is accepted, by the same argument as below. (b) The two verdicts, both "no"; the reason is given below. (c) Any non-trivial abelian subgroup of $D_8$ other than $D_8$, together with any quotient $D_8/N$ with $N \ne D_8$ and $D_8/N$ abelian. These $N$ are exactly the normal subgroups containing $\gamma_2(D_8) = \langle r^2 \rangle$ other than $D_8$: $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$. Each is non-trivial, so each quotient has class exactly $1$.
 
 (a) $G = C_2 \times D_8$ has class $\max(1, 3) = 3$ by [[grp.nilpotent.closure-properties]]. The subgroup $\lbrace e \rbrace \times D_8$ is a copy of $D_8$, of class $3$. The map $(a, g) \mapsto g$ is a surjective homomorphism onto $D_8$ with kernel $C_2 \times \lbrace e \rbrace$, so the quotient by that kernel is isomorphic to $D_8$ ([[grp.homs.first-isomorphism]]), of class $3$.
 
-(b) *Subgroups.* A proper subgroup of $D_8$ has order $1$, $2$, $4$ or $8$, by Lagrange's theorem. Groups of order $1$, $2$ and $4$ are abelian, and a group of order $8$ is abelian or isomorphic to $D_4$ or $Q_8$ ([[grp.classification.order-8]]), which have class $2$. So every proper subgroup has class at most $2$.
+(b) *Subgroups.* A proper subgroup of $D_8$ has order $1$, $2$, $4$ or $8$, by Lagrange's theorem ([[grp.cosets.lagrange]]). Groups of order $1$, $2$ and $4$ are abelian, and a group of order $8$ is abelian or isomorphic to $D_4$ or $Q_8$ ([[grp.classification.order-8]]), which have class $2$. So every proper subgroup has class at most $2$.
 
 *Quotients.* Let $N$ be a non-trivial normal subgroup. By [[grp.nilpotent.normal-meets-centre]], $N \cap Z(D_8) \ne \lbrace e \rbrace$. The centre is $\langle r^4 \rangle$, of order $2$, so $r^4 \in N$. By [[grp.homs.third-isomorphism]], $D_8/N$ is isomorphic to a quotient of $D_8/\langle r^4 \rangle$, which has order $8$ and so class at most $2$, as just shown. By [[grp.nilpotent.closure-properties]], part 2, $D_8/N$ has class at most $2$.
 
@@ -477,11 +509,11 @@ So a group can have the same class as some proper subgroup and some proper quoti
 
 **Techniques.** None from the registry. Part (a) applies the closure theorem; part (b) bounds subgroups by their order and sends every quotient through the quotient by the centre, using [[grp.nilpotent.normal-meets-centre]].
 
-**Where else.** That the class of a group of order $p^n$ is at most $n - 1$ is [[grp.nilpotent.class-bound-for-p-groups]]; it explains (b) at once, since a proper subgroup or quotient of $D_8$ has order at most $8$. Groups of order $p^n$ and class $n - 1$ are [[grp.nilpotent.maximal-class]].
+**Where else.** That the class of a group of order $p^n$, for $n \ge 2$, is at most $n - 1$ is [[grp.nilpotent.class-bound-for-p-groups]]; it explains (b) at once, since a proper subgroup or quotient of $D_8$ has order at most $8$. Groups of order $p^n$ and class $n - 1$ are [[grp.nilpotent.maximal-class]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.03 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.03 form=prove marking=judged level=2 check=attacked -->
 **Exercise 3.** Let $i \ge 0$.
 
 (a) Show that $G$ is nilpotent if and only if $G/Z_i(G)$ is nilpotent, and that then the class of $G$ is at most the class of $G/Z_i(G)$ plus $i$.
@@ -508,7 +540,7 @@ So $\bar G/Z(\bar G)$ is nilpotent of class $d$, and by [[grp.nilpotent.central-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? Give a proof or a witness for each.
 
 (a) If $H$ is a subgroup of a nilpotent group $G$ and $H$ has the same class as $G$, then $H = G$.
@@ -523,7 +555,9 @@ So $\bar G/Z(\bar G)$ is nilpotent of class $d$, and by [[grp.nilpotent.central-
 
 (a) $G = C_2 \times D_8$ and $H = \lbrace e \rbrace \times D_8$ both have class $3$ (Exercise 2), and $H \ne G$.
 
-(b) Let $P$ be the product. Products, inverses and therefore commutators in $P$ are computed term by term. An element of $\gamma_2(P)$ is a product of commutators, so each of its terms is a product of commutators in $D_4$, and lies in $\gamma_2(D_4) = \lbrace e, r^2 \rbrace = Z(D_4)$. An element of $P$ all of whose terms are central in $D_4$ is central in $P$. So $\gamma_2(P) \le Z(P)$, that is, $\gamma_3(P) = [\gamma_2(P), P] = \lbrace e \rbrace$. And $P$ is not abelian, since it contains a copy of $D_4$. So $P$ has class $2$. The same argument shows that any product of groups of class at most $c$, finite or infinite, has class at most $c$.
+(b) Let $P$ be the product. Products, inverses and therefore commutators in $P$ are computed term by term. An element of $\gamma_2(P)$ is a product of commutators, so each of its terms is a product of commutators in $D_4$, and lies in $\gamma_2(D_4) = \lbrace e, r^2 \rbrace = Z(D_4)$. An element of $P$ all of whose terms are central in $D_4$ is central in $P$. So $\gamma_2(P) \le Z(P)$, that is, $\gamma_3(P) = [\gamma_2(P), P] = \lbrace e \rbrace$. And $P$ is not abelian, since it contains a copy of $D_4$. So $P$ has class $2$.
+
+The general case needs one more step. Let $P$ be the product of any family of groups $K_\lambda$, finite or infinite, each of class at most $c$, and let $\pi_\lambda \colon P \to K_\lambda$ take an element to its $\lambda$-th term; it is a homomorphism, because products are taken term by term. We show by induction on $i \ge 1$ that $\pi_\lambda(\gamma_i(P)) \le \gamma_i(K_\lambda)$ for every $\lambda$: every term of an element of $\gamma_i(P)$ lies in $\gamma_i$ of its factor. For $i = 1$ this is $\pi_\lambda(P) \le K_\lambda$. Suppose it holds for $i$. An element of $\gamma_{i+1}(P) = [\gamma_i(P), P]$ is a product $y_1 \cdots y_n$ in which each $y_t$ is a commutator $[x, g]$ with $x \in \gamma_i(P)$ and $g \in P$, or the inverse of one. Then $\pi_\lambda([x, g]) = [\pi_\lambda(x), \pi_\lambda(g)]$, which lies in $[\gamma_i(K_\lambda), K_\lambda] = \gamma_{i+1}(K_\lambda)$ by the induction hypothesis; so does its inverse; and $\pi_\lambda(y_1 \cdots y_n) = \pi_\lambda(y_1) \cdots \pi_\lambda(y_n)$ is a product of elements of the subgroup $\gamma_{i+1}(K_\lambda)$. This completes the induction. For $i = c + 1$ every term of every element of $\gamma_{c+1}(P)$ lies in $\gamma_{c+1}(K_\lambda) = \lbrace e \rbrace$, so $\gamma_{c+1}(P) = \lbrace e \rbrace$: the product has class at most $c$. (The inclusion is in fact an equality, by [[grp.nilpotent.series-terms-characteristic]] applied to the surjection $\pi_\lambda$, but the inclusion is all that is needed.)
 
 (c) The group $G$ of [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]]: its finitely generated subgroups each lie in a finite product $D_2 \times D_4 \times \dots \times D_{2^m}$, which is nilpotent, but $G$ is not. The classes of the factors are not bounded, and that is what (b) needed.
 
@@ -535,7 +569,7 @@ So $\bar G/Z(\bar G)$ is nilpotent of class $d$, and by [[grp.nilpotent.central-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $G$ be nilpotent.
 
 (a) A *minimal normal subgroup* is a normal subgroup $M \ne \lbrace e \rbrace$ such that the only normal subgroups of $G$ inside $M$ are $\lbrace e \rbrace$ and $M$. Show that every minimal normal subgroup of $G$ lies in $Z(G)$ and has prime order.
@@ -550,7 +584,7 @@ So $\bar G/Z(\bar G)$ is nilpotent of class $d$, and by [[grp.nilpotent.central-
 
 (b) The kernel $K$ of $f$ is a normal subgroup of $G$. Since $f$ is injective on $Z(G)$, the only element of $Z(G)$ that $f$ sends to $e$ is $e$, so $K \cap Z(G) = \lbrace e \rbrace$. By [[grp.nilpotent.normal-meets-centre]], $K = \lbrace e \rbrace$, so $f$ is injective.
 
-(c) $\mathbb{Z}$, which is abelian. Its non-trivial subgroups are the $n\mathbb{Z}$ with $n \ge 1$, all normal, and $n\mathbb{Z}$ contains $2n\mathbb{Z}$, which is non-trivial and different from it. So no non-trivial normal subgroup is minimal. Part (a) needs a minimal normal subgroup to exist, which is automatic only when $G$ is finite.
+(c) $\mathbb{Z}$, which is abelian. Its non-trivial subgroups are the $n\mathbb{Z}$ with $n \ge 1$, all normal, and $n\mathbb{Z}$ contains $2n\mathbb{Z}$, which is non-trivial and different from it. So no non-trivial normal subgroup is minimal. Part (a) needs a minimal normal subgroup to exist. That is guaranteed when $G$ is finite and non-trivial (a non-trivial normal subgroup of least order is minimal), but not in general.
 
 (d) $G = S_3$ and $f$ the sign homomorphism onto $\lbrace \pm 1 \rbrace$. $Z(S_3)$ is trivial, so $f$ is injective on it, but the kernel is $A_3$.
 
@@ -560,30 +594,30 @@ So $\bar G/Z(\bar G)$ is nilpotent of class $d$, and by [[grp.nilpotent.central-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.06 form=compute marking=rule level=3 check=script -->
-**Exercise 6.** Find every group of order at most $12$, up to isomorphism, that is not nilpotent, and for each one give a reason.
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.06 form=compute marking=rule level=3 check=attacked,script -->
+**Exercise 6.** Find every group of order at most $12$, up to isomorphism, that is not nilpotent, and give the order of the centre of each.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** Five groups: $S_3$ (order $6$), $D_5$ (order $10$), and $A_4$, $D_6$ and the dicyclic group $\mathrm{Dic}_3$ (order $12$).
+**Answer.** Five groups: $S_3$ (order $6$), $D_5$ (order $10$), and $A_4$, $D_6$ and the dicyclic group $\mathrm{Dic}_3 = \langle a, x \rangle$, where $a$ has order $6$, $x^2 = a^3$ and $x^{-1} a x = a^{-1}$ (all three of order $12$). Their centres have orders $1$, $1$, $1$, $2$ and $2$. The list and the five orders are marked by rule; the reasons below are the argument for them.
 
 *The nilpotent orders.* A group of prime order is cyclic, and a group of order $4$ or $9$ is abelian ([[grp.pgroups.order-p-squared]]). A group of order $8$ is abelian, $D_4$ or $Q_8$ ([[grp.classification.order-8]]), all of class at most $2$. A group of order $6$ is $C_6$ or $S_3$ ([[grp.classification.order-up-to-7]]); a group of order $10$ is $C_{10}$ or $D_5$ ([[grp.classification.order-2p]]); a group of order $12$ is $C_{12}$, $C_2 \times C_6$, $A_4$, $D_6$ or $\mathrm{Dic}_3$ ([[grp.classification.order-12]]). The abelian ones are nilpotent, which leaves the five named.
 
 *Reasons.*
 
-- $S_3$, $D_5$ and $A_4$ have trivial centre, so they are not nilpotent by [[grp.nilpotent.normal-meets-centre]]. For $D_5$: a rotation $r^a$ with $0 < a < 5$ does not commute with $s$, since $s r^a s = r^{-a} \ne r^a$ as $5$ is odd, and a reflection $r^b s$ does not commute with $r$.
-- $D_6$ and $\mathrm{Dic}_3$ have centre of order $2$: $\lbrace e, r^3 \rbrace$ in $D_6$, and $\lbrace e, a^3 \rbrace$ in $\mathrm{Dic}_3 = \langle a, x \rangle$, where $a$ has order $6$, $x^2 = a^3$ and $x^{-1} a x = a^{-1}$. In each, the quotient by the centre has order $6$ and is not abelian, because $[r, s] = r^{-2}$ and $[a, x] = a^{-2}$ do not lie in the centre. So the quotient is $S_3$, not nilpotent, and by [[grp.nilpotent.central-quotient-criterion]], part 2, neither is the group.
+- $S_3$, $D_5$ and $A_4$ have trivial centre, so they are not nilpotent by [[grp.nilpotent.normal-meets-centre]]. For $D_5$: a rotation $r^a$ with $0 < a < 5$ does not commute with $s$, since $s r^a s = r^{-a} \ne r^a$ as $5$ is odd, and a reflection $r^b s$ does not commute with $r$, since $r \cdot r^b s = r^{b+1} s$ while $r^b s \cdot r = r^{b-1} s$, and $r^2 \ne e$.
+- $D_6$ and $\mathrm{Dic}_3$ have centre of order $2$: $\lbrace e, r^3 \rbrace$ in $D_6$, and $\lbrace e, a^3 \rbrace$ in $\mathrm{Dic}_3$. In $D_6$, $s r^a s = r^{-a}$, so a rotation $r^a$ commutes with $s$ exactly when $r^{2a} = e$, that is, when $6$ divides $2a$, so $a \in \lbrace 0, 3 \rbrace$ modulo $6$; and a reflection $r^b s$ does not commute with $r$, by the computation just made for $D_5$, since $r^2 \ne e$. So the centre lies in $\lbrace e, r^3 \rbrace$, and $r^3$ is central because it commutes with both generators $r$ and $s$. In $\mathrm{Dic}_3$, every element is $a^b$ or $a^b x$ with $0 \le b < 6$, and $x^{-1} a^m x = a^{-m}$, so $a^m$ commutes with $x$ exactly when $a^{2m} = e$, that is, when $m \in \lbrace 0, 3 \rbrace$ modulo $6$. From $x^{-1} a x = a^{-1}$ we get $x a = a^{-1} x$, so $a^b x \cdot a = a^{b-1} x$ while $a \cdot a^b x = a^{b+1} x$; these differ because $a^2 \ne e$, so no element $a^b x$ is central. Hence the centre lies in $\lbrace e, a^3 \rbrace$, and $a^3$ commutes with both generators $a$ and $x$, so it is central. In each group, the quotient by the centre has order $6$ and is not abelian, because $[r, s] = r^{-2}$ and $[a, x] = a^{-2}$ do not lie in the centre. So the quotient is $S_3$, not nilpotent, and by [[grp.nilpotent.central-quotient-criterion]], part 2, neither is the group.
 
 For $D_6$ the subgroup route of Exercise 1 works as well. For $\mathrm{Dic}_3$ it does not: every proper subgroup of $\mathrm{Dic}_3$ is cyclic, so abelian. The quotient by the centre is the only one of these views that sees it.
 
 **Techniques.** None from the registry. The list comes from the classification of small groups, and each verdict applies [[grp.nilpotent.normal-meets-centre]] or [[grp.nilpotent.central-quotient-criterion]].
 
-**Where else.** That $\mathrm{Dic}_3$ is not nilpotent although all its proper subgroups are is another witness to [[grp.nilpotent.false-proper-subgroups-nilpotent]]. The data on these groups are in [[grp.zoo.dic3]], [[grp.zoo.a4]] and [[grp.zoo.dn]].
+**Where else.** $\mathrm{Dic}_3$ is not a witness to [[grp.nilpotent.false-proper-subgroups-nilpotent]], since its proper quotient $\mathrm{Dic}_3/Z(\mathrm{Dic}_3) \cong S_3$ is not nilpotent. It is a witness to the false statement in which only the proper subgroups are assumed nilpotent, a stronger claim than that unit's, since its hypothesis is weaker: a non-nilpotent group all of whose proper subgroups are nilpotent, a Schmidt group in the sense of that unit. The data on these groups are in [[grp.zoo.dic3]], [[grp.zoo.a4]] and [[grp.zoo.dn]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.07 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.07 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 7.** This exercise asks which groups can be groups of inner automorphisms.
 
 (a) Suppose $\mathrm{Inn}(G) \cong D_4$. What can the class of $G$ be? Find three pairwise non-isomorphic groups $G$ of order $16$ with $\mathrm{Inn}(G) \cong D_4$.
@@ -609,7 +643,7 @@ For $D_6$ the subgroup route of Exercise 1 works as well. For $\mathrm{Dic}_3$ i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.08 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.08 form=prove marking=judged level=3 check=attacked -->
 **Exercise 8.** Let $G$ be a nilpotent group whose abelianisation $G/G'$ is cyclic. Show that $G$ is cyclic. Show that the hypothesis "nilpotent" cannot be dropped.
 
 <details>
@@ -629,7 +663,7 @@ Let $c \ge 2$ and let $G$ have class exactly $c$ (if its class is smaller, the i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.09 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.09 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 9.** The following argument claims to prove that if $N \trianglelefteq G$ and both $N$ and $G/N$ are nilpotent, then $G$ is nilpotent. Exactly one step is wrong. Which, and why?
 
 > Let $\pi \colon G \to G/N$ be the quotient map.
@@ -644,7 +678,7 @@ Let $c \ge 2$ and let $G$ have class exactly $c$ (if its class is smaller, the i
 
 **Answer.** Step (4).
 
-A central series of $N$ gives $[N_{i+1}, N] \le N_i$: commutators with elements of $N$, not of $G$. Nothing controls $[N_{i+1}, G]$; the $N_i$ need not even be normal in $G$. The conclusion is false: in $S_3$ with $N = A_3$, the only central series of $N$ is $\lbrace e \rbrace \le A_3$, and $[A_3, S_3] = A_3 \not\le \lbrace e \rbrace$ ([[grp.nilpotent.false-extension-closed]]).
+A central series of $N$ gives $[N_{i+1}, N] \le N_i$: commutators with elements of $N$, not of $G$. Nothing controls $[N_{i+1}, G]$; the $N_i$ need not even be normal in $G$. The conclusion is false: in $S_3$ with $N = A_3$, the only subgroups of $A_3$ are $\lbrace e \rbrace$ and $A_3$, so every central series of $N$ consists of copies of $\lbrace e \rbrace$ followed by copies of $A_3$; at the step where it passes from one to the other, $N_{i+1} = A_3$ and $N_i = \lbrace e \rbrace$, and $[A_3, S_3] = A_3 \not\le \lbrace e \rbrace$ ([[grp.nilpotent.false-extension-closed]]).
 
 Steps (1), (2) and (3) are correct, and (5) follows from (3) and (4). If $N \le Z(G)$, the series $\lbrace e \rbrace = N_0 \le N_1 = N$ does satisfy (4), and the argument becomes Proof A of [[grp.nilpotent.central-quotient-criterion]]. More generally, the argument is right whenever $N$ has a chain with $[N_{i+1}, G] \le N_i$, for instance when $N \le Z_i(G)$ for some $i$ (Exercise 3).
 
@@ -654,21 +688,23 @@ Steps (1), (2) and (3) are correct, and (5) follows from (3) and (4). If $N \le 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.10 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.10 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 10.** Let $G$ be nilpotent of class $c$ and let $N$ be a normal subgroup with $N \ne \lbrace e \rbrace$. Supply the missing step in this proof that $[N, G] \ne N$.
 
 > Put $N_1 = N$ and $N_{k+1} = [N_k, G]$. Suppose $[N, G] = N$. Then $N_k = N$ for every $k \ge 1$, by induction: $N_{k+1} = [N_k, G] = [N, G] = N$.
 > $\underline{\qquad\qquad}$
 > Taking $k = c + 1$ gives $N = N_{c+1} \le \gamma_{c+1}(G) = \lbrace e \rbrace$, which contradicts $N \ne \lbrace e \rbrace$.
 
-Deduce that a non-trivial nilpotent group $G$ has $G' \ne G$.
+Then say which choice of $N$ turns the result into the statement that a non-trivial nilpotent group $G$ has $G' \ne G$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** The missing step is: *$N_k \le \gamma_k(G)$ for every $k \ge 1$.* By induction on $k$: $N_1 = N \le G = \gamma_1(G)$, and if $N_k \le \gamma_k(G)$ then $N_{k+1} = [N_k, G] \le [\gamma_k(G), G] = \gamma_{k+1}(G)$, because enlarging one entry of a bracket of subgroups can only enlarge the bracket.
+**Answer.** The missing step is: *$N_k \le \gamma_k(G)$ for every $k \ge 1$.* By induction on $k$: $N_1 = N \le G = \gamma_1(G)$, and if $N_k \le \gamma_k(G)$ then $N_{k+1} = [N_k, G] \le [\gamma_k(G), G] = \gamma_{k+1}(G)$, because enlarging one entry of a bracket of subgroups can only enlarge the bracket. The choice is $N = G$.
 
-*Deduction.* Take $N = G$: then $[G, G] = G' \ne G$. So a non-trivial nilpotent group is never perfect, and its abelianisation $G/G'$ is never trivial.
+*What a marker accepts.* For the missing step, the inclusion $N_k \le \gamma_k(G)$ for every $k \ge 1$, or the equivalent $N \le \gamma_k(G)$ for every $k \ge 1$ (equivalent because $N_k = N$ under the supposition), or either inclusion for $k = c + 1$ alone; in each case with the induction on $k$ that proves it, through $[A, G] \le [B, G]$ for $A \le B$. An inclusion stated with no reason is not accepted. For the last part, the choice $N = G$.
+
+*The deduction.* Take $N = G$: then $[G, G] = G' \ne G$. So a non-trivial nilpotent group is never perfect, and its abelianisation $G/G'$ is never trivial.
 
 **Techniques.** [[tech.commute-down-a-normal-subgroup]].
 
@@ -676,7 +712,7 @@ Deduce that a non-trivial nilpotent group $G$ has $G' \ne G$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.11 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.11 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 11.** Let $N$ and $M$ be normal subgroups of $G$ such that $G/N$ and $G/M$ are nilpotent. The lines below, put in the right order, prove that $G/(N \cap M)$ is nilpotent. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Define $\varphi \colon G \to G/N \times G/M$ by $\varphi(g) = (gN, gM)$.
@@ -703,7 +739,7 @@ Line E is false in general: $\varphi$ need not be surjective. In $G = C_2$ with 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** (a) Let $G$ be a finite group. Show that among the normal subgroups $N$ of $G$ with $G/N$ nilpotent there is a smallest one $R$, contained in all the others, and that $R = \gamma_k(G)$ for every $k$ large enough.
 (b) Let $D_\infty$ be the group of maps of $\mathbb{Z}$ to itself generated by $r(x) = x + 1$ and $s(x) = -x$. Show that $D_\infty$ has no smallest normal subgroup with nilpotent quotient.
 
@@ -729,11 +765,11 @@ $$[r^a, g] = r^{-2a} \text{ if } g \notin \langle r \rangle, \qquad [r^a, g] = e
 
 **Techniques.** [[tech.subdirect-embedding]], [[tech.define-the-smallest-such-object]], and [[tech.test-against-infinite-groups]] in (b).
 
-**Where else.** The subgroup $R$ is the *nilpotent residual* of $G$; the same construction with "abelian" gives $G'$ ([[grp.solvable.derived-subgroup]]) and with "solvable" the solvable residual. The dual object, the largest normal nilpotent subgroup, is [[grp.nilpotent.fitting-subgroup]]. The quotients $D_\infty/\gamma_{k+1}$ are the dihedral groups $D_{2^k}$ of Exercise 13, and [[grp.zoo.infinite-dihedral]] has more on $D_\infty$.
+**Where else.** The subgroup $R$ is the *nilpotent residual* of $G$; the same construction with "abelian" gives $G'$ ([[grp.solvable.derived-subgroup]]) and with "solvable" the solvable residual. The dual object, the largest normal nilpotent subgroup, is [[grp.nilpotent.fitting-subgroup]]. For $k \ge 1$ the quotients $D_\infty/\gamma_{k+1}$ are the dihedral groups $D_{2^k}$ of Exercise 13, and [[grp.zoo.infinite-dihedral]] has more on $D_\infty$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.13 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.13 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 13.** (a) For which $n \ge 1$ is $D_n$ nilpotent, and what is its class?
 (b) The dicyclic group $\mathrm{Dic}_n$, of order $4n$, is generated by an element $a$ of order $2n$ and an element $x$ with $x^2 = a^n$ and $x^{-1} a x = a^{-1}$. For which $n$ is it nilpotent, and of what class?
 (c) For $m \ge 4$ the semidihedral group $SD_{2^m}$, of order $2^m$, is generated by $r$ of order $2^{m-1}$ and $s$ of order $2$ with $s r s = r^{2^{m-2} - 1}$. Find its class.
@@ -769,15 +805,15 @@ Hence for a subgroup $\langle a^j \rangle$, $[\langle a^j \rangle, G]$ is genera
 
 (c) In $SD_{2^m}$, $r$ has order $2^{m-1}$ and $u - 1 = 2^{m-2} - 2 = 2 (2^{m-3} - 1)$, where $2^{m-3} - 1$ is odd for $m \ge 4$. So $(u-1)^c$ is $2^c$ times an odd number, and $2^{m-1}$ divides it exactly when $c \ge m - 1$. The class is $m - 1$.
 
-*What else a reader might find.* The rule also covers $C_n \times C_2$ ($u = 1$, class $1$), the modular group of order $16$ ($n = 8$, $u = 5$, class $2$), and $C_{12} \rtimes C_2$ with $u = 7$ (class $2$, since $12$ divides $6^2$). In the three families the class equals $\log_2 |A|$, and the order of the group is $2|A|$, so a group of order $2^{j}$ in these families has class $j - 1$, as large as the class of a group of that order can be: these are $2$-groups of maximal class, [[grp.nilpotent.maximal-class]].
+*What else a reader might find.* The rule also covers $C_\ell \times C_2$ ($u = 1$, class $1$), the modular group of order $16$ ($\ell = 8$, $u = 5$, class $2$), and $C_{12} \rtimes C_2$ with $\ell = 12$ and $u = 7$ (class $2$, since $12$ divides $6^2$). In the nilpotent members of the three families other than $D_1$, the class equals $\log_2 |A|$, and the order of the group is $2|A|$, so a group of order $2^{j}$ among them has class $j - 1$, as large as the class of a group of that order can be: these are $2$-groups of maximal class, [[grp.nilpotent.maximal-class]].
 
 **Techniques.** [[tech.tabulate-and-guess]].
 
-**Where else.** Part (a) is [[grp.nilpotent.dihedral-nilpotent]], proved in a later lesson. The three families are the subject of [[grp.pgroups.dihedral-quaternion-semidihedral]]. The infinite case $u = -1$, $n = \infty$ is $D_\infty$ in Exercise 12.
+**Where else.** Part (a) is [[grp.nilpotent.dihedral-nilpotent]], proved in a later lesson. The three families are the subject of [[grp.pgroups.dihedral-quaternion-semidihedral]]. The case $u = -1$ with $A$ infinite cyclic is $D_\infty$ in Exercise 12.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $H$ and $K$ be normal subgroups of a group $G$ with $H \cap K = \lbrace e \rbrace$. Show that the subgroup $HK$ is nilpotent if and only if $H$ and $K$ are, and express its class in terms of theirs.
 
 <details>
@@ -797,7 +833,7 @@ The hypothesis $H \cap K = \lbrace e \rbrace$ makes the proof short, but the con
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $G$ be a finite nilpotent group whose order is square-free, that is, a product of distinct primes. Show that $G$ is cyclic. Show that neither hypothesis, "nilpotent" or "square-free", can be dropped.
 
 <details>
@@ -817,7 +853,7 @@ Now write $n = p_1 p_2 \cdots p_t$ with distinct primes $p_j$. By Cauchy's theor
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.nilpotent.nilpotent-groups.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $G$ be a finite group that is not nilpotent, in which every non-trivial normal subgroup meets $Z(G)$ in more than the identity. Show that $|G| \ge 24$.
 
 <details>
@@ -838,7 +874,7 @@ $$I = \lbrace k \in K : \alpha(k) = k^{-1} \rbrace .$$
 - $I \ne \lbrace e \rbrace$: choose $k \in K$ outside $Z(G)$. The image of $t$ in $G/Z(G) \cong S_3$ lies outside the subgroup of order $3$, so it acts on that subgroup by inversion; hence $\alpha(k) Z(G) = k^{-1} Z(G)$. Put $m = k^{-1} \alpha(k)$. Then $\alpha(m) = \alpha(k)^{-1} k = m^{-1}$, using $\alpha^2 = \mathrm{id}$ and that $K$ is abelian, so $m \in I$. And $m Z(G) = k^{-2} Z(G)$, which is not the identity of $G/Z(G)$ because $k Z(G)$ has order $3$. So $m \ne e$.
 - $I$ is normal in $G$: $G = K \cup Kt$ since $[G : K] = 2$. Elements of $K$ commute with $I$, because $K$ is abelian, and conjugation by $t$ maps $I$ into $I$: for $k \in I$, $\alpha(\alpha(k)) = k = (k^{-1})^{-1} = \alpha(k)^{-1}$, so $\alpha(k) \in I$.
 
-So $I$ is a non-trivial normal subgroup of $G$ meeting $Z(G)$ only in $e$.
+So $I$ is a non-trivial normal subgroup of $G$ meeting $Z(G)$ only in $e$. This case occurs: in $C_3 \times S_3$ the centre is $C_3 \times \lbrace e \rbrace$, the quotient by it is $S_3$, and $I = \lbrace e \rbrace \times A_3$.
 
 All cases contradict the hypothesis, so $|G| \ge 24$. Since $SL_2(\mathbb{F}_3)$ has order $24$ and is a witness ([[grp.nilpotent.false-normal-meets-centre-converse]]), $24$ is the least possible order. $\blacksquare$
 
@@ -860,7 +896,7 @@ All cases contradict the hypothesis, so $|G| \ge 24$. Since $SL_2(\mathbb{F}_3)$
 
 **[[tech.choose-an-extremal-object]]: take the last non-trivial term, or the first term that meets $N$.** Used here in both proofs that normal subgroups meet the centre. Where else: [[grp.nilpotent.normaliser-condition]] (the largest $i$ with $Z_i \le H$); [[grp.foundations.order-of-element]].
 
-**[[tech.drop-a-hypothesis]] and [[tech.ask-for-the-converse]].** The false statements drop normality from [[grp.nilpotent.normal-meets-centre]] ([[grp.nilpotent.false-every-subgroup-meets-centre]]), drop centrality from the criterion ([[grp.nilpotent.false-extension-closed]]), drop finiteness of the number of factors from the closure theorem ([[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]]), and test the converses of two theorems ([[grp.nilpotent.false-solvable-implies-nilpotent]], [[grp.nilpotent.false-normal-meets-centre-converse]]). Exercise 5(d) and the last parts of Exercises 8 and 15 drop "nilpotent" in the same way. Where else: [[grp.actions.false-monoid-orbit-stabiliser]]; [[grp.pgroups.false-normal-meets-centre-in-general]].
+**[[tech.drop-a-hypothesis]] and [[tech.ask-for-the-converse]].** The false statements drop normality from [[grp.nilpotent.normal-meets-centre]] ([[grp.nilpotent.false-every-subgroup-meets-centre]]), drop centrality from the criterion ([[grp.nilpotent.false-extension-closed]]), drop the bound on the classes of the factors from part 3 of the closure theorem ([[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]]), and test the converses of two theorems ([[grp.nilpotent.false-solvable-implies-nilpotent]], [[grp.nilpotent.false-normal-meets-centre-converse]]). Exercise 5(d) and the last parts of Exercises 8 and 15 drop "nilpotent" in the same way. Where else: [[grp.actions.false-monoid-orbit-stabiliser]]; [[grp.pgroups.false-normal-meets-centre-in-general]].
 
 **[[tech.search-the-small-groups-first]]: try $S_3$, $D_4$, $Q_8$, $A_4$ before anything larger.** $S_3$ is the witness to four of the false statements, $D_4$ to the fifth, and $D_8$, the smallest group of class $3$ among the examples, to the sixth; the converse of the theorem on normal subgroups needs a group of order $24$, and Exercise 16 shows that the search cannot stop earlier. Where else: [[grp.pgroups.false-every-subgroup-meets-centre]]; [[grp.nilpotent.false-upper-equals-lower]].
 
@@ -878,7 +914,7 @@ All cases contradict the hypothesis, so $|G| \ge 24$. Since $SL_2(\mathbb{F}_3)$
 
 **[[tech.subdirect-embedding]]: embed $G/(N \cap M)$ in $G/N \times G/M$.** Used here in Exercises 11 and 12. Where else: [[grp.nilpotent.fitting-subgroup]]; [[grp.products.crt]].
 
-**[[tech.define-the-smallest-such-object]]: the smallest normal subgroup with nilpotent quotient.** Used here in Exercise 12, where the family is closed under intersections only when it is finite. Where else: [[grp.solvable.derived-subgroup]]; [[grp.cosets.normal-closure]].
+**[[tech.define-the-smallest-such-object]]: the smallest normal subgroup with nilpotent quotient.** Used here in Exercise 12, where the family is always closed under finite intersections (Exercise 11), and finiteness of $G$ makes finite intersections enough; $D_\infty$ shows that an infinite intersection can leave the family. Where else: [[grp.solvable.derived-subgroup]]; [[grp.cosets.normal-closure]].
 
 **[[tech.tabulate-and-guess]].** Used here in Exercise 13, on the classes of dihedral, dicyclic and semidihedral groups. Where else: [[x.grp.actions.orbit-stabiliser.14]]; [[grp.nilpotent.dihedral-nilpotent]].
 
@@ -896,22 +932,48 @@ Exercises 1, 2, 5, 6 and 9 use none of these techniques. Each says so in its sol
 - **What it is the same idea as.** The closure of nilpotency under subgroups and quotients is the closure of solvability ([[grp.solvable.closure-properties]]) with "central" for "abelian"; both are proved by carrying a series across.
 - **What it contrasts with.** Solvability is closed under extensions and nilpotency is not; nilpotency passes up from $G/N$ only when $N$ lies in some $Z_i(G)$ (the criterion and Exercise 3). Solvability survives infinite products of bounded derived length, and nilpotency survives infinite products of bounded class; the example of the infinite direct sum separates the two.
 - **What uses it.** The characterisations of finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]), the normaliser condition ([[grp.nilpotent.normaliser-condition]]) and the Fitting subgroup ([[grp.nilpotent.fitting-subgroup]]) all start from the closure theorem and from the non-triviality of the centre.
-- **What it is easily confused with.** A group with a non-trivial centre, or in which every normal subgroup meets the centre, need not be nilpotent ($D_6$, $SL_2(\mathbb{F}_3)$). A group generated by nilpotent subgroups need not be nilpotent. The class is not the derived length. Each of these is a false statement above with a witness.
+- **What it is easily confused with.** A group with a non-trivial centre, or in which every non-trivial normal subgroup meets the centre in more than the identity, need not be nilpotent ($D_6$, $SL_2(\mathbb{F}_3)$). A group generated by nilpotent subgroups need not be nilpotent. The class is not the derived length. Each of these is a false statement above with a witness.
 - No connection was looked for outside group theory.
 
 ## Check record
 
-**Attack.** None yet. No second agent has read this lesson; every unit is marked `none` or `script`, never `attacked`, and nothing is disputed.
+**Attack, round 1 (5 December 2026).** A second agent read the whole lesson, front matter to Check record, re-derived every proof and solution, and recomputed the concrete claims by brute force with its own scripts. It found no fault in the pair, the definition, the statements, ten of the twelve proofs, the examples other than the one on groups of order $8$ and $16$, the seven false statements, or Exercises 3, 4, 7, 8, 11, 14, 15 and 16. It raised eighteen objections: four errors, two gaps, two unclear points and ten nits. All eighteen were fixed; none is open, and no unit is disputed. Every unit is now marked `attacked`.
+
+1. [[grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series]], comparison paragraph (error). It said that neither proof runs with the upper central series. That is false: Proof B runs on any central series, and the upper series is carried into the upper series of a subgroup or quotient, which is all a closure proof needs. *Fixed:* the paragraph now says this, proves $Z_i(G) \cap H \le Z_i(H)$, cites $Z_i(G)N/N \le Z_i(G/N)$, and gives the real reason Proof A uses the lower series (equalities for quotients and products).
+2. [[x.grp.nilpotent.nilpotent-groups.06]], Where else (error). It called $\mathrm{Dic}_3$ a witness to [[grp.nilpotent.false-proper-subgroups-nilpotent]], whose hypothesis also covers proper quotients, and $\mathrm{Dic}_3/Z \cong S_3$ is not nilpotent. *Fixed:* it now says $\mathrm{Dic}_3$ is not a witness to that unit, and witnesses only the weaker statement about proper subgroups (a Schmidt group).
+3. [[grp.nilpotent.closure-properties]], last paragraph, and the Techniques line on [[tech.drop-a-hypothesis]] (error). They said the number of factors in part 3 must be finite; what is needed is a bound on the classes, as Exercise 4(b) shows. *Fixed:* both now say that the bound on the classes is what is needed and what the infinite direct sum drops; the `assumes` reason for direct products was reworded to match.
+4. Techniques line on [[tech.define-the-smallest-such-object]] (error). It said the family in Exercise 12 is closed under intersections only when it is finite; for $\mathbb{Z}$ the family is infinite and closed under all intersections. *Fixed:* it now says the family is always closed under finite intersections, that finiteness of $G$ makes those enough, and that $D_\infty$ shows an infinite intersection can leave the family.
+5. [[grp.nilpotent.nilpotent-implies-solvable.proof-central-factors-are-abelian]] (gap). It proved the inclusion $G^{(i)} \le \gamma_{i+1}(G)$ only for nilpotent $G$, though the theorem states it for every group. *Fixed:* the proof now applies its first part to the nilpotent quotient $G/\gamma_{i+1}(G)$ and pulls the result back, using that a surjection carries the derived series onto the derived series; the comparison paragraph says how this differs from Proof B.
+6. [[grp.nilpotent.eg-groups-of-order-8-and-16]] (gap). The centres of $D_4$, $D_8$, $SD_{16}$, $Q_{16}$, the upper series of $D_8$ and all the series of $SD_{16}$ and $Q_{16}$ were asserted without argument. *Fixed:* the example now computes the centre of $D_4$, the upper series of $D_8$ from $[y, r] = r^2$ for $y \notin \langle r \rangle$, and the series of $SD_{16}$ and $Q_{16}$ from the conjugation formula $g^{-1} a^m g = a^{um}$; the script asserts the new identities.
+7. [[x.grp.nilpotent.nilpotent-groups.02]] (unclear). It was rule-marked, but (a) and (c) have many answers and (b) asked for a proof; Exercise 10 had a similar issue with equivalent fillers. *Fixed:* (b) now asks for two yes-or-no verdicts, with the reason in the solution; the solution says exactly what a marker accepts for (a) and (c), and the script checks the alternative answer named for (a) and the list of quotients accepted for (c). Exercise 10 now says which fillers are accepted, and its last part asks for the choice of $N$ instead of a proof. Exercise 6 now asks for the order of each centre instead of a reason.
+8. The closure theorem and both its proofs (unclear). $G_1$ meant both a term of a central series and a factor of the product, and $c$ was reused in Proof A, part 3. *Fixed:* the factors are now $K_1, \dots, K_k$ in the theorem and both proofs, and Proof A, part 3 uses $m$.
+9. [[x.grp.nilpotent.nilpotent-groups.09]] (nit). "The only central series of $A_3$" ignored repeated terms. *Fixed:* every central series of $A_3$ is described, with the step where it passes from $\lbrace e \rbrace$ to $A_3$.
+10. [[x.grp.nilpotent.nilpotent-groups.02]], Where else (nit). The bound $n - 1$ on the class fails for $n = 1$. *Fixed:* "for $n \ge 2$" added.
+11. [[x.grp.nilpotent.nilpotent-groups.05]], part (c) (nit). The trivial group is finite and has no minimal normal subgroup. *Fixed:* "guaranteed when $G$ is finite and non-trivial, but not in general".
+12. [[x.grp.nilpotent.nilpotent-groups.13]], What else (nit). It used $n$ for $|A|$ where the rule uses $\ell$, and the claim "class $j - 1$" fails for $D_1$. *Fixed:* $\ell$ is used throughout, and the claim is restricted to the nilpotent members other than $D_1$; the "$n = \infty$" in Where else became "$A$ infinite cyclic".
+13. [[x.grp.nilpotent.nilpotent-groups.12]], Where else (nit). $D_\infty/\gamma_1$ is trivial, not $D_1$. *Fixed:* "for $k \ge 1$" added.
+14. Connections (nit). "Every normal subgroup meets the centre" fails for the trivial subgroup. *Fixed:* "every non-trivial normal subgroup meets the centre in more than the identity".
+15. [[x.grp.nilpotent.nilpotent-groups.06]] and the comparison after [[grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n]] (nit). $\mathrm{Dic}_3$ was named before its presentation, and $[N, G, \dots, G]$ was not defined. *Fixed:* the presentation is given in the Answer line, and the subgroup is written $N_m = [\,[\dots[N, G], \dots], G]$.
+16. Front matter, `assumes` (nit). Ids used as warrants in proofs and solutions were missing, and the reason for [[grp.nilpotent.series-terms-characteristic]] named too few uses. *Fixed:* the missing ids were added, each with the exercise or proof that uses it (and [[grp.cosets.lagrange]], cited now in Exercise 2(b)); the reason for the series theorem now lists all its uses, including that each $Z_i$ is characteristic.
+17. Check record (nit). The paragraph on units marked `none` called them proofs, statements and solutions, though two were examples. *Fixed:* no unit is marked `none` any more, and the paragraph below lists the units without `script`, examples included.
+18. [[x.grp.nilpotent.nilpotent-groups.01]], Where else (nit). It said $C_3 \times S_3$ returns in Exercise 16, which never named it. *Fixed:* Step 4 of Exercise 16 now names $C_3 \times S_3$ as an instance of its case, with $I = \lbrace e \rbrace \times A_3$.
+
+**Attack, round 2 (5 December 2026).** Another agent read the whole lesson and the list of round-1 changes, and examined the fourteen units changed in round 1: [[grp.nilpotent.closure-properties]], its two proofs, [[grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n]], [[grp.nilpotent.nilpotent-implies-solvable.proof-central-factors-are-abelian]], [[grp.nilpotent.eg-groups-of-order-8-and-16]] and Exercises 2, 5, 6, 9, 10, 12, 13 and 16, together with the front matter, the Techniques and Connections sections and this record. It re-derived every proof and solution on that list, recomputed the concrete claims by brute force with its own script, and found all eighteen round-1 fixes correct. It raised four objections: one gap, one unclear point and two nits. All four were fixed; none is open, and no unit is disputed.
+
+- R2.1. [[x.grp.nilpotent.nilpotent-groups.06]] (gap). The centres of $D_6$ and $\mathrm{Dic}_3$, which the Answer line gives as orders $2$ and $2$ and on which the non-nilpotency argument depends, were asserted without argument. *Fixed:* the solution now shows that a rotation $r^a$ (or $a^m$) commutes with $s$ (or $x$) exactly when $a$ (or $m$) is $0$ or $3$ modulo $6$, that no element outside the cyclic subgroup of order $6$ commutes with its generator, and that $r^3$ and $a^3$ commute with both generators; the argument for $D_5$ now gives the reason a reflection does not commute with $r$. The script asserts each of these steps.
+- R2.2. [[x.grp.nilpotent.nilpotent-groups.06]], Where else (unclear). It called the statement with only the proper subgroups assumed nilpotent "weaker"; since its hypothesis is weaker, it is the stronger statement. *Fixed:* it now says that statement is a stronger claim than that of [[grp.nilpotent.false-proper-subgroups-nilpotent]], because its hypothesis is weaker. (The word "weaker" in item 2 of round 1 above records the wording of that fix.)
+- R2.3. [[grp.nilpotent.closure-properties]], last paragraph, with [[x.grp.nilpotent.nilpotent-groups.04]] (nit). The statement cites Exercise 4(b) for products of any number of groups of class at most $c$, but Exercise 4(b) proved only class $2$, by a step special to $D_4$, and said "the same argument shows" the rest. *Fixed:* Exercise 4(b) now proves the general case by induction on $i$: every term of an element of $\gamma_i(P)$ lies in $\gamma_i$ of its factor, so $\gamma_{c+1}(P)$ is trivial. The example [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]] now cites Exercise 4(b) for the general fact instead of "a case". The script checks the inclusion, with equality, for $D_4 \times D_8$.
+- R2.4. Front matter, `assumes` (nit). The reason for [[grp.zoo.dn]] said the example of groups of order $16$ recognises $D_4$, which it does not; the reason for [[grp.pgroups.order-p-squared]] left out Exercise 2(b) and (c). *Fixed:* the first reason now names Exercise 7(a), and Exercise 6 for the data on $D_5$ and $D_6$; the second now includes Exercise 2(b) and (c).
 
 **Script.** `checks/nilpotent_groups.py` builds every group it checks concretely: permutation groups, $SL_2(\mathbb{F}_3)$ as matrices over $\mathbb{Z}/3$, $Q_8$ with Hamilton's product, and dihedral, dicyclic, semidihedral, affine and product groups by explicit multiplication rules on tuples. It computes centres, both central series, derived series, classes and normal subgroups by brute force, and identifies groups by invariants (order, number of elements of order $2$, commutativity). It asserts:
 
 - the pair: the centre, both series and the commutators displayed for $Q_8$ and $S_3$;
-- [[grp.nilpotent.eg-groups-of-order-8-and-16]]: the centres, both series and classes of $D_4$, $Q_8$, $D_8$, $SD_{16}$ and $Q_{16}$, the identities $[r^a, g] = r^{-2a}$ in $D_8$, and the counts $9$, $5$, $1$ of elements of order $2$;
+- [[grp.nilpotent.eg-groups-of-order-8-and-16]]: the centres, both series and classes of $D_4$, $Q_8$, $D_8$, $SD_{16}$ and $Q_{16}$; in $D_4$, which rotations commute with $s$ and that no reflection commutes with $r$; in $D_8$, $SD_{16}$ and $Q_{16}$, the identities $g^{-1} a^m g = a^{um}$ and $[a^m, g] = a^{(u-1)m}$ for every $g$ outside the cyclic subgroup of index $2$ and $[y, a] = a^{1-u}$; and the counts $9$, $5$, $1$ of elements of order $2$;
 - [[grp.nilpotent.eg-s3-a4-s4-three-ways]]: centres, lower and derived series, the commutators displayed, and the numbers of subgroups of orders $2$, $3$ and $8$;
 - [[grp.nilpotent.eg-product-of-classes]]: order $320$, class $2$, and $\gamma_2$;
 - the witnesses to all seven false statements, each shown to satisfy the hypotheses and to fail the conclusion; for $SL_2(\mathbb{F}_3)$ the list of exactly four normal subgroups, that the one of order $8$ has a single element of order $2$ and consists of the elements of order dividing $4$, and that $G/Z(G)$ has trivial centre;
-- the answers to Exercises 1, 2, 4 ((a) in full, (b) for a product of three copies of $D_4$, (c) for the classes of the first five factors and the product of the first three, (d) for the groups of class $2$ in the lesson), 6, 7 (part (a), and that $\mathrm{Inn}(D_4)$ and $\mathrm{Inn}(Q_8)$ are abelian of order $4$) and 13 (for $D_n$ with $n \le 24$, $\mathrm{Dic}_n$ with $n \le 12$, $SD_{16}$, $SD_{32}$, $SD_{64}$, and the rule of part (d) on further groups with a cyclic subgroup of index $2$).
+- the answers to Exercises 1, 2 (including the alternative $C_3 \times D_8$ for (a) and the four normal subgroups accepted for (c)), 4 ((a) in full, (b) for a product of three copies of $D_4$ and, for its induction, that the terms of the lower series of $D_4 \times D_8$ project onto those of the factors, (c) for the classes of the first five factors and the product of the first three, (d) for the groups of class $2$ in the lesson), 6 (the five groups and the orders of their centres, with each step of the argument for the centres of $D_5$, $D_6$ and $\mathrm{Dic}_3$), 7 (part (a), and that $\mathrm{Inn}(D_4)$ and $\mathrm{Inn}(Q_8)$ are abelian of order $4$) and 13 (for $D_n$ with $n \le 24$, $\mathrm{Dic}_n$ with $n \le 12$, $SD_{16}$, $SD_{32}$, $SD_{64}$, and the rule of part (d) on further groups with a cyclic subgroup of index $2$).
 
 It also asserts instances that do not earn the mark `script`: the iterated commutators of [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]] for $k \le 6$; Exercise 12(a) for $S_3$, $A_4$, $S_4$, $D_6$ and $SL_2(\mathbb{F}_3)$, and the lower series of $D_\infty$ through its finite quotients; Exercise 14 for two pairs of normal subgroups; Exercise 15 for several square-free orders; and, for Exercise 16, that each of fourteen non-nilpotent groups of order less than $24$ (all of them, if the classification of groups of those orders is taken as known) has a non-trivial normal subgroup meeting its centre only in $e$. The proof in Exercise 16 does not depend on that list, and the script does not check that the list is complete.
 
-The units marked `none` are proofs, statements and solutions whose content is an argument rather than a computation; they rest on reading alone, and no reader other than the writer has read them.
+The units marked `attacked` without `script` are the definition, the statements and the proofs, the examples [[grp.nilpotent.eg-abelian-is-class-one]] and [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]] (whose iterated commutators are asserted only as instances, for $k \le 6$), and the solutions of Exercises 3, 5, 8 to 12 and 14 to 16, whose content is an argument rather than a finite computation. They rest on reading: the writer's and one attacker's.

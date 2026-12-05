@@ -189,6 +189,12 @@ sR = setprod({s}, R, mul)
 assert sR == setprod(R, {s}, mul) == frozenset({s, rs, r2s, r3s})
 assert setprod(sR, sR, mul) == R and setprod(R, sR, mul) == sR and setprod(R, R, mul) == R
 assert conj_set(s, R) == R and conj(s, r) == r3
+# every conjugate of R is R, and (sR)(sR) contains s * s r^i = r^i for each i
+assert all(conj_set(g, R) == R for g in D4)
+assert all(mul(s, mul(s, rp[i])) == rp[i] for i in range(4))
+# round 2: s r^i = r^{-i} s, and (sR)R = R(sR) = sR
+assert all(mul(s, rp[i]) == mul(rp[(-i) % 4], s) for i in range(4))
+assert setprod(sR, R, mul) == sR and setprod(R, {s}, mul) == sR
 done("grp.cosets.pair-rotations-and-a-reflection-in-d4")
 
 # --- grp.cosets.normal-subgroup: the equivalent conditions, tested on every subgroup of
@@ -403,6 +409,26 @@ done("grp.cosets.false-one-sided-containment")
 a_, t_ = (Fr(2), Fr(0)), (Fr(1), Fr(1))
 assert compose(compose(a_, t_), ainv(a_)) == (1, 2) and compose(compose(t_, t_), ainv(t_)) == t_
 assert compose(compose(ainv(a_), t_), a_) == (1, Fr(1, 2))
+# round 2 (instances): every product of a and b of length 1..8 is q -> 2^m q + beta with
+# m >= 0, so none is a^{-1}; b^m is q -> q + m; a^{-m} a^{m'} is not a translation for m != m'
+words = {a_, t_}
+frontier = set(words)
+for _ in range(7):
+    frontier = {compose(x, y) for x in frontier for y in (a_, t_)}
+    words |= frontier
+assert all(w[0] >= 1 and (w[0].numerator & (w[0].numerator - 1)) == 0 and w[0].denominator == 1
+           for w in words)
+assert ainv(a_) not in words and ainv(a_) == (Fr(1, 2), 0)
+bm = (Fr(1), Fr(0))
+for m in range(1, 6):
+    bm = compose(t_, bm)
+    assert bm == (1, m)
+def apow(m):
+    return (Fr(2) ** m, Fr(0))
+for m in range(-3, 4):
+    for m2 in range(-3, 4):
+        if m != m2:
+            assert compose(ainv(apow(m)), apow(m2))[0] != 1
 
 
 # permutations of Z moving finitely many points, as dicts of the moved points;
@@ -419,12 +445,34 @@ def transp(i, j):
 for i in range(0, 6):
     assert zconj_shift(1, transp(i, i + 1)) == transp(i + 1, i + 2)
 assert zconj_shift(-1, transp(0, 1)) == transp(-1, 0)
+# direct check, point by point on a window, that sigma (i i+1) sigma^{-1} = (i+1 i+2)
+for i in range(0, 6):
+    ti = lambda n, i=i: {i: i + 1, i + 1: i}.get(n, n)
+    moved = {n: m for n, m in ((n, ti(n - 1) + 1) for n in range(-5, 12)) if n != m}
+    assert moved == {i + 1: i + 2, i + 2: i + 1}
 # direct check of sigma^{-1} (0 1) sigma at every point of a window
 sig = lambda n: n + 1
 sig_inv = lambda n: n - 1
 t01 = lambda n: {0: 1, 1: 0}.get(n, n)
 img = {n: sig_inv(t01(sig(n))) for n in range(-5, 6)}
 assert {n: m for n, m in img.items() if n != m} == {-1: 0, 0: -1}
+# round 2 (instances): each element of T = S u {sigma} maps the non-negative integers into
+# themselves, checked on 0..40 for sigma and the transpositions (i i+1), 0 <= i <= 20, and
+# so does every word of length <= 4 in sigma and (i i+1), 0 <= i <= 3; sigma^{-1}(0) = -1
+gens_T = [sig] + [lambda n, i=i: {i: i + 1, i + 1: i}.get(n, n) for i in range(21)]
+assert all(f(n) >= 0 for f in gens_T for n in range(41))
+small = [sig] + gens_T[1:5]
+for L in range(1, 5):
+    for w in product(small, repeat=L):
+        for n in range(0, 12):
+            x = n
+            for f in reversed(w):
+                x = f(x)
+            assert x >= 0
+assert sig_inv(0) == -1
+# sigma^m (m != 0) moves every point of a window, in particular negative ones
+for m in (-3, -2, -1, 1, 2, 3):
+    assert all(n + m != n for n in range(-10, 10))
 done("grp.cosets.false-generator-test-without-inverses")
 
 # false-union-of-classes-is-normal-subgroup: {0, 1} in Z/4; e with a reflection class in D_6
@@ -434,6 +482,10 @@ cls_s = frozenset(conj(g, s6) for g in D6)
 assert cls_s == frozenset({s6, mul(s6, rp6[2]), mul(s6, rp6[4])})
 assert cls_s == frozenset({s6, mul(rp6[2], s6), mul(rp6[4], s6)})
 U = cls_s | {e6}
+# conjugating s by a rotation r^j or by a reflection r^j s gives r^{2j} s
+for j in range(6):
+    assert conj(rp6[j], s6) == mul(rp6[(2 * j) % 6], s6)
+    assert conj(mul(rp6[j], s6), s6) == mul(rp6[(2 * j) % 6], s6)
 assert len(U) == 4 and 12 % 4 == 0 and mul(s6, mul(s6, rp6[2])) == rp6[2] and rp6[2] not in U
 done("grp.cosets.false-union-of-classes-is-normal-subgroup")
 
@@ -461,6 +513,14 @@ assert is_abelian(R, mul) and is_normal(R, D4, mul, inv) and mul(r, s) != mul(s,
 assert mul(P("(1 2)", 3), P("(1 2 3)", 3)) == P("(2 3)", 3) and mul(P("(1 2 3)", 3), P("(1 2)", 3)) == P("(1 3)", 3)
 assert all(is_normal(N, Q8, qmul, qinv) for N in subgroups(Q8, qmul, one))
 assert qmul(qi, qj) == qk and qmul(qj, qi) == (0, 0, 0, -1)
+# round 2: (c) A_3 is abelian and normal in S_3 and (1 2 3) does not commute with (1 2);
+# the rotations of D_n (3 <= n <= 8): s r = r^{-1} s != r s, since r^2 != e
+assert is_abelian(A3, mul) and is_normal(A3, S3, mul, inv)
+assert mul(P("(1 2)", 3), P("(1 2 3)", 3)) != mul(P("(1 2 3)", 3), P("(1 2)", 3))
+for n in range(3, 9):
+    rn, sn, en, rpn, Dn = dihedral(n)
+    assert is_abelian(frozenset(rpn), mul) and is_normal(frozenset(rpn), Dn, mul, inv)
+    assert mul(sn, rn) == mul(rpn[n - 1], sn) and mul(rn, rn) != en and mul(sn, rn) != mul(rn, sn)
 done("x.grp.cosets.normal-subgroups.03")
 
 # 06: V_4 normal in S_4 by generators
@@ -493,6 +553,11 @@ assert len(A5) == 60 and sorted(len(c) for c in clA5) == [1, 12, 12, 15, 20]
 sumsA5 = {1 + sum(c) for k in range(5) for c in combinations([15, 20, 12, 12], k)}
 assert sorted(x for x in sumsA5 if 60 % x == 0) == [1, 60]
 assert sorted(sumsA5) == [1, 13, 16, 21, 25, 28, 33, 36, 40, 45, 48, 60]
+# Where else: for S_4 the proper non-trivial sums dividing 24 are 4, 12 (V_4, A_4);
+# for A_4 the only one dividing 12 is 4 (V_4)
+assert sorted(x for x in sums if 24 % x == 0 and 1 < x < 24) == [4, 12]
+assert sorted(x for x in sumsA4 if 12 % x == 0 and 1 < x < 12) == [4]
+assert len(V4) == 4 and len(A4) == 12 and V4 in normS4 and A4 in normS4 and V4 in normA4
 done("x.grp.cosets.normal-subgroups.08")
 
 
@@ -558,6 +623,7 @@ assert closure(list(sq(S4)), mul, e4) == A4 and sq(S4) == A4
 c4 = P("(1 3 2 4)", 4)
 assert mul(c4, c4) == P("(1 2)(3 4)", 4)
 assert mul(P("(1 2 3 4)", 4), P("(1 2 3 4)", 4)) == P("(1 3)(2 4)", 4)
+assert mul(P("(1 2 4 3)", 4), P("(1 2 4 3)", 4)) == P("(1 4)(2 3)", 4)
 assert mul(P("(1 3 2)", 4), P("(1 3 2)", 4)) == P("(1 2 3)", 4)
 assert mul(rs, s) == r
 assert closure(list(sq(D4)), mul, e4) == frozenset({e4, r2})
@@ -567,6 +633,7 @@ done("x.grp.cosets.normal-subgroups.10")
 
 
 # 15: the find-the-flaw exercise: the hypotheses hold and the conclusion fails
+# (a_ and t_ here are the lesson's a and b); a is in M' (a N a^{-1} = <b^2>), a^{-1} is not
 assert compose(compose(a_, t_), ainv(a_)) == compose(t_, t_)
 assert compose(compose(ainv(a_), t_), a_) == (1, Fr(1, 2))
 done("x.grp.cosets.normal-subgroups.15")

@@ -9,25 +9,27 @@ assumes:
   - id: grp.products.direct-product
     reason: The isomorphism criterion compares a group with an external product of cyclic groups, and Exercise 11 forms products G x H and computes (x, y)^n coordinatewise.
   - id: grp.products.crt
-    reason: The example of three groups of order 5400, the example after the definition of elementary divisors and Exercise 1 split a cyclic group of order mn, with m and n coprime, as C_m x C_n.
+    reason: The example of three groups of order 5400, the example after the definition of elementary divisors and Exercise 1 split a cyclic group of order mn, with m and n coprime, as C_m x C_n; the solution of Exercise 6(c) uses the same fact to show that a product of cyclic groups of pairwise coprime orders is cyclic.
   - id: grp.homs.first-isomorphism
-    reason: Proof A of the theorem on subgroups and quotients turns an injective map out of H[p^k]/H[p^{k-1}] and a surjective map onto a quotient of powers into inequalities of orders, and its construction identifies G/N with a product of cyclic quotients; Proof B uses it for the image of G^p in G/H; Exercise 10 uses it for G/G^n.
+    reason: Proof B of uniqueness for p-groups uses that the p-th power map carries P[p^k] onto the elements of order dividing p^{k-1} in P^p, with kernel P[p], to compare their sizes; Proof A of the theorem on subgroups and quotients turns an injective map out of H[p^k]/H[p^{k-1}] and a surjective map onto a quotient of powers into inequalities of orders, and its construction identifies G/N with a product of cyclic quotients; Proof B on subgroups and quotients uses it at k = 1 to bound |Q|/|Q^p| by |G|/|G^p| through a surjection of G onto Q/Q^p that kills G^p, where Q = G/H, and for k at least 2 to identify the image of G^p in G/H with the quotient of G^p by its intersection with H; Exercise 10 uses it for G/G^n.
   - id: grp.homs.correspondence
     reason: The solution of Exercise 12 matches the subgroups of index p in G with the subgroups of index p in G/G^p.
   - id: grp.foundations.order-of-element
     reason: The proof of the size of G[n] uses that z^m = e exactly when the order of z divides m; the criterion uses that g lies in G[n] exactly when its order divides n.
   - id: grp.foundations.order-of-power
-    reason: Proof B of uniqueness, Proof B on subgroups and quotients, and the construction in Proof A on subgroups and quotients use that a power z^c of a generator of a cyclic group of order N has order N / gcd(N, c).
+    reason: Proof B of uniqueness, Proof B on subgroups and quotients, the construction in Proof A on subgroups and quotients, and the solution of Exercise 9(c) use that a power z^c of a generator of a cyclic group of order N has order N / gcd(N, c).
   - id: grp.foundations.subgroups-of-cyclic
     reason: The solution of Exercise 10 uses that a subgroup of a cyclic group is cyclic, and the false statement on decompositions with different orders says where the fact that a cyclic group has one subgroup of each order stops applying.
   - id: grp.foundations.cyclic-classification
     reason: The step from equal elementary divisors to an isomorphism uses that two cyclic groups of the same finite order are isomorphic.
   - id: grp.cosets.lagrange
-    reason: The criterion uses g^{|G|} = e to recover the order of G from the sizes of the G[n]; Proof B on subgroups and quotients uses that the order of a subgroup or a quotient divides the order of the group.
+    reason: The criterion uses g^{|G|} = e to recover the order of G from the sizes of the G[n]; Proof B on subgroups and quotients and the solution of Exercise 12 use that the order of a subgroup or a quotient divides the order of the group; the solution of Exercise 10(b) uses it to show that the four elements of S_3 with g^2 = e do not form a subgroup, since 4 does not divide 6.
   - id: grp.products.cancellation
     reason: Exercise 11 proves cancellation for finite abelian groups by counting, and its remark compares this with cancellation for all finite groups. Cited, not used in a proof.
   - id: grp.pgroups.elementary-abelian
     reason: The remark comparing the two proofs of uniqueness, and the solution of Exercise 12, treat a group of exponent p as a vector space over the field with p elements. This cluster does not depend on grp.pgroups, so no default proof uses it.
+  - id: grp.linear.order-of-gl
+    reason: The remark at the end of the solution of Exercise 15 counts the decompositions of an elementary abelian group through the number of ordered bases of a vector space over the field with p elements. Not used in a proof.
   - id: grp.series.krull-remak-schmidt
     reason: Connections names the uniqueness of the orders as a case of the Krull-Remak-Schmidt theorem, and Exercise 11 cites it for the remark on all finite groups. Not used in a proof.
   - id: grp.zoo.heisenberg-p
@@ -71,7 +73,7 @@ connections:
     reason: The invariant factors are formed by multiplying together the largest elementary divisor for each prime, then the next largest, and so on; their uniqueness is the uniqueness of the elementary divisors.
 checks:
   scripts: [checks/finite_structure.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 22, open: 0, note: "two rounds: round 1 read the whole lesson (2 errors, 2 gaps, 2 unclear, 11 nits; all fixed); round 2 the units changed in round 1 (1 unclear, 4 nits; all fixed)"}
 ---
 
 # The structure theorem for finite abelian groups: uniqueness and the isomorphism test
@@ -86,38 +88,38 @@ The lessons on the primary decomposition and on abelian $p$-groups show that eve
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.abelian.pair-counting-solutions check=script -->
-**Two pairs of groups that the obvious invariants do not separate.**
+<!-- unit: kind=pair id=grp.abelian.pair-counting-solutions check=attacked,script -->
+**Two pairs of groups that the first invariants do not separate.**
 
 *Case 1.* Let $A = C_4 \times C_4 = \langle a \rangle \times \langle b \rangle$ with $|a| = |b| = 4$, and $B = C_4 \times C_2 \times C_2 = \langle c \rangle \times \langle d \rangle \times \langle f \rangle$ with $|c| = 4$ and $|d| = |f| = 2$. Both have order $16$. In both the fourth power of every element is $e$, and $a$ and $c$ have order $4$, so both have exponent $4$. Count the solutions of $x^2 = e$. An element of $A$ is $a^i b^j$ with $i, j$ taken modulo $4$, and $(a^i b^j)^2 = a^{2i} b^{2j}$, which is $e$ exactly when $4$ divides $2i$ and $2j$, that is when $i$ and $j$ are even: $2 \times 2 = 4$ solutions. In $B$, $(c^i d^j f^l)^2 = c^{2i}$, which is $e$ exactly when $i$ is even, whatever $j$ and $l$ are: $2 \times 2 \times 2 = 8$ solutions. An isomorphism carries solutions of $x^2 = e$ to solutions, so $A$ and $B$ are not isomorphic.
 
 *Case 2.* Let $C = C_8 \times C_2 \times C_2$ and $D = C_4 \times C_4 \times C_2$, both of order $32$. In a cyclic factor of order $8$, $4$ or $2$, exactly $2$ elements satisfy $x^2 = e$, so both $C$ and $D$ have $2 \times 2 \times 2 = 8$ solutions of $x^2 = e$. For $x^4 = e$: a cyclic group of order $8$ has $4$ solutions, one of order $4$ has $4$, one of order $2$ has $2$. So $C$ has $4 \times 2 \times 2 = 16$ solutions and $D$ has $4 \times 4 \times 2 = 32$.
 
-The number of solutions of $x^{2^k} = e$ for $k = 0, 1, 2, 3$, found coordinate by coordinate in the same way:
+The number of solutions of $x^{2^k} = e$ for $k = 0, 1, 2, 3, 4$, found coordinate by coordinate in the same way:
 
-| Group | Orders of the factors | $k = 0$ | $k = 1$ | $k = 2$ | $k = 3$ |
-|---|---|---|---|---|---|
-| $A$ | $4, 4$ | $1$ | $4$ | $16$ | $16$ |
-| $B$ | $4, 2, 2$ | $1$ | $8$ | $16$ | $16$ |
-| $C$ | $8, 2, 2$ | $1$ | $8$ | $16$ | $32$ |
-| $D$ | $4, 4, 2$ | $1$ | $8$ | $32$ | $32$ |
+| Group | Orders of the factors | $k = 0$ | $k = 1$ | $k = 2$ | $k = 3$ | $k = 4$ |
+|---|---|---|---|---|---|---|
+| $A$ | $4, 4$ | $1$ | $4$ | $16$ | $16$ | $16$ |
+| $B$ | $4, 2, 2$ | $1$ | $8$ | $16$ | $16$ | $16$ |
+| $C$ | $8, 2, 2$ | $1$ | $8$ | $16$ | $32$ | $32$ |
+| $D$ | $4, 4, 2$ | $1$ | $8$ | $32$ | $32$ | $32$ |
 
-**Prompt.** In each row, divide each count by the count to its left. Each quotient is a power of $2$; how can the orders of the factors be read off these quotients? Could two different lists of orders give the same row?
+**Prompt.** In each row, divide each count by the count to its left. Each quotient is a power of $2$; how can the orders of the factors be read off these quotients? Could two different lists of orders give the same counts for every $k$?
 
 <details>
 <summary>What the two cases share</summary>
 
-In a cyclic group of order $2^e$, the equation $x^{2^k} = e$ has $2^{\min(k, e)}$ solutions, and a product is counted coordinate by coordinate, so the count is $2$ to the power $\sum_i \min(k, e_i)$. Passing from $k - 1$ to $k$, a factor with $e_i \ge k$ adds one to the exponent and a factor with $e_i \le k - 1$ adds nothing. So the quotient is $2^{c_k}$, where $c_k$ is the number of factors of order at least $2^k$.
+In a cyclic group of order $2^f$, the equation $x^{2^k} = e$ has $2^{\min(k, f)}$ solutions, and a product is counted coordinate by coordinate, so for a product of cyclic factors of orders $2^{f_1}, \dots, 2^{f_s}$ the count is $2$ to the power $\sum_i \min(k, f_i)$. Passing from $k - 1$ to $k$, a factor with $f_i \ge k$ adds one to the exponent and a factor with $f_i \le k - 1$ adds nothing. So the quotient is $2^{c_k}$, where $c_k$ is the number of factors of order at least $2^k$. The numbers $c_1 \ge c_2 \ge \cdots$ never rise as $k$ grows, so once one of them is $0$ all later ones are $0$.
 
-Row $A$: quotients $4, 4, 1$, so $c_1 = 2$, $c_2 = 2$, $c_3 = 0$: two factors, both of order $4$. Row $B$: $8, 2, 1$, so three factors, one of order at least $4$, none of order $8$: orders $4, 2, 2$. Row $C$: $8, 2, 2$: three factors, one of order at least $4$ and that one of order at least $8$: orders $8, 2, 2$. Row $D$: $8, 4, 1$: orders $4, 4, 2$.
+Row $A$: quotients $4, 4, 1, 1$, so $c_1 = 2$, $c_2 = 2$, $c_3 = c_4 = 0$: two factors, both of order $4$. Row $B$: $8, 2, 1, 1$, so three factors, one of order at least $4$, none of order $8$: orders $4, 2, 2$. Row $C$: $8, 2, 2, 1$: three factors, one of order at least $4$, that one of order at least $8$, and none of order $16$ since $c_4 = 0$: orders $8, 2, 2$. Row $D$: $8, 4, 1, 1$: orders $4, 4, 2$. In every row the last quotient is $1$, so every later one is $1$ too, and the table holds all the information in the whole sequence of counts.
 
-So each row determines the list of orders, and two different lists give different rows. Since the counts are defined from the group alone, without any decomposition, two decompositions of one group cannot have different lists, and two groups with different lists cannot be isomorphic. Those are the uniqueness theorem and the isomorphism test below.
+So the sequence of counts for all $k \ge 0$ determines the list of orders: the list has $c_k - c_{k+1}$ entries equal to $2^k$. Two different lists therefore give different sequences. A table cut off too early can hide the difference: $C_8 \times C_2 \times C_2$ and $C_{16} \times C_2 \times C_2$ both have the counts $1, 8, 16, 32$ for $k \le 3$, and differ only at $k = 4$, with $32$ against $64$. Since the counts are defined from the group alone, without any decomposition, two decompositions of one group cannot have different lists, and two groups with different lists cannot be isomorphic. Those are the uniqueness theorem and the isomorphism test below.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.abelian.elementary-divisors check=script -->
+<!-- unit: kind=definition id=grp.abelian.elementary-divisors check=attacked,script -->
 **Definition (primary cyclic decomposition, elementary divisors, type).** Let $G$ be a finite abelian group.
 
 1. A *primary cyclic decomposition* of $G$ is a finite family of subgroups $Z_1, \dots, Z_s$ of $G$, each cyclic of prime power order greater than $1$, such that $G$ is their internal direct product. The trivial group has one, with $s = 0$.
@@ -127,7 +129,7 @@ So each row determines the list of orders, and two different lists give differen
 
 For instance, splitting each factor of $C_{12} \times C_{18} \times C_{30}$ by [[grp.products.crt]] gives $C_4 \times C_3 \times C_2 \times C_9 \times C_2 \times C_3 \times C_5$, whose coordinate subgroups form a primary cyclic decomposition. So the elementary divisors are $4, 3, 2, 9, 2, 3, 5$; the $2$-power ones are $4, 2, 2$, so $r_{2,1} = 3$, $r_{2,2} = 1$ and $r_{2,3} = 0$.
 
-<!-- unit: kind=theorem id=grp.abelian.size-of-killed-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.abelian.size-of-killed-subgroup check=attacked -->
 **Theorem (the size of $G[n]$ and of $G^n$ in a product of cyclic groups).** Let $G$ be an abelian group that is the internal direct product of cyclic subgroups $Z_1, \dots, Z_s$ of finite orders $n_1, \dots, n_s$, and let $n$ be a positive integer. Then $G[n]$ is the internal direct product of the subgroups $Z_i[n]$, $G^n$ is the internal direct product of the subgroups $Z_i^n$, and
 
 $$|G[n]| = \prod_{i=1}^{s} \gcd(n, n_i), \qquad |G^n| = \prod_{i=1}^{s} \frac{n_i}{\gcd(n, n_i)} .$$
@@ -136,7 +138,7 @@ In particular, if every $n_i$ is a prime power, then for each prime $p$ and each
 
 $$\frac{|G[p^k]|}{|G[p^{k-1}]|} = p^{c_k}, \qquad c_k = \text{the number of } i \text{ such that } p^k \text{ divides } n_i .$$
 
-<!-- unit: kind=theorem id=grp.abelian.type-of-p-group-unique check=none -->
+<!-- unit: kind=theorem id=grp.abelian.type-of-p-group-unique check=attacked -->
 **Theorem (the orders of the cyclic factors of an abelian $p$-group are determined).** Let $P$ be a finite abelian $p$-group that is the internal direct product of non-trivial cyclic subgroups $Z_1, \dots, Z_m$, with $|Z_i| = p^{e_i}$. Then for every $k \ge 1$
 
 $$\#\lbrace i : e_i \ge k \rbrace = \log_p \frac{|P[p^k]|}{|P[p^{k-1}]|} ,$$
@@ -145,7 +147,7 @@ and the right side is defined from $P$ alone. Consequently any two decomposition
 
 The factors must be non-trivial: a trivial factor changes the number of factors without changing anything else.
 
-<!-- unit: kind=theorem id=grp.abelian.finite-structure check=none -->
+<!-- unit: kind=theorem id=grp.abelian.finite-structure check=attacked -->
 **Theorem (structure of finite abelian groups).** Let $G$ be a finite abelian group.
 
 1. *Existence.* $G$ has a primary cyclic decomposition.
@@ -157,7 +159,7 @@ So the elementary divisors of $G$ are well defined, and they multiply to $|G|$.
 
 *What is not determined.* The factors themselves are not. The primary components $G_p$ are determined as subgroups ([[grp.abelian.primary-decomposition-unique]]), but the cyclic factors inside a non-cyclic $G_p$ are not: $C_2 \times C_2$ has three primary cyclic decompositions ([[grp.abelian.false-cyclic-decomposition-unique]]), and even when the elementary divisors are all different the decomposition can fail to be unique ([[grp.abelian.false-cyclic-decomposition-unique-as-subgroups]]). Only the orders are determined, together with the subgroups defined from $G$ alone, such as $G_p$, $G[n]$ and $G^n$. Exercise 15 shows that the decomposition is unique exactly when every $G_p$ is cyclic.
 
-<!-- unit: kind=theorem id=grp.abelian.isomorphism-criterion check=none -->
+<!-- unit: kind=theorem id=grp.abelian.isomorphism-criterion check=attacked -->
 **Theorem (when two finite abelian groups are isomorphic).** Let $G$ and $H$ be finite abelian groups. The following are equivalent.
 
 - (a) $G \cong H$.
@@ -168,7 +170,7 @@ So the elementary divisors of $G$ are well defined, and they multiply to $|G|$.
 
 So a finite abelian group is determined up to isomorphism by its elementary divisors, and finitely many counts decide whether two finite abelian groups are isomorphic. Both groups must be abelian ([[grp.abelian.false-order-statistics-determine-nonabelian]]) and finite ([[grp.abelian.false-killed-subgroups-determine-infinite]]).
 
-<!-- unit: kind=theorem id=grp.abelian.subgroup-and-quotient-types check=none -->
+<!-- unit: kind=theorem id=grp.abelian.subgroup-and-quotient-types check=attacked -->
 **Theorem (the elementary divisors of subgroups and quotients).** Let $G$ be a finite abelian group and $p$ a prime, and let the elementary divisors of $G$ that are powers of $p$ be $p^{\lambda_1}, \dots, p^{\lambda_m}$ with $\lambda_1 \ge \cdots \ge \lambda_m \ge 1$.
 
 1. Let $H \le G$, and let the elementary divisors of $H$ that are powers of $p$ be $p^{\mu_1}, \dots, p^{\mu_l}$ with $\mu_1 \ge \cdots \ge \mu_l \ge 1$. Then $l \le m$ and $\mu_i \le \lambda_i$ for every $i \le l$. The same holds with the quotient group $G/H$ in place of $H$.
@@ -178,7 +180,7 @@ In terms of the counts of the definition, the relation of part 1 between $H$ and
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.abelian.size-of-killed-subgroup.proof-count-in-each-factor of=grp.abelian.size-of-killed-subgroup check=none -->
+<!-- unit: kind=proof id=grp.abelian.size-of-killed-subgroup.proof-count-in-each-factor of=grp.abelian.size-of-killed-subgroup check=attacked -->
 **Proof of the size of $G[n]$ and $G^n$.**
 
 *Idea.* The $n$-th power map acts on each factor separately, and in a cyclic group of order $N$ the equation $x^n = e$ has $\gcd(n, N)$ solutions.
@@ -198,7 +200,7 @@ the sum running over the $i$ with $n_i = p^{f_i}$. A term is $1$ if $f_i \ge k$,
 
 No proof by a different idea is given. The count in one cyclic factor can also be had from [[grp.foundations.subgroups-of-cyclic]], since $Z[n]$ is the subgroup of order $\gcd(n, N)$, but that is the same computation.
 
-<!-- unit: kind=proof id=grp.abelian.type-of-p-group-unique.proof-count-killed-elements of=grp.abelian.type-of-p-group-unique check=none -->
+<!-- unit: kind=proof id=grp.abelian.type-of-p-group-unique.proof-count-killed-elements of=grp.abelian.type-of-p-group-unique check=attacked -->
 **Proof A of uniqueness for $p$-groups: read the orders off the sizes of $P[p^k]$.**
 
 *Idea.* The number of factors of order at least $p^k$ is the exponent of $|P[p^k]| / |P[p^{k-1}]|$, and $P[p^k]$ is defined without any decomposition.
@@ -216,31 +218,37 @@ The number of $i$ with $e_i = k$ exactly is $\#\lbrace i : e_i \ge k \rbrace - \
 *Uses.* [[grp.abelian.size-of-killed-subgroup]].
 *Packaging.* Direct: an invariant of $P$ is computed in two decompositions.
 
-<!-- unit: kind=proof id=grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers of=grp.abelian.type-of-p-group-unique check=none -->
+<!-- unit: kind=proof id=grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers of=grp.abelian.type-of-p-group-unique check=attacked -->
 **Proof B of uniqueness for $p$-groups: take $p$-th powers and induct.**
 
-*Idea.* The $p$-th power map shortens every cyclic factor by one step and kills the factors of order $p$; the size of $P[p]$ counts the factors. Apply this to a smaller group and induct.
+*Idea.* The kernel $P[p]$ of the $p$-th power map counts the factors, and the map carries $P[p^k]$ onto the corresponding subgroup of the smaller group $P^p$, whose factors are those of $P$ shortened by one step. So the formula for $P$ at level $k$ is the formula for $P^p$ at level $k - 1$, and an induction on $|P|$ does the rest.
 
-Let $P$ be the internal direct product of non-trivial cyclic subgroups $Z_1, \dots, Z_m$, and also of non-trivial cyclic subgroups $W_1, \dots, W_l$, with $|Z_i| = p^{e_i}$ and $|W_j| = p^{f_j}$. We show that the lists $e_1, \dots, e_m$ and $f_1, \dots, f_l$ agree up to order, by strong induction on $|P|$ ([[tech.induct-on-the-order]]).
+We prove the formula of the statement, for every finite abelian $p$-group $P$, every decomposition of $P$ into non-trivial cyclic subgroups $Z_1, \dots, Z_m$ with $|Z_i| = p^{e_i}$, and every $k \ge 1$, by strong induction on $|P|$ ([[tech.induct-on-the-order]]).
 
-If $|P| = 1$, then $m = l = 0$, because a product of integers greater than $1$ equals $1$ only when it is empty. Let $|P| > 1$, and suppose the statement holds for abelian $p$-groups of smaller order.
+If $|P| = 1$, then $m = 0$, because a product of integers greater than $1$ equals $1$ only when it is empty; and $P[p^k] = P[p^{k-1}] = P$, so both sides of the formula are $0$. Let $|P| > 1$, and suppose the formula holds for every decomposition of every abelian $p$-group of smaller order into non-trivial cyclic subgroups.
 
-*The number of factors.* By [[grp.abelian.size-of-killed-subgroup]] with $n = p$, $|P[p]| = \prod_i \gcd(p, p^{e_i}) = p^m$, and likewise $|P[p]| = p^l$. So $m = l$, and $m \ge 1$ because $|P| > 1$.
+*Level $1$: the number of factors.* By [[grp.abelian.size-of-killed-subgroup]] with $n = p$, $|P[p]| = \prod_i \gcd(p, p^{e_i}) = p^m$, and $P[1] = \lbrace e \rbrace$. So $\log_p (|P[p]| / |P[1]|) = m = \#\lbrace i : e_i \ge 1 \rbrace$, and $m \ge 1$ because $|P| > 1$.
 
-*The $p$-th powers.* By the same theorem, $P^p$ is the internal direct product of the subgroups $Z_i^p$. If $Z_i = \langle z_i \rangle$, then $Z_i^p = \langle z_i^p \rangle$, since $(z_i^a)^p = (z_i^p)^a$, and $z_i^p$ has order $p^{e_i} / \gcd(p, p^{e_i}) = p^{e_i - 1}$ by [[grp.foundations.order-of-power]]. So $Z_i^p$ is trivial exactly when $e_i = 1$. Leaving out the trivial factors does not change an internal direct product, so $P^p$ is the internal direct product of non-trivial cyclic subgroups of orders $p^{e_i - 1}$, one for each $i$ with $e_i \ge 2$. In the same way it is the internal direct product of non-trivial cyclic subgroups of orders $p^{f_j - 1}$, one for each $j$ with $f_j \ge 2$.
+*The $p$-th powers.* By the same theorem, $P^p$ is the internal direct product of the subgroups $Z_i^p$. If $Z_i = \langle z_i \rangle$, then $Z_i^p = \langle z_i^p \rangle$, since $(z_i^a)^p = (z_i^p)^a$, and $z_i^p$ has order $p^{e_i} / \gcd(p, p^{e_i}) = p^{e_i - 1}$ by [[grp.foundations.order-of-power]]. So $Z_i^p$ is trivial exactly when $e_i = 1$. Leaving out the trivial factors does not change an internal direct product, so $P^p$ is the internal direct product of non-trivial cyclic subgroups of orders $p^{e_i - 1}$, one for each $i$ with $e_i \ge 2$. By [[grp.abelian.power-and-torsion-subgroups]], $|P^p| = |P| / |P[p]| = |P| / p^m < |P|$.
 
-*$P^p$ is smaller.* By [[grp.abelian.power-and-torsion-subgroups]], $|P^p| = |P| / |P[p]| = |P| / p^m < |P|$.
+*One level down.* Let $j \ge 1$. The map $x \mapsto x^p$ is a homomorphism of $P$, since $P$ is abelian. It sends $P[p^j]$ into $P^p[p^{j-1}]$, the set of elements of $P^p$ whose $p^{j-1}$-th power is $e$, because $(x^p)^{p^{j-1}} = x^{p^j}$. It is onto: if $y = g^p$ lies in $P^p[p^{j-1}]$, then $g^{p^j} = y^{p^{j-1}} = e$, so $g \in P[p^j]$. Its kernel on $P[p^j]$ is $P[p]$. By [[grp.homs.first-isomorphism]],
 
-By the induction hypothesis applied to $P^p$, the lists $(e_i - 1 : e_i \ge 2)$ and $(f_j - 1 : f_j \ge 2)$ agree up to order; adding $1$ to every entry, so do $(e_i : e_i \ge 2)$ and $(f_j : f_j \ge 2)$. The remaining entries are all equal to $1$, and there are $m$ minus the length of the first list of them among the $e_i$, and $l$ minus the same length among the $f_j$. Since $m = l$, these numbers agree too. So the two lists agree up to order. The formula for $\#\lbrace i : e_i \ge k \rbrace$ in the statement is the formula of Proof A, which follows from [[grp.abelian.size-of-killed-subgroup]] directly. $\blacksquare$
+$$|P^p[p^{j-1}]| = \frac{|P[p^j]|}{|P[p]|} \qquad \text{for every } j \ge 1 .$$
 
-*Uses.* [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]], [[grp.abelian.power-and-torsion-subgroups]].
-*Packaging.* Strong induction on $|P|$.
+*Level $k \ge 2$.* Apply the induction hypothesis to $P^p$, with the decomposition just found, at level $k - 1 \ge 1$. The number of its factors of order at least $p^{k-1}$ is the number of $i$ with $e_i - 1 \ge k - 1$, that is with $e_i \ge k$. So, using the display with $j = k$ and $j = k - 1$,
 
-**Comparing the two proofs.** Proof A reads the whole list of orders off the sizes of the kernels $P[p], P[p^2], P[p^3], \dots$ at once, and gives the explicit formula. Proof B uses only the kernel $P[p]$, which counts the factors, and the image $P^p$, whose list of orders is the list of $P$ with every entry lowered by one and the zeros dropped; it peels the list one layer at a time. They use different invariants (the kernels of all the maps $x \mapsto x^{p^k}$ against the images of the one map $x \mapsto x^p$, iterated), so they count as two ideas. Unrolled, Proof B gives a second formula: the number of factors of order at least $p^k$ is $\log_p |P^{p^{k-1}} \cap P[p]|$, since $P^{p^{k-1}}$ has one non-trivial cyclic factor for each $e_i \ge k$, and its elements of order dividing $p$ are $P^{p^{k-1}} \cap P[p]$. Proof B carries over to the theorem on subgroups and quotients (Proof B there), and Proof A to the isomorphism criterion.
+$$\#\lbrace i : e_i \ge k \rbrace = \log_p \frac{|P^p[p^{k-1}]|}{|P^p[p^{k-2}]|} = \log_p \frac{|P[p^k]| / |P[p]|}{|P[p^{k-1}]| / |P[p]|} = \log_p \frac{|P[p^k]|}{|P[p^{k-1}]|} .$$
 
-Each of the groups $P[p^k] / P[p^{k-1}]$ and $P^{p^{k-1}} / P^{p^k}$ has exponent $p$, so it is a vector space over the field with $p$ elements ([[grp.pgroups.elementary-abelian]]), and Proof A says that both have dimension $\#\lbrace i : e_i \ge k \rbrace$. That is Proof A with "$\log_p$ of the order" read as "dimension": the same idea, in the language of linear algebra. This cluster does not depend on the cluster on $p$-groups, so the default proofs compare orders.
+This proves the formula. *Consequently.* The right side is defined from $P$ alone, so a second decomposition into non-trivial cyclic subgroups $W_1, \dots, W_l$ with $|W_j| = p^{f_j}$ has $\#\lbrace j : f_j \ge k \rbrace = \#\lbrace i : e_i \ge k \rbrace$ for every $k \ge 1$. The number of $i$ with $e_i = k$ exactly is $\#\lbrace i : e_i \ge k \rbrace - \#\lbrace i : e_i \ge k + 1 \rbrace$, and likewise for the $f_j$, so the two lists of orders agree up to order; and $k = 1$ gives $m = l = \log_p |P[p]|$. $\blacksquare$
 
-<!-- unit: kind=proof id=grp.abelian.finite-structure.proof-prime-by-prime of=grp.abelian.finite-structure check=none -->
+*Uses.* [[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].
+*Packaging.* Strong induction on $|P|$, through $P^p$.
+
+**Comparing the two proofs.** Proof A reads the whole list of orders off the sizes of the kernels $P[p], P[p^2], P[p^3], \dots$ at once, by one computation in each factor. Proof B computes only the kernel $P[p]$, which counts the factors, and the image $P^p$, whose list of exponents is $e_1 - 1, \dots, e_m - 1$ with the zeros dropped (each order of a factor of $P$ divided by $p$, and the resulting $1$s dropped); the fact that the $p$-th power map carries $P[p^k]$ onto $P^p[p^{k-1}]$ with kernel $P[p]$ then moves the formula down one level, and the list is peeled one layer at a time. They read different things off the decomposition (Proof A the sizes of the kernels of all the maps $x \mapsto x^{p^k}$; Proof B only the kernel and the image of the one map $x \mapsto x^p$, iterated), so they count as two ideas. Unrolled, Proof B gives a second formula: the number of factors of order at least $p^k$ is $\log_p |P^{p^{k-1}} \cap P[p]|$, since $P^{p^{k-1}}$ has one non-trivial cyclic factor for each $e_i \ge k$, and its elements of order dividing $p$ are $P^{p^{k-1}} \cap P[p]$. Proof B carries over to the theorem on subgroups and quotients (Proof B there), and Proof A to the isomorphism criterion.
+
+Each of the groups $P[p^k] / P[p^{k-1}]$ and $P^{p^{k-1}} / P^{p^k}$ has exponent dividing $p$ (the $p$-th power of an element of $P[p^k]$ lies in $P[p^{k-1}]$, and that of an element of $P^{p^{k-1}}$ lies in $P^{p^k}$), so it is a vector space over the field with $p$ elements ([[grp.pgroups.elementary-abelian]]). Proof A says that the first has dimension $\#\lbrace i : e_i \ge k \rbrace$, and so does the second, since $|P^{p^{k-1}}| / |P^{p^k}| = |P[p^k]| / |P[p^{k-1}]|$ by $|P^n| = |P| / |P[n]|$ ([[grp.abelian.power-and-torsion-subgroups]]). That is Proof A with "$\log_p$ of the order" read as "dimension": the same idea, in the language of linear algebra. This cluster does not depend on the cluster on $p$-groups, so the default proofs compare orders.
+
+<!-- unit: kind=proof id=grp.abelian.finite-structure.proof-prime-by-prime of=grp.abelian.finite-structure check=attacked -->
 **Proof of the structure theorem: one prime at a time.**
 
 *Idea.* Both existence and uniqueness reduce to the primary components, which are determined as subgroups; inside each, use the theorem for $p$-groups ([[tech.argue-one-prime-at-a-time]]).
@@ -256,7 +264,7 @@ Each of the groups $P[p^k] / P[p^{k-1}]$ and $P^{p^{k-1}} / P^{p^k}$ has exponen
 
 The formula can also be had without the uniqueness of the primary decomposition: [[grp.abelian.size-of-killed-subgroup]] applies to the whole decomposition $Z_1, \dots, Z_s$ at once, and a factor whose order is a power of a prime other than $p$ contributes $\gcd(p^k, n_i) = 1$. That is Proof A for $p$-groups with the primes left mixed, so the same idea; no proof of existence by a different idea is given here, since existence is the work of the two lessons before this one.
 
-<!-- unit: kind=proof id=grp.abelian.isomorphism-criterion.proof-cycle-of-implications of=grp.abelian.isomorphism-criterion check=none -->
+<!-- unit: kind=proof id=grp.abelian.isomorphism-criterion.proof-cycle-of-implications of=grp.abelian.isomorphism-criterion check=attacked -->
 **Proof of the isomorphism criterion.**
 
 *Idea.* An isomorphism preserves the orders of elements; the orders of elements give the sizes $|G[n]|$; the sizes give the elementary divisors; and the elementary divisors give the group.
@@ -274,9 +282,9 @@ The formula can also be had without the uniqueness of the primary decomposition:
 *Uses.* [[grp.foundations.order-of-element]], [[grp.cosets.lagrange]], [[grp.abelian.finite-structure]], [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].
 *Packaging.* A cycle of implications, (a) to (e) to (c) to (d) to (b) to (a).
 
-No proof by a different idea is given. The step from (d) to (b) can be made with either proof of uniqueness. With Proof B it becomes an induction straight from (c) to (a): the $p$-th power map sends $G[pn]$ onto $G^p \cap G[n]$ with kernel $G[p]$ (if $y = g^p$ lies in $G[n]$ then $g^{pn} = e$), so $|G^p[n]| = |G[pn]| / |G[p]|$, and equal counts for $G$ and $H$ pass to $G^p$ and $H^p$.
+No proof by a different idea is given. The step from (d) to (b) can be made with either proof of uniqueness. With Proof B it becomes an induction on the order from (c) to (b), after which (b) implies (a) as above. The $p$-th power map sends $G[pn]$ onto $G^p \cap G[n] = G^p[n]$ with kernel $G[p]$ (if $y = g^p$ lies in $G[n]$ then $g^{pn} = e$), so $|G^p[n]| = |G[pn]| / |G[p]|$, and equal counts for $G$ and $H$ pass to $G^p$ and $H^p$. The induction is on $|G|$. By the step (c) implies (d), $|G| = |H|$. If $|G| = 1$, both groups are trivial and both lists of elementary divisors are empty. Otherwise let $p$ be a prime dividing $|G|$. Some elementary divisor of $G$ is a power of $p$, because they multiply to $|G|$, so $|G[p]| \ge p$ by fact (i) in Proof B on subgroups and quotients, and $|G^p| = |G| / |G[p]| < |G|$ by [[grp.abelian.power-and-torsion-subgroups]]; so by induction $G^p$ and $H^p$ have the same elementary divisors. Taking $p$-th powers lowers each $p$-power elementary divisor by one step, drops those equal to $p$, and leaves the others unchanged (fact (ii) in Proof B on subgroups and quotients), so $G$ and $H$ have the same $p$-power elementary divisors of order at least $p^2$; and $|G[p]| = |H[p]|$ says they have the same number of $p$-power elementary divisors. So the $p$-power elementary divisors agree, one prime at a time, which is (b).
 
-<!-- unit: kind=proof id=grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers of=grp.abelian.subgroup-and-quotient-types check=none -->
+<!-- unit: kind=proof id=grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers of=grp.abelian.subgroup-and-quotient-types check=attacked -->
 **Proof A of the theorem on subgroups and quotients: kernels for subgroups, images for quotients.**
 
 *Idea.* For a subgroup, compare kernels of power maps: $H[p^k] / H[p^{k-1}]$ sits inside $G[p^k] / G[p^{k-1}]$. For a quotient, compare images: $G^{p^{k-1}} / G^{p^k}$ maps onto the corresponding group for $G/H$. A short lemma turns the resulting inequalities of counts into the termwise comparison, and an explicit construction gives the converse.
@@ -293,14 +301,14 @@ $$r_{p,k}(X) = \log_p \frac{|X^{p^{k-1}}|}{|X^{p^k}|} .$$
 
 *Step 5: the converse, by construction.* Fix a primary cyclic decomposition of $G$, and for each prime $p$ number its factors of $p$-power order $Z_{p,1}, \dots, Z_{p,m_p}$, with $Z_{p,i} = \langle z_{p,i} \rangle$ of order $p^{\lambda_{p,i}}$ and $\lambda_{p,1} \ge \lambda_{p,2} \ge \cdots$. Let the $p$-power elementary divisors of $K$ be $p^{\mu_{p,1}} \ge \cdots \ge p^{\mu_{p,l_p}}$; by hypothesis $l_p \le m_p$ and $\mu_{p,i} \le \lambda_{p,i}$. Put $\mu_{p,i} = 0$ for $l_p < i \le m_p$.
 
-For a subgroup, let $Y_{p,i} = \langle z_{p,i}^{c} \rangle$ with $c = p^{\lambda_{p,i} - \mu_{p,i}}$. By [[grp.foundations.order-of-power]] it has order $p^{\lambda_{p,i}} / c = p^{\mu_{p,i}}$, and it lies in $Z_{p,i}$. Let $S$ be the set of products of one element from each $Y_{p,i}$. Since the $Z_{p,i}$ are the factors of an internal direct product and $Y_{p,i} \le Z_{p,i}$, each element of $S$ is such a product in exactly one way, so $S$ is a subgroup and the internal direct product of the $Y_{p,i}$. Its non-trivial factors are cyclic of orders $p^{\mu_{p,i}}$ for $i \le l_p$, which are the elementary divisors of $K$. By [[grp.abelian.isomorphism-criterion]], $S \cong K$.
+For a subgroup, let $Y_{p,i} = \langle z_{p,i}^{c} \rangle$ with $c = p^{\lambda_{p,i} - \mu_{p,i}}$. By [[grp.foundations.order-of-power]] it has order $p^{\lambda_{p,i}} / c = p^{\mu_{p,i}}$, and it lies in $Z_{p,i}$. Let $S$ be the set of products of one element from each $Y_{p,i}$. Since $G$ is abelian and each $Y_{p,i}$ is a subgroup, $S$ is a subgroup: the product of two such products, and the inverse of one, is again a product of one element from each $Y_{p,i}$. Since the $Z_{p,i}$ are the factors of an internal direct product and $Y_{p,i} \le Z_{p,i}$, each element of $S$ is such a product in exactly one way. So $S$ is the internal direct product of the $Y_{p,i}$. Its non-trivial factors are cyclic of orders $p^{\mu_{p,i}}$ for $i \le l_p$, which are the elementary divisors of $K$. By [[grp.abelian.isomorphism-criterion]], $S \cong K$.
 
 For a quotient, let $N_{p,i} = \langle z_{p,i}^{d} \rangle$ with $d = p^{\mu_{p,i}}$, and let $N$ be the internal direct product of the $N_{p,i}$, formed in the same way. Define $f$ from $G$ to the external product of the groups $Z_{p,i} / N_{p,i}$ by sending an element to the cosets of its components. Components multiply when elements do, so $f$ is a homomorphism; it is onto, because every family of components occurs; and its kernel is the set of elements all of whose components lie in the $N_{p,i}$, which is $N$. By [[grp.homs.first-isomorphism]], $G/N$ is isomorphic to the product of the $Z_{p,i} / N_{p,i}$ ([[tech.identify-a-quotient-by-a-surjection]]). Each $Z_{p,i} / N_{p,i}$ is cyclic, generated by the coset of $z_{p,i}$, of order $|Z_{p,i}| / |N_{p,i}| = p^{\lambda_{p,i}} / p^{\lambda_{p,i} - \mu_{p,i}} = p^{\mu_{p,i}}$. So $G/N$ is isomorphic to a product of cyclic groups whose non-trivial orders are the elementary divisors of $K$, and by [[grp.abelian.isomorphism-criterion]], $G/N \cong K$. $\blacksquare$
 
 *Uses.* [[grp.abelian.finite-structure]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]], [[grp.foundations.order-of-power]], [[grp.abelian.isomorphism-criterion]].
 *Packaging.* Direct; the lemma in Step 4 by contradiction; part 2 by construction.
 
-<!-- unit: kind=proof id=grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers of=grp.abelian.subgroup-and-quotient-types check=none -->
+<!-- unit: kind=proof id=grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers of=grp.abelian.subgroup-and-quotient-types check=attacked -->
 **Proof B of part 1 of the theorem on subgroups and quotients: take $p$-th powers and induct.**
 
 *Idea.* At the first level the claim is that $G[p]$ is at least as large for $G$ as for $H$ and for $G/H$. Passing to $p$-th powers lowers every level by one, and $H^p \le G^p$ while $(G/H)^p$ is a quotient of $G^p$; so induct on $|G|$.
@@ -308,7 +316,7 @@ For a quotient, let $N_{p,i} = \langle z_{p,i}^{d} \rangle$ with $d = p^{\mu_{p,
 Fix the prime $p$. Two facts about a finite abelian group $X$, both from a primary cyclic decomposition $X = Z_1 \times \cdots \times Z_s$ and [[grp.abelian.size-of-killed-subgroup]]:
 
 - (i) $r_{p,1}(X) = \log_p |X[p]|$, since $|X[p]| = \prod_i \gcd(p, |Z_i|)$ and each factor of $p$-power order contributes $p$, each other factor $1$.
-- (ii) $r_{p,k}(X^p) = r_{p,k+1}(X)$ for $k \ge 1$. Indeed $X^p$ is the internal direct product of the $Z_i^p$. A factor of order $p^e$ becomes cyclic of order $p^{e-1}$ ([[grp.foundations.order-of-power]]), and a factor of order a power of another prime $q$ is unchanged, because $\gcd(p, |Z_i|) = 1$ gives $|Z_i^p| = |Z_i|$. Leaving out the trivial factors gives a primary cyclic decomposition of $X^p$ in which the factors of order divisible by $p^k$ come from the factors of $X$ of order divisible by $p^{k+1}$.
+- (ii) $r_{p,k}(X^p) = r_{p,k+1}(X)$ for $k \ge 1$. Indeed $X^p$ is the internal direct product of the $Z_i^p$. A factor of order $p^f$ becomes cyclic of order $p^{f-1}$ ([[grp.foundations.order-of-power]]), and a factor of order a power of another prime $q$ is unchanged, because $\gcd(p, |Z_i|) = 1$ gives $|Z_i^p| = |Z_i|$. Leaving out the trivial factors gives a primary cyclic decomposition of $X^p$ in which the factors of order divisible by $p^k$ come from the factors of $X$ of order divisible by $p^{k+1}$.
 
 We prove, by strong induction on $|G|$, that $r_{p,k}(H) \le r_{p,k}(G)$ and $r_{p,k}(G/H) \le r_{p,k}(G)$ for every subgroup $H$ of $G$ and every $k \ge 1$ ([[tech.induct-on-the-order]]). Write $Q = G/H$ and $\pi : G \to Q$ for the quotient map.
 
@@ -325,11 +333,11 @@ The lemma of Step 4 of Proof A turns these inequalities into part 1. Part 2 is p
 *Uses.* [[grp.abelian.finite-structure]], [[grp.abelian.size-of-killed-subgroup]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]], and Steps 4 and 5 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]].
 *Packaging.* Strong induction on $|G|$, for one prime at a time.
 
-**Comparing the two proofs.** Proof A works at every level $k$ at once and shows the duality plainly: subgroups are controlled by the kernels $G[p^k]$, through an injective map, and quotients by the images $G^{p^k}$, through a surjective map. Proof B needs only the first level, where the same two maps appear with $k = 1$, and gets the higher levels by passing to $p$-th powers; it is the induction of Proof B of uniqueness, carried from one group to a group and its subgroups and quotients. A third route handles subgroups alone: by the remark after the proofs of uniqueness, $r_{p,k}(X) = \log_p |X^{p^{k-1}} \cap X[p]|$, and $H^{p^{k-1}} \cap H[p] \le G^{p^{k-1}} \cap G[p]$ gives the bound for $H$ in one line; the formula does not carry over to quotients, because an element of order $p$ in $G/H$ need not be the image of an element of order $p$ in $G$ (in $C_4 = \langle x \rangle$ modulo $\langle x^2 \rangle$, the coset of $x$ has order $2$ and $x$ has order $4$). The character group of [[grp.abelian.dual-group]] exchanges subgroups and quotients, and gives the bound for quotients from the bound for subgroups.
+**Comparing the two proofs.** Proof A works at every level $k$ at once and shows the duality plainly: subgroups are controlled by the kernels $G[p^k]$, through an injective map, and quotients by the images $G^{p^k}$, through a surjective map. Proof B needs only the first level, where the same two maps appear with $k = 1$, and gets the higher levels by passing to $p$-th powers; it is the induction of Proof B of uniqueness, carried from one group to a group and its subgroups and quotients. A third route handles subgroups alone. The remark after the proofs of uniqueness gives $r_{p,k}(X) = \log_p |X^{p^{k-1}} \cap X[p]|$ for a $p$-group, and it holds for every finite abelian group $X$: if $X$ is the internal direct product of cyclic subgroups $Z_i$ of prime power orders $n_i$, then by [[grp.abelian.size-of-killed-subgroup]] $X^{p^{k-1}}$ is the internal direct product of the cyclic subgroups $Z_i^{p^{k-1}}$, of orders $n_i / \gcd(p^{k-1}, n_i)$, and the same theorem with $n = p$ shows that its elements of order dividing $p$, which form $X^{p^{k-1}} \cap X[p]$, number $p$ to the power of the number of those orders divisible by $p$, that is of the $i$ with $p^k$ dividing $n_i$. Then $H^{p^{k-1}} \cap H[p] \le G^{p^{k-1}} \cap G[p]$ gives the bound for $H$ in one line; the one-line comparison does not carry over to quotients, because an element of order $p$ in $G/H$ need not be the image of an element of order $p$ in $G$ (in $C_4 = \langle x \rangle$ modulo $\langle x^2 \rangle$, the coset $x\langle x^2 \rangle = \lbrace x, x^3 \rbrace$ has order $2$ while both its elements have order $4$). The character group of [[grp.abelian.dual-group]] exchanges subgroups and quotients, and gives the bound for quotients from the bound for subgroups.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.abelian.eg-three-products-of-order-5400 check=script -->
+<!-- unit: kind=example id=grp.abelian.eg-three-products-of-order-5400 check=attacked,script -->
 **Example (deciding isomorphism by splitting into prime powers).** Let
 
 $$G_1 = C_6 \times C_{20} \times C_{45}, \qquad G_2 = C_{10} \times C_{60} \times C_9, \qquad G_3 = C_{15} \times C_{30} \times C_{12} .$$
@@ -342,12 +350,12 @@ Each has order $6 \cdot 20 \cdot 45 = 10 \cdot 60 \cdot 9 = 15 \cdot 30 \cdot 12
 
 By [[grp.abelian.isomorphism-criterion]], $G_1 \cong G_2$ and $G_3$ is isomorphic to neither. A count shows the difference at once: by [[grp.abelian.size-of-killed-subgroup]], $|G_1[3]| = \gcd(3, 6) \gcd(3, 20) \gcd(3, 45) = 3 \cdot 1 \cdot 3 = 9$, while $|G_3[3]| = 3 \cdot 3 \cdot 3 = 27$. Collecting the largest elementary divisor for each prime, then the next largest, gives $G_1 \cong C_{180} \times C_{30}$, the form studied in [[grp.abelian.invariant-factors]].
 
-<!-- unit: kind=example id=grp.abelian.eg-no-c4-x-c4-in-c8-x-c2-x-c2 check=script -->
+<!-- unit: kind=example id=grp.abelian.eg-no-c4-x-c4-in-c8-x-c2-x-c2 check=attacked,script -->
 **Example (a group whose order and exponent divide, but which is not a subgroup).** Let $G = C_8 \times C_2 \times C_2 = \langle x \rangle \times \langle y \rangle \times \langle w \rangle$ with $|x| = 8$, and $K = C_4 \times C_4$. The order $16$ of $K$ divides the order $32$ of $G$, and the exponent $4$ of $K$ divides the exponent $8$ of $G$. Yet $G$ has no subgroup isomorphic to $K$, and no quotient isomorphic to $K$.
 
 By [[grp.abelian.subgroup-and-quotient-types]]: the type of $G$ is $(3, 1, 1)$ and that of $K$ is $(2, 2)$, and $2 > 1$ in the second place. Directly, with the formula in the remark comparing the two proofs of uniqueness, which counts the factors of order at least $p^k$ as $\log_p |X^{p^{k-1}} \cap X[p]|$: $G^2 = \langle x^2 \rangle$ is cyclic of order $4$ (squares in the factors $\langle y \rangle$ and $\langle w \rangle$ are trivial), so $G^2 \cap G[2] = \langle x^4 \rangle$ has order $2$. In $K$, $K^2$ is the product of the two subgroups of order $2$ of the factors, so $K^2 \cap K[2] = K^2$ has order $4$. A subgroup $H \cong K$ of $G$ would have $H^2 \cap H[2]$ of order $4$ inside $G^2 \cap G[2]$, of order $2$. For a quotient $Q \cong K$, Step 3 of Proof A gives $|Q^2| / |Q^4| \le |G^2| / |G^4| = 4 / 2 = 2$, but $|K^2| / |K^4| = 4 / 1 = 4$.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-cyclic-decomposition-unique-as-subgroups check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-cyclic-decomposition-unique-as-subgroups check=attacked,script -->
 **False: "if the elementary divisors of a finite abelian group are all different, its primary cyclic decomposition is unique as a set of subgroups."**
 
 *Why it is tempting.* In $C_2 \times C_2$ the three decompositions come from interchangeable factors of equal order ([[grp.abelian.false-cyclic-decomposition-unique]]). When the orders differ, each factor seems to be pinned down by its order, and the primary components are unique as subgroups ([[grp.abelian.primary-decomposition-unique]]).
@@ -358,7 +366,7 @@ By [[grp.abelian.subgroup-and-quotient-types]]: the type of $G$ is $(3, 1, 1)$ a
 
 *What is determined.* Every subgroup defined from $G$ alone, without choices. In $C_4 \times C_2$, $G^2 = \langle x^2 \rangle$ and $G[2] = \lbrace e, x^2, y, x^2 y \rbrace$. So whichever decomposition is taken, its factor of order $4$ meets $G[2]$ in exactly $G^2 = \langle x^2 \rangle$: the factors move, the subgroups $G[2^k]$ and $G^{2^k}$ do not.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-same-order-and-exponent-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-same-order-and-exponent-isomorphic check=attacked,script -->
 **False: "two finite abelian groups with the same order and the same exponent are isomorphic."**
 
 *Why it is tempting.* It holds for every order below $16$, and for cyclic groups the exponent is the order.
@@ -369,27 +377,27 @@ By [[grp.abelian.subgroup-and-quotient-types]]: the type of $G$ is $(3, 1, 1)$ a
 
 *Where the argument fails.* The exponent records only the largest elementary divisor for each prime. The counts $|G[p^k]|$ for all $k$ record all of them.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-order-statistics-determine-nonabelian check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-order-statistics-determine-nonabelian check=attacked,script -->
 **False: "two finite groups with the same number of elements of each order are isomorphic"** (the hypothesis that the groups are abelian, dropped).
 
 *Why it is tempting.* It is statement (e) of [[grp.abelian.isomorphism-criterion]] without the word "abelian", and nothing in (e) mentions commutativity.
 
 *Witness, order 27.* $C_3 \times C_3 \times C_3$ and the Heisenberg group of order $27$ ([[grp.zoo.heisenberg-p]]), the group of $3 \times 3$ upper triangular matrices over the field with $3$ elements with every diagonal entry $1$. Such a matrix is $I + N$ with $N$ strictly upper triangular, so $N^3 = 0$, and $(I + N)^3 = I + 3N + 3N^2 + N^3 = I$ because $3 = 0$ in the field. So in both groups the $26$ elements other than the identity have order $3$. The Heisenberg group is not abelian: the two matrices with a single entry $1$ above the diagonal, one in position $(1, 2)$ and the other in position $(2, 3)$, give products in the two orders that differ in position $(1, 3)$.
 
-*Witness, order 16, one group abelian.* $C_4 \times C_4$, the group $Q_8 \times C_2$ ([[grp.zoo.q8]]), and the group of pairs $(a, b)$ of integers modulo $4$ with $(a, b)(c, d) = (a + (-1)^b c,\ b + d)$, which is $C_4$ with a second $C_4$ acting by inversion. In $Q_8 \times C_2$, $(q, t)^2 = (q^2, e)$, which is the identity exactly when $q = \pm 1$, and $q^4 = 1$ for every $q$; so it has $3$ elements of order $2$ and $12$ of order $4$, as $C_4 \times C_4$ has. A computer count gives the same numbers for the third group, and checks that it is not abelian.
+*Witness, order 16, one group abelian.* $C_4 \times C_4$, the group $Q_8 \times C_2$ ([[grp.zoo.q8]]), and the group of pairs $(a, b)$ of integers modulo $4$ with $(a, b)(c, d) = (a + (-1)^b c,\ b + d)$, which is $C_4$ with a second $C_4$ acting by inversion. In $Q_8 \times C_2$, $(q, t)^2 = (q^2, e)$, which is the identity exactly when $q = \pm 1$, and $q^4 = 1$ for every $q$; so it has $3$ elements of order $2$ and $12$ of order $4$, as $C_4 \times C_4$ has. It is not abelian: in $Q_8$, $ij = k$ and $ji = -k$, so $(i, e)(j, e) \ne (j, e)(i, e)$. A computer count gives the same numbers for the third group, and checks that it is not abelian.
 
 *Where the argument fails.* In the proof of the criterion, (e) implies (c) for any two finite groups. The step to (b) and (a) uses a decomposition into cyclic subgroups, which a non-abelian group does not have; there the sets $G[n]$ need not even be subgroups ([[grp.abelian.false-power-map-homomorphism-nonabelian]]).
 
-<!-- unit: kind=false-statement id=grp.abelian.false-killed-subgroups-determine-infinite check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-killed-subgroups-determine-infinite check=attacked -->
 **False: "two abelian groups $G, H$ with $|G[n]| = |H[n]|$, finite, for every $n$ are isomorphic"** (the hypothesis that the groups are finite, dropped).
 
 *Why it is tempting.* Statement (c) of [[grp.abelian.isomorphism-criterion]] is a list of counts, and here the counts are finite.
 
 *Witness.* Write the groups additively. In $\mathbb{Z}$ and in $\mathbb{Z} \times \mathbb{Z}$ the only element of finite order is $0$, so every $G[n]$ is $\lbrace 0 \rbrace$. They are not isomorphic: an isomorphism $\mathbb{Z} \to \mathbb{Z} \times \mathbb{Z}$ would carry $2\mathbb{Z}$ onto $2(\mathbb{Z} \times \mathbb{Z})$ and so give a bijection between the quotients, which have $2$ and $4$ elements. Adding the indices of the subgroups of multiples does not rescue the statement: $\mathbb{Q}$ and $\mathbb{Q} \times \mathbb{Q}$ have every $G[n] = \lbrace 0 \rbrace$ and every $nG = G$, since $x = n \cdot (x / n)$. They are not isomorphic: any two elements $x = a/b$ and $y = c/d$ of $\mathbb{Q}$ satisfy a relation $mx + m'y = 0$ with integers $m, m'$ not both $0$: if one of $x, y$ is $0$, put coefficient $1$ on it and $0$ on the other; if neither is, then $a, c \ne 0$ and $m = bc$, $m' = -ad$ give $ac - ac = 0$. But $m(1, 0) + m'(0, 1) = (m, m')$ is $0$ only when $m = m' = 0$; an isomorphism would carry relations to relations.
 
-*Where the argument fails.* The step from (d) to (b) uses a primary cyclic decomposition: finitely many factors, each of finite order. $\mathbb{Z}$ is cyclic of infinite order, which no $G[n]$ detects, and $\mathbb{Q}$ is not a direct product of cyclic groups at all ([[grp.abelian.q-not-sum-of-cyclics]]). For finitely generated abelian groups the rank must be added to the counts ([[grp.abelian.finitely-generated-invariants-unique]]).
+*Where the argument fails.* The first step of the proof of the criterion that fails is (c) implies (d): it takes $n = |G|$ and uses $g^{|G|} = e$, from Lagrange's theorem, to recover the order from the counts, and for an infinite group there is no such $n$. The next step, (d) implies (b), uses a primary cyclic decomposition: finitely many factors, each of finite order. $\mathbb{Z}$ is cyclic of infinite order, which no $G[n]$ detects, and $\mathbb{Q}$ is not a direct product of cyclic groups at all ([[grp.abelian.q-not-sum-of-cyclics]]). For finitely generated abelian groups the rank must be added to the counts ([[grp.abelian.finitely-generated-invariants-unique]]).
 
-<!-- unit: kind=false-statement id=grp.abelian.false-quotient-type-determined check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-quotient-type-determined check=attacked,script -->
 **False: "if $H$ and $K$ are isomorphic subgroups of a finite abelian group $G$, then $G/H \cong G/K$."**
 
 *Why it is tempting.* Finite abelian groups can be cancelled from direct products (Exercise 11), so one expects $G/H$ to be "$G$ with $H$ removed", whichever copy of $H$ is removed.
@@ -398,7 +406,7 @@ By [[grp.abelian.subgroup-and-quotient-types]]: the type of $G$ is $(3, 1, 1)$ a
 
 *Where the argument fails.* Cancellation is about direct factors. $K$ is a direct factor, $G = \langle x \rangle \times K$, so $G/K \cong \langle x \rangle$. $H$ is not: a complement would be a subgroup of order $4$ meeting $H$ only in $e$, and all three subgroups of order $4$, namely $\langle x \rangle$, $\langle xy \rangle$ and $\lbrace e, x^2, y, x^2 y \rbrace$, contain $x^2$. The theorem [[grp.abelian.subgroup-and-quotient-types]] bounds $G/H$ by $G$; it does not compute $G/H$ from $H$.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-subgroup-and-quotient-determine-group check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-subgroup-and-quotient-determine-group check=attacked,script -->
 **False: "if $H \le G$ and $H' \le G'$ are finite abelian groups with $H \cong H'$ and $G/H \cong G'/H'$, then $G \cong G'$."**
 
 *Why it is tempting.* $|G| = |H| \cdot |G/H|$, and in the examples one meets first $G$ is $H \times G/H$.
@@ -407,7 +415,7 @@ By [[grp.abelian.subgroup-and-quotient-types]]: the type of $G$ is $(3, 1, 1)$ a
 
 *Where the argument fails.* $G \cong H \times G/H$ only when $H$ is a direct factor of $G$, and $\langle x^2 \rangle$ is not a direct factor of $C_4$: its only possible complement would have order $2$, and the only subgroup of order $2$ is $\langle x^2 \rangle$ itself.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-subgroup-is-product-of-intersections check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-subgroup-is-product-of-intersections check=attacked,script -->
 **False: "if $G$ is the internal direct product of $Z_1, \dots, Z_s$, every subgroup $H$ of $G$ is the internal direct product of the subgroups $H \cap Z_i$."**
 
 *Why it is tempting.* Each $H \cap Z_i$ is a subgroup of the cyclic group $Z_i$, so it is cyclic of order dividing $|Z_i|$, and part 1 of [[grp.abelian.subgroup-and-quotient-types]] would follow at once.
@@ -418,7 +426,7 @@ By [[grp.abelian.subgroup-and-quotient-types]]: the type of $G$ is $(3, 1, 1)$ a
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Sort these six groups into isomorphism classes: (a) $C_6 \times C_{10}$; (b) $C_2 \times C_{30}$; (c) $C_{60}$; (d) $C_4 \times C_{15}$; (e) $C_2 \times C_2 \times C_{15}$; (f) $C_{12} \times C_5$.
 
 <details>
@@ -443,7 +451,7 @@ By [[grp.abelian.isomorphism-criterion]], groups with the same list are isomorph
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $G = C_2 \times C_4 \times C_8$. Find the number of elements of order $2$, of order $4$ and of order $8$, the number of subgroups of order $2$, and the number of cyclic subgroups of order $4$.
 
 <details>
@@ -461,8 +469,8 @@ A subgroup of order $2$ is $\lbrace e, t \rbrace$ with $t$ of order $2$, and dif
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.03 form=fill-step marking=rule level=1 check=none -->
-**Exercise 3.** Here $P$ is the internal direct product of cyclic subgroups of orders $p^{e_1}, \dots, p^{e_m}$, each $e_i \ge 1$, and $k \ge 1$. Supply the missing expression, and the reason for the equality before it.
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.03 form=fill-step marking=rule level=1 check=attacked -->
+**Exercise 3.** Here $P$ is the internal direct product of cyclic subgroups of orders $p^{e_1}, \dots, p^{e_m}$, each $e_i \ge 1$, and $k \ge 1$. Supply the missing expression, and the reason for the first equality.
 
 > $\log_p |P[p^k]| - \log_p |P[p^{k-1}]| = \sum_{i=1}^{m} \bigl( \min(k, e_i) - \min(k - 1, e_i) \bigr) = \underline{\qquad}$, so this number does not depend on the decomposition.
 
@@ -479,7 +487,7 @@ Look at one term. If $e_i \ge k$, then $\min(k, e_i) = k$ and $\min(k - 1, e_i) 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Find the elementary divisors of the group of units modulo $n$, under multiplication, for $n = 15$, $n = 32$ and $n = 36$.
 
 <details>
@@ -499,7 +507,7 @@ Look at one term. If $e_i \ge k$, then $\min(k, e_i) = k$ and $\min(k - 1, e_i) 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** (a) An abelian group $G$ of order $64$ has exactly $4$ solutions of $x^2 = e$, $16$ of $x^4 = e$ and $32$ of $x^8 = e$. Which group is it?
 (b) List, up to isomorphism, the abelian groups of order $72$ with exactly three elements of order $2$.
 
@@ -518,7 +526,7 @@ Look at one term. If $e_i \ge k$, then $\min(k, e_i) = k$ and $\min(k - 1, e_i) 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** True or false? Give a proof or a witness for each.
 
 (a) Two finite abelian groups of the same order with the same number of elements of order $2$ are isomorphic.
@@ -534,7 +542,7 @@ Look at one term. If $e_i \ge k$, then $\min(k, e_i) = k$ and $\min(k - 1, e_i) 
 
 (b) $C_8 \times C_8$ and $C_{16} \times C_4$ both have order $64$. For $p = 2$: $|G[2]| = 2 \cdot 2 = 4$ in both, and $|G[4]| = 4 \cdot 4 = 16$ in both, so each has $3$ elements of order $2$ and $16 - 4 = 12$ of order $4$; for odd $p$ both have none. The second has an element of order $16$ and the first does not.
 
-(c) The elements of order $p$, with $e$, form $G[p]$, so $|G[p]| = p$ and $r_{p,1}(G) = 1$ for every prime $p$ dividing $|G|$. So for each such $p$ there is exactly one elementary divisor that is a power of $p$, say $p^{a_p}$, and $G$ is isomorphic to the product of the cyclic groups $C_{p^{a_p}}$. These orders are pairwise coprime, so the product is cyclic by [[grp.products.crt]].
+(c) Together with the identity, the elements of order $p$ form $G[p]$, so $|G[p]| = p$ and $r_{p,1}(G) = 1$ for every prime $p$ dividing $|G|$. So for each such $p$ there is exactly one elementary divisor that is a power of $p$, say $p^{a_p}$, and $G$ is isomorphic to the product of the cyclic groups $C_{p^{a_p}}$. These orders are pairwise coprime, so the product is cyclic by [[grp.products.crt]].
 
 **Techniques.** [[tech.distinguish-by-an-invariant]], [[tech.argue-one-prime-at-a-time]].
 
@@ -542,7 +550,7 @@ Look at one term. If $e_i \ge k$, then $\min(k, e_i) = k$ and $\min(k - 1, e_i) 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims to prove that the orders of the factors of a decomposition of a finite abelian $p$-group are determined. Exactly one step is wrong. Which, and why?
 
 > Let $P = Z_1 \times \cdots \times Z_m = W_1 \times \cdots \times W_n$ be two decompositions into non-trivial cyclic subgroups, numbered so that $|Z_1| \ge |Z_2| \ge \cdots$ and $|W_1| \ge |W_2| \ge \cdots$. Induct on $|P|$.
@@ -568,7 +576,7 @@ The other steps are sound. In (1), the order of a product of elements from the f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** The lines below, put in the right order, prove that two finite abelian groups with the same elementary divisors are isomorphic. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Let $G$ and $H$ be finite abelian groups whose elementary divisors are the same list $q_1, \dots, q_s$.
@@ -595,7 +603,7 @@ Line E is not needed, since H gets injectivity by counting, and its reason is wr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Let $G = C_8 \times C_4 \times C_2 = \langle x \rangle \times \langle y \rangle \times \langle w \rangle$ with $|x| = 8$, $|y| = 4$ and $|w| = 2$. Does $G$ have
 (a) a subgroup isomorphic to $C_4 \times C_4 \times C_4$?
 (b) a subgroup isomorphic to $C_8 \times C_8$?
@@ -623,10 +631,10 @@ The type of $G$ is $(3, 2, 1)$. By [[grp.abelian.subgroup-and-quotient-types]], 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $G$ be a finite abelian group and $n$ a positive integer.
 (a) Prove that $G[n] \cong G / G^n$.
-(b) Show that (a) fails for the additive group $\mathbb{Z}$, and that for $G = S_3$ and $n = 2$ the set $G[n]$ is not even a subgroup.
+(b) Show that (a) fails for the additive group $\mathbb{Z}$ for every $n \ge 2$, and that for $G = S_3$ and $n = 2$ the set $G[n]$ is not even a subgroup.
 
 <details>
 <summary>Solution</summary>
@@ -635,9 +643,9 @@ The type of $G$ is $(3, 2, 1)$. By [[grp.abelian.subgroup-and-quotient-types]], 
 
 For the quotient, the same theorem says $G^n$ is the internal direct product of the $Z_i^n$. Send $g = z_1 \cdots z_s$ to the family of cosets $(z_1 Z_1^n, \dots, z_s Z_s^n)$ in the external product of the groups $Z_i / Z_i^n$. This is a homomorphism, since components multiply when elements do; it is onto; and its kernel is the set of $g$ with every $z_i \in Z_i^n$, which is $G^n$. By [[grp.homs.first-isomorphism]], $G / G^n$ is isomorphic to the product of the $Z_i / Z_i^n$. Each $Z_i / Z_i^n$ is cyclic, generated by the coset of a generator of $Z_i$, of order $n_i / (n_i / \gcd(n, n_i)) = \gcd(n, n_i)$. So $G / G^n$ is isomorphic to the same product of cyclic groups, and $G[n] \cong G / G^n$. $\blacksquare$
 
-The isomorphism depends on the decomposition chosen; $G[n]$ is a subgroup of $G$, and $G/G^n$ a quotient, and in general neither is a direct factor.
+The isomorphism depends on the decomposition chosen. Neither $G[n]$ nor $G^n$ need be a direct factor of $G$: in $C_4$ with $n = 2$ both are the subgroup of order $2$, which has no complement ([[grp.abelian.false-subgroup-and-quotient-determine-group]]).
 
-(b) In $\mathbb{Z}$, written additively, the only element with $nx = 0$ is $0$, so $\mathbb{Z}[n] = \lbrace 0 \rbrace$, while $\mathbb{Z} / n\mathbb{Z}$ has $n$ elements. In $S_3$, the elements with $g^2 = e$ are $e$ and the three transpositions: four elements, and $4$ does not divide $6$, so by Lagrange's theorem they do not form a subgroup.
+(b) In $\mathbb{Z}$, written additively, the only element with $nx = 0$ is $0$, so $\mathbb{Z}[n] = \lbrace 0 \rbrace$, while $\mathbb{Z} / n\mathbb{Z}$ has $n \ge 2$ elements. (For $n = 1$ both sides are trivial.) In $S_3$, the elements with $g^2 = e$ are $e$ and the three transpositions: four elements, and $4$ does not divide $6$, so by Lagrange's theorem they do not form a subgroup.
 
 **Techniques.** [[tech.study-the-nth-power-map]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.test-against-infinite-groups]].
 
@@ -645,7 +653,7 @@ The isomorphism depends on the decomposition chosen; $G[n]$ is a subgroup of $G$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** (a) Let $G$, $H$ and $K$ be finite abelian groups with $G \times H \cong G \times K$. Prove that $H \cong K$.
 (b) Let $G$ and $H$ be finite abelian groups with $G \times G \cong H \times H$. Prove that $G \cong H$.
 (c) Let $F$ be the additive group of sequences $(a_0, a_1, a_2, \dots)$ of integers with only finitely many non-zero terms. Show that $F \times \mathbb{Z} \cong F \cong F \times \lbrace 0 \rbrace$. What does this say about (a) for infinite groups?
@@ -667,8 +675,8 @@ For abelian groups $X$ and $Y$ and $n \ge 1$, an element $(x, y)$ of $X \times Y
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.12 form=prove marking=judged level=3 check=none -->
-**Exercise 12.** Let $G$ be a finite abelian group and $p$ a prime. Prove that $G$ has as many subgroups of order $p$ as subgroups of index $p$. Find both numbers for $G = C_9 \times C_3 \times C_3$.
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.12 form=prove marking=judged level=3 check=attacked,script -->
+**Exercise 12.** Let $G$ be a finite abelian group and $p$ a prime. Prove that $G$ has as many subgroups of order $p$ as subgroups of index $p$. Find both numbers for $G = C_9 \times C_3 \times C_3$, for each prime $p$.
 
 <details>
 <summary>Solution</summary>
@@ -679,7 +687,7 @@ Let $p^r = |G[p]|$; this is a power of $p$, since $G[p]$ is a product of cyclic 
 
 *Subgroups of index $p$.* If $[G : M] = p$, then $G/M$ has order $p$, so $(gM)^p = M$, that is $g^p \in M$, for every $g$: $G^p \le M$. By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups of index $p$ in $G$ correspond to the subgroups of index $p$ in $V = G / G^p$. By [[grp.abelian.power-and-torsion-subgroups]], $|V| = |G| / |G^p| = |G[p]| = p^r$, and every element of $V$ has $p$-th power the identity. So $V$ is a vector space of dimension $r$ over the field $\mathbb{F}_p$ with $p$ elements, with the group operation as addition and $v \mapsto v^c$ as multiplication by the scalar $c$ ([[grp.pgroups.elementary-abelian]]); its subgroups are its subspaces, because a subgroup is closed under taking powers. A subgroup of index $p$ is a subspace $W$ of dimension $r - 1$. Each such $W$ is the kernel of a non-zero linear map $f : V \to \mathbb{F}_p$: extend a basis of $W$ by one vector $v$ and let $f$ be $0$ on $W$ and $1$ at $v$. Two non-zero linear maps with the same kernel $W$ are multiples of one another, since each is determined by its value at $v$; and the kernel of a non-zero linear map to $\mathbb{F}_p$ has dimension $r - 1$. The non-zero linear maps $V \to \mathbb{F}_p$ form the dual space less $0$, which has $p^r - 1$ elements, falling into classes of $p - 1$ multiples. So there are $(p^r - 1)/(p - 1)$ subgroups of index $p$, the same number. $\blacksquare$
 
-For $C_9 \times C_3 \times C_3$ and $p = 3$: $|G[3]| = 3 \cdot 3 \cdot 3 = 27$, so $r = 3$ and both numbers are $(27 - 1)/2 = 13$. For $p \ne 3$ both numbers are $0$.
+For $C_9 \times C_3 \times C_3$ and $p = 3$: $|G[3]| = 3 \cdot 3 \cdot 3 = 27$, so $r = 3$ and both numbers are $(27 - 1)/2 = 13$. For $p \ne 3$ both numbers are $0$, since $p$ does not divide $|G| = 81$ and the order and the index of a subgroup divide $|G|$ ([[grp.cosets.lagrange]]).
 
 **Techniques.** [[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]], [[tech.study-the-nth-power-map]].
 
@@ -687,7 +695,7 @@ For $C_9 \times C_3 \times C_3$ and $p = 3$: $|G[3]| = 3 \cdot 3 \cdot 3 = 27$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** (a) Prove that every subgroup of a finite abelian group $G$ is isomorphic to a quotient group of $G$, and every quotient group of $G$ is isomorphic to a subgroup of $G$.
 (b) Show that (a) fails for $Q_8$.
 
@@ -704,7 +712,7 @@ For $C_9 \times C_3 \times C_3$ and $p = 3$: $|G[3]| = 3 \cdot 3 \cdot 3 = 27$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.14 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.14 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 14.** Find two finite abelian groups that are not isomorphic but have the same order, the same exponent, and, for every prime $p$, the same number of elements of order $p$. Find the smallest order at which this happens.
 
 <details>
@@ -724,11 +732,11 @@ For $C_9 \times C_3 \times C_3$ and $p = 3$: $|G[3]| = 3 \cdot 3 \cdot 3 = 27$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.15 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.finite-structure.15 form=explore marking=judged level=4 check=attacked -->
 **Exercise 15.** A decomposition here means an unordered pair of cyclic subgroups whose internal direct product is the whole group.
 (a) Count the decompositions of $C_4 \times C_2$, $C_8 \times C_2$, $C_4 \times C_4$ and $C_3 \times C_3$.
 (b) Guess a formula for the number of decompositions of $C_{p^a} \times C_{p^b}$ with $a \ge b \ge 1$, and prove it.
-(c) Deduce that a finite abelian group has exactly one primary cyclic decomposition if and only if every primary component is cyclic.
+(c) Prove that a finite abelian group has exactly one primary cyclic decomposition if and only if every primary component is cyclic.
 
 <details>
 <summary>Solution</summary>
@@ -737,17 +745,17 @@ For $C_9 \times C_3 \times C_3$ and $p = 3$: $|G[3]| = 3 \cdot 3 \cdot 3 = 27$, 
 
 (b) *Conjecture.* $p^{2b}$ if $a > b$, and $p^{2a-1}(p+1)/2$ if $a = b$. The data fit: $2^2 = 4$ for $C_4 \times C_2$ and $C_8 \times C_2$, $2^3 \cdot 3 / 2 = 12$ for $C_4 \times C_4$, $3 \cdot 4 / 2 = 6$ for $C_3 \times C_3$, $2 \cdot 3 / 2 = 3$ for $C_2 \times C_2$.
 
-*Proof.* Let $G = C_{p^a} \times C_{p^b}$. By [[grp.abelian.finite-structure]], every decomposition $\lbrace X, Y \rbrace$ has orders $p^a$ and $p^b$. Count ordered pairs $(X, Y)$ with $|X| = p^a$, $|Y| = p^b$ and $G = X \times Y$, choosing $X$ first and then $Y$.
+*Proof.* Let $G = C_{p^a} \times C_{p^b}$. It is not cyclic, since every element has order dividing $p^a < p^{a+b}$; so in a decomposition $\lbrace X, Y \rbrace$ neither factor is trivial, for then the other would be $G$. Both factors are then cyclic of $p$-power order greater than $1$, so they form a primary cyclic decomposition, and by [[grp.abelian.finite-structure]] their orders are $p^a$ and $p^b$. Count ordered pairs $(X, Y)$ with $|X| = p^a$, $|Y| = p^b$ and $G = X \times Y$, choosing $X$ first and then $Y$.
 
 *Choices of $X$.* The elements of order $p^a$ are those of $G$ outside $G[p^{a-1}]$; by [[grp.abelian.size-of-killed-subgroup]] there are $p^{a+b} - p^{a-1} p^{\min(a-1, b)}$ of them. A cyclic subgroup of order $p^a$ contains $p^{a-1}(p-1)$ of them, its generators. So the number of cyclic subgroups of order $p^a$ is $p^b$ if $a > b$, and $p^{a-1}(p+1)$ if $a = b$. Each is a direct factor, since $p^a$ is the largest order of an element of $G$ ([[grp.abelian.cyclic-of-maximal-order-is-direct-factor]]).
 
-*Choices of $Y$, given $X$.* Fix one complement $Y_0 = \langle y_0 \rangle$ of $X$, of order $p^b$. For a homomorphism $f : Y_0 \to X$, the set $Y_f = \lbrace y f(y) : y \in Y_0 \rbrace$ is a subgroup, since $f$ is a homomorphism and $G$ is abelian; it meets $X$ only in $e$, since $y f(y) \in X$ forces $y \in X \cap Y_0$; and it has $|Y_0|$ elements, so $X Y_f = G$ by counting. Conversely, if $Y$ is a complement of $X$, write each $y \in Y$ as $x y_0'$ with $x \in X$, $y_0' \in Y_0$; the map $y \mapsto y_0'$ is an injective homomorphism $Y \to Y_0$ (its kernel is $Y \cap X$), hence a bijection, since $|Y| = |G|/|X| = |Y_0|$; inverting it and recording the $X$-component gives a homomorphism $f$ with $Y = Y_f$. Different $f$ give different $Y_f$, since $y f(y)$ determines $f(y)$. A homomorphism $Y_0 \to X$ is fixed by the image of $y_0$, which can be any $x$ with $x^{p^b} = e$, and $|X[p^b]| = p^{\min(a, b)} = p^b$. So $X$ has exactly $p^b$ complements, and each is cyclic, being isomorphic to $Y_0$.
+*Choices of $Y$, given $X$.* Fix one complement $Y_0$ of $X$, so that $G$ is the internal direct product of $X$ and $Y_0$, and $|Y_0| = |G| / |X| = p^b$. It is cyclic: $Y_0$ has a primary cyclic decomposition ([[grp.abelian.finite-structure]]), and together with $X$ its factors form one of $G$, whose orders must be $p^a$ and $p^b$; so $Y_0$ has exactly one factor, of order $p^b$, and $Y_0 = \langle y_0 \rangle$ for some $y_0$. For a homomorphism $f : Y_0 \to X$, the set $Y_f = \lbrace y f(y) : y \in Y_0 \rbrace$ is a subgroup, since $f$ is a homomorphism and $G$ is abelian; it meets $X$ only in $e$, since $y f(y) \in X$ forces $y \in X \cap Y_0$; and it has $|Y_0|$ elements, so $X Y_f = G$ by counting. Conversely, if $Y$ is a complement of $X$, write each $y \in Y$ as $x y_0'$ with $x \in X$, $y_0' \in Y_0$; the map $y \mapsto y_0'$ is an injective homomorphism $Y \to Y_0$ (its kernel is $Y \cap X$), hence a bijection, since $|Y| = |G|/|X| = |Y_0|$; inverting it and recording the $X$-component gives a homomorphism $f$ with $Y = Y_f$. Different $f$ give different $Y_f$, since $y f(y)$ determines $f(y)$. A homomorphism $Y_0 \to X$ is fixed by the image of $y_0$, which can be any $x$ with $x^{p^b} = e$, and $|X[p^b]| = p^{\min(a, b)} = p^b$. So $X$ has exactly $p^b$ complements, and each is cyclic, being isomorphic to $Y_0$.
 
 *Total.* If $a > b$, there are $p^b \cdot p^b = p^{2b}$ ordered pairs, and each decomposition gives one, since $X$ is its factor of order $p^a$. If $a = b$, there are $p^{a-1}(p+1) \cdot p^a$ ordered pairs, and each decomposition gives two, as $X \ne Y$; so $p^{2a-1}(p+1)/2$. $\blacksquare$
 
-(c) If every $G_p$ is cyclic, the decomposition is unique by the cyclic case of [[grp.abelian.primary-decomposition-unique]]. Suppose some $G_p$ is not cyclic. Then a primary cyclic decomposition of $G$ has at least two factors of $p$-power order, $X = \langle x \rangle$ and $Y = \langle y \rangle$ say, with $|x| = p^a \ge |y| = p^b$. Put $y' = y x^{p^{a-b}}$. Then $(y')^{p^b} = y^{p^b} x^{p^a} = e$, while $(y')^{p^{b-1}} = y^{p^{b-1}} x^{p^{a-1}} \ne e$ because its $Y$-component is not $e$; so $|y'| = p^b$. An element $(y')^k = y^k x^{k p^{a-b}}$ lies in $X$ only if $y^k = e$, that is $p^b \mid k$, and then it is $e$. So $\langle y' \rangle$ meets $X$ only in $e$, and $X \langle y' \rangle = XY$ by counting. Replacing $Y$ by $\langle y' \rangle$ gives a second primary cyclic decomposition, different because $y' \notin Y$ (its $X$-component $x^{p^{a-b}}$ is not $e$, as $p^{a-b} < p^a$). $\blacksquare$
+(c) If every $G_p$ is cyclic, the decomposition is unique by the cyclic case of [[grp.abelian.primary-decomposition-unique]]. Suppose some $G_p$ is not cyclic. Then a primary cyclic decomposition of $G$ has at least two factors of $p$-power order: its factors of $p$-power order generate $G_p$ (as in the proof of uniqueness in [[grp.abelian.finite-structure]], by [[grp.abelian.primary-decomposition-unique]]), and with none of them $G_p$ would be trivial, with one cyclic. Let $X = \langle x \rangle$ and $Y = \langle y \rangle$ be two of them, with $|x| = p^a \ge |y| = p^b$. Put $y' = y x^{p^{a-b}}$. Then $(y')^{p^b} = y^{p^b} x^{p^a} = e$, while $(y')^{p^{b-1}} = y^{p^{b-1}} x^{p^{a-1}} \ne e$ because its $Y$-component is not $e$; so $|y'| = p^b$. An element $(y')^k = y^k x^{k p^{a-b}}$ lies in $X$ only if $y^k = e$, that is $p^b \mid k$, and then it is $e$. So $\langle y' \rangle$ meets $X$ only in $e$, and $X \langle y' \rangle = XY$ by counting. Replacing $Y$ by $\langle y' \rangle$ gives a second primary cyclic decomposition, different because $y' \notin Y$ (its $X$-component $x^{p^{a-b}}$ is not $e$, as $p^{a-b} < p^a$). $\blacksquare$
 
-*What else a reader might find.* For more than two factors the count grows quickly: $C_2 \times C_2 \times C_2$ has $28$ decompositions into three subgroups of order $2$, which is the number of ordered bases of $\mathbb{F}_2^3$, namely $7 \cdot 6 \cdot 4 = 168$, divided by $3! = 6$. The same division gives the count for any elementary abelian group, and a reader may look for the general formula.
+*What else a reader might find.* For more than two factors the count grows quickly: $C_2 \times C_2 \times C_2$ has $28$ decompositions into three subgroups of order $2$, which is the number of ordered bases of $\mathbb{F}_2^3$, namely $7 \cdot 6 \cdot 4 = 168$, divided by $3! = 6$. For an odd prime the division must also allow for the choice of generators: a subgroup of order $p$ has $p - 1$ generators, so a decomposition of $C_p^n$ into $n$ subgroups of order $p$ comes from $n! \, (p-1)^n$ ordered bases of $\mathbb{F}_p^n$, and the number of decompositions is $|GL_n(\mathbb{F}_p)| / (n! \, (p-1)^n)$, where $|GL_n(\mathbb{F}_p)| = (p^n - 1)(p^n - p) \cdots (p^n - p^{n-1})$ counts the ordered bases ([[grp.linear.order-of-gl]]). For $C_3 \times C_3$ that is $48 / (2 \cdot 4) = 6$, as in (a), and for $C_3^3$ it is $11232 / (6 \cdot 8) = 234$. When the factors have different orders a reader may look for a formula that combines this count with the count of complements in (b).
 
 **Techniques.** [[tech.tabulate-and-guess]], [[tech.count-elements-by-order]], [[tech.count-by-successive-choices]], [[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].
 
@@ -799,10 +807,36 @@ Exercises 3, 7, 9 and 13 use none of these techniques; each says so in its solut
 
 ## Check record
 
-**Attack.** This lesson has not been attacked yet. No unit is marked `attacked`, and none is disputed.
+**Attack, round 1 (5 December 2026).** A second agent, given only the lesson, read the whole of it, re-derived every proof and solution independently, and recomputed the concrete claims by brute-force script. It found every proof valid and every count reproduced except as noted below. It examined every unit, so every unit is marked `attacked`. It raised seventeen objections (2 errors, 2 gaps, 2 unclear, 11 nits); all were answered by changes to the text, and none is open. A second round, aimed at the changed units, follows.
 
-**Script.** `checks/finite_structure.py` models every group by brute force: products of cyclic groups as tuples of residues, the unit groups modulo $15$, $32$ and $36$ as residues, $S_3$ by permutations, $Q_8$ and $Q_8 \times C_2$ by quaternion units, the Heisenberg group of order $27$ by its matrix multiplication, and $C_4$ acted on by $C_4$ by its multiplication rule. Decompositions, subgroups, quotients and isomorphisms are found by search, not by the theorems of the lesson. It asserts every concrete claim of the units marked `script`: the table and quotients of the opening pair; the example after the definition, with its splittings and its counts $r_{2,k}$ computed in the group of order $6480$; the three groups of order $5400$, with each splitting of a cyclic factor checked by an isomorphism found by search, the counts $|G[3]|$ computed in the groups themselves, and the splitting of $C_{180}$; the example in $C_8 \times C_2 \times C_2$, including that no subgroup of order $16$ and no quotient by a subgroup of order $2$ has type $(2, 2)$; the decompositions of $C_4 \times C_2$ and the counts $3, 4, 4, 16, 12, 6, 9, 28$; the partitions of $n \le 4$ by largest part; the element orders of the Heisenberg group, $C_3^3$, $C_4 \times C_4$, $Q_8 \times C_2$ and the semidirect product, and that the non-abelian ones are not abelian; the witnesses of the three other finite false statements; and the answers to Exercises 1, 2, 4, 5, 6, 7, 9 and 14 (for 14, that partitions of $n \le 6$ are determined by their sum, largest part and number of parts, and the two partitions of $7$).
+1. `grp.abelian.pair-counting-solutions` (the answer in the details), error. "Each row determines the list of orders, and two different lists give different rows" was false for the table as printed, which stopped at $k = 3$: $C_{16} \times C_2 \times C_2$ has the row $1, 8, 16, 32$, as $C_8 \times C_2 \times C_2$ does, and $C_8$ and $C_{16}$ both give $1, 2, 4, 8$; reading off "orders $8, 2, 2$" for row $C$ silently used $|C| = 32$. Answer: fixed. The table now has a column $k = 4$; the answer notes that the $c_k$ never rise as $k$ grows, so the last quotient $1$ in each row forces all later ones to be $1$; row $C$ now reads off $c_4 = 0$; and the claim is stated for the whole sequence of counts over all $k$, with the attacker's pair as the warning that a table cut off too early can hide the difference. The prompt now asks about the counts for every $k$.
+2. `x.grp.abelian.finite-structure.15` (What else a reader might find), error. "The same division gives the count for any elementary abelian group" was false for odd $p$: $C_3 \times C_3$ has $48$ ordered bases and $48 / 2! = 24$, but $6$ decompositions, since each subgroup of order $p$ has $p - 1$ generators. Answer: fixed. The remark now gives $|GL_n(\mathbb{F}_p)| / (n! \, (p-1)^n)$, with the reason, and the values $6$ for $C_3 \times C_3$ and $234$ for $C_3^3$; the script checks the formula against a search of decompositions for five elementary abelian groups.
+3. `x.grp.abelian.finite-structure.15` (part (b), choices of $Y$), gap. "Fix one complement $Y_0 = \langle y_0 \rangle$" assumed that the complement is cyclic, which the theorem on cyclic subgroups of largest order does not give; and "every decomposition has orders $p^a$ and $p^b$" needed both factors to be non-trivial. Answer: fixed. The solution now shows that $G$ is not cyclic (its exponent $p^a$ is less than $p^{a+b}$), so neither factor is trivial; and that $Y_0$ is cyclic, because a primary cyclic decomposition of $Y_0$ together with $X$ is one of $G$, whose orders must be $p^a$ and $p^b$.
+4. `grp.abelian.pair-counting-solutions`, `grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers` (fact (ii)) and `x.grp.abelian.finite-structure.06`, unclear. The letter $e$ named both an exponent and the identity. Answer: fixed. The exponents in the pair and in fact (ii) are now $f$ and $f_i$. Exercise 6(c) has no exponent called $e$; its "with $e$" now reads "together with the identity". Exponents with a subscript, $e_i$, are kept in the theorem on $p$-groups, its proofs and Exercise 3, where the subscript keeps them apart from the identity.
+5. `grp.abelian.false-killed-subgroups-determine-infinite` (where the argument fails), unclear. For $\mathbb{Z}$ against $\mathbb{Z} \times \mathbb{Z}$ the first step of the criterion's proof that needs finiteness is (c) implies (d), which takes $n = |G|$; the unit named only (d) implies (b). Answer: fixed. Both steps are now named, (c) implies (d) first.
+6. `grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers` (comparison of proofs, third route), gap. The formula $r_{p,k}(X) = \log_p |X^{p^{k-1}} \cap X[p]|$ was derived only for $p$-groups and applied to every finite abelian $X$. Answer: fixed. The paragraph now proves it for every finite abelian $X$, by applying [[grp.abelian.size-of-killed-subgroup]] to $X^{p^{k-1}}$ and then with $n = p$; the script checks it on four groups of mixed order.
+7. `grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers` (the remark after the two proofs of uniqueness), nit. The two quotients $P[p^k] / P[p^{k-1}]$ and $P^{p^{k-1}} / P^{p^k}$ have exponent dividing $p$, not $p$, when trivial; and Proof A gives the dimension of the second only through $|P^n| = |P| / |P[n]|$. Answer: fixed. The remark says "exponent dividing $p$", gives the reason, and cites [[grp.abelian.power-and-torsion-subgroups]] for the second quotient.
+8. `grp.abelian.isomorphism-criterion.proof-cycle-of-implications` (closing remark), nit. "With Proof B it becomes an induction straight from (c) to (a)" overstated: the induction gives that $G^p$ and $H^p$ have the same elementary divisors, and returning to $G$ needs $|G[p]| = |H[p]|$ prime by prime. Answer: fixed. The remark now says "from (c) to (b), after which (b) implies (a)", and writes out the return to $G$ through fact (ii) of Proof B on subgroups and quotients and $|G[p]| = |H[p]|$.
+9. `grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers`, nit. Proof B proved only the "Consequently" part and borrowed the displayed formula from Proof A. Answer: fixed. Proof B now proves the formula itself, by strong induction on $|P|$: level $1$ from $|P[p]| = p^m$, and level $k$ from level $k - 1$ for $P^p$ through $|P^p[p^{j-1}]| = |P[p^j]| / |P[p]|$, which holds because the $p$-th power map carries $P[p^j]$ onto $P^p[p^{j-1}]$ with kernel $P[p]$. Its *Uses* now include [[grp.homs.first-isomorphism]], the front matter's reason for that entry says so, and the comparison of the two proofs was adjusted. The script checks the size identity on five $p$-groups.
+10. `grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers` (Step 5), nit. "Each element of $S$ is such a product in exactly one way, so $S$ is a subgroup" was a non sequitur. Answer: fixed. $S$ is now a subgroup because $G$ is abelian and the $Y_{p,i}$ are subgroups; uniqueness of expressions then makes it the internal direct product.
+11. `x.grp.abelian.finite-structure.10`, nit. Part (b) holds only for $n \ge 2$, since $\mathbb{Z}[1] = \mathbb{Z} / \mathbb{Z}$; and "neither is a direct factor" was loose for $G / G^n$, a quotient. Answer: fixed. Part (b) now says $n \ge 2$ and the solution notes the case $n = 1$; the remark now says that $G[n]$ and $G^n$ need not be direct factors, with $C_4$ and $n = 2$ as the witness, checked by the script.
+12. `x.grp.abelian.finite-structure.03`, nit. "The reason for the equality before it" was ambiguous, since two equalities precede the blank. Answer: fixed. It now asks for the reason for the first equality, which is the one the solution explains.
+13. `x.grp.abelian.finite-structure.15` (part (c)), nit. The part said "Deduce" but its solution does not use (b). Answer: fixed. It now says "Prove".
+14. `grp.abelian.false-order-statistics-determine-nonabelian`, nit. The unit never said that $Q_8 \times C_2$ is non-abelian. Answer: fixed. It now gives $ij = k$ and $ji = -k$ in $Q_8$, and the script asserts both.
+15. Front matter, `assumes`, nit. The reason for [[grp.products.crt]] omitted Exercise 6(c), and the reason for [[grp.foundations.order-of-power]] omitted Exercise 9(c). Answer: fixed. Both reasons now name them. The reasons for [[grp.cosets.lagrange]] and [[grp.homs.first-isomorphism]] were brought up to date with the changes for objections 9 and 17, and [[grp.linear.order-of-gl]] was added for the remark changed under objection 2.
+16. `grp.abelian.pair-counting-solutions` (the heading), nit. The heading used a word of the kind the writing rules exclude. Answer: fixed. It now reads "the first invariants".
+17. `x.grp.abelian.finite-structure.12`, nit. "Find both numbers for $G = C_9 \times C_3 \times C_3$" left the prime unnamed. Answer: fixed. It now says "for each prime $p$", and the solution gives the reason for the answer $0$ when $p \ne 3$. The script now asserts both answers, so the unit is marked `script`.
 
-It also checks instances only, which do not earn the mark `script`: the formulas for $|G[n]|$ and $|G^n|$ on seven products and $n \le 24$; uniqueness of the orders, by listing every decomposition of eleven small groups; the isomorphism criterion, by comparing all four conditions it can test, with isomorphisms found by search, on all pairs of products from two lists of orders $16$ and $24$; the theorem on subgroups and quotients, on every subgroup and quotient of six groups, including that every dominated type, the trivial type included, occurs for the five $p$-groups among them; Exercise 6(c) on every abelian group of order at most $72$; Exercise 10 on five groups and $n \le 12$; Exercise 11 on one triple; Exercise 12 on eleven groups, together with the two counts of $13$ for $C_9 \times C_3 \times C_3$; Exercise 13 on five groups, together with the facts about $Q_8$ in part (b); and the formula of Exercise 15 on seven pairs $(a, b)$ with $p = 2, 3$, with the counts of cyclic subgroups and of complements behind it.
+**Attack, round 2 (5 December 2026).** A second attacker examined the units changed in round 1, which include every unit that had an error or a gap, together with the reasons in `assumes`. It re-derived each of them independently, found Proof B of uniqueness sound and not circular (it proves the displayed formula by its own induction and borrows nothing from Proof A), recomputed the concrete claims of those units by brute-force script, with every result agreeing with the text, and confirmed the answers to objections 1 to 17. It raised five objections (1 unclear, 4 nits); all were answered by changes to the text, and none is open.
+
+18. `grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers` (comparison of proofs, third route), unclear. The paragraph proved $r_{p,k}(X) = \log_p |X^{p^{k-1}} \cap X[p]|$ for every finite abelian $X$ and then said "the formula does not carry over to quotients", when what fails is the one-line inclusion argument; and its witness said only that $x$ has order $4$, which does not show that no element of order $2$ maps onto the coset. Answer: fixed. It now says "the one-line comparison does not carry over to quotients", and the witness reads: the coset $x\langle x^2 \rangle = \lbrace x, x^3 \rbrace$ has order $2$ while both its elements have order $4$.
+19. `grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers` (comparing the two proofs), nit. "The list of orders of $P^p$ is the list of $P$ with every entry lowered by one and the zeros dropped" spoke of orders where only exponents are lowered by one. Answer: fixed. It now says that the list of exponents of $P^p$ is $e_1 - 1, \dots, e_m - 1$ with the zeros dropped, that is, each order divided by $p$ and the resulting $1$s dropped.
+20. `grp.abelian.isomorphism-criterion.proof-cycle-of-implications` (closing remark), nit. "For a prime $p$ dividing it, $G^p$ is smaller than $G$" gave no reason, and the base case of the induction was not stated. Answer: fixed. The remark now says the induction is on $|G|$, settles $|G| = 1$ (both groups trivial, both lists empty), and gives the reason: some elementary divisor is a power of $p$, so $|G[p]| \ge p$ by fact (i) of Proof B on subgroups and quotients, and $|G^p| = |G| / |G[p]| < |G|$ by [[grp.abelian.power-and-torsion-subgroups]].
+21. Front matter, `assumes`, nit. The reason for [[grp.cosets.lagrange]] omitted Exercise 10(b), where $4$ not dividing $6$ shows that the elements of $S_3$ with $g^2 = e$ are not a subgroup; the reason for [[grp.homs.first-isomorphism]] omitted Proof B on subgroups and quotients at $k = 1$, where $|Q| / |Q^p| \le |G| / |G^p|$. Answer: fixed. Both reasons now name these uses.
+22. `x.grp.abelian.finite-structure.15` (part (c)), nit. "A primary cyclic decomposition of $G$ has at least two factors of $p$-power order" gave no reason. Answer: fixed. The solution now says that the factors of $p$-power order generate $G_p$, as in the proof of uniqueness in [[grp.abelian.finite-structure]] by [[grp.abelian.primary-decomposition-unique]], so that with none of them $G_p$ would be trivial and with one it would be cyclic.
+
+**Script.** `checks/finite_structure.py` models every group by brute force: products of cyclic groups as tuples of residues, the unit groups modulo $15$, $32$ and $36$ as residues, $S_3$ by permutations, $Q_8$ and $Q_8 \times C_2$ by quaternion units, the Heisenberg group of order $27$ by its matrix multiplication, and $C_4$ acted on by $C_4$ by its multiplication rule. Decompositions, subgroups, quotients and isomorphisms are found by search, not by the theorems of the lesson. It asserts every concrete claim of the units marked `script`: the table of the opening pair with its column $k = 4$, that each count has reached the order of the group within the table, the quotients and the lists read off them, and that $C_8 \times C_2 \times C_2$ and $C_{16} \times C_2 \times C_2$ agree up to $k = 3$ and differ at $k = 4$; the example after the definition, with its splittings and its counts $r_{2,k}$ computed in the group of order $6480$; the three groups of order $5400$, with each splitting of a cyclic factor checked by an isomorphism found by search, the counts $|G[3]|$ computed in the groups themselves, and the splitting of $C_{180}$; the example in $C_8 \times C_2 \times C_2$, including the exponents, the types, $G^2 = \langle x^2 \rangle$ and $G^2 \cap G[2] = \langle x^4 \rangle$, and that no subgroup of order $16$ and no quotient by a subgroup of order $2$ has type $(2, 2)$; the decompositions of $C_4 \times C_2$ (its cyclic subgroups of orders $4$ and $2$, the four pairs, and $G[2]$) and the counts $3, 4, 4, 16, 12, 6, 9, 28$; the orders and exponents of the witness of order $16$ and the partitions of $n \le 4$ by largest part; the element orders of the Heisenberg group, $C_3^3$, $C_4 \times C_4$, $Q_8 \times C_2$ and the semidirect product, that the non-abelian ones are not abelian, and $ij = k$, $ji = -k$; the witnesses of the three other finite false statements; and the answers to Exercises 1, 2, 4, 5, 6, 7, 9, 12 and 14 (for 7, that both pairs named are decompositions; for 12, the two counts of $13$ for $p = 3$ and none for the primes $2$ to $13$ other than $3$; for 14, that partitions of $n \le 6$ are determined by their sum, largest part and number of parts, and the two partitions of $7$).
+
+It also checks instances only, which do not earn the mark `script`: the formulas for $|G[n]|$ and $|G^n|$ on seven products and $n \le 24$; the identity $|P^p[p^{j-1}]| = |P[p^j]| / |P[p]|$ of Proof B of uniqueness on five $p$-groups; uniqueness of the orders, by listing every decomposition of eleven small groups; the formula $r_{p,k}(X) = \log_p |X^{p^{k-1}} \cap X[p]|$ of the third route on four groups of mixed order; the isomorphism criterion, by comparing all four conditions it can test, with isomorphisms found by search, on all pairs of products from two lists of orders $16$ and $24$; the theorem on subgroups and quotients, on every subgroup and quotient of six groups, including that every dominated type, the trivial type included, occurs for the five $p$-groups among them; Exercise 6(c) on every abelian group of order at most $72$; Exercise 10 on five groups and $n \le 12$, with $C_4[2] = C_4^2$ and its lack of a complement; Exercise 11 on one triple; the general claim of Exercise 12 on eleven groups; Exercise 13 on five groups, together with the facts about $Q_8$ in part (b); and Exercise 15: its formula on seven pairs $(a, b)$ with $p = 2, 3$, with the counts of cyclic subgroups and of complements behind it, that every complement is cyclic and the group is not cyclic on five pairs, and the formula $|GL_n(\mathbb{F}_p)| / (n! \, (p-1)^n)$ on five elementary abelian groups, with the ordered bases counted by search ($168$ for $\mathbb{F}_2^3$, $48$ for $\mathbb{F}_3^2$, $11232$ for $\mathbb{F}_3^3$).
 
 Not checked by the script: the false statement about infinite groups, Exercise 3 and Exercise 8, and every general proof.

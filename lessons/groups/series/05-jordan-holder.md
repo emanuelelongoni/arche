@@ -76,6 +76,8 @@ assumes:
     reason: The examples of S_5, A_5 and C_2 × A_5 use that A_5 is simple.
   - id: grp.permutations.normal-subgroups-of-sn
     reason: The example of S_5 uses that its normal subgroups are 1, A_5 and S_5.
+  - id: grp.linear.psl-simple
+    reason: The remark on SL_2(F_5) in Exercise 5 uses that PSL_2(F_5), of order 60, is simple.
 techniques: [tech.induct-along-a-series, tech.take-a-maximal-normal-subgroup, tech.slide-across-the-diamond, tech.induct-on-the-order, tech.restrict-and-project-a-series, tech.map-into-a-product-by-components, tech.assemble-from-normal-subgroup-and-quotient, tech.distinguish-by-an-invariant, tech.search-the-small-groups-first, tech.choose-an-extremal-object, tech.drop-a-hypothesis, tech.multiply-by-a-normal-subgroup]
 connections:
   - from: grp.series.jordan-holder
@@ -112,7 +114,7 @@ connections:
     reason: Apart from two small exceptions, the composition factors of GL_n(F_q) are PSL_n(F_q) and cyclic groups of prime order; Exercise 4 is the case n = 2, q = 3, one of the exceptions.
 checks:
   scripts: [checks/jordan_holder.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 13, open: 0, note: "round 1 read the whole lesson; round 2 pending"}
 ---
 
 # The Jordan–Hölder theorem
@@ -121,7 +123,7 @@ Throughout, series are written downwards, $G = G_0 \ge G_1 \ge \cdots \ge G_n = 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-c12-and-d4 check=script -->
+<!-- unit: kind=pair id=grp.series.pair-c12-and-d4 check=attacked,script -->
 **Two groups, all their composition series.**
 
 *Case 1: $C_{12}$.* By [[grp.series.composition-series-of-cyclic-groups]], $C_{12}$ has exactly three composition series, one for each ordering of the prime factors $2, 2, 3$ of $12$:
@@ -151,7 +153,7 @@ The list does not determine the group. The factors of $D_4$ are those of $C_8$, 
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.series.equivalence-ignores-trivial-factors check=none -->
+<!-- unit: kind=theorem id=grp.series.equivalence-ignores-trivial-factors check=attacked -->
 **Lemma (trivial factors, and deleting repetitions).** Let $S$ be a subnormal series $G = G_0 \ge G_1 \ge \cdots \ge G_a = 1$ and $T$ a subnormal series $G = H_0 \ge \cdots \ge H_b = 1$ of a group $G$. A factor $G_i / G_{i+1}$ is trivial exactly when $G_i = G_{i+1}$.
 
 1. Delete from $S$ every term that equals the term before it. The result, $S^\circ$, is a subnormal series of $G$ without repeated terms. Its factors are the non-trivial factors of $S$, in the same order, so its length is the number of non-trivial factors of $S$.
@@ -160,7 +162,7 @@ The list does not determine the group. The factors of $D_4$ are those of $C_8$, 
 
 So $S$ and $T$ are equivalent exactly when they have the same length and the same non-trivial factors, up to order and isomorphism and counted with multiplicity. Trivial factors enter only through the length.
 
-<!-- unit: kind=theorem id=grp.series.two-maximal-normal-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.series.two-maximal-normal-subgroups check=attacked -->
 **Lemma (two maximal normal subgroups: the diamond).** Let $M$ and $N$ be two different maximal normal subgroups of a group $G$, and put $D = M \cap N$. Then
 
 1. $G = MN$;
@@ -170,7 +172,7 @@ So $S$ and $T$ are equivalent exactly when they have the same length and the sam
 
 The name comes from the picture: $G$ at the top, $M$ and $N$ on either side, $D$ at the bottom, and opposite sides of the diamond give isomorphic quotients. Statement 2 uses only that $M$ is a maximal normal subgroup and $N$ a normal subgroup not contained in $M$, for $G/M \cong N/D$ (Exercise 2).
 
-<!-- unit: kind=theorem id=grp.series.jordan-holder check=none -->
+<!-- unit: kind=theorem id=grp.series.jordan-holder check=attacked -->
 **Theorem (Jordan–Hölder).** Let $G$ be a group that has a composition series, finite or not. Any two composition series
 
 $$G = G_0 > G_1 > \cdots > G_n = 1 \qquad \text{and} \qquad G = H_0 > H_1 > \cdots > H_m = 1$$
@@ -181,12 +183,12 @@ of $G$ are equivalent: $n = m$, and there is a bijection $\sigma$ of $\lbrace 0,
 
 The theorem says nothing about a group without a composition series ([[grp.series.eg-integers-no-composition-series]]), nor about series that are not composition series ([[grp.series.false-same-length-series-are-equivalent]], [[grp.series.false-unrefinable-series-are-equivalent]]).
 
-<!-- unit: kind=definition id=grp.series.composition-factors check=none -->
+<!-- unit: kind=definition id=grp.series.composition-factors check=attacked -->
 **Definition (composition factors and composition length).** Let $G$ have a composition series. For a simple group $S$, let $m_S(G)$ be the number of factors of a composition series of $G$ that are isomorphic to $S$; by [[grp.series.jordan-holder]] it is the same for every composition series. The *composition factors* of $G$ are the simple groups $S$ with $m_S(G) > 0$, up to isomorphism, each counted $m_S(G)$ times; they form a multiset. The *composition length* $l(G)$ is the number of composition factors counted with multiplicity, $\sum_S m_S(G)$, which is the length of every composition series of $G$.
 
 The trivial group has $l(1) = 0$ and no composition factors. A group is simple exactly when $l(G) = 1$. A group with no composition series has no composition factors and no composition length in this sense.
 
-<!-- unit: kind=theorem id=grp.series.length-additive check=none -->
+<!-- unit: kind=theorem id=grp.series.length-additive check=attacked -->
 **Theorem (composition factors of a normal subgroup and its quotient).** Let $G$ have a composition series and let $N \trianglelefteq G$. Then $N$ and $G/N$ have composition series, and for every simple group $S$
 
 $$m_S(G) = m_S(N) + m_S(G/N), \qquad \text{so} \qquad l(G) = l(N) + l(G/N).$$
@@ -195,15 +197,15 @@ If $H$ is a subnormal subgroup of $G$, then $H$ has a composition series and $m_
 
 The word "subnormal" cannot be dropped ([[grp.series.false-subgroup-factors-among-group-factors]]).
 
-<!-- unit: kind=theorem id=grp.series.composition-factors-of-products check=none -->
+<!-- unit: kind=theorem id=grp.series.composition-factors-of-products check=attacked -->
 **Theorem (direct products).** Let $G$ and $H$ be groups. Then $G \times H$ has a composition series if and only if both $G$ and $H$ have one, and then $m_S(G \times H) = m_S(G) + m_S(H)$ for every simple $S$, so $l(G \times H) = l(G) + l(H)$.
 
-<!-- unit: kind=theorem id=grp.series.arithmetic-from-jordan-holder check=none -->
+<!-- unit: kind=theorem id=grp.series.arithmetic-from-jordan-holder check=attacked -->
 **Theorem (unique factorisation, from Jordan–Hölder).** Every integer $n \ge 1$ is a product of primes $n = p_1 p_2 \cdots p_k$ (the empty product, $k = 0$, for $n = 1$), and if also $n = q_1 \cdots q_l$ with every $q_j$ prime, then $k = l$ and the $q_j$ are the $p_i$ in some order. This follows from [[grp.series.jordan-holder]] for the cyclic group $C_n$, with no other use of arithmetic than division with remainder.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.series.equivalence-ignores-trivial-factors.proof-isomorphisms-preserve-triviality of=grp.series.equivalence-ignores-trivial-factors check=none -->
+<!-- unit: kind=proof id=grp.series.equivalence-ignores-trivial-factors.proof-isomorphisms-preserve-triviality of=grp.series.equivalence-ignores-trivial-factors check=attacked -->
 **Proof of the lemma on trivial factors.**
 
 *Idea.* Equal terms of a descending chain sit next to each other, so deleting the repeats removes exactly the trivial factors; and an isomorphism never matches a trivial group with a non-trivial one.
@@ -219,7 +221,7 @@ A factor $G_i / G_{i+1}$ has one element exactly when $G_{i+1} = G_i$.
 *Uses.* [[grp.series.subnormal-subgroup]], [[grp.series.refinement]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.two-maximal-normal-subgroups.proof-product-is-normal-and-larger of=grp.series.two-maximal-normal-subgroups check=none -->
+<!-- unit: kind=proof id=grp.series.two-maximal-normal-subgroups.proof-product-is-normal-and-larger of=grp.series.two-maximal-normal-subgroups check=attacked -->
 **Proof A of the diamond lemma: the product is too large to be proper.**
 
 *Idea.* $MN$ is a normal subgroup that contains $M$ and is not $M$, so it is $G$; then the second isomorphism theorem reads off the opposite sides of the diamond.
@@ -239,7 +241,7 @@ Exchanging the roles of $M$ and $N$ gives $G/N \cong M/D$.
 *Uses.* [[grp.cosets.normal-intersection-and-product]], [[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]], and for 4 [[grp.homs.first-isomorphism]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients of=grp.series.two-maximal-normal-subgroups check=none -->
+<!-- unit: kind=proof id=grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients of=grp.series.two-maximal-normal-subgroups check=attacked -->
 **Proof B of the diamond lemma: map into the product of the two simple quotients.**
 
 *Idea.* $G/D$ embeds in $G/M \times G/N$, a product of two simple groups. The image is a subgroup that maps onto each factor; since $M \ne N$ it is not the graph of an isomorphism, and that forces it to be everything. The other statements are then read off the product.
@@ -253,9 +255,9 @@ Now read off the rest. The kernel of $G \to P$ is $M$, and its image in $G/D \co
 *Uses.* [[grp.homs.first-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.homs.correspondence]], [[grp.products.direct-product]].
 *Packaging.* Direct; the key step is a dichotomy forced by simplicity.
 
-**Comparing the two proofs of the diamond lemma.** Proof A finds $G = MN$ first, by maximality, and then uses the second isomorphism theorem for each side of the diamond. Proof B never mentions $MN$ until the end: it embeds $G/D$ in a product of two simple groups and shows the image is everything. Proof B is the one that generalises to more than two maximal normal subgroups: with $k$ of them, $G/(M_1 \cap \cdots \cap M_k)$ is a direct product of some of the $G/M_i$ (Exercise 16). Proof A is the one that generalises to modular lattices, where there is no product of quotients but there is a join $M \vee N$ and the second isomorphism theorem becomes the statement that the intervals $[M, M \vee N]$ and $[M \wedge N, N]$ are isomorphic.
+**Comparing the two proofs of the diamond lemma.** Proof A finds $G = MN$ first, by maximality, and then uses the second isomorphism theorem for each side of the diamond. Proof B never mentions $MN$ until the end: it embeds $G/D$ in a product of two simple groups and shows the image is everything. Neither proof alone handles more than two maximal normal subgroups. With $k$ of them, $G/(M_1 \cap \cdots \cap M_k)$ is a direct product of some of the $G/M_i$ (Exercise 16), and the proof of that combines the two: it takes Proof B's map into the product of the quotients, and shows the map onto a sub-product by Proof A's argument (a normal subgroup properly containing a maximal normal subgroup is $G$, and then coordinates are lifted as in step 4 of Proof A). Proof B's key step, that the image contains $1 \times Q$ because $Q$ is simple, does not extend directly to three or more factors. Proof A is the one that generalises to modular lattices, where there is no product of quotients but there is a join $M \vee N$ and the second isomorphism theorem becomes the statement that the intervals $[M, M \vee N]$ and $[M \wedge N, N]$ are isomorphic.
 
-<!-- unit: kind=proof id=grp.series.jordan-holder.proof-equivalent-refinements-of-unrefinable-series of=grp.series.jordan-holder check=none -->
+<!-- unit: kind=proof id=grp.series.jordan-holder.proof-equivalent-refinements-of-unrefinable-series of=grp.series.jordan-holder check=attacked -->
 **Proof A of the Jordan–Hölder theorem: refine both series and count the repetitions.**
 
 *Idea.* The refinement theorem gives two equivalent refinements. A composition series cannot be properly refined, so its refinement only repeats terms: it has the same non-trivial factors as the composition series, padded with trivial ones. Equivalent series have the same non-trivial factors.
@@ -271,7 +273,7 @@ Let $S$ be $G = G_0 > \cdots > G_n = 1$ and $T$ be $G = H_0 > \cdots > H_m = 1$,
 *Uses.* [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.refinement]], [[grp.series.equivalence-ignores-trivial-factors]].
 *Packaging.* Direct; no induction.
 
-<!-- unit: kind=proof id=grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups of=grp.series.jordan-holder check=none -->
+<!-- unit: kind=proof id=grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups of=grp.series.jordan-holder check=attacked -->
 **Proof B of the Jordan–Hölder theorem: induction on length through two maximal normal subgroups.**
 
 *Idea.* The second terms $M$ and $N$ of the two series are maximal normal subgroups. If they are equal, induct inside $M$. If not, pass both series through $D = M \cap N$: by the diamond lemma the two new series differ only by swapping their top two factors, and induction inside $M$ and inside $N$ joins each old series to its new one.
@@ -300,10 +302,10 @@ Each step is a normal subgroup with simple quotient, so both are composition ser
 
 Equivalence of series is transitive: compose the bijections. So $S$ is equivalent to $T$. This proves $P(n)$, and the theorem follows. $\blacksquare$
 
-*Uses.* [[grp.series.two-maximal-normal-subgroups]], [[grp.homs.maximal-normal-subgroup]], [[x.grp.series.composition-series.13]] (only that a normal subgroup of a group with a composition series has one), [[grp.series.composition-series]].
+*Uses.* [[grp.series.two-maximal-normal-subgroups]], [[grp.homs.maximal-normal-subgroup]], [[x.grp.series.composition-series.13]] (only that a normal subgroup of a group with a composition series has one), [[grp.series.composition-series]], [[grp.series.refinement]] (the definition of equivalence, used with its transitivity).
 *Packaging.* Strong induction on the length of one composition series, with the statement quantified over all groups. The point to watch is the third bullet: nothing is known in advance about the length of $T$, so the induction hypothesis is applied to $N$ through the series $N > D > \cdots$, whose length $n - 1$ was found in the first bullet.
 
-<!-- unit: kind=proof id=grp.series.jordan-holder.proof-induction-on-the-order of=grp.series.jordan-holder check=none -->
+<!-- unit: kind=proof id=grp.series.jordan-holder.proof-induction-on-the-order of=grp.series.jordan-holder check=attacked -->
 **Proof C of the Jordan–Hölder theorem, for finite groups: the same diamond, by induction on the order.**
 
 *Idea.* As in Proof B, but induct on $|G|$. Then $M$ and $N$ are smaller than $G$ whatever their series look like, and $D$ has a composition series because it is finite.
@@ -313,10 +315,10 @@ Let $G$ be finite, and suppose the theorem holds for all groups of order less th
 *Uses.* [[grp.series.two-maximal-normal-subgroups]], [[grp.series.composition-series-exists]], [[grp.homs.maximal-normal-subgroup]].
 *Packaging.* Strong induction on $|G|$. This is the idea of Proof B in another packaging, not a second idea: the induction on the order removes the bookkeeping of lengths, and the price is that it proves the theorem only for finite groups.
 
-<!-- unit: kind=proof id=grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term of=grp.series.jordan-holder check=none -->
-**Proof D of the Jordan–Hölder theorem: cut one series by the other's second term.**
+<!-- unit: kind=proof id=grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term of=grp.series.jordan-holder check=attacked -->
+**Proof D of the Jordan–Hölder theorem: cut one series by the first term of the other below $G$.**
 
-*Idea.* Intersect the terms of $S$ with the second term $N$ of $T$, and multiply them by $N$. Each factor of $S$ survives on exactly one side: inside $N$ or in $G/N$. Since $G/N$ is simple, exactly one factor of $S$ goes to the quotient side and it is isomorphic to $G/N$; the others make a composition series of $N$, and induction compares it with the rest of $T$.
+*Idea.* Intersect the terms of $S$ with the first term of $T$ below $G$, $N = H_1$, and multiply them by $N$. Each factor of $S$ survives on exactly one side: inside $N$ or in $G/N$. Since $G/N$ is simple, exactly one factor of $S$ goes to the quotient side and it is isomorphic to $G/N$; the others make a composition series of $N$, and induction compares it with the rest of $T$.
 
 We prove $P(n)$ of Proof B by strong induction on $n$; the base $n = 0$ is as there. Let $n \ge 1$, assume $P(k)$ for $k < n$, and let $S$ be $G = G_0 > \cdots > G_n = 1$ and $T$ be $G = H_0 > H_1 > \cdots > H_m = 1$, composition series of $G$; $m \ge 1$ as $G \ne 1$. Put $N = H_1$, a normal subgroup of $G$ with $G/N$ simple.
 
@@ -326,16 +328,16 @@ $G/N$ is simple, and a simple group $Q$ has exactly one composition series, $Q >
 
 By $P(n-1)$ applied to $N$ and $S_N$, the composition series $N = H_1 > \cdots > H_m = 1$ of $N$ is equivalent to $S_N$; so $m - 1 = n - 1$, and there is a bijection from the indices $i \ne i_0$ to $\lbrace 1, \dots, m-1 \rbrace$ matching $G_i / G_{i+1}$ with an isomorphic factor $H_j / H_{j+1}$. Extend it by $i_0 \mapsto 0$, which matches $G_{i_0} / G_{i_0+1} \cong G/N = H_0 / H_1$. This is a bijection of $\lbrace 0, \dots, n-1 \rbrace$ showing that $S$ and $T$ are equivalent. $\blacksquare$
 
-*Uses.* [[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind's law), [[grp.homs.maximal-normal-subgroup]].
+*Uses.* [[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind's law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.homs.maximal-normal-subgroup]].
 *Packaging.* Strong induction on the length of $S$, as in Proof B.
 
 **Comparing the four proofs.** There are three ideas here; Proof C is Proof B with induction on the order in place of induction on length.
 
-- *What each uses.* Proof A needs the refinement theorem, and so the butterfly lemma ([[grp.series.butterfly-grid]]); given that, it is a count of repetitions with no induction, and it is the proof that works word for word for groups with operators ([[grp.series.operator-jordan-holder]]). Proof B needs only the second isomorphism theorem and the fact that normal subgroups of groups with composition series have them, which comes from restricting a composition series (Exercise 8), not from the refinement theorem. Proof D needs the behaviour of one composition series under one normal subgroup, which is the Schreier grid for the special case where the second series is $G > N > 1$: it uses one row of the grid of Proof A, and repeats it by induction.
+- *What each uses.* Proof A needs the refinement theorem, and so the butterfly lemma ([[grp.series.butterfly-grid]]); given that, it is a count of repetitions with no induction, and it is a proof that works word for word for groups with operators ([[grp.series.operator-jordan-holder]]). Proof B needs only the second isomorphism theorem and the fact that normal subgroups of groups with composition series have them, which comes from restricting a composition series (Exercise 8), not from the refinement theorem. Proof D needs the behaviour of one composition series under one normal subgroup, which is the Schreier grid for the special case where the second series is $G > N > 1$: it uses one row of the grid of Proof A, and repeats it by induction.
 - *What each shows that the others hide.* Proof B builds the bijection $\sigma$ step by step. Unwinding its induction, $S$ and $T$ are joined by a chain of composition series of $G$ in which each series differs from the next in exactly one term: in Proof B, $S'$ and $T'$ differ only in their second term, and by induction the passages from $S$ to $S'$ (inside $M$) and from $T'$ to $T$ (inside $N$) are chains of the same kind, with $G$ put on top. Where a term changes, two adjacent factors are exchanged. Proof A shows something different and stronger: two arbitrary subnormal series of a group with a composition series have the composition factors as the non-trivial factors of suitable refinements, so composition factors control every series ([[grp.series.refine-to-composition-series]]). Proof D shows which factor of $S$ "is" the top factor of $T$: the one at the unique index where $G_i N \ne G_{i+1} N$.
 - *Which generalises.* All three go through for groups with operators. Proof B is the one that reappears elsewhere: the same diamond, with two minimal normal subgroups in place of two maximal ones, proves the uniqueness of chief factors ([[grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups]]), and the same pattern (two different first steps, rejoined below) proves that reduced words are unique ([[grp.free.reduced-words]]). Proofs A and B both carry over to modular lattices of finite length, where the second isomorphism theorem becomes the isomorphism of the intervals $[M, M \vee N]$ and $[M \wedge N, N]$.
 
-<!-- unit: kind=proof id=grp.series.length-additive.proof-composition-series-through-n of=grp.series.length-additive check=none -->
+<!-- unit: kind=proof id=grp.series.length-additive.proof-composition-series-through-n of=grp.series.length-additive check=attacked -->
 **Proof A of additivity: a composition series through $N$.**
 
 *Idea.* Refine $G > N > 1$ to a composition series; the part above $N$ is a composition series of $G/N$ and the part below is one of $N$.
@@ -351,19 +353,19 @@ For a subnormal subgroup $H$, take a chain $H = K_d \trianglelefteq K_{d-1} \tri
 *Uses.* [[grp.series.refine-to-composition-series]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].
 *Packaging.* Direct, then induction on the length of a chain for the subnormal case.
 
-<!-- unit: kind=proof id=grp.series.length-additive.proof-cut-a-composition-series-by-n of=grp.series.length-additive check=none -->
+<!-- unit: kind=proof id=grp.series.length-additive.proof-cut-a-composition-series-by-n of=grp.series.length-additive check=attacked -->
 **Proof B of additivity: cut a given composition series by $N$.**
 
 *Idea.* No refinement theorem is needed: intersecting a composition series of $G$ with $N$, and multiplying it by $N$, sends each factor to exactly one side.
 
 Let $G = G_0 > \cdots > G_n = 1$ be a composition series. By [[x.grp.series.composition-series.13]], deleting repeated terms from $(N \cap G_i)_i$ and from $(G_i N / N)_i$ gives composition series of $N$ and of $G/N$, and each index $i$ contributes its factor $G_i / G_{i+1}$, up to isomorphism, to exactly one of the two. So for each simple $S$, the factors of the series of $G$ isomorphic to $S$ are split between the two new series, and $m_S(G) = m_S(N) + m_S(G/N)$, where by [[grp.series.jordan-holder]] each number does not depend on the series used. The subnormal case follows as in Proof A. $\blacksquare$
 
-*Uses.* [[x.grp.series.composition-series.13]], [[grp.series.jordan-holder]].
+*Uses.* [[x.grp.series.composition-series.13]], [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.jordan-holder]].
 *Packaging.* Direct.
 
 The two proofs differ in where the series through $N$ comes from: Proof A asks the refinement theorem for a composition series with $N$ as a term, Proof B takes any composition series and makes its own series of $N$ and of $G/N$. Proof B is the more economical, and its first half is all that Proof D of the theorem uses.
 
-<!-- unit: kind=proof id=grp.series.composition-factors-of-products.proof-product-of-two-series of=grp.series.composition-factors-of-products check=none -->
+<!-- unit: kind=proof id=grp.series.composition-factors-of-products.proof-product-of-two-series of=grp.series.composition-factors-of-products check=attacked -->
 **Proof A of the theorem on direct products: put one series on top of the other.**
 
 *Idea.* A composition series of $G$ times $H$, followed by $1$ times a composition series of $H$, is a composition series of $G \times H$.
@@ -379,7 +381,7 @@ Conversely, if $G \times H$ has a composition series, then its normal subgroup $
 *Uses.* [[grp.products.direct-product]], [[grp.homs.first-isomorphism]], and for the converse [[grp.series.length-additive]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.composition-factors-of-products.proof-series-through-a-direct-factor of=grp.series.composition-factors-of-products check=none -->
+<!-- unit: kind=proof id=grp.series.composition-factors-of-products.proof-series-through-a-direct-factor of=grp.series.composition-factors-of-products check=attacked -->
 **Proof B of the theorem on direct products: additivity at the normal subgroup $G \times 1$.**
 
 *Idea.* $G \times 1$ is normal in $G \times H$ with quotient $H$; apply additivity.
@@ -389,14 +391,14 @@ If $G \times H$ has a composition series, apply [[grp.series.length-additive]] t
 *Uses.* [[grp.series.length-additive]], [[grp.series.splicing-series]].
 *Packaging.* Direct. Proof A writes down the spliced series that Proof B only asserts to exist; the two are one idea.
 
-<!-- unit: kind=proof id=grp.series.arithmetic-from-jordan-holder.proof-composition-series-of-a-cyclic-group of=grp.series.arithmetic-from-jordan-holder check=none -->
+<!-- unit: kind=proof id=grp.series.arithmetic-from-jordan-holder.proof-composition-series-of-a-cyclic-group of=grp.series.arithmetic-from-jordan-holder check=attacked -->
 **Proof of unique factorisation from the Jordan–Hölder theorem.**
 
 *Idea.* A factorisation of $n$ into primes is the list of factors of a composition series of $C_n$, and the theorem says that list is unique.
 
 *Existence.* $C_n$ is finite, so it has a composition series ([[grp.series.composition-series-exists]]). Each factor is simple and abelian, so has prime order ([[grp.homs.simple-abelian]]), and the product of the orders of the factors is $n$ ([[grp.series.order-from-factors]]). So $n$ is a product of primes.
 
-*Uniqueness.* Let $n = p_1 \cdots p_k = q_1 \cdots q_l$ with all $p_i$ and $q_j$ prime. For each divisor $d$ of $n$, $C_n$ has exactly one subgroup $U_d$ of order $d$, namely the set of solutions of $x^d = e$ ([[grp.foundations.subgroups-of-cyclic]]); so $U_e \le U_d$ whenever $e$ divides $d$, since $x^e = e$ implies $x^d = e$. Put $d_i = n / (q_1 \cdots q_i)$ for $0 \le i \le l$. Then $d_0 = n$, $d_l = 1$, and $d_{i+1}$ divides $d_i$, so
+*Uniqueness.* Let $n = p_1 \cdots p_k = q_1 \cdots q_l$ with all $p_i$ and $q_j$ prime. For each divisor $d$ of $n$, $C_n$ has exactly one subgroup $U_d$ of order $d$, namely the set of solutions of $x^d = e$ ([[grp.foundations.subgroups-of-cyclic]]); so $U_c \le U_d$ whenever $c$ divides $d$, since $x^c = e$ implies $x^d = e$. Put $d_i = n / (q_1 \cdots q_i)$ for $0 \le i \le l$. Then $d_0 = n$, $d_l = 1$, and $d_{i+1}$ divides $d_i$, so
 
 $$C_n = U_{d_0} \ge U_{d_1} \ge \cdots \ge U_{d_l} = 1$$
 
@@ -409,7 +411,7 @@ is a chain of subgroups, each normal in the one before because $C_n$ is abelian.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-composition-factors-of-standard-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-composition-factors-of-standard-groups check=attacked,script -->
 **Example (composition factors of some standard groups).** Each line gives the composition factors with multiplicity and the composition length.
 
 - $C_n$: one $C_p$ for each prime factor $p$ of $n$, counted with multiplicity ([[grp.series.composition-series-of-cyclic-groups]]); $l(C_n)$ is the number of prime factors of $n$ with multiplicity.
@@ -419,26 +421,26 @@ is a chain of subgroups, each normal in the one before because $C_n$ is abelian.
 - $S_5$: $C_2, A_5$, from its only composition series $S_5 > A_5 > 1$ ([[grp.series.eg-s5]]).
 - $C_2 \times A_5$: by [[grp.series.composition-factors-of-products]], $C_2$ and $A_5$, the same as $S_5$. Its normal subgroups are $1$, $C_2 \times 1$, $1 \times A_5$ and the whole group, so it has exactly two composition series, $C_2 \times A_5 > 1 \times A_5 > 1$ and $C_2 \times A_5 > C_2 \times 1 > 1$, with the two factors in the two orders. $S_5$ has the same factors and one composition series. The two groups are not isomorphic: $C_2 \times A_5$ has a centre of order $2$ and $S_5$ has a trivial centre.
 
-<!-- unit: kind=example id=grp.series.eg-diamonds-in-d4-and-c6 check=script -->
+<!-- unit: kind=example id=grp.series.eg-diamonds-in-d4-and-c6 check=attacked,script -->
 **Example (two diamonds).**
 
 - In $D_4$ take $M = \langle r \rangle$ and $N = \langle r^2, s \rangle$, two subgroups of index $2$, so two maximal normal subgroups. $MN$ contains $r$ and $s$, so it is $D_4$. $D = M \cap N = \langle r^2 \rangle$. The diamond lemma says $D_4/M \cong N/D$ and $D_4/N \cong M/D$; here all four groups have order $2$. The two series $D_4 > M > D > 1$ and $D_4 > N > D > 1$ of Proof B have the factors $C_2, C_2, C_2$ in both, and the swap is invisible.
 - In $C_6$ take $M = U_3$ and $N = U_2$. Then $D = 1$ and $MN = C_6$. Now the diamond lemma says $C_6 / U_3 \cong U_2 \cong C_2$ and $C_6/U_2 \cong U_3 \cong C_3$, and the series $C_6 > U_3 > 1$ and $C_6 > U_2 > 1$ have factors $C_2, C_3$ and $C_3, C_2$: the swap of the top two factors is the whole of Proof B. Statement 4 of the lemma is $C_6 \cong C_2 \times C_3$.
 
-<!-- unit: kind=example id=grp.series.eg-c60-and-a5 check=script -->
+<!-- unit: kind=example id=grp.series.eg-c60-and-a5 check=attacked,script -->
 **Example ($60$ two ways).** $60 = 2 \cdot 2 \cdot 3 \cdot 5$, and $C_{60}$ has $4!/2! = 12$ composition series, one for each ordering of these four primes; all have the factors $C_2, C_2, C_3, C_5$, and [[grp.series.arithmetic-from-jordan-holder]] reads this as the uniqueness of the factorisation of $60$. $A_5$ has the same order and one composition series, $A_5 > 1$, with the single factor $A_5$. So the composition factors of a finite group determine its order (by [[grp.series.order-from-factors]]), but the order does not determine the factors, nor even their number.
 
-<!-- unit: kind=example id=grp.series.eg-groups-of-order-8 check=script -->
+<!-- unit: kind=example id=grp.series.eg-groups-of-order-8 check=attacked,script -->
 **Example (the groups of order $8$).** There are five groups of order $8$ up to isomorphism, $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$ ([[grp.classification.order-8]]). Each has order $2^3$, and every composition series of a group of order $p^n$ has $n$ factors, all $C_p$ ([[x.grp.series.composition-series.12]]). So all five have the composition factors $C_2, C_2, C_2$. They are told apart by other invariants: $C_8$ has an element of order $8$; $C_4 \times C_2$ and $C_2^3$ are abelian and differ in their largest element order; $D_4$ has five elements of order $2$ and $Q_8$ has one.
 
-<!-- unit: kind=example id=grp.series.eg-integers-no-composition-series check=none -->
+<!-- unit: kind=example id=grp.series.eg-integers-no-composition-series check=attacked -->
 **Non-example (the integers).** $\mathbb{Z}$ has no composition series ([[grp.series.false-every-group-has-a-composition-series]]), so the theorem says nothing about it, and nothing like it holds. The series $\mathbb{Z} > 2\mathbb{Z} > 0$ and $\mathbb{Z} > 3\mathbb{Z} > 0$ have the equivalent refinements
 
 $$\mathbb{Z} > 2\mathbb{Z} > 6\mathbb{Z} > 0 \qquad \text{and} \qquad \mathbb{Z} > 3\mathbb{Z} > 6\mathbb{Z} > 0,$$
 
 with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathbb{Z} \cong \mathbb{Z}$. The infinite factor can always be refined again, and never to simple factors. For any primes $p_1, \dots, p_k$ the series $\mathbb{Z} > p_1 \mathbb{Z} > p_1 p_2 \mathbb{Z} > \cdots > p_1 \cdots p_k \mathbb{Z} > 0$ has the finite factors $C_{p_1}, \dots, C_{p_k}$ and one factor isomorphic to $\mathbb{Z}$. So the finite simple factors of a series of $\mathbb{Z}$ can be any list of cyclic groups of prime order: there is no multiset of "composition factors" to be invariant.
 
-<!-- unit: kind=false-statement id=grp.series.false-same-composition-factors-implies-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-same-composition-factors-implies-isomorphic check=attacked,script -->
 **False: "two finite groups with the same composition factors are isomorphic."**
 
 *Why it is tempting.* The factorisation of an integer determines it, and [[grp.series.arithmetic-from-jordan-holder]] makes composition factors look like a factorisation of the group.
@@ -447,8 +449,8 @@ with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathb
 
 *Where the argument fails.* An integer is the product of its prime factors, so it is determined by them. A group is not determined by its composition factors: it is built from them by repeated extensions, and the same factors can be put together in different ways. That is the extension problem.
 
-<!-- unit: kind=false-statement id=grp.series.false-every-order-of-factors-occurs check=script -->
-**False: "the composition factors of a group appear in every order, each in some composition series."**
+<!-- unit: kind=false-statement id=grp.series.false-every-order-of-factors-occurs check=attacked,script -->
+**False: "every ordering of the composition factors of a group is the sequence of factors of some composition series."**
 
 *Why it is tempting.* For cyclic groups every ordering of the prime factors gives a composition series ([[grp.series.composition-series-of-cyclic-groups]]), and the theorem treats the factors as an unordered list.
 
@@ -456,7 +458,7 @@ with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathb
 
 *Where the argument fails.* The top factor of a composition series is $G/M$ for a maximal normal subgroup $M$, and which simple groups occur as quotients of $G$ depends on the normal subgroups of $G$, not on its composition factors. Only the bottom factor in $S_3$ can be $C_3$, because $A_3$ is the only normal subgroup with a simple quotient.
 
-<!-- unit: kind=false-statement id=grp.series.false-subgroup-factors-among-group-factors check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-subgroup-factors-among-group-factors check=attacked,script -->
 **False: "the composition factors of a subgroup are among those of the group."**
 
 *Why it is tempting.* It is true for subnormal subgroups ([[grp.series.length-additive]]), and true for every subgroup of every group of order less than $60$.
@@ -465,7 +467,7 @@ with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathb
 
 *Where the argument fails.* The proof of [[grp.series.length-additive]] goes down a chain of normal subgroups and uses at each step that a normal subgroup takes a share of the factors. A subgroup that is not subnormal is reached by no such chain. Restricting a composition series of $G$ to $H$ gives factors that are subgroups of the factors of $G$ ([[grp.series.series-on-subgroups-and-quotients]]), and a subgroup of a simple group need not be simple: here $A_5 > 1$ restricts to $H > 1$, and $H$ is a subgroup of $A_5$ that is not a factor of anything in $A_5$'s list.
 
-<!-- unit: kind=false-statement id=grp.series.false-composition-length-monotone check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-composition-length-monotone check=attacked,script -->
 **False: "if $H \le G$ are finite groups then $l(H) \le l(G)$."**
 
 *Why it is tempting.* It holds for subnormal subgroups, by [[grp.series.length-additive]], and for groups of order less than $60$, where $l$ is the number of prime factors of the order with multiplicity.
@@ -474,7 +476,7 @@ with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathb
 
 *Where the argument fails.* As for the previous statement: a non-subnormal subgroup can have a longer composition series than the group, because one non-abelian simple factor of $G$ can contain a subgroup with many factors.
 
-<!-- unit: kind=false-statement id=grp.series.false-all-factors-c2-implies-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-all-factors-c2-implies-abelian check=attacked,script -->
 **False: "a group all of whose composition factors are $C_2$ is abelian."**
 
 *Why it is tempting.* Every factor is abelian, and so are the smallest examples: $C_2$, $C_4$, $V_4$.
@@ -483,7 +485,7 @@ with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathb
 
 *Where the argument fails.* Abelian factors make a group solvable, not abelian. Commutativity of each factor says that commutators of elements of $G_i$ lie in $G_{i+1}$; it says nothing about whether they are trivial.
 
-<!-- unit: kind=false-statement id=grp.series.false-same-length-series-are-equivalent check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-same-length-series-are-equivalent check=attacked,script -->
 **False: "two subnormal series of a group without repeated terms and of the same length are equivalent"** (the hypothesis "composition series" of [[grp.series.jordan-holder]], weakened to "no repeated terms and equal length").
 
 *Why it is tempting.* The theorem's conclusion is about length and factors, and the hypothesis that the factors are simple looks as if it were needed only to make the lengths agree.
@@ -492,7 +494,7 @@ with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathb
 
 *Where the argument fails.* In Proof A, a composition series gains only repetitions when refined. A series with a non-simple factor gains new non-trivial factors: $D_4 > \langle r \rangle > 1$ refines to $D_4 > \langle r \rangle > \langle r^2 \rangle > 1$, and $D_4 > \langle r^2 \rangle > 1$ to $D_4 > \langle r^2, s \rangle > \langle r^2 \rangle > 1$. The refinements are equivalent; the series are not.
 
-<!-- unit: kind=false-statement id=grp.series.false-unrefinable-series-are-equivalent check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-unrefinable-series-are-equivalent check=attacked,script -->
 **False: "two subnormal series that cannot be properly refined are equivalent"** (the hypothesis "without repeated terms", dropped).
 
 *Why it is tempting.* A composition series is the same thing as a series without repeated terms that cannot be properly refined ([[grp.series.composition-iff-unrefinable]]), and "cannot be refined" sounds like the whole condition.
@@ -503,7 +505,7 @@ with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathb
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Give the composition factors, with multiplicity, and the composition length of each group: (a) $Q_8$; (b) $A_4 \times C_2$; (c) $S_3 \times S_3$; (d) $D_{15}$, of order $30$.
 
 <details>
@@ -525,7 +527,7 @@ with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $M$ be a maximal normal subgroup of a group $G$, and let $N$ be a normal subgroup of $G$ not contained in $M$. Put $D = M \cap N$. True or false?
 
 (a) $D$ is a maximal normal subgroup of $N$, and $N/D \cong G/M$.
@@ -546,7 +548,7 @@ with factors $C_2, C_3, 6\mathbb{Z}$ and $C_3, C_2, 6\mathbb{Z}$, where $6\mathb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** For each pair of composition series, list the factors of each and give every bijection $\sigma$ that shows them equivalent (write $\sigma$ as the list $\sigma(0), \sigma(1), \sigma(2)$).
 
 (a) In $C_{30}$: $S : C_{30} > U_{15} > U_5 > 1$ and $T : C_{30} > U_{10} > U_2 > 1$.
@@ -569,7 +571,7 @@ Proof B finds one of them by its diamond: $M = \langle r^2, s \rangle$ and $N = 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** $GL_2(\mathbb{F}_3)$ is the group of invertible $2 \times 2$ matrices over the field with three elements. Find its order, its composition factors and its composition length. Then write down a composition series.
 
 <details>
@@ -581,7 +583,7 @@ Proof B finds one of them by its diamond: $M = \langle r^2, s \rangle$ and $N = 
 
 *Factors, without finding a series.* Let $G_0 > \cdots > G_n = 1$ be a composition series (one exists as the group is finite). The orders of the factors multiply to $48$ ([[grp.series.order-from-factors]]), so each factor is a simple group of order at most $48$, less than $60$. A simple group of order less than $60$ is abelian ([[grp.sylow.no-simple-below-60]]), so it has prime order ([[grp.homs.simple-abelian]]). The primes multiply to $48 = 2^4 \cdot 3$, so by unique factorisation there are four factors $C_2$ and one $C_3$.
 
-*A series.* Let $SL$ be the matrices of determinant $1$, the kernel of $\det : GL_2(\mathbb{F}_3) \to \mathbb{F}_3^\times \cong C_2$, which is onto; so $SL$ is normal of index $2$ and order $24$. The elements of $SL$ of order $1$, $2$ or $4$ are eight in number and form a subgroup $Q \cong Q_8$; it is normal in $SL$, since conjugation preserves orders. Let $J$ be the matrix with rows $(0, -1)$ and $(1, 0)$, of order $4$, and $Z = \lbrace I, -I \rbrace$. Then
+*A series.* Let $SL$ be the matrices of determinant $1$, the kernel of $\det : GL_2(\mathbb{F}_3) \to \mathbb{F}_3^\times \cong C_2$, which is onto; so $SL$ is normal of index $2$ and order $24$. Let $Q$ be the set of elements of $SL$ of order $1$, $2$ or $4$. To find it, let $g \in SL$ have trace $t$. By the Cayley–Hamilton theorem $g^2 = t g - I$. So $g^2 = -I$ exactly when $t g = 0$, that is $t = 0$; and $g^2 = I$ exactly when $t g = 2I = -I$, which forces $t \ne 0$ and $g$ scalar, so $g = \pm I$. An element of order $4$ has a square of order $2$, so equal to $-I$. Hence $Q$ consists of $I$, $-I$ and the matrices of trace $0$ and determinant $1$. These have rows $(a, b)$ and $(c, -a)$ with $bc = -1 - a^2$, which has two solutions $(b, c)$ for each of the three values of $a$: six matrices, and $|Q| = 8$. Let $J$ be the matrix with rows $(0, -1)$ and $(1, 0)$ and $K$ the matrix with rows $(1, 1)$ and $(1, -1)$, both in $SL$ with trace $0$. Multiplying out, $J^2 = K^2 = -I$ and $KJ = -JK$, and $JK$, with rows $(-1, 1)$ and $(1, 1)$, has trace $0$ too. So the six matrices of trace $0$ are $\pm J$, $\pm K$, $\pm JK$, and $Q = \lbrace \pm I, \pm J, \pm K, \pm JK \rbrace$. The three relations turn every product of two elements of $Q$ into an element of $Q$, so $Q$ is a subgroup, and $J \mapsto i$, $K \mapsto j$ is an isomorphism $Q \cong Q_8$. $Q$ is normal in $SL$, because conjugation preserves orders and $Q$ is the set of all elements of $SL$ of order $1$, $2$ or $4$. Let $Z = \lbrace I, -I \rbrace$. Then
 
 $$GL_2(\mathbb{F}_3) > SL > Q > \langle J \rangle > Z > 1$$
 
@@ -593,7 +595,7 @@ has orders $48, 24, 8, 4, 2, 1$, each term normal in the one before (index $2$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.05 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.05 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 5.** (a) List, up to isomorphism, all groups whose composition factors are $C_2, C_3$. (b) The same for $C_2, C_2$. (c) Give two non-isomorphic groups whose composition factors are $C_2, A_5$, and prove they are not isomorphic.
 
 <details>
@@ -605,7 +607,7 @@ has orders $48, 24, 8, 4, 2, 1$, each term normal in the one before (index $2$, 
 
 (b) In the same way: order $4$, so $C_4$ or $V_4$, and both have $C_2, C_2$.
 
-(c) $S_5 > A_5 > 1$ and $C_2 \times A_5 > 1 \times A_5 > 1$ are composition series with factors $C_2, A_5$ ([[grp.series.eg-composition-factors-of-standard-groups]]). $C_2 \times A_5$ has the central element $(t, e)$, $t$ the generator of $C_2$; $S_5$ has trivial centre, since for each $\sigma \ne e$ some transposition does not commute with it. A third example is $SL_2(\mathbb{F}_5)$, with centre $\lbrace \pm I \rbrace$ and quotient a simple group of order $60$, which is isomorphic to $A_5$ (every simple group of order $60$ is; that is not proved here); it differs from $C_2 \times A_5$ in having only one element of order $2$.
+(c) $S_5 > A_5 > 1$ and $C_2 \times A_5 > 1 \times A_5 > 1$ are composition series with factors $C_2, A_5$ ([[grp.series.eg-composition-factors-of-standard-groups]]). $C_2 \times A_5$ has the central element $(t, e)$, $t$ the generator of $C_2$; $S_5$ has trivial centre, since for each $\sigma \ne e$ some transposition does not commute with it. A third example is $SL_2(\mathbb{F}_5)$, with centre $\lbrace \pm I \rbrace$ and quotient $PSL_2(\mathbb{F}_5)$, a simple group of order $60$ ([[grp.linear.psl-simple]]), which is isomorphic to $A_5$ (every simple group of order $60$ is; that is not proved here); it differs from $C_2 \times A_5$ in having only one element of order $2$.
 
 **Techniques.** [[tech.distinguish-by-an-invariant]]: the order of an element in (b), the centre in (c).
 
@@ -613,7 +615,7 @@ has orders $48, 24, 8, 4, 2, 1$, each term normal in the one before (index $2$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.06 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.06 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 6.** The following argument claims that any two composition series $G = G_0 > \cdots > G_n = 1$ and $G = H_0 > \cdots > H_m = 1$ of a group $G$ have $m = n$ and $G_i / G_{i+1} \cong H_i / H_{i+1}$ for every $i$: the factors agree position by position. Exactly one step is wrong. Which, and why?
 
 1. Induct on $n$, assuming the claim for every group with a composition series of length less than $n$. If $n = 0$, then $G = 1$ and $m = 0$; if $n = 1$, $G$ is simple and both series are $G > 1$.
@@ -634,13 +636,13 @@ has orders $48, 24, 8, 4, 2, 1$, each term normal in the one before (index $2$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** Put eight of the following lines in order to prove the Jordan–Hölder theorem for every group with a composition series. Two lines do not belong.
 
 (a) Equivalence of series is transitive, so $S$ is equivalent to $T$.
 (b) Otherwise put $M = G_1$, $N = H_1$ and $D = M \cap N$. Then $G/M \cong N/D$, $G/N \cong M/D$, and $D$ is a maximal normal subgroup of $M$ and of $N$.
 (c) Since $G$ is finite, the induction hypothesis applies to every proper subgroup of $G$.
-(d) Let $S : G = G_0 > \cdots > G_n = 1$ and $T : G = H_0 > \cdots > H_m = 1$ be composition series with $n \ge 1$, and suppose that for every $k < n$, in every group with a composition series of length $k$, all composition series are equivalent to it.
+(d) Let $S : G = G_0 > \cdots > G_n = 1$ and $T : G = H_0 > \cdots > H_m = 1$ be composition series, and suppose that for every $k < n$, in every group with a composition series of length $k$, all composition series are equivalent to it. If $n = 0$, then $G = 1$, whose only composition series is $1$, so $T = S$; so let $n \ge 1$.
 (e) So $S$ is equivalent to $S' : G > M > D > D_1 > \cdots > 1$. Also $N$ has the composition series $N > D > D_1 > \cdots > 1$, of length $n - 1$, so by the hypothesis the series $N = H_1 > \cdots > H_m$ is equivalent to it, and $T$ is equivalent to $T' : G > N > D > D_1 > \cdots > 1$.
 (f) $D$ is normal in $M$, and $M$ has a composition series, so $D$ has a composition series $D > D_1 > \cdots > D_k = 1$.
 (g) $D$ is a maximal normal subgroup of $G$, so $G/D$ is simple.
@@ -653,7 +655,7 @@ has orders $48, 24, 8, 4, 2, 1$, each term normal in the one before (index $2$, 
 
 **Answer.** (d), (h), (b), (f), (j), (e), (i), (a). Lines (c) and (g) do not belong.
 
-(d) sets up the induction. (h) is the first case; (b) opens the other, with "otherwise". (f) needs $D$, defined in (b). (j) needs the series of $D$ from (f). (e) uses the length $k + 1 = n - 1$ found in (j) to apply the hypothesis to $N$. (i) compares $S'$ and $T'$, named in (e), and (a) concludes. Line (c) belongs to the induction on the order, for finite groups (Proof C); this proof is for every group with a composition series and inducts on length. Line (g) is false: $G/D \cong G/M \times G/N$ has order the product of two orders greater than $1$, and it has the proper non-trivial normal subgroup $M/D$, so it is not simple.
+(d) sets up the induction and settles the base case $n = 0$. (h) is the first case; (b) opens the other, with "otherwise". (f) needs $D$, defined in (b). (j) needs the series of $D$ from (f). (e) uses the length $k + 1 = n - 1$ found in (j) to apply the hypothesis to $N$. (i) compares $S'$ and $T'$, named in (e), and (a) concludes. Line (c) belongs to the induction on the order, for finite groups (Proof C); this proof is for every group with a composition series and inducts on length. Line (g) is false: $G/D$ has the normal subgroup $M/D$, which is proper because $M \ne G$ and non-trivial because $D \ne M$ (as $M/D \cong G/N$ is simple), so $G/D$ is not simple.
 
 **Techniques.** [[tech.induct-along-a-series]]: induction on the length of a composition series, handling the top factor at each step. [[tech.take-a-maximal-normal-subgroup]]: the second terms of the two series are maximal normal subgroups.
 
@@ -661,7 +663,7 @@ has orders $48, 24, 8, 4, 2, 1$, each term normal in the one before (index $2$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.08 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.08 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 8.** In the following argument one step is missing, marked $[\ \ ?\ \ ]$. Supply it, using only the series that a subnormal series induces on a subgroup.
 
 *Claim.* Let $M$ have a composition series $M = G_1 > G_2 > \cdots > G_n = 1$ and let $D \trianglelefteq M$. Then $D$ has a composition series of length at most $n - 1$.
@@ -681,7 +683,7 @@ The first part of the argument is [[grp.series.series-on-subgroups-and-quotients
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Prove, without using any form of the refinement theorem: if a group $G$ has a composition series $G > M > 1$ of length $2$, then every composition series of $G$ has length $2$, and its factors are $G/M$ and $M$ in some order.
 
 <details>
@@ -693,13 +695,13 @@ Let $G = H_0 > H_1 > \cdots > H_m = 1$ be a composition series, and $N = H_1$. A
 
 *If $N \ne M$:* by the diamond lemma [[grp.series.two-maximal-normal-subgroups]], $D = M \cap N$ is a maximal normal subgroup of $M$. $M$ is simple, so its only maximal normal subgroup is $1$, and $D = 1$. Then the lemma gives $N = N/D \cong G/M$ and $M = M/D \cong G/N$. So $N$ is simple, its only composition series is $N > 1$, and the series is $G > N > 1$, with factors $G/N \cong M$ and $N \cong G/M$: those of $G > M > 1$ in the other order.
 
-**Techniques.** [[tech.slide-across-the-diamond]]: the two sides of the diamond with $D = 1$.
+**Techniques.** [[tech.take-a-maximal-normal-subgroup]]: the second terms $M$ and $N$ of the two series are maximal normal subgroups. [[tech.slide-across-the-diamond]]: the two sides of the diamond with $D = 1$.
 
 **Where else.** [[grp.series.eg-diamonds-in-d4-and-c6]] for $C_6$; this is the induction step of Proof B when $n = 2$; [[grp.series.eg-composition-factors-of-standard-groups]] for $C_2 \times A_5$, where both orders occur.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** Let $G$ be a finite group and let $\Omega(n)$ denote the number of prime factors of $n$, counted with multiplicity. Prove that $l(G) \le \Omega(|G|)$, with equality exactly when every composition factor of $G$ has prime order. Compute both sides for $A_5$ and for $S_5$.
 
 <details>
@@ -715,7 +717,7 @@ $A_5$: $l = 1$, $\Omega(60) = 4$. $S_5$: $l = 2$, $\Omega(120) = 5$. A non-abeli
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.11 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.11 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 11.** True or false? Only the four verdicts are marked; the solution gives a proof or a witness for each.
 
 (a) Two finite groups with the same composition factors have the same order.
@@ -742,7 +744,7 @@ $A_5$: $l = 1$, $\Omega(60) = 4$. $S_5$: $l = 2$, $\Omega(120) = 5$. A non-abeli
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $S$ be a subnormal series of a group $G$ that has no proper subnormal refinement; $S$ may have repeated terms. Prove:
 
 (a) deleting the repeated terms of $S$ gives a composition series of $G$;
@@ -764,7 +766,7 @@ $A_5$: $l = 1$, $\Omega(60) = 4$. $S_5$: $l = 2$, $\Omega(120) = 5$. A non-abeli
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** (a) Let $G$ have a composition series and let $H$ be a group with $G \cong G \times H$. Prove that $H$ is trivial.
 (b) Show that the hypothesis on $G$ cannot be dropped: find a group $V$ with $V \cong V \times C_2$.
 
@@ -777,11 +779,11 @@ $A_5$: $l = 1$, $\Omega(60) = 4$. $S_5$: $l = 2$, $\Omega(120) = 5$. A non-abeli
 
 **Techniques.** [[tech.distinguish-by-an-invariant]]: the composition length is preserved by isomorphism and adds over direct products.
 
-**Where else.** [[grp.products.cancellation]], which concerns $G \times H \cong G \times K$; [[grp.series.eg-groups-without-composition-series]] has the group $V$; the same counting shows that $C_n^a \cong C_n^b$ forces $a = b$.
+**Where else.** [[grp.products.cancellation]], which concerns $G \times H \cong G \times K$; [[grp.series.eg-groups-without-composition-series]] has the group $V$; the same counting shows that, for $n \ge 2$, $C_n^a \cong C_n^b$ forces $a = b$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $G$ be a finite group with a series $G = G_0 \ge G_1 \ge \cdots \ge G_n = 1$ in which every term is normal in $G$ and every factor has prime order. Prove that every subgroup $H$ of $G$, and every quotient $G/K$ by a normal subgroup $K$, has a series of the same kind (every term normal in $H$, resp. in $G/K$, and every factor of prime order).
 
 <details>
@@ -799,7 +801,7 @@ A finite group with such a series is called supersolvable. Its composition facto
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $G$ be a finite group and $N$ a normal subgroup such that $|N|$ and $[G : N]$ have no common prime factor.
 
 (a) Prove that $N$ is the only subgroup of $G$ of order $|N|$.
@@ -820,7 +822,7 @@ For example in $A_4$ with $N = V_4$: $V_4$ is the only subgroup of order $4$, an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $M_1, \dots, M_k$ be distinct maximal normal subgroups of a group $G$, and $D = M_1 \cap \cdots \cap M_k$. Prove that $G/D$ is isomorphic to $G/M_{j_1} \times \cdots \times G/M_{j_r}$ for some indices $j_1 < \cdots < j_r$. Show by an example that one cannot always take all $k$ of them.
 
 <details>
@@ -842,7 +844,7 @@ For $k = 2$ the claim gives statement 4 of the diamond lemma: $J = \lbrace 1, 2 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.jordan-holder.17 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.jordan-holder.17 form=explore marking=judged level=4 check=attacked -->
 **Exercise 17.** Some lists of composition factors belong to only one group: $C_2, C_3$ do not (Exercise 5), but $C_3, C_5$ do, since every group of order $15$ is cyclic. Which finite lists of cyclic groups of prime order, $C_{p_1}, \dots, C_{p_k}$ with repetition allowed, are the composition factors of exactly one group up to isomorphism? Test small cases, state a conjecture in terms of $n = p_1 \cdots p_k$, and prove it.
 
 <details>
@@ -850,7 +852,7 @@ For $k = 2$ the claim gives statement 4 of the diamond lemma: $J = \lbrace 1, 2 
 
 **One line of development.** Every group with these factors has order $n = p_1 \cdots p_k$, and $C_n$ is always one of them. The question is when there is no other.
 
-*Repeated prime.* If $p_1 = p_2 = p$, put $m = n / p^2$. Then $C_{p^2} \times C_m$ and $C_p \times C_p \times C_m$ both have the factors $C_{p_1}, \dots, C_{p_k}$ ([[grp.series.composition-factors-of-products]]), and they are not isomorphic: the first has an element of order $p^2$, the second none. So the primes must be distinct, $n$ squarefree.
+*Repeated prime.* If $p_1 = p_2 = p$, then $p$ divides $n/p$. The groups $C_n$ and $C_p \times C_{n/p}$ both have the factors $C_{p_1}, \dots, C_{p_k}$ ([[grp.series.composition-series-of-cyclic-groups]], [[grp.series.composition-factors-of-products]]), and they are not isomorphic: $C_n$ has an element of order $n$, while in $C_p \times C_{n/p}$ the order of $(a, b)$ is the least common multiple of the orders of $a$ and $b$, which divide $p$ and $n/p$, so it divides $n/p$, as $p$ divides $n/p$. So the primes must be distinct, $n$ squarefree.
 
 *A prime dividing another prime minus one.* If $p$ and $q$ are among the primes and $p$ divides $q - 1$, there is a non-abelian group $F$ of order $pq$, the maps $x \mapsto ax + b$ of $\mathbb{Z}/q$ with $a^p = 1$ ([[grp.products.order-pq-inside-affine-group]]). Then $F \times C_{n/(pq)}$ is non-abelian with the factors $C_{p_1}, \dots, C_{p_k}$, so it is a second group.
 
@@ -907,6 +909,22 @@ Exercises 3, 4, 6, 10 and 12 use none of the registered techniques; each says wh
 
 ## Check record
 
-**Script.** `checks/jordan_holder.py` (plain Python, no libraries) builds the groups as permutation groups, finds normal subgroups as joins of normal closures of elements, and lists all composition series by descending through maximal normal subgroups; for each group whose composition factors it reports, it checks that every composition series gives the same multiset. Factors of prime order are identified by their order; the one factor of order $60$ that occurs is checked to be non-abelian and is labelled $A_5$. It asserts: every claim of the pair (the three series of $C_{12}$ with their orders and factors; the seven series of $D_4$, their second terms, the five third terms, and that $\langle s \rangle$ is one and is not normal); the diamond lemma on every pair of maximal normal subgroups of nine groups ($C_6$, $C_{12}$, $V_4$, $D_4$, $Q_8$, $S_4$, $A_4$, $S_3 \times S_3$, $A_4 \times C_2$), which earns the mark `script` only for the concrete claims, not for the lemma; the examples of standard groups ($C_n$ for $n \le 12$, $D_n$ for $3 \le n \le 12$, $Q_8$, $S_3$, $A_4$, $S_4$, $S_5$, $C_2 \times A_5$ with its two series and its centre), of the two diamonds, of $C_{60}$ (twelve series) and $A_5$, and of the five groups of order $8$ (pairwise non-isomorphic, all with factors $C_2, C_2, C_2$); the witnesses to all seven false statements; and the answers to Exercises 1, 2(b), 3, 4 (including the explicit series), 5 (including $SL_2(\mathbb{F}_5)$) and 11(b), 11(d). The unit [[grp.series.two-maximal-normal-subgroups]] is a general statement and is marked `none`. Minimality: for the false statements on isomorphism, on the order of factors and on series of equal length, the script checks every group of order at most $7$ in the list $C_1, C_2, C_3, C_4, V_4, C_5, C_6, S_3, C_7$, which is complete by [[grp.classification.order-up-to-7]]; the script does not prove that the list is complete. For the two false statements with witness $A_5$, minimality is proved in the unit from [[grp.sylow.no-simple-below-60]]; the script also checks, on 226 groups of order less than $60$ that it builds (the cyclic groups $C_1$ to $C_{59}$, the dihedral groups $D_3$ to $D_{29}$, $S_4$, $SL_2(\mathbb{F}_3)$, $Q_8$, $V_4$, $A_4$, the groups of maps $x \mapsto ax + b$ of orders $20$, $42$, $21$, $39$, $55$ and $57$, and direct products of two or three small groups), that every composition factor has prime order, which with Lagrange's theorem gives both claims for those groups. That search is not exhaustive. For the false statement on groups with factors $C_2$, minimality is by the proof in the unit. The example of $\mathbb{Z}$ is not checked by script. The script also checks instances only, which do not earn the mark `script` on their own: Exercise 10 for six groups, Exercise 15 for $S_3$, $A_4$ and $D_{15}$, Exercise 16 for $V_4$, $S_3 \times S_3$, $C_6$, $C_{12}$ and $D_4$, and in Exercise 17 the list of $n < 60$, the equivalence of the two forms of the condition for $n < 200$, the non-abelian groups for $n = 6, 10, 14, 21, 30, 39, 42$ and the pairs for $p = 2, 3$. Exercise 10 is marked `script` because its values for $A_5$ and $S_5$ are asserted; Exercises 15, 16 and 17 are marked `none`, as their concrete claims are only instances of what is proved.
+**Script.** `checks/jordan_holder.py` (plain Python, no libraries) builds the groups as permutation groups, finds normal subgroups as joins of normal closures of elements, and lists all composition series by descending through maximal normal subgroups; for each group whose composition factors it reports, it checks that every composition series gives the same multiset. Factors of prime order are identified by their order; the one factor of order $60$ that occurs is checked to be non-abelian and is labelled $A_5$. It asserts: every claim of the pair (the three series of $C_{12}$ with their orders and factors; the seven series of $D_4$, their second terms, the five third terms, and that $\langle s \rangle$ is one and is not normal); the diamond lemma on every pair of maximal normal subgroups of nine groups ($C_6$, $C_{12}$, $V_4$, $D_4$, $Q_8$, $S_4$, $A_4$, $S_3 \times S_3$, $A_4 \times C_2$), which earns the mark `script` only for the concrete claims, not for the lemma; the examples of standard groups ($C_n$ for $n \le 12$, $D_n$ for $3 \le n \le 12$, $Q_8$, $S_3$, $A_4$, $S_4$, $S_5$, $C_2 \times A_5$ with its two series and its centre), of the two diamonds, of $C_{60}$ (twelve series) and $A_5$, and of the five groups of order $8$ (pairwise non-isomorphic, all with factors $C_2, C_2, C_2$); the witnesses to all seven false statements; and the answers to Exercises 1, 2(b), 3, 4 (including the explicit series, the matrices $J$, $K$ and $JK$ with $J^2 = K^2 = -I$ and $KJ = -JK$, that exactly six matrices of $SL_2(\mathbb{F}_3)$ square to $-I$, namely those of trace $0$, that only $\pm I$ square to $I$, and that $\lbrace \pm I, \pm J, \pm K, \pm JK \rbrace$ is closed and equals $Q$), 5 (including $SL_2(\mathbb{F}_5)$) and 11(b), 11(d). The unit [[grp.series.two-maximal-normal-subgroups]] is a general statement and is not marked `script`. Minimality: for the false statements on isomorphism, on the order of factors and on series of equal length, the script checks every group of order at most $7$ in the list $C_1, C_2, C_3, C_4, V_4, C_5, C_6, S_3, C_7$, which is complete by [[grp.classification.order-up-to-7]]; the script does not prove that the list is complete. For the two false statements with witness $A_5$, minimality is proved in the unit from [[grp.sylow.no-simple-below-60]]; the script also checks, on 226 groups of order less than $60$ that it builds (the cyclic groups $C_1$ to $C_{59}$, the dihedral groups $D_3$ to $D_{29}$, $S_4$, $SL_2(\mathbb{F}_3)$, $Q_8$, $V_4$, $A_4$, the groups of maps $x \mapsto ax + b$ of orders $20$, $42$, $21$, $39$, $55$ and $57$, and direct products of two or three small groups), that every composition factor has prime order, which with Lagrange's theorem gives both claims for those groups. That search is not exhaustive. For the false statement on groups with factors $C_2$, minimality is by the proof in the unit. The example of $\mathbb{Z}$ is not checked by script. The script also checks instances only, which do not earn the mark `script` on their own: Exercise 10 for six groups, Exercise 15 for $S_3$, $A_4$ and $D_{15}$, Exercise 16 for $V_4$, $S_3 \times S_3$, $C_6$, $C_{12}$ and $D_4$, and in Exercise 17 the list of $n < 60$, the equivalence of the two forms of the condition for $n < 200$, the non-abelian groups for $n = 6, 10, 14, 21, 30, 39, 42$, and, for every $n$ in $4, 8, 9, 12, 16, 18, 20, 24, 27, 28, 36$ and every prime $p$ with $p^2$ dividing $n$, that $C_n$ and $C_p \times C_{n/p}$ have the same factors and that every element of the second has order dividing $n/p$. Exercise 10 is marked `script` because its values for $A_5$ and $S_5$ are asserted; Exercises 15, 16 and 17 are not marked `script`, as their concrete claims are only instances of what is proved.
 
-**Attack.** This lesson has not yet been attacked. No unit is marked `attacked`.
+**Attack.**
+
+*Round 1 (attack of the whole lesson), 5 December 2026.* The attacker read every unit and re-derived the four proofs of the theorem (Proof A with no induction; Proof B by strong induction on the length, each use of the hypothesis on something shorter; Proof C on $|G|$; Proof D on $n$), the counting of repeated terms (the lemma, $(S^\ast)^\circ = S$, the paragraph on how factors are counted, Exercise 12), and the computations ($D_4$ with seven series; the normal subgroups and two series of $C_2 \times A_5$; $S_5$; $GL_2(\mathbb{F}_3)$ and the element orders of $SL_2(\mathbb{F}_3)$; Exercise 3; the twelve series of $C_{60}$; the list of $n < 60$ with $\gcd(n, \varphi(n)) = 1$; the least witnesses of orders $8$, $6$, $4$, $8$), and found them correct. Every unit is marked `attacked`. Thirteen objections, all resolved:
+
+1. [[x.grp.series.jordan-holder.17]], error. In the step on a repeated prime, "$C_p \times C_p \times C_m$ has no element of order $p^2$" is false when $p^4$ divides $n$ (for $n = 16$, $C_4 \times C_4$ and $C_2 \times C_2 \times C_4$ have elements of order $4$). *Fixed:* the step now compares $C_n$ with $C_p \times C_{n/p}$, in which every element has order dividing $n/p$ because $p$ divides $n/p$. The script asserts the new comparison for eleven values of $n$, $16$ among them.
+2. [[x.grp.series.jordan-holder.07]], gap. No line proved the base case $n = 0$, which line (h) needs when $n = 1$. *Fixed:* line (d) now settles $n = 0$; the number of lines and the answer are unchanged.
+3. [[grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients]], unclear. The comparison said Proof B is the one that generalises to $k$ maximal normal subgroups, but Exercise 16 shows surjectivity by Proof A's maximality argument. *Fixed:* the comparison now says that Exercise 16 combines Proof B's map with Proof A's argument, and that Proof B's step through simplicity does not extend directly.
+4. [[x.grp.series.jordan-holder.04]], gap. That the eight elements of $SL_2(\mathbb{F}_3)$ of order $1$, $2$ or $4$ form a subgroup isomorphic to $Q_8$ was stated without reason. *Fixed:* the solution finds these elements by the Cayley–Hamilton theorem ($\pm I$ and the six matrices of trace $0$), names them as $\pm I, \pm J, \pm K, \pm JK$, and checks closure and the relations of $Q_8$. The script asserts each new concrete claim.
+5. [[grp.series.arithmetic-from-jordan-holder.proof-composition-series-of-a-cyclic-group]], unclear. The letter $e$ stood both for a divisor and for the identity. *Fixed:* the divisor is now $c$.
+6. [[x.grp.series.jordan-holder.13]], nit. "$C_n^a \cong C_n^b$ forces $a = b$" fails for $n = 1$. *Fixed:* "for $n \ge 2$".
+7. [[x.grp.series.jordan-holder.07]], nit. The reason against line (g) used orders, meaningless for infinite $G$. *Fixed:* the order clause is gone; the reason is that $M/D$ is a proper non-trivial normal subgroup of $G/D$.
+8. [[x.grp.series.jordan-holder.05]], nit. The remark on $SL_2(\mathbb{F}_5)$ used that $PSL_2(\mathbb{F}_5)$ is simple without citing it. *Fixed:* it cites [[grp.linear.psl-simple]], now in the front matter's `assumes`.
+9. [[grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term]], nit. The id says "first term" and the title "second term"; the Uses line, and that of [[grp.series.length-additive.proof-cut-a-composition-series-by-n]], omitted the lemma on trivial factors, whose part 1 both proofs use. *Fixed:* the id is kept; the title and the idea now speak of the first term of $T$ below $G$, $N = H_1$; both Uses lines cite [[grp.series.equivalence-ignores-trivial-factors]].
+10. [[grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups]], nit. The Uses line omitted [[grp.series.refinement]], whose definition of equivalence the proof uses with its transitivity. *Fixed:* added.
+11. Techniques section, nit. [[tech.take-a-maximal-normal-subgroup]] was said to be used in Exercise 9, whose Techniques line did not list it. *Fixed:* Exercise 9 now lists it ([[x.grp.series.jordan-holder.09]]).
+12. Comparison of the four proofs (in [[grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term]]), nit. "Proof A is the proof that works for groups with operators" read as the only one. *Fixed:* "a proof".
+13. [[grp.series.false-every-order-of-factors-occurs]], nit. The title was ambiguous. *Fixed:* it now says that every ordering of the composition factors is the sequence of factors of some composition series.

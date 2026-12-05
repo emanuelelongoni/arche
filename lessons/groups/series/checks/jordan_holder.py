@@ -545,7 +545,33 @@ Zs = frozenset([I8, minusI])
 Q = frozenset(g for g in SL if elem_order(g) in (1, 2, 4))
 assert len(Q) == 8 and closure(Q, 8) == Q and signature(Q) == signature(Q8)
 J = mats[(0, 2, 1, 0)]  # the matrix with rows (0, -1), (1, 0)
+K = mats[(1, 1, 1, 2)]  # the matrix with rows (1, 1), (1, -1)
 C4 = closure([J], 8)
+
+
+def mmul(x, y):  # product of 2 x 2 matrices over F_3, written (a, b, c, d) by rows
+    a, b, c, d = x
+    e, f, g, h = y
+    return ((a * e + b * g) % 3, (a * f + b * h) % 3, (c * e + d * g) % 3, (c * f + d * h) % 3)
+
+
+I2, mI2 = (1, 0, 0, 1), (2, 0, 0, 2)
+neg = lambda x: tuple((-t) % 3 for t in x)
+Jm, Km = (0, 2, 1, 0), (1, 1, 1, 2)
+JKm = mmul(Jm, Km)
+assert JKm == (2, 1, 1, 1)  # rows (-1, 1), (1, 1)
+SLm = [m for m in mats if (m[0] * m[3] - m[1] * m[2]) % 3 == 1]
+assert len(SLm) == 24 and Jm in SLm and Km in SLm
+assert mmul(Jm, Jm) == mI2 and mmul(Km, Km) == mI2 and mmul(Km, Jm) == neg(JKm)
+# g^2 = -I exactly for the six matrices of trace 0; g^2 = I only for g = I, -I
+trace0 = {m for m in SLm if (m[0] + m[3]) % 3 == 0}
+assert {m for m in SLm if mmul(m, m) == mI2} == trace0 and len(trace0) == 6
+assert {m for m in SLm if mmul(m, m) == I2} == {I2, mI2}
+Qm = {I2, mI2, Jm, neg(Jm), Km, neg(Km), JKm, neg(JKm)}
+assert len(Qm) == 8 and Qm == trace0 | {I2, mI2}
+assert all(mmul(x, y) in Qm for x in Qm for y in Qm)
+assert frozenset(mats[m] for m in Qm) == Q == closure([J, K], 8)
+assert mul(J, K) == mats[JKm]  # mul composes as matrices do
 chain = [GL, SL, Q, C4, Zs, frozenset([I8])]
 assert [len(x) for x in chain] == [48, 24, 8, 4, 2, 1]
 assert all(is_normal(b, a) for a, b in zip(chain, chain[1:]))
@@ -675,7 +701,13 @@ for n in [6, 10, 14, 21, 30, 39, 42]:
         G = direct(G, cyclic(rest))
     assert len(G) == n and not is_abelian(G)
     assert comp_factors(G) == prime_multiset(n) == comp_factors(cyclic(n))
-for p in (2, 3):
-    A, B = cyclic(p * p), direct(cyclic(p), cyclic(p))
-    assert comp_factors(A) == comp_factors(B) and signature(A) != signature(B)
-done("x.grp.series.jordan-holder.17")
+# repeated prime p: C_n and C_p x C_(n/p) have the same factors, and the second has no element of order n
+for n in [4, 8, 9, 12, 16, 18, 20, 24, 27, 28, 36]:
+    for p in primes_of(n):
+        if n % (p * p):
+            continue
+        A, B = cyclic(n), direct(cyclic(p), cyclic(n // p))
+        assert comp_factors(A) == comp_factors(B) == prime_multiset(n)
+        assert max(elem_order(g) for g in A) == n
+        assert all((n // p) % elem_order(g) == 0 for g in B)
+done("x.grp.series.jordan-holder.17 (instances only)")

@@ -4,7 +4,9 @@ Run from the cluster directory: python3 checks/orders_4p_p2q.py
 Plain Python. Groups are built as sets of tuples with an explicit product, or as permutation
 groups. Permutations are tuples s with s[i] the image of i, composed right to left as in the
 lesson: (s t)(i) = s(t(i)). The twist convention is b a b^-1 = a^t.
-Each block names the unit whose claims it asserts and prints one line when it passes.
+Each block names the unit whose claims it asserts and prints one line when it passes. A block headed
+"instances of" checks instances of a unit that makes a claim about every prime (or every p and q),
+or that proves a complete list at an order by its own argument; such a unit is not marked script.
 """
 from itertools import product
 from math import gcd
@@ -316,7 +318,7 @@ assert len(A4) == 12
 
 # --------------------------------------------------------------------------- the pair
 
-unit = "grp.classification.pair-order-20-and-order-28"
+unit = "instances of grp.classification.pair-order-20-and-order-28"
 assert [pow(2, k, 5) for k in range(1, 5)] == [2, 4, 3, 1]
 assert mult_order(2, 5) == 4
 F20 = twist_c4(5, 2)
@@ -338,6 +340,9 @@ for t in roots(4, 7):  # in order 28 b^2 always commutes with a
     G = twist_c4(7, t)
     assert G.conj(G.power((0, 1), 2), (1, 0)) == (1, 0)
 assert (5 - 1) % 4 == 0 and (7 - 1) % 4 != 0
+# the reason for the trivial centre: commuting with x -> x + 1 forces u = 1, then with x -> 2x forces c = 0
+assert [f for f in aff.elements if aff.mul(f, (1, 1)) == aff.mul((1, 1), f)] == [(1, c) for c in range(5)]
+assert [f for f in aff.elements if f[0] == 1 and aff.mul(f, (2, 0)) == aff.mul((2, 0), f)] == [(1, 0)]
 done(unit)
 
 # --------------------------------------------------------------------------- statements
@@ -393,6 +398,25 @@ for p in [q for q in primes_between(5, 50) if q % 4 == 1]:
         G1, G2 = twist_c4(p, ts[0]), twist_c4(p, ts[1])
         f = {(i, j): (i, (3 * j) % 4) for i in range(p) for j in range(4)}  # a -> a, b -> b^3
         assert is_hom(G2, G1, f) and len(set(f.values())) == 4 * p
+done(unit)
+
+unit = "instances of grp.classification.order-4p-by-twist and grp.classification.dih-cp-cp"
+for p in [3, 5, 7, 13]:
+    M = models_4p(p)
+    D = dicyclic(p)
+    x2, y = (2, 0), (0, 1)
+    assert D.order(x2) == p and D.order(y) == 4 and D.conj(y, x2) == D.inv(x2)
+    assert D.is_normal(D.closure([x2])) and not (D.closure([x2]) & D.closure([y])) - {D.e}
+    C = cyclic(4 * p)
+    assert C.order(4) == p and C.order(p) == 4
+    assert isomorphic(twist_c4(p, 1), M["C_4p"]) and isomorphic(twist_c4(p, p - 1), M["Dic_p"])
+    if p % 4 == 1:
+        assert all(isomorphic(twist_c4(p, t), M["F_4p"]) for t in roots(4, p) if mult_order(t, p) == 4)
+for p in [3, 5]:
+    Dh = vec_by_cyclic(p, 2, (p - 1, 0, 0, p - 1))
+    b = ((0, 0), 1)
+    assert len(Dh) == 2 * p * p and Dh.order(b) == 2
+    assert all(Dh.conj(b, (v, 0)) == Dh.inv((v, 0)) for v in product(range(p), repeat=2))
 done(unit)
 
 unit = "instances of grp.classification.order-18"
@@ -526,7 +550,7 @@ assert [mult_order(t, 7) for t in range(1, 7)] == [1, 3, 6, 3, 6, 2]
 assert all(14 in G.stats() for G in M28.values())
 done(unit)
 
-unit = "grp.classification.eg-order-12-as-4p"
+unit = "instances of grp.classification.eg-order-12-as-4p"
 assert sylow_candidates(12, 3) == [1, 4]
 assert len(A4.subgroups_of_order(3)) == 4
 M12 = models_4p(3)
@@ -560,7 +584,7 @@ assert aut_count(cyclic(4)) == 2 and aut_count(direct(cyclic(2), cyclic(2))) == 
 assert all(6 % p and 2 % p for p in primes_between(5, 200))
 done(unit)
 
-unit = "grp.classification.eg-order-45-and-75"
+unit = "instances of grp.classification.eg-order-45-and-75"
 assert sylow_candidates(45, 3) == [1] and sylow_candidates(45, 5) == [1]
 assert sylow_candidates(75, 5) == [1] and sylow_candidates(75, 3) == [1, 25]
 assert len(gl2(5)) == 480 == (25 - 1) * (25 - 5)
@@ -584,18 +608,18 @@ done(unit)
 
 # --------------------------------------------------------------------------- false statements
 
-unit = "grp.classification.false-4p-normal-sylow-p"
+unit = "instances of grp.classification.false-4p-normal-sylow-p"
 Ps = A4.subgroups_of_order(3)
 assert len(Ps) == 4 and not any(A4.is_normal(H) for H in Ps)
 for p in primes_between(3, 200):
     assert (4 % p == 1) == (p == 3)
 done(unit)
 
-unit = "grp.classification.false-4p-count-constant"
+unit = "instances of grp.classification.false-4p-count-constant"
 assert len(models_4p(5)) == 5 and len(models_4p(7)) == 4
 done(unit)
 
-unit = "grp.classification.false-larger-prime-normal"
+unit = "instances of grp.classification.false-larger-prime-normal"
 assert not any(A4.is_normal(H) for H in A4.subgroups_of_order(3))
 V = A4.subgroups_of_order(4)
 assert len(V) == 1 and A4.is_normal(next(iter(V)))
@@ -662,10 +686,16 @@ for G in O18.values():  # (d) true
 done(unit)
 
 unit = "x.grp.classification.orders-4p-and-p-squared-q.03"
-for p in (5, 13):
-    ts = [t for t in roots(4, p) if mult_order(t, p) == 4]
-    assert isomorphic(twist_c4(p, ts[0]), twist_c4(p, ts[1]))
-assert [t for t in roots(4, 5) if mult_order(t, 5) == 4] == [2, 3] and pow(2, 3, 5) == 3
+assert [pow(2, k, 17) for k in range(1, 9)] == [2, 4, 8, 16, 15, 13, 9, 1]
+assert mult_order(2, 17) == 8 and mult_order(4, 17) == 4 and pow(2, 3, 17) == 8 and pow(2, 5, 17) == 15
+assert all(pow(t, 8, 17) == 1 for t in (2, 4, 8, 15)) and (15 + 2) % 17 == 0
+G2, G4, G8, G15 = (twist_cyclic(17, 8, t) for t in (2, 4, 8, 15))
+assert len(G2) == 136
+for Gt, k in ((G8, 3), (G15, 5)):  # a^i b^j -> a^i b^(k j) from G_t to G_2
+    f = {(i, j): (i, (k * j) % 8) for i in range(17) for j in range(8)}
+    assert is_hom(Gt, G2, f) and len(set(f.values())) == 136
+assert G2.centre() == [(0, 0)]
+assert sorted(G4.centre()) == [(0, 0), (0, 4)]
 done(unit)
 
 unit = "x.grp.classification.orders-4p-and-p-squared-q.04"
@@ -683,12 +713,39 @@ assert O18["D_9"].stats() == {1: 1, 2: 9, 3: 2, 9: 6}
 three = [O18[k].stats() for k in ("D_9", "S_3 x C_3", "Dih(C_3 x C_3)")]
 assert all(len({st.get(d, 0) for st in three}) < 3 for d in range(1, 19))
 assert len({tuple(sorted(st.items())) for st in three}) == 3
+# (a) the numbers of conjugacy classes of D_10, Dic_5, F_20
+def n_classes(G):
+    seen, n = set(), 0
+    for g in G.elements:
+        if g not in seen:
+            seen |= {G.conj(h, g) for h in G.elements}
+            n += 1
+    return n
+assert [n_classes(M20[k]) for k in ("D_2p", "Dic_p", "F_4p")] == [8, 8, 5]
+F = M20["F_4p"]
+cls_F = sorted(len({F.conj(h, g) for h in F.elements}) for g in [(0, 0), (1, 0), (0, 1), (0, 2), (0, 3)])
+assert cls_F == [1, 4, 5, 5, 5]
+assert all((1 - pow(2, j, 5)) % 5 for j in (1, 2, 3))
+D5c = M20["Dic_p"]  # the ten x^k y fall into two classes of five, by the parity of k
+assert {D5c.conj(h, (0, 1)) for h in D5c.elements} == {(k, 1) for k in range(0, 10, 2)}
+assert {D5c.conj(h, (1, 1)) for h in D5c.elements} == {(k, 1) for k in range(1, 10, 2)}
+D10 = M20["D_2p"]
+assert {D10.conj(h, (0, 1)) for h in D10.elements} == {(k, 1) for k in range(0, 10, 2)}
 done(unit)
 
 unit = "x.grp.classification.orders-4p-and-p-squared-q.05"
-# (a) the affine maps of F_5: F_20 (checked above). (b) the symmetries of a regular decagon: D_10.
-assert isomorphic(aff, M20["F_4p"])
-assert len(M20["D_2p"]) == 20
+# (a) the units modulo 25: cyclic of order 20, generated by 2.
+U25 = Group([u for u in range(25) if u % 5], lambda x, y: (x * y) % 25, 1)
+assert len(U25) == 20 and U25.order(2) == 20 and pow(2, 4, 25) == 16 and pow(2, 10, 25) == 24 and 1024 == 41 * 25 - 1
+assert isomorphic(U25, M20["C_4p"])
+# (b) <(0 1 2 3 4)(5 6), (1 4)(2 3)> in S_7 is D_10.
+gb = cyc([[0, 1, 2, 3, 4], [5, 6]], 7)
+hb = cyc([[1, 4], [2, 3]], 7)
+Gb = perm_group([gb, hb])
+assert len(Gb) == 20 and Gb.order(gb) == 10 and Gb.order(hb) == 2 and Gb.conj(hb, gb) == Gb.inv(gb)
+assert Gb.inv(gb) == cyc([[0, 4, 3, 2, 1], [5, 6]], 7)
+assert hb not in Gb.closure([gb])
+assert isomorphic(Gb, M20["D_2p"])
 # (c) <(0 1 2 3 4), (1 4)(2 3)(5 6 7 8)> in S_9 is Dic_5.
 g1 = cyc([[0, 1, 2, 3, 4]], 9)
 g2 = cyc([[1, 4], [2, 3], [5, 6, 7, 8]], 9)
@@ -705,7 +762,7 @@ assert sorted(models_4p(13)["F_4p"].stats()) == [1, 2, 4, 13]
 assert all(26 in G.stats() for k, G in models_4p(13).items() if k != "F_4p")
 done(unit)
 
-unit = "x.grp.classification.orders-4p-and-p-squared-q.07"
+unit = "instances of x.grp.classification.orders-4p-and-p-squared-q.07"
 assert sylow_candidates(99, 11) == [1] and sylow_candidates(99, 3) == [1]
 assert sylow_candidates(175, 7) == [1] and sylow_candidates(175, 5) == [1]
 assert cyclic(99).invariants() != direct(cyclic(33), cyclic(3)).invariants()
@@ -713,24 +770,41 @@ assert cyclic(175).invariants() != direct(cyclic(35), cyclic(5)).invariants()
 assert 99 not in direct(cyclic(33), cyclic(3)).stats() and 175 not in direct(cyclic(35), cyclic(5)).stats()
 done(unit)
 
+unit = "instances of x.grp.classification.orders-4p-and-p-squared-q.08"
+for p in (3, 5, 7):
+    D = dicyclic(p)
+    assert D.stats()[2] == 1 and sorted(D.centre()) == [(0, 0), (p, 0)]
+    assert all(D.order(g) == 4 for g in [(0, 1), (p, 1)])
+    assert not any(isomorphic(Group(sorted(H), D.mul, D.e), dihedral(p)) for H in D.subgroups_of_order(2 * p))
+done(unit)
+
 unit = "x.grp.classification.orders-4p-and-p-squared-q.09"
-# The flawed step: in F_20 the involution b^2 does not commute with a.
-F = M20["F_4p"]
-assert F.mul(b2, (1, 0)) != F.mul((1, 0), b2)
-assert 10 not in F.stats()
-# The true part: every group of order 20 has a subgroup of order 10 (D_5 inside F_20).
-H = F.closure([(1, 0), b2])
-assert len(H) == 10 and F.is_normal(H) and isomorphic(Group(sorted(H), F.mul, F.e), dihedral(5))
+# The flawed step (3): a subgroup of order 14 containing P need not be cyclic. Witness D_14.
+assert (7 - 1) % 2 == 0 and (2 - 1) % 7 != 0
+D14 = dihedral(14)
+P7 = D14.closure([(2, 0)])
+assert len(P7) == 7 and D14.is_normal(P7)
+above = [H for H in D14.subgroups_of_order(14) if P7 <= H]
+assert len(above) == 3
+assert {H for H in above if any(D14.order(g) == 14 for g in H)} == {D14.closure([(1, 0)])}
+H = D14.closure([(2, 0), (0, 1)])
+assert H in above and D14.conj((0, 1), (2, 0)) == D14.inv((2, 0))
+assert isomorphic(Group(sorted(H), D14.mul, D14.e), dihedral(7))
+assert all(D14.mul(g, g) in P7 and g not in P7 for g in [(1, 0), (0, 1), (1, 1)])  # r, s, rs have order 2 mod P
+# The conclusion is true: all four groups of order 28 have an element of order 14.
+assert all(14 in G.stats() for G in models_4p(7).values())
 done(unit)
 
 unit = "x.grp.classification.orders-4p-and-p-squared-q.10"
-D = (1, 0, 0, 2)
-G0 = vec_by_cyclic(3, 2, D)
-for Mp in max(classes, key=len):
-    P = next(P for P in GL3 if mat_conj(P, D, 3) == Mp)
-    G1 = vec_by_cyclic(3, 2, Mp)
-    f = {(v, j): (apply(P, v, 3), j) for (v, j) in G0.elements}
-    assert is_hom(G0, G1, f) and len(set(f.values())) == 18
+GM = {M: vec_by_cyclic(3, 2, M) for M in inv3}
+for M in inv3:
+    for A in GL3:
+        Mp = mat_conj(A, M, 3)
+        f = {(v, j): (apply(A, v, 3), j) for (v, j) in GM[M].elements}
+        assert is_hom(GM[M], GM[Mp], f) and len(set(f.values())) == 18
+        for j in (0, 1):  # M'^j A = A M^j
+            assert mat_mul(mat_power(Mp, j, 3), A, 3) == mat_mul(A, mat_power(M, j, 3), 3)
+assert sorted(len(c) for c in classes) == [1, 1, 12]
 done(unit)
 
 unit = "x.grp.classification.orders-4p-and-p-squared-q.11"
@@ -758,15 +832,19 @@ O8 = [cyclic(8), direct(cyclic(4), cyclic(2)), direct(direct(cyclic(2), cyclic(2
 assert all(len(G.centre()) > 1 for G in O8)
 done(unit)
 
-unit = "x.grp.classification.orders-4p-and-p-squared-q.14"
+unit = "instances of x.grp.classification.orders-4p-and-p-squared-q.14"
 assert len(A4.subgroups_of_order(6)) == 0
 threes = [g for g in A4.elements if A4.order(g) == 3]
 assert len(threes) == 8 and all(A4.power(A4.power(c, 2), 2) == c for c in threes)
 for p in (5, 7, 13):
-    assert all(G.subgroups_of_order(2 * p) for G in models_4p(p).values())
+    count = {k: len(G.subgroups_of_order(2 * p)) for k, G in models_4p(p).items()}
+    want = {"C_4p": 1, "C_2p x C_2": 3, "D_2p": 3, "Dic_p": 1}
+    if p % 4 == 1:
+        want["F_4p"] = 1
+    assert count == want, (p, count)
 done(unit)
 
-unit = "x.grp.classification.orders-4p-and-p-squared-q.15"
+unit = "instances of x.grp.classification.orders-4p-and-p-squared-q.15"
 G5 = gl2(5)
 I5 = (1, 0, 0, 1)
 ord3 = [M for M in G5 if M != I5 and mat_power(M, 3, 5) == I5]
@@ -782,7 +860,7 @@ assert mat_mul(M3, M3, 5) == mat_inv(M3, 5)
 assert isomorphic(vec_by_cyclic(5, 3, M3), vec_by_cyclic(5, 3, mat_mul(M3, M3, 5)))
 done(unit)
 
-unit = "x.grp.classification.orders-4p-and-p-squared-q.16"
+unit = "instances of x.grp.classification.orders-4p-and-p-squared-q.16"
 for p in (3, 5, 7):
     assert roots(2, p * p) == [1, p * p - 1]
     Ip = (1, 0, 0, 1)
@@ -803,8 +881,14 @@ for p in (3, 5, 7):
     assert [p * p in G.stats() for G in groups] == [True, True, False, False, False]
 done(unit)
 
-unit = "x.grp.classification.orders-4p-and-p-squared-q.17"
+unit = "instances of x.grp.classification.orders-4p-and-p-squared-q.17"
 assert not any(A4.is_normal(H) for H in A4.subgroups_of_order(2))
 assert not any(A4.is_normal(H) for H in A4.subgroups_of_order(3))
 assert len(A4.subgroups_of_order(2)) == 3 and len(A4.subgroups_of_order(3)) == 4
+# (c) the non-abelian group of order 75 has no normal subgroup of order 5 (nor of order 3)
+assert [(l * l + l + 1) % 5 for l in range(5)] == [1, 3, 2, 3, 1]
+assert mat_mul(M3, M3, 5) == tuple((-(M3[i] + (1, 0, 0, 1)[i])) % 5 for i in range(4))  # M^2 = -M - I
+fives = G75.subgroups_of_order(5)
+assert len(fives) == 6 and not any(G75.is_normal(L) for L in fives)
+assert not any(G75.is_normal(L) for L in G75.subgroups_of_order(3))
 done(unit)
